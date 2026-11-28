@@ -17,7 +17,7 @@ export default defineConfig({
 				lines: 51,
 				branches: 41,
 				functions: 57,
-				statements: 51
+				statements: 52
 			}
 		},
 		environment: 'node',

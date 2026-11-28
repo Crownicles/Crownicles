@@ -15,8 +15,8 @@ export default defineConfig({
 			// Floors checked by `pnpm test:coverage` in CI: raise them when the coverage improves, never lower them
 			thresholds: {
 				lines: 72,
-				branches: 69,
-				functions: 84,
+				branches: 70,
+				functions: 85,
 				statements: 70
 			}
 		},
