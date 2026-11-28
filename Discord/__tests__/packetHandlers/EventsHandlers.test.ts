@@ -29,8 +29,10 @@ import {
 	CompletedMission, MissionType
 } from "../../../Lib/src/types/CompletedMission";
 import {
-	QUEST_IDS, QuestConstants
+	COOKING_RECIPES_QUEST_SOURCES, QUEST_IDS, QUEST_UPDATE_KINDS, QuestConstants, QuestUpdateKind
 } from "../../../Lib/src/constants/QuestConstants";
+import { RecipeDiscoverySource } from "../../../Lib/src/constants/CookingConstants";
+import { CollectionQuestProgress } from "../../../Lib/src/types/QuestProgress";
 import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
 import { PetConstants } from "../../../Lib/src/constants/PetConstants";
 import { PetFood } from "../../../Lib/src/types/PetFood";
@@ -340,6 +342,13 @@ describe("king's challenge", () => {
 describe("quests", () => {
 	const steps = QuestConstants.STEPS[QUEST_IDS.SEEDS].length;
 
+	function seedsQuestUpdate(stepsDone: number): QuestUpdateKind {
+		if (stepsDone === steps) {
+			return QUEST_UPDATE_KINDS.COMPLETED;
+		}
+		return stepsDone === 1 ? QUEST_UPDATE_KINDS.OBTAINED : QUEST_UPDATE_KINDS.PROGRESSED;
+	}
+
 	it.each([
 		[1, 3],
 		[2, 2],
@@ -349,7 +358,8 @@ describe("quests", () => {
 			keycloakId: "Hero-keycloak-id",
 			quest: {
 				questId: QUEST_IDS.SEEDS, stepsDone
-			}
+			},
+			update: seedsQuestUpdate(stepsDone)
 		}));
 
 		expect(embed.title).toContain("Hero");
@@ -364,11 +374,76 @@ describe("quests", () => {
 				keycloakId: "Hero-keycloak-id",
 				quest: {
 					questId: QUEST_IDS.SEEDS, stepsDone
-				}
+				},
+				update: seedsQuestUpdate(stepsDone)
 			}));
 			titles.add(embed.title);
 		}
 
 		expect(titles.size).toBe(3);
+	});
+
+	describe("cooking recipes", () => {
+		function recipesQuest(found: (total: number) => number): CollectionQuestProgress {
+			return {
+				questId: QUEST_IDS.COOKING_RECIPES,
+				categories: COOKING_RECIPES_QUEST_SOURCES.map(categoryId => ({
+					categoryId,
+					found: found(5),
+					total: 5,
+					...categoryId === RecipeDiscoverySource.GASPARD_JO && found(5) < 5 ? { nextRequirement: 1500 } : {}
+				}))
+			};
+		}
+
+		it("tells where to look for every source when the quest is obtained", async () => {
+			const { embed } = await postedEvent(makePacket(QuestUpdatedPacket, {
+				keycloakId: "Hero-keycloak-id",
+				quest: recipesQuest(() => 0),
+				update: QUEST_UPDATE_KINDS.OBTAINED
+			}));
+
+			expect(embed.title).toContain("nouvelle quête");
+			expect(embed.description).toContain("Les recettes du royaume");
+			expect(embed.description).toContain("0 recette découverte sur 35");
+			expect(embed.description).toContain("Croiser Gaspard-Jo");
+			expect(embed.description).toContain(`**${new Intl.NumberFormat("fr").format(1500)}**`);
+			expect(embed.description).not.toMatch(/\{\{|undefined/);
+			expect(embed.fields?.map(field => field.name)).toEqual(["🧭 Journal de quêtes"]);
+		});
+
+		it("announces the sources completed by the recipes just learned", async () => {
+			const quest = recipesQuest(() => 2);
+			quest.categories[0].found = 5;
+			const { embed } = await postedEvent(makePacket(QuestUpdatedPacket, {
+				keycloakId: "Hero-keycloak-id",
+				quest,
+				update: QUEST_UPDATE_KINDS.PROGRESSED,
+				completedCategories: [RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE]
+			}));
+
+			expect(embed.title).toContain("progresse");
+			expect(embed.fields?.[0].name).toContain("Source complétée");
+			expect(embed.fields?.[0].value).toContain("**Niveau** : vous en connaissez toutes les recettes.");
+			expect(embed.fields).toHaveLength(2);
+		});
+
+		it("congratulates the player who learned every recipe", async () => {
+			const { embed } = await postedEvent(makePacket(QuestUpdatedPacket, {
+				keycloakId: "Hero-keycloak-id",
+				quest: recipesQuest(total => total),
+				update: QUEST_UPDATE_KINDS.COMPLETED,
+				completedCategories: [RecipeDiscoverySource.ISLAND_BOSS]
+			}));
+
+			expect(embed.title).toContain("accompli une quête");
+			expect(embed.description).not.toContain("Croiser");
+			expect(embed.fields?.map(field => field.name)).toEqual([
+				"✅ Source complétée",
+				"🏆 Quête accomplie",
+				"🧭 Journal de quêtes"
+			]);
+			expect(embed.fields?.[1].value).toContain("toutes les recettes que le royaume a à offrir");
+		});
 	});
 });

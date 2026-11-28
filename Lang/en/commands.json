@@ -2371,6 +2371,8 @@
       "progression_one": "{{progressionBar}} {{count}} milestone achieved on {{max}}",
       "progression_other": "{{progressionBar}} {{count}} milestones achieved on {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Step {{stepNumber}}**: {{label}}\n{{hint}}",
+      "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
+      "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "You don't have any active quests. New quests will become available as you explore the kingdom.",
       "options": {
         "quests": "Current Quests ({{count}})",
@@ -2447,6 +2449,58 @@
             "ancientTree": {
               "label": "Plant {emote:plants.10} $t(models:plants.10)",
               "hint": "• Minimum level: {{level}}\n• A trained **herbivorous pet** with a rarity of $t(items:rarities.{{rarity}}) or higher"
+            }
+          }
+        },
+        "cookingRecipes": {
+          "name": "The kingdom's recipes",
+          "icon": "{emote:city.homeUpgrades.cooking}",
+          "description": "The kingdom is full of recipes that its cooks only pass on sparingly. Some are learned through experience, others are bought from travelling merchants or earned by facing the island bosses. Every recipe you discover can then be prepared at the furnace of your home.",
+          "progression_one": "{{progressionBar}} {{count}} recipe discovered out of {{max}}",
+          "progression_other": "{{progressionBar}} {{count}} recipes discovered out of {{max}}",
+          "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} recipes",
+          "completedValue": "You know every recipe the kingdom has to offer: the quest has been added to your completed quests.",
+          "categoryCompleted": "{{icon}} **{{label}}**: you know all of its recipes.",
+          "categories": {
+            "PLAYER_LEVEL_MILESTONE": {
+              "label": "Level",
+              "icon": "{emote:unitValues.xp}",
+              "hint": "• Gain experience throughout your adventures",
+              "next": "• Next recipe at **level {{next}}**"
+            },
+            "CAMPAIGN_MILESTONE": {
+              "label": "Campaign",
+              "icon": "{emote:missions.campaign}",
+              "hint": "• Complete the missions of your campaign",
+              "next": "• Next recipe once **{{next}} campaign missions** are completed"
+            },
+            "COOKING_LEVEL": {
+              "label": "Cooking level",
+              "icon": "{emote:cookingGrades.kitchenMaster}",
+              "hint": "• Cook at the furnace of your home to gain cooking experience",
+              "next": "• Next recipe at **cooking level {{next}}**"
+            },
+            "WITCH": {
+              "label": "Witch",
+              "icon": "{emote:smallEvents.witch}",
+              "hint": "• Run into the old witch on the continent\n• Each potion she manages to brew for you teaches you its recipe"
+            },
+            "FARMER": {
+              "label": "Farmer",
+              "icon": "{emote:smallEvents.farmer}",
+              "hint": "• Run into Mylène, the farmer, on a road along the plains of the continent\n• She only sells her recipes to members of a guild whose warehouse can still take in salads",
+              "next": "• Next recipe: **{{next, number}}** {emote:unitValues.money}, to be carried on you"
+            },
+            "GASPARD_JO": {
+              "label": "Gaspard-Jo",
+              "icon": "{emote:smallEvents.ultimateFoodMerchant}",
+              "hint": "• Run into Gaspard-Jo, the soup merchant, on the continent",
+              "next": "• Next recipe: **{{next, number}}** {emote:unitValues.money}, to be carried on you"
+            },
+            "ISLAND_BOSS": {
+              "label": "Island final bosses",
+              "icon": "{emote:other.island}",
+              "hint": "• Defeat the island final bosses: each one teaches you a recipe, only once"
             }
           }
         }

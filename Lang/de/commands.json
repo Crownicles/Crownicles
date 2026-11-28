@@ -2371,6 +2371,8 @@
       "progression_one": "{{progressionBar}} {{count}} Etappe abgeschlossen auf {{max}}",
       "progression_other": "{{progressionBar}} {{count}} abgeschlossene Schritte auf {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Schritt {{stepNumber}}** : {{label}}\n{{hint}}",
+      "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
+      "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "Du hast derzeit keine laufenden Quests. Im Laufe deiner Abenteuer im Königreich werden nach und nach neue Quests freigeschaltet.",
       "options": {
         "quests": "Laufende Quests ({{count}})",
@@ -2447,6 +2449,58 @@
             "ancientTree": {
               "label": "Pflanzen {emote:plants.10} $t(models:plants.10)",
               "hint": "• Mindeststufe „ {{level}} “\n• Ein dressierter **pflanzenfressender Begleiter** der Seltenheitsstufe „ $t(items:rarities.{{rarity}}) “ oder höher"
+            }
+          }
+        },
+        "cookingRecipes": {
+          "name": "Die Rezepte des Königreichs",
+          "icon": "{emote:city.homeUpgrades.cooking}",
+          "description": "Das Königreich ist voller Rezepte, die seine Köche nur sparsam weitergeben. Manche lernt man durch Erfahrung, andere kauft man fahrenden Händlern ab oder verdient sie sich im Kampf gegen die Inselbosse. Jedes entdeckte Rezept kann anschließend am Herd Ihres Hauses zubereitet werden.",
+          "progression_one": "{{progressionBar}} {{count}} Rezept von {{max}} entdeckt",
+          "progression_other": "{{progressionBar}} {{count}} Rezepte von {{max}} entdeckt",
+          "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} Rezepte",
+          "completedValue": "Sie kennen alle Rezepte, die das Königreich zu bieten hat: Die Quest wird zu Ihren abgeschlossenen Quests hinzugefügt.",
+          "categoryCompleted": "{{icon}} **{{label}}**: Sie kennen alle ihre Rezepte.",
+          "categories": {
+            "PLAYER_LEVEL_MILESTONE": {
+              "label": "Stufe",
+              "icon": "{emote:unitValues.xp}",
+              "hint": "• Im Laufe Ihrer Abenteuer Erfahrung sammeln",
+              "next": "• Nächstes Rezept auf **Stufe {{next}}**"
+            },
+            "CAMPAIGN_MILESTONE": {
+              "label": "Kampagne",
+              "icon": "{emote:missions.campaign}",
+              "hint": "• Die Missionen Ihrer Kampagne erfüllen",
+              "next": "• Nächstes Rezept nach **{{next}} erfüllten Kampagnenmissionen**"
+            },
+            "COOKING_LEVEL": {
+              "label": "Kochstufe",
+              "icon": "{emote:cookingGrades.kitchenMaster}",
+              "hint": "• Am Herd Ihres Hauses kochen, um Kocherfahrung zu sammeln",
+              "next": "• Nächstes Rezept auf **Kochstufe {{next}}**"
+            },
+            "WITCH": {
+              "label": "Hexe",
+              "icon": "{emote:smallEvents.witch}",
+              "hint": "• Der alten Hexe auf dem Kontinent begegnen\n• Jeder Trank, der ihr für Sie gelingt, lehrt Sie sein Rezept"
+            },
+            "FARMER": {
+              "label": "Bäuerin",
+              "icon": "{emote:smallEvents.farmer}",
+              "hint": "• Mylène, der Bäuerin, auf einem Weg entlang der Ebenen des Kontinents begegnen\n• Sie verkauft ihre Rezepte nur an Mitglieder einer Gilde, deren Lager noch Salat aufnehmen kann",
+              "next": "• Nächstes Rezept: **{{next, number}}** {emote:unitValues.money}, die Sie bei sich tragen müssen"
+            },
+            "GASPARD_JO": {
+              "label": "Gaspard-Jo",
+              "icon": "{emote:smallEvents.ultimateFoodMerchant}",
+              "hint": "• Gaspard-Jo, dem Suppenhändler, auf dem Kontinent begegnen",
+              "next": "• Nächstes Rezept: **{{next, number}}** {emote:unitValues.money}, die Sie bei sich tragen müssen"
+            },
+            "ISLAND_BOSS": {
+              "label": "Endbosse der Inseln",
+              "icon": "{emote:other.island}",
+              "hint": "• Die Endbosse der Inseln besiegen: Jeder lehrt Sie ein Rezept, nur ein einziges Mal"
             }
           }
         }

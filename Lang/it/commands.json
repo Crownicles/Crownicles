@@ -2371,6 +2371,8 @@
       "progression_one": "{{progressionBar}} {{count}} tappa completata su {{max}}",
       "progression_other": "{{progressionBar}} {{count}} tappe completate su {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Fase {{stepNumber}}** : {{label}}\n{{hint}}",
+      "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
+      "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "Non hai nessuna missione in corso. Man mano che avanzi nelle tue avventure nel regno, scoprirai nuove missioni.",
       "options": {
         "quests": "Missioni in corso ({{count}})",
@@ -2447,6 +2449,58 @@
             "ancientTree": {
               "label": "Piantare {emote:plants.10} $t(models:plants.10)",
               "hint": "• Livello minimo {{level}}\n• Un **familiare erbivoro** addestrato di rarità $t(items:rarities.{{rarity}}) o superiore"
+            }
+          }
+        },
+        "cookingRecipes": {
+          "name": "Le ricette del regno",
+          "icon": "{emote:city.homeUpgrades.cooking}",
+          "description": "Il regno è pieno di ricette che i suoi cuochi tramandano con parsimonia. Alcune si imparano con l'esperienza, altre si comprano dai mercanti ambulanti o si conquistano affrontando i boss delle isole. Ogni ricetta scoperta può poi essere preparata al fornello della vostra abitazione.",
+          "progression_one": "{{progressionBar}} {{count}} ricetta scoperta su {{max}}",
+          "progression_other": "{{progressionBar}} {{count}} ricette scoperte su {{max}}",
+          "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} ricette",
+          "completedValue": "Conoscete tutte le ricette che il regno ha da offrire: la missione viene aggiunta alle vostre missioni completate.",
+          "categoryCompleted": "{{icon}} **{{label}}**: ne conoscete tutte le ricette.",
+          "categories": {
+            "PLAYER_LEVEL_MILESTONE": {
+              "label": "Livello",
+              "icon": "{emote:unitValues.xp}",
+              "hint": "• Guadagnare esperienza nel corso delle vostre avventure",
+              "next": "• Prossima ricetta al **livello {{next}}**"
+            },
+            "CAMPAIGN_MILESTONE": {
+              "label": "Campagna",
+              "icon": "{emote:missions.campaign}",
+              "hint": "• Completare le missioni della vostra campagna",
+              "next": "• Prossima ricetta a **{{next}} missioni della campagna** completate"
+            },
+            "COOKING_LEVEL": {
+              "label": "Livello di cucina",
+              "icon": "{emote:cookingGrades.kitchenMaster}",
+              "hint": "• Cucinare al fornello della vostra abitazione per guadagnare esperienza di cucina",
+              "next": "• Prossima ricetta al **livello di cucina {{next}}**"
+            },
+            "WITCH": {
+              "label": "Strega",
+              "icon": "{emote:smallEvents.witch}",
+              "hint": "• Incontrare la vecchia strega sul continente\n• Ogni pozione che riesce a prepararvi vi insegna la sua ricetta"
+            },
+            "FARMER": {
+              "label": "Contadina",
+              "icon": "{emote:smallEvents.farmer}",
+              "hint": "• Incontrare Mylène, la contadina, su una strada lungo le pianure del continente\n• Vende le sue ricette solo ai membri di una gilda il cui magazzino può ancora accogliere insalate",
+              "next": "• Prossima ricetta: **{{next, number}}** {emote:unitValues.money}, da avere con voi"
+            },
+            "GASPARD_JO": {
+              "label": "Gaspard-Jo",
+              "icon": "{emote:smallEvents.ultimateFoodMerchant}",
+              "hint": "• Incontrare Gaspard-Jo, il mercante di zuppe, sul continente",
+              "next": "• Prossima ricetta: **{{next, number}}** {emote:unitValues.money}, da avere con voi"
+            },
+            "ISLAND_BOSS": {
+              "label": "Boss finali delle isole",
+              "icon": "{emote:other.island}",
+              "hint": "• Sconfiggere i boss finali delle isole: ognuno vi insegna una ricetta, una sola volta"
             }
           }
         }

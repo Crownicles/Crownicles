@@ -88,6 +88,7 @@ import { getSlotCountForCategory } from "../../../../../../Lib/src/types/HomeFea
 import { RecipeDiscoveryService } from "../../../cooking/RecipeDiscoveryService";
 import { RecipeDisplayInfo } from "../../../../../../Lib/src/types/CookingTypes";
 import { RecipeDiscoverySource } from "../../../../../../Lib/src/constants/CookingConstants";
+import { notifyRecipesDiscovered } from "../../../quests/CookingRecipesQuest";
 import { buildNewItemSlotData } from "../../../utils/ItemSlotUtils";
 import type { AiPersonality } from "../../../../../../Lib/src/constants/AiPersonalityConstants";
 import { applyKingChallengeProgressUnderLock } from "../../../kingChallenge/KingChallenge";
@@ -703,6 +704,7 @@ export class Player extends Model {
 		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(this, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, this.level);
 
 		await this.addLevelUpPacket(response, this.level, discoveredRecipes);
+		await notifyRecipesDiscovered(response, this, discoveredRecipes);
 
 		await this.processLevelUps(response);
 	}

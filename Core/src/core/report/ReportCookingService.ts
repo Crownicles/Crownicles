@@ -78,6 +78,7 @@ import { updateCollectMaterialsMission } from "../utils/MaterialLootUtils";
 import { MaterialQuantity } from "../../../../Lib/src/types/MaterialQuantity";
 import type { CookingUseLogParams } from "../database/logs/LogsCityLogger";
 import type { CookingRecipeId } from "../../../../Lib/src/types/CookingRecipe";
+import { notifyRecipesDiscovered } from "../quests/CookingRecipesQuest";
 
 interface PlayerAndHome {
 	player: Player;
@@ -1009,6 +1010,7 @@ async function executeReadyCookingCraftUnderLock(
 	response.push(buildCookingCraftResponsePacket({
 		craftContext, result, outputResult, menu
 	}));
+	await notifyRecipesDiscovered(response, craftContext.player, result.discoveredRecipes);
 	appendInventorySwapPackets(response, outputResult.inventorySwapPackets);
 	logCookingUse(buildCookingUseLogParams({
 		craftContext, result, outputResult

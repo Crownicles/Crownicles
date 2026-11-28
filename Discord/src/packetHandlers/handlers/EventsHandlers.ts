@@ -40,7 +40,13 @@ import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { QuestUtils } from "../../utils/QuestUtils";
-import { QuestProgress } from "../../../../Lib/src/types/QuestProgress";
+import {
+	CollectionQuestProgress, QuestProgress, StepQuestProgress
+} from "../../../../Lib/src/types/QuestProgress";
+import {
+	QUEST_UPDATE_KINDS, QuestUpdateKind
+} from "../../../../Lib/src/constants/QuestConstants";
+import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
 import { APIEmbedField } from "discord.js";
 
 type MissionRewardTotals = {
@@ -131,26 +137,9 @@ async function buildPlayerNotificationEmbed(
 		: new CrowniclesEmbed().setTitle(titleText);
 }
 
-const QUEST_UPDATE_KINDS = {
-	OBTAINED: "obtained",
-	PROGRESSED: "progressed",
-	COMPLETED: "completed"
-} as const;
-
-type QuestUpdateKind = typeof QUEST_UPDATE_KINDS[keyof typeof QUEST_UPDATE_KINDS];
-
 /**
- * Whether a quest update obtains, makes progress in or completes the quest
- */
-function getQuestUpdateKind(quest: QuestProgress): QuestUpdateKind {
-	if (QuestUtils.isCompleted(quest)) {
-		return QUEST_UPDATE_KINDS.COMPLETED;
-	}
-	return quest.stepsDone === 1 ? QUEST_UPDATE_KINDS.OBTAINED : QUEST_UPDATE_KINDS.PROGRESSED;
-}
-
-/**
- * Description of a quest update: the quest, its story when it is obtained, and its progression
+ * Description of a quest update: the quest, its story when it is obtained, and its progression.
+ * A collection quest also lists the progression of its categories, which tells where to look for its next items
  */
 function buildQuestUpdatedDescription(quest: QuestProgress, updateKind: QuestUpdateKind, lng: Language): string {
 	return StringUtils.joinLines([
@@ -163,32 +152,74 @@ function buildQuestUpdatedDescription(quest: QuestProgress, updateKind: QuestUpd
 				})
 			]
 			: [],
-		QuestUtils.formatProgression(quest, lng)
+		QuestUtils.formatProgression(quest, lng),
+		...QuestProgressUtils.isStepQuest(quest) ? [] : quest.categories.map(category => QuestUtils.formatCategory(quest, category, lng))
 	]);
 }
 
+function buildQuestCompletedField(quest: QuestProgress, lng: Language): APIEmbedField {
+	return {
+		name: i18n.t("notifications:quests.completed", { lng }),
+		value: QuestProgressUtils.isStepQuest(quest)
+			? i18n.t("notifications:quests.completedValue", { lng })
+			: i18n.t(`commands:missions.quests.list.${quest.questId}.completedValue`, { lng })
+	};
+}
+
 /**
- * Fields of a quest update: the step just completed, then the next step or the completion of the quest, then how to follow the quests
+ * Fields of a step quest update: the step just completed, then the next step or the completion of the quest
  */
-function buildQuestUpdatedFields(quest: QuestProgress, updateKind: QuestUpdateKind, lng: Language): APIEmbedField[] {
-	const nextStepField: APIEmbedField = updateKind === QUEST_UPDATE_KINDS.COMPLETED
-		? {
-			name: i18n.t("notifications:quests.completed", { lng }),
-			value: i18n.t("notifications:quests.completedValue", { lng })
-		}
-		: {
-			name: i18n.t("notifications:quests.nextStep", { lng }),
-			value: i18n.t("notifications:quests.nextStepValue", {
-				lng,
-				...QuestUtils.getStep(quest, quest.stepsDone, lng)
-			})
-		};
+function buildStepQuestUpdatedFields(quest: StepQuestProgress, updateKind: QuestUpdateKind, lng: Language): APIEmbedField[] {
 	return [
 		{
 			name: i18n.t("notifications:quests.stepDone", { lng }),
 			value: QuestUtils.getStep(quest, quest.stepsDone - 1, lng).label
 		},
-		nextStepField,
+		updateKind === QUEST_UPDATE_KINDS.COMPLETED
+			? buildQuestCompletedField(quest, lng)
+			: {
+				name: i18n.t("notifications:quests.nextStep", { lng }),
+				value: i18n.t("notifications:quests.nextStepValue", {
+					lng,
+					...QuestUtils.getStep(quest, quest.stepsDone, lng)
+				})
+			}
+	];
+}
+
+/**
+ * Fields of a collection quest update: the categories just completed, then the completion of the quest
+ */
+function buildCollectionQuestUpdatedFields(quest: CollectionQuestProgress, packet: QuestUpdatedPacket, lng: Language): APIEmbedField[] {
+	const completedCategories = quest.categories.filter(category => packet.completedCategories?.includes(category.categoryId));
+	return [
+		...completedCategories.length > 0
+			? [
+				{
+					name: i18n.t("notifications:quests.categoriesCompleted", {
+						lng,
+						count: completedCategories.length
+					}),
+					value: StringUtils.joinLines(completedCategories.map(category => i18n.t(`commands:missions.quests.list.${quest.questId}.categoryCompleted`, {
+						lng,
+						...QuestUtils.getCategoryIconAndLabel(quest, category, lng)
+					})))
+				}
+			]
+			: [],
+		...packet.update === QUEST_UPDATE_KINDS.COMPLETED ? [buildQuestCompletedField(quest, lng)] : []
+	];
+}
+
+/**
+ * Fields of a quest update: what the update completed, then how to follow the quests
+ */
+function buildQuestUpdatedFields(packet: QuestUpdatedPacket, lng: Language): APIEmbedField[] {
+	const quest = packet.quest;
+	return [
+		...QuestProgressUtils.isStepQuest(quest)
+			? buildStepQuestUpdatedFields(quest, packet.update, lng)
+			: buildCollectionQuestUpdatedFields(quest, packet, lng),
 		{
 			name: i18n.t("notifications:quests.journal", { lng }),
 			value: i18n.t("notifications:quests.journalValue", { lng })
@@ -486,10 +517,9 @@ export default class EventsHandlers {
 		}
 
 		const lng = interaction.userLanguage;
-		const updateKind = getQuestUpdateKind(packet.quest);
 		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "quest updated", pseudo => i18n.t("notifications:quests.title", {
 			lng,
-			context: updateKind,
+			context: packet.update,
 			pseudo
 		}));
 		if (!embed) {
@@ -499,8 +529,8 @@ export default class EventsHandlers {
 		await interaction.channel.send({
 			embeds: [
 				embed
-					.setDescription(buildQuestUpdatedDescription(packet.quest, updateKind, lng))
-					.addFields(buildQuestUpdatedFields(packet.quest, updateKind, lng))
+					.setDescription(buildQuestUpdatedDescription(packet.quest, packet.update, lng))
+					.addFields(buildQuestUpdatedFields(packet, lng))
 			]
 		});
 	}

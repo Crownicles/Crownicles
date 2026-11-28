@@ -9,6 +9,7 @@ import MissionSlot, { MissionSlots } from "../../../src/core/database/game/model
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { Campaign } from "../../../src/core/missions/Campaign";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
+import { notifyRecipesDiscovered } from "../../../src/core/quests/CookingRecipesQuest";
 import { PetEntities } from "../../../src/core/database/game/models/PetEntity";
 import { IMission } from "../../../src/core/missions/IMission";
 import { missionInterface as defaultMissionInterface } from "../../../src/core/missions/DefaultInterface";
@@ -49,6 +50,11 @@ vi.mock("../../../../Lib/src/locks/withLockedEntities", async importOriginal => 
 
 vi.mock("../../../src/core/utils/DynamicImportUtils", () => ({
 	importCompiledFolderExports: mocks.importCompiledFolderExports
+}));
+
+vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
+	notifyRecipesDiscovered: vi.fn().mockResolvedValue(undefined)
 }));
 
 /**
@@ -542,6 +548,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
 
 			expect(completedPackets(response)[0].discoveredRecipes).toEqual(recipes);
+			expect(notifyRecipesDiscovered).toHaveBeenCalledWith(response, expect.objectContaining({ keycloakId: KEYCLOAK_ID }), recipes);
 		});
 
 		it("gives the pet rewarded by a completed campaign mission", async () => {

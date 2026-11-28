@@ -14,6 +14,11 @@ vi.mock("../../../src/core/missions/MissionsController", () => ({
 
 vi.mock("../../../src/core/utils/MaterialLootUtils", () => ({ updateCollectMaterialsMission: vi.fn().mockResolvedValue(undefined) }));
 
+vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
+	notifyRecipesDiscovered: vi.fn().mockResolvedValue(undefined)
+}));
+
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({ withLockedPlayerAndMissions: vi.fn() }));
 
 vi.mock("../../../../Lib/src/locks/withLockedEntities", async importOriginal => ({
@@ -72,6 +77,8 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { asPlayer } from "../ModelStubs";
+import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
+import { notifyRecipesDiscovered } from "../../../src/core/quests/CookingRecipesQuest";
 
 const KEYCLOAK_ID = "cook-keycloak-id";
 const HOME_ID = 12;
@@ -670,6 +677,17 @@ describe("craft outputs", () => {
 			expect(MissionsController.update).toHaveBeenCalledWith(lockedCook, response, {
 				missionId: "reachCookingLevel", count: 11, set: true
 			});
+		});
+
+		it("should relay the recipes unlocked by the cooking level to the recipes quest", async () => {
+			const discoveredRecipes = [RecipeDiscoveryService.toDisplayInfo(RecipeDiscoveryService.getCookingLevelRecipes()[0])];
+
+			const response = await craft("potion_health_1", craftResult({
+				levelUp: true, newLevel: 31, discoveredRecipes
+			}));
+
+			expect(response[0]).toMatchObject({ discoveredRecipes });
+			expect(notifyRecipesDiscovered).toHaveBeenCalledWith(response, lockedCook, discoveredRecipes);
 		});
 
 		it("should not mention the master chef badge when it was not earned", async () => {

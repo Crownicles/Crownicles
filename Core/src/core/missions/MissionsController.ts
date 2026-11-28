@@ -39,6 +39,7 @@ import {
 import { assertUnderLock } from "../../../../Lib/src/locks/CLSNamespace";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import { notifyRecipesDiscovered } from "../quests/CookingRecipesQuest";
 import { RecipeDiscoverySource } from "../../../../Lib/src/constants/CookingConstants";
 import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { importCompiledFolderExports } from "../utils/DynamicImportUtils";
@@ -209,6 +210,7 @@ export abstract class MissionsController {
 			...nextCampaignMission ? { nextCampaignMission } : {},
 			...discoveredRecipes.length > 0 ? { discoveredRecipes } : {}
 		}));
+		await notifyRecipesDiscovered(response, player, discoveredRecipes);
 		await MissionsController.giveCampaignPetRewards(completedMissions, player, response);
 		return player;
 	}

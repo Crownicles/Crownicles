@@ -32,6 +32,7 @@ import { WitchActionOutcomeType } from "../../../../Lib/src/types/WitchActionOut
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import { notifyRecipesDiscovered } from "../quests/CookingRecipesQuest";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
@@ -181,6 +182,9 @@ async function runWitchEndCallbackUnderLock(
 	}
 
 	response.push(resultPacket);
+	if (discoveredRecipe) {
+		await notifyRecipesDiscovered(response, player, [discoveredRecipe]);
+	}
 
 	await selectedEvent.checkMissionsWitchAction(player, outcome, response);
 }

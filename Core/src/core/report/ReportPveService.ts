@@ -45,6 +45,7 @@ import { InventorySlots } from "../database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { chooseDestination } from "./ReportDestinationService";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import { notifyRecipesDiscovered } from "../quests/CookingRecipesQuest";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import {
 	applyMaterialLoot, generateBossLoot, updateCollectMaterialsMission
@@ -257,11 +258,15 @@ async function applyPveBossWinRewards(ctx: ApplyPveBossWinRewardsCtx): Promise<v
 
 	const isFinalBoss = Maps.isAtFinalPveBoss(player);
 	const bossRecipe = isFinalBoss ? await RecipeDiscoveryService.discoverFromBoss(player, mapId) : null;
+	const discoveredRecipe = bossRecipe ? RecipeDiscoveryService.toDisplayInfo(bossRecipe) : null;
 
 	sendMonsterRewardPacket(endFightResponse, rewards, result, fight, {
 		materialLoot,
-		...bossRecipe ? { discoveredRecipe: RecipeDiscoveryService.toDisplayInfo(bossRecipe) } : {}
+		...discoveredRecipe ? { discoveredRecipe } : {}
 	});
+	if (discoveredRecipe) {
+		await notifyRecipesDiscovered(endFightResponse, player, [discoveredRecipe]);
+	}
 	await MissionsController.update(player, endFightResponse, {
 		missionId: PVE_BOSS_MISSION_IDS.WIN_BOSS satisfies PveBossMissionId
 	});

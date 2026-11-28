@@ -1,15 +1,55 @@
 import { PlantId } from "./PlantConstants";
+import { RecipeDiscoverySource } from "./CookingConstants";
 
 export const QUEST_IDS = {
 	EXPEDITION_TALISMANS: "expeditionTalismans",
-	SEEDS: "seeds"
+	SEEDS: "seeds",
+	COOKING_RECIPES: "cookingRecipes"
 } as const;
 
 export type QuestId = typeof QUEST_IDS[keyof typeof QUEST_IDS];
 
+/**
+ * Quests made of categories progressing side by side, each counting the items found among the ones it holds
+ */
+export const COLLECTION_QUEST_IDS = [QUEST_IDS.COOKING_RECIPES] as const;
+
+export type CollectionQuestId = typeof COLLECTION_QUEST_IDS[number];
+
+/**
+ * Quests made of ordered steps, completing a step implying the previous ones are completed
+ */
+export type StepQuestId = Exclude<QuestId, CollectionQuestId>;
+
+/**
+ * How an update changes a quest: the quest is obtained with its first progress, then progresses until it is completed
+ */
+export const QUEST_UPDATE_KINDS = {
+	OBTAINED: "obtained",
+	PROGRESSED: "progressed",
+	COMPLETED: "completed"
+} as const;
+
+export type QuestUpdateKind = typeof QUEST_UPDATE_KINDS[keyof typeof QUEST_UPDATE_KINDS];
+
+/**
+ * Every way of learning a cooking recipe the player does not know from the start, in the order the cooking recipes quest displays them
+ */
+export const COOKING_RECIPES_QUEST_SOURCES = [
+	RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE,
+	RecipeDiscoverySource.CAMPAIGN_MILESTONE,
+	RecipeDiscoverySource.COOKING_LEVEL,
+	RecipeDiscoverySource.WITCH,
+	RecipeDiscoverySource.FARMER,
+	RecipeDiscoverySource.GASPARD_JO,
+	RecipeDiscoverySource.ISLAND_BOSS
+] as const;
+
+export type CookingRecipesQuestSource = typeof COOKING_RECIPES_QUEST_SOURCES[number];
+
 export abstract class QuestConstants {
 	/**
-	 * Ordered steps of each quest, in the order they are displayed.
+	 * Ordered steps of each step quest, in the order they are displayed.
 	 * The progress of a quest is the number of its first steps completed: completing a step implies the previous ones are completed.
 	 */
 	static readonly STEPS = {
@@ -31,7 +71,14 @@ export abstract class QuestConstants {
 			"crystalFlower",
 			"ancientTree"
 		]
-	} as const satisfies Record<QuestId, readonly string[]>;
+	} as const satisfies Record<StepQuestId, readonly string[]>;
+
+	/**
+	 * Categories of each collection quest, in the order they are displayed
+	 */
+	static readonly CATEGORIES = {
+		[QUEST_IDS.COOKING_RECIPES]: COOKING_RECIPES_QUEST_SOURCES
+	} as const satisfies Record<CollectionQuestId, readonly string[]>;
 
 	/**
 	 * Plant to plant in the garden to complete each step of the seeds quest
@@ -50,4 +97,6 @@ export abstract class QuestConstants {
 	};
 }
 
-export type QuestStepId<Q extends QuestId> = typeof QuestConstants.STEPS[Q][number];
+export type QuestStepId<Q extends StepQuestId> = typeof QuestConstants.STEPS[Q][number];
+
+export type QuestCategoryId<Q extends CollectionQuestId> = typeof QuestConstants.CATEGORIES[Q][number];

@@ -27,6 +27,12 @@ import { Effect } from "../../../../../Lib/src/types/Effect";
 import {
 	KEYCLOAK_ID, PLAYER_ID, setupPlayerRowHarness
 } from "./PlayerRowFixture";
+import { notifyRecipesDiscovered } from "../../../../src/core/quests/CookingRecipesQuest";
+
+vi.mock("../../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../../src/core/quests/CookingRecipesQuest")>(),
+	notifyRecipesDiscovered: vi.fn().mockResolvedValue(undefined)
+}));
 
 const REASON = NumberChangeReason.TEST;
 
@@ -347,6 +353,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			});
 
 			expect(levelUpPackets(response)[0].discoveredRecipes).toEqual(recipes);
+			expect(notifyRecipesDiscovered).toHaveBeenCalledWith(response, player, recipes);
 		});
 
 		it("does not level up the player again while it is already leveling up", async () => {
