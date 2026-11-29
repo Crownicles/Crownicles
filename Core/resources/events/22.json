@@ -11,8 +11,6 @@
               "min": 40
             }
           },
-          "effect": "occupied",
-          "lostTime": 10,
           "health": 8,
           "money": -40,
           "tags": [
@@ -74,8 +72,6 @@
               "min": 40
             }
           },
-          "effect": "occupied",
-          "lostTime": 10,
           "health": 3,
           "money": -40,
           "tags": [
@@ -107,8 +103,6 @@
               "min": 70
             }
           },
-          "effect": "occupied",
-          "lostTime": 15,
           "health": 10,
           "karma": 1
         },
@@ -124,8 +118,6 @@
               "grazer"
             ]
           },
-          "effect": "occupied",
-          "lostTime": 10,
           "health": 4,
           "money": -40,
           "petLove": 2,
@@ -144,8 +136,6 @@
             "introVariant": "warningSign"
           },
           "removeIntroVariant": true,
-          "effect": "occupied",
-          "lostTime": 10,
           "health": 8,
           "money": -40,
           "tags": [
@@ -179,9 +169,7 @@
             "karma": {
               "max": -30
             }
-          },
-          "effect": "occupied",
-          "lostTime": 10
+          }
         },
         "5": {
           "requirements": {
@@ -278,8 +266,6 @@
               "warningSign"
             ]
           },
-          "effect": "occupied",
-          "lostTime": 5,
           "health": 8,
           "karma": -3,
           "introVariant": "warningSign"
@@ -288,8 +274,6 @@
           "requirements": {
             "introVariant": "warningSign"
           },
-          "effect": "occupied",
-          "lostTime": 5,
           "karma": -1
         },
         "7": {

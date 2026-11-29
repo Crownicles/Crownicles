@@ -2,10 +2,7 @@
   "possibilities": {
     "crossBridge": {
       "outcomes": {
-        "0": {
-          "effect": "occupied",
-          "lostTime": 10
-        },
+        "0": {},
         "1": {
           "effect": "occupied",
           "lostTime": 10,
@@ -55,9 +52,7 @@
             "karma": {
               "max": -30
             }
-          },
-          "effect": "occupied",
-          "lostTime": 10
+          }
         },
         "7": {
           "requirements": {
@@ -82,8 +77,6 @@
           "requirements": {
             "introVariant": "newRope"
           },
-          "effect": "occupied",
-          "lostTime": 10,
           "karma": 1
         },
         "9": {
@@ -117,10 +110,7 @@
           "effect": "occupied",
           "lostTime": 20
         },
-        "1": {
-          "effect": "occupied",
-          "lostTime": 5
-        },
+        "1": {},
         "2": {
           "effect": "occupied",
           "lostTime": 25
@@ -134,9 +124,7 @@
             "level": {
               "min": 120
             }
-          },
-          "effect": "occupied",
-          "lostTime": 5
+          }
         },
         "5": {
           "requirements": {
