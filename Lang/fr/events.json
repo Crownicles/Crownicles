@@ -953,7 +953,7 @@
       "foodStand": {
         "text": "Aller à un stand de nourriture.",
         "outcomes": {
-          "0": "Vous achetez une part de dindon rôti à la peau croustillante. Vous n'avez jamais rien mangé d'aussi bon. Vous prenez le temps de la finir à une table, au milieu des rires, et repartez revigoré.",
+          "0": "Vous achetez une part de dindon rôti à la peau croustillante : vous n'avez jamais rien mangé d'aussi bon. Vous prenez le temps de la finir à une table, au milieu des rires, et repartez revigoré.",
           "1": "Vous achetez une galette au fromage à un stand bondé. Elle est correcte, sans plus. Vous la mangez en marchant entre les étals, et vous en avez oublié le goût avant d'arriver au bout des quais.",
           "2": "Vous achetez une brochette de poisson grillé et cherchez une place pour vous asseoir. Une mouette plonge du haut d'un mât et vous l'arrache des mains. Les pêcheurs attablés éclatent de rire, et l'un d'eux, un peu gêné d'avoir ri, partage la sienne avec vous.",
           "3": "Une marchande distribue de petits beignets pour faire goûter sa recette. Vous acceptez le vôtre, la remerciez et continuez votre tour, la bouche encore pleine de sucre.",
