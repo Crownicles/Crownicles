@@ -168,6 +168,72 @@ node .github/skills/write-event-texts/scripts/balance.mjs
 
 Mets à jour le tableau des profils et les résultats de ce fichier.
 
+## Effet sur la rétention
+
+Les bornes ci-dessus sont des garde-fous, pas un optimum : elles n'ont pas été calées sur la rétention. Pour savoir si l'issue d'un big event fait arrêter le jeu, on mesure, pour chaque event joué, la part des cas où le joueur ne joue plus aucun big event dans les 14 jours suivants, selon ce que l'issue lui a fait.
+
+**Mesure du 29/11/2026**, sur les big events joués entre 150 et 30 jours plus tôt, choix faits par le joueur seulement :
+
+| Issue | 30 premiers events d'un joueur | Au-delà |
+|---|---:|---:|
+| quelque chose de mauvais (perte de vie, d'argent, de temps, mort) | 5 à 10 % | 0,5 à 0,9 % |
+| quelque chose de bon (vie, argent, objet) | 7 à 11 % | 0,6 % |
+| rien | 4 à 8 % | 0,7 % |
+
+- **Aucune nature d'issue ne fait arrêter plus qu'une autre.** Les issues négatives sont même un peu en dessous des positives, sans que l'écart soit sûr. Aux niveaux actuels (16 % d'issues coûteuses, 22 % de gratifiantes), l'équilibre des events n'est pas un levier de rétention mesurable : il reste de la marge pour plus de risque, à condition qu'il soit compensé.
+- **Ce qui pèse vraiment, c'est l'arrivée dans le jeu.** Sur les 384 joueurs arrivés en 5 mois, 127 seulement ont atteint leur 8e big event, et 83 jouaient encore 14 jours après le premier. Leurs tout premiers events sont presque toujours le 61 (Portes du château, trois issues vides), puis le 60 (Salle de réception).
+- Un joueur régulier ne joue que 2,4 big events par jour de jeu (un trajet dure 2 h en médiane) : chaque event compte, d'où l'importance qu'il soit lisible et varié plus que généreux.
+
+Trois biais faussent la mesure si on ne les écarte pas :
+- `end` : un joueur qui ne répond plus est déjà en train de partir ;
+- les retours après plus de 14 jours d'absence, qui repartent souvent ;
+- le tutoriel (events 60 et 61) et les variations inconnues (première ligne de vie ou d'argent d'un joueur).
+
+La requête, base `logs`, à relancer quand les events réécrits auront tourné un mois en production :
+
+```sql
+WITH ev AS (
+ SELECT pp.playerId, pp.date, p.possibilityName, p.bigEventId,
+  LEAD(pp.date) OVER (PARTITION BY pp.playerId ORDER BY pp.date) AS next_date,
+  LAG(pp.date) OVER (PARTITION BY pp.playerId ORDER BY pp.date) AS prev_date,
+  ROW_NUMBER() OVER (PARTITION BY pp.playerId ORDER BY pp.date) AS rn
+ FROM players_possibilities pp JOIN possibilities p ON p.id = pp.possibilityId
+), h AS (
+ SELECT playerId, date, value, reason, value - LAG(value) OVER (PARTITION BY playerId ORDER BY date) AS delta
+ FROM players_health WHERE date > UNIX_TIMESTAMP() - 200 * 86400
+), hb AS (
+ SELECT playerId, date, MIN(value) AS value, MIN(delta) AS delta, SUM(delta IS NULL) AS unknown FROM h WHERE reason = 5 GROUP BY playerId, date
+), m AS (
+ SELECT playerId, date, reason, value - LAG(value) OVER (PARTITION BY playerId ORDER BY date) AS delta
+ FROM players_money WHERE date > UNIX_TIMESTAMP() - 200 * 86400
+), mb AS (
+ SELECT playerId, date, SUM(delta) AS delta, SUM(delta IS NULL) AS unknown FROM m WHERE reason = 5 GROUP BY playerId, date
+), it AS (
+ SELECT playerId, date FROM items_gains_weapon UNION SELECT playerId, date FROM items_gains_armor
+ UNION SELECT playerId, date FROM items_gains_potion UNION SELECT playerId, date FROM items_gains_object
+), al AS (
+ SELECT s.playerId, s.date FROM players_standard_alterations s JOIN alterations a ON a.id = s.alterationId
+ WHERE s.reason = 5 AND a.alteration NOT IN ('none', 'dead')
+ UNION SELECT playerId, date FROM players_occupied_alterations WHERE reason = 5 AND duration > 0
+), cl AS (
+ SELECT ev.*, hb.value AS hv, hb.delta AS hd, mb.delta AS md, COALESCE(hb.unknown, 0) + COALESCE(mb.unknown, 0) AS unknown,
+  EXISTS (SELECT 1 FROM it WHERE it.playerId = ev.playerId AND it.date = ev.date) AS item,
+  EXISTS (SELECT 1 FROM al WHERE al.playerId = ev.playerId AND al.date = ev.date) AS alt
+ FROM ev LEFT JOIN hb ON hb.playerId = ev.playerId AND hb.date = ev.date
+ LEFT JOIN mb ON mb.playerId = ev.playerId AND mb.date = ev.date
+ WHERE ev.date BETWEEN UNIX_TIMESTAMP() - 150 * 86400 AND UNIX_TIMESTAMP() - 30 * 86400 AND ev.possibilityName IS NOT NULL
+  AND (ev.prev_date IS NULL OR ev.prev_date > ev.date - 14 * 86400) AND ev.bigEventId NOT IN (60, 61)
+)
+SELECT IF(rn <= 30, 'events 1-30', 'events 31+') AS stage,
+ CASE WHEN unknown > 0 THEN '0 unknown' WHEN hv = 0 OR hd < 0 OR md < 0 OR alt THEN '1 something bad'
+  WHEN hd > 0 OR md > 0 OR item THEN '2 something good' ELSE '3 nothing' END AS outcome,
+ COUNT(*) AS events, COUNT(DISTINCT playerId) AS players,
+ ROUND(100 * AVG(next_date IS NULL OR next_date > date + 14 * 86400), 1) AS stops_pct
+FROM cl GROUP BY stage, outcome ORDER BY stage, outcome
+```
+
+C'est une corrélation, pas une preuve : certains effectifs sont petits (une quarantaine de morts chez les novices), et les events mesurés sont ceux de `develop`, pas encore les versions réécrites.
+
 ## Limites
 
 - Le score est un modèle : ses poids (`SCORE`, `COSTLY`) sont en tête de `balance.mjs` et peuvent se discuter. La chance de victoire d'un combat n'est qu'une estimation sur l'écart de niveau.
