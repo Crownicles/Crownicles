@@ -94,6 +94,11 @@ const TEXT_RULES = [
 	},
 	{
 		level: "warnings", test: text => text.split(/[.!?]/u).some(sentence => (sentence.match(/(?<!\p{L})puis(?!\p{L})/gu) ?? []).length >= 3), message: "three puis in one sentence: two at most"
+	},
+	{
+		level: "warnings",
+		test: text => /entendu parler de vous(?:,? et (?:pas )?en bien)?\s*(?:[.!]|$)/u.test(text),
+		message: "\"entendu parler de vous\" alone is vague: say what was heard (votre hargne, vos dons à l'Oracle)"
 	}
 ];
 

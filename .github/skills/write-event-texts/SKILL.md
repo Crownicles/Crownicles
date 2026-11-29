@@ -49,6 +49,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Montrer la condition, ne pas la nommer.**
   - Pas de *Votre agilité vous permet de…*, de *votre réputation*, de *votre aura*, de *votre air mal famé*, de *vous n'êtes pas assez menaçant* (event 20 : *il garde l'argent en vous toisant*).
   - Un joueur rapide rattrape le voleur ; un joueur au karma bas est reconnu, et on se méfie de lui ou on le recrute. Event 20 : *le garde reconnaît votre air mal famé* est devenu *le garde vous reconnaît*, puis il le recrute pour un sale travail.
+  - Celui qui reconnaît le joueur dit ce qu'il a entendu. *Il a entendu parler de vous*, seul ou suivi de *et pas en bien*, reste vague ; event 20 : *il a entendu parler de votre hargne*. Le validateur avertit de la formule seule.
 - **Registre sobre.**
   - Pas de *héros de légende*, de *gratitude éternelle*, de *noble quête*.
   - Un « ! » au plus par texte. Pas de points de suspension en fin d'introduction.
