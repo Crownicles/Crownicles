@@ -610,7 +610,7 @@ function checkData(report, inp, out, game) {
 	checkTierVariety(report, dp);
 	checkKarmaOfPeople(report, dp, tp);
 	checkSameSpeciesPets(report, dp, tp, game.pets);
-	checkIntroVariants(report, out, dp, game.pets);
+	checkIntroVariants(report, out, dp);
 	const fightingChoices = entriesOf(dp).filter(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).some(([, x]) => get(x, "fight") !== null));
 	if (fightingChoices.length > 1) {
 		report.warnings.push(`${fightingChoices.length} choices lead to a fight (at most 1 per event)`);
@@ -640,13 +640,26 @@ function checkCharacterPlaces(report, out) {
 }
 
 /**
+ * The requirements of an outcome that can close for good: the level and the cooking level only go up, and the class stats grow
+ * with the level, so a ceiling on them ends up out of reach; a campaign mission never comes back. The other requirements
+ * (money, karma, pet, class, equipment, materials, badges) ask the player for a state they can reach again
+ * @param {object} req requirements of the outcome
+ * @returns {string[]}
+ */
+function closingRequirements(req) {
+	return [
+		...["level", "cookingLevel", "attack", "defense", "speed"].filter(key => get(getOrEmpty(req, key), "max") !== null).map(key => `${key} max ${req[key].max}`),
+		...Object.hasOwn(req, "campaignCurrentMissionId") ? [`campaign mission ${req.campaignCurrentMissionId}`] : []
+	];
+}
+
+/**
  * Check that every intro variant left by an outcome has its text and an outcome that removes it, and that every variant text is left by an outcome
  * @param {Report} report
  * @param {any} out writer output
  * @param {object} dp possibilities of the data
- * @param {Map<number, {rarity: number, tags: string[]}>} pets
  */
-function checkIntroVariants(report, out, dp, pets) {
+function checkIntroVariants(report, out, dp) {
 	const left = new Set();
 	for (const [name, possibility] of entriesOf(dp)) {
 		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
@@ -682,25 +695,16 @@ function checkIntroVariants(report, out, dp, pets) {
 				report.errors.push(`data.${name}.${outcome}: removeIntroVariant must be true, on an outcome that requires the intro variant it removes`);
 				continue;
 			}
-			// The removal as the player meets it on an occurrence that shows the trace, under the level its possibility asks for
-			const shown = Object.fromEntries(entriesOf(req).filter(([key]) => key !== "introVariant"));
-			const minLevel = get(getOrEmpty(possibility, "condition"), "level");
-			if (minLevel !== null) {
-				shown.level = { ...getOrEmpty(shown, "level"), min: Math.max(get(getOrEmpty(shown, "level"), "min", minLevel), minLevel) };
-			}
-			removers.set(req.introVariant, [...removers.get(req.introVariant) ?? [], { ...x, requirements: shown }]);
+			removers.set(req.introVariant, [...removers.get(req.introVariant) ?? [], { path: `${name}.${outcome}`, closing: closingRequirements(req) }]);
 		}
 	}
 	for (const variant of left) {
 		if (!removers.has(variant)) {
 			report.errors.push(`introVariants.${variant}: no outcome removes this trace, it would stay forever: add one that shows how it disappears (removeIntroVariant)`);
 		}
-		else {
-			// A removal reserved to a state the player can leave for good (a level below a bound, a cooking level) would leave them the trace forever
-			const gap = checkCoverage(`introVariants.${variant}`, removers.get(variant), pets);
-			if (gap) {
-				report.errors.push(`${gap}: no outcome removes this trace for this player, who would keep it forever`);
-			}
+		else if (removers.get(variant).every(remover => remover.closing.length > 0)) {
+			const closing = removers.get(variant).map(remover => `${remover.path}: ${remover.closing.join(", ")}`).join("; ");
+			report.errors.push(`introVariants.${variant}: every outcome that removes this trace can close for good (${closing}), a player past these bounds would keep it forever`);
 		}
 	}
 }

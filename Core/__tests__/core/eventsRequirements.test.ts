@@ -35,7 +35,6 @@ interface OutcomeRequirements {
 
 interface Outcome {
 	requirements?: OutcomeRequirements;
-	condition?: { canAcceptPet?: boolean };
 	consumeMaterials?: { quantity: number } | { quantity: number }[];
 	useBed?: boolean;
 	introVariant?: string;
@@ -43,7 +42,6 @@ interface Outcome {
 }
 
 interface Possibility {
-	condition?: { level?: number; canAcceptPet?: boolean };
 	outcomes?: Record<string, Outcome>;
 }
 
@@ -208,14 +206,6 @@ function buildDimensions(outcomes: Outcome[]): Dimension[] {
 		accepts: o => o.requirements?.campaignCurrentMissionId === undefined
 	});
 
-	// A player with a pet and no room in their guild shelter cannot take another one
-	dimensions.push({
-		name: 'canAcceptPet',
-		values: [true, false],
-		constrains: o => o.condition?.canAcceptPet === true,
-		accepts: (o, value) => o.condition?.canAcceptPet !== true || value as boolean
-	});
-
 	return dimensions.filter(d => outcomes.some(d.constrains) || d.name === 'level');
 }
 
@@ -245,20 +235,16 @@ function findProfileWithoutOutcome(candidates: Outcome[], dimensions: Dimension[
 }
 
 /**
- * The outcome as the player meets it on an occurrence that shows its intro variant:
- * the variant requirement is met, and the condition of its possibility applies to it
+ * The requirements of an outcome that can close for good: the level and the cooking level only go up, and the
+ * class stats grow with the level, so a ceiling on them ends up out of reach; a campaign mission never comes back.
+ * Every other requirement (money, karma, health, energy, pet, class, equipment, materials, badges) is a state the player can reach again
  */
-function asShownWithPossibility(outcome: Outcome, possibility: Possibility): Outcome {
-	const requirements = { ...outcome.requirements, introVariant: undefined };
-	const minLevel = possibility.condition?.level;
-	if (minLevel !== undefined) {
-		requirements.level = { ...requirements.level, min: Math.max(requirements.level?.min ?? minLevel, minLevel) };
-	}
-	return {
-		...outcome,
-		requirements,
-		condition: { canAcceptPet: outcome.condition?.canAcceptPet === true || possibility.condition?.canAcceptPet === true }
-	};
+function requirementsThatCanCloseForGood(outcome: Outcome): string[] {
+	const req = outcome.requirements ?? {};
+	return [
+		...(['level', 'cookingLevel', 'attack', 'defense', 'speed'] as const).filter(key => req[key]?.max !== undefined).map(key => `${key} max ${req[key]?.max}`),
+		...req.campaignCurrentMissionId !== undefined ? [`campaign mission ${req.campaignCurrentMissionId}`] : []
+	];
 }
 
 describe('Event requirements validation', () => {
@@ -299,14 +285,15 @@ describe('Event requirements validation', () => {
 				.filter((trace): trace is string => trace !== undefined));
 			for (const trace of traces) {
 				it(`trace '${trace}' can always be removed, whatever the player becomes`, () => {
-					const removers = Object.values(possibilities).flatMap(possibility => Object.values(possibility.outcomes || {})
-						.filter(outcome => outcome.removeIntroVariant === true && outcome.requirements?.introVariant === trace)
-						.map(outcome => asShownWithPossibility(outcome, possibility)));
+					const removers = Object.entries(possibilities).flatMap(([possibilityName, possibility]) => Object.entries(possibility.outcomes || {})
+						.filter(([, outcome]) => outcome.removeIntroVariant === true && outcome.requirements?.introVariant === trace)
+						.map(([outcomeId, outcome]) => ({ path: `${possibilityName}.${outcomeId}`, closing: requirementsThatCanCloseForGood(outcome) })));
 					expect(removers.length, `no outcome removes the trace ${trace}: it would stay forever`).toBeGreaterThan(0);
 
-					// A removal reserved to a state the player can leave for good (a level below a bound, a cooking level, a campaign mission) would leave them the trace forever
-					const gap = findProfileWithoutOutcome(removers, buildDimensions(removers), 0, {});
-					expect(gap, `no outcome removes the trace ${trace} for the player profile ${JSON.stringify(gap)}: they would keep it forever`).toBeNull();
+					// A removal may ask the player to change (earn money, take a pet), but one of them must stay within reach whatever they become
+					expect(removers.some(remover => remover.closing.length === 0),
+						`every outcome that removes the trace ${trace} can close for good (${removers.map(remover => `${remover.path}: ${remover.closing.join(", ")}`).join("; ")}): `
+						+ "a player past these bounds would keep it forever").toBe(true);
 				});
 			}
 		});
