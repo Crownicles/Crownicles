@@ -359,6 +359,62 @@ describe("Campaign.completeCampaignMissions", () => {
 		});
 	});
 
+	describe("isCurrentMissionCompleted: campaign slot completed outside of a mission update (#5201)", () => {
+		it("recognizes the current campaign mission once completed", () => {
+			const campaign = createMockCampaignSlot({
+				missionId: "earnMoney", numberDone: 500, missionObjective: 500
+			});
+
+			expect(Campaign.isCurrentMissionCompleted(campaign, createMockMissionInfo({
+				campaignBlob: "100", campaignProgression: 2
+			}))).toBe(true);
+		});
+
+		it("ignores the current campaign mission while it is not completed", () => {
+			const campaign = createMockCampaignSlot({
+				missionId: "earnMoney", numberDone: 499, missionObjective: 500
+			});
+
+			expect(Campaign.isCurrentMissionCompleted(campaign, createMockMissionInfo({
+				campaignBlob: "100", campaignProgression: 2
+			}))).toBe(false);
+		});
+
+		it("ignores a player without campaign slot", () => {
+			expect(Campaign.isCurrentMissionCompleted(undefined, createMockMissionInfo())).toBe(false);
+		});
+
+		it("ignores the last mission, still completed in its slot once the campaign is finished", () => {
+			const campaign = createMockCampaignSlot({
+				missionId: "findItem", missionVariant: 1, numberDone: 3, missionObjective: 3
+			});
+
+			expect(Campaign.isCurrentMissionCompleted(campaign, createMockMissionInfo({
+				campaignBlob: "111", campaignProgression: 0
+			}))).toBe(false);
+		});
+
+		it("ignores a stale completed slot which is not the current campaign mission", () => {
+			const campaign = createMockCampaignSlot({
+				missionId: "findItem", missionVariant: 1, numberDone: 3, missionObjective: 3
+			});
+
+			expect(Campaign.isCurrentMissionCompleted(campaign, createMockMissionInfo({
+				campaignBlob: "100", campaignProgression: 2
+			}))).toBe(false);
+		});
+
+		it("ignores a stale completed slot of the same mission with another variant", () => {
+			const campaign = createMockCampaignSlot({
+				missionId: "earnMoney", missionVariant: 1, numberDone: 500, missionObjective: 500
+			});
+
+			expect(Campaign.isCurrentMissionCompleted(campaign, createMockMissionInfo({
+				campaignBlob: "100", campaignProgression: 2
+			}))).toBe(false);
+		});
+	});
+
 	describe("Edge cases", () => {
 		it("should correctly handle completedCampaign=true when all campaign missions are already done", async () => {
 			const campaign = createMockCampaignSlot({

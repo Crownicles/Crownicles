@@ -7,22 +7,31 @@ import {
 } from "../_coreSetup";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import type { MissionSlot as MissionSlotType } from "../../src/core/database/game/models/MissionSlot";
+import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
 import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
 
 type CrowniclesDailyModule = typeof import("../../src/core/bot/cronJobs/CrowniclesDaily");
+type MissionsControllerModule = typeof import("../../src/core/missions/MissionsController");
+type CampaignDataModule = typeof import("../../src/data/Campaign");
 
 describe("daily max tokens mission catch-up", () => {
 	let env: CoreTestEnvironment;
 	let Player: ModelStatic<PlayerType>;
 	let MissionSlot: ModelStatic<MissionSlotType>;
+	let PlayerMissionsInfo: ModelStatic<PlayerMissionsInfoType>;
 	let CrowniclesDaily: CrowniclesDailyModule["CrowniclesDaily"];
+	let MissionsController: MissionsControllerModule["MissionsController"];
+	let CampaignData: CampaignDataModule["CampaignData"];
 
 	beforeAll(async () => {
 		env = await setupCoreForTests("dailymaxtokens");
 		const models = env.crownicles.gameDatabase.sequelize.models;
 		Player = models.Player as ModelStatic<PlayerType>;
 		MissionSlot = models.MissionSlot as ModelStatic<MissionSlotType>;
+		PlayerMissionsInfo = models.PlayerMissionsInfo as ModelStatic<PlayerMissionsInfoType>;
 		CrowniclesDaily = loadProductionModule<CrowniclesDailyModule>("core/bot/cronJobs/CrowniclesDaily").CrowniclesDaily;
+		MissionsController = loadProductionModule<MissionsControllerModule>("core/missions/MissionsController").MissionsController;
+		CampaignData = loadProductionModule<CampaignDataModule>("data/Campaign").CampaignData;
 	});
 
 	afterAll(async () => {
@@ -33,6 +42,9 @@ describe("daily max tokens mission catch-up", () => {
 		await env.crownicles.gameDatabase.sequelize.query("SET FOREIGN_KEY_CHECKS = 0");
 		try {
 			await MissionSlot.destroy({
+				truncate: true, force: true
+			});
+			await PlayerMissionsInfo.destroy({
 				truncate: true, force: true
 			});
 			await Player.destroy({
@@ -89,6 +101,54 @@ describe("daily max tokens mission catch-up", () => {
 
 		await slot.reload();
 		expect(slot.numberDone).toBe(1);
+	});
+
+	it("lets the next mission update reward the campaign mission it completed and hand out the next one (#5201)", async () => {
+		const missions = CampaignData.getMissions();
+		const maxTokensIndex = missions.findIndex(mission => mission.missionId === "maxTokensReached");
+		const maxTokensMission = missions[maxTokensIndex];
+		const created = await Player.create({
+			keycloakId: "maxtokens-campaign-advance", tokens: TokensConstants.MAX
+		});
+		await PlayerMissionsInfo.create({
+			playerId: created.id,
+			campaignBlob: "1".repeat(maxTokensIndex).padEnd(missions.length, "0"),
+			campaignProgression: maxTokensIndex + 1
+		});
+		await MissionSlot.create({
+			playerId: created.id,
+			missionId: maxTokensMission.missionId,
+			missionVariant: maxTokensMission.missionVariant,
+			missionObjective: maxTokensMission.missionObjective,
+			numberDone: 0,
+			expiresAt: null,
+			gemsToWin: maxTokensMission.gemsToWin,
+			xpToWin: maxTokensMission.xpToWin,
+			pointsToWin: 0,
+			moneyToWin: maxTokensMission.moneyToWin
+		});
+
+		await CrowniclesDaily.maxTokensReachedMissions();
+		// Any action updates the missions, opening /missions included
+		const player = await Player.findOne({
+			where: { id: created.id }, rejectOnEmpty: true
+		});
+		await MissionsController.update(player, [], { missionId: "commandMission" });
+
+		const missionInfo = await PlayerMissionsInfo.findOne({
+			where: { playerId: created.id }, rejectOnEmpty: true
+		});
+		expect(missionInfo.campaignBlob[maxTokensIndex]).toBe("1");
+		expect(missionInfo.campaignProgression).toBeGreaterThan(maxTokensIndex + 1);
+		expect(missionInfo.gems).toBeGreaterThanOrEqual(maxTokensMission.gemsToWin);
+		const campaignSlot = await MissionSlot.findOne({
+			where: {
+				playerId: created.id, expiresAt: null
+			},
+			rejectOnEmpty: true
+		});
+		expect(campaignSlot.missionId).toBe(missions[missionInfo.campaignProgression - 1].missionId);
+		expect(campaignSlot.isCompleted()).toBe(false);
 	});
 
 	it("does not revive an expired mission", async () => {

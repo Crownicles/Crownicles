@@ -33,6 +33,7 @@ import {
 	Mission, MissionDataController
 } from "../../../src/data/Mission";
 import { MissionDifficulty } from "../../../src/core/missions/MissionDifficulty";
+import { CampaignData } from "../../../src/data/Campaign";
 import {
 	buildDailyMission, buildMissionInfo, buildMissionSlot, buildPlayer, completedPackets, DAY_MS, expiredPackets, KEYCLOAK_ID, MONEY_BLESSING_MULTIPLIER, PLAYER_ID, SCORE_MULTIPLIER, setupMissionsControllerHarness
 } from "./MissionsControllerFixture";
@@ -516,6 +517,32 @@ describe("MissionsController", () => {
 			await MissionsController.update(buildPlayer(), [], { missionId: "earnMoney" });
 
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(false, harness.locked.player, harness.locked.missionInfo);
+		});
+
+		it("rewards the current campaign mission completed outside of a mission update and shows the next one (#5201)", async () => {
+			vi.spyOn(CampaignData, "getMissions").mockReturnValue([{
+				missionId: "maxTokensReached", missionVariant: 0, missionObjective: 1, gemsToWin: 3, xpToWin: 150, moneyToWin: 0
+			}]);
+			// Completed by the daily job, which writes the slot without any mission update
+			const campaign = secondaryMission(2, {
+				missionId: "maxTokensReached", missionVariant: 0, numberDone: 1, expiresAt: null
+			});
+			harness.missionSlots = [secondaryMission(1, { missionObjective: 5 }), campaign];
+			harness.campaignMissions = [{
+				...campaign.toJSON(), missionType: MissionType.CAMPAIGN
+			} as CompletedMission];
+			harness.campaignSlot = buildMissionSlot({
+				missionId: "earnXP", missionObjective: 50, expiresAt: null
+			});
+			harness.locked.missionInfo.campaignProgression = 1;
+			const response: CrowniclesPacket[] = [];
+
+			await MissionsController.update(buildPlayer(), response, { missionId: "commandMission" });
+
+			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(true, harness.locked.player, harness.locked.missionInfo);
+			const [packet] = completedPackets(response);
+			expect(packet.missions.map(mission => mission.missionId)).toEqual(["maxTokensReached"]);
+			expect(packet.nextCampaignMission?.missionId).toBe("earnXP");
 		});
 
 		it("does not look for a next campaign mission when only secondary missions are completed", async () => {

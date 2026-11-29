@@ -129,7 +129,7 @@ export class CrowniclesDaily {
 	 * The daily grant above is a bulk SQL update, so it bypasses `Player.addTokens` and never
 	 * notifies the mission system: a player pushed to the cap by that grant would otherwise
 	 * stay stuck at 0/1. The reward itself is handed out by the regular completion check, on
-	 * the player's next mission update.
+	 * the player's next mission update, the campaign included (`Campaign.isCurrentMissionCompleted`).
 	 */
 	static async maxTokensReachedMissions(): Promise<void> {
 		/*
