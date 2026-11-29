@@ -174,15 +174,6 @@
         },
         "5": {
           "requirements": {
-            "attack": {
-              "min": 700
-            }
-          },
-          "randomItem": {},
-          "karma": 5
-        },
-        "6": {
-          "requirements": {
             "karma": {
               "min": 50
             }
@@ -192,7 +183,7 @@
           "lostTime": 30,
           "karma": 5
         },
-        "7": {
+        "6": {
           "requirements": {
             "level": {
               "min": 20,
@@ -216,7 +207,7 @@
             }
           }
         },
-        "8": {
+        "7": {
           "requirements": {
             "level": {
               "min": 90
@@ -240,7 +231,7 @@
             }
           }
         },
-        "9": {
+        "8": {
           "requirements": {
             "energyPercent": {
               "max": 39
@@ -251,7 +242,7 @@
           "money": -150,
           "karma": 3
         },
-        "10": {
+        "9": {
           "requirements": {
             "attack": {
               "min": 600

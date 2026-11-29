@@ -795,20 +795,19 @@
           "2": "Au dernier moment, le garde se retourne et dégaine. Vous tentez de parer, mais sa lame vous ouvre le flanc, et vous vous effondrez contre le mur. Des passants s'arrêtent à l'entrée de la ruelle, et le garde prend la fuite avec la bourse. La femme a disparu dans la confusion.",
           "3": "Le garde se retourne et riposte. Vous prenez le coup sur l'avant-bras plutôt qu'au corps, mais la lame vous entaille. Des passants approchent, et il file avec la bourse pendant que la femme s'échappe de son côté. Vous quittez la ruelle en serrant votre bras.",
           "4": "Le garde se retourne et frappe, mais sa lame glisse sur votre armure sans l'entamer. Avant qu'il retrouve son équilibre, vous lui arrachez la bourse et le repoussez jusqu'au bout de la ruelle, où il détale. La femme récupère son argent et vous glisse quelques pièces.",
-          "5": "Vous arrivez dans son dos et l'assommez d'un seul coup. La femme reprend sa bourse, puis ramasse un objet tombé de la ceinture du garde : il le lui avait pris aussi. Elle vous l'offre pour vous remercier et file avant qu'il se réveille.",
-          "6": "Vous ceinturez le garde par-derrière. Une marchande vous reconnaît et appelle ses voisins pour vous aider à le retenir. La femme explique le vol à la patrouille qui arrive, et vous accompagnez les gardes au poste, où le sergent vous remercie de quelques pièces.",
-          "7": "Le garde vous entend approcher et se retourne. Il laisse la femme pour tirer son épée, et elle se recroqueville contre le mur pendant qu'il avance vers vous, la lame levée.",
-          "8": "Le garde vous entend venir, pivote et bloque votre coup de son bouclier, d'un geste net. Il laisse la femme, tire son épée et avance sur vous sans vous laisser reprendre votre élan.",
-          "9": "Vous vous jetez sur le garde, mais la fatigue vous rattrape : vos bras retombent avant de pouvoir le retenir. Il vous repousse, vous frappe jusqu'à vous laisser au sol, puis fouille votre bourse avant de partir. Quand vous vous relevez, quelques pièces manquent, et la femme a disparu.",
-          "10": "Vous vous ruez sur le garde et lui assénez un coup en pleine mâchoire. Vous n'avez pas dosé votre force : il s'effondre sur les pavés et hurle de douleur. La femme pousse un cri, ramasse sa bourse et s'enfuit. Sous les regards méfiants des passants, vous vous éclipsez à votre tour."
+          "5": "Vous ceinturez le garde par-derrière. Une marchande vous reconnaît et appelle ses voisins pour vous aider à le retenir. La femme explique le vol à la patrouille qui arrive, et vous accompagnez les gardes au poste, où le sergent vous remercie de quelques pièces.",
+          "6": "Le garde vous entend approcher et se retourne. Il laisse la femme pour tirer son épée, et elle se recroqueville contre le mur pendant qu'il avance vers vous, la lame levée.",
+          "7": "Le garde vous entend venir, pivote et bloque votre coup de son bouclier, d'un geste net. Il laisse la femme, tire son épée et avance sur vous sans vous laisser reprendre votre élan.",
+          "8": "Vous vous jetez sur le garde, mais la fatigue vous rattrape : vos bras retombent avant de pouvoir le retenir. Il vous repousse, vous frappe jusqu'à vous mettre au sol, puis fouille votre bourse avant de partir.",
+          "9": "Vous vous ruez sur le garde et lui assénez un coup en pleine mâchoire. Vous n'avez pas dosé votre force : il s'effondre sur les pavés et hurle de douleur. La femme pousse un cri, ramasse sa bourse et s'enfuit. Sous les regards méfiants des passants, vous vous éclipsez à votre tour."
         },
         "fights": {
-          "7": {
+          "6": {
             "won": "Le garde lâche son épée et se rend. Vous lui faites rendre la bourse à la femme, puis le conduisez au poste, où le sergent vous remercie de quelques pièces.",
             "lost": "Le garde vous frappe au ventre du pommeau de son épée, et vous tombez à genoux, le souffle coupé. Il prend quelques pièces dans vos poches en guise d'amende et repart avec la bourse de la femme."
           },
-          "8": {
-            "won": "Le garde finit par poser un genou à terre et vous tend son épée. Vous lui faites rendre la bourse et le remettez à une patrouille. Au poste, le sergent vous remercie de quelques pièces, et la femme vous offre un objet avant de reprendre son chemin.",
+          "7": {
+            "won": "Le garde finit par poser un genou à terre et lâcher son épée. Vous lui faites rendre la bourse, et une patrouille attirée par le bruit du combat l'emmène. Le sergent qui la commande vous remercie de quelques pièces, et la femme vous offre un objet avant de reprendre son chemin.",
             "lost": "Un coup au flanc vous plie en deux, et le garde vous renverse sur les pavés. Il se sert dans votre bourse, vous menace de la prison si vous parlez de lui et repart d'un pas tranquille, l'argent de la femme à la ceinture."
           }
         }
