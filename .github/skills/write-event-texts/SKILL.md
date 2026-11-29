@@ -319,7 +319,7 @@ L'échelle est calée sur les 130 joueurs réguliers en production, c'est-à-dir
   - *Argent du joueur* : un achat exige la somme et garde une issue gratuite pour le joueur fauché ; une perte subie n'en a pas besoin.
   - *Badges* : seulement ceux de la fiction, montrés comme le karma.
   - *Combats* : un choix par event au plus, un niveau fixe qui change selon l'adversaire, `energyPercent` `min` 40 et une issue « fatigué » `max` 39.
-  - *Une issue qui laisse une trace* : `introVariant` change l'intro des visites suivantes jusqu'à ce qu'une issue la retire en jeu (`removeIntroVariant`, au moins une par trace), `requirements.introVariant` et `excludedIntroVariants` réservent ou masquent une issue selon la variante affichée.
+  - *Une issue qui laisse une trace* : `introVariant` change l'intro des visites suivantes jusqu'à ce qu'une issue la retire en jeu (`removeIntroVariant`, au moins une par trace), `requirements.introVariant` et `excludedIntroVariants` réservent ou masquent une issue selon la variante affichée. Un autre event peut lire la trace (`requirements.traces` et `excludedTraces`), sans jamais la poser ni la retirer : seul l'event qui la laisse la retire.
 - **Karma.**
   - Il part de 0 et n'est pas encore en production.
   - Les seuils sont `min` 0, 50, 80 ou 100, et `max` -30 ou -50.

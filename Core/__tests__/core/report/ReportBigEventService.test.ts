@@ -98,6 +98,7 @@ import {
 import { MapLink } from "../../../src/data/MapLink";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { asPlayer } from "../ModelStubs";
+import { EventTraces } from "../../../src/data/events/EventTraces";
 
 const context = { keycloakId: "explorer" } as PacketContext;
 const MINUTE = 60_000;
@@ -147,7 +148,8 @@ function bigEvent(id: number, possibilities: Record<string, { outcomes: Record<s
 		id,
 		tags,
 		getPossibilities: () => Promise.resolve(Object.entries(possibilities)),
-		getIntroVariant: () => Promise.resolve(undefined)
+		getIntroVariant: () => Promise.resolve(undefined),
+		getTraces: () => Promise.resolve(EventTraces.NONE)
 	} as unknown as BigEvent; // Only the fields read by the report, the data class needs a resource file
 }
 
@@ -324,7 +326,7 @@ describe("doRandomBigEvent", () => {
 
 		it("should keep the intro variant this occurrence shows until an outcome removes it", async () => {
 			const guardEvent = bigEvent(20, { skip: { outcomes: { 0: {} } }, end: { outcomes: { 0: {} } } });
-			vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
+			vi.spyOn(guardEvent, "getTraces").mockResolvedValue(new EventTraces("newRecruit"));
 			await startBigEvent(guardEvent);
 
 			await choose("skip");
@@ -339,7 +341,7 @@ describe("doRandomBigEvent", () => {
 				skip: { outcomes: { 5: { requirements: { introVariant: "newRecruit" }, removeIntroVariant: true } } },
 				end: { outcomes: { 0: {} } }
 			});
-			vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
+			vi.spyOn(guardEvent, "getTraces").mockResolvedValue(new EventTraces("newRecruit"));
 			await startBigEvent(guardEvent);
 
 			await choose("skip");
@@ -349,15 +351,36 @@ describe("doRandomBigEvent", () => {
 			});
 		});
 
-		it("should draw the outcome among those allowed by the intro variant this occurrence shows", async () => {
-			const outcomes = { 0: {}, 4: { requirements: { introVariant: "newRecruit" } } };
-			const guardEvent = bigEvent(20, { end: { outcomes } });
-			vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
-			await startBigEvent(guardEvent);
+		it("should draw the outcome among those allowed by the traces the player carries for this occurrence", async () => {
+			const outcomes = { 0: {}, 4: { requirements: { traces: [{ eventId: 28, introVariant: "amulet" }] } } };
+			const readerEvent = bigEvent(43, { end: { outcomes } });
+			const traces = new EventTraces(undefined, new Map([[28, "amulet"]]));
+			vi.spyOn(readerEvent, "getTraces").mockResolvedValue(traces);
+			await startBigEvent(readerEvent);
 
 			await choose(null);
 
-			expect(getValidOutcomesForPlayer).toHaveBeenLastCalledWith(outcomes, row, "newRecruit");
+			expect(readerEvent.getTraces).toHaveBeenCalledWith(row);
+			expect(getValidOutcomesForPlayer).toHaveBeenLastCalledWith(outcomes, row, traces);
+		});
+
+		it("should fail loudly when the player answers with a possibility the event does not offer him", async () => {
+			await startBigEvent(bigEvent(5, { north: { outcomes: { a: {} } } }));
+
+			await expect(choose("south")).rejects.toThrow("The big event 5 has no possibility south for the player");
+			expect(applyPossibilityOutcome).not.toHaveBeenCalled();
+		});
+
+		it("should never leave or remove the trace of another event", async () => {
+			const readerEvent = bigEvent(43, { end: { outcomes: { 4: { requirements: { traces: [{ eventId: 28, introVariant: "amulet" }] } } } } });
+			vi.spyOn(readerEvent, "getTraces").mockResolvedValue(new EventTraces(undefined, new Map([[28, "amulet"]])));
+			await startBigEvent(readerEvent);
+
+			await choose(null);
+
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 43, "end", {
+				id: "4", introVariant: undefined
+			});
 		});
 
 		it("should apply a random valid outcome of the chosen possibility under the player and missions lock", async () => {

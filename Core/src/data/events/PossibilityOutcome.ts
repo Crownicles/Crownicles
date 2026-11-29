@@ -34,6 +34,7 @@ import {
 	isOutcomeValidForPlayer, OutcomeRequirements
 } from "./OutcomeRequirements";
 import { OutcomeFight } from "./OutcomeFight";
+import { EventTraces } from "./EventTraces";
 
 async function applyOutcomeScore(outcome: PossibilityOutcome, time: number, player: Player, response: CrowniclesPacket[]): Promise<number> {
 	const scoreChange = TravelTime.timeTravelledToScore(minutesToMilliseconds(asMinutes(time)))
@@ -596,18 +597,18 @@ export function getIntroVariantAfterOutcome(outcome: PossibilityOutcome, shownIn
  * Get the valid outcomes for a player based on their requirements and the player state
  * @param outcomes - The outcomes to filter
  * @param player - The player to check the outcomes against
- * @param shownIntroVariant - The intro variant this occurrence of the event shows, if any
+ * @param traces - The traces the player carries, as read by this occurrence of the event
  */
 export async function getValidOutcomesForPlayer(
 	outcomes: { [key: string]: PossibilityOutcome },
 	player: Player,
-	shownIntroVariant?: string
+	traces: EventTraces = EventTraces.NONE
 ): Promise<[string, PossibilityOutcome][]> {
 	const playerActiveObjects: PlayerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 	const validOutcomes: [string, PossibilityOutcome][] = [];
 
 	for (const [key, outcome] of Object.entries(outcomes)) {
-		if (await isOutcomeValidForPlayer(outcome, player, playerActiveObjects, shownIntroVariant)) {
+		if (await isOutcomeValidForPlayer(outcome, player, playerActiveObjects, traces)) {
 			validOutcomes.push([key, outcome]);
 		}
 	}

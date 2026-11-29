@@ -19,6 +19,9 @@ import {
 import {
 	countMatchingMaterials, getMaterialQuantities, OutcomeMaterialConsumption, OutcomeMaterialFilter
 } from "./OutcomeMaterials";
+import {
+	EventTraceReference, EventTraces
+} from "./EventTraces";
 
 /**
  * Enchantment carried by one of the player's equipped weapon and armor
@@ -113,6 +116,17 @@ export type OutcomeRequirements = {
 	 * a trace gives the usual intro back the next time instead of leaving the same trace again
 	 */
 	excludedIntroVariants?: string[];
+
+	/**
+	 * The player carries every one of these traces of other events (the trace of the event itself is `introVariant`).
+	 * The event only reads them: their own event alone leaves and removes them
+	 */
+	traces?: EventTraceReference[];
+
+	/**
+	 * The outcome is hidden when the player carries one of these traces of other events
+	 */
+	excludedTraces?: EventTraceReference[];
 };
 
 /**
@@ -120,7 +134,7 @@ export type OutcomeRequirements = {
  * @param outcome - The outcome requirements and consumed materials
  * @param player - The player to check the outcome against
  * @param playerActiveObjects - The player's active objects, used to calculate stats
- * @param shownIntroVariant - The intro variant this occurrence of the event shows, if any
+ * @param traces - The traces the player carries, as read by this occurrence of the event
  */
 export async function isOutcomeValidForPlayer(
 	outcome: {
@@ -128,7 +142,7 @@ export async function isOutcomeValidForPlayer(
 	},
 	player: Player,
 	playerActiveObjects: PlayerActiveObjects,
-	shownIntroVariant?: string
+	traces: EventTraces = EventTraces.NONE
 ): Promise<boolean> {
 	if (outcome.useBed && getNextBedAvailableAt(player.lastBedUsedAt, new Date()) !== null) {
 		return false;
@@ -143,15 +157,20 @@ export async function isOutcomeValidForPlayer(
 		return true;
 	}
 
-	if (req.introVariant !== undefined && req.introVariant !== shownIntroVariant) {
-		return false;
-	}
-	if (shownIntroVariant !== undefined && req.excludedIntroVariants?.includes(shownIntroVariant)) {
-		return false;
-	}
-
-	return areStatRequirementsValid(req, player, playerActiveObjects)
+	return areTraceRequirementsValid(req, traces)
+		&& areStatRequirementsValid(req, player, playerActiveObjects)
 		&& await areProgressionRequirementsValid(req, player);
+}
+
+/**
+ * Check the traces the requirements ask for or exclude: the one of the event itself, shown by its intro, and those of other events
+ */
+function areTraceRequirementsValid(req: OutcomeRequirements, traces: EventTraces): boolean {
+	const shown = traces.shownIntroVariant;
+	return (req.introVariant === undefined || req.introVariant === shown)
+		&& (shown === undefined || !req.excludedIntroVariants?.includes(shown))
+		&& (req.traces ?? []).every(trace => traces.carries(trace))
+		&& !(req.excludedTraces ?? []).some(trace => traces.carries(trace));
 }
 
 /**

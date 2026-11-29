@@ -15,6 +15,7 @@ import { Badge } from "../../../../Lib/src/types/Badge";
 import { PetExpeditions } from "../../../src/core/database/game/models/PetExpedition";
 import { PlayerTalismansManager } from "../../../src/core/database/game/models/PlayerTalismans";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
+import { EventTraces } from "../../../src/data/events/EventTraces";
 
 // Mock des dépendances
 vi.mock("../../../src/core/database/game/models/PlayerMissionsInfo");
@@ -124,14 +125,14 @@ describe("PossibilityOutcome Requirements", () => {
 		};
 
 		it("should only allow the outcome when this occurrence of the event shows the variant", async () => {
-			const valid = await getValidOutcomesForPlayer({ trace }, mockPlayer as Player, "newRecruit");
+			const valid = await getValidOutcomesForPlayer({ trace }, mockPlayer as Player, new EventTraces("newRecruit"));
 
 			expect(valid.map(([key]) => key)).toEqual(["trace"]);
 		});
 
 		it("should hide the outcome without the variant, or with another one", async () => {
 			await expect(getValidOutcomesForPlayer({ trace }, mockPlayer as Player)).resolves.toEqual([]);
-			await expect(getValidOutcomesForPlayer({ trace }, mockPlayer as Player, "otherVariant")).resolves.toEqual([]);
+			await expect(getValidOutcomesForPlayer({ trace }, mockPlayer as Player, new EventTraces("otherVariant"))).resolves.toEqual([]);
 		});
 
 		it("should hide the outcome that leaves the trace while the intro shows its variant, and only then", async () => {
@@ -139,9 +140,48 @@ describe("PossibilityOutcome Requirements", () => {
 				requirements: { excludedIntroVariants: ["newRecruit"] }, introVariant: "newRecruit"
 			};
 
-			await expect(getValidOutcomesForPlayer({ leavesTrace }, mockPlayer as Player, "newRecruit")).resolves.toEqual([]);
+			await expect(getValidOutcomesForPlayer({ leavesTrace }, mockPlayer as Player, new EventTraces("newRecruit"))).resolves.toEqual([]);
 			await expect(getValidOutcomesForPlayer({ leavesTrace }, mockPlayer as Player)).resolves.toHaveLength(1);
-			await expect(getValidOutcomesForPlayer({ leavesTrace }, mockPlayer as Player, "otherVariant")).resolves.toHaveLength(1);
+			await expect(getValidOutcomesForPlayer({ leavesTrace }, mockPlayer as Player, new EventTraces("otherVariant"))).resolves.toHaveLength(1);
+		});
+
+		it("should not take the trace of another event for the one this occurrence shows", async () => {
+			const carriesAmulet = new EventTraces(undefined, new Map([[28, "newRecruit"]]));
+
+			await expect(getValidOutcomesForPlayer({ trace }, mockPlayer as Player, carriesAmulet)).resolves.toEqual([]);
+		});
+	});
+
+	describe("Trace of another event requirement", () => {
+		const amulet = { eventId: 28, introVariant: "amulet" };
+		const outcomesReadingTheAmulet: { [key: string]: PossibilityOutcome } = {
+			noticed: { requirements: { traces: [amulet] }, money: 50 },
+			unnoticed: { requirements: { excludedTraces: [amulet] } }
+		};
+		const validKeys = async (traces?: EventTraces): Promise<string[]> =>
+			(await getValidOutcomesForPlayer(outcomesReadingTheAmulet, mockPlayer as Player, traces)).map(([key]) => key);
+
+		it("should allow the outcome that asks for the trace, and hide the one that excludes it, when the player carries it", async () => {
+			await expect(validKeys(new EventTraces(undefined, new Map([[28, "amulet"]])))).resolves.toEqual(["noticed"]);
+		});
+
+		it("should do the reverse when the player carries no trace of the event", async () => {
+			await expect(validKeys()).resolves.toEqual(["unnoticed"]);
+		});
+
+		it("should read the trace of the named event only, with the named variant only", async () => {
+			await expect(validKeys(new EventTraces(undefined, new Map([[28, "otherVariant"]])))).resolves.toEqual(["unnoticed"]);
+			await expect(validKeys(new EventTraces(undefined, new Map([[20, "amulet"]])))).resolves.toEqual(["unnoticed"]);
+			await expect(validKeys(new EventTraces("amulet"))).resolves.toEqual(["unnoticed"]);
+		});
+
+		it("should ask for every listed trace", async () => {
+			const both = { requirements: { traces: [amulet, { eventId: 20, introVariant: "newRecruit" }] } };
+			const onlyAmulet = new EventTraces(undefined, new Map([[28, "amulet"]]));
+			const amuletAndRecruit = new EventTraces(undefined, new Map([[28, "amulet"], [20, "newRecruit"]]));
+
+			await expect(getValidOutcomesForPlayer({ both }, mockPlayer as Player, onlyAmulet)).resolves.toEqual([]);
+			await expect(getValidOutcomesForPlayer({ both }, mockPlayer as Player, amuletAndRecruit)).resolves.toHaveLength(1);
 		});
 	});
 

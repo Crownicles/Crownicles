@@ -8,6 +8,8 @@ import Player from "../core/database/game/models/Player";
 import { RandomUtils } from "../../../Lib/src/utils/RandomUtils";
 import { verifyPossibilityCondition } from "./events/PossibilityCondition";
 import { LogsReadRequests } from "../core/database/logs/LogsReadRequests";
+import { PossibilityOutcome } from "./events/PossibilityOutcome";
+import { EventTraces } from "./events/EventTraces";
 
 export class BigEvent extends Data<number> {
 	/**
@@ -47,18 +49,56 @@ export class BigEvent extends Data<number> {
 	 * @param player
 	 */
 	public async getIntroVariant(player: Player): Promise<string | undefined> {
-		const introVariants = new Set(Object.values(this.possibilities)
-			.flatMap(possibility => Object.values(possibility.outcomes).map(outcome => outcome.introVariant)));
-		introVariants.delete(undefined);
+		const leftIntroVariants = this.getLeftIntroVariants();
 
 		// Most events have no variant: they never read the logs
-		if (introVariants.size === 0) {
+		if (leftIntroVariants.size === 0) {
 			return undefined;
 		}
 
 		// A variant removed from the event since it was logged is ignored
 		const loggedVariant = await LogsReadRequests.getLastEventIntroVariant(player.keycloakId, this.id);
-		return loggedVariant && introVariants.has(loggedVariant) ? loggedVariant : undefined;
+		return loggedVariant && leftIntroVariants.has(loggedVariant) ? loggedVariant : undefined;
+	}
+
+	/**
+	 * The traces the player carries for this occurrence of the event: its own, which its intro shows, and the one of
+	 * each other event its outcomes read, as their own event keeps it
+	 * @param player
+	 */
+	public async getTraces(player: Player): Promise<EventTraces> {
+		const [shownIntroVariant, ...otherEventTraces] = await Promise.all([
+			this.getIntroVariant(player),
+			...this.getReadTraceEventIds().map(async eventId => {
+				// An event removed since the outcome was written leaves no trace, like a variant removed from its event
+				const trace = await BigEventDataController.instance.getById(eventId)?.getIntroVariant(player);
+				return [eventId, trace] as const;
+			})
+		]);
+		return new EventTraces(shownIntroVariant, new Map(otherEventTraces.filter((entry): entry is readonly [number, string] => entry[1] !== undefined)));
+	}
+
+	private getOutcomes(): PossibilityOutcome[] {
+		return Object.values(this.possibilities).flatMap(possibility => Object.values(possibility.outcomes));
+	}
+
+	/**
+	 * The intro variants the outcomes of this event leave: its traces
+	 */
+	private getLeftIntroVariants(): Set<string> {
+		return new Set(this.getOutcomes().map(outcome => outcome.introVariant)
+			.filter((variant): variant is string => variant !== undefined));
+	}
+
+	/**
+	 * The other events whose trace the outcomes of this event ask for or exclude
+	 */
+	private getReadTraceEventIds(): number[] {
+		return [
+			...new Set(this.getOutcomes()
+				.flatMap(outcome => [...outcome.requirements?.traces ?? [], ...outcome.requirements?.excludedTraces ?? []])
+				.map(trace => trace.eventId))
+		];
 	}
 }
 

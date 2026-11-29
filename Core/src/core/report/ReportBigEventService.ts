@@ -52,6 +52,7 @@ import {
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import PetEntity from "../database/game/models/PetEntity";
 import { getAvailablePetEntity } from "../../data/events/OutcomeRequirements";
+import { EventTraces } from "../../data/events/EventTraces";
 
 /**
  * Check all missions to check when you execute a big event
@@ -107,11 +108,11 @@ function handleFirstReportEnd(event: BigEvent, possibility: PossibilityEntry, fr
  * given player. Pure read of game data — safe outside the lock.
  * @param possibility
  * @param freshPlayer
- * @param shownIntroVariant - The intro variant this occurrence of the event shows, if any
+ * @param traces - The traces the player carries, as read by this occurrence of the event
  */
-async function pickRandomOutcome(possibility: PossibilityEntry, freshPlayer: Player, shownIntroVariant?: string): Promise<PossibilityOutcomeEntry> {
+async function pickRandomOutcome(possibility: PossibilityEntry, freshPlayer: Player, traces: EventTraces): Promise<PossibilityOutcomeEntry> {
 	const validOutcomes: PossibilityOutcomeEntry[] = [];
-	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, freshPlayer, shownIntroVariant)) {
+	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, freshPlayer, traces)) {
 		if (!outcome.condition || await verifyPossibilityOutcomeCondition(outcome.condition, freshPlayer)) {
 			validOutcomes.push([key, outcome]);
 		}
@@ -261,9 +262,9 @@ async function doPossibility(
 		return;
 	}
 
-	// This occurrence is only logged after its outcome: the variant read here is the one its intro showed
-	const shownIntroVariant = await event.getIntroVariant(freshPlayer);
-	const randomOutcome = await pickRandomOutcome(possibility, freshPlayer, shownIntroVariant);
+	// This occurrence is only logged after its outcome: the trace of the event read here is the one its intro showed
+	const traces = await event.getTraces(freshPlayer);
+	const randomOutcome = await pickRandomOutcome(possibility, freshPlayer, traces);
 
 	/*
 	 * Ensure the PlayerMissionsInfo row exists before we acquire the lock —
@@ -294,7 +295,7 @@ async function doPossibility(
 					randomOutcome,
 					time,
 					pet: lockedPet ?? null,
-					nextIntroVariant: getIntroVariantAfterOutcome(randomOutcome[1], shownIntroVariant)
+					nextIntroVariant: getIntroVariantAfterOutcome(randomOutcome[1], traces.shownIntroVariant)
 				},
 				context,
 				response
@@ -334,13 +335,13 @@ async function doEvent(event: BigEvent, player: Player, time: number, context: P
 	const endCallback: EndCallback = async (collector, response) => {
 		const reaction = collector.getFirstReaction();
 
-		if (!reaction) {
-			await doPossibility(event, possibilities.find(possibility => possibility[0] === "end")!, player, time, context, response);
+		// Without answer, the player gets the end possibility
+		const possibilityName = reaction ? (reaction.reaction.data as ReactionCollectorBigEventPossibilityReaction).name : "end";
+		const chosenPossibility = possibilities.find(possibility => possibility[0] === possibilityName);
+		if (!chosenPossibility) {
+			throw new Error(`The big event ${event.id} has no possibility ${possibilityName} for the player`);
 		}
-		else {
-			const reactionName = (reaction.reaction.data as ReactionCollectorBigEventPossibilityReaction).name;
-			await doPossibility(event, possibilities.find(possibility => possibility[0] === reactionName)!, player, time, context, response);
-		}
+		await doPossibility(event, chosenPossibility, player, time, context, response);
 	};
 
 	const packet = new ReactionCollectorInstance(

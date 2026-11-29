@@ -35,7 +35,7 @@ const OUTCOME_KEYS = new Set([
 ]);
 const FIGHT_CONSEQUENCE_KEYS = new Set(["money", "health", "experience", "effect", "lostTime", "randomItem"]);
 const REQ_RANGES = ["level", "karma", "health", "attack", "defense", "speed", "energyPercent", "money", "petRarity", "cookingLevel", "weaponLevel", "armorLevel"];
-const REQ_LISTS = ["validClassIds", "validPetTypeIds", "excludedPetTypeIds", "petTags", "weaponTags", "badges", "excludedIntroVariants"];
+const REQ_LISTS = ["validClassIds", "validPetTypeIds", "excludedPetTypeIds", "petTags", "weaponTags", "badges", "excludedIntroVariants", "traces", "excludedTraces"];
 const REQ_KEYS = new Set([...REQ_RANGES, ...REQ_LISTS, "campaignCurrentMissionId", "materials", "enchantment", "introVariant"]);
 const MATERIAL_FILTERS = new Set(["type", "rarity", "ids", "quantity"]);
 const MATERIAL_TYPES = new Set(["metal", "alloy", "nature", "spiritual", "magic", "leather", "rope", "poison", "explosive", "wood"]);
@@ -99,6 +99,26 @@ function loadWeaponTags() {
 function loadMonsters() {
 	return new Set(readdirSync(join(REPO_ROOT, "Core/resources/monsters")).filter(file => file.endsWith(".json"))
 		.map(file => basename(file, ".json")));
+}
+
+/**
+ * Traces each event leaves (the intro variants of its outcomes), read in Core/resources/events, then in the work directory
+ * for the events being rewritten
+ * @param {string} work work directory
+ * @returns {Map<number, Set<string>>}
+ */
+function loadEventTraces(work) {
+	const traces = new Map();
+	for (const directory of [join(REPO_ROOT, "Core/resources/events"), join(work, "out")]) {
+		for (const file of readdirSync(directory).filter(name => name.endsWith(".json"))) {
+			const json = readJson(join(directory, file));
+			const data = directory.endsWith("out") ? getOrEmpty(json, "data") : json;
+			traces.set(Number(basename(file, ".json")), new Set(entriesOf(get(data, "possibilities", {}))
+				.flatMap(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).map(([, x]) => get(x, "introVariant")))
+				.filter(variant => typeof variant === "string")));
+		}
+	}
+	return traces;
 }
 
 /**
@@ -265,6 +285,31 @@ function checkRequirementReferences(report, path, req, game) {
 	if (enchantment !== null) {
 		checkEnchantmentRequirement(report, path, enchantment);
 	}
+	checkTraceReferences(report, path, req, game);
+}
+
+/**
+ * Check that the traces of other events the requirements read exist: another event leaves them
+ * @param {Report} report
+ * @param {string} path
+ * @param {object} req
+ * @param {{inp: object, eventTraces: Map<number, Set<string>>}} game
+ */
+function checkTraceReferences(report, path, req, game) {
+	for (const key of ["traces", "excludedTraces"]) {
+		for (const trace of get(req, key, [])) {
+			const { eventId, introVariant } = isObject(trace) ? trace : {};
+			if (!Number.isInteger(eventId) || typeof introVariant !== "string" || keysOf(trace).length !== 2) {
+				report.errors.push(`${path}: ${key} lists { eventId, introVariant } objects`);
+			}
+			else if (eventId === Number(need(game.inp, "eventId"))) {
+				report.errors.push(`${path}: ${key} reads the trace of the event itself, use introVariant or excludedIntroVariants`);
+			}
+			else if (!game.eventTraces.get(eventId)?.has(introVariant)) {
+				report.errors.push(`${path}: ${key}: no outcome of the event ${eventId} leaves the intro variant ${pyStr(introVariant)}`);
+			}
+		}
+	}
 }
 
 /**
@@ -359,7 +404,7 @@ function checkOutcome(report, path, x, context) {
  */
 function isConditional(x) {
 	const req = getOrEmpty(x, "requirements");
-	return keysOf(req).some(key => !["excludedPetTypeIds", "excludedIntroVariants"].includes(key) && truthy(req[key])) || Object.hasOwn(x, "consumeMaterials") || x.useBed === true;
+	return keysOf(req).some(key => !["excludedPetTypeIds", "excludedIntroVariants", "excludedTraces"].includes(key) && truthy(req[key])) || Object.hasOwn(x, "consumeMaterials") || x.useBed === true;
 }
 
 /**
@@ -686,7 +731,9 @@ function checkIntroVariants(report, out, dp) {
 	for (const [name, possibility] of entriesOf(dp)) {
 		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
 			const text = get(get(get(get(out, "possibilities", {}), name, {}), "outcomes", {}), outcome, "");
-			if (get(getOrEmpty(x, "requirements"), "introVariant") !== null && AGEING_WORDS.test(text)) {
+			const req = getOrEmpty(x, "requirements");
+			// A trace, of the event or of another one, may come from many visits ago
+			if ((get(req, "introVariant") !== null || get(req, "traces") !== null) && AGEING_WORDS.test(text)) {
 				report.warnings.push(`${name}.outcomes.${outcome}: ${pyStr(text.match(AGEING_WORDS)[0])}: the trace may come from many visits ago`);
 			}
 		}
@@ -821,15 +868,16 @@ function checkEndIcons(report, icons, tp, origPossibilities) {
  * @param {any} out writer output
  * @param {Map<number, {rarity: number}>} pets
  * @param {Map<string, unknown>} materials
+ * @param {Map<number, Set<string>>} eventTraces the traces each event leaves
  * @returns {{errors: string[], warnings: string[], total: number, conditional: number}}
  */
-function validate(inp, out, pets, materials) {
+function validate(inp, out, pets, materials, eventTraces) {
 	const orig = need(inp, "original");
 	const origPossibilities = need(orig, "possibilities");
 	const report = { errors: [], warnings: [] };
 	checkTexts(report, out, orig);
 	const counts = checkData(report, inp, out, {
-		pets, materials, weaponTags: loadWeaponTags(), eventBadges: loadEventBadges(), monsters: loadMonsters()
+		pets, materials, weaponTags: loadWeaponTags(), eventBadges: loadEventBadges(), monsters: loadMonsters(), eventTraces
 	});
 	checkConsistency(report, out, pets);
 	checkDraftIdeas(report, inp, out, pets);
@@ -882,7 +930,7 @@ function main(argv) {
 	const out = readJson(join(work, "out", `${eventId}.json`));
 	const {
 		errors, warnings, total, conditional
-	} = validate(inp, out, loadPets(), loadMaterials());
+	} = validate(inp, out, loadPets(), loadMaterials(), loadEventTraces(work));
 	console.log(`${total} outcomes, ${conditional} conditional`);
 	console.log([errors.length > 0 ? "ERRORS:" : "OK, no error", ...errors].join("\n  "));
 	console.log([warnings.length > 0 ? "WARNINGS:" : "no warning", ...warnings].join("\n  "));

@@ -6,6 +6,7 @@ const EVENTS_DIR = path.resolve(__dirname, '../../resources/events');
 const PETS_DIR = path.resolve(__dirname, '../../resources/pets');
 
 type Range = { min?: number; max?: number };
+type TraceReference = { eventId: number; introVariant: string };
 
 interface OutcomeRequirements {
 	level?: Range;
@@ -28,6 +29,8 @@ interface OutcomeRequirements {
 	badges?: string[];
 	introVariant?: string;
 	excludedIntroVariants?: string[];
+	traces?: TraceReference[];
+	excludedTraces?: TraceReference[];
 	campaignCurrentMissionId?: number;
 	materials?: { quantity?: Range };
 	enchantment?: object;
@@ -184,6 +187,20 @@ function buildDimensions(outcomes: Outcome[]): Dimension[] {
 			? o.requirements?.excludedIntroVariants === undefined
 			: o.requirements?.introVariant === undefined)
 	});
+
+	// For each other event whose trace is read, the player carries none of its traces or exactly one of them
+	const readTraces = outcomes.flatMap(o => [...o.requirements?.traces ?? [], ...o.requirements?.excludedTraces ?? []]);
+	for (const eventId of new Set(readTraces.map(trace => trace.eventId))) {
+		const readsEvent = (o: Outcome): boolean => [...o.requirements?.traces ?? [], ...o.requirements?.excludedTraces ?? []]
+			.some(trace => trace.eventId === eventId);
+		dimensions.push({
+			name: `traceOfEvent${eventId}`,
+			values: [null, ...new Set(readTraces.filter(trace => trace.eventId === eventId).map(trace => trace.introVariant))],
+			constrains: readsEvent,
+			accepts: (o, value) => (o.requirements?.traces ?? []).every(trace => trace.eventId !== eventId || trace.introVariant === value)
+				&& !(o.requirements?.excludedTraces ?? []).some(trace => trace.eventId === eventId && trace.introVariant === value)
+		});
+	}
 
 	dimensions.push({
 		name: 'weaponTags',

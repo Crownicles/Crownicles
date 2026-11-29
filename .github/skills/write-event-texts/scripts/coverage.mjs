@@ -4,6 +4,7 @@
 import {
 	byNumber, get, getOrEmpty, inRange, need, truthy
 } from "./python.mjs";
+import { keysOf } from "./common.mjs";
 
 /**
  * Requirements of each outcome, the consumed materials counting as a material requirement
@@ -42,6 +43,28 @@ function boundaryValues(reqs, key, defaults) {
 			.add(value + 1);
 	}
 	return [...found].sort(byNumber);
+}
+
+const TRACE_DIMENSION = "traceOfEvent";
+
+/**
+ * The traces of other events the requirements ask for or exclude
+ * @param {object} r requirements
+ * @returns {{eventId: number, introVariant: string}[]}
+ */
+function readTraces(r) {
+	return [...get(r, "traces", []), ...get(r, "excludedTraces", [])];
+}
+
+/**
+ * For each other event whose trace is read, the player carries none of its traces (null) or exactly one of them
+ * @param {object[]} reqs
+ * @returns {[string, (string | null)[]][]}
+ */
+function traceDimensions(reqs) {
+	const traces = reqs.flatMap(readTraces);
+	return [...new Set(traces.map(trace => trace.eventId))].sort(byNumber)
+		.map(eventId => [`${TRACE_DIMENSION}${eventId}`, [null, ...new Set(traces.filter(trace => trace.eventId === eventId).map(trace => trace.introVariant))]]);
 }
 
 /**
@@ -84,8 +107,20 @@ function coverageDimensions(reqs, pets) {
 		["hasWeaponTags", uses("weaponTags") ? [false, true] : [true]],
 		["hasBadges", uses("badges") ? [false, true] : [true]],
 		["hasIntroVariant", uses("introVariant") || uses("excludedIntroVariants") ? [false, true] : [false]],
-		["bedAvailable", uses("bedAvailable") ? [false, true] : [true]]
+		["bedAvailable", uses("bedAvailable") ? [false, true] : [true]],
+		...traceDimensions(reqs)
 	];
+}
+
+/**
+ * Whether the traces of other events the requirements ask for and exclude accept the traces the profile carries
+ * @param {object} r requirements
+ * @param {object} profile
+ * @returns {boolean}
+ */
+function areTracesCovered(r, profile) {
+	const carried = trace => profile[`${TRACE_DIMENSION}${trace.eventId}`] === trace.introVariant;
+	return get(r, "traces", []).every(carried) && !get(r, "excludedTraces", []).some(carried);
 }
 
 /**
@@ -194,6 +229,7 @@ function isPetRarityCovered(r, pet) {
 function isProfileCovered(r, profile, pets) {
 	return areLevelsCovered(r, profile)
 		&& areBelongingsCovered(r, profile)
+		&& areTracesCovered(r, profile)
 		&& areStatsCovered(r, profile)
 		&& isClassCovered(r, profile.class)
 		&& isPetTypeCovered(r, profile.pet)
@@ -212,7 +248,10 @@ function uncoveredProfileError(name, profile) {
 	const { pet } = profile;
 	return `${name}: no valid outcome for level=${profile.level} karma=${profile.karma} health=${profile.health} attack=${profile.attack} defense=${profile.defense} speed=${profile.speed} money=${profile.money} class=${profile.class} pet=${pet === null ? "None" : `(${pet[0]}, ${pet[1]})`}`
 		+ ` cooking=${profile.cooking} weaponLevel=${profile.weaponLevel} armorLevel=${profile.armorLevel} energy=${profile.energyPercent}% materials=${profile.hasMaterials ? "oui" : "aucun"} enchantment=${profile.hasEnchantment ? "oui" : "aucun"} bed=${profile.bedAvailable ? "libre" : "en recharge"}`
-		+ ` trace=${profile.hasIntroVariant ? "oui" : "aucune"}`;
+		+ ` trace=${profile.hasIntroVariant ? "oui" : "aucune"}`
+		+ keysOf(profile).filter(key => key.startsWith(TRACE_DIMENSION))
+			.map(key => ` trace de l'event ${key.slice(TRACE_DIMENSION.length)}=${profile[key] ?? "aucune"}`)
+			.join("");
 }
 
 /**
@@ -279,7 +318,8 @@ function commonPlayerDimensions(reqs, pets) {
 		hasIntroVariant: [false],
 		bedAvailable: [true]
 	};
-	return coverageDimensions(reqs, pets).map(([key, values]) => [key, fixed[key] ?? values]);
+	// The most common player carries no trace of another event
+	return coverageDimensions(reqs, pets).map(([key, values]) => [key, fixed[key] ?? (key.startsWith(TRACE_DIMENSION) ? [null] : values)]);
 }
 
 /**

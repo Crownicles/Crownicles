@@ -29,6 +29,14 @@ describe("Event JSON Validation", () => {
 	const eventsDir = join(__dirname, "../../../resources/events");
 	const eventFiles = readdirSync(eventsDir).filter(file => file.endsWith(".json"));
 
+	// The intro variants each event leaves: the traces other events may read
+	const leftVariantsByEvent = new Map<number, Set<string>>(eventFiles.map(file => [
+		parseInt(file, 10),
+		new Set(Object.values(JSON.parse(readFileSync(join(eventsDir, file), "utf8")).possibilities ?? {})
+			.flatMap((possibility: any) => Object.values(possibility.outcomes ?? {}).map((outcome: any) => outcome.introVariant))
+			.filter((variant: unknown): variant is string => typeof variant === "string"))
+	]));
+
 	// Liste des propriétés valides dans requirements
 	const validRequirements = [
 		"level",
@@ -53,7 +61,9 @@ describe("Event JSON Validation", () => {
 		"weaponTags",
 		"badges",
 		"introVariant",
-		"excludedIntroVariants"
+		"excludedIntroVariants",
+		"traces",
+		"excludedTraces"
 	];
 
 	eventFiles.forEach(filename => {
@@ -347,6 +357,40 @@ describe("Event JSON Validation", () => {
 				expect(outcomes.flatMap(([path, outcome]) => [outcome.requirements?.introVariant, ...outcome.requirements?.excludedIntroVariants ?? []]
 					.filter(variant => variant !== undefined && !leftVariants.has(variant))
 					.map(variant => `${path} names the intro variant ${variant}, which no outcome of the event leaves`))).toEqual([]);
+			});
+
+			it("should only read a trace that another event leaves", () => {
+				if (!eventData?.possibilities) return;
+
+				const eventId = parseInt(filename, 10);
+				const invalidFields: string[] = [];
+
+				Object.entries(eventData.possibilities).forEach(([possibilityKey, possibility]: [string, any]) => {
+					Object.entries(possibility.outcomes ?? {}).forEach(([outcomeKey, outcome]: [string, any]) => {
+						for (const key of ["traces", "excludedTraces"]) {
+							const traces = outcome.requirements?.[key];
+							if (traces === undefined) continue;
+							const path = `${possibilityKey}.outcomes.${outcomeKey}.requirements.${key}`;
+							if (!Array.isArray(traces) || traces.length === 0) {
+								invalidFields.push(`${path} should be a non-empty array`);
+								continue;
+							}
+							traces.forEach((trace: any, index: number) => {
+								if (!Number.isInteger(trace?.eventId) || typeof trace?.introVariant !== "string" || Object.keys(trace).length !== 2) {
+									invalidFields.push(`${path}[${index}] should be { eventId, introVariant }`);
+								}
+								else if (trace.eventId === eventId) {
+									invalidFields.push(`${path}[${index}] reads the trace of its own event: use introVariant or excludedIntroVariants`);
+								}
+								else if (!leftVariantsByEvent.get(trace.eventId)?.has(trace.introVariant)) {
+									invalidFields.push(`${path}[${index}]: no outcome of the event ${trace.eventId} leaves the intro variant ${trace.introVariant}`);
+								}
+							});
+						}
+					});
+				});
+
+				expect(invalidFields).toEqual([]);
 			});
 
 			// That every trace can always be removed is checked with the player profiles, in eventsRequirements.test.ts
