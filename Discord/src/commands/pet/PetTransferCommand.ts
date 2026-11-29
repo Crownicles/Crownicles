@@ -8,9 +8,6 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandPetTransferPacket";
 import { ICommand } from "../ICommand";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
-import {
-	MessageActionRowComponentBuilder, SlashCommandBuilder
-} from "@discordjs/builders";
 import { DiscordCache } from "../../bot/DiscordCache";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
@@ -36,7 +33,9 @@ import {
 	parseEmoji,
 	StringSelectMenuBuilder,
 	StringSelectMenuInteraction,
-	StringSelectMenuOptionBuilder
+	StringSelectMenuOptionBuilder,
+	MessageActionRowComponentBuilder,
+	SlashCommandBuilder
 } from "discord.js";
 import {
 	LANGUAGE, Language

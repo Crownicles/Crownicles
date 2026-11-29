@@ -1,10 +1,7 @@
 import { CrowniclesEmbed } from "./CrowniclesEmbed";
 import {
-	ContainerBuilder, MessageActionRowComponentBuilder,
+	ActionRowBuilder, ButtonBuilder, Collector, ContainerBuilder, Message, MessageActionRowComponentBuilder,
 	SectionBuilder, TextDisplayBuilder
-} from "@discordjs/builders";
-import {
-	ActionRowBuilder, ButtonBuilder, Collector, Message
 } from "discord.js";
 import { CrowniclesInteraction } from "./CrowniclesInteraction";
 import { editNestedMenuMessage } from "./CrowniclesNestedMenuEditUtils";

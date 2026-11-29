@@ -27,7 +27,7 @@ import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { TopDataType } from "../../../../Lib/src/types/TopDataType";
 import {
 	SlashCommandBuilder, SlashCommandSubcommandBuilder
-} from "@discordjs/builders";
+} from "discord.js";
 import { CrowniclesErrorEmbed } from "../../messages/CrowniclesErrorEmbed";
 import { escapeUsername } from "../../utils/StringUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";

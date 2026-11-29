@@ -5,7 +5,6 @@ import {
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import i18n from "../../translations/i18n";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { DiscordCache } from "../../bot/DiscordCache";
 import { CrowniclesErrorEmbed } from "../../messages/CrowniclesErrorEmbed";
 import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
@@ -28,7 +27,7 @@ import { MessageFlags } from "discord-api-types/v10";
 import { Language } from "../../../../Lib/src/Language";
 import { escapeUsername } from "../../../../Lib/src/utils/StringUtils";
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, Message, User
+	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, Message, User, SlashCommandBuilder
 } from "discord.js";
 import { KingChallengeProgress } from "../../../../Lib/src/types/KingChallenge";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
