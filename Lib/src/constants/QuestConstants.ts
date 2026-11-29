@@ -100,3 +100,8 @@ export abstract class QuestConstants {
 export type QuestStepId<Q extends StepQuestId> = typeof QuestConstants.STEPS[Q][number];
 
 export type QuestCategoryId<Q extends CollectionQuestId> = typeof QuestConstants.CATEGORIES[Q][number];
+
+/**
+ * Category of any collection quest
+ */
+export type CollectionQuestCategoryId = QuestCategoryId<CollectionQuestId>;

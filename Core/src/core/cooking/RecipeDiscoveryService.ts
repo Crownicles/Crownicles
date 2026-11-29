@@ -237,6 +237,8 @@ export class RecipeDiscoveryService {
 	/**
 	 * Discover a specific recipe and charge the player for it.
 	 * Re-validates that the recipe is still undiscovered and affordable.
+	 * The money is spent first: spending can complete missions that teach other recipes, which must be learned before this one
+	 * for the notification of the recipes quest built right after the purchase.
 	 * Returns true if the purchase succeeded.
 	 */
 	static async discoverAndPay(params: {
@@ -248,12 +250,12 @@ export class RecipeDiscoveryService {
 		if (params.player.money < params.cost || await PlayerCookingRecipe.isRecipeDiscovered(params.player, params.recipeId)) {
 			return false;
 		}
-		await PlayerCookingRecipe.discoverRecipe(params.player, params.recipeId);
 		await params.player.spendMoney({
 			amount: params.cost,
 			response: params.response,
 			reason: NumberChangeReason.SMALL_EVENT
 		});
+		await PlayerCookingRecipe.discoverRecipe(params.player, params.recipeId);
 		await params.player.save();
 		return true;
 	}

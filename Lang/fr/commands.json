@@ -2461,6 +2461,7 @@
           "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} recettes",
           "completedValue": "Vous connaissez toutes les recettes que le royaume a à offrir : la quête rejoint vos quêtes terminées.",
           "categoryCompleted": "{{icon}} **{{label}}** : vous en connaissez toutes les recettes.",
+          "nextPrice": "• Prochaine recette : **{{next, number}}** {emote:unitValues.money}, à avoir sur vous",
           "categories": {
             "PLAYER_LEVEL_MILESTONE": {
               "label": "Niveau",
@@ -2489,13 +2490,13 @@
               "label": "Fermière",
               "icon": "{emote:smallEvents.farmer}",
               "hint": "• Croiser Mylène, la fermière, sur une route bordant des plaines du continent\n• Elle ne vend ses recettes qu'aux membres d'une guilde dont l'entrepôt peut encore accueillir des salades",
-              "next": "• Prochaine recette : **{{next, number}}** {emote:unitValues.money}, à avoir sur vous"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "GASPARD_JO": {
               "label": "Gaspard-Jo",
               "icon": "{emote:smallEvents.ultimateFoodMerchant}",
               "hint": "• Croiser Gaspard-Jo, le marchand de soupe, sur le continent",
-              "next": "• Prochaine recette : **{{next, number}}** {emote:unitValues.money}, à avoir sur vous"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "ISLAND_BOSS": {
               "label": "Boss finaux des îles",

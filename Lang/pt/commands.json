@@ -2461,6 +2461,7 @@
           "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} receitas",
           "completedValue": "Conhece todas as receitas que o reino tem para oferecer: a missão passa a fazer parte das suas missões concluídas.",
           "categoryCompleted": "{{icon}} **{{label}}**: conhece todas as suas receitas.",
+          "nextPrice": "• Próxima receita: **{{next, number}}** {emote:unitValues.money}, que deve trazer consigo",
           "categories": {
             "PLAYER_LEVEL_MILESTONE": {
               "label": "Nível",
@@ -2489,13 +2490,13 @@
               "label": "Agricultora",
               "icon": "{emote:smallEvents.farmer}",
               "hint": "• Encontrar a Mylène, a agricultora, numa estrada junto às planícies do continente\n• Só vende as suas receitas a membros de uma guilda cujo armazém ainda possa receber saladas",
-              "next": "• Próxima receita: **{{next, number}}** {emote:unitValues.money}, que deve trazer consigo"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "GASPARD_JO": {
               "label": "Gaspard-Jo",
               "icon": "{emote:smallEvents.ultimateFoodMerchant}",
               "hint": "• Encontrar o Gaspard-Jo, o mercador de sopas, no continente",
-              "next": "• Próxima receita: **{{next, number}}** {emote:unitValues.money}, que deve trazer consigo"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "ISLAND_BOSS": {
               "label": "Chefes finais das ilhas",

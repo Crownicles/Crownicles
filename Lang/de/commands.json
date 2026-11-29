@@ -2461,6 +2461,7 @@
           "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} Rezepte",
           "completedValue": "Sie kennen alle Rezepte, die das Königreich zu bieten hat: Die Quest wird zu Ihren abgeschlossenen Quests hinzugefügt.",
           "categoryCompleted": "{{icon}} **{{label}}**: Sie kennen alle ihre Rezepte.",
+          "nextPrice": "• Nächstes Rezept: **{{next, number}}** {emote:unitValues.money}, die Sie bei sich tragen müssen",
           "categories": {
             "PLAYER_LEVEL_MILESTONE": {
               "label": "Stufe",
@@ -2489,13 +2490,13 @@
               "label": "Bäuerin",
               "icon": "{emote:smallEvents.farmer}",
               "hint": "• Mylène, der Bäuerin, auf einem Weg entlang der Ebenen des Kontinents begegnen\n• Sie verkauft ihre Rezepte nur an Mitglieder einer Gilde, deren Lager noch Salat aufnehmen kann",
-              "next": "• Nächstes Rezept: **{{next, number}}** {emote:unitValues.money}, die Sie bei sich tragen müssen"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "GASPARD_JO": {
               "label": "Gaspard-Jo",
               "icon": "{emote:smallEvents.ultimateFoodMerchant}",
               "hint": "• Gaspard-Jo, dem Suppenhändler, auf dem Kontinent begegnen",
-              "next": "• Nächstes Rezept: **{{next, number}}** {emote:unitValues.money}, die Sie bei sich tragen müssen"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "ISLAND_BOSS": {
               "label": "Endbosse der Inseln",

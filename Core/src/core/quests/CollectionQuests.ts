@@ -1,26 +1,30 @@
 import Player from "../database/game/models/Player";
 import {
-	CollectionQuestId, QUEST_UPDATE_KINDS, QuestCategoryId, QuestUpdateKind
+	CollectionQuestCategoryId, QUEST_UPDATE_KINDS, QuestUpdateKind
 } from "../../../../Lib/src/constants/QuestConstants";
-import { CollectionQuestProgress } from "../../../../Lib/src/types/QuestProgress";
-import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
 import {
-	CrowniclesPacket, makePacket
-} from "../../../../Lib/src/packets/CrowniclesPacket";
+	CollectionQuestProgress, QuestCategoryProgress
+} from "../../../../Lib/src/types/QuestProgress";
+import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
+import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 
 /**
  * Number of items just found in each category of a collection quest
  */
-export type QuestCategoryCounts = Partial<Record<QuestCategoryId<CollectionQuestId>, number>>;
+export type QuestCategoryCounts = Partial<Record<CollectionQuestCategoryId, number>>;
 
 /**
  * Change of a collection quest worth notifying the player
  */
 export type CollectionQuestUpdate = {
 	update: QuestUpdateKind;
-	completedCategories: QuestCategoryId<CollectionQuestId>[];
+	completedCategories: CollectionQuestCategoryId[];
 };
+
+function countNewlyFound(newlyFound: QuestCategoryCounts, category: QuestCategoryProgress): number {
+	return newlyFound[category.categoryId] ?? 0;
+}
 
 /**
  * How finding items changed a collection quest, given its progress once they are found.
@@ -29,9 +33,9 @@ export type CollectionQuestUpdate = {
  * Returns null when the items found reach none of them
  */
 export function getCollectionQuestUpdate(quest: CollectionQuestProgress, newlyFound: QuestCategoryCounts): CollectionQuestUpdate | null {
-	const newlyFoundCount = quest.categories.reduce((sum, category) => sum + (newlyFound[category.categoryId] ?? 0), 0);
+	const newlyFoundCount = quest.categories.reduce((sum, category) => sum + countNewlyFound(newlyFound, category), 0);
 	const completedCategories = quest.categories
-		.filter(category => QuestProgressUtils.isCategoryCompleted(category) && category.found - (newlyFound[category.categoryId] ?? 0) < category.total)
+		.filter(category => QuestProgressUtils.isCategoryCompleted(category) && category.found - countNewlyFound(newlyFound, category) < category.total)
 		.map(category => category.categoryId);
 	if (completedCategories.length > 0 && QuestProgressUtils.isCompleted(quest)) {
 		return {
@@ -54,22 +58,18 @@ export function getCollectionQuestUpdate(quest: CollectionQuestProgress, newlyFo
 }
 
 /**
- * Tell the player that items they just found made a collection quest reach a milestone
+ * Notification of the milestone of a collection quest reached by the items just found, if any
  */
-export function notifyCollectionQuestProgress(params: {
-	response: CrowniclesPacket[];
-	player: Player;
-	quest: CollectionQuestProgress;
-	newlyFound: QuestCategoryCounts;
-}): void {
-	const questUpdate = getCollectionQuestUpdate(params.quest, params.newlyFound);
-	if (!questUpdate) {
-		return;
-	}
-	params.response.push(makePacket(QuestUpdatedPacket, {
-		keycloakId: params.player.keycloakId,
-		quest: params.quest,
-		update: questUpdate.update,
-		...questUpdate.completedCategories.length > 0 ? { completedCategories: questUpdate.completedCategories } : {}
-	}));
+export function buildCollectionQuestPackets(player: Player, quest: CollectionQuestProgress, newlyFound: QuestCategoryCounts): QuestUpdatedPacket[] {
+	const questUpdate = getCollectionQuestUpdate(quest, newlyFound);
+	return questUpdate
+		? [
+			makePacket(QuestUpdatedPacket, {
+				keycloakId: player.keycloakId,
+				quest,
+				update: questUpdate.update,
+				...questUpdate.completedCategories.length > 0 ? { completedCategories: questUpdate.completedCategories } : {}
+			})
+		]
+		: [];
 }

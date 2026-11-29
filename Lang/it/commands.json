@@ -2461,6 +2461,7 @@
           "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} ricette",
           "completedValue": "Conoscete tutte le ricette che il regno ha da offrire: la missione viene aggiunta alle vostre missioni completate.",
           "categoryCompleted": "{{icon}} **{{label}}**: ne conoscete tutte le ricette.",
+          "nextPrice": "• Prossima ricetta: **{{next, number}}** {emote:unitValues.money}, da avere con voi",
           "categories": {
             "PLAYER_LEVEL_MILESTONE": {
               "label": "Livello",
@@ -2489,13 +2490,13 @@
               "label": "Contadina",
               "icon": "{emote:smallEvents.farmer}",
               "hint": "• Incontrare Mylène, la contadina, su una strada lungo le pianure del continente\n• Vende le sue ricette solo ai membri di una gilda il cui magazzino può ancora accogliere insalate",
-              "next": "• Prossima ricetta: **{{next, number}}** {emote:unitValues.money}, da avere con voi"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "GASPARD_JO": {
               "label": "Gaspard-Jo",
               "icon": "{emote:smallEvents.ultimateFoodMerchant}",
               "hint": "• Incontrare Gaspard-Jo, il mercante di zuppe, sul continente",
-              "next": "• Prossima ricetta: **{{next, number}}** {emote:unitValues.money}, da avere con voi"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "ISLAND_BOSS": {
               "label": "Boss finali delle isole",

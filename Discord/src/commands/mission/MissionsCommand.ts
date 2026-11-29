@@ -38,6 +38,7 @@ import { sendInteractionNotForYou } from "../../utils/ErrorUtils";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { QuestProgress } from "../../../../Lib/src/types/QuestProgress";
 import { QuestUtils } from "../../utils/QuestUtils";
+import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
 
 const MISSIONS_PAGE_IDS = {
 	MISSIONS: "missions",
@@ -413,8 +414,8 @@ export async function handleCommandMissionsPacketRes(packet: CommandMissionsPack
 		pseudo: escapeUsername(discordUser?.displayName ?? getUser.payload.user.username)
 	};
 
-	const completedQuests = packet.quests.filter(QuestUtils.isCompleted);
-	const ongoingQuests = packet.quests.filter(quest => !QuestUtils.isCompleted(quest));
+	const completedQuests = packet.quests.filter(QuestProgressUtils.isCompleted);
+	const ongoingQuests = packet.quests.filter(quest => !QuestProgressUtils.isCompleted(quest));
 	const questsCounts: QuestsCounts = {
 		ongoing: ongoingQuests.length,
 		completed: completedQuests.length

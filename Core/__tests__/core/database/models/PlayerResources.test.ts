@@ -27,14 +27,17 @@ import { Effect } from "../../../../../Lib/src/types/Effect";
 import {
 	KEYCLOAK_ID, PLAYER_ID, setupPlayerRowHarness
 } from "./PlayerRowFixture";
-import { notifyRecipesDiscovered } from "../../../../src/core/quests/CookingRecipesQuest";
+import { buildRecipesQuestPackets } from "../../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../../Lib/src/packets/events/QuestUpdatedPacket";
 
 vi.mock("../../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
 	...await importOriginal<typeof import("../../../../src/core/quests/CookingRecipesQuest")>(),
-	notifyRecipesDiscovered: vi.fn().mockResolvedValue(undefined)
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
 const REASON = NumberChangeReason.TEST;
+
+const recipesQuestPacket = new QuestUpdatedPacket();
 
 function levelUpPackets(response: CrowniclesPacket[]): PlayerLevelUpPacket[] {
 	return response.filter((packet): packet is PlayerLevelUpPacket => packet instanceof PlayerLevelUpPacket);
@@ -42,6 +45,10 @@ function levelUpPackets(response: CrowniclesPacket[]): PlayerLevelUpPacket[] {
 
 describe("Player resources", () => {
 	const harness = setupPlayerRowHarness();
+
+	beforeEach(() => {
+		vi.mocked(buildRecipesQuestPackets).mockClear();
+	});
 
 	describe("addMoney", () => {
 		it("credits the gain on the locked row, progresses the earnMoney mission and synchronizes the caller", async () => {
@@ -344,6 +351,7 @@ const recipes: RecipeDisplayInfo[] = [{
 				recipeId: "potion_health_1", level: 1, recipeType: RecipeType.POTION_HEALTH
 			}];
 			vi.spyOn(RecipeDiscoveryService, "syncProgressionRecipes").mockResolvedValue(recipes);
+			vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 			harness.row.level = 11;
 			const player = harness.caller();
 			const response: CrowniclesPacket[] = [];
@@ -353,7 +361,24 @@ const recipes: RecipeDisplayInfo[] = [{
 			});
 
 			expect(levelUpPackets(response)[0].discoveredRecipes).toEqual(recipes);
-			expect(notifyRecipesDiscovered).toHaveBeenCalledWith(response, player, recipes);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, recipes);
+			expect(response.indexOf(recipesQuestPacket)).toBeGreaterThan(response.indexOf(levelUpPackets(response)[0]));
+		});
+
+		it("builds the recipes quest notification before the health restored at the level up can complete a mission teaching another recipe", async () => {
+			vi.spyOn(RecipeDiscoveryService, "syncProgressionRecipes").mockResolvedValue([]);
+			harness.row.level = 9;
+			harness.row.experience = 0;
+			const player = harness.caller();
+			const addHealth = vi.spyOn(player, "addHealth");
+
+			// 298 to reach level 10, which restores the health
+			await player.addExperience({
+				amount: 298, response: [], reason: REASON
+			});
+
+			expect(addHealth).toHaveBeenCalledOnce();
+			expect(vi.mocked(buildRecipesQuestPackets).mock.invocationCallOrder[0]).toBeLessThan(addHealth.mock.invocationCallOrder[0]);
 		});
 
 		it("does not level up the player again while it is already leveling up", async () => {

@@ -78,7 +78,7 @@ import { updateCollectMaterialsMission } from "../utils/MaterialLootUtils";
 import { MaterialQuantity } from "../../../../Lib/src/types/MaterialQuantity";
 import type { CookingUseLogParams } from "../database/logs/LogsCityLogger";
 import type { CookingRecipeId } from "../../../../Lib/src/types/CookingRecipe";
-import { notifyRecipesDiscovered } from "../quests/CookingRecipesQuest";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 
 interface PlayerAndHome {
 	player: Player;
@@ -984,6 +984,7 @@ async function executeReadyCookingCraftUnderLock(
 	if (!result) {
 		return [await buildBlockedCraftResponse(buildTimePotionLimitBlock(craftContext))];
 	}
+	const recipesQuestPackets = await buildRecipesQuestPackets(craftContext.player, result.discoveredRecipes);
 	if (craftContext.player.pinnedCookingRecipeId === craftContext.recipe.id) {
 		craftContext.player.pinnedCookingRecipeId = null;
 		await craftContext.player.save();
@@ -1009,8 +1010,7 @@ async function executeReadyCookingCraftUnderLock(
 	});
 	response.push(buildCookingCraftResponsePacket({
 		craftContext, result, outputResult, menu
-	}));
-	await notifyRecipesDiscovered(response, craftContext.player, result.discoveredRecipes);
+	}), ...recipesQuestPackets);
 	appendInventorySwapPackets(response, outputResult.inventorySwapPackets);
 	logCookingUse(buildCookingUseLogParams({
 		craftContext, result, outputResult

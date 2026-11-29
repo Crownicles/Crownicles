@@ -69,7 +69,6 @@ describe("Quest translations", () => {
 				expect(category.label).toBeTruthy();
 				expect(category.icon).toMatch(/^\{emote:[\w.]+\}$/);
 				expect(category.hint).toBeTruthy();
-				expect(category.next ?? "{{next}}").toContain("{{next");
 			}
 		});
 	}

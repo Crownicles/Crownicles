@@ -38,6 +38,7 @@ export default {
 		"src/core/missions/interfaces/*.ts",
 		"src/core/quests/CollectionQuests.ts",
 		"src/core/quests/CookingRecipesQuest.ts",
+		"src/core/quests/Quests.ts",
 		"src/core/report/ReportBigEventService.ts",
 		"src/core/report/ReportBlacksmithService.ts",
 		"src/core/report/ReportCityBlacksmithService.ts",

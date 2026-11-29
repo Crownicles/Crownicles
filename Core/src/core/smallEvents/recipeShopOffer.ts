@@ -23,7 +23,7 @@ import {
 	RecipeDiscoveryOffer, RecipeDiscoveryService
 } from "../cooking/RecipeDiscoveryService";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
-import { notifyRecipesDiscovered } from "../quests/CookingRecipesQuest";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 
 /**
  * Build the end callback handling the player's decision on the recipe purchase offer.
@@ -53,8 +53,7 @@ function getRecipeShopEndCallback(player: Player, source: RecipeShopSource, offe
 				source,
 				recipe,
 				recipeCost: offer.cost
-			}));
-			await notifyRecipesDiscovered(response, lockedPlayer, [recipe]);
+			}), ...await buildRecipesQuestPackets(lockedPlayer, [recipe]));
 		});
 	};
 }

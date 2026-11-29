@@ -8,7 +8,8 @@ import {
 import { TravelTime } from "../../../src/core/maps/TravelTime";
 import { MissionsController } from "../../../src/core/missions/MissionsController";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
-import { notifyRecipesDiscovered } from "../../../src/core/quests/CookingRecipesQuest";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import {
 	generateRandomItem, giveItemToPlayer
 } from "../../../src/core/utils/ItemUtils";
@@ -33,7 +34,7 @@ vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => (
 
 vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
 	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
-	notifyRecipesDiscovered: vi.fn().mockResolvedValue(undefined)
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
 vi.mock("../../../src/core/utils/ItemUtils", async importOriginal => {
@@ -78,7 +79,6 @@ describe("witch small event", () => {
 	beforeEach(() => {
 		vi.spyOn(WitchActionDataController, "getWitchActionFunction").mockImplementation(id => witchActionFunctions.get(id) ?? {});
 		applyEffect = vi.spyOn(TravelTime, "applyEffect").mockResolvedValue();
-		vi.mocked(notifyRecipesDiscovered).mockClear();
 		missionUpdate = vi.spyOn(MissionsController, "update").mockResolvedValue(undefined as never);
 		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(null);
 		vi.mocked(generateRandomItem).mockClear();
@@ -162,7 +162,6 @@ describe("witch small event", () => {
 		expect(giveItemToPlayer).toHaveBeenCalledWith(expect.any(Array), expect.anything(), player, potion);
 		expect(RecipeDiscoveryService.discoverWitchRecipe).toHaveBeenCalledWith(player, ItemNature.ATTACK);
 		expect(packetOf(response, SmallEventWitchResultPacket).discoveredRecipe).toBeUndefined();
-		expect(notifyRecipesDiscovered).not.toHaveBeenCalled();
 		expect(player.health).toBe(100);
 		expect(player.save).toHaveBeenCalled();
 	});
@@ -174,11 +173,14 @@ describe("witch small event", () => {
 			id: "recipe", level: 2
 		};
 		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(recipe as never);
+		const recipesQuestPacket = new QuestUpdatedPacket();
+		vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 
 		const response = await chooseIngredient(player, "rat");
 
 		expect(packetOf(response, SmallEventWitchResultPacket).discoveredRecipe).toEqual(RecipeDiscoveryService.toDisplayInfo(recipe as never));
-		expect(notifyRecipesDiscovered).toHaveBeenCalledWith(response, player, [RecipeDiscoveryService.toDisplayInfo(recipe as never)]);
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, [RecipeDiscoveryService.toDisplayInfo(recipe as never)]);
+		expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(packetOf(response, SmallEventWitchResultPacket)) + 1);
 		expect(player.save).toHaveBeenCalled();
 	});
 

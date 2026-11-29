@@ -166,6 +166,23 @@ describe("Quests progress", () => {
 			expect((response[0] as QuestUpdatedPacket).update).toBe(update);
 		});
 
+		it("announces the step when its trace is already readable", async () => {
+			mockTalismans({
+				hasTalisman: true,
+				hasCloneTalisman: false
+			});
+			const response: CrowniclesPacket[] = [];
+			await notifyQuestStepCompleted(response, player, {
+				questId: QUEST_IDS.EXPEDITION_TALISMANS,
+				stepId: "anchorTalisman"
+			});
+			expect(response).toHaveLength(1);
+			expect((response[0] as QuestUpdatedPacket).quest).toEqual({
+				questId: QUEST_IDS.EXPEDITION_TALISMANS,
+				stepsDone: 2
+			});
+		});
+
 		it("announces nothing when a later step was already completed", async () => {
 			mockTalismans({
 				hasTalisman: true,

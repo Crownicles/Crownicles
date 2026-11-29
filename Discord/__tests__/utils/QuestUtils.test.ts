@@ -97,6 +97,12 @@ describe("Collection quests display", () => {
 		]);
 	});
 
+	it("gives the price of the next recipe of a merchant", () => {
+		const quest = recipesQuest({ [RecipeDiscoverySource.FARMER]: { nextRequirement: 1500 } });
+		expect(QuestUtils.formatCategory(quest, quest.categories[4], LANGUAGE.FRENCH).split("\n")[3])
+			.toBe(`• Prochaine recette : **${new Intl.NumberFormat(LANGUAGE.FRENCH).format(1500)}** 💰, à avoir sur vous`);
+	});
+
 	it("only tells where to look when the next item of a category does not depend on a value", () => {
 		const quest = recipesQuest();
 		expect(QuestUtils.formatCategory(quest, quest.categories[6], LANGUAGE.FRENCH).split("\n")).toEqual([

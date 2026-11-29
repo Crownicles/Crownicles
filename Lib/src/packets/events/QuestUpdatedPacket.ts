@@ -3,7 +3,7 @@ import {
 } from "../CrowniclesPacket";
 import { QuestProgress } from "../../types/QuestProgress";
 import {
-	CollectionQuestId, QuestCategoryId, QuestUpdateKind
+	CollectionQuestCategoryId, QuestUpdateKind
 } from "../../constants/QuestConstants";
 
 /**
@@ -20,5 +20,5 @@ export class QuestUpdatedPacket extends CrowniclesPacket {
 	update!: QuestUpdateKind;
 
 	/** Categories of a collection quest completed by this update */
-	completedCategories?: QuestCategoryId<CollectionQuestId>[];
+	completedCategories?: CollectionQuestCategoryId[];
 }

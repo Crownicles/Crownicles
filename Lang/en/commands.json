@@ -2461,6 +2461,7 @@
           "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} recipes",
           "completedValue": "You know every recipe the kingdom has to offer: the quest has been added to your completed quests.",
           "categoryCompleted": "{{icon}} **{{label}}**: you know all of its recipes.",
+          "nextPrice": "• Next recipe: **{{next, number}}** {emote:unitValues.money}, to be carried on you",
           "categories": {
             "PLAYER_LEVEL_MILESTONE": {
               "label": "Level",
@@ -2489,13 +2490,13 @@
               "label": "Farmer",
               "icon": "{emote:smallEvents.farmer}",
               "hint": "• Run into Mylène, the farmer, on a road along the plains of the continent\n• She only sells her recipes to members of a guild whose warehouse can still take in salads",
-              "next": "• Next recipe: **{{next, number}}** {emote:unitValues.money}, to be carried on you"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "GASPARD_JO": {
               "label": "Gaspard-Jo",
               "icon": "{emote:smallEvents.ultimateFoodMerchant}",
               "hint": "• Run into Gaspard-Jo, the soup merchant, on the continent",
-              "next": "• Next recipe: **{{next, number}}** {emote:unitValues.money}, to be carried on you"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "ISLAND_BOSS": {
               "label": "Island final bosses",

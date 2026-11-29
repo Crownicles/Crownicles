@@ -45,7 +45,7 @@ import { InventorySlots } from "../database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { chooseDestination } from "./ReportDestinationService";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
-import { notifyRecipesDiscovered } from "../quests/CookingRecipesQuest";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import {
 	applyMaterialLoot, generateBossLoot, updateCollectMaterialsMission
@@ -264,9 +264,7 @@ async function applyPveBossWinRewards(ctx: ApplyPveBossWinRewardsCtx): Promise<v
 		materialLoot,
 		...discoveredRecipe ? { discoveredRecipe } : {}
 	});
-	if (discoveredRecipe) {
-		await notifyRecipesDiscovered(endFightResponse, player, [discoveredRecipe]);
-	}
+	endFightResponse.push(...await buildRecipesQuestPackets(player, discoveredRecipe ? [discoveredRecipe] : []));
 	await MissionsController.update(player, endFightResponse, {
 		missionId: PVE_BOSS_MISSION_IDS.WIN_BOSS satisfies PveBossMissionId
 	});

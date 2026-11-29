@@ -44,7 +44,7 @@ import {
 	CollectionQuestProgress, QuestProgress, StepQuestProgress
 } from "../../../../Lib/src/types/QuestProgress";
 import {
-	QUEST_UPDATE_KINDS, QuestUpdateKind
+	CollectionQuestCategoryId, QUEST_UPDATE_KINDS, QuestUpdateKind
 } from "../../../../Lib/src/constants/QuestConstants";
 import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
 import { APIEmbedField } from "discord.js";
@@ -190,8 +190,13 @@ function buildStepQuestUpdatedFields(quest: StepQuestProgress, updateKind: Quest
 /**
  * Fields of a collection quest update: the categories just completed, then the completion of the quest
  */
-function buildCollectionQuestUpdatedFields(quest: CollectionQuestProgress, packet: QuestUpdatedPacket, lng: Language): APIEmbedField[] {
-	const completedCategories = quest.categories.filter(category => packet.completedCategories?.includes(category.categoryId));
+function buildCollectionQuestUpdatedFields(
+	quest: CollectionQuestProgress,
+	update: QuestUpdateKind,
+	completedCategoryIds: readonly CollectionQuestCategoryId[],
+	lng: Language
+): APIEmbedField[] {
+	const completedCategories = quest.categories.filter(category => completedCategoryIds.includes(category.categoryId));
 	return [
 		...completedCategories.length > 0
 			? [
@@ -207,7 +212,7 @@ function buildCollectionQuestUpdatedFields(quest: CollectionQuestProgress, packe
 				}
 			]
 			: [],
-		...packet.update === QUEST_UPDATE_KINDS.COMPLETED ? [buildQuestCompletedField(quest, lng)] : []
+		...update === QUEST_UPDATE_KINDS.COMPLETED ? [buildQuestCompletedField(quest, lng)] : []
 	];
 }
 
@@ -219,7 +224,7 @@ function buildQuestUpdatedFields(packet: QuestUpdatedPacket, lng: Language): API
 	return [
 		...QuestProgressUtils.isStepQuest(quest)
 			? buildStepQuestUpdatedFields(quest, packet.update, lng)
-			: buildCollectionQuestUpdatedFields(quest, packet, lng),
+			: buildCollectionQuestUpdatedFields(quest, packet.update, packet.completedCategories ?? [], lng),
 		{
 			name: i18n.t("notifications:quests.journal", { lng }),
 			value: i18n.t("notifications:quests.journalValue", { lng })

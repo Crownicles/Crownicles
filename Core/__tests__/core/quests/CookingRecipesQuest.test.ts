@@ -2,7 +2,7 @@ import {
 	afterEach, beforeEach, describe, expect, it, vi
 } from "vitest";
 import {
-	computeRecipeSourcesProgress, notifyRecipesDiscovered, RecipeSourcesState
+	buildRecipesQuestPackets, computeRecipeSourcesProgress, RecipeSourcesState
 } from "../../../src/core/quests/CookingRecipesQuest";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import {
@@ -16,9 +16,6 @@ import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData
 import { QuestCategoryProgress } from "../../../../Lib/src/types/QuestProgress";
 import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
-import {
-	CrowniclesPacket
-} from "../../../../Lib/src/packets/CrowniclesPacket";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 
@@ -153,7 +150,7 @@ describe("computeRecipeSourcesProgress", () => {
 	});
 });
 
-describe("notifyRecipesDiscovered", () => {
+describe("buildRecipesQuestPackets", () => {
 	const player = {
 		id: 1,
 		keycloakId: "keycloak",
@@ -169,9 +166,7 @@ describe("notifyRecipesDiscovered", () => {
 
 	async function notify(knownRecipeIds: string[], learnedRecipeIds: string[]): Promise<QuestUpdatedPacket[]> {
 		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([...knownRecipeIds, ...learnedRecipeIds]);
-		const response: CrowniclesPacket[] = [];
-		await notifyRecipesDiscovered(response, player, displayInfo(learnedRecipeIds));
-		return response as QuestUpdatedPacket[];
+		return await buildRecipesQuestPackets(player, displayInfo(learnedRecipeIds));
 	}
 
 	beforeEach(() => {
@@ -217,12 +212,9 @@ describe("notifyRecipesDiscovered", () => {
 
 	it("reads nothing when no recipe of the quest was learned", async () => {
 		const discoveredRecipeIds = vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds");
-		const response: CrowniclesPacket[] = [];
 
-		await notifyRecipesDiscovered(response, player, []);
-		await notifyRecipesDiscovered(response, player, displayInfo([DEFAULT_RECIPE_ID]));
-
-		expect(response).toEqual([]);
+		expect(await buildRecipesQuestPackets(player, [])).toEqual([]);
+		expect(await buildRecipesQuestPackets(player, displayInfo([DEFAULT_RECIPE_ID]))).toEqual([]);
 		expect(discoveredRecipeIds).not.toHaveBeenCalled();
 	});
 });

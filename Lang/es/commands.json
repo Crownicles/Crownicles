@@ -2461,6 +2461,7 @@
           "completedQuest": "{{icon}} **{{name}}** — {emote:quests.completed} {{max}}/{{max}} recetas",
           "completedValue": "Conoces todas las recetas que el reino puede ofrecer: la misión pasa a formar parte de tus misiones completadas.",
           "categoryCompleted": "{{icon}} **{{label}}**: conoces todas sus recetas.",
+          "nextPrice": "• Próxima receta: **{{next, number}}** {emote:unitValues.money}, que debes llevar encima",
           "categories": {
             "PLAYER_LEVEL_MILESTONE": {
               "label": "Nivel",
@@ -2489,13 +2490,13 @@
               "label": "Granjera",
               "icon": "{emote:smallEvents.farmer}",
               "hint": "• Encontrarte con Mylène, la granjera, en un camino junto a las llanuras del continente\n• Solo vende sus recetas a miembros de un gremio cuyo almacén aún pueda recibir ensaladas",
-              "next": "• Próxima receta: **{{next, number}}** {emote:unitValues.money}, que debes llevar encima"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "GASPARD_JO": {
               "label": "Gaspard-Jo",
               "icon": "{emote:smallEvents.ultimateFoodMerchant}",
               "hint": "• Encontrarte con Gaspard-Jo, el mercader de sopa, en el continente",
-              "next": "• Próxima receta: **{{next, number}}** {emote:unitValues.money}, que debes llevar encima"
+              "next": "$t(commands:missions.quests.list.cookingRecipes.nextPrice)"
             },
             "ISLAND_BOSS": {
               "label": "Jefes finales de las islas",

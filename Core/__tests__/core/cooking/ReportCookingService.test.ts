@@ -16,7 +16,7 @@ vi.mock("../../../src/core/utils/MaterialLootUtils", () => ({ updateCollectMater
 
 vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
 	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
-	notifyRecipesDiscovered: vi.fn().mockResolvedValue(undefined)
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({ withLockedPlayerAndMissions: vi.fn() }));
@@ -78,7 +78,8 @@ import {
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { asPlayer } from "../ModelStubs";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
-import { notifyRecipesDiscovered } from "../../../src/core/quests/CookingRecipesQuest";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 
 const KEYCLOAK_ID = "cook-keycloak-id";
 const HOME_ID = 12;
@@ -679,15 +680,31 @@ describe("craft outputs", () => {
 			});
 		});
 
-		it("should relay the recipes unlocked by the cooking level to the recipes quest", async () => {
+		it("should relay the recipes unlocked by the cooking level to the recipes quest, right after the craft result", async () => {
 			const discoveredRecipes = [RecipeDiscoveryService.toDisplayInfo(RecipeDiscoveryService.getCookingLevelRecipes()[0])];
+			const recipesQuestPacket = new QuestUpdatedPacket();
+			vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 
 			const response = await craft("potion_health_1", craftResult({
 				levelUp: true, newLevel: 31, discoveredRecipes
 			}));
 
 			expect(response[0]).toMatchObject({ discoveredRecipes });
-			expect(notifyRecipesDiscovered).toHaveBeenCalledWith(response, lockedCook, discoveredRecipes);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(lockedCook, discoveredRecipes);
+			expect(response[1]).toBe(recipesQuestPacket);
+		});
+
+		it("should build the recipes quest notification before giving the crafted item, which can complete a mission teaching another recipe", async () => {
+			vi.mocked(buildRecipesQuestPackets).mockClear();
+			vi.mocked(ItemUtils.giveItemToPlayer).mockClear();
+
+			await craft("potion_health_1", craftResult({
+				levelUp: true, newLevel: 31
+			}));
+
+			expect(ItemUtils.giveItemToPlayer).toHaveBeenCalledOnce();
+			expect(vi.mocked(buildRecipesQuestPackets).mock.invocationCallOrder[0])
+				.toBeLessThan(vi.mocked(ItemUtils.giveItemToPlayer).mock.invocationCallOrder[0]);
 		});
 
 		it("should not mention the master chef badge when it was not earned", async () => {

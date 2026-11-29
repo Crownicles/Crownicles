@@ -54,11 +54,15 @@ const QUEST_STEP_HINT_PARAMS: Record<StepQuestId, (stepIndex: number) => QuestSt
 	[QUEST_IDS.SEEDS]: stepIndex => getSeedStepHintParams(QuestConstants.SEEDS_STEP_PLANTS[QuestConstants.STEPS[QUEST_IDS.SEEDS][stepIndex]])
 };
 
-export abstract class QuestUtils {
-	static isCompleted(quest: QuestProgress): boolean {
-		return QuestProgressUtils.isCompleted(quest);
-	}
+/**
+ * Context of the line of a category, which only shows how to progress while the category is not completed
+ */
+const CATEGORY_LINE_CONTEXTS = {
+	COMPLETED: "completed",
+	ONGOING: "ongoing"
+} as const;
 
+export abstract class QuestUtils {
 	/**
 	 * Icon and name of the quest
 	 */
@@ -132,7 +136,7 @@ export abstract class QuestUtils {
 		return StringUtils.joinLines([
 			i18n.t("commands:missions.quests.categoryLine", {
 				lng,
-				context: isCompleted ? "completed" : "ongoing",
+				context: isCompleted ? CATEGORY_LINE_CONTEXTS.COMPLETED : CATEGORY_LINE_CONTEXTS.ONGOING,
 				...QuestUtils.getCategoryIconAndLabel(quest, category, lng),
 				progressionBar: MissionUtils.generateDisplayProgression(category.found, category.total),
 				found: category.found,

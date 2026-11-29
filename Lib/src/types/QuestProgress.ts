@@ -1,5 +1,5 @@
 import {
-	CollectionQuestId, QuestCategoryId, StepQuestId
+	CollectionQuestCategoryId, CollectionQuestId, StepQuestId
 } from "../constants/QuestConstants";
 
 /**
@@ -16,7 +16,7 @@ export type StepQuestProgress = {
  * Progress of a player in a category of a collection quest
  */
 export type QuestCategoryProgress = {
-	categoryId: QuestCategoryId<CollectionQuestId>;
+	categoryId: CollectionQuestCategoryId;
 
 	/** Number of items of the category the player found */
 	found: number;

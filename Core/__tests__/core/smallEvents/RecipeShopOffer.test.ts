@@ -3,7 +3,8 @@ import {
 } from "vitest";
 import { openRecipeShopOffer } from "../../../src/core/smallEvents/recipeShopOffer";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
-import { notifyRecipesDiscovered } from "../../../src/core/quests/CookingRecipesQuest";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { RecipeDiscoverySource } from "../../../../Lib/src/constants/CookingConstants";
 import { RecipeShopSource } from "../../../../Lib/src/packets/interaction/ReactionCollectorRecipeShopSmallEvent";
 import {
@@ -23,7 +24,7 @@ vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => (
 
 vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
 	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
-	notifyRecipesDiscovered: vi.fn().mockResolvedValue(undefined)
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
 const recipe = RecipeDiscoveryService.getSourceRecipes(RecipeDiscoverySource.FARMER)[0];
@@ -52,7 +53,7 @@ const offerFarmerRecipe: SmallEventFuncs = {
 
 async function offer(player: TestPlayer, bought = true): Promise<SmallEventRun> {
 	vi.spyOn(RecipeDiscoveryService, "discoverAndPay").mockResolvedValue(bought);
-	vi.mocked(notifyRecipesDiscovered).mockClear();
+	vi.mocked(buildRecipesQuestPackets).mockClear();
 	return await runSmallEvent(offerFarmerRecipe, player);
 }
 
@@ -61,7 +62,10 @@ describe("recipe shop offer", () => {
 
 	it("teaches the bought recipe and makes the recipes quest progress", async () => {
 		const player = createTestPlayer();
-		const response = await reactWith(await offer(player), ReactionCollectorAcceptReaction);
+		const recipesQuestPacket = new QuestUpdatedPacket();
+		const run = await offer(player);
+		vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
+		const response = await reactWith(run, ReactionCollectorAcceptReaction);
 
 		expect(RecipeDiscoveryService.discoverAndPay).toHaveBeenCalledWith({
 			player,
@@ -74,14 +78,15 @@ describe("recipe shop offer", () => {
 			recipe: RecipeDiscoveryService.toDisplayInfo(recipe),
 			recipeCost: 15
 		});
-		expect(notifyRecipesDiscovered).toHaveBeenCalledWith(response, player, [RecipeDiscoveryService.toDisplayInfo(recipe)]);
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, [RecipeDiscoveryService.toDisplayInfo(recipe)]);
+		expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(packetsOf(response, SmallEventRecipeShopAcceptedPacket)[0]) + 1);
 	});
 
 	it("teaches nothing when the player can no longer pay", async () => {
 		const response = await reactWith(await offer(createTestPlayer(), false), ReactionCollectorAcceptReaction);
 
 		expect(packetsOf(response, SmallEventRecipeShopCannotBuyPacket)).toHaveLength(1);
-		expect(notifyRecipesDiscovered).not.toHaveBeenCalled();
+		expect(buildRecipesQuestPackets).not.toHaveBeenCalled();
 	});
 
 	it("teaches nothing when the player refuses", async () => {
@@ -89,6 +94,6 @@ describe("recipe shop offer", () => {
 
 		expect(packetsOf(response, SmallEventRecipeShopRefusedPacket)).toHaveLength(1);
 		expect(RecipeDiscoveryService.discoverAndPay).not.toHaveBeenCalled();
-		expect(notifyRecipesDiscovered).not.toHaveBeenCalled();
+		expect(buildRecipesQuestPackets).not.toHaveBeenCalled();
 	});
 });

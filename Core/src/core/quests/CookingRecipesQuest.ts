@@ -16,9 +16,9 @@ import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import PlayerCookingRecipe from "../database/game/models/PlayerCookingRecipe";
 import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
 import { Campaign } from "../missions/Campaign";
-import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import {
-	notifyCollectionQuestProgress, QuestCategoryCounts
+	buildCollectionQuestPackets, QuestCategoryCounts
 } from "./CollectionQuests";
 
 /**
@@ -40,13 +40,17 @@ type NextRequirementComputer = (nextRecipe: CookingRecipe, found: number, state:
  * The progression sources grant a recipe when the progression moves past its milestone: a milestone already passed
  * without its recipe (a player who progressed before the recipe existed) is only caught up on at the next progression
  */
-function atLeastNextProgression(requirement: number | null | undefined, progress: number): number | undefined {
-	return requirement === null || requirement === undefined ? undefined : Math.max(requirement, progress + 1);
+function atLeastNextProgression(requirement: number | null, progress: number): number | undefined {
+	return requirement === null ? undefined : Math.max(requirement, progress + 1);
 }
 
-function getMilestoneOfRecipe(source: ProgressionRecipeSource, recipe: CookingRecipe): number | undefined {
+function getMilestoneOfRecipe(source: ProgressionRecipeSource, recipe: CookingRecipe): number | null {
 	return RecipeDiscoveryService.getProgressionUnlocks(source)
-		.find(unlock => unlock.recipe.id === recipe.id)?.requiredProgress;
+		.find(unlock => unlock.recipe.id === recipe.id)?.requiredProgress ?? null;
+}
+
+function countKnownRecipes(recipes: readonly CookingRecipe[], knownRecipeIds: ReadonlySet<string>): number {
+	return recipes.filter(recipe => knownRecipeIds.has(recipe.id)).length;
 }
 
 const NEXT_REQUIREMENT_COMPUTERS: Record<CookingRecipesQuestSource, NextRequirementComputer> = {
@@ -64,7 +68,7 @@ const NEXT_REQUIREMENT_COMPUTERS: Record<CookingRecipesQuestSource, NextRequirem
 
 function computeSourceProgress(source: CookingRecipesQuestSource, state: RecipeSourcesState): QuestCategoryProgress {
 	const recipes = RecipeDiscoveryService.getSourceRecipes(source);
-	const found = recipes.filter(recipe => state.discoveredRecipeIds.has(recipe.id)).length;
+	const found = countKnownRecipes(recipes, state.discoveredRecipeIds);
 	const nextRecipe = recipes.find(recipe => !state.discoveredRecipeIds.has(recipe.id));
 	const nextRequirement = nextRecipe ? NEXT_REQUIREMENT_COMPUTERS[source](nextRecipe, found, state) : undefined;
 	return {
@@ -106,8 +110,7 @@ function countBySource(discoveredRecipes: readonly RecipeDisplayInfo[]): QuestCa
 	const discoveredRecipeIds = new Set(discoveredRecipes.map(recipe => recipe.recipeId));
 	const counts: QuestCategoryCounts = {};
 	for (const source of COOKING_RECIPES_QUEST_SOURCES) {
-		const count = RecipeDiscoveryService.getSourceRecipes(source)
-			.filter(recipe => discoveredRecipeIds.has(recipe.id)).length;
+		const count = countKnownRecipes(RecipeDiscoveryService.getSourceRecipes(source), discoveredRecipeIds);
 		if (count > 0) {
 			counts[source] = count;
 		}
@@ -116,18 +119,14 @@ function countBySource(discoveredRecipes: readonly RecipeDisplayInfo[]): QuestCa
 }
 
 /**
- * Tell the player how the recipes they just learned made the cooking recipes quest progress.
- * Must be called once the recipes are saved, with the recipes newly learned only
+ * Notification of the milestone of the cooking recipes quest reached by the recipes just learned, if any.
+ * Must be built as soon as the recipes are saved, before the flow can teach another one (a mission completed, a level reached):
+ * a recipe learned in between would be taken for an older one, and the milestone it reaches announced twice or never
  */
-export async function notifyRecipesDiscovered(response: CrowniclesPacket[], player: Player, discoveredRecipes: readonly RecipeDisplayInfo[]): Promise<void> {
+export async function buildRecipesQuestPackets(player: Player, discoveredRecipes: readonly RecipeDisplayInfo[]): Promise<QuestUpdatedPacket[]> {
 	const newlyFound = countBySource(discoveredRecipes);
 	if (Object.keys(newlyFound).length === 0) {
-		return;
+		return [];
 	}
-	notifyCollectionQuestProgress({
-		response,
-		player,
-		quest: await computeCookingRecipesQuestProgress(player),
-		newlyFound
-	});
+	return buildCollectionQuestPackets(player, await computeCookingRecipesQuestProgress(player), newlyFound);
 }
