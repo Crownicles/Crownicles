@@ -522,6 +522,12 @@ export interface PossibilityOutcome {
 	nextEvent?: number;
 
 	/**
+	 * Key of the intro variant shown the next time the player gets this event (`introVariants.<key>` in the translations).
+	 * The variant lasts until then: the next outcome of the event, logged, replaces this one
+	 */
+	introVariant?: string;
+
+	/**
 	 * Choose a random map type to go in the list
 	 */
 	mapTypesDestination?: string[];

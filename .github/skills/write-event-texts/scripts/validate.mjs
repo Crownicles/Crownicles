@@ -30,7 +30,8 @@ import {
 const OUTCOME_KEYS = new Set([
 	"condition", "requirements", "lostTime", "health", "karma", "effect", "money", "energy", "gems", "tokens", "bonusExperience",
 	"bonusPoints", "randomItem", "randomPet", "givePet", "oneshot", "nextEvent", "mapTypesDestination", "mapTypesExcludeDestination",
-	"mapLink", "goBackToPreviousMap", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "fight", "useBed", "petLove"
+	"mapLink", "goBackToPreviousMap", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "fight", "useBed", "petLove",
+	"introVariant"
 ]);
 const FIGHT_CONSEQUENCE_KEYS = new Set(["money", "health", "experience", "effect", "lostTime", "randomItem"]);
 const REQ_RANGES = ["level", "karma", "health", "attack", "defense", "speed", "energyPercent", "money", "petRarity", "cookingLevel", "weaponLevel", "armorLevel"];
@@ -601,11 +602,41 @@ function checkData(report, inp, out, game) {
 	checkTierVariety(report, dp);
 	checkKarmaOfPeople(report, dp, tp);
 	checkSameSpeciesPets(report, dp, tp, game.pets);
+	checkIntroVariants(report, out, dp);
 	const fightingChoices = entriesOf(dp).filter(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).some(([, x]) => get(x, "fight") !== null));
 	if (fightingChoices.length > 1) {
 		report.warnings.push(`${fightingChoices.length} choices lead to a fight (at most 1 per event)`);
 	}
 	return counts;
+}
+
+/**
+ * Check that every intro variant left by an outcome has its text, and that every variant text is left by an outcome
+ * @param {Report} report
+ * @param {any} out writer output
+ * @param {object} dp possibilities of the data
+ */
+function checkIntroVariants(report, out, dp) {
+	const left = new Set();
+	for (const [name, possibility] of entriesOf(dp)) {
+		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
+			if (!Object.hasOwn(x, "introVariant")) {
+				continue;
+			}
+			if (typeof x.introVariant !== "string" || !/^[a-z][A-Za-z0-9]*$/u.test(x.introVariant)) {
+				report.errors.push(`data.${name}.${outcome}: introVariant must be a camelCase key`);
+				continue;
+			}
+			left.add(x.introVariant);
+		}
+	}
+	const texts = new Set(keysOf(get(out, "introVariants", {})));
+	for (const variant of difference(left, texts)) {
+		report.errors.push(`introVariants.${variant}: missing text for the intro variant an outcome leaves`);
+	}
+	for (const variant of difference(texts, left)) {
+		report.errors.push(`introVariants.${variant}: no outcome leaves this intro variant`);
+	}
 }
 
 /**

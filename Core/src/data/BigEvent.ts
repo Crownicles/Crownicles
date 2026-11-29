@@ -7,6 +7,7 @@ import { Possibility } from "./events/Possibility";
 import Player from "../core/database/game/models/Player";
 import { RandomUtils } from "../../../Lib/src/utils/RandomUtils";
 import { verifyPossibilityCondition } from "./events/PossibilityCondition";
+import { LogsReadRequests } from "../core/database/logs/LogsReadRequests";
 
 export class BigEvent extends Data<number> {
 	/**
@@ -40,6 +41,21 @@ export class BigEvent extends Data<number> {
 
 		return possibilities;
 	}
+
+	/**
+	 * The intro variant left by the outcome the player got the last time they got this event, if that outcome leaves one
+	 * @param player
+	 */
+	public async getIntroVariant(player: Player): Promise<string | undefined> {
+		// Most events have no variant: they never read the logs
+		const hasIntroVariants = Object.values(this.possibilities)
+			.some(possibility => Object.values(possibility.outcomes).some(outcome => outcome.introVariant));
+		if (!hasIntroVariants) {
+			return undefined;
+		}
+		const lastOutcome = await LogsReadRequests.getLastEventOutcome(player.keycloakId, this.id);
+		return lastOutcome ? this.possibilities[lastOutcome.possibilityName]?.outcomes[lastOutcome.outcomeId]?.introVariant : undefined;
+	}
 }
 
 export class BigEventDataController extends DataControllerNumber<BigEvent> {
@@ -58,20 +74,16 @@ export class BigEventDataController extends DataControllerNumber<BigEvent> {
 	 * @param mapId
 	 */
 	public getEventsNotFiltered(mapId: number): BigEvent[] {
-		if (!this.globalEvents) {
-			this.globalEvents = this.getValuesArray().filter(event => event.triggers?.filter(trigger => trigger.mapId).length === 0);
-		}
+		const globalEvents = this.globalEvents ?? this.getValuesArray().filter(event => event.triggers?.filter(trigger => trigger.mapId).length === 0);
+		this.globalEvents = globalEvents;
 
-		let mapEvents: BigEvent[];
-		if (!this.mapEvents.has(mapId)) {
+		let mapEvents = this.mapEvents.get(mapId);
+		if (!mapEvents) {
 			mapEvents = this.getValuesArray().filter(event => event.triggers?.filter(trigger => trigger.mapId === mapId).length !== 0);
 			this.mapEvents.set(mapId, mapEvents);
 		}
-		else {
-			mapEvents = this.mapEvents.get(mapId)!;
-		}
 
-		return this.globalEvents!.concat(mapEvents);
+		return globalEvents.concat(mapEvents);
 	}
 
 	/**

@@ -135,6 +135,11 @@ export function checkTexts(report, out, orig) {
 	checkText(report, "text", get(out, "text"), {
 		ref: need(orig, "text"), kind: "intro"
 	});
+	for (const [variant, text] of entriesOf(get(out, "introVariants", {}))) {
+		checkText(report, `introVariants.${variant}`, text, {
+			ref: need(orig, "text"), kind: "intro"
+		});
+	}
 	const tp = get(out, "possibilities", {});
 	const missing = difference(keysOf(origPossibilities), keysOf(tp));
 	if (missing.size > 0) {

@@ -42,6 +42,7 @@ import { ExpeditionConstants } from "../../../../../Lib/src/constants/Expedition
 import { LogsInnRooms } from "./models/LogsInnRooms";
 import { getPveIslandLeaveDates } from "./requests/LogsPveIslandRequests";
 import { LogsKingGuardFightsRequests } from "./requests/LogsKingGuardFightsRequests";
+import { ReportConstants } from "../../../../../Lib/src/constants/ReportConstants";
 
 export type RankedFightResult = {
 	won: number;
@@ -58,6 +59,16 @@ export type PersonalFightDailySummary = {
 export type WeeklyShopBuyoutScope = {
 	playerId: number;
 	startOfWeek: Second;
+};
+
+type LastBigEventLog = {
+	date: number;
+	possibility: LogsPossibilities;
+};
+
+export type LoggedBigEventOutcome = {
+	possibilityName: string;
+	outcomeId: string;
 };
 
 /**
@@ -241,20 +252,20 @@ export class LogsReadRequests {
 	}
 
 	/**
-	 * Get the date of the last event id for the player
+	 * Get the last time the player got the big event, with the outcome they got
 	 * @param keycloakId
 	 * @param eventId
 	 */
-	static async getLastEventDate(keycloakId: string, eventId: number): Promise<Date | null> {
+	private static async getLastEventLog(keycloakId: string, eventId: number): Promise<LastBigEventLog | null> {
 		// Skip if keycloakId is invalid (can happen with deleted/corrupted players)
 		if (!keycloakId) {
 			return null;
 		}
 
-		// Get all possibilities id for the big event
-		const possibilityIds = (await LogsPossibilities.findAll({
+		// Get all possibilities of the big event
+		const possibilities = await LogsPossibilities.findAll({
 			where: { bigEventId: eventId }
-		})).map(possibility => possibility.id);
+		});
 
 		// Get logs player id
 		const logsPlayer = await LogsPlayers.findOne({
@@ -271,13 +282,45 @@ export class LogsReadRequests {
 			order: [["date", "DESC"]],
 			where: {
 				possibilityId: {
-					[Op.in]: possibilityIds
+					[Op.in]: possibilities.map(possibility => possibility.id)
 				},
 				playerId: logsPlayer.id
 			}
 		});
+		const possibility = possibilities.find(eventPossibility => eventPossibility.id === lastEvent?.possibilityId);
 
+		return lastEvent && possibility
+			? {
+				date: lastEvent.date,
+				possibility
+			}
+			: null;
+	}
+
+	/**
+	 * Get the date of the last event id for the player
+	 * @param keycloakId
+	 * @param eventId
+	 */
+	static async getLastEventDate(keycloakId: string, eventId: number): Promise<Date | null> {
+		const lastEvent = await this.getLastEventLog(keycloakId, eventId);
 		return lastEvent ? new Date(lastEvent.date * 1000) : null;
+	}
+
+	/**
+	 * Get the outcome the player got the last time they got the big event
+	 * @param keycloakId
+	 * @param eventId
+	 */
+	static async getLastEventOutcome(keycloakId: string, eventId: number): Promise<LoggedBigEventOutcome | null> {
+		const lastEvent = await this.getLastEventLog(keycloakId, eventId);
+		if (!lastEvent) {
+			return null;
+		}
+		return {
+			possibilityName: lastEvent.possibility.possibilityName ?? ReportConstants.END_POSSIBILITY_ID,
+			outcomeId: lastEvent.possibility.issueIndex.toString()
+		};
 	}
 
 	/**

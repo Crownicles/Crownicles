@@ -277,6 +277,16 @@ Aucun profil de joueur ne doit prendre cher trop souvent, et aucune carte ne doi
 - **Le mot du texte suit le seuil**, et inversement.
 - **La condition est la cause de ce qui arrive.** Le joueur doit pouvoir relier son issue à ce qui la déclenche. La fatigue dépend de l'énergie (`energyPercent`), pas de la vitesse. La vitesse sert à rattraper, esquiver, se rattraper à temps ou fuir, et le texte le montre (*Trop lent pour l'éviter…*, *vous ne vous rattrapez pas à temps*). Event 14 : continuer malgré la fatigue faisait s'effondrer les joueurs à 10 de vitesse ou moins et donnait des ampoules aux autres ; c'est maintenant l'énergie qui décide (`max` 15 : il s'endort au bord du chemin ; 16 à 50 : il traîne les pieds).
 
+### Une issue qui laisse une trace
+
+Une issue peut changer l'intro de la prochaine fois où le joueur tombe sur le même event : `"introVariant": "<clé>"` dans ses données, et le texte de l'intro modifiée dans `introVariants.<clé>` de `Lang/fr/events.json` (dans l'atelier, `introVariants` à côté de `text`). Le jeu lit dans l'historique du joueur la dernière issue qu'il a eue à cet event : si elle porte un `introVariant`, l'intro modifiée s'affiche. La trace s'efface d'elle-même, puisque l'issue suivante la remplace. Chaque event garde sa propre trace : un joueur peut en avoir plusieurs en attente, dans des events différents.
+
+- **La même scène, avec un détail discret mais clair** qui rappelle ce qui s'est passé. Le joueur qui a eu l'issue le reconnaît ; celui qui ne l'a pas eue ne voit jamais la variante. Le reste de l'intro ne change pas.
+- **Toutes les issues de l'event restent vraies avec la variante**, comme avec l'intro normale (voir « L'intro fixe l'état des choses »).
+- **Une boucle est bienvenue.** Si l'issue peut revenir dans la scène modifiée, elle laisse la même trace, et l'histoire se répète sans fin.
+- **L'issue garde son numéro.** Le jeu la retrouve par son numéro : renuméroter, ou donner à la trace un numéro qui a servi à une autre issue, ferait apparaître la variante à des joueurs qui ne l'ont pas méritée.
+- **Exemple, event 20.** Le joueur au karma très bas passe son chemin. Le garde lui confie la bourse volée en guise d'acompte : il aura un jour besoin de lui pour libérer la place de son sergent. À la visite suivante, le garde porte un uniforme tout neuf, et la femme est acculée sous l'avis de recherche d'un sergent disparu. Le joueur comprend que l'ancien garde a pris la place du sergent, et qu'une nouvelle recrue a repris son racket. S'il passe encore son chemin, la nouvelle recrue lui fait la même offre.
+
 ### L'échelle des seuils
 
 L'échelle est calée sur les 130 joueurs réguliers en production, c'est-à-dire ceux qui ont joué au moins 3 jours sur 14. Les statistiques comptent l'équipement et la potion. Le niveau médian est 96.
@@ -370,7 +380,7 @@ L'échelle est calée sur les 130 joueurs réguliers en production, c'est-à-dir
 Les scripts sont dans `scripts/` à côté de ce fichier, et se lancent depuis la racine du dépôt. Ils travaillent dans `.event-rewrites/` (ignoré par git) : `input/<id>.json` pour l'entrée, `out/<id>.json` pour la réécriture.
 
 1. **Préparer l'entrée.** `node .github/skills/write-event-texts/scripts/prepare.mjs <id> [--draft-ref <commit>]` écrit `input/<id>.json` : les textes et la mécanique de `develop`, le canon du lieu (lu dans la bible) et, avec `--draft-ref`, une version à reprendre (champ `draft`) : le brouillon d'un contributeur, ou `HEAD` pour repasser un event déjà réécrit.
-2. **Écrire la sortie**, en commençant par visualiser la scène (première puce des `notes`). Le rédacteur (souvent un agent, à qui l'on donne `references/brief.md` et, selon le cas, `repasse.md` ou `draft-rework.md`) écrit `out/<id>.json` : `text`, `possibilities`, `data` (le contenu complet de `Core/resources/events/<id>.json`), `icons` et `notes`.
+2. **Écrire la sortie**, en commençant par visualiser la scène (première puce des `notes`). Le rédacteur (souvent un agent, à qui l'on donne `references/brief.md` et, selon le cas, `repasse.md` ou `draft-rework.md`) écrit `out/<id>.json` : `text`, `possibilities`, `data` (le contenu complet de `Core/resources/events/<id>.json`), `icons`, `notes`, et `introVariants` quand une issue laisse une trace.
 3. **Valider.** `node .github/skills/write-event-texts/scripts/validate.mjs <id>` vérifie le style, les longueurs, la parité entre textes et données, les destinations et la couverture de tous les profils. Sa section `BALANCE` dit comment l'event déplace l'équilibre global (`references/balance.md`) ; `node .github/skills/write-event-texts/scripts/balance.mjs <id>` en donne le détail profil par profil.
 4. **Appliquer.** `node .github/skills/write-event-texts/scripts/apply.mjs [ids]` écrit `Lang/fr/events.json`, `Core/resources/events/<id>.json` et les emojis dans `Lib/src/CrowniclesIcons.ts` (il retire ceux des issues supprimées). Il n'écrit que le français : les autres langues sont à traduire ensuite (`node .github/scripts/check-translations.mjs parity Lang` liste les clés manquantes).
 5. **Tester :**

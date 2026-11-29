@@ -386,7 +386,8 @@
             }
           },
           "money": 120,
-          "karma": -5
+          "karma": -5,
+          "introVariant": "newRecruit"
         }
       }
     },

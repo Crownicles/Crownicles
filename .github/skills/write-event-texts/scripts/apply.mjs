@@ -8,7 +8,7 @@
  * The events listed in reviewed.json are frozen: they are skipped, or refused when named, unless --allow-reviewed.
  *
  * Writes, for each event:
- * - its texts in Lang/fr/events.json,
+ * - its texts in Lang/fr/events.json, intro variants (`introVariants`) included,
  * - its mechanics in Core/resources/events/<id>.json,
  * - the emoji of its new possibilities and new "end" outcomes in Lib/src/CrowniclesIcons.ts.
  */
@@ -48,7 +48,11 @@ function langEntry(out) {
 		}
 		setKey(possibilities, name, value);
 	}
-	return ordered([["text", out.text], ["possibilities", possibilities]]);
+	return ordered([
+		["text", out.text],
+		...isObject(out.introVariants) ? [["introVariants", out.introVariants]] : [],
+		["possibilities", possibilities]
+	]);
 }
 
 /**

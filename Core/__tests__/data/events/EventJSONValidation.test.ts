@@ -317,6 +317,24 @@ describe("Event JSON Validation", () => {
 				expect(invalidFields).toEqual([]);
 			});
 
+			it("should have a French intro for every intro variant an outcome leaves", () => {
+				if (!eventData?.possibilities) return;
+
+				const eventId = filename.replace(/\.json$/u, "");
+				const invalidFields: string[] = [];
+
+				Object.entries(eventData.possibilities).forEach(([possibilityKey, possibility]: [string, any]) => {
+					Object.entries(possibility.outcomes ?? {}).forEach(([outcomeKey, outcome]: [string, any]) => {
+						if (outcome.introVariant === undefined) return;
+						if (typeof frenchEventTexts[eventId]?.introVariants?.[outcome.introVariant] !== "string") {
+							invalidFields.push(`${possibilityKey}.outcomes.${outcomeKey} leaves the intro variant ${outcome.introVariant}: Lang/fr needs introVariants.${outcome.introVariant}`);
+						}
+					});
+				});
+
+				expect(invalidFields).toEqual([]);
+			});
+
 			it("should only use known material types and enchantments", () => {
 				if (!eventData?.possibilities) return;
 

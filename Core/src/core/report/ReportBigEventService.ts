@@ -312,7 +312,8 @@ async function doEvent(event: BigEvent, player: Player, time: number, context: P
 
 	const collector = new ReactionCollectorBigEvent(
 		event.id,
-		possibilities.map(possibility => ({ name: possibility[0] }))
+		possibilities.map(possibility => ({ name: possibility[0] })),
+		await event.getIntroVariant(player)
 	);
 
 	const endCallback: EndCallback = async (collector, response) => {

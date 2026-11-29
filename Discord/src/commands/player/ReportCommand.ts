@@ -54,7 +54,8 @@ export async function createBigEventCollector(context: PacketContext, packet: Re
 	const reactions = packet.reactions.map(reaction => reaction.data) as ReactionCollectorBigEventPossibilityReaction[];
 
 	const rows = [new ActionRowBuilder<ButtonBuilder>()];
-	let eventText = `${i18n.t(`events:${data.eventId}.text`, {
+	const introKey = data.introVariant ? `introVariants.${data.introVariant}` : "text";
+	let eventText = `${i18n.t(`events:${data.eventId}.${introKey}`, {
 		lng
 	})}\n\n`;
 	for (const possibility of reactions) {

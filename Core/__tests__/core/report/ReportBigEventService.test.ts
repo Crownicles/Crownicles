@@ -144,7 +144,8 @@ function bigEvent(id: number, possibilities: Record<string, { outcomes: Record<s
 	return {
 		id,
 		tags,
-		getPossibilities: () => Promise.resolve(Object.entries(possibilities))
+		getPossibilities: () => Promise.resolve(Object.entries(possibilities)),
+		getIntroVariant: () => Promise.resolve(undefined)
 	} as unknown as BigEvent; // Only the fields read by the report, the data class needs a resource file
 }
 
@@ -231,6 +232,16 @@ describe("doRandomBigEvent", () => {
 		expect(collector.reactionCollector).toEqual(new ReactionCollectorBigEvent(5, [{ name: "north" }, { name: "end" }]));
 		expect(collector.collectorOptions).toEqual({ allowedPlayerKeycloakIds: ["explorer"] });
 		expect(collector.block).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);
+	});
+
+	it("should show the intro variant left by the outcome the player got the last time", async () => {
+		const guardEvent = bigEvent(20, { skip: { outcomes: { 3: {} } } });
+		vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
+
+		await startBigEvent(guardEvent);
+
+		expect(guardEvent.getIntroVariant).toHaveBeenCalledWith(row);
+		expect(doubles.collectors[0].reactionCollector).toEqual(new ReactionCollectorBigEvent(20, [{ name: "skip" }], "newRecruit"));
 	});
 
 	it("should report a destination without big event and leave the player travelling", async () => {
