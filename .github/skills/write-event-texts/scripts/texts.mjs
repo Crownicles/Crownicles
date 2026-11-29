@@ -99,6 +99,11 @@ const TEXT_RULES = [
 		level: "warnings",
 		test: text => /entendu parler de vous(?:,? et (?:pas )?en bien)?\s*(?:[.!]|$)|(?:dit|parlé|dire) (?:du bien|du mal|en bien|en mal) de vous/u.test(text),
 		message: "\"entendu parler de vous\" alone is vague: say what was heard (votre hargne, vos dons à l'Oracle)"
+	},
+	{
+		level: "warnings",
+		test: text => /(?<!\p{L})(?:une|deux|trois|quatre|cinq|six|dix|\d+) (?:heure|minute)s?(?!\p{L})/u.test(text),
+		message: "precise duration (une heure plus tard, au bout de 30 minutes): it announces a time alteration the outcome does not show; the game displays the time lost, write un moment, plus longtemps que prévu or des heures"
 	}
 ];
 
