@@ -857,11 +857,11 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 1 | Dans la pénombre de la Forêt Du Vieillard, un grand chêne déraciné s'est abattu en travers du sentier. Sa ramure forme un mur de branches br |
 | 2 | Sur les pavés brisés de la Grande Rue, un chien efflanqué au pelage tacheté surgit des ruines d'un ancien comptoir. Il tourne autour de vous |
 | 3 | Sur la Route des Merveilles, entre les étals des marchands ambulants et les échoppes en ruine, votre pied heurte un petit coffret à demi enf |
-| 4 | Vous avez décidé de profiter d'une nuit calme pour continuer votre progression. Le ciel est magnifique et après quelques minutes à le scrute |
-| 5 | Vous avez trouvé une fontaine ! |
-| 6 | Vous vous étiez arrêté dans une grotte pour manger et vous hésitez à repartir... |
-| 7 | Parmi les ruines de Ville Forte, vous découvrez une maison encore debout. Elle semble abandonnée... |
-| 8 | Vous avez décidé de profiter de l'été pour passer par les montagnes tant que les cols ne sont pas trop enneigés. Cependant, l'ascension s'av |
+| 4 | De jour, le marché des vendeurs ambulants encombre la Route des Merveilles. Vous profitez de la nuit pour avancer sans jouer des coudes : le |
+| 5 | Sur la Voie champêtre, la petite route qui relie Mergagnan à la campagne, les charretiers ont bâti une fontaine pour leurs chevaux. L'eau d' |
+| 6 | Là où la Forêt Célestrum grimpe sur les pentes du Mont Célestrum, vous vous êtes arrêté pour manger à l'entrée d'une grotte, près d'un petit |
+| 7 | Parmi les ruines de Ville Forte, loin des quelques paysans qui y vivent encore, une maison de pierre est restée debout. Son toit tient bon, |
+| 8 | Sur le Mont Célestrum, le sentier du col s'avère plus raide que prévu : il se perd dans un éboulis où chaque pas fait rouler des pierres, et |
 | 9 | Au milieu d'un champ de blé du Berceau, à deux pas de la grande route qui traverse la plaine, un paysan fouille ses meules de foin en jurant |
 | 10 | Au bord du Lac Mirage, des familles pique-niquent près des roseaux. Au bout d'un vieux ponton, un pêcheur se bat avec sa canne : un poisson |
 | 11 | À l'orée du Bois Hurlant, où des brigands se cachent dans les grottes des collines, une femme encapuchonnée vous aborde. Elle vous déconseil |

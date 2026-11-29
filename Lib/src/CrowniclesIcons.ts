@@ -733,7 +733,14 @@ export const CrowniclesIcons: {
 			steal: "🤑"
 		},
 		4: {
-			end: { 0: "🏃" },
+			end: {
+				0: "🏃",
+				1: "⏳",
+				2: "🌠",
+				3: "😴",
+				4: "🍲",
+				5: "🔮"
+			},
 			skip: "🏃",
 			wish: "🗣️"
 		},
@@ -845,7 +852,15 @@ export const CrowniclesIcons: {
 			takeIt: "💞"
 		},
 		5: {
-			end: { 0: "🤑" },
+			end: {
+				0: "🤑",
+				1: "🐸",
+				2: "🐴",
+				3: "🌿",
+				4: "😴",
+				5: "🐾",
+				6: "🐕"
+			},
 			keepGoing: "🚶",
 			rest: "💦"
 		},
@@ -950,7 +965,16 @@ export const CrowniclesIcons: {
 			shortcut: "🏃"
 		},
 		6: {
-			end: { 0: "🕑" },
+			end: {
+				0: "🕑",
+				1: "🐦",
+				2: "👂",
+				3: "🐻",
+				4: "🍲",
+				5: "🪓",
+				6: "🪓",
+				7: "🔥"
+			},
 			goAway: "🏃",
 			goDeeper: "🔦",
 			search: "🔍"
@@ -1052,7 +1076,12 @@ export const CrowniclesIcons: {
 		},
 		7: {
 			check: "🚪",
-			end: { 0: "🚶" },
+			end: {
+				0: "🚶",
+				1: "👻",
+				2: "🙃",
+				3: "🦇"
+			},
 			skip: "🚶"
 		},
 		70: {
@@ -1149,7 +1178,16 @@ export const CrowniclesIcons: {
 			help: "🤝"
 		},
 		8: {
-			end: { 0: "🚶" },
+			end: {
+				0: "🚶",
+				1: "👀",
+				2: "🎨",
+				3: "🎨",
+				4: "🥾",
+				5: "🥶",
+				6: "🧗",
+				7: "🐦"
+			},
 			forest: "🌲",
 			plains: "🏞️"
 		},

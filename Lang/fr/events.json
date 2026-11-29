@@ -1847,32 +1847,50 @@
     }
   },
   "4": {
+    "text": "De jour, le marché des vendeurs ambulants encombre la Route des Merveilles. Vous profitez de la nuit pour avancer sans jouer des coudes : les étals sont repliés, et quelques marchands veillent encore autour de leurs feux, près des charrettes. Plus loin, au-dessus des échoppes en ruine, une étoile filante traverse le ciel.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Vous continuez votre route sans faire attention à l'étoile filante. Vous n'avez pas perdu de temps !"
+          "0": "Vous suivez un instant la traînée de l'étoile, puis reprenez votre marche sans y penser davantage.",
+          "1": "Vous vous arrêtez pour guetter une autre étoile filante, bien décidé à faire un vœu cette fois. Le ciel ne vous en offre plus une seule, et vous finissez par repartir, la nuque raide.",
+          "2": "Persuadé que l'étoile est tombée derrière les ruines, vous partez à sa recherche. Vous errez des heures entre les murs effondrés sans trouver le moindre trou fumant, et vous ne rapportez qu'un caillou noirci, que vous décidez de croire tombé du ciel.",
+          "3": "Fatigué, vous vous asseyez au bord de la route pour contempler le ciel, et vous vous endormez dans le sable tiède. Vous vous réveillez au petit matin : autour de vous, les marchands déplient déjà leurs étals.",
+          "4": "Pendant que vous contemplez le ciel, votre familier flaire la marmite d'un marchand endormi et la vide jusqu'au fond. Le bruit de la louche renversée réveille son propriétaire, et vous le dédommagez de sa soupe.",
+          "5": "Pendant que vous contemplez le ciel, un marchand qui veillait près de son feu s'approche : votre allure de mage le persuade que vous lisez dans les étoiles. Il vous demande si ses ventes seront bonnes demain, et vous lui prédisez un marché record. Ravi, il vous paie la prédiction."
         }
       },
       "skip": {
+        "text": "Ignorer l'étoile.",
         "outcomes": {
-          "0": "Vous continuez votre route sans faire attention à l'étoile filante. Vous n'avez pas perdu de temps !",
-          "1": "Vous continuez votre route sans faire attention à l'étoile filante. Vous n'avez pas perdu de temps !",
-          "2": "Vous continuez sans prêter plus d'attention au phénomène mais continuez de regarder le ciel avec admiration... Distrait, vous ne remarquez pas immédiatement l'immense crevasse devant vous ! Vous finissez écrasé au fond du trou. Secoué et choqué, vous vous rassurez en vous disant qu'au moins vous n'êtes pas blessé trop gravement !"
-        },
-        "text": "Ignorer cet évènement."
+          "0": "Des étoiles filantes, le ciel en offre bien d'autres. Vous laissez celle-ci aux rêveurs et poursuivez votre marche entre les charrettes, sans perdre de temps.",
+          "1": "Vous haussez les épaules et reprenez votre marche. Un peu plus loin, quelques pièces brillent dans le sable à la lueur d'un feu, sans doute tombées d'une poche pendant le marché. Vous les ramassez en souriant, sans avoir fait le moindre vœu.",
+          "2": "Vous reprenez votre marche. Dans le noir, au pied d'une échoppe en ruine, une planche pourrie cachée sous le sable cède sous votre pied, et vous tombez dans une cave effondrée. Vos bras peinent à vous hisser : le sable s'éboule sous vos mains, et vous mettez plus longtemps que prévu à sortir du trou, couvert de bleus.",
+          "3": "Vous reprenez votre marche. Dans le noir, au pied d'une échoppe en ruine, une planche pourrie cachée sous le sable cède sous votre pied, et vous tombez dans une cave effondrée. Il vous faut plusieurs essais pour vous hisser hors du trou, le dos endolori.",
+          "4": "Vous reprenez votre marche. Dans le noir, au pied d'une échoppe en ruine, une planche pourrie cachée sous le sable cède sous votre pied, et vous tombez dans une cave effondrée. Le genou écorché, vous agrippez le bord et vous hissez hors du trou d'un seul élan.",
+          "5": "Vous ignorez l'étoile, mais votre familier, lui, s'envole à sa poursuite au-dessus des ruines. Vous l'attendez un long moment avant qu'il revienne se poser près de vous, bredouille et l'air vexé.",
+          "6": "Vous poursuivez votre route sur le dos de votre familier. Dans le noir, votre monture s'écarte d'elle-même d'une planche pourrie cachée sous le sable, au pied d'une échoppe en ruine : dessous s'ouvre une cave effondrée, où vous seriez sans doute tombé à pied. Vous la remerciez d'une tape sur l'encolure."
+        }
       },
       "wish": {
+        "text": "Faire un vœu.",
         "outcomes": {
-          "0": "Vous faites un vœu et fermez vos yeux... En les rouvrant, vous découvrez un sac rempli d'argent devant vous ! Perdre ces 10 minutes valait le coup !",
-          "1": "Vous faites un vœu et fermez vos yeux... En les rouvrant, vous ne découvrez absolument rien ! Après avoir attendu 10 minutes pour rien vous repartez.",
-          "2": "Vous faites un vœu et fermez vos yeux... En les rouvrant, vous découvrez qu'il ne s'est rien passé ! Après avoir attendu 10 minutes pour rien vous repartez.",
-          "3": "Vous faites un vœu et fermez vos yeux... En les rouvrant, vous découvrez... Rien du tout ! Après avoir attendu 10 minutes pour rien vous repartez.",
-          "4": "Vous faites un vœu et fermez vos yeux... Il est en général préférable de ne pas continuer de marcher les yeux fermés. Vous vous blessez en trébuchant sur un caillou et perdez 10 minutes avant de pouvoir vous remettre en route."
-        },
-        "text": "Faire un vœu."
+          "0": "Vous fermez les yeux, faites votre vœu et attendez un long moment, au cas où. Quand vous les rouvrez, rien n'a changé autour de vous, et vous reprenez votre marche, un peu déçu.",
+          "1": "Vous baissez la tête, fermez les yeux et faites le vœu de devenir riche. En les rouvrant, vous remarquez à vos pieds un cordon de cuir qui dépasse du sable. Vous tirez dessus et dégagez une bourse bien remplie, qu'un client du marché a dû perdre dans la journée.",
+          "2": "Vous fermez les yeux et prenez tout votre temps pour formuler votre vœu. Quand vous reprenez votre marche, vous trouvez votre bourse entrouverte : quelqu'un a profité de vos yeux fermés pour y puiser.",
+          "3": "Pendant que vous faites votre vœu, les yeux fermés, une main soupèse votre bourse. Le temps de rouvrir les yeux, une silhouette s'éloigne déjà entre les charrettes, et votre bourse pend toujours à votre ceinture : trop légère, sans doute, pour qu'on prenne la peine de la voler.",
+          "4": "Pendant que vous faites votre vœu, les yeux fermés, une main dénoue votre bourse. Vous rouvrez les yeux, rattrapez le voleur en quelques foulées et lui reprenez votre bien. Réveillés par le bruit, les marchands reconnaissent le rôdeur qui tourne autour de leur campement et le chassent à coups de bâton. L'un d'eux vous remercie avec un objet tiré d'une caisse de sa charrette.",
+          "5": "Vous faites votre vœu les yeux fermés, sans cesser de marcher. Mauvaise idée : votre pied bute contre une pierre, et trop lent pour vous rattraper, vous vous étalez de tout votre long. Vous mettez un moment à recracher le sable et à vous relever, le menton écorché.",
+          "6": "Vous faites votre vœu sans ralentir, les yeux fermés. Votre pied bute contre une pierre, et vous vous rattrapez de justesse à la roue d'une charrette, en vous écorchant la paume.",
+          "7": "Vous faites votre vœu en marchant, les yeux fermés, et votre pied bute contre une pierre. Vous retrouvez l'équilibre d'un bond, sans même rouvrir les yeux. Près d'un feu, un marchand qui n'a rien manqué de la scène vous applaudit, et vous le saluez d'une révérence.",
+          "8": "Vous fermez les yeux et faites le vœu d'un bon repas chaud. Quand vous les rouvrez, une odeur de soupe vous parvient : un marchand qui veille près de son feu vous fait signe de venir partager sa marmite. Vous mangez avec lui en regardant les étoiles.",
+          "9": "Vous faites à voix haute le vœu que la princesse Mélisende revienne un jour sur son refus. Près d'un feu, un marchand vous reconnaît : vous êtes l'un de ces champions de saison que la princesse a refusés. Compatissant, il tire de sa charrette un objet qu'il vous offre pour vous consoler, et vous l'acceptez en le remerciant.",
+          "10": "Votre vœu à peine fait, un marchand qui veillait près de son feu repère votre air de débutant et accourt. Il vous propose un sachet de poussière d'étoile, qu'il jure avoir ramassée là où l'étoile filante a touché le sol, et vous le lui achetez pour quelques pièces. Un peu plus loin, un autre marchand vous propose la même, tombée elle aussi de l'étoile de ce soir.",
+          "11": "Votre vœu fait, vous rouvrez les yeux sur un marchand planté devant vous, un gourdin à la main. Prévenu contre vos larcins, il vous a reconnu et n'a aucune envie de vous voir traîner près de ses charrettes, les yeux fermés ou non. Vous vous éloignez sous son regard.",
+          "12": "Quand vous rouvrez les yeux, votre familier, bien éveillé à cette heure, a filé vers les ruines. Vous le retrouvez au milieu des murs effondrés, la tête levée vers le ciel, comme s'il guettait la prochaine étoile. Vous vous asseyez près de lui, et vous attendez ensemble la suivante un long moment.",
+          "13": "Votre vœu fait, vous rouvrez les yeux : une silhouette détale entre les charrettes, les mains vides, et votre familier gronde encore dans sa direction. C'était sans doute un voleur, qui n'a pas osé s'approcher davantage. Vous le remerciez d'une caresse."
+        }
       }
-    },
-    "text": "Vous avez décidé de profiter d'une nuit calme pour continuer votre progression. Le ciel est magnifique et après quelques minutes à le scruter, vous observez une étoile filante !"
+    }
   },
   "40": {
     "possibilities": {
@@ -2386,32 +2404,55 @@
     "text": "Après vous être baladé plusieurs minutes sur la plage vous croisez une étrange petite créature, c'est un bernard-l'hermite ! Il semble s'être retourné sur sa coquille..."
   },
   "5": {
+    "text": "Sur la Voie champêtre, la petite route qui relie Mergagnan à la campagne, les charretiers ont bâti une fontaine pour leurs chevaux. L'eau d'une source sort d'une tête de cheval en pierre aux traits usés et tombe dans un long bassin moussu. Au fond brillent les pièces que les voyageurs y jettent pour se porter chance.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Vous avez passé une bonne heure à ramasser les pièces dispersées au fond de l'eau, mais il semblerait que ça ait valu la peine !"
+          "0": "Vous restez au bord du bassin à regarder briller les pièces au fond de l'eau. Puis, sans trop savoir pourquoi, vous retroussez vos manches et les repêchez une à une. L'eau est glacée et l'affaire vous prend plus longtemps que prévu, mais votre bourse s'en trouve alourdie.",
+          "1": "Vous jetez une pièce dans le bassin, comme le font les voyageurs pour que la route leur soit douce. Une grenouille sort la tête de l'eau, vous fixe un instant, puis replonge. Vous ne saurez jamais si c'était une réponse.",
+          "2": "Pendant que vous hésitez au bord du bassin, une charrette s'arrête à la fontaine, et ses deux chevaux de trait viennent boire. L'un d'eux vous pousse du bout du nez pour se faire de la place, et vous tombez assis dans l'eau glacée du bassin. Vous vous en hissez, trempé et grelottant, pendant que le charretier rit si fort qu'il en oublie de s'excuser.",
+          "3": "Pendant que vous hésitez, vous remarquez que la mousse a envahi la tête de cheval : l'eau n'en sort plus qu'en un mince filet. Vous arrachez la mousse par plaques, et la source coule de plus belle dans le bassin. Vous gardez une des plaques dans votre sac.",
+          "4": "Fatigué, vous vous asseyez contre le bassin pour réfléchir. Le bruit de l'eau vous berce, et vous vous endormez la tête sur le rebord moussu.",
+          "5": "Pendant que vous hésitez, une charrette s'arrête à la fontaine, mais ses chevaux refusent d'approcher du bassin : votre familier les terrifie. Vous l'emmenez à l'écart et attendez que les bêtes, sans le quitter des yeux, aient fini de boire. Le charretier vous remercie d'un signe de tête.",
+          "6": "Pendant que vous hésitez, votre chien repère une grenouille sur le rebord du bassin et se met à aboyer. Elle plonge, il plonge derrière elle. Chaque fois que vous le ramenez sur le bord, il replonge, et il finit par en ressortir trempé, l'air ravi."
         }
       },
       "keepGoing": {
+        "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Il est parfois bon de ne pas être trop paresseux. Vous n'avez pas perdu de temps !",
-          "1": "Pas de temps pour le repos ! Il y a une princesse à sauver !",
-          "2": "Vous faites le choix de ne pas vous arrêter et continuez à avancer.",
-          "3": "Vous continuez votre aventure sans prêter plus d'attention à cette fontaine.",
-          "4": "Il faut savoir se reposer lorsqu'on est fatigué. Exténué, vous tombez de fatigue quelques minutes après être passé auprès de la fontaine. Il faudra dormir avant de continuer !"
-        },
-        "text": "Ne pas s'arrêter et continuer sa route."
+          "0": "Vous passez devant la fontaine sans ralentir, avec un dernier regard pour l'eau fraîche.",
+          "1": "Pas de temps pour le repos ! Quelque part, une princesse attend son champion. Elle les refuse tous, paraît-il, mais on ne sait jamais.",
+          "2": "En passant, vous tendez la main sous la tête de cheval et buvez quelques gorgées d'eau fraîche, sans même vous arrêter.",
+          "3": "Fatigué, vous passez devant la fontaine sans vous arrêter. Un peu plus loin, vos jambes vous lâchent : vous vous laissez tomber sur le talus et vous endormez aussitôt.",
+          "4": "Vous passez devant la fontaine à grandes enjambées, sans voir que le trop-plein du bassin a détrempé le chemin. Votre pied glisse dans la boue, et vous tombez lourdement sur le dos. Vous repartez crotté et encore sonné.",
+          "5": "Vous passez devant la fontaine quand un charretier qui y fait boire ses chevaux vous reconnaît : sur la route, on raconte que vous ne laissez jamais une charrette embourbée sans lui prêter main-forte. Il vous offre une place à côté de lui, et vous faites la route sur sa charrette jusqu'à Mergagnan.",
+          "6": "Vous passez devant la fontaine, où un charretier fait boire ses chevaux. Il vous reconnaît, car on parle de vos larcins jusqu'au marché de Mergagnan : il se plante devant sa charrette, le fouet à la main, et ne vous quitte pas des yeux jusqu'à ce que vous soyez loin.",
+          "7": "Habitué des routes, vous jetez une pièce dans le bassin en passant, comme le font les voyageurs pour que leur chemin soit sûr. Elle rejoint les autres au fond de l'eau.",
+          "8": "Votre familier lève le nez, flaire quelque chose et file derrière la fontaine, dans un des sentiers cachés qui courent entre les haies. Vous le suivez jusqu'à une bourse de cuir tombée dans les ronces, qu'un voyageur a dû perdre en prenant ce raccourci, puis vous regagnez la route."
+        }
       },
       "rest": {
+        "text": "Se reposer à la fontaine.",
         "outcomes": {
-          "0": "Cela fait du bien de se reposer parfois... Ces 30 minutes de repos ont été bénéfiques !",
-          "1": "Cela fait du bien de se reposer parfois... Vous restez une petite heure au pied de la fontaine avant de vous remettre en route !",
-          "2": "Cela fait du bien de se reposer parfois... mais il ne faut pas oublier d'avancer ! Après avoir perdu 3 heures à vous reposer, vous reprenez la route."
-        },
-        "text": "Se reposer et boire pour reprendre des forces."
+          "0": "Vous buvez longuement l'eau qui coule de la tête de cheval, puis vous vous rafraîchissez le visage. Après un moment assis sur le rebord du bassin, vous reprenez la route, reposé.",
+          "1": "Vous retirez vos bottes et plongez les pieds dans le bassin, au milieu des pièces. L'eau fraîche de la source soulage vos pieds, et la fatigue quitte peu à peu vos jambes. Vous restez là plus longtemps que prévu avant de repartir.",
+          "2": "Adossé au bassin, bercé par le bruit de l'eau, vous vous endormez sans le vouloir. Le cheval d'un charretier, venu boire, finit par vous réveiller en vous mâchonnant les cheveux : vous avez dormi des heures.",
+          "3": "Le filet d'eau qui sort de la tête de cheval vous paraît bien maigre. Impatient, vous buvez à même le bassin, là où boivent les chevaux. L'eau a un goût de vase, et vous repartez l'estomac retourné.",
+          "4": "Vous vous reposez au bord du bassin quand un charretier y arrête sa charrette de grain pour faire boire ses chevaux. Quand il repart, une roue s'enlise dans la boue que laisse le trop-plein du bassin. Vous poussez avec lui de toutes vos forces, sans parvenir à la faire bouger. Ses chevaux finissent par la dégager, et il vous remercie d'avoir essayé.",
+          "5": "Vous profitez de l'eau fraîche quand un charretier arrête sa charrette de grain près du bassin pour faire boire ses chevaux. Quand il repart, une roue s'enlise dans la boue que laisse le trop-plein. Vous poussez avec lui, et après bien des efforts, la roue finit par sortir. Il vous remercie d'une poignée de pièces et d'un quignon de pain, que vous mangez au bord de l'eau.",
+          "6": "Assis au bord du bassin, vous regardez un charretier faire boire ses chevaux, attelés à une lourde charrette de grain. Quand il repart, une roue s'enlise dans la boue que laisse le trop-plein du bassin. Vous calez l'épaule contre l'arrière de la charrette et poussez pendant que les chevaux tirent : elle se dégage du premier coup. Impressionné, le charretier vous paie largement ce coup de main.",
+          "7": "Vous vous asseyez au bord du bassin, où un charretier fait boire ses chevaux. Il vous reconnaît : au marché de Mergagnan, on vante votre générosité. Il partage avec vous une galette de sarrasin et une poignée de noix, et vous repartez le ventre plein.",
+          "8": "Vous vous asseyez au bord du bassin quand un charretier arrive pour faire boire ses chevaux. Il vous reconnaît, car on dit sur les routes que vous détroussez les voyageurs, et vous fait signe de laisser la place à ses bêtes. Sous son regard, vous repartez sans vous être reposé.",
+          "9": "Dans le fossé où déborde le bassin, vous reconnaissez du cresson de fontaine. Vous en cueillez une bonne poignée, le rincez sous la tête de cheval et le mangez avec un morceau de pain, assis sur le rebord. Vous repartez rassasié.",
+          "10": "Pendant que vous vous reposez, votre familier se penche sur le bassin et boit si longtemps qu'il le vide presque. Au fond, les pièces jetées par les voyageurs apparaissent sur la pierre : vous en ramassez une bonne poignée avant que l'eau ne remonte.",
+          "11": "Vous déposez votre familier dans le bassin, et il semble revivre dans l'eau fraîche de la source. Vous restez un bon moment assis sur le rebord à le regarder, avant de le reprendre avec vous.",
+          "12": "Pendant que votre monture boit au bassin, vous lui frottez le dos avec une poignée d'herbe, comme le font les charretiers. Elle pose la tête contre votre épaule, et vous restez ainsi un moment, au bruit de l'eau.",
+          "13": "Pendant que vous vous reposez, votre familier se jette dans le bassin et s'y ébroue en battant des ailes. Il vous arrose de la tête aux pieds. Vous l'éclaboussez à votre tour en riant, jusqu'à ce que vous soyez trempés tous les deux.",
+          "14": "Vous vous penchez au-dessus du bassin pour boire sous la tête de cheval. Le poids de votre lourde armure vous emporte, et vous basculez tête la première dans l'eau glacée. Vous en ressortez trempé et grelottant.",
+          "15": "Pendant votre halte, vous plongez votre arme dans le bassin pour la nettoyer. L'eau se met à fumer autour d'elle, et ce bout du bassin devient tiède. Ravi, vous y trempez les pieds comme dans un bain chaud, jusqu'à ce que l'eau de la source ait tout refroidi."
+        }
       }
-    },
-    "text": "Vous avez trouvé une fontaine !"
+    }
   },
   "50": {
     "text": "Écrasé par la chaleur du désert, vous somnolez à l'ombre d'un cocotier du Village Coco, près de la source où les nobles de la Vallée des Rois viennent chercher la fraîcheur. Au-dessus de vous, des récolteurs grimpent aux troncs et font tomber les noix de coco, qui se vendent à prix d'or dans tout le royaume.",
@@ -2838,37 +2879,64 @@
     "text": "Après de longues heures de marche au travers de la route marécageuse, vous croisez une femme à un carrefour. Épuisé, vous l'ignorez mais elle, voyant votre état, vous interpelle. Celle-ci vous propose deux chemins pouvant vous être utiles : l'un menant chez un alchimiste expérimenté qui pourrait vous remettre d'aplomb, l'autre étant un raccourci."
   },
   "6": {
+    "text": "Là où la Forêt Célestrum grimpe sur les pentes du Mont Célestrum, vous vous êtes arrêté pour manger à l'entrée d'une grotte, près d'un petit feu. Derrière vous, une galerie s'enfonce sous la montagne, dans le noir. Votre repas touche à sa fin, mais l'endroit est si calme que vous hésitez à repartir.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Hum... Il semblerait que vous soyez resté là sans rien faire plus longtemps que prévu !"
+          "0": "Vous vous accordez encore un instant au coin du feu, le regard perdu dans les flammes. Quand vous reprenez vos esprits, il n'en reste que des cendres froides : l'instant a duré des heures.",
+          "1": "Un rouge-gorge sautille jusqu'à vos pieds pour picorer les miettes de votre repas. Vous restez immobile un long moment, une miette au creux de la main, jusqu'à ce qu'il ose venir la prendre.",
+          "2": "Vous lancez un cri dans la galerie pour écouter l'écho. Il vous revient plusieurs fois, de plus en plus faible. Puis, quand le silence est retombé, un dernier cri remonte des profondeurs, et ce n'est pas votre voix. Vous rassemblez vos affaires en hâte et quittez la grotte.",
+          "3": "Votre ours renifle la grotte d'un air connaisseur, va se rouler en boule au fond et s'endort. Vous vous calez contre son flanc chaud et l'imitez.",
+          "4": "Vous cueillez de l'ail des ours dans le sous-bois voisin et en faites, sur votre feu, un bouillon parfumé. Vous le savourez lentement, adossé à la paroi, et repartez requinqué.",
+          "5": "Un bûcheron, la hache sur l'épaule, s'arrête à l'entrée de la grotte pour manger à son tour. Il vous reconnaît : il a entendu parler de l'aide que vous apportez aux voyageurs. Il partage avec vous son fromage, et vous bavardez un moment au coin du feu.",
+          "6": "Un bûcheron, la hache sur l'épaule, s'arrête à l'entrée de la grotte pour manger à son tour. En vous voyant, il se fige : on lui a parlé de vos larcins. Il repart manger plus loin, à reculons, sans lâcher sa hache.",
+          "7": "Votre feu faiblit. Votre familier s'en approche, et les braises s'embrasent d'un coup, si haut que les flammes vous roussissent les sourcils."
         }
       },
       "goAway": {
+        "text": "Reprendre la route.",
         "outcomes": {
-          "0": "Vous n'êtes pas du genre à risquer de perdre du temps pour des explorations sans intérêt ! Vous finissez de manger et passez votre chemin."
-        },
-        "text": "Continuer votre route, pas de temps à perdre !"
+          "0": "Vous avalez une dernière bouchée, éteignez votre feu et reprenez la route sans un regard pour la galerie.",
+          "1": "Le repas vous a fait du bien. Vous rangez vos affaires et repartez d'un bon pas à travers la forêt.",
+          "2": "À peine avez-vous quitté la grotte qu'une averse s'abat sur la forêt. Vous regrettez déjà votre abri, mais vous poursuivez votre route sous la pluie, trempé jusqu'aux os.",
+          "3": "Vous partez sans traîner. Un peu plus loin, vous vous rendez compte que votre sac est resté près du feu, et vous retournez le chercher en pestant.",
+          "4": "Pressé de repartir, vous dévalez à grandes enjambées la pente qui mène au sentier. Emporté par votre élan, vous ne pouvez plus vous arrêter et finissez votre course dans un roncier, couvert d'égratignures.",
+          "5": "En sortant, vous croisez un voyageur qui montait vers la grotte. Il vous reconnaît, s'écarte entre les arbres, la main sur sa bourse, et attend que vous soyez loin pour reprendre son chemin."
+        }
       },
       "goDeeper": {
+        "text": "Explorer le fond de la grotte.",
         "outcomes": {
-          "0": "Vous vous perdez rapidement dans ce labyrinthe, mais vous finissez par en ressortir au bout de quelques heures !",
-          "1": "Vous passez quelques minutes à explorer la grotte de fond en comble et trouvez un objet qui pourra peut-être vous servir...",
-          "2": "La grotte se révèle rapidement être un cul de sac, mais, en ressortant, vous vous cognez la tête au plafond et tombez étourdi ! Il faudra vous soigner !"
-        },
-        "text": "Entrer plus profondément dans la grotte."
+          "0": "À la lueur d'une branche enflammée, vous suivez la galerie. Elle se rétrécit au point de vous faire marcher courbé, puis finit en cul-de-sac. Au retour, vous vous redressez trop tôt et vous cognez la tête contre la voûte. Vous regagnez votre feu en titubant, une bosse au front.",
+          "1": "Vous tirez de votre feu une branche enflammée et explorez la galerie de fond en comble. Dans un recoin, un nid de rat déborde de croûtes de pain et de bouts de ficelle, sans doute chapardés dans les sacs des voyageurs qui s'arrêtent ici. Au milieu de son butin, vous trouvez un objet qui pourra vous servir.",
+          "2": "Vous vous engagez dans la galerie, une branche enflammée à la main. La lueur des flammes réveille une colonie de chauves-souris pendues à la voûte : elles s'envolent toutes à la fois et tourbillonnent autour de vous. Vous lâchez votre branche et ressortez en courant, les mains sur la tête.",
+          "3": "Une branche enflammée à la main, vous vous enfoncez dans la galerie. Elle se divise, puis se divise encore, et vous ne savez bientôt plus par où vous êtes venu. Votre branche se consume jusqu'au bout. Vous errez des heures dans le noir, en entendant l'eau goutter quelque part très loin sous vos pieds, avant d'apercevoir enfin la lumière de l'entrée.",
+          "4": "Vous allumez une branche à votre feu et suivez la galerie, en vous efforçant de retenir chaque bifurcation. Au retour, vous hésitez pourtant à plusieurs reprises, et il vous faut plus longtemps que prévu pour revoir la lumière de l'entrée.",
+          "5": "Habitué des souterrains, vous allumez une branche à votre feu et vous enfoncez dans la galerie, en traçant une flèche au charbon à chaque bifurcation. Vous allez ainsi loin sous la montagne, jusqu'à une paroi hérissée de cristaux qui vibrent doucement sous vos doigts. Vous en détachez quelques éclats, puis regagnez la sortie en suivant vos flèches.",
+          "6": "La galerie, que vous éclairez d'une branche enflammée, mène à un passage étroit entre deux rochers. Vous vous y glissez de profil, mais votre lourde armure reste coincée. Il vous faut un long moment à vous tortiller pour vous dégager, et vous renoncez à aller plus loin.",
+          "7": "La galerie, que vous éclairez d'une branche enflammée, mène à un passage étroit entre deux rochers. Vous vous y glissez de profil, mais votre lourde armure reste coincée. Il vous faut un long moment à vous tortiller pour vous dégager, et vous renoncez à aller plus loin.",
+          "8": "La galerie, que vous éclairez d'une branche enflammée, mène à un passage étroit entre deux rochers. Vous vous y glissez de profil, mais votre lourde armure reste coincée. Il vous faut un long moment à vous tortiller pour vous dégager, et vous renoncez à aller plus loin.",
+          "9": "Vous éclairez la galerie d'une branche enflammée : au plafond dort une colonie de chauves-souris, pendues la tête en bas. Votre chauve-souris s'envole aussitôt pour les rejoindre. Il vous faut un long moment pour la reconnaître parmi toutes les autres et la convaincre de redescendre.",
+          "10": "Au détour de la galerie, un courant d'air éteint la branche qui vous servait de torche. Votre familier lève le museau et flaire la fumée de votre feu. Vous le suivez à tâtons, au bruit de ses pas, jusqu'à la lumière de l'entrée, où vous lui donnez les restes de votre repas pour le remercier.",
+          "11": "Au bout de la galerie, votre branche enflammée éclaire un trou profond de deux fois votre taille. Vous nouez une corde de votre sac à une pointe de roche et descendez. En bas, sous une fente du plafond où filtre le jour, des pièces et quelques objets reposent parmi les cailloux : des voyageurs ont dû les laisser tomber par cette ouverture. Vous remontez les poches pleines, en laissant la corde nouée à la roche."
+        }
       },
       "search": {
+        "text": "Fouiller les alentours.",
         "outcomes": {
-          "0": "Au bout de 30 minutes, vous finissez par découvrir un objet étrange...",
-          "1": "Au bout de 60 minutes, vous finissez par abandonner vos recherches sans avoir rien découvert...",
-          "2": "Alors que vous commenciez vos recherches, vous faites tomber un grand sac de pièces au fond d'un grand trou ! Il ne sera pas possible de le récupérer...",
-          "3": "Alors que vous cherchiez des objets à ramasser, une énorme branche se détache de l'arbre à côté de vous et vous tombe sur la jambe ! Vous parvenez à vous relever, sonné, mais il faudra aller vous soigner !"
-        },
-        "text": "Fouiller les alentours."
+          "0": "Vous fouillez les abords de la grotte, entre les racines et les rochers. Sous les feuilles mortes, au pied de la paroi, vous dénichez un objet étrange, à demi enterré : un voyageur a dû le perdre en passant.",
+          "1": "Vous retournez les feuilles mortes et soulevez les pierres autour de la grotte plus longtemps que prévu. Vous ne dérangez que des cloportes.",
+          "2": "En vous penchant au-dessus d'une fente entre deux rochers, vous laissez échapper quelques pièces de votre bourse mal fermée. Vous les voyez briller au fond, juste trop loin pour votre bras. En voulant les ramener du bout d'un bâton, vous les poussez plus bas, hors de vue.",
+          "3": "Vous fouillez au pied d'un vieil arbre quand une branche morte craque au-dessus de vous. Trop lent pour l'éviter, vous la recevez sur la jambe. Vous vous dégagez en serrant les dents et repartez en boitant.",
+          "4": "Une branche morte craque au-dessus de vous pendant que vous fouillez au pied d'un vieil arbre. Vous faites un bond de côté, un peu tard : en tombant, elle vous écorche le bras.",
+          "5": "Au-dessus de vous, une branche morte craque. D'un bond, vous l'évitez, et elle s'écrase là où vous fouilliez. Du bois creux s'échappe une pluie de noisettes : un écureuil y cachait ses provisions. Vous en croquez une poignée.",
+          "6": "Votre familier gratte la terre au pied d'un chêne en reniflant avec ardeur. Il déterre une poignée de champignons à l'odeur forte, que vous rangez dans votre sac.",
+          "7": "Votre familier grimpe dans l'arbre qui surplombe l'entrée de la grotte. Il en fait tomber un sac de vivres qu'un voyageur avait sans doute pendu là, hors de portée des bêtes, puis oublié. Vous mangez les fruits secs qu'il contient, et vous remerciez votre familier d'une caresse.",
+          "8": "Au fond d'une fente entre deux rochers, quelque chose brille : des pièces, sans doute tombées des poches d'autres voyageurs. Vous pliez une fine bande de métal de votre sac en crochet et les repêchez une à une, jusqu'à ce que le crochet reste coincé au fond.",
+          "9": "Entre deux racines, vous trouvez un caillou doré qui brille. Persuadé d'avoir découvert de l'or, vous l'empochez avec soin. Ce caillou ne vaut rien, mais personne n'est là pour vous le dire."
+        }
       }
-    },
-    "text": "Vous vous étiez arrêté dans une grotte pour manger et vous hésitez à repartir..."
+    }
   },
   "60": {
     "possibilities": {
@@ -3263,30 +3331,55 @@
     }
   },
   "7": {
+    "text": "Parmi les ruines de Ville Forte, loin des quelques paysans qui y vivent encore, une maison de pierre est restée debout. Son toit tient bon, mais ses volets sont clos et sa porte est fermée. Aucune fumée ne monte de la cheminée, aucun bruit ne vient de l'intérieur : elle semble abandonnée.",
     "possibilities": {
       "check": {
+        "text": "Visiter la maison.",
         "outcomes": {
-          "0": "En forçant la porte, vous vous blessez profondément. Il faut absolument vous soigner !",
-          "1": "Après avoir passé presque 1 heure à tenter de rentrer dans la maison, vous finissez par abandonner. En vous éloignant du seuil, vous trouvez un objet qui pourra peut-être vous être utile !",
-          "2": "Vous entrez dans la maison et posez vos affaires pour vous reposer. Pris d'un profond sommeil, vous vous écroulez sur un lit poussiéreux qui traînait dans un coin.",
-          "3": "Vous entrez dans la maison et fouillez autour de vous pendant une quinzaine de minutes. En sortant vous trouvez un objet qui pourra peut-être vous être utile !",
-          "4": "Vous entrez dans la maison et fouillez autour de vous pendant une quinzaine de minutes. Vous finissez par abandonner vos recherches sans avoir rien trouvé."
-        },
-        "text": "Aller visiter l'intérieur."
+          "0": "La porte s'ouvre en grinçant sur une pièce sombre, où tout est gris de poussière. Vous fouillez un moment les recoins. Derrière une pierre descellée du mur, vous trouvez un objet que quelqu'un avait caché là.",
+          "1": "Vous poussez la porte et fouillez la pièce un moment : sous le vieux lit, derrière la table renversée, jusque dans les cendres froides de l'âtre. À en juger par les traces de pas dans la poussière, d'autres sont passés avant vous, et ils n'ont rien laissé.",
+          "2": "Vous entrez et posez votre sac pour souffler un peu. Dans un coin, il reste un vieux lit couvert de poussière. Vous vous y allongez un instant, et le sommeil vous emporte : vous dormez des heures. Vous vous réveillez reposé, en éternuant.",
+          "3": "Vous poussez la porte, et une nuée de chauves-souris jaillit de la pénombre. Elles vous frôlent le visage dans un tourbillon d'ailes, et vous reculez si vite que vous tombez assis dans la rue. Il vous faut un moment pour que votre cœur se calme.",
+          "4": "La porte ne bouge pas : par une fente, vous apercevez une barre qui la bloque de l'intérieur. Vous faites le tour de la maison à la recherche d'une autre entrée, plus longtemps que prévu, mais aucun volet ne cède. En renonçant, vous remarquez au pied du mur un objet à demi enfoui dans les gravats, sans doute perdu par quelqu'un qui fouillait les ruines, et vous l'emportez.",
+          "5": "Vous entrez sur la pointe des pieds. Près de l'âtre froid, un vagabond dort roulé dans une couverture, la tête sur son baluchon. Vous ressortez sans bruit et refermez doucement la porte derrière vous.",
+          "6": "Vous poussez la porte. Près de l'âtre froid, un vagabond se redresse en sursaut et serre son baluchon contre lui, puis il vous reconnaît : à la Chope Sanglante, on vante votre générosité. Rassuré, il vous fait une place à côté de lui, et vous partagez votre pain en écoutant ses histoires sur les ruines de la ville.",
+          "7": "Vous poussez la porte. Près de l'âtre froid, un vagabond se redresse en sursaut et vous reconnaît : on parle de vos larcins jusqu'à la Chope Sanglante. Il serre son baluchon contre lui et vous chasse de la maison en brandissant un tisonnier.",
+          "8": "La porte est coincée. Vous la forcez d'un coup d'épaule, et elle cède si brusquement qu'un clou rouillé, qui dépasse du battant, vous laboure l'avant-bras. L'entaille est profonde : vous ressortez en pressant la plaie, qu'il faudra soigner avant de reprendre la route.",
+          "9": "La porte est coincée. Vous la forcez d'un coup d'épaule, et elle cède si brusquement qu'un clou rouillé, qui dépasse du battant, accroche votre manche. Il la déchire et vous écorche la peau, sans plus. La pièce, elle, est vide.",
+          "10": "La porte est coincée. Vous la forcez d'un coup d'épaule, et un clou rouillé qui dépasse du battant ripe sur votre armure sans l'entamer. Vous faites le tour d'une pièce vide, où rien ne vaut la peine d'être emporté.",
+          "11": "Vous entrez. Au milieu de la pièce, une planche descellée bascule sous le poids de votre lourde armure, et votre jambe glisse dans le vide jusqu'au genou. Vous vous dégagez en grimaçant, la cheville tordue, et remettez la planche en place.",
+          "12": "Pendant que vous fouillez la pièce, un ramasseur de ferraille entre souffler un peu. Il porte un lourd sac de gonds et de lames ébréchées à Gorim le Brise-Fer, le ferrailleur de la ville, et vous demande de l'aider. Vous empoignez le sac, mais il ne décolle pas du sol. Le ramasseur vous remercie quand même et repart en le traînant derrière lui.",
+          "13": "Pendant que vous fouillez la pièce, un ramasseur de ferraille entre souffler un peu. Il porte un lourd sac de gonds et de lames ébréchées à Gorim le Brise-Fer, le ferrailleur de la ville, et vous demande de l'aider. Vous portez le sac à deux à travers la ville, en faisant de nombreuses pauses. Devant l'atelier de Gorim, le ramasseur vous laisse quelques morceaux de métal pour votre peine.",
+          "14": "Pendant que vous fouillez la pièce, un ramasseur de ferraille entre souffler un peu. Il porte un lourd sac de gonds et de lames ébréchées à Gorim le Brise-Fer, le ferrailleur de la ville, et vous demande de l'aider. Vous jetez le sac sur votre épaule et le portez seul jusqu'à l'atelier de Gorim. Ravi, le ramasseur partage avec vous les meilleurs morceaux de sa récolte.",
+          "15": "Au milieu de la pièce, une trappe mal fermée bascule sous vos pieds, et vous tombez dans une cave. Elle se referme au-dessus de vous, hors de portée. La seule issue est une galerie qui s'enfonce sous la ville : vous la suivez à tâtons, vous perdez bientôt votre chemin, et il vous faut des heures pour ressortir à l'air libre, par une brèche au pied des remparts effondrés.",
+          "16": "Vous entrez et découvrez une trappe dans le plancher. Dessous, une cave donne sur l'une des anciennes galeries qui courent sous la ville. Vous avez assez couru les souterrains pour savoir qu'on s'y perd : vous vous contentez de fouiller la cave, où un objet traîne derrière un tonneau éventré.",
+          "17": "Avant même que vous touchiez la porte, votre fantôme passe à travers le mur. Un cri éclate à l'intérieur. Un vagabond jaillit de la maison, son baluchon serré contre lui, et disparaît en courant dans les ruines. Votre fantôme ressort par le toit, l'air très content de lui.",
+          "18": "Vous poussez la porte, et votre familier entre le premier. Il renifle avec insistance le pied du vieux lit, puis gratte le plancher. Vous soulevez la planche : dessous, une bourse de cuir racornie, oubliée là depuis longtemps. Les pièces sont noircies, mais elles ont toujours cours.",
+          "19": "Vous poussez la porte sur une pièce plongée dans le noir. Votre Jack-o'-lantern s'avance, et vous fouillez un moment les recoins à sa lueur. Sous le vieux lit, elle fait briller un objet qui vous aurait échappé dans la pénombre.",
+          "20": "Vous entrez. Au plafond, la trappe du grenier est ouverte, mais aucune échelle n'y monte. Vous lancez une corde de votre sac par-dessus une poutre, la nouez solidement et vous hissez jusque-là. Sous la poussière, une vieille malle a échappé aux fouilles : dedans, un objet de valeur. En redescendant, la corde, râpée par la poutre, se rompt près du sol : il n'en reste que des bouts trop courts pour servir.",
+          "21": "Vous entrez et, faute d'avoir l'habitude des ruines, vous cherchez partout, jusque dans le conduit de la cheminée. Une pluie de suie vous tombe sur la tête, et avec elle un petit sac que quelqu'un avait coincé là-haut. Vous ressortez noir de suie, mais pas les mains vides."
+        }
       },
       "end": {
         "outcomes": {
-          "0": "Vous avez passé près de quinze minutes immobile, il est temps de vous extirper de votre torpeur !"
+          "0": "Vous restez un long moment planté devant la maison, à fixer ses volets clos en vous demandant qui a bien pu vivre là. Puis vous vous secouez et reprenez votre chemin.",
+          "1": "Vous restez immobile devant la porte, dans l'ombre du toit. Deux enfants du village, venus se lancer des défis devant la maison, vous aperçoivent soudain et détalent en hurlant au fantôme. Vous ne pouvez pas vous empêcher de rire.",
+          "2": "Vous vous adossez à la porte pour réfléchir. Elle s'ouvre d'un coup, et vous basculez en arrière dans la poussière, aux pieds d'un vagabond qui sortait justement. Il vous enjambe sans un mot et s'éloigne dans les ruines, pendant que vous vous relevez, un peu étourdi.",
+          "3": "Pendant que vous hésitez, votre fantôme passe à travers la porte. Des battements d'ailes éclatent à l'intérieur : vous entrouvrez la porte, et il en jaillit, poursuivi par une nuée de chauves-souris, pour se réfugier derrière vous. Vous le rassurez un moment avant de reprendre votre chemin."
         }
       },
       "skip": {
+        "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Vous laissez la maison abandonnée derrière vous, sans vous en soucier davantage."
-        },
-        "text": "Ne pas s'arrêter à cette maison."
+          "0": "Vous laissez la maison abandonnée derrière vous, sans plus vous en soucier.",
+          "1": "En passant, vous croisez deux enfants du village qui se mettent au défi de toucher la porte de la maison. Le plus hardi s'en approche à pas de loup, l'effleure du bout des doigts, puis détale en hurlant, l'autre sur ses talons. Vous passez votre chemin en souriant.",
+          "2": "Au moment où vous passez, un volet de la maison s'entrouvre, puis se referme aussitôt. Quelqu'un s'y abrite peut-être. Vous pressez le pas sans chercher à savoir qui.",
+          "3": "En passant, vous croisez un paysan qui ramasse du bois dans les ruines. Il vous reconnaît : à la Chope Sanglante, on raconte vos larcins. Il serre sa hachette contre lui et vous suit des yeux jusqu'au bout de la rue.",
+          "4": "Votre fantôme, lui, ne passe pas son chemin : il traverse les volets et se met à flotter derrière les fentes, comme s'il avait trouvé une demeure à son goût. Il vous faut un long moment, et beaucoup de patience, pour le convaincre de vous suivre.",
+          "5": "En passant devant la maison, vous êtes bousculé par un gamin qui en sort en courant. Quelques pas plus loin, vous remarquez que votre bourse rebondie s'est allégée."
+        }
       }
-    },
-    "text": "Parmi les ruines de Ville Forte, vous découvrez une maison encore debout. Elle semble abandonnée..."
+    }
   },
   "70": {
     "possibilities": {
@@ -3717,29 +3810,57 @@
     "text": "Sur la route grimpante, vous entendez un tintement de clochettes qui se rapproche. Bientôt apparaît un large troupeau de chèvres mené par un berger et ses chiens. Les animaux occupent toute la largeur du chemin et avancent d'un pas régulier..."
   },
   "8": {
+    "text": "Sur le Mont Célestrum, le sentier du col s'avère plus raide que prévu : il se perd dans un éboulis où chaque pas fait rouler des pierres, et vous n'êtes qu'à mi-chemin. Sur votre droite, les sapins de la Forêt Célestrum montent presque jusqu'au col, et des coups de hache y résonnent. Tout en bas s'étend la plaine de l'Étendue.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Vous vous reposez pendant quelques minutes avant de repartir doucement vers les cols. Vous finissez par arriver épuisé de l'autre coté, il faudra vous reposer avant de repartir !"
+          "0": "Vous vous asseyez un moment sur une pierre pour souffler, puis reprenez la montée à petits pas. Vous passez le col à la nuit tombée et, épuisé, vous vous endormez de l'autre côté, contre le premier rocher venu.",
+          "1": "Assis sur une pierre pour souffler, vous laissez votre regard filer jusqu'au bout de l'Étendue. Vous restez un long moment à contempler la plaine, puis reprenez la montée, les jambes reposées, et passez le col sans encombre.",
+          "2": "Pendant que vous soufflez, vous apercevez Talvar, assis sur un rocher, un carnet sur les genoux. En voyant votre familier, il vous fait signe d'approcher, tire un bout de charbon de sa besace et dessine votre compagnon sans se presser. Il vous confie que sa femme ne sait plus où ranger ses portraits d'animaux, et vous paie la pose de quelques pièces. Vous reprenez ensuite la montée jusqu'au col.",
+          "3": "Pendant que vous soufflez, vous apercevez un vieux nain à la barbe tressée, assis sur un rocher, un carnet sur les genoux. En voyant votre familier, il vous fait signe d'approcher, tire un bout de charbon de sa besace et dessine votre compagnon sans se presser. Il vous confie que sa femme ne sait plus où ranger ses portraits d'animaux, et vous paie la pose de quelques pièces. Vous reprenez ensuite la montée jusqu'au col.",
+          "4": "En reprenant votre souffle, vous remarquez qu'un caillou de l'éboulis a percé une de vos semelles. Vous la rapiécez avec un morceau de cuir de votre sac, puis reprenez la montée d'un bon pas et passez le col sans peine.",
+          "5": "Fatigué, vous vous adossez à un rocher pour souffler et vous assoupissez sans le vouloir. C'est le froid de la montagne qui vous réveille, transi, et vous passez le col en grelottant.",
+          "6": "Habitué des éboulis, vous reprenez votre souffle, puis repartez en travers de la pente, en ne posant le pied que sur les grosses pierres, celles qui ne roulent pas. Vous passez le col sans même ralentir.",
+          "7": "Pendant que vous reprenez des forces, votre familier s'envole et tournoie au-dessus du sentier. Une rafale le rabat vers vous, et vous vous abritez ensemble derrière un rocher le temps qu'elle passe, avant de reprendre la montée jusqu'au col."
         }
       },
       "forest": {
+        "text": "Traverser la forêt de sapins.",
         "outcomes": {
-          "0": "Vous traversez la forêt sans trop de difficultés et continuez votre route !",
-          "1": "Vous avancez lentement à travers les sapins. Sur le chemin, vous ramassez des branches de sapin et vous fabriquez des petits objets que vous pourrez utiliser ou revendre...",
-          "2": "Vous progressez lentement dans la forêt. Malheureusement, le sol est glissant et vous tombez au fond d'un fossé ! Vous parvenez à en ressortir, mais vous êtes blessé !"
-        },
-        "text": "Continuer à travers la forêt de sapin."
+          "0": "Sous les sapins, la pente est tout aussi raide, mais le sol tient sous vos pieds. Vous montez de tronc en tronc et sortez du bois juste sous le col, que vous passez sans peine.",
+          "1": "Vous avancez lentement sous les sapins. À chaque pause, vous ramassez du bois mort et le travaillez, si bien qu'en passant le col, vous en avez tiré un petit objet qui pourra vous servir.",
+          "2": "Sous un pin égaré parmi les sapins, une pomme de pin vous tombe sur la tête, puis une autre. Perché au-dessus de vous, un écureuil semble vous viser. Vous ramassez ses projectiles, en décortiquez les pignons et passez le col en vous frottant le crâne.",
+          "3": "Entre les sapins, le tapis d'aiguilles se dérobe sous vos pieds. Trop lent pour vous rattraper à une branche, vous glissez jusqu'au fond d'une ravine et vous tordez la cheville. Vous en ressortez à quatre pattes, puis finissez la montée jusqu'au col en boitant.",
+          "4": "Entre les sapins, le tapis d'aiguilles se dérobe sous vos pieds. Vous glissez sur plusieurs mètres avant de vous rattraper à une racine, les paumes écorchées, puis finissez la montée jusqu'au col avec prudence.",
+          "5": "Entre les sapins, le tapis d'aiguilles se dérobe sous vos pieds, mais vous vous rattrapez aussitôt à une branche basse. Vous repartez sans ralentir et passez le col d'un bon pas.",
+          "6": "Vous filez entre les sapins à grandes enjambées et ne voyez pas une branche basse : elle vous frappe en pleine tête. Vous finissez la montée jusqu'au col bien plus lentement, une belle bosse au front.",
+          "7": "Sous les sapins, deux bûcherons s'échinent à hisser un gros tronçon de bois sur leur traîneau. Vous leur prêtez main-forte, mais le tronçon bouge à peine. Ils finissent par le soulever avec un levier, vous remercient d'une tape sur l'épaule, et vous reprenez la montée jusqu'au col.",
+          "8": "Sous les sapins, deux bûcherons s'échinent à hisser un gros tronçon de bois sur leur traîneau. Vous joignez vos forces aux leurs, et le tronçon finit par basculer sur le traîneau. Ils vous glissent quelques pièces pour la peine, et vous reprenez la montée jusqu'au col.",
+          "9": "Sous les sapins, deux bûcherons s'échinent à hisser un gros tronçon de bois sur leur traîneau. Vous en soulevez seul un bout et le basculez dessus d'un coup de reins. Impressionnés, ils vous paient comme pour une journée de travail, et vous reprenez la montée jusqu'au col.",
+          "10": "Sous les sapins, un bûcheron peste devant son traîneau chargé de bûches : un des patins s'est fendu sur une pierre. Vous lui tendez une planche de votre sac. Soulagé, il la cloue à la place du patin et vous la paie bien plus qu'elle ne vaut, avant que vous repreniez la montée jusqu'au col.",
+          "11": "Entre les sapins, votre familier s'arrête, le nez dans les aiguilles, puis gratte au pied d'un tronc. Il dégage une bourse de cuir à demi enfouie, sans doute perdue par un voyageur qui a glissé dans la pente. Elle contient encore quelques pièces, que vous empochez avant de passer le col.",
+          "12": "Un grognement sourd monte d'entre les sapins, tout près. Votre familier se campe devant vous et gronde à son tour : quelque chose de lourd détale en brisant les branches. Vous le remerciez d'une caresse, puis finissez la montée jusqu'au col sans vous retourner.",
+          "13": "Entre les sapins, votre familier s'ébroue, et quelques flammèches tombent dans les aiguilles sèches, qui se mettent à fumer. Vous étouffez ce début de feu à coups de talon, puis faites le reste de la montée jusqu'au col sans le quitter des yeux.",
+          "14": "Votre familier ouvre la marche et couche les jeunes sapins sur son passage. Vous montez derrière lui par une large trouée jusqu'au col, sans avoir à écarter une seule branche.",
+          "15": "Le brouillard tombe d'un coup entre les sapins. Encore peu habitué à la montagne, vous perdez toute direction et errez des heures, si bien que vous redescendez sans le vouloir jusqu'au bas de la Forêt Célestrum, au pied du mont. Tant pis pour le col : vous continuez à travers bois.",
+          "16": "Le brouillard tombe d'un coup entre les sapins, si épais que vous ne distinguez plus un tronc de l'autre. Vous tournez en rond des heures avant d'en sortir enfin, trempé, juste sous le col, que vous passez à la nuit tombée.",
+          "17": "Le brouillard tombe d'un coup entre les sapins. Habitué de la montagne, vous vous asseyez sur une souche et attendez qu'il se lève, plus longtemps que prévu, avant de finir la montée jusqu'au col."
+        }
       },
       "plains": {
+        "text": "Redescendre vers la plaine.",
         "outcomes": {
-          "0": "Vous changez finalement d'avis et décidez de rester sur les plaines. Moins dangereux, ce chemin est également plus long, vous perdez beaucoup de temps !",
-          "1": "Vous changez finalement d'avis et décidez de rester sur les plaines. Moins dangereux, ce chemin est également plus long, vous perdez beaucoup de temps ! Au bout de quelques kilomètres, vous vous arrêtez pour vous reposer dans une auberge."
-        },
-        "text": "Renoncer à grimper jusqu'en haut et rester proche des plaines."
+          "0": "Vous renoncez au col et redescendez tout ce que vous aviez monté : des heures de marche pour rien. Vous voilà au pied de la montagne, sur la piste de l'Étendue.",
+          "1": "Au pied de la montagne, des muletiers font halte avant d'attaquer le col. Ils vous font une place près de leur feu et partagent avec vous leur soupe. Vous les remerciez et repartez reposé vers l'Étendue.",
+          "2": "Dans la descente, les cailloux du sentier roulent sous vos pieds, et vous faites une bonne partie de la pente sur les fesses. Vous arrivez en bas tout étourdi, mais bien plus vite que prévu, et prenez la piste de l'Étendue.",
+          "3": "Vous montez sur le dos de votre familier, qui redescend la pente d'un pas sûr, bien plus vite que vous ne l'auriez fait à pied. En bas, il prend sans ralentir la piste de l'Étendue.",
+          "4": "Au pied de la montagne, votre familier découvre des prés à l'herbe tendre et se met à brouter, sourd à vos appels. Vous vous asseyez à côté de lui et le laissez se régaler un long moment, avant de prendre ensemble la piste de l'Étendue.",
+          "5": "Au pied de la montagne, un muletier qui repart vers l'Étendue repère votre bourse rebondie. Il vous propose une place sur une de ses bêtes, à un prix exorbitant. Trop las pour marchander, vous acceptez et faites la route en selle.",
+          "6": "Au pied de la montagne, des muletiers font halte avant d'attaquer le col. L'un d'eux vous reconnaît et prévient les autres de vos larcins. Ils se postent devant leurs bâts sans vous quitter des yeux, et vous prenez la piste de l'Étendue sans vous arrêter.",
+          "7": "Dans la descente, votre loutre se laisse glisser dans un ruisseau qui dévale la pente de vasque en vasque. Vous la suivez en riant jusqu'en bas, où elle semble vous attendre dans la dernière vasque. Vous prenez avec elle la piste de l'Étendue."
+        }
       }
-    },
-    "text": "Vous avez décidé de profiter de l'été pour passer par les montagnes tant que les cols ne sont pas trop enneigés. Cependant, l'ascension s'avère plus difficile que prévu..."
+    }
   },
   "80": {
     "possibilities": {
