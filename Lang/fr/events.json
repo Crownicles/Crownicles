@@ -769,7 +769,7 @@
           "4": "Les gardes qui accourent voient d'abord votre carrure et votre arme, et c'est vous qu'ils plaquent contre le mur. Le temps que la femme leur explique leur méprise, leur collègue a filé avec sa bourse. Ils vous relâchent en s'excusant platement.",
           "5": "Les gardes qui accourent vous reconnaissent et vous demandent ce que vous avez vu. La femme confirme votre récit et récupère sa bourse, et leur collègue part au poste, encadré. Vous les accompagnez pour témoigner : le sergent vous remercie de quelques pièces, et la femme vous offre un objet.",
           "6": "Les gardes qui accourent vous reconnaissent, et c'est vous qu'ils interrogent. Pendant que vous leur répondez, leur collègue quitte la ruelle avec la bourse de la femme. Elle finit par confirmer votre récit, et on vous laisse partir.",
-          "7": "Vous appelez à l'aide, et votre familier accompagne votre cri d'un barrissement tonitruant. Le garde sursaute, lâche la bourse et prend la fuite. Vous la rendez à la femme, mais la patrouille, attirée par le vacarme, ne veut rien entendre : elle vous colle une amende pour tapage diurne."
+          "7": "Vous appelez à l'aide, et votre familier accompagne votre cri d'un barrissement tonitruant. Le garde sursaute, lâche la bourse et prend la fuite. Vous la rendez à la femme, mais la patrouille, attirée par le vacarme, ne veut rien entendre : elle vous fait payer une amende pour tapage diurne."
         }
       },
       "intimidate": {
@@ -3435,7 +3435,7 @@
           "1": "À peine sur le pont, vous sentez la tension. Deux marins s'empoignent, et la querelle tourne à la mêlée générale. Ballotté entre les coups, vous mettez plus longtemps que prévu à vous frayer un chemin jusqu'à la passerelle, le cœur battant.",
           "2": "Le capitaine vous invite à une partie de dés aux règles douteuses. Contre toute attente, la chance vous sourit. Visiblement contrarié, il vous remet une bourse et un vieil objet gravé de symboles qu'il gardait dans sa cabine.",
           "3": "Un vieux marin vous dévisage, puis éclate de rire : il vous a reconnu, et pour lui, vous êtes de la famille. On trinque à votre santé, et au moment de partir, le capitaine vous glisse une part du dernier butin.",
-          "4": "Le capitaine voit tout de suite que vous n'êtes pas un loup de mer. Pour rire, il vous colle un seau et une brosse dans les mains. Vous passez la soirée à briquer le pont sous les moqueries de l'équipage.",
+          "4": "Le capitaine voit tout de suite que vous n'êtes pas un loup de mer. Pour rire, il vous met un seau et une brosse dans les mains. Vous passez la soirée à briquer le pont sous les moqueries de l'équipage.",
           "5": "En cuisine, le cuistot ronfle, ivre mort, et l'équipage gronde de faim. Vous prenez les fourneaux et servez une soupe de poisson qui fait taire tout le monde. Ravi, le capitaine vous paie comme un vrai cuisinier de bord.",
           "6": "À peine sur le pont, une bagarre éclate entre deux marins. Vous les attrapez chacun par le col et les séparez sans ménagement. Le silence tombe. Impressionné, le capitaine vous offre une part de sa caisse pour avoir sauvé sa soirée.",
           "7": "À bord, vous posez votre arme sur un tonneau pour prendre le gobelet qu'on vous tend, et le bois se couvre de givre. Les marins se lancent aussitôt un défi : à qui gardera la main dessus le plus longtemps. Les paris vont bon train, la partie dure plus longtemps que prévu, et l'on vous laisse une part des gains."
