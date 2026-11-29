@@ -374,7 +374,10 @@
           "requirements": {
             "karma": {
               "max": -50
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "money": 120,
           "karma": -5,

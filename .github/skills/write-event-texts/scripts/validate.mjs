@@ -35,7 +35,7 @@ const OUTCOME_KEYS = new Set([
 ]);
 const FIGHT_CONSEQUENCE_KEYS = new Set(["money", "health", "experience", "effect", "lostTime", "randomItem"]);
 const REQ_RANGES = ["level", "karma", "health", "attack", "defense", "speed", "energyPercent", "money", "petRarity", "cookingLevel", "weaponLevel", "armorLevel"];
-const REQ_LISTS = ["validClassIds", "validPetTypeIds", "excludedPetTypeIds", "petTags", "weaponTags", "badges"];
+const REQ_LISTS = ["validClassIds", "validPetTypeIds", "excludedPetTypeIds", "petTags", "weaponTags", "badges", "excludedIntroVariants"];
 const REQ_KEYS = new Set([...REQ_RANGES, ...REQ_LISTS, "campaignCurrentMissionId", "materials", "enchantment", "introVariant"]);
 const MATERIAL_FILTERS = new Set(["type", "rarity", "ids", "quantity"]);
 const MATERIAL_TYPES = new Set(["metal", "alloy", "nature", "spiritual", "magic", "leather", "rope", "poison", "explosive", "wood"]);
@@ -351,7 +351,7 @@ function checkOutcome(report, path, x, context) {
  */
 function isConditional(x) {
 	const req = getOrEmpty(x, "requirements");
-	return keysOf(req).some(key => key !== "excludedPetTypeIds" && truthy(req[key])) || Object.hasOwn(x, "consumeMaterials") || x.useBed === true;
+	return keysOf(req).some(key => !["excludedPetTypeIds", "excludedIntroVariants"].includes(key) && truthy(req[key])) || Object.hasOwn(x, "consumeMaterials") || x.useBed === true;
 }
 
 /**
@@ -639,9 +639,10 @@ function checkIntroVariants(report, out, dp) {
 	}
 	for (const [name, possibility] of entriesOf(dp)) {
 		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
-			const required = get(getOrEmpty(x, "requirements"), "introVariant");
-			if (required !== null && !left.has(required)) {
-				report.errors.push(`data.${name}.${outcome}: requires the intro variant ${pyStr(required)}, which no outcome of the event leaves`);
+			const req = getOrEmpty(x, "requirements");
+			const named = [get(req, "introVariant"), ...get(req, "excludedIntroVariants", [])].filter(variant => variant !== null);
+			for (const variant of named.filter(namedVariant => !left.has(namedVariant))) {
+				report.errors.push(`data.${name}.${outcome}: names the intro variant ${pyStr(variant)}, which no outcome of the event leaves`);
 			}
 		}
 	}

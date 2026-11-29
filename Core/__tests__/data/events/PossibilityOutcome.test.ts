@@ -133,6 +133,16 @@ describe("PossibilityOutcome Requirements", () => {
 			await expect(getValidOutcomesForPlayer({ trace }, mockPlayer as Player)).resolves.toEqual([]);
 			await expect(getValidOutcomesForPlayer({ trace }, mockPlayer as Player, "otherVariant")).resolves.toEqual([]);
 		});
+
+		it("should hide the outcome that leaves the trace while the intro shows its variant, and only then", async () => {
+			const leavesTrace = {
+				requirements: { excludedIntroVariants: ["newRecruit"] }, introVariant: "newRecruit"
+			};
+
+			await expect(getValidOutcomesForPlayer({ leavesTrace }, mockPlayer as Player, "newRecruit")).resolves.toEqual([]);
+			await expect(getValidOutcomesForPlayer({ leavesTrace }, mockPlayer as Player)).resolves.toHaveLength(1);
+			await expect(getValidOutcomesForPlayer({ leavesTrace }, mockPlayer as Player, "otherVariant")).resolves.toHaveLength(1);
+		});
 	});
 
 	describe("Pet Type Requirements", () => {

@@ -83,7 +83,7 @@ function coverageDimensions(reqs, pets) {
 		["hasEnchantment", uses("enchantment") ? [false, true] : [true]],
 		["hasWeaponTags", uses("weaponTags") ? [false, true] : [true]],
 		["hasBadges", uses("badges") ? [false, true] : [true]],
-		["hasIntroVariant", uses("introVariant") ? [false, true] : [true]],
+		["hasIntroVariant", uses("introVariant") || uses("excludedIntroVariants") ? [false, true] : [false]],
 		["bedAvailable", uses("bedAvailable") ? [false, true] : [true]]
 	];
 }
@@ -116,6 +116,7 @@ function areBelongingsCovered(r, profile) {
 		&& (!Object.hasOwn(r, "weaponTags") || profile.hasWeaponTags)
 		&& (!Object.hasOwn(r, "badges") || profile.hasBadges)
 		&& (!Object.hasOwn(r, "introVariant") || profile.hasIntroVariant)
+		&& (!Object.hasOwn(r, "excludedIntroVariants") || !profile.hasIntroVariant)
 		&& (!Object.hasOwn(r, "bedAvailable") || profile.bedAvailable);
 }
 

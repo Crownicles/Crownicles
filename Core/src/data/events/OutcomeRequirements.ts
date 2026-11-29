@@ -107,6 +107,12 @@ export type OutcomeRequirements = {
 	 * The intro of this occurrence of the event shows this variant: the player got the outcome that leaves it the last time
 	 */
 	introVariant?: string;
+
+	/**
+	 * The outcome is hidden when the intro of this occurrence shows one of these variants, so that the scene changed by
+	 * a trace gives the usual intro back the next time instead of leaving the same trace again
+	 */
+	excludedIntroVariants?: string[];
 };
 
 /**
@@ -138,6 +144,9 @@ export async function isOutcomeValidForPlayer(
 	}
 
 	if (req.introVariant !== undefined && req.introVariant !== shownIntroVariant) {
+		return false;
+	}
+	if (shownIntroVariant !== undefined && req.excludedIntroVariants?.includes(shownIntroVariant)) {
 		return false;
 	}
 
