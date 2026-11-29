@@ -132,6 +132,25 @@
           "tags": [
             "moneyUsage"
           ]
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "money": {
+              "min": 40
+            },
+            "introVariant": "warningSign"
+          },
+          "removeIntroVariant": true,
+          "effect": "occupied",
+          "lostTime": 10,
+          "health": 8,
+          "money": -40,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },
@@ -176,6 +195,14 @@
           "tags": [
             "moneyUsage"
           ]
+        },
+        "6": {
+          "requirements": {
+            "introVariant": "warningSign"
+          },
+          "removeIntroVariant": true,
+          "effect": "occupied",
+          "lostTime": 10
         }
       }
     },

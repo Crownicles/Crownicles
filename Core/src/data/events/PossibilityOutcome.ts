@@ -522,10 +522,15 @@ export interface PossibilityOutcome {
 	nextEvent?: number;
 
 	/**
-	 * Key of the intro variant shown the next time the player gets this event (`introVariants.<key>` in the translations).
-	 * The key is logged with the outcome and lasts until the next outcome of the event, logged after it
+	 * Key of the intro variant shown the next times the player gets this event (`introVariants.<key>` in the translations).
+	 * The key is logged with the outcome, and the later outcomes of the event keep it until one removes it (`removeIntroVariant`)
 	 */
 	introVariant?: string;
+
+	/**
+	 * Ends the intro variant this occurrence of the event shows: the outcome tells how the trace disappears
+	 */
+	removeIntroVariant?: boolean;
 
 	/**
 	 * Choose a random map type to go in the list
@@ -572,6 +577,19 @@ export interface PossibilityOutcome {
 	 * Tags
 	 */
 	tags?: string[];
+}
+
+/**
+ * The intro variant the player sees the next time they get the event once the outcome is applied:
+ * the one the outcome leaves, otherwise the one this occurrence shows, unless the outcome removes it
+ * @param outcome - The outcome the player got
+ * @param shownIntroVariant - The intro variant this occurrence of the event shows, if any
+ */
+export function getIntroVariantAfterOutcome(outcome: PossibilityOutcome, shownIntroVariant?: string): string | undefined {
+	if (outcome.introVariant !== undefined) {
+		return outcome.introVariant;
+	}
+	return outcome.removeIntroVariant ? undefined : shownIntroVariant;
 }
 
 /**

@@ -101,6 +101,13 @@
             }
           },
           "money": -150
+        },
+        "11": {
+          "requirements": {
+            "introVariant": "newRope"
+          },
+          "removeIntroVariant": true,
+          "effect": "scared"
         }
       }
     },
@@ -161,6 +168,14 @@
               "flying"
             ]
           },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "newRope"
+          },
+          "removeIntroVariant": true,
           "effect": "occupied",
           "lostTime": 10
         }

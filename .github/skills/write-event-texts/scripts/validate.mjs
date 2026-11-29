@@ -31,7 +31,7 @@ const OUTCOME_KEYS = new Set([
 	"condition", "requirements", "lostTime", "health", "karma", "effect", "money", "energy", "gems", "tokens", "bonusExperience",
 	"bonusPoints", "randomItem", "randomPet", "givePet", "oneshot", "nextEvent", "mapTypesDestination", "mapTypesExcludeDestination",
 	"mapLink", "goBackToPreviousMap", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "fight", "useBed", "petLove",
-	"introVariant"
+	"introVariant", "removeIntroVariant"
 ]);
 const FIGHT_CONSEQUENCE_KEYS = new Set(["money", "health", "experience", "effect", "lostTime", "randomItem"]);
 const REQ_RANGES = ["level", "karma", "health", "attack", "defense", "speed", "energyPercent", "money", "petRarity", "cookingLevel", "weaponLevel", "armorLevel"];
@@ -640,7 +640,7 @@ function checkCharacterPlaces(report, out) {
 }
 
 /**
- * Check that every intro variant left by an outcome has its text, and that every variant text is left by an outcome
+ * Check that every intro variant left by an outcome has its text and an outcome that removes it, and that every variant text is left by an outcome
  * @param {Report} report
  * @param {any} out writer output
  * @param {object} dp possibilities of the data
@@ -666,6 +666,7 @@ function checkIntroVariants(report, out, dp) {
 	for (const variant of difference(texts, left)) {
 		report.errors.push(`introVariants.${variant}: no outcome leaves this intro variant`);
 	}
+	const removers = new Map();
 	for (const [name, possibility] of entriesOf(dp)) {
 		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
 			const req = getOrEmpty(x, "requirements");
@@ -673,6 +674,22 @@ function checkIntroVariants(report, out, dp) {
 			for (const variant of named.filter(namedVariant => !left.has(namedVariant))) {
 				report.errors.push(`data.${name}.${outcome}: names the intro variant ${pyStr(variant)}, which no outcome of the event leaves`);
 			}
+			if (!Object.hasOwn(x, "removeIntroVariant")) {
+				continue;
+			}
+			if (x.removeIntroVariant !== true || get(req, "introVariant") === null) {
+				report.errors.push(`data.${name}.${outcome}: removeIntroVariant must be true, on an outcome that requires the intro variant it removes`);
+				continue;
+			}
+			removers.set(req.introVariant, [...removers.get(req.introVariant) ?? [], keysOf(req).length === 1]);
+		}
+	}
+	for (const variant of left) {
+		if (!removers.has(variant)) {
+			report.errors.push(`introVariants.${variant}: no outcome removes this trace, it would stay forever: add one that shows how it disappears (removeIntroVariant)`);
+		}
+		else if (!removers.get(variant).some(Boolean)) {
+			report.warnings.push(`introVariants.${variant}: every outcome that removes this trace has another condition, some players would keep it forever`);
 		}
 	}
 }

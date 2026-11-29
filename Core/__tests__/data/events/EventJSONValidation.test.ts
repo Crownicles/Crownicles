@@ -349,6 +349,24 @@ describe("Event JSON Validation", () => {
 					.map(variant => `${path} names the intro variant ${variant}, which no outcome of the event leaves`))).toEqual([]);
 			});
 
+			it("should give every intro variant an outcome that removes it, on an occurrence that shows it", () => {
+				if (!eventData?.possibilities) return;
+
+				const outcomes = Object.entries(eventData.possibilities).flatMap(([possibilityKey, possibility]: [string, any]) =>
+					Object.entries(possibility.outcomes ?? {}).map(([outcomeKey, outcome]) => [`${possibilityKey}.outcomes.${outcomeKey}`, outcome] as [string, any]));
+				const leftVariants = new Set(outcomes.map(([, outcome]) => outcome.introVariant).filter(variant => variant !== undefined));
+				const removedVariants = new Set(outcomes.filter(([, outcome]) => outcome.removeIntroVariant === true)
+					.map(([, outcome]) => outcome.requirements?.introVariant));
+
+				expect([
+					...outcomes.filter(([, outcome]) => outcome.removeIntroVariant !== undefined
+						&& (outcome.removeIntroVariant !== true || outcome.requirements?.introVariant === undefined))
+						.map(([path]) => `${path} removes a trace: removeIntroVariant must be true, with requirements.introVariant`),
+					...[...leftVariants].filter(variant => !removedVariants.has(variant))
+						.map(variant => `no outcome removes the intro variant ${variant}: it would stay forever`)
+				]).toEqual([]);
+			});
+
 			it("should only use known material types and enchantments", () => {
 				if (!eventData?.possibilities) return;
 

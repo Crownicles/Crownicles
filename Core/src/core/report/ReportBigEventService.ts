@@ -15,6 +15,7 @@ import {
 import { PossibilityEntry } from "../../data/events/Possibility";
 import {
 	applyPossibilityOutcome,
+	getIntroVariantAfterOutcome,
 	getValidOutcomesForPlayer,
 	PossibilityOutcomeEntry
 } from "../../data/events/PossibilityOutcome";
@@ -104,10 +105,11 @@ function handleFirstReportEnd(event: BigEvent, possibility: PossibilityEntry, fr
 /**
  * Pick a random outcome among the ones whose condition passes for the
  * given player. Pure read of game data — safe outside the lock.
+ * @param possibility
+ * @param freshPlayer
+ * @param shownIntroVariant - The intro variant this occurrence of the event shows, if any
  */
-async function pickRandomOutcome(event: BigEvent, possibility: PossibilityEntry, freshPlayer: Player): Promise<PossibilityOutcomeEntry> {
-	// This occurrence is only logged after its outcome: the variant read here is the one its intro showed
-	const shownIntroVariant = await event.getIntroVariant(freshPlayer);
+async function pickRandomOutcome(possibility: PossibilityEntry, freshPlayer: Player, shownIntroVariant?: string): Promise<PossibilityOutcomeEntry> {
 	const validOutcomes: PossibilityOutcomeEntry[] = [];
 	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, freshPlayer, shownIntroVariant)) {
 		if (!outcome.condition || await verifyPossibilityOutcomeCondition(outcome.condition, freshPlayer)) {
@@ -152,12 +154,13 @@ async function applyLockedOutcomeUnderLock(
 		randomOutcome: PossibilityOutcomeEntry;
 		time: number;
 		pet: Locked<PetEntity> | null;
+		nextIntroVariant: string | undefined;
 	},
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<PendingBigEventFight | null> {
 	const {
-		event, possibility, randomOutcome, time, pet
+		event, possibility, randomOutcome, time, pet, nextIntroVariant
 	} = outcomeContext;
 	lockedPlayer.nextEvent = null;
 	await lockedPlayer.save();
@@ -207,7 +210,7 @@ async function applyLockedOutcomeUnderLock(
 	// Log only after the outcome is durably persisted (#3760).
 	crowniclesInstance?.logsDatabase.logBigEvent(lockedPlayer.keycloakId, event.id, possibility[0], {
 		id: randomOutcome[0],
-		introVariant: randomOutcome[1].introVariant
+		introVariant: nextIntroVariant
 	})
 		.then();
 
@@ -258,7 +261,9 @@ async function doPossibility(
 		return;
 	}
 
-	const randomOutcome = await pickRandomOutcome(event, possibility, freshPlayer);
+	// This occurrence is only logged after its outcome: the variant read here is the one its intro showed
+	const shownIntroVariant = await event.getIntroVariant(freshPlayer);
+	const randomOutcome = await pickRandomOutcome(possibility, freshPlayer, shownIntroVariant);
 
 	/*
 	 * Ensure the PlayerMissionsInfo row exists before we acquire the lock —
@@ -284,7 +289,12 @@ async function doPossibility(
 			]) => lockedPlayer.runWithTokenCapReference(() => applyLockedOutcomeUnderLock(
 				lockedPlayer,
 				{
-					event, possibility, randomOutcome, time, pet: lockedPet ?? null
+					event,
+					possibility,
+					randomOutcome,
+					time,
+					pet: lockedPet ?? null,
+					nextIntroVariant: getIntroVariantAfterOutcome(randomOutcome[1], shownIntroVariant)
 				},
 				context,
 				response
@@ -386,7 +396,14 @@ export async function doRandomBigEvent(
 		event = randomEvent;
 	}
 	else {
-		event = BigEventDataController.instance.getById(forceSpecificEvent)!;
+		const forcedEvent = BigEventDataController.instance.getById(forceSpecificEvent);
+		if (!forcedEvent) {
+			PacketUtils.pushInternalError(response, `No big event with id ${forceSpecificEvent}`, {
+				context: { keycloakId: player.keycloakId }
+			});
+			return;
+		}
+		event = forcedEvent;
 	}
 	await Maps.stopTravel(player);
 	await doEvent(event, player, time, context, response);

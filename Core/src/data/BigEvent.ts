@@ -43,7 +43,7 @@ export class BigEvent extends Data<number> {
 	}
 
 	/**
-	 * The intro variant left by the outcome the player got the last time they got this event, if the event still has it
+	 * The intro variant the last outcome of this event left or kept for the player (it lasts until an outcome removes it), if the event still has it
 	 * @param player
 	 */
 	public async getIntroVariant(player: Player): Promise<string | undefined> {

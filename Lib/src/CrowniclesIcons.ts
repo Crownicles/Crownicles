@@ -529,7 +529,8 @@ export const CrowniclesIcons: {
 				4: "🌉",
 				5: "🧔",
 				6: "🧔",
-				7: "🐦"
+				7: "🐦",
+				8: "🪢"
 			},
 			otherWay: "🚶"
 		},
@@ -541,7 +542,8 @@ export const CrowniclesIcons: {
 				2: "🍎",
 				3: "😴",
 				4: "😠",
-				5: "🐾"
+				5: "🐾",
+				6: "🪧"
 			},
 			skip: "🚶",
 			steal: "🍎"

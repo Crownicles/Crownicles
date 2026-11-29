@@ -25,8 +25,9 @@ vi.mock("../../../src/core/report/ReportDestinationService", () => ({ chooseDest
 vi.mock("../../../src/core/report/ReportBigEventFightService", () => ({ startBigEventFight: vi.fn().mockResolvedValue(undefined) }));
 
 // Outcome requirements are covered by PossibilityOutcome.test.ts: here every outcome is valid
-vi.mock("../../../src/data/events/PossibilityOutcome", () => ({
+vi.mock("../../../src/data/events/PossibilityOutcome", async importOriginal => ({
 	applyPossibilityOutcome: vi.fn().mockResolvedValue(null),
+	getIntroVariantAfterOutcome: (await importOriginal<typeof import("../../../src/data/events/PossibilityOutcome")>()).getIntroVariantAfterOutcome,
 	getValidOutcomesForPlayer: vi.fn((outcomes: object) => Promise.resolve(Object.entries(outcomes)))
 }));
 
@@ -138,7 +139,7 @@ function firstMapLink(): MapLink {
 
 type OutcomeDouble = {
 	condition?: object; tags?: string[]; forceLeaveCity?: boolean; forceStayInCity?: boolean; fight?: { monster: string; level: number };
-	introVariant?: string; requirements?: object;
+	introVariant?: string; removeIntroVariant?: boolean; requirements?: object;
 };
 
 function bigEvent(id: number, possibilities: Record<string, { outcomes: Record<string, OutcomeDouble>; tags?: string[] }>, tags?: string[]): BigEvent {
@@ -256,6 +257,16 @@ describe("doRandomBigEvent", () => {
 		expect(doubles.collectors).toHaveLength(0);
 	});
 
+	it("should report a forced event that does not exist and leave the player travelling", async () => {
+		const response: CrowniclesPacket[] = [];
+
+		await doRandomBigEvent(context, response, asPlayer(row), 99999);
+
+		expect(PacketUtils.pushInternalError).toHaveBeenCalledWith(response, "No big event with id 99999", { context: { keycloakId: "explorer" } });
+		expect(Maps.stopTravel).not.toHaveBeenCalled();
+		expect(doubles.collectors).toHaveLength(0);
+	});
+
 	it("should play the event planned for the player, or the forced one, instead of a random one", async () => {
 		const planned = BigEventDataController.instance.getById(1);
 		row.nextEvent = 1;
@@ -308,6 +319,33 @@ describe("doRandomBigEvent", () => {
 
 			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 20, "skip", {
 				id: "3", introVariant: "newRecruit"
+			});
+		});
+
+		it("should keep the intro variant this occurrence shows until an outcome removes it", async () => {
+			const guardEvent = bigEvent(20, { skip: { outcomes: { 0: {} } }, end: { outcomes: { 0: {} } } });
+			vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
+			await startBigEvent(guardEvent);
+
+			await choose("skip");
+
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 20, "skip", {
+				id: "0", introVariant: "newRecruit"
+			});
+		});
+
+		it("should drop the intro variant this occurrence shows when the outcome removes it", async () => {
+			const guardEvent = bigEvent(20, {
+				skip: { outcomes: { 5: { requirements: { introVariant: "newRecruit" }, removeIntroVariant: true } } },
+				end: { outcomes: { 0: {} } }
+			});
+			vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
+			await startBigEvent(guardEvent);
+
+			await choose("skip");
+
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 20, "skip", {
+				id: "5", introVariant: undefined
 			});
 		});
 
