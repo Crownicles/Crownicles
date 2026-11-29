@@ -109,6 +109,11 @@ const TEXT_RULES = [
 		level: "warnings",
 		test: text => /nains? du (?:Mont )?C[ée]lestrum/u.test(text),
 		message: "\"nain du Célestrum\" is not a name the owner accepts: name the character, or describe him (un vieux nain à la barbe tressée)"
+	},
+	{
+		level: "warnings",
+		test: text => /(?<!\p{L})(?:pont|arche|passerelle|poutre|tronc)s?(?!\p{L})[^.!?]{0,30}(?<!\p{L})enjamb(?!ée)/u.test(text),
+		message: "a bridge or an arch has no legs, it does not enjamber: it links the two sides (relie les deux bords)"
 	}
 ];
 
