@@ -104,7 +104,7 @@ export type MissionInformationsWithoutMutation = Omit<MissionInformations, "appl
  * Internal shape passed to all *UnderLock helpers once the optional `count`
  * function has been resolved against the locked player.
  */
-type ResolvedMissionInformations = Omit<MissionInformations, "count"> & { count: number };
+type ResolvedMissionInformations = Omit<MissionInformations, "count"> & Required<Pick<MissionInformations, "params" | "set">> & { count: number };
 
 export type GeneratedMission = {
 	mission: Mission;
@@ -535,7 +535,9 @@ export abstract class MissionsController {
 	): Promise<CompletedMission[]> {
 		assertUnderLock("MissionsController.completeAndUpdateMissionsUnderLock");
 		const completedMissions: CompletedMission[] = [];
-		completedMissions.push(...await Campaign.updatePlayerCampaign(specialMissionCompletion.campaign, player, missionInfo));
+		const campaignCompleted = specialMissionCompletion.campaign
+			|| Campaign.isCurrentMissionCompleted(missionSlots.find(mission => mission.isCampaign()), missionInfo);
+		completedMissions.push(...await Campaign.updatePlayerCampaign(campaignCompleted, player, missionInfo));
 		for (const mission of missionSlots.filter(mission => mission.isCompleted() && !mission.isCampaign())) {
 			completedMissions.push({
 				...mission.toJSON(),
@@ -776,11 +778,11 @@ export abstract class MissionsController {
 			return false;
 		}
 		if (dailyMission.missionId !== missionInformation.missionId
-			|| !missionInterface.areParamsMatchingVariantAndBlob(dailyMission.missionVariant, missionInformation.params!, missionInfo.dailyMissionBlob)) {
+			|| !missionInterface.areParamsMatchingVariantAndBlob(dailyMission.missionVariant, missionInformation.params, missionInfo.dailyMissionBlob)) {
 			return false;
 		}
 
-		missionInfo.dailyMissionBlob = missionInterface.updateSaveBlob(dailyMission.missionVariant, missionInfo.dailyMissionBlob, missionInformation.params!);
+		missionInfo.dailyMissionBlob = missionInterface.updateSaveBlob(dailyMission.missionVariant, missionInfo.dailyMissionBlob, missionInformation.params);
 
 		if (missionInformation.set) {
 			missionInfo.dailyMissionNumberDone = Math.max(missionInfo.dailyMissionNumberDone, count);
@@ -842,7 +844,7 @@ export abstract class MissionsController {
 		assertUnderLock("MissionsController.checkMissionSlotsUnderLock");
 		let completedCampaign = false;
 		for (const mission of missionSlots.filter(missionSlot => missionSlot.missionId === missionInformations.missionId)) {
-			const paramsMatch = missionInterface.areParamsMatchingVariantAndBlob(mission.missionVariant, missionInformations.params!, mission.saveBlob);
+			const paramsMatch = missionInterface.areParamsMatchingVariantAndBlob(mission.missionVariant, missionInformations.params, mission.saveBlob);
 			if (paramsMatch && !mission.hasExpired() && !mission.isCompleted()) {
 				await this.updateMissionUnderLock(mission, missionInformations);
 				completedCampaign = completedCampaign || mission.isCampaign() && mission.isCompleted();
@@ -875,7 +877,7 @@ export abstract class MissionsController {
 	 */
 	private static async updateBlobUnderLock(missionInterface: IMission, mission: MissionSlot, missionInformations: ResolvedMissionInformations): Promise<void> {
 		assertUnderLock("MissionsController.updateBlobUnderLock");
-		const saveBlob = missionInterface.updateSaveBlob(mission.missionVariant, mission.saveBlob, missionInformations.params!);
+		const saveBlob = missionInterface.updateSaveBlob(mission.missionVariant, mission.saveBlob, missionInformations.params);
 		if (saveBlob !== mission.saveBlob) {
 			mission.saveBlob = saveBlob;
 			await mission.save();
