@@ -850,7 +850,7 @@
   "21": {
     "text": "Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout.",
     "introVariants": {
-      "newRope": "Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout. Une corde neuve est tendue d'un bord à l'autre, le long de sa vieille rampe."
+      "newRope": "Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout. Votre corde est toujours tendue d'un bord à l'autre, le long de sa vieille rampe."
     },
     "possibilities": {
       "crossBridge": {
@@ -864,7 +864,7 @@
           "5": "Un voyageur s'engage sur le pont depuis l'autre bord en même temps que vous. Quand vous vous rejoignez au milieu, le pont tangue sous vos deux poids, et le voyageur se fige, cramponné aux cordes, les yeux fermés. Vous lui prenez une main et reculez pas à pas jusqu'à votre bord, chacun gardant sa main libre sur la rampe. Vous traversez ensuite à votre tour.",
           "6": "Un voyageur s'engage sur le pont depuis l'autre bord en même temps que vous. Au milieu, il vous reconnaît, et la peur de vous l'emporte sur celle du vide : il fait demi-tour en courant et disparaît de l'autre côté. Vous finissez la traversée seul.",
           "7": "Avant de vous engager, vous nouez une corde de votre sac à l'un des piquets qui retiennent le pont, et la déroulez en avançant, l'autre main sur la vieille rampe. Sur l'autre bord, vous la tendez de toutes vos forces et la nouez au piquet d'en face : elle servira de rampe à ceux qui passeront après vous.",
-          "8": "La corde que vous aviez tendue la dernière fois est toujours là. Vous traversez la main dessus, sans un regard pour le vide, puis resserrez son nœud au piquet d'arrivée.",
+          "8": "Vous traversez la main sur votre corde, sans un regard pour le vide, puis resserrez son nœud au piquet d'arrivée.",
           "9": "Vous vous élancez sur le pont à grandes enjambées. Sous vos foulées, il se met à onduler si fort que vous finissez la traversée à quatre pattes, la tête qui tourne.",
           "10": "À mi-chemin, vous vous penchez au-dessus du vide. Quelques pièces glissent de votre bourse trop pleine et tombent entre les planches. Arrivé sur l'autre bord, vous ne les avez toujours pas entendues toucher le fond.",
           "11": "Au milieu du pont, la corde que vous aviez tendue cède d'un coup : le vent et les passages l'ont usée jusqu'à la corde. Vous vous rattrapez à la vieille rampe et regardez votre corde disparaître dans le gouffre, sans un bruit."
@@ -880,7 +880,7 @@
           "5": "Pendant que vous hésitez, un vieux nain à la barbe tressée sort d'entre les rochers et s'extasie devant votre familier. Il le complimente longuement, puis vous montre les planches qui tiennent encore, et vous traversez en suivant ses conseils.",
           "6": "Pendant que vous hésitez, Talvar sort d'entre les rochers et s'extasie devant votre familier, comme à chaque rencontre. Il l'examine sous toutes les coutures, puis vous montre les planches qui tiennent encore, et vous traversez en suivant ses conseils.",
           "7": "Pendant que vous hésitez, votre familier s'envole au-dessus du gouffre et se pose sur l'autre bord. Il semble vous y attendre, et vous finissez par le rejoindre en serrant les dents.",
-          "8": "Pendant que vous hésitez, un voyageur traverse le pont depuis l'autre bord, en se tenant à votre corde neuve. Arrivé près de vous, il la détache du piquet, l'enroule sur son épaule et s'éloigne avec, l'air ravi."
+          "8": "Pendant que vous hésitez, un voyageur traverse le pont depuis l'autre bord, en se tenant à votre corde. Arrivé près de vous, il la détache du piquet, l'enroule sur son épaule et s'éloigne avec, l'air ravi."
         }
       },
       "otherWay": {

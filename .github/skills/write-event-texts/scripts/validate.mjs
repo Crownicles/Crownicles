@@ -639,6 +639,9 @@ function checkCharacterPlaces(report, out) {
 	}
 }
 
+// Words that tie a trace to the previous visit, while it lasts until an outcome removes it
+const AGEING_WORDS = /(?<!\p{L})(?:neu(?:f|ve|fs|ves)|fraîche(?:ment)?|tout juste|vient d(?:e|')|la dernière fois|l'autre jour)(?!\p{L})/u;
+
 /**
  * The requirements of an outcome that can close for good: the level and the cooking level only go up, and the class stats grow
  * with the level, so a ceiling on them ends up out of reach; a campaign mission never comes back. The other requirements
@@ -674,6 +677,20 @@ function checkIntroVariants(report, out, dp) {
 		}
 	}
 	const texts = new Set(keysOf(get(out, "introVariants", {})));
+	// A trace lasts until an outcome removes it, maybe many visits later: its texts do not tie it to the previous visit
+	for (const [variant, text] of entriesOf(get(out, "introVariants", {}))) {
+		if (AGEING_WORDS.test(text)) {
+			report.warnings.push(`introVariants.${variant}: ${pyStr(text.match(AGEING_WORDS)[0])}: the trace lasts until an outcome removes it, maybe many visits later; describe it so that it stays true`);
+		}
+	}
+	for (const [name, possibility] of entriesOf(dp)) {
+		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
+			const text = get(get(get(get(out, "possibilities", {}), name, {}), "outcomes", {}), outcome, "");
+			if (get(getOrEmpty(x, "requirements"), "introVariant") !== null && AGEING_WORDS.test(text)) {
+				report.warnings.push(`${name}.outcomes.${outcome}: ${pyStr(text.match(AGEING_WORDS)[0])}: the trace may come from many visits ago`);
+			}
+		}
+	}
 	for (const variant of difference(left, texts)) {
 		report.errors.push(`introVariants.${variant}: missing text for the intro variant an outcome leaves`);
 	}
