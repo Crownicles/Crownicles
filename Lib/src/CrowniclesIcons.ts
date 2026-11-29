@@ -537,10 +537,14 @@ export const CrowniclesIcons: {
 			buy: "💶",
 			end: {
 				0: "👀",
-				1: "👀"
+				1: "👀",
+				2: "🍎",
+				3: "😴",
+				4: "😠",
+				5: "🐾"
 			},
-			skip: "🏃",
-			steal: "👥"
+			skip: "🚶",
+			steal: "🍎"
 		},
 		23: {
 			end: { 0: "👀" },
