@@ -757,7 +757,7 @@
     }
   },
   "20": {
-    "text": "Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en évoquant une taxe impayée. Elle proteste qu'elle a déjà payé, mais dans cette ville si attachée à l'ordre, les passants préfèrent détourner le regard.",
+    "text": "Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en évoquant une taxe impayée. Elle proteste qu'elle a déjà payé, mais les passants préfèrent détourner le regard.",
     "possibilities": {
       "alert": {
         "text": "Appeler d'autres gardes à l'aide.",
@@ -795,7 +795,8 @@
           "6": "Vous ceinturez le garde par-derrière. Une marchande vous reconnaît et appelle ses voisins pour vous aider à le retenir. La femme explique le vol à la patrouille qui arrive, et vous accompagnez les gardes au poste, où le sergent vous remercie de quelques pièces.",
           "7": "Le garde vous entend approcher et se retourne. Il laisse la femme pour tirer son épée, et elle se recroqueville contre le mur pendant qu'il avance vers vous, la lame levée.",
           "8": "Le garde vous entend venir, pivote et bloque votre coup de son bouclier, d'un geste net. Il laisse la femme, tire son épée et avance sur vous sans vous laisser reprendre votre élan.",
-          "9": "Vous vous jetez sur le garde, mais la fatigue vous rattrape : vos bras retombent avant de pouvoir le retenir. Il vous repousse, vous frappe jusqu'à vous laisser au sol, puis fouille votre bourse avant de partir. Quand vous vous relevez, quelques pièces manquent, et la femme a disparu."
+          "9": "Vous vous jetez sur le garde, mais la fatigue vous rattrape : vos bras retombent avant de pouvoir le retenir. Il vous repousse, vous frappe jusqu'à vous laisser au sol, puis fouille votre bourse avant de partir. Quand vous vous relevez, quelques pièces manquent, et la femme a disparu.",
+          "10": "Vous vous ruez sur le garde et lui assénez un coup en pleine mâchoire. Vous n'avez pas dosé votre force : il s'effondre sur les pavés et hurle de douleur. La femme pousse un cri, ramasse sa bourse et s'enfuit. Sous les regards méfiants des passants, vous vous éclipsez à votre tour."
         },
         "fights": {
           "7": {

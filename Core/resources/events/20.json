@@ -241,6 +241,14 @@
           "effect": "hurt",
           "money": -150,
           "karma": 3
+        },
+        "10": {
+          "requirements": {
+            "attack": {
+              "min": 600
+            }
+          },
+          "karma": 1
         }
       }
     },
