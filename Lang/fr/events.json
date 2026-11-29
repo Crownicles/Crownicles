@@ -847,32 +847,57 @@
     }
   },
   "21": {
+    "text": "Sur un flanc du Mont Célestrum, le sentier bute sur un gouffre qui fend la montagne à perte de vue, et dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout.",
+    "introVariants": {
+      "newRope": "Sur un flanc du Mont Célestrum, le sentier bute sur un gouffre qui fend la montagne à perte de vue, et dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout. Une corde neuve est tendue d'un bord à l'autre, le long de sa vieille rampe."
+    },
     "possibilities": {
       "crossBridge": {
+        "text": "Traverser le pont.",
         "outcomes": {
-          "0": "La traversée vous semble risquée, mais vous n'avez pas de temps à perdre et traversez donc. Après 5 minutes de marche sur ce pont, vous arrivez au bout sain et sauf.",
-          "1": "En traversant ce pont vous voyez un petit sac. En l'ouvrant, vous remarquez un nombre conséquent de pièces.",
-          "2": "En marchant sur le pont, vous entendez de petits craquements, quand soudain, une planche tombe et vous tombez avec.",
-          "3": "Au cours de votre traversée, une planche tombe. Heureusement, vous réussissez à vous accrocher à une planche plus solide. Après quelques minutes à vous remettre de vos émotions, vous continuez votre route."
-        },
-        "text": "Prendre le risque d'emprunter ce pont."
+          "0": "Vous avancez pas à pas, une main sur la rampe, en posant les pieds sur les grosses cordes qui portent le plancher là où les planches manquent. Le vide vous attire, mais vous atteignez l'autre bord sans encombre, les jambes encore tremblantes.",
+          "1": "Par un trou entre deux planches, vous apercevez une bourse restée accrochée à une corde, sous le pont. Vous vous allongez à plat ventre, passez le bras dans le vide et la ramenez avant de finir la traversée.",
+          "2": "À deux pas de l'autre bord, une planche cède sous votre pied. Vous attrapez la corde de la rampe, mais vos bras lâchent, et vous tombez sur une corniche, juste sous le bord. Encore sonné, vous escaladez les quelques mètres de roche qui vous en séparent, les mains écorchées.",
+          "3": "Au milieu du pont, une planche cède sous votre pied, et vous voilà pendu à la corde de la rampe, au-dessus du vide. Il vous faut un moment pour vous hisser à la force des bras, et un autre avant d'oser finir la traversée.",
+          "4": "Au milieu du pont, une planche cède sous votre pied. Vous rattrapez la corde de la rampe et vous hissez aussitôt hors du trou. Sur l'autre bord, la secousse a presque arraché un des piquets qui tiennent le pont : vous le renfoncez à coups de pierre, pour les prochains voyageurs.",
+          "5": "Un voyageur s'engage sur le pont depuis l'autre bord en même temps que vous. Quand vous vous rejoignez au milieu, le pont tangue sous vos deux poids, et le voyageur se fige, cramponné aux cordes, les yeux fermés. Vous lui prenez une main et reculez pas à pas jusqu'à votre bord, chacun gardant sa main libre sur la rampe. Vous traversez ensuite à votre tour.",
+          "6": "Un voyageur s'engage sur le pont depuis l'autre bord en même temps que vous. Au milieu, il vous reconnaît, et la peur de vous l'emporte sur celle du vide : il fait demi-tour en courant et disparaît de l'autre côté. Vous finissez la traversée seul.",
+          "7": "Avant de vous engager, vous nouez une corde de votre sac à l'un des piquets qui retiennent le pont, et la déroulez en avançant, l'autre main sur la vieille rampe. Sur l'autre bord, vous la tendez de toutes vos forces et la nouez au piquet d'en face : elle servira de rampe à ceux qui passeront après vous.",
+          "8": "La corde que vous aviez tendue la dernière fois est toujours là. Vous traversez la main dessus, sans un regard pour le vide, puis resserrez son nœud au piquet d'arrivée.",
+          "9": "Vous vous élancez sur le pont à grandes enjambées. Sous vos foulées, il se met à onduler si fort que vous finissez la traversée à quatre pattes, la tête qui tourne.",
+          "10": "À mi-chemin, vous vous penchez au-dessus du vide. Quelques pièces glissent de votre bourse trop pleine et tombent entre les planches. Arrivé sur l'autre bord, vous ne les avez toujours pas entendues toucher le fond."
+        }
       },
       "end": {
         "outcomes": {
-          "0": "Vous attendez une vingtaine de minutes en observant ce pont, puis continuez votre route.",
-          "1": "Pas de temps à perdre, vous continuez votre chemin sans vous préoccuper de ce dangereux chemin."
+          "0": "Vous restez un moment à regarder le pont se balancer au-dessus du vide, sans vous décider. Quand le vent tombe enfin, vous traversez sans encombre.",
+          "1": "Ce pont ne vous dit rien qui vaille. Vous tournez les talons et prenez le premier sentier qui s'éloigne du gouffre.",
+          "2": "Vous lancez un caillou dans le gouffre et tendez l'oreille : aucun bruit ne remonte. Vous en lancez un autre, puis un autre encore, et perdez un moment à guetter un choc qui ne vient jamais.",
+          "3": "Pendant que vous hésitez, un bouquetin descend la pente, saute sur le pont et le traverse en quelques bonds, sans un regard pour le vide. Un peu vexé, vous traversez derrière lui.",
+          "4": "Vous en avez vu d'autres. D'un coup d'œil, vous repérez les planches encore solides et traversez sans ralentir.",
+          "5": "Pendant que vous hésitez, Moltiar, un nain du Célestrum qui ne supporte pas les bêtes, surgit de derrière un rocher et menace votre familier du poing. Plutôt que de vous disputer avec lui, vous vous placez devant votre compagnon et attendez, à distance, que le nain se lasse et disparaisse en grommelant.",
+          "6": "Pendant que vous hésitez, Moltiar, un nain du Célestrum qui ne supporte pas les bêtes, surgit de derrière un rocher, le poing levé vers votre familier. Celui-ci pousse un grondement, et le nain recule aussitôt. Il disparaît dans les rochers en grommelant, et vous traversez en paix.",
+          "7": "Pendant que vous hésitez, Moltiar, un nain du Célestrum qui ne supporte pas les bêtes, surgit de derrière un rocher et menace votre familier du poing. Vous lui tendez une des galettes dorées que vous avez cuites pour la route. Son odeur suffit à le calmer : il mord dedans et repart en mâchant, sans plus un regard pour votre compagnon.",
+          "8": "Pendant que vous hésitez, votre familier s'envole au-dessus du gouffre et se pose sur l'autre bord. Il semble vous y attendre, et vous finissez par le rejoindre en serrant les dents."
         }
       },
       "otherWay": {
+        "text": "Chercher un autre passage.",
         "outcomes": {
-          "0": "Après une bonne heure de marche, vous trouvez un autre pont qui, lui, semble en bien meilleur état et décidez de l'emprunter.",
-          "1": "Durant votre chemin, vous remarquez une petite caisse et l'ouvrez. Dans celle-ci se trouve un objet semblant utile. Vous le récupérez et continuez votre route.",
-          "2": "Vous apercevez un pont et vous précipitez pour le rejoindre au plus vite. Cependant, vous trébuchez sur un tronc d'arbre et vous étalez de tout votre long, complètement sonné."
-        },
-        "text": "Chercher un autre chemin un peu plus loin."
+          "0": "Vous longez le gouffre vers le haut de la pente, plus longtemps que prévu, jusqu'à un autre pont, aux cordes neuves et aux planches toutes en place. Vous le traversez sans crainte.",
+          "1": "En longeant le gouffre, vous trouvez une caisse fendue, coincée entre deux rochers : elle a dû tomber du bât d'une mule. À l'intérieur, un objet a survécu à la chute. Vous l'emportez, puis remontez jusqu'à un endroit où le gouffre se resserre, et l'enjambez d'un grand pas.",
+          "2": "En longeant le gouffre, vous repérez plus haut un endroit où il se resserre, et vous pressez le pas pour l'atteindre. Un caillou roule sous votre pied, et vous vous étalez de tout votre long, complètement sonné. Une fois remis, vous rejoignez l'endroit repéré et passez de l'autre côté.",
+          "3": "Vous longez le gouffre vers le haut jusqu'aux neiges. Là-haut, un pont de neige l'enjambe : vous le traversez à quatre pattes, en tâtant la neige à chaque pas, et arrivez de l'autre côté transi, les doigts gelés.",
+          "4": "Vous longez le gouffre vers le bas de la pente, mais il ne fait que s'élargir. Arrivé à la lisière de la Forêt Célestrum, qui grimpe jusque-là, vous renoncez à traverser et poursuivez votre route à travers bois.",
+          "5": "Votre familier prend son envol et se met à tourner en rond plus haut sur la pente, au-dessus du gouffre. Vous montez jusqu'à l'endroit qu'il survole : là, les deux bords se rapprochent assez pour que vous passiez d'un grand pas.",
+          "6": "Sur un rocher, à l'écart du sentier, vous reconnaissez deux lettres gravées, presque effacées, et une flèche : M-B, les initiales de la seule personne à avoir jamais atteint le sommet du Célestrum. Ses marques vous mènent à de vieux échelons de fer scellés dans la paroi. Vous descendez jusqu'à une arche de pierre qui enjambe le gouffre, la traversez, puis remontez par d'autres échelons.",
+          "7": "En longeant le gouffre, vous tombez sur Talvar, le nain du Célestrum qui adore les bêtes. Il vous reconnaît aussitôt : c'est vous qui lui avez présenté tous les familiers du royaume. Ravi, il vous conduit à l'écart du sentier, au pont que les nains entretiennent pour faire passer leurs bêtes, et vous le traversez à ses côtés.",
+          "8": "Vous grimpez sur le dos de votre familier et longez le bord bien plus vite qu'à pied. Plus haut, là où le gouffre n'est plus qu'une fente, votre monture l'enjambe sans ralentir.",
+          "9": "Votre familier se penche au-dessus du gouffre, et la lueur de ses flammes éclaire les parois. Elle n'en atteint pas le fond, mais elle révèle, un peu plus bas, une arche de pierre que l'ombre cachait, et des marches taillées dans la roche pour y descendre. Vous traversez l'arche, puis remontez par d'autres marches sur le bord opposé.",
+          "10": "Le long du gouffre, un berger vous voit hésiter au bord du vide et devine que vous débutez sur les routes. Il vous montre le passage qu'il emprunte, et vous l'aidez en retour à y faire passer ses chèvres. De l'autre côté, il partage avec vous son pain et son fromage."
+        }
       }
-    },
-    "text": "En continuant votre périple, vous arrivez devant un pont délabré qui, de plus, est au dessus d'un énorme gouffre."
+    }
   },
   "22": {
     "possibilities": {

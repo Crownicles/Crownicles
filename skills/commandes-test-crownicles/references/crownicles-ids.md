@@ -874,7 +874,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 18 | Au détour d'une ruelle de Mergagnan, un pan de palissade gît sur les pavés. Derrière, des murs à mi-hauteur disparaissent sous des échafauda |
 | 19 | Au Croisement des Destins, là où se rejoignent les grands chemins de l'ouest, un renard gît au pied du poteau indicateur. Il semble mort dep |
 | 20 | Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en évoquant une taxe impa |
-| 21 | En continuant votre périple, vous arrivez devant un pont délabré qui, de plus, est au dessus d'un énorme gouffre. |
+| 21 | Sur un flanc du Mont Célestrum, le sentier bute sur un gouffre qui fend la montagne à perte de vue, et dont on ne voit pas le fond. Un pont |
 | 22 | Alors que vous traversez la propriété d'un fermier, vous voyez un pommier aux fruits forts appétissants. |
 | 23 | Vous vous baladez en forêt, quand soudain, vous apercevez un chariot qui semble cassé. Autour, le groupe de personnes semble mal en point. |
 | 24 | Du haut d'une colline, vous apercevez Mergagnan : des lanternes s'allument le long du port, et de la musique monte jusqu'à vous. Comme chaqu |
