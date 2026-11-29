@@ -44,9 +44,10 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Des réactions plausibles.** Si une scène ne sert qu'à justifier un gain, simplifie-la. Event 20 : un sifflet sans siffleur faisait fuir le garde, puis le joueur cherchait longuement dans la foule la femme qu'il venait de sauver, pour qu'elle le remercie de quelques pièces. Une femme qu'on vient de brutaliser rentre chez elle, et le joueur n'a aucune raison de la poursuivre : l'issue est devenue neutre, chacun part de son côté, et le joueur ne gagne que du karma.
   - Personne ne suit une scène qui ne le concerne plus. Event 20 : après la victoire, le sergent remerciait le joueur *au poste*, où la femme l'avait suivi pour lui offrir un objet ; c'est devenu une patrouille attirée par le bruit du combat, dont le sergent remercie le joueur sur place.
   - Un vaincu lâche son arme ; il ne la tend pas à celui qui vient de le battre.
+  - Un personnage ne réagit qu'à ce qu'il remarque. Event 20 : un garde occupé à dépouiller une femme ne voit pas un joueur qui bombe le torse à cinq mètres ; le joueur s'approche et lui ordonne de la lâcher.
 - **La physique tient.** Les tailles, les poids, les forces et les durées doivent rester vraisemblables, et la solution doit être à la mesure du problème. Un obstacle hors norme ne se règle pas avec des gestes ordinaires ; un obstacle ordinaire n'appelle pas d'exploit. Demande-toi aussi quelle est la solution évidente (passer par-dessus, creuser, faire le tour) : si elle marcherait mieux que les choix proposés, l'intro doit dire pourquoi elle est impossible. Event 1 : un chêne au tronc de *deux mètres de diamètre*, qu'on *coupait* sans outil et dont on *cassait les branches*, sortait le lecteur du jeu. C'est devenu un grand chêne dont la ramure forme un mur de branches brisées *trop haut et trop serré pour passer par-dessus*, et le choix *Dégager le passage* ouvre une brèche dans les branches.
 - **Montrer la condition, ne pas la nommer.**
-  - Pas de *Votre agilité vous permet de…*, de *votre réputation*, de *votre aura*, de *votre air mal famé*.
+  - Pas de *Votre agilité vous permet de…*, de *votre réputation*, de *votre aura*, de *votre air mal famé*, de *vous n'êtes pas assez menaçant* (event 20 : *il garde l'argent en vous toisant*).
   - Un joueur rapide rattrape le voleur ; un joueur au karma bas est reconnu, et on se méfie de lui ou on le recrute. Event 20 : *le garde reconnaît votre air mal famé* est devenu *le garde vous reconnaît*, puis il le recrute pour un sale travail.
 - **Registre sobre.**
   - Pas de *héros de légende*, de *gratitude éternelle*, de *noble quête*.
@@ -338,6 +339,8 @@ L'échelle est calée sur les 130 joueurs réguliers en production, c'est-à-dir
   | très difficile | soulever une poutre de pont-levis, battre un vétéran | les trois quarts | | les 5 % meilleurs | 600 / 601-779 / 780 | 520 / 521-859 / 860 | 350 / 351-559 / 560 | 120 / 121-139 / 140 |
 
   Le mot du texte suit le palier : l'échec d'une épreuve facile est celui d'un débutant, la réussite d'une épreuve très difficile celle d'un joueur exceptionnel. Le validateur avertit quand toutes les épreuves d'un event sont au palier standard.
+
+  Les paliers sont des repères : une épreuve peut couper entre deux paliers si la scène le demande. Un geste simple ne se réserve pas au premier dixième. Event 20 : intimider le garde coupait à 600 et 780 d'attaque (très difficile), et un joueur à 550, une très bonne attaque, prenait la pire issue ; l'épreuve coupe maintenant à 250 et 500 (le propriétaire).
 - **De la variété dans les seuils.** Les joueurs réguliers sont nombreux tout en haut, avec un creux autour du niveau 80 : ne mets pas tous les seuils tout en haut. Quelques issues vraiment réservées aux meilleurs, qu'on découvre tard, c'est voulu ; mais chaque event a aussi des issues pour les joueurs faibles et moyens.
 - **Un niveau 60 est encore le début du jeu.**
 - **Classes et familiers.** Une condition sur une seule classe ou un seul type de familier peut ne toucher que 1 à 2 % des joueurs : c'est voulu. Des issues rares, avec une part de joueurs concernés très variable, rendent l'event plus riche.

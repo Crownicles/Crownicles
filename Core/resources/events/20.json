@@ -77,7 +77,7 @@
         "0": {
           "requirements": {
             "attack": {
-              "max": 600
+              "max": 250
             }
           },
           "health": -10,
@@ -89,18 +89,18 @@
         "2": {
           "requirements": {
             "attack": {
-              "min": 601,
-              "max": 779
+              "min": 251,
+              "max": 499
             }
           },
           "effect": "occupied",
-          "lostTime": 20,
+          "lostTime": 10,
           "karma": 3
         },
         "3": {
           "requirements": {
             "attack": {
-              "min": 780
+              "min": 500
             }
           },
           "money": 50,

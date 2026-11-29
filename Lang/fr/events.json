@@ -778,10 +778,10 @@
       "intimidate": {
         "text": "Intimider le garde.",
         "outcomes": {
-          "0": "Vous bombez le torse, et le garde éclate de rire. D'une poussée, il vous envoie contre le mur, et votre épaule heurte la pierre. Il s'éloigne tranquillement, la bourse à la ceinture.",
+          "0": "Vous vous approchez en bombant le torse et ordonnez au garde de lâcher la femme. Il éclate de rire et, d'une poussée, vous envoie contre le mur : votre épaule heurte la pierre. Il s'éloigne tranquillement, la bourse à la ceinture, et la femme file de son côté.",
           "1": "Vous vous plantez entre le garde et la femme et le fixez sans un mot. Un passant s'arrête, puis un autre, puis toute une rangée de curieux. Sous tous ces regards, le garde rend la bourse en grommelant que la taxe attendra, et s'éloigne.",
-          "2": "Vous lui barrez le passage et exigez qu'il rende la bourse. Il laisse partir la femme, mais garde l'argent et s'éloigne. Vous le suivez de rue en rue en le menaçant d'une patrouille, jusqu'à ce qu'il vous sème dans la foule de la grande rue.",
-          "3": "Vous posez la main sur votre arme et avancez sans hésiter. Le garde regarde votre main, lâche la bourse et recule jusqu'au bout de la ruelle avant de prendre la fuite. La femme ramasse son argent et vous glisse quelques pièces, encore tremblante.",
+          "2": "Vous lui barrez le passage et exigez qu'il rende la bourse. Il laisse partir la femme, mais garde l'argent en vous toisant. Vous insistez encore un moment en le menaçant d'une patrouille, jusqu'à ce qu'il vous ordonne de quitter les lieux.",
+          "3": "Vous avancez sur le garde sans hésiter, les poings serrés. Il jauge votre carrure, lâche la bourse et file par le bout de la ruelle. La femme ramasse son argent et vous glisse quelques pièces, encore tremblante.",
           "4": "Le garde vous reconnaît et recule, les mains levées : il a entendu parler de vous. Il lâche la bourse et détale. La femme la ramasse, mais n'ose pas rester près de vous : elle vous remercie de loin et s'éloigne en hâte.",
           "5": "Votre familier s'avance vers le garde en grondant. Le garde recule en tenant la bourse devant lui comme un bouclier. La femme la lui reprend des mains et s'enfuit, et le garde détale à son tour.",
           "6": "Votre T-Rex passe la tête à l'entrée de la ruelle. Le garde lève les yeux, puis les lève encore. Il rend aussitôt la bourse à la femme et file sans demander son reste. Elle vous remercie de quelques pièces : personne n'a réclamé de taxe au T-Rex."
