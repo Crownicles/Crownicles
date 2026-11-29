@@ -648,6 +648,50 @@ function checkIntroVariants(report, out, dp) {
 	}
 }
 
+// Requirements that carry a contributor's idea: a pet, a class or a badge an outcome of the draft was written for
+const DRAFT_IDEA_KEYS = ["validPetTypeIds", "petTags", "validClassIds", "badges"];
+
+/**
+ * The values of the idea-carrying requirements of a possibilities object, as "key value" strings
+ * @param {object} possibilities
+ * @returns {Set<string>}
+ */
+function ideaValues(possibilities) {
+	const values = new Set();
+	for (const [, possibility] of entriesOf(possibilities)) {
+		for (const [, x] of entriesOf(get(possibility, "outcomes", {}))) {
+			const req = getOrEmpty(x, "requirements");
+			for (const key of DRAFT_IDEA_KEYS) {
+				get(req, key, []).forEach(value => values.add(`${key} ${value}`));
+			}
+		}
+	}
+	return values;
+}
+
+/**
+ * When the input carries a contributor's draft, the pets, classes and badges it wrote outcomes for should still have one.
+ * A pet listed by id in the draft is kept when an outcome now targets one of its tags (petTags)
+ * @param {Report} report
+ * @param {any} inp workshop input
+ * @param {any} out writer output
+ * @param {Map<number, {tags?: string[]}>} pets
+ */
+function checkDraftIdeas(report, inp, out, pets) {
+	const draft = get(inp, "draft");
+	if (!draft) {
+		return;
+	}
+	const kept = ideaValues(get(get(out, "data", {}), "possibilities", {}));
+	const keptTags = new Set([...kept].filter(value => value.startsWith("petTags ")).map(value => value.slice("petTags ".length)));
+	const isKept = value => kept.has(value)
+		|| (value.startsWith("validPetTypeIds ") && (pets.get(Number(value.slice("validPetTypeIds ".length)))?.tags ?? []).some(tag => keptTags.has(tag)));
+	const lost = [...ideaValues(get(get(draft, "data", {}), "possibilities", {}))].filter(value => !isKept(value));
+	if (lost.length > 0) {
+		report.warnings.push(`the draft of ${get(draft, "author", "the contributor")} wrote outcomes for ${lost.join(", ")}, which no outcome uses anymore: keep the contributor's ideas, or say in the notes why each one goes`);
+	}
+}
+
 /**
  * Check the amount of outcomes: enough conditional ones, more than the original event
  * @param {Report} report
@@ -710,6 +754,7 @@ function validate(inp, out, pets, materials) {
 		pets, materials, weaponTags: loadWeaponTags(), eventBadges: loadEventBadges(), monsters: loadMonsters()
 	});
 	checkConsistency(report, out, pets);
+	checkDraftIdeas(report, inp, out, pets);
 	checkOutcomeCounts(report, counts, origPossibilities);
 	const icons = getOrEmpty(out, "icons");
 	const tp = get(out, "possibilities", {});

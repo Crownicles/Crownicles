@@ -349,6 +349,8 @@ Quand un contributeur envoie sa version d'un event :
 
 Le contributeur n'est pas forcément rédacteur : ses brouillons ont souvent des textes trop longs, des seuils de l'ancien barème, de la religion, du discours direct ou des fautes. C'est le travail de la reprise, pas une raison d'écarter ses idées.
 
+Ses idées ne se perdent pas non plus dans les passes suivantes. Une idée s'écarte pour une raison tirée de ce skill (réaction disproportionnée, religion, doublon de scène), dite dans les notes ; une issue rare (familier, classe, badge) n'est jamais un trop-plein. Préparé avec `--draft-ref`, le validateur avertit des familiers, classes et badges du brouillon qu'aucune issue n'utilise plus. Event 24 : la première reprise avait fait passer le brouillon de Gabriel de 42 à 25 issues ; quinze de ses idées sont revenues ensuite (le propriétaire).
+
 ## Relecture finale
 
 Avant de rendre un texte, vérifie chaque point :
