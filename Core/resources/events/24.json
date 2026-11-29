@@ -73,6 +73,11 @@
           },
           "randomItem": {},
           "karma": -15
+        },
+        "9": {
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
         }
       }
     },
@@ -233,6 +238,20 @@
             }
           },
           "karma": -5
+        },
+        "12": {
+          "requirements": {
+            "money": {
+              "min": 20
+            }
+          },
+          "health": -10,
+          "effect": "occupied",
+          "lostTime": 60,
+          "money": -20,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },

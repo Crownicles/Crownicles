@@ -551,7 +551,8 @@ export const CrowniclesIcons: {
 				5: "🐈‍⬛",
 				6: "🐦‍⬛",
 				7: "👀",
-				8: "😈"
+				8: "😈",
+				9: "💃"
 			},
 			foodStand: "🍢",
 			gameStand: "🎯",
