@@ -1,5 +1,5 @@
 import {
-	afterAll, beforeAll, beforeEach, describe, expect, it
+	afterAll, beforeAll, beforeEach, describe, expect, it, vi
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
@@ -149,6 +149,39 @@ describe("daily max tokens mission catch-up", () => {
 		});
 		expect(campaignSlot.missionId).toBe(missions[missionInfo.campaignProgression - 1].missionId);
 		expect(campaignSlot.isCompleted()).toBe(false);
+	});
+
+	it("does not complete the next campaign mission handed out on the same row since the read", async () => {
+		const missions = CampaignData.getMissions();
+		const nextMission = missions[missions.findIndex(mission => mission.missionId === "maxTokensReached") + 1];
+		const player = await Player.create({
+			keycloakId: "maxtokens-campaign-race", tokens: TokensConstants.MAX
+		});
+		// A player update committed after the read completed maxTokensReached and handed out the next mission on this row
+		const slot = await MissionSlot.create({
+			playerId: player.id,
+			missionId: nextMission.missionId,
+			missionVariant: nextMission.missionVariant,
+			missionObjective: nextMission.missionObjective,
+			numberDone: 0,
+			expiresAt: null,
+			gemsToWin: nextMission.gemsToWin,
+			xpToWin: nextMission.xpToWin,
+			pointsToWin: 0,
+			moneyToWin: nextMission.moneyToWin
+		});
+		const readSpy = vi.spyOn(env.crownicles.gameDatabase.sequelize, "query")
+			.mockResolvedValueOnce([[{ id: slot.id }], undefined] as never);
+
+		try {
+			await CrowniclesDaily.maxTokensReachedMissions();
+		}
+		finally {
+			readSpy.mockRestore();
+		}
+
+		await slot.reload();
+		expect(slot.numberDone).toBe(0);
 	});
 
 	it("does not revive an expired mission", async () => {

@@ -138,7 +138,7 @@ export class CrowniclesDaily {
 		 * (player locked first, mission slots written after) and deadlock a live command.
 		 * The read below is non-locking, and the write only ever touches mission_slots.
 		 *
-		 * `numberDone < 1` is not a correctness guard — the final state is the same without it —
+		 * `numberDone < 1` in the read is not a correctness guard — the final state is the same without it —
 		 * but mission completion is lazy: the slot is only advanced or dropped on the player's
 		 * next `MissionsController.update`, so for a capped yet inactive player the row stays
 		 * here indefinitely. Without the guard this nightly job would rewrite an ever-growing
@@ -157,8 +157,19 @@ export class CrowniclesDaily {
 		if (slotIds.length === 0) {
 			return;
 		}
-		await MissionSlot.update({ numberDone: 1 }, { where: { id: { [Op.in]: slotIds } } });
-		CrowniclesLogger.info("Max tokens missions advanced", { advancedSlots: slotIds.length });
+
+		/*
+		 * The campaign keeps the same row from one mission to the next: a player update committed since the read may have
+		 * completed this mission and handed out the next one on the row, which the next mission update would then reward
+		 */
+		const [advancedSlots] = await MissionSlot.update({ numberDone: 1 }, {
+			where: {
+				id: { [Op.in]: slotIds },
+				missionId: "maxTokensReached",
+				numberDone: { [Op.lt]: 1 }
+			}
+		});
+		CrowniclesLogger.info("Max tokens missions advanced", { advancedSlots });
 	}
 
 	/**
