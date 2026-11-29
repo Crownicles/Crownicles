@@ -114,6 +114,8 @@ export const CrowniclesIcons: {
 		bell: string;
 		sendLocation: string;
 		back: string;
+		enableAll: string;
+		disableAll: string;
 		types: { [notificationId: string]: string };
 	};
 	missions: {
@@ -2447,6 +2449,8 @@ export const CrowniclesIcons: {
 		bell: "🔔",
 		sendLocation: "📩",
 		back: "↩️",
+		enableAll: "🔊",
+		disableAll: "🔇",
 		types: {
 			report: "📰",
 			guildDaily: "🏟️",

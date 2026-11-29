@@ -2334,6 +2334,8 @@
       "gardenAllPlantsReady": "All the plants in the garden that are ready to be harvested"
     },
     "enableDisable": "Enable/Disable",
+    "enableAll": "Enable all",
+    "disableAll": "Disable all",
     "sendLocationField": "Send location:",
     "sendLocation": "Sending place",
     "embedTitle": "Notification management",

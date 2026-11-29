@@ -11,7 +11,7 @@ export type NotificationType = {
 		sendType: NotificationSendTypeEnum;
 		channelId?: string;
 	};
-	toggleCallback: (notificationsConfiguration: NotificationsConfiguration) => void;
+	setEnabledCallback: (notificationsConfiguration: NotificationsConfiguration, enabled: boolean) => void;
 	changeSendTypeCallback: (notificationsConfiguration: NotificationsConfiguration, sendType: NotificationSendTypeEnum, channelId: string) => void;
 };
 
@@ -25,8 +25,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.reportSendType,
 			channelId: notificationsConfiguration.reportChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.reportEnabled = !notificationsConfiguration.reportEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.reportEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.reportSendType = sendType;
@@ -43,8 +43,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.dailyBonusSendType,
 			channelId: notificationsConfiguration.dailyBonusChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.dailyBonusEnabled = !notificationsConfiguration.dailyBonusEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.dailyBonusEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.dailyBonusSendType = sendType;
@@ -61,8 +61,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.energySendType,
 			channelId: notificationsConfiguration.energyChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.energyEnabled = !notificationsConfiguration.energyEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.energyEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.energySendType = sendType;
@@ -79,8 +79,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.guildDailySendType,
 			channelId: notificationsConfiguration.guildDailyChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.guildDailyEnabled = !notificationsConfiguration.guildDailyEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.guildDailyEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.guildDailySendType = sendType;
@@ -97,8 +97,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.guildKickSendType,
 			channelId: notificationsConfiguration.guildKickChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.guildKickEnabled = !notificationsConfiguration.guildKickEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.guildKickEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.guildKickSendType = sendType;
@@ -115,8 +115,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.guildStatusChangeSendType,
 			channelId: notificationsConfiguration.guildStatusChangeChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.guildStatusChangeEnabled = !notificationsConfiguration.guildStatusChangeEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.guildStatusChangeEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.guildStatusChangeSendType = sendType;
@@ -133,8 +133,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.playerFreedFromJailSendType,
 			channelId: notificationsConfiguration.playerFreedFromJailChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.playerFreedFromJailEnabled = !notificationsConfiguration.playerFreedFromJailEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.playerFreedFromJailEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.playerFreedFromJailSendType = sendType;
@@ -151,8 +151,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.fightChallengeSendType,
 			channelId: notificationsConfiguration.fightChallengeChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.fightChallengeEnabled = !notificationsConfiguration.fightChallengeEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.fightChallengeEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.fightChallengeSendType = sendType;
@@ -169,8 +169,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.petExpeditionSendType,
 			channelId: notificationsConfiguration.petExpeditionChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.petExpeditionEnabled = !notificationsConfiguration.petExpeditionEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.petExpeditionEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.petExpeditionSendType = sendType;
@@ -187,8 +187,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.gardenPlantReadySendType,
 			channelId: notificationsConfiguration.gardenPlantReadyChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.gardenPlantReadyEnabled = !notificationsConfiguration.gardenPlantReadyEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.gardenPlantReadyEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.gardenPlantReadySendType = sendType;
@@ -205,8 +205,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.gardenAllPlantsReadySendType,
 			channelId: notificationsConfiguration.gardenAllPlantsReadyChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.gardenAllPlantsReadyEnabled = !notificationsConfiguration.gardenAllPlantsReadyEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.gardenAllPlantsReadyEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.gardenAllPlantsReadySendType = sendType;
@@ -227,4 +227,15 @@ export abstract class NotificationsTypes {
 		NotificationsTypes.GARDEN_PLANT_READY,
 		NotificationsTypes.GARDEN_ALL_PLANTS_READY
 	];
+
+	static areAllDisabled(notificationsConfiguration: NotificationsConfiguration): boolean {
+		return NotificationsTypes.ALL.every(notificationType => !notificationType.value(notificationsConfiguration).enabled);
+	}
+
+	/**
+	 * Enable or disable every notification type at once, keeping the send location of each type
+	 */
+	static setAllEnabled(notificationsConfiguration: NotificationsConfiguration, enabled: boolean): void {
+		NotificationsTypes.ALL.forEach(notificationType => notificationType.setEnabledCallback(notificationsConfiguration, enabled));
+	}
 }

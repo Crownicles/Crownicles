@@ -2334,6 +2334,8 @@
       "gardenAllPlantsReady": "Tutte le piante del giardino pronte per essere raccolte"
     },
     "enableDisable": "Abilitazione/Disabilitazione",
+    "enableAll": "Abilita tutte",
+    "disableAll": "Disabilita tutte",
     "sendLocationField": "Indirizzo di consegna :",
     "sendLocation": "Luogo di spedizione",
     "embedTitle": "Gestione delle notifiche",
