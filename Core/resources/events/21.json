@@ -137,7 +137,7 @@
               "min": 1
             },
             "level": {
-              "max": 94
+              "max": 44
             }
           },
           "effect": "occupied",
@@ -149,7 +149,7 @@
               "min": 1
             },
             "level": {
-              "min": 95
+              "min": 45
             }
           },
           "effect": "occupied",
