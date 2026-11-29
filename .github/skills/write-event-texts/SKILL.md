@@ -264,7 +264,7 @@ Aucun profil de joueur ne doit prendre cher trop souvent, et aucune carte ne doi
   - `money` est un gain de pièces ;
   - `randomItem` est un objet ;
   - `lostTime` est du temps perdu ;
-  - `effect` doit être plausible : `sleeping` quand le joueur dort, `drunk` quand il a bu.
+  - `effect` doit être plausible : `sleeping` quand le joueur dort, `drunk` quand il a bu, `scared` (effrayé) quand il tremble de peur plutôt qu'une simple perte de temps (event 20, le joueur figé à l'entrée de la ruelle).
   - Un lit est partagé avec celui de la maison et de l'auberge : une issue où le joueur dort dans un lit (chambre, dortoir, lit d'un hôte, couchette) pose `"useBed": true`. Elle disparaît si le joueur a dormi dans un lit dans les dernières 24 heures, et l'empêche de redormir dans un lit ensuite (event 13, le dortoir de la Halte des Braves). Voir `reference.md`, section « Dormir dans un lit ».
   - `confounded` veut dire **étourdi** (pas « confus ») : c'est l'altération d'une petite blessure, d'un coup ou d'une chute légère (event 10, tomber dans le lac avec le pêcheur ; event 11, une entaille au bras). Garde `hurt` pour une vraie blessure, et ne mets aucune altération pour une égratignure.
   - **L'altération suit la partie du corps touchée.** Un pied écrasé ou brûlé, une cheville tordue : `feetHurt` (le joueur boite). Un coup à la tête : `confounded`. La douleur n'étourdit pas : *Étourdi par la douleur* ne se dit pas (event 14, un soc brûlant sur le pied, passé à `feetHurt`).
