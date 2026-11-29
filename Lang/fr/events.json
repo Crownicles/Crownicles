@@ -816,7 +816,7 @@
       "negotiateBribe": {
         "text": "Payer la taxe à sa place.",
         "outcomes": {
-          "0": "Vous proposez de payer la taxe à la place de la femme. Le garde jette un regard aux passants et repousse vos pièces : accepter devant tout le monde, ce serait avouer qu'elle n'existe pas. Il garde la bourse et s'éloigne d'un pas raide.",
+          "0": "Vous proposez de payer la taxe à la place de la femme, contre un reçu en bonne et due forme. Le garde hésite, puis repousse vos pièces : de reçu, il n'en signera pas. Il garde la bourse et s'éloigne d'un pas raide.",
           "1": "Le garde empoche vos pièces et rend la bourse à la femme avec un sourire aimable. Elle l'ouvre un peu plus loin et pâlit : elle est vide. Le temps de vous retourner, le garde a disparu au coin de la ruelle.",
           "2": "Vous tendez quelques pièces sans avoir fixé de prix. Le garde les empoche, puis en réclame encore, et vous payez une seconde fois avant qu'il rende enfin la bourse à la femme. Elle s'éloigne, et votre bourse est bien plus légère.",
           "3": "Vous proposez de payer la taxe à sa place. Le garde réclame davantage, mais vous faites mine de ranger votre argent, et il se ravise. Il empoche vos pièces et rend la bourse à la femme, qui vous remercie à voix basse.",
