@@ -763,7 +763,7 @@
         "text": "Appeler d'autres gardes à l'aide.",
         "outcomes": {
           "0": "Vous appelez à l'aide. Deux gardes en patrouille accourent, et la femme leur explique ce que leur collègue vient de faire. Ils lui rendent sa bourse et emmènent le garde au poste, sans ménagement. Pour vous remercier, elle vous offre un objet qu'elle avait sur elle.",
-          "1": "À votre premier cri, le garde glisse la bourse dans sa ceinture et file par le bout de la ruelle. La patrouille arrive trop tard et vous emmène au poste décrire le voleur. Vous y passez un bon moment, et la femme vous remercie d'avoir essayé.",
+          "1": "À votre premier cri, le garde glisse la bourse dans sa ceinture et file par le bout de la ruelle. Arrivée trop tard, la patrouille vous emmène au poste pour faire le portrait du voleur. À la sortie, la femme vous remercie de votre aide.",
           "2": "Deux gardes accourent à vos cris. Ils écoutent leur collègue raconter son histoire de taxe et hochent la tête, puis demandent à la femme la preuve qu'elle a payé. Elle n'a rien sur elle. La bourse reste à la ceinture du garde, et on vous prie poliment de circuler.",
           "3": "À votre premier cri, le garde tente de filer par le bout de la ruelle, mais vous êtes plus rapide et lui barrez le passage jusqu'à l'arrivée de la patrouille. On lui reprend la bourse, et la femme la récupère. Au poste, le sergent vous remercie de quelques pièces.",
           "4": "Les gardes qui accourent voient d'abord votre carrure et votre arme, et c'est vous qu'ils plaquent contre le mur. Le temps que la femme leur explique leur méprise, leur collègue a filé avec sa bourse. Ils vous relâchent en s'excusant platement.",
