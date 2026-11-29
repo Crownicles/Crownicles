@@ -45,7 +45,7 @@
             ]
           },
           "health": -5,
-          "karma": -2
+          "karma": -1
         },
         "6": {
           "requirements": {
@@ -61,6 +61,9 @@
       "outcomes": {
         "0": {
           "requirements": {
+            "money": {
+              "min": 20
+            },
             "excludedPetTypeIds": [
               10,
               12,
@@ -83,6 +86,11 @@
           ]
         },
         "1": {
+          "requirements": {
+            "money": {
+              "min": 20
+            }
+          },
           "money": -20,
           "tags": [
             "moneyUsage"
@@ -90,6 +98,9 @@
         },
         "2": {
           "requirements": {
+            "money": {
+              "min": 20
+            },
             "excludedPetTypeIds": [
               73,
               74,
@@ -103,7 +114,21 @@
           ]
         },
         "3": {
+          "health": 5,
+          "karma": 1
+        },
+        "4": {
           "requirements": {
+            "money": {
+              "max": 19
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "money": {
+              "min": 20
+            },
             "karma": {
               "max": -50
             }
@@ -115,15 +140,18 @@
             "moneyUsage"
           ]
         },
-        "4": {
+        "6": {
           "requirements": {
+            "money": {
+              "min": 20
+            },
             "validPetTypeIds": [
               63
             ]
           },
           "money": 120
         },
-        "5": {
+        "7": {
           "requirements": {
             "cookingLevel": {
               "min": 70
@@ -134,7 +162,7 @@
           "money": 300,
           "karma": 3
         },
-        "6": {
+        "8": {
           "requirements": {
             "level": {
               "min": 96
@@ -161,19 +189,23 @@
           ]
         },
         "1": {
-          "requirements": {
-            "karma": {
-              "min": 0
-            }
-          },
           "effect": "occupied",
           "lostTime": 30,
           "karma": 1
         },
         "2": {
+          "requirements": {
+            "money": {
+              "min": 10
+            }
+          },
           "money": 200
         },
         "3": {
+          "health": 5,
+          "karma": 2
+        },
+        "4": {
           "requirements": {
             "level": {
               "max": 30
@@ -181,15 +213,18 @@
           },
           "money": 240
         },
-        "4": {
+        "5": {
           "requirements": {
+            "money": {
+              "min": 10
+            },
             "validPetTypeIds": [
               46
             ]
           },
           "money": 150
         },
-        "5": {
+        "6": {
           "requirements": {
             "validPetTypeIds": [
               54
@@ -217,6 +252,11 @@
           ]
         },
         "2": {
+          "requirements": {
+            "money": {
+              "min": 30
+            }
+          },
           "effect": "occupied",
           "lostTime": 15,
           "money": -30,
@@ -226,11 +266,18 @@
         },
         "3": {
           "requirements": {
-            "level": {
-              "min": 130
-            },
+            "money": {
+              "max": 29
+            }
+          }
+        },
+        "4": {
+          "requirements": {
             "money": {
               "min": 100
+            },
+            "level": {
+              "min": 130
             }
           },
           "randomItem": {},
@@ -239,7 +286,7 @@
             "moneyUsage"
           ]
         },
-        "4": {
+        "5": {
           "requirements": {
             "karma": {
               "max": -50
@@ -248,13 +295,13 @@
           "effect": "occupied",
           "lostTime": 15
         },
-        "5": {
+        "6": {
           "requirements": {
-            "karma": {
-              "max": -50
-            },
             "money": {
               "min": 300
+            },
+            "karma": {
+              "max": -50
             }
           },
           "randomItem": {},
@@ -263,13 +310,13 @@
             "moneyUsage"
           ]
         },
-        "6": {
+        "7": {
           "requirements": {
-            "karma": {
-              "max": -50
-            },
             "money": {
               "min": 100
+            },
+            "karma": {
+              "max": -50
             }
           },
           "randomItem": {},
@@ -279,7 +326,7 @@
             "moneyUsage"
           ]
         },
-        "7": {
+        "8": {
           "requirements": {
             "validPetTypeIds": [
               53
@@ -289,7 +336,7 @@
           "lostTime": 20,
           "randomItem": {}
         },
-        "8": {
+        "9": {
           "requirements": {
             "money": {
               "min": 100000
@@ -301,7 +348,7 @@
             "moneyUsage"
           ]
         },
-        "9": {
+        "10": {
           "requirements": {
             "weaponLevel": {
               "min": 3
