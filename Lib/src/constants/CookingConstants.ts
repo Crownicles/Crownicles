@@ -447,7 +447,8 @@ export const MIN_GUARANTEED_PLAYER_LEVEL_RECIPES = 2;
 
 /**
  * Player levels granting the n-th `PLAYER_LEVEL_MILESTONE` recipe (recipes ordered by level).
- * Must hold exactly as many entries as there are recipes of that source.
+ * Must hold exactly as many entries as there are recipes of that source. Changing them, or the recipes of the source,
+ * needs no migration: the players already past a milestone are caught up at the next start of the Core (RecipeEntitlements).
  */
 export const PLAYER_LEVEL_RECIPE_MILESTONES: readonly number[] = [
 	10,
@@ -464,7 +465,8 @@ export const PLAYER_LEVEL_RECIPE_MILESTONES: readonly number[] = [
 
 /**
  * Number of completed campaign missions granting the n-th `CAMPAIGN_MILESTONE` recipe
- * (recipes ordered by level). Must hold exactly as many entries as there are recipes of that source.
+ * (recipes ordered by level). Must hold exactly as many entries as there are recipes of that source. Changing them, or the
+ * recipes of the source, needs no migration: the players already past a milestone are caught up at the next start of the Core (RecipeEntitlements).
  */
 export const CAMPAIGN_RECIPE_MILESTONES: readonly number[] = [
 	15,

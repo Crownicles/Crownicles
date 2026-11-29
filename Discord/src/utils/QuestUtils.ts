@@ -1,9 +1,12 @@
 import i18n from "../translations/i18n";
 import { Language } from "../../../Lib/src/Language";
-import { QuestProgress } from "../../../Lib/src/types/QuestProgress";
 import {
-	QUEST_IDS, QuestConstants, QuestId
+	CollectionQuestProgress, QuestCategoryProgress, QuestProgress, StepQuestProgress
+} from "../../../Lib/src/types/QuestProgress";
+import {
+	QUEST_IDS, QuestConstants, StepQuestId
 } from "../../../Lib/src/constants/QuestConstants";
+import { QuestProgressUtils } from "../../../Lib/src/utils/QuestProgressUtils";
 import {
 	PlantConstants, PlantId
 } from "../../../Lib/src/constants/PlantConstants";
@@ -20,6 +23,11 @@ type QuestStepTranslation = {
 type QuestIconAndName = {
 	icon: string;
 	name: string;
+};
+
+type QuestCategoryIconAndLabel = {
+	icon: string;
+	label: string;
 };
 
 /**
@@ -41,20 +49,20 @@ function getSeedStepHintParams(plantId: PlantId): QuestStepHintParams {
 	};
 }
 
-const QUEST_STEP_HINT_PARAMS: Record<QuestId, (stepIndex: number) => QuestStepHintParams> = {
+const QUEST_STEP_HINT_PARAMS: Record<StepQuestId, (stepIndex: number) => QuestStepHintParams> = {
 	[QUEST_IDS.EXPEDITION_TALISMANS]: () => ({ level: ExpeditionConstants.TALISMAN_EVENT.TALISMAN_MIN_LEVEL }),
 	[QUEST_IDS.SEEDS]: stepIndex => getSeedStepHintParams(QuestConstants.SEEDS_STEP_PLANTS[QuestConstants.STEPS[QUEST_IDS.SEEDS][stepIndex]])
 };
 
+/**
+ * Context of the line of a category, which only shows how to progress while the category is not completed
+ */
+const CATEGORY_LINE_CONTEXTS = {
+	COMPLETED: "completed",
+	ONGOING: "ongoing"
+} as const;
+
 export abstract class QuestUtils {
-	static getStepCount(quest: QuestProgress): number {
-		return QuestConstants.STEPS[quest.questId].length;
-	}
-
-	static isCompleted(quest: QuestProgress): boolean {
-		return quest.stepsDone >= QuestUtils.getStepCount(quest);
-	}
-
 	/**
 	 * Icon and name of the quest
 	 */
@@ -70,22 +78,32 @@ export abstract class QuestUtils {
 	}
 
 	/**
-	 * Progression bar of the quest followed by its completed steps count
+	 * Progression bar of the quest followed by its completed steps count, or its items found for a collection quest
 	 */
 	static formatProgression(quest: QuestProgress, lng: Language): string {
-		const stepCount = QuestUtils.getStepCount(quest);
-		return i18n.t("commands:missions.quests.progression", {
+		const progress = QuestProgressUtils.isStepQuest(quest)
+			? {
+				key: "commands:missions.quests.progression",
+				count: quest.stepsDone,
+				max: QuestProgressUtils.getStepCount(quest)
+			}
+			: {
+				key: `commands:missions.quests.list.${quest.questId}.progression`,
+				count: QuestProgressUtils.countFound(quest),
+				max: QuestProgressUtils.countTotal(quest)
+			};
+		return i18n.t(progress.key, {
 			lng,
-			progressionBar: MissionUtils.generateDisplayProgression(quest.stepsDone, stepCount),
-			count: quest.stepsDone,
-			max: stepCount
+			progressionBar: MissionUtils.generateDisplayProgression(progress.count, progress.max),
+			count: progress.count,
+			max: progress.max
 		});
 	}
 
 	/**
 	 * Number, label and hint of a step of the quest, given by its index
 	 */
-	static getStep(quest: QuestProgress, stepIndex: number, lng: Language): QuestStepTranslation {
+	static getStep(quest: StepQuestProgress, stepIndex: number, lng: Language): QuestStepTranslation {
 		const stepKey = `commands:missions.quests.list.${quest.questId}.steps.${QuestConstants.STEPS[quest.questId][stepIndex]}`;
 		return {
 			stepNumber: stepIndex + 1,
@@ -98,16 +116,55 @@ export abstract class QuestUtils {
 	}
 
 	/**
-	 * Display of an ongoing quest in the quests page: its name, its progression and the step to complete next with its hint
+	 * Icon and label of a category of a collection quest
+	 */
+	static getCategoryIconAndLabel(quest: CollectionQuestProgress, category: QuestCategoryProgress, lng: Language): QuestCategoryIconAndLabel {
+		const categoryKey = QuestUtils.getCategoryKey(quest, category);
+		return {
+			icon: i18n.t(`${categoryKey}.icon`, { lng }),
+			label: i18n.t(`${categoryKey}.label`, { lng })
+		};
+	}
+
+	/**
+	 * Progression of a category of a collection quest, followed while it is not completed by where to find its next items
+	 * and, when it depends on a value, what it takes to find the next one
+	 */
+	static formatCategory(quest: CollectionQuestProgress, category: QuestCategoryProgress, lng: Language): string {
+		const categoryKey = QuestUtils.getCategoryKey(quest, category);
+		const isCompleted = QuestProgressUtils.isCategoryCompleted(category);
+		return StringUtils.joinLines([
+			i18n.t("commands:missions.quests.categoryLine", {
+				lng,
+				context: isCompleted ? CATEGORY_LINE_CONTEXTS.COMPLETED : CATEGORY_LINE_CONTEXTS.ONGOING,
+				...QuestUtils.getCategoryIconAndLabel(quest, category, lng),
+				progressionBar: MissionUtils.generateDisplayProgression(category.found, category.total),
+				found: category.found,
+				total: category.total
+			}),
+			!isCompleted && i18n.t(`${categoryKey}.hint`, { lng }),
+			!isCompleted && category.nextRequirement !== undefined && i18n.t(`${categoryKey}.next`, {
+				lng,
+				next: category.nextRequirement
+			})
+		]);
+	}
+
+	/**
+	 * Display of a quest: its name, its progression, then the step to complete next with its hint, or the progression of each category
 	 */
 	static formatOngoingQuest(quest: QuestProgress, lng: Language): string {
 		return StringUtils.joinLines([
 			QuestUtils.formatHeader(quest, lng),
 			QuestUtils.formatProgression(quest, lng),
-			i18n.t("commands:missions.quests.currentStep", {
-				lng,
-				...QuestUtils.getStep(quest, quest.stepsDone, lng)
-			})
+			...QuestProgressUtils.isStepQuest(quest)
+				? [
+					i18n.t("commands:missions.quests.currentStep", {
+						lng,
+						...QuestUtils.getStep(quest, quest.stepsDone, lng)
+					})
+				]
+				: quest.categories.map(category => QuestUtils.formatCategory(quest, category, lng))
 		]);
 	}
 
@@ -115,11 +172,21 @@ export abstract class QuestUtils {
 	 * Line of a completed quest in the completed quests page
 	 */
 	static formatCompletedQuest(quest: QuestProgress, lng: Language): string {
-		return i18n.t("commands:missions.quests.completedQuest", {
-			lng,
-			...QuestUtils.getIconAndName(quest, lng),
-			max: QuestUtils.getStepCount(quest)
-		});
+		return QuestProgressUtils.isStepQuest(quest)
+			? i18n.t("commands:missions.quests.completedQuest", {
+				lng,
+				...QuestUtils.getIconAndName(quest, lng),
+				max: QuestProgressUtils.getStepCount(quest)
+			})
+			: i18n.t(`commands:missions.quests.list.${quest.questId}.completedQuest`, {
+				lng,
+				...QuestUtils.getIconAndName(quest, lng),
+				max: QuestProgressUtils.countTotal(quest)
+			});
+	}
+
+	private static getCategoryKey(quest: CollectionQuestProgress, category: QuestCategoryProgress): string {
+		return `commands:missions.quests.list.${quest.questId}.categories.${category.categoryId}`;
 	}
 
 	private static getIconAndName(quest: QuestProgress, lng: Language): QuestIconAndName {

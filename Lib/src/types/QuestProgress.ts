@@ -1,11 +1,47 @@
-import { QuestId } from "../constants/QuestConstants";
+import {
+	CollectionQuestCategoryId, CollectionQuestId, StepQuestId
+} from "../constants/QuestConstants";
 
 /**
- * Progress of a player in a quest
+ * Progress of a player in a quest made of ordered steps
  */
-export type QuestProgress = {
-	questId: QuestId;
+export type StepQuestProgress = {
+	questId: StepQuestId;
 
 	/** Number of steps completed, between 0 and the step count of the quest */
 	stepsDone: number;
 };
+
+/**
+ * Progress of a player in a category of a collection quest
+ */
+export type QuestCategoryProgress = {
+	categoryId: CollectionQuestCategoryId;
+
+	/** Number of items of the category the player found */
+	found: number;
+
+	/** Number of items the category holds */
+	total: number;
+
+	/**
+	 * Value the player has to reach to find the next item of the category: a level, a number of missions or a price, depending on the category.
+	 * Absent once the category is completed, or when finding its next item does not depend on a value
+	 */
+	nextRequirement?: number;
+};
+
+/**
+ * Progress of a player in a quest made of categories progressing side by side
+ */
+export type CollectionQuestProgress = {
+	questId: CollectionQuestId;
+
+	/** Progress in each category of the quest, in the order they are displayed */
+	categories: QuestCategoryProgress[];
+};
+
+/**
+ * Progress of a player in a quest
+ */
+export type QuestProgress = StepQuestProgress | CollectionQuestProgress;

@@ -8,6 +8,8 @@ import {
 import { TravelTime } from "../../../src/core/maps/TravelTime";
 import { MissionsController } from "../../../src/core/missions/MissionsController";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import {
 	generateRandomItem, giveItemToPlayer
 } from "../../../src/core/utils/ItemUtils";
@@ -28,6 +30,11 @@ import {
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
 	withLockedPlayerAndMissionsSafe: (await import("./SmallEventHarness")).lockedPlayerPassthrough
+}));
+
+vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
 vi.mock("../../../src/core/utils/ItemUtils", async importOriginal => {
@@ -166,10 +173,14 @@ describe("witch small event", () => {
 			id: "recipe", level: 2
 		};
 		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(recipe as never);
+		const recipesQuestPacket = new QuestUpdatedPacket();
+		vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 
 		const response = await chooseIngredient(player, "rat");
 
 		expect(packetOf(response, SmallEventWitchResultPacket).discoveredRecipe).toEqual(RecipeDiscoveryService.toDisplayInfo(recipe as never));
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, [RecipeDiscoveryService.toDisplayInfo(recipe as never)]);
+		expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(packetOf(response, SmallEventWitchResultPacket)) + 1);
 		expect(player.save).toHaveBeenCalled();
 	});
 

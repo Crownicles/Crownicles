@@ -9,6 +9,8 @@ import MissionSlot, { MissionSlots } from "../../../src/core/database/game/model
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { Campaign } from "../../../src/core/missions/Campaign";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { PetEntities } from "../../../src/core/database/game/models/PetEntity";
 import { IMission } from "../../../src/core/missions/IMission";
 import { missionInterface as defaultMissionInterface } from "../../../src/core/missions/DefaultInterface";
@@ -49,6 +51,11 @@ vi.mock("../../../../Lib/src/locks/withLockedEntities", async importOriginal => 
 
 vi.mock("../../../src/core/utils/DynamicImportUtils", () => ({
 	importCompiledFolderExports: mocks.importCompiledFolderExports
+}));
+
+vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
 /**
@@ -536,12 +543,27 @@ const recipes: RecipeDisplayInfo[] = [{
 				recipeId: "potion_health_1", level: 1, recipeType: RecipeType.POTION_HEALTH
 			}];
 			vi.mocked(RecipeDiscoveryService.syncProgressionRecipes).mockResolvedValue(recipes);
+			const recipesQuestPacket = new QuestUpdatedPacket();
+			vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 			harness.missionSlots = [secondaryMission(1)];
 			const response: CrowniclesPacket[] = [];
 
 			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
 
 			expect(completedPackets(response)[0].discoveredRecipes).toEqual(recipes);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(expect.objectContaining({ keycloakId: KEYCLOAK_ID }), recipes);
+			expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(completedPackets(response)[0]) + 1);
+		});
+
+		it("builds the recipes quest notification before the rewards, whose experience can reach a level teaching another recipe", async () => {
+			vi.mocked(buildRecipesQuestPackets).mockClear();
+			const updatePlayerStats = vi.spyOn(MissionsController, "updatePlayerStats");
+			harness.missionSlots = [secondaryMission(1)];
+
+			await MissionsController.update(buildPlayer(), [], { missionId: "earnMoney" });
+
+			expect(updatePlayerStats).toHaveBeenCalledOnce();
+			expect(vi.mocked(buildRecipesQuestPackets).mock.invocationCallOrder[0]).toBeLessThan(updatePlayerStats.mock.invocationCallOrder[0]);
 		});
 
 		it("gives the pet rewarded by a completed campaign mission", async () => {

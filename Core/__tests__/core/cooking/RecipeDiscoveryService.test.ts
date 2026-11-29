@@ -262,6 +262,20 @@ describe("RecipeDiscoveryService", () => {
 			expect(save).toHaveBeenCalledOnce();
 		});
 
+		it("should spend the money first, so a recipe taught by the missions of the spending is learned before the bought one", async () => {
+			table = fakeDiscoveryTable();
+			spendMoney.mockImplementation(() => {
+				table.push({ recipeId: "campaign_recipe" });
+				return Promise.resolve();
+			});
+
+			await RecipeDiscoveryService.discoverAndPay({
+				player: buyer, recipeId: RECIPE_ID, cost: COST, response: []
+			});
+
+			expect(table.map(row => row.recipeId)).toEqual(["campaign_recipe", RECIPE_ID]);
+		});
+
 		it("should neither discover nor charge when the player lacks a single coin", async () => {
 			table = fakeDiscoveryTable();
 			buyer.money = COST - 1;

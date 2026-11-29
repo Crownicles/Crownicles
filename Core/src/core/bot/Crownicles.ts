@@ -38,6 +38,7 @@ import { CrowniclesChristmas } from "./cronJobs/CrowniclesChristmas";
 import { ReleaseGift } from "./ReleaseGift";
 import { getKingChallengeThresholds } from "../kingChallenge/KingChallenge";
 import { insertMissingKingGuards } from "../fights/kingGuards/KingGuardMatchmaking";
+import { syncRecipeEntitlementsIfRulesChanged } from "../cooking/RecipeEntitlements";
 import {
 	PERIODIC_LOOPS, startResilientLoop
 } from "./ResilientLoop";
@@ -197,6 +198,9 @@ export class Crownicles {
 
 		// The guards added to the library start with their initial rating, the others keep the one they earned
 		await insertMissingKingGuards();
+
+		// A recipe added to the progression sources or to the island bosses reaches the players already past it
+		await syncRecipeEntitlementsIfRulesChanged();
 		if (botConfig.TEST_MODE) {
 			await CommandsTest.init();
 		}

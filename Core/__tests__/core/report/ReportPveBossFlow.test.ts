@@ -40,6 +40,11 @@ vi.mock("../../../src/core/utils/MaterialLootUtils", () => ({
 
 vi.mock("../../../src/core/report/ReportDestinationService", () => ({ chooseDestination: vi.fn().mockResolvedValue(undefined) }));
 
+vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
+}));
+
 vi.mock("../../../src/core/utils/withLockedPlayerSafe", () => ({ withLockedPlayerSafe: vi.fn() }));
 
 vi.mock("../../../../Lib/src/locks/withLockedEntities", async importOriginal => ({
@@ -126,6 +131,8 @@ import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
 import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { MonsterFighter } from "../../../src/core/fights/fighter/MonsterFighter";
 import { FightOvertimeBehavior } from "../../../src/core/fights/FightOvertimeBehavior";
 import {
@@ -559,11 +566,15 @@ describe("doPVEBoss fight outcome", () => {
 		}
 		vi.mocked(Maps.isAtFinalPveBoss).mockReturnValue(true);
 		const discover = vi.spyOn(RecipeDiscoveryService, "discoverFromBoss").mockResolvedValue(recipe);
+		const recipesQuestPacket = new QuestUpdatedPacket();
+		vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 
 		const response = await endFight(fightWith({ winner: winner() }));
 
 		expect(discover).toHaveBeenCalledWith(row, MAP_ID);
 		expect(rewardPacket(response).discoveredRecipe).toEqual(RecipeDiscoveryService.toDisplayInfo(recipe));
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(row, [RecipeDiscoveryService.toDisplayInfo(recipe)]);
+		expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(rewardPacket(response)) + 1);
 		expect(MissionsController.update).toHaveBeenCalledWith(row, response, {
 			missionId: "winBossWithDifferentClasses", params: { classId: row.class }
 		});

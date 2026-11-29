@@ -170,6 +170,15 @@ export abstract class Settings {
 	);
 
 	/**
+	 * Fingerprint of the rules granting the cooking recipes of the progression sources and of the island bosses the last time
+	 * the players were caught up on them: they are caught up again at the start following a change
+	 */
+	public static readonly COOKING_RECIPE_ENTITLEMENT_RULES = new SettingClassString(
+		"cookingRecipeEntitlementRules",
+		(): Promise<string> => Promise.resolve("")
+	);
+
+	/**
 	 * The city where the enchanter is currently located
 	 */
 	public static readonly ENCHANTER_CITY = new SettingClassString(
