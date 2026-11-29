@@ -33,6 +33,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Mots simples et courants.**
   - Pas de vocabulaire rare pour faire « médiéval » : pavoisé, poterne, échauguette, oriflamme, mâchicoulis…
   - Un mot que personne n'emploie sonne « IA ».
+  - Pas de chose que le joueur ne se représente pas, même si elle existe : *un pont de neige* (qu'on trouve en haute montagne) est devenu *un gros rocher tombé de plus haut, coincé entre les deux bords* (le propriétaire, event 21).
   - Pas de jargon juridique ou administratif d'aujourd'hui : *outrage à un agent public* sonne comme un tribunal moderne, et l'outrage, ce sont des insultes, pas des coups.
 - **Pas d'expression inventée.** Une image doit exister en français. Sinon, on dit les choses simplement.
 - **Phrases courtes, une action par phrase**, pronoms sans ambiguïté. Relis à voix haute : si on bute, on réécrit.
@@ -66,7 +67,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
   - Faux : *Malgré vos efforts conjugués, le courant emporte la ligne. Le pêcheur vous remercie chaleureusement pour votre tentative et partage quelques pièces.* Le gain tombe comme un cheveu sur la soupe.
   - Juste : *Le poisson casse la ligne. Le pêcheur hausse les épaules, vous remercie quand même et vous glisse quelques pièces pour votre peine.*
 - **Des sentiments à la mesure du résultat.** Si le joueur n'a servi à rien, il n'est pas *heureux d'avoir tenté d'aider* : *Vous repartez avec un léger sourire.* suffit.
-- **Le verbe décrit ce qu'on voit.** Pas de personnification gratuite : la terre fraîche *montre* que l'arbre est tombé récemment, elle ne le *dit* pas.
+- **Le verbe décrit ce qu'on voit.** Pas de personnification gratuite : la terre fraîche *montre* que l'arbre est tombé récemment, elle ne le *dit* pas. Un pont ou une arche n'*enjambe* pas un gouffre, faute de jambes : il *relie les deux bords* (le propriétaire, event 21). Le validateur avertit de ce verbe.
 - **Une réaction a sa raison.** Un mot avant l'action suffit à la motiver : *Agacé, le chien vous mord* ; *Méfiants, ses hommes fouillent votre sac*. Event 20 : la patrouille qui arrête le joueur *ne voit qu'une chose : quelqu'un qui frappe un garde* sonnait niais ; *vous venez de frapper l'un des siens* dit pourquoi elle prend le parti du garde. La raison doit aussi tenir : un escroc empoche l'argent qu'on lui tend. Event 20 : le garde refusait que le joueur paie la taxe à la place de la femme, car *accepter devant tout le monde, ce serait avouer qu'elle n'existe pas* ; c'est devenu un joueur qui exige un reçu, que le garde ne peut pas signer.
 - **Un mot de contraste quand l'issue bascule** : *Votre radeau flotte bien, mais à mi-parcours, le courant le disloque.* ; *Des brigands surgissent, mais ils le regrettent vite.*
 - **La réaction suit la condition.** Un chien intimidé par votre familier s'éloigne *en hâte*, pas *sans hâte*.
