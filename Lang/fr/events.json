@@ -790,7 +790,7 @@
       "surpriseAttack": {
         "text": "Attaquer le garde par surprise.",
         "outcomes": {
-          "0": "Le garde esquive votre coup au dernier moment, mais la femme en profite pour lui arracher sa bourse et s'échapper. Un sifflet retentit dans la grande rue, et le garde file à son tour. Vous mettez un bon moment à retrouver la femme dans la foule : elle vous remercie de quelques pièces.",
+          "0": "Le garde esquive votre coup au dernier moment, mais la femme en profite pour lui reprendre sa bourse et s'enfuir. Les mains vides, le garde vous lance un regard noir et quitte la ruelle.",
           "1": "Votre coup atteint le garde à l'épaule, mais une patrouille débouche au même instant au bout de la ruelle. Elle ne voit qu'une chose : vous venez de frapper l'un des siens. On vous emmène au poste, et il vous faut des heures avant que la femme vienne témoigner et qu'on vous relâche.",
           "2": "Au dernier moment, le garde se retourne et dégaine. Vous tentez de parer, mais sa lame vous ouvre le flanc, et vous vous effondrez contre le mur. Des passants s'arrêtent à l'entrée de la ruelle, et le garde prend la fuite avec la bourse. La femme a disparu dans la confusion.",
           "3": "Le garde se retourne et riposte. Vous prenez le coup sur l'avant-bras plutôt qu'au corps, mais la lame vous entaille. Des passants approchent, et il file avec la bourse pendant que la femme s'échappe de son côté. Vous quittez la ruelle en serrant votre bras.",
