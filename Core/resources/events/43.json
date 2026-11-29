@@ -114,6 +114,16 @@
           },
           "effect": "occupied",
           "lostTime": 10
+        },
+        "5": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 28,
+                "introVariant": "amulet"
+              }
+            ]
+          }
         }
       }
     },

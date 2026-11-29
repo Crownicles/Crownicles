@@ -304,7 +304,8 @@
           "5": "Un garde compare votre visage à un avis de recherche, puis siffle ses collègues. Le temps qu'ils réagissent, vous avez déjà disparu dans une ruelle, et vous quittez la ville sans qu'ils vous revoient.",
           "6": "Un sergent vous confie un ivrogne endormi sur un banc, le temps de finir sa ronde. L'homme se réveille, vous prend pour son cousin et vous serre dans ses bras sans plus vous lâcher. À son retour, le sergent éclate de rire et vous remercie pour votre patience.",
           "7": "Les gardes vous envoient aider un marchand dont la charrette a perdu une roue au milieu de la grande rue. Vous la soulevez avec deux gardes, le temps qu'il remette la roue en place, et le marchand vous glisse quelques pièces pour la peine.",
-          "8": "Le sergent qui veille au carrefour remarque votre armure, améliorée bien des fois. Admiratif, il fait venir les jeunes gardes de sa ronde et vous fait rester un moment devant eux, le temps de leur en montrer chaque renfort. Pour votre patience, il vous glisse quelques pièces."
+          "8": "Le sergent qui veille au carrefour remarque votre armure, améliorée bien des fois. Admiratif, il fait venir les jeunes gardes de sa ronde et vous fait rester un moment devant eux, le temps de leur en montrer chaque renfort. Pour votre patience, il vous glisse quelques pièces.",
+          "9": "Le sergent qui veille au carrefour vous reconnaît : c'est le garde qui, dans une ruelle, vous avait glissé une bourse volée en guise d'acompte, promu depuis. Il vous emmène sur sa ronde : à chaque échoppe, le marchand lui remet quelques pièces sans un mot. À la fin, il vous glisse une part de la collecte, pour votre silence."
         }
       },
       "end": {
@@ -2329,7 +2330,8 @@
           "1": "Pris de peur, vous quittez la route et faites un détour par les champs pour éviter la créature.",
           "2": "Vous partez en courant à travers champs, sans regarder ce que c'était. Dans le noir, vous foncez droit dans une haie de ronces et en ressortez les bras tout écorchés.",
           "3": "Vous n'avez encore jamais rien croisé de tel. Trop effrayé pour bouger, vous vous tapissez dans le fossé en attendant que la créature s'en aille. Elle prend son temps, et à force de guetter, vous finissez par vous endormir dans l'herbe.",
-          "4": "Pendant que vous hésitez, votre familier, à son aise dans la nuit, s'engage dans les champs. Vous le suivez : il trouve son chemin sans peine dans le noir, et vous contournez la silhouette de loin avant de retrouver la route."
+          "4": "Pendant que vous hésitez, votre familier, à son aise dans la nuit, s'engage dans les champs. Vous le suivez : il trouve son chemin sans peine dans le noir, et vous contournez la silhouette de loin avant de retrouver la route.",
+          "5": "Pendant que vous hésitez, vous tirez de votre col l'amulette des Annonciateurs : si elle protège de la chute des îles, elle doit aussi protéger des bêtes qui en viennent. Vous avancez, le caillou percé brandi devant vous. La silhouette se retourne : un chasseur qui relève ses collets, la main rouge du sang d'un lièvre. Il regarde votre amulette et éclate de rire."
         }
       }
     }

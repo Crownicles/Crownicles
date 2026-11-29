@@ -457,6 +457,21 @@
           "lostTime": 25,
           "money": 50,
           "karma": 2
+        },
+        "9": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 20,
+                "introVariant": "newRecruit"
+              }
+            ]
+          },
+          "forceStayInCity": true,
+          "effect": "occupied",
+          "lostTime": 40,
+          "money": 100,
+          "karma": -3
         }
       }
     },
