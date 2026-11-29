@@ -31,6 +31,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Mots simples et courants.**
   - Pas de vocabulaire rare pour faire « médiéval » : pavoisé, poterne, échauguette, oriflamme, mâchicoulis…
   - Un mot que personne n'emploie sonne « IA ».
+  - Pas de jargon juridique ou administratif d'aujourd'hui : *outrage à un agent public* sonne comme un tribunal moderne, et l'outrage, ce sont des insultes, pas des coups.
 - **Pas d'expression inventée.** Une image doit exister en français. Sinon, on dit les choses simplement.
 - **Phrases courtes, une action par phrase**, pronoms sans ambiguïté. Relis à voix haute : si on bute, on réécrit.
 - **Deux phrases courtes qui forment une seule idée se lient** par deux-points ou par *et*. Une phrase par action, oui, mais pas une phrase par fragment. Event 3 : *Vous repérez un éclat de métal dans le sable. C'est la clef.* devient *… un éclat de métal dans le sable : c'est la clef.* ; *La clef est dessous. Le cadenas s'ouvre…* devient *La clef est dessous, et le cadenas s'ouvre…*.
@@ -59,7 +60,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
   - Juste : *Le poisson casse la ligne. Le pêcheur hausse les épaules, vous remercie quand même et vous glisse quelques pièces pour votre peine.*
 - **Des sentiments à la mesure du résultat.** Si le joueur n'a servi à rien, il n'est pas *heureux d'avoir tenté d'aider* : *Vous repartez avec un léger sourire.* suffit.
 - **Le verbe décrit ce qu'on voit.** Pas de personnification gratuite : la terre fraîche *montre* que l'arbre est tombé récemment, elle ne le *dit* pas.
-- **Une réaction a sa raison.** Un mot avant l'action suffit à la motiver : *Agacé, le chien vous mord* ; *Méfiants, ses hommes fouillent votre sac*.
+- **Une réaction a sa raison.** Un mot avant l'action suffit à la motiver : *Agacé, le chien vous mord* ; *Méfiants, ses hommes fouillent votre sac*. Event 20 : la patrouille qui arrête le joueur *ne voit qu'une chose : quelqu'un qui frappe un garde* sonnait niais ; *vous venez de frapper l'un des siens* dit pourquoi elle prend le parti du garde.
 - **Un mot de contraste quand l'issue bascule** : *Votre radeau flotte bien, mais à mi-parcours, le courant le disloque.* ; *Des brigands surgissent, mais ils le regrettent vite.*
 - **La réaction suit la condition.** Un chien intimidé par votre familier s'éloigne *en hâte*, pas *sans hâte*.
 - **Pas de répétition en cascade.** *Puis d'autres histoires, puis d'autres encore* : une de trop. Deux *puis* au plus par phrase, et pas plus de deux *et* : au-delà, coupe la phrase ou mets un deux-points devant la conséquence. Event 20 : *La femme confirme votre récit et récupère sa bourse, et leur collègue part au poste* est devenu *Votre parole fait foi : ils maîtrisent aussitôt leur collègue et rendent la bourse à la femme.* (GabrieLre).
