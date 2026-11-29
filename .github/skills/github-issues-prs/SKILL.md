@@ -5,7 +5,7 @@ description: Créer une issue ou une pull request Crownicles avec le bon type (B
 
 # Issues et pull requests Crownicles
 
-Une issue est complète quand elle a **un type, des labels, une milestone et un assigné**. Une PR reprend les labels et la milestone de son issue, est assignée et ferme l'issue avec `Fixes #<issue>`. Tout se crée en une seule commande : ne jamais laisser l'un de ces champs à poser plus tard.
+Une issue est complète quand elle a **un type, des labels et une milestone**, plus un assigné si on la traite tout de suite. Une PR reprend les labels et la milestone de son issue, est assignée et liée à son issue (section 5). Tout se crée en une seule commande : ne jamais laisser l'un de ces champs à poser plus tard.
 
 - Repo : `Crownicles/Crownicles`. Les PR ciblent `develop`, jamais `master`.
 - Titres et descriptions en français.
@@ -79,7 +79,7 @@ Liste à jour des labels : `gh label list --limit 200 --json name,description`.
   ```
   Les milestones thématiques (`App`, `le karma`, `Après les villes`…) ne servent que si le sujet en relève. `X.X.X` est le backlog non planifié.
 - L'API attend le **numéro** de la milestone, `gh pr create` attend son **titre**.
-- Assigner le compte connecté, qui va traiter le sujet : `gh api user --jq .login`.
+- Assigner le compte connecté (`gh api user --jq .login`) quand il traite le sujet tout de suite, par exemple une issue ouverte juste avant sa PR. Une issue ouverte pour plus tard reste sans assigné.
 
 ## 4. Créer l'issue en une commande
 
@@ -112,7 +112,7 @@ gh api repos/Crownicles/Crownicles/issues \
 
 1. Branche créée depuis `origin/develop` à jour : `fix/<issue>-<slug>`, `feat/<issue>-<slug>`, `refactor/<issue>-<slug>`, `test/<issue>-<slug>` ou `chore/<slug>`.
 2. Titre au format conventionnel, avec le domaine et le numéro de l'issue : `fix(missions): description #5201`. Domaines courants : `missions`, `fights`, `i18n`, `quests`, `notifications`, `discord`, `ci`.
-3. Corps : `## Problème`, `## Cause`, `## Correctif`, `## Tests`, puis `Fixes #<issue>`.
+3. Corps : `Fixes #<issue>` en première ligne, puis `## Problème`, `## Cause`, `## Correctif`, `## Tests`.
 4. Mêmes labels que l'issue, plus les zones que la PR touche en plus (par exemple `github` si elle ajoute un skill), et mêmes milestone et assigné :
 
 ```bash
@@ -126,6 +126,10 @@ gh pr create --repo Crownicles/Crownicles --base develop --head <branche> \
 
 Une PR n'a pas de type.
 
+### Lier l'issue à la PR
+
+La branche par défaut du repo est `master` : sur une PR vers `develop`, GitHub ignore `Fixes #<issue>` (l'issue est seulement mentionnée, `willCloseTarget: false`). Le lien se fait à la main, dans la section **Development** de la barre latérale de la PR, en choisissant l'issue. Ni `gh` ni l'API GraphQL ne savent le faire : si on ne peut pas utiliser l'interface web, demander à l'utilisateur de le faire et le signaler dans le compte rendu.
+
 ## 6. Vérifier
 
 ```bash
@@ -133,4 +137,4 @@ gh api repos/Crownicles/Crownicles/issues/<issue> --jq '{type: .type.name, label
 gh pr view <pr> --repo Crownicles/Crownicles --json baseRefName,labels,milestone,assignees,closingIssuesReferences
 ```
 
-La PR doit cibler `develop`, porter la milestone et les labels, et lister l'issue dans `closingIssuesReferences`.
+La PR doit cibler `develop` et porter la milestone et les labels. `closingIssuesReferences` ne liste l'issue qu'une fois le lien fait dans la section Development.
