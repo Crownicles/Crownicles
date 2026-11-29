@@ -57,6 +57,18 @@
           "effect": "occupied",
           "lostTime": 30,
           "karma": 3
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              46,
+              61
+            ]
+          },
+          "money": -30,
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 3
         }
       }
     },
