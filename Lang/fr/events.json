@@ -828,7 +828,8 @@
         "outcomes": {
           "0": "Vous détournez le regard et pressez le pas, comme les autres passants. Derrière vous, la femme proteste encore un moment, puis se tait. Vous vous fondez dans la foule de Claire de Ville.",
           "1": "Vous passez sans un regard et trébuchez sur un pavé mal scellé. Comme pour la femme, aucun passant ne s'arrête. Vous vous relevez seul, les genoux écorchés, tandis que le garde empoche la bourse derrière vous.",
-          "2": "Vous passez votre chemin, mais votre familier s'arrête à l'entrée de la ruelle et fixe le garde en grondant. Le garde pâlit, lâche la femme et détale par l'autre bout de la ruelle, la bourse toujours à la ceinture. Il vous faut un moment pour calmer votre compagnon et reprendre votre route."
+          "2": "Vous passez votre chemin, mais votre familier s'arrête à l'entrée de la ruelle et fixe le garde en grondant. Le garde pâlit, lâche la femme et détale par l'autre bout de la ruelle, la bourse toujours à la ceinture. Il vous faut un moment pour calmer votre compagnon et reprendre votre route.",
+          "3": "Vous baissez la tête et passez discrètement, mais le garde vous reconnaît. Il laisse la femme contre le mur, vous rattrape et vous glisse la bourse volée dans la main, en guise d'acompte. À voix basse, il vous explique qu'il aura un jour besoin de vous pour libérer la place de son sergent."
         }
       },
       "end": {

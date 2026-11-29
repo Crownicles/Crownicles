@@ -36,14 +36,15 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Deux phrases courtes qui forment une seule idée se lient** par deux-points ou par *et*. Une phrase par action, oui, mais pas une phrase par fragment. Event 3 : *Vous repérez un éclat de métal dans le sable. C'est la clef.* devient *… un éclat de métal dans le sable : c'est la clef.* ; *La clef est dessous. Le cadenas s'ouvre…* devient *La clef est dessous, et le cadenas s'ouvre…*.
 - **Pas de mot ou de tournure qui fait hésiter.**
   - Évite les mots à double sens : *régimes* se lit d'abord comme une diète, écris *bananes*.
+  - Un mot qui a déjà un sens dans l'event ne se reprend pas dans un autre. Event 20 : on emmène le joueur *au poste* de la garde, donc *libérer un poste de chef* se lisait d'abord comme vider le poste de garde ; *libérer la place de son sergent* ne laisse pas de doute.
   - Évite les mesures à l'ancienne qui se lisent au pied de la lettre : *vous soulevez la poutre de quelques doigts* fait imaginer la poutre levée du bout des doigts ; écris *vous parvenez à soulever un peu la poutre*.
   - Une expression figée se lit au pied de la lettre quand son sujet est un objet concret de la scène : *Ce chantier ne vous regarde pas* fait imaginer un chantier qui a des yeux ; écris *ne vous concerne pas*. Avec un sujet abstrait (*Ces histoires ne vous regardent pas*), l'expression passe.
   - Évite les négations alambiquées comme *sans que vous ayez vu*.
 - **Des réactions plausibles.** Si une scène ne sert qu'à justifier un gain, simplifie-la.
 - **La physique tient.** Les tailles, les poids, les forces et les durées doivent rester vraisemblables, et la solution doit être à la mesure du problème. Un obstacle hors norme ne se règle pas avec des gestes ordinaires ; un obstacle ordinaire n'appelle pas d'exploit. Demande-toi aussi quelle est la solution évidente (passer par-dessus, creuser, faire le tour) : si elle marcherait mieux que les choix proposés, l'intro doit dire pourquoi elle est impossible. Event 1 : un chêne au tronc de *deux mètres de diamètre*, qu'on *coupait* sans outil et dont on *cassait les branches*, sortait le lecteur du jeu. C'est devenu un grand chêne dont la ramure forme un mur de branches brisées *trop haut et trop serré pour passer par-dessus*, et le choix *Dégager le passage* ouvre une brèche dans les branches.
 - **Montrer la condition, ne pas la nommer.**
-  - Pas de *Votre agilité vous permet de…*, de *votre réputation*, de *votre aura*.
-  - Un joueur rapide rattrape le voleur ; un joueur au karma bas est reconnu et on se méfie de lui.
+  - Pas de *Votre agilité vous permet de…*, de *votre réputation*, de *votre aura*, de *votre air mal famé*.
+  - Un joueur rapide rattrape le voleur ; un joueur au karma bas est reconnu, et on se méfie de lui ou on le recrute. Event 20 : *le garde reconnaît votre air mal famé* est devenu *le garde vous reconnaît*, puis il le recrute pour un sale travail.
 - **Registre sobre.**
   - Pas de *héros de légende*, de *gratitude éternelle*, de *noble quête*.
   - Un « ! » au plus par texte. Pas de points de suspension en fin d'introduction.

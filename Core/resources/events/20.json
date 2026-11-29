@@ -378,6 +378,15 @@
           "effect": "occupied",
           "lostTime": 10,
           "karma": -2
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "max": -50
+            }
+          },
+          "money": 120,
+          "karma": -5
         }
       }
     },
