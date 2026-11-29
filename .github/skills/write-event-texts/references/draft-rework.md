@@ -4,7 +4,7 @@ Ces events ont été réécrits par un contributeur, Gabriel (GabrieLre). Son br
 
 - **Garde ses idées** quand elles tiennent : ce sont les siennes, et beaucoup sont bonnes (le chef qui reprend les fourneaux, le perroquet qui insulte le gérant, le singe qui trahit le pillard, la colombe qui attendrit le bourreau…). Tu peux fusionner deux idées proches, ou en écarter une qui ne tient pas.
 - **Garde ses possibilités** (mêmes noms), y compris celles qu'il a ajoutées. `original` reste la version de `develop` : elle sert à la comparaison sur le site.
-- **Applique le skill `write-event-texts`** : `.github/skills/write-event-texts/SKILL.md`. Lis-le en entier : c'est la référence. Points qui reviennent dans son brouillon :
+- **Applique le skill `write-event-texts`** : `.github/skills/write-event-texts/SKILL.md`. Lis-le en entier, ainsi que `references/conditions.md` : c'est la référence. Points qui reviennent dans son brouillon :
   - pas de religion structurée (Kyutisme, prêtre, Église, Minotaure, « envoyé divin », « sceau divin », résurrection) ; une superstition légère reste possible ;
   - pas de discours direct ni de guillemets dans le texte ;
   - issues de la longueur de ce qu'elles racontent (400 caractères au plus), intro de 200 à 300 (400 au plus) ; ses textes font souvent 300 à 600 caractères : resserre ce qui ne sert pas l'action ;

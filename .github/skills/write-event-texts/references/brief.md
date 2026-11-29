@@ -2,7 +2,7 @@
 
 Tu réécris **un seul** big event du jeu Crownicles (RPG textuel sur Discord, en français). Le joueur peut revoir cet event des dizaines de fois, dans n'importe quel ordre.
 
-Toutes les règles de style, de lore et de seuils sont dans le skill `write-event-texts` (`.github/skills/write-event-texts/SKILL.md`). Ce brief les détaille pour l'atelier. Les chemins `input/` et `out/` sont relatifs au dossier de travail `.event-rewrites/`, à la racine du dépôt.
+Toutes les règles de style, de lore et de seuils sont dans le skill `write-event-texts` (`.github/skills/write-event-texts/SKILL.md`), et celles des conditions particulières (familiers, cuisine, matériaux, équipement, argent, badges, combats, traces) dans `references/conditions.md`. Ce brief les détaille pour l'atelier. Les chemins `input/` et `out/` sont relatifs au dossier de travail `.event-rewrites/`, à la racine du dépôt.
 
 ## Fichiers
 
@@ -71,7 +71,7 @@ Ne modifie **aucun** autre fichier, et surtout pas le dépôt Crownicles.
 - `data` est le contenu complet du fichier `Core/resources/events/<id>.json` réécrit : mêmes `triggers`, toutes les possibilités et issues, avec leur mécanique. Les clés de `possibilities` (textes) et de `data.possibilities` doivent être identiques, issue par issue.
 - Numérote les issues `"0"`, `"1"`, `"2"`… dans chaque possibilité. Tu peux renuméroter les issues d'origine.
 - `icons` : un emoji pour chaque **nouvelle** possibilité, et pour chaque **nouvelle** issue de `end` (le jeu en affiche un pour chacune). Rien pour ce qui existait déjà.
-- `introVariants` (facultatif) : `{ "<clé>": "Intro modifiée." }`, les intros que laissent les issues qui portent `"introVariant": "<clé>"`. Voir « Une issue qui laisse une trace » dans le skill.
+- `introVariants` (facultatif) : `{ "<clé>": "Intro modifiée." }`, les intros que laissent les issues qui portent `"introVariant": "<clé>"`. Voir « Une issue qui laisse une trace » dans `conditions.md`.
 
 ## Ce qu'on attend, par l'exemple (events déjà réécrits et validés)
 

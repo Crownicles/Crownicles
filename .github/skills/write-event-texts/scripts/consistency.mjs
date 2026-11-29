@@ -26,7 +26,7 @@ const busyMinutes = x => Math.max(x.lostTime ?? 0, EFFECT_MINUTES[x.effect] ?? 0
 const ATTACK_WITH_WEAPON = 600;
 const DEFENSE_WITH_ARMOR = 520;
 
-// Top quarter of the regular players of each level band (SKILL.md, "Relatif au niveau"): strong for one's level, so real equipment
+// Top quarter of the regular players of each level band (references/conditions.md, "Relatif au niveau"): strong for one's level, so real equipment
 const STRONG_FOR_LEVEL = [
 	{ maxLevel: 40, attack: 120, defense: 120 },
 	{ maxLevel: 80, attack: 295, defense: 280 },
