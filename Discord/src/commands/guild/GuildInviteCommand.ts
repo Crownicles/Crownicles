@@ -21,7 +21,7 @@ import { DiscordCollectorUtils } from "../../utils/DiscordCollectorUtils.js";
 import { ReactionCollectorGuildInvitePacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorGuildInvite.js";
 import { ICommand } from "../ICommand.js";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator.js";
-import { SlashCommandBuilder } from "@discordjs/builders";
+import { SlashCommandBuilder } from "discord.js";
 import { GuildConstants } from "../../../../Lib/src/constants/GuildConstants.js";
 import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers/ReactionCollectorHandlers";
 import { PacketUtils } from "../../utils/PacketUtils";

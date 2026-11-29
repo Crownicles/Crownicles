@@ -1,7 +1,7 @@
 import {
 	describe, expect, it
 } from "vitest";
-import { SlashCommandBuilder } from "@discordjs/builders";
+import { SlashCommandBuilder } from "discord.js";
 import { InteractionContextType } from "discord-api-types/v10";
 import { buildCommandRegistrationBody } from "../../src/commands/CommandRegistrationUtils";
 import { ICommand } from "../../src/commands/ICommand";

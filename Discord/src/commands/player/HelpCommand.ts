@@ -3,13 +3,12 @@ import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import i18n from "../../translations/i18n";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { BotUtils } from "../../utils/BotUtils";
 import {
 	LANGUAGE, Language
 } from "../../../../Lib/src/Language";
 import {
-	APIEmbedField, AutocompleteInteraction
+	APIEmbedField, AutocompleteInteraction, SlashCommandBuilder
 } from "discord.js";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { HelpConstants } from "../../../../Lib/src/constants/HelpConstants";

@@ -3,7 +3,7 @@
  */
 import {
 	ApplicationCommandOptionBase, SlashCommandBuilder, SlashCommandSubcommandBuilder
-} from "@discordjs/builders";
+} from "discord.js";
 import i18n from "../translations/i18n";
 import { LANGUAGE } from "../../../Lib/src/Language";
 

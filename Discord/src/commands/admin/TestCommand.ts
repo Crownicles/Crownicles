@@ -3,8 +3,9 @@ import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { CommandTestPacketReq } from "../../../../Lib/src/packets/commands/CommandTestPacket";
-import { SlashCommandBuilder } from "@discordjs/builders";
-import { AutocompleteInteraction } from "discord.js";
+import {
+	AutocompleteInteraction, SlashCommandBuilder
+} from "discord.js";
 import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { TestCommandsCache } from "../../packetHandlers/handlers/commands/CommandTestListPacketHandler";

@@ -9,10 +9,9 @@ import {
 	CommandProfilePacketReq,
 	CommandProfilePacketRes
 } from "../../../../Lib/src/packets/commands/CommandProfilePacket";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import {
-	ColorResolvable, EmbedField, Message, MessageReaction, ReactionCollector
+	ColorResolvable, EmbedField, Message, MessageReaction, ReactionCollector, SlashCommandBuilder
 } from "discord.js";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { DiscordCache } from "../../bot/DiscordCache";
