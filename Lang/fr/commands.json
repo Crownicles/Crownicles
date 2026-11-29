@@ -2492,6 +2492,8 @@
       "royalLetter": "Lettre du roi"
     },
     "enableDisable": "Activer/Désactiver",
+    "enableAll": "Tout activer",
+    "disableAll": "Tout désactiver",
     "sendLocationField": "Endroit d'envoi :",
     "sendLocation": "Endroit d'envoi",
     "embedTitle": "Gestion des notifications",
