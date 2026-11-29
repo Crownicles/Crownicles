@@ -6,7 +6,7 @@
  * Writes references/balance-data.json, read by balance.mjs.
  */
 import { createRequire } from "node:module";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
 	REPO_ROOT, stringifyJson, writeFile
@@ -129,7 +129,7 @@ function toPlayer(row) {
 	};
 }
 
-export const players = parseTable(readFileSync(join(DUMP, "players.md"), "utf8")).map(toPlayer);
+const players = parseTable(readFileSync(join(DUMP, "players.md"), "utf8")).map(toPlayer);
 
 /**
  * Share of each choice of each event: "1=cutTree:37,otherWay:11;2=…" (one entry per outcome index, summed here)
@@ -147,21 +147,83 @@ function parseChoices(text) {
 	}));
 }
 
-const choiceShares = parseChoices(readFileSync(join(DUMP, "choices.txt"), "utf8"));
-const mapVisits = Object.fromEntries(readFileSync(join(DUMP, "maps.txt"), "utf8").trim().split(",").map(pair => pair.split(":").map(Number)));
-
-export {
-	choiceShares, mapVisits, OUTPUT, readdirSync
-};
-
-if (process.argv.includes("--summary")) {
-	const quantile = (values, q) => [...values].sort((a, b) => a - b)[Math.floor(q * (values.length - 1))];
-	for (const key of ["level", "attack", "defense", "speed", "money", "cookingLevel", "energyPercent", "maxHealth"]) {
-		const values = players.map(player => player[key]);
-		console.log(key.padEnd(14), [0.1, 0.25, 0.5, 0.75, 0.9].map(q => quantile(values, q)).join(" / "));
+// The level bands of the threshold scale, and three tiers of strength in each band
+const LEVEL_BANDS = [
+	{
+		min: 1, max: 40, label: "débutant"
+	},
+	{
+		min: 41, max: 80, label: "intermédiaire"
+	},
+	{
+		min: 81, max: 110, label: "confirmé"
+	},
+	{
+		min: 111, max: Infinity, label: "vétéran"
 	}
-	console.log("pets available", players.filter(player => player.pet).length, "/", players.length);
-	console.log("weapon enchanted", players.filter(player => player.weapon.enchantment).length, "badges", players.filter(player => player.badges.length).length);
-	console.log("tired (<40% energy)", players.filter(player => player.energyPercent < 40).length);
-	console.log(stringifyJson !== null && writeFile !== null ? "" : "");
+];
+const TIERS = ["faible", "moyen", "fort"];
+
+/**
+ * Rank of each player of a band in its stats: the mean of its percentiles in attack, defense and speed
+ */
+function powerRanks(band) {
+	const percentile = (key, player) => band.filter(other => other[key] < player[key]).length / Math.max(1, band.length - 1);
+	return band.map(player => ({
+		player, power: (percentile("attack", player) + percentile("defense", player) + percentile("speed", player)) / 3
+	})).sort((a, b) => a.power - b.power);
+}
+
+/**
+ * One real player per band and tier: the median of the tier, so that his pet, money, cooking and equipment come together
+ */
+function medoidProfiles() {
+	const profiles = [];
+	for (const band of LEVEL_BANDS) {
+		const ranked = powerRanks(players.filter(player => player.level >= band.min && player.level <= band.max));
+		TIERS.forEach((tier, i) => {
+			const cell = ranked.slice(Math.round(i * ranked.length / TIERS.length), Math.round((i + 1) * ranked.length / TIERS.length));
+			profiles.push({
+				id: `${band.label}-${tier}`,
+				label: `${band.label} ${tier} (niveau ${band.min}-${band.max === Infinity ? "+" : band.max})`,
+				weight: Math.round(cell.length / players.length * 1000) / 1000,
+				...cell[Math.floor((cell.length - 1) / 2)].player
+			});
+		});
+	}
+	return profiles;
+}
+
+/**
+ * What-if variants of the common player: they weigh nothing in the averages but must not be punished either
+ */
+function variantProfiles(common) {
+	const variant = (id, label, changes) => ({
+		...structuredClone(common), id, label, weight: 0, ...changes
+	});
+	return [
+		variant("sans-familier", "joueur courant sans familier", { pet: null }),
+		variant("fatigue", "joueur courant fatigué (25 % d'énergie)", { energyPercent: 25 }),
+		variant("karma-bas", "joueur courant au karma bas (-60)", { karma: -60 }),
+		variant("karma-haut", "joueur courant au karma haut (90)", { karma: 90 }),
+		variant("fauche", "joueur courant fauché (300 pièces)", { money: 300 }),
+		variant("riche", "joueur courant riche (300 000 pièces)", { money: 300000 }),
+		variant("chef", "joueur courant chef cuisinier (cuisine 95)", { cookingLevel: 95 }),
+		variant("sans-materiaux", "joueur courant sans matériaux", { materials: {} })
+	];
+}
+
+const medoids = medoidProfiles();
+const data = {
+	measuredAt: new Date().toISOString().slice(0, 10),
+	players: players.length,
+	tiredShare: Math.round(players.filter(player => player.energyPercent < 40).length / players.length * 1000) / 1000,
+	profiles: [...medoids, ...variantProfiles(medoids.find(profile => profile.id === "confirmé-moyen"))],
+	choiceShares: parseChoices(readFileSync(join(DUMP, "choices.txt"), "utf8")),
+	mapVisits: Object.fromEntries(readFileSync(join(DUMP, "maps.txt"), "utf8").trim().split(",").map(pair => pair.split(":").map(Number)))
+};
+writeFile(OUTPUT, `${stringifyJson(data, "\t")}\n`);
+console.log(`${data.profiles.length} profiles from ${players.length} players written to ${OUTPUT}`);
+for (const profile of data.profiles) {
+	console.log(`  ${profile.id.padEnd(22)} poids ${String(profile.weight).padEnd(6)} niv ${profile.level} att ${profile.attack} déf ${profile.defense} vit ${profile.speed} pièces ${profile.money} cuisine ${profile.cookingLevel} familier ${profile.pet?.typeId ?? "-"} badges ${profile.badges.length}`);
 }
