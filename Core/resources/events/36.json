@@ -298,7 +298,7 @@
         "10": {
           "requirements": {
             "energyPercent": {
-              "max": 15
+              "max": 39
             }
           },
           "effect": "hurt",

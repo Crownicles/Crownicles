@@ -111,7 +111,7 @@
               "min": 100000
             },
             "energyPercent": {
-              "max": 15
+              "max": 39
             }
           },
           "health": -25,

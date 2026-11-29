@@ -122,7 +122,7 @@
           "7": "Au premier virage, vous repérez des silhouettes tapies dans les fourrés. Vous les prenez à revers et en capturez un avant que les autres ne s'enfuient. Vous le livrez aux soldats de Claire de Ville, qui vous versent la prime promise pour sa capture.",
           "8": "C'était un piège. Un brigand surgit des fourrés et vous barre la route, lame au clair, pendant que ses complices restent en retrait. Il en veut à votre bourse, et il compte bien se battre pour l'avoir.",
           "9": "C'était un piège. Le chef de la bande sort lui-même des fourrés et fait signe à ses hommes de reculer. Il a entendu parler de vous et tient à vous affronter seul, sous les yeux de toute la bande.",
-          "10": "C'était un piège. Des brigands surgissent des fourrés, mais la route vous a vidé de vos forces et vous tenez à peine debout. Ils vous rouent de coups, vident votre bourse et vous abandonnent au bord du chemin."
+          "10": "C'était un piège. Des brigands surgissent des fourrés, mais vous êtes trop fatigué pour vous défendre. Ils vous rouent de coups, vident votre bourse et vous abandonnent au bord du chemin."
         },
         "fights": {
           "8": {
@@ -432,7 +432,7 @@
           "5": "Des voix montent d'une salle : des contrebandiers ont fait du château leur entrepôt, à l'abri des regards de la garde. Leur chef vous reconnaît et vous fait asseoir parmi ses hommes comme un vieux camarade. Vous acceptez votre part de leur dernière cargaison sans poser de questions.",
           "6": "Au fond de la grande salle, un squelette en armure rouillée se dresse lentement de son trône. Ses orbites vides se tournent vers vous, et il lève une épée ébréchée : le seigneur du château défend encore ses murs.",
           "7": "Dans la salle du trône, un grand squelette en armure se dresse au milieu des ossements de ses gardes. À son heaume ouvragé, vous reconnaissez le vieux seigneur du château, qui n'a jamais quitté ses murs. Il tire de son fourreau une épée presque aussi grande que lui.",
-          "8": "Au fond de la grande salle, un squelette en armure rouillée se dresse de son trône. À bout de forces, vous n'avez pas le cœur de l'affronter et fuyez vers la sortie. Dans votre hâte, une marche effondrée se dérobe sous vous, et vous dévalez l'escalier en vous tordant la cheville."
+          "8": "Au fond de la grande salle, un squelette en armure rouillée se dresse de son trône. Trop fatigué pour l'affronter, vous fuyez vers la sortie. Dans votre hâte, une marche effondrée se dérobe sous vous, et vous dévalez l'escalier en vous tordant la cheville."
         },
         "fights": {
           "6": {
@@ -517,7 +517,7 @@
           "6": "Vous débusquez un sanglier dans les fourrés. Au lieu de fuir, il gratte la terre, baisse la tête et fonce droit sur vous.",
           "7": "Dans les fourrés vous attend un vieux mâle énorme, couvert de cicatrices, aux défenses longues comme des dagues. Il en a chassé plus d'un de son territoire, et il charge sans attendre.",
           "8": "Un lapin file se terrer sous une souche. Vous posez votre arme à l'entrée du terrier : elle rougeoie, et les herbes sèches qui l'entourent se mettent à fumer. La fumée s'engouffre sous la souche, et le lapin jaillit par une autre sortie. Vous l'attrapez d'un bond, le faites rôtir et mangez à votre faim.",
-          "9": "Vous débusquez un sanglier, mais vous êtes à bout de forces. Il vous charge avant que vous ayez pu lever les bras, vous renverse et vous piétine. Vous restez longtemps à terre avant de pouvoir vous relever, couvert de bleus et le ventre toujours vide.",
+          "9": "Vous débusquez un sanglier, mais la fatigue vous ralentit. Il vous charge avant que vous ayez pu lever les bras, vous renverse et vous piétine. Vous restez longtemps à terre avant de pouvoir vous relever, couvert de bleus et le ventre toujours vide.",
           "10": "Vous suivez des traces de sanglier jusqu'à une mare de boue où une laie se vautre avec ses petits. Votre familier s'y jette aussitôt, et elle le laisse faire en grognant doucement. Vous n'avez plus le cœur à chasser et repartez le ventre vide, avec un familier couvert de boue jusqu'aux oreilles."
         },
         "fights": {
@@ -762,70 +762,79 @@
       "alert": {
         "text": "Appeler d'autres gardes à l'aide.",
         "outcomes": {
-          "0": "Vous appelez à l'aide. Deux gardes en patrouille accourent et emmènent leur collègue sans ménagement. La femme récupère sa bourse et, pour vous remercier, vous offre un objet qu'elle gardait sur elle.",
-          "1": "Deux gardes accourent à vos cris, mais ce sont des amis du voleur. Ils prennent son parti et vous tombent dessus à trois. Quand ils vous lâchent enfin, la ruelle est vide et la femme a disparu.",
-          "2": "Deux gardes accourent, mais ils prennent le parti de leur collègue et tentent de vous faire taire à coups de poing. Vous rendez coup pour coup jusqu'à ce qu'ils renoncent. Vous repartez couvert de bleus.",
-          "3": "Deux gardes accourent, prêts à défendre leur collègue. Devant votre carrure et votre arme, ils changent d'avis et l'emmènent au poste. Soulagée, la femme vous glisse quelques pièces.",
-          "4": "Les gardes qui accourent vous reconnaissent et vous croient sur parole. Ils emmènent leur collègue sur-le-champ. Leur sergent vous remet une bourse, et la femme vous offre un objet en remerciement.",
-          "5": "Les gardes qui accourent vous reconnaissent, et c'est vous qu'ils interrogent. Le temps de leur faire entendre raison, le voleur s'est fondu dans la foule avec la bourse de la femme."
+          "0": "Vous appelez à l'aide. Deux gardes en patrouille accourent, et la femme leur explique ce que leur collègue vient de faire. Ils lui rendent sa bourse et emmènent le garde au poste, sans ménagement. Pour vous remercier, elle vous offre un objet qu'elle avait sur elle.",
+          "1": "À votre premier cri, le garde glisse la bourse dans sa ceinture et file par le bout de la ruelle. La patrouille arrive trop tard et vous emmène au poste décrire le voleur. Vous y passez un bon moment, et la femme vous remercie d'avoir essayé.",
+          "2": "Deux gardes accourent à vos cris. Ils écoutent leur collègue raconter son histoire de taxe et hochent la tête, puis demandent à la femme la preuve qu'elle a payé. Elle n'a rien sur elle. La bourse reste à la ceinture du garde, et on vous prie poliment de circuler.",
+          "3": "À votre premier cri, le garde tente de filer par le bout de la ruelle, mais vous êtes plus rapide et lui barrez le passage jusqu'à l'arrivée de la patrouille. On lui reprend la bourse, et la femme la récupère. Au poste, le sergent vous remercie de quelques pièces.",
+          "4": "Les gardes qui accourent voient d'abord votre carrure et votre arme, et c'est vous qu'ils plaquent contre le mur. Le temps que la femme leur explique leur méprise, leur collègue a filé avec sa bourse. Ils vous relâchent en s'excusant platement.",
+          "5": "Les gardes qui accourent vous reconnaissent et vous demandent ce que vous avez vu. La femme confirme votre récit et récupère sa bourse, et leur collègue part au poste, encadré. Vous les accompagnez pour témoigner : le sergent vous remercie de quelques pièces, et la femme vous offre un objet.",
+          "6": "Les gardes qui accourent vous reconnaissent, et c'est vous qu'ils interrogent. Pendant que vous leur répondez, leur collègue quitte la ruelle avec la bourse de la femme. Elle finit par confirmer votre récit, et on vous laisse partir."
         }
       },
       "intimidate": {
         "text": "Intimider le garde.",
         "outcomes": {
-          "0": "Vous bombez le torse, et le garde éclate de rire. Il vous repousse d'une bourrade contre le mur, puis s'éloigne tranquillement avec la bourse de sa victime.",
-          "1": "Vous vous avancez, l'air menaçant. Le garde vous toise un long moment, puis s'éloigne en grommelant, la bourse à la ceinture. Libérée, la femme vous remercie d'un signe de tête.",
-          "2": "Vous vous avancez, la main sur votre arme. Le garde mesure vite la différence, lâche la bourse et file dans les ruelles. La femme ramasse son bien et vous glisse quelques pièces, encore tremblante.",
-          "3": "Le garde vous reconnaît et pâlit. Il lâche sa victime et détale sans demander son reste. La femme vous regarde avec autant de crainte que de soulagement, puis s'éloigne en hâte elle aussi.",
-          "4": "Votre familier vient se placer à vos côtés et gronde sourdement. Le garde pâlit, lâche la bourse et s'enfuit en trébuchant. La femme récupère son bien et vous offre quelques pièces."
+          "0": "Vous bombez le torse, et le garde éclate de rire. D'une poussée, il vous envoie contre le mur, et votre épaule heurte la pierre. Il s'éloigne tranquillement, la bourse à la ceinture.",
+          "1": "Vous vous plantez entre le garde et la femme et le fixez sans un mot. Un passant s'arrête, puis un autre, puis toute une rangée de curieux. Sous tous ces regards, le garde rend la bourse en grommelant que la taxe attendra, et s'éloigne.",
+          "2": "Vous lui barrez le passage et exigez qu'il rende la bourse. Il laisse partir la femme, mais garde l'argent et s'éloigne. Vous le suivez de rue en rue en le menaçant d'une patrouille, jusqu'à ce qu'il vous sème dans la foule de la grande rue.",
+          "3": "Vous posez la main sur votre arme et avancez sans hésiter. Le garde regarde votre main, lâche la bourse et recule jusqu'au bout de la ruelle avant de prendre la fuite. La femme ramasse son argent et vous glisse quelques pièces, encore tremblante.",
+          "4": "Le garde vous reconnaît et recule, les mains levées : il a entendu parler de vous. Il lâche la bourse et détale. La femme la ramasse, mais n'ose pas rester près de vous : elle vous remercie de loin et s'éloigne en hâte.",
+          "5": "Votre familier s'avance vers le garde en grondant. Le garde recule en tenant la bourse devant lui comme un bouclier. La femme la lui reprend des mains et s'enfuit, et le garde détale à son tour.",
+          "6": "Votre T-Rex passe la tête à l'entrée de la ruelle. Le garde lève les yeux, puis les lève encore. Il rend aussitôt la bourse à la femme et file sans demander son reste. Elle vous remercie de quelques pièces : personne n'a réclamé de taxe au T-Rex."
         }
       },
       "surpriseAttack": {
         "text": "Attaquer le garde par surprise.",
         "outcomes": {
-          "0": "Le garde esquive votre coup au dernier moment et vous repousse contre le mur. La femme en profite pour s'enfuir, et le garde, de peur d'attirer une patrouille, file à son tour. Vous retrouvez la femme un peu plus loin : elle vous offre quelques pièces.",
-          "1": "Au dernier moment, le garde se retourne et dégaine. Ses coups vous atteignent de plein fouet, et vous vous effondrez, blessé. Il s'enfuit, et la femme a disparu dans la confusion.",
-          "2": "Au dernier moment, le garde se retourne et riposte. Vous encaissez le plus gros, mais une entaille au bras vous fait lâcher prise. Il s'enfuit, et la femme a disparu dans la confusion.",
-          "3": "Profitant de la surprise, vous assommez le garde d'un seul coup. Un objet de valeur tombe de sa ceinture, sans doute le fruit d'un autre vol. La femme récupère sa bourse et vous laisse l'objet.",
-          "4": "Vous ceinturez le garde, et des passants qui vous ont reconnu vous prêtent main-forte. Une patrouille arrive et emmène le garde. Le sergent vous remet une récompense pour votre aide.",
-          "5": "Le garde se retourne avant que vous l'atteigniez et dégaine. La femme se recroqueville contre le mur pendant qu'il se met en garde face à vous : il n'a aucune intention de vous laisser repartir.",
-          "6": "Le garde pare votre coup sans même se retourner tout à fait. Il a des années de métier derrière lui, et il dégaine avec un sourire mauvais : il compte bien vous faire payer votre audace.",
-          "7": "Vous vous jetez sur le garde, mais la route vous a vidé de vos forces. Il vous repousse sans peine et vous frappe jusqu'à ce que vous restiez à terre. Quand vous vous relevez, la femme a disparu, et votre bourse aussi."
+          "0": "Le garde esquive votre coup au dernier moment, mais la femme en profite pour lui arracher sa bourse et s'échapper. Un sifflet retentit dans la grande rue, et le garde file à son tour. Vous mettez un bon moment à retrouver la femme dans la foule : elle vous remercie de quelques pièces.",
+          "1": "Votre coup atteint le garde à l'épaule, mais une patrouille débouche au même instant au bout de la ruelle. Elle ne voit qu'une chose : quelqu'un qui frappe un garde. On vous emmène au poste, et il vous faut des heures avant que la femme vienne témoigner et qu'on vous relâche.",
+          "2": "Au dernier moment, le garde se retourne et dégaine. Vous tentez de parer, mais sa lame vous ouvre le flanc, et vous vous effondrez contre le mur. Des passants s'arrêtent à l'entrée de la ruelle, et le garde prend la fuite avec la bourse. La femme a disparu dans la confusion.",
+          "3": "Le garde se retourne et riposte. Vous prenez le coup sur l'avant-bras plutôt qu'au corps, mais la lame vous entaille. Des passants approchent, et il file avec la bourse pendant que la femme s'échappe de son côté. Vous quittez la ruelle en serrant votre bras.",
+          "4": "Le garde se retourne et frappe, mais sa lame glisse sur votre armure sans l'entamer. Avant qu'il retrouve son équilibre, vous lui arrachez la bourse et le repoussez jusqu'au bout de la ruelle, où il détale. La femme récupère son argent et vous glisse quelques pièces.",
+          "5": "Vous arrivez dans son dos et l'assommez d'un seul coup. La femme reprend sa bourse, puis ramasse un objet tombé de la ceinture du garde : il le lui avait pris aussi. Elle vous l'offre pour vous remercier et file avant qu'il se réveille.",
+          "6": "Vous ceinturez le garde par-derrière. Une marchande vous reconnaît et appelle ses voisins pour vous aider à le retenir. La femme explique le vol à la patrouille qui arrive, et vous accompagnez les gardes au poste, où le sergent vous remercie de quelques pièces.",
+          "7": "Le garde vous entend approcher et se retourne. Il laisse la femme pour tirer son épée, et elle se recroqueville contre le mur pendant qu'il avance vers vous, la lame levée.",
+          "8": "Le garde vous entend venir, pivote et bloque votre coup de son bouclier, d'un geste net. Il laisse la femme, tire son épée et avance sur vous sans vous laisser reprendre votre élan.",
+          "9": "Vous vous jetez sur le garde, mais la fatigue vous rattrape : vos bras retombent avant de pouvoir le retenir. Il vous repousse, vous frappe jusqu'à vous laisser au sol, puis fouille votre bourse avant de partir. Quand vous vous relevez, quelques pièces manquent, et la femme a disparu."
         },
         "fights": {
-          "5": {
-            "won": "Le garde finit à terre, son épée à vos pieds. La femme récupère sa bourse, et vous trouvez dans la sienne le produit de ses autres fausses taxes. Vous le gardez : il ne viendra pas le réclamer.",
-            "lost": "Le garde vous envoie au sol d'un coup de pommeau. Il fouille vos poches en guise d'amende et s'éloigne, la bourse de la femme toujours à la ceinture."
+          "7": {
+            "won": "Le garde lâche son épée et se rend. Vous lui faites rendre la bourse à la femme, puis le conduisez au poste, où le sergent vous remercie de quelques pièces.",
+            "lost": "Le garde vous frappe au ventre du pommeau de son épée, et vous tombez à genoux, le souffle coupé. Il prend quelques pièces dans vos poches en guise d'amende et repart avec la bourse de la femme."
           },
-          "6": {
-            "won": "Le vieux garde pose enfin un genou à terre. La femme reprend sa bourse et file. Sur le garde, vous trouvez un objet de valeur, sans doute volé à un autre passant, et assez de pièces pour payer votre peine.",
-            "lost": "Le garde vous met à terre avec l'aisance d'un vétéran. Il se sert dans votre bourse, vous menace de la prison si vous parlez de lui, et repart d'un pas tranquille."
+          "8": {
+            "won": "Le garde finit par poser un genou à terre et vous tend son épée. Vous lui faites rendre la bourse et le remettez à une patrouille. Au poste, le sergent vous remercie de quelques pièces, et la femme vous offre un objet avant de reprendre son chemin.",
+            "lost": "Un coup au flanc vous plie en deux, et le garde vous renverse sur les pavés. Il se sert dans votre bourse, vous menace de la prison si vous parlez de lui et repart d'un pas tranquille, l'argent de la femme à la ceinture."
           }
         }
       },
       "negotiateBribe": {
-        "text": "Payer le garde pour qu'il la relâche.",
+        "text": "Payer la taxe à sa place.",
         "outcomes": {
-          "0": "Le garde empoche vos pièces, puis en réclame davantage avec un sourire mauvais. Vous payez encore pour qu'il relâche la femme. Elle s'éloigne sans un mot, et votre bourse est bien plus légère.",
-          "1": "Vous glissez quelques pièces au garde. Il les compte, hausse les épaules et relâche la femme. Elle vous remercie à voix basse avant de disparaître dans la foule.",
-          "2": "Le garde jauge votre équipement et votre assurance. Il accepte la première somme proposée sans discuter, relâche la femme et s'éloigne d'un pas pressé.",
-          "3": "Le garde vous reconnaît et empoche vos pièces avec un sourire entendu, comme entre gens du même monde. Il relâche la femme. Elle vous lance un regard où la reconnaissance se mêle au dégoût.",
-          "4": "Le garde vous reconnaît et repousse vos pièces. Il sait que votre parole pèse plus que la sienne auprès de ses chefs. Il relâche la femme, lui rend sa bourse et s'éloigne en hâte."
+          "0": "Vous proposez de payer la taxe à la place de la femme. Le garde jette un regard aux passants et repousse vos pièces : accepter devant tout le monde, ce serait avouer qu'elle n'existe pas. Il garde la bourse et s'éloigne d'un pas raide.",
+          "1": "Le garde empoche vos pièces et rend la bourse à la femme avec un sourire aimable. Elle l'ouvre un peu plus loin et pâlit : elle est vide. Le temps de vous retourner, le garde a disparu au coin de la ruelle.",
+          "2": "Vous tendez quelques pièces sans avoir fixé de prix. Le garde les empoche, puis en réclame encore, et vous payez une seconde fois avant qu'il rende enfin la bourse à la femme. Elle s'éloigne, et votre bourse est bien plus légère.",
+          "3": "Vous proposez de payer la taxe à sa place. Le garde réclame davantage, mais vous faites mine de ranger votre argent, et il se ravise. Il empoche vos pièces et rend la bourse à la femme, qui vous remercie à voix basse.",
+          "4": "Vous gardez vos pièces dans la main et exigez qu'il rende d'abord la bourse. Le garde hésite, puis la tend à la femme. Vous lui donnez alors une petite somme, et il s'éloigne d'un pas pressé.",
+          "5": "Le garde vous reconnaît et baisse la voix pour vous proposer de partager la bourse. Vous lui tendez plutôt quelques pièces pour qu'il la rende. Il accepte avec un sourire entendu, et la femme récupère son bien sans un regard pour vous.",
+          "6": "Vous proposez de payer, mais le garde vous reconnaît et se met à bredouiller : il allait justement rendre la bourse. La femme la reprend avant qu'il change d'avis.",
+          "7": "Vous fouillez votre bourse, mais vous n'y trouvez pas de quoi payer une taxe. Le garde éclate de rire et s'éloigne, la bourse de la femme à la ceinture."
         }
       },
       "skip": {
         "text": "Ne pas intervenir.",
         "outcomes": {
           "0": "Vous détournez le regard et pressez le pas, comme les autres passants. Derrière vous, la femme proteste encore un moment, puis se tait. Vous vous fondez dans la foule de Claire de Ville.",
-          "1": "Vous passez sans un regard, et votre pied heurte un pavé mal scellé. Vous vous étalez de tout votre long. Tout le monde se retourne vers la ruelle, et le garde préfère relâcher la femme et s'éclipser.",
-          "2": "Vous passez votre chemin, mais votre familier s'arrête net et grogne en direction du garde. Il vous faut un long moment pour le convaincre de vous suivre. Le garde, lui, a disparu avec la bourse."
+          "1": "Vous passez sans un regard et trébuchez sur un pavé mal scellé. Croyant qu'on vous a frappé, un passant appelle une patrouille à grands cris. Le garde rend précipitamment la bourse à la femme et s'éclipse pendant qu'on vous aide à vous relever, les genoux écorchés.",
+          "2": "Vous passez votre chemin, mais votre familier reste à l'entrée de la ruelle et grogne en direction du garde. Il refuse de vous suivre, et il vous faut un long moment pour le ramener à vous. Pendant ce temps, le garde s'éclipse par l'autre bout de la ruelle, la bourse à la ceinture."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Le temps de comprendre ce qui se passe, la scène est finie. Le garde empoche la bourse et disparaît dans les ruelles. Personne ne vous a remarqué, et vous vous éloignez à votre tour.",
-          "1": "Abasourdi, vous restez à fixer la scène. Le garde finit par vous remarquer et vous lance un regard noir. Le cœur battant, vous vous hâtez de quitter la ruelle.",
-          "2": "Votre familier, lui, réagit : il s'élance vers le garde en grondant. Surpris, le garde lâche la femme, qui en profite pour s'enfuir, puis il file à son tour. Vous rappelez votre compagnon et vous éloignez."
+          "0": "Le temps que vous compreniez ce qui se passe, le garde range la bourse à sa ceinture et quitte la ruelle. La femme reste contre le mur, les mains vides, et vous vous éloignez à votre tour.",
+          "1": "Vous restez figé à l'entrée de la ruelle. Le garde vous lance un regard noir avant de s'éloigner avec la bourse. Vous allez vous asseoir un moment dans la grande rue, le temps que vos jambes cessent de trembler.",
+          "2": "Pendant que vous hésitez, votre familier s'élance en grondant. Le garde lâche la bourse pour dégainer, et la femme en profite pour la ramasser et s'enfuir. Le garde recule devant la bête, puis file à son tour, pendant que vous rappelez votre compagnon.",
+          "3": "Pendant que vous hésitez, votre singe file le long du mur, décroche la bourse de la ceinture du garde et la rapporte à la femme. Le garde se retourne trop tard et ne voit qu'un singe qui se gratte l'oreille. Il repart en jurant."
         }
       }
     }
@@ -1006,7 +1015,7 @@
           "5": "Un soldat vous interpelle. Vous restez calme et lui expliquez que vous cherchez un ami. Au même moment, votre singe se redresse au milieu des corps, une bague brillante entre les doigts. Le soldat dégaine, et vous prenez la fuite les mains vides.",
           "6": "Vous retournez un brigand pour fouiller sa ceinture. Il n'était pas mort : il ouvre les yeux, tire un couteau de sa botte et se relève d'un bond, bien décidé à garder ce qu'il a.",
           "7": "Sous un tas de corps, un homme vous attrape la cheville. C'est le chef de la bande, caché parmi ses hommes tombés en attendant la nuit. Il se relève, épée en main : vous ne repartirez pas avec son butin.",
-          "8": "Vous vous penchez sur un brigand qui n'était pas mort. Il vous saute à la gorge, et vous êtes trop épuisé pour lui résister. Il vous laisse étendu parmi les corps, la bourse vide, et il vous faut un long moment pour vous relever."
+          "8": "Vous vous penchez sur un brigand qui n'était pas mort. Il vous saute à la gorge, et vous êtes trop fatigué pour lui résister. Il vous laisse étendu parmi les corps, la bourse vide, et il vous faut un long moment pour vous relever."
         },
         "fights": {
           "6": {
@@ -1509,7 +1518,7 @@
           "6": "Vous occupez l'aubergiste avec des questions sur ses mélanges. Pendant ce temps, votre familier se faufile sous les tables et revient avec une bourse, qu'il dépose à vos pieds. Personne n'a rien vu.",
           "7": "Vous glissez la main dans la poche d'un client accoudé au comptoir, et vous sentez au même instant une main dans la vôtre. Vous vous dévisagez, pris tous les deux sur le fait : c'est un bandit qui détrousse les marins du port. Aucun de vous ne veut lâcher la bourse de l'autre, et vous vous retrouvez dehors, prêts à vous battre.",
           "8": "Vous repérez la bourse la plus lourde de la salle, à la ceinture d'un homme qui boit seul. Au moment où vous la décrochez, il vous saisit le poignet sans même se retourner. C'est un bandit : cette bourse, il vient de la voler à un marchand du port, et il n'a pas l'intention de se la faire voler à son tour. Un couteau à la main, il vous fait signe de le suivre dehors.",
-          "9": "Vous glissez la main dans la poche d'un client, mais c'est un bandit, plus vif que vous, qui vous attrape le poignet. Épuisé, vous n'avez pas la force de vous dégager. Il vous traîne dehors, vous roue de coups et repart avec votre bourse.",
+          "9": "Vous glissez la main dans la poche d'un client, mais c'est un bandit, plus vif que vous, qui vous attrape le poignet. Trop fatigué pour vous dégager, vous le laissez vous traîner dehors : il vous roue de coups et repart avec votre bourse.",
           "10": "Sur un signe de votre part, votre familier s'envole et tourne au-dessus des tables. Tous les clients lèvent la tête pour le suivre des yeux, et vous en profitez pour vider deux bourses. Vous le rappelez et ressortez, les poches lourdes.",
           "11": "Un client sent votre main dans sa poche et vous attrape le poignet. Mais il aperçoit votre familier, qui le fixe depuis la porte, et vous lâche aussitôt. Personne dans la salle n'ose crier au voleur, et vous ressortez tranquillement avec sa bourse."
         },
@@ -1581,7 +1590,7 @@
           "7": "Vous saisissez la caisse et courez vers la porte. Derrière vous, un mercenaire que le bijoutier paie pour garder sa boutique jaillit de l'arrière-boutique. Mais votre familier, trop gros pour entrer, vous attendait dehors : il se couche lourdement en travers du seuil, et le mercenaire reste coincé à l'intérieur. Vous disparaissez avec la caisse.",
           "8": "Vous profitez de ce que le bijoutier passe dans son arrière-boutique pour plonger la main dans la caisse. Mais c'est un mercenaire qui en ressort : le bijoutier le paie pour garder sa boutique. La main sur la poignée de son épée, il vous barre la porte.",
           "9": "Vous profitez de ce que le bijoutier passe dans son arrière-boutique pour plonger la main dans la caisse. Quand vous vous retournez, un vieux mercenaire aux larges épaules, sorti sans bruit à sa place, vous barre la porte. Le bijoutier le paie pour garder sa boutique, et il a vu passer plus d'un voleur. Il tire son épée sans se presser.",
-          "10": "Vous saisissez la caisse, mais un mercenaire, que le bijoutier paie pour garder sa boutique, sort de l'arrière-boutique et vous barre la porte. Épuisé, vous n'avez pas la force de lui tenir tête. Il vous frappe du plat de son épée jusqu'à ce que vous lâchiez tout, puis vous jette dehors.",
+          "10": "Vous saisissez la caisse, mais un mercenaire, que le bijoutier paie pour garder sa boutique, sort de l'arrière-boutique et vous barre la porte. Trop fatigué pour lui tenir tête, vous encaissez les coups du plat de son épée jusqu'à tout lâcher, et il vous jette dehors.",
           "11": "La caisse est vissée au comptoir. Vous tirez d'un coup sec, et la moitié du comptoir vient avec elle dans un fracas de bois et de colliers. Le bruit fait sortir de l'arrière-boutique le mercenaire que le bijoutier paie pour garder sa boutique, et les voisins accourent. Vous lâchez tout et filez, une écharde plantée dans la paume."
         },
         "fights": {
@@ -1723,7 +1732,7 @@
           "6": "Vous attrapez la bourse de Price en passant, mais il sent le geste et se retourne. Vous filez dans la foule du port, et il renonce à vous suivre. Dans votre course, la bourse s'est ouverte : il n'y reste que quelques pièces.",
           "7": "Price vous attrape le poignet au moment où vos doigts frôlent sa bourse. Il recule d'un pas et dégaine : sur le port, on ne vole pas un mercenaire sans en payer le prix.",
           "8": "Price saisit votre main sur sa bourse. Il vous a reconnu : battre un aventurier de votre réputation ferait grimper ses tarifs. Il dégaine, et les marins s'écartent pour faire cercle autour de vous.",
-          "9": "Price vous surprend la main sur sa bourse. Trop épuisé pour fuir, vous encaissez sa colère jusqu'au bout : il vous laisse sur les pavés du port, la bourse vide et les côtes en feu."
+          "9": "Price vous surprend la main sur sa bourse. Trop fatigué pour fuir, vous encaissez sa colère jusqu'au bout : il vous laisse sur les pavés du port, la bourse vide et les côtes en feu."
         },
         "fights": {
           "7": {
@@ -1938,7 +1947,7 @@
           "7": "Vous chargez en hurlant. L'homme se retourne : c'est un chasseur de l'Étendue. Sous la lune, il vous reconnaît, car on lui a souvent dit du bien de vous, et il éclate de rire devant votre méprise. Il partage avec vous le lièvre qu'il vient de prendre, grillé au bord de la route.",
           "8": "Vous foncez en hurlant vers la silhouette. L'homme se retourne : c'est un chasseur. À quelques pas de lui, un sanglier est pris dans l'un de ses collets. Affolée par votre cri, la bête arrache le piquet du collet et charge droit sur vous.",
           "9": "Vous chargez en hurlant. L'homme qui se retourne n'est qu'un chasseur, mais à quelques pas de lui, un énorme sanglier se débat dans l'un de ses collets. Votre cri achève de rendre la bête folle : elle arrache le piquet et fonce sur vous, défenses en avant.",
-          "10": "Vous vous élancez en hurlant, mais, à bout de forces, vous n'avancez qu'en titubant. L'homme se retourne : c'est un chasseur. Près de lui, un sanglier pris dans un collet arrache le piquet, affolé par votre cri, et vous renverse avant que vous ayez pu lever les bras. Le chasseur le fait fuir à coups de flèches, puis bande votre cuisse entaillée."
+          "10": "Vous vous élancez en hurlant, mais la fatigue vous alourdit les jambes. L'homme se retourne : c'est un chasseur. Près de lui, un sanglier pris dans un collet arrache le piquet, affolé par votre cri, et vous renverse avant que vous ayez pu lever les bras. Le chasseur le fait fuir à coups de flèches, puis bande votre cuisse entaillée."
         },
         "fights": {
           "8": {
@@ -2166,7 +2175,7 @@
           "6": "Vous allez trouver les mercenaires du seigneur. Ils se plaignent de ne plus être payés depuis des semaines, et votre bourse bien garnie les intéresse. Contre une partie de son contenu, ils mettent leur maître à la porte. Vous laissez au village l'argent qu'il avait réuni, et les villageois vous offrent un objet en remerciement.",
           "7": "Vous menez les villageois jusqu'au donjon. Un mercenaire du seigneur, le plus grand de la bande, sort à votre rencontre et fait signe aux autres de rester en arrière. Il tire son épée et vous attend.",
           "8": "Vous menez les villageois jusqu'au donjon. Le chef des mercenaires du seigneur vous attend devant la porte, un vieux soldat couvert de cicatrices. Il a vu venir l'attroupement et préfère régler l'affaire en duel, sous les yeux de tous.",
-          "9": "Vous menez les villageois jusqu'au donjon, mais vous tenez à peine debout. Un mercenaire du seigneur vous renverse d'une bourrade et vous roue de coups. Les villageois finissent par vous tirer de là et vous ramènent chez vos hôtes, couvert de bleus.",
+          "9": "Vous menez les villageois jusqu'au donjon, mais la fatigue vous alourdit les bras. Un mercenaire du seigneur vous renverse d'une poussée et vous roue de coups. Les villageois finissent par vous tirer de là et vous ramènent chez vos hôtes, couvert de bleus.",
           "10": "Vous menez votre familier jusqu'à la porte barricadée du donjon. Il pousse de tout son poids : le vieux bois craque, et la porte s'abat dans la cour. Les villageois s'engouffrent dans la brèche, et le seigneur et ses mercenaires, débordés, quittent les ruines sans demander leur reste. Le village vous remet la bourse promise.",
           "11": "Vous menez l'assaut sur le donjon et vous jetez sur le premier mercenaire. Vous échangez quelques coups, mais ses compagnons accourent et les villageois reculent. Vous battez en retraite avec eux, la lèvre fendue.",
           "12": "Vous menez l'assaut sur le donjon et envoyez le premier mercenaire rouler dans la poussière. Les villageois prennent courage et envahissent les ruines. Le seigneur s'enfuit par les galeries, et le village vous remet la bourse promise."
@@ -2337,7 +2346,7 @@
           "5": "Un récolteur vous vend une noix et vous prête sa machette pour l'ouvrir. Vous frappez bien trop fort : la coque vole en éclats, et le jus vous éclabousse jusqu'aux sourcils. Les récolteurs éclatent de rire. Vous avez payé une noix pour rien.",
           "6": "Votre bourse bien remplie tinte pendant que vous approchez. Un homme en tenue de récolteur vous propose ses plus belles noix, un peu à l'écart, derrière les palmiers. Une fois hors de vue, il tire un couteau : c'est un bandit, et il en veut à votre bourse. Vous vous mettez en garde.",
           "7": "Votre bourse bien remplie tinte pendant que vous approchez. Un homme en tenue de récolteur vous entraîne derrière les palmiers pour vous montrer sa récolte. Là, il tire une longue lame et se met en garde avec l'aisance d'un habitué : c'est un bandit, et votre bourse l'intéresse bien plus que ses noix.",
-          "8": "Votre bourse bien remplie tinte pendant que vous approchez. Un homme en tenue de récolteur vous entraîne derrière les palmiers pour vous montrer ses noix, puis tire un couteau. Trop épuisé pour vous défendre, vous encaissez ses coups pendant qu'il se sert dans votre bourse. Vous reprenez péniblement vos esprits dans le sable.",
+          "8": "Votre bourse bien remplie tinte pendant que vous approchez. Un homme en tenue de récolteur vous entraîne derrière les palmiers pour vous montrer ses noix, puis tire un couteau. Trop fatigué pour vous défendre, vous encaissez ses coups pendant qu'il se sert dans votre bourse. Vous reprenez péniblement vos esprits dans le sable.",
           "9": "Vous rejoignez les récolteurs au moment où l'un d'eux, pris de vertige sous le soleil, glisse le long de son tronc. Vous l'allongez à l'ombre et posez votre arme contre sa nuque : le métal se couvre de givre, et il reprend vite des couleurs. Ses compagnons, soulagés, vous ouvrent leur plus belle noix."
         },
         "fights": {
@@ -2876,7 +2885,7 @@
           "5": "Vous enfoncez la porte de la cave. Trois silhouettes en robe noire terrorisent un villageois ligoté devant un démon de bois : elles font ainsi taire tous ceux qui parlent trop de la grange. Vous foncez sur elles, mais elles vous jettent à terre et vous rouent de coups. Le vacarme ameute les voisins : les silhouettes filent par un tunnel, et l'on détache le villageois avant de vous relever.",
           "6": "Vous descendez dans la cave, mais au pied de l'escalier, un homme vous barre le passage, un bouclier au bras. Sous sa robe noire entrouverte, vous reconnaissez l'uniforme des gardes des seigneurs de Boug-Coton : les silhouettes le paient pour veiller sur leur réunion. Pendant qu'elles filent par un tunnel, il lève son bouclier et marche sur vous.",
           "7": "À votre arrivée dans la cave, les silhouettes s'écartent devant un homme qui ôte sa robe noire. Dessous, il porte l'uniforme des gardes des seigneurs de Boug-Coton : elles le paient pour veiller sur leur réunion. À son bouclier cabossé, on devine qu'il en a vu d'autres. Pendant que les silhouettes filent par un tunnel, il vous fait signe d'approcher.",
-          "8": "Vous dévalez l'escalier de la cave, mais vos derniers combats vous ont laissé sans forces. Un homme au bouclier vous arrête net, et les silhouettes en robe noire vous rouent de coups avant de vous jeter dehors, dans la boue.",
+          "8": "Vous dévalez l'escalier de la cave, mais la fatigue vous rattrape. Un homme au bouclier vous arrête net, et les silhouettes en robe noire vous rouent de coups avant de vous jeter dehors, dans la boue.",
           "9": "Vous entrez dans la grange, votre familier sur les talons. Il s'arrête en haut de l'escalier de la cave et gronde. En bas, les silhouettes en robe noire voient son ombre immense danser sur le mur : elles hurlent que le démon est venu les chercher et s'enfuient par un tunnel, en abandonnant jusqu'à une bourse posée sur une table. Elles croient bien vite au démon qu'elles ont inventé.",
           "10": "Vous descendez dans la cave d'un pas lourd. Mais sous le poids de votre armure, les vieilles marches de l'escalier cèdent, et vous dégringolez au milieu des silhouettes. Le temps de vous relever, étourdi, elles ont toutes filé par un tunnel."
         },

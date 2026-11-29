@@ -7,35 +7,36 @@
           "karma": 5
         },
         "1": {
-          "requirements": {
-            "attack": {
-              "max": 440
-            }
-          },
-          "health": -35,
-          "effect": "hurt",
-          "karma": 5
+          "effect": "occupied",
+          "lostTime": 45,
+          "karma": 3
         },
         "2": {
-          "requirements": {
-            "attack": {
-              "min": 441,
-              "max": 699
-            }
-          },
-          "health": -15,
-          "karma": 5
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 2
         },
         "3": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "money": 80,
+          "karma": 5
+        },
+        "4": {
           "requirements": {
             "attack": {
               "min": 700
             }
           },
-          "money": 60,
-          "karma": 5
+          "health": -5,
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 3
         },
-        "4": {
+        "5": {
           "requirements": {
             "karma": {
               "min": 80
@@ -43,9 +44,11 @@
           },
           "money": 100,
           "randomItem": {},
+          "effect": "occupied",
+          "lostTime": 30,
           "karma": 5
         },
-        "5": {
+        "6": {
           "requirements": {
             "karma": {
               "max": -30
@@ -53,7 +56,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "karma": 5
+          "karma": 3
         }
       }
     },
@@ -66,9 +69,12 @@
             }
           },
           "health": -10,
-          "karma": 3
+          "karma": 2
         },
         "1": {
+          "karma": 3
+        },
+        "2": {
           "requirements": {
             "attack": {
               "min": 601,
@@ -76,10 +82,10 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 10,
+          "lostTime": 20,
           "karma": 3
         },
-        "2": {
+        "3": {
           "requirements": {
             "attack": {
               "min": 780
@@ -88,7 +94,7 @@
           "money": 50,
           "karma": 3
         },
-        "3": {
+        "4": {
           "requirements": {
             "karma": {
               "max": -50
@@ -96,10 +102,18 @@
           },
           "karma": 3
         },
-        "4": {
+        "5": {
           "requirements": {
             "petTags": [
               "intimidating"
+            ]
+          },
+          "karma": 3
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              65
             ]
           },
           "money": 60,
@@ -116,6 +130,11 @@
           "karma": 5
         },
         "1": {
+          "effect": "occupied",
+          "lostTime": 150,
+          "karma": 3
+        },
+        "2": {
           "requirements": {
             "defense": {
               "max": 340
@@ -125,7 +144,7 @@
           "effect": "hurt",
           "karma": 5
         },
-        "2": {
+        "3": {
           "requirements": {
             "defense": {
               "min": 341,
@@ -135,7 +154,16 @@
           "health": -20,
           "karma": 5
         },
-        "3": {
+        "4": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            }
+          },
+          "money": 60,
+          "karma": 5
+        },
+        "5": {
           "requirements": {
             "attack": {
               "min": 700
@@ -144,16 +172,18 @@
           "randomItem": {},
           "karma": 5
         },
-        "4": {
+        "6": {
           "requirements": {
             "karma": {
               "min": 50
             }
           },
           "money": 100,
+          "effect": "occupied",
+          "lostTime": 30,
           "karma": 5
         },
-        "5": {
+        "7": {
           "requirements": {
             "level": {
               "min": 20,
@@ -177,7 +207,7 @@
             }
           }
         },
-        "6": {
+        "8": {
           "requirements": {
             "level": {
               "min": 90
@@ -201,38 +231,28 @@
             }
           }
         },
-        "7": {
+        "9": {
           "requirements": {
             "energyPercent": {
-              "max": 15
+              "max": 39
             }
           },
-          "karma": 5,
-          "effect": "hurt",
           "health": -40,
-          "money": -150
+          "effect": "hurt",
+          "money": -150,
+          "karma": 3
         }
       }
     },
     "negotiateBribe": {
       "outcomes": {
         "0": {
-          "requirements": {
-            "level": {
-              "max": 30
-            }
-          },
-          "money": -250,
-          "karma": 2,
-          "tags": [
-            "moneyUsage"
-          ]
+          "karma": 1
         },
         "1": {
           "requirements": {
-            "level": {
-              "min": 31,
-              "max": 95
+            "money": {
+              "min": 100
             }
           },
           "money": -100,
@@ -244,7 +264,41 @@
         "2": {
           "requirements": {
             "level": {
+              "max": 30
+            },
+            "money": {
+              "min": 250
+            }
+          },
+          "money": -250,
+          "karma": 2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "min": 31,
+              "max": 95
+            },
+            "money": {
+              "min": 100
+            }
+          },
+          "money": -100,
+          "karma": 2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "level": {
               "min": 96
+            },
+            "money": {
+              "min": 40
             }
           },
           "money": -40,
@@ -253,10 +307,13 @@
             "moneyUsage"
           ]
         },
-        "3": {
+        "5": {
           "requirements": {
             "karma": {
               "max": -30
+            },
+            "money": {
+              "min": 50
             }
           },
           "money": -50,
@@ -265,13 +322,21 @@
             "moneyUsage"
           ]
         },
-        "4": {
+        "6": {
           "requirements": {
             "karma": {
               "min": 80
             }
           },
           "karma": 2
+        },
+        "7": {
+          "requirements": {
+            "money": {
+              "max": 39
+            }
+          },
+          "karma": 1
         }
       }
     },
@@ -301,13 +366,19 @@
         "0": {},
         "1": {
           "effect": "occupied",
-          "lostTime": 10,
-          "karma": -1
+          "lostTime": 10
         },
         "2": {
           "requirements": {
             "petTags": [
               "intimidating"
+            ]
+          }
+        },
+        "3": {
+          "requirements": {
+            "validPetTypeIds": [
+              24
             ]
           }
         }
