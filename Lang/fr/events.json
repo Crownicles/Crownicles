@@ -944,7 +944,9 @@
           "3": "Entre deux stands, un jeune homme remarque vos cicatrices et vous serre chaleureusement la main. Il affirme que c'est vous qui l'avez sauvé des brigands sur la Voie champêtre. Vous lui expliquez qu'il se trompe de personne, mais il insiste, vous glisse une bourse bien garnie et repart, ravi.",
           "4": "Autour de vous, les fêtards s'écartent : votre familier leur fait peur. Vous l'emmenez à l'écart de l'allée et le gardez près de vous. Peu à peu, les curieux reviennent, et un enfant ose même s'approcher pour le caresser, sous les yeux inquiets de ses parents.",
           "5": "Votre chat noir traverse l'allée juste devant un forain. L'homme crie au mauvais sort, jette une poignée de sel par-dessus son épaule et recule si brusquement qu'il vous bouscule contre un poteau. Vous menacez de lui jeter un sort s'il recommence : il disparaît derrière son comptoir. Vous quittez les quais, l'épaule endolorie.",
-          "6": "Votre corbeau se pose sur l'enseigne d'un stand et croasse chaque fois que le forain fait tinter une pièce. L'homme perd le compte et recommence, l'oiseau aussi. Hilare, vous l'encouragez jusqu'à ce que le forain vous chasse à coups de torchon. Vous vous éloignez, votre corbeau sur l'épaule."
+          "6": "Votre corbeau se pose sur l'enseigne d'un stand et croasse chaque fois que le forain fait tinter une pièce. L'homme perd le compte et recommence, l'oiseau aussi. Hilare, vous l'encouragez jusqu'à ce que le forain vous chasse à coups de torchon. Vous vous éloignez, votre corbeau sur l'épaule.",
+          "7": "Vous flânez entre les stands, mais les passants s'écartent sur votre passage, et des regards méfiants vous suivent d'un étal à l'autre. Vous pressez le pas et quittez la foire.",
+          "8": "Voyant que votre familier fait peur aux fêtards, vous annoncez à voix haute qu'il saccagera la foire si personne ne vous fait de cadeau. Une jeune marchande, toute tremblante, vous tend un objet de son étal. Vous le prenez sans un mot et quittez les quais sous les regards noirs."
         }
       },
       "foodStand": {
@@ -958,7 +960,10 @@
           "5": "Le cuisinier vous reconnaît et refuse net de servir un voleur. Vous finissez par acheter une portion bradée à un stand désert, au bout du quai. Vous la mangez en repartant, et une heure plus tard, des nausées vous plient en deux.",
           "6": "Vous posez sur une table l'assiette que vous venez d'acheter. Votre licorne baisse la tête et enfile la viande sur sa corne. Vous allez la gronder quand votre voisin de table recrache sa bouchée en grimaçant : la viande est avariée. Confus, le cuisinier vous rembourse et vous dédommage, pendant que votre licorne parade avec sa brochette.",
           "7": "Vous goûtez le ragoût du stand : la viande est dure et la sauce fade. Le cuisinier, débordé, accepte votre aide : vous remettez les morceaux les plus durs à mijoter dans une seconde marmite et rectifiez l'assaisonnement. Pendant des heures, vous servez avec lui une file qui s'étire sur tout le quai. Ravi, il vous paie bien.",
-          "8": "À la longue table du stand, des jeunes gens du port vous interrogent sur vos voyages. Vous avez de quoi raconter, et vos récits les captivent tant qu'ils vous offrent votre assiette, puis une seconde. Vous repartez rassasié."
+          "8": "À la longue table du stand, des jeunes gens du port vous interrogent sur vos voyages. Vous avez de quoi raconter, et vos récits les captivent tant qu'ils vous offrent votre assiette, puis une seconde. Vous repartez rassasié.",
+          "9": "Le cuisinier vous reconnaît et hésite à vous servir, mais vos pièces finissent par le convaincre. Contre toute attente, son ragoût est délicieux, et vous lui laissez un généreux pourboire sous son regard étonné.",
+          "10": "Vous allez entamer votre repas quand votre chien se met à aboyer sans s'arrêter, les yeux rivés sur votre assiette. Vous finissez par lui commander sa propre part. Il la dévore à vos pieds, et les clients attablés viennent le caresser.",
+          "11": "Vous goûtez le plat du stand et le trouvez si fade que vous le faites savoir à tout le quai. Vous critiquez la cuisson, la sauce et le cuisinier lui-même, puis vous partez sans payer, sous les huées des clients attablés."
         }
       },
       "gameStand": {
@@ -970,7 +975,11 @@
           "3": "Devant le stand, un enfant rate tous ses lancers et fond en larmes. Vous lui montrez comment viser, et son dernier anneau tombe pile autour du goulot. Ses parents, ravis, vous offrent une part de leur tarte.",
           "4": "Le gérant remarque votre air de débutant et vous offre une partie pour vous montrer le jeu. Vos anneaux rebondissent partout sur la table, et tous finissent par se coincer autour du goulot. Le gérant vérifie la bouteille, puis son règlement : les ricochets comptent. Beau joueur, il vous remet le gros lot.",
           "5": "Un gérant au sourire narquois fait glisser trois gobelets sur sa table : il faut trouver celui qui cache la bille. Votre éléphant suit chaque mouvement des yeux et pose sa trompe sur le bon gobelet, partie après partie. Le gérant finit par vous payer pour que vous partiez.",
-          "6": "Dans le vacarme de la foire, une voix couvre le gérant d'injures, juste derrière vous. Outré, il vous chasse malgré vos protestations. Un peu plus loin, votre perroquet quitte le toit du stand et se pose sur votre épaule en répétant la dernière insulte. Vous tenez le coupable."
+          "6": "Dans le vacarme de la foire, une voix couvre le gérant d'injures, juste derrière vous. Outré, il vous chasse malgré vos protestations. Un peu plus loin, votre perroquet quitte le toit du stand et se pose sur votre épaule en répétant la dernière insulte. Vous tenez le coupable.",
+          "7": "Sûr de votre adresse, vous lancez vos anneaux sans même viser, et tous rebondissent sur la table. Piqué au vif, vous payez une nouvelle partie, puis une autre, sans plus de succès. Vous quittez le stand la bourse allégée, sous le sourire du gérant.",
+          "8": "Au premier stand, le gérant vous reconnaît et range ses anneaux. Au suivant, on vous assure que la partie est complète. Vous comprenez qu'aucun jeu de la foire ne vous sera ouvert, et vous repartez.",
+          "9": "Vous choisissez le stand de lancer de couteaux, où l'on vise une cible de bois. Trop pressé, vous saisissez le premier couteau par la lame et vous entaillez la paume. Le gérant vous bande la main en soupirant et vous offre la partie.",
+          "10": "Le gérant vous reconnaît et vous chasse de son stand en brandissant un bâton. Votre kangourou se dresse aussitôt et se met à le boxer. Vous vous interposez pour le calmer, encaissez quelques coups au passage, puis quittez les quais sous les regards désapprobateurs."
         }
       },
       "itemStand": {
@@ -986,7 +995,13 @@
           "7": "Au bout de la rangée, un marchand sans enseigne vous reconnaît et vous fait signe d'un air entendu. Il tire un objet de sous son étal et vous le cède à bas prix. Vous le payez sans demander d'où il vient.",
           "8": "Un marchand organise un concours : le passant le plus élégant gagnera un objet de son étal. Votre paon se plante au milieu des candidats et fait la roue. Le vote est vite réglé, et le marchand vous remet le lot pendant que votre paon parade sous les applaudissements.",
           "9": "Le marchand remarque votre bourse rebondie et vous présente un objet qu'il réserve à ses clients les plus fortunés. Vous le payez cher, et au stand suivant, vous découvrez le même à moitié prix.",
-          "10": "Pour examiner un objet, vous posez votre arme contre l'étal. Le marchand en admire le travail et vous demande de la laisser en vue un moment. Les badauds s'arrêtent, vous posent des questions et en profitent pour acheter : le marchand vous laisse une part de ses ventes."
+          "10": "Pour examiner un objet, vous posez votre arme contre l'étal. Le marchand en admire le travail et vous demande de la laisser en vue un moment. Les badauds s'arrêtent, vous posent des questions et en profitent pour acheter : le marchand vous laisse une part de ses ventes.",
+          "11": "Le marchand remarque votre air de débutant et vous vante longuement un objet : sa finesse, sa solidité, son secret de fabrication. Ébloui, vous le payez sans même regarder le prix, et le marchand compte vos pièces avec un large sourire.",
+          "12": "Le marchand vous accueille avec un grand sourire : il a entendu vanter votre générosité. Vous discutez longuement de vos voyages et des siens. Aucune de ses marchandises ne vous tente, mais vous repartez content de la rencontre.",
+          "13": "Pour faire baisser le prix d'un objet qui vous plaît, vous en critiquez à voix haute la moindre éraflure. Les autres clients vous jettent des regards agacés, et le marchand, vexé, vous prie d'aller marchander ailleurs.",
+          "14": "Pendant que vous examinez l'étal, votre canard écarlate renverse un objet d'un coup d'aile. Le marchand exige que vous le payiez, cassé ou non. Vous obtenez un rabais, et l'objet se révèle intact : une bonne affaire, en fin de compte.",
+          "15": "Le marchand vous reconnaît et refuse de vous vendre quoi que ce soit. Votre gorille se frappe la poitrine en grondant, et le marchand change aussitôt d'avis : il vous cède l'objet que vous regardiez, les mains tremblantes.",
+          "16": "Le marchand vous annonce un prix bien plus élevé que celui qu'il vient de souffler au client précédent. Votre perroquet répète aussitôt ce prix-là, à tue-tête. Gêné, le marchand vous cède l'objet au même tarif."
         }
       }
     }

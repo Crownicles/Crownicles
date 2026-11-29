@@ -54,6 +54,25 @@
             ]
           },
           "karma": -2
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "max": -50
+            },
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "randomItem": {},
+          "karma": -15
         }
       }
     },
@@ -172,6 +191,48 @@
           "health": 40,
           "lostTime": 40,
           "karma": 1
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -49,
+              "max": -30
+            },
+            "money": {
+              "min": 60
+            }
+          },
+          "health": 35,
+          "money": -60,
+          "karma": 2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "10": {
+          "requirements": {
+            "validPetTypeIds": [
+              1,
+              2
+            ],
+            "money": {
+              "min": 40
+            }
+          },
+          "health": 10,
+          "money": -40,
+          "petLove": 2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "11": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "karma": -5
         }
       }
     },
@@ -230,6 +291,43 @@
               54
             ]
           }
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "min": 130
+            },
+            "money": {
+              "min": 150
+            }
+          },
+          "money": -150,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "max": -50
+            }
+          }
+        },
+        "9": {
+          "health": -5
+        },
+        "10": {
+          "requirements": {
+            "validPetTypeIds": [
+              52
+            ],
+            "karma": {
+              "max": -30
+            }
+          },
+          "health": -15,
+          "effect": "confounded",
+          "karma": -5
         }
       }
     },
@@ -358,6 +456,83 @@
           "effect": "occupied",
           "lostTime": 25,
           "karma": 1
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "max": 30
+            },
+            "money": {
+              "min": 300
+            }
+          },
+          "randomItem": {},
+          "money": -300,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "12": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 1
+        },
+        "13": {
+          "karma": -2
+        },
+        "14": {
+          "requirements": {
+            "validPetTypeIds": [
+              68
+            ],
+            "money": {
+              "min": 100
+            }
+          },
+          "randomItem": {},
+          "money": -100,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "15": {
+          "requirements": {
+            "validPetTypeIds": [
+              91
+            ],
+            "karma": {
+              "max": -30
+            },
+            "money": {
+              "min": 200
+            }
+          },
+          "randomItem": {},
+          "money": -200,
+          "karma": -3,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "16": {
+          "requirements": {
+            "validPetTypeIds": [
+              54
+            ],
+            "money": {
+              "min": 50
+            }
+          },
+          "randomItem": {},
+          "money": -50,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     }
