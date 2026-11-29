@@ -135,36 +135,27 @@
           "requirements": {
             "petRarity": {
               "min": 1
+            },
+            "level": {
+              "max": 94
             }
           },
           "effect": "occupied",
-          "lostTime": 20,
-          "petLove": 1
+          "lostTime": 20
         },
         "6": {
-          "requirements": {
-            "petTags": [
-              "intimidating"
-            ]
-          },
-          "effect": "occupied",
-          "lostTime": 10
-        },
-        "7": {
           "requirements": {
             "petRarity": {
               "min": 1
             },
-            "cookingLevel": {
-              "min": 70
+            "level": {
+              "min": 95
             }
           },
           "effect": "occupied",
-          "lostTime": 10,
-          "karma": 1,
-          "petLove": 1
+          "lostTime": 20
         },
-        "8": {
+        "7": {
           "requirements": {
             "petTags": [
               "flying"

@@ -49,6 +49,14 @@ const EFFECTS = new Set([
 	"lost", "fished", "working", "burning"
 ]);
 /**
+ * Maps where a recurring character never appears, as decided by the canBeExecuted of his small event (Core/src/core/smallEvents)
+ */
+const CHARACTER_EXCLUDED_MAPS = [
+	{
+		name: "Moltiar", mapIds: [15], reason: "badPet keeps him away from Mont Célestrum, where Talvar lives"
+	}
+];
+/**
  * Pets of the game: id -> { name, rarity, tags } (pet 0 is "no pet")
  * @returns {Map<number, {name: string, rarity: number, tags: string[]}>}
  */
@@ -611,6 +619,27 @@ function checkData(report, inp, out, game) {
 }
 
 /**
+ * Check that no recurring character appears on a map his small event keeps him away from
+ * @param {Report} report
+ * @param {any} out writer output
+ */
+function checkCharacterPlaces(report, out) {
+	const mapIds = new Set(get(getOrEmpty(out, "data"), "triggers", []).map(trigger => get(trigger, "mapId")));
+	const texts = [get(out, "text", ""), ...entriesOf(get(out, "introVariants", {})).map(([, text]) => text)];
+	for (const [, possibility] of entriesOf(get(out, "possibilities", {}))) {
+		texts.push(...entriesOf(get(possibility, "outcomes", {})).map(([, text]) => text));
+		for (const [, sides] of entriesOf(get(possibility, "fights", {}))) {
+			texts.push(...entriesOf(sides).map(([, text]) => text));
+		}
+	}
+	for (const character of CHARACTER_EXCLUDED_MAPS) {
+		if (character.mapIds.some(mapId => mapIds.has(mapId)) && texts.some(text => String(text).includes(character.name))) {
+			report.errors.push(`${character.name} appears on map ${character.mapIds.join(", ")}: ${character.reason}`);
+		}
+	}
+}
+
+/**
  * Check that every intro variant left by an outcome has its text, and that every variant text is left by an outcome
  * @param {Report} report
  * @param {any} out writer output
@@ -755,6 +784,7 @@ function validate(inp, out, pets, materials) {
 	});
 	checkConsistency(report, out, pets);
 	checkDraftIdeas(report, inp, out, pets);
+	checkCharacterPlaces(report, out);
 	checkOutcomeCounts(report, counts, origPossibilities);
 	const icons = getOrEmpty(out, "icons");
 	const tp = get(out, "possibilities", {});

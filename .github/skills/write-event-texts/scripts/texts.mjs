@@ -104,6 +104,11 @@ const TEXT_RULES = [
 		level: "warnings",
 		test: text => /(?<!\p{L})(?:une|deux|trois|quatre|cinq|six|dix|\d+) (?:heure|minute)s?(?!\p{L})/u.test(text),
 		message: "precise duration (une heure plus tard, au bout de 30 minutes): it announces a time alteration the outcome does not show; the game displays the time lost, write un moment, plus longtemps que prévu or des heures"
+	},
+	{
+		level: "warnings",
+		test: text => /nains? du (?:Mont )?C[ée]lestrum/u.test(text),
+		message: "\"nain du Célestrum\" is not a name the owner accepts: name the character, or describe him (un vieux nain à la barbe tressée)"
 	}
 ];
 
