@@ -876,18 +876,18 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 20 | Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en évoquant une taxe impa |
 | 21 | Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes le traverse, si étro |
 | 22 | La grande route du Berceau longe un verger, derrière une haie basse. Le pommier le plus proche, dont les branches débordent sur la route, pl |
-| 23 | Vous vous baladez en forêt, quand soudain, vous apercevez un chariot qui semble cassé. Autour, le groupe de personnes semble mal en point. |
+| 23 | Sur un sentier du Bois Hurlant, un chariot à la bâche colorée barre le chemin, une roue brisée dans une ornière. Autour, une demi-douzaine d |
 | 24 | Du haut d'une colline, vous apercevez Mergagnan : des lanternes s'allument le long du port, et de la musique monte jusqu'à vous. Comme chaqu |
 | 25 | Au Croisement des Destins, le grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires |
 | 26 | À Ville Forte, au pied des remparts effondrés, les villageois ont dressé une potence de bois peint. Pour quelques pièces, ils rejouent devan |
-| 27 | En arrivant dans un petit village, vous remarquez un puits avec un petit objet brillant au fond. |
-| 28 | Pendant votre périple, un groupe d'hommes "prêchant la parole des dieux" vous invite à rejoindre leur cause. |
-| 29 | Les températures dépassant les 30°C depuis plusieurs jours vous accablent. Alors que vos forces commencent à faiblir, incapable de continuer |
+| 27 | Sur la place du Village Coco, à l'ombre des cocotiers, se dresse un vieux puits, son seau pendu à un treuil. Les nobles de la Vallée des Roi |
+| 28 | Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte voisine, le chef d'une troupe d'A |
+| 29 | Sur La Dune, le vent chaud de la Vallée des Rois vous brûle le visage, et le sable renvoie la chaleur du soleil. Au milieu d'une montée, vos |
 | 30 | Sur le Chemin aux Loups, au-dessus des berges glissantes de la Vacarme, se dresse le château du Duc Benatis, entouré de ses plantations de b |
-| 31 | Vous entendez un bruit de galop au loin. Vous vous retournez et voyez un chevalier à l'armure noire et au blason inconnu. |
-| 32 | Vous continuez votre chemin tranquillement dans une forêt, lorsque vous entendez un cri. La voix semble être celle d'un homme. Vous décidez |
-| 33 | Vous arrivez dans une ferme où se déroule un grand festin. Les gens paraissent accueillants. |
-| 34 | À votre arrivée au village, des passants vous reconnaissent et vous abordent. Ils se rappellent parfaitement de l'aide que vous leur aviez a |
+| 31 | Le Chemin du Dédale serpente entre de vieux murets envahis de buissons, restes d'un labyrinthe oublié. Un bruit de galop monte au loin, derr |
+| 32 | Dans la Forêt Du Vieillard, un cri d'homme vous fait quitter le sentier. Derrière les fourrés, dans une petite clairière, un voyageur gît pr |
+| 33 | Le long de la Voie champêtre, chaque ferme fête à son tour la fin d'une récolte, et la coutume veut qu'on invite à table tous ceux qui passe |
+| 34 | À l'entrée du Village Coco, sous un auvent de palmes, des villageois accueillent les voyageurs. La coutume de l'oasis veut qu'on offre à cha |
 | 35 | À Mergagnan, vous entrez dans l'auberge Au Coin du Feu, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chope |
 | 36 | Sur la place de Boug-Coton, face à la luxueuse Auberge du Seigneur, un vieil artisan tient une petite bijouterie. On vient de loin pour ses |
 | 37 | Vous marchez tranquillement sur la route grimpante, le temps est clair et le chemin de pierre en bon état. Vous pensez aux différentes desti |

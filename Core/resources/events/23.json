@@ -5,26 +5,244 @@
         "0": {
           "effect": "occupied",
           "lostTime": 15
+        },
+        "1": {
+          "requirements": {
+            "money": {
+              "min": 20
+            }
+          },
+          "money": -20,
+          "effect": "occupied",
+          "lostTime": 40,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "2": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "effect": "scared"
+        },
+        "3": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": -1
+        },
+        "4": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "health": 15,
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 2
+        },
+        "5": {
+          "requirements": {
+            "introVariant": "portrait"
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
         }
       }
     },
     "help": {
       "outcomes": {
         "0": {
+          "requirements": {
+            "attack": {
+              "max": 90
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "health": 10,
           "effect": "occupied",
-          "lostTime": 45,
-          "money": 75
+          "lostTime": 20,
+          "karma": 1
         },
         "1": {
+          "requirements": {
+            "attack": {
+              "min": 91,
+              "max": 439
+            }
+          },
+          "money": 200,
           "effect": "occupied",
-          "health": -20,
-          "lostTime": 55,
-          "money": -50
+          "lostTime": 50,
+          "karma": 2
         },
         "2": {
+          "requirements": {
+            "attack": {
+              "min": 440
+            }
+          },
+          "randomItem": {},
           "effect": "occupied",
           "lostTime": 10,
-          "randomItem": {}
+          "karma": 2
+        },
+        "3": {
+          "requirements": {
+            "money": {
+              "min": 50000
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "money": -150,
+          "karma": 1
+        },
+        "4": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "health": 12,
+          "effect": "occupied",
+          "lostTime": 25,
+          "karma": 2
+        },
+        "5": {
+          "effect": "occupied",
+          "lostTime": 40,
+          "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "consumeMaterials": [
+            {
+              "ids": [
+                2,
+                18,
+                58,
+                84,
+                88
+              ],
+              "quantity": 1
+            },
+            {
+              "ids": [
+                12,
+                47,
+                49
+              ],
+              "quantity": 1
+            }
+          ],
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 45,
+          "karma": 3,
+          "introVariant": "portrait"
+        },
+        "7": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          },
+          "money": 150,
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": 2
+        },
+        "8": {
+          "requirements": {
+            "validPetTypeIds": [
+              99,
+              100,
+              101
+            ]
+          },
+          "money": 200,
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 2
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "money": 150,
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 1
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "health": 10,
+          "karma": 2,
+          "mapTypesDestination": [
+            "ci"
+          ]
+        },
+        "11": {
+          "requirements": {
+            "validPetTypeIds": [
+              54
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 40,
+          "karma": 2
+        },
+        "12": {
+          "requirements": {
+            "attack": {
+              "min": 780
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 40,
+          "karma": 1
+        },
+        "13": {
+          "requirements": {
+            "introVariant": "portrait"
+          },
+          "health": 10,
+          "effect": "occupied",
+          "lostTime": 25,
+          "karma": 1
         }
       }
     },
@@ -32,8 +250,47 @@
       "outcomes": {
         "0": {},
         "1": {
-          "effect": "hurt",
-          "health": -35
+          "health": -6
+        },
+        "2": {},
+        "3": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ],
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "health": 5,
+          "karma": 1
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          }
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "introVariant": "portrait"
+          },
+          "removeIntroVariant": true
+        },
+        "7": {
+          "health": 4
         }
       }
     }

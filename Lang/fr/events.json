@@ -959,29 +959,54 @@
     }
   },
   "23": {
+    "text": "Sur un sentier du Bois Hurlant, un chariot à la bâche colorée barre le chemin, une roue brisée dans une ornière. Autour, une demi-douzaine d'individus en haillons, l'épée à la ceinture et couverts de pansements tachés de rouge, s'épuisent à le soulever. On les prendrait pour des brigands descendus des grottes des collines.",
+    "introVariants": {
+      "portrait": "Sur un sentier du Bois Hurlant, un chariot à la bâche colorée barre le chemin, une roue brisée dans une ornière. Autour, une demi-douzaine d'individus en haillons, l'épée à la ceinture et couverts de pansements tachés de rouge, s'épuisent à le soulever. On les prendrait pour des brigands descendus des grottes des collines. La bâche montre un voyageur peint qui vous ressemble, une roue à la main."
+    },
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Vous passez 15 minutes à les regarder et vous décidez de continuer votre route sans y prêter plus d'attention."
+          "0": "Vous les regardez un moment s'épuiser sur leur chariot, sans parvenir à décider s'il faut les aider ou les fuir. Ils finissent par vous tourner le dos, et vous reprenez votre route.",
+          "1": "Les brigands finissent par renoncer et s'asseoir au bord du sentier. Pour passer le temps, ces comédiens répètent un spectacle où ils détroussent un marchand. Captivé, vous restez jusqu'au bout et jetez une pièce dans le chapeau qu'ils font circuler.",
+          "2": "Pendant que vous hésitez, deux brigands empoignent un troisième en exigeant sa bourse ou sa vie. Vous reculez, livide, persuadé d'assister à un vrai guet-apens, jusqu'à ce que toute la bande salue : ce sont des comédiens, qui répétaient la grande scène de leur spectacle. Vos jambes tremblent encore quand vous reprenez votre route.",
+          "3": "Pendant que vous hésitez, votre familier s'avance vers la bande. Les brigands lâchent leurs épées, qui tombent avec un claquement de bois, puis grimpent tous sur le chariot. Sous leur poids, la roue achève de se briser. Il vous faut un moment pour rappeler votre compagnon et reprendre votre route, sous leurs regards noirs.",
+          "4": "Pendant que vous hésitez, une odeur de brûlé monte d'une marmite que la bande a oubliée sur un feu, au bord du sentier. Vous retirez la marmite du feu, sauvez ce qui peut l'être et relevez le tout d'herbes cueillies alentour. Les faux brigands, des comédiens affamés, vous invitent à partager ce ragoût.",
+          "5": "Pendant que vous contemplez le voyageur peint qui vous ressemble, le chef de la troupe vous reconnaît. Il fait jouer votre scène à ses comédiens : le plus costaud fait mine de soulever le chariot d'une main, et s'écroule sous les rires de ses camarades. Vous applaudissez de bon cœur avant de reprendre votre route."
         }
       },
       "help": {
+        "text": "Aider à réparer le chariot.",
         "outcomes": {
-          "0": "Vous décidez de vous approcher et d'aller les aider. Après avoir passé 45 minutes à les aider, ces individus vous remercient et vous donnent de l'argent.",
-          "1": "Vous passez près d'une heure à réparer leur chariot. Une fois celui-ci réparé, le groupe de personnes se jette sur vous et vous vole une partie de vos biens.",
-          "2": "Vous réparez rapidement leur chariot. Heureux, ils vous remercient et vous offrent un cadeau qui vous servira sûrement pour la suite de votre périple."
-        },
-        "text": "Aider ces gens à réparer leur chariot."
+          "0": "De près, leurs épées sont en bois : ce sont des comédiens en costume. Vous prenez un coin du chariot avec eux, mais vos bras lâchent, et il retombe deux fois dans l'ornière. Ils vous confient plutôt leur mule à tenir et glissent une grosse branche sous l'essieu pour faire levier. Pour vous remercier, ils partagent ensuite leur pain avec vous.",
+          "1": "Vous soulevez le chariot avec quatre d'entre eux pendant que les deux autres démontent la roue, puis vous liez des branches le long des rayons brisés. La réparation prend plus longtemps que prévu. Leur chef vous paie pour votre peine et vous explique en riant pourquoi sa troupe de comédiens voyage ainsi : déguisés en brigands, ils n'ont rien à craindre des vrais.",
+          "2": "Vous glissez les mains sous le chariot et le soulevez seul, sous les yeux ébahis des brigands. La roue est démontée, renforcée de branches et remise en place en un rien de temps. Le chef de la bande ôte alors sa fausse barbe et vous présente sa troupe de comédiens. Pour vous remercier, il vous offre un objet tiré de sa malle à accessoires, un vrai, celui-là.",
+          "3": "Pendant que vous soulevez le chariot avec eux, votre bourse tinte, et l'un d'eux vous jette un long regard. La roue remise, la troupe vous remercie en jouant la grande scène de son spectacle, où des brigands détroussent un voyageur. Vous applaudissez, mais une fois le chariot reparti, votre bourse est bien plus légère : l'un des comédiens a joué la scène pour de vrai.",
+          "4": "Vous aidez la bande à soulever le chariot et à rafistoler la roue. Les blessés retirent ensuite leurs pansements : le rouge est de la confiture, et ces brigands sont des comédiens. Pour vous remercier, la troupe vous joue au bord du sentier la scène la plus drôle de son spectacle. Assis sur une malle, vous riez de bon cœur et repartez reposé.",
+          "5": "Vous les aidez à soulever le chariot et à lier des branches le long des rayons brisés. La roue tient, jusqu'à ce qu'ils attellent leur mule : au premier tour de roue, les branches cèdent. Leur meneur, un comédien qui joue les chefs de brigands, s'effondre sur une malle avec un soupir de tragédien : ce sentier leur brise une roue à chaque tournée. Vous les laissez à leur ornière.",
+          "6": "Des branches liées aux rayons brisés ne tiendraient pas longtemps. Pendant que la bande soutient le chariot, vous taillez de nouveaux rayons dans le bois de votre sac, les emboîtez dans la roue et serrez la jante fendue avec une corde. Le chef des brigands, un comédien, n'en revient pas. Il vous offre ce que sa malle contient de plus précieux et jure de vous faire une place dans son prochain spectacle.",
+          "7": "Votre familier pousse le chariot de tout son poids et l'arrache d'un coup à l'ornière, si brusquement que deux malles glissent de l'arrière. De surprise, les brigands lâchent leurs épées, qui tombent avec un claquement de bois. Ces comédiens calent l'essieu sur une pierre, la roue est rafistolée en un rien de temps, et leur chef vous paie de quelques pièces, un œil inquiet sur la bête.",
+          "8": "Pendant que vous soulevez le chariot avec eux, votre familier surgit de derrière la bâche. Les brigands hurlent de terreur, puis leur chef se met à applaudir : sa troupe de comédiens cherchait justement une apparition pour son spectacle. La roue remise, il fait répéter à la créature une entrée en scène et vous paie pour la séance.",
+          "9": "En soulevant le chariot avec eux, vous sentez leur chef vous dévisager. Il vous a reconnu : on raconte vos larcins jusque dans les auberges. Loin d'avoir peur, ce comédien déguisé en brigand vous paie pour apprendre à sa troupe l'allure d'un vrai détrousseur. La roue remise, vous leur montrez comment on barre un sentier, jusqu'à ce qu'ils vous fassent presque peur.",
+          "10": "Vous soulevez le chariot avec eux, le temps de rafistoler la roue. Leur chef, un comédien en costume de brigand, vous reconnaît : à la Halte des Braves, on raconte volontiers vos bonnes actions. Il tient à vous emmener, et vous faites la route allongé à l'arrière du chariot, entre les malles de costumes, jusqu'aux portes de Claire de Ville.",
+          "11": "Pendant que vous soulevez le chariot avec eux, les faux brigands, une troupe de comédiens, répètent leur spectacle pour se donner du courage. Quand le plus jeune oublie une réplique, votre perroquet, qui les a toutes retenues, la lui souffle d'une voix rauque. Toute la troupe éclate de rire, sauf l'intéressé, qui boude jusqu'à ce que la roue soit remise.",
+          "12": "Vous empoignez le chariot et le soulevez d'un coup, si fort qu'il bascule de l'autre côté. Les malles s'ouvrent, et costumes, masques et fausses barbes s'éparpillent dans les feuilles. Vous aidez ces comédiens à tout ramasser sous leurs soupirs, avant de redresser le chariot pour la réparation.",
+          "13": "En vous voyant approcher, le chef des faux brigands montre la bâche à sa troupe : le voyageur peint, c'est vous. Les comédiens vous acclament, puis soulèvent le chariot sous vos ordres, et la roue est vite rafistolée. Ils vous invitent ensuite à partager leur repas, assis sur les malles."
+        }
       },
       "skip": {
+        "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Vous ne voulez pas perdre de temps, et continuez votre route.",
-          "1": "En partant, vous trébuchez dans un trou et vous blessez."
-        },
-        "text": "Ne pas se préoccuper de ces individus vous semblant suspects."
+          "0": "Méfiant, vous coupez par les fourrés pour contourner le chariot à bonne distance. Vous retrouvez le sentier plus loin, sans un regard en arrière.",
+          "1": "Pour éviter ces individus, vous coupez par les fourrés. Votre pied s'enfonce dans un terrier caché sous les feuilles, et vous tombez dans les ronces. Vous retrouvez le sentier plus loin, les mains écorchées.",
+          "2": "Vous vous glissez entre le chariot et les fourrés sans un mot, la main sur votre bourse. Une fois passé, vous entendez l'un des brigands déclamer d'une voix terrible qu'il veut la bourse ou la vie, puis toute la bande l'applaudir.",
+          "3": "Vous passez votre chemin, mais votre familier s'arrête devant l'un des blessés, qui reprend son souffle sur une malle. Attiré par une odeur sucrée, il renifle son pansement, puis le lèche avec application. L'homme se fige, puis éclate de rire : le sang est de la confiture, et sa troupe de comédiens se déguise ainsi pour traverser le bois. Vous acceptez en riant la tartine qu'il vous tend, tirée du même pot.",
+          "4": "Vous passez à leur hauteur quand leur chef vous reconnaît : on parle de vos larcins sur toutes les routes. Loin de fuir, ce comédien déguisé en brigand vous suit des yeux, puis montre à sa troupe comment se tient un vrai détrousseur, en imitant votre démarche.",
+          "5": "Vous avez croisé assez de vrais brigands pour reconnaître des épées de bois et des pansements d'un rouge bien trop vif. En passant, vous conseillez à leur chef de salir un peu leurs costumes. Le comédien vous remercie d'une profonde révérence.",
+          "6": "En vous glissant entre le chariot et les fourrés, vous voyez un comédien repeindre la bâche pour le prochain spectacle de la troupe. Sous son pinceau, le voyageur qui vous ressemble disparaît derrière un dragon. Vous reprenez le sentier, un peu vexé.",
+          "7": "Vous vous faufilez le long du chariot, sur vos gardes. Quand l'un des brigands lève le bras vers vous, vous vous jetez de côté : il vous lançait une pomme, pour la route. Vous la ramassez dans les feuilles et la croquez en vous éloignant, un peu honteux."
+        }
       }
-    },
-    "text": "Vous vous baladez en forêt, quand soudain, vous apercevez un chariot qui semble cassé. Autour, le groupe de personnes semble mal en point."
+    }
   },
   "24": {
     "text": "Du haut d'une colline, vous apercevez Mergagnan : des lanternes s'allument le long du port, et de la musique monte jusqu'à vous. Comme chaque soir de marché, une foire s'est installée sur les quais, face aux bateaux de pêche, avec ses stands de nourriture, de jeux et d'objets en tous genres. Curieux, vous descendez la rejoindre.",
@@ -1182,98 +1207,182 @@
     }
   },
   "27": {
+    "text": "Sur la place du Village Coco, à l'ombre des cocotiers, se dresse un vieux puits, son seau pendu à un treuil. Les nobles de la Vallée des Rois y jettent des pièces pour que l'oasis ne s'assèche jamais, et aucun villageois n'oserait les repêcher. Penché sur la margelle, vous apercevez au fond, sous l'eau claire, un petit objet qui brille plus fort que les pièces.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Vous observez bêtement l'objet pendant 20 minutes, avant de détourner le regard.",
-          "1": "Vous observez, penché au-dessus du puits, l'objet. C'est alors que vous basculez. Heureusement, vous arrivez rapidement à remonter, non sans vous être sévèrement blessé."
+          "0": "Vous restez un moment penché sur la margelle, à fixer l'objet qui brille au fond, sans parvenir à vous décider. Vous finissez par vous en détourner.",
+          "1": "Vous vous penchez si loin pour mieux voir que vous perdez l'équilibre. Trop lent pour vous rattraper, vous basculez dans le puits et heurtez la paroi avant de toucher l'eau. Vous remontez péniblement en vous agrippant aux pierres, étourdi, le front en sang.",
+          "2": "Vous vous penchez si loin pour mieux voir que vous perdez l'équilibre. Vous basculez, mais vous vous rattrapez au rebord de la margelle et vous hissez hors du puits, les coudes râpés contre la pierre.",
+          "3": "Vous vous penchez si loin pour mieux voir que vous perdez l'équilibre. D'un réflexe, vous rattrapez la margelle au dernier moment et vous redressez, le cœur battant.",
+          "4": "Pour en avoir le cœur net, vous lancez une pièce sur l'objet dans l'espoir de le retourner. Elle coule à côté, la deuxième aussi, puis la troisième. Une villageoise qui passait vous remercie, très sérieuse, pour votre générosité envers l'oasis.",
+          "5": "Un noble arrivé de la Vallée des Rois jette sa pièce par-dessus votre épaule, sans vous accorder un regard. Elle rebondit sur votre crâne avant de tomber dans le puits. Le noble ferme les yeux pour faire son vœu, puis repart sans un mot d'excuse.",
+          "6": "Votre chauve-souris s'engouffre dans le puits, et une nuée de chauves-souris qui dormaient entre les pierres en jaillit aussitôt. Elles tourbillonnent autour de votre tête, et vous reculez d'un bond, les bras sur le visage, pendant que la vôtre revient se poser sur votre épaule.",
+          "7": "Depuis le seuil de la Gorgée Brûlante, l'aubergiste vous reconnaît : à sa table, les voyageurs parlent de vos vols. Il traverse la place, s'accoude à la margelle à côté de vous et vous fait la conversation sans vous quitter des yeux, jusqu'à ce que vous renonciez au puits.",
+          "8": "En vous rejoignant, votre familier heurte la margelle. Sous le choc, une pierre se descelle et tombe dans le puits avec un grand plouf. Les villageois accourent, et vous payez de quoi refaire la margelle."
         }
       },
       "goDown": {
+        "text": "Descendre dans le puits.",
         "outcomes": {
-          "0": "Vous vous blessez grièvement lors de la descente et restez un moment bloqué au fond avant que quelqu'un ne vous retrouve.",
-          "1": "Vous arrivez en bas sans souci et récupérez l'objet.",
-          "2": "Vous sautez dans le puits mais n'y trouvez rien. Vous remontez donc bredouille.",
-          "3": "Une fois en bas, vous découvrez une grande quantité de pièces d'or que vous récupérez avec joie."
-        },
-        "text": "Tenter de descendre pour récupérer l'objet."
+          "0": "Vous calez la manivelle du treuil avec une pierre, enjambez la margelle et descendez le long de la corde du seau, les pieds contre la paroi. Arrivé à l'eau, vous plongez et refermez la main sur l'objet qui brillait. Vous remontez trempé, votre trouvaille serrée dans le poing.",
+          "1": "Vous enjambez la margelle et sautez dans le puits, les pieds en avant. Votre plongeon soulève la vase du fond, et l'eau devient si trouble que vous n'y voyez plus rien. Vous tâtonnez un moment à l'aveugle, puis remontez bredouille en vous agrippant aux pierres de la paroi, trempé jusqu'aux os.",
+          "2": "Vous descendez en vous agrippant aux pierres de la paroi, puis plongez. Au fond, vous refermez la main sur l'objet qui brillait : une grosse pièce d'or, jetée par un noble plus généreux que les autres. Vous remontez sur la place en la serrant dans votre poing, en espérant que personne ne vous a vu.",
+          "3": "Vous vous suspendez à la corde du seau, mais la manivelle du treuil se met à tourner, et vous filez vers le fond. Quand la corde est toute déroulée, la secousse vous l'arrache des mains : vous tombez dans l'eau en heurtant la paroi. Trop endolori pour remonter, vous restez des heures cramponné aux pierres, jusqu'à ce qu'une villageoise venue puiser vous hisse au treuil.",
+          "4": "Vous vous suspendez à la corde du seau, mais la manivelle du treuil se met à tourner, et vous filez vers le fond. Quand la corde est toute déroulée, la secousse vous fait glisser jusqu'à l'eau, les paumes en feu. Vous renoncez à plonger et remontez en vous agrippant aux pierres de la paroi, sans l'objet.",
+          "5": "Vous vous suspendez à la corde du seau, mais la manivelle du treuil se met à tourner, et vous filez vers le fond. Quand la corde est toute déroulée, vous encaissez la secousse sans lâcher prise, juste au-dessus de l'eau. Vous plongez, ramenez l'objet qui brillait et remontez d'une traite à la force des bras.",
+          "6": "Plutôt que de vous fier au vieux treuil, vous nouez une corde de votre sac à l'un de ses montants et descendez jusqu'à l'eau. Vous prenez le temps de fouiller le fond : sous l'objet qui brillait, le sable cachait une trouvaille bien plus précieuse. Vous remontez sans peine, mais le nœud s'est serré sous votre poids et refuse de se défaire, et vous laissez votre corde au puits.",
+          "7": "Vous sautez dans le puits les pieds en avant, mais votre lourde armure vous entraîne au fond comme une pierre. Vous regagnez la surface à grand-peine en vous agrippant à la paroi, et restez un long moment accroché aux pierres à cracher l'eau du puits, avant de vous hisser enfin sur la place. L'objet, lui, est resté au fond.",
+          "8": "À peine avez-vous enjambé la margelle qu'un villageois vous reconnaît : des voyageurs lui ont parlé de vos vols. Ses cris ameutent la place, et des villageois vous font redescendre en vous tirant par le col. Une petite foule vous escorte jusqu'à la sortie du village, pour que l'oasis garde ses pièces.",
+          "9": "Vous enjambez la margelle quand l'aubergiste de la Gorgée Brûlante accourt vers vous. Il a entendu vanter votre honnêteté, et il vous confie que l'objet au fond est la clef de sa cave, tombée pendant qu'il puisait de l'eau. Il tient la manivelle pendant que vous descendez la chercher, puis vous offre, dans sa salle, un repas et une chope de sa bière épicée.",
+          "10": "Vous descendez en vous agrippant aux pierres de la paroi et vous laissez glisser dans l'eau. Au fond, votre pied se pose sur un tesson de cruche, qui vous entaille la plante. Vous vous hissez hors du puits et repartez en boitant, sans avoir osé chercher l'objet plus loin.",
+          "11": "Vous remontez du puits avec l'objet qui brillait, une grosse pièce d'or, et tombez nez à nez avec un noble tout juste arrivé de la Vallée des Rois. Outré, il exige que vous la rendiez à l'oasis, et une poignée des vôtres avec, pour l'apaiser. Sous l'œil de ses gardes, vous jetez le tout au fond du puits."
+        }
       },
       "skip": {
+        "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Pas de temps à perdre ! Vous détournez le regard sans prêter la moindre attention à ceci.",
-          "1": "Vous vous éloignez du puits, mais au détour d'une ruelle, vous tombez nez à nez avec un groupe de personnes habillées de noir. Après vous être débattu avec acharnement, vous réussissez à leur échapper, mais vous vous êtes fait dépouiller."
-        },
-        "text": "Ignorer le puits."
+          "0": "Pas de temps à perdre ! Vous vous détournez du puits sans plus y penser et traversez la place.",
+          "1": "Vous laissez le puits derrière vous. Sur le seuil de la Gorgée Brûlante, l'aubergiste vous approuve : à l'entendre, chaque semaine, un voyageur se blesse en voulant repêcher ce qui brille au fond.",
+          "2": "Vous vous détournez du puits, et votre bourse rebondie attire aussitôt une bande de gamins : contre une pièce, ils descendront chercher l'objet pour vous. Vous refusez et jouez des coudes pour sortir du cercle. Quand ils se dispersent enfin, votre bourse s'est allégée.",
+          "3": "Une villageoise venue puiser de l'eau vous reconnaît au moment où vous vous détournez du puits : on lui a vanté votre droiture. Ravie de vous voir laisser les pièces de l'oasis où elles sont, elle vous tend une louche d'eau fraîche, que vous buvez avant de traverser la place.",
+          "4": "Vous vous détournez du puits, et une bande de gamins accourt pour vous proposer ses services. L'un d'eux reconnaît en vous le voleur dont parlent les voyageurs : toute la bande s'écarte, une main sur les poches, et vous traversez la place sans encombre.",
+          "5": "Vous vous détournez du puits, et une bande de gamins accourt pour vous proposer ses services. Devant votre familier, ils pilent net, puis détalent en sens inverse, et vous traversez la place sans encombre.",
+          "6": "Votre familier n'a pas votre sagesse : il saute sur la margelle et se laisse tomber dans le puits. Il barbote au fond en battant des ailes, mais le puits est trop étroit pour qu'il reprenne son envol. Vous le remontez dans le seau, et il secoue ses plumes trempées sur vous."
+        }
       },
       "useBucket": {
+        "text": "Repêcher l'objet avec le seau.",
         "outcomes": {
-          "0": "Après une heure de tentatives, vous obtenez enfin cet objet, qui se révèle être en réalité un simple bout de ferraille.",
-          "1": "Concentré sur votre objectif, vous ne vous rendez pas compte qu'un jeune du village vous attrape, et vous fait tomber dans le puits. Sonné, vous ne vous réveillez que plusieurs minutes plus tard.",
-          "2": "Rapidement, vous récupérez l'argent qui se trouvait au fond du puits."
-        },
-        "text": "Tenter d'attraper l'objet avec le seau du puits."
-      }
-    },
-    "text": "En arrivant dans un petit village, vous remarquez un puits avec un petit objet brillant au fond."
-  },
-  "28": {
-    "possibilities": {
-      "accept": {
-        "outcomes": {
-          "0": "Vous les rejoignez... et perdez 3 heures à assister à une cérémonie religieuse.",
-          "1": "Vous les rejoignez... mais vous décidez de repartir au bout de 30 minutes, vous rendant compte qu'il vous reste une princesse à sauver et que vous n'avez pas plus de temps à consacrer à votre foi.",
-          "2": "Remarquant votre manque de sensibilité face à leurs discours, le groupe commence à se montrer agressif ! Vous mettez plusieurs minutes à vous en échapper, non sans avoir reçu quelques coups.",
-          "3": "Vous les rejoignez puis repartez aussi vite en volant un objet qui pourra vous être utile."
-        },
-        "text": "Accepter de la rejoindre."
-      },
-      "deny": {
-        "outcomes": {
-          "0": "Vous coupez court à tout dialogue et continuez votre route.",
-          "1": "Le groupe se montre rapidement agressif face à votre refus. Finalement, vous vous retrouvez contraint de les écouter palabrer pendant de longues minutes afin d'éviter de prendre plus de coups."
-        },
-        "text": "Refuser gentiment la proposition."
-      },
-      "end": {
-        "outcomes": {
-          "0": "Face à votre béatitude, le groupe se lasse rapidement et part à la rencontre d'un autre passant."
+          "0": "Vous laissez filer le seau jusqu'au fond, puis agitez la corde pour le coucher sur le sable et y faire entrer l'objet. Vous y passez plus longtemps que prévu avant de le voir enfin remonter, au milieu de la vase : ce n'est qu'une rondelle de fer-blanc, qu'un noble un peu radin a dû jeter à la place d'une pièce.",
+          "1": "Vous laissez filer le seau jusqu'au fond, et d'un coup de corde, vous le couchez juste sous l'objet. Il remonte ruisselant : l'objet n'est qu'une pièce d'or plus neuve que les autres. Vous l'empochez avant qu'un villageois ne s'en aperçoive.",
+          "2": "Vous guidez le seau vers l'objet, penché sur la margelle, quand un gamin qui court après un autre vous heurte de plein fouet. Vous basculez dans le puits et frappez l'eau à plat ventre. Sonné, vous remontez à grand-peine en vous agrippant aux pierres de la paroi, sous les excuses du gamin.",
+          "3": "D'un coup de corde, vous couchez le seau au fond, et il se remplit de sable mouillé. Il pèse bien plus lourd que prévu : La manivelle vous échappe des mains, tourne à toute vitesse et vous frappe au menton avant que le seau ne retombe au fond.",
+          "4": "D'un coup de corde, vous couchez le seau au fond, puis le remontez à grands tours de manivelle, les bras tremblants sous le poids du sable mouillé. Vous le videz sur la margelle : l'objet n'y est pas. Vous rejetez le sable au puits et renoncez.",
+          "5": "D'un coup de corde, vous couchez le seau au fond et le remontez d'une traite, lourd de sable mouillé. Vous le videz sur la margelle et en tirez l'objet qui brillait.",
+          "6": "Vous installez votre poulpe dans le seau et le descendez jusqu'à l'eau. Quand vous remontez le seau, votre poulpe s'y cramponne, l'objet qui brillait serré dans un bras. Il ne lâche son trésor qu'en échange d'une bonne part de votre repas.",
+          "7": "Vous laissez filer le seau quand une villageoise venue puiser de l'eau vous reconnaît : elle a entendu parler de vos larcins. Elle vous écarte de la manivelle, remonte le seau vide et reste plantée devant le puits jusqu'à ce que vous vous éloigniez.",
+          "8": "Un gamin du village vous propose de descendre chercher l'objet à votre place, contre quelques pièces. Vous le payez, il s'assoit dans le seau, et vous le descendez à la manivelle jusqu'à l'eau. Il plonge et remonte l'objet qui brillait, puis vous le remet une fois hissé sur la margelle."
         }
       }
+    }
+  },
+  "28": {
+    "text": "Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte voisine, le chef d'une troupe d'Annonciateurs crie aux passants qu'une des îles qui reviennent chaque semaine au large finira par s'écraser sur la côte. L'un de ses compagnons descend jusqu'aux planches et vous invite à rejoindre leur cause.",
+    "introVariants": {
+      "amulet": "Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte voisine, le chef d'une troupe d'Annonciateurs crie aux passants qu'une des îles qui reviennent chaque semaine au large finira par s'écraser sur la côte. L'un de ses compagnons descend jusqu'aux planches et vous invite à rejoindre leur cause. Il désigne l'amulette de la troupe, toujours pendue à votre cou."
     },
-    "text": "Pendant votre périple, un groupe d'hommes \"prêchant la parole des dieux\" vous invite à rejoindre leur cause."
+    "possibilities": {
+      "accept": {
+        "text": "Rejoindre leur cause.",
+        "outcomes": {
+          "0": "Vous montez sur la butte, et le chef vous fait asseoir près de lui pour vous expliquer ses calculs : les marées, les vents, le jour où une île s'écrasera sur la côte. Il avoue avoir dû repousser ce jour bien des fois, et vous détaille chacune de ses erreurs. Quand il se tait enfin, des heures ont passé.",
+          "1": "Vous suivez le compagnon sur la butte, où l'on vous confie la pancarte de la troupe, ornée d'une île qui s'écrase sur un village. Vous la brandissez un moment face aux passants, puis vous vous rappelez qu'une princesse attend toujours son champion, et qu'elle n'épousera pas un prophète de malheur. Vous rendez la pancarte et reprenez la route.",
+          "2": "Vous rejoignez la troupe sur sa butte, mais quand le chef annonce que l'île de cette semaine sera la bonne, un rire vous échappe. Vexés, ses compagnons vous chassent de la butte. En descendant, vous glissez et roulez jusque dans la boue, couvert d'écorchures. Le temps de vous en extraire, la troupe a repris ses annonces sans vous.",
+          "3": "Pour fêter votre arrivée, la troupe partage ses provisions sur la butte : du pain noir et une soupe de cresson cueilli dans le marais. Vous mangez de bon appétit pendant que le chef vous détaille la catastrophe à venir.",
+          "4": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Au milieu des planches, son poids vous déséquilibre, et vous basculez avec elle dans la boue. Elle vous retombe sur le pied, et il faut toute la troupe pour vous dégager.",
+          "5": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Vous la portez sur l'épaule jusqu'au bout des planches, en serrant les dents à chaque pas sur le bois glissant. Sur la terre ferme, la troupe vous remercie, et vous repartez l'épaule meurtrie.",
+          "6": "Les Annonciateurs lèvent le camp, et le chef vous confie leur cloche d'alarme, une cloche de bronze grosse comme un seau, que deux d'entre eux portent d'ordinaire sur une perche. Vous la hissez seul sur votre épaule et filez jusqu'au bout des planches sans ralentir. Ébahi, le chef jure n'avoir jamais vu la cloche avancer aussi vite et vous paie sur leur caisse des dons.",
+          "7": "Le chef vous accueille parmi les siens et vous passe au cou l'amulette de la troupe, censée protéger de la chute des îles, contre une obole pour la cause. En reprenant la route, vous l'examinez : un simple caillou percé, pendu à un cordon.",
+          "8": "Le chef remarque vos vêtements fins et vous réserve l'amulette des grands donateurs, contre une obole à la hauteur de votre bourse. En reprenant la route, vous l'examinez : un caillou percé, peint en doré et pendu à un cordon de soie.",
+          "9": "Le chef reconnaît l'amulette à votre cou et vous accueille comme l'un des leurs. Il vous fait asseoir au premier rang pour son annonce, puis vous réclame la cotisation des membres, due à chaque passage. Vous la réglez avant de reprendre la route.",
+          "10": "Le chef devine que vous débutez sur les routes. Il vous décrit les îles du large, leurs bêtes, leurs brumes et le fracas de leur chute, avec tant de conviction que vous en tremblez. Vous restez un moment sur la butte, les yeux rivés sur l'horizon, avant d'oser repartir.",
+          "11": "Le chef remarque vos cicatrices et vous croit revenu des îles. Il vous demande si elles se rapprochent. Vous lui répondez qu'elles repartent chaque semaine, et un silence gêné tombe sur la troupe. Le chef se reprend vite : il annonce aux passants que la catastrophe n'est que repoussée, et vous remercie de la nouvelle avec un objet tiré de leur caisse des dons.",
+          "12": "Le chef vous reconnaît : il a entendu parler de votre droiture. Il vous prend à l'écart et vous avoue, à voix basse, qu'il ne croit plus guère à sa catastrophe, mais que ses compagnons n'ont que lui. Vous l'écoutez longuement, et il retourne vers sa troupe un peu soulagé, prêt à annoncer la prochaine date.",
+          "13": "Pour fêter votre arrivée, la troupe fait chauffer une soupe de cresson cueilli dans le marais. Elle manque de goût : vous y ajoutez quelques herbes trouvées au bord des planches et une pincée de vos épices. Tout le monde se ressert, et le chef vous jure que la catastrophe peut bien attendre la fin du repas.",
+          "14": "Le chef aperçoit votre alien et en reste bouche bée : voilà enfin une créature tombée des îles, la preuve qu'il attendait. Il vous fait monter près de lui pour montrer la bête aux passants. Les voyageurs s'attroupent, les dons affluent, et il vous en laisse une part en vous suppliant de revenir.",
+          "15": "Vous passez un moment parmi les Annonciateurs, puis reprenez la route. Plus loin, votre raton laveur vous rattrape, un objet dans la gueule : il a dû le prendre dans leur caisse des dons pendant que le chef vous accueillait. Vous gardez l'objet sans vous retourner."
+        }
+      },
+      "deny": {
+        "text": "Refuser poliment.",
+        "outcomes": {
+          "0": "Vous déclinez poliment et poursuivez votre chemin sur les planches. Du haut de sa butte, le chef vous prédit que vous le regretterez.",
+          "1": "Vous déclinez poliment, mais la troupe lève le camp au même moment et s'engage sur les planches devant vous, cloche en tête. Impossible de la doubler sans finir dans la boue : vous la suivez à son pas jusqu'au bout des planches, et le compagnon qui vous a abordé en profite pour vous réciter tous les signes de la catastrophe.",
+          "2": "Vous déclinez poliment, et le compagnon n'insiste pas. Il vous conseille seulement, le jour venu, de courir vers le Mont Célestrum, le seul endroit que les îles n'atteindront pas, puis remonte sur la butte.",
+          "3": "Vous déclinez poliment, mais la troupe s'engage sur les planches devant vous, à petits pas. Pressé, vous tentez de la doubler d'un bond. Votre pied glisse sur le bord des planches, et vous voilà dans la boue jusqu'aux genoux, sous les rires des Annonciateurs. Il vous faut un moment pour vous en tirer.",
+          "4": "Vous déclinez poliment, mais du haut de sa butte, le chef vous reconnaît. Il interrompt son annonce pour vous montrer du doigt : si même les voleurs courent les routes, la catastrophe est proche. Ses compagnons se serrent autour de leur caisse des dons jusqu'à ce que vous ayez quitté les planches.",
+          "5": "Vous déclinez poliment. Le compagnon, qui a remarqué votre bourse rebondie, accepte votre refus avec un grand sourire et vous serre longuement la main pour vous souhaiter bonne route. Plus loin, il vous manque une bonne poignée de pièces : il a dû se servir pendant qu'il vous tenait la main.",
+          "6": "Vous déclinez poliment. Au même instant, votre familier s'envole au-dessus du marais, et le chef y voit aussitôt un signe : les bêtes fuient avant la catastrophe. Pendant qu'il l'annonce à toute la troupe, vous reprenez la route, et votre familier vous rejoint un peu plus loin.",
+          "7": "Vous déclinez poliment et ôtez l'amulette de la troupe pour la rendre au compagnon. Il la reprend, déçu, et la range avec les autres."
+        }
+      },
+      "end": {
+        "outcomes": {
+          "0": "Vous restez planté sur les planches sans répondre, pendant que le compagnon vous détaille la catastrophe. Faute de réponse, il finit par se lasser et remonte sur la butte attendre le prochain voyageur.",
+          "1": "Vous fixez la butte sans un mot, l'air hagard. Les Annonciateurs vous croient frappé par une vision de la catastrophe : ils vous font asseoir parmi eux et vous servent une tisane brûlante, en attendant que vous racontiez ce que vous avez vu. Vous finissez la tisane et repartez sans rien dire.",
+          "2": "Pour ne pas avoir à leur répondre, vous quittez les planches et coupez à travers les roseaux. Mais tous les roseaux se ressemblent, et il vous faut des heures pour retrouver la route.",
+          "3": "Pour vous amuser, vous montrez l'horizon en criant qu'une île arrive. Les Annonciateurs se ruent au sommet de la butte, puis comprennent la farce. Trop lent pour fuir sur les planches glissantes, vous êtes rattrapé et poussé dans la boue, le genou écorché contre le bord d'une planche. Vous mettez un moment à en sortir sous leurs reproches.",
+          "4": "Pour vous amuser, vous montrez l'horizon en criant qu'une île arrive. Les Annonciateurs se ruent au sommet de la butte en sonnant leur cloche. Le temps qu'ils comprennent la farce, vous êtes déjà au bout des planches, poursuivi par leurs cris.",
+          "5": "Fatigué, vous vous asseyez au bord des planches pendant que le chef parle, et sa voix monotone finit par vous endormir. À votre réveil, la troupe est partie, et sa cloche sonne au loin.",
+          "6": "Pendant que vous restez muet, votre familier s'avance sur les planches, qui s'enfoncent dans la boue sous son poids. Pour le chef, c'est un signe : la terre cède déjà. La troupe se rue au sommet de la butte, et il vous faut un long moment pour aider votre familier à sortir de la boue.",
+          "7": "Pendant que vous hésitez, votre fantôme flotte jusqu'au compagnon et passe au travers de lui. L'homme hurle, et le chef y voit l'âme d'une victime de la catastrophe, revenue les prévenir. La troupe vous tend une poignée de pièces tirées de sa caisse des dons pour que vous emmeniez votre fantôme loin d'ici.",
+          "8": "Pendant que vous restez muet, le chef vous reconnaît et met sa troupe en garde contre vous. Ses compagnons se serrent autour de leur caisse des dons, et plus personne ne surveille le sac qu'un voyageur a posé au pied de la butte : vous y prenez un objet et filez par les planches.",
+          "9": "Pendant que vous hésitez, le cordon de votre amulette cède, et le caillou tombe entre deux planches, dans la boue. Le compagnon soupire : il vous en vendrait volontiers une autre."
+        }
+      }
+    }
   },
   "29": {
+    "text": "Sur La Dune, le vent chaud de la Vallée des Rois vous brûle le visage, et le sable renvoie la chaleur du soleil. Au milieu d'une montée, vos jambes deviennent lourdes, et vous devez vous arrêter. En contrebas, la mer scintille, mais son eau est salée. Un peu plus loin, au sommet d'une crête, un pin tordu par le vent offre la seule ombre en vue.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Vous restez à votre place, en plein soleil pendant une quinzaine de minutes, puis vous écroulez.",
-          "1": "Vous décidez de puiser dans vos réserves et continuez votre route pour ne pas perdre de temps."
+          "0": "Vous restez planté en plein soleil, sans vous décider, jusqu'à ce que vos jambes se dérobent sous vous. Vous vous effondrez face contre le sable brûlant.",
+          "1": "Vous puisez dans vos dernières forces et reprenez la marche, un pas après l'autre, sans vous arrêter.",
+          "2": "Au loin, un lac scintille soudain au pied des dunes. Vous marchez vers lui un long moment, mais il recule à chaque pas, puis s'efface : ce n'était qu'un mirage.",
+          "3": "N'y tenant plus, vous dévalez la dune et vous jetez tout habillé dans la mer. L'eau vous rafraîchit d'un coup, mais une fois sec, vous avez la peau qui gratte et des habits raidis par le sel.",
+          "4": "Fatigué, vous vous asseyez dans le sable pour réfléchir, et vous vous endormez aussitôt, la tête sur les genoux. Vous ne vous réveillez que des heures plus tard."
         }
       },
       "restHere": {
+        "text": "Se reposer sur place.",
         "outcomes": {
-          "0": "Vous vous reposez. Cependant, le sol est très inconfortable.",
-          "1": "Vous vous reposez. Après votre bonne sieste, vous repartez plus motivé que jamais."
-        },
-        "text": "Se reposer sur place."
+          "0": "Vous vous laissez tomber sur le sable, mais il vous brûle à travers vos vêtements. Vous vous tournez et vous retournez des heures sans trouver le sommeil, et vous repartez aussi fatigué qu'avant.",
+          "1": "Vous vous couchez sur le flanc de la dune, un bras sur les yeux, et vous vous endormez malgré la chaleur. Vous vous réveillez des heures plus tard, reposé, et vous repartez d'un bon pas.",
+          "2": "Vous vous allongez là où vous êtes et vous endormez aussitôt. Pendant votre sieste, le vent de la Vallée des Rois vous recouvre peu à peu de sable : vous vous réveillez à moitié enseveli, avec des grains jusque dans les oreilles.",
+          "3": "Vous vous allongez en plein soleil, sans même vous couvrir la tête, et vous vous endormez. Vous vous réveillez rouge comme une écrevisse, le front et le nez brûlants.",
+          "4": "Habitué des longues traversées, vous grattez la couche de sable brûlant jusqu'au sable frais du dessous. Vous vous y allongez, le visage couvert de votre manche, et vous y faites un bon somme avant de repartir.",
+          "5": "Trop épuisé pour retirer votre lourde armure, vous vous allongez tout équipé. Au soleil, elle chauffe comme un four, et vous vous réveillez en nage, la peau rougie partout où le métal la touche.",
+          "6": "Vous tirez de votre sac un morceau de tissu et vous vous en couvrez la tête avant de vous allonger. Le visage à l'abri du soleil, vous dormez enfin, et vous repartez reposé.",
+          "7": "Votre familier reste debout près de vous, immobile, et vous vous allongez dans son ombre. Vous dormez un bon moment, puis vous le remerciez d'une caresse avant de repartir."
+        }
       },
       "restTree": {
+        "text": "S'abriter sous un arbre.",
         "outcomes": {
-          "0": "Vous voyez une zone d'ombre sous les arbres, et décidez d'y aller. Après une petite heure de sommeil, vous repartez et continuez votre route.",
-          "1": "Vous vous dirigez vers une zone ombragée, où vous vous reposez. Mais, à votre réveil, vous remarquez que vous vous êtes fait dépouiller de vos affaires."
-        },
-        "text": "Se reposer au pied d'un arbre."
+          "0": "Vous vous traînez jusqu'au pin et vous vous adossez à son tronc, dans son ombre étroite. Vous vous y assoupissez un moment, et vous repartez les jambes plus légères.",
+          "1": "Arrivé au pin, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous vous lancez à sa poursuite, mais vous peinez dans le sable mou, et il disparaît derrière une crête. Vous revenez au pin, la bourse allégée.",
+          "2": "Arrivé au pin, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous le poursuivez dans le sable mou, assez vite pour l'inquiéter : pour vous ralentir, il jette derrière lui une partie de son butin, que vous ramassez dans ses traces.",
+          "3": "Arrivé au pin, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous le rattrapez en quelques foulées, avant la crête suivante, et l'empoignez par son sac. Il s'en dégage, vous jette vos pièces et s'enfuit vers la mer. Dans le sac, vous trouvez un objet, sans doute volé à un autre dormeur.",
+          "4": "Vous gagnez le pin. À son pied, des pommes de pin ouvertes par la chaleur ont lâché leurs pignons dans le sable. Assis à l'ombre, vous en croquez une poignée en reprenant des forces, puis vous en remplissez une poche pour la route.",
+          "5": "Sous le pin, un pêcheur somnole déjà contre le tronc, son panier de poissons à ses pieds. Il ouvre les yeux à votre approche et vous reconnaît : on lui a raconté que vous portiez secours aux voyageurs en difficulté. Il vous fait une place à l'ombre et vous tend sa gourde. Vous le remerciez, et vous bavardez un moment avant de reprendre la route.",
+          "6": "Sous le pin, un pêcheur somnole déjà contre le tronc, son panier de poissons à ses pieds. Il ouvre un œil et vous reconnaît : on l'a prévenu contre vos larcins. Il serre son panier contre lui et va s'asseoir en plein soleil, plutôt que de partager l'ombre avec vous. Vous avez l'ombre pour vous seul, et vous vous y reposez un moment sous son regard noir.",
+          "7": "Votre familier vous devance sous le pin et s'affale de tout son long dans son ombre étroite. Il n'en laisse pas un coin pour vous, et rien ne le fait bouger. Vous attendez un long moment en plein soleil qu'il ait fini sa sieste."
+        }
       },
       "searchWater": {
+        "text": "Chercher de l'eau.",
         "outcomes": {
-          "0": "Vous vous rappelez être passé près d'un lac, vous vous y dirigez donc. Une fois arrivé, vous profitez d'une baignade qui vous fait un grand bien. Vous êtes désormais rafraichi et en meilleure forme pour continuer votre périple à travers le pays.",
-          "1": "Vous vous rappelez être passé près d'un lac, vous vous y dirigez donc. Sur le chemin vous trouvez un item qui vous sera sûrement utile. Une fois arrivé, vous profitez d'une baignade qui vous fait un grand bien. Vous êtes désormais rafraichi et en meilleure forme pour continuer votre périple à travers le pays.",
-          "2": "Vous cherchez un point d'eau en vain... A cause de cette fatigue, vous faites un malaise."
-        },
-        "text": "Chercher un point d'eau aux alentours."
+          "0": "Vous longez la plage jusqu'à l'embouchure de la Vacarme, plus loin que vous ne pensiez. Un peu en amont, son eau n'a plus le goût du sel : vous buvez à longs traits, puis vous vous trempez dans l'eau calme du bord, à l'écart du courant. Rafraîchi, vous reprenez votre traversée.",
+          "1": "En longeant la plage vers l'embouchure de la Vacarme, vous suivez la ligne d'algues et de bois flotté que la mer laisse sur le sable. Un objet rejeté par les vagues y attire votre regard : vous l'emportez. Plus loin, vous buvez l'eau douce de la rivière et vous vous y rafraîchissez.",
+          "2": "Vous errez de creux en creux entre les dunes, en quête d'une source, sans trouver une goutte d'eau douce. La chaleur finit par avoir raison de vous : vous vous effondrez dans le sable et ne rouvrez les yeux que des heures plus tard.",
+          "3": "Vous coupez à travers la plage vers l'embouchure de la Vacarme. Près de la rive, le sable gorgé d'eau cède sous vos pieds : des sables mouvants. Vous n'avez pas la force de dégager vos jambes, et plus vous vous débattez, plus ils vous aspirent. Il vous faut attendre des heures qu'un pêcheur passe et vous tire de là avec sa perche. Couvert de vase, vous remontez la rive jusqu'à l'eau douce et buvez enfin.",
+          "4": "Pressé de boire, vous filez droit vers l'embouchure de la Vacarme. Près de la rive, le sable gorgé d'eau cède sous vos pieds, et vous vous enfoncez jusqu'aux genoux dans des sables mouvants. Il vous faut un long moment pour vous en arracher, une jambe après l'autre, avant de remonter la rive pour boire enfin l'eau douce.",
+          "5": "Vous suivez la plage jusqu'à l'embouchure de la Vacarme. Près de la rive, le sable gorgé d'eau se dérobe sous votre pied : des sables mouvants. Vous vous en arrachez d'un seul élan, avant qu'ils vous aspirent, et vous remontez la rivière par la terre ferme jusqu'à son eau douce, où vous étanchez votre soif.",
+          "6": "Votre familier flaire l'air, puis part au trot entre les dunes. Vous le suivez jusqu'à une touffe de roseaux, dans un creux entre deux dunes : une source y suinte du sable. Vous y buvez à tour de rôle, et vous le félicitez d'une caresse.",
+          "7": "Votre familier s'envole, tourne au-dessus des dunes, puis file le long de la plage en revenant sans cesse vers vous. Vous le suivez jusqu'à la Vacarme et remontez un peu son cours, là où l'eau n'a plus le goût du sel. Vous y buvez, et il vient se désaltérer à côté de vous.",
+          "8": "Vous grimpez sur le dos de votre familier, qui vous porte à travers les dunes jusqu'à la Vacarme, un peu en amont de la mer, là où son eau est douce. Vous buvez côte à côte, vous dans le creux de vos mains, lui à même la rivière.",
+          "9": "Vous avez traversé assez de déserts pour savoir où chercher : l'eau douce se cache sous le sable, derrière la première rangée de dunes. Vous creusez au pied de l'une d'elles, et de l'eau claire finit par suinter au fond du trou. Vous y buvez tout votre soûl.",
+          "10": "Assoiffé, vous dévalez la dune et buvez l'eau de la mer à grandes gorgées, au cas où elle serait moins salée qu'on le dit. Elle ne l'est pas : la gorge en feu, vous restez un moment assis au bord de l'eau, nauséeux, plus assoiffé qu'avant.",
+          "11": "Vous gagnez l'embouchure de la Vacarme, où des pêcheurs réparent leurs filets. Ils vous reconnaissent : ils ont entendu parler des services que vous rendez sur les routes. Ils vous font asseoir à l'ombre de leur barque retournée et vous servent de l'eau fraîche avec un poisson grillé. Vous les remerciez avant de repartir.",
+          "12": "Entre deux dunes, vous croisez un porteur d'eau et son âne, chargé d'outres pleines. Il vend son eau à la gourde aux voyageurs de La Dune, et vous lui en achetez une, que vous videz sans reprendre votre souffle.",
+          "13": "Entre deux dunes, vous croisez un porteur d'eau et son âne, chargé d'outres pleines. Il entend tinter votre bourse, et son eau devient aussitôt la plus chère du royaume. Vous lui payez une gourde en grinçant des dents, et vous la videz d'un trait.",
+          "14": "Avant de vous lancer entre les dunes, vous fouillez votre sac : tout au fond roule une fiole d'eau purifiée. Vous la buvez jusqu'à la dernière goutte, et votre soif s'apaise aussitôt. Inutile de chercher plus loin.",
+          "15": "Vous gagnez l'embouchure de la Vacarme et vous avancez dans la rivière jusqu'à la taille pour vous rafraîchir. Le courant vous fait perdre pied et vous emporte jusqu'à la mer. Vous avez bu plus d'eau salée que d'eau douce quand une vague vous rejette enfin sur la plage, sonné et le corps endolori."
+        }
       }
-    },
-    "text": "Les températures dépassant les 30°C depuis plusieurs jours vous accablent. Alors que vos forces commencent à faiblir, incapable de continuer votre route, vous réfléchissez à une stratégie à suivre..."
+    }
   },
   "3": {
     "text": "Sur la Route des Merveilles, entre les étals des marchands ambulants et les échoppes en ruine, votre pied heurte un petit coffret à demi enfoui dans le sable. Ses ferrures sont rouillées, et un lourd cadenas le garde fermé.",
@@ -1392,167 +1501,296 @@
     }
   },
   "31": {
+    "text": "Le Chemin du Dédale serpente entre de vieux murets envahis de buissons, restes d'un labyrinthe oublié. Un bruit de galop monte au loin, derrière vous. Vous vous retournez : un chevalier en armure noire débouche du virage que vous venez de passer, lancé à pleine allure. Son bouclier, noir lui aussi, ne porte aucun blason.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Le chevalier passe sans prêter attention à vous. Vous continuez votre route paisiblement."
+          "0": "Vous regardez le chevalier approcher sans bouger du bord du chemin. Il passe sans vous prêter attention, et vous reprenez paisiblement votre route dans la poussière qu'il laisse derrière lui.",
+          "1": "Vous restez planté au milieu du chemin, les yeux rivés sur le cheval qui grossit à vue d'œil. Le chevalier le détourne au dernier moment, si près que sa botte vous frôle, et poursuit sa route en secouant la tête. Vos jambes mettent un moment à cesser de trembler.",
+          "2": "Curieux, vous regardez le chevalier s'éloigner : au virage suivant, il quitte le chemin pour s'enfoncer entre les vieux murets. Vous suivez les traces de ses sabots jusqu'à ce qu'elles se perdent sur la pierre, puis mettez plus longtemps que prévu à retrouver le chemin dans ce dédale.",
+          "3": "Ce bouclier noir sans blason, vous en avez entendu parler dans bien des auberges : on appelle son porteur le Chevalier sans Blason, et personne ne sait qui se cache sous son armure. Le temps d'y penser, il vous a déjà dépassé.",
+          "4": "Pendant que vous regardez le chevalier approcher, votre familier se plante au milieu du chemin. Le cheval pile devant lui et refuse d'avancer d'un pas. Le chevalier doit mettre pied à terre et le mener par la bride, en rasant le muret le plus loin possible de votre bête."
         }
       },
       "hide": {
+        "text": "Se cacher dans un buisson.",
         "outcomes": {
-          "0": "Vous sautez dans le buisson juste à temps. Ce cavalier ténébreux allait vous bousculer... Vous vous remettez de vos émotions et partez.",
-          "1": "Vous vous jetez dans le buisson. Cependant, vous n'aviez pas remarqué que c'était en fait des ronces...",
-          "2": "Après avoir sauté dans le buisson, vous regardez passer ce mystérieux chevalier et voyez un objet tomber de sa sacoche. Vous le récupérez."
-        },
-        "text": "Se cacher dans un buisson au bord de la route."
+          "0": "Vous plongez dans un buisson, au pied d'un muret. Un instant plus tard, le chevalier passe dans un fracas de sabots, à l'endroit exact où vous vous teniez. Vous attendez que le bruit s'éloigne pour reprendre votre route, le cœur battant.",
+          "1": "Vous vous jetez dans le premier buisson venu : ce sont des ronces. Le chevalier passe au galop sans vous voir, et vous vous extirpez à grand-peine des épines, les bras et le visage couverts d'égratignures.",
+          "2": "Caché dans un buisson, vous regardez passer le chevalier. Un objet glisse de sa sacoche mal fermée et tombe sur le chemin, mais il ne remarque rien. Le temps de sortir de votre cachette, il a déjà disparu au virage suivant : vous gardez l'objet.",
+          "3": "Vous vous jetez dans le premier buisson venu : ce sont des ronces. Leurs épines vous griffent les mains pendant que le chevalier passe au galop, et vous en ressortez avec quelques égratignures.",
+          "4": "Vous vous jetez dans le premier buisson venu : ce sont des ronces, mais leurs épines glissent sur votre armure. Vous regardez tranquillement le chevalier passer au galop, puis vous dégagez sans une égratignure.",
+          "5": "Depuis votre buisson, vous voyez le chevalier s'arrêter au virage suivant, près d'un homme aux gants gris assis sur un muret, qui paraît l'attendre. L'homme lui tend une lettre cachetée. Le chevalier la froisse sans l'ouvrir et repart au galop, pendant que l'homme disparaît entre les vieux murets. Vous attendez un moment avant de quitter votre cachette.",
+          "6": "Vous plongez dans un buisson, mais vos pieds restent bien visibles. Amusé, le chevalier s'arrête à votre hauteur et vous explique, comme à un novice, qu'un voyageur caché au bord d'une route passe vite pour un détrousseur. Avant de repartir au galop, il vous lance un morceau de pain, que vous mangez en reprenant votre route.",
+          "7": "Vous vous accroupissez derrière un buisson, et votre familier vient s'y tasser à côté de vous : le buisson ne lui cache même pas les pattes. Le chevalier ralentit en passant, contemple la bête un instant, puis vous salue d'un signe de tête par-dessus le feuillage.",
+          "8": "Vous plongez dans un buisson de tout le poids de votre lourde armure. Le vieux muret qui se trouve derrière cède sous le choc, et vous roulez avec ses pierres dans une ancienne allée du labyrinthe. Quand vous regagnez le chemin, sonné, le chevalier est déjà loin."
+        }
       },
       "keepGoing": {
+        "text": "Continuer votre route.",
         "outcomes": {
-          "0": "Le chevalier vous rentre dedans à pleine vitesse. Vous volez sur 5 mètres avant de vous écraser au sol. Le chevalier n'est déjà plus là : il ne reste qu'un nuage de poussière...",
-          "1": "Arrivé à votre hauteur, le chevalier voit votre difficulté à avancer sous ce soleil de plomb. Il vous offre un peu d'eau de sa gourde et poursuit sa route.",
-          "2": "Le chevalier vous rattrape et vous demande son chemin. Vous lui indiquez une route et continuez votre périple."
-        },
-        "text": "Continuer votre route normalement."
+          "0": "Vous continuez votre route sans presser le pas. Quand le chevalier vous double, vous vous écartez trop lentement : son cheval vous bouscule au passage, et vous tombez contre un muret, la tête la première. Le temps de vous relever, sonné et couvert de bleus, il ne reste de lui qu'un nuage de poussière. Il ne vous a sans doute pas vu tomber.",
+          "1": "Le chevalier ralentit en arrivant à votre hauteur, mais la poussière de son galop vous fait tousser. Navré, il vous tend sa gourde, attend que vous ayez bu et repart au galop.",
+          "2": "Le chevalier ralentit à votre hauteur et vous demande le chemin de Boug-Coton, que les anciennes allées du labyrinthe rendent difficile à suivre. Vous le lui indiquez, et il vous remercie d'un signe de tête avant de repartir au galop.",
+          "3": "Vous continuez votre route au milieu du chemin. Quand le chevalier vous double, vous vous jetez de côté juste à temps, mais vous trébuchez contre un muret et tombez assis dans la poussière, les paumes écorchées.",
+          "4": "Vous continuez votre route et, d'un pas vif, vous vous rangez au bord du chemin juste avant que le chevalier vous double. Il passe dans un fracas de sabots et lève la main pour vous remercier de lui avoir laissé la place.",
+          "5": "Vous continuez votre route en tendant l'oreille. Le galop se rapproche, puis s'éloigne d'un coup : le chevalier a dû prendre une autre allée entre les vieux murets, et vous ne le revoyez pas.",
+          "6": "Le chevalier ralentit à votre hauteur et vous demande le chemin de Boug-Coton. Vous hésitez, puis lui indiquez une ancienne allée du labyrinthe, sur la gauche. Il s'y engage au galop, et vous l'entendez bientôt jurer puis faire demi-tour : l'allée était sans issue. Vous pressez le pas avant qu'il vous rattrape.",
+          "7": "Le chevalier ralentit à votre hauteur et vous demande le chemin de Boug-Coton. Vous connaissez assez le Dédale pour lui montrer un raccourci : une ancienne allée du labyrinthe qui évite plusieurs lacets. Il vous remercie de quelques pièces et s'y engage au galop.",
+          "8": "En arrivant à votre hauteur, le chevalier vous dévisage, puis pose la main sur la garde de son épée : il a entendu parler de vos vols sur les routes. Il vous dépasse au pas sans vous quitter des yeux, et ne reprend le galop qu'au virage suivant.",
+          "9": "Vous poursuivez votre route sur le dos de votre familier. Quand le chevalier vous double, votre monture se lance d'elle-même à la poursuite de son cheval. En riant, le chevalier ralentit pour qu'elle tienne son allure jusqu'au virage suivant, où elle s'arrête, essoufflée. Vous la flattez de la main avant de reprendre votre route au pas."
+        }
       },
       "wave": {
+        "text": "Lui faire signe de s'arrêter.",
         "outcomes": {
-          "0": "Ayant vu votre signe de la main, le chevalier s'arrête à vos côtés. Vous vous rendez vite compte qu'il est très sympathique. Vous discutez près d'une heure, avant de chacun reprendre route de votre côté.",
-          "1": "Le chevalier s'arrête près de vous et vous frappe violemment, vous tombez à terre, assommé. Quand vous vous réveillez, vous remarquez que vos poches sont vides...",
-          "2": "Le chevalier vous passe à côté. Il n'a sûrement pas vu votre signe ou n'a pas de temps à perdre."
-        },
-        "text": "Lui faire signe pour qu'il s'arrête."
+          "0": "Le chevalier voit votre signe, tire sur les rênes et s'arrête près de vous. Il se montre d'agréable compagnie, et vous restez à l'écouter plus longtemps que prévu : il vous parle de la Guerre des Héritiers, qui a rasé Ville Forte il y a trois siècles, comme d'une affaire de famille. Quand vous lui demandez son nom, il se tait, vous salue et repart au galop.",
+          "1": "Le chevalier s'arrête près de vous et vous reconnaît : il a entendu parler de vos larcins sur les routes. Il jette un regard aux murets, comme s'il y cherchait vos complices, et tire à demi son épée en vous ordonnant de vous écarter. Vous reculez si vite que vous trébuchez contre un muret et tombez dans les ronces. Il ne rengaine qu'une fois passé.",
+          "2": "Vous agitez le bras au bord du chemin, mais le chevalier passe sans ralentir ni tourner la tête. Il n'a sans doute pas vu votre signe, ou n'a pas de temps à perdre. Vous restez la main levée dans un nuage de poussière.",
+          "3": "Vous vous plantez au milieu du chemin en agitant les bras, et le chevalier doit tirer si fort sur les rênes que son cheval se cabre devant vous. Par réflexe, vous saisissez la bride, mais la bête vous soulève de terre et vous rejette dans la poussière, sonné. Confus, le chevalier saute de selle pour vous aider à vous relever, s'excuse et repart.",
+          "4": "Vous vous plantez au milieu du chemin en agitant les bras, et le chevalier doit tirer si fort sur les rênes que son cheval se cabre devant vous. Par réflexe, vous saisissez la bride, et la bête vous traîne sur quelques pas avant de se calmer. Le chevalier vous demande ce que vous lui vouliez : encore secoué, vous ne savez plus très bien. Il repart en haussant les épaules.",
+          "5": "Vous vous plantez au milieu du chemin en agitant les bras, et le chevalier doit tirer si fort sur les rênes que son cheval se cabre devant vous. Vous saisissez la bride et ramenez la bête sur ses quatre sabots d'un seul geste. Impressionné, le chevalier met pied à terre et vous invite à partager son repas sur un muret, avant de reprendre sa route.",
+          "6": "Le chevalier s'arrête près de vous et vous reconnaît : on lui a vanté votre droiture. Il se rend à Boug-Coton et vous propose de vous y conduire. Vous montez en croupe, et son cheval reprend le galop vers le village.",
+          "7": "Le chevalier s'arrête près de vous. Quand vous lui demandez comment ne pas vous perdre dans le Dédale, il devine que vous débutez sur les routes. Il prend un moment pour vous donner quelques conseils, puis fouille sa sacoche et vous tend un objet dont il n'a plus l'usage, avant de repartir au galop.",
+          "8": "Vous levez le bras pour faire signe au chevalier, mais votre familier s'envole aussitôt et va se poser sur son casque. Le chevalier s'arrête net et tente de le chasser d'un revers de gantelet, puis éclate de rire. Il attend que vous ayez récupéré votre compagnon pour repartir au galop.",
+          "9": "Le chevalier voit votre signe et s'arrête près de vous : sa gourde est vide, et il vous demande si vous avez de l'eau. Vous partagez la vôtre avec lui. Avant de repartir au galop, il vous remercie de quelques pièces."
+        }
       }
-    },
-    "text": "Vous entendez un bruit de galop au loin. Vous vous retournez et voyez un chevalier à l'armure noire et au blason inconnu."
+    }
   },
   "32": {
+    "text": "Dans la Forêt Du Vieillard, un cri d'homme vous fait quitter le sentier. Derrière les fourrés, dans une petite clairière, un voyageur gît près d'un abri de branches et d'un feu éteint, la cuisse en sang, incapable de se relever. D'une voix faible, il vous explique qu'il est perdu depuis des jours et qu'un sanglier vient de le charger. Son sac, bien rempli, est posé contre l'abri.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "En continuant votre route, vous décidez de vous arrêter près d'un arbre et trouvez quelques pièces d'or.",
-          "1": "Alors que vous partez hâtivement, des gens vous voient et décident de vous poursuivre. Vous courez pendant de longues minutes avant de les semer.",
-          "2": "Vous continuez votre route comme si de rien n'était.",
-          "3": "En vous éloignant vous croisez des braconniers qui vous dépouillent."
+          "0": "Vous laissez le blessé à ses gémissements et regagnez le sentier. Un peu plus loin, une bourse dépasse des feuilles mortes au pied d'un arbre, perdue sans doute par un autre voyageur égaré. Vous l'empochez sans vous retourner.",
+          "1": "Sans un mot, vous tournez les talons. Des charbonniers, alertés par les cris du blessé, vous voient vous éloigner de l'homme en sang. Croyant tenir son agresseur, ils se lancent à votre poursuite. Vous les semez entre les arbres, mais vous y perdez aussi le sentier, et il vous faut des heures pour le retrouver.",
+          "2": "Vous jetez un dernier regard au blessé, puis regagnez le sentier comme si de rien n'était.",
+          "3": "Vous tournez le dos au blessé et repartez à grands pas. Quand vous sautez un ruisseau, votre bourse mal fermée vous échappe et tombe à l'eau. Le courant disperse les pièces entre les pierres, et vous n'en repêchez qu'une partie.",
+          "4": "Vous restez figé devant la plaie, et la vue de tout ce sang vous fait tourner de l'œil. Vous revenez à vous dans les feuilles mortes, à côté du blessé, qui vous regarde d'un air navré. Des charbonniers, alertés par ses cris, sont arrivés entre-temps : ils vous font boire un peu d'eau, puis emportent le blessé.",
+          "5": "Pendant que vous hésitez, votre familier flaire le sac du blessé, en tire un morceau de viande séchée et le dévore. Trop faible pour l'en empêcher, le voyageur le regarde faire d'un air désolé. Gêné, vous lui laissez quelques pièces avant de repartir.",
+          "6": "Le blessé vous reconnaît : des voyageurs l'ont mis en garde contre vous. Pendant que vous le fixez sans rien dire, il se traîne dans les fourrés en abandonnant son sac. Vous le ramassez et en videz la bourse avant de repartir."
         }
       },
       "heal": {
+        "text": "Soigner le blessé.",
         "outcomes": {
-          "0": "Vous courez dans la forêt à la recherche de plantes médicinales. Vous en trouvez et soignez la personne. L'homme vous remercie avec quelques pièces et vous décidez de reprendre votre route.",
-          "1": "Vous décidez d'aller chercher des plantes médicinales dans la forêt. Malheureusement, vous n'arrivez pas à le soigner... Vous décidez de reprendre votre route, la tête baissée.",
-          "2": "Vous allez chercher de l'aide dans le village le plus proche. Accompagné, vous revenez vers la personne, mais votre accompagnateur décide de vous assommer. A votre réveil, vous trouvez la personne morte et vous êtes dépouillé.",
-          "3": "Vous foncez dans la ville la plus proche afin de chercher des outils pour soigner l'homme. Une fois revenu près de lui, vous le soignez : il survit et décide de vous donner une compensation pour votre courage. En repartant, vous vous rendez compte que vous vous êtes blessé en le soignant."
-        },
-        "text": "Aller chercher de quoi soigner l'homme blessé."
+          "0": "Vous fouillez un moment les sous-bois et trouvez des herbes qui arrêtent le sang. Vous les écrasez sur la plaie et serrez le tout avec une bande taillée dans la chemise du blessé. Soulagé, le voyageur vous paie de quelques pièces, et vous l'aidez à rejoindre le sentier, appuyé sur votre épaule.",
+          "1": "Vous rapportez des plantes du bord d'un ruisseau et en couvrez la plaie, mais le sang traverse chaque bandage. Vous faites ce que vous pouvez, jusqu'à ce que le blessé perde connaissance. Vous l'installez sous son abri, de l'eau à portée de main, et repartez la tête basse.",
+          "2": "Vous nettoyez la plaie à l'eau d'un ruisseau voisin. La douleur fait se débattre le blessé, et son coude vous arrive en plein nez. Une fois sa cuisse bandée, il se confond en excuses et tire de son sac quelques pièces et un objet pour se faire pardonner.",
+          "3": "Vous partez chercher de quoi soigner la plaie et vous enfoncez dans les sous-bois. Quand vous voulez revenir, impossible de retrouver la clairière. Vous errez des heures avant de tomber enfin sur l'abri, vide : d'autres voyageurs ont dû emporter le blessé.",
+          "4": "Vous ne savez pas quelles plantes soignent : vous rapportez une brassée d'herbes cueillies au hasard. Le blessé y reconnaît des orties, et vos mains aussi, un peu tard. Vous vous rabattez sur un bandage taillé dans sa chemise, qui arrête le sang tant bien que mal.",
+          "5": "Au bord d'un ruisseau, vous reconnaissez du premier coup d'œil une plante qui arrête le sang, celle que les cuisiniers gardent près de leurs fourneaux pour les coupures. Vous en écrasez quelques feuilles sur la plaie, qui cesse vite de saigner. Reconnaissant, le voyageur vous offre un objet de son sac.",
+          "6": "Vous tirez de votre sac de quoi faire un pansement propre, puis nettoyez la plaie et la bandez serré. Le sang s'arrête aussitôt. Le voyageur parvient à se lever en s'appuyant sur vous, et vous le menez jusqu'au sentier, où il vous remet une bonne part de sa bourse.",
+          "7": "Vous avez vu assez de batailles pour savoir quoi faire. Vous serrez la ceinture du blessé au-dessus de la plaie, et le sang cesse de couler. Vous lui trouvez une branche fourchue en guise de béquille, et il clopine à vos côtés jusqu'au sentier, où il vous paie de quelques pièces.",
+          "8": "Vous bandez la cuisse du blessé comme vous pouvez, puis le hissez sur le dos de votre monture. Vous prenez avec lui la route du Berceau, où les fermes ne manquent pas pour l'accueillir. En chemin, il vous glisse quelques pièces pour la peine.",
+          "9": "Vous cueillez une brassée d'herbes pour soigner la plaie et la posez à côté du blessé, le temps de nettoyer sa cuisse. Quand vous vous retournez, votre familier l'a broutée jusqu'à la dernière feuille. Le blessé en rit malgré la douleur, et vous repartez cueillir. La seconde brassée, vous la gardez à la main.",
+          "10": "Pendant que vous pansez la plaie, un homme sort des arbres. Il se dit guide dans la forêt, connaît un guérisseur tout près et propose d'aller le chercher contre une avance. Vous le payez, puis l'attendez longtemps auprès du blessé : le guide ne revient pas. Vous finissez par soutenir le blessé jusqu'au sentier.",
+          "11": "Le blessé vous reconnaît : il a vu votre visage sur des avis de recherche. D'une main tremblante, il vous tend sa bourse pour s'assurer que vous l'aiderez. Vous la prenez, bandez sa plaie et l'aidez à rejoindre le sentier. Il ne vous dit pas merci.",
+          "12": "Vous bandez la plaie et serrez le bandage de toutes vos forces. Le blessé pousse un hurlement qui fait s'envoler tous les oiseaux alentour, puis vous prie, d'une voix blanche, de desserrer un peu. Une fois le bandage desserré, il vous remercie en grimaçant.",
+          "13": "Vous ne savez pas par où commencer, et le blessé le voit. Les dents serrées, il vous explique quelles feuilles cueillir et comment serrer le bandage. Vous suivez ses conseils, et le sang finit par s'arrêter. Il vous paie de quelques pièces, et vous repartez en sachant soigner une plaie."
+        }
       },
       "kill": {
+        "text": "Achever le blessé.",
         "outcomes": {
-          "0": "Vous dégainez votre épée et vous achevez le blessé. C'était cependant sans compter sur les témoins de la scène qui, révoltés par votre acte, vous attaquent sauvagement.",
-          "1": "Vous vous apprêtiez à tuer la personne blessée lorsque vous êtes interrompu par un passant. Vous décidez donc d'abandonner cette idée et continuez votre chemin.",
-          "2": "Lorsque vous dégainez votre épée, l'homme crie mais personne ne l'entend. Vous le tuez avant de le dépouiller."
-        },
-        "text": "Achever l'homme pour récupérer son équipement."
+          "0": "Vous jetez un regard autour de vous : personne. Le blessé comprend trop tard et se met à crier, mais la forêt est trop vaste pour que quelqu'un l'entende. Vous l'achevez, puis fouillez son sac : une bourse bien garnie et un objet de valeur.",
+          "1": "Vous vous penchez sur le blessé quand un voyageur sort des fourrés, attiré par ses cris. Vous faites mine d'examiner la plaie, puis lui laissez la place et regagnez le sentier. Le blessé, lui, ne vous a pas quitté des yeux.",
+          "2": "Vous achevez le blessé, mais au même moment, des charbonniers au visage noir de suie, attirés par ses cris, surgissent d'entre les arbres. Trop lent pour leur échapper, vous êtes vite rattrapé. Ils vous rouent de coups, puis vous chassent de la clairière sans le sac.",
+          "3": "Vous achevez le blessé, mais au même moment, des charbonniers au visage noir de suie, attirés par ses cris, surgissent d'entre les arbres. Vous détalez sans le sac. Une pierre lancée par l'un d'eux vous atteint entre les épaules, mais vous les semez dans les fourrés.",
+          "4": "Vous achevez le blessé, mais au même moment, des charbonniers au visage noir de suie, attirés par ses cris, surgissent d'entre les arbres. Vous filez avant qu'ils aient fait trois pas, et ils renoncent vite à vous suivre dans les fourrés. Vous regagnez le sentier plus loin, sans le sac.",
+          "5": "Le blessé a gardé un couteau à portée de main. Quand vous levez la main sur lui, il vous entaille le dos de la main, puis pointe la lame vers vous en hurlant. Vous reculez en pressant la coupure, et il ne baisse son couteau qu'une fois que vous avez quitté la clairière.",
+          "6": "Le blessé vous reconnaît avant que vous ayez fait un geste : on parle de vos crimes jusque dans les auberges. Livide, il pousse sa bourse vers vous et vous supplie de l'épargner. Vous l'empochez et le laissez là, tremblant dans les feuilles mortes.",
+          "7": "Personne en vue. Vous achevez le blessé et videz son sac : une bourse bien garnie et un objet de valeur. Mais votre familier a flairé le sang sur vos mains. Il recule en grondant et garde ses distances avec vous un long moment."
+        }
       },
       "yell": {
+        "text": "Appeler à l'aide.",
         "outcomes": {
-          "0": "Vous criez encore et encore et finalement, quelqu'un arrive et vous aide. Pour vous remercier, la personne vous donne un petit quelque chose avant que vous repartiez.",
-          "1": "Vous criez encore et encore. Malheureusement, personne ne passe mais vous attirez les animaux : un sanglier arrive et vous charge.",
-          "2": "Vous criez jusqu'à ce que vous repreniez votre souffle. Malheureusement, personne ne vient et la personne meurt. Pris d'un sentiment d'impuissance, vous repartez sur votre route.",
-          "3": "En criant, des gens du campement à proximité vous entendent. Ils décident donc de venir s'occuper de l'homme. Pensant que vous avez tenté de l'assassiner, ils vous amènent à leur campement sous la menace d'une arme. Après une longue discussion, le quiproquo se règle et ils vous proposent de vous reposer dans le camp. Vous acceptez leur proposition avec joie."
-        },
-        "text": "Crier afin d'alerter des gens."
+          "0": "Vous appelez à l'aide de toutes vos forces. Une voix finit par vous répondre, et une femme sort des arbres en courant pour se jeter à genoux près du blessé : c'est sa compagne de route, qui le cherchait depuis qu'ils se sont perdus de vue. Elle bande sa cuisse, puis vous glisse quelques pièces pour vous remercier.",
+          "1": "Vos cris attirent des charbonniers au visage noir de suie, la hache à la main. Ils vous trouvent penché sur un homme en sang et vous emmènent avec lui à leur campement, sous la menace. Une fois soigné, le blessé leur explique que vous l'avez aidé. Confus, ils vous font asseoir près de leur feu et vous servent une soupe chaude.",
+          "2": "Vous criez jusqu'à en perdre la voix, mais seuls les oiseaux vous répondent. Quand vous vous taisez enfin, le blessé ne respire plus. Vous restez un moment près de lui, impuissant, avant de regagner le sentier.",
+          "3": "Personne ne répond à vos cris, mais le sanglier, lui, revient. Il jaillit des fourrés et vous charge : sans bonne armure, vous prenez sa défense dans la jambe. La bête repart aussitôt, et c'est en boitant que vous aidez le blessé à rejoindre le sentier.",
+          "4": "Personne ne répond à vos cris, mais ils font revenir le sanglier. Il jaillit des fourrés, vous renverse d'un coup de boutoir et repart comme il est venu. Encore sonné, vous aidez le blessé à rejoindre le sentier.",
+          "5": "Vos cris font revenir le sanglier, qui jaillit des fourrés et vous charge. Sa défense ripe sur votre armure, et la bête, surprise, détale. Attirés par le vacarme, des charbonniers accourent enfin. Ils emportent le blessé sur un brancard et vous mettent sur la route du Chemin du Dédale.",
+          "6": "Votre familier s'envole au-dessus des arbres, puis tourne en criant autour d'une fumée lointaine. Vous le suivez jusqu'à un campement de charbonniers, qui reviennent avec vous et emportent le blessé sur un brancard.",
+          "7": "Votre chien mêle ses aboiements à vos cris. Au loin, un autre chien lui répond, et bientôt des charbonniers arrivent avec leur bête pour emporter le blessé. Les deux chiens, eux, ne veulent plus se quitter : il vous faut un moment pour récupérer le vôtre.",
+          "8": "Vos cris font revenir le sanglier, qui jaillit des fourrés. Votre familier se plante devant vous en grondant, et la bête fait volte-face avant de l'atteindre. Vous le félicitez longuement, puis aidez le blessé à rejoindre le sentier en le soutenant.",
+          "9": "Des charbonniers accourent à vos cris. Le blessé, qui a reconnu votre visage pour l'avoir vu sur des avis de recherche, les supplie de l'éloigner de vous. Méfiants, ils l'emportent et vous ordonnent de passer votre chemin, haches levées."
+        }
       }
-    },
-    "text": "Vous continuez votre chemin tranquillement dans une forêt, lorsque vous entendez un cri. La voix semble être celle d'un homme. Vous décidez d'aller vers le cri et trouvez un homme gravement blessé près d'une sorte de campement."
+    }
   },
   "33": {
+    "text": "Le long de la Voie champêtre, chaque ferme fête à son tour la fin d'une récolte, et la coutume veut qu'on invite à table tous ceux qui passent sur la route. Aujourd'hui, dans la cour d'une ferme, de longues tables croulent sous le pain, les rôtis et les cruches de cidre, pendant qu'un violoneux fait danser les convives. Depuis le portail grand ouvert, on vous fait signe d'entrer.",
     "possibilities": {
       "chat": {
+        "text": "Bavarder avec les convives.",
         "outcomes": {
-          "0": "Vous ne voyez pas le temps passer et discutez pendant 2h avec un fermier au sujet de la campagne.",
-          "1": "Vous vous liez d'amitié avec votre voisin de table qui vous donne un objet en guise de cadeau.",
-          "2": "Avec l'alcool, les esprits s'échauffent et vous assistez à une bagarre avant de vous en aller.",
-          "3": "Un jeune homme généreux tient à vous offrir une bourse et à boire.",
-          "4": "Vous acceptez poliment et restez quelques minutes avant de repartir, feignant d'être pressé."
-        },
-        "text": "S'asseoir tranquillement pour bavarder."
+          "0": "Vous vous asseyez près d'un vieux fermier, qui vous parle de ses terres : la pluie qui se fait attendre, les prix du marché de Mergagnan, sa jument qui boite. Vous ne voyez pas le temps passer : quand vous reprenez la route, vous l'avez écouté des heures.",
+          "1": "Votre voisine de table est une colporteuse qui fait la tournée des fermes. Vous échangez vos histoires de route jusqu'au dessert, et en vous quittant, elle tire de sa hotte un objet que personne ne lui achète : elle vous l'offre en riant.",
+          "2": "Vous bavardez avec vos voisins de table, mais le cidre coule à flots, et le ton monte entre deux cousins pour une histoire de haie mal taillée. Les bancs se renversent, les poings partent, et vous jugez plus sage de reprendre la route.",
+          "3": "À votre table, un jeune paysan annonce ses fiançailles avec la fille de la ferme. Fou de joie, il remplit votre gobelet de cidre, que vous videz à son bonheur. Il vous serre dans ses bras et vous glisse une bourse : il veut qu'on parle de son bonheur sur toutes les routes.",
+          "4": "Vous acceptez poliment une place à table et échangez quelques mots avec vos voisins. Vite lassé de leurs histoires de récoltes, vous prétextez une longue route et repartez.",
+          "5": "Le fermier qui reçoit vous reconnaît : dans les fermes de la route, on raconte que vous tendez toujours la main aux voyageurs en peine. Il vous fait asseoir à sa droite, vous sert lui-même la meilleure part du rôti et vous retient un bon moment à bavarder.",
+          "6": "À peine êtes-vous assis que votre voisin vous reconnaît, et la nouvelle court le long de la table : vous détroussez les voyageurs. Un à un, les convives changent de place en serrant leur bourse, et vous finissez seul au bout du banc. Vous repartez sans avoir échangé un mot.",
+          "7": "Vous bavardez avec vos voisins quand deux cousins, échauffés par le cidre, en viennent aux mains. Vous vous levez, les empoignez chacun par le col et les rasseyez de force aux deux bouts de la table. Soulagé, le fermier vous ressert à boire et à manger.",
+          "8": "Pendant que vous bavardez, votre familier broute la gerbe de blé posée au pied de la table. Vous vous confondez en excuses, mais la fermière éclate de rire : chez elle, on dit que c'est le signe d'une belle récolte à venir.",
+          "9": "Un fermier vous reconnaît : dans les fermes de la route, on parle de vos nombreuses expéditions. Il lève son gobelet à votre santé et à celle de votre familier, toute la table l'imite, et vous trinquez avec eux pendant que votre familier se laisse admirer.",
+          "10": "Votre bourse bien pleine n'échappe pas à vos voisins de table, qui vous racontent tour à tour leurs malheurs : une grange qui prend l'eau, une vache malade, un toit à refaire. Touché, vous laissez de quoi refaire le toit, et toute la tablée lève son gobelet à votre santé.",
+          "11": "Vos voisins de table devinent vite que vous débutez sur les routes. Chacun y va de son conseil : les auberges où l'on dort bien, les chemins à éviter, la meilleure façon de garder sa bourse. Vous repartez la tête pleine de recommandations.",
+          "12": "Un jeune valet de ferme vous dévisage, puis bondit de son banc : il vous a reconnu, car on chante vos victoires jusque dans les fermes. Toute la tablée veut trinquer avec un combattant si célèbre, et vous n'osez refuser personne. Vous repartez ivre, porté en triomphe jusqu'au portail."
+        }
       },
       "eat": {
+        "text": "Se goinfrer.",
         "outcomes": {
-          "0": "Cette bonne nourriture vous donne un regain d'énergie !",
-          "1": "Pas de chance ! Vous tombez sur un morceau avarié et tombez malade.",
-          "2": "Vous vous empiffrez de nourriture, vous aurez besoin d'une bonne digestion pour reprendre la route.",
-          "3": "Vous avez bien mangé, vous bavardez avec votre voisin qui ne cesse de vous servir à boire. Vous finissez par vous effondrer, ivre."
-        },
-        "text": "En profiter pour s'empiffrer de nourriture."
+          "0": "Vous vous attablez et goûtez à tout : le pain encore tiède, les terrines, le rôti tranché sur la planche, la tarte aux prunes. Ce repas vous remet d'aplomb, et vous repartez d'un bon pas.",
+          "1": "Vous vous jetez sur une terrine restée en plein soleil et en reprenez deux fois. Sur la route, votre ventre se tord de crampes : elle avait tourné, et vous voilà malade.",
+          "2": "Vous mangez tout ce qui passe à votre portée, et les convives vous resservent dès que votre assiette se vide. Quand vous vous levez enfin, le ventre tendu, il vous faut rester allongé dans l'herbe plus longtemps que prévu avant de pouvoir reprendre la route.",
+          "3": "Vous mangez de bon appétit, et votre voisin remplit votre gobelet de cidre chaque fois que vous le videz. Vous ne comptez bientôt plus les gobelets. Quand vous voulez vous lever, la cour se met à tourner, et vous vous effondrez sur le banc, ivre.",
+          "4": "Habitué des cuisines, vous remarquez avant de vous servir qu'une terrine restée au soleil a commencé à tourner. Vous prévenez la fermière, qui la retire de la table en vous remerciant, puis vous sert une belle tranche de rôti. Vous mangez à votre faim.",
+          "5": "La fermière vous reconnaît : on parle jusque dans les fermes du cuisinier hors pair que vous êtes. Elle vous entraîne devant sa marmite pour que vous goûtiez son ragoût. Une poignée d'herbes et une pincée de sel plus tard, la tablée vous acclame, et vous mangez à la place d'honneur.",
+          "6": "Fatigué, vous mangez jusqu'à ne plus pouvoir avaler une bouchée. Le ventre plein, vous posez la tête sur vos bras, juste un instant, et vous vous endormez à table au milieu des rires.",
+          "7": "Vous vous laissez tomber sur un banc pour attaquer le rôti. Sous le poids de votre lourde armure, le banc se brise, et vos voisins se retrouvent par terre avec vous, dans un grand éclat de rire. Vous finissez votre repas assis sur un tonneau, encore un peu sonné.",
+          "8": "Votre familier s'installe à vos pieds, et vos voisins de table se lèvent un à un sans le quitter des yeux. Vous voilà seul devant un plat entier, que vous partagez avec lui sans vous presser.",
+          "9": "Au milieu de la table trône un cochon de lait rôti. Votre familier le fixe longuement, puis vous fixe, vous. Mal à l'aise, vous vous rabattez sur le pain et le fromage, et vous lui en donnez la moitié.",
+          "10": "Des enfants de la ferme vous tendent une galette en pouffant de rire. Elle est tartinée de moutarde forte : vous vous jetez sur le premier seau d'eau venu et y buvez à grandes gorgées. C'était l'eau des chiens, et les enfants rient de plus belle.",
+          "11": "Le feu s'éteint sous la broche, et le rôti refroidit. Vous approchez votre arme des braises : elles rougissent d'un coup, et les flammes reprennent aussitôt. Ébahi, le fermier vous découpe la première tranche et ne cesse de vous resservir.",
+          "12": "On vous sert comme les autres, mais la fermière vous a reconnu : on dit sur la route que vous videz les poches des voyageurs. Elle ne vous quitte pas des yeux et recompte ses gobelets d'étain chaque fois que vous en reposez un. Vous mangez à votre faim sous son regard."
+        }
       },
       "end": {
         "outcomes": {
-          "0": "Vous ne voyez pas la chèvre foncer sur vous et vous tombez à terre, étourdi.",
-          "1": "Les individus viennent vous voir pour vous amener à table. Vous êtes forcé de manger avec eux, ce qui vous redonne de l'énergie !"
+          "0": "Vous regardez la fête depuis le portail sans vous décider. Une chèvre de la ferme, qui broutait sur le bas-côté, vous charge par derrière. Sans bonne armure pour amortir le choc, vous tombez face contre terre et restez un moment étourdi, sous les rires de la tablée.",
+          "1": "Vous regardez la fête depuis le portail sans vous décider. Une chèvre de la ferme, qui broutait sur le bas-côté, vous charge par derrière et vous envoie rouler dans la poussière. Vous vous relevez étourdi, une bosse au front.",
+          "2": "Vous regardez la fête depuis le portail sans vous décider. Une chèvre de la ferme, qui broutait sur le bas-côté, vous charge par derrière, rebondit contre vous et recule en secouant la tête, sonnée. Vous n'avez pas bougé, et la tablée vous applaudit.",
+          "3": "Pendant que vous hésitez au portail, deux fermières vous prennent chacune par un bras et vous installent à table. Impossible de refuser : on vous sert plat après plat, et vous ne repartez qu'après des heures, le ventre plein et les forces revenues.",
+          "4": "Fatigué, vous vous asseyez contre une meule de foin, à l'entrée de la cour, pour regarder danser les convives. Le violon vous berce, et vous vous endormez.",
+          "5": "Le fermier vous reconnaît : dans toutes les fermes de la route, on l'a mis en garde contre vos larcins. Il vient refermer le portail devant vous, sans un mot, et reste derrière, les bras croisés, jusqu'à ce que vous repreniez la route.",
+          "6": "Un convive éméché sort de la cour et vous prend pour son cousin de Mergagnan. Il vous serre dans ses bras, vous présente à toute sa famille, et vous n'osez pas le détromper. Il vous faut un bon moment pour vous éclipser.",
+          "7": "Pendant que vous hésitez, votre chien file dans la cour rejoindre les chiens de la ferme. Ils se poursuivent entre les tables en aboyant et renversent un banc. Vous mettez un long moment à le rattraper, sous les rires des convives.",
+          "8": "Les enfants de la ferme découvrent votre familier et vous supplient de monter sur son dos. Vous les promenez l'un après l'autre autour de la cour, sous l'œil attendri de leurs parents, puis repartez avec votre monture couverte de caresses.",
+          "9": "Vous restez un moment sur la route à écouter le violon, en battant la mesure du pied, puis vous repartez sans vous être décidé.",
+          "10": "Vous regardez la fête depuis le portail sans vous décider. Une chèvre de la ferme, qui broutait sur le bas-côté, baisse la tête pour vous charger par derrière. Votre familier se retourne et la fixe : elle détale jusqu'au fond de la cour, sous les rires des convives.",
+          "11": "Pendant que vous hésitez au portail, des enfants de la ferme remarquent votre allure de mage et vous supplient de leur montrer un tour. Un enfant vous apporte une bougie, et vous en faites danser la flamme d'un geste de la main. Toute la cour applaudit, et l'on vous garde à table pour partager le repas."
         }
       },
       "skip": {
+        "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Les habitants vous ayant vu prennent cela pour une marque d'impolitesse et vous volent votre bourse.",
-          "1": "Vous continuez sans y prêter attention et trouvez quelques pièces sur le chemin.",
-          "2": "Vous courez de peur qu'ils viennent à votre rencontre. Épuisé, vous vous reposez."
-        },
-        "text": "Continuer sans s'arrêter."
+          "0": "Vous saluez la tablée d'un signe de la main et passez devant le portail sans vous arrêter. Derrière vous, les convives lèvent leurs gobelets à votre santé.",
+          "1": "Vous passez votre chemin sans prêter attention à la fête. Un peu plus loin, quelques pièces brillent dans l'herbe du bas-côté : un invité a dû les perdre en arrivant. Vous les ramassez et poursuivez votre route.",
+          "2": "De peur qu'on vous retienne à table, vous pressez le pas, et quand deux convives vous font signe en criant, vous partez en courant. Vous ne vous arrêtez que bien plus loin, hors d'haleine, et restez un moment assis sur le talus à reprendre votre souffle.",
+          "3": "Au portail, un homme vous prend par l'épaule et insiste pour que vous restiez, en vous serrant de près. Vous finissez par vous dégager et reprenez la route. Plus loin, vous découvrez que votre bourse s'est allégée : l'homme cherchait sans doute surtout votre bourse.",
+          "4": "Des enfants de la ferme tendent une corde en travers de la route : la coutume veut que celui qui refuse la table paie un gage pour passer. Plutôt que de payer, vous leur chantez une chanson, si faux qu'ils abaissent la corde pour que vous partiez plus vite.",
+          "5": "Des enfants de la ferme tendent une corde en travers de la route et réclament un gage : ici, on ne refuse pas la table sans payer son passage. Vous leur donnez quelques pièces, et ils abaissent la corde en vous saluant bien bas.",
+          "6": "La fermière vous reconnaît depuis la cour : on raconte que vous partagez volontiers votre pain avec les voyageurs. Elle vous rattrape sur la route avec un baluchon de pain et de fromage, et refuse que vous repartiez le ventre vide. Vous mangez en marchant.",
+          "7": "Deux valets de ferme vous reconnaissent : on vous accuse de détrousser les voyageurs. Ils sortent sur la route, un bâton à la main, et vous suivent de loin jusqu'à ce que la ferme ait disparu derrière vous.",
+          "8": "À peine avez-vous dépassé le portail que votre familier fait demi-tour, attiré par l'odeur des rôtis. Il revient avec un gros os dans la gueule, sous les rires des convives, et vous reprenez la route tous les deux.",
+          "9": "Vous connaissez ces fêtes de récolte : on n'y passe pas sans un geste. Vous acceptez le gobelet de cidre qu'on vous tend au portail, le videz à la santé de la ferme et reprenez la route sous les vivats."
+        }
       },
       "steal": {
+        "text": "Voler les convives.",
         "outcomes": {
-          "0": "Vous en profitez pour amasser quelques pièces d'or récupérées çà et là.",
-          "1": "Vous vous faites repérer par des gens, mais réussissez à vous enfuir.",
-          "2": "Vous vous faites repérer par des gens. Énervés, ces derniers vous roustent promptement."
-        },
-        "text": "Profiter de l'animation générale pour voler les gens."
+          "0": "Pendant que les convives dansent, vous fouillez les vestes et les besaces qu'ils ont empilées sur un banc, près de la grange. Vous prenez tout ce qui tinte, sans que personne lève les yeux de la danse, et repartez les poches lourdes.",
+          "1": "Le violoneux a posé son chapeau à ses pieds, et les danseurs y jettent des pièces. Vous vous penchez pour le vider dans votre poche. Il vous voit faire et interrompt son morceau pour donner l'alerte, mais vous avez déjà franchi le portail.",
+          "2": "Vous glissez sous votre veste un fromage entier, pris au bout d'une table, et filez par le portail. Sur la route, vous le dévorez à pleines dents, en vous demandant pourquoi vous l'avez volé alors qu'on vous l'aurait offert.",
+          "3": "Sur le banc où les danseurs ont laissé leurs affaires, vous repérez la besace la plus lourde, la jetez sur votre épaule et filez sans demander votre reste. Sur la route, vous l'ouvrez enfin : elle est pleine d'oignons.",
+          "4": "Vous fouillez une besace quand son propriétaire vous surprend et crie au voleur. Trop lent pour atteindre le portail, vous êtes rattrapé par une demi-douzaine de convives furieux, qui vous rossent avant de vous jeter sur la route.",
+          "5": "Vous fouillez une besace quand son propriétaire vous surprend et crie au voleur. Vous lâchez tout pour courir jusqu'au portail. Une pierre lancée par un valet vous atteint dans le dos, mais vous semez vos poursuivants sur la route, les mains vides.",
+          "6": "Vous fouillez une besace quand son propriétaire vous surprend et crie au voleur. Vous fourrez sa bourse dans votre poche, franchissez le portail d'un bond et laissez vos poursuivants loin derrière vous sur la route.",
+          "7": "Le fermier vous reconnaît au moment où vous passez le portail : on lui a parlé d'un voleur qui court les fêtes de la route. Deux valets ne vous lâchent plus d'une semelle, et vous ne pouvez approcher d'aucune besace. Ils finissent par vous raccompagner jusqu'à la route.",
+          "8": "Votre familier grimpe le long d'un poteau de la grange jusqu'aux saucissons qui sèchent sous l'auvent, et les fait tomber un à un. Vous les ramassez et filez avant que quelqu'un lève les yeux. Vous les mangez en chemin.",
+          "9": "Votre familier vous suit jusqu'au banc où les danseurs ont laissé leurs affaires. Au moment où vous ouvrez une besace, il pose une patte sur le banc, qui s'effondre dans un grand fracas. Toute la cour se retourne vers vous, et vous repartez en hâte, les mains vides, sous les huées.",
+          "10": "Vous fouillez les besaces que les danseurs ont empilées sur un banc, mais votre lourde armure cliquette à chaque geste. Un convive se retourne et donne l'alerte. Les coups pleuvent sur votre armure sans vous faire grand mal, et vous repartez sous les huées, les mains vides.",
+          "11": "Vous glissez la main dans une des besaces que les danseurs ont laissées sur un banc, quand un chien de la ferme, couché dessous, vous attrape par la manche et ne la lâche plus. Les convives accourent et vous enferment dans la porcherie jusqu'à la fin de la fête. Vous y passez des heures, sous les moqueries des enfants.",
+          "12": "Pendant que les convives dansent, votre familier se pose sur une table, attrape un objet qui brille près d'une assiette et revient vers vous. Vous le glissez dans votre poche et repartez aussitôt, sous le nez des danseurs.",
+          "13": "Vous fouillez une besace quand son propriétaire vous surprend et crie au voleur. Vous sautez sur votre monture, sa bourse à la main, et filez au galop sur la route, loin devant vos poursuivants."
+        }
       }
-    },
-    "text": "Vous arrivez dans une ferme où se déroule un grand festin. Les gens paraissent accueillants."
+    }
   },
   "34": {
+    "text": "À l'entrée du Village Coco, sous un auvent de palmes, des villageois accueillent les voyageurs. La coutume de l'oasis veut qu'on offre à chacun un petit présent, pour qu'il vante ensuite sur les routes le village et ses noix de coco. Assise près du coffre des présents, que remplissent les marchands de noix, une vieille femme vous tend une gourde d'eau fraîche et vous demande ce qui vous ferait plaisir.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Face à l'absence de réponse de votre part, le groupe d'amis décide malgré tout de partir vous chercher un cadeau. Alors que vous les attendez poliment, vous angoissez de plus en plus à l'idée de perdre du temps. Le risque de ne pas arriver à sauver la princesse vous obsède, vous rend malade même... et vous finissez par tomber dans les pommes. Vous découvrant inanimé en revenant, les honnêtes individus vous adossent à un arbre pour vous permettre de vous reposer, et vous laissent ce cadeau, avant de reprendre la route.",
-          "1": "Face à votre absence de réaction, les quidams n'insistent pas et s'éloignent.",
-          "2": "Vous voyant hésiter trop longtemps, les jeunes hommes décident finalement de vous offrir un peu d'argent pour vous permettre l'achat de quelques babioles. Vous les remerciez pour leur geste."
+          "0": "Plus vous hésitez, plus l'angoisse vous gagne : chaque minute perdue ici, d'autres voyageurs la passent sur les routes. Avec la chaleur, vous finissez par tourner de l'œil. Vous reprenez vos esprits à l'ombre d'un cocotier, un objet et une petite bourse à vos pieds : faute de savoir quoi vous offrir, les villageois vous ont laissé les deux.",
+          "1": "Faute de réponse, la vieille femme hausse les épaules et se tourne vers le voyageur qui arrive derrière vous.",
+          "2": "Voyant que vous n'arrivez pas à vous décider, la vieille femme vous glisse une petite bourse dans la main et vous conseille d'aller chercher votre bonheur à la Boutique générale.",
+          "3": "Pendant que vous hésitez devant l'auvent, un voyageur pressé, qui lorgnait votre bourse rebondie, vous bouscule en s'excusant. Ce n'est qu'en rangeant votre gourde que vous la remarquez allégée.",
+          "4": "Pendant que vous hésitez, votre familier se pose sur le coffre de la vieille femme et refuse d'en bouger. Amusée, elle décide que c'est lui qui choisira. Quand il consent enfin à s'envoler, elle tire du coffre l'objet qui se trouvait juste sous lui et vous le tend.",
+          "5": "Un enfant profite de votre hésitation pour demander s'il peut monter sur le dos de votre familier. Vous lui faites faire le tour de l'auvent, puis un deuxième, et bientôt, tous les enfants du village font la queue.",
+          "6": "Le temps que vous vous décidiez, un villageois vous reconnaît et prévient la vieille femme, assez fort pour que vous l'entendiez : on vous a vu détrousser des voyageurs. Elle ferme son coffre à clef, le glisse derrière elle et attend, bras croisés, que vous vous éloigniez.",
+          "7": "Comme vous hésitez, la vieille femme choisit pour vous : à votre allure, vous débutez sur les routes, et il vous faut d'abord un bon repas. Un jeune villageois vous apporte un bol de soupe fumante, que vous videz jusqu'à la dernière goutte."
         }
       },
       "food": {
+        "text": "Choisir un repas.",
         "outcomes": {
-          "0": "L'un d'entre eux vous tend une soupe plutôt appétissante. Vous la buvez sans vous méfier. Ces malandrins vous ont tendu un piège ! Attendant depuis longtemps de vous mettre à mal pour vous piller, le breuvage contenait juste assez d'amanite tue-mouches pour rendre malade. Vous vous sentez partir tout en voyant vos poches se faire dépouiller, impuissant.",
-          "1": "Ces passants ont cuisiné pour vous un mets des plus savoureux, digne d'une potion gauloise. En regardant de plus près, vous apercevez un objet laissé au fond du bol. Il pourrait bien vous être utile pour la suite.",
-          "2": "Ravis de vous rendre service, le groupe part vous acheter la spécialité du coin. Voyant le plat arriver, vous faites bonne figure mais la dégustez avec un certain dégoût : vous n'aimez pas les champignons ! Non sans mal, vous terminez le plat."
-        },
-        "text": "Cadeau alimentaire."
+          "0": "Un jeune villageois court jusqu'à la Gorgée Brûlante et en revient avec un tamale fumant, roulé dans sa feuille de maïs. Vous le dégustez à l'ombre de l'auvent : il est épicé juste comme il faut.",
+          "1": "Fiers de leur cuisine, les villageois vous servent la spécialité de l'oasis contre la chaleur : un ragoût de légumes froid. Vous avez horreur des légumes froids, mais sous leurs regards pleins d'attente, vous faites bonne figure jusqu'à la dernière cuillère.",
+          "2": "Les villageois vous apportent une galette aux dattes encore tiède. À la première bouchée, vos dents heurtent un petit jeton de bois. La vieille femme vous explique en riant que les cuisinières en cachent un de temps en temps, et que celui qui le trouve reçoit aussi un objet. Elle en tire un de son coffre et vous le tend.",
+          "3": "Pour vous faire honneur, les villageois vous offrent un plateau d'huîtres de la Gorgée Brûlante. Vous les gobez sans vous méfier, mais l'une d'elles a mal supporté la chaleur : vous passez des heures plié en deux derrière un cocotier.",
+          "4": "Pour vous faire honneur, les villageois vous apportent un plateau d'huîtres de la Gorgée Brûlante. Habitué des cuisines, vous en reniflez une : elle a tourné sous cette chaleur. Vous rapportez le plateau à l'aubergiste, qui le jette avant qu'un client y goûte et vous sert à la place son meilleur tamale.",
+          "5": "Les villageois n'oublient pas les bêtes : avec votre repas, le plus jeune d'entre eux apporte de quoi nourrir votre familier. Vous mangez côte à côte à l'ombre de l'auvent, et vous lui laissez les restes de votre assiette.",
+          "6": "La vieille femme vous reconnaît : un marchand de noix lui a parlé de vos larcins. Coutume oblige, elle vous fait servir un repas, mais ce sont les restes de la veille, et elle ne vous quitte pas des yeux tant que vous mangez.",
+          "7": "Une villageoise vous reconnaît : une marchande de dattes lui a raconté que vous aviez partagé votre eau avec elle dans le désert. La villageoise vous emmène manger chez elle, à la table de sa famille, et vous ressert jusqu'à ce que vous demandiez grâce.",
+          "8": "Les villageois posent devant vous un plateau d'huîtres de la Gorgée Brûlante. Votre crabe grimpe aussitôt sur le plateau et s'y installe, pinces levées. Vous lui laissez les huîtres, et les villageois vous apportent un tamale à la place.",
+          "9": "Avec le repas, les villageois vous servent une chope de la bière épicée qui a donné son nom à la Gorgée Brûlante. Sûr de tenir la boisson, vous la videz d'un trait : elle porte bien son nom, et vous passez un long moment à boire de l'eau, la gorge en feu, sous les rires des enfants."
+        }
       },
       "health": {
+        "text": "Choisir un soin.",
         "outcomes": {
-          "0": "Le groupe d'individus vous accompagne dans la vallée, où ils vous offrent un soin revigorant dans les eaux thermales. Requinqué, vous vous sentez de nouveau en pleine forme.",
-          "1": "Les quelques personnes vous proposent un soin dans un centre de massage près de là. Pendant que vous vous faites masser, une des chandelles accrochées au mur dégringole dans le pot d'huiles essentielles, mettant ainsi feu à tout l'établissement. Vous arrivez, non sans mal, à sortir du brasier qui émane du bâtiment.",
-          "2": "Ils ne s'attendaient pas à ce genre de demande et restent dubitatifs quant à la réponse à vous donner. Ne voulant pas laisser s'installer le malaise, vous les remerciez malgré tout et mettez fin à la conversation."
-        },
-        "text": "Cadeau en santé."
+          "0": "Un jeune villageois vous conduit chez l'Herboriste, au bout de la rue. Entre ses rangées de plantes, l'Herboriste vous frotte les épaules et le dos avec un baume à la menthe. Vous ressortez de l'échoppe les jambes légères et l'esprit clair.",
+          "1": "Au bout de la rue, l'Herboriste du village vous allonge sur une table pour vous masser à l'huile chaude. Une bougie renversée met le feu au linge posé près de la table, et les flammes gagnent la table d'un coup. Vous vous relevez trop lentement, et elles vous lèchent l'épaule avant que l'Herboriste les étouffe. Vous ressortez de l'échoppe l'épaule couverte de cloques.",
+          "2": "Chez l'Herboriste, où vous a conduit un jeune villageois, vous vous allongez sur une table pour un massage à l'huile chaude. Une bougie renversée met le feu au linge posé près de la table. Vous roulez hors de la table, mais les flammes vous atteignent au bras. L'Herboriste étouffe le feu sous une couverture, puis soigne votre brûlure, l'air confus.",
+          "3": "L'Herboriste du village vous installe sur sa table de massage, à côté d'une bougie. Elle se renverse et met le feu au linge posé près de la table. D'un bond, vous quittez la table, arrachez la couverture qui la recouvre et étouffez les flammes avant qu'elles gagnent les étagères. Soulagé, l'Herboriste vous remplit les bras de ses plantes.",
+          "4": "Un jeune villageois vous conduit chez l'Herboriste, mais l'échoppe est fermée : l'Herboriste est parti cueillir ses plantes autour de l'oasis. Le garçon s'excuse mille fois, et vous repartez sans soin.",
+          "5": "Un jeune villageois vous laisse chez l'Herboriste. Celui-ci vous prépare une infusion de sa composition, si amère que vous la buvez en grimaçant. Vous vous asseyez un instant sur le banc devant l'échoppe, et vous vous réveillez des heures plus tard, frais et dispos.",
+          "6": "Pour vous masser, l'Herboriste du village vous demande d'abord d'ôter votre lourde armure. Le temps d'en défaire toutes les sangles, puis de les reboucler, vous avez passé plus de temps à vous déshabiller qu'à vous faire masser.",
+          "7": "Vous suivez un jeune villageois jusqu'à l'échoppe de l'Herboriste. Pendant le massage, votre familier s'avance entre les rangées de plantes et en broute une bonne partie. L'Herboriste pousse un cri, vous fait payer les plantes dévorées et vous montre la porte.",
+          "8": "Un jeune villageois vous emmène chez l'Herboriste, qui vous reconnaît dès votre entrée : on lui a raconté vos larcins. Il garde un œil sur ses étagères, expédie le massage en quelques gestes et vous raccompagne aussitôt à la porte.",
+          "9": "L'Herboriste du village vous accueille comme un ami : une cliente lui a raconté que vous aidiez volontiers les voyageurs en peine. Il vous masse longuement avec son meilleur baume, puis vous offre une brassée de ses plantes.",
+          "10": "Un jeune villageois vous emmène chez l'Herboriste. En voyant vos pieds couverts d'ampoules, celui-ci devine que vous n'avez pas encore l'habitude des routes. Il les enduit d'un onguent et vous montre comment bander vos chevilles pour la marche.",
+          "11": "Chez l'Herboriste, l'huile de massage tarde à chauffer sur un réchaud trop faible. Vous approchez votre arme du pot : sa chaleur tiédit l'huile en un instant. Émerveillé, l'Herboriste vous masse sans compter son temps.",
+          "12": "L'Herboriste du village vous prépare un baume, mais il lui manque une racine ou une herbe pour l'achever : vous tirez de votre sac de quoi le compléter. Le baume est si efficace que vous ressortez de l'échoppe d'un pas léger, toutes vos courbatures envolées."
+        }
       },
       "kind": {
+        "text": "Choisir un objet.",
         "outcomes": {
-          "0": "Le groupe d'amis vous raconte être parti à la recherche du cadeau idéal. Malheureusement, ils n'ont rien trouvé qui pourrait vous plaire. Déçu, vous les remerciez malgré tout.",
-          "1": "Ces petits malins ont décidé de vous faire une farce et de vous offrir un cadeau mesquin. Ils ne pensaient pourtant pas qu'une planche aux clous saillants serait dangereuse à déballer. Les doigts en sang, vous vous éloignez, furieux, afin de vous soigner.",
-          "2": "Vos généreux donateurs sont fiers de leur trouvaille, dénichée dans un marché. Ils vous tendent un objet qui, dès le premier coup d'œil, vous intéresse fortement."
-        },
-        "text": "Cadeau en nature."
+          "0": "La vieille femme ouvre le coffre posé à ses pieds. Il n'y reste que des éventails de palmes et des coupes taillées dans des noix de coco. Vous espériez mieux, mais vous choisissez une coupe en souvenir pour lui faire plaisir.",
+          "1": "La vieille femme tire du coffre un sac de toile noué : la surprise fait partie du présent. Vous y plongez la main et la retirez hérissée d'épines : le sac contient un cactus. Derrière l'auvent, des enfants détalent en riant entre les cocotiers, bien trop vite pour vous. Vous passez un long moment à retirer les épines, puis gardez le cactus : il pourra toujours servir.",
+          "2": "La vieille femme tire du coffre un sac de toile noué : la surprise fait partie du présent. Vous y plongez la main et la retirez hérissée d'épines : le sac contient un cactus. Des enfants détalent en riant derrière l'auvent, mais vous les rattrapez avant le premier cocotier. Penauds, ils vous rendent l'objet qu'ils avaient sorti du sac.",
+          "3": "Les villageois tirent du coffre l'objet dont ils sont le plus fiers : ils vous racontent l'avoir échangé à un marchand de passage contre trois paniers de noix de coco. Dès le premier coup d'œil, il vous intéresse, et vous les remerciez chaleureusement.",
+          "4": "Pour un présent utile, les villageois vous mènent à l'étal du Bûcheron, un colosse taillé comme un chêne, qui offre aux voyageurs du bois de son stock, pourvu qu'ils fendent une bûche devant lui. Vous levez sa hache, qui se coince dans la première bûche, et vous ne parvenez plus à l'en sortir. Hilare, le colosse la dégage d'une main et vous donne quand même un peu de bois pour l'effort.",
+          "5": "Pour un présent utile, les villageois vous mènent à l'étal du Bûcheron, un colosse taillé comme un chêne, qui offre aux voyageurs du bois de son stock, pourvu qu'ils fendent une bûche devant lui. Il vous faut plusieurs coups de hache pour fendre la bûche, et vous en ressortez les bras en compote. Le colosse vous ficelle un lot de bois de son stock.",
+          "6": "Pour un présent utile, les villageois vous mènent à l'étal du Bûcheron, un colosse taillé comme un chêne, qui offre aux voyageurs du bois de son stock, pourvu qu'ils fendent une bûche devant lui. D'un seul coup de hache, vous fendez la bûche jusqu'au billot. Le colosse siffle d'admiration et vous offre son plus beau bois, celui qu'il garde pour les fourneaux des nobles.",
+          "7": "La vieille femme pouffe en vous reconnaissant : on raconte jusqu'ici que vous avez fait perfectionner par le forgeron royal un objet sans la moindre valeur. Avec un clin d'œil, elle tire du coffre la cuillère de bois la plus ébréchée qu'elle y trouve et vous la tend comme un trésor. Vous la rangez avec le plus grand sérieux.",
+          "8": "La vieille femme fouille son coffre sans rien y trouver de bien. Votre familier y fourre le nez à son tour : sous une pile d'éventails de palmes, il flaire un vieux sac de cuir et le tire au jour. Il contient un objet que la vieille femme avait oublié, et elle vous le laisse en riant.",
+          "9": "En vous voyant, la vieille femme plisse les yeux : on lui a signalé vos larcins. Elle referme le coffre d'un coup sec, s'assied dessus et vous tend le seul objet à portée de sa main : un éventail de palmes.",
+          "10": "La vieille femme vous dévisage, puis sourit : son neveu, caravanier, lui a raconté que vous l'aviez aidé à dégager sa charrette ensablée. Elle fouille le fond du coffre et en sort l'objet qu'elle gardait pour un voyageur qui le mérite.",
+          "11": "Un villageois reconnaît en vous le combattant dont on chante les victoires dans toutes les auberges du royaume. Aussitôt, la vieille femme tire du fond du coffre une arme qu'elle gardait pour un voyageur digne de la porter, et vous la remet sous les applaudissements des enfants."
+        }
       },
       "money": {
+        "text": "Demander quelques pièces.",
         "outcomes": {
-          "0": "N'écoutant pas votre réponse, les quelques personnes préfèrent vous donner un objet. Pour eux, l'argent, ça n'est pas un vrai cadeau !",
-          "1": "Réunis en cercle, chacun sort quelques pièces de sa bourse. Ensemble, ils vous tendent finalement une jolie somme, fruit de leur cotisation. Après vous avoir conseillé d'en faire bon usage, ils vous souhaitent une bonne route et repartent.",
-          "2": "Les quelques individus se sont cotisés pour vous offrir une jolie somme. Vous trouvez leur attitude suspecte et vous rendez rapidement compte que cette monnaie provient d'un vol. Vous décidez d'aborder, en toute honnêteté, un garde pour rendre cet argent sale. Sans que vous ne vous y attendiez, celui-ci vous interpelle puis vous interroge longuement sur les détails de l'affaire et votre implication dans le méfait."
-        },
-        "text": "Cadeau en monnaie."
+          "0": "La vieille femme fronce les sourcils : à l'oasis, des pièces ne font pas un vrai présent. Sans vous laisser discuter, elle fouille son coffre et vous tend un objet à la place.",
+          "1": "Les villageois se mettent en cercle, et chacun tire quelques pièces de sa poche. Ils comptent, recomptent, se disputent sur le total, puis vous remettent enfin une jolie bourse. Par politesse, vous écoutez jusqu'au bout leurs longs conseils pour en faire bon usage.",
+          "2": "Le plus jeune des villageois vous tend une bourse de cuir fin, brodée aux armes d'une famille noble, sans oser vous regarder. Flairant le vol, vous la portez aux gardes des nobles, près de la source. Au lieu de vous remercier, ils vous retiennent des heures et vous interrogent comme un complice.",
+          "3": "La vieille femme vous remet une bourse si légère que vous l'ouvrez aussitôt : elle contient tout juste de quoi payer un ragoût de légumes froid à la Gorgée Brûlante. L'œil malicieux, elle vous assure que c'est l'intention qui compte, et vous la remerciez en riant.",
+          "4": "En voyant votre bourse rebondie, la vieille femme éclate de rire : c'est plutôt à vous de garnir le coffre de la coutume. Elle vous montre la fente où les voyageurs aisés glissent quelques pièces pour ceux qui viendront après eux, et referme le coffre sans rien en tirer.",
+          "5": "La vieille femme aperçoit votre bourse presque vide et secoue la tête. Elle y verse elle-même une poignée de pièces tirées du coffre, en vous recommandant de ne pas tout dépenser à la Gorgée Brûlante.",
+          "6": "Derrière vous, un voyageur vous reconnaît et met la vieille femme en garde contre vos larcins. Elle vous tend tout de même une bourse, puisque la coutume l'exige. Elle est vide, et la vieille femme vous souhaite de la remplir un jour honnêtement.",
+          "7": "La vieille femme vous reconnaît : un marchand de noix lui a vanté votre honnêteté. Elle juge que vous méritez mieux que la coutume et vous remet une bourse deux fois plus lourde que d'ordinaire."
+        }
       }
-    },
-    "text": "À votre arrivée au village, des passants vous reconnaissent et vous abordent. Ils se rappellent parfaitement de l'aide que vous leur aviez apportée et insistent pour vous remercier en vous offrant un cadeau. Ils vous demandent ce qui vous ferait le plus plaisir."
+    }
   },
   "35": {
     "text": "À Mergagnan, vous entrez dans l'auberge Au Coin du Feu, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chopes de mélanges de son invention, au rhum, aux algues ou aux herbes des jardins de la ville. Ses habitués n'y touchent plus. Dès qu'il vous aperçoit, il vous fait signe d'approcher : il cherche quelqu'un pour goûter ses nouvelles boissons.",
