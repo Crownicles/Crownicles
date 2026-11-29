@@ -827,8 +827,8 @@
         "text": "Ne pas intervenir.",
         "outcomes": {
           "0": "Vous détournez le regard et pressez le pas, comme les autres passants. Derrière vous, la femme proteste encore un moment, puis se tait. Vous vous fondez dans la foule de Claire de Ville.",
-          "1": "Vous passez sans un regard et trébuchez sur un pavé mal scellé. Croyant qu'on vous a frappé, un passant appelle une patrouille à grands cris. Le garde rend précipitamment la bourse à la femme et s'éclipse pendant qu'on vous aide à vous relever, les genoux écorchés.",
-          "2": "Vous passez votre chemin, mais votre familier reste à l'entrée de la ruelle et grogne en direction du garde. Il refuse de vous suivre, et il vous faut un long moment pour le ramener à vous. Pendant ce temps, le garde s'éclipse par l'autre bout de la ruelle, la bourse à la ceinture."
+          "1": "Vous passez sans un regard et trébuchez sur un pavé mal scellé. Comme pour la femme, aucun passant ne s'arrête. Vous vous relevez seul, les genoux écorchés, tandis que le garde empoche la bourse derrière vous.",
+          "2": "Vous passez votre chemin, mais votre familier s'arrête à l'entrée de la ruelle et fixe le garde en grondant. Le garde pâlit, lâche la femme et détale par l'autre bout de la ruelle, la bourse toujours à la ceinture. Il vous faut un moment pour calmer votre compagnon et reprendre votre route."
         }
       },
       "end": {
