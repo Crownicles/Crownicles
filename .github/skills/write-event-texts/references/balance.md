@@ -1,8 +1,10 @@
 # Équilibre des events par profil de joueur
 
-Un profil de joueur ne doit pas « prendre cher » trop souvent. L'outil `scripts/balance.mjs` mesure, pour une vingtaine de profils types tirés de la production, quelle part des issues qu'ils peuvent obtenir leur coûte vraiment, event par event, carte par carte et sur tout le jeu.
+Un profil de joueur ne doit pas « prendre cher » trop souvent, ni gagner trop souvent ou trop rarement. L'outil `scripts/balance.mjs` mesure, pour une vingtaine de profils types tirés de la production, quelle part des issues qu'ils peuvent obtenir leur coûte vraiment et quelle part les récompense, event par event, carte par carte et sur tout le jeu. Les gains passent par les mêmes contrôles que les pertes.
 
 **Ce qui compte, c'est le global.** Tant que tous les events ne sont pas réécrits, un event peut être déséquilibré : les bornes portent sur l'ensemble du jeu (chaque profil, chaque carte), et les repères par event ne servent qu'à situer un event. Les events relus sont immuables : leurs chiffres guident les prochains events et les réécritures, sans qu'on y retouche.
+
+**Un risque élevé est permis s'il est compensé.** Une carte, un event ou un choix peut faire prendre cher souvent, à condition que ce qu'on y gagne compense ce qu'on y perd : c'est la valeur moyenne qui doit rester équilibrée, pas la fréquence des pertes. Seuls les choix prudents restent prudents dans tous les cas.
 
 ## Utilisation
 
@@ -74,27 +76,43 @@ Elles suivent le tirage du jeu.
 | `profileGap` | 10 points | les meilleurs profils peuvent prendre cher un peu moins souvent, pas beaucoup moins |
 | `inversion` | 2 points | un profil meilleur (tranche et force au moins égales) ne prend jamais cher nettement plus souvent qu'un plus faible |
 | `rewarding` | | chaque profil réel gagne au moins aussi souvent qu'il prend cher |
-| `variantGap` | 5 points | une variante (sans familier, fatiguée, au karma bas…) ne prend pas cher beaucoup plus souvent que son profil de base |
-| `blackZone` | 45 % | aucune carte ne fait prendre cher un profil presque une fois sur deux |
+| `variantGap` | 5 points | une variante (sans familier, fatiguée, au karma bas…) ne prend pas cher beaucoup plus souvent que son profil de base, et ne gagne pas beaucoup moins souvent |
+| `zoneValue` | 5 points | sur chaque carte, la valeur moyenne d'un event pour un profil reste à moins de 5 points de sa moyenne sur tout le jeu. En dessous, c'est une **zone noire** : les gains ne compensent pas les pertes. Au-dessus, c'est une **zone dorée** : les gains écrasent le risque. |
 | `whiteZone` | 5 % | aucune carte n'est sans risque pour un profil réel |
+| `rewardMax` | 40 % | aucun profil ne gagne plus de 2 fois sur 5 : au-delà, une récompense n'en est plus une |
+| `rewardMin` | 12 % | aucun profil réel ne gagne moins d'une fois sur 8 |
+| `rewardGap` | 10 points | entre le profil réel qui gagne le plus souvent et celui qui gagne le moins souvent |
+| `rewardInversion` | 5 points | un profil meilleur ne gagne jamais nettement moins souvent qu'un plus faible. La marge est plus large que pour les pertes, car un soin pèse plus lourd sur une petite réserve de vie, si bien que les débutants gagnent un peu plus souvent. |
+| `barrenZone` | 5 % | aucune carte n'est stérile : chaque profil réel y gagne au moins une fois sur 20 |
+
+Une carte où un profil prend cher plus de 45 % du temps (`highRisk`) est une **zone à haut risque**. Le rapport la liste, mais ce n'est pas une borne franchie tant que sa valeur reste dans les 5 points : une carte dangereuse et généreuse est bienvenue.
 
 ## Les repères par event
 
 Ils situent un event ; il peut les franchir tant que le jeu reste dans les bornes.
 
-- Un choix ne coûte pas plus de 2 fois sur 3 (sauf les choix risqués par nature : voler, pousser, tuer, tricher, corrompre, écraser, entrer par effraction).
+- Un choix ne coûte pas plus de 2 fois sur 3, sauf si ses gains le compensent (valeur à moins de 5 points de la moyenne du profil) ou si c'est un choix risqué par nature : voler, pousser, tuer, tricher, corrompre, écraser, entrer par effraction.
 - Un choix prudent (passer, refuser, rebrousser chemin, attendre, observer…) ne coûte pas plus d'une fois sur 3.
-- L'event, pondéré par les choix des joueurs, ne coûte pas plus d'une fois sur 2, et son choix le plus sûr pas plus d'une fois sur 3.
+- L'event, pondéré par les choix des joueurs, ne coûte pas plus d'une fois sur 2, sauf si ses gains le compensent. Son choix le plus sûr ne coûte pas plus d'une fois sur 3, même dans un event à haut risque.
 - L'écart entre le profil réel le plus exposé et le moins exposé ne dépasse pas 50 points.
 - Un profil réel a au moins 2 issues possibles dans chaque choix, sinon il relit toujours le même texte.
+- Un choix ne récompense pas plus de 2 fois sur 3, et l'event pas plus d'une fois sur 2, sauf si leur risque équilibre ces gains (valeur à moins de 5 points au-dessus de la moyenne du profil).
+- Chaque profil réel peut gagner quelque chose dans au moins un choix.
+- L'écart de gains entre le profil réel le plus récompensé et le moins récompensé ne dépasse pas 50 points.
 
 ## Résultats au 29/11/2026
 
 - La population prend cher sur 16 % des issues, de 22 % pour `débutant-faible` à 14 % pour `vétéran-fort`. Toutes les bornes de profil sont respectées.
 - La moitié de l'écart vient de la vie : les pertes sont en points de vie absolus, donc bien plus lourdes pour un débutant. Avec la même vie maximale pour tous, `débutant-faible` passerait de 22 % à 18 %. L'autre moitié vient des seuils de statistiques qui favorisent les joueurs forts : c'est voulu, tant que l'écart reste faible.
 - Les events qui pèsent le plus sur les débutants, hors events relus : 70, 23, 48, 71, 63 et 29.
+- La population gagne sur 22 % des issues, et les gains sont plats : de 20 % pour `confirmé-faible` à 24 % pour `débutant-faible`. Toutes les bornes de gains sont respectées, et aucune carte n'est stérile. Les débutants gagnent un peu plus souvent parce qu'un soin compte davantage pour eux.
+- Les events non relus qui retiennent le plus les gains des profils confirmés : 22, 51, 45, 5 et 70.
+- Dans 21 events, au moins un profil réel ne peut rien gagner dans aucun choix. Une dizaine d'events ont un choix trop généreux pour certains profils, souvent un repos qui soigne beaucoup un débutant (event 13, l'auberge).
+- Zone noire nette : le Bois Hurlant (events 11 et 23). Les débutants et les intermédiaires y prennent cher 36 à 39 % du temps et n'y gagnent que 10 % du temps, soit 7 à 12 points de moins que leur moyenne. L'event 11 étant relu, c'est l'event 23 qui peut ajouter un gain ou une porte de sortie.
+- Zones noires pour le seul `débutant-faible` (et parfois `débutant-moyen`), à 6 ou 7 points de sa moyenne : le Chemin du Dédale (31, 42, 85), le Mont Célestrum (8, 21, 51) et la Cour du Château (82, 83, 89).
+- Zones dorées pour les débutants : la Voie champêtre (5, 33) et L'Étendue (14, 62).
 - Zones blanches : Le Berceau (events 9 et 22) pour les joueurs à partir du niveau 41, la Route des Merveilles (3, 4 et 73) pour presque tous, et la Forêt Du Vieillard, le Grand Axe et L'Étendue pour certains vétérans. Un nouvel event ou une réécriture sur ces cartes peut y ajouter un risque.
-- Pas de zone noire.
+- Pas encore de zone à haut risque. La Dune (29, 70) en serait l'exemple : les débutants y prennent cher 38 % du temps mais y gagnent 32 % du temps, pour une valeur dans leur moyenne.
 
 ## Rafraîchir les données
 
