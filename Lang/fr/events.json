@@ -848,9 +848,9 @@
     }
   },
   "21": {
-    "text": "Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre qui fend la montagne à perte de vue, et dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout.",
+    "text": "Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout.",
     "introVariants": {
-      "newRope": "Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre qui fend la montagne à perte de vue, et dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout. Une corde neuve est tendue d'un bord à l'autre, le long de sa vieille rampe."
+      "newRope": "Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes le traverse, si étroit qu'on n'y passe qu'un à la fois. Il tangue au vent, et des planches manquent un peu partout. Une corde neuve est tendue d'un bord à l'autre, le long de sa vieille rampe."
     },
     "possibilities": {
       "crossBridge": {
