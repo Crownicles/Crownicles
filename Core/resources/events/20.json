@@ -389,8 +389,7 @@
       "outcomes": {
         "0": {},
         "1": {
-          "effect": "occupied",
-          "lostTime": 10
+          "effect": "scared"
         },
         "2": {
           "requirements": {
