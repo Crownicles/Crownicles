@@ -610,7 +610,7 @@ function checkData(report, inp, out, game) {
 	checkTierVariety(report, dp);
 	checkKarmaOfPeople(report, dp, tp);
 	checkSameSpeciesPets(report, dp, tp, game.pets);
-	checkIntroVariants(report, out, dp);
+	checkIntroVariants(report, out, dp, game.pets);
 	const fightingChoices = entriesOf(dp).filter(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).some(([, x]) => get(x, "fight") !== null));
 	if (fightingChoices.length > 1) {
 		report.warnings.push(`${fightingChoices.length} choices lead to a fight (at most 1 per event)`);
@@ -644,8 +644,9 @@ function checkCharacterPlaces(report, out) {
  * @param {Report} report
  * @param {any} out writer output
  * @param {object} dp possibilities of the data
+ * @param {Map<number, {rarity: number, tags: string[]}>} pets
  */
-function checkIntroVariants(report, out, dp) {
+function checkIntroVariants(report, out, dp, pets) {
 	const left = new Set();
 	for (const [name, possibility] of entriesOf(dp)) {
 		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
@@ -681,15 +682,25 @@ function checkIntroVariants(report, out, dp) {
 				report.errors.push(`data.${name}.${outcome}: removeIntroVariant must be true, on an outcome that requires the intro variant it removes`);
 				continue;
 			}
-			removers.set(req.introVariant, [...removers.get(req.introVariant) ?? [], keysOf(req).length === 1]);
+			// The removal as the player meets it on an occurrence that shows the trace, under the level its possibility asks for
+			const shown = Object.fromEntries(entriesOf(req).filter(([key]) => key !== "introVariant"));
+			const minLevel = get(getOrEmpty(possibility, "condition"), "level");
+			if (minLevel !== null) {
+				shown.level = { ...getOrEmpty(shown, "level"), min: Math.max(get(getOrEmpty(shown, "level"), "min", minLevel), minLevel) };
+			}
+			removers.set(req.introVariant, [...removers.get(req.introVariant) ?? [], { ...x, requirements: shown }]);
 		}
 	}
 	for (const variant of left) {
 		if (!removers.has(variant)) {
 			report.errors.push(`introVariants.${variant}: no outcome removes this trace, it would stay forever: add one that shows how it disappears (removeIntroVariant)`);
 		}
-		else if (!removers.get(variant).some(Boolean)) {
-			report.warnings.push(`introVariants.${variant}: every outcome that removes this trace has another condition, some players would keep it forever`);
+		else {
+			// A removal reserved to a state the player can leave for good (a level below a bound, a cooking level) would leave them the trace forever
+			const gap = checkCoverage(`introVariants.${variant}`, removers.get(variant), pets);
+			if (gap) {
+				report.errors.push(`${gap}: no outcome removes this trace for this player, who would keep it forever`);
+			}
 		}
 	}
 }

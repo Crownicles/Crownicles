@@ -35,11 +35,15 @@ interface OutcomeRequirements {
 
 interface Outcome {
 	requirements?: OutcomeRequirements;
+	condition?: { canAcceptPet?: boolean };
 	consumeMaterials?: { quantity: number } | { quantity: number }[];
 	useBed?: boolean;
+	introVariant?: string;
+	removeIntroVariant?: boolean;
 }
 
 interface Possibility {
+	condition?: { level?: number; canAcceptPet?: boolean };
 	outcomes?: Record<string, Outcome>;
 }
 
@@ -204,6 +208,14 @@ function buildDimensions(outcomes: Outcome[]): Dimension[] {
 		accepts: o => o.requirements?.campaignCurrentMissionId === undefined
 	});
 
+	// A player with a pet and no room in their guild shelter cannot take another one
+	dimensions.push({
+		name: 'canAcceptPet',
+		values: [true, false],
+		constrains: o => o.condition?.canAcceptPet === true,
+		accepts: (o, value) => o.condition?.canAcceptPet !== true || value as boolean
+	});
+
 	return dimensions.filter(d => outcomes.some(d.constrains) || d.name === 'level');
 }
 
@@ -230,6 +242,23 @@ function findProfileWithoutOutcome(candidates: Outcome[], dimensions: Dimension[
 		}
 	}
 	return null;
+}
+
+/**
+ * The outcome as the player meets it on an occurrence that shows its intro variant:
+ * the variant requirement is met, and the condition of its possibility applies to it
+ */
+function asShownWithPossibility(outcome: Outcome, possibility: Possibility): Outcome {
+	const requirements = { ...outcome.requirements, introVariant: undefined };
+	const minLevel = possibility.condition?.level;
+	if (minLevel !== undefined) {
+		requirements.level = { ...requirements.level, min: Math.max(requirements.level?.min ?? minLevel, minLevel) };
+	}
+	return {
+		...outcome,
+		requirements,
+		condition: { canAcceptPet: outcome.condition?.canAcceptPet === true || possibility.condition?.canAcceptPet === true }
+	};
 }
 
 describe('Event requirements validation', () => {
@@ -262,6 +291,22 @@ describe('Event requirements validation', () => {
 							}
 						}
 					}
+				});
+			}
+
+			const traces = new Set(Object.values(possibilities).flatMap(possibility => Object.values(possibility.outcomes || {}))
+				.map(outcome => outcome.introVariant)
+				.filter((trace): trace is string => trace !== undefined));
+			for (const trace of traces) {
+				it(`trace '${trace}' can always be removed, whatever the player becomes`, () => {
+					const removers = Object.values(possibilities).flatMap(possibility => Object.values(possibility.outcomes || {})
+						.filter(outcome => outcome.removeIntroVariant === true && outcome.requirements?.introVariant === trace)
+						.map(outcome => asShownWithPossibility(outcome, possibility)));
+					expect(removers.length, `no outcome removes the trace ${trace}: it would stay forever`).toBeGreaterThan(0);
+
+					// A removal reserved to a state the player can leave for good (a level below a bound, a cooking level, a campaign mission) would leave them the trace forever
+					const gap = findProfileWithoutOutcome(removers, buildDimensions(removers), 0, {});
+					expect(gap, `no outcome removes the trace ${trace} for the player profile ${JSON.stringify(gap)}: they would keep it forever`).toBeNull();
 				});
 			}
 		});
