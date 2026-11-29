@@ -74,7 +74,7 @@ import { MapLinkDataController } from "../../../src/data/MapLink";
 import { MissionsController } from "../../../src/core/missions/MissionsController";
 import { chooseDestination } from "../../../src/core/report/ReportDestinationService";
 import { startBigEventFight } from "../../../src/core/report/ReportBigEventFightService";
-import { applyPossibilityOutcome } from "../../../src/data/events/PossibilityOutcome";
+import { applyPossibilityOutcome, getValidOutcomesForPlayer } from "../../../src/data/events/PossibilityOutcome";
 import { getAvailablePetEntity } from "../../../src/data/events/OutcomeRequirements";
 import PetEntity from "../../../src/core/database/game/models/PetEntity";
 import { verifyPossibilityOutcomeCondition } from "../../../src/data/events/PossibilityOutcomeCondition";
@@ -138,7 +138,7 @@ function firstMapLink(): MapLink {
 
 type OutcomeDouble = {
 	condition?: object; tags?: string[]; forceLeaveCity?: boolean; forceStayInCity?: boolean; fight?: { monster: string; level: number };
-	introVariant?: string;
+	introVariant?: string; requirements?: object;
 };
 
 function bigEvent(id: number, possibilities: Record<string, { outcomes: Record<string, OutcomeDouble>; tags?: string[] }>, tags?: string[]): BigEvent {
@@ -309,6 +309,17 @@ describe("doRandomBigEvent", () => {
 			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 20, "skip", {
 				id: "3", introVariant: "newRecruit"
 			});
+		});
+
+		it("should draw the outcome among those allowed by the intro variant this occurrence shows", async () => {
+			const outcomes = { 0: {}, 4: { requirements: { introVariant: "newRecruit" } } };
+			const guardEvent = bigEvent(20, { end: { outcomes } });
+			vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
+			await startBigEvent(guardEvent);
+
+			await choose(null);
+
+			expect(getValidOutcomesForPlayer).toHaveBeenLastCalledWith(outcomes, row, "newRecruit");
 		});
 
 		it("should apply a random valid outcome of the chosen possibility under the player and missions lock", async () => {

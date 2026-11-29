@@ -399,6 +399,13 @@
               24
             ]
           }
+        },
+        "4": {
+          "requirements": {
+            "introVariant": "newRecruit"
+          },
+          "money": 150,
+          "karma": -5
         }
       }
     }

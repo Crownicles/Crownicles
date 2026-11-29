@@ -102,6 +102,11 @@ export type OutcomeRequirements = {
 	 * The player owns at least one of these badges (only the badges of EVENT_OUTCOME_BADGES)
 	 */
 	badges?: EventOutcomeBadge[];
+
+	/**
+	 * The intro of this occurrence of the event shows this variant: the player got the outcome that leaves it the last time
+	 */
+	introVariant?: string;
 };
 
 /**
@@ -109,13 +114,15 @@ export type OutcomeRequirements = {
  * @param outcome - The outcome requirements and consumed materials
  * @param player - The player to check the outcome against
  * @param playerActiveObjects - The player's active objects, used to calculate stats
+ * @param shownIntroVariant - The intro variant this occurrence of the event shows, if any
  */
 export async function isOutcomeValidForPlayer(
 	outcome: {
 		requirements?: OutcomeRequirements; consumeMaterials?: OutcomeMaterialConsumption; useBed?: boolean;
 	},
 	player: Player,
-	playerActiveObjects: PlayerActiveObjects
+	playerActiveObjects: PlayerActiveObjects,
+	shownIntroVariant?: string
 ): Promise<boolean> {
 	if (outcome.useBed && getNextBedAvailableAt(player.lastBedUsedAt, new Date()) !== null) {
 		return false;
@@ -128,6 +135,10 @@ export async function isOutcomeValidForPlayer(
 	const req = outcome.requirements;
 	if (!req) {
 		return true;
+	}
+
+	if (req.introVariant !== undefined && req.introVariant !== shownIntroVariant) {
+		return false;
 	}
 
 	return areStatRequirementsValid(req, player, playerActiveObjects)

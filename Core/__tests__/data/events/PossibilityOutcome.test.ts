@@ -118,6 +118,23 @@ describe("PossibilityOutcome Requirements", () => {
 		});
 	});
 
+	describe("Intro variant requirement", () => {
+		const trace = {
+			requirements: { introVariant: "newRecruit" }, money: 150
+		};
+
+		it("should only allow the outcome when this occurrence of the event shows the variant", async () => {
+			const valid = await getValidOutcomesForPlayer({ trace }, mockPlayer as Player, "newRecruit");
+
+			expect(valid.map(([key]) => key)).toEqual(["trace"]);
+		});
+
+		it("should hide the outcome without the variant, or with another one", async () => {
+			await expect(getValidOutcomesForPlayer({ trace }, mockPlayer as Player)).resolves.toEqual([]);
+			await expect(getValidOutcomesForPlayer({ trace }, mockPlayer as Player, "otherVariant")).resolves.toEqual([]);
+		});
+	});
+
 	describe("Pet Type Requirements", () => {
 		it("should pass when pet type matches (single type)", async () => {
 			// Mock pet entity avec le bon type

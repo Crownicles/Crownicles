@@ -83,6 +83,7 @@ function coverageDimensions(reqs, pets) {
 		["hasEnchantment", uses("enchantment") ? [false, true] : [true]],
 		["hasWeaponTags", uses("weaponTags") ? [false, true] : [true]],
 		["hasBadges", uses("badges") ? [false, true] : [true]],
+		["hasIntroVariant", uses("introVariant") ? [false, true] : [true]],
 		["bedAvailable", uses("bedAvailable") ? [false, true] : [true]]
 	];
 }
@@ -114,6 +115,7 @@ function areBelongingsCovered(r, profile) {
 	return (!Object.hasOwn(r, "enchantment") || profile.hasEnchantment)
 		&& (!Object.hasOwn(r, "weaponTags") || profile.hasWeaponTags)
 		&& (!Object.hasOwn(r, "badges") || profile.hasBadges)
+		&& (!Object.hasOwn(r, "introVariant") || profile.hasIntroVariant)
 		&& (!Object.hasOwn(r, "bedAvailable") || profile.bedAvailable);
 }
 
@@ -208,7 +210,8 @@ function isProfileCovered(r, profile, pets) {
 function uncoveredProfileError(name, profile) {
 	const { pet } = profile;
 	return `${name}: no valid outcome for level=${profile.level} karma=${profile.karma} health=${profile.health} attack=${profile.attack} defense=${profile.defense} speed=${profile.speed} money=${profile.money} class=${profile.class} pet=${pet === null ? "None" : `(${pet[0]}, ${pet[1]})`}`
-		+ ` cooking=${profile.cooking} weaponLevel=${profile.weaponLevel} armorLevel=${profile.armorLevel} energy=${profile.energyPercent}% materials=${profile.hasMaterials ? "oui" : "aucun"} enchantment=${profile.hasEnchantment ? "oui" : "aucun"} bed=${profile.bedAvailable ? "libre" : "en recharge"}`;
+		+ ` cooking=${profile.cooking} weaponLevel=${profile.weaponLevel} armorLevel=${profile.armorLevel} energy=${profile.energyPercent}% materials=${profile.hasMaterials ? "oui" : "aucun"} enchantment=${profile.hasEnchantment ? "oui" : "aucun"} bed=${profile.bedAvailable ? "libre" : "en recharge"}`
+		+ ` trace=${profile.hasIntroVariant ? "oui" : "aucune"}`;
 }
 
 /**
@@ -272,6 +275,7 @@ function commonPlayerDimensions(reqs, pets) {
 		hasEnchantment: [false],
 		hasWeaponTags: [false],
 		hasBadges: [false],
+		hasIntroVariant: [false],
 		bedAvailable: [true]
 	};
 	return coverageDimensions(reqs, pets).map(([key, values]) => [key, fixed[key] ?? values]);

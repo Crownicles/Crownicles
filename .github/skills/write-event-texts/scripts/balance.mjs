@@ -186,6 +186,7 @@ export function isOutcomeValidForProfile(outcome, profile, materials) {
 		&& (!req.enchantment || isEnchantmentValid(req.enchantment, profile))
 		&& (!req.weaponTags || req.weaponTags.some(tag => profile.weapon.tags.includes(tag)))
 		&& req.campaignCurrentMissionId === undefined
+		&& req.introVariant === undefined
 		&& isPetValid(req, profile.pet)
 		&& (!req.materials || isRangeValid(req.materials.quantity ?? { min: 1 }, materialCount(profile, req.materials, materials)))
 		&& (!req.badges || req.badges.some(badge => profile.badges.includes(badge)));

@@ -51,7 +51,8 @@ describe("Event JSON Validation", () => {
 		"weaponLevel",
 		"armorLevel",
 		"weaponTags",
-		"badges"
+		"badges",
+		"introVariant"
 	];
 
 	eventFiles.forEach(filename => {
@@ -333,6 +334,18 @@ describe("Event JSON Validation", () => {
 				});
 
 				expect(invalidFields).toEqual([]);
+			});
+
+			it("should only require an intro variant that an outcome of the event leaves", () => {
+				if (!eventData?.possibilities) return;
+
+				const outcomes = Object.entries(eventData.possibilities).flatMap(([possibilityKey, possibility]: [string, any]) =>
+					Object.entries(possibility.outcomes ?? {}).map(([outcomeKey, outcome]) => [`${possibilityKey}.outcomes.${outcomeKey}`, outcome] as [string, any]));
+				const leftVariants = new Set(outcomes.map(([, outcome]) => outcome.introVariant).filter(variant => variant !== undefined));
+
+				expect(outcomes
+					.filter(([, outcome]) => outcome.requirements?.introVariant !== undefined && !leftVariants.has(outcome.requirements.introVariant))
+					.map(([path, outcome]) => `${path} requires the intro variant ${outcome.requirements.introVariant}, which no outcome of the event leaves`)).toEqual([]);
 			});
 
 			it("should only use known material types and enchantments", () => {

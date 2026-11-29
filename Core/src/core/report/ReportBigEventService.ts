@@ -105,9 +105,11 @@ function handleFirstReportEnd(event: BigEvent, possibility: PossibilityEntry, fr
  * Pick a random outcome among the ones whose condition passes for the
  * given player. Pure read of game data — safe outside the lock.
  */
-async function pickRandomOutcome(possibility: PossibilityEntry, freshPlayer: Player): Promise<PossibilityOutcomeEntry> {
+async function pickRandomOutcome(event: BigEvent, possibility: PossibilityEntry, freshPlayer: Player): Promise<PossibilityOutcomeEntry> {
+	// This occurrence is only logged after its outcome: the variant read here is the one its intro showed
+	const shownIntroVariant = await event.getIntroVariant(freshPlayer);
 	const validOutcomes: PossibilityOutcomeEntry[] = [];
-	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, freshPlayer)) {
+	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, freshPlayer, shownIntroVariant)) {
 		if (!outcome.condition || await verifyPossibilityOutcomeCondition(outcome.condition, freshPlayer)) {
 			validOutcomes.push([key, outcome]);
 		}
@@ -256,7 +258,7 @@ async function doPossibility(
 		return;
 	}
 
-	const randomOutcome = await pickRandomOutcome(possibility, freshPlayer);
+	const randomOutcome = await pickRandomOutcome(event, possibility, freshPlayer);
 
 	/*
 	 * Ensure the PlayerMissionsInfo row exists before we acquire the lock —

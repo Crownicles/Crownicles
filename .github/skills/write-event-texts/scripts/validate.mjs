@@ -36,7 +36,7 @@ const OUTCOME_KEYS = new Set([
 const FIGHT_CONSEQUENCE_KEYS = new Set(["money", "health", "experience", "effect", "lostTime", "randomItem"]);
 const REQ_RANGES = ["level", "karma", "health", "attack", "defense", "speed", "energyPercent", "money", "petRarity", "cookingLevel", "weaponLevel", "armorLevel"];
 const REQ_LISTS = ["validClassIds", "validPetTypeIds", "excludedPetTypeIds", "petTags", "weaponTags", "badges"];
-const REQ_KEYS = new Set([...REQ_RANGES, ...REQ_LISTS, "campaignCurrentMissionId", "materials", "enchantment"]);
+const REQ_KEYS = new Set([...REQ_RANGES, ...REQ_LISTS, "campaignCurrentMissionId", "materials", "enchantment", "introVariant"]);
 const MATERIAL_FILTERS = new Set(["type", "rarity", "ids", "quantity"]);
 const MATERIAL_TYPES = new Set(["metal", "alloy", "nature", "spiritual", "magic", "leather", "rope", "poison", "explosive", "wood"]);
 const ENCHANT_TYPES = new Set(["damage", "health", "defense", "speed", "magic", "other"]);
@@ -636,6 +636,14 @@ function checkIntroVariants(report, out, dp) {
 	}
 	for (const variant of difference(texts, left)) {
 		report.errors.push(`introVariants.${variant}: no outcome leaves this intro variant`);
+	}
+	for (const [name, possibility] of entriesOf(dp)) {
+		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
+			const required = get(getOrEmpty(x, "requirements"), "introVariant");
+			if (required !== null && !left.has(required)) {
+				report.errors.push(`data.${name}.${outcome}: requires the intro variant ${pyStr(required)}, which no outcome of the event leaves`);
+			}
+		}
 	}
 }
 

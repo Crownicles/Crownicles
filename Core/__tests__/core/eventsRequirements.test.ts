@@ -26,6 +26,7 @@ interface OutcomeRequirements {
 	petTags?: string[];
 	weaponTags?: string[];
 	badges?: string[];
+	introVariant?: string;
 	campaignCurrentMissionId?: number;
 	materials?: { quantity?: Range };
 	enchantment?: object;
@@ -169,6 +170,14 @@ function buildDimensions(outcomes: Outcome[]): Dimension[] {
 		values: [false, true],
 		constrains: o => o.requirements?.badges !== undefined,
 		accepts: (o, value) => !o.requirements?.badges || value as boolean
+	});
+
+	// An outcome left for the intro variant only adds outcomes to the player who has the trace: without it bounds the profiles
+	dimensions.push({
+		name: 'introVariant',
+		values: [false, true],
+		constrains: o => o.requirements?.introVariant !== undefined,
+		accepts: (o, value) => !o.requirements?.introVariant || value as boolean
 	});
 
 	dimensions.push({

@@ -578,16 +578,18 @@ export interface PossibilityOutcome {
  * Get the valid outcomes for a player based on their requirements and the player state
  * @param outcomes - The outcomes to filter
  * @param player - The player to check the outcomes against
+ * @param shownIntroVariant - The intro variant this occurrence of the event shows, if any
  */
 export async function getValidOutcomesForPlayer(
 	outcomes: { [key: string]: PossibilityOutcome },
-	player: Player
+	player: Player,
+	shownIntroVariant?: string
 ): Promise<[string, PossibilityOutcome][]> {
 	const playerActiveObjects: PlayerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 	const validOutcomes: [string, PossibilityOutcome][] = [];
 
 	for (const [key, outcome] of Object.entries(outcomes)) {
-		if (await isOutcomeValidForPlayer(outcome, player, playerActiveObjects)) {
+		if (await isOutcomeValidForPlayer(outcome, player, playerActiveObjects, shownIntroVariant)) {
 			validOutcomes.push([key, outcome]);
 		}
 	}
