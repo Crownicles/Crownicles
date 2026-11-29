@@ -2,7 +2,8 @@
  * Build the balance data of the events from a dump of the production: the typical player profiles,
  * the share of each choice and the visits of each map. Run from the root of the repository:
  *   node .github/skills/write-event-texts/scripts/build-balance-data.mjs
- * The dump (players.md, choices.txt, maps.txt in .event-rewrites/balance/) is described in references/balance.md.
+ * The dump (players.md, choices.md, maps.md in .event-rewrites/balance/: the tables printed by the SQL reader)
+ * and the queries that make it are in references/balance.md.
  * Writes references/balance-data.json, read by balance.mjs.
  */
 import { createRequire } from "node:module";
@@ -132,18 +133,17 @@ function toPlayer(row) {
 const players = parseTable(readFileSync(join(DUMP, "players.md"), "utf8")).map(toPlayer);
 
 /**
- * Share of each choice of each event: "1=cutTree:37,otherWay:11;2=…" (one entry per outcome index, summed here)
+ * Share of each choice of each event, from the rows "event | choice | n"
  */
-function parseChoices(text) {
-	return Object.fromEntries(text.trim().split(";").map(entry => {
-		const [eventId, list] = entry.split("=");
-		const counts = {};
-		for (const pair of list.split(",")) {
-			const [name, count] = pair.split(":");
-			counts[name] = (counts[name] ?? 0) + Number(count);
-		}
-		const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
-		return [eventId, Object.fromEntries(Object.entries(counts).map(([name, count]) => [name, Math.round(count / total * 1000) / 1000]))];
+function parseChoices(rows) {
+	const counts = {};
+	for (const row of rows) {
+		counts[row.event] ??= {};
+		counts[row.event][row.choice] = (counts[row.event][row.choice] ?? 0) + Number(row.n);
+	}
+	return Object.fromEntries(Object.entries(counts).map(([eventId, choices]) => {
+		const total = Object.values(choices).reduce((sum, count) => sum + count, 0);
+		return [eventId, Object.fromEntries(Object.entries(choices).map(([name, count]) => [name, Math.round(count / total * 1000) / 1000]))];
 	}));
 }
 
@@ -224,8 +224,8 @@ const data = {
 	players: players.length,
 	tiredShare: Math.round(players.filter(player => player.energyPercent < 40).length / players.length * 1000) / 1000,
 	profiles: [...medoids, ...variantProfiles(medoids.find(profile => profile.id === "confirmé-moyen"))],
-	choiceShares: parseChoices(readFileSync(join(DUMP, "choices.txt"), "utf8")),
-	mapVisits: Object.fromEntries(readFileSync(join(DUMP, "maps.txt"), "utf8").trim().split(",").map(pair => pair.split(":").map(Number)))
+	choiceShares: parseChoices(parseTable(readFileSync(join(DUMP, "choices.md"), "utf8"))),
+	mapVisits: Object.fromEntries(parseTable(readFileSync(join(DUMP, "maps.md"), "utf8")).map(row => [Number(row.map), Number(row.arrivals)]))
 };
 writeFile(OUTPUT, `${stringifyJson(data, "\t")}\n`);
 console.log(`${data.profiles.length} profiles from ${players.length} players written to ${OUTPUT}`);

@@ -20,7 +20,8 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
   - `brief.md` : la consigne complète donnée à un rédacteur (format de sortie, exemples, retours de relecture) ;
   - `reference.md` : les champs d'une issue, les altérations, toutes les conditions et leurs repères en production ;
   - `repasse.md` : reprendre un event déjà réécrit avant les règles actuelles ;
-  - `draft-rework.md` : reprendre le brouillon d'un contributeur.
+  - `draft-rework.md` : reprendre le brouillon d'un contributeur ;
+  - `balance.md` : l'équilibre des events pour vingt profils types de la production, ses bornes et comment rafraîchir les données.
 
 ## Style
 
@@ -238,6 +239,15 @@ Si l'une n'a pas de réponse dans le texte, l'issue ne tient pas.
   - Le test `eventsRequirements.test.ts` explore toutes les conditions (karma, familier, cuisine, matériaux, enchantement compris) et donne le profil sans issue.
   - Piège fréquent : deux plages qui ne se touchent pas (`speed` `max` 200 et `min` 250 laissent 201 à 249 sans issue). Les plages opposées doivent se recouvrir ou se toucher, sinon il faut une issue sans condition.
 
+### L'équilibre entre les profils
+
+Aucun profil de joueur ne doit prendre cher trop souvent, et aucune carte ne doit être sans risque ou trop punitive. `scripts/balance.mjs` le mesure sur vingt profils types tirés des joueurs réguliers de la production : une issue « coûte » quand elle enlève au moins 10 % de la vie, bloque 3 h 20 ou prend 250 pièces. Méthode, profils et bornes : `references/balance.md`.
+
+- **Ce qui compte, c'est le global.** Les bornes portent sur tout le jeu : chaque profil prend cher entre 8 % et 25 % du temps, chaque carte entre 5 % et 45 %. Un event seul peut sortir des repères, surtout tant que tous ne sont pas réécrits.
+- **Un léger avantage aux meilleurs profils est voulu**, pas un gros : 10 points d'écart au plus entre le profil le plus exposé et le moins exposé, et jamais un profil plus fort qui prend cher plus souvent qu'un plus faible.
+- **Les events relus sont immuables.** Leurs chiffres guident les autres : avant d'écrire un event, regarde si sa carte est une zone blanche (ajoute un risque) ou noire (ajoute une porte de sortie), et quels profils les events voisins exposent déjà.
+- `validate.mjs` affiche comment la réécriture déplace les chiffres globaux et les bornes ; c'est une information, pas une erreur.
+
 ### Texte et mécanique
 
 - **Chaque issue a son texte et chaque texte son issue.** La mécanique doit correspondre au texte :
@@ -356,7 +366,7 @@ Les scripts sont dans `scripts/` à côté de ce fichier, et se lancent depuis l
 
 1. **Préparer l'entrée.** `node .github/skills/write-event-texts/scripts/prepare.mjs <id> [--draft-ref <commit>]` écrit `input/<id>.json` : les textes et la mécanique de `develop`, le canon du lieu (lu dans la bible) et, avec `--draft-ref`, une version à reprendre (champ `draft`) : le brouillon d'un contributeur, ou `HEAD` pour repasser un event déjà réécrit.
 2. **Écrire la sortie**, en commençant par visualiser la scène (première puce des `notes`). Le rédacteur (souvent un agent, à qui l'on donne `references/brief.md` et, selon le cas, `repasse.md` ou `draft-rework.md`) écrit `out/<id>.json` : `text`, `possibilities`, `data` (le contenu complet de `Core/resources/events/<id>.json`), `icons` et `notes`.
-3. **Valider.** `node .github/skills/write-event-texts/scripts/validate.mjs <id>` vérifie le style, les longueurs, la parité entre textes et données, les destinations et la couverture de tous les profils.
+3. **Valider.** `node .github/skills/write-event-texts/scripts/validate.mjs <id>` vérifie le style, les longueurs, la parité entre textes et données, les destinations et la couverture de tous les profils. Sa section `BALANCE` dit comment l'event déplace l'équilibre global (`references/balance.md`) ; `node .github/skills/write-event-texts/scripts/balance.mjs <id>` en donne le détail profil par profil.
 4. **Appliquer.** `node .github/skills/write-event-texts/scripts/apply.mjs [ids]` écrit `Lang/fr/events.json`, `Core/resources/events/<id>.json` et les emojis dans `Lib/src/CrowniclesIcons.ts` (il retire ceux des issues supprimées). Il n'écrit que le français : les autres langues sont à traduire ensuite (`node .github/scripts/check-translations.mjs parity Lang` liste les clés manquantes).
 5. **Tester :**
    - `cd Core && npx vitest run __tests__/data/events __tests__/core/eventsRequirements.test.ts` ;
@@ -453,4 +463,5 @@ Quand le propriétaire recopie une issue en y changeant quelques mots, sans autr
 - **Event 20 (GabrieLre)** : *un garde aux armes de la cité* et *invoquant* sonnaient bizarre ; l'issue du joueur fatigué passe à `energyPercent` `max` 39, juste sous le seuil des combats ; un choix doit offrir plus de deux issues au joueur courant, et chaque palier de défense a son issue jusqu'aux plus hautes. Voir « Exemples relevés en relecture » et « Combats ».
 - **Champignons et débutants (le propriétaire, event 17)** : ne pas reconnaître un champignon vénéneux visait `cookingLevel` `max` 0 ; c'est le lot de tout débutant, `max` 30. Voir « Cuisine, matériaux, enchantements ».
 - **Gibier et familier de la même espèce (le propriétaire, event 17)** : un faisan plumé et rôti s'affichait au joueur qui a une volaille. Condition `excludedPetTypeIds`, et une issue dédiée quand l'exclusion vide un choix (le renard de l'event 19). Voir « Classes et familiers ».
+- **Équilibre par profil (le propriétaire)** : un profil de joueur ne doit pas prendre cher trop souvent, ni une carte être sans risque ou trop punitive ; ce qui compte est le global, avec un léger avantage aux meilleurs profils. Outil `balance.mjs`, vingt profils tirés de la production. Voir « L'équilibre entre les profils ».
 - **Cuisine, matériaux, équipement** : des issues doivent dépendre du niveau de cuisine, des matériaux et des enchantements ou améliorations de l'équipement, et certaines peuvent consommer des matériaux. Voir « L'échelle des seuils ».
