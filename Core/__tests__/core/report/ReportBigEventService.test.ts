@@ -138,6 +138,7 @@ function firstMapLink(): MapLink {
 
 type OutcomeDouble = {
 	condition?: object; tags?: string[]; forceLeaveCity?: boolean; forceStayInCity?: boolean; fight?: { monster: string; level: number };
+	introVariant?: string;
 };
 
 function bigEvent(id: number, possibilities: Record<string, { outcomes: Record<string, OutcomeDouble>; tags?: string[] }>, tags?: string[]): BigEvent {
@@ -297,6 +298,19 @@ describe("doRandomBigEvent", () => {
 			expect(applyPossibilityOutcome).toHaveBeenCalledWith(expect.objectContaining({ pet: lockedPet }), lockedRow, context, response);
 		});
 
+		it("should log the intro variant the outcome leaves with it, for the next time the player gets the event", async () => {
+			await startBigEvent(bigEvent(20, {
+				skip: { outcomes: { 3: { introVariant: "newRecruit" } } },
+				end: { outcomes: { 0: {} } }
+			}));
+
+			await choose("skip");
+
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 20, "skip", {
+				id: "3", introVariant: "newRecruit"
+			});
+		});
+
 		it("should apply a random valid outcome of the chosen possibility under the player and missions lock", async () => {
 			const tagged = bigEvent(5, {
 				north: {
@@ -335,7 +349,7 @@ describe("doRandomBigEvent", () => {
 					missionId: tag, params: { tags }
 				}])
 			]);
-			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 5, "north", "a");
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 5, "north", { id: "a" });
 			expect(BlockingUtils.unblockPlayer).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);
 		});
 
@@ -392,7 +406,7 @@ describe("doRandomBigEvent", () => {
 
 			expect(chooseDestination).not.toHaveBeenCalled();
 			expect(lockedRow.save).toHaveBeenCalledTimes(2);
-			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 5, "north", "1");
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 5, "north", { id: "1" });
 			expect(startBigEventFight).toHaveBeenCalledWith(freshRow, {
 				eventId: 5,
 				possibilityId: "north",
@@ -424,7 +438,7 @@ describe("doRandomBigEvent", () => {
 				eventId: ReportConstants.FIRST_BIG_EVENT_ID,
 				possibilityId: ReportConstants.END_POSSIBILITY_ID
 			});
-			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", ReportConstants.FIRST_BIG_EVENT_ID, ReportConstants.END_POSSIBILITY_ID, "0");
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", ReportConstants.FIRST_BIG_EVENT_ID, ReportConstants.END_POSSIBILITY_ID, { id: "0" });
 			expect(withLockedEntities).not.toHaveBeenCalled();
 			expect(applyPossibilityOutcome).not.toHaveBeenCalled();
 			expect(BlockingUtils.unblockPlayer).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);

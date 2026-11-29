@@ -160,7 +160,7 @@ async function exportEventsAndAlterations(logsPlayerId: number, csvFiles: GDPRCs
 		LogsPlayersPossibilities,
 		playerIdWhere(logsPlayerId),
 		p => ({
-			possibilityId: p.possibilityId, date: p.date
+			possibilityId: p.possibilityId, date: p.date, introVariant: p.introVariant
 		})
 	);
 	if (possibilitiesCsv) {

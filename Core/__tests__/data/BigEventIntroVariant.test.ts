@@ -32,47 +32,29 @@ afterEach(() => {
 });
 
 describe("BigEvent.getIntroVariant", () => {
-	it("shows the variant left by the outcome the player got the last time", async () => {
-		vi.spyOn(LogsReadRequests, "getLastEventOutcome").mockResolvedValue({
-			possibilityName: "skip", outcomeId: "3"
-		});
+	it("shows the variant logged with the outcome the player got the last time", async () => {
+		vi.spyOn(LogsReadRequests, "getLastEventIntroVariant").mockResolvedValue("newRecruit");
 
 		await expect(guardEvent.getIntroVariant(player)).resolves.toBe("newRecruit");
-		expect(LogsReadRequests.getLastEventOutcome).toHaveBeenCalledWith("explorer", 20);
+		expect(LogsReadRequests.getLastEventIntroVariant).toHaveBeenCalledWith("explorer", 20);
 	});
 
-	it("keeps the usual intro once another outcome of the event replaced it", async () => {
-		vi.spyOn(LogsReadRequests, "getLastEventOutcome").mockResolvedValue({
-			possibilityName: "skip", outcomeId: "0"
-		});
+	it("keeps the usual intro when the last outcome of the event left no variant", async () => {
+		vi.spyOn(LogsReadRequests, "getLastEventIntroVariant").mockResolvedValue(null);
 
 		await expect(guardEvent.getIntroVariant(player)).resolves.toBeUndefined();
 	});
 
-	it("keeps the usual intro for a player who never got the event", async () => {
-		vi.spyOn(LogsReadRequests, "getLastEventOutcome").mockResolvedValue(null);
+	it("keeps the usual intro when the logged variant was removed from the event since", async () => {
+		vi.spyOn(LogsReadRequests, "getLastEventIntroVariant").mockResolvedValue("formerVariant");
 
-		await expect(guardEvent.getIntroVariant(player)).resolves.toBeUndefined();
-	});
-
-	it("keeps the usual intro when the logged outcome no longer exists in the event", async () => {
-		const lastOutcome = vi.spyOn(LogsReadRequests, "getLastEventOutcome");
-
-		lastOutcome.mockResolvedValue({
-			possibilityName: "bribe", outcomeId: "3"
-		});
-		await expect(guardEvent.getIntroVariant(player)).resolves.toBeUndefined();
-
-		lastOutcome.mockResolvedValue({
-			possibilityName: "skip", outcomeId: "9"
-		});
 		await expect(guardEvent.getIntroVariant(player)).resolves.toBeUndefined();
 	});
 
 	it("never reads the logs for an event no outcome of which leaves a variant", async () => {
-		const lastOutcome = vi.spyOn(LogsReadRequests, "getLastEventOutcome");
+		const loggedVariant = vi.spyOn(LogsReadRequests, "getLastEventIntroVariant");
 
 		await expect(eventWith({ 0: { karma: -2 } }).getIntroVariant(player)).resolves.toBeUndefined();
-		expect(lastOutcome).not.toHaveBeenCalled();
+		expect(loggedVariant).not.toHaveBeenCalled();
 	});
 });

@@ -92,7 +92,7 @@ function isFirstReportEndChoice(event: BigEvent, possibility: PossibilityEntry):
  * we want to log + acknowledge it but skip the full outcome pipeline.
  */
 function handleFirstReportEnd(event: BigEvent, possibility: PossibilityEntry, freshPlayer: Player, response: CrowniclesPacket[]): void {
-	crowniclesInstance?.logsDatabase.logBigEvent(freshPlayer.keycloakId, event.id, possibility[0], "0")
+	crowniclesInstance?.logsDatabase.logBigEvent(freshPlayer.keycloakId, event.id, possibility[0], { id: "0" })
 		.then();
 	response.push(makePacket(CommandReportBigEventResultRes, {
 		...ReportConstants.EMPTY_BIG_EVENT_RESULT,
@@ -203,7 +203,10 @@ async function applyLockedOutcomeUnderLock(
 	await lockedPlayer.save();
 
 	// Log only after the outcome is durably persisted (#3760).
-	crowniclesInstance?.logsDatabase.logBigEvent(lockedPlayer.keycloakId, event.id, possibility[0], randomOutcome[0])
+	crowniclesInstance?.logsDatabase.logBigEvent(lockedPlayer.keycloakId, event.id, possibility[0], {
+		id: randomOutcome[0],
+		introVariant: randomOutcome[1].introVariant
+	})
 		.then();
 
 	return pendingFight;

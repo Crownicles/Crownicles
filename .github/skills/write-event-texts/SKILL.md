@@ -282,12 +282,12 @@ Aucun profil de joueur ne doit prendre cher trop souvent, et aucune carte ne doi
 
 ### Une issue qui laisse une trace
 
-Une issue peut changer l'intro de la prochaine fois où le joueur tombe sur le même event : `"introVariant": "<clé>"` dans ses données, et le texte de l'intro modifiée dans `introVariants.<clé>` de `Lang/fr/events.json` (dans l'atelier, `introVariants` à côté de `text`). Le jeu lit dans l'historique du joueur la dernière issue qu'il a eue à cet event : si elle porte un `introVariant`, l'intro modifiée s'affiche. La trace s'efface d'elle-même, puisque l'issue suivante la remplace. Chaque event garde sa propre trace : un joueur peut en avoir plusieurs en attente, dans des events différents.
+Une issue peut changer l'intro de la prochaine fois où le joueur tombe sur le même event : `"introVariant": "<clé>"` dans ses données, et le texte de l'intro modifiée dans `introVariants.<clé>` de `Lang/fr/events.json` (dans l'atelier, `introVariants` à côté de `text`). Le jeu enregistre la clé avec l'issue dans l'historique du joueur, puis relit la dernière issue qu'il a eue à cet event : si elle a laissé une variante, l'intro modifiée s'affiche. La trace s'efface d'elle-même, puisque l'issue suivante la remplace. Chaque event garde sa propre trace : un joueur peut en avoir plusieurs en attente, dans des events différents.
 
 - **La même scène, avec un détail discret mais clair** qui rappelle ce qui s'est passé. Le joueur qui a eu l'issue le reconnaît ; celui qui ne l'a pas eue ne voit jamais la variante. Le reste de l'intro ne change pas.
 - **Toutes les issues de l'event restent vraies avec la variante**, comme avec l'intro normale (voir « L'intro fixe l'état des choses »).
 - **Une boucle est bienvenue.** Si l'issue peut revenir dans la scène modifiée, elle laisse la même trace, et l'histoire se répète sans fin.
-- **L'issue garde son numéro.** Le jeu la retrouve par son numéro : renuméroter, ou donner à la trace un numéro qui a servi à une autre issue, ferait apparaître la variante à des joueurs qui ne l'ont pas méritée.
+- **Les issues se renumérotent sans risque.** L'historique garde la clé de la variante, pas le numéro de l'issue. Une variante retirée de l'event est ignorée : le joueur retrouve l'intro normale.
 - **Exemple, event 20.** Le joueur au karma très bas passe son chemin. Le garde lui confie la bourse volée en guise d'acompte : il aura un jour besoin de lui pour libérer la place de son sergent. À la visite suivante, le garde porte un uniforme tout neuf, et la femme est acculée sous l'avis de recherche d'un sergent disparu. Le joueur comprend que l'ancien garde a pris la place du sergent, et qu'une nouvelle recrue a repris son racket. S'il passe encore son chemin, la nouvelle recrue lui fait la même offre.
 
 ### L'échelle des seuils

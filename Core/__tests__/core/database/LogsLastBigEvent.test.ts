@@ -2,77 +2,96 @@ import {
 	afterEach, beforeEach, describe, expect, it, vi
 } from "vitest";
 import { Op } from "sequelize";
+import { LogsDatabase } from "../../../src/core/database/logs/LogsDatabase";
 import { LogsReadRequests } from "../../../src/core/database/logs/LogsReadRequests";
 import { LogsPossibilities } from "../../../src/core/database/logs/models/LogsPossibilities";
 import { LogsPlayers } from "../../../src/core/database/logs/models/LogsPlayers";
 import { LogsPlayersPossibilities } from "../../../src/core/database/logs/models/LogsPlayersPossibilities";
 
-// The outcomes of event 20 recorded in the logs: "end" is stored without a possibility name
-const eventPossibilities = [
-	{
-		id: 31, possibilityName: "skip", issueIndex: 3
-	},
-	{
-		id: 32, possibilityName: null, issueIndex: 1
-	}
-] as LogsPossibilities[];
+const LOG_PLAYER_ID = 12;
 
-function lastLog(possibilityId: number): void {
+function lastLog(introVariant: string | null): void {
 	vi.spyOn(LogsPlayersPossibilities, "findOne").mockResolvedValue({
-		possibilityId, date: 1_700_000_000
+		possibilityId: 31, date: 1_700_000_000, introVariant
 	} as LogsPlayersPossibilities);
 }
-
-beforeEach(() => {
-	vi.spyOn(LogsPossibilities, "findAll").mockResolvedValue(eventPossibilities);
-	vi.spyOn(LogsPlayers, "findOne").mockResolvedValue({ id: 12 } as LogsPlayers);
-});
 
 afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-describe("LogsReadRequests.getLastEventOutcome", () => {
-	it("gives the choice and the outcome of the last time the player got the event", async () => {
-		lastLog(31);
+describe("LogsDatabase.logBigEvent", () => {
+	const logs = Object.create(LogsDatabase.prototype) as LogsDatabase;
 
-		await expect(LogsReadRequests.getLastEventOutcome("explorer", 20)).resolves.toEqual({
-			possibilityName: "skip", outcomeId: "3"
+	beforeEach(() => {
+		vi.spyOn(LogsDatabase, "findOrCreatePlayer").mockResolvedValue({ id: LOG_PLAYER_ID } as LogsPlayers);
+		vi.spyOn(LogsPossibilities, "findOrCreate").mockResolvedValue([{ id: 31 } as LogsPossibilities, false]);
+		vi.spyOn(LogsPlayersPossibilities, "create").mockResolvedValue({} as LogsPlayersPossibilities);
+	});
+
+	it("logs the intro variant the outcome leaves with it", async () => {
+		await logs.logBigEvent("explorer", 20, "skip", {
+			id: "3", introVariant: "newRecruit"
 		});
+
+		expect(LogsPossibilities.findOrCreate).toHaveBeenCalledWith({
+			where: {
+				bigEventId: 20, possibilityName: "skip", issueIndex: 3
+			}
+		});
+		expect(LogsPlayersPossibilities.create).toHaveBeenCalledWith(expect.objectContaining({
+			playerId: LOG_PLAYER_ID, possibilityId: 31, introVariant: "newRecruit"
+		}));
+	});
+
+	it("logs no variant for an outcome that leaves none, which wipes the previous one", async () => {
+		await logs.logBigEvent("explorer", 20, "end", { id: "0" });
+
+		expect(LogsPossibilities.findOrCreate).toHaveBeenCalledWith({
+			where: {
+				bigEventId: 20, possibilityName: null, issueIndex: 0
+			}
+		});
+		expect(LogsPlayersPossibilities.create).toHaveBeenCalledWith(expect.objectContaining({ introVariant: null }));
+	});
+});
+
+describe("LogsReadRequests, last time the player got a big event", () => {
+	beforeEach(() => {
+		vi.spyOn(LogsPossibilities, "findAll").mockResolvedValue([{ id: 31 }, { id: 32 }] as LogsPossibilities[]);
+		vi.spyOn(LogsPlayers, "findOne").mockResolvedValue({ id: LOG_PLAYER_ID } as LogsPlayers);
+	});
+
+	it("gives the intro variant logged with the last outcome of the event", async () => {
+		lastLog("newRecruit");
+
+		await expect(LogsReadRequests.getLastEventIntroVariant("explorer", 20)).resolves.toBe("newRecruit");
 		expect(LogsPossibilities.findAll).toHaveBeenCalledWith({ where: { bigEventId: 20 } });
 		expect(LogsPlayersPossibilities.findOne).toHaveBeenCalledWith({
 			order: [["date", "DESC"]],
 			where: {
 				possibilityId: { [Op.in]: [31, 32] },
-				playerId: 12
+				playerId: LOG_PLAYER_ID
 			}
 		});
 	});
 
-	it("names the end possibility, logged without a name", async () => {
-		lastLog(32);
+	it("gives no variant when the last outcome left none", async () => {
+		lastLog(null);
 
-		await expect(LogsReadRequests.getLastEventOutcome("explorer", 20)).resolves.toEqual({
-			possibilityName: "end", outcomeId: "1"
-		});
+		await expect(LogsReadRequests.getLastEventIntroVariant("explorer", 20)).resolves.toBeNull();
 	});
 
-	it("gives nothing to a player who never got the event", async () => {
+	it("gives no variant to a player who never got the event or is unknown to the logs", async () => {
 		vi.spyOn(LogsPlayersPossibilities, "findOne").mockResolvedValue(null);
+		await expect(LogsReadRequests.getLastEventIntroVariant("explorer", 20)).resolves.toBeNull();
 
-		await expect(LogsReadRequests.getLastEventOutcome("explorer", 20)).resolves.toBeNull();
-	});
-
-	it("gives nothing to a player unknown to the logs", async () => {
 		vi.spyOn(LogsPlayers, "findOne").mockResolvedValue(null);
-
-		await expect(LogsReadRequests.getLastEventOutcome("explorer", 20)).resolves.toBeNull();
+		await expect(LogsReadRequests.getLastEventIntroVariant("explorer", 20)).resolves.toBeNull();
 	});
-});
 
-describe("LogsReadRequests.getLastEventDate", () => {
 	it("still gives the date of the last time the player got the event", async () => {
-		lastLog(31);
+		lastLog(null);
 
 		await expect(LogsReadRequests.getLastEventDate("explorer", 20)).resolves.toEqual(new Date(1_700_000_000_000));
 	});

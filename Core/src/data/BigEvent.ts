@@ -43,18 +43,22 @@ export class BigEvent extends Data<number> {
 	}
 
 	/**
-	 * The intro variant left by the outcome the player got the last time they got this event, if that outcome leaves one
+	 * The intro variant left by the outcome the player got the last time they got this event, if the event still has it
 	 * @param player
 	 */
 	public async getIntroVariant(player: Player): Promise<string | undefined> {
+		const introVariants = new Set(Object.values(this.possibilities)
+			.flatMap(possibility => Object.values(possibility.outcomes).map(outcome => outcome.introVariant)));
+		introVariants.delete(undefined);
+
 		// Most events have no variant: they never read the logs
-		const hasIntroVariants = Object.values(this.possibilities)
-			.some(possibility => Object.values(possibility.outcomes).some(outcome => outcome.introVariant));
-		if (!hasIntroVariants) {
+		if (introVariants.size === 0) {
 			return undefined;
 		}
-		const lastOutcome = await LogsReadRequests.getLastEventOutcome(player.keycloakId, this.id);
-		return lastOutcome ? this.possibilities[lastOutcome.possibilityName]?.outcomes[lastOutcome.outcomeId]?.introVariant : undefined;
+
+		// A variant removed from the event since it was logged is ignored
+		const loggedVariant = await LogsReadRequests.getLastEventIntroVariant(player.keycloakId, this.id);
+		return loggedVariant && introVariants.has(loggedVariant) ? loggedVariant : undefined;
 	}
 }
 

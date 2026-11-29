@@ -523,7 +523,7 @@ export interface PossibilityOutcome {
 
 	/**
 	 * Key of the intro variant shown the next time the player gets this event (`introVariants.<key>` in the translations).
-	 * The variant lasts until then: the next outcome of the event, logged, replaces this one
+	 * The key is logged with the outcome and lasts until the next outcome of the event, logged after it
 	 */
 	introVariant?: string;
 

@@ -71,7 +71,7 @@ Ne modifie **aucun** autre fichier, et surtout pas le dépôt Crownicles.
 - `data` est le contenu complet du fichier `Core/resources/events/<id>.json` réécrit : mêmes `triggers`, toutes les possibilités et issues, avec leur mécanique. Les clés de `possibilities` (textes) et de `data.possibilities` doivent être identiques, issue par issue.
 - Numérote les issues `"0"`, `"1"`, `"2"`… dans chaque possibilité. Tu peux renuméroter les issues d'origine.
 - `icons` : un emoji pour chaque **nouvelle** possibilité, et pour chaque **nouvelle** issue de `end` (le jeu en affiche un pour chacune). Rien pour ce qui existait déjà.
-- `introVariants` (facultatif) : `{ "<clé>": "Intro modifiée." }`, les intros que laissent les issues qui portent `"introVariant": "<clé>"`. Voir « Une issue qui laisse une trace » dans le skill. Une issue qui porte `introVariant` garde son numéro : le jeu la retrouve dans l'historique du joueur par ce numéro.
+- `introVariants` (facultatif) : `{ "<clé>": "Intro modifiée." }`, les intros que laissent les issues qui portent `"introVariant": "<clé>"`. Voir « Une issue qui laisse une trace » dans le skill.
 
 ## Ce qu'on attend, par l'exemple (events déjà réécrits et validés)
 
