@@ -8,7 +8,7 @@ import {
 import {
 	ActionRowBuilder,
 	ButtonBuilder,
-	ButtonInteraction, ButtonStyle, Message, parseEmoji, StringSelectMenuBuilder,
+	ButtonInteraction, ButtonStyle, Message, StringSelectMenuBuilder,
 	StringSelectMenuInteraction, StringSelectMenuOptionBuilder, User
 } from "discord.js";
 import { Constants } from "../../../../Lib/src/constants/Constants";
@@ -54,25 +54,31 @@ async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
 	return null;
 }
 
-async function mainPage(interaction: CrowniclesInteraction | StringSelectMenuInteraction, notificationsConfiguration: NotificationsConfiguration, lng: Language): Promise<void> {
+async function mainPage(interaction: CrowniclesInteraction | ButtonInteraction | StringSelectMenuInteraction, notificationsConfiguration: NotificationsConfiguration, lng: Language): Promise<void> {
 	clearCurrentCollector(interaction.user.id);
 
 	// Build the rows and buttons
 	const chooseEnabledCustomId = "chooseEnabled";
 	const chooseSendTypeCustomId = "chooseSendType";
+	const toggleAllCustomId = "toggleAll";
 	const chooseEnabledEmoji = CrowniclesIcons.notifications.bell;
 	const chooseSendTypeEmoji = CrowniclesIcons.notifications.sendLocation;
 
 	const row = new ActionRowBuilder<ButtonBuilder>();
 	row.addComponents(new ButtonBuilder()
-		.setEmoji(parseEmoji(chooseEnabledEmoji)!)
+		.setEmoji(chooseEnabledEmoji)
 		.setCustomId(chooseEnabledCustomId)
 		.setLabel(i18n.t("commands:notifications.enableDisable", { lng }))
 		.setStyle(ButtonStyle.Secondary));
-	const allTypesDisabled = NotificationsTypes.ALL.every(notificationType => !notificationType.value(notificationsConfiguration).enabled);
+	const allTypesDisabled = NotificationsTypes.areAllDisabled(notificationsConfiguration);
+	row.addComponents(new ButtonBuilder()
+		.setEmoji(allTypesDisabled ? CrowniclesIcons.notifications.enableAll : CrowniclesIcons.notifications.disableAll)
+		.setCustomId(toggleAllCustomId)
+		.setLabel(i18n.t(allTypesDisabled ? "commands:notifications.enableAll" : "commands:notifications.disableAll", { lng }))
+		.setStyle(ButtonStyle.Secondary));
 	if (!allTypesDisabled) {
 		row.addComponents(new ButtonBuilder()
-			.setEmoji(parseEmoji(chooseSendTypeEmoji)!)
+			.setEmoji(chooseSendTypeEmoji)
 			.setCustomId(chooseSendTypeCustomId)
 			.setLabel(i18n.t("commands:notifications.sendLocation", { lng }))
 			.setStyle(ButtonStyle.Secondary));
@@ -84,16 +90,15 @@ async function mainPage(interaction: CrowniclesInteraction | StringSelectMenuInt
 		components: [row]
 	};
 	let msg: Message | null | undefined;
-	if (!interaction.isStringSelectMenu()) {
-		msg = await interaction.replyWithMessage(messageOptions);
-	}
-
-	// Click on Buttons/Menu
-	else {
-		msg = (await (interaction as ButtonInteraction | StringSelectMenuInteraction).update({
+	if (interaction.isStringSelectMenu() || interaction.isButton()) {
+		// Click on Buttons/Menu
+		msg = (await interaction.update({
 			...messageOptions,
 			withResponse: true
 		})).resource?.message;
+	}
+	else {
+		msg = await interaction.replyWithMessage(messageOptions);
 	}
 
 	if (!msg) {
@@ -121,6 +126,14 @@ async function mainPage(interaction: CrowniclesInteraction | StringSelectMenuInt
 		if (buttonInteraction.customId === chooseSendTypeCustomId) {
 			buttonCollector.stop(forceStopReason);
 			await chooseSendType(buttonInteraction, notificationsConfiguration, lng);
+			return;
+		}
+
+		if (buttonInteraction.customId === toggleAllCustomId) {
+			buttonCollector.stop(forceStopReason);
+			NotificationsTypes.setAllEnabled(notificationsConfiguration, NotificationsTypes.areAllDisabled(notificationsConfiguration));
+			await notificationsConfiguration.save();
+			await mainPage(buttonInteraction, notificationsConfiguration, lng);
 		}
 	});
 
@@ -145,7 +158,7 @@ function getSettingsRows(notificationsConfiguration: NotificationsConfiguration,
 		notificationsOptions.push(
 			new StringSelectMenuOptionBuilder()
 				.setLabel(i18n.t(notificationType.i18nKey, { lng }))
-				.setEmoji(parseEmoji(notificationType.emote)!)
+				.setEmoji(notificationType.emote)
 				.setValue(notificationType.customId)
 		);
 	});
@@ -153,7 +166,7 @@ function getSettingsRows(notificationsConfiguration: NotificationsConfiguration,
 	notificationsOptions.push(
 		new StringSelectMenuOptionBuilder()
 			.setLabel(i18n.t("commands:notifications.back", { lng }))
-			.setEmoji(parseEmoji(CrowniclesIcons.notifications.back)!)
+			.setEmoji(CrowniclesIcons.notifications.back)
 			.setValue(NotificationsConstantsClass.MENU_IDS.BACK)
 	);
 
@@ -201,7 +214,7 @@ async function chooseEnabled(buttonInteraction: ButtonInteraction, notifications
 		}
 		const notificationType = NotificationsTypes.ALL.find(notificationType => notificationType.customId === collectorMenuInteraction.values[0]);
 		if (notificationType) {
-			notificationType.toggleCallback(notificationsConfiguration);
+			notificationType.setEnabledCallback(notificationsConfiguration, !notificationType.value(notificationsConfiguration).enabled);
 			await notificationsConfiguration.save();
 			const embed = getNotificationsEmbed(notificationsConfiguration, collectorMenuInteraction.user, lng, i18n.t("commands:notifications.footerEnableDisable", { lng }));
 			await collectorMenuInteraction.update({
@@ -261,7 +274,7 @@ async function chooseSendType(buttonInteraction: ButtonInteraction, notification
 			notificationType.changeSendTypeCallback(
 				notificationsConfiguration,
 				(notificationType.value(notificationsConfiguration).sendType + 1) % (Object.keys(NotificationSendTypeEnum).length / 2),
-				buttonInteraction.channel!.id
+				buttonInteraction.channelId
 			);
 			await notificationsConfiguration.save();
 

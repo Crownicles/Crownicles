@@ -2334,6 +2334,8 @@
       "gardenAllPlantsReady": "Alle Pflanzen im Garten, die geerntet werden können"
     },
     "enableDisable": "Aktivieren/Deaktivieren",
+    "enableAll": "Alle aktivieren",
+    "disableAll": "Alle deaktivieren",
     "sendLocationField": "Ort der Versendung :",
     "sendLocation": "Ort der Versendung",
     "embedTitle": "Verwaltung von Benachrichtigungen",
