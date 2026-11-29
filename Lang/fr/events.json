@@ -927,16 +927,17 @@
     "text": "Vous vous baladez en forêt, quand soudain, vous apercevez un chariot qui semble cassé. Autour, le groupe de personnes semble mal en point."
   },
   "24": {
-    "text": "Du haut d'une colline, vous apercevez Mergagnan : des lumières dansent sur le port et de la musique monte jusqu'à vous. C'est jour de fête. Une foire de passage s'est installée le long des quais, entre les bateaux de pêche, avec ses stands de nourriture, de jeux et d'objets en tous genres. Curieux, vous pressez le pas vers la ville.",
+    "text": "Du haut d'une colline, vous apercevez Mergagnan : des lanternes s'allument le long du port, et de la musique monte jusqu'à vous. Une foire de passage s'est installée sur les quais, face aux bateaux de pêche, avec ses stands de nourriture, de jeux et d'objets en tous genres. Curieux, vous descendez la rejoindre.",
     "possibilities": {
       "end": {
         "outcomes": {
           "0": "Vous faites le tour de la foire et jetez quelques coups d'œil aux étals, mais aucun ne vous retient. Vous laissez la musique derrière vous et vous éloignez des quais sans avoir dépensé une pièce.",
           "1": "Vous n'achetez rien, mais vous flânez entre les stands plus longtemps que prévu. La musique, l'odeur de friture et le vent du large vous détendent, et vous repartez reposé.",
-          "2": "Vous flânez longuement entre les stands. Sur votre passage, des habitants vous saluent avec le sourire, et une marchande de beignets insiste pour vous en offrir un. Vous repartez détendu, le ventre content.",
-          "3": "Entre deux stands, un jeune homme vous arrête et vous serre la main. Sur la Voie champêtre, il vous a vu mettre en fuite des brigands qui détroussaient des voyageurs. Il tient à vous remercier et vous glisse une bourse bien garnie.",
-          "4": "Autour de vous, les fêtards s'écartent : votre familier leur fait peur. Vous restez près de lui, et il se tient tranquille au milieu de la foule. Bientôt, des enfants s'enhardissent à l'approcher, et la fête reprend autour de vous.",
-          "5": "Un forain aperçoit votre compagnon tout noir et y voit un mauvais présage. Des fêtards superstitieux vous bousculent vers la sortie de la foire. Vous menacez de jeter un sort au suivant, et le groupe recule. Vous quittez les quais en vous frottant l'épaule."
+          "2": "Une marchande de beignets vous reconnaît : on lui a dit du bien de vous. Elle insiste pour vous en offrir un, tout chaud. Vous la remerciez et flânez encore entre les stands, détendu.",
+          "3": "Entre deux stands, un jeune homme remarque vos cicatrices et vous serre la main avec effusion : il est sûr que c'est vous qui l'avez sauvé des brigands sur la Voie champêtre. Vous lui expliquez qu'il se trompe de personne, mais il refuse de vous croire, vous glisse une bourse bien garnie et repart, ravi.",
+          "4": "Autour de vous, les fêtards s'écartent : votre familier leur fait peur. Vous l'emmenez à l'écart de l'allée et le gardez près de vous. Peu à peu, les curieux reviennent, et un enfant ose même s'approcher pour le caresser, sous les yeux inquiets de ses parents.",
+          "5": "Votre chat noir traverse l'allée juste devant un forain, qui pâlit, crie au mauvais sort et vous pousse contre un poteau pour vous chasser. Vous menacez de lui jeter un sort s'il recommence. Il recule, et vous quittez les quais, l'épaule endolorie.",
+          "6": "Votre corbeau se pose sur l'enseigne d'un stand et croasse à chaque pièce encaissée. Le forain crie au mauvais présage pour ses ventes et vous pousse vers la sortie. Vous menacez de lui jeter un sort : il vous laisse passer, et vous quittez les quais, votre corbeau sur l'épaule."
         }
       },
       "foodStand": {
@@ -944,35 +945,37 @@
         "outcomes": {
           "0": "Vous achetez une part de dindon rôti à la peau croustillante. Vous n'avez jamais rien mangé d'aussi bon. Vous prenez le temps de la finir à une table, au milieu des rires, et repartez revigoré.",
           "1": "Vous achetez une galette au fromage à un stand bondé. Elle est correcte, sans plus. Vous la mangez en marchant entre les étals, et vous en avez oublié le goût avant d'arriver au bout des quais.",
-          "2": "Le cuisinier vous reconnaît, et son regard se durcit. Il vous sert sans un mot un reste de la veille, qui a tourné. Dès les premières bouchées, votre ventre se tord, et vous voilà malade.",
-          "3": "Vous allez entamer votre assiette quand votre Licorne la renverse d'un coup de corne. Vous êtes sur le point de la gronder quand votre voisin de table recrache sa bouchée en grimaçant : la viande est avariée. Confus, le cuisinier vous rembourse largement.",
-          "4": "Vous goûtez le ragoût du stand : la viande est trop cuite et la sauce manque de sel. Le cuisinier est débordé ; vous lui proposez votre aide, puis prenez sa place aux fourneaux. Le soir, la file s'étire sur le quai. Ravi, le gérant vous paie bien.",
-          "5": "Vous vous installez avec votre assiette à une longue table. De jeunes gens du port vous demandent d'où vous venez. Vous avez de quoi raconter, et vos récits les captivent tant qu'ils paient votre repas, puis un second. Vous repartez rassasié."
+          "2": "Vous achetez une brochette de poisson grillé et cherchez une place pour vous asseoir. Une mouette plonge du haut d'un mât et vous l'arrache des mains. Les pêcheurs attablés éclatent de rire, et l'un d'eux, pour se faire pardonner, partage la sienne avec vous.",
+          "3": "Le cuisinier vous reconnaît et vous fait attendre derrière tous les autres clients. Il finit par vous servir, sans un mot, une assiette restée à l'écart du fourneau. Vous la mangez sans vous méfier, et une heure plus tard, des nausées vous plient en deux.",
+          "4": "Vous posez sur une table l'assiette que vous venez d'acheter. Votre licorne baisse la tête et enfile la viande sur sa corne. Vous allez la gronder quand votre voisin de table recrache sa bouchée en grimaçant : la viande est avariée. Confus, le cuisinier vous rembourse et vous dédommage, pendant que votre licorne parade avec sa brochette.",
+          "5": "Vous goûtez le ragoût du stand : la viande est dure et la sauce fade. Le cuisinier, débordé, accepte votre aide : vous lancez une nouvelle marmite à feu doux et rectifiez l'assaisonnement. Pendant des heures, vous servez avec lui une file qui s'étire sur tout le quai. Ravi, le gérant vous paie bien.",
+          "6": "À la longue table du stand, des jeunes gens du port vous interrogent sur vos voyages. Vous avez de quoi raconter, et vos récits les captivent tant qu'ils vous offrent votre assiette, puis une seconde. Vous repartez rassasié."
         }
       },
       "gameStand": {
         "text": "Aller à un stand de jeu.",
         "outcomes": {
-          "0": "Au stand des anneaux, il faut en lancer trois autour du goulot d'une bouteille. Vous rejouez partie après partie, sans jamais y arriver. Dépité, vous réglez toutes vos parties au gérant et vous éloignez.",
-          "1": "Vous enchaînez les parties de lancer d'anneaux sans la moindre chance. Entre deux lancers, vous sympathisez avec le gérant. Au moment de payer, il refuse vos pièces, et vous partez en le remerciant chaleureusement.",
+          "0": "Au stand des anneaux, il faut en lancer trois autour du goulot d'une bouteille. Vous payez partie après partie sans jamais y arriver, persuadé que la prochaine sera la bonne. Dépité, vous finissez par ranger votre bourse et vous éloigner.",
+          "1": "Vous enchaînez les parties de lancer d'anneaux sans en réussir une seule. Entre deux lancers, vous sympathisez avec le gérant, et vous finissez par rire ensemble de votre maladresse. Au moment de partir, il vous rend vos mises, et vous le remerciez chaleureusement.",
           "2": "Trois anneaux, trois lancers, et tous tombent autour du goulot de la bouteille. Le gérant n'en revient pas. Il vous remet le gros lot, une bourse bien garnie, et vous repartez à travers la foule le sourire aux lèvres.",
-          "3": "Le gérant remarque votre air de débutant et vous offre quelques lancers pour vous encourager. À sa grande surprise, et à la vôtre, chaque anneau tombe autour du goulot. Beau joueur, il vous remet le gros lot.",
-          "4": "Un gérant au sourire narquois fait glisser trois gobelets sur sa table : il faut trouver celui qui cache la bille. Votre Éléphant suit chaque mouvement des yeux et pose sa trompe sur le bon gobelet, partie après partie. Le gérant finit par vous payer pour que vous partiez.",
-          "5": "Devant le stand, une voix couvre le gérant d'injures. Outré, il se tourne vers vous. Vous jurez que vous n'y êtes pour rien, mais les insultes recommencent, et il vous chasse. Ce n'est qu'au bout du quai que votre Perroquet revient se poser sur votre épaule."
+          "3": "Le gérant remarque votre air de débutant et vous offre une partie pour vous montrer le jeu. Vos anneaux rebondissent partout sur la table, et tous finissent par se coincer autour du goulot. Le gérant vérifie la bouteille, puis son règlement : les ricochets comptent. Beau joueur, il vous remet le gros lot.",
+          "4": "Un gérant au sourire narquois fait glisser trois gobelets sur sa table : il faut trouver celui qui cache la bille. Votre éléphant suit chaque mouvement des yeux et pose sa trompe sur le bon gobelet, partie après partie. Le gérant finit par vous payer pour que vous partiez.",
+          "5": "Devant le stand, une voix couvre le gérant d'injures. Outré, il se tourne vers vous. Vous jurez que vous n'y êtes pour rien, mais les insultes recommencent, et il vous chasse. Ce n'est qu'au bout du quai que votre perroquet revient se poser sur votre épaule, en répétant la dernière insulte."
         }
       },
       "itemStand": {
         "text": "Aller à un stand de vente d'objets.",
         "outcomes": {
-          "0": "Vous cherchez un objet bien précis. Vous passez des heures à fouiller chaque étal de la foire, en vain. Plutôt que d'acheter quelque chose d'inutile, vous préférez repartir les mains vides.",
-          "1": "Le voici. L'objet que vous cherchez depuis des jours est posé sur l'étal d'un marchand. Vous le payez sans même discuter le prix, de peur qu'un autre client ne vous le prenne, et repartez ravi.",
-          "2": "Un objet attire votre regard. Le marchand en annonce un prix exagéré, mais vous avez fréquenté assez de marchés pour ne pas vous laisser faire. Après une longue discussion, il vous le cède à un prix honnête.",
-          "3": "Le marchand vous dévisage, puis son visage se ferme : il sait ce qu'on raconte de vous. Il couvre son étal d'une bâche et appelle un garde. Vous préférez vous éloigner avant qu'il arrive.",
-          "4": "Le marchand vous reconnaît et triple ses prix sous vos yeux. Vous payez quand même l'objet qui vous plaît, sous son regard méfiant, et il compte deux fois vos pièces.",
-          "5": "Pendant que vous examinez l'étal, votre Paon fait la roue devant le stand. Les passants s'attroupent pour l'admirer, et le marchand vend plus en un instant qu'en toute une matinée. Ravi, il vous offre l'objet que vous regardiez.",
-          "6": "Le marchand vous reconnaît et ne vous quitte plus des yeux. Il range ses plus beaux objets sous son étal et refuse de vous vendre quoi que ce soit. Vous repartez les mains vides.",
-          "7": "Le marchand jauge votre bourse rebondie, et ses prix doublent sous vos yeux. Vous voulez l'objet, alors vous le payez quand même, en sachant très bien qu'il vous a vu venir.",
-          "8": "Pour examiner un objet, vous posez votre arme contre l'étal. Le marchand en reconnaît tout de suite le travail : peu de forgerons savent améliorer une arme à ce point. Il vous demande de rester un moment près de son stand, l'arme bien en vue. Les badauds s'arrêtent pour l'admirer et en profitent pour acheter, et le marchand vous laisse une part de ses ventes."
+          "0": "Vous faites le tour des étals à la recherche d'une bonne affaire. Chaque marchand fouille ses caisses entre deux ventes, puis vous renvoie vers un autre stand. Des heures plus tard, vous n'avez rien trouvé qui vaille son prix, et vous repartez les mains vides.",
+          "1": "Un objet attire votre regard sur un étal : c'est exactement ce qu'il vous faut. Vous le payez sans discuter le prix, de peur qu'un autre client ne vous le prenne, et repartez ravi.",
+          "2": "Un camelot vous vend pour quelques pièces une boussole censée mener au trésor. Au bout du quai, vous comprenez qu'elle indique toujours le même endroit : le stand de son frère, qui vend des pelles.",
+          "3": "Un objet attire votre regard, et le marchand en annonce un prix exagéré. Vous avez fréquenté assez de marchés pour ne pas vous laisser faire : vous proposez un prix plus bas et attendez, la bourse fermée, jusqu'à ce qu'il accepte. Vous repartez avec l'objet, payé à un prix honnête.",
+          "4": "Le marchand vous reconnaît, couvre son étal d'une bâche et appelle un garde en vous désignant comme un voleur. Le garde fouille votre sac de fond en comble, n'y trouve rien et vous laisse rejoindre une autre allée de la foire.",
+          "5": "Le marchand vous reconnaît et réclame un supplément, sous prétexte que vous faites fuir ses clients. Vous payez quand même l'objet qui vous plaît, et il compte deux fois vos pièces avant de vous le remettre.",
+          "6": "Au bout de la rangée, un marchand sans enseigne vous reconnaît et vous fait signe d'un air entendu. Sous son étal, il vous cède à bas prix un objet dont vous préférez ne pas connaître l'origine.",
+          "7": "Un marchand organise un concours : le passant le plus élégant gagnera un objet de son étal. Votre paon se plante au milieu des candidats et fait la roue. Le vote est vite réglé, et le marchand vous remet le lot pendant que votre paon parade sous les applaudissements.",
+          "8": "Le marchand remarque votre bourse rebondie et vous présente un objet qu'il réserve à ses clients les plus fortunés. Vous le payez cher, et au stand suivant, vous découvrez le même à moitié prix.",
+          "9": "Pour examiner un objet, vous posez votre arme contre l'étal. Le marchand en admire le travail et vous demande de la laisser en vue un moment. Les badauds s'arrêtent, vous posent des questions et en profitent pour acheter : le marchand vous laisse une part de ses ventes."
         }
       }
     }
