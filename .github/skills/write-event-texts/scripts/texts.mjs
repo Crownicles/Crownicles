@@ -97,7 +97,7 @@ const TEXT_RULES = [
 	},
 	{
 		level: "warnings",
-		test: text => /entendu parler de vous(?:,? et (?:pas )?en bien)?\s*(?:[.!]|$)/u.test(text),
+		test: text => /entendu parler de vous(?:,? et (?:pas )?en bien)?\s*(?:[.!]|$)|(?:dit|parlé|dire) (?:du bien|du mal|en bien|en mal) de vous/u.test(text),
 		message: "\"entendu parler de vous\" alone is vague: say what was heard (votre hargne, vos dons à l'Oracle)"
 	}
 ];
