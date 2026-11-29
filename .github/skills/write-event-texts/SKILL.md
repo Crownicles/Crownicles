@@ -343,6 +343,7 @@ L'échelle est calée sur les 130 joueurs réguliers en production, c'est-à-dir
   - Les seuils sont `min` 0, 50, 80 ou 100, et `max` -30 ou -50.
   - Une issue le change de ±1 à ±5 pour un petit geste, de -10 à -20 pour un acte grave, et de +8 à +15 pour un acte vraiment généreux.
   - **Une interaction avec un autre humain touche presque toujours le karma.** Le karma suit ce que le joueur fait aux autres, pas ce qui lui arrive.
+  - **Le karma suit ce que voient les témoins, pas seulement l'intention.** Le karma est une réputation : un sauvetage trop brutal, vu de tous, la ternit. Event 20 : le joueur qui brise la mâchoire du garde corrompu devant les passants s'éclipse sous leurs regards méfiants (-3), même s'il voulait aider la femme.
     - Il monte quand le joueur aide, partage, rend service, tient parole ou se montre aimable. Un échange cordial vaut +1.
     - Il baisse quand le joueur vole, ment, triche, menace, bouscule, se moque ou laisse tomber quelqu'un qui lui demandait de l'aide. Un refus sec vaut -1.
     - Il ne bouge pas quand le joueur ne fait rien à personne : il est la victime (on le vole, on l'escroque), il subit un accident, ou il ne fait que croiser quelqu'un.
