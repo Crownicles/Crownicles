@@ -204,11 +204,11 @@
               "max": -30
             },
             "money": {
-              "min": 60
+              "min": 100
             }
           },
           "health": 35,
-          "money": -60,
+          "money": -100,
           "karma": 2,
           "tags": [
             "moneyUsage"
