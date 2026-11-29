@@ -18,6 +18,7 @@ import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCo
 import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
+import { MapCache } from "../../../src/core/maps/MapCache";
 
 const NEW_PLAYER: RecipeSourcesState = {
 	discoveredRecipeIds: new Set(),
@@ -142,11 +143,52 @@ describe("computeRecipeSourcesProgress", () => {
 		})));
 	});
 
+	it("follows the recipe data: a recipe added or moved to another source changes the totals with nothing else to update", () => {
+		const recipes = CookingRecipeDataController.instance.getAll();
+		const movedRecipe = RecipeDiscoveryService.getSourceRecipes(RecipeDiscoverySource.FARMER)[0];
+		const totalOf = (source: RecipeDiscoverySource): number | undefined => sourceProgress(NEW_PLAYER, source)?.total;
+		const farmerTotal = totalOf(RecipeDiscoverySource.FARMER) ?? 0;
+		const gaspardTotal = totalOf(RecipeDiscoverySource.GASPARD_JO) ?? 0;
+		const witchTotal = totalOf(RecipeDiscoverySource.WITCH) ?? 0;
+		const withSource = (recipe: typeof movedRecipe, discoverySource: RecipeDiscoverySource, id = recipe.id): typeof movedRecipe =>
+			Object.assign(Object.create(Object.getPrototypeOf(recipe)), recipe, {
+				id, discoverySource
+			});
+		vi.spyOn(CookingRecipeDataController.instance, "getAll").mockReturnValue([
+			...recipes.map(recipe => (recipe.id === movedRecipe.id ? withSource(recipe, RecipeDiscoverySource.GASPARD_JO) : recipe)),
+			withSource(movedRecipe, RecipeDiscoverySource.WITCH, "added_recipe")
+		]);
+
+		expect(totalOf(RecipeDiscoverySource.FARMER)).toBe(farmerTotal - 1);
+		expect(totalOf(RecipeDiscoverySource.GASPARD_JO)).toBe(gaspardTotal + 1);
+		expect(totalOf(RecipeDiscoverySource.WITCH)).toBe(witchTotal + 1);
+	});
+
 	it("ignores the recipes known from the start", () => {
 		expect(computeRecipeSourcesProgress({
 			...NEW_PLAYER,
 			discoveredRecipeIds: new Set([DEFAULT_RECIPE_ID])
 		})).toEqual(computeRecipeSourcesProgress(NEW_PLAYER));
+	});
+});
+
+describe("recipe data the quest relies on", () => {
+	const recipesToDiscover = CookingRecipeDataController.instance.getAll()
+		.filter(recipe => !recipe.discoveredByDefault);
+
+	it("puts every recipe to discover in a source of the quest", () => {
+		expect(recipesToDiscover.filter(recipe => !COOKING_RECIPES_QUEST_SOURCES.some(source => source === recipe.discoverySource)))
+			.toEqual([]);
+	});
+
+	it("can unlock every cooking level recipe with a cooking grade", () => {
+		expect(RecipeDiscoveryService.getCookingLevelRecipes().filter(recipe => getMinCookingLevelForRecipeLevel(recipe.level) === null))
+			.toEqual([]);
+	});
+
+	it("has a final island boss to teach each island boss recipe", () => {
+		expect(RecipeDiscoveryService.getSourceRecipes(RecipeDiscoverySource.ISLAND_BOSS).length)
+			.toBeLessThanOrEqual(MapCache.computeFinalPveBossMapIds().length);
 	});
 });
 

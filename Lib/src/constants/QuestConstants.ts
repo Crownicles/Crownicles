@@ -33,19 +33,34 @@ export const QUEST_UPDATE_KINDS = {
 export type QuestUpdateKind = typeof QUEST_UPDATE_KINDS[keyof typeof QUEST_UPDATE_KINDS];
 
 /**
- * Every way of learning a cooking recipe the player does not know from the start, in the order the cooking recipes quest displays them
+ * Every way of learning a cooking recipe the player does not know from the start
  */
-export const COOKING_RECIPES_QUEST_SOURCES = [
-	RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE,
-	RecipeDiscoverySource.CAMPAIGN_MILESTONE,
-	RecipeDiscoverySource.COOKING_LEVEL,
-	RecipeDiscoverySource.WITCH,
-	RecipeDiscoverySource.FARMER,
-	RecipeDiscoverySource.GASPARD_JO,
-	RecipeDiscoverySource.ISLAND_BOSS
-] as const;
+export type CookingRecipesQuestSource = Exclude<RecipeDiscoverySource, RecipeDiscoverySource.DEFAULT>;
 
-export type CookingRecipesQuestSource = typeof COOKING_RECIPES_QUEST_SOURCES[number];
+/**
+ * Place of each source of recipes in the cooking recipes quest, which displays them in this order.
+ * Typed on every source: a new source of recipes does not compile until it gets its place in the quest
+ */
+const COOKING_RECIPES_QUEST_SOURCE_PLACES: Readonly<Record<CookingRecipesQuestSource, number>> = {
+	[RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE]: 1,
+	[RecipeDiscoverySource.CAMPAIGN_MILESTONE]: 2,
+	[RecipeDiscoverySource.COOKING_LEVEL]: 3,
+	[RecipeDiscoverySource.WITCH]: 4,
+	[RecipeDiscoverySource.FARMER]: 5,
+	[RecipeDiscoverySource.GASPARD_JO]: 6,
+	[RecipeDiscoverySource.ISLAND_BOSS]: 7
+};
+
+function isCookingRecipesQuestSource(source: RecipeDiscoverySource): source is CookingRecipesQuestSource {
+	return source !== RecipeDiscoverySource.DEFAULT;
+}
+
+/**
+ * Every source of recipes, in the order the cooking recipes quest displays them
+ */
+export const COOKING_RECIPES_QUEST_SOURCES: readonly CookingRecipesQuestSource[] = Object.values(RecipeDiscoverySource)
+	.filter(isCookingRecipesQuestSource)
+	.sort((a, b) => COOKING_RECIPES_QUEST_SOURCE_PLACES[a] - COOKING_RECIPES_QUEST_SOURCE_PLACES[b]);
 
 export abstract class QuestConstants {
 	/**

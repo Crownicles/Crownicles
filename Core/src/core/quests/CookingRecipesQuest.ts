@@ -37,8 +37,9 @@ export type RecipeSourcesState = {
 type NextRequirementComputer = (nextRecipe: CookingRecipe, found: number, state: RecipeSourcesState) => number | undefined;
 
 /**
- * The progression sources grant a recipe when the progression moves past its milestone: a milestone already passed
- * without its recipe (a player who progressed before the recipe existed) is only caught up on at the next progression
+ * The progression sources grant a recipe when the progression moves past its milestone, and the start of the Core catches
+ * the players up when the recipes change. A milestone still passed without its recipe (a level set by a test command)
+ * is only caught up on at the next progression, which is then the value to reach
  */
 function atLeastNextProgression(requirement: number | null, progress: number): number | undefined {
 	return requirement === null ? undefined : Math.max(requirement, progress + 1);

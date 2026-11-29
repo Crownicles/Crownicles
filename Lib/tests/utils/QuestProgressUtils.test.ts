@@ -3,8 +3,9 @@ import {
 } from "vitest";
 import { QuestProgressUtils } from "../../src/utils/QuestProgressUtils";
 import {
-	QUEST_IDS, QuestConstants
+	COOKING_RECIPES_QUEST_SOURCES, QUEST_IDS, QuestConstants
 } from "../../src/constants/QuestConstants";
+import { RecipeDiscoverySource } from "../../src/constants/CookingConstants";
 import {
 	CollectionQuestProgress, StepQuestProgress
 } from "../../src/types/QuestProgress";
@@ -33,6 +34,18 @@ describe("QuestProgressUtils", () => {
 		expect(QuestProgressUtils.isCollectionQuestId(QUEST_IDS.SEEDS)).toBe(false);
 		expect(QuestProgressUtils.isStepQuest(seedsQuest(1))).toBe(true);
 		expect(QuestProgressUtils.isStepQuest(recipesQuest([1, 2]))).toBe(false);
+	});
+
+	it("lists every source of recipes but the recipes known from the start, in the order of the quest", () => {
+		expect(COOKING_RECIPES_QUEST_SOURCES).toEqual([
+			RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE,
+			RecipeDiscoverySource.CAMPAIGN_MILESTONE,
+			RecipeDiscoverySource.COOKING_LEVEL,
+			RecipeDiscoverySource.WITCH,
+			RecipeDiscoverySource.FARMER,
+			RecipeDiscoverySource.GASPARD_JO,
+			RecipeDiscoverySource.ISLAND_BOSS
+		]);
 	});
 
 	it("sums the items found and held by every category", () => {
