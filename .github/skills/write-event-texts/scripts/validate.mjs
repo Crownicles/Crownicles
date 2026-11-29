@@ -21,6 +21,9 @@ import {
 } from "./coverage.mjs";
 import { checkTexts } from "./texts.mjs";
 import { checkConsistency } from "./consistency.mjs";
+import {
+	eventHints, globalImpact, loadBalanceContext
+} from "./balance.mjs";
 
 /** @typedef {import("./texts.mjs").Report} Report */
 
@@ -679,6 +682,23 @@ function validate(inp, out, pets, materials) {
 }
 
 /**
+ * How the rewritten event moves the global balance of the game, and the hints it crosses (scripts/balance.mjs)
+ * @param {string} eventId
+ * @param {object} data the event as it will be written in Core/resources/events
+ * @returns {string[]}
+ */
+function balanceLines(eventId, data) {
+	if (!data?.possibilities) {
+		return ["no data to measure"];
+	}
+	const context = loadBalanceContext();
+	return [
+		...globalImpact(eventId, data, context),
+		...eventHints(eventId, data, context).map(hint => `hint: ${hint}`)
+	];
+}
+
+/**
  * @param {string[]} argv
  * @returns {number} exit code
  */
@@ -702,6 +722,7 @@ function main(argv) {
 	console.log(`${total} outcomes, ${conditional} conditional`);
 	console.log([errors.length > 0 ? "ERRORS:" : "OK, no error", ...errors].join("\n  "));
 	console.log([warnings.length > 0 ? "WARNINGS:" : "no warning", ...warnings].join("\n  "));
+	console.log(["BALANCE (information: an event may stand out, the global bounds decide):", ...balanceLines(eventId, get(out, "data"))].join("\n  "));
 	return errors.length > 0 ? 1 : 0;
 }
 

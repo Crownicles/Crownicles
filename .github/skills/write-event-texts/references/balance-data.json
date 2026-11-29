@@ -7,6 +7,10 @@
 			"id": "débutant-faible",
 			"label": "débutant faible (niveau 1-40)",
 			"weight": 0.057,
+			"rank": {
+				"band": 0,
+				"tier": 0
+			},
 			"level": 7,
 			"class": 0,
 			"money": 15347,
@@ -35,6 +39,10 @@
 			"id": "débutant-moyen",
 			"label": "débutant moyen (niveau 1-40)",
 			"weight": 0.05,
+			"rank": {
+				"band": 0,
+				"tier": 1
+			},
 			"level": 26,
 			"class": 1,
 			"money": 17137,
@@ -82,6 +90,10 @@
 			"id": "débutant-fort",
 			"label": "débutant fort (niveau 1-40)",
 			"weight": 0.057,
+			"rank": {
+				"band": 0,
+				"tier": 2
+			},
 			"level": 27,
 			"class": 5,
 			"money": 4805,
@@ -115,6 +127,10 @@
 			"id": "intermédiaire-faible",
 			"label": "intermédiaire faible (niveau 41-80)",
 			"weight": 0.071,
+			"rank": {
+				"band": 1,
+				"tier": 0
+			},
 			"level": 58,
 			"class": 14,
 			"money": 70096,
@@ -177,6 +193,10 @@
 			"id": "intermédiaire-moyen",
 			"label": "intermédiaire moyen (niveau 41-80)",
 			"weight": 0.064,
+			"rank": {
+				"band": 1,
+				"tier": 1
+			},
 			"level": 55,
 			"class": 15,
 			"money": 36814,
@@ -218,6 +238,10 @@
 			"id": "intermédiaire-fort",
 			"label": "intermédiaire fort (niveau 41-80)",
 			"weight": 0.071,
+			"rank": {
+				"band": 1,
+				"tier": 2
+			},
 			"level": 64,
 			"class": 3,
 			"money": 78904,
@@ -288,6 +312,10 @@
 			"id": "confirmé-faible",
 			"label": "confirmé faible (niveau 81-110)",
 			"weight": 0.086,
+			"rank": {
+				"band": 2,
+				"tier": 0
+			},
 			"level": 88,
 			"class": 21,
 			"money": 184457,
@@ -348,6 +376,10 @@
 			"id": "confirmé-moyen",
 			"label": "confirmé moyen (niveau 81-110)",
 			"weight": 0.079,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 21750,
@@ -420,6 +452,10 @@
 			"id": "confirmé-fort",
 			"label": "confirmé fort (niveau 81-110)",
 			"weight": 0.086,
+			"rank": {
+				"band": 2,
+				"tier": 2
+			},
 			"level": 97,
 			"class": 21,
 			"money": 167204,
@@ -487,6 +523,10 @@
 			"id": "vétéran-faible",
 			"label": "vétéran faible (niveau 111-+)",
 			"weight": 0.129,
+			"rank": {
+				"band": 3,
+				"tier": 0
+			},
 			"level": 124,
 			"class": 21,
 			"money": 142565,
@@ -557,6 +597,10 @@
 			"id": "vétéran-moyen",
 			"label": "vétéran moyen (niveau 111-+)",
 			"weight": 0.121,
+			"rank": {
+				"band": 3,
+				"tier": 1
+			},
 			"level": 121,
 			"class": 21,
 			"money": 45412,
@@ -642,6 +686,10 @@
 			"id": "vétéran-fort",
 			"label": "vétéran fort (niveau 111-+)",
 			"weight": 0.129,
+			"rank": {
+				"band": 3,
+				"tier": 2
+			},
 			"level": 132,
 			"class": 21,
 			"money": 353750,
@@ -725,6 +773,10 @@
 			"id": "sans-familier",
 			"label": "joueur courant sans familier",
 			"weight": 0,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 21750,
@@ -784,12 +836,17 @@
 				"legendary_pet",
 				"powerful_guild"
 			],
-			"bedAvailable": true
+			"bedAvailable": true,
+			"base": "confirmé-moyen"
 		},
 		{
 			"id": "fatigue",
 			"label": "joueur courant fatigué (25 % d'énergie)",
 			"weight": 0,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 21750,
@@ -856,12 +913,17 @@
 				"legendary_pet",
 				"powerful_guild"
 			],
-			"bedAvailable": true
+			"bedAvailable": true,
+			"base": "confirmé-moyen"
 		},
 		{
 			"id": "karma-bas",
 			"label": "joueur courant au karma bas (-60)",
 			"weight": 0,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 21750,
@@ -928,12 +990,17 @@
 				"legendary_pet",
 				"powerful_guild"
 			],
-			"bedAvailable": true
+			"bedAvailable": true,
+			"base": "confirmé-moyen"
 		},
 		{
 			"id": "karma-haut",
 			"label": "joueur courant au karma haut (90)",
 			"weight": 0,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 21750,
@@ -1000,12 +1067,17 @@
 				"legendary_pet",
 				"powerful_guild"
 			],
-			"bedAvailable": true
+			"bedAvailable": true,
+			"base": "confirmé-moyen"
 		},
 		{
 			"id": "fauche",
 			"label": "joueur courant fauché (300 pièces)",
 			"weight": 0,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 300,
@@ -1072,12 +1144,17 @@
 				"legendary_pet",
 				"powerful_guild"
 			],
-			"bedAvailable": true
+			"bedAvailable": true,
+			"base": "confirmé-moyen"
 		},
 		{
 			"id": "riche",
 			"label": "joueur courant riche (300 000 pièces)",
 			"weight": 0,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 300000,
@@ -1144,12 +1221,17 @@
 				"legendary_pet",
 				"powerful_guild"
 			],
-			"bedAvailable": true
+			"bedAvailable": true,
+			"base": "confirmé-moyen"
 		},
 		{
 			"id": "chef",
 			"label": "joueur courant chef cuisinier (cuisine 95)",
 			"weight": 0,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 21750,
@@ -1216,12 +1298,17 @@
 				"legendary_pet",
 				"powerful_guild"
 			],
-			"bedAvailable": true
+			"bedAvailable": true,
+			"base": "confirmé-moyen"
 		},
 		{
 			"id": "sans-materiaux",
 			"label": "joueur courant sans matériaux",
 			"weight": 0,
+			"rank": {
+				"band": 2,
+				"tier": 1
+			},
 			"level": 104,
 			"class": 18,
 			"money": 21750,
@@ -1264,7 +1351,8 @@
 				"legendary_pet",
 				"powerful_guild"
 			],
-			"bedAvailable": true
+			"bedAvailable": true,
+			"base": "confirmé-moyen"
 		}
 	],
 	"choiceShares": {

@@ -6,7 +6,7 @@
  * Writes references/balance-data.json, read by balance.mjs.
  */
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
 	REPO_ROOT, stringifyJson, writeFile
@@ -179,7 +179,7 @@ function powerRanks(band) {
  */
 function medoidProfiles() {
 	const profiles = [];
-	for (const band of LEVEL_BANDS) {
+	LEVEL_BANDS.forEach((band, bandIndex) => {
 		const ranked = powerRanks(players.filter(player => player.level >= band.min && player.level <= band.max));
 		TIERS.forEach((tier, i) => {
 			const cell = ranked.slice(Math.round(i * ranked.length / TIERS.length), Math.round((i + 1) * ranked.length / TIERS.length));
@@ -187,10 +187,14 @@ function medoidProfiles() {
 				id: `${band.label}-${tier}`,
 				label: `${band.label} ${tier} (niveau ${band.min}-${band.max === Infinity ? "+" : band.max})`,
 				weight: Math.round(cell.length / players.length * 1000) / 1000,
+				// A profile is better than another when neither its band nor its tier is lower
+				rank: {
+					band: bandIndex, tier: i
+				},
 				...cell[Math.floor((cell.length - 1) / 2)].player
 			});
 		});
-	}
+	});
 	return profiles;
 }
 
@@ -199,7 +203,7 @@ function medoidProfiles() {
  */
 function variantProfiles(common) {
 	const variant = (id, label, changes) => ({
-		...structuredClone(common), id, label, weight: 0, ...changes
+		...structuredClone(common), id, label, weight: 0, base: common.id, ...changes
 	});
 	return [
 		variant("sans-familier", "joueur courant sans familier", { pet: null }),
@@ -215,7 +219,8 @@ function variantProfiles(common) {
 
 const medoids = medoidProfiles();
 const data = {
-	measuredAt: new Date().toISOString().slice(0, 10),
+	// The day the production was dumped, not the day the profiles were rebuilt
+	measuredAt: statSync(join(DUMP, "players.md")).mtime.toISOString().slice(0, 10),
 	players: players.length,
 	tiredShare: Math.round(players.filter(player => player.energyPercent < 40).length / players.length * 1000) / 1000,
 	profiles: [...medoids, ...variantProfiles(medoids.find(profile => profile.id === "confirmé-moyen"))],

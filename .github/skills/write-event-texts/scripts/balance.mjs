@@ -21,35 +21,49 @@ const SKILL = join(REPO_ROOT, ".github", "skills", "write-event-texts");
  */
 export const SCORE = {
 	healthPercent: 1, // per percent of the player's maximum health
-	minutes: -1 / 10, // per minute the player is blocked (1 h = -6)
+	minutes: -1 / 20, // per minute the player is blocked (1 h = -3, a wound with hurt = -15)
 	coins: 1 / 25, // per coin (250 coins = 10)
 	item: 10,
+	pet: 10, // a pet given by the event
 	gem: 5,
 	token: 1,
 	experience: 1 / 40,
 	material: 2, // per material given (or taken, negative)
 	energy: 1 / 50,
+	scorePoints: 1 / 1000,
 	petLove: 1,
 	death: -100,
 	fightEnergy: -3 // a fight uses energy, won or lost
 };
 
 // An outcome is costly under this score, rewarding above
-export const COSTLY = -8;
+export const COSTLY = -10;
 export const REWARDING = 5;
 
 /**
- * The bounds: beyond them, a profile pays too often
+ * The bounds of the whole game, over the events a player meets on the maps he visits.
+ * A single event may cross the hints below: what counts is that the game stays within these bounds.
  */
 export const BOUNDS = {
+	profileMax: 0.25, // a real profile pays at most 1 time out of 4
+	profileMin: 0.08, // and at least 1 time out of 12: without any risk, the choices do not matter
+	profileGap: 0.1, // the better profiles may pay a little less often, not much less: gap between the most and the least exposed
+	inversion: 0.02, // a better profile (band and tier not lower) never pays clearly more often than a weaker one
+	variantGap: 0.05, // a variant (no pet, tired, low karma…) pays at most this much more often than the profile it comes from
+	blackZone: 0.45, // a map where a profile pays more often than this
+	whiteZone: 0.05 // a map where a real profile almost never pays
+};
+
+/**
+ * Hints for one event: they guide its writing, and an event may cross them while the game stays within the bounds
+ */
+export const EVENT_HINTS = {
 	choice: 0.67, // a choice where 2 outcomes out of 3 cost the profile
 	prudentChoice: 0.34, // a prudent choice (pass, refuse, turn back…) costs at most 1 time out of 3
 	event: 0.5, // over the choices players really make
 	safeChoice: 0.34, // at least one choice of the event costs at most 1 time out of 3
-	profileGap: 0.5, // in an event, the gap between the real profile that pays the most and the one that pays the least
-	profile: 0.08, // a profile pays at most this share more often than the population, over all the events
-	blackZone: 0.45, // a map where the profile pays this often
-	whiteZone: 0.05 // a map where the profile almost never pays: no risk at all
+	profileGap: 0.5, // between the real profile that pays the most and the one that pays the least
+	outcomes: 2 // a real profile with a single outcome in a choice always reads the same text
 };
 
 // Choices that keep away from the trouble: they must stay prudent
@@ -57,6 +71,9 @@ const PRUDENT_CHOICES = new Set([
 	"skip", "goAway", "deny", "refuse", "leave", "ignore", "moveOn", "goBack", "turnAround", "stepAside", "dontHelp",
 	"flee", "wait", "observe", "look", "prudent", "otherWay", "keepGoing"
 ]);
+
+// Choices where the risk is the point (stealing, pushing, killing): only the event average judges them
+const RISKY_CHOICE = /^(steal|push$|kill$|breakIn$|cheat$|corrupt$|crush$)/u;
 
 /**
  * Durations of the effects, read from Lib/src/types/Effect.ts
@@ -181,6 +198,8 @@ function rewardScore(result, profile, effects) {
 		+ SCORE.minutes * blockedMinutes(result, effects)
 		+ SCORE.coins * (result.money ?? 0)
 		+ (result.randomItem ? SCORE.item : 0)
+		+ (result.givePet || result.randomPet ? SCORE.pet : 0)
+		+ SCORE.scorePoints * (result.bonusPoints ?? 0)
 		+ SCORE.gem * (result.gems ?? 0)
 		+ SCORE.token * (result.tokens ?? 0)
 		+ SCORE.experience * ((result.bonusExperience ?? 0) + (result.experience ?? 0))
@@ -264,37 +283,74 @@ export function eventBalance(eventId, event, profile, context) {
 const percent = value => `${Math.round(value * 100)} %`;
 
 /**
- * The bounds an event crosses, profile by profile
+ * Names a list of profiles: every profile, every real profile, or their ids
+ */
+function profileList(ids, context) {
+	const all = context.data.profiles.map(profile => profile.id);
+	const real = context.data.profiles.filter(profile => profile.weight > 0).map(profile => profile.id);
+	if (ids.length === all.length) {
+		return "every profile";
+	}
+	if (real.every(id => ids.includes(id))) {
+		const variants = ids.filter(id => !real.includes(id));
+		return `every real profile${variants.length > 0 ? ` and ${variants.join(", ")}` : ""}`;
+	}
+	return ids.join(", ");
+}
+
+const range = values => {
+	const low = Math.min(...values);
+	const high = Math.max(...values);
+	return low === high ? percent(low) : `${percent(low)} to ${percent(high)}`;
+};
+
+/**
+ * The hints an event crosses: each problem once, with the profiles it hits
  * @returns {string[]}
  */
-export function eventFlags(eventId, event, context) {
-	const flags = [];
-	const real = context.data.profiles.filter(profile => profile.weight > 0);
+export function eventHints(eventId, event, context) {
+	const problems = new Map();
+	const add = (key, message, profile, value) => {
+		if (!problems.has(key)) {
+			problems.set(key, {
+				message, profiles: [], values: []
+			});
+		}
+		problems.get(key).profiles.push(profile.id);
+		problems.get(key).values.push(value);
+	};
 	const balances = context.data.profiles.map(profile => [profile, eventBalance(eventId, event, profile, context)]);
 	for (const [profile, balance] of balances) {
 		for (const [name, choice] of Object.entries(balance.choices)) {
 			if (choice.outcomes.length === 0) {
-				flags.push(`${profile.id}: ${name} has no outcome for this profile`);
+				add(`empty ${name}`, `${name} has no outcome`, profile, 0);
+				continue;
 			}
-			else if (PRUDENT_CHOICES.has(name) && choice.costly > BOUNDS.prudentChoice) {
-				flags.push(`${profile.id}: the prudent choice ${name} costs ${percent(choice.costly)} of the time (at most ${percent(BOUNDS.prudentChoice)})`);
+			if (name !== "end" && profile.weight > 0 && choice.outcomes.length < EVENT_HINTS.outcomes) {
+				add(`few ${name}`, `${name} offers only {count} outcomes (at least ${EVENT_HINTS.outcomes})`, profile, choice.outcomes.length);
 			}
-			else if (name !== "end" && choice.costly > BOUNDS.choice) {
-				flags.push(`${profile.id}: ${name} costs ${percent(choice.costly)} of the time (at most ${percent(BOUNDS.choice)})`);
+			if (PRUDENT_CHOICES.has(name) && choice.costly > EVENT_HINTS.prudentChoice) {
+				add(`prudent ${name}`, `the prudent choice ${name} costs {values} of the time (at most ${percent(EVENT_HINTS.prudentChoice)})`, profile, choice.costly);
+			}
+			else if (name !== "end" && !RISKY_CHOICE.test(name) && choice.costly > EVENT_HINTS.choice) {
+				add(`choice ${name}`, `${name} costs {values} of the time (at most ${percent(EVENT_HINTS.choice)})`, profile, choice.costly);
 			}
 		}
-		if (balance.costly > BOUNDS.event) {
-			flags.push(`${profile.id}: the event costs ${percent(balance.costly)} of the time over the choices players make (at most ${percent(BOUNDS.event)})`);
+		if (balance.costly > EVENT_HINTS.event) {
+			add("event", `the event costs {values} of the time over the choices players make (at most ${percent(EVENT_HINTS.event)})`, profile, balance.costly);
 		}
-		if (balance.safest > BOUNDS.safeChoice) {
-			flags.push(`${profile.id}: every choice costs at least ${percent(balance.safest)} of the time: no safe choice (at most ${percent(BOUNDS.safeChoice)})`);
+		if (balance.safest > EVENT_HINTS.safeChoice) {
+			add("safe", `no safe choice: the safest costs {values} of the time (at most ${percent(EVENT_HINTS.safeChoice)})`, profile, balance.safest);
 		}
 	}
-	const realCosts = balances.filter(([profile]) => real.includes(profile)).map(([profile, balance]) => [profile.id, balance.costly]);
+	const flags = [...problems.values()].map(problem => `${problem.message
+		.replace("{values}", range(problem.values))
+		.replace("{count}", [...new Set(problem.values)].sort().join(" or "))}: ${profileList(problem.profiles, context)}`);
+	const realCosts = balances.filter(([profile]) => profile.weight > 0).map(([profile, balance]) => [profile.id, balance.costly]);
 	const [mostId, most] = realCosts.reduce((a, b) => (b[1] > a[1] ? b : a));
 	const [leastId, least] = realCosts.reduce((a, b) => (b[1] < a[1] ? b : a));
-	if (most - least > BOUNDS.profileGap) {
-		flags.push(`${mostId} pays ${percent(most)} of the time, ${leastId} ${percent(least)}: a gap of ${percent(most - least)} between profiles (at most ${percent(BOUNDS.profileGap)})`);
+	if (most - least > EVENT_HINTS.profileGap) {
+		flags.push(`${mostId} pays ${percent(most)} of the time, ${leastId} ${percent(least)}: a gap of ${percent(most - least)} between profiles (at most ${percent(EVENT_HINTS.profileGap)})`);
 	}
 	return flags;
 }
@@ -324,7 +380,8 @@ export function zoneBalance(context) {
 		.map(([mapId, visits]) => ({
 			mapId: Number(mapId), visits, events: eventsOfMap(Number(mapId), context).map(([id]) => id)
 		}))
-		.filter(zone => zone.events.length > 0)
+		// A map with a single event is a story spot (the island, the castle): only ordinary maps are compared
+		.filter(zone => zone.events.length >= 2)
 		.map(zone => ({
 			...zone,
 			profiles: Object.fromEntries(context.data.profiles.map(profile => {
@@ -351,29 +408,103 @@ export function zoneBalance(context) {
 }
 
 /**
- * The bounds the maps and the profiles cross
- * @returns {string[]}
+ * Every global bound, crossed or not
+ * @returns {{bound: string, ok: boolean, detail: string}[]}
  */
-export function zoneFlags(zoneResult, context) {
-	const flags = [];
-	for (const profile of context.data.profiles) {
-		const global = zoneResult.profiles[profile.id].costly;
-		if (global > zoneResult.population + BOUNDS.profile) {
-			flags.push(`profile ${profile.id} pays ${percent(global)} of the time over all the maps, the population ${percent(zoneResult.population)} (at most ${percent(BOUNDS.profile)} more)`);
-		}
-	}
+export function globalChecks(zoneResult, context) {
+	const checks = [];
+	const check = (bound, ok, detail) => checks.push({
+		bound, ok, detail
+	});
+	const costly = id => zoneResult.profiles[id].costly;
+	const real = context.data.profiles.filter(profile => profile.weight > 0);
+	const most = real.reduce((a, b) => (costly(b.id) > costly(a.id) ? b : a));
+	const least = real.reduce((a, b) => (costly(b.id) < costly(a.id) ? b : a));
+	const over = context.data.profiles.filter(profile => costly(profile.id) > BOUNDS.profileMax);
+	check("profileMax", over.length === 0, over.length === 0
+		? `the most exposed profile, ${most.id}, pays ${percent(costly(most.id))} of the time (at most ${percent(BOUNDS.profileMax)})`
+		: `${over.map(profile => `${profile.id} ${percent(costly(profile.id))}`).join(", ")} pay more than ${percent(BOUNDS.profileMax)} of the time`);
+	check("profileMin", costly(least.id) >= BOUNDS.profileMin,
+		`the least exposed profile, ${least.id}, pays ${percent(costly(least.id))} of the time (at least ${percent(BOUNDS.profileMin)})`);
+	check("profileGap", costly(most.id) - costly(least.id) <= BOUNDS.profileGap,
+		`${most.id} pays ${percent(costly(most.id))}, ${least.id} ${percent(costly(least.id))}: a gap of ${percent(costly(most.id) - costly(least.id))} (at most ${percent(BOUNDS.profileGap)})`);
+	const isBetter = (better, weaker) => better !== weaker && better.rank.band >= weaker.rank.band && better.rank.tier >= weaker.rank.tier;
+	const inversions = real.flatMap(weaker => real
+		.filter(better => isBetter(better, weaker) && costly(better.id) > costly(weaker.id) + BOUNDS.inversion)
+		.map(better => `${better.id} ${percent(costly(better.id))} > ${weaker.id} ${percent(costly(weaker.id))}`));
+	check("inversion", inversions.length === 0, inversions.length === 0
+		? "no better profile pays more often than a weaker one"
+		: `better profiles that pay more often than weaker ones (by more than ${percent(BOUNDS.inversion)}): ${inversions.join(", ")}`);
+	const losing = real.filter(profile => zoneResult.profiles[profile.id].rewarding < costly(profile.id));
+	check("rewarding", losing.length === 0, losing.length === 0
+		? "every real profile gains at least as often as it pays"
+		: `${losing.map(profile => `${profile.id} gains ${percent(zoneResult.profiles[profile.id].rewarding)} and pays ${percent(costly(profile.id))}`).join(", ")}`);
+	const variants = context.data.profiles.filter(profile => profile.base);
+	const outliers = variants.filter(variant => costly(variant.id) - costly(variant.base) > BOUNDS.variantGap);
+	check("variants", outliers.length === 0, `${(outliers.length === 0 ? variants : outliers)
+		.map(variant => `${variant.id} ${percent(costly(variant.id))}`).join(", ")}, against ${percent(costly(variants[0]?.base ?? most.id))} for ${variants[0]?.base} (at most ${percent(BOUNDS.variantGap)} more)`);
 	for (const zone of zoneResult.zones) {
-		const name = context.mapNames[zone.mapId] ?? zone.mapId;
+		const name = `${context.mapNames[zone.mapId] ?? zone.mapId} (${zone.mapId}, events ${zone.events.join(", ")})`;
 		const black = context.data.profiles.filter(profile => zone.profiles[profile.id].costly > BOUNDS.blackZone).map(profile => profile.id);
-		const white = context.data.profiles.filter(profile => profile.weight > 0 && zone.profiles[profile.id].costly < BOUNDS.whiteZone).map(profile => profile.id);
+		const white = real.filter(profile => zone.profiles[profile.id].costly < BOUNDS.whiteZone).map(profile => profile.id);
 		if (black.length > 0) {
-			flags.push(`black zone ${name} (${zone.mapId}, events ${zone.events.join(", ")}): costs more than ${percent(BOUNDS.blackZone)} of the time to ${black.join(", ")}`);
+			check(`black ${zone.mapId}`, false, `black zone ${name}: costs more than ${percent(BOUNDS.blackZone)} of the time to ${profileList(black, context)}`);
 		}
 		if (white.length > 0) {
-			flags.push(`white zone ${name} (${zone.mapId}, events ${zone.events.join(", ")}): costs less than ${percent(BOUNDS.whiteZone)} of the time to ${white.join(", ")}`);
+			check(`white ${zone.mapId}`, false, `white zone ${name}: costs less than ${percent(BOUNDS.whiteZone)} of the time to ${profileList(white, context)}`);
 		}
 	}
-	return flags;
+	return checks;
+}
+
+/**
+ * Share of a profile's global costly rate that each event brings: an event weighs the visits of its maps, split with the other events there
+ * @returns {{eventId: string, share: number}[]} sorted from the heaviest
+ */
+export function contributions(zoneResult, profile, context) {
+	const totalVisits = zoneResult.zones.reduce((sum, zone) => sum + zone.visits, 0);
+	const shares = new Map();
+	for (const zone of zoneResult.zones) {
+		for (const eventId of zone.events) {
+			const costly = eventBalance(eventId, context.events[eventId], profile, context).costly;
+			shares.set(eventId, (shares.get(eventId) ?? 0) + zone.visits / totalVisits / zone.events.length * costly);
+		}
+	}
+	return [...shares].map(([eventId, share]) => ({
+		eventId, share
+	})).sort((a, b) => b.share - a.share);
+}
+
+/**
+ * How a new version of an event moves the global figures and bounds
+ * @returns {string[]}
+ */
+export function globalImpact(eventId, event, context) {
+	const before = zoneBalance(context);
+	const after = zoneBalance({
+		...context, events: {
+			...context.events, [eventId]: event
+		}
+	});
+	const real = context.data.profiles.filter(profile => profile.weight > 0);
+	const shift = (label, a, b) => `${label} ${percent(a)}${Math.round(a * 100) === Math.round(b * 100) ? "" : ` -> ${percent(b)}`}`;
+	const lines = [[
+		shift("population", before.population, after.population),
+		...[real[0], real[real.length - 1]].map(profile => shift(profile.id, before.profiles[profile.id].costly, after.profiles[profile.id].costly))
+	].join(", ")];
+	const crossed = result => new Map(globalChecks(result, context).filter(item => !item.ok).map(item => [item.bound, item.detail]));
+	const [was, is] = [crossed(before), crossed(after)];
+	for (const [bound, detail] of is) {
+		if (!was.has(bound) || was.get(bound) !== detail) {
+			lines.push(`crosses: ${detail}`);
+		}
+	}
+	for (const [bound, detail] of was) {
+		if (!is.has(bound)) {
+			lines.push(`no longer crosses: ${detail}`);
+		}
+	}
+	return lines;
 }
 
 const cell = value => String(Math.round(value * 100)).padStart(3);
@@ -394,20 +525,48 @@ function eventDetail(eventId, context) {
 		});
 		lines.push(`| ${profile.id} | ${choiceCells.join(" | ")} | ${cell(balance.costly)} | ${balance.mean.toFixed(1)} |`);
 	}
-	const flags = eventFlags(eventId, event, context);
-	lines.push("", flags.length === 0 ? "No bound crossed." : flags.map(flag => `- ${flag}`).join("\n"), "");
+	const flags = eventHints(eventId, event, context);
+	lines.push("", flags.length === 0 ? "No hint crossed." : flags.map(flag => `- ${flag}`).join("\n"), "");
 	return lines.join("\n");
 }
 
 /**
- * Full report: profiles, maps, then the events that cross a bound
+ * Where to act: the unreviewed events that weigh most on the exposed profiles, and the maps outside the bounds
+ */
+function guidance(zoneResult, context) {
+	const real = context.data.profiles.filter(profile => profile.weight > 0);
+	const exposed = [...real].sort((a, b) => zoneResult.profiles[b.id].costly - zoneResult.profiles[a.id].costly).slice(0, 3);
+	const lines = [];
+	for (const profile of exposed) {
+		const heaviest = contributions(zoneResult, profile, context)
+			.filter(({ eventId }) => !context.reviewed.has(eventId))
+			.slice(0, 5)
+			.map(({ eventId, share }) => `${eventId} (${(share * 100).toFixed(1)} pts)`);
+		lines.push(`- ${profile.id} (${percent(zoneResult.profiles[profile.id].costly)}): the unreviewed events that weigh most are ${heaviest.join(", ")}`);
+	}
+	for (const item of globalChecks(zoneResult, context).filter(check => /^(black|white) /u.test(check.bound))) {
+		const zone = zoneResult.zones.find(candidate => candidate.mapId === Number(item.bound.split(" ")[1]));
+		const open = zone.events.filter(eventId => !context.reviewed.has(eventId));
+		const remedy = item.bound.startsWith("white") ? "a risk" : "a safe way out";
+		lines.push(`- ${context.mapNames[zone.mapId] ?? zone.mapId}: ${open.length > 0 ? `add ${remedy} to ${open.join(", ")}` : "every event is reviewed"}, or a new event there`);
+	}
+	return lines;
+}
+
+/**
+ * Full report: the global bounds first, then the maps, then the hints of each event
  */
 function fullReport(context) {
 	const zoneResult = zoneBalance(context);
+	const checks = globalChecks(zoneResult, context);
 	const lines = [
 		"# Balance of the events",
 		"",
 		`Profiles measured on ${context.data.players} regular players on ${context.data.measuredAt}. Costly outcome: score <= ${COSTLY}. Method and bounds: references/balance.md.`,
+		"",
+		"## Global bounds",
+		"",
+		...checks.map(item => `- ${item.ok ? "ok" : "CROSSED"}: ${item.detail}`),
 		"",
 		"## Profiles over all the maps (weighted by the visits)",
 		"",
@@ -418,25 +577,22 @@ function fullReport(context) {
 		const result = zoneResult.profiles[profile.id];
 		lines.push(`| ${profile.label} | ${percent(profile.weight)} | ${percent(result.costly)} | ${percent(result.rewarding)} | ${result.mean.toFixed(1)} |`);
 	}
-	lines.push("", `Population (real profiles, weighted): ${percent(zoneResult.population)} costly.`, "", "## Maps", "", "Costly share (%) per profile.", "");
+	lines.push("", `Population (real profiles, weighted): ${percent(zoneResult.population)} costly.`, "", "## Where to act", "", ...guidance(zoneResult, context));
+	lines.push("", "## Maps", "", "Costly share (%) per profile.", "");
 	const ids = context.data.profiles.map(profile => profile.id);
 	lines.push(`| map | visits | ${ids.join(" | ")} |`, `|---|---:|${ids.map(() => "---:").join("|")}|`);
 	for (const zone of [...zoneResult.zones].sort((a, b) => b.visits - a.visits)) {
 		lines.push(`| ${context.mapNames[zone.mapId] ?? zone.mapId} (${zone.events.join(", ")}) | ${zone.visits} | ${ids.map(id => cell(zone.profiles[id].costly)).join(" | ")} |`);
 	}
-	lines.push("", "## Bounds crossed", "");
-	for (const flag of zoneFlags(zoneResult, context)) {
-		lines.push(`- ${flag}`);
-	}
-	lines.push("", "## Events", "");
+	lines.push("", "## Hints per event", "", "An event may cross them: they show where it stands, the global bounds decide.", "");
 	for (const eventId of Object.keys(context.events).sort((a, b) => Number(a) - Number(b))) {
-		const flags = eventFlags(eventId, context.events[eventId], context);
-		if (flags.length > 0) {
-			lines.push(`### Event ${eventId}${context.reviewed.has(eventId) ? " (relu, immuable)" : ""}`, "", ...flags.map(flag => `- ${flag}`), "");
+		const hints = eventHints(eventId, context.events[eventId], context);
+		if (hints.length > 0) {
+			lines.push(`### Event ${eventId}${context.reviewed.has(eventId) ? " (relu, immuable)" : ""}`, "", ...hints.map(hint => `- ${hint}`), "");
 		}
 	}
 	return {
-		text: lines.join("\n"), zoneResult
+		text: lines.join("\n"), zoneResult, checks
 	};
 }
 
@@ -447,7 +603,7 @@ function main() {
 		console.log(ids.map(id => eventDetail(id, context)).join("\n"));
 		return;
 	}
-	const { text, zoneResult } = fullReport(context);
+	const { text, zoneResult, checks } = fullReport(context);
 	const output = join(REPO_ROOT, ".event-rewrites", "balance", "report.md");
 	writeFile(output, `${text}\n`);
 	console.log(`Population: ${percent(zoneResult.population)} of the outcomes cost the player.`);
@@ -455,8 +611,9 @@ function main() {
 		const result = zoneResult.profiles[profile.id];
 		console.log(`  ${profile.id.padEnd(22)} costly ${percent(result.costly).padStart(5)}  rewarding ${percent(result.rewarding).padStart(5)}  mean ${result.mean.toFixed(1)}`);
 	}
-	const flagged = Object.keys(context.events).filter(id => eventFlags(id, context.events[id], context).length > 0);
-	console.log(`${zoneFlags(zoneResult, context).length} map or profile bounds crossed, ${flagged.length} events crossing a bound. Report: ${output}`);
+	const crossed = checks.filter(item => !item.ok);
+	console.log(crossed.length === 0 ? "Every global bound is respected." : ["Global bounds crossed:", ...crossed.map(item => `  ${item.detail}`)].join("\n"));
+	console.log(`Report: ${output}`);
 }
 
 if (process.argv[1]?.endsWith("balance.mjs")) {
