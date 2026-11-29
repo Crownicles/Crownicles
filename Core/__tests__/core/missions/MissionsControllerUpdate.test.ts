@@ -545,6 +545,21 @@ describe("MissionsController", () => {
 			expect(packet.nextCampaignMission?.missionId).toBe("earnXP");
 		});
 
+		it("does not reward a completed campaign slot which is not the current campaign mission", async () => {
+			vi.spyOn(CampaignData, "getMissions").mockReturnValue([{
+				missionId: "sellItems", missionVariant: 0, missionObjective: 1, gemsToWin: 1, xpToWin: 25, moneyToWin: 0
+			}]);
+			// Stale slot left by an old campaign migration
+			harness.missionSlots = [secondaryMission(1, {
+				missionId: "chooseClassTier", missionVariant: 3, numberDone: 1, expiresAt: null
+			})];
+			harness.locked.missionInfo.campaignProgression = 1;
+
+			await MissionsController.update(buildPlayer(), [], { missionId: "commandMission" });
+
+			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(false, harness.locked.player, harness.locked.missionInfo);
+		});
+
 		it("does not look for a next campaign mission when only secondary missions are completed", async () => {
 			harness.missionSlots = [secondaryMission(1)];
 			harness.campaignSlot = buildMissionSlot({
