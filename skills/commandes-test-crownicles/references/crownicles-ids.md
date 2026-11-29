@@ -873,7 +873,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 17 | Sur le Grand Axe, qui contourne le Mont Célestrum par le nord, la faim vous force à faire halte. Un grand arbre ploie sous des fruits dorés, |
 | 18 | Au détour d'une ruelle de Mergagnan, un pan de palissade gît sur les pavés. Derrière, des murs à mi-hauteur disparaissent sous des échafauda |
 | 19 | Au Croisement des Destins, là où se rejoignent les grands chemins de l'ouest, un renard gît au pied du poteau indicateur. Il semble mort dep |
-| 20 | Dans une ruelle de Claire de Ville, un garde aux armes de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en invoquant un |
+| 20 | Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en évoquant une taxe impa |
 | 21 | En continuant votre périple, vous arrivez devant un pont délabré qui, de plus, est au dessus d'un énorme gouffre. |
 | 22 | Alors que vous traversez la propriété d'un fermier, vous voyez un pommier aux fruits forts appétissants. |
 | 23 | Vous vous baladez en forêt, quand soudain, vous apercevez un chariot qui semble cassé. Autour, le groupe de personnes semble mal en point. |

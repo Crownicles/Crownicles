@@ -757,7 +757,7 @@
     }
   },
   "20": {
-    "text": "Dans une ruelle de Claire de Ville, un garde aux armes de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en invoquant une taxe impayée. Personne n'y croit, mais dans cette ville si attachée à l'ordre, les passants préfèrent détourner le regard.",
+    "text": "Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en évoquant une taxe impayée. Elle proteste qu'elle a déjà payé, mais dans cette ville si attachée à l'ordre, les passants préfèrent détourner le regard.",
     "possibilities": {
       "alert": {
         "text": "Appeler d'autres gardes à l'aide.",
