@@ -117,8 +117,8 @@ const TEXT_RULES = [
 	},
 	{
 		level: "warnings",
-		test: text => /chutes? (?:des|d'une|de l') ?[îi]les?|(?:tomb|chu)(?:é|ée|és|ées|ent|e) (?:des|d'une) [îi]les?|[îi]les? (?:qui )?tomb/u.test(text),
-		message: "the islands drift on the sea and come near the coast with the tides, they never fall: the Annonciateurs predict that one will crash on the coast (s'écrasera sur la côte), not a chute des îles"
+		test: text => /chutes? (?:des|d'une|de l') ?[îi]les?(?!\p{L})|(?:tomb|chu)(?:é|ée|és|ées|ent|e) (?:des|d'une) [îi]les?(?!\p{L})|(?<!\p{L})[îi]les? (?:qui )?(?:tomb|dériv|bouge|flott|affleur|revien|repart|se rapproch|s'approch|s'écras|arrive)|(?<!\p{L})[îi]les? errantes?/iu.test(text),
+		message: "the islands never move: they stay far at sea behind the fog (Îles Brisées); what comes back each week is the Colosse of one of them, who half-wakes, and the Annonciateurs predict that a Colosse will wake for good (not an island that drifts, comes closer, falls or crashes)"
 	}
 ];
 
