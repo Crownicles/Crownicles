@@ -580,6 +580,32 @@ function checkSameSpeciesPets(report, dp, tp, pets) {
 	}
 }
 
+// A pet follows a smell: what it digs up or pulls out smells of something, or the text says whose scent it follows
+const SNIFFS = /\b(?:flair\w*|renifl\w*)/iu;
+const DUG_UP = /\b(?:gratt\w*|creus\w*|déterr\w*|dégag\w*|tire au jour|en sort)\b/iu;
+const SCENTLESS_FIND = /\b(?:bourses?|coffrets?|magots?|trésors?|sacs?)\b/iu;
+const SMELL = /\b(?:odeurs?|sent(?:ait|ent)?|parfums?|viandes?|pain|nourriture|sang|fromages?|lard|truffes?|mains)\b/iu;
+
+/**
+ * Pet outcomes where the pet sniffs out and digs up a purse, a box or a bag, which smell of nothing
+ * @param {Report} report
+ * @param {object} dp data possibilities
+ * @param {object} tp text possibilities
+ */
+function checkScentFinds(report, dp, tp) {
+	const found = entriesOf(dp).flatMap(([name, possibility]) => entriesOf(get(possibility, "outcomes", {}))
+		.filter(([outcome, x]) => {
+			const req = getOrEmpty(x, "requirements");
+			const text = String(get(get(get(tp, name, {}), "outcomes", {}), outcome, ""));
+			return ["petTags", "validPetTypeIds", "petRarity"].some(key => Object.hasOwn(req, key))
+				&& SNIFFS.test(text) && DUG_UP.test(text) && SCENTLESS_FIND.test(text) && !SMELL.test(text);
+		})
+		.map(([outcome]) => `${name}.${outcome}`));
+	if (found.length > 0) {
+		report.warnings.push(`${found.length} outcomes where a pet sniffs out a purse, a box or a bag, which smell of nothing: let it follow a smell (food, game, mushrooms, water, someone's scent): ${found.join(", ")}`);
+	}
+}
+
 /**
  * Check the outcome ids of a possibility: same as the texts, numbered 0..n-1, and their count
  * @param {Report} report
@@ -674,6 +700,7 @@ function checkData(report, inp, out, game) {
 	checkTierVariety(report, dp);
 	checkKarmaOfPeople(report, dp, tp);
 	checkSameSpeciesPets(report, dp, tp, game.pets);
+	checkScentFinds(report, dp, tp);
 	checkIntroVariants(report, out, dp);
 	const fightingChoices = entriesOf(dp).filter(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).some(([, x]) => get(x, "fight") !== null));
 	if (fightingChoices.length > 1) {
