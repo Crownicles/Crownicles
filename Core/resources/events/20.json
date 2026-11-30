@@ -3,15 +3,30 @@
     "alert": {
       "outcomes": {
         "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
+          },
           "randomItem": {},
           "karma": 5
         },
         "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
+          },
           "effect": "occupied",
           "lostTime": 45,
           "karma": 3
         },
         "2": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
+          },
           "effect": "occupied",
           "lostTime": 15,
           "karma": 2
@@ -20,7 +35,10 @@
           "requirements": {
             "speed": {
               "min": 350
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "money": 80,
           "karma": 5
@@ -29,7 +47,10 @@
           "requirements": {
             "attack": {
               "min": 700
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "health": -5,
           "effect": "occupied",
@@ -40,7 +61,10 @@
           "requirements": {
             "karma": {
               "min": 80
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "money": 100,
           "randomItem": {},
@@ -52,7 +76,10 @@
           "requirements": {
             "karma": {
               "max": -30
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "effect": "occupied",
           "lostTime": 30,
@@ -63,11 +90,54 @@
             "validPetTypeIds": [
               46,
               61
+            ],
+            "excludedIntroVariants": [
+              "newRecruit"
             ]
           },
           "money": -30,
           "effect": "occupied",
           "lostTime": 15,
+          "karma": 3
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "newRecruit"
+          },
+          "karma": 2
+        },
+        "9": {
+          "requirements": {
+            "introVariant": "newRecruit",
+            "karma": {
+              "min": 80
+            }
+          },
+          "removeIntroVariant": true,
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 8
+        },
+        "10": {
+          "requirements": {
+            "introVariant": "newRecruit"
+          },
+          "karma": 2
+        },
+        "11": {
+          "requirements": {
+            "introVariant": "newRecruit"
+          },
+          "karma": 3
+        },
+        "12": {
+          "requirements": {
+            "introVariant": "newRecruit",
+            "speed": {
+              "min": 350
+            }
+          },
+          "money": 50,
           "karma": 3
         }
       }
