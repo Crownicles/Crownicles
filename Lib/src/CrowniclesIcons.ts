@@ -2632,7 +2632,8 @@ export const CrowniclesIcons: {
 		none: "❌",
 		token: "🪙",
 		petLove: "💕",
-		lostPetLove: "😿"
+		lostPetLove: "😿",
+		karma: "⚖️"
 	},
 	shopItems: {
 		randomItem: "❓",

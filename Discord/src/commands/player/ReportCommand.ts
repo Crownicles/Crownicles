@@ -139,7 +139,7 @@ type ConditionTriplet = [Condition, string, Omit<I18nCrowniclesOptions, "lng">];
  * Values displayed after a big event outcome or after the fight it triggered
  */
 type ReportResultValues = Pick<CommandReportBigEventResultRes, "money" | "health" | "experience" | "effect">
-	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove">>;
+	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove" | "karma">>;
 
 function getReportResultConditionTriplets(packet: ReportResultValues, lng: Language): ConditionTriplet[] {
 	return [
@@ -193,15 +193,27 @@ function getReportResultConditionTriplets(packet: ReportResultValues, lng: Langu
 			"timeLost",
 			{ timeLost: packet.effect ? minutesDisplayIntl(packet.effect.time, lng) : 0 }
 		],
+
+		// The pet love and the karma never show their value, only whether they grow or shrink
 		[
 			(packet.petLove ?? 0) > 0,
 			"petLove",
-			{ petLove: packet.petLove }
+			{}
 		],
 		[
 			(packet.petLove ?? 0) < 0,
 			"petLoveLost",
-			{ petLove: -(packet.petLove ?? 0) }
+			{}
+		],
+		[
+			(packet.karma ?? 0) > 0,
+			"karmaUp",
+			{}
+		],
+		[
+			(packet.karma ?? 0) < 0,
+			"karmaDown",
+			{}
 		],
 		...(packet.materials ?? []).map((material): ConditionTriplet => [
 			material.quantity !== 0,

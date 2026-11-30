@@ -242,4 +242,49 @@ describe("applyPossibilityOutcome", () => {
 			expect(resultPacket(response).petLove).toBeUndefined();
 		});
 	});
+
+	describe("Karma", () => {
+		const resultPacket = (response: CrowniclesPacket[]): CommandReportBigEventResultRes =>
+			response.find(packet => packet instanceof CommandReportBigEventResultRes) as CommandReportBigEventResultRes;
+
+		const applyKarma = async (karma: number | undefined): Promise<{ player: Player; response: CrowniclesPacket[] }> => {
+			const player = Object.assign(Object.create(Player.prototype) as Player, {
+				id: 1,
+				level: 10,
+				effectDuration: 0,
+				effectId: "",
+				addEnergy: vi.fn(),
+				addExperience: vi.fn().mockResolvedValue(undefined),
+				addHealth: vi.fn().mockResolvedValue(undefined),
+				addKarma: vi.fn().mockResolvedValue(undefined),
+				addMoney: vi.fn().mockResolvedValue(undefined),
+				addScore: vi.fn().mockResolvedValue(undefined),
+				addTokens: vi.fn().mockResolvedValue(undefined),
+				setLastReportWithEffect: vi.fn().mockResolvedValue(undefined)
+			});
+			const response: CrowniclesPacket[] = [];
+			await applyPossibilityOutcome({
+				eventId: 4,
+				possibilityName: "wish",
+				outcome: ["8", karma === undefined ? {} : { karma }],
+				time: 0
+			}, player, {} as PacketContext, response);
+			return { player, response };
+		};
+
+		it("tells the front whether the karma improves or worsens", async () => {
+			const improved = await applyKarma(2);
+			const worsened = await applyKarma(-5);
+
+			expect(improved.player.addKarma).toHaveBeenCalledWith(2, improved.response, expect.anything());
+			expect(resultPacket(improved.response).karma).toBe(2);
+			expect(resultPacket(worsened.response).karma).toBe(-5);
+		});
+
+		it("sends no karma when the outcome does not change it", async () => {
+			const { response } = await applyKarma(undefined);
+
+			expect(resultPacket(response).karma).toBeUndefined();
+		});
+	});
 });

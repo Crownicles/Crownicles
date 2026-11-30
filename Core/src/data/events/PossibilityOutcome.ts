@@ -382,6 +382,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		effect,
 		materials,
 		...petLove !== 0 ? { petLove } : {},
+		...possibilityOutcome.outcome[1].karma ? { karma: possibilityOutcome.outcome[1].karma } : {},
 		oneshot: possibilityOutcome.outcome[1].oneshot ?? false
 	});
 

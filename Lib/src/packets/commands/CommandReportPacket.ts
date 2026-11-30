@@ -187,9 +187,14 @@ export class CommandReportBigEventResultRes extends CrowniclesPacket {
 	}[];
 
 	/**
-	 * Love points won (positive) or lost (negative) by the player's pet
+	 * Love points won (positive) or lost (negative) by the player's pet: the front only shows whether the bond grows or weakens
 	 */
 	petLove?: number;
+
+	/**
+	 * Karma won (positive) or lost (negative) by the player: the front only shows whether it improves or worsens
+	 */
+	karma?: number;
 
 	oneshot!: boolean;
 }
