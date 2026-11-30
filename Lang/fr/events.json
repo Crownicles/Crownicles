@@ -1278,7 +1278,7 @@
         "text": "Rejoindre leur cause.",
         "outcomes": {
           "0": "Vous montez sur la butte, et le chef vous fait asseoir près de lui pour vous expliquer ses calculs : les marées, les vents, le jour où un Colosse se réveillera pour de bon. Il avoue avoir dû repousser ce jour bien des fois, et vous détaille chacune de ses erreurs. Quand il se tait enfin, des heures ont passé.",
-          "1": "Vous suivez le compagnon sur la butte, où l'on vous confie la pancarte de la troupe, ornée d'un Colosse qui sort de la mer devant un village. Vous la brandissez un moment face aux passants, puis vous vous rappelez qu'une princesse attend toujours son champion, et qu'elle n'épousera pas un prophète de malheur. Vous rendez la pancarte et reprenez la route.",
+          "1": "Vous suivez le compagnon sur la butte, où l'on vous confie la pancarte de la troupe, ornée d'un Colosse qui sort de la mer devant un village. Vous la brandissez un moment face aux passants, puis vous vous rappelez qu'on ne gagne pas la Couronne en brandissant des pancartes. Vous rendez la pancarte et reprenez la route.",
           "2": "Vous rejoignez la troupe sur sa butte, mais quand le chef annonce que le Colosse de cette semaine ne se rendormira pas, un rire vous échappe. Vexés, ses compagnons vous chassent de la butte. En descendant, vous glissez et roulez jusque dans la boue, couvert d'écorchures. Le temps de vous en extraire, la troupe a repris ses annonces sans vous.",
           "3": "Pour fêter votre arrivée, la troupe partage ses provisions sur la butte : du pain noir et une soupe de cresson cueilli dans le marais. Vous mangez de bon appétit pendant que le chef vous détaille la catastrophe à venir.",
           "4": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Au milieu des planches, son poids vous déséquilibre, et vous basculez avec elle dans la boue. Elle vous retombe sur le pied, et il faut toute la troupe pour vous dégager.",
@@ -2122,7 +2122,7 @@
           "6": "Vous faites votre vœu sans ralentir, les yeux fermés. Votre pied bute contre une pierre, et vous vous rattrapez de justesse à la roue d'une charrette, en vous écorchant la paume.",
           "7": "Vous faites votre vœu en marchant, les yeux fermés, et votre pied bute contre une pierre. Vous retrouvez l'équilibre d'un bond, sans même rouvrir les yeux. Près d'un feu, un marchand qui n'a rien manqué de la scène vous applaudit, et vous le saluez d'une révérence.",
           "8": "Vous fermez les yeux et faites le vœu d'un bon repas chaud. Quand vous les rouvrez, une odeur de soupe vous parvient : un marchand qui veille près de son feu vous fait signe de venir partager sa marmite. Vous mangez avec lui en regardant les étoiles.",
-          "9": "Vous faites à voix haute le vœu que la princesse Mélisende revienne un jour sur son refus. Près d'un feu, un marchand vous reconnaît : vous êtes l'un de ces champions de saison que la princesse a refusés. Compatissant, il tire de sa charrette un objet qu'il vous offre pour vous consoler, et vous l'acceptez en le remerciant.",
+          "9": "Vous faites à voix haute le vœu de recevoir un jour la Couronne. Près d'un feu, un marchand vous reconnaît : on chante vos victoires dans toutes les auberges du royaume. Selon lui, la Couronne ne saurait vous échapper, et il tire de sa charrette un objet qu'il vous offre pour vous porter chance. Vous l'acceptez en le remerciant.",
           "10": "Votre vœu à peine fait, un marchand qui veillait près de son feu repère votre air de débutant et accourt. Il vous propose un sachet de poussière d'étoile, qu'il jure avoir ramassée là où l'étoile filante a touché le sol, et vous le lui achetez pour quelques pièces. Un peu plus loin, un autre marchand vous propose la même, tombée elle aussi de l'étoile de ce soir.",
           "11": "Votre vœu fait, vous rouvrez les yeux sur un marchand planté devant vous, un gourdin à la main. Prévenu contre vos larcins, il vous a reconnu et n'a aucune envie de vous voir traîner près de ses charrettes, les yeux fermés ou non. Vous vous éloignez sous son regard.",
           "12": "Quand vous rouvrez les yeux, votre familier, bien éveillé à cette heure, a filé vers les ruines. Vous le retrouvez au milieu des murs effondrés, la tête levée vers le ciel, comme s'il guettait la prochaine étoile. Vous vous asseyez près de lui, et vous attendez ensemble la suivante un long moment.",
@@ -2431,7 +2431,7 @@
         "outcomes": {
           "0": "Dès le premier accord, vous voilà dans un lit, auprès de votre bien-aimée. Puis vous sentez une sangle autour de votre taille. Vous n'avez plus ni bras ni jambes. Pérotin voit votre panique et conclut que tout n'était qu'un rêve. Vos membres reviennent, mais vous restez secoué.",
           "1": "La chanson vous emmène en mer avec un seul matelot : votre amour. Sur une île déserte, une croix marque un trésor. Par cupidité, vous repartez avec le coffre et sans le matelot. Au réveil, Pérotin a gardé l'or pour sa chanson, mais vous tenez un objet bien réel.",
-          "2": "Pérotin a entendu parler de vos exploits, mais la princesse refuse tous les champions : pas de noces à chanter. Il chante plutôt la Vieille et le Faux Monstre, où vous jouez le monstre. Sa poudre est trop légère et vous connaissez la fin : vous perdez un moment, rien de plus.",
+          "2": "Pérotin a entendu parler de vos exploits et vous demande de qui vous êtes épris. Vous n'en avez aucune idée : il chante plutôt la Vieille et le Faux Monstre, où vous jouez le monstre. Sa poudre est trop légère et vous connaissez la fin : vous perdez un moment, rien de plus.",
           "3": "Votre familier vient se poser tout près de Pérotin. Ravi, Pérotin l'ajoute à sa chanson, qui tourne à la noce de village : on danse, on pleure, on trinque. Quand la vision se dissipe, la foule émue a rempli le chapeau, et Pérotin partage avec vous.",
           "4": "Pérotin vous dévisage, sourit, et chante votre amour pour une voleuse de grand chemin qui vous ressemble trait pour trait. Vous filez le parfait amour. Au réveil, la belle a disparu et votre bourse est plus légère. Pérotin jure n'y être pour rien.",
           "5": "Pérotin remarque vos bandages et change de couplet : dans sa chanson, votre amante passe la nuit à soigner vos plaies. Au réveil, vos pansements ont bel et bien été refaits. Pérotin sifflote en refermant un pot d'onguent."
@@ -2661,7 +2661,7 @@
         "text": "Passer votre chemin.",
         "outcomes": {
           "0": "Vous passez devant la fontaine sans ralentir, avec un dernier regard pour l'eau fraîche.",
-          "1": "Pas de temps pour le repos ! Quelque part, une princesse attend son champion. Elle les refuse tous, paraît-il, mais on ne sait jamais.",
+          "1": "Pas de temps pour le repos ! La course à la Couronne n'attend pas, et vos rivaux non plus.",
           "2": "En passant, vous tendez la main sous la tête de cheval et buvez quelques gorgées d'eau fraîche, sans même vous arrêter.",
           "3": "Fatigué, vous passez devant la fontaine sans vous arrêter. Un peu plus loin, vos jambes vous lâchent : vous vous laissez tomber sur le talus et vous endormez aussitôt.",
           "4": "Vous passez devant la fontaine à grandes enjambées, sans voir que le trop-plein du bassin a détrempé le chemin. Votre pied glisse dans la boue, et vous tombez lourdement sur le dos. Vous repartez crotté et encore sonné.",
@@ -3524,7 +3524,7 @@
     "text": "En arrivant à Claire de Ville, votre regard est attiré par un bâtiment dont l'entrée est encadrée par deux statues de hiboux en pierre. En vous en approchant, vous comprenez qu'il s'agit de la bibliothèque de la ville. Par la porte entrouverte, vous distinguez d'innombrables rayonnages chargés d'ouvrages et, accroché à un mur de l'entrée, un calendrier fait de larges feuilles reliées entre elles par une lanière de cuir."
   },
   "69": {
-    "text": "Dans la Forêt Du Vieillard, une femme accourt vers vous entre les arbres. Ses longs cheveux ont la couleur de l'écume, sa robe d'argent brille de petits saphirs et elle tient un bâton d'aubépine. Elle dit s'appeler Donia et être une fée, et propose de vous bénir pour votre quête de la princesse. Vous n'y croyez qu'à moitié, mais son bâton a l'air solide : mieux vaut ne pas la vexer.",
+    "text": "Dans la Forêt Du Vieillard, une femme accourt vers vous entre les arbres. Ses longs cheveux ont la couleur de l'écume, sa robe d'argent brille de petits saphirs et elle tient un bâton d'aubépine. Elle dit s'appeler Donia et être une fée, et propose de vous bénir pour votre quête de la Couronne. Vous n'y croyez qu'à moitié, mais son bâton a l'air solide : mieux vaut ne pas la vexer.",
     "possibilities": {
       "accept": {
         "text": "Accepter son offre.",
@@ -3533,7 +3533,7 @@
           "1": "Après le rituel, vous vous sentez invincible. Puis Donia disparaît entre les arbres, et la sensation part avec elle. Vous la cherchez longtemps pour qu'elle recommence, en vain. Vous repartez honteux, en vous promettant de ne plus vous laisser prendre.",
           "2": "Donia semble avoir entendu parler de vous en bien. Elle vous bénit avec un soin particulier et vous remercie de ne pas vous moquer de ses croyances. Vous la saluez poliment, et elle repart d'un pas léger.",
           "3": "Votre chat se hérisse quand le bâton passe près de lui, puis file dans les fougères. Donia éclate de rire et s'en va. Vous mettez un bon quart d'heure à retrouver votre chat, qui boude sous une souche.",
-          "4": "Donia sort de sa sacoche une poudre bleue. Vous la reconnaissez : elle fait dormir. Vous en respirez une pincée et vous endormez contre un arbre. Vous rêvez d'un banquet au château, où vous dansez avec la princesse au visage voilé. Vous vous réveillez reposé.",
+          "4": "Donia sort de sa sacoche une poudre bleue. Vous la reconnaissez : elle fait dormir. Vous en respirez une pincée et vous endormez contre un arbre. Vous rêvez du château, où le roi pose enfin la Couronne sur votre tête devant toute la cour. Vous vous réveillez reposé.",
           "5": "Donia a entendu parler de vos dons aux bénédictions de l'Oracle. Piquée au vif, elle met tout son art dans la sienne : son bâton tourne longtemps autour de vous, et ses murmures se font graves. Quand elle repart, fière d'elle, vous vous sentez étrangement reposé.",
           "6": "Donia fait tourner son bâton autour de vous en murmurant. Quand il frôle votre arme, une lueur court sur le métal. Donia s'arrête net, bouche bée : à voir son air, c'est la première fois qu'une de ses bénédictions fait quelque chose. Ravie, elle fouille sa sacoche et vous offre un objet."
         }
@@ -3542,7 +3542,7 @@
         "text": "Trouver un compromis.",
         "outcomes": {
           "0": "Plutôt qu'une bénédiction, vous lui demandez où vous reposer. Donia vous mène à un abri de branches et partage avec vous un repas et du vin. Vous videz la bouteille et vous endormez. Dans votre cauchemar, elle devient une sorcière qui veut vous cuire.",
-          "1": "Un peu déçue, Donia cueille une rose rouge et vous la confie pour la princesse. Elle semble sûre que vous en prendrez soin. Vous la remerciez poliment et gardez la fleur pour lui faire plaisir, même si elle fanera bien avant la fin du voyage.",
+          "1": "Un peu déçue, Donia cueille une rose rouge et vous la confie comme porte-bonheur pour le Concours. Elle semble sûre que vous en prendrez soin. Vous la remerciez poliment et gardez la fleur pour lui faire plaisir, même si elle fanera bien avant la fin du voyage.",
           "2": "Plutôt qu'une bénédiction, vous lui demandez où vous reposer. Avant même que Donia réponde, vous avez repéré un coin sec sous les racines d'un chêne. Elle vous y laisse une part de son repas et repart. Vous mangez tranquillement et vous reposez un moment avant de reprendre la route.",
           "3": "Plutôt qu'une bénédiction, vous lui demandez de quoi vous restaurer. Donia vous propose du vin, mais vous gardez votre armure et refusez : on ne sait jamais, avec une inconnue. Elle hausse les épaules et partage quand même son pain et son fromage. Ce repas vous fait du bien.",
           "4": "Votre familier fascine Donia. Elle en oublie sa bénédiction et passe un long moment à l'observer en lui parlant à voix basse. Vous attendez qu'elle ait fini. Elle repart enfin, ravie, en vous souhaitant bonne route."
@@ -4502,7 +4502,7 @@
       "bow": {
         "text": "S'incliner devant la Garde.",
         "outcomes": {
-          "0": "Vous vous inclinez au passage du carrosse. En relevant un peu la tête, vous apercevez la main de la princesse Mélisende qui salue la foule. Ce bref instant vous redonne du courage, et vous vous sentez mieux.",
+          "0": "Vous vous inclinez au passage du carrosse. En relevant un peu la tête, vous apercevez derrière la portière la princesse Mélisende, le visage voilé, qui salue la foule. Vous mêlez votre voix aux acclamations, et vous vous sentez mieux.",
           "1": "Vous vous rangez et vous inclinez devant la colonne. Des passants vous reconnaissent et vous imitent. Les gardes bombent le torse, et vous restez courbé un bon moment, jusqu'au passage du dernier soldat.",
           "2": "Vous posez un genou à terre, seul au milieu de la foule restée debout. Un soldat de la colonne vous bouscule en riant, et vous tombez sur le bras.",
           "3": "Un garde vous reconnaît et vous fait signe de reculer. Autour de vous, les passants serrent leur bourse contre eux. Vous saluez la colonne sans rien tenter, puis vous repartez une fois la voie libre.",

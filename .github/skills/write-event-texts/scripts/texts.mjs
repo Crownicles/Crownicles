@@ -117,6 +117,11 @@ const TEXT_RULES = [
 	},
 	{
 		level: "warnings",
+		test: text => /main de la princesse|(?:quête|course|concours) (?:de|pour) la princesse|princesse[^.!?]{0,60}(?:refus|épous|attend (?:son|un) champion)|épous\w* la princesse|(?:cœur|coeur) de (?:la|votre)(?: chère)? princesse|marier sa fille/iu.test(text),
+		message: "the prize of the Concours is the Crown, not the princess's hand: no quest of the princess, no hand to win, no champion she refuses or marries (she may appear, never as a trophy)"
+	},
+	{
+		level: "warnings",
 		test: text => /chutes? (?:des|d'une|de l') ?[îi]les?(?!\p{L})|(?:tomb|chu)(?:é|ée|és|ées|ent|e) (?:des|d'une) [îi]les?(?!\p{L})|(?<!\p{L})[îi]les? (?:qui )?(?:tomb|dériv|bouge|flott|affleur|revien|repart|se rapproch|s'approch|s'écras|arrive)|(?<!\p{L})[îi]les? errantes?/iu.test(text),
 		message: "the islands never move: they stay far at sea behind the fog (Îles Brisées); what comes back each week is the Colosse of one of them, who half-wakes, and the Annonciateurs predict that a Colosse will wake for good (not an island that drifts, comes closer, falls or crashes)"
 	}
