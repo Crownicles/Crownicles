@@ -64,7 +64,6 @@
               "amulet"
             ],
             "money": {
-              "min": 50,
               "max": 99999
             }
           },
@@ -91,10 +90,7 @@
         },
         "9": {
           "requirements": {
-            "introVariant": "amulet",
-            "money": {
-              "min": 50
-            }
+            "introVariant": "amulet"
           },
           "effect": "occupied",
           "lostTime": 15,

@@ -393,8 +393,27 @@ function checkOutcome(report, path, x, context) {
 	if (truthy(req)) {
 		checkRequirementShapes(report, path, req);
 		checkRequirementReferences(report, path, req, context);
+		checkPriceCovered(report, path, x, req);
 	}
 	return isConditional(x);
+}
+
+// Up to this amount, a money requirement describes a nearly empty purse: below it, a minimum only covers the price
+const NEARLY_EMPTY_PURSE = 5000;
+
+/**
+ * Warn of a money requirement that only makes sure the player can pay: the game never takes the money below zero
+ * @param {Report} report
+ * @param {string} path
+ * @param {any} x outcome data
+ * @param {object} req requirements of the outcome
+ */
+function checkPriceCovered(report, path, x, req) {
+	const minimum = get(getOrEmpty(req, "money"), "min");
+	const paid = -get(x, "money", 0);
+	if (minimum !== null && paid > 0 && minimum <= NEARLY_EMPTY_PURSE && minimum <= 2 * paid) {
+		report.warnings.push(`${path}: the money min ${minimum} only covers the price, the game never takes the money below zero: remove it (a money requirement describes a purse, nearly empty or rich)`);
+	}
 }
 
 /**

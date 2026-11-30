@@ -85,9 +85,6 @@
       "outcomes": {
         "0": {
           "requirements": {
-            "money": {
-              "min": 20
-            },
             "excludedPetTypeIds": [
               10,
               12,
@@ -110,11 +107,6 @@
           ]
         },
         "1": {
-          "requirements": {
-            "money": {
-              "min": 20
-            }
-          },
           "money": -20,
           "tags": [
             "moneyUsage"
@@ -122,9 +114,6 @@
         },
         "2": {
           "requirements": {
-            "money": {
-              "min": 20
-            },
             "excludedPetTypeIds": [
               73,
               74,
@@ -150,9 +139,6 @@
         },
         "5": {
           "requirements": {
-            "money": {
-              "min": 20
-            },
             "karma": {
               "max": -50
             }
@@ -202,9 +188,6 @@
             "karma": {
               "min": -49,
               "max": -30
-            },
-            "money": {
-              "min": 100
             }
           },
           "health": 35,
@@ -219,10 +202,7 @@
             "validPetTypeIds": [
               1,
               2
-            ],
-            "money": {
-              "min": 40
-            }
+            ]
           },
           "health": 10,
           "money": -40,
@@ -240,11 +220,6 @@
           "karma": -5
         },
         "12": {
-          "requirements": {
-            "money": {
-              "min": 20
-            }
-          },
           "health": -10,
           "effect": "occupied",
           "lostTime": 60,
@@ -258,11 +233,6 @@
     "gameStand": {
       "outcomes": {
         "0": {
-          "requirements": {
-            "money": {
-              "min": 200
-            }
-          },
           "money": -200,
           "tags": [
             "moneyUsage"
@@ -315,9 +285,6 @@
           "requirements": {
             "level": {
               "min": 130
-            },
-            "money": {
-              "min": 150
             }
           },
           "money": -150,
@@ -357,11 +324,6 @@
           "lostTime": 240
         },
         "1": {
-          "requirements": {
-            "money": {
-              "min": 200
-            }
-          },
           "randomItem": {},
           "money": -200,
           "tags": [
@@ -369,11 +331,6 @@
           ]
         },
         "2": {
-          "requirements": {
-            "money": {
-              "min": 30
-            }
-          },
           "effect": "occupied",
           "lostTime": 15,
           "money": -30,
@@ -390,9 +347,6 @@
         },
         "4": {
           "requirements": {
-            "money": {
-              "min": 100
-            },
             "level": {
               "min": 130
             }
@@ -414,9 +368,6 @@
         },
         "6": {
           "requirements": {
-            "money": {
-              "min": 300
-            },
             "karma": {
               "max": -50
             }
@@ -429,9 +380,6 @@
         },
         "7": {
           "requirements": {
-            "money": {
-              "min": 100
-            },
             "karma": {
               "max": -50
             }
@@ -480,9 +428,6 @@
           "requirements": {
             "level": {
               "max": 30
-            },
-            "money": {
-              "min": 300
             }
           },
           "randomItem": {},
@@ -508,10 +453,7 @@
           "requirements": {
             "validPetTypeIds": [
               68
-            ],
-            "money": {
-              "min": 100
-            }
+            ]
           },
           "randomItem": {},
           "money": -100,
@@ -526,9 +468,6 @@
             ],
             "karma": {
               "max": -30
-            },
-            "money": {
-              "min": 200
             }
           },
           "randomItem": {},
@@ -542,10 +481,7 @@
           "requirements": {
             "validPetTypeIds": [
               54
-            ],
-            "money": {
-              "min": 50
-            }
+            ]
           },
           "randomItem": {},
           "money": -50,

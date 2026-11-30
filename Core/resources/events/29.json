@@ -295,7 +295,6 @@
         "12": {
           "requirements": {
             "money": {
-              "min": 60,
               "max": 99999
             }
           },

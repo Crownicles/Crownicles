@@ -6,9 +6,6 @@
           "requirements": {
             "karma": {
               "min": -29
-            },
-            "money": {
-              "min": 40
             }
           },
           "health": 8,
@@ -21,9 +18,6 @@
           "requirements": {
             "karma": {
               "min": -29
-            },
-            "money": {
-              "min": 10
             }
           },
           "effect": "sick",
@@ -67,9 +61,6 @@
           "requirements": {
             "karma": {
               "max": -30
-            },
-            "money": {
-              "min": 40
             }
           },
           "health": 3,
@@ -111,9 +102,6 @@
             "karma": {
               "min": -29
             },
-            "money": {
-              "min": 40
-            },
             "petTags": [
               "grazer"
             ]
@@ -129,9 +117,6 @@
           "requirements": {
             "karma": {
               "min": -29
-            },
-            "money": {
-              "min": 40
             },
             "introVariant": "warningSign"
           },

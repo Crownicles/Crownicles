@@ -29,10 +29,7 @@
           "requirements": {
             "petTags": [
               "keenNose"
-            ],
-            "money": {
-              "min": 50
-            }
+            ]
           },
           "money": -50,
           "karma": -1,
@@ -172,11 +169,6 @@
           "karma": 4
         },
         "10": {
-          "requirements": {
-            "money": {
-              "min": 120
-            }
-          },
           "effect": "occupied",
           "lostTime": 50,
           "money": -120,

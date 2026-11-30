@@ -320,7 +320,7 @@ L'échelle est calée sur les 130 joueurs réguliers en production, c'est-à-dir
   - *Vitesse très basse* : 12 % des joueurs réguliers, surtout les classes en armure lourde ; le texte montre une lenteur.
   - *Classes et familiers* : une issue qui ne touche que 1 à 2 % des joueurs est voulue. Une capacité partagée passe par `petTags`, et le tag se voit dans la scène ; `petRarity` appelle un geste que tout familier peut faire ; pas de chien par réflexe ; `petLove` pour un moment partagé ; `excludedPetTypeIds` pour le gibier de l'espèce du familier.
   - *Cuisine, matériaux, équipement* : un novice en cuisine, c'est `cookingLevel` `max` 30 ; un matériau raconte ce que le joueur a dans son sac, `consumeMaterials` quand il sert vraiment ; un équipement rare peut se montrer.
-  - *Argent du joueur* : un achat exige la somme et garde une issue gratuite pour le joueur fauché ; une perte subie n'en a pas besoin.
+  - *Argent du joueur* : un achat n'exige pas la somme, puisque l'argent ne descend jamais sous zéro ; une condition d'argent raconte une bourse presque vide ou riche, pas un prix.
   - *Badges* : seulement ceux de la fiction, montrés comme le karma.
   - *Combats* : un choix par event au plus, un niveau fixe qui change selon l'adversaire, `energyPercent` `min` 40 et une issue « fatigué » `max` 39.
   - *Une issue qui laisse une trace* : `introVariant` change l'intro des visites suivantes jusqu'à ce qu'une issue la retire en jeu (`removeIntroVariant`, au moins une par trace), `requirements.introVariant` et `excludedIntroVariants` réservent ou masquent une issue selon la variante affichée. Un autre event peut lire la trace (`requirements.traces` et `excludedTraces`), sans jamais la poser ni la retirer : seul l'event qui la laisse la retire.

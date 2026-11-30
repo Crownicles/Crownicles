@@ -188,10 +188,7 @@
           "requirements": {
             "petTags": [
               "grazer"
-            ],
-            "money": {
-              "min": 100
-            }
+            ]
           },
           "money": -100,
           "tags": [

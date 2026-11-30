@@ -104,7 +104,7 @@ Part des 187 joueurs actifs sur 14 jours (mesurée le 22/11/2026). La plupart on
 | une fortune | `min` 500 000 | 3 % |
 
 - La richesse se **montre** : une bourse qui tinte, des vêtements fins, un marchand qui flaire le client, un pickpocket qui vous repère. Le texte ne donne jamais le montant.
-- Elle sert aussi de garde-fou : une issue où le joueur **paie** (`money` négatif, tag `moneyUsage`) peut exiger qu'il ait de quoi payer, et une autre issue raconte le joueur qui n'a pas assez.
+- Elle ne sert pas de garde-fou : le jeu ne fait jamais descendre l'argent sous zéro (`addMoney` et `spendMoney` s'arrêtent à 0). Une issue où le joueur **paie** (`money` négatif, tag `moneyUsage`) n'exige donc pas qu'il ait la somme. Une condition d'argent raconte une bourse (presque vide, rebondie), jamais le simple prix d'un achat ; une issue pour le joueur fauché reste bienvenue quand elle raconte quelque chose.
 - Comme pour une stat, un riche n'a pas que des avantages : on lui gonfle les prix, on cherche à le détrousser.
 
 ## Combats (`fight`) et énergie (`energyPercent`)

@@ -406,11 +406,6 @@
           "karma": 1
         },
         "5": {
-          "requirements": {
-            "money": {
-              "min": 20
-            }
-          },
           "money": -20,
           "tags": [
             "moneyUsage"

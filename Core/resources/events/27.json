@@ -32,11 +32,6 @@
           }
         },
         "4": {
-          "requirements": {
-            "money": {
-              "min": 30
-            }
-          },
           "money": -30,
           "karma": 1,
           "tags": [
@@ -283,11 +278,6 @@
           }
         },
         "8": {
-          "requirements": {
-            "money": {
-              "min": 40
-            }
-          },
           "money": -40,
           "randomItem": {},
           "tags": [

@@ -9,11 +9,6 @@
           "karma": -1
         },
         "1": {
-          "requirements": {
-            "money": {
-              "min": 5
-            }
-          },
           "money": -5,
           "tags": [
             "moneyUsage"
@@ -107,9 +102,6 @@
           "requirements": {
             "level": {
               "min": 120
-            },
-            "money": {
-              "min": 10
             }
           },
           "money": -10,

@@ -7,11 +7,6 @@
           "lostTime": 15
         },
         "1": {
-          "requirements": {
-            "money": {
-              "min": 20
-            }
-          },
           "money": -20,
           "effect": "occupied",
           "lostTime": 40,

@@ -261,11 +261,6 @@
           "karma": 1
         },
         "1": {
-          "requirements": {
-            "money": {
-              "min": 100
-            }
-          },
           "money": -100,
           "karma": 2,
           "tags": [
@@ -276,9 +271,6 @@
           "requirements": {
             "level": {
               "max": 30
-            },
-            "money": {
-              "min": 250
             }
           },
           "money": -250,
@@ -292,9 +284,6 @@
             "level": {
               "min": 31,
               "max": 95
-            },
-            "money": {
-              "min": 100
             }
           },
           "money": -100,
@@ -307,9 +296,6 @@
           "requirements": {
             "level": {
               "min": 96
-            },
-            "money": {
-              "min": 40
             }
           },
           "money": -40,
@@ -322,9 +308,6 @@
           "requirements": {
             "karma": {
               "max": -30
-            },
-            "money": {
-              "min": 50
             }
           },
           "money": -50,
