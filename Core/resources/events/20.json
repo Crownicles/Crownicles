@@ -202,7 +202,18 @@
           "karma": 3
         },
         "7": {
+          "requirements": {
+            "introVariant": "newRecruit"
+          },
           "karma": 2
+        },
+        "8": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
+          },
+          "karma": 3
         }
       }
     },
@@ -249,7 +260,10 @@
           "requirements": {
             "karma": {
               "min": 50
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "money": 100,
           "effect": "occupied",
@@ -322,6 +336,17 @@
             }
           },
           "karma": -3
+        },
+        "10": {
+          "requirements": {
+            "introVariant": "newRecruit",
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 5
         }
       }
     },
