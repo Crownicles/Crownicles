@@ -2102,12 +2102,12 @@
         "text": "Ignorer l'étoile.",
         "outcomes": {
           "0": "Des étoiles filantes, le ciel en offre bien d'autres. Vous laissez celle-ci aux rêveurs et poursuivez votre marche entre les charrettes, sans perdre de temps.",
-          "1": "Vous haussez les épaules et reprenez votre marche. Un peu plus loin, quelques pièces brillent dans le sable à la lueur d'un feu, sans doute tombées d'une poche pendant le marché. Vous les ramassez en souriant, sans avoir fait le moindre vœu.",
-          "2": "Vous reprenez votre marche. Dans le noir, au pied d'une échoppe en ruine, une planche pourrie cachée sous le sable cède sous votre pied, et vous tombez dans une cave effondrée. Vos bras peinent à vous hisser : le sable s'éboule sous vos mains, et vous mettez plus longtemps que prévu à sortir du trou, couvert de bleus.",
-          "3": "Vous reprenez votre marche. Dans le noir, au pied d'une échoppe en ruine, une planche pourrie cachée sous le sable cède sous votre pied, et vous tombez dans une cave effondrée. Il vous faut plusieurs essais pour vous hisser hors du trou, le dos endolori.",
-          "4": "Vous reprenez votre marche. Dans le noir, au pied d'une échoppe en ruine, une planche pourrie cachée sous le sable cède sous votre pied, et vous tombez dans une cave effondrée. Le genou écorché, vous agrippez le bord et vous hissez hors du trou d'un seul élan.",
+          "1": "Vous haussez les épaules et reprenez votre marche. Un peu plus loin, quelques pièces brillent dans le sable au clair de lune, sans doute tombées d'une poche pendant le marché. Vous les ramassez en souriant, sans avoir fait le moindre vœu.",
+          "2": "Vous reprenez votre marche. Dans le noir, près des échoppes en ruine, des planches pourries cachées sous le sable cèdent sous votre pied : vous tombez dans un vieux puits à sec, à moitié comblé. Vos bras peinent à vous hisser le long de la paroi, le sable s'éboule sous vos mains, et vous mettez plus longtemps que prévu à en sortir, couvert de bleus.",
+          "3": "Vous reprenez votre marche. Dans le noir, près des échoppes en ruine, des planches pourries cachées sous le sable cèdent sous votre pied : vous tombez dans un vieux puits à sec, à moitié comblé. Il vous faut plusieurs essais pour remonter, le dos endolori.",
+          "4": "Vous reprenez votre marche. Dans le noir, près des échoppes en ruine, des planches pourries cachées sous le sable cèdent sous votre pied : vous tombez dans un vieux puits à sec, à moitié comblé. Le genou écorché, vous agrippez le bord et remontez d'un seul élan.",
           "5": "Vous ignorez l'étoile, mais votre familier, lui, s'envole à sa poursuite au-dessus des ruines. Vous l'attendez un long moment avant qu'il revienne se poser près de vous, bredouille et l'air vexé.",
-          "6": "Vous poursuivez votre route sur le dos de votre familier. Dans le noir, votre monture s'écarte d'elle-même d'une planche pourrie cachée sous le sable, au pied d'une échoppe en ruine : dessous s'ouvre une cave effondrée, où vous seriez sans doute tombé à pied. Vous la remerciez d'une tape sur l'encolure."
+          "6": "Vous poursuivez votre route sur le dos de votre familier. Dans le noir, votre monture s'écarte d'elle-même de planches pourries cachées sous le sable, près des échoppes en ruine : elles couvrent un vieux puits à sec, où vous seriez sans doute tombé à pied. Vous la remerciez d'une tape sur l'encolure."
         }
       },
       "wish": {

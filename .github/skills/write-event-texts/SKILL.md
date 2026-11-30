@@ -153,6 +153,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
   - la Forêt du Vieillard : une forêt immense où l'on se perd (description du jeu), sans brigands.
   Avant de donner un trait à un lieu, vérifie dans la description du jeu et dans le canon de la bible qu'un autre lieu ne l'a pas déjà.
 - **Le décor suit l'état du lieu.** Dans des ruines, pas de *salle commune* ni de *comptoir* en activité : *vers les ruines*, *les vestiges de l'écurie*.
+- **Chaque élément du décor appartient à ce lieu et y a sa raison d'être.** Avant d'y placer un objet ou une construction, demande-toi s'il existe vraiment dans ce genre de lieu et qui l'a mis là. Event 4, sur la Route des Merveilles la nuit : des pièces brillaient *à la lueur d'un feu*, alors que les seuls feux sont ceux des marchands qui veillent, et un joueur tombait dans *la cave* d'une échoppe en ruine, alors qu'une échoppe de marché n'a pas de cave. C'est devenu *au clair de lune* et *un vieux puits à sec, à moitié comblé* (le propriétaire).
 - **Villes : ne contredis pas le menu affiché juste après l'event.**
   - L'auberge porte son nom du jeu (Halte des Braves, Auberge du Seigneur…).
   - Pas de forgeron ni de boutique que la ville n'a pas.
