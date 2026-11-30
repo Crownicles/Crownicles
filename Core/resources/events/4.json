@@ -111,7 +111,7 @@
         "2": {
           "requirements": {
             "money": {
-              "min": 501
+              "min": 5001
             }
           },
           "money": -300
@@ -119,7 +119,7 @@
         "3": {
           "requirements": {
             "money": {
-              "max": 500
+              "max": 5000
             }
           }
         },
