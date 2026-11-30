@@ -114,6 +114,11 @@ const TEXT_RULES = [
 		level: "warnings",
 		test: text => /(?<!\p{L})(?:pont|arche|passerelle|poutre|tronc)s?(?!\p{L})[^.!?]{0,30}(?<!\p{L})enjamb(?!ée)/u.test(text),
 		message: "a bridge or an arch has no legs, it does not enjamber: it links the two sides (relie les deux bords)"
+	},
+	{
+		level: "warnings",
+		test: text => /chutes? (?:des|d'une|de l') ?[îi]les?|(?:tomb|chu)(?:é|ée|és|ées|ent|e) (?:des|d'une) [îi]les?|[îi]les? (?:qui )?tomb/u.test(text),
+		message: "the islands drift on the sea and come near the coast with the tides, they never fall: the Annonciateurs predict that one will crash on the coast (s'écrasera sur la côte), not a chute des îles"
 	}
 ];
 
