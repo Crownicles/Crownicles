@@ -581,7 +581,7 @@ function checkSameSpeciesPets(report, dp, tp, pets) {
 }
 
 // A pet follows a smell: what it digs up or pulls out smells of something, or the text says whose scent it follows
-const SNIFFS = /\b(?:flair\w*|renifl\w*)/iu;
+const SNIFFS = /\b(?:flair\w*|renifl\w*)|\ble nez (?:dans|au sol|à terre|contre)\b/iu;
 const DUG_UP = /\b(?:gratt\w*|creus\w*|déterr\w*|dégag\w*|tire au jour|en sort)\b/iu;
 const SCENTLESS_FIND = /\b(?:bourses?|coffrets?|magots?|trésors?|sacs?)\b/iu;
 const SMELL = /\b(?:odeurs?|sent(?:ait|ent)?|parfums?|viandes?|pain|nourriture|sang|fromages?|lard|truffes?|mains|souris|rats?|mulots?|gibier|miel)\b/iu;

@@ -175,7 +175,10 @@
               "keenNose"
             ]
           },
-          "money": 150
+          "money": 150,
+          "karma": 3,
+          "effect": "occupied",
+          "lostTime": 20
         },
         "12": {
           "requirements": {
