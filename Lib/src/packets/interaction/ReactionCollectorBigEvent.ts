@@ -11,6 +11,11 @@ export class ReactionCollectorBigEventPossibilityReaction extends ReactionCollec
 
 export class ReactionCollectorBigEventData extends ReactionCollectorData {
 	eventId!: number;
+
+	/**
+	 * Key of the intro variant to show instead of the usual intro, left by the outcome the player got the last time
+	 */
+	introVariant?: string;
 }
 
 export type ReactionCollectorBigEventPacket = ReactionCollectorCreationPacket<
@@ -23,10 +28,13 @@ export class ReactionCollectorBigEvent extends ReactionCollector {
 
 	private readonly reactions: ReactionCollectorBigEventPossibilityReaction[];
 
-	constructor(eventId: number, reactions: ReactionCollectorBigEventPossibilityReaction[]) {
+	private readonly introVariant?: string;
+
+	constructor(eventId: number, reactions: ReactionCollectorBigEventPossibilityReaction[], introVariant?: string) {
 		super();
 		this.eventId = eventId;
 		this.reactions = reactions;
+		this.introVariant = introVariant;
 	}
 
 	creationPacket(id: string, endTime: number): ReactionCollectorBigEventPacket {
@@ -39,7 +47,10 @@ export class ReactionCollectorBigEvent extends ReactionCollector {
 			id,
 			endTime,
 			reactions,
-			data: this.buildData(ReactionCollectorBigEventData, { eventId: this.eventId })
+			data: this.buildData(ReactionCollectorBigEventData, {
+				eventId: this.eventId,
+				...this.introVariant ? { introVariant: this.introVariant } : {}
+			})
 		};
 	}
 }

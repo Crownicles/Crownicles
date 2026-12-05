@@ -413,6 +413,14 @@ const CASES: CollectorCase[] = [
 		]
 	},
 	{
+		name: "BigEvent with the intro variant left by the last outcome",
+		collector: () => new ReactionCollectorBigEvent(20, [withFields(ReactionCollectorBigEventPossibilityReaction, { name: "skip" })], "newRecruit"),
+		data: [ReactionCollectorBigEventData, {
+			eventId: 20, introVariant: "newRecruit"
+		}],
+		reactions: [reaction(ReactionCollectorBigEventPossibilityReaction, { name: "skip" })]
+	},
+	{
 		name: "Cart",
 		collector: () => new ReactionCollectorCart({
 			isDisplayed: true, id: 4, type: "ci"

@@ -372,95 +372,150 @@ export const CrowniclesIcons: {
 		scared: "😱",
 		lost: "🧐",
 		healed: "🏥",
-		fished: "🐟"
+		fished: "🐟",
+		working: "👨‍🔧",
+		burning: "🥵"
 	},
 	events: {
 		1: {
 			cutTree: "🪓",
-			end: { 0: "🪓" },
-			otherWay: "🚶"
+			end: { 0: "💤" },
+			otherWay: "🗺️",
+			turnBack: "↩️"
 		},
 		10: {
+			advice: "🗣️",
 			end: { 0: "🚶" },
 			help: "🎣",
 			push: "🖐️",
 			skip: "🏃"
 		},
 		11: {
-			end: { 0: "🚶" },
-			followHint: "👈",
-			forest: "🌳",
-			oppositeSide: "👉"
+			end: {
+				0: "🕑",
+				1: "👀",
+				2: "🐈‍⬛"
+			},
+			followHint: "🧭",
+			forest: "🌲",
+			oppositeSide: "🚶",
+			questionStranger: "🕵️"
 		},
 		12: {
 			craftBoat: "🚣",
-			end: { 0: "🕑" },
+			end: {
+				0: "🕑",
+				1: "🕑",
+				2: "😴"
+			},
 			otherWay: "🚶",
 			searchBridge: "🌉",
 			swim: "🏊"
 		},
 		13: {
-			end: { 0: "🚶" },
+			end: {
+				0: "🚶",
+				1: "🗺️",
+				2: "🧭",
+				3: "🪈"
+			},
 			goAway: "🚶",
 			goForge: "🔨",
 			goInn: "🏠",
-			goMarket: "🎪"
+			goMarket: "🎪",
+			helpCityGuards: "🛡️",
+			seekInformation: "🕵️"
 		},
 		14: {
-			chatWorker: "🔨",
-			end: { 0: "🚶" },
+			chatWorker: "🤝",
+			end: { 0: "🌾" },
 			goAway: "🚶",
+			inspectForge: "🧐",
 			stayNight: "🛏️"
 		},
 		15: {
-			end: { 0: "🚶" },
+			end: {
+				0: "🕑",
+				1: "🕑",
+				2: "🚪"
+			},
 			skip: "🏃",
-			steal: "💰",
-			trade: "👥"
+			steal: "🕵️",
+			trade: "💰"
 		},
 		16: {
 			end: {
-				0: "🚶",
-				1: "🚶"
+				0: "👁️",
+				1: "⏳",
+				2: "👽"
 			},
-			enterCastle: "🔎",
-			skip: "➡️",
-			walkAround: "🔁"
+			enterCastle: "🏰",
+			searchRiver: "🌊",
+			skip: "🏃",
+			walkAround: "🚶"
 		},
 		17: {
 			end: {
-				0: "🚶",
-				1: "🚶"
+				0: "🕑",
+				1: "🕑",
+				2: "🐅",
+				3: "😴"
 			},
-			fruits: "🍎",
+			fruits: "🍏",
 			hunt: "🦌",
 			mushrooms: "🍄",
 			salad: "🥗",
-			skip: "🚶"
+			scavenge: "🧺",
+			skip: "🏃"
 		},
 		18: {
-			end: { 0: "🚶" },
-			searchScaffolding: "⛓️",
-			searchSite: "🔎",
-			skip: "🚶"
+			end: {
+				0: "🕑",
+				1: "🕑",
+				2: "🦍",
+				3: "🪵"
+			},
+			investigate: "🕵️",
+			searchScaffolding: "🧗",
+			searchSite: "🗺️",
+			skip: "🏃"
 		},
 		19: {
+			buryCarcass: "⚰️",
 			butch: "🔪",
-			cook: "🍽️",
-			end: { 0: "👀" },
-			skip: "🚶"
+			cook: "🔥",
+			end: {
+				0: "🤔",
+				1: "🐺",
+				2: "😵",
+				3: "🦖"
+			},
+			inspectCarcass: "🔍",
+			skip: "🏃"
 		},
 		2: {
-			end: { 0: "🐶" },
+			end: {
+				0: "🐶",
+				1: "🩸",
+				2: "🐾",
+				3: "🐕",
+				4: "💤"
+			},
 			followDog: "🐕",
+			intimidateDog: "😠",
 			skip: "🏃"
 		},
 		20: {
 			alert: "🤙",
 			end: {
 				0: "🚶",
-				1: "🚶"
+				1: "😨",
+				2: "🐾",
+				3: "🐒",
+				4: "🤝"
 			},
+			intimidate: "😠",
+			negotiateBribe: "💰",
 			skip: "🚶",
 			surpriseAttack: "👊"
 		},
@@ -468,7 +523,14 @@ export const CrowniclesIcons: {
 			crossBridge: "🌉",
 			end: {
 				0: "🕑",
-				1: "🚶"
+				1: "🚶",
+				2: "🪨",
+				3: "🐐",
+				4: "🌉",
+				5: "🧔",
+				6: "🧔",
+				7: "🐦",
+				8: "🪢"
 			},
 			otherWay: "🚶"
 		},
@@ -476,20 +538,40 @@ export const CrowniclesIcons: {
 			buy: "💶",
 			end: {
 				0: "👀",
-				1: "👀"
+				1: "👀",
+				2: "🍎",
+				3: "😴",
+				4: "😠",
+				5: "🐾",
+				6: "🪧"
 			},
-			skip: "🏃",
-			steal: "👥"
+			skip: "🚶",
+			steal: "🍎"
 		},
 		23: {
-			end: { 0: "👀" },
+			end: {
+				0: "👀",
+				1: "🎭",
+				2: "😱",
+				3: "🐾",
+				4: "🍲",
+				5: "🖼️"
+			},
 			help: "🔨",
 			skip: "🚶"
 		},
 		24: {
 			end: {
 				0: "🚶",
-				1: "🚶"
+				1: "🚶",
+				2: "😊",
+				3: "🤝",
+				4: "🐾",
+				5: "🐈‍⬛",
+				6: "🐦‍⬛",
+				7: "👀",
+				8: "😈",
+				9: "💃"
 			},
 			foodStand: "🍢",
 			gameStand: "🎯",
@@ -499,35 +581,66 @@ export const CrowniclesIcons: {
 			dontHelp: "🚶",
 			end: {
 				0: "👀",
-				1: "👀"
+				1: "👀",
+				2: "🐈",
+				3: "👽",
+				4: "💀",
+				5: "😶"
 			},
 			help: "🤝",
 			steal: "🕵️"
 		},
 		26: {
-			end: { 0: "👀" },
+			end: {
+				0: "👀",
+				1: "🕊️",
+				2: "👀",
+				3: "😢"
+			},
 			goAway: "🚶",
 			steal: "💸",
+			tell: "🗣️",
 			trySave: "👊"
 		},
 		27: {
 			end: {
 				0: "👀",
-				1: "👀"
+				1: "🤕",
+				2: "🧗",
+				3: "😅",
+				4: "🪙",
+				5: "👑",
+				6: "🦇",
+				7: "😠",
+				8: "🐘"
 			},
 			goDown: "👇",
 			skip: "🚶",
-			useBucket: "🤝"
+			useBucket: "🪣"
 		},
 		28: {
 			accept: "✅",
 			deny: "❌",
-			end: { 0: "🚶" }
+			end: {
+				0: "😶",
+				1: "🍵",
+				2: "🌾",
+				3: "🏃",
+				4: "😂",
+				5: "😴",
+				6: "🐘",
+				7: "👻",
+				8: "🎒",
+				9: "🪨"
+			}
 		},
 		29: {
 			end: {
-				0: "👀",
-				1: "🚶"
+				0: "🥵",
+				1: "🚶",
+				2: "🏜️",
+				3: "🌊",
+				4: "😴"
 			},
 			restHere: "😴",
 			restTree: "🌳",
@@ -536,31 +649,43 @@ export const CrowniclesIcons: {
 		3: {
 			abandon: "▶️",
 			end: { 0: "▶️" },
-			mineIt: "⛏️",
+			mineIt: "🔨",
+			pickLock: "🪝",
 			searchKey: "🔑"
 		},
 		30: {
 			duke: "🤴",
 			end: {
 				0: "🚶",
-				1: "🚶"
+				1: "🚶",
+				2: "🐒",
+				3: "🍰"
 			},
 			gift: "🎁",
 			party: "🎉",
 			steal: "🍌"
 		},
 		31: {
-			end: { 0: "🚶" },
+			end: {
+				0: "🚶",
+				1: "😨",
+				2: "👣",
+				3: "🛡️",
+				4: "🐾"
+			},
 			hide: "🌿",
 			keepGoing: "🚶",
 			wave: "👋"
 		},
 		32: {
 			end: {
-				0: "🚶",
-				1: "🚶",
+				0: "👛",
+				1: "🏃",
 				2: "🚶",
-				3: "🚶"
+				3: "💧",
+				4: "😵",
+				5: "🍖",
+				6: "🎒"
 			},
 			heal: "💉",
 			kill: "🔪",
@@ -571,32 +696,56 @@ export const CrowniclesIcons: {
 			eat: "🍗",
 			end: {
 				0: "🐐",
-				1: "🫕"
+				1: "🐐",
+				2: "🐐",
+				3: "🫕",
+				4: "😴",
+				5: "🚪",
+				6: "🤗",
+				7: "🐕",
+				8: "🐎",
+				9: "🎻",
+				10: "🐾",
+				11: "✨"
 			},
 			skip: "🚶",
 			steal: "🕵️"
 		},
 		34: {
 			end: {
-				0: "🚶",
+				0: "😵",
 				1: "🚶",
-				2: "🚶"
+				2: "💰",
+				3: "👛",
+				4: "🐦",
+				5: "🐎",
+				6: "😠",
+				7: "🍲"
 			},
 			food: "🥗",
-			health: "😇",
-			kind: "🍀",
+			health: "🩹",
+			kind: "🎁",
 			money: "💰"
 		},
 		35: {
 			deny: "❌",
-			end: { 0: "🚶" },
+			end: {
+				0: "🚶",
+				1: "😴",
+				2: "🥴",
+				3: "👀",
+				4: "🐟",
+				5: "🐘"
+			},
 			steal: "💰",
 			test: "🍺"
 		},
 		36: {
 			end: {
 				0: "🚶",
-				1: "🚶"
+				1: "🚶",
+				2: "💤",
+				3: "👀"
 			},
 			goAway: "🚶",
 			goInn: "🏡",
@@ -626,13 +775,24 @@ export const CrowniclesIcons: {
 			convoy: "🚶",
 			end: {
 				0: "🗣️",
-				1: "🗣️"
+				1: "🗣️",
+				2: "🤨",
+				3: "💪",
+				4: "💸"
 			},
+			follow: "🕵️",
 			meal: "🍖",
 			steal: "🤑"
 		},
 		4: {
-			end: { 0: "🏃" },
+			end: {
+				0: "🏃",
+				1: "⏳",
+				2: "🌠",
+				3: "😴",
+				4: "🍲",
+				5: "🔮"
+			},
 			skip: "🏃",
 			wish: "🗣️"
 		},
@@ -671,11 +831,14 @@ export const CrowniclesIcons: {
 			end: {
 				0: "🚶",
 				1: "🚶",
-				2: "🚶"
+				2: "🚶",
+				3: "😴",
+				4: "🐾",
+				5: "🧿"
 			},
 			fight: "⚔️",
 			goBack: "⬇️",
-			shelter: "⛪"
+			shelter: "🛡️"
 		},
 		44: {
 			end: { 0: "🚶" },
@@ -697,19 +860,24 @@ export const CrowniclesIcons: {
 			end: {
 				0: "🚶",
 				1: "🔪",
-				2: "💊"
+				2: "💊",
+				3: "😴",
+				4: "🐾"
 			},
 			singCrazyLove: "🤪",
 			singHero: "⚔️",
 			singLove: "🥰",
 			singRoyalty: "👑",
+			singSober: "🪕",
 			singWork: "🪕"
 		},
 		47: {
 			end: {
 				0: "🚶",
 				1: "🏃",
-				2: "🕵️"
+				2: "🕵️",
+				3: "😴",
+				4: "🪟"
 			},
 			goAway: "🚶",
 			help: "⚔️",
@@ -737,15 +905,26 @@ export const CrowniclesIcons: {
 			takeIt: "💞"
 		},
 		5: {
-			end: { 0: "🤑" },
+			end: {
+				0: "🤑",
+				1: "🐸",
+				2: "🐴",
+				3: "🌿",
+				4: "😴",
+				5: "🐾",
+				6: "🐕"
+			},
 			keepGoing: "🚶",
 			rest: "💦"
 		},
 		50: {
 			ask: "🗣️",
+			climb: "🌴",
 			end: {
 				0: "☀️",
-				1: "🥥"
+				1: "🥥",
+				2: "💦",
+				3: "🌙"
 			},
 			leave: "🚶",
 			nap: "😴"
@@ -811,7 +990,11 @@ export const CrowniclesIcons: {
 			end: {
 				0: "💥",
 				1: "😶",
-				2: "🍵"
+				2: "🍵",
+				3: "😴",
+				4: "🏃",
+				5: "🥶",
+				6: "🤕"
 			},
 			refuse: "❌"
 		},
@@ -835,7 +1018,16 @@ export const CrowniclesIcons: {
 			shortcut: "🏃"
 		},
 		6: {
-			end: { 0: "🕑" },
+			end: {
+				0: "🕑",
+				1: "🐦",
+				2: "👂",
+				3: "🐻",
+				4: "🍲",
+				5: "🪓",
+				6: "🪓",
+				7: "🔥"
+			},
 			goAway: "🏃",
 			goDeeper: "🔦",
 			search: "🔍"
@@ -862,10 +1054,13 @@ export const CrowniclesIcons: {
 		},
 		63: {
 			end: {
-				0: "🎆",
+				0: "🌙",
 				1: "🍺",
 				2: "🗯️",
-				3: "💡"
+				3: "💡",
+				4: "🐾",
+				5: "😱",
+				6: "🛏️"
 			},
 			faceThem: "⚔️",
 			goAway: "🏃",
@@ -925,11 +1120,21 @@ export const CrowniclesIcons: {
 			accept: "👍",
 			compromise: "🤝",
 			deny: "👿",
-			end: { 0: "👁️" }
+			end: {
+				0: "👁️",
+				1: "😶",
+				2: "🍃",
+				3: "🐾"
+			}
 		},
 		7: {
 			check: "🚪",
-			end: { 0: "🚶" },
+			end: {
+				0: "🚶",
+				1: "👻",
+				2: "🙃",
+				3: "🦇"
+			},
 			skip: "🚶"
 		},
 		70: {
@@ -943,10 +1148,15 @@ export const CrowniclesIcons: {
 		},
 		71: {
 			accept: "🍖",
+			clearChannel: "💧",
 			deny: "❌",
 			end: {
-				0: "🏃",
-				1: "😠"
+				0: "🚫",
+				1: "😠",
+				2: "🦦",
+				3: "💨",
+				4: "📓",
+				5: "🚰"
 			},
 			steal: "💸"
 		},
@@ -979,18 +1189,24 @@ export const CrowniclesIcons: {
 		},
 		75: {
 			accept: "⚓",
-			refuse: "⛔",
+			askAbout: "🗺️",
 			end: {
 				0: "🏝️",
 				1: "🏝️",
 				2: "🏝️",
 				3: "🏏"
-			}
+			},
+			refuse: "⛔"
 		},
 		76: {
-			end: { 0: "🚶‍♂️" },
-			help: "🤝",
+			end: {
+				0: "🚶‍♂️",
+				1: "🐈",
+				2: "🔒",
+				3: "☕"
+			},
 			explore: "🔍",
+			help: "🤝",
 			question: "❓"
 		},
 		77: {
@@ -1015,7 +1231,16 @@ export const CrowniclesIcons: {
 			help: "🤝"
 		},
 		8: {
-			end: { 0: "🚶" },
+			end: {
+				0: "🚶",
+				1: "👀",
+				2: "🎨",
+				3: "🎨",
+				4: "🥾",
+				5: "🥶",
+				6: "🧗",
+				7: "🐦"
+			},
 			forest: "🌲",
 			plains: "🏞️"
 		},
@@ -1094,19 +1319,36 @@ export const CrowniclesIcons: {
 			end: { 0: "🚶" }
 		},
 		89: {
-			stepAside: "↔️",
-			ignore: "🚶",
 			bow: "🙇",
-			otherAlley: "↪️",
 			end: {
 				0: "🚶",
-				1: "⏳"
-			}
+				1: "⏳",
+				2: "🐕",
+				3: "👀"
+			},
+			ignore: "🚶",
+			otherAlley: "↪️",
+			stepAside: "↔️"
 		},
 		9: {
-			end: { 0: "🚶" },
+			end: {
+				0: "🚶",
+				1: "🧐"
+			},
 			help: "🔎",
+			makeFork: "🪵",
 			skip: "▶️"
+		},
+		90: {
+			end: {
+				0: "🚶",
+				1: "🪶",
+				2: "💤",
+				3: "🦃",
+				4: "🍺"
+			},
+			feast: "🍗",
+			protect: "🛡️"
 		}
 	},
 	mapTypes: {
@@ -1606,6 +1848,11 @@ export const CrowniclesIcons: {
 		}
 	},
 	monsters: {
+		bandit: "🥷",
+		giantFish: "🐟",
+		boar: "🐗",
+		mercenary: "🤺",
+		corruptGuard: "💂",
 		spider: "🕷️",
 		slimyMutant: "🦠",
 		skeleton: "💀",
@@ -2383,7 +2630,10 @@ export const CrowniclesIcons: {
 		glory: "✨",
 		timeGain: "⌛",
 		none: "❌",
-		token: "🪙"
+		token: "🪙",
+		petLove: "💕",
+		lostPetLove: "😿",
+		karma: "⚖️"
 	},
 	shopItems: {
 		randomItem: "❓",
@@ -2544,7 +2794,8 @@ export const CrowniclesIcons: {
 		age: "👶",
 		force: "💪",
 		speed: "🚀",
-		feedDelay: "⏳"
+		feedDelay: "⏳",
+		abilities: "🐾"
 	},
 	equipCommand: {
 		equipped: "🗡️",

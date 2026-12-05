@@ -2,22 +2,105 @@
   "possibilities": {
     "crossBridge": {
       "outcomes": {
-        "0": {
-          "effect": "occupied",
-          "lostTime": 5
-        },
+        "0": {},
         "1": {
           "effect": "occupied",
           "lostTime": 10,
-          "money": 50
+          "money": 150
         },
         "2": {
-          "effect": "hurt",
-          "health": -60
+          "requirements": {
+            "attack": {
+              "max": 230
+            }
+          },
+          "health": -15,
+          "effect": "confounded"
         },
         "3": {
+          "requirements": {
+            "attack": {
+              "min": 231,
+              "max": 599
+            }
+          },
           "effect": "occupied",
-          "lostTime": 15
+          "lostTime": 25
+        },
+        "4": {
+          "requirements": {
+            "attack": {
+              "min": 600
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": 2
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 4
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "7": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "newRope"
+            ]
+          },
+          "consumeMaterials": {
+            "ids": [
+              12,
+              47,
+              49
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 3,
+          "introVariant": "newRope"
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "newRope"
+          },
+          "karma": 1
+        },
+        "9": {
+          "requirements": {
+            "speed": {
+              "min": 500
+            }
+          },
+          "effect": "confounded"
+        },
+        "10": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -150
+        },
+        "11": {
+          "requirements": {
+            "introVariant": "newRope"
+          },
+          "removeIntroVariant": true,
+          "effect": "scared"
         }
       }
     },
@@ -27,9 +110,62 @@
           "effect": "occupied",
           "lostTime": 20
         },
-        "1": {
+        "1": {},
+        "2": {
           "effect": "occupied",
-          "lostTime": 5
+          "lostTime": 25
+        },
+        "3": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "petRarity": {
+              "min": 1
+            },
+            "level": {
+              "max": 44
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "6": {
+          "requirements": {
+            "petRarity": {
+              "min": 1
+            },
+            "level": {
+              "min": 45
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "7": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "newRope"
+          },
+          "removeIntroVariant": true,
+          "effect": "occupied",
+          "lostTime": 10
         }
       }
     },
@@ -46,6 +182,72 @@
         },
         "2": {
           "effect": "confounded"
+        },
+        "3": {
+          "effect": "freezing"
+        },
+        "4": {
+          "effect": "occupied",
+          "lostTime": 20,
+          "mapTypesDestination": [
+            "fo"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "7": {
+          "requirements": {
+            "badges": [
+              "animal_lover"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "mount"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 25
+        },
+        "9": {
+          "requirements": {
+            "petTags": [
+              "fire"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 25
+        },
+        "10": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 10,
+          "karma": 2
         }
       }
     }

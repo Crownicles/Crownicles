@@ -36,6 +36,23 @@ const APARTMENT = {
 type ReportPacketName = keyof typeof ReportPackets;
 
 /**
+ * A big event result without any gain or loss but the ones a test adds
+ */
+const BIG_EVENT_RESULT = {
+	eventId: 4,
+	possibilityId: "wish",
+	outcomeId: "8",
+	score: 0,
+	money: 0,
+	health: 0,
+	energy: 0,
+	gems: 0,
+	tokens: 0,
+	experience: 0,
+	oneshot: false
+};
+
+/**
  * Answers of Core to the city and travel menus of the report, each with the texts the player must read
  */
 const ANSWERS: [ReportPacketName, object, string[]][] = [
@@ -147,7 +164,13 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 		plantId: 1, quantity: 5
 	}, ["Herbe commune", "composter **5**"]],
 	["CommandReportRefusePveFightRes", {}, ["Journal de Hero", "ne pas engager le combat"]],
-	["CommandReportStayInCity", {}, ["vous êtes en ville", "</report:0>"]]
+	["CommandReportStayInCity", {}, ["vous êtes en ville", "</report:0>"]],
+	["CommandReportBigEventResultRes", {
+		...BIG_EVENT_RESULT, petLove: 3, karma: 2
+	}, ["Lien avec votre familier : **renforcé", "Karma : **amélioré"]],
+	["CommandReportBigEventResultRes", {
+		...BIG_EVENT_RESULT, petLove: -4, karma: -10
+	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé"]]
 ];
 
 /**
@@ -171,5 +194,13 @@ describe("report answers", () => {
 		for (const expected of expectedTexts) {
 			expect(text).toContain(expected);
 		}
+	});
+
+	it("never shows the value of the pet love nor of the karma after a big event", async () => {
+		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
+			...BIG_EVENT_RESULT, petLove: 3, karma: 7
+		}));
+
+		expect(text).not.toMatch(/[37]/u);
 	});
 });
