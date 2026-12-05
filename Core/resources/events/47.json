@@ -244,6 +244,18 @@
           },
           "money": 300,
           "karma": 5
+        },
+        "13": {
+          "consumeMaterials": {
+            "ids": [
+              44
+            ],
+            "quantity": 1
+          },
+          "money": 300,
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 5
         }
       }
     },

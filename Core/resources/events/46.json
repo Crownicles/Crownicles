@@ -304,6 +304,16 @@
             }
           },
           "money": 60
+        },
+        "7": {
+          "consumeMaterials": {
+            "ids": [
+              80
+            ],
+            "quantity": 1
+          },
+          "money": 200,
+          "karma": 1
         }
       }
     },

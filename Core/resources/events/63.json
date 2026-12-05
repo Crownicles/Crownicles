@@ -124,6 +124,17 @@
           "effect": "confounded",
           "health": -10,
           "karma": 2
+        },
+        "11": {
+          "giveMaterials": {
+            "ids": [
+              82
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 2
         }
       }
     },

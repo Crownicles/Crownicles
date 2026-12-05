@@ -57,6 +57,18 @@
           "lostTime": 20,
           "health": 30,
           "karma": 1
+        },
+        "7": {
+          "giveMaterials": {
+            "ids": [
+              60
+            ],
+            "quantity": 1
+          },
+          "health": 30,
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 1
         }
       }
     },
@@ -242,6 +254,17 @@
             ]
           },
           "randomItem": {},
+          "karma": 3
+        },
+        "4": {
+          "giveMaterials": {
+            "ids": [
+              7
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 20,
           "karma": 3
         }
       }

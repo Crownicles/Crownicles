@@ -143,6 +143,20 @@
             "drinkAlcohol"
           ],
           "karma": 2
+        },
+        "13": {
+          "consumeMaterials": {
+            "ids": [
+              32
+            ],
+            "quantity": 1
+          },
+          "money": 120,
+          "health": 5,
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     },

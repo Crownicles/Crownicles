@@ -328,6 +328,22 @@
         "15": {
           "effect": "confounded",
           "health": -12
+        },
+        "16": {
+          "requirements": {
+            "level": {
+              "min": 56
+            }
+          },
+          "giveMaterials": {
+            "ids": [
+              15
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": 10
         }
       }
     }

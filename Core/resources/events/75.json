@@ -69,6 +69,16 @@
           "lostTime": 60,
           "money": 100,
           "karma": 1
+        },
+        "8": {
+          "giveMaterials": {
+            "ids": [
+              44
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 30
         }
       }
     },

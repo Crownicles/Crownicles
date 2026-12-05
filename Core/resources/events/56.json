@@ -208,6 +208,18 @@
           "lostTime": 15,
           "money": 90,
           "karma": 1
+        },
+        "7": {
+          "consumeMaterials": {
+            "ids": [
+              10
+            ],
+            "quantity": 1
+          },
+          "money": 150,
+          "effect": "sleeping",
+          "health": 10,
+          "karma": 1
         }
       }
     },

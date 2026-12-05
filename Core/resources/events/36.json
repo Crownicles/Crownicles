@@ -440,6 +440,18 @@
             "category": 3
           },
           "karma": 1
+        },
+        "11": {
+          "consumeMaterials": {
+            "ids": [
+              77
+            ],
+            "quantity": 1
+          },
+          "randomItem": {
+            "category": 3
+          },
+          "karma": 1
         }
       }
     }

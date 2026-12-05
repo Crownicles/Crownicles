@@ -166,6 +166,20 @@
             "moneyUsage"
           ],
           "karma": 1
+        },
+        "8": {
+          "consumeMaterials": {
+            "ids": [
+              75
+            ],
+            "quantity": 1
+          },
+          "money": 250,
+          "health": 10,
+          "tags": [
+            "bigFeast"
+          ],
+          "karma": 1
         }
       }
     },

@@ -157,6 +157,17 @@
           "lostTime": 20,
           "randomItem": {},
           "karma": -1
+        },
+        "16": {
+          "giveMaterials": {
+            "ids": [
+              73
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
         }
       }
     },

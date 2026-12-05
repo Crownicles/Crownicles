@@ -215,6 +215,23 @@
           "money": 100,
           "bonusExperience": 100,
           "karma": 5
+        },
+        "14": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "consumeMaterials": {
+            "ids": [
+              54
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "money": 200,
+          "karma": 5
         }
       }
     },

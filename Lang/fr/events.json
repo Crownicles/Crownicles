@@ -998,7 +998,8 @@
           "10": "Vous soulevez le chariot avec eux, le temps de rafistoler la roue. Leur chef, un comédien en costume de brigand, vous reconnaît : à la Halte des Braves, on raconte volontiers vos bonnes actions. Il tient à vous emmener, et vous faites la route allongé à l'arrière du chariot, entre les malles de costumes, jusqu'aux portes de Claire de Ville.",
           "11": "Pendant que vous soulevez le chariot avec eux, les faux brigands, une troupe de comédiens, répètent leur spectacle pour se donner du courage. Quand le plus jeune oublie une réplique, votre perroquet, qui les a toutes retenues, la lui souffle d'une voix rauque. Toute la troupe éclate de rire, sauf l'intéressé, qui boude jusqu'à ce que la roue soit remise.",
           "12": "Vous empoignez le chariot et le soulevez d'un coup, si fort qu'il bascule de l'autre côté. Les malles s'ouvrent, et costumes, masques et fausses barbes s'éparpillent dans les feuilles. Vous aidez ces comédiens à tout ramasser sous leurs soupirs, avant de redresser le chariot pour la réparation.",
-          "13": "En vous voyant approcher, le chef des faux brigands montre la bâche à sa troupe : le voyageur peint, c'est vous. Les comédiens vous acclament, puis soulèvent le chariot sous vos ordres, et la roue est vite rafistolée. Ils vous invitent ensuite à partager leur repas, assis sur les malles."
+          "13": "En vous voyant approcher, le chef des faux brigands montre la bâche à sa troupe : le voyageur peint, c'est vous. Les comédiens vous acclament, puis soulèvent le chariot sous vos ordres, et la roue est vite rafistolée. Ils vous invitent ensuite à partager leur repas, assis sur les malles.",
+          "14": "Pendant que la bande soulève le chariot, vous voyez que sa bâche colorée s'est fendue sur toute sa longueur. Vous la recousez à points serrés avec du fil de votre sac. Le chef, qui ôte sa fausse barbe pour mieux voir, vous avoue que ses brigands sont des comédiens et que cette bâche leur sert de décor. Ravi, il vous paie la couture comme un tailleur."
         }
       },
       "skip": {
@@ -1129,7 +1130,8 @@
           "5": "Un soldat vous interpelle. Vous restez calme et lui expliquez que vous cherchez un ami. Au même moment, votre singe se redresse au milieu des corps, une bague brillante entre les doigts. Le soldat dégaine, et vous prenez la fuite les mains vides.",
           "6": "Vous retournez un brigand pour fouiller sa ceinture. Il n'était pas mort : il ouvre les yeux, tire un couteau de sa botte et se relève d'un bond, bien décidé à garder ce qu'il a.",
           "7": "Sous un tas de corps, un homme vous attrape la cheville. C'est le chef de la bande, caché parmi ses hommes tombés en attendant la nuit. Il se relève, épée en main : vous ne repartirez pas avec son butin.",
-          "8": "Vous vous penchez sur un brigand qui n'était pas mort. Il vous saute à la gorge, et vous êtes trop fatigué pour lui résister. Il vous laisse étendu parmi les corps, la bourse vide, et il vous faut un long moment pour vous relever."
+          "8": "Vous vous penchez sur un brigand qui n'était pas mort. Il vous saute à la gorge, et vous êtes trop fatigué pour lui résister. Il vous laisse étendu parmi les corps, la bourse vide, et il vous faut un long moment pour vous relever.",
+          "9": "Les brigands tombés n'ont plus un sou sur eux, mais leurs ceintures et leurs fourreaux sont de bon cuir. Vous en découpez quelques lanières avant qu'un soldat regarde de votre côté, puis vous vous éloignez sans hâte."
         },
         "fights": {
           "6": {
@@ -1299,7 +1301,8 @@
           "12": "Le chef vous reconnaît : il a entendu parler de votre droiture. Il vous prend à l'écart et vous avoue, à voix basse, qu'il ne croit plus guère à sa catastrophe, mais que ses compagnons n'ont que lui. Vous l'écoutez longuement, et il retourne vers sa troupe un peu soulagé, prêt à annoncer la prochaine date.",
           "13": "Pour fêter votre arrivée, la troupe fait chauffer une soupe de cresson cueilli dans le marais. Elle manque de goût : vous y ajoutez quelques herbes trouvées au bord des planches et une pincée de vos épices. Tout le monde se ressert, et le chef vous jure que la catastrophe peut bien attendre la fin du repas.",
           "14": "Le chef aperçoit votre alien et en reste bouche bée : voilà enfin une créature venue des îles, la preuve qu'il attendait. Il vous fait monter près de lui pour montrer la bête aux passants. Les voyageurs s'attroupent, les dons affluent, et il vous en laisse une part en vous suppliant de revenir.",
-          "15": "Vous passez un moment parmi les Annonciateurs, puis reprenez la route. Plus loin, votre raton laveur vous rattrape, un objet dans la gueule : il a dû le prendre dans leur caisse des dons pendant que le chef vous accueillait. Vous gardez l'objet sans vous retourner."
+          "15": "Vous passez un moment parmi les Annonciateurs, puis reprenez la route. Plus loin, votre raton laveur vous rattrape, un objet dans la gueule : il a dû le prendre dans leur caisse des dons pendant que le chef vous accueillait. Vous gardez l'objet sans vous retourner.",
+          "16": "Vous passez un moment avec la troupe sur la butte. Avant de vous laisser repartir, le chef vous remet un fagot de sauge séchée : brûlée chaque soir, sa fumée garderait le Colosse endormi. Vous le rangez dans votre sac sans trop y croire."
         }
       },
       "deny": {
@@ -1387,7 +1390,8 @@
           "12": "Entre deux dunes, vous croisez un porteur d'eau et son âne, chargé d'outres pleines. Il vend son eau à la gourde aux voyageurs de La Dune, et vous lui en achetez une, que vous videz sans reprendre votre souffle.",
           "13": "Entre deux dunes, vous croisez un porteur d'eau et son âne, chargé d'outres pleines. Il entend tinter votre bourse, et son eau devient aussitôt la plus chère du royaume. Vous lui payez une gourde en grinçant des dents, et vous la videz d'un trait.",
           "14": "Avant de vous lancer entre les dunes, vous fouillez votre sac : tout au fond roule une fiole d'eau purifiée. Vous la buvez jusqu'à la dernière goutte, et votre soif s'apaise aussitôt. Inutile de chercher plus loin.",
-          "15": "Vous gagnez l'embouchure de la Vacarme et vous avancez dans la rivière jusqu'à la taille pour vous rafraîchir. Le courant vous fait perdre pied et vous emporte jusqu'à la mer. Vous avez bu plus d'eau salée que d'eau douce quand une vague vous rejette enfin sur la plage, sonné et le corps endolori."
+          "15": "Vous gagnez l'embouchure de la Vacarme et vous avancez dans la rivière jusqu'à la taille pour vous rafraîchir. Le courant vous fait perdre pied et vous emporte jusqu'à la mer. Vous avez bu plus d'eau salée que d'eau douce quand une vague vous rejette enfin sur la plage, sonné et le corps endolori.",
+          "16": "Entre deux dunes pousse un cactus aux larges raquettes. Vous avez appris sur les routes que sa pulpe désaltère : vous en arrachez une avec précaution, frottez ses épines contre le sable et mâchez la chair juteuse, fade mais fraîche. Vous en gardez un morceau dans votre sac pour la suite."
         }
       }
     }
@@ -1470,7 +1474,8 @@
           "4": "L'intendant du duc vous barre la route. Il a entendu parler de vous et vous regarde avec méfiance. Il exige que vous payiez votre part des frais de la fête et compte lui-même vos pièces. Puis il vous fait raccompagner. Vous n'aurez pas vu le duc.",
           "5": "Votre familier vous arrache le paquet des mains, file entre les tables et le dépose sur les genoux du duc. Toute la salle éclate de rire. Amusé, le duc vous fait remettre quelques pièces pour le spectacle.",
           "6": "Vous n'avez pas grand-chose à offrir, alors vous cueillez un bouquet de fleurs sauvages au bord du chemin. Le duc est touché par ce cadeau tout simple. Il vous fait asseoir près de lui, et on vous sert à manger.",
-          "7": "En voyant votre bourse rebondie, le duc devient soudain très aimable. Il vous fait asseoir à sa table, vous présente à ses amis et vous parle longuement d'un placement très sûr dans ses plantations. Vous ne signez rien, mais le vin et les cadeaux d'usage vous ont coûté quelques pièces."
+          "7": "En voyant votre bourse rebondie, le duc devient soudain très aimable. Il vous fait asseoir à sa table, vous présente à ses amis et vous parle longuement d'un placement très sûr dans ses plantations. Vous ne signez rien, mais le vin et les cadeaux d'usage vous ont coûté quelques pièces.",
+          "8": "Vous tirez de votre sac une pièce de soie et l'offrez au duc. Il la fait passer de main en main parmi ses invités, ravi de pouvoir enfin se faire tailler un habit digne de ses 21 ans. Il vous fait asseoir à sa table, et un serviteur vous remet une bourse de sa part."
         }
       },
       "party": {
@@ -1596,7 +1601,8 @@
           "10": "Pendant que vous pansez la plaie, un homme sort des arbres. Il se dit guide dans la forêt, connaît un guérisseur tout près et propose d'aller le chercher contre une avance. Vous le payez, puis l'attendez longtemps auprès du blessé : le guide ne revient pas. Vous finissez par soutenir le blessé jusqu'au sentier.",
           "11": "Le blessé vous reconnaît : il a vu votre visage sur des avis de recherche. D'une main tremblante, il vous tend sa bourse pour s'assurer que vous l'aiderez. Vous la prenez, bandez sa plaie et l'aidez à rejoindre le sentier. Il ne vous dit pas merci.",
           "12": "Vous bandez la plaie et serrez le bandage de toutes vos forces. Le blessé pousse un hurlement qui fait s'envoler tous les oiseaux alentour, puis vous prie, d'une voix blanche, de desserrer un peu. Une fois le bandage desserré, il vous remercie en grimaçant.",
-          "13": "Vous ne savez pas par où commencer, et le blessé le voit. Les dents serrées, il vous explique quelles feuilles cueillir et comment serrer le bandage. Vous suivez ses conseils, et le sang finit par s'arrêter. Il vous paie de quelques pièces, et vous repartez en sachant soigner une plaie."
+          "13": "Vous ne savez pas par où commencer, et le blessé le voit. Les dents serrées, il vous explique quelles feuilles cueillir et comment serrer le bandage. Vous suivez ses conseils, et le sang finit par s'arrêter. Il vous paie de quelques pièces, et vous repartez en sachant soigner une plaie.",
+          "14": "Vous tirez de votre sac un tapis de mousse séchée, qui boit le sang mieux qu'un linge, et en garnissez la plaie avant de la bander serré. Le sang s'arrête bientôt. Le voyageur se relève en s'appuyant sur vous, et vous l'aidez à rejoindre le sentier, où il vous paie de quelques pièces."
         }
       },
       "kill": {
@@ -1647,7 +1653,8 @@
           "9": "Un fermier vous reconnaît : dans les fermes de la route, on parle de vos nombreuses expéditions. Il lève son gobelet à votre santé et à celle de votre familier, toute la table l'imite, et vous trinquez avec eux pendant que votre familier se laisse admirer.",
           "10": "Votre bourse bien pleine n'échappe pas à vos voisins de table, qui vous racontent tour à tour leurs malheurs : une grange qui prend l'eau, une vache malade, un toit à refaire. Touché, vous laissez de quoi refaire le toit, et toute la tablée lève son gobelet à votre santé.",
           "11": "Vos voisins de table devinent vite que vous débutez sur les routes. Chacun y va de son conseil : les auberges où l'on dort bien, les chemins à éviter, la meilleure façon de garder sa bourse. Vous repartez la tête pleine de recommandations.",
-          "12": "Un jeune valet de ferme vous dévisage, puis bondit de son banc : il vous a reconnu, car on chante vos victoires jusque dans les fermes. Toute la tablée veut trinquer avec un combattant si célèbre, et vous n'osez refuser personne. Vous repartez ivre, porté en triomphe jusqu'au portail."
+          "12": "Un jeune valet de ferme vous dévisage, puis bondit de son banc : il vous a reconnu, car on chante vos victoires jusque dans les fermes. Toute la tablée veut trinquer avec un combattant si célèbre, et vous n'osez refuser personne. Vous repartez ivre, porté en triomphe jusqu'au portail.",
+          "13": "Votre voisine de table, une fermière, vous parle longuement de son jardin. En vous quittant, elle vous glisse un sachet de lavande séchée : rangée au fond d'un sac, elle chasse les mites et l'odeur de la route. Vous la remerciez et reprenez votre chemin."
         }
       },
       "eat": {
@@ -1818,7 +1825,8 @@
           "9": "Avant que vous ayez bu, votre familier approche la tête de la chope posée sur le comptoir, et l'alcool s'embrase d'une flamme bleue. Les marins applaudissent, et l'aubergiste tient enfin sa nouvelle boisson : il vous paie l'idée de quelques pièces.",
           "10": "Vous avalez le mélange qu'il vous tend. Il est si fort que vous frappez le comptoir du poing pour le faire passer, et la planche se fend net. L'aubergiste regarde la fente, puis vous : vous lui laissez quelques pièces pour la réparation.",
           "11": "Avant que vous ne buviez, votre familier renifle la chope et recule en éternuant. Méfiant, vous la reposez. Pour vous rassurer, l'aubergiste la goûte lui-même, devient tout pâle et file vers l'arrière-cour.",
-          "12": "Le mélange que l'aubergiste vous tend est trop épais pour se boire. Vous posez la chope contre votre arme : elle se couvre de givre, et le mélange prend en une glace au rhum. Les habitués, qui boudaient ses boissons, se l'arrachent. Ravi, l'aubergiste vous paie pour en faire geler une pleine marmite."
+          "12": "Le mélange que l'aubergiste vous tend est trop épais pour se boire. Vous posez la chope contre votre arme : elle se couvre de givre, et le mélange prend en une glace au rhum. Les habitués, qui boudaient ses boissons, se l'arrachent. Ravi, l'aubergiste vous paie pour en faire geler une pleine marmite.",
+          "13": "Avant de goûter, vous tirez de votre sac une poignée de baies de sureau et proposez à l'aubergiste de les ajouter à son mélange. Il les écrase dans la chope, goûte, puis en sert aux marins du comptoir, qui en redemandent. Ravi, il vous paie la recette et vous offre la première chope."
         }
       },
       "deny": {
@@ -1901,7 +1909,8 @@
           "7": "Le bijoutier a entendu parler de vous : vous auriez fait reforger une simple babiole jusqu'à en faire une merveille. Fasciné, il vous interroge sur chaque étape du travail, puis vous offre un objet pour vous remercier.",
           "8": "Votre bourse est bien légère : pendant que vous parlez de pierres avec le vieil homme, vous sortez de votre sac une pierre précieuse et la lui proposez. Ses yeux s'allument. Il l'examine longuement sous sa loupe, puis vous la rachète à bon prix.",
           "9": "Pendant que vous discutez, votre corbeau saute sur le comptoir, attrape une bague dans son bec et s'envole pour se percher sur un toit. Il vous faut un moment pour le faire redescendre, et la bague revient tordue. Vous la rendez au bijoutier et lui payez la réparation.",
-          "10": "Pendant que vous parlez, le vieil artisan ne quitte pas votre armure des yeux. Il vous demande la permission de l'étudier à la loupe : un forgeron l'a retravaillée bien des fois, avec une finesse qu'il croyait réservée aux bijoutiers. Ravi de cette découverte, il vous offre un objet de sa réserve."
+          "10": "Pendant que vous parlez, le vieil artisan ne quitte pas votre armure des yeux. Il vous demande la permission de l'étudier à la loupe : un forgeron l'a retravaillée bien des fois, avec une finesse qu'il croyait réservée aux bijoutiers. Ravi de cette découverte, il vous offre un objet de sa réserve.",
+          "11": "En parlant de son métier, le vieil artisan se plaint de manquer de poudre d'argent pour souder ses fermoirs. Vous en avez justement un peu dans votre sac : il vous la rachète aussitôt et vous laisse choisir une bague dans sa vitrine."
         }
       },
       "stealJeweler": {
@@ -2490,7 +2499,8 @@
           "3": "Pérotin chante la misère du métier, et votre familier comprend avant vous : il prend le chapeau et fait le tour de la foule, en insistant auprès des nobles. Personne n'ose refuser. Pérotin vous laisse une bonne part de la quête.",
           "4": "Pérotin juge qu'un débutant apprend mieux en pratiquant. Il vous met un tambourin dans les mains et vous fait battre la mesure pendant tout son tour de chant, sans poudre ni pitié. Vous y gagnez des ampoules et quelques pièces.",
           "5": "Pérotin vous donne son rôle, et vous voilà à vous réclamer cette chanson, puis à vous la chanter, sans fin. Mais vous avez encaissé pire que ses poudres. Au bout de deux heures, la vision se brise d'elle-même, avant qu'il ait sorti son antidote.",
-          "6": "Pérotin chante son rêve : vous jouez dans une ruelle quand un grand seigneur vous demande une chanson sur son amour. Vous l'improvisez. Le seigneur était bien réel, mais il vous a reconnu : il donne son or à Pérotin seul, qui vous en laisse quelques pièces."
+          "6": "Pérotin chante son rêve : vous jouez dans une ruelle quand un grand seigneur vous demande une chanson sur son amour. Vous l'improvisez. Le seigneur était bien réel, mais il vous a reconnu : il donne son or à Pérotin seul, qui vous en laisse quelques pièces.",
+          "7": "Pérotin chante la misère du métier : ses poudres coûtent cher, et sa dernière fiole est presque vide. Vous lui tendez la poussière d'étoile de votre sac. Il en jette une pincée au-dessus de la foule, et toute la place se met à danser jusqu'à la dernière note. Il vous la paie bien plus qu'elle ne vaut."
         }
       },
       "singSober": {
@@ -2524,7 +2534,8 @@
           "9": "Vous menez les villageois jusqu'au donjon, mais la fatigue vous alourdit les bras. Un mercenaire du seigneur vous renverse d'une poussée et vous roue de coups. Les villageois finissent par vous tirer de là et vous ramènent chez vos hôtes, couvert de bleus.",
           "10": "Vous menez votre familier jusqu'à la porte barricadée du donjon. Il pousse de tout son poids : le vieux bois craque, et la porte s'abat à l'intérieur. Les villageois s'engouffrent dans la brèche, et le seigneur et ses mercenaires, débordés, quittent les ruines sans demander leur reste. Le village vous remet la bourse promise.",
           "11": "Vous menez l'assaut sur le donjon et vous jetez sur le premier mercenaire. Vous échangez quelques coups, mais ses compagnons accourent et les villageois reculent. Vous battez en retraite avec eux, la lèvre fendue.",
-          "12": "Vous menez l'assaut sur le donjon et envoyez le premier mercenaire rouler dans la poussière. Les villageois prennent courage et envahissent les ruines. Le seigneur s'enfuit par les galeries, et le village vous remet la bourse promise."
+          "12": "Vous menez l'assaut sur le donjon et envoyez le premier mercenaire rouler dans la poussière. Les villageois prennent courage et envahissent les ruines. Le seigneur s'enfuit par les galeries, et le village vous remet la bourse promise.",
+          "13": "Vous menez les villageois jusqu'au donjon. Au pied de la porte barricadée, vous versez la poudre à canon de votre sac et y mettez le feu. La porte vole en éclats dans un fracas qui résonne dans toute la ville. Les mercenaires jettent leurs armes, le seigneur s'enfuit, et le village vous remet la bourse promise."
         },
         "fights": {
           "7": {
@@ -3038,7 +3049,8 @@
           "3": "Vous refusez son offre. Gruffo vous dévisage, méfiant : il a entendu parler de vous. Il vous demande de sortir et referme la toile de sa tente. Dehors, le vent de la mer vous glace, et vous grelottez longtemps avant de trouver un creux abrité au pied de la dune.",
           "4": "Vous refusez, et Gruffo semble déçu. Vous discutez un moment avec lui et lui demandez qui lui a appris l'alchimie. Avec un peu d'amertume, il nomme son maître : Périssien, un ménestrel connu dans tout le pays. Il refuse de dire où le trouver.",
           "5": "Vous refusez de servir de cobaye, alors Gruffo vous propose de préparer votre propre potion. Vous avez vu bien des alchimistes au travail : vous dosez les ingrédients d'une main sûre et buvez le mélange. Un léger étourdissement vous oblige à vous asseoir un moment.",
-          "6": "Vous refusez de servir de cobaye et posez votre arme près de vous pour vous asseoir. Une goutte verdâtre perle sur le métal. Gruffo se penche dessus, fasciné : il connaît les venins des marais, mais pas celui-là. Il en recueille quelques gouttes dans une fiole vide et vous les paie de bon cœur."
+          "6": "Vous refusez de servir de cobaye et posez votre arme près de vous pour vous asseoir. Une goutte verdâtre perle sur le métal. Gruffo se penche dessus, fasciné : il connaît les venins des marais, mais pas celui-là. Il en recueille quelques gouttes dans une fiole vide et vous les paie de bon cœur.",
+          "7": "Vous refusez de servir de cobaye. Pendant que vous sortez une couverture de votre sac, Gruffo y repère de la belladone : il lui en manque justement pour sa prochaine potion. Il vous l'achète un bon prix et vous laisse dormir sous sa tente jusqu'au lever du soleil."
         }
       },
       "end": {
@@ -3283,7 +3295,8 @@
           "7": "À votre arrivée dans la cave, les silhouettes s'écartent devant un homme qui ôte sa robe noire. Dessous, il porte l'uniforme des gardes des seigneurs de Boug-Coton : elles le paient pour veiller sur leur réunion. À son bouclier cabossé, on devine qu'il en a vu d'autres. Pendant que les silhouettes filent par un tunnel, il vous fait signe d'approcher.",
           "8": "Vous dévalez l'escalier de la cave, mais la fatigue vous rattrape. Un homme au bouclier vous arrête net, et les silhouettes en robe noire vous rouent de coups avant de vous jeter dehors, dans la boue.",
           "9": "Vous entrez dans la grange, votre familier sur les talons. Il s'arrête en haut de l'escalier de la cave et gronde. En bas, les silhouettes en robe noire voient son ombre immense danser sur le mur : elles hurlent que le démon est venu les chercher et s'enfuient par un tunnel, en abandonnant jusqu'à une bourse posée sur une table. Elles croient bien vite au démon qu'elles ont inventé.",
-          "10": "Vous descendez dans la cave d'un pas lourd. Mais sous le poids de votre armure, les vieilles marches de l'escalier cèdent, et vous dégringolez au milieu des silhouettes. Le temps de vous relever, étourdi, elles ont toutes filé par un tunnel."
+          "10": "Vous descendez dans la cave d'un pas lourd. Mais sous le poids de votre armure, les vieilles marches de l'escalier cèdent, et vous dégringolez au milieu des silhouettes. Le temps de vous relever, étourdi, elles ont toutes filé par un tunnel.",
+          "11": "Vous descendez dans la cave, mais les silhouettes ont déjà filé. Sur une table traînent des sachets de soufre : brûlé dans un brasero, il répand l'odeur qui fait croire au démon. Vous en emportez un pour le montrer aux villageois, qui n'osent pas encore rire de leur frayeur."
         },
         "fights": {
           "6": {
@@ -3672,7 +3685,8 @@
           "3": "Vous avez beaucoup voyagé. À l'odeur, vous reconnaissez le peyotl dans le bol que Xirtex vous tend. Vous demandez plutôt ce qui mijote dans la petite marmite : un ragoût, qui vous rend des forces. Amusé de vous voir saucer avec un bout de galette, Xirtex vous ressert.",
           "4": "Pendant le repas, votre scorpion grimpe sur la natte et s'approche du plat. Xirtex sursaute, puis éclate de rire et lui tend une miette de galette, comme à un vieux voisin du désert. Il vous ressert de la soupe claire, et vous reprenez des forces.",
           "5": "Après le repas, Xirtex vous indique un passage entre les dunes. Vous suivez les premières traces de pas venues, sans vérifier où elles mènent. Elles s'arrêtent au pied d'un tombeau. Quand vous vous retournez, la tente a disparu derrière les dunes.",
-          "6": "Sous la tente, vous posez votre arme sur la natte pour vous asseoir. Xirtex, qui collectionne les vieux objets, y reconnaît aussitôt le travail d'un maître forgeron. Il la retourne un moment entre ses mains en vous posant mille questions, puis vous sert une double part de ragoût pour vous remercier."
+          "6": "Sous la tente, vous posez votre arme sur la natte pour vous asseoir. Xirtex, qui collectionne les vieux objets, y reconnaît aussitôt le travail d'un maître forgeron. Il la retourne un moment entre ses mains en vous posant mille questions, puis vous sert une double part de ragoût pour vous remercier.",
+          "7": "Après le repas, Xirtex jette sur les braises un morceau de résine sombre, et une fumée parfumée emplit la tente. Il vous explique qu'il en ramasse dans le sable, au pied des tombeaux, où les anciens rois en faisaient brûler. Vous lui en faites compliment, et il vous en donne un morceau en partant."
         }
       },
       "deny": {
@@ -3714,7 +3728,8 @@
           "0": "Vous proposez à Xirtex de déboucher la rigole qui alimente son point d'eau. Vous retirez le sable tassé à pleines mains pendant qu'il attend avec sa cruche. Il vous faut un bon moment avant que l'eau coule de nouveau.",
           "1": "Une dalle tombée en travers bloque la rigole. Vous la soulevez seul, avant même que Xirtex ait pu vous prêter la main. L'eau emporte une partie du sable et vous dégagez vite le reste. Xirtex vous donne quelques pièces pour le coup de main.",
           "2": "Votre familier flaire l'eau qui stagne et se met à creuser. Vous dégagez la rigole avec lui, jusqu'à ce que l'eau lui arrive sur le museau. Pour vous remercier, Xirtex partage sa galette avec vous deux. Vous reprenez quelques forces avant de repartir.",
-          "3": "Quand vous posez la main sur la pierre de la rigole, vous la sentez vibrer. Partout, le sable frémit, sauf au-dessus d'une dalle enfouie. Vous la dégagez avec Xirtex et l'eau coule de nouveau. Pour vous remercier, il vous offre un objet de sa collection."
+          "3": "Quand vous posez la main sur la pierre de la rigole, vous la sentez vibrer. Partout, le sable frémit, sauf au-dessus d'une dalle enfouie. Vous la dégagez avec Xirtex et l'eau coule de nouveau. Pour vous remercier, il vous offre un objet de sa collection.",
+          "4": "Vous dégagez la rigole à pleines mains avec Xirtex. Sous le sable tassé, vos doigts butent sur une plaque de bronze verdi, tombée d'un des tombeaux. Xirtex, qui en a déjà plein sa tente, vous la laisse volontiers une fois l'eau revenue."
         }
       }
     }
@@ -3850,7 +3865,8 @@
           "4": "Le capitaine voit tout de suite que vous n'êtes pas un loup de mer. Pour rire, il vous met un seau et une brosse dans les mains. Vous passez la soirée à briquer le pont sous les moqueries de l'équipage.",
           "5": "En cuisine, le cuistot ronfle, ivre mort, et l'équipage gronde de faim. Vous prenez les fourneaux et servez une soupe de poisson qui fait taire tout le monde. Ravi, le capitaine vous paie comme un vrai cuisinier de bord.",
           "6": "À peine sur le pont, une bagarre éclate entre deux marins. Vous les attrapez chacun par le col et les séparez sans ménagement. Le silence tombe. Impressionné, le capitaine vous offre une part de sa caisse pour avoir sauvé sa soirée.",
-          "7": "À bord, vous posez votre arme sur un tonneau pour prendre le gobelet qu'on vous tend, et le bois se couvre de givre. Les marins se lancent aussitôt un défi : à qui gardera la main dessus le plus longtemps. Les paris vont bon train, la partie dure plus longtemps que prévu, et l'on vous laisse une part des gains."
+          "7": "À bord, vous posez votre arme sur un tonneau pour prendre le gobelet qu'on vous tend, et le bois se couvre de givre. Les marins se lancent aussitôt un défi : à qui gardera la main dessus le plus longtemps. Les paris vont bon train, la partie dure plus longtemps que prévu, et l'on vous laisse une part des gains.",
+          "8": "Le canonnier du navire vous prend en amitié et vous montre ses canons, qu'il soigne comme ses enfants. Quand vous quittez le bord, il vous glisse une petite corne de poudre, au cas où vous auriez un jour une porte à faire sauter. Vous la rangez au fond de votre sac, loin des lanternes."
         }
       },
       "refuse": {

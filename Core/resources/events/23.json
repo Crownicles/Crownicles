@@ -238,6 +238,23 @@
           "effect": "occupied",
           "lostTime": 25,
           "karma": 1
+        },
+        "14": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "consumeMaterials": {
+            "ids": [
+              37
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "money": 150,
+          "karma": 2
         }
       }
     },
