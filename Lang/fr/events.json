@@ -3131,7 +3131,7 @@
       "end": {
         "outcomes": {
           "0": "Vous vous accordez encore un instant au coin du feu, le regard perdu dans les flammes. Quand vous reprenez vos esprits, il n'en reste que des cendres froides : l'instant a duré des heures.",
-          "1": "Un rouge-gorge sautille jusqu'à vos pieds pour picorer les miettes de votre repas. Vous restez immobile un long moment, une miette au creux de la main, jusqu'à ce qu'il ose venir la prendre.",
+          "1": "Un rouge-gorge sautille jusqu'à vos pieds pour picorer les miettes de votre repas. Vous restez immobile, une miette au creux de la main, jusqu'à ce qu'il ose venir la prendre.",
           "2": "Vous lancez un cri dans la galerie pour écouter l'écho. Il vous revient plusieurs fois, de plus en plus faible. Puis, quand le silence est retombé, un dernier cri remonte des profondeurs, et ce n'est pas votre voix. Vous rassemblez vos affaires en hâte et quittez la grotte.",
           "3": "Votre ours renifle la grotte d'un air connaisseur, va se rouler en boule au fond et s'endort. Vous vous calez contre son flanc chaud et l'imitez.",
           "4": "Vous cueillez de l'ail des ours dans le sous-bois voisin et en faites, sur votre feu, un bouillon parfumé. Vous le savourez lentement, adossé à la paroi, et repartez requinqué.",
@@ -3146,7 +3146,7 @@
           "0": "Vous avalez une dernière bouchée, éteignez votre feu et reprenez la route sans un regard pour la galerie.",
           "1": "Le repas vous a fait du bien. Vous rangez vos affaires et repartez d'un bon pas à travers la forêt.",
           "2": "À peine avez-vous quitté la grotte qu'une averse s'abat sur la forêt. Vous regrettez déjà votre abri, mais vous poursuivez votre route sous la pluie, trempé jusqu'aux os.",
-          "3": "Vous partez sans traîner. Un peu plus loin, vous vous rendez compte que votre sac est resté près du feu, et vous retournez le chercher en pestant.",
+          "3": "Pas encore habitué aux longues routes, vous partez sans traîner. Un peu plus loin, vous vous rendez compte que votre sac est resté près du feu, et vous retournez le chercher en pestant.",
           "4": "Pressé de repartir, vous dévalez à grandes enjambées la pente qui mène au sentier. Emporté par votre élan, vous ne pouvez plus vous arrêter et finissez votre course dans un roncier, couvert d'égratignures.",
           "5": "En sortant, vous croisez un voyageur qui montait vers la grotte. Il vous reconnaît, s'écarte entre les arbres, la main sur sa bourse, et attend que vous soyez loin pour reprendre son chemin."
         }
@@ -3165,7 +3165,7 @@
           "8": "La galerie, que vous éclairez d'une branche enflammée, mène à un passage étroit entre deux rochers. Vous vous y glissez de profil, mais votre lourde armure reste coincée. Il vous faut un long moment à vous tortiller pour vous dégager, et vous renoncez à aller plus loin.",
           "9": "Vous éclairez la galerie d'une branche enflammée : au plafond dort une colonie de chauves-souris, pendues la tête en bas. Votre chauve-souris s'envole aussitôt pour les rejoindre. Il vous faut un long moment pour la reconnaître parmi toutes les autres et la convaincre de redescendre.",
           "10": "Au détour de la galerie, un courant d'air éteint la branche qui vous servait de torche. Votre familier lève le museau et flaire la fumée de votre feu. Vous le suivez à tâtons, au bruit de ses pas, jusqu'à la lumière de l'entrée, où vous lui donnez les restes de votre repas pour le remercier.",
-          "11": "Au bout de la galerie, votre branche enflammée éclaire un trou profond de deux fois votre taille. Vous nouez une corde de votre sac à une pointe de roche et descendez. En bas, sous une fente du plafond où filtre le jour, des pièces et quelques objets reposent parmi les cailloux : des voyageurs ont dû les laisser tomber par cette ouverture. Vous remontez les poches pleines, en laissant la corde nouée à la roche."
+          "11": "Au bout de la galerie, votre branche enflammée éclaire un trou profond de deux fois votre taille. Au fond gît un vieux sac de cuir couvert de moisissure : un explorateur a dû y tomber et en ressortir sans lui. Vous nouez une corde de votre sac à une pointe de roche et descendez le chercher. Il contient encore une bourse et un objet. Vous remontez en laissant la corde nouée à la roche."
         }
       },
       "search": {
@@ -3174,7 +3174,7 @@
           "0": "Vous fouillez les abords de la grotte, entre les racines et les rochers. Sous les feuilles mortes, au pied de la paroi, vous dénichez un objet étrange, à demi enterré : un voyageur a dû le perdre en passant.",
           "1": "Vous retournez les feuilles mortes et soulevez les pierres autour de la grotte plus longtemps que prévu. Vous ne dérangez que des cloportes.",
           "2": "En vous penchant au-dessus d'une fente entre deux rochers, vous laissez échapper quelques pièces de votre bourse mal fermée. Vous les voyez briller au fond, juste trop loin pour votre bras. En voulant les ramener du bout d'un bâton, vous les poussez plus bas, hors de vue.",
-          "3": "Vous fouillez au pied d'un vieil arbre quand une branche morte craque au-dessus de vous. Trop lent pour l'éviter, vous la recevez sur la jambe. Vous vous dégagez en serrant les dents et repartez en boitant.",
+          "3": "Vous fouillez au pied d'un vieil arbre quand une branche morte craque au-dessus de vous. Trop lent pour l'éviter, vous la recevez sur le pied. Vous vous dégagez en serrant les dents et repartez en boitant.",
           "4": "Une branche morte craque au-dessus de vous pendant que vous fouillez au pied d'un vieil arbre. Vous faites un bond de côté, un peu tard : en tombant, elle vous écorche le bras.",
           "5": "Au-dessus de vous, une branche morte craque. D'un bond, vous l'évitez, et elle s'écrase là où vous fouilliez. Du bois creux s'échappe une pluie de noisettes : un écureuil y cachait ses provisions. Vous en croquez une poignée.",
           "6": "Votre familier gratte la terre au pied d'un chêne en reniflant avec ardeur. Il déterre une poignée de champignons à l'odeur forte, que vous rangez dans votre sac.",
