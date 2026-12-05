@@ -262,12 +262,9 @@
               "keenNose"
             ]
           },
-          "giveMaterials": {
-            "ids": [
-              55
-            ],
-            "quantity": 2
-          }
+          "effect": "occupied",
+          "lostTime": 20,
+          "health": 10
         },
         "7": {
           "requirements": {
