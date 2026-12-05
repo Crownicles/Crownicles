@@ -17,7 +17,7 @@ Les règles d'écriture des issues qui dépendent d'une condition particulière 
 
 ## Vitesse très basse
 
-- **Une vitesse de 25 ou moins** : 28 joueurs réguliers sur 140 (20 %, dump du 29/11/2026). Ce sont surtout les classes en armure lourde (Ganté, Casqué, Tank, Tank impénétrable), que leur équipement ralentit, et les débutants. Le texte d'une telle issue montre une lenteur, pas une faiblesse en général. Le seuil était à 10 : il ne touchait que 14 joueurs, à moitié des débutants qui le dépassent vite, alors que 16 issues l'employaient ; il est passé à 25 (le propriétaire). Le palier suivant reste `max` 40.
+- **Une vitesse de 25 ou moins** : 28 joueurs réguliers sur 140 (20 %, dump du 29/11/2026). Ce sont surtout les classes en armure lourde (Ganté, Casqué, Tank, Tank impénétrable), que leur équipement ralentit, et les débutants. Le texte d'une telle issue montre une lenteur, pas une faiblesse en général. Le seuil était à 10 : il ne touchait que 14 joueurs, à moitié des débutants qui le dépassent vite, alors que 16 issues l'employaient ; il est passé à 25 (le propriétaire). Le palier suivant reste `max` 40. Le palier moyen qui l'accompagne garde `min` 11 : de 11 à 25, le joueur tombe sur l'une ou l'autre issue.
 
 ## Classes et familiers
 

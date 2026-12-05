@@ -150,7 +150,7 @@
         "2": {
           "requirements": {
             "speed": {
-              "min": 26,
+              "min": 11,
               "max": 134
             }
           },
