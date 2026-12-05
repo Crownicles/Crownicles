@@ -93,7 +93,7 @@
         "3": {
           "requirements": {
             "speed": {
-              "max": 10
+              "max": 25
             }
           },
           "health": -12,
@@ -102,7 +102,7 @@
         "4": {
           "requirements": {
             "speed": {
-              "min": 11,
+              "min": 26,
               "max": 134
             }
           },

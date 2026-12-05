@@ -182,7 +182,7 @@
         "1": {
           "requirements": {
             "speed": {
-              "max": 10
+              "max": 25
             }
           },
           "effect": "freezing",

@@ -23,7 +23,7 @@ Mesuré le 21/11/2026 sur les **130 joueurs réguliers** (au moins 3 jours de je
 
 | Le texte décrit… | niveau | attaque | défense | vitesse | joueurs réguliers |
 |---|---|---|---|---|---|
-| un débutant | `max` 30 | `max` 90 | `max` 60 | `max` 10 | 10 % |
+| un débutant | `max` 30 | `max` 90 | `max` 60 | `max` 25 | 10 % (20 % en vitesse) |
 | un joueur encore faible | `max` 55 | `max` 230 | `max` 180 | `max` 40 | 25 % |
 | un joueur correct, pas nul | `min` 120 | `min` 600 | `min` 520 | `min` 350 | 25 % |
 | un joueur fort, un vétéran | `min` 130 | `min` 700 | `min` 740 | `min` 500 | 10 % |

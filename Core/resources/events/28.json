@@ -223,7 +223,7 @@
         "3": {
           "requirements": {
             "speed": {
-              "max": 10
+              "max": 25
             }
           },
           "effect": "occupied",
@@ -234,7 +234,7 @@
         "4": {
           "requirements": {
             "speed": {
-              "min": 11
+              "min": 26
             }
           },
           "karma": -3

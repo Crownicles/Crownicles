@@ -5,7 +5,7 @@
         "0": {
           "requirements": {
             "speed": {
-              "max": 10
+              "max": 25
             }
           },
           "money": -100
@@ -42,7 +42,7 @@
         "5": {
           "requirements": {
             "speed": {
-              "min": 11,
+              "min": 26,
               "max": 134
             }
           },

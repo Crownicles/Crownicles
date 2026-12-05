@@ -122,7 +122,7 @@
         "0": {
           "requirements": {
             "speed": {
-              "max": 10
+              "max": 25
             }
           },
           "effect": "occupied",
@@ -131,7 +131,7 @@
         "1": {
           "requirements": {
             "speed": {
-              "min": 11,
+              "min": 26,
               "max": 134
             }
           },
