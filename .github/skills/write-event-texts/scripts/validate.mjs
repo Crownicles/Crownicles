@@ -584,7 +584,7 @@ function checkSameSpeciesPets(report, dp, tp, pets) {
 const SNIFFS = /\b(?:flair\w*|renifl\w*)/iu;
 const DUG_UP = /\b(?:gratt\w*|creus\w*|déterr\w*|dégag\w*|tire au jour|en sort)\b/iu;
 const SCENTLESS_FIND = /\b(?:bourses?|coffrets?|magots?|trésors?|sacs?)\b/iu;
-const SMELL = /\b(?:odeurs?|sent(?:ait|ent)?|parfums?|viandes?|pain|nourriture|sang|fromages?|lard|truffes?|mains)\b/iu;
+const SMELL = /\b(?:odeurs?|sent(?:ait|ent)?|parfums?|viandes?|pain|nourriture|sang|fromages?|lard|truffes?|mains|souris|rats?|mulots?|gibier|miel)\b/iu;
 
 /**
  * Pet outcomes where the pet sniffs out and digs up a purse, a box or a bag, which smell of nothing
