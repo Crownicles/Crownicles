@@ -10,6 +10,7 @@ Les 21 events déjà réécrits (1, 2, 10 à 20, 30, 39, 46, 56, 69, 71, 76, 89)
 | *un garde aux armes de la cité* | Expression rare : on lit d'abord « armé » | *un garde de la cité* |
 | *en invoquant une taxe impayée* | Mot qui sonne trop soutenu (GabrieLre) | *en évoquant une taxe impayée* |
 | *Vexé jusqu'à la moustache* | Expression inventée | *Vexé, le duc…* |
+| *Vous montez de tronc en tronc* (event 8) | Tournure calquée sur *de branche en branche*, qui fait imaginer un saut d'un tronc à l'autre | *Vous montez en vous agrippant aux troncs* |
 | *on vous pousse sur le talus boueux qui descend vers la rivière* | Décor inutile à l'action | *on vous jette dehors* |
 | *Le duc rit aux éclats, le lui fait redire devant toute la salle et vous remet une bourse* | Phrase alambiquée, pronoms en cascade | *Le duc éclate de rire. Il vous fait remettre une bourse.* |
 | *Conquis, le duc veut l'acheter ; vous refusez, et il vous paie le spectacle* | Interaction peu crédible | Une seule réaction simple qui justifie le gain |
