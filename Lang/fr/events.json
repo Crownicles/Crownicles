@@ -4114,12 +4114,12 @@
         "text": "Redescendre vers la plaine.",
         "outcomes": {
           "0": "Vous renoncez au col et prenez le long chemin qui descend vers la plaine de l'Étendue. Il serpente si longtemps à flanc de montagne qu'il vous faut des heures pour arriver au pied du mont.",
-          "1": "Au bas du chemin qui descend vers la plaine, des muletiers font halte avant d'attaquer le col. Ils vous font une place près de leur feu et partagent avec vous leur soupe. Vous les remerciez et repartez reposé vers l'Étendue.",
+          "1": "Dans la descente, des muletiers font halte avant d'attaquer le col. Ils vous font une place près de leur feu et partagent avec vous leur soupe. Vous les remerciez et repartez reposé vers l'Étendue.",
           "2": "Sur le chemin qui descend vers la plaine, les cailloux roulent sous vos pieds, et vous faites une bonne partie de la pente sur les fesses. Vous arrivez en bas tout étourdi, mais bien plus vite que prévu.",
           "3": "Vous montez sur le dos de votre familier, qui descend d'un pas sûr le chemin de la plaine, bien plus vite que vous ne l'auriez fait à pied.",
-          "4": "Au bas du chemin qui descend vers la plaine, votre familier découvre des prés à l'herbe tendre et se met à brouter, sourd à vos appels. Vous vous asseyez à côté de lui et le laissez se régaler un long moment, avant de repartir ensemble vers l'Étendue.",
-          "5": "Au bas du chemin qui descend vers la plaine, un muletier qui repart vers l'Étendue repère votre bourse rebondie. Il vous propose une place sur une de ses bêtes, à un prix exorbitant. Trop las pour marchander, vous acceptez et faites la route en selle.",
-          "6": "Au bas du chemin qui descend vers la plaine, des muletiers font halte avant d'attaquer le col. L'un d'eux vous reconnaît et prévient les autres de vos larcins. Ils se postent devant leurs bâts sans vous quitter des yeux, et vous poursuivez vers l'Étendue sans vous arrêter.",
+          "4": "Dans la descente, votre familier découvre des prés à l'herbe tendre et se met à brouter, sourd à vos appels. Vous vous asseyez à côté de lui et le laissez se régaler un long moment, avant de repartir ensemble vers l'Étendue.",
+          "5": "Dans la descente, un muletier qui repart vers l'Étendue repère votre bourse rebondie. Il vous propose une place sur une de ses bêtes, à un prix exorbitant. Trop las pour marchander, vous acceptez et faites la route en selle.",
+          "6": "Dans la descente, des muletiers font halte avant d'attaquer le col. L'un d'eux vous reconnaît et prévient les autres de vos larcins. Ils se postent devant leurs bâts sans vous quitter des yeux, et vous poursuivez vers l'Étendue sans vous arrêter.",
           "7": "Sur le chemin qui descend vers la plaine, votre loutre se laisse glisser dans un ruisseau qui dévale la pente de vasque en vasque. Vous la suivez en riant jusqu'en bas, où elle semble vous attendre dans la dernière vasque, puis vous poursuivez ensemble vers l'Étendue."
         }
       }
