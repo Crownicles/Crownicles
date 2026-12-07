@@ -4090,7 +4090,7 @@
       "forest": {
         "text": "Traverser la forêt de sapins.",
         "outcomes": {
-          "0": "Sous les sapins, la pente est tout aussi raide, mais le sol tient sous vos pieds. Vous montez de tronc en tronc et sortez du bois juste sous le col, que vous passez sans peine.",
+          "0": "Sous les sapins, la pente est tout aussi raide, mais le sol tient sous vos pieds. Vous montez en vous agrippant aux troncs et sortez du bois juste sous le col, que vous passez sans peine.",
           "1": "Vous avancez lentement sous les sapins. À chaque pause, vous ramassez du bois mort et le travaillez, si bien qu'en passant le col, vous en avez tiré un petit objet qui pourra vous servir.",
           "2": "Sous un pin égaré parmi les sapins, une pomme de pin vous tombe sur la tête, puis une autre. Perché au-dessus de vous, un écureuil semble vous viser. Vous ramassez ses projectiles, en décortiquez les pignons et passez le col en vous frottant le crâne.",
           "3": "Entre les sapins, le tapis d'aiguilles se dérobe sous vos pieds. Trop lent pour vous rattraper à une branche, vous glissez jusqu'au fond d'une ravine et vous tordez la cheville. Vous en ressortez à quatre pattes, puis finissez la montée jusqu'au col en boitant.",
