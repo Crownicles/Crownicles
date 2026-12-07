@@ -54,6 +54,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
   - Pas de *Votre agilité vous permet de…*, de *votre réputation*, de *votre aura*, de *votre air mal famé*, de *vous n'êtes pas assez menaçant* (event 20 : *il garde l'argent en vous toisant*).
   - Un joueur rapide rattrape le voleur ; un joueur au karma bas est reconnu, et on se méfie de lui ou on le recrute. Event 20 : *le garde reconnaît votre air mal famé* est devenu *le garde vous reconnaît*, puis il le recrute pour un sale travail.
   - Celui qui reconnaît le joueur dit ce qu'il a entendu. *Il a entendu parler de vous*, seul ou suivi de *et pas en bien*, reste vague, comme *on lui a dit du bien de vous*, devenu un tic des réécritures ; event 20 : *il a entendu parler de votre hargne* ; event 24 : *on lui a vanté votre bonté*. Le validateur avertit de ces formules.
+  - Un seul signe suffit. Empiler les marques de la condition alourdit la phrase. Event 8, vitesse forte : *vous vous rattrapez aussitôt à une branche basse. Vous repartez sans ralentir* est devenu *vous vous rattrapez immédiatement à une branche basse, et vous passez le col d'un bon pas* (le propriétaire).
 - **Registre sobre.**
   - Pas de *héros de légende*, de *gratitude éternelle*, de *noble quête*.
   - Un « ! » au plus par texte. Pas de points de suspension en fin d'introduction.
