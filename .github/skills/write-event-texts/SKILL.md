@@ -147,7 +147,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 ## Canon des lieux
 
 - **Les voisins de la carte sont les seuls lieux qu'on peut supposer proches.**
-  - Ne suppose jamais la destination suivante du joueur.
+  - Ne suppose pas la destination suivante du joueur, sauf quand l'issue l'impose : avec `mapTypesDestination` (si un seul voisin a ce type), `goBackToPreviousMap` ou `mapLink`, le texte peut nommer le lieu et dit vers où le joueur part (event 8 : la descente vers la plaine mène forcément à l'Étendue, seul voisin de type plaine du Mont Célestrum). Sans destination imposée, le joueur choisit lui-même la suite : le texte ne l'envoie nulle part (le propriétaire).
   - Ne suppose pas non plus d'où il vient : il arrive par n'importe quel voisin. Une issue qui l'envoie vers un voisin ne le fait pas *redescendre tout ce qu'il avait monté* ou *rebrousser chemin* vers un lieu qui n'est peut-être pas derrière lui (sauf `goBackToPreviousMap`, voir « Rebrousser chemin »). Event 8 : *Vous renoncez au col et redescendez tout ce que vous aviez monté. Vous voilà au pied de la montagne, sur la piste de l'Étendue* ne tenait que pour le joueur monté depuis l'Étendue ; c'est devenu *Vous renoncez au col et prenez le long chemin qui descend vers la plaine de l'Étendue* (le propriétaire).
   - `mapTypesDestination` doit viser un type présent chez un voisin, sinon l'event plante. C'est arrivé avec le type `mo` près de Claire de Ville.
   - **Une issue qui envoie vers un voisin raconte le départ, pas l'arrivée.** Le jeu fait le trajet après l'issue (`mapTypesDestination`, `goBackToPreviousMap`) : le texte dit comment le joueur part (*vous continuez à descendre vers la Forêt Célestrum*, *il vous offre une place sur sa charrette jusqu'à Mergagnan*), pas qu'il y est déjà. Event 8 : le joueur perdu dans le brouillard *redescend jusqu'au bas de la Forêt Célestrum*, puis le jeu lui faisait encore faire les 5 h de trajet vers cette forêt (le propriétaire). Le validateur avertit d'une arrivée dans un lieu voisin racontée par une issue qui y envoie.
@@ -376,7 +376,7 @@ Avant de rendre un texte, vérifie chaque point :
 1. Il n'a pas de discours direct, pas de mot rare, pas d'expression inventée, pas de phrase où l'on bute.
 2. Il se lit encore bien à la centième fois, et l'état du monde reste intact.
 3. L'introduction nomme le lieu et garde ce dont les choix ont besoin.
-4. Il ne contredit ni le canon du lieu ni le menu de la ville, et ne suppose pas la destination suivante.
+4. Il ne contredit ni le canon du lieu ni le menu de la ville, et ne suppose pas la destination suivante, sauf quand l'issue l'impose.
 5. Chaque condition se montre dans le texte, et chaque seuil correspond au mot de l'échelle.
 6. Chaque issue a une mécanique qui correspond au texte, et chaque profil de joueur a au moins une issue.
 7. Chaque personnage qui s'en prend au joueur a une raison montrée dans le texte, à la mesure de ce que le joueur a fait, et un choix prudent reste prudent.
