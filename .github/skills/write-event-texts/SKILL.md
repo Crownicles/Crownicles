@@ -148,6 +148,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Les voisins de la carte sont les seuls lieux qu'on peut supposer proches.**
   - Ne suppose jamais la destination suivante du joueur.
   - `mapTypesDestination` doit viser un type présent chez un voisin, sinon l'event plante. C'est arrivé avec le type `mo` près de Claire de Ville.
+  - **Un voisin n'est pas forcément au pied du lieu : vérifie la carte.** L'image de la carte est dans le dépôt Tools (`generators/Ressources/map_fr.jpg`), et la durée du trajet (`Core/resources/mapLinks`) dit si un voisin est tout près ou à des heures de marche. Event 8 : l'Étendue, à 8 h du Mont Célestrum au nord-est, au-delà d'une ceinture de bois, était « tout en bas » du col ; elle s'étend maintenant *loin vers le nord, au-delà des bois* (le propriétaire).
 - **Un trait par lieu, qu'on ne prête pas à un autre.** Le joueur retient chaque lieu par un trait marquant. Si deux lieux partagent le même, il les confond. Des brigands peuvent rôder un peu partout, mais chaque lieu garde sa façon d'en avoir :
   - le Bois Hurlant : des brigands terrés dans les grottes de ses collines (description du jeu ; events 11 et 13) ;
   - le Grand Axe : la route des brigands, avec leurs campements au bord du chemin (events 17 et 43) ;
