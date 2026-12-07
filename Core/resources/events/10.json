@@ -67,11 +67,8 @@
         },
         "8": {
           "requirements": {
-            "validPetTypeIds": [
-              25,
-              30,
-              55,
-              72
+            "petTags": [
+              "diver"
             ]
           },
           "money": 100,

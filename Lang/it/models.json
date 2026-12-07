@@ -1530,7 +1530,8 @@
     "heavy": "molto pesante",
     "intimidating": "intimidatorio",
     "climber": "si arrampica sugli alberi",
-    "grazer": "pascola"
+    "grazer": "pascola",
+    "diver": "si tuffa sott'acqua"
   },
   "biomes": {
     "forest": "Foresta",

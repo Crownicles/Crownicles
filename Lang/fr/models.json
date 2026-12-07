@@ -1530,7 +1530,8 @@
     "heavy": "très lourd",
     "intimidating": "impressionnant",
     "climber": "grimpe aux arbres",
-    "grazer": "broute l'herbe"
+    "grazer": "broute l'herbe",
+    "diver": "plonge sous l'eau"
   },
   "biomes": {
     "forest": "Forêt",

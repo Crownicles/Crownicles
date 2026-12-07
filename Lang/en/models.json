@@ -1530,7 +1530,8 @@
     "heavy": "very heavy",
     "intimidating": "intimidating",
     "climber": "climbs trees",
-    "grazer": "grazes"
+    "grazer": "grazes",
+    "diver": "dives underwater"
   },
   "biomes": {
     "forest": "Forest",

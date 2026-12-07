@@ -3,5 +3,6 @@
   "diet": "carnivorous",
   "force": 8,
   "feedDelay": 5,
-  "speed": 12
+  "speed": 12,
+  "tags": ["diver"]
 }

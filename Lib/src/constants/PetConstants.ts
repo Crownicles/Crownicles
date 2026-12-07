@@ -662,7 +662,8 @@ export abstract class PetConstants {
 		HEAVY: "heavy",
 		INTIMIDATING: "intimidating",
 		CLIMBER: "climber",
-		GRAZER: "grazer"
+		GRAZER: "grazer",
+		DIVER: "diver"
 	} as const;
 
 	static SEX = {
