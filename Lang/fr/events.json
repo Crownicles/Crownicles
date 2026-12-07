@@ -974,12 +974,12 @@
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Vous les regardez un moment s'épuiser sur leur chariot, sans parvenir à décider s'il faut les aider ou les fuir. Ils finissent par vous tourner le dos, et vous reprenez votre route.",
-          "1": "Les brigands finissent par renoncer et s'asseoir au bord du sentier. Pour passer le temps, ces comédiens répètent un spectacle où ils détroussent un marchand. Captivé, vous restez jusqu'au bout et jetez une pièce dans le chapeau qu'ils font circuler.",
+          "0": "Vous les regardez un moment s'épuiser sur leur chariot, sans parvenir à décider s'il faut les aider ou les fuir. Aucun d'eux ne vous adresse la parole, et vous finissez par reprendre votre route.",
+          "1": "Les brigands finissent par renoncer et s'asseoir au bord du sentier. Ce sont des comédiens : pour passer le temps, ils répètent leur spectacle, où ils détroussent un marchand. Captivé, vous restez jusqu'au bout et jetez une pièce dans le chapeau qu'ils font circuler.",
           "2": "Pendant que vous hésitez, deux brigands empoignent un troisième en exigeant sa bourse ou sa vie. Vous reculez, livide, persuadé d'assister à un vrai guet-apens, jusqu'à ce que toute la bande salue : ce sont des comédiens, qui répétaient la grande scène de leur spectacle. Vos jambes tremblent encore quand vous reprenez votre route.",
           "3": "Pendant que vous hésitez, votre familier s'avance vers la bande. Les brigands lâchent leurs épées, qui tombent avec un claquement de bois, puis grimpent tous sur le chariot. Sous leur poids, la roue achève de se briser. Il vous faut un moment pour rappeler votre compagnon et reprendre votre route, sous leurs regards noirs.",
           "4": "Pendant que vous hésitez, une odeur de brûlé monte d'une marmite que la bande a oubliée sur un feu, au bord du sentier. Vous retirez la marmite du feu, sauvez ce qui peut l'être et relevez le tout d'herbes cueillies alentour. Les faux brigands, des comédiens affamés, vous invitent à partager ce ragoût.",
-          "5": "Pendant que vous contemplez le voyageur peint qui vous ressemble, le chef de la troupe vous reconnaît. Il fait jouer votre scène à ses comédiens : le plus costaud fait mine de soulever le chariot d'une main, et s'écroule sous les rires de ses camarades. Vous applaudissez de bon cœur avant de reprendre votre route."
+          "5": "Pendant que vous contemplez le voyageur peint qui vous ressemble, le chef de la troupe vous reconnaît. Il fait jouer votre scène à ses comédiens : le plus jeune taille des rayons imaginaires à grands gestes, puis brandit la roue comme un trophée, sous les rires de ses camarades. Vous applaudissez de bon cœur avant de reprendre votre route."
         }
       },
       "help": {

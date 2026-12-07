@@ -3,6 +3,11 @@
     "end": {
       "outcomes": {
         "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
           "effect": "occupied",
           "lostTime": 15
         },
@@ -86,7 +91,10 @@
           "requirements": {
             "attack": {
               "min": 440
-            }
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
           },
           "randomItem": {},
           "effect": "occupied",
@@ -260,11 +268,28 @@
     },
     "skip": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          }
+        },
         "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
           "health": -6
         },
-        "2": {},
+        "2": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          }
+        },
         "3": {
           "requirements": {
             "petTags": [
@@ -302,6 +327,11 @@
           "removeIntroVariant": true
         },
         "7": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
           "health": 4
         }
       }
