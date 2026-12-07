@@ -4,24 +4,131 @@
       "outcomes": {
         "0": {},
         "1": {
-          "money": 900
+          "money": 150
         },
         "2": {
-          "money": -200
+          "money": 350
         },
         "3": {
-          "effect": "hurt",
-          "health": -30
+          "money": -200,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
         },
         "4": {
-          "money": 400
+          "effect": "occupied",
+          "lostTime": 30,
+          "money": -40,
+          "tags": [
+            "moneyUsage"
+          ]
         },
         "5": {
-          "effect": "hurt",
-          "health": -60
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "money": 60,
+          "karma": 2
         },
         "6": {
-          "money": 300
+          "requirements": {
+            "karma": {
+              "max": -50
+            },
+            "speed": {
+              "min": 135
+            }
+          },
+          "money": 400,
+          "karma": -10,
+          "forceLeaveCity": true
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -50
+            },
+            "speed": {
+              "max": 134
+            }
+          },
+          "money": -100,
+          "karma": -5,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "attack": {
+              "min": 780
+            },
+            "karma": {
+              "min": -29
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "money": 400,
+          "karma": -3
+        },
+        "9": {
+          "requirements": {
+            "attack": {
+              "min": 600,
+              "max": 779
+            },
+            "karma": {
+              "min": -29
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "health": -10,
+          "money": 150,
+          "karma": -3
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "health": -15,
+          "effect": "confounded",
+          "karma": -5
+        },
+        "11": {
+          "requirements": {
+            "defense": {
+              "max": 340
+            }
+          },
+          "health": -15
+        },
+        "12": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -400,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "13": {
+          "requirements": {
+            "money": {
+              "max": 5000
+            }
+          }
         }
       }
     },
@@ -29,74 +136,394 @@
       "outcomes": {
         "0": {},
         "1": {
-          "effect": "sleeping"
+          "requirements": {
+            "attack": {
+              "max": 699
+            }
+          },
+          "health": -10,
+          "effect": "confounded",
+          "karma": -2
         },
         "2": {
           "forceStayInCity": true
         },
         "3": {
-          "money": -200
+          "money": -100,
+          "tags": [
+            "moneyUsage"
+          ]
         },
         "4": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            },
+            "karma": {
+              "min": -29
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "health": 30,
           "forceStayInCity": true,
-          "health": 30
+          "karma": 2
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "climber"
+            ]
+          },
+          "money": -80,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              9,
+              29
+            ]
+          },
+          "health": 5,
+          "money": -20,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },
     "help": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "requirements": {
+            "level": {
+              "max": 44
+            },
+            "energyPercent": {
+              "min": 40
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 2,
+          "fight": {
+            "monster": "mercenary",
+            "level": 20,
+            "won": {
+              "money": 70,
+              "experience": 16
+            },
+            "lost": {
+              "health": -10
+            }
+          }
+        },
         "1": {
-          "effect": "injured",
-          "health": -105
+          "requirements": {
+            "level": {
+              "min": 45,
+              "max": 109
+            },
+            "energyPercent": {
+              "min": 40
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 2,
+          "fight": {
+            "monster": "mercenary",
+            "level": 70,
+            "won": {
+              "money": 250,
+              "experience": 56
+            },
+            "lost": {
+              "health": -20
+            }
+          }
         },
         "2": {
-          "money": 300
+          "requirements": {
+            "level": {
+              "min": 110
+            },
+            "energyPercent": {
+              "min": 40
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 2,
+          "fight": {
+            "monster": "mercenary",
+            "level": 135,
+            "won": {
+              "money": 550,
+              "experience": 108
+            },
+            "lost": {
+              "health": -25
+            }
+          }
         },
         "3": {
-          "money": 500
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": -35,
+          "effect": "hurt",
+          "karma": 2
         },
-        "4": {},
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29,
+              "max": 49
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 1
+        },
         "5": {
           "effect": "occupied",
-          "lostTime": 300
+          "lostTime": 120,
+          "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "money": 300,
+          "karma": 3
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "8": {
+          "requirements": {
+            "badges": [
+              "top_glory"
+            ],
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 300,
+          "karma": 2
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": 10,
+          "karma": 2
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "consumeMaterials": {
+            "type": "leather",
+            "quantity": 1
+          },
+          "money": 200,
+          "karma": 3
         }
       }
     },
     "look": {
       "outcomes": {
         "0": {},
-        "1": {},
-        "2": {},
+        "1": {
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          },
+          "karma": 1
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 129
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 60,
+          "karma": 1
+        },
         "3": {
-          "money": 500
+          "requirements": {
+            "level": {
+              "min": 130
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 300,
+          "karma": 2
         },
         "4": {
-          "effect": "hurt",
-          "health": -60
+          "requirements": {
+            "speed": {
+              "max": 25
+            }
+          },
+          "health": -5
         },
         "5": {
-          "effect": "hurt",
-          "health": -50
+          "requirements": {
+            "speed": {
+              "min": 11,
+              "max": 134
+            }
+          },
+          "effect": "scared"
         },
         "6": {
-          "forceStayInCity": true,
-          "health": 20
+          "requirements": {
+            "speed": {
+              "min": 135
+            }
+          },
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "health": 10,
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "money": -100,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "9": {
+          "requirements": {
+            "attack": {
+              "max": 90
+            }
+          },
+          "health": -5,
+          "karma": -1
+        },
+        "10": {
+          "requirements": {
+            "attack": {
+              "min": 440
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": 20,
+          "karma": -1,
+          "forceStayInCity": true
+        },
+        "11": {},
+        "12": {
+          "requirements": {
+            "petTags": [
+              "nocturnal"
+            ]
+          },
+          "petLove": 1
         }
       }
     },
     "visit": {
       "outcomes": {
         "0": {
-          "forceStayInCity": true
+          "forceStayInCity": true,
+          "karma": 1
         },
         "1": {},
         "2": {
-          "effect": "hurt"
+          "health": -8,
+          "effect": "feetHurt",
+          "karma": 1
         },
         "3": {
+          "randomItem": {},
           "forceStayInCity": true,
-          "randomItem": {}
+          "karma": -1
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "health": 15,
+          "petLove": 2,
+          "karma": 1
+        },
+        "5": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 100,
+          "money": 200,
+          "karma": 2,
+          "forceStayInCity": true
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "karma": 2
         }
       }
     }

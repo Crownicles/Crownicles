@@ -3,35 +3,304 @@
     "askAdvices": {
       "outcomes": {
         "0": {
+          "requirements": {
+            "level": {
+              "max": 129
+            }
+          },
           "effect": "occupied",
-          "lostTime": 300
+          "lostTime": 180
         },
         "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
           "effect": "occupied",
+          "lostTime": 30,
           "health": 25,
-          "lostTime": 30
+          "karma": 1
         },
         "2": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
           "effect": "drunk",
+          "karma": 1,
           "tags": [
             "drinkAlcohol"
           ]
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 15,
+          "karma": 1
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "max": 30
+            }
+          },
+          "health": 10,
+          "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "mapTypesDestination": [
+            "vi"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "giveMaterials": {
+            "ids": [
+              55
+            ],
+            "quantity": 2
+          },
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "money": 150,
+          "karma": 1
+        },
+        "9": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -150,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "10": {
+          "requirements": {
+            "introVariant": "padlock",
+            "karma": {
+              "min": -29
+            }
+          },
+          "removeIntroVariant": true,
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 2
         }
       }
     },
     "breakIn": {
       "outcomes": {
         "0": {
-          "money": 350
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ]
+          },
+          "money": 300,
+          "karma": -10,
+          "introVariant": "padlock"
         },
         "1": {
-          "effect": "hurt",
-          "health": -30
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ]
+          },
+          "effect": "sick",
+          "karma": -5
         },
         "2": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "karma": {
+              "min": -29
+            }
+          },
           "effect": "occupied",
-          "health": 40,
-          "lostTime": 40
+          "lostTime": 40,
+          "health": 30,
+          "karma": -2
+        },
+        "3": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "karma": {
+              "max": -30
+            }
+          },
+          "karma": -3
+        },
+        "4": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "speed": {
+              "max": 25
+            }
+          },
+          "health": -25,
+          "effect": "hurt",
+          "karma": -5
+        },
+        "5": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "speed": {
+              "min": 11,
+              "max": 134
+            }
+          },
+          "health": -12,
+          "karma": -5
+        },
+        "6": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "speed": {
+              "min": 135
+            }
+          },
+          "money": 200,
+          "karma": -10
+        },
+        "7": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "speed": {
+              "min": 500
+            }
+          },
+          "effect": "freezing",
+          "karma": -5
+        },
+        "8": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "sleeping",
+          "karma": -2
+        },
+        "9": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "money": -60,
+          "karma": -3,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "10": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ],
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "money": 300,
+          "karma": -12
+        },
+        "11": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "padlock"
+            ]
+          },
+          "giveMaterials": {
+            "ids": [
+              30,
+              73
+            ],
+            "quantity": 2
+          },
+          "karma": -5
+        },
+        "12": {
+          "requirements": {
+            "introVariant": "padlock"
+          },
+          "health": -5,
+          "karma": -5
+        },
+        "13": {
+          "requirements": {
+            "introVariant": "padlock",
+            "attack": {
+              "min": 600
+            }
+          },
+          "removeIntroVariant": true,
+          "money": 250,
+          "karma": -10
+        },
+        "14": {
+          "requirements": {
+            "introVariant": "padlock"
+          },
+          "karma": -3
         }
       }
     },
@@ -42,17 +311,117 @@
           "lostTime": 10
         },
         "1": {
+          "requirements": {
+            "cookingLevel": {
+              "max": 30
+            }
+          },
           "effect": "sick"
+        },
+        "2": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 31
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "giveMaterials": {
+            "ids": [
+              55
+            ],
+            "quantity": 1
+          }
+        },
+        "3": {
+          "effect": "occupied",
+          "lostTime": 25
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "sleeping"
+        },
+        "5": {
+          "requirements": {
+            "introVariant": "padlock"
+          },
+          "removeIntroVariant": true,
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          }
         }
       }
     },
     "goBack": {
       "outcomes": {
-        "0": {
+        "0": {},
+        "1": {
           "money": 150
         },
-        "1": {
-          "money": -250
+        "2": {
+          "requirements": {
+            "speed": {
+              "max": 349
+            }
+          },
+          "money": -150,
+          "karma": 1
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "karma": 1
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "health": 10,
+          "karma": 1
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              9,
+              29
+            ]
+          }
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "max": 30
+            }
+          },
+          "karma": 1
         }
       }
     }
@@ -61,8 +430,5 @@
     {
       "mapId": 27
     }
-  ],
-  "tags": [
-    "meetHermit"
   ]
 }

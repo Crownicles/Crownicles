@@ -890,28 +890,28 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 34 | À l'entrée du Village Coco, sous un auvent de palmes, des villageois accueillent les voyageurs. La coutume de l'oasis veut qu'on offre à cha |
 | 35 | À Mergagnan, vous entrez dans l'auberge Au Coin du Feu, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chope |
 | 36 | Sur la place de Boug-Coton, face à la luxueuse Auberge du Seigneur, un vieil artisan tient une petite bijouterie. On vient de loin pour ses |
-| 37 | Vous marchez tranquillement sur la route grimpante, le temps est clair et le chemin de pierre en bon état. Vous pensez aux différentes desti |
-| 38 | Faisant route, vous croisez un marchand itinérant, qui vous interpelle. Il dit avoir des objets qui pourraient vous intéresser, et ce à des |
+| 37 | La Route Grimpante monte en lacets serrés à flanc de falaise jusqu'à Claire de Ville. C'est par là que passent les porteurs qui livrent aux |
+| 38 | Sur les pavés ébréchés de la Grande Rue, la charrette d'un marchand ambulant, tirée par une mule, cahote à votre rencontre. Ravi de trouver |
 | 39 | À Mergagnan, sur le port où sèchent les filets, à deux pas de la Plage Sentinelle, un mercenaire nommé Price vous aborde. L'épée au côté et |
-| 40 | Vous vous enfoncez dans une forêt sombre, et apercevez la silhouette d'un homme au loin. Vous décidez de vous approcher et comprenez que c'e |
-| 41 | Alors que vous continuez votre chemin, vous arrivez à une ville. Juste après, un groupe d'homme arrive vers vous et vous attrape, puis vous |
-| 42 | Au détour d'un chemin, une jeune femme apparaît. Vous ne saisissez d'abord pas très bien ce qu'elle dit mais finissez par comprendre qu'elle |
+| 40 | Sous les grands sapins de la Forêt Célestrum, il fait sombre même en plein jour. Votre sentier passe devant une cabane de rondins. Sur sa po |
+| 41 | À peine avez-vous passé la porte de Claire de Ville qu'un marchand de tissus crie au voleur en vous désignant : il n'a vu filer qu'une silho |
+| 42 | Sur le Chemin du Dédale, les murets d'un ancien labyrinthe oublié disparaissent sous des haies plus hautes qu'un homme. Au détour du chemin, |
 | 43 | Sur le Grand Axe, la route des brigands qui contourne le Mont Célestrum par le nord, vous marchez de nuit sous une lune claire. Un peu plus |
-| 44 | Lors de votre long périple, vous vous retrouvez au bord d'une large rivière. Ne pouvant la traverser, vous décidez de la longer jusqu'à trou |
-| 45 | En arrivant aux abords d'un village animé, vous entendez un groupe de personnes parler d'un sanctuaire qui serait hanté. Curieux que vous êt |
+| 44 | Vous longez la Rivière Vacarme sans trouver de pont. Au pied des rapides, le courant a creusé une fosse où l'eau sombre tourne lentement. Su |
+| 45 | En arrivant au Village Coco, vous passez près d'un groupe réuni à l'ombre des derniers palmiers : des nobles de la Vallée des Rois venus pre |
 | 46 | À Boug-Coton, devant l'Auberge du Seigneur, Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. On dit qu'avec sa mando |
 | 47 | Au bout d'une longue route, vous arrivez affamé à Ville Forte, où une famille de paysans vous sert une soupe. Le père vous demande une faveu |
-| 48 | Vous êtes à la recherche d'un artéfact. Vous le convoitez car celui-ci, d'après les légendes, offrirait richesse et pouvoir à son possesseur |
-| 49 | Après vous être baladé plusieurs minutes sur la plage vous croisez une étrange petite créature, c'est un bernard-l'hermite ! Il semble s'êtr |
+| 48 | Entre les dunes de la Vallée des Rois, une tour de pierre sort du sable : le tombeau d'un des anciens rois. On raconte qu'il y repose avec u |
+| 49 | À marée basse, sur le sable fin de la Plage Sentinelle, un gros bernard-l'ermite est renversé sur le dos, loin de l'eau. Sa coquille de bulo |
 | 50 | Écrasé par la chaleur du désert, vous somnolez à l'ombre d'un cocotier du Village Coco, près de la source où les nobles de la Vallée des Roi |
-| 51 | Alors que vous atteignez le pied du Mont Célestrum, vous repérez un escalier tortueux, taillé dans le flanc gauche du Mont. En vous en rappr |
-| 52 | Alors que vous faites étape à Boug-Coton, vous êtes interpellé par des enfants vous demandant de jouer avec eux. |
-| 53 | Alors que vous passez au bord du lac Mirage, vous remarquez un homme vous faisant signe d'un peu plus loin. Intrigué, vous décidez de le rej |
-| 54 | Vous apercevez le village Boug-Coton et décidez de vous y rendre. À peine arrivé vous entendez parler d'un conflit entre le seigneur de ces |
-| 55 | Sans doute à cause de la rude tempête d'hier, un arbre est tombé sur le petit sentier de forêt où vous marchez. Son tronc faisant 3 bons mèt |
+| 51 | Au pied du Mont Célestrum, un pré de trèfle semé de blocs tombés de plus haut s'étend jusqu'à la paroi. De là, un escalier taillé à même la |
+| 52 | À Boug-Coton, sur le pré qui s'étend derrière l'Auberge du Seigneur, une bande d'enfants se dispute une couronne de paille à coups d'épées d |
+| 53 | Vous longez le Lac Mirage, où les familles viennent se baigner, quand un homme vous fait signe un peu plus loin sur la rive. Vous le rejoign |
+| 54 | Sur la place de Boug-Coton, face à l'Auberge du Seigneur, la foule entoure l'enclos où un duel va commencer. Le seigneur du village et son v |
+| 55 | Sur le Chemin aux Loups, le sentier court entre la berge glissante de la Vacarme et un talus planté de vieux hêtres, dont les crues de la ri |
 | 56 | Le soleil se couche sur la Plage Sentinelle et le vent fraîchit sur le sable fin. Il vous faut un abri pour la nuit. En haut d'une dune, vou |
-| 57 | Vous marchez sous un ciel bleu azur. L'air est doux et vous continuez votre chemin en écoutant les oiseaux qui chantent, le craquement des a |
-| 58 | Après de longues heures de marche au travers de la route marécageuse, vous croisez une femme à un carrefour. Épuisé, vous l'ignorez mais ell |
+| 57 | Vous marchez sous un ciel bleu azur, au chant des oiseaux, quand un bruit d'eau vous parvient à travers les arbres. Vous débouchez bientôt s |
+| 58 | Après des heures sur les planches de la Route Marécageuse, vos jambes se font lourdes. À un carrefour, une ramasseuse de sangsues, dans la v |
 | 60 | Vous êtes amené dans la grande salle de réception du château où vous rencontrez rapidement le roi. On vous explique la nature du concours qu |
 | 61 | Bonjour et bienvenue sur Crownicles ! Le roi est à la recherche d'un noble chevalier pour marier sa fille et vous av |
 | 62 | Un paysan vous hèle au devant de sa ferme située aux abords de l'Étendue. Celle-ci est constituée de pâturages, d'un vignoble et d'un champ |

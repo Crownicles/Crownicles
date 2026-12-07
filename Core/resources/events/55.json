@@ -4,39 +4,279 @@
       "outcomes": {
         "0": {},
         "1": {
-          "effect": "hurt",
-          "health": -15
+          "health": -5
         },
         "2": {
-          "money": -250
+          "effect": "occupied",
+          "lostTime": 15,
+          "randomItem": {}
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "max": 40
+            }
+          },
+          "health": -12,
+          "effect": "freezing"
+        },
+        "4": {
+          "requirements": {
+            "speed": {
+              "min": 26,
+              "max": 349
+            }
+          },
+          "health": -4
+        },
+        "5": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "attack": {
+              "max": 440
+            }
+          },
+          "money": -150
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "attack": {
+              "min": 441,
+              "max": 699
+            }
+          },
+          "money": -60
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "attack": {
+              "min": 700
+            }
+          }
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "10": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            }
+          },
+          "effect": "scared"
+        },
+        "11": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          }
+        },
+        "12": {
+          "requirements": {
+            "validPetTypeIds": [
+              51
+            ]
+          }
         }
       }
     },
     "cut": {
       "outcomes": {
-        "0": {
-          "effect": "occupied",
-          "lostTime": 30
-        },
+        "0": {},
         "1": {
+          "requirements": {
+            "attack": {
+              "max": 90
+            }
+          },
           "effect": "occupied",
-          "lostTime": 90,
-          "money": -125,
+          "lostTime": 30,
+          "health": 8,
+          "karma": 1
+        },
+        "2": {
+          "requirements": {
+            "attack": {
+              "min": 91,
+              "max": 439
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "money": 100,
+          "giveMaterials": {
+            "ids": [
+              9
+            ],
+            "quantity": 2
+          },
+          "karma": 2
+        },
+        "3": {
+          "requirements": {
+            "attack": {
+              "min": 440
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "money": 180,
+          "karma": 2
+        },
+        "4": {
+          "requirements": {
+            "attack": {
+              "min": 780
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "money": -100,
           "tags": [
             "moneyUsage"
           ]
         },
-        "2": {}
+        "5": {
+          "effect": "occupied",
+          "lostTime": 90,
+          "money": -125,
+          "mapTypesDestination": [
+            "vi"
+          ],
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "enchantment": {
+              "slot": "weapon",
+              "kinds": [
+                "burnedDamage"
+              ]
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "enchantment": {
+              "slot": "weapon",
+              "kinds": [
+                "frozenDamage"
+              ]
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 1
+        },
+        "8": {
+          "consumeMaterials": {
+            "ids": [
+              44
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": 1
+        },
+        "9": {
+          "requirements": {
+            "validPetTypeIds": [
+              38
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "petLove": 1
+        },
+        "10": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "health": -6
+        }
       }
     },
     "end": {
       "outcomes": {
         "0": {},
-        "1": {},
+        "1": {
+          "mapTypesDestination": [
+            "vi",
+            "la",
+            "mo"
+          ]
+        },
         "2": {
-          "effect": "hurt",
-          "health": -20,
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": -12,
+          "effect": "confounded",
           "money": -150
+        },
+        "3": {
+          "effect": "scared"
+        },
+        "4": {
+          "requirements": {
+            "validPetTypeIds": [
+              28
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "5": {
+          "effect": "occupied",
+          "lostTime": 20,
+          "health": 5
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "climber"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "petLove": 2
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
         }
       }
     },
@@ -44,10 +284,60 @@
       "outcomes": {
         "0": {},
         "1": {
-          "randomItem": {}
+          "mapTypesDestination": [
+            "la"
+          ]
         },
         "2": {
+          "mapTypesDestination": [
+            "vi"
+          ]
+        },
+        "3": {
           "effect": "lost"
+        },
+        "4": {
+          "randomItem": {}
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          },
+          "health": -3
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          }
+        },
+        "8": {
+          "requirements": {
+            "speed": {
+              "min": 500
+            }
+          },
+          "health": -6,
+          "effect": "feetHurt"
+        },
+        "9": {
+          "requirements": {
+            "badges": [
+              "expert_expediteur"
+            ]
+          }
         }
       }
     }

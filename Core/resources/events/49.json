@@ -3,10 +3,88 @@
     "eatIt": {
       "outcomes": {
         "0": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              86
+            ],
+            "cookingLevel": {
+              "max": 30
+            }
+          },
           "effect": "sick"
         },
         "1": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              86
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
           "health": 10
+        },
+        "2": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              86
+            ]
+          },
+          "health": -3
+        },
+        "3": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              86
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": -3
+        },
+        "4": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              86
+            ],
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "health": 15
+        },
+        "5": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              86
+            ],
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": 5,
+          "petLove": 2
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              86
+            ]
+          },
+          "petLove": 1
+        },
+        "7": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              86
+            ],
+            "attack": {
+              "min": 700
+            }
+          }
         }
       }
     },
@@ -18,9 +96,36 @@
         },
         "1": {},
         "2": {
-          "effect": "occupied",
-          "health": -10,
-          "lostTime": 60
+          "requirements": {
+            "speed": {
+              "max": 40
+            }
+          },
+          "effect": "feetHurt",
+          "health": -10
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 41
+            }
+          }
+        },
+        "4": {},
+        "5": {
+          "requirements": {
+            "validPetTypeIds": [
+              86
+            ]
+          }
+        },
+        "6": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "sleeping"
         }
       }
     },
@@ -28,10 +133,113 @@
       "outcomes": {
         "0": {},
         "1": {
-          "health": -1
+          "requirements": {
+            "defense": {
+              "max": 180
+            }
+          },
+          "health": -4
         },
         "2": {
+          "requirements": {
+            "defense": {
+              "min": 181,
+              "max": 519
+            }
+          },
+          "health": -2
+        },
+        "3": {
+          "requirements": {
+            "defense": {
+              "min": 520
+            }
+          }
+        },
+        "4": {
           "money": 500
+        },
+        "5": {
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "6": {
+          "requirements": {
+            "speed": {
+              "max": 25
+            }
+          },
+          "effect": "freezing",
+          "health": -5
+        },
+        "7": {
+          "requirements": {
+            "speed": {
+              "min": 11,
+              "max": 134
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "8": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            }
+          }
+        },
+        "9": {
+          "requirements": {
+            "attack": {
+              "min": 780
+            }
+          }
+        },
+        "10": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "11": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "health": 8,
+          "karma": 1
+        },
+        "12": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          }
+        },
+        "13": {
+          "requirements": {
+            "validPetTypeIds": [
+              80,
+              81,
+              86
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "petLove": 2
+        },
+        "14": {
+          "requirements": {
+            "validPetTypeIds": [
+              86
+            ]
+          },
+          "petLove": 1
         }
       }
     },
@@ -42,11 +250,55 @@
         },
         "1": {
           "effect": "occupied",
-          "lostTime": 10
+          "lostTime": 15
         },
         "2": {
           "effect": "occupied",
-          "lostTime": 120
+          "lostTime": 60
+        },
+        "3": {
+          "consumeMaterials": {
+            "ids": [
+              54
+            ],
+            "quantity": 1
+          }
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 2
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "6": {
+          "mapTypesDestination": [
+            "ci"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              86
+            ]
+          },
+          "health": -3
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "petLove": 1
         }
       }
     }
