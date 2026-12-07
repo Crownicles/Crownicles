@@ -606,6 +606,38 @@ function checkScentFinds(report, dp, tp) {
 	}
 }
 
+// Words saying the player is already at a place, not on the way to it
+const ARRIVAL = "(?:vous arrivez|arrivée?|vous voilà|vous atteignez|vous débouchez|jusqu'au bas de|jusqu'au cœur de)";
+// The edge, the foot or the gates of a place are still outside it
+const OUTSIDE = /\b(?:lisière|pied|portes?|sortie|abords|entrée)\b/iu;
+
+/**
+ * Outcomes that send the player to a neighbour (mapTypesDestination, goBackToPreviousMap, mapLink)
+ * but already say he is there: the game plays the trip after the outcome
+ * @param {Report} report
+ * @param {object} dp data possibilities
+ * @param {object} tp text possibilities
+ * @param {any} inp
+ */
+function checkArrivalNarration(report, dp, tp, inp) {
+	const names = Array.from(get(inp, "neighbours", [])).map(neighbour => String(get(neighbour, "name", ""))).filter(Boolean);
+	const found = entriesOf(dp).flatMap(([name, possibility]) => entriesOf(get(possibility, "outcomes", {}))
+		.filter(([outcome, x]) => {
+			if (!truthy(get(x, "mapTypesDestination")) && get(x, "goBackToPreviousMap") !== true && !truthy(get(x, "mapLink"))) {
+				return false;
+			}
+			const text = String(get(get(get(tp, name, {}), "outcomes", {}), outcome, ""));
+			return names.some(place => {
+				const match = new RegExp(`${ARRIVAL}((?:\\s+\\S+){0,4}?)\\s+${place.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu").exec(text);
+				return match !== null && !OUTSIDE.test(match[1]);
+			});
+		})
+		.map(([outcome]) => `${name}.${outcome}`));
+	if (found.length > 0) {
+		report.warnings.push(`${found.length} outcomes send the player to a neighbour but say he is already there: the game plays the trip after the outcome, tell the departure (vous continuez vers…, vous prenez la piste de…): ${found.join(", ")}`);
+	}
+}
+
 /**
  * Check the outcome ids of a possibility: same as the texts, numbered 0..n-1, and their count
  * @param {Report} report
@@ -701,6 +733,7 @@ function checkData(report, inp, out, game) {
 	checkKarmaOfPeople(report, dp, tp);
 	checkSameSpeciesPets(report, dp, tp, game.pets);
 	checkScentFinds(report, dp, tp);
+	checkArrivalNarration(report, dp, tp, inp);
 	checkIntroVariants(report, out, dp);
 	const fightingChoices = entriesOf(dp).filter(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).some(([, x]) => get(x, "fight") !== null));
 	if (fightingChoices.length > 1) {
