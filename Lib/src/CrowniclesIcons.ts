@@ -1581,6 +1581,20 @@ export const CrowniclesIcons: {
 			leave: "🚪",
 			separate: "🤝",
 			trophy: "🧌"
+		},
+		93: {
+			boast: "🦚",
+			end: {
+				0: "🪕",
+				1: "🎶",
+				2: "😂",
+				3: "🛡️",
+				4: "🐾",
+				5: "💸",
+				6: "📜"
+			},
+			pay: "🪙",
+			skip: "🚶"
 		}
 	},
 	mapTypes: {

@@ -6024,5 +6024,72 @@
         }
       }
     }
+  },
+  "93": {
+    "text": "Sur la grand-place de Claire de Ville, face à la Bourse, un jeune barde accorde son luth au milieu des passants. Pour quelques pièces, il met en chanson les exploits des voyageurs, et la foule s'arrête volontiers pour juger si le héros chanté ressemble à celui qui a payé. Il vous repère dans la foule et vous propose d'être son prochain héros.",
+    "introVariants": {
+      "ballad": "Sur la grand-place de Claire de Ville, face à la Bourse, un jeune barde accorde son luth au milieu des passants. Pour quelques pièces, il met en chanson les exploits des voyageurs, et la foule s'arrête volontiers pour juger si le héros chanté ressemble à celui qui a payé. Quand il vous repère dans la foule, il entonne la ballade que vous lui avez dictée sur vos exploits."
+    },
+    "possibilities": {
+      "pay": {
+        "text": "Payer pour une chanson.",
+        "outcomes": {
+          "0": "Contre quelques pièces, le barde vous pose deux ou trois questions, puis chante ce que vous lui avez dit, sans rien y ajouter. La chanson est honnête et un peu courte : la foule applaudit poliment, puis se disperse.",
+          "1": "Vous payez le barde, qui cherche longtemps une rime à votre nom sans en trouver. Il finit par le changer au milieu du refrain, et la foule acclame un héros qui ne vous ressemble qu'à moitié. Vous repartez en riant.",
+          "2": "Contre quelques pièces, le barde chante vos aventures si bien que la foule grossit autour de lui. Les pièces pleuvent dans son chapeau : ravi de sa recette, il vous rend les vôtres et partage le reste avec son héros du jour.",
+          "3": "Vous tendez quelques pièces au barde. Il vous dévisage, cherche un exploit à chanter et n'en trouve aucun : il chante donc la route qui vous attend et les dangers que vous n'avez pas encore croisés. Quelques passants bâillent et s'éloignent.",
+          "4": "Contre quelques pièces, le barde chante ce qu'on dit de vous à la Halte des Braves : quelques combats gagnés, une ou deux routes difficiles. Sa chanson en tire tout ce qu'elle peut, et la foule l'écoute jusqu'au bout.",
+          "5": "Vous payez le barde, qui n'a pas besoin de vos explications : on parle de vos campagnes à la Halte des Braves. Au premier refrain, des aventuriers sortis de l'auberge chantent avec lui, puis toute la place. Avant le soir, la chanson court les rues de la ville.",
+          "6": "Au premier couplet, la foule vous reconnaît : on parle encore de la saison où vous avez été le combattant le plus glorieux du royaume. Elle reprend votre nom en chœur et remplit le chapeau du barde, qui refuse vos pièces et partage la recette avec vous.",
+          "7": "Le barde ne connaît de vous que ce qu'on en raconte dans les auberges : vos larcins. Il les chante avec entrain contre vos pièces, et autour de vous, chacun serre sa bourse. Quand un garde de la cité s'approche pour écouter, vous jugez plus prudent de partir avant la fin.",
+          "8": "Le barde refuse vos pièces : dans les rues de Claire de Ville, on raconte déjà les voyageurs que vous avez tirés d'affaire. Pendant sa chanson, une marchande crie qu'elle en fait partie, et la foule vous applaudit.",
+          "9": "Contre quelques pièces, le barde chante vos aventures, mais il a surtout entendu parler du familier redoutable que vous avez dressé, et il lui consacre la moitié de la chanson. La foule réclame un couplet de plus sur la bête, et vous repartez un peu jaloux d'elle.",
+          "10": "Contre quelques pièces, le barde chante vos plats plutôt que vos combats : on vante votre cuisine jusqu'à la Halte des Braves. À la fin, l'aubergiste de la Halte, venu écouter, vous sert son poêlon des Braves en échange d'une de vos recettes.",
+          "11": "En voyant votre bourse rebondie, le barde découvre qu'une chanson digne de vous demande douze couplets, payés chacun. Vous les écoutez tous, plus longtemps que prévu, et la foule s'en va bien avant la fin.",
+          "12": "Vous n'avez que quelques pièces à tendre au barde : il vous chante un seul couplet, mais il y met tout son cœur, et les passants s'arrêtent pour l'écouter.",
+          "13": "Le barde refuse vos pièces : depuis qu'il chante votre ballade, son chapeau ne désemplit pas. Il vous la chante une fois de plus, et la foule la reprend en chœur en vous montrant du doigt."
+        }
+      },
+      "boast": {
+        "text": "Enjoliver vos exploits.",
+        "outcomes": {
+          "0": "Contre quelques pièces, vous dictez au barde des exploits que vous n'avez jamais accomplis. Il les chante avec tant d'emphase que personne n'y croit, pas même lui, et la foule applaudit surtout le musicien.",
+          "1": "Vous payez le barde et lui racontez votre combat contre un dragon. La foule écoute sa chanson bouche bée, jusqu'à ce qu'un enfant demande à voir la cicatrice que la bête vous aurait laissée. Vous montrez une égratignure, et toute la place éclate de rire.",
+          "2": "Contre quelques pièces, vous dictez au barde la bande de géants que vous auriez mise en fuite. Dans la foule, un aventurier de la Halte des Braves vous dévisage et éclate de rire : on ne revient pas d'une telle bataille sans une seule cicatrice. La place rit avec lui, et le barde garde vos pièces.",
+          "3": "Contre quelques pièces, vous ajoutez à vos vrais combats une bande de brigands mise en fuite à vous seul. La foule hésite, puis applaudit poliment : l'histoire est possible, sans plus. Le barde ne garde que les couplets qu'il croit.",
+          "4": "Contre quelques pièces, vous dictez au barde vos campagnes, en gonflant chaque bataille. Mais un vieil habitué de la Halte des Braves vous reconnaît et corrige le barde : vous en avez fait bien plus. La foule acclame et remplit le chapeau, dont le barde vous laisse une part. Votre ballade, plus belle encore que votre récit, devient sa préférée.",
+          "5": "Contre quelques pièces, vous vous vantez d'avoir été, une saison, le combattant le plus glorieux du royaume. La foule vous a déjà reconnu et sait que c'est vrai : personne ne trouve rien d'exagéré dans votre récit, et le barde le chante tel quel.",
+          "6": "Contre quelques pièces, vous vous attribuez la capture d'un chef de brigands du Bois Hurlant. Un employé du Bureau du Concours passe par là, le feuillet de la semaine sous le bras : on y lit les hauts faits consignés dans la Chronique. Il y trouve cette capture, sous le nom d'un autre, le dit tout haut, et la foule se disperse en riant.",
+          "7": "Contre quelques pièces, vous vous faites chanter en tueur de brigands. Mais un passant reconnaît en vous le voleur dont on parle dans les auberges et le crie à toute la place. Un garde de la cité vous prie de circuler : Claire de Ville n'aime pas qu'on trouble l'ordre.",
+          "8": "Vous payez le barde et commencez à lui dicter un combat contre un géant, mais il vous arrête : la foule connaît vos vrais services, et ils valent mieux que vos inventions. Vous renoncez à votre géant, et il chante vos vrais services à la place : vous écoutez, un peu gêné, des exploits que vous aviez oubliés.",
+          "9": "Contre quelques pièces, vous dictez au barde le monstre que vous auriez dompté, en désignant votre familier, qui gronde sur commande. La foule frissonne, puis croit tout le reste de votre récit.",
+          "10": "Pour mimer le géant que vous auriez terrassé, vous frappez du poing l'étal d'un marchand de fruits, qui s'effondre. La foule recule, convaincue, mais le marchand vous fait payer ses fruits écrasés en plus de la chanson.",
+          "11": "Vous voulez ajouter un couplet à la ballade que le barde chante sur vous, mais la foule la trouve déjà bien assez longue. Le barde, lassé lui aussi, la range pour de bon et en chante une autre."
+        }
+      },
+      "skip": {
+        "text": "Passer votre chemin.",
+        "outcomes": {
+          "0": "Vous laissez le barde à ses chansons et traversez la grand-place. Derrière vous, il chante déjà les exploits d'un autre voyageur, qui n'en a visiblement accompli aucun.",
+          "1": "En traversant la place, vous déposez quand même quelques pièces dans le chapeau du barde. Il vous remercie d'un accord joyeux, que vous entendez jusqu'au bout de la rue.",
+          "2": "Vous passez votre chemin, mais l'air du barde vous trotte dans la tête, et vous vous surprenez à le siffler en traversant la ville.",
+          "3": "Votre perroquet, lui, a retenu le refrain du barde. Il le répète à tue-tête pendant que vous traversez la place, et les passants se retournent sur vous en riant. Vous lui grattez la tête pour le faire taire, sans grand succès.",
+          "4": "Vous traversez la place quand le barde vous reconnaît : il change aussitôt de chanson et entonne celle des voleurs de Claire de Ville. Les passants se retournent sur vous, et vous pressez le pas.",
+          "5": "En vous voyant passer, le barde vous reconnaît et vous chante quelques couplets, pour rien. La foule s'écarte sur votre passage avec respect.",
+          "6": "Vous traversez la place sans vous arrêter. Derrière vous, le barde abandonne votre ballade au milieu d'un couplet : un voyageur plus généreux vient d'en payer une à sa propre gloire, et le barde range la vôtre pour de bon."
+        }
+      },
+      "end": {
+        "outcomes": {
+          "0": "Vous hésitez si longtemps que le barde décide pour vous : il improvise une épopée sur l'inconnu planté devant lui. La foule vous détaille de la tête aux pieds, compare, puis applaudit surtout l'imagination du musicien.",
+          "1": "Vous restez à écouter le barde chanter les exploits des autres voyageurs, plus longtemps que prévu, sans jamais vous décider à lui dicter les vôtres.",
+          "2": "Pendant que vous hésitez, le barde vous invente une victoire contre un géant. La foule regarde votre air perdu et vos bottes encore propres, et rit si fort que le barde finit par rire avec elle.",
+          "3": "Devant votre lourde armure, le barde vous prend pour un chevalier revenu de guerre et improvise le siège que vous auriez tenu seul. La foule n'a aucun doute : elle applaudit à tout rompre, et le barde partage avec vous les pièces de son chapeau.",
+          "4": "Le barde jette un regard inquiet à votre familier et improvise la chanson du monstre que vous auriez dompté. La foule, qui n'ose pas approcher la bête, croit chaque mot, et vous flattez votre familier pendant qu'on l'admire.",
+          "5": "Le barde remarque votre bourse rebondie et vous invente une naissance princière. Il tend ensuite son chapeau vers vous, et sous le regard de la foule, vous n'osez pas refuser.",
+          "6": "Le barde entonne votre ballade, et toute la place se tourne vers vous. Un jeune aventurier vous demande de raconter vous-même le combat du deuxième couplet. Vous bredouillez, et la foule, un peu déçue, retourne au barde."
+        }
+      }
+    }
   }
 }
