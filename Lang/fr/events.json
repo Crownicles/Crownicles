@@ -4279,8 +4279,8 @@
         "outcomes": {
           "0": "Plutôt qu'une bénédiction, vous lui demandez où vous reposer. Donia vous mène à un abri de branches et partage avec vous son repas et une bouteille de vin, que vous videz. Vous vous endormez aussitôt. À votre réveil, des heures plus tard, Donia est repartie.",
           "1": "Un peu déçue, Donia cueille une rose rouge et vous la confie comme porte-bonheur pour le Concours. Elle semble sûre que vous en prendrez soin. Vous la remerciez poliment et gardez la fleur pour lui faire plaisir, même si elle fanera bien avant la fin du voyage.",
-          "2": "Plutôt qu'une bénédiction, vous lui demandez où vous reposer. Avant même que Donia réponde, vous avez repéré un coin sec sous les racines d'un chêne. Elle vous y laisse une part de son repas et repart. Vous mangez tranquillement et vous reposez un moment avant de reprendre la route.",
-          "3": "Plutôt qu'une bénédiction, vous lui demandez de quoi vous restaurer. Donia vous propose du vin, mais vous gardez votre armure et refusez : on ne sait jamais, avec une inconnue. Elle hausse les épaules et partage quand même son pain et son fromage. Ce repas vous fait du bien.",
+          "2": "Vous lui proposez de vous bénir en chemin, pour ne pas vous attarder. Donia trottine à vos côtés en agitant son bâton, mais vous marchez trop vite pour elle : au bout de quelques pas, elle abandonne, essoufflée, et vous souhaite bonne route.",
+          "3": "Plutôt que de vous laisser bénir, vous lui proposez de bénir votre armure. Ravie, Donia frappe trois fois votre plastron de son bâton, de toutes ses forces. Le bâton est solide, mais votre armure aussi : vous ne sentez rien, et c'est Donia qui repart en se frottant le poignet.",
           "4": "Votre familier fascine Donia. Elle en oublie sa bénédiction et passe un long moment à l'observer en lui parlant à voix basse. Vous attendez qu'elle ait fini. Elle repart enfin, ravie, en vous souhaitant bonne route.",
           "5": "Vous lui demandez une bénédiction rapide, sans rituel. Un peu vexée, Donia vous tapote l'épaule de son bâton et repart sans se retourner."
         }
