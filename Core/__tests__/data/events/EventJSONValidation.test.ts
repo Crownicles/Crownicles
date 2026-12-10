@@ -52,6 +52,7 @@ describe("Event JSON Validation", () => {
 		"excludedPetTypeIds",
 		"petTags",
 		"petRarity",
+		"hasPet",
 		"validClassIds",
 		"cookingLevel",
 		"materials",
@@ -140,6 +141,28 @@ describe("Event JSON Validation", () => {
 						}
 						petTags.filter((tag: unknown) => !petTagsCarried.has(tag as string))
 							.forEach((tag: unknown) => invalidFields.push(`${possibilityKey}.outcomes.${outcomeKey}.requirements.petTags: no pet has the tag ${String(tag)}`));
+					});
+				});
+
+				expect(invalidFields).toEqual([]);
+			});
+
+			it("should give a pet only to a player who can take it", () => {
+				if (!eventData?.possibilities) return;
+
+				const invalidFields: string[] = [];
+				Object.entries(eventData.possibilities).forEach(([possibilityKey, possibility]: [string, any]) => {
+					Object.entries(possibility.outcomes ?? {}).forEach(([outcomeKey, outcome]: [string, any]) => {
+						const hasPet = outcome.requirements?.hasPet;
+						if (hasPet !== undefined && typeof hasPet !== "boolean") {
+							invalidFields.push(`${possibilityKey}.outcomes.${outcomeKey}.requirements.hasPet should be a boolean`);
+						}
+						if (!outcome.givePet && !outcome.randomPet) return;
+						// Without room for it, the pet would be lost: the player owns none, or there is room in the guild shelter
+						const canTakePet = hasPet === false || outcome.condition?.canAcceptPet === true || possibility.condition?.canAcceptPet === true;
+						if (!canTakePet) {
+							invalidFields.push(`${possibilityKey}.outcomes.${outcomeKey} gives a pet without "hasPet": false nor the canAcceptPet condition`);
+						}
 					});
 				});
 

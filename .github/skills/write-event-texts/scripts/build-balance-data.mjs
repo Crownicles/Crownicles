@@ -119,6 +119,7 @@ function toPlayer(row) {
 		armor: {
 			level: armor.itemLevel, enchantment: armor.enchantment
 		},
+		ownsPet: petTypeId !== null,
 		pet: petTypeId === null || row.away === "1"
 			? null
 			: {

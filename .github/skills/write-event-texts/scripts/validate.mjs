@@ -36,7 +36,7 @@ const OUTCOME_KEYS = new Set([
 const FIGHT_CONSEQUENCE_KEYS = new Set(["money", "health", "experience", "effect", "lostTime", "randomItem"]);
 const REQ_RANGES = ["level", "karma", "health", "attack", "defense", "speed", "energyPercent", "money", "petRarity", "cookingLevel", "weaponLevel", "armorLevel"];
 const REQ_LISTS = ["validClassIds", "validPetTypeIds", "excludedPetTypeIds", "petTags", "weaponTags", "badges", "excludedIntroVariants", "traces", "excludedTraces"];
-const REQ_KEYS = new Set([...REQ_RANGES, ...REQ_LISTS, "campaignCurrentMissionId", "materials", "enchantment", "introVariant"]);
+const REQ_KEYS = new Set([...REQ_RANGES, ...REQ_LISTS, "campaignCurrentMissionId", "materials", "enchantment", "introVariant", "hasPet"]);
 const MATERIAL_FILTERS = new Set(["type", "rarity", "ids", "quantity"]);
 const MATERIAL_TYPES = new Set(["metal", "alloy", "nature", "spiritual", "magic", "leather", "rope", "poison", "explosive", "wood"]);
 const ENCHANT_TYPES = new Set(["damage", "health", "defense", "speed", "magic", "other"]);
@@ -247,6 +247,9 @@ function checkRequirementShapes(report, path, req) {
 	for (const key of difference(keysOf(req), REQ_KEYS)) {
 		report.errors.push(`${path}: unknown requirement ${key}`);
 	}
+	if (Object.hasOwn(req, "hasPet") && typeof req.hasPet !== "boolean") {
+		report.errors.push(`${path}: hasPet must be true or false`);
+	}
 	for (const key of REQ_RANGES.filter(rangeKey => get(req, rangeKey) !== null && isBadRange(req[rangeKey]))) {
 		report.errors.push(`${path}: bad range for ${key}`);
 	}
@@ -379,7 +382,7 @@ function checkOutcomeTravel(report, path, x, context) {
  * @param {Report} report
  * @param {string} path
  * @param {any} x outcome data
- * @param {{inp: any, neighbourTypes: Set<string>, pets: Map<number, unknown>, materials: Map<string, unknown>}} context
+ * @param {{inp: any, neighbourTypes: Set<string>, pets: Map<number, unknown>, materials: Map<string, unknown>, acceptsPet?: boolean}} context with acceptsPet when the possibility has the canAcceptPet condition
  * @returns {boolean} whether the outcome is conditional
  */
 function checkOutcome(report, path, x, context) {
@@ -390,6 +393,11 @@ function checkOutcome(report, path, x, context) {
 		report.errors.push(`${path}: useBed must be true and go with the sleeping effect (the player sleeps in a bed)`);
 	}
 	const req = getOrEmpty(x, "requirements");
+	// Without room for it, the given pet would be lost
+	const canTakePet = get(req, "hasPet", null) === false || get(getOrEmpty(x, "condition"), "canAcceptPet", false) === true || context.acceptsPet === true;
+	if ((truthy(get(x, "givePet")) || truthy(get(x, "randomPet"))) && !canTakePet) {
+		report.errors.push(`${path}: gives a pet without "hasPet": false (or the canAcceptPet condition): a player who already has one would lose it`);
+	}
 	if (truthy(req)) {
 		checkRequirementShapes(report, path, req);
 		checkRequirementReferences(report, path, req, context);
@@ -712,7 +720,8 @@ function checkData(report, inp, out, game) {
 		const fightTexts = get(get(tp, name, {}), "fights", {});
 		for (const [outcome, x] of entriesOf(outs)) {
 			counts.total++;
-			counts.conditional += checkOutcome(report, `data.${name}.${outcome}`, x, context) ? 1 : 0;
+			const acceptsPet = get(getOrEmpty(possibility, "condition"), "canAcceptPet", false) === true;
+			counts.conditional += checkOutcome(report, `data.${name}.${outcome}`, x, { ...context, acceptsPet }) ? 1 : 0;
 			checkOutcomeFight(report, `data.${name}.${outcome}`, x, get(fightTexts, outcome), game.monsters);
 		}
 		const unconditional = entriesOf(outs).filter(([, x]) => !isConditional(x)).length;

@@ -68,6 +68,12 @@ export type OutcomeRequirements = {
 	 */
 	petTags?: PetTag[];
 	petRarity?: OutcomeRange;
+
+	/**
+	 * Whether the player owns a pet, available or away on an expedition: false keeps the outcome for a player
+	 * who has none, and could adopt one (givePet)
+	 */
+	hasPet?: boolean;
 	validClassIds?: number[];
 
 	/**
@@ -211,6 +217,7 @@ function areStatRequirementsValid(
 	return rangeChecks.every(([range, value]) => isRangeValid(range, value))
 		&& (!req.energyPercent || isRangeValid(req.energyPercent, Math.floor(player.getRatioCumulativeEnergy(playerActiveObjects) * 100)))
 		&& isClassValid(req.validClassIds, player.class)
+		&& isPetOwnershipValid(req.hasPet, player)
 		&& isEnchantmentValid(req.enchantment, playerActiveObjects)
 		&& (!req.weaponTags || req.weaponTags.some(tag => playerActiveObjects.weapon?.item.tags?.includes(tag)));
 }
@@ -250,6 +257,15 @@ function isClassValid(validClassIds: number[] | undefined, playerClass: number):
 		return true;
 	}
 	return validClassIds.includes(playerClass);
+}
+
+/**
+ * Check whether the player owns a pet as required, wherever the pet is (an expedition does not take it away)
+ * @param hasPet - Whether the player must own a pet (true) or none (false)
+ * @param player - The player to check
+ */
+function isPetOwnershipValid(hasPet: boolean | undefined, player: Player): boolean {
+	return hasPet === undefined || ((player.petId ?? null) !== null) === hasPet;
 }
 
 /**

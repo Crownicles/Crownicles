@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach, vi } from "vitest";
+import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { getValidOutcomesForPlayer, PossibilityOutcome } from "../../../src/data/events/PossibilityOutcome";
 import { pickMaterialsToConsume } from "../../../src/data/events/OutcomeMaterials";
 import Player from "../../../src/core/database/game/models/Player";
@@ -392,6 +392,29 @@ describe("PossibilityOutcome Requirements", () => {
 			vi.mocked(PetExpeditions.getActiveExpeditionForPlayer).mockResolvedValue(null);
 			vi.mocked(PlayerTalismansManager.getOfPlayer).mockResolvedValue({ hasCloneTalisman: false } as any);
 			expect(await isValid({ validPetTypeIds: [58] })).toBe(true);
+		});
+	});
+
+	describe("Pet ownership", () => {
+		const isValid = async (hasPet: boolean): Promise<boolean> =>
+			(await getValidOutcomesForPlayer({ outcome: { requirements: { hasPet } } }, mockPlayer as Player)).length === 1;
+
+		afterEach(() => {
+			vi.mocked(PetExpeditions.getActiveExpeditionForPlayer).mockResolvedValue(null);
+		});
+
+		it("should keep an outcome without pet for a player who owns none", async () => {
+			mockPlayer = { ...mockPlayer, petId: null } as Partial<Player>;
+			expect(await isValid(false)).toBe(true);
+			expect(await isValid(true)).toBe(false);
+		});
+
+		it("should count a pet away on an expedition as owned, so the player cannot adopt another one", async () => {
+			vi.mocked(PetEntities.getById).mockResolvedValue({ typeId: 58 } as any);
+			vi.mocked(PetExpeditions.getActiveExpeditionForPlayer).mockResolvedValue({ id: 1 } as any);
+			vi.mocked(PlayerTalismansManager.getOfPlayer).mockResolvedValue({ hasCloneTalisman: false } as any);
+			expect(await isValid(true)).toBe(true);
+			expect(await isValid(false)).toBe(false);
 		});
 	});
 

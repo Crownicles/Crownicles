@@ -148,7 +148,14 @@ function isEnchantmentValid(requirement, profile) {
 	});
 }
 
-function isPetValid(req, pet) {
+/**
+ * Whether the pet requirements accept the profile's pet. A profile measured before ownsPet was recorded owns a pet
+ * when one is available: a pet away on an expedition counts as none there.
+ */
+function isPetValid(req, pet, ownsPet = pet !== null) {
+	if (req.hasPet !== undefined && ownsPet !== req.hasPet) {
+		return false;
+	}
 	if (req.validPetTypeIds && !(pet && req.validPetTypeIds.includes(pet.typeId))) {
 		return false;
 	}
@@ -189,7 +196,7 @@ export function isOutcomeValidForProfile(outcome, profile, materials) {
 		// A balance profile carries no trace, of the event or of another one
 		&& req.introVariant === undefined
 		&& req.traces === undefined
-		&& isPetValid(req, profile.pet)
+		&& isPetValid(req, profile.pet, profile.ownsPet ?? profile.pet !== null)
 		&& (!req.materials || isRangeValid(req.materials.quantity ?? { min: 1 }, materialCount(profile, req.materials, materials)))
 		&& (!req.badges || req.badges.some(badge => profile.badges.includes(badge)));
 }

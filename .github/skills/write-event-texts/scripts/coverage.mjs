@@ -6,6 +6,9 @@ import {
 } from "./python.mjs";
 import { keysOf } from "./common.mjs";
 
+
+// The pet profile of a player whose pet is away on an expedition
+const PET_AWAY = "away";
 /**
  * Requirements of each outcome, the consumed materials counting as a material requirement
  * @param {any[]} outs
@@ -80,6 +83,8 @@ function coverageDimensions(reqs, pets) {
 	const listedPets = [...new Set([...reqs.flatMap(r => [...get(r, "validPetTypeIds", []), ...get(r, "excludedPetTypeIds", [])]), ...taggedPets])].sort(byNumber);
 	const petProfiles = [
 		null,
+		// A pet away on an expedition is owned (hasPet) but takes no part in the event
+		...(reqs.some(r => Object.hasOwn(r, "hasPet")) ? [PET_AWAY] : []),
 		...listedPets.filter(id => pets.has(id)).map(id => [id, pets.get(id).rarity]),
 		...boundaryValues(reqs, "petRarity", [1, 8]).filter(rarity => rarity >= 1 && rarity <= 8)
 			.map(rarity => [-1, rarity])
@@ -192,6 +197,16 @@ function isPetTypeCovered(r, pet) {
 }
 
 /**
+ * Whether the pet ownership requirement accepts the profile: a pet away on an expedition is owned
+ * @param {object} r requirements
+ * @param {[number, number] | string | null} pet type and rarity, PET_AWAY on an expedition, null without pet
+ * @returns {boolean}
+ */
+function isPetOwnershipCovered(r, pet) {
+	return !Object.hasOwn(r, "hasPet") || (pet !== null) === r.hasPet;
+}
+
+/**
  * Whether the pet tag requirement accepts the pet of the profile (a pet known only by its rarity has no tag)
  * @param {object} r requirements
  * @param {[number, number] | null} pet type and rarity, null without pet
@@ -227,14 +242,16 @@ function isPetRarityCovered(r, pet) {
  * @returns {boolean}
  */
 function isProfileCovered(r, profile, pets) {
+	const availablePet = profile.pet === PET_AWAY ? null : profile.pet;
 	return areLevelsCovered(r, profile)
 		&& areBelongingsCovered(r, profile)
 		&& areTracesCovered(r, profile)
 		&& areStatsCovered(r, profile)
 		&& isClassCovered(r, profile.class)
-		&& isPetTypeCovered(r, profile.pet)
-		&& isPetRarityCovered(r, profile.pet)
-		&& isPetTagCovered(r, profile.pet, pets)
+		&& isPetOwnershipCovered(r, profile.pet)
+		&& isPetTypeCovered(r, availablePet)
+		&& isPetRarityCovered(r, availablePet)
+		&& isPetTagCovered(r, availablePet, pets)
 		&& !Object.hasOwn(r, "campaignCurrentMissionId");
 }
 
@@ -246,7 +263,7 @@ function isProfileCovered(r, profile, pets) {
  */
 function uncoveredProfileError(name, profile) {
 	const { pet } = profile;
-	return `${name}: no valid outcome for level=${profile.level} karma=${profile.karma} health=${profile.health} attack=${profile.attack} defense=${profile.defense} speed=${profile.speed} money=${profile.money} class=${profile.class} pet=${pet === null ? "None" : `(${pet[0]}, ${pet[1]})`}`
+	return `${name}: no valid outcome for level=${profile.level} karma=${profile.karma} health=${profile.health} attack=${profile.attack} defense=${profile.defense} speed=${profile.speed} money=${profile.money} class=${profile.class} pet=${pet === null ? "None" : pet === PET_AWAY ? "away" : `(${pet[0]}, ${pet[1]})`}`
 		+ ` cooking=${profile.cooking} weaponLevel=${profile.weaponLevel} armorLevel=${profile.armorLevel} energy=${profile.energyPercent}% materials=${profile.hasMaterials ? "oui" : "aucun"} enchantment=${profile.hasEnchantment ? "oui" : "aucun"} bed=${profile.bedAvailable ? "libre" : "en recharge"}`
 		+ ` trace=${profile.hasIntroVariant ? "oui" : "aucune"}`
 		+ keysOf(profile).filter(key => key.startsWith(TRACE_DIMENSION))

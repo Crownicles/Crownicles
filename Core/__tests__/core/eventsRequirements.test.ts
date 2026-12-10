@@ -21,6 +21,7 @@ interface OutcomeRequirements {
 	weaponLevel?: Range;
 	armorLevel?: Range;
 	petRarity?: Range;
+	hasPet?: boolean;
 	validClassIds?: number[];
 	validPetTypeIds?: number[];
 	excludedPetTypeIds?: number[];
@@ -128,19 +129,25 @@ function buildDimensions(outcomes: Outcome[]): Dimension[] {
 			}
 		}
 	}
-	type PetProfile = { type: number; rarity: number; tags: string[] } | null;
+	// A pet away on an expedition is owned (hasPet) but takes no part in the event: it matches no other pet condition
+	type PetProfile = { type: number; rarity: number; tags: string[] } | 'away' | null;
+	const asksOwnership = outcomes.some(o => o.requirements?.hasPet !== undefined);
 	const pets: PetProfile[] = [
 		null,
+		...(asksOwnership ? ['away' as const] : []),
 		...petTypes.map(type => ({ type, rarity: PETS[type]?.rarity ?? 0, tags: PETS[type]?.tags ?? [] })),
 		...[...rarities].filter(r => r >= 1).map(rarity => ({ type: -1, rarity, tags: [] }))
 	];
 	dimensions.push({
 		name: 'pet',
 		values: pets,
-		constrains: o => o.requirements?.validPetTypeIds !== undefined || o.requirements?.excludedPetTypeIds !== undefined || o.requirements?.petRarity !== undefined || o.requirements?.petTags !== undefined,
+		constrains: o => o.requirements?.validPetTypeIds !== undefined || o.requirements?.excludedPetTypeIds !== undefined || o.requirements?.petRarity !== undefined || o.requirements?.petTags !== undefined || o.requirements?.hasPet !== undefined,
 		accepts: (o, value) => {
-			const pet = value as PetProfile;
 			const req = o.requirements;
+			if (req?.hasPet !== undefined && (value !== null) !== req.hasPet) {
+				return false;
+			}
+			const pet = value === 'away' ? null : value as PetProfile & object | null;
 			if (req?.validPetTypeIds && (!pet || !req.validPetTypeIds.includes(pet.type))) {
 				return false;
 			}
