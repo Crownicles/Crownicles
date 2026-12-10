@@ -12,7 +12,9 @@
  * - its mechanics in Core/resources/events/<id>.json,
  * - the emoji of its new possibilities and new "end" outcomes in Lib/src/CrowniclesIcons.ts.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+	existsSync, readdirSync, readFileSync, writeFileSync
+} from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import {
@@ -20,12 +22,13 @@ import {
 } from "./common.mjs";
 
 /**
- * Rewrite a JSON file with the indentation and the trailing newline it already has
+ * Rewrite a JSON file with the indentation and the trailing newline it already has, or those of the template for a new file
  * @param {string} path
  * @param {unknown} data
+ * @param {string} template file whose layout a new file copies
  */
-function writeJson(path, data) {
-	const raw = readFileSync(path, "utf8");
+function writeJson(path, data, template = path) {
+	const raw = readFileSync(existsSync(path) ? path : template, "utf8");
 	const indent = raw.match(/\n([ \t]+)[^\t\n\v\f\r\x1c-\x1f \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/u)[1];
 	writeFileSync(path, stringifyJson(data, indent.includes("\t") ? "\t" : indent.length) + (raw.endsWith("\n") ? "\n" : ""));
 }
@@ -116,12 +119,54 @@ function parseIcons(block) {
  */
 function updateIcons(path, eventId, newIcons, possibilities) {
 	const lines = readFileSync(path, "utf8").split("\n");
+	insertMissingEventIconsBlock(lines, path, eventId);
 	const { head, tail } = findEventIconsBlock(lines, path, eventId);
 	const icons = dropRemovedIcons(mergeIcons(parseIcons(lines.slice(head, tail + 1)), newIcons), possibilities);
 	const block = iconsBlock(eventId, icons);
 	block[block.length - 1] += lines[tail].endsWith(",") ? "," : "";
 	lines.splice(head, tail + 1 - head, ...block);
 	writeFileSync(path, lines.join("\n"));
+}
+
+/**
+ * Index of the line that opens the big events in CrowniclesIcons.ts
+ * @param {string[]} lines
+ * @param {string} path
+ * @returns {number}
+ */
+function bigEventsStart(lines, path) {
+	// The second "events: {" block holds the big events (the first one is the type declaration)
+	const start = lines.flatMap((line, i) => (line === "\tevents: {" ? [i] : []))[1];
+	if (start === undefined) {
+		throw new Error(`no big events in ${path}`);
+	}
+	return start;
+}
+
+/**
+ * Add an empty emoji block for a new big event, in the order of the file (the ids sort as strings)
+ * @param {string[]} lines
+ * @param {string} path
+ * @param {string} eventId
+ */
+function insertMissingEventIconsBlock(lines, path, eventId) {
+	const start = bigEventsStart(lines, path);
+	const end = lines.findIndex((line, i) => i > start && /^\t\},?$/u.test(line));
+	const heads = lines.flatMap((line, i) => {
+		const match = i > start && i < end ? (/^\t\t(\p{Nd}+): \{$/u).exec(line) : null;
+		return match ? [{ id: match[1], line: i }] : [];
+	});
+	if (heads.some(block => block.id === eventId)) {
+		return;
+	}
+	const next = heads.find(block => block.id > eventId);
+	if (next) {
+		lines.splice(next.line, 0, `\t\t${eventId}: {`, "\t\t},");
+		return;
+	}
+	// The new block comes last: the block before it now needs a comma
+	lines[end - 1] += ",";
+	lines.splice(end, 0, `\t\t${eventId}: {`, "\t\t}");
 }
 
 /**
@@ -132,10 +177,9 @@ function updateIcons(path, eventId, newIcons, possibilities) {
  * @returns {{head: number, tail: number}} first and last line of the block
  */
 function findEventIconsBlock(lines, path, eventId) {
-	// The second "events: {" block holds the big events (the first one is the type declaration)
-	const start = lines.flatMap((line, i) => (line === "\tevents: {" ? [i] : []))[1];
+	const start = bigEventsStart(lines, path);
 	const head = lines.findIndex((line, i) => i >= start && line === `\t\t${eventId}: {`);
-	if (start === undefined || head === -1) {
+	if (head === -1) {
 		throw new Error(`event ${eventId} not found in the big events of ${path}`);
 	}
 	return {
@@ -201,7 +245,8 @@ function main(argv) {
 	for (const eventId of ids) {
 		const out = readJson(join(outDirectory, `${eventId}.json`));
 		setKey(lang, eventId, langEntry(out));
-		writeJson(join(REPO_ROOT, `Core/resources/events/${eventId}.json`), ordered([["possibilities", out.data.possibilities], ["triggers", out.data.triggers]]));
+		// A new event copies the layout of the first one
+		writeJson(join(REPO_ROOT, `Core/resources/events/${eventId}.json`), ordered([["possibilities", out.data.possibilities], ["triggers", out.data.triggers]]), join(REPO_ROOT, "Core/resources/events/1.json"));
 		updateIcons(join(REPO_ROOT, "Lib/src/CrowniclesIcons.ts"), eventId, out.icons || {}, out.data.possibilities);
 		console.log(`${eventId}: applied`);
 	}

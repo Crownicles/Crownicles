@@ -126,6 +126,16 @@
           "effect": "hurt",
           "health": -35,
           "money": -250
+        },
+        "11": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 91,
+                "introVariant": "knottedRope"
+              }
+            ]
+          }
         }
       }
     },

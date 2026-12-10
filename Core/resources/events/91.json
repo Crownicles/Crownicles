@@ -1,0 +1,451 @@
+{
+  "possibilities": {
+    "end": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -60,
+          "effect": "occupied",
+          "lostTime": 30,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "1": {
+          "effect": "occupied",
+          "lostTime": 180
+        },
+        "2": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -60,
+          "health": 10,
+          "effect": "occupied",
+          "lostTime": 20,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "petTags": [
+              "diver"
+            ]
+          },
+          "petLove": 1
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": 60,
+          "karma": -5
+        },
+        "5": {
+          "requirements": {
+            "introVariant": "knottedRope"
+          },
+          "removeIntroVariant": true,
+          "money": -60,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 40
+        }
+      }
+    },
+    "force": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "level": {
+              "min": 20,
+              "max": 79
+            },
+            "energyPercent": {
+              "min": 40
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "fight": {
+            "monster": "bandit",
+            "level": 45,
+            "won": {
+              "money": 150,
+              "experience": 36
+            },
+            "lost": {
+              "money": -150,
+              "health": -15
+            }
+          }
+        },
+        "1": {
+          "requirements": {
+            "level": {
+              "min": 80
+            },
+            "energyPercent": {
+              "min": 40
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "fight": {
+            "monster": "bandit",
+            "level": 110,
+            "won": {
+              "money": 400,
+              "experience": 88,
+              "randomItem": {}
+            },
+            "lost": {
+              "money": -300,
+              "health": -20
+            }
+          }
+        },
+        "2": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "health": -30,
+          "effect": "hurt",
+          "money": -150
+        },
+        "3": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -120,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "attack": {
+              "max": 440
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "health": -10,
+          "effect": "freezing",
+          "karma": 1
+        },
+        "5": {
+          "requirements": {
+            "attack": {
+              "min": 441,
+              "max": 699
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -70,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "karma": 2,
+          "introVariant": "knottedRope"
+        },
+        "7": {
+          "requirements": {
+            "introVariant": "knottedRope"
+          }
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "knottedRope"
+          }
+        }
+      }
+    },
+    "pay": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -60,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -60,
+          "effect": "freezing",
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -30,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -250,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "money": {
+              "max": 5000
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -20,
+          "effect": "occupied",
+          "lostTime": 20,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "money": {
+              "max": 5000
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "consumeMaterials": {
+            "type": "metal",
+            "quantity": 1
+          }
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -15,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -150,
+          "karma": 5,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ],
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          }
+        },
+        "9": {
+          "requirements": {
+            "introVariant": "knottedRope"
+          }
+        },
+        "10": {
+          "requirements": {
+            "introVariant": "knottedRope"
+          },
+          "money": -60,
+          "tags": [
+            "moneyUsage"
+          ]
+        }
+      }
+    },
+    "sneak": {
+      "outcomes": {
+        "0": {},
+        "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -60,
+          "effect": "occupied",
+          "lostTime": 20,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "2": {
+          "requirements": {
+            "speed": {
+              "max": 135
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -120,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 120,
+              "max": 499
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "health": -8
+        },
+        "4": {
+          "requirements": {
+            "speed": {
+              "min": 500
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -100,
+          "effect": "occupied",
+          "lostTime": 20,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "mount"
+            ]
+          },
+          "petLove": 1
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "max": 30
+            },
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -60,
+          "effect": "freezing",
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "knottedRope"
+          },
+          "removeIntroVariant": true
+        },
+        "9": {
+          "money": 130
+        }
+      }
+    }
+  },
+  "triggers": [
+    {
+      "mapId": 18
+    }
+  ]
+}

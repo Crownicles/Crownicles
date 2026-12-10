@@ -122,7 +122,8 @@
           "7": "Au premier virage, vous repérez des silhouettes tapies dans les fourrés. Vous les prenez à revers et en capturez un avant que les autres ne s'enfuient. Vous le livrez aux soldats de Claire de Ville, qui vous versent la prime promise pour sa capture.",
           "8": "C'était un piège. Un brigand surgit des fourrés et vous barre la route, lame au clair, pendant que ses complices restent en retrait. Il en veut à votre bourse, et il compte bien se battre pour l'avoir.",
           "9": "C'était un piège. Le chef de la bande sort lui-même des fourrés et fait signe à ses hommes de reculer. Il a entendu parler de vous et tient à vous affronter seul, sous les yeux de toute la bande.",
-          "10": "C'était un piège. Des brigands surgissent des fourrés, mais vous êtes trop fatigué pour vous défendre. Ils vous rouent de coups, vident votre bourse et vous abandonnent au bord du chemin."
+          "10": "C'était un piège. Des brigands surgissent des fourrés, mais vous êtes trop fatigué pour vous défendre. Ils vous rouent de coups, vident votre bourse et vous abandonnent au bord du chemin.",
+          "11": "C'était un piège : des brigands surgissent des fourrés. Mais l'un d'eux vous reconnaît : c'est vous qui avez rompu la corde de leur péage, au gué de la Rivière Vacarme. La bande échange quelques regards, puis s'efface dans les fourrés sans un mot."
         },
         "fights": {
           "8": {
@@ -5142,6 +5143,80 @@
           "2": "Pendant que les deux camps se disputent, vous vous allongez dans une meule de foin et vous endormez au son des glouglous.",
           "3": "Votre dindon s'avance au milieu de la cour et lance un glouglou. Gros-Léon lui répond, et les deux volatiles se mettent à parader côte à côte. Charmée, la cour oublie sa querelle et vous offre un verre de cidre.",
           "4": "Pendant que la cour se dispute, vous vous glissez jusqu'au cellier et emportez un pichet de cidre. Personne ne remarque rien."
+        }
+      }
+    }
+  },
+  "91": {
+    "text": "Sur la Rivière Vacarme, les pluies ont gonflé le courant. Au gué de galets où vous comptiez traverser, une corde tendue entre deux pieux en barre l'entrée, et une bande de brigands descendus du Bois Hurlant monte la garde. Assis sur une pierre plate, leur chef réclame un péage à chaque voyageur, comme à chaque crue.",
+    "introVariants": {
+      "knottedRope": "Sur la Rivière Vacarme, les pluies ont gonflé le courant. Au gué de galets où vous comptiez traverser, une corde tendue entre deux pieux en barre l'entrée, et une bande de brigands descendus du Bois Hurlant monte la garde. Assis sur une pierre plate, leur chef réclame un péage à chaque voyageur, comme à chaque crue. En son milieu, la corde porte un gros nœud, là où vous l'aviez rompue."
+    },
+    "possibilities": {
+      "end": {
+        "outcomes": {
+          "0": "Vous restez sur la berge à regarder les voyageurs payer l'un après l'autre. Vous finissez par compter les pièces en même temps que le chef, de loin. Quand vous vous décidez enfin, vous payez comme tout le monde.",
+          "1": "Vous vous asseyez sur un rocher pour attendre que la crue baisse. Elle ne baisse pas. À la tombée du jour, la bande lève le camp, et vous traversez enfin le gué sans payer, dans le noir et l'eau froide.",
+          "2": "Pendant que vous hésitez, les brigands font griller sur la berge des poissons pêchés dans le gué. Le chef vous en tend un, pour le prix du passage, et vous le mangez assis sur une pierre avant de traverser.",
+          "3": "Pendant que vous hésitez, votre familier plonge dans la rivière, un peu en aval du gué, et remonte un poisson après l'autre, qu'il dépose sur les galets. Ravis, les brigands le regardent faire, et le chef vous laisse traverser sans payer, en échange du dîner. Vous félicitez votre familier en lui laissant le plus gros poisson.",
+          "4": "Le chef vous reconnaît, car il a entendu parler de vos larcins, et vous confie la corde le temps de manger. Vous encaissez à sa place le péage d'un marchand, et il vous laisse une part des pièces avant que vous traversiez.",
+          "5": "Pendant que vous hésitez, une autre bande du Bois Hurlant chasse celle qui tenait le gué. Les nouveaux venus jettent la vieille corde nouée à l'eau et en tendent une autre entre les pieux. Ils ne vous connaissent pas, et vous payez le péage comme tout le monde.",
+          "6": "Vous avez vu assez de crues pour savoir que ce gué n'est pas le seul. Vous remontez la berge jusqu'à un passage de gros rochers, où le courant reste fort mais praticable, et traversez sans croiser un seul brigand."
+        }
+      },
+      "force": {
+        "text": "Forcer le passage.",
+        "outcomes": {
+          "0": "Vous enjambez la corde et entrez dans le gué. Un brigand vous barre la route, de l'eau jusqu'aux cuisses, et tire un long couteau : personne ne traverse sans payer.",
+          "1": "Vous soulevez la corde et passez dessous. Le chef quitte sa pierre plate, tire une épée ébréchée et vient à votre rencontre dans le gué, sous les cris de sa bande.",
+          "2": "Vous enjambez la corde, mais la fatigue vous alourdit les jambes dans le courant. La bande vous rattrape sans peine, vous roue de coups au milieu du gué et vous vide les poches avant de vous renvoyer sur la rive que vous veniez de quitter.",
+          "3": "Vous enjambez la corde d'un air décidé. Le chef vous regarde faire, puis siffle : toute la bande se lève, les armes à la main. Vous jugez plus sage de reculer et de payer le péage, que le chef double pour votre insolence.",
+          "4": "Vous empoignez la corde pour l'arracher de son pieu, mais elle ne bouge pas d'un pouce. Un brigand vous pousse dans le courant d'un coup de pied, et vous regagnez la rive d'où vous veniez, trempé et grelottant.",
+          "5": "Vous tirez sur la corde de toutes vos forces. Elle se tend et grince, mais elle tient bon, et la bande éclate de rire. Le chef vous fait payer le péage, avec un supplément pour le spectacle.",
+          "6": "Vous empoignez la corde et tirez si fort qu'elle se rompt en son milieu. Les deux bouts retombent dans le courant. La bande hésite, puis s'écarte devant vous : aucun d'eux ne tient à être le premier. Vous traversez le gué sans payer, sous le regard furieux du chef.",
+          "7": "Au premier pas dans le gué, la bande vous reconnaît et s'écarte : personne n'a envie de voir sa corde rompue une seconde fois. Le chef fait mine de compter ses pièces pendant que vous traversez.",
+          "8": "Vous marchez droit sur la corde. Avant que vous l'ayez touchée, deux brigands se précipitent pour la dénouer et l'abaisser devant vous, sous les jurons du chef. Vous traversez sans payer."
+        },
+        "fights": {
+          "0": {
+            "won": "Le brigand finit dans le courant, qui l'emporte jusqu'aux rochers. Ses compagnons vous laissent passer, et vous ramassez au passage les pièces du péage restées sur la pierre plate.",
+            "lost": "Le brigand vous renvoie sur la berge d'un coup d'épaule. La bande vous fait payer le péage, et de quoi soigner son homme, avant de vous laisser traverser en boitant."
+          },
+          "1": {
+            "won": "Le chef recule pas à pas jusqu'à la berge, puis jette son épée dans les galets. Pour sauver la face devant sa bande, il vous abandonne la recette de la journée, avec un objet qu'un marchand avait laissé en gage, et vous regarde traverser.",
+            "lost": "Le chef vous fait tomber dans le courant et vous y maintient le temps de vider vos poches. Vous regagnez la berge trempé, à bout de souffle, et ne traversez qu'une fois la bande lassée de vous."
+          }
+        }
+      },
+      "pay": {
+        "text": "Payer le péage.",
+        "outcomes": {
+          "0": "Vous déposez quelques pièces sur la pierre plate. Le chef les compte une à une, puis fait signe à ses hommes d'abaisser la corde. Vous traversez le gué de l'eau jusqu'aux genoux, sous leurs regards moqueurs.",
+          "1": "Vous payez le péage, mais au moment où vous entrez dans le gué, un brigand vous pousse pour rire, et vous perdez pied dans le courant. Vous atteignez l'autre rive trempé et grelottant, poursuivi par les rires de la bande.",
+          "2": "Habitué des routes, vous faites remarquer au chef que la crue aura baissé demain et que vous pouvez attendre. Il grommelle, mais il préfère une petite somme tout de suite à rien du tout, et baisse son prix de moitié.",
+          "3": "Le chef détaille vos habits de prix, puis appelle deux de ses hommes : un voyageur de votre rang traverse porté sur leurs épaules, les pieds au sec, et le service se paie. Vous n'avez pas vraiment le choix, et vous arrivez sur l'autre rive la bourse bien plus légère.",
+          "4": "Vous retournez votre bourse presque vide sur la pierre plate. Le chef empoche les quelques pièces qui en tombent et vous fait payer le reste en travail : vous aidez ses hommes à retendre la corde entre les pieux avant de traverser.",
+          "5": "Votre bourse est presque vide, mais le chef lorgne votre sac. Il accepte en guise de péage un morceau de métal, qu'il soupèse en connaisseur avant de faire abaisser la corde.",
+          "6": "Le chef vous reconnaît : on parle de vos larcins jusqu'au Bois Hurlant. Il vous fait le prix des amis, quelques pièces à peine, et vous propose même de tenir la corde avec eux à la prochaine crue. Vous déclinez et traversez.",
+          "7": "Sur la berge, une famille de paysans n'a pas de quoi payer et n'ose pas traverser ailleurs. Vous réglez son péage avec le vôtre. Surpris, le chef compte les pièces deux fois avant d'abaisser la corde, et les paysans vous remercient de l'autre côté.",
+          "8": "Pendant que vous sortez votre bourse, votre familier s'avance au bord de l'eau et fixe la bande. Les brigands reculent d'un pas, et le chef décide, tout bien réfléchi, que vous avez déjà payé. Vous traversez sans débourser une pièce.",
+          "9": "Le chef vous reconnaît avant même que vous ayez sorti votre bourse : il n'a pas oublié qui a rompu sa corde. Il refuse vos pièces, fait abaisser la corde en hâte et vous regarde traverser sans un mot.",
+          "10": "Le chef vous reconnaît et empoche vos pièces sans un mot. Puis il vous fait escorter par deux de ses hommes jusqu'à l'autre rive, chacun à un bout de la corde, pour être sûr que vous n'y toucherez pas."
+        }
+      },
+      "sneak": {
+        "text": "Passer en douce.",
+        "outcomes": {
+          "0": "Vous attendez qu'un charretier paie son passage, puis vous vous glissez dans le gué derrière sa charrette. Personne ne remarque un voyageur de plus dans les éclaboussures, et vous atteignez l'autre rive sans avoir payé.",
+          "1": "Vous descendez la berge loin de la corde, là où personne ne garde la rivière. Mais hors du gué, le courant est bien trop fort : vous revenez sur vos pas et payez le péage, sous les moqueries de la bande.",
+          "2": "Vous vous glissez sous la corde, mais les galets roulent sous vos pieds, et vous avancez trop lentement. Deux brigands vous rattrapent au milieu du gué et vous font payer le double, pour la peine.",
+          "3": "Vous vous glissez sous la corde et traversez le gué en courant. Un brigand vous lance une pierre, qui vous atteint à l'épaule, mais vous gagnez l'autre rive et filez sans payer.",
+          "4": "Vous vous baissez sous la corde et traversez le gué en quelques enjambées, avant que la bande ait seulement relevé la tête. Sur l'autre rive, vous les entendez encore se disputer pour savoir qui devait surveiller.",
+          "5": "Vous vous glissez sous la corde, mais au milieu du gué, le poids de votre lourde armure coince vos pieds entre les galets. Le temps de les dégager, la bande vous a rattrapé sans se presser, et le chef vous fait payer le péage, avec un supplément pour la peine de ses hommes.",
+          "6": "Vous montez sur le dos de votre familier, qui entre dans la rivière un peu plus bas, hors de portée de la corde. Il traverse le courant d'un pas sûr, et la bande n'a que le temps de vous crier des injures depuis la berge.",
+          "7": "Peu habitué à la ruse, vous vous approchez du gué sur la pointe des pieds, en pleine vue. Les brigands vous laissent vous baisser sous la corde, puis la tendent d'un coup sec : elle vous fauche les jambes, vous tombez dans le courant glacé, et vous payez quand même le péage en sortant.",
+          "8": "En approchant du gué, vous tombez sur une bagarre : d'autres brigands du Bois Hurlant sont venus prendre le gué à ceux qui le tenaient. Dans la mêlée, la vieille corde nouée est arrachée de ses pieux et emportée par le courant, et vous traversez sans que personne songe à vous faire payer.",
+          "9": "Vous vous glissez dans le gué derrière une charrette. Au fond de l'eau, des pièces tombées de la pierre plate brillent entre les galets, roulées là par le courant. Vous en ramassez une poignée au passage, avant d'atteindre l'autre rive sans avoir payé."
         }
       }
     }

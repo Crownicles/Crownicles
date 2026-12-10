@@ -175,7 +175,8 @@ export function checkTexts(report, out, orig) {
 	if (missing.size > 0) {
 		report.errors.push(`original possibilities removed: ${pyRepr([...missing].sort(byCodePoint))}`);
 	}
-	if (difference(keysOf(tp), keysOf(origPossibilities)).size > 2) {
+	// A new event has no original: all its possibilities are new
+	if (keysOf(origPossibilities).length > 0 && difference(keysOf(tp), keysOf(origPossibilities)).size > 2) {
 		report.warnings.push("more than 2 new possibilities");
 	}
 	for (const [name, possibility] of entriesOf(tp)) {

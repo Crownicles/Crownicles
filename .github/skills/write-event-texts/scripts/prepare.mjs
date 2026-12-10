@@ -3,8 +3,10 @@
  *
  * Usage:
  *   node prepare.mjs <event id> [--draft-ref <git ref>] [--model <name>] [--bible <path>] [--work <dir>]
+ *   node prepare.mjs <new event id> --new-on-map <map id> [--model <name>] [--bible <path>] [--work <dir>]
  *
  * original = the version of origin/develop, draft = the version at --draft-ref (a contributor's draft to rework), if given.
+ * A new event (--new-on-map) has no original: it triggers on the given map, and every possibility of the output is new.
  * An event triggered by map attributes (mapAttributes) gets every map carrying them: their names, descriptions, neighbours
  * and canon blocks when they are few, or no place at all when the event can trigger almost anywhere (continent1).
  * The canon block of the place comes from Annex A of the lore bible: --bible, or the file of the Crownicles/Tools repository.
@@ -183,18 +185,25 @@ async function main(argv) {
 			"draft-ref": { type: "string" },
 			"model": { type: "string", default: "" },
 			"bible": { type: "string" },
-			"work": { type: "string" }
+			"work": { type: "string" },
+			"new-on-map": { type: "string" }
 		}
 	});
-	if (positionals.length !== 1) {
+	const newOnMap = options["new-on-map"];
+	if (positionals.length !== 1 || (newOnMap && options["draft-ref"])) {
 		console.error("Usage: node prepare.mjs <event id> [--draft-ref <git ref>] [--model <name>] [--bible <path>] [--work <dir>]");
+		console.error("       node prepare.mjs <new event id> --new-on-map <map id> [--model <name>] [--bible <path>] [--work <dir>]");
 		return 2;
 	}
 	const [eventId] = positionals;
 	const draftRef = options["draft-ref"];
 
-	const devData = gitJson("origin/develop", `Core/resources/events/${eventId}.json`);
-	const devLang = need(gitJson("origin/develop", "Lang/fr/events.json"), eventId);
+	const { devData, devLang } = newOnMap
+		? { devData: { triggers: [{ mapId: Number(newOnMap) }], possibilities: {} }, devLang: { text: "", possibilities: {} } }
+		: {
+			devData: gitJson("origin/develop", `Core/resources/events/${eventId}.json`),
+			devLang: need(gitJson("origin/develop", "Lang/fr/events.json"), eventId)
+		};
 	const locations = readJson(join(REPO_ROOT, "Lang/fr/models.json")).map_locations;
 	const fields = placeFields(triggerMapIds(devData.triggers, eventId), locations, await readBible(options.bible));
 
