@@ -12,13 +12,8 @@
           "lostTime": 15
         },
         "1": {
-          "money": -20,
           "effect": "occupied",
-          "lostTime": 40,
-          "karma": 1,
-          "tags": [
-            "moneyUsage"
-          ]
+          "lostTime": 40
         },
         "2": {
           "requirements": {
