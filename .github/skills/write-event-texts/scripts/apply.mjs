@@ -49,6 +49,9 @@ function langEntry(out) {
 		if (possibility.fights) {
 			setKey(value, "fights", possibility.fights);
 		}
+		if (possibility.timeGains) {
+			setKey(value, "timeGains", possibility.timeGains);
+		}
 		setKey(possibilities, name, value);
 	}
 	return ordered([

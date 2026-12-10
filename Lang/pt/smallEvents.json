@@ -2875,5 +2875,8 @@
     "menu": [
       "\n\nAceitarás a sua oferta?"
     ]
+  },
+  "outcomeTimeGain": {
+    "story": "{{story}} Ganhou **{{timeDisplay}} {emote:unitValues.timeGain}** no seu caminho."
   }
 }

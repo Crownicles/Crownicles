@@ -503,6 +503,7 @@ export async function exportPlayerData(
 			lastActivityAt: player.lastActivityAt,
 			lastPetFree: player.lastPetFree,
 			nextEvent: player.nextEvent,
+			pendingTimeGain: player.pendingTimeGain,
 			lastMealAt: player.lastMealAt,
 			cookingLevel: player.cookingLevel,
 			cookingExperience: player.cookingExperience,

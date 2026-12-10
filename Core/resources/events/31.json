@@ -253,6 +253,7 @@
             "vi"
           ],
           "avoidPreviousMap": true,
+          "timeGain": 60,
           "karma": 1
         },
         "7": {

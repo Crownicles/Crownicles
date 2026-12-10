@@ -30,7 +30,8 @@
           "mapTypesDestination": [
             "ro"
           ],
-          "avoidPreviousMap": true
+          "avoidPreviousMap": true,
+          "timeGain": 60
         },
         "3": {
           "effect": "occupied",

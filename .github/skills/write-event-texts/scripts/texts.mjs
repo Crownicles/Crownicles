@@ -197,6 +197,9 @@ export function checkTexts(report, out, orig) {
 				checkText(report, `${name}.fights.${outcome}.${side}`, text, { ref: "" });
 			}
 		}
+		for (const [outcome, text] of entriesOf(get(possibility, "timeGains", {}))) {
+			checkText(report, `${name}.timeGains.${outcome}`, text, { ref: "" });
+		}
 	}
 }
 

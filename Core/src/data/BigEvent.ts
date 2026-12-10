@@ -83,6 +83,15 @@ export class BigEvent extends Data<number> {
 	}
 
 	/**
+	 * An outcome of the event, if the event still has it
+	 * @param possibilityId
+	 * @param outcomeId
+	 */
+	public getOutcome(possibilityId: string, outcomeId: string): PossibilityOutcome | undefined {
+		return this.possibilities[possibilityId]?.outcomes[outcomeId];
+	}
+
+	/**
 	 * The intro variants the outcomes of this event leave: its traces
 	 */
 	private getLeftIntroVariants(): Set<string> {

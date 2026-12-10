@@ -2890,5 +2890,8 @@
     "menu": [
       "\n\nAcceptez-vous son offre ?"
     ]
+  },
+  "outcomeTimeGain": {
+    "story": "{{story}} Vous avez gagné **{{timeDisplay}} {emote:unitValues.timeGain}** sur votre trajet."
   }
 }

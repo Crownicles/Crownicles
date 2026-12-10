@@ -1688,7 +1688,8 @@ export const CrowniclesIcons: {
 		petDropToken: "🪙",
 		altar: "⛩️",
 		farmer: "🧑‍🌾",
-		gardener: "🌱"
+		gardener: "🌱",
+		outcomeTimeGain: "⏩"
 	},
 	pets: {
 		0: {

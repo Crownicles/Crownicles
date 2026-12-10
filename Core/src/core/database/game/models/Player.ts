@@ -235,6 +235,12 @@ export class Player extends Model {
 
 	declare nextEvent: number | null;
 
+	/**
+	 * Big event outcome whose time gain the player gets on the trip it started (`<eventId>.<possibility>.<outcome>`):
+	 * the outcomeTimeGain small event tells it and applies it at the first report of that trip
+	 */
+	declare pendingTimeGain: string | null;
+
 	declare petId: number | null;
 
 	declare lastPetFree: Date;
@@ -2167,6 +2173,11 @@ export function initModel(sequelize: Sequelize): void {
 			defaultValue: PlayersConstants.PLAYER_DEFAULT_VALUES.GUILD_ID
 		},
 		nextEvent: { type: DataTypes.INTEGER },
+		pendingTimeGain: {
+			type: DataTypes.STRING(64), // eslint-disable-line new-cap
+			allowNull: true,
+			defaultValue: null
+		},
 		petId: { type: DataTypes.INTEGER },
 		lastPetFree: {
 			type: DataTypes.DATE,

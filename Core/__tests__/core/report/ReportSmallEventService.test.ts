@@ -14,7 +14,9 @@ vi.mock("../../../src/core/missions/MissionsController", () => ({
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", () => ({ withLockedPlayerAndMissionsSafe: vi.fn() }));
 
-import { executeSmallEvent } from "../../../src/core/report/ReportSmallEventService";
+import {
+	executeSmallEvent, getSmallEventToForce
+} from "../../../src/core/report/ReportSmallEventService";
 import { Player } from "../../../src/core/database/game/models/Player";
 import {
 	SmallEventDataController, SmallEventFuncs
@@ -249,5 +251,25 @@ describe("executeSmallEvent", () => {
 		expect(executed("guaranteed")).toBe(true);
 		expect(executed("random")).toBe(false);
 		expect(randInt).not.toHaveBeenCalled();
+	});
+});
+
+describe("getSmallEventToForce", () => {
+	const traveller = (pendingTimeGain: string | null): Player => ({ pendingTimeGain }) as Player;
+
+	it("tells the time gain of the outcome that started the trip at once, without the wait between two small events", () => {
+		expect(getSmallEventToForce(traveller("23.help.10"), null, true)).toBe(SmallEventConstants.OUTCOME_TIME_GAIN);
+	});
+
+	it("waits for the alteration of the player to end", () => {
+		expect(getSmallEventToForce(traveller("23.help.10"), null, false)).toBeNull();
+	});
+
+	it("lets the other small events wait their turn", () => {
+		expect(getSmallEventToForce(traveller(null), null, true)).toBeNull();
+	});
+
+	it("keeps the small event a test command forces", () => {
+		expect(getSmallEventToForce(traveller("23.help.10"), "winHealth", true)).toBe("winHealth");
 	});
 });

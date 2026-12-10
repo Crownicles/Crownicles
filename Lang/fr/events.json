@@ -998,11 +998,14 @@
           "7": "Votre familier pousse le chariot de tout son poids et l'arrache d'un coup à l'ornière, si brusquement que deux malles glissent de l'arrière. De surprise, les brigands lâchent leurs épées, qui tombent avec un claquement de bois. Ces comédiens calent l'essieu sur une pierre, la roue est rafistolée en un rien de temps, et leur chef vous paie de quelques pièces, un œil inquiet sur la bête.",
           "8": "Pendant que vous soulevez le chariot avec eux, votre familier surgit de derrière la bâche. Les brigands hurlent de terreur, puis leur chef se met à applaudir : sa troupe de comédiens cherchait justement une apparition pour son spectacle. La roue remise, il fait répéter à la créature une entrée en scène et vous paie pour la séance.",
           "9": "En soulevant le chariot avec eux, vous sentez leur chef vous dévisager. Il vous a reconnu : on raconte vos larcins jusque dans les auberges. Loin d'avoir peur, ce comédien déguisé en brigand vous paie pour apprendre à sa troupe l'allure d'un vrai détrousseur. La roue remise, vous leur montrez comment on barre un sentier, jusqu'à ce qu'ils vous fassent presque peur.",
-          "10": "Vous soulevez le chariot avec eux, le temps de rafistoler la roue. Leur chef, un comédien en costume de brigand, vous reconnaît : à la Halte des Braves, on raconte volontiers vos bonnes actions. Il tient à vous emmener, et vous faites la route allongé à l'arrière du chariot, entre les malles de costumes, jusqu'aux portes de Claire de Ville.",
+          "10": "Vous soulevez le chariot avec eux, le temps de rafistoler la roue. Leur chef, un comédien en costume de brigand, vous reconnaît : à la Halte des Braves, on raconte volontiers vos bonnes actions. La troupe se rend à Claire de Ville, et il tient à vous y emmener : vous montez à l'arrière du chariot, entre les malles de costumes.",
           "11": "Pendant que vous soulevez le chariot avec eux, les faux brigands, une troupe de comédiens, répètent leur spectacle pour se donner du courage. Quand le plus jeune oublie une réplique, votre perroquet, qui les a toutes retenues, la lui souffle d'une voix rauque. Toute la troupe éclate de rire, sauf l'intéressé, qui boude jusqu'à ce que la roue soit remise.",
           "12": "Vous empoignez le chariot et le soulevez d'un coup, si fort qu'il bascule de l'autre côté. Les malles s'ouvrent, et costumes, masques et fausses barbes s'éparpillent dans les feuilles. Vous aidez ces comédiens à tout ramasser sous leurs soupirs, avant de redresser le chariot pour la réparation.",
           "13": "En vous voyant approcher, le chef des faux brigands montre la bâche à sa troupe : le voyageur peint, c'est vous. Les comédiens vous acclament, puis soulèvent le chariot sous vos ordres, et la roue est vite rafistolée. Ils vous invitent ensuite à partager leur repas, assis sur les malles.",
           "14": "Pendant que la bande soulève le chariot, vous voyez que sa bâche colorée s'est fendue sur toute sa longueur. Vous la recousez à points serrés avec du fil de votre sac. Le chef de la bande ôte alors sa fausse barbe : ses brigands sont des comédiens, et cette bâche leur sert de décor. Ravi, il vous paie la couture comme un tailleur."
+        },
+        "timeGains": {
+          "10": "À l'arrière du chariot des comédiens, la troupe répète son spectacle, et le plus jeune essaie sur vous toutes ses fausses barbes. Mais le chariot cahote tant sur le sentier qu'au bout d'un moment, vous préférez en descendre et finir la route à pied."
         }
       },
       "skip": {
@@ -1570,6 +1573,9 @@
           "7": "Le chevalier s'arrête près de vous. Quand vous lui demandez comment ne pas vous perdre dans le Dédale, il devine que vous débutez sur les routes. Il prend un moment pour vous donner quelques conseils, puis fouille sa sacoche et vous tend un objet dont il n'a plus l'usage, avant de repartir au galop.",
           "8": "Vous levez le bras pour faire signe au chevalier, mais votre familier s'envole aussitôt et va se poser sur son casque. Le chevalier s'arrête net et tente de le chasser d'un revers de gantelet, puis éclate de rire. Il attend que vous ayez récupéré votre compagnon pour repartir au galop.",
           "9": "Le chevalier voit votre signe et s'arrête près de vous : sa gourde est vide, et il vous demande si vous avez de l'eau. Vous partagez la vôtre avec lui. Avant de repartir au galop, il vous remercie de quelques pièces."
+        },
+        "timeGains": {
+          "6": "Derrière le chevalier, vous filez au galop sur le chemin. Mais vous rebondissez à chaque foulée, et vous demandez bientôt à descendre. Le chevalier vous laisse au bord du chemin, et vous finissez la route à pied, le dos en compote."
         }
       }
     }
@@ -1953,6 +1959,9 @@
           "4": "L'apprenti du forgeron lâche son soufflet en vous voyant passer : votre allure de vétéran l'impressionne. Il vous suit jusqu'à la sortie du village en vous posant mille questions sur vos combats, et vous mettez un moment à vous en défaire.",
           "5": "En sortant du village, un gamin vous bouscule et s'excuse en riant. Un peu plus loin, votre bourse vous semble plus légère : il avait vu qu'elle était bien remplie.",
           "6": "Un gamin vous bouscule à la sortie du village, et vous sentez sa main dans votre bourse. Vous le rattrapez en trois enjambées. Penaud, il vous rend tout et file sans demander son reste."
+        },
+        "timeGains": {
+          "3": "Allongé sur les sacs de grain de la charrette, vous regardez défiler le chemin en écoutant le charretier siffloter. Au premier carrefour, il prend la direction de ses champs, et vous sautez à terre pour continuer à pied."
         }
       },
       "end": {
@@ -5544,6 +5553,9 @@
           "5": "Vous ramez vers le large quand un gros poisson jaillit de l'eau, passe par-dessus bord et retombe au fond de la barque, à vos pieds. Vous rentrez au ponton avec cette prise tombée du ciel et la faites griller sur la rive.",
           "6": "Vous détachez la barque et ramez vers le large, mais la brume se referme sur vous. Votre familier s'envole hors de la brume et tourne en criant au-dessus du ponton : vous ramez vers ses cris et le retrouvez sans peine. Vous remerciez votre familier d'une caresse.",
           "7": "Vous détachez la barque, et votre familier entre dans le lac pour vous suivre. Dès qu'il pose une patte sur la barque pour y monter, elle penche d'un coup, et vous voilà à l'eau à côté de lui. Vous regagnez le ponton, trempé, en le tirant derrière vous."
+        },
+        "timeGains": {
+          "2": "En remontant la Vacarme depuis l'embouchure, vous mesurez le détour que la barque vous a épargné : à pied, il vous aurait fallu faire tout le tour du lac."
         }
       },
       "cabin": {

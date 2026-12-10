@@ -59,7 +59,8 @@
           "health": 10,
           "mapTypesDestination": [
             "ro"
-          ]
+          ],
+          "timeGain": 40
         },
         "4": {
           "requirements": {

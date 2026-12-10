@@ -53,6 +53,7 @@ import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import PetEntity from "../database/game/models/PetEntity";
 import { getAvailablePetEntity } from "../../data/events/OutcomeRequirements";
 import { EventTraces } from "../../data/events/EventTraces";
+import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
 
 /**
  * Check all missions to check when you execute a big event
@@ -142,6 +143,33 @@ async function updateTagMissions(
 }
 
 /**
+ * Keep the time gain of the outcome for the trip it just started: the first report of that trip tells it (outcomeTimeGain
+ * small event). A trip that did not start (destination menu, death) never gets it
+ * @param lockedPlayer
+ * @param outcomeContext
+ */
+function keepTimeGainForTheTripUnderLock(
+	lockedPlayer: Locked<Player>,
+	outcomeContext: {
+		event: BigEvent;
+		possibility: PossibilityEntry;
+		randomOutcome: PossibilityOutcomeEntry;
+	}
+): void {
+	const {
+		event, possibility, randomOutcome
+	} = outcomeContext;
+	if (!randomOutcome[1].timeGain || !Maps.isTravelling(lockedPlayer) || Maps.isArrived(lockedPlayer, new Date())) {
+		return;
+	}
+	lockedPlayer.pendingTimeGain = buildPendingTimeGainKey({
+		eventId: event.id,
+		possibilityId: possibility[0],
+		outcomeId: randomOutcome[0]
+	});
+}
+
+/**
  * Body of the critical section: apply the outcome, persist the player,
  * log only after the row is durably saved. Runs under
  * `withLockedEntities([Player, PlayerMissionsInfo])`, plus the pet when the outcome changes its love points.
@@ -201,6 +229,9 @@ async function applyLockedOutcomeUnderLock(
 			allowStayInCity: destination.allowStayInCity,
 			forceStayInCity: destination.forceStayInCity
 		});
+	}
+	if (!isDead) {
+		keepTimeGainForTheTripUnderLock(lockedPlayer, outcomeContext);
 	}
 
 	await MissionsController.update(lockedPlayer, response, { missionId: "doReports" });

@@ -108,6 +108,7 @@ interface ExplorerRow {
 	keycloakId: string;
 	mapLinkId: number;
 	nextEvent: number | null;
+	pendingTimeGain?: string | null;
 	getCurrentTripDuration: () => number;
 	getDestinationId: () => number;
 	save: ReturnType<typeof vi.fn>;
@@ -140,7 +141,7 @@ function firstMapLink(): MapLink {
 
 type OutcomeDouble = {
 	condition?: object; tags?: string[]; forceLeaveCity?: boolean; forceStayInCity?: boolean; fight?: { monster: string; level: number };
-	introVariant?: string; removeIntroVariant?: boolean; requirements?: object;
+	introVariant?: string; removeIntroVariant?: boolean; requirements?: object; timeGain?: number;
 };
 
 function bigEvent(id: number, possibilities: Record<string, { outcomes: Record<string, OutcomeDouble>; tags?: string[] }>, tags?: string[]): BigEvent {
@@ -454,6 +455,22 @@ describe("doRandomBigEvent", () => {
 			expect(chooseDestination).toHaveBeenCalledWith(context, lockedRow, null, expect.any(Array), {
 				mainPacket: false, allowStayInCity: false, forceStayInCity: true
 			});
+		});
+
+		it("should keep the time gain of the outcome for the trip it just started, and only then", async () => {
+			const gaining = bigEvent(5, { north: { outcomes: { 1: { timeGain: 60 } } } });
+			vi.spyOn(Maps, "isTravelling").mockReturnValue(true);
+			const isArrived = vi.spyOn(Maps, "isArrived").mockReturnValue(false);
+			await startBigEvent(gaining);
+			await choose("north");
+			expect(lockedRow.pendingTimeGain).toBe("5.north.1");
+
+			// Without a trip started (destination menu), the player is still at the end of the previous one
+			lockedRow = explorerRow();
+			isArrived.mockReturnValue(true);
+			await startBigEvent(gaining);
+			await choose("north");
+			expect(lockedRow.pendingTimeGain).toBeUndefined();
 		});
 
 		it("should not choose a destination for a dead player, unless the outcome teleports it", async () => {

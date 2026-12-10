@@ -582,6 +582,13 @@ export interface PossibilityOutcome {
 	avoidPreviousMap?: boolean;
 
 	/**
+	 * Minutes the player gains on the trip the outcome starts (a lift, a shortcut): the outcomeTimeGain small event tells
+	 * it with the `timeGains.<outcome>` text of the possibility and applies it at the first report of that trip. The outcome
+	 * forces its destination, so that the trip starts right after it
+	 */
+	timeGain?: number;
+
+	/**
 	 * Force the player to stay in the city after the outcome: the destination
 	 * menu is skipped and the player enters the city directly, until they
 	 * explicitly leave via the report command. Ignored when a forced map link

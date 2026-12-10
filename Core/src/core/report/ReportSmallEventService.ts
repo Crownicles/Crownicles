@@ -192,6 +192,20 @@ async function runSmallEventUnderLock(
 }
 
 /**
+ * The small event to play now, whatever the wait between two small events: the one a test command forces, or the time
+ * gain of the big event outcome that started the trip, told at its first report once the player is free to move
+ * @param player
+ * @param forced - The small event a test command forces, if any
+ * @param currentEffectFinished - Whether the alteration of the player is over
+ */
+export function getSmallEventToForce(player: Player, forced: string | null, currentEffectFinished: boolean): string | null {
+	if (forced) {
+		return forced;
+	}
+	return player.pendingTimeGain && currentEffectFinished ? SmallEventConstants.OUTCOME_TIME_GAIN : null;
+}
+
+/**
  * Executes a small event
  */
 export async function executeSmallEvent(

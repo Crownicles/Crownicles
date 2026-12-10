@@ -276,6 +276,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"class",
 		"guildId",
 		"nextEvent",
+		"pendingTimeGain",
 		"lastPetFree",
 		"effectId",
 		"effectEndDate",

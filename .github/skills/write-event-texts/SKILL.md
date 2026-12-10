@@ -334,6 +334,7 @@ L'échelle est calée sur les 130 joueurs réguliers en production, c'est-à-dir
   - *Badges* : seulement ceux de la fiction, montrés comme le karma.
   - *Combats* : un choix par event au plus, un niveau fixe qui change selon l'adversaire, `energyPercent` `min` 40 et une issue « fatigué » `max` 39.
   - *Une issue qui laisse une trace* : `introVariant` change l'intro des visites suivantes jusqu'à ce qu'une issue la retire en jeu (`removeIntroVariant`, au moins une par trace), `requirements.introVariant` et `excludedIntroVariants` réservent ou masquent une issue selon la variante affichée. Un autre event peut lire la trace (`requirements.traces` et `excludedTraces`), sans jamais la poser ni la retirer : seul l'event qui la laisse la retire.
+- **Gain de temps.** Une issue où l'on emmène le joueur (une charrette, un cavalier, une barque qui coupe à travers le lac) peut lui faire gagner du temps sur le trajet qu'elle lance (`timeGain`, en minutes, au plus la moitié du trajet). Un small event le raconte au premier report de ce trajet, avec le texte `timeGains.<issue>` : la suite de la scène, puis le joueur qui continue à pied. L'issue raconte le départ, pas tout le trajet. Event 23 : la troupe de comédiens emmène le joueur vers Claire de Ville ; au report suivant, le chariot cahote tant qu'il en descend pour finir la route à pied (le propriétaire). Format et contraintes : `reference.md`, section « Gain de temps ».
 - **Karma.**
   - Il part de 0 et n'est pas encore en production.
   - Les seuils sont `min` 0, 50, 80 ou 100, et `max` -30 ou -50.

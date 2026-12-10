@@ -30,7 +30,7 @@ import {
 const OUTCOME_KEYS = new Set([
 	"condition", "requirements", "lostTime", "health", "karma", "effect", "money", "energy", "gems", "tokens", "bonusExperience",
 	"bonusPoints", "randomItem", "randomPet", "givePet", "oneshot", "nextEvent", "mapTypesDestination", "mapTypesExcludeDestination",
-	"mapLink", "goBackToPreviousMap", "avoidPreviousMap", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "fight", "useBed", "petLove",
+	"mapLink", "goBackToPreviousMap", "avoidPreviousMap", "timeGain", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "fight", "useBed", "petLove",
 	"introVariant", "removeIntroVariant"
 ]);
 const FIGHT_CONSEQUENCE_KEYS = new Set(["money", "health", "experience", "effect", "lostTime", "randomItem"]);
@@ -474,6 +474,48 @@ function checkOutcomeFight(report, path, x, texts, monsters) {
 	}
 }
 
+// A time gain leaves the player part of the trip to walk: at most this share of the shortest trip it can start
+const TIME_GAIN_MAX_TRIP_SHARE = 0.5;
+// Keys that keep the trip from starting right after the outcome, while the time gain is told at its first report
+const KEYS_DELAYING_THE_TRIP = ["fight", "forceStayInCity", "effect", "lostTime"];
+
+/**
+ * Check the time an outcome gains on the trip it starts: a forced destination, a trip that starts right away, at most
+ * half of it, and the text of the small event that tells it (possibility.timeGains.<outcome>)
+ * @param {Report} report
+ * @param {string} path
+ * @param {any} x outcome data
+ * @param {any} text the text of the small event (possibility.timeGains.<outcome>)
+ * @param {Record<string, {type: string, minutes: number}[]>} places neighbours of each place of the event
+ */
+function checkOutcomeTimeGain(report, path, x, text, places) {
+	const timeGain = get(x, "timeGain");
+	if (timeGain === null) {
+		if (text !== null) {
+			report.errors.push(`${path}: a timeGains text, but the outcome gains no time`);
+		}
+		return;
+	}
+	if (!Number.isInteger(timeGain) || timeGain < 1) {
+		report.errors.push(`${path}: timeGain must be a positive number of minutes`);
+	}
+	if (!truthy(get(x, "mapTypesDestination")) && !Object.hasOwn(x, "mapLink")) {
+		report.errors.push(`${path}: a time gain needs a forced destination (mapTypesDestination or mapLink), so that the trip starts right after the outcome`);
+	}
+	const delaying = KEYS_DELAYING_THE_TRIP.filter(key => Object.hasOwn(x, key));
+	if (delaying.length > 0) {
+		report.errors.push(`${path}: a time gain goes without ${delaying.join(", ")}: the trip must start right after the outcome`);
+	}
+	const types = get(x, "mapTypesDestination", []);
+	const trips = Object.values(places).flatMap(neighbours => neighbours.filter(neighbour => types.includes(neighbour.type)).map(neighbour => neighbour.minutes));
+	if (trips.length > 0 && timeGain > Math.min(...trips) * TIME_GAIN_MAX_TRIP_SHARE) {
+		report.errors.push(`${path}: timeGain ${timeGain} min, more than half of the shortest trip it can start (${Math.min(...trips)} min): the player walks part of the way`);
+	}
+	if (typeof text !== "string") {
+		report.errors.push(`${path}: a time gain needs the text timeGains.<outcome>, told by a small event at the first report of the trip`);
+	}
+}
+
 const STANDARD_TIER_BOUNDS = {
 	attack: [230, 231, 599, 600],
 	defense: [180, 181, 519, 520],
@@ -738,6 +780,7 @@ function checkData(report, inp, out, game) {
 			const acceptsPet = get(getOrEmpty(possibility, "condition"), "canAcceptPet", false) === true;
 			counts.conditional += checkOutcome(report, `data.${name}.${outcome}`, x, { ...context, acceptsPet }) ? 1 : 0;
 			checkOutcomeFight(report, `data.${name}.${outcome}`, x, get(fightTexts, outcome), game.monsters);
+			checkOutcomeTimeGain(report, `data.${name}.${outcome}`, x, get(get(get(tp, name, {}), "timeGains", {}), outcome), placesOf(inp));
 		}
 		const unconditional = entriesOf(outs).filter(([, x]) => !isConditional(x)).length;
 		if (unconditional > MAX_UNCONDITIONAL_OUTCOMES) {
@@ -779,6 +822,7 @@ function checkCharacterPlaces(report, out) {
 		for (const [, sides] of entriesOf(get(possibility, "fights", {}))) {
 			texts.push(...entriesOf(sides).map(([, text]) => text));
 		}
+		texts.push(...entriesOf(get(possibility, "timeGains", {})).map(([, text]) => text));
 	}
 	for (const character of CHARACTER_EXCLUDED_MAPS) {
 		if (character.mapIds.some(mapId => mapIds.has(mapId)) && texts.some(text => String(text).includes(character.name))) {

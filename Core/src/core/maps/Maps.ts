@@ -96,6 +96,9 @@ export class Maps {
 		player.startTravelDate = new Date(time);
 		player.insideCity = false;
 		player.cityArrivalDate = null;
+
+		// A time gain belongs to the trip its outcome started: a new trip drops the one never told
+		player.pendingTimeGain = null;
 		await player.save();
 
 		const destinationId = player.getDestinationId();
