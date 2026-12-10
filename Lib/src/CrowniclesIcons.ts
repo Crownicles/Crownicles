@@ -645,7 +645,7 @@ export const CrowniclesIcons: {
 				4: "😴"
 			},
 			restHere: "😴",
-			restTree: "🌳",
+			restTree: "🌴",
 			searchWater: "🔍"
 		},
 		3: {

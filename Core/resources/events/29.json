@@ -135,13 +135,7 @@
         "4": {
           "effect": "occupied",
           "lostTime": 20,
-          "health": 5,
-          "giveMaterials": {
-            "ids": [
-              64
-            ],
-            "quantity": 2
-          }
+          "health": 8
         },
         "5": {
           "requirements": {

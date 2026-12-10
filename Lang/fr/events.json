@@ -1341,7 +1341,7 @@
     }
   },
   "29": {
-    "text": "Sur La Dune, le vent chaud de la Vallée des Rois vous brûle le visage, et le sable renvoie la chaleur du soleil. Au milieu d'une montée, vos jambes deviennent lourdes, et vous devez vous arrêter. En contrebas, la mer scintille, et votre gourde est vide depuis longtemps. Un peu plus loin, au sommet d'une crête, un pin tordu par le vent offre la seule ombre en vue.",
+    "text": "Sur La Dune, le vent chaud de la Vallée des Rois vous brûle le visage, et le sable renvoie la chaleur du soleil. Au milieu d'une montée, vos jambes deviennent lourdes, et vous devez vous arrêter. En contrebas, la mer scintille, et votre gourde est vide depuis longtemps. Un peu plus loin, au sommet d'une crête, un palmier penché par le vent offre la seule ombre en vue.",
     "possibilities": {
       "end": {
         "outcomes": {
@@ -1368,14 +1368,14 @@
       "restTree": {
         "text": "S'abriter sous un arbre.",
         "outcomes": {
-          "0": "Vous vous traînez jusqu'au pin et vous vous adossez à son tronc, dans son ombre étroite. Vous vous y assoupissez un moment, et vous repartez les jambes plus légères.",
-          "1": "Arrivé au pin, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous vous lancez à sa poursuite, mais vous peinez dans le sable mou, et il disparaît derrière une crête. Vous revenez au pin, la bourse allégée.",
-          "2": "Arrivé au pin, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous le poursuivez dans le sable mou, assez vite pour l'inquiéter : pour vous ralentir, il jette derrière lui une partie de son butin, que vous ramassez dans ses traces.",
-          "3": "Arrivé au pin, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous le rattrapez en quelques foulées, avant la crête suivante, et l'empoignez par son sac. Il s'en dégage, vous jette vos pièces et s'enfuit vers la mer. Dans le sac, vous trouvez un objet, sans doute volé à un autre dormeur.",
-          "4": "Vous gagnez le pin. À son pied, des pommes de pin ouvertes par la chaleur ont lâché leurs pignons dans le sable. Assis à l'ombre, vous en croquez une poignée en reprenant des forces, puis vous en remplissez une poche pour la route.",
-          "5": "Sous le pin, un marchand de la Vallée des Rois somnole déjà contre le tronc, son ballot à ses pieds. Il ouvre les yeux à votre approche et vous reconnaît : on lui a raconté que vous portiez secours aux voyageurs en difficulté. Il vous fait une place à l'ombre et vous tend sa gourde. Vous le remerciez, et vous bavardez un moment avant de reprendre la route.",
-          "6": "Sous le pin, un marchand de la Vallée des Rois somnole déjà contre le tronc, son ballot à ses pieds. Il ouvre un œil et vous reconnaît : on l'a prévenu contre vos larcins. Il serre son ballot contre lui et va s'asseoir en plein soleil, plutôt que de partager l'ombre avec vous. Vous avez l'ombre pour vous seul, et vous vous y reposez un moment sous son regard noir.",
-          "7": "Votre familier vous devance sous le pin et s'affale de tout son long dans son ombre étroite. Il n'en laisse pas un coin pour vous, et rien ne le fait bouger. Vous attendez un long moment en plein soleil qu'il ait fini sa sieste."
+          "0": "Vous vous traînez jusqu'au palmier et vous vous adossez à son tronc, dans son ombre étroite. Vous vous y assoupissez un moment, et vous repartez les jambes plus légères.",
+          "1": "Arrivé au palmier, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous vous lancez à sa poursuite, mais vous peinez dans le sable mou, et il disparaît derrière une crête. Vous revenez au palmier, la bourse allégée.",
+          "2": "Arrivé au palmier, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous le poursuivez dans le sable mou, assez vite pour l'inquiéter : pour vous ralentir, il jette derrière lui une partie de son butin, que vous ramassez dans ses traces.",
+          "3": "Arrivé au palmier, vous vous endormez dans son ombre. Une main qui frôle votre ceinture vous réveille : un rôdeur détale entre les dunes, le poing plein de vos pièces. Vous le rattrapez en quelques foulées, avant la crête suivante, et l'empoignez par son sac. Il s'en dégage, vous jette vos pièces et s'enfuit vers la mer. Dans le sac, vous trouvez un objet, sans doute volé à un autre dormeur.",
+          "4": "Vous gagnez le palmier. À son pied, quelques noix de coco sont tombées dans le sable. Vous en cognez une contre le tronc jusqu'à la fendre, et vous buvez son lait à l'ombre en reprenant des forces.",
+          "5": "Sous le palmier, un marchand de la Vallée des Rois somnole déjà contre le tronc, son ballot à ses pieds. Il ouvre les yeux à votre approche et vous reconnaît : on lui a raconté que vous portiez secours aux voyageurs en difficulté. Il vous fait une place à l'ombre et vous tend sa gourde. Vous le remerciez, et vous bavardez un moment avant de reprendre la route.",
+          "6": "Sous le palmier, un marchand de la Vallée des Rois somnole déjà contre le tronc, son ballot à ses pieds. Il ouvre un œil et vous reconnaît : on l'a prévenu contre vos larcins. Il serre son ballot contre lui et va s'asseoir en plein soleil, plutôt que de partager l'ombre avec vous. Vous avez l'ombre pour vous seul, et vous vous y reposez un moment sous son regard noir.",
+          "7": "Votre familier vous devance sous le palmier et s'affale de tout son long dans son ombre étroite. Il n'en laisse pas un coin pour vous, et rien ne le fait bouger. Vous attendez un long moment en plein soleil qu'il ait fini sa sieste."
         }
       },
       "searchWater": {
