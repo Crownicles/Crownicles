@@ -141,6 +141,22 @@
               "max": -30
             }
           }
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          }
         }
       }
     },
@@ -176,57 +192,6 @@
           },
           "effect": "occupied",
           "lostTime": 5
-        }
-      }
-    },
-    "mock": {
-      "outcomes": {
-        "0": {
-          "health": -25,
-          "effect": "hurt",
-          "karma": -3
-        },
-        "1": {
-          "requirements": {
-            "level": {
-              "max": 30
-            }
-          },
-          "health": -10,
-          "effect": "sick",
-          "karma": -2
-        },
-        "2": {
-          "requirements": {
-            "attack": {
-              "min": 700
-            }
-          },
-          "health": -5,
-          "karma": -2
-        },
-        "3": {
-          "requirements": {
-            "speed": {
-              "min": 500
-            }
-          },
-          "effect": "occupied",
-          "lostTime": 15,
-          "karma": -2
-        },
-        "4": {
-          "requirements": {
-            "petTags": [
-              "keenNose"
-            ]
-          },
-          "effect": "occupied",
-          "lostTime": 10,
-          "karma": -2
-        },
-        "5": {
-          "karma": -1
         }
       }
     }

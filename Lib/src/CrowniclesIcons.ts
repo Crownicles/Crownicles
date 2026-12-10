@@ -1239,8 +1239,7 @@ export const CrowniclesIcons: {
 				1: "😶",
 				2: "🍃",
 				3: "🐾"
-			},
-			mock: "😏"
+			}
 		},
 		7: {
 			check: "🚪",

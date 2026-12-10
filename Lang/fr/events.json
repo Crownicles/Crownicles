@@ -4291,7 +4291,9 @@
           "0": "Vous déclinez poliment : vous préférez ne compter que sur vous-même. Un peu déçue, Donia hausse les épaules et repart entre les arbres en faisant tourner son bâton.",
           "1": "Vous refusez avec un sourire gêné. Donia vous dévisage un instant, puis cueille une feuille de fougère et vous la glisse dans la main, en guise de bénédiction quand même. Vous la gardez pour lui faire plaisir et reprenez la route.",
           "2": "Vous refusez, mais Donia ne se décourage pas : elle vous suit un bon moment entre les arbres en vantant ses bénédictions, une pour la route, une pour la pluie, une pour les pieds. Elle finit par se lasser et rebrousse chemin.",
-          "3": "Vous déclinez. Donia vous dévisage, puis serre sa sacoche contre elle : elle semble avoir reconnu le voleur dont on parle sur les routes. Elle s'éloigne à reculons, sans vous quitter des yeux."
+          "3": "Vous déclinez. Donia vous dévisage, puis serre sa sacoche contre elle : elle semble avoir reconnu le voleur dont on parle sur les routes. Elle s'éloigne à reculons, sans vous quitter des yeux.",
+          "4": "Vous déclinez poliment. Pendant que Donia range ses affaires, votre familier fourre le museau dans sa sacoche et en ressort couvert de poudre rouge. Il éternue sans pouvoir s'arrêter, et Donia, hilare, en oublie sa déception. Vous attendez que la crise passe pour repartir.",
+          "5": "Vous déclinez poliment. Donia vous trouve bien jeune pour voyager sans bénédiction, et vous conseille au moins de vous méfier des inconnues qui en proposent au fond des bois. Elle repart sans voir la contradiction."
         }
       },
       "end": {
@@ -4300,17 +4302,6 @@
           "1": "Donia croise votre regard et recule d'un pas. On dirait qu'elle a entendu parler de vous, et pas en bien. Elle s'éloigne sans un mot. Vous restez planté là, perdu dans vos pensées, des heures avant de repartir.",
           "2": "Donia s'éloigne sans un mot. Un craquement de branche vous fait sursauter, et vous vous retournez d'un bond, prêt à fuir. Ce n'était rien. Vous reprenez aussitôt la route.",
           "3": "Donia s'éloigne sans un mot, et vous restez à fixer les arbres. Votre familier n'aime pas vous voir immobile : il s'agite près de vous jusqu'à ce que vous réagissiez. Vous n'avez perdu que quelques minutes."
-        }
-      },
-      "mock": {
-        "text": "Lui dire que les fées n'existent pas.",
-        "outcomes": {
-          "0": "D'un air méprisant, vous lui dites que les fées n'existent pas et qu'elle délire. Furieuse, Donia vous frappe à coups de bâton sur les bras et les épaules. Vous finissez au sol, couvert de bleus, sur un lit de feuilles mortes.",
-          "1": "D'un ton moqueur, vous lui expliquez que les fées n'existent que dans les contes. Pour vous prouver le contraire, Donia vous souffle une poudre rouge au visage. Tout se brouille. Elle vous mène à une clairière pleine de petites fées : des guêpes, qui vous piquent.",
-          "2": "Vous lui riez au nez : les fées n'existent pas. Furieuse, Donia lève son bâton sur vous, mais vous l'attrapez au vol et le lui arrachez des mains. Vous le lui rendez aussitôt, et elle s'en va, vexée. Le choc vous a juste un peu meurtri la paume.",
-          "3": "Vous lui dites en riant que les fées n'existent pas. Vexée, Donia plonge la main dans sa sacoche et vous lance une poudre rouge au visage. Vous faites un bond de côté et la poudre retombe dans les fougères. Vous filez entre les arbres et mettez un moment à retrouver le sentier.",
-          "4": "Vous vous moquez de ses croyances. Quand Donia ouvre sa sacoche, l'air mauvais, votre familier se met à gronder. Elle sursaute et laisse tomber sa poignée de poudre rouge. Votre compagnon vient la renifler et éternue sans pouvoir s'arrêter. Vous attendez que la crise passe, puis vous repartez.",
-          "5": "Avec douceur, vous lui expliquez que les fées n'existent que dans les contes. Donia vous écoute, les lèvres pincées, puis tourne les talons sans un mot. Longtemps, vous l'entendez marmonner entre les arbres."
         }
       }
     }
