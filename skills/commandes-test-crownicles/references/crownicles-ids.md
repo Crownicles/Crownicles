@@ -944,6 +944,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 89 | Dans la Cour du Château, l'esplanade pavée qui mène aux portes royales est noire de monde. Des messagers se fraient un chemin entre les pass |
 | 90 | Dans une ferme du Berceau, la fin des récoltes ramène chaque année la même querelle autour d'un dindon énorme et très fier : Gros-Léon pour |
 | 91 | Sur la Rivière Vacarme, les pluies ont gonflé le courant. Au gué de galets où vous comptiez traverser, une corde tendue entre deux pieux en |
+| 92 | À Ville Forte, vous poussez la porte de la Chope Sanglante, où l'air sent la bière et le tabac. Parmi les trophées de monstres qui couvrent |
 
 ## Mini-événements (/test smallEvent <nom>)
 

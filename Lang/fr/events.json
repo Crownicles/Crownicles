@@ -5220,5 +5220,88 @@
         }
       }
     }
+  },
+  "92": {
+    "text": "À Ville Forte, vous poussez la porte de la Chope Sanglante, où l'air sent la bière et le tabac. Parmi les trophées de monstres qui couvrent les murs, une tête de troll trône au-dessus du comptoir. Deux vieux chasseurs se disputent l'honneur d'avoir abattu la bête, une querelle bien connue des habitués. Le ton monte, un tabouret traverse la pièce, et toute l'auberge se jette dans la bagarre.",
+    "possibilities": {
+      "join": {
+        "text": "Se joindre à la bagarre.",
+        "outcomes": {
+          "0": "Vous retroussez vos manches et plongez dans la mêlée. Vous distribuez quelques coups, en recevez autant, et finissez par partager une bière avec celui qui vous a poché un œil.",
+          "1": "À peine entré dans la mêlée, vous posez le pied sur une chope qui roule sur le plancher et tombez de tout votre long. Vous ne vous relevez qu'une fois la bagarre finie, la tête encore bourdonnante.",
+          "2": "Vous vous jetez dans la mêlée, mais vous encaissez mal les coups : un poing vous cueille au menton, un autre au ventre, et vous finissez sous une table, sonné, le nez en sang.",
+          "3": "Vous entrez dans la mêlée et rendez coup pour coup. Vous en ressortez couvert de bleus, mais debout, et à la Chope Sanglante, celui qui finit debout a droit à une bière offerte par l'aubergiste.",
+          "4": "Les coups pleuvent sur vous sans vous ébranler. Vous envoyez deux clients rouler sous les tables, et les autres préfèrent chercher un adversaire moins coriace. Quand le calme revient, l'aubergiste vous sert une bière, offerte.",
+          "5": "Un mercenaire taillé comme une armoire à glace repousse ses adversaires et vient se planter devant vous en faisant craquer ses doigts : de toute la salle, c'est vous qu'il a choisi.",
+          "6": "La salle s'écarte devant un vieux mercenaire couvert de cicatrices, qui pose sa chope et se lève. D'un signe du menton, il vous désigne : il ne se bat qu'avec ceux qui en valent la peine.",
+          "7": "Vous vous jetez dans la mêlée, mais la fatigue vous a coupé les jambes. Un premier coup vous envoie contre un tonneau, un second vous met à terre, et vous restez sous une table, trop meurtri pour vous relever.",
+          "8": "Les habitués vous reconnaissent : ils ont entendu parler de vos larcins. Au lieu de vous tomber dessus, ils vous font une place dans leur camp, et vous finissez la bagarre du côté des vainqueurs, une chope à la main.",
+          "9": "Habitué à tenir sous les coups, vous traversez la mêlée sans jamais tomber. Les clients finissent par renoncer à vous mettre à terre, et ceux qui avaient parié sur vous partagent leur cagnotte avec vous, avant de se battre pour vous offrir à boire.",
+          "10": "Vous entrez dans la mêlée, et votre familier, resté devant la porte, passe la tête à l'intérieur et se met à gronder. Les plus proches lâchent prise et reculent, et la bagarre s'éteint d'elle-même autour de vous, faute de combattants.",
+          "11": "Dans la mêlée, un mercenaire brise sa lame contre un pilier et en jette les morceaux de dépit. Une fois la bagarre finie, couvert de bleus, vous les ramassez : c'est le genre de débris dont Gorim le Brise-Fer, le ferrailleur de la ville, sait tirer quelque chose."
+        },
+        "fights": {
+          "5": {
+            "won": "Après un rude échange, le mercenaire s'effondre contre le comptoir. Les clients qui avaient parié sur lui vous remettent la cagnotte en grommelant, et il vient lui-même vous serrer la main.",
+            "lost": "Le mercenaire encaisse vos coups sans broncher, puis vous envoie au sol d'un seul crochet. Quand vous rouvrez les yeux, toute la salle trinque à sa victoire, et la coutume veut que le perdant paie la tournée."
+          },
+          "6": {
+            "won": "Le combat est long et rude, mais le vieux mercenaire finit par poser un genou à terre. Il vous serre la main sous les acclamations, vous remet la cagnotte des paris et tire de son sac un objet dont il ne se sert plus.",
+            "lost": "Le vieux mercenaire esquive chacun de vos coups et vous plaque au sol sans effort apparent. Il vous aide à vous relever, puis vous rappelle la coutume de la maison : le perdant paie la tournée."
+          }
+        }
+      },
+      "separate": {
+        "text": "Séparer les deux chasseurs.",
+        "outcomes": {
+          "0": "Vous vous glissez entre les deux chasseurs pour les séparer, mais ils ont encore de la poigne. L'un d'eux vous écarte d'un revers de bras, et vous atterrissez sur une table, au milieu des bretzels.",
+          "1": "Vous vous glissez entre les deux chasseurs et parvenez, après une rude empoignade, à les écarter l'un de l'autre. Essoufflés, ils finissent par s'asseoir chacun à un bout du comptoir, et la bagarre s'éteint avec eux. L'aubergiste vous remercie de quelques pièces.",
+          "2": "Vous attrapez les deux chasseurs par le col et les soulevez de terre, un dans chaque main, jusqu'à ce qu'ils cessent de gigoter. Toute la salle s'arrête pour regarder. Ravi de voir ses tabourets épargnés, l'aubergiste vous offre un repas et quelques pièces.",
+          "3": "Vous empoignez les deux chasseurs et les écartez d'une poussée, si fort qu'ils vont s'écraser contre les tonneaux du fond. Un tonneau se fend, et la bière se répand sur le plancher. La bagarre s'arrête net, mais l'aubergiste vous fait payer le tonneau.",
+          "4": "Votre familier, trop massif pour franchir la porte, passe la tête à l'intérieur et souffle bruyamment. Les deux chasseurs en oublient leur querelle pour venir l'admirer, suivis par la moitié de la salle, et la bagarre s'arrête faute de combattants.",
+          "5": "Les deux chasseurs vous reconnaissent : on vante votre droiture jusqu'à Ville Forte. Ils acceptent que vous tranchiez leur querelle et, faute de preuve, conviennent de partager l'honneur du troll. Pour fêter la paix, ils vous offrent à boire.",
+          "6": "Les deux chasseurs vous reconnaissent : ils ont entendu parler de vos larcins. Persuadés que vous voulez profiter du désordre pour décrocher le trophée, ils oublient leur querelle et vous jettent dehors à deux.",
+          "7": "Vous vous glissez entre les deux chasseurs, mais la fatigue vous ralentit : un coup destiné à l'un d'eux vous atteint en pleine mâchoire, et vous vous effondrez au pied du comptoir.",
+          "8": "Vous vous placez entre les deux chasseurs au moment où un tabouret traverse la pièce. Il vous atteint à l'épaule. Inquiets, les deux vieux en oublient leur querelle pour vous asseoir et vous servir à boire.",
+          "9": "Vous ramassez une chope tombée et la frappez contre le comptoir jusqu'à couvrir le vacarme. Surpris, les deux chasseurs se tournent vers vous. Le temps qu'ils retrouvent le fil de leur querelle, la salle s'est calmée."
+        }
+      },
+      "trophy": {
+        "text": "Examiner le trophée.",
+        "outcomes": {
+          "0": "Vous grimpez sur le comptoir pour examiner la tête de troll. Une pointe de flèche est restée plantée sous l'oreille. Le chasseur qui tire à l'arc lève les bras en triomphe, mais l'autre jure que la bête était déjà morte quand la flèche l'a touchée, et la querelle repart de plus belle.",
+          "1": "Vous montez sur un tabouret pour voir le trophée de plus près. Le tabouret, qui a survécu à bien des bagarres, cède sous vous, et vous tombez au beau milieu de la mêlée.",
+          "2": "Vous avez assez chassé pour savoir qu'un troll ne tombe pas sans y laisser des marques, et cette tête n'en porte aucune. Vous le dites devant toute la salle. Les deux chasseurs se regardent, puis avouent ensemble avoir trouvé la bête morte au fond d'un ravin. Ils éclatent de rire et vous invitent à trinquer à leurs mensonges.",
+          "3": "Vous demandez innocemment à quoi ressemblait le troll en entier. Ravis d'avoir un auditoire, les deux chasseurs se disputent maintenant à qui le racontera, et toute la salle s'arrête pour écouter. Vous en avez pour un bon moment, mais pour vous remercier de votre attention, l'un d'eux vous offre un objet rapporté de ses chasses.",
+          "4": "Habitué à tirer de loin, vous examinez la flèche plantée sous l'oreille du troll : elle est à peine enfoncée, tirée de bien trop loin pour tuer. Pressé de questions, le chasseur qui tire à l'arc avoue avoir visé depuis sa cachette pendant que l'autre affrontait la bête. Toute la salle éclate de rire, et l'autre chasseur, triomphant, vous paie à boire.",
+          "5": "Votre familier lève le museau vers la tête de troll, renifle l'air, éternue, puis gronde contre elle : même desséchée, la bête sent encore assez fort pour l'inquiéter. Toute la salle éclate de rire, et les deux chasseurs, flattés, en oublient de se battre.",
+          "6": "Votre perroquet, qui a entendu les deux chasseurs crier, se perche sur la tête de troll et répète d'une voix rauque que c'est lui qui a tué la bête. La salle entière éclate de rire, les deux chasseurs les premiers.",
+          "7": "Vous scrutez la tête de troll un moment sans rien y lire. Quand vous vous retournez, la bagarre est finie, et les deux chasseurs, épaule contre épaule, se disputent maintenant le prix de la dernière tournée."
+        }
+      },
+      "leave": {
+        "text": "Ressortir de l'auberge.",
+        "outcomes": {
+          "0": "Vous refermez la porte derrière vous et vous asseyez sur les marches, face aux ruines. Le vacarme finit par s'éteindre, et un client ressort en titubant pour vous annoncer que vous pouvez entrer.",
+          "1": "Vous tournez les talons et laissez la Chope Sanglante à son vacarme, le temps que les esprits se calment.",
+          "2": "Devant l'auberge, vous tombez sur Gorim le Brise-Fer, le ferrailleur de la ville, qui attend la fin de la bagarre avec sa charrette. Il vous explique en riant qu'il rachète à l'aubergiste les tabourets brisés et les chopes cabossées. Vous l'aidez à charger les premiers débris, et il vous laisse quelques morceaux de métal.",
+          "3": "Vous vous dirigez vers la porte, mais vous ne l'atteignez pas assez vite : une chope lancée à travers la pièce vous frappe à la tempe. Vous sortez en titubant.",
+          "4": "Sur le chemin de la porte, une chope vous frôle la tête et vous éclabousse de bière. Vous sortez trempé, mais entier.",
+          "5": "Une chope traverse la pièce droit sur vous. Vous l'attrapez au vol, la posez sur une table et sortez sans vous retourner.",
+          "6": "À la porte, vous croisez l'aubergiste, qui vous reconnaît : on vante votre générosité jusque dans son auberge. Il s'excuse du vacarme et vous glisse un sachet de bretzels pour patienter dehors.",
+          "7": "Vous sortez, mais un client vous suit dehors : il vous a reconnu, car on parle de vos larcins jusqu'ici. Il ne vous lâche pas des yeux, la main sur sa bourse, jusqu'à ce que vous soyez loin de l'auberge."
+        }
+      },
+      "end": {
+        "outcomes": {
+          "0": "Vous vous installez dans un coin avec une assiette de bretzels et regardez la bagarre comme un spectacle. Quand elle s'éteint, toute la salle trinque, et vous trinquez avec elle.",
+          "1": "Pendant que vous hésitez sur le seuil, un client projeté à travers la pièce vous renverse. L'aubergiste vous relève en s'excusant et vous offre une bière pour se faire pardonner.",
+          "2": "Vous profitez du désordre pour vous glisser en cuisine, où une fournée de pain brûle dans le four, oubliée. Vous la sauvez de justesse et enfournez la suivante. Quand la bagarre cesse, l'aubergiste goûte votre pain et vous paie sur-le-champ : jamais le sien n'a été aussi bon.",
+          "3": "Plutôt que d'attendre, vous jetez une poignée de soufre de votre sac dans l'âtre. Une fumée jaune et puante envahit la salle, et les combattants se ruent dehors en toussant. Quand elle se dissipe, l'aubergiste, ravi de retrouver sa salle entière, vous sert la première bière.",
+          "4": "Pendant que vous hésitez, votre familier file sous les tables et revient avec une poignée de bretzels ramassés dans les assiettes renversées. Vous partagez son butin dans un coin, à l'abri de la mêlée.",
+          "5": "Pendant que vous hésitez, un vieil habitué vous met une chope dans la main pour vous donner du courage. La bière de la Chope Sanglante est si forte que vous ne voyez bientôt plus la bagarre qu'en double."
+        }
+      }
+    }
   }
 }

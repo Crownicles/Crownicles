@@ -1441,6 +1441,20 @@ export const CrowniclesIcons: {
 			force: "⚔️",
 			pay: "💰",
 			sneak: "🤫"
+		},
+		92: {
+			end: {
+				0: "🥨",
+				1: "🤕",
+				2: "🍞",
+				3: "💨",
+				4: "🐾",
+				5: "🍺"
+			},
+			join: "👊",
+			leave: "🚪",
+			separate: "🤝",
+			trophy: "🧌"
 		}
 	},
 	mapTypes: {
