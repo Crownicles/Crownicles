@@ -124,7 +124,11 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Ne pas copier un autre event.** Quand deux events se ressemblent, leurs choix doivent différer. L'arbre tombé de la Forêt Du Vieillard (event 1) reprenait les choix de celui du Chemin aux Loups (event 55) ; on y a remplacé « escalader » par « rebrousser chemin ».
 - **Fidélité à l'original.**
   - Même situation, mêmes personnages, même humour, mêmes possibilités.
-  - Ce qui est illogique se corrige en gardant l'idée. Par exemple, le renard mort qui se relève pour mordre devient un spasme qui fait reculer le joueur contre un arbre, pour la même perte de vie.
+  - Un détail illogique se corrige en gardant l'idée. Par exemple, le renard mort qui se relève pour mordre devient un spasme qui fait reculer le joueur contre un arbre, pour la même perte de vie.
+  - **Ce qui est complètement cassé dans l'original se jette.** La fidélité vaut pour ce qui tient debout. Quand c'est l'idée même d'une issue qui ne tient pas (une scène sans queue ni tête, un retournement qui se contredit, un détail malsain), on ne la rapièce pas : on la supprime. Si le choix a besoin de l'issue, on en écrit une neuve qui garde sa mécanique.
+    - Event 69 : après le vin de Donia, le joueur rêvait qu'elle devenait une sorcière qui voulait le cuire. Rapiécé deux fois, le cauchemar laissait croire que Donia en était vraiment une. Il a disparu : le joueur s'endort, et Donia est partie à son réveil.
+    - Event 46 : le joueur se retrouvait attaché dans un lit, sans bras ni jambes, et Pérotin filait avec le butin tout en lui laissant le coffre principal. Ces deux visions ont été remplacées.
+    - L'absurde drôle et logique se garde, lui (voir « Un brin d'absurde va bien au jeu ») : on jette ce qui n'a pas de sens, pas ce qui surprend.
   - **Quand l'original est vraiment faible, change sa prémisse plutôt que de le rapiécer.** Un event sans lien avec le lore, qui ne peut pas se répéter ou dont la situation ne tient pas, ne s'améliore pas à coups de retouches : chaque correction en révèle une autre. Garde ses possibilités et l'idée de chacune, et trouve une situation qui les porte mieux. Event 26 : une pendaison « pour propos contraires aux valeurs de l'Église », réécrite deux fois sans tenir, est devenue un spectacle où les villageois de Ville Forte rejouent pour les voyageurs la pendaison du traître de la Guerre des Héritiers. La scène revient naturellement, elle porte le lore, et s'interposer ou dénoncer les complices deviennent des façons de jouer le jeu.
 
 ## Lore

@@ -1983,7 +1983,7 @@
           "0": "Vous restez planté sous l'averse à peser les routes qui partent d'ici : Claire de Ville au sommet, la Rivière aux Crabes, le Bois Hurlant. Le temps de vous décider, vous êtes trempé jusqu'aux os.",
           "1": "Assoiffé par la pente, vous suivez un petit sentier qui part de la route vers un bruit d'eau. Il mène à un ruisseau de montagne gonflé par l'averse, où vous buvez à longs traits avant de regagner la route.",
           "2": "Vous restez immobile sous la pluie. À vos pieds, l'eau qui dévale la route emporte le gravier du bas-côté et dégage un objet à demi enterré, sans doute perdu par un voyageur. Vous le ramassez avant qu'il glisse plus bas.",
-          "3": "Sous la pluie, vous vous prenez à rêver : vous recevez la Couronne, devant la cour au grand complet. Un porteur pressé vous bouscule au passage, et vous revoilà sur la Route Grimpante, les cheveux collés au front.",
+          "3": "Sous la pluie, vous vous prenez à rêver d'un feu de cheminée et d'une soupe bien chaude. Un porteur pressé vous bouscule au passage, et vous revoilà sur la Route Grimpante, les cheveux collés au front.",
           "4": "Pendant que vous hésitez sous la pluie, un porteur pose sa hotte de crabes à vos pieds pour resserrer ses sangles. Attiré par l'odeur, votre familier y plonge le museau et en ressort avec un crabe pendu au bout du nez. Vous l'en délivrez avec douceur, sous les rires du porteur.",
           "5": "Les ailes trempées, votre familier va se poser sous le rocher en surplomb. Vous l'y rejoignez, et vous attendez côte à côte la fin de l'averse, à l'abri tous les deux."
         }
@@ -2708,8 +2708,8 @@
       "singCrazyLove": {
         "text": "Chanter un amour fou.",
         "outcomes": {
-          "0": "Dès le premier accord, vous voilà dans un lit, auprès de votre bien-aimée. Puis vous sentez une sangle autour de votre taille. Vous n'avez plus ni bras ni jambes. Pérotin voit votre panique et conclut que tout n'était qu'un rêve. Vos membres reviennent, mais vous restez secoué.",
-          "1": "La chanson vous emmène en mer avec un seul matelot : votre amour. Sur une île déserte, une croix marque un trésor. Par cupidité, vous repartez avec le coffre et sans le matelot. Au réveil, Pérotin a gardé l'or pour sa chanson, mais vous tenez un objet bien réel.",
+          "0": "Pérotin vous souffle sa poudre et chante un amour fou. Vous tombez éperdument amoureux du premier visage que vous voyez : celui d'un garde, à la porte de l'auberge. Vous le suivez en lui déclarant votre flamme, tant et si bien qu'il vous menace du cachot. La frayeur vous rend vos esprits d'un coup.",
+          "1": "La chanson vous emmène en mer avec un seul matelot : votre amour. Sur une île déserte, une croix marque un trésor. Par cupidité, vous repartez avec le coffre et sans le matelot. Au réveil, l'or s'est envolé avec la chanson, mais vous tenez un objet bien réel.",
           "2": "Pérotin a entendu parler de vos exploits et vous demande de qui vous êtes épris. Vous avouez que vos années de route ne vous ont guère laissé le temps d'aimer : il chante plutôt la Vieille et le Faux Monstre, où vous jouez le monstre. Sa poudre est trop légère et vous connaissez la fin : vous perdez un moment, rien de plus.",
           "3": "Votre familier vient se poser tout près de Pérotin. Ravi, Pérotin l'ajoute à sa chanson, qui tourne à la noce de village : on danse, on pleure, on trinque. Quand la vision se dissipe, la foule émue a rempli le chapeau, et Pérotin partage avec vous.",
           "4": "Pérotin vous dévisage, sourit, et chante votre amour pour une voleuse de grand chemin qui vous ressemble trait pour trait. Vous filez le parfait amour. Au réveil, la belle a disparu et votre bourse est plus légère. Pérotin jure n'y être pour rien.",
@@ -2721,8 +2721,8 @@
         "outcomes": {
           "0": "Pérotin ne connaît le métier d'aventurier que par les récits d'auberge, et vos rares exploits ne l'aident guère. Sa chanson vous promène dans une forêt banale, jusqu'à une clairière vide. Vous en sortez quelques minutes plus tard, déçu.",
           "1": "Pérotin vous ramène deux minutes en arrière, juste avant votre demande. Sa poudre est si fidèle que vous refaites la même demande, et lui la même chanson. Cela tourne en boucle toute la journée. Le soir, il a pitié de vous et vous fait respirer un antidote.",
-          "2": "La chanson vous mène dans les caves sous l'auberge, en rêve ou pour de bon. Vous évitez tous les pièges. Dans la salle aux coffres, Pérotin file avec presque tout le butin. Il vous laisse le coffre principal, son or et un objet. Sa poudre vous donne la nausée.",
-          "3": "La chanson vous fait descendre dans les caves sous l'auberge. Vous passez les pièges sans ralentir. Quand Pérotin file avec le butin, vous le rattrapez dans l'escalier. Beau joueur, il vous rend la moitié de l'or et un objet, et jure que c'était prévu.",
+          "2": "Pérotin chante vos exploits à sa façon, et sa poudre vous les fait vivre : vous traversez une salle aux trésors truffée de pièges, sans une égratignure. La foule, captivée, remplit le chapeau. Pérotin vous en laisse une part et un objet de son sac, mais sa poudre vous retourne l'estomac.",
+          "3": "Dans la chanson de Pérotin, vous traversez une salle aux trésors truffée de pièges sans même ralentir : les lames passent derrière vous, les dalles s'effondrent après votre passage. La foule retient son souffle, puis jette ses pièces à pleines mains. Pérotin vous laisse la moitié du chapeau et un objet de son sac.",
           "4": "Vous lui racontez vos années de route et les embuscades déjouées. Pérotin n'a rien à inventer : sa chanson fait revivre vos aventures à toute la foule. Les nobles sortis de l'auberge en redemandent. Le chapeau se remplit, et il vous en laisse la moitié.",
           "5": "Vous lui racontez vos premières aventures : quelques combats gagnés, une ou deux belles frayeurs. Sa chanson les fait revivre à la foule, sans plus. On écoute avec plaisir et on lance quelques pièces dans le chapeau. Pérotin vous en laisse une part.",
           "6": "Pérotin a à peine commencé que les villageois ajoutent leurs couplets : chacun connaît un service que vous avez rendu. La chanson devient la leur. À la fin, une vieille femme vous met un objet dans les mains et refuse de le reprendre.",
@@ -2746,11 +2746,11 @@
         "text": "Chanter la royauté.",
         "outcomes": {
           "0": "Pérotin a des dettes, alors il flatte : il chante les louanges des ducs, des comtes et de leurs ancêtres. Un seigneur descendu à l'auberge s'arrête pour écouter, la main sur le cœur. À la dernière note, il donne une grosse bourse au ménestrel, et une autre à vous.",
-          "1": "Pérotin n'aime pas le pouvoir en place. Il vous souffle sa poudre, et vous voilà à la tête du peuple, en marche vers le palais. Une corde casse. Vous êtes debout sur une table devant l'auberge, une fourche à la main, face à des nobles muets. La Garde vous enferme pour folie.",
+          "1": "Pérotin n'aime pas le pouvoir en place. Il vous souffle sa poudre, et vous voilà à la tête du peuple, en marche vers le palais. Une corde de la mandoline casse. Vous êtes debout sur une table devant l'auberge, une fourche à la main, face à des nobles muets. La Garde vous enferme pour folie.",
           "2": "La chanson vous fait vivre une journée dans la peau de la reine Aliénor : des audiences sans fin, des broderies, et des ragots sur une fille qui a encore refusé un champion. Rien d'utile, tout sort des fioles de Pérotin. Vous revenez à vous quelques instants plus tard.",
           "3": "Pérotin chante les louanges des ducs et des comtes. Un seigneur descendu à l'auberge s'arrête, conquis. Puis il vous reconnaît, et son sourire disparaît. Il donne sa bourse au ménestrel seul, qui hausse les épaules d'un air désolé. Vous repartez les mains vides.",
           "4": "En voyant votre allure de chevalier, Pérotin garde pour lui ses couplets contre le pouvoir et chante l'histoire des sept Élus. Le temps d'une chanson, vous chevauchez à leurs côtés. À la fin, un vieux noble sorti de l'auberge vous serre la main et vous offre un objet de sa jeunesse.",
-          "5": "Pérotin vous met à la tête du peuple, en marche vers le palais, puis une corde casse. Vous voilà debout sur une table devant l'auberge, une fourche à la main. Vous sautez à terre et filez dans une ruelle avant que la Garde arrive, puis restez caché derrière la forge pendant une heure.",
+          "5": "Pérotin vous met à la tête du peuple, en marche vers le palais, puis une corde de la mandoline casse. Vous voilà debout sur une table devant l'auberge, une fourche à la main. Vous sautez à terre et filez dans une ruelle avant que la Garde arrive, puis restez caché derrière la forge pendant une heure.",
           "6": "Pérotin remarque votre familier, une bête peu commune, et en fait le roi de sa chanson. Il lui donne une cour, des impôts et un bouffon : vous. Les nobles, hilares, paient un deuxième couplet, puis un troisième. Vous repartez la bourse plus lourde, un peu vexé tout de même."
         }
       },
@@ -4277,11 +4277,12 @@
       "compromise": {
         "text": "Trouver un compromis.",
         "outcomes": {
-          "0": "Plutôt qu'une bénédiction, vous lui demandez où vous reposer. Donia vous mène à un abri de branches et partage avec vous un repas et du vin. Vous videz la bouteille et vous endormez. Dans votre cauchemar, elle devient une sorcière qui veut vous cuire.",
+          "0": "Plutôt qu'une bénédiction, vous lui demandez où vous reposer. Donia vous mène à un abri de branches et partage avec vous son repas et une bouteille de vin, que vous videz. Vous vous endormez aussitôt. À votre réveil, des heures plus tard, Donia est repartie.",
           "1": "Un peu déçue, Donia cueille une rose rouge et vous la confie comme porte-bonheur pour le Concours. Elle semble sûre que vous en prendrez soin. Vous la remerciez poliment et gardez la fleur pour lui faire plaisir, même si elle fanera bien avant la fin du voyage.",
           "2": "Plutôt qu'une bénédiction, vous lui demandez où vous reposer. Avant même que Donia réponde, vous avez repéré un coin sec sous les racines d'un chêne. Elle vous y laisse une part de son repas et repart. Vous mangez tranquillement et vous reposez un moment avant de reprendre la route.",
           "3": "Plutôt qu'une bénédiction, vous lui demandez de quoi vous restaurer. Donia vous propose du vin, mais vous gardez votre armure et refusez : on ne sait jamais, avec une inconnue. Elle hausse les épaules et partage quand même son pain et son fromage. Ce repas vous fait du bien.",
-          "4": "Votre familier fascine Donia. Elle en oublie sa bénédiction et passe un long moment à l'observer en lui parlant à voix basse. Vous attendez qu'elle ait fini. Elle repart enfin, ravie, en vous souhaitant bonne route."
+          "4": "Votre familier fascine Donia. Elle en oublie sa bénédiction et passe un long moment à l'observer en lui parlant à voix basse. Vous attendez qu'elle ait fini. Elle repart enfin, ravie, en vous souhaitant bonne route.",
+          "5": "Vous lui demandez une bénédiction rapide, sans rituel. Un peu vexée, Donia vous tapote l'épaule de son bâton et repart sans se retourner."
         }
       },
       "deny": {

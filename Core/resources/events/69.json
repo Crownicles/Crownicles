@@ -124,6 +124,9 @@
           "effect": "occupied",
           "lostTime": 20,
           "karma": 1
+        },
+        "5": {
+          "karma": 1
         }
       }
     },

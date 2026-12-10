@@ -95,7 +95,7 @@ Ces paires viennent des events 1, 12, 18 et 19, déjà réécrits. Elles montren
 1. L'introduction **nomme le lieu du jeu** (celui de `place`) et y pose **un ou deux détails concrets** tirés de son canon, puis l'accroche. Ce n'est plus « une ville » ou « une rivière ».
 2. Le générique devient concret : un chêne déraciné, la terre fraîche sur les racines, des planches qui pendent.
 3. Une issue est une **petite scène qui se tient** : ce que fait le joueur, ce qui se passe, la conséquence (qui colle à la mécanique).
-4. Ce qui est **illogique dans l'original est corrigé en gardant l'idée** : le renard mort qui se relève pour mordre devient un spasme qui fait reculer le joueur contre un arbre (même perte de vie).
+4. Un détail **illogique dans l'original est corrigé en gardant l'idée** : le renard mort qui se relève pour mordre devient un spasme qui fait reculer le joueur contre un arbre (même perte de vie). Une issue de l'original **complètement cassée**, dont l'idée même n'a pas de sens, **se jette** au lieu d'être rapiécée : si le choix en a besoin, écris une issue neuve avec la même mécanique (le cauchemar où Donia devient une sorcière, event 69).
 5. Deux issues au texte identique dans l'original sont **différenciées**, souvent par une condition.
 6. Un **lien discret avec le lore** quand c'est naturel : le chantier d'Almerac et ses intérêts impayés renvoient au Grand Livre sans le nommer.
 7. Plus de « ! » en série, plus de « ... », plus de « Vous voyez » en ouverture.
