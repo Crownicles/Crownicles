@@ -4,6 +4,8 @@ import * as path from 'path';
 
 const EVENTS_DIR = path.resolve(__dirname, '../../resources/events');
 const PETS_DIR = path.resolve(__dirname, '../../resources/pets');
+const MAP_LOCATIONS_DIR = path.resolve(__dirname, '../../resources/mapLocations');
+const MAP_LINKS_DIR = path.resolve(__dirname, '../../resources/mapLinks');
 
 type Range = { min?: number; max?: number };
 type TraceReference = { eventId: number; introVariant: string };
@@ -43,6 +45,8 @@ interface Outcome {
 	useBed?: boolean;
 	introVariant?: string;
 	removeIntroVariant?: boolean;
+	mapTypesDestination?: string[];
+	avoidPreviousMap?: boolean;
 }
 
 interface Possibility {
@@ -50,6 +54,7 @@ interface Possibility {
 }
 
 interface Event {
+	triggers?: { mapId?: number; mapAttributes?: string[] }[];
 	possibilities?: Record<string, Possibility>;
 }
 
@@ -63,6 +68,39 @@ const PETS: Record<number, { rarity: number; tags: string[] }> = Object.fromEntr
 			return [parseInt(f, 10), { rarity: pet.rarity as number, tags: (pet.tags ?? []) as string[] }];
 		})
 );
+
+function readJsonDirectory<T>(directory: string): [number, T][] {
+	return fs.readdirSync(directory)
+		.filter(f => f.endsWith('.json'))
+		.map(f => [parseInt(f, 10), JSON.parse(fs.readFileSync(path.join(directory, f), 'utf-8')) as T]);
+}
+
+const MAP_LOCATIONS = new Map(readJsonDirectory<{ type: string; attribute?: string }>(MAP_LOCATIONS_DIR));
+const MAP_LINKS = readJsonDirectory<{ startMap: number; endMap: number }>(MAP_LINKS_DIR).map(([, link]) => link);
+
+/**
+ * Where the event happens and where the player comes from: one arrival per link leading to a map the event triggers on
+ */
+type Arrival = { mapId: number; previousMapId: number };
+
+function arrivalsOf(event: Event): Arrival[] {
+	const mapIds = new Set((event.triggers ?? []).flatMap(trigger => {
+		if (trigger.mapId !== undefined) {
+			return [trigger.mapId];
+		}
+		return [...MAP_LOCATIONS].filter(([, location]) => trigger.mapAttributes?.includes(location.attribute ?? '')).map(([mapId]) => mapId);
+	}));
+	return MAP_LINKS.filter(link => mapIds.has(link.endMap)).map(link => ({ mapId: link.endMap, previousMapId: link.startMap }));
+}
+
+/**
+ * Whether an outcome avoiding the previous map still has a destination for this arrival (the engine hides it otherwise)
+ */
+function hasDestinationLeft(outcome: Outcome, arrival: Arrival): boolean {
+	return outcome.avoidPreviousMap !== true || MAP_LINKS.some(link => link.startMap === arrival.mapId
+		&& link.endMap !== arrival.previousMapId
+		&& (outcome.mapTypesDestination ?? []).includes(MAP_LOCATIONS.get(link.endMap)?.type ?? ''));
+}
 
 /**
  * A player profile: one value per checked dimension. A pet is a type and a rarity (or none),
@@ -97,7 +135,7 @@ function rangeBoundaries(outcomes: Outcome[], key: typeof RANGE_KEYS[number]): n
 		.filter(v => key !== 'energyPercent' || v <= 100);
 }
 
-function buildDimensions(outcomes: Outcome[]): Dimension[] {
+function buildDimensions(outcomes: Outcome[], arrivals: Arrival[]): Dimension[] {
 	const dimensions: Dimension[] = RANGE_KEYS.map(key => ({
 		name: key,
 		values: rangeBoundaries(outcomes, key),
@@ -230,6 +268,14 @@ function buildDimensions(outcomes: Outcome[]): Dimension[] {
 		accepts: o => o.requirements?.campaignCurrentMissionId === undefined
 	});
 
+	// An outcome avoiding the previous map disappears for the player coming from its only destination
+	dimensions.push({
+		name: 'arrival',
+		values: arrivals.length > 0 ? arrivals : [null],
+		constrains: o => o.avoidPreviousMap === true,
+		accepts: (o, value) => value === null || hasDestinationLeft(o, value as Arrival)
+	});
+
 	return dimensions.filter(d => outcomes.some(d.constrains) || d.name === 'level');
 }
 
@@ -287,7 +333,7 @@ describe('Event requirements validation', () => {
 						return;
 					}
 
-					const gap = findProfileWithoutOutcome(outcomes, buildDimensions(outcomes), 0, {});
+					const gap = findProfileWithoutOutcome(outcomes, buildDimensions(outcomes, arrivalsOf(event)), 0, {});
 					expect(gap, `no outcome for the player profile ${JSON.stringify(gap)}`).toBeNull();
 				});
 

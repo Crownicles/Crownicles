@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
-import { getValidOutcomesForPlayer, PossibilityOutcome } from "../../../src/data/events/PossibilityOutcome";
+import { getMapTypesDestinationLinks, getValidOutcomesForPlayer, PossibilityOutcome } from "../../../src/data/events/PossibilityOutcome";
 import { pickMaterialsToConsume } from "../../../src/data/events/OutcomeMaterials";
 import Player from "../../../src/core/database/game/models/Player";
 import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
@@ -451,6 +451,38 @@ describe("PossibilityOutcome Requirements", () => {
 
 		it("should offer the bed again once the cooldown is over", async () => {
 			expect(await isBedOutcomeValid(new Date(Date.now() - HomeConstants.BED_COOLDOWN_MS - 1))).toBe(true);
+		});
+	});
+
+	describe("Outcomes avoiding the previous map", () => {
+		// The Bois Hurlant (22): Claire de Ville (23) is its only city, next to the Route Grimpante (24)
+		const BOIS_HURLANT = 22;
+		const CLAIRE_DE_VILLE = 23;
+		const ROUTE_GRIMPANTE = 24;
+		const playerComingFrom = (previousMapId: number): Player => ({
+			...mockPlayer,
+			getDestinationId: () => BOIS_HURLANT,
+			getPreviousMapId: () => previousMapId
+		}) as Player;
+		const endMaps = (outcome: PossibilityOutcome, previousMapId: number): number[] =>
+			getMapTypesDestinationLinks(outcome, playerComingFrom(previousMapId)).map(link => link.endMap);
+
+		it("should hide the outcome from a player coming from its only destination", async () => {
+			const lift: PossibilityOutcome = { mapTypesDestination: ["ci"], avoidPreviousMap: true };
+			expect(await getValidOutcomesForPlayer({ lift }, playerComingFrom(CLAIRE_DE_VILLE))).toEqual([]);
+			expect(await getValidOutcomesForPlayer({ lift }, playerComingFrom(ROUTE_GRIMPANTE))).toEqual([["lift", lift]]);
+			expect(endMaps(lift, ROUTE_GRIMPANTE)).toEqual([CLAIRE_DE_VILLE]);
+		});
+
+		it("should send the player to another destination of the outcome, never back", () => {
+			const lift: PossibilityOutcome = { mapTypesDestination: ["ci", "ro"], avoidPreviousMap: true };
+			expect(endMaps(lift, CLAIRE_DE_VILLE)).toEqual([ROUTE_GRIMPANTE]);
+		});
+
+		it("should still send back the player when the outcome does not avoid the previous map", async () => {
+			const deliverToTheGuard: PossibilityOutcome = { mapTypesDestination: ["ci"] };
+			expect(await getValidOutcomesForPlayer({ deliverToTheGuard }, playerComingFrom(CLAIRE_DE_VILLE))).toHaveLength(1);
+			expect(endMaps(deliverToTheGuard, CLAIRE_DE_VILLE)).toEqual([CLAIRE_DE_VILLE]);
 		});
 	});
 

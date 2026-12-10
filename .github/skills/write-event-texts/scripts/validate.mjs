@@ -30,7 +30,7 @@ import {
 const OUTCOME_KEYS = new Set([
 	"condition", "requirements", "lostTime", "health", "karma", "effect", "money", "energy", "gems", "tokens", "bonusExperience",
 	"bonusPoints", "randomItem", "randomPet", "givePet", "oneshot", "nextEvent", "mapTypesDestination", "mapTypesExcludeDestination",
-	"mapLink", "goBackToPreviousMap", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "fight", "useBed", "petLove",
+	"mapLink", "goBackToPreviousMap", "avoidPreviousMap", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "fight", "useBed", "petLove",
 	"introVariant", "removeIntroVariant"
 ]);
 const FIGHT_CONSEQUENCE_KEYS = new Set(["money", "health", "experience", "effect", "lostTime", "randomItem"]);
@@ -375,6 +375,11 @@ function checkOutcomeTravel(report, path, x, context) {
 	if (truthy(destinations) && !Array.from(destinations).some(type => context.neighbourTypes.has(type))) {
 		report.errors.push(`${path}: no neighbour of type ${pyStr(destinations)}`);
 	}
+	// Only a destination drawn among map types can leave the previous map out: a forced link or a U-turn goes where it says
+	if (Object.hasOwn(x, "avoidPreviousMap")
+		&& (x.avoidPreviousMap !== true || !truthy(destinations) || get(x, "goBackToPreviousMap") === true || Object.hasOwn(x, "mapLink"))) {
+		report.errors.push(`${path}: avoidPreviousMap must be true and go with mapTypesDestination, without goBackToPreviousMap or mapLink`);
+	}
 }
 
 /**
@@ -682,6 +687,16 @@ function checkSameNames(report, dataNames, textNames) {
 }
 
 /**
+ * Neighbours of each place the event happens on: the places of an event triggered on several maps, or its single place
+ * @param {any} inp workshop input
+ * @returns {Record<string, {mapId: number, name: string, type: string}[]>}
+ */
+function placesOf(inp) {
+	const byPlace = get(inp, "neighboursByPlace", null);
+	return isObject(byPlace) ? byPlace : { [String(get(inp, "place", ""))]: get(inp, "neighbours", []) };
+}
+
+/**
  * Check the triggers: unchanged from the input, or from the draft when there is one
  * @param {Report} report
  * @param {any} inp workshop input
@@ -728,7 +743,7 @@ function checkData(report, inp, out, game) {
 		if (unconditional > MAX_UNCONDITIONAL_OUTCOMES) {
 			report.warnings.push(`${name}: ${unconditional} outcomes without condition (at most ${MAX_UNCONDITIONAL_OUTCOMES})`);
 		}
-		const coverageError = checkCoverage(name, entriesOf(outs).map(([, x]) => x), game.pets);
+		const coverageError = checkCoverage(name, entriesOf(outs).map(([, x]) => x), game.pets, placesOf(inp));
 		if (coverageError) {
 			report.errors.push(coverageError);
 		}

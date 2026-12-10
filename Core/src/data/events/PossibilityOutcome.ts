@@ -257,12 +257,19 @@ function applyOutcomeNextEvent(outcome: PossibilityOutcome, player: Player): voi
 	}
 }
 
-function getMapTypesDestinationLink(outcome: PossibilityOutcome, player: Player): MapLink {
+/**
+ * The links an outcome can send the player through with its map types. The map the player comes from is left out
+ * when the outcome forces no type, or when it avoids it (`avoidPreviousMap`)
+ * @param outcome - The outcome sending the player away
+ * @param player - The player at the end of their trip
+ */
+export function getMapTypesDestinationLinks(outcome: PossibilityOutcome, player: Player): MapLink[] {
 	const {
 		mapTypesDestination, mapTypesExcludeDestination
 	} = outcome;
+	const excludesPreviousMap = !mapTypesDestination || outcome.avoidPreviousMap === true;
 
-	let allowedMapTypes = Maps.getConnectedMapTypes(player, !mapTypesDestination);
+	let allowedMapTypes = Maps.getConnectedMapTypes(player, excludesPreviousMap);
 	if (mapTypesDestination) {
 		allowedMapTypes = allowedMapTypes.filter(mapType => mapTypesDestination.includes(mapType));
 	}
@@ -270,13 +277,25 @@ function getMapTypesDestinationLink(outcome: PossibilityOutcome, player: Player)
 		allowedMapTypes = allowedMapTypes.filter(mapType => !mapTypesExcludeDestination.includes(mapType));
 	}
 
-	return RandomUtils.crowniclesRandom.pick(
-		MapLinkDataController.instance.getMapLinksWithMapTypes(
-			allowedMapTypes,
-			player.getDestinationId() ?? -1,
-			mapTypesDestination ? -1 : player.getPreviousMapId() ?? -1
-		)
+	return MapLinkDataController.instance.getMapLinksWithMapTypes(
+		allowedMapTypes,
+		player.getDestinationId() ?? -1,
+		excludesPreviousMap ? player.getPreviousMapId() ?? -1 : -1
 	);
+}
+
+/**
+ * Whether the outcome still has somewhere to send the player: an outcome avoiding the previous map has nowhere to go
+ * when its only destination is the map the player comes from
+ * @param outcome - The outcome to check
+ * @param player - The player at the end of their trip
+ */
+function hasDestinationLeft(outcome: PossibilityOutcome, player: Player): boolean {
+	return outcome.avoidPreviousMap !== true || getMapTypesDestinationLinks(outcome, player).length > 0;
+}
+
+function getMapTypesDestinationLink(outcome: PossibilityOutcome, player: Player): MapLink {
+	return RandomUtils.crowniclesRandom.pick(getMapTypesDestinationLinks(outcome, player));
 }
 
 function getNextMapLink(outcome: PossibilityOutcome, player: Player): MapLink | null {
@@ -557,6 +576,12 @@ export interface PossibilityOutcome {
 	goBackToPreviousMap?: boolean;
 
 	/**
+	 * Never send the player back to the map they are coming from: it is left out of `mapTypesDestination`, and the
+	 * outcome is hidden from a player coming from its only destination (the troupe giving a lift does not turn back)
+	 */
+	avoidPreviousMap?: boolean;
+
+	/**
 	 * Force the player to stay in the city after the outcome: the destination
 	 * menu is skipped and the player enters the city directly, until they
 	 * explicitly leave via the report command. Ignored when a forced map link
@@ -609,7 +634,7 @@ export async function getValidOutcomesForPlayer(
 	const validOutcomes: [string, PossibilityOutcome][] = [];
 
 	for (const [key, outcome] of Object.entries(outcomes)) {
-		if (await isOutcomeValidForPlayer(outcome, player, playerActiveObjects, traces)) {
+		if (hasDestinationLeft(outcome, player) && await isOutcomeValidForPlayer(outcome, player, playerActiveObjects, traces)) {
 			validOutcomes.push([key, outcome]);
 		}
 	}

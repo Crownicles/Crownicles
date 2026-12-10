@@ -9,12 +9,28 @@ import { keysOf } from "./common.mjs";
 
 // The pet profile of a player whose pet is away on an expedition
 const PET_AWAY = "away";
+
+/**
+ * Where the player can arrive from when an outcome avoids the previous map: for each place of the event and each of its
+ * neighbours taken as the map the player comes from, the arrival hides the outcome when that neighbour was its only destination
+ * @param {any} x outcome data
+ * @param {Record<string, {mapId: number, name: string, type: string}[]>} places neighbours of each place of the event
+ * @returns {string[]} the arrivals hiding the outcome, as "place ← neighbour"
+ */
+function arrivalsHiding(x, places) {
+	const types = get(x, "mapTypesDestination", []);
+	return Object.entries(places).flatMap(([place, neighbours]) => neighbours
+		.filter(origin => !neighbours.some(neighbour => neighbour.mapId !== origin.mapId && types.includes(neighbour.type)))
+		.map(origin => `${place} ← ${origin.name}`));
+}
+
 /**
  * Requirements of each outcome, the consumed materials counting as a material requirement
  * @param {any[]} outs
+ * @param {Record<string, {mapId: number, name: string, type: string}[]>} places neighbours of each place of the event
  * @returns {object[]}
  */
-function coverageRequirements(outs) {
+function coverageRequirements(outs, places) {
 	return outs.map(x => {
 		const requirements = truthy(get(x, "requirements")) ? { ...x.requirements } : {};
 		if (Object.hasOwn(x, "consumeMaterials")) {
@@ -23,6 +39,9 @@ function coverageRequirements(outs) {
 		}
 		if (x.useBed === true) {
 			requirements.bedAvailable = true;
+		}
+		if (x.avoidPreviousMap === true) {
+			requirements.hidingArrivals = arrivalsHiding(x, places);
 		}
 		return requirements;
 	});
@@ -113,6 +132,8 @@ function coverageDimensions(reqs, pets) {
 		["hasBadges", uses("badges") ? [false, true] : [true]],
 		["hasIntroVariant", uses("introVariant") || uses("excludedIntroVariants") ? [false, true] : [false]],
 		["bedAvailable", uses("bedAvailable") ? [false, true] : [true]],
+		// The player comes from elsewhere (null), or from the only destination of an outcome avoiding the previous map
+		["arrival", [null, ...new Set(reqs.flatMap(r => get(r, "hidingArrivals", [])))]],
 		...traceDimensions(reqs)
 	];
 }
@@ -252,6 +273,7 @@ function isProfileCovered(r, profile, pets) {
 		&& isPetTypeCovered(r, availablePet)
 		&& isPetRarityCovered(r, availablePet)
 		&& isPetTagCovered(r, availablePet, pets)
+		&& !get(r, "hidingArrivals", []).includes(profile.arrival)
 		&& !Object.hasOwn(r, "campaignCurrentMissionId");
 }
 
@@ -266,6 +288,7 @@ function uncoveredProfileError(name, profile) {
 	return `${name}: no valid outcome for level=${profile.level} karma=${profile.karma} health=${profile.health} attack=${profile.attack} defense=${profile.defense} speed=${profile.speed} money=${profile.money} class=${profile.class} pet=${pet === null ? "None" : pet === PET_AWAY ? "away" : `(${pet[0]}, ${pet[1]})`}`
 		+ ` cooking=${profile.cooking} weaponLevel=${profile.weaponLevel} armorLevel=${profile.armorLevel} energy=${profile.energyPercent}% materials=${profile.hasMaterials ? "oui" : "aucun"} enchantment=${profile.hasEnchantment ? "oui" : "aucun"} bed=${profile.bedAvailable ? "libre" : "en recharge"}`
 		+ ` trace=${profile.hasIntroVariant ? "oui" : "aucune"}`
+		+ (profile.arrival ? ` arrivée=${profile.arrival}` : "")
 		+ keysOf(profile).filter(key => key.startsWith(TRACE_DIMENSION))
 			.map(key => ` trace de l'event ${key.slice(TRACE_DIMENSION.length)}=${profile[key] ?? "aucune"}`)
 			.join("");
@@ -295,10 +318,11 @@ function* profilesOf(dims) {
  * @param {string} name possibility
  * @param {any[]} outs outcomes of the possibility
  * @param {Map<number, {rarity: number, tags: string[]}>} pets
+ * @param {Record<string, {mapId: number, name: string, type: string}[]>} [places] neighbours of each place of the event
  * @returns {string | null} the error for the first uncovered profile
  */
-export function checkCoverage(name, outs, pets) {
-	const reqs = coverageRequirements(outs);
+export function checkCoverage(name, outs, pets, places = {}) {
+	const reqs = coverageRequirements(outs, places);
 	if (outs.length === 0) {
 		return null;
 	}
@@ -312,7 +336,7 @@ export function checkCoverage(name, outs, pets) {
 
 /**
  * Dimensions of the most common player: karma 0 (karma is not in production yet), no pet, no class, cooking, badge,
- * enchantment or upgrade condition met, average money, full health and energy; only the level and fight stats vary
+ * enchantment or upgrade condition met, average money, full health and energy, coming from anywhere; only the level and fight stats vary
  * @param {object[]} reqs
  * @param {Map<number, {rarity: number, tags: string[]}>} pets
  * @returns {[string, unknown[]][]}
@@ -333,7 +357,8 @@ function commonPlayerDimensions(reqs, pets) {
 		hasWeaponTags: [false],
 		hasBadges: [false],
 		hasIntroVariant: [false],
-		bedAvailable: [true]
+		bedAvailable: [true],
+		arrival: [null]
 	};
 	// The most common player carries no trace of another event
 	return coverageDimensions(reqs, pets).map(([key, values]) => [key, fixed[key] ?? (key.startsWith(TRACE_DIMENSION) ? [null] : values)]);
@@ -347,7 +372,7 @@ function commonPlayerDimensions(reqs, pets) {
  * @returns {string | null} the warning for the first common profile with a single valid outcome
  */
 export function checkMonotony(name, outs, pets) {
-	const reqs = coverageRequirements(outs.map(([, x]) => x));
+	const reqs = coverageRequirements(outs.map(([, x]) => x), {});
 	for (const profile of profilesOf(commonPlayerDimensions(reqs, pets))) {
 		const valid = outs.filter((_, i) => isProfileCovered(reqs[i], profile, pets));
 		if (valid.length === 1) {

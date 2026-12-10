@@ -10,6 +10,8 @@ const RESOURCES_DIRECTORY = resolve(__dirname, "../../../resources");
 
 type Outcome = {
 	goBackToPreviousMap?: boolean;
+	avoidPreviousMap?: boolean;
+	mapLink?: number;
 	mapTypesDestination?: string[];
 	mapTypesExcludeDestination?: string[];
 };
@@ -65,5 +67,16 @@ describe("Big event destinations", () => {
 				.map(([outcomeId]) => `${eventId}.${possibilityName}.${outcomeId}`)));
 
 		expect(withoutFallback).toEqual([]);
+	});
+
+	// Only a destination drawn among map types can leave the previous map out: a forced link or a U-turn goes where it says
+	it("should only avoid the previous map when the outcome draws its destination among map types", () => {
+		const misplaced = [...readJsonFiles<BigEvent>("events")].flatMap(([eventId, event]) => Object.entries(event.possibilities)
+			.flatMap(([possibilityName, possibility]) => Object.entries(possibility.outcomes)
+				.filter(([, outcome]) => Object.hasOwn(outcome, "avoidPreviousMap")
+					&& (outcome.avoidPreviousMap !== true || !outcome.mapTypesDestination || outcome.goBackToPreviousMap || outcome.mapLink !== undefined))
+				.map(([outcomeId]) => `${eventId}.${possibilityName}.${outcomeId}`)));
+
+		expect(misplaced).toEqual([]);
 	});
 });
