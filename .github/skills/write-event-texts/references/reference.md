@@ -108,6 +108,7 @@ Part des 187 joueurs actifs sur 14 jours (mesurée le 22/11/2026). La plupart on
 - La richesse se **montre** : une bourse qui tinte, des vêtements fins, un marchand qui flaire le client, un pickpocket qui vous repère. Le texte ne donne jamais le montant.
 - Elle ne sert pas de garde-fou : le jeu ne fait jamais descendre l'argent sous zéro (`addMoney` et `spendMoney` s'arrêtent à 0). Une issue où le joueur **paie** (`money` négatif, tag `moneyUsage`) n'exige donc pas qu'il ait la somme. Une condition d'argent raconte une bourse (presque vide, rebondie), jamais le simple prix d'un achat ; une issue pour le joueur fauché reste bienvenue quand elle raconte quelque chose.
 - Comme pour une stat, un riche n'a pas que des avantages : on lui gonfle les prix, on cherche à le détrousser.
+- **Le tag `moneyUsage` va seulement sur l'argent que le joueur dépense** : un achat, un péage, des frais, une amende, un pari, un pourboire. Le jeu le retire alors avec `spendMoney`, qui compte pour la mission « dépenser de l'argent ». Une bourse volée par un pickpocket ou tombée dans la rivière n'a pas ce tag : le joueur n'a rien dépensé.
 
 ## Combats (`fight`) et énergie (`energyPercent`)
 
