@@ -211,7 +211,8 @@
           "karma": 2,
           "mapTypesDestination": [
             "ci"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "11": {
           "requirements": {

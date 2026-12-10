@@ -72,7 +72,8 @@
           },
           "mapTypesDestination": [
             "vi"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "7": {
           "requirements": {

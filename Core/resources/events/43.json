@@ -48,7 +48,8 @@
           },
           "mapTypesDestination": [
             "pl"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "5": {
           "requirements": {

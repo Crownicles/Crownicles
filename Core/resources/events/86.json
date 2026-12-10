@@ -29,7 +29,8 @@
           },
           "mapTypesDestination": [
             "ro"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "3": {
           "effect": "occupied",

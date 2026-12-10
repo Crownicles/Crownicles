@@ -286,12 +286,14 @@
         "1": {
           "mapTypesDestination": [
             "la"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "2": {
           "mapTypesDestination": [
             "vi"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "3": {
           "effect": "lost"

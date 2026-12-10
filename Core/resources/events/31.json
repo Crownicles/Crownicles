@@ -252,6 +252,7 @@
           "mapTypesDestination": [
             "vi"
           ],
+          "avoidPreviousMap": true,
           "karma": 1
         },
         "7": {

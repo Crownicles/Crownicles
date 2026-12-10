@@ -33,7 +33,8 @@
           "karma": 1,
           "mapTypesDestination": [
             "ri"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "3": {
           "requirements": {
@@ -266,7 +267,8 @@
           "karma": 2,
           "mapTypesDestination": [
             "ri"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "3": {
           "requirements": {
