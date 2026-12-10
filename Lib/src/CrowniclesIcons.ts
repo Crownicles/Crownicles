@@ -1233,13 +1233,14 @@ export const CrowniclesIcons: {
 		69: {
 			accept: "👍",
 			compromise: "🤝",
-			deny: "👿",
+			deny: "✋",
 			end: {
 				0: "👁️",
 				1: "😶",
 				2: "🍃",
 				3: "🐾"
-			}
+			},
+			mock: "😏"
 		},
 		7: {
 			check: "🚪",
