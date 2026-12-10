@@ -1595,6 +1595,19 @@ export const CrowniclesIcons: {
 			},
 			pay: "🪙",
 			skip: "🚶"
+		},
+		94: {
+			climb: "🌳",
+			end: {
+				0: "😨",
+				1: "🪨",
+				2: "🐺",
+				3: "💦"
+			},
+			face: "🛡️",
+			fire: "🔥",
+			ration: "🍖",
+			river: "🌊"
 		}
 	},
 	mapTypes: {

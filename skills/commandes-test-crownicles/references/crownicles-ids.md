@@ -946,6 +946,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 91 | Sur la Rivière Vacarme, les pluies ont gonflé le courant. Au gué de galets où vous comptiez traverser, une corde tendue entre deux pieux en |
 | 92 | À Ville Forte, vous poussez la porte de la Chope Sanglante, où l'air sent la bière et le tabac. Parmi les trophées de monstres qui couvrent |
 | 93 | Sur la grand-place de Claire de Ville, face à la Bourse, un jeune barde accorde son luth au milieu des passants. Pour quelques pièces, il me |
+| 94 | Sur le Chemin aux Loups, le sentier longe la Vacarme au pied d'un talus planté de hêtres. Un hurlement monte derrière vous, un autre lui rép |
 
 ## Mini-événements (/test smallEvent <nom>)
 

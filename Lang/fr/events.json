@@ -6091,5 +6091,88 @@
         }
       }
     }
+  },
+  "94": {
+    "text": "Sur le Chemin aux Loups, le sentier longe la Vacarme au pied d'un talus planté de hêtres. Un hurlement monte derrière vous, un autre lui répond devant. Des silhouettes grises se glissent entre les troncs : la meute qui vit dans les tanières du talus vous a encerclé, et elle vous pousse pas à pas vers la berge glissante, où gronde la rivière.",
+    "possibilities": {
+      "face": {
+        "text": "Faire face à la meute.",
+        "outcomes": {
+          "0": "Vous vous adossez à un hêtre, un bâton ramassé à la main, et faites face. Les loups tournent autour de vous et testent votre garde. L'un d'eux vous mord au mollet avant que la meute renonce et disparaisse dans les fougères.",
+          "1": "Vous criez de toutes vos forces en agitant les bras. Surpris, les loups reculent d'un pas, puis d'un autre, et la meute finit par se fondre entre les hêtres. Vous repartez la voix cassée, en surveillant vos arrières.",
+          "2": "Le chef de la meute, un grand loup au pelage presque blanc, s'avance et retrousse les babines. Derrière lui, les autres attendent son signal.",
+          "3": "Le chef de la meute, un vieux loup au pelage blanchi et couturé de cicatrices, s'avance vers vous. Derrière lui, la meute se tient prête à bondir.",
+          "4": "Vous voulez faire face, mais la fatigue vous rend lent, et les loups le sentent. Deux d'entre eux se jettent sur vous, et vous ne vous dégagez qu'en roulant jusqu'au bord de l'eau, mordu à la jambe.",
+          "5": "Votre loup s'avance devant vous, les oreilles dressées. Le chef de la meute le flaire longuement, puis lui lèche le museau, et toute la meute vous laisse passer, comme si vous étiez des leurs. Votre loup revient se coller contre vos jambes.",
+          "6": "Votre familier se campe devant vous, menaçant. Les loups hésitent, jaugent la bête, puis reculent un à un vers les tanières.",
+          "7": "Vous avez croisé assez de meutes pour savoir qu'il ne faut jamais leur tourner le dos. Vous plantez votre regard dans celui du chef et avancez d'un pas, puis d'un autre. Le grand loup soutient votre regard, puis s'écarte, et la meute avec lui.",
+          "8": "Deux loups vous sautent dessus, mais leurs crocs ripent sur votre armure. Après quelques assauts inutiles, la meute renonce et regagne les tanières."
+        },
+        "fights": {
+          "2": {
+            "won": "Le grand loup blanc finit par rompre et file vers les tanières, suivi de sa meute. Un bûcheron que la meute tenait acculé contre un rocher sort de sa cachette, encore tremblant, et vous remercie d'une bourse.",
+            "lost": "Le grand loup blanc vous renverse et vous mord à l'épaule, puis il rappelle sa meute d'un hurlement, comme si la leçon suffisait. Vous repartez en serrant votre bras contre vous."
+          },
+          "3": {
+            "won": "Le vieux loup blanc plie enfin et regagne les tanières, la meute sur ses talons. Dans les fougères où il se tenait à l'affût, vous trouvez le sac qu'un voyageur a abandonné en fuyant : une bourse et un objet y sont encore.",
+            "lost": "Le vieux loup blanc esquive chacun de vos coups, vous plaque au sol et vous laisse sa marque à l'épaule. D'un hurlement, il rappelle sa meute, et vous vous relevez seul au bord du chemin."
+          }
+        }
+      },
+      "climb": {
+        "text": "Grimper dans un hêtre.",
+        "outcomes": {
+          "0": "Vous vous élancez vers le hêtre le plus proche, mais un loup vous rattrape avant la première branche et vous mord au mollet. Vous vous hissez enfin, la jambe en sang, et attendez des heures que la meute se lasse.",
+          "1": "Vous atteignez le hêtre juste à temps et vous hissez sur une branche, les crocs claquant sous vos bottes. La meute tourne au pied de l'arbre plus longtemps que prévu, puis s'en va.",
+          "2": "En trois bonds, vous êtes perché dans le hêtre. Les loups tournent un moment au pied de l'arbre, puis renoncent, et vous redescendez sans une égratignure.",
+          "3": "La branche où vous vous hissez ploie sous le poids de votre lourde armure, et vous restez pendu juste à hauteur des crocs. Un loup vous mord le talon avant que vous parveniez à monter plus haut, et vous attendez ensuite plus longtemps que prévu que la meute se lasse.",
+          "4": "Votre familier grimpe dans le hêtre à vos côtés et s'installe sur une branche près de vous. Vous regardez ensemble la meute tourner en rond sous vos pieds jusqu'à ce qu'elle se lasse.",
+          "5": "Votre familier s'envole et tournoie au-dessus de la meute. Les loups lèvent la tête pour le suivre des yeux, et vous en profitez pour grimper dans le hêtre sans qu'aucun ne vous rattrape. Vous attendez ensuite sur votre branche que la meute se disperse.",
+          "6": "Vous grimpez dans le hêtre le plus proche et vous installez sur une grosse branche. La meute s'assoit en cercle au pied de l'arbre, sans se presser. Elle ne se décide à partir qu'au bout de plusieurs heures.",
+          "7": "Dans le hêtre voisin, un colporteur est perché lui aussi, assiégé par la meute depuis le matin. Vous passez le temps à échanger des nouvelles d'un arbre à l'autre. Quand les loups s'en vont enfin, il fouille son sac et vous offre un objet pour vous remercier de la compagnie."
+        }
+      },
+      "river": {
+        "text": "Sauter dans la Vacarme.",
+        "outcomes": {
+          "0": "Vous sautez dans la Vacarme. Le courant vous happe aussitôt et vous roule contre les rochers. Vous vous agrippez enfin à une branche bien plus bas et vous hissez sur la berge, couvert de bleus mais loin de la meute. Vous reprenez la route vers le Lac Mirage, où la rivière se jette.",
+          "1": "Vous sautez dans la Vacarme et nagez de toutes vos forces, mais le courant vous emporte malgré tout. Vous reprenez pied bien plus bas, grelottant, et poursuivez votre route vers le Lac Mirage.",
+          "2": "Vous plongez dans la Vacarme et traversez le courant à grandes brasses jusqu'à l'autre rive. Sur la berge d'en face, la meute vous regarde partir sans oser vous suivre.",
+          "3": "Vous sautez dans la Vacarme, mais votre lourde armure vous entraîne vers le fond. Vous ne remontez qu'en vous accrochant aux rochers, à demi noyé, et vous vous traînez sur la berge bien plus bas, loin des loups, avant de repartir vers le Lac Mirage.",
+          "4": "Vous sautez dans la Vacarme, et votre familier plonge avec vous. Il vous guide entre les remous jusqu'à un contre-courant qui vous ramène sur la berge, loin de la meute.",
+          "5": "Vous sautez dans la Vacarme. Le courant vous emporte loin de la meute, et vous finissez par vous hisser sur un banc de galets, trempé jusqu'aux os."
+        }
+      },
+      "fire": {
+        "text": "Allumer un feu.",
+        "outcomes": {
+          "0": "Vous ramassez des branches mortes et battez le briquet. Le bois humide fume plus qu'il ne brûle, mais la fumée suffit : les loups reculent en éternuant et finissent par s'éloigner.",
+          "1": "Vous battez le briquet sur une poignée de feuilles mortes, mais rien ne prend. Pendant que vous vous acharnez, un loup vous arrache votre sac et file dans les fougères. Vous le retrouvez plus loin, éventré, et vos provisions ont disparu.",
+          "2": "Vous allumez un feu de branches mortes, et la meute recule devant les flammes avant de regagner les tanières. Quand le calme revient, un gémissement monte d'un creux, sous les racines d'un hêtre : un louveteau maigre et seul, que la meute semble avoir laissé derrière elle depuis des jours. Vous partagez avec lui un peu de vos provisions, et il ne vous quitte plus.",
+          "3": "Vous approchez votre arme d'un tas de feuilles mortes, qui s'embrasent aussitôt. Les flammes montent d'un coup, et la meute détale sans demander son reste.",
+          "4": "Vous rassemblez du bois mort, et votre familier l'embrase d'un coup. La meute recule devant les flammes, puis disparaît dans les fougères.",
+          "5": "Vous jetez une poignée de poudre de charbon de votre sac sur vos premières braises. Elles s'embrasent en une gerbe d'étincelles qui fait détaler toute la meute.",
+          "6": "Pas encore habitué aux bivouacs, vous allumez votre feu face au vent, qui vous rabat toute la fumée au visage. Le temps de le déplacer en toussant, les loups se sont rapprochés, et il vous faut un moment pour les repousser à coups de tisons."
+        }
+      },
+      "ration": {
+        "text": "Lancer vos provisions.",
+        "outcomes": {
+          "0": "Vous jetez aux loups toutes les provisions de votre sac. La meute se dispute les morceaux, et vous filez pendant ce temps-là. Plus loin, votre estomac vous rappelle ce que vous avez sacrifié.",
+          "1": "Vous lancez vos provisions le plus loin possible sur le sentier. Les loups s'y précipitent, et vous passez sans encombre, le ventre vide mais entier.",
+          "2": "En cuisinier avisé, vous frottez un morceau de viande d'herbes à l'odeur forte avant de le lancer loin derrière vous. Toute la meute suit l'odeur jusque dans les fougères, et vous passez en gardant le reste de vos provisions.",
+          "3": "Dans la panique, vous jetez aux loups tout votre sac, provisions comprises. Ils le mettent en pièces, et vous ne récupérez plus loin qu'une besace mâchonnée et vidée de vos vivres.",
+          "4": "Votre loup s'avance, prend une part de vos provisions dans sa gueule et la dépose devant le chef de la meute. Le partage fait, la meute vous ouvre le chemin, et vous gardez le reste de vos vivres."
+        }
+      },
+      "end": {
+        "outcomes": {
+          "0": "Vous restez figé, sans un geste. Les loups vous flairent l'un après l'autre, puis la meute vous juge sans intérêt et s'éloigne. Il vous faut un moment pour que vos jambes cessent de trembler.",
+          "1": "Vous ramassez une pierre et la lancez sur le chef de la meute, qui l'évite sans peine et charge. Il vous mord à l'avant-bras avant que vous ne parveniez à le repousser, puis la meute se retire.",
+          "2": "Pendant que vous hésitez, votre loup répond aux hurlements de la meute. Ils hurlent ensemble un long moment, puis la meute s'éloigne, comme apaisée, et votre loup revient vers vous.",
+          "3": "Vous reculez lentement sans quitter la meute des yeux. Votre pied glisse sur la berge mouillée, et vous tombez à la renverse dans la Vacarme. Le courant vous emporte loin des loups, et vous vous hissez sur la berge bien plus bas, trempé et grelottant."
+        }
+      }
+    }
   }
 }
