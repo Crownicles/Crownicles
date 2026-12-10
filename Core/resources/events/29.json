@@ -21,7 +21,8 @@
               "max": 39
             }
           },
-          "effect": "sleeping"
+          "effect": "sleeping",
+          "health": -6
         }
       }
     },
