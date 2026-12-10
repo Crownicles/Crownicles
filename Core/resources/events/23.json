@@ -17,6 +17,9 @@
         },
         "2": {
           "requirements": {
+            "level": {
+              "max": 55
+            },
             "excludedIntroVariants": [
               "portrait"
             ]
@@ -48,6 +51,32 @@
           "requirements": {
             "introVariant": "portrait"
           },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 129
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "min": 130
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
+          },
+          "health": 10,
           "effect": "occupied",
           "lostTime": 20,
           "karma": 1
