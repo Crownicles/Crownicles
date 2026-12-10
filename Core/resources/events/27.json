@@ -47,7 +47,8 @@
               27
             ]
           },
-          "effect": "scared"
+          "effect": "occupied",
+          "lostTime": 15
         },
         "7": {
           "requirements": {
