@@ -5,6 +5,63 @@
         "0": {
           "health": -5,
           "mapLink": 98
+        },
+        "1": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "2": {},
+        "3": {
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          },
+          "effect": "scared"
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30
+        },
+        "5": {
+          "requirements": {
+            "validClassIds": [
+              24
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          },
+          "petLove": 1
+        },
+        "7": {
+          "requirements": {
+            "petTags": [
+              "nocturnal"
+            ]
+          },
+          "petLove": 1,
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "8": {
+          "giveMaterials": {
+            "ids": [
+              89
+            ],
+            "quantity": 2
+          }
         }
       }
     },
@@ -14,13 +71,179 @@
           "condition": {
             "canAcceptPet": true
           },
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "givePet": {
+            "petIds": [
+              99
+            ]
+          },
+          "effect": "scared"
+        },
+        "1": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "level": {
+              "min": 31,
+              "max": 95
+            }
+          },
           "givePet": {
             "petIds": [
               99
             ]
           }
         },
-        "1": {
+        "2": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "givePet": {
+            "petIds": [
+              99
+            ]
+          }
+        },
+        "3": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "cookingLevel": {
+              "max": 69
+            }
+          },
+          "givePet": {
+            "petIds": [
+              99
+            ]
+          }
+        },
+        "4": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "givePet": {
+            "petIds": [
+              99
+            ]
+          }
+        },
+        "5": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "speed": {
+              "max": 40
+            }
+          },
+          "givePet": {
+            "petIds": [
+              101
+            ]
+          },
+          "effect": "freezing",
+          "health": -60,
+          "mapLink": 99
+        },
+        "6": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "speed": {
+              "min": 41,
+              "max": 349
+            }
+          },
+          "givePet": {
+            "petIds": [
+              101
+            ]
+          },
+          "effect": "freezing",
+          "health": -40,
+          "mapLink": 99
+        },
+        "7": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "givePet": {
+            "petIds": [
+              101
+            ]
+          },
+          "health": -20,
+          "mapLink": 99
+        },
+        "8": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "defense": {
+              "max": 519
+            }
+          },
+          "givePet": {
+            "petIds": [
+              101
+            ]
+          },
+          "health": -10
+        },
+        "9": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "defense": {
+              "min": 520
+            }
+          },
+          "givePet": {
+            "petIds": [
+              101
+            ]
+          }
+        },
+        "10": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "oneshot": true,
+          "mapLink": 98
+        },
+        "11": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "oneshot": true,
+          "mapLink": 98
+        },
+        "12": {
           "condition": {
             "canAcceptPet": true
           },
@@ -30,26 +253,38 @@
             }
           }
         },
-        "2": {},
-        "3": {
-          "condition": {
-            "canAcceptPet": true
+        "13": {},
+        "14": {
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "15": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "16": {
+          "requirements": {
+            "validPetTypeIds": [
+              99
+            ]
+          }
+        },
+        "17": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
           },
-          "givePet": {
-            "petIds": [
+          "effect": "occupied",
+          "lostTime": 25
+        },
+        "18": {
+          "requirements": {
+            "validPetTypeIds": [
               101
             ]
           },
-          "effect": "freezing",
-          "health": -80,
-          "mapLink": 99
-        },
-        "4": {
-          "condition": {
-            "canAcceptPet": true
-          },
-          "oneshot": true,
-          "mapLink": 98
+          "effect": "freezing"
         }
       }
     },
@@ -69,21 +304,66 @@
           "condition": {
             "canAcceptPet": true
           },
+          "requirements": {
+            "attack": {
+              "max": 90
+            }
+          },
           "givePet": {
             "petIds": [
               100
             ]
           },
-          "health": -20,
+          "health": -15,
           "mapLink": 99
         },
         "2": {
-          "health": -35,
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "attack": {
+              "min": 91,
+              "max": 439
+            }
+          },
+          "givePet": {
+            "petIds": [
+              100
+            ]
+          },
+          "health": -10,
+          "mapLink": 99
+        },
+        "3": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "attack": {
+              "min": 440
+            }
+          },
+          "givePet": {
+            "petIds": [
+              100
+            ]
+          },
+          "health": -5,
+          "mapLink": 99
+        },
+        "4": {
+          "health": -30,
           "effect": "confounded",
           "money": -200,
           "mapLink": 98
         },
-        "3": {
+        "5": {
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          },
           "randomItem": {
             "rarity": {
               "min": 3
@@ -91,6 +371,69 @@
           },
           "effect": "occupied",
           "lostTime": 120
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 56
+            }
+          },
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30
+        },
+        "7": {
+          "effect": "drunk"
+        },
+        "8": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "givePet": {
+            "petIds": [
+              27
+            ]
+          }
+        },
+        "9": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "givePet": {
+            "petIds": [
+              100
+            ]
+          }
+        },
+        "10": {
+          "money": 50
+        },
+        "11": {
+          "requirements": {
+            "validPetTypeIds": [
+              27
+            ]
+          },
+          "petLove": 1
+        },
+        "12": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "validPetTypeIds": [
+              27
+            ]
+          },
+          "givePet": {
+            "petIds": [
+              27
+            ]
+          }
         }
       }
     },
@@ -111,15 +454,99 @@
           "condition": {
             "canAcceptPet": true
           },
+          "requirements": {
+            "level": {
+              "max": 95
+            }
+          },
           "effect": "scared",
           "money": -1000
         },
         "2": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "money": -1000
+        },
+        "3": {
+          "requirements": {
+            "cookingLevel": {
+              "max": 69
+            }
+          },
+          "health": 5,
           "money": 100,
           "randomItem": {},
-          "health": 5,
           "effect": "occupied",
           "lostTime": 30
+        },
+        "4": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "health": 8,
+          "money": 100,
+          "randomItem": {},
+          "effect": "occupied",
+          "lostTime": 30
+        },
+        "5": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "givePet": {
+            "petIds": [
+              100
+            ]
+          }
+        },
+        "6": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "7": {
+          "requirements": {
+            "attack": {
+              "max": 440
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60
+        },
+        "8": {
+          "requirements": {
+            "attack": {
+              "min": 441,
+              "max": 699
+            }
+          },
+          "health": -5,
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "9": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          }
+        },
+        "10": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          },
+          "money": 150,
+          "effect": "occupied",
+          "lostTime": 10
         }
       }
     },
@@ -150,9 +577,47 @@
           "condition": {
             "canAcceptPet": true
           },
-          "health": -120,
+          "requirements": {
+            "defense": {
+              "max": 180
+            }
+          },
+          "health": -60,
           "effect": "injured",
           "mapLink": 98
+        },
+        "5": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "defense": {
+              "min": 181,
+              "max": 519
+            }
+          },
+          "health": -45,
+          "effect": "injured",
+          "mapLink": 98
+        },
+        "6": {
+          "condition": {
+            "canAcceptPet": true
+          },
+          "requirements": {
+            "defense": {
+              "min": 520
+            }
+          },
+          "health": -20,
+          "mapLink": 98
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              99
+            ]
+          }
         }
       }
     }

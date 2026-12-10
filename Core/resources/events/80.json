@@ -1,8 +1,129 @@
 {
   "possibilities": {
+    "end": {
+      "outcomes": {
+        "0": {
+          "mapLink": 97
+        },
+        "1": {
+          "effect": "occupied",
+          "lostTime": 25
+        },
+        "2": {
+          "mapLink": 97
+        },
+        "3": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "freezing",
+          "mapLink": 97
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "mapLink": 97
+        },
+        "5": {
+          "requirements": {
+            "validPetTypeIds": [
+              99
+            ]
+          },
+          "mapLink": 97
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          },
+          "mapLink": 97
+        }
+      }
+    },
     "followPath": {
       "outcomes": {
         "0": {
+          "mapLink": 97
+        },
+        "1": {
+          "giveMaterials": {
+            "ids": [
+              87
+            ],
+            "quantity": 3
+          },
+          "mapLink": 97
+        },
+        "2": {
+          "requirements": {
+            "speed": {
+              "max": 25
+            }
+          },
+          "effect": "confounded",
+          "mapLink": 97
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 11
+            }
+          },
+          "mapLink": 97
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "effect": "scared",
+          "mapLink": 97
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "mapLink": 97
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              27,
+              99,
+              100,
+              101
+            ]
+          },
+          "mapLink": 97
+        },
+        "7": {
+          "requirements": {
+            "petTags": [
+              "grazer"
+            ]
+          },
+          "mapLink": 97
+        },
+        "8": {
+          "requirements": {
+            "materials": {
+              "ids": [
+                5,
+                53,
+                69
+              ]
+            }
+          },
           "mapLink": 97
         }
       }
@@ -15,17 +136,53 @@
           ]
         },
         "1": {
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          },
           "effect": "scared",
           "mapTypesExcludeDestination": [
             "hauntedHouse"
           ]
-        }
-      }
-    },
-    "end": {
-      "outcomes": {
-        "0": {
-          "mapLink": 97
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 119
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 10,
+          "mapTypesExcludeDestination": [
+            "hauntedHouse"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "mapTypesExcludeDestination": [
+            "hauntedHouse"
+          ]
+        },
+        "4": {
+          "mapTypesExcludeDestination": [
+            "hauntedHouse"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "mount"
+            ]
+          },
+          "mapTypesExcludeDestination": [
+            "hauntedHouse"
+          ]
         }
       }
     }

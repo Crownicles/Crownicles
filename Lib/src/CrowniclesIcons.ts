@@ -1408,16 +1408,34 @@ export const CrowniclesIcons: {
 			plains: "🏞️"
 		},
 		80: {
+			end: {
+				0: "🦇",
+				1: "😶",
+				2: "🪨",
+				3: "😴",
+				4: "🎃",
+				5: "🔥",
+				6: "👻"
+			},
 			followPath: "🚶",
-			turnAround: "⤵️",
-			end: { 0: "🦇" }
+			turnAround: "⤵️"
 		},
 		81: {
-			visitLobby: "🔍",
-			visitFloor: "↗️",
-			visitBasement: "🕸️",
+			end: {
+				0: "🚶",
+				1: "🖼️",
+				2: "👣",
+				3: "😱",
+				4: "🪑",
+				5: "🔮",
+				6: "👻",
+				7: "🕸️",
+				8: "🕯️"
+			},
 			randomRoom: "🚪",
-			end: { 0: "🚶" }
+			visitBasement: "🕸️",
+			visitFloor: "↗️",
+			visitLobby: "🔍"
 		},
 		82: {
 			alertGuards: "📢",
