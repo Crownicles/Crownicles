@@ -2710,7 +2710,7 @@
         "outcomes": {
           "0": "Dès le premier accord, vous voilà dans un lit, auprès de votre bien-aimée. Puis vous sentez une sangle autour de votre taille. Vous n'avez plus ni bras ni jambes. Pérotin voit votre panique et conclut que tout n'était qu'un rêve. Vos membres reviennent, mais vous restez secoué.",
           "1": "La chanson vous emmène en mer avec un seul matelot : votre amour. Sur une île déserte, une croix marque un trésor. Par cupidité, vous repartez avec le coffre et sans le matelot. Au réveil, Pérotin a gardé l'or pour sa chanson, mais vous tenez un objet bien réel.",
-          "2": "Pérotin a entendu parler de vos exploits et vous demande de qui vous êtes épris. Vous n'en avez aucune idée : il chante plutôt la Vieille et le Faux Monstre, où vous jouez le monstre. Sa poudre est trop légère et vous connaissez la fin : vous perdez un moment, rien de plus.",
+          "2": "Pérotin a entendu parler de vos exploits et vous demande de qui vous êtes épris. Vous avouez que vos années de route ne vous ont guère laissé le temps d'aimer : il chante plutôt la Vieille et le Faux Monstre, où vous jouez le monstre. Sa poudre est trop légère et vous connaissez la fin : vous perdez un moment, rien de plus.",
           "3": "Votre familier vient se poser tout près de Pérotin. Ravi, Pérotin l'ajoute à sa chanson, qui tourne à la noce de village : on danse, on pleure, on trinque. Quand la vision se dissipe, la foule émue a rempli le chapeau, et Pérotin partage avec vous.",
           "4": "Pérotin vous dévisage, sourit, et chante votre amour pour une voleuse de grand chemin qui vous ressemble trait pour trait. Vous filez le parfait amour. Au réveil, la belle a disparu et votre bourse est plus légère. Pérotin jure n'y être pour rien.",
           "5": "Pérotin remarque vos bandages et change de couplet : dans sa chanson, votre amante passe la nuit à soigner vos plaies. Au réveil, vos pansements ont bel et bien été refaits. Pérotin sifflote en refermant un pot d'onguent."
@@ -4268,9 +4268,10 @@
           "1": "Après le rituel, vous vous sentez invincible. Puis Donia disparaît entre les arbres, et la sensation part avec elle. Vous la cherchez longtemps pour qu'elle recommence, en vain. Vous repartez honteux, en vous promettant de ne plus vous laisser prendre.",
           "2": "Donia semble avoir entendu parler de vous en bien. Elle vous bénit avec un soin particulier et vous remercie de ne pas vous moquer de ses croyances. Vous la saluez poliment, et elle repart d'un pas léger.",
           "3": "Votre chat se hérisse quand le bâton passe près de lui, puis file dans les fougères. Donia éclate de rire et s'en va. Vous mettez un bon quart d'heure à retrouver votre chat, qui boude sous une souche.",
-          "4": "Donia sort de sa sacoche une poudre bleue. Vous la reconnaissez : elle fait dormir. Vous en respirez une pincée et vous endormez contre un arbre. Vous rêvez du château, où le roi pose enfin la Couronne sur votre tête devant toute la cour. Vous vous réveillez reposé.",
+          "4": "Donia sort de sa sacoche une poudre bleue. Vous la reconnaissez à temps : elle fait dormir. Quand elle vous la souffle au visage, vous retenez votre souffle, et seuls quelques grains vous chatouillent le nez. Vous vous assoupissez un moment contre un arbre, puis repartez reposé, sous le regard déçu de Donia.",
           "5": "Donia a entendu parler de vos dons aux bénédictions de l'Oracle. Piquée au vif, elle met tout son art dans la sienne : son bâton tourne longtemps autour de vous, et ses murmures se font graves. Quand elle repart, fière d'elle, vous vous sentez étrangement reposé.",
-          "6": "Donia fait tourner son bâton autour de vous en murmurant. Quand il frôle votre arme, une lueur court sur le métal. Donia s'arrête net, bouche bée : à voir son air, c'est la première fois qu'une de ses bénédictions fait quelque chose. Ravie, elle fouille sa sacoche et vous offre un objet."
+          "6": "Donia fait tourner son bâton autour de vous en murmurant. Quand il frôle votre arme, une lueur court sur le métal. Donia s'arrête net, bouche bée : à voir son air, c'est la première fois qu'une de ses bénédictions fait quelque chose. Ravie, elle fouille sa sacoche et vous offre un objet.",
+          "7": "Pour vous bénir, Donia vous souffle au visage une poudre bleue. La forêt se met à tanguer, et elle vous guide jusqu'à un arbre, contre lequel vous vous endormez. Vous rêvez du château, où le roi annonce une fois de plus qu'il quittera la Couronne à la fin de la saison prochaine. Vous vous réveillez reposé."
         }
       },
       "compromise": {
@@ -5808,7 +5809,7 @@
           "2": "Vous traversez la voie sans vous arrêter. Deux gardes vous reconnaissent et ne cherchent pas à comprendre : ils vous arrêtent pour outrage à la Garde et vous jettent en cellule.",
           "3": "Vous heurtez un soldat, qui lève le poing. Vous lui saisissez le bras et le plaquez au sol. Des rires parcourent la colonne. Amusé, le roi Aubéric vous fait remettre une belle somme, puis vous ordonne de dégager la voie.",
           "4": "Vous traversez devant les chevaux. Un garde vous donne un coup de lance, mais votre armure arrête l'essentiel du choc. Vous filez parmi les passants avant qu'on vous attrape, le bras un peu douloureux.",
-          "5": "Un garde reconnaît en vous un chevalier et vous salue. Il vous demande poliment d'attendre au bord de la voie. Vous n'insistez pas et patientez quelques minutes, le temps que la colonne passe.",
+          "5": "Vous continuez d'avancer malgré la sommation. Un garde vous barre la route, puis reconnaît en vous un chevalier et vous salue : il vous prie poliment d'attendre au bord de la voie. Vous n'insistez pas et patientez un moment, le temps que la colonne passe.",
           "6": "Vous traversez devant les chevaux. Un garde vous donne un coup de lance dans les côtes. Le souffle coupé, vous filez parmi les passants avant qu'on vous attrape. Vous marchez un moment plié en deux, une main sur le flanc."
         }
       },

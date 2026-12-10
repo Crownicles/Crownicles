@@ -42,8 +42,9 @@
               24
             ]
           },
-          "effect": "sleeping",
-          "health": 25,
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 15,
           "karma": 1
         },
         "5": {
@@ -69,6 +70,11 @@
           "effect": "occupied",
           "lostTime": 15,
           "randomItem": {},
+          "karma": 1
+        },
+        "7": {
+          "effect": "sleeping",
+          "health": 25,
           "karma": 1
         }
       }

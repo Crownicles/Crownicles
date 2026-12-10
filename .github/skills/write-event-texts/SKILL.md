@@ -55,6 +55,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
   - Un joueur rapide rattrape le voleur ; un joueur au karma bas est reconnu, et on se méfie de lui ou on le recrute. Event 20 : *le garde reconnaît votre air mal famé* est devenu *le garde vous reconnaît*, puis il le recrute pour un sale travail.
   - Celui qui reconnaît le joueur dit ce qu'il a entendu. *Il a entendu parler de vous*, seul ou suivi de *et pas en bien*, reste vague, comme *on lui a dit du bien de vous*, devenu un tic des réécritures ; event 20 : *il a entendu parler de votre hargne* ; event 24 : *on lui a vanté votre bonté*. Le validateur avertit de ces formules.
   - Un seul signe suffit. Empiler les marques de la condition alourdit la phrase. Event 8, vitesse forte : *vous vous rattrapez aussitôt à une branche basse. Vous repartez sans ralentir* est devenu *vous vous rattrapez immédiatement à une branche basse, et vous passez le col d'un bon pas* (le propriétaire).
+  - La condition change la façon dont le joueur s'en sort, jamais la logique de la scène. Event 69 : le Mage mystique reconnaissait la poudre qui fait dormir, puis en respirait une pincée de lui-même ; il la reconnaît maintenant à temps et retient son souffle quand Donia la lui souffle au visage. Un profil compétent se protège mieux, il ne se jette pas dans le piège qu'il a vu (le propriétaire).
 - **Registre sobre.**
   - Pas de *héros de légende*, de *gratitude éternelle*, de *noble quête*.
   - Un « ! » au plus par texte. Pas de points de suspension en fin d'introduction.
@@ -135,7 +136,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Présent permanent.**
   - Pas de « plus jamais » ni de « désormais ».
   - Pas de mort d'un personnage récurrent.
-  - Le joueur ne sauve pas la princesse, n'est pas adoubé et ne reçoit pas la Couronne : on reste à échelle humaine.
+  - Le joueur ne sauve pas la princesse, n'est pas adoubé et ne reçoit pas la Couronne : on reste à échelle humaine. Pas même en rêve, en chanson ou en hallucination : le joueur relit le texte à chaque passage. Pour un rêve de château, la bible offre un running gag : le roi repousse encore une fois son départ (event 69, le propriétaire).
   - L'aléatoire s'explique par un trait de caractère.
   - **Une scène qui revient doit pouvoir revenir.** Le joueur retombe sur le même event, au même endroit. Une scène qui n'arrive qu'une fois (une exécution, un incendie, la visite d'un roi) se présente comme une habitude du lieu, avec sa raison. Event 26 : une vraie pendaison à chaque passage à Ville Forte ne tenait pas ; c'est devenu un spectacle que les villageois rejouent pour les voyageurs.
 - **Un terme du lore s'explique en quelques mots, et une faction agit selon ses buts.** Le joueur ne connaît pas la bible : *la Charte* seule ne lui dit rien, *la Charte, qui donne la couronne au plus méritant et non au mieux né* lui suffit. Vérifie dans la bible ce que veut chaque faction. Event 26 : un noble du Parti des Lignées, qui veut abolir la Charte, faisait pendre un paysan pour avoir parlé *contre* la Charte ; c'est l'inverse. Évite aussi les mots rares comme *séditieux*.
@@ -362,6 +363,8 @@ Les scripts sont dans `scripts/` à côté de ce fichier, et se lancent depuis l
    - `cd Lib && npx eslint src/CrowniclesIcons.ts` ;
    - `node .github/scripts/generate-test-commands-skill.mjs` (la CI vérifie que ce skill est à jour).
 6. **Relire sur le site.** Une fois la branche poussée, le site de comparaison (`https://crownicles.github.io/Tools/generators/event-rewrites/index.html?base=develop&head=<branche>`) montre l'avant / après de chaque event modifié.
+
+**Une retouche en série se relit issue par issue.** Quand une demande change un même mot ou une même idée dans plusieurs events (la princesse retirée, un lieu renommé, un seuil déplacé), relis chaque issue touchée en entier, avec son libellé et sa condition : la plaisanterie, le geste ou la condition reposaient peut-être sur ce qui a été retiré. Le retrait de la princesse avait laissé deux issues bancales : un vétéran qui demande un chant d'amour fou sans savoir de qui il est épris (event 46), et un rêve de mariage devenu un couronnement, contre la règle du présent permanent (event 69, le propriétaire).
 
 ## Brouillon d'un contributeur
 
