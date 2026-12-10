@@ -13,6 +13,7 @@ Les 21 events déjà réécrits (1, 2, 10 à 20, 30, 39, 46, 56, 69, 71, 76, 89)
 | *Vous montez de tronc en tronc* (event 8) | Tournure calquée sur *de branche en branche*, qui fait imaginer un saut d'un tronc à l'autre | *Vous montez en vous agrippant aux troncs* |
 | *vous perdez toute direction* (event 8) | Expression qui n'existe pas en français | *vous perdez tout sens de l'orientation* |
 | *un ruisseau qui dévale la pente de vasque en vasque* (event 8) | Mot rare : *vasque* fait penser à une fontaine ; et *elle semble vous attendre* lit dans la tête de l'animal | *un ruisseau qui dévale la pente en petites cascades* ; *elle barbote au pied de la dernière cascade en vous regardant arriver* (pas *un trou d'eau*, qui n'est guère mieux) |
+| *une villageoise venue puiser vous hisse au treuil* (event 27) | Une seule villageoise remonte à la manivelle un aventurier blessé, avec son équipement : une force invraisemblable | *Une villageoise venue puiser finit par vous entendre et court chercher deux hommes, qui vous remontent au treuil* |
 | *on vous pousse sur le talus boueux qui descend vers la rivière* | Décor inutile à l'action | *on vous jette dehors* |
 | *Le duc rit aux éclats, le lui fait redire devant toute la salle et vous remet une bourse* | Phrase alambiquée, pronoms en cascade | *Le duc éclate de rire. Il vous fait remettre une bourse.* |
 | *Conquis, le duc veut l'acheter ; vous refusez, et il vous paie le spectacle* | Interaction peu crédible | Une seule réaction simple qui justifie le gain |
