@@ -1378,7 +1378,7 @@ export const CrowniclesIcons: {
 			wait: "⏸️"
 		},
 		79: {
-			ask: "❓",
+			ask: "💬",
 			end: {
 				0: "👀",
 				1: "😴",

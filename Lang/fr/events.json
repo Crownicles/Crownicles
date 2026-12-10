@@ -5003,18 +5003,21 @@
     "text": "Sur la Route Grimpante, un tintement de clochettes se rapproche entre les lacets. Bientôt, un grand troupeau de chèvres envahit la route autour de vous, mené par un berger et ses deux chiens. Les bêtes avancent d'un pas tranquille sur toute la largeur du chemin, et quelques-unes grimpent sur les rochers qui bordent la route pour brouter les buissons, sourdes aux appels du berger.",
     "possibilities": {
       "ask": {
-        "text": "Demander au berger où il va.",
+        "text": "Discuter avec le berger.",
         "outcomes": {
-          "0": "Le berger hausse les épaules : il va où ses chèvres le mènent, et aujourd'hui, elles montent vers Claire de Ville. Il vous propose de faire la route avec lui, mais la montée vers la ville ne vous tente pas : vous déclinez son invitation et choisissez une autre route.",
-          "1": "Le berger mène ses chèvres brouter les fourrés du Bois Hurlant et vous propose de faire la route ensemble. Traverser ce repaire de brigands au son des clochettes ne vous dit rien qui vaille : vous déclinez poliment, décidé à prendre une autre direction.",
-          "2": "Le berger descend vers les prés qui longent la Rivière aux Crabes, où l'herbe est grasse. Son chemin vous paraît le plus sûr des environs, et vous partez avec lui vers la rivière, au milieu des chèvres.",
-          "3": "Vous interrogez le berger, mais il vous reconnaît : sur le marché de Claire de Ville, où il vend ses fromages, on parle de vos larcins. Il grommelle une réponse qui ne vous apprend rien et presse son troupeau pour s'éloigner de vous.",
-          "4": "Le berger vous reconnaît : sur le marché de Claire de Ville, où il vend ses fromages, on vante votre générosité. Il vous répond qu'il va où son troupeau le mène, puis il trait une chèvre sur-le-champ et vous tend un bol de lait tiède, que vous buvez avant de reprendre la route.",
-          "5": "En apercevant votre bourse rebondie, le berger oublie votre question et vous vante ses fromages, les meilleurs de la région à l'entendre. Il vous en vend un au prix fort, que vous mangez en reprenant la route : il est bon, sans plus.",
-          "6": "Le berger vous indique sa route, puis vous regarde de la tête aux pieds. Vous trouvant encore peu aguerri, il vous déconseille le Bois Hurlant, dont les brigands guettent les voyageurs sans expérience. Vous le remerciez du conseil et décidez d'éviter ce bois.",
-          "7": "Le berger vous répond en vous tendant un morceau de fromage à goûter. Vous y reconnaissez le thym sauvage que broutent ses chèvres sur la pente, et vous le lui dites. Flatté, il vous offre le fromage entier, que vous dégustez en reprenant la route.",
-          "8": "Pendant que le berger vous répond, votre familier, qui a flairé ses fromages, fourre le museau dans sa besace. Le berger éclate de rire et lui en donne un morceau, avant de repartir avec son troupeau.",
-          "9": "Le berger vous répond à peine : il n'a d'yeux que pour votre familier. Il en fait le tour, lui tâte les cornes et vous propose de l'échanger contre deux de ses meilleures chèvres. Vous refusez, et il repart avec son troupeau en se retournant plusieurs fois."
+          "0": "Vous marchez un moment à côté du berger, qui connaît la pente par cœur. Il vous montre un sentier de chèvres qui grimpe tout droit entre les lacets jusqu'à Claire de Ville, bien plus court que la route. Vous le remerciez et vous y engagez.",
+          "1": "Le berger est bavard. Il vous présente ses chèvres une à une : celle qui mange les chapeaux, celle qui ouvre les barrières, celle qui ne descend jamais d'un rocher. Vous marchez avec lui plus longtemps que prévu avant de pouvoir le quitter.",
+          "2": "Le berger n'a pas le temps de bavarder : une chèvre vient de grimper sur le plus haut rocher, et il la rappelle en vain. Il vous répond d'un grognement et part la chercher. Vous reprenez votre route.",
+          "3": "Vous abordez le berger, mais il vous reconnaît : sur le marché de Claire de Ville, où il vend ses fromages, on parle de vos larcins. Il grommelle à peine un mot et presse son troupeau pour s'éloigner de vous.",
+          "4": "Le berger vous reconnaît : sur le marché de Claire de Ville, où il vend ses fromages, on vante votre générosité. Ravi de bavarder avec vous, il trait une chèvre sur-le-champ et vous tend un bol de lait tiède, que vous buvez avant de reprendre la route.",
+          "5": "En apercevant votre bourse rebondie, le berger change vite de sujet pour vous vanter ses fromages, les meilleurs de la région à l'entendre. Il vous en vend un au prix fort, que vous mangez en reprenant la route : il est bon, sans plus.",
+          "6": "Tout en bavardant, le berger vous regarde de la tête aux pieds. Vous trouvant encore peu aguerri, il vous déconseille le Bois Hurlant, dont les brigands guettent les voyageurs sans expérience. Vous le remerciez du conseil et décidez d'éviter ce bois.",
+          "7": "Tout en bavardant, le berger vous tend un morceau de fromage à goûter. Vous y reconnaissez le thym sauvage que broutent ses chèvres sur la pente, et vous le lui dites. Flatté, il vous offre le fromage entier, que vous dégustez en reprenant la route.",
+          "8": "Pendant que vous bavardez, votre familier, qui a flairé ses fromages, fourre le museau dans sa besace. Le berger éclate de rire et lui en donne un morceau, avant de repartir avec son troupeau.",
+          "9": "Le berger vous écoute à peine : il n'a d'yeux que pour votre familier. Il en fait le tour, lui tâte les cornes et vous propose de l'échanger contre deux de ses meilleures chèvres. Vous refusez, et il repart avec son troupeau en se retournant plusieurs fois."
+        },
+        "timeGains": {
+          "0": "Sur le sentier de chèvres que vous a montré le berger, la pente est si raide que vous grimpez à quatre pattes par endroits. Le sentier retrouve la route quelques lacets plus haut, et vous finissez la montée par là."
         }
       },
       "end": {
