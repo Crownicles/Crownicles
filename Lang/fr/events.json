@@ -3012,10 +3012,13 @@
           "2": "En passant, vous tendez la main sous la tête de cheval et buvez quelques gorgées d'eau fraîche, sans même vous arrêter.",
           "3": "Fatigué, vous passez devant la fontaine sans vous arrêter. Un peu plus loin, vos jambes vous lâchent : vous vous laissez tomber sur le talus et vous endormez aussitôt.",
           "4": "Vous passez devant la fontaine à grandes enjambées, sans voir que le trop-plein du bassin a détrempé le chemin. Votre pied glisse dans la boue, et vous tombez lourdement sur le dos. Vous repartez crotté et encore sonné.",
-          "5": "Vous passez devant la fontaine quand un charretier qui y fait boire ses chevaux vous reconnaît : sur la route, on raconte que vous ne laissez jamais une charrette embourbée sans lui prêter main-forte. Il vous offre une place à côté de lui, et vous faites la route sur sa charrette jusqu'à Mergagnan.",
+          "5": "Vous passez devant la fontaine quand un charretier qui y fait boire ses chevaux vous reconnaît : sur la route, on raconte que vous ne laissez jamais une charrette embourbée sans lui prêter main-forte. Il vous offre une place à côté de lui, et vous partez sur sa charrette vers Mergagnan.",
           "6": "Vous passez devant la fontaine, où un charretier fait boire ses chevaux. Il vous reconnaît, car on parle de vos larcins jusqu'au marché de Mergagnan : il se plante devant sa charrette, le fouet à la main, et ne vous quitte pas des yeux jusqu'à ce que vous soyez loin.",
           "7": "Habitué des routes, vous jetez une pièce dans le bassin en passant, comme le font les voyageurs pour que leur chemin soit sûr. Elle rejoint les autres au fond de l'eau.",
           "8": "Vous passez devant la fontaine sans ralentir, mais votre familier, lui, s'arrête net au bord du chemin, le nez dans l'herbe. Vous revenez le chercher : au pied de la haie, il a flairé une touffe de champignons. Vous en cueillez une poignée, puis reprenez la route."
+        },
+        "timeGains": {
+          "5": "Assis à côté du charretier, vous l'écoutez raconter toutes les ornières où ses roues se sont enfoncées. Il s'arrête bientôt dans une ferme pour y livrer ses tonneaux, et plutôt que de l'attendre, vous finissez la route à pied."
         }
       },
       "rest": {
@@ -5127,11 +5130,15 @@
           "0": "Vous renoncez au col et prenez le long chemin qui descend vers la plaine de l'Étendue. Il serpente si longtemps à flanc de montagne qu'il vous faut des heures pour arriver au pied du mont.",
           "1": "Dans la descente, des muletiers font halte avant d'attaquer le col. Ils vous font une place près de leur feu et partagent avec vous leur soupe. Vous les remerciez et repartez reposé vers l'Étendue.",
           "2": "Sur le chemin qui descend vers la plaine, les cailloux roulent sous vos pieds, et vous faites une bonne partie de la pente sur les fesses. Vous arrivez en bas tout étourdi, mais bien plus vite que prévu.",
-          "3": "Vous montez sur le dos de votre familier, qui descend d'un pas sûr le chemin de la plaine, bien plus vite que vous ne l'auriez fait à pied.",
+          "3": "Vous montez sur le dos de votre familier, qui s'engage d'un pas sûr sur le chemin de la plaine.",
           "4": "Dans la descente, votre familier découvre des prés à l'herbe tendre et se met à brouter, sourd à vos appels. Vous vous asseyez à côté de lui et le laissez se régaler un long moment, avant de repartir ensemble vers l'Étendue.",
-          "5": "Dans la descente, un muletier qui repart vers l'Étendue repère votre bourse rebondie. Il vous propose une place sur une de ses bêtes, à un prix exorbitant. Trop las pour marchander, vous acceptez et faites la route en selle.",
+          "5": "Dans la descente, un muletier qui repart vers l'Étendue repère votre bourse rebondie. Il vous propose une place sur une de ses bêtes, à un prix exorbitant. Trop las pour marchander, vous acceptez et montez en selle.",
           "6": "Dans la descente, des muletiers font halte avant d'attaquer le col. L'un d'eux vous reconnaît et prévient les autres de vos larcins. Ils se postent devant leurs bâts sans vous quitter des yeux, et vous poursuivez vers l'Étendue sans vous arrêter.",
           "7": "Sur le chemin qui descend vers la plaine, votre loutre se laisse glisser dans un ruisseau qui dévale la pente en petites cascades. Vous la suivez en riant jusqu'en bas, où elle barbote au pied de la dernière cascade en vous regardant arriver, puis vous poursuivez ensemble vers l'Étendue."
+        },
+        "timeGains": {
+          "3": "Sur le dos de votre familier, vous descendez le chemin de la plaine bien plus vite que vous ne l'auriez fait à pied. Au pied du mont, il commence à fatiguer, et vous mettez pied à terre pour finir la route à ses côtés.",
+          "5": "Le mulet descend le chemin de son pas sûr, sans jamais s'arrêter, et vous somnolez en selle. Au pied du mont, le muletier vous fait descendre : vous n'avez payé que la descente, et vous finissez la route à pied."
         }
       }
     }

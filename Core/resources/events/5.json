@@ -90,7 +90,8 @@
           "mapTypesDestination": [
             "ci"
           ],
-          "avoidPreviousMap": true
+          "avoidPreviousMap": true,
+          "timeGain": 45
         },
         "6": {
           "requirements": {

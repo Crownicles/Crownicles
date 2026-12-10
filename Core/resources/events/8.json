@@ -272,7 +272,8 @@
           },
           "mapTypesDestination": [
             "pl"
-          ]
+          ],
+          "timeGain": 120
         },
         "4": {
           "requirements": {
@@ -302,7 +303,8 @@
           ],
           "mapTypesDestination": [
             "pl"
-          ]
+          ],
+          "timeGain": 120
         },
         "6": {
           "requirements": {
