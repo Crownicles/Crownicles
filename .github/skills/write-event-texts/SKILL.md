@@ -139,6 +139,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
   - Pas de dieu qui agit, de clergé, de panthéon ni de miracle avéré.
   - Une expression ou une superstition reste possible.
   - Il y a toujours une explication possible : la Résonance, un escroc, une drogue.
+- **Le merveilleux existe : on doute d'une personne, pas du monde.** La Contrée a ses nains, ses dragons, ses Colosses, ses fantômes (les Échos), et peut-être ses Faes. Seuls les dieux restent hors du monde. Un personnage peut douter que Donia soit une Fae, comme la bible (*une Fae, ou peut-être pas*), ou que Margot ait empoisonné l'enfant. Il ne doute pas que les fées ou les sorcières existent : *les fées n'existent que dans les contes* sonne faux dans un monde où l'on croise des dragons. Event 69 : Donia ne remercie plus le joueur de *ne pas se moquer de ses croyances*, mais de lui faire confiance. Event 83 : le joueur ne se demande plus *s'il croit aux sorcières*, mais qui croire (le propriétaire).
 - **Présent permanent.**
   - Pas de « plus jamais » ni de « désormais ».
   - Pas de mort d'un personnage récurrent.
