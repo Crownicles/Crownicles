@@ -372,6 +372,17 @@
               "max": -30
             }
           }
+        },
+        "8": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 38,
+                "introVariant": "guard"
+              }
+            ]
+          },
+          "karma": -1
         }
       }
     },

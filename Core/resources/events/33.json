@@ -146,6 +146,21 @@
           "tags": [
             "bigFeast"
           ]
+        },
+        "14": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 22,
+                "introVariant": "warningSign"
+              }
+            ]
+          },
+          "health": 10,
+          "karma": -1,
+          "tags": [
+            "bigFeast"
+          ]
         }
       }
     },

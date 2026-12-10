@@ -316,6 +316,18 @@
             ]
           },
           "randomItem": {}
+        },
+        "9": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 21,
+                "introVariant": "newRope"
+              }
+            ]
+          },
+          "health": 10,
+          "karma": 1
         }
       }
     },

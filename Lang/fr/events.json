@@ -1663,7 +1663,8 @@
           "10": "Votre bourse bien pleine n'échappe pas à vos voisins de table, qui vous racontent tour à tour leurs malheurs : une grange qui prend l'eau, une vache malade, un toit à refaire. Touché, vous laissez de quoi refaire le toit, et toute la tablée lève son gobelet à votre santé.",
           "11": "Vos voisins de table devinent vite que vous débutez sur les routes. Chacun y va de son conseil : les auberges où l'on dort bien, les chemins à éviter, la meilleure façon de garder sa bourse. Vous repartez la tête pleine de recommandations.",
           "12": "Un jeune valet de ferme vous dévisage, puis bondit de son banc : il vous a reconnu, car on chante vos victoires jusque dans les fermes. Toute la tablée veut trinquer avec un combattant si célèbre, et vous n'osez refuser personne. Vous repartez ivre, porté en triomphe jusqu'au portail.",
-          "13": "Votre voisine de table, une fermière, vous parle longuement de son jardin. En vous quittant, elle vous glisse un sachet de lavande séchée : rangée au fond d'un sac, elle chasse les mites et l'odeur de la route. Vous la remerciez et reprenez votre chemin."
+          "13": "Votre voisine de table, une fermière, vous parle longuement de son jardin. En vous quittant, elle vous glisse un sachet de lavande séchée : rangée au fond d'un sac, elle chasse les mites et l'odeur de la route. Vous la remerciez et reprenez votre chemin.",
+          "14": "À votre table, un fermier du Berceau se plaint du voleur qui a dévalisé son pommier, puis s'est enfui si vite qu'il n'a jamais vu son visage. Il a cloué à l'arbre une pancarte qui promet une raclée aux voleurs de pommes. Vous hochez la tête avec compassion, et il vous ressert une part de tarte, faite avec ses pommes."
         }
       },
       "eat": {
@@ -2609,7 +2610,8 @@
           "4": "Vous le regardez jeter sa pierre et disparaître dans la fosse, où votre hippopotame vient de se glisser pour se rafraîchir. Le plongeur remonte peu après, à califourchon sur votre familier, cramponné à ses oreilles. Il saute sur la berge, tremblant, et refuse de replonger tant que votre familier est dans la fosse. Il vous faut un moment pour l'en faire sortir.",
           "5": "Vous vous asseyez pour le regarder, mais il vous reconnaît : sur les berges de la Vacarme, on se méfie de vos larcins. Il descend de son rocher, sa pierre dans les bras, s'assoit sur ses habits et sa bourse, et vous fixe sans ciller jusqu'à ce que vous repreniez votre chemin.",
           "6": "Vous vous asseyez pour le regarder. Il plonge et remonte avec un filet où grouillent des écrevisses, prises au fond entre deux trouvailles. Vous lui proposez de les cuire, et vous les faites griller sur le petit feu qu'il entretient sur la berge, avec quelques herbes cueillies au bord de l'eau. Il en redemande, et vous partagez le festin avant de repartir.",
-          "7": "Vous le regardez plonger. Il remonte en grelottant : au fond de la fosse, l'eau est glacée. Vous posez votre arme sur une pierre près de lui. Elle se met à rougeoyer, et il s'en approche, les mains tendues, avec un soupir d'aise. Réchauffé et ébahi, il vous offre une trouvaille de son filet."
+          "7": "Vous le regardez plonger. Il remonte en grelottant : au fond de la fosse, l'eau est glacée. Vous posez votre arme sur une pierre près de lui. Elle se met à rougeoyer, et il s'en approche, les mains tendues, avec un soupir d'aise. Réchauffé et ébahi, il vous offre une trouvaille de son filet.",
+          "8": "Vous vous asseyez sur la berge pour le regarder. Entre deux plongées, il vous raconte que plus haut, au gué, les brigands du Bois Hurlant ont dû renouer leur corde de péage : un voyageur l'a rompue d'un seul coup. Vous ne dites rien, mais il vous détaille de la tête aux pieds, sourit, et vous offre un objet remonté de la fosse."
         }
       }
     }
@@ -2725,7 +2727,8 @@
           "5": "Vous lui racontez vos premières aventures : quelques combats gagnés, une ou deux belles frayeurs. Sa chanson les fait revivre à la foule, sans plus. On écoute avec plaisir et on lance quelques pièces dans le chapeau. Pérotin vous en laisse une part.",
           "6": "Pérotin a à peine commencé que les villageois ajoutent leurs couplets : chacun connaît un service que vous avez rendu. La chanson devient la leur. À la fin, une vieille femme vous met un objet dans les mains et refuse de le reprendre.",
           "7": "Pérotin n'a pas besoin de vos explications : votre nom circule déjà dans les auberges, et l'on y raconte vos exploits. Sa chanson fait revivre les plus célèbres, et la foule reprend les refrains en chœur. Le chapeau déborde, et il vous en laisse une bonne part.",
-          "8": "Pour illustrer vos exploits, vous levez votre arme, qui rougeoie doucement. La poudre que souffle Pérotin retombe dessus et s'embrase en une gerbe d'étincelles. La foule en reste bouche bée, et Pérotin en fait le clou de sa chanson. Le chapeau se remplit, et il vous en laisse une part."
+          "8": "Pour illustrer vos exploits, vous levez votre arme, qui rougeoie doucement. La poudre que souffle Pérotin retombe dessus et s'embrase en une gerbe d'étincelles. La foule en reste bouche bée, et Pérotin en fait le clou de sa chanson. Le chapeau se remplit, et il vous en laisse une part.",
+          "9": "Pérotin connaît déjà vos exploits : il a entendu un barde de Claire de Ville chanter votre ballade, celle que vous lui avez dictée. Piqué au vif, il la reprend avec sa poudre, et chaque bataille enjolivée prend vie autour de vous. Il vous faut un bon moment pour venir à bout du géant du troisième couplet, que vous n'aviez jamais affronté."
         }
       },
       "singLove": {
@@ -3159,7 +3162,8 @@
           "5": "Pendant que vous fouillez au pied de la paroi, un fracas éclate au-dessus de vous : une pierre s'en est détachée et dévale en rebondissant. Vous n'avez pas le temps de réagir. Elle vous heurte l'épaule de plein fouet et vous jette à terre. Vous vous relevez en vous tenant l'épaule, qui saigne : il vous faudra des heures de repos avant de reprendre la route.",
           "6": "Pendant que vous fouillez, votre familier flaire une piste et file entre les blocs. Vous le suivez jusqu'à un jeune chamois, la patte coincée entre deux pierres. Vous écartez les pierres, et la bête se sauve en bondissant de marche en marche jusqu'en haut de l'escalier.",
           "7": "Pendant que vous fouillez, votre familier s'envole le long de la paroi et se pose sur une marche, tout là-haut. Il en redescend avec un petit objet brillant, sans doute tombé de la poche d'un voyageur.",
-          "8": "Pendant que vous fouillez, votre familier se gratte le flanc contre un gros bloc tombé de la paroi, qui bascule. Le bloc avait écrasé un sac en tombant : son propriétaire a dû renoncer à le dégager. Un objet y a survécu, et vous l'emportez."
+          "8": "Pendant que vous fouillez, votre familier se gratte le flanc contre un gros bloc tombé de la paroi, qui bascule. Le bloc avait écrasé un sac en tombant : son propriétaire a dû renoncer à le dégager. Un objet y a survécu, et vous l'emportez.",
+          "9": "Pendant que vous fouillez au pied de la paroi, un voyageur descend du mont. Il vous raconte que, plus haut, quelqu'un a tendu une corde le long de la rampe du vieux pont de cordes, au-dessus du gouffre, et qu'il ne traverse plus sans s'y tenir. Vous lui avouez que c'est la vôtre, et, ravi, il partage avec vous un morceau de fromage."
         }
       },
       "stairs": {
@@ -4446,7 +4450,8 @@
           "4": "Pendant le repas, votre scorpion grimpe sur la natte et s'approche du plat. Xirtex sursaute, puis éclate de rire et lui tend une miette de galette, comme à un vieux voisin du désert. Il vous ressert de la soupe claire, et vous reprenez des forces.",
           "5": "Après le repas, Xirtex vous indique un passage entre les dunes. Vous suivez les premières traces de pas venues, sans vérifier où elles mènent. Elles s'arrêtent au pied d'un tombeau. Quand vous vous retournez, la tente a disparu derrière les dunes.",
           "6": "Sous la tente, vous posez votre arme sur la natte pour vous asseoir. Xirtex, qui collectionne les vieux objets, y reconnaît aussitôt le travail d'un maître forgeron. Il la retourne un moment entre ses mains en vous posant mille questions, puis vous sert une double part de ragoût pour vous remercier.",
-          "7": "Après le repas, Xirtex jette sur les braises un morceau de résine sombre, et une fumée parfumée emplit la tente. Il vous explique qu'il en ramasse dans le sable, au pied des tombeaux, où les anciens rois en faisaient brûler. Vous lui en faites compliment, et il vous en donne un morceau en partant."
+          "7": "Après le repas, Xirtex jette sur les braises un morceau de résine sombre, et une fumée parfumée emplit la tente. Il vous explique qu'il en ramasse dans le sable, au pied des tombeaux, où les anciens rois en faisaient brûler. Vous lui en faites compliment, et il vous en donne un morceau en partant.",
+          "8": "Pendant le repas, Xirtex vous apprend, ravi, qu'un voyageur de passage lui a raconté une bonne nouvelle : on a vidé le pot de pièces de son frère Xetrix, dans sa cabane de la Forêt Célestrum, et Xetrix a posé un gros cadenas sur sa porte. Il lève son bol de thé à la santé du voleur, quel qu'il soit, et vous trinquez avec lui sans un mot."
         }
       },
       "deny": {
@@ -6024,7 +6029,8 @@
           "4": "Sur le chemin de la porte, une chope vous frôle la tête et vous éclabousse de bière. Vous sortez trempé, mais entier.",
           "5": "Une chope traverse la pièce droit sur vous. Vous l'attrapez au vol, la posez sur une table et sortez sans vous retourner.",
           "6": "À la porte, vous croisez l'aubergiste, qui vous reconnaît : on vante votre générosité jusque dans son auberge. Il s'excuse du vacarme et vous glisse un sachet de bretzels pour patienter dehors.",
-          "7": "Vous sortez, mais un client vous suit dehors : il vous a reconnu, car on parle de vos larcins jusqu'ici. Il ne vous lâche pas des yeux, la main sur sa bourse, jusqu'à ce que vous soyez loin de l'auberge."
+          "7": "Vous sortez, mais un client vous suit dehors : il vous a reconnu, car on parle de vos larcins jusqu'ici. Il ne vous lâche pas des yeux, la main sur sa bourse, jusqu'à ce que vous soyez loin de l'auberge.",
+          "8": "Devant l'auberge attend la charrette d'un marchand ambulant de la Grande Rue, venu acheter des objets tirés des ruines. Son gros bras, engagé ici même pour la garder, somnole sur le banc. Réveillé par le vacarme, il vous jure qu'il attrapera un jour le voleur qui a pris une babiole dans le panier de son maître, sans que personne le voie. Vous lui souhaitez bonne chance."
         }
       },
       "end": {
@@ -6061,7 +6067,8 @@
           "10": "Contre quelques pièces, le barde chante vos plats plutôt que vos combats : on vante votre cuisine jusqu'à la Halte des Braves. À la fin, l'aubergiste de la Halte, venu écouter, vous sert son poêlon des Braves en échange d'une de vos recettes.",
           "11": "En voyant votre bourse rebondie, le barde découvre qu'une chanson digne de vous demande douze couplets, payés chacun. Vous les écoutez tous, plus longtemps que prévu, et la foule s'en va bien avant la fin.",
           "12": "Vous n'avez que quelques pièces à tendre au barde : il vous chante un seul couplet, mais il y met tout son cœur, et les passants s'arrêtent pour l'écouter.",
-          "13": "Le barde refuse vos pièces : depuis qu'il chante votre ballade, son chapeau ne désemplit pas. Il vous la chante une fois de plus, et la foule la reprend en chœur en vous montrant du doigt."
+          "13": "Le barde refuse vos pièces : depuis qu'il chante votre ballade, son chapeau ne désemplit pas. Il vous la chante une fois de plus, et la foule la reprend en chœur en vous montrant du doigt.",
+          "14": "Le barde connaît déjà votre histoire : une troupe de comédiens du Bois Hurlant, souvent de passage sur la place, joue la scène du voyageur qui a réparé leur roue, celui qui est peint sur leur bâche. Contre quelques pièces, il en fait une chanson, et la foule, qui a vu le spectacle, vous reconnaît au premier couplet."
         }
       },
       "boast": {

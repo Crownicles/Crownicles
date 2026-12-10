@@ -148,6 +148,19 @@
           },
           "money": 120,
           "karma": 1
+        },
+        "9": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 93,
+                "introVariant": "ballad"
+              }
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": -5
         }
       }
     },

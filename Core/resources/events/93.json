@@ -163,6 +163,25 @@
           },
           "bonusPoints": 150,
           "karma": 1
+        },
+        "14": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 23,
+                "introVariant": "portrait"
+              }
+            ],
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": -60,
+          "bonusPoints": 150,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },

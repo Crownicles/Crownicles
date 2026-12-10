@@ -317,6 +317,19 @@
           },
           "randomItem": {},
           "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 91,
+                "introVariant": "knottedRope"
+              }
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "randomItem": {}
         }
       }
     }
