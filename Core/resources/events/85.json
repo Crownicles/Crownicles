@@ -1,42 +1,359 @@
 {
   "possibilities": {
-    "forceChains": {
-      "outcomes": {
-        "0": {
-          "money": 100
-        },
-        "1": {
-          "money": 250,
-          "randomItem": {}
-        },
-        "2": {
-          "effect": "hurt",
-          "health": -50,
-          "money": -100
-        }
-      }
-    },
     "attackArcher": {
       "outcomes": {
         "0": {
-          "money": 850,
-          "randomItem": {}
+          "requirements": {
+            "speed": {
+              "max": 135
+            }
+          },
+          "health": -10,
+          "effect": "feetHurt"
         },
         "1": {
+          "requirements": {
+            "speed": {
+              "min": 136,
+              "max": 499
+            }
+          },
+          "health": -5,
           "money": 100
         },
         "2": {
-          "effect": "injured",
-          "health": -70
+          "requirements": {
+            "speed": {
+              "min": 500
+            }
+          },
+          "money": 200,
+          "randomItem": {}
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 136,
+              "max": 499
+            }
+          },
+          "health": -8,
+          "effect": "confounded"
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 10,
+              "max": 59
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "fight": {
+            "monster": "bandit",
+            "level": 25,
+            "won": {
+              "money": 80,
+              "experience": 20
+            },
+            "lost": {
+              "money": -60,
+              "health": -8
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 60,
+              "max": 109
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "fight": {
+            "monster": "mercenary",
+            "level": 75,
+            "won": {
+              "money": 230,
+              "experience": 60
+            },
+            "lost": {
+              "money": -150,
+              "health": -18
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 110
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "fight": {
+            "monster": "mercenary",
+            "level": 125,
+            "won": {
+              "money": 400,
+              "experience": 100,
+              "randomItem": {}
+            },
+            "lost": {
+              "money": -250,
+              "health": -25
+            }
+          }
+        },
+        "7": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "health": -15,
+          "effect": "confounded",
+          "money": -120
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "money": 150,
+          "petLove": 1
+        },
+        "9": {
+          "requirements": {
+            "validClassIds": [
+              8,
+              9
+            ]
+          }
+        },
+        "10": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "effect": "scared"
+        },
+        "11": {
+          "karma": 2
         }
       }
     },
     "end": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "effect": "scared"
+        },
         "1": {
           "effect": "occupied",
           "lostTime": 60
+        },
+        "2": {
+          "money": -100
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          }
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          }
+        }
+      }
+    },
+    "forceChains": {
+      "outcomes": {
+        "0": {
+          "randomItem": {}
+        },
+        "1": {},
+        "2": {
+          "requirements": {
+            "attack": {
+              "max": 440
+            },
+            "defense": {
+              "max": 180
+            }
+          },
+          "health": -12,
+          "effect": "confounded",
+          "money": -100
+        },
+        "3": {
+          "requirements": {
+            "attack": {
+              "max": 440
+            },
+            "defense": {
+              "min": 181,
+              "max": 519
+            }
+          },
+          "health": -6,
+          "money": -100,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "attack": {
+              "max": 440
+            },
+            "defense": {
+              "min": 520
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "5": {
+          "requirements": {
+            "attack": {
+              "min": 441,
+              "max": 699
+            }
+          },
+          "health": -5
+        },
+        "6": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "money": 250,
+          "randomItem": {}
+        },
+        "7": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "health": -8,
+          "effect": "feetHurt"
+        },
+        "8": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          }
+        },
+        "9": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          },
+          "petLove": 1
+        },
+        "10": {
+          "consumeMaterials": {
+            "ids": [
+              82
+            ],
+            "quantity": 2
+          }
+        }
+      }
+    },
+    "payToll": {
+      "outcomes": {
+        "0": {
+          "money": -100,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "1": {
+          "money": -100,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "2": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -300,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "defense": {
+              "min": 520
+            },
+            "money": {
+              "max": 99999
+            }
+          },
+          "money": -250,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "money": {
+              "max": 5000
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 25
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "money": -200,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "money": -50,
+          "effect": "occupied",
+          "lostTime": 20,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     }

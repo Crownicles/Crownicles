@@ -3,41 +3,112 @@
     "climb": {
       "outcomes": {
         "0": {
-          "health": 1,
-          "money": 50
+          "money": 60,
+          "health": 8
         },
         "1": {
           "money": 150
         },
-        "2": {
-          "effect": "hurt",
-          "health": -10
-        }
-      }
-    },
-    "throwStone": {
-      "outcomes": {
-        "0": {
+        "2": {},
+        "3": {
+          "requirements": {
+            "speed": {
+              "max": 25
+            }
+          },
+          "health": -10,
+          "effect": "feetHurt"
+        },
+        "4": {
+          "requirements": {
+            "speed": {
+              "min": 11,
+              "max": 349
+            }
+          },
+          "health": -4
+        },
+        "5": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          }
+        },
+        "6": {
+          "health": -16,
+          "effect": "hurt"
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "randomItem": {},
           "effect": "occupied",
-          "lostTime": 30,
-          "health": -5
+          "lostTime": 15
         },
-        "1": {
-          "effect": "hurt",
-          "health": -20
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 1
         },
-        "2": {
-          "randomItem": {}
-        }
-      }
-    },
-    "walkAround": {
-      "outcomes": {
-        "0": {
+        "9": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "money": {
+              "min": 100000
+            }
+          }
+        },
+        "11": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          },
+          "petLove": 1,
           "effect": "occupied",
-          "lostTime": 10
+          "lostTime": 15
         },
-        "1": {}
+        "12": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "effect": "scared"
+        },
+        "13": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "consumeMaterials": {
+            "ids": [
+              37
+            ],
+            "quantity": 1
+          },
+          "money": 150,
+          "karma": 2,
+          "effect": "occupied",
+          "lostTime": 15
+        }
       }
     },
     "end": {
@@ -48,6 +119,229 @@
         },
         "1": {
           "randomItem": {}
+        },
+        "2": {},
+        "3": {
+          "requirements": {
+            "cookingLevel": {
+              "max": 30
+            }
+          },
+          "effect": "sick",
+          "health": -5
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 1,
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "climber"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              99
+            ]
+          },
+          "petLove": 1
+        }
+      }
+    },
+    "throwStone": {
+      "outcomes": {
+        "0": {
+          "health": -5,
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "1": {
+          "requirements": {
+            "attack": {
+              "min": 91
+            },
+            "defense": {
+              "max": 340
+            }
+          },
+          "health": -10,
+          "effect": "confounded"
+        },
+        "2": {
+          "randomItem": {}
+        },
+        "3": {
+          "requirements": {
+            "attack": {
+              "min": 91
+            },
+            "defense": {
+              "min": 341,
+              "max": 739
+            }
+          },
+          "health": -5
+        },
+        "4": {
+          "requirements": {
+            "attack": {
+              "min": 91
+            },
+            "defense": {
+              "min": 740
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "attack": {
+              "max": 90
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "attack": {
+              "min": 91,
+              "max": 439
+            }
+          }
+        },
+        "7": {
+          "requirements": {
+            "attack": {
+              "min": 440
+            }
+          },
+          "randomItem": {}
+        },
+        "8": {
+          "requirements": {
+            "attack": {
+              "min": 600
+            }
+          },
+          "health": -8,
+          "effect": "confounded"
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "attack": {
+              "min": 91
+            }
+          },
+          "karma": -1
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            },
+            "attack": {
+              "min": 91
+            }
+          },
+          "health": -6,
+          "karma": -2
+        },
+        "11": {
+          "requirements": {
+            "attack": {
+              "min": 91
+            },
+            "petTags": [
+              "flying"
+            ]
+          },
+          "petLove": 1
+        },
+        "12": {
+          "requirements": {
+            "attack": {
+              "min": 91
+            },
+            "validPetTypeIds": [
+              95
+            ]
+          },
+          "randomItem": {},
+          "petLove": 1
+        }
+      }
+    },
+    "walkAround": {
+      "outcomes": {
+        "0": {},
+        "1": {},
+        "2": {},
+        "3": {
+          "giveMaterials": {
+            "ids": [
+              7
+            ],
+            "quantity": 1
+          }
+        },
+        "4": {
+          "effect": "scared"
+        },
+        "5": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 40
+            }
+          },
+          "giveMaterials": {
+            "ids": [
+              10
+            ],
+            "quantity": 2
+          }
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          }
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              21,
+              42
+            ]
+          }
+        },
+        "8": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20
         }
       }
     }

@@ -914,33 +914,33 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 58 | Après des heures sur les planches de la Route Marécageuse, vos jambes se font lourdes. À un carrefour, une ramasseuse de sangsues, dans la v |
 | 60 | Vous êtes amené dans la grande salle de réception du château où vous rencontrez rapidement le roi. On vous explique la nature du concours qu |
 | 61 | Bonjour et bienvenue sur Crownicles ! Le roi est à la recherche d'un noble chevalier pour marier sa fille et vous av |
-| 62 | Un paysan vous hèle au devant de sa ferme située aux abords de l'Étendue. Celle-ci est constituée de pâturages, d'un vignoble et d'un champ |
+| 62 | Au bord d'un chemin qui traverse la plaine vide de L'Étendue, un paysan vous hèle depuis la barrière de sa ferme. Des pâturages, une petite |
 | 63 | À Boug-Coton, à deux pas de l'Auberge du Seigneur, les villageois parlent à voix basse : chaque nuit, des silhouettes en robe noire descende |
 | 64 | À peine arrivé à votre destination, un messager s'arrête essoufflé devant vous et vous tend une missive. Vous lisez avec attention le conten |
 | 65 | Vous arrivez dans la salle de reception du château du Roi, comme de nombreux autres aventuriers d'ailleurs. Au milieu de la salle se tient u |
-| 66 | Après une brève traversée, le capitaine amarre son navire à ce qui semble être un ponton. Vous êtes bien trop absorbé dans votre contemplati |
-| 67 | Après un peu de marche, vous arrivez au niveau du bateau qui vous a emmené préalablement sur cette île peu hospitalière. Voyant votre fatigu |
-| 68 | En arrivant à Claire de Ville, votre regard est attiré par un bâtiment dont l'entrée est encadrée par deux statues de hiboux en pierre. En v |
+| 66 | Le navire de la Couronne sort de la brume et accoste au ponton de l'une des Îles Brisées. Un grondement sourd monte par moments du cœur de l |
+| 67 | Le vieux bateau de bois qui vous a amené sur l'île, rapiécé de toutes parts, vous attend au ponton pour vous ramener sur le continent. Dès q |
+| 68 | En arrivant à Claire de Ville, vous remarquez un bâtiment dont l'entrée est encadrée par deux hiboux de pierre : la bibliothèque. Par la por |
 | 69 | Dans la Forêt Du Vieillard, une femme accourt vers vous entre les arbres. Ses longs cheveux ont la couleur de l'écume, sa robe d'argent bril |
-| 70 | Alors que vous parcourez le désert de La Dune, l'air vous semble devenir de plus en plus sec. À mesure que vous avancez, les grains de sable |
+| 70 | Sur la plage de La Dune, l'air devient de plus en plus sec, et le vent de la Vallée des Rois soulève le sable : une tempête se prépare, de c |
 | 71 | Entre les dunes de la Vallée des Rois, deux tombeaux à demi ensevelis dominent une petite oasis. Assoiffé, vous vous penchez pour boire à un |
-| 72 | Alors que vous arrivez aux abords de Claire de Ville, vous découvrez que bon nombre de ses habitants se sont déplacés à l'extérieur des gran |
-| 73 | Cheminant avec nonchalance sur la Route des Merveilles, vous vous approchez d'un petit groupe de personnes en demi-cercle autour d'un homme |
-| 74 | Alors que vous déambulez sans but précis, vos narines sont soudainement assaillies par une intense odeur iodée. Une étrange femme vêtue d'un |
+| 72 | Au pied des murailles de Claire de Ville, la foule assiste au tournoi que le seigneur Gauvain y tient chaque jour. La ville interdit les due |
+| 73 | Sur la Route des Merveilles, entre deux étals du marché, vous arrivez derrière des badauds pressés en demi-cercle autour d'un homme corpulen |
+| 74 | Une forte odeur iodée vous saute au nez. Au bord de la route, une étrange femme en robe à motifs d'écailles de poisson, les cheveux emmêlés |
 | 75 | Sur la Plage Sentinelle, à l'écart du port de Mergagnan, un navire aux voiles noires et rapiécées est amarré près des rochers. On y chante à |
 | 76 | Après des heures de marche dans la Forêt Célestrum, vous trouvez une maison délabrée au bord d'une rivière. Un cri en sort. Vous frappez à l |
-| 77 | En progressant dans un sentier sinueux de la Forêt Celestrum, vous entendez soudain des éclats de voix provenant d'une clairière proche. Int |
-| 78 | Vous progressez sur la route grimpante quand soudain un épais brouillard monte de la Rivière aux Crabes, dont vous apercevez encore vaguemen |
-| 79 | Sur la route grimpante, vous entendez un tintement de clochettes qui se rapproche. Bientôt apparaît un large troupeau de chèvres mené par un |
+| 77 | Vous suivez un sentier sinueux de la Forêt Célestrum, au pied du mont, quand des éclats de voix montent d'une clairière proche. Caché derriè |
+| 78 | À un tournant de la Route Grimpante, la vue porte jusqu'à la Rivière aux Crabes, dont on devine le pont de pierre, loin en contrebas. Mais c |
+| 79 | Sur la Route Grimpante, un tintement de clochettes se rapproche entre les lacets. Bientôt, un grand troupeau de chèvres envahit la route aut |
 | 80 | Sans le moindre avertissement, un brouillard dense se répand autour de vous, engloutissant la totalité du paysage dans une chape cotonneuse |
 | 81 | Vous franchissez le seuil d'une vieille demeure à l'allure délabrée. La brume épaisse qui l'entoure semble avaler les contours monde extérie |
-| 82 | Alors que vous vous approchez de l'imposante muraille entourant la cité royale, vous remarquez qu'une fissure descend le long des murs et mè |
-| 83 | Alors que vous traversez l'aile ouest du château, des éclats de voix vous font tourner la tête. Une porte est restée ouverte sur la salle où |
-| 84 | Alors que vous déambulez sur les quais bruyants, vous remarquez un homme trapu à la barbe rousse, juché sur une caisse retournée, qui haran |
-| 85 | Vous vous engagez dans un corridor bordé de parois rocheuses couvertes de mousse. Jadis emprunté par les marchands, le passage est aujourd'h |
-| 86 | Après une longue marche éreintante, vous débouchez sur une clairière silencieuse où s'étend un vaste plan d'eau aux reflets changeants. Le L |
-| 87 | Le sentier serpente entre les rochers, rude et escarpé. Le souffle court, vous grimpez sous un ciel gris quand, au détour d'un virage, vous |
-| 88 | Le sable brûlant s'enfonce sous vos pas tandis que vous progressez difficilement, le foulard serré sur le visage pour filtrer le vent chaud |
+| 82 | Dans la Cour du Château, en longeant la muraille qui entoure la cité royale, vous remarquez une fissure qui descend jusqu'à un trou au ras d |
+| 83 | En traversant la Cour du Château, vous entendez des éclats de voix par une porte ouverte de l'aile ouest. Le bailli y juge Margot, une vieil |
+| 84 | Au pied du pont de pierre, sur les quais bruyants de la Rivière aux Crabes, des porteurs remplissent leurs hottes pour les poissonniers de C |
+| 85 | Pour couper un lacet du Chemin du Dédale, vous prenez un étroit corridor entre deux parois de roche moussue. Les marchands l'ont abandonné a |
+| 86 | Sur une rive reculée du Lac Mirage, loin des plages où se retrouvent les familles, vous débouchez dans une clairière silencieuse. Le lac por |
+| 87 | Ici, la Route Grimpante n'est plus qu'un sentier rude qui serpente entre les rochers, sous un ciel gris. Au détour d'un virage, une vieille |
+| 88 | Sur la piste qui traverse la Vallée des Rois, vous avancez avec peine dans le sable brûlant, le foulard serré sur le visage contre un vent c |
 | 89 | Dans la Cour du Château, l'esplanade pavée qui mène aux portes royales est noire de monde. Des messagers se fraient un chemin entre les pass |
 | 90 | Dans une ferme du Berceau, la fin des récoltes ramène chaque année la même querelle autour d'un dindon énorme et très fier : Gros-Léon pour |
 | 91 | Sur la Rivière Vacarme, les pluies ont gonflé le courant. Au gué de galets où vous comptiez traverser, une corde tendue entre deux pieux en |

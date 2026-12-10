@@ -1,4 +1,315 @@
 {
+  "possibilities": {
+    "eat": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              71,
+              73,
+              74,
+              75,
+              80,
+              81,
+              86,
+              103
+            ]
+          },
+          "mapLink": 1000
+        },
+        "1": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              71,
+              73,
+              74,
+              75,
+              80,
+              81,
+              86,
+              103
+            ]
+          },
+          "health": 15,
+          "karma": 1
+        },
+        "2": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              71,
+              73,
+              74,
+              75,
+              80,
+              81,
+              86,
+              103
+            ]
+          },
+          "health": 5,
+          "effect": "sleeping"
+        },
+        "3": {
+          "health": -3
+        },
+        "4": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              71,
+              73,
+              74,
+              75,
+              80,
+              81,
+              86,
+              103
+            ],
+            "cookingLevel": {
+              "max": 30
+            }
+          },
+          "health": -8,
+          "effect": "sick",
+          "karma": 1
+        },
+        "5": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              71,
+              73,
+              74,
+              75,
+              80,
+              81,
+              86,
+              103
+            ],
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "giveMaterials": {
+            "ids": [
+              38
+            ],
+            "quantity": 1
+          }
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              3,
+              4,
+              21,
+              25,
+              30,
+              42,
+              55,
+              72
+            ]
+          },
+          "petLove": 2,
+          "effect": "occupied",
+          "lostTime": 40
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              71,
+              73,
+              74,
+              75,
+              80,
+              81,
+              86,
+              103
+            ]
+          },
+          "health": 8,
+          "petLove": 1
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "effect": "fished"
+        },
+        "1": {
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "2": {},
+        "3": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ]
+          },
+          "effect": "fished"
+        }
+      }
+    },
+    "prank": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "karma": -1
+        },
+        "1": {
+          "requirements": {
+            "speed": {
+              "min": 26,
+              "max": 349
+            }
+          },
+          "karma": -1
+        },
+        "2": {
+          "requirements": {
+            "speed": {
+              "max": 40
+            }
+          },
+          "effect": "fished",
+          "karma": -1
+        },
+        "3": {
+          "karma": -1
+        },
+        "4": {
+          "effect": "fished",
+          "karma": -1
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ]
+          },
+          "petLove": 1,
+          "karma": -1
+        }
+      }
+    },
+    "run": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "speed": {
+              "max": 25
+            }
+          }
+        },
+        "1": {
+          "effect": "fished"
+        },
+        "2": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 500
+            }
+          },
+          "effect": "confounded"
+        },
+        "4": {},
+        "5": {},
+        "6": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            },
+            "excludedPetTypeIds": [
+              73,
+              74,
+              75
+            ]
+          },
+          "health": 15,
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              3,
+              4,
+              21,
+              25,
+              30,
+              42,
+              55,
+              72
+            ]
+          }
+        },
+        "8": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            }
+          }
+        }
+      }
+    },
+    "smell": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "attack": {
+              "max": 230
+            }
+          },
+          "mapLink": 1000
+        },
+        "1": {
+          "requirements": {
+            "attack": {
+              "min": 231,
+              "max": 599
+            }
+          },
+          "effect": "fished"
+        },
+        "2": {
+          "requirements": {
+            "attack": {
+              "min": 600
+            }
+          }
+        },
+        "3": {
+          "effect": "confounded"
+        },
+        "4": {},
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          }
+        }
+      }
+    }
+  },
   "triggers": [
     {
       "level": 20,
@@ -17,35 +328,5 @@
         "continent1"
       ]
     }
-  ],
-  "possibilities": {
-    "eat": {
-      "outcomes": {
-        "0": {
-          "mapLink": 1000
-        }
-      }
-    },
-    "run": {
-      "outcomes": {
-        "0": {
-          "effect": "fished"
-        }
-      }
-    },
-    "smell": {
-      "outcomes": {
-        "0": {
-          "mapLink": 1000
-        }
-      }
-    },
-    "end": {
-      "outcomes": {
-        "0": {
-          "effect": "fished"
-        }
-      }
-    }
-  }
+  ]
 }
