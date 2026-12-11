@@ -153,8 +153,6 @@
               "max": 119
             }
           },
-          "effect": "occupied",
-          "lostTime": 10,
           "mapTypesExcludeDestination": [
             "hauntedHouse"
           ]

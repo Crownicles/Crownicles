@@ -259,6 +259,13 @@
           "lostTime": 15
         },
         "15": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              99,
+              100,
+              101
+            ]
+          },
           "effect": "occupied",
           "lostTime": 10
         },
@@ -293,6 +300,11 @@
         "0": {
           "condition": {
             "canAcceptPet": true
+          },
+          "requirements": {
+            "excludedPetTypeIds": [
+              27
+            ]
           },
           "givePet": {
             "petIds": [
@@ -410,6 +422,11 @@
           }
         },
         "10": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              27
+            ]
+          },
           "money": 50
         },
         "11": {
@@ -508,6 +525,11 @@
           }
         },
         "6": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              100
+            ]
+          },
           "effect": "occupied",
           "lostTime": 10
         },
@@ -552,7 +574,13 @@
     },
     "visitLobby": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              99
+            ]
+          }
+        },
         "1": {
           "condition": {
             "canAcceptPet": true

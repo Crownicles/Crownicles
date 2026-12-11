@@ -932,7 +932,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 77 | Vous suivez un sentier sinueux de la Forêt Célestrum, au pied du mont, quand des éclats de voix montent d'une clairière proche. Caché derriè |
 | 78 | À un tournant de la Route Grimpante, la vue porte jusqu'à la Rivière aux Crabes, dont on devine le pont de pierre, loin en contrebas. Mais c |
 | 79 | Sur la Route Grimpante, un tintement de clochettes se rapproche entre les lacets. Bientôt, un grand troupeau de chèvres envahit la route aut |
-| 80 | Sans prévenir, un brouillard glacé monte du sol et vous enveloppe. Vous ne voyez plus qu'à quelques pas, et les bruits s'étouffent. À vos pi |
+| 80 | Sans prévenir, un brouillard glacé monte du sol et vous enveloppe. Les bruits s'atténuent autour de vous. Juste devant vos pieds, une bande |
 | 81 | Au bout du sentier brumeux, une vieille demeure sort du brouillard : la Maison hantée. Derrière ses vitres fissurées dansent des ombres. Vou |
 | 82 | Dans la Cour du Château, en longeant la muraille qui entoure la cité royale, vous remarquez une fissure qui descend jusqu'à un trou au ras d |
 | 83 | En traversant la Cour du Château, vous entendez des éclats de voix par une porte ouverte de l'aile ouest. Le bailli y juge Margot, une vieil |
