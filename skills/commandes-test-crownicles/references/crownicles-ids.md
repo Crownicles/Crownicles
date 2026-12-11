@@ -875,23 +875,23 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 19 | Au Croisement des Destins, là où se rejoignent les grands chemins de l'ouest, un renard gît au pied du poteau indicateur. Il semble mort dep |
 | 20 | Dans une ruelle de Claire de Ville, un garde de la cité a acculé une femme contre un mur. Il lui arrache sa bourse en évoquant une taxe impa |
 | 21 | Sur un flanc du Mont Célestrum, le sentier s'arrête au bord d'un gouffre dont on ne voit pas le fond. Un pont de cordes le traverse, si étro |
-| 22 | La grande route du Berceau longe un verger, derrière une haie basse. Le pommier le plus proche, dont les branches débordent sur la route, pl |
+| 22 | Au Berceau, une haie basse sépare la grande route d'un verger. Les branches d'un pommier chargé de fruits rouges débordent sur le bas-côté. |
 | 23 | Sur un sentier du Bois Hurlant, un chariot à la bâche colorée barre le chemin, une roue brisée dans une ornière. Autour, une demi-douzaine d |
 | 24 | Du haut d'une colline, vous apercevez Mergagnan : des lanternes s'allument le long du port, et de la musique monte jusqu'à vous. Comme chaqu |
-| 25 | Au Croisement des Destins, le grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires |
+| 25 | Au Croisement des Destins, le grand carrefour à l'ouest du Mont Célestrum, des brigands s'enfuient dans les champs. Des mercenaires au brass |
 | 26 | À Ville Forte, au pied des remparts effondrés, les villageois ont dressé une potence de bois peint. Pour quelques pièces, ils rejouent devan |
 | 27 | Sur la place du Village Coco, à l'ombre des cocotiers, se dresse un vieux puits, son seau pendu à un treuil. Les nobles de la Vallée des Roi |
-| 28 | Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciat |
+| 28 | Sur la Route Marécageuse, une file de planches traverse la boue au pied d'une butte. De là-haut, le chef des Annonciateurs prédit qu'un Colo |
 | 29 | Sur La Dune, le vent chaud de la Vallée des Rois vous brûle le visage, et le sable renvoie la chaleur du soleil. Au milieu d'une montée, vos |
-| 30 | Sur le Chemin aux Loups, au-dessus des berges glissantes de la Vacarme, se dresse le château du Duc Benatis, entouré de ses plantations de b |
-| 31 | Le Chemin du Dédale serpente entre de vieux murets envahis de buissons, restes d'un labyrinthe oublié. Un bruit de galop monte au loin, derr |
-| 32 | Dans la Forêt Du Vieillard, un cri d'homme vous fait quitter le sentier. Derrière les fourrés, dans une petite clairière, un voyageur gît pr |
-| 33 | Le long de la Voie champêtre, chaque ferme fête à son tour la fin d'une récolte, et la coutume veut qu'on invite à table tous ceux qui passe |
-| 34 | À l'entrée du Village Coco, sous un auvent de palmes, des villageois accueillent les voyageurs. La coutume de l'oasis veut qu'on offre à cha |
-| 35 | À Mergagnan, vous entrez dans l'auberge Au Coin du Feu, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chope |
-| 36 | Sur la place de Boug-Coton, face à la luxueuse Auberge du Seigneur, un vieil artisan tient une petite bijouterie. On vient de loin pour ses |
-| 37 | La Route Grimpante monte en lacets serrés à flanc de falaise jusqu'à Claire de Ville. C'est par là que passent les porteurs qui livrent aux |
-| 38 | Sur les pavés ébréchés de la Grande Rue, la charrette d'un marchand ambulant, tirée par une mule, cahote à votre rencontre. Ravi de trouver |
+| 30 | Sur le Chemin aux Loups, au-dessus des berges glissantes de la Vacarme, se dresse le château du duc Benatis, entouré de ses plantations de b |
+| 31 | Le Chemin du Dédale serpente entre les murets d'un labyrinthe oublié, cachés par endroits sous les buissons. Un galop se rapproche derrière |
+| 32 | Dans la Forêt Du Vieillard, un cri vous fait quitter le sentier. Derrière les fourrés, un voyageur est étendu devant un abri de branches, un |
+| 33 | À tour de rôle, les fermes de la Voie champêtre invitent les passants à leur fête des récoltes. Par le portail ouvert d'une ferme, vous aper |
+| 34 | À l'entrée du Village Coco, les marchands de noix de coco garnissent un coffre de présents pour que les voyageurs vantent leur oasis sur les |
+| 35 | À Mergagnan, vous entrez dans l'auberge Au Coin du Feu. Marins et pêcheurs occupent les tables près de l'âtre. L'aubergiste vous fait signe |
+| 36 | Sur la place de Boug-Coton, face à la luxueuse Auberge du Seigneur, la porte de la bijouterie est ouverte. Un vieil artisan assemble un coll |
+| 37 | La Route Grimpante monte en lacets à flanc de falaise. Les porteurs y passent avec la pêche de la Rivière aux Crabes, qu'ils livrent à Clair |
+| 38 | Sur les pavés ébréchés de la Grande Rue, un marchand ambulant arrête sa mule à votre hauteur. Il descend de son banc et vous mène à l'arrièr |
 | 39 | À Mergagnan, sur le port où sèchent les filets, à deux pas de la Plage Sentinelle, un mercenaire nommé Price vous aborde. L'épée au côté et |
 | 40 | Sous les grands sapins de la Forêt Célestrum, il fait sombre même en plein jour. Votre sentier passe devant une cabane de rondins. Sur sa po |
 | 41 | À peine avez-vous passé la porte de Claire de Ville qu'un marchand de tissus crie au voleur en vous désignant : il n'a vu filer qu'une silho |

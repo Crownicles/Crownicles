@@ -145,7 +145,8 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "money": 150
+          "money": 150,
+          "karma": 1
         },
         "15": {
           "requirements": {
@@ -274,7 +275,8 @@
               100
             ]
           },
-          "money": 100
+          "money": 100,
+          "karma": 1
         },
         "8": {
           "requirements": {

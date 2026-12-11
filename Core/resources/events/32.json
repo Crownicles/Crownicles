@@ -19,8 +19,8 @@
         },
         "4": {
           "requirements": {
-            "karma": {
-              "min": -29
+            "level": {
+              "max": 30
             }
           },
           "effect": "confounded"

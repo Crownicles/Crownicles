@@ -110,7 +110,8 @@
           },
           "tags": [
             "bigFeast"
-          ]
+          ],
+          "karma": 1
         },
         "4": {
           "requirements": {
@@ -122,7 +123,8 @@
           "tags": [
             "bigFeast",
             "moneyUsage"
-          ]
+          ],
+          "karma": 1
         },
         "5": {
           "requirements": {
@@ -199,7 +201,8 @@
           "tags": [
             "bigFeast",
             "moneyUsage"
-          ]
+          ],
+          "karma": 1
         },
         "2": {
           "requirements": {
@@ -279,7 +282,8 @@
           "lostTime": 60,
           "tags": [
             "bigFeast"
-          ]
+          ],
+          "karma": 1
         }
       }
     },
@@ -345,7 +349,9 @@
     },
     "end": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "karma": 1
+        },
         "1": {
           "health": -1
         },
@@ -367,7 +373,8 @@
               "min": 80
             }
           },
-          "health": 5
+          "health": 5,
+          "karma": 1
         }
       }
     }

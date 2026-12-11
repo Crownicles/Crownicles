@@ -10,6 +10,7 @@
           },
           "health": 8,
           "money": -40,
+          "karma": 1,
           "tags": [
             "moneyUsage"
           ]
@@ -123,6 +124,7 @@
           "removeIntroVariant": true,
           "health": 8,
           "money": -40,
+          "karma": 1,
           "tags": [
             "moneyUsage"
           ]
@@ -141,7 +143,8 @@
               "min": -29
             }
           },
-          "health": 5
+          "health": 5,
+          "karma": 1
         },
         "2": {
           "effect": "confounded"

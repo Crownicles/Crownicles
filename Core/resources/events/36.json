@@ -6,7 +6,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "health": 20,
-          "lostTime": 60
+          "lostTime": 60,
+          "karma": 1
         },
         "1": {
           "effect": "occupied",
@@ -60,7 +61,8 @@
           "mapTypesDestination": [
             "ro"
           ],
-          "timeGain": 40
+          "timeGain": 40,
+          "karma": 1
         },
         "4": {
           "requirements": {
@@ -72,7 +74,8 @@
           "lostTime": 15,
           "mapTypesDestination": [
             "ro"
-          ]
+          ],
+          "karma": 1
         },
         "5": {
           "requirements": {
@@ -109,7 +112,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "health": 20,
-          "lostTime": 60
+          "lostTime": 60,
+          "karma": 1
         },
         "1": {
           "forceStayInCity": true,
@@ -179,7 +183,8 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "health": 25,
-          "lostTime": 60
+          "lostTime": 60,
+          "petLove": 1
         }
       }
     },
@@ -381,7 +386,8 @@
           "lostTime": 20,
           "randomItem": {
             "category": 3
-          }
+          },
+          "karma": 1
         },
         "7": {
           "requirements": {
