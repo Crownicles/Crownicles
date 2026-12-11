@@ -235,6 +235,7 @@
           },
           "money": -40,
           "health": 5,
+          "karma": 1,
           "petLove": 1,
           "tags": [
             "moneyUsage"

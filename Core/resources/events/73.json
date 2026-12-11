@@ -27,11 +27,7 @@
             "level": {
               "max": 129
             },
-            "excludedPetTypeIds": [
-              56,
-              57,
-              60
-            ]
+            "hasPet": false
           },
           "money": -400,
           "givePet": {

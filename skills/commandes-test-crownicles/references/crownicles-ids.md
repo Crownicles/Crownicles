@@ -908,7 +908,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 52 | À Boug-Coton, sur le pré qui s'étend derrière l'Auberge du Seigneur, une bande d'enfants se dispute une couronne de paille à coups d'épées d |
 | 53 | Près de la plage du Lac Mirage, où les familles se baignent, un homme vous fait signe. Vous le rejoignez : assis dans l'herbe, épuisé, la ch |
 | 54 | Sur la place de Boug-Coton, face à l'Auberge du Seigneur, la foule entoure l'enclos où un duel va commencer. Le seigneur du village et son v |
-| 55 | Sur le Chemin aux Loups, le sentier court entre la berge glissante de la Vacarme et un talus planté de vieux hêtres, dont les crues de la ri |
+| 55 | Sur le Chemin aux Loups, le sentier court entre la berge glissante de la Vacarme et un talus que les crues rongent au pied des vieux hêtres. |
 | 56 | Le soleil se couche sur la Plage Sentinelle et le vent fraîchit sur le sable fin. Il vous faut un abri pour la nuit. En haut d'une dune, vou |
 | 57 | Vous marchez sous un ciel bleu azur, au chant des oiseaux, quand un bruit d'eau vous parvient à travers les arbres. Vous débouchez bientôt s |
 | 58 | Après des heures sur les planches de la Route Marécageuse, vos jambes se font lourdes. À un carrefour, une ramasseuse de sangsues, dans la v |
@@ -937,7 +937,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 82 | Dans la Cour du Château, en longeant la muraille qui entoure la cité royale, vous remarquez une fissure qui descend jusqu'à un trou au ras d |
 | 83 | En traversant la Cour du Château, vous entendez des éclats de voix par une porte ouverte de l'aile ouest. Le bailli y juge Margot, une vieil |
 | 84 | Au pied du pont de pierre, sur les quais bruyants de la Rivière aux Crabes, des porteurs remplissent leurs hottes pour les poissonniers de C |
-| 85 | Pour couper un lacet du Chemin du Dédale, vous prenez un étroit corridor entre deux parois de roche moussue. Les marchands l'ont abandonné a |
+| 85 | Pour couper un lacet du Chemin du Dédale, vous prenez un corridor entre deux parois de roche moussue. Les marchands l'ont abandonné aux détr |
 | 86 | Sur une rive reculée du Lac Mirage, loin des plages où se retrouvent les familles, vous débouchez dans une clairière silencieuse. Sans un so |
 | 87 | Ici, la Route Grimpante n'est plus qu'un sentier rude qui serpente entre les rochers, sous un ciel gris. Au détour d'un virage, une vieille |
 | 88 | Sur la piste qui traverse la Vallée des Rois, vous avancez avec peine dans le sable brûlant, le foulard serré sur le visage contre un vent c |
