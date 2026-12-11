@@ -235,6 +235,12 @@ export class Player extends Model {
 
 	declare nextEvent: number | null;
 
+	/**
+	 * Big event outcome whose time gain the player gets on the trip it started (`<eventId>.<possibility>.<outcome>`):
+	 * the outcomeTimeGain small event tells it and applies it at the first report of that trip
+	 */
+	declare pendingTimeGain: string | null;
+
 	declare petId: number | null;
 
 	declare lastPetFree: Date;
@@ -285,6 +291,8 @@ export class Player extends Model {
 	declare pinnedCookingRecipeId: string | null;
 
 	declare timePotionsCookedThisWeek: number;
+
+	declare karma: number;
 
 	declare updatedAt: Date;
 
@@ -1479,6 +1487,43 @@ export class Player extends Model {
 	}
 
 	/**
+	 * Add karma to the player
+	 * @param karmas
+	 * @param reason
+	 * @param _response
+	 */
+	public async addKarma(karmas: number, _response: CrowniclesPacket[], reason: NumberChangeReason): Promise<void> {
+		await this.mutateLocked(locked => {
+			locked.karma += karmas;
+		});
+		crowniclesInstance?.logsDatabase.logKarmaChange(this.keycloakId, this.karma, reason)
+			.then();
+	}
+
+	/**
+	 * Set the karma of the player to a specific value
+	 * @param karmas
+	 * @param reason
+	 */
+	public async setKarma(karmas: number, reason: NumberChangeReason): Promise<void> {
+		await this.mutateLocked(locked => {
+			locked.karma = karmas;
+		});
+		crowniclesInstance?.logsDatabase.logKarmaChange(this.keycloakId, this.karma, reason)
+			.then();
+	}
+
+	/**
+	 * Record that the player slept in a bed outside the city menu (a big event outcome), which starts the cooldown shared by every bed
+	 * @param now - When the player went to bed
+	 */
+	public async markBedUsed(now: Date): Promise<void> {
+		await this.mutateLocked(locked => {
+			locked.lastBedUsedAt = now;
+		});
+	}
+
+	/**
 	 * Check if the player has enough energy to join the island or fight
 	 */
 	hasEnoughEnergyToFight(playerActiveObjects: PlayerActiveObjects): boolean {
@@ -2077,6 +2122,10 @@ export function initModel(sequelize: Sequelize): void {
 			type: DataTypes.INTEGER,
 			defaultValue: EntityConstants.DEFAULT_VALUES.HEALTH
 		},
+		karma: {
+			type: DataTypes.INTEGER,
+			defaultValue: EntityConstants.DEFAULT_VALUES.KARMA
+		},
 		fightPointsLost: {
 			type: DataTypes.INTEGER,
 			defaultValue: EntityConstants.DEFAULT_VALUES.FIGHT_POINTS_LOST
@@ -2124,6 +2173,11 @@ export function initModel(sequelize: Sequelize): void {
 			defaultValue: PlayersConstants.PLAYER_DEFAULT_VALUES.GUILD_ID
 		},
 		nextEvent: { type: DataTypes.INTEGER },
+		pendingTimeGain: {
+			type: DataTypes.STRING(64), // eslint-disable-line new-cap
+			allowNull: true,
+			defaultValue: null
+		},
 		petId: { type: DataTypes.INTEGER },
 		lastPetFree: {
 			type: DataTypes.DATE,

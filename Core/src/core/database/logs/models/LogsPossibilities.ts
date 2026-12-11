@@ -7,7 +7,7 @@ export class LogsPossibilities extends Model {
 
 	declare readonly bigEventId: number;
 
-	declare readonly possibilityName: string;
+	declare readonly possibilityName: string | null;
 
 	declare readonly issueIndex: number;
 }

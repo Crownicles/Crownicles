@@ -5,12 +5,14 @@
         "0": {
           "effect": "occupied",
           "lostTime": 120,
+          "karma": 1,
           "tags": [
             "bigFeast"
           ]
         },
         "1": {
           "randomItem": {},
+          "karma": 1,
           "tags": [
             "bigFeast"
           ]
@@ -21,13 +23,141 @@
           ]
         },
         "3": {
-          "health": 20,
-          "money": 400,
+          "money": 250,
+          "karma": 1,
+          "tags": [
+            "bigFeast",
+            "drinkAlcohol"
+          ]
+        },
+        "4": {
           "tags": [
             "bigFeast"
           ]
         },
-        "4": {
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 15,
+          "karma": 1,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "health": 10,
+          "karma": 2,
+          "tags": [
+            "bigFeast",
+            "drinkAlcohol"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "grazer"
+            ]
+          },
+          "karma": 1,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "9": {
+          "requirements": {
+            "badges": [
+              "expert_expediteur"
+            ],
+            "petRarity": {
+              "min": 1
+            }
+          },
+          "karma": 1,
+          "tags": [
+            "bigFeast",
+            "drinkAlcohol"
+          ]
+        },
+        "10": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -200,
+          "karma": 3,
+          "tags": [
+            "bigFeast",
+            "moneyUsage"
+          ]
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "karma": 1,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "12": {
+          "requirements": {
+            "badges": [
+              "top_glory"
+            ]
+          },
+          "effect": "drunk",
+          "karma": 1,
+          "tags": [
+            "bigFeast",
+            "drinkAlcohol"
+          ]
+        },
+        "13": {
+          "giveMaterials": {
+            "ids": [
+              30
+            ],
+            "quantity": 1
+          },
+          "karma": 1,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "14": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 22,
+                "introVariant": "warningSign"
+              }
+            ]
+          },
+          "health": 10,
+          "karma": -1,
           "tags": [
             "bigFeast"
           ]
@@ -43,6 +173,11 @@
           ]
         },
         "1": {
+          "requirements": {
+            "cookingLevel": {
+              "max": 69
+            }
+          },
           "effect": "sick",
           "tags": [
             "bigFeast"
@@ -51,14 +186,122 @@
         "2": {
           "effect": "occupied",
           "lostTime": 75,
+          "health": 5,
           "tags": [
             "bigFeast"
           ]
         },
         "3": {
           "effect": "drunk",
+          "health": 5,
           "tags": [
-            "drinkAlcohol",
+            "bigFeast",
+            "drinkAlcohol"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "health": 15,
+          "karma": 2,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "badges": [
+              "master_chef"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "health": 15,
+          "karma": 2,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "sleeping",
+          "health": 10,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            }
+          },
+          "effect": "confounded",
+          "health": 10,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "health": 15,
+          "petLove": 2,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "9": {
+          "requirements": {
+            "validPetTypeIds": [
+              9,
+              29
+            ]
+          },
+          "health": 5,
+          "petLove": 1,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "10": {
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "11": {
+          "requirements": {
+            "enchantment": {
+              "slot": "weapon",
+              "kinds": [
+                "burnedDamage"
+              ]
+            }
+          },
+          "health": 15,
+          "karma": 1,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "12": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "health": 10,
+          "tags": [
             "bigFeast"
           ]
         }
@@ -67,13 +310,106 @@
     "end": {
       "outcomes": {
         "0": {
+          "requirements": {
+            "defense": {
+              "max": 60
+            }
+          },
           "effect": "confounded",
-          "health": -20
+          "health": -15
         },
         "1": {
+          "requirements": {
+            "defense": {
+              "min": 61,
+              "max": 339
+            }
+          },
+          "effect": "confounded",
+          "health": -8
+        },
+        "2": {
+          "requirements": {
+            "defense": {
+              "min": 340
+            }
+          }
+        },
+        "3": {
           "effect": "occupied",
-          "health": 40,
-          "lostTime": 180,
+          "lostTime": 120,
+          "health": 15,
+          "karma": 1,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "sleeping"
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "6": {
+          "effect": "occupied",
+          "lostTime": 30,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              1,
+              2
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "mount"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 2,
+          "tags": [
+            "bigFeast"
+          ]
+        },
+        "9": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "10": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          }
+        },
+        "11": {
+          "requirements": {
+            "validClassIds": [
+              24
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 10,
+          "karma": 1,
           "tags": [
             "bigFeast"
           ]
@@ -82,26 +418,163 @@
     },
     "skip": {
       "outcomes": {
-        "0": {
-          "money": -200
-        },
+        "0": {},
         "1": {
           "money": 100
         },
-        "2": {}
+        "2": {
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "3": {
+          "money": -150
+        },
+        "4": {
+          "karma": 1
+        },
+        "5": {
+          "money": -20,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "health": 10,
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          }
+        },
+        "9": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        }
       }
     },
     "steal": {
       "outcomes": {
         "0": {
-          "money": 700
+          "money": 400,
+          "karma": -10
         },
         "1": {
-          "money": 250
+          "money": 100,
+          "karma": -8
         },
         "2": {
+          "health": 10,
+          "karma": -3
+        },
+        "3": {
+          "karma": -3
+        },
+        "4": {
+          "requirements": {
+            "speed": {
+              "max": 40
+            }
+          },
           "effect": "hurt",
-          "health": -20
+          "health": -20,
+          "karma": -5
+        },
+        "5": {
+          "requirements": {
+            "speed": {
+              "min": 41,
+              "max": 349
+            }
+          },
+          "health": -8,
+          "karma": -5
+        },
+        "6": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "money": 250,
+          "karma": -10
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "karma": -1
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "climber"
+            ]
+          },
+          "health": 10,
+          "karma": -3
+        },
+        "9": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          },
+          "karma": -3
+        },
+        "10": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            }
+          },
+          "karma": -5
+        },
+        "11": {
+          "effect": "occupied",
+          "lostTime": 240,
+          "karma": -5
+        },
+        "12": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ]
+          },
+          "randomItem": {},
+          "karma": -5
+        },
+        "13": {
+          "requirements": {
+            "petTags": [
+              "mount"
+            ]
+          },
+          "money": 250,
+          "karma": -10
         }
       }
     }

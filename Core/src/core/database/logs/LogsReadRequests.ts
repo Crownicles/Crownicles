@@ -60,6 +60,7 @@ export type WeeklyShopBuyoutScope = {
 	startOfWeek: Second;
 };
 
+
 /**
  * This class is used to read some information in the log database in case it is needed for gameplay purposes
  */
@@ -241,11 +242,11 @@ export class LogsReadRequests {
 	}
 
 	/**
-	 * Get the date of the last event id for the player
+	 * Get the log of the last time the player got the big event
 	 * @param keycloakId
 	 * @param eventId
 	 */
-	static async getLastEventDate(keycloakId: string, eventId: number): Promise<Date | null> {
+	private static async getLastEventLog(keycloakId: string, eventId: number): Promise<LogsPlayersPossibilities | null> {
 		// Skip if keycloakId is invalid (can happen with deleted/corrupted players)
 		if (!keycloakId) {
 			return null;
@@ -267,7 +268,7 @@ export class LogsReadRequests {
 		}
 
 		// Find the last one
-		const lastEvent = await LogsPlayersPossibilities.findOne({
+		return LogsPlayersPossibilities.findOne({
 			order: [["date", "DESC"]],
 			where: {
 				possibilityId: {
@@ -276,8 +277,25 @@ export class LogsReadRequests {
 				playerId: logsPlayer.id
 			}
 		});
+	}
 
+	/**
+	 * Get the date of the last event id for the player
+	 * @param keycloakId
+	 * @param eventId
+	 */
+	static async getLastEventDate(keycloakId: string, eventId: number): Promise<Date | null> {
+		const lastEvent = await this.getLastEventLog(keycloakId, eventId);
 		return lastEvent ? new Date(lastEvent.date * 1000) : null;
+	}
+
+	/**
+	 * Get the intro variant left by the outcome the player got the last time they got the big event
+	 * @param keycloakId
+	 * @param eventId
+	 */
+	static async getLastEventIntroVariant(keycloakId: string, eventId: number): Promise<string | null> {
+		return (await this.getLastEventLog(keycloakId, eventId))?.introVariant ?? null;
 	}
 
 	/**

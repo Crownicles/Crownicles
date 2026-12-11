@@ -89,7 +89,9 @@ import { getAvailableCityServices } from "../../core/report/ReportCityServiceAva
 import {
 	HEAL_VALIDATION_REASONS, USE_TOKENS_VALIDATION_REASONS
 } from "../../core/report/ReportValidationConstants";
-import { executeSmallEvent } from "../../core/report/ReportSmallEventService";
+import {
+	executeSmallEvent, getSmallEventToForce
+} from "../../core/report/ReportSmallEventService";
 import { chooseDestination } from "../../core/report/ReportDestinationService";
 import {
 	getRewardedCityStayMinutes, leaveCityUnderLock
@@ -235,8 +237,9 @@ async function continueTravelOrEvent(
 	forceSmallEvent: string | null
 ): Promise<void> {
 	const currentEffectFinished = player.currentEffectFinished(currentDate);
-	if (forceSmallEvent || await needSmallEvent(player, currentDate)) {
-		await executeSmallEvent(response, player, context, forceSmallEvent);
+	const smallEvent = getSmallEventToForce(player, forceSmallEvent, currentEffectFinished);
+	if (smallEvent || await needSmallEvent(player, currentDate)) {
+		await executeSmallEvent(response, player, context, smallEvent);
 	}
 	else if (!currentEffectFinished) {
 		await sendTravelPath(player, response, currentDate, player.effectId);

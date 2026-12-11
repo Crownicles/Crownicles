@@ -212,6 +212,19 @@ export interface ExpeditionRecallParams extends ExpeditionStartParams {
 }
 
 /**
+ * The outcome of a big event a player got, as it is logged
+ */
+export interface LoggedBigEventOutcome {
+	id: string;
+
+	/**
+	 * Key of the intro variant the outcome leaves for the next time the player gets the event
+	 */
+	introVariant?: string;
+}
+import { LogsPlayersKarma } from "./models/LogsPlayersKarma";
+
+/**
  * This class is used to log all the changes in the game database
  */
 export class LogsDatabase extends Database {
@@ -603,6 +616,16 @@ export class LogsDatabase extends Database {
 	}
 
 	/**
+	 * Log a player's karma change
+	 * @param keycloakId
+	 * @param value
+	 * @param reason
+	 */
+	public logKarmaChange(keycloakId: string, value: number, reason: NumberChangeReason): Promise<void> {
+		return LogsDatabase.logNumberChange(keycloakId, value, reason, LogsPlayersKarma);
+	}
+
+	/**
 	 * Log a player's health change
 	 * @param keycloakId
 	 * @param value
@@ -736,9 +759,9 @@ export class LogsDatabase extends Database {
 	 * @param keycloakId
 	 * @param eventId
 	 * @param possibilityName
-	 * @param outcome
+	 * @param outcome the outcome the player got, with the intro variant it leaves for the next time
 	 */
-	public async logBigEvent(keycloakId: string, eventId: number, possibilityName: string, outcome: string): Promise<void> {
+	public async logBigEvent(keycloakId: string, eventId: number, possibilityName: string, outcome: LoggedBigEventOutcome): Promise<void> {
 		const player = await LogsDatabase.findOrCreatePlayer(keycloakId);
 		if (!player) {
 			return;
@@ -747,14 +770,15 @@ export class LogsDatabase extends Database {
 			where: {
 				bigEventId: eventId,
 				possibilityName: possibilityName === "end" ? null : possibilityName,
-				issueIndex: parseInt(outcome, 10)
+				issueIndex: parseInt(outcome.id, 10)
 			}
 		});
 		await LogsPlayersPossibilities.create({
 			playerId: player.id,
 			bigEventId: eventId,
 			possibilityId: possibility.id,
-			date: getDateLogs()
+			date: getDateLogs(),
+			introVariant: outcome.introVariant ?? null
 		});
 	}
 

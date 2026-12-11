@@ -22,7 +22,16 @@ vi.mock("../../../src/core/missions/MissionsController", () => ({
 
 vi.mock("../../../src/core/report/ReportDestinationService", () => ({ chooseDestination: vi.fn().mockResolvedValue(undefined) }));
 
-vi.mock("../../../src/data/events/PossibilityOutcome", () => ({ applyPossibilityOutcome: vi.fn().mockResolvedValue(null) }));
+vi.mock("../../../src/core/report/ReportBigEventFightService", () => ({ startBigEventFight: vi.fn().mockResolvedValue(undefined) }));
+
+// Outcome requirements are covered by PossibilityOutcome.test.ts: here every outcome is valid
+vi.mock("../../../src/data/events/PossibilityOutcome", async importOriginal => ({
+	applyPossibilityOutcome: vi.fn().mockResolvedValue(null),
+	getIntroVariantAfterOutcome: (await importOriginal<typeof import("../../../src/data/events/PossibilityOutcome")>()).getIntroVariantAfterOutcome,
+	getValidOutcomesForPlayer: vi.fn((outcomes: object) => Promise.resolve(Object.entries(outcomes)))
+}));
+
+vi.mock("../../../src/data/events/OutcomeRequirements", () => ({ getAvailablePetEntity: vi.fn().mockResolvedValue(null) }));
 
 vi.mock("../../../src/data/events/PossibilityOutcomeCondition", () => ({ verifyPossibilityOutcomeCondition: vi.fn().mockResolvedValue(true) }));
 
@@ -65,7 +74,10 @@ import {
 import { MapLinkDataController } from "../../../src/data/MapLink";
 import { MissionsController } from "../../../src/core/missions/MissionsController";
 import { chooseDestination } from "../../../src/core/report/ReportDestinationService";
-import { applyPossibilityOutcome } from "../../../src/data/events/PossibilityOutcome";
+import { startBigEventFight } from "../../../src/core/report/ReportBigEventFightService";
+import { applyPossibilityOutcome, getValidOutcomesForPlayer } from "../../../src/data/events/PossibilityOutcome";
+import { getAvailablePetEntity } from "../../../src/data/events/OutcomeRequirements";
+import PetEntity from "../../../src/core/database/game/models/PetEntity";
 import { verifyPossibilityOutcomeCondition } from "../../../src/data/events/PossibilityOutcomeCondition";
 import {
 	LockedRowNotFoundError, withLockedEntities
@@ -86,6 +98,7 @@ import {
 import { MapLink } from "../../../src/data/MapLink";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { asPlayer } from "../ModelStubs";
+import { EventTraces } from "../../../src/data/events/EventTraces";
 
 const context = { keycloakId: "explorer" } as PacketContext;
 const MINUTE = 60_000;
@@ -95,6 +108,7 @@ interface ExplorerRow {
 	keycloakId: string;
 	mapLinkId: number;
 	nextEvent: number | null;
+	pendingTimeGain?: string | null;
 	getCurrentTripDuration: () => number;
 	getDestinationId: () => number;
 	save: ReturnType<typeof vi.fn>;
@@ -125,13 +139,18 @@ function firstMapLink(): MapLink {
 	return mapLink;
 }
 
-type OutcomeDouble = { condition?: object; tags?: string[]; forceLeaveCity?: boolean; forceStayInCity?: boolean };
+type OutcomeDouble = {
+	condition?: object; tags?: string[]; forceLeaveCity?: boolean; forceStayInCity?: boolean; fight?: { monster: string; level: number };
+	introVariant?: string; removeIntroVariant?: boolean; requirements?: object; timeGain?: number;
+};
 
 function bigEvent(id: number, possibilities: Record<string, { outcomes: Record<string, OutcomeDouble>; tags?: string[] }>, tags?: string[]): BigEvent {
 	return {
 		id,
 		tags,
-		getPossibilities: () => Promise.resolve(Object.entries(possibilities))
+		getPossibilities: () => Promise.resolve(Object.entries(possibilities)),
+		getIntroVariant: () => Promise.resolve(undefined),
+		getTraces: () => Promise.resolve(EventTraces.NONE)
 	} as unknown as BigEvent; // Only the fields read by the report, the data class needs a resource file
 }
 
@@ -168,11 +187,13 @@ beforeEach(() => {
 
 afterEach(() => {
 	vi.restoreAllMocks();
+	vi.mocked(getAvailablePetEntity).mockReset().mockResolvedValue(null);
 	vi.mocked(MissionsController.update).mockClear();
 	vi.mocked(chooseDestination).mockReset().mockResolvedValue(undefined);
 	vi.mocked(applyPossibilityOutcome).mockReset().mockResolvedValue(null);
 	vi.mocked(verifyPossibilityOutcomeCondition).mockReset().mockResolvedValue(true);
 	vi.mocked(withLockedEntities).mockReset();
+	vi.mocked(startBigEventFight).mockClear();
 	doubles.logBigEvent.mockClear();
 });
 
@@ -218,6 +239,16 @@ describe("doRandomBigEvent", () => {
 		expect(collector.block).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);
 	});
 
+	it("should show the intro variant left by the outcome the player got the last time", async () => {
+		const guardEvent = bigEvent(20, { skip: { outcomes: { 3: {} } } });
+		vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
+
+		await startBigEvent(guardEvent);
+
+		expect(guardEvent.getIntroVariant).toHaveBeenCalledWith(row);
+		expect(doubles.collectors[0].reactionCollector).toEqual(new ReactionCollectorBigEvent(20, [{ name: "skip" }], "newRecruit"));
+	});
+
 	it("should report a destination without big event and leave the player travelling", async () => {
 		vi.spyOn(BigEventDataController.instance, "getRandomEvent").mockResolvedValue(null);
 		const response: CrowniclesPacket[] = [];
@@ -225,6 +256,16 @@ describe("doRandomBigEvent", () => {
 		await doRandomBigEvent(context, response, asPlayer(row));
 
 		expect(PacketUtils.pushInternalError).toHaveBeenCalledWith(response, "No big event available on map 33", { context: { keycloakId: "explorer" } });
+		expect(Maps.stopTravel).not.toHaveBeenCalled();
+		expect(doubles.collectors).toHaveLength(0);
+	});
+
+	it("should report a forced event that does not exist and leave the player travelling", async () => {
+		const response: CrowniclesPacket[] = [];
+
+		await doRandomBigEvent(context, response, asPlayer(row), 99999);
+
+		expect(PacketUtils.pushInternalError).toHaveBeenCalledWith(response, "No big event with id 99999", { context: { keycloakId: "explorer" } });
 		expect(Maps.stopTravel).not.toHaveBeenCalled();
 		expect(doubles.collectors).toHaveLength(0);
 	});
@@ -251,6 +292,98 @@ describe("doRandomBigEvent", () => {
 	describe("outcome", () => {
 		const timeOf = (): number => vi.mocked(applyPossibilityOutcome).mock.calls[0][0].time;
 
+		it("should lock the pet with the player and pass it on when the outcome changes its love points", async () => {
+			const petEvent = bigEvent(5, {
+				north: { outcomes: { a: { petLove: 3 } } },
+				end: { outcomes: { 1: {} } }
+			});
+			const lockedPet = { id: 7 };
+			vi.mocked(getAvailablePetEntity).mockResolvedValue({ id: 7 } as PetEntity);
+			vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedRow, {}, lockedPet] as never));
+			await startBigEvent(petEvent);
+
+			const response = await choose("north");
+
+			expect(getAvailablePetEntity).toHaveBeenCalledWith(row);
+			expect(withLockedEntities).toHaveBeenCalledWith(
+				[Player.lockKey(row.id), PlayerMissionsInfo.lockKey(row.id), PetEntity.lockKey(7)],
+				expect.any(Function)
+			);
+			expect(applyPossibilityOutcome).toHaveBeenCalledWith(expect.objectContaining({ pet: lockedPet }), lockedRow, context, response);
+		});
+
+		it("should log the intro variant the outcome leaves with it, for the next time the player gets the event", async () => {
+			await startBigEvent(bigEvent(20, {
+				skip: { outcomes: { 3: { introVariant: "newRecruit" } } },
+				end: { outcomes: { 0: {} } }
+			}));
+
+			await choose("skip");
+
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 20, "skip", {
+				id: "3", introVariant: "newRecruit"
+			});
+		});
+
+		it("should keep the intro variant this occurrence shows until an outcome removes it", async () => {
+			const guardEvent = bigEvent(20, { skip: { outcomes: { 0: {} } }, end: { outcomes: { 0: {} } } });
+			vi.spyOn(guardEvent, "getTraces").mockResolvedValue(new EventTraces("newRecruit"));
+			await startBigEvent(guardEvent);
+
+			await choose("skip");
+
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 20, "skip", {
+				id: "0", introVariant: "newRecruit"
+			});
+		});
+
+		it("should drop the intro variant this occurrence shows when the outcome removes it", async () => {
+			const guardEvent = bigEvent(20, {
+				skip: { outcomes: { 5: { requirements: { introVariant: "newRecruit" }, removeIntroVariant: true } } },
+				end: { outcomes: { 0: {} } }
+			});
+			vi.spyOn(guardEvent, "getTraces").mockResolvedValue(new EventTraces("newRecruit"));
+			await startBigEvent(guardEvent);
+
+			await choose("skip");
+
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 20, "skip", {
+				id: "5", introVariant: undefined
+			});
+		});
+
+		it("should draw the outcome among those allowed by the traces the player carries for this occurrence", async () => {
+			const outcomes = { 0: {}, 4: { requirements: { traces: [{ eventId: 28, introVariant: "amulet" }] } } };
+			const readerEvent = bigEvent(43, { end: { outcomes } });
+			const traces = new EventTraces(undefined, new Map([[28, "amulet"]]));
+			vi.spyOn(readerEvent, "getTraces").mockResolvedValue(traces);
+			await startBigEvent(readerEvent);
+
+			await choose(null);
+
+			expect(readerEvent.getTraces).toHaveBeenCalledWith(row);
+			expect(getValidOutcomesForPlayer).toHaveBeenLastCalledWith(outcomes, row, traces);
+		});
+
+		it("should fail loudly when the player answers with a possibility the event does not offer him", async () => {
+			await startBigEvent(bigEvent(5, { north: { outcomes: { a: {} } } }));
+
+			await expect(choose("south")).rejects.toThrow("The big event 5 has no possibility south for the player");
+			expect(applyPossibilityOutcome).not.toHaveBeenCalled();
+		});
+
+		it("should never leave or remove the trace of another event", async () => {
+			const readerEvent = bigEvent(43, { end: { outcomes: { 4: { requirements: { traces: [{ eventId: 28, introVariant: "amulet" }] } } } } });
+			vi.spyOn(readerEvent, "getTraces").mockResolvedValue(new EventTraces(undefined, new Map([[28, "amulet"]])));
+			await startBigEvent(readerEvent);
+
+			await choose(null);
+
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 43, "end", {
+				id: "4", introVariant: undefined
+			});
+		});
+
 		it("should apply a random valid outcome of the chosen possibility under the player and missions lock", async () => {
 			const tagged = bigEvent(5, {
 				north: {
@@ -275,8 +408,9 @@ describe("doRandomBigEvent", () => {
 			expect(lockedRow.nextEvent).toBeNull();
 			expect(lockedRow.save).toHaveBeenCalledTimes(2);
 			expect(applyPossibilityOutcome).toHaveBeenCalledWith({
-				eventId: 5, possibilityName: "north", outcome: ["a", { tags: ["outcomeTag"] }], time: 30
+				eventId: 5, possibilityName: "north", outcome: ["a", { tags: ["outcomeTag"] }], time: 30, pet: null
 			}, lockedRow, context, response);
+			expect(getAvailablePetEntity).not.toHaveBeenCalled();
 			expect(lockedRow.killIfNeeded).toHaveBeenCalledWith(response, NumberChangeReason.BIG_EVENT);
 			expect(chooseDestination).toHaveBeenCalledWith(context, lockedRow, null, response, {
 				mainPacket: false, allowStayInCity: true, forceStayInCity: false
@@ -288,7 +422,7 @@ describe("doRandomBigEvent", () => {
 					missionId: tag, params: { tags }
 				}])
 			]);
-			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 5, "north", "a");
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 5, "north", { id: "a" });
 			expect(BlockingUtils.unblockPlayer).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);
 		});
 
@@ -323,6 +457,22 @@ describe("doRandomBigEvent", () => {
 			});
 		});
 
+		it("should keep the time gain of the outcome for the trip it just started, and only then", async () => {
+			const gaining = bigEvent(5, { north: { outcomes: { 1: { timeGain: 60 } } } });
+			vi.spyOn(Maps, "isTravelling").mockReturnValue(true);
+			const isArrived = vi.spyOn(Maps, "isArrived").mockReturnValue(false);
+			await startBigEvent(gaining);
+			await choose("north");
+			expect(lockedRow.pendingTimeGain).toBe("5.north.1");
+
+			// Without a trip started (destination menu), the player is still at the end of the previous one
+			lockedRow = explorerRow();
+			isArrived.mockReturnValue(true);
+			await startBigEvent(gaining);
+			await choose("north");
+			expect(lockedRow.pendingTimeGain).toBeUndefined();
+		});
+
 		it("should not choose a destination for a dead player, unless the outcome teleports it", async () => {
 			lockedRow.killIfNeeded.mockResolvedValue(true);
 			await startBigEvent(event);
@@ -333,6 +483,37 @@ describe("doRandomBigEvent", () => {
 			vi.mocked(applyPossibilityOutcome).mockResolvedValue(teleport);
 			await choose("north");
 			expect(chooseDestination).toHaveBeenCalledWith(context, lockedRow, teleport, expect.any(Array), expect.anything());
+		});
+
+		it("should start the fight of the outcome after the lock and choose the destination only once it is over", async () => {
+			const fight = { monster: "bandit", level: 40 };
+			const freshRow = asPlayer(explorerRow());
+			vi.spyOn(Players, "getById").mockResolvedValue(freshRow);
+			await startBigEvent(bigEvent(5, { north: { outcomes: { 1: { fight, forceLeaveCity: true } } } }));
+
+			const response = await choose("north");
+
+			expect(chooseDestination).not.toHaveBeenCalled();
+			expect(lockedRow.save).toHaveBeenCalledTimes(2);
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 5, "north", { id: "1" });
+			expect(startBigEventFight).toHaveBeenCalledWith(freshRow, {
+				eventId: 5,
+				possibilityId: "north",
+				outcomeId: "1",
+				fight,
+				destination: { newMapLink: null, allowStayInCity: false, forceStayInCity: false }
+			}, context, response);
+			expect(vi.mocked(startBigEventFight).mock.invocationCallOrder[0])
+				.toBeLessThan(vi.mocked(BlockingUtils.unblockPlayer).mock.invocationCallOrder[0]);
+		});
+
+		it("should not start the fight of a player the outcome killed", async () => {
+			lockedRow.killIfNeeded.mockResolvedValue(true);
+			await startBigEvent(bigEvent(5, { north: { outcomes: { 1: { fight: { monster: "bandit", level: 40 } } } } }));
+
+			await choose("north");
+
+			expect(startBigEventFight).not.toHaveBeenCalled();
 		});
 
 		it("should only acknowledge the end of the very first report", async () => {
@@ -346,7 +527,7 @@ describe("doRandomBigEvent", () => {
 				eventId: ReportConstants.FIRST_BIG_EVENT_ID,
 				possibilityId: ReportConstants.END_POSSIBILITY_ID
 			});
-			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", ReportConstants.FIRST_BIG_EVENT_ID, ReportConstants.END_POSSIBILITY_ID, "0");
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", ReportConstants.FIRST_BIG_EVENT_ID, ReportConstants.END_POSSIBILITY_ID, { id: "0" });
 			expect(withLockedEntities).not.toHaveBeenCalled();
 			expect(applyPossibilityOutcome).not.toHaveBeenCalled();
 			expect(BlockingUtils.unblockPlayer).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);

@@ -4,13 +4,147 @@
       "outcomes": {
         "0": {
           "money": -100,
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
           "tags": [
             "moneyUsage"
           ]
         },
         "1": {
+          "requirements": {
+            "karma": {
+              "max": 79
+            }
+          },
           "money": -100,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "2": {
+          "money": -20,
+          "giveMaterials": {
+            "ids": [
+              37
+            ],
+            "quantity": 1
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "speed": {
+              "max": 25
+            }
+          },
+          "health": -10,
+          "effect": "feetHurt",
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "validPetTypeIds": [
+              24
+            ]
+          },
+          "money": -100,
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "petLove": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "badges": [
+              "sentimental_crafter"
+            ]
+          },
+          "randomItem": {
+            "rarity": {
+              "max": 1
+            }
+          }
+        },
+        "6": {
+          "consumeMaterials": {
+            "ids": [
+              11,
+              26,
+              29,
+              42,
+              48,
+              63
+            ],
+            "quantity": 1
+          },
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          }
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "money": -100,
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "guard"
+          },
+          "removeIntroVariant": true,
+          "money": -100,
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "max": 79
+            }
+          },
+          "money": -50,
+          "effect": "sick",
           "tags": [
             "moneyUsage"
           ]
@@ -21,20 +155,202 @@
       "outcomes": {
         "0": {
           "money": -350,
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
           "tags": [
             "moneyUsage"
           ]
         },
         "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
           "money": -350,
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60,
           "tags": [
             "moneyUsage"
           ]
         },
         "2": {
+          "requirements": {
+            "karma": {
+              "max": 79
+            },
+            "level": {
+              "max": 119
+            }
+          },
           "money": -350,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "max": 79
+            },
+            "level": {
+              "min": 120
+            }
+          },
+          "money": -350,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": 79
+            },
+            "level": {
+              "max": 119
+            },
+            "speed": {
+              "min": 135
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "money": -350,
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": 79
+            },
+            "level": {
+              "min": 120
+            }
+          },
+          "money": -350,
+          "randomItem": {
+            "rarity": {
+              "min": 4
+            }
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": 79
+            },
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "money": -200,
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": 80
+            }
+          },
+          "money": -200,
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "validClassIds": [
+              11,
+              20
+            ]
+          },
+          "money": -350,
+          "giveMaterials": {
+            "ids": [
+              44
+            ],
+            "quantity": 3
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "9": {
+          "requirements": {
+            "introVariant": "guard"
+          },
+          "money": -350,
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "money": -350,
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "11": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -800,
+          "randomItem": {
+            "rarity": {
+              "min": 4
+            }
+          },
           "tags": [
             "moneyUsage"
           ]
@@ -43,35 +359,360 @@
     },
     "deny": {
       "outcomes": {
-        "0": {}
+        "0": {},
+        "1": {},
+        "2": {
+          "money": 130
+        },
+        "3": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          }
+        }
       }
     },
     "end": {
       "outcomes": {
         "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
           "effect": "occupied",
-          "lostTime": 10
+          "lostTime": 25
         },
         "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
           "effect": "occupied",
           "lostTime": 180,
-          "randomItem": {}
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "karma": 1
         },
         "2": {
+          "effect": "sleeping"
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "attack": {
+              "max": 230
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
           "effect": "occupied",
-          "lostTime": 180
+          "lostTime": 60,
+          "karma": 2
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "attack": {
+              "min": 231,
+              "max": 599
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 2
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "attack": {
+              "min": 600
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "karma": 2
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "consumeMaterials": {
+            "ids": [
+              2,
+              84
+            ],
+            "quantity": 1
+          },
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "karma": 2
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "petTags": [
+              "grazer"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "9": {
+          "requirements": {
+            "introVariant": "guard"
+          },
+          "removeIntroVariant": true,
+          "effect": "occupied",
+          "lostTime": 10
         }
       }
     },
     "steal": {
       "outcomes": {
         "0": {
-          "randomItem": {}
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "karma": -4,
+          "introVariant": "guard"
         },
-        "1": {},
+        "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "speed": {
+              "min": 350
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "karma": -6
+        },
         "2": {
-          "effect": "hurt",
-          "health": -20
+          "requirements": {
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": -2
+        },
+        "3": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "money": -250,
+          "karma": -3,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "defense": {
+              "max": 60
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "health": -6,
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": -3
+        },
+        "5": {
+          "requirements": {
+            "defense": {
+              "min": 61,
+              "max": 339
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "health": -3,
+          "karma": -3
+        },
+        "6": {
+          "requirements": {
+            "defense": {
+              "min": 340
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "karma": -3
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "health": -4,
+          "karma": -3
+        },
+        "8": {
+          "requirements": {
+            "attack": {
+              "min": 600
+            },
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "money": -300,
+          "karma": -3,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "9": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ],
+            "excludedIntroVariants": [
+              "guard"
+            ]
+          },
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "karma": -4,
+          "introVariant": "guard"
+        },
+        "10": {
+          "requirements": {
+            "introVariant": "guard"
+          },
+          "money": -100,
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "karma": -1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "11": {
+          "requirements": {
+            "introVariant": "guard",
+            "speed": {
+              "max": 40
+            }
+          },
+          "health": -15,
+          "effect": "confounded",
+          "karma": -3
+        },
+        "12": {
+          "requirements": {
+            "introVariant": "guard",
+            "speed": {
+              "min": 41,
+              "max": 134
+            }
+          },
+          "health": -5,
+          "karma": -3
+        },
+        "13": {
+          "requirements": {
+            "introVariant": "guard",
+            "speed": {
+              "min": 135
+            }
+          },
+          "removeIntroVariant": true,
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "karma": -4
         }
       }
     }

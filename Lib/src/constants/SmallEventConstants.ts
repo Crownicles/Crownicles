@@ -8,6 +8,12 @@ export abstract class SmallEventConstants {
 	 */
 	static readonly GUARANTEED_AFTER_SMALL_EVENTS = 3;
 
+	/**
+	 * Small event telling the time a big event outcome gained on the trip it started (`timeGain`): it never happens at
+	 * random, and shows up at the first report of that trip, without the wait between two small events
+	 */
+	static readonly OUTCOME_TIME_GAIN = "outcomeTimeGain";
+
 	static readonly HEALTH = {
 		MIN: 1,
 		MAX: 4

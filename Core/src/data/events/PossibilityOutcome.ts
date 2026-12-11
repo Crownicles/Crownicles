@@ -7,7 +7,7 @@ import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { PlayerSmallEvents } from "../../core/database/game/models/PlayerSmallEvent";
 import { Maps } from "../../core/maps/Maps";
 import { PlayerMissionsInfos } from "../../core/database/game/models/PlayerMissionsInfo";
-import { PetEntities } from "../../core/database/game/models/PetEntity";
+import PetEntity, { PetEntities } from "../../core/database/game/models/PetEntity";
 import { CommandReportBigEventResultRes } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import {
 	CrowniclesPacket, makePacket, PacketContext
@@ -27,6 +27,14 @@ import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	applyOutcomeMaterials, OutcomeMaterialConsumption, OutcomeMaterialQuantity
+} from "./OutcomeMaterials";
+import {
+	isOutcomeValidForPlayer, OutcomeRequirements
+} from "./OutcomeRequirements";
+import { OutcomeFight } from "./OutcomeFight";
+import { EventTraces } from "./EventTraces";
 
 async function applyOutcomeScore(outcome: PossibilityOutcome, time: number, player: Player, response: CrowniclesPacket[]): Promise<number> {
 	const scoreChange = TravelTime.timeTravelledToScore(minutesToMilliseconds(asMinutes(time)))
@@ -109,6 +117,12 @@ async function applyOutcomeHealth(outcome: PossibilityOutcome, player: Player, r
 	return 0;
 }
 
+async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<void> {
+	if (outcome.karma) {
+		await player.addKarma(outcome.karma, response, NumberChangeReason.BIG_EVENT);
+	}
+}
+
 async function applyOutcomeMoneyUnderLock(outcome: PossibilityOutcome, time: number, player: Locked<Player>, response: CrowniclesPacket[]): Promise<number> {
 	let moneyChange = (outcome.money ?? 0) + Math.round(time / 10 + RandomUtils.crowniclesRandom.integer(0, time / 10 + player.level / 5 - 1));
 	if (outcome.money && outcome.money < 0 && moneyChange > 0) {
@@ -147,6 +161,24 @@ function applyOutcomeEnergy(outcome: PossibilityOutcome, player: Player, playerA
 	return 0;
 }
 
+/**
+ * Change the love points of the player's pet and return the change actually applied (blessing and bounds included)
+ */
+async function applyOutcomePetLoveUnderLock(outcome: PossibilityOutcome, pet: Locked<PetEntity> | null | undefined, player: Player, response: CrowniclesPacket[]): Promise<number> {
+	if (!outcome.petLove || !pet) {
+		return 0;
+	}
+	const lovePointsBefore = pet.lovePoints;
+	await pet.changeLovePoints({
+		player,
+		amount: outcome.petLove,
+		response,
+		reason: NumberChangeReason.BIG_EVENT
+	});
+	await pet.save({ fields: ["lovePoints"] });
+	return pet.lovePoints - lovePointsBefore;
+}
+
 async function applyOutcomeGems(outcome: PossibilityOutcome, player: Player): Promise<number> {
 	if (outcome.gems && outcome.gems !== 0) {
 		const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
@@ -169,7 +201,12 @@ async function applyOutcomeTokens(outcome: PossibilityOutcome, player: Player, r
 	return 0;
 }
 
-async function applyOutcomeRandomItem(outcome: PossibilityOutcome, player: Player, context: PacketContext, response: CrowniclesPacket[]): Promise<void> {
+export async function applyOutcomeRandomItem(
+	outcome: { randomItem?: OutcomeRandomItem },
+	player: Player,
+	context: PacketContext,
+	response: CrowniclesPacket[]
+): Promise<void> {
 	if (!outcome.randomItem) {
 		return;
 	}
@@ -220,12 +257,29 @@ function applyOutcomeNextEvent(outcome: PossibilityOutcome, player: Player): voi
 	}
 }
 
-function getMapTypesDestinationLink(outcome: PossibilityOutcome, player: Player): MapLink {
+/**
+ * The links an outcome can send the player through with its map types. The map the player comes from is left out
+ * when the outcome forces no type, or when it avoids it (`avoidPreviousMap`)
+ * @param outcome - The outcome sending the player away
+ * @param player - The player at the end of their trip
+ */
+export function getMapTypesDestinationLinks(outcome: PossibilityOutcome, player: Player): MapLink[] {
+	const excludesPreviousMap = !outcome.mapTypesDestination || outcome.avoidPreviousMap === true;
+	const links = findMapTypesDestinationLinks(outcome, player, excludesPreviousMap);
+
+	// Like the destination menu, an outcome that leaves the previous map out by default goes back there from a dead end
+	if (links.length === 0 && excludesPreviousMap && outcome.avoidPreviousMap !== true) {
+		return findMapTypesDestinationLinks(outcome, player, false);
+	}
+	return links;
+}
+
+function findMapTypesDestinationLinks(outcome: PossibilityOutcome, player: Player, excludesPreviousMap: boolean): MapLink[] {
 	const {
 		mapTypesDestination, mapTypesExcludeDestination
 	} = outcome;
 
-	let allowedMapTypes = Maps.getConnectedMapTypes(player, !mapTypesDestination);
+	let allowedMapTypes = Maps.getConnectedMapTypes(player, excludesPreviousMap);
 	if (mapTypesDestination) {
 		allowedMapTypes = allowedMapTypes.filter(mapType => mapTypesDestination.includes(mapType));
 	}
@@ -233,18 +287,37 @@ function getMapTypesDestinationLink(outcome: PossibilityOutcome, player: Player)
 		allowedMapTypes = allowedMapTypes.filter(mapType => !mapTypesExcludeDestination.includes(mapType));
 	}
 
-	return RandomUtils.crowniclesRandom.pick(
-		MapLinkDataController.instance.getMapLinksWithMapTypes(
-			allowedMapTypes,
-			player.getDestinationId() ?? -1,
-			mapTypesDestination ? -1 : player.getPreviousMapId() ?? -1
-		)
+	return MapLinkDataController.instance.getMapLinksWithMapTypes(
+		allowedMapTypes,
+		player.getDestinationId() ?? -1,
+		excludesPreviousMap ? player.getPreviousMapId() ?? -1 : -1
 	);
+}
+
+/**
+ * Whether the outcome still has somewhere to send the player: an outcome avoiding the previous map has nowhere to go
+ * when its only destination is the map the player comes from
+ * @param outcome - The outcome to check
+ * @param player - The player at the end of their trip
+ */
+function hasDestinationLeft(outcome: PossibilityOutcome, player: Player): boolean {
+	return outcome.avoidPreviousMap !== true || getMapTypesDestinationLinks(outcome, player).length > 0;
+}
+
+function getMapTypesDestinationLink(outcome: PossibilityOutcome, player: Player): MapLink {
+	return RandomUtils.crowniclesRandom.pick(getMapTypesDestinationLinks(outcome, player));
 }
 
 function getNextMapLink(outcome: PossibilityOutcome, player: Player): MapLink | null {
 	if (outcome.mapLink) {
 		return MapLinkDataController.instance.getById(outcome.mapLink) ?? null;
+	}
+
+	if (outcome.goBackToPreviousMap) {
+		const goBackLink = Maps.getGoBackMapLink(player);
+		if (goBackLink) {
+			return goBackLink;
+		}
 	}
 
 	if (outcome.mapTypesDestination || outcome.mapTypesExcludeDestination) {
@@ -265,6 +338,11 @@ type ApplyOutcome = {
 	possibilityName: string;
 	outcome: PossibilityOutcomeEntry;
 	time: number;
+
+	/**
+	 * The player's pet, locked with the player when the outcome changes its love points
+	 */
+	pet?: Locked<PetEntity> | null;
 };
 
 /**
@@ -296,11 +374,28 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	// Health
 	const health = await applyOutcomeHealth(possibilityOutcome.outcome[1], player, response);
 
+	// Karma
+	await applyOutcomeKarma(possibilityOutcome.outcome[1], player, response);
+
 	// Energy
 	const energy = applyOutcomeEnergy(possibilityOutcome.outcome[1], player, playerActiveObjects);
 
 	// Effect + lost time
 	const effect = await applyOutcomeEffect(possibilityOutcome.outcome[1], player);
+
+	// Bed
+	if (possibilityOutcome.outcome[1].useBed) {
+		await player.markBedUsed(new Date());
+	}
+
+	// Materials
+	const materials = await applyOutcomeMaterials({
+		consume: possibilityOutcome.outcome[1].consumeMaterials,
+		give: possibilityOutcome.outcome[1].giveMaterials
+	}, player, response);
+
+	// Pet love
+	const petLove = await applyOutcomePetLoveUnderLock(possibilityOutcome.outcome[1], possibilityOutcome.pet, player, response);
 
 	const packet = makePacket(CommandReportBigEventResultRes, {
 		eventId: possibilityOutcome.eventId,
@@ -314,6 +409,9 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		tokens,
 		experience,
 		effect,
+		materials,
+		...petLove !== 0 ? { petLove } : {},
+		...possibilityOutcome.outcome[1].karma ? { karma: possibilityOutcome.outcome[1].karma } : {},
 		oneshot: possibilityOutcome.outcome[1].oneshot ?? false
 	});
 
@@ -338,9 +436,22 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	return getNextMapLink(possibilityOutcome.outcome[1], player);
 }
 
+/**
+ * Random item given by an outcome, of the given category and rarity range
+ */
+export type OutcomeRandomItem = {
+	category?: number;
+	rarity?: {
+		min?: number;
+		max?: number;
+	};
+};
+
 export interface PossibilityOutcome {
 
 	condition?: PossibilityOutcomeCondition;
+
+	requirements?: OutcomeRequirements;
 
 	/**
 	 * Time lost for the lost time effect
@@ -351,6 +462,16 @@ export interface PossibilityOutcome {
 	 * Health lost or won
 	 */
 	health?: number;
+
+	/**
+	 * Karma lost or won
+	 */
+	karma?: number;
+
+	/**
+	 * Love points won or lost by the player's pet, when it is available for the big event
+	 */
+	petLove?: number;
 
 	/**
 	 * Effect to apply
@@ -390,13 +511,7 @@ export interface PossibilityOutcome {
 	/**
 	 * Give a random item
 	 */
-	randomItem?: {
-		category?: number;
-		rarity?: {
-			min?: number;
-			max?: number;
-		};
-	};
+	randomItem?: OutcomeRandomItem;
 
 	/**
 	 * Give a random pet
@@ -411,6 +526,23 @@ export interface PossibilityOutcome {
 	givePet?: { petIds: number[] };
 
 	/**
+	 * Consume this quantity of the player's materials matching the filters, taken from the most plentiful first.
+	 * The outcome is only possible when the player owns enough of them.
+	 */
+	consumeMaterials?: OutcomeMaterialConsumption;
+
+	/**
+	 * The player sleeps in a bed (an inn, a host's bed): the outcome is only possible when no bed was used during the cooldown
+	 * shared by the home, the apartment and the inn rooms, and it starts that cooldown
+	 */
+	useBed?: boolean;
+
+	/**
+	 * Give this quantity of one random material matching the filters
+	 */
+	giveMaterials?: OutcomeMaterialQuantity;
+
+	/**
 	 * One shot the player
 	 */
 	oneshot?: boolean;
@@ -419,6 +551,17 @@ export interface PossibilityOutcome {
 	 * Forced next event
 	 */
 	nextEvent?: number;
+
+	/**
+	 * Key of the intro variant shown the next times the player gets this event (`introVariants.<key>` in the translations).
+	 * The key is logged with the outcome, and the later outcomes of the event keep it until one removes it (`removeIntroVariant`)
+	 */
+	introVariant?: string;
+
+	/**
+	 * Ends the intro variant this occurrence of the event shows: the outcome tells how the trace disappears
+	 */
+	removeIntroVariant?: boolean;
 
 	/**
 	 * Choose a random map type to go in the list
@@ -436,6 +579,26 @@ export interface PossibilityOutcome {
 	mapLink?: number;
 
 	/**
+	 * Send the player back to the map they are coming from. When the U-turn is impossible
+	 * (towards a city, through a one way link), `mapTypesDestination` is used instead, so the
+	 * outcome must always declare it: the choice is never hidden (#4844).
+	 */
+	goBackToPreviousMap?: boolean;
+
+	/**
+	 * Never send the player back to the map they are coming from: it is left out of `mapTypesDestination`, and the
+	 * outcome is hidden from a player coming from its only destination (the troupe giving a lift does not turn back)
+	 */
+	avoidPreviousMap?: boolean;
+
+	/**
+	 * Minutes the player gains on the trip the outcome starts (a lift, a shortcut): the outcomeTimeGain small event tells
+	 * it with the `timeGains.<outcome>` text of the possibility and applies it at the first report of that trip. The outcome
+	 * forces its destination, so that the trip starts right after it
+	 */
+	timeGain?: number;
+
+	/**
 	 * Force the player to stay in the city after the outcome: the destination
 	 * menu is skipped and the player enters the city directly, until they
 	 * explicitly leave via the report command. Ignored when a forced map link
@@ -450,7 +613,48 @@ export interface PossibilityOutcome {
 	forceLeaveCity?: boolean;
 
 	/**
+	 * Fight a monster once the outcome is applied. The next destination is chosen after the fight
+	 */
+	fight?: OutcomeFight;
+
+	/**
 	 * Tags
 	 */
 	tags?: string[];
+}
+
+/**
+ * The intro variant the player sees the next time they get the event once the outcome is applied:
+ * the one the outcome leaves, otherwise the one this occurrence shows, unless the outcome removes it
+ * @param outcome - The outcome the player got
+ * @param shownIntroVariant - The intro variant this occurrence of the event shows, if any
+ */
+export function getIntroVariantAfterOutcome(outcome: PossibilityOutcome, shownIntroVariant?: string): string | undefined {
+	if (outcome.introVariant !== undefined) {
+		return outcome.introVariant;
+	}
+	return outcome.removeIntroVariant ? undefined : shownIntroVariant;
+}
+
+/**
+ * Get the valid outcomes for a player based on their requirements and the player state
+ * @param outcomes - The outcomes to filter
+ * @param player - The player to check the outcomes against
+ * @param traces - The traces the player carries, as read by this occurrence of the event
+ */
+export async function getValidOutcomesForPlayer(
+	outcomes: { [key: string]: PossibilityOutcome },
+	player: Player,
+	traces: EventTraces = EventTraces.NONE
+): Promise<[string, PossibilityOutcome][]> {
+	const playerActiveObjects: PlayerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
+	const validOutcomes: [string, PossibilityOutcome][] = [];
+
+	for (const [key, outcome] of Object.entries(outcomes)) {
+		if (hasDestinationLeft(outcome, player) && await isOutcomeValidForPlayer(outcome, player, playerActiveObjects, traces)) {
+			validOutcomes.push([key, outcome]);
+		}
+	}
+
+	return validOutcomes;
 }

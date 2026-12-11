@@ -1,12 +1,5 @@
 {
   "possibilities": {
-    "end": {
-      "outcomes": {
-        "0": {
-          "effect": "lost"
-        }
-      }
-    },
     "prudent": {
       "outcomes": {
         "0": {
@@ -23,14 +16,93 @@
           "effect": "lost"
         },
         "3": {
-          "effect": "injured",
-          "health": -36
-        }
+          "requirements": {
+            "defense": {
+              "max": 340
+            }
+          },
+          "health": -8,
+          "effect": "confounded"
+        },
+        "4": {
+          "requirements": {
+            "defense": {
+              "min": 341,
+              "max": 739
+            }
+          },
+          "health": -4
+        },
+        "5": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 175,
+          "karma": 3,
+          "effect": "occupied",
+          "lostTime": 20,
+          "mapTypesDestination": [
+            "ci"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "validPetTypeIds": [
+              27
+            ]
+          },
+          "petLove": 1
+        },
+        "9": {
+          "consumeMaterials": {
+            "ids": [
+              37
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "10": {
+          "requirements": {
+            "speed": {
+              "min": 500
+            }
+          },
+          "effect": "confounded",
+          "karma": 1
+        },
+        "11": {},
+        "12": {}
       }
     },
     "wait": {
       "outcomes": {
         "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
           "effect": "occupied",
           "lostTime": 25,
           "mapTypesDestination": [
@@ -38,30 +110,125 @@
           ]
         },
         "1": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 25,
+          "mapTypesDestination": [
+            "ci"
+          ]
+        },
+        "2": {
           "effect": "freezing",
           "mapTypesDestination": [
             "fo"
           ]
         },
-        "2": {
+        "3": {
           "effect": "occupied",
           "lostTime": 35,
           "mapTypesDestination": [
             "ri"
           ]
+        },
+        "4": {
+          "effect": "scared"
+        },
+        "5": {
+          "effect": "occupied",
+          "lostTime": 15,
+          "randomItem": {}
+        },
+        "6": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "sleeping"
+        },
+        "7": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            },
+            "excludedPetTypeIds": [
+              85
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 40,
+          "health": 12
+        },
+        "8": {
+          "requirements": {
+            "validPetTypeIds": [
+              85
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 40,
+          "petLove": 1
+        },
+        "9": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 45
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 8,
+          "karma": 1
+        },
+        "11": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30
+        },
+        "12": {
+          "requirements": {
+            "materials": {
+              "type": "leather"
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 40
         }
       }
     },
     "call": {
       "outcomes": {
         "0": {
+          "effect": "lost",
           "mapTypesDestination": [
             "ci"
-          ],
-          "effect": "lost"
+          ]
         },
         "1": {
-          "money": -325,
+          "requirements": {
+            "karma": {
+              "min": -29,
+              "max": 49
+            }
+          },
+          "money": -150,
           "tags": [
             "moneyUsage"
           ]
@@ -69,6 +236,84 @@
         "2": {
           "mapTypesDestination": [
             "ri"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "karma": 1
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "money": -150,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -300,
+          "effect": "occupied",
+          "lostTime": 30,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "money": {
+              "max": 5000
+            }
+          }
+        },
+        "7": {
+          "effect": "confounded"
+        },
+        "8": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          }
+        },
+        "9": {
+          "requirements": {
+            "validPetTypeIds": [
+              99
+            ]
+          },
+          "money": 150,
+          "karma": 2,
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "10": {
+          "requirements": {
+            "validPetTypeIds": [
+              54
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 30
+        },
+        "11": {
+          "karma": 1,
+          "mapTypesDestination": [
+            "fo"
           ]
         }
       }
@@ -81,15 +326,152 @@
           ]
         },
         "1": {
+          "health": -3,
           "mapTypesDestination": [
             "ri"
-          ],
-          "health": -2
+          ]
         },
         "2": {
           "mapTypesDestination": [
             "ri"
           ]
+        },
+        "3": {
+          "giveMaterials": {
+            "ids": [
+              55
+            ],
+            "quantity": 3
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "mapTypesDestination": [
+            "ri"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "speed": {
+              "max": 40
+            }
+          },
+          "health": -6,
+          "effect": "feetHurt",
+          "mapTypesDestination": [
+            "ri"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "speed": {
+              "min": 41,
+              "max": 349
+            }
+          },
+          "health": -3,
+          "mapTypesDestination": [
+            "ri"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "mapTypesDestination": [
+            "ri"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "petLove": 1,
+          "mapTypesDestination": [
+            "ri"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "diver"
+            ]
+          },
+          "petLove": 1,
+          "mapTypesDestination": [
+            "ri"
+          ]
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "effect": "occupied",
+          "lostTime": 210
+        },
+        "1": {
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "2": {
+          "effect": "occupied",
+          "lostTime": 30
+        },
+        "3": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          }
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "fire"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              71,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              82
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "petLove": 1
+        },
+        "7": {
+          "requirements": {
+            "validPetTypeIds": [
+              101
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20
         }
       }
     }

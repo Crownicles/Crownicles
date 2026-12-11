@@ -4,60 +4,490 @@
       "outcomes": {
         "0": {},
         "1": {
-          "health": -5,
-          "money": -700
+          "requirements": {
+            "level": {
+              "min": 31
+            }
+          },
+          "health": -10,
+          "money": -200,
+          "karma": -2,
+          "tags": [
+            "moneyUsage"
+          ]
         },
         "2": {
-          "health": 30
+          "effect": "occupied",
+          "lostTime": 120,
+          "health": 30,
+          "karma": -2
         },
         "3": {
-          "effect": "hurt",
-          "health": -10
+          "consumeMaterials": {
+            "ids": [
+              44
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 120,
+          "karma": -3
         },
-        "4": {}
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": 3
+        },
+        "5": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -200,
+          "karma": -2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              11,
+              12,
+              54,
+              62,
+              68,
+              94,
+              95,
+              97
+            ]
+          }
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "health": 5,
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 25,
+          "karma": -3
+        },
+        "9": {
+          "requirements": {
+            "validPetTypeIds": [
+              15
+            ]
+          }
+        },
+        "10": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          }
+        }
       }
     },
     "fight": {
       "outcomes": {
-        "0": {},
-        "1": {},
+        "0": {
+          "karma": -3
+        },
+        "1": {
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": -5
+        },
         "2": {
+          "requirements": {
+            "weaponTags": [
+              "blunt"
+            ]
+          },
           "effect": "occupied",
           "lostTime": 60,
-          "money": 500
+          "money": 400,
+          "karma": -8
         },
         "3": {
-          "randomItem": {}
+          "requirements": {
+            "level": {
+              "max": 45
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "karma": -5,
+          "fight": {
+            "monster": "mercenary",
+            "level": 20,
+            "won": {
+              "money": 70,
+              "experience": 16
+            },
+            "lost": {
+              "health": -12
+            }
+          }
         },
         "4": {
-          "effect": "hurt",
-          "health": -35
+          "requirements": {
+            "level": {
+              "min": 46,
+              "max": 109
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "karma": -5,
+          "fight": {
+            "monster": "mercenary",
+            "level": 70,
+            "won": {
+              "money": 250,
+              "experience": 56
+            },
+            "lost": {
+              "health": -18
+            }
+          }
         },
         "5": {
-          "randomItem": {}
+          "requirements": {
+            "level": {
+              "min": 110
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "karma": -5,
+          "fight": {
+            "monster": "mercenary",
+            "level": 135,
+            "won": {
+              "money": 480,
+              "experience": 108,
+              "randomItem": {}
+            },
+            "lost": {
+              "health": -25
+            }
+          }
         },
         "6": {
-          "effect": "injured",
-          "health": -120
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "health": -35,
+          "effect": "hurt",
+          "karma": -5
+        },
+        "7": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "karma": -3
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": -1
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "money": 200,
+          "karma": -10
+        },
+        "10": {
+          "requirements": {
+            "weaponTags": [
+              "ranged"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": -3
+        },
+        "11": {
+          "requirements": {
+            "attack": {
+              "min": 780
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 25,
+          "karma": -2
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "max": 30
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "randomItem": {},
+          "karma": -3
+        },
+        "13": {
+          "requirements": {
+            "speed": {
+              "min": 500
+            }
+          },
+          "randomItem": {},
+          "karma": -10
         }
       }
     },
     "meetHim": {
       "outcomes": {
-        "0": {},
-        "1": {},
-        "2": {},
-        "3": {},
+        "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 1
+        },
+        "1": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "2": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "defense": {
+              "max": 60
+            }
+          },
+          "health": -12,
+          "effect": "confounded",
+          "karma": 1
+        },
         "4": {
-          "effect": "injured",
-          "health": -75
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "defense": {
+              "min": 61,
+              "max": 339
+            }
+          },
+          "health": -8,
+          "effect": "occupied",
+          "lostTime": 45,
+          "karma": 1
         },
         "5": {
-          "effect": "hurt",
-          "health": -30
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "defense": {
+              "min": 340
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 45,
+          "money": 250,
+          "karma": 3
         },
         "6": {
-          "money": 500
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "min": 130
+            }
+          },
+          "money": 500,
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "min": 130
+            }
+          },
+          "health": -10,
+          "effect": "feetHurt",
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "randomItem": {},
+          "karma": 2
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "enchantment": {
+              "slot": "weapon",
+              "kinds": [
+                "frozenDamage"
+              ]
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": 10,
+          "money": 80,
+          "karma": 1
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 20,
+          "karma": 2
+        },
+        "11": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "max": 30
+            }
+          },
+          "health": 3,
+          "karma": 1
+        },
+        "12": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "money": 160,
+          "karma": 1
+        },
+        "13": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "validClassIds": [
+              15,
+              16,
+              21,
+              22
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": 10,
+          "karma": 1
+        },
+        "14": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "badges": [
+              "top_glory"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "money": 150,
+          "karma": 2
+        },
+        "15": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "petRarity": {
+              "min": 1
+            }
+          },
+          "health": 5,
+          "karma": 1
+        },
+        "16": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "consumeMaterials": {
+            "ids": [
+              20,
+              25
+            ],
+            "quantity": 1
+          },
+          "money": 120,
+          "karma": 3
         }
       }
     }

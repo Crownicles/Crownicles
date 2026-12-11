@@ -1,0 +1,456 @@
+{
+  "possibilities": {
+    "join": {
+      "outcomes": {
+        "0": {
+          "health": -6,
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "1": {
+          "health": -7,
+          "effect": "confounded"
+        },
+        "2": {
+          "requirements": {
+            "defense": {
+              "max": 60
+            }
+          },
+          "health": -16,
+          "effect": "confounded",
+          "karma": -1
+        },
+        "3": {
+          "requirements": {
+            "defense": {
+              "min": 61,
+              "max": 339
+            }
+          },
+          "health": -7,
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "defense": {
+              "min": 340
+            }
+          },
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 20,
+              "max": 89
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "karma": -1,
+          "fight": {
+            "monster": "mercenary",
+            "level": 50,
+            "won": {
+              "money": 150,
+              "experience": 40
+            },
+            "lost": {
+              "money": -100,
+              "health": -15
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 90
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "karma": -1,
+          "fight": {
+            "monster": "mercenary",
+            "level": 120,
+            "won": {
+              "money": 360,
+              "experience": 95,
+              "randomItem": {}
+            },
+            "lost": {
+              "money": -200,
+              "health": -20
+            }
+          }
+        },
+        "7": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "health": -25,
+          "effect": "hurt",
+          "karma": -1
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "karma": -2,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "9": {
+          "requirements": {
+            "validClassIds": [
+              4
+            ]
+          },
+          "money": 100,
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "10": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "karma": 1
+        },
+        "11": {
+          "health": -5,
+          "karma": -1,
+          "giveMaterials": {
+            "ids": [
+              16,
+              81
+            ],
+            "quantity": 1
+          }
+        }
+      }
+    },
+    "separate": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "attack": {
+              "max": 440
+            }
+          },
+          "health": -8,
+          "effect": "confounded",
+          "karma": 1
+        },
+        "1": {
+          "requirements": {
+            "attack": {
+              "min": 441,
+              "max": 699
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "money": 150,
+          "karma": 3
+        },
+        "2": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "money": 120,
+          "health": 10,
+          "karma": 3
+        },
+        "3": {
+          "requirements": {
+            "attack": {
+              "min": 780
+            }
+          },
+          "money": -150,
+          "karma": -1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          },
+          "karma": 2
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "karma": 3,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "health": -6,
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "energyPercent": {
+              "max": 15
+            }
+          },
+          "health": -15,
+          "effect": "confounded",
+          "karma": 1
+        },
+        "8": {
+          "health": -6,
+          "karma": 2,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "9": {
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": 2
+        }
+      }
+    },
+    "trophy": {
+      "outcomes": {
+        "0": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "1": {
+          "health": -7,
+          "effect": "confounded"
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "health": 5,
+          "karma": 2,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "randomItem": {},
+          "karma": 1
+        },
+        "4": {
+          "requirements": {
+            "weaponTags": [
+              "ranged"
+            ]
+          },
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              54
+            ]
+          },
+          "karma": 1
+        },
+        "7": {
+          "effect": "occupied",
+          "lostTime": 15
+        }
+      }
+    },
+    "leave": {
+      "outcomes": {
+        "0": {
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "1": {},
+        "2": {
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1,
+          "giveMaterials": {
+            "ids": [
+              13,
+              70,
+              24
+            ],
+            "quantity": 3
+          }
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "max": 25
+            }
+          },
+          "health": -10,
+          "effect": "confounded"
+        },
+        "4": {
+          "requirements": {
+            "speed": {
+              "min": 11,
+              "max": 134
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "health": 5,
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "8": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 38,
+                "introVariant": "guard"
+              }
+            ]
+          },
+          "karma": -1
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "health": 5,
+          "effect": "occupied",
+          "lostTime": 20,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "1": {
+          "health": -6,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "2": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "money": 120,
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 1
+        },
+        "3": {
+          "consumeMaterials": {
+            "ids": [
+              82
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "validPetTypeIds": [
+              24,
+              35,
+              40,
+              93
+            ]
+          },
+          "health": 3,
+          "petLove": 1
+        },
+        "5": {
+          "effect": "drunk",
+          "tags": [
+            "drinkAlcohol"
+          ]
+        }
+      }
+    }
+  },
+  "triggers": [
+    {
+      "mapId": 10
+    }
+  ]
+}

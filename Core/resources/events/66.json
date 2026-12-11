@@ -3,19 +3,417 @@
     "end": {
       "outcomes": {
         "0": {},
-        "1": {}
+        "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "2": {
+          "effect": "scared"
+        },
+        "3": {},
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "energy": 300,
+          "effect": "occupied",
+          "lostTime": 25
+        },
+        "5": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 28,
+                "introVariant": "amulet"
+              }
+            ]
+          },
+          "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          }
+        },
+        "7": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "health": 5,
+          "karma": -2
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "health": 10,
+          "energy": 50,
+          "karma": 2,
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "10": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "11": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -150,
+          "tags": [
+            "moneyUsage"
+          ]
+        }
       }
     },
     "hints": {
       "outcomes": {
-        "0": {},
-        "1": {}
+        "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 1
+        },
+        "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": 10,
+          "energy": 100,
+          "karma": 1
+        },
+        "2": {},
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 1,
+          "effect": "occupied",
+          "lostTime": 25
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "max": 30
+            }
+          },
+          "randomItem": {
+            "category": 2,
+            "rarity": {
+              "max": 3
+            }
+          },
+          "karma": 1
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "min": 130
+            }
+          },
+          "karma": 2
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "health": 10,
+          "energy": 100,
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "energy": 300,
+          "karma": 1,
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "petTags": [
+              "keenNose"
+            ]
+          }
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "validPetTypeIds": [
+              100
+            ]
+          }
+        }
       }
     },
     "run": {
       "outcomes": {
         "0": {},
-        "1": {}
+        "1": {
+          "requirements": {
+            "speed": {
+              "max": 25
+            }
+          },
+          "health": -6,
+          "effect": "confounded"
+        },
+        "2": {
+          "requirements": {
+            "speed": {
+              "min": 11,
+              "max": 134
+            }
+          },
+          "health": -4
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "speed": {
+              "min": 500
+            }
+          },
+          "effect": "confounded"
+        },
+        "5": {
+          "effect": "scared"
+        },
+        "6": {
+          "energy": 250
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "mount"
+            ]
+          }
+        },
+        "9": {
+          "requirements": {
+            "petTags": [
+              "heavy"
+            ]
+          },
+          "money": -60,
+          "tags": [
+            "moneyUsage"
+          ],
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "10": {
+          "requirements": {
+            "petTags": [
+              "diver"
+            ]
+          }
+        }
+      }
+    },
+    "search": {
+      "outcomes": {
+        "0": {
+          "giveMaterials": {
+            "ids": [
+              84
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "1": {
+          "money": 130
+        },
+        "2": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "3": {
+          "effect": "confounded"
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "health": -6
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 31,
+              "max": 95
+            }
+          },
+          "giveMaterials": {
+            "ids": [
+              13,
+              14,
+              24
+            ],
+            "quantity": 2
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          }
+        },
+        "7": {
+          "requirements": {
+            "attack": {
+              "max": 440
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "8": {
+          "requirements": {
+            "attack": {
+              "min": 441,
+              "max": 699
+            }
+          },
+          "giveMaterials": {
+            "ids": [
+              20,
+              25
+            ],
+            "quantity": 2
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "9": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "randomItem": {}
+        },
+        "10": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "randomItem": {
+            "rarity": {
+              "max": 2
+            }
+          },
+          "petLove": 1
+        },
+        "11": {
+          "requirements": {
+            "petTags": [
+              "diver"
+            ]
+          },
+          "health": 10,
+          "petLove": 2,
+          "effect": "occupied",
+          "lostTime": 20
+        }
       }
     }
   },

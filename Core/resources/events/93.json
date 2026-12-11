@@ -1,0 +1,455 @@
+{
+  "possibilities": {
+    "pay": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": -60,
+          "bonusPoints": 50,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": -60,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "2": {
+          "money": 150,
+          "bonusPoints": 100,
+          "karma": 1
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "money": -60,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 31,
+              "max": 129
+            }
+          },
+          "money": -60,
+          "bonusPoints": 150,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "money": -60,
+          "bonusPoints": 300,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "badges": [
+              "top_glory"
+            ]
+          },
+          "money": 200,
+          "bonusPoints": 300,
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            },
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": -60,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": 80
+            }
+          },
+          "bonusPoints": 200,
+          "karma": 2
+        },
+        "9": {
+          "requirements": {
+            "badges": [
+              "legendary_pet"
+            ]
+          },
+          "money": -60,
+          "bonusPoints": 100,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "10": {
+          "requirements": {
+            "badges": [
+              "master_chef"
+            ]
+          },
+          "money": -60,
+          "health": 15,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "11": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -250,
+          "effect": "occupied",
+          "lostTime": 50,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "12": {
+          "requirements": {
+            "money": {
+              "max": 5000
+            }
+          },
+          "money": -20,
+          "bonusPoints": 50,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "13": {
+          "requirements": {
+            "introVariant": "ballad"
+          },
+          "bonusPoints": 150,
+          "karma": 1
+        },
+        "14": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 23,
+                "introVariant": "portrait"
+              }
+            ],
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": -60,
+          "bonusPoints": 150,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        }
+      }
+    },
+    "boast": {
+      "outcomes": {
+        "0": {
+          "money": -60,
+          "karma": -1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "1": {
+          "money": -60,
+          "karma": -1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          },
+          "money": -60,
+          "karma": -2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 129
+            }
+          },
+          "money": -60,
+          "bonusPoints": 100,
+          "karma": -1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 130
+            },
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": 120,
+          "bonusPoints": 300,
+          "karma": -1,
+          "introVariant": "ballad"
+        },
+        "5": {
+          "requirements": {
+            "badges": [
+              "top_glory"
+            ]
+          },
+          "money": -60,
+          "bonusPoints": 250,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "max": 119
+            }
+          },
+          "money": -60,
+          "karma": -2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "money": -60,
+          "karma": -2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": 80
+            }
+          },
+          "money": -60,
+          "bonusPoints": 200,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "9": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "money": -60,
+          "bonusPoints": 150,
+          "karma": -1,
+          "petLove": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "10": {
+          "requirements": {
+            "attack": {
+              "min": 780
+            }
+          },
+          "money": -200,
+          "bonusPoints": 150,
+          "karma": -1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "11": {
+          "requirements": {
+            "introVariant": "ballad"
+          },
+          "removeIntroVariant": true,
+          "karma": -1
+        }
+      }
+    },
+    "skip": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          }
+        },
+        "1": {
+          "money": -5,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "2": {},
+        "3": {
+          "requirements": {
+            "validPetTypeIds": [
+              54
+            ]
+          },
+          "petLove": 1
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            },
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          }
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "bonusPoints": 100
+        },
+        "6": {
+          "requirements": {
+            "introVariant": "ballad"
+          },
+          "removeIntroVariant": true
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "1": {
+          "effect": "occupied",
+          "lostTime": 50
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            },
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": 150,
+          "bonusPoints": 150
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ],
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "bonusPoints": 150,
+          "petLove": 1
+        },
+        "5": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            },
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          },
+          "money": -150,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "6": {
+          "requirements": {
+            "introVariant": "ballad"
+          }
+        }
+      }
+    }
+  },
+  "triggers": [
+    {
+      "mapId": 23
+    }
+  ]
+}

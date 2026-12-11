@@ -1,70 +1,373 @@
 {
   "possibilities": {
-    "end": {
+    "accuse": {
       "outcomes": {
         "0": {
-            "money": 200,
-            "effect": "occupied",
-            "lostTime": 15,
-            "randomItem": {
-                "rarity": {
-                    "min":3
-                }
+          "requirements": {
+            "karma": {
+              "min": -29
             }
+          },
+          "money": 200,
+          "karma": -4
         },
         "1": {
-            "effect": "jailed"
+          "requirements": {
+            "karma": {
+              "min": -29,
+              "max": 49
+            }
+          },
+          "randomItem": {
+            "rarity": {
+              "min": 1,
+              "max": 3
+            }
+          },
+          "karma": -5
+        },
+        "2": {
+          "effect": "lost",
+          "karma": -3
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 240,
+          "karma": -3
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "money": 300,
+          "karma": -6
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "money": 250,
+          "karma": -6
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "karma": -3,
+          "forceLeaveCity": true
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "karma": -2
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "karma": -2
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "validClassIds": [
+              24
+            ]
+          },
+          "karma": -1
         }
       }
     },
-    "observe": {
+    "end": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "effect": "occupied",
+          "lostTime": 15
+        },
         "1": {
-            "effect": "occupied",
-            "lostTime": 5
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "money": 200,
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 2
         },
         "2": {
-            "effect": "sick"
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "effect": "jailed"
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": -1
+        },
+        "4": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "sleeping"
+        },
+        "5": {
+          "requirements": {
+            "validPetTypeIds": [
+              11,
+              12,
+              26,
+              27,
+              54,
+              58,
+              62,
+              68,
+              94,
+              95
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "6": {
+          "randomItem": {
+            "category": 2
+          }
         }
       }
     },
     "help": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 1
+        },
         "1": {
           "randomItem": {
             "category": 2,
             "rarity": {
               "min": 5
             }
-          }
+          },
+          "karma": 3
         },
         "2": {
-            "effect": "occupied",
-            "lostTime": 10
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "3": {
+          "requirements": {
+            "money": {
+              "max": 99999
+            }
+          },
+          "money": -125,
+          "karma": 5,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "4": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -250,
+          "karma": 5,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "karma": 4
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "money": -150,
+          "karma": 2,
+          "tags": [
+            "moneyUsage"
+          ]
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "validClassIds": [
+              24
+            ]
+          },
+          "karma": 2
+        },
+        "9": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "karma": 3
+        },
+        "10": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "karma": 2
+        },
+        "11": {
+          "requirements": {
+            "validPetTypeIds": [
+              4,
+              26,
+              27,
+              95,
+              99,
+              100,
+              101
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 210,
+          "karma": 1
+        },
+        "12": {
+          "consumeMaterials": {
+            "ids": [
+              10
+            ],
+            "quantity": 1
+          },
+          "giveMaterials": {
+            "ids": [
+              80
+            ],
+            "quantity": 2
+          },
+          "karma": 3
         }
       }
     },
-    "accuse": {
+    "observe": {
       "outcomes": {
         "0": {
-            "money": 250
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
         },
         "1": {
-            "randomItem": {
-                "rarity": {
-                    "min": 1,
-                    "max": 3
-                }
-            }
+          "effect": "occupied",
+          "lostTime": 5
         },
         "2": {
-            "effect": "lost"
+          "requirements": {
+            "speed": {
+              "max": 25
+            }
+          },
+          "effect": "sick"
         },
         "3": {
-            "effect": "occupied",
-            "lostTime": 300
+          "requirements": {
+            "speed": {
+              "min": 11,
+              "max": 134
+            }
+          },
+          "effect": "confounded"
+        },
+        "4": {
+          "requirements": {
+            "speed": {
+              "min": 135
+            }
+          }
+        },
+        "5": {
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "6": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "7": {
+          "effect": "occupied",
+          "lostTime": 15,
+          "money": 150
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "9": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          }
         }
       }
     }

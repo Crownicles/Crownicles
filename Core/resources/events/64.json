@@ -5,17 +5,240 @@
         "0": {
           "mapLink": 84,
           "nextEvent": 65
+        },
+        "1": {
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "2": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "mapLink": 84,
+          "nextEvent": 65,
+          "timeGain": 30
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "6": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "health": 10,
+          "karma": 1,
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": -100,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ],
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "8": {
+          "requirements": {
+            "petTags": [
+              "mount"
+            ]
+          },
+          "petLove": 1,
+          "effect": "occupied",
+          "lostTime": 10,
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "9": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "10": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "badges": [
+              "top_glory"
+            ]
+          },
+          "karma": 1,
+          "mapLink": 84,
+          "nextEvent": 65
         }
       }
     },
     "deny": {
       "outcomes": {
-        "0": {}
+        "0": {},
+        "1": {
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "6": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          }
+        }
       }
     },
     "end": {
       "outcomes": {
         "0": {
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "1": {
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "2": {
+          "requirements": {
+            "petTags": [
+              "grazer"
+            ]
+          },
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "3": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10,
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "6": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "sleeping",
+          "lostTime": 30,
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "mapLink": 84,
+          "nextEvent": 65
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "consumeMaterials": {
+            "type": "leather",
+            "quantity": 1
+          },
+          "health": 10,
+          "karma": 2,
+          "effect": "occupied",
+          "lostTime": 10,
           "mapLink": 84,
           "nextEvent": 65
         }
