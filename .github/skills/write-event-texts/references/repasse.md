@@ -23,3 +23,11 @@ La référence est le skill `write-event-texts` : `.github/skills/write-event-te
 Garde les possibilités actuelles (mêmes noms), sauf une possibilité de pur remplissage absente d'`original`, que tu peux retirer : dans ce cas, retire aussi son emoji dans `icons` en ne l'y mettant pas. Tu peux renuméroter les issues. Pour `icons`, mets un emoji pour chaque possibilité absente d'`original` et chaque issue de `end` absente d'`original`, en reprenant ceux de `draft` quand le sens ne change pas : ils sont dans `Lib/src/CrowniclesIcons.ts` (second bloc `events: {`).
 
 Dans `notes`, dis en 3 à 8 puces ce que tu as retiré, recalé ou réécrit, et pourquoi.
+
+## Relecture d'un event déjà aux règles actuelles
+
+Quand l'event suit déjà les règles actuelles, une passe de relecture cherche les vrais problèmes, pas une nouvelle version : la plupart des events réécrits sont bons (le propriétaire).
+
+- **Un vrai problème** : une scène impossible (qui est où, ce qui est à portée), une contradiction avec l'intro ou une autre issue, un texte qui ne colle pas à sa mécanique ou à sa condition, une règle du skill enfreinte (discours direct, mot rare, expression inventée, condition nommée, geste qui ne convient pas à tous les familiers du tag, réaction disproportionnée, équipement supposé, mot de durée faux), une phrase où l'on bute, une erreur de lore ou de lieu.
+- **Pas un problème** : une phrase qu'on tournerait autrement, un détail inoffensif, l'ordre des propositions, un synonyme, un karma ajouté seulement parce que le validateur avertit. Une phrase qui marche reste telle quelle ; quand un seul mot est faux, on change un mot.
+- **Les paliers de la réécriture restent.** Ne remplace pas une blessure graduée, un paiement ou une prison retirée par la conséquence brute de l'original quand le texte actuel tient : la passe de 2026-12 avait ainsi transformé un choix d'aide en blessure à −50 PV et une triche punie en récompense, au prix de scènes inventées pour justifier le changement. On garde une conséquence de l'original seulement si la réécriture l'a perdue sans raison et que la scène la porte naturellement.
