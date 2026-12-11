@@ -264,10 +264,20 @@ function applyOutcomeNextEvent(outcome: PossibilityOutcome, player: Player): voi
  * @param player - The player at the end of their trip
  */
 export function getMapTypesDestinationLinks(outcome: PossibilityOutcome, player: Player): MapLink[] {
+	const excludesPreviousMap = !outcome.mapTypesDestination || outcome.avoidPreviousMap === true;
+	const links = findMapTypesDestinationLinks(outcome, player, excludesPreviousMap);
+
+	// Like the destination menu, an outcome that leaves the previous map out by default goes back there from a dead end
+	if (links.length === 0 && excludesPreviousMap && outcome.avoidPreviousMap !== true) {
+		return findMapTypesDestinationLinks(outcome, player, false);
+	}
+	return links;
+}
+
+function findMapTypesDestinationLinks(outcome: PossibilityOutcome, player: Player, excludesPreviousMap: boolean): MapLink[] {
 	const {
 		mapTypesDestination, mapTypesExcludeDestination
 	} = outcome;
-	const excludesPreviousMap = !mapTypesDestination || outcome.avoidPreviousMap === true;
 
 	let allowedMapTypes = Maps.getConnectedMapTypes(player, excludesPreviousMap);
 	if (mapTypesDestination) {

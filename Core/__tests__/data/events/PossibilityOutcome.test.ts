@@ -484,6 +484,17 @@ describe("PossibilityOutcome Requirements", () => {
 			expect(await getValidOutcomesForPlayer({ deliverToTheGuard }, playerComingFrom(CLAIRE_DE_VILLE))).toHaveLength(1);
 			expect(endMaps(deliverToTheGuard, CLAIRE_DE_VILLE)).toEqual([CLAIRE_DE_VILLE]);
 		});
+
+		// The Plage Sentinelle (1) only leads to Mergagnan (26): a player coming from there has no other way out
+		it("should send the player back from a dead end when the outcome leaves the previous map out by default", () => {
+			const leaveTheFog: PossibilityOutcome = { mapTypesExcludeDestination: ["hauntedHouse"] };
+			const comingFromMergagnan = {
+				...mockPlayer,
+				getDestinationId: () => 1,
+				getPreviousMapId: () => 26
+			} as Player;
+			expect(getMapTypesDestinationLinks(leaveTheFog, comingFromMergagnan).map(link => link.endMap)).toEqual([26]);
+		});
 	});
 
 	describe("Combined Requirements", () => {
