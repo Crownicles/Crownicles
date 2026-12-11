@@ -82,7 +82,27 @@ function canonBlock(bible, name, mapId) {
 const MAX_LISTED_PLACES = 6;
 
 /**
- * The maps where an event triggers: the map of its mapId trigger, or every map carrying an attribute of its mapAttributes triggers
+ * The maps an event without triggers is reached on: the end of the mapLink of every outcome that chains to it with nextEvent
+ * @param {string} eventId
+ * @returns {number[]}
+ */
+function nextEventMapIds(eventId) {
+	const mapIds = new Set();
+	for (const file of listJsonFiles(join(REPO_ROOT, "Core/resources/events"))) {
+		for (const possibility of Object.values(readJson(file).possibilities ?? {})) {
+			for (const outcome of Object.values(possibility.outcomes ?? {})) {
+				if (String(outcome.nextEvent) === String(eventId) && outcome.mapLink !== undefined) {
+					mapIds.add(readJson(join(REPO_ROOT, `Core/resources/mapLinks/${outcome.mapLink}.json`)).endMap);
+				}
+			}
+		}
+	}
+	return [...mapIds].sort((a, b) => a - b);
+}
+
+/**
+ * The maps where an event triggers: the map of its mapId trigger, every map carrying an attribute of its mapAttributes triggers,
+ * or, for an event without triggers, the map where the event that chains to it (nextEvent) sends the player
  * @param {object[]} triggers
  * @param {string} eventId
  * @returns {number[]}
@@ -94,7 +114,11 @@ function triggerMapIds(triggers, eventId) {
 	}
 	const attributes = new Set(triggers.flatMap(t => t.mapAttributes ?? []));
 	if (attributes.size === 0) {
-		throw new Error(`event ${eventId} has no trigger with a mapId or mapAttributes`);
+		const chained = nextEventMapIds(eventId);
+		if (chained.length > 0) {
+			return chained;
+		}
+		throw new Error(`event ${eventId} has no trigger with a mapId or mapAttributes, and no event chains to it`);
 	}
 	return listJsonFiles(join(REPO_ROOT, "Core/resources/mapLocations"))
 		.filter(file => attributes.has(readJson(file).attribute))
