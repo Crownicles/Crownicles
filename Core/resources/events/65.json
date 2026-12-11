@@ -6,6 +6,12 @@
           "money": 3000
         },
         "1": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              67,
+              69
+            ]
+          },
           "health": 300
         },
         "2": {
@@ -26,6 +32,11 @@
           }
         },
         "6": {
+          "requirements": {
+            "excludedPetTypeIds": [
+              100
+            ]
+          },
           "randomItem": {
             "category": 1,
             "rarity": {
@@ -40,12 +51,84 @@
               "min": 5
             }
           }
+        },
+        "8": {
+          "requirements": {
+            "validPetTypeIds": [
+              100
+            ]
+          },
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 5
+            }
+          },
+          "karma": 1
+        },
+        "9": {
+          "requirements": {
+            "validPetTypeIds": [
+              67,
+              69
+            ]
+          },
+          "health": 300,
+          "petLove": 1
         }
       }
     },
     "hopeArmor": {
       "outcomes": {
         "0": {
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "1": {
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 5
+            }
+          },
+          "karma": 1
+        },
+        "2": {
+          "requirements": {
+            "defense": {
+              "min": 740
+            }
+          },
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "defense": {
+              "max": 60
+            }
+          },
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "intimidating"
+            ]
+          },
           "randomItem": {
             "category": 1,
             "rarity": {
@@ -59,12 +142,66 @@
       "outcomes": {
         "0": {
           "gems": 35
+        },
+        "1": {
+          "gems": 35
+        },
+        "2": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "gems": 35
+        },
+        "3": {
+          "requirements": {
+            "petTags": [
+              "fire"
+            ]
+          },
+          "gems": 35
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "gems": 35
         }
       }
     },
     "hopeGlory": {
       "outcomes": {
         "0": {
+          "bonusPoints": 10000
+        },
+        "1": {
+          "bonusPoints": 10000
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "bonusPoints": 10000
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "bonusPoints": 10000
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
           "bonusPoints": 10000
         }
       }
@@ -73,12 +210,87 @@
       "outcomes": {
         "0": {
           "health": 300
+        },
+        "1": {
+          "health": 300
+        },
+        "2": {
+          "requirements": {
+            "cookingLevel": {
+              "min": 70
+            }
+          },
+          "health": 300
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "health": 300
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "health": 300,
+          "karma": 1
         }
       }
     },
     "hopeItem": {
       "outcomes": {
         "0": {
+          "randomItem": {
+            "category": 3,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "1": {
+          "randomItem": {
+            "category": 3,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "2": {
+          "requirements": {
+            "money": {
+              "max": 5000
+            }
+          },
+          "randomItem": {
+            "category": 3,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "min": 80
+            }
+          },
+          "randomItem": {
+            "category": 3,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "climber"
+            ]
+          },
           "randomItem": {
             "category": 3,
             "rarity": {
@@ -92,6 +304,34 @@
       "outcomes": {
         "0": {
           "money": 3000
+        },
+        "1": {
+          "money": 3000,
+          "karma": 2
+        },
+        "2": {
+          "requirements": {
+            "money": {
+              "min": 100000
+            }
+          },
+          "money": 3000
+        },
+        "3": {
+          "requirements": {
+            "money": {
+              "max": 5000
+            }
+          },
+          "money": 3000
+        },
+        "4": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "money": 3000
         }
       }
     },
@@ -101,6 +341,92 @@
       },
       "outcomes": {
         "0": {
+          "requirements": {
+            "hasPet": false
+          },
+          "randomPet": {
+            "rarity": {
+              "min": 3
+            }
+          }
+        },
+        "1": {
+          "requirements": {
+            "hasPet": false
+          },
+          "randomPet": {
+            "rarity": {
+              "min": 3
+            }
+          }
+        },
+        "2": {
+          "requirements": {
+            "hasPet": false,
+            "level": {
+              "max": 30
+            }
+          },
+          "randomPet": {
+            "rarity": {
+              "min": 3
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "hasPet": false,
+            "karma": {
+              "min": 80
+            }
+          },
+          "randomPet": {
+            "rarity": {
+              "min": 3
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "hasPet": true
+          },
+          "randomPet": {
+            "rarity": {
+              "min": 3
+            }
+          }
+        },
+        "5": {
+          "requirements": {
+            "hasPet": true
+          },
+          "randomPet": {
+            "rarity": {
+              "min": 3
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "hasPet": true,
+            "petRarity": {
+              "min": 1
+            }
+          },
+          "randomPet": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "petLove": 2
+        },
+        "7": {
+          "requirements": {
+            "hasPet": true,
+            "badges": [
+              "legendary_pet"
+            ]
+          },
           "randomPet": {
             "rarity": {
               "min": 3
@@ -118,12 +444,86 @@
               "min": 5
             }
           }
+        },
+        "1": {
+          "randomItem": {
+            "category": 0,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "2": {
+          "requirements": {
+            "weaponLevel": {
+              "min": 1
+            }
+          },
+          "randomItem": {
+            "category": 0,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "badges": [
+              "top_glory"
+            ]
+          },
+          "randomItem": {
+            "category": 0,
+            "rarity": {
+              "min": 5
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "badges": [
+              "sentimental_crafter"
+            ]
+          },
+          "randomItem": {
+            "category": 0,
+            "rarity": {
+              "min": 5
+            }
+          }
         }
       }
     },
     "hopeXP": {
       "outcomes": {
         "0": {
+          "bonusExperience": 1500
+        },
+        "1": {
+          "bonusExperience": 1500
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "max": 30
+            }
+          },
+          "bonusExperience": 1500
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "min": 130
+            }
+          },
+          "bonusExperience": 1500
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
           "bonusExperience": 1500
         }
       }

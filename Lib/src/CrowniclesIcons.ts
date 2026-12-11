@@ -1157,7 +1157,17 @@ export const CrowniclesIcons: {
 		64: {
 			accept: "🏰",
 			deny: "❌",
-			end: { 0: "🤔" }
+			end: {
+				0: "🤔",
+				1: "✅",
+				2: "📜",
+				3: "🪶",
+				4: "😮",
+				5: "👋",
+				6: "😴",
+				7: "👀",
+				8: "🎒"
+			}
 		},
 		65: {
 			end: {
@@ -1168,7 +1178,9 @@ export const CrowniclesIcons: {
 				4: "🏅",
 				5: "⚔️",
 				6: "🛡️",
-				7: "📦"
+				7: "📦",
+				8: "👻",
+				9: "⛄"
 			},
 			hopeArmor: "🛡️",
 			hopeGems: "💎",

@@ -3960,97 +3960,165 @@
     }
   },
   "64": {
+    "text": "Un messager aux couleurs du roi arrête son cheval près de vous, saute à terre et vous tend une lettre scellée de cire rouge. Comme chaque hiver, le roi Aubéric invite les aventuriers du Concours à un grand festin dans son château. Le messager attend votre réponse pour la noter sur sa liste.",
     "possibilities": {
       "accept": {
+        "text": "Accepter l'invitation.",
         "outcomes": {
-          "0": "Vous acceptez l'invitation, vous êtes jovial rien qu'à l'idée de faire la fête dans le somptueux château du Roi. Vous vous dirigez à grands pas en direction de l'imposante construction."
+          "0": "Vous acceptez. Le messager coche votre nom sur sa liste, remonte en selle et repart au galop vers le prochain invité. Vous rangez la lettre dans votre sac et partez sans attendre pour le château.",
+          "1": "Vous acceptez. Pressé, le messager coche sur sa liste un nom qui n'est pas le vôtre. Vous le lui faites remarquer : il en coche un autre, toujours pas le vôtre, et vous renoncez à le reprendre. Vous partez pour le château en espérant qu'on y saura tout de même qui vous êtes.",
+          "2": "Vous acceptez, et le messager coche le dernier nom de sa liste : le vôtre. Sa tournée finie, il rentre au château : il remonte en selle et vous fait monter derrière lui. Le cheval repart au trot.",
+          "3": "Vous acceptez, puis vous demandez au messager s'il n'y a pas d'erreur : vous débutez encore dans le Concours. Il vous rassure : le roi invite tous ses aventuriers, des nouveaux venus aux plus anciens. Vous partez pour le château le cœur battant.",
+          "4": "Habitué des auberges du royaume, vous y avez si souvent entendu vanter le festin du roi que vous acceptez sans même ouvrir la lettre. Vous partez d'un bon pas pour le château, l'estomac déjà dans les talons.",
+          "5": "Vous acceptez, mais le messager vous reconnaît : il a entendu parler de vos larcins. Votre nom est pourtant sur sa liste, et le roi invite tous les aventuriers du Concours. Il coche votre nom du bout de sa plume en vous prévenant que les gardes auront l'œil sur vous, et vous partez pour le château.",
+          "6": "Vous acceptez, et le messager sourit en cochant votre nom : dans les auberges, on raconte comment vous aidez les voyageurs en peine. Pour vous faire patienter jusqu'au festin, il vous tend un morceau du pain d'épices qu'il garde pour la route. Vous le remerciez chaleureusement et croquez le pain d'épices en partant pour le château.",
+          "7": "Vous acceptez, puis vous glissez au messager quelques pièces de votre bourse rebondie, pour sa peine. Ravi, il recopie votre nom en tête de sa liste, en lettres deux fois plus grosses que les autres. Vous partez pour le château.",
+          "8": "Vous acceptez et montez sur votre familier. Quand le messager repart au galop, votre familier s'élance derrière le cheval, comme pour faire la course. Vous le laissez courir un moment en riant, puis vous le remettez dans la direction du château.",
+          "9": "Vous acceptez, mais le cheval du messager aperçoit votre familier. Il se cabre et s'enfuit au galop, et le messager court derrière lui en agitant sa liste. Vous ignorez si votre nom a été coché, mais vous partez tout de même pour le château.",
+          "10": "Vous acceptez, et le messager écarquille les yeux en lisant votre nom : on parle de vos victoires contre les autres aventuriers jusque dans les cuisines du roi. Il vous fait signer sa liste en souvenir avant de remonter en selle, et vous partez pour le château."
         },
-        "text": "Vous diriger immédiatement vers le château."
+        "timeGains": {
+          "2": "Derrière le messager, vous filez au trot vers le château, mais le cheval, fatigué par sa tournée, ralentit bientôt sous votre poids à tous les deux. Vous mettez pied à terre pour le soulager et finissez la route à pied."
+        }
       },
       "deny": {
+        "text": "Refuser l'invitation.",
         "outcomes": {
-          "0": "Les fêtes ne sont pas pour vous. Vous décidez que vous avez mieux à faire que de vous amuser et repartez vers l'aventure."
-        },
-        "text": "Refuser l'invitation."
+          "0": "Vous déclinez l'invitation. Le messager raye votre nom sans un mot, remonte en selle et repart au galop vers le prochain invité.",
+          "1": "Le messager n'en revient pas qu'on refuse un festin du roi. Il vous décrit longuement les tables chargées de plats et le grand sapin de la salle de réception, mais vous tenez bon. Il finit par rayer votre nom en soupirant.",
+          "2": "Vous déclinez : vous débutez encore dans le Concours, et vous n'osez pas vous asseoir à la table du roi. Le messager raye votre nom en haussant les épaules : le roi invite pourtant tous ses aventuriers, même les nouveaux venus.",
+          "3": "Dans les auberges, on se moque assez du discours du roi pour que vous le sachiez par cœur : chaque hiver, au festin, il promet de quitter la Couronne à la fin de la saison prochaine. Vous déclinez, et le messager, qui connaît la chanson, étouffe un rire en rayant votre nom.",
+          "4": "Le messager vous reconnaît et ne cache pas son soulagement quand vous déclinez : il a entendu parler de vos larcins. Il raye votre nom en marmonnant que l'argenterie du roi s'en portera mieux, puis il repart au galop.",
+          "5": "Vous déclinez l'invitation. Pendant que le messager raye votre nom, votre familier renifle sa sacoche, qui sent le pain d'épices. Quand le messager s'en va, votre familier se lance derrière le cheval, et vous le rappelez un long moment avant qu'il revienne, l'air dépité.",
+          "6": "Vous déclinez. Le messager jette un œil à votre bourse rebondie et vous propose, pour quelques pièces, de porter vos excuses au roi. Vous gardez votre argent : il raye votre nom d'un trait sec et repart au galop."
+        }
       },
       "end": {
         "outcomes": {
-          "0": "Vous ne vous attendiez pas à lire cela. Vous restez de longues minutes à contempler la lettre. Le départ du messager vous tire de votre rêverie, et vous prenez la destination du château."
+          "0": "Vous relisez la lettre plusieurs fois, sans un mot, en rêvant déjà au festin. Le bruit du cheval du messager qui repart vous tire de votre rêverie, et vous prenez la direction du château.",
+          "1": "Le messager prend votre silence pour un oui. Il coche votre nom, vous souhaite un bon festin et repart au galop. La lettre à la main, vous haussez les épaules et partez pour le château.",
+          "2": "Vous posez la lettre par terre un instant pour refermer votre sac, et votre familier en arrache aussitôt un coin, qu'il avale. Le messager vous rassure en riant : votre nom est sur sa liste, et la lettre ne sert qu'à vous prévenir. Vous ramassez ce qu'il en reste et partez pour le château.",
+          "3": "Pendant que vous relisez la lettre, votre familier vous frôle en volant, et elle vous échappe des mains. Le vent l'emporte, et vous lui courez après un moment, sous les rires du messager. Quand vous la rattrapez enfin, le messager est reparti : vous partez pour le château.",
+          "4": "Vous restez bouche bée devant la lettre : le roi en personne vous invite, vous qui débutez encore dans le Concours. Amusé, le messager coche votre nom sans attendre votre réponse et remonte en selle. Vous partez pour le château, la lettre serrée contre vous.",
+          "5": "Les aubergistes vous ont souvent raconté la tournée d'hiver des messagers du roi, qui ont tout le royaume à parcourir. Vous faites signe à celui-ci de repartir sans attendre : il coche votre nom et remonte en selle, et vous prenez la direction du château d'un pas tranquille.",
+          "6": "Fatigué, vous vous asseyez pour lire la lettre et vous vous assoupissez avant la fin. À votre réveil, la lettre repose sur vos genoux, et le messager est déjà loin. Vous la rangez dans votre sac et partez pour le château en bâillant.",
+          "7": "Pendant que vous lisez, le messager vous reconnaît : il a entendu parler de vos larcins. Il n'attend pas votre réponse et remonte en selle, une main serrée sur sa sacoche. Vous le regardez s'éloigner, puis vous partez pour le château.",
+          "8": "Pendant que vous lisez, la sangle de la sacoche du messager cède, et ses lettres s'éparpillent par terre. Vous les ramassez avec lui, puis vous lui tendez un morceau de cuir de votre sac : il y taille au couteau de quoi rattacher la sangle. Pour vous remercier, il vous offre du pain d'épices, coche votre nom et repart au galop. Vous en croquez un morceau en partant pour le château."
         }
       }
-    },
-    "text": "À peine arrivé à votre destination, un messager s'arrête essoufflé devant vous et vous tend une missive. Vous lisez avec attention le contenu, qui indique que le Roi prépare une grande fête dans son château, et que vous y êtes convié."
+    }
   },
   "65": {
+    "text": "Sous les tableaux de la Salle de réception, vous finissez le festin d'hiver des aventuriers du Concours. Comme chaque hiver, le roi Aubéric promet de céder la Couronne à la fin de la saison prochaine, et les habitués sourient. Il raconte que ses gardes ont vu un homme en rouge sur les toits cette nuit. À l'aube, plus trace de lui : sous un grand sapin, des paquets aux noms des invités. Les valets les distribuent.",
     "possibilities": {
       "end": {
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et voyez des pièces briller au fond de la boite. Vous les prenez et les ajoutez à votre bourse. Vous partez du château, heureux d'avoir reçu ce cadeau.",
-          "1": "Vous ouvrez votre cadeau et voyez une potion brillant d'un rouge étincelant dans la boite. Vous la buvez et vous sentez une force jaillir du fond de votre corps. Vous partez du château, heureux d'avoir reçu ce cadeau.",
-          "2": "Vous ouvrez votre cadeau et voyez des gemmes roulant au fond de la boite. Vous les prenez et les ajoutez à votre réserve de gemmes. Vous partez du château, heureux d'avoir reçu ce cadeau.",
-          "3": "Vous ouvrez votre cadeau et prenez un livre qui se trouvait dedans. Il explique des techniques de survie que vous avez hâte de mettre en pratique. Vous partez du château, heureux d'avoir reçu ce cadeau.",
-          "4": "Vous ouvrez votre cadeau et prenez un livre qui se trouvait dedans. Il explique des techniques de combat que vous avez hâte d'essayer contre les autres aventuriers. Vous partez du château, heureux d'avoir reçu ce cadeau.",
-          "5": "Vous ouvrez votre cadeau et en sortez un équipement. C'est une arme puissante que vous ajoutez à votre collection. Vous partez du château, heureux d'avoir reçu ce cadeau.",
-          "6": "Vous ouvrez votre cadeau et en sortez un équipement. C'est une armure puissante que vous ajoutez à votre collection. Vous partez du château, heureux d'avoir reçu ce cadeau.",
-          "7": "Vous ouvrez votre cadeau et en sortez un équipement. C'est un objet puissant que vous ajoutez à votre collection. Vous partez du château, heureux d'avoir reçu ce cadeau."
+          "0": "Repu, vous vous assoupissez sitôt le discours du roi terminé. Un valet vous réveille d'une tape sur l'épaule et pose devant vous le paquet à votre nom : une bourse pleine y tinte quand vous le soulevez.",
+          "1": "Vous finissez les restes du festin sans prêter attention aux valets. L'un d'eux glisse une fiole près de votre assiette, et vous la videz d'un trait en la prenant pour du vin. C'est un remède, et vos forces reviennent d'un coup.",
+          "2": "Curieux, vous vous approchez du sapin pour lire les étiquettes des paquets, et vous tombez sur la vôtre. Un valet vous remet le paquet en riant : il contient une poignée de gemmes.",
+          "3": "Votre voisin de table, un vieil aventurier, vous raconte ses traversées vers les îles pendant toute la distribution. Quand votre paquet arrive enfin, c'est un carnet de route, et votre voisin vous en commente chaque page.",
+          "4": "Vous applaudissez encore la promesse du roi quand les valets passent entre les tables, et vos voisins se retournent vers vous en souriant. Le valet qui s'arrête à votre place vous remet un parchemin qui raconte l'un de vos exploits, et Clotaire, l'Archiviste du roi, le recopie dans la Grande Chronique du Concours.",
+          "5": "Vous vous levez pour faire le tour de la salle et admirer les tableaux. À votre retour, un paquet vous attend à votre place, sous la garde de vos voisins : il contient une arme.",
+          "6": "Vous cherchez des yeux l'homme en rouge parmi les invités, sans le trouver, et vous ne voyez pas arriver le valet. Quand vous vous retournez, votre paquet est déjà devant vous : il contient une armure.",
+          "7": "Vous jouez aux dés avec vos voisins de table et en oubliez la distribution. Un valet pose votre paquet au milieu des dés : il contient un objet, et la partie s'arrête là.",
+          "8": "Votre fantôme traverse la table pour voir le sapin de plus près, et un valet lâche sa pile de paquets en le voyant surgir. Vous l'aidez à les ramasser, et vous tombez sur le vôtre : il contient une armure.",
+          "9": "La chaleur des cheminées commence à faire fondre votre familier, et vous finissez le festin avec lui près d'une fenêtre ouverte. Un valet vous y apporte votre paquet en grelottant. Il contient une fiole de remède, que vous buvez d'un trait pour vous réchauffer."
         }
       },
       "hopeArmor": {
+        "text": "Espérer une armure.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et en sortez un équipement. C'est une armure puissante que vous ajoutez à votre collection. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir une nouvelle armure."
+          "0": "Un valet dépose votre paquet devant vous, et vos voisins se penchent pour voir. Il contient une armure, que vous promettez d'essayer dès que vous aurez quitté la table.",
+          "1": "Le valet chargé de votre paquet fouille sous le sapin sans le trouver, et vous vous levez pour l'aider. C'est vous qui le dénichez, tout au fond sous les branches basses. Il contient une armure, et le valet vous remercie d'un sourire soulagé.",
+          "2": "Déjà bien protégé, vous ouvrez votre paquet sans grande impatience : il contient une armure. Vous la retournez dans tous les sens, curieux de savoir si elle vous protégera mieux encore, et vous comptez bien l'essayer.",
+          "3": "La tenue que vous portez vous protège mal. Vous ouvrez votre paquet avec impatience : il contient une armure. Votre voisin de table, un vieil aventurier, hoche la tête d'un air entendu, comme pour dire qu'il était temps.",
+          "4": "Le valet qui vous apporte votre paquet s'arrête à bonne distance de votre familier et vous tend le paquet à bout de bras. Vous l'ouvrez pendant qu'il recule : c'est une armure, et votre familier vient la renifler de près."
+        }
       },
       "hopeGems": {
+        "text": "Espérer des gemmes.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et voyez des gemmes roulant au fond de la boite. Vous les prenez et les ajoutez à votre réserve de gemmes. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir des gemmes."
+          "0": "Votre paquet tient dans le creux de la main, mais il pèse son poids. Quand vous l'ouvrez, une poignée de gemmes roule sur la nappe et jette des éclats sur toute la table.",
+          "1": "Votre paquet glisse des mains du valet et s'ouvre en touchant le sol. Des gemmes roulent sous les tables, et vos voisins se mettent à quatre pattes pour vous aider à les retrouver jusqu'à la dernière.",
+          "2": "Un garde vous a reconnu : on lui a parlé de bourses vidées sur les routes. Il se poste derrière vous pendant que vous ouvrez votre paquet, suit des yeux chacune des gemmes que vous en sortez, et ne s'éloigne qu'une fois la dernière rangée dans votre sac.",
+          "3": "Dès que votre familier s'approche du sapin, des valets accourent avec des seaux d'eau. Ils ne vous remettent votre paquet qu'une fois votre familier revenu près de vous. Il contient une poignée de gemmes, et les valets gardent leurs seaux à la main jusqu'à votre départ.",
+          "4": "Encore novice, vous sortez les gemmes de votre paquet une par une, de peur d'en perdre une sous la table. Amusé, votre voisin de table vous aide à les verser toutes ensemble dans votre sac."
+        }
       },
       "hopeGlory": {
+        "text": "Espérer un exploit dans la Chronique.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et prenez un livre qui se trouvait dedans. Il explique des techniques de combat que vous avez hâte d'essayer contre les autres aventuriers. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir la gloire."
+          "0": "Votre paquet ne contient qu'un parchemin, où l'un de vos exploits est raconté en quelques lignes. Clotaire, l'Archiviste du roi, n'en reconnaît pas l'écriture, mais il l'emporte pour le recopier dans la Grande Chronique, où le Concours consigne ses hauts faits.",
+          "1": "Le valet lit à voix haute le parchemin de votre paquet : il raconte l'un de vos exploits. Vos voisins de table applaudissent, et Clotaire, l'Archiviste du roi, quitte sa place pour l'inscrire sous vos yeux dans la Grande Chronique du Concours.",
+          "2": "Encore novice, vous ne pensiez avoir accompli aucun exploit. Le parchemin de votre paquet en raconte pourtant un, tout petit, que vous aviez oublié : en le lisant, le souvenir vous revient. Clotaire, l'Archiviste du roi, l'inscrit avec le même soin que les autres dans la Grande Chronique du Concours.",
+          "3": "Le roi Aubéric, qui aime lire lui-même les exploits de ses vétérans, se fait apporter le parchemin de votre paquet. Il lit votre nouvel exploit à toute la salle, puis le fait inscrire dans la Grande Chronique du Concours, à la suite de ceux qu'il connaît déjà.",
+          "4": "L'exploit raconté sur le parchemin de votre paquet surprend Clotaire, l'Archiviste du roi : jusqu'ici, il n'avait entendu parler que de vos vols. Il l'inscrit pourtant dans la Grande Chronique du Concours, en vous jetant un regard en coin."
+        }
       },
       "hopeHealthy": {
+        "text": "Espérer un remède.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et voyez une potion brillant d'un rouge étincelant dans la boite. Vous la buvez et vous sentez une force jaillir du fond de votre corps. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir de quoi rester bonne santé."
+          "0": "Votre paquet contient une fiole bouchée de cire rouge. Le valet vous conseille de la boire sans attendre, et vous la videz d'un trait. Une chaleur bienfaisante vous parcourt jusqu'au bout des doigts.",
+          "1": "Le paquet que vous tend le valet est si petit que vous craignez un oubli. Il contient pourtant une fiole de remède : vous la buvez d'un trait, et les courbatures du voyage s'envolent.",
+          "2": "En débouchant la fiole de votre paquet, vous reconnaissez au parfum le thym et la sauge qui relevaient les plats du festin. Vous buvez lentement pour deviner les autres herbes, et vos forces reviennent à chaque gorgée.",
+          "3": "Encore novice, vous n'osez pas boire la fiole inconnue de votre paquet. Votre voisine de table, une vieille aventurière, vous assure qu'elle reçoit la même chaque hiver. Rassuré, vous la videz d'un trait, et vos forces reviennent d'un coup.",
+          "4": "Depuis sa table, le roi Aubéric reconnaît en vous l'un des vétérans du Concours et lève sa coupe dans votre direction. Vous lui répondez en levant la fiole de votre paquet, puis vous la buvez à sa santé. Le remède vous remet sur pied, et le roi vous salue d'un signe de tête."
+        }
       },
       "hopeItem": {
+        "text": "Espérer un objet.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et en sortez un équipement. C'est un objet puissant que vous ajoutez à votre collection. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir un nouvel objet."
+          "0": "Votre paquet est noué de tant de rubans que vos voisins de table finissent par vous aider à le défaire. Il contient un objet, qui passe de main en main autour de la table avant de vous revenir.",
+          "1": "Vous secouez votre paquet près de l'oreille sans deviner ce qu'il contient. Vous l'ouvrez enfin : c'est un objet, et vous mettez un moment à comprendre à quoi il peut bien servir.",
+          "2": "Votre bourse est presque vide, et vous pensez d'abord à revendre l'objet de votre paquet. Puis vous le regardez mieux, et vous le gardez.",
+          "3": "La reine Aliénor, qui s'ennuie à la table du roi, descend aider les valets. Elle s'arrête près de vous et vous remet elle-même votre paquet : elle a entendu parler de votre générosité sur les routes. Il contient un objet, qu'elle vous regarde déballer avec plaisir.",
+          "4": "Votre familier grimpe dans le sapin pendant la distribution et fait pleuvoir les aiguilles sur les valets. Vous le rappelez, il redescend, et un valet vous tend votre paquet en secouant les aiguilles de ses cheveux. Il contient un objet, que votre familier vient aussitôt inspecter."
+        }
       },
       "hopeMoney": {
+        "text": "Espérer une bourse.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et voyez des pièces briller au fond de la boite. Vous les prenez et les ajoutez à votre bourse. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir de l'argent."
+          "0": "Un valet pose devant vous un paquet à votre nom, plus lourd qu'il n'en a l'air. Sous le papier, une grosse bourse de cuir tinte dès que vous la soulevez, et vos voisins de table se retournent au bruit.",
+          "1": "Les valets ne savent plus où donner de la tête, et vous les aidez à porter les paquets jusqu'aux tables voisines. Le dernier que vous ramassez sous le sapin porte votre nom. Il contient une bourse bien pleine, et les valets vous remercient d'un sourire.",
+          "2": "Ancelin Vautre, le Trésorier du roi, passe entre les tables et remarque votre bourse déjà bien ronde. Il tient à vous remettre lui-même votre paquet, qui en contient une seconde, tout aussi pleine. Affable, il vous conseille de ne pas tout dépenser à l'auberge.",
+          "3": "Votre bourse était presque vide. Celle que contient votre paquet est pleine à craquer, et vous comptez les pièces deux fois avant d'y croire.",
+          "4": "Le valet qui vous apporte votre paquet relit longuement l'étiquette, sous l'œil d'un garde qui vous a reconnu : on lui a parlé de marchands détroussés sur les routes. C'est bien le vôtre, et il contient une bourse pleine. Le garde ne vous quitte pas des yeux tant que vous ne l'avez pas rangée."
+        }
       },
       "hopePet": {
+        "text": "Espérer un familier.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et y trouvez un animal. Vous décidez de l'emmener avec vous dans vos grandes aventures sur le continent. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir un compagnon."
+          "0": "Le valet qui vient vous trouver n'a rien dans les mains : votre cadeau n'est pas de ceux qu'on emballe. Il vous explique que les gardes l'ont trouvé à l'aube avec une étiquette à votre nom, sans l'avoir vu arriver, puis il vous conduit jusqu'à votre nouveau familier.",
+          "1": "Le valet vous tend un simple pli à votre nom : un familier vous est offert, et il vous attend à l'écart du festin. Vous laissez votre assiette à moitié pleine pour aller faire sa connaissance.",
+          "2": "Encore novice, vous ne savez pas comment approcher le nouveau familier auprès duquel un valet vous conduit. Le valet vous conseille de le laisser s'habituer à vous, et vous restez un moment près de lui sans bouger.",
+          "3": "Le valet qui vous conduit jusqu'à votre nouveau familier vous confie qu'il a entendu parler de votre bonté envers les voyageurs. Il vous le laisse avec un sourire, rassuré de le savoir entre de bonnes mains.",
+          "4": "Un valet vous annonce que votre cadeau est un familier, trouvé à l'aube avec une étiquette à votre nom. Comme vous avez déjà un compagnon, il le fait conduire au refuge de votre guilde, où il vous attendra.",
+          "5": "Le valet vous remet un pli de sa main : puisque vous avez déjà un familier, il a fait conduire votre cadeau, un nouveau compagnon, au refuge de votre guilde. Vous rangez le pli, impatient d'aller faire sa connaissance.",
+          "6": "Un valet vous annonce qu'il a fait conduire votre cadeau, un nouveau familier, au refuge de votre guilde. Après le festin, vous rejoignez le familier qui voyage déjà avec vous, et vous passez un long moment à ses côtés, comme pour le rassurer.",
+          "7": "Lucien Amblard, le vétérinaire de la cour, vient vous trouver : il a entendu parler du familier puissant que vous avez dressé. Il a examiné lui-même votre cadeau, un nouveau familier, et vous le déclare en parfaite santé. Un valet l'a déjà fait conduire au refuge de votre guilde."
+        }
       },
       "hopeWeapon": {
+        "text": "Espérer une arme.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et en sortez un équipement. C'est une arme puissante que vous ajoutez à votre collection. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir une nouvelle arme."
+          "0": "Vous déchirez le papier de votre paquet et levez l'arme qu'il contient pour l'admirer. Un garde vous rappelle aussitôt qu'on ne brandit pas d'arme au festin du roi, et vous la rangez à regret sans l'avoir essayée.",
+          "1": "Le valet pose votre paquet sur la table avec mille précautions. Il contient une arme, qui fait aussitôt le tour de vos voisins de table : chacun veut la tenir un instant avant de vous la rendre.",
+          "2": "Votre paquet contient une arme. Vous la comparez en connaisseur à celle que vous avez fait renforcer chez un forgeron, sous le regard curieux de vos voisins de table, qui se demandent laquelle vous garderez.",
+          "3": "Quand le valet appelle votre nom, des invités se lèvent pour voir ce que reçoit un combattant aussi célèbre. Vous ouvrez votre paquet devant ce petit public : c'est une arme, et un murmure d'envie parcourt les tables voisines.",
+          "4": "Maître Hardouin, le forgeron du roi, vous reconnaît de loin : c'est vous qui lui avez fait perfectionner un objet sans aucune valeur. Il vient voir l'arme de votre paquet et la juge, cette fois, digne de sa forge."
+        }
       },
       "hopeXP": {
+        "text": "Espérer un livre.",
         "outcomes": {
-          "0": "Vous ouvrez votre cadeau et prenez un livre qui se trouvait dedans. Il explique des techniques de survie que vous avez hâte de mettre en pratique. Vous partez du château, heureux d'avoir reçu ce cadeau."
-        },
-        "text": "Attendre et espérer obtenir de l'expérience."
+          "0": "Votre paquet contient un vieux carnet de route, couvert de notes d'une écriture serrée : des gués, des raccourcis, des pièges à éviter. Vous en lisez quelques pages à table, et vous y apprenez plus que vous ne l'espériez.",
+          "1": "Votre paquet contient un recueil des victoires remportées sur les îles. Clotaire, l'Archiviste du roi, qui passe entre les tables, y reconnaît son propre registre, recopié d'une main inconnue. Intrigué, il s'assied près de vous et vous en commente les meilleures pages.",
+          "2": "Votre paquet contient un épais manuel pour aventuriers. Encore novice, vous le lisez avidement, pendant que vos voisins de table, plus aguerris, vous signalent les chapitres qui leur ont sauvé la vie.",
+          "3": "Vous feuilletez en souriant le traité de survie de votre paquet : vous en connaissez déjà la plupart des conseils. Puis vous tombez sur un chapitre que vous n'aviez lu nulle part, et vous ne levez plus le nez du livre jusqu'à la fin du festin.",
+          "4": "Le livre de votre paquet sent si fort la poussière que votre familier, après l'avoir longuement reniflé, éternue sur la couverture. Vous l'essuyez d'un revers de manche, puis vous plongez dans ses pages, pleines de conseils pour survivre sur les routes."
+        }
       }
-    },
-    "text": "Vous arrivez dans la salle de reception du château du Roi, comme de nombreux autres aventuriers d'ailleurs. Au milieu de la salle se tient un gigantesque sapin protégeant des milliers de cadeaux de ses longues branches épineuses. Après un délicieux repas, le Roi monte sur la grande scène et annonce que la veille, un homme en costume rouge a été aperçu dans la nuit et qu'à son départ, des milliers de cadeaux avec les noms des aventuriers jonchaient sous le sapin. Il vous demande de rester assis et d'attendre qu'un servant vienne vous déposer votre dû."
+    }
   },
   "66": {
     "text": "Le navire de la Couronne sort de la brume et accoste au ponton de l'une des Îles Brisées. Un grondement sourd monte par moments du cœur de l'île : le Colosse qui y dort s'est à moitié éveillé, et vous êtes venu le rendormir. Pendant que l'équipage abaisse la passerelle, le capitaine Morgat, le passeur de la Couronne, vous presse de débarquer.",

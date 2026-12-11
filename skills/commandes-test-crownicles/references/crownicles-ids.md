@@ -916,8 +916,8 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 61 | Bonjour et bienvenue sur Crownicles ! Le roi est à la recherche d'un noble chevalier pour marier sa fille et vous av |
 | 62 | Au bord d'un chemin qui traverse la plaine vide de L'Étendue, un paysan vous hèle depuis la barrière de sa ferme. Des pâturages, une petite |
 | 63 | À Boug-Coton, à deux pas de l'Auberge du Seigneur, les villageois parlent à voix basse : chaque nuit, des silhouettes en robe noire descende |
-| 64 | À peine arrivé à votre destination, un messager s'arrête essoufflé devant vous et vous tend une missive. Vous lisez avec attention le conten |
-| 65 | Vous arrivez dans la salle de reception du château du Roi, comme de nombreux autres aventuriers d'ailleurs. Au milieu de la salle se tient u |
+| 64 | Un messager aux couleurs du roi arrête son cheval près de vous, saute à terre et vous tend une lettre scellée de cire rouge. Comme chaque hi |
+| 65 | Sous les tableaux de la Salle de réception, vous finissez le festin d'hiver des aventuriers du Concours. Comme chaque hiver, le roi Aubéric |
 | 66 | Le navire de la Couronne sort de la brume et accoste au ponton de l'une des Îles Brisées. Un grondement sourd monte par moments du cœur de l |
 | 67 | Le vieux bateau de bois qui vous a amené sur l'île, rapiécé de toutes parts, vous attend au ponton pour vous ramener sur le continent. Dès q |
 | 68 | En arrivant à Claire de Ville, vous remarquez un bâtiment dont l'entrée est encadrée par deux hiboux de pierre : la bibliothèque. Par la por |
