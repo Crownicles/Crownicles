@@ -323,6 +323,11 @@
           "karma": 2
         },
         "2": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
           "effect": "drunk",
           "health": 3,
           "karma": 1

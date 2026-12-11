@@ -8,14 +8,12 @@
           "karma": 2
         },
         "1": {
-          "effect": "sick",
-          "karma": 2
+          "effect": "sick"
         },
         "2": {
           "effect": "occupied",
           "lostTime": 25,
-          "randomItem": {},
-          "karma": 2
+          "randomItem": {}
         },
         "3": {
           "requirements": {
@@ -122,8 +120,7 @@
             }
           },
           "effect": "confounded",
-          "health": -10,
-          "karma": 2
+          "health": -10
         },
         "11": {
           "giveMaterials": {
@@ -418,10 +415,7 @@
         "2": {
           "effect": "confounded",
           "health": -25,
-          "money": -100,
-          "tags": [
-            "moneyUsage"
-          ]
+          "money": -100
         },
         "3": {
           "effect": "occupied",

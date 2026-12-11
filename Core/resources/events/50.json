@@ -233,7 +233,10 @@
             }
           },
           "forceLeaveCity": true,
-          "money": -100
+          "money": -100,
+          "tags": [
+            "moneyUsage"
+          ]
         },
         "3": {
           "requirements": {

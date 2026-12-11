@@ -14,6 +14,7 @@
               "min": 2
             }
           },
+          "karma": 1,
           "money": 150,
           "randomItem": {},
           "mapTypesDestination": [
@@ -38,9 +39,6 @@
           "effect": "confounded",
           "health": -20,
           "money": -300,
-          "tags": [
-            "moneyUsage"
-          ],
           "mapTypesDestination": [
             "ro"
           ]
@@ -51,6 +49,7 @@
               "min": 50
             }
           },
+          "karma": 1,
           "money": 80,
           "mapTypesDestination": [
             "ro"
@@ -324,7 +323,8 @@
             }
           },
           "effect": "scared"
-        }
+        },
+        "4": {}
       }
     },
     "end": {

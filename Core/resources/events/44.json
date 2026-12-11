@@ -14,10 +14,7 @@
           "effect": "confounded"
         },
         "3": {
-          "money": -250,
-          "tags": [
-            "moneyUsage"
-          ]
+          "money": -250
         },
         "4": {
           "health": 15,
@@ -32,7 +29,8 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 15
+          "lostTime": 15,
+          "karma": 1
         },
         "6": {
           "requirements": {
@@ -170,10 +168,7 @@
         },
         "1": {
           "money": -250,
-          "karma": -10,
-          "tags": [
-            "moneyUsage"
-          ]
+          "karma": -10
         },
         "2": {
           "requirements": {
@@ -269,10 +264,7 @@
             }
           },
           "effect": "sleeping",
-          "money": -400,
-          "tags": [
-            "moneyUsage"
-          ]
+          "money": -400
         },
         "4": {
           "requirements": {
@@ -329,7 +321,8 @@
           },
           "effect": "occupied",
           "lostTime": 15,
-          "randomItem": {}
+          "randomItem": {},
+          "karma": 1
         }
       }
     }

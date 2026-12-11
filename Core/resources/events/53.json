@@ -36,9 +36,6 @@
         },
         "4": {
           "requirements": {
-            "karma": {
-              "min": -29
-            },
             "speed": {
               "min": 136,
               "max": 499

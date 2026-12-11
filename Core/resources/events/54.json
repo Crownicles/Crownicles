@@ -434,6 +434,7 @@
             ]
           },
           "money": -100,
+          "karma": -1,
           "tags": [
             "moneyUsage"
           ]

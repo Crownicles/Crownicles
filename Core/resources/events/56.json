@@ -87,6 +87,7 @@
               "min": 50
             }
           },
+          "useBed": true,
           "effect": "sleeping",
           "health": 10,
           "karma": 1
@@ -111,7 +112,7 @@
           "tags": [
             "drinkAlcohol"
           ],
-          "karma": 1
+          "karma": -3
         },
         "1": {
           "health": 10,
@@ -125,7 +126,7 @@
         "3": {
           "effect": "freezing",
           "health": -20,
-          "karma": 1
+          "karma": -2
         },
         "4": {
           "requirements": {

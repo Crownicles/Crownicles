@@ -43,8 +43,7 @@
           "health": -10
         },
         "2": {
-          "randomItem": {},
-          "karma": -1
+          "randomItem": {}
         },
         "3": {
           "requirements": {
@@ -75,8 +74,7 @@
               "max": 30
             }
           },
-          "health": 10,
-          "karma": 1
+          "health": 10
         },
         "7": {
           "requirements": {
@@ -147,8 +145,7 @@
             "speed": {
               "min": 135
             }
-          },
-          "karma": 1
+          }
         },
         "5": {},
         "6": {
@@ -224,8 +221,7 @@
             }
           },
           "health": -15,
-          "effect": "confounded",
-          "karma": 1
+          "effect": "confounded"
         },
         "4": {
           "requirements": {
@@ -236,8 +232,7 @@
               "min": 441,
               "max": 699
             }
-          },
-          "karma": 1
+          }
         },
         "5": {
           "requirements": {

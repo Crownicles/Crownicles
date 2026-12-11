@@ -57,6 +57,7 @@
         "5": {
           "requirements": {
             "excludedPetTypeIds": [
+              9,
               86
             ],
             "petTags": [

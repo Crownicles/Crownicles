@@ -57,8 +57,15 @@
         },
         "6": {
           "requirements": {
-            "petTags": [
-              "flying"
+            "validPetTypeIds": [
+              11,
+              12,
+              54,
+              62,
+              68,
+              94,
+              95,
+              97
             ]
           }
         },
@@ -250,6 +257,9 @@
           "requirements": {
             "level": {
               "max": 30
+            },
+            "karma": {
+              "min": -29
             }
           },
           "randomItem": {},

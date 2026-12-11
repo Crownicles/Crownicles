@@ -169,8 +169,7 @@
           "tags": [
             "drinkAlcohol",
             "moneyUsage"
-          ],
-          "karma": 1
+          ]
         },
         "1": {},
         "2": {
@@ -182,8 +181,7 @@
               "min": 50
             }
           },
-          "health": 10,
-          "karma": 1
+          "health": 10
         },
         "4": {
           "requirements": {
@@ -216,8 +214,7 @@
           "tags": [
             "drinkAlcohol",
             "moneyUsage"
-          ],
-          "karma": 2
+          ]
         }
       }
     },
@@ -225,8 +222,7 @@
       "outcomes": {
         "0": {
           "money": 300,
-          "karma": -8,
-          "forceLeaveCity": true
+          "karma": -8
         },
         "1": {
           "effect": "jailed",
@@ -387,7 +383,12 @@
           "requirements": {
             "level": {
               "min": 120
-            }
+            },
+            "excludedPetTypeIds": [
+              73,
+              74,
+              75
+            ]
           },
           "effect": "occupied",
           "lostTime": 30,

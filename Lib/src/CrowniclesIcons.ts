@@ -789,10 +789,10 @@ export const CrowniclesIcons: {
 			convoy: "🚶",
 			end: {
 				0: "🗣️",
-				1: "🗣️",
+				1: "💸",
 				2: "🤨",
 				3: "💪",
-				4: "💸"
+				4: "🐟"
 			},
 			follow: "🕵️",
 			meal: "🍖",

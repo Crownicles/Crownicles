@@ -66,10 +66,11 @@
               "min": 70
             }
           },
-          "effect": "occupied",
+          "effect": "sleeping",
           "health": 40,
           "lostTime": 210,
-          "karma": 1
+          "karma": 1,
+          "useBed": true
         },
         "7": {
           "requirements": {

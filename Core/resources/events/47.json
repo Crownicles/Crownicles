@@ -6,7 +6,8 @@
           "karma": -1
         },
         "1": {
-          "karma": -1
+          "karma": -1,
+          "forceLeaveCity": true
         },
         "2": {
           "requirements": {
@@ -262,7 +263,8 @@
     "tell": {
       "outcomes": {
         "0": {
-          "karma": -8
+          "karma": -8,
+          "forceLeaveCity": true
         },
         "1": {
           "money": 25,
@@ -308,7 +310,8 @@
             }
           },
           "health": -3,
-          "karma": -5
+          "karma": -5,
+          "forceLeaveCity": true
         },
         "7": {
           "requirements": {
