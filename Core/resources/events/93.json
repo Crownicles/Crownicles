@@ -91,6 +91,7 @@
             ]
           },
           "money": -60,
+          "karma": 1,
           "tags": [
             "moneyUsage"
           ]
@@ -239,10 +240,7 @@
           "money": 120,
           "bonusPoints": 300,
           "karma": -1,
-          "introVariant": "ballad",
-          "tags": [
-            "moneyUsage"
-          ]
+          "introVariant": "ballad"
         },
         "5": {
           "requirements": {
@@ -252,6 +250,7 @@
           },
           "money": -60,
           "bonusPoints": 250,
+          "karma": 1,
           "tags": [
             "moneyUsage"
           ]

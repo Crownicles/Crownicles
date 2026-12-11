@@ -885,7 +885,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 29 | Sur La Dune, le vent chaud de la Vallée des Rois vous brûle le visage, et le sable renvoie la chaleur du soleil. Au milieu d'une montée, vos |
 | 30 | Sur le Chemin aux Loups, au-dessus des berges glissantes de la Vacarme, se dresse le château du Duc Benatis, entouré de ses plantations de b |
 | 31 | Le Chemin du Dédale serpente entre de vieux murets envahis de buissons, restes d'un labyrinthe oublié. Un bruit de galop monte au loin, derr |
-| 32 | Dans la Forêt Du Vieillard, un cri vous fait quitter le sentier. Derrière les fourrés, un voyageur est étendu devant un abri de branches, un |
+| 32 | Dans la Forêt Du Vieillard, un cri d'homme vous fait quitter le sentier. Derrière les fourrés, dans une petite clairière, un voyageur gît pr |
 | 33 | Le long de la Voie champêtre, chaque ferme fête à son tour la fin d'une récolte, et la coutume veut qu'on invite à table tous ceux qui passe |
 | 34 | À l'entrée du Village Coco, sous un auvent de palmes, des villageois accueillent les voyageurs. La coutume de l'oasis veut qu'on leur offre |
 | 35 | À Mergagnan, vous entrez dans l'auberge Au Coin du Feu, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chope |
@@ -938,7 +938,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 83 | En traversant la Cour du Château, vous entendez des éclats de voix par une porte ouverte de l'aile ouest. Le bailli y juge Margot, une vieil |
 | 84 | Au pied du pont de pierre, sur les quais bruyants de la Rivière aux Crabes, des porteurs remplissent leurs hottes pour les poissonniers de C |
 | 85 | Pour couper un lacet du Chemin du Dédale, vous prenez un étroit corridor entre deux parois de roche moussue. Les marchands l'ont abandonné a |
-| 86 | Sur une rive reculée du Lac Mirage, loin des plages où se retrouvent les familles, vous débouchez dans une clairière silencieuse. Le lac por |
+| 86 | Sur une rive reculée du Lac Mirage, loin des plages où se retrouvent les familles, vous débouchez dans une clairière silencieuse. Sans un so |
 | 87 | Ici, la Route Grimpante n'est plus qu'un sentier rude qui serpente entre les rochers, sous un ciel gris. Au détour d'un virage, une vieille |
 | 88 | Sur la piste qui traverse la Vallée des Rois, vous avancez avec peine dans le sable brûlant, le foulard serré sur le visage contre un vent c |
 | 89 | Dans la Cour du Château, l'esplanade pavée qui mène aux portes royales est noire de monde. Des messagers se fraient un chemin entre les pass |

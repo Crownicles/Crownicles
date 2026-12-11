@@ -84,7 +84,8 @@
             }
           },
           "money": 2000,
-          "karma": -3
+          "karma": -3,
+          "forceLeaveCity": true
         },
         "4": {
           "requirements": {
@@ -158,6 +159,7 @@
           },
           "effect": "occupied",
           "lostTime": 5,
+          "petLove": 1,
           "karma": 1
         },
         "5": {
@@ -184,6 +186,9 @@
             }
           },
           "health": 10,
+          "karma": 1
+        },
+        "8": {
           "karma": 1
         }
       }
@@ -270,7 +275,8 @@
           },
           "health": -40,
           "karma": 3
-        }
+        },
+        "7": {}
       }
     },
     "end": {

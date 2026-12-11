@@ -59,7 +59,7 @@
         "4": {
           "requirements": {
             "energyPercent": {
-              "max": 15
+              "max": 39
             }
           },
           "health": -25,

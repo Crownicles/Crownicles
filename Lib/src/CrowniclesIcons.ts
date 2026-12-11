@@ -1577,7 +1577,7 @@ export const CrowniclesIcons: {
 		91: {
 			end: {
 				0: "👀",
-				1: "🌙",
+				1: "⏳",
 				2: "🐟",
 				3: "🦭",
 				4: "🤝",

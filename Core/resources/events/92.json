@@ -98,7 +98,7 @@
         "7": {
           "requirements": {
             "energyPercent": {
-              "max": 15
+              "max": 39
             }
           },
           "health": -25,
@@ -422,6 +422,7 @@
           },
           "effect": "occupied",
           "lostTime": 15,
+          "karma": -1,
           "tags": [
             "drinkAlcohol"
           ]
