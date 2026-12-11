@@ -178,7 +178,6 @@
           },
           "effect": "occupied",
           "lostTime": 60,
-          "karma": 1,
           "tags": [
             "moneyUsage"
           ]
@@ -397,8 +396,7 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 25,
-          "karma": 1
+          "lostTime": 25
         },
         "1": {
           "requirements": {

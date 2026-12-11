@@ -96,7 +96,8 @@
             }
           },
           "effect": "occupied",
-          "lostTime": 210
+          "lostTime": 210,
+          "karma": 1
         },
         "10": {
           "requirements": {

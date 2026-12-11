@@ -891,7 +891,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 35 | À Mergagnan, vous entrez dans l'auberge Au Coin du Feu, pleine de marins et de pêcheurs. Derrière le comptoir, l'aubergiste aligne des chope |
 | 36 | Sur la place de Boug-Coton, face à la luxueuse Auberge du Seigneur, un vieil artisan tient une petite bijouterie. On vient de loin pour ses |
 | 37 | La Route Grimpante monte en lacets serrés à flanc de falaise jusqu'à Claire de Ville. C'est par là que passent les porteurs qui livrent aux |
-| 38 | Sur les pavés ébréchés de la Grande Rue, un marchand ambulant arrête sa mule à votre hauteur. Il descend de son banc et vous mène à l'arrièr |
+| 38 | Sur les pavés ébréchés de la Grande Rue, la charrette d'un marchand ambulant, tirée par une mule, cahote à votre rencontre. Ravi de trouver |
 | 39 | À Mergagnan, sur le port où sèchent les filets, près des bateaux de pêche, un mercenaire nommé Price vous aborde. L'épée au côté et le souri |
 | 40 | Sous les grands sapins de la Forêt Célestrum, il fait sombre même en plein jour. Votre sentier passe devant une cabane de rondins. Sur sa po |
 | 41 | À peine avez-vous passé la porte de Claire de Ville qu'un marchand de tissus crie au voleur en vous désignant : vos habits poussiéreux lui r |
@@ -922,12 +922,12 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 67 | Le vieux bateau de bois qui vous a amené sur l'île, rapiécé de toutes parts, vous attend au ponton pour vous ramener sur le continent. Dès q |
 | 68 | En arrivant à Claire de Ville, vous remarquez un bâtiment dont l'entrée est encadrée par deux hiboux de pierre : la bibliothèque. Par la por |
 | 69 | Dans la Forêt Du Vieillard, une femme accourt vers vous entre les arbres. Ses longs cheveux ont la couleur de l'écume, sa robe d'argent bril |
-| 70 | Sur la plage de La Dune, l'air devient de plus en plus sec, et le vent de la Vallée des Rois soulève le sable : une tempête se prépare, de c |
-| 71 | Entre les dunes de la Vallée des Rois, deux tombeaux à demi ensevelis dominent une petite oasis. Assoiffé, vous vous penchez pour boire à un |
-| 72 | Au pied des murailles de Claire de Ville, la foule assiste au tournoi que le seigneur Gauvain y tient chaque jour. La ville interdit les due |
+| 70 | Sur la plage de La Dune, le vent sec de la Vallée des Rois soulève le sable. Une tempête se prépare, de celles qui dégagent parfois l'entrée |
+| 71 | Entre les dunes de la Vallée des Rois, deux tombeaux à demi ensevelis dominent une petite oasis. Vous vous penchez pour boire à une rigole e |
+| 72 | Au pied des murailles de Claire de Ville, la foule assiste au tournoi que le seigneur Gauvain tient chaque jour. La ville interdit les duels |
 | 73 | Sur la Route des Merveilles, entre deux étals du marché, vous arrivez derrière des badauds pressés en demi-cercle autour d'un homme corpulen |
-| 74 | Une forte odeur iodée vous saute au nez. Au bord de la route, une étrange femme en robe à motifs d'écailles de poisson, les cheveux emmêlés |
-| 75 | Sur la Plage Sentinelle, à l'écart du port de Mergagnan, un navire aux voiles noires et rapiécées est amarré près des rochers. On y chante à |
+| 74 | Une forte odeur iodée vous saute au nez. Au bord de la route, une femme en robe à motifs d'écailles de poisson, les cheveux emmêlés d'algues |
+| 75 | Sur la Plage Sentinelle, à l'écart du port de Mergagnan, un navire aux voiles noires et rapiécées est amarré aux rochers. On y chante à tue- |
 | 76 | Après des heures de marche dans la Forêt Célestrum, vous trouvez une maison délabrée au bord d'une rivière. Un cri en sort. Vous frappez à l |
 | 77 | Vous suivez un sentier sinueux de la Forêt Célestrum, au pied du mont, quand des éclats de voix montent d'une clairière proche. Caché derriè |
 | 78 | À un tournant de la Route Grimpante, la vue porte jusqu'à la Rivière aux Crabes, dont on devine le pont de pierre, loin en contrebas. Mais c |

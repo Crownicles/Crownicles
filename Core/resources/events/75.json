@@ -78,7 +78,8 @@
             "quantity": 1
           },
           "effect": "occupied",
-          "lostTime": 30
+          "lostTime": 30,
+          "karma": 1
         }
       }
     },

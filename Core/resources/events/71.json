@@ -96,7 +96,8 @@
               "min": 50
             }
           },
-          "randomItem": {}
+          "randomItem": {},
+          "karma": 1
         },
         "3": {
           "requirements": {
@@ -204,6 +205,8 @@
               "min": 50
             }
           },
+          "effect": "occupied",
+          "lostTime": 40,
           "money": -100,
           "karma": -2,
           "tags": [

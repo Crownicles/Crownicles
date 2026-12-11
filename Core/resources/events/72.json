@@ -550,7 +550,9 @@
           "health": 15,
           "karma": 1
         },
-        "1": {},
+        "1": {
+          "forceLeaveCity": true
+        },
         "2": {
           "health": 12,
           "karma": 1
