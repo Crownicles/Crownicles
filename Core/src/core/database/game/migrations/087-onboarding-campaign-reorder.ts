@@ -118,41 +118,43 @@ function initialNumberDone(mission: FrozenCampaignMission): string {
 async function reorder(context: QueryInterface, order: number[], before: FrozenCampaignMission[]): Promise<void> {
 	const after = order.map(previous => before[previous - 1]);
 	const inRange = `pmi.campaignProgression BETWEEN 1 AND ${REORDERED_LENGTH} AND LENGTH(pmi.campaignBlob) > ${REORDERED_LENGTH}`;
-
-	// Players past these missions have them all completed: permuting their blob changes nothing.
-	await context.sequelize.query(`
-		UPDATE player_missions_info pmi
-		SET pmi.campaignBlob = ${permutedBlob(order)}
-		WHERE ${inRange}
-	`);
-
 	const newMissionId = slotCase(after, mission => `'${mission.missionId}'`);
 	const newVariant = slotCase(after, mission => `${mission.missionVariant}`);
 	const newObjective = slotCase(after, mission => `${mission.missionObjective}`);
 
-	// A player whose current mission is unchanged keeps its progress on it.
-	await context.sequelize.query(`
-		UPDATE mission_slots ms
-		JOIN player_missions_info pmi ON pmi.playerId = ms.playerId
-		JOIN players p ON p.id = ms.playerId
-		SET ms.missionId = ${newMissionId},
-		    ms.missionVariant = ${newVariant},
-		    ms.missionObjective = ${newObjective},
-		    ms.gemsToWin = ${slotCase(after, mission => `${mission.gemsToWin}`)},
-		    ms.xpToWin = ${slotCase(after, mission => `${mission.xpToWin}`)},
-		    ms.moneyToWin = ${slotCase(after, mission => `${mission.moneyToWin}`)},
-		    ms.numberDone = ${slotCase(after, initialNumberDone)},
-		    ms.saveBlob = NULL
-		WHERE ms.expiresAt IS NULL
-		  AND ${inRange}
-		  AND (ms.missionId <> ${newMissionId} OR ms.missionVariant <> ${newVariant} OR ms.missionObjective <> ${newObjective})
-	`);
+	// One transaction: a retry after a failure halfway would permute the blob a second time
+	await context.sequelize.transaction(async transaction => {
+		// Players past these missions have them all completed: permuting their blob changes nothing.
+		await context.sequelize.query(`
+			UPDATE player_missions_info pmi
+			SET pmi.campaignBlob = ${permutedBlob(order)}
+			WHERE ${inRange}
+		`, { transaction });
 
-	await context.sequelize.query(`
-		UPDATE player_missions_info pmi
-		SET pmi.campaignProgression = LOCATE('0', LEFT(pmi.campaignBlob, ${REORDERED_LENGTH}))
-		WHERE ${inRange}
-	`);
+		// A player whose current mission is unchanged keeps its progress on it.
+		await context.sequelize.query(`
+			UPDATE mission_slots ms
+			JOIN player_missions_info pmi ON pmi.playerId = ms.playerId
+			JOIN players p ON p.id = ms.playerId
+			SET ms.missionId = ${newMissionId},
+			    ms.missionVariant = ${newVariant},
+			    ms.missionObjective = ${newObjective},
+			    ms.gemsToWin = ${slotCase(after, mission => `${mission.gemsToWin}`)},
+			    ms.xpToWin = ${slotCase(after, mission => `${mission.xpToWin}`)},
+			    ms.moneyToWin = ${slotCase(after, mission => `${mission.moneyToWin}`)},
+			    ms.numberDone = ${slotCase(after, initialNumberDone)},
+			    ms.saveBlob = NULL
+			WHERE ms.expiresAt IS NULL
+			  AND ${inRange}
+			  AND (ms.missionId <> ${newMissionId} OR ms.missionVariant <> ${newVariant} OR ms.missionObjective <> ${newObjective})
+		`, { transaction });
+
+		await context.sequelize.query(`
+			UPDATE player_missions_info pmi
+			SET pmi.campaignProgression = LOCATE('0', LEFT(pmi.campaignBlob, ${REORDERED_LENGTH}))
+			WHERE ${inRange}
+		`, { transaction });
+	});
 }
 
 /*

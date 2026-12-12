@@ -153,10 +153,52 @@ describe("Quests progress", () => {
 		});
 
 		it("waits for the student of Sir Rowan after a fight on the island, then completes", async () => {
+			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
+			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(1);
+			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
 			vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(2);
 			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(5);
 			mockPlayedEvents([GUIDE_EVENT_ID]);
 			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(QuestConstants.STEPS[QUEST_IDS.SEALED_LETTER].length);
+		});
+
+		it("does not open for a veteran who never met Sir Rowan, whatever else they did", async () => {
+			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(10);
+			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
+			vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(30);
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBeUndefined();
+		});
+
+		it("counts a step done out of order once the previous ones are", async () => {
+			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
+			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(2);
+			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(1);
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(4);
+		});
+
+		it("announces the progress a step unlocks, the steps done earlier out of order included", async () => {
+			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
+			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
+			const response: CrowniclesPacket[] = [];
+			await notifyQuestStepCompleted(response, player, {
+				questId: QUEST_IDS.SEALED_LETTER,
+				stepId: "winPvp"
+			});
+			expect(response.map(packet => (packet as QuestUpdatedPacket).quest)).toEqual([
+				{
+					questId: QUEST_IDS.SEALED_LETTER, stepsDone: 4
+				}
+			]);
+		});
+
+		it("announces nothing for a step done before the previous ones", async () => {
+			const response: CrowniclesPacket[] = [];
+			await notifyQuestStepCompleted(response, player, {
+				questId: QUEST_IDS.SEALED_LETTER,
+				stepId: "joinGuild"
+			});
+			expect(response).toEqual([]);
 		});
 
 		it("announces the step of the events that tell its story, and of no other event", async () => {

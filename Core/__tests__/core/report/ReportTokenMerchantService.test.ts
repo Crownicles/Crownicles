@@ -5,6 +5,7 @@ import type { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket
 import { ReactionCollectorTokenMerchantBuyReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorTokenMerchant";
 import { ShopConstants } from "../../../../Lib/src/constants/ShopConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import type { Player } from "../../../src/core/database/game/models/Player";
 import { LogsReadRequests } from "../../../src/core/database/logs/LogsReadRequests";
 import { openTokenMerchant } from "../../../src/core/report/ReportTokenMerchantService";
@@ -23,7 +24,8 @@ vi.mock("../../../src/app", () => ({
 vi.mock("../../../src/core/database/logs/LogsReadRequests", () => ({
 	LogsReadRequests: {
 		getAmountOfTokensBoughtByPlayerToday: vi.fn(),
-		getAmountOfTokensBoughtByPlayerThisWeek: vi.fn()
+		getAmountOfTokensBoughtByPlayerThisWeek: vi.fn(),
+		getTokenCharityCountReceivedByPlayerThisWeek: vi.fn()
 	}
 }));
 
@@ -76,6 +78,7 @@ describe("ReportTokenMerchantService", () => {
 		vi.clearAllMocks();
 		vi.mocked(LogsReadRequests.getAmountOfTokensBoughtByPlayerToday).mockResolvedValue(0);
 		vi.mocked(LogsReadRequests.getAmountOfTokensBoughtByPlayerThisWeek).mockResolvedValue(0);
+		vi.mocked(LogsReadRequests.getTokenCharityCountReceivedByPlayerThisWeek).mockResolvedValue(0);
 		vi.mocked(withLockedPlayerAndMissions).mockImplementation(async (_playerId, callback) => await callback(player as Player));
 	});
 
@@ -110,5 +113,39 @@ describe("ReportTokenMerchantService", () => {
 			.toBeLessThan(player.save.mock.invocationCallOrder[0]);
 		expect(player.save.mock.invocationCallOrder[0])
 			.toBeLessThan(player.addTokens.mock.invocationCallOrder[0]);
+	});
+
+	describe("charity", () => {
+		const brokePlayer = (tokens = 0): typeof player => ({
+			...player,
+			money: TokensConstants.MERCHANT_CHARITY_MONEY_THRESHOLD - 1000,
+			tokens,
+			addTokens: vi.fn().mockResolvedValue(undefined),
+			save: vi.fn().mockResolvedValue(undefined)
+		});
+
+		it("gifts tokens to a player with no tokens and little money", async () => {
+			const broke = brokePlayer();
+			vi.mocked(withLockedPlayerAndMissions).mockImplementation(async (_playerId, callback) => await callback(broke as Player));
+
+			await openTokenMerchant(broke as Player, {} as PacketContext, []);
+
+			expect(broke.addTokens).toHaveBeenCalledWith(expect.objectContaining({
+				amount: TokensConstants.MERCHANT_CHARITY_AMOUNT,
+				reason: NumberChangeReason.TOKEN_MERCHANT_CHARITY
+			}));
+			expect(capturedEndCallback).toBeUndefined();
+		});
+
+		it("offers the merchant instead when tokens came in before the charity is granted", async () => {
+			const seen = brokePlayer();
+			const locked = brokePlayer(3);
+			vi.mocked(withLockedPlayerAndMissions).mockImplementation(async (_playerId, callback) => await callback(locked as Player));
+
+			await openTokenMerchant(seen as Player, {} as PacketContext, []);
+
+			expect(locked.addTokens).not.toHaveBeenCalled();
+			expect(capturedEndCallback).toBeDefined();
+		});
 	});
 });
