@@ -8,8 +8,9 @@ import {
 	Potion, PotionDataController
 } from "../../../src/data/Potion";
 import {
-	ItemNature, ItemRarity
+	ItemCategory, ItemNature, ItemRarity
 } from "../../../../Lib/src/constants/ItemConstants";
+import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 
@@ -138,6 +139,14 @@ describe("Potion Data Validation", () => {
 		for (const remedy of Object.values(COOKED_REMEDIES).filter(remedy => remedy !== COOKED_REMEDIES.CRYSTAL_OINTMENT)) {
 			expect(rarityOf(remedy), remedy).toBe(ItemRarity.EPIC);
 		}
+	});
+
+	it("keeps the remedies out of the merchants met on the roads", () => {
+		const remedies = PotionDataController.instance.getAllValues().filter(potion => potion.isRemedy());
+
+		expect(remedies.length).toBeGreaterThan(0);
+		expect(remedies.every(remedy => remedy.rarity > SmallEventConstants.SHOP.MAX_RARITY)).toBe(true);
+		expect(SmallEventConstants.EPIC_ITEM_SHOP.ITEM_CATEGORIES).not.toContain(ItemCategory.POTION);
 	});
 
 	it("tells the remedy of a remedy potion in its display packet only", () => {

@@ -1,4 +1,7 @@
 import { MapLocationConstants } from "./MapLocationConstants";
+import {
+	ItemCategory, ItemRarity
+} from "./ItemConstants";
 import type { Biome } from "../types/Biome";
 
 export abstract class SmallEventConstants {
@@ -28,7 +31,10 @@ export abstract class SmallEventConstants {
 		SCAM_PROBABILITY: 0.1,
 		BASE_MULTIPLIER: 0.6,
 		SCAM_MULTIPLIER: 5,
-		RESALE_MULTIPLIER: 0.1
+		RESALE_MULTIPLIER: 0.1,
+
+		// The travelling merchant sells nothing rarer: the remedies, epic and above, are never sold
+		MAX_RARITY: ItemRarity.SPECIAL
 	};
 
 	static readonly GUILD_EXPERIENCE = {
@@ -329,6 +335,12 @@ export abstract class SmallEventConstants {
 	};
 
 	static readonly EPIC_ITEM_SHOP = {
+		// Never a potion, hence never a remedy
+		ITEM_CATEGORIES: [
+			ItemCategory.WEAPON,
+			ItemCategory.ARMOR,
+			ItemCategory.OBJECT
+		],
 		GREAT_DEAL_PROBABILITY: 0.1,
 		GREAT_DEAL_MULTIPLAYER: 3.5,
 		BASE_MULTIPLIER: 5.5,
