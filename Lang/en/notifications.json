@@ -42,7 +42,8 @@
         "gems": "Gems earned: {{count, number}} {emote:unitValues.gem}",
         "points": "Points earned: {{count, number}} {emote:unitValues.score}",
         "money": "Money earned: {{count, number}} {emote:unitValues.money}",
-        "xp": "Experience gained: {{count, number}} {emote:unitValues.xp}"
+        "xp": "Experience gained: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Tokens gained: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "No reward.",
       "nextCampaignMission": "{emote:missions.campaign} Next campaign mission",

@@ -42,7 +42,8 @@
         "gems": "Verdiente Edelsteine: {{count, number}} {emote:unitValues.gem}",
         "points": "Verdiente Punkte: {{count, number}} {emote:unitValues.score}",
         "money": "Verdientes Geld: {{count, number}} {emote:unitValues.money}",
-        "xp": "Gewonnene Erfahrung: {{count, number}} {emote:unitValues.xp}"
+        "xp": "Gewonnene Erfahrung: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Gewonnene Token: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "Keine Belohnung.",
       "nextCampaignMission": "{emote:missions.campaign} Nächste Kampagnenmission",

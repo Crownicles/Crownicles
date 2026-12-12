@@ -42,7 +42,8 @@
         "gems": "Gemmes gagnées : {{count, number}} {emote:unitValues.gem}",
         "points": "Points gagnés : {{count, number}} {emote:unitValues.score}",
         "money": "Argent gagné : {{count, number}} {emote:unitValues.money}",
-        "xp": "Expérience gagnée : {{count, number}} {emote:unitValues.xp}"
+        "xp": "Expérience gagnée : {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Jetons gagnés : {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "Aucune récompense.",
       "nextCampaignMission": "{emote:missions.campaign} Prochaine mission de campagne",
@@ -69,5 +70,28 @@
     "success": "L'export RGPD a été généré avec succès.\n\n**ID anonymisé du joueur :** `{{anonymizedId}}`\n**Fichiers générés :** {{fileCount}}\n\nLe fichier ZIP est disponible en pièce jointe.",
     "error": "Une erreur s'est produite lors de l'export RGPD : {{error}}",
     "fileName": "export_rgpd_{{anonymizedId}}.zip"
+  },
+  "royalMail": {
+    "title": "{{pseudo}}, une lettre du roi vous attend",
+    "progress": "{emote:other.royalLetter} Lettre {{letter}} sur {{letters}}",
+    "letters": {
+      "1": "Un messager aux couleurs du royaume vous tend une lettre scellée. Le roi Aubéric vous souhaite la bienvenue parmi les candidats du Concours et vous rappelle qu'une mission quotidienne attend chaque aventurier : l'accomplir chaque jour vous fait progresser plus vite.",
+      "2": "Le roi vous écrit au sujet du classement du Concours : chaque point gagné sur la route vous fait monter, et un feuillet de la Grande Chronique salue chaque semaine les meilleurs candidats.",
+      "3": "Le roi a entendu parler de vos premiers pas. Il vous conseille de visiter les boutiques et les forgerons des villes : un bon équipement fait la différence sur les routes du royaume.",
+      "4": "Dans sa quatrième lettre, le roi parle de l'arène : à partir du niveau {{fightLevel}}, les candidats peuvent s'y affronter pour gagner de la gloire.",
+      "5": "Le roi vous écrit au sujet des guildes : à partir du niveau {{guildLevel}}, rejoindre ou fonder une guilde permet de relever des défis quotidiens avec d'autres aventuriers.",
+      "6": "La sixième lettre du roi parle des compagnons de route : un familier croisé en chemin peut partager votre aventure, combattre à vos côtés et partir en expédition.",
+      "7": "La dernière lettre de la semaine porte le grand sceau royal. Le roi salue votre persévérance et annonce, une fois de plus, qu'il remettra la Couronne au champion de la fin de saison."
+    },
+    "gifts": "Le roi y joint :",
+    "gift": {
+      "tokens_one": "{{count}} jeton {emote:unitValues.token}",
+      "tokens_other": "{{count}} jetons {emote:unitValues.token}",
+      "money_one": "{{count}} pièce {emote:unitValues.money}",
+      "money_other": "{{count}} pièces {emote:unitValues.money}",
+      "gems_one": "{{count}} gemme {emote:unitValues.gem}",
+      "gems_other": "{{count}} gemmes {emote:unitValues.gem}"
+    },
+    "rank": "{emote:unitValues.score} Votre place au classement du Concours : {{rank}} sur {{rankedPlayers}}"
   }
 }

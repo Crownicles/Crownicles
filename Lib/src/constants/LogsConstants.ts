@@ -79,7 +79,10 @@ export enum NumberChangeReason {
 	BLACKSMITH_ENCHANTMENT_TRANSFER,
 
 	// King's challenge
-	KING_CHALLENGE
+	KING_CHALLENGE,
+
+	// Letters of the king during a newcomer's first week
+	ROYAL_MAIL
 }
 
 export enum ShopItemType {

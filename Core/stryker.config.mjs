@@ -36,6 +36,7 @@ export default {
 		"src/core/fights/fighter/PlayerFighter.ts",
 		"src/core/missions/MissionsController.ts",
 		"src/core/missions/interfaces/*.ts",
+		"src/core/onboarding/*.ts",
 		"src/core/report/ReportBigEventService.ts",
 		"src/core/report/ReportBlacksmithService.ts",
 		"src/core/report/ReportCityBlacksmithService.ts",

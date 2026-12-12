@@ -12,7 +12,6 @@ import {
 	CommandClassesPacketReq
 } from "../../../../Lib/src/packets/commands/CommandClassesPacket";
 import { ClassDataController } from "../../data/Class";
-import { LogsReadRequests } from "../../core/database/logs/LogsReadRequests";
 import { InventorySlots } from "../../core/database/game/models/InventorySlot";
 import {
 	EndCallback, ReactionCollectorInstance
@@ -30,8 +29,8 @@ import { crowniclesInstance } from "../../app";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
 import {
-	secondsToMilliseconds
-} from "../../../../Lib/src/utils/TimeUtils";
+	CLASS_CHOICE_MISSION, classChangeCooldownUntil
+} from "./ClassChangeCooldown";
 import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlayerAndMissionsSafe";
 import { getAiPersonalities } from "../../core/fights/AiBehaviorController";
 
@@ -62,7 +61,7 @@ export function getEndCallback(player: Player): EndCallback {
 				await lockedPlayer.changeClass(selectedClass, playerActiveObjects, response);
 				const lostDefensePersonality = lockedPlayer.forgetDefensePersonalityNotIn(getAiPersonalities(selectedClass));
 				await lockedPlayer.save();
-				await MissionsController.update(lockedPlayer, response, { missionId: "chooseClass" });
+				await MissionsController.update(lockedPlayer, response, { missionId: CLASS_CHOICE_MISSION });
 				await MissionsController.update(lockedPlayer, response, {
 					missionId: "chooseClassTier",
 					params: { tier: newClass.classGroup }
@@ -94,10 +93,10 @@ export default class ClassesCommand {
 			.filter(c => c.id !== player.class);
 		const currentClass = ClassDataController.instance.getById(player.class);
 		const currentClassGroup = currentClass!.classGroup;
-		const lastTimeThePlayerHasEditedHisClass = await LogsReadRequests.getLastTimeThePlayerHasEditedHisClass(player.keycloakId);
-		if (Date.now() - lastTimeThePlayerHasEditedHisClass.getTime() < secondsToMilliseconds(ClassConstants.TIME_BEFORE_CHANGE_CLASS[currentClassGroup])) {
+		const cooldownUntil = await classChangeCooldownUntil(player, currentClassGroup);
+		if (cooldownUntil !== null) {
 			response.push(makePacket(CommandClassesCooldownErrorPacket, {
-				timestamp: lastTimeThePlayerHasEditedHisClass.valueOf() + secondsToMilliseconds(ClassConstants.TIME_BEFORE_CHANGE_CLASS[currentClassGroup])
+				timestamp: cooldownUntil
 			}));
 			return;
 		}

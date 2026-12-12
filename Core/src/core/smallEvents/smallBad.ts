@@ -11,6 +11,8 @@ import {
 	SmallEventBadIssue,
 	SmallEventSmallBadPacket
 } from "../../../../Lib/src/packets/smallEvents/SmallEventSmallBadPacket";
+import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import { isOnboarding } from "../onboarding/OnboardingSmallEvents";
 
 export const smallEventFuncs: SmallEventFuncs = {
 	canBeExecuted: Maps.isOnContinent,
@@ -30,7 +32,10 @@ export const smallEventFuncs: SmallEventFuncs = {
 
 			default: {
 				packet.amount = RandomUtils.rangedInt(SmallEventConstants.SMALL_BAD.TIME) * 5;
-				const effect = RandomUtils.crowniclesRandom.bool(SmallEventConstants.SMALL_BAD.SLEEPING_PROBABILITY)
+
+				// A newcomer is never put to sleep: sleep cannot be shortened with tokens, unlike an occupation
+				const canSleep = !isOnboarding(await PlayerMissionsInfos.getOfPlayer(player.id));
+				const effect = canSleep && RandomUtils.crowniclesRandom.bool(SmallEventConstants.SMALL_BAD.SLEEPING_PROBABILITY)
 					? Effect.SLEEPING
 					: Effect.OCCUPIED;
 				packet.effectId = effect.id;

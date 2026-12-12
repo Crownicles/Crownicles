@@ -45,6 +45,15 @@ function getMapInformation(player: Player, destination: MapLocation, hasArrived:
 		};
 	}
 
+	// The roads leaving the king's castle have no picture of their own: show the city the newcomer is heading to
+	if (!hasArrived && departure.id === MapConstants.LOCATIONS_IDS.RECEPTION_ROOM) {
+		return {
+			name: `${language}_${destination.id}_`,
+			fallback: `en_${destination.id}_`,
+			forced: false
+		};
+	}
+
 	if (hasArrived) {
 		return {
 			name: mapLink.forcedImage && departure.attribute === MapConstants.MAP_ATTRIBUTES.HAUNTED

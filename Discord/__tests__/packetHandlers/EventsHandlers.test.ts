@@ -23,6 +23,8 @@ import { KingChallengeTierReachedPacket } from "../../../Lib/src/packets/events/
 import { QuestUpdatedPacket } from "../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { PlayerLevelUpPacket } from "../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "../../../Lib/src/packets/events/PlayerReceivePetPacket";
+import { RoyalLetterPacket } from "../../../Lib/src/packets/events/RoyalLetterPacket";
+import { FightConstants } from "../../../Lib/src/constants/FightConstants";
 import { GiveFoodToGuildPacket } from "../../../Lib/src/packets/utils/GiveFoodToGuildPacket";
 import { NoFoodSpaceInGuildPacket } from "../../../Lib/src/packets/utils/NoFoodSpaceInGuildPacket";
 import {
@@ -141,6 +143,19 @@ describe("missions", () => {
 		expect(total).toHaveLength(2);
 		expect(total[0]).toContain("150");
 		expect(total[1]).toContain("30");
+	});
+
+	it("adds the tokens of the completed missions to the total", async () => {
+		const { embed } = await postedEvent(makePacket(MissionsCompletedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			missions: [
+				completedMission(MissionType.CAMPAIGN, { tokensToWin: 4 }),
+				completedMission(MissionType.NORMAL, { moneyToWin: 50 })
+			]
+		}));
+
+		expect(embed.fields?.[0].value).toContain("+4");
+		expect(embed.fields?.at(-1)?.value.split("\n").some(line => line.includes("Jetons") && line.includes("4"))).toBe(true);
 	});
 
 	it("tells when several completed missions brought no reward", async () => {
@@ -334,6 +349,44 @@ describe("king's challenge", () => {
 		}));
 
 		expect(embed.description?.split("\n")).toHaveLength(2);
+	});
+});
+
+describe("royal letters", () => {
+	it("lists the gifts of the letter and the place of the player in the Contest", async () => {
+		const { embed } = await postedEvent(makePacket(RoyalLetterPacket, {
+			keycloakId: "Hero-keycloak-id",
+			letter: 4,
+			letters: 7,
+			tokens: 20,
+			money: 2000,
+			gems: 0,
+			rank: 12,
+			rankedPlayers: 340
+		}));
+
+		const paragraphs = embed.description?.split("\n\n") ?? [];
+		expect(paragraphs).toHaveLength(4);
+		expect(paragraphs[0]).toContain("4 sur 7");
+		expect(paragraphs[1]).toContain(`niveau ${FightConstants.REQUIRED_LEVEL}`);
+		expect(paragraphs[2].split("\n")).toHaveLength(3);
+		expect(paragraphs[3]).toContain("12 sur 340");
+	});
+
+	it("leaves out the gifts the letter does not bring and the place of an unranked player", async () => {
+		const { embed } = await postedEvent(makePacket(RoyalLetterPacket, {
+			keycloakId: "Hero-keycloak-id",
+			letter: 7,
+			letters: 7,
+			tokens: 0,
+			money: 2000,
+			gems: 5
+		}));
+
+		const paragraphs = embed.description?.split("\n\n") ?? [];
+		expect(paragraphs).toHaveLength(3);
+		expect(paragraphs[2].split("\n")).toHaveLength(3);
+		expect(paragraphs[2]).not.toContain("jeton");
 	});
 });
 
