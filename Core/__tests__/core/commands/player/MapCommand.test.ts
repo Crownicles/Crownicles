@@ -25,6 +25,7 @@ import type Player from "../../../../src/core/database/game/models/Player";
 import { LANGUAGE } from "../../../../../Lib/src/Language";
 
 const CLAIRE_DE_VILLE = { id: 23, type: "ci" };
+const BOUG_COTON = { id: 6, type: "vi" };
 
 function travelling(departureId: number, destination: { id: number; type: string } = CLAIRE_DE_VILLE): Player {
 	return {
@@ -47,9 +48,9 @@ describe("map command", () => {
 	});
 
 	it("shows the city a newcomer heads to on the road leaving the king's castle, which has no picture", async () => {
-		const map = await mapOf(travelling(MapConstants.LOCATIONS_IDS.RECEPTION_ROOM));
+		const map = await mapOf(travelling(MapConstants.LOCATIONS_IDS.RECEPTION_ROOM, BOUG_COTON));
 		expect(map.mapLink).toEqual({
-			name: `${LANGUAGE.FRENCH}_23_`, fallback: "en_23_", forced: false
+			name: `${LANGUAGE.FRENCH}_6_`, fallback: "en_6_", forced: false
 		});
 	});
 

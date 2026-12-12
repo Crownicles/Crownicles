@@ -3766,28 +3766,28 @@
       "takePet": {
         "text": "Choisir un familier.",
         "outcomes": {
-          "0": "Le roi fait amener quelques animaux et vous les présente chacun par son nom. Il vous fait promettre de bien soigner celui que vous choisissez. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
-          "1": "Un valet vous mène dans la cour, devant les animaux offerts aux invités. Vous choisissez celui qui vous plaît, et le valet vous le confie. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
+          "0": "Le roi fait amener quelques animaux et vous les présente chacun par son nom. Il vous fait promettre de bien soigner celui que vous choisissez. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
+          "1": "Un valet vous mène dans la cour, devant les animaux offerts aux invités. Vous choisissez celui qui vous plaît, et le valet vous le confie. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
         }
       },
       "takeWeapon": {
         "text": "Choisir une arme.",
         "outcomes": {
-          "0": "Un garde vous ouvre l'armurerie du château. Vous soupesez plusieurs armes et gardez la plus maniable. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
-          "1": "Le roi descend de son trône pour vous aider à choisir une arme. Vous prenez celle qu'il vous conseille : la seule qu'il soulève encore sans grimacer. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
+          "0": "Un garde vous ouvre l'armurerie du château. Vous soupesez plusieurs armes et gardez la plus maniable. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
+          "1": "Le roi descend de son trône pour vous aider à choisir une arme. Vous prenez celle qu'il vous conseille : la seule qu'il soulève encore sans grimacer. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
         }
       },
       "takeArmor": {
         "text": "Choisir une armure.",
         "outcomes": {
-          "0": "Le roi fait venir son armurier, qui vous jauge d'un coup d'œil et revient avec de quoi vous protéger. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
-          "1": "Le roi vous fait remettre de quoi vous protéger en se frottant la nuque : à l'entendre, aucune armure ne pèse autant que sa Couronne. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
+          "0": "Le roi fait venir son armurier, qui vous jauge d'un coup d'œil et revient avec de quoi vous protéger. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
+          "1": "Le roi vous fait remettre de quoi vous protéger en se frottant la nuque : à l'entendre, aucune armure ne pèse autant que sa Couronne. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous admirez un tableau si longtemps que le roi passe à l'invité suivant. Un valet vous tend une potion en guise de présent. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
-          "1": "Vous hésitez encore quand le roi s'assoupit sur son trône. Un valet vous tend une potion, puis vous fait signe de le suivre sans bruit. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
+          "0": "Vous admirez un tableau si longtemps que le roi passe à l'invité suivant. Un valet vous tend une potion en guise de présent. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
+          "1": "Vous hésitez encore quand le roi s'assoupit sur son trône. Un valet vous tend une potion, puis vous fait signe de le suivre sans bruit. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
         }
       }
     }
@@ -6370,33 +6370,33 @@
     }
   },
   "95": {
-    "text": "Le cocher vous dépose devant la Halte des Braves, la plus célèbre auberge de Claire de Ville. Vous y demandez Sir Rowan : au fond de la salle, un vieux chevalier aux tempes grises lève la main. Il lit le pli, sourit en reconnaissant l'écriture et le range sans dire qui l'a écrit. Puis il vous emmène dans la cour, vous tend une épée de bois et en prend une autre pour voir ce que vous valez.",
+    "text": "La charrette entre dans la cour de l'Auberge du Seigneur, à Boug-Coton, où un vieux chevalier désarme un jeune noble déjà couvert de poussière. Le cocher vous le désigne : c'est Sir Rowan. Il lit votre pli, sourit et le range sans un mot sur son auteur. Puis il vous tend l'épée de bois du noble, qui en profite pour s'éclipser : il veut voir votre premier réflexe pour savoir par où commencer.",
     "possibilities": {
       "strikeFirst": {
         "text": "Frapper le premier.",
         "outcomes": {
-          "0": "Vous attaquez avant qu'il ait fini de lever son épée. Rowan pare sans peine, mais il hoche la tête : vous êtes prêt dès le premier coup, comme les **Écuyers**, qui savent un peu tout faire. Il vous conseille cette voie, et vous pourrez l'adopter avec {command:classes} quand vous aurez un peu plus d'expérience. Puis il vous laisse découvrir la ville.",
-          "1": "Vous frappez le premier, mais Rowan s'écarte d'un pas, et votre élan ne s'arrête qu'au bord de l'abreuvoir. L'initiative lui plaît : il vous conseille de devenir **Écuyer**, pour apprendre à attaquer sans négliger votre défense. Vous pourrez choisir cette classe avec {command:classes} quand vous aurez un peu plus d'expérience. Il vous promet d'autres leçons sur les routes et vous laisse découvrir la ville."
+          "0": "Vous frappez avant que Rowan ait fini de lever son épée. Il pare de justesse en riant, puis vous montre comment revenir aussitôt en garde : pour lui, vous feriez un bon **Écuyer**, de ceux qui passent sans peine de l'attaque à la défense. Il vous apprendra à parer s'il vous recroise sur les routes.",
+          "1": "Vous frappez le premier, mais Rowan s'écarte d'un pas, et votre élan ne s'arrête qu'au bord de l'abreuvoir. L'initiative lui plaît : vous feriez un bon **Écuyer**, à condition de garder l'équilibre pour parer la riposte. Il vous fait refaire le geste sans vous jeter en avant, puis promet de vérifier vos progrès quand il vous croisera sur les routes."
         }
       },
       "holdGuard": {
         "text": "Tenir sa garde.",
         "outcomes": {
-          "0": "Vous levez l'épée de bois et ne bougez plus. Rowan frappe plusieurs fois sans vous faire reculer d'un pas. Il baisse son épée, satisfait : vous tenez bon, comme les **Gantés**, qui misent sur la protection et durent longtemps sur les routes. Il vous conseille cette voie, que vous pourrez adopter avec {command:classes} quand vous aurez un peu plus d'expérience. Puis il vous laisse découvrir la ville.",
-          "1": "Vous restez en garde jusqu'à ce que Rowan baisse son épée pour reprendre son souffle. Il en rit de bon cœur et vous conseille de devenir **Ganté** : votre premier réflexe est de vous protéger. Vous pourrez choisir cette classe avec {command:classes} quand vous aurez un peu plus d'expérience. Il vous promet d'autres leçons sur les routes et vous laisse découvrir la ville."
+          "0": "Vous levez l'épée de bois et tenez votre garde. Le premier coup de Rowan vous fait reculer. Il vous montre comment plier les genoux : au deuxième coup, vous tenez bon. Vous avez le réflexe d'un **Ganté**, qui mise sur sa défense pour durer. Rowan vérifiera votre garde la prochaine fois qu'il vous croisera sur les routes.",
+          "1": "Vous restez en garde. Rowan attend votre coup et vous attendez le sien : à ce train-là, l'aubergiste aura le temps d'apporter des chaises. Rowan finit par frapper en riant et vous montre comment riposter sans baisser la garde. Vous avez la patience d'un **Ganté**. S'il vous croise sur les routes, il vous fera répéter le geste."
         }
       },
       "dodge": {
         "text": "Esquiver.",
         "outcomes": {
-          "0": "Vous esquivez chaque coup d'un bond de côté, et Rowan ne vous touche pas une seule fois. Il finit par sourire : rapide et léger, vous feriez un bon **Lanceur de pierre**, de ceux qui frappent vite et de loin. Il vous conseille cette voie, que vous pourrez adopter avec {command:classes} quand vous aurez un peu plus d'expérience. Puis il vous laisse découvrir la ville.",
-          "1": "Vous reculez à chaque attaque pour rester hors de portée, et vous glissez de côté avant que Rowan vous coince contre le mur. Il vous conseille de devenir **Lanceur de pierre** : savoir garder ses distances fait la force de cette classe. Vous pourrez la choisir avec {command:classes} quand vous aurez un peu plus d'expérience. Rowan vous promet d'autres leçons sur les routes et vous laisse découvrir la ville."
+          "0": "Vous évitez le premier coup d'un pas de côté, puis le suivant. Amusé, Rowan baisse son épée : rapide comme vous l'êtes, vous feriez un bon **Lanceur de pierre**, de ceux qui frappent de loin. Il vous montre comment vous écarter sans quitter votre adversaire des yeux, et vous apprendra une autre esquive s'il vous recroise sur les routes.",
+          "1": "Vous évitez les coups de Rowan en reculant, jusqu'à vous retrouver dos au mur de l'auberge. Il baisse son épée et vous montre le côté libre : un **Lanceur de pierre** garde ses distances, mais ne se laisse pas coincer. S'il vous croise sur les routes, il vous fera refaire l'exercice."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous posez l'épée de bois sur un tonneau : un chevalier qui vous arme à peine arrivé, cela ne vous dit rien qui vaille. Rowan hausse les épaules et vous promet une leçon la prochaine fois que vous le croiserez sur les routes. Vous quittez Claire de Ville sans vous retourner.",
-          "1": "Vous restez figé, l'épée de bois à la main, sans savoir quoi en faire. Rowan attend un moment, puis vous la reprend doucement : la leçon attendra que vos routes se croisent de nouveau. Un peu gêné, vous quittez Claire de Ville."
+          "0": "Vous restez figé, l'épée de bois à la main, sans savoir quoi en faire. Rowan vous la reprend doucement : la leçon attendra que vos routes se croisent. Votre pli remis, vous quittez Boug-Coton.",
+          "1": "Vous rendez l'épée de bois à Rowan : vous avez hâte de voir du pays, pas de vous battre dans une cour d'auberge. Il en rit et vous promet sa leçon pour le jour où il vous croisera sur les routes. Vous quittez Boug-Coton."
         }
       }
     }

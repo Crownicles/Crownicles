@@ -947,7 +947,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 92 | À Ville Forte, vous poussez la porte de la Chope Sanglante, où l'air sent la bière et le tabac. Parmi les trophées de monstres qui couvrent |
 | 93 | Sur la grand-place de Claire de Ville, face à la Bourse, un jeune barde accorde son luth au milieu des passants. Pour quelques pièces, il me |
 | 94 | Sur le Chemin aux Loups, le sentier longe la Vacarme au pied d'un talus planté de hêtres. Un hurlement monte derrière vous, un autre lui rép |
-| 95 | Le cocher vous dépose devant la Halte des Braves, la plus célèbre auberge de Claire de Ville. Vous y demandez Sir Rowan : au fond de la sall |
+| 95 | La charrette entre dans la cour de l'Auberge du Seigneur, à Boug-Coton, où un vieux chevalier désarme un jeune noble déjà couvert de poussiè |
 | 96 | Un peu à l'écart de votre chemin, des claquements de bois sec vous font tourner la tête. Dans un coin tranquille, Sir Rowan entraîne une élè |
 
 ## Mini-événements (/test smallEvent <nom>)
