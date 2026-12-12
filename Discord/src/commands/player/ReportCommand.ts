@@ -144,7 +144,7 @@ type ReportResultValues = Pick<CommandReportBigEventResultRes, "money" | "health
 	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove" | "karma">>
 	& Partial<Pick<CommandReportBigEventFightResultRes, "lostScore">>;
 
-function getReportResultConditionTriplets(packet: ReportResultValues, lng: Language): ConditionTriplet[] {
+function getScoreAndMoneyTriplets(packet: ReportResultValues): ConditionTriplet[] {
 	return [
 		[
 			packet.score,
@@ -165,7 +165,12 @@ function getReportResultConditionTriplets(packet: ReportResultValues, lng: Langu
 			packet.money > 0,
 			"money",
 			{ money: packet.money }
-		],
+		]
+	];
+}
+
+function getStatsTriplets(packet: ReportResultValues, lng: Language): ConditionTriplet[] {
+	return [
 		[
 			packet.health < 0,
 			"healthLoose",
@@ -200,9 +205,15 @@ function getReportResultConditionTriplets(packet: ReportResultValues, lng: Langu
 			packet.effect?.name === Effect.OCCUPIED.id,
 			"timeLost",
 			{ timeLost: packet.effect ? minutesDisplayIntl(packet.effect.time, lng) : 0 }
-		],
+		]
+	];
+}
 
-		// The pet love and the karma never show their value, only whether they grow or shrink
+/**
+ * The pet love and the karma never show their value, only whether they grow or shrink
+ */
+function getTrendTriplets(packet: ReportResultValues): ConditionTriplet[] {
+	return [
 		[
 			(packet.petLove ?? 0) > 0,
 			"petLove",
@@ -222,15 +233,27 @@ function getReportResultConditionTriplets(packet: ReportResultValues, lng: Langu
 			(packet.karma ?? 0) < 0,
 			"karmaDown",
 			{}
-		],
-		...(packet.materials ?? []).map((material): ConditionTriplet => [
-			material.quantity !== 0,
-			material.quantity < 0 ? "materialLost" : "materialWon",
-			{
-				materialId: material.materialId,
-				quantity: Math.abs(material.quantity)
-			}
-		])
+		]
+	];
+}
+
+function getMaterialTriplets(packet: ReportResultValues): ConditionTriplet[] {
+	return (packet.materials ?? []).map((material): ConditionTriplet => [
+		material.quantity !== 0,
+		material.quantity < 0 ? "materialLost" : "materialWon",
+		{
+			materialId: material.materialId,
+			quantity: Math.abs(material.quantity)
+		}
+	]);
+}
+
+function getReportResultConditionTriplets(packet: ReportResultValues, lng: Language): ConditionTriplet[] {
+	return [
+		...getScoreAndMoneyTriplets(packet),
+		...getStatsTriplets(packet, lng),
+		...getTrendTriplets(packet),
+		...getMaterialTriplets(packet)
 	];
 }
 
