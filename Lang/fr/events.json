@@ -3793,33 +3793,33 @@
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous arrivez aux Portes du château pour vous inscrire au Concours, qui désigne celui qui recevra la Couronne. La file des candidats ne bouge plus : une charrette de tonneaux a perdu une roue sous le porche. Plus loin, sur les marches d'une petite porte de service, une jeune femme en manteau simple observe la scène.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Le roi Aubéric donnera sa Couronne au candidat le plus méritant, et vous venez tenter votre chance. Vos voyages avancent en temps réel, même quand vous n'êtes pas là. Chaque {command:report} raconte ce qui vous est arrivé en chemin, et vos exploits vous font monter au classement. Aux Portes du château, les gardes s'écartent devant une jeune femme en manteau simple, qui vous fait signe d'approcher.",
     "possibilities": {
-      "helpCarter": {
-        "text": "Aider le charretier.",
+      "follow": {
+        "text": "La suivre.",
         "outcomes": {
-          "0": "Vous aidez le charretier à soulever la charrette le temps qu'il remette sa roue. La file repart, et il vous glisse quelques pièces. La jeune femme vous rejoint et vous explique que le trajet jusqu'à la Salle de réception se fait en temps réel. Elle vous conseille {command:report} pour suivre la route et {command:missions} pour consulter les missions du roi.",
-          "1": "Le cheval de la charrette s'affole. Vous le calmez par la bride le temps que le charretier remette sa roue, et il vous remercie de quelques pièces. La jeune femme vient vous saluer et vous explique que le trajet jusqu'à la Salle de réception se fait en temps réel. Elle vous conseille {command:report} pour suivre la route et {command:missions} pour consulter les missions du roi."
+          "0": "Vous la suivez jusqu'au poste de garde. À son signe, un garde vous remet quelques pièces pour la route. La jeune femme vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent.",
+          "1": "Vous la suivez le long de la file des candidats, jusqu'à un intendant qui vous remet quelques pièces pour la route. La jeune femme vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent."
         }
       },
-      "watchLine": {
-        "text": "Observer la file.",
+      "askWho": {
+        "text": "Lui demander qui elle est.",
         "outcomes": {
-          "0": "Vous observez la file. Un vieux candidat, revenu tenter sa chance cette saison encore, vous donne une potion : il en garde toujours une de trop. La jeune femme s'arrête près de vous et vous explique que le trajet jusqu'à la Salle de réception se fait en temps réel. Elle vous conseille {command:report} pour suivre la route et {command:missions} pour consulter les missions du roi.",
-          "1": "Vous écoutez les conversations de la file, où l'on compare les routes et les auberges. Une candidate, ravie d'avoir un public, vous offre une potion pour la route. La jeune femme quitte ses marches et vous explique que le trajet jusqu'à la Salle de réception se fait en temps réel. Elle vous conseille {command:report} pour suivre la route et {command:missions} pour consulter les missions du roi."
+          "0": "Vous lui demandez qui elle est. Elle répond seulement qu'elle aide les candidats à préparer leur départ, et vous tend une potion pour la route. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent.",
+          "1": "Vous lui demandez son nom. Elle ne le donne pas, mais vous tend une potion au cas où vous en auriez besoin en chemin. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent."
         }
       },
-      "serviceDoor": {
-        "text": "Passer par la porte de service.",
+      "observe": {
+        "text": "Observer les alentours.",
         "outcomes": {
-          "0": "Vous longez la muraille jusqu'à la petite porte. Amusée, la jeune femme vous fait entrer et vous tend un objet oublié par un candidat. Elle vous explique que le trajet jusqu'à la Salle de réception se fait en temps réel. Elle vous conseille {command:report} pour suivre la route et {command:missions} pour consulter les missions du roi.",
-          "1": "La petite porte est fermée. Amusée, la jeune femme sort une clef de son manteau, vous ouvre et vous tend un objet pris dans une caisse d'affaires oubliées. Elle vous explique que le trajet jusqu'à la Salle de réception se fait en temps réel. Elle vous conseille {command:report} pour suivre la route et {command:missions} pour consulter les missions du roi."
+          "0": "Vous regardez les candidats venus de tout le royaume. Un vieux candidat vous offre un objet dont il n'a plus l'usage, et la jeune femme vous rejoint. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent.",
+          "1": "Vous observez les candidats, les uns en armure, les autres en sabots. Un marchand ambulant vous offre un petit objet en espérant vous revoir une fois riche, et la jeune femme vous rejoint. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous attendez que le passage se libère. Sous le porche, la jeune femme vient accueillir les nouveaux venus et vous explique que le trajet jusqu'à la Salle de réception se fait en temps réel. Elle vous conseille {command:report} pour suivre la route et {command:missions} pour consulter les missions du roi.",
-          "1": "Lassé d'attendre, vous vous adossez à la muraille. Quand la file repart, la jeune femme vous touche l'épaule et vous explique que le trajet jusqu'à la Salle de réception se fait en temps réel. Elle vous conseille {command:report} pour suivre la route et {command:missions} pour consulter les missions du roi."
+          "0": "Vous hésitez au milieu de la foule des candidats, et la jeune femme finit par venir vous chercher. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent.",
+          "1": "Vous restez à contempler l'épaisse muraille, qui semble pouvoir résister à toutes les attaques. La jeune femme vous tire de votre rêverie. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent."
         }
       }
     }

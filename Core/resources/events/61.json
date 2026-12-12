@@ -1,16 +1,16 @@
 {
   "possibilities": {
-    "helpCarter": {
+    "follow": {
       "outcomes": {
         "0": {
           "money": 100
         },
         "1": {
-          "money": 80
+          "money": 100
         }
       }
     },
-    "watchLine": {
+    "askWho": {
       "outcomes": {
         "0": {
           "randomItem": {
@@ -32,7 +32,7 @@
         }
       }
     },
-    "serviceDoor": {
+    "observe": {
       "outcomes": {
         "0": {
           "randomItem": {
