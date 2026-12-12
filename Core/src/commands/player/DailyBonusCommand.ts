@@ -42,6 +42,7 @@ import {
 import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { withLockedEntitiesSafe } from "../../core/utils/withLockedEntitiesSafe";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Check if the active object is wrong for the daily bonus
@@ -211,6 +212,7 @@ export default class DailyBonusCommand {
 	 * @param context
 	 */
 	@commandRequires(CommandDailyBonusPacketReq, {
+		action: BLOCKABLE_ACTIONS.SIMPLE_GESTURES,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		notBlocked: true,
 		whereAllowed: [WhereAllowed.CONTINENT]

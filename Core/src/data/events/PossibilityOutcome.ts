@@ -38,6 +38,7 @@ import { EventTraces } from "./EventTraces";
 import { reportExperience } from "../../core/onboarding/OnboardingExperience";
 import { cureAffectionUnderLock } from "../../core/alterations/PlayerAlterations";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { tellFallenAffection } from "../../core/alterations/AffectionSheet";
 
 // Tag of the outcomes offering a feast, which cures like a meal
 const BIG_FEAST_TAG = "bigFeast";
@@ -92,7 +93,7 @@ async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Playe
 	return 0;
 }
 
-async function applyOutcomeEffect(outcome: PossibilityOutcome, player: Player): Promise<{
+async function applyOutcomeEffect(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<{
 	name: string;
 	time: number;
 } | undefined> {
@@ -102,6 +103,7 @@ async function applyOutcomeEffect(outcome: PossibilityOutcome, player: Player): 
 		effect,
 		NumberChangeReason.BIG_EVENT
 	);
+	await tellFallenAffection(player, effect, response);
 
 	if (outcome.effect) {
 		return {
@@ -411,7 +413,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	const energy = applyOutcomeEnergy(possibilityOutcome.outcome[1], player, playerActiveObjects);
 
 	// Effect + lost time
-	const effect = await applyOutcomeEffect(possibilityOutcome.outcome[1], player);
+	const effect = await applyOutcomeEffect(possibilityOutcome.outcome[1], player, response);
 
 	// Bed and feast
 	await applyOutcomeRemediesUnderLock(possibilityOutcome.outcome[1], player, response);

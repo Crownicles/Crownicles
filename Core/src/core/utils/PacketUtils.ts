@@ -9,6 +9,7 @@ import { NotificationsSerializedPacket } from "../../../../Lib/src/packets/notif
 import { PlayerDeathPacket } from "../../../../Lib/src/packets/events/PlayerDeathPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { ALTERATION_END_CAUSES } from "../../../../Lib/src/constants/AlterationConstants";
 import { MqttTopicUtils } from "../../../../Lib/src/utils/MqttTopicUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
@@ -50,8 +51,9 @@ export abstract class PacketUtils {
 	}
 
 	/**
-	 * Packets explaining what an action did to the alterations of the player: they are pushed while the action runs,
-	 * but read after its message. A natural end keeps its place, at the start of the report or after the event that
+	 * Packets explaining what an action did to the alterations of the player (an end by a cure, the share of an
+	 * affection in a health change, the sheet of an affection that fell): they are pushed while the action runs, but
+	 * read after its message. A natural end keeps its place, at the start of the report or after the event that
 	 * ended it
 	 * @param packet
 	 */
@@ -59,7 +61,7 @@ export abstract class PacketUtils {
 		if (packet instanceof PlayerAlterationEndedPacket) {
 			return packet.cause !== ALTERATION_END_CAUSES.NATURAL;
 		}
-		return packet instanceof PlayerHealthAffectedPacket;
+		return packet instanceof PlayerHealthAffectedPacket || packet instanceof PlayerAffectionFallenPacket;
 	}
 
 	/**

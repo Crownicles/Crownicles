@@ -16,11 +16,12 @@ import { GuildLevelUpPacket } from "../../../../Lib/src/packets/events/GuildLeve
 import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "../../../../Lib/src/packets/events/MissionsExpiredPacket";
 import { PlayerDeathPacket } from "../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
 import {
-	buildAlterationEndedDescription, formatHealthShare
+	buildAlterationEndedDescription, formatAffectionSheet, formatHealthShare
 } from "../../utils/AlterationDisplayUtils";
 import { PlayerLeavePveIslandPacket } from "../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "../../../../Lib/src/packets/events/PlayerLevelUpPacket";
@@ -463,6 +464,27 @@ export default class EventsHandlers {
 
 		await interaction.channel.send({
 			embeds: [embed.setDescription(buildAlterationEndedDescription(packet, lng))]
+		});
+	}
+
+	@packetHandler(PlayerAffectionFallenPacket)
+	async playerAffectionFallen(context: PacketContext, packet: PlayerAffectionFallenPacket): Promise<void> {
+		const interaction = context.discord ? DiscordCache.getInteraction(context.discord.interaction) : null;
+		if (!interaction) {
+			return;
+		}
+
+		const lng = interaction.userLanguage;
+		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "affection fallen", pseudo => i18n.t("models:alterations.fallen.title", {
+			lng,
+			pseudo
+		}));
+		if (!embed) {
+			return;
+		}
+
+		await interaction.channel.send({
+			embeds: [embed.setDescription(formatAffectionSheet(packet.sheet, lng))]
 		});
 	}
 

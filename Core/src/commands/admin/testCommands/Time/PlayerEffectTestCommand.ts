@@ -4,6 +4,7 @@ import {
 } from "../../../../core/CommandsTest";
 import { TravelTime } from "../../../../core/maps/TravelTime";
 import { Effect } from "../../../../../../Lib/src/types/Effect";
+import { tellFallenAffection } from "../../../../core/alterations/AffectionSheet";
 
 const effects = Array.from(Effect.getAll()).filter(value => [
 	Effect.NOT_STARTED,
@@ -27,7 +28,7 @@ export const commandInfo: ITestCommand = {
 /**
  * Set the effect of the player
  */
-const playerEffectTestCommand: ExecuteTestCommandLike = async (player, args) => {
+const playerEffectTestCommand: ExecuteTestCommandLike = async (player, args, response) => {
 	const effect = Effect.getById(args[0]);
 	if (!effect) {
 		throw new Error("Effet inconnu !");
@@ -46,6 +47,7 @@ const playerEffectTestCommand: ExecuteTestCommandLike = async (player, args) => 
 	}
 	await TravelTime.applyEffect(player, effect, 0, new Date(), NumberChangeReason.TEST);
 	await player.save();
+	await tellFallenAffection(player, effect, response);
 	return `Vous avez maintenant l'effet ${effect.id} !`;
 };
 

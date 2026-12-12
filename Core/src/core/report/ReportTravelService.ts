@@ -18,6 +18,7 @@ import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects
 import { CityDataController } from "../../data/City";
 import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
 import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstants";
+import { buildAffectionSheet } from "../alterations/AffectionSheet";
 
 /**
  * Token cost calculation result
@@ -184,17 +185,11 @@ function buildTokenData(
 }
 
 /**
- * The affection of the player while it lasts, with its normal end
+ * The sheet of the affection of the player, told at the head of the report, when they have one
  */
-function buildAffectionData(player: Player, date: Date): CommandReportTravelSummaryRes["affection"] {
-	const affection = player.getAffection(date);
-	if (!affection) {
-		return undefined;
-	}
-	return {
-		id: affection.id,
-		endTime: player.affectionEndDate?.valueOf() ?? date.valueOf()
-	};
+async function affectionSheetField(player: Player, date: Date): Promise<Pick<CommandReportTravelSummaryRes, "affectionSheet">> {
+	const affectionSheet = await buildAffectionSheet(player, date);
+	return affectionSheet ? { affectionSheet } : {};
 }
 
 function isStationaryInCity(player: Player): boolean {
@@ -245,7 +240,7 @@ export async function sendTravelPath(
 		},
 		isOnBoat: travelSummaryData.isOnBoat,
 		tokens: buildTokenData(tokenCostResult, player),
-		affection: buildAffectionData(player, date),
+		...await affectionSheetField(player, date),
 		isInCity: isStationaryInCity(player)
 	}));
 }

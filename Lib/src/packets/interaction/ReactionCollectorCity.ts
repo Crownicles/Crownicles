@@ -32,6 +32,8 @@ import { DisenchantableItem } from "../../types/DisenchantableItem";
 import { EnchantmentCost } from "../../types/ItemEnchantment";
 import { EnchantmentTransferSource } from "../../types/EnchantmentTransfer";
 import { MapLocationType } from "../../constants/MapLocationConstants";
+import { AffectionSheet } from "../../types/AffectionSheet";
+import { AffectionRefusal } from "../../types/AlterationTypes";
 
 /**
  * Mernil's next stop: the city where he will be tomorrow and the enchantment he will offer there
@@ -69,6 +71,19 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 	 * Points the player is guaranteed to receive when leaving the city, the random bonus being drawn on exit
 	 */
 	minimumCityStayScore?: number;
+
+	/**
+	 * The sheet of the affection of the player, shown at the head of the city and in « Se soigner »
+	 */
+	affectionSheet?: AffectionSheet;
+
+	/**
+	 * The affection refusing the purchases at the notary, and why. Paying a debt or claiming a rent stay possible
+	 */
+	notaryPurchaseRefusal?: {
+		affectionId: string;
+		refusal: AffectionRefusal;
+	};
 
 	inns?: {
 		innId: string;
@@ -186,7 +201,7 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 				/** Total garden plots available */
 				totalPlots: number;
 
-				/** Garden access level — full UI vs harvest-only when accessing remotely with talisman */
+				/** Garden access level — full UI, harvest-only when accessing remotely with talisman, or view-only when out of action */
 				accessMode: GardenAccessMode;
 
 				/** Watering state: unix-ms when watering becomes available again (null = available now) */
@@ -792,8 +807,10 @@ export class ReactionCollectorCity extends ReactionCollector {
 			type: string; data: ReactionCollectorReaction;
 		}[] = [];
 
-		// Harvest reaction (always available if garden exists)
-		reactions.push(this.buildReaction(ReactionCollectorGardenHarvestReaction, {}));
+		// Harvest reaction (available if the garden exists, unless the player can only look at it)
+		if (garden.accessMode !== GardenAccessMode.VIEW_ONLY) {
+			reactions.push(this.buildReaction(ReactionCollectorGardenHarvestReaction, {}));
+		}
 
 		// Water reaction only when the player is physically in their home (full access)
 		if (garden.accessMode === GardenAccessMode.FULL) {

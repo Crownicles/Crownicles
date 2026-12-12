@@ -31,6 +31,7 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { BlessingManager } from "../../core/blessings/BlessingManager";
 import { MissionsController } from "../../core/missions/MissionsController";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Get the money the player receives when selling the item of the given slot, money blessing included
@@ -109,9 +110,10 @@ function getEndCallback(player: Player) {
 
 export default class SellCommand {
 	@commandRequires(CommandSellPacketReq, {
+		action: BLOCKABLE_ACTIONS.SIMPLE_GESTURES,
 		notBlocked: true,
 		whereAllowed: [WhereAllowed.CONTINENT],
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD_OR_JAILED
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandSellPacketReq, context: PacketContext): Promise<void> {
 		const invSlots = await InventorySlots.getOfPlayer(player.id);

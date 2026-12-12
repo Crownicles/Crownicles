@@ -22,6 +22,7 @@ import { WitchActionOutcomeType } from "../../../../Lib/src/types/WitchActionOut
 import { ReactionCollectorWitchReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorWitch";
 import { SmallEventWitchResultPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventWitchPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import {
 	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, react, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
@@ -182,8 +183,9 @@ describe("witch small event", () => {
 		expect(RecipeDiscoveryService.discoverWitchRecipe).toHaveBeenCalledWith(expect.anything(), ItemNature.NONE);
 	});
 
-	it("applies the effect of the ingredient and its missions", async () => {
+	it("applies the effect of the ingredient and its missions, and tells the sheet of the affection that fell", async () => {
 		const player = createTestPlayer();
+		player.getAffection.mockReturnValue(Effect.DRUNK);
 		mockDraws(WitchActionOutcomeType.EFFECT);
 
 		const response = await chooseIngredient(player, "beer");
@@ -191,6 +193,10 @@ describe("witch small event", () => {
 		expect(applyEffect).toHaveBeenCalledWith(player, Effect.DRUNK, undefined, expect.any(Date), expect.anything());
 		expect(packetOf(response, SmallEventWitchResultPacket)).toMatchObject({
 			outcome: WitchActionOutcomeType.EFFECT, effectId: Effect.DRUNK.id
+		});
+		expect(packetOf(response, PlayerAffectionFallenPacket).sheet).toMatchObject({
+			affectionId: Effect.DRUNK.id,
+			effects: ["randomBigEventChoiceChance", "impairedJudgement"]
 		});
 		expect(missionUpdate).toHaveBeenCalledWith(player, response, {
 			missionId: "drinkAlcohol", params: { tags: ["drinkAlcohol"] }

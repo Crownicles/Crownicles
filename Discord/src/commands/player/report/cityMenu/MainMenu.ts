@@ -39,6 +39,7 @@ import {
 import {
 	CityCollectorHandlerParams, CityMenuParams, ManageHomeData
 } from "../ReportCityMenuTypes";
+import { addAffectionSection } from "./HealMenu";
 
 type MainMenuCollectorParams = Omit<CityMenuParams, "pseudo">;
 
@@ -337,6 +338,7 @@ function addExitStayButtons(container: ContainerBuilder, packet: ReactionCollect
 }
 
 const MAIN_MENU_NAVIGATION_TARGETS = new Set<string>([
+	ReportCityMenuIds.HEAL_MENU,
 	ReportCityMenuIds.ENCHANTER_MENU,
 	ReportCityMenuIds.BOSS_ARCHIVIST_MENU,
 	HomeMenuIds.HOME_MENU,
@@ -488,6 +490,7 @@ export function getMainMenu(params: CityMenuParams): CrowniclesNestedMenu {
 	);
 
 	addDescriptionSection(container, data, lng);
+	addAffectionSection(container, data, lng);
 	addHomeSection(container, data, lng);
 	addServicesSection(container, data, lng);
 	addShopsSection(container, data, lng);

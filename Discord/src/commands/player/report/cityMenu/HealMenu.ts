@@ -1,0 +1,151 @@
+import {
+	ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder, Message,
+	SeparatorBuilder,
+	SeparatorSpacingSize,
+	TextDisplayBuilder
+} from "discord.js";
+import { ReactionCollectorCityData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
+import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
+import { REMEDY_SOURCES } from "../../../../../../Lib/src/constants/AffectionSheetConstants";
+import { Language } from "../../../../../../Lib/src/Language";
+import { StringUtils } from "../../../../utils/StringUtils";
+import {
+	CrowniclesNestedMenu,
+	CrowniclesNestedMenuCollector,
+	CrowniclesNestedMenus
+} from "../../../../messages/CrowniclesNestedMenus";
+import i18n from "../../../../translations/i18n";
+import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
+import {
+	addCitySection,
+	createCityCollector,
+	createStayInCityButton,
+	handleStayInCityInteraction
+} from "../ReportCityMenu";
+import {
+	ReportCityButtonStyles, ReportCityMenuIds
+} from "../ReportCityMenuConstants";
+import {
+	CityCollectorHandlerParams, CityMenuParams
+} from "../ReportCityMenuTypes";
+import {
+	formatAffectionHeadline, formatAffectionSheet
+} from "../../../../utils/AlterationDisplayUtils";
+
+/**
+ * Whether a remedy of the affection waits at the inn of this city, so that « Se soigner » leads there
+ */
+function isHealedAtCityInn(data: ReactionCollectorCityData): boolean {
+	return Boolean(data.affectionSheet?.remedies.some(remedy => remedy.source === REMEDY_SOURCES.CITY_INN));
+}
+
+function addInnShortcuts(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
+	if (!isHealedAtCityInn(data)) {
+		return;
+	}
+	for (const inn of data.inns ?? []) {
+		addCitySection({
+			container,
+			emote: CrowniclesIcons.city.inn,
+			title: i18n.t("commands:report.city.reactions.inn.label", {
+				lng, innId: inn.innId
+			}),
+			customId: `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}${inn.innId}`,
+			buttonLabel: i18n.t("commands:report.city.heal.goToInn", { lng }),
+			buttonStyle: ReportCityButtonStyles.NAVIGATE
+		});
+	}
+}
+
+function addHealNavigation(container: ContainerBuilder, lng: Language): void {
+	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
+	container.addActionRowComponents(
+		new ActionRowBuilder<ButtonBuilder>().addComponents(
+			new ButtonBuilder()
+				.setCustomId(ReportCityMenuIds.BACK_TO_CITY)
+				.setLabel(i18n.t("commands:report.city.buttons.backToCity", { lng }))
+				.setEmoji(CrowniclesIcons.city.exit)
+				.setStyle(ButtonStyle.Secondary),
+			createStayInCityButton(lng)
+		)
+	);
+}
+
+async function handleHealMenuInteraction(params: CityCollectorHandlerParams): Promise<void> {
+	const {
+		selectedValue, buttonInteraction, nestedMenus, context, packet
+	} = params;
+	await DiscordCollectorUtils.deferUpdate(buttonInteraction);
+	if (selectedValue.startsWith(ReportCityMenuIds.MAIN_MENU_INN_PREFIX)) {
+		const innId = selectedValue.replace(ReportCityMenuIds.MAIN_MENU_INN_PREFIX, "");
+		await nestedMenus.changeMenu(`${ReportCityMenuIds.INN_PREFIX}${innId}`);
+		return;
+	}
+	if (selectedValue === ReportCityMenuIds.BACK_TO_CITY) {
+		await nestedMenus.changeToMainMenu();
+		return;
+	}
+	if (selectedValue === ReportCityMenuIds.STAY_IN_CITY) {
+		handleStayInCityInteraction(packet, context, buttonInteraction);
+	}
+}
+
+function createHealMenuCollector(params: CityMenuParams): (nestedMenus: CrowniclesNestedMenus, message: Message) => CrowniclesNestedMenuCollector {
+	const {
+		context, interaction, packet, collectorTime
+	} = params;
+	return createCityCollector(interaction, collectorTime, async (customId, buttonInteraction, nestedMenus) => {
+		await handleHealMenuInteraction({
+			selectedValue: customId, buttonInteraction, nestedMenus, context, packet
+		});
+	});
+}
+
+/**
+ * « Se soigner » of the city: the sheet of the affection with where to find each remedy, and the way to the inn when a
+ * remedy waits there
+ * @param params
+ */
+export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
+	const data = params.packet.data.data as ReactionCollectorCityData;
+	const lng = params.interaction.userLanguage;
+	const container = new ContainerBuilder();
+
+	container.addTextDisplayComponents(
+		new TextDisplayBuilder().setContent(StringUtils.joinParagraphs([
+			StringUtils.formatHeader(i18n.t("commands:report.city.heal.title", {
+				lng, pseudo: params.pseudo
+			})),
+			data.affectionSheet ? formatAffectionSheet(data.affectionSheet, lng) : i18n.t("commands:report.city.heal.noAffection", { lng })
+		]))
+	);
+	addInnShortcuts(container, data, lng);
+	addHealNavigation(container, lng);
+
+	return {
+		containers: [container],
+		createCollector: createHealMenuCollector(params)
+	};
+}
+
+/**
+ * The head of the city when the player has an affection: its sheet in one line, and the way to « Se soigner »
+ * @param container
+ * @param data
+ * @param lng
+ */
+export function addAffectionSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
+	if (!data.affectionSheet) {
+		return;
+	}
+	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
+	addCitySection({
+		container,
+		emote: CrowniclesIcons.affectionSheet.heal,
+		title: i18n.t("commands:report.city.heal.label", { lng }),
+		description: formatAffectionHeadline(data.affectionSheet, lng),
+		customId: ReportCityMenuIds.HEAL_MENU,
+		buttonLabel: i18n.t("commands:report.city.heal.button", { lng }),
+		buttonStyle: ReportCityButtonStyles.NAVIGATE
+	});
+}

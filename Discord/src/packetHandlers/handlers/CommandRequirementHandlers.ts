@@ -16,6 +16,12 @@ import { RequirementOracleNotMetPacket } from "../../../../Lib/src/packets/comma
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
+import {
+	buildExitButtonsRow, collectExitButtons
+} from "../../utils/AlterationExitButtons";
+import { formatAffectionSheet } from "../../utils/AlterationDisplayUtils";
+import { StringUtils } from "../../utils/StringUtils";
+import { Language } from "../../../../Lib/src/Language";
 
 /**
  * Interaction answered with an effect error, and whether its deferred reply belongs to that answer and can be replaced
@@ -24,6 +30,26 @@ type EffectReplyTarget = {
 	interaction: CrowniclesInteraction | null;
 	ownsDeferredReply: boolean;
 };
+
+/**
+ * Why an alteration refuses the command: the sentence of the affection refusing it, with its sheet telling how to cure
+ * it, or the activity and its remaining time
+ * @param packet
+ * @param alterationDescription - The activity or the state and its remaining time
+ * @param lng
+ */
+export function buildRefusalDescription(packet: RequirementEffectPacket, alterationDescription: string, lng: Language): string {
+	if (!packet.affectionRefusal) {
+		return alterationDescription;
+	}
+	return StringUtils.joinParagraphs([
+		i18n.t(`error:alterationRefusals.${packet.affectionRefusal.flag}.${packet.affectionRefusal.action}`, {
+			lng,
+			affectionId: packet.currentEffectId
+		}),
+		packet.affectionSheet ? formatAffectionSheet(packet.affectionSheet, lng) : null
+	]);
+}
 
 export default class CommandRequirementHandlers {
 	/**
@@ -76,14 +102,21 @@ export default class CommandRequirementHandlers {
 		if (!interaction) {
 			return;
 		}
-		await replyEphemerally(interaction, {
+		const exitsRow = buildExitButtonsRow(packet.exits, lng);
+		const message = await replyEphemerally(interaction, {
 			embeds: [
 				new CrowniclesEmbed()
 					.setErrorColor()
 					.formatAuthor(effectsText.title, MessagesUtils.getClickUser(context) ?? interaction.user)
-					.setDescription(effectsText.description)
-			]
+					.setDescription(buildRefusalDescription(packet, effectsText.description, lng))
+			],
+			...exitsRow ? { components: [exitsRow] } : {}
 		}, ownsDeferredReply);
+		if (message && exitsRow) {
+			collectExitButtons(message, exitsRow, {
+				context, lng
+			});
+		}
 	}
 
 	@packetHandler(RequirementGuildNeededPacket)

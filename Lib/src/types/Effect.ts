@@ -11,6 +11,12 @@ import {
 	COOKED_REMEDIES
 } from "../constants/AlterationConstants";
 import { AffectionEffects } from "./AlterationTypes";
+import {
+	ACTIVITY_FAMILIES, ActivityFamily, AffectionBlockingFlag, BlockableAction
+} from "../constants/AlterationBlockingConstants";
+import {
+	familyRefuses, getRefusingFlag
+} from "../utils/AlterationBlockingUtils";
 
 const effects = new Map<string, Effect>();
 
@@ -28,6 +34,9 @@ type EffectDefinition = {
 
 	// Affections only: what cures the affection besides its natural end
 	remedies?: readonly AlterationRemedy[];
+
+	// Activities only: what the character can still do during the activity (see ACTIVITY_FAMILY_BLOCKS)
+	family?: ActivityFamily;
 
 	// Activities only: how to leave the activity before its natural end
 	exits?: readonly ActivityExit[];
@@ -54,6 +63,7 @@ export class Effect {
 	public static readonly SLEEPING = new Effect("sleeping", ":sleeping:", 180, {
 		slot: ALTERATION_SLOTS.ACTIVITY,
 		announcesEnd: true,
+		family: ACTIVITY_FAMILIES.ASLEEP,
 		exits: [ACTIVITY_EXITS.GUILD_BONUS],
 		naturalEndRemedy: ALTERATION_REMEDIES.SLEEP,
 		healthRatioPerHour: AlterationConstants.SLEEP_HEALTH_RATIO_PER_HOUR
@@ -87,6 +97,7 @@ export class Effect {
 	public static readonly FEET_HURT = new Effect("feetHurt", ":foot:", 110, {
 		slot: ALTERATION_SLOTS.ACTIVITY,
 		announcesEnd: false,
+		family: ACTIVITY_FAMILIES.BUSY,
 		exits: [
 			ACTIVITY_EXITS.TOKENS,
 			ACTIVITY_EXITS.TIME_POTION,
@@ -111,6 +122,7 @@ export class Effect {
 	public static readonly JAILED = new Effect("jailed", ":lock:", 1440, {
 		slot: ALTERATION_SLOTS.ACTIVITY,
 		announcesEnd: true,
+		family: ACTIVITY_FAMILIES.LOCKED_UP,
 		exits: [ACTIVITY_EXITS.UNLOCK]
 	});
 
@@ -127,6 +139,7 @@ export class Effect {
 	public static readonly OCCUPIED = new Effect("occupied", ":clock2:", 0, {
 		slot: ALTERATION_SLOTS.ACTIVITY,
 		announcesEnd: false,
+		family: ACTIVITY_FAMILIES.BUSY,
 		exits: [
 			ACTIVITY_EXITS.TOKENS,
 			ACTIVITY_EXITS.TIME_POTION,
@@ -175,12 +188,14 @@ export class Effect {
 	public static readonly FISHED = new Effect("fished", ":fish:", 5, {
 		slot: ALTERATION_SLOTS.ACTIVITY,
 		announcesEnd: false,
+		family: ACTIVITY_FAMILIES.BUSY,
 		exits: [ACTIVITY_EXITS.TOKENS, ACTIVITY_EXITS.GUILD_BONUS]
 	});
 
 	public static readonly WORKING = new Effect("working", ":man_mechanic:", 75, {
 		slot: ALTERATION_SLOTS.ACTIVITY,
 		announcesEnd: false,
+		family: ACTIVITY_FAMILIES.BUSY,
 		exits: [
 			ACTIVITY_EXITS.TOKENS,
 			ACTIVITY_EXITS.TIME_POTION,
@@ -294,6 +309,28 @@ export class Effect {
 	 */
 	allowsExit(exit: ActivityExit): boolean {
 		return this.exits.includes(exit);
+	}
+
+	/**
+	 * Family of the activity: what the character can still do during it. Undefined for a state or an affection
+	 */
+	get family(): ActivityFamily | undefined {
+		return this.definition.family;
+	}
+
+	/**
+	 * The flag of the affection refusing the action, null when it lets the action through (and for any other alteration)
+	 */
+	getRefusingFlag(action: BlockableAction): AffectionBlockingFlag | null {
+		return getRefusingFlag(this.effects, action);
+	}
+
+	/**
+	 * Whether this alteration refuses the action: an activity by its family, an affection by the flags of its effects.
+	 * The states (not started, dead) refuse what each command declares, not by action
+	 */
+	refuses(action: BlockableAction): boolean {
+		return familyRefuses(this.family, action) || this.getRefusingFlag(action) !== null;
 	}
 
 	/**

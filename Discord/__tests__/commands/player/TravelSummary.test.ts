@@ -27,6 +27,9 @@ import {
 	CommandReportTravelSummaryRes, CommandReportUseTokensPacketReq
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { REMEDY_SOURCES } from "../../../../Lib/src/constants/AffectionSheetConstants";
 import {
 	fakeCollectorMessage, wait
 } from "../../bot/fakeCollectorMessage";
@@ -122,11 +125,24 @@ describe("reportTravelSummary", () => {
 		expect(collectors[0].ended).toBe(true);
 	});
 
+	function affectionSheet(affectionId: string, endIn: number): AffectionSheet {
+		return {
+			affectionId,
+			endTime: Date.now() + endIn,
+			effects: ["fragile"],
+			remedies: [
+				{
+					remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.ANY_INN
+				}
+			]
+		};
+	}
+
 	it.each([
 		["hurt", 90 * 60_000, "encore"],
 		["hurt", -60_000, "jusqu'à la fin du prochain évènement"],
 		["lost", -60_000, "jusqu'au prochain choix de destination"]
-	])("shows the affection %s of the player and how long it lasts", async (id, endIn, expected) => {
+	])("shows the affection %s of the player, how long it lasts and its remedies", async (id, endIn, expected) => {
 		let shownEmbed: { toJSON: () => { fields?: { name: string; value: string }[] } } | undefined;
 		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
 			userLanguage: "fr",
@@ -139,12 +155,37 @@ describe("reportTravelSummary", () => {
 
 		await reportTravelSummary({
 			...travelSummaryWithTokens(),
-			affection: {
-				id, endTime: Date.now() + endIn
-			}
-		} as CommandReportTravelSummaryRes, context);
+			affectionSheet: affectionSheet(id, endIn)
+		}, context);
 
 		const affectionField = shownEmbed?.toJSON().fields?.find(field => field.name === "Affection :");
 		expect(affectionField?.value).toContain(expected);
+		expect(affectionField?.value).toContain("Remèdes : 🛏️ Lit");
+	});
+
+	it("opens « Se soigner » with where to find each remedy, and keeps the other buttons usable", async () => {
+		const collectors: ReactionCollector[] = [];
+		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
+			userLanguage: "fr",
+			user,
+			editReply: (): Promise<unknown> => Promise.resolve(fakeCollectorMessage(collectors))
+		} as never);
+		await reportTravelSummary({
+			...travelSummaryWithTokens(),
+			affectionSheet: affectionSheet("hurt", 90 * 60_000)
+		}, context);
+
+		const reply = vi.fn().mockResolvedValue(undefined);
+		collectors[0].emit("collect", {
+			user, customId: "heal", reply
+		}, user);
+		await wait(0);
+
+		const sheet = (reply.mock.calls[0][0] as { embeds: { toJSON: () => { description: string } }[] }).embeds[0].toJSON().description;
+		expect(sheet).toContain("Vous perdez davantage de vie.");
+		expect(sheet).toContain("**Lit** : à l'auberge d'une ville ou dans votre maison");
+		expect(sheet).toContain("**Fin naturelle** : dans");
+		expect(PacketUtils.sendPacketToBackend).not.toHaveBeenCalled();
+		expect(collectors[0].ended).toBe(false);
 	});
 });

@@ -1594,6 +1594,14 @@
         "menuTitle": "{{pseudo}}, ravitaillement de {{guildName}}",
         "menuDescription": "{emote:city.guildDomain.shop} Un marchand itinérant propose de la nourriture pour familiers, réglée sur la trésorerie de votre guilde.\n\n{emote:unitValues.money} **Votre argent** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Trésorerie de la guilde** : {{treasury, number}} {emote:unitValues.money}",
         "leaveShop": "Quitter le marchand"
+      },
+      "heal": {
+        "label": "Se soigner",
+        "description": "Les remèdes de votre affection, et où les trouver.",
+        "button": "Voir les remèdes",
+        "title": "{{pseudo}}, se soigner",
+        "goToInn": "Aller à l'auberge",
+        "noAffection": "{emote:effects.none} Vous ne souffrez plus de rien."
       }
     },
     "tokenMerchantButton": "Acheter des jetons",
@@ -1642,7 +1650,9 @@
     "randomMap_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heure**.",
     "randomMap_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heures**.",
     "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
-    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**."
+    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
+    "healButton": "Se soigner",
+    "healTitle": "{{pseudo}}, se soigner"
   },
   "update": {
     "description": "La version actuelle du noyau du bot est la **{{coreVersion}}**. Celle du module Discord est la **{{discordModuleVersion}}**.\n\nToutes les informations concernant les mises à jour sont disponibles ici :\nhttps://guide.crownicles.com/lore/historique-des-mises-a-jour",
@@ -1668,7 +1678,8 @@
       "noHome": "Vous n'avez pas encore de chez-vous, et donc aucun jardin à entretenir. Trouvez-vous d'abord une demeure dans l'une des villes du monde avant de songer à cultiver quoi que ce soit.",
       "noGarden": "Votre demeure actuelle ne dispose pas encore d'un coin de terre cultivable. Améliorez-la pour pouvoir un jour y faire pousser vos propres plantes.",
       "noTalisman": "Vous êtes bien loin de votre jardin, et sans le Cœur Sylvestre vous ne pouvez pas y accéder à distance. Ce talisman est en vente chez l'Herboriste à Coco Village."
-    }
+    },
+    "viewOnly": "Dans votre état, vous ne pouvez que regarder votre jardin."
   },
   "petFree": {
     "title": "{{pseudo}}, libération d'un familier",

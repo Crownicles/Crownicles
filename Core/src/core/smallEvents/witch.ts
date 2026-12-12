@@ -98,7 +98,7 @@ async function givePotion(context: PacketContext, player: Player, potionToGive: 
  */
 async function applyOutcome(outcome: WitchActionOutcomeType, selectedEvent: WitchAction, context: PacketContext, player: Player, response: CrowniclesPacket[]): Promise<RecipeDisplayInfo | undefined> {
 	if (selectedEvent.forceEffect || outcome === WitchActionOutcomeType.EFFECT) {
-		await selectedEvent.giveEffect(player);
+		await selectedEvent.giveEffect(player, response);
 	}
 	if (outcome === WitchActionOutcomeType.LIFE_LOSS) {
 		await player.addHealth({
@@ -162,7 +162,7 @@ async function runWitchEndCallbackUnderLock(
 	// There is a chance that the player will get a no effect potion, no matter what he chose
 	if (RandomUtils.crowniclesRandom.bool(SmallEventConstants.WITCH.NO_EFFECT_CHANCE)) {
 		if (selectedEvent.forceEffect) {
-			await selectedEvent.giveEffect(player);
+			await selectedEvent.giveEffect(player, response);
 		}
 		resultPacket.outcome = WitchActionOutcomeType.POTION;
 

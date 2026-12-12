@@ -25,6 +25,9 @@ export const ReportCityMenuIds = {
 	/** Castle archivist who tracks final island boss records. */
 	BOSS_ARCHIVIST_MENU: "BOSS_ARCHIVIST_MENU",
 
+	/** « Se soigner »: the sheet of the affection and where to find its remedies */
+	HEAL_MENU: "HEAL_MENU",
+
 	BOSS_ARCHIVIST_PERSONAL_MENU: "BOSS_ARCHIVIST_PERSONAL_MENU",
 
 	BOSS_ARCHIVIST_LEADERBOARD_MENU: "BOSS_ARCHIVIST_LEADERBOARD_MENU",

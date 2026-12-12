@@ -18,6 +18,7 @@ import {
 import { PetFood } from "../../types/PetFood";
 import { MaterialQuantity } from "../../types/MaterialQuantity";
 import { ApartmentLocationRef } from "../../types/ApartmentLocation";
+import { AffectionSheet } from "../../types/AffectionSheet";
 import {
 	FinalPveBossId, PveBossLeaderboardEntry, PveBossPersonalRecord
 } from "../../types/PveBossRecord";
@@ -88,11 +89,8 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 		canAfford: boolean;
 	};
 
-	// The affection of the player while it lasts, with its normal end
-	affection?: {
-		id: string;
-		endTime: number;
-	};
+	// The sheet of the affection of the player while it lasts
+	affectionSheet?: AffectionSheet;
 
 	isInCity!: boolean;
 }

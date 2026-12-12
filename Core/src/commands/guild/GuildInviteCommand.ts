@@ -42,9 +42,11 @@ import {
 import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
 import { notifyQuestStepCompleted } from "../../core/quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class GuildInviteCommand {
 	@commandRequires(CommandGuildInvitePacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: false,
 		guildNeeded: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,

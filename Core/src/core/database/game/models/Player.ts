@@ -83,6 +83,7 @@ import {
 	EditValueParameters, HealthChange, HealthEditValueParameters, MissionHealthParameter
 } from "../EditValueParameters";
 import { applyAffectionToHealthChange } from "../../../alterations/AffectionHealth";
+import { tellFallenAffection } from "../../../alterations/AffectionSheet";
 import { PlayerHealthAffectedPacket } from "../../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { BlessingManager } from "../../../blessings/BlessingManager";
 import { Homes } from "./Home";
@@ -1412,6 +1413,7 @@ export class Player extends Model {
 			);
 		}
 		await TravelTime.applyEffect(this, Effect.CONFOUNDED, 0, new Date(), NumberChangeReason.PVE_ISLAND);
+		await tellFallenAffection(this, Effect.CONFOUNDED, response);
 		await PlayerSmallEvents.removeSmallEventsOfPlayer(this.id);
 		return true;
 	}

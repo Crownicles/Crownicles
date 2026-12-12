@@ -13,6 +13,9 @@ import {
 	asMilliseconds, millisecondsToMinutes
 } from "../../../Lib/src/utils/TimeUtils";
 import { StringUtils } from "./StringUtils";
+import {
+	AffectionSheet, RemedyAvailability
+} from "../../../Lib/src/types/AffectionSheet";
 
 /**
  * Causes of an end told to the player: the remedies, natural ends need no explanation
@@ -86,6 +89,81 @@ export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPac
 			? i18n.t("models:alterations.ended.remainingAffection", {
 				lng,
 				affectionId: packet.remainingAffectionId
+			})
+			: null
+	]);
+}
+
+function formatTimeLeft(endTime: number, lng: Language, now: number): string {
+	return i18n.formatDuration(millisecondsToMinutes(asMilliseconds(endTime - now)), lng);
+}
+
+/**
+ * One remedy of a sheet and where to find it, with the time before it can be taken again
+ */
+function formatRemedy(remedy: RemedyAvailability, lng: Language, now: number): string {
+	const params = {
+		lng,
+		remedy: remedy.remedy,
+		source: remedy.source
+	};
+	if (remedy.availableAt === undefined || remedy.availableAt <= now) {
+		return i18n.t("models:alterations.sheet.remedy", params);
+	}
+	return i18n.t("models:alterations.sheet.remedyAvailableIn", {
+		...params,
+		time: formatTimeLeft(remedy.availableAt, lng, now)
+	});
+}
+
+/**
+ * The natural end of the affection: its remaining time, or the trigger it waits for once its time is over
+ */
+function formatNaturalEnd(sheet: AffectionSheet, lng: Language, now: number): string {
+	if (sheet.endTime > now) {
+		return i18n.t("models:alterations.sheet.naturalEnd", {
+			lng,
+			time: formatTimeLeft(sheet.endTime, lng, now)
+		});
+	}
+	const waitsForDestination = Effect.getById(sheet.affectionId)?.minimumDurationTrigger === AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE;
+	return i18n.t(waitsForDestination ? "models:alterations.sheet.naturalEndAfterDestination" : "models:alterations.sheet.naturalEndAfterEvent", { lng });
+}
+
+/**
+ * The full sheet of an affection: its name and how long it lasts, what it does, and each of its remedies with where to
+ * find it, then its natural end. An affection always tells how to cure it
+ * @param sheet
+ * @param lng
+ * @param now
+ */
+export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
+	return StringUtils.joinParagraphs([
+		StringUtils.joinLines([
+			formatAffectionLasting(sheet.affectionId, sheet.endTime, lng, now),
+			...sheet.effects.map(effect => i18n.t(`models:alterations.effects.${effect}`, { lng }))
+		]),
+		StringUtils.joinLines([
+			i18n.t("models:alterations.sheet.remediesTitle", { lng }),
+			...sheet.remedies.map(remedy => formatRemedy(remedy, lng, now)),
+			formatNaturalEnd(sheet, lng, now)
+		])
+	]);
+}
+
+/**
+ * The sheet of an affection in one line, for the head of the report: its name, how long it lasts and its remedies
+ * @param sheet
+ * @param lng
+ * @param now
+ */
+export function formatAffectionHeadline(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
+	return StringUtils.joinLines([
+		formatAffectionLasting(sheet.affectionId, sheet.endTime, lng, now),
+		sheet.remedies.length > 0
+			? i18n.t("models:alterations.sheet.remediesHeadline", {
+				lng,
+				remedies: sheet.remedies.map(remedy => i18n.t(`{emote:alterationRemedies.${remedy.remedy}} $t(models:alterations.remedies.${remedy.remedy})`, { lng })).join(", ")
 			})
 			: null
 	]);

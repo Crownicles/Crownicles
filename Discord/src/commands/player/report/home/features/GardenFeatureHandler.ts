@@ -196,7 +196,8 @@ export class GardenFeatureHandler implements HomeFeatureHandler {
 			i18n.t("commands:report.city.homes.garden.description", { lng: ctx.lng }),
 			garden.plots.map(plot => this.buildPlotDescription(plot, ctx)).join("\n"),
 			this.buildSeedDescription(garden, ctx),
-			this.buildWaterCooldownDescription(garden, ctx)
+			this.buildWaterCooldownDescription(garden, ctx),
+			garden.accessMode === GardenAccessMode.VIEW_ONLY ? i18n.t("commands:garden.viewOnly", { lng: ctx.lng }) : null
 		]);
 	}
 

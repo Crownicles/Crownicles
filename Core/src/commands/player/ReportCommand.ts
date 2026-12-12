@@ -85,6 +85,10 @@ import { USE_TOKENS_VALIDATION_REASONS } from "../../core/report/ReportValidatio
 import {
 	cureAffectionUnderLock, endFinishedAlterationsUnderLock, runUnderAlterationsLock
 } from "../../core/alterations/PlayerAlterations";
+import {
+	buildCityAlterationData, findCityClosingAlteration
+} from "../../core/alterations/CityAlterations";
+import { refuseIfBlocked } from "../../core/alterations/AlterationRefusal";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import {
 	executeSmallEvent, getSmallEventToForce
@@ -108,6 +112,7 @@ import {
 import {
 	CityNestedMenuId, CityNestedMenuIds
 } from "../../../../Lib/src/constants/CityNestedMenuIds";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 const CITY_REACTION_MENU_MASK = new Map<string, number>([
 	[ReactionCollectorInnMealReaction.name, CityMenuMask.INN],
@@ -173,7 +178,8 @@ import { hidesTokenOffer } from "../../core/onboarding/OnboardingTokens";
 
 /**
  * Handle the case where the player is stationary inside a city.
- * Shows the city menu when no alteration is active, otherwise the resting/travel screen.
+ * Shows the city menu unless an alteration keeps it closed (an activity: an affection leaves it open), otherwise the
+ * screen of the activity with its exits.
  * @returns true if the request was handled and the caller must return early
  */
 async function tryHandleStationaryInCity(params: {
@@ -182,16 +188,15 @@ async function tryHandleStationaryInCity(params: {
 	player: Player;
 	currentDate: Date;
 	city: City | undefined;
-	currentEffectFinished: boolean;
 	forceSpecificEvent: number;
 }): Promise<boolean> {
 	const {
-		context, response, player, currentDate, city, currentEffectFinished, forceSpecificEvent
+		context, response, player, currentDate, city, forceSpecificEvent
 	} = params;
 	if (!city || !player.insideCity) {
 		return false;
 	}
-	if (currentEffectFinished) {
+	if (!findCityClosingAlteration(player, currentDate)) {
 		await sendCityCollector(context, response, player, city, { forceSpecificEvent });
 	}
 	else {
@@ -269,6 +274,7 @@ async function continueTravelOrEvent(
 
 export default class ReportCommand {
 	@commandRequires(CommandReportPacketReq, {
+		action: BLOCKABLE_ACTIONS.REPORT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -298,12 +304,10 @@ export default class ReportCommand {
 			notify: true,
 			date: currentDate
 		}));
-		const currentEffectFinished = player.currentEffectFinished(currentDate);
-
 		const destinationId = player.getDestinationId();
 		const city = destinationId === null ? undefined : CityDataController.instance.getCityByMapId(destinationId);
 		if (await tryHandleStationaryInCity({
-			context, response, player, currentDate, city, currentEffectFinished, forceSpecificEvent
+			context, response, player, currentDate, city, forceSpecificEvent
 		})) {
 			return;
 		}
@@ -320,6 +324,7 @@ export default class ReportCommand {
 	}
 
 	@commandRequires(CommandReportUseTokensPacketReq, {
+		action: BLOCKABLE_ACTIONS.REPORT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -618,10 +623,25 @@ const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => P
 	]
 ]);
 
+/**
+ * The purchases at the notary, which an affection can refuse (nothing gets signed while drunk). Claiming a rent is not
+ * one of them
+ */
+const NOTARY_PURCHASE_REACTIONS: ReadonlySet<string> = new Set([
+	ReactionCollectorCityBuyHomeReaction.name,
+	ReactionCollectorCityUpgradeHomeReaction.name,
+	ReactionCollectorCityMoveHomeReaction.name,
+	ReactionCollectorApartmentBuyReaction.name,
+	ReactionCollectorGuildDomainNotaryReaction.name
+]);
+
 async function handleCityReaction(reactionType: string, params: CityReactionParams): Promise<void> {
 	const handler = CITY_REACTION_HANDLERS.get(reactionType);
 	if (!handler) {
 		CrowniclesLogger.error(`Unknown city reaction: ${reactionType}`);
+		return;
+	}
+	if (NOTARY_PURCHASE_REACTIONS.has(reactionType) && await refuseIfBlocked(params.player, { action: BLOCKABLE_ACTIONS.NOTARY_PURCHASE }, params.response)) {
 		return;
 	}
 	await handler(params);
@@ -883,7 +903,8 @@ async function sendCityCollector(
 		...guildData,
 		apartmentNotary,
 		minimumCityStayScore: getRewardedCityStayMinutes(player, new Date()),
-		initialMenu: options.initialMenu
+		initialMenu: options.initialMenu,
+		...await buildCityAlterationData(player, new Date())
 	};
 
 	const collector = new ReactionCollectorCity(collectorData);

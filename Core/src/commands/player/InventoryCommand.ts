@@ -31,6 +31,7 @@ import {
 } from "../../../../Lib/src/constants/PlantConstants";
 import { buildPotionDisplayPacket } from "./InventoryPotionUtils";
 import { isPlantInventoryLinkedToHome } from "../../core/utils/PlantDeliveryUtils";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 function buildMainItemBackups(
 	items: InventorySlot[],
@@ -99,6 +100,7 @@ function buildPlantsData(
 
 export default class InventoryCommand {
 	@commandRequires(CommandInventoryPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

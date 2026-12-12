@@ -353,6 +353,13 @@ export const CrowniclesIcons: {
 	plants: {
 		[plantId: string]: string;
 	};
+	alterationRemedies: {
+		[remedy: string]: string;
+	};
+	affectionSheet: {
+		naturalEnd: string;
+		heal: string;
+	};
 } = {
 	effects: {
 		notStarted: "👶",
@@ -3582,5 +3589,22 @@ export const CrowniclesIcons: {
 		8: "🥩",
 		9: "💎",
 		10: "🌳"
+	},
+	alterationRemedies: {
+		bed: "🛏️",
+		meal: "🍲",
+		sleep: "💤",
+		cityArrival: "🏘️",
+		guildBonus: "🛡️",
+		herbalTea: "🍵",
+		moonInfusion: "🌙",
+		fieryBroth: "🔥",
+		stew: "🍖",
+		poultice: "🌿",
+		crystalOintment: "💎"
+	},
+	affectionSheet: {
+		naturalEnd: "⏳",
+		heal: "🩹"
 	}
 };

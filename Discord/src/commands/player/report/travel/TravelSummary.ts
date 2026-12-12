@@ -11,6 +11,8 @@ import {
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
 import { Language } from "../../../../../../Lib/src/Language";
+import { MessageFlags } from "discord-api-types/v10";
+import { escapeUsername } from "../../../../utils/StringUtils";
 import {
 	asMilliseconds,
 	hoursToMilliseconds,
@@ -28,10 +30,13 @@ import {
 } from "../../../../utils/ErrorUtils";
 import { PacketUtils } from "../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
-import { formatAffectionLasting } from "../../../../utils/AlterationDisplayUtils";
+import {
+	formatAffectionHeadline, formatAffectionSheet
+} from "../../../../utils/AlterationDisplayUtils";
 
 const TRAVEL_BUTTON_IDS = {
-	USE_TOKENS: "useTokens"
+	USE_TOKENS: "useTokens",
+	HEAL: "heal"
 } as const;
 
 type FieldsArguments = {
@@ -187,12 +192,12 @@ function addAffectionField({
 	lng,
 	travelEmbed
 }: FieldsArguments, now: number): void {
-	if (!packet.affection) {
+	if (!packet.affectionSheet) {
 		return;
 	}
 	travelEmbed.addFields({
 		name: i18n.t("commands:report.affectionTitle", { lng }),
-		value: formatAffectionLasting(packet.affection.id, packet.affection.endTime, lng, now),
+		value: formatAffectionHeadline(packet.affectionSheet, lng, now),
 		inline: false
 	});
 }
@@ -275,6 +280,17 @@ const TRAVEL_CURRENCY_BUTTONS: ((packet: CommandReportTravelSummaryRes) => Curre
 	})
 ];
 
+/**
+ * The « Se soigner » button, opening the sheet of the affection with where to find each remedy
+ */
+function createHealButton(lng: Language): ButtonBuilder {
+	return new ButtonBuilder()
+		.setCustomId(TRAVEL_BUTTON_IDS.HEAL)
+		.setLabel(i18n.t("commands:report.healButton", { lng }))
+		.setEmoji(CrowniclesIcons.affectionSheet.heal)
+		.setStyle(ButtonStyle.Secondary);
+}
+
 function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Language): ActionRowBuilder<ButtonBuilder> | null {
 	const row = new ActionRowBuilder<ButtonBuilder>();
 	for (const buildConfig of TRAVEL_CURRENCY_BUTTONS) {
@@ -283,12 +299,36 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 			row.addComponents(button);
 		}
 	}
+	if (packet.affectionSheet) {
+		row.addComponents(createHealButton(lng));
+	}
 	return row.components.length > 0 ? row : null;
 }
 
 function hasInteractiveButton(packet: CommandReportTravelSummaryRes): boolean {
 	// The token button is always interactive: advance when affordable, otherwise open the merchant
-	return Boolean(packet.tokens);
+	return Boolean(packet.tokens) || Boolean(packet.affectionSheet);
+}
+
+/**
+ * « Se soigner »: the sheet of the affection, with where to find each of its remedies from where the player is. It only
+ * informs, so the other buttons of the report stay usable
+ */
+async function showHealSheet(buttonInteraction: ButtonInteraction, packet: CommandReportTravelSummaryRes, lng: Language): Promise<void> {
+	if (!packet.affectionSheet) {
+		return;
+	}
+	await buttonInteraction.reply({
+		embeds: [
+			new CrowniclesEmbed()
+				.formatAuthor(i18n.t("commands:report.healTitle", {
+					lng,
+					pseudo: escapeUsername(buttonInteraction.user.displayName)
+				}), buttonInteraction.user)
+				.setDescription(formatAffectionSheet(packet.affectionSheet, lng))
+		],
+		flags: MessageFlags.Ephemeral
+	});
 }
 
 /**
@@ -323,9 +363,15 @@ async function handleTravelButtonInteraction(
 function setupTravelButtonCollector(
 	msg: Message,
 	row: ActionRowBuilder<ButtonBuilder>,
-	context: PacketContext,
-	lng: Language
+	travel: {
+		packet: CommandReportTravelSummaryRes;
+		context: PacketContext;
+		lng: Language;
+	}
 ): void {
+	const {
+		packet, context, lng
+	} = travel;
 	const buttonCollector = msg.createMessageComponentCollector({
 		time: Constants.MESSAGES.COLLECTOR_TIME
 	});
@@ -333,6 +379,10 @@ function setupTravelButtonCollector(
 	buttonCollector.on("collect", async (buttonInteraction: ButtonInteraction) => {
 		if (buttonInteraction.user.id !== context.discord?.user) {
 			await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, lng);
+			return;
+		}
+		if (buttonInteraction.customId === TRAVEL_BUTTON_IDS.HEAL) {
+			await showHealSheet(buttonInteraction, packet, lng);
 			return;
 		}
 
@@ -394,6 +444,8 @@ export async function reportTravelSummary(packet: CommandReportTravelSummaryRes,
 	});
 
 	if (hasInteractiveButton(packet) && msg) {
-		setupTravelButtonCollector(msg, row, context, lng);
+		setupTravelButtonCollector(msg, row, {
+			packet, context, lng
+		});
 	}
 }

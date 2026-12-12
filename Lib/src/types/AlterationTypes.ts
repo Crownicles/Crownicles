@@ -1,3 +1,7 @@
+import {
+	AffectionBlockingFlag, BlockableAction
+} from "../constants/AlterationBlockingConstants";
+
 /**
  * Effects of an affection in the fights of the player, in attack and in defense, never in friendly fights
  */
@@ -72,9 +76,6 @@ export type AffectionEffects = {
 	fight?: AffectionFightEffects;
 
 	softening?: AffectionSoftening;
-
-	// Commands refused during the affection, by their packet name
-	blockedCommands?: readonly string[];
 };
 
 /**
@@ -89,4 +90,13 @@ export type HealthAffectionShare = {
 
 	// The change once the affection applied
 	affected: number;
+};
+
+/**
+ * Why an affection refuses an action: the flag of its effects refusing it and the action, which together pick the
+ * sentence told to the player
+ */
+export type AffectionRefusal = {
+	flag: AffectionBlockingFlag;
+	action: BlockableAction;
 };

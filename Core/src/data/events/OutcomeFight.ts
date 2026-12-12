@@ -4,6 +4,7 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { OutcomeRandomItem } from "./PossibilityOutcome";
+import { tellFallenAffection } from "../../core/alterations/AffectionSheet";
 
 /**
  * Consequences of the fight of an outcome, applied once it is won or lost
@@ -87,7 +88,11 @@ async function applyFightHealthUnderLock(health: number | undefined, player: Loc
 	return health;
 }
 
-async function applyFightEffectUnderLock(consequences: OutcomeFightConsequences, player: Locked<Player>): Promise<OutcomeFightConsequencesResult["effect"]> {
+async function applyFightEffectUnderLock(
+	consequences: OutcomeFightConsequences,
+	player: Locked<Player>,
+	response: CrowniclesPacket[]
+): Promise<OutcomeFightConsequencesResult["effect"]> {
 	if (!consequences.effect) {
 		return undefined;
 	}
@@ -97,6 +102,7 @@ async function applyFightEffectUnderLock(consequences: OutcomeFightConsequences,
 		effect,
 		NumberChangeReason.BIG_EVENT
 	);
+	await tellFallenAffection(player, effect, response);
 	return {
 		name: effect.id,
 		time: effect.isAffection() ? effect.timeMinutes : player.effectDuration
@@ -118,6 +124,6 @@ export async function applyOutcomeFightConsequencesUnderLock(
 		money: await applyFightMoneyUnderLock(consequences?.money, player, response),
 		experience: await applyFightExperienceUnderLock(consequences?.experience, player, response),
 		health: await applyFightHealthUnderLock(consequences?.health, player, response),
-		effect: consequences ? await applyFightEffectUnderLock(consequences, player) : undefined
+		effect: consequences ? await applyFightEffectUnderLock(consequences, player, response) : undefined
 	};
 }

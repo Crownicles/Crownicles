@@ -53,6 +53,7 @@ import { MissionsController } from "../../core/missions/MissionsController";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 
 /**
@@ -743,8 +744,9 @@ async function isPetBlockedOnExpeditionWithNoAlternatives(
 
 export default class PetFreeCommand {
 	@commandRequires(CommandPetFreePacketReq, {
+		action: BLOCKABLE_ACTIONS.PET_HANDLING,
 		notBlocked: true,
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD_OR_JAILED,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandPetFreePacketReq, context: PacketContext): Promise<void> {

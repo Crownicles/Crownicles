@@ -33,6 +33,7 @@ import {
 } from "./ClassChangeCooldown";
 import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlayerAndMissionsSafe";
 import { getAiPersonalities } from "../../core/fights/AiBehaviorController";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Apply the class picked by the player. A defense personality the new class does not offer is forgotten,
@@ -83,8 +84,9 @@ export function getEndCallback(player: Player): EndCallback {
 
 export default class ClassesCommand {
 	@commandRequires(CommandClassesPacketReq, {
+		action: BLOCKABLE_ACTIONS.CLASS_CHANGE,
 		notBlocked: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: ClassConstants.REQUIRED_LEVEL,
 		whereAllowed: [WhereAllowed.CONTINENT]
 	})

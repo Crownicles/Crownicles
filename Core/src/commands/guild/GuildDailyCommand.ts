@@ -40,6 +40,7 @@ import {
 import {
 	ACTIVITY_EXITS, ALTERATION_END_CAUSES, ALTERATION_REMEDIES, ALTERATION_SLOTS
 } from "../../../../Lib/src/constants/AlterationConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 const guildDailyLockManager = new LockManager();
 import { Badge } from "../../../../Lib/src/types/Badge";
@@ -503,6 +504,7 @@ async function generateAndGiveReward(guild: Guild, members: Player[], response: 
 
 export default class GuildDailyCommand {
 	@commandRequires(CommandGuildDailyPacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		level: GuildConstants.REQUIRED_LEVEL,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,

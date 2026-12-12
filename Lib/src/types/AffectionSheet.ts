@@ -1,0 +1,31 @@
+import { AlterationRemedy } from "../constants/AlterationConstants";
+import {
+	RemedySource, ShownAffectionEffect
+} from "../constants/AffectionSheetConstants";
+
+/**
+ * A remedy of an affection and where the player finds it
+ */
+export type RemedyAvailability = {
+	remedy: AlterationRemedy;
+	source: RemedySource;
+
+	// When the remedy can be taken again (the cooldown of the beds and of the meals), epoch milliseconds
+	availableAt?: number;
+};
+
+/**
+ * The sheet of an affection: what it does, until when, and how to cure it from where the player is. An affection always
+ * tells how to cure it: the sheet is shown when it falls, in the report, the profile, the refusals and « Se soigner »
+ */
+export type AffectionSheet = {
+	affectionId: string;
+
+	// Normal end of the affection, epoch milliseconds. Once passed, the affection waits for its trigger
+	endTime: number;
+
+	// What the affection does outside the fights, inherited effects included
+	effects: ShownAffectionEffect[];
+
+	remedies: RemedyAvailability[];
+};

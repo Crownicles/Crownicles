@@ -7,6 +7,9 @@ import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacke
 import { PlayerHealthAffectedPacket } from "../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { findBlockingAlteration } from "../../../../src/core/alterations/AlterationBlocking";
 import {
+	AFFECTION_BLOCKING_FLAGS, BLOCKABLE_ACTIONS
+} from "../../../../../Lib/src/constants/AlterationBlockingConstants";
+import {
 	buildPlayer, PlayerValues, setupPlayerRowHarness
 } from "./PlayerRowFixture";
 
@@ -89,47 +92,54 @@ describe("Player alteration slots", () => {
 	});
 
 	describe("findBlockingAlteration", () => {
-		const noAlteration = {
-			allowedEffects: [Effect.NO_EFFECT],
-			disallowedEffects: []
-		};
+		const fight = { action: BLOCKABLE_ACTIONS.RANKED_FIGHT };
 
 		it("lets a player without alteration through", () => {
-			expect(findBlockingAlteration(buildPlayer(), noAlteration)).toBeNull();
+			expect(findBlockingAlteration(buildPlayer(), fight)).toBeNull();
 		});
 
-		it("refuses a player with an activity, with its remaining time", () => {
-			expect(findBlockingAlteration(buildPlayer(activity(Effect.OCCUPIED, HOUR_MS)), noAlteration)).toEqual({
+		it("refuses by the family of the activity, with its remaining time", () => {
+			expect(findBlockingAlteration(buildPlayer(activity(Effect.OCCUPIED, HOUR_MS)), fight)).toEqual({
 				alteration: Effect.OCCUPIED,
 				remainingTime: HOUR_MS
 			});
+			expect(findBlockingAlteration(buildPlayer(activity(Effect.OCCUPIED, HOUR_MS)), { action: BLOCKABLE_ACTIONS.PET_FEED })).toBeNull();
 		});
 
-		it("refuses a player with an affection, with its remaining time", () => {
-			expect(findBlockingAlteration(buildPlayer(affection(Effect.SICK, HOUR_MS)), noAlteration)).toEqual({
-				alteration: Effect.SICK,
-				remainingTime: HOUR_MS
+		it("refuses by the flag of the affection, with its remaining time and why", () => {
+			expect(findBlockingAlteration(buildPlayer(affection(Effect.SCARED, HOUR_MS)), fight)).toEqual({
+				alteration: Effect.SCARED,
+				remainingTime: HOUR_MS,
+				affectionRefusal: {
+					flag: AFFECTION_BLOCKING_FLAGS.FEARFUL,
+					action: BLOCKABLE_ACTIONS.RANKED_FIGHT
+				}
 			});
 		});
 
+		it("lets an affection without the flag through, the city included", () => {
+			expect(findBlockingAlteration(buildPlayer(affection(Effect.INJURED, HOUR_MS)), fight)).toBeNull();
+			expect(findBlockingAlteration(buildPlayer(affection(Effect.DRUNK, HOUR_MS)), { action: BLOCKABLE_ACTIONS.CITY })).toBeNull();
+		});
+
 		it("lets through an affection whose time is over while it waits for its trigger", () => {
-			expect(findBlockingAlteration(buildPlayer(affection(Effect.SICK, -HOUR_MS, true)), noAlteration)).toBeNull();
+			expect(findBlockingAlteration(buildPlayer(affection(Effect.SCARED, -HOUR_MS, true)), fight)).toBeNull();
 		});
 
-		it("lets through an affection the command does not refuse", () => {
-			expect(findBlockingAlteration(buildPlayer(affection(Effect.SICK, HOUR_MS)), {
-				allowedEffects: [],
-				disallowedEffects: [Effect.DEAD, Effect.JAILED]
-			})).toBeNull();
-		});
-
-		it("refuses the alteration a command refuses, in any slot", () => {
-			const refusingDeadAndDrunk = {
-				allowedEffects: [],
-				disallowedEffects: [Effect.DEAD, Effect.DRUNK]
+		it("refuses the states a command declares, whatever it does", () => {
+			const consultUnlessDead = {
+				action: BLOCKABLE_ACTIONS.CONSULT,
+				disallowedEffects: [Effect.DEAD]
 			};
-			expect(findBlockingAlteration(buildPlayer(activity(Effect.DEAD, HOUR_MS)), refusingDeadAndDrunk)?.alteration).toBe(Effect.DEAD);
-			expect(findBlockingAlteration(buildPlayer(affection(Effect.DRUNK, HOUR_MS)), refusingDeadAndDrunk)?.alteration).toBe(Effect.DRUNK);
+			expect(findBlockingAlteration(buildPlayer(activity(Effect.DEAD, HOUR_MS)), consultUnlessDead)?.alteration).toBe(Effect.DEAD);
+			expect(findBlockingAlteration(buildPlayer(activity(Effect.DEAD, HOUR_MS)), { action: BLOCKABLE_ACTIONS.CONSULT })).toBeNull();
+		});
+
+		it("tells the activity before the affection", () => {
+			expect(findBlockingAlteration(buildPlayer({
+				...activity(Effect.SLEEPING, HOUR_MS),
+				...affection(Effect.SCARED, HOUR_MS)
+			}), fight)?.alteration).toBe(Effect.SLEEPING);
 		});
 	});
 });

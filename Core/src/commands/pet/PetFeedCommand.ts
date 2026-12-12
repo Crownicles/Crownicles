@@ -44,6 +44,7 @@ import { PetUtils } from "../../core/utils/PetUtils";
 import {
 	Locked, LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 type GuildFeedReason = "OK" | "petChanged" | "storageEmpty";
 
@@ -498,8 +499,9 @@ async function validateFeedPrerequisites(player: Player, response: CrowniclesPac
 
 export default class PetFeedCommand {
 	@commandRequires(CommandPetFeedPacketReq, {
+		action: BLOCKABLE_ACTIONS.PET_FEED,
 		notBlocked: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandPetFeedPacketReq, context: PacketContext): Promise<void> {

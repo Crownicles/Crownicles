@@ -691,9 +691,23 @@ export function getManageHomeMenu(params: CityMenuParams): CrowniclesNestedMenu 
 		)
 	);
 
-	addPersonalNotarySection(container, cityData.home.manage, lng);
-	addGuildNotarySection(container, cityData.guildDomainNotary, lng);
-	addApartmentNotarySection(container, cityData.apartmentNotary, lng);
+	const purchaseRefusal = cityData.notaryPurchaseRefusal;
+	if (purchaseRefusal) {
+		// An affection refuses every purchase: claiming a rent stays possible
+		container.addTextDisplayComponents(new TextDisplayBuilder().setContent(
+			i18n.t(`error:alterationRefusals.${purchaseRefusal.refusal.flag}.${purchaseRefusal.refusal.action}`, {
+				lng,
+				affectionId: purchaseRefusal.affectionId
+			})
+		));
+	}
+	else {
+		addPersonalNotarySection(container, cityData.home.manage, lng);
+		addGuildNotarySection(container, cityData.guildDomainNotary, lng);
+	}
+	addApartmentNotarySection(container, purchaseRefusal
+		? { ownedApartments: cityData.apartmentNotary.ownedApartments }
+		: cityData.apartmentNotary, lng);
 	addNotaryNavigation(container, lng);
 
 	return {

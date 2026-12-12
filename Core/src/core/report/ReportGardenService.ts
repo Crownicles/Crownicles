@@ -183,8 +183,8 @@ function computeGardenEligibility(params: {
 	const {
 		accessMode, plots, plantStorage, hasSeed, wateringAvailableAt
 	} = params;
-	const isReadOnly = accessMode === GardenAccessMode.READ_ONLY;
-	const canHarvest = plots.some(plot => plot.isReady);
+	const isReadOnly = accessMode !== GardenAccessMode.FULL;
+	const canHarvest = accessMode !== GardenAccessMode.VIEW_ONLY && plots.some(plot => plot.isReady);
 	const canPlantSeed = !isReadOnly && hasSeed && plots.some(plot => plot.plantId === 0);
 	const hasGrowingPlants = plots.some(plot => plot.plantId !== 0 && !plot.isReady);
 	const wateringAvailable = wateringAvailableAt === null || wateringAvailableAt <= Date.now();

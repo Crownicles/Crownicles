@@ -3,6 +3,7 @@ import {
 } from "../CrowniclesPacket";
 import { SexTypeShort } from "../../constants/StringConstants";
 import { Badge } from "../../types/Badge";
+import { AffectionSheet } from "../../types/AffectionSheet";
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class CommandProfilePacketReq extends CrowniclesPacket {
@@ -57,6 +58,9 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			id: string;
 			timeLeft: number;
 		};
+
+		// The sheet of the affection, on one's own profile only: where to find its remedies is one's own business
+		affectionSheet?: AffectionSheet;
 		classId?: number;
 		fightRanking?: {
 			glory: number;

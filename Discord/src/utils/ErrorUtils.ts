@@ -1,5 +1,5 @@
 import {
-	MessageComponentInteraction, User
+	Message, MessageComponentInteraction, User
 } from "discord.js";
 import { CrowniclesErrorEmbed } from "../messages/CrowniclesErrorEmbed";
 import {
@@ -36,11 +36,11 @@ export async function replyEphemeralErrorMessage(context: PacketContext | null, 
  * @param options
  * @param ownsDeferredReply - false when the deferred reply holds something to keep, e.g. the collector of a command
  */
-export async function replyEphemerally(interaction: CrowniclesInteraction, options: CrowniclesResponseOptions, ownsDeferredReply = true): Promise<void> {
+export async function replyEphemerally(interaction: CrowniclesInteraction, options: CrowniclesResponseOptions, ownsDeferredReply = true): Promise<Message | null> {
 	if (ownsDeferredReply && interaction.deferred) {
 		await interaction.deleteReply();
 	}
-	await interaction.respond({
+	return await interaction.respond({
 		...options,
 		ephemeral: true
 	}, interaction.deferred ? { manner: SendManner.FOLLOWUP } : {});

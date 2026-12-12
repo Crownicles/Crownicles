@@ -30,7 +30,9 @@ import { Badge } from "../../../../Lib/src/types/Badge";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { ColorConstants } from "../../../../Lib/src/constants/ColorConstants";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
-import { formatAffectionLasting } from "../../utils/AlterationDisplayUtils";
+import {
+	formatAffectionLasting, formatAffectionSheet
+} from "../../utils/AlterationDisplayUtils";
 
 /**
  * Display the profile of a player
@@ -106,6 +108,17 @@ function addField(fields: EmbedField[], fieldKey: string, shouldBeFielded: boole
 			inline: false
 		});
 	}
+}
+
+/**
+ * The affection of the profile: its whole sheet on one's own profile, how long it lasts on the profile of another player
+ */
+function formatProfileAffection(playerData: CommandProfilePacketRes["playerData"], lng: Language): string {
+	if (playerData.affectionSheet) {
+		return formatAffectionSheet(playerData.affectionSheet, lng);
+	}
+	const affection = playerData.affection;
+	return affection ? formatAffectionLasting(affection.id, Date.now() + affection.timeLeft, lng) : "";
 }
 
 /**
@@ -192,10 +205,9 @@ function addRankAndEffectFields(fields: EmbedField[], packet: CommandProfilePack
 		timeLeft: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(packet.playerData.effect.timeLeft)), lng)
 	});
 
-	const affection = packet.playerData.affection;
-	addField(fields, "affection", Boolean(affection), {
+	addField(fields, "affection", Boolean(packet.playerData.affection), {
 		lng,
-		affection: affection ? formatAffectionLasting(affection.id, Date.now() + affection.timeLeft, lng) : ""
+		affection: formatProfileAffection(packet.playerData, lng)
 	});
 }
 

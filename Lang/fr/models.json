@@ -2749,6 +2749,57 @@
     "spreadHealthLoss": {
       "title": "{{pseudo}}, votre état pèse sur votre santé",
       "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Vie perdue : **{{health, number}}**"
+    },
+    "remedies": {
+      "bed": "Lit",
+      "meal": "Repas",
+      "sleep": "Sommeil",
+      "cityArrival": "Arrivée en ville",
+      "guildBonus": "Soins de la guilde",
+      "herbalTea": "Tisane",
+      "moonInfusion": "Infusion lunaire",
+      "fieryBroth": "Bouillon ardent",
+      "stew": "Ragoût",
+      "poultice": "Cataplasme",
+      "crystalOintment": "Onguent de cristal"
+    },
+    "remedySources": {
+      "inventory": "dans votre inventaire",
+      "recipeKnown": "à cuisiner, recette connue",
+      "recipeUnknown": "recette encore inconnue",
+      "cityInn": "à l'auberge de cette ville",
+      "anyInn": "à l'auberge d'une ville ou dans votre maison",
+      "sleep": "en dormant",
+      "cityArrival": "en arrivant en ville",
+      "guildBonus": "par chance, au bonus journalier de votre guilde"
+    },
+    "effects": {
+      "fragile": "Vous perdez davantage de vie.",
+      "healingMultiplier": "Vos soins sont réduits.",
+      "maxHealthRatio": "Les soins ne vous remettent pas complètement sur pied.",
+      "spreadHealthLossRatio": "Vous perdez de la vie au fil du temps.",
+      "randomDestination": "Votre prochaine destination sera tirée au hasard.",
+      "masksChoices": "Vous ne lisez plus clairement les choix qui s'offrent à vous.",
+      "randomBigEventChoiceChance": "Vos décisions partent parfois au hasard.",
+      "fearful": "Vous refusez tout combat et n'osez pas prendre le bateau pour l'île.",
+      "disoriented": "Vous ne retrouvez plus le chemin du port.",
+      "hungry": "Vous avalerez la prochaine ration destinée à votre familier.",
+      "impairedJudgement": "Personne ne vous fait rien signer : ni changement de classe, ni vente de familier, ni guilde, ni achat chez le notaire."
+    },
+    "sheet": {
+      "remediesTitle": "**Remèdes :**",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})** : $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})** : $t(models:alterations.remedySources.{{source}}), dans {{time}}",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fin naturelle** : dans {{time}}",
+      "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fin naturelle** : à la fin du prochain évènement",
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fin naturelle** : au prochain choix de destination",
+      "remediesHeadline": "Remèdes : {{remedies}}"
+    },
+    "fallen": {
+      "title": "{{pseudo}}, une affection vous gagne"
+    },
+    "exits": {
+      "tokens": "Avancer avec des jetons"
     }
   }
 }

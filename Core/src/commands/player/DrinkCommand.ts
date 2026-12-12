@@ -29,6 +29,7 @@ import {
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorDrink";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 	return (await InventorySlots.getOfPlayer(player.id)).filter(item => {
@@ -42,8 +43,9 @@ async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 
 export default class DrinkCommand {
 	@commandRequires(CommandDrinkPacketReq, {
+		action: BLOCKABLE_ACTIONS.DRINK,
 		notBlocked: true,
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD_OR_JAILED,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: [WhereAllowed.CONTINENT]
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandDrinkPacketReq, context: PacketContext): Promise<void> {

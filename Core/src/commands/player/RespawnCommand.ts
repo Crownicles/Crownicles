@@ -17,6 +17,7 @@ import {
 import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class RespawnCommand {
 	/**
@@ -25,6 +26,7 @@ export default class RespawnCommand {
 	 * @param player
 	 */
 	@commandRequires(CommandRespawnPacketReq, {
+		action: BLOCKABLE_ACTIONS.RESPAWN,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

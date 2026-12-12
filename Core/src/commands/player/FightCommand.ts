@@ -55,6 +55,7 @@ import { startKingGuardFight } from "./KingGuardFightCommand";
 import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
 import { notifyQuestStepCompleted } from "../../core/quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /*
  * Map to store the cooldowns of players who have been defenders in ranked fights
@@ -438,9 +439,10 @@ function fightValidationEndCallback(player: Player, context: PacketContext): End
 
 export default class FightCommand {
 	@commandRequires(CommandFightPacketReq, {
+		action: BLOCKABLE_ACTIONS.RANKED_FIGHT,
 		notBlocked: true,
 		whereAllowed: [WhereAllowed.CONTINENT],
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: FightConstants.REQUIRED_LEVEL
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandFightPacketReq, context: PacketContext): Promise<void> {

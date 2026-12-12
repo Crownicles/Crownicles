@@ -33,6 +33,7 @@ import { withLockedEntities } from "../../../../Lib/src/locks/withLockedEntities
 import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
 import { notifyQuestStepCompleted } from "../../core/quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Check if the player can create a guild with the given name at this exact moment
@@ -216,6 +217,7 @@ async function acceptGuildCreate(player: Player, guildName: string, response: Cr
 
 export default class GuildCreateCommand {
 	@commandRequires(CommandGuildCreatePacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_CREATION,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,
