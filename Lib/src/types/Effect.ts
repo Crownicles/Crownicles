@@ -62,7 +62,10 @@ export class Effect {
 	public static readonly DRUNK = new Effect("drunk", ":zany_face:", 240, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { randomBigEventChoiceChance: AlterationConstants.DRUNK_RANDOM_CHOICE_CHANCE },
+		effects: {
+			randomBigEventChoiceChance: AlterationConstants.DRUNK_RANDOM_CHOICE_CHANCE,
+			impairedJudgement: true
+		},
 		remedies: [
 			ALTERATION_REMEDIES.BED,
 			ALTERATION_REMEDIES.SLEEP,
@@ -134,7 +137,10 @@ export class Effect {
 	public static readonly STARVING = new Effect("starving", ":drooling_face:", 50, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.STARVING },
+		effects: {
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.STARVING,
+			hungry: true
+		},
 		remedies: [ALTERATION_REMEDIES.MEAL, COOKED_REMEDIES.STEW]
 	});
 
@@ -152,14 +158,17 @@ export class Effect {
 	public static readonly SCARED = new Effect("scared", ":scream:", 15, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: {},
+		effects: { fearful: true },
 		remedies: [ALTERATION_REMEDIES.CITY_ARRIVAL]
 	});
 
 	public static readonly LOST = new Effect("lost", ":face_with_monocle:", 270, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { randomDestination: true },
+		effects: {
+			randomDestination: true,
+			disoriented: true
+		},
 		remedies: [ALTERATION_REMEDIES.CITY_ARRIVAL]
 	});
 

@@ -2,6 +2,7 @@
  * Effects of an affection in the fights of the player, in attack and in defense, never in friendly fights
  */
 export type AffectionFightEffects = {
+
 	// Fight alteration the fighter starts the fight with, before the first turn
 	startingAlteration?: string;
 
@@ -34,6 +35,7 @@ export type AffectionSoftening = {
  * Reusable effects of an affection outside the fights. Every field is optional: an affection only declares what it does
  */
 export type AffectionEffects = {
+
 	// Health losses are multiplied by the fragile multiplier
 	fragile?: boolean;
 
@@ -54,6 +56,18 @@ export type AffectionEffects = {
 
 	// Chance that the possibility chosen in a big event is drawn at random
 	randomBigEventChoiceChance?: number;
+
+	// Fear: no ranked fight nor boat to the island, the boat of the island mini-event stays at the dock, only careful actions against a wild pet
+	fearful?: boolean;
+
+	// The way is lost: no boat to the island, the cart leaves for a destination the player does not see
+	disoriented?: boolean;
+
+	// Hunger: the first ration given to the pet during this hunger is eaten by the character
+	hungry?: boolean;
+
+	// Impaired judgement: the character signs nothing (class change, pet sale, guild creation, purchase at the notary)
+	impairedJudgement?: boolean;
 
 	fight?: AffectionFightEffects;
 
