@@ -133,7 +133,7 @@ export async function respawnUnderLock(player: Locked<Player>, response: Crownic
 	const alteration = await reapplyLethalAlterationUnderLock(player);
 	await PlayerSmallEvents.removeSmallEventsOfPlayer(player.id);
 
-	crowniclesInstance?.logsDatabase.logRespawn(player.keycloakId, {
+	crowniclesInstance.logsDatabase.logRespawn(player.keycloakId, {
 		lostScore: cost.lostScore,
 		repairBill: cost.repairBill,
 		paidMoney: cost.settlement.paid,

@@ -6,7 +6,10 @@ export class MoneyFrozenByDebtError extends Error {
 	readonly debt: number;
 
 	constructor(playerId: number, debt: number) {
+		// Stryker disable next-line StringLiteral: the message only identifies the error in the logs
 		super(`Player ${playerId} cannot spend money while owing a debt of ${debt}`);
+
+		// Stryker disable next-line StringLiteral: the name only identifies the error in the logs
 		this.name = "MoneyFrozenByDebtError";
 		this.debt = debt;
 	}

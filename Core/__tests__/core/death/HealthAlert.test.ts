@@ -7,8 +7,12 @@ import InventorySlot from "../../../src/core/database/game/models/InventorySlot"
 import { Homes } from "../../../src/core/database/game/models/Home";
 import { Apartments } from "../../../src/core/database/game/models/Apartment";
 import type { Apartment } from "../../../src/core/database/game/models/Apartment";
-import { CityDataController } from "../../../src/data/City";
+import {
+	City, CityDataController
+} from "../../../src/data/City";
 import { PotionDataController } from "../../../src/data/Potion";
+import { WeaponDataController } from "../../../src/data/Weapon";
+
 import { HEALTH_ALERTS } from "../../../../Lib/src/constants/RespawnConstants";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
@@ -20,15 +24,17 @@ const NOW = new Date("2026-12-12T12:00:00Z");
 
 const cityWithInn = CityDataController.instance.getAllValues().find(city => city.inns.some(inn => inn.rooms.length > 0));
 const healingPotion = PotionDataController.instance.getAllValues().find(potion => potion.nature === ItemNature.HEALTH);
+const attackPotion = PotionDataController.instance.getAllValues().find(potion => potion.nature === ItemNature.ATTACK);
+const weapon = WeaponDataController.instance.getById(1);
 
-function hurtPlayer(health: number, lastBedUsedAt: Date | null = null): ReturnType<typeof asPlayer> {
+function hurtPlayer(health: number, lastBedUsedAt: Date | null = null, destinationId: number | null = cityWithInn?.maps[0] ?? null): ReturnType<typeof asPlayer> {
 	return asPlayer({
 		id: 2,
 		lastBedUsedAt,
 		getHealth: () => health,
 		getMaxHealth: () => 100,
 		getHealthLossCapRatio: () => 0.6,
-		getDestinationId: () => cityWithInn?.maps[0] ?? null
+		getDestinationId: () => destinationId
 	});
 }
 
@@ -73,6 +79,32 @@ describe("buildHealthAlertData", () => {
 			potion: false, inn: true, homeBed: true
 		});
 		expect((await buildHealthAlertData(hurtPlayer(10, new Date(NOW.getTime() - HomeConstants.BED_COOLDOWN_MS + 1)), NOW))?.heals).toEqual({
+			potion: false, inn: false, homeBed: false
+		});
+	});
+
+	it("counts only a healing potion, and no bed without a home nor an apartment in that city", async () => {
+		carrying([attackPotion, weapon]);
+		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(makeHome({ cityId: "somewhere_else" }));
+		vi.spyOn(Apartments, "getOfPlayerInCity").mockResolvedValue(null);
+
+		expect((await buildHealthAlertData(hurtPlayer(10), NOW))?.heals).toEqual({
+			potion: false, inn: true, homeBed: false
+		});
+	});
+
+	it("counts no inn without a room, nor any bed away from a city", async () => {
+		carrying([]);
+		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
+		vi.spyOn(Apartments, "getOfPlayerInCity").mockResolvedValue({ id: 1 } as Apartment);
+		vi.spyOn(CityDataController.instance, "getCityByMapId").mockReturnValueOnce(Object.assign(Object.create(City.prototype) as City, {
+			id: "ruins", inns: [{ rooms: [] }]
+		}));
+
+		expect((await buildHealthAlertData(hurtPlayer(10), NOW))?.heals).toEqual({
+			potion: false, inn: false, homeBed: true
+		});
+		expect((await buildHealthAlertData(hurtPlayer(10, null, null), NOW))?.heals).toEqual({
 			potion: false, inn: false, homeBed: false
 		});
 	});

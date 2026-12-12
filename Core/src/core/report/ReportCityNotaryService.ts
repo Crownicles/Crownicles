@@ -308,7 +308,7 @@ export async function repayDebtUnderLock(player: Locked<Player>, response: Crown
 		});
 		player.debt -= repaid;
 		await player.save();
-		crowniclesInstance?.logsDatabase.logDebtRepayment(player.keycloakId, repaid, player.debt)
+		crowniclesInstance.logsDatabase.logDebtRepayment(player.keycloakId, repaid, player.debt)
 			.then();
 	}
 	response.push(makePacket(CommandReportNotaryDebtRepaidRes, {

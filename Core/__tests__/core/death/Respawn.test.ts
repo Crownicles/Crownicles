@@ -1,7 +1,14 @@
 import {
 	afterEach, beforeEach, describe, expect, it, vi
 } from "vitest";
-import { respawnUnderLock } from "../../../src/core/death/Respawn";
+vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({
+	withLockedPlayerAndMissions: vi.fn()
+}));
+
+import {
+	respawnPlayer, respawnUnderLock
+} from "../../../src/core/death/Respawn";
+import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
 import Player from "../../../src/core/database/game/models/Player";
 import { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../../../src/core/database/game/models/PlayerActiveObjects";
@@ -64,8 +71,8 @@ function deadPlayer(fields: Partial<Pick<Player, "level" | "score" | "money" | "
 			return Promise.resolve();
 		}),
 		save: vi.fn().mockResolvedValue(undefined),
-		getPreviousMapId: () => 1,
-		getDestinationId: () => 2
+		getPreviousMapId: (): number | null => 1,
+		getDestinationId: (): number | null => 2
 	});
 	player.setHealthNoCheck(0);
 	return player;
@@ -205,6 +212,57 @@ describe("respawnUnderLock", () => {
 		expect(respawnPacket(response).alteration).toEqual({
 			effectId: Effect.OCCUPIED.id, duration: 90
 		});
+	});
+
+	it("gives back health up to the share only, never taking any, without progressing the health missions", async () => {
+		const hurt = deadPlayer();
+		hurt.setHealthNoCheck(5);
+		const healthy = deadPlayer();
+		healthy.setHealthNoCheck(hurt.getMaxHealth());
+
+		await respawn(hurt);
+		await respawn(healthy);
+
+		expect(hurt.getHealthValue()).toBe(Math.ceil(hurt.getMaxHealth() * 0.3));
+		expect(hurt.addHealth).toHaveBeenCalledWith(expect.objectContaining({
+			missionHealthParameter: {
+				shouldPokeMission: false, overHealCountsForMission: false
+			}
+		}));
+		expect(healthy.getHealthValue()).toBe(healthy.getMaxHealth());
+	});
+
+	it("takes no money from a player who carries none", async () => {
+		const player = deadPlayer({ money: 0 });
+
+		await respawn(player);
+
+		expect(player.addMoney).not.toHaveBeenCalled();
+		expect(player.debt).toBe(weaponBill);
+	});
+
+	it("fails without a trip to start again, before the trip is touched", async () => {
+		vi.mocked(MapLinkDataController.instance.getLinkByLocations).mockReturnValue(undefined);
+		await expect(respawn(deadPlayer())).rejects.toThrow("Failed to find map link for respawn");
+
+		for (const lostMap of ["getPreviousMapId", "getDestinationId"] as const) {
+			const player = deadPlayer();
+			player[lostMap] = (): number | null => null;
+			await expect(respawn(player)).rejects.toThrow("Failed to find map link for respawn");
+		}
+		expect(Maps.startTravel).not.toHaveBeenCalled();
+	});
+
+	it("respawns the locked row of the player", async () => {
+		const locked = deadPlayer();
+		vi.mocked(withLockedPlayerAndMissions).mockImplementation((_id, body) => body(locked));
+		const response: CrowniclesPacket[] = [];
+
+		await respawnPlayer(deadPlayer(), response);
+
+		expect(withLockedPlayerAndMissions).toHaveBeenCalledWith(4, expect.any(Function));
+		expect(locked.isDead()).toBe(false);
+		expect(respawnPacket(response).lostScore).toBe(1650);
 	});
 
 	it("gives back no alteration when the lethal outcome had none", async () => {
