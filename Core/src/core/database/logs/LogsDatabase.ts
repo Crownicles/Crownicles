@@ -107,6 +107,10 @@ import { PlayerFighter } from "../../fights/fighter/PlayerFighter";
 import { PlayerBaseFighter } from "../../fights/fighter/PlayerBaseFighter";
 import { MonsterFighter } from "../../fights/fighter/MonsterFighter";
 import type { KingGuardFighter } from "../../fights/fighter/KingGuardFighter";
+import type { Fighter } from "../../fights/fighter/Fighter";
+import {
+	LoggedFighterAffection, toLoggedStartingState
+} from "./LogsFightAffections";
 import type { KingGuardRatingChange } from "../../fights/kingGuards/KingGuardRating";
 import {
 	KING_GUARD_FIGHT_WINNER, LogsKingGuardFightsResults
@@ -1297,6 +1301,8 @@ export class LogsDatabase extends Database {
 		}
 
 		const winner = fight.getWinnerFighter() === fightInitiator ? 1 : 2;
+		const fightInitiatorAffection = await LogsDatabase.getLoggedAffection(fightInitiator);
+		const player2Affection = await LogsDatabase.getLoggedAffection(nonFightInitiator);
 
 		// Get pet type IDs if pets exist
 		const fightInitiatorPetTypeId = fightInitiator.pet ? fightInitiator.pet.typeId : null;
@@ -1318,6 +1324,10 @@ export class LogsDatabase extends Database {
 			player2ClassId: nonFightInitiator.player.class,
 			fightInitiatorPetTypeId,
 			player2PetTypeId: nonFightInitiatorPetTypeId,
+			fightInitiatorAffectionId: fightInitiatorAffection.affectionId,
+			fightInitiatorStartingState: fightInitiatorAffection.startingState,
+			player2AffectionId: player2Affection.affectionId,
+			player2StartingState: player2Affection.startingState,
 			date: getDateLogs()
 		});
 		for (const player of [fightInitiator, nonFightInitiator]) {
@@ -1346,6 +1356,27 @@ export class LogsDatabase extends Database {
 			}
 		}
 		return fightResult.id;
+	}
+
+	/**
+	 * The affection of a fighter as logged with its fight: its id in the alterations table and the outcome of its starting state
+	 * @param fighter
+	 */
+	private static async getLoggedAffection(fighter: Fighter): Promise<LoggedFighterAffection> {
+		const affection = fighter.getAffection();
+		if (!affection) {
+			return {
+				affectionId: null,
+				startingState: null
+			};
+		}
+		const [loggedAlteration] = await LogsAlterations.findOrCreate({
+			where: { alteration: affection.affectionId }
+		});
+		return {
+			affectionId: loggedAlteration.id,
+			startingState: toLoggedStartingState(affection)
+		};
 	}
 
 	/**
@@ -1426,6 +1457,7 @@ export class LogsDatabase extends Database {
 			playerLevel: guard.playerLevel,
 			guardId: guard.guardData.id,
 			...ratingChange,
+			...await LogsDatabase.getLoggedAffection(player),
 			turn: fight.turn,
 			winner: fight.isADraw()
 				? KING_GUARD_FIGHT_WINNER.DRAW

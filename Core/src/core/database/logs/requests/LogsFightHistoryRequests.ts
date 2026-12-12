@@ -18,6 +18,15 @@ import {
 	KING_GUARD_FIGHT_WINNER, KingGuardFightWinner, LogsKingGuardFightsResults
 } from "../models/LogsKingGuardFightsResults";
 import { LogsKingGuardFightsRequests } from "./LogsKingGuardFightsRequests";
+import { LogsAlterations } from "../models/LogsAlterations";
+import {
+	buildFightAffections, readLoggedFighterAffection
+} from "../LogsFightAffections";
+
+/**
+ * The alterations by their id in the alterations table
+ */
+type AlterationNames = ReadonlyMap<number, string>;
 
 const KING_GUARD_FIGHT_RESULTS: Record<KingGuardFightWinner, EloGameResult> = {
 	[KING_GUARD_FIGHT_WINNER.DRAW]: EloGameResult.DRAW,
@@ -42,27 +51,66 @@ export abstract class LogsFightHistoryRequests {
 	 */
 	static async getFightHistory(keycloakId: string, count: number): Promise<FightHistoryItem[]> {
 		const logPlayer = (await LogsDatabase.findOrCreatePlayer(keycloakId))!;
-		const [playerFights, kingGuardFights] = await Promise.all([
-			LogsFightHistoryRequests.getPlayerFightHistory(logPlayer, count),
+		const [lastFights, kingGuardFights] = await Promise.all([
+			LogsFightHistoryRequests.getLastFightsOfPlayer(logPlayer.id, count),
 			LogsKingGuardFightsRequests.getLastFightsOfPlayer(logPlayer.id, count)
 		]);
+		const alterationNames = await LogsFightHistoryRequests.getAlterationNames([
+			...lastFights.flatMap(fight => [fight.fightInitiatorAffectionId, fight.player2AffectionId]),
+			...kingGuardFights.map(fight => fight.affectionId)
+		]);
+		const playerFights = await LogsFightHistoryRequests.getPlayerFightHistory(logPlayer, lastFights, alterationNames);
 
 		// King guard fights are logged apart from the ranked fights, so both histories are merged by date
 		return [
 			...playerFights,
-			...kingGuardFights.map(LogsFightHistoryRequests.buildKingGuardFightHistoryItem)
+			...kingGuardFights.map(fight => LogsFightHistoryRequests.buildKingGuardFightHistoryItem(fight, alterationNames))
 		]
 			.sort((a, b) => b.date - a.date)
 			.slice(0, count);
 	}
 
 	/**
+	 * Get the alterations of the given ids of the alterations table, to read the affections logged with the fights
+	 * @param ids - Null for a fighter without affection
+	 */
+	private static async getAlterationNames(ids: (number | null)[]): Promise<AlterationNames> {
+		const loggedIds = [...new Set(ids.filter((id): id is number => id !== null))];
+		if (loggedIds.length === 0) {
+			return new Map();
+		}
+		const alterations = await LogsAlterations.findAll({
+			where: { id: { [Op.in]: loggedIds } }
+		});
+		return new Map(alterations.map(alteration => [alteration.id, alteration.alteration]));
+	}
+
+	/**
+	 * What the affections of the fighters of a fight against another player did, from the point of view of the player
+	 * @param fight
+	 * @param isInitiator - Whether the player started the fight
+	 * @param alterationNames
+	 */
+	private static getPlayerFightAffections(fight: LogsFightsResults, isInitiator: boolean, alterationNames: AlterationNames): Pick<FightHistoryItem, "affections"> {
+		const initiatorAffection = readLoggedFighterAffection(alterationNames, {
+			affectionId: fight.fightInitiatorAffectionId,
+			startingState: fight.fightInitiatorStartingState
+		});
+		const player2Affection = readLoggedFighterAffection(alterationNames, {
+			affectionId: fight.player2AffectionId,
+			startingState: fight.player2StartingState
+		});
+		const affections = isInitiator ? buildFightAffections(initiatorAffection, player2Affection) : buildFightAffections(player2Affection, initiatorAffection);
+		return affections ? { affections } : {};
+	}
+
+	/**
 	 * Get the history of the fights of a player against other players
 	 * @param logPlayer
-	 * @param count - Number of fights to get
+	 * @param lastFights - The last fights of the player against other players
+	 * @param alterationNames
 	 */
-	private static async getPlayerFightHistory(logPlayer: LogsPlayers, count: number): Promise<PlayerFightHistoryItem[]> {
-		const lastFights = await LogsFightHistoryRequests.getLastFightsOfPlayer(logPlayer.id, count);
+	private static async getPlayerFightHistory(logPlayer: LogsPlayers, lastFights: HistoryCombinedLogsFightsResults[], alterationNames: AlterationNames): Promise<PlayerFightHistoryItem[]> {
 		const fightsIds = lastFights.map(fight => fight.id);
 
 		// Get the glory points changes of the fights
@@ -73,17 +121,24 @@ export abstract class LogsFightHistoryRequests {
 		});
 
 		// Build the fight history items
-		return lastFights.map(fight => {
-			return this.buildFightHistoryItem(logsFightsGloryPoints, fight, logPlayer);
-		});
+		return lastFights.map(fight => ({
+			...this.buildFightHistoryItem(logsFightsGloryPoints, fight, logPlayer),
+			...LogsFightHistoryRequests.getPlayerFightAffections(fight, fight.fightInitiatorId === logPlayer.id, alterationNames)
+		}));
 	}
 
 	/**
-	 * Build a fight history item from a king guard fight
+	 * Build a fight history item from a king guard fight, with what the affection of the player did: a king guard has none
 	 * @param fight
+	 * @param alterationNames
 	 */
-	private static buildKingGuardFightHistoryItem(fight: LogsKingGuardFightsResults): KingGuardFightHistoryItem {
+	private static buildKingGuardFightHistoryItem(fight: LogsKingGuardFightsResults, alterationNames: AlterationNames): KingGuardFightHistoryItem {
+		const affections = buildFightAffections(readLoggedFighterAffection(alterationNames, {
+			affectionId: fight.affectionId,
+			startingState: fight.startingState
+		}));
 		return {
+			...affections ? { affections } : {},
 			date: secondsToMilliseconds(asSeconds(fight.date)),
 			result: KING_GUARD_FIGHT_RESULTS[fight.winner],
 			classes: {
