@@ -146,6 +146,46 @@ async function buildPlayerNotificationEmbed(
 		: new CrowniclesEmbed().setTitle(titleText);
 }
 
+/**
+ * A notification about the alterations of a player
+ */
+type AlterationNotification = {
+
+	// Name of the notification in the logs
+	name: string;
+
+	// Translation key of the title, receiving the pseudo of the player
+	titleKey: string;
+
+	buildDescription: (lng: Language) => string;
+};
+
+/**
+ * Send a notification about the alterations of a player in the channel of its interaction
+ * @param context
+ * @param keycloakId
+ * @param notification
+ */
+async function sendAlterationNotification(context: PacketContext, keycloakId: string, notification: AlterationNotification): Promise<void> {
+	const interaction = context.discord ? DiscordCache.getInteraction(context.discord.interaction) : null;
+	if (!interaction) {
+		return;
+	}
+
+	const lng = interaction.userLanguage;
+	const embed = await buildPlayerNotificationEmbed(keycloakId, notification.name, pseudo => i18n.t(notification.titleKey, {
+		lng,
+		pseudo
+	}));
+	if (!embed) {
+		return;
+	}
+
+	await interaction.channel.send({
+		embeds: [embed.setDescription(notification.buildDescription(lng))]
+	});
+}
+
 const QUEST_UPDATE_KINDS = {
 	OBTAINED: "obtained",
 	PROGRESSED: "progressed",
@@ -448,91 +488,41 @@ export default class EventsHandlers {
 
 	@packetHandler(PlayerAlterationEndedPacket)
 	async playerAlterationEnded(context: PacketContext, packet: PlayerAlterationEndedPacket): Promise<void> {
-		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
-		if (!interaction) {
-			return;
-		}
-
-		const lng = interaction.userLanguage;
-		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "alteration ended", pseudo => i18n.t(`models:alterations.ended.titles.${packet.alterationId}`, {
-			lng,
-			pseudo
-		}));
-		if (!embed) {
-			return;
-		}
-
-		await interaction.channel.send({
-			embeds: [embed.setDescription(buildAlterationEndedDescription(packet, lng))]
+		await sendAlterationNotification(context, packet.keycloakId, {
+			name: "alteration ended",
+			titleKey: `models:alterations.ended.titles.${packet.alterationId}`,
+			buildDescription: lng => buildAlterationEndedDescription(packet, lng)
 		});
 	}
 
 	@packetHandler(PlayerAffectionFallenPacket)
 	async playerAffectionFallen(context: PacketContext, packet: PlayerAffectionFallenPacket): Promise<void> {
-		const interaction = context.discord ? DiscordCache.getInteraction(context.discord.interaction) : null;
-		if (!interaction) {
-			return;
-		}
-
-		const lng = interaction.userLanguage;
-		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "affection fallen", pseudo => i18n.t("models:alterations.fallen.title", {
-			lng,
-			pseudo
-		}));
-		if (!embed) {
-			return;
-		}
-
-		await interaction.channel.send({
-			embeds: [embed.setDescription(formatAffectionSheet(packet.sheet, lng))]
+		await sendAlterationNotification(context, packet.keycloakId, {
+			name: "affection fallen",
+			titleKey: "models:alterations.fallen.title",
+			buildDescription: lng => formatAffectionSheet(packet.sheet, lng)
 		});
 	}
 
 	@packetHandler(PlayerHealthAffectedPacket)
 	async playerHealthAffected(context: PacketContext, packet: PlayerHealthAffectedPacket): Promise<void> {
-		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
-		if (!interaction) {
-			return;
-		}
-
-		const lng = interaction.userLanguage;
-		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "health affected", pseudo => i18n.t("models:alterations.healthShare.title", {
-			lng,
-			pseudo
-		}));
-		if (!embed) {
-			return;
-		}
-
-		await interaction.channel.send({
-			embeds: [embed.setDescription(formatHealthShare(packet.share, lng))]
+		await sendAlterationNotification(context, packet.keycloakId, {
+			name: "health affected",
+			titleKey: "models:alterations.healthShare.title",
+			buildDescription: lng => formatHealthShare(packet.share, lng)
 		});
 	}
 
 	@packetHandler(PlayerAffectionHealthLostPacket)
 	async playerAffectionHealthLost(context: PacketContext, packet: PlayerAffectionHealthLostPacket): Promise<void> {
-		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
-		if (!interaction) {
-			return;
-		}
-
-		const lng = interaction.userLanguage;
-		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "affection health lost", pseudo => i18n.t("models:alterations.spreadHealthLoss.title", {
-			lng,
-			pseudo
-		}));
-		if (!embed) {
-			return;
-		}
-
-		await interaction.channel.send({
-			embeds: [
-				embed.setDescription(i18n.t("models:alterations.spreadHealthLoss.description", {
-					lng,
-					affectionId: packet.affectionId,
-					health: packet.healthLost
-				}))
-			]
+		await sendAlterationNotification(context, packet.keycloakId, {
+			name: "affection health lost",
+			titleKey: "models:alterations.spreadHealthLoss.title",
+			buildDescription: lng => i18n.t("models:alterations.spreadHealthLoss.description", {
+				lng,
+				affectionId: packet.affectionId,
+				health: packet.healthLost
+			})
 		});
 	}
 
