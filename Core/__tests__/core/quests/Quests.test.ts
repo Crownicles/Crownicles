@@ -2,11 +2,15 @@ import {
 	beforeEach, describe, expect, it, vi
 } from "vitest";
 import {
-	getObtainedQuestsProgress, notifyQuestStepCompleted
+	getObtainedQuestsProgress, notifyQuestStepCompleted, notifyQuestStepOfBigEvent, notifyRowanEncounter
 } from "../../../src/core/quests/Quests";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import {
+	QUEST_IDS, QuestConstants
+} from "../../../../Lib/src/constants/QuestConstants";
+import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import { LogsQuestRequests } from "../../../src/core/database/logs/requests/LogsQuestRequests";
 import { PlantId } from "../../../../Lib/src/constants/PlantConstants";
 import { PlayerTalismansManager } from "../../../src/core/database/game/models/PlayerTalismans";
 import { LogsReadRequests } from "../../../src/core/database/logs/LogsReadRequests";
@@ -15,8 +19,27 @@ import { HomeGardenSlots } from "../../../src/core/database/game/models/HomeGard
 
 const player = {
 	id: 1,
-	keycloakId: "keycloak"
+	keycloakId: "keycloak",
+	guildId: null
 } as never;
+
+const {
+	ROWAN_SMALL_EVENT, ROWAN_EVENT_ID, GUIDE_EVENT_ID, LESSONS
+} = QuestConstants.SEALED_LETTER;
+
+/**
+ * Encounters logged for each small event, none for the others
+ */
+function mockEncounters(encounters: Partial<Record<string, number>>): void {
+	vi.spyOn(LogsReadRequests, "getSmallEventEncounterCount").mockImplementation((_keycloakId, name) => Promise.resolve(encounters[name] ?? 0));
+}
+
+/**
+ * Big events the player played, by id
+ */
+function mockPlayedEvents(eventIds: number[]): void {
+	vi.spyOn(LogsReadRequests, "getLastEventDate").mockImplementation((_keycloakId, eventId) => Promise.resolve(eventIds.includes(eventId) ? new Date() : null));
+}
 
 type TalismansState = {
 	hasTalisman: boolean;
@@ -38,15 +61,19 @@ describe("Quests progress", () => {
 			hasTalisman: false,
 			hasCloneTalisman: false
 		});
-		vi.spyOn(LogsReadRequests, "getSmallEventEncounterCount").mockResolvedValue(0);
+		mockEncounters({});
+		mockPlayedEvents([]);
 		vi.spyOn(LogsReadRequests, "countSuccessfulExpeditions").mockResolvedValue(0);
+		vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(0);
+		vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(false);
+		vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(0);
 		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
 	});
 
 	it("only returns the quests whose first step is completed", async () => {
 		expect(await getObtainedQuestsProgress(player)).toEqual([]);
 
-		vi.spyOn(LogsReadRequests, "getSmallEventEncounterCount").mockResolvedValue(1);
+		mockEncounters({ [SmallEventConstants.EXPEDITION_ADVICE.SMALL_EVENT_NAME]: 1 });
 		expect(await getObtainedQuestsProgress(player)).toEqual([
 			{
 				questId: QUEST_IDS.EXPEDITION_TALISMANS,
@@ -57,7 +84,7 @@ describe("Quests progress", () => {
 
 	describe("expedition talismans", () => {
 		it("counts meeting Velanna as the first step", async () => {
-			vi.spyOn(LogsReadRequests, "getSmallEventEncounterCount").mockResolvedValue(1);
+			mockEncounters({ [SmallEventConstants.EXPEDITION_ADVICE.SMALL_EVENT_NAME]: 1 });
 			expect(await getStepsDone(QUEST_IDS.EXPEDITION_TALISMANS)).toBe(1);
 		});
 
@@ -78,7 +105,7 @@ describe("Quests progress", () => {
 			const encounters = vi.spyOn(LogsReadRequests, "getSmallEventEncounterCount");
 			const expeditions = vi.spyOn(LogsReadRequests, "countSuccessfulExpeditions");
 			expect(await getStepsDone(QUEST_IDS.EXPEDITION_TALISMANS)).toBe(4);
-			expect(encounters).not.toHaveBeenCalled();
+			expect(encounters).not.toHaveBeenCalledWith(expect.anything(), SmallEventConstants.EXPEDITION_ADVICE.SMALL_EVENT_NAME);
 			expect(expeditions).not.toHaveBeenCalled();
 		});
 
@@ -102,6 +129,69 @@ describe("Quests progress", () => {
 			vi.spyOn(Homes, "getOfPlayer").mockResolvedValue({ id: 10 } as never);
 			vi.spyOn(HomeGardenSlots, "getHighestPlantedId").mockResolvedValue(PlantId.ANCIENT_TREE);
 			expect(await getStepsDone(QUEST_IDS.SEEDS)).toBe(10);
+		});
+	});
+
+	describe("sealed letter", () => {
+		it("opens with the event of Claire de Ville, for a newcomer who never met Sir Rowan on the roads", async () => {
+			mockPlayedEvents([ROWAN_EVENT_ID]);
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(1);
+		});
+
+		it("opens for a player who only met Sir Rowan on the roads, and counts his lessons", async () => {
+			mockEncounters({ [ROWAN_SMALL_EVENT]: 1 });
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(1);
+			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(2);
+		});
+
+		it("keeps a guild the player left as a completed step", async () => {
+			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
+			vi.spyOn(LogsQuestRequests, "countInitiatedRankedFightWins").mockResolvedValue(1);
+			vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(4);
+		});
+
+		it("waits for the student of Sir Rowan after a fight on the island, then completes", async () => {
+			vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(2);
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(5);
+			mockPlayedEvents([GUIDE_EVENT_ID]);
+			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(QuestConstants.STEPS[QUEST_IDS.SEALED_LETTER].length);
+		});
+
+		it("announces the step of the events that tell its story, and of no other event", async () => {
+			const response: CrowniclesPacket[] = [];
+			await notifyQuestStepOfBigEvent(response, player, ROWAN_EVENT_ID);
+			await notifyQuestStepOfBigEvent(response, player, 1);
+			expect(response.map(packet => (packet as QuestUpdatedPacket).quest)).toEqual([
+				{
+					questId: QUEST_IDS.SEALED_LETTER, stepsDone: 1
+				}
+			]);
+		});
+
+		it("announces meeting Sir Rowan on the roads only to a player who did not meet him in Claire de Ville", async () => {
+			const firstMeeting: CrowniclesPacket[] = [];
+			await notifyRowanEncounter(firstMeeting, player, 1);
+			expect(firstMeeting).toHaveLength(1);
+
+			mockPlayedEvents([ROWAN_EVENT_ID]);
+			const alreadyMet: CrowniclesPacket[] = [];
+			await notifyRowanEncounter(alreadyMet, player, 1);
+			expect(alreadyMet).toEqual([]);
+		});
+
+		it("announces the lessons at the third encounter only", async () => {
+			mockEncounters({ [ROWAN_SMALL_EVENT]: LESSONS });
+			const third: CrowniclesPacket[] = [];
+			await notifyRowanEncounter(third, player, LESSONS);
+			expect((third[0] as QuestUpdatedPacket).quest).toEqual({
+				questId: QUEST_IDS.SEALED_LETTER, stepsDone: 2
+			});
+
+			const fourth: CrowniclesPacket[] = [];
+			await notifyRowanEncounter(fourth, player, LESSONS + 1);
+			expect(fourth).toEqual([]);
 		});
 	});
 

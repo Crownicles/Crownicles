@@ -2,8 +2,11 @@ import i18n from "../translations/i18n";
 import { Language } from "../../../Lib/src/Language";
 import { QuestProgress } from "../../../Lib/src/types/QuestProgress";
 import {
-	QUEST_IDS, QuestConstants, QuestId
+	QUEST_IDS, QuestConstants, QuestId, QuestStepId
 } from "../../../Lib/src/constants/QuestConstants";
+import { FightConstants } from "../../../Lib/src/constants/FightConstants";
+import { GuildConstants } from "../../../Lib/src/constants/GuildConstants";
+import { PVEConstants } from "../../../Lib/src/constants/PVEConstants";
 import {
 	PlantConstants, PlantId
 } from "../../../Lib/src/constants/PlantConstants";
@@ -41,9 +44,24 @@ function getSeedStepHintParams(plantId: PlantId): QuestStepHintParams {
 	};
 }
 
+/**
+ * Level each step of the sealed letter quest asks, read from the constants the game itself checks
+ */
+const SEALED_LETTER_STEP_LEVELS: Partial<Record<QuestStepId<typeof QUEST_IDS.SEALED_LETTER>, number>> = {
+	winPvp: FightConstants.REQUIRED_LEVEL,
+	joinGuild: GuildConstants.REQUIRED_LEVEL,
+	fightIslandMonster: PVEConstants.MIN_LEVEL
+};
+
+function getSealedLetterStepHintParams(stepIndex: number): QuestStepHintParams {
+	const level = SEALED_LETTER_STEP_LEVELS[QuestConstants.STEPS[QUEST_IDS.SEALED_LETTER][stepIndex]];
+	return level === undefined ? {} : { level };
+}
+
 const QUEST_STEP_HINT_PARAMS: Record<QuestId, (stepIndex: number) => QuestStepHintParams> = {
 	[QUEST_IDS.EXPEDITION_TALISMANS]: () => ({ level: ExpeditionConstants.TALISMAN_EVENT.TALISMAN_MIN_LEVEL }),
-	[QUEST_IDS.SEEDS]: stepIndex => getSeedStepHintParams(QuestConstants.SEEDS_STEP_PLANTS[QuestConstants.STEPS[QUEST_IDS.SEEDS][stepIndex]])
+	[QUEST_IDS.SEEDS]: stepIndex => getSeedStepHintParams(QuestConstants.SEEDS_STEP_PLANTS[QuestConstants.STEPS[QUEST_IDS.SEEDS][stepIndex]]),
+	[QUEST_IDS.SEALED_LETTER]: getSealedLetterStepHintParams
 };
 
 export abstract class QuestUtils {

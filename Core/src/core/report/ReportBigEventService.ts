@@ -54,6 +54,7 @@ import PetEntity from "../database/game/models/PetEntity";
 import { getAvailablePetEntity } from "../../data/events/OutcomeRequirements";
 import { EventTraces } from "../../data/events/EventTraces";
 import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
+import { notifyQuestStepOfBigEvent } from "../quests/Quests";
 
 /**
  * Check all missions to check when you execute a big event
@@ -201,6 +202,7 @@ async function applyLockedOutcomeUnderLock(
 		time,
 		pet
 	}, lockedPlayer, context, response);
+	await notifyQuestStepOfBigEvent(response, lockedPlayer, event.id);
 
 	const isDead = await lockedPlayer.killIfNeeded(response, NumberChangeReason.BIG_EVENT);
 
