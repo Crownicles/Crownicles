@@ -23,7 +23,7 @@ import { ReactionCollectorWitchReaction } from "../../../../Lib/src/packets/inte
 import { SmallEventWitchResultPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventWitchPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, react, runSmallEvent, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, react, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -235,5 +235,11 @@ describe("witch small event", () => {
 
 			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.any(Date), expect.anything());
 		});
+	});
+
+	it.each(AFFECTION_CASES)("masks the ingredients only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(createTestPlayer(), affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

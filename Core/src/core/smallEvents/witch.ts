@@ -35,6 +35,7 @@ import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 
 type WitchEventSelection = {
@@ -201,7 +202,8 @@ export const smallEventFuncs: SmallEventFuncs = {
 
 		const collector = new ReactionCollectorWitch(
 			Object.values(events)
-				.map(event => ({ id: event.id }))
+				.map(event => ({ id: event.id })),
+			hasAffectionFlag(player, "masksChoices")
 		);
 
 		const packet = new ReactionCollectorInstance(

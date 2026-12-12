@@ -39,6 +39,7 @@ import {
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 /**
  * Result of a bad pet action handler
@@ -666,10 +667,13 @@ async function executeSmallEvent(player: Player, {
 	const petData = await getPetData(player);
 
 	const collector = new ReactionCollectorBadPetSmallEvent(
-		petData.petTypeId,
-		petData.sex,
-		petData.nickname,
-		reactions
+		{
+			petId: petData.petTypeId,
+			sex: petData.sex,
+			petNickname: petData.nickname
+		},
+		reactions,
+		hasAffectionFlag(player, "masksChoices")
 	);
 
 	const packet = new ReactionCollectorInstance(

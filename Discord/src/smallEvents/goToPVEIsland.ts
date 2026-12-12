@@ -25,14 +25,20 @@ export async function goToPVEIslandCollector(context: PacketContext, packet: Rea
 					price: data.price
 				})
 			}
-		)}\n\n${i18n.t("smallEvents:goToPVEIsland.confirm", {
-			lng,
-			energy: data.energy.current,
-			energyMax: data.energy.max
-		})}`,
+		)}\n\n${data.fearAffectionId
+			? i18n.t("smallEvents:goToPVEIsland.fearful", {
+				lng,
+				affectionId: data.fearAffectionId
+			})
+			: i18n.t("smallEvents:goToPVEIsland.confirm", {
+				lng,
+				energy: data.energy.current,
+				energyMax: data.energy.max
+			})}`,
 		interaction.user,
 		lng
 	);
 
-	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context);
+	// A frightened player does not dare to board: only refusing is offered
+	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context, { acceptDisabled: Boolean(data.fearAffectionId) });
 }

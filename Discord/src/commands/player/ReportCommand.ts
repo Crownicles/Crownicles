@@ -37,6 +37,7 @@ import { Language } from "../../../../Lib/src/Language";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { StringUtils } from "../../utils/StringUtils";
+import { getChoiceLabel } from "../../utils/MaskedChoicesUtils";
 
 async function getPacket(interaction: CrowniclesInteraction): Promise<CommandReportPacketReq> {
 	await interaction.deferReply();
@@ -70,9 +71,9 @@ export async function createBigEventCollector(context: PacketContext, packet: Re
 
 			DiscordCollectorUtils.addButtonToRow(rows, button);
 
-			const reactionText = `${emoji} ${i18n.t(`events:${data.eventId}.possibilities.${possibility.name}.text`, {
+			const reactionText = `${emoji} ${getChoiceLabel(i18n.t(`events:${data.eventId}.possibilities.${possibility.name}.text`, {
 				lng
-			})}`;
+			}), data.choicesMasked, lng)}`;
 			eventText += `${reactionText}\n`;
 		}
 	}

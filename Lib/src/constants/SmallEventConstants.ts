@@ -205,6 +205,11 @@ export abstract class SmallEventConstants {
 	static readonly FIGHT_PET = {
 		BASE_ACTION_AMOUNT: 2,
 		LEVEL_TO_UNLOCK_NEW_ACTION: 30,
+
+		// Tags of the actions in `Core/resources/fightPetActions`: a frightened player is only offered the actions without the aggressive one
+		ACTION_TAGS: {
+			AGGRESSIVE: "aggressive"
+		},
 		GUILD_SCORE_REWARDS: {
 			SMALL: {
 				MIN: 1,

@@ -30,6 +30,7 @@ import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { reportExperience } from "../onboarding/OnboardingExperience";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 type LotteryProperties = {
 	successRate: {
@@ -226,7 +227,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const dataLottery = SmallEventDataController.instance.getById("lottery")!
 			.getProperties<LotteryProperties>();
 
-		const collector = new ReactionCollectorLottery();
+		const collector = new ReactionCollectorLottery(hasAffectionFlag(player, "masksChoices"));
 
 		const endCallback: EndCallback = async (collector, response) => {
 			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.LOTTERY);

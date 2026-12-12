@@ -2749,6 +2749,13 @@
     "spreadHealthLoss": {
       "title": "{{pseudo}}, votre état pèse sur votre santé",
       "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Vie perdue : **{{health, number}}**"
-    }
+    },
+    "maskedChoices": [
+      "Vos idées se brouillent.",
+      "Les mots se mélangent.",
+      "Impossible de fixer votre attention.",
+      "Tout tourne un peu trop.",
+      "Votre esprit s'embrouille."
+    ]
   }
 }

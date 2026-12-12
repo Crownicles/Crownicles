@@ -1,7 +1,8 @@
 import {
+	maskedChoicesData,
 	ReactionCollector,
 	ReactionCollectorCreationPacket,
-	ReactionCollectorData,
+	ReactionCollectorMaskableChoicesData,
 	ReactionCollectorReaction
 } from "./ReactionCollectorPacket";
 
@@ -9,7 +10,7 @@ export class ReactionCollectorBigEventPossibilityReaction extends ReactionCollec
 	name!: string;
 }
 
-export class ReactionCollectorBigEventData extends ReactionCollectorData {
+export class ReactionCollectorBigEventData extends ReactionCollectorMaskableChoicesData {
 	eventId!: number;
 
 	/**
@@ -30,11 +31,14 @@ export class ReactionCollectorBigEvent extends ReactionCollector {
 
 	private readonly introVariant?: string;
 
-	constructor(eventId: number, reactions: ReactionCollectorBigEventPossibilityReaction[], introVariant?: string) {
+	private readonly choicesMasked: boolean;
+
+	constructor(eventId: number, reactions: ReactionCollectorBigEventPossibilityReaction[], introVariant?: string, choicesMasked = false) {
 		super();
 		this.eventId = eventId;
 		this.reactions = reactions;
 		this.introVariant = introVariant;
+		this.choicesMasked = choicesMasked;
 	}
 
 	creationPacket(id: string, endTime: number): ReactionCollectorBigEventPacket {
@@ -49,7 +53,8 @@ export class ReactionCollectorBigEvent extends ReactionCollector {
 			reactions,
 			data: this.buildData(ReactionCollectorBigEventData, {
 				eventId: this.eventId,
-				...this.introVariant ? { introVariant: this.introVariant } : {}
+				...this.introVariant ? { introVariant: this.introVariant } : {},
+				...maskedChoicesData(this.choicesMasked)
 			})
 		};
 	}

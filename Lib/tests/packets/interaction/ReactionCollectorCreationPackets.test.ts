@@ -391,7 +391,9 @@ const CASES: CollectorCase[] = [
 	},
 	{
 		name: "BadPetSmallEvent",
-		collector: () => new ReactionCollectorBadPetSmallEvent(3, "m", "Rex", [withFields(ReactionCollectorBadPetReaction, { id: "hide" })]),
+		collector: () => new ReactionCollectorBadPetSmallEvent({
+			petId: 3, sex: "m", petNickname: "Rex"
+		}, [withFields(ReactionCollectorBadPetReaction, { id: "hide" })]),
 		data: [ReactionCollectorBadPetSmallEventData, {
 			petId: 3, sex: "m", petNickname: "Rex"
 		}],
@@ -861,7 +863,34 @@ describe("ReactionCollector creation packets", () => {
 	});
 });
 
+describe("ReactionCollector creation packets of masked choices", () => {
+	it.each([
+		["BigEvent", (): ReactionCollector => new ReactionCollectorBigEvent(8, [], undefined, true)],
+		["Witch", (): ReactionCollector => new ReactionCollectorWitch([], true)],
+		["GobletsGame", (): ReactionCollector => new ReactionCollectorGobletsGame(true)],
+		["Lottery", (): ReactionCollector => new ReactionCollectorLottery(true)],
+		["FightPet", (): ReactionCollector => new ReactionCollectorFightPet(3, true, [], true)],
+		["BadPetSmallEvent", (): ReactionCollector => new ReactionCollectorBadPetSmallEvent({
+			petId: 3, sex: "m"
+		}, [], true)],
+		["PetFoodSmallEvent", (): ReactionCollector => new ReactionCollectorPetFoodSmallEvent("commonFood", "f", true)],
+		["Limoges", (): ReactionCollector => new ReactionCollectorLimoges("question1", true)]
+	])("%s tells the front-end that the choices are masked", (_name, collectorOf) => {
+		expect(collectorOf().creationPacket(ID, END_TIME, true).data.data).toMatchObject({ choicesMasked: true });
+	});
+});
+
 describe("ReactionCollector creation packets with optional reactions", () => {
+	it("only offers to refuse the boat to the island to a player whose fear keeps them ashore", () => {
+		expectPacket(new ReactionCollectorGoToPVEIsland(250, 40, 100, "scared").creationPacket(ID, END_TIME), [ReactionCollectorGoToPVEIslandData, {
+			price: 250,
+			energy: {
+				current: 40, max: 100
+			},
+			fearAffectionId: "scared"
+		}], [reaction(ReactionCollectorRefuseReaction)]);
+	});
+
 	const destination = withFields(ReactionCollectorChooseDestinationReaction, {
 		mapId: 3, mapTypeId: "ro", biomes: []
 	});
