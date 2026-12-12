@@ -166,7 +166,7 @@ export function emptyAffectionSlot(player: Player): void {
 /**
  * Leave the part of a fusion a partial cure did not cure: it keeps the remaining time of the fusion and starts losing
  * its own spread health loss from now on, without the share of the time already elapsed. The effects the fusion
- * inherited go with it
+ * inherited go away with the fusion
  */
 async function keepAffectionPart(player: Player, part: Effect, date: Date): Promise<void> {
 	player.affectionId = part.id;

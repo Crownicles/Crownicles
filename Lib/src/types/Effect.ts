@@ -79,22 +79,18 @@ function inheritedFightEffects(inherited: AffectionFightEffects | undefined): Af
  * softening belongs to the affection it softens and is never inherited
  */
 function inheritEffects(own: AffectionEffects, inherited: AffectionEffects): AffectionEffects {
-	const merged: AffectionEffects = {
-		...inherited,
-		...own,
-		softening: own.softening
-	};
+	const {
+		softening: _softening, fight: inheritedFight, ...inheritedRest
+	} = inherited;
 	const fight = {
-		...inheritedFightEffects(inherited.fight),
+		...inheritedFightEffects(inheritedFight),
 		...own.fight
 	};
-	merged.fight = Object.keys(fight).length > 0 ? fight : undefined;
-	for (const key of Object.keys(merged) as (keyof AffectionEffects)[]) {
-		if (merged[key] === undefined) {
-			delete merged[key];
-		}
-	}
-	return merged;
+	return {
+		...inheritedRest,
+		...own,
+		...Object.keys(fight).length > 0 ? { fight } : {}
+	};
 }
 
 /**

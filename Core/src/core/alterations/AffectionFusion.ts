@@ -44,10 +44,9 @@ function inheritanceOf(fusion: AffectionFusion, sides: readonly TimedAffection[]
 	if (fusion.relief) {
 		return [];
 	}
-	const replaced = sides
+	return sides
 		.filter(side => side.affection.isFusion)
 		.flatMap(side => [side.affection, ...side.inheritedFrom]);
-	return [...new Set(replaced)].filter(inherited => inherited !== fusion.result);
 }
 
 /**
