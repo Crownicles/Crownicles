@@ -479,6 +479,17 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 		/** Apartments owned by the player, with their current accumulated rent. */
 		ownedApartments: OwnedApartmentSummary[];
 	};
+
+	/**
+	 * Debt the player owes at the notary since a death, present while it is not repaid: their money is frozen until then.
+	 * The notary of every city takes the repayment, in one or several times
+	 */
+	notaryDebt?: {
+		debt: number;
+
+		// Money the player carries, the most they can repay now
+		money: number;
+	};
 }
 
 export type EnchanterCityData = NonNullable<ReactionCollectorCityData["enchanter"]>;
@@ -621,6 +632,9 @@ export class ReactionCollectorApartmentClaimRentReaction extends ReactionCollect
 	apartmentId!: number;
 }
 
+/** Reaction for repaying the debt owed at the notary with the money carried, as much as it covers */
+export class ReactionCollectorNotaryRepayDebtReaction extends ReactionCollectorReaction {}
+
 /**
  * Union type for all city reactions
  */
@@ -651,7 +665,8 @@ type CityReaction =
 	| ReactionCollectorGuildDomainMenuReaction
 	| ReactionCollectorGuildDomainNotaryReaction
 	| ReactionCollectorApartmentBuyReaction
-	| ReactionCollectorApartmentClaimRentReaction;
+	| ReactionCollectorApartmentClaimRentReaction
+	| ReactionCollectorNotaryRepayDebtReaction;
 
 /**
  * Packet type for the city reaction collector
@@ -937,6 +952,10 @@ export class ReactionCollectorCity extends ReactionCollector {
 			reactions.push(this.buildReaction(ReactionCollectorApartmentClaimRentReaction, {
 				apartmentId: owned.apartmentId
 			}));
+		}
+
+		if (this.data.notaryDebt) {
+			reactions.push(this.buildReaction(ReactionCollectorNotaryRepayDebtReaction, {}));
 		}
 
 		return reactions;

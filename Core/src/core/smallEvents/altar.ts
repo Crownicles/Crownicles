@@ -43,6 +43,7 @@ import {
 } from "../../../../Lib/src/utils/TimeUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 type AltarMissionId = "contributeToBlessing";
 
@@ -213,6 +214,10 @@ async function runAltarEndCallbackUnderLock(
 	if (!reaction || reaction.reaction.type !== ReactionCollectorAltarContributeReaction.name) {
 		// Player refused or timeout
 		sendNoContribution(response, player, blessingManager);
+		return;
+	}
+
+	if (refuseSpendingWhileInDebt(player, response)) {
 		return;
 	}
 

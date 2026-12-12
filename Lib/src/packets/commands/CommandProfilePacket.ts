@@ -79,6 +79,9 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			max: number;
 		};
 		money: number;
+
+		// Debt owed at the notary since a death, present while it is not repaid
+		debt?: number;
 		tokens?: {
 			value: number;
 			max: number;

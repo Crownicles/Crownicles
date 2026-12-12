@@ -64,7 +64,8 @@ import {
 	ReactionCollectorGuildDomainMenuReaction,
 	ReactionCollectorGuildDomainNotaryReaction,
 	ReactionCollectorApartmentBuyReaction,
-	ReactionCollectorApartmentClaimRentReaction
+	ReactionCollectorApartmentClaimRentReaction,
+	ReactionCollectorNotaryRepayDebtReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import {
 	Guild, Guilds
@@ -128,6 +129,7 @@ const CITY_REACTION_MENU_MASK = new Map<string, number>([
 	[ReactionCollectorCityShopReaction.name, CityMenuMask.SHOP],
 	[ReactionCollectorApartmentBuyReaction.name, CityMenuMask.NOTARY],
 	[ReactionCollectorApartmentClaimRentReaction.name, CityMenuMask.NOTARY],
+	[ReactionCollectorNotaryRepayDebtReaction.name, CityMenuMask.NOTARY],
 	[ReactionCollectorCityBuyHomeReaction.name, CityMenuMask.HOME],
 	[ReactionCollectorCityUpgradeHomeReaction.name, CityMenuMask.HOME],
 	[ReactionCollectorCityMoveHomeReaction.name, CityMenuMask.HOME],
@@ -168,11 +170,14 @@ import {
 import { handleGuildDomainNotaryReaction } from "../../core/report/ReportCityGuildDomainService";
 import { handleGardenCompostReaction } from "../../core/report/ReportGardenService";
 import {
+	buildNotaryDebtData,
 	handleApartmentBuyReaction,
-	handleApartmentClaimRentReaction
+	handleApartmentClaimRentReaction,
+	handleNotaryRepayDebtReaction
 } from "../../core/report/ReportCityNotaryService";
 import { deliverRoyalLetter } from "../../core/onboarding/RoyalMail";
 import { hidesTokenOffer } from "../../core/onboarding/OnboardingTokens";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 /**
  * Handle the case where the player is stationary inside a city.
@@ -352,6 +357,9 @@ export default class ReportCommand {
 			else if ("reason" in validation && validation.reason === HEAL_VALIDATION_REASONS.OCCUPIED) {
 				response.push(makePacket(CommandReportBuyHealCannotHealOccupiedPacketRes, {}));
 			}
+			return;
+		}
+		if (refuseSpendingWhileInDebt(player, response)) {
 			return;
 		}
 
@@ -627,13 +635,37 @@ const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => P
 				params.response
 			);
 		}
+	],
+	[
+		ReactionCollectorNotaryRepayDebtReaction.name, async (params): Promise<void> => {
+			await handleNotaryRepayDebtReaction(params.player, params.response);
+		}
 	]
+]);
+
+/**
+ * City reactions that spend the money of the player: refused while it is frozen by a debt at the notary
+ */
+const MONEY_SPENDING_CITY_REACTIONS: ReadonlySet<string> = new Set([
+	ReactionCollectorInnMealReaction.name,
+	ReactionCollectorInnRoomReaction.name,
+	ReactionCollectorEnchantReaction.name,
+	ReactionCollectorBlacksmithUpgradeReaction.name,
+	ReactionCollectorBlacksmithEnchantmentTransferReaction.name,
+	ReactionCollectorRoyalBlacksmithUpgradeReaction.name,
+	ReactionCollectorCityBuyHomeReaction.name,
+	ReactionCollectorCityUpgradeHomeReaction.name,
+	ReactionCollectorCityMoveHomeReaction.name,
+	ReactionCollectorApartmentBuyReaction.name
 ]);
 
 async function handleCityReaction(reactionType: string, params: CityReactionParams): Promise<void> {
 	const handler = CITY_REACTION_HANDLERS.get(reactionType);
 	if (!handler) {
 		CrowniclesLogger.error(`Unknown city reaction: ${reactionType}`);
+		return;
+	}
+	if (MONEY_SPENDING_CITY_REACTIONS.has(reactionType) && refuseSpendingWhileInDebt(params.player, params.response)) {
 		return;
 	}
 	await handler(params);
@@ -855,6 +887,7 @@ async function sendCityCollector(
 	 * here (if none yet) and/or claim rent from apartments owned in other cities.
 	 */
 	const apartmentNotary = await buildApartmentNotaryData(player, city, home, new Date());
+	const notaryDebt = buildNotaryDebtData(player);
 
 	const collectorData: ReactionCollectorCityData = {
 		mapTypeId: MapLocationDataController.instance.getById(player.getDestinationId()!)!.type,
@@ -894,6 +927,7 @@ async function sendCityCollector(
 		royalBlacksmith,
 		...guildData,
 		apartmentNotary,
+		...notaryDebt ? { notaryDebt } : {},
 		minimumCityStayScore: getRewardedCityStayMinutes(player, new Date()),
 		initialMenu: options.initialMenu
 	};

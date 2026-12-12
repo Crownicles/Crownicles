@@ -288,6 +288,7 @@ async function buildProfilePacket(
 				max: toCheckPlayer.getMaxHealth()
 			},
 			money: toCheckPlayer.money,
+			...toCheckPlayer.isMoneyFrozen() ? { debt: toCheckPlayer.debt } : {},
 			tokens: tokenData,
 			kingChallengeTier: toCheckPlayer.kingChallengeTier,
 			cooking: cookingData

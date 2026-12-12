@@ -37,6 +37,7 @@ import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 /**
  * Accept the unlocking of a player
@@ -121,6 +122,9 @@ async function acceptUnlock(player: Player, freedPlayer: Player, response: Crown
 function unlockCannotBeDone(player: Player, freedPlayer: Player | null, response: CrowniclesPacket[]): boolean {
 	if (freedPlayer === null || !freedPlayer.hasStartedToPlay()) {
 		response.push(makePacket(CommandUnlockNoPlayerFound, {}));
+		return true;
+	}
+	if (refuseSpendingWhileInDebt(player, response)) {
 		return true;
 	}
 	if (player.money < UnlockConstants.PRICE_FOR_UNLOCK) {

@@ -24,6 +24,7 @@ import { PlayerLeavePveIslandPacket } from "../../../../../Lib/src/packets/event
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import { MapConstants } from "../../../../../Lib/src/constants/MapConstants";
 import { Effect } from "../../../../../Lib/src/types/Effect";
+import { MoneyFrozenByDebtError } from "../../../../src/core/death/MoneyFrozenByDebtError";
 import {
 	KEYCLOAK_ID, PLAYER_ID, setupPlayerRowHarness
 } from "./PlayerRowFixture";
@@ -137,6 +138,31 @@ describe("Player resources", () => {
 				missionId: "spendMoney", count: 20, set: false
 			}]);
 			expect(harness.logs.logMoneyChange).toHaveBeenLastCalledWith(KEYCLOAK_ID, 50, REASON);
+		});
+
+		it("refuses any spending while the money is frozen by a debt, the money staying untouched", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
+			const player = harness.caller();
+
+			await expect(player.spendMoney({
+				amount: 30, response: [], reason: REASON
+			})).rejects.toThrow(MoneyFrozenByDebtError);
+
+			expect(harness.row.money).toBe(100);
+			expect(harness.missionUpdates).toEqual([]);
+		});
+
+		it("still lets a player in debt lose money", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
+			const player = harness.caller();
+
+			await player.addMoney({
+				amount: -30, response: [], reason: REASON
+			});
+
+			expect(player.money).toBe(70);
 		});
 
 		it("never makes the money negative", async () => {

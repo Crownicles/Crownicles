@@ -17,8 +17,10 @@ import {
 	CommandReportApartmentClaimRentRes,
 	CommandReportApartmentClaimRentTooLowRes,
 	CommandReportApartmentRequiresHomeRes,
+	CommandReportNotaryDebtRepaidRes,
 	CommandReportNotEnoughMoneyRes
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
+import { ReactionCollectorCityData } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import {
@@ -273,4 +275,53 @@ export async function handleApartmentClaimRentReaction(player: Player, apartment
 			}).then();
 		}
 	);
+}
+
+/**
+ * The debt the player owes at the notary since a death, offered for repayment while it is not repaid
+ * @param player
+ */
+export function buildNotaryDebtData(player: Player): ReactionCollectorCityData["notaryDebt"] {
+	if (!player.isMoneyFrozen()) {
+		return undefined;
+	}
+	return {
+		debt: player.debt,
+		money: player.money
+	};
+}
+
+/**
+ * Repay as much of the debt as the money carried covers. Read on the locked row: two simultaneous repayments never
+ * make the money nor the debt negative
+ * @param player
+ * @param response
+ */
+export async function repayDebtUnderLock(player: Locked<Player>, response: CrowniclesPacket[]): Promise<void> {
+	const repaid = Math.min(player.money, player.debt);
+	if (repaid > 0) {
+		await player.addMoney({
+			amount: -repaid,
+			response,
+			reason: NumberChangeReason.DEBT_REPAYMENT,
+			ignoreBlessing: true
+		});
+		player.debt -= repaid;
+		await player.save();
+		crowniclesInstance?.logsDatabase.logDebtRepayment(player.keycloakId, repaid, player.debt)
+			.then();
+	}
+	response.push(makePacket(CommandReportNotaryDebtRepaidRes, {
+		repaid,
+		debt: player.debt
+	}));
+}
+
+/**
+ * Handle the repayment of the debt at the notary, available in every city
+ * @param player
+ * @param response
+ */
+export async function handleNotaryRepayDebtReaction(player: Player, response: CrowniclesPacket[]): Promise<void> {
+	await withLockedPlayerAndMissions(player.id, lockedPlayer => repayDebtUnderLock(lockedPlayer, response));
 }

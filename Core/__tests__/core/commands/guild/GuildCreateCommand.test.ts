@@ -105,6 +105,7 @@ describe("GuildCreateCommand", () => {
 		keycloakId: "player-keycloak-id",
 		guildId: null,
 		money: GuildCreateConstants.PRICE,
+		isMoneyFrozen: () => false,
 		spendMoney: vi.fn(),
 		save: vi.fn()
 	};

@@ -13,7 +13,8 @@ vi.mock("../../../src/app", () => ({
 	crowniclesInstance: {
 		logsDatabase: {
 			logApartmentPurchase: vi.fn().mockResolvedValue(undefined),
-			logApartmentRentClaim: vi.fn().mockResolvedValue(undefined)
+			logApartmentRentClaim: vi.fn().mockResolvedValue(undefined),
+			logDebtRepayment: vi.fn().mockResolvedValue(undefined)
 		}
 	}
 }));
@@ -43,7 +44,7 @@ vi.mock("../../../src/core/missions/MissionsController", () => ({
 
 import { UniqueConstraintError } from "sequelize";
 import {
-	handleApartmentBuyReaction, handleApartmentClaimRentReaction
+	buildNotaryDebtData, handleApartmentBuyReaction, handleApartmentClaimRentReaction, handleNotaryRepayDebtReaction
 } from "../../../src/core/report/ReportCityNotaryService";
 import {
 	Home, Homes
@@ -312,5 +313,68 @@ describe("handleApartmentClaimRentReaction", () => {
 		expect(response).toEqual([]);
 		expect(player.money).toBe(500);
 		expect(MissionsController.update).not.toHaveBeenCalled();
+	});
+});
+
+describe("debt at the notary", () => {
+	const indebted = (money: number, debt: number): CityHandlerPlayer & { debt: number; isMoneyFrozen: () => boolean } => {
+		const player = Object.assign(makeHandlerPlayer(money), {
+			debt,
+			isMoneyFrozen: (): boolean => player.debt > 0
+		});
+		return player;
+	};
+
+	async function repay(player: ReturnType<typeof indebted>): Promise<CrowniclesPacket[]> {
+		vi.mocked(withLockedPlayerAndMissions).mockImplementation((_id, body) => body(asPlayer(player)));
+		const response: CrowniclesPacket[] = [];
+		await handleNotaryRepayDebtReaction(asPlayer(player), response);
+		return response;
+	}
+
+	beforeEach(() => {
+		vi.mocked(crowniclesInstance?.logsDatabase.logDebtRepayment ?? vi.fn()).mockClear();
+	});
+
+	it("offers the repayment while the player owes a debt, with the money they can repay it with", () => {
+		expect(buildNotaryDebtData(asPlayer(indebted(1500, 4000)))).toEqual({
+			debt: 4000, money: 1500
+		});
+		expect(buildNotaryDebtData(asPlayer(indebted(1500, 0)))).toBeUndefined();
+	});
+
+	it("repays part of the debt with all the money carried, without blessing, and logs it", async () => {
+		const player = indebted(1500, 4000);
+
+		const response = await repay(player);
+
+		expect(player.money).toBe(0);
+		expect(player.debt).toBe(2500);
+		expect(player.addMoney).toHaveBeenCalledWith(expect.objectContaining({
+			amount: -1500, reason: NumberChangeReason.DEBT_REPAYMENT, ignoreBlessing: true
+		}));
+		expect(player.save).toHaveBeenCalled();
+		expect(logs?.logDebtRepayment).toHaveBeenCalledWith(player.keycloakId, 1500, 2500);
+		expect(describePackets(response)).toEqual([["CommandReportNotaryDebtRepaidRes", { repaid: 1500, debt: 2500 }]]);
+	});
+
+	it("repays the whole debt and keeps the money left", async () => {
+		const player = indebted(5000, 4000);
+
+		const response = await repay(player);
+
+		expect(player.money).toBe(1000);
+		expect(player.debt).toBe(0);
+		expect(describePackets(response)).toEqual([["CommandReportNotaryDebtRepaidRes", { repaid: 4000, debt: 0 }]]);
+	});
+
+	it("repays nothing without money", async () => {
+		const player = indebted(0, 4000);
+
+		const response = await repay(player);
+
+		expect(player.addMoney).not.toHaveBeenCalled();
+		expect(logs?.logDebtRepayment).not.toHaveBeenCalled();
+		expect(describePackets(response)).toEqual([["CommandReportNotaryDebtRepaidRes", { repaid: 0, debt: 4000 }]]);
 	});
 });

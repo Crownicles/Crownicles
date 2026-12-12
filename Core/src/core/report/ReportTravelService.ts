@@ -18,6 +18,7 @@ import { InventorySlots } from "../database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { CityDataController } from "../../data/City";
 import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
+import { buildHealthAlertData } from "../death/HealthAlert";
 
 /**
  * Token cost calculation result
@@ -263,6 +264,18 @@ export async function sendTravelPath(
 		isOnBoat: travelSummaryData.isOnBoat,
 		tokens: buildTokenData(tokenCostResult, player),
 		heal: buildHealData(player, effectId),
-		isInCity: isStationaryInCity(player)
+		isInCity: isStationaryInCity(player),
+		...await buildDeathThreatData(player, date)
 	}));
+}
+
+/**
+ * What the report shows about the threat of death: the health alert and the debt left by a former death
+ */
+async function buildDeathThreatData(player: Player, date: Date): Promise<Pick<CommandReportTravelSummaryRes, "healthAlert" | "debt">> {
+	const healthAlert = await buildHealthAlertData(player, date);
+	return {
+		...healthAlert ? { healthAlert } : {},
+		...player.isMoneyFrozen() ? { debt: player.debt } : {}
+	};
 }
