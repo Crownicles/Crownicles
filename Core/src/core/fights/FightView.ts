@@ -31,7 +31,7 @@ import { PetAssistanceResult } from "../../../../Lib/src/types/PetAssistanceResu
 import { OwnedPet } from "../../../../Lib/src/types/OwnedPet";
 import { getDarkAttackPowerMultiplier } from "./actions/DarkAttackWear";
 import {
-	FIGHT_BACKGROUND_EFFECTS, FightBackgroundEffectId, FighterAffectionEffects
+	FIGHT_BACKGROUND_EFFECTS, FightAffectionShares, FightBackgroundEffectId, FighterAffectionEffects
 } from "../../../../Lib/src/types/FightAffection";
 import {
 	actsInFight, getFightAffectedStats, getFightAffectionShare
@@ -52,8 +52,6 @@ type StatsChange = {
 type FightActionEffectDealt = NonNullable<CommandFightHistoryItemPacket["fightActionEffectDealt"]>;
 
 type FightActionEffectReceived = NonNullable<CommandFightHistoryItemPacket["fightActionEffectReceived"]>;
-
-type AffectionShares = NonNullable<CommandFightHistoryItemPacket["affectionShares"]>;
 
 type StatusFighter = CommandFightStatusPacket["activeFighter"];
 
@@ -171,7 +169,7 @@ type HistoryEffects = {
  * A value of an action an affection may change: the fighter whose affection changes it, and how
  */
 type AffectionSharedValue = {
-	key: keyof AffectionShares;
+	key: keyof FightAffectionShares;
 	value?: number;
 	target: Fighter;
 	effect: FightBackgroundEffectId;
@@ -184,7 +182,7 @@ type AffectionSharedValue = {
  * @param result
  * @param effects
  */
-function buildAffectionShares(fighters: HistoryFighters, result: HistoryActionResult, effects: HistoryEffects): AffectionShares | undefined {
+function buildFightAffectionShares(fighters: HistoryFighters, result: HistoryActionResult, effects: HistoryEffects): FightAffectionShares | undefined {
 	const {
 		fighter, opponent
 	} = fighters;
@@ -208,7 +206,7 @@ function buildAffectionShares(fighters: HistoryFighters, result: HistoryActionRe
 			effect: FIGHT_BACKGROUND_EFFECTS.HEALING
 		}
 	];
-	const shares: AffectionShares = {};
+	const shares: FightAffectionShares = {};
 	for (const sharedValue of sharedValues) {
 		const share = sharedValue.value ? getFightAffectionShare(sharedValue.target.getAffection(), sharedValue.effect) : undefined;
 		if (share) {
@@ -282,8 +280,7 @@ export class FightView {
 	private static buildStatusFighter(fighter: HistoryFighter): StatusFighter {
 		const affectedStats = getFightAffectedStats(fighter.getAffection());
 		return {
-			keycloakId: fighter instanceof MonsterFighter ? undefined : fighter.player.keycloakId,
-			monsterId: fighter instanceof MonsterFighter ? fighter.monster.id : undefined,
+			...fighterIdentity(fighter),
 			glory: fighter instanceof MonsterFighter ? undefined : fighter.getDisplayedGloryPoints(),
 			stats: {
 				power: fighter.getEnergy(),
@@ -366,7 +363,7 @@ export class FightView {
 		const result = usedAction?.result ?? fightActionResult;
 		const dealt = buildEffectDealt(result);
 		const received = buildEffectReceived(result);
-		const affectionShares = buildAffectionShares({
+		const affectionShares = buildFightAffectionShares({
 			fighter,
 			opponent: this.fightController.getOpponentOf(fighter)
 		}, result, {

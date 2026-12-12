@@ -75,6 +75,21 @@ export type FightAffectionShare = {
 };
 
 /**
+ * Part of the affections in the values of a fight action
+ */
+export type FightAffectionShares = {
+
+	// The damages dealt, raised by the affection of the fighter taking them
+	damages?: FightAffectionShare;
+
+	// The energy recovered by the fighter, reduced by its affection
+	energy?: FightAffectionShare;
+
+	// The energy recovered by the opponent, reduced by its affection
+	opponentEnergy?: FightAffectionShare;
+};
+
+/**
  * The stats of a fighter modified by the background effects of its affection, shown with the emoji of the affection
  */
 export type FightAffectedStats = {

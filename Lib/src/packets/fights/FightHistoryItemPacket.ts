@@ -3,7 +3,7 @@ import {
 } from "../CrowniclesPacket";
 import { OwnedPet } from "../../types/OwnedPet";
 import {
-	FightAffectionShare, FightAffectionStartingState
+	FightAffectionShares, FightAffectionStartingState
 } from "../../types/FightAffection";
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -49,17 +49,7 @@ export class CommandFightHistoryItemPacket extends CrowniclesPacket {
 	};
 
 	// Part of the affections in the values above
-	affectionShares?: {
-
-		// The damages dealt, raised by the affection of the fighter taking them
-		damages?: FightAffectionShare;
-
-		// The energy recovered by the fighter, reduced by its affection
-		energy?: FightAffectionShare;
-
-		// The energy recovered by the opponent, reduced by its affection
-		opponentEnergy?: FightAffectionShare;
-	};
+	affectionShares?: FightAffectionShares;
 
 	// Before the first turn: the starting state the affection of the fighter gives, set or avoided. fightActionId is then its fight alteration
 	affectionStartingState?: FightAffectionStartingState;

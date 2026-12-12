@@ -16,14 +16,14 @@ import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 import { DisplayUtils } from "../utils/DisplayUtils";
 import { Language } from "../../../Lib/src/Language";
 import { formatFightAffectionShare } from "../utils/FightAffectionDisplayUtils";
-import { FightAffectionStartingState } from "../../../Lib/src/types/FightAffection";
-
-type AffectionShares = NonNullable<CommandFightHistoryItemPacket["affectionShares"]>;
+import {
+	FightAffectionShares, FightAffectionStartingState
+} from "../../../Lib/src/types/FightAffection";
 
 /**
  * Values of the effects dealt to the opponent that an affection may change, with the part of the affection
  */
-const DEALT_AFFECTION_SHARES: Partial<Record<string, keyof AffectionShares>> = {
+const DEALT_AFFECTION_SHARES: Partial<Record<string, keyof FightAffectionShares>> = {
 	damages: "damages",
 	energy: "opponentEnergy"
 };
@@ -31,7 +31,7 @@ const DEALT_AFFECTION_SHARES: Partial<Record<string, keyof AffectionShares>> = {
 /**
  * Values of the effects received by the fighter that an affection may change, with the part of the affection
  */
-const RECEIVED_AFFECTION_SHARES: Partial<Record<string, keyof AffectionShares>> = {
+const RECEIVED_AFFECTION_SHARES: Partial<Record<string, keyof FightAffectionShares>> = {
 	energy: "energy"
 };
 
@@ -128,7 +128,7 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 	 * @param shareKey - The value in the shares of the packet
 	 * @param lng
 	 */
-	private formatAffectionShare(packet: CommandFightHistoryItemPacket, shareKey: keyof AffectionShares | undefined, lng: Language): string {
+	private formatAffectionShare(packet: CommandFightHistoryItemPacket, shareKey: keyof FightAffectionShares | undefined, lng: Language): string {
 		const share = shareKey ? packet.affectionShares?.[shareKey] : undefined;
 		return share ? formatFightAffectionShare(share, shareKey === "damages" ? "damages" : "energy", lng) : "";
 	}
