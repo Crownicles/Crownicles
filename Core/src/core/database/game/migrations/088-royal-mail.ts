@@ -7,8 +7,9 @@ import { MigrationNameChanger } from "../../../../../../Lib/src/database/Migrati
 const LETTERS_OF_THE_FIRST_WEEK = 7;
 
 export async function up({ context }: { context: QueryInterface }): Promise<void> {
-	// Renumbered after the develop migrations up to 084: a database that already ran it under a former name skips it
+	// Renumbered after the migrations up to 086 (karma, time gain of an outcome): a database that already ran it under a former name skips it
 	if (await MigrationNameChanger.changeMigrationNameFromAny(context, [
+		"086-royal-mail.js",
 		"079-royal-mail.js",
 		"078-royal-mail.js",
 		"076-royal-mail.js"

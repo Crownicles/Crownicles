@@ -1,6 +1,9 @@
 {
   "possibilities": {
     "takePet": {
+      "condition": {
+        "canAcceptPet": true
+      },
       "outcomes": {
         "0": {
           "money": 1500,

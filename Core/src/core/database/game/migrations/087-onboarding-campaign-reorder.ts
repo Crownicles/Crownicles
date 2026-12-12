@@ -162,8 +162,9 @@ async function reorder(context: QueryInterface, order: number[], before: FrozenC
  * move with their mission, so no player loses or regains a finished mission.
  */
 export async function up({ context }: { context: QueryInterface }): Promise<void> {
-	// Renumbered after the develop migrations up to 084: a database that already ran it under a former name skips it
+	// Renumbered after the migrations up to 086 (karma, time gain of an outcome): a database that already ran it under a former name skips it
 	if (await MigrationNameChanger.changeMigrationNameFromAny(context, [
+		"085-onboarding-campaign-reorder.js",
 		"078-onboarding-campaign-reorder.js",
 		"077-onboarding-campaign-reorder.js",
 		"075-onboarding-campaign-reorder.js"

@@ -27,8 +27,9 @@ async function replaceActiveMission(context: QueryInterface, previousMissionId: 
 }
 
 export async function up({ context }: { context: QueryInterface }): Promise<void> {
-	// Renumbered after the develop migrations up to 084: a database that already ran it under a former name skips it
+	// Renumbered after the migrations up to 086 (karma, time gain of an outcome): a database that already ran it under a former name skips it
 	if (await MigrationNameChanger.changeMigrationNameFromAny(context, [
+		"087-campaign-spend-token.js",
 		"084-campaign-spend-token.js",
 		"083-campaign-spend-token.js",
 		"081-campaign-spend-token.js"

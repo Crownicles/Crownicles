@@ -3786,7 +3786,7 @@
       },
       "end": {
         "outcomes": {
-          "0": "Vous vous perdez dans la contemplation d'un tableau, et le roi passe au candidat suivant. Un intendant, qui en a vu d'autres, vous tend une potion. Au nom du roi, il y joint une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
+          "0": "Vous contemplez un tableau si longtemps que le roi passe au candidat suivant. Un intendant, qui en a vu d'autres, vous tend une potion. Au nom du roi, il y joint une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
           "1": "Vous hésitez si longtemps entre les trois présents que le roi passe au candidat suivant. Un intendant choisit pour vous une potion. Au nom du roi, il y joint une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
         }
       }
@@ -6382,7 +6382,7 @@
       "holdGuard": {
         "text": "Tenir sa garde.",
         "outcomes": {
-          "0": "Vous levez votre épée de bois et ne bougez plus. Rowan frappe, encore et encore, sans vous faire reculer d'un pas. Il baisse son épée, satisfait : vous tenez bon, comme les **Gantés**, qui misent sur la protection et durent longtemps sur les routes. Il vous conseille cette voie, que vous pourrez adopter avec {command:classes} quand vous aurez un peu plus d'expérience. Puis il vous laisse découvrir la ville.",
+          "0": "Vous levez l'épée de bois et ne bougez plus. Rowan frappe plusieurs fois sans vous faire reculer d'un pas. Il baisse son épée, satisfait : vous tenez bon, comme les **Gantés**, qui misent sur la protection et durent longtemps sur les routes. Il vous conseille cette voie, que vous pourrez adopter avec {command:classes} quand vous aurez un peu plus d'expérience. Puis il vous laisse découvrir la ville.",
           "1": "Vous restez en garde jusqu'à ce que Rowan baisse son épée pour reprendre son souffle. Il en rit de bon cœur et vous conseille de devenir **Ganté** : votre premier réflexe est de vous protéger. Vous pourrez choisir cette classe avec {command:classes} quand vous aurez un peu plus d'expérience. Il vous promet d'autres leçons sur les routes et vous laisse découvrir la ville."
         }
       },
