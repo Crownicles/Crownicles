@@ -1,6 +1,6 @@
 {
   "possibilities": {
-    "showEnvelope": {
+    "giveName": {
       "outcomes": {
         "0": {
           "money": 100
@@ -10,29 +10,7 @@
         }
       }
     },
-    "backlight": {
-      "outcomes": {
-        "0": {
-          "randomItem": {
-            "category": 3,
-            "rarity": {
-              "min": 1,
-              "max": 2
-            }
-          }
-        },
-        "1": {
-          "randomItem": {
-            "category": 3,
-            "rarity": {
-              "min": 1,
-              "max": 2
-            }
-          }
-        }
-      }
-    },
-    "askHelp": {
+    "insist": {
       "outcomes": {
         "0": {
           "randomItem": {
@@ -46,6 +24,28 @@
         "1": {
           "randomItem": {
             "category": 2,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        }
+      }
+    },
+    "turnBack": {
+      "outcomes": {
+        "0": {
+          "randomItem": {
+            "category": 3,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        "1": {
+          "randomItem": {
+            "category": 3,
             "rarity": {
               "min": 1,
               "max": 2
