@@ -1,6 +1,6 @@
 {
   "possibilities": {
-    "carryScale": {
+    "showEnvelope": {
       "outcomes": {
         "0": {
           "money": 100
@@ -10,7 +10,7 @@
         }
       }
     },
-    "askAdventurer": {
+    "backlight": {
       "outcomes": {
         "0": {
           "randomItem": {
@@ -32,7 +32,7 @@
         }
       }
     },
-    "joinThem": {
+    "askHelp": {
       "outcomes": {
         "0": {
           "randomItem": {

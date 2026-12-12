@@ -1122,13 +1122,13 @@ export const CrowniclesIcons: {
 			takeWeapon: "⚔️"
 		},
 		61: {
-			askAdventurer: "🗣️",
-			carryScale: "💪",
+			askHelp: "🙋",
+			backlight: "☀️",
 			end: {
-				0: "👀",
-				1: "👏"
+				0: "😶",
+				1: "🧱"
 			},
-			joinThem: "⛵"
+			showEnvelope: "✉️"
 		},
 		62: {
 			deny: "✖️",
