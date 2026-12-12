@@ -53,6 +53,7 @@ export function getCookedRemedySource(_player: Player, _remedy: CookedRemedy): P
  * When the beds or the meals can be taken again, undefined when they already can
  */
 function availableAtOf(nextAvailableAt: number | null, date: Date): Pick<RemedyAvailability, "availableAt"> {
+	// Stryker disable next-line ConditionalExpression: a null date is never after another one, the check only narrows the type
 	return nextAvailableAt !== null && nextAvailableAt > date.valueOf() ? { availableAt: nextAvailableAt } : {};
 }
 
@@ -113,10 +114,7 @@ function remediesOf(player: Player, affection: Effect): AlterationRemedy[] {
  * What the affection does, told on its sheet
  */
 function shownEffectsOf(affection: Effect): ShownAffectionEffect[] {
-	return SHOWN_AFFECTION_EFFECTS.filter(effect => {
-		const value = affection.effects[effect];
-		return value !== undefined && value !== false;
-	});
+	return SHOWN_AFFECTION_EFFECTS.filter(effect => Boolean(affection.effects[effect]));
 }
 
 /**

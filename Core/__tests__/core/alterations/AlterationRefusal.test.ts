@@ -9,6 +9,8 @@ import {
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { RequirementEffectPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementEffectPacket";
 import { Maps } from "../../../src/core/maps/Maps";
+import { calculateTokenCost } from "../../../src/core/report/ReportTravelService";
+import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import * as OnboardingZone from "../../../src/core/onboarding/OnboardingZone";
 import {
 	getOfferedExits, refuseIfBlocked
@@ -102,9 +104,11 @@ describe("The refusal of a command by an alteration", () => {
 		vi.spyOn(OnboardingZone, "isOnNewcomerCastleWay").mockReturnValue(true);
 
 		expect((await refusal(activity(Effect.OCCUPIED)))?.exits).toBeUndefined();
+		const cost = calculateTokenCost(Effect.OCCUPIED.id, asMilliseconds(HOUR_MS));
+		expect(cost.canUseTokens).toBe(true);
 		expect((await refusal({
 			...activity(Effect.OCCUPIED),
-			tokens: 50
+			tokens: cost.canUseTokens ? cost.cost : 0
 		}))?.exits).toEqual([ACTIVITY_EXITS.TOKENS]);
 	});
 

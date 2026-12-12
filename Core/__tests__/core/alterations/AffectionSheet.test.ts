@@ -120,6 +120,17 @@ describe("The sheet of an affection", () => {
 		expect(sheetOutsideCities?.remedies[0].source).toBe(REMEDY_SOURCES.ANY_INN);
 	});
 
+	it("does not look for a city without a destination", async () => {
+		vi.spyOn(CityDataController.instance, "getCityByMapId").mockReturnValue({ inns: [{}] } as never);
+		const player = buildPlayer({
+			...affection(Effect.HURT),
+			insideCity: true
+		});
+		vi.spyOn(player, "getDestinationId").mockReturnValue(null);
+
+		expect((await buildAffectionSheet(player, new Date(NOW)))?.remedies[0].source).toBe(REMEDY_SOURCES.ANY_INN);
+	});
+
 	it("tells when the bed and the meal can be taken again", async () => {
 		const sheet = await sheetOf({
 			...affection(Effect.FREEZING),
@@ -197,6 +208,14 @@ describe("The sheet of an affection", () => {
 			await tellFallenAffection(buildPlayer(affection(Effect.INJURED)), Effect.HURT, response);
 
 			expect((response[0] as PlayerAffectionFallenPacket).sheet.affectionId).toBe(Effect.INJURED.id);
+		});
+
+		it("tells nothing when the affection did not stay", async () => {
+			const response: CrowniclesPacket[] = [];
+
+			await tellFallenAffection(buildPlayer(), Effect.SICK, response);
+
+			expect(response).toEqual([]);
 		});
 
 		it("tells nothing for an activity", async () => {
