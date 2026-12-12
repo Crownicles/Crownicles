@@ -73,6 +73,7 @@ export default {
 		"src/core/utils/ItemUtils.ts",
 		"src/core/utils/ShopUtils.ts",
 		"src/core/utils/TannerShopItems.ts",
+		"src/data/Potion.ts",
 		// Opt-out for the directories mutated by a glob: a new file is mutated by default. Only exclude a file whose tests are still to write
 		"!src/core/fights/actions/interfaces/alterations/alliesArePresent.ts",
 		"!src/core/fights/actions/interfaces/alterations/blackCorrosion.ts",
