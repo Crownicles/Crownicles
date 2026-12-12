@@ -121,4 +121,22 @@ describe("reportTravelSummary", () => {
 		expect(sentPacket).toBeInstanceOf(CommandReportUseTokensPacketReq);
 		expect(collectors[0].ended).toBe(true);
 	});
+
+	it("replaces the random advice with how to do the current tutorial mission", async () => {
+		const editReply = vi.fn().mockResolvedValue(undefined);
+		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
+			userLanguage: "fr",
+			user,
+			editReply
+		} as never);
+		await reportTravelSummary({
+			...travelSummaryWithTokens(),
+			tokens: undefined,
+			onboardingMission: "commandMission"
+		}, context);
+
+		const embed = editReply.mock.calls[0][0].embeds[0];
+		const advice = embed.data.fields.find((field: { name: string }) => field.name.includes("Conseil"));
+		expect(advice.value).toContain("premières missions");
+	});
 });

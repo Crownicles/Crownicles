@@ -811,6 +811,10 @@
   },
   "report": {
     "adviceTitle": "Conseil :",
+    "onboardingAdvices": {
+      "commandMission": "Le roi vous a confié vos premières missions : ouvrez {command:missions} pour les découvrir et gagner vos premiers jetons.",
+      "spendTokens": "Appuyez sur **Avancer** : un jeton vous fera arriver plus vite à destination."
+    },
     "chooseDestinationIndications": "Choisissez une destination pour votre voyage. Les terrains indiqués sont ceux que votre familier pourra y explorer en expédition :",
     "choseMapMinutes_one": "Vous avez décidé de partir en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
     "choseMapMinutes_other": "Vous avez décidé de partir en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
@@ -2500,7 +2504,10 @@
     "dailyFinished": "Vous avez complété la mission du jour ! Revenez {{time}}.",
     "noCurrentMissions": "Vous pouvez occasionnellement trouver des missions supplémentaires à réaliser en demandant un rapport.",
     "missionDisplay_campaign": "{{mission}}\n{{progressionBar}} {{current, number}}/{{objective, number}}",
-    "missionDisplay_other": "{{mission}} (expire {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}"
+    "missionDisplay_other": "{{mission}} (expire {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}",
+    "onboardingAdvices": {
+      "spendTokens": "{emote:other.advice} Dans {command:report}, le bouton **Avancer** dépense un jeton pour vous faire arriver plus vite. Au bout de la route, une nouvelle rencontre vous attend."
+    }
   },
   "guildDaily": {
     "rewardTitle": "Récompense de la guilde {{guildName}} :",

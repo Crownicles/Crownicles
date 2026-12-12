@@ -183,13 +183,26 @@ function addEnergyAndPointsFields(
 	}
 }
 
-function addAdviceField(travelEmbed: CrowniclesEmbed, lng: Language): void {
+/**
+ * During the tutorial, the advice tells how to do the current mission; otherwise it is drawn at random
+ */
+function pickAdvice(packet: CommandReportTravelSummaryRes, lng: Language): string {
+	const onboardingAdvice = packet.onboardingMission
+		? i18n.tRecord("commands:report.onboardingAdvices", { lng })[packet.onboardingMission]
+		: undefined;
+	if (onboardingAdvice) {
+		return onboardingAdvice;
+	}
 	const advices = i18n.tArray("advices:advices", {
 		lng
 	});
+	return advices[Math.floor(Math.random() * advices.length)];
+}
+
+function addAdviceField(travelEmbed: CrowniclesEmbed, packet: CommandReportTravelSummaryRes, lng: Language): void {
 	travelEmbed.addFields({
 		name: i18n.t("commands:report.adviceTitle", { lng }),
-		value: advices[Math.floor(Math.random() * advices.length)],
+		value: pickAdvice(packet, lng),
 		inline: true
 	});
 }
@@ -381,7 +394,7 @@ export async function reportTravelSummary(packet: CommandReportTravelSummaryRes,
 	if (!isStuckInCityWithEffect) {
 		addEnergyAndPointsFields(travelEmbed, packet, lng);
 	}
-	addAdviceField(travelEmbed, lng);
+	addAdviceField(travelEmbed, packet, lng);
 
 	const row = buildTravelActionRow(packet, lng);
 

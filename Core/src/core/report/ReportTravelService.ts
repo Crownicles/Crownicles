@@ -18,6 +18,8 @@ import { InventorySlots } from "../database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { CityDataController } from "../../data/City";
 import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
+import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import { currentOnboardingMission } from "../onboarding/OnboardingSmallEvents";
 
 /**
  * Token cost calculation result
@@ -241,6 +243,7 @@ export async function sendTravelPath(
 
 	// Calculate token cost
 	const tokenCostResult = calculateTokenCost(effectId ?? Effect.NO_EFFECT.id, timeData.effectRemainingTime);
+	const onboardingMission = currentOnboardingMission(await PlayerMissionsInfos.getOfPlayer(player.id));
 
 	response.push(makePacket(CommandReportTravelSummaryRes, {
 		effect: travelSummaryData.effect ?? undefined,
@@ -263,6 +266,7 @@ export async function sendTravelPath(
 		isOnBoat: travelSummaryData.isOnBoat,
 		tokens: buildTokenData(tokenCostResult, player),
 		heal: buildHealData(player, effectId),
-		isInCity: isStationaryInCity(player)
+		isInCity: isStationaryInCity(player),
+		...onboardingMission ? { onboardingMission } : {}
 	}));
 }

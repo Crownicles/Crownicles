@@ -155,7 +155,7 @@ function getCampaignMissionPart(packet: CommandMissionsPacketRes, lng: Language)
 		current: campaignMission.numberDone,
 		objective: campaignMission.missionObjective,
 		context: "campaign"
-	})}`;
+	})}${MissionUtils.formatOnboardingAdvice(packet.campaignProgression, campaignMission.missionId, lng)}`;
 }
 
 /**
