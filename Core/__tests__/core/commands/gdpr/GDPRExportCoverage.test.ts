@@ -526,14 +526,14 @@ const PLAYER_DATA_MODEL_IGNORED_FIELDS = {
 
 const LOG_DATA_EXPORT_FIELD_COVERAGE = {
 	"LogsRespawns": {
-		exporter: "LogsPlayerStatsExporter.ts",
+		exporter: "LogsDeathExporter.ts",
 		csvFile: "logs/104_respawns.csv",
 		fields: [
 			"lostScore", "repairBill", "paidMoney", "debtAdded", "debtErased", "debt", "date"
 		]
 	},
 	"LogsDebtRepayments": {
-		exporter: "LogsPlayerStatsExporter.ts",
+		exporter: "LogsDeathExporter.ts",
 		csvFile: "logs/105_debt_repayments.csv",
 		fields: ["amount", "debt", "date"]
 	},

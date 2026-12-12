@@ -15,6 +15,7 @@ import {
 } from "./CSVUtils";
 import { exportPlayerData } from "./exporters/PlayerDataExporter";
 import { exportLogsPlayerStats } from "./exporters/LogsPlayerStatsExporter";
+import { exportLogsDeath } from "./exporters/LogsDeathExporter";
 import { exportLogsMissions } from "./exporters/LogsMissionsExporter";
 import { exportLogsFights } from "./exporters/LogsFightsExporter";
 import { exportLogsShop } from "./exporters/LogsShopExporter";
@@ -54,6 +55,9 @@ async function exportLogsData(
 
 	// Export player stats history (files 15-34)
 	await exportLogsPlayerStats(logsPlayerId, csvFiles);
+
+	// Export deaths and debt (files 104-105)
+	await exportLogsDeath(logsPlayerId, csvFiles);
 	await yieldToEventLoop();
 
 	// Export missions and achievements (files 35-44)

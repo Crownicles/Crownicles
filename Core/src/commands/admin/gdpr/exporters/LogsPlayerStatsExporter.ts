@@ -24,8 +24,6 @@ import { LogsPlayersOccupiedAlterations } from "../../../../core/database/logs/m
 import { LogsPlayersVotes } from "../../../../core/database/logs/models/LogsPlayersVotes";
 import { LogsPlayersDailies } from "../../../../core/database/logs/models/LogsPlayersDailies";
 import { LogsPlayersCommandsStats } from "../../../../core/database/logs/models/LogsPlayersCommandsStats";
-import { LogsRespawns } from "../../../../core/database/logs/models/LogsRespawns";
-import { LogsDebtRepayments } from "../../../../core/database/logs/models/LogsDebtRepayments";
 
 /**
  * Creates a where clause for player ID lookup
@@ -250,42 +248,7 @@ async function exportCommandStats(logsPlayerId: number, csvFiles: GDPRCsvFiles):
 }
 
 /**
- * Exports the deaths: each /respawn with its repair bill, and each repayment of the debt at the notary
- */
-async function exportDeathStats(logsPlayerId: number, csvFiles: GDPRCsvFiles): Promise<void> {
-	const respawnsCsv = await streamToCSV(
-		LogsRespawns,
-		playerIdWhere(logsPlayerId),
-		respawn => ({
-			lostScore: respawn.lostScore,
-			repairBill: respawn.repairBill,
-			paidMoney: respawn.paidMoney,
-			debtAdded: respawn.debtAdded,
-			debtErased: respawn.debtErased,
-			debt: respawn.debt,
-			date: respawn.date
-		})
-	);
-	if (respawnsCsv) {
-		csvFiles["logs/104_respawns.csv"] = respawnsCsv;
-	}
-
-	const debtRepaymentsCsv = await streamToCSV(
-		LogsDebtRepayments,
-		playerIdWhere(logsPlayerId),
-		repayment => ({
-			amount: repayment.amount,
-			debt: repayment.debt,
-			date: repayment.date
-		})
-	);
-	if (debtRepaymentsCsv) {
-		csvFiles["logs/105_debt_repayments.csv"] = debtRepaymentsCsv;
-	}
-}
-
-/**
- * Exports player stats history from logs database (files 15-34, 75, 104-105)
+ * Exports player stats history from logs database (files 15-34, 75)
  */
 export async function exportLogsPlayerStats(
 	logsPlayerId: number,
@@ -308,7 +271,4 @@ export async function exportLogsPlayerStats(
 
 	// 75. Command usage statistics
 	await exportCommandStats(logsPlayerId, csvFiles);
-
-	// 104-105. Deaths and debt
-	await exportDeathStats(logsPlayerId, csvFiles);
 }
