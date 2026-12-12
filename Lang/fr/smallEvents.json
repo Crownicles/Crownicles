@@ -518,6 +518,56 @@
         "Vous croisez {{playerDisplay}} qui porte des marques de brûlures visibles sur ses vêtements et sa peau. Il avance d'un pas prudent, visiblement encore affecté par un récent accident avec le feu.",
         "{{playerDisplay}} passe près de vous en grimaçant de douleur. Ses habits sont noircis et fumants, il semble avoir eu maille à partir avec des flammes récemment.",
         "Vous remarquez {{playerDisplay}} qui se déplace lentement, ses cheveux roussis et sa peau rougie témoignant d'une récente exposition à une chaleur intense. Il vous salue faiblement avant de poursuivre son chemin."
+      ],
+      "tired": [
+        "Vous croisez {{playerDisplay}}, qui bâille à s'en décrocher la mâchoire. Il traîne les pieds et vous salue d'un geste mou avant de reprendre sa route.",
+        "{{playerDisplay}} s'est assis contre un arbre et lutte pour garder les yeux ouverts. Vous passez sans faire de bruit.",
+        "Vous dépassez {{playerDisplay}}, les paupières lourdes et la démarche hésitante : il a visiblement écourté sa nuit."
+      ],
+      "slow": [
+        "Vous rattrapez {{playerDisplay}}, qui avance en boitant. Il grimace à chaque pas mais refuse de s'arrêter.",
+        "{{playerDisplay}} marche si lentement que vous le dépassez sans presser le pas. Ses pieds semblent le faire souffrir.",
+        "Vous croisez {{playerDisplay}}, appuyé sur un bâton pour soulager ses pieds. Il vous fait signe de passer devant."
+      ],
+      "famished": [
+        "Vous croisez {{playerDisplay}}, les joues creuses et le regard fixé sur votre sac. Vous n'avez rien à lui offrir et pressez le pas.",
+        "{{playerDisplay}} fouille le bord du chemin à la recherche de baies. Il est si maigre que ses habits flottent autour de lui.",
+        "Vous trouvez {{playerDisplay}} assis sur une pierre, trop faible pour se relever. Son ventre gronde si fort que vous l'entendez de loin."
+      ],
+      "hypothermia": [
+        "Vous croisez {{playerDisplay}}, les lèvres bleues et le corps secoué de frissons. Il serre sa cape contre lui sans parvenir à se réchauffer.",
+        "{{playerDisplay}} avance tout raide, couvert de givre. Ses dents claquent si fort que vous l'entendez approcher.",
+        "Vous trouvez {{playerDisplay}} recroquevillé près des cendres d'un feu éteint. Vous lui laissez un peu de bois sec avant de repartir."
+      ],
+      "terrified": [
+        "{{playerDisplay}} surgit d'un buisson, pâle comme un linge, et s'enfuit en courant dès qu'il vous aperçoit.",
+        "Vous croisez {{playerDisplay}}, qui sursaute au moindre bruit et regarde sans cesse derrière lui. Il ne sait même plus quelle route il a prise.",
+        "{{playerDisplay}} s'est caché derrière un rocher et tremble de tout son corps. Il refuse d'en sortir, alors vous reprenez votre route."
+      ],
+      "deadDrunk": [
+        "Vous enjambez {{playerDisplay}}, étendu en travers du chemin, une bouteille vide à la main. Il ronfle si fort que les oiseaux se sont tus.",
+        "{{playerDisplay}} dort dans un fossé, une chope encore serrée contre lui. Rien ne semble pouvoir le réveiller.",
+        "Vous trouvez {{playerDisplay}} affalé contre une borne, l'haleine chargée d'alcool. Vous le tournez sur le côté et passez votre chemin."
+      ],
+      "infectedWound": [
+        "Vous croisez {{playerDisplay}}, un bandage sale autour du bras. La plaie dessous est rouge et gonflée, et il grimace à chaque pas.",
+        "{{playerDisplay}} est assis au bord du chemin et nettoie une plaie qui suinte. Il a le front brûlant et le teint gris.",
+        "Une odeur désagréable vous arrive avant même que vous aperceviez {{playerDisplay}} : sa blessure s'est infectée, et il cherche un guérisseur."
+      ],
+      "feverish": [
+        "Vous croisez {{playerDisplay}}, emmitouflé dans une couverture et pourtant couvert de sueur. Il marmonne tout seul en claquant des dents.",
+        "{{playerDisplay}} vous adresse un sourire fiévreux et vous prend pour quelqu'un d'autre. Vous le laissez à ses visions et repartez.",
+        "Vous trouvez {{playerDisplay}} allongé sous un arbre, les joues rouges et le regard vague. Il éternue trois fois avant de se rendormir."
+      ],
+      "weakened": [
+        "Vous croisez {{playerDisplay}}, pâle et le ventre vide. Il avance à petits pas et s'arrête souvent pour reprendre son souffle.",
+        "{{playerDisplay}} grignote un quignon de pain qu'il peine à avaler. Il a l'air à la fois malade et affamé.",
+        "Vous dépassez {{playerDisplay}}, appuyé contre un muret, le teint verdâtre. Il n'a même plus la force de vous saluer."
+      ],
+      "astray": [
+        "Vous croisez {{playerDisplay}} pour la troisième fois de la journée, chaque fois dans une direction différente. Il ne semble pas s'en rendre compte.",
+        "{{playerDisplay}} contemple un panneau en se grattant la tête, puis part du côté opposé à celui qu'il indique.",
+        "Vous trouvez {{playerDisplay}} assis à un carrefour, le regard perdu. Il ne sait plus d'où il vient ni où il va."
       ]
     }
   },

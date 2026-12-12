@@ -57,7 +57,13 @@ export const ACTIVITY_EXITS = {
 	TOKENS: "tokens",
 	TIME_POTION: "timePotion",
 	UNLOCK: "unlock",
-	GUILD_BONUS: "guildBonus"
+	GUILD_BONUS: "guildBonus",
+
+	// Waking up before the end of the sleep, which leaves the character tired
+	FORCED_WAKE: "forcedWake",
+
+	// Walking again on sore feet, for health, which leaves the character slow
+	SET_OFF: "setOff"
 } as const;
 
 export type ActivityExit = typeof ACTIVITY_EXITS[keyof typeof ACTIVITY_EXITS];
@@ -79,6 +85,12 @@ export const ALTERATION_END_CAUSES = {
 
 	// Another player freed the jailed player
 	UNLOCK: "unlock",
+
+	// The player woke up before the end of the sleep
+	FORCED_WAKE: "forcedWake",
+
+	// The player walked again on sore feet
+	SET_OFF: "setOff",
 
 	// Another alteration took the slot
 	REPLACED: "replaced",
@@ -124,8 +136,52 @@ export abstract class AlterationConstants {
 	static readonly SPREAD_HEALTH_LOSS_RATIOS = {
 		STARVING: 0.05,
 		BURNING: 0.1,
-		FREEZING: 0.05
+		FREEZING: 0.05,
+		FAMISHED: 0.15,
+		HYPOTHERMIA: 0.15,
+		INFECTED_WOUND: 0.1,
+		WEAKENED: 0.05
 	} as const;
+
+	/**
+	 * Speed of a famished fighter during the whole fight
+	 */
+	static readonly FAMISHED_SPEED_MULTIPLIER = 0.5;
+
+	/**
+	 * An elemental weapon of the opposite element halves the spread health loss of burning, freezing and hypothermia
+	 */
+	static readonly ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING = 0.5;
+
+	/**
+	 * Heals of a feverish player wielding a frost weapon: the cold brings the fever down
+	 */
+	static readonly FEVERISH_SOFTENED_HEALING_MULTIPLIER = 0.75;
+
+	/**
+	 * A dead drunk character sleeps this long, then wakes up dizzy
+	 */
+	static readonly DEAD_DRUNK_SLEEP_MINUTES = 180;
+
+	/**
+	 * Waking up before the end of the sleep leaves the character tired for this many times the sleep skipped
+	 */
+	static readonly TIRED_SKIPPED_SLEEP_MULTIPLIER = 2;
+
+	/**
+	 * A tired character falling asleep sleeps the rest of their tiredness plus at least this long
+	 */
+	static readonly TIRED_MINIMUM_EXTRA_SLEEP_MINUTES = 180;
+
+	/**
+	 * A tired character taking a bed during its cooldown sleeps this share of the rest of their tiredness: the sleep skipped
+	 */
+	static readonly TIRED_CATCH_UP_SLEEP_RATIO = 0.5;
+
+	/**
+	 * Health lost per hour of travel left when setting off again on sore feet, pro rata
+	 */
+	static readonly SET_OFF_HEALTH_COST_PER_HOUR = 5;
 
 	/**
 	 * A spread health loss never brings the player below this health
@@ -143,7 +199,7 @@ export abstract class AlterationConstants {
 	static readonly DRUNK_RANDOM_CHOICE_CHANCE = 1 / 3;
 
 	/**
-	 * When a second affection arrives, the longest one stays, extended by this ratio of the other one
+	 * When a second affection arrives, the result lasts as long as the longest of the two, extended by this ratio of the other one
 	 */
 	static readonly SECOND_AFFECTION_EXTENSION_RATIO = 0.5;
 

@@ -2,6 +2,7 @@ import {
 	describe, expect, it
 } from "vitest";
 import { Effect } from "../../src/types/Effect";
+import { ItemEnchantment } from "../../src/types/ItemEnchantment";
 import {
 	ACTIVITY_EXITS, AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants, COOKED_REMEDIES
 } from "../../src/constants/AlterationConstants";
@@ -40,16 +41,26 @@ describe("Effect slots", () => {
 			"working"
 		]);
 		expect(Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).map(effect => effect.id).sort()).toEqual([
+			"astray",
 			"burning",
 			"confounded",
+			"deadDrunk",
 			"drunk",
+			"famished",
+			"feverish",
 			"freezing",
 			"hurt",
+			"hypothermia",
+			"infectedWound",
 			"injured",
 			"lost",
 			"scared",
 			"sick",
-			"starving"
+			"slow",
+			"starving",
+			"terrified",
+			"tired",
+			"weakened"
 		]);
 		expect(Effect.getAllOfSlot(ALTERATION_SLOTS.STATE)).toEqual([Effect.NOT_STARTED, Effect.DEAD, Effect.NO_EFFECT]);
 	});
@@ -131,7 +142,12 @@ describe("Effect remedies", () => {
 			.map(affection => affection.id)
 			.sort();
 
-		expect(curedBySleep).toEqual(["confounded", "drunk"]);
+		expect(curedBySleep).toEqual([
+			"astray",
+			"confounded",
+			"deadDrunk",
+			"drunk"
+		]);
 	});
 
 	it("gives no remedy nor effect to an activity, and no exit to an affection", () => {
@@ -146,5 +162,96 @@ describe("Effect minimum duration", () => {
 		expect(Effect.LOST.minimumDurationTrigger).toBe(AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE);
 		expect(Effect.HURT.minimumDurationTrigger).toBe(AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END);
 		expect(Effect.SCARED.minimumDurationTrigger).toBe(AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END);
+	});
+});
+
+describe("Effect fusions", () => {
+	it("cures a whole fusion with its own remedies and one part of it with the remedies of the other part", () => {
+		expect(Effect.INFECTED_WOUND.isCuredBy(COOKED_REMEDIES.POULTICE)).toBe(true);
+		expect(Effect.INFECTED_WOUND.partialCureOf(COOKED_REMEDIES.POULTICE)).toBeNull();
+		expect(Effect.INFECTED_WOUND.isCuredBy(COOKED_REMEDIES.HERBAL_TEA)).toBe(true);
+		expect(Effect.INFECTED_WOUND.partialCureOf(COOKED_REMEDIES.HERBAL_TEA)).toBe(Effect.HURT);
+		expect(Effect.FEVERISH.partialCureOf(ALTERATION_REMEDIES.MEAL)).toBe(Effect.SICK);
+		expect(Effect.ASTRAY.partialCureOf(ALTERATION_REMEDIES.CITY_ARRIVAL)).toBe(Effect.CONFOUNDED);
+		expect(Effect.ASTRAY.isCuredBy(COOKED_REMEDIES.STEW)).toBe(false);
+	});
+
+	it("lists the remedies curing a whole fusion before those curing one part", () => {
+		expect(Effect.INFECTED_WOUND.remedies).toEqual([
+			ALTERATION_REMEDIES.BED,
+			COOKED_REMEDIES.POULTICE,
+			COOKED_REMEDIES.HERBAL_TEA
+		]);
+	});
+
+	it("puts a dead drunk character to sleep, dizzy at the end of the sleep and still drunk when woken up early", () => {
+		expect(Effect.DEAD_DRUNK.fallsAsleep).toEqual({
+			minutes: AlterationConstants.DEAD_DRUNK_SLEEP_MINUTES,
+			wokenEarlyAs: Effect.DRUNK
+		});
+		expect(Effect.DEAD_DRUNK.partialCureOf(ALTERATION_REMEDIES.SLEEP)).toBe(Effect.CONFOUNDED);
+		expect(Effect.DEAD_DRUNK.timeMinutes).toBe(AlterationConstants.DEAD_DRUNK_SLEEP_MINUTES + Effect.CONFOUNDED.timeMinutes);
+		expect(Effect.DRUNK.fallsAsleep).toBeUndefined();
+	});
+
+	it("lasts, applied directly, as long as its two parts fused: the longest plus half of the other", () => {
+		expect(Effect.FAMISHED.timeMinutes).toBe(Effect.STARVING.timeMinutes * 1.5);
+		expect(Effect.INFECTED_WOUND.timeMinutes).toBe(Effect.SICK.timeMinutes + Effect.HURT.timeMinutes / 2);
+		expect(Effect.TERRIFIED.timeMinutes).toBe(Math.round(Effect.SCARED.timeMinutes * 1.5));
+	});
+
+	it("tells the fusions from the affections", () => {
+		expect(Effect.FAMISHED.isFusion).toBe(true);
+		expect(Effect.INJURED.isFusion).toBe(true);
+		expect(Effect.STARVING.isFusion).toBe(false);
+		expect(Effect.TIRED.isFusion).toBe(false);
+	});
+});
+
+describe("Effect inheritance", () => {
+	it("keeps the effects of the replaced fusion the affection does not have", () => {
+		expect(Effect.INFECTED_WOUND.effectsWithInheritance([Effect.INJURED])).toMatchObject({
+			fragile: true,
+			healingMultiplier: AlterationConstants.SICK_HEALING_MULTIPLIER,
+			maxHealthRatio: AlterationConstants.INJURED_MAX_HEALTH_RATIO,
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.INFECTED_WOUND
+		});
+		expect(Effect.TERRIFIED.effectsWithInheritance([Effect.ASTRAY]).masksChoices).toBe(true);
+		expect(Effect.INJURED.effectsWithInheritance([Effect.HYPOTHERMIA]).spreadHealthLossRatio).toBe(AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.HYPOTHERMIA);
+	});
+
+	it("keeps the fight effects of the replaced fusion but never its starting alteration nor its softening", () => {
+		const effects = Effect.INFECTED_WOUND.effectsWithInheritance([Effect.FAMISHED, Effect.FEVERISH]);
+
+		expect(effects.fight).toEqual({
+			startingAlteration: Effect.INFECTED_WOUND.effects.fight?.startingAlteration,
+			speedMultiplier: AlterationConstants.FAMISHED_SPEED_MULTIPLIER
+		});
+		expect(effects.softening).toBe(Effect.INFECTED_WOUND.effects.softening);
+		expect(Effect.INJURED.effectsWithInheritance([Effect.HYPOTHERMIA]).softening).toBeUndefined();
+		expect(Effect.INJURED.effectsWithInheritance([Effect.HYPOTHERMIA]).fight).toBeUndefined();
+	});
+
+	it("lets the most recent replaced fusion win when two of them do the same", () => {
+		expect(Effect.HURT.effectsWithInheritance([Effect.FAMISHED, Effect.WEAKENED]).spreadHealthLossRatio).toBe(AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.FAMISHED);
+		expect(Effect.HURT.effectsWithInheritance([Effect.WEAKENED, Effect.FAMISHED]).spreadHealthLossRatio).toBe(AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.WEAKENED);
+		expect(Effect.HURT.effectsWithInheritance([])).toEqual(Effect.HURT.effects);
+	});
+});
+
+describe("Effect softening", () => {
+	it("softens an affection with the weapon enchantment of the opposite element only", () => {
+		expect(Effect.BURNING.softeningFor(ItemEnchantment.FROZEN_DAMAGE_1.id)?.spreadHealthLossMultiplier).toBe(AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING);
+		expect(Effect.BURNING.softeningFor(ItemEnchantment.BURNED_DAMAGE_1.id)).toBeNull();
+		expect(Effect.FREEZING.softeningFor(ItemEnchantment.BURNED_DAMAGE_1.id)?.protectsFromStartingAlteration).toBe(true);
+		expect(Effect.HYPOTHERMIA.softeningFor(ItemEnchantment.BURNED_DAMAGE_1.id)?.protectsFromStartingAlteration).toBeUndefined();
+		expect(Effect.FEVERISH.softeningFor(ItemEnchantment.FROZEN_DAMAGE_1.id)?.healingMultiplier).toBe(AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER);
+		expect(Effect.INFECTED_WOUND.softeningFor(ItemEnchantment.POISONED_DAMAGE_1.id)?.protectsFromStartingAlteration).toBe(true);
+	});
+
+	it("softens nothing without a weapon enchantment, nor an affection without softening", () => {
+		expect(Effect.BURNING.softeningFor(null)).toBeNull();
+		expect(Effect.BURNING.softeningFor("unknown")).toBeNull();
+		expect(Effect.HURT.softeningFor(ItemEnchantment.FROZEN_DAMAGE_1.id)).toBeNull();
 	});
 });

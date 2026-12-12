@@ -2699,7 +2699,17 @@
       "lost": "Perdu",
       "fished": "Pêche",
       "working": "Au travail",
-      "burning": "Brûlé"
+      "burning": "Brûlé",
+      "tired": "Fatigué",
+      "slow": "Lent",
+      "famished": "Famélique",
+      "hypothermia": "Hypothermie",
+      "terrified": "Terrorisé",
+      "deadDrunk": "Ivre mort",
+      "infectedWound": "Plaie infectée",
+      "feverish": "Fiévreux",
+      "weakened": "Affaibli",
+      "astray": "Égaré"
     },
     "ended": {
       "titles": {
@@ -2714,7 +2724,17 @@
         "confounded": "{{pseudo}}, vous n'êtes plus étourdi !",
         "scared": "{{pseudo}}, vous n'êtes plus effrayé !",
         "lost": "{{pseudo}}, vous n'êtes plus perdu !",
-        "burning": "{{pseudo}}, vous n'êtes plus brûlé !"
+        "burning": "{{pseudo}}, vous n'êtes plus brûlé !",
+        "tired": "{{pseudo}}, vous n'êtes plus fatigué !",
+        "slow": "{{pseudo}}, vous n'êtes plus lent !",
+        "famished": "{{pseudo}}, vous n'êtes plus famélique !",
+        "hypothermia": "{{pseudo}}, vous n'êtes plus en hypothermie !",
+        "terrified": "{{pseudo}}, vous n'êtes plus terrorisé !",
+        "deadDrunk": "{{pseudo}}, vous n'êtes plus ivre mort !",
+        "infectedWound": "{{pseudo}}, votre plaie n'est plus infectée !",
+        "feverish": "{{pseudo}}, vous n'êtes plus fiévreux !",
+        "weakened": "{{pseudo}}, vous n'êtes plus affaibli !",
+        "astray": "{{pseudo}}, vous n'êtes plus égaré !"
       },
       "descriptions": {
         "sleeping": "{emote:effects.sleeping} Vous ouvrez les yeux, reposé, et pouvez reprendre votre route.",
@@ -2728,7 +2748,17 @@
         "confounded": "{emote:effects.confounded} Vous avez repris vos esprits.",
         "scared": "{emote:effects.scared} Votre peur s'est envolée.",
         "lost": "{emote:effects.lost} Vous avez retrouvé votre chemin.",
-        "burning": "{emote:effects.burning} Vos brûlures ne vous font plus souffrir."
+        "burning": "{emote:effects.burning} Vos brûlures ne vous font plus souffrir.",
+        "tired": "{emote:effects.tired} Votre fatigue s'est dissipée.",
+        "slow": "{emote:effects.slow} Vos pieds ne vous font plus souffrir et vous avez retrouvé votre allure.",
+        "famished": "{emote:effects.famished} Vos forces sont revenues et votre ventre ne crie plus famine.",
+        "hypothermia": "{emote:effects.hypothermia} La chaleur est revenue jusqu'au bout de vos doigts.",
+        "terrified": "{emote:effects.terrified} Votre terreur s'est envolée.",
+        "deadDrunk": "{emote:effects.deadDrunk} Vous avez cuvé votre vin.",
+        "infectedWound": "{emote:effects.infectedWound} L'infection a quitté votre plaie.",
+        "feverish": "{emote:effects.feverish} Votre fièvre est tombée.",
+        "weakened": "{emote:effects.weakened} Vous avez retrouvé vos forces.",
+        "astray": "{emote:effects.astray} Votre égarement a pris fin."
       },
       "causes": {
         "bed": "Une nuit dans un vrai lit en est venue à bout.",
@@ -2739,7 +2769,10 @@
         "cookedRemedy": "Votre remède a fait son effet."
       },
       "healthRecovered": "{emote:unitValues.health} Vie récupérée : **{{health, number}}**",
-      "remainingAffection": "Il vous reste une affection : {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**."
+      "remainingAffection": "Il vous reste une affection : {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
+      "causeDescriptions": {
+        "forcedWake": "{emote:effects.sleeping} Vous vous forcez à ouvrir les yeux avant la fin de votre sommeil."
+      }
     },
     "healthShare": {
       "loss": "{emote:unitValues.lostHealth} Vie perdue : **{{affected, number}}**, dont **{{share, number}}** à cause de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",

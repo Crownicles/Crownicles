@@ -10,7 +10,11 @@ import {
 	AlterationSlot,
 	COOKED_REMEDIES
 } from "../constants/AlterationConstants";
-import { AffectionEffects } from "./AlterationTypes";
+import {
+	AffectionEffects, AffectionFightEffects, AffectionSoftening
+} from "./AlterationTypes";
+import { FightConstants } from "../constants/FightConstants";
+import { ItemEnchantment } from "./ItemEnchantment";
 
 const effects = new Map<string, Effect>();
 
@@ -37,7 +41,69 @@ type EffectDefinition = {
 
 	// Activities only: ratio of the max health recovered per hour spent in the activity, credited when it ends
 	healthRatioPerHour?: number;
+
+	// Affections only: the affection is a fusion of two affections, another one falling on it never adds a third floor
+	fusion?: boolean;
+
+	// Fusions only: remedies curing one part of the fusion, which leaves the other part with the remaining time of the fusion
+	partialCures?: Partial<Record<AlterationRemedy, Effect>>;
+
+	// Affections only: the character falls asleep for this time when the affection starts, and keeps the given affection when woken up before the end
+	fallsAsleep?: AffectionSleep;
 };
+
+/**
+ * Sleep an affection puts the character in (dead drunk)
+ */
+export type AffectionSleep = {
+	minutes: number;
+
+	// The affection the character keeps when woken up before the end of the sleep
+	wokenEarlyAs: Effect;
+};
+
+const FIGHT_ALTERATIONS = FightConstants.FIGHT_ACTIONS.ALTERATION;
+
+/**
+ * The fight effects of a replaced fusion its result keeps: never its starting alteration, a fighter starts with the one
+ * of its own affection only
+ */
+function inheritedFightEffects(inherited: AffectionFightEffects | undefined): AffectionFightEffects {
+	const fight: AffectionFightEffects = { ...inherited };
+	delete fight.startingAlteration;
+	return fight;
+}
+
+/**
+ * The effects of an affection completed by those of a fusion it replaced, when it does not have them already. The
+ * softening belongs to the affection it softens and is never inherited
+ */
+function inheritEffects(own: AffectionEffects, inherited: AffectionEffects): AffectionEffects {
+	const merged: AffectionEffects = {
+		...inherited,
+		...own,
+		softening: own.softening
+	};
+	const fight = {
+		...inheritedFightEffects(inherited.fight),
+		...own.fight
+	};
+	merged.fight = Object.keys(fight).length > 0 ? fight : undefined;
+	for (const key of Object.keys(merged) as (keyof AffectionEffects)[]) {
+		if (merged[key] === undefined) {
+			delete merged[key];
+		}
+	}
+	return merged;
+}
+
+/**
+ * Durations of the fusions applied directly (test command): the fusion of their two parts at full duration, the
+ * longest plus half of the other
+ */
+function fusionMinutes(longest: number, other: number): number {
+	return Math.round(longest + other * AlterationConstants.SECOND_AFFECTION_EXTENSION_RATIO);
+}
 
 const STATE: EffectDefinition = {
 	slot: ALTERATION_SLOTS.STATE,
@@ -54,7 +120,7 @@ export class Effect {
 	public static readonly SLEEPING = new Effect("sleeping", ":sleeping:", 180, {
 		slot: ALTERATION_SLOTS.ACTIVITY,
 		announcesEnd: true,
-		exits: [ACTIVITY_EXITS.GUILD_BONUS],
+		exits: [ACTIVITY_EXITS.FORCED_WAKE, ACTIVITY_EXITS.GUILD_BONUS],
 		naturalEndRemedy: ALTERATION_REMEDIES.SLEEP,
 		healthRatioPerHour: AlterationConstants.SLEEP_HEALTH_RATIO_PER_HOUR
 	});
@@ -76,7 +142,14 @@ export class Effect {
 	public static readonly FREEZING = new Effect("freezing", ":cold_face:", 60, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.FREEZING },
+		effects: {
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.FREEZING,
+			softening: {
+				enchantmentId: ItemEnchantment.BURNED_DAMAGE_1.id,
+				spreadHealthLossMultiplier: AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING,
+				protectsFromStartingAlteration: true
+			}
+		},
 		remedies: [
 			ALTERATION_REMEDIES.BED,
 			ALTERATION_REMEDIES.MEAL,
@@ -90,6 +163,7 @@ export class Effect {
 		exits: [
 			ACTIVITY_EXITS.TOKENS,
 			ACTIVITY_EXITS.TIME_POTION,
+			ACTIVITY_EXITS.SET_OFF,
 			ACTIVITY_EXITS.GUILD_BONUS
 		]
 	});
@@ -117,6 +191,9 @@ export class Effect {
 	public static readonly INJURED = new Effect("injured", ":dizzy_face:", 660, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
+
+		// Two wounds, or a wound and a burn: it combines like a wound with the other affections
+		fusion: true,
 		effects: {
 			fragile: true,
 			maxHealthRatio: AlterationConstants.INJURED_MAX_HEALTH_RATIO
@@ -191,8 +268,175 @@ export class Effect {
 	public static readonly BURNING = new Effect("burning", ":hot_face:", 25, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING },
+		effects: {
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING,
+			softening: {
+				enchantmentId: ItemEnchantment.FROZEN_DAMAGE_1.id,
+				spreadHealthLossMultiplier: AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING,
+				protectsFromStartingAlteration: true
+			}
+		},
 		remedies: [COOKED_REMEDIES.POULTICE]
+	});
+
+	public static readonly TIRED = new Effect("tired", ":yawning_face:", Effect.SLEEPING.timeMinutes * AlterationConstants.TIRED_SKIPPED_SLEEP_MULTIPLIER, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: {
+			fragile: true,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.SLOWED }
+		},
+		remedies: [ALTERATION_REMEDIES.BED]
+	});
+
+	public static readonly SLOW = new Effect("slow", ":snail:", Effect.FEET_HURT.timeMinutes, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { fight: { startingAlteration: FIGHT_ALTERATIONS.SLOWED } },
+		remedies: [ALTERATION_REMEDIES.BED]
+	});
+
+	public static readonly FAMISHED = new Effect("famished", ":bone:", fusionMinutes(Effect.STARVING.timeMinutes, Effect.STARVING.timeMinutes), {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		fusion: true,
+		effects: {
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.FAMISHED,
+			hungry: true,
+			fight: {
+				startingAlteration: FIGHT_ALTERATIONS.WEAK,
+				speedMultiplier: AlterationConstants.FAMISHED_SPEED_MULTIPLIER
+			}
+		},
+		remedies: [ALTERATION_REMEDIES.MEAL, COOKED_REMEDIES.STEW]
+	});
+
+	public static readonly HYPOTHERMIA = new Effect("hypothermia", ":ice_cube:", fusionMinutes(Effect.FREEZING.timeMinutes, Effect.FREEZING.timeMinutes), {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		fusion: true,
+		effects: {
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.HYPOTHERMIA,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.FROZEN },
+
+			// The fire weapon halves the loss, but no longer keeps the frost away in the fights
+			softening: {
+				enchantmentId: ItemEnchantment.BURNED_DAMAGE_1.id,
+				spreadHealthLossMultiplier: AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING
+			}
+		},
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.FIERY_BROTH]
+	});
+
+	public static readonly TERRIFIED = new Effect("terrified", ":fearful:", fusionMinutes(Effect.SCARED.timeMinutes, Effect.SCARED.timeMinutes), {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		fusion: true,
+		effects: {
+			fearful: true,
+			randomDestination: true,
+			disoriented: true,
+			fight: {
+				startingAlteration: FIGHT_ALTERATIONS.PARALYZED,
+				fleesEventFights: true
+			}
+		},
+		remedies: [ALTERATION_REMEDIES.CITY_ARRIVAL]
+	});
+
+	public static readonly DEAD_DRUNK = new Effect("deadDrunk", ":beer:", AlterationConstants.DEAD_DRUNK_SLEEP_MINUTES + Effect.CONFOUNDED.timeMinutes, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		fusion: true,
+		effects: {
+			randomBigEventChoiceChance: AlterationConstants.DRUNK_RANDOM_CHOICE_CHANCE,
+			impairedJudgement: true,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.SLEEPING }
+		},
+
+		// The end of the sleep leaves the dizziness
+		partialCures: { [ALTERATION_REMEDIES.SLEEP]: Effect.CONFOUNDED },
+		fallsAsleep: {
+			minutes: AlterationConstants.DEAD_DRUNK_SLEEP_MINUTES,
+			wokenEarlyAs: Effect.DRUNK
+		}
+	});
+
+	public static readonly INFECTED_WOUND = new Effect("infectedWound", ":microbe:", fusionMinutes(Effect.SICK.timeMinutes, Effect.HURT.timeMinutes), {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		fusion: true,
+		effects: {
+			fragile: true,
+			healingMultiplier: AlterationConstants.SICK_HEALING_MULTIPLIER,
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.INFECTED_WOUND,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.POISONED },
+			softening: {
+				enchantmentId: ItemEnchantment.POISONED_DAMAGE_1.id,
+				protectsFromStartingAlteration: true
+			}
+		},
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.POULTICE],
+		partialCures: { [COOKED_REMEDIES.HERBAL_TEA]: Effect.HURT }
+	});
+
+	public static readonly FEVERISH = new Effect("feverish", ":sneezing_face:", fusionMinutes(Effect.SICK.timeMinutes, Effect.FREEZING.timeMinutes), {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		fusion: true,
+		effects: {
+			healingMultiplier: AlterationConstants.SICK_HEALING_MULTIPLIER,
+			masksChoices: true,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.CONFUSED },
+
+			// The cold of a frost weapon brings the fever down, the delirium stays in the fights
+			softening: {
+				enchantmentId: ItemEnchantment.FROZEN_DAMAGE_1.id,
+				healingMultiplier: AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER
+			}
+		},
+		remedies: [ALTERATION_REMEDIES.BED],
+		partialCures: {
+			[COOKED_REMEDIES.HERBAL_TEA]: Effect.FREEZING,
+			[ALTERATION_REMEDIES.MEAL]: Effect.SICK,
+			[COOKED_REMEDIES.FIERY_BROTH]: Effect.SICK
+		}
+	});
+
+	public static readonly WEAKENED = new Effect("weakened", ":woozy_face:", fusionMinutes(Effect.SICK.timeMinutes, Effect.STARVING.timeMinutes), {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		fusion: true,
+		effects: {
+			healingMultiplier: AlterationConstants.SICK_HEALING_MULTIPLIER,
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.WEAKENED,
+			hungry: true,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.WEAK }
+		},
+		partialCures: {
+			[ALTERATION_REMEDIES.BED]: Effect.STARVING,
+			[COOKED_REMEDIES.HERBAL_TEA]: Effect.STARVING,
+			[ALTERATION_REMEDIES.MEAL]: Effect.SICK,
+			[COOKED_REMEDIES.STEW]: Effect.SICK
+		}
+	});
+
+	public static readonly ASTRAY = new Effect("astray", ":fog:", fusionMinutes(Effect.LOST.timeMinutes, Effect.CONFOUNDED.timeMinutes), {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		fusion: true,
+		effects: {
+			randomDestination: true,
+			disoriented: true,
+			masksChoices: true,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.STUNNED }
+		},
+		partialCures: {
+			[ALTERATION_REMEDIES.CITY_ARRIVAL]: Effect.CONFOUNDED,
+			[ALTERATION_REMEDIES.BED]: Effect.LOST,
+			[ALTERATION_REMEDIES.SLEEP]: Effect.LOST,
+			[COOKED_REMEDIES.MOON_INFUSION]: Effect.LOST
+		}
 	});
 
 
@@ -255,8 +499,12 @@ export class Effect {
 		return this.definition.effects ?? {};
 	}
 
+	/**
+	 * What cures the affection besides its natural end: the remedies curing all of it, then those curing one part of a
+	 * fusion only ({@link partialCureOf})
+	 */
 	get remedies(): readonly AlterationRemedy[] {
-		return this.definition.remedies ?? [];
+		return [...this.definition.remedies ?? [], ...Object.keys(this.definition.partialCures ?? {}) as AlterationRemedy[]];
 	}
 
 	get exits(): readonly ActivityExit[] {
@@ -272,6 +520,48 @@ export class Effect {
 	 */
 	get healthRatioPerHour(): number {
 		return this.definition.healthRatioPerHour ?? 0;
+	}
+
+	/**
+	 * Whether the affection is a fusion of two affections: another affection falling on it never adds a third floor
+	 */
+	get isFusion(): boolean {
+		return this.definition.fusion ?? false;
+	}
+
+	/**
+	 * The sleep the affection puts the character in when it starts, if any
+	 */
+	get fallsAsleep(): AffectionSleep | undefined {
+		return this.definition.fallsAsleep;
+	}
+
+	/**
+	 * What the affection does, completed by the effects of the fusions it replaced that it does not have itself
+	 * @param inheritedFrom - The fusions the affection replaced, the most recent first: it wins when two of them do the same
+	 */
+	effectsWithInheritance(inheritedFrom: readonly Effect[]): AffectionEffects {
+		return inheritedFrom.reduce((effects, fusion) => inheritEffects(effects, fusion.effects), this.effects);
+	}
+
+	/**
+	 * The part of the fusion left when the remedy cures only the other one, null when the remedy cures all of it or nothing
+	 */
+	partialCureOf(remedy: AlterationRemedy): Effect | null {
+		return this.definition.partialCures?.[remedy] ?? null;
+	}
+
+	/**
+	 * How the equipped weapon softens the affection, null when its enchantment does not
+	 * @param weaponEnchantmentId - The enchantment of the equipped weapon at the moment the effect applies
+	 */
+	softeningFor(weaponEnchantmentId: string | null): AffectionSoftening | null {
+		const softening = this.effects.softening;
+		if (!softening || !weaponEnchantmentId) {
+			return null;
+		}
+		const weaponKind = ItemEnchantment.getById(weaponEnchantmentId)?.kind;
+		return weaponKind === ItemEnchantment.getById(softening.enchantmentId)?.kind ? softening : null;
 	}
 
 	isActivity(): boolean {

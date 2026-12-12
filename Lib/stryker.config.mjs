@@ -51,6 +51,7 @@ export default {
 		configFile: "vitest.config.mts"
 	},
 	mutate: [
+		range("src/constants/AffectionFusionConstants.ts", "isPartsInOrder", "findAffectionFusion"),
 		range("src/constants/ClassInfoConstants.ts", "getClassLineageName", "getClassLineage"),
 		range("src/constants/CookingConstants.ts", "hasUnlockedCookingSpecialties"),
 		range("src/constants/CookingConstants.ts", "isRecipeEligibleForSlot"),
@@ -66,6 +67,7 @@ export default {
 		range("src/constants/TokensConstants.ts", "buildRefillExpression"),
 		"src/locks/**/*.ts",
 		"src/packets/interaction/ReactionCollector*.ts",
+		range("src/types/Effect.ts", "inheritedFightEffects", "fusionMinutes"),
 		range("src/types/Effect.ts", "getById", "minimumDurationTrigger"),
 		"src/types/FightActionResult.ts",
 		range("src/types/HomeFeatures.ts", "getSlotCountForCategory"),
