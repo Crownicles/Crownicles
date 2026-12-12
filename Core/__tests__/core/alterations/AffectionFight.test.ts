@@ -181,6 +181,13 @@ describe("rebuildFighterAffection", () => {
 		});
 	});
 
+	it("rebuilds no starting state the logs do not tell, and an avoided one without the enchantment the affection does not declare", () => {
+		expect(rebuildFighterAffection(Effect.CONFOUNDED.id, null)).toBeNull();
+		expect(rebuildFighterAffection(Effect.CONFOUNDED.id, FIGHT_STARTING_STATE_OUTCOMES.AVOIDED)?.startingState).toEqual({
+			alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.STUNNED, outcome: FIGHT_STARTING_STATE_OUTCOMES.AVOIDED
+		});
+	});
+
 	it("rebuilds nothing for an affection doing nothing, an activity or an unknown id", () => {
 		expect(rebuildFighterAffection(Effect.LOST.id, null)).toBeNull();
 		expect(rebuildFighterAffection(Effect.OCCUPIED.id, null)).toBeNull();

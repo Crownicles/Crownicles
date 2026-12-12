@@ -175,6 +175,14 @@ describe("Fighter affection", () => {
 			expect(result.alterations).toBeUndefined();
 		});
 
+		it("keeps the starting state when an alteration comes from elsewhere than the opponent", () => {
+			const fighter = startedWith(STUNNED_START);
+
+			fighter.newAlteration(fightAlterationById(FightAlterations.PROTECTED));
+
+			expect(fighter.alteration?.id).toBe(FightAlterations.STUNNED);
+		});
+
 		it("keeps the alteration of the opponent once it replaced the starting state", () => {
 			const fighter = startedWith(STUNNED_START);
 
