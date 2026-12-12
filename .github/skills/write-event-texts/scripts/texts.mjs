@@ -90,6 +90,9 @@ const TEXT_RULES = [
 		level: "warnings", test: text => /(?<!\p{L})(?:désormais|plus jamais|à jamais|pour toujours)(?!\p{L})/iu.test(text), message: "\"désormais\", \"plus jamais\": the world stays in a permanent present, an outcome leaves no lasting change"
 	},
 	{
+		level: "errors", test: text => /chroniq/iu.test(text), message: "\"chronique\" is a forbidden word: say what happens (votre aventure, le Concours, les exploits notés)"
+	},
+	{
 		level: "warnings", test: text => /encore et encore|de plus en plus fort/u.test(text), message: "escalation (encore et encore, de plus en plus fort): the player reacts at once"
 	},
 	{

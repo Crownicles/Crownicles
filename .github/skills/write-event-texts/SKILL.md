@@ -33,6 +33,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
 - **Mots simples et courants.**
   - Pas de vocabulaire rare pour faire « médiéval » : pavoisé, poterne, échauguette, oriflamme, mâchicoulis…
   - Un mot que personne n'emploie sonne « IA ».
+  - **Le mot « chronique » est interdit**, « Grande Chronique » compris : dites ce qui se passe (*votre aventure commence*, *le Concours note vos exploits*). Le validateur le refuse.
   - Pas de chose que le joueur ne se représente pas, même si elle existe : *un pont de neige* (qu'on trouve en haute montagne) est devenu *un gros rocher tombé de plus haut, coincé entre les deux bords* (le propriétaire, event 21).
   - Pas de jargon juridique ou administratif d'aujourd'hui : *outrage à un agent public* sonne comme un tribunal moderne, et l'outrage, ce sont des insultes, pas des coups.
 - **Pas d'expression inventée.** Une image doit exister en français. Sinon, on dit les choses simplement.
