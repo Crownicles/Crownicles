@@ -27,6 +27,7 @@ import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { chooseDestination } from "./ReportDestinationService";
 import { withLockedPlayerSafe } from "../utils/withLockedPlayerSafe";
 import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
+import { getEventFightFleeingAffection } from "../alterations/AffectionFight";
 
 /**
  * Where the player goes once the fight is over, as decided by the outcome
@@ -49,6 +50,16 @@ export type PendingBigEventFight = {
 
 	// When the big event started: it ends with the fight
 	eventStartDate: Date;
+};
+
+/**
+ * How the fight of an outcome ended
+ */
+type BigEventFightResult = {
+	won: boolean;
+
+	// The affection that made the player flee the fight, which counts as a defeat
+	fledAffectionId?: string;
 };
 
 async function chooseBigEventDestinationUnderLock(
@@ -77,18 +88,18 @@ async function chooseBigEventDestinationUnderLock(
 async function endBigEventFightUnderLock(
 	lockedPlayer: Locked<Player>,
 	pending: PendingBigEventFight,
-	won: boolean,
+	fightResult: BigEventFightResult,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
-	const consequences = won ? pending.fight.won : pending.fight.lost;
+	const consequences = fightResult.won ? pending.fight.won : pending.fight.lost;
 	const result = await applyOutcomeFightConsequencesUnderLock(consequences, lockedPlayer, response);
 	response.push(makePacket(CommandReportBigEventFightResultRes, {
 		eventId: pending.eventId,
 		possibilityId: pending.possibilityId,
 		outcomeId: pending.outcomeId,
 		monsterId: pending.fight.monster,
-		won,
+		...fightResult,
 		...result
 	}));
 	await applyOutcomeRandomItem(consequences ?? {}, lockedPlayer, context, response);
@@ -102,7 +113,7 @@ async function endBigEventFightUnderLock(
 async function endBigEventFight(
 	player: Player,
 	pending: PendingBigEventFight,
-	won: boolean,
+	fightResult: BigEventFightResult,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
@@ -110,7 +121,7 @@ async function endBigEventFight(
 	try {
 		await withLockedEntities(
 			[Player.lockKey(player.id), PlayerMissionsInfo.lockKey(player.id)] as const,
-			([lockedPlayer]) => endBigEventFightUnderLock(lockedPlayer, pending, won, context, response)
+			([lockedPlayer]) => endBigEventFightUnderLock(lockedPlayer, pending, fightResult, context, response)
 		);
 	}
 	catch (e) {
@@ -123,7 +134,8 @@ async function endBigEventFight(
 
 /**
  * Start the fight an outcome of a big event triggered. The player fights with the energy they have left,
- * and chooses their next destination once the fight is over.
+ * and chooses their next destination once the fight is over. A player whose affection makes them flee does not fight:
+ * fleeing counts as a defeat with all its consequences, so that it is never safer than fighting.
  * @param player
  * @param pending - The fight and the outcome that triggered it
  * @param context
@@ -146,6 +158,15 @@ export async function startBigEventFight(
 		return;
 	}
 
+	const fleeingAffection = getEventFightFleeingAffection(player);
+	if (fleeingAffection) {
+		await endBigEventFight(player, pending, {
+			won: false,
+			fledAffectionId: fleeingAffection.id
+		}, context, response);
+		return;
+	}
+
 	const playerFighter = new PlayerFighter(player, playerClass);
 	await playerFighter.loadStats(true);
 
@@ -161,7 +182,7 @@ export async function startBigEventFight(
 	);
 	fight.setEndCallback(async (endedFight, endFightResponse) => {
 		const won = endedFight.isADraw() || endedFight.getWinnerFighter() instanceof PlayerFighter;
-		await endBigEventFight(await Players.getById(player.id), pending, won, context, endFightResponse);
+		await endBigEventFight(await Players.getById(player.id), pending, { won }, context, endFightResponse);
 	});
 	await fight.startFight(response);
 }

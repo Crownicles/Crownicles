@@ -55,6 +55,8 @@ import { startKingGuardFight } from "./KingGuardFightCommand";
 import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
 import { notifyQuestStepCompleted } from "../../core/quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import { getFightAffectionWarning } from "../../core/alterations/AffectionFight";
+import { actsInFight } from "../../../../Lib/src/utils/FightAffectionUtils";
 
 /*
  * Map to store the cooldowns of players who have been defenders in ranked fights
@@ -135,15 +137,17 @@ export async function updatePlayersEloAndCooldowns(
 }
 
 /**
- * Send notification to defending player that they were attacked
+ * Send notification to defending player that they were attacked, with what their affection did in the fight
  */
 function notifyDefenderOfAttack(fight: FightController): void {
 	const defendingFighter = fight.getNonFightInitiatorFighter();
 	if (defendingFighter instanceof AiPlayerFighter) {
+		const defenderAffection = defendingFighter.getAffection();
 		PacketUtils.sendNotifications([
 			makePacket(PlayerWasAttackedNotificationPacket, {
 				keycloakId: defendingFighter.player.keycloakId,
-				attackedByPlayerKeycloakId: fight.fightInitiator.player.keycloakId
+				attackedByPlayerKeycloakId: fight.fightInitiator.player.keycloakId,
+				...actsInFight(defenderAffection) ? { defenderAffection } : {}
 			})
 		]);
 	}
@@ -451,7 +455,8 @@ export default class FightCommand {
 		}
 
 		const collector = new ReactionCollectorFight(
-			await getPlayerStats(player)
+			await getPlayerStats(player),
+			getFightAffectionWarning(player, playerActiveObjects.weapon.itemEnchantmentId)
 		);
 
 		const collectorPacket = new ReactionCollectorInstance(

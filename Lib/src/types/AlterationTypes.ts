@@ -1,9 +1,10 @@
 /**
- * Effects of an affection in the fights of the player, in attack and in defense, never in friendly fights
+ * Effects of an affection in the fights of the player, in attack and in defense (during its normal duration only), never
+ * in friendly fights. The fragile flag and the healing multiplier of the affection also apply in its fights
  */
 export type AffectionFightEffects = {
 
-	// Fight alteration the fighter starts the fight with, before the first turn
+	// Fight alteration (id of FightConstants.FIGHT_ACTIONS.ALTERATION) the fighter starts the fight with, before the first turn
 	startingAlteration?: string;
 
 	// Multipliers of the stats of the fighter during the whole fight
@@ -11,7 +12,7 @@ export type AffectionFightEffects = {
 	defenseMultiplier?: number;
 	speedMultiplier?: number;
 
-	// An event fight is fled, and counts as a defeat
+	// The fight of a big event outcome is fled, and counts as a defeat. Where the fighter cannot flee (defense, island), its starting alteration applies
 	fleesEventFights?: boolean;
 };
 
@@ -27,7 +28,10 @@ export type AffectionSoftening = {
 	// Healing multiplier replacing the one of the affection
 	healingMultiplier?: number;
 
-	// The fighter does not start the fight with the starting alteration of the affection
+	/*
+	 * The fighter does not start the fight with the starting alteration of the affection, when the weapon enchantment
+	 * protects from it (EnchantmentUtils.getWeaponAlterationEnchantment). A fusion losing this protection does not declare it
+	 */
 	protectsFromStartingAlteration?: boolean;
 };
 

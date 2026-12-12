@@ -105,6 +105,9 @@ export class AiPlayerFighter extends PlayerBaseFighter {
 		this.stats.maxEnergy = this.player.getMaxCumulativeEnergy(playerActiveObjects, this.level);
 		this.stats.energy = this.stats.maxEnergy;
 		this.loadCombatStats(playerActiveObjects, isPvE, !this.withoutConsequences);
+		if (!this.withoutConsequences) {
+			this.loadAffection(playerActiveObjects);
+		}
 		this.glory = this.player.getGloryPoints();
 		this.metallicItemCount = await this.countItemsWithTag(ItemConstants.TAGS.METALLIC);
 		await this.loadPetEntity();

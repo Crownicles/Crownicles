@@ -223,6 +223,9 @@ export class CommandReportBigEventFightResultRes extends CrowniclesPacket {
 
 	won!: boolean;
 
+	// The affection that made the player flee the fight: it counts as a defeat
+	fledAffectionId?: string;
+
 	experience!: number;
 
 	effect?: {

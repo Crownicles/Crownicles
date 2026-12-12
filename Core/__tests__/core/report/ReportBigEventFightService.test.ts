@@ -115,8 +115,20 @@ function lockedPlayerDouble(): Record<string, unknown> {
 
 let lockedPlayer: ReturnType<typeof lockedPlayerDouble>;
 
+/**
+ * The player starting the fight, with the affection counting in its fights
+ */
+function traveller(affection: Effect | null = null): Player {
+	return asPlayer({
+		id: 3,
+		class: 1,
+		getAffection: () => affection,
+		affectionRemainingTime: () => 0
+	});
+}
+
 async function fightAndEnd(won: boolean): Promise<CrowniclesPacket[]> {
-	await startBigEventFight(asPlayer({ id: 3, class: 1 }), pending, context, []);
+	await startBigEventFight(traveller(), pending, context, []);
 	const response: CrowniclesPacket[] = [];
 	await doubles.fights[0].endCallback!({
 		isADraw: () => false,
@@ -144,7 +156,7 @@ describe("startBigEventFight", () => {
 	it("should fight the monster of the outcome at its fixed level, like a PvE fight", async () => {
 		const response: CrowniclesPacket[] = [];
 
-		await startBigEventFight(asPlayer({ id: 3, class: 1 }), pending, context, response);
+		await startBigEventFight(traveller(), pending, context, response);
 
 		const [fight] = doubles.fights;
 		expect(fight.fighters.fighter2.level).toBe(40);
@@ -177,6 +189,26 @@ describe("startBigEventFight", () => {
 		});
 		expect(lockedPlayer.setLastReportWithEffect).toHaveBeenCalledWith(60, Effect.OCCUPIED, expect.anything());
 		expect(chooseDestination).toHaveBeenCalled();
+	});
+
+	it("should make a fearful player flee the fight, which counts as a defeat with all its consequences", async () => {
+		const response: CrowniclesPacket[] = [];
+
+		await startBigEventFight(traveller(Effect.SCARED), pending, context, response);
+
+		expect(doubles.fights).toHaveLength(0);
+		expect(response[0]).toBeInstanceOf(CommandReportBigEventFightResultRes);
+		expect(response[0]).toMatchObject({
+			won: false, fledAffectionId: Effect.SCARED.id, money: -150, health: -20
+		});
+		expect(lockedPlayer.setLastReportWithEffect).toHaveBeenCalledWith(60, Effect.OCCUPIED, expect.anything());
+		expect(chooseDestination).toHaveBeenCalled();
+	});
+
+	it("should make a player whose affection does not flee fight the monster", async () => {
+		await startBigEventFight(traveller(Effect.HURT), pending, context, []);
+
+		expect(doubles.fights).toHaveLength(1);
 	});
 
 	it("should not choose a destination for a player the fight killed", async () => {

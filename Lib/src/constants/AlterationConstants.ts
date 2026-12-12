@@ -109,6 +109,19 @@ export abstract class AlterationConstants {
 	static readonly FRAGILE_HEALTH_LOSS_MULTIPLIER = 1.5;
 
 	/**
+	 * Damages a fragile fighter (hurt, injured) receives in its fights are multiplied by this value
+	 */
+	static readonly FRAGILE_FIGHT_DAMAGE_TAKEN_MULTIPLIER = 1.25;
+
+	/**
+	 * Attack and defense of a drunk fighter during the whole fight
+	 */
+	static readonly DRUNK_FIGHT_MULTIPLIERS = {
+		ATTACK: 1.05,
+		DEFENSE: 0.7
+	} as const;
+
+	/**
 	 * Heals of a sick player are multiplied by this value
 	 */
 	static readonly SICK_HEALING_MULTIPLIER = 0.5;

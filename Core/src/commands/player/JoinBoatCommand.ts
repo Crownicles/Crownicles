@@ -37,6 +37,7 @@ import { PlayerActiveObjects } from "../../core/database/game/models/PlayerActiv
 import { InventorySlots } from "../../core/database/game/models/InventorySlot";
 import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { getFightAffectionWarning } from "../../core/alterations/AffectionFight";
 
 
 /**
@@ -158,8 +159,11 @@ export default class JoinBoatCommand {
 
 		const collector = new ReactionCollectorJoinBoat(
 			price,
-			player.getCumulativeEnergy(playerActiveObjects),
-			player.getMaxCumulativeEnergy(playerActiveObjects)
+			{
+				current: player.getCumulativeEnergy(playerActiveObjects),
+				max: player.getMaxCumulativeEnergy(playerActiveObjects)
+			},
+			getFightAffectionWarning(player, playerActiveObjects.weapon.itemEnchantmentId)
 		);
 
 		const collectorPacket = new ReactionCollectorInstance(

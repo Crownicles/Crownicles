@@ -11,6 +11,8 @@ import {
 	COOKED_REMEDIES
 } from "../constants/AlterationConstants";
 import { AffectionEffects } from "./AlterationTypes";
+import { FightConstants } from "../constants/FightConstants";
+import { ItemEnchantment } from "./ItemEnchantment";
 
 const effects = new Map<string, Effect>();
 
@@ -64,7 +66,11 @@ export class Effect {
 		announcesEnd: true,
 		effects: {
 			randomBigEventChoiceChance: AlterationConstants.DRUNK_RANDOM_CHOICE_CHANCE,
-			impairedJudgement: true
+			impairedJudgement: true,
+			fight: {
+				attackMultiplier: AlterationConstants.DRUNK_FIGHT_MULTIPLIERS.ATTACK,
+				defenseMultiplier: AlterationConstants.DRUNK_FIGHT_MULTIPLIERS.DEFENSE
+			}
 		},
 		remedies: [
 			ALTERATION_REMEDIES.BED,
@@ -76,7 +82,14 @@ export class Effect {
 	public static readonly FREEZING = new Effect("freezing", ":cold_face:", 60, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.FREEZING },
+		effects: {
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.FREEZING,
+			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.FROZEN },
+			softening: {
+				enchantmentId: ItemEnchantment.BURNED_DAMAGE_1.id,
+				protectsFromStartingAlteration: true
+			}
+		},
 		remedies: [
 			ALTERATION_REMEDIES.BED,
 			ALTERATION_REMEDIES.MEAL,
@@ -119,7 +132,8 @@ export class Effect {
 		announcesEnd: true,
 		effects: {
 			fragile: true,
-			maxHealthRatio: AlterationConstants.INJURED_MAX_HEALTH_RATIO
+			maxHealthRatio: AlterationConstants.INJURED_MAX_HEALTH_RATIO,
+			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING }
 		},
 		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.CRYSTAL_OINTMENT]
 	});
@@ -139,7 +153,8 @@ export class Effect {
 		announcesEnd: true,
 		effects: {
 			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.STARVING,
-			hungry: true
+			hungry: true,
+			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.WEAK }
 		},
 		remedies: [ALTERATION_REMEDIES.MEAL, COOKED_REMEDIES.STEW]
 	});
@@ -147,7 +162,10 @@ export class Effect {
 	public static readonly CONFOUNDED = new Effect("confounded", ":confounded:", 40, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { masksChoices: true },
+		effects: {
+			masksChoices: true,
+			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.STUNNED }
+		},
 		remedies: [
 			ALTERATION_REMEDIES.BED,
 			ALTERATION_REMEDIES.SLEEP,
@@ -158,7 +176,13 @@ export class Effect {
 	public static readonly SCARED = new Effect("scared", ":scream:", 15, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { fearful: true },
+		effects: {
+			fearful: true,
+			fight: {
+				startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.STUNNED,
+				fleesEventFights: true
+			}
+		},
 		remedies: [ALTERATION_REMEDIES.CITY_ARRIVAL]
 	});
 
@@ -191,7 +215,14 @@ export class Effect {
 	public static readonly BURNING = new Effect("burning", ":hot_face:", 25, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING },
+		effects: {
+			spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING,
+			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.BURNED },
+			softening: {
+				enchantmentId: ItemEnchantment.FROZEN_DAMAGE_1.id,
+				protectsFromStartingAlteration: true
+			}
+		},
 		remedies: [COOKED_REMEDIES.POULTICE]
 	});
 
