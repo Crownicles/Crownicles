@@ -21,6 +21,9 @@ import {
 } from "../../../Lib/src/constants/AlterationBlockingConstants";
 import { REMEDY_SOURCES } from "../../../Lib/src/constants/AffectionSheetConstants";
 import { PacketUtils } from "../../src/utils/PacketUtils";
+import { DiscordCache } from "../../src/bot/DiscordCache";
+import { CrowniclesInteraction } from "../../src/messages/CrowniclesInteraction";
+import { ButtonInteraction } from "discord.js";
 import {
 	clickOn, componentsOf, dispatch, embedsOf, fakeClick, fakeCommand, fakeUser, latestCollector, sentPackets, setupRendering,
 	singleMessage
@@ -75,6 +78,26 @@ describe("A command refused by an alteration", () => {
 		await clickOn(collector, fakeClick(command.interaction.user, `alterationExit_${ACTIVITY_EXITS.TOKENS}`));
 		expect(sentPackets()).toHaveLength(1);
 		expect(collector.ended).toBe(true);
+	});
+
+	it("offers no exit to another player refused while answering the command", async () => {
+		const command = fakeCommand("Seller");
+		const click = fakeClick(fakeUser("Buyer"), "accept");
+		DiscordCache.cacheButtonInteraction(CrowniclesInteraction.cast(click as unknown as ButtonInteraction, command.interaction.userLanguage));
+		await dispatch({
+			...command.context,
+			discord: {
+				...command.discord,
+				buttonInteraction: click.id
+			}
+		}, makePacket(RequirementEffectPacket, {
+			currentEffectId: "occupied",
+			remainingTime: 30 * MINUTE_MS,
+			exits: [ACTIVITY_EXITS.TOKENS]
+		}));
+
+		expect(click.messages).toHaveLength(1);
+		expect(componentsOf(click.messages[0])).toEqual([]);
 	});
 
 	it("shows no button without an exit to take", async () => {

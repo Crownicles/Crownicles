@@ -38,7 +38,7 @@ type EffectReplyTarget = {
  * @param alterationDescription - The activity or the state and its remaining time
  * @param lng
  */
-export function buildRefusalDescription(packet: RequirementEffectPacket, alterationDescription: string, lng: Language): string {
+function buildRefusalDescription(packet: RequirementEffectPacket, alterationDescription: string, lng: Language): string {
 	if (!packet.affectionRefusal) {
 		return alterationDescription;
 	}
@@ -102,12 +102,14 @@ export default class CommandRequirementHandlers {
 		if (!interaction) {
 			return;
 		}
-		const exitsRow = buildExitButtonsRow(packet.exits, lng);
+		// The exits act for the author of the command: another player refused while answering it (the buyer of a pet) gets none
+		const clickUser = MessagesUtils.getClickUser(context);
+		const exitsRow = !clickUser || clickUser.id === context.discord?.user ? buildExitButtonsRow(packet.exits, lng) : null;
 		const message = await replyEphemerally(interaction, {
 			embeds: [
 				new CrowniclesEmbed()
 					.setErrorColor()
-					.formatAuthor(effectsText.title, MessagesUtils.getClickUser(context) ?? interaction.user)
+					.formatAuthor(effectsText.title, clickUser ?? interaction.user)
 					.setDescription(buildRefusalDescription(packet, effectsText.description, lng))
 			],
 			...exitsRow ? { components: [exitsRow] } : {}
