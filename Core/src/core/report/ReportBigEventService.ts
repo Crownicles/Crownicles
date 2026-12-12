@@ -56,7 +56,6 @@ import { EventTraces } from "../../data/events/EventTraces";
 import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
 import { notifyQuestStepOfBigEvent } from "../quests/Quests";
 import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
-import { Effect } from "../../../../Lib/src/types/Effect";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 /**
@@ -161,8 +160,8 @@ function isChoiceDrawable(choice: BigEventChoice, otherPossibilities: Possibilit
 /**
  * Whether the affection of the player draws the possibility at random this time
  */
-function affectionDrawsTheChoice(affection: Effect, choice: BigEventChoice, otherPossibilities: PossibilityEntry[]): boolean {
-	const chance = affection.effects.randomBigEventChoiceChance;
+function affectionDrawsTheChoice(player: Player, choice: BigEventChoice, otherPossibilities: PossibilityEntry[]): boolean {
+	const chance = player.getAffectionEffects()?.randomBigEventChoiceChance;
 	if (chance === undefined || !isChoiceDrawable(choice, otherPossibilities)) {
 		return false;
 	}
@@ -177,7 +176,7 @@ function affectionDrawsTheChoice(affection: Effect, choice: BigEventChoice, othe
 export function drawPossibility(player: Player, choice: BigEventChoice): DrawnPossibility {
 	const affection = player.getAffection();
 	const otherPossibilities = choice.possibilities.filter(possibility => possibility[0] !== choice.possibility[0]);
-	if (!affection || !affectionDrawsTheChoice(affection, choice, otherPossibilities)) {
+	if (!affection || !affectionDrawsTheChoice(player, choice, otherPossibilities)) {
 		return { possibility: choice.possibility };
 	}
 	return {

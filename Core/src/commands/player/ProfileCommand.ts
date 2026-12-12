@@ -38,7 +38,9 @@ import { getCookingGrade } from "../../../../Lib/src/constants/CookingConstants"
 import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
-import { buildAffectionSheet } from "../../core/alterations/AffectionSheet";
+import {
+	buildAffectionSheet, inheritedFromData
+} from "../../core/alterations/AffectionSheet";
 import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
 
 /**
@@ -129,7 +131,8 @@ function buildAffectionData(player: Player): CommandProfilePacketRes["playerData
 	return affection
 		? {
 			id: affection.id,
-			timeLeft: player.affectionRemainingTime()
+			timeLeft: player.affectionRemainingTime(),
+			...inheritedFromData(player)
 		}
 		: undefined;
 }

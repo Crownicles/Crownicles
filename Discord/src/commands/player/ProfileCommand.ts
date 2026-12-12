@@ -31,7 +31,7 @@ import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { ColorConstants } from "../../../../Lib/src/constants/ColorConstants";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
 import {
-	formatAffectionLasting, formatAffectionSheet
+	formatAffectionSheet, formatAffectionWithInheritance
 } from "../../utils/AlterationDisplayUtils";
 
 /**
@@ -118,7 +118,12 @@ function formatProfileAffection(playerData: CommandProfilePacketRes["playerData"
 		return formatAffectionSheet(playerData.affectionSheet, lng);
 	}
 	const affection = playerData.affection;
-	return affection ? formatAffectionLasting(affection.id, Date.now() + affection.timeLeft, lng) : "";
+	return affection
+		? formatAffectionWithInheritance({
+			...affection,
+			endTime: Date.now() + affection.timeLeft
+		}, lng)
+		: "";
 }
 
 /**

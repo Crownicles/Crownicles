@@ -153,6 +153,46 @@
       "self": "Vous êtes actuellement brûlé !",
       "other": "{{pseudo}} est actuellement brûlé !"
     },
+    "tired": {
+      "self": "Vous êtes actuellement fatigué !",
+      "other": "{{pseudo}} est actuellement fatigué !"
+    },
+    "slow": {
+      "self": "Vous êtes actuellement ralenti !",
+      "other": "{{pseudo}} est actuellement ralenti !"
+    },
+    "famished": {
+      "self": "Vous êtes actuellement famélique !",
+      "other": "{{pseudo}} est actuellement famélique !"
+    },
+    "hypothermia": {
+      "self": "Vous êtes actuellement en hypothermie !",
+      "other": "{{pseudo}} est actuellement en hypothermie !"
+    },
+    "terrified": {
+      "self": "Vous êtes actuellement terrorisé !",
+      "other": "{{pseudo}} est actuellement terrorisé !"
+    },
+    "deadDrunk": {
+      "self": "Vous êtes actuellement ivre mort !",
+      "other": "{{pseudo}} est actuellement ivre mort !"
+    },
+    "infectedWound": {
+      "self": "Votre plaie est actuellement infectée !",
+      "other": "La plaie de {{pseudo}} est actuellement infectée !"
+    },
+    "feverish": {
+      "self": "Vous êtes actuellement fiévreux !",
+      "other": "{{pseudo}} est actuellement fiévreux !"
+    },
+    "weakened": {
+      "self": "Vous êtes actuellement affaibli !",
+      "other": "{{pseudo}} est actuellement affaibli !"
+    },
+    "astray": {
+      "self": "Vous êtes actuellement égaré !",
+      "other": "{{pseudo}} est actuellement égaré !"
+    },
     "notStartedHint": {
       "self": "Utilisez la commande {command:report} pour commencer votre aventure !",
       "other": "Impossible d'effectuer cette action."

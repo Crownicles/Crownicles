@@ -171,11 +171,32 @@ function addMealSections(
 	}
 }
 
+/**
+ * What a room gives: a night and its health, or only the sleep a tired player catches up during the cooldown of the beds
+ */
+function roomDescription(room: {
+	price: number; health: number;
+}, catchUpSleepMinutes: number | undefined, lng: Language): string {
+	if (catchUpSleepMinutes) {
+		return i18n.t("commands:report.city.inns.roomCatchUpDescription", {
+			lng,
+			price: room.price,
+			time: i18n.formatDuration(catchUpSleepMinutes, lng)
+		});
+	}
+	return i18n.t("commands:report.city.inns.roomDescription", {
+		lng,
+		price: room.price,
+		health: room.health
+	});
+}
+
 function addRoomSections(
 	container: ContainerBuilder,
 	rooms: {
 		roomId: string; price: number; health: number;
 	}[] | undefined,
+	catchUpSleepMinutes: number | undefined,
 	lng: Language
 ): void {
 	if ((rooms?.length ?? 0) === 0) {
@@ -187,11 +208,7 @@ function addRoomSections(
 			container,
 			emote: CrowniclesIcons.rooms[room.roomId],
 			title: i18n.t(`commands:report.city.inns.rooms.${room.roomId}`, { lng }),
-			description: i18n.t("commands:report.city.inns.roomDescription", {
-				lng,
-				price: room.price,
-				health: room.health
-			}),
+			description: roomDescription(room, catchUpSleepMinutes, lng),
 			customId: `${ReportCityMenuIds.ROOM_PREFIX}${room.roomId}`,
 			buttonLabel: i18n.t("commands:report.city.buttons.rent", { lng })
 		});
@@ -221,7 +238,7 @@ export function getInnMenu(params: InnMenuParams): CrowniclesNestedMenu {
 	addInnTitle(container, lng, params.pseudo);
 	addInnStoryAndStats(container, cityData, params.innId, lng);
 	addMealSections(container, inn?.meals, lng);
-	addRoomSections(container, inn?.rooms, lng);
+	addRoomSections(container, inn?.rooms, cityData.catchUpSleepMinutes, lng);
 	addInnNavigation(container, lng);
 
 	return {

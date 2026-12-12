@@ -144,6 +144,11 @@ async function addAffectionColumns(context: QueryInterface): Promise<void> {
 		allowNull: false,
 		defaultValue: 0
 	});
+	await context.addColumn("players", "affectionInheritedFrom", {
+		type: DataTypes.STRING(128), // eslint-disable-line new-cap
+		allowNull: true,
+		defaultValue: null
+	});
 }
 
 /**
@@ -207,6 +212,7 @@ export async function up({ context }: { context: QueryInterface }): Promise<void
 }
 
 export async function down({ context }: { context: QueryInterface }): Promise<void> {
+	await context.removeColumn("players", "affectionInheritedFrom");
 	await context.removeColumn("players", "affectionHealthLost");
 	await context.removeColumn("players", "affectionLastsUntilTrigger");
 	await context.removeColumn("players", "affectionEndDate");

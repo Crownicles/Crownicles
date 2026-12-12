@@ -12,7 +12,9 @@ import { Constants } from "../../../../Lib/src/constants/Constants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { ReportConstants } from "../../../../Lib/src/constants/ReportConstants";
-import { applyAffectionUnderLock } from "../alterations/PlayerAlterations";
+import {
+	applyAffectionUnderLock, sleepOffTiredness
+} from "../alterations/PlayerAlterations";
 
 /**
  * Travel time functions class
@@ -347,6 +349,9 @@ export abstract class TravelTime {
 		}
 		else {
 			player.effectDuration = effect.timeMinutes;
+		}
+		if (effect === Effect.SLEEPING) {
+			player.effectDuration = sleepOffTiredness(player, player.effectDuration, date);
 		}
 		player.effectEndDate = new Date(date.valueOf() + minutesToMilliseconds(asMinutes(player.effectDuration)));
 

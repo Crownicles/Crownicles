@@ -349,7 +349,7 @@ export async function chooseDestination(
 	}
 
 	const randomDestinationAffection = forcedLink ? null : player.getAffection();
-	if (randomDestinationAffection?.effects.randomDestination) {
+	if (randomDestinationAffection && player.getAffectionEffects()?.randomDestination) {
 		await chooseRandomDestinationOfAffection(player, response, {
 			destinationMaps,
 			cityStayScore,

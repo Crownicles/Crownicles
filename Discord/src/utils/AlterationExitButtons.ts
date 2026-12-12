@@ -7,7 +7,9 @@ import {
 import {
 	ACTIVITY_EXITS, ActivityExit
 } from "../../../Lib/src/constants/AlterationConstants";
-import { CommandReportUseTokensPacketReq } from "../../../Lib/src/packets/commands/CommandReportPacket";
+import {
+	CommandReportSetOffPacketReq, CommandReportUseTokensPacketReq, CommandReportWakeUpPacketReq
+} from "../../../Lib/src/packets/commands/CommandReportPacket";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { Constants } from "../../../Lib/src/constants/Constants";
 import { Language } from "../../../Lib/src/Language";
@@ -29,14 +31,23 @@ const EXIT_BUTTON_ID_PREFIX = "alterationExit_";
 
 /**
  * The button of each exit of an activity offered by a refusal: the single mapping exit → action. Core only offers the
- * exits the player can take right now (see OFFERED_EXITS in Core). The forced wake of sleeping and the set off of sore
- * feet join this table with the request of their action when they exist, and every refusal shows them
+ * exits the player can take right now (see OFFERED_EXITS in Core)
  */
 export const EXIT_BUTTONS: Readonly<Partial<Record<ActivityExit, ExitButton>>> = {
 	[ACTIVITY_EXITS.TOKENS]: {
 		emoji: CrowniclesIcons.unitValues.token,
 		labelKey: "models:alterations.exits.tokens",
 		request: () => makePacket(CommandReportUseTokensPacketReq, {})
+	},
+	[ACTIVITY_EXITS.FORCED_WAKE]: {
+		emoji: CrowniclesIcons.effects.tired,
+		labelKey: "models:alterations.exits.forcedWake",
+		request: () => makePacket(CommandReportWakeUpPacketReq, {})
+	},
+	[ACTIVITY_EXITS.SET_OFF]: {
+		emoji: CrowniclesIcons.effects.slow,
+		labelKey: "models:alterations.exits.setOff",
+		request: () => makePacket(CommandReportSetOffPacketReq, {})
 	}
 };
 

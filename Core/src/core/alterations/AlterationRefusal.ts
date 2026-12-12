@@ -15,6 +15,7 @@ import {
 	calculateTokenCost, canUseTokensAtLocation
 } from "../report/ReportTravelService";
 import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
+import { computeSetOffCost } from "./ActivityExits";
 
 type RefusalDetails = Pick<RequirementEffectPacket, "affectionRefusal" | "affectionSheet" | "exits">;
 
@@ -33,11 +34,16 @@ function canSkipActivityWithTokens(player: Player): boolean {
 /**
  * The exits of an activity a refusal offers as buttons, with when the player can take them right now. An exit missing
  * here is not a button of the refusals: the time potion is drunk with /drink, the guild bonus and the unlock come from
- * other players. The forced wake (sleeping) and the set off (sore feet) join this table with their own check when they
- * exist; Discord maps each exit to its button
+ * other players. Discord maps each exit to its button
  */
 const OFFERED_EXITS: Partial<Record<ActivityExit, (player: Player) => boolean>> = {
-	[ACTIVITY_EXITS.TOKENS]: canSkipActivityWithTokens
+	[ACTIVITY_EXITS.TOKENS]: canSkipActivityWithTokens,
+
+	// A sleeping player can always wake up
+	[ACTIVITY_EXITS.FORCED_WAKE]: () => true,
+
+	// Setting off again on sore feet is only offered when it leaves the player alive
+	[ACTIVITY_EXITS.SET_OFF]: player => computeSetOffCost(player, new Date()).canSetOff
 };
 
 /**

@@ -19,6 +19,7 @@ import { CityDataController } from "../../data/City";
 import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
 import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstants";
 import { buildAffectionSheet } from "../alterations/AffectionSheet";
+import { buildActivityExitsData } from "./ReportActivityExitService";
 
 /**
  * Token cost calculation result
@@ -241,6 +242,7 @@ export async function sendTravelPath(
 		isOnBoat: travelSummaryData.isOnBoat,
 		tokens: buildTokenData(tokenCostResult, player),
 		...await affectionSheetField(player, date),
+		...buildActivityExitsData(player, date),
 		isInCity: isStationaryInCity(player)
 	}));
 }

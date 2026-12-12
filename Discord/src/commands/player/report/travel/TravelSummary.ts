@@ -2,17 +2,21 @@ import {
 	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, Message, parseEmoji
 } from "discord.js";
 import {
-	makePacket, PacketContext
+	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import {
+	CommandReportSetOffPacketReq,
 	CommandReportTravelSummaryRes,
-	CommandReportUseTokensPacketReq
+	CommandReportUseTokensPacketReq,
+	CommandReportWakeUpPacketReq
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
 import { Language } from "../../../../../../Lib/src/Language";
 import { MessageFlags } from "discord-api-types/v10";
-import { escapeUsername } from "../../../../utils/StringUtils";
+import {
+	escapeUsername, StringUtils
+} from "../../../../utils/StringUtils";
 import {
 	asMilliseconds,
 	hoursToMilliseconds,
@@ -36,8 +40,24 @@ import {
 
 const TRAVEL_BUTTON_IDS = {
 	USE_TOKENS: "useTokens",
-	HEAL: "heal"
+	HEAL: "heal",
+	WAKE_UP: "wakeUp",
+	SET_OFF: "setOff"
 } as const;
+
+type TravelButtonId = typeof TRAVEL_BUTTON_IDS[keyof typeof TRAVEL_BUTTON_IDS];
+
+// « Se soigner » only shows the sheet of the affection: every other button sends a request to Core
+type TravelRequestButtonId = Exclude<TravelButtonId, typeof TRAVEL_BUTTON_IDS.HEAL>;
+
+/**
+ * The request each button of the travel summary sends to Core
+ */
+const TRAVEL_BUTTON_REQUESTS: Record<TravelRequestButtonId, () => CrowniclesPacket> = {
+	[TRAVEL_BUTTON_IDS.USE_TOKENS]: () => makePacket(CommandReportUseTokensPacketReq, {}),
+	[TRAVEL_BUTTON_IDS.WAKE_UP]: () => makePacket(CommandReportWakeUpPacketReq, {}),
+	[TRAVEL_BUTTON_IDS.SET_OFF]: () => makePacket(CommandReportSetOffPacketReq, {})
+};
 
 type FieldsArguments = {
 	packet: CommandReportTravelSummaryRes;
@@ -202,6 +222,34 @@ function addAffectionField({
 	});
 }
 
+/**
+ * What leaving the activity right now costs: the tiredness of a forced wake, the health of setting off on sore feet
+ */
+function addActivityExitsField({
+	packet,
+	lng,
+	travelEmbed
+}: FieldsArguments): void {
+	const value = StringUtils.joinLines([
+		packet.wakeUp && i18n.t("commands:report.wakeUpHint", {
+			lng,
+			time: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(packet.wakeUp.tiredDuration)), lng)
+		}),
+		packet.setOff && i18n.t(packet.setOff.canSetOff ? "commands:report.setOffHint" : "commands:report.setOffHintTooWeak", {
+			lng,
+			health: packet.setOff.healthCost
+		})
+	]);
+	if (!value) {
+		return;
+	}
+	travelEmbed.addFields({
+		name: i18n.t("commands:report.activityExitsTitle", { lng }),
+		value,
+		inline: false
+	});
+}
+
 function addAdviceField(travelEmbed: CrowniclesEmbed, lng: Language): void {
 	const advices = i18n.tArray("advices:advices", {
 		lng
@@ -291,6 +339,34 @@ function createHealButton(lng: Language): ButtonBuilder {
 		.setStyle(ButtonStyle.Secondary);
 }
 
+/**
+ * The buttons leaving the activity before its end: wake up, set off again (disabled when the health is too low)
+ */
+function createActivityExitButtons(packet: CommandReportTravelSummaryRes, lng: Language): ButtonBuilder[] {
+	const buttons: ButtonBuilder[] = [];
+	if (packet.wakeUp) {
+		buttons.push(new ButtonBuilder()
+			.setCustomId(TRAVEL_BUTTON_IDS.WAKE_UP)
+			.setLabel(i18n.t("commands:report.wakeUpButton", { lng }))
+			.setEmoji(CrowniclesIcons.effects.tired)
+			.setStyle(ButtonStyle.Secondary));
+	}
+	if (packet.setOff) {
+		buttons.push(new ButtonBuilder()
+			.setCustomId(TRAVEL_BUTTON_IDS.SET_OFF)
+			.setLabel(packet.setOff.canSetOff
+				? i18n.t("commands:report.setOffButton", {
+					lng,
+					health: packet.setOff.healthCost
+				})
+				: i18n.t("commands:report.setOffButtonTooWeak", { lng }))
+			.setEmoji(CrowniclesIcons.effects.slow)
+			.setStyle(ButtonStyle.Secondary)
+			.setDisabled(!packet.setOff.canSetOff));
+	}
+	return buttons;
+}
+
 function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Language): ActionRowBuilder<ButtonBuilder> | null {
 	const row = new ActionRowBuilder<ButtonBuilder>();
 	for (const buildConfig of TRAVEL_CURRENCY_BUTTONS) {
@@ -302,12 +378,18 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 	if (packet.affectionSheet) {
 		row.addComponents(createHealButton(lng));
 	}
+	row.addComponents(...createActivityExitButtons(packet, lng));
 	return row.components.length > 0 ? row : null;
 }
 
 function hasInteractiveButton(packet: CommandReportTravelSummaryRes): boolean {
 	// The token button is always interactive: advance when affordable, otherwise open the merchant
-	return Boolean(packet.tokens) || Boolean(packet.affectionSheet);
+	return [
+		packet.tokens,
+		packet.affectionSheet,
+		packet.wakeUp,
+		packet.setOff?.canSetOff
+	].some(Boolean);
 }
 
 /**
@@ -348,16 +430,21 @@ async function showTravelActionLoading(buttonInteraction: ButtonInteraction, con
 	}
 }
 
+function isTravelRequestButtonId(customId: string): customId is TravelRequestButtonId {
+	return Object.keys(TRAVEL_BUTTON_REQUESTS).includes(customId);
+}
+
 async function handleTravelButtonInteraction(
 	buttonInteraction: ButtonInteraction,
 	context: PacketContext,
 	lng: Language
 ): Promise<void> {
-	if (buttonInteraction.customId === TRAVEL_BUTTON_IDS.USE_TOKENS) {
-		await showTravelActionLoading(buttonInteraction, i18n.t("commands:report.useTokensLoading", { lng }));
-
-		PacketUtils.sendPacketToBackend(context, makePacket(CommandReportUseTokensPacketReq, {}));
+	if (!isTravelRequestButtonId(buttonInteraction.customId)) {
+		return;
 	}
+	await showTravelActionLoading(buttonInteraction, i18n.t("commands:report.useTokensLoading", { lng }));
+
+	PacketUtils.sendPacketToBackend(context, TRAVEL_BUTTON_REQUESTS[buttonInteraction.customId]());
 }
 
 function setupTravelButtonCollector(
@@ -426,6 +513,7 @@ export async function reportTravelSummary(packet: CommandReportTravelSummaryRes,
 	}
 	manageMainSummaryText(fieldsArguments, await DisplayUtils.getEscapedUsername(context.keycloakId!, lng), now);
 	addAffectionField(fieldsArguments, now);
+	addActivityExitsField(fieldsArguments);
 	if (!isStuckInCityWithEffect) {
 		addEnergyAndPointsFields(travelEmbed, packet, lng);
 	}

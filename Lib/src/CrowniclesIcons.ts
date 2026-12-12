@@ -381,7 +381,17 @@ export const CrowniclesIcons: {
 		healed: "🏥",
 		fished: "🐟",
 		working: "👨‍🔧",
-		burning: "🥵"
+		burning: "🥵",
+		tired: "🥱",
+		slow: "🐌",
+		famished: "🦴",
+		hypothermia: "🧊",
+		terrified: "😨",
+		deadDrunk: "🍺",
+		infectedWound: "🦠",
+		feverish: "🤧",
+		weakened: "🥴",
+		astray: "🌫️"
 	},
 	events: {
 		1: {

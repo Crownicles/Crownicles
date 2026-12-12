@@ -43,6 +43,9 @@ vi.mock("../../../src/core/alterations/PlayerAlterations", () => ({
 vi.mock("../../../src/core/missions/MissionsController", () => ({
 	MissionsController: { update: vi.fn().mockResolvedValue(undefined) }
 }));
+vi.mock("../../../src/core/report/ReportCatchUpSleepService", async importOriginal => ({
+	catchUpSleepOrRefuseBedUnderLock: vi.fn((await importOriginal<typeof import("../../../src/core/report/ReportCatchUpSleepService")>()).catchUpSleepOrRefuseBedUnderLock)
+}));
 vi.mock("../../../src/core/bot/GardenNotifications", () => ({
 	rescheduleGardenNotificationsUnderLock: vi.fn().mockResolvedValue(undefined)
 }));
@@ -50,6 +53,7 @@ vi.mock("../../../src/core/bot/GardenNotifications", () => ({
 import {
 	handleBuyHomeReaction, handleHomeBedReaction, handleMoveHomeReaction, handleUpgradeHomeReaction
 } from "../../../src/core/report/ReportCityHomeService";
+import { catchUpSleepOrRefuseBedUnderLock } from "../../../src/core/report/ReportCatchUpSleepService";
 import {
 	Home, Homes
 } from "../../../src/core/database/game/models/Home";
@@ -622,6 +626,26 @@ describe("handleHomeBedReaction", () => {
 
 		expect(describePackets(response)).toEqual([["CommandReportHomeBedAlreadyFullRes", {}]]);
 		expect(cureAffectionUnderLock).not.toHaveBeenCalled();
+	});
+
+	it("lets a tired player catch up their sleep during the cooldown, without the health of the bed nor a new cooldown", async () => {
+		const player = makeHandlerPlayer(0);
+		const lastUse = new Date(Date.now() - HomeConstants.BED_COOLDOWN_MS / 2);
+		player.lastBedUsedAt = lastUse;
+		player.affection = Effect.TIRED;
+		lockRows(player);
+		vi.mocked(catchUpSleepOrRefuseBedUnderLock).mockResolvedValueOnce(true);
+		const response: CrowniclesPacket[] = [];
+
+		await handleHomeBedReaction(asPlayer(player), bedData, response);
+
+		expect(catchUpSleepOrRefuseBedUnderLock).toHaveBeenCalledWith(player, expect.objectContaining({
+			response,
+			reason: NumberChangeReason.HOME_BED
+		}));
+		expect(player.addHealth).not.toHaveBeenCalled();
+		expect(player.lastBedUsedAt).toBe(lastUse);
+		expect(MissionsController.update).not.toHaveBeenCalled();
 	});
 
 	it("refuses during the cooldown and tells when the bed is available again, and accepts once it is over", async () => {

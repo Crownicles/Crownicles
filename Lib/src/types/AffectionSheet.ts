@@ -27,5 +27,8 @@ export type AffectionSheet = {
 	// What the affection does outside the fights, inherited effects included
 	effects: ShownAffectionEffect[];
 
+	// The fusions whose effects the affection kept when it replaced them, the most recent first
+	inheritedFrom?: string[];
+
 	remedies: RemedyAvailability[];
 };

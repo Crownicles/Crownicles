@@ -23,6 +23,7 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { getCookedRemedyLocation } from "./CookedRemedies";
+import { AffectionEffects } from "../../../../Lib/src/types/AlterationTypes";
 
 /**
  * What the sheet of a remedy depends on, read once per sheet
@@ -116,10 +117,19 @@ function remediesOf(player: Player, affection: Effect): AlterationRemedy[] {
 }
 
 /**
- * What the affection does, told on its sheet
+ * What the affection does, told on its sheet, the effects inherited from a replaced fusion included
  */
-function shownEffectsOf(affection: Effect): ShownAffectionEffect[] {
-	return SHOWN_AFFECTION_EFFECTS.filter(effect => Boolean(affection.effects[effect]));
+function shownEffectsOf(effects: AffectionEffects): ShownAffectionEffect[] {
+	return SHOWN_AFFECTION_EFFECTS.filter(effect => Boolean(effects[effect]));
+}
+
+/**
+ * The fusions whose effects the affection of the player kept, absent when there are none
+ * @param player
+ */
+export function inheritedFromData(player: Player): { inheritedFrom?: string[] } {
+	const inheritedFrom = player.getAffectionInheritance().map(fusion => fusion.id);
+	return inheritedFrom.length > 0 ? { inheritedFrom } : {};
 }
 
 /**
@@ -145,7 +155,8 @@ export async function buildAffectionSheet(player: Player, date = new Date()): Pr
 	return {
 		affectionId: affection.id,
 		endTime: player.affectionEndDate?.valueOf() ?? date.valueOf(),
-		effects: shownEffectsOf(affection),
+		effects: shownEffectsOf(player.getAffectionEffects(date) ?? affection.effects),
+		...inheritedFromData(player),
 		remedies
 	};
 }

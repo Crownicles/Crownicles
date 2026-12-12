@@ -82,8 +82,14 @@ import { EnchantmentUtils } from "../../../utils/EnchantmentUtils";
 import {
 	EditValueParameters, HealthChange, HealthEditValueParameters, MissionHealthParameter
 } from "../EditValueParameters";
-import { applyAffectionToHealthChange } from "../../../alterations/AffectionHealth";
 import { tellFallenAffection } from "../../../alterations/AffectionSheet";
+import {
+	AffectionOfHealthChange, applyAffectionToHealthChange
+} from "../../../alterations/AffectionHealth";
+import {
+	AffectionEffects, AffectionSoftening
+} from "../../../../../../Lib/src/types/AlterationTypes";
+import { ACTIVITY_EXITS } from "../../../../../../Lib/src/constants/AlterationConstants";
 import { PlayerHealthAffectedPacket } from "../../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { BlessingManager } from "../../../blessings/BlessingManager";
 import { Homes } from "./Home";
@@ -136,6 +142,14 @@ const OVER_CAP_TOKEN_REASONS: ReadonlySet<NumberChangeReason> = new Set([
 ]);
 
 const PLAYERS_LEVELING_UP_CONTEXT_KEY = "playersLevelingUp" as const;
+
+// Separates the fusions the affection of the player inherited from, in their column
+const AFFECTION_INHERITANCE_SEPARATOR = ",";
+
+/**
+ * The effects of an affection an equipped weapon may soften
+ */
+type SoftenedAffectionEffect = keyof Pick<AffectionSoftening, "healingMultiplier" | "spreadHealthLossMultiplier">;
 
 /**
  * Tokens owned by each player, keyed by player id, when the action currently running for them started.
@@ -271,6 +285,9 @@ export class Player extends Model {
 
 	/** When the hungry character last ate the ration meant for their pet: only the first ration of a hunger is eaten */
 	declare rationEatenAt: Date | null;
+
+	/** The fusions whose effects the affection kept when it replaced them, the most recent first, separated by commas */
+	declare affectionInheritedFrom: string | null;
 
 	declare mapLinkId: number;
 
@@ -834,6 +851,16 @@ export class Player extends Model {
 	}
 
 	/**
+	 * Whether a time potion can be drunk during the current activity: always without one, otherwise only when the
+	 * activity can be shortened this way (never while asleep)
+	 * @param date
+	 */
+	public canShortenActivityWithTimePotion(date = new Date()): boolean {
+		const activity = this.getActivity(date);
+		return activity === Effect.NO_EFFECT || activity.allowsExit(ACTIVITY_EXITS.TIME_POTION);
+	}
+
+	/**
 	 * The affection of the player while it lasts: its duration, and at least until its trigger (the end of the next
 	 * event or the next choice of a destination). Null otherwise
 	 * @param date
@@ -844,6 +871,58 @@ export class Player extends Model {
 			return null;
 		}
 		return this.affectionLastsUntilTrigger || (this.affectionEndDate?.valueOf() ?? 0) > date.valueOf() ? affection : null;
+	}
+
+	/**
+	 * The fusions whose effects the affection kept when it replaced them, the most recent first
+	 */
+	public getAffectionInheritance(): Effect[] {
+		return (this.affectionInheritedFrom?.split(AFFECTION_INHERITANCE_SEPARATOR) ?? [])
+			.map(id => Effect.getById(id))
+			.filter((fusion): fusion is Effect => fusion !== null);
+	}
+
+	/**
+	 * Remember the fusions whose effects the affection keeps
+	 * @param fusions - The most recent first
+	 */
+	public setAffectionInheritance(fusions: readonly Effect[]): void {
+		this.affectionInheritedFrom = fusions.length > 0 ? fusions.map(fusion => fusion.id).join(AFFECTION_INHERITANCE_SEPARATOR) : null;
+	}
+
+	/**
+	 * What the affection of the player does while it lasts: its own effects, completed by those of the fusions it
+	 * replaced. Null without an affection. Read the effects of the affection here rather than on the affection itself
+	 * @param date
+	 */
+	public getAffectionEffects(date = new Date()): AffectionEffects | null {
+		return this.getAffection(date)?.effectsWithInheritance(this.getAffectionInheritance()) ?? null;
+	}
+
+	/**
+	 * The affection of the player changing their health now, with what it does once the equipped weapon softened it
+	 * @param weaponEnchantmentId - The enchantment of the equipped weapon
+	 */
+	public getAffectionOfHealthChange(weaponEnchantmentId: string | null): AffectionOfHealthChange | null {
+		const affection = this.getAffection();
+		return affection
+			? {
+				id: affection.id,
+				effects: affection.effectsSoftenedBy(affection.effectsWithInheritance(this.getAffectionInheritance()), weaponEnchantmentId)
+			}
+			: null;
+	}
+
+	/**
+	 * The enchantment of the equipped weapon when it may soften this effect of the affection in the slot of the player:
+	 * the weapon counts at the moment the effect applies. Null, without reading the inventory, otherwise
+	 * @param softened - The effect the weapon may soften
+	 */
+	public async getSofteningWeaponEnchantmentId(softened: SoftenedAffectionEffect): Promise<string | null> {
+		if (Effect.getById(this.affectionId)?.effects.softening?.[softened] === undefined) {
+			return null;
+		}
+		return (await InventorySlots.getMainWeaponSlot(this.id))?.itemEnchantmentId ?? null;
 	}
 
 	/**
@@ -1678,7 +1757,7 @@ export class Player extends Model {
 	/**
 	 * The health change the locked player gets once their affection applied, and the health it requests
 	 */
-	private static computeLockedHealthChange(locked: Player, parameters: HealthEditValueParameters): {
+	private static computeLockedHealthChange(locked: Player, parameters: HealthEditValueParameters, weaponEnchantmentId: string | null): {
 		lockedHealth: number;
 		lockedMaxHealth: number;
 		requestedHealth: number;
@@ -1690,7 +1769,7 @@ export class Player extends Model {
 			amount: parameters.amount,
 			health: lockedHealth,
 			maxHealth: lockedMaxHealth,
-			affection: locked.getAffection(),
+			affection: locked.getAffectionOfHealthChange(weaponEnchantmentId),
 			reason: parameters.reason
 		});
 		return {
@@ -1708,10 +1787,11 @@ export class Player extends Model {
 	 */
 	private async applyHealthDelta(parameters: HealthEditValueParameters, missionHealthParameter: MissionHealthParameter): Promise<HealthChange> {
 		let change: HealthChange = { applied: 0 };
+		const weaponEnchantmentId = parameters.amount > 0 ? await this.getSofteningWeaponEnchantmentId("healingMultiplier") : null;
 		const applyChange = (locked: Player): number => {
 			const {
 				lockedHealth, lockedMaxHealth, requestedHealth, share
-			} = Player.computeLockedHealthChange(locked, parameters);
+			} = Player.computeLockedHealthChange(locked, parameters, weaponEnchantmentId);
 			locked.health = MathUtils.clamp(requestedHealth, 0, lockedMaxHealth);
 			change = {
 				applied: locked.health - lockedHealth,
@@ -2335,6 +2415,11 @@ export function initModel(sequelize: Sequelize): void {
 		},
 		rationEatenAt: {
 			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
+		},
+		affectionInheritedFrom: {
+			type: DataTypes.STRING(128), // eslint-disable-line new-cap
 			allowNull: true,
 			defaultValue: null
 		},

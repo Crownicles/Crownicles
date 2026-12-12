@@ -9,7 +9,6 @@ import {
 	ReactionCollectorInnRoomReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import {
-	CommandReportBedCooldownRes,
 	CommandReportEatInnMealCooldownRes,
 	CommandReportEatInnMealRes,
 	CommandReportNotEnoughMoneyRes,
@@ -21,6 +20,7 @@ import { crowniclesInstance } from "../../app";
 import { MissionsController } from "../missions/MissionsController";
 import { cureAffectionUnderLock } from "../alterations/PlayerAlterations";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { catchUpSleepOrRefuseBedUnderLock } from "./ReportCatchUpSleepService";
 
 /**
  * Handle inn meal reaction — player eats a meal at an inn
@@ -110,6 +110,22 @@ export async function handleInnMealReaction(
 }
 
 /**
+ * What renting an inn room gave the player
+ */
+const INN_ROOM_USES = {
+	// Nothing: not enough money, or the beds are on cooldown
+	NONE: "none",
+
+	// A night, curing what a bed cures and giving the health of the room
+	NIGHT: "night",
+
+	// A tired player during the cooldown of the beds only caught up their sleep
+	CATCH_UP_SLEEP: "catchUpSleep"
+} as const;
+
+type InnRoomUse = typeof INN_ROOM_USES[keyof typeof INN_ROOM_USES];
+
+/**
  * Handle inn room reaction — player rents a room at an inn
  *
  * Concurrency: the read-validate-spend-save sequence on `player.money`
@@ -127,19 +143,22 @@ export async function handleInnRoomReaction(
 		return;
 	}
 
-	const roomRented = await withLockedPlayerAndMissions(player.id, async lockedPlayer => {
+	const roomUse = await withLockedPlayerAndMissions(player.id, async (lockedPlayer): Promise<InnRoomUse> => {
 		if (reaction.room.price > lockedPlayer.money) {
 			response.push(makePacket(CommandReportNotEnoughMoneyRes, { missingMoney: reaction.room.price - lockedPlayer.money }));
-			return false;
+			return INN_ROOM_USES.NONE;
 		}
 
 		const now = new Date();
 		const nextBedAvailableAt = getNextBedAvailableAt(lockedPlayer.lastBedUsedAt, now);
 		if (nextBedAvailableAt !== null) {
-			response.push(makePacket(CommandReportBedCooldownRes, {
-				nextAvailableAt: nextBedAvailableAt
-			}));
-			return false;
+			const caughtUp = await catchUpSleepOrRefuseBedUnderLock(lockedPlayer, {
+				response,
+				nextBedAvailableAt,
+				reason: NumberChangeReason.INN_ROOM,
+				price: reaction.room.price
+			});
+			return caughtUp ? INN_ROOM_USES.CATCH_UP_SLEEP : INN_ROOM_USES.NONE;
 		}
 
 		// The night cures before the health is recovered: a cured player recovers it in full
@@ -178,7 +197,7 @@ export async function handleInnRoomReaction(
 				healthBefore
 			}).then();
 		}
-		return true;
+		return INN_ROOM_USES.NIGHT;
 	});
 
 	/*
@@ -186,8 +205,10 @@ export async function handleInnRoomReaction(
 	 * `MissionsController.update` locks `player_missions_info` then `players`,
 	 * which would invert the already-held `players` lock and risk a deadlock.
 	 */
-	if (roomRented) {
+	if (roomUse !== INN_ROOM_USES.NONE) {
 		await MissionsController.update(player, response, { missionId: "sleepInInn" });
+	}
+	if (roomUse === INN_ROOM_USES.NIGHT) {
 		await MissionsController.update(player, response, { missionId: "healInBed" });
 	}
 }

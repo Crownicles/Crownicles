@@ -12,10 +12,13 @@ import {
 	onEventEndedUnderLock
 } from "../../../src/core/alterations/PlayerAlterations";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
+import InventorySlot, { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
+import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
-	ALTERATION_END_CAUSES, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants
+	ALTERATION_END_CAUSES, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants, COOKED_REMEDIES
 } from "../../../../Lib/src/constants/AlterationConstants";
+import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
@@ -33,6 +36,10 @@ const HOUR_MS = 60 * MINUTE_MS;
 
 const harness = setupPlayerRowHarness();
 const logAlteration = vi.fn().mockResolvedValue(undefined);
+
+function weaponEnchantment(itemEnchantmentId: string | null): void {
+	vi.spyOn(InventorySlots, "getMainWeaponSlot").mockResolvedValue({ itemEnchantmentId } as InventorySlot);
+}
 
 function underLock<T>(body: () => Promise<T>): Promise<T> {
 	// A transaction in the context is what the lock helpers provide
@@ -98,6 +105,7 @@ beforeEach(() => {
 		await player.save();
 	};
 	vi.spyOn(TravelTime, "clearActivity").mockImplementation(emptyActivity);
+	weaponEnchantment(null);
 	vi.spyOn(TravelTime, "removeEffect").mockImplementation(emptyActivity);
 });
 
@@ -146,6 +154,64 @@ describe("applyAffectionUnderLock", () => {
 			affectionStartDate: new Date(NOW),
 			affectionEndDate: new Date(NOW + Effect.HURT.timeMinutes * MINUTE_MS + 5 * MINUTE_MS)
 		});
+	});
+});
+
+describe("applyAffectionUnderLock: fusions", () => {
+	it("fuses two affections and remembers the fusion the result replaced, for its effects", async () => {
+		const player = playerWith(affected(Effect.INJURED, -HOUR_MS, 400 * MINUTE_MS));
+
+		const result = await underLock(() => applyAffectionUnderLock(player, Effect.SICK, {
+			date: new Date(NOW), reason: NumberChangeReason.BIG_EVENT
+		}));
+
+		expect(result).toBe(Effect.INFECTED_WOUND);
+		expect(harness.row).toMatchObject({
+			affectionId: Effect.INFECTED_WOUND.id,
+			affectionStartDate: new Date(NOW),
+			affectionEndDate: new Date(NOW + (400 + Effect.SICK.timeMinutes / 2) * MINUTE_MS),
+			affectionInheritedFrom: Effect.INJURED.id
+		});
+		expect(harness.caller().getAffectionEffects()?.maxHealthRatio).toBe(AlterationConstants.INJURED_MAX_HEALTH_RATIO);
+		expect(logAlteration).toHaveBeenCalledWith(player.keycloakId, Effect.SICK.id, NumberChangeReason.BIG_EVENT, Effect.SICK.timeMinutes);
+	});
+
+	it("lasts the given duration instead of the usual one", async () => {
+		const player = playerWith({});
+
+		await underLock(() => applyAffectionUnderLock(player, Effect.TIRED, {
+			date: new Date(NOW), reason: NumberChangeReason.IGNORE, duration: asMilliseconds(40 * MINUTE_MS)
+		}));
+
+		expect(harness.row.affectionEndDate).toEqual(new Date(NOW + 40 * MINUTE_MS));
+		expect(logAlteration).toHaveBeenCalledWith(player.keycloakId, Effect.TIRED.id, NumberChangeReason.IGNORE, 40);
+	});
+
+	it("puts a dead drunk character to sleep", async () => {
+		const player = playerWith(affected(Effect.DRUNK, -HOUR_MS, 3 * HOUR_MS));
+
+		await underLock(() => applyAffectionUnderLock(player, Effect.DRUNK, {
+			date: new Date(NOW), reason: NumberChangeReason.BIG_EVENT
+		}));
+
+		expect(harness.row).toMatchObject({
+			affectionId: Effect.DEAD_DRUNK.id,
+			affectionEndDate: new Date(NOW + Effect.DEAD_DRUNK.timeMinutes * MINUTE_MS),
+			effectId: Effect.SLEEPING.id,
+			effectDuration: AlterationConstants.DEAD_DRUNK_SLEEP_MINUTES,
+			effectEndDate: new Date(NOW + AlterationConstants.DEAD_DRUNK_SLEEP_MINUTES * MINUTE_MS)
+		});
+	});
+
+	it("does not put a dead drunk character to sleep again when another affection falls on them", async () => {
+		const player = playerWith(affected(Effect.DEAD_DRUNK, -HOUR_MS, 2 * HOUR_MS));
+
+		await underLock(() => applyAffectionUnderLock(player, Effect.SCARED, {
+			date: new Date(NOW), reason: NumberChangeReason.SMALL_EVENT
+		}));
+
+		expect(harness.row.affectionId).toBe(Effect.DEAD_DRUNK.id);
+		expect(harness.row.effectId).not.toBe(Effect.SLEEPING.id);
 	});
 });
 
@@ -369,6 +435,86 @@ describe("cureAffectionUnderLock", () => {
 	});
 });
 
+describe("cureAffectionUnderLock: partial cures", () => {
+	it("leaves the other part of a fusion with its remaining time, and tells what remains", async () => {
+		const player = playerWith({
+			...affected(Effect.FEVERISH, -HOUR_MS, 2 * HOUR_MS),
+			affectionInheritedFrom: Effect.INJURED.id
+		});
+		const response: CrowniclesPacket[] = [];
+
+		expect(await underLock(() => cureAffectionUnderLock(player, ALTERATION_REMEDIES.MEAL, notice(response)))).toBe(true);
+
+		expect(harness.row).toMatchObject({
+			affectionId: Effect.SICK.id,
+			affectionStartDate: new Date(NOW - HOUR_MS),
+			affectionEndDate: new Date(NOW + 2 * HOUR_MS),
+			affectionInheritedFrom: null
+		});
+		expect(recoveries()).toBe(1);
+		expect(endPackets(response)).toEqual([
+			expect.objectContaining({
+				alterationId: Effect.FEVERISH.id,
+				cause: ALTERATION_END_CAUSES.MEAL,
+				remainingAffectionId: Effect.SICK.id
+			})
+		]);
+	});
+
+	it("cures the whole fusion with a remedy of all its parts", async () => {
+		const player = playerWith(affected(Effect.FEVERISH, -HOUR_MS, 2 * HOUR_MS));
+		const response: CrowniclesPacket[] = [];
+
+		await underLock(() => cureAffectionUnderLock(player, ALTERATION_REMEDIES.BED, notice(response)));
+
+		expect(harness.row.affectionId).toBe(Effect.NO_EFFECT.id);
+		expect(endPackets(response)[0].remainingAffectionId).toBeUndefined();
+	});
+
+	it("lets the part left lose its own health from now on, without the share of the time already elapsed", async () => {
+		const player = playerWith({
+			health: 40,
+			...affected(Effect.FEVERISH, -HOUR_MS, HOUR_MS)
+		});
+
+		await underLock(() => cureAffectionUnderLock(player, COOKED_REMEDIES.HERBAL_TEA, notice([])));
+
+		const totalLoss = Math.round(player.getMaxHealth() * AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.FREEZING);
+		expect(harness.row).toMatchObject({
+			affectionId: Effect.FREEZING.id,
+			health: 40,
+			affectionHealthLost: Math.floor(totalLoss / 2)
+		});
+		const response: CrowniclesPacket[] = [];
+		await underLock(() => applySpreadHealthLossUnderLock(harness.caller(), response, new Date(NOW + HOUR_MS / 2)));
+		expect(harness.row.health).toBe(40 - (Math.floor(totalLoss * 3 / 4) - Math.floor(totalLoss / 2)));
+	});
+
+	it("wakes a dead drunk character dizzy at the natural end of their sleep", async () => {
+		const player = playerWith({
+			health: 10,
+			effectId: Effect.SLEEPING.id,
+			effectDuration: AlterationConstants.DEAD_DRUNK_SLEEP_MINUTES,
+			effectEndDate: new Date(NOW - MINUTE_MS),
+			...affected(Effect.DEAD_DRUNK, -3 * HOUR_MS, Effect.CONFOUNDED.timeMinutes * MINUTE_MS)
+		});
+		const response: CrowniclesPacket[] = [];
+
+		await underLock(() => endAlterationUnderLock(player, {
+			...notice(response),
+			slot: ALTERATION_SLOTS.ACTIVITY,
+			cause: ALTERATION_END_CAUSES.NATURAL
+		}));
+
+		expect(harness.row.affectionId).toBe(Effect.CONFOUNDED.id);
+		expect(harness.row.affectionEndDate).toEqual(new Date(NOW + Effect.CONFOUNDED.timeMinutes * MINUTE_MS));
+		expect(endPackets(response).map(packet => [packet.alterationId, packet.cause, packet.remainingAffectionId])).toEqual([
+			[Effect.SLEEPING.id, ALTERATION_END_CAUSES.NATURAL, Effect.CONFOUNDED.id],
+			[Effect.DEAD_DRUNK.id, ALTERATION_END_CAUSES.SLEEP, Effect.CONFOUNDED.id]
+		]);
+	});
+});
+
 describe("applySpreadHealthLossUnderLock", () => {
 	it("loses the share of the total loss due by now", async () => {
 		const player = playerWith({
@@ -412,6 +558,43 @@ describe("applySpreadHealthLossUnderLock", () => {
 		await underLock(() => applySpreadHealthLossUnderLock(harness.caller(), response, new Date(NOW)));
 
 		expect(response).toEqual([]);
+	});
+
+	it("loses half as much with a weapon of the opposite element equipped at the moment of the loss, and keeps the affection", async () => {
+		const player = playerWith({
+			health: 40,
+			...affected(Effect.BURNING, -10 * MINUTE_MS, 10 * MINUTE_MS)
+		});
+		weaponEnchantment(ItemEnchantment.FROZEN_DAMAGE_1.id);
+		const totalLoss = Math.round(player.getMaxHealth() * AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING * AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING);
+
+		await underLock(() => applySpreadHealthLossUnderLock(player, [], new Date(NOW)));
+
+		expect(harness.row.health).toBe(40 - Math.floor(totalLoss / 2));
+		expect(harness.row.affectionId).toBe(Effect.BURNING.id);
+	});
+
+	it("softens the cold with a fire weapon, hypothermia included, and nothing with a weapon of another element", async () => {
+		const player = playerWith({
+			health: 40,
+			...affected(Effect.HYPOTHERMIA, -10 * MINUTE_MS, 10 * MINUTE_MS)
+		});
+		weaponEnchantment(ItemEnchantment.BURNED_DAMAGE_1.id);
+		const ratio = AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.HYPOTHERMIA;
+
+		await underLock(() => applySpreadHealthLossUnderLock(player, [], new Date(NOW)));
+
+		expect(harness.row.health).toBe(40 - Math.floor(Math.round(player.getMaxHealth() * ratio * AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING) / 2));
+
+		const frozen = playerWith({
+			health: 40,
+			...affected(Effect.HYPOTHERMIA, -10 * MINUTE_MS, 10 * MINUTE_MS)
+		});
+		weaponEnchantment(ItemEnchantment.FROZEN_DAMAGE_1.id);
+
+		await underLock(() => applySpreadHealthLossUnderLock(frozen, [], new Date(NOW)));
+
+		expect(harness.row.health).toBe(40 - Math.floor(Math.round(frozen.getMaxHealth() * ratio) / 2));
 	});
 
 	it("does nothing for an affection without spread health loss", async () => {

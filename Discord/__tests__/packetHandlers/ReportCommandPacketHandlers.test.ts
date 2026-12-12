@@ -98,6 +98,25 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 		tokensSpent: 3, isArrived: false
 	}, ["**3 jetons**", "Un événement vous attend"]],
 	["CommandReportUseTokensRefusePacketRes", {}, ["conserver vos jetons"]],
+	["CommandReportWakeUpRes", {
+		affection: {
+			id: "tired", endTime: Date.now() + 4 * 60 * 60_000
+		}
+	}, ["Hero, vous vous levez", "les paupières lourdes", "**Fatigué**, encore"]],
+	["CommandReportWakeUpRefusedRes", {}, ["Vous ne dormez plus"]],
+	["CommandReportSetOffRes", {
+		healthLost: 30,
+		affection: {
+			id: "slow", endTime: Date.now() + 40 * 60_000
+		}
+	}, ["Hero, vous repartez", "Vie perdue : **30**", "**Lent**, encore"]],
+	["CommandReportSetOffRefusedRes", {
+		reason: "notEnoughHealth",
+		cost: {
+			healthCost: 45, canSetOff: false
+		}
+	}, ["plus de **45**"]],
+	["CommandReportSetOffRefusedRes", { reason: "notSoreFeet" }, ["ne vous font plus souffrir"]],
 	["CommandReportTokenMerchantBoughtRes", { amount: 4 }, ["**4 jetons**"]],
 	["CommandReportTokenMerchantTooMuchRes", {}, ["déjà acquis tous les jetons"]],
 	["CommandReportTokenMerchantFullRes", {}, ["poches débordent"]],
@@ -142,6 +161,10 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportRoyalBlacksmithMockBadgeGivenRes", {}, ["Vous gagnez le badge"]],
 	["CommandReportRoyalBlacksmithMockBadgeAlreadyOwnedRes", {}, ["lève les yeux au ciel"]],
 	["CommandReportHomeBedRes", { health: 25 }, ["**25**"]],
+	["CommandReportCatchUpSleepRes", {
+		sleepMinutes: 120, moneySpent: 300
+	}, ["Hero, vous rattrapez votre sommeil", "vous dormirez", "**300**"]],
+	["CommandReportCatchUpSleepRes", { sleepMinutes: 45 }, ["vous dormirez"]],
 	["CommandReportBedCooldownRes", { nextAvailableAt: 1_800_000_000_000 }, ["<t:1800000000:R>"]],
 	["CommandReportEatInnMealCooldownRes", { nextAvailableAt: 1_800_000_000_000 }, ["<t:1800000000:R>"]],
 	["CommandReportCityOfferChangedRes", {}, ["Cette offre n'est plus valable", "Rien n'a été dépensé"]],

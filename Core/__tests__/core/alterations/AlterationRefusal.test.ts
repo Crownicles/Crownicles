@@ -12,6 +12,7 @@ import { Maps } from "../../../src/core/maps/Maps";
 import { calculateTokenCost } from "../../../src/core/report/ReportTravelService";
 import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import * as OnboardingZone from "../../../src/core/onboarding/OnboardingZone";
+import * as ActivityExits from "../../../src/core/alterations/ActivityExits";
 import {
 	getOfferedExits, refuseIfBlocked
 } from "../../../src/core/alterations/AlterationRefusal";
@@ -57,6 +58,9 @@ describe("The refusal of a command by an alteration", () => {
 		vi.spyOn(Maps, "isOnBoat").mockReturnValue(false);
 		vi.spyOn(Maps, "isOnPveIsland").mockReturnValue(false);
 		vi.spyOn(OnboardingZone, "isOnNewcomerCastleWay").mockReturnValue(false);
+		vi.spyOn(ActivityExits, "computeSetOffCost").mockReturnValue({
+			nominalHealthCost: 5, healthCost: 5, canSetOff: true
+		});
 	});
 
 	afterEach(() => {
@@ -85,13 +89,13 @@ describe("The refusal of a command by an alteration", () => {
 		}))?.exits).toEqual([ACTIVITY_EXITS.TOKENS]);
 	});
 
-	it("offers no exit the player cannot take from a refusal", async () => {
+	it("offers no exit the player cannot take from a refusal, and the wake-up to a sleeping player", async () => {
 		const jailed = await refusal(activity(Effect.JAILED));
 		const asleep = await refusal(activity(Effect.SLEEPING));
 
 		expect(jailed?.currentEffectId).toBe(Effect.JAILED.id);
 		expect(jailed?.exits).toBeUndefined();
-		expect(asleep?.exits).toBeUndefined();
+		expect(asleep?.exits).toEqual([ACTIVITY_EXITS.FORCED_WAKE]);
 	});
 
 	it("offers the tokens only where they can be used", async () => {
@@ -136,8 +140,16 @@ describe("The refusal of a command by an alteration", () => {
 	});
 
 	it("offers the exits of the activity the player can take", () => {
-		expect(getOfferedExits(buildPlayer(activity(Effect.FEET_HURT)), Effect.FEET_HURT)).toEqual([ACTIVITY_EXITS.TOKENS]);
+		expect(getOfferedExits(buildPlayer(activity(Effect.FEET_HURT)), Effect.FEET_HURT)).toEqual([ACTIVITY_EXITS.TOKENS, ACTIVITY_EXITS.SET_OFF]);
 		expect(getOfferedExits(buildPlayer(activity(Effect.FISHED)), Effect.FISHED)).toEqual([ACTIVITY_EXITS.TOKENS]);
 		expect(getOfferedExits(buildPlayer(activity(Effect.JAILED)), Effect.JAILED)).toEqual([]);
+	});
+
+	it("offers to set off again on sore feet only when it leaves the player alive", () => {
+		vi.mocked(ActivityExits.computeSetOffCost).mockReturnValue({
+			nominalHealthCost: 40, healthCost: 40, canSetOff: false
+		});
+
+		expect(getOfferedExits(buildPlayer(activity(Effect.FEET_HURT)), Effect.FEET_HURT)).toEqual([ACTIVITY_EXITS.TOKENS]);
 	});
 });

@@ -22,7 +22,7 @@ export const commandInfo: ITestCommand = {
 	aliases: ["effect"],
 	commandFormat: "<effect>",
 	typeWaited: { effect: TypeKey.STRING },
-	description: `Applique l'effet spécifié au joueur testeur : une activité remplace son activité, une affection arrive comme en jeu (s'il en a déjà une, la plus longue reste, prolongée de la moitié de l'autre). Permet de tester les différents états de jeu et leurs conséquences\nListe des effets :\n${printableEffects}`
+	description: `Applique l'effet spécifié au joueur testeur : une activité remplace son activité, une affection arrive comme en jeu (s'il en a déjà une, les deux forment une fusion quand elles se combinent, sinon la plus longue reste, prolongée de la moitié de l'autre ; Ivre mort endort le joueur). Permet de tester les différents états de jeu et leurs conséquences\nListe des effets :\n${printableEffects}`
 };
 
 /**

@@ -53,6 +53,8 @@ export type TestPlayer = {
 	getPreviousMapId: ReturnType<typeof vi.fn>;
 	getDestinationId: ReturnType<typeof vi.fn>;
 	getAffection: ReturnType<typeof vi.fn>;
+	getAffectionEffects: ReturnType<typeof vi.fn>;
+	getAffectionInheritance: ReturnType<typeof vi.fn>;
 };
 
 type NumericField = "money" | "health" | "experience" | "score" | "rage" | "tokens";
@@ -84,6 +86,10 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	player.getPreviousMapId ??= vi.fn(() => null);
 	player.getDestinationId ??= vi.fn(() => null);
 	player.getAffection ??= vi.fn(() => null);
+
+	// The effects of the affection the test gives, without any inherited from a fusion
+	player.getAffectionEffects ??= vi.fn(() => player.getAffection()?.effects ?? null);
+	player.getAffectionInheritance ??= vi.fn(() => []);
 	player.addMoney = mutate("money");
 	player.addHealth = mutate("health");
 	player.addExperience = mutate("experience");

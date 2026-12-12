@@ -23,6 +23,7 @@ import {
 	FinalPveBossId, PveBossLeaderboardEntry, PveBossPersonalRecord
 } from "../../types/PveBossRecord";
 import type { CookingRecipeId } from "../../types/CookingRecipe";
+import type { SetOffRefusal } from "../../constants/AlterationConstants";
 export {
 	CookingSlotData, CookingCraftErrors, CookingCraftError, PinnedRecipeInfo, RecipeIngredients, CookingMenuSnapshot,
 	CookingSpecialtyInfo, CookingSpecialtyErrors, CookingSpecialtyError, CookingSlotRecipeRef
@@ -92,7 +93,76 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 	// The sheet of the affection of the player while it lasts
 	affectionSheet?: AffectionSheet;
 
+	// The sleeping player can wake up now ({@link CommandReportWakeUpPacketReq}), tired for this long at least
+	wakeUp?: {
+		tiredDuration: number;
+	};
+
+	// The player with sore feet can set off again now ({@link CommandReportSetOffPacketReq}), for this health
+	setOff?: SetOffCostData;
+
 	isInCity!: boolean;
+}
+
+/**
+ * An affection of the player with its normal end
+ */
+export type TimedAffectionData = {
+	id: string;
+	endTime: number;
+
+	// The fusions whose effects the affection kept when it replaced them, the most recent first
+	inheritedFrom?: string[];
+};
+
+/**
+ * What setting off again on sore feet costs now, Fragile included: refused when the health does not exceed it
+ */
+export type SetOffCostData = {
+	healthCost: number;
+	canSetOff: boolean;
+};
+
+/**
+ * Wake up before the end of the sleep: the travel goes on, the player is tired. Sent from the report or from the
+ * refusal of a command
+ */
+@sendablePacket(PacketDirection.FRONT_TO_BACK)
+export class CommandReportWakeUpPacketReq extends CrowniclesPacket {}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportWakeUpRes extends CrowniclesPacket {
+	// The affection of the player once awake: the tiredness, or what it fused into
+	affection!: TimedAffectionData;
+}
+
+/**
+ * The player is no longer asleep
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportWakeUpRefusedRes extends CrowniclesPacket {}
+
+/**
+ * Set off again on sore feet, for health: the travel goes on, the player is slow. Sent from the report or from the
+ * refusal of a command
+ */
+@sendablePacket(PacketDirection.FRONT_TO_BACK)
+export class CommandReportSetOffPacketReq extends CrowniclesPacket {}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportSetOffRes extends CrowniclesPacket {
+	healthLost!: number;
+
+	// The affection of the player once on the road: the slowness, or what it fused into
+	affection!: TimedAffectionData;
+}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportSetOffRefusedRes extends CrowniclesPacket {
+	reason!: SetOffRefusal;
+
+	// The cost at the moment of the refusal, when the health is too low
+	cost?: SetOffCostData;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -474,6 +544,17 @@ export class CommandReportHomeBedRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportHomeBedAlreadyFullRes extends CrowniclesPacket {}
+
+/**
+ * A tired player took a bed during its cooldown: they only catch up the sleep they skipped, without the health of the bed
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportCatchUpSleepRes extends CrowniclesPacket {
+	sleepMinutes!: number;
+
+	// The price of the inn room, absent for the bed of the home
+	moneySpent?: number;
+}
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBedCooldownRes extends CrowniclesPacket {

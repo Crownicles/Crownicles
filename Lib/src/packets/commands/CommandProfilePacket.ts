@@ -53,10 +53,11 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			hasTimeDisplay: boolean;
 		};
 
-		// The affection of the player while it lasts, with the time left before its normal end
+		// The affection of the player while it lasts, with the time left before its normal end and the fusions whose effects it kept
 		affection?: {
 			id: string;
 			timeLeft: number;
+			inheritedFrom?: string[];
 		};
 
 		// The sheet of the affection, on one's own profile only: where to find its remedies is one's own business

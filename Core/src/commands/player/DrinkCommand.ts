@@ -33,13 +33,21 @@ import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlock
 import { runUnderAlterationsLock } from "../../core/alterations/PlayerAlterations";
 import { drinkRemedyUnderLock } from "../../core/alterations/CookedRemedies";
 
+/**
+ * A time potion moves the travel on: not in a city, and not during an activity it cannot shorten (no drinking while
+ * asleep)
+ */
+function canDrinkTimePotion(player: Player): boolean {
+	return !player.insideCity && player.canShortenActivityWithTimePotion();
+}
+
 async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 	return (await InventorySlots.getOfPlayer(player.id)).filter(item => {
 		const potion = item.getItem() as Potion;
 		return item.itemId !== 0
 			&& item.isPotion()
 			&& !potion.isFightPotion()
-			&& (potion.nature !== ItemNature.TIME_SPEEDUP || !player.insideCity);
+			&& (potion.nature !== ItemNature.TIME_SPEEDUP || canDrinkTimePotion(player));
 	});
 }
 

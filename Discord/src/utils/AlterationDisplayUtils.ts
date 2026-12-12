@@ -24,6 +24,12 @@ import {
 const TOLD_END_CAUSES: ReadonlySet<AlterationEndCause> = new Set([...Object.values(ALTERATION_REMEDIES), ALTERATION_END_CAUSES.COOKED_REMEDY]);
 
 /**
+ * Causes of an end telling the end in their own way instead of the description of the alteration: waking up before the
+ * end of the sleep is no restful awakening
+ */
+const END_CAUSES_WITH_OWN_DESCRIPTION: ReadonlySet<AlterationEndCause> = new Set([ALTERATION_END_CAUSES.FORCED_WAKE]);
+
+/**
  * How long the affection still lasts: its remaining time, or the trigger it waits for once its time is over
  * @param affectionId
  * @param endTime - Normal end of the affection
@@ -60,6 +66,26 @@ export function formatAffectionsCuredBy(remedy: CookedRemedy, lng: Language): st
 }
 
 /**
+ * The affection of the player, how long it lasts and the fusions whose effects it kept, one per line
+ * @param affection - The affection with its normal end
+ * @param lng
+ * @param now
+ */
+export function formatAffectionWithInheritance(affection: {
+	id: string;
+	endTime: number;
+	inheritedFrom?: string[];
+}, lng: Language, now = Date.now()): string {
+	return StringUtils.joinLines([
+		formatAffectionLasting(affection.id, affection.endTime, lng, now),
+		...(affection.inheritedFrom ?? []).map(affectionId => i18n.t("commands:report.affectionInherited", {
+			lng,
+			affectionId
+		}))
+	]);
+}
+
+/**
  * The part of a health change due to the affection of the player
  * @param share
  * @param lng
@@ -87,7 +113,9 @@ export function formatHealthShare(share: HealthAffectionShare, lng: Language): s
  * @param lng
  */
 export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPacket, lng: Language): string {
-	const description = i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
+	const description = END_CAUSES_WITH_OWN_DESCRIPTION.has(packet.cause)
+		? i18n.t(`models:alterations.ended.causeDescriptions.${packet.cause}`, { lng })
+		: i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
 	const cause = TOLD_END_CAUSES.has(packet.cause) ? i18n.t(`models:alterations.ended.causes.${packet.cause}`, { lng }) : null;
 	return StringUtils.joinParagraphs([
 		cause ? `${description} ${cause}` : description,
@@ -155,7 +183,11 @@ function formatNaturalEnd(sheet: AffectionSheet, lng: Language, now: number): st
 export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
 	return StringUtils.joinParagraphs([
 		StringUtils.joinLines([
-			formatAffectionLasting(sheet.affectionId, sheet.endTime, lng, now),
+			formatAffectionWithInheritance({
+				id: sheet.affectionId,
+				endTime: sheet.endTime,
+				inheritedFrom: sheet.inheritedFrom
+			}, lng, now),
 			...sheet.effects.map(effect => i18n.t(`models:alterations.effects.${effect}`, { lng }))
 		]),
 		StringUtils.joinLines([
@@ -174,7 +206,11 @@ export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now =
  */
 export function formatAffectionHeadline(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
 	return StringUtils.joinLines([
-		formatAffectionLasting(sheet.affectionId, sheet.endTime, lng, now),
+		formatAffectionWithInheritance({
+			id: sheet.affectionId,
+			endTime: sheet.endTime,
+			inheritedFrom: sheet.inheritedFrom
+		}, lng, now),
 		sheet.remedies.length > 0
 			? i18n.t("models:alterations.sheet.remediesHeadline", {
 				lng,
