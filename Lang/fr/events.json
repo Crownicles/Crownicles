@@ -3761,33 +3761,33 @@
     }
   },
   "60": {
-    "text": "Dans l'immense Salle de réception, le roi Aubéric vous accueille. La Grande Chronique consigne les exploits des candidats : la Couronne ira au plus méritant quand le roi se retirera. Aubéric promet encore de partir à la fin de la saison prochaine. Il vous remet un guide (https://guide.crownicles.com) et vous invite à choisir un présent.",
+    "text": "Dans la Salle de réception, aux murs couverts de tableaux, le vieux roi Aubéric reçoit ses invités. Quand vient votre tour, il vous explique pourquoi il vous a écrit : il cherche son successeur. Sa Couronne n'ira pas à sa famille, mais au plus méritant, et chaque exploit comptera. Il promet de se retirer après la saison prochaine, et un garde vous glisse qu'il le promet chaque année. Puis Aubéric vous fait choisir un présent.",
     "possibilities": {
       "takePet": {
-        "text": "Choisir un compagnon.",
+        "text": "Choisir un familier.",
         "outcomes": {
-          "0": "On vous confie un compagnon, qui vous observe avec curiosité. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Un valet vous présente votre nouveau compagnon devant la cour. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "0": "Le roi fait amener quelques animaux et vous les présente chacun par son nom. Il vous fait promettre de bien soigner celui que vous choisissez. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
+          "1": "Un valet vous mène dans la cour, devant les animaux offerts aux invités. Vous choisissez celui qui vous plaît, et le valet vous le confie. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
         }
       },
       "takeWeapon": {
         "text": "Choisir une arme.",
         "outcomes": {
-          "0": "Un garde vous remet une arme à l'armurerie du château. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Le roi vous remet lui-même une arme, pour entrer dans la Chronique plutôt que dans les bagarres d'auberge. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "0": "Un garde vous ouvre l'armurerie du château. Vous soupesez plusieurs armes et gardez la plus maniable. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
+          "1": "Le roi descend de son trône pour vous aider à choisir une arme. Vous prenez celle qu'il vous conseille : la seule qu'il soulève encore sans grimacer. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
         }
       },
       "takeArmor": {
         "text": "Choisir une armure.",
         "outcomes": {
-          "0": "Un armurier vous jauge d'un coup d'œil et vous apporte de quoi vous protéger. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Le roi plaisante sur le poids de la Couronne en vous faisant remettre de quoi vous protéger. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "0": "Le roi fait venir son armurier, qui vous jauge d'un coup d'œil et revient avec de quoi vous protéger. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
+          "1": "Le roi vous fait remettre de quoi vous protéger en se frottant la nuque : à l'entendre, aucune armure ne pèse autant que sa Couronne. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous contemplez un tableau si longtemps que le roi passe au candidat suivant. Un intendant, qui en a vu d'autres, vous tend une potion. Au nom du roi, il y joint une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Vous hésitez si longtemps entre les trois présents que le roi passe au candidat suivant. Un intendant choisit pour vous une potion. Au nom du roi, il y joint une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "0": "Vous admirez un tableau si longtemps que le roi passe à l'invité suivant. Un valet vous tend une potion en guise de présent. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale.",
+          "1": "Vous hésitez encore quand le roi s'assoupit sur son trône. Un valet vous tend une potion, puis vous fait signe de le suivre sans bruit. Un secrétaire vous remet ensuite une bourse et des jetons pour la route. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Claire de Ville. Un cocher vous y conduira. Le sceau du pli, lui, ne porte pas la couronne royale."
         }
       }
     }
