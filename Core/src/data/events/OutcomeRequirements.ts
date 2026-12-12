@@ -137,20 +137,22 @@ export type OutcomeRequirements = {
 };
 
 /**
- * Check if the player can get an outcome: they meet its requirements and own the materials it consumes
- * @param outcome - The outcome requirements and consumed materials
- * @param player - The player to check the outcome against
- * @param playerActiveObjects - The player's active objects, used to calculate stats
- * @param traces - The traces the player carries, as read by this occurrence of the event
+ * What an outcome asks of the player to be got
  */
-export async function isOutcomeValidForPlayer(
-	outcome: {
-		requirements?: OutcomeRequirements; consumeMaterials?: OutcomeMaterialConsumption; useBed?: boolean; tags?: string[];
-	},
-	player: Player,
-	playerActiveObjects: PlayerActiveObjects,
-	traces: EventTraces = EventTraces.NONE
-): Promise<boolean> {
+type CheckedOutcome = {
+	requirements?: OutcomeRequirements;
+	consumeMaterials?: OutcomeMaterialConsumption;
+	useBed?: boolean;
+	tags?: string[];
+};
+
+/**
+ * Whether the player can pay what the outcome takes: a bed off its cooldown, money not frozen by a debt, the materials
+ * it consumes
+ * @param outcome
+ * @param player
+ */
+async function canPayOutcome(outcome: Omit<CheckedOutcome, "requirements">, player: Player): Promise<boolean> {
 	if (outcome.useBed && getNextBedAvailableAt(player.lastBedUsedAt, new Date()) !== null) {
 		return false;
 	}
@@ -159,7 +161,23 @@ export async function isOutcomeValidForPlayer(
 		return false;
 	}
 
-	if (outcome.consumeMaterials && !await areConsumedMaterialsOwned(outcome.consumeMaterials, player)) {
+	return !outcome.consumeMaterials || await areConsumedMaterialsOwned(outcome.consumeMaterials, player);
+}
+
+/**
+ * Check if the player can get an outcome: they meet its requirements and own the materials it consumes
+ * @param outcome - The outcome requirements and consumed materials
+ * @param player - The player to check the outcome against
+ * @param playerActiveObjects - The player's active objects, used to calculate stats
+ * @param traces - The traces the player carries, as read by this occurrence of the event
+ */
+export async function isOutcomeValidForPlayer(
+	outcome: CheckedOutcome,
+	player: Player,
+	playerActiveObjects: PlayerActiveObjects,
+	traces: EventTraces = EventTraces.NONE
+): Promise<boolean> {
+	if (!await canPayOutcome(outcome, player)) {
 		return false;
 	}
 
