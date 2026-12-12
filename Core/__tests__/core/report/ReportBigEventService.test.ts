@@ -101,6 +101,7 @@ import { asPlayer } from "../ModelStubs";
 import { AlterationConstants } from "../../../../Lib/src/constants/AlterationConstants";
 import { EventTraces } from "../../../src/data/events/EventTraces";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { AffectionEffects } from "../../../../Lib/src/types/AlterationTypes";
 
 const context = { keycloakId: "explorer" } as PacketContext;
 const MINUTE = 60_000;
@@ -117,6 +118,7 @@ interface ExplorerRow {
 	killIfNeeded: ReturnType<typeof vi.fn>;
 	runWithTokenCapReference: ReturnType<typeof vi.fn>;
 	getAffection: () => Effect | null;
+	getAffectionEffects: () => AffectionEffects | null;
 }
 
 function explorerRow(overrides: Partial<ExplorerRow> = {}): ExplorerRow {
@@ -131,6 +133,9 @@ function explorerRow(overrides: Partial<ExplorerRow> = {}): ExplorerRow {
 		killIfNeeded: vi.fn().mockResolvedValue(false),
 		runWithTokenCapReference: vi.fn((body: () => Promise<unknown>) => body()),
 		getAffection: () => null,
+		getAffectionEffects(this: ExplorerRow): AffectionEffects | null {
+			return this.getAffection()?.effects ?? null;
+		},
 		...overrides
 	};
 }

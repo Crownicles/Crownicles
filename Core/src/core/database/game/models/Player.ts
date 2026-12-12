@@ -82,7 +82,10 @@ import { EnchantmentUtils } from "../../../utils/EnchantmentUtils";
 import {
 	EditValueParameters, HealthChange, HealthEditValueParameters, MissionHealthParameter
 } from "../EditValueParameters";
-import { applyAffectionToHealthChange } from "../../../alterations/AffectionHealth";
+import {
+	AffectionOfHealthChange, applyAffectionToHealthChange
+} from "../../../alterations/AffectionHealth";
+import { AffectionEffects } from "../../../../../../Lib/src/types/AlterationTypes";
 import { PlayerHealthAffectedPacket } from "../../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { BlessingManager } from "../../../blessings/BlessingManager";
 import { Homes } from "./Home";
@@ -135,6 +138,9 @@ const OVER_CAP_TOKEN_REASONS: ReadonlySet<NumberChangeReason> = new Set([
 ]);
 
 const PLAYERS_LEVELING_UP_CONTEXT_KEY = "playersLevelingUp" as const;
+
+// Separates the fusions the affection of the player inherited from, in their column
+const AFFECTION_INHERITANCE_SEPARATOR = ",";
 
 /**
  * Tokens owned by each player, keyed by player id, when the action currently running for them started.
@@ -267,6 +273,9 @@ export class Player extends Model {
 
 	/** Health already lost to the spread health loss of the affection */
 	declare affectionHealthLost: number;
+
+	/** The fusions whose effects the affection kept when it replaced them, the most recent first, separated by commas */
+	declare affectionInheritedFrom: string | null;
 
 	declare mapLinkId: number;
 
@@ -840,6 +849,45 @@ export class Player extends Model {
 			return null;
 		}
 		return this.affectionLastsUntilTrigger || (this.affectionEndDate?.valueOf() ?? 0) > date.valueOf() ? affection : null;
+	}
+
+	/**
+	 * The fusions whose effects the affection kept when it replaced them, the most recent first
+	 */
+	public getAffectionInheritance(): Effect[] {
+		return (this.affectionInheritedFrom?.split(AFFECTION_INHERITANCE_SEPARATOR) ?? [])
+			.map(id => Effect.getById(id))
+			.filter((fusion): fusion is Effect => fusion !== null);
+	}
+
+	/**
+	 * Remember the fusions whose effects the affection keeps
+	 * @param fusions - The most recent first
+	 */
+	public setAffectionInheritance(fusions: readonly Effect[]): void {
+		this.affectionInheritedFrom = fusions.length > 0 ? fusions.map(fusion => fusion.id).join(AFFECTION_INHERITANCE_SEPARATOR) : null;
+	}
+
+	/**
+	 * What the affection of the player does while it lasts: its own effects, completed by those of the fusions it
+	 * replaced. Null without an affection. Read the effects of the affection here rather than on the affection itself
+	 * @param date
+	 */
+	public getAffectionEffects(date = new Date()): AffectionEffects | null {
+		return this.getAffection(date)?.effectsWithInheritance(this.getAffectionInheritance()) ?? null;
+	}
+
+	/**
+	 * The affection of the player changing their health now, with what it does
+	 */
+	private getAffectionOfHealthChange(): AffectionOfHealthChange | null {
+		const affection = this.getAffection();
+		return affection
+			? {
+				id: affection.id,
+				effects: affection.effectsWithInheritance(this.getAffectionInheritance())
+			}
+			: null;
 	}
 
 	/**
@@ -1685,7 +1733,7 @@ export class Player extends Model {
 			amount: parameters.amount,
 			health: lockedHealth,
 			maxHealth: lockedMaxHealth,
-			affection: locked.getAffection(),
+			affection: locked.getAffectionOfHealthChange(),
 			reason: parameters.reason
 		});
 		return {
@@ -2327,6 +2375,11 @@ export function initModel(sequelize: Sequelize): void {
 			type: DataTypes.INTEGER,
 			allowNull: false,
 			defaultValue: 0
+		},
+		affectionInheritedFrom: {
+			type: DataTypes.STRING(128), // eslint-disable-line new-cap
+			allowNull: true,
+			defaultValue: null
 		},
 		mapLinkId: { type: DataTypes.INTEGER },
 		startTravelDate: {

@@ -9,6 +9,7 @@ import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
 import { ExpeditionConstants } from "../../../../Lib/src/constants/ExpeditionConstants";
 import type { Biome } from "../../../../Lib/src/types/Biome";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { AffectionEffects } from "../../../../Lib/src/types/AlterationTypes";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import type { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { onDestinationChosenUnderLock } from "../../../src/core/alterations/PlayerAlterations";
@@ -208,7 +209,10 @@ const makeTravellingPlayer = (): Player =>
 		getDestinationId: (): number => 1,
 		getPreviousMapId: (): number => 0,
 		effectRemainingTime: (): number => 0,
-		getAffection: (): null => null
+		getAffection: (): null => null,
+		getAffectionEffects(this: Player): AffectionEffects | null {
+			return this.getAffection()?.effects ?? null;
+		}
 	} as Player);
 
 describe("chooseDestination of a player drawing the destination at random", () => {

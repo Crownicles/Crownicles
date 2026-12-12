@@ -495,6 +495,7 @@ export async function exportPlayerData(
 			affectionEndDate: player.affectionEndDate,
 			affectionLastsUntilTrigger: player.affectionLastsUntilTrigger,
 			affectionHealthLost: player.affectionHealthLost,
+			affectionInheritedFrom: player.affectionInheritedFrom,
 			defenseGloryPoints: player.defenseGloryPoints,
 			attackGloryPoints: player.attackGloryPoints,
 			gloryPointsLastSeason: player.gloryPointsLastSeason,

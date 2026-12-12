@@ -1,7 +1,8 @@
-import { Effect } from "../../../../Lib/src/types/Effect";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { AlterationConstants } from "../../../../Lib/src/constants/AlterationConstants";
-import { HealthAffectionShare } from "../../../../Lib/src/types/AlterationTypes";
+import {
+	AffectionEffects, HealthAffectionShare
+} from "../../../../Lib/src/types/AlterationTypes";
 
 /**
  * Health changes that are neither a loss nor a heal for the affection of the player:
@@ -22,9 +23,18 @@ export type AffectionHealthChangeInput = {
 	health: number;
 	maxHealth: number;
 
-	// The affection of the player while it lasts, null otherwise
-	affection: Effect | null;
+	// The affection of the player while it lasts with what it does, null otherwise
+	affection: AffectionOfHealthChange | null;
 	reason: NumberChangeReason;
+};
+
+/**
+ * The affection changing the health, with what it does at that moment: its inherited effects and the softening of
+ * the equipped weapon included
+ */
+export type AffectionOfHealthChange = {
+	id: string;
+	effects: AffectionEffects;
 };
 
 export type AffectionHealthChange = {
@@ -34,14 +44,14 @@ export type AffectionHealthChange = {
 	share?: HealthAffectionShare;
 };
 
-function applyFragile(amount: number, affection: Effect): number {
+function applyFragile(amount: number, affection: AffectionOfHealthChange): number {
 	if (!affection.effects.fragile) {
 		return amount;
 	}
 	return -Math.ceil(-amount * AlterationConstants.FRAGILE_HEALTH_LOSS_MULTIPLIER);
 }
 
-function applyHealingMultiplier(amount: number, affection: Effect): number {
+function applyHealingMultiplier(amount: number, affection: AffectionOfHealthChange): number {
 	const multiplier = affection.effects.healingMultiplier;
 	return multiplier === undefined ? amount : Math.round(amount * multiplier);
 }
@@ -49,7 +59,7 @@ function applyHealingMultiplier(amount: number, affection: Effect): number {
 /**
  * Heals never bring the health above the cap of the affection, and never lower it either
  */
-function applyMaxHealthRatio(amount: number, input: AffectionHealthChangeInput, affection: Effect): number {
+function applyMaxHealthRatio(amount: number, input: AffectionHealthChangeInput, affection: AffectionOfHealthChange): number {
 	const ratio = affection.effects.maxHealthRatio;
 	if (ratio === undefined) {
 		return amount;
@@ -58,7 +68,7 @@ function applyMaxHealthRatio(amount: number, input: AffectionHealthChangeInput, 
 	return Math.max(0, Math.min(amount, cap - input.health));
 }
 
-function applyAffectionToAmount(input: AffectionHealthChangeInput, affection: Effect): number {
+function applyAffectionToAmount(input: AffectionHealthChangeInput, affection: AffectionOfHealthChange): number {
 	if (input.amount < 0) {
 		return applyFragile(input.amount, affection);
 	}

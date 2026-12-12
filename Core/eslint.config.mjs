@@ -47,6 +47,7 @@ export default defineConfig([
 					"forgetDefensePersonalityNotIn",
 					"setEnergyLost",
 					"setHealthNoCheck",
+					"setAffectionInheritance",
 					"setPet",
 					"setWeeklyScore"
 				],

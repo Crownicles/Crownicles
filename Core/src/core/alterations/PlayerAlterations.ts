@@ -26,12 +26,14 @@ import {
 } from "../missions/MissionsController";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import {
-	asMilliseconds, asMinutes, millisecondsToHours, minutesToMilliseconds
+	asMilliseconds, asMinutes, Millisecond, millisecondsToHours, millisecondsToMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
-import { computeSpreadHealthLoss } from "./AffectionHealth";
 import {
-	resolveSecondAffection, SecondAffectionResolution
-} from "./SecondAffection";
+	computeSpreadHealthLoss, SpreadHealthLossInput
+} from "./AffectionHealth";
+import {
+	AffectionArrival, resolveAffectionArrival, TimedAffection
+} from "./AffectionFusion";
 import { crowniclesInstance } from "../../app";
 
 /**
@@ -48,6 +50,9 @@ export type AlterationNotice = {
 export type AlterationEndRequest = AlterationNotice & {
 	slot: typeof ALTERATION_SLOTS.ACTIVITY | typeof ALTERATION_SLOTS.AFFECTION;
 	cause: AlterationEndCause;
+
+	// Affection slot only: the part of a fusion its partial cure leaves, with the remaining time of the fusion
+	remainingAffection?: Effect;
 
 	// Reason logging the time an activity ended early skips, not logged without one
 	reason?: NumberChangeReason;
@@ -154,11 +159,29 @@ export function emptyAffectionSlot(player: Player): void {
 	player.affectionEndDate = null;
 	player.affectionLastsUntilTrigger = false;
 	player.affectionHealthLost = 0;
+	player.setAffectionInheritance([]);
 }
 
 /**
- * Empty the affection slot. A natural end only happens once the affection is due, and first applies the rest of its
- * spread health loss
+ * Leave the part of a fusion a partial cure did not cure: it keeps the remaining time of the fusion and starts losing
+ * its own spread health loss from now on, without the share of the time already elapsed. The effects the fusion
+ * inherited go with it
+ */
+function keepAffectionPart(player: Player, part: Effect, date: Date): void {
+	player.affectionId = part.id;
+	player.setAffectionInheritance([]);
+	const spread = getSpreadHealthLoss(player, date);
+	player.affectionHealthLost = spread
+		? computeSpreadHealthLoss({
+			...spread.input,
+			alreadyLost: 0
+		}).totalLost
+		: 0;
+}
+
+/**
+ * Empty the affection slot, or leave the part of a fusion a partial cure did not cure. A natural end only happens once
+ * the affection is due, and first applies the rest of its spread health loss
  */
 async function clearAffectionUnderLock(player: Locked<Player>, request: AlterationEndRequest, date: Date): Promise<EndedAlteration | null> {
 	const affection = Effect.getById(player.affectionId);
@@ -171,7 +194,12 @@ async function clearAffectionUnderLock(player: Locked<Player>, request: Alterati
 		}
 		await applySpreadHealthLossUnderLock(player, request.response, date);
 	}
-	emptyAffectionSlot(player);
+	if (request.remainingAffection) {
+		keepAffectionPart(player, request.remainingAffection, date);
+	}
+	else {
+		emptyAffectionSlot(player);
+	}
 	await player.save();
 	return {
 		alteration: affection,
@@ -240,42 +268,49 @@ export async function endAlterationUnderLock(player: Locked<Player>, request: Al
 }
 
 /**
- * Cure the affection of the player if the remedy cures it
- * @returns whether the affection was cured
+ * Cure the affection of the player if the remedy cures it. A remedy curing one part of a fusion only leaves the other
+ * part, with the remaining time of the fusion
+ * @returns whether the affection was cured, wholly or partly
  */
 export async function cureAffectionUnderLock(player: Locked<Player>, remedy: AlterationRemedy, notice: AlterationNotice): Promise<boolean> {
 	const affection = Effect.getById(player.affectionId);
 	if (!affection?.isCuredBy(remedy)) {
 		return false;
 	}
+	const remainingAffection = affection.partialCureOf(remedy);
 	return await endAlterationUnderLock(player, {
 		...notice,
 		slot: ALTERATION_SLOTS.AFFECTION,
-		cause: endCauseOfRemedy(remedy)
+		cause: endCauseOfRemedy(remedy),
+		...remainingAffection ? { remainingAffection } : {}
 	});
 }
 
 /**
- * The spread health loss of the affection of the player over its duration, null when it has none
+ * The spread health loss of the affection in the slot of the player (lasting or due) at the given date, null when it
+ * has none
  */
-function getSpreadHealthLoss(player: Player): {
+function getSpreadHealthLoss(player: Player, date: Date): {
 	affection: Effect;
-	ratio: number;
-	start: number;
-	end: number;
+	input: SpreadHealthLossInput;
 } | null {
 	const affection = Effect.getById(player.affectionId);
-	const ratio = affection?.effects.spreadHealthLossRatio;
-	if (!affection || ratio === undefined) {
-		return null;
-	}
+	const ratio = affection?.effectsWithInheritance(player.getAffectionInheritance()).spreadHealthLossRatio;
 	const start = player.affectionStartDate?.valueOf();
 	const end = player.affectionEndDate?.valueOf();
-	return start === undefined || end === undefined
-		? null
-		: {
-			affection, ratio, start, end
-		};
+	if (!affection || ratio === undefined || start === undefined || end === undefined) {
+		return null;
+	}
+	const duration = end - start;
+	return {
+		affection,
+		input: {
+			totalLoss: Math.round(player.getMaxHealth() * ratio),
+			alreadyLost: player.affectionHealthLost,
+			elapsedRatio: duration > 0 ? (date.valueOf() - start) / duration : 1,
+			health: player.getHealth()
+		}
+	};
 }
 
 /**
@@ -283,19 +318,13 @@ function getSpreadHealthLoss(player: Player): {
  * the minimum health
  */
 export async function applySpreadHealthLossUnderLock(player: Locked<Player>, response: CrowniclesPacket[], date: Date): Promise<void> {
-	const spread = getSpreadHealthLoss(player);
+	const spread = getSpreadHealthLoss(player, date);
 	if (!spread) {
 		return;
 	}
-	const duration = spread.end - spread.start;
 	const {
 		loss, totalLost
-	} = computeSpreadHealthLoss({
-		totalLoss: Math.round(player.getMaxHealth() * spread.ratio),
-		alreadyLost: player.affectionHealthLost,
-		elapsedRatio: duration > 0 ? (date.valueOf() - spread.start) / duration : 1,
-		health: player.getHealth()
-	});
+	} = computeSpreadHealthLoss(spread.input);
 	if (totalLost === player.affectionHealthLost) {
 		return;
 	}
@@ -392,40 +421,66 @@ export async function onDestinationChosenUnderLock(player: Locked<Player>, notic
 }
 
 /**
- * Put an affection in the affection slot. A player already having one goes through the resolution of a second affection
- * @param player
- * @param affection
- * @param context
+ * How an affection is applied
  */
-export async function applyAffectionUnderLock(player: Locked<Player>, affection: Effect, context: {
+export type AffectionApplication = {
 	date: Date;
 	reason: NumberChangeReason;
-}): Promise<void> {
-	const { date } = context;
-	const incoming = {
-		affection,
-		duration: minutesToMilliseconds(asMinutes(affection.timeMinutes))
-	};
+
+	// The duration of the affection when it is not its usual one (the tiredness of a forced wake)
+	duration?: Millisecond;
+};
+
+/**
+ * What the affection slot of the player holds once the given affection arrives
+ */
+function resolveArrival(player: Player, incoming: TimedAffection, date: Date): AffectionArrival {
 	const current = player.getAffection(date);
-	const resolution: SecondAffectionResolution = current
-		? resolveSecondAffection({
-			affection: current,
-			duration: player.affectionRemainingTime(date)
-		}, incoming)
-		: {
+	if (!current) {
+		return {
 			...incoming,
 			keepsCurrent: false
 		};
-	if (!resolution.keepsCurrent) {
+	}
+	return resolveAffectionArrival({
+		affection: current,
+		duration: player.affectionRemainingTime(date),
+		inheritedFrom: player.getAffectionInheritance()
+	}, incoming);
+}
+
+/**
+ * Put an affection in the affection slot. A player already having one goes through the resolution of the fusions. An
+ * affection putting the character to sleep (dead drunk) starts the sleep
+ * @param player
+ * @param affection
+ * @param context
+ * @returns the affection the slot holds afterwards
+ */
+export async function applyAffectionUnderLock(player: Locked<Player>, affection: Effect, context: AffectionApplication): Promise<Effect> {
+	const { date } = context;
+	const incoming: TimedAffection = {
+		affection,
+		duration: context.duration ?? minutesToMilliseconds(asMinutes(affection.timeMinutes)),
+		inheritedFrom: []
+	};
+	const arrival = resolveArrival(player, incoming, date);
+	if (!arrival.keepsCurrent) {
 		player.affectionStartDate = date;
 		player.affectionHealthLost = 0;
 	}
-	player.affectionId = resolution.affection.id;
-	player.affectionEndDate = new Date(date.valueOf() + resolution.duration);
+	player.affectionId = arrival.affection.id;
+	player.setAffectionInheritance(arrival.inheritedFrom);
+	player.affectionEndDate = new Date(date.valueOf() + arrival.duration);
 	player.affectionLastsUntilTrigger = true;
 	await player.save();
-	crowniclesInstance?.logsDatabase.logAlteration(player.keycloakId, affection.id, context.reason, affection.timeMinutes)
+	crowniclesInstance?.logsDatabase.logAlteration(player.keycloakId, affection.id, context.reason, millisecondsToMinutes(incoming.duration))
 		.then();
+	const sleep = arrival.keepsCurrent ? undefined : arrival.affection.fallsAsleep;
+	if (sleep) {
+		await TravelTime.applyEffect(player, Effect.SLEEPING, sleep.minutes, date, context.reason);
+	}
+	return arrival.affection;
 }
 
 /**
