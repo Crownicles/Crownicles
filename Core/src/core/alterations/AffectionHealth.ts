@@ -76,13 +76,22 @@ function applyAffectionToAmount(input: AffectionHealthChangeInput, affection: Af
 }
 
 /**
+ * Whether no affection touches the health change: it changes nothing, or comes from the class, a respawn or the
+ * affection itself
+ * @param input
+ */
+function escapesAffections(input: AffectionHealthChangeInput): boolean {
+	return input.amount === 0 || HEALTH_CHANGES_IGNORING_AFFECTIONS.has(input.reason);
+}
+
+/**
  * The health change once the affection of the player applied to it: fragile players lose more, sick players heal less,
  * injured players do not heal past a share of their max health
  * @param input
  */
 export function applyAffectionToHealthChange(input: AffectionHealthChangeInput): AffectionHealthChange {
 	const affection = input.affection;
-	if (!affection || input.amount === 0 || HEALTH_CHANGES_IGNORING_AFFECTIONS.has(input.reason)) {
+	if (!affection || escapesAffections(input)) {
 		return { amount: input.amount };
 	}
 	const amount = applyAffectionToAmount(input, affection);

@@ -288,6 +288,29 @@ export async function cureAffectionUnderLock(player: Locked<Player>, remedy: Alt
 }
 
 /**
+ * When the affection in the slot of the player started and ends, in milliseconds
+ */
+type AffectionPeriod = {
+	start: number;
+	end: number;
+};
+
+/**
+ * When the affection in the slot of the player started and ends. Null when a date is missing
+ * @param player
+ */
+function getAffectionPeriod(player: Player): AffectionPeriod | null {
+	const start = player.affectionStartDate?.valueOf();
+	const end = player.affectionEndDate?.valueOf();
+	return start === undefined || end === undefined
+		? null
+		: {
+			start,
+			end
+		};
+}
+
+/**
  * The spread health loss of the affection in the slot of the player (lasting or due) at the given date, softened by
  * the weapon equipped now. Null when it has none
  */
@@ -296,9 +319,8 @@ async function getSpreadHealthLoss(player: Player, date: Date): Promise<{
 	input: SpreadHealthLossInput;
 } | null> {
 	const affection = Effect.getById(player.affectionId);
-	const start = player.affectionStartDate?.valueOf();
-	const end = player.affectionEndDate?.valueOf();
-	if (!affection || start === undefined || end === undefined) {
+	const period = getAffectionPeriod(player);
+	if (!affection || !period) {
 		return null;
 	}
 	const weaponEnchantmentId = await player.getSofteningWeaponEnchantmentId("spreadHealthLossMultiplier");
@@ -306,13 +328,13 @@ async function getSpreadHealthLoss(player: Player, date: Date): Promise<{
 	if (ratio === undefined) {
 		return null;
 	}
-	const duration = end - start;
+	const duration = period.end - period.start;
 	return {
 		affection,
 		input: {
 			totalLoss: Math.round(player.getMaxHealth() * ratio),
 			alreadyLost: player.affectionHealthLost,
-			elapsedRatio: duration > 0 ? (date.valueOf() - start) / duration : 1,
+			elapsedRatio: duration > 0 ? (date.valueOf() - period.start) / duration : 1,
 			health: player.getHealth()
 		}
 	};
