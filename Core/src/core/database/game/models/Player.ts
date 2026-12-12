@@ -1389,7 +1389,10 @@ export class Player extends Model {
 	 * @param healthDelta
 	 */
 	public capHealthLoss(healthDelta: number): number {
-		return capHealthLoss(healthDelta, this.getMaxHealth(), RespawnConstants.HEALTH_LOSS_CAP_RATIO);
+		return capHealthLoss(healthDelta, {
+			maxHealth: this.getMaxHealth(),
+			capRatio: RespawnConstants.HEALTH_LOSS_CAP_RATIO
+		});
 	}
 
 	/**

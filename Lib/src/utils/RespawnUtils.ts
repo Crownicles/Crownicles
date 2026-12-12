@@ -7,6 +7,10 @@ import { ItemEnchantment } from "../types/ItemEnchantment";
 import {
 	RepairableItem, RepairBillMemory, RepairBillSettlement
 } from "../types/RepairBill";
+import {
+	CappedHealth, HealthLossCap
+} from "../types/HealthLossCap";
+import { RespawnProgress } from "../types/RespawnProgress";
 
 const UPGRADE_LEVELS: readonly ItemUpgradeLevel[] = [
 	1,
@@ -18,34 +22,30 @@ const UPGRADE_LEVELS: readonly ItemUpgradeLevel[] = [
 
 /**
  * Highest health a single loss can take
- * @param maxHealth
- * @param capRatio Share of the max health a single loss can take
+ * @param cap
  */
-export function getHealthLossCap(maxHealth: number, capRatio: number): number {
-	return Math.floor(maxHealth * capRatio);
+export function getHealthLossCap(cap: HealthLossCap): number {
+	return Math.floor(cap.maxHealth * cap.capRatio);
 }
 
 /**
  * Cap a health change so that no single loss takes more than the given share of the max health. Gains are left unchanged
  * @param healthDelta
- * @param maxHealth
- * @param capRatio Share of the max health a single loss can take
+ * @param cap
  */
-export function capHealthLoss(healthDelta: number, maxHealth: number, capRatio: number): number {
-	return Math.max(healthDelta, -getHealthLossCap(maxHealth, capRatio));
+export function capHealthLoss(healthDelta: number, cap: HealthLossCap): number {
+	return Math.max(healthDelta, -getHealthLossCap(cap));
 }
 
 /**
  * Alert the report shows for the health of the player: low health first, otherwise a hint when a single loss can kill
- * @param health
- * @param maxHealth
- * @param lossCapRatio Share of the max health a single loss can take
+ * @param cappedHealth
  */
-export function getHealthAlert(health: number, maxHealth: number, lossCapRatio: number): HealthAlert | null {
-	if (health < maxHealth * RespawnConstants.LOW_HEALTH_ALERT_RATIO) {
+export function getHealthAlert(cappedHealth: CappedHealth): HealthAlert | null {
+	if (cappedHealth.health < cappedHealth.maxHealth * RespawnConstants.LOW_HEALTH_ALERT_RATIO) {
 		return HEALTH_ALERTS.LOW_HEALTH;
 	}
-	return health <= getHealthLossCap(maxHealth, lossCapRatio) ? HEALTH_ALERTS.ONE_HIT : null;
+	return cappedHealth.health <= getHealthLossCap(cappedHealth) ? HEALTH_ALERTS.ONE_HIT : null;
 }
 
 /**
@@ -58,21 +58,20 @@ export function getRespawnHealth(maxHealth: number): number {
 
 /**
  * Score lost at /respawn: a fixed amount growing with the level, never more than a share of the score
- * @param score
- * @param level
+ * @param progress
  */
-export function getRespawnScoreLoss(score: number, level: number): number {
+export function getRespawnScoreLoss(progress: RespawnProgress): number {
 	const scoreLoss = RespawnConstants.SCORE_LOSS;
-	return Math.min(scoreLoss.BASE + scoreLoss.PER_LEVEL * level, Math.round(score * scoreLoss.MAX_RATIO));
+	return Math.min(scoreLoss.BASE + scoreLoss.PER_LEVEL * progress.level, Math.round(progress.score * scoreLoss.MAX_RATIO));
 }
 
 /**
  * Highest debt a player of this level can owe at the notary
- * @param level
+ * @param progress
  */
-export function getDebtCap(level: number): number {
+export function getDebtCap(progress: Pick<RespawnProgress, "level">): number {
 	const debtCap = RespawnConstants.DEBT_CAP;
-	return Math.min(debtCap.BASE + debtCap.PER_SQUARED_LEVEL * level * level, debtCap.MAX);
+	return Math.min(debtCap.BASE + debtCap.PER_SQUARED_LEVEL * progress.level * progress.level, debtCap.MAX);
 }
 
 /**
@@ -87,8 +86,8 @@ function getUpgradesPrice(item: RepairableItem): number {
 /**
  * Money the enchanter charges for the enchantment of the item, without the reduction of the mage
  */
-function getEnchantmentPrice(enchantmentId: string | null): number {
-	const enchantment = enchantmentId ? ItemEnchantment.getById(enchantmentId) : null;
+function getEnchantmentPrice(item: RepairableItem): number {
+	const enchantment = item.enchantmentId ? ItemEnchantment.getById(item.enchantmentId) : null;
 	return enchantment?.getEnchantmentCost(false).money ?? 0;
 }
 
@@ -98,7 +97,7 @@ function getEnchantmentPrice(enchantmentId: string | null): number {
  */
 export function getRepairPrice(item: RepairableItem): number {
 	return Math.round(item.value
-		+ RespawnConstants.REPAIR_UPGRADES_AND_ENCHANTMENT_MULTIPLIER * (getUpgradesPrice(item) + getEnchantmentPrice(item.enchantmentId)));
+		+ RespawnConstants.REPAIR_UPGRADES_AND_ENCHANTMENT_MULTIPLIER * (getUpgradesPrice(item) + getEnchantmentPrice(item)));
 }
 
 /**

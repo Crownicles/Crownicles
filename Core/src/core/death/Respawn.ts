@@ -34,12 +34,12 @@ type RespawnCost = {
 async function getRespawnCost(player: Locked<Player>): Promise<RespawnCost> {
 	const repairBill = await getDeathRepairBill(player);
 	return {
-		lostScore: getRespawnScoreLoss(player.score, player.level),
+		lostScore: getRespawnScoreLoss(player),
 		repairBill,
 		settlement: settleRepairBill(repairBill, {
 			money: player.money,
 			debt: player.debt,
-			debtCap: getDebtCap(player.level)
+			debtCap: getDebtCap(player)
 		})
 	};
 }

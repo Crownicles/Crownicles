@@ -106,7 +106,10 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	});
 	player.save = vi.fn().mockResolvedValue(player);
 	player.getMaxHealth = vi.fn().mockReturnValue(100);
-	player.capHealthLoss = vi.fn((healthDelta: number) => capHealthLoss(healthDelta, 100, RespawnConstants.HEALTH_LOSS_CAP_RATIO));
+	player.capHealthLoss = vi.fn((healthDelta: number) => capHealthLoss(healthDelta, {
+		maxHealth: 100,
+		capRatio: RespawnConstants.HEALTH_LOSS_CAP_RATIO
+	}));
 	player.isMoneyFrozen = vi.fn().mockReturnValue(false);
 	player.getMaxStatsValue = vi.fn().mockReturnValue({
 		attack: 100, defense: 100, speed: 100

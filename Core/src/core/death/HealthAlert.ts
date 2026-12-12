@@ -57,7 +57,11 @@ async function getHealsInReach(player: Player, now: Date): Promise<HealsInReach>
  * @param now
  */
 export async function buildHealthAlertData(player: Player, now: Date): Promise<HealthAlertData | undefined> {
-	const alert = getHealthAlert(player.getHealth(), player.getMaxHealth(), player.getHealthLossCapRatio());
+	const alert = getHealthAlert({
+		health: player.getHealth(),
+		maxHealth: player.getMaxHealth(),
+		capRatio: player.getHealthLossCapRatio()
+	});
 	if (alert === null) {
 		return undefined;
 	}

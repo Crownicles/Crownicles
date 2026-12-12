@@ -23,38 +23,68 @@ import { AlterationConstants } from "../../src/constants/AlterationConstants";
 describe("RespawnUtils", () => {
 	describe("capHealthLoss", () => {
 		it("caps a loss at the share of the max health", () => {
-			expect(capHealthLoss(-120, 100, 0.6)).toBe(-60);
-			expect(capHealthLoss(-120, 100, 0.9)).toBe(-90);
+			expect(capHealthLoss(-120, {
+				maxHealth: 100, capRatio: 0.6
+			})).toBe(-60);
+			expect(capHealthLoss(-120, {
+				maxHealth: 100, capRatio: 0.9
+			})).toBe(-90);
 		});
 
 		it("rounds the cap down, so that a loss never takes more than the share", () => {
-			expect(getHealthLossCap(15, 0.6)).toBe(9);
-			expect(capHealthLoss(-50, 15, 0.6)).toBe(-9);
+			expect(getHealthLossCap({
+				maxHealth: 15, capRatio: 0.6
+			})).toBe(9);
+			expect(capHealthLoss(-50, {
+				maxHealth: 15, capRatio: 0.6
+			})).toBe(-9);
 		});
 
 		it("keeps the losses under the cap and the gains", () => {
-			expect(capHealthLoss(-60, 100, 0.6)).toBe(-60);
-			expect(capHealthLoss(-20, 100, 0.6)).toBe(-20);
-			expect(capHealthLoss(500, 100, 0.6)).toBe(500);
-			expect(capHealthLoss(0, 100, 0.6)).toBe(0);
+			expect(capHealthLoss(-60, {
+				maxHealth: 100, capRatio: 0.6
+			})).toBe(-60);
+			expect(capHealthLoss(-20, {
+				maxHealth: 100, capRatio: 0.6
+			})).toBe(-20);
+			expect(capHealthLoss(500, {
+				maxHealth: 100, capRatio: 0.6
+			})).toBe(500);
+			expect(capHealthLoss(0, {
+				maxHealth: 100, capRatio: 0.6
+			})).toBe(0);
 		});
 	});
 
 	describe("getHealthAlert", () => {
 		it("alerts under the low health share of the max health", () => {
-			expect(getHealthAlert(29, 100, 0.6)).toBe(HEALTH_ALERTS.LOW_HEALTH);
-			expect(getHealthAlert(0, 100, 0.6)).toBe(HEALTH_ALERTS.LOW_HEALTH);
+			expect(getHealthAlert({
+				health: 29, maxHealth: 100, capRatio: 0.6
+			})).toBe(HEALTH_ALERTS.LOW_HEALTH);
+			expect(getHealthAlert({
+				health: 0, maxHealth: 100, capRatio: 0.6
+			})).toBe(HEALTH_ALERTS.LOW_HEALTH);
 		});
 
 		it("hints that a single loss can kill when the health is within its cap", () => {
-			expect(getHealthAlert(30, 100, 0.6)).toBe(HEALTH_ALERTS.ONE_HIT);
-			expect(getHealthAlert(60, 100, 0.6)).toBe(HEALTH_ALERTS.ONE_HIT);
-			expect(getHealthAlert(89, 100, 0.9)).toBe(HEALTH_ALERTS.ONE_HIT);
+			expect(getHealthAlert({
+				health: 30, maxHealth: 100, capRatio: 0.6
+			})).toBe(HEALTH_ALERTS.ONE_HIT);
+			expect(getHealthAlert({
+				health: 60, maxHealth: 100, capRatio: 0.6
+			})).toBe(HEALTH_ALERTS.ONE_HIT);
+			expect(getHealthAlert({
+				health: 89, maxHealth: 100, capRatio: 0.9
+			})).toBe(HEALTH_ALERTS.ONE_HIT);
 		});
 
 		it("stays silent above the cap of a single loss", () => {
-			expect(getHealthAlert(61, 100, 0.6)).toBeNull();
-			expect(getHealthAlert(100, 100, 0.6)).toBeNull();
+			expect(getHealthAlert({
+				health: 61, maxHealth: 100, capRatio: 0.6
+			})).toBeNull();
+			expect(getHealthAlert({
+				health: 100, maxHealth: 100, capRatio: 0.6
+			})).toBeNull();
 		});
 	});
 
@@ -68,30 +98,42 @@ describe("RespawnUtils", () => {
 
 	describe("getRespawnScoreLoss", () => {
 		it("takes the fixed loss of the level", () => {
-			expect(getRespawnScoreLoss(1_000_000, 1)).toBe(975);
-			expect(getRespawnScoreLoss(1_000_000, 100)).toBe(8400);
+			expect(getRespawnScoreLoss({
+				score: 1_000_000, level: 1
+			})).toBe(975);
+			expect(getRespawnScoreLoss({
+				score: 1_000_000, level: 100
+			})).toBe(8400);
 		});
 
 		it("never takes more than the share of the score", () => {
-			expect(getRespawnScoreLoss(5000, 100)).toBe(500);
-			expect(getRespawnScoreLoss(9000, 1)).toBe(900);
-			expect(getRespawnScoreLoss(9741, 1)).toBe(974);
-			expect(getRespawnScoreLoss(0, 50)).toBe(0);
+			expect(getRespawnScoreLoss({
+				score: 5000, level: 100
+			})).toBe(500);
+			expect(getRespawnScoreLoss({
+				score: 9000, level: 1
+			})).toBe(900);
+			expect(getRespawnScoreLoss({
+				score: 9741, level: 1
+			})).toBe(974);
+			expect(getRespawnScoreLoss({
+				score: 0, level: 50
+			})).toBe(0);
 		});
 	});
 
 	describe("getDebtCap", () => {
 		it("grows with the square of the level", () => {
-			expect(getDebtCap(1)).toBe(12004);
-			expect(getDebtCap(25)).toBe(14500);
-			expect(getDebtCap(50)).toBe(22000);
-			expect(getDebtCap(100)).toBe(52000);
-			expect(getDebtCap(125)).toBe(74500);
+			expect(getDebtCap({ level: 1 })).toBe(12004);
+			expect(getDebtCap({ level: 25 })).toBe(14500);
+			expect(getDebtCap({ level: 50 })).toBe(22000);
+			expect(getDebtCap({ level: 100 })).toBe(52000);
+			expect(getDebtCap({ level: 125 })).toBe(74500);
 		});
 
 		it("never exceeds the maximum debt", () => {
-			expect(getDebtCap(149)).toBe(RespawnConstants.DEBT_CAP.MAX);
-			expect(getDebtCap(300)).toBe(RespawnConstants.DEBT_CAP.MAX);
+			expect(getDebtCap({ level: 149 })).toBe(RespawnConstants.DEBT_CAP.MAX);
+			expect(getDebtCap({ level: 300 })).toBe(RespawnConstants.DEBT_CAP.MAX);
 		});
 	});
 
