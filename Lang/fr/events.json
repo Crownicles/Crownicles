@@ -3793,33 +3793,33 @@
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'aviez jamais quitté votre village quand une lettre du roi est arrivée, vous invitant à son château. Après trois jours de marche sous la pluie, ses murailles se dressent enfin devant vous. À l'entrée, vous montrez la lettre au garde, mais vous l'avez tant relue en chemin que votre nom s'est effacé. Le garde ne laisse pas passer un inconnu. Une jeune femme, une liste à la main, vient à votre rencontre.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'aviez jamais quitté votre village quand une lettre du roi est arrivée, vous invitant à son château. Vous avez marché trois jours sous la pluie, la lettre dans la poche de votre manteau pour la relire à chaque halte. Devant les murailles, vous la dépliez pour le garde : l'eau a traversé le tissu, et l'encre de votre nom a coulé. Le garde ne laisse pas passer un inconnu. Une jeune femme, une liste à la main, vient à votre rencontre.",
     "possibilities": {
       "showEnvelope": {
         "text": "Montrer l'enveloppe.",
         "outcomes": {
-          "0": "Vous retrouvez l'enveloppe au fond de votre sac, restée au sec : votre nom y est bien lisible. Le garde s'écarte et vous compte quelques pièces, car le roi paie la route de ses invités.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
-          "1": "Sur l'enveloppe aussi, votre nom a coulé, mais celui de votre village se lit encore. Le garde vous demande votre nom et le trouve sur sa liste, en face de votre village. Il s'écarte et vous compte quelques pièces : le roi paie la route de ses invités.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
+          "0": "Vous fouillez votre sac et retrouvez l'enveloppe, restée au sec : votre nom s'y lit sans peine. Le garde s'excuse de vous avoir fait attendre et vous remet quelques pièces de la part du roi, pour vos frais de route.\n\nLa jeune femme vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Vous sortez l'enveloppe de votre sac, mais elle aussi a pris l'eau : seul le nom de votre village se lit encore. La jeune femme vous demande votre nom et le trouve sur sa liste, en face de ce village. Le garde vous laisse passer et vous remet quelques pièces de la part du roi, pour vos frais de route.\n\nLa jeune femme vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
       "backlight": {
         "text": "Tenir la lettre à contre-jour.",
         "outcomes": {
-          "0": "Vous tenez la lettre à contre-jour, et votre nom réapparaît, marqué par la plume. Le garde s'écarte. Derrière vous, un invité dont la lettre a pris la même pluie vous offre un petit objet pour l'astuce.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
-          "1": "Vous levez la lettre face au soleil : votre nom réapparaît, marqué par la plume. Le garde essaie aussitôt l'astuce sur une autre lettre trempée, puis vous offre un petit objet pour vous remercier et vous laisse passer.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
+          "0": "Vous tenez la lettre à contre-jour : sous la tache, les traits de la plume se devinent encore, et le garde finit par lire votre nom. Pendant qu'il vous laisse passer, un voyageur trempé essaie l'astuce sur sa propre lettre, retrouve son nom et vous offre un petit objet pour vous remercier.\n\nLa jeune femme vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Vous tenez la lettre à contre-jour, et le garde finit par lire votre nom sous la tache. Amusée, la jeune femme essaie l'astuce sur la lettre trempée du voyageur suivant, et le garde y lit aussi le nom. Ravie de ce tour qui lui servira encore, elle vous offre un petit objet.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
       "askHelp": {
         "text": "Demander de l'aide à la jeune femme.",
         "outcomes": {
-          "0": "La jeune femme vous demande votre nom et le retrouve sur la liste des invités. Elle fait signe au garde, puis vous tend une potion : vous grelottez encore de la pluie.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
-          "1": "La jeune femme retourne la lettre : l'encre a traversé le papier, et votre nom se lit au dos, à l'envers. Elle le montre au garde et vous tend une potion en vous voyant grelotter.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
+          "0": "Vous expliquez votre problème à la jeune femme. Elle vous demande votre nom, le trouve sur sa liste et fait signe au garde de vous laisser passer. Puis elle vous tend une potion, pour la route.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Vous tendez la lettre à la jeune femme. Elle reconnaît l'écriture des secrétaires du roi et vous demande seulement d'où vous venez : sur sa liste, votre village n'a qu'un invité. Le garde vous laisse passer, et elle vous tend une potion, pour la route.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous restez planté devant le garde, la lettre à la main, et la file proteste derrière vous. La jeune femme vous demande votre nom, le retrouve sur sa liste et vous fait entrer.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
-          "1": "Dépité, vous vous adossez à la muraille. La jeune femme vient voir votre lettre, vous demande votre nom et le retrouve sur sa liste. Elle fait signe au garde de vous laisser passer.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
+          "0": "Vous restez planté devant le garde, la lettre à la main, pendant que la file s'impatiente derrière vous. La jeune femme vous demande votre nom, le trouve sur sa liste et vous fait entrer.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Découragé, vous vous asseyez sur votre sac, au pied de la muraille. La jeune femme vient voir votre lettre et distingue votre prénom sous la tache : sur sa liste, un seul invité le porte. Elle fait signe au garde de vous laisser passer.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       }
     }
