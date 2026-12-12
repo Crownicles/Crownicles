@@ -105,15 +105,6 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportTokenMerchantCannotAffordRes", {}, ["pas assez d'or"]],
 	["CommandReportTokenMerchantCharityRes", { amount: 2 }, ["**2 jetons**", "sans rien demander"]],
 	["CommandReportTokenMerchantCharityAlreadyUsedRes", {}, ["déjà fait l'aumône"]],
-	["CommandReportBuyHealAcceptPacketRes", {
-		healPrice: 300, isArrived: true
-	}, ["**300**", "arrivé à destination"]],
-	["CommandReportBuyHealAcceptPacketRes", {
-		healPrice: 300, isArrived: false
-	}, ["**300**", "Un événement vous attend"]],
-	["CommandReportBuyHealRefusePacketRes", {}, ["ne pas vous soigner"]],
-	["CommandReportBuyHealNoAlterationPacketRes", {}, ["aucune altération"]],
-	["CommandReportBuyHealCannotHealOccupiedPacketRes", {}, ["actuellement occupé"]],
 	["CommandReportUpgradeItemRes", {
 		itemCategory: 0, newItemLevel: 3
 	}, ["**niveau 3**"]],
@@ -170,7 +161,10 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	}, ["Lien avec votre familier : **renforcé", "Karma : **amélioré"]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, petLove: -4, karma: -10
-	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé"]]
+	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé"]],
+	["CommandReportBigEventResultRes", {
+		...BIG_EVENT_RESULT, randomChoiceAffectionId: "drunk"
+	}, ["L'alcool vous monte à la tête", "Journal de Hero"]]
 ];
 
 /**

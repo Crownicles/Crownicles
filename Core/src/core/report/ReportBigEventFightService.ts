@@ -26,6 +26,7 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { chooseDestination } from "./ReportDestinationService";
 import { withLockedPlayerSafe } from "../utils/withLockedPlayerSafe";
+import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
 
 /**
  * Where the player goes once the fight is over, as decided by the outcome
@@ -45,15 +46,25 @@ export type PendingBigEventFight = {
 	outcomeId: string;
 	fight: OutcomeFight;
 	destination: BigEventFightDestination;
+
+	// When the big event started: it ends with the fight
+	eventStartDate: Date;
 };
 
 async function chooseBigEventDestinationUnderLock(
 	lockedPlayer: Locked<Player>,
-	destination: BigEventFightDestination,
+	pending: PendingBigEventFight,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
+	const { destination } = pending;
 	const isDead = await lockedPlayer.killIfNeeded(response, NumberChangeReason.BIG_EVENT);
+	if (!isDead) {
+		await onEventEndedUnderLock(lockedPlayer, pending.eventStartDate, {
+			response,
+			notify: true
+		});
+	}
 	if (destination.newMapLink || !isDead) {
 		await chooseDestination(context, lockedPlayer, destination.newMapLink, response, {
 			mainPacket: false,
@@ -81,7 +92,7 @@ async function endBigEventFightUnderLock(
 		...result
 	}));
 	await applyOutcomeRandomItem(consequences ?? {}, lockedPlayer, context, response);
-	await chooseBigEventDestinationUnderLock(lockedPlayer, pending.destination, context, response);
+	await chooseBigEventDestinationUnderLock(lockedPlayer, pending, context, response);
 	await lockedPlayer.save();
 }
 
@@ -129,7 +140,7 @@ export async function startBigEventFight(
 	if (!monster || !playerClass) {
 		CrowniclesLogger.error(`startBigEventFight: unknown monster ${pending.fight.monster} or class ${player.class} — fight skipped`);
 		await withLockedPlayerSafe(player, "startBigEventFight without fight", async lockedPlayer => {
-			await chooseBigEventDestinationUnderLock(lockedPlayer, pending.destination, context, response);
+			await chooseBigEventDestinationUnderLock(lockedPlayer, pending, context, response);
 			await lockedPlayer.save();
 		});
 		return;

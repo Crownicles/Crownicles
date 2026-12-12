@@ -16,6 +16,12 @@ import { GuildLevelUpPacket } from "../../../../Lib/src/packets/events/GuildLeve
 import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "../../../../Lib/src/packets/events/MissionsExpiredPacket";
 import { PlayerDeathPacket } from "../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
+import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
+import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
+import {
+	buildAlterationEndedDescription, formatHealthShare
+} from "../../utils/AlterationDisplayUtils";
 import { PlayerLeavePveIslandPacket } from "../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "../../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "../../../../Lib/src/packets/events/PlayerReceivePetPacket";
@@ -237,6 +243,16 @@ function buildKingChallengeTierReachedLines(packet: KingChallengeTierReachedPack
 	return lines;
 }
 
+/**
+ * How the player took the road: sent back by an outcome, drawn at random by an affection, or chosen
+ */
+function getDestinationKind(packet: CommandReportChooseDestinationRes): "goBackMap" | "randomMap" | "choseMap" {
+	if (packet.isGoingBack) {
+		return "goBackMap";
+	}
+	return packet.randomDestinationAffectionId ? "randomMap" : "choseMap";
+}
+
 export default class EventsHandlers {
 	@packetHandler(CommandReportChooseDestinationRes)
 	async chooseDestinationRes(context: PacketContext, packet: CommandReportChooseDestinationRes): Promise<void> {
@@ -254,13 +270,14 @@ export default class EventsHandlers {
 		}), interaction.user);
 		let time = packet.tripDuration;
 		const timeDisplay = i18n.formatDuration(packet.tripDuration, lng);
+		const destinationKind = getDestinationKind(packet);
 		let i18nTr: string;
 		if (time < 60) {
-			i18nTr = packet.isGoingBack ? "commands:report.goBackMapMinutes" : "commands:report.choseMapMinutes";
+			i18nTr = `commands:report.${destinationKind}Minutes`;
 		}
 		else {
 			time = Math.round(minutesToHours(asMinutes(packet.tripDuration)));
-			i18nTr = packet.isGoingBack ? "commands:report.goBackMap" : "commands:report.choseMap";
+			i18nTr = `commands:report.${destinationKind}`;
 		}
 		embed.setDescription(StringUtils.joinParagraphs([
 			i18n.t(i18nTr, {
@@ -271,7 +288,8 @@ export default class EventsHandlers {
 				mapEmote: CrowniclesIcons.mapTypes[packet.mapTypeId],
 				mapName: i18n.t(`models:map_locations.${packet.mapId}.name`, { lng }),
 				time,
-				timeDisplay
+				timeDisplay,
+				affectionId: packet.randomDestinationAffectionId
 			}),
 			packet.cityStayScore
 				? i18n.t("commands:report.cityStayScore", {
@@ -425,6 +443,75 @@ export default class EventsHandlers {
 			]
 		}).then()
 			.catch();
+	}
+
+	@packetHandler(PlayerAlterationEndedPacket)
+	async playerAlterationEnded(context: PacketContext, packet: PlayerAlterationEndedPacket): Promise<void> {
+		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
+		if (!interaction) {
+			return;
+		}
+
+		const lng = interaction.userLanguage;
+		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "alteration ended", pseudo => i18n.t(`models:alterations.ended.titles.${packet.alterationId}`, {
+			lng,
+			pseudo
+		}));
+		if (!embed) {
+			return;
+		}
+
+		await interaction.channel.send({
+			embeds: [embed.setDescription(buildAlterationEndedDescription(packet, lng))]
+		});
+	}
+
+	@packetHandler(PlayerHealthAffectedPacket)
+	async playerHealthAffected(context: PacketContext, packet: PlayerHealthAffectedPacket): Promise<void> {
+		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
+		if (!interaction) {
+			return;
+		}
+
+		const lng = interaction.userLanguage;
+		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "health affected", pseudo => i18n.t("models:alterations.healthShare.title", {
+			lng,
+			pseudo
+		}));
+		if (!embed) {
+			return;
+		}
+
+		await interaction.channel.send({
+			embeds: [embed.setDescription(formatHealthShare(packet.share, lng))]
+		});
+	}
+
+	@packetHandler(PlayerAffectionHealthLostPacket)
+	async playerAffectionHealthLost(context: PacketContext, packet: PlayerAffectionHealthLostPacket): Promise<void> {
+		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
+		if (!interaction) {
+			return;
+		}
+
+		const lng = interaction.userLanguage;
+		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "affection health lost", pseudo => i18n.t("models:alterations.spreadHealthLoss.title", {
+			lng,
+			pseudo
+		}));
+		if (!embed) {
+			return;
+		}
+
+		await interaction.channel.send({
+			embeds: [
+				embed.setDescription(i18n.t("models:alterations.spreadHealthLoss.description", {
+					lng,
+					affectionId: packet.affectionId,
+					health: packet.healthLost
+				}))
+			]
+		});
 	}
 
 	@packetHandler(PlayerLeavePveIslandPacket)

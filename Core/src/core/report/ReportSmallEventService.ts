@@ -13,6 +13,9 @@ import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { crowniclesInstance } from "../../app";
 import { InventorySlots } from "../database/game/models/InventorySlot";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	applySpreadHealthLossUnderLock, onEventEndedUnderLock
+} from "../alterations/PlayerAlterations";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import {
 	PlayerMissionsInfo, PlayerMissionsInfos
@@ -191,11 +194,17 @@ async function runSmallEventUnderLock(
 		 * the body, so a concurrent racer never observes a half-applied
 		 * effect (record present but body not yet committed, or vice-versa).
 		 */
-		const smallEventRecord = PlayerSmallEvents.createPlayerSmallEvent(lockedPlayer.id, event, Date.now());
+		const eventStartDate = new Date();
+		const smallEventRecord = PlayerSmallEvents.createPlayerSmallEvent(lockedPlayer.id, event, eventStartDate.valueOf());
 		await smallEventRecord.save();
+		await applySpreadHealthLossUnderLock(lockedPlayer, execution.response, eventStartDate);
 		await smallEvent.executeSmallEvent(lockedPlayer, execution);
 		await lockedPlayer.save();
 		await MissionsController.update(lockedPlayer, execution.response, { missionId: "doReports" });
+		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
+			response: execution.response,
+			notify: true
+		});
 	}, additionalLockKeys);
 }
 

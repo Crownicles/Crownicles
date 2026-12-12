@@ -25,9 +25,6 @@ import {
 	ReactionCollectorBuyCategorySlotReaction
 } from "../../../src/packets/interaction/ReactionCollectorBuyCategorySlot";
 import {
-	ReactionCollectorBuyHeal, ReactionCollectorBuyHealData
-} from "../../../src/packets/interaction/ReactionCollectorBuyHeal";
-import {
 	ReactionCollectorCart, ReactionCollectorCartData
 } from "../../../src/packets/interaction/ReactionCollectorCart";
 import {
@@ -804,14 +801,6 @@ const CASES: CollectorCase[] = [
 		reactions: [reaction(ReactionCollectorWitchReaction, { id: "mushroom" })]
 	},
 	{
-		name: "BuyHeal",
-		collector: () => new ReactionCollectorBuyHeal(300, 1_000),
-		data: [ReactionCollectorBuyHealData, {
-			healPrice: 300, playerMoney: 1_000
-		}],
-		reactions: ACCEPT_REFUSE
-	},
-	{
 		name: "UseTokens",
 		collector: () => new ReactionCollectorUseTokens(2, 5),
 		data: [ReactionCollectorUseTokensData, {
@@ -935,7 +924,6 @@ describe("ReactionCollector creation packets with optional reactions", () => {
 
 describe("ReactionCollector creation packets with a main packet flag", () => {
 	it.each([
-		["BuyHeal", (): ReactionCollector => new ReactionCollectorBuyHeal(300, 1_000)],
 		["UseTokens", (): ReactionCollector => new ReactionCollectorUseTokens(2, 5)],
 		["TokenMerchant", (): ReactionCollector => new ReactionCollectorTokenMerchant(100, 1_000, 3, [1, 5])],
 		["ItemAccept", (): ReactionCollector => new ReactionCollectorItemAccept(SWORD, false)],

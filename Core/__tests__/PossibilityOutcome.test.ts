@@ -13,6 +13,9 @@ import { Crownicles } from "../src/core/bot/Crownicles";
 import { setCrowniclesInstanceForTests } from "../src/app";
 import { PetConstants } from "../../Lib/src/constants/PetConstants";
 import { CommandReportBigEventResultRes } from "../../Lib/src/packets/commands/CommandReportPacket";
+import { ALTERATION_REMEDIES } from "../../Lib/src/constants/AlterationConstants";
+import { Effect } from "../../Lib/src/types/Effect";
+import { cureAffectionUnderLock } from "../src/core/alterations/PlayerAlterations";
 
 vi.mock("../src/core/database/game/models/InventorySlot", () => ({
 	InventorySlots: { getPlayerActiveObjects: vi.fn().mockResolvedValue({}) }
@@ -34,6 +37,10 @@ vi.mock("../../Lib/src/utils/RandomUtils", () => ({
 			pick: vi.fn()
 		}
 	}
+}));
+
+vi.mock("../src/core/alterations/PlayerAlterations", () => ({
+	cureAffectionUnderLock: vi.fn().mockResolvedValue(false)
 }));
 
 vi.mock("../src/core/blessings/BlessingManager", () => ({
@@ -240,6 +247,85 @@ describe("applyPossibilityOutcome", () => {
 			}, makePlayer(), {} as PacketContext, response);
 
 			expect(resultPacket(response).petLove).toBeUndefined();
+		});
+	});
+
+	describe("Remedies and affections", () => {
+		const resultPacket = (response: CrowniclesPacket[]): CommandReportBigEventResultRes =>
+			response.find(packet => packet instanceof CommandReportBigEventResultRes) as CommandReportBigEventResultRes;
+
+		const makePlayer = (): Player => Object.assign(Object.create(Player.prototype) as Player, {
+			id: 1,
+			level: 10,
+			effectDuration: 0,
+			effectId: "",
+			addEnergy: vi.fn(),
+			addExperience: vi.fn().mockResolvedValue(undefined),
+			addHealth: vi.fn().mockResolvedValue(undefined),
+			addMoney: vi.fn().mockResolvedValue(undefined),
+			addScore: vi.fn().mockResolvedValue(undefined),
+			addTokens: vi.fn().mockResolvedValue(undefined),
+			markBedUsed: vi.fn().mockResolvedValue(undefined),
+			setLastReportWithEffect: vi.fn().mockResolvedValue(undefined)
+		});
+
+		beforeEach(() => {
+			vi.mocked(cureAffectionUnderLock).mockClear();
+		});
+
+		it("cures with the bed it offers, after starting the cooldown of the beds", async () => {
+			const player = makePlayer();
+			const response: CrowniclesPacket[] = [];
+
+			await applyPossibilityOutcome({
+				eventId: 13, possibilityName: "goInn", outcome: ["0", { useBed: true }], time: 0
+			}, player, {} as PacketContext, response);
+
+			expect(cureAffectionUnderLock).toHaveBeenCalledExactlyOnceWith(player, ALTERATION_REMEDIES.BED, {
+				response, notify: true
+			});
+			expect(vi.mocked(player.markBedUsed).mock.invocationCallOrder[0])
+				.toBeLessThan(vi.mocked(cureAffectionUnderLock).mock.invocationCallOrder[0]);
+		});
+
+		it("cures like a meal with the feast it offers", async () => {
+			const player = makePlayer();
+			const response: CrowniclesPacket[] = [];
+
+			await applyPossibilityOutcome({
+				eventId: 30, possibilityName: "eat", outcome: ["0", { tags: ["bigFeast"] }], time: 0
+			}, player, {} as PacketContext, response);
+
+			expect(cureAffectionUnderLock).toHaveBeenCalledExactlyOnceWith(player, ALTERATION_REMEDIES.MEAL, {
+				response, notify: true
+			});
+		});
+
+		it("cures nothing without bed nor feast", async () => {
+			await applyPossibilityOutcome({
+				eventId: 30, possibilityName: "eat", outcome: ["0", { tags: ["otherTag"] }], time: 0
+			}, makePlayer(), {} as PacketContext, []);
+
+			expect(cureAffectionUnderLock).not.toHaveBeenCalled();
+		});
+
+		it("tells the affection it gives with its full duration, and the affection that drew the choice", async () => {
+			const response: CrowniclesPacket[] = [];
+
+			await applyPossibilityOutcome({
+				eventId: 30,
+				possibilityName: "eat",
+				outcome: ["0", { effect: Effect.HURT.id }],
+				time: 0,
+				randomChoiceAffectionId: Effect.DRUNK.id
+			}, makePlayer(), {} as PacketContext, response);
+
+			expect(resultPacket(response)).toMatchObject({
+				effect: {
+					name: Effect.HURT.id, time: Effect.HURT.timeMinutes
+				},
+				randomChoiceAffectionId: Effect.DRUNK.id
+			});
 		});
 	});
 

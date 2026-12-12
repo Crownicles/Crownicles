@@ -82,7 +82,13 @@ export enum NumberChangeReason {
 	KING_CHALLENGE,
 
 	// Letters of the king during a newcomer's first week
-	ROYAL_MAIL
+	ROYAL_MAIL,
+
+	// Health recovered at the end of the sleeping activity
+	SLEEP,
+
+	// Spread health loss of an affection
+	AFFECTION
 }
 
 export enum ShopItemType {

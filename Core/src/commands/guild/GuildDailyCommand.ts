@@ -34,6 +34,12 @@ import { Maps } from "../../core/maps/Maps";
 import { LockManager } from "../../../../Lib/src/locks/LockManager";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
+import {
+	cureAffectionUnderLock, endAlterationUnderLock, runUnderAlterationsLock
+} from "../../core/alterations/PlayerAlterations";
+import {
+	ACTIVITY_EXITS, ALTERATION_END_CAUSES, ALTERATION_REMEDIES, ALTERATION_SLOTS
+} from "../../../../Lib/src/constants/AlterationConstants";
 
 const guildDailyLockManager = new LockManager();
 import { Badge } from "../../../../Lib/src/types/Badge";
@@ -141,25 +147,46 @@ async function healOrCureMember(
 	const {
 		needsHeal, healthWon, now
 	} = healingInfos;
-	if (member.currentEffectFinished(now)) {
-		if (needsHeal) {
-			await member.addHealth({
-				amount: healthWon,
-				response,
-				reason: NumberChangeReason.GUILD_DAILY,
-				missionHealthParameter: {
-					shouldPokeMission: true,
-					overHealCountsForMission: true
-				}
+	const cured = await cureAlterationsOfMember(member, now, response);
+	if (!cured && needsHeal) {
+		await member.addHealth({
+			amount: healthWon,
+			response,
+			reason: NumberChangeReason.GUILD_DAILY,
+			missionHealthParameter: {
+				shouldPokeMission: true,
+				overHealCountsForMission: true
+			}
+		});
+	}
+	return cured;
+}
+
+/**
+ * The guild bonus cures the affection of the member and ends their activity, except the jail
+ * @returns whether an alteration was cured
+ */
+async function cureAlterationsOfMember(member: Player, now: Date, response: CrowniclesPacket[]): Promise<boolean> {
+	let cured = false;
+
+	// The members are told by the reward of the guild, the end of their alterations is not told one by one
+	const notice = {
+		response,
+		notify: false,
+		date: now
+	};
+	await runUnderAlterationsLock(member, async lockedMember => {
+		const curedAffection = await cureAffectionUnderLock(lockedMember, ALTERATION_REMEDIES.GUILD_BONUS, notice);
+		const endsActivity = lockedMember.getActivity(now).allowsExit(ACTIVITY_EXITS.GUILD_BONUS)
+			&& await endAlterationUnderLock(lockedMember, {
+				...notice,
+				slot: ALTERATION_SLOTS.ACTIVITY,
+				cause: ALTERATION_END_CAUSES.GUILD_BONUS,
+				reason: NumberChangeReason.GUILD_DAILY
 			});
-		}
-		return false;
-	}
-	if (member.effectId !== Effect.DEAD.id && member.effectId !== Effect.JAILED.id) {
-		await TravelTime.removeEffect(member, NumberChangeReason.GUILD_DAILY);
-		return true;
-	}
-	return false;
+		cured = curedAffection || endsActivity;
+	});
+	return cured;
 }
 
 async function alterationHealEveryMember(guildLike: GuildLike, response: CrowniclesPacket[], rewardPacket: CommandGuildDailyRewardPacket): Promise<void> {

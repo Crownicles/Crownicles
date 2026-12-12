@@ -36,6 +36,11 @@ import {
 import { OutcomeFight } from "./OutcomeFight";
 import { EventTraces } from "./EventTraces";
 import { reportExperience } from "../../core/onboarding/OnboardingExperience";
+import { cureAffectionUnderLock } from "../../core/alterations/PlayerAlterations";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+
+// Tag of the outcomes offering a feast, which cures like a meal
+const BIG_FEAST_TAG = "bigFeast";
 
 async function applyOutcomeScore(outcome: PossibilityOutcome, time: number, player: Player, response: CrowniclesPacket[]): Promise<number> {
 	const scoreChange = TravelTime.timeTravelledToScore(minutesToMilliseconds(asMinutes(time)))
@@ -91,20 +96,38 @@ async function applyOutcomeEffect(outcome: PossibilityOutcome, player: Player): 
 	name: string;
 	time: number;
 } | undefined> {
+	const effect = Effect.getById(outcome.effect ?? Effect.NO_EFFECT.id) ?? Effect.NO_EFFECT;
 	await player.setLastReportWithEffect(
 		outcome.lostTime ?? 0,
-		Effect.getById(outcome.effect ?? Effect.NO_EFFECT.id) ?? Effect.NO_EFFECT,
+		effect,
 		NumberChangeReason.BIG_EVENT
 	);
 
 	if (outcome.effect) {
 		return {
-			time: player.effectDuration,
-			name: player.effectId
+			time: effect.isAffection() ? effect.timeMinutes : player.effectDuration,
+			name: effect.id
 		};
 	}
 
 	return undefined;
+}
+
+/**
+ * The bed and the feast an outcome offers cure the affections they cure
+ */
+async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player: Locked<Player>, response: CrowniclesPacket[]): Promise<void> {
+	const notice = {
+		response,
+		notify: true
+	};
+	if (outcome.useBed) {
+		await player.markBedUsed(new Date());
+		await cureAffectionUnderLock(player, ALTERATION_REMEDIES.BED, notice);
+	}
+	if (outcome.tags?.includes(BIG_FEAST_TAG)) {
+		await cureAffectionUnderLock(player, ALTERATION_REMEDIES.MEAL, notice);
+	}
 }
 
 async function applyOutcomeHealth(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
@@ -345,6 +368,11 @@ type ApplyOutcome = {
 	 * The player's pet, locked with the player when the outcome changes its love points
 	 */
 	pet?: Locked<PetEntity> | null;
+
+	/**
+	 * The affection that drew the possibility at random instead of the choice of the player
+	 */
+	randomChoiceAffectionId?: string;
 };
 
 /**
@@ -385,10 +413,8 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	// Effect + lost time
 	const effect = await applyOutcomeEffect(possibilityOutcome.outcome[1], player);
 
-	// Bed
-	if (possibilityOutcome.outcome[1].useBed) {
-		await player.markBedUsed(new Date());
-	}
+	// Bed and feast
+	await applyOutcomeRemediesUnderLock(possibilityOutcome.outcome[1], player, response);
 
 	// Materials
 	const materials = await applyOutcomeMaterials({
@@ -414,7 +440,8 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		materials,
 		...petLove !== 0 ? { petLove } : {},
 		...possibilityOutcome.outcome[1].karma ? { karma: possibilityOutcome.outcome[1].karma } : {},
-		oneshot: possibilityOutcome.outcome[1].oneshot ?? false
+		oneshot: possibilityOutcome.outcome[1].oneshot ?? false,
+		...possibilityOutcome.randomChoiceAffectionId ? { randomChoiceAffectionId: possibilityOutcome.randomChoiceAffectionId } : {}
 	});
 
 	response.push(packet);

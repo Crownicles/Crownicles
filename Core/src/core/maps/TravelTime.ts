@@ -12,6 +12,7 @@ import { Constants } from "../../../../Lib/src/constants/Constants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { ReportConstants } from "../../../../Lib/src/constants/ReportConstants";
+import { applyAffectionUnderLock } from "../alterations/PlayerAlterations";
 
 /**
  * Travel time functions class
@@ -264,14 +265,23 @@ export abstract class TravelTime {
 	}
 
 	/**
-	 * Removes the effect of a player
+	 * Removes the activity of a player: the player time travels to its end, then the activity slot is emptied.
+	 * Only the activity is touched: an affection does not pause the travel
 	 * @param player
 	 * @param reason
 	 */
 	static async removeEffect(player: Player, reason: NumberChangeReason): Promise<void> {
 		// Make the player time travel to the end of the effect
 		await TravelTime.timeTravelMilliseconds(player, player.effectRemainingTime(), reason);
+		await TravelTime.clearActivity(player);
+	}
 
+	/**
+	 * Empty the activity slot of a player whose activity is over: the travel and the city stay no longer count the
+	 * time it paused them, so the player stays where they are
+	 * @param player
+	 */
+	static async clearActivity(player: Player): Promise<void> {
 		// Move the start of the travel because the effect will have a duration of 0
 		if (Maps.isTravelling(player)) {
 			// Only the part of the effect overlapping the travel delayed it (#4633, #4859)
@@ -280,10 +290,13 @@ export abstract class TravelTime {
 		}
 		TravelTime.excludeCityStayTimeUnderEffect(player);
 
-		// Now we can safely remove the effect, as the player is after the effect
+		/*
+		 * Now we can safely remove the effect, as the player is after the effect. Its end date stays when it is in the
+		 * past: the next small event is still counted from it
+		 */
 		player.effectId = Effect.NO_EFFECT.id;
 		player.effectDuration = 0;
-		player.effectEndDate = new Date();
+		player.effectEndDate = new Date(Math.min(player.effectEndDate.valueOf(), Date.now()));
 
 		// Save
 		await player.save();
@@ -299,7 +312,7 @@ export abstract class TravelTime {
 	}
 
 	/**
-	 * Apply an effect to a player
+	 * Apply an effect to a player: an activity or a state replaces the activity, an affection goes to the affection slot
 	 * @param player
 	 * @param effect
 	 * @param time
@@ -307,6 +320,13 @@ export abstract class TravelTime {
 	 * @param reason
 	 */
 	static async applyEffect(player: Player, effect: Effect, time: number, date: Date, reason: NumberChangeReason): Promise<void> {
+		if (effect.isAffection()) {
+			await applyAffectionUnderLock(player, effect, {
+				date, reason
+			});
+			return;
+		}
+
 		/*
 		 * Reason is IGNORE here because you don't want to log a time warp when you get an alteration
 		 * First remove the effect (if the effect is time related)

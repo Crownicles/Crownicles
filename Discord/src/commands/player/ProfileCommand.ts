@@ -30,6 +30,7 @@ import { Badge } from "../../../../Lib/src/types/Badge";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { ColorConstants } from "../../../../Lib/src/constants/ColorConstants";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
+import { formatAffectionLasting } from "../../utils/AlterationDisplayUtils";
 
 /**
  * Display the profile of a player
@@ -189,6 +190,12 @@ function addRankAndEffectFields(fields: EmbedField[], packet: CommandProfilePack
 		lng,
 		effectId: packet.playerData.effect.effect,
 		timeLeft: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(packet.playerData.effect.timeLeft)), lng)
+	});
+
+	const affection = packet.playerData.affection;
+	addField(fields, "affection", Boolean(affection), {
+		lng,
+		affection: affection ? formatAffectionLasting(affection.id, Date.now() + affection.timeLeft, lng) : ""
 	});
 }
 

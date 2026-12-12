@@ -88,9 +88,10 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 		canAfford: boolean;
 	};
 
-	heal?: {
-		price: number;
-		canAfford: boolean;
+	// The affection of the player while it lasts, with its normal end
+	affection?: {
+		id: string;
+		endTime: number;
 	};
 
 	isInCity!: boolean;
@@ -149,6 +150,11 @@ export class CommandReportChooseDestinationRes extends CrowniclesPacket {
 	 * Points credited for the time spent in the city the player is leaving
 	 */
 	cityStayScore?: number;
+
+	/**
+	 * The affection that drew this destination at random
+	 */
+	randomDestinationAffectionId?: string;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -197,6 +203,9 @@ export class CommandReportBigEventResultRes extends CrowniclesPacket {
 	karma?: number;
 
 	oneshot!: boolean;
+
+	// The affection that drew the possibility at random instead of the choice of the player
+	randomChoiceAffectionId?: string;
 }
 
 /**
@@ -269,29 +278,6 @@ export class CommandReportTokenMerchantCharityRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportTokenMerchantCharityAlreadyUsedRes extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.FRONT_TO_BACK)
-export class CommandReportBuyHealPacketReq extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandReportBuyHealAcceptPacketRes extends CrowniclesPacket {
-	healPrice!: number;
-
-	isArrived!: boolean;
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandReportBuyHealRefusePacketRes extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandReportBuyHealNoAlterationPacketRes extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandReportBuyHealCannotHealOccupiedPacketRes extends CrowniclesPacket {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

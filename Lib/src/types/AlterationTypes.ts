@@ -1,0 +1,78 @@
+/**
+ * Effects of an affection in the fights of the player, in attack and in defense, never in friendly fights
+ */
+export type AffectionFightEffects = {
+	// Fight alteration the fighter starts the fight with, before the first turn
+	startingAlteration?: string;
+
+	// Multipliers of the stats of the fighter during the whole fight
+	attackMultiplier?: number;
+	defenseMultiplier?: number;
+	speedMultiplier?: number;
+
+	// An event fight is fled, and counts as a defeat
+	fleesEventFights?: boolean;
+};
+
+/**
+ * How an equipped weapon enchantment softens an affection, without ever removing it
+ */
+export type AffectionSoftening = {
+	enchantmentId: string;
+
+	// Multiplier of the spread health loss of the affection
+	spreadHealthLossMultiplier?: number;
+
+	// Healing multiplier replacing the one of the affection
+	healingMultiplier?: number;
+
+	// The fighter does not start the fight with the starting alteration of the affection
+	protectsFromStartingAlteration?: boolean;
+};
+
+/**
+ * Reusable effects of an affection outside the fights. Every field is optional: an affection only declares what it does
+ */
+export type AffectionEffects = {
+	// Health losses are multiplied by the fragile multiplier
+	fragile?: boolean;
+
+	// Every heal is multiplied by this value
+	healingMultiplier?: number;
+
+	// Heals never bring the health above this ratio of the max health
+	maxHealthRatio?: number;
+
+	// Ratio of the max health lost over the whole duration, spread over it, applied at each report and mini-event
+	spreadHealthLossRatio?: number;
+
+	// The next destination is drawn at random
+	randomDestination?: boolean;
+
+	// The labels of the choices of the events are masked, their emojis kept
+	masksChoices?: boolean;
+
+	// Chance that the possibility chosen in a big event is drawn at random
+	randomBigEventChoiceChance?: number;
+
+	fight?: AffectionFightEffects;
+
+	softening?: AffectionSoftening;
+
+	// Commands refused during the affection, by their packet name
+	blockedCommands?: readonly string[];
+};
+
+/**
+ * Part of a health change due to the affection of the player, so that the front can explain it
+ * (e.g. 15 health lost of which 5 due to the affection, 20 healed instead of 40)
+ */
+export type HealthAffectionShare = {
+	affectionId: string;
+
+	// The change the source asked for
+	nominal: number;
+
+	// The change once the affection applied
+	affected: number;
+};

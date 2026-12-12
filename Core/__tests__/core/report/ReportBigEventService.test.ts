@@ -98,7 +98,9 @@ import {
 import { MapLink } from "../../../src/data/MapLink";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { asPlayer } from "../ModelStubs";
+import { AlterationConstants } from "../../../../Lib/src/constants/AlterationConstants";
 import { EventTraces } from "../../../src/data/events/EventTraces";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 const context = { keycloakId: "explorer" } as PacketContext;
 const MINUTE = 60_000;
@@ -114,6 +116,7 @@ interface ExplorerRow {
 	save: ReturnType<typeof vi.fn>;
 	killIfNeeded: ReturnType<typeof vi.fn>;
 	runWithTokenCapReference: ReturnType<typeof vi.fn>;
+	getAffection: () => Effect | null;
 }
 
 function explorerRow(overrides: Partial<ExplorerRow> = {}): ExplorerRow {
@@ -127,6 +130,7 @@ function explorerRow(overrides: Partial<ExplorerRow> = {}): ExplorerRow {
 		save: vi.fn().mockResolvedValue(undefined),
 		killIfNeeded: vi.fn().mockResolvedValue(false),
 		runWithTokenCapReference: vi.fn((body: () => Promise<unknown>) => body()),
+		getAffection: () => null,
 		...overrides
 	};
 }
@@ -426,6 +430,49 @@ describe("doRandomBigEvent", () => {
 			expect(BlockingUtils.unblockPlayer).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);
 		});
 
+		it("should let the drunkenness of the player draw another possibility, and tell it", async () => {
+			row.getAffection = (): Effect => Effect.DRUNK;
+			const drunkEvent = bigEvent(5, {
+				north: { outcomes: { 1: {} } },
+				south: { outcomes: { 2: {} } }
+			});
+			vi.spyOn(RandomUtils.crowniclesRandom, "bool").mockReturnValue(true);
+			await startBigEvent(drunkEvent);
+
+			await choose("north");
+
+			expect(RandomUtils.crowniclesRandom.bool).toHaveBeenCalledWith(AlterationConstants.DRUNK_RANDOM_CHOICE_CHANCE);
+			expect(applyPossibilityOutcome).toHaveBeenCalledWith(expect.objectContaining({
+				possibilityName: "south",
+				randomChoiceAffectionId: Effect.DRUNK.id
+			}), lockedRow, context, expect.any(Array));
+		});
+
+		it("should keep the choice of a drunk player when the drunkenness spares it", async () => {
+			row.getAffection = (): Effect => Effect.DRUNK;
+			vi.spyOn(RandomUtils.crowniclesRandom, "bool").mockReturnValue(false);
+			await startBigEvent(bigEvent(5, {
+				north: { outcomes: { 1: {} } },
+				south: { outcomes: { 2: {} } }
+			}));
+
+			await choose("north");
+
+			expect(vi.mocked(applyPossibilityOutcome).mock.calls[0][0]).toMatchObject({ possibilityName: "north" });
+			expect(vi.mocked(applyPossibilityOutcome).mock.calls[0][0].randomChoiceAffectionId).toBeUndefined();
+		});
+
+		it("should not let the drunkenness choose for a player who did not answer", async () => {
+			row.getAffection = (): Effect => Effect.DRUNK;
+			const bool = vi.spyOn(RandomUtils.crowniclesRandom, "bool").mockReturnValue(true);
+			await startBigEvent(event);
+
+			await choose(null);
+
+			expect(bool).not.toHaveBeenCalled();
+			expect(vi.mocked(applyPossibilityOutcome).mock.calls[0][0].possibilityName).toBe("end");
+		});
+
 		it("should play the end possibility when the player does not choose", async () => {
 			await startBigEvent(event);
 
@@ -501,7 +548,8 @@ describe("doRandomBigEvent", () => {
 				possibilityId: "north",
 				outcomeId: "1",
 				fight,
-				destination: { newMapLink: null, allowStayInCity: false, forceStayInCity: false }
+				destination: { newMapLink: null, allowStayInCity: false, forceStayInCity: false },
+				eventStartDate: expect.any(Date)
 			}, context, response);
 			expect(vi.mocked(startBigEventFight).mock.invocationCallOrder[0])
 				.toBeLessThan(vi.mocked(BlockingUtils.unblockPlayer).mock.invocationCallOrder[0]);

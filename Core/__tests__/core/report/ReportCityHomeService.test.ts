@@ -37,6 +37,9 @@ vi.mock("../../../../Lib/src/locks/withLockedEntities", () => ({
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({
 	withLockedPlayerAndMissions: vi.fn()
 }));
+vi.mock("../../../src/core/alterations/PlayerAlterations", () => ({
+	cureAffectionUnderLock: vi.fn().mockResolvedValue(false)
+}));
 vi.mock("../../../src/core/missions/MissionsController", () => ({
 	MissionsController: { update: vi.fn().mockResolvedValue(undefined) }
 }));
@@ -73,6 +76,9 @@ import {
 	asPlayer, CityHandlerPlayer, describePackets, lockedEntitiesOf, makeHandlerPlayer
 } from "./CityHandlerFixture";
 import { makeHome } from "../ModelStubs";
+import { cureAffectionUnderLock } from "../../../src/core/alterations/PlayerAlterations";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 const HOME_CITY_ID = "boug_coton";
 const OTHER_CITY_ID = "ville_forte";
@@ -586,6 +592,36 @@ describe("handleHomeBedReaction", () => {
 		expect(describePackets(response)).toEqual([["CommandReportHomeBedAlreadyFullRes", {}]]);
 		expect(player.addHealth).not.toHaveBeenCalled();
 		expect(MissionsController.update).not.toHaveBeenCalled();
+	});
+
+	it("lets a player with full health sleep to cure an affection a bed cures, before the health of the night", async () => {
+		const player = makeHandlerPlayer(0);
+		player.health = player.maxHealth;
+		player.affection = Effect.HURT;
+		lockRows(player);
+		const response: CrowniclesPacket[] = [];
+
+		await handleHomeBedReaction(asPlayer(player), bedData, response);
+
+		expect(cureAffectionUnderLock).toHaveBeenCalledWith(player, ALTERATION_REMEDIES.BED, {
+			response, notify: true
+		});
+		expect(vi.mocked(cureAffectionUnderLock).mock.invocationCallOrder[0])
+			.toBeLessThan(player.addHealth.mock.invocationCallOrder[0]);
+		expect(describePackets(response)).toEqual([["CommandReportHomeBedRes", { health: regeneration }]]);
+	});
+
+	it("refuses a player with full health whose affection a bed does not cure", async () => {
+		const player = makeHandlerPlayer(0);
+		player.health = player.maxHealth;
+		player.affection = Effect.STARVING;
+		lockRows(player);
+		const response: CrowniclesPacket[] = [];
+
+		await handleHomeBedReaction(asPlayer(player), bedData, response);
+
+		expect(describePackets(response)).toEqual([["CommandReportHomeBedAlreadyFullRes", {}]]);
+		expect(cureAffectionUnderLock).not.toHaveBeenCalled();
 	});
 
 	it("refuses during the cooldown and tells when the bed is available again, and accepts once it is over", async () => {

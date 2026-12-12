@@ -56,7 +56,8 @@ export type LockedPlayerFollowUp = (lockedPlayer: Locked<Player>, response: Crow
 export const PLAYER_RESYNC_CALLERS = {
 	UPDATE: "MissionsController.update",
 	UPDATE_MULTIPLE: "MissionsController.updateMultiple",
-	MUTATE_LOCKED: "Player.mutateLocked"
+	MUTATE_LOCKED: "Player.mutateLocked",
+	ALTERATIONS: "PlayerAlterations.runUnderAlterationsLock"
 } as const;
 
 export type PlayerResyncCaller = typeof PLAYER_RESYNC_CALLERS[keyof typeof PLAYER_RESYNC_CALLERS];

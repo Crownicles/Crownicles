@@ -8,7 +8,10 @@ import { ItemRefusePacket } from "./events/ItemRefusePacket";
 import { KingChallengeTierReachedPacket } from "./events/KingChallengeTierReachedPacket";
 import { MissionsCompletedPacket } from "./events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "./events/MissionsExpiredPacket";
+import { PlayerAffectionHealthLostPacket } from "./events/PlayerAffectionHealthLostPacket";
+import { PlayerAlterationEndedPacket } from "./events/PlayerAlterationEndedPacket";
 import { PlayerDeathPacket } from "./events/PlayerDeathPacket";
+import { PlayerHealthAffectedPacket } from "./events/PlayerHealthAffectedPacket";
 import { PlayerLeavePveIslandPacket } from "./events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "./events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "./events/PlayerReceivePetPacket";
@@ -65,7 +68,10 @@ export const NOTIFICATION_PACKET_NAMES: ReadonlySet<string> = new Set([
 	KingChallengeTierReachedPacket.name,
 	MissionsCompletedPacket.name,
 	MissionsExpiredPacket.name,
+	PlayerAffectionHealthLostPacket.name,
+	PlayerAlterationEndedPacket.name,
 	PlayerDeathPacket.name,
+	PlayerHealthAffectedPacket.name,
 	PlayerLeavePveIslandPacket.name,
 	PlayerLevelUpPacket.name,
 	PlayerReceivePetPacket.name,

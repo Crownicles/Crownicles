@@ -41,6 +41,8 @@ import type {
 	HomePurchaseLogParams,
 	HomeUpgradeLogParams
 } from "../database/logs/LogsCityLogger";
+import { cureAffectionUnderLock } from "../alterations/PlayerAlterations";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 
 /**
  * Any entity that can participate in a home-related row lock.
@@ -577,7 +579,8 @@ export async function handleHomeBedReaction(
 
 	const result = await withLockedPlayerAndMissions(player.id, async lockedPlayer => {
 		const maxHealth = lockedPlayer.getMaxHealth();
-		if (lockedPlayer.getHealth() >= maxHealth) {
+		const bedCuresAffection = lockedPlayer.getAffection()?.isCuredBy(ALTERATION_REMEDIES.BED) ?? false;
+		if (lockedPlayer.getHealth() >= maxHealth && !bedCuresAffection) {
 			response.push(makePacket(CommandReportHomeBedAlreadyFullRes, {}));
 			return {
 				logParams: null,
@@ -597,6 +600,11 @@ export async function handleHomeBedReaction(
 			};
 		}
 
+		// The night cures before the health is recovered: a cured player recovers it in full
+		await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.BED, {
+			response,
+			notify: true
+		});
 		const healthBefore = lockedPlayer.getHealth();
 		const bedCityId = lockedPlayer.getCurrentCityId() ?? undefined;
 		await lockedPlayer.addHealth({

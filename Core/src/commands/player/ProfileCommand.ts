@@ -119,6 +119,19 @@ function buildEffectData(player: Player): {
 }
 
 /**
+ * Build affection data for profile
+ */
+function buildAffectionData(player: Player): CommandProfilePacketRes["playerData"]["affection"] {
+	const affection = player.getAffection();
+	return affection
+		? {
+			id: affection.id,
+			timeLeft: player.affectionRemainingTime()
+		}
+		: undefined;
+}
+
+/**
  * Build fight ranking data for profile
  */
 async function buildFightRankingData(player: Player, gloryRank: number): Promise<{
@@ -273,6 +286,7 @@ async function buildProfilePacket(
 			destinationId: destinationId ?? undefined,
 			mapTypeId: resolveMapTypeId(destinationId),
 			effect: buildEffectData(toCheckPlayer),
+			affection: buildAffectionData(toCheckPlayer),
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
 			missions: {
 				gems: data.missionsInfo.gems,

@@ -18,7 +18,7 @@ vi.mock("../../../src/core/report/ReportTravelService", () => ({
 }));
 
 import * as ReportTravelService from "../../../src/core/report/ReportTravelService";
-import { validateUseTokensRequest } from "../../../src/core/report/ReportTokenHealService";
+import { validateUseTokensRequest } from "../../../src/core/report/ReportTokenService";
 import { USE_TOKENS_VALIDATION_REASONS } from "../../../src/core/report/ReportValidationConstants";
 import { Player } from "../../../src/core/database/game/models/Player";
 import { Millisecond } from "../../../../Lib/src/types/TimeTypes";

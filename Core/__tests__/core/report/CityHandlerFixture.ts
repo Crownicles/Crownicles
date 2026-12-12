@@ -2,6 +2,7 @@ import { vi } from "vitest";
 import type { LockKey } from "../../../../Lib/src/locks/withLockedEntities";
 import type { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { ZERO_STATS } from "../../../../Lib/src/types/StatValues";
+import type { Effect } from "../../../../Lib/src/types/Effect";
 import type { Player } from "../../../src/core/database/game/models/Player";
 import { Guild } from "../../../src/core/database/game/models/Guild";
 import { asPlayer } from "../ModelStubs";
@@ -18,6 +19,8 @@ export type CityHandlerPlayer = {
 	health: number;
 	maxHealth: number;
 	lastBedUsedAt: Date | null;
+	affection: Effect | null;
+	getAffection: () => Effect | null;
 	spendMoney: ReturnType<typeof vi.fn>;
 	addMoney: ReturnType<typeof vi.fn>;
 	addHealth: ReturnType<typeof vi.fn>;
@@ -39,6 +42,8 @@ export function makeHandlerPlayer(money: number, level = 1): CityHandlerPlayer {
 		health: 10,
 		maxHealth: 100,
 		lastBedUsedAt: null,
+		affection: null,
+		getAffection: () => player.affection,
 		spendMoney: vi.fn(({ amount }: { amount: number }) => {
 			player.money -= amount;
 			return Promise.resolve();

@@ -32,6 +32,9 @@ import { withLockedPlayerSafe } from "../utils/withLockedPlayerSafe";
 import {
 	cityStayScoreFields, enterCity
 } from "./ReportCityStayScoreService";
+import {
+	onDestinationChosenUnderLock, runUnderAlterationsLock
+} from "../alterations/PlayerAlterations";
 
 type ChosenDestination = {
 	mapLink: MapLink;
@@ -39,12 +42,16 @@ type ChosenDestination = {
 	tripDuration: number;
 	isGoingBack?: boolean;
 	cityStayScore?: number;
+	randomDestinationAffectionId?: string;
 };
 
 type AutomaticDestinationChoice = {
 	forcedLink: MapLink | null;
 	destinationMaps: number[];
 	cityStayScore?: number;
+
+	// The affection drawing the destination at random, if any
+	randomDestinationAffectionId?: string;
 };
 
 type DestinationCollectorOptions = {
@@ -107,7 +114,8 @@ function addDestinationResToResponse(response: CrowniclesPacket[], destination: 
 		mapTypeId: destination.mapTypeId,
 		tripDuration: destination.tripDuration,
 		...destination.isGoingBack ? { isGoingBack: true } : {},
-		...cityStayScoreFields(destination.cityStayScore)
+		...cityStayScoreFields(destination.cityStayScore),
+		...destination.randomDestinationAffectionId ? { randomDestinationAffectionId: destination.randomDestinationAffectionId } : {}
 	}));
 }
 
@@ -116,7 +124,7 @@ function addDestinationResToResponse(response: CrowniclesPacket[], destination: 
  */
 async function automaticChooseDestination(player: Player, response: CrowniclesPacket[], choice: AutomaticDestinationChoice): Promise<void> {
 	const {
-		forcedLink, destinationMaps, cityStayScore
+		forcedLink, destinationMaps, cityStayScore, randomDestinationAffectionId
 	} = choice;
 	let newLink: MapLink | undefined;
 	if (forcedLink && forcedLink.id !== -1) {
@@ -144,8 +152,29 @@ async function automaticChooseDestination(player: Player, response: CrowniclesPa
 		mapTypeId: endMap.type,
 		tripDuration: newLink.tripDuration ?? 0,
 		isGoingBack,
-		cityStayScore
+		cityStayScore,
+		randomDestinationAffectionId
 	});
+}
+
+/**
+ * A player whose affection draws the destination at random goes to one of the destinations without choosing, then the
+ * affection has played
+ */
+async function chooseRandomDestinationOfAffection(
+	player: Player,
+	response: CrowniclesPacket[],
+	choice: Required<Pick<AutomaticDestinationChoice, "destinationMaps" | "randomDestinationAffectionId">> & Pick<AutomaticDestinationChoice, "cityStayScore">
+): Promise<void> {
+	await automaticChooseDestination(player, response, {
+		...choice,
+		forcedLink: null,
+		destinationMaps: [RandomUtils.crowniclesRandom.pick(choice.destinationMaps)]
+	});
+	await runUnderAlterationsLock(player, lockedPlayer => onDestinationChosenUnderLock(lockedPlayer, {
+		response,
+		notify: true
+	}));
 }
 
 /**
@@ -316,6 +345,16 @@ export async function chooseDestination(
 
 	if (destinationMaps.length === 0) {
 		CrowniclesLogger.error(`Player ${player.id} hasn't any destination map (current map: ${player.getDestinationId()})`);
+		return;
+	}
+
+	const randomDestinationAffection = forcedLink ? null : player.getAffection();
+	if (randomDestinationAffection?.effects.randomDestination) {
+		await chooseRandomDestinationOfAffection(player, response, {
+			destinationMaps,
+			cityStayScore,
+			randomDestinationAffectionId: randomDestinationAffection.id
+		});
 		return;
 	}
 

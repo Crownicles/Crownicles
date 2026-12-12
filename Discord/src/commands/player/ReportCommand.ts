@@ -36,6 +36,7 @@ import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers
 import { Language } from "../../../../Lib/src/Language";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
+import { StringUtils } from "../../utils/StringUtils";
 
 async function getPacket(interaction: CrowniclesInteraction): Promise<CommandReportPacketReq> {
 	await interaction.deferReply();
@@ -273,16 +274,19 @@ export async function reportResult(packet: CommandReportBigEventResultRes, conte
 
 	const result = formatReportResult(packet, lng);
 
-	const content = i18n.t("commands:report.doPossibility", {
-		lng,
-		pseudo: await DisplayUtils.getEscapedUsername(context.keycloakId!, lng),
-		result,
-		event: i18n.t(`events:${packet.eventId}.possibilities.${packet.possibilityId}.outcomes.${packet.outcomeId}`, { lng }),
-		emoji: packet.possibilityId === ReportConstants.END_POSSIBILITY_ID
-			? CrowniclesIcons.events[packet.eventId].end[packet.outcomeId]
-			: CrowniclesIcons.events[packet.eventId][packet.possibilityId] as string,
-		alte: packet.effect && packet.effect.name !== Effect.OCCUPIED.id ? CrowniclesIcons.effects[packet.effect.name] : ""
-	});
+	const content = StringUtils.joinLines([
+		packet.randomChoiceAffectionId ? i18n.t(`commands:report.randomChoice.${packet.randomChoiceAffectionId}`, { lng }) : null,
+		i18n.t("commands:report.doPossibility", {
+			lng,
+			pseudo: await DisplayUtils.getEscapedUsername(context.keycloakId!, lng),
+			result,
+			event: i18n.t(`events:${packet.eventId}.possibilities.${packet.possibilityId}.outcomes.${packet.outcomeId}`, { lng }),
+			emoji: packet.possibilityId === ReportConstants.END_POSSIBILITY_ID
+				? CrowniclesIcons.events[packet.eventId].end[packet.outcomeId]
+				: CrowniclesIcons.events[packet.eventId][packet.possibilityId] as string,
+			alte: packet.effect && packet.effect.name !== Effect.OCCUPIED.id ? CrowniclesIcons.effects[packet.effect.name] : ""
+		})
+	]);
 
 	const buttonClick = MessagesUtils.getButtonClick(context);
 

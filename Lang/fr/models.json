@@ -2681,5 +2681,74 @@
       "material_wood_2": "Bois enchanté",
       "material_wood_3": "Bois de l'arbre-monde"
     }
+  },
+  "alterations": {
+    "names": {
+      "sleeping": "Endormi",
+      "drunk": "Ivre",
+      "freezing": "Gelé",
+      "feetHurt": "Mal aux pieds",
+      "hurt": "Blessé",
+      "sick": "Malade",
+      "jailed": "Enfermé",
+      "injured": "Gravement blessé",
+      "occupied": "Occupé",
+      "starving": "Affamé",
+      "confounded": "Étourdi",
+      "scared": "Effrayé",
+      "lost": "Perdu",
+      "fished": "Pêche",
+      "working": "Au travail",
+      "burning": "Brûlé"
+    },
+    "ended": {
+      "titles": {
+        "sleeping": "{{pseudo}}, vous vous réveillez !",
+        "jailed": "{{pseudo}}, vous êtes libre !",
+        "drunk": "{{pseudo}}, vous n'êtes plus ivre !",
+        "freezing": "{{pseudo}}, vous n'êtes plus gelé !",
+        "hurt": "{{pseudo}}, vous n'êtes plus blessé !",
+        "sick": "{{pseudo}}, vous n'êtes plus malade !",
+        "injured": "{{pseudo}}, vous n'êtes plus gravement blessé !",
+        "starving": "{{pseudo}}, vous n'êtes plus affamé !",
+        "confounded": "{{pseudo}}, vous n'êtes plus étourdi !",
+        "scared": "{{pseudo}}, vous n'êtes plus effrayé !",
+        "lost": "{{pseudo}}, vous n'êtes plus perdu !",
+        "burning": "{{pseudo}}, vous n'êtes plus brûlé !"
+      },
+      "descriptions": {
+        "sleeping": "{emote:effects.sleeping} Vous ouvrez les yeux, reposé, et pouvez reprendre votre route.",
+        "jailed": "{emote:effects.jailed} Le geôlier ouvre la porte de votre cellule : vous pouvez reprendre votre route.",
+        "drunk": "{emote:effects.drunk} Les vapeurs de l'alcool se sont dissipées.",
+        "freezing": "{emote:effects.freezing} Vos membres se sont réchauffés.",
+        "hurt": "{emote:effects.hurt} Vos blessures se sont refermées.",
+        "sick": "{emote:effects.sick} La maladie vous a quitté.",
+        "injured": "{emote:effects.injured} Vos plaies se sont refermées.",
+        "starving": "{emote:effects.starving} Votre ventre ne crie plus famine.",
+        "confounded": "{emote:effects.confounded} Vous avez repris vos esprits.",
+        "scared": "{emote:effects.scared} Votre peur s'est envolée.",
+        "lost": "{emote:effects.lost} Vous avez retrouvé votre chemin.",
+        "burning": "{emote:effects.burning} Vos brûlures ne vous font plus souffrir."
+      },
+      "causes": {
+        "bed": "Une nuit dans un vrai lit en est venue à bout.",
+        "meal": "Un bon repas en est venu à bout.",
+        "sleep": "Le sommeil en est venu à bout.",
+        "cityArrival": "L'arrivée en ville en est venue à bout.",
+        "guildBonus": "Les soins de votre guilde en sont venus à bout.",
+        "cookedRemedy": "Votre remède a fait son effet."
+      },
+      "healthRecovered": "{emote:unitValues.health} Vie récupérée : **{{health, number}}**",
+      "remainingAffection": "Il vous reste une affection : {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**."
+    },
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} Vie perdue : **{{affected, number}}**, dont **{{share, number}}** à cause de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
+      "heal": "{emote:unitValues.health} Vie gagnée : **{{affected, number}}** au lieu de **{{nominal, number}}**, à cause de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
+      "title": "{{pseudo}}, votre état pèse sur votre santé"
+    },
+    "spreadHealthLoss": {
+      "title": "{{pseudo}}, votre état pèse sur votre santé",
+      "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Vie perdue : **{{health, number}}**"
+    }
   }
 }

@@ -802,7 +802,11 @@
       "fieldName": "Temps restant :",
       "fieldValue": "{emote:effects.{{effectId}}} {{timeLeft}}"
     },
-    "title": "{{pseudo}} | Niveau {{level, number}}"
+    "title": "{{pseudo}} | Niveau {{level, number}}",
+    "affection": {
+      "fieldName": "Affection :",
+      "fieldValue": "{{affection}}"
+    }
   },
   "rarity": {
     "earlyAvailable": "Possédé en début de jeu",
@@ -1628,19 +1632,17 @@
       "charityAlreadyUsedTitle": "{{pseudo}}, plus de charité",
       "charityAlreadyUsedDescription": "{emote:collectors.warning} Le marchand vous reconnaît : il vous a déjà fait l'aumône cette semaine et ne peut se permettre d'être plus généreux. Revenez la semaine prochaine."
     },
-    "buyHealButton": "Se soigner",
-    "notEnoughMoneyHealButton": "Argent insuffisant",
-    "buyHealLoading": "Chargement...",
-    "buyHealConfirmTitle": "{{pseudo}}, confirmation",
-    "buyHealConfirmDescription": "Voulez-vous dépenser **{{price, number}}** {emote:unitValues.money} pour guérir votre altération d'état et reprendre immédiatement votre route ?\n\nVous avez actuellement **{{playerMoney, number}}** {emote:unitValues.money}.",
-    "healSuccessTitle": "{{pseudo}}, soins terminés !",
-    "healSuccessDescription": "{emote:shopItems.healAlteration} Vous avez dépensé **{{price, number}}** {emote:unitValues.money} pour vous soigner.\n\n{{nextStep}}",
-    "healNextStepArrived": "{emote:messages.info} Vous êtes arrivé à destination ! Utilisez {command:report} pour voir ce qui vous attend.",
-    "healNextStepSmallEvent": "{emote:messages.info} Un événement vous attend sur la route. Utilisez {command:report} pour le découvrir.",
-    "healRefusedTitle": "{{pseudo}}, annulation",
-    "healRefusedDescription": "{emote:messages.refuse} Vous avez décidé de ne pas vous soigner.",
-    "healNoAlteration": "{emote:effects.none} Vous n'êtes victime d'aucune altération d'état.",
-    "healCannotHealOccupied": "{emote:effects.occupied} Vous êtes actuellement occupé. Cette altération ne peut pas être soignée."
+    "affectionTitle": "Affection :",
+    "affectionTimeLeft": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**, encore {{time}}",
+    "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**, jusqu'à la fin du prochain évènement",
+    "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**, jusqu'au prochain choix de destination",
+    "randomChoice": {
+      "drunk": "{emote:effects.drunk} L'alcool vous monte à la tête : vous faites tout autre chose que ce que vous aviez décidé."
+    },
+    "randomMap_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heure**.",
+    "randomMap_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heures**.",
+    "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
+    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**."
   },
   "update": {
     "description": "La version actuelle du noyau du bot est la **{{coreVersion}}**. Celle du module Discord est la **{{discordModuleVersion}}**.\n\nToutes les informations concernant les mises à jour sont disponibles ici :\nhttps://guide.crownicles.com/lore/historique-des-mises-a-jour",
@@ -1694,10 +1696,7 @@
   "shop": {
     "closeShop": "Vous avez fermé le magasin.",
     "closeShopTitle": "{{pseudo}}, fermeture du magasin",
-    "noAlterationToHeal": "Vous n'êtes victime d'aucune altération d'état. {emote:effects.none}",
-    "cannotHealOccupied": "Vous êtes actuellement occupé. Cette altération ne peut pas être soignée au magasin. {emote:effects.occupied}",
     "success": "{{pseudo}}, transaction réussie !",
-    "healAlteration": "{emote:shopItems.healAlteration} Vos altérations d'état ont été supprimées.",
     "fullRegen": "{emote:shopItems.regen} Vous avez été complétement soigné.",
     "alreadyHaveBadge": "Vous possédez déjà ce badge.",
     "badgeBought": "Vous avez reçu un nouveau badge : {emote:badges.{{badgeName}}} !",
@@ -1773,11 +1772,6 @@
       "randomItem": {
         "name": "{emote:shopItems.randomItem} Un équipement aléatoire",
         "info": "Vous recevrez un équipement aléatoire (Arme / Armure / Objet ou Potion) parmi tous ceux présents dans le jeu."
-      },
-      "alterationHeal": {
-        "name": "{emote:shopItems.healAlteration} Soin des altérations d'état",
-        "info": "Vos altérations d'état seront supprimées et vous reprendrez votre route immédiatement.",
-        "give": "{emote:shopItems.healAlteration} Vos altérations d'état ont été supprimées."
       },
       "fullRegen": {
         "name": "{emote:shopItems.regen} Régen complète de la vie",

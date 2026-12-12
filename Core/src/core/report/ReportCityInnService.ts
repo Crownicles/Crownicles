@@ -19,6 +19,8 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { getNextBedAvailableAt } from "../utils/BedUtils";
 import { crowniclesInstance } from "../../app";
 import { MissionsController } from "../missions/MissionsController";
+import { cureAffectionUnderLock } from "../alterations/PlayerAlterations";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 
 /**
  * Handle inn meal reaction — player eats a meal at an inn
@@ -77,6 +79,10 @@ export async function handleInnMealReaction(
 			energy: reaction.meal.energy,
 			moneySpent: reaction.meal.price
 		}));
+		await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.MEAL, {
+			response,
+			notify: true
+		});
 
 		const cityId = lockedPlayer.getCurrentCityId();
 		if (cityId) {
@@ -136,6 +142,11 @@ export async function handleInnRoomReaction(
 			return false;
 		}
 
+		// The night cures before the health is recovered: a cured player recovers it in full
+		await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.BED, {
+			response,
+			notify: true
+		});
 		const healthBefore = lockedPlayer.getHealth();
 		await lockedPlayer.addHealth({
 			amount: reaction.room.health,

@@ -51,6 +51,12 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			effect: string;
 			hasTimeDisplay: boolean;
 		};
+
+		// The affection of the player while it lasts, with the time left before its normal end
+		affection?: {
+			id: string;
+			timeLeft: number;
+		};
 		classId?: number;
 		fightRanking?: {
 			glory: number;

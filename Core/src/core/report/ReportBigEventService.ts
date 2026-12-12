@@ -55,6 +55,33 @@ import { getAvailablePetEntity } from "../../data/events/OutcomeRequirements";
 import { EventTraces } from "../../data/events/EventTraces";
 import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
 import { notifyQuestStepOfBigEvent } from "../quests/Quests";
+import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
+
+/**
+ * The possibility of a big event the player chose, with what the outcome needs
+ */
+type BigEventChoice = {
+	event: BigEvent;
+	possibility: PossibilityEntry;
+
+	// Every possibility offered to the player
+	possibilities: PossibilityEntry[];
+
+	// Whether the player chose, rather than letting the time run out
+	answered: boolean;
+
+	// Minutes travelled, rewarded by the outcome
+	time: number;
+	eventStartDate: Date;
+};
+
+/**
+ * The possibility the outcome comes from: an affection may draw it at random instead of the choice of the player
+ */
+type DrawnPossibility = {
+	possibility: PossibilityEntry;
+	randomChoiceAffectionId?: string;
+};
 
 /**
  * Check all missions to check when you execute a big event
@@ -123,6 +150,32 @@ async function pickRandomOutcome(possibility: PossibilityEntry, freshPlayer: Pla
 }
 
 /**
+ * Whether the affection of the player draws the possibility at random this time: only a chosen possibility can be
+ * replaced, by another one
+ */
+function affectionDrawsTheChoice(chance: number | undefined, choice: BigEventChoice, otherPossibilities: PossibilityEntry[]): chance is number {
+	return chance !== undefined && choice.answered && otherPossibilities.length > 0;
+}
+
+/**
+ * The possibility the outcome comes from: a drunk player sometimes sees another possibility drawn at random
+ * @param player
+ * @param choice
+ */
+export function drawPossibility(player: Player, choice: BigEventChoice): DrawnPossibility {
+	const affection = player.getAffection();
+	const chance = affection?.effects.randomBigEventChoiceChance;
+	const otherPossibilities = choice.possibilities.filter(possibility => possibility[0] !== choice.possibility[0]);
+	if (!affection || !affectionDrawsTheChoice(chance, choice, otherPossibilities) || !RandomUtils.crowniclesRandom.bool(chance)) {
+		return { possibility: choice.possibility };
+	}
+	return {
+		possibility: RandomUtils.crowniclesRandom.pick(otherPossibilities),
+		randomChoiceAffectionId: affection.id
+	};
+}
+
+/**
  * Update all the mission ids the outcome / possibility / event are tagged with.
  */
 async function updateTagMissions(
@@ -185,12 +238,14 @@ async function applyLockedOutcomeUnderLock(
 		time: number;
 		pet: Locked<PetEntity> | null;
 		nextIntroVariant: string | undefined;
+		eventStartDate: Date;
+		randomChoiceAffectionId?: string;
 	},
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<PendingBigEventFight | null> {
 	const {
-		event, possibility, randomOutcome, time, pet, nextIntroVariant
+		event, possibility, randomOutcome, time, pet, nextIntroVariant, eventStartDate, randomChoiceAffectionId
 	} = outcomeContext;
 	lockedPlayer.nextEvent = null;
 	await lockedPlayer.save();
@@ -200,7 +255,8 @@ async function applyLockedOutcomeUnderLock(
 		possibilityName: possibility[0],
 		outcome: randomOutcome,
 		time,
-		pet
+		pet,
+		...randomChoiceAffectionId ? { randomChoiceAffectionId } : {}
 	}, lockedPlayer, context, response);
 	await notifyQuestStepOfBigEvent(response, lockedPlayer, event.id);
 
@@ -217,9 +273,18 @@ async function applyLockedOutcomeUnderLock(
 			possibilityId: possibility[0],
 			outcomeId: randomOutcome[0],
 			fight: randomOutcome[1].fight,
-			destination
+			destination,
+			eventStartDate
 		}
 		: null;
+
+	// Without a fight, the event ends with its outcome
+	if (!pendingFight && !isDead) {
+		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
+			response,
+			notify: true
+		});
+	}
 
 	/*
 	 * If the player is dead but a forced map link is provided, teleport them there.
@@ -272,28 +337,30 @@ async function handleLockLost(freshPlayer: Player, context: PacketContext, respo
 }
 
 /**
- * @param event
- * @param possibility
+ * @param choice
  * @param player
- * @param time
  * @param context
  * @param response
  */
 async function doPossibility(
-	event: BigEvent,
-	possibility: PossibilityEntry,
+	choice: BigEventChoice,
 	player: Player,
-	time: number,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
+	const {
+		event, time, eventStartDate
+	} = choice;
 	const freshPlayer = await Players.getOrRegister(player.keycloakId);
 
-	if (isFirstReportEndChoice(event, possibility)) {
-		handleFirstReportEnd(event, possibility, freshPlayer, response);
+	if (isFirstReportEndChoice(event, choice.possibility)) {
+		handleFirstReportEnd(event, choice.possibility, freshPlayer, response);
 		BlockingUtils.unblockPlayer(freshPlayer.keycloakId, BlockingConstants.REASONS.REPORT);
 		return;
 	}
+	const {
+		possibility, randomChoiceAffectionId
+	} = drawPossibility(freshPlayer, choice);
 
 	// This occurrence is only logged after its outcome: the trace of the event read here is the one its intro showed
 	const traces = await event.getTraces(freshPlayer);
@@ -328,7 +395,9 @@ async function doPossibility(
 					randomOutcome,
 					time,
 					pet: lockedPet ?? null,
-					nextIntroVariant: getIntroVariantAfterOutcome(randomOutcome[1], traces.shownIntroVariant)
+					nextIntroVariant: getIntroVariantAfterOutcome(randomOutcome[1], traces.shownIntroVariant),
+					eventStartDate,
+					...randomChoiceAffectionId ? { randomChoiceAffectionId } : {}
 				},
 				context,
 				response
@@ -357,6 +426,7 @@ async function doPossibility(
  * @returns
  */
 async function doEvent(event: BigEvent, player: Player, time: number, context: PacketContext, response: CrowniclesPacket[]): Promise<void> {
+	const eventStartDate = new Date();
 	const possibilities = await event.getPossibilities(player);
 
 	const collector = new ReactionCollectorBigEvent(
@@ -374,7 +444,14 @@ async function doEvent(event: BigEvent, player: Player, time: number, context: P
 		if (!chosenPossibility) {
 			throw new Error(`The big event ${event.id} has no possibility ${possibilityName} for the player`);
 		}
-		await doPossibility(event, chosenPossibility, player, time, context, response);
+		await doPossibility({
+			event,
+			possibility: chosenPossibility,
+			possibilities,
+			answered: Boolean(reaction),
+			time,
+			eventStartDate
+		}, player, context, response);
 	};
 
 	const packet = new ReactionCollectorInstance(

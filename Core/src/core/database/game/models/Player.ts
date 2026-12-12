@@ -80,8 +80,10 @@ import { ItemEnchantmentKind } from "../../../../../../Lib/src/types/ItemEnchant
 import { EnchantmentConstants } from "../../../../../../Lib/src/constants/EnchantmentConstants";
 import { EnchantmentUtils } from "../../../utils/EnchantmentUtils";
 import {
-	EditValueParameters, HealthEditValueParameters, MissionHealthParameter
+	EditValueParameters, HealthChange, HealthEditValueParameters, MissionHealthParameter
 } from "../EditValueParameters";
+import { applyAffectionToHealthChange } from "../../../alterations/AffectionHealth";
+import { PlayerHealthAffectedPacket } from "../../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { BlessingManager } from "../../../blessings/BlessingManager";
 import { Homes } from "./Home";
 import { getSlotCountForCategory } from "../../../../../../Lib/src/types/HomeFeatures";
@@ -251,6 +253,20 @@ export class Player extends Model {
 	declare effectEndDate: Date;
 
 	declare effectDuration: number;
+
+	/** Affection of the player (`Effect.NO_EFFECT.id` when none): unlike the activity, it does not pause the travel */
+	declare affectionId: string;
+
+	declare affectionStartDate: Date | null;
+
+	/** Normal end of the affection, before its minimum duration rule */
+	declare affectionEndDate: Date | null;
+
+	/** The affection lasts at least until its trigger: the end of the next event, or the next choice of a destination */
+	declare affectionLastsUntilTrigger: boolean;
+
+	/** Health already lost to the spread health loss of the affection */
+	declare affectionHealthLost: number;
 
 	declare mapLinkId: number;
 
@@ -801,6 +817,61 @@ export class Player extends Model {
 	}
 
 	/**
+	 * The activity of the player, or its state (not started, dead): `Effect.NO_EFFECT` when there is none or when its
+	 * time is over
+	 * @param date
+	 */
+	public getActivity(date = new Date()): Effect {
+		const activity = Effect.getById(this.effectId) ?? Effect.NO_EFFECT;
+		if (activity === Effect.NOT_STARTED || (this.effectEndDate?.valueOf() ?? 0) > date.valueOf()) {
+			return activity;
+		}
+		return Effect.NO_EFFECT;
+	}
+
+	/**
+	 * The affection of the player while it lasts: its duration, and at least until its trigger (the end of the next
+	 * event or the next choice of a destination). Null otherwise
+	 * @param date
+	 */
+	public getAffection(date = new Date()): Effect | null {
+		const affection = Effect.getById(this.affectionId);
+		if (!affection?.isAffection()) {
+			return null;
+		}
+		return this.affectionLastsUntilTrigger || (this.affectionEndDate?.valueOf() ?? 0) > date.valueOf() ? affection : null;
+	}
+
+	/**
+	 * Time left before the normal end of the affection, 0 when it no longer lasts
+	 * @param date
+	 */
+	public affectionRemainingTime(date = new Date()): Millisecond {
+		if (!this.getAffection(date)) {
+			return asMilliseconds(0);
+		}
+		return asMilliseconds(Math.max((this.affectionEndDate?.valueOf() ?? 0) - date.valueOf(), 0));
+	}
+
+	/**
+	 * The alteration the other players see: the activity or the state of the player, or else their affection. Null
+	 * when the player has none
+	 * @param date
+	 */
+	public getShownAlteration(date = new Date()): Effect | null {
+		const activity = this.getActivity(date);
+		return activity === Effect.NO_EFFECT ? this.getAffection(date) : activity;
+	}
+
+	/**
+	 * Whether the affection slot holds an affection that no longer lasts and only waits for its natural end
+	 * @param date
+	 */
+	public isAffectionDue(date = new Date()): boolean {
+		return Boolean(Effect.getById(this.affectionId)?.isAffection()) && this.getAffection(date) === null;
+	}
+
+	/**
 	 * Get the amount of time remaining before the effect ends
 	 */
 	public effectRemainingTime(): Millisecond {
@@ -1200,17 +1271,24 @@ export class Player extends Model {
 	 * {@link TravelTime.applyEffect}: callers must hold the player lock.
 	 * @param parameters - Object containing amount, response, reason and optional missionHealthParameter
 	 */
-	public async addHealth(parameters: HealthEditValueParameters): Promise<void> {
+	public async addHealth(parameters: HealthEditValueParameters): Promise<HealthChange> {
 		const missionParam: MissionHealthParameter = parameters.missionHealthParameter ?? {
 			overHealCountsForMission: true,
 			shouldPokeMission: true
 		};
 
-		await this.applyHealthDelta(parameters.amount, parameters.response, missionParam);
+		const change = await this.applyHealthDelta(parameters, missionParam);
+		if (change.share) {
+			parameters.response.push(makePacket(PlayerHealthAffectedPacket, {
+				keycloakId: this.keycloakId,
+				share: change.share
+			}));
+		}
 
 		crowniclesInstance?.logsDatabase.logHealthChange(this.keycloakId, this.health, parameters.reason)
 			.then();
 		await this.killIfNeeded(parameters.response, parameters.reason);
+		return change;
 	}
 
 	/**
@@ -1593,36 +1671,65 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Apply a health delta to the player
-	 * @param healthDelta
-	 * @param response
+	 * The health change the locked player gets once their affection applied, and the health it requests
+	 */
+	private static computeLockedHealthChange(locked: Player, parameters: HealthEditValueParameters): {
+		lockedHealth: number;
+		lockedMaxHealth: number;
+		requestedHealth: number;
+		share: HealthChange["share"];
+	} {
+		const lockedMaxHealth = locked.getMaxHealth();
+		const lockedHealth = Math.min(locked.health, lockedMaxHealth);
+		const change = applyAffectionToHealthChange({
+			amount: parameters.amount,
+			health: lockedHealth,
+			maxHealth: lockedMaxHealth,
+			affection: locked.getAffection(),
+			reason: parameters.reason
+		});
+		return {
+			lockedHealth,
+			lockedMaxHealth,
+			requestedHealth: lockedHealth + change.amount,
+			share: change.share
+		};
+	}
+
+	/**
+	 * Apply a health delta to the player, changed by their affection
+	 * @param parameters
 	 * @param missionHealthParameter
 	 */
-	private async applyHealthDelta(healthDelta: number, response: CrowniclesPacket[], missionHealthParameter: MissionHealthParameter = {
-		overHealCountsForMission: true,
-		shouldPokeMission: true
-	}): Promise<void> {
-		if (healthDelta > 0 && missionHealthParameter.shouldPokeMission) {
+	private async applyHealthDelta(parameters: HealthEditValueParameters, missionHealthParameter: MissionHealthParameter): Promise<HealthChange> {
+		let change: HealthChange = { applied: 0 };
+		const applyChange = (locked: Player): number => {
+			const {
+				lockedHealth, lockedMaxHealth, requestedHealth, share
+			} = Player.computeLockedHealthChange(locked, parameters);
+			locked.health = MathUtils.clamp(requestedHealth, 0, lockedMaxHealth);
+			change = {
+				applied: locked.health - lockedHealth,
+				...share ? { share } : {}
+			};
+			return (requestedHealth > lockedMaxHealth && !missionHealthParameter.overHealCountsForMission
+				? lockedMaxHealth
+				: Math.max(requestedHealth, 0)) - lockedHealth;
+		};
+		if (parameters.amount > 0 && missionHealthParameter.shouldPokeMission) {
 			let lockedDifference = 0;
-			await this.mutateWithMission(response, {
+			await this.mutateWithMission(parameters.response, {
 				missionId: "earnLifePoints",
 				count: () => lockedDifference
 			}, locked => {
-				const lockedMaxHealth = locked.getMaxHealth();
-				const lockedHealth = Math.min(locked.health, lockedMaxHealth);
-				const requestedHealth = lockedHealth + healthDelta;
-				lockedDifference = (requestedHealth > lockedMaxHealth && !missionHealthParameter.overHealCountsForMission
-					? lockedMaxHealth
-					: requestedHealth < 0 ? 0 : requestedHealth) - lockedHealth;
-				locked.health = MathUtils.clamp(requestedHealth, 0, lockedMaxHealth);
+				lockedDifference = applyChange(locked);
 			});
-			return;
+			return change;
 		}
 		await this.mutateLocked(locked => {
-			const lockedMaxHealth = locked.getMaxHealth();
-			const lockedHealth = Math.min(locked.health, lockedMaxHealth);
-			locked.health = MathUtils.clamp(lockedHealth + healthDelta, 0, lockedMaxHealth);
+			applyChange(locked);
 		});
+		return change;
 	}
 
 	/**
@@ -2195,6 +2302,31 @@ export function initModel(sequelize: Sequelize): void {
 		effectDuration: {
 			type: DataTypes.INTEGER,
 			defaultValue: PlayersConstants.PLAYER_DEFAULT_VALUES.EFFECT_DURATION
+		},
+		affectionId: {
+			type: DataTypes.STRING(32), // eslint-disable-line new-cap
+			allowNull: false,
+			defaultValue: Effect.NO_EFFECT.id
+		},
+		affectionStartDate: {
+			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
+		},
+		affectionEndDate: {
+			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
+		},
+		affectionLastsUntilTrigger: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false
+		},
+		affectionHealthLost: {
+			type: DataTypes.INTEGER,
+			allowNull: false,
+			defaultValue: 0
 		},
 		mapLinkId: { type: DataTypes.INTEGER },
 		startTravelDate: {

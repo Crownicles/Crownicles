@@ -115,10 +115,6 @@ async function sendShopError(context: PacketContext, i18nKey: string): Promise<v
 	);
 }
 
-export async function handleCommandShopNoAlterationToHeal(context: PacketContext): Promise<void> {
-	await sendShopError(context, "commands:shop.noAlterationToHeal");
-}
-
 export async function handleCommandShopAlreadyHaveBadge(context: PacketContext): Promise<void> {
 	await sendShopError(context, "commands:shop.alreadyHaveBadge");
 }
@@ -145,12 +141,6 @@ export async function handleCommandShopNotEnoughMoney(packet: CommandShopNotEnou
 			currency: packet.currency
 		}), { sendManner: SendManner.FOLLOWUP });
 	}
-}
-
-export async function handleCommandShopHealAlterationDone(context: PacketContext): Promise<void> {
-	await sendShopSuccess(context, {
-		buildDescription: lng => i18n.t("commands:shop.healAlteration", { lng })
-	});
 }
 
 export async function handleCommandShopBadgeBought(context: PacketContext): Promise<void> {

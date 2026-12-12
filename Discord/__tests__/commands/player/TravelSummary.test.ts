@@ -121,4 +121,30 @@ describe("reportTravelSummary", () => {
 		expect(sentPacket).toBeInstanceOf(CommandReportUseTokensPacketReq);
 		expect(collectors[0].ended).toBe(true);
 	});
+
+	it.each([
+		["hurt", 90 * 60_000, "encore"],
+		["hurt", -60_000, "jusqu'à la fin du prochain évènement"],
+		["lost", -60_000, "jusqu'au prochain choix de destination"]
+	])("shows the affection %s of the player and how long it lasts", async (id, endIn, expected) => {
+		let shownEmbed: { toJSON: () => { fields?: { name: string; value: string }[] } } | undefined;
+		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
+			userLanguage: "fr",
+			user,
+			editReply: (payload: { embeds: typeof shownEmbed[] }): Promise<null> => {
+				shownEmbed = payload.embeds[0];
+				return Promise.resolve(null);
+			}
+		} as never);
+
+		await reportTravelSummary({
+			...travelSummaryWithTokens(),
+			affection: {
+				id, endTime: Date.now() + endIn
+			}
+		} as CommandReportTravelSummaryRes, context);
+
+		const affectionField = shownEmbed?.toJSON().fields?.find(field => field.name === "Affection :");
+		expect(affectionField?.value).toContain(expected);
+	});
 });

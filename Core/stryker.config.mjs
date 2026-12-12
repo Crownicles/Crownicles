@@ -13,6 +13,7 @@ export default {
 		configFile: "vitest.config.mts"
 	},
 	mutate: [
+		"src/core/alterations/*.ts",
 		"src/core/blessings/BlessingManager.ts",
 		"src/core/cooking/CookingService.ts",
 		"src/core/cooking/CookingSlotRotation.ts",

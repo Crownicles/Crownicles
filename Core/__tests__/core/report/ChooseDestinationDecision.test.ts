@@ -8,6 +8,10 @@ import type { MapLink } from "../../../src/data/MapLink";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
 import { ExpeditionConstants } from "../../../../Lib/src/constants/ExpeditionConstants";
 import type { Biome } from "../../../../Lib/src/types/Biome";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
+import type { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { onDestinationChosenUnderLock } from "../../../src/core/alterations/PlayerAlterations";
 
 // Mock Maps so we can control whether the player is on the PvE island
 const isOnPveIslandMock = vi.fn();
@@ -66,6 +70,11 @@ vi.mock("../../../src/core/utils/BlockingUtils", () => ({
 		blockPlayerUntil: vi.fn(),
 		unblockPlayer: vi.fn()
 	}
+}));
+
+vi.mock("../../../src/core/alterations/PlayerAlterations", () => ({
+	runUnderAlterationsLock: vi.fn((player: Player, transition: (locked: Player) => Promise<void>) => transition(player)),
+	onDestinationChosenUnderLock: vi.fn().mockResolvedValue(undefined)
 }));
 
 let capturedEndCallback: ((collector: { getFirstReaction: () => unknown }, response: unknown[]) => Promise<void>) | undefined;
@@ -198,8 +207,66 @@ const makeTravellingPlayer = (): Player =>
 		mapLinkId: 1,
 		getDestinationId: (): number => 1,
 		getPreviousMapId: (): number => 0,
-		effectRemainingTime: (): number => 0
+		effectRemainingTime: (): number => 0,
+		getAffection: (): null => null
 	} as Player);
+
+describe("chooseDestination of a player drawing the destination at random", () => {
+	it("starts a trip to a destination drawn at random without asking, tells why, then the affection has played", async () => {
+		capturedCollector = undefined;
+		vi.clearAllMocks();
+		isOnPveIslandMock.mockReturnValue(false);
+		getCityByMapIdMock.mockReturnValue(undefined);
+		getNextPlayerAvailableMapsMock.mockReturnValue([2, 3]);
+		getMapLinkByLocationsMock.mockImplementation((_startMap: number, endMap: number) => ({
+			id: endMap, endMap, tripDuration: 10
+		}));
+		getMapLocationByIdMock.mockReturnValue(cavernLocation);
+		vi.spyOn(RandomUtils.crowniclesRandom, "pick").mockReturnValue(3);
+		const player = {
+			...makeTravellingPlayer(),
+			getAffection: (): Effect => Effect.LOST
+		} as Player;
+		const response: CrowniclesPacket[] = [];
+
+		await chooseDestination({} as never, player, null, response);
+
+		expect(capturedCollector).toBeUndefined();
+		expect(RandomUtils.crowniclesRandom.pick).toHaveBeenCalledWith([2, 3]);
+		expect(startTravelMock).toHaveBeenCalledWith(player, expect.objectContaining({ endMap: 3 }), expect.any(Number));
+		expect(response).toEqual([
+			expect.objectContaining({
+				mapId: 3,
+				randomDestinationAffectionId: Effect.LOST.id
+			})
+		]);
+		expect(onDestinationChosenUnderLock).toHaveBeenCalledWith(player, {
+			response,
+			notify: true
+		});
+	});
+
+	it("follows a link forced by an outcome rather than the affection", async () => {
+		vi.clearAllMocks();
+		isOnPveIslandMock.mockReturnValue(false);
+		getNextPlayerAvailableMapsMock.mockReturnValue([2, 3]);
+		getMapLocationByIdMock.mockReturnValue(cavernLocation);
+		const forcedLink = {
+			id: 2, endMap: 2, tripDuration: 10
+		} as MapLink;
+		const player = {
+			...makeTravellingPlayer(),
+			getAffection: (): Effect => Effect.LOST
+		} as Player;
+		const response: CrowniclesPacket[] = [];
+
+		await chooseDestination({} as never, player, forcedLink, response);
+
+		expect(response).toEqual([expect.objectContaining({ mapId: 2 })]);
+		expect(response[0]).toMatchObject({ randomDestinationAffectionId: undefined });
+		expect(onDestinationChosenUnderLock).not.toHaveBeenCalled();
+	});
+});
 
 describe("chooseDestination collector", () => {
 	it("tells for each destination the biomes the pet can explore there", async () => {

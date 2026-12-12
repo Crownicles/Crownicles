@@ -12,8 +12,9 @@ import type { Player } from "../../../src/core/database/game/models/Player";
 import { PlayerSmallEvents } from "../../../src/core/database/game/models/PlayerSmallEvent";
 import { Maps } from "../../../src/core/maps/Maps";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
-import { createUseTokensCollector } from "../../../src/core/report/ReportTokenHealService";
+import { createUseTokensCollector } from "../../../src/core/report/ReportTokenService";
 import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 let capturedEndCallback: ((collector: { getFirstReaction: () => unknown }, response: CrowniclesPacket[]) => Promise<void>) | undefined;
 
@@ -62,7 +63,8 @@ describe("report token travel", () => {
 		effectEndDate: new Date(0),
 		startTravelDate: new Date(0),
 		useTokens: vi.fn().mockResolvedValue(undefined),
-		save: vi.fn().mockResolvedValue(undefined)
+		save: vi.fn().mockResolvedValue(undefined),
+		getActivity: (): Effect => Effect.NO_EFFECT
 	};
 
 	beforeEach(() => {

@@ -44,6 +44,8 @@ import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
 
 /**
  * Check top interactions
@@ -248,9 +250,18 @@ async function checkGuildResponsibilities(otherPlayer: Player, guild: Guild | nu
  * @param interactionsList
  */
 function checkEffects(otherPlayer: Player, interactionsList: InteractOtherPlayerInteraction[]): void {
-	if (otherPlayer.isUnderEffect()) {
+	if (getMetAlteration(otherPlayer)) {
 		interactionsList.push(InteractOtherPlayerInteraction.EFFECT);
 	}
+}
+
+/**
+ * The activity or the affection of the other player the player sees on the road, if any
+ * @param otherPlayer
+ */
+function getMetAlteration(otherPlayer: Player): Effect | null {
+	const alteration = otherPlayer.getShownAlteration();
+	return alteration && alteration.slot !== ALTERATION_SLOTS.STATE ? alteration : null;
 }
 
 /**
@@ -668,7 +679,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 				armorId: inventorySlots.find(slot => slot.isArmor() && slot.isEquipped())?.itemId ?? 0,
 				potionId: inventorySlots.find(slot => slot.isPotion() && slot.isEquipped())?.itemId ?? 0,
 				objectId: inventorySlots.find(slot => slot.isObject() && slot.isEquipped())?.itemId ?? 0,
-				effectId: otherPlayer.effectId,
+				effectId: getMetAlteration(otherPlayer)?.id ?? otherPlayer.effectId,
 				leagueId: otherPlayer.getLeague().id,
 				gloryRank,
 				gems,

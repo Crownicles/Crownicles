@@ -18,6 +18,10 @@ import { GuildLevelUpPacket } from "../../../Lib/src/packets/events/GuildLevelUp
 import { MissionsCompletedPacket } from "../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "../../../Lib/src/packets/events/MissionsExpiredPacket";
 import { PlayerDeathPacket } from "../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerAlterationEndedPacket } from "../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
+import { PlayerHealthAffectedPacket } from "../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
+import { PlayerAffectionHealthLostPacket } from "../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
+import { ALTERATION_END_CAUSES } from "../../../Lib/src/constants/AlterationConstants";
 import { PlayerLeavePveIslandPacket } from "../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { KingChallengeTierReachedPacket } from "../../../Lib/src/packets/events/KingChallengeTierReachedPacket";
 import { QuestUpdatedPacket } from "../../../Lib/src/packets/events/QuestUpdatedPacket";
@@ -76,6 +80,19 @@ describe("destination", () => {
 		}));
 
 		expect(embed.description).toContain(expected);
+		expect(embed.description).toContain("Plage Sentinelle");
+	});
+
+	it("tells that a lost player goes on a road drawn at random", async () => {
+		const { embed } = await postedEvent(makePacket(CommandReportChooseDestinationRes, {
+			mapId: 1,
+			mapTypeId: "be",
+			tripDuration: 150,
+			randomDestinationAffectionId: "lost"
+		}));
+
+		expect(embed.description).toContain("partez au hasard");
+		expect(embed.description).not.toContain("Vous avez décidé");
 		expect(embed.description).toContain("Plage Sentinelle");
 	});
 
@@ -190,6 +207,67 @@ describe("missions", () => {
 		}));
 
 		expect(embed.description).toContain("(1/3)");
+	});
+});
+
+describe("alteration events", () => {
+	it("tells the cure of an affection with its remedy", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "hurt",
+			cause: ALTERATION_END_CAUSES.BED
+		}));
+
+		expect(embed.description).toContain("Vos blessures se sont refermées");
+		expect(embed.description).toContain("vrai lit");
+	});
+
+	it("tells the end of the sleep with the health recovered, its share lost to the affection and what remains", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "sleeping",
+			cause: ALTERATION_END_CAUSES.NATURAL,
+			healthRecovered: 5,
+			healthAffectionShare: {
+				affectionId: "sick", nominal: 10, affected: 5
+			},
+			remainingAffectionId: "sick"
+		}));
+
+		expect(embed.description).toContain("Vous ouvrez les yeux");
+		expect(embed.description).not.toContain("en est venu");
+		expect(embed.description).toContain("Vie récupérée : **5**");
+		expect(embed.description).toContain("au lieu de **10**");
+		expect(embed.description).toContain("**Malade**");
+	});
+
+	it.each([
+		[{
+			affectionId: "hurt", nominal: -10, affected: -15
+		}, ["Vie perdue : **15**", "dont **5**", "**Blessé**"]],
+		[{
+			affectionId: "sick", nominal: 40, affected: 20
+		}, ["Vie gagnée : **20**", "au lieu de **40**", "**Malade**"]]
+	])("tells the share of the affection in a health change (%o)", async (share, expected) => {
+		const { embed } = await postedEvent(makePacket(PlayerHealthAffectedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			share
+		}));
+
+		for (const text of expected) {
+			expect(embed.description).toContain(text);
+		}
+	});
+
+	it("tells the health lost to the affection over time", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAffectionHealthLostPacket, {
+			keycloakId: "Hero-keycloak-id",
+			affectionId: "starving",
+			healthLost: 3
+		}));
+
+		expect(embed.description).toContain("**Affamé**");
+		expect(embed.description).toContain("Vie perdue : **3**");
 	});
 });
 

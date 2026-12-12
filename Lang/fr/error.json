@@ -130,8 +130,8 @@
       "other": "{{pseudo}} est actuellement affamé !"
     },
     "confounded": {
-      "self": "Vous êtes actuellement confus !",
-      "other": "{{pseudo}} est actuellement confus !"
+      "self": "Vous êtes actuellement étourdi !",
+      "other": "{{pseudo}} est actuellement étourdi !"
     },
     "scared": {
       "self": "Vous êtes actuellement apeuré !",

@@ -66,7 +66,7 @@ export default {
 		range("src/constants/TokensConstants.ts", "buildRefillExpression"),
 		"src/locks/**/*.ts",
 		"src/packets/interaction/ReactionCollector*.ts",
-		range("src/types/Effect.ts", "getById", "v4Id"),
+		range("src/types/Effect.ts", "getById", "minimumDurationTrigger"),
 		"src/types/FightActionResult.ts",
 		range("src/types/HomeFeatures.ts", "getSlotCountForCategory"),
 		range("src/types/HomeLevel.ts", "getNextUpgrade", "getNextLevelInfo"),

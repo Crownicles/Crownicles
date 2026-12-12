@@ -52,7 +52,7 @@ Ces commandes **n'existent pas** :
 
 Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (119 commandes)
+## Référence (120 commandes)
 
 Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
@@ -227,10 +227,11 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test talisman <type = anchor/clone/harvest> <action = give/remove>` |  | Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre). Actions: give (donner), remove (retirer) |
 | `/test unblock` |  | Retire tous les blocages actifs de votre joueur. Utilisé quand une commande de test ou un bug vous a bloqué. Note : cette commande est prévue pour les tests |
 
-### Time (10)
+### Time (11)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
+| `/test advanceaffection <time>` | aaffection | Fait avancer l'affection du joueur testeur de X minutes, comme si ce temps était passé. Son trajet n'avance pas. L'affection dure toujours au moins jusqu'à la fin du prochain event (ou au prochain choix de destination pour une destination au hasard) |
 | `/test advanceguilddaily <time>` | agd | Récule la date de la dernière récompense quotidienne de guilde de X minutes. Permet de récupérer la récompense suivante X minutes plus tôt. |
 | `/test advancelastmeal <time>` | alm | Avance l'heure du dernier repas de votre joueur d'une durée en minutes donnée |
 | `/test advancepetfree <time>` | apfree | Avance la date du dernier 'pet free' de X minutes, permettant de libérer un animal plus tôt que prévu |
@@ -238,6 +239,6 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test advancetravel <time>` | atravel | Fait avancer le temps de voyage du joueur de X minutes, ou son séjour en ville s'il y est arrêté. Permet de simuler la fin d'un déplacement ou un long séjour en ville sans attendre |
 | `/test blockplayer <time>` | block | Bloque votre joueur pendant un temps donné (en secondes). Utile pour tester les mécaniques de blocage temporaire et les cooldowns |
 | `/test jailplayer <id>` | jail | Applique l'effet 'emprisonné' au joueur spécifié par son ID. Bloque le joueur et l'empêche d'effectuer des actions |
-| `/test playereffect <effect>` | effect | Applique l'effet spécifié au joueur testeur. Permet de tester les différents états de jeu et leurs conséquences Liste des effets : voir `/test help playereffect` |
-| `/test removeplayereffect` | rmeffect | Retire immédiatement l'effet actuel du joueur testeur et le remet dans l'état normal |
+| `/test playereffect <effect>` | effect | Applique l'effet spécifié au joueur testeur : une activité remplace son activité, une affection arrive comme en jeu (s'il en a déjà une, la plus longue reste, prolongée de la moitié de l'autre). Permet de tester les différents états de jeu et leurs conséquences Liste des effets : voir `/test help playereffect` |
+| `/test removeplayereffect` | rmeffect | Retire immédiatement l'activité et l'affection du joueur testeur et le remet dans l'état normal |
 | `/test shiftlogsdate <days>` | shiftlogs, logsshift, sld | Décale toutes les dates dans la base de données de logs de X jours dans le passé. Utile pour tester les limites hebdomadaires/journalières |

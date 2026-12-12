@@ -2,9 +2,6 @@ import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportBuyHealCannotHealOccupiedPacketRes,
-	CommandReportBuyHealNoAlterationPacketRes,
-	CommandReportBuyHealPacketReq,
 	CommandReportEquipmentChangedRes,
 	CommandReportPacketReq,
 	CommandReportStayInCity,
@@ -79,16 +76,16 @@ import { InventorySlots } from "../../core/database/game/models/InventorySlot";
 import { Homes } from "../../core/database/game/models/Home";
 import { Materials } from "../../core/database/game/models/Material";
 import {
-	createBuyHealCollector,
 	createUseTokensCollector,
-	validateBuyHealRequest,
 	validateUseTokensRequest
-} from "../../core/report/ReportTokenHealService";
+} from "../../core/report/ReportTokenService";
 import { openTokenMerchant } from "../../core/report/ReportTokenMerchantService";
 import { getAvailableCityServices } from "../../core/report/ReportCityServiceAvailability";
+import { USE_TOKENS_VALIDATION_REASONS } from "../../core/report/ReportValidationConstants";
 import {
-	HEAL_VALIDATION_REASONS, USE_TOKENS_VALIDATION_REASONS
-} from "../../core/report/ReportValidationConstants";
+	cureAffectionUnderLock, endFinishedAlterationsUnderLock, runUnderAlterationsLock
+} from "../../core/alterations/PlayerAlterations";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import {
 	executeSmallEvent, getSmallEventToForce
 } from "../../core/report/ReportSmallEventService";
@@ -205,6 +202,18 @@ async function tryHandleStationaryInCity(params: {
 }
 
 /**
+ * Arriving in a city cures the affections it cures (lost, scared)
+ */
+async function cureOnCityArrival(player: Player, response: CrowniclesPacket[]): Promise<void> {
+	await runUnderAlterationsLock(player, async lockedPlayer => {
+		await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.CITY_ARRIVAL, {
+			response,
+			notify: true
+		});
+	});
+}
+
+/**
  * Handle the "player just arrived at their destination" case: PVE boss on the island,
  * otherwise a random big event. Unblocks the player afterwards.
  */
@@ -283,10 +292,13 @@ export default class ReportCommand {
 
 		const currentDate = new Date();
 
+		// The alterations whose time is over end here, told at the start of the report
+		await runUnderAlterationsLock(player, lockedPlayer => endFinishedAlterationsUnderLock(lockedPlayer, {
+			response,
+			notify: true,
+			date: currentDate
+		}));
 		const currentEffectFinished = player.currentEffectFinished(currentDate);
-		if (player.effectId !== Effect.NO_EFFECT.id && currentEffectFinished) {
-			await MissionsController.update(player, response, { missionId: "recoverAlteration" });
-		}
 
 		const destinationId = player.getDestinationId();
 		const city = destinationId === null ? undefined : CityDataController.instance.getCityByMapId(destinationId);
@@ -297,6 +309,9 @@ export default class ReportCommand {
 		}
 
 		if (Maps.isArrived(player, currentDate)) {
+			if (city) {
+				await cureOnCityArrival(player, response);
+			}
 			await handleArrival(context, response, player, forceSpecificEvent);
 			return;
 		}
@@ -329,33 +344,6 @@ export default class ReportCommand {
 		}
 
 		createUseTokensCollector(player, validation.tokenCost, context, response);
-	}
-
-	@commandRequires(CommandReportBuyHealPacketReq, {
-		notBlocked: true,
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
-		whereAllowed: CommandUtils.WHERE.EVERYWHERE
-	})
-	static buyHeal(
-		response: CrowniclesPacket[],
-		player: Player,
-		_packet: CommandReportBuyHealPacketReq,
-		context: PacketContext
-	): void {
-		const currentDate = new Date();
-		const validation = validateBuyHealRequest(player, currentDate);
-
-		if (!validation.valid) {
-			if ("reason" in validation && validation.reason === HEAL_VALIDATION_REASONS.NO_ALTERATION) {
-				response.push(makePacket(CommandReportBuyHealNoAlterationPacketRes, {}));
-			}
-			else if ("reason" in validation && validation.reason === HEAL_VALIDATION_REASONS.OCCUPIED) {
-				response.push(makePacket(CommandReportBuyHealCannotHealOccupiedPacketRes, {}));
-			}
-			return;
-		}
-
-		createBuyHealCollector(player, validation.healPrice, context, response);
 	}
 }
 

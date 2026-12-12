@@ -1,43 +1,186 @@
+import {
+	ACTIVITY_EXITS,
+	ActivityExit,
+	AFFECTION_MINIMUM_DURATION_TRIGGERS,
+	AffectionMinimumDurationTrigger,
+	ALTERATION_REMEDIES,
+	ALTERATION_SLOTS,
+	AlterationConstants,
+	AlterationRemedy,
+	AlterationSlot,
+	COOKED_REMEDIES
+} from "../constants/AlterationConstants";
+import { AffectionEffects } from "./AlterationTypes";
+
 const effects = new Map<string, Effect>();
 
+/**
+ * Data of an alteration: its slot and what it does. Everything an alteration does is declared here
+ */
+type EffectDefinition = {
+	slot: AlterationSlot;
+
+	// Whether the end of the alteration is told to the player
+	announcesEnd: boolean;
+
+	// Affections only: what the affection does outside the fights
+	effects?: AffectionEffects;
+
+	// Affections only: what cures the affection besides its natural end
+	remedies?: readonly AlterationRemedy[];
+
+	// Activities only: how to leave the activity before its natural end
+	exits?: readonly ActivityExit[];
+
+	// Activities only: remedy applied to the affection when the activity ends naturally
+	naturalEndRemedy?: AlterationRemedy;
+};
+
+const STATE: EffectDefinition = {
+	slot: ALTERATION_SLOTS.STATE,
+	announcesEnd: false
+};
+
 export class Effect {
-	public static readonly NOT_STARTED = new Effect("notStarted", ":baby:", 0);
+	public static readonly NOT_STARTED = new Effect("notStarted", ":baby:", 0, STATE);
 
-	public static readonly DEAD = new Effect("dead", ":skull:", 16666667);
+	public static readonly DEAD = new Effect("dead", ":skull:", 16666667, STATE);
 
-	public static readonly NO_EFFECT = new Effect("none", ":smiley:", 0);
+	public static readonly NO_EFFECT = new Effect("none", ":smiley:", 0, STATE);
 
-	public static readonly SLEEPING = new Effect("sleeping", ":sleeping:", 180);
+	public static readonly SLEEPING = new Effect("sleeping", ":sleeping:", 180, {
+		slot: ALTERATION_SLOTS.ACTIVITY,
+		announcesEnd: true,
+		exits: [ACTIVITY_EXITS.GUILD_BONUS],
+		naturalEndRemedy: ALTERATION_REMEDIES.SLEEP
+	});
 
-	public static readonly DRUNK = new Effect("drunk", ":zany_face:", 240);
+	public static readonly DRUNK = new Effect("drunk", ":zany_face:", 240, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { randomBigEventChoiceChance: AlterationConstants.DRUNK_RANDOM_CHOICE_CHANCE },
+		remedies: [
+			ALTERATION_REMEDIES.BED,
+			ALTERATION_REMEDIES.SLEEP,
+			COOKED_REMEDIES.MOON_INFUSION
+		]
+	});
 
-	public static readonly FREEZING = new Effect("freezing", ":cold_face:", 60);
+	public static readonly FREEZING = new Effect("freezing", ":cold_face:", 60, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.FREEZING },
+		remedies: [
+			ALTERATION_REMEDIES.BED,
+			ALTERATION_REMEDIES.MEAL,
+			COOKED_REMEDIES.FIERY_BROTH
+		]
+	});
 
-	public static readonly FEET_HURT = new Effect("feetHurt", ":foot:", 110);
+	public static readonly FEET_HURT = new Effect("feetHurt", ":foot:", 110, {
+		slot: ALTERATION_SLOTS.ACTIVITY,
+		announcesEnd: false,
+		exits: [
+			ACTIVITY_EXITS.TOKENS,
+			ACTIVITY_EXITS.TIME_POTION,
+			ACTIVITY_EXITS.GUILD_BONUS
+		]
+	});
 
-	public static readonly HURT = new Effect("hurt", ":head_bandage:", 300);
+	public static readonly HURT = new Effect("hurt", ":head_bandage:", 300, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { fragile: true },
+		remedies: [ALTERATION_REMEDIES.BED]
+	});
 
-	public static readonly SICK = new Effect("sick", ":sick:", 330);
+	public static readonly SICK = new Effect("sick", ":sick:", 330, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { healingMultiplier: AlterationConstants.SICK_HEALING_MULTIPLIER },
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.HERBAL_TEA]
+	});
 
-	public static readonly JAILED = new Effect("jailed", ":lock:", 1440);
+	public static readonly JAILED = new Effect("jailed", ":lock:", 1440, {
+		slot: ALTERATION_SLOTS.ACTIVITY,
+		announcesEnd: true,
+		exits: [ACTIVITY_EXITS.UNLOCK]
+	});
 
-	public static readonly INJURED = new Effect("injured", ":dizzy_face:", 660);
+	public static readonly INJURED = new Effect("injured", ":dizzy_face:", 660, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: {
+			fragile: true,
+			maxHealthRatio: AlterationConstants.INJURED_MAX_HEALTH_RATIO
+		},
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.CRYSTAL_OINTMENT]
+	});
 
-	public static readonly OCCUPIED = new Effect("occupied", ":clock2:", 0);
+	public static readonly OCCUPIED = new Effect("occupied", ":clock2:", 0, {
+		slot: ALTERATION_SLOTS.ACTIVITY,
+		announcesEnd: false,
+		exits: [
+			ACTIVITY_EXITS.TOKENS,
+			ACTIVITY_EXITS.TIME_POTION,
+			ACTIVITY_EXITS.GUILD_BONUS
+		]
+	});
 
-	public static readonly STARVING = new Effect("starving", ":drooling_face:", 50);
+	public static readonly STARVING = new Effect("starving", ":drooling_face:", 50, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.STARVING },
+		remedies: [ALTERATION_REMEDIES.MEAL, COOKED_REMEDIES.STEW]
+	});
 
-	public static readonly CONFOUNDED = new Effect("confounded", ":confounded:", 40);
+	public static readonly CONFOUNDED = new Effect("confounded", ":confounded:", 40, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { masksChoices: true },
+		remedies: [
+			ALTERATION_REMEDIES.BED,
+			ALTERATION_REMEDIES.SLEEP,
+			COOKED_REMEDIES.MOON_INFUSION
+		]
+	});
 
-	public static readonly SCARED = new Effect("scared", ":scream:", 15);
+	public static readonly SCARED = new Effect("scared", ":scream:", 15, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: {},
+		remedies: [ALTERATION_REMEDIES.CITY_ARRIVAL]
+	});
 
-	public static readonly LOST = new Effect("lost", ":face_with_monocle:", 270);
+	public static readonly LOST = new Effect("lost", ":face_with_monocle:", 270, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { randomDestination: true },
+		remedies: [ALTERATION_REMEDIES.CITY_ARRIVAL]
+	});
 
-	public static readonly FISHED = new Effect("fished", ":fish:", 5);
+	public static readonly FISHED = new Effect("fished", ":fish:", 5, {
+		slot: ALTERATION_SLOTS.ACTIVITY,
+		announcesEnd: false,
+		exits: [ACTIVITY_EXITS.TOKENS, ACTIVITY_EXITS.GUILD_BONUS]
+	});
 
-	public static readonly WORKING = new Effect("working", ":man_mechanic:", 75);
+	public static readonly WORKING = new Effect("working", ":man_mechanic:", 75, {
+		slot: ALTERATION_SLOTS.ACTIVITY,
+		announcesEnd: false,
+		exits: [
+			ACTIVITY_EXITS.TOKENS,
+			ACTIVITY_EXITS.TIME_POTION,
+			ACTIVITY_EXITS.GUILD_BONUS
+		]
+	});
 
-	public static readonly BURNING = new Effect("burning", ":hot_face:", 25);
+	public static readonly BURNING = new Effect("burning", ":hot_face:", 25, {
+		slot: ALTERATION_SLOTS.AFFECTION,
+		announcesEnd: true,
+		effects: { spreadHealthLossRatio: AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING },
+		remedies: [COOKED_REMEDIES.POULTICE]
+	});
 
 
 	public static getById(id: string): Effect | null {
@@ -48,6 +191,13 @@ export class Effect {
 		return effects.values();
 	}
 
+	/**
+	 * Every alteration of the given slot
+	 */
+	public static getAllOfSlot(slot: AlterationSlot): Effect[] {
+		return Array.from(effects.values()).filter(effect => effect.slot === slot);
+	}
+
 
 	private readonly _id: string;
 
@@ -55,10 +205,13 @@ export class Effect {
 
 	private readonly _timeMinutes: number;
 
-	private constructor(id: string, v4Id: string, timeMinutes: number) {
+	private readonly definition: EffectDefinition;
+
+	private constructor(id: string, v4Id: string, timeMinutes: number, definition: EffectDefinition) {
 		this._id = id;
 		this._timeMinutes = timeMinutes;
 		this._v4Id = v4Id;
+		this.definition = definition;
 		effects.set(id, this);
 	}
 
@@ -72,5 +225,62 @@ export class Effect {
 
 	get v4Id(): string {
 		return this._v4Id;
+	}
+
+	get slot(): AlterationSlot {
+		return this.definition.slot;
+	}
+
+	get announcesEnd(): boolean {
+		return this.definition.announcesEnd;
+	}
+
+	/**
+	 * What the affection does outside the fights (nothing for the other alterations)
+	 */
+	get effects(): AffectionEffects {
+		return this.definition.effects ?? {};
+	}
+
+	get remedies(): readonly AlterationRemedy[] {
+		return this.definition.remedies ?? [];
+	}
+
+	get exits(): readonly ActivityExit[] {
+		return this.definition.exits ?? [];
+	}
+
+	get naturalEndRemedy(): AlterationRemedy | undefined {
+		return this.definition.naturalEndRemedy;
+	}
+
+	isActivity(): boolean {
+		return this.slot === ALTERATION_SLOTS.ACTIVITY;
+	}
+
+	isAffection(): boolean {
+		return this.slot === ALTERATION_SLOTS.AFFECTION;
+	}
+
+	/**
+	 * Whether the remedy cures this affection
+	 */
+	isCuredBy(remedy: AlterationRemedy): boolean {
+		return this.isAffection() && (this.remedies.includes(remedy) || AlterationConstants.REMEDIES_CURING_EVERY_AFFECTION.includes(remedy));
+	}
+
+	/**
+	 * Whether the activity can be left this way before its natural end
+	 */
+	allowsExit(exit: ActivityExit): boolean {
+		return this.exits.includes(exit);
+	}
+
+	/**
+	 * Until when the affection lasts at least, besides its duration: a random destination only plays at the choice of
+	 * the destination, every other affection is lived at least during one event
+	 */
+	get minimumDurationTrigger(): AffectionMinimumDurationTrigger {
+		return this.effects.randomDestination ? AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE : AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END;
 	}
 }

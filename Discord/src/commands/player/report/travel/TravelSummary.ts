@@ -5,7 +5,6 @@ import {
 	makePacket, PacketContext
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportBuyHealPacketReq,
 	CommandReportTravelSummaryRes,
 	CommandReportUseTokensPacketReq
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
@@ -29,9 +28,9 @@ import {
 } from "../../../../utils/ErrorUtils";
 import { PacketUtils } from "../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
+import { formatAffectionLasting } from "../../../../utils/AlterationDisplayUtils";
 
 const TRAVEL_BUTTON_IDS = {
-	BUY_HEAL: "buyHeal",
 	USE_TOKENS: "useTokens"
 } as const;
 
@@ -183,6 +182,21 @@ function addEnergyAndPointsFields(
 	}
 }
 
+function addAffectionField({
+	packet,
+	lng,
+	travelEmbed
+}: FieldsArguments, now: number): void {
+	if (!packet.affection) {
+		return;
+	}
+	travelEmbed.addFields({
+		name: i18n.t("commands:report.affectionTitle", { lng }),
+		value: formatAffectionLasting(packet.affection.id, packet.affection.endTime, lng, now),
+		inline: false
+	});
+}
+
 function addAdviceField(travelEmbed: CrowniclesEmbed, lng: Language): void {
 	const advices = i18n.tArray("advices:advices", {
 		lng
@@ -249,16 +263,6 @@ function createCurrencyButtonFromPacket(config: CurrencyButtonConfig, lng: Langu
 
 const TRAVEL_CURRENCY_BUTTONS: ((packet: CommandReportTravelSummaryRes) => CurrencyButtonConfig)[] = [
 	(packet): CurrencyButtonConfig => ({
-		resource: packet.heal && {
-			canAfford: packet.heal.canAfford
-		},
-		customId: TRAVEL_BUTTON_IDS.BUY_HEAL,
-		sufficientLabelKey: "commands:report.buyHealButton",
-		insufficientLabelKey: "commands:report.notEnoughMoneyHealButton",
-		emoji: CrowniclesIcons.shopItems.healAlteration,
-		sufficientStyle: ButtonStyle.Success
-	}),
-	(packet): CurrencyButtonConfig => ({
 		resource: packet.tokens && {
 			canAfford: packet.tokens.canAfford
 		},
@@ -284,9 +288,7 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 
 function hasInteractiveButton(packet: CommandReportTravelSummaryRes): boolean {
 	// The token button is always interactive: advance when affordable, otherwise open the merchant
-	const tokensInteractive = Boolean(packet.tokens);
-	const healInteractive = packet.heal?.canAfford;
-	return Boolean(tokensInteractive || healInteractive);
+	return Boolean(packet.tokens);
 }
 
 /**
@@ -315,11 +317,6 @@ async function handleTravelButtonInteraction(
 		await showTravelActionLoading(buttonInteraction, i18n.t("commands:report.useTokensLoading", { lng }));
 
 		PacketUtils.sendPacketToBackend(context, makePacket(CommandReportUseTokensPacketReq, {}));
-	}
-	else if (buttonInteraction.customId === TRAVEL_BUTTON_IDS.BUY_HEAL) {
-		await showTravelActionLoading(buttonInteraction, i18n.t("commands:report.buyHealLoading", { lng }));
-
-		PacketUtils.sendPacketToBackend(context, makePacket(CommandReportBuyHealPacketReq, {}));
 	}
 }
 
@@ -378,6 +375,7 @@ export async function reportTravelSummary(packet: CommandReportTravelSummaryRes,
 		manageEndPathDescriptions(fieldsArguments);
 	}
 	manageMainSummaryText(fieldsArguments, await DisplayUtils.getEscapedUsername(context.keycloakId!, lng), now);
+	addAffectionField(fieldsArguments, now);
 	if (!isStuckInCityWithEffect) {
 		addEnergyAndPointsFields(travelEmbed, packet, lng);
 	}

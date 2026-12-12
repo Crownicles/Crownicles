@@ -18,10 +18,6 @@ import {
 	CommandReportRoyalBlacksmithNotEnoughGemsRes,
 	CommandReportRoyalBlacksmithNotEnoughMoneyRes,
 	CommandReportRoyalBlacksmithUpgradeRes,
-	CommandReportBuyHealAcceptPacketRes,
-	CommandReportBuyHealCannotHealOccupiedPacketRes,
-	CommandReportBuyHealNoAlterationPacketRes,
-	CommandReportBuyHealRefusePacketRes,
 	CommandReportBuyHomeRes,
 	CommandReportCityOfferChangedRes,
 	CommandReportEatInnMealCooldownRes,
@@ -71,12 +67,6 @@ import {
 	sendBlacksmithReply, sendEnchantmentReply
 } from "../../../../commands/player/report/blacksmith/BlacksmithHandlers";
 import { handleScrapDealerRecycle } from "../../../../commands/player/report/scrapDealer/ScrapDealerHandlers";
-import {
-	handleBuyHealAccept,
-	handleBuyHealCannotHealOccupied,
-	handleBuyHealNoAlteration,
-	handleBuyHealRefuse
-} from "../../../../commands/player/report/buyHeal/BuyHealHandlers";
 import {
 	handleGuildDomainNotEnoughTreasury,
 	handleGuildDomainPurchase,
@@ -307,26 +297,6 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportTokenMerchantCharityAlreadyUsedRes)
 	async reportTokenMerchantCharityAlreadyUsedRes(context: PacketContext, _packet: CommandReportTokenMerchantCharityAlreadyUsedRes): Promise<void> {
 		await handleTokenMerchantCharityAlreadyUsed(context);
-	}
-
-	@packetHandler(CommandReportBuyHealAcceptPacketRes)
-	async reportBuyHealAcceptRes(context: PacketContext, packet: CommandReportBuyHealAcceptPacketRes): Promise<void> {
-		await handleBuyHealAccept(packet, context);
-	}
-
-	@packetHandler(CommandReportBuyHealRefusePacketRes)
-	async reportBuyHealRefuseRes(context: PacketContext, _packet: CommandReportBuyHealRefusePacketRes): Promise<void> {
-		await handleBuyHealRefuse(context);
-	}
-
-	@packetHandler(CommandReportBuyHealNoAlterationPacketRes)
-	async reportBuyHealNoAlterationRes(context: PacketContext, _packet: CommandReportBuyHealNoAlterationPacketRes): Promise<void> {
-		await handleBuyHealNoAlteration(context);
-	}
-
-	@packetHandler(CommandReportBuyHealCannotHealOccupiedPacketRes)
-	async reportBuyHealCannotHealOccupiedRes(context: PacketContext, _packet: CommandReportBuyHealCannotHealOccupiedPacketRes): Promise<void> {
-		await handleBuyHealCannotHealOccupied(context);
 	}
 
 	@packetHandler(CommandReportUpgradeItemRes)

@@ -26,7 +26,10 @@ import {
 import { ReactionCollectorUnlock } from "../../../../Lib/src/packets/interaction/ReactionCollectorUnlock";
 import { crowniclesInstance } from "../../app";
 import { UnlockConstants } from "../../../../Lib/src/constants/UnlockConstants";
-import { TravelTime } from "../../core/maps/TravelTime";
+import { endAlterationUnderLock } from "../../core/alterations/PlayerAlterations";
+import {
+	ALTERATION_END_CAUSES, ALTERATION_SLOTS
+} from "../../../../Lib/src/constants/AlterationConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
@@ -55,11 +58,13 @@ async function acceptUnlock(player: Player, freedPlayer: Player, response: Crown
 	let unlocked = false;
 	try {
 		await PlayerMissionsInfos.getOfPlayer(player.id);
+		await PlayerMissionsInfos.getOfPlayer(freedPlayer.id);
 		await withLockedEntities(
 			[
 				Player.lockKey(player.id),
 				Player.lockKey(freedPlayer.id),
-				PlayerMissionsInfo.lockKey(player.id)
+				PlayerMissionsInfo.lockKey(player.id),
+				PlayerMissionsInfo.lockKey(freedPlayer.id)
 			] as const,
 			async ([lockedPlayer, lockedFreedPlayer]) => {
 				// Re-validate using the freshly-locked rows
@@ -67,7 +72,14 @@ async function acceptUnlock(player: Player, freedPlayer: Player, response: Crown
 					return;
 				}
 
-				await TravelTime.removeEffect(lockedFreedPlayer, NumberChangeReason.UNLOCK);
+				// The freed player is told by a notification
+				await endAlterationUnderLock(lockedFreedPlayer, {
+					slot: ALTERATION_SLOTS.ACTIVITY,
+					cause: ALTERATION_END_CAUSES.UNLOCK,
+					reason: NumberChangeReason.UNLOCK,
+					response,
+					notify: false
+				});
 				await lockedPlayer.spendMoney({
 					amount: UnlockConstants.PRICE_FOR_UNLOCK,
 					response,

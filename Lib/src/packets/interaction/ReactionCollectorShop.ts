@@ -57,14 +57,6 @@ export class CommandShopClosed extends CrowniclesPacket {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandShopNoAlterationToHeal extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandShopHealAlterationDone extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandShopAlreadyHaveBadge extends CrowniclesPacket {
 }
 

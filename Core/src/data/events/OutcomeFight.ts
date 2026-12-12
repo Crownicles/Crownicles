@@ -91,14 +91,15 @@ async function applyFightEffectUnderLock(consequences: OutcomeFightConsequences,
 	if (!consequences.effect) {
 		return undefined;
 	}
+	const effect = Effect.getById(consequences.effect) ?? Effect.NO_EFFECT;
 	await player.setLastReportWithEffect(
 		consequences.lostTime ?? 0,
-		Effect.getById(consequences.effect) ?? Effect.NO_EFFECT,
+		effect,
 		NumberChangeReason.BIG_EVENT
 	);
 	return {
-		name: player.effectId,
-		time: player.effectDuration
+		name: effect.id,
+		time: effect.isAffection() ? effect.timeMinutes : player.effectDuration
 	};
 }
 

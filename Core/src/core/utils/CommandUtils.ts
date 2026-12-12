@@ -3,6 +3,7 @@ import {
 	CrowniclesPacket, makePacket, PacketContext, PacketLike
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { findBlockingAlteration } from "../alterations/AlterationBlocking";
 import { RightGroup } from "../../../../Lib/src/types/RightGroup";
 import { RequirementEffectPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementEffectPacket";
 import { RequirementLevelPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementLevelPacket";
@@ -154,25 +155,18 @@ export abstract class CommandUtils {
 	 * @param disallowedEffects
 	 */
 	static checkEffects(player: Player, response: CrowniclesPacket[], allowedEffects: Effect[], disallowedEffects: Effect[]): boolean {
-		const playerEffect = player.effectId === Effect.NOT_STARTED.id || player.effectRemainingTime() > 0 ? Effect.getById(player.effectId) : Effect.NO_EFFECT;
-
-		if (playerEffect && disallowedEffects.includes(playerEffect)) {
-			response.push(makePacket(RequirementEffectPacket, {
-				currentEffectId: player.effectId,
-				remainingTime: player.effectRemainingTime()
-			}));
-			return false;
+		const blocking = findBlockingAlteration(player, {
+			allowedEffects,
+			disallowedEffects
+		});
+		if (!blocking) {
+			return true;
 		}
-
-		if (allowedEffects.length !== 0 && (!playerEffect || !allowedEffects.includes(playerEffect))) {
-			response.push(makePacket(RequirementEffectPacket, {
-				currentEffectId: player.effectId,
-				remainingTime: player.effectRemainingTime()
-			}));
-			return false;
-		}
-
-		return true;
+		response.push(makePacket(RequirementEffectPacket, {
+			currentEffectId: blocking.alteration.id,
+			remainingTime: blocking.remainingTime
+		}));
+		return false;
 	}
 
 	/**

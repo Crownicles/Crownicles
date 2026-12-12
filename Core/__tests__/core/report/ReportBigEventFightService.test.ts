@@ -89,7 +89,8 @@ const pending: PendingBigEventFight = {
 	},
 	destination: {
 		newMapLink: null, allowStayInCity: false, forceStayInCity: false
-	}
+	},
+	eventStartDate: new Date(0)
 };
 
 function lockedPlayerDouble(): Record<string, unknown> {
