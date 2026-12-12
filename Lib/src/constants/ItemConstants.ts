@@ -64,7 +64,7 @@ export abstract class ItemConstants {
 		LIMITS: [
 			2,
 			2,
-			4,
+			7,
 			4
 		],
 		PRICES: [
@@ -75,7 +75,10 @@ export abstract class ItemConstants {
 			12000,
 			17000,
 			25000,
-			30000
+			30000,
+			40000,
+			50000,
+			60000
 		]
 	};
 
