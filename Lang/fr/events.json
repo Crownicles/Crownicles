@@ -3793,33 +3793,33 @@
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Le roi Aubéric donnera sa Couronne au candidat le plus méritant, et vous venez tenter votre chance. Vos voyages avancent en temps réel, même quand vous n'êtes pas là. Chaque {command:report} raconte ce qui vous est arrivé en chemin, et vos exploits vous font monter au classement. Aux Portes du château, les gardes s'écartent devant une jeune femme en manteau simple, qui vous fait signe d'approcher.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'avez ni titre ni fortune : juste des bottes usées, un sac et l'envie de vous faire un nom. Dans ce royaume, cela peut suffire. La Couronne ne passe pas de père en fils, elle revient au plus méritant, et le roi Aubéric lui-même n'était qu'un aventurier. Aux Portes de son château, les gardes s'écartent devant une jeune femme en manteau simple, qui vous fait signe d'approcher.",
     "possibilities": {
       "follow": {
         "text": "La suivre.",
         "outcomes": {
-          "0": "Vous la suivez jusqu'au poste de garde. À son signe, un garde vous remet quelques pièces pour la route. La jeune femme vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent.",
-          "1": "Vous la suivez le long de la file des candidats, jusqu'à un intendant qui vous remet quelques pièces pour la route. La jeune femme vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent."
+          "0": "Vous la suivez jusqu'au poste de garde, où l'on vous remet quelques pièces pour la route. La jeune femme vous explique que votre voyage avance en temps réel, même quand vous n'êtes pas là, et vous conseille d'ouvrir {command:missions} pour vos premiers jetons. Le bouton **Avancer** de {command:report} vous mènera alors plus vite au roi, qui fait choisir un présent à chaque nouveau candidat.",
+          "1": "Vous la suivez le long de la file, jusqu'à un intendant qui vous remet quelques pièces pour la route. La jeune femme vous explique que votre voyage avance en temps réel, même quand vous n'êtes pas là, et vous conseille d'ouvrir {command:missions} pour vos premiers jetons. Le bouton **Avancer** de {command:report} vous mènera alors plus vite au roi, qui fait choisir un présent à chaque nouveau candidat."
         }
       },
       "askWho": {
         "text": "Lui demander qui elle est.",
         "outcomes": {
-          "0": "Vous lui demandez qui elle est. Elle répond seulement qu'elle aide les candidats à préparer leur départ, et vous tend une potion pour la route. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent.",
-          "1": "Vous lui demandez son nom. Elle ne le donne pas, mais vous tend une potion au cas où vous en auriez besoin en chemin. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent."
+          "0": "Vous lui demandez qui elle est. Elle répond seulement qu'elle aide les candidats, et vous tend une potion pour la route. Elle vous explique que votre voyage avance en temps réel, même quand vous n'êtes pas là, et vous conseille d'ouvrir {command:missions} pour vos premiers jetons. Le bouton **Avancer** de {command:report} vous mènera alors plus vite au roi, qui fait choisir un présent à chaque nouveau candidat.",
+          "1": "Vous lui demandez son nom. Elle ne le donne pas, mais vous tend une potion pour la route. Elle vous explique que votre voyage avance en temps réel, même quand vous n'êtes pas là, et vous conseille d'ouvrir {command:missions} pour vos premiers jetons. Le bouton **Avancer** de {command:report} vous mènera alors plus vite au roi, qui fait choisir un présent à chaque nouveau candidat."
         }
       },
       "observe": {
         "text": "Observer les alentours.",
         "outcomes": {
-          "0": "Vous regardez les candidats venus de tout le royaume. Un vieux candidat vous offre un objet dont il n'a plus l'usage, et la jeune femme vous rejoint. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent.",
-          "1": "Vous observez les candidats, les uns en armure, les autres en sabots. Un marchand ambulant vous offre un petit objet en espérant vous revoir une fois riche, et la jeune femme vous rejoint. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent."
+          "0": "Vous regardez les candidats venus de tout le royaume. L'un d'eux vous offre un objet dont il n'a plus l'usage, et la jeune femme vous rejoint. Elle vous explique que votre voyage avance en temps réel, même quand vous n'êtes pas là, et vous conseille d'ouvrir {command:missions} pour vos premiers jetons. Le bouton **Avancer** de {command:report} vous mènera alors plus vite au roi, qui fait choisir un présent à chaque nouveau candidat.",
+          "1": "Vous observez les candidats, les uns en armure, les autres en sabots. Un marchand ambulant vous offre un petit objet, et la jeune femme vous rejoint. Elle vous explique que votre voyage avance en temps réel, même quand vous n'êtes pas là, et vous conseille d'ouvrir {command:missions} pour vos premiers jetons. Le bouton **Avancer** de {command:report} vous mènera alors plus vite au roi, qui fait choisir un présent à chaque nouveau candidat."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous hésitez au milieu de la foule des candidats, et la jeune femme finit par venir vous chercher. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent.",
-          "1": "Vous restez à contempler l'épaisse muraille, qui semble pouvoir résister à toutes les attaques. La jeune femme vous tire de votre rêverie. Elle vous conseille d'ouvrir d'abord {command:missions} : vos premières missions rapportent des jetons. Le bouton **Avancer** de {command:report} les dépense pour arriver plus vite à la Salle de réception, où le roi vous laissera choisir un présent."
+          "0": "Vous hésitez au milieu de la foule des candidats, et la jeune femme finit par venir vous chercher. Elle vous explique que votre voyage avance en temps réel, même quand vous n'êtes pas là, et vous conseille d'ouvrir {command:missions} pour vos premiers jetons. Le bouton **Avancer** de {command:report} vous mènera alors plus vite au roi, qui fait choisir un présent à chaque nouveau candidat.",
+          "1": "Vous restez à contempler l'épaisse muraille du château, et la jeune femme vous tire de votre rêverie. Elle vous explique que votre voyage avance en temps réel, même quand vous n'êtes pas là, et vous conseille d'ouvrir {command:missions} pour vos premiers jetons. Le bouton **Avancer** de {command:report} vous mènera alors plus vite au roi, qui fait choisir un présent à chaque nouveau candidat."
         }
       }
     }
