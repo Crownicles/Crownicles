@@ -89,6 +89,15 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportApartmentClaimRentTooLowRes", {
 		...APARTMENT, currentRent: 10, minRequired: 50
 	}, ["**10", "au moins **50"]],
+	["CommandReportNotaryDebtRepaidRes", {
+		repaid: 600, debt: 0
+	}, ["dette remboursée", "**600**", "de nouveau à vous"]],
+	["CommandReportNotaryDebtRepaidRes", {
+		repaid: 300, debt: 700
+	}, ["en partie remboursée", "**300**", "**700**"]],
+	["CommandReportNotaryDebtRepaidRes", {
+		repaid: 0, debt: 700
+	}, ["n'encaisse rien", "**700**"]],
 	["CommandReportApartmentAlreadyOwnedRes", APARTMENT, ["déjà un logis dans **Boug-Coton**"]],
 	["CommandReportApartmentRequiresHomeRes", APARTMENT, ["demeure officielle", "**Boug-Coton**"]],
 	["CommandReportUseTokensAcceptPacketRes", {
@@ -170,7 +179,10 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	}, ["Lien avec votre familier : **renforcé", "Karma : **amélioré"]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, petLove: -4, karma: -10
-	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé"]]
+	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé"]],
+	["CommandReportBigEventFightResultRes", {
+		eventId: 11, possibilityId: "followHint", outcomeId: "8", monsterId: "bandit", won: false, money: 0, health: -20, experience: 0, lostScore: 180
+	}, ["Points perdus avec le K.O. : **180"]]
 ];
 
 /**

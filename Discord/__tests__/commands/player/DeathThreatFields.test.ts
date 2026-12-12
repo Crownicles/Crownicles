@@ -15,6 +15,14 @@ import { ReactionCollectorCityData } from "../../../../Lib/src/packets/interacti
 import { HEALTH_ALERTS } from "../../../../Lib/src/constants/RespawnConstants";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { LANGUAGE } from "../../../../Lib/src/Language";
+import {
+	addNotaryDebtSection, handleNotaryRepayDebt
+} from "../../../src/commands/player/report/cityMenu/NotaryDebtSection";
+import { ReportCityMenuIds } from "../../../src/commands/player/report/ReportCityMenuConstants";
+import { DiscordCollectorUtils } from "../../../src/utils/DiscordCollectorUtils";
+import { ContainerBuilder } from "discord.js";
+import { ReactionCollectorNotaryRepayDebtReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
+import type { CityCollectorHandlerParams } from "../../../src/commands/player/report/ReportCityMenuTypes";
 
 const CLAIRE_DE_VILLE = 23;
 
@@ -90,5 +98,48 @@ describe("shouldShowManageHomeMenu", () => {
 			debt: 300, money: 0
 		}))).toBe(true);
 		expect(shouldShowManageHomeMenu(cityData())).toBe(false);
+	});
+});
+
+describe("notary debt section", () => {
+	function render(notaryDebt?: ReactionCollectorCityData["notaryDebt"]): string {
+		const container = new ContainerBuilder();
+		addNotaryDebtSection(container, notaryDebt, LANGUAGE.FRENCH);
+		return JSON.stringify(container.toJSON());
+	}
+
+	it("offers to repay the debt with the money carried", () => {
+		const rendered = render({
+			debt: 4000, money: 1500
+		});
+
+		expect(rendered).toContain(ReportCityMenuIds.NOTARY_REPAY_DEBT);
+		expect(rendered).toMatch(/4\s000/u);
+		expect(rendered).toContain("\"disabled\":false");
+	});
+
+	it("disables the repayment of a player who carries no coin, and shows nothing without debt", () => {
+		expect(render({
+			debt: 4000, money: 0
+		})).toContain("\"disabled\":true");
+		expect(render()).toBe(JSON.stringify(new ContainerBuilder().toJSON()));
+	});
+
+	it("sends the repayment reaction to Core", async () => {
+		vi.spyOn(DiscordCollectorUtils, "deferReply").mockResolvedValue(undefined);
+		const sendReaction = vi.spyOn(DiscordCollectorUtils, "sendReaction").mockReturnValue(undefined);
+
+		// Only the fields the repayment reads: a whole handler needs a live Discord collector and nested menus
+		const params = {
+			buttonInteraction: {},
+			context: { keycloakId: "indebted" },
+			packet: {
+				reactions: [{ type: "other" }, { type: ReactionCollectorNotaryRepayDebtReaction.name }]
+			}
+		} as unknown as CityCollectorHandlerParams;
+
+		await handleNotaryRepayDebt(params);
+
+		expect(sendReaction).toHaveBeenCalledWith(params.packet, params.context, "indebted", params.buttonInteraction, 1);
 	});
 });
