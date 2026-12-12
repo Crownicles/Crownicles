@@ -2,6 +2,8 @@ import {
 	FIGHT_STARTING_STATE_OUTCOMES, FightAffections, FighterAffectionEffects, FightStartingStateOutcome
 } from "../../../../../Lib/src/types/FightAffection";
 import { rebuildFighterAffection } from "../../alterations/AffectionFight";
+import type { Fighter } from "../../fights/fighter/Fighter";
+import { LogsAlterations } from "./models/LogsAlterations";
 
 /**
  * Outcome of the starting state of the affection of a fighter, as logged with the fight
@@ -36,6 +38,53 @@ export type LoggedFighterAffection = {
  */
 export function toLoggedStartingState(affection: FighterAffectionEffects): LoggedFightStartingState {
 	return affection.startingState ? LOGGED_OUTCOMES[affection.startingState.outcome] : LOGGED_FIGHT_STARTING_STATES.NONE;
+}
+
+/**
+ * The affection columns of the result of a fight between two players
+ */
+export type LoggedFightAffectionColumns = {
+	fightInitiatorAffectionId: number | null;
+	fightInitiatorStartingState: LoggedFightStartingState | null;
+	player2AffectionId: number | null;
+	player2StartingState: LoggedFightStartingState | null;
+};
+
+/**
+ * The affection of a fighter as logged with its fight: its id in the alterations table and the outcome of its starting state
+ * @param fighter
+ */
+export async function getLoggedFighterAffection(fighter: Fighter): Promise<LoggedFighterAffection> {
+	const affection = fighter.getAffection();
+	if (!affection) {
+		return {
+			affectionId: null,
+			startingState: null
+		};
+	}
+	const [loggedAlteration] = await LogsAlterations.findOrCreate({
+		where: { alteration: affection.affectionId }
+	});
+	return {
+		affectionId: loggedAlteration.id,
+		startingState: toLoggedStartingState(affection)
+	};
+}
+
+/**
+ * The affections of the two fighters of a fight between players, as logged with its result
+ * @param fightInitiator
+ * @param player2
+ */
+export async function getLoggedFightAffectionColumns(fightInitiator: Fighter, player2: Fighter): Promise<LoggedFightAffectionColumns> {
+	const fightInitiatorAffection = await getLoggedFighterAffection(fightInitiator);
+	const player2Affection = await getLoggedFighterAffection(player2);
+	return {
+		fightInitiatorAffectionId: fightInitiatorAffection.affectionId,
+		fightInitiatorStartingState: fightInitiatorAffection.startingState,
+		player2AffectionId: player2Affection.affectionId,
+		player2StartingState: player2Affection.startingState
+	};
 }
 
 function fromLoggedStartingState(logged: LoggedFightStartingState | null): FightStartingStateOutcome | null {

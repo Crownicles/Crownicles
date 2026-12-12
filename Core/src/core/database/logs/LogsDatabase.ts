@@ -4,6 +4,7 @@ import { LogsPlayersMoney } from "./models/LogsPlayersMoney";
 import { LogsPlayers } from "./models/LogsPlayers";
 import { findOrCreateLogsPlayer } from "./LogsPlayerResolver";
 import { findOrCreateLogsGuild } from "./LogsGuildResolver";
+import { findOrCreateLogsPetEntity } from "./LogsPetEntityResolver";
 import { LogsPlayersHealth } from "./models/LogsPlayersHealth";
 import { LogsPlayersExperience } from "./models/LogsPlayersExperience";
 import {
@@ -48,9 +49,7 @@ import { LogsItemSellsWeapon } from "./models/LogsItemsSellsWeapon";
 import { LogsPlayersTimewarps } from "./models/LogsPlayersTimewarps";
 import PetEntity from "../game/models/PetEntity";
 import { LogsPetsNicknames } from "./models/LogsPetsNicknames";
-import { LogsPetEntities } from "./models/LogsPetEntities";
 import { Guild } from "../game/models/Guild";
-import { LogsGuilds } from "./models/LogsGuilds";
 import {
 	Player, Players
 } from "../game/models/Player";
@@ -69,8 +68,6 @@ import { LogsGuildsEldersRemoves } from "./models/LogsGuildsEldersRemoves";
 import { LogsGuildsChiefsChanges } from "./models/LogsGuildsChiefsChanges";
 import { LogsPetsFrees } from "./models/LogsPetsFrees";
 import { LogsFightsResults } from "./models/LogsFightsResults";
-import { LogsFightsActionsUsed } from "./models/LogsFightsActionsUsed";
-import { LogsFightsActions } from "./models/LogsFightsActions";
 import { LogsGuildsCreations } from "./models/LogsGuildCreations";
 import { LogsGuildsJoins } from "./models/LogsGuildJoins";
 import { LogsGuildsExperiences } from "./models/LogsGuildsExperiences";
@@ -86,9 +83,7 @@ import { LogsPlayersDailies } from "./models/LogsPlayersDailies";
 import {
 	NumberChangeReason, ShopItemType
 } from "../../../../../Lib/src/constants/LogsConstants";
-import {
-	dateToLogs, getDateLogs
-} from "../../../../../Lib/src/utils/TimeUtils";
+import { getDateLogs } from "../../../../../Lib/src/utils/TimeUtils";
 import { LogsPlayersGloryPoints } from "./models/LogsPlayersGloryPoints";
 import { LogsPlayers15BestSeason } from "./models/LogsPlayers15BestSeason";
 import { LogsSeasonEnd } from "./models/LogsSeasonEnd";
@@ -98,7 +93,6 @@ import { LogsGuildsPoints } from "./models/LogsGuildsPoints";
 import {
 	LogsPveFightsResults, PVE_FIGHT_WINNER
 } from "./models/LogsPveFightsResults";
-import { LogsPveFightsActionsUsed } from "./models/LogsPveFightsActionsUsed";
 import { LogsPlayersRage } from "./models/LogsPlayersRage";
 import { GenericItem } from "../../../data/GenericItem";
 import { MapLink } from "../../../data/MapLink";
@@ -107,10 +101,12 @@ import { PlayerFighter } from "../../fights/fighter/PlayerFighter";
 import { PlayerBaseFighter } from "../../fights/fighter/PlayerBaseFighter";
 import { MonsterFighter } from "../../fights/fighter/MonsterFighter";
 import type { KingGuardFighter } from "../../fights/fighter/KingGuardFighter";
-import type { Fighter } from "../../fights/fighter/Fighter";
 import {
-	LoggedFighterAffection, toLoggedStartingState
+	getLoggedFightAffectionColumns, getLoggedFighterAffection
 } from "./LogsFightAffections";
+import {
+	logPveFightActionsUsed, logPvpFightActionsUsed
+} from "./LogsFightActionsLogger";
 import type { KingGuardRatingChange } from "../../fights/kingGuards/KingGuardRating";
 import {
 	KING_GUARD_FIGHT_WINNER, LogsKingGuardFightsResults
@@ -227,20 +223,9 @@ export interface LoggedBigEventOutcome {
 	introVariant?: string;
 }
 import { LogsPlayersKarma } from "./models/LogsPlayersKarma";
-import { LogsRespawns } from "./models/LogsRespawns";
-import { LogsDebtRepayments } from "./models/LogsDebtRepayments";
-
-/**
- * What a /respawn cost the player: the score lost and the repair bill, paid with the money carried or as a debt
- */
-export type RespawnLogParams = {
-	lostScore: number;
-	repairBill: number;
-	paidMoney: number;
-	debtAdded: number;
-	debtErased: number;
-	debt: number;
-};
+import {
+	LogsDeathLogger, RespawnLogParams
+} from "./LogsDeathLogger";
 
 /**
  * This class is used to log all the changes in the game database
@@ -251,6 +236,8 @@ export class LogsDatabase extends Database {
 	private readonly blessingLogger = new LogsBlessingLogger();
 
 	private readonly cityLogger = new LogsCityLogger();
+
+	private readonly deathLogger = new LogsDeathLogger();
 
 	constructor() {
 		super(getDatabaseConfiguration(botConfig, "logs", DatabaseConstants.POOLS.LOGS), `${__dirname}/models`, `${__dirname}/migrations`);
@@ -389,7 +376,7 @@ export class LogsDatabase extends Database {
 	 * @param keycloakId
 	 */
 	public static async logPetFree(freedPet: PetEntity, keycloakId?: string): Promise<void> {
-		const logPetEntity = await LogsDatabase.findOrCreatePetEntity(freedPet);
+		const logPetEntity = await findOrCreateLogsPetEntity(freedPet);
 		const player = keycloakId ? await LogsDatabase.findOrCreatePlayer(keycloakId) : null;
 		await LogsPetsFrees.create({
 			playerId: player?.id ?? null,
@@ -406,7 +393,7 @@ export class LogsDatabase extends Database {
 	 * @param price
 	 */
 	public static async logPetSell(soldPet: PetEntity, sellerId: string, buyerId: string, price: number): Promise<void> {
-		const logPetEntity = await LogsDatabase.findOrCreatePetEntity(soldPet);
+		const logPetEntity = await findOrCreateLogsPetEntity(soldPet);
 		const seller = await LogsDatabase.findOrCreatePlayer(sellerId);
 		const buyer = await LogsDatabase.findOrCreatePlayer(buyerId);
 		if (!seller || !buyer) {
@@ -427,7 +414,7 @@ export class LogsDatabase extends Database {
 	 * @param leftKeycloakId
 	 */
 	public static async logGuildLeave(guild: Guild | GuildLikeType, leftKeycloakId: string): Promise<void> {
-		const logGuild = await LogsDatabase.findOrCreateGuild(guild);
+		const logGuild = await findOrCreateLogsGuild(guild);
 		const leftPlayer = await LogsDatabase.findOrCreatePlayer(leftKeycloakId);
 		if (!leftPlayer) {
 			return;
@@ -458,7 +445,7 @@ export class LogsDatabase extends Database {
 		if (!creator) {
 			return;
 		}
-		const guildInstance = await LogsDatabase.findOrCreateGuild(guild);
+		const guildInstance = await findOrCreateLogsGuild(guild);
 		await LogsGuildsCreations.create({
 			guildId: guildInstance.id,
 			creatorId: creator.id,
@@ -473,7 +460,7 @@ export class LogsDatabase extends Database {
 	 * @param inviterKeycloakId
 	 */
 	public static async logGuildJoin(guild: Guild, joinedKeycloakId: string, inviterKeycloakId: string): Promise<void> {
-		const logGuild = await LogsDatabase.findOrCreateGuild(guild);
+		const logGuild = await findOrCreateLogsGuild(guild);
 		const joiningPlayer = await LogsDatabase.findOrCreatePlayer(joinedKeycloakId);
 		const invitingPlayer = await LogsDatabase.findOrCreatePlayer(inviterKeycloakId);
 		if (!joiningPlayer || !invitingPlayer) {
@@ -485,27 +472,6 @@ export class LogsDatabase extends Database {
 			addedId: joiningPlayer.id,
 			date: getDateLogs()
 		});
-	}
-
-	/**
-	 * Find or create a pet entity in the log database
-	 * @param petEntity
-	 */
-	private static async findOrCreatePetEntity(petEntity: PetEntity): Promise<LogsPetEntities> {
-		return (await LogsPetEntities.findOrCreate({
-			where: {
-				gameId: petEntity.id,
-				creationTimestamp: dateToLogs(petEntity.creationDate)
-			}
-		}))[0];
-	}
-
-	/**
-	 * Find or create a guild in the log database
-	 * @param guild
-	 */
-	private static async findOrCreateGuild(guild: Guild | GuildLikeType): Promise<LogsGuilds> {
-		return await findOrCreateLogsGuild(guild);
 	}
 
 	/**
@@ -801,42 +767,6 @@ export class LogsDatabase extends Database {
 	}
 
 	/**
-	 * Log a /respawn of a player, with its repair bill and the debt it leaves
-	 * @param keycloakId
-	 * @param respawn
-	 */
-	public async logRespawn(keycloakId: string, respawn: RespawnLogParams): Promise<void> {
-		const player = await LogsDatabase.findOrCreatePlayer(keycloakId);
-		if (!player) {
-			return;
-		}
-		await LogsRespawns.create({
-			playerId: player.id,
-			...respawn,
-			date: getDateLogs()
-		});
-	}
-
-	/**
-	 * Log a repayment of the debt of a player at the notary
-	 * @param keycloakId
-	 * @param amount
-	 * @param debt The debt left once repaid
-	 */
-	public async logDebtRepayment(keycloakId: string, amount: number, debt: number): Promise<void> {
-		const player = await LogsDatabase.findOrCreatePlayer(keycloakId);
-		if (!player) {
-			return;
-		}
-		await LogsDebtRepayments.create({
-			playerId: player.id,
-			amount,
-			debt,
-			date: getDateLogs()
-		});
-	}
-
-	/**
 	 * Log a new alteration of a player
 	 * @param keycloakId
 	 * @param alterationId
@@ -1105,7 +1035,7 @@ export class LogsDatabase extends Database {
 	 * @param keycloakId
 	 */
 	public async logPetNickname(petRenamed: PetEntity, keycloakId: string): Promise<void> {
-		const pet = await LogsDatabase.findOrCreatePetEntity(petRenamed);
+		const pet = await findOrCreateLogsPetEntity(petRenamed);
 		const player = await LogsDatabase.findOrCreatePlayer(keycloakId);
 		if (!player) {
 			return;
@@ -1135,7 +1065,7 @@ export class LogsDatabase extends Database {
 	 * @param guild
 	 */
 	public async logGuildKick(kickedKeycloakId: string, guild: Guild): Promise<void> {
-		const logGuild = await LogsDatabase.findOrCreateGuild(guild);
+		const logGuild = await findOrCreateLogsGuild(guild);
 		const kickedPlayer = await LogsDatabase.findOrCreatePlayer(kickedKeycloakId);
 		if (!kickedPlayer) {
 			return;
@@ -1223,7 +1153,7 @@ export class LogsDatabase extends Database {
 	 * @param rewardResult
 	 */
 	public async logGuildDaily(guild: Guild, rewardResult: string): Promise<void> {
-		const logGuild = await LogsDatabase.findOrCreateGuild(guild);
+		const logGuild = await findOrCreateLogsGuild(guild);
 		const reward = Object.values(GuildDailyConstants.REWARD_TYPES)
 			.indexOf(rewardResult);
 		await LogsGuildsDailies.create({
@@ -1240,8 +1170,8 @@ export class LogsDatabase extends Database {
 	 * @param keycloakId
 	 */
 	public async logPetTransfer(guildPet: PetEntity | null, playerPet: PetEntity | null, keycloakId: string): Promise<void> {
-		const logGuildPet = guildPet ? await LogsDatabase.findOrCreatePetEntity(guildPet) : null;
-		const logPlayerPet = playerPet ? await LogsDatabase.findOrCreatePetEntity(playerPet) : null;
+		const logGuildPet = guildPet ? await findOrCreateLogsPetEntity(guildPet) : null;
+		const logPlayerPet = playerPet ? await findOrCreateLogsPetEntity(playerPet) : null;
 		const player = await LogsDatabase.findOrCreatePlayer(keycloakId);
 		if (!player) {
 			return;
@@ -1267,7 +1197,7 @@ export class LogsDatabase extends Database {
 			creationDate: guild.creationDate,
 			chiefId: guild.chiefId
 		};
-		const logGuild = await LogsDatabase.findOrCreateGuild(guildInfo);
+		const logGuild = await findOrCreateLogsGuild(guildInfo);
 		for (const member of members) {
 			if (member.id !== guildInfo.chiefId) {
 				await LogsDatabase.logGuildLeave(guild, member.keycloakId);
@@ -1288,7 +1218,7 @@ export class LogsDatabase extends Database {
 	 * @param removedElderKeycloakId
 	 */
 	public async logGuildElderRemove(guild: Guild, removedElderKeycloakId: string): Promise<void> {
-		const logGuild = await LogsDatabase.findOrCreateGuild(guild);
+		const logGuild = await findOrCreateLogsGuild(guild);
 		const logPlayer = await LogsDatabase.findOrCreatePlayer(removedElderKeycloakId);
 		if (!logPlayer) {
 			return;
@@ -1306,7 +1236,7 @@ export class LogsDatabase extends Database {
 	 * @param newChiefKeycloakId
 	 */
 	public async logGuildChiefChange(guild: Guild, newChiefKeycloakId: string): Promise<void> {
-		const logGuild = await LogsDatabase.findOrCreateGuild(guild);
+		const logGuild = await findOrCreateLogsGuild(guild);
 		const logNewChief = await LogsDatabase.findOrCreatePlayer(newChiefKeycloakId);
 		if (!logNewChief) {
 			return;
@@ -1351,8 +1281,7 @@ export class LogsDatabase extends Database {
 		}
 
 		const winner = fight.getWinnerFighter() === fightInitiator ? 1 : 2;
-		const fightInitiatorAffection = await LogsDatabase.getLoggedAffection(fightInitiator);
-		const player2Affection = await LogsDatabase.getLoggedAffection(nonFightInitiator);
+		const affectionColumns = await getLoggedFightAffectionColumns(fightInitiator, nonFightInitiator);
 
 		// Get pet type IDs if pets exist
 		const fightInitiatorPetTypeId = fightInitiator.pet ? fightInitiator.pet.typeId : null;
@@ -1374,59 +1303,11 @@ export class LogsDatabase extends Database {
 			player2ClassId: nonFightInitiator.player.class,
 			fightInitiatorPetTypeId,
 			player2PetTypeId: nonFightInitiatorPetTypeId,
-			fightInitiatorAffectionId: fightInitiatorAffection.affectionId,
-			fightInitiatorStartingState: fightInitiatorAffection.startingState,
-			player2AffectionId: player2Affection.affectionId,
-			player2StartingState: player2Affection.startingState,
+			...affectionColumns,
 			date: getDateLogs()
 		});
-		for (const player of [fightInitiator, nonFightInitiator]) {
-			const fightActionsUsed: { [action: string]: number } = {};
-			for (const fightAction of player.fightActionsHistory) {
-				if (fightActionsUsed[fightAction.id]) {
-					fightActionsUsed[fightAction.id]++;
-				}
-				else {
-					fightActionsUsed[fightAction.id] = 1;
-				}
-			}
-			for (const [action, count] of Object.entries(fightActionsUsed)) {
-				const [fightAction] = await LogsFightsActions.findOrCreate({
-					where: {
-						name: action,
-						classId: player.player.class
-					}
-				});
-				await LogsFightsActionsUsed.create({
-					fightId: fightResult.id,
-					player: player === fightInitiator ? 1 : 2,
-					actionId: fightAction.id,
-					count
-				});
-			}
-		}
+		await logPvpFightActionsUsed(fightResult.id, fightInitiator, nonFightInitiator);
 		return fightResult.id;
-	}
-
-	/**
-	 * The affection of a fighter as logged with its fight: its id in the alterations table and the outcome of its starting state
-	 * @param fighter
-	 */
-	private static async getLoggedAffection(fighter: Fighter): Promise<LoggedFighterAffection> {
-		const affection = fighter.getAffection();
-		if (!affection) {
-			return {
-				affectionId: null,
-				startingState: null
-			};
-		}
-		const [loggedAlteration] = await LogsAlterations.findOrCreate({
-			where: { alteration: affection.affectionId }
-		});
-		return {
-			affectionId: loggedAlteration.id,
-			startingState: toLoggedStartingState(affection)
-		};
 	}
 
 	/**
@@ -1462,28 +1343,7 @@ export class LogsDatabase extends Database {
 					: winner === player ? PVE_FIGHT_WINNER.PLAYER : PVE_FIGHT_WINNER.MONSTER,
 				date: getDateLogs()
 			});
-			const fightActionsUsed: { [action: string]: number } = {};
-			for (const fightAction of player.fightActionsHistory) {
-				if (fightActionsUsed[fightAction.id]) {
-					fightActionsUsed[fightAction.id]++;
-				}
-				else {
-					fightActionsUsed[fightAction.id] = 1;
-				}
-			}
-			for (const [action, count] of Object.entries(fightActionsUsed)) {
-				const [fightAction] = await LogsFightsActions.findOrCreate({
-					where: {
-						name: action,
-						classId: player.player.class
-					}
-				});
-				await LogsPveFightsActionsUsed.create({
-					pveFightId: fightResult.id,
-					actionId: fightAction.id,
-					count
-				});
-			}
+			await logPveFightActionsUsed(fightResult.id, player);
 		}
 	}
 
@@ -1507,7 +1367,7 @@ export class LogsDatabase extends Database {
 			playerLevel: guard.playerLevel,
 			guardId: guard.guardData.id,
 			...ratingChange,
-			...await LogsDatabase.getLoggedAffection(player),
+			...await getLoggedFighterAffection(player),
 			turn: fight.turn,
 			winner: fight.isADraw()
 				? KING_GUARD_FIGHT_WINNER.DRAW
@@ -1522,7 +1382,7 @@ export class LogsDatabase extends Database {
 	 * @param reason
 	 */
 	public async logGuildExperienceChange(guild: Guild, reason: NumberChangeReason): Promise<void> {
-		const guildInstance = await LogsDatabase.findOrCreateGuild(guild);
+		const guildInstance = await findOrCreateLogsGuild(guild);
 		await LogsGuildsExperiences.create({
 			guildId: guildInstance.id,
 			experience: guild.experience,
@@ -1537,7 +1397,7 @@ export class LogsDatabase extends Database {
 	 * @param reason
 	 */
 	public async logGuildPointsChange(guild: Guild, reason: NumberChangeReason): Promise<void> {
-		const guildInstance = await LogsDatabase.findOrCreateGuild(guild);
+		const guildInstance = await findOrCreateLogsGuild(guild);
 		await LogsGuildsPoints.create({
 			guildId: guildInstance.id,
 			points: guild.score,
@@ -1556,7 +1416,7 @@ export class LogsDatabase extends Database {
 		if (!player) {
 			return;
 		}
-		const guildInstance = await LogsDatabase.findOrCreateGuild(guild);
+		const guildInstance = await findOrCreateLogsGuild(guild);
 		await LogsGuildsDescriptionChanges.create({
 			guildId: guildInstance.id,
 			playerId: player.id,
@@ -1572,7 +1432,7 @@ export class LogsDatabase extends Database {
 	 * @param keycloakId
 	 */
 	public async logPetLoveChange(petEntity: PetEntity, reason: NumberChangeReason, keycloakId: string): Promise<void> {
-		const logPet = await LogsDatabase.findOrCreatePetEntity(petEntity);
+		const logPet = await findOrCreateLogsPetEntity(petEntity);
 		const player = await LogsDatabase.findOrCreatePlayer(keycloakId);
 		if (!player) {
 			return;
@@ -1594,7 +1454,7 @@ export class LogsDatabase extends Database {
 	 * @param reason
 	 */
 	public async logGuildsFoodChanges(guild: Guild, food: number, total: number, reason: NumberChangeReason): Promise<void> {
-		const guildInstance = await LogsDatabase.findOrCreateGuild(guild);
+		const guildInstance = await findOrCreateLogsGuild(guild);
 		await LogsGuildsFoodsChanges.create({
 			guildId: guildInstance.id,
 			food,
@@ -1610,8 +1470,8 @@ export class LogsDatabase extends Database {
 	 * @param petEntity
 	 */
 	public async logGuildNewPet(guild: Guild, petEntity: PetEntity): Promise<void> {
-		const petEntityInstance = await LogsDatabase.findOrCreatePetEntity(petEntity);
-		const guildInstance = await LogsDatabase.findOrCreateGuild(guild);
+		const petEntityInstance = await findOrCreateLogsPetEntity(petEntity);
+		const guildInstance = await findOrCreateLogsGuild(guild);
 		await LogsGuildsNewPets.create({
 			guildId: guildInstance.id,
 			petId: petEntityInstance.id,
@@ -1625,7 +1485,7 @@ export class LogsDatabase extends Database {
 	 * @param petEntity
 	 */
 	public async logPlayerNewPet(keycloakId: string, petEntity: PetEntity): Promise<void> {
-		const petEntityInstance = await LogsDatabase.findOrCreatePetEntity(petEntity);
+		const petEntityInstance = await findOrCreateLogsPetEntity(petEntity);
 		const playerInstance = await LogsDatabase.findOrCreatePlayer(keycloakId);
 		if (!playerInstance) {
 			return;
@@ -1643,7 +1503,7 @@ export class LogsDatabase extends Database {
 	 * @param addedPlayerId
 	 */
 	public async logGuildElderAdd(guild: Guild, addedPlayerId: string): Promise<void> {
-		const logGuild = await LogsDatabase.findOrCreateGuild(guild);
+		const logGuild = await findOrCreateLogsGuild(guild);
 		const player = await LogsDatabase.findOrCreatePlayer(addedPlayerId);
 		if (!player) {
 			return;
@@ -1660,7 +1520,7 @@ export class LogsDatabase extends Database {
 	 * @param guild
 	 */
 	public async logGuildLevelUp(guild: Guild): Promise<void> {
-		const guildInstance = await LogsDatabase.findOrCreateGuild(guild);
+		const guildInstance = await findOrCreateLogsGuild(guild);
 		await LogsGuildsLevels.create({
 			guildId: guildInstance.id,
 			level: guild.level,
@@ -1979,5 +1839,15 @@ export class LogsDatabase extends Database {
 	/** Log a passive city visit (entry, exit, opened-menus bitmask) */
 	public logCityVisit(params: CityVisitLogParams): Promise<void> {
 		return this.cityLogger.logCityVisit(params);
+	}
+
+	/** Log a /respawn of a player, with its repair bill and the debt it leaves */
+	public logRespawn(keycloakId: string, respawn: RespawnLogParams): Promise<void> {
+		return this.deathLogger.logRespawn(keycloakId, respawn);
+	}
+
+	/** Log a repayment of the debt of a player at the notary, with the debt left once repaid */
+	public logDebtRepayment(keycloakId: string, amount: number, debt: number): Promise<void> {
+		return this.deathLogger.logDebtRepayment(keycloakId, amount, debt);
 	}
 }
