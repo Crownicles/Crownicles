@@ -1,6 +1,6 @@
 {
   "possibilities": {
-    "touchWall": {
+    "keepPackage": {
       "outcomes": {
         "0": {
           "randomItem": {
@@ -22,7 +22,7 @@
         }
       }
     },
-    "questionGuards": {
+    "lookInside": {
       "outcomes": {
         "0": {
           "money": 100
@@ -32,7 +32,7 @@
         }
       }
     },
-    "talkToWoman": {
+    "followHer": {
       "outcomes": {
         "0": {
           "randomItem": {
