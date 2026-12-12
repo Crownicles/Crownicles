@@ -102,6 +102,7 @@ export default class CommandRequirementHandlers {
 		if (!interaction) {
 			return;
 		}
+
 		// The exits act for the author of the command: another player refused while answering it (the buyer of a pet) gets none
 		const clickUser = MessagesUtils.getClickUser(context);
 		const exitsRow = !clickUser || clickUser.id === context.discord?.user ? buildExitButtonsRow(packet.exits, lng) : null;
