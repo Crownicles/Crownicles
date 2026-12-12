@@ -1,6 +1,6 @@
 {
   "possibilities": {
-    "standGround": {
+    "showEnvelope": {
       "outcomes": {
         "0": {
           "money": 100
@@ -10,7 +10,7 @@
         }
       }
     },
-    "tameGoose": {
+    "backlight": {
       "outcomes": {
         "0": {
           "randomItem": {
@@ -32,7 +32,7 @@
         }
       }
     },
-    "hideBehind": {
+    "askHelp": {
       "outcomes": {
         "0": {
           "randomItem": {

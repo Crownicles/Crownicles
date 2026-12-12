@@ -3793,33 +3793,33 @@
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Votre premier adversaire vous attaque aux Portes du château, et c'est une oie. Elle siffle et vous pince le mollet dès que vous faites un pas vers l'entrée. Les gardes rient trop pour intervenir. Près d'eux, la jeune femme qui accueille les nouveaux venus se retient de rire, elle aussi.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'aviez jamais quitté votre village quand une lettre du roi est arrivée, vous invitant à son château. Aux Portes, le garde la déplie : la pluie de la route a effacé votre nom, et il ne laisse pas passer un inconnu. La jeune femme qui accueille les nouveaux venus s'approche.",
     "possibilities": {
-      "standGround": {
-        "text": "Tenir tête à l'oie.",
+      "showEnvelope": {
+        "text": "Montrer l'enveloppe.",
         "outcomes": {
-          "0": "Vous ouvrez grand les bras et avancez d'un pas : l'oie recule en protestant. Le seul garde qui avait parié sur vous partage ses gains avec vous, et la jeune femme vous fait signe d'entrer.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
-          "1": "Vous refusez de reculer, et l'oie aussi. Ce face-à-face amuse tant les gardes qu'ils vous lancent quelques pièces. L'oie finit par se lasser, et la jeune femme vient vous accueillir en souriant.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
+          "0": "Vous retrouvez l'enveloppe au fond de votre sac, restée au sec : votre nom y est bien lisible. Le garde s'écarte et vous compte quelques pièces, car le roi paie la route de ses invités.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
+          "1": "Sur l'enveloppe aussi, votre nom a coulé, mais celui de votre village se lit encore. Le garde vous demande votre nom et le trouve sur sa liste, en face de votre village. Il s'écarte et vous compte quelques pièces : le roi paie la route de ses invités.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
         }
       },
-      "tameGoose": {
-        "text": "Amadouer l'oie.",
+      "backlight": {
+        "text": "Tenir la lettre à contre-jour.",
         "outcomes": {
-          "0": "Vous lancez un bout de pain loin de l'entrée, et l'oie s'y précipite. Derrière vous, un candidat qui n'osait pas passer vous remercie d'un petit objet. La jeune femme approuve d'un signe de tête.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
-          "1": "Vous tendez un bout de pain à l'oie, qui s'écarte pour le manger. Vous voyez enfin ce qu'elle défendait : un petit objet, qu'elle gardait comme un œuf. La jeune femme vous le laisse, car personne ne vient jamais réclamer ce que l'oie garde.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
+          "0": "Vous tenez la lettre à contre-jour, et votre nom réapparaît, marqué par la plume. Le garde s'écarte. Derrière vous, un invité dont la lettre a pris la même pluie vous offre un petit objet pour l'astuce.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
+          "1": "Vous levez la lettre face au soleil : votre nom réapparaît, marqué par la plume. Le garde essaie aussitôt l'astuce sur une autre lettre trempée, puis vous offre un petit objet pour vous remercier et vous laisse passer.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
         }
       },
-      "hideBehind": {
-        "text": "Se cacher derrière la jeune femme.",
+      "askHelp": {
+        "text": "Demander de l'aide à la jeune femme.",
         "outcomes": {
-          "0": "Vous passez vite derrière la jeune femme. Elle chasse l'oie d'un simple claquement de mains, puis vous tend une potion pour la route, sans un mot sur votre courage.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
-          "1": "Vous vous cachez derrière la jeune femme. Elle esquive la charge de l'oie d'un pas de côté, et c'est vous qui êtes pincé. Confuse, elle vous tend une potion pour se faire pardonner.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
+          "0": "La jeune femme vous demande votre nom et le retrouve sur la liste des invités. Elle fait signe au garde, puis vous tend une potion : vous grelottez encore de la pluie.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
+          "1": "La jeune femme retourne la lettre : l'encre a traversé le papier, et votre nom se lit au dos, à l'envers. Elle le montre au garde et vous tend une potion en vous voyant grelotter.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous restez figé sur place. L'oie vous tourne autour, puis part pincer le candidat suivant. La jeune femme vous fait signe d'avancer en retenant un rire.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
-          "1": "Vous marchez droit vers les Portes, la tête haute, comme si de rien n'était. L'oie vous pince à chaque pas jusqu'au seuil, où la jeune femme vous accueille sans réussir à garder son sérieux.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
+          "0": "Vous restez planté devant le garde, la lettre à la main, et la file proteste derrière vous. La jeune femme vous demande votre nom, le retrouve sur sa liste et vous fait entrer.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
+          "1": "Dépité, vous vous adossez à la muraille. La jeune femme vient voir votre lettre, vous demande votre nom et le retrouve sur sa liste. Elle fait signe au garde de vous laisser passer.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
         }
       }
     }
