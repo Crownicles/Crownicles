@@ -268,6 +268,9 @@ export class Player extends Model {
 	/** Health already lost to the spread health loss of the affection */
 	declare affectionHealthLost: number;
 
+	/** When the hungry character last ate the ration meant for their pet: only the first ration of a hunger is eaten */
+	declare rationEatenAt: Date | null;
+
 	declare mapLinkId: number;
 
 	declare startTravelDate: Date;
@@ -2327,6 +2330,11 @@ export function initModel(sequelize: Sequelize): void {
 			type: DataTypes.INTEGER,
 			allowNull: false,
 			defaultValue: 0
+		},
+		rationEatenAt: {
+			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
 		},
 		mapLinkId: { type: DataTypes.INTEGER },
 		startTravelDate: {

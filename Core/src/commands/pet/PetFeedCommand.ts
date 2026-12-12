@@ -14,6 +14,7 @@ import {
 	CommandPetFeedNotHungryErrorPacket,
 	CommandPetFeedPacketReq,
 	CommandPetFeedPetOnExpeditionErrorPacket,
+	CommandPetFeedRationEatenPacket,
 	CommandPetFeedResult,
 	CommandPetFeedSituationChangedErrorPacket,
 	CommandPetFeedSuccessPacket
@@ -44,10 +45,56 @@ import { PetUtils } from "../../core/utils/PetUtils";
 import {
 	Locked, LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	eatPetRationUnderLock, eatsPetRation
+} from "../../core/alterations/HungryRation";
 
 type GuildFeedReason = "OK" | "petChanged" | "storageEmpty";
 
 type CandyFeedReason = "OK" | "petChanged" | "noMoney";
+
+/**
+ * The packet telling how the ration was eaten: by the pet, or by its hungry owner
+ */
+type FedPacket = CommandPetFeedSuccessPacket | CommandPetFeedRationEatenPacket;
+
+/**
+ * Result of a feed critical section: the packet of the ration eaten, or why the ration was not given
+ */
+type FeedOutcome<Reason extends string> =
+	| {
+		reason: "OK"; packet: FedPacket;
+	}
+	| {
+		reason: Exclude<Reason, "OK">;
+	};
+
+/**
+ * When the hungry owner eats the ration, already consumed, meant for their pet: what it did to them. Null when the
+ * pet gets it
+ */
+async function eatRationIfHungryUnderLock(
+	response: CrowniclesPacket[],
+	locked: {
+		player: Locked<Player>; pet: PetEntity;
+	},
+	food: PetFood
+): Promise<CommandPetFeedRationEatenPacket | null> {
+	const date = new Date();
+	if (!eatsPetRation(locked.player, date)) {
+		return null;
+	}
+	const eaten = await eatPetRationUnderLock(locked.player, food, {
+		response,
+		notify: true,
+		date
+	});
+	return makePacket(CommandPetFeedRationEatenPacket, {
+		pet: locked.pet.asOwnedPet(),
+		food,
+		...eaten
+	});
+}
 
 /**
  * In-lock body for the no-guild candy-feed flow. Re-validates that
@@ -61,7 +108,7 @@ async function applyLockedCandyFeed(
 		player: Player; pet: PetEntity;
 	},
 	expectedPetId: number
-): Promise<CandyFeedReason> {
+): Promise<FeedOutcome<CandyFeedReason>> {
 	const {
 		player, pet
 	} = locked;
@@ -69,10 +116,10 @@ async function applyLockedCandyFeed(
 	const candyPrice = GuildDomainConstants.SHOP_PRICES.FOOD[candyIndex];
 
 	if (player.petId !== expectedPetId) {
-		return "petChanged";
+		return { reason: "petChanged" };
 	}
 	if (player.money < candyPrice) {
-		return "noMoney";
+		return { reason: "noMoney" };
 	}
 
 	await player.spendMoney({
@@ -80,6 +127,13 @@ async function applyLockedCandyFeed(
 		amount: candyPrice,
 		reason: NumberChangeReason.PET_FEED
 	});
+
+	const rationEaten = await eatRationIfHungryUnderLock(response, locked, PetFood.CANDY);
+	if (rationEaten) {
+		return {
+			reason: "OK", packet: rationEaten
+		};
+	}
 
 	pet.hungrySince = new Date();
 	await pet.changeLovePoints({
@@ -90,7 +144,9 @@ async function applyLockedCandyFeed(
 	});
 
 	await Promise.all([pet.save(), player.save()]);
-	return "OK";
+	return {
+		reason: "OK", packet: makePacket(CommandPetFeedSuccessPacket, { result: CommandPetFeedResult.HAPPY })
+	};
 }
 
 /**
@@ -101,7 +157,7 @@ async function applyLockedCandyFeed(
  */
 type FeedResolution =
 	| {
-		ok: true; result: CommandPetFeedResult;
+		ok: true; packet: FedPacket;
 	}
 	| {
 		ok: false;
@@ -149,9 +205,7 @@ function runFeedEndCallback(
 			return;
 		}
 
-		response.push(makePacket(CommandPetFeedSuccessPacket, {
-			result: resolution.result
-		}));
+		response.push(resolution.packet);
 	};
 }
 
@@ -181,14 +235,14 @@ async function runCandyFeedUnderLock(
 				authorPet.id
 			)
 		);
-		if (outcome !== "OK") {
+		if (outcome.reason !== "OK") {
 			return {
 				ok: false,
-				errorPacket: outcome === "petChanged" ? CommandPetFeedSituationChangedErrorPacket : CommandPetFeedNoMoneyFeedErrorPacket
+				errorPacket: outcome.reason === "petChanged" ? CommandPetFeedSituationChangedErrorPacket : CommandPetFeedNoMoneyFeedErrorPacket
 			};
 		}
 		return {
-			ok: true, result: CommandPetFeedResult.HAPPY
+			ok: true, packet: outcome.packet
 		};
 	}
 	catch (error) {
@@ -239,17 +293,6 @@ function withoutGuildPetFeed(context: PacketContext, response: CrowniclesPacket[
 }
 
 /**
- * Result of the in-lock guild-feed body.
- */
-type GuildFeedOutcome =
-	| {
-		reason: "OK"; result: CommandPetFeedResult;
-	}
-	| {
-		reason: Exclude<GuildFeedReason, "OK">;
-	};
-
-/**
  * Pure helper that maps a pet/food combination to the feed-result
  * label and whether the food contributes love points. Extracted to
  * keep `applyLockedGuildFeed` cyclomatic complexity below the
@@ -293,7 +336,7 @@ async function applyLockedGuildFeed(
 	expected: {
 		petId: number; foodReaction: ReactionCollectorPetFeedWithGuildFoodReaction;
 	}
-): Promise<GuildFeedOutcome> {
+): Promise<FeedOutcome<GuildFeedReason>> {
 	const {
 		player, pet, guild
 	} = locked;
@@ -309,6 +352,14 @@ async function applyLockedGuildFeed(
 	}
 
 	guild.removeFood(foodReaction.food, 1, NumberChangeReason.PET_FEED);
+
+	const rationEaten = await eatRationIfHungryUnderLock(response, locked, foodReaction.food);
+	if (rationEaten) {
+		await guild.save();
+		return {
+			reason: "OK", packet: rationEaten
+		};
+	}
 
 	const petModel = PetDataController.instance.getById(pet.typeId);
 	const {
@@ -327,7 +378,7 @@ async function applyLockedGuildFeed(
 	pet.hungrySince = new Date();
 	await Promise.all([pet.save(), guild.save()]);
 	return {
-		reason: "OK", result
+		reason: "OK", packet: makePacket(CommandPetFeedSuccessPacket, { result })
 	};
 }
 
@@ -378,7 +429,7 @@ async function runGuildFeedUnderLock(
 			};
 		}
 		return {
-			ok: true, result: outcome.result
+			ok: true, packet: outcome.packet
 		};
 	}
 	catch (error) {

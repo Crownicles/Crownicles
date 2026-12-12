@@ -3079,7 +3079,16 @@
     "feedDescription": "Choisissez une nourriture pour **{{pet}}** :",
     "feedFoodBullet": "- **{{food}}** ({{amount, number}} / {{maxAmount, number}})",
     "cancelButton": "Annuler",
-    "feedWithoutGuildDesc": "Souhaitez-vous acheter une friandise pour {{pet}} ?\n\n{{food}} | `{{price, number}}{emote:unitValues.money}`"
+    "feedWithoutGuildDesc": "Souhaitez-vous acheter une friandise pour {{pet}} ?\n\n{{food}} | `{{price, number}}{emote:unitValues.money}`",
+    "rationEatenTitle": "{{pseudo}}, votre familier attend toujours sa ration",
+    "rationEaten": {
+      "sick_carnivorousFood": "Au moment de tendre la viande à **{{pet}}**, votre ventre gronde. Vous mordez dedans et l'engloutissez crue, sous le regard de votre familier. Peu après, votre estomac se tord.",
+      "sick_herbivorousFood": "Vous sortez la salade destinée à **{{pet}}**, mais votre ventre gronde : vous l'avalez feuille après feuille, terre comprise. Peu après, votre estomac se tord.",
+      "hungerCured": "Vous goûtez la soupe destinée à **{{pet}}**, puis vous ne pouvez plus vous arrêter et videz le bol jusqu'à la dernière goutte. Une douce chaleur se répand dans votre ventre.",
+      "stillHungry": "Vous goûtez la soupe destinée à **{{pet}}**, puis vous ne pouvez plus vous arrêter et videz le bol jusqu'à la dernière goutte. Votre ventre en réclame encore.",
+      "spatOut": "Vous croquez dans la friandise destinée à **{{pet}}** et la recrachez aussitôt. Votre familier renifle les miettes tombées au sol."
+    },
+    "rationEatenAffection": "Vous voilà {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**."
   },
   "leagueReward": {
     "errors": {

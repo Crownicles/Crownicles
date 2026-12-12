@@ -6,6 +6,8 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	CommandPetFeedPacketReq,
+	CommandPetFeedRationEatenOutcome,
+	CommandPetFeedRationEatenPacket,
 	CommandPetFeedSuccessPacket
 } from "../../../../Lib/src/packets/commands/CommandPetFeedPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -54,6 +56,41 @@ export async function handleCommandPetFeedSuccessPacket(packet: CommandPetFeedSu
 			new CrowniclesEmbed()
 				.formatAuthor(title, interaction.user)
 				.setDescription(description)
+		]
+	});
+}
+
+/**
+ * The hungry owner ate the ration meant for their pet: tell the scene, and the affection it gave them
+ * @param packet
+ * @param context
+ */
+export async function handleCommandPetFeedRationEatenPacket(packet: CommandPetFeedRationEatenPacket, context: PacketContext): Promise<void> {
+	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
+	if (!interaction) {
+		return;
+	}
+
+	const lng = context.discord!.language;
+	const scene = i18n.t(`commands:petFeed.rationEaten.${packet.outcome}`, {
+		lng,
+		pet: DisplayUtils.getOwnedPetInlineDisplay(packet.pet, lng),
+		...packet.outcome === CommandPetFeedRationEatenOutcome.SICK ? { context: packet.food } : {}
+	});
+	const affection = packet.affectionId
+		? i18n.t("commands:petFeed.rationEatenAffection", {
+			lng, affectionId: packet.affectionId
+		})
+		: null;
+
+	await MessagesUtils.editClickReply(context, {
+		embeds: [
+			new CrowniclesEmbed()
+				.formatAuthor(i18n.t("commands:petFeed.rationEatenTitle", {
+					lng,
+					pseudo: escapeUsername(interaction.user.displayName)
+				}), interaction.user)
+				.setDescription(StringUtils.joinLines([scene, affection]))
 		]
 	});
 }
