@@ -53,6 +53,14 @@ import {
 	KEYCLOAK_ID, PlayerValues, setupPlayerRowHarness, useLogsDatabase
 } from "../../database/models/PlayerRowFixture";
 
+// The sheet asks where to find the cooked remedies, which reads the inventory and the recipes: none known here
+vi.mock("../../../../src/core/alterations/CookedRemedies", async importOriginal => ({
+	...await importOriginal<typeof import("../../../../src/core/alterations/CookedRemedies")>(),
+	getCookedRemedyLocation: vi.fn((_player: unknown, remedy: string) => Promise.resolve({
+		remedy, potionId: 0, availability: "recipeUnknown"
+	}))
+}));
+
 const NOW = Date.UTC(2026, 10, 21, 12);
 const MINUTE_MS = 60_000;
 const PET_ID = 5;

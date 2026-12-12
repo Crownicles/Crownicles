@@ -13,6 +13,7 @@ import {
 } from "../../../../Lib/src/constants/AlterationConstants";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import {
 	CLS_TRANSACTION_KEY, runInChildContext
@@ -21,6 +22,14 @@ import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import {
 	PlayerValues, setupPlayerRowHarness, useLogsDatabase
 } from "../database/models/PlayerRowFixture";
+
+// The sheet asks where to find the cooked remedies, which reads the inventory and the recipes: none known here
+vi.mock("../../../src/core/alterations/CookedRemedies", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/alterations/CookedRemedies")>(),
+	getCookedRemedyLocation: vi.fn((_player: unknown, remedy: string) => Promise.resolve({
+		remedy, potionId: 0, availability: "recipeUnknown"
+	}))
+}));
 
 const NOW = Date.UTC(2026, 10, 21, 12);
 const MINUTE_MS = 60_000;
@@ -133,6 +142,9 @@ describe("wakeUpUnderLock", () => {
 				healthRecovered: healthSlept,
 				remainingAffectionId: Effect.TIRED.id
 			})
+		]);
+		expect(response.filter(packet => packet instanceof PlayerAffectionFallenPacket)).toEqual([
+			expect.objectContaining({ sheet: expect.objectContaining({ affectionId: Effect.TIRED.id }) })
 		]);
 	});
 

@@ -13,6 +13,7 @@ import { Maps } from "../maps/Maps";
 import {
 	AlterationNotice, applyAffectionUnderLock, cureAffectionUnderLock, endAlterationUnderLock
 } from "./PlayerAlterations";
+import { tellFallenAffection } from "./AffectionSheet";
 import { getNextBedAvailableAt } from "../utils/BedUtils";
 import { applyAffectionToHealthChange } from "./AffectionHealth";
 
@@ -84,6 +85,7 @@ export async function wakeUpUnderLock(player: Locked<Player>, notice: Alteration
 		reason: NumberChangeReason.FORCED_WAKE,
 		duration: tiredness
 	});
+	await tellFallenAffection(player, Effect.TIRED, notice.response);
 	await endAlterationUnderLock(player, {
 		...notice,
 		date,
@@ -195,6 +197,7 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 		reason: NumberChangeReason.SET_OFF,
 		duration: slowness
 	});
+	await tellFallenAffection(player, Effect.SLOW, notice.response);
 	return {
 		healthLost: -healthChange.applied,
 		after: affectionAfterExit(player, affection)
