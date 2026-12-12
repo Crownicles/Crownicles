@@ -39,7 +39,7 @@ export abstract class OnboardingConstants {
 		drinkPotion: "findPotion"
 	};
 
-	/** Experience a single report may give while the player travels inside the king's castle, before the road to a first city. */
+	/** Experience a single report may give on the newcomer's way through the king's castle, before the road to a first city. */
 	static readonly KING_CASTLE_MAX_REPORT_EXPERIENCE = 15;
 
 	/** Small events kept off the road of a newcomer: empty stops, severe setbacks, and later mechanics. */

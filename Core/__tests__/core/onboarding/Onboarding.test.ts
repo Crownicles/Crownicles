@@ -15,10 +15,16 @@ import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants
 import { hidesTokenOffer } from "../../../src/core/onboarding/OnboardingTokens";
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import Player from "../../../src/core/database/game/models/Player";
-import { MapLocation } from "../../../src/data/MapLocation";
 
-function headingTo(attribute: string | null): Player {
-	return { getDestination: (): MapLocation | null => (attribute === null ? null : { attribute } as MapLocation) } as Player;
+const {
+	CASTLE_ENTRANCE, RECEPTION_ROOM, ROAD_TO_THE_KING_CASTLE, CLAIRE_DE_VILLE
+} = MapConstants.LOCATIONS_IDS;
+
+function travelling(startMap: number | null, endMap: number | null): Player {
+	return {
+		getPreviousMapId: (): number | null => startMap,
+		getDestinationId: (): number | null => endMap
+	} as Player;
 }
 
 function atPosition(campaignProgression: number): PlayerMissionsInfo {
@@ -48,11 +54,14 @@ describe("onboarding", () => {
 	});
 
 	it("never leads a newcomer to the token merchant in the king's castle, only to tokens they can spend", () => {
-		const inCastle = headingTo(MapConstants.MAP_ATTRIBUTES.KING_CASTLE);
+		const inCastle = travelling(CASTLE_ENTRANCE, RECEPTION_ROOM);
 		expect(hidesTokenOffer(inCastle, false)).toBe(true);
 		expect(hidesTokenOffer(inCastle, true)).toBe(false);
-		expect(hidesTokenOffer(headingTo(MapConstants.MAP_ATTRIBUTES.CONTINENT1), false)).toBe(false);
-		expect(hidesTokenOffer(headingTo(null), false)).toBe(false);
+		expect(hidesTokenOffer(travelling(ROAD_TO_THE_KING_CASTLE, CASTLE_ENTRANCE), false)).toBe(true);
+		expect(hidesTokenOffer(travelling(RECEPTION_ROOM, CLAIRE_DE_VILLE), false)).toBe(false);
+		expect(hidesTokenOffer(travelling(null, null), false)).toBe(false);
+		// The guests of the winter feast ride straight to the reception room, past the gates
+		expect(hidesTokenOffer(travelling(ROAD_TO_THE_KING_CASTLE, RECEPTION_ROOM), false)).toBe(false);
 	});
 
 	it("is over once the class is chosen, and for a completed campaign", () => {
