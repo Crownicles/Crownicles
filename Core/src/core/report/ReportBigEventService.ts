@@ -41,7 +41,7 @@ import {
 } from "../../../../Lib/src/utils/TimeUtils";
 import { chooseDestination } from "./ReportDestinationService";
 import {
-	PendingBigEventFight, startBigEventFight
+	BigEventFightDestination, PendingBigEventFight, startBigEventFight
 } from "./ReportBigEventFightService";
 import {
 	Locked, LockedRowNotFoundError, withLockedEntities
@@ -297,6 +297,87 @@ function keepTimeGainForTheTripUnderLock(
 }
 
 /**
+ * Everything the outcome of a big event needs to be applied under the lock of the player
+ */
+type BigEventOutcomeContext = {
+	event: BigEvent;
+	possibility: PossibilityEntry;
+	randomOutcome: PossibilityOutcomeEntry;
+	time: number;
+	pet: Locked<PetEntity> | null;
+	nextIntroVariant: string | undefined;
+	eventStartDate: Date;
+	randomChoiceAffectionId?: string;
+};
+
+/**
+ * What the outcome left the player with: whether it died, where it goes next and the score of the fight to come
+ */
+type OutcomeAftermath = {
+	isDead: boolean;
+	destination: BigEventFightDestination;
+	scoreAfterFight: number;
+};
+
+/**
+ * The fight the outcome triggers, if the player survived the outcome
+ * @param outcomeContext
+ * @param aftermath
+ */
+function buildPendingFight(outcomeContext: BigEventOutcomeContext, aftermath: OutcomeAftermath): PendingBigEventFight | null {
+	const {
+		event, possibility, randomOutcome, eventStartDate
+	} = outcomeContext;
+	return randomOutcome[1].fight && !aftermath.isDead
+		? {
+			eventId: event.id,
+			possibilityId: possibility[0],
+			outcomeId: randomOutcome[0],
+			fight: randomOutcome[1].fight,
+			destination: aftermath.destination,
+			eventStartDate,
+			score: aftermath.scoreAfterFight
+		}
+		: null;
+}
+
+/**
+ * Without a fight, the event ends with its outcome and the player goes on to its destination
+ * @param lockedPlayer
+ * @param ending
+ * @param context
+ * @param response
+ */
+async function endEventWithoutFightUnderLock(
+	lockedPlayer: Locked<Player>,
+	ending: OutcomeAftermath & Pick<BigEventOutcomeContext, "eventStartDate">,
+	context: PacketContext,
+	response: CrowniclesPacket[]
+): Promise<void> {
+	const {
+		isDead, destination, eventStartDate
+	} = ending;
+	if (!isDead) {
+		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
+			response,
+			notify: true
+		});
+	}
+
+	/*
+	 * If the player is dead but a forced map link is provided, teleport them there.
+	 * Otherwise, only choose destination if player is alive.
+	 */
+	if (destination.newMapLink || !isDead) {
+		await chooseDestination(context, lockedPlayer, destination.newMapLink, response, {
+			mainPacket: false,
+			allowStayInCity: destination.allowStayInCity,
+			forceStayInCity: destination.forceStayInCity
+		});
+	}
+}
+
+/**
  * Body of the critical section: apply the outcome, persist the player,
  * log only after the row is durably saved. Runs under
  * `withLockedEntities([Player, PlayerMissionsInfo])`, plus the pet when the outcome changes its love points.
@@ -304,21 +385,12 @@ function keepTimeGainForTheTripUnderLock(
  */
 async function applyLockedOutcomeUnderLock(
 	lockedPlayer: Locked<Player>,
-	outcomeContext: {
-		event: BigEvent;
-		possibility: PossibilityEntry;
-		randomOutcome: PossibilityOutcomeEntry;
-		time: number;
-		pet: Locked<PetEntity> | null;
-		nextIntroVariant: string | undefined;
-		eventStartDate: Date;
-		randomChoiceAffectionId?: string;
-	},
+	outcomeContext: BigEventOutcomeContext,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<PendingBigEventFight | null> {
 	const {
-		event, possibility, randomOutcome, time, pet, nextIntroVariant, eventStartDate, randomChoiceAffectionId
+		event, possibility, randomOutcome, time, pet, nextIntroVariant, eventStartDate, ...affectionChoice
 	} = outcomeContext;
 	lockedPlayer.nextEvent = null;
 	await rememberWornEquipmentBillUnderLock(lockedPlayer);
@@ -332,49 +404,27 @@ async function applyLockedOutcomeUnderLock(
 		outcome: randomOutcome,
 		time,
 		pet,
-		...randomChoiceAffectionId ? { randomChoiceAffectionId } : {}
+		...affectionChoice
 	}, lockedPlayer, context, response);
 	await notifyQuestStepOfBigEvent(response, lockedPlayer, event.id);
 
-	const isDead = await lockedPlayer.killIfNeeded(response, NumberChangeReason.BIG_EVENT);
-
-	const destination = {
-		newMapLink,
-		allowStayInCity: randomOutcome[1].forceLeaveCity !== true,
-		forceStayInCity: randomOutcome[1].forceStayInCity ?? false
+	const aftermath: OutcomeAftermath = {
+		isDead: await lockedPlayer.killIfNeeded(response, NumberChangeReason.BIG_EVENT),
+		destination: {
+			newMapLink,
+			allowStayInCity: randomOutcome[1].forceLeaveCity !== true,
+			forceStayInCity: randomOutcome[1].forceStayInCity ?? false
+		},
+		scoreAfterFight
 	};
-	const pendingFight: PendingBigEventFight | null = randomOutcome[1].fight && !isDead
-		? {
-			eventId: event.id,
-			possibilityId: possibility[0],
-			outcomeId: randomOutcome[0],
-			fight: randomOutcome[1].fight,
-			destination,
-			eventStartDate,
-			score: scoreAfterFight
-		}
-		: null;
-
-	// Without a fight, the event ends with its outcome
-	if (!pendingFight && !isDead) {
-		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
-			response,
-			notify: true
-		});
+	const pendingFight = buildPendingFight(outcomeContext, aftermath);
+	if (!pendingFight) {
+		await endEventWithoutFightUnderLock(lockedPlayer, {
+			...aftermath,
+			eventStartDate
+		}, context, response);
 	}
-
-	/*
-	 * If the player is dead but a forced map link is provided, teleport them there.
-	 * Otherwise, only choose destination if player is alive.
-	 */
-	if (!pendingFight && (newMapLink || !isDead)) {
-		await chooseDestination(context, lockedPlayer, newMapLink, response, {
-			mainPacket: false,
-			allowStayInCity: destination.allowStayInCity,
-			forceStayInCity: destination.forceStayInCity
-		});
-	}
-	if (!isDead) {
+	if (!aftermath.isDead) {
 		keepTimeGainForTheTripUnderLock(lockedPlayer, outcomeContext);
 	}
 
@@ -414,6 +464,61 @@ async function handleLockLost(freshPlayer: Player, context: PacketContext, respo
 }
 
 /**
+ * Apply the outcome under the locks of the player, of its missions and of its pet when the outcome changes its love
+ * points. When the player vanished in between, it goes on to its next destination without the outcome
+ * @param freshPlayer
+ * @param outcome
+ * @param context
+ * @param response
+ * @returns the fight the outcome triggers, if the player survived it
+ */
+async function applyOutcomeUnderLocks(
+	freshPlayer: Player,
+	outcome: Omit<BigEventOutcomeContext, "pet">,
+	context: PacketContext,
+	response: CrowniclesPacket[]
+): Promise<PendingBigEventFight | null> {
+	/*
+	 * Ensure the PlayerMissionsInfo row exists before we acquire the lock —
+	 * `applyPossibilityOutcome` (via `applyOutcomeGems`) and the nested
+	 * `MissionsController.update` calls both rely on this row, and a missing
+	 * row would otherwise force an INSERT inside the locked transaction.
+	 */
+	await PlayerMissionsInfos.getOfPlayer(freshPlayer.id);
+
+	// The pet is locked with the player only when the outcome changes its love points
+	const pet = outcome.randomOutcome[1].petLove ? await getAvailablePetEntity(freshPlayer) : null;
+
+	try {
+		return await withLockedEntities(
+			[
+				Player.lockKey(freshPlayer.id),
+				PlayerMissionsInfo.lockKey(freshPlayer.id),
+				...pet ? [PetEntity.lockKey(pet.id)] : []
+			] as const,
+			([
+				lockedPlayer, , lockedPet
+			]) => lockedPlayer.runWithTokenCapReference(() => applyLockedOutcomeUnderLock(
+				lockedPlayer,
+				{
+					...outcome,
+					pet: lockedPet ?? null
+				},
+				context,
+				response
+			))
+		);
+	}
+	catch (e) {
+		if (!(e instanceof LockedRowNotFoundError)) {
+			throw e;
+		}
+		await handleLockLost(freshPlayer, context, response);
+		return null;
+	}
+}
+
+/**
  * @param choice
  * @param player
  * @param context
@@ -435,59 +540,24 @@ async function doPossibility(
 		BlockingUtils.unblockPlayer(freshPlayer.keycloakId, BlockingConstants.REASONS.REPORT);
 		return;
 	}
-	const drawn = drawPossibility(freshPlayer, choice);
-	const randomChoiceAffectionId = drawn.randomChoiceAffectionId;
+	const {
+		possibility: drawnPossibility, ...affectionChoice
+	} = drawPossibility(freshPlayer, choice);
 
 	// This occurrence is only logged after its outcome: the trace of the event read here is the one its intro showed
 	const traces = await event.getTraces(freshPlayer);
-	const played = await resolvePlayedPossibility(event, drawn.possibility, freshPlayer, traces);
-	const possibility = played.possibility;
+	const played = await resolvePlayedPossibility(event, drawnPossibility, freshPlayer, traces);
 	const randomOutcome = pickRandomOutcome(played, freshPlayer);
 
-	/*
-	 * Ensure the PlayerMissionsInfo row exists before we acquire the lock —
-	 * `applyPossibilityOutcome` (via `applyOutcomeGems`) and the nested
-	 * `MissionsController.update` calls both rely on this row, and a missing
-	 * row would otherwise force an INSERT inside the locked transaction.
-	 */
-	await PlayerMissionsInfos.getOfPlayer(freshPlayer.id);
-
-	// The pet is locked with the player only when the outcome changes its love points
-	const pet = randomOutcome[1].petLove ? await getAvailablePetEntity(freshPlayer) : null;
-
-	let pendingFight: PendingBigEventFight | null = null;
-	try {
-		pendingFight = await withLockedEntities(
-			[
-				Player.lockKey(freshPlayer.id),
-				PlayerMissionsInfo.lockKey(freshPlayer.id),
-				...pet ? [PetEntity.lockKey(pet.id)] : []
-			] as const,
-			([
-				lockedPlayer, , lockedPet
-			]) => lockedPlayer.runWithTokenCapReference(() => applyLockedOutcomeUnderLock(
-				lockedPlayer,
-				{
-					event,
-					possibility,
-					randomOutcome,
-					time,
-					pet: lockedPet ?? null,
-					nextIntroVariant: getIntroVariantAfterOutcome(randomOutcome[1], traces.shownIntroVariant),
-					eventStartDate,
-					...randomChoiceAffectionId ? { randomChoiceAffectionId } : {}
-				},
-				context,
-				response
-			))
-		);
-	}
-	catch (e) {
-		if (!(e instanceof LockedRowNotFoundError)) {
-			throw e;
-		}
-		await handleLockLost(freshPlayer, context, response);
-	}
+	const pendingFight = await applyOutcomeUnderLocks(freshPlayer, {
+		event,
+		possibility: played.possibility,
+		randomOutcome,
+		time,
+		nextIntroVariant: getIntroVariantAfterOutcome(randomOutcome[1], traces.shownIntroVariant),
+		eventStartDate,
+		...affectionChoice
+	}, context, response);
 	if (pendingFight) {
 		// The fight blocks the player on its own, before the report unblocks them
 		await startBigEventFight(await Players.getById(freshPlayer.id), pendingFight, context, response);
