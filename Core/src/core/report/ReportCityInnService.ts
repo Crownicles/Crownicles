@@ -1,6 +1,7 @@
 import { InventorySlots } from "../database/game/models/InventorySlot";
 import { Player } from "../database/game/models/Player";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
+import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -126,6 +127,114 @@ const INN_ROOM_USES = {
 type InnRoomUse = typeof INN_ROOM_USES[keyof typeof INN_ROOM_USES];
 
 /**
+ * A night in an inn room: it cures what a bed cures, then gives the health of the room for its price
+ * @param lockedPlayer
+ * @param reaction - The room rented
+ * @param night - When the night starts and the packets of the reaction
+ */
+async function sleepInInnRoomUnderLock(
+	lockedPlayer: Locked<Player>,
+	reaction: ReactionCollectorInnRoomReaction,
+	night: {
+		now: Date;
+		response: CrowniclesPacket[];
+	}
+): Promise<void> {
+	const {
+		now, response
+	} = night;
+
+	// The night cures before the health is recovered: a cured player recovers it in full
+	await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.BED, {
+		response,
+		notify: true
+	});
+	const healthBefore = lockedPlayer.getHealth();
+	await lockedPlayer.addHealth({
+		amount: reaction.room.health,
+		response,
+		reason: NumberChangeReason.INN_ROOM
+	});
+	await lockedPlayer.spendMoney({
+		response,
+		amount: reaction.room.price,
+		reason: NumberChangeReason.INN_ROOM
+	});
+	lockedPlayer.lastBedUsedAt = now;
+	await lockedPlayer.save();
+	response.push(makePacket(CommandReportSleepRoomRes, {
+		roomId: reaction.room.roomId,
+		health: reaction.room.health,
+		moneySpent: reaction.room.price
+	}));
+
+	const cityId = lockedPlayer.getCurrentCityId();
+	if (cityId) {
+		crowniclesInstance?.logsDatabase.logInnRoom({
+			keycloakId: lockedPlayer.keycloakId,
+			cityId,
+			innId: reaction.innId,
+			roomId: reaction.room.roomId,
+			price: reaction.room.price,
+			healthGained: reaction.room.health,
+			healthBefore
+		}).then();
+	}
+}
+
+/**
+ * Rent an inn room: refused without the money, and during the cooldown of the beds a tired player only catches up
+ * their sleep
+ * @param lockedPlayer
+ * @param reaction - The room rented
+ * @param response
+ */
+async function rentInnRoomUnderLock(
+	lockedPlayer: Locked<Player>,
+	reaction: ReactionCollectorInnRoomReaction,
+	response: CrowniclesPacket[]
+): Promise<InnRoomUse> {
+	if (reaction.room.price > lockedPlayer.money) {
+		response.push(makePacket(CommandReportNotEnoughMoneyRes, { missingMoney: reaction.room.price - lockedPlayer.money }));
+		return INN_ROOM_USES.NONE;
+	}
+
+	const now = new Date();
+	const nextBedAvailableAt = getNextBedAvailableAt(lockedPlayer.lastBedUsedAt, now);
+	if (nextBedAvailableAt !== null) {
+		const caughtUp = await catchUpSleepOrRefuseBedUnderLock(lockedPlayer, {
+			response,
+			nextBedAvailableAt,
+			reason: NumberChangeReason.INN_ROOM,
+			price: reaction.room.price
+		});
+		return caughtUp ? INN_ROOM_USES.CATCH_UP_SLEEP : INN_ROOM_USES.NONE;
+	}
+
+	await sleepInInnRoomUnderLock(lockedPlayer, reaction, {
+		now,
+		response
+	});
+	return INN_ROOM_USES.NIGHT;
+}
+
+/**
+ * The missions of a night at the inn: sleeping there counts even when only catching up the sleep, healing in a bed
+ * only for a whole night
+ * @param player
+ * @param roomUse
+ * @param response
+ */
+async function updateInnRoomMissions(player: Player, roomUse: InnRoomUse, response: CrowniclesPacket[]): Promise<void> {
+	if (roomUse !== INN_ROOM_USES.NONE) {
+		await MissionsController.update(player, response, { missionId: "sleepInInn" });
+	}
+	if (roomUse === INN_ROOM_USES.NIGHT) {
+		await MissionsController.update(player, response, { missionId: "healInBed" });
+	}
+}
+
+/**
  * Handle inn room reaction — player rents a room at an inn
  *
  * Concurrency: the read-validate-spend-save sequence on `player.money`
@@ -143,72 +252,12 @@ export async function handleInnRoomReaction(
 		return;
 	}
 
-	const roomUse = await withLockedPlayerAndMissions(player.id, async (lockedPlayer): Promise<InnRoomUse> => {
-		if (reaction.room.price > lockedPlayer.money) {
-			response.push(makePacket(CommandReportNotEnoughMoneyRes, { missingMoney: reaction.room.price - lockedPlayer.money }));
-			return INN_ROOM_USES.NONE;
-		}
-
-		const now = new Date();
-		const nextBedAvailableAt = getNextBedAvailableAt(lockedPlayer.lastBedUsedAt, now);
-		if (nextBedAvailableAt !== null) {
-			const caughtUp = await catchUpSleepOrRefuseBedUnderLock(lockedPlayer, {
-				response,
-				nextBedAvailableAt,
-				reason: NumberChangeReason.INN_ROOM,
-				price: reaction.room.price
-			});
-			return caughtUp ? INN_ROOM_USES.CATCH_UP_SLEEP : INN_ROOM_USES.NONE;
-		}
-
-		// The night cures before the health is recovered: a cured player recovers it in full
-		await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.BED, {
-			response,
-			notify: true
-		});
-		const healthBefore = lockedPlayer.getHealth();
-		await lockedPlayer.addHealth({
-			amount: reaction.room.health,
-			response,
-			reason: NumberChangeReason.INN_ROOM
-		});
-		await lockedPlayer.spendMoney({
-			response,
-			amount: reaction.room.price,
-			reason: NumberChangeReason.INN_ROOM
-		});
-		lockedPlayer.lastBedUsedAt = now;
-		await lockedPlayer.save();
-		response.push(makePacket(CommandReportSleepRoomRes, {
-			roomId: reaction.room.roomId,
-			health: reaction.room.health,
-			moneySpent: reaction.room.price
-		}));
-
-		const cityId = lockedPlayer.getCurrentCityId();
-		if (cityId) {
-			crowniclesInstance?.logsDatabase.logInnRoom({
-				keycloakId: lockedPlayer.keycloakId,
-				cityId,
-				innId: reaction.innId,
-				roomId: reaction.room.roomId,
-				price: reaction.room.price,
-				healthGained: reaction.room.health,
-				healthBefore
-			}).then();
-		}
-		return INN_ROOM_USES.NIGHT;
-	});
+	const roomUse = await withLockedPlayerAndMissions(player.id, lockedPlayer => rentInnRoomUnderLock(lockedPlayer, reaction, response));
 
 	/*
 	 * Trigger the mission updates only after the Player row lock is released:
 	 * `MissionsController.update` locks `player_missions_info` then `players`,
 	 * which would invert the already-held `players` lock and risk a deadlock.
 	 */
-	if (roomUse !== INN_ROOM_USES.NONE) {
-		await MissionsController.update(player, response, { missionId: "sleepInInn" });
-	}
-	if (roomUse === INN_ROOM_USES.NIGHT) {
-		await MissionsController.update(player, response, { missionId: "healInBed" });
-	}
+	await updateInnRoomMissions(player, roomUse, response);
 }
