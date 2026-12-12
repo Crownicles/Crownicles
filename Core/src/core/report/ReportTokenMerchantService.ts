@@ -180,6 +180,17 @@ async function giveCharity(
 }
 
 /**
+ * Gift the weekly charity to a player with no tokens and little money who did not receive it this week
+ * @returns Whether the charity answered the player
+ */
+async function tryWeeklyCharity(player: Player, response: CrowniclesPacket[]): Promise<boolean> {
+	if (!needsCharity(player) || await LogsReadRequests.getTokenCharityCountReceivedByPlayerThisWeek(player.keycloakId) > 0) {
+		return false;
+	}
+	return await giveCharity(player, response, needsCharity);
+}
+
+/**
  * Create the token merchant collector offering the purchasable bundles.
  */
 function createTokenMerchantCollector(
@@ -231,9 +242,7 @@ export async function openTokenMerchant(
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
-	if (needsCharity(player)
-		&& await LogsReadRequests.getTokenCharityCountReceivedByPlayerThisWeek(player.keycloakId) === 0
-		&& await giveCharity(player, response, needsCharity)) {
+	if (await tryWeeklyCharity(player, response)) {
 		return;
 	}
 
