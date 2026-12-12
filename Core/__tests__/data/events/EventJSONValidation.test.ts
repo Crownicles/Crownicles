@@ -4,6 +4,7 @@ import { join } from "path";
 import { MaterialType } from "../../../../Lib/src/types/MaterialType";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import { EVENT_OUTCOME_BADGES } from "../../../../Lib/src/types/Badge";
+import { BigEventConstants } from "../../../../Lib/src/constants/BigEventConstants";
 
 const materialTypes: string[] = Object.values(MaterialType);
 const enchantmentKinds = [...new Set(ItemEnchantment.getAllEnchantments().map(e => e.kind.id))];
@@ -78,6 +79,14 @@ describe("Event JSON Validation", () => {
 				expect(() => {
 					eventData = JSON.parse(content);
 				}).not.toThrow();
+			});
+
+			it("should end with an outcome any player can get, played when the chosen possibility has none left", () => {
+				const conditionKeys = ["requirements", "condition", "consumeMaterials", "useBed", "avoidPreviousMap"];
+				const endOutcomes = Object.values(eventData.possibilities?.end?.outcomes ?? {}) as Record<string, unknown>[];
+
+				expect(endOutcomes.some(outcome => conditionKeys.every(key => !outcome[key])
+					&& !((outcome.tags ?? []) as string[]).includes(BigEventConstants.MONEY_USAGE_TAG))).toBe(true);
 			});
 
 			it("should not contain deprecated petTypeId in requirements", () => {

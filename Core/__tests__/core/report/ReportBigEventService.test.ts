@@ -200,6 +200,7 @@ afterEach(() => {
 	});
 	vi.mocked(rememberWornEquipmentBillUnderLock).mockClear();
 	vi.mocked(verifyPossibilityOutcomeCondition).mockReset().mockResolvedValue(true);
+	vi.mocked(getValidOutcomesForPlayer).mockImplementation((outcomes: object) => Promise.resolve(Object.entries(outcomes)));
 	vi.mocked(withLockedEntities).mockReset();
 	vi.mocked(startBigEventFight).mockClear();
 	doubles.logBigEvent.mockClear();
@@ -397,7 +398,51 @@ describe("doRandomBigEvent", () => {
 			}));
 
 			expect(doubles.collectors[0].reactionCollector).toEqual(new ReactionCollectorBigEvent(38, [{ name: "buyCheap" }, { name: "end" }]));
+		});
+
+		it("should play the end possibility, as without an answer, when the chosen one has no outcome left once the player chose", async () => {
+			const warn = vi.spyOn(CrowniclesLogger, "warn").mockReturnValue(undefined);
+			const tollEvent = bigEvent(85, {
+				payToll: { outcomes: { 4: { requirements: { money: { max: 5000 } } } } },
+				end: { outcomes: { 0: {} } }
+			});
+			await startBigEvent(tollEvent);
+			expect(doubles.collectors[0].reactionCollector).toEqual(new ReactionCollectorBigEvent(85, [{ name: "payToll" }, { name: "end" }]));
+
+			// A guildmate's daily credits money while the player is choosing: the poor player's outcome is out of reach
+			vi.mocked(getValidOutcomesForPlayer).mockImplementation(outcomes => Promise.resolve(
+				Object.entries(outcomes).filter(([, outcome]) => !outcome.requirements)
+			));
+			const response = await choose("payToll");
+
+			expect(applyPossibilityOutcome).toHaveBeenCalledWith(expect.objectContaining({
+				possibilityName: "end", outcome: ["0", {}]
+			}), lockedRow, context, response);
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 85, "end", { id: "0" });
+			expect(warn).toHaveBeenCalledOnce();
+			expect(BlockingUtils.unblockPlayer).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);
+		});
+
+		it("should fail loudly rather than draw in an empty list when nothing is left to play", async () => {
+			vi.spyOn(CrowniclesLogger, "warn").mockReturnValue(undefined);
+			const loseEveryOutcomeOnceShown = (): void => {
+				vi.mocked(getValidOutcomesForPlayer).mockImplementation(outcomes => Promise.resolve(
+					Object.entries(outcomes).filter(([, outcome]) => !outcome.requirements)
+				));
+			};
+			const poorOnly = { requirements: { money: { max: 5000 } } };
+
+			// Without an end possibility to fall back to
+			await startBigEvent(bigEvent(85, { payToll: { outcomes: { 4: poorOnly } } }));
+			loseEveryOutcomeOnceShown();
+			await expect(choose("payToll")).rejects.toThrow("The possibility payToll has no outcome for the player 9");
+
+			// With an end possibility that lost its outcomes too, which the data of the events forbids
 			vi.mocked(getValidOutcomesForPlayer).mockImplementation((outcomes: object) => Promise.resolve(Object.entries(outcomes)));
+			await startBigEvent(bigEvent(85, { end: { outcomes: { 1: poorOnly } } }));
+			loseEveryOutcomeOnceShown();
+			await expect(choose(null)).rejects.toThrow("The possibility end has no outcome for the player 9");
+			expect(applyPossibilityOutcome).not.toHaveBeenCalled();
 		});
 
 		it("should fail loudly when the player answers with a possibility the event does not offer him", async () => {
