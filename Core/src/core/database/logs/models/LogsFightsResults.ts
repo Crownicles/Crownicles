@@ -1,6 +1,7 @@
 import {
 	DataTypes, Model, Sequelize
 } from "sequelize";
+import { LoggedFightStartingState } from "../LogsFightAffections";
 
 export class LogsFightsResults extends Model {
 	declare readonly id: number;
@@ -34,6 +35,15 @@ export class LogsFightsResults extends Model {
 	declare readonly fightInitiatorPetTypeId?: number;
 
 	declare readonly player2PetTypeId?: number;
+
+	// Affection of each fighter (id of the alterations table) and the outcome of its starting state, null without affection
+	declare readonly fightInitiatorAffectionId: number | null;
+
+	declare readonly fightInitiatorStartingState: LoggedFightStartingState | null;
+
+	declare readonly player2AffectionId: number | null;
+
+	declare readonly player2StartingState: LoggedFightStartingState | null;
 
 	declare readonly date: number;
 }
@@ -103,6 +113,22 @@ export function initModel(sequelize: Sequelize): void {
 		},
 		player2PetTypeId: {
 			type: DataTypes.INTEGER,
+			allowNull: true
+		},
+		fightInitiatorAffectionId: {
+			type: DataTypes.INTEGER,
+			allowNull: true
+		},
+		fightInitiatorStartingState: {
+			type: DataTypes.TINYINT.UNSIGNED,
+			allowNull: true
+		},
+		player2AffectionId: {
+			type: DataTypes.INTEGER,
+			allowNull: true
+		},
+		player2StartingState: {
+			type: DataTypes.TINYINT.UNSIGNED,
 			allowNull: true
 		},
 		date: {

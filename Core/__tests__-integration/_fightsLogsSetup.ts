@@ -21,6 +21,16 @@ export async function setupKingGuardFightsTable(sequelize: Sequelize): Promise<v
 		allowNull: true
 	});
 	await addKingGuardRatings({ context: sequelize.getQueryInterface() });
+
+	// Columns added by the migration 044, which also alters the ranked fights table created by the models
+	await sequelize.getQueryInterface().addColumn("king_guard_fights_results", "affectionId", {
+		type: DataTypes.INTEGER,
+		allowNull: true
+	});
+	await sequelize.getQueryInterface().addColumn("king_guard_fights_results", "startingState", {
+		type: DataTypes.TINYINT.UNSIGNED,
+		allowNull: true
+	});
 	initKingGuardResults(sequelize);
 }
 

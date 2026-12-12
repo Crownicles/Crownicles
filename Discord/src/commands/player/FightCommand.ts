@@ -53,12 +53,31 @@ import { SexTypeShort } from "../../../../Lib/src/constants/StringConstants";
 import { getSexContext } from "../pet/expedition/ExpeditionDisplayUtils";
 import { ReactionCollectorFightChooseActionPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorFightChooseAction";
 import { deferFightInteraction } from "./FightInteractionUtils";
+import {
+	FIGHT_AFFECTION_PERSPECTIVES, formatFighterAffection
+} from "../../utils/FightAffectionDisplayUtils";
+import { FighterAffectionEffects } from "../../../../Lib/src/types/FightAffection";
 
 const buggedFights = new Set<string>();
 
 type FightConfirmationSubTextKey = "common" | "rare";
 
 export function buildFightConfirmationDescription(
+	lng: Language,
+	pseudo: string,
+	data: ReactionCollectorFightData,
+	subTextKey: FightConfirmationSubTextKey
+): string {
+	return StringUtils.joinParagraphs([
+		buildFightConfirmationStats(lng, pseudo, data, subTextKey),
+		data.affection && i18n.t("commands:fight.affectionWarning", {
+			lng,
+			affection: formatFighterAffection(data.affection, FIGHT_AFFECTION_PERSPECTIVES.SELF, lng)
+		})
+	]);
+}
+
+function buildFightConfirmationStats(
 	lng: Language,
 	pseudo: string,
 	data: ReactionCollectorFightData,
@@ -164,15 +183,33 @@ export async function handleCommandFightRefusePacketRes(context: PacketContext):
 }
 
 /**
- * Add the fight action field to the intro embed of the fight for one fighter
+ * What the intro of the fight shows of a fighter
+ */
+type FightProfile = {
+	fighterName: string;
+
+	// Ids and breath costs of the fight actions of the fighter
+	fightActions: Array<[string, number]>;
+
+	// Number of fight actions of the opponent, to keep both columns aligned
+	opponentFightActionsCount: number;
+
+	pet?: OwnedPet;
+
+	// What the affection of the fighter does in the fight
+	affection?: FighterAffectionEffects;
+};
+
+/**
+ * Add the fight action field to the intro embed of the fight for one fighter, with its pet and its affection
  * @param introEmbed - Embed of the fight intro
  * @param lng
- * @param fighterName - Name of the fighter
- * @param fightActions - Map containing the ids and breath cost of the fighter's fight actions
- * @param opponentFightActionsCount - Number of fight actions of the opponent
- * @param pet - Pet of the fighter
+ * @param profile
  */
-function addFightProfileFor(introEmbed: CrowniclesEmbed, lng: Language, fighterName: string, fightActions: Array<[string, number]>, opponentFightActionsCount: number, pet?: OwnedPet): void {
+function addFightProfileFor(introEmbed: CrowniclesEmbed, lng: Language, profile: FightProfile): void {
+	const {
+		fighterName, fightActions, opponentFightActionsCount, pet, affection
+	} = profile;
 	let fightActionsDisplay = fightActions.map(([actionId, breathCost]) => i18n.t("commands:fight.fightActionNameDisplay", {
 		lng,
 		fightActionEmote: CrowniclesIcons.fightActions[actionId],
@@ -196,12 +233,20 @@ function addFightProfileFor(introEmbed: CrowniclesEmbed, lng: Language, fighterN
 		})}\n${DisplayUtils.getOwnedPetInlineDisplay(pet, lng)}`
 		: "";
 
+	const affectionDisplay = affection
+		? i18n.t("commands:fight.affectionOf", {
+			lng,
+			pseudo: fighterName,
+			affection: formatFighterAffection(affection, FIGHT_AFFECTION_PERSPECTIVES.FIGHTER, lng)
+		})
+		: "";
+
 	introEmbed.addFields({
 		name: DiscordConstants.EMPTY_MESSAGE,
 		value: `${i18n.t("commands:fight.actionsOf", {
 			lng,
 			pseudo: fighterName
-		})}\n${fightActionsDisplay}${petDisplay}`,
+		})}\n${fightActionsDisplay}${petDisplay}${affectionDisplay}`,
 		inline: true
 	});
 }
@@ -250,8 +295,20 @@ async function buildFightIntroEmbed(interaction: CrowniclesInteraction, packet: 
 		levelCap: packet.levelCap
 	}), interaction.user);
 
-	addFightProfileFor(embed, lng, initiatorName, packet.fightInitiatorActions, packet.fightOpponentActions.length, packet.fightInitiatorPet);
-	addFightProfileFor(embed, lng, opponentName, packet.fightOpponentActions, packet.fightInitiatorActions.length, packet.fightOpponentPet);
+	addFightProfileFor(embed, lng, {
+		fighterName: initiatorName,
+		fightActions: packet.fightInitiatorActions,
+		opponentFightActionsCount: packet.fightOpponentActions.length,
+		pet: packet.fightInitiatorPet,
+		affection: packet.fightInitiatorAffection
+	});
+	addFightProfileFor(embed, lng, {
+		fighterName: opponentName,
+		fightActions: packet.fightOpponentActions,
+		opponentFightActionsCount: packet.fightInitiatorActions.length,
+		pet: packet.fightOpponentPet,
+		affection: packet.fightOpponentAffection
+	});
 	return embed;
 }
 

@@ -28,6 +28,9 @@ import type { ClassBehavior } from "../../../../src/core/fights/AiBehaviorContro
 import {
 	fightActionById
 } from "../FightTestData";
+import { Effect } from "../../../../../Lib/src/types/Effect";
+import { FIGHT_STARTING_STATE_OUTCOMES } from "../../../../../Lib/src/types/FightAffection";
+import { asMilliseconds } from "../../../../../Lib/src/utils/TimeUtils";
 
 // Class data reduced to what the AI fighter reads
 const AI_CLASS = {
@@ -61,7 +64,9 @@ function buildPlayer(petId: number | null = null): Player {
 		}),
 		getBaseBreath: vi.fn().mockReturnValue(2),
 		getMaxBreath: vi.fn().mockReturnValue(6),
-		getBreathRegen: vi.fn().mockReturnValue(2)
+		getBreathRegen: vi.fn().mockReturnValue(2),
+		getAffection: vi.fn().mockReturnValue(null),
+		affectionRemainingTime: vi.fn().mockReturnValue(0)
 	} as unknown as Player;
 }
 
@@ -116,6 +121,41 @@ describe("AiPlayerFighter", () => {
 		expect(InventorySlots.getPlayerActiveObjects).not.toHaveBeenCalled();
 		expect(player.getCumulativeStats).toHaveBeenCalledWith(preloaded, {
 			includePotion: false, level: 120
+		});
+	});
+
+	describe("affection", () => {
+		function scaredPlayer(remainingTime: number): Player {
+			const player = buildPlayer();
+			vi.mocked(player.getAffection).mockReturnValue(Effect.SCARED);
+			vi.mocked(player.affectionRemainingTime).mockReturnValue(asMilliseconds(remainingTime));
+			return player;
+		}
+
+		it("defends with its affection during its normal duration: a fearful defender cannot flee and starts stunned", async () => {
+			const fighter = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS);
+
+			await fighter.loadStats();
+
+			expect(fighter.getAffection()?.startingState).toEqual({
+				alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.STUNNED, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+			});
+		});
+
+		it("defends without the affection waiting for its trigger", async () => {
+			const fighter = new AiPlayerFighter(scaredPlayer(0), AI_CLASS);
+
+			await fighter.loadStats();
+
+			expect(fighter.getAffection()).toBeNull();
+		});
+
+		it("ignores the affection in a fight without consequences", async () => {
+			const fighter = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS, { withoutConsequences: true });
+
+			await fighter.loadStats();
+
+			expect(fighter.getAffection()).toBeNull();
 		});
 	});
 

@@ -63,7 +63,9 @@
     "description": "Vous avez été libéré de prison par **{{freedByPlayer}}** !"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} Vous avez été attaqué par **{{attackerPseudo}}** ! Découvrez le résultat de ce combat en utilisant la commande `/historiquecombat`."
+    "description": "{emote:fightCommand.crossedSwords} Vous avez été attaqué par **{{attackerPseudo}}** ! Découvrez le résultat de ce combat en utilisant la commande `/historiquecombat`.",
+    "affection": "\n\nVotre affection a pesé sur ce combat :\n{{affection}}",
+    "veilHint": "\nUn Talisman du Voile vous cacherait des combats classés le temps de vous rétablir."
   },
   "gdprExport": {
     "title": "Export RGPD terminé",

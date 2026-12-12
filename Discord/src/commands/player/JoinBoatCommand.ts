@@ -15,7 +15,12 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandJoinBoatPacket";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { ICommand } from "../ICommand";
-import { escapeUsername } from "../../utils/StringUtils";
+import {
+	escapeUsername, StringUtils
+} from "../../utils/StringUtils";
+import {
+	FIGHT_AFFECTION_PERSPECTIVES, formatFighterAffection
+} from "../../utils/FightAffectionDisplayUtils";
 
 export async function createJoinBoatCollector(context: PacketContext, packet: ReactionCollectorJoinBoatPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction)!;
@@ -26,7 +31,7 @@ export async function createJoinBoatCollector(context: PacketContext, packet: Re
 		lng,
 		pseudo: escapeUsername(interaction.user.displayName)
 	}), interaction.user)
-		.setDescription(
+		.setDescription(StringUtils.joinParagraphs([
 			i18n.t("commands:joinBoat.confirmationMessage.description.confirmation.text", {
 				lng,
 				currentEnergy: data.energy.current,
@@ -36,8 +41,12 @@ export async function createJoinBoatCollector(context: PacketContext, packet: Re
 					count: data.price,
 					gemsCost: data.price
 				})
+			}),
+			data.affection && i18n.t("commands:joinBoat.confirmationMessage.description.confirmation.affectionWarning", {
+				lng,
+				affection: formatFighterAffection(data.affection, FIGHT_AFFECTION_PERSPECTIVES.SELF, lng)
 			})
-		);
+		]));
 
 	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context);
 }

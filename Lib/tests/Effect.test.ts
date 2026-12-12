@@ -79,6 +79,15 @@ describe("Alteration texts", () => {
     expect(announced.filter(effect => !models.alterations.ended.titles[effect.id] || !models.alterations.ended.descriptions[effect.id])
       .map(effect => effect.id)).toEqual([]);
   });
+
+  it("tells in the history of the fights the starting state of every affection having one, set or avoided by the weapon", () => {
+    const commands = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../Lang/fr/commands.json"), "utf8"));
+    const texts = commands.fight.actions.affectionStartingState;
+    const withStartingState = alterations.filter(effect => effect.effects.fight?.startingAlteration);
+    expect(withStartingState.filter(effect => !texts.set[effect.id]).map(effect => effect.id)).toEqual([]);
+    expect(withStartingState.filter(effect => effect.effects.softening?.protectsFromStartingAlteration && !texts.avoided[effect.id])
+      .map(effect => effect.id)).toEqual([]);
+  });
 });
 
 describe("Effect.getAffectionsCuredBy", () => {

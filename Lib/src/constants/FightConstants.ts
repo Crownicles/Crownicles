@@ -83,6 +83,7 @@ export abstract class FightConstants {
 	static readonly FIGHT_ACTIONS =
 		{
 			ALTERATION: {
+				BLEEDING: "bleeding",
 				BLIND: "blind",
 				BURNED: "burned",
 				CONCENTRATED: "concentrated",

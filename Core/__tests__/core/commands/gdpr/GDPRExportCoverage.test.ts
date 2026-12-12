@@ -533,7 +533,8 @@ const LOG_DATA_EXPORT_FIELD_COVERAGE = {
 			"fightInitiatorPoints", "player2Points", "turn", "winner", "friendly",
 			"fightInitiatorInitialDefenseGlory", "fightInitiatorInitialAttackGlory", "fightInitiatorClassId",
 			"player2InitialDefenseGlory", "player2InitialAttackGlory", "player2ClassId",
-			"fightInitiatorPetTypeId", "player2PetTypeId", "date"
+			"fightInitiatorPetTypeId", "player2PetTypeId", "fightInitiatorAffectionId", "fightInitiatorStartingState",
+			"player2AffectionId", "player2StartingState", "date"
 		]
 	},
 	"LogsPveFightsResults": {
@@ -549,7 +550,7 @@ const LOG_DATA_EXPORT_FIELD_COVERAGE = {
 		csvFile: "logs/101_king_guard_fights.csv",
 		fields: [
 			"classId", "guardClassId", "guardLevel", "playerLevel", "guardId", "playerGuardGlory", "playerGuardGloryChange",
-			"guardGlory", "guardGloryChange", "turn", "winner", "date"
+			"guardGlory", "guardGloryChange", "affectionId", "startingState", "turn", "winner", "date"
 		]
 	},
 	"LogsPlayersGloryPoints": {

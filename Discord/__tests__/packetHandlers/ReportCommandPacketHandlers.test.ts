@@ -164,7 +164,10 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	}, ["Lien avec votre familier : **fragilisé", "Karma : **dégradé"]],
 	["CommandReportBigEventResultRes", {
 		...BIG_EVENT_RESULT, randomChoiceAffectionId: "drunk"
-	}, ["L'alcool vous monte à la tête", "Journal de Hero"]]
+	}, ["L'alcool vous monte à la tête", "Journal de Hero"]],
+	["CommandReportBigEventFightResultRes", {
+		eventId: 10, possibilityId: "help", outcomeId: "14", monsterId: "giantFish", won: false, fledAffectionId: "scared", experience: 0, health: -15, money: 0
+	}, ["**Effrayé** : la peur l'emporte, et vous prenez la fuite sans combattre.", "Journal de Hero", "15"]]
 ];
 
 /**

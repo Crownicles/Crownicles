@@ -5,6 +5,8 @@ import { Effect } from "../../src/types/Effect";
 import {
 	ACTIVITY_EXITS, AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants, COOKED_REMEDIES
 } from "../../src/constants/AlterationConstants";
+import { FightConstants } from "../../src/constants/FightConstants";
+import { ItemEnchantment } from "../../src/types/ItemEnchantment";
 
 describe("Effect", () => {
 	it("finds an effect by its id", () => {
@@ -146,5 +148,56 @@ describe("Effect minimum duration", () => {
 		expect(Effect.LOST.minimumDurationTrigger).toBe(AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE);
 		expect(Effect.HURT.minimumDurationTrigger).toBe(AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END);
 		expect(Effect.SCARED.minimumDurationTrigger).toBe(AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END);
+	});
+});
+
+describe("Effect fights", () => {
+	const fightAlterationIds: string[] = Object.values(FightConstants.FIGHT_ACTIONS.ALTERATION);
+
+	it("starts the fights with the fight alteration matching each affection", () => {
+		const startingAlterations = Object.fromEntries(Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION)
+			.filter(affection => affection.effects.fight?.startingAlteration)
+			.map(affection => [affection.id, affection.effects.fight?.startingAlteration]));
+
+		expect(startingAlterations).toEqual({
+			burning: "burned",
+			confounded: "stunned",
+			freezing: "frozen",
+			injured: "bleeding",
+			scared: "stunned",
+			starving: "weak"
+		});
+	});
+
+	it("only starts the fights with fight alterations that exist", () => {
+		for (const affection of Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION)) {
+			const startingAlteration = affection.effects.fight?.startingAlteration;
+			if (startingAlteration) {
+				expect(fightAlterationIds).toContain(startingAlteration);
+			}
+		}
+	});
+
+	it("lets a weapon enchantment of the opposite element protect from a burn and a freeze only", () => {
+		const protecting = Object.fromEntries(Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION)
+			.filter(affection => affection.effects.softening?.protectsFromStartingAlteration)
+			.map(affection => [affection.id, affection.effects.softening?.enchantmentId]));
+
+		expect(protecting).toEqual({
+			burning: ItemEnchantment.FROZEN_DAMAGE_1.id,
+			freezing: ItemEnchantment.BURNED_DAMAGE_1.id
+		});
+	});
+
+	it("makes the drunk fight harder but weaker in defense, and the fearful flee the fights of the events", () => {
+		expect(Effect.DRUNK.effects.fight?.attackMultiplier).toBeGreaterThan(1);
+		expect(Effect.DRUNK.effects.fight?.defenseMultiplier).toBeLessThan(1);
+		const fleeing = Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).filter(affection => affection.effects.fight?.fleesEventFights);
+
+		expect(fleeing).toEqual([Effect.SCARED]);
+	});
+
+	it("does nothing in the fights of a lost player", () => {
+		expect(Effect.LOST.effects.fight).toBeUndefined();
 	});
 });

@@ -228,6 +228,9 @@ import { ShopCurrency } from "../../../src/constants/ShopConstants";
 import { ShopItemType } from "../../../src/constants/LogsConstants";
 import { RecipeType } from "../../../src/constants/CookingConstants";
 import { SmallEventGobletsGameStrategy } from "../../../src/packets/smallEvents/SmallEventGobletsGamePacket";
+import {
+	FIGHT_STARTING_STATE_OUTCOMES, FighterAffectionEffects
+} from "../../../src/types/FightAffection";
 
 const ID = "collector-id";
 const END_TIME = 1_735_689_600_000;
@@ -594,7 +597,9 @@ const CASES: CollectorCase[] = [
 	},
 	{
 		name: "JoinBoat",
-		collector: () => new ReactionCollectorJoinBoat(100, 70, 120),
+		collector: () => new ReactionCollectorJoinBoat(100, {
+			current: 70, max: 120
+		}),
 		data: [ReactionCollectorJoinBoatData, {
 			price: 100,
 			energy: {
@@ -948,6 +953,34 @@ describe("ReactionCollector creation packets with optional reactions", () => {
 			reaction(ReactionCollectorDefensePersonalityReaction),
 			reaction(ReactionCollectorRefuseReaction)
 		]);
+	});
+});
+
+describe("ReactionCollector creation packets warning of the affection of the player", () => {
+	const affection: FighterAffectionEffects = {
+		affectionId: "freezing",
+		startingState: {
+			alterationId: "frozen", outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+		},
+		backgroundEffects: []
+	};
+
+	it("tells what the affection will do in the fight", () => {
+		expectPacket(new ReactionCollectorFight(PLAYER_STATS, affection).creationPacket(ID, END_TIME), [ReactionCollectorFightData, {
+			playerStats: PLAYER_STATS, affection
+		}], ACCEPT_REFUSE);
+	});
+
+	it("tells what the affection will do in the fights of the island", () => {
+		expectPacket(new ReactionCollectorJoinBoat(0, {
+			current: 70, max: 120
+		}, affection).creationPacket(ID, END_TIME), [ReactionCollectorJoinBoatData, {
+			price: 0,
+			energy: {
+				current: 70, max: 120
+			},
+			affection
+		}], ACCEPT_REFUSE);
 	});
 });
 
