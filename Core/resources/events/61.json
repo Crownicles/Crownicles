@@ -10,11 +10,11 @@
         }
       }
     },
-    "askWho": {
+    "throwBag": {
       "outcomes": {
         "0": {
           "randomItem": {
-            "category": 2,
+            "category": 3,
             "rarity": {
               "min": 1,
               "max": 2
@@ -23,7 +23,7 @@
         },
         "1": {
           "randomItem": {
-            "category": 2,
+            "category": 3,
             "rarity": {
               "min": 1,
               "max": 2
@@ -32,11 +32,11 @@
         }
       }
     },
-    "observe": {
+    "shout": {
       "outcomes": {
         "0": {
           "randomItem": {
-            "category": 3,
+            "category": 2,
             "rarity": {
               "min": 1,
               "max": 2
@@ -45,7 +45,7 @@
         },
         "1": {
           "randomItem": {
-            "category": 3,
+            "category": 2,
             "rarity": {
               "min": 1,
               "max": 2

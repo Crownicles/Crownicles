@@ -913,7 +913,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 57 | Vous marchez sous un ciel bleu azur, au chant des oiseaux, quand un bruit d'eau vous parvient à travers les arbres. Vous débouchez bientôt s |
 | 58 | Après des heures sur les planches de la Route Marécageuse, vos jambes se font lourdes. À un carrefour, une ramasseuse de sangsues, dans la v |
 | 60 | Dans l'immense Salle de réception, le roi Aubéric vous accueille. La Grande Chronique consigne les exploits des candidats : la Couronne ira |
-| 61 | Bienvenue sur Crownicles ! Vous n'avez ni titre ni fortune : juste des bottes usées, un sac et l'envie de vous faire |
+| 61 | Bienvenue sur Crownicles ! Vous n'avez pas fait trois pas devant les Portes du château qu'un voleur vous arrache vot |
 | 62 | Au bord d'un chemin qui traverse la plaine vide de L'Étendue, un paysan vous hèle depuis la barrière de sa ferme. Des pâturages, une petite |
 | 63 | À Boug-Coton, à deux pas de l'Auberge du Seigneur, les villageois parlent à voix basse : chaque nuit, des silhouettes en robe noire descende |
 | 64 | Un messager aux couleurs du roi arrête son cheval près de vous, saute à terre et vous tend une lettre scellée de cire rouge. Comme chaque hi |
