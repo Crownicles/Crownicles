@@ -446,7 +446,10 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	// Get player active objects for energy changes
 	const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 
-	// Health and oneshot first: the report that kills gives no points
+	// The bed and the feast cure first, as the inn and the home bed do: a cured player gets the health of the outcome in full
+	await applyOutcomeRemediesUnderLock(possibilityOutcome.outcome[1], player, response);
+
+	// Health and oneshot before the score: the report that kills gives no points
 	const health = await applyOutcomeHealth(possibilityOutcome.outcome[1], player, response);
 	await applyOutcomeOneshot(possibilityOutcome.outcome[1], player, response);
 
@@ -475,9 +478,6 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 
 	// Effect + lost time
 	const effect = await applyOutcomeEffectUnderLock(possibilityOutcome.outcome[1], player, response);
-
-	// Bed and feast
-	await applyOutcomeRemediesUnderLock(possibilityOutcome.outcome[1], player, response);
 
 	// Materials
 	const materials = await applyOutcomeMaterials({

@@ -17,7 +17,9 @@ export type AffectionFlag = {
  */
 export function getAffectionWithFlag(player: Player, flag: AffectionFlag, date = new Date()): Effect | null {
 	const affection = player.getAffection(date);
-	return affection?.effects[flag] === true ? affection : null;
+
+	// The effects a fusion left to the affection that replaced it count as its own
+	return affection && player.getAffectionEffects(date)?.[flag] === true ? affection : null;
 }
 
 /**

@@ -298,6 +298,17 @@ describe("applyPossibilityOutcome", () => {
 				.toBeLessThan(vi.mocked(cureAffectionUnderLock).mock.invocationCallOrder[0]);
 		});
 
+		it("cures with the bed before the health of the outcome, so that a cured player gets it in full", async () => {
+			const player = makePlayer();
+
+			await applyPossibilityOutcome({
+				eventId: 13, possibilityName: "goInn", outcome: ["0", { useBed: true, health: 30 }], time: 0
+			}, player, {} as PacketContext, []);
+
+			expect(vi.mocked(cureAffectionUnderLock).mock.invocationCallOrder[0])
+				.toBeLessThan(vi.mocked(player.addHealth).mock.invocationCallOrder[0]);
+		});
+
 		it("cures like a meal with the feast it offers", async () => {
 			const player = makePlayer();
 			const response: CrowniclesPacket[] = [];

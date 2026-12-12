@@ -149,6 +149,21 @@ describe("affections of a player in its fights", () => {
 		expect(getFightAffectionWarning(buildPlayer(), null)).toBeUndefined();
 	});
 
+	it("counts in the fights the background effects a fusion left to the affection that replaced it, never its starting state", () => {
+		const famished = buildPlayer({
+			...withAffection(Effect.FAMISHED, HOUR_MS),
+			affectionInheritedFrom: Effect.WEAKENED.id
+		});
+
+		const affection = getFighterAffection(famished, ATTACKER, null);
+
+		expect(affection?.startingState?.alterationId).toBe(Effect.FAMISHED.effects.fight?.startingAlteration);
+		expect(affection?.backgroundEffects).toContainEqual({
+			effect: FIGHT_BACKGROUND_EFFECTS.HEALING,
+			multiplier: Effect.WEAKENED.effects.healingMultiplier
+		});
+	});
+
 	it("makes a fearful player flee the fights of the events, while it lasts", () => {
 		expect(getEventFightFleeingAffection(buildPlayer(withAffection(Effect.SCARED, -HOUR_MS, true)))).toBe(Effect.SCARED);
 		expect(getEventFightFleeingAffection(buildPlayer(withAffection(Effect.CONFOUNDED, HOUR_MS)))).toBeNull();

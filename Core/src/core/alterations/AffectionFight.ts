@@ -10,6 +10,7 @@ import {
 	actsInFight, getFightBackgroundEffects
 } from "../../../../Lib/src/utils/FightAffectionUtils";
 import { EnchantmentUtils } from "../utils/EnchantmentUtils";
+import { AffectionEffects } from "../../../../Lib/src/types/AlterationTypes";
 
 /**
  * The affection of a player counting in a fight. In attack, while it lasts. In defense, during its normal duration only,
@@ -57,13 +58,25 @@ function resolveStartingState(affection: Effect, weaponEnchantmentId: string | n
  * @param affection
  * @param weaponEnchantmentId
  */
-export function resolveFighterAffection(affection: Effect, weaponEnchantmentId: string | null): FighterAffectionEffects {
+export function resolveFighterAffection(
+	affection: Effect,
+	weaponEnchantmentId: string | null,
+	effects: AffectionEffects = affection.effects
+): FighterAffectionEffects {
 	const startingState = resolveStartingState(affection, weaponEnchantmentId);
 	return {
 		affectionId: affection.id,
 		...startingState ? { startingState } : {},
-		backgroundEffects: getFightBackgroundEffects(affection.effects)
+		backgroundEffects: getFightBackgroundEffects(effects)
 	};
+}
+
+/**
+ * The effects of the affection of a player in its fights, with those a fusion left to the affection that replaced it.
+ * The starting state stays the one of the affection itself
+ */
+function fightEffectsOf(player: Player, affection: Effect): AffectionEffects {
+	return affection.effectsWithInheritance(player.getAffectionInheritance());
 }
 
 /**
@@ -74,7 +87,7 @@ export function resolveFighterAffection(affection: Effect, weaponEnchantmentId: 
  */
 export function getFighterAffection(player: Player, role: FightRole, weaponEnchantmentId: string | null): FighterAffectionEffects | null {
 	const affection = getFightAffection(player, role);
-	return affection ? resolveFighterAffection(affection, weaponEnchantmentId) : null;
+	return affection ? resolveFighterAffection(affection, weaponEnchantmentId, fightEffectsOf(player, affection)) : null;
 }
 
 /**
@@ -95,7 +108,7 @@ export function getFightAffectionWarning(player: Player, weaponEnchantmentId: st
  */
 export function getEventFightFleeingAffection(player: Player, date = new Date()): Effect | null {
 	const affection = getFightAffection(player, FightConstants.FIGHT_ROLES.ATTACKER, date);
-	return affection?.effects.fight?.fleesEventFights ? affection : null;
+	return affection && fightEffectsOf(player, affection).fight?.fleesEventFights ? affection : null;
 }
 
 /**

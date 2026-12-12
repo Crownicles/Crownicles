@@ -41,6 +41,20 @@ describe("affection flags", () => {
 		expect(getAffectionWithFlag(player, "masksChoices", new Date(NOW + 2 * MINUTE_MS))).toBeNull();
 	});
 
+	it("reads the flags a fusion left to the affection that replaced it", () => {
+		const terrified = buildPlayer({
+			affectionId: Effect.TERRIFIED.id,
+			affectionStartDate: new Date(NOW - MINUTE_MS),
+			affectionEndDate: new Date(NOW + MINUTE_MS),
+			affectionLastsUntilTrigger: false,
+			affectionHealthLost: 0,
+			affectionInheritedFrom: Effect.ASTRAY.id
+		});
+
+		expect(Effect.TERRIFIED.effects.masksChoices).toBeUndefined();
+		expect(getAffectionWithFlag(terrified, "masksChoices", new Date(NOW))).toBe(Effect.TERRIFIED);
+	});
+
 	it("has no flag the affection does not declare, nor any without affection", () => {
 		expect(getAffectionWithFlag(affectedPlayer(Effect.LOST, MINUTE_MS), "fearful", new Date(NOW))).toBeNull();
 		expect(hasAffectionFlag(buildPlayer(), "hungry", new Date(NOW))).toBe(false);
