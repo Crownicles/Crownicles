@@ -30,7 +30,7 @@ import {
 } from "../../../../utils/ErrorUtils";
 import { PacketUtils } from "../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
-import { formatAffectionLasting } from "../../../../utils/AlterationDisplayUtils";
+import { formatAffectionWithInheritance } from "../../../../utils/AlterationDisplayUtils";
 import { StringUtils } from "../../../../utils/StringUtils";
 
 const TRAVEL_BUTTON_IDS = {
@@ -208,7 +208,7 @@ function addAffectionField({
 	}
 	travelEmbed.addFields({
 		name: i18n.t("commands:report.affectionTitle", { lng }),
-		value: formatAffectionLasting(packet.affection.id, packet.affection.endTime, lng, now),
+		value: formatAffectionWithInheritance(packet.affection, lng, now),
 		inline: false
 	});
 }

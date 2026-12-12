@@ -1664,7 +1664,8 @@
     },
     "catchUpSleepTitle": "{{pseudo}}, vous rattrapez votre sommeil",
     "catchUpSleepDescription": "{emote:effects.sleeping} Vous vous recouchez pour rattraper le sommeil que vous aviez sauté : vous dormirez **{{time}}**.",
-    "catchUpSleepPrice": "Vous avez dépensé **{{price}}** {emote:unitValues.lostMoney} pour la chambre."
+    "catchUpSleepPrice": "Vous avez dépensé **{{price}}** {emote:unitValues.lostMoney} pour la chambre.",
+    "affectionInherited": "Garde aussi les effets de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
   },
   "update": {
     "description": "La version actuelle du noyau du bot est la **{{coreVersion}}**. Celle du module Discord est la **{{discordModuleVersion}}**.\n\nToutes les informations concernant les mises à jour sont disponibles ici :\nhttps://guide.crownicles.com/lore/historique-des-mises-a-jour",

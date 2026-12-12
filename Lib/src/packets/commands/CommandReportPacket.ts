@@ -109,6 +109,9 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 export type TimedAffectionData = {
 	id: string;
 	endTime: number;
+
+	// The fusions whose effects the affection kept when it replaced them, the most recent first
+	inheritedFrom?: string[];
 };
 
 /**

@@ -1,3 +1,4 @@
+import { inheritedFromData } from "../../core/report/ReportTravelService";
 import {
 	PetEntities, PetEntity
 } from "../../core/database/game/models/PetEntity";
@@ -126,7 +127,8 @@ function buildAffectionData(player: Player): CommandProfilePacketRes["playerData
 	return affection
 		? {
 			id: affection.id,
-			timeLeft: player.affectionRemainingTime()
+			timeLeft: player.affectionRemainingTime(),
+			...inheritedFromData(player)
 		}
 		: undefined;
 }

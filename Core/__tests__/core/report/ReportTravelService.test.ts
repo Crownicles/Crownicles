@@ -1,7 +1,10 @@
 import {
 	describe, expect, it
 } from "vitest";
-import { calculateTokenCost } from "../../../src/core/report/ReportTravelService";
+import {
+	calculateTokenCost, inheritedFromData
+} from "../../../src/core/report/ReportTravelService";
+import { buildPlayer } from "../database/models/PlayerRowFixture";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
@@ -41,5 +44,18 @@ describe("calculateTokenCost", () => {
 			canUseTokens: true,
 			cost: TokensConstants.REPORT.MAX_COST
 		});
+	});
+});
+
+describe("inheritedFromData", () => {
+	it("lists the fusions whose effects the affection kept, the most recent first", () => {
+		expect(inheritedFromData(buildPlayer({
+			affectionId: Effect.INFECTED_WOUND.id,
+			affectionInheritedFrom: `${Effect.INJURED.id},${Effect.HYPOTHERMIA.id}`
+		}))).toEqual({ inheritedFrom: [Effect.INJURED.id, Effect.HYPOTHERMIA.id] });
+	});
+
+	it("leaves the field out without inherited effects", () => {
+		expect(inheritedFromData(buildPlayer({ affectionId: Effect.HURT.id }))).toEqual({});
 	});
 });

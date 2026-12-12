@@ -222,6 +222,16 @@ describe("reportTravelSummary", () => {
 		expect(vi.mocked(PacketUtils.sendPacketToBackend).mock.calls[0][1]).toBeInstanceOf(CommandReportSetOffPacketReq);
 	});
 
+	it("tells the effects the affection kept from the fusions it replaced", async () => {
+		const shown = await showSummary({
+			affection: {
+				id: "infectedWound", endTime: Date.now() + 60 * 60_000, inheritedFrom: ["injured"]
+			}
+		});
+
+		expect(shown.fields.find(field => field.name === "Affection :")?.value).toContain("Garde aussi les effets de 😵 **Gravement blessé**");
+	});
+
 	it("greys the set off button out with its reason when it would kill the player", async () => {
 		const shown = await showSummary({
 			setOff: {

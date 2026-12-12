@@ -185,6 +185,15 @@ function buildTokenData(
 }
 
 /**
+ * The fusions whose effects the affection of the player kept, absent when there are none
+ * @param player
+ */
+export function inheritedFromData(player: Player): { inheritedFrom?: string[] } {
+	const inheritedFrom = player.getAffectionInheritance().map(fusion => fusion.id);
+	return inheritedFrom.length > 0 ? { inheritedFrom } : {};
+}
+
+/**
  * The affection of the player while it lasts, with its normal end
  */
 function buildAffectionData(player: Player, date: Date): CommandReportTravelSummaryRes["affection"] {
@@ -194,7 +203,8 @@ function buildAffectionData(player: Player, date: Date): CommandReportTravelSumm
 	}
 	return {
 		id: affection.id,
-		endTime: player.affectionEndDate?.valueOf() ?? date.valueOf()
+		endTime: player.affectionEndDate?.valueOf() ?? date.valueOf(),
+		...inheritedFromData(player)
 	};
 }
 

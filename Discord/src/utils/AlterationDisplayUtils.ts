@@ -48,6 +48,26 @@ export function formatAffectionLasting(affectionId: string, endTime: number, lng
 }
 
 /**
+ * The affection of the player, how long it lasts and the fusions whose effects it kept, one per line
+ * @param affection - The affection with its normal end
+ * @param lng
+ * @param now
+ */
+export function formatAffectionWithInheritance(affection: {
+	id: string;
+	endTime: number;
+	inheritedFrom?: string[];
+}, lng: Language, now = Date.now()): string {
+	return StringUtils.joinLines([
+		formatAffectionLasting(affection.id, affection.endTime, lng, now),
+		...(affection.inheritedFrom ?? []).map(affectionId => i18n.t("commands:report.affectionInherited", {
+			lng,
+			affectionId
+		}))
+	]);
+}
+
+/**
  * The part of a health change due to the affection of the player
  * @param share
  * @param lng
