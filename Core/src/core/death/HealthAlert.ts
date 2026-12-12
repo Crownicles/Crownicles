@@ -27,8 +27,15 @@ async function hasBedInCity(player: Player, city: City): Promise<boolean> {
 }
 
 /**
- * Heals the player can reach: a healing potion they carry, and the inn room or the bed of their home or apartment in
- * the city they are heading to, while the bed cooldown is over
+ * Whether the city has an inn room the player can pay: a room costs money, refused while it is frozen by a debt at the notary
+ */
+function canPayInnRoom(player: Player, city: City): boolean {
+	return !player.isMoneyFrozen() && city.inns.some(inn => inn.rooms.length > 0);
+}
+
+/**
+ * Heals the player can reach: a healing potion they carry, and the inn room they can pay or the bed of their home or
+ * apartment in the city they are heading to, while the bed cooldown is over
  * @param player
  * @param now
  */
@@ -38,7 +45,7 @@ async function getHealsInReach(player: Player, now: Date): Promise<HealsInReach>
 	const canSleep = city !== undefined && getNextBedAvailableAt(player.lastBedUsedAt, now) === null;
 	return {
 		potion: await carriesHealingPotion(player),
-		inn: canSleep && city.inns.some(inn => inn.rooms.length > 0),
+		inn: canSleep && canPayInnRoom(player, city),
 		homeBed: canSleep && await hasBedInCity(player, city)
 	};
 }

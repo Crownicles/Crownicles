@@ -71,6 +71,22 @@ describe("addDeathThreatFields", () => {
 		});
 
 		expect(alert.value).toContain("Aucun soin");
+		expect(alert.value).toContain("auberge de la prochaine ville");
+	});
+
+	it("never sends a player in debt to the inn, which refuses their frozen money", () => {
+		const [alert] = fieldsOf({
+			healthAlert: {
+				alert: HEALTH_ALERTS.LOW_HEALTH,
+				heals: {
+					potion: false, inn: false, homeBed: false
+				}
+			},
+			debt: 4000
+		});
+
+		expect(alert.value).toContain("argent gelé");
+		expect(alert.value).not.toContain("prochaine ville");
 	});
 
 	it("only hints that a single hit can kill, and shows the debt owed at the notary", () => {

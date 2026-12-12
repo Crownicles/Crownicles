@@ -27,10 +27,11 @@ const healingPotion = PotionDataController.instance.getAllValues().find(potion =
 const attackPotion = PotionDataController.instance.getAllValues().find(potion => potion.nature === ItemNature.ATTACK);
 const weapon = WeaponDataController.instance.getById(1);
 
-function hurtPlayer(health: number, lastBedUsedAt: Date | null = null, destinationId: number | null = cityWithInn?.maps[0] ?? null): ReturnType<typeof asPlayer> {
+function hurtPlayer(health: number, lastBedUsedAt: Date | null = null, destinationId: number | null = cityWithInn?.maps[0] ?? null, debt = 0): ReturnType<typeof asPlayer> {
 	return asPlayer({
 		id: 2,
 		lastBedUsedAt,
+		isMoneyFrozen: () => debt > 0,
 		getHealth: () => health,
 		getMaxHealth: () => 100,
 		getHealthLossCapRatio: () => 0.6,
@@ -106,6 +107,16 @@ describe("buildHealthAlertData", () => {
 		});
 		expect((await buildHealthAlertData(hurtPlayer(10, null, null), NOW))?.heals).toEqual({
 			potion: false, inn: false, homeBed: false
+		});
+	});
+
+	it("counts no inn room for a player whose money is frozen by a debt, the potion and the bed staying free", async () => {
+		carrying([healingPotion]);
+		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(makeHome({ cityId: cityWithInn?.id }));
+		vi.spyOn(Apartments, "getOfPlayerInCity").mockResolvedValue(null);
+
+		expect((await buildHealthAlertData(hurtPlayer(10, null, cityWithInn?.maps[0] ?? null, 4000), NOW))?.heals).toEqual({
+			potion: true, inn: false, homeBed: true
 		});
 	});
 });

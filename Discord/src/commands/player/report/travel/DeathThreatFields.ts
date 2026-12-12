@@ -43,7 +43,7 @@ function addHealthAlertField(travelEmbed: CrowniclesEmbed, packet: CommandReport
 			? i18n.t("commands:report.healthAlert.lowHealthWithHeals", {
 				lng, heals: StringUtils.joinLines(heals)
 			})
-			: i18n.t("commands:report.healthAlert.lowHealthWithoutHeals", { lng }),
+			: i18n.t(packet.debt ? "commands:report.healthAlert.lowHealthWithoutHealsInDebt" : "commands:report.healthAlert.lowHealthWithoutHeals", { lng }),
 		inline: false
 	});
 }

@@ -1661,6 +1661,7 @@
       "lowHealthTitle": "{emote:unitValues.lostHealth} Vous êtes gravement blessé",
       "lowHealthWithHeals": "Un mauvais coup pourrait vous mettre K.O. Soignez-vous avant d'aller plus loin :\n{{heals}}",
       "lowHealthWithoutHeals": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée : buvez une potion de soin dès que vous en trouvez une, ou dormez à l'auberge de la prochaine ville.",
+      "lowHealthWithoutHealsInDebt": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée, et l'auberge n'accepte pas l'argent gelé par votre dette : buvez une potion de soin dès que vous en trouvez une.",
       "heals": {
         "potion": "{emote:itemCategories.2} une potion de soin de votre inventaire",
         "inn": "{emote:city.inn} une chambre d'auberge $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)",
