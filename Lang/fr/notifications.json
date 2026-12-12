@@ -10,7 +10,7 @@
     "completed": "{emote:quests.completed} Quête accomplie",
     "completedValue": "Toutes les étapes de cette quête sont accomplies : elle rejoint vos quêtes terminées.",
     "journal": "{emote:quests.icon} Journal de quêtes",
-    "journalValue": "Suivez la progression de toutes vos quêtes avec la commande {command:missions}."
+    "journalValue": "Suivez la progression de toutes vos quêtes dans l'onglet {emote:quests.icon} **Quêtes** de la commande {command:missions}."
   },
   "kingChallenge": {
     "title_one": "{{pseudo}}, vous relevez le palier {{tier}}/{{tierCount}} du défi du roi !",

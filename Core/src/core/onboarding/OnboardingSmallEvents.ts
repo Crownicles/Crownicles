@@ -1,4 +1,6 @@
 import { PlayerMissionsInfo } from "../database/game/models/PlayerMissionsInfo";
+import Player from "../database/game/models/Player";
+import { QuestConstants } from "../../../../Lib/src/constants/QuestConstants";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { CampaignData } from "../../data/Campaign";
 import {
@@ -32,8 +34,16 @@ export function teachingSmallEvent(missionInfo: PlayerMissionsInfo, objects: Pla
 	return key;
 }
 
-export function hiddenSmallEvents(missionInfo: PlayerMissionsInfo): readonly string[] {
-	return currentOnboardingMission(missionInfo) ? OnboardingConstants.HIDDEN_SMALL_EVENTS : [];
+/**
+ * Small events kept off the road of the player: the later mechanics during the onboarding, and Sir Rowan while the newcomer
+ * carries the sealed letter to him in Claire de Ville, so that the quest opens there and is not announced twice
+ */
+export function hiddenSmallEvents(player: Player, missionInfo: PlayerMissionsInfo): readonly string[] {
+	const hidden = currentOnboardingMission(missionInfo) ? OnboardingConstants.HIDDEN_SMALL_EVENTS : [];
+	const {
+		ROWAN_EVENT_ID, ROWAN_SMALL_EVENT
+	} = QuestConstants.SEALED_LETTER;
+	return player.nextEvent === ROWAN_EVENT_ID ? [...hidden, ROWAN_SMALL_EVENT] : hidden;
 }
 
 /** Whether the player is still on one of the first campaign missions, which teach the game. */

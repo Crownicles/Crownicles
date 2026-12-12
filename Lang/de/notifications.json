@@ -10,7 +10,7 @@
     "completed": "{emote:quests.completed} Quest abgeschlossen",
     "completedValue": "Alle Schritte dieser Quest sind abgeschlossen: Sie wird zu Ihren abgeschlossenen Quests hinzugefügt.",
     "journal": "{emote:quests.icon} Quest-Tagebuch",
-    "journalValue": "Verfolgen Sie den Fortschritt all Ihrer Quests mit dem Befehl {command:missions}."
+    "journalValue": "Verfolgen Sie den Fortschritt all Ihrer Quests im Reiter {emote:quests.icon} **Quests** des Befehls {command:missions}."
   },
   "kingChallenge": {
     "title_one": "{{pseudo}}, ihr habt die Stufe {{tier}}/{{tierCount}} der Herausforderung des Königs gemeistert!",

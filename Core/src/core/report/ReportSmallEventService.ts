@@ -248,7 +248,7 @@ export async function executeSmallEvent(
 	// Pick a random event or use forced one
 	const event = forced
 		?? await teachingStop(player, missionInfo, execution)
-		?? await getRandomSmallEvent(player, execution, hiddenSmallEvents(missionInfo));
+		?? await getRandomSmallEvent(player, execution, hiddenSmallEvents(player, missionInfo));
 
 	if (!event) {
 		PacketUtils.pushInternalError(response, "No small event can be executed", {

@@ -15,6 +15,7 @@ import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants
 import { hidesTokenOffer } from "../../../src/core/onboarding/OnboardingTokens";
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import Player from "../../../src/core/database/game/models/Player";
+import { QuestConstants } from "../../../../Lib/src/constants/QuestConstants";
 
 const {
 	CASTLE_ENTRANCE, RECEPTION_ROOM, ROAD_TO_THE_KING_CASTLE, CLAIRE_DE_VILLE
@@ -89,9 +90,19 @@ describe("onboarding", () => {
 	});
 
 	it("keeps small events about closed parts of the game away from newcomers only", () => {
-		expect(hiddenSmallEvents(atPosition(4))).toEqual(OnboardingConstants.HIDDEN_SMALL_EVENTS);
-		expect(hiddenSmallEvents(atPosition(4))).toContain("bigBad");
-		expect(hiddenSmallEvents(atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1))).toEqual([]);
+		const onTheRoads = { nextEvent: null } as Player;
+		expect(hiddenSmallEvents(onTheRoads, atPosition(4))).toEqual(OnboardingConstants.HIDDEN_SMALL_EVENTS);
+		expect(hiddenSmallEvents(onTheRoads, atPosition(4))).toContain("bigBad");
+		expect(hiddenSmallEvents(onTheRoads, atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1))).toEqual([]);
+	});
+
+	it("keeps Sir Rowan off the roads of a newcomer until they deliver him the sealed letter in Claire de Ville", () => {
+		const {
+			ROWAN_EVENT_ID, ROWAN_SMALL_EVENT
+		} = QuestConstants.SEALED_LETTER;
+		const carryingTheLetter = { nextEvent: ROWAN_EVENT_ID } as Player;
+		expect(hiddenSmallEvents(carryingTheLetter, atPosition(3))).toContain(ROWAN_SMALL_EVENT);
+		expect(hiddenSmallEvents({ nextEvent: null } as Player, atPosition(4))).not.toContain(ROWAN_SMALL_EVENT);
 	});
 
 	it("only names small events that exist", () => {

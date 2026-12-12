@@ -10,7 +10,7 @@
     "completed": "{emote:quests.completed} Missão concluída",
     "completedValue": "Todas as etapas desta missão foram concluídas: ela passa a fazer parte das suas missões concluídas.",
     "journal": "{emote:quests.icon} Diário de missões",
-    "journalValue": "Acompanhe o progresso de todas as suas missões com o comando {command:missions}."
+    "journalValue": "Acompanhe o progresso de todas as suas missões na aba {emote:quests.icon} **Missões** do comando {command:missions}."
   },
   "kingChallenge": {
     "title_one": "{{pseudo}}, superam a fase {{tier}}/{{tierCount}} do desafio do rei!",
