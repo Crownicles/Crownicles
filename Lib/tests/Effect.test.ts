@@ -62,3 +62,18 @@ describe("Effect entries validation", () => {
     }
   });
 });
+
+describe("Alteration texts", () => {
+  const models = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../Lang/fr/models.json"), "utf8"));
+  const alterations = effects.filter(effect => effect.isActivity() || effect.isAffection());
+
+  it("names every activity and every affection", () => {
+    expect(alterations.filter(effect => !models.alterations.names[effect.id]).map(effect => effect.id)).toEqual([]);
+  });
+
+  it("tells the end of every alteration whose end is announced", () => {
+    const announced = alterations.filter(effect => effect.announcesEnd);
+    expect(announced.filter(effect => !models.alterations.ended.titles[effect.id] || !models.alterations.ended.descriptions[effect.id])
+      .map(effect => effect.id)).toEqual([]);
+  });
+});

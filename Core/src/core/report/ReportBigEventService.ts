@@ -56,6 +56,7 @@ import { EventTraces } from "../../data/events/EventTraces";
 import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
 import { notifyQuestStepOfBigEvent } from "../quests/Quests";
 import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 /**
  * The possibility of a big event the player chose, with what the outcome needs
@@ -150,11 +151,21 @@ async function pickRandomOutcome(possibility: PossibilityEntry, freshPlayer: Pla
 }
 
 /**
- * Whether the affection of the player draws the possibility at random this time: only a chosen possibility can be
- * replaced, by another one
+ * Only a possibility the player chose can be replaced, by another one
  */
-function affectionDrawsTheChoice(chance: number | undefined, choice: BigEventChoice, otherPossibilities: PossibilityEntry[]): chance is number {
-	return chance !== undefined && choice.answered && otherPossibilities.length > 0;
+function isChoiceDrawable(choice: BigEventChoice, otherPossibilities: PossibilityEntry[]): boolean {
+	return choice.answered && otherPossibilities.length > 0;
+}
+
+/**
+ * Whether the affection of the player draws the possibility at random this time
+ */
+function affectionDrawsTheChoice(affection: Effect, choice: BigEventChoice, otherPossibilities: PossibilityEntry[]): boolean {
+	const chance = affection.effects.randomBigEventChoiceChance;
+	if (chance === undefined || !isChoiceDrawable(choice, otherPossibilities)) {
+		return false;
+	}
+	return RandomUtils.crowniclesRandom.bool(chance);
 }
 
 /**
@@ -164,9 +175,8 @@ function affectionDrawsTheChoice(chance: number | undefined, choice: BigEventCho
  */
 export function drawPossibility(player: Player, choice: BigEventChoice): DrawnPossibility {
 	const affection = player.getAffection();
-	const chance = affection?.effects.randomBigEventChoiceChance;
 	const otherPossibilities = choice.possibilities.filter(possibility => possibility[0] !== choice.possibility[0]);
-	if (!affection || !affectionDrawsTheChoice(chance, choice, otherPossibilities) || !RandomUtils.crowniclesRandom.bool(chance)) {
+	if (!affection || !affectionDrawsTheChoice(affection, choice, otherPossibilities)) {
 		return { possibility: choice.possibility };
 	}
 	return {

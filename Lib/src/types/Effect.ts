@@ -34,6 +34,9 @@ type EffectDefinition = {
 
 	// Activities only: remedy applied to the affection when the activity ends naturally
 	naturalEndRemedy?: AlterationRemedy;
+
+	// Activities only: ratio of the max health recovered per hour spent in the activity, credited when it ends
+	healthRatioPerHour?: number;
 };
 
 const STATE: EffectDefinition = {
@@ -52,7 +55,8 @@ export class Effect {
 		slot: ALTERATION_SLOTS.ACTIVITY,
 		announcesEnd: true,
 		exits: [ACTIVITY_EXITS.GUILD_BONUS],
-		naturalEndRemedy: ALTERATION_REMEDIES.SLEEP
+		naturalEndRemedy: ALTERATION_REMEDIES.SLEEP,
+		healthRatioPerHour: AlterationConstants.SLEEP_HEALTH_RATIO_PER_HOUR
 	});
 
 	public static readonly DRUNK = new Effect("drunk", ":zany_face:", 240, {
@@ -252,6 +256,13 @@ export class Effect {
 
 	get naturalEndRemedy(): AlterationRemedy | undefined {
 		return this.definition.naturalEndRemedy;
+	}
+
+	/**
+	 * Ratio of the max health recovered per hour spent in the activity, 0 for an activity that gives no health back
+	 */
+	get healthRatioPerHour(): number {
+		return this.definition.healthRatioPerHour ?? 0;
 	}
 
 	isActivity(): boolean {

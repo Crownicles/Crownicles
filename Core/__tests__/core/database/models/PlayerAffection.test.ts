@@ -112,6 +112,10 @@ describe("Player alteration slots", () => {
 			});
 		});
 
+		it("lets through an affection whose time is over while it waits for its trigger", () => {
+			expect(findBlockingAlteration(buildPlayer(affection(Effect.SICK, -HOUR_MS, true)), noAlteration)).toBeNull();
+		});
+
 		it("lets through an affection the command does not refuse", () => {
 			expect(findBlockingAlteration(buildPlayer(affection(Effect.SICK, HOUR_MS)), {
 				allowedEffects: [],

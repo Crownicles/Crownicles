@@ -3,7 +3,7 @@ import {
 } from "vitest";
 import { Effect } from "../../src/types/Effect";
 import {
-	ACTIVITY_EXITS, AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES, ALTERATION_SLOTS, COOKED_REMEDIES
+	ACTIVITY_EXITS, AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants, COOKED_REMEDIES
 } from "../../src/constants/AlterationConstants";
 
 describe("Effect", () => {
@@ -114,6 +114,13 @@ describe("Effect remedies", () => {
 		expect(Effect.JAILED.allowsExit(ACTIVITY_EXITS.GUILD_BONUS)).toBe(false);
 		expect(Effect.JAILED.allowsExit(ACTIVITY_EXITS.UNLOCK)).toBe(true);
 		expect(Effect.SLEEPING.allowsExit(ACTIVITY_EXITS.GUILD_BONUS)).toBe(true);
+	});
+
+	it("gives health back during the sleep only", () => {
+		const restoring = Effect.getAllOfSlot(ALTERATION_SLOTS.ACTIVITY).filter(activity => activity.healthRatioPerHour > 0);
+
+		expect(restoring).toEqual([Effect.SLEEPING]);
+		expect(Effect.SLEEPING.healthRatioPerHour).toBe(AlterationConstants.SLEEP_HEALTH_RATIO_PER_HOUR);
 	});
 
 	it("cures drunk and confounded at the natural end of the sleep", () => {

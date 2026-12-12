@@ -7,7 +7,6 @@ import {
 	AffectionMinimumDurationTrigger,
 	ALTERATION_END_CAUSES,
 	ALTERATION_SLOTS,
-	AlterationConstants,
 	AlterationEndCause,
 	AlterationRemedy,
 	COOKED_REMEDIES,
@@ -72,31 +71,31 @@ function endCauseOfRemedy(remedy: AlterationRemedy): AlterationEndCause {
 }
 
 /**
- * Health recovered by the time slept, credited when the sleep ends
+ * Health recovered by the time spent in the activity (the sleep), credited when it ends
  */
-function sleptHealth(player: Player, date: Date): number {
-	const sleepDuration = minutesToMilliseconds(asMinutes(player.effectDuration));
-	const sleepEnd = player.effectEndDate.valueOf();
-	const slept = Math.min(Math.max(Math.min(date.valueOf(), sleepEnd) - (sleepEnd - sleepDuration), 0), sleepDuration);
-	return Math.round(player.getMaxHealth() * AlterationConstants.SLEEP_HEALTH_RATIO_PER_HOUR * millisecondsToHours(asMilliseconds(slept)));
+function activityHealth(player: Player, activity: Effect, date: Date): number {
+	const duration = minutesToMilliseconds(asMinutes(player.effectDuration));
+	const end = player.effectEndDate.valueOf();
+	const spent = Math.min(Math.max(Math.min(date.valueOf(), end) - (end - duration), 0), duration);
+	return Math.round(player.getMaxHealth() * activity.healthRatioPerHour * millisecondsToHours(asMilliseconds(spent)));
 }
 
 /**
- * Credit the health of the sleep that just ended
+ * Credit the health of the activity that just ended
  */
-async function creditSleepUnderLock(
+async function creditActivityHealthUnderLock(
 	player: Locked<Player>,
 	request: AlterationEndRequest,
-	sleep: number
+	recovered: number
 ): Promise<Pick<EndedAlteration, "healthRecovered" | "healthAffectionShare">> {
-	if (sleep <= 0) {
+	if (recovered <= 0) {
 		return {};
 	}
 
-	// The share of the affection is told by the end of the sleep, with the health recovered
+	// The share of the affection is told by the end of the activity, with the health recovered
 	const healthResponse: CrowniclesPacket[] = [];
 	const change = await player.addHealth({
-		amount: sleep,
+		amount: recovered,
 		response: healthResponse,
 		reason: NumberChangeReason.SLEEP
 	});
@@ -120,7 +119,7 @@ async function clearActivityUnderLock(player: Locked<Player>, request: Alteratio
 	if (isNatural && !player.currentEffectFinished(date)) {
 		return null;
 	}
-	const sleep = activity === Effect.SLEEPING ? sleptHealth(player, date) : 0;
+	const recovered = activityHealth(player, activity, date);
 	if (isNatural) {
 		await TravelTime.clearActivity(player);
 	}
@@ -128,7 +127,7 @@ async function clearActivityUnderLock(player: Locked<Player>, request: Alteratio
 		// IGNORE: without a reason from the caller, the skipped time is not logged
 		await TravelTime.removeEffect(player, request.reason ?? NumberChangeReason.IGNORE);
 	}
-	const health = await creditSleepUnderLock(player, request, sleep);
+	const health = await creditActivityHealthUnderLock(player, request, recovered);
 	const followingPackets: CrowniclesPacket[] = [];
 	if (isNatural && activity.naturalEndRemedy) {
 		await cureAffectionUnderLock(player, activity.naturalEndRemedy, {
@@ -180,13 +179,30 @@ async function clearAffectionUnderLock(player: Locked<Player>, request: Alterati
 	};
 }
 
+/**
+ * Whether the end is told: only in the response of the player, for the alterations whose end is announced
+ */
+function isToldEnd(ended: EndedAlteration, request: AlterationEndRequest): boolean {
+	if (!request.notify || request.cause === ALTERATION_END_CAUSES.REPLACED) {
+		return false;
+	}
+	return ended.alteration.announcesEnd;
+}
+
+function isEndPacketOf(packet: CrowniclesPacket, player: Player, alterationId: string): boolean {
+	if (!(packet instanceof PlayerAlterationEndedPacket)) {
+		return false;
+	}
+	return packet.keycloakId === player.keycloakId && packet.alterationId === alterationId;
+}
+
+/**
+ * Tell the end, at most once per response, then the ends it caused
+ */
 function pushEndPacket(player: Player, ended: EndedAlteration, request: AlterationEndRequest, date: Date): void {
 	const alterationId = ended.alteration.id;
-	const isTold = request.notify && ended.alteration.announcesEnd && request.cause !== ALTERATION_END_CAUSES.REPLACED;
-	const alreadyTold = request.response.some(packet => packet instanceof PlayerAlterationEndedPacket
-		&& packet.keycloakId === player.keycloakId
-		&& packet.alterationId === alterationId);
-	if (isTold && !alreadyTold) {
+	const alreadyTold = request.response.some(packet => isEndPacketOf(packet, player, alterationId));
+	if (isToldEnd(ended, request) && !alreadyTold) {
 		const remainingAffection = player.getAffection(date);
 		request.response.push(makePacket(PlayerAlterationEndedPacket, {
 			keycloakId: player.keycloakId,
@@ -197,9 +213,7 @@ function pushEndPacket(player: Player, ended: EndedAlteration, request: Alterati
 			...ended.healthAffectionShare ? { healthAffectionShare: ended.healthAffectionShare } : {}
 		}));
 	}
-	if (request.notify) {
-		request.response.push(...ended.followingPackets);
-	}
+	request.response.push(...ended.followingPackets);
 }
 
 /**
@@ -242,24 +256,44 @@ export async function cureAffectionUnderLock(player: Locked<Player>, remedy: Alt
 }
 
 /**
+ * The spread health loss of the affection of the player over its duration, null when it has none
+ */
+function getSpreadHealthLoss(player: Player): {
+	affection: Effect;
+	ratio: number;
+	start: number;
+	end: number;
+} | null {
+	const affection = Effect.getById(player.affectionId);
+	const ratio = affection?.effects.spreadHealthLossRatio;
+	if (!affection || ratio === undefined) {
+		return null;
+	}
+	const start = player.affectionStartDate?.valueOf();
+	const end = player.affectionEndDate?.valueOf();
+	return start === undefined || end === undefined
+		? null
+		: {
+			affection, ratio, start, end
+		};
+}
+
+/**
  * Apply the share of the spread health loss of the affection due at the given date. It never brings the player below
  * the minimum health
  */
 export async function applySpreadHealthLossUnderLock(player: Locked<Player>, response: CrowniclesPacket[], date: Date): Promise<void> {
-	const affection = Effect.getById(player.affectionId);
-	const ratio = affection?.effects.spreadHealthLossRatio;
-	const start = player.affectionStartDate?.valueOf();
-	const end = player.affectionEndDate?.valueOf();
-	if (!affection || ratio === undefined || start === undefined || end === undefined) {
+	const spread = getSpreadHealthLoss(player);
+	if (!spread) {
 		return;
 	}
-	const duration = end - start;
+	const duration = spread.end - spread.start;
 	const {
 		loss, totalLost
 	} = computeSpreadHealthLoss({
-		totalLoss: Math.round(player.getMaxHealth() * ratio),
+		totalLoss: Math.round(player.getMaxHealth() * spread.ratio),
 		alreadyLost: player.affectionHealthLost,
-		elapsedRatio: duration > 0 ? (date.valueOf() - start) / duration : 1,
+		elapsedRatio: duration > 0 ? (date.valueOf() - spread.start) / duration : 1,
 		health: player.getHealth()
 	});
 	if (totalLost === player.affectionHealthLost) {
@@ -277,7 +311,7 @@ export async function applySpreadHealthLossUnderLock(player: Locked<Player>, res
 	});
 	response.push(makePacket(PlayerAffectionHealthLostPacket, {
 		keycloakId: player.keycloakId,
-		affectionId: affection.id,
+		affectionId: spread.affection.id,
 		healthLost: loss
 	}));
 }
@@ -323,9 +357,11 @@ async function meetAffectionTriggerUnderLock(player: Locked<Player>, notice: Alt
 	await endAffectionIfDueUnderLock(player, notice);
 }
 
+/**
+ * Whether the affection of the player still lasts until the given trigger
+ */
 function awaitsTrigger(player: Player, trigger: AffectionMinimumDurationTrigger): boolean {
-	const affection = Effect.getById(player.affectionId);
-	return Boolean(affection?.isAffection()) && player.affectionLastsUntilTrigger && affection?.minimumDurationTrigger === trigger;
+	return player.affectionLastsUntilTrigger && Effect.getById(player.affectionId)?.minimumDurationTrigger === trigger;
 }
 
 /**

@@ -40,11 +40,14 @@ export function findBlockingAlteration(player: Player, requirement: AlterationRe
 			remainingTime: player.effectRemainingTime()
 		};
 	}
-	const affection = player.getAffection(date);
+
+	// An affection refuses commands during its normal duration only, not while it waits for its trigger
+	const remainingTime = player.affectionRemainingTime(date);
+	const affection = remainingTime > 0 ? player.getAffection(date) : null;
 	if (affection && isRefusedBy(affection, requirement)) {
 		return {
 			alteration: affection,
-			remainingTime: player.affectionRemainingTime(date)
+			remainingTime
 		};
 	}
 	return null;
