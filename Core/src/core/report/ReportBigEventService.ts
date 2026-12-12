@@ -55,6 +55,7 @@ import { getAvailablePetEntity } from "../../data/events/OutcomeRequirements";
 import { EventTraces } from "../../data/events/EventTraces";
 import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
 import { notifyQuestStepOfBigEvent } from "../quests/Quests";
+import { rememberWornEquipmentBillUnderLock } from "../death/RepairBill";
 
 /**
  * Check all missions to check when you execute a big event
@@ -106,20 +107,50 @@ function handleFirstReportEnd(event: BigEvent, possibility: PossibilityEntry, fr
 }
 
 /**
- * Pick a random outcome among the ones whose condition passes for the
- * given player. Pure read of game data — safe outside the lock.
+ * The outcomes of the possibility the player can get: their requirements and condition pass. Pure read of game data — safe outside the lock.
+ * @param possibility
+ * @param player
+ * @param traces - The traces the player carries, as read by this occurrence of the event
+ */
+async function getPickableOutcomes(possibility: PossibilityEntry, player: Player, traces: EventTraces): Promise<PossibilityOutcomeEntry[]> {
+	const validOutcomes: PossibilityOutcomeEntry[] = [];
+	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, player, traces)) {
+		if (!outcome.condition || await verifyPossibilityOutcomeCondition(outcome.condition, player)) {
+			validOutcomes.push([key, outcome]);
+		}
+	}
+	return validOutcomes;
+}
+
+/**
+ * Pick a random outcome among the ones the player can get. The possibilities without any are never offered
  * @param possibility
  * @param freshPlayer
  * @param traces - The traces the player carries, as read by this occurrence of the event
  */
 async function pickRandomOutcome(possibility: PossibilityEntry, freshPlayer: Player, traces: EventTraces): Promise<PossibilityOutcomeEntry> {
-	const validOutcomes: PossibilityOutcomeEntry[] = [];
-	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, freshPlayer, traces)) {
-		if (!outcome.condition || await verifyPossibilityOutcomeCondition(outcome.condition, freshPlayer)) {
-			validOutcomes.push([key, outcome]);
-		}
+	const validOutcomes = await getPickableOutcomes(possibility, freshPlayer, traces);
+	if (validOutcomes.length === 0) {
+		throw new Error(`The possibility ${possibility[0]} has no outcome for the player ${freshPlayer.id}`);
 	}
 	return RandomUtils.crowniclesRandom.pick(validOutcomes);
+}
+
+/**
+ * The possibilities of the event offered to the player: those with at least one outcome they can get. A player whose
+ * money is frozen by a debt cannot get the paid outcomes, which can leave a possibility without any
+ * @param event
+ * @param player
+ */
+async function getOfferedPossibilities(event: BigEvent, player: Player): Promise<PossibilityEntry[]> {
+	const traces = await event.getTraces(player);
+	const offered: PossibilityEntry[] = [];
+	for (const possibility of await event.getPossibilities(player)) {
+		if ((await getPickableOutcomes(possibility, player, traces)).length > 0) {
+			offered.push(possibility);
+		}
+	}
+	return offered;
 }
 
 /**
@@ -193,9 +224,12 @@ async function applyLockedOutcomeUnderLock(
 		event, possibility, randomOutcome, time, pet, nextIntroVariant
 	} = outcomeContext;
 	lockedPlayer.nextEvent = null;
+	await rememberWornEquipmentBillUnderLock(lockedPlayer);
 	await lockedPlayer.save();
 
-	const newMapLink = await applyPossibilityOutcome({
+	const {
+		newMapLink, scoreAfterFight
+	} = await applyPossibilityOutcome({
 		eventId: event.id,
 		possibilityName: possibility[0],
 		outcome: randomOutcome,
@@ -217,7 +251,8 @@ async function applyLockedOutcomeUnderLock(
 			possibilityId: possibility[0],
 			outcomeId: randomOutcome[0],
 			fight: randomOutcome[1].fight,
-			destination
+			destination,
+			score: scoreAfterFight
 		}
 		: null;
 
@@ -357,7 +392,7 @@ async function doPossibility(
  * @returns
  */
 async function doEvent(event: BigEvent, player: Player, time: number, context: PacketContext, response: CrowniclesPacket[]): Promise<void> {
-	const possibilities = await event.getPossibilities(player);
+	const possibilities = await getOfferedPossibilities(event, player);
 
 	const collector = new ReactionCollectorBigEvent(
 		event.id,

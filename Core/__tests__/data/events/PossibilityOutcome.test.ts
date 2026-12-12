@@ -16,6 +16,7 @@ import { PetExpeditions } from "../../../src/core/database/game/models/PetExpedi
 import { PlayerTalismansManager } from "../../../src/core/database/game/models/PlayerTalismans";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import { EventTraces } from "../../../src/data/events/EventTraces";
+import { BigEventConstants } from "../../../../Lib/src/constants/BigEventConstants";
 
 // Mock des dépendances
 vi.mock("../../../src/core/database/game/models/PlayerMissionsInfo");
@@ -451,6 +452,27 @@ describe("PossibilityOutcome Requirements", () => {
 
 		it("should offer the bed again once the cooldown is over", async () => {
 			expect(await isBedOutcomeValid(new Date(Date.now() - HomeConstants.BED_COOLDOWN_MS - 1))).toBe(true);
+		});
+	});
+
+	describe("Paid outcomes while the money is frozen", () => {
+		const paid: PossibilityOutcome = { money: -350, tags: [BigEventConstants.MONEY_USAGE_TAG] };
+		const lost: PossibilityOutcome = { money: -150 };
+		const withDebt = (debt: number): Player => ({
+			...mockPlayer,
+			isMoneyFrozen: () => debt > 0
+		}) as Player;
+
+		it("should hide the outcomes the player pays for while they owe a debt, not the money they lose", async () => {
+			expect(await getValidOutcomesForPlayer({
+				paid, lost
+			}, withDebt(500))).toEqual([["lost", lost]]);
+		});
+
+		it("should offer them again once the debt is repaid", async () => {
+			expect(await getValidOutcomesForPlayer({
+				paid, lost
+			}, withDebt(0))).toEqual([["paid", paid], ["lost", lost]]);
 		});
 	});
 

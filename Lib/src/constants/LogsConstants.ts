@@ -82,7 +82,11 @@ export enum NumberChangeReason {
 	KING_CHALLENGE,
 
 	// Letters of the king during a newcomer's first week
-	ROYAL_MAIL
+	ROYAL_MAIL,
+
+	// Death rework (#5189): the repair bill of /respawn and the repayments of the debt at the notary
+	REPAIR_BILL,
+	DEBT_REPAYMENT
 }
 
 export enum ShopItemType {

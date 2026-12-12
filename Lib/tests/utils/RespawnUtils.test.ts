@@ -1,0 +1,234 @@
+import {
+	describe, expect, it
+} from "vitest";
+import {
+	capHealthLoss,
+	getDebtCap,
+	getHealthAlert,
+	getHealthLossCap,
+	getRepairBill,
+	getRepairPrice,
+	getRespawnHealth,
+	getRespawnScoreLoss,
+	rememberRepairBill,
+	settleRepairBill
+} from "../../src/utils/RespawnUtils";
+import {
+	HEALTH_ALERTS, RespawnConstants
+} from "../../src/constants/RespawnConstants";
+import { ItemRarity } from "../../src/constants/ItemConstants";
+import { ItemEnchantment } from "../../src/types/ItemEnchantment";
+
+describe("RespawnUtils", () => {
+	describe("capHealthLoss", () => {
+		it("caps a loss at the share of the max health", () => {
+			expect(capHealthLoss(-120, 100, 0.6)).toBe(-60);
+			expect(capHealthLoss(-120, 100, 0.9)).toBe(-90);
+		});
+
+		it("rounds the cap down, so that a loss never takes more than the share", () => {
+			expect(getHealthLossCap(15, 0.6)).toBe(9);
+			expect(capHealthLoss(-50, 15, 0.6)).toBe(-9);
+		});
+
+		it("keeps the losses under the cap and the gains", () => {
+			expect(capHealthLoss(-60, 100, 0.6)).toBe(-60);
+			expect(capHealthLoss(-20, 100, 0.6)).toBe(-20);
+			expect(capHealthLoss(500, 100, 0.6)).toBe(500);
+			expect(capHealthLoss(0, 100, 0.6)).toBe(0);
+		});
+	});
+
+	describe("getHealthAlert", () => {
+		it("alerts under the low health share of the max health", () => {
+			expect(getHealthAlert(29, 100, 0.6)).toBe(HEALTH_ALERTS.LOW_HEALTH);
+			expect(getHealthAlert(0, 100, 0.6)).toBe(HEALTH_ALERTS.LOW_HEALTH);
+		});
+
+		it("hints that a single loss can kill when the health is within its cap", () => {
+			expect(getHealthAlert(30, 100, 0.6)).toBe(HEALTH_ALERTS.ONE_HIT);
+			expect(getHealthAlert(60, 100, 0.6)).toBe(HEALTH_ALERTS.ONE_HIT);
+			expect(getHealthAlert(89, 100, 0.9)).toBe(HEALTH_ALERTS.ONE_HIT);
+		});
+
+		it("stays silent above the cap of a single loss", () => {
+			expect(getHealthAlert(61, 100, 0.6)).toBeNull();
+			expect(getHealthAlert(100, 100, 0.6)).toBeNull();
+		});
+	});
+
+	describe("getRespawnHealth", () => {
+		it("gives back the respawn share of the max health, rounded up", () => {
+			expect(getRespawnHealth(100)).toBe(30);
+			expect(getRespawnHealth(15)).toBe(5);
+			expect(getRespawnHealth(10)).toBe(3);
+		});
+	});
+
+	describe("getRespawnScoreLoss", () => {
+		it("takes the fixed loss of the level", () => {
+			expect(getRespawnScoreLoss(1_000_000, 1)).toBe(975);
+			expect(getRespawnScoreLoss(1_000_000, 100)).toBe(8400);
+		});
+
+		it("never takes more than the share of the score", () => {
+			expect(getRespawnScoreLoss(5000, 100)).toBe(500);
+			expect(getRespawnScoreLoss(9000, 1)).toBe(900);
+			expect(getRespawnScoreLoss(9741, 1)).toBe(974);
+			expect(getRespawnScoreLoss(0, 50)).toBe(0);
+		});
+	});
+
+	describe("getDebtCap", () => {
+		it("grows with the square of the level", () => {
+			expect(getDebtCap(1)).toBe(12004);
+			expect(getDebtCap(25)).toBe(14500);
+			expect(getDebtCap(50)).toBe(22000);
+			expect(getDebtCap(100)).toBe(52000);
+			expect(getDebtCap(125)).toBe(74500);
+		});
+
+		it("never exceeds the maximum debt", () => {
+			expect(getDebtCap(149)).toBe(RespawnConstants.DEBT_CAP.MAX);
+			expect(getDebtCap(300)).toBe(RespawnConstants.DEBT_CAP.MAX);
+		});
+	});
+
+	describe("getRepairPrice", () => {
+		it("charges the value of an item without upgrade nor enchantment", () => {
+			expect(getRepairPrice({
+				value: 20, rarity: ItemRarity.COMMON, level: 0, enchantmentId: null
+			})).toBe(20);
+			expect(getRepairPrice({
+				value: 1690, rarity: ItemRarity.EPIC, level: 0, enchantmentId: null
+			})).toBe(1690);
+		});
+
+		it("adds the price of every upgrade level reached, times the multiplier", () => {
+			expect(getRepairPrice({
+				value: 1690, rarity: ItemRarity.EPIC, level: 2, enchantmentId: null
+			})).toBe(3065);
+		});
+
+		it("adds the enchanter money price of the enchantment, times the multiplier", () => {
+			expect(getRepairPrice({
+				value: 1690, rarity: ItemRarity.EPIC, level: 2, enchantmentId: ItemEnchantment.DEFENSE_2.id
+			})).toBe(20565);
+			expect(getRepairPrice({
+				value: 5000, rarity: ItemRarity.LEGENDARY, level: 4, enchantmentId: ItemEnchantment.ALL_ATTACK_3.id
+			})).toBe(37625);
+		});
+
+		it("counts the level of the royal blacksmith, modulated by the rarity", () => {
+			expect(getRepairPrice({
+				value: 10000, rarity: ItemRarity.MYTHICAL, level: 5, enchantmentId: ItemEnchantment.MAX_ENERGY_3.id
+			})).toBe(73498);
+		});
+
+		it("ignores an unknown enchantment", () => {
+			expect(getRepairPrice({
+				value: 1690, rarity: ItemRarity.EPIC, level: 0, enchantmentId: "unknown"
+			})).toBe(1690);
+		});
+	});
+
+	describe("getRepairBill", () => {
+		it("adds the repair of every equipped item", () => {
+			expect(getRepairBill([
+				{
+					value: 20, rarity: ItemRarity.COMMON, level: 0, enchantmentId: null
+				},
+				{
+					value: 1690, rarity: ItemRarity.EPIC, level: 2, enchantmentId: null
+				}
+			])).toBe(3085);
+		});
+
+		it("is free without equipment", () => {
+			expect(getRepairBill([])).toBe(0);
+		});
+	});
+
+	describe("rememberRepairBill", () => {
+		it("replaces the memory with a bill at least as high and starts counting again", () => {
+			expect(rememberRepairBill({
+				bill: 1000, bigEventsSince: 3
+			}, 1000)).toEqual({
+				bill: 1000, bigEventsSince: 0
+			});
+			expect(rememberRepairBill({
+				bill: 1000, bigEventsSince: 3
+			}, 2000)).toEqual({
+				bill: 2000, bigEventsSince: 0
+			});
+		});
+
+		it("keeps a higher bill while counting the big events worn without it", () => {
+			expect(rememberRepairBill({
+				bill: 1000, bigEventsSince: 0
+			}, 10)).toEqual({
+				bill: 1000, bigEventsSince: 1
+			});
+		});
+
+		it("only lets the bill fall after the big events of the memory spent without the remembered equipment", () => {
+			let memory = {
+				bill: 20000, bigEventsSince: 0
+			};
+			for (let bigEvent = 1; bigEvent < RespawnConstants.REPAIR_BILL_MEMORY_BIG_EVENTS; bigEvent++) {
+				memory = rememberRepairBill(memory, 500);
+				expect(memory.bill).toBe(20000);
+			}
+			expect(rememberRepairBill(memory, 500)).toEqual({
+				bill: 500, bigEventsSince: 0
+			});
+		});
+	});
+
+	describe("settleRepairBill", () => {
+		it("pays the whole bill with the money carried", () => {
+			expect(settleRepairBill(3000, {
+				money: 5000, debt: 0, debtCap: 12000
+			})).toEqual({
+				paid: 3000, debtAdded: 0, debtErased: 0, debt: 0
+			});
+		});
+
+		it("turns the missing money into a debt", () => {
+			expect(settleRepairBill(3000, {
+				money: 1000, debt: 0, debtCap: 12000
+			})).toEqual({
+				paid: 1000, debtAdded: 2000, debtErased: 0, debt: 2000
+			});
+		});
+
+		it("adds the missing money to the debt already owed", () => {
+			expect(settleRepairBill(3000, {
+				money: 0, debt: 4000, debtCap: 12000
+			})).toEqual({
+				paid: 0, debtAdded: 3000, debtErased: 0, debt: 7000
+			});
+		});
+
+		it("erases the part of the debt above the cap", () => {
+			expect(settleRepairBill(30000, {
+				money: 5000, debt: 0, debtCap: 12000
+			})).toEqual({
+				paid: 5000, debtAdded: 12000, debtErased: 13000, debt: 12000
+			});
+			expect(settleRepairBill(3000, {
+				money: 0, debt: 11000, debtCap: 12000
+			})).toEqual({
+				paid: 0, debtAdded: 1000, debtErased: 2000, debt: 12000
+			});
+		});
+
+		it("never erases a debt already owed above the cap", () => {
+			expect(settleRepairBill(3000, {
+				money: 0, debt: 15000, debtCap: 12000
+			})).toEqual({
+				paid: 0, debtAdded: 0, debtErased: 3000, debt: 15000
+			});
+		});
+	});
+});

@@ -4,6 +4,8 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { OutcomeRandomItem } from "./PossibilityOutcome";
+import { memorizeLethalAlterationUnderLock } from "../../core/death/LethalAlteration";
+import { TravelTime } from "../../core/maps/TravelTime";
 
 /**
  * Consequences of the fight of an outcome, applied once it is won or lost
@@ -79,26 +81,36 @@ async function applyFightHealthUnderLock(health: number | undefined, player: Loc
 	if (!health) {
 		return 0;
 	}
-	await player.addHealth({
+	const healthParameters = {
 		amount: health,
 		response,
 		reason: NumberChangeReason.BIG_EVENT
-	});
-	return health;
+	};
+	await player.addHealth(healthParameters);
+	return healthParameters.amount;
 }
 
+/**
+ * Apply the alteration of the fight. The alteration of a fight that killed the player is kept for /respawn instead:
+ * applied over the death, it would erase it
+ */
 async function applyFightEffectUnderLock(consequences: OutcomeFightConsequences, player: Locked<Player>): Promise<OutcomeFightConsequencesResult["effect"]> {
 	if (!consequences.effect) {
 		return undefined;
 	}
-	await player.setLastReportWithEffect(
-		consequences.lostTime ?? 0,
-		Effect.getById(consequences.effect) ?? Effect.NO_EFFECT,
-		NumberChangeReason.BIG_EVENT
-	);
+	const alteration = {
+		effect: Effect.getById(consequences.effect) ?? Effect.NO_EFFECT,
+		lostTime: consequences.lostTime ?? 0
+	};
+	if (player.isDead()) {
+		await memorizeLethalAlterationUnderLock(player, alteration);
+	}
+	else {
+		await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT);
+	}
 	return {
-		name: player.effectId,
-		time: player.effectDuration
+		name: alteration.effect.id,
+		time: TravelTime.getEffectDuration(alteration.effect, alteration.lostTime)
 	};
 }
 

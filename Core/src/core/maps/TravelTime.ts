@@ -299,6 +299,15 @@ export abstract class TravelTime {
 	}
 
 	/**
+	 * Duration in minutes of an effect applied with the given time
+	 * @param effect
+	 * @param time The time given with the effect, only used by the effects with a custom duration
+	 */
+	static getEffectDuration(effect: Effect, time: number): number {
+		return this.shouldUseCustomDuration(effect, time) ? time : effect.timeMinutes;
+	}
+
+	/**
 	 * Apply an effect to a player
 	 * @param player
 	 * @param effect
@@ -321,13 +330,9 @@ export abstract class TravelTime {
 
 		// Apply the new effect
 		player.effectId = effect.id;
-		if (this.shouldUseCustomDuration(effect, time)) {
-			// OCCUPIED always uses custom duration, SLEEPING only if time > 0 is provided
-			player.effectDuration = time;
-		}
-		else {
-			player.effectDuration = effect.timeMinutes;
-		}
+
+		// OCCUPIED always uses custom duration, SLEEPING only if time > 0 is provided
+		player.effectDuration = this.getEffectDuration(effect, time);
 		player.effectEndDate = new Date(date.valueOf() + minutesToMilliseconds(asMinutes(player.effectDuration)));
 
 		// Save and log

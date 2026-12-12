@@ -36,18 +36,50 @@ import {
 import { OutcomeFight } from "./OutcomeFight";
 import { EventTraces } from "./EventTraces";
 import { reportExperience } from "../../core/onboarding/OnboardingExperience";
+import { memorizeLethalAlterationUnderLock } from "../../core/death/LethalAlteration";
 
-async function applyOutcomeScore(outcome: PossibilityOutcome, time: number, player: Player, response: CrowniclesPacket[]): Promise<number> {
+/**
+ * Score of the report: the trip, the small events met on the way and the bonus of the outcome, blessing included
+ */
+async function getOutcomeScore(outcome: PossibilityOutcome, time: number, player: Player): Promise<number> {
 	const scoreChange = TravelTime.timeTravelledToScore(minutesToMilliseconds(asMinutes(time)))
 		+ await PlayerSmallEvents.calculateCurrentScore(player)
 		+ (outcome.bonusPoints ?? 0);
-	const scoreParameters = {
+	return Math.round(scoreChange * BlessingManager.getInstance().getScoreMultiplier());
+}
+
+/**
+ * Credit the score of the report, the one shown with the outcome. The report that kills gives no points, and the
+ * score of an outcome that starts a fight is only credited once the player survived it
+ * @returns The score shown with the outcome, and the part of it the fight still holds
+ */
+async function applyOutcomeScore(outcome: PossibilityOutcome, time: number, player: Player, response: CrowniclesPacket[]): Promise<{
+	score: number;
+	scoreAfterFight: number;
+}> {
+	if (player.isDead()) {
+		return {
+			score: 0,
+			scoreAfterFight: 0
+		};
+	}
+	const score = await getOutcomeScore(outcome, time, player);
+	if (outcome.fight) {
+		return {
+			score,
+			scoreAfterFight: score
+		};
+	}
+	await player.addScore({
 		response,
-		amount: scoreChange,
-		reason: NumberChangeReason.BIG_EVENT
+		amount: score,
+		reason: NumberChangeReason.BIG_EVENT,
+		ignoreBlessing: true
+	});
+	return {
+		score,
+		scoreAfterFight: 0
 	};
-	await player.addScore(scoreParameters);
-	return scoreParameters.amount;
 }
 
 async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
@@ -87,34 +119,48 @@ async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Playe
 	return 0;
 }
 
-async function applyOutcomeEffect(outcome: PossibilityOutcome, player: Player): Promise<{
+/**
+ * Apply the alteration of the outcome and its lost time. The alteration of the outcome that killed the player is kept
+ * for /respawn instead: applied over the death, it would erase it
+ */
+async function applyOutcomeEffectUnderLock(outcome: PossibilityOutcome, player: Locked<Player>): Promise<{
 	name: string;
 	time: number;
 } | undefined> {
-	await player.setLastReportWithEffect(
-		outcome.lostTime ?? 0,
-		Effect.getById(outcome.effect ?? Effect.NO_EFFECT.id) ?? Effect.NO_EFFECT,
-		NumberChangeReason.BIG_EVENT
-	);
+	const alteration = {
+		effect: Effect.getById(outcome.effect ?? Effect.NO_EFFECT.id) ?? Effect.NO_EFFECT,
+		lostTime: outcome.lostTime ?? 0
+	};
+	if (player.isDead()) {
+		await memorizeLethalAlterationUnderLock(player, alteration);
+	}
+	else {
+		await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT);
+	}
 
 	if (outcome.effect) {
 		return {
-			time: player.effectDuration,
-			name: player.effectId
+			time: TravelTime.getEffectDuration(alteration.effect, alteration.lostTime),
+			name: alteration.effect.id
 		};
 	}
 
 	return undefined;
 }
 
+/**
+ * Apply the health change of the outcome
+ * @returns The change actually applied, a loss being capped
+ */
 async function applyOutcomeHealth(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
 	if (outcome.health && outcome.health !== 0) {
-		await player.addHealth({
+		const healthParameters = {
 			amount: outcome.health,
 			response,
 			reason: NumberChangeReason.BIG_EVENT
-		});
-		return outcome.health;
+		};
+		await player.addHealth(healthParameters);
+		return healthParameters.amount;
 	}
 	return 0;
 }
@@ -135,7 +181,7 @@ async function applyOutcomeMoneyUnderLock(outcome: PossibilityOutcome, time: num
 	}
 	const isMoneyChangePositive = moneyChange > 0;
 	const moneyChangeAbs = Math.abs(moneyChange);
-	if (!isMoneyChangePositive && outcome.tags?.includes("moneyUsage")) {
+	if (!isMoneyChangePositive && outcome.tags?.includes(BigEventConstants.MONEY_USAGE_TAG)) {
 		await player.spendMoney({
 			response,
 			amount: moneyChangeAbs,
@@ -248,7 +294,8 @@ async function applyOutcomeOneshot(outcome: PossibilityOutcome, player: Player, 
 		await player.addHealth({
 			amount: -player.getHealthValue(),
 			response,
-			reason: NumberChangeReason.BIG_EVENT
+			reason: NumberChangeReason.BIG_EVENT,
+			uncappedLoss: true
 		});
 	}
 }
@@ -348,18 +395,36 @@ type ApplyOutcome = {
 };
 
 /**
+ * What an outcome changed beyond its result packet
+ */
+export type AppliedOutcome = {
+
+	// Link the outcome sends the player through, if any
+	newMapLink: MapLink | null;
+
+	// Score shown with an outcome that starts a fight, credited once the player survived it: 0 otherwise
+	scoreAfterFight: number;
+};
+
+/**
  * Apply a possibility outcome to a player
  * @param possibilityOutcome
  * @param player
  * @param context
  * @param response
  */
-export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, player: Player, context: PacketContext, response: CrowniclesPacket[]): Promise<MapLink | null> {
+export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, player: Locked<Player>, context: PacketContext, response: CrowniclesPacket[]): Promise<AppliedOutcome> {
 	// Get player active objects for energy changes
 	const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 
+	// Health and oneshot first: the report that kills gives no points
+	const health = await applyOutcomeHealth(possibilityOutcome.outcome[1], player, response);
+	await applyOutcomeOneshot(possibilityOutcome.outcome[1], player, response);
+
 	// Score
-	const score = await applyOutcomeScore(possibilityOutcome.outcome[1], possibilityOutcome.time, player, response);
+	const {
+		score, scoreAfterFight
+	} = await applyOutcomeScore(possibilityOutcome.outcome[1], possibilityOutcome.time, player, response);
 
 	// Money
 	const money = await applyOutcomeMoneyUnderLock(possibilityOutcome.outcome[1], possibilityOutcome.time, player, response);
@@ -373,9 +438,6 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	// Experience
 	const experience = await applyOutcomeExperience(possibilityOutcome.outcome[1], player, response);
 
-	// Health
-	const health = await applyOutcomeHealth(possibilityOutcome.outcome[1], player, response);
-
 	// Karma
 	await applyOutcomeKarma(possibilityOutcome.outcome[1], player, response);
 
@@ -383,7 +445,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	const energy = applyOutcomeEnergy(possibilityOutcome.outcome[1], player, playerActiveObjects);
 
 	// Effect + lost time
-	const effect = await applyOutcomeEffect(possibilityOutcome.outcome[1], player);
+	const effect = await applyOutcomeEffectUnderLock(possibilityOutcome.outcome[1], player);
 
 	// Bed
 	if (possibilityOutcome.outcome[1].useBed) {
@@ -431,11 +493,10 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	// Next event
 	applyOutcomeNextEvent(possibilityOutcome.outcome[1], player);
 
-	// Oneshot
-	await applyOutcomeOneshot(possibilityOutcome.outcome[1], player, response);
-
-	// Forced link
-	return getNextMapLink(possibilityOutcome.outcome[1], player);
+	return {
+		newMapLink: getNextMapLink(possibilityOutcome.outcome[1], player),
+		scoreAfterFight
+	};
 }
 
 /**

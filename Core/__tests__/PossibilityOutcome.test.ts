@@ -13,6 +13,9 @@ import { Crownicles } from "../src/core/bot/Crownicles";
 import { setCrowniclesInstanceForTests } from "../src/app";
 import { PetConstants } from "../../Lib/src/constants/PetConstants";
 import { CommandReportBigEventResultRes } from "../../Lib/src/packets/commands/CommandReportPacket";
+import { Effect } from "../../Lib/src/types/Effect";
+import { TravelTime } from "../src/core/maps/TravelTime";
+import { PlayerSmallEvents } from "../src/core/database/game/models/PlayerSmallEvent";
 
 vi.mock("../src/core/database/game/models/InventorySlot", () => ({
 	InventorySlots: { getPlayerActiveObjects: vi.fn().mockResolvedValue({}) }
@@ -23,7 +26,10 @@ vi.mock("../src/core/database/game/models/PlayerSmallEvent", () => ({
 }));
 
 vi.mock("../src/core/maps/TravelTime", () => ({
-	TravelTime: { timeTravelledToScore: vi.fn().mockReturnValue(0) }
+	TravelTime: {
+		timeTravelledToScore: vi.fn().mockReturnValue(0),
+		getEffectDuration: vi.fn().mockReturnValue(45)
+	}
 }));
 
 vi.mock("../../Lib/src/utils/RandomUtils", () => ({
@@ -40,10 +46,13 @@ vi.mock("../src/core/blessings/BlessingManager", () => ({
 	BlessingManager: {
 		getInstance: () => ({
 			applyMoneyBlessing: (amount: number): number => amount,
-			getPetLoveMultiplier: (): number => 1
+			getPetLoveMultiplier: (): number => 1,
+			getScoreMultiplier: (): number => blessing.scoreMultiplier
 		})
 	}
 }));
+
+const blessing = vi.hoisted(() => ({ scoreMultiplier: 1 }));
 
 describe("applyPossibilityOutcome", () => {
 	it("persists money lost before experience reloads the player", async () => {
@@ -88,7 +97,7 @@ describe("applyPossibilityOutcome", () => {
 	});
 
 	it("keeps experience and health gained when experience reloads the player", async () => {
-		const persistedHealth = 1;
+		let persistedHealth = 1;
 		const initialExperience = 100;
 		let currentHealth = persistedHealth;
 		let currentExperience = initialExperience;
@@ -105,7 +114,9 @@ describe("applyPossibilityOutcome", () => {
 				return player;
 			}),
 			addHealth: vi.fn(async ({ amount }: { amount: number }) => {
+				// The health is saved under the lock of the player, before the experience reloads it
 				currentHealth += amount;
+				persistedHealth = currentHealth;
 				return true;
 			}),
 			addMoney: vi.fn().mockResolvedValue(undefined),
@@ -132,8 +143,8 @@ describe("applyPossibilityOutcome", () => {
 			reason: NumberChangeReason.BIG_EVENT,
 			response
 		});
-		expect(vi.mocked(player.addExperience).mock.invocationCallOrder[0])
-			.toBeLessThan(vi.mocked(player.addHealth).mock.invocationCallOrder[0]);
+		expect(vi.mocked(player.addHealth).mock.invocationCallOrder[0])
+			.toBeLessThan(vi.mocked(player.addExperience).mock.invocationCallOrder[0]);
 		expect(currentExperience).toBeGreaterThan(initialExperience);
 		expect(currentHealth).toBe(16);
 	});
@@ -286,5 +297,150 @@ describe("applyPossibilityOutcome", () => {
 
 			expect(resultPacket(response).karma).toBeUndefined();
 		});
+	});
+});
+describe("applyPossibilityOutcome of a lethal report", () => {
+	const resultPacket = (response: CrowniclesPacket[]): CommandReportBigEventResultRes =>
+		response.find(packet => packet instanceof CommandReportBigEventResultRes) as CommandReportBigEventResultRes;
+
+	/**
+	 * A player whose health change kills them when it brings the health to 0, the cap of a loss applied as Player.addHealth does
+	 */
+	const makePlayer = (health: number, lossCap = 1000): Player => {
+		const player = Object.assign(Object.create(Player.prototype) as Player, {
+			id: 1,
+			level: 10,
+			effectDuration: 0,
+			effectId: Effect.NO_EFFECT.id,
+			deathEffectId: null,
+			deathEffectLostTime: 0,
+			addEnergy: vi.fn(),
+			addExperience: vi.fn().mockResolvedValue(undefined),
+			addHealth: vi.fn((parameters: { amount: number; uncappedLoss?: boolean }) => {
+				if (!parameters.uncappedLoss) {
+					parameters.amount = Math.max(parameters.amount, -lossCap);
+				}
+				health = Math.max(0, health + parameters.amount);
+				if (health === 0) {
+					player.effectId = Effect.DEAD.id;
+				}
+				return Promise.resolve();
+			}),
+			getHealthValue: () => health,
+			addMoney: vi.fn().mockResolvedValue(undefined),
+			addScore: vi.fn().mockResolvedValue(undefined),
+			addTokens: vi.fn().mockResolvedValue(undefined),
+			save: vi.fn().mockResolvedValue(undefined),
+			setLastReportWithEffect: vi.fn().mockResolvedValue(undefined)
+		});
+		return player;
+	};
+
+	beforeEach(() => {
+		vi.mocked(TravelTime.timeTravelledToScore).mockReturnValue(120);
+		vi.mocked(PlayerSmallEvents.calculateCurrentScore).mockResolvedValue(30);
+	});
+
+	afterEach(() => {
+		vi.mocked(TravelTime.timeTravelledToScore).mockReturnValue(0);
+		vi.mocked(PlayerSmallEvents.calculateCurrentScore).mockResolvedValue(0);
+		blessing.scoreMultiplier = 1;
+	});
+
+	it("credits the score of the trip, the small events and the outcome, blessing included, and shows that one", async () => {
+		blessing.scoreMultiplier = 2;
+		const player = makePlayer(100);
+		const response: CrowniclesPacket[] = [];
+
+		const applied = await applyPossibilityOutcome({
+			eventId: 4, possibilityName: "wish", outcome: ["1", { bonusPoints: 50 }], time: 0
+		}, player, {} as PacketContext, response);
+
+		expect(player.addScore).toHaveBeenCalledWith({
+			response, amount: 400, reason: NumberChangeReason.BIG_EVENT, ignoreBlessing: true
+		});
+		expect(resultPacket(response).score).toBe(400);
+		expect(applied.scoreAfterFight).toBe(0);
+	});
+
+	it("gives no points for the report that kills, and shows none", async () => {
+		const player = makePlayer(20);
+		const response: CrowniclesPacket[] = [];
+
+		await applyPossibilityOutcome({
+			eventId: 4, possibilityName: "wish", outcome: ["1", { health: -30, bonusPoints: 50 }], time: 0
+		}, player, {} as PacketContext, response);
+
+		expect(player.isDead()).toBe(true);
+		expect(player.addScore).not.toHaveBeenCalled();
+		expect(resultPacket(response).score).toBe(0);
+	});
+
+	it("gives no points for a oneshot, which ignores the cap of a loss", async () => {
+		const player = makePlayer(80, 10);
+		const response: CrowniclesPacket[] = [];
+
+		await applyPossibilityOutcome({
+			eventId: 4, possibilityName: "wish", outcome: ["1", { oneshot: true }], time: 0
+		}, player, {} as PacketContext, response);
+
+		expect(player.isDead()).toBe(true);
+		expect(player.addScore).not.toHaveBeenCalled();
+		expect(resultPacket(response).oneshot).toBe(true);
+	});
+
+	it("shows the health loss actually applied once capped", async () => {
+		const player = makePlayer(100, 60);
+		const response: CrowniclesPacket[] = [];
+
+		await applyPossibilityOutcome({
+			eventId: 4, possibilityName: "wish", outcome: ["1", { health: -120 }], time: 0
+		}, player, {} as PacketContext, response);
+
+		expect(resultPacket(response).health).toBe(-60);
+		expect(player.isDead()).toBe(false);
+		expect(player.addScore).toHaveBeenCalled();
+	});
+
+	it("keeps the alteration of the lethal outcome for /respawn instead of applying it over the death", async () => {
+		const player = makePlayer(10);
+		const response: CrowniclesPacket[] = [];
+
+		await applyPossibilityOutcome({
+			eventId: 4, possibilityName: "wish", outcome: ["1", { health: -30, effect: Effect.OCCUPIED.id, lostTime: 45 }], time: 0
+		}, player, {} as PacketContext, response);
+
+		expect(player.setLastReportWithEffect).not.toHaveBeenCalled();
+		expect(player.effectId).toBe(Effect.DEAD.id);
+		expect(player.deathEffectId).toBe(Effect.OCCUPIED.id);
+		expect(player.deathEffectLostTime).toBe(45);
+		expect(player.save).toHaveBeenCalled();
+		expect(resultPacket(response).effect).toEqual({
+			name: Effect.OCCUPIED.id, time: 45
+		});
+	});
+
+	it("applies the alteration of an outcome the player survives", async () => {
+		const player = makePlayer(100);
+
+		await applyPossibilityOutcome({
+			eventId: 4, possibilityName: "wish", outcome: ["1", { health: -30, effect: Effect.OCCUPIED.id, lostTime: 45 }], time: 0
+		}, player, {} as PacketContext, []);
+
+		expect(player.setLastReportWithEffect).toHaveBeenCalledWith(45, Effect.OCCUPIED, NumberChangeReason.BIG_EVENT);
+		expect(player.deathEffectId).toBeNull();
+	});
+
+	it("holds the score shown with an outcome starting a fight until the player survives it", async () => {
+		const player = makePlayer(100);
+		const response: CrowniclesPacket[] = [];
+
+		const applied = await applyPossibilityOutcome({
+			eventId: 4, possibilityName: "wish", outcome: ["1", { fight: { monster: "bandit", level: 10 } }], time: 0
+		}, player, {} as PacketContext, response);
+
+		expect(player.addScore).not.toHaveBeenCalled();
+		expect(resultPacket(response).score).toBe(150);
+		expect(applied.scoreAfterFight).toBe(150);
 	});
 });

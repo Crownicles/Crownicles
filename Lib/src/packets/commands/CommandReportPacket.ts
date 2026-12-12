@@ -224,6 +224,9 @@ export class CommandReportBigEventFightResultRes extends CrowniclesPacket {
 	health!: number;
 
 	money!: number;
+
+	// Score shown with the outcome and lost because the player died in its fight
+	lostScore?: number;
 }
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)

@@ -10,6 +10,7 @@ import { Effect } from "../../../../../Lib/src/types/Effect";
 import { NumberChangeReason } from "../../../../../Lib/src/constants/LogsConstants";
 import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerDeathPacket } from "../../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { RespawnConstants } from "../../../../../Lib/src/constants/RespawnConstants";
 
 // Instance the mocked row lock hands back, so health mutations apply to the player under test.
 let lockedPlayer: Player;
@@ -129,6 +130,67 @@ describe("Player health and death", () => {
 			expect(player.getHealthValue()).toBe(1);
 			expect(countDeathPackets(response)).toBe(0);
 			expect(applyEffectSpy).not.toHaveBeenCalled();
+		});
+
+		it("never takes more than the cap share of the max health in a single loss, and tells the loss applied", async () => {
+			const player = buildPlayer({
+				level: 10,
+				classId: 0,
+				health: 1000
+			});
+			const maxHealth = player.getMaxHealth();
+			player.health = maxHealth;
+			const lossCap = Math.floor(maxHealth * RespawnConstants.HEALTH_LOSS_CAP_RATIO);
+			const parameters = {
+				amount: -1000,
+				response: [] as CrowniclesPacket[],
+				reason: NumberChangeReason.BIG_EVENT
+			};
+
+			await player.addHealth(parameters);
+
+			expect(parameters.amount).toBe(-lossCap);
+			expect(player.getHealthValue()).toBe(maxHealth - lossCap);
+			expect(player.isDead()).toBe(false);
+		});
+
+		it("still kills in a single hit a player whose health is within the cap", async () => {
+			const player = buildPlayer({
+				level: 10,
+				classId: 0,
+				health: 0
+			});
+			player.health = Math.floor(player.getMaxHealth() * RespawnConstants.HEALTH_LOSS_CAP_RATIO);
+			const response: CrowniclesPacket[] = [];
+
+			await player.addHealth({
+				amount: -1000,
+				response,
+				reason: NumberChangeReason.SMALL_EVENT
+			});
+
+			expect(player.getHealthValue()).toBe(0);
+			expect(countDeathPackets(response)).toBe(1);
+		});
+
+		it("does not cap a loss that is not a hit, such as a oneshot", async () => {
+			const player = buildPlayer({
+				level: 10,
+				classId: 0,
+				health: 0
+			});
+			player.health = player.getMaxHealth();
+			const response: CrowniclesPacket[] = [];
+
+			await player.addHealth({
+				amount: -player.getMaxHealth(),
+				response,
+				reason: NumberChangeReason.BIG_EVENT,
+				uncappedLoss: true
+			});
+
+			expect(player.getHealthValue()).toBe(0);
+			expect(countDeathPackets(response)).toBe(1);
 		});
 
 		it("caps the health to the maximum before applying the change", async () => {

@@ -30,7 +30,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const bigBadProperties = SmallEventDataController.instance.getById("bigBad")!.getProperties<BigBadProperties>();
 		switch (outRand) {
 			case SmallEventBigBadKind.LIFE_LOSS:
-				lifeLoss = RandomUtils.rangedInt(SmallEventConstants.BIG_BAD.HEALTH);
+				lifeLoss = -player.capHealthLoss(-RandomUtils.rangedInt(SmallEventConstants.BIG_BAD.HEALTH));
 				await player.addHealth({
 					amount: -lifeLoss,
 					response,
