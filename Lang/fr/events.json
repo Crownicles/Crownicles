@@ -3793,33 +3793,33 @@
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Votre premier adversaire vous attaque aux Portes du château, et c'est une oie. Elle siffle et vous pince le mollet dès que vous faites un pas vers l'entrée. Les gardes rient trop pour intervenir. Près d'eux, la jeune femme qui accueille les nouveaux venus se retient de rire, elle aussi.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Les Portes du château s'ouvrent en grand, mais pas pour vous : des aventuriers épuisés rentrent des Îles Brisées. Quatre d'entre eux portent une écaille grande comme une table, et l'un des porteurs boite. Un héraut annonce leur nouveau rang au Concours. La jeune femme qui accueille les nouveaux venus applaudit avec la foule.",
     "possibilities": {
-      "standGround": {
-        "text": "Tenir tête à l'oie.",
+      "carryScale": {
+        "text": "Aider à porter l'écaille.",
         "outcomes": {
-          "0": "Vous ouvrez grand les bras et avancez d'un pas : l'oie recule en protestant. Le seul garde qui avait parié sur vous partage ses gains avec vous, et la jeune femme vous fait signe d'entrer.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
-          "1": "Vous refusez de reculer, et l'oie aussi. Ce face-à-face amuse tant les gardes qu'ils vous lancent quelques pièces. L'oie finit par se lasser, et la jeune femme vient vous accueillir en souriant.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
+          "0": "Vous prenez la place du porteur qui boite. La foule vous acclame avec les autres, sans savoir qui vous êtes. Passé les Portes, leur chef vous paie comme un porteur, et la jeune femme vous rejoint.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
+          "1": "Vous glissez l'épaule sous l'écaille, à côté du porteur qui boite. Elle sent encore la mer. Une fois l'écaille posée, le porteur vous remercie de quelques pièces, et la jeune femme vous rejoint.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
         }
       },
-      "tameGoose": {
-        "text": "Amadouer l'oie.",
+      "askAdventurer": {
+        "text": "Interroger un aventurier.",
         "outcomes": {
-          "0": "Vous lancez un bout de pain loin de l'entrée, et l'oie s'y précipite. Derrière vous, un candidat qui n'osait pas passer vous remercie d'un petit objet. La jeune femme approuve d'un signe de tête.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
-          "1": "Vous tendez un bout de pain à l'oie, qui s'écarte pour le manger. Vous voyez enfin ce qu'elle défendait : un petit objet, qu'elle gardait comme un œuf. La jeune femme vous le laisse, car personne ne vient jamais réclamer ce que l'oie garde.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
+          "0": "Vous demandez à une archère de quelle bête vient cette écaille. Une petite bête, d'après elle. Elle vous donne un objet de son butin : elle en a assez porté pour aujourd'hui. La jeune femme vous rejoint.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
+          "1": "Vous demandez au plus âgé des aventuriers à quoi ressemblent les îles. Il répond seulement qu'il faut y aller pour comprendre, et vous donne un objet ramassé là-bas. La jeune femme sourit.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
         }
       },
-      "hideBehind": {
-        "text": "Se cacher derrière la jeune femme.",
+      "joinThem": {
+        "text": "Demander à partir avec eux.",
         "outcomes": {
-          "0": "Vous passez vite derrière la jeune femme. Elle chasse l'oie d'un simple claquement de mains, puis vous tend une potion pour la route, sans un mot sur votre courage.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
-          "1": "Vous vous cachez derrière la jeune femme. Elle esquive la charge de l'oie d'un pas de côté, et c'est vous qui êtes pincé. Confuse, elle vous tend une potion pour se faire pardonner.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
+          "0": "Vous demandez au chef des aventuriers de vous emmener la semaine prochaine. Il regarde vos mains vides : il vous faudra d'abord une arme. Il vous offre tout de même une potion, et la jeune femme vous rejoint.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
+          "1": "Vous demandez à partir avec les aventuriers. Leur chef refuse en riant : vous seriez son rival pour la Couronne. Beau joueur, il vous offre tout de même une potion. La jeune femme vous rejoint.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous restez figé sur place. L'oie vous tourne autour, puis part pincer le candidat suivant. La jeune femme vous fait signe d'avancer en retenant un rire.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
-          "1": "Vous marchez droit vers les Portes, la tête haute, comme si de rien n'était. L'oie vous pince à chaque pas jusqu'au seuil, où la jeune femme vous accueille sans réussir à garder son sérieux.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
+          "0": "Vous suivez l'écaille des yeux jusqu'à ce qu'elle disparaisse derrière les Portes. Quand vous vous retournez, la foule s'est dispersée, et la jeune femme vous attend.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là.",
+          "1": "Vous applaudissez si fort que le chef des aventuriers vous salue d'un signe de tête en passant. La jeune femme attend que la foule se disperse pour venir vous accueillir.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour gagner vos premiers jetons, puis de les dépenser avec le bouton **Avancer** de {command:report} : vous rejoindrez plus vite le roi, qui fait choisir un présent à chaque nouveau candidat. Votre voyage, lui, continue même quand vous n'êtes pas là."
         }
       }
     }

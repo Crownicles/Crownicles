@@ -1,6 +1,6 @@
 {
   "possibilities": {
-    "standGround": {
+    "carryScale": {
       "outcomes": {
         "0": {
           "money": 100
@@ -10,7 +10,7 @@
         }
       }
     },
-    "tameGoose": {
+    "askAdventurer": {
       "outcomes": {
         "0": {
           "randomItem": {
@@ -32,7 +32,7 @@
         }
       }
     },
-    "hideBehind": {
+    "joinThem": {
       "outcomes": {
         "0": {
           "randomItem": {
