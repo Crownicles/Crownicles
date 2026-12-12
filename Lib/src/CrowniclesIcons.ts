@@ -291,6 +291,7 @@ export const CrowniclesIcons: {
 			claimRent: string;
 			statusRented: string;
 			statusEmpty: string;
+			repayDebt: string;
 		};
 		back: string;
 		blacksmith: {
@@ -3370,7 +3371,8 @@ export const CrowniclesIcons: {
 			buy: "🔑",
 			claimRent: "💰",
 			statusRented: "🟢",
-			statusEmpty: "⚪"
+			statusEmpty: "⚪",
+			repayDebt: "🧾"
 		},
 		back: "↩️",
 		blacksmith: {

@@ -29,6 +29,7 @@ import {
 } from "../../../../utils/ErrorUtils";
 import { PacketUtils } from "../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
+import { addDeathThreatFields } from "./DeathThreatFields";
 
 const TRAVEL_BUTTON_IDS = {
 	BUY_HEAL: "buyHeal",
@@ -381,6 +382,7 @@ export async function reportTravelSummary(packet: CommandReportTravelSummaryRes,
 	if (!isStuckInCityWithEffect) {
 		addEnergyAndPointsFields(travelEmbed, packet, lng);
 	}
+	addDeathThreatFields(travelEmbed, packet, lng);
 	addAdviceField(travelEmbed, lng);
 
 	const row = buildTravelActionRow(packet, lng);

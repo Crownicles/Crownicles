@@ -3,6 +3,7 @@ import {
 	CommandReportApartmentAlreadyOwnedRes,
 	CommandReportApartmentBuyRes,
 	CommandReportApartmentClaimRentRes,
+	CommandReportNotaryDebtRepaidRes,
 	CommandReportApartmentClaimRentTooLowRes,
 	CommandReportApartmentRequiresHomeRes,
 	CommandReportBigEventFightResultRes,
@@ -239,6 +240,15 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportApartmentClaimRentRes)
 	async reportApartmentClaimRentRes(context: PacketContext, packet: CommandReportApartmentClaimRentRes): Promise<void> {
 		await sendHomeReport(HOME_REPORT_DESCRIPTORS.apartmentClaimRent, packet, context);
+	}
+
+	@packetHandler(CommandReportNotaryDebtRepaidRes)
+	async reportNotaryDebtRepaidRes(context: PacketContext, packet: CommandReportNotaryDebtRepaidRes): Promise<void> {
+		if (packet.repaid === 0) {
+			await handleClassicError(context, "commands:report.city.homes.notaryDebt.nothingRepaid", { debt: packet.debt });
+			return;
+		}
+		await sendHomeReport(packet.debt === 0 ? HOME_REPORT_DESCRIPTORS.notaryDebtRepaid : HOME_REPORT_DESCRIPTORS.notaryDebtPartlyRepaid, packet, context);
 	}
 
 	@packetHandler(CommandReportApartmentClaimRentTooLowRes)
