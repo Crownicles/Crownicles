@@ -227,6 +227,20 @@ export interface LoggedBigEventOutcome {
 	introVariant?: string;
 }
 import { LogsPlayersKarma } from "./models/LogsPlayersKarma";
+import { LogsRespawns } from "./models/LogsRespawns";
+import { LogsDebtRepayments } from "./models/LogsDebtRepayments";
+
+/**
+ * What a /respawn cost the player: the score lost and the repair bill, paid with the money carried or as a debt
+ */
+export type RespawnLogParams = {
+	lostScore: number;
+	repairBill: number;
+	paidMoney: number;
+	debtAdded: number;
+	debtErased: number;
+	debt: number;
+};
 
 /**
  * This class is used to log all the changes in the game database
@@ -783,6 +797,42 @@ export class LogsDatabase extends Database {
 			possibilityId: possibility.id,
 			date: getDateLogs(),
 			introVariant: outcome.introVariant ?? null
+		});
+	}
+
+	/**
+	 * Log a /respawn of a player, with its repair bill and the debt it leaves
+	 * @param keycloakId
+	 * @param respawn
+	 */
+	public async logRespawn(keycloakId: string, respawn: RespawnLogParams): Promise<void> {
+		const player = await LogsDatabase.findOrCreatePlayer(keycloakId);
+		if (!player) {
+			return;
+		}
+		await LogsRespawns.create({
+			playerId: player.id,
+			...respawn,
+			date: getDateLogs()
+		});
+	}
+
+	/**
+	 * Log a repayment of the debt of a player at the notary
+	 * @param keycloakId
+	 * @param amount
+	 * @param debt The debt left once repaid
+	 */
+	public async logDebtRepayment(keycloakId: string, amount: number, debt: number): Promise<void> {
+		const player = await LogsDatabase.findOrCreatePlayer(keycloakId);
+		if (!player) {
+			return;
+		}
+		await LogsDebtRepayments.create({
+			playerId: player.id,
+			amount,
+			debt,
+			date: getDateLogs()
 		});
 	}
 

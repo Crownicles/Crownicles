@@ -42,6 +42,9 @@ import {
 } from "../ReportCityMenuTypes";
 import { HomeMenuIds } from "../home/HomeMenuConstants";
 import { openCityConfirmation } from "../confirmation/CityConfirmationMenu";
+import {
+	addNotaryDebtSection, handleNotaryRepayDebt
+} from "./NotaryDebtSection";
 
 type ManageHomeCollectorParams = CityMenuParams;
 
@@ -645,6 +648,11 @@ async function handleManageHomeCollectorInteraction(params: NotaryCollectorHandl
 		return;
 	}
 
+	if (selectedValue === ReportCityMenuIds.NOTARY_REPAY_DEBT) {
+		await handleNotaryRepayDebt(params);
+		return;
+	}
+
 	if (NOTARY_CONFIRMATION_ACTIONS.has(selectedValue)) {
 		await handleNotaryConfirmationRequest(params);
 		return;
@@ -691,6 +699,7 @@ export function getManageHomeMenu(params: CityMenuParams): CrowniclesNestedMenu 
 		)
 	);
 
+	addNotaryDebtSection(container, cityData.notaryDebt, lng);
 	const purchaseRefusal = cityData.notaryPurchaseRefusal;
 	if (purchaseRefusal) {
 		// An affection refuses every purchase: claiming a rent stays possible

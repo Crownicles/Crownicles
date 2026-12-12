@@ -1,0 +1,158 @@
+import {
+	afterAll, beforeAll, beforeEach, describe, expect, it
+} from "vitest";
+import type { ModelStatic } from "sequelize";
+import {
+	CoreTestEnvironment, loadProductionModule, pinInertDailyMission, runAllOrThrow, setupCoreForTests
+} from "../_coreSetup";
+import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
+import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
+import type { InventorySlot as InventorySlotType } from "../../src/core/database/game/models/InventorySlot";
+import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
+import type { CommandReportNotaryDebtRepaidRes } from "../../../Lib/src/packets/commands/CommandReportPacket";
+import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
+import { Effect } from "../../../Lib/src/types/Effect";
+
+type RespawnModule = typeof import("../../src/core/death/Respawn");
+type RepairBillModule = typeof import("../../src/core/death/RepairBill");
+type NotaryModule = typeof import("../../src/core/report/ReportCityNotaryService");
+type InventorySlotModule = typeof import("../../src/core/database/game/models/InventorySlot");
+
+const N_CONCURRENT = 10;
+const RARE_WEAPON_ID = 1;
+const START_MONEY = 50_000;
+const START_SCORE = 100_000;
+
+function packetsNamed(responses: CrowniclesPacket[][], name: string): CrowniclesPacket[] {
+	return responses.flat().filter(packet => packet.constructor.name === name);
+}
+
+/**
+ * Race coverage of the death rework (#5189): /respawn and the repayment of the debt at the notary both read and
+ * write the money, the debt and the score of the player under the lock of their row
+ */
+describe("death rework races", () => {
+	let env: CoreTestEnvironment;
+	let Player: ModelStatic<PlayerType>;
+	let PlayerMissionsInfo: ModelStatic<PlayerMissionsInfoType>;
+	let InventorySlot: ModelStatic<InventorySlotType>;
+	let respawn: RespawnModule;
+	let repairBill: RepairBillModule;
+	let notary: NotaryModule;
+	let inventorySlots: InventorySlotModule;
+
+	beforeAll(async () => {
+		env = await setupCoreForTests("deathrework");
+		const models = env.crownicles.gameDatabase.sequelize.models;
+		Player = models.Player as ModelStatic<PlayerType>;
+		PlayerMissionsInfo = models.PlayerMissionsInfo as ModelStatic<PlayerMissionsInfoType>;
+		InventorySlot = models.InventorySlot as ModelStatic<InventorySlotType>;
+		respawn = loadProductionModule<RespawnModule>("core/death/Respawn");
+		repairBill = loadProductionModule<RepairBillModule>("core/death/RepairBill");
+		notary = loadProductionModule<NotaryModule>("core/report/ReportCityNotaryService");
+		inventorySlots = loadProductionModule<InventorySlotModule>("core/database/game/models/InventorySlot");
+	});
+
+	afterAll(async () => {
+		await env?.teardown();
+	});
+
+	beforeEach(async () => {
+		const sequelize = env.crownicles.gameDatabase.sequelize;
+		await sequelize.query("SET FOREIGN_KEY_CHECKS = 0");
+		try {
+			for (const model of [InventorySlot, PlayerMissionsInfo, Player]) {
+				await model.destroy({
+					truncate: true, force: true
+				});
+			}
+		}
+		finally {
+			await sequelize.query("SET FOREIGN_KEY_CHECKS = 1");
+		}
+		await pinInertDailyMission(env);
+	});
+
+	async function createPlayer(fields: Partial<Pick<PlayerType, "money" | "debt" | "score" | "level" | "effectId">>): Promise<PlayerType> {
+		const player = await Player.create({
+			keycloakId: `death-rework-${Date.now()}`,
+			mapLinkId: 1,
+			startTravelDate: new Date(),
+			...fields
+		});
+		await PlayerMissionsInfo.create({ playerId: player.id });
+		return player;
+	}
+
+	async function equip(playerId: number): Promise<void> {
+		for (const itemCategory of [ItemCategory.WEAPON, ItemCategory.ARMOR, ItemCategory.POTION, ItemCategory.OBJECT]) {
+			await InventorySlot.create({
+				playerId,
+				slot: 0,
+				itemCategory,
+				itemId: itemCategory === ItemCategory.WEAPON ? RARE_WEAPON_ID : 0,
+				itemLevel: itemCategory === ItemCategory.WEAPON ? 2 : 0,
+				itemEnchantmentId: null
+			});
+		}
+	}
+
+	it(`bills a single /respawn when ${N_CONCURRENT} run at once`, async () => {
+		const dead = await createPlayer({
+			money: START_MONEY, score: START_SCORE, level: 10, effectId: Effect.DEAD.id
+		});
+		await dead.update({ health: 0 });
+		await equip(dead.id);
+		const bill = repairBill.getWornEquipmentRepairBill(await inventorySlots.InventorySlots.getPlayerActiveObjects(dead.id));
+		expect(bill).toBeGreaterThan(0);
+
+		const responses = await runAllOrThrow(Array.from({ length: N_CONCURRENT }, async () => {
+			const response: CrowniclesPacket[] = [];
+			const fresh = await Player.findByPk(dead.id);
+			if (!fresh) {
+				throw new Error("The player vanished");
+			}
+			await respawn.respawnPlayer(fresh, response);
+			return response;
+		}));
+
+		expect(packetsNamed(responses, "CommandRespawnPacketRes")).toHaveLength(1);
+		expect(packetsNamed(responses, "CommandRespawnErrorAlreadyAlive")).toHaveLength(N_CONCURRENT - 1);
+		const revived = await Player.findByPk(dead.id);
+		expect(revived?.money).toBe(START_MONEY - bill);
+		expect(revived?.debt).toBe(0);
+		expect(revived?.score).toBe(START_SCORE - 1650);
+		expect(revived?.effectId).not.toBe(Effect.DEAD.id);
+		expect(revived?.getHealthValue()).toBe(Math.ceil((revived?.getMaxHealth() ?? 0) * 0.3));
+	});
+
+	it(`never makes the money nor the debt negative when ${N_CONCURRENT} repayments race`, async () => {
+		const indebted = await createPlayer({
+			money: 1000, debt: 600
+		});
+		const poor = await createPlayer({
+			money: 300, debt: 1000
+		});
+
+		const repayAll = (playerId: number): Promise<CrowniclesPacket[][]> => runAllOrThrow(Array.from({ length: N_CONCURRENT }, async () => {
+			const response: CrowniclesPacket[] = [];
+			const fresh = await Player.findByPk(playerId);
+			if (!fresh) {
+				throw new Error("The player vanished");
+			}
+			await notary.handleNotaryRepayDebtReaction(fresh, response);
+			return response;
+		}));
+		const [indebtedResponses, poorResponses] = await Promise.all([repayAll(indebted.id), repayAll(poor.id)]);
+
+		const repaidOf = (responses: CrowniclesPacket[][]): number[] => packetsNamed(responses, "CommandReportNotaryDebtRepaidRes")
+			.map(packet => (packet as CommandReportNotaryDebtRepaidRes).repaid)
+			.filter(repaid => repaid > 0);
+		expect(repaidOf(indebtedResponses)).toEqual([600]);
+		expect(repaidOf(poorResponses)).toEqual([300]);
+		await indebted.reload();
+		await poor.reload();
+		expect([indebted.money, indebted.debt]).toEqual([400, 0]);
+		expect([poor.money, poor.debt]).toEqual([0, 700]);
+	});
+});

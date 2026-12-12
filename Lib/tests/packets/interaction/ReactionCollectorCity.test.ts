@@ -5,6 +5,7 @@ import {
 	EnchanterCityData,
 	ReactionCollectorApartmentBuyReaction,
 	ReactionCollectorApartmentClaimRentReaction,
+	ReactionCollectorNotaryRepayDebtReaction,
 	ReactionCollectorBlacksmithEnchantmentTransferReaction,
 	ReactionCollectorBlacksmithMenuReaction,
 	ReactionCollectorBlacksmithUpgradeReaction,
@@ -392,5 +393,17 @@ describe("ReactionCollectorCity", () => {
 			[ReactionCollectorApartmentClaimRentReaction, { apartmentId: 5 }],
 			[ReactionCollectorApartmentClaimRentReaction, { apartmentId: 8 }]
 		]);
+	});
+
+	it("offers to repay the debt at the notary only while the player owes one", () => {
+		expectReactions(cityData({
+			notaryDebt: {
+				debt: 4000, money: 1500
+			}
+		}), [
+			...EXIT_AND_REFUSE,
+			[ReactionCollectorNotaryRepayDebtReaction]
+		]);
+		expectReactions(cityData(), EXIT_AND_REFUSE);
 	});
 });

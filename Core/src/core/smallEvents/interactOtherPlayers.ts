@@ -190,9 +190,16 @@ function checkMoney(otherPlayer: Player, interactionsList: InteractOtherPlayerIn
 	if (otherPlayer.money > SmallEventConstants.INTERACT_OTHER_PLAYERS.MONEY.RICH_MIN) {
 		interactionsList.push(InteractOtherPlayerInteraction.RICH);
 	}
-	else if (player.money > 0 && otherPlayer.money < SmallEventConstants.INTERACT_OTHER_PLAYERS.MONEY.POOR_MAX) {
+	else if (canGiveACoin(player) && otherPlayer.money < SmallEventConstants.INTERACT_OTHER_PLAYERS.MONEY.POOR_MAX) {
 		interactionsList.push(InteractOtherPlayerInteraction.POOR);
 	}
+}
+
+/**
+ * Whether the player has a coin they can give: their money is not frozen by a debt at the notary
+ */
+function canGiveACoin(player: Player): boolean {
+	return player.money > 0 && !player.isMoneyFrozen();
 }
 
 /**

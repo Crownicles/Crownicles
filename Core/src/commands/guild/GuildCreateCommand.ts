@@ -34,6 +34,7 @@ import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRe
 import { notifyQuestStepCompleted } from "../../core/quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 /**
  * Check if the player can create a guild with the given name at this exact moment
@@ -75,6 +76,9 @@ async function canCreateGuild(player: Player, guildName: string, response: Crown
 		return false;
 	}
 
+	if (refuseSpendingWhileInDebt(player, response)) {
+		return false;
+	}
 
 	if (player.money < GuildCreateConstants.PRICE) {
 		response.push(makePacket(CommandGuildCreatePacketRes, {

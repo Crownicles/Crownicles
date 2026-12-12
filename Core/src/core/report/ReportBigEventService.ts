@@ -83,6 +83,7 @@ type DrawnPossibility = {
 	possibility: PossibilityEntry;
 	randomChoiceAffectionId?: string;
 };
+import { rememberWornEquipmentBillUnderLock } from "../death/RepairBill";
 
 /**
  * Check all missions to check when you execute a big event
@@ -134,20 +135,82 @@ function handleFirstReportEnd(event: BigEvent, possibility: PossibilityEntry, fr
 }
 
 /**
- * Pick a random outcome among the ones whose condition passes for the
- * given player. Pure read of game data — safe outside the lock.
+ * The outcomes of the possibility the player can get: their requirements and condition pass. Pure read of game data — safe outside the lock.
  * @param possibility
- * @param freshPlayer
+ * @param player
  * @param traces - The traces the player carries, as read by this occurrence of the event
  */
-async function pickRandomOutcome(possibility: PossibilityEntry, freshPlayer: Player, traces: EventTraces): Promise<PossibilityOutcomeEntry> {
+async function getPickableOutcomes(possibility: PossibilityEntry, player: Player, traces: EventTraces): Promise<PossibilityOutcomeEntry[]> {
 	const validOutcomes: PossibilityOutcomeEntry[] = [];
-	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, freshPlayer, traces)) {
-		if (!outcome.condition || await verifyPossibilityOutcomeCondition(outcome.condition, freshPlayer)) {
+	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, player, traces)) {
+		if (!outcome.condition || await verifyPossibilityOutcomeCondition(outcome.condition, player)) {
 			validOutcomes.push([key, outcome]);
 		}
 	}
-	return RandomUtils.crowniclesRandom.pick(validOutcomes);
+	return validOutcomes;
+}
+
+/**
+ * A possibility the player plays, with the outcomes they can get
+ */
+type PlayedPossibility = {
+	possibility: PossibilityEntry;
+	outcomes: PossibilityOutcomeEntry[];
+};
+
+/**
+ * The possibility the player plays and the outcomes they can get. The offer was read when the event was shown: when
+ * every outcome of the chosen possibility went out of reach while the player was choosing (a guildmate's daily credits
+ * money above the requirement of the only outcome a player in debt could still get), the player plays the end
+ * possibility, as without an answer. Every event has an end outcome without any condition
+ * @param event
+ * @param chosen - The possibility the player chose
+ * @param freshPlayer
+ * @param traces - The traces the player carries, as read by this occurrence of the event
+ */
+async function resolvePlayedPossibility(event: BigEvent, chosen: PossibilityEntry, freshPlayer: Player, traces: EventTraces): Promise<PlayedPossibility> {
+	const outcomes = await getPickableOutcomes(chosen, freshPlayer, traces);
+	if (outcomes.length > 0 || chosen[0] === ReportConstants.END_POSSIBILITY_ID) {
+		return {
+			possibility: chosen,
+			outcomes
+		};
+	}
+	CrowniclesLogger.warn(`doPossibility: the possibility ${chosen[0]} of the big event ${event.id} has no outcome left for the player ${freshPlayer.id} — the end possibility is played instead`);
+	const end = (await event.getPossibilities(freshPlayer)).find(possibility => possibility[0] === ReportConstants.END_POSSIBILITY_ID);
+	return {
+		possibility: end ?? chosen,
+		outcomes: end ? await getPickableOutcomes(end, freshPlayer, traces) : []
+	};
+}
+
+/**
+ * Pick a random outcome of the possibility the player plays
+ * @param played
+ * @param freshPlayer
+ */
+function pickRandomOutcome(played: PlayedPossibility, freshPlayer: Player): PossibilityOutcomeEntry {
+	if (played.outcomes.length === 0) {
+		throw new Error(`The possibility ${played.possibility[0]} has no outcome for the player ${freshPlayer.id}`);
+	}
+	return RandomUtils.crowniclesRandom.pick(played.outcomes);
+}
+
+/**
+ * The possibilities of the event offered to the player: those with at least one outcome they can get. A player whose
+ * money is frozen by a debt cannot get the paid outcomes, which can leave a possibility without any
+ * @param event
+ * @param player
+ */
+async function getOfferedPossibilities(event: BigEvent, player: Player): Promise<PossibilityEntry[]> {
+	const traces = await event.getTraces(player);
+	const offered: PossibilityEntry[] = [];
+	for (const possibility of await event.getPossibilities(player)) {
+		if ((await getPickableOutcomes(possibility, player, traces)).length > 0) {
+			offered.push(possibility);
+		}
+	}
+	return offered;
 }
 
 /**
@@ -258,9 +321,12 @@ async function applyLockedOutcomeUnderLock(
 		event, possibility, randomOutcome, time, pet, nextIntroVariant, eventStartDate, randomChoiceAffectionId
 	} = outcomeContext;
 	lockedPlayer.nextEvent = null;
+	await rememberWornEquipmentBillUnderLock(lockedPlayer);
 	await lockedPlayer.save();
 
-	const newMapLink = await applyPossibilityOutcome({
+	const {
+		newMapLink, scoreAfterFight
+	} = await applyPossibilityOutcome({
 		eventId: event.id,
 		possibilityName: possibility[0],
 		outcome: randomOutcome,
@@ -284,7 +350,8 @@ async function applyLockedOutcomeUnderLock(
 			outcomeId: randomOutcome[0],
 			fight: randomOutcome[1].fight,
 			destination,
-			eventStartDate
+			eventStartDate,
+			score: scoreAfterFight
 		}
 		: null;
 
@@ -368,13 +435,14 @@ async function doPossibility(
 		BlockingUtils.unblockPlayer(freshPlayer.keycloakId, BlockingConstants.REASONS.REPORT);
 		return;
 	}
-	const {
-		possibility, randomChoiceAffectionId
-	} = drawPossibility(freshPlayer, choice);
+	const drawn = drawPossibility(freshPlayer, choice);
+	const randomChoiceAffectionId = drawn.randomChoiceAffectionId;
 
 	// This occurrence is only logged after its outcome: the trace of the event read here is the one its intro showed
 	const traces = await event.getTraces(freshPlayer);
-	const randomOutcome = await pickRandomOutcome(possibility, freshPlayer, traces);
+	const played = await resolvePlayedPossibility(event, drawn.possibility, freshPlayer, traces);
+	const possibility = played.possibility;
+	const randomOutcome = pickRandomOutcome(played, freshPlayer);
 
 	/*
 	 * Ensure the PlayerMissionsInfo row exists before we acquire the lock —
@@ -437,7 +505,7 @@ async function doPossibility(
  */
 async function doEvent(event: BigEvent, player: Player, time: number, context: PacketContext, response: CrowniclesPacket[]): Promise<void> {
 	const eventStartDate = new Date();
-	const possibilities = await event.getPossibilities(player);
+	const possibilities = await getOfferedPossibilities(event, player);
 
 	const collector = new ReactionCollectorBigEvent(
 		event.id,

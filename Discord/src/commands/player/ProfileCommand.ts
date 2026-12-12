@@ -141,6 +141,10 @@ function addInformationField(fields: EmbedField[], packet: CommandProfilePacketR
 		tokens: packet.playerData.tokens?.value ?? 0,
 		tokensMax: packet.playerData.tokens?.max ?? TokensConstants.MAX
 	});
+	addField(fields, "debt", packet.playerData.debt !== undefined, {
+		lng,
+		debt: packet.playerData.debt ?? 0
+	});
 }
 
 /**

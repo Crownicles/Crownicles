@@ -93,6 +93,7 @@ describe("cart small event", () => {
 		keycloakId: "cart-player",
 		money: 2000,
 		mapLinkId: 1,
+		isMoneyFrozen: (): boolean => false,
 		addScore: vi.fn().mockResolvedValue(undefined),
 		spendMoney: vi.fn(),
 		save: vi.fn().mockResolvedValue(undefined),

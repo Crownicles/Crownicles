@@ -141,7 +141,8 @@ type ConditionTriplet = [Condition, string, Omit<I18nCrowniclesOptions, "lng">];
  * Values displayed after a big event outcome or after the fight it triggered
  */
 type ReportResultValues = Pick<CommandReportBigEventResultRes, "money" | "health" | "experience" | "effect">
-	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove" | "karma">>;
+	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove" | "karma">>
+	& Partial<Pick<CommandReportBigEventFightResultRes, "lostScore">>;
 
 function getReportResultConditionTriplets(packet: ReportResultValues, lng: Language): ConditionTriplet[] {
 	return [
@@ -149,6 +150,11 @@ function getReportResultConditionTriplets(packet: ReportResultValues, lng: Langu
 			packet.score,
 			"points",
 			{ score: packet.score }
+		],
+		[
+			packet.lostScore,
+			"scoreLostByDeath",
+			{ score: packet.lostScore }
 		],
 		[
 			packet.money < 0,

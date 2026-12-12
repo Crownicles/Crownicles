@@ -18,6 +18,7 @@ export default {
 		"src/core/cooking/CookingService.ts",
 		"src/core/cooking/CookingSlotRotation.ts",
 		"src/core/cooking/RecipeDiscoveryService.ts",
+		"src/core/death/*.ts",
 		"src/core/database/game/models/Guild.ts",
 		"src/core/database/game/models/InventoryInfo.ts",
 		"src/core/database/game/models/InventorySlot.ts",

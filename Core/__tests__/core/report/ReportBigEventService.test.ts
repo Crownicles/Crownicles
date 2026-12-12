@@ -26,12 +26,16 @@ vi.mock("../../../src/core/report/ReportBigEventFightService", () => ({ startBig
 
 // Outcome requirements are covered by PossibilityOutcome.test.ts: here every outcome is valid
 vi.mock("../../../src/data/events/PossibilityOutcome", async importOriginal => ({
-	applyPossibilityOutcome: vi.fn().mockResolvedValue(null),
+	applyPossibilityOutcome: vi.fn().mockResolvedValue({
+		newMapLink: null, scoreAfterFight: 0
+	}),
 	getIntroVariantAfterOutcome: (await importOriginal<typeof import("../../../src/data/events/PossibilityOutcome")>()).getIntroVariantAfterOutcome,
 	getValidOutcomesForPlayer: vi.fn((outcomes: object) => Promise.resolve(Object.entries(outcomes)))
 }));
 
 vi.mock("../../../src/data/events/OutcomeRequirements", () => ({ getAvailablePetEntity: vi.fn().mockResolvedValue(null) }));
+
+vi.mock("../../../src/core/death/RepairBill", () => ({ rememberWornEquipmentBillUnderLock: vi.fn().mockResolvedValue(undefined) }));
 
 vi.mock("../../../src/data/events/PossibilityOutcomeCondition", () => ({ verifyPossibilityOutcomeCondition: vi.fn().mockResolvedValue(true) }));
 
@@ -104,6 +108,7 @@ import {
 import { EventTraces } from "../../../src/data/events/EventTraces";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { AffectionEffects } from "../../../../Lib/src/types/AlterationTypes";
+import { rememberWornEquipmentBillUnderLock } from "../../../src/core/death/RepairBill";
 
 const context = { keycloakId: "explorer" } as PacketContext;
 const MINUTE = 60_000;
@@ -201,8 +206,12 @@ afterEach(() => {
 	vi.mocked(getAvailablePetEntity).mockReset().mockResolvedValue(null);
 	vi.mocked(MissionsController.update).mockClear();
 	vi.mocked(chooseDestination).mockReset().mockResolvedValue(undefined);
-	vi.mocked(applyPossibilityOutcome).mockReset().mockResolvedValue(null);
+	vi.mocked(applyPossibilityOutcome).mockReset().mockResolvedValue({
+		newMapLink: null, scoreAfterFight: 0
+	});
+	vi.mocked(rememberWornEquipmentBillUnderLock).mockClear();
 	vi.mocked(verifyPossibilityOutcomeCondition).mockReset().mockResolvedValue(true);
+	vi.mocked(getValidOutcomesForPlayer).mockImplementation((outcomes: object) => Promise.resolve(Object.entries(outcomes)));
 	vi.mocked(withLockedEntities).mockReset();
 	vi.mocked(startBigEventFight).mockClear();
 	doubles.logBigEvent.mockClear();
@@ -388,6 +397,77 @@ describe("doRandomBigEvent", () => {
 			expect(getValidOutcomesForPlayer).toHaveBeenLastCalledWith(outcomes, row, traces);
 		});
 
+		it("should remember the bill of the equipment worn under the lock, before the outcome changes it", async () => {
+			await startBigEvent(event);
+
+			await choose("north");
+
+			expect(rememberWornEquipmentBillUnderLock).toHaveBeenCalledOnce();
+			expect(rememberWornEquipmentBillUnderLock).toHaveBeenCalledWith(lockedRow);
+			expect(vi.mocked(rememberWornEquipmentBillUnderLock).mock.invocationCallOrder[0])
+				.toBeLessThan(vi.mocked(lockedRow.save).mock.invocationCallOrder[0]);
+			expect(vi.mocked(lockedRow.save).mock.invocationCallOrder[0])
+				.toBeLessThan(vi.mocked(applyPossibilityOutcome).mock.invocationCallOrder[0]);
+		});
+
+		it("should not offer a possibility whose outcomes the player cannot get, such as the paid ones while their money is frozen", async () => {
+			vi.mocked(getValidOutcomesForPlayer).mockImplementation(outcomes => Promise.resolve(
+				Object.entries(outcomes).filter(([, outcome]) => !outcome.tags?.includes("moneyUsage"))
+			));
+			await startBigEvent(bigEvent(38, {
+				buyExpensive: { outcomes: { 0: { tags: ["moneyUsage"] } } },
+				buyCheap: { outcomes: { 0: { tags: ["moneyUsage"] }, 6: {} } },
+				end: { outcomes: { 0: {} } }
+			}));
+
+			expect(doubles.collectors[0].reactionCollector).toEqual(new ReactionCollectorBigEvent(38, [{ name: "buyCheap" }, { name: "end" }]));
+		});
+
+		it("should play the end possibility, as without an answer, when the chosen one has no outcome left once the player chose", async () => {
+			const warn = vi.spyOn(CrowniclesLogger, "warn").mockReturnValue(undefined);
+			const tollEvent = bigEvent(85, {
+				payToll: { outcomes: { 4: { requirements: { money: { max: 5000 } } } } },
+				end: { outcomes: { 0: {} } }
+			});
+			await startBigEvent(tollEvent);
+			expect(doubles.collectors[0].reactionCollector).toEqual(new ReactionCollectorBigEvent(85, [{ name: "payToll" }, { name: "end" }]));
+
+			// A guildmate's daily credits money while the player is choosing: the poor player's outcome is out of reach
+			vi.mocked(getValidOutcomesForPlayer).mockImplementation(outcomes => Promise.resolve(
+				Object.entries(outcomes).filter(([, outcome]) => !outcome.requirements)
+			));
+			const response = await choose("payToll");
+
+			expect(applyPossibilityOutcome).toHaveBeenCalledWith(expect.objectContaining({
+				possibilityName: "end", outcome: ["0", {}]
+			}), lockedRow, context, response);
+			expect(doubles.logBigEvent).toHaveBeenCalledWith("explorer", 85, "end", { id: "0" });
+			expect(warn).toHaveBeenCalledOnce();
+			expect(BlockingUtils.unblockPlayer).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);
+		});
+
+		it("should fail loudly rather than draw in an empty list when nothing is left to play", async () => {
+			vi.spyOn(CrowniclesLogger, "warn").mockReturnValue(undefined);
+			const loseEveryOutcomeOnceShown = (): void => {
+				vi.mocked(getValidOutcomesForPlayer).mockImplementation(outcomes => Promise.resolve(
+					Object.entries(outcomes).filter(([, outcome]) => !outcome.requirements)
+				));
+			};
+			const poorOnly = { requirements: { money: { max: 5000 } } };
+
+			// Without an end possibility to fall back to
+			await startBigEvent(bigEvent(85, { payToll: { outcomes: { 4: poorOnly } } }));
+			loseEveryOutcomeOnceShown();
+			await expect(choose("payToll")).rejects.toThrow("The possibility payToll has no outcome for the player 9");
+
+			// With an end possibility that lost its outcomes too, which the data of the events forbids
+			vi.mocked(getValidOutcomesForPlayer).mockImplementation((outcomes: object) => Promise.resolve(Object.entries(outcomes)));
+			await startBigEvent(bigEvent(85, { end: { outcomes: { 1: poorOnly } } }));
+			loseEveryOutcomeOnceShown();
+			await expect(choose(null)).rejects.toThrow("The possibility end has no outcome for the player 9");
+			expect(applyPossibilityOutcome).not.toHaveBeenCalled();
+		});
+
 		it("should fail loudly when the player answers with a possibility the event does not offer him", async () => {
 			await startBigEvent(bigEvent(5, { north: { outcomes: { a: {} } } }));
 
@@ -546,7 +626,9 @@ describe("doRandomBigEvent", () => {
 			expect(chooseDestination).not.toHaveBeenCalled();
 
 			const teleport = { id: 4 } as MapLink;
-			vi.mocked(applyPossibilityOutcome).mockResolvedValue(teleport);
+			vi.mocked(applyPossibilityOutcome).mockResolvedValue({
+				newMapLink: teleport, scoreAfterFight: 0
+			});
 			await choose("north");
 			expect(chooseDestination).toHaveBeenCalledWith(context, lockedRow, teleport, expect.any(Array), expect.anything());
 		});
@@ -556,6 +638,10 @@ describe("doRandomBigEvent", () => {
 			const freshRow = asPlayer(explorerRow());
 			vi.spyOn(Players, "getById").mockResolvedValue(freshRow);
 			await startBigEvent(bigEvent(5, { north: { outcomes: { 1: { fight, forceLeaveCity: true } } } }));
+
+			vi.mocked(applyPossibilityOutcome).mockResolvedValue({
+				newMapLink: null, scoreAfterFight: 230
+			});
 
 			const response = await choose("north");
 
@@ -568,7 +654,8 @@ describe("doRandomBigEvent", () => {
 				outcomeId: "1",
 				fight,
 				destination: { newMapLink: null, allowStayInCity: false, forceStayInCity: false },
-				eventStartDate: expect.any(Date)
+				eventStartDate: expect.any(Date),
+				score: 230
 			}, context, response);
 			expect(vi.mocked(startBigEventFight).mock.invocationCallOrder[0])
 				.toBeLessThan(vi.mocked(BlockingUtils.unblockPlayer).mock.invocationCallOrder[0]);

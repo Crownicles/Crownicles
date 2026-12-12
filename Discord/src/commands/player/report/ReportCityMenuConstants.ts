@@ -90,6 +90,9 @@ export const ReportCityMenuIds = {
 	/** Prefix for claim-rent buttons (followed by apartmentId) */
 	APARTMENT_CLAIM_RENT_PREFIX: "APARTMENT_CLAIM_RENT_",
 
+	/** Repay the debt owed at the notary since a death */
+	NOTARY_REPAY_DEBT: "NOTARY_REPAY_DEBT",
+
 	// --- Guild domain ---
 	/** Guild domain sub-menu */
 	GUILD_DOMAIN_MENU: "GUILD_DOMAIN_MENU",

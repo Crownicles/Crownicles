@@ -94,7 +94,11 @@ export enum NumberChangeReason {
 	FORCED_WAKE,
 
 	// Setting off again on sore feet
-	SET_OFF
+	SET_OFF,
+
+	// Death rework (#5189): the repair bill of /respawn and the repayments of the debt at the notary
+	REPAIR_BILL,
+	DEBT_REPAYMENT
 }
 
 export enum ShopItemType {

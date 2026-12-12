@@ -52,6 +52,7 @@ import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { PetUtils } from "../../core/utils/PetUtils";
 import { withLockedEntities } from "../../../../Lib/src/locks/withLockedEntities";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 type SellerInformation = {
 	player: Player; pet: PetEntity; petModel: Pet; guild: Guild; petCost: number;
@@ -102,6 +103,10 @@ async function verifyBuyerRequirements(response: CrowniclesPacket[], sellerInfor
 	// Check if the buyer does not have a pet
 	if (buyer.petId !== null) {
 		response.push(makePacket(CommandPetSellAlreadyHavePetError, {}));
+		return false;
+	}
+
+	if (refuseSpendingWhileInDebt(buyer, response)) {
 		return false;
 	}
 

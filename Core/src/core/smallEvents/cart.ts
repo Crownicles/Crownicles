@@ -26,6 +26,7 @@ import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 type CartResult = {
 	destination: MapLink;
@@ -42,6 +43,13 @@ function getEndCallback(player: Player, destination: CartResult): EndCallback {
 		await withLockedPlayerAndMissionsSafe(player, "cart endCallback", lockedPlayer =>
 			runCartEndCallbackUnderLock(lockedPlayer, destination, collector, response));
 	};
+}
+
+/**
+ * Refuse a paid ride to a player whose money is frozen by a debt at the notary
+ */
+function refusesPaidRide(player: Player, destination: CartResult, response: CrowniclesPacket[]): boolean {
+	return destination.price > 0 && refuseSpendingWhileInDebt(player, response);
 }
 
 async function runCartEndCallbackUnderLock(
@@ -62,6 +70,9 @@ async function runCartEndCallbackUnderLock(
 	};
 
 	if (reaction && reaction.reaction.type === ReactionCollectorAcceptReaction.name) {
+		if (refusesPaidRide(player, destination, response)) {
+			return;
+		}
 		if (packet.travelDone.hasEnoughMoney) {
 			const gainScore = await PlayerSmallEvents.calculateCurrentScore(player);
 			const scoreParameters = {

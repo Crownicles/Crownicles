@@ -54,6 +54,7 @@ import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 
 /**
@@ -90,7 +91,12 @@ function getEffectiveCooldownRemainingTimeMs(player: Player, guild: Guild | null
  * @param playerPet
  */
 function getMissingMoneyToFreePet(player: Player, playerPet: PetEntity): number {
-	return playerPet.isFeisty() ? PetFreeConstants.FREE_FEISTY_COST - player.money : 0;
+	if (!playerPet.isFeisty()) {
+		return 0;
+	}
+
+	// Money frozen by a debt at the notary cannot pay
+	return PetFreeConstants.FREE_FEISTY_COST - (player.isMoneyFrozen() ? 0 : player.money);
 }
 
 /**
@@ -785,6 +791,9 @@ export default class PetFreeCommand {
 			return;
 		}
 
+		if (playerPet?.isFeisty() && refuseSpendingWhileInDebt(player, response)) {
+			return;
+		}
 		const missingMoney = getMissingMoneyToFreePet(player, playerPet!);
 		if (missingMoney > 0) {
 			response.push(makePacket(CommandPetFreePacketRes, {

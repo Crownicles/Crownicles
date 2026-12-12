@@ -16,6 +16,8 @@ import type { EditValueParameters } from "../../../src/core/database/game/EditVa
 import { asPlayer } from "../ModelStubs";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
+import { capHealthLoss } from "../../../../Lib/src/utils/RespawnUtils";
+import { RespawnConstants } from "../../../../Lib/src/constants/RespawnConstants";
 
 /**
  * Shared harness of the small event tests (#5165): a player fixture whose value mutators update its state like the
@@ -49,6 +51,8 @@ export type TestPlayer = {
 	addTokens: ReturnType<typeof vi.fn>;
 	save: ReturnType<typeof vi.fn>;
 	getMaxHealth: ReturnType<typeof vi.fn>;
+	capHealthLoss: ReturnType<typeof vi.fn>;
+	isMoneyFrozen: ReturnType<typeof vi.fn>;
 	getMaxStatsValue: ReturnType<typeof vi.fn>;
 	getPreviousMapId: ReturnType<typeof vi.fn>;
 	getDestinationId: ReturnType<typeof vi.fn>;
@@ -102,6 +106,8 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	});
 	player.save = vi.fn().mockResolvedValue(player);
 	player.getMaxHealth = vi.fn().mockReturnValue(100);
+	player.capHealthLoss = vi.fn((healthDelta: number) => capHealthLoss(healthDelta, 100, RespawnConstants.HEALTH_LOSS_CAP_RATIO));
+	player.isMoneyFrozen = vi.fn().mockReturnValue(false);
 	player.getMaxStatsValue = vi.fn().mockReturnValue({
 		attack: 100, defense: 100, speed: 100
 	});

@@ -102,6 +102,9 @@ import type { AiPersonality } from "../../../../../../Lib/src/constants/AiPerson
 import { applyKingChallengeProgressUnderLock } from "../../../kingChallenge/KingChallenge";
 import { getInitialPlayerGuardGlory } from "../../../fights/kingGuards/KingGuardRating";
 import { getModelSequelize } from "../../../../../../Lib/src/database/ModelUtils";
+import { RespawnConstants } from "../../../../../../Lib/src/constants/RespawnConstants";
+import { capHealthLoss } from "../../../../../../Lib/src/utils/RespawnUtils";
+import { MoneyFrozenByDebtError } from "../../../death/MoneyFrozenByDebtError";
 
 export type PlayerEditValueParameters = {
 	player: Player;
@@ -332,6 +335,19 @@ export class Player extends Model {
 
 	declare karma: number;
 
+	// Money owed at the notary since a death: the money of the player is frozen while it is not repaid
+	declare debt: number;
+
+	// Alteration of the lethal outcome and the time it would have taken, given back at /respawn
+	declare deathEffectId: string | null;
+
+	declare deathEffectLostTime: number;
+
+	// Highest repair bill of the equipment worn during the last big events, and the number of big events since it was worn
+	declare repairBillMemory: number;
+
+	declare repairBillMemoryAge: number;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -504,7 +520,9 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Only use when the player is spending money, this must not be used when the player is losing money
+	 * Only use when the player is spending money, this must not be used when the player is losing money.
+	 * The money of a player in debt is frozen: the spending throws a {@link MoneyFrozenByDebtError}, as a safety net behind
+	 * the check of each screen
 	 * @param parameters
 	 */
 	public async spendMoney(parameters: EditValueParameters): Promise<Player> {
@@ -513,11 +531,21 @@ export class Player extends Model {
 			missionId: "spendMoney",
 			count: amount
 		}, locked => {
+			if (amount > 0 && locked.isMoneyFrozen()) {
+				throw new MoneyFrozenByDebtError(locked.id, locked.debt);
+			}
 			locked.money = Math.max(0, locked.money - amount);
 		});
 		crowniclesInstance?.logsDatabase.logMoneyChange(this.keycloakId, this.money, parameters.reason)
 			.then();
 		return this;
+	}
+
+	/**
+	 * Whether the money of the player is frozen: they owe a debt at the notary, the money they earn waits for its repayment
+	 */
+	public isMoneyFrozen(): boolean {
+		return this.debt > 0;
 	}
 
 	/**
@@ -1348,7 +1376,25 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Add health to the player
+	 * Share of the max health a single loss can take from the player: more while an affection makes them fragile
+	 */
+	public getHealthLossCapRatio(): number {
+		return this.getAffectionEffects()?.fragile ? RespawnConstants.FRAGILE_HEALTH_LOSS_CAP_RATIO : RespawnConstants.HEALTH_LOSS_CAP_RATIO;
+	}
+
+	/**
+	 * Cap a health change before the affection of the player applies to it: no single loss takes more than
+	 * HEALTH_LOSS_CAP_RATIO of the max health, so that a fragile affection, which multiplies the losses, brings it to
+	 * FRAGILE_HEALTH_LOSS_CAP_RATIO at most ({@link getHealthLossCapRatio})
+	 * @param healthDelta
+	 */
+	public capHealthLoss(healthDelta: number): number {
+		return capHealthLoss(healthDelta, this.getMaxHealth(), RespawnConstants.HEALTH_LOSS_CAP_RATIO);
+	}
+
+	/**
+	 * Add health to the player. A loss is capped by {@link capHealthLoss} unless it is `uncappedLoss`: the amount of the
+	 * parameters is then updated to the loss actually applied, for the callers to show it
 	 * Note: this method automatically calls {@link killIfNeeded} after updating the health, so no code path can
 	 * leave the player alive with 0 health (#4597). A lethal change therefore persists the player through
 	 * {@link TravelTime.applyEffect}: callers must hold the player lock.
@@ -1360,6 +1406,9 @@ export class Player extends Model {
 			shouldPokeMission: true
 		};
 
+		if (!parameters.uncappedLoss) {
+			parameters.amount = this.capHealthLoss(parameters.amount);
+		}
 		const change = await this.applyHealthDelta(parameters, missionParam);
 		if (change.share) {
 			parameters.response.push(makePacket(PlayerHealthAffectedPacket, {
@@ -1403,6 +1452,7 @@ export class Player extends Model {
 			amount: targetHealth - this.getHealth(),
 			response,
 			reason: NumberChangeReason.CLASS,
+			uncappedLoss: true,
 			missionHealthParameter: {
 				shouldPokeMission: false,
 				overHealCountsForMission: false
@@ -2318,6 +2368,31 @@ export function initModel(sequelize: Sequelize): void {
 		karma: {
 			type: DataTypes.INTEGER,
 			defaultValue: EntityConstants.DEFAULT_VALUES.KARMA
+		},
+		debt: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: false,
+			defaultValue: 0
+		},
+		deathEffectId: {
+			type: DataTypes.STRING(32), // eslint-disable-line new-cap
+			allowNull: true,
+			defaultValue: null
+		},
+		deathEffectLostTime: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: false,
+			defaultValue: 0
+		},
+		repairBillMemory: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: false,
+			defaultValue: 0
+		},
+		repairBillMemoryAge: {
+			type: DataTypes.TINYINT.UNSIGNED,
+			allowNull: false,
+			defaultValue: 0
 		},
 		fightPointsLost: {
 			type: DataTypes.INTEGER,

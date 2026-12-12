@@ -112,7 +112,7 @@ async function applyUnfavorableOutcome(
 
 	switch (penaltyType) {
 		case SmallEventLimogesPenaltyType.HEALTH: {
-			amount = RandomUtils.rangedInt(properties.penalty.health);
+			amount = -player.capHealthLoss(-RandomUtils.rangedInt(properties.penalty.health));
 			await player.addHealth({
 				amount: -amount,
 				response,

@@ -16,6 +16,11 @@ export type MissionHealthParameter = {
 
 export type HealthEditValueParameters = EditValueParameters & {
 	missionHealthParameter?: MissionHealthParameter;
+
+	/**
+	 * The loss is not a hit (a oneshot, the rescale of a class change, a test command): the cap of a single loss does not apply
+	 */
+	uncappedLoss?: boolean;
 };
 
 /**

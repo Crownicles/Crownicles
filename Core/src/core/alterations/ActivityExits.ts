@@ -186,11 +186,15 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 		reason: NumberChangeReason.SET_OFF
 	});
 
-	// Paid before the slowness arrives: the affection changing the cost is the one the cost was computed with
+	/*
+	 * Paid before the slowness arrives: the affection changing the cost is the one the cost was computed with. A price the
+	 * player chose to pay, not a hit: it escapes the cap of a single loss, so that the cost shown is the cost paid
+	 */
 	const healthChange = await player.addHealth({
 		amount: -cost.nominalHealthCost,
 		response: notice.response,
-		reason: NumberChangeReason.SET_OFF
+		reason: NumberChangeReason.SET_OFF,
+		uncappedLoss: true
 	});
 	const affection = await applyAffectionUnderLock(player, Effect.SLOW, {
 		date,

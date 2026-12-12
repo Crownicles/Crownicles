@@ -10,6 +10,8 @@ import type { Player } from "../../../src/core/database/game/models/Player";
 import { LogsReadRequests } from "../../../src/core/database/logs/LogsReadRequests";
 import { openTokenMerchant } from "../../../src/core/report/ReportTokenMerchantService";
 import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
+import { ErrorMoneyFrozenByDebtPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
+import { asPlayer } from "../ModelStubs";
 
 let capturedEndCallback: ((collector: { getFirstReaction: () => unknown }, response: unknown[]) => Promise<void>) | undefined;
 
@@ -68,6 +70,7 @@ describe("ReportTokenMerchantService", () => {
 		keycloakId: "token-buyer",
 		money: 5000,
 		tokens: 0,
+		isMoneyFrozen: (): boolean => false,
 		spendMoney: vi.fn().mockResolvedValue(undefined),
 		addTokens: vi.fn().mockResolvedValue(undefined),
 		save: vi.fn().mockResolvedValue(undefined)
@@ -80,6 +83,18 @@ describe("ReportTokenMerchantService", () => {
 		vi.mocked(LogsReadRequests.getAmountOfTokensBoughtByPlayerThisWeek).mockResolvedValue(0);
 		vi.mocked(LogsReadRequests.getTokenCharityCountReceivedByPlayerThisWeek).mockResolvedValue(0);
 		vi.mocked(withLockedPlayerAndMissions).mockImplementation(async (_playerId, callback) => await callback(player as Player));
+	});
+
+	it("tells a player whose money is frozen by a debt why the merchant sells them nothing", async () => {
+		const response: unknown[] = [];
+
+		await openTokenMerchant(asPlayer({
+			...player, isMoneyFrozen: (): boolean => true, debt: 3000
+		}), {} as PacketContext, response);
+
+		expect(capturedEndCallback).toBeUndefined();
+		expect(response).toEqual([expect.any(ErrorMoneyFrozenByDebtPacket)]);
+		expect(response[0]).toMatchObject({ debt: 3000 });
 	});
 
 	it("persists the money deduction before granting tokens", async () => {

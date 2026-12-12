@@ -9,6 +9,7 @@ import { findBlockingAlteration } from "../../../../src/core/alterations/Alterat
 import InventorySlot, { InventorySlots } from "../../../../src/core/database/game/models/InventorySlot";
 import { ItemEnchantment } from "../../../../../Lib/src/types/ItemEnchantment";
 import { AlterationConstants } from "../../../../../Lib/src/constants/AlterationConstants";
+import { RespawnConstants } from "../../../../../Lib/src/constants/RespawnConstants";
 import {
 	AFFECTION_BLOCKING_FLAGS, BLOCKABLE_ACTIONS
 } from "../../../../../Lib/src/constants/AlterationBlockingConstants";
@@ -44,6 +45,12 @@ describe("Player alteration slots", () => {
 
 	afterEach(() => {
 		vi.useRealTimers();
+	});
+
+	it("lets a single hit take more of the health of a fragile player, for the warning of the report", () => {
+		expect(buildPlayer().getHealthLossCapRatio()).toBe(RespawnConstants.HEALTH_LOSS_CAP_RATIO);
+		expect(buildPlayer(affection(Effect.HURT, HOUR_MS)).getHealthLossCapRatio()).toBe(RespawnConstants.FRAGILE_HEALTH_LOSS_CAP_RATIO);
+		expect(buildPlayer(affection(Effect.SICK, HOUR_MS)).getHealthLossCapRatio()).toBe(RespawnConstants.HEALTH_LOSS_CAP_RATIO);
 	});
 
 	it("has its affection while its time lasts", () => {

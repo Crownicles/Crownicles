@@ -48,6 +48,9 @@ export type PendingBigEventFight = {
 	fight: OutcomeFight;
 	destination: BigEventFightDestination;
 
+	// Score shown with the outcome, credited once the player survived the fight
+	score: number;
+
 	// When the big event started: it ends with the fight
 	eventStartDate: Date;
 };
@@ -85,6 +88,25 @@ async function chooseBigEventDestinationUnderLock(
 	}
 }
 
+/**
+ * Credit the score of the outcome to the player who survived its fight: the report that kills gives no points
+ * @returns The score lost by the death, 0 when the player survived
+ */
+async function creditOutcomeScoreUnderLock(lockedPlayer: Locked<Player>, score: number, response: CrowniclesPacket[]): Promise<number> {
+	if (lockedPlayer.isDead()) {
+		return score;
+	}
+	if (score > 0) {
+		await lockedPlayer.addScore({
+			amount: score,
+			response,
+			reason: NumberChangeReason.BIG_EVENT,
+			ignoreBlessing: true
+		});
+	}
+	return 0;
+}
+
 async function endBigEventFightUnderLock(
 	lockedPlayer: Locked<Player>,
 	pending: PendingBigEventFight,
@@ -94,13 +116,15 @@ async function endBigEventFightUnderLock(
 ): Promise<void> {
 	const consequences = fightResult.won ? pending.fight.won : pending.fight.lost;
 	const result = await applyOutcomeFightConsequencesUnderLock(consequences, lockedPlayer, response);
+	const lostScore = await creditOutcomeScoreUnderLock(lockedPlayer, pending.score, response);
 	response.push(makePacket(CommandReportBigEventFightResultRes, {
 		eventId: pending.eventId,
 		possibilityId: pending.possibilityId,
 		outcomeId: pending.outcomeId,
 		monsterId: pending.fight.monster,
 		...fightResult,
-		...result
+		...result,
+		...lostScore > 0 ? { lostScore } : {}
 	}));
 	await applyOutcomeRandomItem(consequences ?? {}, lockedPlayer, context, response);
 	await chooseBigEventDestinationUnderLock(lockedPlayer, pending, context, response);

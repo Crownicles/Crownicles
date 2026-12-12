@@ -230,5 +230,6 @@
       "guildCreation": "{emote:effects.{{affectionId}}} Le greffier refuse d'inscrire votre guilde : il n'enregistre rien pour un client qui sent la bière.",
       "notaryPurchase": "{emote:effects.{{affectionId}}} Le notaire range sa plume devant un client qui sent la bière : il ne vous fera rien signer dans cet état."
     }
-  }
+  },
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Votre argent est gelé : vous devez encore **{{debt, number}}** {emote:unitValues.money} au notaire depuis votre dernier K.O. Remboursez votre dette chez le notaire de n'importe quelle ville pour dépenser à nouveau."
 }

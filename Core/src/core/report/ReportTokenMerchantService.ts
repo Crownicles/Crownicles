@@ -31,6 +31,7 @@ import {
 import { LogsReadRequests } from "../database/logs/LogsReadRequests";
 import { MissionsController } from "../missions/MissionsController";
 import { crowniclesInstance } from "../../app";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 /**
  * How many additional tokens the player can still buy, considering the
@@ -243,6 +244,9 @@ export async function openTokenMerchant(
 	response: CrowniclesPacket[]
 ): Promise<void> {
 	if (await tryWeeklyCharity(player, response)) {
+		return;
+	}
+	if (refuseSpendingWhileInDebt(player, response)) {
 		return;
 	}
 

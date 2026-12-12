@@ -806,6 +806,10 @@
     "affection": {
       "fieldName": "Affection :",
       "fieldValue": "{{affection}}"
+    },
+    "debt": {
+      "fieldName": "Dette chez le notaire :",
+      "fieldValue": "{emote:unitValues.lostMoney} {{debt, number}} {emote:unitValues.money}, argent gelé jusqu'au remboursement"
     }
   },
   "rarity": {
@@ -1477,6 +1481,17 @@
           "inventoryBonus": "Des emplacements d'inventaire supplémentaires permanents {emote:city.homeUpgrades.chest}",
           "cookingStation": "Un fourneau pour préparer des potions et de la nourriture pour familiers {emote:city.homeUpgrades.cooking}",
           "betterCookingStation": "Un fourneau amélioré avec plus d'emplacements de cuisson {emote:city.homeUpgrades.cooking}"
+        },
+        "notaryDebt": {
+          "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Le notaire ouvre le registre des dettes à votre nom.",
+          "description": "Vous lui devez **{{debt, number}}** {emote:unitValues.money} depuis votre dernier K.O. Votre argent reste gelé jusqu'au remboursement complet. Vous portez **{{money, number}}** {emote:unitValues.money}.",
+          "noMoney": "Vous ne portez aucune pièce : revenez quand vous aurez de quoi rembourser.",
+          "repayButtonLabel": "Rembourser",
+          "repaidTitle": "{{pseudo}}, dette remboursée !",
+          "repaidDescription": "{emote:city.apartmentNotary.repayDebt} Le notaire encaisse **{{repaid, number}}** {emote:unitValues.money} et raye votre nom du registre des dettes. Votre argent est de nouveau à vous.",
+          "partlyRepaidTitle": "{{pseudo}}, dette en partie remboursée",
+          "partlyRepaidDescription": "{emote:city.apartmentNotary.repayDebt} Le notaire encaisse **{{repaid, number}}** {emote:unitValues.money} et note le reste de votre dette : **{{debt, number}}** {emote:unitValues.money}. Votre argent reste gelé jusqu'au remboursement complet.",
+          "nothingRepaid": "Le notaire n'encaisse rien : vous ne portez aucune pièce. Votre dette reste de **{{debt, number}}** {emote:unitValues.money}."
         }
       },
       "guildDomain": {
@@ -1676,7 +1691,25 @@
     "catchUpSleepTitle": "{{pseudo}}, vous rattrapez votre sommeil",
     "catchUpSleepDescription": "{emote:effects.sleeping} Vous vous recouchez pour rattraper le sommeil que vous aviez sauté : vous dormirez **{{time}}**.",
     "catchUpSleepPrice": "Vous avez dépensé **{{price}}** {emote:unitValues.lostMoney} pour la chambre.",
-    "affectionInherited": "Garde aussi les effets de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    "affectionInherited": "Garde aussi les effets de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+    "scoreLostByDeath": "** | {emote:unitValues.score} Points perdus avec le K.O. : **{{score, number}}",
+    "healthAlert": {
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Vous êtes gravement blessé",
+      "lowHealthWithHeals": "Un mauvais coup pourrait vous mettre K.O. Soignez-vous avant d'aller plus loin :\n{{heals}}",
+      "lowHealthWithoutHeals": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée : buvez une potion de soin dès que vous en trouvez une, ou dormez à l'auberge de la prochaine ville.",
+      "lowHealthWithoutHealsInDebt": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée, et l'auberge n'accepte pas l'argent gelé par votre dette : buvez une potion de soin dès que vous en trouvez une.",
+      "heals": {
+        "potion": "{emote:itemCategories.2} une potion de soin de votre inventaire",
+        "inn": "{emote:city.inn} une chambre d'auberge $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)",
+        "homeBed": "{emote:city.homeUpgrades.bed} votre lit $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+      },
+      "oneHitTitle": "Prudence",
+      "oneHit": "{emote:unitValues.lostHealth} Un seul coup violent pourrait vous mettre K.O."
+    },
+    "debt": {
+      "title": "Dette chez le notaire",
+      "description": "{emote:unitValues.lostMoney} **{{debt, number}}** {emote:unitValues.money}. Votre argent est gelé jusqu'au remboursement, auprès du notaire de n'importe quelle ville."
+    }
   },
   "update": {
     "description": "La version actuelle du noyau du bot est la **{{coreVersion}}**. Celle du module Discord est la **{{discordModuleVersion}}**.\n\nToutes les informations concernant les mises à jour sont disponibles ici :\nhttps://guide.crownicles.com/lore/historique-des-mises-a-jour",
@@ -2351,9 +2384,17 @@
     }
   },
   "respawn": {
-    "response_other": "{{respawnEmote}} | ** {{pseudo}} ** Nous vous avons ressuscité avec succès ! Cependant veuillez noter que {{count, number}} {{scoreEmote}} ont été retirés de votre score durant l'opération !",
-    "response_one": "{{respawnEmote}} | ** {{pseudo}} ** Nous vous avons ressuscité avec succès ! Cependant veuillez noter qu'1 {{scoreEmote}} a été retiré de votre score durant l'opération !",
-    "alreadyAlive": "Il semblerait que vous ne soyez pas K.O... Vous n'avez pas besoin de nos services."
+    "alreadyAlive": "Il semblerait que vous ne soyez pas K.O... Vous n'avez pas besoin de nos services.",
+    "title": "{{pseudo}}, vous reprenez connaissance",
+    "description": "{emote:commands.respawn} Vous rouvrez les yeux, encore faible, et reprenez votre voyage depuis son point de départ. Votre équipement a souffert, et sa remise en état vous est facturée.",
+    "health": "{emote:unitValues.health} Vie : **{{health, number}} / {{maxHealth, number}}**",
+    "lostScore": "{emote:unitValues.score} Points perdus : **{{count, number}}**",
+    "alteration": "{emote:effects.{{effectId}}} Votre état avant le K.O. reprend pour **{{duration}}**",
+    "repairBill": "{emote:city.blacksmith.upgrade} Réparation de l'équipement : **{{bill, number}}** {emote:unitValues.money}",
+    "paidMoney": "{emote:unitValues.lostMoney} Payé avec votre argent : **{{paid, number}}** {emote:unitValues.money}",
+    "debtAdded": "{emote:city.apartmentNotary.menu} Ajouté à votre dette chez le notaire : **{{debtAdded, number}}** {emote:unitValues.money}",
+    "debtErased": "{emote:city.apartmentNotary.repayDebt} Effacé, au-delà de la dette maximale à votre niveau : **{{debtErased, number}}** {emote:unitValues.money}",
+    "debt": "{emote:city.apartmentNotary.menu} Dette totale : **{{debt, number}}** {emote:unitValues.money}. Votre argent est gelé tant qu'elle n'est pas remboursée : le notaire de chaque ville accepte votre remboursement."
   },
   "notifications": {
     "types": {

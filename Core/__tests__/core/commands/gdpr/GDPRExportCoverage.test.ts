@@ -241,6 +241,8 @@ const EXPORTED_TABLES = {
 	"LogsCookingUses": "logs/93_cooking_uses.csv",
 	"LogsGardenActions": "logs/94_garden_actions.csv",
 	"LogsCityVisits": "logs/95_city_visits.csv",
+	"LogsRespawns": "logs/104_respawns.csv",
+	"LogsDebtRepayments": "logs/105_debt_repayments.csv",
 
 	// ============ LOGS DATABASE - Players Reference ============
 	"LogsPlayers": "Used for lookup only, keycloakId already in player export"
@@ -300,6 +302,11 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"fightCountdown",
 		"rage",
 		"karma",
+		"debt",
+		"deathEffectId",
+		"deathEffectLostTime",
+		"repairBillMemory",
+		"repairBillMemoryAge",
 		"lastMealAt",
 		"cookingLevel",
 		"cookingExperience",
@@ -518,6 +525,18 @@ const PLAYER_DATA_MODEL_IGNORED_FIELDS = {
 } as const;
 
 const LOG_DATA_EXPORT_FIELD_COVERAGE = {
+	"LogsRespawns": {
+		exporter: "LogsPlayerStatsExporter.ts",
+		csvFile: "logs/104_respawns.csv",
+		fields: [
+			"lostScore", "repairBill", "paidMoney", "debtAdded", "debtErased", "debt", "date"
+		]
+	},
+	"LogsDebtRepayments": {
+		exporter: "LogsPlayerStatsExporter.ts",
+		csvFile: "logs/105_debt_repayments.csv",
+		fields: ["amount", "debt", "date"]
+	},
 	"LogsExpeditions": {
 		exporter: "LogsPetsExporter.ts",
 		csvFile: "logs/70_expeditions.csv",
@@ -607,6 +626,8 @@ const LOG_DATA_EXPORT_FIELD_COVERAGE = {
 
 const LOG_DATA_MODEL_IGNORED_FIELDS = {
 	"LogsExpeditions": ["playerId"],
+	"LogsRespawns": ["playerId"],
+	"LogsDebtRepayments": ["playerId"],
 	"LogsFightsResults": [
 		"id",
 		"fightInitiatorId",

@@ -31,6 +31,7 @@ export {
 import {
 	CookingCraftError, CookingMenuSnapshot, CookingSpecialtyError, RecipeDisplayInfo
 } from "../../types/CookingTypes";
+import { HealthAlertData } from "../../types/HealthAlertData";
 
 export type ChestError = typeof HomeConstants.CHEST_ERRORS[keyof typeof HomeConstants.CHEST_ERRORS];
 export type { ChestAction } from "../../constants/HomeConstants";
@@ -102,6 +103,12 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 	setOff?: SetOffCostData;
 
 	isInCity!: boolean;
+
+	// Alert when the health of the player makes death a threat
+	healthAlert?: HealthAlertData;
+
+	// Debt owed at the notary since a death, present while it is not repaid
+	debt?: number;
 }
 
 /**
@@ -304,6 +311,9 @@ export class CommandReportBigEventFightResultRes extends CrowniclesPacket {
 	health!: number;
 
 	money!: number;
+
+	// Score shown with the outcome and lost because the player died in its fight
+	lostScore?: number;
 }
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
@@ -578,6 +588,17 @@ export class CommandReportApartmentClaimRentRes extends CrowniclesPacket impleme
 	mapLocationId!: number;
 
 	rentClaimed!: number;
+}
+
+/**
+ * The player repaid their debt at the notary with the money they carried
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportNotaryDebtRepaidRes extends CrowniclesPacket {
+	repaid!: number;
+
+	// Debt left, 0 when repaid in full
+	debt!: number;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

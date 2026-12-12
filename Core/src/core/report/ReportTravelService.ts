@@ -20,6 +20,7 @@ import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
 import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstants";
 import { buildAffectionSheet } from "../alterations/AffectionSheet";
 import { buildActivityExitsData } from "./ReportActivityExitService";
+import { buildHealthAlertData } from "../death/HealthAlert";
 
 /**
  * Token cost calculation result
@@ -243,6 +244,18 @@ export async function sendTravelPath(
 		tokens: buildTokenData(tokenCostResult, player),
 		...await affectionSheetField(player, date),
 		...buildActivityExitsData(player, date),
-		isInCity: isStationaryInCity(player)
+		isInCity: isStationaryInCity(player),
+		...await buildDeathThreatData(player, date)
 	}));
+}
+
+/**
+ * What the report shows about the threat of death: the health alert and the debt left by a former death
+ */
+async function buildDeathThreatData(player: Player, date: Date): Promise<Pick<CommandReportTravelSummaryRes, "healthAlert" | "debt">> {
+	const healthAlert = await buildHealthAlertData(player, date);
+	return {
+		...healthAlert ? { healthAlert } : {},
+		...player.isMoneyFrozen() ? { debt: player.debt } : {}
+	};
 }

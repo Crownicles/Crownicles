@@ -2376,9 +2376,9 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, vous avez été mis K.O. !",
-    "koDesc": "{emote:effects.dead} Utilisez la commande {command:respawn} pour recommencer à jouer.",
+    "koDesc": "{emote:effects.dead} Utilisez la commande {command:respawn} pour reprendre la route. Le retour vous coûte des points et la réparation de votre équipement.",
     "koDmTitle": "Bonjour Combattant !",
-    "koDmDesc": "Il semblerait que vous ayez été mis K.O... {emote:effects.dead}\nGrâce à nos technologies avancées, il nous a été possible de modifier les évènements de manière à vous éviter une mort atroce ! {emote:other.tada}\nMalheureusement, l'opération est coûteuse et votre score a donc été impacté par cette mort... \n\nPour recommencer à jouer, faites {command:respawn}.",
+    "koDmDesc": "Vous avez été mis K.O. {emote:effects.dead}\n\nFaites {command:respawn} pour reprendre la route. Vous repartirez avec une partie de votre vie, et le retour vous coûtera des points et la réparation de votre équipement : l'argent qui manque deviendra une dette chez le notaire.",
     "leavePVEIslandTitle": "{{pseudo}}, évanouissement",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Vous sentez vos forces vous quitter, vous êtes à bout. Vous vous évanouissez par terre...\n\n{emote:unitValues.lostMoney} Argent perdu : **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Points de guilde perdus : **{{guildPointsLost, number}}**",

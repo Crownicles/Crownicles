@@ -90,7 +90,8 @@ const pending: PendingBigEventFight = {
 	destination: {
 		newMapLink: null, allowStayInCity: false, forceStayInCity: false
 	},
-	eventStartDate: new Date(0)
+	eventStartDate: new Date(0),
+	score: 0
 };
 
 function lockedPlayerDouble(): Record<string, unknown> {
@@ -107,8 +108,10 @@ function lockedPlayerDouble(): Record<string, unknown> {
 		}),
 		addExperience: vi.fn().mockResolvedValue(undefined),
 		addHealth: vi.fn().mockResolvedValue(undefined),
+		addScore: vi.fn().mockResolvedValue(undefined),
 		setLastReportWithEffect: vi.fn().mockResolvedValue(undefined),
 		killIfNeeded: vi.fn().mockResolvedValue(false),
+		isDead: vi.fn().mockReturnValue(false),
 		save: vi.fn().mockResolvedValue(undefined)
 	};
 }
@@ -127,8 +130,8 @@ function traveller(affection: Effect | null = null): Player {
 	});
 }
 
-async function fightAndEnd(won: boolean): Promise<CrowniclesPacket[]> {
-	await startBigEventFight(traveller(), pending, context, []);
+async function fightAndEnd(won: boolean, pendingFight = pending): Promise<CrowniclesPacket[]> {
+	await startBigEventFight(traveller(), pendingFight, context, []);
 	const response: CrowniclesPacket[] = [];
 	await doubles.fights[0].endCallback!({
 		isADraw: () => false,
@@ -213,9 +216,38 @@ describe("startBigEventFight", () => {
 
 	it("should not choose a destination for a player the fight killed", async () => {
 		vi.mocked(lockedPlayer.killIfNeeded as ReturnType<typeof vi.fn>).mockResolvedValue(true);
+		vi.mocked(lockedPlayer.isDead as ReturnType<typeof vi.fn>).mockReturnValue(true);
 
 		await fightAndEnd(false);
 
 		expect(chooseDestination).not.toHaveBeenCalled();
+	});
+
+	it("should credit the score shown with the outcome once the player survived its fight", async () => {
+		const response = await fightAndEnd(true, {
+			...pending, score: 180
+		});
+
+		expect(lockedPlayer.addScore).toHaveBeenCalledWith(expect.objectContaining({
+			amount: 180, ignoreBlessing: true
+		}));
+		expect((response[0] as CommandReportBigEventFightResultRes).lostScore).toBeUndefined();
+	});
+
+	it("should give no points to a player the fight killed, keep its alteration for /respawn and tell the score lost", async () => {
+		vi.mocked(lockedPlayer.isDead as ReturnType<typeof vi.fn>).mockReturnValue(true);
+
+		const response = await fightAndEnd(false, {
+			...pending, score: 180
+		});
+
+		expect(lockedPlayer.addScore).not.toHaveBeenCalled();
+		expect(response[0]).toMatchObject({
+			won: false, lostScore: 180, effect: { name: Effect.OCCUPIED.id, time: 60 }
+		});
+		expect(lockedPlayer.setLastReportWithEffect).not.toHaveBeenCalled();
+		expect(lockedPlayer).toMatchObject({
+			deathEffectId: Effect.OCCUPIED.id, deathEffectLostTime: 60
+		});
 	});
 });

@@ -49,6 +49,7 @@ import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlock
 import {
 	eatPetRationUnderLock, eatsPetRation
 } from "../../core/alterations/HungryRation";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 type GuildFeedReason = "OK" | "petChanged" | "storageEmpty";
 
@@ -272,6 +273,9 @@ function getWithoutGuildPetFeedEndCallback(player: Player, authorPet: PetEntity)
  * @returns
  */
 function withoutGuildPetFeed(context: PacketContext, response: CrowniclesPacket[], player: Player, authorPet: PetEntity): void {
+	if (refuseSpendingWhileInDebt(player, response)) {
+		return;
+	}
 	const collector = new ReactionCollectorPetFeedWithoutGuild(
 		authorPet.asOwnedPet(),
 		PetFood.CANDY,

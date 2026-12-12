@@ -22,6 +22,7 @@ import {
 import {
 	EventTraceReference, EventTraces
 } from "./EventTraces";
+import { BigEventConstants } from "../../../../Lib/src/constants/BigEventConstants";
 
 /**
  * Enchantment carried by one of the player's equipped weapon and armor
@@ -144,13 +145,17 @@ export type OutcomeRequirements = {
  */
 export async function isOutcomeValidForPlayer(
 	outcome: {
-		requirements?: OutcomeRequirements; consumeMaterials?: OutcomeMaterialConsumption; useBed?: boolean;
+		requirements?: OutcomeRequirements; consumeMaterials?: OutcomeMaterialConsumption; useBed?: boolean; tags?: string[];
 	},
 	player: Player,
 	playerActiveObjects: PlayerActiveObjects,
 	traces: EventTraces = EventTraces.NONE
 ): Promise<boolean> {
 	if (outcome.useBed && getNextBedAvailableAt(player.lastBedUsedAt, new Date()) !== null) {
+		return false;
+	}
+
+	if (isPaidWithFrozenMoney(outcome.tags, player)) {
 		return false;
 	}
 
@@ -166,6 +171,15 @@ export async function isOutcomeValidForPlayer(
 	return areTraceRequirementsValid(req, traces)
 		&& areStatRequirementsValid(req, player, playerActiveObjects)
 		&& await areProgressionRequirementsValid(req, player);
+}
+
+/**
+ * Whether the outcome makes the player pay while their money is frozen by a debt at the notary
+ * @param tags - The tags of the outcome
+ * @param player - The player to check
+ */
+function isPaidWithFrozenMoney(tags: string[] | undefined, player: Player): boolean {
+	return (tags ?? []).includes(BigEventConstants.MONEY_USAGE_TAG) && player.isMoneyFrozen();
 }
 
 /**
