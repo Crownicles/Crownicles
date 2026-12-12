@@ -252,14 +252,20 @@ export async function reportFightResult(packet: CommandReportBigEventFightResult
 	const lng = interaction.userLanguage;
 
 	await interaction.channel.send({
-		content: i18n.t("commands:report.doPossibility", {
-			lng,
-			pseudo: await DisplayUtils.getEscapedUsername(context.keycloakId, lng),
-			result: formatReportResult(packet, lng),
-			event: i18n.t(`events:${packet.eventId}.possibilities.${packet.possibilityId}.fights.${packet.outcomeId}.${packet.won ? "won" : "lost"}`, { lng }),
-			emoji: CrowniclesIcons.monsters[packet.monsterId],
-			alte: packet.effect && packet.effect.name !== Effect.OCCUPIED.id ? CrowniclesIcons.effects[packet.effect.name] : ""
-		})
+		content: StringUtils.joinLines([
+			packet.fledAffectionId && i18n.t("commands:report.fledFight", {
+				lng,
+				affectionId: packet.fledAffectionId
+			}),
+			i18n.t("commands:report.doPossibility", {
+				lng,
+				pseudo: await DisplayUtils.getEscapedUsername(context.keycloakId, lng),
+				result: formatReportResult(packet, lng),
+				event: i18n.t(`events:${packet.eventId}.possibilities.${packet.possibilityId}.fights.${packet.outcomeId}.${packet.won ? "won" : "lost"}`, { lng }),
+				emoji: CrowniclesIcons.monsters[packet.monsterId],
+				alte: packet.effect && packet.effect.name !== Effect.OCCUPIED.id ? CrowniclesIcons.effects[packet.effect.name] : ""
+			})
+		])
 	});
 }
 

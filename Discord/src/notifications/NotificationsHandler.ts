@@ -34,6 +34,7 @@ import { GDPRExportCompleteNotificationPacket } from "../../../Lib/src/packets/n
 import { SexTypeShort } from "../../../Lib/src/constants/StringConstants";
 import { ZipArchive } from "archiver";
 import { DiscordConstants } from "../DiscordConstants";
+import { formatDefenderAffection } from "../utils/FightAffectionDisplayUtils";
 
 /**
  * Create a ZIP buffer from CSV files
@@ -178,7 +179,7 @@ export abstract class NotificationsHandler {
 				notificationContent = i18n.t("notifications:fightChallenge.description", {
 					lng,
 					attackerPseudo: await DisplayUtils.getEscapedUsername(packet.attackedByPlayerKeycloakId, lng)
-				});
+				}) + formatDefenderAffection(packet.defenderAffection, lng);
 				notificationType = NotificationsTypes.FIGHT_CHALLENGE;
 				break;
 			}

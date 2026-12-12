@@ -1639,6 +1639,7 @@
     "randomChoice": {
       "drunk": "{emote:effects.drunk} L'alcool vous monte à la tête : vous faites tout autre chose que ce que vous aviez décidé."
     },
+    "fledFight": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** : la peur l'emporte, et vous prenez la fuite sans combattre.",
     "randomMap_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heure**.",
     "randomMap_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heures**.",
     "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
@@ -2590,6 +2591,7 @@
     "title": "{{pseudo}}, vous êtes sur le point de démarrer un combat",
     "canceledTitle": "{{pseudo}}, vous avez annulé la recherche",
     "confirmDesc": "{emote:fightCommand.crossedSwords} | **{{pseudo}}**{{confirmSubText}}\n\n{emote:fightCommand.crossedSwords} | **Combattant : {{pseudo}}** | {emote:unitValues.glory} {{glory, number}} | {{className}} {{pet}}\n\n{{stats}}",
+    "affectionWarning": "{emote:collectors.warning} **Votre affection pèsera sur ce combat :**\n{{affection}}",
     "pet": "| {{petInfo}}",
     "petOnExpedition": "| ~~{{petInfo}}~~",
     "confirmSubTexts": {
@@ -2609,6 +2611,7 @@
     "friendlyFightIntroTitle": "{emote:fightCommand.crossedSwords} | Un combat amical est lancé entre {{fightInitiator}} et {{opponent}} ! Les combattants sont ramenés au niveau {{levelCap}} au maximum et le combat n'aura aucune conséquence.",
     "actionsOf": "**Attaques de {{pseudo}} :**",
     "petOf": "**Familier de {{pseudo}} :**",
+    "affectionOf": "\n\n**Affection de {{pseudo}} :**\n{{affection}}",
     "fightActionNameDisplay": "{{fightActionEmote}} - {{fightActionName}} | {emote:unitValues.breath} {{breathCost, number}}",
     "summarize": {
       "title": "Résumé du combat",
@@ -2619,7 +2622,8 @@
       },
       "attacker": "{emote:unitValues.attack} | **Attaquant : {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Défenseur : {{pseudo}}**\n",
-      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}"
+      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}",
+      "affectedStat": " {emote:effects.{{affectionId}}}"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} et {{player2}} terminent leur combat sur une égalité !**\n\n",
@@ -2756,7 +2760,25 @@
           "summoning": " `Invocation de {{amount, number}} alliés`"
         }
       },
-      "aiChoose": "{emote:fightCommand.aiThinking} L'adversaire choisit une attaque..."
+      "aiChoose": "{emote:fightCommand.aiThinking} L'adversaire choisit une attaque...",
+      "affectionShares": {
+        "damages": " (dont {{operator}}{{amount, number}} % {emote:effects.{{affectionId}}})",
+        "energy": " (soin {{operator}}{{amount, number}} % {emote:effects.{{affectionId}}})"
+      },
+      "affectionStartingState": {
+        "set": {
+          "injured": "{emote:effects.injured} | La plaie de **{{fighter}}** se rouvre au premier échange.",
+          "starving": "{emote:effects.starving} | Le ventre vide, **{{fighter}}** manque de force pour ses premiers coups.",
+          "burning": "{emote:effects.burning} | La brûlure de **{{fighter}}** se ravive.",
+          "freezing": "{emote:effects.freezing} | Les membres de **{{fighter}}** sont encore engourdis par le froid.",
+          "confounded": "{emote:effects.confounded} | **{{fighter}}** entre dans le combat encore sonné.",
+          "scared": "{emote:effects.scared} | Figé par la peur, **{{fighter}}** peine à réagir."
+        },
+        "avoided": {
+          "burning": "{emote:effects.burning} | L'$t(items:enchantments.{{enchantmentId}}) de **{{fighter}}** apaise sa brûlure.",
+          "freezing": "{emote:effects.freezing} | L'$t(items:enchantments.{{enchantmentId}}) de **{{fighter}}** réchauffe ses membres engourdis."
+        }
+      }
     },
     "fightReward": {
       "title": "{emote:fightCommand.gloryChange} Récompenses de combat",
@@ -3122,7 +3144,8 @@
         "confirmation": {
           "text": "{emote:guild.isOnBoat} Êtes-vous sûr de vouloir rejoindre votre guilde sur le bateau ?\nLe capitaine vous indique que le voyage **{{priceText}}**.\n\nVoulez-vous partir sur l'île ? Vous avez {emote:unitValues.energy} **{{currentEnergy, number}}/{{maxEnergy, number}}**.",
           "priceText_zero": "est gratuit",
-          "priceText_other": "coûtera {{gemsCost}} {emote:unitValues.gem}"
+          "priceText_other": "coûtera {{gemsCost}} {emote:unitValues.gem}",
+          "affectionWarning": "{emote:collectors.warning} **Votre affection pèsera sur vos combats de l'île :**\n{{affection}}"
         },
         "confirmed": "{{gainScore}} Vous rejoignez votre guilde sur le bateau.",
         "confirmedScore": "**{emote:unitValues.score} Points gagnés :** {{score, number}}\n"
@@ -3153,6 +3176,11 @@
     "title": "{{pseudo}}, historique des combats",
     "historyLine": "{{date}}\n{{attackSentence}}\n**Résultat :** {{resultSentence}}\n**Votre gloire :** {emote:unitValues.glory} {{meInitialGlory, number}} -> {{meFinalGlory, number}}{{meLeagueChange}}\n**Gloire adverse :** {emote:unitValues.glory} {{opponentInitialGlory, number}} -> {{opponentFinalGlory, number}}",
     "kingGuardFightLine": "{{date}}\n{emote:fightCommand.crossedSwords} Aucun adversaire n'était disponible : vous avez affronté **{{guard}}** de niveau {{guardLevel}} ({emote:classes.{{guardClassId}}} $t(models:classes.{{guardClassId}}))\n**Résultat :** {{resultSentence}}\n**Gloire :** {emote:unitValues.glory} aucune gloire n'était en jeu",
+    "affections": "\n**États :**\n{{states}}",
+    "affectionOf": {
+      "me": "Vous — {{affection}}",
+      "opponent": "Adversaire — {{affection}}"
+    },
     "attackSentence": {
       "attacker": "{emote:fightCommand.crossedSwords} Vous avez attaqué **{{opponent}}** ({emote:classes.{{opponentClassId}}} $t(models:classes.{{opponentClassId}}))",
       "defender": "{emote:fightCommand.shield} Vous avez été attaqué par **{{opponent}}** ({emote:classes.{{opponentClassId}}} $t(models:classes.{{opponentClassId}}))"

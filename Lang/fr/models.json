@@ -2749,6 +2749,26 @@
     "spreadHealthLoss": {
       "title": "{{pseudo}}, votre état pèse sur votre santé",
       "description": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** | {emote:unitValues.lostHealth} Vie perdue : **{{health, number}}**"
+    },
+    "fight": {
+      "line": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** : {{effects}}",
+      "fighter": {
+        "startingStateSet": "commence le combat $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "son $t(items:enchantments.{{enchantmentId}}) l'en protège",
+        "startingStateAvoidedByWeapon": "son arme l'en protège"
+      },
+      "self": {
+        "startingStateSet": "vous commencerez le combat $t(models:fight_actions.{{alterationId}}.name)",
+        "startingStateAvoided": "votre $t(items:enchantments.{{enchantmentId}}) vous en protège",
+        "startingStateAvoidedByWeapon": "votre arme vous en protège"
+      },
+      "backgroundEffects": {
+        "damageTaken": "dégâts reçus {{operator}}{{amount, number}} %",
+        "healing": "soins reçus {{operator}}{{amount, number}} %",
+        "attack": "attaque {{operator}}{{amount, number}} %",
+        "defense": "défense {{operator}}{{amount, number}} %",
+        "speed": "vitesse {{operator}}{{amount, number}} %"
+      }
     }
   }
 }

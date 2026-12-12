@@ -15,6 +15,25 @@ import { PetAssistanceState } from "../../../Lib/src/types/PetAssistanceResult";
 import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 import { DisplayUtils } from "../utils/DisplayUtils";
 import { Language } from "../../../Lib/src/Language";
+import { formatFightAffectionShare } from "../utils/FightAffectionDisplayUtils";
+import { FightAffectionStartingState } from "../../../Lib/src/types/FightAffection";
+
+type AffectionShares = NonNullable<CommandFightHistoryItemPacket["affectionShares"]>;
+
+/**
+ * Values of the effects dealt to the opponent that an affection may change, with the part of the affection
+ */
+const DEALT_AFFECTION_SHARES: Partial<Record<string, keyof AffectionShares>> = {
+	damages: "damages",
+	energy: "opponentEnergy"
+};
+
+/**
+ * Values of the effects received by the fighter that an affection may change, with the part of the affection
+ */
+const RECEIVED_AFFECTION_SHARES: Partial<Record<string, keyof AffectionShares>> = {
+	energy: "energy"
+};
 
 export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<CommandFightHistoryItemPacket> {
 	private usernamesCachePlayer = new Map<string, string>();
@@ -38,16 +57,9 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 		const lng = DiscordCache.getInteraction(context.discord!.interaction)?.userLanguage ?? context.discord!.language;
 		await this.ensureFighterNameCached(packet, lng);
 
-		let newLine = this.buildIntroLine(packet, lng);
-
-		if (packet.fightActionEffectReceived) {
-			newLine += this.manageReceivedEffects(packet, lng);
-		}
-
-		// Then we need to display the side effects of the attack or alteration if there are any
-		if (packet.fightActionEffectDealt) {
-			newLine += this.manageSideEffects(packet, lng);
-		}
+		const newLine = packet.affectionStartingState
+			? this.buildAffectionStartingStateLine(packet, packet.affectionStartingState, lng)
+			: this.buildActionLine(packet, lng);
 
 		if (this.historyContent.length + newLine.length <= FightConstants.MAX_HISTORY_LENGTH) {
 			this.historyContent = `${this.historyContent}\n${newLine}`;
@@ -61,6 +73,65 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 		CrowniclesCachedMessages.markAsReupload(CrowniclesCachedMessages.getOrCreate(this.originalMessageId, CrowniclesActionChooseCachedMessage));
 		return null;
 	};
+
+	/**
+	 * Build the line of an action or of an alteration, with its effects on the fighter and on its opponent
+	 * @param packet
+	 * @param lng
+	 */
+	private buildActionLine(packet: CommandFightHistoryItemPacket, lng: Language): string {
+		let newLine = this.buildIntroLine(packet, lng);
+
+		if (packet.fightActionEffectReceived) {
+			newLine += this.manageReceivedEffects(packet, lng);
+		}
+
+		// Then we need to display the side effects of the attack or alteration if there are any
+		if (packet.fightActionEffectDealt) {
+			newLine += this.manageSideEffects(packet, lng);
+		}
+		return newLine;
+	}
+
+	/**
+	 * Build the line telling, before the first turn, the starting state the affection of a fighter gives: set, or avoided
+	 * by the enchantment of its weapon
+	 * @param packet
+	 * @param affectionStartingState
+	 * @param lng
+	 */
+	private buildAffectionStartingStateLine(packet: CommandFightHistoryItemPacket, affectionStartingState: FightAffectionStartingState, lng: Language): string {
+		const {
+			affectionId, startingState
+		} = affectionStartingState;
+		return i18n.t(`commands:fight.actions.affectionStartingState.${startingState.outcome}.${affectionId}`, {
+			lng,
+			fighter: this.getFighterName(packet),
+			enchantmentId: startingState.enchantmentId
+		});
+	}
+
+	/**
+	 * The display name of the fighter (player or monster) of a history item, once cached
+	 * @param packet
+	 */
+	private getFighterName(packet: CommandFightHistoryItemPacket): string | undefined {
+		if (packet.fighterKeycloakId) {
+			return this.usernamesCachePlayer.get(packet.fighterKeycloakId);
+		}
+		return packet.monsterId ? this.usernamesCacheMonster.get(packet.monsterId) : undefined;
+	}
+
+	/**
+	 * The part of the affection in a value of the action, empty when the affection did not change it
+	 * @param packet
+	 * @param shareKey - The value in the shares of the packet
+	 * @param lng
+	 */
+	private formatAffectionShare(packet: CommandFightHistoryItemPacket, shareKey: keyof AffectionShares | undefined, lng: Language): string {
+		const share = shareKey ? packet.affectionShares?.[shareKey] : undefined;
+		return share ? formatFightAffectionShare(share, shareKey === "damages" ? "damages" : "energy", lng) : "";
+	}
 
 	/**
 	 * Cache the display name of the fighter (player or monster) of the given history item.
@@ -85,11 +156,10 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 		const emote = packet.pet
 			? CrowniclesIcons.pets[packet.pet.typeId][packet.pet.sex === StringConstants.SEX.FEMALE.short ? "emoteFemale" : "emoteMale"]
 			: CrowniclesIcons.fightActions[packet.fightActionId];
-		const fighter = packet.fighterKeycloakId ? this.usernamesCachePlayer?.get(packet.fighterKeycloakId) : this.usernamesCacheMonster?.get(packet.monsterId!);
 		return i18n.t("commands:fight.actions.intro", {
 			lng,
 			emote,
-			fighter
+			fighter: this.getFighterName(packet)
 		}) + this.manageMainMessage(packet, lng);
 	}
 
@@ -103,7 +173,7 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 						lng,
 						operator,
 						amount: Math.abs(value)
-					});
+					}) + this.formatAffectionShare(packet, DEALT_AFFECTION_SHARES[key], lng);
 				}
 				else if (value) {
 					sideEffectString += i18n.t(`commands:fight.actions.fightActionEffects.opponent.${key}`, {
@@ -175,7 +245,7 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 						lng,
 						operator: value >= 0 ? FightConstants.OPERATOR.PLUS : FightConstants.OPERATOR.MINUS,
 						amount: Math.abs(value)
-					});
+					}) + this.formatAffectionShare(packet, RECEIVED_AFFECTION_SHARES[key], lng);
 				}
 				else if (value) {
 					effectsString += i18n.t(`commands:fight.actions.fightActionEffects.self.${key}`, {
