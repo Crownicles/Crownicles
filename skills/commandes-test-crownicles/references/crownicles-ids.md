@@ -754,6 +754,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | collectMaterials | Récolter X matériaux de rareté X ou plus |
 | collectRent | Récolter le loyer d'un logis |
 | commandFightHistory | Consulter l'historique des combats |
+| commandHelp | Faire la commande {command:help} |
 | commandMap | Faire la commande {command:map} |
 | commandMission | Faire la commande {command:missions} |
 | commandReport | Faire la commande {command:report} |
