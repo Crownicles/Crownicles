@@ -6,7 +6,8 @@ import {
 	AFFECTION_MINIMUM_DURATION_TRIGGERS,
 	ALTERATION_END_CAUSES,
 	ALTERATION_REMEDIES,
-	AlterationEndCause
+	AlterationEndCause,
+	CookedRemedy
 } from "../../../Lib/src/constants/AlterationConstants";
 import { PlayerAlterationEndedPacket } from "../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import {
@@ -42,6 +43,20 @@ export function formatAffectionLasting(affectionId: string, endTime: number, lng
 		lng,
 		affectionId
 	});
+}
+
+/**
+ * The affections a cooked remedy cures, with their emoji
+ * @param remedy
+ * @param lng
+ */
+export function formatAffectionsCuredBy(remedy: CookedRemedy, lng: Language): string {
+	return Effect.getAffectionsCuredBy(remedy)
+		.map(affection => i18n.t("models:alterations.nameWithEmote", {
+			lng,
+			affectionId: affection.id
+		}))
+		.join(", ");
 }
 
 /**

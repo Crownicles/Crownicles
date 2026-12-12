@@ -3,6 +3,9 @@ import { describe, it, expect } from "vitest";
 import fs from "fs";
 import path from "path";
 import { CrowniclesIcons } from "../src/CrowniclesIcons";
+import {
+	ALTERATION_REMEDIES, ALTERATION_SLOTS, COOKED_REMEDIES
+} from "../src/constants/AlterationConstants";
 
 const effects = Array.from(Effect.getAll());
 const locales = ["fr"];
@@ -76,4 +79,18 @@ describe("Alteration texts", () => {
     expect(announced.filter(effect => !models.alterations.ended.titles[effect.id] || !models.alterations.ended.descriptions[effect.id])
       .map(effect => effect.id)).toEqual([]);
   });
+});
+
+describe("Effect.getAffectionsCuredBy", () => {
+	it("gives the affections listing a cooked remedy among their remedies, and nothing else", () => {
+		const curedByMoonInfusion = Effect.getAffectionsCuredBy(COOKED_REMEDIES.MOON_INFUSION);
+
+		expect(curedByMoonInfusion).toEqual(expect.arrayContaining([Effect.DRUNK, Effect.CONFOUNDED]));
+		expect(curedByMoonInfusion).not.toContain(Effect.SICK);
+		expect(curedByMoonInfusion.every(effect => effect.isAffection())).toBe(true);
+	});
+
+	it("gives every affection for a remedy curing them all", () => {
+		expect(Effect.getAffectionsCuredBy(ALTERATION_REMEDIES.GUILD_BONUS)).toEqual(Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION));
+	});
 });

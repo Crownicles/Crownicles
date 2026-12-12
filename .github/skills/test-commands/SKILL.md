@@ -63,7 +63,7 @@ Ces commandes **n'existent pas** :
 
 ⚠️ Les commandes de **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (120 commandes)
+## Référence (121 commandes)
 
 Ce tableau est généré depuis `Core/src/commands/admin/testCommands/`. La CI vérifie qu'il est à jour. Après un ajout, une suppression ou un renommage de commande, le régénérer (cela met aussi à jour la version portable dans `skills/`) :
 
@@ -208,7 +208,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
-### Player (29)
+### Player (30)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
@@ -226,6 +226,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test givetokens <tokens>` | tokens, jetons, gtk | Ajoute ou retire des jetons au joueur testeur. Peut être négatif pour retirer des jetons |
 | `/test importPlayers <filename>` |  | Importe les joueurs depuis un fichier JSON exporté avec exportPlayers. Crée ou met à jour les joueurs, leurs pets et inventaires. |
 | `/test leaguereward` |  | Force l'exécution de la commande de récompense de ligue en ignorant les restrictions de date. Permet de tester les récompenses de classement |
+| `/test learnrecipe <recipe id>` | learnr | Apprend une recette de cuisine au joueur testeur, même sans source pour l'apprendre (remèdes). Voir Core/resources/cooking/recipes/ pour les IDs, par exemple remedy_crystal_ointment. |
 | `/test markallpetsseendwarf` | mapsd | Marque tous les familiers comme ayant été montrés au nain Talvar (le nain du mini event qui donne 1 gemme / animal). |
 | `/test playerhealth <health>` | health | Définit les points de vie actuels du joueur testeur. Ne peut pas dépasser les points de vie maximum. Utilisez 0 pour tuer le joueur |
 | `/test playerkarma` | karma | Affiche votre karma actuel |

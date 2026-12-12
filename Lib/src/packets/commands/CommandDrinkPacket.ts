@@ -19,3 +19,11 @@ export class CommandDrinkPacketRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandDrinkNoAvailablePotion extends CrowniclesPacket {}
+
+/**
+ * The chosen remedy cures no affection of the player: it is not drunk and stays in the inventory
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandDrinkUselessRemedy extends CrowniclesPacket {
+	potionId!: number;
+}

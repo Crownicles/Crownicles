@@ -13,11 +13,31 @@ const ALL_RECIPE_IDS = CookingRecipeDataController.instance.getAll().map(recipe 
 
 describe("CookingSlotRotation", () => {
 	describe("getSlotCycle", () => {
-		it("should return all eligible types for a slot", () => {
+		it("should return the eligible types of a slot having a recipe within its levels", () => {
 			const cycle = getSlotCycle(0, 12345);
-			const expected = SLOT_CONFIGS[0].eligibleTypes;
+			const remediesAboveTheSlotLevels = [
+				RecipeType.REMEDY_FIERY_BROTH,
+				RecipeType.REMEDY_STEW,
+				RecipeType.REMEDY_POULTICE,
+				RecipeType.REMEDY_CRYSTAL_OINTMENT
+			];
+			const expected = SLOT_CONFIGS[0].eligibleTypes.filter(type => !remediesAboveTheSlotLevels.includes(type));
 			expect(cycle).toHaveLength(expected.length);
 			expect(new Set(cycle)).toEqual(new Set(expected));
+			expect(cycle).toContain(RecipeType.REMEDY_HERBAL_TEA);
+		});
+
+		it("should offer the higher level remedies on the stations of their levels", () => {
+			const potionSlotIndex = SLOT_CONFIGS.findIndex(config => config.potionsOnly);
+
+			expect(getSlotCycle(potionSlotIndex, 12345)).toEqual(expect.arrayContaining([
+				RecipeType.REMEDY_MOON_INFUSION,
+				RecipeType.REMEDY_FIERY_BROTH,
+				RecipeType.REMEDY_STEW,
+				RecipeType.REMEDY_POULTICE,
+				RecipeType.REMEDY_CRYSTAL_OINTMENT
+			]));
+			expect(getSlotCycle(potionSlotIndex, 12345)).not.toContain(RecipeType.REMEDY_HERBAL_TEA);
 		});
 
 		it("should be deterministic — same seed same result", () => {

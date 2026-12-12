@@ -1,0 +1,20 @@
+{
+  "level": 1,
+  "recipeType": "REMEDY_HERBAL_TEA",
+  "plants": [
+    {
+      "plantId": 1,
+      "quantity": 2
+    }
+  ],
+  "materials": [
+    {
+      "materialId": 68,
+      "quantity": 1
+    }
+  ],
+  "outputType": "potion",
+  "potionId": 98,
+  "discoveredByDefault": true,
+  "petFood": null
+}

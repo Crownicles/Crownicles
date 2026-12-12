@@ -2866,11 +2866,14 @@
   "drink": {
     "errors": {
       "noAvailablePotions": "Vous n'avez malheureusement aucune potion consommable dans votre inventaire ! Les potions de combats ne peuvent pas être consommées via cette commande.",
-      "cancel": "Vous ne buvez pas de potion."
+      "cancel": "Vous ne buvez pas de potion.",
+      "uselessRemedy": "{emote:potions.{{potionId}}} **$t(models:potions.{{potionId}})** ne soigne aucune de vos affections : vous gardez ce remède pour plus tard."
     },
     "title": "{{pseudo}}, vous avez bu une potion !",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} Vous consommez une potion... Ça ne semble pas très efficace",
     "description": "{emote:unitValues.{{nature}}} $t(commands:drink.natureText.{{nature}}) **{{value}}** !",
+    "titleRemedy": "{{pseudo}}, vous prenez un remède !",
+    "descriptionRemedy": "{emote:itemNatures.8} Vous prenez votre remède.",
     "natureText": {
       "health": "Vie gagnée :",
       "energy": "Énergie gagnée :",

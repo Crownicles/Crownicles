@@ -15,6 +15,7 @@ export enum CommandPetFeedResult {
  * What happens when the hungry character eats the ration meant for their pet
  */
 export enum CommandPetFeedRationEatenOutcome {
+
 	// The meat or the salad makes the character sick
 	SICK = "sick",
 

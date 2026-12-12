@@ -987,6 +987,15 @@ describe("ReactionCollectorBuyCategorySlot", () => {
 		]);
 	});
 
+	it("lets the potions grow up to seven bought slots, the eighth coming with the house", () => {
+		expectPacket(new ReactionCollectorBuyCategorySlot([0, 0, 3, 0]).creationPacket(ID, END_TIME), [ReactionCollectorBuyCategorySlotData, {}], [
+			reaction(ReactionCollectorBuyCategorySlotReaction, {
+				categoryId: ItemCategory.POTION, maxSlots: 6, remaining: 3
+			}),
+			reaction(ReactionCollectorBuyCategorySlotCancelReaction)
+		]);
+	});
+
 	it("still offers to cancel when no category can be extended", () => {
 		expect(reactionTypes(new ReactionCollectorBuyCategorySlot([0, 0, 0, 0]).creationPacket(ID, END_TIME)))
 			.toEqual([ReactionCollectorBuyCategorySlotCancelReaction.name]);

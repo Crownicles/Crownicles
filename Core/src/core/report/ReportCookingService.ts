@@ -55,7 +55,9 @@ import {
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import { Materials } from "../database/game/models/Material";
-import { PotionDataController } from "../../data/Potion";
+import {
+	Potion, PotionDataController
+} from "../../data/Potion";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import {
 	getCookingGrade, CookingOutputType, CookingOutputTypeValue, getCookingSpecialtiesLimit, hasUnlockedCookingSpecialties,
@@ -66,7 +68,9 @@ import {
 import {
 	ItemNature, ItemRarity
 } from "../../../../Lib/src/constants/ItemConstants";
-import { giveItemToPlayer } from "../utils/ItemUtils";
+import {
+	countsForRarityMissions, giveItemToPlayer
+} from "../utils/ItemUtils";
 import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
@@ -430,6 +434,8 @@ export async function handleCookingRevive(
 
 interface CraftOutputResult {
 	potionId?: number;
+
+	// Rarity counted by the cooking rarity mission, unset for a remedy
 	potionRarity?: number;
 	petFood?: CraftPetFoodResult;
 	material?: CraftMaterialResult;
@@ -472,24 +478,62 @@ interface PotionOutputParams {
 	bonus: boolean;
 }
 
-export async function handlePotionOutput({
-	player, recipe, context, bonus
-}: PotionOutputParams): Promise<CraftOutputResult> {
+type BrewedPotion = {
+	potion: Potion;
+	bonusHonored: boolean;
+};
+
+/**
+ * The potion drawn among the ones of the nature and rarity of the recipe, a rarity higher with the bonus output
+ */
+function drawPotionOfRecipe({
+	recipe, bonus
+}: Pick<PotionOutputParams, "recipe" | "bonus">): BrewedPotion | null {
 	if (recipe.potionNature === undefined || recipe.potionRarity === undefined) {
-		return {};
+		return null;
 	}
 	const effectiveRarity = computeEffectivePotionRarity(recipe.potionNature, recipe.potionRarity, bonus);
 	if (effectiveRarity === null) {
+		return null;
+	}
+	return {
+		potion: PotionDataController.instance.randomItem(recipe.potionNature, effectiveRarity),
+		bonusHonored: bonus && effectiveRarity > recipe.potionRarity
+	};
+}
+
+/**
+ * The precise potion of the recipe (the remedies): the bonus output does not change it
+ */
+function getPreciseRecipePotion(potionId: number): BrewedPotion | null {
+	const potion = PotionDataController.instance.getById(potionId);
+	return potion
+		? {
+			potion,
+			bonusHonored: false
+		}
+		: null;
+}
+
+export async function handlePotionOutput({
+	player, recipe, context, bonus
+}: PotionOutputParams): Promise<CraftOutputResult> {
+	const brewed = recipe.potionId === undefined
+		? drawPotionOfRecipe({
+			recipe, bonus
+		})
+		: getPreciseRecipePotion(recipe.potionId);
+	if (!brewed) {
 		return {};
 	}
-	const potion = PotionDataController.instance.randomItem(recipe.potionNature, effectiveRarity);
+	const { potion } = brewed;
 	const inventorySwapPackets: CrowniclesPacket[] = [];
 	await giveItemToPlayer(inventorySwapPackets, context, player, potion);
 	return {
 		potionId: potion.id,
-		potionRarity: effectiveRarity,
+		...countsForRarityMissions(potion) ? { potionRarity: potion.rarity } : {},
 		inventorySwapPackets,
-		bonusHonored: bonus && effectiveRarity > recipe.potionRarity
+		bonusHonored: brewed.bonusHonored
 	};
 }
 

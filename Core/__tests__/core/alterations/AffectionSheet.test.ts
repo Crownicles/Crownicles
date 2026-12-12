@@ -3,7 +3,7 @@ import {
 } from "vitest";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
-	ALTERATION_REMEDIES, COOKED_REMEDIES
+	ALTERATION_REMEDIES, COOKED_REMEDIES, COOKED_REMEDY_AVAILABILITIES
 } from "../../../../Lib/src/constants/AlterationConstants";
 import { REMEDY_SOURCES } from "../../../../Lib/src/constants/AffectionSheetConstants";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
@@ -14,9 +14,18 @@ import { CityDataController } from "../../../src/data/City";
 import {
 	buildAffectionSheet, tellFallenAffection
 } from "../../../src/core/alterations/AffectionSheet";
+import { getCookedRemedyLocation } from "../../../src/core/alterations/CookedRemedies";
 import {
 	buildPlayer, PlayerValues
 } from "../database/models/PlayerRowFixture";
+
+// The sheet asks where to find the cooked remedies, which reads the inventory and the recipes: none known here
+vi.mock("../../../src/core/alterations/CookedRemedies", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/alterations/CookedRemedies")>(),
+	getCookedRemedyLocation: vi.fn((_player: unknown, remedy: string) => Promise.resolve({
+		remedy, potionId: 0, availability: "recipeUnknown"
+	}))
+}));
 
 const NOW = Date.UTC(2026, 10, 21, 12);
 const HOUR_MS = 60 * 60 * 1000;
@@ -74,6 +83,23 @@ describe("The sheet of an affection", () => {
 					remedy: COOKED_REMEDIES.MOON_INFUSION, source: REMEDY_SOURCES.RECIPE_UNKNOWN
 				}
 			]
+		});
+	});
+
+	it("finds a cooked remedy in the inventory, or to cook when its recipe is known", async () => {
+		vi.mocked(getCookedRemedyLocation)
+			.mockResolvedValueOnce({
+				remedy: COOKED_REMEDIES.MOON_INFUSION, potionId: 0, availability: COOKED_REMEDY_AVAILABILITIES.IN_INVENTORY
+			})
+			.mockResolvedValueOnce({
+				remedy: COOKED_REMEDIES.HERBAL_TEA, potionId: 0, availability: COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN
+			});
+
+		expect((await sheetOf(affection(Effect.DRUNK)))?.remedies.at(-1)).toEqual({
+			remedy: COOKED_REMEDIES.MOON_INFUSION, source: REMEDY_SOURCES.INVENTORY
+		});
+		expect((await sheetOf(affection(Effect.SICK)))?.remedies.at(-1)).toEqual({
+			remedy: COOKED_REMEDIES.HERBAL_TEA, source: REMEDY_SOURCES.RECIPE_KNOWN
 		});
 	});
 

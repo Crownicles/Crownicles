@@ -48,6 +48,22 @@ export const COOKED_REMEDIES = {
 
 export type CookedRemedy = typeof COOKED_REMEDIES[keyof typeof COOKED_REMEDIES];
 
+/**
+ * Where a player can find a cooked remedy, from the most to the least at hand
+ */
+export const COOKED_REMEDY_AVAILABILITIES = {
+	// A potion of the remedy is in the inventory
+	IN_INVENTORY: "inInventory",
+
+	// The player knows a recipe of the remedy, to cook at the furnace of the home
+	RECIPE_KNOWN: "recipeKnown",
+
+	// The player does not know any recipe of the remedy yet
+	RECIPE_UNKNOWN: "recipeUnknown"
+} as const;
+
+export type CookedRemedyAvailability = typeof COOKED_REMEDY_AVAILABILITIES[keyof typeof COOKED_REMEDY_AVAILABILITIES];
+
 export type AlterationRemedy = typeof ALTERATION_REMEDIES[keyof typeof ALTERATION_REMEDIES] | CookedRemedy;
 
 /**

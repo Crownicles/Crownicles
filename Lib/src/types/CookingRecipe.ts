@@ -35,6 +35,9 @@ export interface CookingRecipe {
 	outputType: CookingOutputTypeValue;
 	potionNature?: ItemNature;
 	potionRarity?: ItemRarity;
+
+	// The precise potion brewed, instead of one drawn by nature and rarity: several remedies share both
+	potionId?: number;
 	petFood: PetFoodRecipe | null;
 	outputMaterialId?: number;
 	outputMaterialQuantity?: number;

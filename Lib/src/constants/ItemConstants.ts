@@ -50,7 +50,10 @@ export enum ItemNature {
 	DEFENSE,
 	TIME_SPEEDUP,
 	MONEY,
-	ENERGY
+	ENERGY,
+
+	// Cures an affection, see the cooked remedies of the alterations
+	REMEDY
 }
 
 export const FightItemNatures = [
@@ -64,7 +67,7 @@ export abstract class ItemConstants {
 		LIMITS: [
 			2,
 			2,
-			4,
+			7,
 			4
 		],
 		PRICES: [
@@ -75,7 +78,10 @@ export abstract class ItemConstants {
 			12000,
 			17000,
 			25000,
-			30000
+			30000,
+			40000,
+			50000,
+			60000
 		]
 	};
 
@@ -135,7 +141,8 @@ export abstract class ItemConstants {
 		"defense",
 		"time",
 		"money",
-		"energy"
+		"energy",
+		"remedy"
 	];
 
 	/**

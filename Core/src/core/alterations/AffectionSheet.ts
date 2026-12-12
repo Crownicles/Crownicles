@@ -5,7 +5,9 @@ import {
 	AlterationConstants,
 	AlterationRemedy,
 	COOKED_REMEDIES,
-	CookedRemedy
+	COOKED_REMEDY_AVAILABILITIES,
+	CookedRemedy,
+	CookedRemedyAvailability
 } from "../../../../Lib/src/constants/AlterationConstants";
 import {
 	REMEDY_SOURCES, RemedySource, SHOWN_AFFECTION_EFFECTS, ShownAffectionEffect
@@ -20,6 +22,7 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import { getCookedRemedyLocation } from "./CookedRemedies";
 
 /**
  * What the sheet of a remedy depends on, read once per sheet
@@ -38,15 +41,17 @@ function isCookedRemedy(remedy: AlterationRemedy): remedy is CookedRemedy {
 	return (Object.values(COOKED_REMEDIES) as AlterationRemedy[]).includes(remedy);
 }
 
+const SOURCE_OF_COOKED_REMEDY_AVAILABILITY: Record<CookedRemedyAvailability, RemedySource> = {
+	[COOKED_REMEDY_AVAILABILITIES.IN_INVENTORY]: REMEDY_SOURCES.INVENTORY,
+	[COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN]: REMEDY_SOURCES.RECIPE_KNOWN,
+	[COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN]: REMEDY_SOURCES.RECIPE_UNKNOWN
+};
+
 /**
- * Where the player finds a cooked remedy. THE hook of the cooked remedies: no remedy potion exists on this branch yet,
- * so every recipe is still unknown. When the cooked remedies land, answer `INVENTORY` when the player carries the potion
- * of this remedy and `RECIPE_KNOWN` when they know its recipe; every sheet follows
- * @param _player
- * @param _remedy
+ * Where the player finds a cooked remedy: in the inventory, to cook with a known recipe, or not yet
  */
-export function getCookedRemedySource(_player: Player, _remedy: CookedRemedy): Promise<RemedySource> {
-	return Promise.resolve(REMEDY_SOURCES.RECIPE_UNKNOWN);
+export async function getCookedRemedySource(player: Player, remedy: CookedRemedy): Promise<RemedySource> {
+	return SOURCE_OF_COOKED_REMEDY_AVAILABILITY[(await getCookedRemedyLocation(player, remedy)).availability];
 }
 
 /**
