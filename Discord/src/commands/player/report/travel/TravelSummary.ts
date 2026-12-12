@@ -361,7 +361,11 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 
 function hasInteractiveButton(packet: CommandReportTravelSummaryRes): boolean {
 	// The token button is always interactive: advance when affordable, otherwise open the merchant
-	return Boolean(packet.tokens) || Boolean(packet.wakeUp) || Boolean(packet.setOff?.canSetOff);
+	return [
+		packet.tokens,
+		packet.wakeUp,
+		packet.setOff?.canSetOff
+	].some(Boolean);
 }
 
 /**
