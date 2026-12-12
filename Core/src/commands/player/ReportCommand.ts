@@ -75,7 +75,9 @@ import {
 import { BuildingUpgradeEligibilityMap } from "../../../../Lib/src/types/GuildDomainEligibility";
 import { GuildPets } from "../../core/database/game/models/GuildPet";
 import { PetEntities } from "../../core/database/game/models/PetEntity";
-import { InventorySlots } from "../../core/database/game/models/InventorySlot";
+import {
+	InventorySlot, InventorySlots
+} from "../../core/database/game/models/InventorySlot";
 import { Homes } from "../../core/database/game/models/Home";
 import { Materials } from "../../core/database/game/models/Material";
 import {
@@ -877,6 +879,79 @@ function buildCityInnsData(city: City): ReactionCollectorCityData["inns"] {
 	}));
 }
 
+type CityPlayerData = {
+	player: Player;
+	inventory: InventorySlot[];
+	materialMap: Map<number, number>;
+};
+
+type CityServicesData = Pick<ReactionCollectorCityData, "availableServices" | "enchanter" | "blacksmith" | "scrapDealer" | "royalBlacksmith">;
+
+/**
+ * The services of the city with what the player can do at each of them
+ */
+async function buildCityServicesData(
+	{
+		player, inventory, materialMap
+	}: CityPlayerData,
+	city: City
+): Promise<CityServicesData> {
+	const enchanter = await buildAvailableEnchanterData({
+		inventory, player
+	}, city.id);
+
+	// Build blacksmith data if city has a blacksmith
+	const blacksmith = city.hasService(CITY_SERVICES.BLACKSMITH)
+		? buildBlacksmithData(inventory, materialMap, player)
+		: undefined;
+
+	const scrapDealer = city.hasService(CITY_SERVICES.SCRAP_DEALER)
+		? buildScrapDealerData(inventory, player)
+		: undefined;
+
+	// Build royal blacksmith data if city has a royal blacksmith (e.g. royal castle)
+	const royalBlacksmith = city.hasService(CITY_SERVICES.ROYAL_BLACKSMITH)
+		? await buildRoyalBlacksmithData(inventory, materialMap, player)
+		: undefined;
+
+	return {
+		availableServices: getAvailableCityServices({
+			[CITY_SERVICES.BLACKSMITH]: blacksmith !== undefined,
+			[CITY_SERVICES.SCRAP_DEALER]: scrapDealer !== undefined,
+			[CITY_SERVICES.ROYAL_BLACKSMITH]: royalBlacksmith !== undefined,
+			[CITY_SERVICES.ENCHANTER]: enchanter !== undefined,
+			[CITY_SERVICES.BOSS_ARCHIVIST]: city.hasService(CITY_SERVICES.BOSS_ARCHIVIST)
+		}),
+		enchanter,
+		blacksmith,
+		scrapDealer,
+		royalBlacksmith
+	};
+}
+
+function buildCityShopsData(player: Player, city: City): Promise<ReactionCollectorCityData["shops"]> {
+	return Promise.all((city.shops || []).map(async shopId => ({
+		shopId,
+		isEmpty: await isCityShopEmpty(player, shopId)
+	})));
+}
+
+type CityConditionData = Pick<ReactionCollectorCityData, "catchUpSleepMinutes" | "notaryDebt" | "affectionSheet" | "notaryPurchaseRefusal">;
+
+/**
+ * What the condition of the player changes in the city menu: the sleep it can catch up, the debt it can repay at the
+ * notary and its alterations
+ */
+async function buildCityConditionData(player: Player): Promise<CityConditionData> {
+	const notaryDebt = buildNotaryDebtData(player);
+	const catchUpSleepMinutes = getCatchUpSleepMinutes(player, new Date());
+	return {
+		...catchUpSleepMinutes === null ? {} : { catchUpSleepMinutes },
+		...notaryDebt ? { notaryDebt } : {},
+		...await buildCityAlterationData(player, new Date())
+	};
+}
+
 async function sendCityCollector(
 	context: PacketContext,
 	response: CrowniclesPacket[],
@@ -888,27 +963,13 @@ async function sendCityCollector(
 ): Promise<void> {
 	const playerInventory = await InventorySlots.getOfPlayer(player.id);
 	const playerActiveObjects = InventorySlots.slotsToActiveObjects(playerInventory);
-	const enchanter = await buildAvailableEnchanterData({
-		inventory: playerInventory, player
-	}, city.id);
 	const home = await Homes.getOfPlayer(player.id);
 	const homeLevel = home?.getLevel() ?? null;
 	const playerMaterials = await Materials.getPlayerMaterials(player.id);
-	const playerMaterialMap = new Map(playerMaterials.map(m => [m.materialId, m.quantity]));
-
-	// Build blacksmith data if city has a blacksmith
-	const blacksmith = city.hasService(CITY_SERVICES.BLACKSMITH)
-		? buildBlacksmithData(playerInventory, playerMaterialMap, player)
-		: undefined;
-
-	const scrapDealer = city.hasService(CITY_SERVICES.SCRAP_DEALER)
-		? buildScrapDealerData(playerInventory, player)
-		: undefined;
-
-	// Build royal blacksmith data if city has a royal blacksmith (e.g. royal castle)
-	const royalBlacksmith = city.hasService(CITY_SERVICES.ROYAL_BLACKSMITH)
-		? await buildRoyalBlacksmithData(playerInventory, playerMaterialMap, player)
-		: undefined;
+	const playerData: CityPlayerData = {
+		player, inventory: playerInventory, materialMap: new Map(playerMaterials.map(m => [m.materialId, m.quantity]))
+	};
+	const services = await buildCityServicesData(playerData, city);
 
 	const guildData = await buildGuildCityData({
 		player, city
@@ -919,25 +980,13 @@ async function sendCityCollector(
 	 * here (if none yet) and/or claim rent from apartments owned in other cities.
 	 */
 	const apartmentNotary = await buildApartmentNotaryData(player, city, home, new Date());
-	const notaryDebt = buildNotaryDebtData(player);
 
-	const catchUpSleepMinutes = getCatchUpSleepMinutes(player, new Date());
 	const collectorData: ReactionCollectorCityData = {
 		mapTypeId: MapLocationDataController.instance.getById(player.getDestinationId()!)!.type,
 		mapLocationId: player.getDestinationId()!,
-		...catchUpSleepMinutes === null ? {} : { catchUpSleepMinutes },
-		availableServices: getAvailableCityServices({
-			[CITY_SERVICES.BLACKSMITH]: blacksmith !== undefined,
-			[CITY_SERVICES.SCRAP_DEALER]: scrapDealer !== undefined,
-			[CITY_SERVICES.ROYAL_BLACKSMITH]: royalBlacksmith !== undefined,
-			[CITY_SERVICES.ENCHANTER]: enchanter !== undefined,
-			[CITY_SERVICES.BOSS_ARCHIVIST]: city.hasService(CITY_SERVICES.BOSS_ARCHIVIST)
-		}),
+		...services,
 		inns: buildCityInnsData(city),
-		shops: await Promise.all((city.shops || []).map(async shopId => ({
-			shopId,
-			isEmpty: await isCityShopEmpty(player, shopId)
-		}))),
+		shops: await buildCityShopsData(player, city),
 		energy: {
 			current: player.getCumulativeEnergy(playerActiveObjects),
 			max: player.getMaxCumulativeEnergy(playerActiveObjects)
@@ -946,25 +995,14 @@ async function sendCityCollector(
 			current: player.getHealth(),
 			max: player.getMaxHealth()
 		},
-		enchanter,
-		home: await buildHomeData(
-			{
-				player, inventory: playerInventory, materialMap: playerMaterialMap
-			},
-			{
-				home, homeLevel
-			},
-			city
-		),
-		blacksmith,
-		scrapDealer,
-		royalBlacksmith,
+		home: await buildHomeData(playerData, {
+			home, homeLevel
+		}, city),
 		...guildData,
 		apartmentNotary,
-		...notaryDebt ? { notaryDebt } : {},
 		minimumCityStayScore: getRewardedCityStayMinutes(player, new Date()),
 		initialMenu: options.initialMenu,
-		...await buildCityAlterationData(player, new Date())
+		...await buildCityConditionData(player)
 	};
 
 	const collector = new ReactionCollectorCity(collectorData);
