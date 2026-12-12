@@ -274,6 +274,16 @@ describe("ReactionCollectorCity", () => {
 			]);
 		});
 
+		it("offers nothing to do in a garden a player out of action can only look at", () => {
+			expectReactions(cityData({
+				gardenOnly: true,
+				home: { owned: ownedHome({ garden: garden(GardenAccessMode.VIEW_ONLY, storage) }) }
+			}), [
+				[ReactionCollectorRefuseReaction],
+				[ReactionCollectorHomeMenuReaction]
+			]);
+		});
+
 		it("offers the home menu and the bed of a home without garden nor chest", () => {
 			expectReactions(cityData({ home: { owned: ownedHome({}) } }), [
 				...EXIT_AND_REFUSE,

@@ -86,9 +86,8 @@ import {
 	cureAffectionUnderLock, endFinishedAlterationsUnderLock, runUnderAlterationsLock
 } from "../../core/alterations/PlayerAlterations";
 import {
-	buildCityAlterationData, findCityClosingAlteration
+	buildCityAlterationData, findCityClosingAlteration, refuseCityReaction
 } from "../../core/alterations/CityAlterations";
-import { refuseIfBlocked } from "../../core/alterations/AlterationRefusal";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import {
 	executeSmallEvent, getSmallEventToForce
@@ -623,25 +622,13 @@ const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => P
 	]
 ]);
 
-/**
- * The purchases at the notary, which an affection can refuse (nothing gets signed while drunk). Claiming a rent is not
- * one of them
- */
-const NOTARY_PURCHASE_REACTIONS: ReadonlySet<string> = new Set([
-	ReactionCollectorCityBuyHomeReaction.name,
-	ReactionCollectorCityUpgradeHomeReaction.name,
-	ReactionCollectorCityMoveHomeReaction.name,
-	ReactionCollectorApartmentBuyReaction.name,
-	ReactionCollectorGuildDomainNotaryReaction.name
-]);
-
 async function handleCityReaction(reactionType: string, params: CityReactionParams): Promise<void> {
 	const handler = CITY_REACTION_HANDLERS.get(reactionType);
 	if (!handler) {
 		CrowniclesLogger.error(`Unknown city reaction: ${reactionType}`);
 		return;
 	}
-	if (NOTARY_PURCHASE_REACTIONS.has(reactionType) && await refuseIfBlocked(params.player, { action: BLOCKABLE_ACTIONS.NOTARY_PURCHASE }, params.response)) {
+	if (await refuseCityReaction(params.player, reactionType, params.response)) {
 		return;
 	}
 	await handler(params);

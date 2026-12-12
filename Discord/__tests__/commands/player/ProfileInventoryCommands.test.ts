@@ -217,6 +217,31 @@ describe("profile", () => {
 		expect(embed.title).not.toContain(CrowniclesIcons.effects.sleeping);
 	});
 
+	it("shows the whole sheet of one's own affection, and only how long the affection of another player lasts", async () => {
+		const affection = {
+			id: "hurt", timeLeft: 60 * 60_000
+		};
+		const own = await renderProfile(profileData({
+			affection,
+			affectionSheet: {
+				affectionId: "hurt",
+				endTime: Date.now() + 60 * 60_000,
+				effects: ["fragile"],
+				remedies: [
+					{
+						remedy: "bed", source: "anyInn"
+					}
+				]
+			}
+		}));
+		const other = await renderProfile(profileData({ affection }));
+
+		expect(fieldValue(own.embed, "Affection")).toContain("Vous perdez davantage de vie.");
+		expect(fieldValue(own.embed, "Affection")).toContain("**Lit** :");
+		expect(fieldValue(other.embed, "Affection")).toContain("**Blessé**, encore");
+		expect(fieldValue(other.embed, "Affection")).not.toContain("**Lit**");
+	});
+
 	it("reacts with each badge of the player", async () => {
 		const { reactions } = await renderProfile(profileData({
 			badges: [Badge.BOT_OWNER, Badge.SUPPORT]

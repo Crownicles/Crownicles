@@ -1,0 +1,210 @@
+import {
+	afterEach, beforeEach, describe, expect, it, vi
+} from "vitest";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import {
+	ALTERATION_REMEDIES, COOKED_REMEDIES
+} from "../../../../Lib/src/constants/AlterationConstants";
+import { REMEDY_SOURCES } from "../../../../Lib/src/constants/AffectionSheetConstants";
+import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
+import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants";
+import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import { CityDataController } from "../../../src/data/City";
+import {
+	buildAffectionSheet, tellFallenAffection
+} from "../../../src/core/alterations/AffectionSheet";
+import {
+	buildPlayer, PlayerValues
+} from "../database/models/PlayerRowFixture";
+
+const NOW = Date.UTC(2026, 10, 21, 12);
+const HOUR_MS = 60 * 60 * 1000;
+const CITY_MAP_ID = 4;
+
+function affection(effect: Effect, endOffset = HOUR_MS): PlayerValues {
+	return {
+		affectionId: effect.id,
+		affectionStartDate: new Date(NOW - HOUR_MS),
+		affectionEndDate: new Date(NOW + endOffset),
+		affectionLastsUntilTrigger: false
+	};
+}
+
+function inCityWithInn(inside = true): PlayerValues {
+	vi.spyOn(CityDataController.instance, "getCityByMapId").mockImplementation(mapId => (mapId === CITY_MAP_ID ? { inns: [{}] } : undefined) as never);
+	return { insideCity: inside };
+}
+
+function sheetOf(values: PlayerValues): ReturnType<typeof buildAffectionSheet> {
+	const player = buildPlayer(values);
+	vi.spyOn(player, "getDestinationId").mockReturnValue(CITY_MAP_ID);
+	return buildAffectionSheet(player, new Date(NOW));
+}
+
+describe("The sheet of an affection", () => {
+	beforeEach(() => {
+		vi.useFakeTimers({ toFake: ["Date"] });
+		vi.setSystemTime(NOW);
+		vi.spyOn(CityDataController.instance, "getCityByMapId").mockReturnValue(undefined);
+	});
+
+	afterEach(() => {
+		vi.useRealTimers();
+		vi.restoreAllMocks();
+	});
+
+	it("has no sheet without an affection", async () => {
+		expect(await sheetOf({})).toBeNull();
+	});
+
+	it("tells what the affection does, until when, and its natural end", async () => {
+		expect(await sheetOf(affection(Effect.DRUNK))).toEqual({
+			affectionId: Effect.DRUNK.id,
+			endTime: NOW + HOUR_MS,
+			effects: ["randomBigEventChoiceChance", "impairedJudgement"],
+			remedies: [
+				{
+					remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.ANY_INN
+				},
+				{
+					remedy: ALTERATION_REMEDIES.SLEEP, source: REMEDY_SOURCES.SLEEP
+				},
+				{
+					remedy: COOKED_REMEDIES.MOON_INFUSION, source: REMEDY_SOURCES.RECIPE_UNKNOWN
+				}
+			]
+		});
+	});
+
+	it("finds the bed and the meal at the inn of the city the player stays in", async () => {
+		const sheet = await sheetOf({
+			...affection(Effect.FREEZING),
+			...inCityWithInn()
+		});
+
+		expect(sheet?.remedies.slice(0, 2)).toEqual([
+			{
+				remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.CITY_INN
+			},
+			{
+				remedy: ALTERATION_REMEDIES.MEAL, source: REMEDY_SOURCES.CITY_INN
+			}
+		]);
+	});
+
+	it("does not count a city the player only travels to", async () => {
+		const sheet = await sheetOf({
+			...affection(Effect.HURT),
+			...inCityWithInn(false)
+		});
+
+		expect(sheet?.remedies).toEqual([{
+			remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.ANY_INN
+		}]);
+	});
+
+	it("does not send to the inn of a city without one, nor of an unknown place", async () => {
+		vi.spyOn(CityDataController.instance, "getCityByMapId").mockReturnValue({ inns: [] } as never);
+		const sheetWithoutInn = await sheetOf({
+			...affection(Effect.HURT),
+			insideCity: true
+		});
+		vi.spyOn(CityDataController.instance, "getCityByMapId").mockReturnValue(undefined);
+		const sheetOutsideCities = await sheetOf({
+			...affection(Effect.HURT),
+			insideCity: true
+		});
+
+		expect(sheetWithoutInn?.remedies[0].source).toBe(REMEDY_SOURCES.ANY_INN);
+		expect(sheetOutsideCities?.remedies[0].source).toBe(REMEDY_SOURCES.ANY_INN);
+	});
+
+	it("tells when the bed and the meal can be taken again", async () => {
+		const sheet = await sheetOf({
+			...affection(Effect.FREEZING),
+			lastBedUsedAt: new Date(NOW - HOUR_MS),
+			lastMealAt: new Date(NOW - HOUR_MS)
+		});
+
+		expect(sheet?.remedies[0].availableAt).toBe(NOW - HOUR_MS + HomeConstants.BED_COOLDOWN_MS);
+		expect(sheet?.remedies[1].availableAt).toBe(NOW - HOUR_MS + PlayersConstants.MEAL_COOLDOWN);
+	});
+
+	it("does not tell a cooldown already over", async () => {
+		const sheet = await sheetOf({
+			...affection(Effect.FREEZING),
+			lastBedUsedAt: new Date(NOW - HomeConstants.BED_COOLDOWN_MS),
+			lastMealAt: new Date(NOW - PlayersConstants.MEAL_COOLDOWN)
+		});
+
+		expect(sheet?.remedies[0]).not.toHaveProperty("availableAt");
+		expect(sheet?.remedies[1]).not.toHaveProperty("availableAt");
+	});
+
+	it("adds the care of the guild to a guild member only", async () => {
+		const withGuild = await sheetOf({
+			...affection(Effect.LOST),
+			guildId: 3
+		});
+		const withoutGuild = await sheetOf(affection(Effect.LOST));
+
+		expect(withGuild?.remedies).toEqual([
+			{
+				remedy: ALTERATION_REMEDIES.CITY_ARRIVAL, source: REMEDY_SOURCES.CITY_ARRIVAL
+			},
+			{
+				remedy: ALTERATION_REMEDIES.GUILD_BONUS, source: REMEDY_SOURCES.GUILD_BONUS
+			}
+		]);
+		expect(withoutGuild?.remedies.map(remedy => remedy.remedy)).toEqual([ALTERATION_REMEDIES.CITY_ARRIVAL]);
+	});
+
+	it("keeps the sheet of an affection waiting for its trigger, its time being over", async () => {
+		const sheet = await sheetOf({
+			...affection(Effect.SCARED, -HOUR_MS),
+			affectionLastsUntilTrigger: true
+		});
+
+		expect(sheet).toMatchObject({
+			affectionId: Effect.SCARED.id,
+			endTime: NOW - HOUR_MS,
+			effects: ["fearful"]
+		});
+	});
+
+	describe("tellFallenAffection", () => {
+		it("tells the sheet of the affection that fell", async () => {
+			const player = buildPlayer(affection(Effect.SICK));
+			const response: CrowniclesPacket[] = [];
+
+			await tellFallenAffection(player, Effect.SICK, response);
+
+			expect(response).toHaveLength(1);
+			expect(response[0]).toBeInstanceOf(PlayerAffectionFallenPacket);
+			expect(response[0]).toMatchObject({
+				keycloakId: player.keycloakId,
+				sheet: {
+					affectionId: Effect.SICK.id,
+					effects: ["healingMultiplier"]
+				}
+			});
+		});
+
+		it("tells the affection the player keeps after a second one", async () => {
+			const response: CrowniclesPacket[] = [];
+
+			await tellFallenAffection(buildPlayer(affection(Effect.INJURED)), Effect.HURT, response);
+
+			expect((response[0] as PlayerAffectionFallenPacket).sheet.affectionId).toBe(Effect.INJURED.id);
+		});
+
+		it("tells nothing for an activity", async () => {
+			const response: CrowniclesPacket[] = [];
+
+			await tellFallenAffection(buildPlayer(affection(Effect.SICK)), Effect.OCCUPIED, response);
+
+			expect(response).toEqual([]);
+		});
+	});
+});

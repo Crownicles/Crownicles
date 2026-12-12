@@ -771,8 +771,9 @@ export class ReactionCollectorCity extends ReactionCollector {
 		}
 		const homeMenuReaction = this.buildReaction(ReactionCollectorHomeMenuReaction, {});
 
-		// Bed regen is suppressed in remote-garden (read-only) access: the player isn't physically home.
-		const isRemoteGardenView = this.data.home.owned.garden?.accessMode === GardenAccessMode.READ_ONLY;
+		// Bed regen is suppressed when the garden is only looked at (remote or out of action): the bed is not at hand.
+		const gardenAccessMode = this.data.home.owned.garden?.accessMode;
+		const isRemoteGardenView = gardenAccessMode !== undefined && gardenAccessMode !== GardenAccessMode.FULL;
 		const homeBedReactions = isRemoteGardenView
 			? []
 			: [this.buildReaction(ReactionCollectorHomeBedReaction, {})];

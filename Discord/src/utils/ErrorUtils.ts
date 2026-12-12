@@ -130,9 +130,13 @@ export function effectsErrorTextValue(escapedPseudo: string, lng: Language, self
 			lng,
 			pseudo: escapedPseudo
 		}),
-		description: i18n.t(`{emote:effects.${effectId}} $t(${getDescriptionTranslationKey(effectId, self)})`, {
+		description: i18n.t("error:effectDescription", {
 			lng,
-			time: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(effectRemainingTime)), lng)
+			effectId,
+			description: i18n.t(getDescriptionTranslationKey(effectId, self), {
+				lng,
+				time: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(effectRemainingTime)), lng)
+			})
 		})
 	};
 }

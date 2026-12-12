@@ -1,0 +1,205 @@
+import {
+	beforeEach, describe, expect, it, vi
+} from "vitest";
+import {
+	ContainerBuilder, Message, MessageComponentInteraction
+} from "discord.js";
+
+vi.mock("../../src/utils/DiscordCollectorUtils", async () => ({
+	DiscordCollectorUtils: {
+		...(await import("../mocks/DiscordCollectorUtilsMock")).collectorAcknowledgementMocks,
+		sendReaction: vi.fn()
+	}
+}));
+
+import { LANGUAGE } from "../../../Lib/src/Language";
+import {
+	ReactionCollectorApartmentClaimRentReaction,
+	ReactionCollectorCityBuyHomeReaction,
+	ReactionCollectorCityData
+} from "../../../Lib/src/packets/interaction/ReactionCollectorCity";
+import { ReactionCollectorCreationPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import { ALTERATION_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
+import {
+	REMEDY_SOURCES, RemedySource
+} from "../../../Lib/src/constants/AffectionSheetConstants";
+import { AffectionSheet } from "../../../Lib/src/types/AffectionSheet";
+import { getManageHomeMenu } from "../../src/commands/player/report/cityMenu/NotaryMenu";
+import {
+	addAffectionSection, getHealMenu
+} from "../../src/commands/player/report/cityMenu/HealMenu";
+import { ReportCityMenuIds } from "../../src/commands/player/report/ReportCityMenuConstants";
+import { CityMenuParams } from "../../src/commands/player/report/ReportCityMenuTypes";
+
+const HOUR_MS = 60 * 60 * 1000;
+
+function sheet(source: RemedySource): AffectionSheet {
+	return {
+		affectionId: "hurt",
+		endTime: Date.now() + HOUR_MS,
+		effects: ["fragile"],
+		remedies: [
+			{
+				remedy: ALTERATION_REMEDIES.BED, source
+			}
+		]
+	};
+}
+
+function packetOf(data: Partial<ReactionCollectorCityData>, reactions: string[] = []): ReactionCollectorCreationPacket {
+	return {
+		reactions: reactions.map(type => ({
+			type, data: {}
+		})),
+		data: {
+			data: {
+				home: {},
+				apartmentNotary: { ownedApartments: [] },
+				...data
+			} as unknown as ReactionCollectorCityData
+		}
+	} as unknown as ReactionCollectorCreationPacket;
+}
+
+function paramsOf(packet: ReactionCollectorCreationPacket): CityMenuParams {
+	return {
+		context: {
+			keycloakId: "keycloak-id",
+			discord: { interaction: "interaction-id" }
+		} as never,
+		interaction: {
+			user: { id: "discord-user-id" },
+			userLanguage: LANGUAGE.FRENCH
+		} as never,
+		packet,
+		collectorTime: 1000,
+		pseudo: "Player"
+	};
+}
+
+function rendered(containers: ContainerBuilder[]): string {
+	return JSON.stringify(containers.map(container => container.toJSON()));
+}
+
+function collectorOf(createCollector: ((nestedMenus: never, message: Message) => unknown) | undefined): {
+	nestedMenus: {
+		changeMenu: ReturnType<typeof vi.fn>; changeToMainMenu: ReturnType<typeof vi.fn>;
+	};
+	click: (customId: string) => Promise<void>;
+} {
+	let handler: ((interaction: MessageComponentInteraction) => Promise<void>) | undefined;
+	const collector = {
+		on: vi.fn((event: string, onCollect: typeof handler) => {
+			handler = event === "collect" ? onCollect : handler;
+			return collector;
+		})
+	};
+	const nestedMenus = {
+		changeMenu: vi.fn().mockResolvedValue(undefined),
+		changeToMainMenu: vi.fn().mockResolvedValue(undefined)
+	};
+	createCollector?.(nestedMenus as never, { createMessageComponentCollector: () => collector } as unknown as Message);
+	return {
+		nestedMenus,
+		click: async customId => {
+			await handler?.({
+				customId,
+				user: { id: "discord-user-id" },
+				deferUpdate: vi.fn().mockResolvedValue(undefined)
+			} as unknown as MessageComponentInteraction);
+		}
+	};
+}
+
+describe("« Se soigner » in the city", () => {
+	beforeEach(() => {
+		vi.clearAllMocks();
+	});
+
+	it("shows the sheet with where to find each remedy, and leads to the inn of the city", async () => {
+		const menu = getHealMenu(paramsOf(packetOf({
+			affectionSheet: sheet(REMEDY_SOURCES.CITY_INN),
+			inns: [
+				{
+					innId: "1", meals: [], rooms: []
+				}
+			]
+		})));
+		const text = rendered(menu.containers);
+
+		expect(text).toContain("**Blessé**, encore");
+		expect(text).toContain("Vous perdez davantage de vie.");
+		expect(text).toContain("**Lit** : à l'auberge de cette ville");
+		expect(text).toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}1`);
+
+		const { nestedMenus, click } = collectorOf(menu.createCollector);
+		await click(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}1`);
+		expect(nestedMenus.changeMenu).toHaveBeenCalledWith(`${ReportCityMenuIds.INN_PREFIX}1`);
+		await click(ReportCityMenuIds.BACK_TO_CITY);
+		expect(nestedMenus.changeToMainMenu).toHaveBeenCalledOnce();
+	});
+
+	it("does not lead to the inn when no remedy waits there", () => {
+		const menu = getHealMenu(paramsOf(packetOf({
+			affectionSheet: sheet(REMEDY_SOURCES.ANY_INN),
+			inns: [
+				{
+					innId: "1", meals: [], rooms: []
+				}
+			]
+		})));
+
+		expect(rendered(menu.containers)).not.toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}1`);
+	});
+
+	it("shows the affection at the head of the city, with the way to « Se soigner »", () => {
+		const container = new ContainerBuilder();
+		addAffectionSection(container, packetOf({ affectionSheet: sheet(REMEDY_SOURCES.CITY_INN) }).data.data as ReactionCollectorCityData, LANGUAGE.FRENCH);
+		const text = rendered([container]);
+
+		expect(text).toContain("**Blessé**, encore");
+		expect(text).toContain("Remèdes : 🛏️ Lit");
+		expect(text).toContain(ReportCityMenuIds.HEAL_MENU);
+	});
+
+	it("adds nothing at the head of the city without an affection", () => {
+		const container = new ContainerBuilder();
+		addAffectionSection(container, packetOf({}).data.data as ReactionCollectorCityData, LANGUAGE.FRENCH);
+
+		expect(container.toJSON().components).toEqual([]);
+	});
+});
+
+describe("The notary of a drunk player", () => {
+	it("refuses every purchase, the rent still being claimable", () => {
+		const menu = getManageHomeMenu(paramsOf(packetOf({
+			home: {
+				manage: {
+					newPrice: 1200, currentMoney: 1500, canBuy: true
+				}
+			},
+			apartmentNotary: {
+				forSale: {
+					price: 100, canAfford: true
+				},
+				ownedApartments: [
+					{
+						apartmentId: 4, mapLocationId: 1, accumulatedRent: 10, isRented: true, canClaim: true
+					}
+				]
+			},
+			notaryPurchaseRefusal: {
+				affectionId: "drunk",
+				refusal: {
+					flag: "impairedJudgement", action: "notaryPurchase"
+				}
+			}
+		} as Partial<ReactionCollectorCityData>, [ReactionCollectorCityBuyHomeReaction.name, ReactionCollectorApartmentClaimRentReaction.name])));
+		const text = rendered(menu.containers);
+
+		expect(text).toContain("Le notaire range sa plume");
+		expect(text).not.toContain(ReportCityMenuIds.BUY_HOME);
+		expect(text).not.toContain(ReportCityMenuIds.APARTMENT_BUY);
+		expect(text).toContain(ReportCityMenuIds.APARTMENT_CLAIM_RENT_PREFIX);
+	});
+});

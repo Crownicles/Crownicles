@@ -13,8 +13,9 @@ export class BedFeatureHandler implements HomeFeatureHandler {
 	public readonly featureId = "bed";
 
 	public isAvailable(ctx: HomeFeatureHandlerContext): boolean {
-		// Bed regen is unavailable in remote-garden (read-only) access via /garden: the player isn't physically home.
-		return ctx.homeData.garden?.accessMode !== GardenAccessMode.READ_ONLY;
+		// Bed regen is unavailable when /garden only looks at the garden (remote or out of action): the bed is not at hand.
+		const accessMode = ctx.homeData.garden?.accessMode;
+		return accessMode === undefined || accessMode === GardenAccessMode.FULL;
 	}
 
 	public getMenuOption(ctx: HomeFeatureHandlerContext): HomeFeatureMenuOption | null {

@@ -1,0 +1,132 @@
+import {
+	beforeAll, beforeEach, describe, expect, it, vi
+} from "vitest";
+
+vi.mock("../../src/bot/CrowniclesShard", async () => (await import("../mocks/DiscordRenderMocks")).shardMock);
+vi.mock("../../../Lib/src/keycloak/KeycloakUtils", async () => (await import("../mocks/DiscordRenderMocks")).keycloakUtilsMock);
+vi.mock("../../../Lib/src/logs/CrowniclesLogger", async () => (await import("../mocks/DiscordRenderMocks")).loggerMock);
+vi.mock("../../src/utils/PacketUtils", () => ({
+	PacketUtils: { sendPacketToBackend: vi.fn() }
+}));
+
+import "../../src/packetHandlers/handlers/CommandRequirementHandlers";
+import { makePacket } from "../../../Lib/src/packets/CrowniclesPacket";
+import { RequirementEffectPacket } from "../../../Lib/src/packets/commands/requirements/RequirementEffectPacket";
+import { CommandReportUseTokensPacketReq } from "../../../Lib/src/packets/commands/CommandReportPacket";
+import {
+	ACTIVITY_EXITS, ALTERATION_REMEDIES
+} from "../../../Lib/src/constants/AlterationConstants";
+import {
+	AFFECTION_FLAG_BLOCKS, AffectionBlockingFlag, BlockableAction
+} from "../../../Lib/src/constants/AlterationBlockingConstants";
+import { REMEDY_SOURCES } from "../../../Lib/src/constants/AffectionSheetConstants";
+import { PacketUtils } from "../../src/utils/PacketUtils";
+import {
+	clickOn, componentsOf, dispatch, embedsOf, fakeClick, fakeCommand, fakeUser, latestCollector, sentPackets, setupRendering,
+	singleMessage
+} from "../mocks/DiscordRenderHarness";
+
+const MINUTE_MS = 60_000;
+
+beforeAll(() => {
+	setupRendering();
+});
+
+const THEMATIC_REFUSALS = (Object.entries(AFFECTION_FLAG_BLOCKS) as [AffectionBlockingFlag, readonly BlockableAction[]][])
+	.flatMap(([flag, actions]) => actions.map((action): [AffectionBlockingFlag, BlockableAction] => [flag, action]));
+
+describe("A command refused by an alteration", () => {
+	beforeEach(() => {
+		vi.mocked(PacketUtils.sendPacketToBackend).mockClear();
+	});
+
+	it("tells the activity, its remaining time, and offers its exits as buttons", async () => {
+		const command = fakeCommand("Hero");
+		await dispatch(command.context, makePacket(RequirementEffectPacket, {
+			currentEffectId: "occupied",
+			remainingTime: 30 * MINUTE_MS,
+			exits: [ACTIVITY_EXITS.TOKENS]
+		}));
+
+		const message = singleMessage(command.interaction);
+		expect(embedsOf(message)[0].author?.name).toContain("occupé");
+		expect(embedsOf(message)[0].description).toContain("30 min");
+		expect(componentsOf(message).map(component => component.label)).toEqual(["Avancer avec des jetons"]);
+
+		await clickOn(latestCollector(command.interaction), fakeClick(command.interaction.user, `alterationExit_${ACTIVITY_EXITS.TOKENS}`));
+
+		const sent = sentPackets(CommandReportUseTokensPacketReq);
+		expect(sent).toHaveLength(1);
+		expect(sent[0].context).toBe(command.context);
+	});
+
+	it("sends the exit once, and never for another player", async () => {
+		const command = fakeCommand("Hero");
+		await dispatch(command.context, makePacket(RequirementEffectPacket, {
+			currentEffectId: "working",
+			remainingTime: 30 * MINUTE_MS,
+			exits: [ACTIVITY_EXITS.TOKENS]
+		}));
+		const collector = latestCollector(command.interaction);
+
+		await clickOn(collector, fakeClick(fakeUser("Other"), `alterationExit_${ACTIVITY_EXITS.TOKENS}`));
+		expect(sentPackets()).toHaveLength(0);
+
+		await clickOn(collector, fakeClick(command.interaction.user, `alterationExit_${ACTIVITY_EXITS.TOKENS}`));
+		expect(sentPackets()).toHaveLength(1);
+		expect(collector.ended).toBe(true);
+	});
+
+	it("shows no button without an exit to take", async () => {
+		const command = fakeCommand("Hero");
+		await dispatch(command.context, makePacket(RequirementEffectPacket, {
+			currentEffectId: "jailed",
+			remainingTime: 30 * MINUTE_MS
+		}));
+
+		expect(componentsOf(singleMessage(command.interaction))).toEqual([]);
+		expect(command.interaction.collectors).toHaveLength(0);
+	});
+
+	it.each(THEMATIC_REFUSALS)("tells its own sentence when %s refuses %s", async (flag, action) => {
+		const command = fakeCommand("Hero");
+		await dispatch(command.context, makePacket(RequirementEffectPacket, {
+			currentEffectId: "drunk",
+			remainingTime: 30 * MINUTE_MS,
+			affectionRefusal: {
+				flag, action
+			}
+		}));
+
+		const description = embedsOf(singleMessage(command.interaction))[0].description;
+		expect(description).not.toContain("Veuillez attendre");
+		expect(description?.length).toBeGreaterThan(40);
+	});
+
+	it("gives the sheet of the affection, telling how to cure it", async () => {
+		const command = fakeCommand("Hero");
+		await dispatch(command.context, makePacket(RequirementEffectPacket, {
+			currentEffectId: "drunk",
+			remainingTime: 30 * MINUTE_MS,
+			affectionRefusal: {
+				flag: "impairedJudgement", action: "notaryPurchase"
+			},
+			affectionSheet: {
+				affectionId: "drunk",
+				endTime: Date.now() + 30 * MINUTE_MS,
+				effects: ["impairedJudgement"],
+				remedies: [
+					{
+						remedy: ALTERATION_REMEDIES.SLEEP, source: REMEDY_SOURCES.SLEEP
+					}
+				]
+			}
+		}));
+
+		const description = embedsOf(singleMessage(command.interaction))[0].description;
+		expect(description).toContain("Le notaire range sa plume");
+		expect(description).toContain("**Ivre**, encore");
+		expect(description).toContain("**Sommeil** : en dormant");
+		expect(description).toContain("**Fin naturelle** : dans");
+	});
+});

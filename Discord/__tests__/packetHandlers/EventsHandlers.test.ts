@@ -21,7 +21,11 @@ import { PlayerDeathPacket } from "../../../Lib/src/packets/events/PlayerDeathPa
 import { PlayerAlterationEndedPacket } from "../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerHealthAffectedPacket } from "../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { PlayerAffectionHealthLostPacket } from "../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
-import { ALTERATION_END_CAUSES } from "../../../Lib/src/constants/AlterationConstants";
+import {
+	ALTERATION_END_CAUSES, ALTERATION_REMEDIES, COOKED_REMEDIES
+} from "../../../Lib/src/constants/AlterationConstants";
+import { REMEDY_SOURCES } from "../../../Lib/src/constants/AffectionSheetConstants";
+import { PlayerAffectionFallenPacket } from "../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { PlayerLeavePveIslandPacket } from "../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { KingChallengeTierReachedPacket } from "../../../Lib/src/packets/events/KingChallengeTierReachedPacket";
 import { QuestUpdatedPacket } from "../../../Lib/src/packets/events/QuestUpdatedPacket";
@@ -257,6 +261,32 @@ describe("alteration events", () => {
 		for (const text of expected) {
 			expect(embed.description).toContain(text);
 		}
+	});
+
+	it("tells the sheet of an affection that falls: what it does and how to cure it", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAffectionFallenPacket, {
+			keycloakId: "Hero-keycloak-id",
+			sheet: {
+				affectionId: "sick",
+				endTime: Date.now() + 90 * 60_000,
+				effects: ["healingMultiplier"],
+				remedies: [
+					{
+						remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.CITY_INN
+					},
+					{
+						remedy: COOKED_REMEDIES.HERBAL_TEA, source: REMEDY_SOURCES.RECIPE_UNKNOWN
+					}
+				]
+			}
+		}));
+
+		expect(embed.title).toContain("une affection vous gagne");
+		expect(embed.description).toContain("**Malade**, encore");
+		expect(embed.description).toContain("Vos soins sont réduits.");
+		expect(embed.description).toContain("**Lit** : à l'auberge de cette ville");
+		expect(embed.description).toContain("**Tisane** : recette encore inconnue");
+		expect(embed.description).toContain("**Fin naturelle** : dans");
 	});
 
 	it("tells the health lost to the affection over time", async () => {
