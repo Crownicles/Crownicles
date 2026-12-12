@@ -167,10 +167,10 @@ export function emptyAffectionSlot(player: Player): void {
  * its own spread health loss from now on, without the share of the time already elapsed. The effects the fusion
  * inherited go with it
  */
-function keepAffectionPart(player: Player, part: Effect, date: Date): void {
+async function keepAffectionPart(player: Player, part: Effect, date: Date): Promise<void> {
 	player.affectionId = part.id;
 	player.setAffectionInheritance([]);
-	const spread = getSpreadHealthLoss(player, date);
+	const spread = await getSpreadHealthLoss(player, date);
 	player.affectionHealthLost = spread
 		? computeSpreadHealthLoss({
 			...spread.input,
@@ -195,7 +195,7 @@ async function clearAffectionUnderLock(player: Locked<Player>, request: Alterati
 		await applySpreadHealthLossUnderLock(player, request.response, date);
 	}
 	if (request.remainingAffection) {
-		keepAffectionPart(player, request.remainingAffection, date);
+		await keepAffectionPart(player, request.remainingAffection, date);
 	}
 	else {
 		emptyAffectionSlot(player);
@@ -287,18 +287,22 @@ export async function cureAffectionUnderLock(player: Locked<Player>, remedy: Alt
 }
 
 /**
- * The spread health loss of the affection in the slot of the player (lasting or due) at the given date, null when it
- * has none
+ * The spread health loss of the affection in the slot of the player (lasting or due) at the given date, softened by
+ * the weapon equipped now. Null when it has none
  */
-function getSpreadHealthLoss(player: Player, date: Date): {
+async function getSpreadHealthLoss(player: Player, date: Date): Promise<{
 	affection: Effect;
 	input: SpreadHealthLossInput;
-} | null {
+} | null> {
 	const affection = Effect.getById(player.affectionId);
-	const ratio = affection?.effectsWithInheritance(player.getAffectionInheritance()).spreadHealthLossRatio;
 	const start = player.affectionStartDate?.valueOf();
 	const end = player.affectionEndDate?.valueOf();
-	if (!affection || ratio === undefined || start === undefined || end === undefined) {
+	if (!affection || start === undefined || end === undefined) {
+		return null;
+	}
+	const weaponEnchantmentId = await player.getSofteningWeaponEnchantmentId("spreadHealthLossMultiplier");
+	const ratio = affection.effectsSoftenedBy(affection.effectsWithInheritance(player.getAffectionInheritance()), weaponEnchantmentId).spreadHealthLossRatio;
+	if (ratio === undefined) {
 		return null;
 	}
 	const duration = end - start;
@@ -318,7 +322,7 @@ function getSpreadHealthLoss(player: Player, date: Date): {
  * the minimum health
  */
 export async function applySpreadHealthLossUnderLock(player: Locked<Player>, response: CrowniclesPacket[], date: Date): Promise<void> {
-	const spread = getSpreadHealthLoss(player, date);
+	const spread = await getSpreadHealthLoss(player, date);
 	if (!spread) {
 		return;
 	}

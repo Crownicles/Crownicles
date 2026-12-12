@@ -98,6 +98,21 @@ function inheritEffects(own: AffectionEffects, inherited: AffectionEffects): Aff
 }
 
 /**
+ * The effects of an affection once the weapon of the opposite element softened them: a smaller spread health loss, a
+ * better healing. The weapon never removes the affection
+ */
+function softenEffects(effects: AffectionEffects, softening: AffectionSoftening): AffectionEffects {
+	const softened = { ...effects };
+	if (softening.healingMultiplier !== undefined) {
+		softened.healingMultiplier = softening.healingMultiplier;
+	}
+	if (softening.spreadHealthLossMultiplier !== undefined && effects.spreadHealthLossRatio !== undefined) {
+		softened.spreadHealthLossRatio = effects.spreadHealthLossRatio * softening.spreadHealthLossMultiplier;
+	}
+	return softened;
+}
+
+/**
  * Durations of the fusions applied directly (test command): the fusion of their two parts at full duration, the
  * longest plus half of the other
  */
@@ -562,6 +577,16 @@ export class Effect {
 		}
 		const weaponKind = ItemEnchantment.getById(weaponEnchantmentId)?.kind;
 		return weaponKind === ItemEnchantment.getById(softening.enchantmentId)?.kind ? softening : null;
+	}
+
+	/**
+	 * The given effects of the affection, softened by the equipped weapon when its enchantment softens the affection
+	 * @param effects - What the affection does (with its inherited effects)
+	 * @param weaponEnchantmentId - The enchantment of the equipped weapon at the moment the effect applies
+	 */
+	effectsSoftenedBy(effects: AffectionEffects, weaponEnchantmentId: string | null): AffectionEffects {
+		const softening = this.softeningFor(weaponEnchantmentId);
+		return softening ? softenEffects(effects, softening) : effects;
 	}
 
 	isActivity(): boolean {

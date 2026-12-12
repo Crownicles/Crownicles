@@ -12,6 +12,8 @@ import {
 	onEventEndedUnderLock
 } from "../../../src/core/alterations/PlayerAlterations";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
+import InventorySlot, { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
+import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
 	ALTERATION_END_CAUSES, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants, COOKED_REMEDIES
@@ -34,6 +36,10 @@ const HOUR_MS = 60 * MINUTE_MS;
 
 const harness = setupPlayerRowHarness();
 const logAlteration = vi.fn().mockResolvedValue(undefined);
+
+function weaponEnchantment(itemEnchantmentId: string | null): void {
+	vi.spyOn(InventorySlots, "getMainWeaponSlot").mockResolvedValue({ itemEnchantmentId } as InventorySlot);
+}
 
 function underLock<T>(body: () => Promise<T>): Promise<T> {
 	// A transaction in the context is what the lock helpers provide
@@ -99,6 +105,7 @@ beforeEach(() => {
 		await player.save();
 	};
 	vi.spyOn(TravelTime, "clearActivity").mockImplementation(emptyActivity);
+	weaponEnchantment(null);
 	vi.spyOn(TravelTime, "removeEffect").mockImplementation(emptyActivity);
 });
 
@@ -551,6 +558,43 @@ describe("applySpreadHealthLossUnderLock", () => {
 		await underLock(() => applySpreadHealthLossUnderLock(harness.caller(), response, new Date(NOW)));
 
 		expect(response).toEqual([]);
+	});
+
+	it("loses half as much with a weapon of the opposite element equipped at the moment of the loss, and keeps the affection", async () => {
+		const player = playerWith({
+			health: 40,
+			...affected(Effect.BURNING, -10 * MINUTE_MS, 10 * MINUTE_MS)
+		});
+		weaponEnchantment(ItemEnchantment.FROZEN_DAMAGE_1.id);
+		const totalLoss = Math.round(player.getMaxHealth() * AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING * AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING);
+
+		await underLock(() => applySpreadHealthLossUnderLock(player, [], new Date(NOW)));
+
+		expect(harness.row.health).toBe(40 - Math.floor(totalLoss / 2));
+		expect(harness.row.affectionId).toBe(Effect.BURNING.id);
+	});
+
+	it("softens the cold with a fire weapon, hypothermia included, and nothing with a weapon of another element", async () => {
+		const player = playerWith({
+			health: 40,
+			...affected(Effect.HYPOTHERMIA, -10 * MINUTE_MS, 10 * MINUTE_MS)
+		});
+		weaponEnchantment(ItemEnchantment.BURNED_DAMAGE_1.id);
+		const ratio = AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.HYPOTHERMIA;
+
+		await underLock(() => applySpreadHealthLossUnderLock(player, [], new Date(NOW)));
+
+		expect(harness.row.health).toBe(40 - Math.floor(Math.round(player.getMaxHealth() * ratio * AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING) / 2));
+
+		const frozen = playerWith({
+			health: 40,
+			...affected(Effect.HYPOTHERMIA, -10 * MINUTE_MS, 10 * MINUTE_MS)
+		});
+		weaponEnchantment(ItemEnchantment.FROZEN_DAMAGE_1.id);
+
+		await underLock(() => applySpreadHealthLossUnderLock(frozen, [], new Date(NOW)));
+
+		expect(harness.row.health).toBe(40 - Math.floor(Math.round(frozen.getMaxHealth() * ratio) / 2));
 	});
 
 	it("does nothing for an affection without spread health loss", async () => {

@@ -85,7 +85,9 @@ import {
 import {
 	AffectionOfHealthChange, applyAffectionToHealthChange
 } from "../../../alterations/AffectionHealth";
-import { AffectionEffects } from "../../../../../../Lib/src/types/AlterationTypes";
+import {
+	AffectionEffects, AffectionSoftening
+} from "../../../../../../Lib/src/types/AlterationTypes";
 import { PlayerHealthAffectedPacket } from "../../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { BlessingManager } from "../../../blessings/BlessingManager";
 import { Homes } from "./Home";
@@ -141,6 +143,11 @@ const PLAYERS_LEVELING_UP_CONTEXT_KEY = "playersLevelingUp" as const;
 
 // Separates the fusions the affection of the player inherited from, in their column
 const AFFECTION_INHERITANCE_SEPARATOR = ",";
+
+/**
+ * The effects of an affection an equipped weapon may soften
+ */
+type SoftenedAffectionEffect = keyof Pick<AffectionSoftening, "healingMultiplier" | "spreadHealthLossMultiplier">;
 
 /**
  * Tokens owned by each player, keyed by player id, when the action currently running for them started.
@@ -878,16 +885,29 @@ export class Player extends Model {
 	}
 
 	/**
-	 * The affection of the player changing their health now, with what it does
+	 * The affection of the player changing their health now, with what it does once the equipped weapon softened it
+	 * @param weaponEnchantmentId - The enchantment of the equipped weapon
 	 */
-	private getAffectionOfHealthChange(): AffectionOfHealthChange | null {
+	private getAffectionOfHealthChange(weaponEnchantmentId: string | null): AffectionOfHealthChange | null {
 		const affection = this.getAffection();
 		return affection
 			? {
 				id: affection.id,
-				effects: affection.effectsWithInheritance(this.getAffectionInheritance())
+				effects: affection.effectsSoftenedBy(affection.effectsWithInheritance(this.getAffectionInheritance()), weaponEnchantmentId)
 			}
 			: null;
+	}
+
+	/**
+	 * The enchantment of the equipped weapon when it may soften this effect of the affection in the slot of the player:
+	 * the weapon counts at the moment the effect applies. Null, without reading the inventory, otherwise
+	 * @param softened - The effect the weapon may soften
+	 */
+	public async getSofteningWeaponEnchantmentId(softened: SoftenedAffectionEffect): Promise<string | null> {
+		if (Effect.getById(this.affectionId)?.effects.softening?.[softened] === undefined) {
+			return null;
+		}
+		return (await InventorySlots.getMainWeaponSlot(this.id))?.itemEnchantmentId ?? null;
 	}
 
 	/**
@@ -1721,7 +1741,7 @@ export class Player extends Model {
 	/**
 	 * The health change the locked player gets once their affection applied, and the health it requests
 	 */
-	private static computeLockedHealthChange(locked: Player, parameters: HealthEditValueParameters): {
+	private static computeLockedHealthChange(locked: Player, parameters: HealthEditValueParameters, weaponEnchantmentId: string | null): {
 		lockedHealth: number;
 		lockedMaxHealth: number;
 		requestedHealth: number;
@@ -1733,7 +1753,7 @@ export class Player extends Model {
 			amount: parameters.amount,
 			health: lockedHealth,
 			maxHealth: lockedMaxHealth,
-			affection: locked.getAffectionOfHealthChange(),
+			affection: locked.getAffectionOfHealthChange(weaponEnchantmentId),
 			reason: parameters.reason
 		});
 		return {
@@ -1751,10 +1771,11 @@ export class Player extends Model {
 	 */
 	private async applyHealthDelta(parameters: HealthEditValueParameters, missionHealthParameter: MissionHealthParameter): Promise<HealthChange> {
 		let change: HealthChange = { applied: 0 };
+		const weaponEnchantmentId = parameters.amount > 0 ? await this.getSofteningWeaponEnchantmentId("healingMultiplier") : null;
 		const applyChange = (locked: Player): number => {
 			const {
 				lockedHealth, lockedMaxHealth, requestedHealth, share
-			} = Player.computeLockedHealthChange(locked, parameters);
+			} = Player.computeLockedHealthChange(locked, parameters, weaponEnchantmentId);
 			locked.health = MathUtils.clamp(requestedHealth, 0, lockedMaxHealth);
 			change = {
 				applied: locked.health - lockedHealth,

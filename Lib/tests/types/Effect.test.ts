@@ -249,6 +249,18 @@ describe("Effect softening", () => {
 		expect(Effect.INFECTED_WOUND.softeningFor(ItemEnchantment.POISONED_DAMAGE_1.id)?.protectsFromStartingAlteration).toBe(true);
 	});
 
+	it("halves the spread health loss or betters the healing, without touching the other effects", () => {
+		expect(Effect.BURNING.effectsSoftenedBy(Effect.BURNING.effects, ItemEnchantment.FROZEN_DAMAGE_1.id).spreadHealthLossRatio)
+			.toBe(AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING * AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING);
+		expect(Effect.FEVERISH.effectsSoftenedBy(Effect.FEVERISH.effects, ItemEnchantment.FROZEN_DAMAGE_1.id)).toEqual({
+			...Effect.FEVERISH.effects,
+			healingMultiplier: AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER
+		});
+		expect(Effect.INFECTED_WOUND.effectsSoftenedBy(Effect.INFECTED_WOUND.effects, ItemEnchantment.POISONED_DAMAGE_1.id)).toEqual(Effect.INFECTED_WOUND.effects);
+		expect(Effect.FREEZING.effectsSoftenedBy({ fragile: true }, ItemEnchantment.BURNED_DAMAGE_1.id)).toEqual({ fragile: true });
+		expect(Effect.BURNING.effectsSoftenedBy(Effect.BURNING.effects, null)).toBe(Effect.BURNING.effects);
+	});
+
 	it("softens nothing without a weapon enchantment, nor an affection without softening", () => {
 		expect(Effect.BURNING.softeningFor(null)).toBeNull();
 		expect(Effect.BURNING.softeningFor("unknown")).toBeNull();

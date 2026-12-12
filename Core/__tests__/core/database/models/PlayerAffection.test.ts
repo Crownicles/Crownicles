@@ -6,6 +6,9 @@ import { NumberChangeReason } from "../../../../../Lib/src/constants/LogsConstan
 import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerHealthAffectedPacket } from "../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { findBlockingAlteration } from "../../../../src/core/alterations/AlterationBlocking";
+import InventorySlot, { InventorySlots } from "../../../../src/core/database/game/models/InventorySlot";
+import { ItemEnchantment } from "../../../../../Lib/src/types/ItemEnchantment";
+import { AlterationConstants } from "../../../../../Lib/src/constants/AlterationConstants";
 import {
 	buildPlayer, PlayerValues, setupPlayerRowHarness
 } from "./PlayerRowFixture";
@@ -208,6 +211,46 @@ describe("Player health under an affection", () => {
 		expect(harness.row.health).toBe(30);
 		expect(change).toEqual({ applied: 20 });
 		expect(healthShares(response)).toEqual([]);
+	});
+
+	it("heals a feverish player better with a frost weapon equipped at the moment of the heal, without curing them", async () => {
+		harness.row = {
+			...harness.row,
+			health: 10,
+			...affection(Effect.FEVERISH, HOUR_MS)
+		};
+		const weaponSlot = vi.spyOn(InventorySlots, "getMainWeaponSlot").mockResolvedValue({ itemEnchantmentId: ItemEnchantment.FROZEN_DAMAGE_1.id } as InventorySlot);
+
+		const change = await harness.caller().addHealth({
+			amount: 20, response: [], reason: NumberChangeReason.INN_ROOM
+		});
+
+		expect(change.applied).toBe(20 * AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER);
+		expect(harness.row.affectionId).toBe(Effect.FEVERISH.id);
+
+		weaponSlot.mockResolvedValue({ itemEnchantmentId: ItemEnchantment.BURNED_DAMAGE_1.id } as InventorySlot);
+		const changeWithoutFrost = await harness.caller().addHealth({
+			amount: 20, response: [], reason: NumberChangeReason.INN_ROOM
+		});
+
+		expect(changeWithoutFrost.applied).toBe(20 * AlterationConstants.SICK_HEALING_MULTIPLIER);
+		weaponSlot.mockRestore();
+	});
+
+	it("reads no weapon for a heal the affection cannot soften", async () => {
+		harness.row = {
+			...harness.row,
+			health: 10,
+			...affection(Effect.SICK, HOUR_MS)
+		};
+		const weaponSlot = vi.spyOn(InventorySlots, "getMainWeaponSlot");
+
+		await harness.caller().addHealth({
+			amount: 20, response: [], reason: NumberChangeReason.INN_ROOM
+		});
+
+		expect(weaponSlot).not.toHaveBeenCalled();
+		weaponSlot.mockRestore();
 	});
 
 	it("tells no share when the affection changes nothing", async () => {
