@@ -153,6 +153,22 @@ describe("Player resources", () => {
 			expect(harness.missionUpdates).toEqual([]);
 		});
 
+		it("lets a player in debt take what is free, and a player whose debt is repaid spend again", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
+			const player = harness.caller();
+
+			await player.spendMoney({
+				amount: 0, response: [], reason: REASON
+			});
+			harness.row.debt = 0;
+			await player.spendMoney({
+				amount: 30, response: [], reason: REASON
+			});
+
+			expect(player.money).toBe(70);
+		});
+
 		it("still lets a player in debt lose money", async () => {
 			harness.row.money = 100;
 			harness.row.debt = 500;

@@ -280,6 +280,20 @@ describe("Player health and death", () => {
 			expect(countDeathPackets(response)).toBe(0);
 		});
 
+		it("rescales the health of a hurt player to a much frailer class beyond the cap of a single loss", async () => {
+			const player = buildPlayer({
+				level: 9,
+				classId: 19,
+				health: 30
+			});
+			const response: CrowniclesPacket[] = [];
+
+			// 30 / 179 of a 19 health bar: the rescale is not a hit, the cap of a loss does not keep 8 health
+			await player.changeClass(8, noEnchantmentActiveObjects, response);
+
+			expect(player.getHealthValue()).toBe(4);
+		});
+
 		it("caps the health to the previous maximum before rescaling", async () => {
 			const player = buildPlayer({
 				level: 9,
