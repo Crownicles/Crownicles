@@ -7,6 +7,7 @@ import type {
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import type { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import { cureAffectionUnderLock } from "../../../src/core/alterations/PlayerAlterations";
 import type { Player } from "../../../src/core/database/game/models/Player";
 import { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
@@ -15,6 +16,7 @@ import {
 	handleInnMealReaction, handleInnRoomReaction
 } from "../../../src/core/report/ReportCityInnService";
 import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
+import { catchUpSleepOrRefuseBedUnderLock } from "../../../src/core/report/ReportCatchUpSleepService";
 
 vi.mock("../../../src/app", () => ({
 	crowniclesInstance: {
@@ -43,6 +45,10 @@ vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({
 
 vi.mock("../../../src/core/alterations/PlayerAlterations", () => ({
 	cureAffectionUnderLock: vi.fn().mockResolvedValue(false)
+}));
+
+vi.mock("../../../src/core/report/ReportCatchUpSleepService", () => ({
+	catchUpSleepOrRefuseBedUnderLock: vi.fn().mockResolvedValue(false)
 }));
 
 describe("handleInnMealReaction", () => {
@@ -168,12 +174,30 @@ describe("handleInnRoomReaction", () => {
 			.toBeLessThan(player.addHealth.mock.invocationCallOrder[0]);
 	});
 
-	it("cures nothing while the beds are on cooldown", async () => {
+	it("cures nothing while the beds are on cooldown, and leaves the room to the sleep a tired player catches up", async () => {
 		player.lastBedUsedAt = new Date();
+		const response: CrowniclesPacket[] = [];
 
-		await handleInnRoomReaction(player as unknown as Player, reaction, []);
+		await handleInnRoomReaction(player as unknown as Player, reaction, response);
 
 		expect(cureAffectionUnderLock).not.toHaveBeenCalled();
 		expect(player.addHealth).not.toHaveBeenCalled();
+		expect(catchUpSleepOrRefuseBedUnderLock).toHaveBeenCalledWith(player, {
+			response,
+			nextBedAvailableAt: player.lastBedUsedAt.valueOf() + HomeConstants.BED_COOLDOWN_MS,
+			reason: NumberChangeReason.INN_ROOM,
+			price: reaction.room.price
+		});
+		expect(MissionsController.update).not.toHaveBeenCalled();
+	});
+
+	it("counts the sleep a tired player caught up as a night at the inn, not as a heal in a bed", async () => {
+		player.lastBedUsedAt = new Date();
+		vi.mocked(catchUpSleepOrRefuseBedUnderLock).mockResolvedValueOnce(true);
+
+		await handleInnRoomReaction(player as unknown as Player, reaction, []);
+
+		expect(vi.mocked(MissionsController.update).mock.calls.map(call => call[2].missionId)).toEqual(["sleepInInn"]);
+		expect(player.save).not.toHaveBeenCalled();
 	});
 });

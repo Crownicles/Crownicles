@@ -2,17 +2,18 @@ import Player from "../database/game/models/Player";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
-	ACTIVITY_EXITS, ALTERATION_END_CAUSES, ALTERATION_SLOTS, AlterationConstants, SET_OFF_REFUSALS, SetOffRefusal
+	ACTIVITY_EXITS, ALTERATION_END_CAUSES, ALTERATION_REMEDIES, ALTERATION_SLOTS, AlterationConstants, SET_OFF_REFUSALS, SetOffRefusal
 } from "../../../../Lib/src/constants/AlterationConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import {
-	asMilliseconds, Millisecond, millisecondsToHours
+	asMilliseconds, Millisecond, millisecondsToHours, millisecondsToMinutes
 } from "../../../../Lib/src/utils/TimeUtils";
 import { TravelTime } from "../maps/TravelTime";
 import { Maps } from "../maps/Maps";
 import {
-	AlterationNotice, applyAffectionUnderLock, endAlterationUnderLock
+	AlterationNotice, applyAffectionUnderLock, cureAffectionUnderLock, endAlterationUnderLock
 } from "./PlayerAlterations";
+import { getNextBedAvailableAt } from "../utils/BedUtils";
 import { applyAffectionToHealthChange } from "./AffectionHealth";
 
 /**
@@ -198,4 +199,45 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 		healthLost: -healthChange.applied,
 		after: affectionAfterExit(player, affection)
 	};
+}
+
+/**
+ * The sleep a tired player catches up in a bed taken during the cooldown of the beds: half of the remaining tiredness,
+ * the sleep they skipped. Null when the bed gives a normal night (no cooldown), for a player who is not tired, or when
+ * there is nothing left to catch up
+ * @param player
+ * @param date
+ * @returns the minutes of the sleep
+ */
+export function getCatchUpSleepMinutes(player: Player, date: Date): number | null {
+	if (getNextBedAvailableAt(player.lastBedUsedAt, date) === null || player.getAffection(date) !== Effect.TIRED) {
+		return null;
+	}
+	const minutes = Math.ceil(millisecondsToMinutes(asMilliseconds(player.affectionRemainingTime(date) * AlterationConstants.TIRED_CATCH_UP_SLEEP_RATIO)));
+	return minutes > 0 ? minutes : null;
+}
+
+/**
+ * A tired player takes a bed during its cooldown: the bed only lets them catch up the sleep they skipped. The
+ * tiredness ends as they fall asleep, then they sleep half of its remaining time. The bed gives no health and cures
+ * nothing else (the sleep gives its usual health at its end), and the cooldown is not restarted
+ * @param player
+ * @param bed - Where the end of the tiredness is told, and the reason logging the sleep
+ * @returns the minutes slept, null when the player has no sleep to catch up there
+ */
+export async function catchUpSleepUnderLock(player: Locked<Player>, bed: {
+	notice: AlterationNotice;
+	reason: NumberChangeReason;
+}): Promise<number | null> {
+	const date = bed.notice.date ?? new Date();
+	const minutes = getCatchUpSleepMinutes(player, date);
+	if (minutes === null) {
+		return null;
+	}
+	await cureAffectionUnderLock(player, ALTERATION_REMEDIES.BED, {
+		...bed.notice,
+		date
+	});
+	await TravelTime.applyEffect(player, Effect.SLEEPING, minutes, date, bed.reason);
+	return minutes;
 }

@@ -85,6 +85,7 @@ import { openTokenMerchant } from "../../core/report/ReportTokenMerchantService"
 import {
 	handleSetOff, handleWakeUp
 } from "../../core/report/ReportActivityExitService";
+import { getCatchUpSleepMinutes } from "../../core/alterations/ActivityExits";
 import { getAvailableCityServices } from "../../core/report/ReportCityServiceAvailability";
 import { USE_TOKENS_VALIDATION_REASONS } from "../../core/report/ReportValidationConstants";
 import {
@@ -881,9 +882,11 @@ async function sendCityCollector(
 	 */
 	const apartmentNotary = await buildApartmentNotaryData(player, city, home, new Date());
 
+	const catchUpSleepMinutes = getCatchUpSleepMinutes(player, new Date());
 	const collectorData: ReactionCollectorCityData = {
 		mapTypeId: MapLocationDataController.instance.getById(player.getDestinationId()!)!.type,
 		mapLocationId: player.getDestinationId()!,
+		...catchUpSleepMinutes === null ? {} : { catchUpSleepMinutes },
 		availableServices: getAvailableCityServices({
 			[CITY_SERVICES.BLACKSMITH]: blacksmith !== undefined,
 			[CITY_SERVICES.SCRAP_DEALER]: scrapDealer !== undefined,

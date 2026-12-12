@@ -538,6 +538,17 @@ export class CommandReportHomeBedRes extends CrowniclesPacket {
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportHomeBedAlreadyFullRes extends CrowniclesPacket {}
 
+/**
+ * A tired player took a bed during its cooldown: they only catch up the sleep they skipped, without the health of the bed
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportCatchUpSleepRes extends CrowniclesPacket {
+	sleepMinutes!: number;
+
+	// The price of the inn room, absent for the bed of the home
+	moneySpent?: number;
+}
+
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBedCooldownRes extends CrowniclesPacket {
 	/** UNIX timestamp (ms) at which the player can use a bed again */

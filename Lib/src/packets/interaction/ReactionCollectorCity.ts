@@ -70,6 +70,12 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 	 */
 	minimumCityStayScore?: number;
 
+	/**
+	 * A tired player during the cooldown of the beds only catches up this many minutes of sleep in a bed (inn room,
+	 * home or apartment), instead of a night
+	 */
+	catchUpSleepMinutes?: number;
+
 	inns?: {
 		innId: string;
 		meals: {

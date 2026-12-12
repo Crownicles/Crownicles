@@ -37,6 +37,7 @@ import {
 	CommandReportNotEnoughMoneyRes,
 	CommandReportRefusePveFightRes,
 	CommandReportSleepRoomRes,
+	CommandReportCatchUpSleepRes,
 	CommandReportStayInCity,
 	CommandReportTravelSummaryRes,
 	CommandReportUpgradeHomeRes,
@@ -82,6 +83,7 @@ import {
 	sendHomeReport
 } from "../../../../commands/player/report/home/HomeHandlers";
 import {
+	handleCatchUpSleep,
 	handleEatInnMeal,
 	handleInnRoom
 } from "../../../../commands/player/report/inn/InnHandlers";
@@ -176,6 +178,11 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportSleepRoomRes)
 	async reportSleepRoomRes(context: PacketContext, packet: CommandReportSleepRoomRes): Promise<void> {
 		await handleInnRoom(packet, context);
+	}
+
+	@packetHandler(CommandReportCatchUpSleepRes)
+	async reportCatchUpSleepRes(context: PacketContext, packet: CommandReportCatchUpSleepRes): Promise<void> {
+		await handleCatchUpSleep(packet, context);
 	}
 
 	@packetHandler(CommandReportNotEnoughMoneyRes)

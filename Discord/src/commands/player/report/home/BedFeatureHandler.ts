@@ -5,9 +5,35 @@ import {
 import { CrowniclesNestedMenus } from "../../../../messages/CrowniclesNestedMenus";
 import i18n from "../../../../translations/i18n";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
-import { ReactionCollectorHomeBedReaction } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
+import {
+	ReactionCollectorCityData, ReactionCollectorHomeBedReaction
+} from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import { GardenAccessMode } from "../../../../../../Lib/src/types/GardenAccessMode";
+
+/**
+ * The sleep a tired player catches up in the bed during the cooldown of the beds, undefined for a normal night
+ */
+function getCatchUpSleepMinutes(ctx: HomeFeatureHandlerContext): number | undefined {
+	return (ctx.packet.data.data as ReactionCollectorCityData).catchUpSleepMinutes;
+}
+
+/**
+ * What the bed gives now: its health, or only the sleep a tired player catches up
+ */
+function bedAvailability(ctx: HomeFeatureHandlerContext): string {
+	const catchUpSleepMinutes = getCatchUpSleepMinutes(ctx);
+	if (catchUpSleepMinutes) {
+		return i18n.t("commands:report.city.homes.bed.catchUpAvailable", {
+			lng: ctx.lng,
+			time: i18n.formatDuration(catchUpSleepMinutes, ctx.lng)
+		});
+	}
+	return i18n.t("commands:report.city.homes.bed.available", {
+		lng: ctx.lng,
+		health: ctx.homeData.features.bedHealthRegeneration
+	});
+}
 
 export class BedFeatureHandler implements HomeFeatureHandler {
 	public readonly featureId = "bed";
@@ -18,12 +44,18 @@ export class BedFeatureHandler implements HomeFeatureHandler {
 	}
 
 	public getMenuOption(ctx: HomeFeatureHandlerContext): HomeFeatureMenuOption | null {
+		const catchUpSleepMinutes = getCatchUpSleepMinutes(ctx);
 		return {
 			label: i18n.t("commands:report.city.homes.bed.menuLabel", { lng: ctx.lng }),
-			description: i18n.t("commands:report.city.homes.bed.menuDescription", {
-				lng: ctx.lng,
-				health: ctx.homeData.features.bedHealthRegeneration
-			}),
+			description: catchUpSleepMinutes
+				? i18n.t("commands:report.city.homes.bed.catchUpMenuDescription", {
+					lng: ctx.lng,
+					time: i18n.formatDuration(catchUpSleepMinutes, ctx.lng)
+				})
+				: i18n.t("commands:report.city.homes.bed.menuDescription", {
+					lng: ctx.lng,
+					health: ctx.homeData.features.bedHealthRegeneration
+				}),
 			emoji: CrowniclesIcons.city.homeUpgrades.bed,
 			value: this.featureId,
 			buttonLabel: i18n.t("commands:report.city.homes.bed.buttonLabel", { lng: ctx.lng })
@@ -31,12 +63,7 @@ export class BedFeatureHandler implements HomeFeatureHandler {
 	}
 
 	public getDescriptionLines(ctx: HomeFeatureHandlerContext): string[] {
-		return [
-			i18n.t("commands:report.city.homes.bed.available", {
-				lng: ctx.lng,
-				health: ctx.homeData.features.bedHealthRegeneration
-			})
-		];
+		return [bedAvailability(ctx)];
 	}
 
 	public async handleFeatureSelection(
@@ -71,9 +98,6 @@ export class BedFeatureHandler implements HomeFeatureHandler {
 	}
 
 	public getSubMenuDescription(ctx: HomeFeatureHandlerContext): string {
-		return i18n.t("commands:report.city.homes.bed.available", {
-			lng: ctx.lng,
-			health: ctx.homeData.features.bedHealthRegeneration
-		});
+		return bedAvailability(ctx);
 	}
 }

@@ -3,8 +3,9 @@ import {
 } from "vitest";
 import Player from "../../../src/core/database/game/models/Player";
 import {
-	computeSetOffCost, getForcedWakeTiredness, setOffUnderLock, wakeUpUnderLock
+	catchUpSleepUnderLock, computeSetOffCost, getCatchUpSleepMinutes, getForcedWakeTiredness, setOffUnderLock, wakeUpUnderLock
 } from "../../../src/core/alterations/ActivityExits";
+import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
@@ -349,5 +350,85 @@ describe("time potions during an activity", () => {
 		expect(playerWith(inActivity(Effect.FISHED, 5, 3)).canShortenActivityWithTimePotion()).toBe(false);
 		expect(playerWith(inActivity(Effect.OCCUPIED, 60, 30)).canShortenActivityWithTimePotion()).toBe(true);
 		expect(playerWith(inActivity(Effect.SLEEPING, 180, -1)).canShortenActivityWithTimePotion()).toBe(true);
+	});
+});
+
+describe("catching up the sleep in a bed during its cooldown", () => {
+	const duringCooldown = { lastBedUsedAt: new Date(NOW - HomeConstants.BED_COOLDOWN_MS / 2) };
+
+	it("lets a tired player sleep half of the remaining tiredness, the sleep they skipped", () => {
+		const player = playerWith({
+			...duringCooldown,
+			...affected(Effect.TIRED, 4 * HOUR_MS)
+		});
+
+		expect(getCatchUpSleepMinutes(player, new Date(NOW))).toBe(120);
+	});
+
+	it("gives a normal night out of the cooldown, and nothing to a player who is not tired or has nothing to catch up", () => {
+		expect(getCatchUpSleepMinutes(playerWith({
+			lastBedUsedAt: new Date(NOW - HomeConstants.BED_COOLDOWN_MS - 1),
+			...affected(Effect.TIRED, 4 * HOUR_MS)
+		}), new Date(NOW))).toBeNull();
+		expect(getCatchUpSleepMinutes(playerWith({
+			...duringCooldown,
+			...affected(Effect.HURT, 4 * HOUR_MS)
+		}), new Date(NOW))).toBeNull();
+		expect(getCatchUpSleepMinutes(playerWith({
+			...duringCooldown,
+			...affected(Effect.TIRED, -MINUTE_MS),
+			affectionLastsUntilTrigger: true
+		}), new Date(NOW))).toBeNull();
+	});
+
+	it("ends the tiredness as the player falls asleep, without health, other cure nor new cooldown", async () => {
+		const player = playerWith({
+			health: 20,
+			...duringCooldown,
+			...affected(Effect.TIRED, 4 * HOUR_MS)
+		});
+		const response: CrowniclesPacket[] = [];
+
+		const minutes = await underLock(() => catchUpSleepUnderLock(player, {
+			notice: notice(response), reason: NumberChangeReason.HOME_BED
+		}));
+
+		expect(minutes).toBe(120);
+		expect(harness.row).toMatchObject({
+			health: 20,
+			lastBedUsedAt: duringCooldown.lastBedUsedAt,
+			affectionId: Effect.NO_EFFECT.id,
+			effectId: Effect.SLEEPING.id,
+			effectDuration: 120
+		});
+		expect(response.filter(packet => packet instanceof PlayerAlterationEndedPacket)).toEqual([
+			expect.objectContaining({
+				alterationId: Effect.TIRED.id,
+				cause: ALTERATION_END_CAUSES.BED
+			})
+		]);
+	});
+
+	it("gains no time when waking up then going back to bed at once: the sleep skipped comes back", async () => {
+		const player = playerWith({
+			...duringCooldown,
+			...inActivity(Effect.SLEEPING, 180, 90)
+		});
+		await underLock(() => wakeUpUnderLock(player, notice()));
+
+		await underLock(() => catchUpSleepUnderLock(harness.caller(), {
+			notice: notice(), reason: NumberChangeReason.INN_ROOM
+		}));
+
+		expect(harness.row.effectDuration).toBe(90);
+	});
+
+	it("does nothing for a player with no sleep to catch up", async () => {
+		const player = playerWith(affected(Effect.TIRED, 4 * HOUR_MS));
+
+		expect(await underLock(() => catchUpSleepUnderLock(player, {
+			notice: notice(), reason: NumberChangeReason.HOME_BED
+		}))).toBeNull();
+		expect(Player.prototype.save).not.toHaveBeenCalled();
 	});
 });

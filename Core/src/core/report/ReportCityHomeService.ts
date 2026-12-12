@@ -13,7 +13,6 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportBedCooldownRes,
 	CommandReportBuyHomeRes,
 	CommandReportCityOfferChangedRes,
 	CommandReportHomeBedAlreadyFullRes,
@@ -43,6 +42,7 @@ import type {
 } from "../database/logs/LogsCityLogger";
 import { cureAffectionUnderLock } from "../alterations/PlayerAlterations";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { catchUpSleepOrRefuseBedUnderLock } from "./ReportCatchUpSleepService";
 
 /**
  * Any entity that can participate in a home-related row lock.
@@ -561,7 +561,8 @@ export async function handleMoveHomeReaction(player: Player, city: City, data: R
  *
  * The bed no longer applies a SLEEPING effect (so the player can keep playing),
  * but is limited to one use per `BED_COOLDOWN_MS` window across all bed sources
- * (home bed, apartment bed, inn room).
+ * (home bed, apartment bed, inn room). During that window, a tired player only
+ * catches up the sleep they skipped.
  *
  * Concurrency: read-validate-update of `lastBedUsedAt` and `health` runs under
  * a Player row lock to prevent two parallel bed reactions from doubling the heal.
@@ -591,9 +592,11 @@ export async function handleHomeBedReaction(
 		const now = new Date();
 		const nextBedAvailableAt = getNextBedAvailableAt(lockedPlayer.lastBedUsedAt, now);
 		if (nextBedAvailableAt !== null) {
-			response.push(makePacket(CommandReportBedCooldownRes, {
-				nextAvailableAt: nextBedAvailableAt
-			}));
+			await catchUpSleepOrRefuseBedUnderLock(lockedPlayer, {
+				response,
+				nextBedAvailableAt,
+				reason: NumberChangeReason.HOME_BED
+			});
 			return {
 				logParams: null,
 				bedUsed: false

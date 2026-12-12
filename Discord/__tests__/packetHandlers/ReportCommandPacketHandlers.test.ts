@@ -161,6 +161,10 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportRoyalBlacksmithMockBadgeGivenRes", {}, ["Vous gagnez le badge"]],
 	["CommandReportRoyalBlacksmithMockBadgeAlreadyOwnedRes", {}, ["lève les yeux au ciel"]],
 	["CommandReportHomeBedRes", { health: 25 }, ["**25**"]],
+	["CommandReportCatchUpSleepRes", {
+		sleepMinutes: 120, moneySpent: 300
+	}, ["Hero, vous rattrapez votre sommeil", "vous dormirez", "**300**"]],
+	["CommandReportCatchUpSleepRes", { sleepMinutes: 45 }, ["vous dormirez"]],
 	["CommandReportBedCooldownRes", { nextAvailableAt: 1_800_000_000_000 }, ["<t:1800000000:R>"]],
 	["CommandReportEatInnMealCooldownRes", { nextAvailableAt: 1_800_000_000_000 }, ["<t:1800000000:R>"]],
 	["CommandReportCityOfferChangedRes", {}, ["Cette offre n'est plus valable", "Rien n'a été dépensé"]],
