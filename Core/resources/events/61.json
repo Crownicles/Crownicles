@@ -1,18 +1,63 @@
 {
   "possibilities": {
+    "helpCarter": {
+      "outcomes": {
+        "0": {
+          "money": 100
+        },
+        "1": {
+          "money": 80
+        }
+      }
+    },
+    "watchLine": {
+      "outcomes": {
+        "0": {
+          "randomItem": {
+            "category": 2,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        "1": {
+          "randomItem": {
+            "category": 2,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        }
+      }
+    },
+    "serviceDoor": {
+      "outcomes": {
+        "0": {
+          "randomItem": {
+            "category": 3,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        "1": {
+          "randomItem": {
+            "category": 3,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        }
+      }
+    },
     "end": {
       "outcomes": {
-        "0": {}
-      }
-    },
-    "follow": {
-      "outcomes": {
-        "0": {}
-      }
-    },
-    "observe": {
-      "outcomes": {
-        "0": {}
+        "0": {},
+        "1": {}
       }
     }
   },
