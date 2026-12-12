@@ -123,12 +123,13 @@ type ressourcesLostOnPveFaint = {
  * Reasons whose token gains are allowed to push the player above the normal
  * token cap, as long as the player was below it. These are rare, reward-like sources
  * (pet expeditions, the one-time new player boost handed out during the tutorial
- * big events and the king's challenge tiers).
+ * big events, the king's challenge tiers and the letters of the king during a newcomer's first week).
  */
 const OVER_CAP_TOKEN_REASONS: ReadonlySet<NumberChangeReason> = new Set([
 	NumberChangeReason.EXPEDITION,
 	NumberChangeReason.BIG_EVENT,
-	NumberChangeReason.KING_CHALLENGE
+	NumberChangeReason.KING_CHALLENGE,
+	NumberChangeReason.ROYAL_MAIL
 ]);
 
 const PLAYERS_LEVELING_UP_CONTEXT_KEY = "playersLevelingUp" as const;

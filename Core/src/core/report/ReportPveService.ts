@@ -54,6 +54,9 @@ import { LogsPveFightProgressionRequests } from "../database/logs/requests/LogsP
 import {
 	getLowLevelPveMonsterLevel, getPveBossRole, isLowLevelPlayer
 } from "./PveMonsterLevel";
+import { LogsQuestRequests } from "../database/logs/requests/LogsQuestRequests";
+import { notifyQuestStepCompleted } from "../quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 
 /**
  * PVE fight rewards structure
@@ -423,8 +426,16 @@ export async function doPVEBoss(
 
 			await persistPveBossPostFightUnderLock(player, initialFightPointsLost, isWinOrDraw, playerActiveObjects);
 
+			// Read before logging the fight, which is not awaited
+			const firstIslandFight = await LogsQuestRequests.countPveFights(player.keycloakId) === 0;
 			crowniclesInstance?.logsDatabase.logPveFight(fight, playerLevel)
 				.then();
+			if (firstIslandFight) {
+				await notifyQuestStepCompleted(endFightResponse, player, {
+					questId: QUEST_IDS.SEALED_LETTER,
+					stepId: "fightIslandMonster"
+				});
+			}
 		}
 
 		await continueAfterPveBoss(player, endFightResponse, context, playerActiveObjects);

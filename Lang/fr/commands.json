@@ -2456,6 +2456,37 @@
               "hint": "• Niveau {{level}} minimum\n• Un **familier herbivore** dressé de rareté $t(items:rarities.{{rarity}}) ou supérieure"
             }
           }
+        },
+        "sealedLetter": {
+          "name": "Le pli scellé",
+          "icon": "{emote:other.sealedLetter}",
+          "description": "Sir Rowan, vieux compagnon d'armes du roi Aubéric, prend sous son aile les candidats du Concours qu'on lui adresse. Ses leçons mènent plus loin qu'il n'y paraît, et il ne s'entraîne pas toujours seul.",
+          "steps": {
+            "meetRowan": {
+              "label": "Rencontrer Sir Rowan",
+              "hint": "*Le roi adresse ses nouveaux candidats à Sir Rowan, à Claire de Ville. Le vieux chevalier parcourt aussi les routes du continent et s'arrête volontiers auprès des aventuriers.*"
+            },
+            "threeLessons": {
+              "label": "Recevoir trois leçons de Sir Rowan",
+              "hint": "*Sir Rowan glisse un conseil de combat aux aventuriers qu'il croise sur les routes. Il en a beaucoup à donner.*"
+            },
+            "winPvp": {
+              "label": "Gagner un combat contre un autre candidat",
+              "hint": "• Niveau {{level}} minimum\n• Lancer un combat avec {command:fight}"
+            },
+            "joinGuild": {
+              "label": "Rejoindre une guilde",
+              "hint": "• Niveau {{level}} minimum\n• Accepter une invitation ({command:guildinvite}) ou fonder sa propre guilde avec {command:guildcreate}"
+            },
+            "fightIslandMonster": {
+              "label": "Affronter un monstre de l'île",
+              "hint": "• Niveau {{level}} minimum\n• *Sur les routes, un capitaine propose parfois d'embarquer pour une île infestée de monstres.*"
+            },
+            "meetGuide": {
+              "label": "Découvrir l'élève de Sir Rowan",
+              "hint": "*Sir Rowan s'entraîne parfois à l'écart des routes, avec une élève encapuchonnée dont il ne dit rien.*"
+            }
+          }
         }
       }
     },

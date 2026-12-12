@@ -13,12 +13,15 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
+import { LogsQuestRequests } from "../database/logs/requests/LogsQuestRequests";
 
 type QuestStepCheck = () => boolean | Promise<boolean>;
 
 type QuestProgressComputer = (player: Player) => Promise<number>;
 
 export type SeedsQuestStepId = QuestStepId<typeof QUEST_IDS.SEEDS>;
+
+export type SealedLetterQuestStepId = QuestStepId<typeof QUEST_IDS.SEALED_LETTER>;
 
 /**
  * A step of a given quest
@@ -63,10 +66,40 @@ async function computeSeedsProgress(player: Player): Promise<number> {
 	return await countCompletedSteps(QUEST_IDS.SEEDS, step => highestPlanted >= QuestConstants.SEEDS_STEP_PLANTS[step]);
 }
 
+async function computeSealedLetterProgress(player: Player): Promise<number> {
+	const {
+		ROWAN_SMALL_EVENT, ROWAN_EVENT_ID, GUIDE_EVENT_ID, LESSONS
+	} = QuestConstants.SEALED_LETTER;
+
+	// Read once: the first two steps both count the encounters with Sir Rowan
+	let rowanEncounters: Promise<number> | null = null;
+	const countRowanEncounters = (): Promise<number> => {
+		rowanEncounters ??= LogsReadRequests.getSmallEventEncounterCount(player.keycloakId, ROWAN_SMALL_EVENT);
+		return rowanEncounters;
+	};
+	const checks: Record<SealedLetterQuestStepId, QuestStepCheck> = {
+		meetRowan: async () => await countRowanEncounters() > 0 || await LogsReadRequests.getLastEventDate(player.keycloakId, ROWAN_EVENT_ID) !== null,
+		threeLessons: async () => await countRowanEncounters() >= LESSONS,
+		winPvp: async () => await LogsQuestRequests.countInitiatedRankedFightWins(player.keycloakId) > 0,
+		joinGuild: async () => player.guildId !== null || await LogsQuestRequests.hasEverBeenInAGuild(player.keycloakId),
+		fightIslandMonster: async () => await LogsQuestRequests.countPveFights(player.keycloakId) > 0,
+		meetGuide: async () => await LogsReadRequests.getLastEventDate(player.keycloakId, GUIDE_EVENT_ID) !== null
+	};
+	return await countCompletedSteps(QUEST_IDS.SEALED_LETTER, step => checks[step]());
+}
+
 const QUEST_PROGRESS_COMPUTERS: Record<QuestId, QuestProgressComputer> = {
 	[QUEST_IDS.EXPEDITION_TALISMANS]: computeExpeditionTalismansProgress,
-	[QUEST_IDS.SEEDS]: computeSeedsProgress
+	[QUEST_IDS.SEEDS]: computeSeedsProgress,
+	[QUEST_IDS.SEALED_LETTER]: computeSealedLetterProgress
 };
+
+/**
+ * Progress of a player in a quest, obtained or not
+ */
+export async function getQuestProgress(player: Player, questId: QuestId): Promise<number> {
+	return await QUEST_PROGRESS_COMPUTERS[questId](player);
+}
 
 /**
  * Progress of a player in the quests they obtained, a quest being obtained with its first step.
@@ -111,4 +144,48 @@ export async function notifyQuestStepCompleted<Q extends QuestId>(
 			stepsDone: stepsDoneWithStep
 		}
 	}));
+}
+
+/**
+ * Step of the sealed letter quest completed by playing a big event, which a player only plays once
+ */
+const SEALED_LETTER_STEPS_OF_BIG_EVENTS: Readonly<Partial<Record<number, SealedLetterQuestStepId>>> = {
+	[QuestConstants.SEALED_LETTER.ROWAN_EVENT_ID]: "meetRowan",
+	[QuestConstants.SEALED_LETTER.GUIDE_EVENT_ID]: "meetGuide"
+};
+
+/**
+ * Tell the player about the quest step the big event they just played completed, if any
+ */
+export async function notifyQuestStepOfBigEvent(response: CrowniclesPacket[], player: Player, eventId: number): Promise<void> {
+	const stepId = SEALED_LETTER_STEPS_OF_BIG_EVENTS[eventId];
+	if (stepId) {
+		await notifyQuestStepCompleted(response, player, {
+			questId: QUEST_IDS.SEALED_LETTER,
+			stepId
+		});
+	}
+}
+
+/**
+ * Tell the player about the step of the sealed letter quest an encounter with Sir Rowan on the roads completed: meeting him,
+ * unless the event of Claire de Ville already did, or his third lesson
+ * @param encounterCount - Encounters with Sir Rowan on the roads, this one included
+ */
+export async function notifyRowanEncounter(response: CrowniclesPacket[], player: Player, encounterCount: number): Promise<void> {
+	const {
+		ROWAN_EVENT_ID, LESSONS
+	} = QuestConstants.SEALED_LETTER;
+	if (encounterCount === LESSONS) {
+		await notifyQuestStepCompleted(response, player, {
+			questId: QUEST_IDS.SEALED_LETTER,
+			stepId: "threeLessons"
+		});
+	}
+	else if (encounterCount === 1 && await LogsReadRequests.getLastEventDate(player.keycloakId, ROWAN_EVENT_ID) === null) {
+		await notifyQuestStepCompleted(response, player, {
+			questId: QUEST_IDS.SEALED_LETTER,
+			stepId: "meetRowan"
+		});
+	}
 }

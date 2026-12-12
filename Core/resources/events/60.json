@@ -1,18 +1,123 @@
 {
   "possibilities": {
-    "end": {
+    "takePet": {
+      "condition": {
+        "canAcceptPet": true
+      },
       "outcomes": {
         "0": {
-          "money": 15000,
-          "tokens": 150
+          "money": 1500,
+          "tokens": 15,
+          "randomPet": {
+            "rarity": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "mapLink": 81,
+          "nextEvent": 95
+        },
+        "1": {
+          "money": 1500,
+          "tokens": 15,
+          "randomPet": {
+            "rarity": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "mapLink": 81,
+          "nextEvent": 95
         }
       }
     },
-    "start": {
+    "takeWeapon": {
       "outcomes": {
         "0": {
-          "money": 15000,
-          "tokens": 150
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 0,
+            "rarity": {
+              "min": 2,
+              "max": 3
+            }
+          },
+          "mapLink": 81,
+          "nextEvent": 95
+        },
+        "1": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 0,
+            "rarity": {
+              "min": 2,
+              "max": 3
+            }
+          },
+          "mapLink": 81,
+          "nextEvent": 95
+        }
+      }
+    },
+    "takeArmor": {
+      "outcomes": {
+        "0": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 2,
+              "max": 3
+            }
+          },
+          "mapLink": 81,
+          "nextEvent": 95
+        },
+        "1": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 2,
+              "max": 3
+            }
+          },
+          "mapLink": 81,
+          "nextEvent": 95
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 2,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          },
+          "mapLink": 81,
+          "nextEvent": 95
+        },
+        "1": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 2,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          },
+          "mapLink": 81,
+          "nextEvent": 95
         }
       }
     }

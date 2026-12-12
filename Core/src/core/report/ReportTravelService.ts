@@ -17,6 +17,7 @@ import {
 import { InventorySlots } from "../database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { CityDataController } from "../../data/City";
+import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
 
 /**
  * Token cost calculation result
@@ -173,9 +174,14 @@ function buildTokenData(
 		return undefined;
 	}
 
+	const canAfford = player.tokens >= tokenCostResult.cost;
+	if (hidesTokenOffer(player, canAfford)) {
+		return undefined;
+	}
+
 	return {
 		cost: tokenCostResult.cost,
-		canAfford: player.tokens >= tokenCostResult.cost
+		canAfford
 	};
 }
 

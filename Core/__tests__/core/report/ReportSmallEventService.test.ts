@@ -33,6 +33,10 @@ import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { LockKey } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	PlayerMissionsInfo, PlayerMissionsInfos
+} from "../../../src/core/database/game/models/PlayerMissionsInfo";
+import { ONBOARDING_MISSIONS } from "../../../../Lib/src/constants/OnboardingConstants";
 
 const context = { keycloakId: "traveller" } as PacketContext;
 const activeObjects = {} as PlayerActiveObjects;
@@ -104,7 +108,19 @@ beforeEach(() => {
 	}) as unknown as ReturnType<typeof PlayerSmallEvents.createPlayerSmallEvent>); // Only the save of the new record is used
 	vi.spyOn(PacketUtils, "pushInternalError").mockReturnValue(undefined);
 	vi.mocked(withLockedPlayerAndMissionsSafe).mockImplementation((_player, _label, body) => body(lockedPlayer));
+	atCampaignPosition(0);
 });
+
+/**
+ * Put the player on a campaign position, 0 once the whole campaign is completed
+ */
+function atCampaignPosition(campaignProgression: number): void {
+	vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({ campaignProgression } as PlayerMissionsInfo);
+}
+
+function positionOf(missionId: typeof ONBOARDING_MISSIONS[number]): number {
+	return ONBOARDING_MISSIONS.indexOf(missionId) + 1;
+}
 
 afterEach(() => {
 	vi.useRealTimers();
@@ -196,6 +212,50 @@ describe("executeSmallEvent", () => {
 		expect(PacketUtils.pushInternalError).toHaveBeenCalledWith(response, "Small event broken doesn't export its functions");
 		expect(funcs.get("fine")?.canBeExecuted).toHaveBeenCalledWith(player, activeObjects);
 		expect(executed("fine")).toBe(true);
+	});
+
+	describe("onboarding", () => {
+		it("keeps the small events of later mechanics off the road of a newcomer", async () => {
+			atCampaignPosition(positionOf("earnMoney"));
+			smallEvents({
+				bigBad: { rarity: 1 },
+				fine: { rarity: 1 }
+			});
+
+			await run();
+
+			expect(funcs.get("bigBad")?.canBeExecuted).not.toHaveBeenCalled();
+			expect(executed("fine")).toBe(true);
+		});
+
+		it("stops a newcomer who must find an item at the small event that hands one over", async () => {
+			atCampaignPosition(positionOf("findOrBuyItem"));
+			smallEvents({
+				findItem: { rarity: 1 },
+				other: { rarity: 1000 }
+			});
+
+			await run();
+
+			expect(executed("findItem")).toBe(true);
+			expect(executed("other")).toBe(false);
+		});
+
+		it("leaves the road to chance once the teaching stop was met on the trip", async () => {
+			atCampaignPosition(positionOf("findOrBuyItem"));
+			smallEvents({
+				findItem: {
+					rarity: 1, timesMet: 1
+				},
+				other: { rarity: 1000 }
+			});
+			vi.spyOn(RandomUtils, "randInt").mockReturnValue(1001);
+
+			await run();
+
+			expect(executed("findItem")).toBe(false);
+			expect(executed("other")).toBe(true);
+		});
 	});
 
 	describe("weighted draw", () => {

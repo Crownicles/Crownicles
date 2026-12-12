@@ -14,6 +14,12 @@ import { crowniclesInstance } from "../../app";
 import { InventorySlots } from "../database/game/models/InventorySlot";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import {
+	PlayerMissionsInfo, PlayerMissionsInfos
+} from "../database/game/models/PlayerMissionsInfo";
+import {
+	hiddenSmallEvents, teachingSmallEvent
+} from "../onboarding/OnboardingSmallEvents";
 
 /**
  * Small event eligibility result
@@ -52,9 +58,10 @@ async function checkSmallEventEligibility(
  */
 async function getEligibleSmallEvents(
 	player: Player,
-	execution: SmallEventExecutionContext
+	execution: SmallEventExecutionContext,
+	hidden: readonly string[]
 ): Promise<SmallEventEligibility[]> {
-	const keys = SmallEventDataController.instance.getKeys();
+	const keys = SmallEventDataController.instance.getKeys().filter(key => !hidden.includes(key));
 	const eligibleEvents: SmallEventEligibility[] = [];
 
 	for (const key of keys) {
@@ -118,9 +125,10 @@ export async function findGuaranteedSmallEvent(player: Player, eligibleEvents: S
  */
 async function getRandomSmallEvent(
 	player: Player,
-	execution: SmallEventExecutionContext
+	execution: SmallEventExecutionContext,
+	hidden: readonly string[]
 ): Promise<string | null> {
-	const eligibleEvents = await getEligibleSmallEvents(player, execution);
+	const eligibleEvents = await getEligibleSmallEvents(player, execution, hidden);
 
 	if (eligibleEvents.length === 0) {
 		return null;
@@ -206,6 +214,21 @@ export function getSmallEventToForce(player: Player, forced: string | null, curr
 }
 
 /**
+ * During the first campaign missions, the stop that teaches the current mission comes once per trip
+ */
+async function teachingStop(
+	player: Player,
+	missionInfo: PlayerMissionsInfo,
+	execution: SmallEventExecutionContext
+): Promise<string | null> {
+	const key = teachingSmallEvent(missionInfo, execution.playerActiveObjects);
+	if (!key || await PlayerSmallEvents.playerSmallEventCount(player.id, key) > 0) {
+		return null;
+	}
+	return await checkSmallEventEligibility(key, player, execution) ? key : null;
+}
+
+/**
  * Executes a small event
  */
 export async function executeSmallEvent(
@@ -220,8 +243,12 @@ export async function executeSmallEvent(
 		playerActiveObjects: await InventorySlots.getPlayerActiveObjects(player.id)
 	};
 
+	const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
+
 	// Pick a random event or use forced one
-	const event = forced ?? await getRandomSmallEvent(player, execution);
+	const event = forced
+		?? await teachingStop(player, missionInfo, execution)
+		?? await getRandomSmallEvent(player, execution, hiddenSmallEvents(missionInfo));
 
 	if (!event) {
 		PacketUtils.pushInternalError(response, "No small event can be executed", {
