@@ -33,8 +33,8 @@ import {
 	cityStayScoreFields, enterCity
 } from "./ReportCityStayScoreService";
 import {
-	onDestinationChosenUnderLock, runUnderAlterationsLock
-} from "../alterations/PlayerAlterations";
+	affectionDestinationFields, drawAffectionDestination, onAffectionDestinationChosen
+} from "./ReportAffectionDestinationService";
 
 type ChosenDestination = {
 	mapLink: MapLink;
@@ -115,7 +115,7 @@ function addDestinationResToResponse(response: CrowniclesPacket[], destination: 
 		tripDuration: destination.tripDuration,
 		...destination.isGoingBack ? { isGoingBack: true } : {},
 		...cityStayScoreFields(destination.cityStayScore),
-		...destination.randomDestinationAffectionId ? { randomDestinationAffectionId: destination.randomDestinationAffectionId } : {}
+		...affectionDestinationFields(destination.randomDestinationAffectionId)
 	}));
 }
 
@@ -155,26 +155,6 @@ async function automaticChooseDestination(player: Player, response: CrowniclesPa
 		cityStayScore,
 		randomDestinationAffectionId
 	});
-}
-
-/**
- * A player whose affection draws the destination at random goes to one of the destinations without choosing, then the
- * affection has played
- */
-async function chooseRandomDestinationOfAffection(
-	player: Player,
-	response: CrowniclesPacket[],
-	choice: Required<Pick<AutomaticDestinationChoice, "destinationMaps" | "randomDestinationAffectionId">> & Pick<AutomaticDestinationChoice, "cityStayScore">
-): Promise<void> {
-	await automaticChooseDestination(player, response, {
-		...choice,
-		forcedLink: null,
-		destinationMaps: [RandomUtils.crowniclesRandom.pick(choice.destinationMaps)]
-	});
-	await runUnderAlterationsLock(player, lockedPlayer => onDestinationChosenUnderLock(lockedPlayer, {
-		response,
-		notify: true
-	}));
 }
 
 /**
@@ -283,13 +263,18 @@ function sendDestinationCollector(
 }
 
 /**
+ * Whether the player stands on a city map location without being forcibly teleported
+ */
+function standsInCityUnforced(player: Player, forcedLink: MapLink | null): boolean {
+	return !forcedLink && Boolean(CityDataController.instance.getCityByMapId(player.getDestinationId()!));
+}
+
+/**
  * Whether the player can defer the destination choice and stay in the city.
  * Only possible when standing on a city map location and not forcibly teleported.
  */
 export function canStayInCity(player: Player, forcedLink: MapLink | null, allowStayInCity: boolean): boolean {
-	return allowStayInCity
-		&& !forcedLink
-		&& Boolean(CityDataController.instance.getCityByMapId(player.getDestinationId()!));
+	return allowStayInCity && standsInCityUnforced(player, forcedLink);
 }
 
 /**
@@ -297,9 +282,7 @@ export function canStayInCity(player: Player, forcedLink: MapLink | null, allowS
  * Only when the outcome requests it, the player is on a city and is not forcibly teleported.
  */
 export function mustForceStayInCity(player: Player, forcedLink: MapLink | null, forceStayInCity: boolean): boolean {
-	return forceStayInCity
-		&& !forcedLink
-		&& Boolean(CityDataController.instance.getCityByMapId(player.getDestinationId()!));
+	return forceStayInCity && standsInCityUnforced(player, forcedLink);
 }
 
 /**
@@ -348,13 +331,16 @@ export async function chooseDestination(
 		return;
 	}
 
-	const randomDestinationAffection = forcedLink ? null : player.getAffection();
-	if (randomDestinationAffection && player.getAffectionEffects()?.randomDestination) {
-		await chooseRandomDestinationOfAffection(player, response, {
-			destinationMaps,
+	// A player whose affection draws the destination at random goes there without choosing
+	const affectionDestination = drawAffectionDestination(player, forcedLink, destinationMaps);
+	if (affectionDestination) {
+		await automaticChooseDestination(player, response, {
+			forcedLink: null,
+			destinationMaps: [affectionDestination.mapId],
 			cityStayScore,
-			randomDestinationAffectionId: randomDestinationAffection.id
+			randomDestinationAffectionId: affectionDestination.affectionId
 		});
+		await onAffectionDestinationChosen(player, response);
 		return;
 	}
 
