@@ -3793,7 +3793,7 @@
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'aviez jamais quitté votre village quand une lettre du roi est arrivée, vous invitant à son château. Aux Portes, le garde la déplie : la pluie de la route a effacé votre nom, et il ne laisse pas passer un inconnu. La jeune femme qui accueille les nouveaux venus s'approche.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'aviez jamais quitté votre village quand une lettre du roi est arrivée, vous invitant à son château. Aux Portes, vous montrez la lettre au garde, mais vous l'avez tant relue sous la pluie que votre nom s'est effacé. Le garde ne laisse pas passer un inconnu. La jeune femme qui accueille les nouveaux venus s'approche.",
     "possibilities": {
       "showEnvelope": {
         "text": "Montrer l'enveloppe.",
