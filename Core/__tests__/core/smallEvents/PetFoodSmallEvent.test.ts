@@ -27,7 +27,7 @@ import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { withLockedPlayerAndMissionsSafe } from "../../../src/core/utils/withLockedPlayerAndMissionsSafe";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import {
-	asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, SmallEventRun, TEST_NOW, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, SmallEventRun, TEST_NOW, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -370,5 +370,12 @@ describe("pet food small event", () => {
 			expect(hatingPet.lovePoints).toBe(0);
 			expect(hatingPet.save).toHaveBeenCalled();
 		});
+	});
+
+	it.each(AFFECTION_CASES)("masks the choices only during an affection that masks the choices (%s)", async (_id, affection) => {
+		mockPetEntity();
+		const run = await findFood(afflict(player, affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

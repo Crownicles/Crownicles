@@ -98,7 +98,9 @@ import {
 import { MapLink } from "../../../src/data/MapLink";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { asPlayer } from "../ModelStubs";
-import { AlterationConstants } from "../../../../Lib/src/constants/AlterationConstants";
+import {
+	ALTERATION_SLOTS, AlterationConstants
+} from "../../../../Lib/src/constants/AlterationConstants";
 import { EventTraces } from "../../../src/data/events/EventTraces";
 import { Effect } from "../../../../Lib/src/types/Effect";
 
@@ -251,6 +253,18 @@ describe("doRandomBigEvent", () => {
 
 		expect(guardEvent.getIntroVariant).toHaveBeenCalledWith(row);
 		expect(doubles.collectors[0].reactionCollector).toEqual(new ReactionCollectorBigEvent(20, [{ name: "skip" }], "newRecruit"));
+	});
+
+	it.each([
+		["none", null],
+		...Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).map((affection): [string, Effect] => [affection.id, affection])
+	])("should mask the choices only during an affection that masks them (%s)", async (_id, affection) => {
+		row.getAffection = (): Effect | null => affection;
+
+		await startBigEvent(event);
+
+		expect(doubles.collectors[0].reactionCollector)
+			.toEqual(new ReactionCollectorBigEvent(5, [{ name: "north" }, { name: "end" }], undefined, affection?.effects.masksChoices === true));
 	});
 
 	it("should report a destination without big event and leave the player travelling", async () => {

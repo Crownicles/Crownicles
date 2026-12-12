@@ -21,7 +21,7 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { ReactionCollectorBadPetReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorBadPetSmallEvent";
 import { SmallEventBadPetPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventBadPetPacket";
 import {
-	asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, react, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, asPlayer, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, react, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -542,5 +542,11 @@ describe("Moltiar, the bad pet small event", () => {
 			expect(chance).toBeCloseTo(0.525);
 			expect(loveLost).toBe(LOVE_LOST.ENERGIZE.FAIL_MAX - 1);
 		});
+	});
+
+	it.each(AFFECTION_CASES)("masks the actions only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(player, affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

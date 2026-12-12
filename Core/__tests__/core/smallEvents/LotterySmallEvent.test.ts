@@ -15,7 +15,7 @@ import {
 	SmallEventLotteryLosePacket, SmallEventLotteryNoAnswerPacket, SmallEventLotteryPoorPacket, SmallEventLotteryWinPacket
 } from "../../../../Lib/src/packets/smallEvents/SmallEventLotteryPacket";
 import {
-	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -224,5 +224,11 @@ describe("lottery small event", () => {
 		});
 		expect(player.money).toBe(1000);
 		expect(player.experience).toBe(0);
+	});
+
+	it.each(AFFECTION_CASES)("masks the rewards only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(createTestPlayer(), affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

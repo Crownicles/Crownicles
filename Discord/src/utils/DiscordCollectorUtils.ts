@@ -279,6 +279,9 @@ export abstract class DiscordCollectorUtils {
 				accept?: number;
 				refuse?: number;
 			};
+
+			// The accept button is greyed out: Core only offers to refuse
+			acceptDisabled?: boolean;
 		}
 	): Promise<ReactionCollectorReturnTypeOrNull> {
 		const emojis = {
@@ -304,7 +307,8 @@ export abstract class DiscordCollectorUtils {
 		const buttonAccept = new ButtonBuilder()
 			.setEmoji(parseEmoji(emojis.accept)!)
 			.setCustomId(acceptCustomId)
-			.setStyle(ButtonStyle.Secondary);
+			.setStyle(ButtonStyle.Secondary)
+			.setDisabled(options?.acceptDisabled ?? false);
 		row.addComponents(buttonAccept);
 
 		const buttonRefuse = new ButtonBuilder()

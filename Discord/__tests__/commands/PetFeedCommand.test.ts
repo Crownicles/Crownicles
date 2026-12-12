@@ -12,7 +12,9 @@ vi.mock("../../src/utils/PacketUtils", () => ({
 import "../../src/packetHandlers/handlers/ReactionCollectorHandlers";
 import "../../src/packetHandlers/handlers/commands/pet/PetFeedPacketHandlers";
 import { PacketUtils } from "../../src/utils/PacketUtils";
-import { CommandPetFeedSuccessPacket } from "../../../Lib/src/packets/commands/CommandPetFeedPacket";
+import {
+	CommandPetFeedRationEatenOutcome, CommandPetFeedRationEatenPacket, CommandPetFeedSuccessPacket
+} from "../../../Lib/src/packets/commands/CommandPetFeedPacket";
 import { ReactionCollectorPetFeedWithGuild } from "../../../Lib/src/packets/interaction/ReactionCollectorPetFeedWithGuild";
 import { ReactionCollectorPetFeedWithoutGuild } from "../../../Lib/src/packets/interaction/ReactionCollectorPetFeedWithoutGuild";
 import { ReactionCollectorReactPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorPacket";
@@ -116,5 +118,35 @@ describe("pet feed result", () => {
 		await dispatch(reaction.context, makePacket(CommandPetFeedSuccessPacket, { result } as CommandPetFeedSuccessPacket));
 
 		expect(embedsOf(singleMessage(click))[0].description).toContain(expected);
+	});
+});
+
+describe("ration eaten by the hungry owner", () => {
+	it.each([
+		[CommandPetFeedRationEatenOutcome.SICK, PetFood.MEAT, "la viande", "Malade"],
+		[CommandPetFeedRationEatenOutcome.SICK, PetFood.SALAD, "la salade", "Malade"],
+		[CommandPetFeedRationEatenOutcome.HUNGER_CURED, PetFood.ULTIMATE, "douce chaleur", null],
+		[CommandPetFeedRationEatenOutcome.STILL_HUNGRY, PetFood.ULTIMATE, "en réclame encore", null],
+		[CommandPetFeedRationEatenOutcome.SPAT_OUT, PetFood.CANDY, "la recrachez", null]
+	])("tells the scene of the %s outcome of the %s, then the affection it gave", async (outcome, food, scene, affectionName) => {
+		const interaction = await openGuildFeed();
+		const click = fakeClick(interaction.user, "0");
+		await clickOn(interaction.collectors[0], click);
+		const [reaction] = sentPackets(ReactionCollectorReactPacket);
+
+		await dispatch(reaction.context, makePacket(CommandPetFeedRationEatenPacket, {
+			pet: PET,
+			food,
+			outcome,
+			...affectionName ? { affectionId: "sick" } : {}
+		}));
+
+		const description = embedsOf(singleMessage(click))[0].description ?? "";
+		expect(description).toContain(scene);
+		expect(description).toContain("Rex");
+		expect(description.includes("Vous voilà")).toBe(affectionName !== null);
+		if (affectionName) {
+			expect(description).toContain(affectionName);
+		}
 	});
 });

@@ -8,10 +8,14 @@ import { ReactionCollectorInstance } from "../../../src/core/utils/ReactionsColl
 import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import {
+	ReactionCollectorCreationPacket, ReactionCollectorMaskableChoicesData
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
 import type { EditValueParameters } from "../../../src/core/database/game/EditValueParameters";
 import { asPlayer } from "../ModelStubs";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
 
 /**
  * Shared harness of the small event tests (#5165): a player fixture whose value mutators update its state like the
@@ -99,6 +103,22 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 }
 
 export { asPlayer };
+
+/**
+ * No affection, then every affection, with its identifier: the cases of the tests that check what each one changes in a small event
+ */
+export const AFFECTION_CASES: [string, Effect | null][] = [
+	["none", null],
+	...Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).map((affection): [string, Effect] => [affection.id, affection])
+];
+
+/**
+ * Give the player the affection, which lasts during the whole test
+ */
+export function afflict<T extends TestPlayer>(player: T, affection: Effect | null): T {
+	player.getAffection = (): Effect | null => affection;
+	return player;
+}
 
 /**
  * Body of the `vi.mock` factory of `withLockedPlayerAndMissionsSafe`: the critical section receives the caller's player,
@@ -214,6 +234,13 @@ export async function react(
  */
 export function reactWith(run: SmallEventRun, reactionClass: { name: string }): Promise<CrowniclesPacket[]> {
 	return react(run, reaction => reaction.type === reactionClass.name);
+}
+
+/**
+ * Whether the collector of the run tells the front-end to hide the labels of its choices
+ */
+export function areChoicesMasked(run: SmallEventRun): boolean {
+	return (requireCollector(run).creationPacket.data.data as ReactionCollectorMaskableChoicesData).choicesMasked === true;
 }
 
 /**

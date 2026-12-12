@@ -24,6 +24,7 @@ import { Effect } from "../../../../Lib/src/types/Effect";
 import Player from "../database/game/models/Player";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { reportExperience } from "../onboarding/OnboardingExperience";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 const PENALTY_TYPES: SmallEventLimogesPenaltyType[] = [
 	SmallEventLimogesPenaltyType.HEALTH,
@@ -58,8 +59,8 @@ function getRandomQuestion(properties: LimogesProperties): LimogesQuestion {
 	return RandomUtils.crowniclesRandom.pick(properties.questions);
 }
 
-function createCollector(question: LimogesQuestion): ReactionCollectorLimoges {
-	return new ReactionCollectorLimoges(question.id);
+function createCollector(question: LimogesQuestion, player: Player): ReactionCollectorLimoges {
+	return new ReactionCollectorLimoges(question.id, hasAffectionFlag(player, "masksChoices"));
 }
 
 async function applyFavorableOutcome(
@@ -191,7 +192,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const properties = SmallEventDataController.instance.getById("limoges")!
 			.getProperties<LimogesProperties>();
 		const question = getRandomQuestion(properties);
-		const collector = createCollector(question);
+		const collector = createCollector(question, player);
 		const packet = new ReactionCollectorInstance(
 			collector,
 			context,

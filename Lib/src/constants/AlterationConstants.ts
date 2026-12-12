@@ -143,6 +143,11 @@ export abstract class AlterationConstants {
 	static readonly DRUNK_RANDOM_CHOICE_CHANCE = 1 / 3;
 
 	/**
+	 * Chance that the ultimate soup of their pet eaten by a hungry character cures the hunger
+	 */
+	static readonly HUNGRY_ULTIMATE_FOOD_CURE_CHANCE = 1 / 5;
+
+	/**
 	 * When a second affection arrives, the longest one stays, extended by this ratio of the other one
 	 */
 	static readonly SECOND_AFFECTION_EXTENSION_RATIO = 0.5;

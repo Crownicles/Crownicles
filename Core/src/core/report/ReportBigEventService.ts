@@ -57,6 +57,7 @@ import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
 import { notifyQuestStepOfBigEvent } from "../quests/Quests";
 import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 /**
  * The possibility of a big event the player chose, with what the outcome needs
@@ -442,7 +443,8 @@ async function doEvent(event: BigEvent, player: Player, time: number, context: P
 	const collector = new ReactionCollectorBigEvent(
 		event.id,
 		possibilities.map(possibility => ({ name: possibility[0] })),
-		await event.getIntroVariant(player)
+		await event.getIntroVariant(player),
+		hasAffectionFlag(player, "masksChoices", eventStartDate)
 	);
 
 	const endCallback: EndCallback = async (collector, response) => {

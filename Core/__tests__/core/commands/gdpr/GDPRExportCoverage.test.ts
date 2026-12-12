@@ -286,6 +286,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"affectionEndDate",
 		"affectionLastsUntilTrigger",
 		"affectionHealthLost",
+		"rationEatenAt",
 		"mapLinkId",
 		"startTravelDate",
 		"insideCity",

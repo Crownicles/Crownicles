@@ -110,6 +110,7 @@
     "priceFree": "le voyage **est gratuit**",
     "priceMoney": "le voyage **coûtera {{price, number}} {emote:unitValues.gem}**",
     "confirm": "Voulez-vous partir sur l'île ? Vous avez {emote:unitValues.energy} **{{energy, number}} / {{energyMax, number}}**.",
+    "fearful": "{emote:effects.{{affectionId}}} Rien qu'à voir le bateau tanguer, votre ventre se noue : vous n'osez pas monter à bord.",
     "endStoryAccept": "{{gainScore}} Vous acceptez et embarquez sur le bateau en direction de l'île.",
     "endStoryAcceptWithMember": "{{gainScore}} Vous acceptez et au moment d'embarquer, vous remarquez qu'un membre de votre guilde se trouve déjà sur le bateau, vous le rejoignez et partez en direction de l'île.",
     "endStoryRefuse": "Vous refusez poliment l'offre et continuez votre route.",
@@ -117,7 +118,12 @@
     "confirmedScore": "**{emote:unitValues.score} Points gagnés :** {{score, number}}\n"
   },
   "lottery": {
-    "intro": "Vous croisez le chemin d'un homme qui vous interpelle. Curieux, vous vous arrêtez. Celui-ci vous propose de participer à un jeu de hasard qu'il a créé. Vous pouvez choisir entre plusieurs niveaux de récompense.\n\n{emote:collectors.lottery.easy} Petite récompense\n{emote:collectors.lottery.medium} Moyenne récompense\n{emote:collectors.lottery.hard} Grosse récompense\n",
+    "intro": "Vous croisez le chemin d'un homme qui vous interpelle. Curieux, vous vous arrêtez. Celui-ci vous propose de participer à un jeu de hasard qu'il a créé. Vous pouvez choisir entre plusieurs niveaux de récompense.",
+    "choices": {
+      "easy": "Petite récompense",
+      "medium": "Moyenne récompense",
+      "hard": "Grosse récompense"
+    },
     "easy": {
       "success": "Vous participez et réussissez à remporter un lot que l'homme vous remet avant de partir.",
       "fail": "Vous perdez au jeu de l'homme. Cependant, la participation était gratuite. Vous décidez donc de reprendre votre route."
@@ -163,6 +169,11 @@
       "followWhispers": "Baissant soudain la voix comme pour partager un secret millénaire, il vous demande en chuchotant si vous accepteriez de suivre les murmures qui vous mèneraient jusqu'à cette ville enchantée ?",
       "dismissFountains": "Après avoir continué de dépeindre les splendeurs de cette ville pendant de longues minutes, il vous fixe avec gravité : estimez-vous que ces récits merveilleux sont surfaits ?"
     },
+    "maskedQuestions": [
+      "Il termine par une question, mais les mots se mélangent dans votre tête et vous n'en saisissez pas le sens.",
+      "Il vous pose une question. Vous avez beau tendre l'oreille, ses mots vous échappent les uns après les autres.",
+      "Il attend votre réponse à une question que vous n'avez pas comprise : vos idées se brouillent dès qu'il parle."
+    ],
     "recap": {
       "success": {
         "accept": "Votre enthousiasme sincère illumine le visage de l'étranger comme une lanterne dans la nuit : vous avez su embrasser l'esprit de cette cité lumineuse.",
@@ -1353,6 +1364,11 @@
       "un étranger vous aborde avec une proposition de voyage dans sa charrette vers une destination inconnue pour **{{price}}** {emote:unitValues.money}. Son assurance et son regard malicieux éveillent votre curiosité...",
       "un homme affable à la barbe hirsute vous propose un voyage dans sa charrette vers un lieu inconnu pour **{{price}}** {emote:unitValues.money}. Malgré ses paroles douces, son regard dur vous met mal à l'aise...",
       "un voyageur au passé mystérieux vous propose un voyage vers une destination inconnue pour **{{price}}** {emote:unitValues.money}. Son allure intrigante et ses promesses alléchantes suscitent votre intérêt..."
+    ],
+    "destinationHiddenByAffection": [
+      "un homme avec une charrette délabrée vous propose de vous emmener pour **{{price}}** {emote:unitValues.money}. Il nomme sa destination, mais vous êtes incapable de dire où se trouve ce lieu.",
+      "un roublard à la barbe hirsute vous offre une place dans sa charrette pour **{{price}}** {emote:unitValues.money}. Il vous indique où il va, mais le nom vous échappe aussitôt.",
+      "une charrette s'arrête à votre hauteur, et son conducteur vous propose de monter pour **{{price}}** {emote:unitValues.money}. Il vous explique où il se rend, mais vous n'arrivez pas à situer ce lieu."
     ],
     "menu": [
       "\n\n{emote:other.car} Monter dans la charrette\n{emote:other.walking} Passer votre chemin"

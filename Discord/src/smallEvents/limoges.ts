@@ -9,6 +9,7 @@ import { DiscordCollectorUtils } from "../utils/DiscordCollectorUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { StringUtils } from "../utils/StringUtils";
 import { SmallEventLimogesPacket } from "../../../Lib/src/packets/smallEvents/SmallEventLimogesPacket";
+import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 
 export async function limogesCollector(context: PacketContext, packet: ReactionCollectorLimogesPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
@@ -20,7 +21,7 @@ export async function limogesCollector(context: PacketContext, packet: ReactionC
 
 	const intro = getRandomSmallEventIntro(lng);
 	const story = StringUtils.getRandomTranslation("smallEvents:limoges.stories", lng);
-	const question = i18n.t(`smallEvents:limoges.questions.${data.questionId}`, { lng });
+	const question = getChoiceLabel(i18n.t(`smallEvents:limoges.questions.${data.questionId}`, { lng }), data.choicesMasked, lng, "smallEvents:limoges.maskedQuestions");
 	const description = `${intro}${story}\n\n${question}`;
 
 	const embed = new CrowniclesSmallEventEmbed(

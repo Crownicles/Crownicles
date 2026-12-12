@@ -2800,6 +2800,13 @@
     },
     "exits": {
       "tokens": "Avancer avec des jetons"
-    }
+    },
+    "maskedChoices": [
+      "Vos idées se brouillent.",
+      "Les mots se mélangent.",
+      "Impossible de fixer votre attention.",
+      "Tout tourne un peu trop.",
+      "Votre esprit s'embrouille."
+    ]
   }
 }

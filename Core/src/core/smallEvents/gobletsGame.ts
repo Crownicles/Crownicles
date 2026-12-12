@@ -28,6 +28,7 @@ import {
 } from "../utils/ItemUtils";
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 /**
  * Get strategy config based on the chosen strategy
@@ -172,7 +173,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 	executeSmallEvent: (player, {
 		response, context
 	}) => {
-		const collector = new ReactionCollectorGobletsGame();
+		const collector = new ReactionCollectorGobletsGame(hasAffectionFlag(player, "masksChoices"));
 
 		const endCallback: EndCallback = async (collector, response) => {
 			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.GOBLET_CHOOSE);
