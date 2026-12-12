@@ -1,6 +1,16 @@
 {
   "possibilities": {
-    "keepPackage": {
+    "standGround": {
+      "outcomes": {
+        "0": {
+          "money": 100
+        },
+        "1": {
+          "money": 100
+        }
+      }
+    },
+    "tameGoose": {
       "outcomes": {
         "0": {
           "randomItem": {
@@ -22,17 +32,7 @@
         }
       }
     },
-    "lookInside": {
-      "outcomes": {
-        "0": {
-          "money": 100
-        },
-        "1": {
-          "money": 100
-        }
-      }
-    },
-    "followHer": {
+    "hideBehind": {
       "outcomes": {
         "0": {
           "randomItem": {

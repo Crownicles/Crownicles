@@ -1123,12 +1123,12 @@ export const CrowniclesIcons: {
 		},
 		61: {
 			end: {
-				0: "🦯",
-				1: "⏳"
+				0: "😶",
+				1: "🚶"
 			},
-			followHer: "👣",
-			keepPackage: "🤲",
-			lookInside: "👀"
+			hideBehind: "🙈",
+			standGround: "🛡️",
+			tameGoose: "🍞"
 		},
 		62: {
 			deny: "✖️",
