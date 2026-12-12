@@ -4,8 +4,10 @@ import {
 import {
 	CommandReportEquipmentChangedRes,
 	CommandReportPacketReq,
+	CommandReportSetOffPacketReq,
 	CommandReportStayInCity,
-	CommandReportUseTokensPacketReq
+	CommandReportUseTokensPacketReq,
+	CommandReportWakeUpPacketReq
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { Player } from "../../core/database/game/models/Player";
 import { Maps } from "../../core/maps/Maps";
@@ -80,6 +82,9 @@ import {
 	validateUseTokensRequest
 } from "../../core/report/ReportTokenService";
 import { openTokenMerchant } from "../../core/report/ReportTokenMerchantService";
+import {
+	handleSetOff, handleWakeUp
+} from "../../core/report/ReportActivityExitService";
 import { getAvailableCityServices } from "../../core/report/ReportCityServiceAvailability";
 import { USE_TOKENS_VALIDATION_REASONS } from "../../core/report/ReportValidationConstants";
 import {
@@ -344,6 +349,38 @@ export default class ReportCommand {
 		}
 
 		createUseTokensCollector(player, validation.tokenCost, context, response);
+	}
+
+	/**
+	 * Wake up before the end of the sleep, from the report or from the refusal of a command
+	 */
+	@commandRequires(CommandReportWakeUpPacketReq, {
+		notBlocked: true,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
+		whereAllowed: CommandUtils.WHERE.EVERYWHERE
+	})
+	static async wakeUp(
+		response: CrowniclesPacket[],
+		player: Player,
+		_packet: CommandReportWakeUpPacketReq
+	): Promise<void> {
+		await handleWakeUp(player, response);
+	}
+
+	/**
+	 * Set off again on sore feet, from the report or from the refusal of a command
+	 */
+	@commandRequires(CommandReportSetOffPacketReq, {
+		notBlocked: true,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
+		whereAllowed: CommandUtils.WHERE.EVERYWHERE
+	})
+	static async setOff(
+		response: CrowniclesPacket[],
+		player: Player,
+		_packet: CommandReportSetOffPacketReq
+	): Promise<void> {
+		await handleSetOff(player, response);
 	}
 }
 

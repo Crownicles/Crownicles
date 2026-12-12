@@ -24,7 +24,7 @@ import { DiscordCache } from "../../../src/bot/DiscordCache";
 import { PacketUtils } from "../../../src/utils/PacketUtils";
 import { reportTravelSummary } from "../../../src/commands/player/report/travel/TravelSummary";
 import {
-	CommandReportTravelSummaryRes, CommandReportUseTokensPacketReq
+	CommandReportSetOffPacketReq, CommandReportTravelSummaryRes, CommandReportUseTokensPacketReq, CommandReportWakeUpPacketReq
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
@@ -146,5 +146,90 @@ describe("reportTravelSummary", () => {
 
 		const affectionField = shownEmbed?.toJSON().fields?.find(field => field.name === "Affection :");
 		expect(affectionField?.value).toContain(expected);
+	});
+
+	type ShownSummary = {
+		fields: { name: string; value: string }[];
+		buttons: { custom_id: string; label: string; disabled?: boolean }[];
+	};
+
+	async function showSummary(packet: Partial<CommandReportTravelSummaryRes>, collectors: ReactionCollector[] = []): Promise<ShownSummary> {
+		const shown: ShownSummary = {
+			fields: [],
+			buttons: []
+		};
+		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
+			userLanguage: "fr",
+			user,
+			editReply: (payload: {
+				embeds: { toJSON: () => { fields?: ShownSummary["fields"] } }[];
+				components?: { toJSON: () => { components: ShownSummary["buttons"] } }[];
+			}): Promise<unknown> => {
+				shown.fields = payload.embeds[0].toJSON().fields ?? [];
+				shown.buttons = payload.components?.[0].toJSON().components ?? [];
+				return Promise.resolve(fakeCollectorMessage(collectors));
+			}
+		} as never);
+		await reportTravelSummary({
+			...travelSummaryWithTokens(),
+			tokens: undefined,
+			...packet
+		} as CommandReportTravelSummaryRes, context);
+		return shown;
+	}
+
+	it("offers a sleeping player to wake up, telling the tiredness it gives, and asks Core on the click", async () => {
+		const collectors: ReactionCollector[] = [];
+		const shown = await showSummary({ wakeUp: { tiredDuration: 4 * 60 * 60_000 } }, collectors);
+
+		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "wakeUp", label: "Se réveiller" })]);
+		expect(shown.fields.find(field => field.name === "Reprendre la route :")?.value).toContain("Fatigué");
+
+		collectors[0].emit("collect", {
+			user,
+			customId: "wakeUp",
+			createdTimestamp: Date.now(),
+			update: (): Promise<void> => Promise.resolve(),
+			followUp: (): Promise<void> => Promise.reject(new Error("no reply")),
+			message: { edit: vi.fn().mockResolvedValue(undefined) }
+		}, user);
+		await wait(0);
+
+		expect(vi.mocked(PacketUtils.sendPacketToBackend).mock.calls[0][1]).toBeInstanceOf(CommandReportWakeUpPacketReq);
+	});
+
+	it("shows the cost of setting off on sore feet on its button, and asks Core on the click", async () => {
+		const collectors: ReactionCollector[] = [];
+		const shown = await showSummary({
+			setOff: {
+				healthCost: 45, canSetOff: true
+			}
+		}, collectors);
+
+		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "setOff", label: "Repartir : 45 PV" })]);
+		expect(shown.buttons[0].disabled).toBeFalsy();
+
+		collectors[0].emit("collect", {
+			user,
+			customId: "setOff",
+			createdTimestamp: Date.now(),
+			update: (): Promise<void> => Promise.resolve(),
+			followUp: (): Promise<void> => Promise.reject(new Error("no reply")),
+			message: { edit: vi.fn().mockResolvedValue(undefined) }
+		}, user);
+		await wait(0);
+
+		expect(vi.mocked(PacketUtils.sendPacketToBackend).mock.calls[0][1]).toBeInstanceOf(CommandReportSetOffPacketReq);
+	});
+
+	it("greys the set off button out with its reason when it would kill the player", async () => {
+		const shown = await showSummary({
+			setOff: {
+				healthCost: 45, canSetOff: false
+			}
+		});
+
+		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "setOff", label: "Repartir : trop peu de vie", disabled: true })]);
+		expect(shown.fields.find(field => field.name === "Reprendre la route :")?.value).toContain("pas assez de vie");
 	});
 });

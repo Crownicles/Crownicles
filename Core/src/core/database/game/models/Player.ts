@@ -88,6 +88,7 @@ import {
 import {
 	AffectionEffects, AffectionSoftening
 } from "../../../../../../Lib/src/types/AlterationTypes";
+import { ACTIVITY_EXITS } from "../../../../../../Lib/src/constants/AlterationConstants";
 import { PlayerHealthAffectedPacket } from "../../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { BlessingManager } from "../../../blessings/BlessingManager";
 import { Homes } from "./Home";
@@ -846,6 +847,16 @@ export class Player extends Model {
 	}
 
 	/**
+	 * Whether a time potion can be drunk during the current activity: always without one, otherwise only when the
+	 * activity can be shortened this way (never while asleep)
+	 * @param date
+	 */
+	public canShortenActivityWithTimePotion(date = new Date()): boolean {
+		const activity = this.getActivity(date);
+		return activity === Effect.NO_EFFECT || activity.allowsExit(ACTIVITY_EXITS.TIME_POTION);
+	}
+
+	/**
 	 * The affection of the player while it lasts: its duration, and at least until its trigger (the end of the next
 	 * event or the next choice of a destination). Null otherwise
 	 * @param date
@@ -888,7 +899,7 @@ export class Player extends Model {
 	 * The affection of the player changing their health now, with what it does once the equipped weapon softened it
 	 * @param weaponEnchantmentId - The enchantment of the equipped weapon
 	 */
-	private getAffectionOfHealthChange(weaponEnchantmentId: string | null): AffectionOfHealthChange | null {
+	public getAffectionOfHealthChange(weaponEnchantmentId: string | null): AffectionOfHealthChange | null {
 		const affection = this.getAffection();
 		return affection
 			? {

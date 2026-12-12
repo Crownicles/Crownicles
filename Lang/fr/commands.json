@@ -1642,7 +1642,23 @@
     "randomMap_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heure**.",
     "randomMap_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heures**.",
     "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
-    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**."
+    "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
+    "activityExitsTitle": "Reprendre la route :",
+    "wakeUpButton": "Se réveiller",
+    "wakeUpHint": "{emote:effects.tired} Vous pouvez vous réveiller dès maintenant, mais vous serez **$t(models:alterations.names.tired)** pendant au moins {{time}}.",
+    "wakeUpTitle": "{{pseudo}}, vous vous levez",
+    "wakeUpDescription": "{emote:effects.tired} Vous vous forcez à vous lever et reprenez la route, les paupières lourdes.",
+    "wakeUpRefused": "Vous ne dormez plus : vous pouvez déjà reprendre la route.",
+    "setOffButton": "Repartir : {{health}} PV",
+    "setOffButtonTooWeak": "Repartir : trop peu de vie",
+    "setOffHint": "{emote:effects.slow} Vous pouvez repartir dès maintenant : marcher jusqu'à destination sur vos pieds douloureux vous coûtera **{{health, number}}** {emote:unitValues.health}, et vous serez **$t(models:alterations.names.slow)** tant que la douleur durera.",
+    "setOffHintTooWeak": "{emote:effects.slow} Marcher jusqu'à destination sur vos pieds douloureux vous coûterait **{{health, number}}** {emote:unitValues.health} : vous n'avez pas assez de vie pour repartir maintenant.",
+    "setOffTitle": "{{pseudo}}, vous repartez",
+    "setOffDescription": "{emote:effects.slow} Vous serrez les dents et reprenez la route en boitant. {emote:unitValues.lostHealth} Vie perdue : **{{health, number}}**",
+    "setOffRefused": {
+      "notSoreFeet": "Vos pieds ne vous font plus souffrir : vous pouvez déjà reprendre la route.",
+      "notEnoughHealth": "Vous n'avez plus assez de vie pour marcher jusqu'à destination sur vos pieds douloureux : il vous faudrait plus de **{{health, number}}** {emote:unitValues.health}."
+    }
   },
   "update": {
     "description": "La version actuelle du noyau du bot est la **{{coreVersion}}**. Celle du module Discord est la **{{discordModuleVersion}}**.\n\nToutes les informations concernant les mises à jour sont disponibles ici :\nhttps://guide.crownicles.com/lore/historique-des-mises-a-jour",

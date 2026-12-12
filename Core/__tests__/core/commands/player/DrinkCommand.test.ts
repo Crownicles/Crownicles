@@ -21,7 +21,11 @@ describe("DrinkCommand", () => {
 	const player = {
 		id: 42,
 		keycloakId: "player-keycloak-id",
-		insideCity: false
+		insideCity: false,
+		asleep: false,
+		canShortenActivityWithTimePotion(): boolean {
+			return !this.asleep;
+		}
 	};
 	const timePotionSlot = {
 		itemId: 1,
@@ -49,6 +53,7 @@ describe("DrinkCommand", () => {
 		vi.mocked(InventorySlots.getOfPlayer).mockResolvedValue([timePotionSlot as never]);
 		vi.mocked(toItemWithDetails).mockReturnValue({ id: 1 } as never);
 		player.insideCity = false;
+		player.asleep = false;
 	});
 
 	async function executeCommand(): Promise<unknown[]> {
@@ -65,6 +70,14 @@ describe("DrinkCommand", () => {
 
 	it("hides time potions while the player is inside a city", async () => {
 		player.insideCity = true;
+
+		const response = await executeCommand();
+
+		expect(response[0]?.constructor.name).toBe("CommandDrinkNoAvailablePotion");
+	});
+
+	it("hides time potions during an activity they cannot shorten: nobody drinks while asleep", async () => {
+		player.asleep = true;
 
 		const response = await executeCommand();
 

@@ -46,6 +46,10 @@ import {
 	CommandReportUpgradeItemRes,
 	CommandReportUseTokensAcceptPacketRes,
 	CommandReportUseTokensRefusePacketRes,
+	CommandReportWakeUpRes,
+	CommandReportWakeUpRefusedRes,
+	CommandReportSetOffRes,
+	CommandReportSetOffRefusedRes,
 	CommandReportTokenMerchantBoughtRes,
 	CommandReportTokenMerchantTooMuchRes,
 	CommandReportTokenMerchantFullRes,
@@ -94,6 +98,12 @@ import {
 	handleUseTokensAccept,
 	handleUseTokensRefuse
 } from "../../../../commands/player/report/useTokens/UseTokensHandlers";
+import {
+	handleSetOff,
+	handleSetOffRefused,
+	handleWakeUp,
+	handleWakeUpRefused
+} from "../../../../commands/player/report/activityExits/ActivityExitHandlers";
 import {
 	handleTokenMerchantBought,
 	handleTokenMerchantCannotAfford,
@@ -262,6 +272,26 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportUseTokensRefusePacketRes)
 	async reportUseTokensRefuseRes(context: PacketContext, _packet: CommandReportUseTokensRefusePacketRes): Promise<void> {
 		await handleUseTokensRefuse(context);
+	}
+
+	@packetHandler(CommandReportWakeUpRes)
+	async reportWakeUpRes(context: PacketContext, packet: CommandReportWakeUpRes): Promise<void> {
+		await handleWakeUp(packet, context);
+	}
+
+	@packetHandler(CommandReportWakeUpRefusedRes)
+	async reportWakeUpRefusedRes(context: PacketContext, _packet: CommandReportWakeUpRefusedRes): Promise<void> {
+		await handleWakeUpRefused(context);
+	}
+
+	@packetHandler(CommandReportSetOffRes)
+	async reportSetOffRes(context: PacketContext, packet: CommandReportSetOffRes): Promise<void> {
+		await handleSetOff(packet, context);
+	}
+
+	@packetHandler(CommandReportSetOffRefusedRes)
+	async reportSetOffRefusedRes(context: PacketContext, packet: CommandReportSetOffRefusedRes): Promise<void> {
+		await handleSetOffRefused(packet, context);
 	}
 
 	@packetHandler(CommandReportTokenMerchantBoughtRes)

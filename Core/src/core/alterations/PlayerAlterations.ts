@@ -7,6 +7,7 @@ import {
 	AffectionMinimumDurationTrigger,
 	ALTERATION_END_CAUSES,
 	ALTERATION_SLOTS,
+	AlterationConstants,
 	AlterationEndCause,
 	AlterationRemedy,
 	COOKED_REMEDIES,
@@ -149,8 +150,8 @@ async function clearActivityUnderLock(player: Locked<Player>, request: Alteratio
 }
 
 /**
- * Empty the affection slot of the player, without saving it nor telling it: only the exit point and the test commands
- * resetting a player do it
+ * Empty the affection slot of the player, without saving it nor telling it: only the exit point, the sleep taking the
+ * place of the tiredness and the test commands resetting a player do it
  * @param player
  */
 export function emptyAffectionSlot(player: Player): void {
@@ -485,6 +486,24 @@ export async function applyAffectionUnderLock(player: Locked<Player>, affection:
 		await TravelTime.applyEffect(player, Effect.SLEEPING, sleep.minutes, date, context.reason);
 	}
 	return arrival.affection;
+}
+
+/**
+ * A tired character falling asleep sleeps off their tiredness: the tiredness ends (replaced by the sleep, without
+ * telling it), and the sleep lasts its remaining time plus the sleep asked, at least the minimum extra sleep. Getting
+ * woken up again then costs a longer tiredness
+ * @param player
+ * @param sleepMinutes - The sleep asked
+ * @param date
+ * @returns the minutes the character sleeps
+ */
+export function sleepOffTiredness(player: Player, sleepMinutes: number, date: Date): number {
+	if (player.getAffection(date) !== Effect.TIRED) {
+		return sleepMinutes;
+	}
+	const tiredMinutes = Math.ceil(millisecondsToMinutes(player.affectionRemainingTime(date)));
+	emptyAffectionSlot(player);
+	return tiredMinutes + Math.max(sleepMinutes, AlterationConstants.TIRED_MINIMUM_EXTRA_SLEEP_MINUTES);
 }
 
 /**

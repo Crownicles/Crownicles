@@ -241,6 +241,34 @@ describe("alteration events", () => {
 		expect(embed.description).toContain("**Malade**");
 	});
 
+	it("tells a forced wake as such, with the health of the time slept and the tiredness it left", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "sleeping",
+			cause: ALTERATION_END_CAUSES.FORCED_WAKE,
+			healthRecovered: 3,
+			remainingAffectionId: "tired"
+		}));
+
+		expect(embed.description).toContain("avant la fin de votre sommeil");
+		expect(embed.description).not.toContain("reposé");
+		expect(embed.description).toContain("Vie récupérée : **3**");
+		expect(embed.description).toContain("**Fatigué**");
+	});
+
+	it("tells the part of a fusion a partial cure left", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "feverish",
+			cause: ALTERATION_END_CAUSES.MEAL,
+			remainingAffectionId: "sick"
+		}));
+
+		expect(embed.description).toContain("Votre fièvre est tombée");
+		expect(embed.description).toContain("Un bon repas");
+		expect(embed.description).toContain("**Malade**");
+	});
+
 	it.each([
 		[{
 			affectionId: "hurt", nominal: -10, affected: -15

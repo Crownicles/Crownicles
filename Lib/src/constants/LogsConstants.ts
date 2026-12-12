@@ -88,7 +88,13 @@ export enum NumberChangeReason {
 	SLEEP,
 
 	// Spread health loss of an affection
-	AFFECTION
+	AFFECTION,
+
+	// Waking up before the end of the sleep
+	FORCED_WAKE,
+
+	// Setting off again on sore feet
+	SET_OFF
 }
 
 export enum ShopItemType {

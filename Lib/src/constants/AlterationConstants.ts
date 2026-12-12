@@ -102,6 +102,19 @@ export const ALTERATION_END_CAUSES = {
 export type AlterationEndCause = typeof ALTERATION_END_CAUSES[keyof typeof ALTERATION_END_CAUSES];
 
 /**
+ * Why setting off again on sore feet is refused
+ */
+export const SET_OFF_REFUSALS = {
+	// The feet no longer hurt: the activity ended or changed
+	NOT_SORE_FEET: "notSoreFeet",
+
+	// The health of the player does not exceed the cost: setting off never kills
+	NOT_ENOUGH_HEALTH: "notEnoughHealth"
+} as const;
+
+export type SetOffRefusal = typeof SET_OFF_REFUSALS[keyof typeof SET_OFF_REFUSALS];
+
+/**
  * Until when an affection lasts at least, besides its duration
  */
 export const AFFECTION_MINIMUM_DURATION_TRIGGERS = {

@@ -20,6 +20,12 @@ import { StringUtils } from "./StringUtils";
 const TOLD_END_CAUSES: ReadonlySet<AlterationEndCause> = new Set([...Object.values(ALTERATION_REMEDIES), ALTERATION_END_CAUSES.COOKED_REMEDY]);
 
 /**
+ * Causes of an end telling the end in their own way instead of the description of the alteration: waking up before the
+ * end of the sleep is no restful awakening
+ */
+const END_CAUSES_WITH_OWN_DESCRIPTION: ReadonlySet<AlterationEndCause> = new Set([ALTERATION_END_CAUSES.FORCED_WAKE]);
+
+/**
  * How long the affection still lasts: its remaining time, or the trigger it waits for once its time is over
  * @param affectionId
  * @param endTime - Normal end of the affection
@@ -69,7 +75,9 @@ export function formatHealthShare(share: HealthAffectionShare, lng: Language): s
  * @param lng
  */
 export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPacket, lng: Language): string {
-	const description = i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
+	const description = END_CAUSES_WITH_OWN_DESCRIPTION.has(packet.cause)
+		? i18n.t(`models:alterations.ended.causeDescriptions.${packet.cause}`, { lng })
+		: i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
 	const cause = TOLD_END_CAUSES.has(packet.cause) ? i18n.t(`models:alterations.ended.causes.${packet.cause}`, { lng }) : null;
 	return StringUtils.joinParagraphs([
 		cause ? `${description} ${cause}` : description,
