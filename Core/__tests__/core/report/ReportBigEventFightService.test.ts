@@ -126,6 +126,7 @@ function traveller(affection: Effect | null = null): Player {
 		id: 3,
 		class: 1,
 		getAffection: () => affection,
+		getAffectionInheritance: () => [],
 		affectionRemainingTime: () => 0
 	});
 }

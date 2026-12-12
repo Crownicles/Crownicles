@@ -66,6 +66,7 @@ function buildPlayer(petId: number | null = null): Player {
 		getMaxBreath: vi.fn().mockReturnValue(6),
 		getBreathRegen: vi.fn().mockReturnValue(2),
 		getAffection: vi.fn().mockReturnValue(null),
+		getAffectionInheritance: vi.fn().mockReturnValue([]),
 		affectionRemainingTime: vi.fn().mockReturnValue(0)
 	} as unknown as Player;
 }

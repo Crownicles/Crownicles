@@ -97,7 +97,12 @@ describe("cart small event", () => {
 		addScore: vi.fn().mockResolvedValue(undefined),
 		spendMoney: vi.fn(),
 		save: vi.fn().mockResolvedValue(undefined),
-		getAffection: (): Effect | null => null
+		getAffection: (): Effect | null => null,
+
+		// The effects of the affection the test gives, without any inherited from a fusion
+		getAffectionEffects(): Effect["effects"] | null {
+			return this.getAffection()?.effects ?? null;
+		}
 	};
 
 	beforeEach(() => {
