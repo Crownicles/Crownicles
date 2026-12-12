@@ -729,6 +729,32 @@ function handleSimplePetFreeFlow(
 }
 
 /**
+ * Free the pet of a player without any pet in the shelter: freeing a feisty pet costs money, which a debt at the notary
+ * freezes
+ */
+function handlePlayerPetFreeFlow(
+	response: CrowniclesPacket[],
+	player: Player,
+	playerPet: PetEntity,
+	context: PacketContext
+): void {
+	if (playerPet.isFeisty() && refuseSpendingWhileInDebt(player, response)) {
+		return;
+	}
+	const missingMoney = getMissingMoneyToFreePet(player, playerPet);
+	if (missingMoney > 0) {
+		response.push(makePacket(CommandPetFreePacketRes, {
+			foundPet: true,
+			petCanBeFreed: false,
+			missingMoney
+		}));
+		return;
+	}
+
+	handleSimplePetFreeFlow(response, player, playerPet, context);
+}
+
+/**
  * Check if the player has no pets to free
  */
 function hasNoPetsToFree(playerPet: PetEntity | null, shelterPetsCount: number): boolean {
@@ -791,19 +817,6 @@ export default class PetFreeCommand {
 			return;
 		}
 
-		if (playerPet?.isFeisty() && refuseSpendingWhileInDebt(player, response)) {
-			return;
-		}
-		const missingMoney = getMissingMoneyToFreePet(player, playerPet!);
-		if (missingMoney > 0) {
-			response.push(makePacket(CommandPetFreePacketRes, {
-				foundPet: true,
-				petCanBeFreed: false,
-				missingMoney
-			}));
-			return;
-		}
-
-		handleSimplePetFreeFlow(response, player, playerPet!, context);
+		handlePlayerPetFreeFlow(response, player, playerPet!, context);
 	}
 }
