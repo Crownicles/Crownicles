@@ -1,3 +1,7 @@
+import {
+	CookedRemedy, CookedRemedyAvailability
+} from "../constants/AlterationConstants";
+
 /**
  * Effects of an affection in the fights of the player, in attack and in defense, never in friendly fights
  */
@@ -89,4 +93,13 @@ export type HealthAffectionShare = {
 
 	// The change once the affection applied
 	affected: number;
+};
+
+/**
+ * Where the player can find a cooked remedy, with the potion of the remedy to show its name and emoji
+ */
+export type CookedRemedyLocation = {
+	remedy: CookedRemedy;
+	potionId: number;
+	availability: CookedRemedyAvailability;
 };

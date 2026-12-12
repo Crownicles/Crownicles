@@ -1,0 +1,130 @@
+import {
+	beforeEach, describe, expect, it, vi
+} from "vitest";
+import DrinkCommand from "../../../../src/commands/player/DrinkCommand";
+import { InventorySlots } from "../../../../src/core/database/game/models/InventorySlot";
+import {
+	consumePotion, toItemWithDetails
+} from "../../../../src/core/utils/ItemUtils";
+import { runUnderAlterationsLock } from "../../../../src/core/alterations/PlayerAlterations";
+import { drinkRemedyUnderLock } from "../../../../src/core/alterations/CookedRemedies";
+import {
+	Potion, PotionDataController
+} from "../../../../src/data/Potion";
+import { ItemCategory } from "../../../../../Lib/src/constants/ItemConstants";
+import { COOKED_REMEDIES } from "../../../../../Lib/src/constants/AlterationConstants";
+import { ReactionCollectorDrinkReaction } from "../../../../../Lib/src/packets/interaction/ReactionCollectorDrink";
+import { Effect } from "../../../../../Lib/src/types/Effect";
+
+type EndCallback = (collector: unknown, response: unknown[]) => Promise<void>;
+
+let endCallback: EndCallback | undefined;
+
+vi.mock("../../../../src/core/utils/CommandUtils", () => ({
+	commandRequires: () => (_target: unknown, _propertyKey: string, descriptor: PropertyDescriptor) => descriptor,
+	CommandUtils: {
+		DISALLOWED_EFFECTS: {
+			NOT_STARTED_OR_DEAD_OR_JAILED: []
+		}
+	}
+}));
+vi.mock("../../../../src/core/database/game/models/InventorySlot");
+vi.mock("../../../../src/core/utils/ItemUtils");
+vi.mock("../../../../src/core/utils/BlockingUtils");
+vi.mock("../../../../src/core/alterations/PlayerAlterations", () => ({
+	runUnderAlterationsLock: vi.fn((player: unknown, transition: (locked: unknown) => Promise<void>) => transition(player))
+}));
+vi.mock("../../../../src/core/alterations/CookedRemedies", () => ({
+	drinkRemedyUnderLock: vi.fn()
+}));
+vi.mock("../../../../src/core/utils/ReactionsCollector", () => ({
+	ReactionCollectorInstance: class {
+		constructor(_collector: unknown, _context: unknown, _options: unknown, callback: EndCallback) {
+			endCallback = callback;
+		}
+
+		block(): this {
+			return this;
+		}
+
+		build(): this {
+			return this;
+		}
+	}
+}));
+
+const POTION_SLOT = 3;
+
+describe("DrinkCommand, once a potion is chosen", () => {
+	const player = {
+		id: 42,
+		keycloakId: "player-keycloak-id",
+		insideCity: false,
+		affectionId: Effect.SICK.id,
+		drinkPotion: vi.fn(),
+		save: vi.fn()
+	};
+
+	function slotOf(potion: Potion): unknown {
+		return {
+			slot: POTION_SLOT,
+			itemId: potion.id,
+			itemCategory: ItemCategory.POTION,
+			itemLevel: 0,
+			itemEnchantmentId: null,
+			isPotion: () => true,
+			getItem: () => potion
+		};
+	}
+
+	async function chooseTheOnlyPotion(potion: Potion): Promise<unknown[]> {
+		vi.mocked(InventorySlots.getOfPlayer).mockResolvedValue([slotOf(potion) as never]);
+		await new DrinkCommand().execute([] as never, player as never, {} as never, {} as never);
+		const response: unknown[] = [];
+		await endCallback?.({
+			getFirstReaction: () => ({
+				reaction: {
+					type: ReactionCollectorDrinkReaction.name,
+					data: {
+						potion: {
+							id: potion.id, itemCategory: ItemCategory.POTION
+						}
+					}
+				}
+			})
+		}, response);
+		return response;
+	}
+
+	beforeEach(() => {
+		vi.clearAllMocks();
+		endCallback = undefined;
+		vi.mocked(toItemWithDetails).mockReturnValue({ id: 1 } as never);
+	});
+
+	it("drinks a remedy from its slot under the lock of the alterations", async () => {
+		const herbalTea = PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA) as Potion;
+
+		const response = await chooseTheOnlyPotion(herbalTea);
+
+		expect(runUnderAlterationsLock).toHaveBeenCalledWith(player, expect.any(Function));
+		expect(drinkRemedyUnderLock).toHaveBeenCalledWith(player, {
+			slot: POTION_SLOT, potion: herbalTea
+		}, {
+			response, notify: true
+		});
+		expect(consumePotion).not.toHaveBeenCalled();
+		expect(player.drinkPotion).not.toHaveBeenCalled();
+	});
+
+	it("never cures an affection with an ordinary potion", async () => {
+		const healthPotion = PotionDataController.instance.getById(1) as Potion;
+
+		await chooseTheOnlyPotion(healthPotion);
+
+		expect(consumePotion).toHaveBeenCalledWith(expect.any(Array), healthPotion, player, undefined);
+		expect(player.drinkPotion).toHaveBeenCalledWith(POTION_SLOT);
+		expect(runUnderAlterationsLock).not.toHaveBeenCalled();
+		expect(drinkRemedyUnderLock).not.toHaveBeenCalled();
+	});
+});

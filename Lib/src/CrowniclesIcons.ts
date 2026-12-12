@@ -2501,7 +2501,13 @@ export const CrowniclesIcons: {
 		94: "🍫",
 		95: "🚀",
 		96: "⌛",
-		97: "⌛"
+		97: "⌛",
+		98: "🍵",
+		99: "🌙",
+		100: "🔥",
+		101: "🍖",
+		102: "🌿",
+		103: "💎"
 	},
 	weapons: {
 		0: "👊",
@@ -3298,7 +3304,8 @@ export const CrowniclesIcons: {
 		"🛡️",
 		"🕥",
 		"💰",
-		"⚡"
+		"⚡",
+		"🩹"
 	],
 	itemCategories: [
 		"⚔️",
@@ -3476,7 +3483,13 @@ export const CrowniclesIcons: {
 		PETFOOD_CANDY: "🍬",
 		PETFOOD_MEAT: "🍖",
 		PETFOOD_ULTIMATE: "🍲",
-		MATERIAL_CRAFT: "🧱"
+		MATERIAL_CRAFT: "🧱",
+		REMEDY_HERBAL_TEA: "🍵",
+		REMEDY_MOON_INFUSION: "🌙",
+		REMEDY_FIERY_BROTH: "🔥",
+		REMEDY_STEW: "🍖",
+		REMEDY_POULTICE: "🌿",
+		REMEDY_CRYSTAL_OINTMENT: "💎"
 	},
 	defaultMaterial: "🧱",
 	materials: {

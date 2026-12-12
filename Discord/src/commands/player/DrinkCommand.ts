@@ -5,7 +5,7 @@ import {
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import {
-	CommandDrinkPacketReq, CommandDrinkPacketRes
+	CommandDrinkPacketReq, CommandDrinkPacketRes, CommandDrinkUselessRemedy
 } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
 import i18n from "../../translations/i18n";
@@ -29,7 +29,9 @@ import {
 } from "discord.js";
 import { DiscordItemUtils } from "../../utils/DiscordItemUtils";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
-import { sendInteractionNotForYou } from "../../utils/ErrorUtils";
+import {
+	handleClassicError, sendInteractionNotForYou
+} from "../../utils/ErrorUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import {
 	ItemConstants, ItemNature
@@ -101,11 +103,7 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 					category: reaction.potion.itemCategory
 				}, lng))
 				.setValue(i.toString(10))
-				.setDescription(DiscordItemUtils.getPotionNatureDisplay(
-					(reaction.potion as SupportItemDetails)!.nature,
-					(reaction.potion as SupportItemDetails)!.power,
-					lng
-				))),
+				.setDescription(DiscordItemUtils.getPotionNatureDisplay(reaction.potion as SupportItemDetails, lng))),
 			new StringSelectMenuOptionBuilder()
 				.setEmoji(parseEmoji(CrowniclesIcons.collectors.refuse)!)
 				.setLabel(i18n.t("commands:drink.collectorRefuseOption", { lng }))
@@ -154,6 +152,20 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 	return [selectCollector];
 }
 
+/**
+ * The description of a drink: a remedy, a potion without effect or the effect of the potion
+ */
+function getDrinkDescriptionKey(packet: CommandDrinkPacketRes): string {
+	if (packet.itemNature === ItemNature.REMEDY) {
+		return "descriptionRemedy";
+	}
+	return packet.value === ItemNature.NONE ? "descriptionNoBonus" : "description";
+}
+
+export async function handleDrinkUselessRemedy(context: PacketContext, packet: CommandDrinkUselessRemedy): Promise<void> {
+	await handleClassicError(context, "commands:drink.errors.uselessRemedy", { potionId: packet.potionId });
+}
+
 export async function handleDrinkConsumePotion(context: PacketContext, packet: CommandDrinkPacketRes): Promise<void> {
 	const interaction = MessagesUtils.getCurrentInteraction(context);
 	if (!interaction) {
@@ -161,16 +173,16 @@ export async function handleDrinkConsumePotion(context: PacketContext, packet: C
 	}
 	const lng = context.discord!.language;
 
-	const keyDesc = packet.value === ItemNature.NONE ? "descriptionNoBonus" : "description";
+	const isRemedy = packet.itemNature === ItemNature.REMEDY;
 	await interaction.editReply({
 		embeds: [
 			new CrowniclesEmbed()
-				.formatAuthor(i18n.t("commands:drink.title", {
+				.formatAuthor(i18n.t(isRemedy ? "commands:drink.titleRemedy" : "commands:drink.title", {
 					pseudo: escapeUsername(interaction.user.displayName),
 					lng
 				}), interaction.user)
 				.setDescription(
-					i18n.t(`commands:drink.${keyDesc}`, {
+					i18n.t(`commands:drink.${getDrinkDescriptionKey(packet)}`, {
 						value: packet.itemNature === ItemNature.TIME_SPEEDUP ? minutesDisplayIntl(packet.value, lng) : packet.value,
 						nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
 						lng

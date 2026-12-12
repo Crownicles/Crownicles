@@ -1,0 +1,29 @@
+{
+  "level": 8,
+  "recipeType": "REMEDY_CRYSTAL_OINTMENT",
+  "plants": [
+    {
+      "plantId": 9,
+      "quantity": 1
+    },
+    {
+      "plantId": 4,
+      "quantity": 2
+    }
+  ],
+  "materials": [
+    {
+      "materialId": 5,
+      "quantity": 1
+    },
+    {
+      "materialId": 60,
+      "quantity": 1
+    }
+  ],
+  "outputType": "potion",
+  "potionId": 103,
+  "discoveredByDefault": false,
+  "discoverySource": "NOT_YET_LEARNABLE",
+  "petFood": null
+}

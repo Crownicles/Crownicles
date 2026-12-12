@@ -48,12 +48,20 @@ interface UniqueSlotRecipesOptions {
 }
 
 /**
- * Get the ordered cycle of recipe types for a given slot on a given day
+ * Whether a recipe of the type exists within the level range of the station: a remedy has a single recipe, which only
+ * some of the stations cooking potions can offer
+ */
+function hasRecipeInSlotLevels(recipeType: RecipeType, config: SlotConfig): boolean {
+	return CookingRecipeDataController.instance.getByTypeAndLevelRange(recipeType, config.minLevel, config.maxLevel).length > 0;
+}
+
+/**
+ * Get the ordered cycle of recipe types for a given slot on a given day, among the types with a recipe the slot can offer
  */
 export function getSlotCycle(slotIndex: number, daySeed: number): RecipeType[] {
 	const config = SLOT_CONFIGS[slotIndex];
 	const slotSeed = daySeed + SLOT_SEED_OFFSETS[slotIndex];
-	return RandomUtils.deterministicShuffle([...config.eligibleTypes], slotSeed);
+	return RandomUtils.deterministicShuffle(config.eligibleTypes.filter(recipeType => hasRecipeInSlotLevels(recipeType, config)), slotSeed);
 }
 
 interface CandidateFilterOptions {

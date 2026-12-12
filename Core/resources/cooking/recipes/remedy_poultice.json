@@ -1,0 +1,20 @@
+{
+  "level": 6,
+  "recipeType": "REMEDY_POULTICE",
+  "plants": [
+    {
+      "plantId": 6,
+      "quantity": 2
+    },
+    {
+      "plantId": 1,
+      "quantity": 1
+    }
+  ],
+  "materials": [],
+  "outputType": "potion",
+  "potionId": 102,
+  "discoveredByDefault": false,
+  "discoverySource": "NOT_YET_LEARNABLE",
+  "petFood": null
+}

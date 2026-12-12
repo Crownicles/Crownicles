@@ -211,6 +211,13 @@ export class Effect {
 		return Array.from(effects.values()).filter(effect => effect.slot === slot);
 	}
 
+	/**
+	 * Every affection the remedy cures
+	 */
+	public static getAffectionsCuredBy(remedy: AlterationRemedy): Effect[] {
+		return Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).filter(affection => affection.isCuredBy(remedy));
+	}
+
 
 	private readonly _id: string;
 

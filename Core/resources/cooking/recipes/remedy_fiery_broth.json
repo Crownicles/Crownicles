@@ -1,0 +1,25 @@
+{
+  "level": 5,
+  "recipeType": "REMEDY_FIERY_BROTH",
+  "plants": [
+    {
+      "plantId": 7,
+      "quantity": 1
+    }
+  ],
+  "materials": [
+    {
+      "materialId": 41,
+      "quantity": 1
+    },
+    {
+      "materialId": 68,
+      "quantity": 1
+    }
+  ],
+  "outputType": "potion",
+  "potionId": 100,
+  "discoveredByDefault": false,
+  "discoverySource": "NOT_YET_LEARNABLE",
+  "petFood": null
+}

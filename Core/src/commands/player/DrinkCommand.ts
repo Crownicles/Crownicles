@@ -29,6 +29,8 @@ import {
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorDrink";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
+import { runUnderAlterationsLock } from "../../core/alterations/PlayerAlterations";
+import { drinkRemedyUnderLock } from "../../core/alterations/CookedRemedies";
 
 async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 	return (await InventorySlots.getOfPlayer(player.id)).filter(item => {
@@ -38,6 +40,27 @@ async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 			&& !potion.isFightPotion()
 			&& (potion.nature !== ItemNature.TIME_SPEEDUP || !player.insideCity);
 	});
+}
+
+/**
+ * Drink the potion of the chosen slot. A remedy is drunk under the lock of the alterations, since it cures the affection
+ */
+async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, potionSlot: InventorySlot): Promise<void> {
+	const potion = potionSlot.getItem() as Potion;
+	if (potion.isRemedy()) {
+		await runUnderAlterationsLock(player, locked => drinkRemedyUnderLock(locked, {
+			slot: potionSlot.slot,
+			potion
+		}, {
+			response,
+			notify: true
+		}));
+		return;
+	}
+	await consumePotion(response, potion, player, await InventorySlots.getPlayerActiveObjects(player.id));
+	await player.drinkPotion(potionSlot.slot);
+	await player.save();
+	await checkDrinkPotionMissions(response, player, potion, await InventorySlots.getOfPlayer(player.id));
 }
 
 export default class DrinkCommand {
@@ -66,12 +89,12 @@ export default class DrinkCommand {
 			}
 
 			const potionDetails = (reaction.reaction.data as ReactionCollectorDrinkReaction).potion;
-			const potionSlot = potions.find(p => p.itemId === potionDetails.id && p.itemCategory === potionDetails.itemCategory)!;
-			const potion = potionSlot.getItem() as Potion;
-			await consumePotion(response, potion, player, await InventorySlots.getPlayerActiveObjects(player.id));
-			await player.drinkPotion(potionSlot.slot);
-			await player.save();
-			await checkDrinkPotionMissions(response, player, potion, await InventorySlots.getOfPlayer(player.id));
+			const potionSlot = potions.find(p => p.itemId === potionDetails.id && p.itemCategory === potionDetails.itemCategory);
+			if (!potionSlot) {
+				response.push(makePacket(CommandDrinkCancelDrink, {}));
+				return;
+			}
+			await drinkPotionOfSlot(response, player, potionSlot);
 		};
 
 		const collectorPacket = new ReactionCollectorInstance(
