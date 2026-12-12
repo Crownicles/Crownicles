@@ -3761,7 +3761,7 @@
     }
   },
   "60": {
-    "text": "Dans l'immense Salle de réception, le roi Aubéric vous accueille et vous explique le Concours : les exploits de chaque candidat sont notés, et la Couronne ira au plus méritant quand le roi se retirera. Aubéric promet encore de partir à la fin de la saison prochaine. Il vous remet un guide (https://guide.crownicles.com) et vous invite à choisir un présent.",
+    "text": "Dans l'immense Salle de réception, le roi Aubéric vous accueille. La Grande Chronique consigne les exploits des candidats : la Couronne ira au plus méritant quand le roi se retirera. Aubéric promet encore de partir à la fin de la saison prochaine. Il vous remet un guide (https://guide.crownicles.com) et vous invite à choisir un présent.",
     "possibilities": {
       "takePet": {
         "text": "Choisir un compagnon.",
@@ -3774,7 +3774,7 @@
         "text": "Choisir une arme.",
         "outcomes": {
           "0": "Un garde vous remet une arme à l'armurerie du château. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Le roi vous remet lui-même une arme, pour vous faire un nom au Concours plutôt que dans les bagarres d'auberge. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "1": "Le roi vous remet lui-même une arme, pour entrer dans la Chronique plutôt que dans les bagarres d'auberge. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
         }
       },
       "takeArmor": {
@@ -3793,7 +3793,7 @@
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Votre aventure commence par un grondement. On dit que rien ne peut ébranler la muraille du château, et pourtant elle tremble à l'instant où vous arrivez aux Portes. Les gardes se regardent sans un mot. Près d'eux, la jeune femme qui accueille les nouveaux venus a porté la main à sa ceinture, comme pour tirer une épée qu'elle n'a pas.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Votre chronique commence par un grondement. On dit que rien ne peut ébranler la muraille du château, et pourtant elle tremble à l'instant où vous arrivez aux Portes. Les gardes se regardent sans un mot. Près d'eux, la jeune femme qui accueille les nouveaux venus a porté la main à sa ceinture, comme pour tirer une épée qu'elle n'a pas.",
     "possibilities": {
       "touchWall": {
         "text": "Toucher la muraille.",
