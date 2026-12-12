@@ -112,6 +112,25 @@ export function getEventFightFleeingAffection(player: Player, date = new Date())
 }
 
 /**
+ * The starting state the affection gave a fighter in a past fight, from the outcome the logs keep. Undefined when it gave
+ * none
+ * @param affection
+ * @param outcome - Null when the affection gave no starting state
+ */
+function rebuildStartingState(affection: Effect, outcome: FightStartingStateOutcome | null): FightStartingState | undefined {
+	const alterationId = affection.effects.fight?.startingAlteration;
+	if (!outcome || !alterationId) {
+		return undefined;
+	}
+	const enchantmentId = outcome === FIGHT_STARTING_STATE_OUTCOMES.AVOIDED ? affection.effects.softening?.enchantmentId : undefined;
+	return {
+		alterationId,
+		outcome,
+		...enchantmentId ? { enchantmentId } : {}
+	};
+}
+
+/**
  * What the affection of a fighter did in a past fight, from what the logs keep: the affection and the outcome of its
  * starting state. Null when the affection no longer exists or did nothing
  * @param affectionId
@@ -119,22 +138,13 @@ export function getEventFightFleeingAffection(player: Player, date = new Date())
  */
 export function rebuildFighterAffection(affectionId: string, outcome: FightStartingStateOutcome | null): FighterAffectionEffects | null {
 	const affection = Effect.getById(affectionId);
-	const alterationId = affection?.effects.fight?.startingAlteration;
 	if (!affection?.isAffection()) {
 		return null;
 	}
-	const enchantmentId = outcome === FIGHT_STARTING_STATE_OUTCOMES.AVOIDED ? affection.effects.softening?.enchantmentId : undefined;
+	const startingState = rebuildStartingState(affection, outcome);
 	const rebuilt: FighterAffectionEffects = {
 		affectionId,
-		...outcome && alterationId
-			? {
-				startingState: {
-					alterationId,
-					outcome,
-					...enchantmentId ? { enchantmentId } : {}
-				}
-			}
-			: {},
+		...startingState ? { startingState } : {},
 		backgroundEffects: getFightBackgroundEffects(affection.effects)
 	};
 	return actsInFight(rebuilt) ? rebuilt : null;
