@@ -1124,7 +1124,7 @@ export const CrowniclesIcons: {
 		61: {
 			end: {
 				0: "😶",
-				1: "💧"
+				1: "📜"
 			},
 			giveName: "🗣️",
 			insist: "✋",
