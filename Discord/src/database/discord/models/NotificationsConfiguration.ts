@@ -75,6 +75,12 @@ export class NotificationsConfiguration extends Model {
 
 	declare gardenAllPlantsReadyChannelId?: string;
 
+	declare royalLetterEnabled: boolean;
+
+	declare royalLetterSendType: number;
+
+	declare royalLetterChannelId?: string;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -224,6 +230,18 @@ export function initModel(sequelize: Sequelize): void {
 			defaultValue: NotificationSendTypeEnum.DM
 		},
 		gardenAllPlantsReadyChannelId: {
+			// eslint-disable-next-line new-cap
+			type: DataTypes.STRING(32)
+		},
+		royalLetterEnabled: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: true
+		},
+		royalLetterSendType: {
+			type: DataTypes.INTEGER,
+			defaultValue: NotificationSendTypeEnum.DM
+		},
+		royalLetterChannelId: {
 			// eslint-disable-next-line new-cap
 			type: DataTypes.STRING(32)
 		},

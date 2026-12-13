@@ -53,7 +53,7 @@
         "1": {
           "requirements": {
             "attack": {
-              "min": 700
+              "min": 520
             }
           },
           "karma": 10
@@ -61,12 +61,11 @@
         "2": {
           "requirements": {
             "attack": {
-              "max": 440
+              "max": 280
             }
           },
           "effect": "hurt",
           "health": -25,
-          "money": -30,
           "karma": 8
         },
         "3": {
@@ -108,8 +107,8 @@
         "6": {
           "requirements": {
             "attack": {
-              "min": 441,
-              "max": 699
+              "min": 281,
+              "max": 519
             }
           },
           "karma": 8,

@@ -6,7 +6,7 @@ import {
 	IntegrationTestEnvironment, setupIntegrationDb
 } from "../_setup";
 import {
-	down, up
+	down, ONBOARDING_ORDER, up
 } from "../../src/core/database/game/migrations/087-onboarding-campaign-reorder";
 import { CampaignData } from "../../src/data/Campaign";
 import {
@@ -132,6 +132,26 @@ describe("087-onboarding-campaign-reorder migration", () => {
 		expect(result.campaignBlob).toBe(veteran);
 		expect(result.campaignProgression).toBe(21);
 		expect(result.missionId).toBe("anyFight");
+	});
+
+	it("moves the missions a veteran left open with their completion, without touching their current mission", async () => {
+		// Migration 064 inserted commandMap (previous position 10) and visitCityNpc (previous position 12) into the blob of every player
+		const veteran = `111111111010${"1".repeat(91)}`;
+		await insertPlayer(8, {
+			level: 120, classId: 3, progression: 104, blob: blob(veteran), slot: { missionId: "anyFight", missionVariant: 0, numberDone: 2 }
+		});
+		await up({ context: context() });
+		const result = await row(8);
+		const newPosition = (previous: number): number => ONBOARDING_ORDER.indexOf(previous) + 1;
+		expect(result.campaignBlob.indexOf("0") + 1).toBe(newPosition(10));
+		expect(result.campaignBlob.indexOf("0", newPosition(10)) + 1).toBe(newPosition(12));
+		expect(result.campaignBlob.slice(16)).toBe(blob(veteran).slice(16));
+		expect(result).toMatchObject({
+			campaignProgression: 104, missionId: "anyFight", numberDone: 2
+		});
+
+		await down({ context: context() });
+		expect((await row(8)).campaignBlob).toBe(blob(veteran));
 	});
 
 	it("points every reordered player at the mission campaign.json now holds at its position", async () => {

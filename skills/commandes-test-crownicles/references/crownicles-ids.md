@@ -885,7 +885,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 22 | La grande route du Berceau longe un verger, derrière une haie basse. Le pommier le plus proche, dont les branches débordent sur la route, pl |
 | 23 | Sur un sentier du Bois Hurlant, un chariot à la bâche colorée barre le chemin, une roue brisée dans une ornière. Autour, une demi-douzaine d |
 | 24 | Du haut d'une colline, vous apercevez Mergagnan : des lanternes s'allument le long du port, et de la musique monte jusqu'à vous. Comme chaqu |
-| 25 | Au Croisement des Destins, le grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires |
+| 25 | Au Croisement des Destins, grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au |
 | 26 | À Ville Forte, au pied des remparts effondrés, les villageois ont dressé une potence de bois peint. Pour quelques pièces, ils rejouent devan |
 | 27 | Sur la place du Village Coco, à l'ombre des cocotiers, se dresse un vieux puits, son seau pendu à un treuil. Les nobles de la Vallée des Roi |
 | 28 | Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciat |
@@ -906,7 +906,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 43 | Sur le Grand Axe, la route des brigands qui contourne le Mont Célestrum par le nord, vous marchez de nuit sous une lune claire. Un peu plus |
 | 44 | Vous longez la Rivière Vacarme sans trouver de pont. Au pied des rapides, le courant a creusé une fosse où l'eau sombre tourne lentement. Su |
 | 45 | En arrivant au Village Coco, vous passez près d'un groupe réuni à l'ombre des derniers palmiers : des nobles de la Vallée des Rois venus pre |
-| 46 | À Boug-Coton, devant l'Auberge du Seigneur, Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. On dit qu'avec sa mando |
+| 46 | À Boug-Coton, devant l'Auberge du Seigneur, Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. Sa mandoline, héritée d |
 | 47 | Au bout d'une longue route, vous arrivez affamé à Ville Forte, où une famille de paysans vous sert une soupe. Le père vous demande une faveu |
 | 48 | Entre les dunes de la Vallée des Rois, une tour de pierre sort du sable : le tombeau d'un des anciens rois. On raconte qu'il y repose avec u |
 | 49 | À marée basse, sur le sable fin de la Plage Sentinelle, un gros bernard-l'ermite est renversé sur le dos, loin de l'eau. Sa coquille de bulo |

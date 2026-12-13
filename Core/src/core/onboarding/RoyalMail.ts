@@ -17,15 +17,12 @@ import {
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { ContestPlacement } from "../../../../Lib/src/types/ContestPlacement";
 
 const { ROYAL_MAIL } = OnboardingConstants;
 
 type RoyalLetterClaim = {
 	letter: number; tokens: number;
-};
-
-type RankingPlacement = {
-	rank: number; rankedPlayers: number;
 };
 
 /** The next letter, once its delay since the previous one has passed. */
@@ -85,18 +82,18 @@ async function claimRoyalLetterUnderLock(
 }
 
 /** The place of the player in the ranking of the Contest, left out of the letter for an unranked player or if the ranking cannot be read. */
-async function rankingPlacement(player: Player): Promise<RankingPlacement | Record<string, never>> {
+async function rankingPlacement(player: Player): Promise<ContestPlacement | null> {
 	try {
 		const [rank, rankedPlayers] = await Promise.all([Players.getRankById(player.id), Players.getNbPlayersHaveStartedTheAdventure()]);
 		return rank <= rankedPlayers
 			? {
 				rank, rankedPlayers
 			}
-			: {};
+			: null;
 	}
 	catch (error) {
 		CrowniclesLogger.warn(`Could not include the ranking in the royal letter of player ${player.id}: ${(error as Error).message}`);
-		return {};
+		return null;
 	}
 }
 
@@ -121,6 +118,7 @@ export async function deliverRoyalLetter(player: Player, response: CrowniclesPac
 	}
 	Object.assign(player, delivered.updatedPlayer);
 	response.push(...rewardPackets);
+	const ranking = await rankingPlacement(player);
 	response.push(makePacket(RoyalLetterPacket, {
 		keycloakId: player.keycloakId,
 		letter: delivered.letter,
@@ -128,6 +126,6 @@ export async function deliverRoyalLetter(player: Player, response: CrowniclesPac
 		tokens: delivered.tokens,
 		money: ROYAL_MAIL.MONEY,
 		gems: delivered.letter === ROYAL_MAIL.LETTERS ? ROYAL_MAIL.FINAL_GEMS : 0,
-		...await rankingPlacement(player)
+		...ranking ? { ranking } : {}
 	}));
 }

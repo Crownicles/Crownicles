@@ -166,7 +166,8 @@
           "karma": 1,
           "tags": [
             "meetGruffo"
-          ]
+          ],
+          "health": 5
         },
         "6": {
           "health": 25,

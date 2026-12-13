@@ -1,7 +1,7 @@
 import {
 	describe, expect, it
 } from "vitest";
-import { computeAffectionMove } from "../../../../src/core/database/game/migrations/091-player-affection-slot";
+import { computeAffectionMove } from "../../../../src/core/database/game/migrations/092-player-affection-slot";
 
 const NOW = Date.UTC(2026, 10, 21, 12);
 const MINUTE_MS = 60_000;

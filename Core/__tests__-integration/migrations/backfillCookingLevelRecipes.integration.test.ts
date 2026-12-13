@@ -13,9 +13,9 @@ import type { CookingRecipe } from "../../../Lib/src/types/CookingRecipe";
 import { getMinCookingLevelForRecipeLevel } from "../../../Lib/src/constants/CookingConstants";
 
 type RecipeDiscoveryServiceModule = typeof import("../../src/core/cooking/RecipeDiscoveryService");
-type MigrationModule = typeof import("../../src/core/database/game/migrations/094-backfill-cooking-level-recipes");
+type MigrationModule = typeof import("../../src/core/database/game/migrations/095-backfill-cooking-level-recipes");
 
-describe("migration 094: grant the cooking level recipes, remedies included, the grade of each player unlocks", () => {
+describe("migration 095: grant the cooking level recipes, remedies included, the grade of each player unlocks", () => {
 	let env: CoreTestEnvironment;
 	let Player: ModelStatic<PlayerType>;
 	let PlayerCookingRecipe: ModelStatic<PlayerCookingRecipeType>;
@@ -27,7 +27,7 @@ describe("migration 094: grant the cooking level recipes, remedies included, the
 		const models = env.crownicles.gameDatabase.sequelize.models;
 		Player = models.Player as ModelStatic<PlayerType>;
 		PlayerCookingRecipe = models.PlayerCookingRecipe as ModelStatic<PlayerCookingRecipeType>;
-		migration = loadProductionModule<MigrationModule>("core/database/game/migrations/094-backfill-cooking-level-recipes");
+		migration = loadProductionModule<MigrationModule>("core/database/game/migrations/095-backfill-cooking-level-recipes");
 		cookingLevelRecipes = loadProductionModule<RecipeDiscoveryServiceModule>("core/cooking/RecipeDiscoveryService")
 			.RecipeDiscoveryService.getCookingLevelRecipes();
 	});

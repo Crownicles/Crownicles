@@ -63,17 +63,16 @@ export abstract class MissionUtils {
 	}
 
 	/**
-	 * During the tutorial, how to do the current campaign mission, on its own line; nothing afterwards or without advice
+	 * During the tutorial, how to do the current campaign mission; null afterwards or without advice
 	 * @param campaignProgression - Position of the current campaign mission, 1-indexed
 	 * @param missionId
 	 * @param lng
 	 */
-	static formatOnboardingAdvice(campaignProgression: number, missionId: string, lng: Language): string {
+	static formatOnboardingAdvice(campaignProgression: number, missionId: string, lng: Language): string | null {
 		if (campaignProgression < 1 || campaignProgression > OnboardingConstants.CAMPAIGN_LENGTH) {
-			return "";
+			return null;
 		}
-		const advice = i18n.tRecord("commands:missions.onboardingAdvices", { lng })[missionId];
-		return advice ? `\n${advice}` : "";
+		return i18n.tRecord("commands:missions.onboardingAdvices", { lng })[missionId] ?? null;
 	}
 
 	/**

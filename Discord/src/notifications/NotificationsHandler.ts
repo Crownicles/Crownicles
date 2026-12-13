@@ -30,6 +30,7 @@ import { DailyBonusNotificationPacket } from "../../../Lib/src/packets/notificat
 import { ExpeditionFinishedNotificationPacket } from "../../../Lib/src/packets/notifications/ExpeditionFinishedNotificationPacket";
 import { GardenPlantReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenPlantReadyNotificationPacket";
 import { GardenAllPlantsReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenAllPlantsReadyNotificationPacket";
+import { RoyalLetterNotificationPacket } from "../../../Lib/src/packets/notifications/RoyalLetterNotificationPacket";
 import { GDPRExportCompleteNotificationPacket } from "../../../Lib/src/packets/notifications/GDPRExportCompleteNotificationPacket";
 import { SexTypeShort } from "../../../Lib/src/constants/StringConstants";
 import { ZipArchive } from "archiver";
@@ -209,6 +210,11 @@ export abstract class NotificationsHandler {
 				notificationType = NotificationsTypes.GARDEN_ALL_PLANTS_READY;
 				break;
 			}
+			case RoyalLetterNotificationPacket.name: {
+				notificationContent = i18n.t("bot:notificationRoyalLetter", { lng });
+				notificationType = NotificationsTypes.ROYAL_LETTER;
+				break;
+			}
 			case GDPRExportCompleteNotificationPacket.name: {
 				// GDPR export is handled separately - send DM directly with ZIP attachment
 				const gdprPacket = notification.packet as GDPRExportCompleteNotificationPacket;
@@ -309,24 +315,28 @@ export abstract class NotificationsHandler {
 
 		const notificationTypeValue = notificationType.value(notificationConfiguration);
 
-		const channelAccess = await crowniclesClient.shard!.broadcastEval((client, context) =>
-			client.channels.fetch(context.channel)
-				.then(channel => {
-					if ((<BaseGuildTextChannel>channel).guild.shardId === client.shard!.ids[0]) {
-						(<TextChannel>channel).send(context.embedNotification);
-						return true;
+		const shard = crowniclesClient.shard;
+		const channelId = notificationTypeValue.channelId;
+		const channelAccess = !shard || !channelId
+			? []
+			: await shard.broadcastEval((client, context) =>
+				client.channels.fetch(context.channel)
+					.then(channel => {
+						if ((<BaseGuildTextChannel>channel).guild.shardId === client.shard?.ids[0]) {
+							(<TextChannel>channel).send(context.embedNotification);
+							return true;
+						}
+						return false;
+					})
+					.catch(() => false), {
+				context: {
+					channel: channelId,
+					embedNotification: {
+						content: getMention(user.id),
+						embeds: [embed]
 					}
-					return false;
-				})
-				.catch(() => false), {
-			context: {
-				channel: notificationTypeValue.channelId!,
-				embedNotification: {
-					content: getMention(user.id),
-					embeds: [embed]
 				}
-			}
-		});
+			});
 
 		if (!channelAccess.includes(true)) {
 			notificationType.changeSendTypeCallback(notificationConfiguration, NotificationSendTypeEnum.DM, "");

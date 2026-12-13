@@ -497,8 +497,10 @@ describe("royal letters", () => {
 			tokens: 20,
 			money: 2000,
 			gems: 0,
-			rank: 12,
-			rankedPlayers: 340
+			ranking: {
+				rank: 12,
+				rankedPlayers: 340
+			}
 		}));
 
 		const paragraphs = embed.description?.split("\n\n") ?? [];

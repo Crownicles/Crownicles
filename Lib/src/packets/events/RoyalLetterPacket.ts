@@ -1,6 +1,7 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
+import { ContestPlacement } from "../../types/ContestPlacement";
 
 /** A letter of the king, delivered by a report during the newcomer's first week. Its gifts are already credited. */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -19,7 +20,5 @@ export class RoyalLetterPacket extends CrowniclesPacket {
 	gems!: number;
 
 	/** The player's place in the ranking of the Contest, when they are ranked. */
-	rank?: number;
-
-	rankedPlayers?: number;
+	ranking?: ContestPlacement;
 }

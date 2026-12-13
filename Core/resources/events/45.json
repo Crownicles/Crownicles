@@ -211,7 +211,7 @@
         "8": {
           "requirements": {
             "attack": {
-              "max": 440
+              "max": 280
             }
           },
           "health": -7
@@ -219,8 +219,8 @@
         "9": {
           "requirements": {
             "attack": {
-              "min": 441,
-              "max": 699
+              "min": 281,
+              "max": 519
             }
           },
           "karma": 2,
@@ -233,7 +233,7 @@
               "min": -29
             },
             "attack": {
-              "min": 700
+              "min": 520
             }
           },
           "money": 200,

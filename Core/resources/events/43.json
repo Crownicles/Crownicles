@@ -311,7 +311,8 @@
       "outcomes": {
         "0": {
           "effect": "sleeping",
-          "useBed": true
+          "useBed": true,
+          "health": 5
         },
         "1": {
           "effect": "sleeping"

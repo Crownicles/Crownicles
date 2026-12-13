@@ -725,10 +725,9 @@ export default class EventsHandlers {
 				guildLevel: GuildConstants.REQUIRED_LEVEL
 			}),
 			gifts.length > 0 && StringUtils.joinLines([i18n.t("notifications:royalMail.gifts", { lng }), ...gifts]),
-			packet.rank !== undefined && i18n.t("notifications:royalMail.rank", {
+			packet.ranking && i18n.t("notifications:royalMail.rank", {
 				lng,
-				rank: packet.rank,
-				rankedPlayers: packet.rankedPlayers
+				...packet.ranking
 			})
 		]));
 		await interaction.channel.send({ embeds: [embed] });

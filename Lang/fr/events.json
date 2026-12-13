@@ -921,23 +921,23 @@
         "outcomes": {
           "0": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes pour quelques pièces. Vous les croquez en reprenant la route : elles sont sucrées et juteuses.",
           "1": "Le fermier ne veut pas toucher à sa récolte, mais il vous cède pour presque rien les pommes tombées dans l'herbe. Vous les dévorez sur la route sans les regarder de près. Plusieurs étaient pourries, et votre ventre vous le fait vite payer.",
-          "2": "Le fermier secoue la tête sans descendre de son échelle : toute sa récolte est déjà vendue. Vous reprenez la route les mains vides.",
+          "2": "Le fermier secoue la tête sans descendre de son échelle : toute sa récolte est déjà vendue, et il garde le reste pour son cidre. Vous reprenez la route les mains vides.",
           "3": "Le fermier n'a pas besoin de vos pièces, mais de bras. Vous peinez à soulever un panier plein, alors vous l'aidez un moment à remplir les suivants. Il vous laisse repartir avec autant de pommes que vous pouvez en porter. Vous en croquez plusieurs sur la route.",
           "4": "Le fermier n'a pas besoin de vos pièces, mais de bras. Vous portez ses plus lourds paniers jusqu'à sa charrette, au bout du verger, deux à la fois. Il vous paie comme un ouvrier, avec un sac de pommes en prime, que vous entamez aussitôt.",
-          "5": "Vous rejoignez le fermier, qui vous reconnaît en descendant de son échelle et vous prévient qu'on lui a signalé vos larcins. Il exige d'être payé d'avance et compte vos pièces deux fois, puis vous tend les pommes les plus abîmées de son panier. Vous les mangez quand même.",
+          "5": "Vous rejoignez le fermier, qui vous reconnaît en descendant de son échelle. Averti de vos larcins, il exige d'être payé d'avance et compte vos pièces deux fois, puis vous tend les pommes les plus abîmées de son panier. Vous les mangez quand même.",
           "6": "En voyant votre bourse rebondie, le fermier découvre que ses pommes sont les meilleures du Berceau, et leur prix aussi. Il vous vend un panier au prix fort, avec un pichet de son cidre. Vous croquez quelques pommes et videz le pichet au bord de la route.",
           "7": "Vous rejoignez le fermier, qui vous fait goûter une pomme : vous y reconnaissez une variété parfaite pour les tartes. Vous le lui dites, et il vous échange un panier entier contre votre meilleure recette.",
           "8": "Vous achetez un sac de pommes au fermier. Chaque fois que vous en croquez une, vous en offrez un morceau à votre familier, qui revient aussitôt en réclamer un autre.",
-          "9": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes. En passant devant le pommier, il décloue sa pancarte en pestant contre le voleur qui l'a semé. Vous croquez vos pommes sans dire un mot."
+          "9": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes. En passant devant le pommier, il décloue sa pancarte en pestant contre le voleur qui l'a semé un jour. Vous croquez vos pommes sans dire un mot."
         }
       },
       "end": {
         "outcomes": {
           "0": "Vous restez un moment à contempler le pommier, l'eau à la bouche, puis reprenez la route sans vous décider.",
           "1": "Le fermier finit par remarquer votre air affamé. Il vous fait signe d'approcher et vous laisse remplir vos poches de pommes tombées, que vous croquez en repartant.",
-          "2": "Vous vous asseyez à l'ombre du pommier, contre la haie. Une pomme se détache et vous tombe sur la tête. Vous restez un moment étourdi. Aucune grande idée ne vous vient, seulement une bosse.",
+          "2": "Vous vous asseyez à l'ombre du pommier, contre la haie. Une pomme se détache et vous tombe sur la tête. Vous restez un moment étourdi et… aucune grande idée ne vous vient, seulement une bosse.",
           "3": "Vous vous allongez dans l'herbe, à l'ombre du pommier, et vous assoupissez au chant des grillons.",
-          "4": "Le fermier vous reconnaît et vous crie qu'on l'a averti de vos larcins. Il descend de son échelle et se plante devant son pommier, les bras croisés, jusqu'à ce que vous repreniez la route.",
+          "4": "Le fermier vous reconnaît et, averti de vos larcins, vous crie de vous éloigner de son verger. Il descend de son échelle et se plante devant son pommier, les bras croisés, jusqu'à ce que vous repreniez la route.",
           "5": "Pendant que vous rêvassez, votre familier grimpe dans le pommier et fait tomber quelques pommes sur les pierres du bas-côté. Le fermier accourt et vous fait ramasser les fruits, puis payer ceux qui se sont fendus.",
           "6": "Pendant que vous hésitez, le fermier descend de son échelle et décloue sa pancarte : elle fait fuir ses clients plus sûrement que les voleurs. Il la jette dans sa charrette et remonte cueillir."
         }
@@ -945,9 +945,9 @@
       "skip": {
         "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Vous résistez à l'envie et reprenez la grande route, avec un dernier regard pour les pommes.",
+          "0": "Vous résistez à l'envie et reprenez la grande route, avec un dernier regard pour ces belles pommes rouges.",
           "1": "Une pomme tombée des branches qui débordent a roulé jusqu'à vos pieds. Vous la ramassez sans vous arrêter et la croquez en marchant.",
-          "2": "En longeant la haie, vous dérangez les guêpes qui se gavent des pommes tombées. L'une d'elles vous pique au cou, et vous pressez le pas en vous frottant la nuque.",
+          "2": "En longeant la haie, vous dérangez des guêpes qui se gavaient des pommes tombées. L'une d'elles vous pique au cou, et vous pressez le pas en vous frottant la nuque.",
           "3": "Votre familier, lui, ne passe pas son chemin : il s'arrête sous les branches qui débordent sur la route et croque les pommes tombées à ses pieds. Le temps qu'il réponde à vos appels, le fermier vous a vus, et il éclate de rire."
         }
       },
@@ -955,14 +955,14 @@
         "text": "Voler des pommes.",
         "outcomes": {
           "0": "Vous enjambez la haie pendant que le fermier vous tourne le dos, et remplissez votre sac de pommes. Sur la grande route, vous en revendez la plupart à des voyageurs, pour une poignée de pièces.",
-          "1": "Vous vous glissez sous le pommier, à l'abri de la haie, et croquez pomme sur pomme. Repu, vous regagnez la route avant que le fermier se retourne.",
-          "2": "Pour ne pas vous faire remarquer, vous ramassez une pomme tombée dans l'herbe. Elle est si acide que vous videz le pichet de cidre posé près du casse-croûte du fermier. La route se met bientôt à tanguer.",
-          "3": "Le fermier se retourne au moment où vous cueillez votre première pomme. Vous peinez à repasser la haie : il descend de son échelle et vous attrape par le col avant que vous soyez de l'autre côté. Il vous donne un coup à la tête et vous renvoie sur la route, étourdi.",
-          "4": "Vous avez les bras chargés de pommes quand le fermier se retourne. Vous repassez la haie à temps, mais le fermier, plus rapide que vous ne pensiez, vous rattrape sur la route. Pour éviter les coups, vous lui rendez ses pommes. Vous discutez un moment avant de payer le dédommagement qu'il exige.",
+          "1": "Vous vous glissez sous le pommier, à l'abri de la haie, et croquez pomme sur pomme. Repu, vous regagnez la route avant que le fermier ne se retourne.",
+          "2": "Pour ne pas vous faire remarquer, vous ramassez une pomme tombée dans l'herbe. Elle est si acide que vous videz le pichet de cidre posé près du casse-croûte du fermier pour faire passer le goût. La route se met bientôt à tanguer.",
+          "3": "Le fermier se retourne au moment où vous cueillez votre première pomme. Vous n'atteignez même pas la haie : il descend de son échelle et vous attrape par le col. Il vous donne un coup à la tête et vous renvoie sur la route, étourdi.",
+          "4": "Vous avez les bras chargés de pommes quand le fermier se retourne. Vous repassez la haie à temps, mais le fermier, plus rapide que vous ne pensiez, vous rattrape sur la route. Pour éviter les coups, vous lui rendez ses pommes et rajoutez quelques pièces.",
           "5": "Le fermier se retourne et crie au voleur, mais vous avez déjà franchi la haie, les poches pleines. Le temps qu'il descende de son échelle, vous êtes loin sur la grande route, à croquer votre butin.",
-          "6": "Vous enjambez la haie sous la pancarte. Au premier bruissement des feuilles, le fermier se retourne. Il descend en hâte de son échelle et vous lance des pommes pourries ramassées dans l'herbe. Elles éclatent derrière vous sur la grande route.",
-          "7": "Votre familier grimpe dans le pommier et fait tomber quelques pommes dans l'herbe du verger. Vous les ramassez et attendez que votre familier redescende. Vous filez avant que le fermier se retourne et croquez les pommes sur la route.",
-          "8": "Vous tirez une grosse branche vers vous pour atteindre les plus belles pommes, mais vous y mettez trop de force : elle se brise dans un craquement. Le fermier accourt, furieux. Il vous fait ramasser les fruits éparpillés, puis vous payez la branche au prix fort."
+          "6": "Comme vous l'avez déjà fait, vous enjambez la haie, sous la pancarte. Au premier bruissement des feuilles, le fermier se retourne. Il descend en hâte de son échelle et vous lance des pommes pourries ramassées dans l'herbe. Elles éclatent derrière vous sur la grande route.",
+          "7": "Votre familier grimpe dans le pommier et fait tomber quelques pommes dans l'herbe du verger. Vous les ramassez et attendez que votre familier redescende. Vous filez avant que le fermier ne se retourne et croquez les pommes sur la route.",
+          "8": "Vous tirez une grosse branche vers vous pour atteindre les plus belles pommes, mais vous y mettez trop de force : elle se brise dans un craquement. Le fermier accourt, furieux. Il vous fait ramasser les fruits éparpillés, puis vous payez la casse au prix fort."
         }
       }
     }
@@ -1099,29 +1099,29 @@
     }
   },
   "25": {
-    "text": "Au Croisement des Destins, le grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au brassard rouge viennent d'y repousser une bande de brigands. Le calme est revenu, et les soldats de la compagnie retournent les corps un à un, à la recherche de survivants.",
+    "text": "Au Croisement des Destins, grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au brassard rouge viennent d'y repousser une bande de brigands. Le calme est revenu, et les soldats de la compagnie retournent les corps un à un, à la recherche de survivants.",
     "possibilities": {
       "dontHelp": {
         "text": "Ne pas les aider.",
         "outcomes": {
-          "0": "Vous détournez les yeux des corps et passez votre chemin. Un peu plus loin, à l'écart du carrefour, vous vous asseyez au bord de la route pour souffler un moment avant de repartir.",
+          "0": "Vous détournez les yeux des corps et passez votre chemin. Un peu plus loin, à l'écart du carrefour, vous vous asseyez au bord de la route pour vous reposer un moment avant de repartir.",
           "1": "Vous n'avez pas de temps à perdre. Vous contournez le champ de bataille d'un pas rapide et reprenez votre route. Derrière vous, les soldats continuent leurs recherches.",
           "2": "Peu habitué à ce genre de spectacle, vous pressez le pas en détournant les yeux. Votre pied se prend dans le bras d'un brigand. Vous vous cognez le front contre un bouclier en tombant. Encore sonné, vous regagnez la route.",
           "3": "Vous passez au large des soldats. Plus loin, deux pilleurs fouillent les corps des brigands. Ils vous reconnaissent, vous saluent comme l'un des leurs et vous lancent un objet pris sur un cadavre.",
-          "4": "Vous voulez repartir, mais votre panda refuse d'avancer. Il tremble devant les corps et s'accroche à votre jambe. Vous vous accroupissez pour le calmer un long moment, puis vous l'entraînez loin du carrefour."
+          "4": "Vous voulez repartir, mais votre panda refuse d'avancer. Il tremble devant les corps et s'accroche à votre jambe. Vous vous accroupissez et le caressez lentement. Rassuré, il vous lâche petit à petit et vous l'entraînez loin du carrefour."
         }
       },
       "help": {
         "text": "Proposer votre aide.",
         "outcomes": {
-          "0": "Vous proposez votre aide aux soldats, qui acceptent volontiers. Vous passez un long moment à retourner les corps et à porter deux blessés jusqu'à leur chariot. Avant de vous laisser partir, leur sergent vous glisse une poignée de pièces.",
+          "0": "Vous proposez votre aide aux soldats, qui acceptent volontiers. Vous passez un long moment à retourner les corps et portez deux blessés jusqu'à leur chariot. Avant de vous laisser partir, leur sergent vous glisse une poignée de pièces.",
           "1": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous le désarmez d'un coup sec, le maîtrisez et le remettez aux soldats, qui vous remercient.",
-          "2": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous vous débattez, mais il est plus fort : il vous entaille profondément le bras, se sert dans votre bourse et s'enfuit.",
+          "2": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous vous débattez, mais il est plus fort : il vous entaille profondément le bras et s'enfuit.",
           "3": "Les soldats vous reconnaissent : on leur a parlé de vos vols. Ils vous regardent de travers, mais vous laissent faire. Vous avez vu assez de champs de bataille pour repérer les blessés qui respirent à peine. Vous en tirez trois de sous les corps, et les soldats finissent par vous remercier.",
           "4": "Les soldats vous reconnaissent avant même que vous ayez parlé. Ils refusent votre aide : ils ne laisseront pas un pilleur approcher de leurs morts. L'un d'eux vous barre le passage, l'épée à la main. Vous reculez, les jambes tremblantes, puis vous vous éloignez.",
-          "5": "Votre familier renifle l'air, puis suit l'odeur du sang jusque dans les hautes herbes. Vous y trouvez un soldat blessé et l'aidez à revenir auprès des siens, en faisant des pauses pour qu'il reprenne son souffle. Les soldats font une collecte et vous remettent une bourse bien remplie.",
+          "5": "Votre familier renifle l'air, puis suit l'odeur du sang jusque dans les hautes herbes. Vous y trouvez un soldat blessé et l'aidez à revenir auprès des siens, en faisant des pauses pour qu'il reprenne son souffle. Les soldats font une collecte et vous remettent une bourse bien remplie en remerciement.",
           "6": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous et vous frappe au visage. Encore sonné, vous le repoussez, et il s'enfuit à travers champs avant que les soldats n'arrivent.",
-          "7": "Le sergent vous reconnaît : votre guilde a bonne réputation dans la compagnie du Fer-Rouge. Il vous traite en allié. Vous l'aidez un moment à porter les blessés jusqu'au chariot, puis il vous paie comme l'un de ses hommes.",
+          "7": "Le sergent vous reconnaît : votre guilde a bonne réputation dans la compagnie du Fer-Rouge, et il vous traite en allié. Vous l'aidez un moment à porter les blessés jusqu'au chariot, puis il vous paie comme l'un de ses hommes.",
           "8": "Les soldats acceptent votre aide. Votre arme se met à luire quand vous la posez dans l'herbe pour bander la jambe d'un blessé. Fasciné, l'homme ne la quitte plus des yeux et se laisse soigner sans un cri. Soulagé, le sergent vous glisse quelques pièces."
         }
       },
@@ -1137,12 +1137,12 @@
           "6": "Vous retournez un brigand pour fouiller sa ceinture. Il n'était pas mort : il ouvre les yeux, tire un couteau de sa botte et se relève en grimaçant, une main pressée contre son flanc blessé.",
           "7": "Vous vous penchez sur les corps quand un homme vous attrape la cheville. C'est le chef de la bande, caché parmi ses hommes tombés. Il se relève, épée en main, et se place entre vous et sa besace.",
           "8": "Vous vous penchez sur un brigand qui n'était pas mort. Il vous renverse et vous entaille la cuisse d'un coup de couteau. Vous êtes trop fatigué pour lui résister quand il se sert dans votre bourse. Il vous laisse étendu parmi les corps, la jambe en sang.",
-          "9": "Les brigands tombés n'ont plus un sou sur eux, mais leurs ceintures sont de bon cuir. Vous prenez le temps d'en défaire les boucles et emportez le cuir avant qu'un soldat regarde de votre côté."
+          "9": "Les brigands tombés n'ont plus un sou sur eux, mais leurs ceintures sont de bon cuir. Vous prenez le temps d'en défaire les boucles et emportez le cuir avant qu'un soldat ne regarde de votre côté."
         },
         "fights": {
           "6": {
-            "won": "Le brigand renonce à se battre. Sa ceinture était bien garnie : il laisse tomber une bourse pleine de pièces avant de s'éloigner.",
-            "lost": "Le brigand vous envoie rouler entre les corps, se sert dans votre bourse et file vers les collines avant que les mercenaires interviennent."
+            "won": "Le brigand renonce à se battre. Il jette quelques pièces à vos pieds pour que vous le laissiez partir, et s'éloigne en se tenant le flanc.",
+            "lost": "Le brigand vous envoie rouler entre les corps, se sert dans votre bourse et file vers les collines avant que les mercenaires n'interviennent."
           },
           "7": {
             "won": "Le chef des brigands bat en retraite. Dans la besace qu'il laisse derrière lui, vous trouvez des pièces et un objet.",
@@ -1286,17 +1286,17 @@
   "28": {
     "text": "Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciateurs crie qu'un des Colosses, les bêtes géantes endormies sur les îles du large, se réveillera un jour pour de bon. L'un de ses compagnons descend jusqu'aux planches et vous invite à rejoindre leur cause.",
     "introVariants": {
-      "amulet": "Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciateurs crie qu'un des Colosses, les bêtes géantes endormies sur les îles du large, se réveillera un jour pour de bon. L'un de ses compagnons descend jusqu'aux planches. Il désigne l'amulette à votre cou et vous invite à monter avec les autres."
+      "amulet": "Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciateurs crie qu'un des Colosses, les bêtes géantes endormies sur les îles du large, se réveillera un jour pour de bon. L'un de ses compagnons descend jusqu'aux planches, désigne l'amulette à votre cou et vous invite à monter avec les autres."
     },
     "possibilities": {
       "accept": {
         "text": "Se joindre à la troupe.",
         "outcomes": {
           "0": "Vous montez sur la butte, et le chef vous fait asseoir près de lui pour vous expliquer ses calculs : les marées, les vents, le jour où un Colosse se réveillera pour de bon. Il avoue s'être trompé de date bien des fois et vous détaille chacune de ses erreurs. Quand il se tait enfin, des heures ont passé.",
-          "1": "Vous suivez le compagnon sur la butte, où l'on vous confie la pancarte de la troupe, ornée d'un Colosse qui sort de la mer devant un village. Vous la brandissez un moment face aux passants, puis vous vous rappelez qu'on ne gagne pas la Couronne en brandissant des pancartes. Vous rendez la pancarte et reprenez la route.",
+          "1": "Vous suivez l'homme sur la butte, où l'on vous confie la pancarte de la troupe, ornée d'un Colosse qui sort de la mer devant un village. Vous la brandissez un moment face aux passants, puis vous vous rappelez qu'on ne gagne pas la Couronne en brandissant des écriteaux. Vous rendez la pancarte et reprenez la route.",
           "2": "Vous rejoignez la troupe sur sa butte, mais quand le chef annonce que le Colosse de cette semaine ne se rendormira pas, un rire vous échappe. Vexés, ses compagnons vous chassent de la butte. En descendant, vous glissez et roulez jusque dans la boue, couvert d'écorchures. Le temps de vous en extraire, la troupe a repris ses annonces sans vous.",
           "3": "Pour fêter votre arrivée, la troupe partage ses provisions sur la butte : du pain noir et une soupe de cresson cueilli dans le marais. Vous mangez de bon appétit pendant que le chef vous détaille la catastrophe à venir.",
-          "4": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Au milieu des planches, son poids vous déséquilibre, et vous basculez avec elle dans la boue. Elle vous retombe sur le pied. Deux compagnons la soulèvent, et vous regagnez les planches en boitant.",
+          "4": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Au milieu des planches, son poids vous déséquilibre, et vous basculez avec elle dans la boue. Elle vous retombe sur le pied. Deux Annonciateurs la soulèvent, et vous regagnez les planches en boitant.",
           "5": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Vous la portez sur l'épaule jusqu'au bout des planches, mais devez la poser plusieurs fois pour reprendre votre souffle. Sur la terre ferme, la troupe vous remercie, et vous repartez l'épaule meurtrie.",
           "6": "Les Annonciateurs lèvent le camp, et le chef vous confie leur cloche d'alarme, une cloche de bronze grosse comme un seau, que deux d'entre eux portent d'ordinaire sur une perche. Vous la hissez seul sur votre épaule et la portez jusqu'au bout des planches sans la reposer. Ébahi, le chef vous remercie en vous donnant quelques pièces de la caisse des dons.",
           "7": "Le chef vous accueille parmi les siens. Vous faites un don pour la cause et il vous passe au cou l'amulette de la troupe, censée protéger du Colosse le jour où il traversera la mer. En reprenant la route, vous l'examinez : un simple caillou percé, pendu à un cordon.",
@@ -1315,27 +1315,27 @@
         "text": "Refuser poliment.",
         "outcomes": {
           "0": "Vous déclinez poliment et poursuivez votre chemin sur les planches. Du haut de sa butte, le chef vous prédit que vous le regretterez.",
-          "1": "Vous déclinez poliment, mais la troupe lève le camp au même moment et s'engage sur les planches devant vous, cloche en tête. Impossible de la doubler sans finir dans la boue : vous attendez derrière elle chaque fois que le chef s'arrête pour refaire son annonce. Le compagnon qui vous a abordé en profite pour vous réciter tous les signes de la catastrophe.",
-          "2": "Vous déclinez poliment, et le compagnon n'insiste pas. Il vous conseille seulement, le jour venu, de courir vers le Mont Célestrum, le seul endroit qu'un Colosse n'atteindra pas, puis remonte sur la butte.",
+          "1": "Vous déclinez poliment, mais la troupe lève le camp au même moment et s'engage sur les planches devant vous, cloche en tête. Impossible de la doubler sans finir dans la boue : vous attendez derrière elle chaque fois que le chef s'arrête pour refaire son annonce. L'homme qui vous a abordé en profite pour vous réciter tous les signes de la catastrophe.",
+          "2": "Vous déclinez poliment, et l'homme n'insiste pas. Il vous conseille seulement, le jour venu, de courir vers le Mont Célestrum – le seul endroit qu'un Colosse n'atteindra pas – puis remonte sur la butte.",
           "3": "Vous déclinez poliment, mais la troupe s'engage sur les planches devant vous, à petits pas. Vous la rattrapez à grandes enjambées et tentez de vous faufiler à côté d'elle. Votre pied glisse sur le bord des planches, et vous voilà dans la boue jusqu'aux genoux, sous les rires des Annonciateurs. Il vous faut un moment pour regagner le chemin.",
-          "4": "Vous déclinez poliment, mais du haut de sa butte, le chef vous reconnaît. Il interrompt son annonce pour vous montrer du doigt : si même les voleurs courent les routes, la catastrophe est proche. Ses compagnons se serrent autour de leur caisse des dons jusqu'à ce que vous ayez quitté les planches.",
-          "5": "Vous déclinez poliment. Le compagnon, qui a remarqué votre bourse rebondie, accepte votre refus avec un grand sourire. Il vous heurte en vous cédant le passage et s'excuse. Plus loin, vous découvrez votre bourse entrouverte : il vous manque une bonne poignée de pièces.",
+          "4": "Vous déclinez poliment, mais du haut de sa butte, le chef vous reconnaît. Il interrompt son annonce pour vous montrer du doigt : si même les voleurs courent les rues, alors la catastrophe est proche. Ses compagnons se serrent autour de leur caisse des dons jusqu'à ce que vous ayez quitté les planches.",
+          "5": "Vous déclinez poliment. L'homme, qui a remarqué votre bourse rebondie, accepte votre refus avec un grand sourire. Il vous heurte en vous cédant le passage et s'excuse. Plus loin, vous découvrez votre bourse entrouverte : il vous manque une bonne poignée de pièces.",
           "6": "Vous déclinez poliment. Au même instant, votre familier s'envole au-dessus du marais, et le chef y voit aussitôt un signe : les bêtes fuient avant la catastrophe. Pendant qu'il l'annonce à toute la troupe, vous reprenez la route, et votre familier vous rejoint un peu plus loin.",
-          "7": "Vous déclinez poliment et ôtez l'amulette de la troupe pour la rendre au compagnon. Il la reprend, déçu, et la range avec les autres."
+          "7": "Vous déclinez poliment et ôtez l'amulette de la troupe pour la rendre à l'homme. Il la reprend, déçu, et la range avec les autres."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous restez planté sur les planches sans répondre, pendant que le compagnon vous détaille la catastrophe. Faute de réponse, il finit par se lasser et remonte sur la butte attendre le prochain voyageur.",
-          "1": "Vous fixez la butte sans un mot, l'air hagard. Les Annonciateurs vous croient frappé par une vision de la catastrophe : ils vous font asseoir parmi eux et vous servent une tisane brûlante, en attendant que vous racontiez ce que vous avez vu. Vous finissez la tisane et repartez sans rien dire.",
-          "2": "Pour ne pas avoir à leur répondre, vous quittez les planches et coupez à travers les roseaux. Mais tous les roseaux se ressemblent, et il vous faut des heures pour retrouver la route.",
-          "3": "Pour vous amuser, vous montrez l'horizon en criant qu'un Colosse arrive. Le compagnon se rue au sommet de la butte pour regarder, puis comprend la farce. Trop lent pour fuir sur les planches glissantes, vous êtes rattrapé et poussé dans la boue, le genou écorché contre le bord d'une planche. Vous mettez un moment à regagner le chemin sous ses reproches.",
-          "4": "Pour vous amuser, vous montrez l'horizon en criant qu'un Colosse arrive. Le compagnon se rue au sommet de la butte pendant qu'un autre Annonciateur sonne la cloche. Le temps qu'ils comprennent la farce, vous êtes déjà au bout des planches, poursuivi par leurs cris.",
+          "0": "Vous restez planté sur les planches sans répondre, pendant que l'homme vous détaille la catastrophe. Faute de réponse, il finit par se lasser et remonte sur la butte attendre le prochain voyageur.",
+          "1": "Vous fixez la butte sans un mot, l'air hagard. Les Annonciateurs vous croient frappé par une vision de la catastrophe : ils vous font asseoir parmi eux et vous servent une tisane brûlante, en attendant que vous racontiez ce que vous avez vu. Vous finissez la tisane, qui vous requinque, et repartez sans rien dire.",
+          "2": "Pour ne pas avoir à leur répondre, vous quittez les planches et coupez à travers les marais. Mais tous les roseaux se ressemblent, et il vous faut des heures pour retrouver la route.",
+          "3": "Pour vous amuser, vous montrez l'horizon en criant qu'un Colosse arrive. L'homme se rue au sommet de la butte pour regarder, puis comprend la farce. Trop lent pour fuir sur les planches glissantes, vous êtes rattrapé et poussé dans la boue, le genou écorché contre le bord d'une planche. Vous mettez un moment à regagner le chemin sous ses reproches incessants.",
+          "4": "Pour vous amuser, vous montrez l'horizon en criant qu'un Colosse arrive. L'homme se rue au sommet de la butte pendant qu'un autre Annonciateur sonne la cloche. Le temps qu'ils comprennent la farce, vous êtes déjà au bout des planches, poursuivi par leurs cris.",
           "5": "Fatigué, vous vous asseyez au bord des planches pendant que le chef parle, et sa voix monotone finit par vous endormir. À votre réveil, la troupe est partie, et sa cloche sonne au loin.",
-          "6": "Pendant que vous restez muet, votre familier s'avance sur les planches, qui s'enfoncent dans la boue sous son poids. Pour le chef, c'est un signe : la terre cède déjà. Vous guidez votre familier sur la butte et le rassurez. Il vous faut ensuite un long moment pour remettre les planches en place avec les compagnons.",
-          "7": "Pendant que vous hésitez, votre fantôme flotte jusqu'au compagnon et passe au travers de lui. L'homme hurle, et le chef y voit un esprit venu les prévenir de la catastrophe. La troupe vous tend une poignée de pièces tirées de sa caisse des dons pour que vous emmeniez votre fantôme loin d'ici.",
+          "6": "Pendant que vous restez muet, votre familier s'avance sur les planches, qui s'enfoncent dans la boue sous son poids. Pour le chef, c'est un signe : la terre cède déjà. Vous guidez votre familier sur la butte et le rassurez. Il vous faut ensuite un long moment pour remettre les planches en place avec les Annonciateurs.",
+          "7": "Pendant que vous hésitez, votre fantôme flotte jusqu'à l'homme et passe au travers de lui. Il hurle, et le chef y voit un esprit venu les prévenir de la catastrophe. La troupe vous tend une poignée de pièces tirées de sa caisse des dons pour que vous emmeniez votre fantôme loin d'ici.",
           "8": "Pendant que vous restez muet, le chef vous reconnaît et met sa troupe en garde contre vous. Ses compagnons se serrent autour de leur caisse des dons. Un voyageur lève les yeux vers le chef. Vous en profitez pour prendre un objet dans son sac, posé au pied de la butte, et filez par les planches.",
-          "9": "Pendant que vous hésitez, le cordon de votre amulette cède, et le caillou tombe entre deux planches, dans la boue. Le compagnon soupire et vous propose de vous en vendre une autre."
+          "9": "Pendant que vous hésitez, le cordon de votre amulette cède, et le caillou tombe entre deux planches, dans la boue. L'homme soupire et vous propose de vous en vendre une autre, mais vous refusez."
         }
       }
     }
@@ -2696,77 +2696,74 @@
     }
   },
   "46": {
-    "text": "À Boug-Coton, devant l'Auberge du Seigneur, Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. On dit qu'avec sa mandoline et ses poudres, il fait vivre ses chansons pour de bon à ceux qui l'écoutent. Il vous repère dans la foule et vous demande sur quel thème chanter.",
+    "text": "À Boug-Coton, devant l'Auberge du Seigneur, Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. Sa mandoline, héritée de son maître, fait vivre ses chansons à qui les écoute ; quand elle résiste, une pincée de poudre fait le reste. Il lui faut quelqu'un pour vivre la prochaine devant la foule : il vous désigne et vous laisse choisir le thème.",
     "possibilities": {
-      "end": {
+      "singHero": {
+        "text": "Chanter vos exploits.",
         "outcomes": {
-          "0": "Faute de réponse, Pérotin hausse les épaules et reprend ses chansons habituelles, justes mais sans âme. Rien ne s'anime, et la foule s'en va peu à peu. Vous reprenez votre route.",
-          "1": "Pérotin agite une pincée de poudre sous votre nez pour vous tirer de votre rêverie. Vous éternuez sans pouvoir vous arrêter, la tête qui tourne, pendant qu'il reprend ses chansons. Il vous faut un moment pour retrouver vos esprits.",
-          "2": "Intrigué par votre silence, Pérotin improvise une chanson sur un rêveur qui ne répond jamais, sans la moindre poudre. La foule rit de bon cœur en vous montrant du doigt. Un peu vexé, vous attendez la fin du couplet pour reprendre votre route.",
-          "3": "Pérotin reprend ses chansons, mais le vent vous rabat sa poudre au visage et vous vacillez. Un sergent de la Garde vous reconnaît : des voyageurs lui ont raconté comment vous les avez secourus. Il vous allonge sur un banc près de l'auberge. Vous y dormez plusieurs heures.",
-          "4": "Vous ne répondez pas, et Pérotin approche avec une pincée de poudre. À la vue de votre familier qui s'avance, le ménestrel sursaute et respire toute la pincée. Il vous prend pour un aubergiste à qui il doit de l'argent et vous paie sa dette. Vous gardez les pièces sans rien dire."
+          "0": "Faute d'exploits à chanter, Pérotin vous en invente un à votre mesure : un duel contre une oie, au bord d'une mare. Dans sa chanson, l'oie a la taille d'un cheval. Vous esquivez ses coups de bec en roulant sur les pavés, et la foule rit aux larmes. Pérotin vous laisse les rares pièces du chapeau.",
+          "1": "Pérotin chante l'exploit dont rêve tout aventurier : rendormir un Colosse, l'une des bêtes géantes des îles du large. Dans la chanson, vous l'endormez d'une berceuse, et vous la chantez pour de bon, si doucement que la moitié de la terrasse se met à ronfler. Pérotin en rit tant qu'il vous laisse une part du chapeau.",
+          "2": "Pérotin vous fait terrasser un dragon devant tout le village. À la dernière note, vous êtes debout sur une table de la terrasse, une chaise brandie au-dessus de la tête, face à un noble qui protège sa chope des deux mains. La foule applaudit, le noble beaucoup moins : vous lui offrez une autre chope pour vous faire pardonner.",
+          "3": "Dans la chanson, vous traversez une salle aux trésors truffée de pièges, et la foule vous voit faire pour de bon : vous bondissez par-dessus un banc, glissez sous une table et franchissez la place sans rien renverser. Les pièces pleuvent dans le chapeau, et Pérotin vous en laisse la moitié, avec un objet de son sac.",
+          "4": "Dans la chanson, vous traversez une salle aux trésors truffée de pièges. Trop lent pour esquiver la première lame, vous plongez à plat ventre sur les pavés de la place. La lame était imaginaire, mais votre genou écorché, lui, est bien réel.",
+          "5": "Vous racontez à Pérotin vos années de route et les embuscades déjouées. Il n'a rien à inventer : sa chanson fait revivre vos combats, et vous les rejouez coup pour coup devant la foule. Les nobles de la terrasse en redemandent, et Pérotin vous laisse la moitié d'un chapeau bien rempli.",
+          "6": "Vous racontez à Pérotin vos premières aventures : quelques combats gagnés, une ou deux belles frayeurs. Sa chanson les fait revivre, et la foule vous voit esquiver des coups invisibles avec un certain talent. On lance quelques pièces dans le chapeau, et Pérotin vous en laisse une part.",
+          "7": "Pérotin a à peine commencé que les villageois ajoutent leurs couplets : chacun connaît un service que vous avez rendu. La chanson devient la leur. À la fin, une vieille femme vous met un objet dans les mains et refuse de le reprendre.",
+          "8": "Pérotin n'a pas besoin de vos explications : votre nom circule déjà dans les auberges, et l'on y raconte vos exploits. Sa chanson fait revivre les plus célèbres, et la foule reprend les refrains en chœur. Le chapeau déborde, et il vous en laisse une bonne part.",
+          "9": "Pour illustrer vos exploits, vous levez votre arme, qui rougeoie doucement. La poudre que souffle Pérotin retombe dessus et s'embrase en une gerbe d'étincelles. La foule en reste bouche bée, et Pérotin en fait le clou de sa chanson. Le chapeau se remplit, et il vous en laisse une part.",
+          "10": "Pérotin connaît déjà vos exploits : il a entendu un barde de Claire de Ville chanter votre ballade, celle que vous lui avez dictée. Piqué au vif, il la reprend avec sa poudre, et chaque bataille enjolivée prend vie autour de vous. Vous vous écorchez le coude contre une table en esquivant le géant du troisième couplet, et il vous faut un bon moment pour en venir à bout."
         }
       },
       "singCrazyLove": {
         "text": "Chanter un amour fou.",
         "outcomes": {
-          "0": "Pérotin vous souffle sa poudre et chante un amour fou. Vous tombez éperdument amoureux du premier visage que vous voyez : celui d'un garde, à la porte de l'auberge. Vous le suivez en lui déclarant votre flamme, tant et si bien qu'il vous menace du cachot. La frayeur vous rend vos esprits d'un coup, mais vous tremblez encore.",
-          "1": "La chanson vous emmène en mer avec un seul matelot : votre amour. Sur une île déserte, une croix marque un trésor. Par cupidité, vous repartez avec le coffre et sans le matelot. Au réveil, l'or s'est envolé avec la chanson, mais vous tenez un objet bien réel.",
-          "2": "Pérotin a entendu parler de vos exploits et vous demande de qui vous êtes épris. Vous ne lui donnez aucun nom : il chante la Vieille et le Faux Monstre, où la vieille s'éprend du monstre sans savoir que c'est vous sous le déguisement. Sa poudre est trop légère et vous connaissez la fin, mais vous restez un moment pour voir s'il a changé le dernier couplet.",
+          "0": "La chanson vous emmène en mer avec un seul matelot : votre amour. Sur une île déserte, une croix marque un trésor. Par cupidité, vous repartez avec le coffre et sans le matelot. Au réveil, l'or s'est envolé avec la chanson, mais vous tenez un objet bien réel.",
+          "1": "Pérotin vous souffle sa poudre au nez, et vous tombez éperdument amoureux du premier regard que vous croisez : celui d'un cheval attaché devant l'écurie. Vous lui déclamez des vers devant tout le village, et il vous mâchonne la manche en retour. Quand l'effet retombe, la foule pleure de rire, et Pérotin vous glisse quelques pièces pour la peine.",
+          "2": "Dans la chanson, vous chantez sous le balcon de votre amour. En vrai, vous chantez à pleins poumons sous une fenêtre de l'auberge, où un noble essayait de dormir. Il vous vide son pot à eau sur la tête. La foule applaudit le noble, puis vous, et Pérotin vous laisse quelques pièces pour sécher.",
           "3": "Votre familier vient se poser tout près de Pérotin. Ravi, Pérotin l'ajoute à sa chanson, qui tourne à la noce de village : on danse, on pleure, on trinque. Quand la vision se dissipe, la foule émue a rempli le chapeau, et Pérotin partage avec vous.",
           "4": "Pérotin vous dévisage et sourit : il connaît les histoires qui courent sur vos larcins. Il chante votre amour pour une voleuse de grand chemin qui vous ressemble trait pour trait. Vous filez le parfait amour quand un passant vous heurte. La vision se dissipe : votre bourse est plus légère. Pérotin jure n'y être pour rien.",
-          "5": "Pérotin vous voit grimacer et change de couplet : dans sa chanson, votre amante passe la nuit à soigner vos plaies. Quand la vision se dissipe, vous avez bel et bien un pansement au bras. Pérotin sifflote en refermant un pot d'onguent."
-        }
-      },
-      "singHero": {
-        "text": "Chanter vos exploits.",
-        "outcomes": {
-          "0": "Pérotin ne connaît le métier d'aventurier que par les récits d'auberge, et vos rares exploits ne l'aident guère. Sa chanson vous promène dans une forêt banale, jusqu'à une clairière vide. Vous en sortez quelques minutes plus tard, déçu.",
-          "1": "Dans sa chanson, Pérotin vous ramène juste avant votre demande. Sa poudre est si fidèle que vous refaites la même demande, et lui la même chanson. Cela tourne en boucle pendant des heures. Il finit par avoir pitié de vous et vous fait respirer un antidote.",
-          "2": "Pérotin chante vos exploits à sa façon, et sa poudre vous les fait vivre : vous traversez une salle aux trésors truffée de pièges, sans une égratignure. La foule, captivée, remplit le chapeau. Pérotin vous en laisse une part et un objet de son sac, mais sa poudre vous retourne l'estomac.",
-          "3": "Dans la chanson de Pérotin, vous traversez une salle aux trésors truffée de pièges sans même ralentir : les lames passent derrière vous, les dalles s'effondrent après votre passage. La foule retient son souffle, puis jette ses pièces à pleines mains. Pérotin vous laisse la moitié du chapeau et un objet de son sac.",
-          "4": "Vous lui racontez vos années de route et les embuscades déjouées. Pérotin n'a rien à inventer : sa chanson fait revivre vos aventures à toute la foule. Les nobles sortis de l'auberge en redemandent. Le chapeau se remplit, et il vous en laisse la moitié.",
-          "5": "Vous lui racontez vos premières aventures : quelques combats gagnés, une ou deux belles frayeurs. Sa chanson les fait revivre à la foule, sans plus. On écoute avec plaisir et on lance quelques pièces dans le chapeau. Pérotin vous en laisse une part.",
-          "6": "Pérotin a à peine commencé que les villageois ajoutent leurs couplets : chacun connaît un service que vous avez rendu. La chanson devient la leur. À la fin, une vieille femme vous met un objet dans les mains et refuse de le reprendre.",
-          "7": "Pérotin n'a pas besoin de vos explications : votre nom circule déjà dans les auberges, et l'on y raconte vos exploits. Sa chanson fait revivre les plus célèbres, et la foule reprend les refrains en chœur. Le chapeau déborde, et il vous en laisse une bonne part.",
-          "8": "Pour illustrer vos exploits, vous levez votre arme, qui rougeoie doucement. La poudre que souffle Pérotin retombe dessus et s'embrase en une gerbe d'étincelles. La foule en reste bouche bée, et Pérotin en fait le clou de sa chanson. Le chapeau se remplit, et il vous en laisse une part.",
-          "9": "Pérotin connaît déjà vos exploits : il a entendu un barde de Claire de Ville chanter votre ballade, celle que vous lui avez dictée. Piqué au vif, il la reprend avec sa poudre, et chaque bataille enjolivée prend vie autour de vous. Vous vous écorchez le coude contre une table en esquivant le géant du troisième couplet, et il vous faut un bon moment pour en venir à bout."
+          "5": "Pérotin vous voit grimacer et change de couplet : dans sa chanson, votre amante passe la nuit à soigner vos plaies. Quand la vision se dissipe, vous avez bel et bien un pansement au bras. Pérotin sifflote en refermant un pot d'onguent.",
+          "6": "Vous avez croisé trop de charlatans pour respirer la poudre qu'on vous jette au nez : vous retenez votre respiration. Sans elle, la mandoline vous emmène quand même, plus doucement : un bal, une main dans la vôtre, une valse lente. Quand la musique s'arrête, vous dansez avec la femme de l'aubergiste, qui rit et vous offre une part de tourte.",
+          "7": "Dans la chanson, vous couvrez votre amour de cadeaux, sans compter. En vrai, vous avez offert une tournée à toute la terrasse, et l'aubergiste vous tend la note avec un grand sourire. Les nobles boivent à votre santé, et votre bourse rebondie s'en trouve un peu moins ronde."
         }
       },
       "singLove": {
-        "text": "Chanter un amour terne et redondant.",
+        "text": "Chanter un amour sans histoires.",
         "outcomes": {
-          "0": "Vous voilà dans une vieille ferme, à cultiver la terre avec votre amour. Chaque mois, la récolte suffit tout juste. Vous y vivez trente ans sans vous ennuyer. Pérotin vous réveille des heures plus tard : il a forcé la dose, et chaque minute de chanson a duré un mois.",
-          "1": "Cette demande inquiète Pérotin : qui réclame un amour sans couleur doit être bien malheureux. Il range ses poudres et vous chante tout doucement une chanson de réconfort. Vous n'étiez pas triste, mais elle vous fait un bien fou.",
-          "2": "Pérotin vous chante un couple où votre moitié, c'est vous. La dispute entre vous et vous-même éclate devant la foule. Dans vos grands gestes, vous cassez une cruche. Pérotin arrête tout et vous payez la casse, encore triste de vous être quitté.",
-          "3": "Pérotin vous chante un couple où votre moitié, c'est vous. La scène de ménage tourne à la bagarre. Vous frappez fort : d'un seul coup, vous vous mettez vous-même à terre. La foule n'a jamais vu ça et vous lance des pièces. Votre mâchoire, elle, vous fait mal.",
+          "0": "Pérotin vous chante une vie à deux dans une petite ferme du Berceau : les semailles, les moissons, la soupe du soir, trente ans sans une dispute. Il a eu la main lourde sur la poudre, et vous restez des heures à revivre chaque saison. Vous vous relevez les genoux raides, avec le sentiment d'avoir vieilli d'autant.",
+          "1": "Cette demande inquiète Pérotin : qui réclame un amour sans histoires doit avoir le cœur bien las. Il range ses poudres et vous chante tout bas un air de réconfort. Vous n'étiez pas triste, mais vos épaules se détendent, et vous repartez le cœur léger.",
+          "2": "Pérotin vous chante un couple bien tranquille où vous tenez les deux rôles. Tout va bien jusqu'à ce que vous vous disputiez pour savoir qui fera la vaisselle. Dans vos grands gestes, vous renversez la cruche d'un noble de la terrasse. Vous la lui payez, encore fâché contre vous-même.",
+          "3": "Pérotin vous chante un couple bien tranquille où vous tenez les deux rôles. La dispute pour savoir qui fera la vaisselle tourne à la bagarre, et vous frappez fort : d'un seul coup de poing, vous vous envoyez vous-même au tapis. La foule n'a jamais vu ça et vous lance des pièces. Votre mâchoire, elle, vous fait mal.",
           "4": "Pérotin remarque votre familier, qui n'a pas bougé depuis votre arrivée, et s'en inspire. Il chante un amour si lent et si tiède que vous vous endormez au deuxième couplet. Vous vous réveillez contre le mur de l'auberge, votre familier endormi à côté de vous.",
-          "5": "Pérotin vous chante un couple où votre moitié, c'est vous. La dispute éclate devant la foule. Des badauds reconnaissent en vous la personne dont les voyageurs vantent les services. Ils glissent quelques pièces à Pérotin pour la chanson. Pour vous consoler de vous être quitté, ils vous en donnent aussi."
+          "5": "Pérotin vous chante un amour sans histoires et sans le sou : dans la chanson, vous recomptez chaque soir vos dernières pièces à deux. En vrai, vous les recomptez une à une devant toute la place. Attendris, des villageois en ajoutent quelques-unes dans votre main.",
+          "6": "Dans la chanson, vous préparez chaque soir le souper de votre amour. En vrai, vous avez filé dans les cuisines de l'auberge. Le cuisinier, d'abord furieux, goûte votre ragoût et vous garde aux fourneaux jusqu'à la fin du service, plus longtemps que prévu. Il vous paie, et vous ressortez en sentant le thym."
         }
       },
       "singRoyalty": {
         "text": "Chanter la royauté.",
         "outcomes": {
-          "0": "Pérotin a des dettes, alors il flatte : il chante les louanges des ducs, des comtes et de leurs ancêtres. Un seigneur descendu à l'auberge s'arrête pour écouter, la main sur le cœur. À la dernière note, il donne une grosse bourse au ménestrel, et une autre à vous.",
-          "1": "Pérotin n'aime pas le pouvoir en place. Il vous souffle sa poudre, et vous voilà à la tête du peuple, en marche vers le palais. Une corde de la mandoline casse. Vous êtes debout sur une table devant l'auberge, à menacer les clients d'une fourche que le garçon d'écurie vous réclame. Des gardes vous désarment et vous conduisent au cachot.",
-          "2": "La chanson vous fait vivre une journée dans la peau de la reine Aliénor : des audiences sans fin, des broderies et des ragots sur les allées et venues de sa fille. Rien d'utile, tout sort des fioles de Pérotin. Vous revenez à vous quelques instants plus tard.",
-          "3": "Pérotin chante les louanges des ducs et des comtes. Un seigneur descendu à l'auberge s'arrête, conquis. Puis il vous reconnaît aux récits de vos larcins, et son sourire disparaît. Il donne sa bourse au ménestrel seul, qui hausse les épaules d'un air désolé. Vous repartez les mains vides.",
-          "4": "En voyant votre allure de chevalier, Pérotin garde pour lui ses couplets contre le pouvoir et chante l'histoire des sept Élus. Le temps d'une chanson, vous chevauchez à leurs côtés. À la fin, un vieux noble sorti de l'auberge vous serre la main et vous offre un objet de sa jeunesse.",
-          "5": "Pérotin vous met à la tête du peuple, en marche vers le palais, puis une corde de la mandoline casse. Debout sur une table devant l'auberge, vous tenez la fourche que le garçon d'écurie vous réclame. Vous sautez à terre et filez dans une ruelle avant que la Garde arrive, puis attendez longtemps derrière la forge avant d'oser ressortir.",
-          "6": "Pérotin remarque votre familier, une bête peu commune, et en fait le roi de sa chanson. Il lui donne une cour, des impôts et un bouffon : vous. Les nobles, hilares, paient un deuxième couplet, puis un troisième. Vous repartez la bourse plus lourde, un peu vexé tout de même."
+          "0": "Pérotin a des dettes, alors il flatte : il chante les seigneurs de Boug-Coton et leurs ancêtres, et vous voilà à leurs côtés dans leurs plus belles batailles. Un seigneur de la terrasse écoute, la main sur le cœur. À la dernière note, il donne une grosse bourse au ménestrel, et une autre à vous.",
+          "1": "Pérotin n'aime pas les seigneurs, et sa chanson le montre : vous voilà à la tête du peuple, en marche vers le palais. À la dernière note, vous êtes debout sur une table de la terrasse, une fourche de l'écurie à la main, à sommer les nobles de rendre leurs titres. La Garde vous emmène au cachot. Pérotin, lui, a déjà disparu.",
+          "2": "Pérotin n'aime pas les seigneurs, et sa chanson le montre : vous voilà à la tête du peuple, en marche vers le palais. À la dernière note, vous êtes debout sur une table de la terrasse, une fourche de l'écurie à la main, devant des nobles livides. Vous sautez à terre et filez dans une ruelle avant que la Garde n'arrive, puis attendez longtemps derrière la forge avant d'oser ressortir.",
+          "3": "La chanson vous fait vivre une journée dans la peau de la reine Aliénor : des audiences sans fin, des broderies, des révérences, et pas un moment à soi. Quand vous revenez à vous, vous saluez la foule d'une révérence parfaite. On vous applaudit poliment, et vous plaignez un peu la reine.",
+          "4": "Pérotin commence par flatter les seigneurs de la terrasse, puis glisse un couplet sur leurs dettes. Comme c'est vous qui vivez la chanson, c'est vous qui le chantez à pleine voix, le doigt pointé sur eux. Les nobles s'étranglent, et leurs valets vous poussent hors de la place, dans la poussière de la rue.",
+          "5": "Pérotin chante les louanges des ducs et des comtes. Un seigneur descendu à l'auberge s'arrête, conquis. Puis il vous reconnaît aux récits de vos larcins, et son sourire disparaît. Il donne sa bourse au ménestrel seul, qui hausse les épaules d'un air désolé. Vous repartez les mains vides.",
+          "6": "En voyant votre allure de chevalier, Pérotin garde pour lui ses couplets contre le pouvoir et chante l'histoire des sept Élus. Le temps d'une chanson, vous chevauchez à leurs côtés. À la fin, un vieux noble sorti de l'auberge vous serre la main et vous offre un objet de sa jeunesse.",
+          "7": "Pérotin remarque votre familier, une bête peu commune, et en fait le roi de sa chanson. Il lui donne une cour, des impôts et un bouffon : vous. Les nobles, hilares, paient un deuxième couplet, puis un troisième. Vous repartez la bourse plus lourde, un peu vexé tout de même."
         }
       },
       "singWork": {
         "text": "Chanter le métier de ménestrel.",
         "outcomes": {
-          "0": "Attristé par la demande, Pérotin vous donne son rôle. Votre double vous réclame cette chanson et revient à la charge chaque fois que vous la terminez. Pérotin finit par vous faire boire un antidote. Affolé, vous demandez à l'aubergiste quel jour on est : vous n'êtes resté là que quelques heures.",
-          "1": "Nostalgique, Pérotin chante ses débuts. Vous voilà l'élève de maître Périssien, bercé par ses leçons et ses potions. À la dernière leçon, le vieux maître doit vous offrir sa mandoline. Pérotin y tient trop : il change la fin, et vous repartez avec un autre objet, bien réel.",
-          "2": "Pérotin chante son rêve : vous jouez de la guitare, seul dans une ruelle, quand un grand seigneur vous demande une chanson sur son amour. Vous l'improvisez. Le seigneur était bien réel, et son or aussi. Vous en donnez une part à Pérotin.",
-          "3": "Pérotin chante la misère du métier. Votre familier prend le chapeau et fait le tour de la foule, en insistant auprès des nobles. Personne n'ose refuser. Pérotin vous laisse une bonne part de la quête.",
-          "4": "Pérotin juge qu'un débutant apprend mieux en pratiquant. Il vous met un tambourin dans les mains et vous fait battre la mesure pendant tout son tour de chant, sans poudre ni pitié. Vous y gagnez des ampoules et quelques pièces.",
-          "5": "Dans la chanson de Pérotin, vous jouez de taverne en taverne. Les clients de la dernière vous jettent leurs chopes, qui rebondissent sur votre armure. Vous terminez quand même le refrain, ce qui fait rire jusqu'au tavernier. Quand la place reprend forme, des heures ont passé.",
-          "6": "Pérotin chante son rêve : vous jouez dans une ruelle quand un grand seigneur vous demande une chanson sur son amour. Vous l'improvisez. Le seigneur vous a bien entendu chanter devant l'auberge, mais on lui a parlé de vos vols. Il donne son or à Pérotin seul, qui vous en laisse quelques pièces.",
-          "7": "Pérotin chante la misère du métier : ses poudres coûtent cher, et sa dernière fiole est presque vide. Vous lui tendez la poussière d'étoile de votre sac. Il en jette une pincée au-dessus de la foule, et toute la place se met à danser jusqu'à la dernière note. Il vous la paie bien plus qu'elle ne vaut."
+          "0": "Pérotin chante la vraie vie d'un ménestrel : vous voilà sur les routes, chassé de chaque auberge par un patron à qui vous devez une note. Au dernier couplet, vous jurez à pleine voix de tout rembourser. Sur le seuil, le patron de l'Auberge du Seigneur vous prend au mot devant toute la place, et vous réglez la note de Pérotin, qui vous en remercie chaleureusement.",
+          "1": "Pérotin vous donne son rôle : vous voilà ménestrel devant l'auberge, et un voyageur vous demande de chanter le métier de ménestrel. Vous chantez, et dans votre chanson, un voyageur vous demande la même chose. La boucle tourne des heures, jusqu'à ce que Pérotin vous claque des doigts sous le nez. Le soleil a bien baissé.",
+          "2": "Nostalgique, Pérotin chante ses débuts. Vous voilà l'élève du vieux maître Périssien, qui vous apprend à faire vibrer une corde jusqu'à ce que la pierre chante avec elle. À la dernière leçon, le maître vous tend sa mandoline. Pérotin s'arrête net, change la fin, et vous repartez avec un objet de son sac à la place.",
+          "3": "Pérotin chante son rêve : vous jouez seul dans une ruelle quand un grand seigneur vous demande une chanson sur son amour. Vous l'improvisez. Le seigneur était bien réel, et son or aussi. Vous en donnez une part à Pérotin.",
+          "4": "Pérotin chante son rêve : vous jouez dans une ruelle quand un grand seigneur vous demande une chanson sur son amour. Vous l'improvisez. Le seigneur vous a bien entendu chanter devant l'auberge, mais on lui a parlé de vos vols. Il donne son or à Pérotin seul, qui vous en laisse quelques pièces.",
+          "5": "Pérotin chante la misère du métier. Votre familier prend le chapeau et fait le tour de la foule, en insistant auprès des nobles. Personne n'ose refuser. Pérotin vous laisse une bonne part de la quête.",
+          "6": "Pérotin juge qu'un débutant apprend mieux en pratiquant. Il vous met un tambourin dans les mains et vous fait battre la mesure pendant tout son tour de chant, sans poudre ni pitié. Vous y gagnez des ampoules et quelques pièces.",
+          "7": "Dans la chanson de Pérotin, vous jouez de taverne en taverne. Les clients de la dernière vous jettent leurs chopes, qui rebondissent sur votre armure. Vous terminez quand même le refrain, ce qui fait rire jusqu'au tavernier. Quand la place reprend forme, des heures ont passé.",
+          "8": "Pérotin chante la misère du métier : ses poudres coûtent cher, et sa dernière fiole est presque vide. Vous lui tendez la poussière d'étoile de votre sac. Il en jette une pincée au-dessus de la foule, et toute la place se met à danser jusqu'à la dernière note. Il vous la paie bien plus qu'elle ne vaut."
         }
       },
       "singSober": {
@@ -2777,7 +2774,18 @@
           "2": "Pérotin hésite, puis vous emmène à l'écart : il a entendu des voyageurs raconter comment vous les avez tirés d'affaire. Les mains un peu tremblantes, il joue tout bas un air de son vieux maître. Rien ne s'anime, mais vos épaules se détendent et vos douleurs s'effacent avec la dernière note.",
           "3": "Pérotin vous toise : il a entendu parler de vos vols dans les auberges. Pour vous, la chanson se paie d'avance, et au double du prix. La foule approuve. Vous payez, il joue un air correct où rien ne s'anime, puis salue avec un sourire moqueur.",
           "4": "Sans ses poudres, Pérotin perd la note à la troisième mesure, et la mandoline se met à vibrer toute seule. Vous posez un doigt sur le bois et le faites vibrer à la note juste, sans toucher les cordes. La chanson s'anime alors sans à-coups jusqu'au bout. Stupéfait, Pérotin vous offre un objet de son sac.",
-          "5": "Sans poudre, la chanson est jolie et rien de plus, jusqu'à ce que votre familier se mette à hurler en mesure. La foule, qui s'ennuyait, éclate de rire et en redemande. Pérotin, bon comédien, prétend que le duo était prévu et vous laisse une part du chapeau."
+          "5": "Sans poudre, la chanson est jolie et rien de plus, jusqu'à ce que votre familier se mette à hurler en mesure. La foule, qui s'ennuyait, éclate de rire et en redemande. Pérotin, bon comédien, prétend que le duo était prévu et vous laisse une part du chapeau.",
+          "6": "Devant un aventurier qui a tant vu, Pérotin n'ose pas mentir : il vous avoue à voix basse que sa mandoline n'en fait qu'à sa tête, et que son maître est parti avant de lui apprendre à la tenir. Il joue quand même pour vous, sans poudre, et pendant tout un couplet, des fleurs poussent entre les pavés. Puis la note lui échappe, et il range la mandoline en soupirant."
+        }
+      },
+      "end": {
+        "outcomes": {
+          "0": "Faute de réponse, Pérotin hausse les épaules et reprend ses chansons habituelles, justes mais sans âme. Rien ne s'anime, et la foule s'en va peu à peu. Vous reprenez votre route.",
+          "1": "Pérotin agite une pincée de poudre sous votre nez pour vous tirer de votre rêverie. Vous éternuez sans pouvoir vous arrêter, la tête qui tourne, pendant qu'il reprend ses chansons. Il vous faut un moment pour retrouver vos esprits.",
+          "2": "Intrigué par votre silence, Pérotin improvise une chanson sur un rêveur qui ne répond jamais, sans la moindre poudre. La foule rit de bon cœur en vous montrant du doigt. Un peu vexé, vous attendez la fin du couplet pour reprendre votre route.",
+          "3": "Pour vous laisser le temps de choisir, Pérotin vous met sa mandoline dans les mains. Vous grattez une corde au hasard, et toute la place se met à danser une gigue que personne ne connaît, vous compris. Il faut un moment à Pérotin, essoufflé, pour vous reprendre l'instrument et rendre ses danseurs à leurs chopes.",
+          "4": "Vous ne répondez pas, et Pérotin approche avec une pincée de poudre. À la vue de votre familier qui s'avance, le ménestrel sursaute et respire toute la pincée. Il vous prend pour un aubergiste à qui il doit de l'argent et vous paie sa dette. Vous gardez les pièces sans rien dire.",
+          "5": "Fatigué par la route, vous vous asseyez sur un banc de la terrasse pendant que Pérotin accorde sa mandoline. Ses notes, sans poudre ni chanson, vous bercent, et vous vous endormez contre le mur de l'auberge."
         }
       }
     }
