@@ -32,6 +32,32 @@ const TRAILING_SPACES = new RegExp(`[${SPACE}]+$`, "u");
 const BLANK = new RegExp(`^[${SPACE}]*$`, "u");
 const CHOICE_SHORT_LENGTH = 40;
 
+// A word repeated this many times in one outcome reads heavy: a pronoun or a synonym replaces one
+const REPEATED_WORD_COUNT = 3;
+const REPEATED_WORD_MIN_LENGTH = 5;
+const COMMON_WORDS = new Set([
+	"vous", "votre", "dans", "pour", "avec", "sans", "mais", "puis", "quand", "comme", "toute", "toutes", "leurs", "elles", "encore", "avant", "après",
+	"alors", "celui", "celle", "autre", "autres", "faire", "entre", "chaque", "moment", "enfin", "aussi", "jusqu", "jamais", "pendant", "depuis",
+	"quelques", "cette", "notre", "ainsi", "assez", "était", "contre", "dessus", "dessous", "devant", "derrière", "autour", "toujours", "plusieurs"
+]);
+
+/**
+ * The words of an outcome that come back at least REPEATED_WORD_COUNT times (plural folded, names and short words ignored)
+ * @param {string} text
+ * @returns {string[]}
+ */
+function repeatedWords(text) {
+	const counts = new Map();
+	for (const word of text.replace(PLACEHOLDER, "").match(/\p{L}+/gu) ?? []) {
+		const lower = word.toLowerCase();
+		if ([...word].length >= REPEATED_WORD_MIN_LENGTH && word[0] === lower[0] && !COMMON_WORDS.has(lower)) {
+			const singular = lower.replace(/[sx]$/u, "");
+			counts.set(singular, (counts.get(singular) ?? 0) + 1);
+		}
+	}
+	return [...counts].filter(([, count]) => count >= REPEATED_WORD_COUNT).map(([word]) => word);
+}
+
 /**
  * Collected problems of an event: errors block the rewrite, warnings are advice
  * @typedef {{errors: string[], warnings: string[]}} Report
@@ -39,7 +65,7 @@ const CHOICE_SHORT_LENGTH = 40;
 
 /**
  * Style rules of a text: each one reports an error or a warning when its test matches
- * @type {{level: "errors" | "warnings", test: (text: string, kind: string) => boolean, message: string}[]}
+ * @type {{level: "errors" | "warnings", test: (text: string, kind: string) => boolean, message: string | ((text: string) => string)}[]}
  */
 const TEXT_RULES = [
 	{
@@ -52,7 +78,17 @@ const TEXT_RULES = [
 		level: "errors", test: text => text.includes("’"), message: "curly apostrophe"
 	},
 	{
-		level: "errors", test: text => text.includes("—"), message: "em dash"
+		level: "errors", test: text => text.includes("—"), message: "em dash (an incise goes between en dashes – like this –)"
+	},
+	{
+		level: "warnings",
+		test: text => /(?<!\p{L})(?:le|les|au|aux|du|des|deux|trois|quelques) compagnons?(?!\p{L})(?! d[e'])/iu.test(text),
+		message: "\"le compagnon\" alone: a companion belongs to someone (ses compagnons, l'un de ses compagnons); write l'homme, la femme or the name of the group (les Annonciateurs)"
+	},
+	{
+		level: "warnings",
+		test: (text, kind) => kind === "outcome" && repeatedWords(text).length > 0,
+		message: text => `${repeatedWords(text).join(", ")} ${REPEATED_WORD_COUNT} times in the outcome: a pronoun or a synonym replaces one (des pancartes → des écriteaux)`
 	},
 	{
 		level: "warnings", test: text => MISSING_SPACE.test(text.replace(/\{[^}]*\}|\$t\([^)]*\)/gu, "")), message: "missing space before ! ? ; :"
@@ -145,7 +181,7 @@ function checkText(report, path, text, { ref = "", kind = "outcome" } = {}) {
 		}
 	}
 	for (const rule of TEXT_RULES.filter(textRule => textRule.test(text, kind))) {
-		report[rule.level].push(`${path}: ${rule.message}`);
+		report[rule.level].push(`${path}: ${typeof rule.message === "function" ? rule.message(text) : rule.message}`);
 	}
 	const [low, high] = TEXT_LENGTHS[kind];
 	const length = [...text].length;
