@@ -117,18 +117,22 @@ function initialNumberDone(mission: FrozenCampaignMission): string {
 
 async function reorder(context: QueryInterface, order: number[], before: FrozenCampaignMission[]): Promise<void> {
 	const after = order.map(previous => before[previous - 1]);
-	const inRange = `pmi.campaignProgression BETWEEN 1 AND ${REORDERED_LENGTH} AND LENGTH(pmi.campaignBlob) > ${REORDERED_LENGTH}`;
+	const longEnough = `LENGTH(pmi.campaignBlob) > ${REORDERED_LENGTH}`;
+	const inRange = `pmi.campaignProgression BETWEEN 1 AND ${REORDERED_LENGTH} AND ${longEnough}`;
 	const newMissionId = slotCase(after, mission => `'${mission.missionId}'`);
 	const newVariant = slotCase(after, mission => `${mission.missionVariant}`);
 	const newObjective = slotCase(after, mission => `${mission.missionObjective}`);
 
 	// One transaction: a retry after a failure halfway would permute the blob a second time
 	await context.sequelize.transaction(async transaction => {
-		// Players past these missions have them all completed: permuting their blob changes nothing.
+		/*
+		 * Every blob is permuted, veterans included: former migrations inserted missions into the blob of players past
+		 * them (064 left commandMap and visitCityNpc open), and the campaign sends a player back to the first one left.
+		 */
 		await context.sequelize.query(`
 			UPDATE player_missions_info pmi
 			SET pmi.campaignBlob = ${permutedBlob(order)}
-			WHERE ${inRange}
+			WHERE ${longEnough}
 		`, { transaction });
 
 		// A player whose current mission is unchanged keeps its progress on it.
