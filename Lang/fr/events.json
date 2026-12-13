@@ -3761,33 +3761,33 @@
     }
   },
   "60": {
-    "text": "Dans la Salle de réception, aux murs couverts de tableaux, le vieux roi Aubéric reçoit ses invités. Quand vient votre tour, il vous explique pourquoi il vous a écrit : il cherche son successeur. Sa Couronne n'ira pas à sa famille, mais au plus méritant, et chaque exploit comptera. Il promet de se retirer après la saison prochaine, et un garde vous glisse qu'il le promet chaque année. Puis Aubéric vous fait choisir un présent.",
+    "text": "Vous entrez dans la Salle de réception, aux murs couverts de tableaux. Sur son trône, le vieux roi Aubéric reçoit ses invités un par un. Quand vient votre tour, il vous explique enfin pourquoi il vous a convoqué : il se fait vieux et cherche son successeur. Sa Couronne n'ira pas à sa famille, mais au plus méritant. Pour vous aider à faire vos preuves, il vous propose de choisir un présent.",
     "possibilities": {
       "takePet": {
         "text": "Choisir un familier.",
         "outcomes": {
-          "0": "Le roi fait amener quelques animaux et vous les présente chacun par son nom. Il vous fait promettre de bien soigner celui que vous choisissez. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin, à une heure de marche. Le sceau du pli, lui, ne porte pas la couronne royale.",
-          "1": "Un valet vous mène dans la cour, devant les animaux offerts aux invités. Vous choisissez celui qui vous plaît, et le valet vous le confie. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin, à une heure de marche. Le sceau du pli, lui, ne porte pas la couronne royale."
+          "0": "Le roi fait amener quelques animaux et vous les présente un par un. Il vous fait promettre de bien soigner celui que vous choisissez. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche.",
+          "1": "Un valet vous mène dans une salle voisine, où attendent les animaux offerts aux invités. Vous choisissez celui qui vous plaît, et le valet vous le confie. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche."
         }
       },
       "takeWeapon": {
         "text": "Choisir une arme.",
         "outcomes": {
-          "0": "Un garde vous ouvre l'armurerie du château. Vous soupesez plusieurs armes et gardez la plus maniable. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin, à une heure de marche. Le sceau du pli, lui, ne porte pas la couronne royale.",
-          "1": "Le roi descend de son trône pour vous aider à choisir une arme. Vous prenez celle qu'il vous conseille : la seule qu'il soulève encore sans grimacer. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin, à une heure de marche. Le sceau du pli, lui, ne porte pas la couronne royale."
+          "0": "Un garde vous ouvre l'armurerie du château. Vous soupesez plusieurs armes et gardez la plus maniable. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche.",
+          "1": "Le roi descend de son trône pour vous aider à choisir une arme. Vous prenez celle qu'il vous conseille : la seule qu'il soulève encore sans grimacer. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche."
         }
       },
       "takeArmor": {
         "text": "Choisir une armure.",
         "outcomes": {
-          "0": "Le roi fait venir son armurier, qui vous jauge d'un coup d'œil et revient avec de quoi vous protéger. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin, à une heure de marche. Le sceau du pli, lui, ne porte pas la couronne royale.",
-          "1": "Le roi vous fait remettre de quoi vous protéger en se frottant la nuque : à l'entendre, aucune armure ne pèse autant que sa Couronne. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin, à une heure de marche. Le sceau du pli, lui, ne porte pas la couronne royale."
+          "0": "Le roi fait venir son armurier, qui vous jauge d'un coup d'œil et revient avec de quoi vous protéger. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche.",
+          "1": "Le roi vous fait remettre de quoi vous protéger en se frottant la nuque : à l'entendre, aucune armure ne pèse autant que sa Couronne. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous admirez un tableau si longtemps que le roi passe à l'invité suivant. Un valet vous tend une potion en guise de présent. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin, à une heure de marche. Le sceau du pli, lui, ne porte pas la couronne royale.",
-          "1": "Vous hésitez encore quand le roi s'assoupit sur son trône. Un valet vous tend une potion, puis vous fait signe de le suivre sans bruit. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli scellé pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, le village voisin, à une heure de marche. Le sceau du pli, lui, ne porte pas la couronne royale."
+          "0": "Vous admirez un tableau si longtemps que le roi passe à l'invité suivant. Un valet vous tend une potion en guise de présent. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche.",
+          "1": "Vous hésitez encore quand le roi s'assoupit sur son trône. Un valet vous tend une potion, puis vous fait signe de le suivre sans bruit. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche."
         }
       }
     }
@@ -3799,27 +3799,27 @@
         "text": "Donner votre nom.",
         "outcomes": {
           "0": "Vous donnez votre nom à la jeune femme. Elle le trouve dans son registre et fait signe au garde de vous laisser passer. Puis elle vous remet une bourse de la part du roi, pour vos frais de route.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
-          "1": "Vous donnez votre nom à la jeune femme, qui suit son registre du doigt jusqu'à la bonne ligne. Le garde s'écarte aussitôt. Comme à chaque invité venu de loin, elle vous remet quelques pièces de la part du roi, pour vos frais de route.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
+          "1": "Vous épelez votre nom pendant que la jeune femme parcourt son registre du doigt. Elle s'arrête sur la bonne ligne, et le garde s'écarte. Comme à chaque invité venu de loin, elle vous remet quelques pièces de la part du roi.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
       "insist": {
         "text": "Insister auprès du garde.",
         "outcomes": {
-          "0": "Vous répétez au garde que le roi vous a convoqué. Il ne bouge pas : des lettres froissées, il en voit tous les jours. La jeune femme vous demande alors votre nom et le trouve dans son registre. Un peu gêné, le garde vous laisse passer et vous tend une potion, pour la route.\n\nLa jeune femme vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
-          "1": "Vous insistez, mais le garde ne veut rien entendre : sans nom lisible, personne n'entre. La jeune femme s'en mêle, vous demande votre nom et le trouve dans son registre. Le garde s'excuse de vous avoir fait attendre et vous donne une potion de sa réserve.\n\nLa jeune femme vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
+          "0": "Vous répétez au garde que le roi vous a convoqué. Il ne bouge pas : des lettres froissées, il en voit tous les jours. La jeune femme s'en mêle et trouve votre nom dans son registre. Elle vous fait entrer et vous tend une potion, de la part du roi.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Vous insistez, mais le garde ne veut rien entendre : sans nom lisible, personne n'entre. La jeune femme vous demande votre nom, puis le garde s'écarte en grommelant. Elle vous tend une potion pour la route, de la part du roi.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
       "turnBack": {
         "text": "Rebrousser chemin.",
         "outcomes": {
-          "0": "Découragé, vous faites demi-tour. La jeune femme vous rattrape en courant et vous demande votre nom : il est dans son registre. Elle vous ramène aux portes et, pour se faire pardonner l'accueil du garde, vous offre un objet.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
-          "1": "Vous tournez les talons, prêt à refaire trois jours de route. La jeune femme vous rattrape, vous demande votre nom et le trouve dans son registre. Elle vous ramène aux murailles et vous offre un objet, pour que votre arrivée vous laisse un meilleur souvenir.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
+          "0": "Découragé, vous faites demi-tour. La jeune femme, qui a reconnu le sceau royal sur votre lettre, vous rattrape en courant : votre nom est bien dans son registre. Elle vous ramène aux portes et vous offre un objet de la part du roi.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Vous tournez les talons, prêt à refaire trois jours de route. La jeune femme vous rattrape : elle a reconnu le sceau royal sur votre lettre. Elle vous ramène aux murailles et vous offre un objet de la part du roi, pour vous faire oublier cet accueil.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
       "end": {
         "outcomes": {
           "0": "Vous restez planté devant le garde, la lettre froissée à la main, pendant que la file s'impatiente derrière vous. La jeune femme vous demande votre nom, le trouve dans son registre et vous fait entrer.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
-          "1": "Sans un mot, vous essayez de défroisser la lettre contre votre genou. La jeune femme sourit, vous demande votre nom et le trouve dans son registre.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
+          "1": "Épuisé par trois jours de route, vous vous asseyez au pied des murailles. La jeune femme s'accroupit près de vous et vous demande votre nom : il figure bien dans son registre.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       }
     }
@@ -6370,7 +6370,7 @@
     }
   },
   "95": {
-    "text": "À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déjà couvert de poussière : c'est lui. Il lit votre pli, sourit et le range sans un mot sur son auteur. Puis il vous tend l'épée de bois du noble, qui en profite pour s'éclipser : il veut voir votre premier réflexe pour savoir par où commencer.",
+    "text": "À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déjà couvert de poussière : c'est lui. Il lit votre pli et sourit. Puis il vous tend l'épée de bois du noble, qui en profite pour s'éclipser : il veut voir votre premier réflexe pour savoir par où commencer.",
     "possibilities": {
       "strikeFirst": {
         "text": "Frapper le premier.",
