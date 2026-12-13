@@ -899,7 +899,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 43 | Sur le Grand Axe, la route des brigands qui contourne le Mont Célestrum par le nord, vous marchez de nuit sous une lune claire. Un peu plus |
 | 44 | Vous longez la Rivière Vacarme sans trouver de pont. Au pied des rapides, le courant a creusé une fosse où l'eau sombre tourne lentement. Su |
 | 45 | En arrivant au Village Coco, vous passez près d'un groupe réuni à l'ombre des derniers palmiers : des nobles de la Vallée des Rois venus pre |
-| 46 | À Boug-Coton, devant l'Auberge du Seigneur, Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. On dit qu'avec sa mando |
+| 46 | À Boug-Coton, devant l'Auberge du Seigneur, Pérotin, le ménestrel le plus célèbre du pays, paie sa note en chansons. Sa mandoline, héritée d |
 | 47 | Au bout d'une longue route, vous arrivez affamé à Ville Forte, où une famille de paysans vous sert une soupe. Le père vous demande une faveu |
 | 48 | Entre les dunes de la Vallée des Rois, une tour de pierre sort du sable : le tombeau d'un des anciens rois. On raconte qu'il y repose avec u |
 | 49 | À marée basse, sur le sable fin de la Plage Sentinelle, un gros bernard-l'ermite est renversé sur le dos, loin de l'eau. Sa coquille de bulo |
