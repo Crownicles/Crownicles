@@ -9,6 +9,8 @@ import {
 	InventorySlot, InventorySlots
 } from "../../../src/core/database/game/models/InventorySlot";
 import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
+import Home, { Homes } from "../../../src/core/database/game/models/Home";
+import { HomeLevel } from "../../../../Lib/src/types/HomeLevel";
 import { PotionDataController } from "../../../src/data/Potion";
 import {
 	CookingRecipeData, CookingRecipeDataController
@@ -49,6 +51,9 @@ type HeldPotion = {
 
 let inventory: HeldPotion[] = [];
 let discoveredRecipeIds: string[] = [];
+
+// Level of the home of the player, null without a home: a home of level 1 has no furnace
+let homeLevel: number | null = 2;
 
 function underLock<T>(body: () => Promise<T>): Promise<T> {
 	// A transaction in the context is what the lock helpers provide
@@ -109,6 +114,7 @@ beforeEach(() => {
 	logItemSell.mockClear();
 	inventory = [];
 	discoveredRecipeIds = [];
+	homeLevel = 2;
 
 	// A save persists the row the next lock reads
 	vi.spyOn(Player.prototype, "save").mockImplementation(function(this: Player) {
@@ -134,6 +140,9 @@ beforeEach(() => {
 		return Promise.resolve(true);
 	});
 	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockImplementation(() => Promise.resolve(discoveredRecipeIds));
+	vi.spyOn(Homes, "getOfPlayer").mockImplementation(() => Promise.resolve(homeLevel === null
+		? null
+		: { getLevel: () => HomeLevel.getByLevel(homeLevel ?? 0) } as unknown as Home));
 });
 
 describe("getRemedyPotion", () => {
@@ -190,6 +199,18 @@ describe("getCookedRemedyLocation", () => {
 		expect(await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).not.toHaveProperty("learnedAtCookingLevel");
 		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).availability)
 			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN);
+	});
+
+	it("tells that a known recipe needs a home with a furnace, for a player without one", async () => {
+		homeLevel = 1;
+
+		expect((await getCookedRemedyLocation(playerWith({}), COOKED_REMEDIES.HERBAL_TEA)).availability)
+			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN_WITHOUT_FURNACE);
+
+		homeLevel = null;
+
+		expect((await getCookedRemedyLocation(playerWith({}), COOKED_REMEDIES.HERBAL_TEA)).availability)
+			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN_WITHOUT_FURNACE);
 	});
 
 	it("tells no cooking level for an unknown recipe learned another way", async () => {

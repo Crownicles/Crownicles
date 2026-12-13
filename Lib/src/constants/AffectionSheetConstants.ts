@@ -10,6 +10,9 @@ export const REMEDY_SOURCES = {
 	// A cooked remedy whose recipe the player knows
 	RECIPE_KNOWN: "recipeKnown",
 
+	// A cooked remedy whose recipe the player knows, without a home with a furnace to cook it
+	RECIPE_KNOWN_WITHOUT_FURNACE: "recipeKnownWithoutFurnace",
+
 	// A cooked remedy whose recipe the player does not know yet
 	RECIPE_UNKNOWN: "recipeUnknown",
 

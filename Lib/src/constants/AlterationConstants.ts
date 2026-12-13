@@ -58,6 +58,9 @@ export const COOKED_REMEDY_AVAILABILITIES = {
 	// The player knows a recipe of the remedy, to cook at the furnace of the home
 	RECIPE_KNOWN: "recipeKnown",
 
+	// The player knows a recipe of the remedy, but has no home with a furnace to cook it
+	RECIPE_KNOWN_WITHOUT_FURNACE: "recipeKnownWithoutFurnace",
+
 	// The player does not know any recipe of the remedy yet
 	RECIPE_UNKNOWN: "recipeUnknown"
 } as const;

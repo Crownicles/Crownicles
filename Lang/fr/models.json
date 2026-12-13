@@ -2813,6 +2813,7 @@
     "remedySources": {
       "inventory": "dans votre inventaire",
       "recipeKnown": "à cuisiner, recette connue",
+      "recipeKnownWithoutFurnace": "recette connue, mais il faut une maison avec un fourneau pour la cuisiner",
       "recipeUnknown": "recette encore inconnue",
       "recipeAtCookingLevel": "recette apprise au niveau {{cookingLevel}} de cuisine",
       "cityInn": "à l'auberge de cette ville",

@@ -21,6 +21,7 @@ import {
 } from "./PlayerAlterations";
 import { checkDrinkPotionMissions } from "../utils/ItemUtils";
 import { crowniclesInstance } from "../../app";
+import { Homes } from "../database/game/models/Home";
 import {
 	getMinCookingLevelForRecipeLevel, RecipeDiscoverySource
 } from "../../../../Lib/src/constants/CookingConstants";
@@ -72,16 +73,27 @@ function cookingLevelTeachingRecipeOf(potionId: number): number | undefined {
 	return cookingLevels.length > 0 ? Math.min(...cookingLevels) : undefined;
 }
 
+/**
+ * Whether the player has a home with a furnace, where the remedies are cooked
+ */
+async function hasFurnace(player: Player): Promise<boolean> {
+	const home = await Homes.getOfPlayer(player.id);
+	return (home?.getLevel()?.features.cookingSlots ?? 0) > 0;
+}
+
 async function getAvailability(player: Player, potionId: number): Promise<CookedRemedyAvailability> {
 	if (holdsPotion(await InventorySlots.getOfPlayer(player.id), potionId)) {
 		return COOKED_REMEDY_AVAILABILITIES.IN_INVENTORY;
 	}
-	return await knowsRecipeOf(player, potionId) ? COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN : COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN;
+	if (!await knowsRecipeOf(player, potionId)) {
+		return COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN;
+	}
+	return await hasFurnace(player) ? COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN : COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN_WITHOUT_FURNACE;
 }
 
 /**
- * Where the player can find a cooked remedy: in the inventory first, else to cook at the furnace with a known recipe,
- * else nowhere yet, with the cooking level teaching its recipe. Tells the player how to cure an affection (the « Se
+ * Where the player can find a cooked remedy: in the inventory first, else to cook at the furnace with a known recipe (a
+ * home with a furnace is needed), else nowhere yet, with the cooking level teaching its recipe. Tells the player how to cure an affection (the « Se
  * soigner » menu, the refusals, the report)
  * @param player
  * @param remedy
