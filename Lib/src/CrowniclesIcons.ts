@@ -899,10 +899,11 @@ export const CrowniclesIcons: {
 		46: {
 			end: {
 				0: "🚶",
-				1: "🔪",
-				2: "💊",
-				3: "😴",
-				4: "🐾"
+				1: "🤧",
+				2: "😅",
+				3: "💃",
+				4: "🐾",
+				5: "😴"
 			},
 			singCrazyLove: "🤪",
 			singHero: "⚔️",
