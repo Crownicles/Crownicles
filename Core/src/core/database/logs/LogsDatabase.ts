@@ -226,6 +226,9 @@ import { LogsPlayersKarma } from "./models/LogsPlayersKarma";
 import {
 	LogsDeathLogger, RespawnLogParams
 } from "./LogsDeathLogger";
+import {
+	AlterationEndLog, LogsAlterationEndLogger
+} from "./LogsAlterationEndLogger";
 
 /**
  * This class is used to log all the changes in the game database
@@ -238,6 +241,8 @@ export class LogsDatabase extends Database {
 	private readonly cityLogger = new LogsCityLogger();
 
 	private readonly deathLogger = new LogsDeathLogger();
+
+	private readonly alterationEndLogger = new LogsAlterationEndLogger();
 
 	constructor() {
 		super(getDatabaseConfiguration(botConfig, "logs", DatabaseConstants.POOLS.LOGS), `${__dirname}/models`, `${__dirname}/migrations`);
@@ -1849,5 +1854,10 @@ export class LogsDatabase extends Database {
 	/** Log a repayment of the debt of a player at the notary, with the debt left once repaid */
 	public logDebtRepayment(keycloakId: string, amount: number, debt: number): Promise<void> {
 		return this.deathLogger.logDebtRepayment(keycloakId, amount, debt);
+	}
+
+	/** Log the end of an alteration of a player: why it ended, how long it lasted and the time it saved */
+	public logAlterationEnd(keycloakId: string, end: AlterationEndLog): Promise<void> {
+		return this.alterationEndLogger.logAlterationEnd(keycloakId, end);
 	}
 }

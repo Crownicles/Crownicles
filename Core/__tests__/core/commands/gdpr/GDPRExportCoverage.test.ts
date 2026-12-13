@@ -243,6 +243,7 @@ const EXPORTED_TABLES = {
 	"LogsCityVisits": "logs/95_city_visits.csv",
 	"LogsRespawns": "logs/104_respawns.csv",
 	"LogsDebtRepayments": "logs/105_debt_repayments.csv",
+	"LogsPlayersAlterationEnds": "logs/106_alteration_ends.csv",
 
 	// ============ LOGS DATABASE - Players Reference ============
 	"LogsPlayers": "Used for lookup only, keycloakId already in player export"
@@ -537,6 +538,13 @@ const LOG_DATA_EXPORT_FIELD_COVERAGE = {
 		csvFile: "logs/105_debt_repayments.csv",
 		fields: ["amount", "debt", "date"]
 	},
+	"LogsPlayersAlterationEnds": {
+		exporter: "LogsAlterationEndsExporter.ts",
+		csvFile: "logs/106_alteration_ends.csv",
+		fields: [
+			"alterationId", "cause", "followingAlterationId", "livedMinutes", "savedMinutes", "date"
+		]
+	},
 	"LogsExpeditions": {
 		exporter: "LogsPetsExporter.ts",
 		csvFile: "logs/70_expeditions.csv",
@@ -628,6 +636,7 @@ const LOG_DATA_MODEL_IGNORED_FIELDS = {
 	"LogsExpeditions": ["playerId"],
 	"LogsRespawns": ["playerId"],
 	"LogsDebtRepayments": ["playerId"],
+	"LogsPlayersAlterationEnds": ["playerId"],
 	"LogsFightsResults": [
 		"id",
 		"fightInitiatorId",

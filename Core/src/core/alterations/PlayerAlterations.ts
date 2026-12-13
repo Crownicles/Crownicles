@@ -36,6 +36,9 @@ import {
 	AffectionArrival, resolveAffectionArrival, TimedAffection
 } from "./AffectionFusion";
 import { crowniclesInstance } from "../../app";
+import {
+	logAlterationEnd, snapshotAlteration
+} from "./AlterationEndLogs";
 
 /**
  * Where and when the transitions of the alterations of a player are told
@@ -54,6 +57,9 @@ export type AlterationEndRequest = AlterationNotice & {
 
 	// Affection slot only: the part of a fusion its partial cure leaves, with the remaining time of the fusion
 	remainingAffection?: Effect;
+
+	// The cooked remedy drunk, when the cause is a cooked remedy, for the logs
+	cookedRemedy?: CookedRemedy;
 
 	// Reason logging the time an activity ended early skips, not logged without one
 	reason?: NumberChangeReason;
@@ -255,12 +261,19 @@ function pushEndPacket(player: Player, ended: EndedAlteration, request: Alterati
 export async function endAlterationUnderLock(player: Locked<Player>, request: AlterationEndRequest): Promise<boolean> {
 	assertUnderLock("endAlterationUnderLock");
 	const date = request.date ?? new Date();
+	const snapshot = snapshotAlteration(player, request.slot);
 	const ended = request.slot === ALTERATION_SLOTS.ACTIVITY
 		? await clearActivityUnderLock(player, request, date)
 		: await clearAffectionUnderLock(player, request, date);
 	if (!ended) {
 		return false;
 	}
+	logAlterationEnd(player, snapshot, {
+		cause: request.cause,
+		...request.cookedRemedy ? { cookedRemedy: request.cookedRemedy } : {},
+		following: request.remainingAffection,
+		date
+	});
 	if (request.cause !== ALTERATION_END_CAUSES.REPLACED) {
 		await MissionsController.update(player, request.response, { missionId: "recoverAlteration" });
 	}
@@ -283,6 +296,7 @@ export async function cureAffectionUnderLock(player: Locked<Player>, remedy: Alt
 		...notice,
 		slot: ALTERATION_SLOTS.AFFECTION,
 		cause: endCauseOfRemedy(remedy),
+		...isCookedRemedy(remedy) ? { cookedRemedy: remedy } : {},
 		...remainingAffection ? { remainingAffection } : {}
 	});
 }
@@ -492,6 +506,9 @@ export async function applyAffectionUnderLock(player: Locked<Player>, affection:
 		inheritedFrom: []
 	};
 	const arrival = resolveArrival(player, incoming, date);
+
+	// A fusion or a longer affection takes the place of the current one: it ends, replaced
+	const replaced = !arrival.keepsCurrent && player.getAffection(date) ? snapshotAlteration(player, ALTERATION_SLOTS.AFFECTION) : null;
 	if (!arrival.keepsCurrent) {
 		player.affectionStartDate = date;
 		player.affectionHealthLost = 0;
@@ -501,6 +518,11 @@ export async function applyAffectionUnderLock(player: Locked<Player>, affection:
 	player.affectionEndDate = new Date(date.valueOf() + arrival.duration);
 	player.affectionLastsUntilTrigger = true;
 	await player.save();
+	logAlterationEnd(player, replaced, {
+		cause: ALTERATION_END_CAUSES.REPLACED,
+		following: arrival.affection,
+		date
+	});
 	crowniclesInstance?.logsDatabase.logAlteration(player.keycloakId, affection.id, context.reason, millisecondsToMinutes(incoming.duration))
 		.then();
 	const sleep = arrival.keepsCurrent ? undefined : arrival.affection.fallsAsleep;
@@ -524,6 +546,11 @@ export function sleepOffTiredness(player: Player, sleepMinutes: number, date: Da
 		return sleepMinutes;
 	}
 	const tiredMinutes = Math.ceil(millisecondsToMinutes(player.affectionRemainingTime(date)));
+	logAlterationEnd(player, snapshotAlteration(player, ALTERATION_SLOTS.AFFECTION), {
+		cause: ALTERATION_END_CAUSES.REPLACED,
+		following: Effect.SLEEPING,
+		date
+	});
 	emptyAffectionSlot(player);
 	return tiredMinutes + Math.max(sleepMinutes, AlterationConstants.TIRED_MINIMUM_EXTRA_SLEEP_MINUTES);
 }

@@ -9,7 +9,8 @@ import {
 	endAlterationUnderLock,
 	endFinishedAlterationsUnderLock,
 	onDestinationChosenUnderLock,
-	onEventEndedUnderLock
+	onEventEndedUnderLock,
+	sleepOffTiredness
 } from "../../../src/core/alterations/PlayerAlterations";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
 import InventorySlot, { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
@@ -705,5 +706,117 @@ describe("endFinishedAlterationsUnderLock", () => {
 			affectionId: Effect.HURT.id
 		});
 		expect(recoveries()).toBe(0);
+	});
+});
+
+describe("logs of the ends of the alterations", () => {
+	function loggedEnds(): unknown[] {
+		return harness.logs.logAlterationEnd.mock.calls.map(call => call[1]);
+	}
+
+	it("logs a cure with the time the affection lasted and the time the cure saved", async () => {
+		const player = playerWith(affected(Effect.HURT, -HOUR_MS, HOUR_MS));
+
+		await underLock(() => cureAffectionUnderLock(player, ALTERATION_REMEDIES.BED, notice([])));
+
+		expect(harness.logs.logAlterationEnd).toHaveBeenCalledWith(player.keycloakId, {
+			alterationId: Effect.HURT.id,
+			cause: ALTERATION_REMEDIES.BED,
+			livedMinutes: 60,
+			savedMinutes: 60
+		});
+	});
+
+	it("logs the cooked remedy drunk and the part of the fusion it left", async () => {
+		const player = playerWith(affected(Effect.FEVERISH, -HOUR_MS, 2 * HOUR_MS));
+
+		await underLock(() => cureAffectionUnderLock(player, COOKED_REMEDIES.HERBAL_TEA, notice([])));
+
+		expect(loggedEnds()).toEqual([{
+			alterationId: Effect.FEVERISH.id,
+			cause: COOKED_REMEDIES.HERBAL_TEA,
+			followingAlterationId: Effect.FREEZING.id,
+			livedMinutes: 60,
+			savedMinutes: 120
+		}]);
+	});
+
+	it("logs a natural end until the trigger of the affection, which saved no time", async () => {
+		const player = playerWith(affected(Effect.HURT, -6 * HOUR_MS, -HOUR_MS));
+
+		await underLock(() => endAlterationUnderLock(player, {
+			...notice([]),
+			slot: ALTERATION_SLOTS.AFFECTION,
+			cause: ALTERATION_END_CAUSES.NATURAL
+		}));
+
+		expect(loggedEnds()).toEqual([{
+			alterationId: Effect.HURT.id,
+			cause: ALTERATION_END_CAUSES.NATURAL,
+			livedMinutes: 360,
+			savedMinutes: 0
+		}]);
+	});
+
+	it("logs an activity for its duration at most, even when its end is noticed later", async () => {
+		const player = playerWith({
+			effectId: Effect.OCCUPIED.id,
+			effectDuration: 30,
+			effectEndDate: new Date(NOW - HOUR_MS)
+		});
+
+		await underLock(() => endAlterationUnderLock(player, {
+			...notice([]),
+			slot: ALTERATION_SLOTS.ACTIVITY,
+			cause: ALTERATION_END_CAUSES.NATURAL
+		}));
+
+		expect(loggedEnds()).toEqual([{
+			alterationId: Effect.OCCUPIED.id,
+			cause: ALTERATION_END_CAUSES.NATURAL,
+			livedMinutes: 30,
+			savedMinutes: 0
+		}]);
+	});
+
+	it("logs the affection a fusion replaced, with the fusion that follows it", async () => {
+		const player = playerWith(affected(Effect.INJURED, -HOUR_MS, 400 * MINUTE_MS));
+
+		await underLock(() => applyAffectionUnderLock(player, Effect.SICK, {
+			date: new Date(NOW), reason: NumberChangeReason.BIG_EVENT
+		}));
+
+		expect(loggedEnds()).toEqual([{
+			alterationId: Effect.INJURED.id,
+			cause: ALTERATION_END_CAUSES.REPLACED,
+			followingAlterationId: Effect.INFECTED_WOUND.id,
+			livedMinutes: 60,
+			savedMinutes: 400
+		}]);
+	});
+
+	it("logs the tiredness a sleep took the place of", () => {
+		const player = playerWith(affected(Effect.TIRED, -HOUR_MS, 2 * HOUR_MS));
+
+		sleepOffTiredness(player, 60, new Date(NOW));
+
+		expect(loggedEnds()).toEqual([{
+			alterationId: Effect.TIRED.id,
+			cause: ALTERATION_END_CAUSES.REPLACED,
+			followingAlterationId: Effect.SLEEPING.id,
+			livedMinutes: 60,
+			savedMinutes: 120
+		}]);
+	});
+
+	it("logs no end when the current affection absorbs the new one, nor for a player without affection", async () => {
+		await underLock(() => applyAffectionUnderLock(playerWith(affected(Effect.HURT, -HOUR_MS, 4 * HOUR_MS)), Effect.SCARED, {
+			date: new Date(NOW), reason: NumberChangeReason.SMALL_EVENT
+		}));
+		await underLock(() => applyAffectionUnderLock(playerWith(affected(Effect.NO_EFFECT, 0, 0)), Effect.HURT, {
+			date: new Date(NOW), reason: NumberChangeReason.SMALL_EVENT
+		}));
+
+		expect(harness.logs.logAlterationEnd).not.toHaveBeenCalled();
 	});
 });
