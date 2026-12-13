@@ -21,6 +21,8 @@ import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstant
 import { buildAffectionSheet } from "../alterations/AffectionSheet";
 import { buildActivityExitsData } from "./ReportActivityExitService";
 import { buildHealthAlertData } from "../death/HealthAlert";
+import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import { currentOnboardingMission } from "../onboarding/OnboardingSmallEvents";
 
 /**
  * Token cost calculation result
@@ -221,6 +223,7 @@ export async function sendTravelPath(
 
 	// Calculate token cost
 	const tokenCostResult = calculateTokenCost(effectId ?? Effect.NO_EFFECT.id, timeData.effectRemainingTime);
+	const onboardingMission = currentOnboardingMission(await PlayerMissionsInfos.getOfPlayer(player.id));
 
 	response.push(makePacket(CommandReportTravelSummaryRes, {
 		effect: travelSummaryData.effect ?? undefined,
@@ -245,7 +248,8 @@ export async function sendTravelPath(
 		...await affectionSheetField(player, date),
 		...buildActivityExitsData(player, date),
 		isInCity: isStationaryInCity(player),
-		...await buildDeathThreatData(player, date)
+		...await buildDeathThreatData(player, date),
+		...onboardingMission ? { onboardingMission } : {}
 	}));
 }
 

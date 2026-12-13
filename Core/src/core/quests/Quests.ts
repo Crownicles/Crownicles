@@ -210,7 +210,7 @@ export async function notifyQuestStepOfBigEvent(response: CrowniclesPacket[], pl
 
 /**
  * Tell the player about the step of the sealed letter quest an encounter with Sir Rowan on the roads completed: meeting him,
- * unless the event of Claire de Ville already did, or his third lesson
+ * unless the event of Boug-Coton already did, or his third lesson
  * @param encounterCount - Encounters with Sir Rowan on the roads, this one included
  */
 export async function notifyRowanEncounter(response: CrowniclesPacket[], player: Player, encounterCount: number): Promise<void> {

@@ -6,7 +6,7 @@ import receptionEvent from "../../../../resources/events/60.json";
 import rowanEvent from "../../../../resources/events/95.json";
 import guideEvent from "../../../../resources/events/96.json";
 import firstRoad from "../../../../resources/mapLinks/75.json";
-import roadToClaireDeVille from "../../../../resources/mapLinks/81.json";
+import roadToBougCoton from "../../../../resources/mapLinks/78.json";
 import { Constants } from "../../../../../Lib/src/constants/Constants";
 import { MapConstants } from "../../../../../Lib/src/constants/MapConstants";
 import {
@@ -25,7 +25,6 @@ function outcomesOf(event: EventData): Outcome[] {
 	return Object.values(event.possibilities).flatMap(possibility => Object.values(possibility.outcomes));
 }
 
-const CLAIRE_DE_VILLE = 23;
 const LOSSES = [
 	"health",
 	"effect",
@@ -46,13 +45,13 @@ describe("tutorial events", () => {
 		expect(minutesToMilliseconds(firstRoad.tripDuration)).toBeLessThan(Constants.REPORT.TIME_BETWEEN_MINI_EVENTS);
 	});
 
-	it("sends every newcomer from the reception room to Sir Rowan in Claire de Ville, with the starting purse", () => {
-		expect(roadToClaireDeVille).toMatchObject({
-			startMap: MapConstants.LOCATIONS_IDS.RECEPTION_ROOM, endMap: CLAIRE_DE_VILLE
+	it("sends every newcomer from the reception room to Sir Rowan in Boug-Coton, the village next to the castle, with the starting purse", () => {
+		expect(roadToBougCoton).toMatchObject({
+			startMap: MapConstants.LOCATIONS_IDS.RECEPTION_ROOM, endMap: MapConstants.LOCATIONS_IDS.BOUG_COTON
 		});
 		for (const outcome of outcomesOf(receptionEvent as EventData)) {
 			expect(outcome).toMatchObject({
-				money: 1500, tokens: 15, mapLink: 81, nextEvent: QuestConstants.SEALED_LETTER.ROWAN_EVENT_ID
+				money: 1500, tokens: 15, mapLink: 78, nextEvent: QuestConstants.SEALED_LETTER.ROWAN_EVENT_ID
 			});
 		}
 	});

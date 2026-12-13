@@ -133,7 +133,7 @@ describe("Quests progress", () => {
 	});
 
 	describe("sealed letter", () => {
-		it("opens with the event of Claire de Ville, for a newcomer who never met Sir Rowan on the roads", async () => {
+		it("opens with the event of Boug-Coton, for a newcomer who never met Sir Rowan on the roads", async () => {
 			mockPlayedEvents([ROWAN_EVENT_ID]);
 			expect(await getStepsDone(QUEST_IDS.SEALED_LETTER)).toBe(1);
 		});
@@ -212,7 +212,7 @@ describe("Quests progress", () => {
 			]);
 		});
 
-		it("announces meeting Sir Rowan on the roads only to a player who did not meet him in Claire de Ville", async () => {
+		it("announces meeting Sir Rowan on the roads only to a player who did not meet him in Boug-Coton", async () => {
 			const firstMeeting: CrowniclesPacket[] = [];
 			await notifyRowanEncounter(firstMeeting, player, 1);
 			expect(firstMeeting).toHaveLength(1);

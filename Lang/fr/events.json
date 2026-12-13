@@ -3761,65 +3761,65 @@
     }
   },
   "60": {
-    "text": "Dans l'immense Salle de réception, le roi Aubéric vous accueille. La Grande Chronique consigne les exploits des candidats : la Couronne ira au plus méritant quand le roi se retirera. Aubéric promet encore de partir à la fin de la saison prochaine. Il vous remet un guide (https://guide.crownicles.com) et vous invite à choisir un présent.",
+    "text": "Vous entrez dans la Salle de réception, aux murs couverts de tableaux. Sur son trône, le vieux roi Aubéric reçoit ses invités un par un. Quand vient votre tour, il vous explique enfin pourquoi il vous a convoqué : il se fait vieux et cherche son successeur. Sa Couronne n'ira pas à sa famille, mais au plus méritant. Pour vous aider à faire vos preuves, il vous propose de choisir un présent.",
     "possibilities": {
       "takePet": {
-        "text": "Choisir un compagnon.",
+        "text": "Choisir un familier.",
         "outcomes": {
-          "0": "On vous confie un compagnon, qui vous observe avec curiosité. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Un valet vous présente votre nouveau compagnon devant la cour. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "0": "Le roi fait amener quelques animaux et vous les présente un par un. Il vous fait promettre de bien soigner celui que vous choisissez. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche.",
+          "1": "Un valet vous mène dans une salle voisine, où attendent les animaux offerts aux invités. Vous choisissez celui qui vous plaît, et le valet vous le confie. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche."
         }
       },
       "takeWeapon": {
         "text": "Choisir une arme.",
         "outcomes": {
-          "0": "Un garde vous remet une arme à l'armurerie du château. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Le roi vous remet lui-même une arme, pour entrer dans la Chronique plutôt que dans les bagarres d'auberge. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "0": "Un garde vous ouvre l'armurerie du château. Vous soupesez plusieurs armes et gardez la plus maniable. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche.",
+          "1": "Le roi descend de son trône pour vous aider à choisir une arme. Vous prenez celle qu'il vous conseille : la seule qu'il soulève encore sans grimacer. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche."
         }
       },
       "takeArmor": {
         "text": "Choisir une armure.",
         "outcomes": {
-          "0": "Un armurier vous jauge d'un coup d'œil et vous apporte de quoi vous protéger. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Le roi plaisante sur le poids de la Couronne en vous faisant remettre de quoi vous protéger. Au nom du roi, un intendant vous donne une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "0": "Le roi fait venir son armurier, qui vous jauge d'un coup d'œil et revient avec de quoi vous protéger. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche.",
+          "1": "Le roi vous fait remettre de quoi vous protéger en se frottant la nuque : à l'entendre, aucune armure ne pèse autant que sa Couronne. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous contemplez un tableau si longtemps que le roi passe au candidat suivant. Un intendant, qui en a vu d'autres, vous tend une potion. Au nom du roi, il y joint une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}.",
-          "1": "Vous hésitez si longtemps entre les trois présents que le roi passe au candidat suivant. Un intendant choisit pour vous une potion. Au nom du roi, il y joint une bourse, des jetons de route et un pli scellé à porter à Sir Rowan, à Claire de Ville. Le sceau n'est pourtant pas royal. Vous montez en voiture, et le cocher accepte vos jetons pour presser l'allure : c'est le bouton **Avancer** de {command:report}."
+          "0": "Vous admirez un tableau si longtemps que le roi passe à l'invité suivant. Un valet vous tend une potion en guise de présent. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche.",
+          "1": "Vous hésitez encore quand le roi s'assoupit sur son trône. Un valet vous tend une potion, puis vous fait signe de le suivre sans bruit. Un secrétaire vous remet ensuite une bourse, des jetons pour la route et un livret de conseils, à ouvrir avec {command:help} en cas de doute. Il vous confie aussi un pli pour Sir Rowan, un vieux chevalier qui attend les nouveaux candidats à Boug-Coton, à une heure de marche."
         }
       }
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'aviez jamais quitté votre village quand une lettre du roi est arrivée, vous invitant à son château. Aux Portes, le garde la déplie : la pluie de la route a effacé votre nom, et il ne laisse pas passer un inconnu. La jeune femme qui accueille les nouveaux venus s'approche.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'êtes qu'un simple habitant de votre village, jusqu'au jour où une lettre frappée du sceau royal vient bouleverser votre quotidien. Le roi en personne vous convoque à son château, sans préciser la raison. Après trois jours de voyage, vous apercevez enfin les imposantes murailles du château. Vous vous présentez devant les gardes et leur annoncez votre convocation. Mais lorsque vous leur tendez la lettre, le garde fronce les sourcils. Le voyage a malmené le parchemin, qui s'est froissé au fil des jours, rendant votre nom presque illisible. Une jeune femme chargée d'un registre vient à votre rencontre.",
     "possibilities": {
-      "showEnvelope": {
-        "text": "Montrer l'enveloppe.",
+      "giveName": {
+        "text": "Donner votre nom.",
         "outcomes": {
-          "0": "Vous retrouvez l'enveloppe au fond de votre sac, restée au sec : votre nom y est bien lisible. Le garde s'écarte et vous compte quelques pièces, car le roi paie la route de ses invités.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
-          "1": "Sur l'enveloppe aussi, votre nom a coulé, mais celui de votre village se lit encore. Le garde vous demande votre nom et le trouve sur sa liste, en face de votre village. Il s'écarte et vous compte quelques pièces : le roi paie la route de ses invités.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
+          "0": "Vous donnez votre nom à la jeune femme. Elle le trouve dans son registre et fait signe au garde de vous laisser passer. Puis elle vous remet une bourse de la part du roi, pour vos frais de route.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Vous épelez votre nom pendant que la jeune femme parcourt son registre du doigt. Elle s'arrête sur la bonne ligne, et le garde s'écarte. Comme à chaque invité venu de loin, elle vous remet quelques pièces de la part du roi.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
-      "backlight": {
-        "text": "Tenir la lettre à contre-jour.",
+      "insist": {
+        "text": "Insister auprès du garde.",
         "outcomes": {
-          "0": "Vous tenez la lettre à contre-jour, et votre nom réapparaît, marqué par la plume. Le garde s'écarte. Derrière vous, un invité dont la lettre a pris la même pluie vous offre un petit objet pour l'astuce.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
-          "1": "Vous levez la lettre face au soleil : votre nom réapparaît, marqué par la plume. Le garde essaie aussitôt l'astuce sur une autre lettre trempée, puis vous offre un petit objet pour vous remercier et vous laisse passer.\n\nLa jeune femme vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
+          "0": "Vous répétez au garde que le roi vous a convoqué. Il ne bouge pas : des lettres froissées, il en voit tous les jours. La jeune femme s'en mêle et trouve votre nom dans son registre. Elle vous fait entrer et vous tend une potion, de la part du roi.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Vous insistez, mais le garde ne veut rien entendre : sans nom lisible, personne n'entre. La jeune femme vous demande votre nom, puis le garde s'écarte en grommelant. Elle vous tend une potion pour la route, de la part du roi.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
-      "askHelp": {
-        "text": "Demander de l'aide à la jeune femme.",
+      "turnBack": {
+        "text": "Rebrousser chemin.",
         "outcomes": {
-          "0": "La jeune femme vous demande votre nom et le retrouve sur la liste des invités. Elle fait signe au garde, puis vous tend une potion : vous grelottez encore de la pluie.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
-          "1": "La jeune femme retourne la lettre : l'encre a traversé le papier, et votre nom se lit au dos, à l'envers. Elle le montre au garde et vous tend une potion en vous voyant grelotter.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
+          "0": "Découragé, vous faites demi-tour. La jeune femme, qui a reconnu le sceau royal sur votre lettre, vous rattrape en courant : votre nom est bien dans son registre. Elle vous ramène aux portes et vous offre un objet de la part du roi.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Vous tournez les talons, prêt à refaire trois jours de route. La jeune femme vous rattrape : elle a reconnu le sceau royal sur votre lettre. Elle vous ramène aux murailles et vous offre un objet de la part du roi, pour vous faire oublier cet accueil.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous restez planté devant le garde, la lettre à la main, et la file proteste derrière vous. La jeune femme vous demande votre nom, le retrouve sur sa liste et vous fait entrer.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité.",
-          "1": "Dépité, vous vous adossez à la muraille. La jeune femme vient voir votre lettre, vous demande votre nom et le retrouve sur sa liste. Elle fait signe au garde de vous laisser passer.\n\nElle vous conseille d'ouvrir {command:missions} pour vos premières tâches, puis {command:report} pour suivre votre route jusqu'au roi : il fait choisir un présent à chaque invité."
+          "0": "Vous restez planté devant le garde, la lettre froissée à la main, pendant que la file s'impatiente derrière vous. La jeune femme vous demande votre nom, le trouve dans son registre et vous fait entrer.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}.",
+          "1": "Épuisé par trois jours de route, vous vous asseyez au pied des murailles. La jeune femme s'accroupit près de vous et vous demande votre nom : il figure bien dans son registre.\n\nElle vous indique le chemin de la Salle de réception, où le roi vous recevra et vous fera choisir un présent. En attendant, elle vous conseille de consulter vos premières missions avec {command:missions}."
         }
       }
     }
@@ -6370,33 +6370,33 @@
     }
   },
   "95": {
-    "text": "Le cocher vous dépose devant la Halte des Braves, la plus célèbre auberge de Claire de Ville. Vous y demandez Sir Rowan : au fond de la salle, un vieux chevalier aux tempes grises lève la main. Il lit le pli, sourit en reconnaissant l'écriture et le range sans dire qui l'a écrit. Puis il vous emmène dans la cour, vous tend une épée de bois et en prend une autre pour voir ce que vous valez.",
+    "text": "À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déjà couvert de poussière : c'est lui. Il lit votre pli : le roi lui envoie un nouveau candidat à former. Puis il vous tend l'épée de bois du noble, qui en profite pour s'éclipser : il veut voir votre premier réflexe pour savoir par où commencer.",
     "possibilities": {
       "strikeFirst": {
         "text": "Frapper le premier.",
         "outcomes": {
-          "0": "Vous attaquez avant qu'il ait fini de lever son épée. Rowan pare sans peine, mais il hoche la tête : vous êtes prêt dès le premier coup, comme les **Écuyers**, qui savent un peu tout faire. Il vous conseille cette voie, et vous pourrez l'adopter avec {command:classes} quand vous aurez un peu plus d'expérience. Puis il vous laisse découvrir la ville.",
-          "1": "Vous frappez le premier, mais Rowan s'écarte d'un pas, et votre élan ne s'arrête qu'au bord de l'abreuvoir. L'initiative lui plaît : il vous conseille de devenir **Écuyer**, pour apprendre à attaquer sans négliger votre défense. Vous pourrez choisir cette classe avec {command:classes} quand vous aurez un peu plus d'expérience. Il vous promet d'autres leçons sur les routes et vous laisse découvrir la ville."
+          "0": "Vous frappez avant que Rowan ait fini de lever son épée. Il pare de justesse et éclate de rire : vous feriez un bon **Écuyer**, de ceux qui passent sans peine de l'attaque à la défense. Il vous montre comment revenir aussitôt en garde, et vous apprendra à parer s'il vous recroise sur les routes.",
+          "1": "Vous frappez le premier, mais Rowan s'écarte d'un pas, et votre élan ne s'arrête qu'au bord de l'abreuvoir. L'initiative lui plaît : vous feriez un bon **Écuyer**, à condition de garder l'équilibre pour parer la riposte. Il vous fait refaire le geste sans vous jeter en avant, puis promet de vérifier vos progrès quand il vous croisera sur les routes."
         }
       },
       "holdGuard": {
         "text": "Tenir sa garde.",
         "outcomes": {
-          "0": "Vous levez l'épée de bois et ne bougez plus. Rowan frappe plusieurs fois sans vous faire reculer d'un pas. Il baisse son épée, satisfait : vous tenez bon, comme les **Gantés**, qui misent sur la protection et durent longtemps sur les routes. Il vous conseille cette voie, que vous pourrez adopter avec {command:classes} quand vous aurez un peu plus d'expérience. Puis il vous laisse découvrir la ville.",
-          "1": "Vous restez en garde jusqu'à ce que Rowan baisse son épée pour reprendre son souffle. Il en rit de bon cœur et vous conseille de devenir **Ganté** : votre premier réflexe est de vous protéger. Vous pourrez choisir cette classe avec {command:classes} quand vous aurez un peu plus d'expérience. Il vous promet d'autres leçons sur les routes et vous laisse découvrir la ville."
+          "0": "Vous levez l'épée de bois et tenez votre garde. Le premier coup de Rowan vous fait reculer. Il vous montre comment plier les genoux : au deuxième coup, vous tenez bon. Vous avez le réflexe d'un **Ganté**, qui mise sur sa défense pour durer. Rowan vérifiera votre garde la prochaine fois qu'il vous croisera sur les routes.",
+          "1": "Vous restez en garde. Rowan attend votre coup et vous attendez le sien : à ce train-là, l'aubergiste aura le temps d'apporter des chaises. Rowan finit par frapper en riant et vous montre comment riposter sans baisser la garde. Vous avez la patience d'un **Ganté**. S'il vous croise sur les routes, il vous fera répéter le geste."
         }
       },
       "dodge": {
         "text": "Esquiver.",
         "outcomes": {
-          "0": "Vous esquivez chaque coup d'un bond de côté, et Rowan ne vous touche pas une seule fois. Il finit par sourire : rapide et léger, vous feriez un bon **Lanceur de pierre**, de ceux qui frappent vite et de loin. Il vous conseille cette voie, que vous pourrez adopter avec {command:classes} quand vous aurez un peu plus d'expérience. Puis il vous laisse découvrir la ville.",
-          "1": "Vous reculez à chaque attaque pour rester hors de portée, et vous glissez de côté avant que Rowan vous coince contre le mur. Il vous conseille de devenir **Lanceur de pierre** : savoir garder ses distances fait la force de cette classe. Vous pourrez la choisir avec {command:classes} quand vous aurez un peu plus d'expérience. Rowan vous promet d'autres leçons sur les routes et vous laisse découvrir la ville."
+          "0": "Vous évitez le premier coup d'un pas de côté, puis le suivant. Amusé, Rowan baisse son épée : rapide comme vous l'êtes, vous feriez un bon **Lanceur de pierre**, de ceux qui frappent de loin. Il vous montre comment vous écarter sans quitter votre adversaire des yeux, et vous apprendra une autre esquive s'il vous recroise sur les routes.",
+          "1": "Vous évitez les coups de Rowan en reculant, jusqu'à vous retrouver dos au mur de l'auberge. Il baisse son épée et vous montre le côté libre : un **Lanceur de pierre** garde ses distances, mais ne se laisse pas coincer. S'il vous croise sur les routes, il vous fera refaire l'exercice."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous posez l'épée de bois sur un tonneau : un chevalier qui vous arme à peine arrivé, cela ne vous dit rien qui vaille. Rowan hausse les épaules et vous promet une leçon la prochaine fois que vous le croiserez sur les routes. Vous quittez Claire de Ville sans vous retourner.",
-          "1": "Vous restez figé, l'épée de bois à la main, sans savoir quoi en faire. Rowan attend un moment, puis vous la reprend doucement : la leçon attendra que vos routes se croisent de nouveau. Un peu gêné, vous quittez Claire de Ville."
+          "0": "Vous restez figé, l'épée de bois à la main, sans savoir quoi en faire. Rowan vous la reprend doucement : la leçon attendra que vos routes se croisent. Votre pli remis, vous quittez Boug-Coton.",
+          "1": "Vous rendez l'épée de bois à Rowan : vous avez hâte de voir du pays, pas de vous battre dans une cour d'auberge. Il en rit et vous promet sa leçon pour le jour où il vous croisera sur les routes. Vous quittez Boug-Coton."
         }
       }
     }

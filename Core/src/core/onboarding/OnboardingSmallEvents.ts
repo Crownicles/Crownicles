@@ -36,7 +36,7 @@ export function teachingSmallEvent(missionInfo: PlayerMissionsInfo, objects: Pla
 
 /**
  * Small events kept off the road of the player: the later mechanics during the onboarding, and Sir Rowan while the newcomer
- * carries the sealed letter to him in Claire de Ville, so that the quest opens there and is not announced twice
+ * carries the sealed letter to him in Boug-Coton, so that the quest opens there and is not announced twice
  */
 export function hiddenSmallEvents(player: Player, missionInfo: PlayerMissionsInfo): readonly string[] {
 	const hidden = currentOnboardingMission(missionInfo) ? OnboardingConstants.HIDDEN_SMALL_EVENTS : [];

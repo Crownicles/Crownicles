@@ -9,6 +9,7 @@ export const ONBOARDING_MISSIONS = [
 	"findOrBuyItem",
 	"drinkPotion",
 	"commandMap",
+	"commandHelp",
 	"visitCityNpc",
 	"chooseClass"
 ] as const;

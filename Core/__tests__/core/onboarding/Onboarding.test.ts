@@ -96,7 +96,7 @@ describe("onboarding", () => {
 		expect(hiddenSmallEvents(onTheRoads, atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1))).toEqual([]);
 	});
 
-	it("keeps Sir Rowan off the roads of a newcomer until they deliver him the sealed letter in Claire de Ville", () => {
+	it("keeps Sir Rowan off the roads of a newcomer until they deliver him the sealed letter in Boug-Coton", () => {
 		const {
 			ROWAN_EVENT_ID, ROWAN_SMALL_EVENT
 		} = QuestConstants.SEALED_LETTER;

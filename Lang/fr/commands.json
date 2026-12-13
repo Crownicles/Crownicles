@@ -605,12 +605,10 @@
         "description": "Cette commande vous permet d'obtenir un lien permettant de rejoindre le serveur d'aide !"
       }
     },
-    "forMoreHelp": "{emote:messages.item} Pour plus d'aide : ",
-    "forMoreHelpValue": "Vous pouvez vous rendre sur le [wiki](https://guide.crownicles.com/) du bot !",
     "dmNoticeTitle": "{emote:other.incoming} Jouer à Crownicles",
     "dmNoticeValue": "Crownicles se joue exclusivement sur des serveurs Discord. Pour utiliser les commandes ci-dessus, rejoignez un serveur où le bot est présent ou le serveur officiel du jeu : {{inviteLink}}",
     "guildCommands": "{emote:guild.icon} Guilde :",
-    "helpEmbedDescription": "{emote:messages.item} Si vous voulez plus d'informations sur une commande en particulier, cliquez ici : {command:help}, et donnez la commande qui vous pose problème en paramètre. {emote:other.wink}",
+    "helpEmbedDescription": "{emote:missions.book} **Nouveau sur Crownicles ?** Le [guide du joueur]({{guideUrl}}) explique le jeu pas à pas.\n\n{emote:messages.item} Si vous voulez plus d'informations sur une commande en particulier, cliquez ici : {command:help}, et donnez la commande qui vous pose problème en paramètre. {emote:other.wink}",
     "helpEmbedTitle": "{{pseudo}}, voici la liste des commandes disponibles :",
     "missionCommands": "{emote:missions.sideMission} Mission :",
     "petCommands": "{emote:userKind.pet} Animaux :",
@@ -619,7 +617,8 @@
     "usageFieldTitle": "Utilisation",
     "utilCommands": "{emote:collectors.question} Utiles :",
     "needHelp": "Besoin d'aide ?",
-    "needHelpDescription": "{emote:fightCommand.crossedSwords} Bonjour ! Ce message est envoyé suite à une demande d'aide.\n\nPour toute assistance concernant l'utilisation du jeu, il est possible de rejoindre le serveur officiel du bot !\n\nVous pourrez participer au développement du jeu et obtenir toutes les informations nécessaires !\n\nIl est également recommandé de consulter le guide détaillé du bot : https://guide.crownicles.com/"
+    "needHelpDescription": "{emote:fightCommand.crossedSwords} Bonjour ! Ce message est envoyé suite à une demande d'aide.\n\nPour toute assistance concernant l'utilisation du jeu, il est possible de rejoindre le serveur officiel du bot !\n\nVous pourrez participer au développement du jeu et obtenir toutes les informations nécessaires !\n\nIl est également recommandé de consulter le guide détaillé du bot : https://guide.crownicles.com/",
+    "guideButton": "Guide du joueur"
   },
   "idea": {
     "description": "Vous pouvez proposer des suggestions et voter pour vos idées préférées via ce lien:\nhttps://feedback.crownicles.com/",
@@ -819,6 +818,11 @@
   },
   "report": {
     "adviceTitle": "Conseil :",
+    "onboardingAdvices": {
+      "commandMission": "Le roi vous a confié vos premières missions : ouvrez {command:missions} pour les découvrir et gagner vos premiers jetons.",
+      "spendTokens": "Appuyez sur **Avancer** : un jeton vous fera arriver plus vite à destination.",
+      "commandHelp": "{command:help} liste toutes les commandes du jeu, et son bouton mène au guide du joueur, qui explique tout pas à pas."
+    },
     "chooseDestinationIndications": "Choisissez une destination pour votre voyage. Les terrains indiqués sont ceux que votre familier pourra y explorer en expédition :",
     "choseMapMinutes_one": "Vous avez décidé de partir en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
     "choseMapMinutes_other": "Vous avez décidé de partir en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
@@ -2534,7 +2538,7 @@
           "steps": {
             "meetRowan": {
               "label": "Rencontrer Sir Rowan",
-              "hint": "*Le roi adresse ses nouveaux candidats à Sir Rowan, à Claire de Ville. Le vieux chevalier parcourt aussi les routes du continent et s'arrête volontiers auprès des aventuriers.*"
+              "hint": "*Le roi adresse ses nouveaux candidats à Sir Rowan, à Boug-Coton. Le vieux chevalier parcourt aussi les routes du continent et s'arrête volontiers auprès des aventuriers.*"
             },
             "threeLessons": {
               "label": "Recevoir trois leçons de Sir Rowan",
@@ -2570,7 +2574,10 @@
     "dailyFinished": "Vous avez complété la mission du jour ! Revenez {{time}}.",
     "noCurrentMissions": "Vous pouvez occasionnellement trouver des missions supplémentaires à réaliser en demandant un rapport.",
     "missionDisplay_campaign": "{{mission}}\n{{progressionBar}} {{current, number}}/{{objective, number}}",
-    "missionDisplay_other": "{{mission}} (expire {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}"
+    "missionDisplay_other": "{{mission}} (expire {{time}})\n{{progressionBar}} {{current, number}}/{{objective, number}}",
+    "onboardingAdvices": {
+      "spendTokens": "{emote:other.advice} Dans {command:report}, le bouton **Avancer** dépense un jeton pour vous faire arriver plus vite. Au bout de la route, une nouvelle rencontre vous attend."
+    }
   },
   "guildDaily": {
     "rewardTitle": "Récompense de la guilde {{guildName}} :",

@@ -3,7 +3,7 @@ import {
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
-	CoreTestEnvironment, loadProductionModule, setupCoreForTests
+	CoreTestEnvironment, loadProductionModule, pinInertDailyMission, setupCoreForTests
 } from "../_coreSetup";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
@@ -48,6 +48,8 @@ describe("royal mail", () => {
 		finally {
 			await env.crownicles.gameDatabase.sequelize.query("SET FOREIGN_KEY_CHECKS = 1");
 		}
+		// The money of a letter would otherwise complete the daily mission of the day when it asks to earn money, and add its reward
+		await pinInertDailyMission(env);
 	});
 
 	async function newcomer(lastRoyalLetterAt: Date | null, royalLettersReceived = 0): Promise<PlayerType> {

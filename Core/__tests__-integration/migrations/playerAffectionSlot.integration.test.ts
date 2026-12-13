@@ -10,7 +10,7 @@ import {
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import { Effect } from "../../../Lib/src/types/Effect";
 
-type MigrationModule = typeof import("../../src/core/database/game/migrations/090-player-affection-slot");
+type MigrationModule = typeof import("../../src/core/database/game/migrations/091-player-affection-slot");
 
 const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -27,7 +27,7 @@ describe("migration 090: the affections of the players move to their own slot", 
 	beforeAll(async () => {
 		env = await setupCoreForTests("affectionslot");
 		Player = env.crownicles.gameDatabase.sequelize.models.Player as ModelStatic<PlayerType>;
-		migration = loadProductionModule<MigrationModule>("core/database/game/migrations/090-player-affection-slot");
+		migration = loadProductionModule<MigrationModule>("core/database/game/migrations/091-player-affection-slot");
 		queryInterface = env.crownicles.gameDatabase.sequelize.getQueryInterface() as QueryInterface;
 	});
 
