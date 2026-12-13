@@ -878,7 +878,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 22 | La grande route du Berceau longe un verger, derrière une haie basse. Le pommier le plus proche, dont les branches débordent sur la route, pl |
 | 23 | Sur un sentier du Bois Hurlant, un chariot à la bâche colorée barre le chemin, une roue brisée dans une ornière. Autour, une demi-douzaine d |
 | 24 | Du haut d'une colline, vous apercevez Mergagnan : des lanternes s'allument le long du port, et de la musique monte jusqu'à vous. Comme chaqu |
-| 25 | Au Croisement des Destins, le grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires |
+| 25 | Au Croisement des Destins, grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au |
 | 26 | À Ville Forte, au pied des remparts effondrés, les villageois ont dressé une potence de bois peint. Pour quelques pièces, ils rejouent devan |
 | 27 | Sur la place du Village Coco, à l'ombre des cocotiers, se dresse un vieux puits, son seau pendu à un treuil. Les nobles de la Vallée des Roi |
 | 28 | Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciat |

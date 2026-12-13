@@ -567,6 +567,33 @@ const MAX_UNCONDITIONAL_OUTCOMES = 6;
 const PERSON = /\b(marchande?s?|gardes?|aubergiste|forgeron|pêcheu(?:r|se)s?|voyageu(?:r|se)s?|inconnue?s?|hommes?|femmes?|enfants?|villageois(?:es?)?|paysan(?:ne)?s?|brigands?|bandits?|capitaine|ermite|vieillard|vieille|duc|princesse|chevaliers?|soldats?|moine|sorcière|mendiant|vagabond|charretier|berger|bergère|bûcheron|chasseurs?|pirates?|équipage|marins?|courtier|(?<!en )passants?|habitants|propriétaires?|cuisinier|clients?|noble|seigneur|sergent|mercenaires?|complices?|gamins?|ivrogne|musicien|barde|spectateurs?|comédiens?|fermiers?|fermière|guérisseu(?:r|se)|alchimiste|messager|pèlerins?|caravaniers?|nomades?|tavernier|serveuse|apprenti|écuyer)\b/iu;
 
 /**
+ * An ordinary opponent: a correct player overpowers him, the best tenth is not needed
+ */
+const ORDINARY_FOE = /(?<!\p{L})(?:pilleu(?:r|se)s?|voleu(?:r|se)s?|tire-laine|chapardeu(?:r|se)s?|ivrognes?|vauriens?|détrousseu(?:r|se)s?|pickpockets?)(?!\p{L})/iu;
+// The "difficile" tier: success from 700 attack, failure up to 440
+const HARD_ATTACK_SUCCESS = 700;
+const HARD_ATTACK_FAILURE = 440;
+
+/**
+ * Outcomes that ask a hard attack to deal with an ordinary opponent (a pillager, a thief)
+ * @param {Report} report
+ * @param {object} dp data possibilities
+ * @param {object} tp text possibilities
+ */
+function checkOrdinaryFoes(report, dp, tp) {
+	const found = entriesOf(dp).flatMap(([name, possibility]) => entriesOf(get(possibility, "outcomes", {}))
+		.filter(([outcome, x]) => {
+			const attack = get(getOrEmpty(x, "requirements"), "attack", null);
+			const hard = attack !== null && ((attack.min ?? 0) >= HARD_ATTACK_SUCCESS || (attack.min === undefined && (attack.max ?? 0) >= HARD_ATTACK_FAILURE));
+			return hard && ORDINARY_FOE.test(String(get(get(get(tp, name, {}), "outcomes", {}), outcome, "")));
+		})
+		.map(([outcome]) => `${name}.${outcome}`));
+	if (found.length > 0) {
+		report.warnings.push(`${found.length} outcomes ask a hard attack to deal with an ordinary opponent (pillager, thief): a correct player overpowers him, cut at 280 / 520 for example (event 25): ${found.join(", ")}`);
+	}
+}
+
+/**
  * Outcomes whose text names a person but whose data leaves the karma unchanged
  * @param {Report} report
  * @param {object} dp data possibilities
@@ -798,6 +825,7 @@ function checkData(report, inp, out, game) {
 	}
 	checkTierVariety(report, dp);
 	checkKarmaOfPeople(report, dp, tp);
+	checkOrdinaryFoes(report, dp, tp);
 	checkSameSpeciesPets(report, dp, tp, game.pets);
 	checkScentFinds(report, dp, tp);
 	checkArrivalNarration(report, dp, tp, inp);

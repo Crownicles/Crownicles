@@ -1099,29 +1099,29 @@
     }
   },
   "25": {
-    "text": "Au Croisement des Destins, le grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au brassard rouge viennent d'y repousser une bande de brigands. Le calme est revenu, et les soldats de la compagnie retournent les corps un à un, à la recherche de survivants.",
+    "text": "Au Croisement des Destins, grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au brassard rouge viennent d'y repousser une bande de brigands. Le calme est revenu, et les soldats de la compagnie retournent les corps un à un, à la recherche de survivants.",
     "possibilities": {
       "dontHelp": {
         "text": "Ne pas les aider.",
         "outcomes": {
-          "0": "Vous détournez les yeux des corps et passez votre chemin. Un peu plus loin, à l'écart du carrefour, vous vous asseyez au bord de la route pour souffler un moment avant de repartir.",
+          "0": "Vous détournez les yeux des corps et passez votre chemin. Un peu plus loin, à l'écart du carrefour, vous vous asseyez au bord de la route pour vous reposer un moment avant de repartir.",
           "1": "Vous n'avez pas de temps à perdre. Vous contournez le champ de bataille d'un pas rapide et reprenez votre route. Derrière vous, les soldats continuent leurs recherches.",
           "2": "Peu habitué à ce genre de spectacle, vous pressez le pas en détournant les yeux. Votre pied se prend dans le bras d'un brigand. Vous vous cognez le front contre un bouclier en tombant. Encore sonné, vous regagnez la route.",
           "3": "Vous passez au large des soldats. Plus loin, deux pilleurs fouillent les corps des brigands. Ils vous reconnaissent, vous saluent comme l'un des leurs et vous lancent un objet pris sur un cadavre.",
-          "4": "Vous voulez repartir, mais votre panda refuse d'avancer. Il tremble devant les corps et s'accroche à votre jambe. Vous vous accroupissez pour le calmer un long moment, puis vous l'entraînez loin du carrefour."
+          "4": "Vous voulez repartir, mais votre panda refuse d'avancer. Il tremble devant les corps et s'accroche à votre jambe. Vous vous accroupissez et le caressez lentement. Rassuré, il vous lâche petit à petit et vous l'entraînez loin du carrefour."
         }
       },
       "help": {
         "text": "Proposer votre aide.",
         "outcomes": {
-          "0": "Vous proposez votre aide aux soldats, qui acceptent volontiers. Vous passez un long moment à retourner les corps et à porter deux blessés jusqu'à leur chariot. Avant de vous laisser partir, leur sergent vous glisse une poignée de pièces.",
+          "0": "Vous proposez votre aide aux soldats, qui acceptent volontiers. Vous passez un long moment à retourner les corps et portez deux blessés jusqu'à leur chariot. Avant de vous laisser partir, leur sergent vous glisse une poignée de pièces.",
           "1": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous le désarmez d'un coup sec, le maîtrisez et le remettez aux soldats, qui vous remercient.",
-          "2": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous vous débattez, mais il est plus fort : il vous entaille profondément le bras, se sert dans votre bourse et s'enfuit.",
+          "2": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous vous débattez, mais il est plus fort : il vous entaille profondément le bras et s'enfuit.",
           "3": "Les soldats vous reconnaissent : on leur a parlé de vos vols. Ils vous regardent de travers, mais vous laissent faire. Vous avez vu assez de champs de bataille pour repérer les blessés qui respirent à peine. Vous en tirez trois de sous les corps, et les soldats finissent par vous remercier.",
           "4": "Les soldats vous reconnaissent avant même que vous ayez parlé. Ils refusent votre aide : ils ne laisseront pas un pilleur approcher de leurs morts. L'un d'eux vous barre le passage, l'épée à la main. Vous reculez, les jambes tremblantes, puis vous vous éloignez.",
-          "5": "Votre familier renifle l'air, puis suit l'odeur du sang jusque dans les hautes herbes. Vous y trouvez un soldat blessé et l'aidez à revenir auprès des siens, en faisant des pauses pour qu'il reprenne son souffle. Les soldats font une collecte et vous remettent une bourse bien remplie.",
+          "5": "Votre familier renifle l'air, puis suit l'odeur du sang jusque dans les hautes herbes. Vous y trouvez un soldat blessé et l'aidez à revenir auprès des siens, en faisant des pauses pour qu'il reprenne son souffle. Les soldats font une collecte et vous remettent une bourse bien remplie en remerciement.",
           "6": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous et vous frappe au visage. Encore sonné, vous le repoussez, et il s'enfuit à travers champs avant que les soldats n'arrivent.",
-          "7": "Le sergent vous reconnaît : votre guilde a bonne réputation dans la compagnie du Fer-Rouge. Il vous traite en allié. Vous l'aidez un moment à porter les blessés jusqu'au chariot, puis il vous paie comme l'un de ses hommes.",
+          "7": "Le sergent vous reconnaît : votre guilde a bonne réputation dans la compagnie du Fer-Rouge, et il vous traite en allié. Vous l'aidez un moment à porter les blessés jusqu'au chariot, puis il vous paie comme l'un de ses hommes.",
           "8": "Les soldats acceptent votre aide. Votre arme se met à luire quand vous la posez dans l'herbe pour bander la jambe d'un blessé. Fasciné, l'homme ne la quitte plus des yeux et se laisse soigner sans un cri. Soulagé, le sergent vous glisse quelques pièces."
         }
       },
@@ -1137,11 +1137,11 @@
           "6": "Vous retournez un brigand pour fouiller sa ceinture. Il n'était pas mort : il ouvre les yeux, tire un couteau de sa botte et se relève en grimaçant, une main pressée contre son flanc blessé.",
           "7": "Vous vous penchez sur les corps quand un homme vous attrape la cheville. C'est le chef de la bande, caché parmi ses hommes tombés. Il se relève, épée en main, et se place entre vous et sa besace.",
           "8": "Vous vous penchez sur un brigand qui n'était pas mort. Il vous renverse et vous entaille la cuisse d'un coup de couteau. Vous êtes trop fatigué pour lui résister quand il se sert dans votre bourse. Il vous laisse étendu parmi les corps, la jambe en sang.",
-          "9": "Les brigands tombés n'ont plus un sou sur eux, mais leurs ceintures sont de bon cuir. Vous prenez le temps d'en défaire les boucles et emportez le cuir avant qu'un soldat regarde de votre côté."
+          "9": "Les brigands tombés n'ont plus un sou sur eux, mais leurs ceintures sont de bon cuir. Vous prenez le temps d'en défaire les boucles et emportez le cuir avant qu'un soldat ne regarde de votre côté."
         },
         "fights": {
           "6": {
-            "won": "Le brigand renonce à se battre. Sa ceinture était bien garnie : il laisse tomber une bourse pleine de pièces avant de s'éloigner.",
+            "won": "Le brigand renonce à se battre. Il jette quelques pièces à vos pieds pour que vous le laissiez partir, et s'éloigne en se tenant le flanc.",
             "lost": "Le brigand vous envoie rouler entre les corps, se sert dans votre bourse et file vers les collines avant que les mercenaires interviennent."
           },
           "7": {
