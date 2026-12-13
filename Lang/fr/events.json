@@ -3793,7 +3793,7 @@
     }
   },
   "61": {
-    "text": "**Bienvenue sur Crownicles !** {emote:other.crown}\nVous n'êtes qu'un simple habitant de votre village, jusqu'au jour où une lettre frappée du sceau royal vient bouleverser votre quotidien.\nLe roi en personne vous convoque à son château, sans préciser la raison.\nAprès trois jours de voyage, vous apercevez enfin les imposantes murailles du château. Vous vous présentez devant les gardes et leur annoncez votre convocation.\nMais lorsque vous leur tendez la lettre, le garde fronce les sourcils. Le voyage a malmené le parchemin, qui s'est froissé au fil des jours, rendant votre nom presque illisible.\nUne jeune femme chargée d'un registre vient à votre rencontre.",
+    "text": "**Bienvenue sur Crownicles !** {emote:other.crown} Vous n'êtes qu'un simple habitant de votre village, jusqu'au jour où une lettre frappée du sceau royal vient bouleverser votre quotidien. Le roi en personne vous convoque à son château, sans préciser la raison. Après trois jours de voyage, vous apercevez enfin les imposantes murailles du château. Vous vous présentez devant les gardes et leur annoncez votre convocation. Mais lorsque vous leur tendez la lettre, le garde fronce les sourcils. Le voyage a malmené le parchemin, qui s'est froissé au fil des jours, rendant votre nom presque illisible. Une jeune femme chargée d'un registre vient à votre rencontre.",
     "possibilities": {
       "giveName": {
         "text": "Donner votre nom.",
