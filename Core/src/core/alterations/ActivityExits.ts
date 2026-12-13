@@ -56,6 +56,15 @@ export function getForcedWakeTiredness(player: Player, date: Date): Millisecond 
 }
 
 /**
+ * How long the slowness of setting off again on sore feet lasts: the time the sore feet still had to last
+ * @param player - A player with sore feet
+ * @param date
+ */
+export function getSetOffSlowness(player: Player, date: Date): Millisecond {
+	return activityTimeLeft(player, date);
+}
+
+/**
  * Wake the sleeping player up before the end of their sleep: the travel goes on right away, and the player is tired
  * for twice the sleep skipped, at least until the end of the next event. The sleep only gives back the health of the
  * time slept, and cures neither the drunkenness nor the dizziness: only its natural end does. A dead drunk character
@@ -85,7 +94,9 @@ export async function wakeUpUnderLock(player: Locked<Player>, notice: Alteration
 		reason: NumberChangeReason.FORCED_WAKE,
 		duration: tiredness
 	});
-	await tellFallenAffection(player, Effect.TIRED, notice.response);
+	if (affection === Effect.TIRED) {
+		await tellFallenAffection(player, Effect.TIRED, notice.response);
+	}
 	await endAlterationUnderLock(player, {
 		...notice,
 		date,
@@ -177,7 +188,7 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 			cost
 		};
 	}
-	const slowness = activityTimeLeft(player, date);
+	const slowness = getSetOffSlowness(player, date);
 	await endAlterationUnderLock(player, {
 		...notice,
 		date,
@@ -201,7 +212,9 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 		reason: NumberChangeReason.SET_OFF,
 		duration: slowness
 	});
-	await tellFallenAffection(player, Effect.SLOW, notice.response);
+	if (affection === Effect.SLOW) {
+		await tellFallenAffection(player, Effect.SLOW, notice.response);
+	}
 	return {
 		healthLost: -healthChange.applied,
 		after: affectionAfterExit(player, affection)

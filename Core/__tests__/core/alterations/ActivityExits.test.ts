@@ -159,7 +159,7 @@ describe("wakeUpUnderLock", () => {
 		expect(harness.row.affectionId).toBe(Effect.DRUNK.id);
 	});
 
-	it("leaves a dead drunk character woken up early drunk, then tired on top of it", async () => {
+	it("leaves a dead drunk character woken up early drunk, for half of the tiredness longer", async () => {
 		const player = playerWith({
 			...inActivity(Effect.SLEEPING, AlterationConstants.DEAD_DRUNK_SLEEP_MINUTES, 170),
 			...affected(Effect.DEAD_DRUNK, 210 * MINUTE_MS)
@@ -168,9 +168,10 @@ describe("wakeUpUnderLock", () => {
 
 		await underLock(() => wakeUpUnderLock(player, notice(response)));
 
-		expect(harness.row.affectionId).toBe(Effect.TIRED.id);
-		expect(harness.row.affectionEndDate).toEqual(new Date(NOW + (340 + 105) * MINUTE_MS));
+		expect(harness.row.affectionId).toBe(Effect.DRUNK.id);
+		expect(harness.row.affectionEndDate).toEqual(new Date(NOW + (210 + 170) * MINUTE_MS));
 		expect(response.filter(packet => packet instanceof PlayerAlterationEndedPacket).map(packet => packet.alterationId)).toEqual([Effect.SLEEPING.id]);
+		expect(response.some(packet => packet instanceof PlayerAffectionFallenPacket)).toBe(false);
 	});
 
 	it("refuses to wake up a player who is not asleep anymore", async () => {
@@ -306,7 +307,10 @@ describe("setOffUnderLock", () => {
 		expect(harness.row.health).toBe(50 - shownCost);
 		expect(result).toMatchObject({
 			healthLost: shownCost,
-			after: { affection: Effect.SLOW }
+			after: {
+				affection: Effect.HURT,
+				endDate: new Date(NOW + (30 + 20) * MINUTE_MS)
+			}
 		});
 	});
 

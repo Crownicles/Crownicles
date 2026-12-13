@@ -78,9 +78,22 @@ function stayingAffection(current: TimedAffection, incoming: TimedAffection): Ti
 }
 
 /**
+ * The current affection staying, prolonged by half of an affection coming from a choice of the player (waking up,
+ * setting off): a choice never cures, even when its own affection would last longer
+ */
+function prolongCurrent(current: TimedAffection, incoming: TimedAffection): AffectionArrival {
+	return {
+		...current,
+		duration: asMilliseconds(Math.round(current.duration + incoming.duration * AlterationConstants.SECOND_AFFECTION_EXTENSION_RATIO)),
+		keepsCurrent: true
+	};
+}
+
+/**
  * Resolve the arrival of a second affection on a player who already has one. Two affections listed together in the
- * table of the fusions give their result; otherwise one of them stays, extended by half of the other one. This is the
- * single place deciding what two affections give
+ * table of the fusions give their result; an affection coming from a choice of the player prolongs the current one;
+ * otherwise one of them stays, extended by half of the other one. This is the single place deciding what two
+ * affections give
  * @param current - The affection of the player, with its remaining time and its inherited fusions
  * @param incoming - The affection arriving, with its full duration
  */
@@ -88,6 +101,9 @@ export function resolveAffectionArrival(current: TimedAffection, incoming: Timed
 	const fusion = findAffectionFusion(current.affection, incoming.affection);
 	if (fusion) {
 		return combine(fusion, current, incoming);
+	}
+	if (incoming.affection.yieldsToCurrentAffection) {
+		return prolongCurrent(current, incoming);
 	}
 	const staying = stayingAffection(current, incoming);
 	return {

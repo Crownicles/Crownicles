@@ -70,12 +70,31 @@ describe("resolveAffectionArrival: two affections", () => {
 			keepsCurrent: true,
 			inheritedFrom: []
 		});
-		expect(resolveAffectionArrival(timed(Effect.SCARED, 10), timed(Effect.TIRED, 300))).toEqual({
-			affection: Effect.TIRED,
+		expect(resolveAffectionArrival(timed(Effect.SCARED, 10), timed(Effect.HURT, 300))).toEqual({
+			affection: Effect.HURT,
 			duration: 305 * MINUTE_MS,
 			keepsCurrent: false,
 			inheritedFrom: []
 		});
+	});
+
+	it("never lets the tiredness of a forced wake or the slowness of a set off cure the current affection: it is prolonged by half of them", () => {
+		expect(resolveAffectionArrival(timed(Effect.SICK, 60), timed(Effect.TIRED, 360))).toEqual({
+			affection: Effect.SICK,
+			duration: 240 * MINUTE_MS,
+			keepsCurrent: true,
+			inheritedFrom: []
+		});
+		expect(resolveAffectionArrival(timed(Effect.INJURED, 100, [Effect.HYPOTHERMIA]), timed(Effect.SLOW, 60))).toEqual({
+			affection: Effect.INJURED,
+			duration: 130 * MINUTE_MS,
+			keepsCurrent: true,
+			inheritedFrom: [Effect.HYPOTHERMIA]
+		});
+	});
+
+	it("lets another affection take the place of the tiredness as usual, when it lasts longer", () => {
+		expect(resolveAffectionArrival(timed(Effect.TIRED, 60), timed(Effect.SICK, 330)).affection).toBe(Effect.SICK);
 	});
 
 	it("keeps the current affection when both last as long", () => {
@@ -163,8 +182,8 @@ describe("resolveAffectionArrival: the rules of every pair", () => {
 		.filter(second => !(first.isFusion && second.isFusion))
 		.map(second => [first, second] as const));
 
-	it("gives the same affection in any order", () => {
-		for (const [first, second] of pairs) {
+	it("gives the same affection in any order, but for an affection coming from a choice of the player, which always yields", () => {
+		for (const [first, second] of pairs.filter(pair => !pair.some(affection => affection.yieldsToCurrentAffection))) {
 			const oneWay = resolveAffectionArrival(timed(first, 100), timed(second, 37));
 			const otherWay = resolveAffectionArrival(timed(second, 37), timed(first, 100));
 

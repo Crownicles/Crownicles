@@ -8,14 +8,18 @@ import {
 	CommandReportTravelSummaryRes,
 	CommandReportWakeUpRefusedRes,
 	CommandReportWakeUpRes,
+	ProlongedAffectionData,
 	SetOffCostData,
 	TimedAffectionData
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import {
-	AffectionAfterExit, computeSetOffCost, getForcedWakeTiredness, SetOffCost, setOffUnderLock, wakeUpUnderLock
+	AffectionAfterExit, computeSetOffCost, getForcedWakeTiredness, getSetOffSlowness, SetOffCost, setOffUnderLock, wakeUpUnderLock
 } from "../alterations/ActivityExits";
 import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstants";
+import { getAffectionProlongation } from "../alterations/PlayerAlterations";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import { Millisecond } from "../../../../Lib/src/utils/TimeUtils";
 
 function toTimedAffectionData(after: AffectionAfterExit): TimedAffectionData {
 	return {
@@ -32,15 +36,45 @@ function toSetOffCostData(cost: SetOffCost): SetOffCostData {
 }
 
 /**
- * The ways the player can leave their activity right now, for the report: wake up, set off again
+ * The affection of the player that the affection of an exit would only prolong, absent when it would take the slot
+ */
+function prolongedAffectionData(player: Player, exitAffection: Effect, duration: Millisecond, date: Date): { prolongedAffection?: ProlongedAffectionData } {
+	const prolongation = getAffectionProlongation(player, exitAffection, duration, date);
+	return prolongation
+		? {
+			prolongedAffection: {
+				id: prolongation.affection.id,
+				extension: prolongation.extension
+			}
+		}
+		: {};
+}
+
+function wakeUpData(player: Player, date: Date): NonNullable<CommandReportTravelSummaryRes["wakeUp"]> {
+	const tiredDuration = getForcedWakeTiredness(player, date);
+	return {
+		tiredDuration,
+		...prolongedAffectionData(player, Effect.TIRED, tiredDuration, date)
+	};
+}
+
+function setOffData(player: Player, date: Date): SetOffCostData {
+	return {
+		...toSetOffCostData(computeSetOffCost(player, date)),
+		...prolongedAffectionData(player, Effect.SLOW, getSetOffSlowness(player, date), date)
+	};
+}
+
+/**
+ * The ways the player can leave their activity right now, for the report: wake up, set off again, with what they cost
  * @param player
  * @param date
  */
 export function buildActivityExitsData(player: Player, date: Date): Pick<CommandReportTravelSummaryRes, "wakeUp" | "setOff"> {
 	const activity = player.getActivity(date);
 	return {
-		...activity.allowsExit(ACTIVITY_EXITS.FORCED_WAKE) ? { wakeUp: { tiredDuration: getForcedWakeTiredness(player, date) } } : {},
-		...activity.allowsExit(ACTIVITY_EXITS.SET_OFF) ? { setOff: toSetOffCostData(computeSetOffCost(player, date)) } : {}
+		...activity.allowsExit(ACTIVITY_EXITS.FORCED_WAKE) ? { wakeUp: wakeUpData(player, date) } : {},
+		...activity.allowsExit(ACTIVITY_EXITS.SET_OFF) ? { setOff: setOffData(player, date) } : {}
 	};
 }
 

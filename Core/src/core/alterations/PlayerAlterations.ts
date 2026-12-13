@@ -491,6 +491,36 @@ function resolveArrival(player: Player, incoming: TimedAffection, date: Date): A
 }
 
 /**
+ * The affection of a player that an arriving affection only prolongs, and by how much
+ */
+export type AffectionProlongation = {
+	affection: Effect;
+	extension: Millisecond;
+};
+
+/**
+ * What an affection arriving now would do to the affection of the player, to tell the cost of an exit before the player
+ * chooses it: the current affection it would only prolong, and by how much. Null when it would take the slot
+ * @param player
+ * @param incoming
+ * @param duration - The duration of the arriving affection
+ * @param date
+ */
+export function getAffectionProlongation(player: Player, incoming: Effect, duration: Millisecond, date: Date): AffectionProlongation | null {
+	const arrival = resolveArrival(player, {
+		affection: incoming,
+		duration,
+		inheritedFrom: []
+	}, date);
+	return arrival.keepsCurrent
+		? {
+			affection: arrival.affection,
+			extension: asMilliseconds(arrival.duration - player.affectionRemainingTime(date))
+		}
+		: null;
+}
+
+/**
  * Put an affection in the affection slot. A player already having one goes through the resolution of the fusions. An
  * affection putting the character to sleep (dead drunk) starts the sleep
  * @param player

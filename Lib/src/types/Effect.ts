@@ -59,6 +59,12 @@ type EffectDefinition = {
 
 	// Affections only: the character falls asleep for this time when the affection starts, and keeps the given affection when woken up before the end
 	fallsAsleep?: AffectionSleep;
+
+	/*
+	 * Affections only: the affection comes from a choice of the player (waking up, setting off). It never takes the place
+	 * of the affection already there, which stays and is prolonged by half of it: a choice never cures
+	 */
+	yieldsToCurrentAffection?: boolean;
 };
 
 /**
@@ -329,14 +335,16 @@ export class Effect {
 			fragile: true,
 			fight: { startingAlteration: FIGHT_ALTERATIONS.SLOWED }
 		},
-		remedies: [ALTERATION_REMEDIES.BED]
+		remedies: [ALTERATION_REMEDIES.BED],
+		yieldsToCurrentAffection: true
 	});
 
 	public static readonly SLOW = new Effect("slow", ":snail:", Effect.FEET_HURT.timeMinutes, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
 		effects: { fight: { startingAlteration: FIGHT_ALTERATIONS.SLOWED } },
-		remedies: [ALTERATION_REMEDIES.BED]
+		remedies: [ALTERATION_REMEDIES.BED],
+		yieldsToCurrentAffection: true
 	});
 
 	public static readonly FAMISHED = new Effect("famished", ":bone:", fusionMinutes(Effect.STARVING.timeMinutes, Effect.STARVING.timeMinutes), {
@@ -584,6 +592,14 @@ export class Effect {
 	 */
 	get fallsAsleep(): AffectionSleep | undefined {
 		return this.definition.fallsAsleep;
+	}
+
+	/**
+	 * Whether the affection, coming from a choice of the player, leaves the affection already there in place and only
+	 * prolongs it
+	 */
+	get yieldsToCurrentAffection(): boolean {
+		return this.definition.yieldsToCurrentAffection ?? false;
 	}
 
 	/**

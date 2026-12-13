@@ -98,6 +98,9 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 	// The sleeping player can wake up now ({@link CommandReportWakeUpPacketReq}), tired for this long at least
 	wakeUp?: {
 		tiredDuration: number;
+
+		// The affection of the player the tiredness only prolongs
+		prolongedAffection?: ProlongedAffectionData;
 	};
 
 	// The player with sore feet can set off again now ({@link CommandReportSetOffPacketReq}), for this health
@@ -127,11 +130,23 @@ export type TimedAffectionData = {
 };
 
 /**
+ * The affection of the player an exit only prolongs instead of giving its own (a choice never cures), and by how many
+ * milliseconds
+ */
+export type ProlongedAffectionData = {
+	id: string;
+	extension: number;
+};
+
+/**
  * What setting off again on sore feet costs now, Fragile included: refused when the health does not exceed it
  */
 export type SetOffCostData = {
 	healthCost: number;
 	canSetOff: boolean;
+
+	// The affection of the player the slowness only prolongs
+	prolongedAffection?: ProlongedAffectionData;
 };
 
 /**

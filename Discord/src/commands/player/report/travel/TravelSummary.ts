@@ -8,7 +8,9 @@ import {
 	CommandReportSetOffPacketReq,
 	CommandReportTravelSummaryRes,
 	CommandReportUseTokensPacketReq,
-	CommandReportWakeUpPacketReq
+	CommandReportWakeUpPacketReq,
+	ProlongedAffectionData,
+	SetOffCostData
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
@@ -226,20 +228,59 @@ function addAffectionField({
 /**
  * What leaving the activity right now costs: the tiredness of a forced wake, the health of setting off on sore feet
  */
+function formatExitDuration(milliseconds: number, lng: Language): string {
+	return i18n.formatDuration(millisecondsToMinutes(asMilliseconds(milliseconds)), lng);
+}
+
+/**
+ * The affection an exit only prolongs, and by how long, for its hint
+ */
+function prolongationParams(prolonged: ProlongedAffectionData | undefined, lng: Language): {
+	affectionId?: string; time?: string;
+} {
+	return prolonged
+		? {
+			affectionId: prolonged.id,
+			time: formatExitDuration(prolonged.extension, lng)
+		}
+		: {};
+}
+
+function formatWakeUpHint(wakeUp: NonNullable<CommandReportTravelSummaryRes["wakeUp"]>, lng: Language): string {
+	return wakeUp.prolongedAffection
+		? i18n.t("commands:report.wakeUpHintProlonging", {
+			lng,
+			...prolongationParams(wakeUp.prolongedAffection, lng)
+		})
+		: i18n.t("commands:report.wakeUpHint", {
+			lng,
+			time: formatExitDuration(wakeUp.tiredDuration, lng)
+		});
+}
+
+function setOffHintKey(setOff: SetOffCostData): string {
+	if (!setOff.canSetOff) {
+		return "commands:report.setOffHintTooWeak";
+	}
+	return setOff.prolongedAffection ? "commands:report.setOffHintProlonging" : "commands:report.setOffHint";
+}
+
+function formatSetOffHint(setOff: SetOffCostData, lng: Language): string {
+	return i18n.t(setOffHintKey(setOff), {
+		lng,
+		health: setOff.healthCost,
+		...prolongationParams(setOff.prolongedAffection, lng)
+	});
+}
+
 function addActivityExitsField({
 	packet,
 	lng,
 	travelEmbed
 }: FieldsArguments): void {
 	const value = StringUtils.joinLines([
-		packet.wakeUp && i18n.t("commands:report.wakeUpHint", {
-			lng,
-			time: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(packet.wakeUp.tiredDuration)), lng)
-		}),
-		packet.setOff && i18n.t(packet.setOff.canSetOff ? "commands:report.setOffHint" : "commands:report.setOffHintTooWeak", {
-			lng,
-			health: packet.setOff.healthCost
-		})
+		packet.wakeUp && formatWakeUpHint(packet.wakeUp, lng),
+		packet.setOff && formatSetOffHint(packet.setOff, lng)
 	]);
 	if (!value) {
 		return;

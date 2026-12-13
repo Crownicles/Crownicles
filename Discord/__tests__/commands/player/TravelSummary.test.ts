@@ -239,6 +239,30 @@ describe("reportTravelSummary", () => {
 		expect(vi.mocked(PacketUtils.sendPacketToBackend).mock.calls[0][1]).toBeInstanceOf(CommandReportWakeUpPacketReq);
 	});
 
+	it("tells the affection that waking up or setting off would only prolong, instead of the tiredness or the slowness", async () => {
+		const wakeUpHint = (await showSummary({
+			wakeUp: {
+				tiredDuration: 4 * 60 * 60_000,
+				prolongedAffection: {
+					id: "sick", extension: 2 * 60 * 60_000
+				}
+			}
+		})).fields.find(field => field.name === "Reprendre la route :")?.value.replace(/[\u00a0\u202f]/gu, " ");
+		const setOffHint = (await showSummary({
+			setOff: {
+				healthCost: 45,
+				canSetOff: true,
+				prolongedAffection: {
+					id: "sick", extension: 60 * 60_000
+				}
+			}
+		})).fields.find(field => field.name === "Reprendre la route :")?.value.replace(/[\u00a0\u202f]/gu, " ");
+
+		expect(wakeUpHint).toContain("votre affection **Malade** durera 2 heures de plus");
+		expect(wakeUpHint).not.toContain("Fatigué");
+		expect(setOffHint).toContain("votre affection **Malade** durera 1 heure de plus");
+	});
+
 	it("shows the cost of setting off on sore feet on its button, and asks Core on the click", async () => {
 		const collectors: ReactionCollector[] = [];
 		const shown = await showSummary({

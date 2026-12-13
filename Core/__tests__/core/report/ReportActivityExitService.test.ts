@@ -10,7 +10,8 @@ vi.mock("../../../src/core/alterations/ActivityExits", () => ({
 	wakeUpUnderLock: vi.fn(),
 	setOffUnderLock: vi.fn(),
 	computeSetOffCost: vi.fn(),
-	getForcedWakeTiredness: vi.fn()
+	getForcedWakeTiredness: vi.fn(),
+	getSetOffSlowness: vi.fn()
 }));
 
 import * as ActivityExits from "../../../src/core/alterations/ActivityExits";
@@ -32,11 +33,16 @@ import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 const lockedPlayer = { id: 3 } as Player;
 const END = new Date(Date.UTC(2026, 10, 21, 16));
 
-function playerIn(activity: Effect): Player {
+function playerIn(activity: Effect, affection: {
+	effect: Effect; remainingMinutes: number;
+} | null = null): Player {
 	return {
 		id: 3,
-		getActivity: (): Effect => activity
-	} as Player;
+		getActivity: (): Effect => activity,
+		getAffection: (): Effect | null => affection?.effect ?? null,
+		affectionRemainingTime: () => asMilliseconds((affection?.remainingMinutes ?? 0) * 60_000),
+		getAffectionInheritance: (): Effect[] => []
+	} as unknown as Player;
 }
 
 beforeEach(() => {
@@ -62,6 +68,29 @@ describe("buildActivityExitsData", () => {
 				healthCost: 30,
 				canSetOff: false
 			}
+		});
+	});
+
+	it("tells the affection of the player the exit would only prolong, and by half of the tiredness or the slowness", () => {
+		vi.mocked(ActivityExits.getForcedWakeTiredness).mockReturnValue(asMilliseconds(7_200_000));
+		vi.mocked(ActivityExits.getSetOffSlowness).mockReturnValue(asMilliseconds(3_600_000));
+		vi.mocked(ActivityExits.computeSetOffCost).mockReturnValue({
+			nominalHealthCost: 20,
+			healthCost: 20,
+			canSetOff: true
+		});
+		const sick = {
+			effect: Effect.SICK, remainingMinutes: 30
+		};
+
+		expect(buildActivityExitsData(playerIn(Effect.SLEEPING, sick), new Date()).wakeUp).toEqual({
+			tiredDuration: 7_200_000,
+			prolongedAffection: {
+				id: Effect.SICK.id, extension: 3_600_000
+			}
+		});
+		expect(buildActivityExitsData(playerIn(Effect.FEET_HURT, sick), new Date()).setOff?.prolongedAffection).toEqual({
+			id: Effect.SICK.id, extension: 1_800_000
 		});
 	});
 
