@@ -13,6 +13,9 @@ export const REMEDY_SOURCES = {
 	// A cooked remedy whose recipe the player does not know yet
 	RECIPE_UNKNOWN: "recipeUnknown",
 
+	// A cooked remedy whose recipe the player learns on reaching a cooking level
+	RECIPE_AT_COOKING_LEVEL: "recipeAtCookingLevel",
+
 	// A bed or a meal at the inn of the city the player is in
 	CITY_INN: "cityInn",
 

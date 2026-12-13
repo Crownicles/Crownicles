@@ -109,7 +109,7 @@ describe("Cooking Recipe Data Validation", () => {
 	it("should have a valid discoverySource or be discoveredByDefault", () => {
 		const validSources = [
 			"ISLAND_BOSS", "CAMPAIGN_MILESTONE", "PLAYER_LEVEL_MILESTONE",
-			"GASPARD_JO", "FARMER", "COOKING_LEVEL", "WITCH", "NOT_YET_LEARNABLE"
+			"GASPARD_JO", "FARMER", "COOKING_LEVEL", "WITCH"
 		];
 
 		for (const recipe of recipes) {

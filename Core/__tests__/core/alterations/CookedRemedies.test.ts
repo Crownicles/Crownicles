@@ -21,6 +21,9 @@ import {
 	ItemCategory, ItemNature
 } from "../../../../Lib/src/constants/ItemConstants";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import {
+	getMinCookingLevelForRecipeLevel, RecipeDiscoverySource
+} from "../../../../Lib/src/constants/CookingConstants";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import {
 	CommandDrinkCancelDrink, CommandDrinkPacketRes, CommandDrinkUselessRemedy
@@ -148,6 +151,14 @@ describe("getRemedyPotion", () => {
 	});
 });
 
+function recipeById(recipeId: string): CookingRecipeData {
+	const recipe = CookingRecipeDataController.instance.getById(recipeId);
+	if (!recipe) {
+		throw new Error(`No recipe ${recipeId}`);
+	}
+	return recipe;
+}
+
 describe("getCookedRemedyLocation", () => {
 	it("finds a remedy held in the inventory, with its potion", async () => {
 		hold(COOKED_REMEDIES.CRYSTAL_OINTMENT);
@@ -166,16 +177,31 @@ describe("getCookedRemedyLocation", () => {
 			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN);
 	});
 
-	it("tells to cook a remedy whose recipe the player discovered, and that the recipe is unknown otherwise", async () => {
+	it("tells to cook a remedy whose recipe the player discovered, and the cooking level teaching it otherwise", async () => {
 		const player = playerWith({});
 
-		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).availability)
-			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN);
+		expect(await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).toMatchObject({
+			availability: COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN,
+			learnedAtCookingLevel: getMinCookingLevelForRecipeLevel(recipeById("remedy_crystal_ointment").level)
+		});
 
 		discoveredRecipeIds = ["remedy_crystal_ointment"];
 
+		expect(await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).not.toHaveProperty("learnedAtCookingLevel");
 		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).availability)
 			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN);
+	});
+
+	it("tells no cooking level for an unknown recipe learned another way", async () => {
+		const ointmentRecipe = recipeById("remedy_crystal_ointment");
+		vi.spyOn(CookingRecipeDataController.instance, "getRecipesOfPotion").mockReturnValue([{
+			...ointmentRecipe, discoverySource: RecipeDiscoverySource.ISLAND_BOSS
+		}] as CookingRecipeData[]);
+
+		const location = await getCookedRemedyLocation(playerWith({}), COOKED_REMEDIES.CRYSTAL_OINTMENT);
+
+		expect(location.availability).toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN);
+		expect(location).not.toHaveProperty("learnedAtCookingLevel");
 	});
 
 	it("tells to cook a remedy as soon as one of its recipes is known", async () => {

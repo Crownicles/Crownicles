@@ -51,6 +51,14 @@ describe("The sheet of an affection on Discord", () => {
 		expect(text).toContain("**Repas** : à l'auberge de cette ville\n");
 	});
 
+	it("tells the cooking level teaching the recipe of a remedy the player does not know yet", () => {
+		expect(formatAffectionSheet(sheet({
+			remedies: [{
+				remedy: COOKED_REMEDIES.FIERY_BROTH, source: REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL, cookingLevel: 31
+			}]
+		}), lng, NOW)).toContain("**Bouillon ardent** : recette apprise au niveau 31 de cuisine");
+	});
+
 	it("tells the natural end of an affection waiting for its trigger", () => {
 		expect(formatAffectionSheet(sheet({ endTime: NOW - HOUR_MS }), lng, NOW)).toContain("**Fin naturelle** : à la fin du prochain évènement");
 		expect(formatAffectionSheet(sheet({

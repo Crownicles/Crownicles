@@ -115,4 +115,7 @@ export type CookedRemedyLocation = {
 	remedy: CookedRemedy;
 	potionId: number;
 	availability: CookedRemedyAvailability;
+
+	// The cooking level teaching a recipe of the remedy, when the player does not know any and one is learned this way
+	learnedAtCookingLevel?: number;
 };

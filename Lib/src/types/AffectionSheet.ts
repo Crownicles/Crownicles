@@ -12,6 +12,9 @@ export type RemedyAvailability = {
 
 	// When the remedy can be taken again (the cooldown of the beds and of the meals), epoch milliseconds
 	availableAt?: number;
+
+	// The cooking level teaching the recipe of the remedy, with the source REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL
+	cookingLevel?: number;
 };
 
 /**

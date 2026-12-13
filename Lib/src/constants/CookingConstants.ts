@@ -58,10 +58,7 @@ export enum RecipeDiscoverySource {
 	GASPARD_JO = "GASPARD_JO",
 	FARMER = "FARMER",
 	COOKING_LEVEL = "COOKING_LEVEL",
-	WITCH = "WITCH",
-
-	// No way to learn the recipe yet: the sources of the remedy recipes come with the reorganisation of the recipes for the next island
-	NOT_YET_LEARNABLE = "NOT_YET_LEARNABLE"
+	WITCH = "WITCH"
 }
 
 export const CookingOutputType = {

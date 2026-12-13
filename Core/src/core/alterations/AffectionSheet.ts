@@ -49,10 +49,17 @@ const SOURCE_OF_COOKED_REMEDY_AVAILABILITY: Record<CookedRemedyAvailability, Rem
 };
 
 /**
- * Where the player finds a cooked remedy: in the inventory, to cook with a known recipe, or not yet
+ * Where the player finds a cooked remedy: in the inventory, to cook with a known recipe, at the cooking level teaching
+ * its recipe, or not yet
  */
-export async function getCookedRemedySource(player: Player, remedy: CookedRemedy): Promise<RemedySource> {
-	return SOURCE_OF_COOKED_REMEDY_AVAILABILITY[(await getCookedRemedyLocation(player, remedy)).availability];
+export async function getCookedRemedySource(player: Player, remedy: CookedRemedy): Promise<Pick<RemedyAvailability, "source" | "cookingLevel">> {
+	const location = await getCookedRemedyLocation(player, remedy);
+	return location.learnedAtCookingLevel === undefined
+		? { source: SOURCE_OF_COOKED_REMEDY_AVAILABILITY[location.availability] }
+		: {
+			source: REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL,
+			cookingLevel: location.learnedAtCookingLevel
+		};
 }
 
 /**
@@ -88,7 +95,7 @@ async function getRemedyAvailability(remedy: AlterationRemedy, context: RemedyCo
 	if (isCookedRemedy(remedy)) {
 		return {
 			remedy,
-			source: await getCookedRemedySource(context.player, remedy)
+			...await getCookedRemedySource(context.player, remedy)
 		};
 	}
 	return {

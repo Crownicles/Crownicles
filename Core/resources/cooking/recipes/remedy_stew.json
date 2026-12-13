@@ -20,6 +20,6 @@
   "outputType": "potion",
   "potionId": 101,
   "discoveredByDefault": false,
-  "discoverySource": "NOT_YET_LEARNABLE",
+  "discoverySource": "COOKING_LEVEL",
   "petFood": null
 }

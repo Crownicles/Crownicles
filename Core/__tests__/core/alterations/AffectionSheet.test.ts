@@ -103,6 +103,16 @@ describe("The sheet of an affection", () => {
 		});
 	});
 
+	it("tells the cooking level teaching the recipe of a cooked remedy the player does not know yet", async () => {
+		vi.mocked(getCookedRemedyLocation).mockResolvedValueOnce({
+			remedy: COOKED_REMEDIES.MOON_INFUSION, potionId: 0, availability: COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN, learnedAtCookingLevel: 11
+		});
+
+		expect((await sheetOf(affection(Effect.DRUNK)))?.remedies.at(-1)).toEqual({
+			remedy: COOKED_REMEDIES.MOON_INFUSION, source: REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL, cookingLevel: 11
+		});
+	});
+
 	it("finds the bed and the meal at the inn of the city the player stays in", async () => {
 		const sheet = await sheetOf({
 			...affection(Effect.FREEZING),

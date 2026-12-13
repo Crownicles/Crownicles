@@ -21,6 +21,9 @@ import {
 } from "./PlayerAlterations";
 import { checkDrinkPotionMissions } from "../utils/ItemUtils";
 import { crowniclesInstance } from "../../app";
+import {
+	getMinCookingLevelForRecipeLevel, RecipeDiscoverySource
+} from "../../../../Lib/src/constants/CookingConstants";
 
 /**
  * A remedy potion held in a potion slot of the inventory
@@ -58,6 +61,17 @@ async function knowsRecipeOf(player: Player, potionId: number): Promise<boolean>
 	return recipes.some(recipe => discoveredIds.includes(recipe.id));
 }
 
+/**
+ * The lowest cooking level teaching a recipe brewing the potion, undefined when none of its recipes is learned this way
+ */
+function cookingLevelTeachingRecipeOf(potionId: number): number | undefined {
+	const cookingLevels = CookingRecipeDataController.instance.getRecipesOfPotion(potionId)
+		.filter(recipe => recipe.discoverySource === RecipeDiscoverySource.COOKING_LEVEL)
+		.map(recipe => getMinCookingLevelForRecipeLevel(recipe.level))
+		.filter(cookingLevel => cookingLevel !== null);
+	return cookingLevels.length > 0 ? Math.min(...cookingLevels) : undefined;
+}
+
 async function getAvailability(player: Player, potionId: number): Promise<CookedRemedyAvailability> {
 	if (holdsPotion(await InventorySlots.getOfPlayer(player.id), potionId)) {
 		return COOKED_REMEDY_AVAILABILITIES.IN_INVENTORY;
@@ -67,17 +81,21 @@ async function getAvailability(player: Player, potionId: number): Promise<Cooked
 
 /**
  * Where the player can find a cooked remedy: in the inventory first, else to cook at the furnace with a known recipe,
- * else nowhere yet. Tells the player how to cure an affection (the « Se soigner » menu, the refusals, the report)
+ * else nowhere yet, with the cooking level teaching its recipe. Tells the player how to cure an affection (the « Se
+ * soigner » menu, the refusals, the report)
  * @param player
  * @param remedy
  * @returns the remedy, its potion (to show its name and emoji) and where to find it
  */
 export async function getCookedRemedyLocation(player: Player, remedy: CookedRemedy): Promise<CookedRemedyLocation> {
 	const potion = getRemedyPotion(remedy);
+	const availability = await getAvailability(player, potion.id);
+	const learnedAtCookingLevel = availability === COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN ? cookingLevelTeachingRecipeOf(potion.id) : undefined;
 	return {
 		remedy,
 		potionId: potion.id,
-		availability: await getAvailability(player, potion.id)
+		availability,
+		...learnedAtCookingLevel === undefined ? {} : { learnedAtCookingLevel }
 	};
 }
 

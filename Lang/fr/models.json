@@ -2814,6 +2814,7 @@
       "inventory": "dans votre inventaire",
       "recipeKnown": "à cuisiner, recette connue",
       "recipeUnknown": "recette encore inconnue",
+      "recipeAtCookingLevel": "recette apprise au niveau {{cookingLevel}} de cuisine",
       "cityInn": "à l'auberge de cette ville",
       "anyInn": "à l'auberge d'une ville ou dans votre maison",
       "sleep": "en dormant",

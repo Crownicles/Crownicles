@@ -148,7 +148,8 @@ function formatRemedy(remedy: RemedyAvailability, lng: Language, now: number): s
 	const params = {
 		lng,
 		remedy: remedy.remedy,
-		source: remedy.source
+		source: remedy.source,
+		cookingLevel: remedy.cookingLevel
 	};
 	if (remedy.availableAt === undefined || remedy.availableAt <= now) {
 		return i18n.t("models:alterations.sheet.remedy", params);
