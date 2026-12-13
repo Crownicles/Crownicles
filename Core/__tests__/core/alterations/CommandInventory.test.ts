@@ -41,6 +41,11 @@ const COMMAND_MODULES = import.meta.glob([
 	"../../../src/commands/admin/TestCommand.ts"
 ]);
 
+// A command listening to its packet without requirement (the help) is never refused: loading it registers nothing here
+vi.mock("../../../src/core/packetHandlers/PacketHandler", () => ({
+	packetHandler: () => (_target: unknown, _property: string, descriptor: PropertyDescriptor): PropertyDescriptor => descriptor
+}));
+
 const NOW = Date.UTC(2026, 10, 21, 12);
 const HOUR_MS = 60 * 60 * 1000;
 
