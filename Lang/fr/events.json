@@ -6370,12 +6370,12 @@
     }
   },
   "95": {
-    "text": "À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déjà couvert de poussière : c'est lui. Il lit votre pli et sourit. Puis il vous tend l'épée de bois du noble, qui en profite pour s'éclipser : il veut voir votre premier réflexe pour savoir par où commencer.",
+    "text": "À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déjà couvert de poussière : c'est lui. Il lit votre pli : le roi lui envoie un nouveau candidat à former. Puis il vous tend l'épée de bois du noble, qui en profite pour s'éclipser : il veut voir votre premier réflexe pour savoir par où commencer.",
     "possibilities": {
       "strikeFirst": {
         "text": "Frapper le premier.",
         "outcomes": {
-          "0": "Vous frappez avant que Rowan ait fini de lever son épée. Il pare de justesse en riant, puis vous montre comment revenir aussitôt en garde : pour lui, vous feriez un bon **Écuyer**, de ceux qui passent sans peine de l'attaque à la défense. Il vous apprendra à parer s'il vous recroise sur les routes.",
+          "0": "Vous frappez avant que Rowan ait fini de lever son épée. Il pare de justesse et éclate de rire : vous feriez un bon **Écuyer**, de ceux qui passent sans peine de l'attaque à la défense. Il vous montre comment revenir aussitôt en garde, et vous apprendra à parer s'il vous recroise sur les routes.",
           "1": "Vous frappez le premier, mais Rowan s'écarte d'un pas, et votre élan ne s'arrête qu'au bord de l'abreuvoir. L'initiative lui plaît : vous feriez un bon **Écuyer**, à condition de garder l'équilibre pour parer la riposte. Il vous fait refaire le geste sans vous jeter en avant, puis promet de vérifier vos progrès quand il vous croisera sur les routes."
         }
       },
