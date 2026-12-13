@@ -392,6 +392,22 @@ describe('TravelTime', () => {
 		expect(crowniclesInstance.logsDatabase.logAlteration).toHaveBeenCalledOnce();
 	});
 
+	it('applyEffect starts the rest of a death, so that the player is told once it gave back the whole health', async () => {
+		const player: any = {
+			effectId: Effect.NO_EFFECT.id,
+			effectDuration: 0,
+			effectEndDate: new Date(now),
+			convalescenceNotified: true,
+			save: vi.fn().mockResolvedValue(undefined),
+			keycloakId: 'user123'
+		};
+
+		await TravelTime.applyEffect(player, Effect.DEAD, 0, new Date(now), 0);
+
+		expect(player.convalescenceNotified).toBe(false);
+		expect(player.save).toHaveBeenCalledOnce();
+	});
+
 	it('timeTravelledToScore returns non-negative score', () => {
 		const score = TravelTime.timeTravelledToScore(10);
 		expect(score).toBeGreaterThanOrEqual(0);

@@ -39,6 +39,7 @@ export abstract class BlockingConstants {
 		EQUIP: "equip",
 		TEST: "test",
 		UNLOCK: "unlock",
+		RESPAWN: "respawn",
 		START_BOSS_FIGHT: "startBossFight",
 		REPORT_COMMAND: "reportCommand",
 		REPORT_USE_TOKENS: "reportUseTokens",

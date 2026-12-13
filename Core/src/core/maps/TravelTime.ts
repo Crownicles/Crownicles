@@ -360,6 +360,11 @@ export abstract class TravelTime {
 		}
 		player.effectEndDate = new Date(date.valueOf() + minutesToMilliseconds(asMinutes(player.effectDuration)));
 
+		// A death starts a rest the player is told about once it gave back the whole health
+		if (effect === Effect.DEAD) {
+			player.convalescenceNotified = false;
+		}
+
 		// Save and log
 		await player.save();
 		crowniclesInstance?.logsDatabase.logAlteration(player.keycloakId, effect.id, reason, time)

@@ -59,6 +59,8 @@ import { ReactionCollectorGobletsGameData } from "../../../../Lib/src/packets/in
 import { gobletsGameCollector } from "../../smallEvents/gobletsGame";
 import { createUnlockCollector } from "../../commands/player/UnlockCommand";
 import { ReactionCollectorUnlockData } from "../../../../Lib/src/packets/interaction/ReactionCollectorUnlock";
+import { ReactionCollectorRespawnData } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
+import { createRespawnCollector } from "../../commands/player/RespawnCommand";
 import { smallShopCollector } from "../../smallEvents/shop";
 import { epicItemShopCollector } from "../../smallEvents/epicItemShop";
 import { ReactionCollectorPetFoodSmallEventData } from "../../../../Lib/src/packets/interaction/ReactionCollectorPetFoodSmallEvent";
@@ -183,6 +185,7 @@ export default class ReactionCollectorHandler {
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorGuildInviteData.name, createGuildInviteCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorGobletsGameData.name, gobletsGameCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorUnlockData.name, createUnlockCollector);
+		ReactionCollectorHandler.collectorMap.set(ReactionCollectorRespawnData.name, createRespawnCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorShopSmallEventData.name, smallShopCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorPetFoodSmallEventData.name, petFoodCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorBadPetSmallEventData.name, badPetCollector);

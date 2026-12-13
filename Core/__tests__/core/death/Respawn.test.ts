@@ -6,7 +6,7 @@ vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({
 }));
 
 import {
-	respawnPlayer, respawnUnderLock
+	getFullRecoveryDate, getRespawnPreview, isFullyRecovered, respawnPlayer, respawnUnderLock
 } from "../../../src/core/death/Respawn";
 import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
 import Player from "../../../src/core/database/game/models/Player";
@@ -35,10 +35,14 @@ const weapon = WeaponDataController.instance.getById(WeaponDataController.instan
 const weaponBill = weapon ? getItemValue(weapon) : 0;
 const logRespawn = vi.fn().mockResolvedValue(undefined);
 
+const HOUR_MS = 3_600_000;
+
 /**
  * Dead player whose value changes apply to its own fields, as the locked row would
+ * @param fields
+ * @param timeDown - Time since the death: the knock out started then
  */
-function deadPlayer(fields: Partial<Pick<Player, "level" | "score" | "money" | "debt" | "repairBillMemory" | "deathEffectId" | "deathEffectLostTime">> = {}): Player {
+function deadPlayer(fields: Partial<Pick<Player, "level" | "score" | "money" | "debt" | "repairBillMemory" | "deathEffectId" | "deathEffectLostTime">> = {}, timeDown = 0): Player {
 	const player = Object.assign(Object.create(Player.prototype) as Player, {
 		id: 4,
 		keycloakId: "ghost",
@@ -52,6 +56,9 @@ function deadPlayer(fields: Partial<Pick<Player, "level" | "score" | "money" | "
 		deathEffectId: null,
 		deathEffectLostTime: 0,
 		effectId: Effect.DEAD.id,
+		effectDuration: Effect.DEAD.timeMinutes,
+		effectEndDate: new Date(Date.now() - timeDown + Effect.DEAD.timeMinutes * 60_000),
+		convalescenceNotified: false,
 		rage: 12,
 		...fields,
 		addHealth: vi.fn((parameters: EditValueParameters) => {
@@ -270,5 +277,52 @@ describe("respawnUnderLock", () => {
 
 		expect(TravelTime.applyEffect).not.toHaveBeenCalled();
 		expect(respawnPacket(response).alteration).toBeUndefined();
+	});
+
+	it("gives back more health to a player who rested while down, at the pace of the sleep, and tells the part of the rest", async () => {
+		const player = deadPlayer({}, 4 * HOUR_MS);
+		const maxHealth = player.getMaxHealth();
+
+		const packet = respawnPacket(await respawn(player));
+
+		expect(player.getHealthValue()).toBe(Math.ceil(maxHealth * 0.5));
+		expect(packet.health).toBe(Math.ceil(maxHealth * 0.5));
+		expect(packet.restedHealth).toBe(Math.ceil(maxHealth * 0.5) - Math.ceil(maxHealth * 0.3));
+		expect(player.convalescenceNotified).toBe(true);
+	});
+
+	it("gives back the whole health, and no more, after a long rest", async () => {
+		const player = deadPlayer({}, 30 * HOUR_MS);
+
+		await respawn(player);
+
+		expect(player.getHealthValue()).toBe(player.getMaxHealth());
+	});
+});
+
+describe("convalescence", () => {
+	it("is over once the rest made up the whole health, never for a player alive", () => {
+		const now = new Date();
+
+		expect(isFullyRecovered(deadPlayer({}, 13 * HOUR_MS), now)).toBe(false);
+		expect(isFullyRecovered(deadPlayer({}, 14 * HOUR_MS), now)).toBe(true);
+		expect(isFullyRecovered(Object.assign(deadPlayer({}, 20 * HOUR_MS), { effectId: Effect.NO_EFFECT.id }), now)).toBe(false);
+		expect(getFullRecoveryDate(deadPlayer({}, 4 * HOUR_MS))?.valueOf()).toBeCloseTo(now.valueOf() + 10 * HOUR_MS, -3);
+	});
+
+	it("previews what coming back now gives back and costs, without changing anything", async () => {
+		const player = deadPlayer({ money: 0 }, 4 * HOUR_MS);
+
+		const preview = await getRespawnPreview(player, new Date());
+
+		expect(preview).toMatchObject({
+			health: Math.ceil(player.getMaxHealth() * 0.5),
+			maxHealth: player.getMaxHealth(),
+			lostScore: 1650,
+			repairBill: weaponBill,
+			debtAdded: weaponBill
+		});
+		expect(player.isDead()).toBe(true);
+		expect(player.save).not.toHaveBeenCalled();
 	});
 });

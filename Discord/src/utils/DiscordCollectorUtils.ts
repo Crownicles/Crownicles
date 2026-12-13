@@ -282,6 +282,12 @@ export abstract class DiscordCollectorUtils {
 
 			// The accept button is greyed out: Core only offers to refuse
 			acceptDisabled?: boolean;
+
+			// Labels next to the emojis, when the emojis alone do not tell what the buttons do
+			labels?: {
+				accept?: string;
+				refuse?: string;
+			};
 		}
 	): Promise<ReactionCollectorReturnTypeOrNull> {
 		const emojis = {
@@ -309,12 +315,18 @@ export abstract class DiscordCollectorUtils {
 			.setCustomId(acceptCustomId)
 			.setStyle(ButtonStyle.Secondary)
 			.setDisabled(options?.acceptDisabled ?? false);
+		if (options?.labels?.accept) {
+			buttonAccept.setLabel(options.labels.accept);
+		}
 		row.addComponents(buttonAccept);
 
 		const buttonRefuse = new ButtonBuilder()
 			.setEmoji(parseEmoji(emojis.refuse)!)
 			.setCustomId("refuse")
 			.setStyle(ButtonStyle.Secondary);
+		if (options?.labels?.refuse) {
+			buttonRefuse.setLabel(options.labels.refuse);
+		}
 		row.addComponents(buttonRefuse);
 
 		const sendFunction = reactionCollectorCreationPacket.mainPacket ? interaction.editReply : interaction.channel.send;

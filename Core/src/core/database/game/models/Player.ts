@@ -18,7 +18,8 @@ import {
 	Millisecond,
 	millisecondsToSeconds,
 	asMinutes,
-	minutesToHours
+	minutesToHours,
+	minutesToMilliseconds
 } from "../../../../../../Lib/src/utils/TimeUtils";
 import { TravelTime } from "../../../maps/TravelTime";
 import { ItemCategory } from "../../../../../../Lib/src/constants/ItemConstants";
@@ -347,6 +348,9 @@ export class Player extends Model {
 	declare repairBillMemory: number;
 
 	declare repairBillMemoryAge: number;
+
+	// False from a death until the player is told they rested long enough to come back with their whole health
+	declare convalescenceNotified: boolean;
 
 	declare updatedAt: Date;
 
@@ -1015,6 +1019,13 @@ export class Player extends Model {
 	 */
 	public isDead(): boolean {
 		return this.effectId === Effect.DEAD.id;
+	}
+
+	/**
+	 * When the player died, null while they are alive: the knock out is an endless state starting at the death
+	 */
+	public getDeathDate(): Date | null {
+		return this.isDead() ? new Date(this.effectEndDate.valueOf() - minutesToMilliseconds(asMinutes(this.effectDuration))) : null;
 	}
 
 	/**
@@ -2386,6 +2397,11 @@ export function initModel(sequelize: Sequelize): void {
 			type: DataTypes.INTEGER.UNSIGNED,
 			allowNull: false,
 			defaultValue: 0
+		},
+		convalescenceNotified: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: true
 		},
 		repairBillMemory: {
 			type: DataTypes.INTEGER.UNSIGNED,

@@ -509,6 +509,7 @@ export async function exportPlayerData(
 			deathEffectLostTime: player.deathEffectLostTime,
 			repairBillMemory: player.repairBillMemory,
 			repairBillMemoryAge: player.repairBillMemoryAge,
+			convalescenceNotified: player.convalescenceNotified,
 			fightPointsLost: player.fightPointsLost,
 			fightCountdown: player.fightCountdown,
 			mapLinkId: player.mapLinkId,

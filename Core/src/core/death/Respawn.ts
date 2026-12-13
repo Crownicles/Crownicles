@@ -9,8 +9,12 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import {
-	getDebtCap, getRespawnHealth, getRespawnScoreLoss, settleRepairBill
+	getDebtCap, getFullRecoveryTime, getRespawnHealth, getRespawnHealthRatio, getRespawnScoreLoss, settleRepairBill
 } from "../../../../Lib/src/utils/RespawnUtils";
+import {
+	asMilliseconds, Millisecond
+} from "../../../../Lib/src/utils/TimeUtils";
+import { ReactionCollectorRespawnData } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
 import { RepairBillSettlement } from "../../../../Lib/src/types/RepairBill";
 import { getDeathRepairBill } from "./RepairBill";
 import {
@@ -23,17 +27,60 @@ import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { crowniclesInstance } from "../../app";
 
 /**
- * What a /respawn costs the dead player, computed before anything changes
+ * Time the dead player spent down since their death, 0 for a player alive
  */
-type RespawnCost = {
+function timeDownOf(player: Player, date: Date): Millisecond {
+	return asMilliseconds(date.valueOf() - (player.getDeathDate() ?? date).valueOf());
+}
+
+/**
+ * When the rest while down gives back the whole health of the dead player, null for a player alive
+ * @param player
+ */
+export function getFullRecoveryDate(player: Player): Date | null {
+	const deathDate = player.getDeathDate();
+	return deathDate ? new Date(deathDate.valueOf() + getFullRecoveryTime()) : null;
+}
+
+/**
+ * Whether the dead player rested long enough for /respawn to give back their whole health
+ * @param player
+ * @param date
+ */
+export function isFullyRecovered(player: Player, date: Date): boolean {
+	return player.isDead() && getRespawnHealthRatio(timeDownOf(player, date)) >= 1;
+}
+
+/**
+ * The health /respawn gives back now, and the part of it the rest while down gave
+ */
+type RespawnHealth = {
+	health: number;
+	restedHealth: number;
+};
+
+function getRespawnHealthOf(player: Player, date: Date): RespawnHealth {
+	const maxHealth = player.getMaxHealth();
+	const health = Math.max(getRespawnHealth(maxHealth, timeDownOf(player, date)), player.getHealthValue());
+	return {
+		health,
+		restedHealth: Math.max(0, health - getRespawnHealth(maxHealth, asMilliseconds(0)))
+	};
+}
+
+/**
+ * What a /respawn gives back and costs the dead player, computed before anything changes
+ */
+type RespawnCost = RespawnHealth & {
 	lostScore: number;
 	repairBill: number;
 	settlement: RepairBillSettlement;
 };
 
-async function getRespawnCost(player: Locked<Player>): Promise<RespawnCost> {
+async function getRespawnCost(player: Locked<Player>, date: Date): Promise<RespawnCost> {
 	const repairBill = await getDeathRepairBill(player);
 	return {
+		...getRespawnHealthOf(player, date),
 		lostScore: getRespawnScoreLoss(player),
 		repairBill,
 		settlement: settleRepairBill(repairBill, {
@@ -45,11 +92,28 @@ async function getRespawnCost(player: Locked<Player>): Promise<RespawnCost> {
 }
 
 /**
+ * What /respawn would give back and cost now, to choose between coming back now and resting longer
+ * @param player - A dead player
+ * @param date
+ */
+export async function getRespawnPreview(player: Player, date: Date): Promise<ReactionCollectorRespawnData> {
+	const cost = await getRespawnCost(player, date);
+	return {
+		health: cost.health,
+		maxHealth: player.getMaxHealth(),
+		fullRecoveryAt: getFullRecoveryDate(player)?.valueOf() ?? date.valueOf(),
+		lostScore: cost.lostScore,
+		repairBill: cost.repairBill,
+		debtAdded: cost.settlement.debtAdded
+	};
+}
+
+/**
  * Give back a share of the health and take the score and the repair bill: the money carried pays first, the rest is owed at the notary
  */
 async function payRespawnCostUnderLock(player: Locked<Player>, cost: RespawnCost, response: CrowniclesPacket[]): Promise<void> {
 	await player.addHealth({
-		amount: Math.max(0, getRespawnHealth(player.getMaxHealth()) - player.getHealthValue()),
+		amount: cost.health - player.getHealthValue(),
 		response,
 		reason: NumberChangeReason.RESPAWN,
 		missionHealthParameter: {
@@ -74,6 +138,9 @@ async function payRespawnCostUnderLock(player: Locked<Player>, cost: RespawnCost
 	// Remove rage in case the player died while in the pve island
 	await player.setRage(0, NumberChangeReason.RESPAWN);
 	player.debt = cost.settlement.debt;
+
+	// Back to life: nothing left to tell about the rest
+	player.convalescenceNotified = true;
 	await player.save();
 }
 
@@ -100,6 +167,7 @@ function buildRespawnPacket(player: Locked<Player>, cost: RespawnCost, alteratio
 		lostScore: cost.lostScore,
 		health: player.getHealth(),
 		maxHealth: player.getMaxHealth(),
+		restedHealth: cost.restedHealth,
 		repairBill: cost.repairBill,
 		paidMoney: cost.settlement.paid,
 		debtAdded: cost.settlement.debtAdded,
@@ -127,7 +195,7 @@ export async function respawnUnderLock(player: Locked<Player>, response: Crownic
 		response.push(makePacket(CommandRespawnErrorAlreadyAlive, {}));
 		return;
 	}
-	const cost = await getRespawnCost(player);
+	const cost = await getRespawnCost(player, new Date());
 	await payRespawnCostUnderLock(player, cost, response);
 	await restartTravelUnderLock(player);
 	const alteration = await reapplyLethalAlterationUnderLock(player, response);

@@ -1,3 +1,5 @@
+import { AlterationConstants } from "./AlterationConstants";
+
 /**
  * Alerts the report shows when the health of the player makes death a threat
  */
@@ -13,9 +15,15 @@ export type HealthAlert = typeof HEALTH_ALERTS[keyof typeof HEALTH_ALERTS];
 
 export abstract class RespawnConstants {
 	/**
-	 * Share of the max health given back by /respawn
+	 * Share of the max health given back by /respawn right after the death
 	 */
 	static readonly HEALTH_RESTORED_RATIO = 0.3;
+
+	/**
+	 * Share of the max health /respawn gives back on top of HEALTH_RESTORED_RATIO per hour spent down: the pace of the
+	 * sleep, so that staying down is never better than sleeping alive
+	 */
+	static readonly CONVALESCENCE_HEALTH_RATIO_PER_HOUR = AlterationConstants.SLEEP_HEALTH_RATIO_PER_HOUR;
 
 	/**
 	 * Score lost at /respawn: BASE + PER_LEVEL × level, never more than MAX_RATIO of the score

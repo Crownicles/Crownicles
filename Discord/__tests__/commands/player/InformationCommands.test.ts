@@ -18,7 +18,10 @@ import "../../../src/packetHandlers/handlers/commands/player/ClassesCommandPacke
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { CommandClassesInfoPacketRes } from "../../../../Lib/src/packets/commands/CommandClassesInfoPacket";
 import { CommandMapDisplayRes } from "../../../../Lib/src/packets/commands/CommandMapPacket";
-import { CommandRespawnPacketRes } from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
+import {
+	CommandRespawnPacketRes, CommandRespawnWaitPacketRes
+} from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
+import { buildRespawnConfirmation } from "../../../src/commands/player/RespawnCommand";
 import { CommandUpdatePacketRes } from "../../../../Lib/src/packets/commands/CommandUpdatePacket";
 import {
 	CommandGardenClosedRes, CommandGardenNoAccessRes, GardenNoAccessReason
@@ -177,6 +180,7 @@ describe("respawn", () => {
 		lostScore: 1650,
 		health: 30,
 		maxHealth: 100,
+		restedHealth: 0,
 		repairBill: 0,
 		paidMoney: 0,
 		debtAdded: 0,
@@ -210,6 +214,45 @@ describe("respawn", () => {
 			expect(description).toMatch(bold(amount));
 		}
 		expect(description).toContain("Dette totale");
+	});
+
+	it("tells the part of the health the rest while down gave back", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnPacketRes, {
+			...respawned, health: 50, restedHealth: 20
+		}));
+
+		expect(embedsOf(singleMessage(interaction))[0].description).toContain("**50 / 100**, dont **20** reprises au repos");
+	});
+
+	it("tells the player staying down when the rest gives back the whole health", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnWaitPacketRes, { fullRecoveryAt: Date.UTC(2026, 11, 14, 18) }));
+
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.author?.name).toContain("vous restez à terre");
+		expect(embed.description).toContain(`<t:${Date.UTC(2026, 11, 14, 18) / 1000}:R>`);
+	});
+
+	it("shows before coming back the health given back now, the end of the rest and what coming back costs", () => {
+		const confirmation = buildRespawnConfirmation({
+			health: 33,
+			maxHealth: 60,
+			fullRecoveryAt: Date.UTC(2026, 11, 14, 18),
+			lostScore: 1200,
+			repairBill: 3400,
+			debtAdded: 900
+		}, "fr");
+
+		expect(confirmation).toContain("Vie au retour : **33 / 60**");
+		expect(confirmation).toContain(`<t:${Date.UTC(2026, 11, 14, 18) / 1000}:R>`);
+		for (const amount of ["1 200", "3 400", "900"]) {
+			expect(confirmation).toMatch(bold(amount));
+		}
 	});
 
 	it("tells the alteration of the lethal outcome given back with its duration", async () => {

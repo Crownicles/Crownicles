@@ -31,6 +31,7 @@ import { ExpeditionFinishedNotificationPacket } from "../../../Lib/src/packets/n
 import { GardenPlantReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenPlantReadyNotificationPacket";
 import { GardenAllPlantsReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenAllPlantsReadyNotificationPacket";
 import { RoyalLetterNotificationPacket } from "../../../Lib/src/packets/notifications/RoyalLetterNotificationPacket";
+import { PlayerRecoveredNotificationPacket } from "../../../Lib/src/packets/notifications/PlayerRecoveredNotificationPacket";
 import { GDPRExportCompleteNotificationPacket } from "../../../Lib/src/packets/notifications/GDPRExportCompleteNotificationPacket";
 import { SexTypeShort } from "../../../Lib/src/constants/StringConstants";
 import { ZipArchive } from "archiver";
@@ -213,6 +214,11 @@ export abstract class NotificationsHandler {
 			case RoyalLetterNotificationPacket.name: {
 				notificationContent = i18n.t("bot:notificationRoyalLetter", { lng });
 				notificationType = NotificationsTypes.ROYAL_LETTER;
+				break;
+			}
+			case PlayerRecoveredNotificationPacket.name: {
+				notificationContent = i18n.t("bot:notificationRecovered", { lng });
+				notificationType = NotificationsTypes.RECOVERED;
 				break;
 			}
 			case GDPRExportCompleteNotificationPacket.name: {

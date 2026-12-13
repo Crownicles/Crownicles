@@ -8,7 +8,8 @@ export const PERIODIC_LOOPS = {
 	DAILY_BONUS_NOTIFICATIONS: "daily_bonus_notifications",
 	EXPEDITION_NOTIFICATIONS: "expedition_notifications",
 	GARDEN_NOTIFICATIONS: "garden_notifications",
-	ROYAL_LETTER_NOTIFICATIONS: "royal_letter_notifications"
+	ROYAL_LETTER_NOTIFICATIONS: "royal_letter_notifications",
+	RECOVERY_NOTIFICATIONS: "recovery_notifications"
 } as const;
 
 export type PeriodicLoopName = typeof PERIODIC_LOOPS[keyof typeof PERIODIC_LOOPS];

@@ -2392,8 +2392,20 @@
   "respawn": {
     "alreadyAlive": "Il semblerait que vous ne soyez pas K.O... Vous n'avez pas besoin de nos services.",
     "title": "{{pseudo}}, vous reprenez connaissance",
-    "description": "{emote:commands.respawn} Vous rouvrez les yeux, encore faible, et reprenez votre voyage depuis son point de départ. Votre équipement a souffert, et sa remise en état vous est facturée.",
+    "description": "{emote:commands.respawn} Vous rouvrez les yeux et reprenez votre voyage depuis son point de départ. Votre équipement a souffert, et sa remise en état vous est facturée.",
     "health": "{emote:unitValues.health} Vie : **{{health, number}} / {{maxHealth, number}}**",
+    "healthWithRest": "{emote:unitValues.health} Vie : **{{health, number}} / {{maxHealth, number}}**, dont **{{rested, number}}** reprises au repos",
+    "confirm": {
+      "title": "{{pseudo}}, reprendre la route ?",
+      "health": "{emote:unitValues.health} Vie au retour : **{{health, number}} / {{maxHealth, number}}**",
+      "fullRecovery": "{emote:notifications.types.recovered} Vie complète <t:{{fullRecoveryAt}}:R> si vous restez à terre",
+      "accept": "Revenir maintenant",
+      "refuse": "Attendre"
+    },
+    "wait": {
+      "title": "{{pseudo}}, vous restez à terre",
+      "description": "{emote:notifications.types.recovered} Vous reprenez des forces : vie complète <t:{{fullRecoveryAt}}:R>."
+    },
     "lostScore": "{emote:unitValues.score} Points perdus : **{{count, number}}**",
     "alteration": "{emote:effects.{{effectId}}} Votre état avant le K.O. reprend pour **{{duration}}**",
     "repairBill": "{emote:city.blacksmith.upgrade} Réparation de l'équipement : **{{bill, number}}** {emote:unitValues.money}",
@@ -2415,7 +2427,8 @@
       "petExpedition": "Expédition de familier terminée",
       "gardenPlantReady": "Plante du jardin prête à être récoltée",
       "gardenAllPlantsReady": "Toutes les plantes du jardin prêtes à être récoltées",
-      "royalLetter": "Lettre du roi"
+      "royalLetter": "Lettre du roi",
+      "recovered": "Remis sur pied après un K.O."
     },
     "enableDisable": "Activer/Désactiver",
     "sendLocationField": "Endroit d'envoi :",

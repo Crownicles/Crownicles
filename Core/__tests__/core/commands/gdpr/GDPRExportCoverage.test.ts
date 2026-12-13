@@ -308,6 +308,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"deathEffectLostTime",
 		"repairBillMemory",
 		"repairBillMemoryAge",
+		"convalescenceNotified",
 		"lastMealAt",
 		"cookingLevel",
 		"cookingExperience",

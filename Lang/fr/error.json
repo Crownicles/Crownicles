@@ -49,6 +49,7 @@
     "equip": "gestion de l'équipement",
     "test": "test",
     "unlock": "libération de quelqu'un",
+    "respawn": "choix du moment de votre retour",
     "witchChoose": "choix d'une action pour la sorcière",
     "altarSmallEvent": "contribution à l'autel de l'Oracle",
     "badPetSmallEvent": "réaction face au nain hostile Moltiar",

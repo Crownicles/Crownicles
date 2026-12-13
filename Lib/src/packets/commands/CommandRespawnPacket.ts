@@ -15,6 +15,9 @@ export class CommandRespawnPacketRes extends CrowniclesPacket {
 
 	maxHealth!: number;
 
+	// Part of that health the rest while down gave back, on top of the health given back right after the death
+	restedHealth!: number;
+
 	// Repair bill of the equipment, paid with the money carried, the rest added to the debt at the notary
 	repairBill!: number;
 
@@ -37,4 +40,13 @@ export class CommandRespawnPacketRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandRespawnErrorAlreadyAlive extends CrowniclesPacket {
+}
+
+/**
+ * The player stays down to rest: the health /respawn gives back grows until the whole health
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandRespawnWaitPacketRes extends CrowniclesPacket {
+	// When /respawn gives back the whole health, epoch milliseconds
+	fullRecoveryAt!: number;
 }

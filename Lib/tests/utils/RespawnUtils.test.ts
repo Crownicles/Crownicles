@@ -8,7 +8,9 @@ import {
 	getHealthLossCap,
 	getRepairBill,
 	getRepairPrice,
+	getFullRecoveryTime,
 	getRespawnHealth,
+	getRespawnHealthRatio,
 	getRespawnScoreLoss,
 	rememberRepairBill,
 	settleRepairBill
@@ -17,6 +19,7 @@ import {
 	HEALTH_ALERTS, RespawnConstants
 } from "../../src/constants/RespawnConstants";
 import { ItemRarity } from "../../src/constants/ItemConstants";
+import { asMilliseconds } from "../../src/utils/TimeUtils";
 import { ItemEnchantment } from "../../src/types/ItemEnchantment";
 import { AlterationConstants } from "../../src/constants/AlterationConstants";
 
@@ -89,10 +92,31 @@ describe("RespawnUtils", () => {
 	});
 
 	describe("getRespawnHealth", () => {
-		it("gives back the respawn share of the max health, rounded up", () => {
-			expect(getRespawnHealth(100)).toBe(30);
-			expect(getRespawnHealth(15)).toBe(5);
-			expect(getRespawnHealth(10)).toBe(3);
+		const HOUR = 3_600_000;
+
+		it("gives back the respawn share of the max health right after the death, rounded up", () => {
+			expect(getRespawnHealth(100, asMilliseconds(0))).toBe(30);
+			expect(getRespawnHealth(15, asMilliseconds(0))).toBe(5);
+			expect(getRespawnHealth(10, asMilliseconds(0))).toBe(3);
+		});
+
+		it("gives back more at the pace of the sleep while the player stays down, up to the whole health", () => {
+			expect(getRespawnHealth(100, asMilliseconds(4 * HOUR))).toBe(50);
+			expect(getRespawnHealth(60, asMilliseconds(8 * HOUR))).toBe(42);
+			expect(getRespawnHealth(100, asMilliseconds(14 * HOUR))).toBe(100);
+			expect(getRespawnHealth(100, asMilliseconds(40 * HOUR))).toBe(100);
+		});
+
+		it("never gives back less than right after the death, whatever a clock gone back says", () => {
+			expect(getRespawnHealth(100, asMilliseconds(-HOUR))).toBe(30);
+		});
+	});
+
+	describe("getFullRecoveryTime", () => {
+		it("lasts until the pace of the sleep made up the whole health, and no more", () => {
+			expect(getFullRecoveryTime()).toBe(14 * 3_600_000);
+			expect(getRespawnHealthRatio(getFullRecoveryTime())).toBe(1);
+			expect(getRespawnHealthRatio(asMilliseconds(getFullRecoveryTime() - 60_000))).toBeLessThan(1);
 		});
 	});
 

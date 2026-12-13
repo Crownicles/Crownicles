@@ -11,6 +11,9 @@ import {
 	CappedHealth, HealthLossCap
 } from "../types/HealthLossCap";
 import { RespawnProgress } from "../types/RespawnProgress";
+import {
+	asHours, asMilliseconds, hoursToMilliseconds, Millisecond, millisecondsToHours
+} from "./TimeUtils";
 
 const UPGRADE_LEVELS: readonly ItemUpgradeLevel[] = [
 	1,
@@ -49,11 +52,30 @@ export function getHealthAlert(cappedHealth: CappedHealth): HealthAlert | null {
 }
 
 /**
- * Health of the player after /respawn
- * @param maxHealth
+ * Share of the max health /respawn gives back after this time down: HEALTH_RESTORED_RATIO right after the death, then
+ * more at the pace of the sleep, up to the whole health
+ * @param timeDown - Time since the death
  */
-export function getRespawnHealth(maxHealth: number): number {
-	return Math.ceil(maxHealth * RespawnConstants.HEALTH_RESTORED_RATIO);
+export function getRespawnHealthRatio(timeDown: Millisecond): number {
+	const rested = Math.max(0, millisecondsToHours(timeDown)) * RespawnConstants.CONVALESCENCE_HEALTH_RATIO_PER_HOUR;
+	return Math.min(1, RespawnConstants.HEALTH_RESTORED_RATIO + rested);
+}
+
+/**
+ * Health of the player after /respawn, after this time down
+ * @param maxHealth
+ * @param timeDown - Time since the death
+ */
+export function getRespawnHealth(maxHealth: number, timeDown: Millisecond): number {
+	return Math.min(maxHealth, Math.ceil(maxHealth * getRespawnHealthRatio(timeDown)));
+}
+
+/**
+ * Time down after which /respawn gives back the whole health
+ */
+export function getFullRecoveryTime(): Millisecond {
+	const hours = (1 - RespawnConstants.HEALTH_RESTORED_RATIO) / RespawnConstants.CONVALESCENCE_HEALTH_RATIO_PER_HOUR;
+	return asMilliseconds(Math.ceil(hoursToMilliseconds(asHours(hours))));
 }
 
 /**

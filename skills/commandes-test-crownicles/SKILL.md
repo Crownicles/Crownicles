@@ -52,7 +52,7 @@ Ces commandes **n'existent pas** :
 
 Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (121 commandes)
+## Référence (122 commandes)
 
 Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
@@ -228,11 +228,12 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test talisman <type = anchor/clone/harvest> <action = give/remove>` |  | Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre). Actions: give (donner), remove (retirer) |
 | `/test unblock` |  | Retire tous les blocages actifs de votre joueur. Utilisé quand une commande de test ou un bug vous a bloqué. Note : cette commande est prévue pour les tests |
 
-### Time (11)
+### Time (12)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
 | `/test advanceaffection <time>` | aaffection | Fait avancer l'affection du joueur testeur de X minutes, comme si ce temps était passé. Son trajet n'avance pas. L'affection dure toujours au moins jusqu'à la fin du prochain event (ou au prochain choix de destination pour une destination au hasard) |
+| `/test advancedeath <time>` | adeath | Recule de X minutes le K.O. du joueur testeur, comme s'il était à terre depuis plus longtemps : /revivre rend 30 % de la vie juste après la mort, puis 5 % de plus par heure, jusqu'à toute la vie après 14 heures |
 | `/test advanceguilddaily <time>` | agd | Récule la date de la dernière récompense quotidienne de guilde de X minutes. Permet de récupérer la récompense suivante X minutes plus tôt. |
 | `/test advancelastmeal <time>` | alm | Avance l'heure du dernier repas de votre joueur d'une durée en minutes donnée |
 | `/test advancepetfree <time>` | apfree | Avance la date du dernier 'pet free' de X minutes, permettant de libérer un animal plus tôt que prévu |

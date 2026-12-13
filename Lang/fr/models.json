@@ -2377,9 +2377,9 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, vous avez été mis K.O. !",
-    "koDesc": "{emote:effects.dead} Utilisez la commande {command:respawn} pour reprendre la route. Le retour vous coûte des points et la réparation de votre équipement.",
+    "koDesc": "{emote:effects.dead} Faites {command:respawn} pour reprendre la route.",
     "koDmTitle": "Bonjour Combattant !",
-    "koDmDesc": "Vous avez été mis K.O. {emote:effects.dead}\n\nFaites {command:respawn} pour reprendre la route. Vous repartirez avec une partie de votre vie, et le retour vous coûtera des points et la réparation de votre équipement : l'argent qui manque deviendra une dette chez le notaire.",
+    "koDmDesc": "Vous avez été mis K.O. {emote:effects.dead}\n\nFaites {command:respawn} pour reprendre la route.",
     "leavePVEIslandTitle": "{{pseudo}}, évanouissement",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Vous sentez vos forces vous quitter, vous êtes à bout. Vous vous évanouissez par terre...\n\n{emote:unitValues.lostMoney} Argent perdu : **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Points de guilde perdus : **{{guildPointsLost, number}}**",
