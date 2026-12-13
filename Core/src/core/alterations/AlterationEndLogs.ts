@@ -51,18 +51,30 @@ function snapshotActivity(player: Player): AlterationSnapshot | null {
 	};
 }
 
-function snapshotAffection(player: Player): AlterationSnapshot | null {
-	const affection = Effect.getById(player.affectionId);
+/**
+ * When the affection of the player started and when its normal duration ends, null when a date is missing
+ */
+function affectionPeriodOf(player: Player): Pick<AlterationSnapshot, "start" | "normalEnd"> | null {
 	const start = player.affectionStartDate?.valueOf();
 	const normalEnd = player.affectionEndDate?.valueOf();
-	if (!affection?.isAffection() || start === undefined || normalEnd === undefined) {
+	return start === undefined || normalEnd === undefined
+		? null
+		: {
+			start,
+			normalEnd
+		};
+}
+
+function snapshotAffection(player: Player): AlterationSnapshot | null {
+	const affection = Effect.getById(player.affectionId);
+	const period = affectionPeriodOf(player);
+	if (!affection?.isAffection() || !period) {
 		return null;
 	}
 	return {
 		alteration: affection,
 		slot: ALTERATION_SLOTS.AFFECTION,
-		start,
-		normalEnd
+		...period
 	};
 }
 
