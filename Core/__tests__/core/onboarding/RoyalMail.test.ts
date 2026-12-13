@@ -175,8 +175,10 @@ describe("royal letter delivered by a report", () => {
 			tokens: 12,
 			money: ROYAL_MAIL.MONEY,
 			gems: 0,
-			rank: 12,
-			rankedPlayers: 340
+			ranking: {
+				rank: 12,
+				rankedPlayers: 340
+			}
 		});
 	});
 
@@ -194,8 +196,7 @@ describe("royal letter delivered by a report", () => {
 		vi.spyOn(Players, "getRankById").mockResolvedValue(341);
 		const { response } = await deliver(mailDouble(0, hoursBeforeNow(DELAYS_HOURS[0])));
 
-		expect(letterOf(response)?.rank).toBeUndefined();
-		expect(letterOf(response)?.rankedPlayers).toBeUndefined();
+		expect(letterOf(response)?.ranking).toBeUndefined();
 	});
 
 	it("still delivers the letter when the ranking cannot be read", async () => {

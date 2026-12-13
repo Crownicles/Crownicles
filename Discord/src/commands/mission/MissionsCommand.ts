@@ -141,21 +141,27 @@ function getCampaignMissionPart(packet: CommandMissionsPacketRes, lng: Language)
 		return i18n.t("commands:missions.subcategories.campaignCompleted", { lng });
 	}
 
-	// We are guaranteed to have a campaign mission slot, if not, it's a core problem
-	const campaignMission = packet.missions.find(mission => mission.missionType === MissionType.CAMPAIGN)!;
+	const campaignMission = packet.missions.find(mission => mission.missionType === MissionType.CAMPAIGN);
+	if (!campaignMission) {
+		throw new Error("The missions packet has a campaign progression but no campaign mission");
+	}
 
-	return `${i18n.t("commands:missions.subcategories.campaignCurrent", {
-		lng,
-		current: packet.campaignProgression,
-		max: packet.maxCampaignNumber
-	})}\n${i18n.t("commands:missions.missionDisplay", {
-		lng,
-		mission: MissionUtils.formatBaseMission(campaignMission, lng),
-		progressionBar: MissionUtils.generateDisplayProgression(campaignMission.numberDone, campaignMission.missionObjective),
-		current: campaignMission.numberDone,
-		objective: campaignMission.missionObjective,
-		context: "campaign"
-	})}${MissionUtils.formatOnboardingAdvice(packet.campaignProgression, campaignMission.missionId, lng)}`;
+	return StringUtils.joinLines([
+		i18n.t("commands:missions.subcategories.campaignCurrent", {
+			lng,
+			current: packet.campaignProgression,
+			max: packet.maxCampaignNumber
+		}),
+		i18n.t("commands:missions.missionDisplay", {
+			lng,
+			mission: MissionUtils.formatBaseMission(campaignMission, lng),
+			progressionBar: MissionUtils.generateDisplayProgression(campaignMission.numberDone, campaignMission.missionObjective),
+			current: campaignMission.numberDone,
+			objective: campaignMission.missionObjective,
+			context: "campaign"
+		}),
+		MissionUtils.formatOnboardingAdvice(packet.campaignProgression, campaignMission.missionId, lng)
+	]);
 }
 
 /**
