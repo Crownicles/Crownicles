@@ -73,29 +73,41 @@ export function buildRespawnSummary(packet: CommandRespawnPacketRes, lng: Langua
 }
 
 /**
- * Handle the response to the respawn
- * @param packet
- * @param context
+ * Answer /respawn, in the reply to the click of the confirmation when there was one, in the reply to the command otherwise
  */
-export async function handleCommandRespawnPacketRes(packet: CommandRespawnPacketRes, context: PacketContext): Promise<void> {
+async function replyToRespawn(context: PacketContext, reply: {
+	titleKey: string;
+	description: (lng: Language) => string;
+}): Promise<void> {
 	const interactionId = context.discord?.interaction;
 	const interaction = interactionId ? DiscordCache.getInteraction(interactionId) : null;
 	if (!interaction) {
 		return;
 	}
 	const lng = interaction.userLanguage;
-
 	await MessagesUtils.editClickOrCommandReply(context, {
 		embeds: [
 			new CrowniclesEmbed()
-				.formatAuthor(i18n.t("commands:respawn.title", {
+				.formatAuthor(i18n.t(reply.titleKey, {
 					lng, pseudo: escapeUsername(interaction.user.displayName)
 				}), interaction.user)
-				.setDescription(StringUtils.joinParagraphs([
-					i18n.t("commands:respawn.description", { lng }),
-					buildRespawnSummary(packet, lng)
-				]))
+				.setDescription(reply.description(lng))
 		]
+	});
+}
+
+/**
+ * Handle the response to the respawn
+ * @param packet
+ * @param context
+ */
+export async function handleCommandRespawnPacketRes(packet: CommandRespawnPacketRes, context: PacketContext): Promise<void> {
+	await replyToRespawn(context, {
+		titleKey: "commands:respawn.title",
+		description: lng => StringUtils.joinParagraphs([
+			i18n.t("commands:respawn.description", { lng }),
+			buildRespawnSummary(packet, lng)
+		])
 	});
 }
 
@@ -141,7 +153,8 @@ export function buildRespawnConfirmation(data: ReactionCollectorRespawnData, lng
  * @param packet
  */
 export async function createRespawnCollector(context: PacketContext, packet: ReactionCollectorRespawnPacket): Promise<ReactionCollectorReturnTypeOrNull> {
-	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
+	const interactionId = context.discord?.interaction;
+	const interaction = interactionId ? DiscordCache.getInteraction(interactionId) : null;
 	if (!interaction) {
 		return null;
 	}
@@ -169,21 +182,11 @@ export async function createRespawnCollector(context: PacketContext, packet: Rea
  * @param context
  */
 export async function handleCommandRespawnWaitPacketRes(packet: CommandRespawnWaitPacketRes, context: PacketContext): Promise<void> {
-	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
-	if (!interaction) {
-		return;
-	}
-	const lng = interaction.userLanguage;
-	await MessagesUtils.editClickOrCommandReply(context, {
-		embeds: [
-			new CrowniclesEmbed()
-				.formatAuthor(i18n.t("commands:respawn.wait.title", {
-					lng, pseudo: escapeUsername(interaction.user.displayName)
-				}), interaction.user)
-				.setDescription(i18n.t("commands:respawn.wait.description", {
-					lng, fullRecoveryAt: toDiscordTimestamp(packet.fullRecoveryAt)
-				}))
-		]
+	await replyToRespawn(context, {
+		titleKey: "commands:respawn.wait.title",
+		description: lng => i18n.t("commands:respawn.wait.description", {
+			lng, fullRecoveryAt: toDiscordTimestamp(packet.fullRecoveryAt)
+		})
 	});
 }
 

@@ -465,14 +465,9 @@ async function exportGuildData(
 }
 
 /**
- * Exports player core data from the game database (files 01-23)
+ * 1. Player core data (REQUIRED under GDPR Art. 15)
  */
-export async function exportPlayerData(
-	player: NonNullable<Player>,
-	anonymizer: GDPRAnonymizer,
-	csvFiles: GDPRCsvFiles
-): Promise<void> {
-	// 1. Player core data (REQUIRED under GDPR Art. 15)
+function exportPlayerCoreData(player: NonNullable<Player>, anonymizer: GDPRAnonymizer, csvFiles: GDPRCsvFiles): void {
 	csvFiles["01_player.csv"] = toCSV([
 		{
 			anonymizedId: anonymizer.getAnonymizedPlayerId(),
@@ -532,6 +527,18 @@ export async function exportPlayerData(
 			updatedAt: player.updatedAt
 		}
 	]);
+}
+
+/**
+ * Exports player core data from the game database (files 01-23)
+ */
+export async function exportPlayerData(
+	player: NonNullable<Player>,
+	anonymizer: GDPRAnonymizer,
+	csvFiles: GDPRCsvFiles
+): Promise<void> {
+	// 1. Player core data (REQUIRED under GDPR Art. 15)
+	exportPlayerCoreData(player, anonymizer, csvFiles);
 
 	// 2-4. Inventory data
 	await exportInventoryData(player.id, csvFiles);
