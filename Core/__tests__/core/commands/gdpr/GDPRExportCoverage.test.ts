@@ -728,19 +728,36 @@ function getCsvExportBlock(exporterContent: string, csvFileName: string): string
 	return exporterContent.slice(startIndex, nextCsvAssignmentIndex === -1 ? undefined : nextCsvAssignmentIndex);
 }
 
+type ExporterFunction = {
+	name: string;
+	content: string;
+};
+
+/**
+ * The top-level functions of an exporter, each running until the next one
+ */
+function getExporterFunctions(exporterContent: string): ExporterFunction[] {
+	const functionMatches = [...exporterContent.matchAll(/(?:async\s+)?function\s+(\w+)/g)];
+	return functionMatches.map((match, index) => ({
+		name: match[1],
+		content: exporterContent.slice(match.index, functionMatches[index + 1]?.index)
+	}));
+}
+
+/**
+ * The function writing a CSV file, followed by the functions of the exporter it calls: a field can be exported by a
+ * helper building some of the columns
+ */
 function getCsvExportFunction(exporterContent: string, csvFileName: string): string {
-	const csvAssignmentIndex = exporterContent.indexOf(`csvFiles["${csvFileName}"]`);
-	if (csvAssignmentIndex === -1) {
+	const csvAssignment = `csvFiles["${csvFileName}"]`;
+	const functions = getExporterFunctions(exporterContent);
+	const exportFunction = functions.find(exporterFunction => exporterFunction.content.includes(csvAssignment));
+	if (!exportFunction) {
 		return "";
 	}
-
-	const functionMatches = [...exporterContent.matchAll(/(?:async\s+)?function\s+\w+/g)];
-	const functionStart = functionMatches
-		.filter(match => (match.index ?? 0) < csvAssignmentIndex)
-		.at(-1)?.index ?? 0;
-	const nextFunctionStart = functionMatches.find(match => (match.index ?? 0) > csvAssignmentIndex)?.index;
-
-	return exporterContent.slice(functionStart, nextFunctionStart);
+	const calledHelpers = functions.filter(exporterFunction => exporterFunction !== exportFunction
+		&& new RegExp(`\\b${exporterFunction.name}\\(`).test(exportFunction.content));
+	return [exportFunction, ...calledHelpers].map(exporterFunction => exporterFunction.content).join("\n");
 }
 
 function getIgnoredModelFields(modelName: string): readonly string[] {
