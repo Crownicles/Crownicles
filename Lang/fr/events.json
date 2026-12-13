@@ -921,23 +921,23 @@
         "outcomes": {
           "0": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes pour quelques pièces. Vous les croquez en reprenant la route : elles sont sucrées et juteuses.",
           "1": "Le fermier ne veut pas toucher à sa récolte, mais il vous cède pour presque rien les pommes tombées dans l'herbe. Vous les dévorez sur la route sans les regarder de près. Plusieurs étaient pourries, et votre ventre vous le fait vite payer.",
-          "2": "Le fermier secoue la tête sans descendre de son échelle : toute sa récolte est déjà vendue. Vous reprenez la route les mains vides.",
+          "2": "Le fermier secoue la tête sans descendre de son échelle : toute sa récolte est déjà vendue, et il garde le reste pour son cidre. Vous reprenez la route les mains vides.",
           "3": "Le fermier n'a pas besoin de vos pièces, mais de bras. Vous peinez à soulever un panier plein, alors vous l'aidez un moment à remplir les suivants. Il vous laisse repartir avec autant de pommes que vous pouvez en porter. Vous en croquez plusieurs sur la route.",
           "4": "Le fermier n'a pas besoin de vos pièces, mais de bras. Vous portez ses plus lourds paniers jusqu'à sa charrette, au bout du verger, deux à la fois. Il vous paie comme un ouvrier, avec un sac de pommes en prime, que vous entamez aussitôt.",
-          "5": "Vous rejoignez le fermier, qui vous reconnaît en descendant de son échelle et vous prévient qu'on lui a signalé vos larcins. Il exige d'être payé d'avance et compte vos pièces deux fois, puis vous tend les pommes les plus abîmées de son panier. Vous les mangez quand même.",
+          "5": "Vous rejoignez le fermier, qui vous reconnaît en descendant de son échelle. Averti de vos larcins, il exige d'être payé d'avance et compte vos pièces deux fois, puis vous tend les pommes les plus abîmées de son panier. Vous les mangez quand même.",
           "6": "En voyant votre bourse rebondie, le fermier découvre que ses pommes sont les meilleures du Berceau, et leur prix aussi. Il vous vend un panier au prix fort, avec un pichet de son cidre. Vous croquez quelques pommes et videz le pichet au bord de la route.",
           "7": "Vous rejoignez le fermier, qui vous fait goûter une pomme : vous y reconnaissez une variété parfaite pour les tartes. Vous le lui dites, et il vous échange un panier entier contre votre meilleure recette.",
           "8": "Vous achetez un sac de pommes au fermier. Chaque fois que vous en croquez une, vous en offrez un morceau à votre familier, qui revient aussitôt en réclamer un autre.",
-          "9": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes. En passant devant le pommier, il décloue sa pancarte en pestant contre le voleur qui l'a semé. Vous croquez vos pommes sans dire un mot."
+          "9": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes. En passant devant le pommier, il décloue sa pancarte en pestant contre le voleur qui l'a semé un jour. Vous croquez vos pommes sans dire un mot."
         }
       },
       "end": {
         "outcomes": {
           "0": "Vous restez un moment à contempler le pommier, l'eau à la bouche, puis reprenez la route sans vous décider.",
           "1": "Le fermier finit par remarquer votre air affamé. Il vous fait signe d'approcher et vous laisse remplir vos poches de pommes tombées, que vous croquez en repartant.",
-          "2": "Vous vous asseyez à l'ombre du pommier, contre la haie. Une pomme se détache et vous tombe sur la tête. Vous restez un moment étourdi. Aucune grande idée ne vous vient, seulement une bosse.",
+          "2": "Vous vous asseyez à l'ombre du pommier, contre la haie. Une pomme se détache et vous tombe sur la tête. Vous restez un moment étourdi et… aucune grande idée ne vous vient, seulement une bosse.",
           "3": "Vous vous allongez dans l'herbe, à l'ombre du pommier, et vous assoupissez au chant des grillons.",
-          "4": "Le fermier vous reconnaît et vous crie qu'on l'a averti de vos larcins. Il descend de son échelle et se plante devant son pommier, les bras croisés, jusqu'à ce que vous repreniez la route.",
+          "4": "Le fermier vous reconnaît et, averti de vos larcins, vous crie de vous éloigner de son verger. Il descend de son échelle et se plante devant son pommier, les bras croisés, jusqu'à ce que vous repreniez la route.",
           "5": "Pendant que vous rêvassez, votre familier grimpe dans le pommier et fait tomber quelques pommes sur les pierres du bas-côté. Le fermier accourt et vous fait ramasser les fruits, puis payer ceux qui se sont fendus.",
           "6": "Pendant que vous hésitez, le fermier descend de son échelle et décloue sa pancarte : elle fait fuir ses clients plus sûrement que les voleurs. Il la jette dans sa charrette et remonte cueillir."
         }
@@ -945,9 +945,9 @@
       "skip": {
         "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Vous résistez à l'envie et reprenez la grande route, avec un dernier regard pour les pommes.",
+          "0": "Vous résistez à l'envie et reprenez la grande route, avec un dernier regard pour ces belles pommes rouges.",
           "1": "Une pomme tombée des branches qui débordent a roulé jusqu'à vos pieds. Vous la ramassez sans vous arrêter et la croquez en marchant.",
-          "2": "En longeant la haie, vous dérangez les guêpes qui se gavent des pommes tombées. L'une d'elles vous pique au cou, et vous pressez le pas en vous frottant la nuque.",
+          "2": "En longeant la haie, vous dérangez des guêpes qui se gavaient des pommes tombées. L'une d'elles vous pique au cou, et vous pressez le pas en vous frottant la nuque.",
           "3": "Votre familier, lui, ne passe pas son chemin : il s'arrête sous les branches qui débordent sur la route et croque les pommes tombées à ses pieds. Le temps qu'il réponde à vos appels, le fermier vous a vus, et il éclate de rire."
         }
       },
@@ -955,14 +955,14 @@
         "text": "Voler des pommes.",
         "outcomes": {
           "0": "Vous enjambez la haie pendant que le fermier vous tourne le dos, et remplissez votre sac de pommes. Sur la grande route, vous en revendez la plupart à des voyageurs, pour une poignée de pièces.",
-          "1": "Vous vous glissez sous le pommier, à l'abri de la haie, et croquez pomme sur pomme. Repu, vous regagnez la route avant que le fermier se retourne.",
-          "2": "Pour ne pas vous faire remarquer, vous ramassez une pomme tombée dans l'herbe. Elle est si acide que vous videz le pichet de cidre posé près du casse-croûte du fermier. La route se met bientôt à tanguer.",
-          "3": "Le fermier se retourne au moment où vous cueillez votre première pomme. Vous peinez à repasser la haie : il descend de son échelle et vous attrape par le col avant que vous soyez de l'autre côté. Il vous donne un coup à la tête et vous renvoie sur la route, étourdi.",
-          "4": "Vous avez les bras chargés de pommes quand le fermier se retourne. Vous repassez la haie à temps, mais le fermier, plus rapide que vous ne pensiez, vous rattrape sur la route. Pour éviter les coups, vous lui rendez ses pommes. Vous discutez un moment avant de payer le dédommagement qu'il exige.",
+          "1": "Vous vous glissez sous le pommier, à l'abri de la haie, et croquez pomme sur pomme. Repu, vous regagnez la route avant que le fermier ne se retourne.",
+          "2": "Pour ne pas vous faire remarquer, vous ramassez une pomme tombée dans l'herbe. Elle est si acide que vous videz le pichet de cidre posé près du casse-croûte du fermier pour faire passer le goût. La route se met bientôt à tanguer.",
+          "3": "Le fermier se retourne au moment où vous cueillez votre première pomme. Vous n'atteignez même pas la haie : il descend de son échelle et vous attrape par le col. Il vous donne un coup à la tête et vous renvoie sur la route, étourdi.",
+          "4": "Vous avez les bras chargés de pommes quand le fermier se retourne. Vous repassez la haie à temps, mais le fermier, plus rapide que vous ne pensiez, vous rattrape sur la route. Pour éviter les coups, vous lui rendez ses pommes et rajoutez quelques pièces.",
           "5": "Le fermier se retourne et crie au voleur, mais vous avez déjà franchi la haie, les poches pleines. Le temps qu'il descende de son échelle, vous êtes loin sur la grande route, à croquer votre butin.",
-          "6": "Vous enjambez la haie sous la pancarte. Au premier bruissement des feuilles, le fermier se retourne. Il descend en hâte de son échelle et vous lance des pommes pourries ramassées dans l'herbe. Elles éclatent derrière vous sur la grande route.",
-          "7": "Votre familier grimpe dans le pommier et fait tomber quelques pommes dans l'herbe du verger. Vous les ramassez et attendez que votre familier redescende. Vous filez avant que le fermier se retourne et croquez les pommes sur la route.",
-          "8": "Vous tirez une grosse branche vers vous pour atteindre les plus belles pommes, mais vous y mettez trop de force : elle se brise dans un craquement. Le fermier accourt, furieux. Il vous fait ramasser les fruits éparpillés, puis vous payez la branche au prix fort."
+          "6": "Comme vous l'avez déjà fait, vous enjambez la haie, sous la pancarte. Au premier bruissement des feuilles, le fermier se retourne. Il descend en hâte de son échelle et vous lance des pommes pourries ramassées dans l'herbe. Elles éclatent derrière vous sur la grande route.",
+          "7": "Votre familier grimpe dans le pommier et fait tomber quelques pommes dans l'herbe du verger. Vous les ramassez et attendez que votre familier redescende. Vous filez avant que le fermier ne se retourne et croquez les pommes sur la route.",
+          "8": "Vous tirez une grosse branche vers vous pour atteindre les plus belles pommes, mais vous y mettez trop de force : elle se brise dans un craquement. Le fermier accourt, furieux. Il vous fait ramasser les fruits éparpillés, puis vous payez la casse au prix fort."
         }
       }
     }
@@ -1099,29 +1099,29 @@
     }
   },
   "25": {
-    "text": "Au Croisement des Destins, le grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au brassard rouge viennent d'y repousser une bande de brigands. Le calme est revenu, et les soldats de la compagnie retournent les corps un à un, à la recherche de survivants.",
+    "text": "Au Croisement des Destins, grand carrefour à l'ouest du Mont Célestrum, l'herbe est piétinée et couverte d'armes brisées. Des mercenaires au brassard rouge viennent d'y repousser une bande de brigands. Le calme est revenu, et les soldats de la compagnie retournent les corps un à un, à la recherche de survivants.",
     "possibilities": {
       "dontHelp": {
         "text": "Ne pas les aider.",
         "outcomes": {
-          "0": "Vous détournez les yeux des corps et passez votre chemin. Un peu plus loin, à l'écart du carrefour, vous vous asseyez au bord de la route pour souffler un moment avant de repartir.",
+          "0": "Vous détournez les yeux des corps et passez votre chemin. Un peu plus loin, à l'écart du carrefour, vous vous asseyez au bord de la route pour vous reposer un moment avant de repartir.",
           "1": "Vous n'avez pas de temps à perdre. Vous contournez le champ de bataille d'un pas rapide et reprenez votre route. Derrière vous, les soldats continuent leurs recherches.",
           "2": "Peu habitué à ce genre de spectacle, vous pressez le pas en détournant les yeux. Votre pied se prend dans le bras d'un brigand. Vous vous cognez le front contre un bouclier en tombant. Encore sonné, vous regagnez la route.",
           "3": "Vous passez au large des soldats. Plus loin, deux pilleurs fouillent les corps des brigands. Ils vous reconnaissent, vous saluent comme l'un des leurs et vous lancent un objet pris sur un cadavre.",
-          "4": "Vous voulez repartir, mais votre panda refuse d'avancer. Il tremble devant les corps et s'accroche à votre jambe. Vous vous accroupissez pour le calmer un long moment, puis vous l'entraînez loin du carrefour."
+          "4": "Vous voulez repartir, mais votre panda refuse d'avancer. Il tremble devant les corps et s'accroche à votre jambe. Vous vous accroupissez et le caressez lentement. Rassuré, il vous lâche petit à petit et vous l'entraînez loin du carrefour."
         }
       },
       "help": {
         "text": "Proposer votre aide.",
         "outcomes": {
-          "0": "Vous proposez votre aide aux soldats, qui acceptent volontiers. Vous passez un long moment à retourner les corps et à porter deux blessés jusqu'à leur chariot. Avant de vous laisser partir, leur sergent vous glisse une poignée de pièces.",
+          "0": "Vous proposez votre aide aux soldats, qui acceptent volontiers. Vous passez un long moment à retourner les corps et portez deux blessés jusqu'à leur chariot. Avant de vous laisser partir, leur sergent vous glisse une poignée de pièces.",
           "1": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous le désarmez d'un coup sec, le maîtrisez et le remettez aux soldats, qui vous remercient.",
-          "2": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous vous débattez, mais il est plus fort : il vous entaille profondément le bras, se sert dans votre bourse et s'enfuit.",
+          "2": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous, couteau en main. Vous vous débattez, mais il est plus fort : il vous entaille profondément le bras et s'enfuit.",
           "3": "Les soldats vous reconnaissent : on leur a parlé de vos vols. Ils vous regardent de travers, mais vous laissent faire. Vous avez vu assez de champs de bataille pour repérer les blessés qui respirent à peine. Vous en tirez trois de sous les corps, et les soldats finissent par vous remercier.",
           "4": "Les soldats vous reconnaissent avant même que vous ayez parlé. Ils refusent votre aide : ils ne laisseront pas un pilleur approcher de leurs morts. L'un d'eux vous barre le passage, l'épée à la main. Vous reculez, les jambes tremblantes, puis vous vous éloignez.",
-          "5": "Votre familier renifle l'air, puis suit l'odeur du sang jusque dans les hautes herbes. Vous y trouvez un soldat blessé et l'aidez à revenir auprès des siens, en faisant des pauses pour qu'il reprenne son souffle. Les soldats font une collecte et vous remettent une bourse bien remplie.",
+          "5": "Votre familier renifle l'air, puis suit l'odeur du sang jusque dans les hautes herbes. Vous y trouvez un soldat blessé et l'aidez à revenir auprès des siens, en faisant des pauses pour qu'il reprenne son souffle. Les soldats font une collecte et vous remettent une bourse bien remplie en remerciement.",
           "6": "En fouillant le terrain, vous surprenez un pilleur penché sur un blessé. Il se jette sur vous et vous frappe au visage. Encore sonné, vous le repoussez, et il s'enfuit à travers champs avant que les soldats n'arrivent.",
-          "7": "Le sergent vous reconnaît : votre guilde a bonne réputation dans la compagnie du Fer-Rouge. Il vous traite en allié. Vous l'aidez un moment à porter les blessés jusqu'au chariot, puis il vous paie comme l'un de ses hommes.",
+          "7": "Le sergent vous reconnaît : votre guilde a bonne réputation dans la compagnie du Fer-Rouge, et il vous traite en allié. Vous l'aidez un moment à porter les blessés jusqu'au chariot, puis il vous paie comme l'un de ses hommes.",
           "8": "Les soldats acceptent votre aide. Votre arme se met à luire quand vous la posez dans l'herbe pour bander la jambe d'un blessé. Fasciné, l'homme ne la quitte plus des yeux et se laisse soigner sans un cri. Soulagé, le sergent vous glisse quelques pièces."
         }
       },
@@ -1137,12 +1137,12 @@
           "6": "Vous retournez un brigand pour fouiller sa ceinture. Il n'était pas mort : il ouvre les yeux, tire un couteau de sa botte et se relève en grimaçant, une main pressée contre son flanc blessé.",
           "7": "Vous vous penchez sur les corps quand un homme vous attrape la cheville. C'est le chef de la bande, caché parmi ses hommes tombés. Il se relève, épée en main, et se place entre vous et sa besace.",
           "8": "Vous vous penchez sur un brigand qui n'était pas mort. Il vous renverse et vous entaille la cuisse d'un coup de couteau. Vous êtes trop fatigué pour lui résister quand il se sert dans votre bourse. Il vous laisse étendu parmi les corps, la jambe en sang.",
-          "9": "Les brigands tombés n'ont plus un sou sur eux, mais leurs ceintures sont de bon cuir. Vous prenez le temps d'en défaire les boucles et emportez le cuir avant qu'un soldat regarde de votre côté."
+          "9": "Les brigands tombés n'ont plus un sou sur eux, mais leurs ceintures sont de bon cuir. Vous prenez le temps d'en défaire les boucles et emportez le cuir avant qu'un soldat ne regarde de votre côté."
         },
         "fights": {
           "6": {
-            "won": "Le brigand renonce à se battre. Sa ceinture était bien garnie : il laisse tomber une bourse pleine de pièces avant de s'éloigner.",
-            "lost": "Le brigand vous envoie rouler entre les corps, se sert dans votre bourse et file vers les collines avant que les mercenaires interviennent."
+            "won": "Le brigand renonce à se battre. Il jette quelques pièces à vos pieds pour que vous le laissiez partir, et s'éloigne en se tenant le flanc.",
+            "lost": "Le brigand vous envoie rouler entre les corps, se sert dans votre bourse et file vers les collines avant que les mercenaires n'interviennent."
           },
           "7": {
             "won": "Le chef des brigands bat en retraite. Dans la besace qu'il laisse derrière lui, vous trouvez des pièces et un objet.",
@@ -1286,17 +1286,17 @@
   "28": {
     "text": "Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciateurs crie qu'un des Colosses, les bêtes géantes endormies sur les îles du large, se réveillera un jour pour de bon. L'un de ses compagnons descend jusqu'aux planches et vous invite à rejoindre leur cause.",
     "introVariants": {
-      "amulet": "Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciateurs crie qu'un des Colosses, les bêtes géantes endormies sur les îles du large, se réveillera un jour pour de bon. L'un de ses compagnons descend jusqu'aux planches. Il désigne l'amulette à votre cou et vous invite à monter avec les autres."
+      "amulet": "Sur la Route Marécageuse, des planches posées sur la boue forment le seul passage sec. Du haut d'une butte, le chef d'une troupe d'Annonciateurs crie qu'un des Colosses, les bêtes géantes endormies sur les îles du large, se réveillera un jour pour de bon. L'un de ses compagnons descend jusqu'aux planches, désigne l'amulette à votre cou et vous invite à monter avec les autres."
     },
     "possibilities": {
       "accept": {
         "text": "Se joindre à la troupe.",
         "outcomes": {
           "0": "Vous montez sur la butte, et le chef vous fait asseoir près de lui pour vous expliquer ses calculs : les marées, les vents, le jour où un Colosse se réveillera pour de bon. Il avoue s'être trompé de date bien des fois et vous détaille chacune de ses erreurs. Quand il se tait enfin, des heures ont passé.",
-          "1": "Vous suivez le compagnon sur la butte, où l'on vous confie la pancarte de la troupe, ornée d'un Colosse qui sort de la mer devant un village. Vous la brandissez un moment face aux passants, puis vous vous rappelez qu'on ne gagne pas la Couronne en brandissant des pancartes. Vous rendez la pancarte et reprenez la route.",
+          "1": "Vous suivez l'homme sur la butte, où l'on vous confie la pancarte de la troupe, ornée d'un Colosse qui sort de la mer devant un village. Vous la brandissez un moment face aux passants, puis vous vous rappelez qu'on ne gagne pas la Couronne en brandissant des écriteaux. Vous rendez la pancarte et reprenez la route.",
           "2": "Vous rejoignez la troupe sur sa butte, mais quand le chef annonce que le Colosse de cette semaine ne se rendormira pas, un rire vous échappe. Vexés, ses compagnons vous chassent de la butte. En descendant, vous glissez et roulez jusque dans la boue, couvert d'écorchures. Le temps de vous en extraire, la troupe a repris ses annonces sans vous.",
           "3": "Pour fêter votre arrivée, la troupe partage ses provisions sur la butte : du pain noir et une soupe de cresson cueilli dans le marais. Vous mangez de bon appétit pendant que le chef vous détaille la catastrophe à venir.",
-          "4": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Au milieu des planches, son poids vous déséquilibre, et vous basculez avec elle dans la boue. Elle vous retombe sur le pied. Deux compagnons la soulèvent, et vous regagnez les planches en boitant.",
+          "4": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Au milieu des planches, son poids vous déséquilibre, et vous basculez avec elle dans la boue. Elle vous retombe sur le pied. Deux Annonciateurs la soulèvent, et vous regagnez les planches en boitant.",
           "5": "Les Annonciateurs lèvent le camp, et le chef vous confie l'honneur de porter leur cloche d'alarme, une cloche de bronze grosse comme un seau. Vous la portez sur l'épaule jusqu'au bout des planches, mais devez la poser plusieurs fois pour reprendre votre souffle. Sur la terre ferme, la troupe vous remercie, et vous repartez l'épaule meurtrie.",
           "6": "Les Annonciateurs lèvent le camp, et le chef vous confie leur cloche d'alarme, une cloche de bronze grosse comme un seau, que deux d'entre eux portent d'ordinaire sur une perche. Vous la hissez seul sur votre épaule et la portez jusqu'au bout des planches sans la reposer. Ébahi, le chef vous remercie en vous donnant quelques pièces de la caisse des dons.",
           "7": "Le chef vous accueille parmi les siens. Vous faites un don pour la cause et il vous passe au cou l'amulette de la troupe, censée protéger du Colosse le jour où il traversera la mer. En reprenant la route, vous l'examinez : un simple caillou percé, pendu à un cordon.",
@@ -1315,27 +1315,27 @@
         "text": "Refuser poliment.",
         "outcomes": {
           "0": "Vous déclinez poliment et poursuivez votre chemin sur les planches. Du haut de sa butte, le chef vous prédit que vous le regretterez.",
-          "1": "Vous déclinez poliment, mais la troupe lève le camp au même moment et s'engage sur les planches devant vous, cloche en tête. Impossible de la doubler sans finir dans la boue : vous attendez derrière elle chaque fois que le chef s'arrête pour refaire son annonce. Le compagnon qui vous a abordé en profite pour vous réciter tous les signes de la catastrophe.",
-          "2": "Vous déclinez poliment, et le compagnon n'insiste pas. Il vous conseille seulement, le jour venu, de courir vers le Mont Célestrum, le seul endroit qu'un Colosse n'atteindra pas, puis remonte sur la butte.",
+          "1": "Vous déclinez poliment, mais la troupe lève le camp au même moment et s'engage sur les planches devant vous, cloche en tête. Impossible de la doubler sans finir dans la boue : vous attendez derrière elle chaque fois que le chef s'arrête pour refaire son annonce. L'homme qui vous a abordé en profite pour vous réciter tous les signes de la catastrophe.",
+          "2": "Vous déclinez poliment, et l'homme n'insiste pas. Il vous conseille seulement, le jour venu, de courir vers le Mont Célestrum – le seul endroit qu'un Colosse n'atteindra pas – puis remonte sur la butte.",
           "3": "Vous déclinez poliment, mais la troupe s'engage sur les planches devant vous, à petits pas. Vous la rattrapez à grandes enjambées et tentez de vous faufiler à côté d'elle. Votre pied glisse sur le bord des planches, et vous voilà dans la boue jusqu'aux genoux, sous les rires des Annonciateurs. Il vous faut un moment pour regagner le chemin.",
-          "4": "Vous déclinez poliment, mais du haut de sa butte, le chef vous reconnaît. Il interrompt son annonce pour vous montrer du doigt : si même les voleurs courent les routes, la catastrophe est proche. Ses compagnons se serrent autour de leur caisse des dons jusqu'à ce que vous ayez quitté les planches.",
-          "5": "Vous déclinez poliment. Le compagnon, qui a remarqué votre bourse rebondie, accepte votre refus avec un grand sourire. Il vous heurte en vous cédant le passage et s'excuse. Plus loin, vous découvrez votre bourse entrouverte : il vous manque une bonne poignée de pièces.",
+          "4": "Vous déclinez poliment, mais du haut de sa butte, le chef vous reconnaît. Il interrompt son annonce pour vous montrer du doigt : si même les voleurs courent les rues, alors la catastrophe est proche. Ses compagnons se serrent autour de leur caisse des dons jusqu'à ce que vous ayez quitté les planches.",
+          "5": "Vous déclinez poliment. L'homme, qui a remarqué votre bourse rebondie, accepte votre refus avec un grand sourire. Il vous heurte en vous cédant le passage et s'excuse. Plus loin, vous découvrez votre bourse entrouverte : il vous manque une bonne poignée de pièces.",
           "6": "Vous déclinez poliment. Au même instant, votre familier s'envole au-dessus du marais, et le chef y voit aussitôt un signe : les bêtes fuient avant la catastrophe. Pendant qu'il l'annonce à toute la troupe, vous reprenez la route, et votre familier vous rejoint un peu plus loin.",
-          "7": "Vous déclinez poliment et ôtez l'amulette de la troupe pour la rendre au compagnon. Il la reprend, déçu, et la range avec les autres."
+          "7": "Vous déclinez poliment et ôtez l'amulette de la troupe pour la rendre à l'homme. Il la reprend, déçu, et la range avec les autres."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous restez planté sur les planches sans répondre, pendant que le compagnon vous détaille la catastrophe. Faute de réponse, il finit par se lasser et remonte sur la butte attendre le prochain voyageur.",
-          "1": "Vous fixez la butte sans un mot, l'air hagard. Les Annonciateurs vous croient frappé par une vision de la catastrophe : ils vous font asseoir parmi eux et vous servent une tisane brûlante, en attendant que vous racontiez ce que vous avez vu. Vous finissez la tisane et repartez sans rien dire.",
-          "2": "Pour ne pas avoir à leur répondre, vous quittez les planches et coupez à travers les roseaux. Mais tous les roseaux se ressemblent, et il vous faut des heures pour retrouver la route.",
-          "3": "Pour vous amuser, vous montrez l'horizon en criant qu'un Colosse arrive. Le compagnon se rue au sommet de la butte pour regarder, puis comprend la farce. Trop lent pour fuir sur les planches glissantes, vous êtes rattrapé et poussé dans la boue, le genou écorché contre le bord d'une planche. Vous mettez un moment à regagner le chemin sous ses reproches.",
-          "4": "Pour vous amuser, vous montrez l'horizon en criant qu'un Colosse arrive. Le compagnon se rue au sommet de la butte pendant qu'un autre Annonciateur sonne la cloche. Le temps qu'ils comprennent la farce, vous êtes déjà au bout des planches, poursuivi par leurs cris.",
+          "0": "Vous restez planté sur les planches sans répondre, pendant que l'homme vous détaille la catastrophe. Faute de réponse, il finit par se lasser et remonte sur la butte attendre le prochain voyageur.",
+          "1": "Vous fixez la butte sans un mot, l'air hagard. Les Annonciateurs vous croient frappé par une vision de la catastrophe : ils vous font asseoir parmi eux et vous servent une tisane brûlante, en attendant que vous racontiez ce que vous avez vu. Vous finissez la tisane, qui vous requinque, et repartez sans rien dire.",
+          "2": "Pour ne pas avoir à leur répondre, vous quittez les planches et coupez à travers les marais. Mais tous les roseaux se ressemblent, et il vous faut des heures pour retrouver la route.",
+          "3": "Pour vous amuser, vous montrez l'horizon en criant qu'un Colosse arrive. L'homme se rue au sommet de la butte pour regarder, puis comprend la farce. Trop lent pour fuir sur les planches glissantes, vous êtes rattrapé et poussé dans la boue, le genou écorché contre le bord d'une planche. Vous mettez un moment à regagner le chemin sous ses reproches incessants.",
+          "4": "Pour vous amuser, vous montrez l'horizon en criant qu'un Colosse arrive. L'homme se rue au sommet de la butte pendant qu'un autre Annonciateur sonne la cloche. Le temps qu'ils comprennent la farce, vous êtes déjà au bout des planches, poursuivi par leurs cris.",
           "5": "Fatigué, vous vous asseyez au bord des planches pendant que le chef parle, et sa voix monotone finit par vous endormir. À votre réveil, la troupe est partie, et sa cloche sonne au loin.",
-          "6": "Pendant que vous restez muet, votre familier s'avance sur les planches, qui s'enfoncent dans la boue sous son poids. Pour le chef, c'est un signe : la terre cède déjà. Vous guidez votre familier sur la butte et le rassurez. Il vous faut ensuite un long moment pour remettre les planches en place avec les compagnons.",
-          "7": "Pendant que vous hésitez, votre fantôme flotte jusqu'au compagnon et passe au travers de lui. L'homme hurle, et le chef y voit un esprit venu les prévenir de la catastrophe. La troupe vous tend une poignée de pièces tirées de sa caisse des dons pour que vous emmeniez votre fantôme loin d'ici.",
+          "6": "Pendant que vous restez muet, votre familier s'avance sur les planches, qui s'enfoncent dans la boue sous son poids. Pour le chef, c'est un signe : la terre cède déjà. Vous guidez votre familier sur la butte et le rassurez. Il vous faut ensuite un long moment pour remettre les planches en place avec les Annonciateurs.",
+          "7": "Pendant que vous hésitez, votre fantôme flotte jusqu'à l'homme et passe au travers de lui. Il hurle, et le chef y voit un esprit venu les prévenir de la catastrophe. La troupe vous tend une poignée de pièces tirées de sa caisse des dons pour que vous emmeniez votre fantôme loin d'ici.",
           "8": "Pendant que vous restez muet, le chef vous reconnaît et met sa troupe en garde contre vous. Ses compagnons se serrent autour de leur caisse des dons. Un voyageur lève les yeux vers le chef. Vous en profitez pour prendre un objet dans son sac, posé au pied de la butte, et filez par les planches.",
-          "9": "Pendant que vous hésitez, le cordon de votre amulette cède, et le caillou tombe entre deux planches, dans la boue. Le compagnon soupire et vous propose de vous en vendre une autre."
+          "9": "Pendant que vous hésitez, le cordon de votre amulette cède, et le caillou tombe entre deux planches, dans la boue. L'homme soupire et vous propose de vous en vendre une autre, mais vous refusez."
         }
       }
     }
