@@ -64,6 +64,9 @@ export type FighterAffectionEffects = {
 	affectionId: string;
 	startingState?: FightStartingState;
 	backgroundEffects: FightBackgroundEffect[];
+
+	// The weapon enchantment of the opposite element that softened the background effects (the frost aspect brings the fever down)
+	softenedBy?: string;
 };
 
 /**

@@ -7,7 +7,7 @@ import {
 	FIGHT_STARTING_STATE_OUTCOMES, FighterAffectionEffects, FightStartingState, FightStartingStateOutcome
 } from "../../../../Lib/src/types/FightAffection";
 import {
-	actsInFight, getFightBackgroundEffects
+	actsInFight, getFightBackgroundEffects, softensFightEffects
 } from "../../../../Lib/src/utils/FightAffectionUtils";
 import { EnchantmentUtils } from "../utils/EnchantmentUtils";
 import { AffectionEffects } from "../../../../Lib/src/types/AlterationTypes";
@@ -53,10 +53,29 @@ function resolveStartingState(affection: Effect, weaponEnchantmentId: string | n
 }
 
 /**
+ * The background effects of an affection in a fight, softened by the weapon enchantment of the opposite element, and that
+ * enchantment when it softened them
+ */
+function resolveBackgroundEffects(
+	affection: Effect,
+	weaponEnchantmentId: string | null,
+	effects: AffectionEffects
+): Pick<FighterAffectionEffects, "backgroundEffects" | "softenedBy"> {
+	const backgroundEffects = getFightBackgroundEffects(affection.effectsSoftenedBy(effects, weaponEnchantmentId));
+	return weaponEnchantmentId && softensFightEffects(affection.softeningFor(weaponEnchantmentId))
+		? {
+			backgroundEffects,
+			softenedBy: weaponEnchantmentId
+		}
+		: { backgroundEffects };
+}
+
+/**
  * What an affection does in the fight of a fighter: its starting state, set or avoided by the enchantment of its weapon,
- * and its background effects
+ * and its background effects, softened by that enchantment (the frost aspect brings the fever down)
  * @param affection
  * @param weaponEnchantmentId
+ * @param effects - What the affection does, with the effects it inherited from a replaced fusion
  */
 export function resolveFighterAffection(
 	affection: Effect,
@@ -67,7 +86,7 @@ export function resolveFighterAffection(
 	return {
 		affectionId: affection.id,
 		...startingState ? { startingState } : {},
-		backgroundEffects: getFightBackgroundEffects(effects)
+		...resolveBackgroundEffects(affection, weaponEnchantmentId, effects)
 	};
 }
 
@@ -131,21 +150,24 @@ function rebuildStartingState(affection: Effect, outcome: FightStartingStateOutc
 }
 
 /**
- * What the affection of a fighter did in a past fight, from what the logs keep: the affection and the outcome of its
- * starting state. Null when the affection no longer exists or did nothing
+ * What the affection of a fighter did in a past fight, from what the logs keep: the affection, the outcome of its
+ * starting state and whether the weapon softened its background effects. Null when the affection no longer exists or did
+ * nothing
  * @param affectionId
  * @param outcome - Null when the affection gave no starting state
+ * @param softened - Whether the weapon of the opposite element softened its background effects
  */
-export function rebuildFighterAffection(affectionId: string, outcome: FightStartingStateOutcome | null): FighterAffectionEffects | null {
+export function rebuildFighterAffection(affectionId: string, outcome: FightStartingStateOutcome | null, softened = false): FighterAffectionEffects | null {
 	const affection = Effect.getById(affectionId);
 	if (!affection?.isAffection()) {
 		return null;
 	}
 	const startingState = rebuildStartingState(affection, outcome);
+	const softeningEnchantmentId = softened ? affection.effects.softening?.enchantmentId ?? null : null;
 	const rebuilt: FighterAffectionEffects = {
 		affectionId,
 		...startingState ? { startingState } : {},
-		backgroundEffects: getFightBackgroundEffects(affection.effects)
+		...resolveBackgroundEffects(affection, softeningEnchantmentId, affection.effects)
 	};
 	return actsInFight(rebuilt) ? rebuilt : null;
 }

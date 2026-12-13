@@ -40,6 +40,7 @@ import {
 	LOGGED_FIGHT_STARTING_STATES, LoggedFighterAffection
 } from "../../src/core/database/logs/LogsFightAffections";
 import { Effect } from "../../../Lib/src/types/Effect";
+import { AlterationConstants } from "../../../Lib/src/constants/AlterationConstants";
 import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
 import {
 	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES
@@ -197,7 +198,7 @@ describe("Affections in the fight history", () => {
 		await logGuardFight({
 			playerId: attacker.id,
 			affection: {
-				affectionId: burning.id, startingState: LOGGED_FIGHT_STARTING_STATES.SET
+				affectionId: burning.id, startingState: LOGGED_FIGHT_STARTING_STATES.SET, affectionSoftened: false
 			},
 			winner: KING_GUARD_FIGHT_WINNER.GUARD,
 			date: 1_000
@@ -234,6 +235,28 @@ describe("Affections in the fight history", () => {
 					alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BURNED, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
 				}
 			}
+		});
+	});
+
+	it("tells the heals a frost weapon softened during a fever", async () => {
+		const player = await LogsPlayers.create({ keycloakId: "feverishPlayer" });
+		const feverish = await LogsAlterations.create({ alteration: Effect.FEVERISH.id });
+		await logGuardFight({
+			playerId: player.id,
+			affection: {
+				affectionId: feverish.id, startingState: LOGGED_FIGHT_STARTING_STATES.SET, affectionSoftened: true
+			},
+			winner: KING_GUARD_FIGHT_WINNER.PLAYER,
+			date: 1_000
+		});
+
+		const history = await LogsFightHistoryRequests.getFightHistory("feverishPlayer", FightConstants.HISTORY_LIMIT);
+
+		expect(history[0].affections?.me).toMatchObject({
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER
+			}],
+			softenedBy: ItemEnchantment.FROZEN_DAMAGE_1.id
 		});
 	});
 

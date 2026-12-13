@@ -36,10 +36,15 @@ export class LogsKingGuardFightsResults extends Model {
 
 	declare readonly guardGloryChange: number | null;
 
-	// Affection of the player (id of the alterations table) and the outcome of its starting state, null without affection
+	/*
+	 * Affection of the player (id of the alterations table), the outcome of its starting state and whether the weapon
+	 * softened its background effects, null without affection
+	 */
 	declare readonly affectionId: number | null;
 
 	declare readonly startingState: LoggedFightStartingState | null;
+
+	declare readonly affectionSoftened: boolean | null;
 
 	declare readonly turn: number;
 
@@ -101,6 +106,10 @@ export function initModel(sequelize: Sequelize): void {
 		},
 		startingState: {
 			type: DataTypes.TINYINT.UNSIGNED,
+			allowNull: true
+		},
+		affectionSoftened: {
+			type: DataTypes.BOOLEAN,
 			allowNull: true
 		},
 		turn: {

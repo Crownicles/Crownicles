@@ -54,6 +54,23 @@ describe("formatFighterAffection", () => {
 		}, FIGHT_AFFECTION_PERSPECTIVES.FIGHTER, "fr")).toContain("son arme l'en protège");
 	});
 
+	it("tells the weapon softening the affection, before the background effects it softened", () => {
+		const softenedFever: FighterAffectionEffects = {
+			affectionId: "feverish",
+			startingState: {
+				alterationId: "confused", outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+			},
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: 0.75
+			}],
+			softenedBy: "frozenDamage1"
+		};
+
+		expect(formatFighterAffection(softenedFever, FIGHT_AFFECTION_PERSPECTIVES.FIGHTER, "fr"))
+			.toBe(`${CrowniclesIcons.effects.feverish} **Fiévreux** : commence le combat confus, son Aspect de givre l'adoucit et soins reçus -25 %`);
+		expect(formatFighterAffection(softenedFever, FIGHT_AFFECTION_PERSPECTIVES.SELF, "fr")).toContain("votre Aspect de givre l'adoucit");
+	});
+
 	it("tells every background effect of an affection", () => {
 		expect(formatFighterAffection({
 			affectionId: "sick",

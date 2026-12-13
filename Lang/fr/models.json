@@ -2862,12 +2862,14 @@
       "fighter": {
         "startingStateSet": "commence le combat $t(models:fight_actions.{{alterationId}}.name)",
         "startingStateAvoided": "son $t(items:enchantments.{{enchantmentId}}) l'en protège",
-        "startingStateAvoidedByWeapon": "son arme l'en protège"
+        "startingStateAvoidedByWeapon": "son arme l'en protège",
+        "softened": "son $t(items:enchantments.{{enchantmentId}}) l'adoucit"
       },
       "self": {
         "startingStateSet": "vous commencerez le combat $t(models:fight_actions.{{alterationId}}.name)",
         "startingStateAvoided": "votre $t(items:enchantments.{{enchantmentId}}) vous en protège",
-        "startingStateAvoidedByWeapon": "votre arme vous en protège"
+        "startingStateAvoidedByWeapon": "votre arme vous en protège",
+        "softened": "votre $t(items:enchantments.{{enchantmentId}}) l'adoucit"
       },
       "backgroundEffects": {
         "damageTaken": "dégâts reçus {{operator}}{{amount, number}} %",

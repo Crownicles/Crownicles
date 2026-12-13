@@ -31,6 +31,10 @@ export async function setupKingGuardFightsTable(sequelize: Sequelize): Promise<v
 		type: DataTypes.TINYINT.UNSIGNED,
 		allowNull: true
 	});
+	await sequelize.getQueryInterface().addColumn("king_guard_fights_results", "affectionSoftened", {
+		type: DataTypes.BOOLEAN,
+		allowNull: true
+	});
 	initKingGuardResults(sequelize);
 }
 

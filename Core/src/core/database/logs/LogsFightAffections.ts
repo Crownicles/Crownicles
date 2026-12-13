@@ -22,7 +22,7 @@ const LOGGED_OUTCOMES: Record<FightStartingStateOutcome, LoggedFightStartingStat
 };
 
 /**
- * The affection of a fighter as logged with the fight, null in both columns without affection
+ * The affection of a fighter as logged with the fight, null in every column without affection
  */
 export type LoggedFighterAffection = {
 
@@ -30,6 +30,9 @@ export type LoggedFighterAffection = {
 	affectionId: number | null;
 
 	startingState: LoggedFightStartingState | null;
+
+	// Whether the weapon of the opposite element softened the background effects of the affection
+	affectionSoftened: boolean | null;
 };
 
 /**
@@ -46,12 +49,15 @@ export function toLoggedStartingState(affection: FighterAffectionEffects): Logge
 export type LoggedFightAffectionColumns = {
 	fightInitiatorAffectionId: number | null;
 	fightInitiatorStartingState: LoggedFightStartingState | null;
+	fightInitiatorAffectionSoftened: boolean | null;
 	player2AffectionId: number | null;
 	player2StartingState: LoggedFightStartingState | null;
+	player2AffectionSoftened: boolean | null;
 };
 
 /**
- * The affection of a fighter as logged with its fight: its id in the alterations table and the outcome of its starting state
+ * The affection of a fighter as logged with its fight: its id in the alterations table, the outcome of its starting state
+ * and whether the weapon softened its background effects
  * @param fighter
  */
 export async function getLoggedFighterAffection(fighter: Fighter): Promise<LoggedFighterAffection> {
@@ -59,7 +65,8 @@ export async function getLoggedFighterAffection(fighter: Fighter): Promise<Logge
 	if (!affection) {
 		return {
 			affectionId: null,
-			startingState: null
+			startingState: null,
+			affectionSoftened: null
 		};
 	}
 	const [loggedAlteration] = await LogsAlterations.findOrCreate({
@@ -67,7 +74,8 @@ export async function getLoggedFighterAffection(fighter: Fighter): Promise<Logge
 	});
 	return {
 		affectionId: loggedAlteration.id,
-		startingState: toLoggedStartingState(affection)
+		startingState: toLoggedStartingState(affection),
+		affectionSoftened: affection.softenedBy !== undefined
 	};
 }
 
@@ -82,8 +90,10 @@ export async function getLoggedFightAffectionColumns(fightInitiator: Fighter, pl
 	return {
 		fightInitiatorAffectionId: fightInitiatorAffection.affectionId,
 		fightInitiatorStartingState: fightInitiatorAffection.startingState,
+		fightInitiatorAffectionSoftened: fightInitiatorAffection.affectionSoftened,
 		player2AffectionId: player2Affection.affectionId,
-		player2StartingState: player2Affection.startingState
+		player2StartingState: player2Affection.startingState,
+		player2AffectionSoftened: player2Affection.affectionSoftened
 	};
 }
 
@@ -98,7 +108,9 @@ function fromLoggedStartingState(logged: LoggedFightStartingState | null): Fight
  */
 export function readLoggedFighterAffection(alterationNames: ReadonlyMap<number, string>, logged: LoggedFighterAffection): FighterAffectionEffects | undefined {
 	const affectionId = logged.affectionId === null ? undefined : alterationNames.get(logged.affectionId);
-	return affectionId ? rebuildFighterAffection(affectionId, fromLoggedStartingState(logged.startingState)) ?? undefined : undefined;
+	return affectionId
+		? rebuildFighterAffection(affectionId, fromLoggedStartingState(logged.startingState), logged.affectionSoftened === true) ?? undefined
+		: undefined;
 }
 
 /**

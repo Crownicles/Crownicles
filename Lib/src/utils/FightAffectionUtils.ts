@@ -1,4 +1,6 @@
-import { AffectionEffects } from "../types/AlterationTypes";
+import {
+	AffectionEffects, AffectionSoftening
+} from "../types/AlterationTypes";
 import { AlterationConstants } from "../constants/AlterationConstants";
 import {
 	FIGHT_BACKGROUND_EFFECTS,
@@ -31,6 +33,16 @@ export function getFightBackgroundEffects(effects: AffectionEffects): FightBackg
 			multiplier: multipliers[effect] ?? 1
 		}))
 		.filter(backgroundEffect => backgroundEffect.multiplier !== 1);
+}
+
+/**
+ * Whether the weapon softening of an affection changes its background effects in the fights: a better healing (the frost
+ * aspect brings the fever down). A smaller spread health loss only counts outside the fights, and the protection from
+ * the starting state is told by the starting state itself
+ * @param softening - The softening of the affection by the equipped weapon, null when the weapon does not soften it
+ */
+export function softensFightEffects(softening: AffectionSoftening | null): boolean {
+	return softening?.healingMultiplier !== undefined;
 }
 
 /**

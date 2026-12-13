@@ -5,14 +5,17 @@ import {
 	buildFightAffections, LOGGED_FIGHT_STARTING_STATES, readLoggedFighterAffection, toLoggedStartingState
 } from "../../../src/core/database/logs/LogsFightAffections";
 import {
-	FIGHT_STARTING_STATE_OUTCOMES, FighterAffectionEffects
+	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES, FighterAffectionEffects
 } from "../../../../Lib/src/types/FightAffection";
+import { AlterationConstants } from "../../../../Lib/src/constants/AlterationConstants";
+import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 
 const ALTERATION_NAMES = new Map([
 	[3, Effect.FREEZING.id],
-	[4, Effect.LOST.id]
+	[4, Effect.LOST.id],
+	[5, Effect.FEVERISH.id]
 ]);
 
 const FROZEN_SET: FighterAffectionEffects = {
@@ -41,19 +44,39 @@ describe("toLoggedStartingState", () => {
 describe("readLoggedFighterAffection", () => {
 	it("reads back the affection and the outcome of its starting state", () => {
 		expect(readLoggedFighterAffection(ALTERATION_NAMES, {
-			affectionId: 3, startingState: LOGGED_FIGHT_STARTING_STATES.SET
+			affectionId: 3, startingState: LOGGED_FIGHT_STARTING_STATES.SET, affectionSoftened: false
 		})).toEqual(FROZEN_SET);
+	});
+
+	it("reads back the heals the weapon softened, and the heals of the affection for the fights logged before", () => {
+		const softenedFever = {
+			affectionId: 5, startingState: LOGGED_FIGHT_STARTING_STATES.SET, affectionSoftened: true
+		};
+
+		expect(readLoggedFighterAffection(ALTERATION_NAMES, softenedFever)).toMatchObject({
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER
+			}],
+			softenedBy: ItemEnchantment.FROZEN_DAMAGE_1.id
+		});
+		expect(readLoggedFighterAffection(ALTERATION_NAMES, {
+			...softenedFever, affectionSoftened: null
+		})).toMatchObject({
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: AlterationConstants.SICK_HEALING_MULTIPLIER
+			}]
+		});
 	});
 
 	it("reads no affection for a fighter without one, an unknown id, or an affection doing nothing", () => {
 		expect(readLoggedFighterAffection(ALTERATION_NAMES, {
-			affectionId: null, startingState: null
+			affectionId: null, startingState: null, affectionSoftened: null
 		})).toBeUndefined();
 		expect(readLoggedFighterAffection(ALTERATION_NAMES, {
-			affectionId: 9, startingState: LOGGED_FIGHT_STARTING_STATES.SET
+			affectionId: 9, startingState: LOGGED_FIGHT_STARTING_STATES.SET, affectionSoftened: false
 		})).toBeUndefined();
 		expect(readLoggedFighterAffection(ALTERATION_NAMES, {
-			affectionId: 4, startingState: LOGGED_FIGHT_STARTING_STATES.NONE
+			affectionId: 4, startingState: LOGGED_FIGHT_STARTING_STATES.NONE, affectionSoftened: false
 		})).toBeUndefined();
 	});
 });

@@ -4,7 +4,9 @@ import {
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
-import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
+import {
+	ALTERATION_SLOTS, AlterationConstants
+} from "../../../../Lib/src/constants/AlterationConstants";
 import {
 	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES
 } from "../../../../Lib/src/types/FightAffection";
@@ -84,15 +86,7 @@ describe("resolveFighterAffection", () => {
 	});
 
 	it("does not protect an affection that lost the protection, even with the enchantment of the opposite element", () => {
-		const hypothermia = {
-			id: "hypothermia",
-			effects: {
-				fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.FROZEN },
-				softening: { enchantmentId: ItemEnchantment.BURNED_DAMAGE_1.id }
-			}
-		} as Effect;
-
-		expect(resolveFighterAffection(hypothermia, ItemEnchantment.BURNED_DAMAGE_1.id).startingState?.outcome).toBe(FIGHT_STARTING_STATE_OUTCOMES.SET);
+		expect(resolveFighterAffection(Effect.HYPOTHERMIA, ItemEnchantment.BURNED_DAMAGE_1.id).startingState?.outcome).toBe(FIGHT_STARTING_STATE_OUTCOMES.SET);
 	});
 
 	it("gives the background effects without starting state to a fragile or drunk fighter", () => {
@@ -106,6 +100,32 @@ describe("resolveFighterAffection", () => {
 			startingState: { alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING },
 			backgroundEffects: [{ effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN }]
 		});
+	});
+
+	it("lets a frost weapon bring the fever down in the fights: the heals are less reduced, the delirium stays", () => {
+		const frost = ItemEnchantment.FROZEN_DAMAGE_1.id;
+
+		expect(resolveFighterAffection(Effect.FEVERISH, frost)).toEqual({
+			affectionId: Effect.FEVERISH.id,
+			startingState: {
+				alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.CONFUSED, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+			},
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER
+			}],
+			softenedBy: frost
+		});
+		expect(resolveFighterAffection(Effect.FEVERISH, ItemEnchantment.BURNED_DAMAGE_1.id)).toMatchObject({
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: AlterationConstants.SICK_HEALING_MULTIPLIER
+			}]
+		});
+		expect(resolveFighterAffection(Effect.FEVERISH, ItemEnchantment.BURNED_DAMAGE_1.id).softenedBy).toBeUndefined();
+	});
+
+	it("tells no softening when the weapon only protects from the starting state or softens a loss outside the fights", () => {
+		expect(resolveFighterAffection(Effect.BURNING, ItemEnchantment.FROZEN_DAMAGE_1.id).softenedBy).toBeUndefined();
+		expect(resolveFighterAffection(Effect.FREEZING, ItemEnchantment.BURNED_DAMAGE_1.id).softenedBy).toBeUndefined();
 	});
 
 	it("only starts the fights with fight alterations the fights know", () => {
@@ -194,6 +214,21 @@ describe("rebuildFighterAffection", () => {
 				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: 0.5
 			}]
 		});
+	});
+
+	it("rebuilds the heals softened by the weapon when the logs tell it softened the affection", () => {
+		expect(rebuildFighterAffection(Effect.FEVERISH.id, FIGHT_STARTING_STATE_OUTCOMES.SET, true)).toMatchObject({
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: AlterationConstants.FEVERISH_SOFTENED_HEALING_MULTIPLIER
+			}],
+			softenedBy: ItemEnchantment.FROZEN_DAMAGE_1.id
+		});
+		expect(rebuildFighterAffection(Effect.FEVERISH.id, FIGHT_STARTING_STATE_OUTCOMES.SET)).toMatchObject({
+			backgroundEffects: [{
+				effect: FIGHT_BACKGROUND_EFFECTS.HEALING, multiplier: AlterationConstants.SICK_HEALING_MULTIPLIER
+			}]
+		});
+		expect(rebuildFighterAffection(Effect.SICK.id, null, true)?.softenedBy).toBeUndefined();
 	});
 
 	it("rebuilds no starting state the logs do not tell, and an avoided one without the enchantment the affection does not declare", () => {

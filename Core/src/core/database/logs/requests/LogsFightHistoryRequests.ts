@@ -94,11 +94,13 @@ export abstract class LogsFightHistoryRequests {
 	private static getPlayerFightAffections(fight: LogsFightsResults, isInitiator: boolean, alterationNames: AlterationNames): Pick<FightHistoryItem, "affections"> {
 		const initiatorAffection = readLoggedFighterAffection(alterationNames, {
 			affectionId: fight.fightInitiatorAffectionId,
-			startingState: fight.fightInitiatorStartingState
+			startingState: fight.fightInitiatorStartingState,
+			affectionSoftened: fight.fightInitiatorAffectionSoftened
 		});
 		const player2Affection = readLoggedFighterAffection(alterationNames, {
 			affectionId: fight.player2AffectionId,
-			startingState: fight.player2StartingState
+			startingState: fight.player2StartingState,
+			affectionSoftened: fight.player2AffectionSoftened
 		});
 		const affections = isInitiator ? buildFightAffections(initiatorAffection, player2Affection) : buildFightAffections(player2Affection, initiatorAffection);
 		return affections ? { affections } : {};
@@ -135,7 +137,8 @@ export abstract class LogsFightHistoryRequests {
 	private static buildKingGuardFightHistoryItem(fight: LogsKingGuardFightsResults, alterationNames: AlterationNames): KingGuardFightHistoryItem {
 		const affections = buildFightAffections(readLoggedFighterAffection(alterationNames, {
 			affectionId: fight.affectionId,
-			startingState: fight.startingState
+			startingState: fight.startingState,
+			affectionSoftened: fight.affectionSoftened
 		}));
 		return {
 			...affections ? { affections } : {},

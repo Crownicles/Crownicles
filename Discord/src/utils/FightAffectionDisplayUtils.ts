@@ -52,14 +52,17 @@ function formatBackgroundEffect(backgroundEffect: FightBackgroundEffect, lng: La
 }
 
 /**
- * What an affection does in a fight, on one line: its starting state, set or avoided, and its background effects
- * (« 🥵 Brûlé : son Aspect de givre l'en protège », « 🤪 Ivre : attaque +5 % et défense -30 % »)
+ * What an affection does in a fight, on one line: its starting state, set or avoided, the weapon softening it, and its
+ * background effects (« 🥵 Brûlé : son Aspect de givre l'en protège », « 🤧 Fiévreux : commence le combat confus, son
+ * Aspect de givre l'adoucit et soins reçus -25 % »)
  * @param affection
  * @param perspective
  * @param lng
  */
 export function formatFighterAffection(affection: FighterAffectionEffects, perspective: FightAffectionPerspective, lng: Language): string {
-	const { startingState } = affection;
+	const {
+		startingState, softenedBy
+	} = affection;
 	const effects = [
 		...startingState
 			? [
@@ -67,6 +70,14 @@ export function formatFighterAffection(affection: FighterAffectionEffects, persp
 					lng,
 					alterationId: startingState.alterationId,
 					enchantmentId: startingState.enchantmentId
+				})
+			]
+			: [],
+		...softenedBy
+			? [
+				i18n.t(`models:alterations.fight.${perspective}.softened`, {
+					lng,
+					enchantmentId: softenedBy
 				})
 			]
 			: [],
