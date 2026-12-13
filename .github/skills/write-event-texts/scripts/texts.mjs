@@ -82,6 +82,16 @@ const TEXT_RULES = [
 	},
 	{
 		level: "warnings",
+		test: text => [...text.matchAll(/(?<!\p{L})avant qu(?:e |')([^,.;:!?]*)/giu)].some(clause => !/(?:^|\s)(?:ne\s|n')/u.test(` ${clause[1]}`)),
+		message: "\"avant que\" without the expletive ne: the reviewers prefer it (avant que le fermier ne se retourne)"
+	},
+	{
+		level: "warnings",
+		test: text => /vous (?:prévien|cri|di|annonc|lanc|rappell)\p{L}* qu.on (?:l.a|lui a|les a|leur a) (?:averti|signalé|prévenu|parlé)/u.test(text),
+		message: "a character announces what he was told about the player (vous crie qu'on l'a averti de vos larcins): the narrator says it in passing and the character acts (averti de vos larcins, il vous crie de vous éloigner)"
+	},
+	{
+		level: "warnings",
 		test: text => /(?<!\p{L})(?:le|les|au|aux|du|des|deux|trois|quelques) compagnons?(?!\p{L})(?! d[e'])/iu.test(text),
 		message: "\"le compagnon\" alone: a companion belongs to someone (ses compagnons, l'un de ses compagnons); write l'homme, la femme or the name of the group (les Annonciateurs)"
 	},

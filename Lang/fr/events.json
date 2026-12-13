@@ -921,23 +921,23 @@
         "outcomes": {
           "0": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes pour quelques pièces. Vous les croquez en reprenant la route : elles sont sucrées et juteuses.",
           "1": "Le fermier ne veut pas toucher à sa récolte, mais il vous cède pour presque rien les pommes tombées dans l'herbe. Vous les dévorez sur la route sans les regarder de près. Plusieurs étaient pourries, et votre ventre vous le fait vite payer.",
-          "2": "Le fermier secoue la tête sans descendre de son échelle : toute sa récolte est déjà vendue. Vous reprenez la route les mains vides.",
+          "2": "Le fermier secoue la tête sans descendre de son échelle : toute sa récolte est déjà vendue, et il garde le reste pour son cidre. Vous reprenez la route les mains vides.",
           "3": "Le fermier n'a pas besoin de vos pièces, mais de bras. Vous peinez à soulever un panier plein, alors vous l'aidez un moment à remplir les suivants. Il vous laisse repartir avec autant de pommes que vous pouvez en porter. Vous en croquez plusieurs sur la route.",
           "4": "Le fermier n'a pas besoin de vos pièces, mais de bras. Vous portez ses plus lourds paniers jusqu'à sa charrette, au bout du verger, deux à la fois. Il vous paie comme un ouvrier, avec un sac de pommes en prime, que vous entamez aussitôt.",
-          "5": "Vous rejoignez le fermier, qui vous reconnaît en descendant de son échelle et vous prévient qu'on lui a signalé vos larcins. Il exige d'être payé d'avance et compte vos pièces deux fois, puis vous tend les pommes les plus abîmées de son panier. Vous les mangez quand même.",
+          "5": "Vous rejoignez le fermier, qui vous reconnaît en descendant de son échelle. Averti de vos larcins, il exige d'être payé d'avance et compte vos pièces deux fois, puis vous tend les pommes les plus abîmées de son panier. Vous les mangez quand même.",
           "6": "En voyant votre bourse rebondie, le fermier découvre que ses pommes sont les meilleures du Berceau, et leur prix aussi. Il vous vend un panier au prix fort, avec un pichet de son cidre. Vous croquez quelques pommes et videz le pichet au bord de la route.",
           "7": "Vous rejoignez le fermier, qui vous fait goûter une pomme : vous y reconnaissez une variété parfaite pour les tartes. Vous le lui dites, et il vous échange un panier entier contre votre meilleure recette.",
           "8": "Vous achetez un sac de pommes au fermier. Chaque fois que vous en croquez une, vous en offrez un morceau à votre familier, qui revient aussitôt en réclamer un autre.",
-          "9": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes. En passant devant le pommier, il décloue sa pancarte en pestant contre le voleur qui l'a semé. Vous croquez vos pommes sans dire un mot."
+          "9": "Vous rejoignez le fermier, qui descend de son échelle et vous vend un sac de pommes. En passant devant le pommier, il décloue sa pancarte en pestant contre le voleur qui l'a semé un jour. Vous croquez vos pommes sans dire un mot."
         }
       },
       "end": {
         "outcomes": {
           "0": "Vous restez un moment à contempler le pommier, l'eau à la bouche, puis reprenez la route sans vous décider.",
           "1": "Le fermier finit par remarquer votre air affamé. Il vous fait signe d'approcher et vous laisse remplir vos poches de pommes tombées, que vous croquez en repartant.",
-          "2": "Vous vous asseyez à l'ombre du pommier, contre la haie. Une pomme se détache et vous tombe sur la tête. Vous restez un moment étourdi. Aucune grande idée ne vous vient, seulement une bosse.",
+          "2": "Vous vous asseyez à l'ombre du pommier, contre la haie. Une pomme se détache et vous tombe sur la tête. Vous restez un moment étourdi et… aucune grande idée ne vous vient, seulement une bosse.",
           "3": "Vous vous allongez dans l'herbe, à l'ombre du pommier, et vous assoupissez au chant des grillons.",
-          "4": "Le fermier vous reconnaît et vous crie qu'on l'a averti de vos larcins. Il descend de son échelle et se plante devant son pommier, les bras croisés, jusqu'à ce que vous repreniez la route.",
+          "4": "Le fermier vous reconnaît et, averti de vos larcins, vous crie de vous éloigner de son verger. Il descend de son échelle et se plante devant son pommier, les bras croisés, jusqu'à ce que vous repreniez la route.",
           "5": "Pendant que vous rêvassez, votre familier grimpe dans le pommier et fait tomber quelques pommes sur les pierres du bas-côté. Le fermier accourt et vous fait ramasser les fruits, puis payer ceux qui se sont fendus.",
           "6": "Pendant que vous hésitez, le fermier descend de son échelle et décloue sa pancarte : elle fait fuir ses clients plus sûrement que les voleurs. Il la jette dans sa charrette et remonte cueillir."
         }
@@ -945,9 +945,9 @@
       "skip": {
         "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Vous résistez à l'envie et reprenez la grande route, avec un dernier regard pour les pommes.",
+          "0": "Vous résistez à l'envie et reprenez la grande route, avec un dernier regard pour ces belles pommes rouges.",
           "1": "Une pomme tombée des branches qui débordent a roulé jusqu'à vos pieds. Vous la ramassez sans vous arrêter et la croquez en marchant.",
-          "2": "En longeant la haie, vous dérangez les guêpes qui se gavent des pommes tombées. L'une d'elles vous pique au cou, et vous pressez le pas en vous frottant la nuque.",
+          "2": "En longeant la haie, vous dérangez des guêpes qui se gavaient des pommes tombées. L'une d'elles vous pique au cou, et vous pressez le pas en vous frottant la nuque.",
           "3": "Votre familier, lui, ne passe pas son chemin : il s'arrête sous les branches qui débordent sur la route et croque les pommes tombées à ses pieds. Le temps qu'il réponde à vos appels, le fermier vous a vus, et il éclate de rire."
         }
       },
@@ -955,14 +955,14 @@
         "text": "Voler des pommes.",
         "outcomes": {
           "0": "Vous enjambez la haie pendant que le fermier vous tourne le dos, et remplissez votre sac de pommes. Sur la grande route, vous en revendez la plupart à des voyageurs, pour une poignée de pièces.",
-          "1": "Vous vous glissez sous le pommier, à l'abri de la haie, et croquez pomme sur pomme. Repu, vous regagnez la route avant que le fermier se retourne.",
-          "2": "Pour ne pas vous faire remarquer, vous ramassez une pomme tombée dans l'herbe. Elle est si acide que vous videz le pichet de cidre posé près du casse-croûte du fermier. La route se met bientôt à tanguer.",
-          "3": "Le fermier se retourne au moment où vous cueillez votre première pomme. Vous peinez à repasser la haie : il descend de son échelle et vous attrape par le col avant que vous soyez de l'autre côté. Il vous donne un coup à la tête et vous renvoie sur la route, étourdi.",
-          "4": "Vous avez les bras chargés de pommes quand le fermier se retourne. Vous repassez la haie à temps, mais le fermier, plus rapide que vous ne pensiez, vous rattrape sur la route. Pour éviter les coups, vous lui rendez ses pommes. Vous discutez un moment avant de payer le dédommagement qu'il exige.",
+          "1": "Vous vous glissez sous le pommier, à l'abri de la haie, et croquez pomme sur pomme. Repu, vous regagnez la route avant que le fermier ne se retourne.",
+          "2": "Pour ne pas vous faire remarquer, vous ramassez une pomme tombée dans l'herbe. Elle est si acide que vous videz le pichet de cidre posé près du casse-croûte du fermier pour faire passer le goût. La route se met bientôt à tanguer.",
+          "3": "Le fermier se retourne au moment où vous cueillez votre première pomme. Vous n'atteignez même pas la haie : il descend de son échelle et vous attrape par le col. Il vous donne un coup à la tête et vous renvoie sur la route, étourdi.",
+          "4": "Vous avez les bras chargés de pommes quand le fermier se retourne. Vous repassez la haie à temps, mais le fermier, plus rapide que vous ne pensiez, vous rattrape sur la route. Pour éviter les coups, vous lui rendez ses pommes et rajoutez quelques pièces.",
           "5": "Le fermier se retourne et crie au voleur, mais vous avez déjà franchi la haie, les poches pleines. Le temps qu'il descende de son échelle, vous êtes loin sur la grande route, à croquer votre butin.",
-          "6": "Vous enjambez la haie sous la pancarte. Au premier bruissement des feuilles, le fermier se retourne. Il descend en hâte de son échelle et vous lance des pommes pourries ramassées dans l'herbe. Elles éclatent derrière vous sur la grande route.",
-          "7": "Votre familier grimpe dans le pommier et fait tomber quelques pommes dans l'herbe du verger. Vous les ramassez et attendez que votre familier redescende. Vous filez avant que le fermier se retourne et croquez les pommes sur la route.",
-          "8": "Vous tirez une grosse branche vers vous pour atteindre les plus belles pommes, mais vous y mettez trop de force : elle se brise dans un craquement. Le fermier accourt, furieux. Il vous fait ramasser les fruits éparpillés, puis vous payez la branche au prix fort."
+          "6": "Comme vous l'avez déjà fait, vous enjambez la haie, sous la pancarte. Au premier bruissement des feuilles, le fermier se retourne. Il descend en hâte de son échelle et vous lance des pommes pourries ramassées dans l'herbe. Elles éclatent derrière vous sur la grande route.",
+          "7": "Votre familier grimpe dans le pommier et fait tomber quelques pommes dans l'herbe du verger. Vous les ramassez et attendez que votre familier redescende. Vous filez avant que le fermier ne se retourne et croquez les pommes sur la route.",
+          "8": "Vous tirez une grosse branche vers vous pour atteindre les plus belles pommes, mais vous y mettez trop de force : elle se brise dans un craquement. Le fermier accourt, furieux. Il vous fait ramasser les fruits éparpillés, puis vous payez la casse au prix fort."
         }
       }
     }
@@ -1142,7 +1142,7 @@
         "fights": {
           "6": {
             "won": "Le brigand renonce à se battre. Il jette quelques pièces à vos pieds pour que vous le laissiez partir, et s'éloigne en se tenant le flanc.",
-            "lost": "Le brigand vous envoie rouler entre les corps, se sert dans votre bourse et file vers les collines avant que les mercenaires interviennent."
+            "lost": "Le brigand vous envoie rouler entre les corps, se sert dans votre bourse et file vers les collines avant que les mercenaires n'interviennent."
           },
           "7": {
             "won": "Le chef des brigands bat en retraite. Dans la besace qu'il laisse derrière lui, vous trouvez des pièces et un objet.",
