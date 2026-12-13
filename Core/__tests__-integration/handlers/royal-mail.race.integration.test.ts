@@ -11,6 +11,8 @@ import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket
 import { OnboardingConstants } from "../../../Lib/src/constants/OnboardingConstants";
 
 type RoyalMailModule = typeof import("../../src/core/onboarding/RoyalMail");
+type RoyalLetterNotificationsModule = typeof import("../../src/core/onboarding/RoyalLetterNotifications");
+type PacketUtilsModule = typeof import("../../src/core/utils/PacketUtils");
 type CampaignModule = typeof import("../../src/core/missions/Campaign");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -22,6 +24,8 @@ describe("royal mail", () => {
 	let Player: ModelStatic<PlayerType>;
 	let PlayerMissionsInfo: ModelStatic<PlayerMissionsInfoType>;
 	let deliverRoyalLetter: RoyalMailModule["deliverRoyalLetter"];
+	let processDueRoyalLetterNotifications: RoyalLetterNotificationsModule["processDueRoyalLetterNotifications"];
+	let packetUtils: PacketUtilsModule["PacketUtils"];
 
 	beforeAll(async () => {
 		env = await setupCoreForTests("royalmail");
@@ -29,6 +33,9 @@ describe("royal mail", () => {
 		Player = models.Player as ModelStatic<PlayerType>;
 		PlayerMissionsInfo = models.PlayerMissionsInfo as ModelStatic<PlayerMissionsInfoType>;
 		deliverRoyalLetter = loadProductionModule<RoyalMailModule>("core/onboarding/RoyalMail").deliverRoyalLetter;
+		processDueRoyalLetterNotifications = loadProductionModule<RoyalLetterNotificationsModule>("core/onboarding/RoyalLetterNotifications")
+			.processDueRoyalLetterNotifications;
+		packetUtils = loadProductionModule<PacketUtilsModule>("core/utils/PacketUtils").PacketUtils;
 	});
 
 	afterAll(async () => {
@@ -148,5 +155,29 @@ describe("royal mail", () => {
 		await deliverRoyalLetter(veteran, response);
 		expect(letters([response])).toBe(0);
 		expect((await PlayerMissionsInfo.findByPk(veteran.id))!.lastRoyalLetterAt).toBeNull();
+	});
+
+	it("announces each letter once when it is due, and never to a banned newcomer", async () => {
+		const player = await newcomer(new Date(Date.now() - DAY_MS));
+		const banned = await newcomer(new Date(Date.now() - DAY_MS));
+		await Player.update({ banned: true }, { where: { id: banned.id } });
+		const sendNotifications = vi.spyOn(packetUtils, "sendNotifications").mockImplementation(() => undefined);
+		try {
+			await processDueRoyalLetterNotifications();
+			await processDueRoyalLetterNotifications();
+			expect(sendNotifications).toHaveBeenCalledTimes(1);
+			expect(sendNotifications.mock.calls[0][0].map(packet => packet.keycloakId)).toEqual([player.keycloakId]);
+
+			// Reading the first letter starts the delay of the second one, announced only once it is due
+			await deliverRoyalLetter((await Player.findByPk(player.id))!, []);
+			await processDueRoyalLetterNotifications();
+			expect(sendNotifications).toHaveBeenCalledTimes(1);
+			await processDueRoyalLetterNotifications(new Date(Date.now() + DAY_MS));
+			expect(sendNotifications).toHaveBeenCalledTimes(2);
+			expect((await PlayerMissionsInfo.findByPk(player.id))!.royalLettersNotified).toBe(2);
+		}
+		finally {
+			sendNotifications.mockRestore();
+		}
 	});
 });

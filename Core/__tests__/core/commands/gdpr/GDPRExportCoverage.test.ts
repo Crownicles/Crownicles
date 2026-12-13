@@ -354,6 +354,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"campaignBlob",
 		"royalLettersReceived",
 		"lastRoyalLetterAt",
+		"royalLettersNotified",
 		"updatedAt",
 		"createdAt"
 	],
