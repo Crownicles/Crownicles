@@ -1,0 +1,51 @@
+{
+  "possibilities": {
+    "strikeFirst": {
+      "outcomes": {
+        "0": {
+          "bonusExperience": 20,
+          "forceStayInCity": true
+        },
+        "1": {
+          "bonusExperience": 20,
+          "forceStayInCity": true
+        }
+      }
+    },
+    "holdGuard": {
+      "outcomes": {
+        "0": {
+          "bonusExperience": 20,
+          "forceStayInCity": true
+        },
+        "1": {
+          "bonusExperience": 20,
+          "forceStayInCity": true
+        }
+      }
+    },
+    "dodge": {
+      "outcomes": {
+        "0": {
+          "bonusExperience": 20,
+          "forceStayInCity": true
+        },
+        "1": {
+          "bonusExperience": 20,
+          "forceStayInCity": true
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "forceLeaveCity": true
+        },
+        "1": {
+          "forceLeaveCity": true
+        }
+      }
+    }
+  },
+  "triggers": []
+}

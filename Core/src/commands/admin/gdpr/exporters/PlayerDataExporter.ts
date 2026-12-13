@@ -132,6 +132,9 @@ async function exportMissionData(
 				dailyMissionBlob: missionsInfo.dailyMissionBlob?.toString("base64"),
 				campaignProgression: missionsInfo.campaignProgression,
 				campaignBlob: missionsInfo.campaignBlob,
+				royalLettersReceived: missionsInfo.royalLettersReceived,
+				lastRoyalLetterAt: missionsInfo.lastRoyalLetterAt,
+				royalLettersNotified: missionsInfo.royalLettersNotified,
 				createdAt: missionsInfo.createdAt,
 				updatedAt: missionsInfo.updatedAt
 			}

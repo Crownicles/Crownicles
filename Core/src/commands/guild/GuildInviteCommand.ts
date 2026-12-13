@@ -39,6 +39,9 @@ import { GuildRole } from "../../../../Lib/src/types/GuildRole";
 import {
 	Locked, LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
+import { notifyQuestStepCompleted } from "../../core/quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 
 export default class GuildInviteCommand {
 	@commandRequires(CommandGuildInvitePacketReq, {
@@ -177,6 +180,8 @@ async function applyLockedAcceptInvitation(
 		guild.save()
 	]);
 
+	// Read before logging the join, which is not awaited
+	const firstGuild = !await LogsQuestRequests.hasEverBeenInAGuild(invited.keycloakId);
 	LogsDatabase.logGuildJoin(guild, invited.keycloakId, invitingPlayer.keycloakId)
 		.then();
 	await MissionsController.update(invited, response, { missionId: "joinGuild" });
@@ -185,6 +190,12 @@ async function applyLockedAcceptInvitation(
 		count: guild.level,
 		set: true
 	});
+	if (firstGuild) {
+		await notifyQuestStepCompleted(response, invited, {
+			questId: QUEST_IDS.SEALED_LETTER,
+			stepId: "joinGuild"
+		});
+	}
 
 	response.push(makePacket(CommandGuildInviteAcceptPacketRes, {
 		guildName: guild.name,

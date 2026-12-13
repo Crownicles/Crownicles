@@ -12,6 +12,7 @@ import { PlayerDeathPacket } from "./events/PlayerDeathPacket";
 import { PlayerLeavePveIslandPacket } from "./events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "./events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "./events/PlayerReceivePetPacket";
+import { RoyalLetterPacket } from "./events/RoyalLetterPacket";
 import { QuestUpdatedPacket } from "./events/QuestUpdatedPacket";
 
 
@@ -68,7 +69,8 @@ export const NOTIFICATION_PACKET_NAMES: ReadonlySet<string> = new Set([
 	PlayerLeavePveIslandPacket.name,
 	PlayerLevelUpPacket.name,
 	PlayerReceivePetPacket.name,
-	QuestUpdatedPacket.name
+	QuestUpdatedPacket.name,
+	RoyalLetterPacket.name
 ]);
 
 export abstract class AsyncPacketSender {

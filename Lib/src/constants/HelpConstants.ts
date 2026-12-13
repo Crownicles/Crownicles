@@ -5,6 +5,8 @@ import {
 export abstract class HelpConstants {
 	static readonly HELP_INVITE_LINK = "https://discord.gg/USnCxg4";
 
+	static readonly GUIDE_URL = "https://guide.crownicles.com/";
+
 	static readonly HELP_DM_COOLDOWN_TIME = minutesToMilliseconds(asMinutes(5));
 
 	static readonly COMMAND_SEPARATOR_FOR_GENERAL_DESCRIPTION = " • ";

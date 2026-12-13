@@ -605,8 +605,6 @@
         "description": "This command allows you to get an invitation link to join the support server!"
       }
     },
-    "forMoreHelp": "{emote:messages.item} For more help: ",
-    "forMoreHelpValue": "You can visit the bot's [wiki](https://guide.crownicles.com/)!",
     "dmNoticeTitle": "{emote:other.incoming} Play Crownicles",
     "dmNoticeValue": "Crownicles is played exclusively on Discord servers. To use the commands above, join a server where the bot is present or the game's official server: {{inviteLink}}",
     "guildCommands": "{emote:guild.icon} Guild:",

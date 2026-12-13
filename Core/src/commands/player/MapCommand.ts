@@ -15,6 +15,36 @@ import { Maps } from "../../core/maps/Maps";
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import { MissionsController } from "../../core/missions/MissionsController";
 
+type MapImage = {
+	name: string;
+	fallback?: string;
+	forced: boolean;
+};
+
+function destinationImage(destination: MapLocation, language: Language): MapImage {
+	return {
+		name: `${language}_${destination.id}_`,
+		fallback: `en_${destination.id}_`,
+		forced: false
+	};
+}
+
+/**
+ * Picture of the road the player travels on, named after its two ends in increasing order
+ */
+function roadImage(departure: MapLocation, destination: MapLocation, language: Language): MapImage {
+	// The roads leaving the king's castle have no picture of their own: show the city the newcomer is heading to
+	if (departure.id === MapConstants.LOCATIONS_IDS.RECEPTION_ROOM) {
+		return destinationImage(destination, language);
+	}
+	const [firstEnd, secondEnd] = destination.id < departure.id ? [destination.id, departure.id] : [departure.id, destination.id];
+	return {
+		name: `${language}_${firstEnd}_${secondEnd}_`,
+		fallback: `en_${firstEnd}_${secondEnd}_`,
+		forced: false
+	};
+}
+
 /**
  * Get the map information for the player
  * @param player
@@ -22,20 +52,12 @@ import { MissionsController } from "../../core/missions/MissionsController";
  * @param hasArrived
  * @param language
  */
-function getMapInformation(player: Player, destination: MapLocation, hasArrived: boolean, language: Language): {
-	name: string;
-	fallback?: string;
-	forced: boolean;
-} {
+function getMapInformation(player: Player, destination: MapLocation, hasArrived: boolean, language: Language): MapImage {
 	const mapLink = MapLinkDataController.instance.getById(player.mapLinkId);
-	const departure = player.getPreviousMap()!;
+	const departure = player.getPreviousMap();
 
-	if (!mapLink) {
-		return {
-			name: `${language}_${destination.id}_`,
-			fallback: `en_${destination.id}_`,
-			forced: false
-		};
+	if (!mapLink || !departure) {
+		return destinationImage(destination, language);
 	}
 
 	if (!hasArrived && mapLink.forcedImage) {
@@ -56,19 +78,7 @@ function getMapInformation(player: Player, destination: MapLocation, hasArrived:
 		};
 	}
 
-	if (destination.id < departure.id) {
-		return {
-			name: `${language}_${destination.id}_${departure.id}_`,
-			fallback: `en_${destination.id}_${departure.id}_`,
-			forced: false
-		};
-	}
-
-	return {
-		name: `${language}_${departure.id}_${destination.id}_`,
-		fallback: `en_${departure.id}_${destination.id}_`,
-		forced: false
-	};
+	return roadImage(departure, destination, language);
 }
 
 export class MapCommand {

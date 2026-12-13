@@ -171,6 +171,8 @@ import {
 	handleApartmentBuyReaction,
 	handleApartmentClaimRentReaction
 } from "../../core/report/ReportCityNotaryService";
+import { deliverRoyalLetter } from "../../core/onboarding/RoyalMail";
+import { hidesTokenOffer } from "../../core/onboarding/OnboardingTokens";
 
 /**
  * Handle the case where the player is stationary inside a city.
@@ -277,6 +279,7 @@ export default class ReportCommand {
 		BlockingUtils.blockPlayer(player.keycloakId, BlockingConstants.REASONS.REPORT_COMMAND, Constants.MESSAGES.COLLECTOR_TIME * 3); // MaxTime here is to prevent any accident permanent blocking
 
 		await MissionsController.update(player, response, { missionId: "commandReport" });
+		await deliverRoyalLetter(player, response);
 
 		const currentDate = new Date();
 
@@ -318,7 +321,8 @@ export default class ReportCommand {
 		const validation = validateUseTokensRequest(player, player.effectId, timeData.effectRemainingTime);
 
 		if (!validation.valid) {
-			if (validation.reason === USE_TOKENS_VALIDATION_REASONS.INSUFFICIENT_TOKENS) {
+			const insufficient = validation.reason === USE_TOKENS_VALIDATION_REASONS.INSUFFICIENT_TOKENS;
+			if (insufficient && !hidesTokenOffer(player, false)) {
 				await openTokenMerchant(player, context, response);
 			}
 			return;

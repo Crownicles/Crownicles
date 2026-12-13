@@ -203,7 +203,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test claimscore <score> [discordId]` | claim | Associe un joueur (par score) à votre keycloakId, ou au keycloakId de l'utilisateur Discord spécifié. |
 | `/test clearbadges` |  | Supprime tous les badges du joueur testeur. Utile pour tester les mécaniques d'obtention de badges et repartir à zéro |
 | `/test cookinglevel <niveau>` | cooklvl | Définit le niveau de cuisine du joueur testeur et débloque les recettes associées. |
-| `/test destroyplayer` | destroy | Détruit la session actuelle du joueur. Il sera requis de réaliser /report ou /test skiptuto pour continuer les tests nécessitant un joueur initialisé |
+| `/test destroyplayer` | destroy | Détruit la session actuelle du joueur et détache son historique des logs (quêtes, events déjà joués, premières rencontres), pour repartir comme un nouveau joueur. Il sera requis de réaliser /report ou /test skiptuto pour continuer les tests nécessitant un joueur initialisé |
 | `/test experience <experience>` | xp | Définit l'expérience du joueur testeur. |
 | `/test exportPlayers <pattern>` |  | Exporte les joueurs dont le keycloakId correspond au pattern (supporte les wildcards %), leurs pets et inventaires dans un fichier JSON. |
 | `/test generatePlayers <level> [playersPerClass] [fixedItems] [generatePets] [petId]` |  | Génère un ensemble de joueurs dans la base de données pour chaque classe disponible au niveau donné. |

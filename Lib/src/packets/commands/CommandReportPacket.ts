@@ -10,6 +10,7 @@ import {
 	GuildBuilding, GuildDomainError
 } from "../../constants/GuildDomainConstants";
 import { ItemSlot } from "../../types/ItemSlot";
+import { OnboardingMissionId } from "../../constants/OnboardingConstants";
 import { CookingOutputTypeValue } from "../../constants/CookingConstants";
 import { PlantId } from "../../constants/PlantConstants";
 import {
@@ -94,6 +95,9 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 	};
 
 	isInCity!: boolean;
+
+	/** The tutorial mission the player is on, so that the advice of the report tells how to do it */
+	onboardingMission?: OnboardingMissionId;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

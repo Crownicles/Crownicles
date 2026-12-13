@@ -46,6 +46,8 @@ export type TestPlayer = {
 	save: ReturnType<typeof vi.fn>;
 	getMaxHealth: ReturnType<typeof vi.fn>;
 	getMaxStatsValue: ReturnType<typeof vi.fn>;
+	getPreviousMapId: ReturnType<typeof vi.fn>;
+	getDestinationId: ReturnType<typeof vi.fn>;
 };
 
 type NumericField = "money" | "health" | "experience" | "score" | "rage" | "tokens";
@@ -74,6 +76,8 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 		player[field] += parameters.amount;
 		return Promise.resolve(player);
 	});
+	player.getPreviousMapId ??= vi.fn(() => null);
+	player.getDestinationId ??= vi.fn(() => null);
 	player.addMoney = mutate("money");
 	player.addHealth = mutate("health");
 	player.addExperience = mutate("experience");

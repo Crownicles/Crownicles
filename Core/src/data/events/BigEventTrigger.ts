@@ -2,6 +2,8 @@ import Player from "../../core/database/game/models/Player";
 import { LogsReadRequests } from "../../core/database/logs/LogsReadRequests";
 import { BigEvent } from "../BigEvent";
 import { getWeekNumber } from "../../../../Lib/src/utils/TimeUtils";
+import { QuestId } from "../../../../Lib/src/constants/QuestConstants";
+import { getQuestProgress } from "../../core/quests/Quests";
 
 const dateFunctions: {
 	[Property in keyof DateFormat]: (date: Date) => number
@@ -62,6 +64,17 @@ async function verifyOncePer(bigEvent: BigEvent, trigger: BigEventTrigger, playe
 }
 
 /**
+ * Whether the player reached the progress the trigger asks in a quest, read last as it is the slowest check
+ */
+async function verifyQuestSteps(trigger: BigEventTrigger, player: Player): Promise<boolean> {
+	if (!trigger.questSteps) {
+		return true;
+	}
+	const stepsDone = await getQuestProgress(player, trigger.questSteps.questId);
+	return stepsDone >= (trigger.questSteps.min ?? 0) && stepsDone <= (trigger.questSteps.max ?? Number.MAX_SAFE_INTEGER);
+}
+
+/**
  * Verify whether a big event trigger is verified
  * @param bigEvent The big event
  * @param mapId The map id
@@ -69,11 +82,21 @@ async function verifyOncePer(bigEvent: BigEvent, trigger: BigEventTrigger, playe
  * @param trigger The big event trigger object
  */
 export async function verifyTrigger(bigEvent: BigEvent, trigger: BigEventTrigger, mapId: number, player: Player): Promise<boolean> {
-	return (trigger.mapId ? mapId === trigger.mapId : true)
-		&& (trigger.level ? player.level > trigger.level : true)
-		&& verifyTriggerDate(trigger)
-		&& (trigger.mapAttributes ? trigger.mapAttributes.includes(player.getDestination()!.attribute) : true)
-		&& await verifyOncePer(bigEvent, trigger, player);
+	// Checked in this order, the cheapest first, and stopped at the first one that fails
+	const checks: (() => boolean | Promise<boolean>)[] = [
+		(): boolean => !trigger.mapId || mapId === trigger.mapId,
+		(): boolean => !trigger.level || player.level > trigger.level,
+		(): boolean => verifyTriggerDate(trigger),
+		(): boolean => !trigger.mapAttributes || trigger.mapAttributes.includes(player.getDestination()?.attribute ?? ""),
+		(): Promise<boolean> => verifyOncePer(bigEvent, trigger, player),
+		(): Promise<boolean> => verifyQuestSteps(trigger, player)
+	];
+	for (const check of checks) {
+		if (!await check()) {
+			return false;
+		}
+	}
+	return true;
 }
 
 type DatePart = {
@@ -100,4 +123,14 @@ export interface BigEventTrigger {
 	date?: DateFormat;
 	oncePer?: "year" | "month" | "week" | "day";
 	mapAttributes?: string[];
+
+	/**
+	 * Steps of a quest the player must have completed, counted like the quest progress: an event of a quest's story
+	 * waits for the steps before it and is not played again once its own step is done
+	 */
+	questSteps?: {
+		questId: QuestId;
+		min?: number;
+		max?: number;
+	};
 }

@@ -131,24 +131,38 @@ async function buyTokens(
 }
 
 /**
- * Gift free tokens to a broke player with no tokens, at most once per week.
+ * A player with no tokens and little money is gifted tokens rather than offered to buy them
+ */
+function needsCharity(player: Player): boolean {
+	return player.tokens === 0 && player.money < TokensConstants.MERCHANT_CHARITY_MONEY_THRESHOLD;
+}
+
+/**
+ * Gift free tokens to an eligible player, at most once per week.
  *
  * Concurrency: the check-then-grant sequence runs inside `withLockedPlayerAndMissions`
- * so two concurrent calls for the same player are serialized. The weekly
- * dedup is read from and written to the logs database (as a
+ * so two concurrent calls for the same player are serialized. The eligibility is checked
+ * again on the locked player, since tokens or money may have come in since it was first read.
+ * The weekly dedup is read from and written to the logs database (as a
  * `ShopItemType.TOKEN_CHARITY` buyout), mirroring how the token buyout
  * daily/weekly limits are enforced. The log write happens inside the lock
  * so a following (serialized) call observes the already-granted charity.
+ * @returns Whether the charity answered the player; false when the player is no longer eligible
  */
 async function giveCharity(
 	player: Player,
-	response: CrowniclesPacket[]
-): Promise<void> {
-	await withLockedPlayerAndMissions(player.id, async lockedPlayer => {
+	response: CrowniclesPacket[],
+	isEligible: (lockedPlayer: Player) => boolean
+): Promise<boolean> {
+	return await withLockedPlayerAndMissions(player.id, async lockedPlayer => {
+		if (!isEligible(lockedPlayer)) {
+			return false;
+		}
+
 		const charityReceivedThisWeek = await LogsReadRequests.getTokenCharityCountReceivedByPlayerThisWeek(lockedPlayer.keycloakId);
 		if (charityReceivedThisWeek > 0) {
 			response.push(makePacket(CommandReportTokenMerchantCharityAlreadyUsedRes, {}));
-			return;
+			return true;
 		}
 
 		await lockedPlayer.addTokens({
@@ -161,7 +175,19 @@ async function giveCharity(
 		await crowniclesInstance?.logsDatabase.logClassicalShopBuyout(lockedPlayer.keycloakId, ShopItemType.TOKEN_CHARITY, TokensConstants.MERCHANT_CHARITY_AMOUNT);
 
 		response.push(makePacket(CommandReportTokenMerchantCharityRes, { amount: TokensConstants.MERCHANT_CHARITY_AMOUNT }));
+		return true;
 	});
+}
+
+/**
+ * Gift the weekly charity to a player with no tokens and little money who did not receive it this week
+ * @returns Whether the charity answered the player
+ */
+async function tryWeeklyCharity(player: Player, response: CrowniclesPacket[]): Promise<boolean> {
+	if (!needsCharity(player) || await LogsReadRequests.getTokenCharityCountReceivedByPlayerThisWeek(player.keycloakId) > 0) {
+		return false;
+	}
+	return await giveCharity(player, response, needsCharity);
 }
 
 /**
@@ -207,14 +233,19 @@ function createTokenMerchantCollector(
 
 /**
  * Entry point: an eligible player tried to advance with tokens but lacks
- * enough of them. Offer the token merchant, or — when the player has no
- * tokens and cannot even afford one — gift a few tokens once per week.
+ * enough of them. A player with no tokens and little money is gifted a few
+ * tokens once per week; otherwise the merchant offers what can be bought.
+ * The offer may rest on a stale balance: the purchase checks it again under the lock.
  */
 export async function openTokenMerchant(
 	player: Player,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
+	if (await tryWeeklyCharity(player, response)) {
+		return;
+	}
+
 	const { maxTokensToAdd } = await computeAllowance(player);
 	const amounts = buildPurchasableAmounts(player, maxTokensToAdd);
 
@@ -231,8 +262,7 @@ export async function openTokenMerchant(
 	}
 
 	// The player simply cannot afford a single token
-	if (player.tokens === 0) {
-		await giveCharity(player, response);
+	if (player.tokens === 0 && await giveCharity(player, response, lockedPlayer => lockedPlayer.tokens === 0)) {
 		return;
 	}
 

@@ -23,6 +23,7 @@ import { TravelTime } from "../maps/TravelTime";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import Player from "../database/game/models/Player";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { reportExperience } from "../onboarding/OnboardingExperience";
 
 const PENALTY_TYPES: SmallEventLimogesPenaltyType[] = [
 	SmallEventLimogesPenaltyType.HEALTH,
@@ -66,7 +67,7 @@ async function applyFavorableOutcome(
 	response: CrowniclesPacket[],
 	properties: LimogesProperties
 ): Promise<Required<SmallEventLimogesPacket>["reward"]> {
-	const experience = RandomUtils.rangedInt(properties.reward.experience);
+	const experience = reportExperience(player, RandomUtils.rangedInt(properties.reward.experience));
 	const score = RandomUtils.rangedInt(properties.reward.score);
 	await player.addExperience({
 		amount: experience,

@@ -52,6 +52,9 @@ import {
 	calculateMoneyReward, calculateScoreReward, FightInitiatorInformation, getGameResultFromFight, handlePostFightPetLove
 } from "./FightRewards";
 import { startKingGuardFight } from "./KingGuardFightCommand";
+import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
+import { notifyQuestStepCompleted } from "../../core/quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 
 /*
  * Map to store the cooldowns of players who have been defenders in ranked fights
@@ -220,6 +223,24 @@ async function fightEndCallback(fight: FightController, response: CrowniclesPack
 		winnerKeycloakId,
 		petLoveChange
 	}));
+
+	await notifyFirstRankedFightWin(fightLogId, gameResults.initiatorResult, initiatorPlayer, response);
+}
+
+/**
+ * The first ranked fight a player starts and wins completes a step of the sealed letter quest.
+ * The fight is already logged, so the count includes it
+ */
+async function notifyFirstRankedFightWin(fightLogId: number | null, initiatorResult: EloGameResult, initiatorPlayer: Player, response: CrowniclesPacket[]): Promise<void> {
+	if (fightLogId === null || initiatorResult !== EloGameResult.WIN) {
+		return;
+	}
+	if (await LogsQuestRequests.countInitiatedRankedFightWins(initiatorPlayer.keycloakId) === 1) {
+		await notifyQuestStepCompleted(response, initiatorPlayer, {
+			questId: QUEST_IDS.SEALED_LETTER,
+			stepId: "winPvp"
+		});
+	}
 }
 
 /**

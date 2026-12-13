@@ -1114,13 +1114,22 @@ export const CrowniclesIcons: {
 			search: "🔍"
 		},
 		60: {
-			end: { 0: "📜" },
-			start: "📖"
+			end: {
+				0: "🖼️",
+				1: "🤔"
+			},
+			takeArmor: "🛡️",
+			takePet: "🐾",
+			takeWeapon: "⚔️"
 		},
 		61: {
-			end: { 0: "ℹ️" },
-			follow: "🚶",
-			observe: "👀"
+			end: {
+				0: "😶",
+				1: "📜"
+			},
+			giveName: "🗣️",
+			insist: "✋",
+			turnBack: "↩️"
 		},
 		62: {
 			deny: "✖️",
@@ -1641,6 +1650,24 @@ export const CrowniclesIcons: {
 			fire: "🔥",
 			ration: "🍖",
 			river: "🌊"
+		},
+		95: {
+			dodge: "💨",
+			end: {
+				0: "🚶",
+				1: "😶"
+			},
+			holdGuard: "🛡️",
+			strikeFirst: "⚔️"
+		},
+		96: {
+			end: {
+				0: "🚶",
+				1: "👏"
+			},
+			greetRowan: "👋",
+			sparStudent: "🤺",
+			watchSilently: "👀"
 		}
 	},
 	mapTypes: {
@@ -3001,7 +3028,8 @@ export const CrowniclesIcons: {
 			dailyBonus: "📅",
 			petExpedition: "🐾",
 			gardenPlantReady: "🌱",
-			gardenAllPlantsReady: "🧺"
+			gardenAllPlantsReady: "🧺",
+			royalLetter: "✉️"
 		}
 	},
 	kingChallenge: {
@@ -3201,7 +3229,9 @@ export const CrowniclesIcons: {
 		car: "🚗",
 		walking: "🚶",
 		leagueUp: "↗️",
-		leagueDown: "↘️"
+		leagueDown: "↘️",
+		royalLetter: "✉️",
+		sealedLetter: "📜"
 	},
 	guild: {
 		icon: "🏟️",

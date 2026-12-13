@@ -35,6 +35,7 @@ import {
 } from "./OutcomeRequirements";
 import { OutcomeFight } from "./OutcomeFight";
 import { EventTraces } from "./EventTraces";
+import { reportExperience } from "../../core/onboarding/OnboardingExperience";
 
 async function applyOutcomeScore(outcome: PossibilityOutcome, time: number, player: Player, response: CrowniclesPacket[]): Promise<number> {
 	const scoreChange = TravelTime.timeTravelledToScore(minutesToMilliseconds(asMinutes(time)))
@@ -74,6 +75,7 @@ async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Playe
 		experienceChange = 0;
 	}
 	experienceChange += outcome.bonusExperience ?? 0;
+	experienceChange = reportExperience(player, experienceChange);
 	if (experienceChange !== 0) {
 		await player.addExperience({
 			amount: experienceChange,

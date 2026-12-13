@@ -605,8 +605,6 @@
         "description": "Questo comando fornisce un link per raggiungere il server di aiuto!"
       }
     },
-    "forMoreHelp": ":arrow_forward: Per ulteriori informazioni: ",
-    "forMoreHelpValue": "Potete visitare il [wiki](https://guide.draftbot.com/) del bot !",
     "dmNoticeTitle": "{emote:other.incoming} Gioca a Crownicles",
     "dmNoticeValue": "Crownicles si gioca esclusivamente sui server Discord. Per utilizzare i comandi sopra indicati, entra in un server in cui è presente il bot oppure nel server ufficiale del gioco: {{inviteLink}}",
     "guildCommands": ":stadium: Gilda:",
