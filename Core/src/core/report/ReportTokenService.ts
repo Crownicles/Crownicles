@@ -26,7 +26,9 @@ import {
 import {
 	USE_TOKENS_VALIDATION_REASONS, UseTokensValidationReason
 } from "./ReportValidationConstants";
-import { endAlterationUnderLock } from "../alterations/PlayerAlterations";
+import {
+	advanceAffection, endAlterationUnderLock
+} from "../alterations/PlayerAlterations";
 import {
 	ACTIVITY_EXITS, ALTERATION_END_CAUSES, ALTERATION_SLOTS
 } from "../../../../Lib/src/constants/AlterationConstants";
@@ -58,8 +60,12 @@ async function acceptUseTokens(
 			reason: NumberChangeReason.REPORT_TOKENS
 		});
 
-		// The tokens also skip the activity they can end (occupied, working, fishing, sore feet)
+		/*
+		 * The tokens also skip the activity they can end (occupied, working, fishing, sore feet). They pay for its time,
+		 * which passes for the affection as if the player had waited
+		 */
 		if (lockedPlayer.getActivity().allowsExit(ACTIVITY_EXITS.TOKENS)) {
+			advanceAffection(lockedPlayer, lockedPlayer.effectRemainingTime());
 			await endAlterationUnderLock(lockedPlayer, {
 				slot: ALTERATION_SLOTS.ACTIVITY,
 				cause: ALTERATION_END_CAUSES.TOKENS,

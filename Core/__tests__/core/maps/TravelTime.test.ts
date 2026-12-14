@@ -140,6 +140,44 @@ describe('TravelTime', () => {
 		expect(crowniclesInstance.logsDatabase.logTimeWarp).toHaveBeenCalledWith('user123', 8, 0);
 	});
 
+	it('timeTravel makes the affection live the time skipped, so that it lasts the same stretch of the trip', async () => {
+		const player: any = {
+			effectEndDate: new Date(now - 60_000),
+			startTravelDate: new Date(now - 120_000),
+			affectionStartDate: new Date(now - 10 * 60_000),
+			affectionEndDate: new Date(now + 30 * 60_000),
+			id: 1,
+			keycloakId: 'user123'
+		};
+
+		await TravelTime.timeTravel(player, 5, 0);
+
+		expect(player.affectionStartDate.valueOf()).toBe(now - 15 * 60_000);
+		expect(player.affectionEndDate.valueOf()).toBe(now + 25 * 60_000);
+	});
+
+	it('removeEffect leaves the affection where it is: no event happens in the pause it skips', async () => {
+		const player: any = {
+			effectRemainingTime: () => asMilliseconds(20 * 60_000),
+			effectDuration: 30,
+			startTravelDate: new Date(now - 50 * 60_000),
+			effectEndDate: new Date(now + 20 * 60_000),
+			effectId: Effect.OCCUPIED.id,
+			affectionStartDate: new Date(now - 10 * 60_000),
+			affectionEndDate: new Date(now + 30 * 60_000),
+			mapLinkId: 1,
+			id: 1,
+			keycloakId: 'user123',
+			save: vi.fn().mockResolvedValue(undefined)
+		};
+
+		await TravelTime.removeEffect(player, 0);
+
+		expect(player.effectId).toBe(Effect.NO_EFFECT.id);
+		expect(player.affectionStartDate.valueOf()).toBe(now - 10 * 60_000);
+		expect(player.affectionEndDate.valueOf()).toBe(now + 30 * 60_000);
+	});
+
 	it('removeEffect clears effect and moves travel start', async () => {
 		const tt = vi.spyOn(TravelTime, 'timeTravelMilliseconds').mockResolvedValue();
 		const save = vi.fn().mockResolvedValue(undefined);

@@ -156,6 +156,21 @@ async function clearActivityUnderLock(player: Locked<Player>, request: Alteratio
 }
 
 /**
+ * Make the time a time travel skips pass for the affection of the player too, without saving it: an affection then
+ * lasts the same stretch of the trip whatever the tokens, the time potions and the gains of time, so it touches a
+ * predictable number of events
+ * @param player
+ * @param time - The time skipped
+ */
+export function advanceAffection(player: Player, time: Millisecond): void {
+	if (!player.affectionStartDate || !player.affectionEndDate) {
+		return;
+	}
+	player.affectionStartDate = new Date(player.affectionStartDate.valueOf() - time);
+	player.affectionEndDate = new Date(player.affectionEndDate.valueOf() - time);
+}
+
+/**
  * Empty the affection slot of the player, without saving it nor telling it: only the exit point, the sleep taking the
  * place of the tiredness and the test commands resetting a player do it
  * @param player

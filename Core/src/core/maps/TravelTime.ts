@@ -13,8 +13,17 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { ReportConstants } from "../../../../Lib/src/constants/ReportConstants";
 import {
-	applyAffectionUnderLock, sleepOffTiredness
+	advanceAffection, applyAffectionUnderLock, sleepOffTiredness
 } from "../alterations/PlayerAlterations";
+
+/**
+ * What a time travel moves besides the trip
+ */
+type TimeTravelScope = {
+
+	// The affection lives the time skipped. Not when only a pause of the trip ends: no event happens in a pause
+	movesAffection: boolean;
+};
 
 /**
  * Travel time functions class
@@ -43,7 +52,8 @@ export abstract class TravelTime {
 	 *
 	 * Trivia :
 	 * - In the /report interface, the effectStart to effectEnd period is hidden and if the player is in this, he is shown as stopped
-	 * - Time travel moves all variables to the left (or right if going to the past)
+	 * - Time travel moves all variables to the left (or right if going to the past), the affection included
+	 * - Ending a pause (removeEffect) moves the travel variables only: no event happens in a pause, so the affection does not move
 	 */
 
 	/**
@@ -222,7 +232,9 @@ export abstract class TravelTime {
 	 * @param reason The reason of the time travel
 	 */
 	static async timeTravel(player: Player, time: number, reason: NumberChangeReason): Promise<void> {
-		await TravelTime.applyTimeTravel(player, minutesToMilliseconds(asMinutes(time)), time, reason);
+		const timeMs = minutesToMilliseconds(asMinutes(time));
+		await TravelTime.applyTimeTravel(player, timeMs, time, reason);
+		advanceAffection(player, timeMs);
 	}
 
 	/**
@@ -233,9 +245,13 @@ export abstract class TravelTime {
 	 * @param player The player
 	 * @param time The time in milliseconds in the future (negative for the past)
 	 * @param reason The reason of the time travel
+	 * @param scope What the time travel moves: the affection lives the time skipped, unless only a pause of the trip ends
 	 */
-	static async timeTravelMilliseconds(player: Player, time: Millisecond, reason: NumberChangeReason): Promise<void> {
+	static async timeTravelMilliseconds(player: Player, time: Millisecond, reason: NumberChangeReason, scope: TimeTravelScope = { movesAffection: true }): Promise<void> {
 		await TravelTime.applyTimeTravel(player, time, millisecondsToMinutes(time), reason);
+		if (scope.movesAffection) {
+			advanceAffection(player, time);
+		}
 	}
 
 	/**
@@ -268,13 +284,14 @@ export abstract class TravelTime {
 
 	/**
 	 * Removes the activity of a player: the player time travels to its end, then the activity slot is emptied.
-	 * Only the activity is touched: an affection does not pause the travel
+	 * Only the activity is touched: an affection does not pause the travel, and the pause skipped makes no time pass on
+	 * the trip, so the affection does not move
 	 * @param player
 	 * @param reason
 	 */
 	static async removeEffect(player: Player, reason: NumberChangeReason): Promise<void> {
 		// Make the player time travel to the end of the effect
-		await TravelTime.timeTravelMilliseconds(player, player.effectRemainingTime(), reason);
+		await TravelTime.timeTravelMilliseconds(player, player.effectRemainingTime(), reason, { movesAffection: false });
 		await TravelTime.clearActivity(player);
 	}
 
