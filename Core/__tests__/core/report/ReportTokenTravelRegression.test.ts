@@ -97,7 +97,7 @@ describe("report token travel", () => {
 		expect(player.startTravelDate.valueOf()).toBe(originalStartTravelTime);
 	});
 
-	it("makes the affection live the time the tokens skip: the rest of the activity and the way to the next small event", async () => {
+	it("makes the affection live the way to the next small event only, not the activity the tokens end", async () => {
 		vi.useFakeTimers({ toFake: ["Date"] });
 		const now = Date.now();
 		const occupiedMinutesLeft = 20;
@@ -128,7 +128,7 @@ describe("report token travel", () => {
 		}, []);
 		vi.useRealTimers();
 
-		const skipped = minutesToMilliseconds(asMinutes(occupiedMinutesLeft + minutesToNextSmallEvent));
+		const skipped = minutesToMilliseconds(asMinutes(minutesToNextSmallEvent));
 		expect(occupiedPlayer.affectionStartDate.valueOf()).toBe(affectionStart - skipped);
 		expect(occupiedPlayer.affectionEndDate.valueOf()).toBe(affectionEnd - skipped);
 	});
