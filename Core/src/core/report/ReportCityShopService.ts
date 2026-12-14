@@ -52,6 +52,9 @@ import {
 } from "../utils/MaterialLootUtils";
 import { getVeterinarianShopItem } from "../utils/VeterinarianShopItems";
 import {
+	getApothecaryShopItems, getRemainingApothecaryRemedies
+} from "../utils/ApothecaryShopItems";
+import {
 	getMissionSkipShopItem, getQuestMasterBadgeShopItem
 } from "../utils/MissionManagerShopItems";
 import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
@@ -136,7 +139,8 @@ const CITY_SHOP_TYPES = [
 	"herbalist",
 	"lumberjack",
 	"veterinarian",
-	"materialMerchant"
+	"materialMerchant",
+	"apothecary"
 ] as const;
 type CityShopType = typeof CITY_SHOP_TYPES[number];
 
@@ -150,7 +154,8 @@ const SHOP_HANDLERS: Record<CityShopType, CityShopOpener> = {
 	herbalist: openHerbalist,
 	lumberjack: openLumberjack,
 	veterinarian: openVeterinarian,
-	materialMerchant: openMaterialMerchant
+	materialMerchant: openMaterialMerchant,
+	apothecary: openApothecary
 };
 
 function isCityShopType(shopId: string): shopId is CityShopType {
@@ -193,7 +198,8 @@ const SHOP_EMPTY_CHECKS: Partial<Record<CityShopType, (player: Player) => Promis
 			getPlantSlotExtensionShopItem(player.id)
 		]);
 		return slotExtension === null && plantSlotExtension === null;
-	}
+	},
+	apothecary: async player => await getRemainingApothecaryRemedies(player.keycloakId) === 0
 };
 
 async function playerHasUnlockedGarden(playerId: number): Promise<boolean> {
@@ -532,6 +538,27 @@ export async function openVeterinarian({
 		additionalShopData: {
 			currency: ShopCurrency.GEM
 		},
+		onClose
+	});
+}
+
+/**
+ * Open the apothecary for the player: the cooked remedies, very expensive and a few per week
+ */
+export async function openApothecary({
+	player, city, context, response, onClose
+}: CityShopOpenerContext): Promise<void> {
+	await ShopUtils.createAndSendShopCollector(context, response, {
+		shopCategories: [
+			{
+				id: "remedies",
+				items: getApothecaryShopItems(player)
+			}
+		],
+		player,
+		logger: classicalShopLogger(),
+		cityId: city.id,
+		additionalShopData: { remainingRemedies: await getRemainingApothecaryRemedies(player.keycloakId) },
 		onClose
 	});
 }

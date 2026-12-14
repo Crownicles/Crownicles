@@ -3,6 +3,7 @@ import {
 	CommandShopAlreadyHaveBadge,
 	CommandShopBadgeBought,
 	CommandShopBoughtTooMuchDailyPotions,
+	CommandShopBoughtTooMuchRemedies,
 	CommandShopClosed,
 	CommandShopGenericPurchase,
 	CommandShopNoGardenForRemoteHarvestTalisman,
@@ -14,6 +15,7 @@ import {
 	handleCommandShopAlreadyHaveBadge,
 	handleCommandShopBadgeBought,
 	handleCommandShopBoughtTooMuchDailyPotions,
+	handleCommandShopBoughtTooMuchRemedies,
 	handleCommandShopClosed,
 	handleCommandShopGenericPurchase,
 	handleCommandShopNoGardenForRemoteHarvestTalisman,
@@ -42,6 +44,11 @@ export default class ShopCommandPacketHandlers {
 	@packetHandler(CommandShopBoughtTooMuchDailyPotions)
 	async shopBoughtTooMuchDailyPotions(context: PacketContext, _packet: CommandShopBoughtTooMuchDailyPotions): Promise<void> {
 		await handleCommandShopBoughtTooMuchDailyPotions(context);
+	}
+
+	@packetHandler(CommandShopBoughtTooMuchRemedies)
+	async shopBoughtTooMuchRemedies(context: PacketContext, _packet: CommandShopBoughtTooMuchRemedies): Promise<void> {
+		await handleCommandShopBoughtTooMuchRemedies(context);
 	}
 
 	@packetHandler(CommandShopNoPlantSlotAvailable)

@@ -156,6 +156,25 @@ export class LogsReadRequests {
 	}
 
 	/**
+	 * Get the number of shop items of the given kinds a specific player has bought this week
+	 * @param playerKeycloakId - The keycloak id of the player we want to check on
+	 * @param shopItems - The kinds of shop items counted
+	 */
+	static async getAmountOfShopItemsBoughtByPlayerThisWeek(playerKeycloakId: string, shopItems: readonly ShopItemType[]): Promise<number> {
+		const scope = await LogsReadRequests.resolveWeeklyShopBuyoutScope(playerKeycloakId);
+		if (!scope) {
+			return 0;
+		}
+		return LogsClassicalShopBuyouts.count({
+			where: {
+				playerId: scope.playerId,
+				shopItem: { [Op.in]: [...shopItems] },
+				date: { [Op.gt]: scope.startOfWeek }
+			}
+		});
+	}
+
+	/**
 	 * Get the number of times a specific player has received the token merchant charity this week
 	 * @param playerKeycloakId - The keycloak id of the player we want to check on
 	 */

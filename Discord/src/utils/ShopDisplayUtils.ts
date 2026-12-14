@@ -123,6 +123,10 @@ export async function handleCommandShopBoughtTooMuchDailyPotions(context: Packet
 	await sendShopError(context, "commands:shop.boughtTooMuchDailyPotions");
 }
 
+export async function handleCommandShopBoughtTooMuchRemedies(context: PacketContext): Promise<void> {
+	await sendShopError(context, "commands:shop.boughtTooMuchRemedies");
+}
+
 export async function handleCommandShopNoPlantSlotAvailable(packet: CommandShopNoPlantSlotAvailable, context: PacketContext): Promise<void> {
 	await sendShopError(context, packet.reason ? `commands:shop.noPlantSpace.${packet.reason}` : "commands:shop.noPlantSlotAvailable");
 }

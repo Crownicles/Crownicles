@@ -9,8 +9,14 @@ import {
  */
 vi.mock("../../src/translations/i18n", () => ({
 	default: {
-		t: (key: string, opts?: { plantId?: number }) =>
-			(opts?.plantId !== undefined ? `${key}:${opts.plantId}` : key)
+		t: (key: string, opts?: {
+			plantId?: number; count?: number;
+		}): string => {
+			if (opts?.plantId !== undefined) {
+				return `${key}:${opts.plantId}`;
+			}
+			return opts?.count !== undefined ? `${key}#${opts.count}` : key;
+		}
 	}
 }));
 vi.mock("../../src/utils/DisplayUtils", () => ({
@@ -23,6 +29,7 @@ vi.mock("../../src/utils/DisplayUtils", () => ({
 import {
 	buildItemDisplay,
 	buildShopAmountCustomId,
+	buildShopMainContainer,
 	CITY_SHOP_CUSTOM_IDS,
 	groupReactionsByItem,
 	parseShopAmountCustomId
@@ -271,5 +278,27 @@ describe("buildItemDisplay", () => {
 		);
 		expect(display.fullName).toBe(`**${display.shortLabel}**`);
 		expect(display.shortLabel).not.toMatch(/:\d+$/); // Generic fallback doesn't append a plantId marker.
+	});
+});
+
+describe("buildShopMainContainer", () => {
+	function categoryTitleOf(shopItemId: ShopItemType, additionalShopData: Record<string, number>): string {
+		const container = buildShopMainContainer({
+			data: {
+				availableCurrency: 0,
+				currency: ShopCurrency.MONEY,
+				additionalShopData
+			} as unknown as Parameters<typeof buildItemDisplay>[0],
+			reactionsByItem: groupReactionsByItem({ reactions: [buildItemReaction(shopItemId, 1, 7200)] } as unknown as ReactionCollectorCreationPacket),
+			pseudo: "Joueur",
+			lng: "fr"
+		});
+		const title = JSON.stringify(container.toJSON()).match(/commands:shop\.shopCategories\.cat[^*"]*/u);
+		return title?.[0] ?? "";
+	}
+
+	it("counts in the title of the apothecary the remedies the player can still buy this week", () => {
+		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { remainingRemedies: 1 })).toBe("commands:shop.shopCategories.cat#1");
+		expect(categoryTitleOf(ShopItemType.RANDOM_ITEM, { remainingRemedies: 1 })).toBe("commands:shop.shopCategories.cat");
 	});
 });

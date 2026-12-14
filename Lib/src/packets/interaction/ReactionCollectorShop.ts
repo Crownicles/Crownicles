@@ -68,6 +68,13 @@ export class CommandShopBadgeBought extends CrowniclesPacket {
 export class CommandShopBoughtTooMuchDailyPotions extends CrowniclesPacket {
 }
 
+/**
+ * The player already bought the remedies the apothecary sells them this week
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandShopBoughtTooMuchRemedies extends CrowniclesPacket {
+}
+
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandShopNoPlantSlotAvailable extends CrowniclesPacket {
 	/**
@@ -128,6 +135,9 @@ export type additionalShopData = {
 	gemToMoneyRatio?: number;
 	remainingTokens?: number;
 	weeklyPlants?: PlantId[];
+
+	// Remedies the apothecary still sells the player this week
+	remainingRemedies?: number;
 };
 
 type ShopReaction = ReactionCollectorShopItemReaction | ReactionCollectorShopCloseReaction;

@@ -52,6 +52,28 @@ export abstract class ShopConstants {
 		UNCOMMON_PROBABILITY: 0.3,
 		COMMON_PROBABILITY: 0.6
 	};
+
+	/**
+	 * The apothecary sells the cooked remedies very expensive: a few days of the money the player earns, more for a
+	 * remedy whose recipe is harder, so that cooking stays the cheaper way and the purchase is a sink of money
+	 */
+	static readonly APOTHECARY = {
+		// Money a regular player earns per day at these levels, measured for the debt cap of the death rework (#5189)
+		DAILY_INCOME: {
+			LOW: {
+				LEVEL: 50,
+				MONEY: 700
+			},
+			HIGH: {
+				LEVEL: 110,
+				MONEY: 4100
+			}
+		},
+		BASE_DAYS_OF_INCOME: 1.5,
+		DAYS_OF_INCOME_PER_RECIPE_LEVEL: 0.25,
+		PRICE_ROUNDING: 50,
+		WEEKLY_LIMIT: 2
+	};
 }
 
 export enum ShopCurrency {

@@ -1,0 +1,51 @@
+import { ShopConstants } from "../constants/ShopConstants";
+import { ShopItemType } from "../constants/LogsConstants";
+import {
+	COOKED_REMEDIES, CookedRemedy
+} from "../constants/AlterationConstants";
+
+/**
+ * The shop item of each cooked remedy the apothecary sells
+ */
+export const APOTHECARY_REMEDY_SHOP_ITEMS: Readonly<Record<CookedRemedy, ShopItemType>> = {
+	[COOKED_REMEDIES.HERBAL_TEA]: ShopItemType.REMEDY_HERBAL_TEA,
+	[COOKED_REMEDIES.MOON_INFUSION]: ShopItemType.REMEDY_MOON_INFUSION,
+	[COOKED_REMEDIES.FIERY_BROTH]: ShopItemType.REMEDY_FIERY_BROTH,
+	[COOKED_REMEDIES.STEW]: ShopItemType.REMEDY_STEW,
+	[COOKED_REMEDIES.POULTICE]: ShopItemType.REMEDY_POULTICE,
+	[COOKED_REMEDIES.CRYSTAL_OINTMENT]: ShopItemType.REMEDY_CRYSTAL_OINTMENT
+};
+
+/**
+ * Whether a shop item is a remedy of the apothecary
+ * @param shopItem
+ */
+export function isApothecaryRemedy(shopItem: ShopItemType): boolean {
+	return Object.values(APOTHECARY_REMEDY_SHOP_ITEMS).includes(shopItem);
+}
+
+/**
+ * Money a regular player earns per day at a level: the low income up to its level, the high income from its level, a
+ * straight line between them
+ * @param level
+ */
+export function getDailyIncome(level: number): number {
+	const {
+		LOW, HIGH
+	} = ShopConstants.APOTHECARY.DAILY_INCOME;
+	const progress = Math.min(1, Math.max(0, (level - LOW.LEVEL) / (HIGH.LEVEL - LOW.LEVEL)));
+	return LOW.MONEY + (HIGH.MONEY - LOW.MONEY) * progress;
+}
+
+/**
+ * Price of a remedy at the apothecary: a few days of the money the player earns, more for a harder recipe
+ * @param level - Level of the player
+ * @param recipeLevel - Level of the recipe of the remedy
+ */
+export function getApothecaryRemedyPrice(level: number, recipeLevel: number): number {
+	const {
+		BASE_DAYS_OF_INCOME, DAYS_OF_INCOME_PER_RECIPE_LEVEL, PRICE_ROUNDING
+	} = ShopConstants.APOTHECARY;
+	const days = BASE_DAYS_OF_INCOME + recipeLevel * DAYS_OF_INCOME_PER_RECIPE_LEVEL;
+	return Math.round(getDailyIncome(level) * days / PRICE_ROUNDING) * PRICE_ROUNDING;
+}

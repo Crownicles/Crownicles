@@ -8,6 +8,7 @@ import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../Lib/src/Language";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
+import { isApothecaryRemedy } from "../../../../Lib/src/utils/ApothecaryUtils";
 import {
 	ReactionCollectorShopData, ReactionCollectorShopItemReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorShop";
@@ -313,10 +314,11 @@ interface CategoryBlockArgs {
 
 /**
  * Build the i18n interpolation args for a category title. Most categories
- * only need `lng`, but the daily-potion category title uses pluralization
- * driven by the `remainingPotions` count. The decision is taken from the
- * actual item content (presence of a `DAILY_POTION` reaction) so it does
- * not couple the title resolution to the category id string.
+ * only need `lng`, but the daily-potion and the apothecary category titles use
+ * pluralization driven by the `remainingPotions` / `remainingRemedies` count.
+ * The decision is taken from the actual item content (presence of a
+ * `DAILY_POTION` or remedy reaction) so it does not couple the title
+ * resolution to the category id string.
  */
 function buildCategoryTitleArgs(items: CategoryItem[], data: ReactionCollectorShopData, lng: Language): {
 	lng: Language; count?: number;
@@ -325,6 +327,12 @@ function buildCategoryTitleArgs(items: CategoryItem[], data: ReactionCollectorSh
 		return {
 			lng,
 			count: data.additionalShopData.remainingPotions
+		};
+	}
+	if (items.some(item => isApothecaryRemedy(item.itemId))) {
+		return {
+			lng,
+			count: data.additionalShopData.remainingRemedies
 		};
 	}
 	return { lng };

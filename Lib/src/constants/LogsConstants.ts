@@ -131,7 +131,13 @@ export enum ShopItemType {
 	WOOD_UNCOMMON_BUNDLE,
 	RANDOM_MATERIAL_PACK,
 	REMOTE_HARVEST_TALISMAN,
-	TOKEN_CHARITY
+	TOKEN_CHARITY,
+	REMEDY_HERBAL_TEA,
+	REMEDY_MOON_INFUSION,
+	REMEDY_FIERY_BROTH,
+	REMEDY_STEW,
+	REMEDY_POULTICE,
+	REMEDY_CRYSTAL_OINTMENT
 }
 
 export const ShopItemTypeToString: Record<ShopItemType, string> = {
@@ -164,5 +170,11 @@ export const ShopItemTypeToString: Record<ShopItemType, string> = {
 	[ShopItemType.WOOD_UNCOMMON_BUNDLE]: "woodUncommonBundle",
 	[ShopItemType.RANDOM_MATERIAL_PACK]: "randomMaterialPack",
 	[ShopItemType.REMOTE_HARVEST_TALISMAN]: "remoteHarvestTalisman",
-	[ShopItemType.TOKEN_CHARITY]: "tokenCharity"
+	[ShopItemType.TOKEN_CHARITY]: "tokenCharity",
+	[ShopItemType.REMEDY_HERBAL_TEA]: "remedyHerbalTea",
+	[ShopItemType.REMEDY_MOON_INFUSION]: "remedyMoonInfusion",
+	[ShopItemType.REMEDY_FIERY_BROTH]: "remedyFieryBroth",
+	[ShopItemType.REMEDY_STEW]: "remedyStew",
+	[ShopItemType.REMEDY_POULTICE]: "remedyPoultice",
+	[ShopItemType.REMEDY_CRYSTAL_OINTMENT]: "remedyCrystalOintment"
 };

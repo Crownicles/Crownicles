@@ -982,6 +982,10 @@
         "missionManager": {
           "label": "Le Maître des quêtes",
           "description": "Un érudit au regard perçant compulse de lourds registres reliés de cuir. Il connaît chaque quête en cours dans le royaume et peut vous proposer d'en troquer une qui vous échappe contre une autre, plus à votre goût."
+        },
+        "apothecary": {
+          "label": "L'Apothicaire",
+          "description": "Une boutique étroite aux étagères couvertes de fioles. L'apothicaire vend ses remèdes à prix d'or, et pas plus de quelques-uns par semaine au même client."
         }
       },
       "inns": {
@@ -1781,6 +1785,7 @@
     "plantsSentToHomeStorage_other": "{emote:city.homeUpgrades.chest} **{{count}}** plantes ont été envoyées dans le coffre de votre maison.",
     "notEnoughMoney": "Vous n'avez pas assez d'argent pour acheter cet objet ! Il vous manque `{{missingCurrency, number}} {emote:unitValues.{{currency}}}`.",
     "boughtTooMuchDailyPotions": "Il n'y a plus aucune potion du jour disponible à la vente... Revenez demain !",
+    "boughtTooMuchRemedies": "L'apothicaire ne vous vendra plus de remède cette semaine.",
     "noPlantSlotAvailable": "Vous n'avez aucun emplacement de plante libre ! Libérez-en un ou améliorez votre équipement au tanneur.",
     "noPlantSpace": {
       "homeStorageFull": "Il n'y a plus assez de place pour ces plantes, ni dans le coffre de votre maison ni dans vos emplacements de plante ! Faites de la place en cuisinant ou en compostant vos plantes.",
@@ -1830,7 +1835,10 @@
       "utilitaries": "Utilitaires",
       "prestige": "Prestige",
       "services": "Services",
-      "remoteHarvestTalisman": "Talisman du Cœur Sylvestre"
+      "remoteHarvestTalisman": "Talisman du Cœur Sylvestre",
+      "remedies_zero": "Remèdes (plus aucun avant la semaine prochaine)",
+      "remedies_one": "Remède ({{count}} disponible cette semaine)",
+      "remedies_other": "Remèdes ({{count}} disponibles cette semaine)"
     },
     "chooseSlotTitle": "{{pseudo}}, nouvel emplacement d'inventaire",
     "chooseSlotIndication": "Choisissez un nouvel emplacement d'inventaire ou annulez :",
@@ -2369,6 +2377,30 @@
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Badge \"Maître des quêtes\"",
         "info": "Vous recevrez le badge dans les heures qui suivront le paiement. Pour plus d'informations sur les badges utilisez la commande {command:help}."
+      },
+      "remedyHerbalTea": {
+        "name": "{emote:potions.98} $t(models:potions.98)",
+        "info": "Guérit : {emote:effects.sick} **$t(models:alterations.names.sick)**. En partie : {emote:effects.infectedWound} **$t(models:alterations.names.infectedWound)**, {emote:effects.feverish} **$t(models:alterations.names.feverish)**, {emote:effects.weakened} **$t(models:alterations.names.weakened)**."
+      },
+      "remedyMoonInfusion": {
+        "name": "{emote:potions.99} $t(models:potions.99)",
+        "info": "Guérit : {emote:effects.drunk} **$t(models:alterations.names.drunk)**, {emote:effects.confounded} **$t(models:alterations.names.confounded)**. En partie : {emote:effects.astray} **$t(models:alterations.names.astray)**."
+      },
+      "remedyFieryBroth": {
+        "name": "{emote:potions.100} $t(models:potions.100)",
+        "info": "Guérit : {emote:effects.freezing} **$t(models:alterations.names.freezing)**, {emote:effects.hypothermia} **$t(models:alterations.names.hypothermia)**. En partie : {emote:effects.feverish} **$t(models:alterations.names.feverish)**."
+      },
+      "remedyStew": {
+        "name": "{emote:potions.101} $t(models:potions.101)",
+        "info": "Guérit : {emote:effects.starving} **$t(models:alterations.names.starving)**, {emote:effects.famished} **$t(models:alterations.names.famished)**. En partie : {emote:effects.weakened} **$t(models:alterations.names.weakened)**."
+      },
+      "remedyPoultice": {
+        "name": "{emote:potions.102} $t(models:potions.102)",
+        "info": "Guérit : {emote:effects.burning} **$t(models:alterations.names.burning)**, {emote:effects.infectedWound} **$t(models:alterations.names.infectedWound)**."
+      },
+      "remedyCrystalOintment": {
+        "name": "{emote:potions.103} $t(models:potions.103)",
+        "info": "Guérit : {emote:effects.injured} **$t(models:alterations.names.injured)**."
       }
     }
   },
