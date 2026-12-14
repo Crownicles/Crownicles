@@ -363,11 +363,12 @@
         },
         "3": {
           "requirements": {
-            "karma": {
-              "min": 80
-            }
+            "badges": [
+              "master_chef"
+            ]
           },
-          "health": 5
+          "health": 10,
+          "karma": 1
         }
       }
     }
