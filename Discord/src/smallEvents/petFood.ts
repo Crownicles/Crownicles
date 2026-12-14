@@ -23,6 +23,7 @@ import { SmallEventConstants } from "../../../Lib/src/constants/SmallEventConsta
 import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 import { Language } from "../../../Lib/src/Language";
 import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
+import { StringUtils } from "../utils/StringUtils";
 
 /**
  * The choices of the pet food small event: their emoji and the key of their label
@@ -49,14 +50,16 @@ export async function petFoodCollector(context: PacketContext, packet: ReactionC
 		? StringConstants.SEX.MALE.long
 		: StringConstants.SEX.FEMALE.long;
 
-	const choices = PET_FOOD_CHOICES
-		.map(([emoji, choice]) => `${emoji} ${getChoiceLabel(i18n.t(`smallEvents:petFood.choices.${choice}`, { lng }), data.choicesMasked, lng)}`)
-		.join("\n");
+	const choices = StringUtils.joinLines(PET_FOOD_CHOICES
+		.map(([emoji, choice]) => `${emoji} ${getChoiceLabel(i18n.t(`smallEvents:petFood.choices.${choice}`, { lng }), data.choicesMasked, lng)}`));
 	const embed = new CrowniclesSmallEventEmbed(
 		SmallEventConstants.PET_FOOD.SMALL_EVENT_NAME,
-		`${i18n.t(`smallEvents:petFood.intro.${data.foodType}`, {
-			lng, context: sexContext
-		})}\n\n${choices}`,
+		StringUtils.joinParagraphs([
+			i18n.t(`smallEvents:petFood.intro.${data.foodType}`, {
+				lng, context: sexContext
+			}),
+			choices
+		]),
 		interaction.user,
 		lng
 	);

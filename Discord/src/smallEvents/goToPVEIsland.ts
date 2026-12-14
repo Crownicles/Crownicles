@@ -26,17 +26,20 @@ export async function goToPVEIslandCollector(context: PacketContext, packet: Rea
 		});
 	const embed = new CrowniclesSmallEventEmbed(
 		"goToPVEIsland",
-		`${getRandomSmallEventIntro(lng)
-		+ StringUtils.getRandomTranslation(
-			"smallEvents:goToPVEIsland.stories",
-			lng,
-			{
-				priceText: i18n.t(`smallEvents:goToPVEIsland.price${data.price === 0 ? "Free" : "Money"}`, {
-					lng,
-					price: data.price
-				})
-			}
-		)}\n\n${prompt}`,
+		StringUtils.joinParagraphs([
+			getRandomSmallEventIntro(lng)
+			+ StringUtils.getRandomTranslation(
+				"smallEvents:goToPVEIsland.stories",
+				lng,
+				{
+					priceText: i18n.t(`smallEvents:goToPVEIsland.price${data.price === 0 ? "Free" : "Money"}`, {
+						lng,
+						price: data.price
+					})
+				}
+			),
+			prompt
+		]),
 		interaction.user,
 		lng
 	);

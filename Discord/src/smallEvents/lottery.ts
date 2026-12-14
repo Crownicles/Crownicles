@@ -18,6 +18,7 @@ import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { sendInteractionNotForYou } from "../utils/ErrorUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
+import { StringUtils } from "../utils/StringUtils";
 
 /**
  * The reward levels the player chooses between, in the order of their buttons
@@ -32,12 +33,11 @@ export async function lotteryCollector(context: PacketContext, packet: ReactionC
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction)!;
 	const lng = interaction.userLanguage;
 
-	const choices = LOTTERY_LEVELS
-		.map(level => `${CrowniclesIcons.collectors.lottery[level]} ${getChoiceLabel(i18n.t(`smallEvents:lottery.choices.${level}`, { lng }), packet.data.data.choicesMasked, lng)}`)
-		.join("\n");
+	const choices = StringUtils.joinLines(LOTTERY_LEVELS
+		.map(level => `${CrowniclesIcons.collectors.lottery[level]} ${getChoiceLabel(i18n.t(`smallEvents:lottery.choices.${level}`, { lng }), packet.data.data.choicesMasked, lng)}`));
 	const embed = new CrowniclesSmallEventEmbed(
 		"lottery",
-		`${i18n.t("smallEvents:lottery.intro", { lng })}\n\n${choices}`,
+		StringUtils.joinParagraphs([i18n.t("smallEvents:lottery.intro", { lng }), choices]),
 		interaction.user,
 		lng
 	);
