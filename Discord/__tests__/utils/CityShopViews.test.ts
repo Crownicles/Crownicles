@@ -15,7 +15,8 @@ vi.mock("../../src/translations/i18n", () => ({
 			if (opts?.plantId !== undefined) {
 				return `${key}:${opts.plantId}`;
 			}
-			return opts?.count !== undefined ? `${key}#${opts.count}@${opts.rank}` : key;
+			const count = opts?.count !== undefined ? `#${opts.count}` : "";
+			return `${key}${count}${opts?.rank ? `@${opts.rank}` : ""}`;
 		}
 	}
 }));
@@ -301,10 +302,16 @@ describe("buildShopMainContainer", () => {
 
 	it("tells in the title of the apothecary the rank of the player and the remedies left this week", () => {
 		const apothecary = {
-			remainingRemedies: 1, customerRank: APOTHECARY_CUSTOMER_RANKS.RENOWNED
+			remainingRemedies: 1, customerRank: APOTHECARY_CUSTOMER_RANKS.VETERAN
 		};
 
-		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { apothecary })).toBe("commands:shop.shopCategories.cat#1@renowned");
+		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { apothecary })).toBe("commands:shop.shopCategories.cat#1@veteran");
 		expect(categoryTitleOf(ShopItemType.RANDOM_ITEM, { apothecary })).toBe("commands:shop.shopCategories.cat");
+	});
+
+	it("gives no count in the title of the apothecary to the renowned adventurers, who buy without limit", () => {
+		const apothecary = { customerRank: APOTHECARY_CUSTOMER_RANKS.RENOWNED };
+
+		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { apothecary })).toBe("commands:shop.shopCategories.cat@renowned");
 	});
 });

@@ -454,6 +454,16 @@ describe("apothecary", () => {
 		expect(logs?.logClassicalShopBuyout).toHaveBeenCalled();
 	});
 
+	it("does not count the remedies of the renowned adventurers, who buy without limit", async () => {
+		vi.mocked(getApothecaryShopItems).mockReturnValue([shopItem(ShopItemType.REMEDY_HERBAL_TEA)]);
+		vi.mocked(getRemainingApothecaryRemedies).mockResolvedValue(Number.POSITIVE_INFINITY);
+
+		const options = await openShop("apothecary", getCity("boug_coton"));
+
+		expect(options.additionalShopData).toEqual({ apothecary: { customerRank: APOTHECARY_CUSTOMER_RANKS.NEWCOMER } });
+		expect(await isCityShopEmpty(asPlayer(player), "apothecary")).toBe(false);
+	});
+
 	it("is empty once the remedies of the week are bought", async () => {
 		vi.mocked(getRemainingApothecaryRemedies).mockResolvedValue(0);
 		expect(await isCityShopEmpty(asPlayer(player), "apothecary")).toBe(true);

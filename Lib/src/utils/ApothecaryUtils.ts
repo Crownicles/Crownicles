@@ -1,5 +1,5 @@
 import {
-	APOTHECARY_CUSTOMER_RANKS, ApothecaryCustomerRank, ShopConstants
+	APOTHECARY_CUSTOMER_RANKS, APOTHECARY_WEEKLY_LIMITS, ApothecaryCustomerRank, ShopConstants
 } from "../constants/ShopConstants";
 import { ShopItemType } from "../constants/LogsConstants";
 import {
@@ -75,4 +75,13 @@ const CUSTOMER_RANK_LEVELS: readonly {
  */
 export function getApothecaryCustomerRank(level: number): ApothecaryCustomerRank {
 	return CUSTOMER_RANK_LEVELS.find(rankLevel => level >= rankLevel.level)?.rank ?? APOTHECARY_CUSTOMER_RANKS.NEWCOMER;
+}
+
+/**
+ * Remedies the apothecary sells the player per week at most, more for a higher rank and without limit (Infinity) for the
+ * renowned adventurers
+ * @param level
+ */
+export function getApothecaryWeeklyLimit(level: number): number {
+	return APOTHECARY_WEEKLY_LIMITS[getApothecaryCustomerRank(level)];
 }

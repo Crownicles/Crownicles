@@ -143,8 +143,8 @@ export type additionalShopData = {
 
 export type ApothecaryShopData = {
 
-	// Remedies the apothecary still sells the player this week
-	remainingRemedies: number;
+	// Remedies the apothecary still sells the player this week, absent for the renowned adventurers who buy without limit
+	remainingRemedies?: number;
 
 	// Rank the player is served at, which sets the price of the remedies
 	customerRank: ApothecaryCustomerRank;

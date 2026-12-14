@@ -77,8 +77,7 @@ export abstract class ShopConstants {
 		VETERAN_RANK_LEVEL: 80,
 		BASE_DAYS_OF_INCOME: 1.5,
 		DAYS_OF_INCOME_PER_RECIPE_LEVEL: 0.25,
-		PRICE_ROUNDING: 50,
-		WEEKLY_LIMIT: 2
+		PRICE_ROUNDING: 50
 	};
 }
 
@@ -93,6 +92,16 @@ export const APOTHECARY_CUSTOMER_RANKS = {
 } as const;
 
 export type ApothecaryCustomerRank = typeof APOTHECARY_CUSTOMER_RANKS[keyof typeof APOTHECARY_CUSTOMER_RANKS];
+
+/**
+ * Remedies the apothecary sells a customer per week at most, by rank: the renowned adventurers buy as many as they want
+ */
+export const APOTHECARY_WEEKLY_LIMITS: Readonly<Record<ApothecaryCustomerRank, number>> = {
+	[APOTHECARY_CUSTOMER_RANKS.NEWCOMER]: 2,
+	[APOTHECARY_CUSTOMER_RANKS.ADVENTURER]: 3,
+	[APOTHECARY_CUSTOMER_RANKS.VETERAN]: 4,
+	[APOTHECARY_CUSTOMER_RANKS.RENOWNED]: Number.POSITIVE_INFINITY
+};
 
 export enum ShopCurrency {
 	MONEY = "money",

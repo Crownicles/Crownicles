@@ -2,7 +2,7 @@ import {
 	describe, expect, it
 } from "vitest";
 import {
-	getApothecaryCustomerRank, getApothecaryRemedyPrice, getDailyIncome
+	getApothecaryCustomerRank, getApothecaryRemedyPrice, getApothecaryWeeklyLimit, getDailyIncome
 } from "../../src/utils/ApothecaryUtils";
 import { APOTHECARY_CUSTOMER_RANKS } from "../../src/constants/ShopConstants";
 
@@ -37,5 +37,11 @@ describe("getApothecaryCustomerRank", () => {
 			APOTHECARY_CUSTOMER_RANKS.RENOWNED,
 			APOTHECARY_CUSTOMER_RANKS.RENOWNED
 		]);
+	});
+});
+
+describe("getApothecaryWeeklyLimit", () => {
+	it("sells more remedies per week to a higher rank, and without limit to the renowned adventurers", () => {
+		expect([30, 60, 90, 110].map(getApothecaryWeeklyLimit)).toEqual([2, 3, 4, Number.POSITIVE_INFINITY]);
 	});
 });

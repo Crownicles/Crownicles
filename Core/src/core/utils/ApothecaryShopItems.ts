@@ -1,10 +1,9 @@
 import {
 	CommandShopBoughtTooMuchRemedies, ShopItem
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorShop";
-import { ShopConstants } from "../../../../Lib/src/constants/ShopConstants";
 import { CookedRemedy } from "../../../../Lib/src/constants/AlterationConstants";
 import {
-	APOTHECARY_REMEDY_SHOP_ITEMS, getApothecaryRemedyPrice
+	APOTHECARY_REMEDY_SHOP_ITEMS, getApothecaryRemedyPrice, getApothecaryWeeklyLimit
 } from "../../../../Lib/src/utils/ApothecaryUtils";
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
@@ -17,12 +16,18 @@ import { getRemedyPotion } from "../alterations/CookedRemedies";
 import { giveItemToPlayer } from "./ItemUtils";
 
 /**
- * Remedies the apothecary still sells the player this week
+ * Remedies the apothecary still sells the player this week: the weekly limit of the rank of the player, minus the
+ * remedies already bought. Infinity for the renowned adventurers, who buy without limit
  * @param keycloakId
+ * @param level
  */
-export async function getRemainingApothecaryRemedies(keycloakId: string): Promise<number> {
+export async function getRemainingApothecaryRemedies(keycloakId: string, level: number): Promise<number> {
+	const weeklyLimit = getApothecaryWeeklyLimit(level);
+	if (!Number.isFinite(weeklyLimit)) {
+		return weeklyLimit;
+	}
 	const bought = await LogsReadRequests.getAmountOfShopItemsBoughtByPlayerThisWeek(keycloakId, Object.values(APOTHECARY_REMEDY_SHOP_ITEMS));
-	return Math.max(0, ShopConstants.APOTHECARY.WEEKLY_LIMIT - bought);
+	return Math.max(0, weeklyLimit - bought);
 }
 
 /**
@@ -40,7 +45,7 @@ function getRemedyShopItem(remedy: CookedRemedy, player: Player): ShopItem {
 		amounts: [1],
 		buyCallback: async (response, playerId, context): Promise<boolean> => {
 			const buyer = await Players.getById(playerId);
-			if (await getRemainingApothecaryRemedies(buyer.keycloakId) <= 0) {
+			if (await getRemainingApothecaryRemedies(buyer.keycloakId, buyer.level) <= 0) {
 				response.push(makePacket(CommandShopBoughtTooMuchRemedies, {}));
 				return false;
 			}

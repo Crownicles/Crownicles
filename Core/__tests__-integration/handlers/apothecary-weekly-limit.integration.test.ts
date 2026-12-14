@@ -20,6 +20,9 @@ vi.mock("../../src/bootstrap", () => ({ botConfig: {} }));
 
 const EIGHT_DAYS_IN_SECONDS = 8 * 24 * 60 * 60;
 
+// A newcomer buys two remedies per week
+const NEWCOMER_LEVEL = 30;
+
 let env: IntegrationTestEnvironment;
 
 beforeAll(async () => {
@@ -50,11 +53,11 @@ describe("Weekly limit of the apothecary", () => {
 		await logBuyout(player.id, ShopItemType.TOKEN_CHARITY, now);
 		await logBuyout(player.id, ShopItemType.DAILY_POTION, now);
 
-		expect(await getRemainingApothecaryRemedies("remedyBuyer")).toBe(1);
+		expect(await getRemainingApothecaryRemedies("remedyBuyer", NEWCOMER_LEVEL)).toBe(1);
 		expect(await LogsReadRequests.getTokenCharityCountReceivedByPlayerThisWeek("remedyBuyer")).toBe(1);
 
 		await logBuyout(player.id, ShopItemType.REMEDY_CRYSTAL_OINTMENT, now);
 
-		expect(await getRemainingApothecaryRemedies("remedyBuyer")).toBe(0);
+		expect(await getRemainingApothecaryRemedies("remedyBuyer", NEWCOMER_LEVEL)).toBe(0);
 	});
 });

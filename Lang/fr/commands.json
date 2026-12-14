@@ -985,7 +985,7 @@
         },
         "apothecary": {
           "label": "L'Apothicaire",
-          "description": "Une boutique cossue aux étagères couvertes de fioles. À Boug-Coton, le prix d'un remède montre le rang de celui qui l'achète : les aventuriers renommés tiennent à payer le prix fort, pour que chacun sache qui ils sont. L'apothicaire ne vend que quelques remèdes par semaine à chacun."
+          "description": "Une boutique cossue aux étagères couvertes de fioles. À Boug-Coton, le prix d'un remède montre le rang de celui qui l'achète : les aventuriers renommés tiennent à payer le prix fort, pour que chacun sache qui ils sont. L'apothicaire limite ses ventes de la semaine selon le rang, et sert les plus renommés sans compter."
         }
       },
       "inns": {
@@ -1836,6 +1836,7 @@
       "prestige": "Prestige",
       "services": "Services",
       "remoteHarvestTalisman": "Talisman du Cœur Sylvestre",
+      "remedies": "Remèdes, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) (sans limite)",
       "remedies_zero": "Remèdes, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) (plus aucun avant la semaine prochaine)",
       "remedies_one": "Remède, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) ({{count}} disponible cette semaine)",
       "remedies_other": "Remèdes, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) ({{count}} disponibles cette semaine)"
