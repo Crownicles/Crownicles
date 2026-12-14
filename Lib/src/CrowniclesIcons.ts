@@ -1675,11 +1675,12 @@ export const CrowniclesIcons: {
 				0: "🛡️",
 				1: "🐴",
 				2: "😴",
-				3: "🤝",
-				4: "🔥"
+				3: "🫡",
+				4: "🤝",
+				5: "🔥"
 			},
-			help: "🪨",
-			rob: "👜",
+			help: "🪢",
+			loot: "👛",
 			skip: "🚶",
 			talk: "💬"
 		}
