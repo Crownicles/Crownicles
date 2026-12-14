@@ -1548,7 +1548,7 @@
       "keepGoing": {
         "text": "Continuer votre route.",
         "outcomes": {
-          "0": "Vous continuez votre route sans presser le pas. Quand le chevalier vous double, vous vous écartez trop lentement : son cheval vous bouscule au passage, et vous tombez contre un muret, la tête la première. Le temps de vous relever, sonné et couvert de bleus, il ne reste de lui qu'un nuage de poussière. Il ne vous a sans doute pas vu tomber.",
+          "0": "Vous continuez votre route sans presser le pas. Quand le chevalier vous double, vous vous écartez trop lentement : son cheval vous bouscule au passage, et vous tombez contre un muret, la tête la première. Le temps de vous relever, le front en sang et couvert de bleus, il ne reste de lui qu'un nuage de poussière. Il ne vous a sans doute pas vu tomber.",
           "1": "Le chevalier ralentit en arrivant à votre hauteur, mais la poussière de son galop vous fait tousser. Navré, il vous tend sa gourde, attend que vous ayez bu et repart au galop.",
           "2": "Le chevalier ralentit à votre hauteur et vous demande le chemin de Boug-Coton, que les anciennes allées du labyrinthe rendent difficile à suivre. Vous le lui indiquez, et il vous remercie d'un signe de tête avant de repartir au galop.",
           "3": "Vous continuez votre route au milieu du chemin. Quand le chevalier vous double, vous vous jetez de côté juste à temps, mais vous trébuchez contre un muret et tombez assis dans la poussière, les paumes écorchées.",

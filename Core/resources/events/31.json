@@ -105,8 +105,8 @@
               "max": 25
             }
           },
-          "health": -15,
-          "effect": "confounded"
+          "health": -30,
+          "effect": "hurt"
         },
         "1": {
           "requirements": {
