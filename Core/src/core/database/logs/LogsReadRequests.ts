@@ -178,18 +178,8 @@ export class LogsReadRequests {
 	 * Get the number of times a specific player has received the token merchant charity this week
 	 * @param playerKeycloakId - The keycloak id of the player we want to check on
 	 */
-	static async getTokenCharityCountReceivedByPlayerThisWeek(playerKeycloakId: string): Promise<number> {
-		const scope = await LogsReadRequests.resolveWeeklyShopBuyoutScope(playerKeycloakId);
-		if (!scope) {
-			return 0;
-		}
-		return LogsClassicalShopBuyouts.count({
-			where: {
-				playerId: scope.playerId,
-				shopItem: ShopItemType.TOKEN_CHARITY,
-				date: { [Op.gt]: scope.startOfWeek }
-			}
-		});
+	static getTokenCharityCountReceivedByPlayerThisWeek(playerKeycloakId: string): Promise<number> {
+		return LogsReadRequests.getAmountOfShopItemsBoughtByPlayerThisWeek(playerKeycloakId, [ShopItemType.TOKEN_CHARITY]);
 	}
 
 	/**
