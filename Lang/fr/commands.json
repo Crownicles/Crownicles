@@ -2407,7 +2407,7 @@
       },
       "remedyCrystalOintment": {
         "name": "{emote:potions.103} $t(models:potions.103)",
-        "info": "Guérit : {emote:effects.injured} **$t(models:alterations.names.injured)**."
+        "info": "Guérit : {emote:effects.hurt} **$t(models:alterations.names.hurt)**, {emote:effects.injured} **$t(models:alterations.names.injured)**."
       }
     }
   },

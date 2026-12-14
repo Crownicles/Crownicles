@@ -145,9 +145,14 @@ describe("The sheet of an affection", () => {
 			...inCityWithInn(false)
 		});
 
-		expect(sheet?.remedies).toEqual([{
-			remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.ANY_INN
-		}]);
+		expect(sheet?.remedies).toEqual([
+			{
+				remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.ANY_INN
+			},
+			{
+				remedy: COOKED_REMEDIES.CRYSTAL_OINTMENT, source: REMEDY_SOURCES.RECIPE_UNKNOWN
+			}
+		]);
 	});
 
 	it("does not send to the inn of a city without one, nor of an unknown place", async () => {

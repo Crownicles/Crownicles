@@ -205,7 +205,7 @@ export class Effect {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
 		effects: { fragile: true },
-		remedies: [ALTERATION_REMEDIES.BED]
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.CRYSTAL_OINTMENT]
 	});
 
 	public static readonly SICK = new Effect("sick", ":sick:", 330, {
@@ -228,8 +228,9 @@ export class Effect {
 
 		// Two wounds, or a wound and a burn: it combines like a wound with the other affections
 		fusion: true,
+
+		// Not fragile: for its long duration, the heals capped at half the health are enough, so that it can be played through
 		effects: {
-			fragile: true,
 			maxHealthRatio: AlterationConstants.INJURED_MAX_HEALTH_RATIO,
 			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING }
 		},
