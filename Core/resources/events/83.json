@@ -108,7 +108,7 @@
               "min": 130
             }
           },
-          "money": 200,
+          "money": 500,
           "randomItem": {
             "rarity": {
               "min": 3

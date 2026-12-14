@@ -11,7 +11,8 @@
           "karma": 1
         },
         "2": {
-          "effect": "confounded"
+          "effect": "confounded",
+          "health": -10
         },
         "3": {
           "money": -250
@@ -46,14 +47,19 @@
               9
             ]
           },
-          "karma": 1
+          "karma": 1,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         }
       }
     },
     "help": {
       "outcomes": {
         "0": {
-          "health": -12,
+          "health": -25,
           "effect": "feetHurt",
           "karma": 1
         },
@@ -176,8 +182,8 @@
               "max": 340
             }
           },
-          "health": -20,
-          "effect": "confounded",
+          "health": -30,
+          "effect": "hurt",
           "karma": -8
         },
         "3": {
@@ -204,8 +210,8 @@
               "max": 25
             }
           },
-          "health": -20,
-          "effect": "confounded",
+          "health": -55,
+          "effect": "injured",
           "karma": -10
         },
         "6": {

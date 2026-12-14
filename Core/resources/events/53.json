@@ -55,7 +55,7 @@
               "min": 500
             }
           },
-          "money": 300,
+          "money": 500,
           "karma": 4,
           "effect": "occupied",
           "lostTime": 20
@@ -306,8 +306,9 @@
               "max": 40
             }
           },
-          "health": -5,
-          "karma": -5
+          "health": -40,
+          "karma": -5,
+          "effect": "hurt"
         },
         "6": {
           "requirements": {

@@ -250,7 +250,7 @@
               ]
             }
           },
-          "money": 100,
+          "money": 450,
           "karma": 1
         },
         "11": {
@@ -284,8 +284,9 @@
               "max": 180
             }
           },
-          "health": -12,
-          "karma": 1
+          "health": -30,
+          "karma": 1,
+          "effect": "hurt"
         },
         "2": {
           "requirements": {

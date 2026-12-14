@@ -137,7 +137,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "money": 200,
+          "money": 600,
           "karma": 5
         },
         "8": {
@@ -251,8 +251,8 @@
               "max": 25
             }
           },
-          "health": -45,
-          "effect": "hurt",
+          "health": -60,
+          "effect": "injured",
           "karma": -20
         },
         "3": {
@@ -357,7 +357,7 @@
               "max": 180
             }
           },
-          "health": -15,
+          "health": -35,
           "effect": "feetHurt",
           "karma": 3
         },
@@ -368,7 +368,7 @@
               "max": 519
             }
           },
-          "health": -8,
+          "health": -12,
           "effect": "confounded",
           "karma": 3
         },

@@ -46,7 +46,10 @@
             }
           },
           "randomItem": {
-            "category": 2
+            "category": 2,
+            "rarity": {
+              "min": 5
+            }
           },
           "tags": [
             "drinkAlcohol"
@@ -73,7 +76,7 @@
               "master_chef"
             ]
           },
-          "money": 200,
+          "money": 500,
           "effect": "occupied",
           "lostTime": 20,
           "tags": [
@@ -333,8 +336,8 @@
               "max": 39
             }
           },
-          "health": -30,
-          "effect": "hurt",
+          "health": -50,
+          "effect": "injured",
           "money": -200,
           "karma": -8
         },

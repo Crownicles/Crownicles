@@ -232,7 +232,12 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "petLove": 2
+          "petLove": 2,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         },
         "14": {
           "requirements": {

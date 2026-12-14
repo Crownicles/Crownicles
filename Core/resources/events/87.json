@@ -16,8 +16,8 @@
               "max": 25
             }
           },
-          "health": -10,
-          "effect": "feetHurt"
+          "health": -50,
+          "effect": "injured"
         },
         "4": {
           "requirements": {
@@ -36,7 +36,7 @@
           }
         },
         "6": {
-          "health": -16,
+          "health": -28,
           "effect": "hurt"
         },
         "7": {
@@ -285,7 +285,11 @@
               95
             ]
           },
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
           "petLove": 1
         }
       }

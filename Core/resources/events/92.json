@@ -19,8 +19,8 @@
               "max": 60
             }
           },
-          "health": -16,
-          "effect": "confounded",
+          "health": -28,
+          "effect": "hurt",
           "karma": -1
         },
         "3": {
@@ -101,8 +101,8 @@
               "max": 39
             }
           },
-          "health": -25,
-          "effect": "hurt",
+          "health": -50,
+          "effect": "injured",
           "karma": -1
         },
         "8": {
@@ -122,7 +122,7 @@
               4
             ]
           },
-          "money": 100,
+          "money": 450,
           "karma": -1,
           "tags": [
             "drinkAlcohol"
@@ -179,8 +179,8 @@
               "min": 700
             }
           },
-          "money": 120,
-          "health": 10,
+          "money": 400,
+          "health": 25,
           "karma": 3
         },
         "3": {

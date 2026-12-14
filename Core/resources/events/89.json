@@ -274,7 +274,8 @@
             }
           },
           "health": -40,
-          "karma": 3
+          "karma": 3,
+          "effect": "hurt"
         },
         "7": {}
       }

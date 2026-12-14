@@ -99,8 +99,8 @@
               "max": -30
             }
           },
-          "health": -15,
-          "effect": "confounded",
+          "health": -30,
+          "effect": "hurt",
           "karma": -5
         },
         "11": {
@@ -109,7 +109,8 @@
               "max": 340
             }
           },
-          "health": -15
+          "health": -25,
+          "effect": "hurt"
         },
         "12": {
           "requirements": {
@@ -141,7 +142,7 @@
               "max": 699
             }
           },
-          "health": -10,
+          "health": -20,
           "effect": "confounded",
           "karma": -2
         },
@@ -166,7 +167,7 @@
               "min": 40
             }
           },
-          "health": 30,
+          "health": 60,
           "forceStayInCity": true,
           "karma": 2
         },
@@ -283,8 +284,8 @@
               "min": -29
             }
           },
-          "health": -35,
-          "effect": "hurt",
+          "health": -55,
+          "effect": "injured",
           "karma": 2
         },
         "4": {
@@ -330,7 +331,7 @@
               "min": -29
             }
           },
-          "money": 300,
+          "money": 800,
           "karma": 2
         },
         "9": {
@@ -390,7 +391,7 @@
               "min": -29
             }
           },
-          "money": 300,
+          "money": 500,
           "karma": 2
         },
         "4": {

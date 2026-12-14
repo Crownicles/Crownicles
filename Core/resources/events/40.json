@@ -43,7 +43,12 @@
           "effect": "occupied",
           "lostTime": 30,
           "health": 15,
-          "karma": 1
+          "karma": 1,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         },
         "4": {
           "requirements": {
@@ -185,7 +190,7 @@
               "max": 25
             }
           },
-          "health": -25,
+          "health": -45,
           "effect": "hurt",
           "karma": -5
         },

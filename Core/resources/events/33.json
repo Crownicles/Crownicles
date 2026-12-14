@@ -134,7 +134,7 @@
             "bigFeast",
             "drinkAlcohol"
           ],
-          "health": 40
+          "health": 70
         },
         "13": {
           "giveMaterials": {
@@ -220,7 +220,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "health": 15,
+          "health": 50,
           "karma": 2,
           "tags": [
             "bigFeast"
@@ -498,8 +498,8 @@
               "max": 40
             }
           },
-          "effect": "hurt",
-          "health": -20,
+          "effect": "injured",
+          "health": -55,
           "karma": -5
         },
         "5": {

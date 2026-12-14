@@ -21,7 +21,7 @@
               "max": 340
             }
           },
-          "health": -8,
+          "health": -15,
           "effect": "confounded"
         },
         "4": {
@@ -161,7 +161,7 @@
           },
           "effect": "occupied",
           "lostTime": 40,
-          "health": 12
+          "health": 50
         },
         "8": {
           "requirements": {
@@ -355,7 +355,7 @@
               "max": 40
             }
           },
-          "health": -6,
+          "health": -30,
           "effect": "feetHurt",
           "mapTypesDestination": [
             "ri"

@@ -8,8 +8,8 @@
               "max": 340
             }
           },
-          "effect": "confounded",
-          "health": -15,
+          "effect": "hurt",
+          "health": -25,
           "money": -60,
           "karma": -3,
           "tags": [
@@ -155,8 +155,9 @@
               86
             ]
           },
-          "effect": "freezing",
-          "money": -80
+          "effect": "hurt",
+          "money": -80,
+          "health": -40
         },
         "4": {
           "requirements": {
@@ -213,7 +214,8 @@
           },
           "randomItem": {},
           "effect": "occupied",
-          "lostTime": 30
+          "lostTime": 30,
+          "money": 450
         },
         "9": {
           "requirements": {

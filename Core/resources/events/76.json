@@ -97,7 +97,7 @@
               "min": 130
             }
           },
-          "money": 35,
+          "money": 500,
           "karma": 3
         },
         "4": {
@@ -150,8 +150,12 @@
               24
             ]
           },
-          "money": 65,
-          "karma": 3
+          "karma": 3,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         },
         "4": {
           "requirements": {

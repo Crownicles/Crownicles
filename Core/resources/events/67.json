@@ -28,7 +28,8 @@
               "max": 25
             }
           },
-          "effect": "confounded"
+          "effect": "confounded",
+          "health": -12
         },
         "4": {
           "requirements": {
@@ -85,7 +86,10 @@
             }
           },
           "randomItem": {
-            "category": 2
+            "category": 2,
+            "rarity": {
+              "min": 5
+            }
           },
           "karma": 1
         },

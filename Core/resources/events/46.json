@@ -387,7 +387,11 @@
               24
             ]
           },
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
           "karma": 2
         },
         "5": {

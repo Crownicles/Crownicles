@@ -134,7 +134,7 @@
               "min": 500
             }
           },
-          "money": 300,
+          "money": 600,
           "effect": "occupied",
           "lostTime": 60,
           "karma": 5
@@ -213,8 +213,8 @@
               "max": 39
             }
           },
-          "health": -35,
-          "effect": "hurt",
+          "health": -60,
+          "effect": "injured",
           "karma": 2
         },
         "10": {
@@ -244,7 +244,12 @@
             }
           },
           "money": 300,
-          "karma": 5
+          "karma": 5,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         },
         "13": {
           "consumeMaterials": {

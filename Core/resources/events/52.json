@@ -389,7 +389,7 @@
               "min": 130
             }
           },
-          "money": 200,
+          "money": 500,
           "karma": 2
         },
         "7": {
@@ -426,7 +426,11 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
           "karma": 3
         },
         "10": {

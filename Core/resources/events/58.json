@@ -250,7 +250,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "health": 20,
+          "health": 60,
           "karma": 1,
           "tags": [
             "meetGruffo"
@@ -313,7 +313,10 @@
             ]
           },
           "randomItem": {
-            "category": 2
+            "category": 2,
+            "rarity": {
+              "min": 5
+            }
           },
           "petLove": 1,
           "karma": 1,
@@ -364,7 +367,7 @@
           ]
         },
         "4": {
-          "health": -12,
+          "health": -25,
           "effect": "feetHurt",
           "mapTypesDestination": [
             "ri"
@@ -376,8 +379,8 @@
               "max": 40
             }
           },
-          "health": -25,
-          "effect": "confounded",
+          "health": -50,
+          "effect": "injured",
           "mapTypesDestination": [
             "ri"
           ]

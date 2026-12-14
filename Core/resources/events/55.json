@@ -17,8 +17,8 @@
               "max": 40
             }
           },
-          "health": -12,
-          "effect": "freezing"
+          "health": -50,
+          "effect": "injured"
         },
         "4": {
           "requirements": {
@@ -339,7 +339,13 @@
             "badges": [
               "expert_expediteur"
             ]
-          }
+          },
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
+          "karma": 1
         }
       }
     }
