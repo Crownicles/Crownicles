@@ -1,5 +1,5 @@
 import {
-	afterAll, beforeAll, beforeEach, describe, expect, it
+	afterAll, beforeAll, beforeEach, describe, expect, it, vi
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
@@ -17,6 +17,8 @@ type RespawnModule = typeof import("../../src/core/death/Respawn");
 type RepairBillModule = typeof import("../../src/core/death/RepairBill");
 type NotaryModule = typeof import("../../src/core/report/ReportCityNotaryService");
 type InventorySlotModule = typeof import("../../src/core/database/game/models/InventorySlot");
+type RecoveryNotificationsModule = typeof import("../../src/core/death/RecoveryNotifications");
+type PacketUtilsModule = typeof import("../../src/core/utils/PacketUtils");
 
 const N_CONCURRENT = 10;
 const RARE_WEAPON_ID = 1;
@@ -40,6 +42,8 @@ describe("death rework races", () => {
 	let repairBill: RepairBillModule;
 	let notary: NotaryModule;
 	let inventorySlots: InventorySlotModule;
+	let recoveryNotifications: RecoveryNotificationsModule;
+	let packetUtils: PacketUtilsModule;
 
 	beforeAll(async () => {
 		env = await setupCoreForTests("deathrework");
@@ -51,6 +55,8 @@ describe("death rework races", () => {
 		repairBill = loadProductionModule<RepairBillModule>("core/death/RepairBill");
 		notary = loadProductionModule<NotaryModule>("core/report/ReportCityNotaryService");
 		inventorySlots = loadProductionModule<InventorySlotModule>("core/database/game/models/InventorySlot");
+		recoveryNotifications = loadProductionModule<RecoveryNotificationsModule>("core/death/RecoveryNotifications");
+		packetUtils = loadProductionModule<PacketUtilsModule>("core/utils/PacketUtils");
 	});
 
 	afterAll(async () => {
@@ -154,5 +160,28 @@ describe("death rework races", () => {
 		await poor.reload();
 		expect([indebted.money, indebted.debt]).toEqual([400, 0]);
 		expect([poor.money, poor.debt]).toEqual([0, 700]);
+	});
+
+	it(`tells a rested dead player once when ${N_CONCURRENT} notification loops run at once`, async () => {
+		const restedHours = 15;
+		const dead = await createPlayer({ effectId: Effect.DEAD.id });
+		await Player.update({
+			effectDuration: Effect.DEAD.timeMinutes,
+			effectEndDate: new Date(Date.now() - restedHours * 3_600_000 + Effect.DEAD.timeMinutes * 60_000),
+			convalescenceNotified: false
+		}, { where: { id: dead.id } });
+		const sent = vi.spyOn(packetUtils.PacketUtils, "sendNotifications").mockImplementation(() => undefined);
+
+		try {
+			await runAllOrThrow(Array.from({ length: N_CONCURRENT }, () => recoveryNotifications.processDueRecoveryNotifications()));
+
+			const told = sent.mock.calls.flatMap(call => call[0]).filter(packet => packet.keycloakId === dead.keycloakId);
+			expect(told).toHaveLength(1);
+			await dead.reload();
+			expect(dead.convalescenceNotified).toBe(true);
+		}
+		finally {
+			sent.mockRestore();
+		}
 	});
 });

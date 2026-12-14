@@ -47,12 +47,28 @@ describe("recovery notifications", () => {
 				convalescenceNotified: false, effectId: Effect.DEAD.id, banned: false
 			}
 		});
-		expect(Player.update).toHaveBeenCalledWith({ convalescenceNotified: true }, { where: { id: [1, 3] } });
+		expect(vi.mocked(Player.update).mock.calls.map(call => call[1])).toEqual([1, 3].map(id => ({
+			where: {
+				id,
+				convalescenceNotified: false,
+				effectId: Effect.DEAD.id,
+				effectEndDate: deadFor(id, id === 1 ? 15 : 14).effectEndDate
+			}
+		})));
 		const packets = vi.mocked(PacketUtils.sendNotifications).mock.calls[0][0];
 		expect(packets.every(packet => packet instanceof PlayerRecoveredNotificationPacket)).toBe(true);
 		expect(packets.map(packet => packet.keycloakId)).toEqual(["dead-1", "dead-3"]);
 		expect(vi.mocked(Player.update).mock.invocationCallOrder[0])
 			.toBeLessThan(vi.mocked(PacketUtils.sendNotifications).mock.invocationCallOrder[0]);
+	});
+
+	it("does not tell a player who came back or died again since being read", async () => {
+		vi.spyOn(Player, "findAll").mockResolvedValue([deadFor(1, 15), deadFor(3, 14)]);
+		vi.mocked(Player.update).mockResolvedValueOnce([0]).mockResolvedValueOnce([1]);
+
+		await processDueRecoveryNotifications(NOW);
+
+		expect(vi.mocked(PacketUtils.sendNotifications).mock.calls[0][0].map(packet => packet.keycloakId)).toEqual(["dead-3"]);
 	});
 
 	it("sends nothing while every dead player still rests", async () => {

@@ -6,8 +6,25 @@ import { PacketUtils } from "../utils/PacketUtils";
 import { isFullyRecovered } from "./Respawn";
 
 /**
- * Tell each dead player once that they rested long enough: /respawn gives back their whole health. The flag is stored
- * before sending, so that the message is never sent twice
+ * Claim the notification of the death the player was read in: it only succeeds while the player is still dead of the
+ * same death and not told yet. A player who came back meanwhile, or died again, is not told for the death that was read
+ * @param player
+ */
+async function claimRecoveryNotification(player: Player): Promise<boolean> {
+	const [claimed] = await Player.update({ convalescenceNotified: true }, {
+		where: {
+			id: player.id,
+			convalescenceNotified: false,
+			effectId: Effect.DEAD.id,
+			effectEndDate: player.effectEndDate
+		}
+	});
+	return claimed === 1;
+}
+
+/**
+ * Tell each dead player once that they rested long enough: /respawn gives back their whole health. The notification is
+ * claimed before sending, so that the message is never sent twice
  * @param now
  */
 export async function processDueRecoveryNotifications(now = new Date()): Promise<void> {
@@ -25,10 +42,13 @@ export async function processDueRecoveryNotifications(now = new Date()): Promise
 			banned: false
 		}
 	});
-	const recovered = resting.filter(player => isFullyRecovered(player, now));
-	if (recovered.length === 0) {
-		return;
+	const told: Player[] = [];
+	for (const player of resting.filter(resting => isFullyRecovered(resting, now))) {
+		if (await claimRecoveryNotification(player)) {
+			told.push(player);
+		}
 	}
-	await Player.update({ convalescenceNotified: true }, { where: { id: recovered.map(player => player.id) } });
-	PacketUtils.sendNotifications(recovered.map(player => makePacket(PlayerRecoveredNotificationPacket, { keycloakId: player.keycloakId })));
+	if (told.length > 0) {
+		PacketUtils.sendNotifications(told.map(player => makePacket(PlayerRecoveredNotificationPacket, { keycloakId: player.keycloakId })));
+	}
 }
