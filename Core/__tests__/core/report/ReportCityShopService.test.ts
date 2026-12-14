@@ -126,7 +126,7 @@ import {
 	BuyCallbackResult, ShopItem
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorShop";
 import {
-	ShopConstants, ShopCurrency
+	APOTHECARY_CUSTOMER_RANKS, ShopConstants, ShopCurrency
 } from "../../../../Lib/src/constants/ShopConstants";
 import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
 import { GardenConstants } from "../../../../Lib/src/constants/GardenConstants";
@@ -438,14 +438,18 @@ describe("gem shops", () => {
 });
 
 describe("apothecary", () => {
-	it("sells the remedies of Boug-Coton with the remedies left this week, logged as a classical shop", async () => {
+	it("sells the remedies of Boug-Coton with the remedies left this week and the rank of the player, logged as a classical shop", async () => {
 		vi.mocked(getApothecaryShopItems).mockReturnValue([shopItem(ShopItemType.REMEDY_HERBAL_TEA), shopItem(ShopItemType.REMEDY_CRYSTAL_OINTMENT)]);
 		vi.mocked(getRemainingApothecaryRemedies).mockResolvedValue(1);
 
 		const options = await openShop("apothecary", getCity("boug_coton"));
 
 		expect(itemsOf(options)).toEqual([["remedies", [ShopItemType.REMEDY_HERBAL_TEA, ShopItemType.REMEDY_CRYSTAL_OINTMENT]]]);
-		expect(options.additionalShopData).toEqual({ remainingRemedies: 1 });
+		expect(options.additionalShopData).toEqual({
+			apothecary: {
+				remainingRemedies: 1, customerRank: APOTHECARY_CUSTOMER_RANKS.NEWCOMER
+			}
+		});
 		await options.logger?.(player.keycloakId, ShopItemType.REMEDY_HERBAL_TEA);
 		expect(logs?.logClassicalShopBuyout).toHaveBeenCalled();
 	});

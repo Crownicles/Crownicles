@@ -8,7 +8,9 @@ import {
 	CrowniclesPacket, PacketContext, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 import { ItemWithDetails } from "../../types/ItemWithDetails";
-import { ShopCurrency } from "../../constants/ShopConstants";
+import {
+	ApothecaryCustomerRank, ShopCurrency
+} from "../../constants/ShopConstants";
 import {
 	ShopItemType
 } from "../../constants/LogsConstants";
@@ -136,8 +138,16 @@ export type additionalShopData = {
 	remainingTokens?: number;
 	weeklyPlants?: PlantId[];
 
+	apothecary?: ApothecaryShopData;
+};
+
+export type ApothecaryShopData = {
+
 	// Remedies the apothecary still sells the player this week
-	remainingRemedies?: number;
+	remainingRemedies: number;
+
+	// Rank the player is served at, which sets the price of the remedies
+	customerRank: ApothecaryCustomerRank;
 };
 
 type ShopReaction = ReactionCollectorShopItemReaction | ReactionCollectorShopCloseReaction;

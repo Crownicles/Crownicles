@@ -54,6 +54,7 @@ import { getVeterinarianShopItem } from "../utils/VeterinarianShopItems";
 import {
 	getApothecaryShopItems, getRemainingApothecaryRemedies
 } from "../utils/ApothecaryShopItems";
+import { getApothecaryCustomerRank } from "../../../../Lib/src/utils/ApothecaryUtils";
 import {
 	getMissionSkipShopItem, getQuestMasterBadgeShopItem
 } from "../utils/MissionManagerShopItems";
@@ -558,7 +559,12 @@ export async function openApothecary({
 		player,
 		logger: classicalShopLogger(),
 		cityId: city.id,
-		additionalShopData: { remainingRemedies: await getRemainingApothecaryRemedies(player.keycloakId) },
+		additionalShopData: {
+			apothecary: {
+				remainingRemedies: await getRemainingApothecaryRemedies(player.keycloakId),
+				customerRank: getApothecaryCustomerRank(player.level)
+			}
+		},
 		onClose
 	});
 }

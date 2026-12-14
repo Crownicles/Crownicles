@@ -985,7 +985,7 @@
         },
         "apothecary": {
           "label": "L'Apothicaire",
-          "description": "Une boutique étroite aux étagères couvertes de fioles. L'apothicaire fait ses prix à la tête du client : un aventurier aguerri paie bien plus cher qu'un débutant. Il ne vend que quelques remèdes par semaine à chacun."
+          "description": "Une boutique cossue aux étagères couvertes de fioles. À Boug-Coton, le prix d'un remède montre le rang de celui qui l'achète : les aventuriers renommés tiennent à payer le prix fort, pour que chacun sache qui ils sont. L'apothicaire ne vend que quelques remèdes par semaine à chacun."
         }
       },
       "inns": {
@@ -1836,9 +1836,15 @@
       "prestige": "Prestige",
       "services": "Services",
       "remoteHarvestTalisman": "Talisman du Cœur Sylvestre",
-      "remedies_zero": "Remèdes (plus aucun avant la semaine prochaine)",
-      "remedies_one": "Remède ({{count}} disponible cette semaine)",
-      "remedies_other": "Remèdes ({{count}} disponibles cette semaine)"
+      "remedies_zero": "Remèdes, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) (plus aucun avant la semaine prochaine)",
+      "remedies_one": "Remède, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) ({{count}} disponible cette semaine)",
+      "remedies_other": "Remèdes, tarif des $t(commands:shop.apothecaryRanks.{{rank}}) ({{count}} disponibles cette semaine)"
+    },
+    "apothecaryRanks": {
+      "newcomer": "nouveaux venus",
+      "adventurer": "aventuriers",
+      "veteran": "vétérans",
+      "renowned": "aventuriers renommés"
     },
     "chooseSlotTitle": "{{pseudo}}, nouvel emplacement d'inventaire",
     "chooseSlotIndication": "Choisissez un nouvel emplacement d'inventaire ou annulez :",

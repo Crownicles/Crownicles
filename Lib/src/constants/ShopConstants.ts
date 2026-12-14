@@ -57,8 +57,8 @@ export abstract class ShopConstants {
 	 * The apothecary sells the cooked remedies very expensive: a few days of the money the player earns, more for a
 	 * remedy whose recipe is harder, so that cooking stays the cheaper way and the purchase is a sink of money.
 	 * The price follows the income of the level so that a remedy weighs as much on a veteran as on a beginner: a fixed
-	 * price would be out of reach of the first or nothing to the second. In the game, the apothecary sizes up his
-	 * customers (see the description of the shop)
+	 * price would be out of reach of the first or nothing to the second. In the game, the price shows the rank of the
+	 * customer, and the renowned adventurers of Boug-Coton insist on paying the highest one
 	 */
 	static readonly APOTHECARY = {
 		// Money a regular player earns per day at these levels, measured for the debt cap of the death rework (#5189)
@@ -72,12 +72,27 @@ export abstract class ShopConstants {
 				MONEY: 4100
 			}
 		},
+
+		// The customers are served at the newcomer rank below the low income level, then as adventurers, as veterans from this level, and as renowned adventurers from the high income level
+		VETERAN_RANK_LEVEL: 80,
 		BASE_DAYS_OF_INCOME: 1.5,
 		DAYS_OF_INCOME_PER_RECIPE_LEVEL: 0.25,
 		PRICE_ROUNDING: 50,
 		WEEKLY_LIMIT: 2
 	};
 }
+
+/**
+ * Rank the apothecary serves a customer at, shown with the price of the remedies
+ */
+export const APOTHECARY_CUSTOMER_RANKS = {
+	NEWCOMER: "newcomer",
+	ADVENTURER: "adventurer",
+	VETERAN: "veteran",
+	RENOWNED: "renowned"
+} as const;
+
+export type ApothecaryCustomerRank = typeof APOTHECARY_CUSTOMER_RANKS[keyof typeof APOTHECARY_CUSTOMER_RANKS];
 
 export enum ShopCurrency {
 	MONEY = "money",

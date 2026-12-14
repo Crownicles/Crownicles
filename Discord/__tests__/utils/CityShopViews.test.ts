@@ -10,12 +10,12 @@ import {
 vi.mock("../../src/translations/i18n", () => ({
 	default: {
 		t: (key: string, opts?: {
-			plantId?: number; count?: number;
+			plantId?: number; count?: number; rank?: string;
 		}): string => {
 			if (opts?.plantId !== undefined) {
 				return `${key}:${opts.plantId}`;
 			}
-			return opts?.count !== undefined ? `${key}#${opts.count}` : key;
+			return opts?.count !== undefined ? `${key}#${opts.count}@${opts.rank}` : key;
 		}
 	}
 }));
@@ -37,7 +37,9 @@ import {
 import { ShopItemType } from "../../../Lib/src/constants/LogsConstants";
 import { ReactionCollectorShopItemReaction } from "../../../Lib/src/packets/interaction/ReactionCollectorShop";
 import { ReactionCollectorCreationPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorPacket";
-import { ShopCurrency } from "../../../Lib/src/constants/ShopConstants";
+import {
+	APOTHECARY_CUSTOMER_RANKS, ShopCurrency
+} from "../../../Lib/src/constants/ShopConstants";
 
 function buildItemReaction(shopItemId: ShopItemType, amount: number, price: number): {
 	type: string; data: ReactionCollectorShopItemReaction;
@@ -282,7 +284,7 @@ describe("buildItemDisplay", () => {
 });
 
 describe("buildShopMainContainer", () => {
-	function categoryTitleOf(shopItemId: ShopItemType, additionalShopData: Record<string, number>): string {
+	function categoryTitleOf(shopItemId: ShopItemType, additionalShopData: Record<string, unknown>): string {
 		const container = buildShopMainContainer({
 			data: {
 				availableCurrency: 0,
@@ -297,8 +299,12 @@ describe("buildShopMainContainer", () => {
 		return title?.[0] ?? "";
 	}
 
-	it("counts in the title of the apothecary the remedies the player can still buy this week", () => {
-		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { remainingRemedies: 1 })).toBe("commands:shop.shopCategories.cat#1");
-		expect(categoryTitleOf(ShopItemType.RANDOM_ITEM, { remainingRemedies: 1 })).toBe("commands:shop.shopCategories.cat");
+	it("tells in the title of the apothecary the rank of the player and the remedies left this week", () => {
+		const apothecary = {
+			remainingRemedies: 1, customerRank: APOTHECARY_CUSTOMER_RANKS.RENOWNED
+		};
+
+		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { apothecary })).toBe("commands:shop.shopCategories.cat#1@renowned");
+		expect(categoryTitleOf(ShopItemType.RANDOM_ITEM, { apothecary })).toBe("commands:shop.shopCategories.cat");
 	});
 });

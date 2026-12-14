@@ -1,4 +1,6 @@
-import { ShopConstants } from "../constants/ShopConstants";
+import {
+	APOTHECARY_CUSTOMER_RANKS, ApothecaryCustomerRank, ShopConstants
+} from "../constants/ShopConstants";
 import { ShopItemType } from "../constants/LogsConstants";
 import {
 	COOKED_REMEDIES, CookedRemedy
@@ -48,4 +50,29 @@ export function getApothecaryRemedyPrice(level: number, recipeLevel: number): nu
 	} = ShopConstants.APOTHECARY;
 	const days = BASE_DAYS_OF_INCOME + recipeLevel * DAYS_OF_INCOME_PER_RECIPE_LEVEL;
 	return Math.round(getDailyIncome(level) * days / PRICE_ROUNDING) * PRICE_ROUNDING;
+}
+
+/**
+ * Lowest level of each rank, from the highest rank
+ */
+const CUSTOMER_RANK_LEVELS: readonly {
+	rank: ApothecaryCustomerRank; level: number;
+}[] = [
+	{
+		rank: APOTHECARY_CUSTOMER_RANKS.RENOWNED, level: ShopConstants.APOTHECARY.DAILY_INCOME.HIGH.LEVEL
+	},
+	{
+		rank: APOTHECARY_CUSTOMER_RANKS.VETERAN, level: ShopConstants.APOTHECARY.VETERAN_RANK_LEVEL
+	},
+	{
+		rank: APOTHECARY_CUSTOMER_RANKS.ADVENTURER, level: ShopConstants.APOTHECARY.DAILY_INCOME.LOW.LEVEL
+	}
+];
+
+/**
+ * Rank the apothecary serves the player at: the newcomers pay the lowest price, the renowned adventurers the highest
+ * @param level
+ */
+export function getApothecaryCustomerRank(level: number): ApothecaryCustomerRank {
+	return CUSTOMER_RANK_LEVELS.find(rankLevel => level >= rankLevel.level)?.rank ?? APOTHECARY_CUSTOMER_RANKS.NEWCOMER;
 }

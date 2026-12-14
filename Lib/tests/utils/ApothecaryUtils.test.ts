@@ -2,8 +2,9 @@ import {
 	describe, expect, it
 } from "vitest";
 import {
-	getApothecaryRemedyPrice, getDailyIncome
+	getApothecaryCustomerRank, getApothecaryRemedyPrice, getDailyIncome
 } from "../../src/utils/ApothecaryUtils";
+import { APOTHECARY_CUSTOMER_RANKS } from "../../src/constants/ShopConstants";
 
 describe("getDailyIncome", () => {
 	it("follows the money a regular player earns: flat below the low level and above the high one, a straight line between", () => {
@@ -21,5 +22,20 @@ describe("getApothecaryRemedyPrice", () => {
 		expect(getApothecaryRemedyPrice(30, 8)).toBe(2450);
 		expect(getApothecaryRemedyPrice(110, 1)).toBe(7200);
 		expect(getApothecaryRemedyPrice(110, 8)).toBe(14350);
+	});
+});
+
+describe("getApothecaryCustomerRank", () => {
+	it("serves the newcomers at the lowest price and the renowned adventurers at the highest", () => {
+		expect([1, 49, 50, 79, 80, 109, 110, 200].map(getApothecaryCustomerRank)).toEqual([
+			APOTHECARY_CUSTOMER_RANKS.NEWCOMER,
+			APOTHECARY_CUSTOMER_RANKS.NEWCOMER,
+			APOTHECARY_CUSTOMER_RANKS.ADVENTURER,
+			APOTHECARY_CUSTOMER_RANKS.ADVENTURER,
+			APOTHECARY_CUSTOMER_RANKS.VETERAN,
+			APOTHECARY_CUSTOMER_RANKS.VETERAN,
+			APOTHECARY_CUSTOMER_RANKS.RENOWNED,
+			APOTHECARY_CUSTOMER_RANKS.RENOWNED
+		]);
 	});
 });
