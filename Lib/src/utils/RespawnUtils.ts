@@ -5,7 +5,7 @@ import { ItemUpgradeLevel } from "../constants/BlacksmithConstants";
 import { getUpgradePrice } from "./BlacksmithUtils";
 import { ItemEnchantment } from "../types/ItemEnchantment";
 import {
-	RepairableItem, RepairBillMemory, RepairBillSettlement
+	RepairableItem, RepairBillSettlement
 } from "../types/RepairBill";
 import {
 	CappedHealth, HealthLossCap
@@ -131,23 +131,21 @@ export function getRepairBill(items: RepairableItem[]): number {
 }
 
 /**
- * Remember the bill of the equipment worn during a big event: a bill at least as high replaces the memory, a lower one
- * only replaces it once the remembered equipment was left aside during the number of big events of the memory
- * @param memory
+ * Remember the bill of the equipment worn during a big event, among the bills of the last big events: the oldest one is
+ * forgotten once the number of big events of the memory is reached
+ * @param recentBills Bills of the previous big events, the oldest first
  * @param currentBill Bill of the equipment worn during this big event
  */
-export function rememberRepairBill(memory: RepairBillMemory, currentBill: number): RepairBillMemory {
-	const bigEventsSince = memory.bigEventsSince + 1;
-	if (currentBill >= memory.bill || bigEventsSince >= RespawnConstants.REPAIR_BILL_MEMORY_BIG_EVENTS) {
-		return {
-			bill: currentBill,
-			bigEventsSince: 0
-		};
-	}
-	return {
-		bill: memory.bill,
-		bigEventsSince
-	};
+export function rememberRepairBill(recentBills: number[], currentBill: number): number[] {
+	return [...recentBills, currentBill].slice(-RespawnConstants.REPAIR_BILL_MEMORY_BIG_EVENTS);
+}
+
+/**
+ * Highest bill of the equipment worn during the last big events
+ * @param recentBills
+ */
+export function getRememberedRepairBill(recentBills: number[]): number {
+	return Math.max(0, ...recentBills);
 }
 
 /**

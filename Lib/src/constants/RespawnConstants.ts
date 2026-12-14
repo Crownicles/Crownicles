@@ -41,7 +41,7 @@ export abstract class RespawnConstants {
 	static readonly REPAIR_UPGRADES_AND_ENCHANTMENT_MULTIPLIER = 2.5;
 
 	/**
-	 * Number of big events the highest repair bill of the worn equipment is remembered for
+	 * Number of big events the repair bills of the worn equipment are remembered for: a death bills the highest of them
 	 */
 	static readonly REPAIR_BILL_MEMORY_BIG_EVENTS = 5;
 

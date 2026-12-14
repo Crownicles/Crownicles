@@ -344,10 +344,8 @@ export class Player extends Model {
 
 	declare deathEffectLostTime: number;
 
-	// Highest repair bill of the equipment worn during the last big events, and the number of big events since it was worn
-	declare repairBillMemory: number;
-
-	declare repairBillMemoryAge: number;
+	// Repair bills of the equipment worn during the last big events, the oldest first, separated by commas
+	declare recentRepairBills: string;
 
 	// False from a death until the player is told they rested long enough to come back with their whole health
 	declare convalescenceNotified: boolean;
@@ -2413,15 +2411,10 @@ export function initModel(sequelize: Sequelize): void {
 			allowNull: false,
 			defaultValue: true
 		},
-		repairBillMemory: {
-			type: DataTypes.INTEGER.UNSIGNED,
+		recentRepairBills: {
+			type: DataTypes.STRING(64), // eslint-disable-line new-cap
 			allowNull: false,
-			defaultValue: 0
-		},
-		repairBillMemoryAge: {
-			type: DataTypes.TINYINT.UNSIGNED,
-			allowNull: false,
-			defaultValue: 0
+			defaultValue: ""
 		},
 		fightPointsLost: {
 			type: DataTypes.INTEGER,

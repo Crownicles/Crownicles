@@ -6,6 +6,7 @@ import {
 	getDebtCap,
 	getHealthAlert,
 	getHealthLossCap,
+	getRememberedRepairBill,
 	getRepairBill,
 	getRepairPrice,
 	getFullRecoveryTime,
@@ -217,38 +218,34 @@ describe("RespawnUtils", () => {
 	});
 
 	describe("rememberRepairBill", () => {
-		it("replaces the memory with a bill at least as high and starts counting again", () => {
-			expect(rememberRepairBill({
-				bill: 1000, bigEventsSince: 3
-			}, 1000)).toEqual({
-				bill: 1000, bigEventsSince: 0
-			});
-			expect(rememberRepairBill({
-				bill: 1000, bigEventsSince: 3
-			}, 2000)).toEqual({
-				bill: 2000, bigEventsSince: 0
-			});
+		it("adds the bill of the big event after the previous ones", () => {
+			expect(rememberRepairBill([], 1000)).toEqual([1000]);
+			expect(rememberRepairBill([1000, 900], 10)).toEqual([1000, 900, 10]);
 		});
 
-		it("keeps a higher bill while counting the big events worn without it", () => {
-			expect(rememberRepairBill({
-				bill: 1000, bigEventsSince: 0
-			}, 10)).toEqual({
-				bill: 1000, bigEventsSince: 1
-			});
-		});
-
-		it("only lets the bill fall after the big events of the memory spent without the remembered equipment", () => {
-			let memory = {
-				bill: 20000, bigEventsSince: 0
-			};
-			for (let bigEvent = 1; bigEvent < RespawnConstants.REPAIR_BILL_MEMORY_BIG_EVENTS; bigEvent++) {
-				memory = rememberRepairBill(memory, 500);
-				expect(memory.bill).toBe(20000);
+		it("forgets the oldest bill once the big events of the memory are reached", () => {
+			let recentBills: number[] = [];
+			for (let bigEvent = 1; bigEvent <= RespawnConstants.REPAIR_BILL_MEMORY_BIG_EVENTS; bigEvent++) {
+				recentBills = rememberRepairBill(recentBills, bigEvent);
 			}
-			expect(rememberRepairBill(memory, 500)).toEqual({
-				bill: 500, bigEventsSince: 0
-			});
+
+			expect(rememberRepairBill(recentBills, 100)).toEqual([2, 3, 4, 5, 100]);
+		});
+	});
+
+	describe("getRememberedRepairBill", () => {
+		it("bills nothing without a remembered big event", () => {
+			expect(getRememberedRepairBill([])).toBe(0);
+		});
+
+		it("falls to the next highest bill of the window when the highest one is forgotten", () => {
+			let recentBills: number[] = [];
+			for (const bill of [1000, 900, 800, 700, 600]) {
+				recentBills = rememberRepairBill(recentBills, bill);
+			}
+			expect(getRememberedRepairBill(recentBills)).toBe(1000);
+
+			expect(getRememberedRepairBill(rememberRepairBill(recentBills, 100))).toBe(900);
 		});
 	});
 

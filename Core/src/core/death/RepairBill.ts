@@ -7,8 +7,11 @@ import { GenericItem } from "../../data/GenericItem";
 import { RepairableItem } from "../../../../Lib/src/types/RepairBill";
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import {
-	getRepairBill, rememberRepairBill
+	getRememberedRepairBill, getRepairBill, rememberRepairBill
 } from "../../../../Lib/src/utils/RespawnUtils";
+
+// The bills of the last big events are stored as a list of numbers separated by this character
+const REPAIR_BILLS_SEPARATOR = ",";
 
 type WornItem = {
 	item: GenericItem;
@@ -41,6 +44,12 @@ export function getWornEquipmentRepairBill(activeObjects: PlayerActiveObjects): 
 		.map(toRepairableItem));
 }
 
+function getRecentRepairBills(player: Player): number[] {
+	return player.recentRepairBills === ""
+		? []
+		: player.recentRepairBills.split(REPAIR_BILLS_SEPARATOR).map(Number);
+}
+
 /**
  * Remember the bill of the equipment worn during a big event, so that removing an equipment just before a report does
  * not lower the bill of a death. The player is blocked during the choice of the event: their equipment is the one they
@@ -48,12 +57,10 @@ export function getWornEquipmentRepairBill(activeObjects: PlayerActiveObjects): 
  * @param player
  */
 export async function rememberWornEquipmentBillUnderLock(player: Locked<Player>): Promise<void> {
-	const memory = rememberRepairBill({
-		bill: player.repairBillMemory,
-		bigEventsSince: player.repairBillMemoryAge
-	}, getWornEquipmentRepairBill(await InventorySlots.getPlayerActiveObjects(player.id)));
-	player.repairBillMemory = memory.bill;
-	player.repairBillMemoryAge = memory.bigEventsSince;
+	player.recentRepairBills = rememberRepairBill(
+		getRecentRepairBills(player),
+		getWornEquipmentRepairBill(await InventorySlots.getPlayerActiveObjects(player.id))
+	).join(REPAIR_BILLS_SEPARATOR);
 }
 
 /**
@@ -61,5 +68,8 @@ export async function rememberWornEquipmentBillUnderLock(player: Locked<Player>)
  * @param player
  */
 export async function getDeathRepairBill(player: Player): Promise<number> {
-	return Math.max(getWornEquipmentRepairBill(await InventorySlots.getPlayerActiveObjects(player.id)), player.repairBillMemory);
+	return Math.max(
+		getWornEquipmentRepairBill(await InventorySlots.getPlayerActiveObjects(player.id)),
+		getRememberedRepairBill(getRecentRepairBills(player))
+	);
 }

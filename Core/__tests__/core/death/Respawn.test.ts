@@ -42,7 +42,7 @@ const HOUR_MS = 3_600_000;
  * @param fields
  * @param timeDown - Time since the death: the knock out started then
  */
-function deadPlayer(fields: Partial<Pick<Player, "level" | "score" | "money" | "debt" | "repairBillMemory" | "deathEffectId" | "deathEffectLostTime">> = {}, timeDown = 0): Player {
+function deadPlayer(fields: Partial<Pick<Player, "level" | "score" | "money" | "debt" | "recentRepairBills" | "deathEffectId" | "deathEffectLostTime">> = {}, timeDown = 0): Player {
 	const player = Object.assign(Object.create(Player.prototype) as Player, {
 		id: 4,
 		keycloakId: "ghost",
@@ -51,8 +51,7 @@ function deadPlayer(fields: Partial<Pick<Player, "level" | "score" | "money" | "
 		score: 100_000,
 		money: 0,
 		debt: 0,
-		repairBillMemory: 0,
-		repairBillMemoryAge: 0,
+		recentRepairBills: "",
 		deathEffectId: null,
 		deathEffectLostTime: 0,
 		effectId: Effect.DEAD.id,
@@ -189,7 +188,7 @@ describe("respawnUnderLock", () => {
 
 	it("turns the missing money into a debt, the bill of the memory included, and erases what exceeds the cap", async () => {
 		const player = deadPlayer({
-			level: 1, money: 1000, debt: 11000, repairBillMemory: 50000
+			level: 1, money: 1000, debt: 11000, recentRepairBills: "50000"
 		});
 
 		const response = await respawn(player);

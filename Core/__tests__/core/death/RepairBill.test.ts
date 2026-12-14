@@ -79,20 +79,18 @@ describe("repair bill of a death", () => {
 	it("remembers the bill of the equipment worn during a big event", async () => {
 		vi.spyOn(InventorySlots, "getPlayerActiveObjects").mockResolvedValue(wearing());
 		const player = asPlayer({
-			id: 1, repairBillMemory: 0, repairBillMemoryAge: 3
+			id: 1, recentRepairBills: "10,20"
 		});
 
 		await rememberWornEquipmentBillUnderLock(player);
 
-		expect(player).toMatchObject({
-			repairBillMemory: wornBill, repairBillMemoryAge: 0
-		});
+		expect(player.recentRepairBills).toBe(`10,20,${wornBill}`);
 	});
 
 	it("still bills the equipment removed just before the report", async () => {
 		vi.spyOn(InventorySlots, "getPlayerActiveObjects").mockResolvedValue(wearing());
 		const player = asPlayer({
-			id: 1, repairBillMemory: 0, repairBillMemoryAge: 0
+			id: 1, recentRepairBills: ""
 		});
 		await rememberWornEquipmentBillUnderLock(player);
 
@@ -104,7 +102,7 @@ describe("repair bill of a death", () => {
 	it("only lowers the bill after the big events of the memory played with a cheaper equipment", async () => {
 		vi.spyOn(InventorySlots, "getPlayerActiveObjects").mockResolvedValue(emptyHanded());
 		const player = asPlayer({
-			id: 1, repairBillMemory: wornBill, repairBillMemoryAge: 0
+			id: 1, recentRepairBills: String(wornBill)
 		});
 
 		for (let bigEvent = 1; bigEvent < RespawnConstants.REPAIR_BILL_MEMORY_BIG_EVENTS; bigEvent++) {
@@ -120,7 +118,7 @@ describe("repair bill of a death", () => {
 		vi.spyOn(InventorySlots, "getPlayerActiveObjects").mockResolvedValue(wearing());
 
 		expect(await getDeathRepairBill(asPlayer({
-			id: 1, repairBillMemory: 10, repairBillMemoryAge: 0
+			id: 1, recentRepairBills: "10"
 		}))).toBe(wornBill);
 	});
 });
