@@ -323,8 +323,9 @@
               "max": 230
             }
           },
-          "health": -12,
-          "karma": 2
+          "health": -35,
+          "karma": 2,
+          "effect": "hurt"
         },
         "5": {
           "requirements": {

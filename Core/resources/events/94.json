@@ -107,7 +107,7 @@
               "max": 40
             }
           },
-          "health": -15,
+          "health": -30,
           "effect": "occupied",
           "lostTime": 120
         },

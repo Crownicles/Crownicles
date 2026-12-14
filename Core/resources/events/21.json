@@ -218,7 +218,12 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 15
+          "lostTime": 15,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         },
         "8": {
           "requirements": {

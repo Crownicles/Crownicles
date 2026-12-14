@@ -593,6 +593,36 @@ function checkOrdinaryFoes(report, dp, tp) {
 	}
 }
 
+// The worst scene of an event hurts for real, and its rarest condition pays big (SKILL.md, « Ose les extrêmes »)
+const SEVERE_LOSS = -30;
+const BIG_MONEY = 400;
+const RARE_ITEM = 5;
+const BIG_EXPERIENCE = 500;
+const BIG_HEAL = 50;
+
+/**
+ * Warn of an event whose outcomes all stay mild: no real wound, no big reward
+ * @param {Report} report
+ * @param {object} dp data possibilities
+ */
+function checkAmplitude(report, dp) {
+	const outcomes = entriesOf(dp).flatMap(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).map(([, x]) => x));
+	const results = outcomes.flatMap(x => [x, get(get(x, "fight", {}), "won", {}), get(get(x, "fight", {}), "lost", {})]);
+	const losses = results.map(x => get(x, "health", 0)).filter(health => health < 0);
+	const worst = Math.min(0, ...losses);
+	if (losses.length > 0 && worst > SEVERE_LOSS && !results.some(x => get(x, "effect") === "injured")) {
+		report.warnings.push(`the worst outcome costs ${worst} health: let the scene that hurts most hurt for real (-40 to -80, injured), on its weakest tier or its exhausted player`);
+	}
+	const bigReward = results.some(x => get(x, "money", 0) >= BIG_MONEY
+		|| (get(get(get(x, "randomItem", {}), "rarity", {}), "min", 0) ?? 0) >= RARE_ITEM
+		|| get(x, "gems", 0) > 0
+		|| get(x, "bonusExperience", 0) >= BIG_EXPERIENCE
+		|| get(x, "health", 0) >= BIG_HEAL);
+	if (!bigReward) {
+		report.warnings.push(`no outcome pays big: let the rarest condition be generous (${BIG_MONEY}+ coins, an item of rarity ${RARE_ITEM}+, gems, ${BIG_EXPERIENCE}+ experience, ${BIG_HEAL}+ health)`);
+	}
+}
+
 /**
  * Outcomes whose text names a person but whose data leaves the karma unchanged
  * @param {Report} report
@@ -830,6 +860,7 @@ function checkData(report, inp, out, game) {
 		}
 	}
 	checkTierVariety(report, dp);
+	checkAmplitude(report, dp);
 	checkKarmaOfPeople(report, dp, tp);
 	checkOrdinaryFoes(report, dp, tp);
 	checkSameSpeciesPets(report, dp, tp, game.pets);

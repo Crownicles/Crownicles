@@ -251,8 +251,8 @@
               "max": 25
             }
           },
-          "health": -20,
-          "effect": "confounded",
+          "health": -45,
+          "effect": "hurt",
           "karma": -20
         },
         "3": {

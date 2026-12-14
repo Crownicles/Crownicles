@@ -376,7 +376,10 @@
             ]
           },
           "randomItem": {
-            "category": 0
+            "category": 0,
+            "rarity": {
+              "min": 5
+            }
           }
         }
       }

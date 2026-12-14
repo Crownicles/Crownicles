@@ -392,7 +392,10 @@
           "effect": "occupied",
           "lostTime": 40,
           "randomItem": {
-            "category": 3
+            "category": 3,
+            "rarity": {
+              "min": 4
+            }
           },
           "karma": 1
         },

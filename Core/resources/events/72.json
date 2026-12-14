@@ -192,7 +192,7 @@
               "max": 180
             }
           },
-          "health": -20,
+          "health": -40,
           "effect": "feetHurt"
         },
         "2": {

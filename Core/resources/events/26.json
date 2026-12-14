@@ -91,9 +91,8 @@
               "max": 230
             }
           },
-          "effect": "occupied",
-          "health": -20,
-          "lostTime": 25,
+          "effect": "hurt",
+          "health": -30,
           "karma": -2
         },
         "2": {

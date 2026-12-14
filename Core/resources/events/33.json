@@ -133,7 +133,8 @@
           "tags": [
             "bigFeast",
             "drinkAlcohol"
-          ]
+          ],
+          "health": 40
         },
         "13": {
           "giveMaterials": {

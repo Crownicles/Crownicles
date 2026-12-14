@@ -290,7 +290,7 @@
           "randomItem": {}
         },
         "5": {
-          "health": -16,
+          "health": -30,
           "effect": "hurt"
         },
         "6": {
