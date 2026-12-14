@@ -53,7 +53,7 @@ interface Possibility {
 	outcomes?: Record<string, Outcome>;
 
 	/** The possibility only shows to the players who meet it */
-	condition?: { level?: number; introVariants?: string[] };
+	condition?: { level?: number };
 }
 
 interface Event {
@@ -284,15 +284,12 @@ function buildDimensions(outcomes: Outcome[], arrivals: Arrival[], leftVariants:
 }
 
 /**
- * Keep only the profiles to whom the possibility shows: its condition asks for a minimum level or for a trace of the event
+ * Keep only the profiles to whom the possibility shows: its condition asks for a minimum level
  */
 function restrictToCondition(dimensions: Dimension[], condition: Possibility['condition']): Dimension[] {
 	return dimensions.map(dimension => {
 		if (dimension.name === 'level' && condition?.level !== undefined) {
 			return { ...dimension, values: [...new Set([condition.level, ...dimension.values as number[]])].filter(level => level >= (condition.level ?? 0)) };
-		}
-		if (dimension.name === 'introVariant' && condition?.introVariants !== undefined) {
-			return { ...dimension, values: dimension.values.filter(variant => condition.introVariants?.includes(variant as string)) };
 		}
 		return dimension;
 	});

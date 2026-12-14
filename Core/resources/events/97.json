@@ -1,453 +1,133 @@
 {
   "possibilities": {
-    "talk": {
+    "strike": {
       "outcomes": {
         "0": {
           "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
-          }
-        },
-        "1": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
-          }
-        },
-        "2": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ],
-            "karma": {
-              "max": -30
-            }
-          }
-        },
-        "3": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ],
-            "karma": {
-              "min": -29
-            }
-          },
-          "karma": 1,
-          "introVariant": "noticed"
-        },
-        "4": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ],
-            "karma": {
-              "min": -29
+            "level": {
+              "max": 55
             },
-            "level": {
-              "min": 120
+            "karma": {
+              "min": -29
             }
-          },
-          "karma": 1,
-          "introVariant": "noticed"
-        },
-        "5": {
-          "requirements": {
-            "introVariant": "noticed"
-          },
-          "effect": "occupied",
-          "lostTime": 10
-        },
-        "6": {
-          "requirements": {
-            "introVariant": "noticed"
           }
-        },
-        "7": {
-          "requirements": {
-            "introVariant": "noticed",
-            "karma": {
-              "min": -29
-            }
-          },
-          "effect": "occupied",
-          "lostTime": 20,
-          "karma": 2,
-          "introVariant": "respected"
-        },
-        "8": {
-          "requirements": {
-            "introVariant": "noticed",
-            "karma": {
-              "max": -30
-            }
-          },
-          "removeIntroVariant": true
-        },
-        "9": {
-          "requirements": {
-            "introVariant": "respected",
-            "karma": {
-              "min": -29
-            }
-          },
-          "effect": "occupied",
-          "lostTime": 60,
-          "karma": 2,
-          "introVariant": "friend"
-        },
-        "10": {
-          "requirements": {
-            "introVariant": "respected"
-          },
-          "effect": "occupied",
-          "lostTime": 30,
-          "health": 15,
-          "karma": 1
-        },
-        "11": {
-          "requirements": {
-            "introVariant": "respected"
-          },
-          "effect": "occupied",
-          "lostTime": 15
-        },
-        "12": {
-          "requirements": {
-            "introVariant": "respected",
-            "karma": {
-              "max": -30
-            }
-          },
-          "removeIntroVariant": true
-        },
-        "13": {
-          "requirements": {
-            "introVariant": "friend"
-          },
-          "effect": "occupied",
-          "lostTime": 30,
-          "karma": 2
-        },
-        "14": {
-          "requirements": {
-            "introVariant": "friend"
-          },
-          "effect": "occupied",
-          "lostTime": 30,
-          "health": 35,
-          "karma": 1
-        },
-        "15": {
-          "requirements": {
-            "introVariant": "friend",
-            "level": {
-              "max": 124
-            }
-          },
-          "effect": "occupied",
-          "lostTime": 60,
-          "health": -10,
-          "bonusExperience": 200
-        },
-        "16": {
-          "requirements": {
-            "introVariant": "friend",
-            "karma": {
-              "max": -30
-            }
-          },
-          "removeIntroVariant": true
-        }
-      }
-    },
-    "help": {
-      "outcomes": {
-        "0": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
-          },
-          "effect": "occupied",
-          "lostTime": 30,
-          "money": 200,
-          "karma": 2
         },
         "1": {
           "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
+            "level": {
+              "max": 55
+            },
+            "karma": {
+              "min": -29
+            }
           },
-          "effect": "occupied",
-          "lostTime": 30,
-          "karma": 1
+          "health": -10,
+          "effect": "confounded",
+          "bonusExperience": 100
         },
         "2": {
           "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
+            "level": {
+              "max": 55
+            },
+            "karma": {
+              "min": -29
+            }
           },
-          "effect": "occupied",
-          "lostTime": 30,
-          "karma": 2,
-          "introVariant": "noticed"
+          "money": 100
         },
         "3": {
           "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ],
-            "speed": {
-              "max": 25
+            "level": {
+              "max": 30
+            },
+            "attack": {
+              "max": 90
+            },
+            "karma": {
+              "min": -29
             }
-          },
-          "health": -45,
-          "effect": "injured"
+          }
         },
         "4": {
           "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ],
-            "attack": {
-              "min": 600
-            }
-          },
-          "karma": 1,
-          "introVariant": "noticed"
-        },
-        "5": {
-          "requirements": {
-            "introVariant": "noticed"
-          },
-          "effect": "occupied",
-          "lostTime": 25,
-          "karma": 1
-        },
-        "6": {
-          "requirements": {
-            "introVariant": "noticed"
-          },
-          "effect": "occupied",
-          "lostTime": 30,
-          "health": 10,
-          "karma": 2,
-          "introVariant": "respected"
-        },
-        "7": {
-          "requirements": {
-            "introVariant": "noticed"
-          },
-          "effect": "occupied",
-          "lostTime": 20,
-          "karma": 1
-        },
-        "8": {
-          "requirements": {
-            "introVariant": "respected"
-          },
-          "effect": "occupied",
-          "lostTime": 120,
-          "karma": 2,
-          "introVariant": "friend"
-        },
-        "9": {
-          "requirements": {
-            "introVariant": "respected"
-          },
-          "effect": "occupied",
-          "lostTime": 25,
-          "money": 250,
-          "karma": 1
-        },
-        "10": {
-          "requirements": {
-            "introVariant": "respected"
-          },
-          "effect": "occupied",
-          "lostTime": 25,
-          "karma": 1
-        },
-        "11": {
-          "requirements": {
-            "introVariant": "friend"
-          },
-          "effect": "occupied",
-          "lostTime": 30,
-          "randomItem": {
-            "rarity": {
-              "min": 5
-            }
-          },
-          "karma": 2
-        },
-        "12": {
-          "requirements": {
-            "introVariant": "friend"
-          },
-          "effect": "occupied",
-          "lostTime": 30,
-          "health": 15,
-          "karma": 1
-        }
-      }
-    },
-    "loot": {
-      "outcomes": {
-        "0": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ],
-            "defense": {
-              "max": 180
-            }
-          },
-          "health": -50,
-          "effect": "injured",
-          "karma": -3
-        },
-        "1": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ],
-            "defense": {
-              "min": 181,
-              "max": 519
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "karma": {
+              "min": -29
             }
           },
           "health": -20,
-          "effect": "confounded",
-          "karma": -3
-        },
-        "2": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ],
-            "defense": {
-              "min": 520
-            }
-          },
-          "health": -5,
-          "karma": -3
-        },
-        "3": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
-          },
-          "money": 150,
-          "karma": -5
-        },
-        "4": {
-          "requirements": {
-            "introVariant": "noticed"
-          },
-          "karma": -5,
-          "removeIntroVariant": true
+          "effect": "confounded"
         },
         "5": {
           "requirements": {
-            "introVariant": "respected"
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "karma": {
+              "min": -29
+            }
           },
-          "money": 100,
-          "karma": -6,
-          "removeIntroVariant": true
+          "bonusExperience": 150
         },
         "6": {
           "requirements": {
-            "introVariant": "friend"
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "attack": {
+              "min": 600
+            },
+            "karma": {
+              "min": -29
+            }
           },
-          "money": 150,
-          "karma": -10,
-          "removeIntroVariant": true
-        }
-      }
-    },
-    "skip": {
-      "outcomes": {
-        "0": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
-          }
+          "health": -15,
+          "effect": "confounded",
+          "bonusExperience": 300
         },
-        "1": {
+        "7": {
           "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "defense": {
+              "max": 180
+            },
+            "karma": {
+              "min": -29
+            }
           },
-          "health": -4
+          "health": -40,
+          "effect": "hurt"
         },
-        "2": {
+        "8": {
           "requirements": {
-            "introVariant": "noticed"
-          }
-        },
-        "3": {
-          "requirements": {
-            "introVariant": "respected"
-          }
-        },
-        "4": {
-          "requirements": {
-            "introVariant": "friend"
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "validClassIds": [
+              15,
+              16,
+              21,
+              22
+            ],
+            "karma": {
+              "min": -29
+            }
           },
-          "health": 5
-        }
-      }
-    },
-    "duel": {
-      "condition": {
-        "level": 125,
-        "introVariants": [
-          "friend"
-        ]
-      },
-      "outcomes": {
-        "0": {
+          "health": -15,
+          "effect": "confounded",
+          "karma": 1
+        },
+        "9": {
           "requirements": {
             "level": {
               "min": 125,
@@ -455,15 +135,17 @@
             },
             "energyPercent": {
               "min": 40
+            },
+            "karma": {
+              "min": -29
             }
           },
-          "karma": 1,
           "fight": {
             "monster": "blackKnight",
             "level": 155,
             "won": {
-              "money": 700,
-              "experience": 400,
+              "money": 1200,
+              "experience": 500,
               "randomItem": {
                 "rarity": {
                   "min": 5
@@ -471,27 +153,29 @@
               }
             },
             "lost": {
-              "health": -15,
+              "health": -20,
               "experience": 100
             }
           }
         },
-        "1": {
+        "10": {
           "requirements": {
             "level": {
               "min": 140
             },
             "energyPercent": {
               "min": 40
+            },
+            "karma": {
+              "min": -29
             }
           },
-          "karma": 1,
           "fight": {
             "monster": "blackKnight",
             "level": 175,
             "won": {
-              "money": 1200,
-              "experience": 700,
+              "money": 2000,
+              "experience": 800,
               "randomItem": {
                 "rarity": {
                   "min": 6
@@ -499,71 +183,282 @@
               }
             },
             "lost": {
-              "health": -20,
+              "health": -25,
               "experience": 150
+            }
+          }
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 125
+            },
+            "energyPercent": {
+              "max": 39
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "health": 30
+        },
+        "12": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "13": {
+          "requirements": {
+            "level": {
+              "max": 124
+            },
+            "petTags": [
+              "intimidating"
+            ],
+            "karma": {
+              "min": -29
+            }
+          }
+        }
+      }
+    },
+    "talk": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
             }
           }
         },
         "2": {
           "requirements": {
-            "energyPercent": {
-              "max": 39
+            "karma": {
+              "min": 50
             }
           },
           "effect": "occupied",
           "lostTime": 60,
-          "health": 40
+          "karma": 1
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 130
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "health": 15
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ],
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "grazer"
+            ],
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 80
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        }
+      }
+    },
+    "steal": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "speed": {
+              "max": 40
+            }
+          },
+          "health": -35,
+          "effect": "hurt",
+          "karma": -5
+        },
+        "1": {
+          "requirements": {
+            "speed": {
+              "min": 41,
+              "max": 349
+            }
+          },
+          "health": -20,
+          "effect": "confounded",
+          "karma": -5
+        },
+        "2": {
+          "requirements": {
+            "speed": {
+              "min": 350,
+              "max": 559
+            }
+          },
+          "money": 300,
+          "karma": -8
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 560
+            }
+          },
+          "money": 900,
+          "karma": -10
+        },
+        "4": {
+          "health": -10,
+          "effect": "confounded",
+          "karma": -2
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "health": -45,
+          "effect": "hurt",
+          "karma": -5
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "climber"
+            ]
+          },
+          "health": -5,
+          "karma": -3
+        }
+      }
+    },
+    "skip": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "1": {},
+        "2": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "min": 130
+            },
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "money": 150
+        },
+        "5": {
+          "randomItem": {
+            "category": 0
+          }
+        },
+        "6": {
+          "health": -15,
+          "effect": "confounded"
         }
       }
     },
     "end": {
       "outcomes": {
         "0": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
-          }
+          "effect": "occupied",
+          "lostTime": 60
         },
-        "1": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "noticed",
-              "respected",
-              "friend"
-            ]
-          }
-        },
+        "1": {},
         "2": {
-          "requirements": {
-            "energyPercent": {
-              "max": 30
-            }
-          },
-          "effect": "sleeping"
+          "money": 150
         },
         "3": {
-          "requirements": {
-            "introVariant": "noticed"
-          }
+          "health": -10,
+          "effect": "confounded"
         },
         "4": {
           "requirements": {
-            "introVariant": "respected"
+            "level": {
+              "max": 55
+            },
+            "karma": {
+              "min": -29
+            }
           },
-          "effect": "occupied",
-          "lostTime": 20,
-          "karma": 1
+          "effect": "scared"
         },
         "5": {
           "requirements": {
-            "introVariant": "friend"
+            "karma": {
+              "max": -30
+            }
           },
-          "effect": "occupied",
-          "lostTime": 40,
-          "health": 20
+          "karma": -2
         }
       }
     }

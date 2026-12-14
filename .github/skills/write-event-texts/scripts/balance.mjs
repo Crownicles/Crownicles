@@ -290,8 +290,7 @@ function choiceWeights(eventId, names, shares) {
  */
 export function eventBalance(eventId, event, profile, context) {
 	const choices = Object.fromEntries(Object.entries(event.possibilities)
-		// A balance profile carries no trace: a choice opened by a trace of the event never shows to it
-		.filter(([, possibility]) => (possibility.condition?.level ?? 0) <= profile.level && possibility.condition?.introVariants === undefined)
+		.filter(([, possibility]) => (possibility.condition?.level ?? 0) <= profile.level)
 		.map(([name, possibility]) => [name, choiceBalance(possibility, profile, context)]));
 	const weights = choiceWeights(eventId, Object.keys(choices), context.data.choiceShares);
 	const weighted = key => Object.entries(choices).reduce((sum, [name, choice]) => sum + weights[name] * choice[key], 0);

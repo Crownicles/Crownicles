@@ -817,29 +817,17 @@ function checkTriggers(report, inp, data) {
 }
 
 /**
- * Check the condition of a possibility: a minimum level, room for a new pet, or a trace of the event the intro shows
+ * Check the condition of a possibility: a minimum level, or room for a new pet
  * @param {Report} report
  * @param {string} name possibility
  * @param {object} condition
- * @param {Set<string>} leftVariants the intro variants the outcomes of the event leave
  */
-function checkPossibilityCondition(report, name, condition, leftVariants) {
-	for (const key of keysOf(condition).filter(conditionKey => !["level", "canAcceptPet", "introVariants"].includes(conditionKey))) {
-		report.errors.push(`${name}.condition: unknown key ${pyStr(key)} (level, canAcceptPet, introVariants)`);
+function checkPossibilityCondition(report, name, condition) {
+	for (const key of keysOf(condition).filter(conditionKey => !["level", "canAcceptPet"].includes(conditionKey))) {
+		report.errors.push(`${name}.condition: unknown key ${pyStr(key)} (level, canAcceptPet)`);
 	}
 	if (Object.hasOwn(condition, "level") && !(Number.isInteger(condition.level) && condition.level > 0)) {
 		report.errors.push(`${name}.condition.level must be a positive integer`);
-	}
-	if (Object.hasOwn(condition, "introVariants")) {
-		const variants = condition.introVariants;
-		if (!Array.isArray(variants) || variants.length === 0) {
-			report.errors.push(`${name}.condition.introVariants must list the traces of the event that open the possibility`);
-		}
-		else {
-			for (const variant of variants.filter(listed => !leftVariants.has(listed))) {
-				report.errors.push(`${name}.condition.introVariants: no outcome of the event leaves the intro variant ${pyStr(variant)}`);
-			}
-		}
 	}
 }
 
@@ -879,7 +867,7 @@ function checkData(report, inp, out, game) {
 			report.warnings.push(`${name}: ${unconditional} outcomes without condition (at most ${MAX_UNCONDITIONAL_OUTCOMES})`);
 		}
 		const condition = getOrEmpty(possibility, "condition");
-		checkPossibilityCondition(report, name, condition, leftVariants);
+		checkPossibilityCondition(report, name, condition);
 		const coverageError = checkCoverage(name, entriesOf(outs).map(([, x]) => x), game.pets, placesOf(inp), { condition, leftVariants: [...leftVariants] });
 		if (coverageError) {
 			report.errors.push(coverageError);

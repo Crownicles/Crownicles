@@ -357,13 +357,12 @@ async function doPossibility(
  * @returns
  */
 async function doEvent(event: BigEvent, player: Player, time: number, context: PacketContext, response: CrowniclesPacket[]): Promise<void> {
-	const introVariant = await event.getIntroVariant(player);
-	const possibilities = await event.getPossibilities(player, introVariant);
+	const possibilities = await event.getPossibilities(player);
 
 	const collector = new ReactionCollectorBigEvent(
 		event.id,
 		possibilities.map(possibility => ({ name: possibility[0] })),
-		introVariant
+		await event.getIntroVariant(player)
 	);
 
 	const endCallback: EndCallback = async (collector, response) => {

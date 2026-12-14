@@ -22,24 +22,12 @@ async function verifyConditionCanAcceptPet(condition: PossibilityCondition, play
 	return !(noRoomInGuild && player.petId !== null);
 }
 
-/**
- * Whether the player may pick the possibility: a minimum level, the trace of the event the intro shows, and room for a new pet
- * @param condition - The condition of the possibility
- * @param player - The player
- * @param shownIntroVariant - The trace of the event the intro of this occurrence shows, if any
- */
-export async function verifyPossibilityCondition(condition: PossibilityCondition, player: Player, shownIntroVariant?: string): Promise<boolean> {
+export async function verifyPossibilityCondition(condition: PossibilityCondition, player: Player): Promise<boolean> {
 	return player.level >= (condition.level ?? 0)
-		&& (!condition.introVariants || (shownIntroVariant !== undefined && condition.introVariants.includes(shownIntroVariant)))
 		&& await verifyConditionCanAcceptPet(condition, player);
 }
 
 export interface PossibilityCondition {
 	level?: number;
 	canAcceptPet?: boolean;
-
-	/**
-	 * The possibility only shows while the intro shows one of these traces of the event (a friendship built over the visits, for instance)
-	 */
-	introVariants?: string[];
 }

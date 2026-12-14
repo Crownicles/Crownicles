@@ -6443,101 +6443,83 @@
     }
   },
   "97": {
-    "text": "Sur la Grande Rue, un fracas de fer résonne entre les ruines des vieux comptoirs. Quand vous arrivez, cinq brigands du Grand Axe gisent sur les pavés, et les deux derniers détalent sans demander leur reste. Au milieu d'eux, un chevalier en armure noire, resté en selle, essuie sa lame sur sa cape. Son bouclier cabossé ne porte aucun blason. Il tourne lentement la tête vers vous.",
-    "introVariants": {
-      "noticed": "Sur la Grande Rue, une bande de brigands du Grand Axe gît sur les pavés, autour du chevalier en armure noire. Resté en selle, il essuie sa lame sur sa cape, son bouclier sans blason au bras. En vous voyant arriver, il vous reconnaît et vous adresse un bref signe de tête, rien de plus.",
-      "respected": "Sur la Grande Rue, le chevalier en armure noire achève de désarmer une bande de brigands du Grand Axe et jette leurs lames dans le fossé. Il vous aperçoit et, pour la première fois, vous fait signe d'approcher. Son cheval, qui vous connaît, ne bronche pas quand vous passez près de lui.",
-      "friend": "Sur la Grande Rue, une bande de brigands du Grand Axe gît ligotée au bord des pavés. Assis sur une borne, son épée en travers des genoux, le chevalier en armure noire a allumé un petit feu. Il vous a vu venir de loin et vous fait une place à côté de lui, son bouclier sans blason posé contre la pierre."
-    },
+    "text": "Sur la Grande Rue, un chevalier en armure noire attend en selle au milieu des vieux pavés ébréchés, comme il le fait certains jours. Son bouclier noir, sans blason, pend à une lance plantée au bord du chemin : quiconque le frappe le défie en duel. Derrière lui, un arbre mort porte une dizaine de boucliers cabossés, ceux des adversaires qu'il a vaincus.",
     "possibilities": {
+      "strike": {
+        "text": "Frapper son bouclier.",
+        "outcomes": {
+          "0": "Vous frappez le bouclier noir. Le chevalier vous dévisage un long moment par la fente de son heaume, puis désigne l'arbre mort : aucun de ces boucliers n'a appartenu à un adversaire aussi peu aguerri. Il ne tire pas l'épée, et vous repartez vexé.",
+          "1": "Vous frappez le bouclier noir. Le chevalier met pied à terre sans même tirer l'épée et vous fait signe d'attaquer. Il esquive chacun de vos coups et vous fait tomber d'un croc-en-jambe chaque fois que vous approchez, jusqu'à ce que vous n'ayez plus de souffle. Avant de remonter en selle, il vous montre comment tenir votre garde.",
+          "2": "Vous frappez le bouclier noir. Le chevalier éclate de rire devant tant d'audace et refuse le duel, mais il vous lance quelques pièces : de quoi vous équiper avant de revenir le défier.",
+          "3": "Vous frappez le bouclier noir, si faiblement qu'il se balance à peine. Le chevalier attend un moment, puis se penche et le frappe lui-même du poing, pour vous montrer. Le bouclier sonne comme une cloche jusqu'au bout de la rue, et il retourne à son attente.",
+          "4": "Vous frappez le bouclier noir. Le chevalier le décroche, met pied à terre et tire son épée. Vous tenez quelques échanges, puis il écarte votre garde d'un geste que vous ne voyez pas venir et vous envoie au sol d'un coup de bouclier. Il vous aide à vous relever avant de remonter en selle.",
+          "5": "Vous frappez le bouclier noir. Le chevalier met pied à terre et vous laisse attaquer le premier. Il pare chacun de vos coups du plat de son épée, sans jamais riposter, jusqu'à ce que vos bras vous lâchent. Puis il vous effleure l'épaule de sa lame, pour vous montrer qu'il aurait pu vous toucher à chaque instant, et remonte en selle.",
+          "6": "Vous frappez le bouclier noir, et le chevalier met pied à terre pour vous affronter. Vous lui tenez tête plus longtemps qu'il ne s'y attendait : vos coups font sonner son bouclier, et il doit reculer d'un pas. Il finit par vous envoyer au sol, mais il vous relève en vous serrant l'avant-bras, comme on salue un adversaire de valeur.",
+          "7": "Vous frappez le bouclier noir. Le chevalier le décroche, met pied à terre et vous charge sans un mot. Sans bonne armure, vous encaissez de plein fouet son premier coup de bouclier, qui vous projette contre l'arbre mort. Vous restez au sol un long moment, le souffle coupé, pendant qu'il remonte tranquillement en selle.",
+          "8": "Vous frappez le bouclier noir. À votre allure de chevalier, il vous salue de la lance, comme dans les anciens tournois, avant de mettre pied à terre. Le duel est court : il vous envoie au sol au troisième échange. Mais en remontant en selle, il vous rend votre salut, ce qu'il ne fait pas pour tout le monde.",
+          "9": "Vous frappez le bouclier noir, si fort qu'il résonne jusqu'aux ruines. Le chevalier redresse la tête : il a reconnu un adversaire à sa mesure. Il met pied à terre, décroche son bouclier et vous salue de son épée au milieu des pavés. Puis il attaque, sans retenir ses coups.",
+          "10": "Vous frappez le bouclier noir. Le chevalier vous jauge un long moment : on parle de vous dans les auberges, autant que de lui. Il descend de cheval, décroche son bouclier et vous salue de son épée. Au premier échange, vous comprenez qu'il se retient d'ordinaire, et qu'il ne se retiendra pas aujourd'hui.",
+          "11": "Vous frappez le bouclier noir, mais le chevalier voit vos jambes trembler. Il refuse le duel : vaincre un adversaire épuisé ne lui vaudrait aucun honneur. Il vous fait asseoir contre l'arbre mort, vous tend sa gourde et vous laisse reprendre des forces plus longtemps que prévu, avant de vous renvoyer sur la route.",
+          "12": "Vous frappez le bouclier noir, mais le chevalier ne bouge pas. Il a entendu parler de vos vols sur les routes, et il ne croise pas le fer avec un détrousseur. Il pointe sa lance vers le bout de la rue jusqu'à ce que vous repreniez votre chemin.",
+          "13": "Vous frappez le bouclier noir, et votre familier gronde en même temps. Le cheval du chevalier se cabre, mais il le maîtrise d'une seule main sans vider les étriers. Puis il éclate de rire et refuse le duel : il ne se battra pas avec une bête pareille dans les pattes. Il vous rend votre salut et vous laisse passer."
+        },
+        "fights": {
+          "9": {
+            "won": "Au bout d'un long échange, votre coup s'arrête à un doigt de son heaume. Le chevalier baisse son épée, essoufflé, puis vous serre l'avant-bras : personne ne l'avait poussé si loin depuis longtemps. Il tire de ses sacoches une bourse bien lourde et un objet qu'il gardait pour celui qui le vaincrait.",
+            "lost": "Le chevalier pare chacun de vos coups, puis vous fait mordre la poussière d'un revers de bouclier. Il vous aide aussitôt à vous relever et vous montre, au ralenti, où votre garde s'ouvrait. Vous repartez couvert de bleus, avec une leçon de plus."
+          },
+          "10": {
+            "won": "Le duel dure si longtemps que des voyageurs s'arrêtent sur les pavés pour le regarder. Enfin, vous faites sauter l'épée du chevalier, qui va tinter contre l'arbre mort. Il reste un moment immobile, puis éclate de rire et vous offre ce qu'il a de plus précieux dans ses sacoches, avec une bourse bien lourde.",
+            "lost": "Le chevalier écarte votre garde d'un geste que vous n'avez pas vu venir et pose la pointe de son épée sur votre épaule. Il la retire aussitôt, vous aide à vous relever et refait le geste lentement pour vous le montrer. Vous repartez fourbu, avec une revanche promise."
+          }
+        }
+      },
       "talk": {
         "text": "L'aborder.",
         "outcomes": {
-          "0": "Vous lui demandez s'il est blessé. Il vous regarde un long moment par la fente de son heaume, sans répondre, puis fait volter son cheval et s'éloigne au pas, en laissant les brigands gémir sur les pavés.",
-          "1": "Vous vous approchez pour le féliciter, mais il lève sa lame et vous arrête à une longueur d'épée. Il ne vous connaît pas, et il a appris à se méfier de ceux qui s'approchent trop vite après un combat. Vous n'insistez pas.",
-          "2": "Le chevalier pointe sa lame vers vous avant que vous n'ayez dit un mot : votre visage est placardé dans les auberges du Grand Axe, avec ceux des brigands qu'il traque. Il vous ordonne de passer votre chemin, et vous sentez son regard dans votre dos jusqu'au tournant.",
-          "3": "Vous lui demandez qui sont ces hommes. Des brigands du Grand Axe, qui descendent piller les voyageurs de la Grande Rue : il les attend ici. C'est tout ce qu'il dit, mais avant de repartir, il vous dévisage longuement, comme pour se souvenir de vous.",
-          "4": "Son bouclier noir sans blason, on en parle dans bien des auberges : on appelle son porteur le Chevalier sans Blason. Quand vous le lui dites, il incline la tête, presque amusé, et vous rend votre salut avant de repartir. Le nom ne semble pas lui déplaire.",
-          "5": "Il vous rend votre salut d'un signe de tête et retourne à ses brigands. Vous restez un moment à côté de lui, mais il ne dit pas un mot de plus.",
-          "6": "Vous lui demandez son nom. Il vous regarde un long moment par la fente de son heaume, secoue la tête et remonte en selle.",
-          "7": "Cette fois, il descend de cheval pour vous répondre. Il traque les bandes du Grand Axe qui pillent la Grande Rue, une route qu'il dit connaître mieux que personne. Il ne vous dit pas pourquoi, mais il vous serre l'avant-bras avant de remonter en selle.",
-          "8": "Il ne vous rend pas votre salut : on lui a parlé de vos vols sur les routes. Il pose la main sur la garde de son épée et attend que vous soyez passé. Il ne vous fera plus signe.",
-          "9": "Le chevalier vous fait asseoir près de lui pendant qu'il panse son cheval. Il vous raconte la Guerre des Héritiers, quand trois branches de l'ancienne dynastie se sont entretuées pour la couronne et ont mis la Grande Rue à feu et à sang jusqu'à Ville Forte. Il en parle comme d'une affaire de famille. Vous l'écoutez plus longtemps que prévu, et il finit par vous appeler par votre nom.",
-          "10": "Le chevalier partage avec vous son pain et sa gourde, assis sur une borne au milieu des brigands ligotés. Il parle peu, mais il vous écoute raconter vos routes sans vous interrompre, et il rit une fois, à la fin.",
-          "11": "Il a l'humeur sombre : il nettoie sa lame en silence, la mâchoire serrée. Vous restez près de lui sans rien dire, puis reprenez votre route. Il lève la main quand vous partez.",
-          "12": "Le chevalier ne vous fait pas signe d'approcher : des voyageurs lui ont parlé de vos vols. Il vous regarde passer sans un mot, la main sur la garde de son épée. Vous avez perdu le peu de confiance qu'il vous accordait.",
-          "13": "Près du feu, le chevalier retourne son bouclier. À l'intérieur, peint à la main, il y a un blason : une tour d'argent sur fond noir, celui de sa famille, martelé de toutes les pierres après la Guerre des Héritiers. Il ne réclame rien : la Charte donne la couronne au plus méritant. Il veut seulement que ce blason survive quelque part. Son nom, lui, il le garde.",
-          "14": "Le chevalier fait griller sur son feu la viande séchée prise aux brigands et vous en tend la moitié. Vous mangez côte à côte en regardant la route, et il vous raconte la Grande Rue telle qu'elle était, pleine de caravanes. Vous repartez le ventre plein.",
-          "15": "Le chevalier tire deux bâtons de son paquetage et vous en lance un : il veut vous apprendre une parade. Il vous fait mordre la poussière plus souvent qu'à votre tour, en riant à chaque fois, puis vous montre lentement le geste jusqu'à ce que vous le réussissiez. Vous repartez couvert de bleus, mais plus habile.",
-          "16": "Le chevalier ne se lève pas pour vous accueillir : des voyageurs lui ont parlé de vos vols. Il éteint son feu, remet son heaume et monte en selle sans un regard pour vous. Vous restez seul au bord des pavés, et la place près du feu est vide."
+          "0": "Vous lui demandez pourquoi il attend là. Le chevalier répond en peu de mots : il se mesure à qui veut bien le défier, et il n'a pas encore trouvé son maître. Il se tait ensuite, les yeux sur la route.",
+          "1": "Vous lui demandez son nom. Pour toute réponse, le chevalier pointe sa lance vers le haut de l'arbre mort. Tout en haut pend un bouclier intact, noir, frappé d'une tour d'argent à demi grattée. Il ne dit rien de plus et retourne à son attente.",
+          "2": "Le chevalier a entendu vanter votre droiture et vous fait signe d'approcher. Il vous parle plus longtemps que prévu : sa famille a perdu la Guerre des Héritiers, et son nom a été effacé de toutes les pierres de Ville Forte. Plutôt que de le réclamer, il veut se faire un nom par ses seuls exploits, un adversaire après l'autre. Le bouclier intact, en haut de l'arbre mort, était celui de ses ancêtres.",
+          "3": "Le chevalier vous arrête d'un geste avant que vous n'ayez ouvert la bouche : il a entendu parler de vos vols sur les routes. Il abaisse sa lance vers vous et attend, immobile, que vous ayez reculé hors de sa portée.",
+          "4": "Le chevalier vous reconnaît à votre allure : vos combats ont fait le tour des auberges. Il descend de cheval pour vous serrer l'avant-bras et vous demande lequel de vos adversaires vous a donné le plus de mal. Vous comparez vos cicatrices un moment, puis il vous tend sa gourde.",
+          "5": "Pendant que vous l'abordez, votre familier s'envole et se pose sur le bouclier noir, qui se balance et sonne contre la lance. Le chevalier lève les yeux vers lui, hésite, puis éclate de rire et le salue de la main, comme il salue ses adversaires.",
+          "6": "Pendant que vous l'abordez, votre familier part brouter le bas-côté avec le cheval du chevalier. Les deux bêtes s'entendent si bien que le chevalier n'a pas le cœur de les séparer : vous parlez un moment de la route pendant qu'elles broutent côte à côte.",
+          "7": "Vous lui demandez s'il a besoin de quelque chose. Le chevalier vous tend sa gourde vide : une source coule au pied des ruines, un peu plus loin. Vous la lui remplissez, et il vous remercie de quelques pièces tirées de sa selle.",
+          "8": "Vous engagez la conversation, mais un mercenaire arrive au même moment et frappe le bouclier noir. Le chevalier vous fait signe d'attendre, met pied à terre et jette le mercenaire au sol au premier assaut. Il accroche le bouclier du vaincu à l'arbre mort, puis revient vers vous comme si de rien n'était. Vous avez oublié votre question."
         }
       },
-      "help": {
-        "text": "L'aider à ligoter les brigands.",
+      "steal": {
+        "text": "Voler un bouclier.",
         "outcomes": {
-          "0": "Vous ligotez les brigands à terre avec leurs propres ceintures pendant que le chevalier les tient en respect, la lame au clair. Il ne vous remercie pas, mais il vous lance la bourse de leur chef avant de repartir.",
-          "1": "Vous ligotez les brigands un à un. Le chevalier vous laisse faire sans descendre de cheval, puis fait volter sa monture et s'en va au pas, sans un regard pour vous. Vous ne savez même pas s'il a remarqué votre aide.",
-          "2": "Vous ligotez les brigands un à un. Quand vous serrez le dernier nœud, le chevalier descend de cheval pour vérifier votre travail. Il resserre un seul nœud, hoche la tête et vous observe un instant avant de repartir, comme pour se souvenir de votre visage.",
-          "3": "Vous vous penchez sur un brigand qui faisait le mort. Il vous plante un couteau dans la cuisse, et vous êtes trop lent pour l'éviter. Le chevalier l'assomme d'un coup de pommeau, puis serre lui-même un garrot autour de votre jambe, sans un mot.",
-          "4": "Un brigand se relève en hurlant, un gourdin à la main, et se jette sur vous. Vous l'arrêtez net d'un coup de poing, et il retombe assommé sur ses camarades. Le chevalier, qui avait déjà levé son épée, la rabaisse lentement et vous regarde autrement.",
-          "5": "Vous ligotez les brigands avec lui, puis il remonte en selle et part sans se retourner. Il ne vous accorde toujours qu'un signe de tête.",
-          "6": "Vous ligotez les brigands à deux. Il travaille vite et sans un mot, mais au dernier, il vous tend sa gourde. Vous buvez à la même gourde, assis sur les pavés au milieu des brigands ficelés, et il vous dit enfin quelques mots de la route.",
-          "7": "Pendant que vous ligotez un brigand, son camarade vous attaque par-derrière. Le chevalier l'abat d'un revers de bouclier avant que vous n'ayez pu vous retourner, puis vous fait signe de serrer les nœuds plus fort. Il repart sans rien ajouter.",
-          "8": "Vous liez les brigands en file à la selle de son cheval et les menez avec lui jusqu'à une patrouille de la Garde. En chemin, il vous montre les ruines où les bandes se cachent et les passages qu'elles surveillent. Quand vous vous séparez, des heures plus tard, il vous appelle par votre nom.",
-          "9": "Vous ligotez les brigands ensemble. Le chevalier garde les bourses volées pour les rendre aux voyageurs dépouillés, mais il vous donne celle du chef, qui n'avait rien volé à personne ce jour-là.",
-          "10": "Vous ligotez les brigands avec lui. Il a l'esprit ailleurs et ne vous parle presque pas. Il vous salue d'un geste en remontant en selle, puis s'éloigne au trot vers Ville Forte.",
-          "11": "Quand la bande est ligotée, le chevalier fouille ses propres sacoches et vous tend un objet enveloppé dans un vieux morceau de cape noire : il appartenait à sa famille, et il le gardait pour quelqu'un qui en serait digne. Il refuse que vous le lui rendiez.",
-          "12": "Vous ligotez les brigands aux côtés du chevalier, comme deux vieux compagnons d'armes. Quand c'est fait, il vous tend sa gourde et un morceau de fromage, et vous les partagez assis sur une borne."
-        }
-      },
-      "loot": {
-        "text": "Fouiller les brigands à terre.",
-        "outcomes": {
-          "0": "Vous retournez le premier brigand pour fouiller sa ceinture. Il ne dormait pas : il vous frappe à la tempe avec une pierre et vous laisse étendu à côté de lui. Le chevalier, qui vous regardait faire, ne bouge pas de sa selle.",
-          "1": "Vous retournez le premier brigand pour fouiller sa ceinture. Il ne dormait pas et vous frappe avec une pierre : vous parez à moitié, et le coup vous ouvre l'arcade. Le chevalier, qui vous regardait faire, ne bouge pas de sa selle.",
-          "2": "Vous retournez le premier brigand pour fouiller sa ceinture. Il ne dormait pas, mais la pierre qu'il vous lance rebondit sur votre armure. Vous l'assommez du plat de la main. Le chevalier, qui vous regardait faire, ne bouge pas de sa selle.",
-          "3": "Vous videz les bourses des brigands à terre. Le chevalier vous regarde faire sans un mot, puis crache sur les pavés et s'éloigne au pas. Pour lui, vous ne valez pas mieux qu'eux.",
-          "4": "Le chevalier vous voit glisser la main dans la bourse d'un brigand. Il descend de cheval, vous la reprend des mains et la jette aux pieds du brigand. Puis il remonte en selle sans un mot. Il ne vous fera plus signe.",
-          "5": "Le chevalier vous surprend à vider les poches des brigands. Il vous regarde longtemps, sans colère, avec une déception que vous n'oubliez pas. Puis il fait volter son cheval et s'en va, et vous comprenez qu'il ne vous attendra plus.",
-          "6": "Vous fouillez les brigands ligotés pendant que le chevalier attise le feu. Quand vous vous relevez, une bourse à la main, il vous regarde. Il ne dit pas un mot. Il éteint son feu, monte en selle et part au galop en vous laissant la bourse. La place près du feu est vide."
+          "0": "Vous décrochez un bouclier de l'arbre mort et partez en courant. Le chevalier vous rattrape en trois foulées de cheval, vous soulève par le col et vous jette dans le fossé. Il raccroche le bouclier à sa place sans un mot, et vous ressortez du fossé couvert de boue et de bleus.",
+          "1": "Vous décrochez un bouclier de l'arbre mort et filez vers les ruines. Le chevalier vous rattrape avant le premier tournant et vous arrache le bouclier d'un coup du plat de sa lance, qui vous envoie rouler sur les pavés.",
+          "2": "Vous décrochez un bouclier de l'arbre mort et filez entre les ruines des vieux comptoirs, où le cheval ne peut pas vous suivre. Le bouclier est cabossé, mais ses ferrures sont belles : vous le revendez plus tard pour une bonne somme.",
+          "3": "Vous décrochez le plus beau bouclier de l'arbre mort et disparaissez entre les ruines avant même que le chevalier ait fait tourner son cheval. Ses ferrures sont d'argent : vous le revendez plus tard à prix d'or.",
+          "4": "Vous tirez sur un bouclier de l'arbre mort, mais il est solidement cloué. Il cède d'un coup et vous tombe sur la tête. Le chevalier, qui n'a rien perdu de la scène, éclate de rire et ne prend même pas la peine de descendre de cheval.",
+          "5": "Le chevalier vous attendait : il a entendu parler de vos vols. À peine avez-vous posé la main sur un bouclier qu'il vous charge et vous renverse d'un coup du plat de sa lance au milieu des pavés. Il raccroche le bouclier et vous laisse là, à moitié assommé.",
+          "6": "Votre familier grimpe à l'arbre mort et vous lance le bouclier du sommet, le seul intact, noir et frappé d'une tour d'argent. Le chevalier pousse un cri et vous charge : celui-là, il ne vous le laissera pas emporter. Vous lâchez le bouclier juste à temps, et son cheval vous frôle d'assez près pour vous jeter dans le fossé."
         }
       },
       "skip": {
         "text": "Passer votre chemin.",
         "outcomes": {
-          "0": "Vous contournez les brigands à terre sans vous arrêter. Le chevalier vous suit des yeux jusqu'au tournant, sans bouger de sa selle.",
-          "1": "Vous passez votre chemin, quand un brigand en fuite déboule des ruines et vous renverse en courant. Le temps de vous relever, il a disparu. Le chevalier ne prend même pas la peine de le poursuivre.",
-          "2": "Vous rendez au chevalier son signe de tête sans vous arrêter, et il retourne à ses brigands.",
-          "3": "Le chevalier vous fait signe d'approcher, mais vous n'avez pas le temps. Il hausse les épaules et retourne à ses brigands.",
-          "4": "Vous n'avez pas le temps de vous arrêter. Le chevalier se lève quand même pour vous lancer une pomme de ses provisions. Vous l'attrapez au vol et la croquez en reprenant votre route."
-        }
-      },
-      "duel": {
-        "text": "Le défier en duel amical.",
-        "outcomes": {
-          "0": "Le chevalier éclate de rire, se lève et ramasse son épée. Vous vous mettez en garde au milieu des pavés, entre les brigands ligotés qui n'en perdent pas une miette. Il vous salue de sa lame, puis attaque sans retenir ses coups.",
-          "1": "Le chevalier se lève, un sourire au coin des lèvres : il attendait ce moment. Il remet son heaume, lève son bouclier sans blason et vous attend au milieu des pavés. Au premier échange, vous comprenez qu'il s'est toujours retenu avec vous.",
-          "2": "Le chevalier vous regarde tenir à peine debout et refuse : on ne croise pas le fer avec un ami épuisé. Il vous fait asseoir près du feu, vous sert une soupe brûlante et vous laisse vous reposer contre la borne pendant qu'il veille. Le duel attendra."
-        },
-        "fights": {
-          "0": {
-            "won": "Au bout d'un long échange, votre coup s'arrête à un doigt de son plastron. Le chevalier baisse son épée, essoufflé, puis vous serre l'avant-bras en riant, sous les yeux ronds des brigands. De ses sacoches, il tire une bourse et un objet qu'il gardait pour le jour où quelqu'un le battrait.",
-            "lost": "Le chevalier pare chacun de vos coups, puis vous fait mordre la poussière d'un revers de bouclier. Il vous tend aussitôt la main et vous montre, au ralenti, où votre garde s'ouvrait. Vous repartez couvert de bleus, avec une revanche promise."
-          },
-          "1": {
-            "won": "Le duel dure si longtemps que les brigands ligotés en oublient leurs liens. Enfin, vous faites sauter l'épée du chevalier, qui va tinter sur les pavés. Il reste un moment immobile, puis il éclate de rire, ôte son heaume et vous offre ce qu'il a de plus précieux dans ses sacoches, avec une bourse bien lourde.",
-            "lost": "Le chevalier vous désarme d'un geste que vous n'avez pas vu venir et pose la pointe de son épée sur votre épaule. Il la retire aussitôt, vous aide à vous relever et vous montre lentement le geste. Vous repartez fourbu, avec une revanche promise et une leçon de plus."
-          }
+          "0": "Vous passez votre chemin. Le chevalier vous suit des yeux et lève la main pour vous saluer quand vous arrivez à sa hauteur.",
+          "1": "Vous n'avez pas fait dix pas qu'un mercenaire frappe le bouclier noir derrière vous. Un fracas de fer, puis plus rien : quand vous vous retournez, le chevalier accroche déjà un nouveau bouclier à l'arbre mort.",
+          "2": "Vous passez votre chemin sous le regard du chevalier, qui a posé la main sur la garde de son épée : il a entendu parler de vos vols. Il ne vous quitte pas des yeux tant que vous n'êtes pas loin de l'arbre aux boucliers.",
+          "3": "Vous passez votre chemin. Le chevalier vous regarde partir, presque déçu : il espérait qu'un adversaire de votre trempe frappe son bouclier. Il hausse les épaules et retourne à son attente.",
+          "4": "Vous passez votre chemin, mais votre familier file renifler le pied de l'arbre mort. Il revient avec une bourse tombée de la ceinture d'un des vaincus et oubliée dans l'herbe.",
+          "5": "Vous passez votre chemin. Un peu plus loin, une arme gît dans le fossé : un vaincu l'a jetée de dépit en repartant. Vous la ramassez.",
+          "6": "Vous passez votre chemin au moment où le chevalier jette au sol un mercenaire venu le défier. L'homme roule sur les pavés jusque dans vos jambes, et vous tombez tous les deux dans un fracas de ferraille."
         }
       },
       "end": {
         "outcomes": {
-          "0": "Vous restez au bord de la route sans bouger. Le chevalier vous regarde un long moment par la fente de son heaume, puis fait volter son cheval et s'en va au pas.",
-          "1": "Pendant que vous hésitez, un brigand à terre tend discrètement la main vers votre bourse. Le cheval du chevalier lui pose un sabot sur les doigts, et le brigand hurle. Le chevalier n'a même pas tiré sur les rênes.",
-          "2": "Fatigué, vous vous asseyez sur une borne au bord de la route et vous endormez malgré les gémissements des brigands. À votre réveil, le chevalier, sa bande de prisonniers et son cheval sont partis.",
-          "3": "Vous restez au bord des pavés. Le chevalier vous adresse son signe de tête, attend un instant que vous parliez, puis s'en va.",
-          "4": "Vous vous asseyez sur une borne sans rien dire. Le chevalier vient s'asseoir à côté de vous, son épée sur les genoux. Vous regardez ensemble la route vide un long moment, puis il vous tape sur l'épaule et remonte en selle.",
-          "5": "Vous vous asseyez près du feu sans un mot. Le chevalier vous tend une écuelle de soupe et fredonne un vieil air que chantaient les marchands de la Grande Rue. Vous l'écoutez jusqu'à ce que le feu s'éteigne, puis reprenez votre route."
+          "0": "Vous vous asseyez sur une borne pour regarder, et vous restez plus longtemps que prévu : trois voyageurs frappent le bouclier noir, et trois nouveaux boucliers rejoignent l'arbre mort. Aucun n'a tenu plus de deux échanges.",
+          "1": "Vous vous approchez de l'arbre mort pour regarder les boucliers. Un seul est intact, tout en haut : noir, frappé d'une tour d'argent à demi grattée. Quand vous vous retournez, le chevalier vous observe sans bouger, et vous n'osez pas lui poser la question.",
+          "2": "Au bord des pavés, des paysans parient sur les duels du jour. Vous misez sur le chevalier contre un mercenaire fort comme un bœuf, qui ne tient pas un échange. Vous empochez vos gains.",
+          "3": "Vous vous allongez au pied de l'arbre mort pour faire une sieste. À peine endormi, vous recevez sur le front un bouclier mal accroché.",
+          "4": "Sans trop savoir pourquoi, vous frappez le bouclier noir du bout du pied en passant. Le chevalier soupire, vous soulève par le col d'une seule main et vous dépose, le cœur battant, de l'autre côté de la rue.",
+          "5": "Vous attendez que le chevalier soit occupé à se battre pour décrocher un bouclier en douce. Mais son cheval ne vous quitte pas des yeux et hennit dès que vous approchez de l'arbre. Vous renoncez."
         }
       }
     }
