@@ -5,32 +5,26 @@
         "0": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ]
-          },
-          "effect": "occupied",
-          "lostTime": 10
+          }
         },
         "1": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
-            ],
-            "karma": {
-              "min": -29
-            }
-          },
-          "effect": "occupied",
-          "lostTime": 20,
-          "karma": 1,
-          "introVariant": "acquaintance"
+            ]
+          }
         },
         "2": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ],
             "karma": {
@@ -41,7 +35,22 @@
         "3": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
+              "friend"
+            ],
+            "karma": {
+              "min": -29
+            }
+          },
+          "karma": 1,
+          "introVariant": "noticed"
+        },
+        "4": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "noticed",
+              "respected",
               "friend"
             ],
             "karma": {
@@ -52,69 +61,35 @@
             }
           },
           "karma": 1,
-          "introVariant": "acquaintance"
-        },
-        "4": {
-          "requirements": {
-            "excludedIntroVariants": [
-              "acquaintance",
-              "friend"
-            ],
-            "karma": {
-              "min": -29
-            },
-            "level": {
-              "max": 30
-            }
-          },
-          "effect": "occupied",
-          "lostTime": 25,
-          "bonusExperience": 200,
-          "introVariant": "acquaintance"
+          "introVariant": "noticed"
         },
         "5": {
           "requirements": {
-            "excludedIntroVariants": [
-              "acquaintance",
-              "friend"
-            ],
-            "karma": {
-              "min": -29
-            },
-            "petTags": [
-              "mount"
-            ]
+            "introVariant": "noticed"
           },
           "effect": "occupied",
-          "lostTime": 20,
-          "petLove": 1,
-          "karma": 1,
-          "introVariant": "acquaintance"
+          "lostTime": 10
         },
         "6": {
           "requirements": {
-            "introVariant": "acquaintance",
+            "introVariant": "noticed"
+          }
+        },
+        "7": {
+          "requirements": {
+            "introVariant": "noticed",
             "karma": {
               "min": -29
             }
           },
           "effect": "occupied",
-          "lostTime": 60,
-          "health": 15,
+          "lostTime": 20,
           "karma": 2,
-          "introVariant": "friend"
-        },
-        "7": {
-          "requirements": {
-            "introVariant": "acquaintance"
-          },
-          "effect": "occupied",
-          "lostTime": 15,
-          "karma": 1
+          "introVariant": "respected"
         },
         "8": {
           "requirements": {
-            "introVariant": "acquaintance",
+            "introVariant": "noticed",
             "karma": {
               "max": -30
             }
@@ -123,20 +98,42 @@
         },
         "9": {
           "requirements": {
-            "introVariant": "acquaintance",
+            "introVariant": "respected",
             "karma": {
               "min": -29
-            },
-            "level": {
-              "min": 96
             }
           },
           "effect": "occupied",
-          "lostTime": 40,
+          "lostTime": 60,
           "karma": 2,
           "introVariant": "friend"
         },
         "10": {
+          "requirements": {
+            "introVariant": "respected"
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 15,
+          "karma": 1
+        },
+        "11": {
+          "requirements": {
+            "introVariant": "respected"
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "12": {
+          "requirements": {
+            "introVariant": "respected",
+            "karma": {
+              "max": -30
+            }
+          },
+          "removeIntroVariant": true
+        },
+        "13": {
           "requirements": {
             "introVariant": "friend"
           },
@@ -144,7 +141,7 @@
           "lostTime": 30,
           "karma": 2
         },
-        "11": {
+        "14": {
           "requirements": {
             "introVariant": "friend"
           },
@@ -153,7 +150,7 @@
           "health": 35,
           "karma": 1
         },
-        "12": {
+        "15": {
           "requirements": {
             "introVariant": "friend",
             "level": {
@@ -165,7 +162,7 @@
           "health": -10,
           "bonusExperience": 200
         },
-        "13": {
+        "16": {
           "requirements": {
             "introVariant": "friend",
             "karma": {
@@ -181,20 +178,21 @@
         "0": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ]
           },
           "effect": "occupied",
-          "lostTime": 40,
+          "lostTime": 30,
           "money": 200,
-          "karma": 2,
-          "introVariant": "acquaintance"
+          "karma": 2
         },
         "1": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ]
           },
@@ -205,72 +203,102 @@
         "2": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
-            ],
-            "attack": {
-              "min": 600
-            }
+            ]
           },
-          "karma": -1
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 2,
+          "introVariant": "noticed"
         },
         "3": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ],
             "speed": {
               "max": 25
             }
           },
-          "health": -30,
-          "effect": "hurt",
-          "introVariant": "acquaintance"
+          "health": -45,
+          "effect": "injured"
         },
         "4": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
-            ]
-          },
-          "consumeMaterials": {
-            "ids": [
-              20,
-              25
             ],
-            "quantity": 1
+            "attack": {
+              "min": 600
+            }
           },
-          "effect": "occupied",
-          "lostTime": 30,
-          "karma": 2,
-          "introVariant": "acquaintance"
+          "karma": 1,
+          "introVariant": "noticed"
         },
         "5": {
           "requirements": {
-            "introVariant": "acquaintance"
+            "introVariant": "noticed"
+          },
+          "effect": "occupied",
+          "lostTime": 25,
+          "karma": 1
+        },
+        "6": {
+          "requirements": {
+            "introVariant": "noticed"
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 10,
+          "karma": 2,
+          "introVariant": "respected"
+        },
+        "7": {
+          "requirements": {
+            "introVariant": "noticed"
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "respected"
           },
           "effect": "occupied",
           "lostTime": 120,
           "karma": 2,
           "introVariant": "friend"
         },
-        "6": {
+        "9": {
           "requirements": {
-            "introVariant": "acquaintance"
+            "introVariant": "respected"
           },
           "effect": "occupied",
-          "lostTime": 20,
-          "health": 10,
+          "lostTime": 25,
+          "money": 250,
           "karma": 1
         },
-        "7": {
+        "10": {
+          "requirements": {
+            "introVariant": "respected"
+          },
+          "effect": "occupied",
+          "lostTime": 25,
+          "karma": 1
+        },
+        "11": {
           "requirements": {
             "introVariant": "friend"
           },
           "effect": "occupied",
-          "lostTime": 45,
+          "lostTime": 30,
           "randomItem": {
             "rarity": {
               "min": 5
@@ -278,7 +306,7 @@
           },
           "karma": 2
         },
-        "8": {
+        "12": {
           "requirements": {
             "introVariant": "friend"
           },
@@ -289,12 +317,13 @@
         }
       }
     },
-    "rob": {
+    "loot": {
       "outcomes": {
         "0": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ],
             "defense": {
@@ -303,12 +332,13 @@
           },
           "health": -50,
           "effect": "injured",
-          "karma": -5
+          "karma": -3
         },
         "1": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ],
             "defense": {
@@ -318,66 +348,54 @@
           },
           "health": -20,
           "effect": "confounded",
-          "karma": -5
+          "karma": -3
         },
         "2": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ],
             "defense": {
               "min": 520
             }
           },
-          "health": -6,
-          "karma": -5
+          "health": -5,
+          "karma": -3
         },
         "3": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ]
           },
-          "karma": -3
+          "money": 150,
+          "karma": -5
         },
         "4": {
           "requirements": {
-            "excludedIntroVariants": [
-              "acquaintance",
-              "friend"
-            ]
+            "introVariant": "noticed"
           },
-          "money": 120,
-          "karma": -8
+          "karma": -5,
+          "removeIntroVariant": true
         },
         "5": {
           "requirements": {
-            "excludedIntroVariants": [
-              "acquaintance",
-              "friend"
-            ],
-            "speed": {
-              "min": 350
-            }
+            "introVariant": "respected"
           },
-          "money": 250,
-          "karma": -10
-        },
-        "6": {
-          "requirements": {
-            "introVariant": "acquaintance"
-          },
-          "karma": -8,
+          "money": 100,
+          "karma": -6,
           "removeIntroVariant": true
         },
-        "7": {
+        "6": {
           "requirements": {
             "introVariant": "friend"
           },
           "money": 150,
-          "karma": -12,
+          "karma": -10,
           "removeIntroVariant": true
         }
       }
@@ -387,7 +405,8 @@
         "0": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ]
           }
@@ -395,17 +414,24 @@
         "1": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ]
-          }
+          },
+          "health": -4
         },
         "2": {
           "requirements": {
-            "introVariant": "acquaintance"
+            "introVariant": "noticed"
           }
         },
         "3": {
+          "requirements": {
+            "introVariant": "respected"
+          }
+        },
+        "4": {
           "requirements": {
             "introVariant": "friend"
           },
@@ -495,21 +521,20 @@
         "0": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ]
-          },
-          "effect": "occupied",
-          "lostTime": 15
+          }
         },
         "1": {
           "requirements": {
             "excludedIntroVariants": [
-              "acquaintance",
+              "noticed",
+              "respected",
               "friend"
             ]
-          },
-          "health": 3
+          }
         },
         "2": {
           "requirements": {
@@ -521,13 +546,18 @@
         },
         "3": {
           "requirements": {
-            "introVariant": "acquaintance"
+            "introVariant": "noticed"
+          }
+        },
+        "4": {
+          "requirements": {
+            "introVariant": "respected"
           },
           "effect": "occupied",
           "lostTime": 20,
           "karma": 1
         },
-        "4": {
+        "5": {
           "requirements": {
             "introVariant": "friend"
           },

@@ -380,8 +380,10 @@
           },
           "karma": 3,
           "mapTypesDestination": [
-            "ro"
-          ]
+            "ro",
+            "pl"
+          ],
+          "avoidPreviousMap": true
         },
         "6": {
           "requirements": {

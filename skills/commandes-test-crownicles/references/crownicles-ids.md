@@ -956,7 +956,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 94 | Sur le Chemin aux Loups, le sentier longe la Vacarme au pied d'un talus planté de hêtres. Un hurlement monte derrière vous, un autre lui rép |
 | 95 | À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déj |
 | 96 | Un peu à l'écart de votre chemin, des claquements de bois sec vous font tourner la tête. Dans un coin tranquille, Sir Rowan entraîne une élè |
-| 97 | Sur la Grande Rue, une vieille porte de péage à demi effondrée se dresse au-dessus des pavés ébréchés. Au-dessus de l'arche, un écusson a ét |
+| 97 | Sur la Grande Rue, un fracas de fer résonne entre les ruines des vieux comptoirs. Quand vous arrivez, cinq brigands du Grand Axe gisent sur |
 
 ## Mini-événements (/test smallEvent <nom>)
 
