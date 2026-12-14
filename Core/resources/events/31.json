@@ -2,12 +2,35 @@
   "possibilities": {
     "end": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "requirements": {
+            "excludedTraces": [
+              {
+                "eventId": 97,
+                "introVariant": "respected"
+              },
+              {
+                "eventId": 97,
+                "introVariant": "friend"
+              }
+            ]
+          }
+        },
         "1": {
           "requirements": {
             "level": {
               "max": 55
-            }
+            },
+            "excludedTraces": [
+              {
+                "eventId": 97,
+                "introVariant": "respected"
+              },
+              {
+                "eventId": 97,
+                "introVariant": "friend"
+              }
+            ]
           },
           "effect": "scared"
         },
@@ -19,7 +42,17 @@
           "requirements": {
             "level": {
               "min": 120
-            }
+            },
+            "excludedTraces": [
+              {
+                "eventId": 97,
+                "introVariant": "respected"
+              },
+              {
+                "eventId": 97,
+                "introVariant": "friend"
+              }
+            ]
           }
         },
         "4": {
@@ -28,6 +61,37 @@
               "intimidating"
             ]
           }
+        },
+        "5": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 97,
+                "introVariant": "noticed"
+              }
+            ]
+          }
+        },
+        "6": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 97,
+                "introVariant": "respected"
+              }
+            ]
+          }
+        },
+        "7": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 97,
+                "introVariant": "friend"
+              }
+            ]
+          },
+          "health": 10
         }
       }
     },
@@ -94,6 +158,16 @@
           },
           "health": -8,
           "effect": "confounded"
+        },
+        "9": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 97,
+                "introVariant": "friend"
+              }
+            ]
+          }
         }
       }
     },
@@ -187,6 +261,18 @@
             ]
           },
           "petLove": 1
+        },
+        "10": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 97,
+                "introVariant": "friend"
+              }
+            ]
+          },
+          "money": 150,
+          "karma": 1
         }
       }
     },
@@ -252,7 +338,17 @@
           "requirements": {
             "karma": {
               "min": 50
-            }
+            },
+            "excludedTraces": [
+              {
+                "eventId": 97,
+                "introVariant": "respected"
+              },
+              {
+                "eventId": 97,
+                "introVariant": "friend"
+              }
+            ]
           },
           "mapTypesDestination": [
             "vi"
@@ -297,6 +393,22 @@
           },
           "money": 150,
           "karma": 2
+        },
+        "10": {
+          "requirements": {
+            "traces": [
+              {
+                "eventId": 97,
+                "introVariant": "friend"
+              }
+            ]
+          },
+          "mapTypesDestination": [
+            "vi"
+          ],
+          "avoidPreviousMap": true,
+          "timeGain": 60,
+          "karma": 1
         }
       }
     }
