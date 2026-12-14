@@ -296,6 +296,15 @@
           "randomItem": {},
           "karma": -20,
           "petLove": -3
+        },
+        "8": {
+          "money": 450,
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "karma": -20
         }
       }
     },
