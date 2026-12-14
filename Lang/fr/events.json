@@ -1632,7 +1632,7 @@
       "yell": {
         "text": "Appeler à l'aide.",
         "outcomes": {
-          "0": "Vous appelez à l'aide de toutes vos forces. Une voix finit par vous répondre, et une femme sort des arbres en courant pour se jeter à genoux près du blessé : c'est sa compagne de route, qui le cherchait depuis qu'ils se sont perdus de vue. Elle bande sa cuisse, puis vous glisse quelques pièces pour vous remercier.",
+          "0": "Vous appelez à l'aide de toutes vos forces. Un chasseur qui suivait les traces du sanglier depuis l'aube vous entend et accourt. Il bande la cuisse du blessé et l'aide à se relever. Soulagé, le voyageur tire quelques pièces de son sac pour vous remercier.",
           "1": "Vos cris attirent des charbonniers au visage noir de suie. Ils vous trouvent penché sur le blessé, qui a perdu connaissance. Méfiants, ils vous gardent à l'œil pendant que vous les aidez à le porter à leur campement. Quand il reprend connaissance, le blessé leur explique que vous l'avez aidé. Confus, ils vous font asseoir près de leur feu et vous servent une soupe chaude.",
           "2": "Vous criez jusqu'à en perdre la voix, mais seuls les oiseaux vous répondent. Quand vous vous taisez enfin, le blessé ne respire plus. Vous restez un moment près de lui, impuissant, avant de regagner le sentier.",
           "3": "Personne ne répond à vos cris, mais le sanglier, lui, revient. Il jaillit des fourrés et vous charge. Sans bonne armure pour vous protéger, vous sentez sa défense vous labourer la cheville. La bête repart aussitôt, et c'est en boitant, la jambe en sang, que vous gagnez le sentier pour appeler du secours.",
@@ -6438,6 +6438,97 @@
         "outcomes": {
           "0": "Vous décidez de ne pas vous en mêler et poursuivez votre chemin. Un peu plus loin, des pas rapides vous rattrapent : c'est la jeune femme, le capuchon rabattu. Elle vous remercie de votre discrétion d'un sourire, vous demande de ne parler à personne de ces leçons, puis repart vers Rowan.",
           "1": "Vous ne pouvez pas vous empêcher d'applaudir la dernière passe. L'élève sursaute et remet son capuchon, et Rowan éclate de rire. Elle vous reconnaît, hésite, puis sourit : elle compte tenter le Concours un jour, comme tout le monde, et vous demande de garder le secret."
+        }
+      }
+    }
+  },
+  "97": {
+    "text": "Sur la Grande Rue, une vieille porte de péage à demi effondrée se dresse au-dessus des pavés ébréchés. Au-dessus de l'arche, un écusson a été martelé jusqu'à n'être plus qu'une pierre grêlée. Debout sur une borne, un chevalier en armure noire en gratte la mousse du bout de sa dague. Son bouclier, noir lui aussi, ne porte aucun blason. Son cheval broute entre les pavés, ses sacoches pendues à la selle.",
+    "introVariants": {
+      "acquaintance": "Sur la Grande Rue, devant la vieille porte de péage à l'écusson martelé, le chevalier en armure noire gratte la pierre, debout sur sa borne. En vous voyant approcher, il lève sa dague pour vous saluer : il vous a reconnu. Son cheval, ses sacoches pendues à la selle, vient déjà renifler votre sac.",
+      "friend": "Sur la Grande Rue, au pied de la vieille porte de péage à l'écusson martelé, le chevalier en armure noire a allumé un petit feu entre les pavés. Il vous fait signe de loin et vous garde une place à côté de lui, sur la borne. Son cheval, qui vous connaît bien, ne lève même pas la tête de son herbe."
+    },
+    "possibilities": {
+      "talk": {
+        "text": "Lui parler.",
+        "outcomes": {
+          "0": "Vous saluez le chevalier, mais il ne se retourne pas : il gratte la pierre en silence, si absorbé que vous ne savez pas s'il vous a entendu. Vous restez un moment à le regarder faire, puis vous reprenez votre route.",
+          "1": "Vous demandez au chevalier ce que représentait l'écusson. Il descend de sa borne : des armes de famille, martelées après la Guerre des Héritiers, comme toutes celles des vaincus le long de la Grande Rue. Il n'en dit pas plus, mais il vous demande votre nom et le répète à mi-voix, comme pour s'en souvenir.",
+          "2": "Le chevalier vous jette un regard par-dessus son épaule et pose la main sur la garde de son épée : on parle de vos vols dans les auberges de la région. Il ne descend pas de sa borne et ne vous répond pas. Vous comprenez qu'il ne dira rien tant que vous resterez près de son cheval, et vous reprenez votre route.",
+          "3": "Ce bouclier noir sans blason, vous en avez entendu parler dans bien des auberges : on appelle son porteur le Chevalier sans Blason. Quand vous le lui dites, il sourit pour la première fois et descend de sa borne. Il préfère ce nom-là à l'autre, celui qu'on a effacé de la pierre. Il vous serre la main et vous demande le vôtre.",
+          "4": "Le chevalier remarque votre allure de débutant et descend de sa borne. Il vous montre comment placer vos pieds pour encaisser un coup sans tomber, et vous fait recommencer jusqu'à ce que ce soit juste. Il vous demande votre nom en vous laissant repartir, et vous l'entendez le répéter à son cheval.",
+          "5": "Le cheval du chevalier vient flairer votre familier, et les deux bêtes se mettent à brouter côte à côte entre les pavés. Amusé, le chevalier descend de sa borne pour admirer votre monture. Vous bavardez un moment, et il vous demande votre nom avant que vous ne repartiez.",
+          "6": "Le chevalier descend de sa borne et partage avec vous son pain et sa gourde. Cette porte de péage appartenait à sa famille, au temps où la Grande Rue était la route la plus riche de la Contrée. Puis trois branches de l'ancienne dynastie se sont entretuées pour la couronne, et les vainqueurs ont martelé les armes des vaincus sur chaque pierre de la route. Vous l'écoutez plus longtemps que prévu.",
+          "7": "Le chevalier vous salue, mais il n'a pas le cœur à parler : il gratte la pierre en silence, la mâchoire serrée. Vous restez un moment près de lui sans rien dire, puis reprenez votre route. Il vous fait un signe de la main quand vous passez l'arche.",
+          "8": "Le chevalier descend de sa borne, mais au lieu de vous saluer, il vous dévisage : on lui a parlé de vos vols sur les routes. Il remonte sur sa borne sans un mot et vous tourne le dos. Il ne vous fera plus signe en vous voyant arriver.",
+          "9": "Vous racontez au chevalier vos années de route, et lui les siennes. Vous avez arpenté les mêmes chemins, combattu les mêmes brigands, parfois à quelques jours d'écart. Il rit en apprenant que vous avez dormi dans la même auberge que lui, le même hiver. En vous quittant, il vous serre l'avant-bras comme à un frère d'armes.",
+          "10": "Près du feu, le chevalier retourne son bouclier. À l'intérieur, peint à la main, vous découvrez l'écusson que les marteaux ont effacé de la porte : une tour d'argent sur fond noir. Il ne réclame rien : la Charte donne la couronne au plus méritant, pas au mieux né. Il veut seulement que ce blason survive quelque part. Son nom, lui, il le garde.",
+          "11": "Le chevalier fait chauffer une soupe d'orge sur son feu et vous en sert une pleine écuelle. Vous mangez côte à côte en regardant passer les rares voyageurs de la Grande Rue, et il vous raconte la route telle qu'elle était, pleine de caravanes. Vous repartez le ventre plein.",
+          "12": "Le chevalier tire deux bâtons de son paquetage et vous en lance un : il veut vous apprendre une parade. Il vous fait tomber plus souvent qu'à votre tour, en riant à chaque fois, puis vous montre lentement le geste jusqu'à ce que vous le réussissiez. Vous repartez couvert de bleus, mais plus habile.",
+          "13": "Le chevalier ne se lève pas pour vous accueillir : des voyageurs lui ont parlé de vos vols. Il éteint son feu, remet son casque et monte en selle sans un regard pour vous. Vous restez seul devant la porte de péage, et la place près du feu est vide."
+        }
+      },
+      "help": {
+        "text": "L'aider à gratter la pierre.",
+        "outcomes": {
+          "0": "Vous grimpez sur une pierre tombée de l'arche et grattez la mousse à côté du chevalier avec un caillou pointu. Il vous laisse faire sans un mot. Au bout d'un long moment, un contour réapparaît : une tour, peut-être. Le chevalier vous remercie d'une poignée de pièces anciennes, frappées d'une tour, et vous demande votre nom.",
+          "1": "Vous grattez la pierre à côté du chevalier un bon moment. Il ne vous adresse pas un mot. Quand le contour d'une tour réapparaît, il range sa dague, monte en selle et s'en va au pas. Vous ne savez même pas s'il a remarqué votre aide.",
+          "2": "Vous grattez la pierre de toutes vos forces, si fort qu'un bloc de l'arche se descelle. Il tombe entre vous deux et se brise sur les pavés. Le chevalier vous écarte d'un revers de bras, livide : un peu plus haut, et c'était l'écusson. Il vous prie de le laisser seul.",
+          "3": "Vous grimpez sur une pierre tombée de l'arche, mais la mousse est glissante. Trop lent pour vous rattraper, vous tombez à la renverse sur les pavés et vous ouvrez le crâne. Le chevalier saute de sa borne, bande votre tête avec un morceau de sa cape et vous demande votre nom pour vous garder éveillé.",
+          "4": "Vous sortez de votre sac un morceau de tissu, le mouillez à la gourde du chevalier et frottez la pierre. La mousse part par plaques, et le contour d'une tour apparaît net. Le chevalier ne dit rien, mais il pose la main sur votre épaule avant de vous demander votre nom.",
+          "5": "Le chevalier vous emmène vers une borne couchée dans l'herbe, plus loin sur la route, dont les armes ont été martelées elles aussi. Vous la grattez ensemble pendant des heures, en parlant de tout et de rien. Quand vous vous quittez, il vous appelle par votre nom en vous tendant sa gourde, comme à un vieil ami.",
+          "6": "Pendant que vous grattez la pierre avec le chevalier, son cheval plonge la tête dans votre sac et en mange tout le pain. Le chevalier rit de bon cœur et vous offre le sien pour vous dédommager. Vous le mangez assis sur la borne, en regardant le cheval chercher s'il en reste.",
+          "7": "En dégageant ensemble une borne enfouie dans l'herbe, vous la retournez : sur sa face cachée, les marteaux ont oublié un écusson intact, une tour d'argent sur fond noir. Le chevalier reste longtemps à genoux devant la pierre. Puis il fouille ses sacoches et vous offre un objet de sa famille, qu'il gardait pour quelqu'un qui en serait digne.",
+          "8": "Vous grattez la pierre aux côtés du chevalier, en silence, comme deux vieux compagnons de route. Quand le soleil commence à taper, il vous tend sa gourde et un morceau de fromage. Vous reprenez votre route reposé, la poussière de la pierre encore sur les mains."
+        }
+      },
+      "rob": {
+        "text": "Fouiller les sacoches de son cheval.",
+        "outcomes": {
+          "0": "Vous vous glissez près du cheval pendant que le chevalier gratte la pierre. Au premier contact avec ses sacoches, la bête rue. Son sabot vous atteint en pleine poitrine et vous projette sur les pavés, le souffle coupé, une côte enfoncée. Le chevalier vous regarde vous relever sans descendre de sa borne.",
+          "1": "Vous vous glissez près du cheval, mais au premier contact avec ses sacoches, la bête rue. Vous voyez venir le sabot et vous jetez de côté : il vous frappe l'épaule au lieu de la poitrine. Vous reculez en titubant, sous le regard du chevalier, qui n'a pas bougé de sa borne.",
+          "2": "Vous vous glissez près du cheval, mais au premier contact avec ses sacoches, la bête rue. Le sabot sonne contre votre armure sans vous faire plier. Le chevalier, du haut de sa borne, vous fait signe de passer votre chemin, la main sur la garde de son épée. Vous n'insistez pas.",
+          "3": "Le cheval broute sans s'occuper de vous, et vous ouvrez une sacoche sans bruit. Vous n'y trouvez qu'une brosse à chevaux, un quignon de pain et un vieux gant de cuir. Le chevalier tourne la tête au moment où vous refermez la sacoche, et vous filez sans rien.",
+          "4": "Le cheval broute sans s'occuper de vous. Vous plongez la main dans une sacoche et en ressortez une petite bourse, que vous glissez dans votre manche avant de reprendre votre route d'un pas tranquille. Le chevalier n'a rien vu.",
+          "5": "D'un geste vif, vous videz une sacoche pendant que le cheval broute et que le chevalier vous tourne le dos. Vous êtes déjà loin sur les pavés quand il se retourne. Dans la bourse, vous trouvez des pièces anciennes, frappées d'une tour que vous n'avez jamais vue ailleurs.",
+          "6": "Le cheval vous connaît et vous laisse ouvrir ses sacoches sans broncher. Mais au moment où vous y plongez la main, vous croisez le regard du chevalier, descendu de sa borne. Il ne dit rien. Il reprend ses sacoches, monte en selle et s'éloigne au pas, sans se retourner.",
+          "7": "Vous fouillez les sacoches pendant que le chevalier attise le feu. Quand vous vous relevez, une bourse à la main, il vous regarde. Il ne dit pas un mot. Il éteint son feu, monte en selle et part au galop en vous laissant la bourse. Vous restez seul devant la porte de péage, les pièces dans la main."
+        }
+      },
+      "skip": {
+        "text": "Passer votre chemin.",
+        "outcomes": {
+          "0": "Vous passez sous l'arche sans vous arrêter. Le chevalier ne lève pas les yeux de sa pierre, et son cheval s'écarte à peine pour vous laisser passer.",
+          "1": "Vous passez votre chemin, mais le cheval du chevalier vous emboîte le pas et vous suit jusqu'au tournant, le nez dans votre sac. Le chevalier finit par le siffler, et la bête retourne à son herbe à contrecœur.",
+          "2": "Vous saluez le chevalier sans vous arrêter. Il lève sa dague pour vous répondre, puis retourne à sa pierre.",
+          "3": "Vous n'avez pas le temps de vous arrêter. Le chevalier se lève quand même pour vous lancer une pomme de ses provisions. Vous l'attrapez au vol et la croquez en reprenant votre route."
+        }
+      },
+      "duel": {
+        "text": "Le défier en duel amical.",
+        "outcomes": {
+          "0": "Le chevalier éclate de rire, éteint son feu et ramasse son épée. Vous vous mettez en garde au milieu des pavés, sous l'arche, pendant que son cheval lève enfin la tête pour regarder. Le chevalier vous salue de sa lame, puis attaque sans retenir ses coups.",
+          "1": "Le chevalier se lève, un sourire au coin des lèvres : il attendait ce moment. Il remet son casque, lève son bouclier sans blason et vous attend au milieu des pavés. Au premier échange, vous comprenez qu'il s'est toujours retenu avec vous.",
+          "2": "Le chevalier vous regarde tenir à peine debout et refuse : on ne croise pas le fer avec un ami épuisé. Il vous fait asseoir près du feu, vous sert une soupe brûlante et vous laisse vous reposer contre la borne pendant qu'il veille. Le duel attendra."
+        },
+        "fights": {
+          "0": {
+            "won": "Au bout d'un long échange, votre coup s'arrête à un doigt de son plastron. Le chevalier baisse son épée, essoufflé, puis vous serre l'avant-bras en riant. De ses sacoches, il tire une bourse et un objet qu'il gardait pour le jour où quelqu'un le battrait.",
+            "lost": "Le chevalier pare chacun de vos coups, puis vous fait mordre la poussière d'un revers de bouclier. Il vous tend aussitôt la main et vous montre, au ralenti, où votre garde s'ouvrait. Vous repartez couvert de bleus, avec une revanche promise."
+          },
+          "1": {
+            "won": "Le duel dure si longtemps que le cheval s'est rendormi. Enfin, vous faites sauter l'épée du chevalier, qui va tinter sur les pavés. Il reste un moment immobile, puis il éclate de rire, ôte son casque et vous offre ce qu'il a de plus précieux dans ses sacoches, avec une bourse bien lourde.",
+            "lost": "Le chevalier vous désarme d'un geste que vous n'avez pas vu venir et pose la pointe de son épée sur votre épaule. Il la retire aussitôt, vous aide à vous relever et vous montre lentement le geste. Vous repartez fourbu, avec une revanche promise et une leçon de plus."
+          }
+        }
+      },
+      "end": {
+        "outcomes": {
+          "0": "Vous restez sous l'arche à regarder le chevalier gratter la pierre. Il finit par descendre de sa borne et suit votre regard vers l'écusson martelé : il était beau, autrefois. Puis il remonte et reprend son travail, et vous reprenez votre route.",
+          "1": "Pendant que vous hésitez, le cheval du chevalier vient fourrer la tête dans votre sac et en sort votre pain. Le temps de le lui reprendre, il l'a mangé. Le chevalier s'excuse d'un geste et vous lance une pomme de ses provisions.",
+          "2": "Fatigué, vous vous asseyez au pied de l'arche. Le bruit régulier de la dague sur la pierre vous berce, et vous vous endormez contre la borne. À votre réveil, le chevalier et son cheval sont partis.",
+          "3": "Vous vous asseyez sur une pierre tombée de l'arche, sans rien dire. Le chevalier descend de sa borne et s'assoit à côté de vous. Vous regardez ensemble la route vide un long moment, puis il vous tape sur l'épaule et retourne gratter sa pierre.",
+          "4": "Vous vous asseyez près du feu sans un mot. Le chevalier vous tend une écuelle de soupe et fredonne un vieil air que chantaient les marchands au temps du péage. Vous l'écoutez jusqu'à ce que le feu s'éteigne, puis reprenez votre route."
         }
       }
     }

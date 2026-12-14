@@ -817,6 +817,33 @@ function checkTriggers(report, inp, data) {
 }
 
 /**
+ * Check the condition of a possibility: a minimum level, room for a new pet, or a trace of the event the intro shows
+ * @param {Report} report
+ * @param {string} name possibility
+ * @param {object} condition
+ * @param {Set<string>} leftVariants the intro variants the outcomes of the event leave
+ */
+function checkPossibilityCondition(report, name, condition, leftVariants) {
+	for (const key of keysOf(condition).filter(conditionKey => !["level", "canAcceptPet", "introVariants"].includes(conditionKey))) {
+		report.errors.push(`${name}.condition: unknown key ${pyStr(key)} (level, canAcceptPet, introVariants)`);
+	}
+	if (Object.hasOwn(condition, "level") && !(Number.isInteger(condition.level) && condition.level > 0)) {
+		report.errors.push(`${name}.condition.level must be a positive integer`);
+	}
+	if (Object.hasOwn(condition, "introVariants")) {
+		const variants = condition.introVariants;
+		if (!Array.isArray(variants) || variants.length === 0) {
+			report.errors.push(`${name}.condition.introVariants must list the traces of the event that open the possibility`);
+		}
+		else {
+			for (const variant of variants.filter(listed => !leftVariants.has(listed))) {
+				report.errors.push(`${name}.condition.introVariants: no outcome of the event leaves the intro variant ${pyStr(variant)}`);
+			}
+		}
+	}
+}
+
+/**
  * Check the mechanics of the event: triggers, possibilities, outcomes and coverage of the player profiles
  * @param {Report} report
  * @param {any} inp workshop input
@@ -834,6 +861,8 @@ function checkData(report, inp, out, game) {
 		inp, neighbourTypes: new Set(need(inp, "neighbours").map(neighbour => need(neighbour, "type"))), ...game
 	};
 	const counts = { total: 0, conditional: 0 };
+	const leftVariants = new Set(entriesOf(dp).flatMap(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).map(([, x]) => get(x, "introVariant")))
+		.filter(variant => typeof variant === "string"));
 	for (const [name, possibility] of entriesOf(dp)) {
 		const outs = get(possibility, "outcomes", {});
 		checkOutcomeIds(report, name, keysOf(outs), get(get(tp, name, {}), "outcomes", {}));
@@ -849,12 +878,14 @@ function checkData(report, inp, out, game) {
 		if (unconditional > MAX_UNCONDITIONAL_OUTCOMES) {
 			report.warnings.push(`${name}: ${unconditional} outcomes without condition (at most ${MAX_UNCONDITIONAL_OUTCOMES})`);
 		}
-		const coverageError = checkCoverage(name, entriesOf(outs).map(([, x]) => x), game.pets, placesOf(inp));
+		const condition = getOrEmpty(possibility, "condition");
+		checkPossibilityCondition(report, name, condition, leftVariants);
+		const coverageError = checkCoverage(name, entriesOf(outs).map(([, x]) => x), game.pets, placesOf(inp), { condition, leftVariants: [...leftVariants] });
 		if (coverageError) {
 			report.errors.push(coverageError);
 		}
 		// The player picks every possibility but end, where the free character makes the scene vary on its own
-		const monotony = name === "end" ? null : checkMonotony(name, entriesOf(outs), game.pets);
+		const monotony = name === "end" ? null : checkMonotony(name, entriesOf(outs), game.pets, condition);
 		if (monotony) {
 			report.warnings.push(monotony);
 		}
