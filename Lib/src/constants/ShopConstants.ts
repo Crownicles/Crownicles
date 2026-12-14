@@ -55,7 +55,10 @@ export abstract class ShopConstants {
 
 	/**
 	 * The apothecary sells the cooked remedies very expensive: a few days of the money the player earns, more for a
-	 * remedy whose recipe is harder, so that cooking stays the cheaper way and the purchase is a sink of money
+	 * remedy whose recipe is harder, so that cooking stays the cheaper way and the purchase is a sink of money.
+	 * The price follows the income of the level so that a remedy weighs as much on a veteran as on a beginner: a fixed
+	 * price would be out of reach of the first or nothing to the second. In the game, the apothecary sizes up his
+	 * customers (see the description of the shop)
 	 */
 	static readonly APOTHECARY = {
 		// Money a regular player earns per day at these levels, measured for the debt cap of the death rework (#5189)

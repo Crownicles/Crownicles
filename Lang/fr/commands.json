@@ -985,7 +985,7 @@
         },
         "apothecary": {
           "label": "L'Apothicaire",
-          "description": "Une boutique étroite aux étagères couvertes de fioles. L'apothicaire vend ses remèdes à prix d'or, et pas plus de quelques-uns par semaine au même client."
+          "description": "Une boutique étroite aux étagères couvertes de fioles. L'apothicaire fait ses prix à la tête du client : un aventurier aguerri paie bien plus cher qu'un débutant. Il ne vend que quelques remèdes par semaine à chacun."
         }
       },
       "inns": {
