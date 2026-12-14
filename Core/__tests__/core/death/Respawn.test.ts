@@ -302,11 +302,16 @@ describe("respawnUnderLock", () => {
 
 describe("convalescence", () => {
 	it("is over once the rest made up the whole health, never for a player alive", () => {
+		const recovering = deadPlayer({}, 13 * HOUR_MS);
+		const recovered = deadPlayer({}, 14 * HOUR_MS);
+		const alive = Object.assign(deadPlayer({}, 20 * HOUR_MS), { effectId: Effect.NO_EFFECT.id });
+
+		// Taken after the players so that they have been down for at least the time asked
 		const now = new Date();
 
-		expect(isFullyRecovered(deadPlayer({}, 13 * HOUR_MS), now)).toBe(false);
-		expect(isFullyRecovered(deadPlayer({}, 14 * HOUR_MS), now)).toBe(true);
-		expect(isFullyRecovered(Object.assign(deadPlayer({}, 20 * HOUR_MS), { effectId: Effect.NO_EFFECT.id }), now)).toBe(false);
+		expect(isFullyRecovered(recovering, now)).toBe(false);
+		expect(isFullyRecovered(recovered, now)).toBe(true);
+		expect(isFullyRecovered(alive, now)).toBe(false);
 		expect(getFullRecoveryDate(deadPlayer({}, 4 * HOUR_MS))?.valueOf()).toBeCloseTo(now.valueOf() + 10 * HOUR_MS, -3);
 	});
 
