@@ -1528,10 +1528,7 @@
           "1": "Vous restez planté au milieu du chemin, les yeux rivés sur le cheval qui grossit à vue d'œil. Le chevalier le détourne au dernier moment, si près que sa botte vous frôle, et poursuit sa route en secouant la tête. Vos jambes mettent un moment à cesser de trembler.",
           "2": "Curieux, vous regardez le chevalier s'éloigner : au virage suivant, il quitte le chemin pour s'enfoncer entre les vieux murets. Vous suivez les traces de sabots jusqu'à ce qu'elles se perdent sur la pierre, puis mettez un bon moment à retrouver le chemin dans ce dédale.",
           "3": "Ce bouclier noir sans blason, vous en avez entendu parler dans bien des auberges : on appelle son porteur le Chevalier sans Blason. Le temps d'y penser, il vous a déjà dépassé.",
-          "4": "Pendant que vous regardez le chevalier approcher, votre familier se plante au milieu du chemin. Le cheval pile devant lui et refuse d'avancer d'un pas. Vous éloignez votre familier du chemin, et le chevalier attend que sa monture se calme pour repartir.",
-          "5": "Le chevalier noir vous dépasse au galop. En passant, il vous reconnaît et vous adresse son bref signe de tête, sans ralentir.",
-          "6": "En vous dépassant, le chevalier noir vous reconnaît et lève la main. Il vous lance par-dessus son épaule qu'une bande du Grand Axe a été signalée plus loin, puis disparaît au virage suivant.",
-          "7": "Vous reconnaissez son galop bien avant de le voir. Le chevalier tire sur les rênes à votre hauteur, vous lance sa gourde et attend que vous ayez bu, puis repart au galop : une bande l'attend sur la Grande Rue."
+          "4": "Pendant que vous regardez le chevalier approcher, votre familier se plante au milieu du chemin. Le cheval pile devant lui et refuse d'avancer d'un pas. Vous éloignez votre familier du chemin, et le chevalier attend que sa monture se calme pour repartir."
         }
       },
       "hide": {
@@ -1545,8 +1542,7 @@
           "5": "Vous plongez dans un buisson au bord du chemin. Arrivé à votre hauteur, le cheval pile et se met à en brouter les feuilles, malgré son cavalier qui tire sur les rênes. Vous restez immobile, nez à nez avec lui, jusqu'à ce qu'il ait dégarni le buisson. Le chevalier vous découvre alors accroupi entre les branches nues, soupire et repart au galop.",
           "6": "Vous plongez dans un buisson, mais vos pieds restent bien visibles. Amusé, le chevalier s'arrête à votre hauteur et vous explique qu'un voyageur caché au bord d'une route passe vite pour un détrousseur. Avant de repartir au galop, il vous lance un morceau de pain, que vous mangez en reprenant votre route.",
           "7": "Vous vous accroupissez derrière un buisson, et votre familier y cache la tête : tout le reste dépasse. Le chevalier ralentit en passant, contemple la bête un instant, puis vous salue d'un signe de tête par-dessus le feuillage.",
-          "8": "Vous plongez dans un buisson. Derrière les branches, vous vous appuyez sur le vieux muret, mais une pierre mal calée bascule sous le poids de votre armure. Vous tombez au pied du muret et vous cognez la tête. Quand vous regagnez le chemin, sonné, le chevalier est déjà loin.",
-          "9": "Vous plongez dans un buisson, mais le chevalier vous a reconnu de loin. Il arrête son cheval juste devant votre cachette et attend, les bras croisés sur le pommeau, que vous en sortiez. Puis il éclate de rire et repart au galop."
+          "8": "Vous plongez dans un buisson. Derrière les branches, vous vous appuyez sur le vieux muret, mais une pierre mal calée bascule sous le poids de votre armure. Vous tombez au pied du muret et vous cognez la tête. Quand vous regagnez le chemin, sonné, le chevalier est déjà loin."
         }
       },
       "keepGoing": {
@@ -1561,8 +1557,7 @@
           "6": "Le chevalier ralentit à votre hauteur et vous demande le chemin de Boug-Coton. Vous hésitez, puis lui indiquez une ancienne allée du labyrinthe, sur la gauche. Il s'y engage au galop. Vous l'entendez bientôt jurer, puis le voyez ressortir : l'allée était sans issue. Vous pressez le pas avant qu'il ne vous rattrape.",
           "7": "Le chevalier ralentit à votre hauteur et vous demande le chemin de Boug-Coton. Vous connaissez assez le Dédale pour lui montrer un raccourci : une ancienne allée du labyrinthe qui évite plusieurs lacets. Il vous remercie de quelques pièces et s'y engage au galop.",
           "8": "En arrivant à votre hauteur, le chevalier vous dévisage, puis pose la main sur la garde de son épée : il a entendu parler de vos vols sur les routes. Il vous dépasse au pas sans vous quitter des yeux, et ne reprend le galop qu'au virage suivant.",
-          "9": "Vous poursuivez votre route sur le dos de votre familier. Quand le chevalier vous double, votre monture se lance d'elle-même à la poursuite de son cheval. En riant, le chevalier ralentit pour qu'elle tienne son allure jusqu'au virage suivant, où elle s'arrête, essoufflée. Vous la flattez de la main avant de reprendre votre route au pas.",
-          "10": "Le chevalier vous reconnaît et ralentit pour chevaucher au pas à côté de vous. Il vous raconte la dernière bande qu'il a mise en déroute sur la Grande Rue, puis vous glisse la bourse de son chef et repart au galop."
+          "9": "Vous poursuivez votre route sur le dos de votre familier. Quand le chevalier vous double, votre monture se lance d'elle-même à la poursuite de son cheval. En riant, le chevalier ralentit pour qu'elle tienne son allure jusqu'au virage suivant, où elle s'arrête, essoufflée. Vous la flattez de la main avant de reprendre votre route au pas."
         }
       },
       "wave": {
@@ -1577,12 +1572,10 @@
           "6": "Le chevalier s'arrête près de vous et vous reconnaît : on lui a vanté votre droiture. Il se rend à Boug-Coton et vous propose de vous y conduire. Vous montez en croupe, et son cheval reprend le galop vers le village.",
           "7": "Le chevalier s'arrête près de vous. Vous lui demandez si toutes les allées entre les murets rejoignent le chemin. Il prend un moment pour vous donner quelques conseils, puis fouille sa sacoche et vous tend un objet dont il n'a plus l'usage, avant de repartir au galop.",
           "8": "Vous levez le bras pour faire signe au chevalier. Dès qu'il arrête son cheval, votre familier s'envole et va se poser sur son casque. Le chevalier tente de le chasser d'un revers de gantelet, puis éclate de rire. Il attend que vous ayez récupéré votre compagnon pour repartir au galop.",
-          "9": "Le chevalier voit votre signe et s'arrête près de vous : sa gourde est vide, et il vous demande si vous avez de l'eau. Vous partagez la vôtre avec lui. Avant de repartir au galop, il vous remercie de quelques pièces.",
-          "10": "Le chevalier vous reconnaît de loin et s'arrête net. Il se rend à Boug-Coton et vous tend la main pour vous hisser en croupe sans rien demander. Vous montez derrière lui, et son cheval repart au galop vers le village."
+          "9": "Le chevalier voit votre signe et s'arrête près de vous : sa gourde est vide, et il vous demande si vous avez de l'eau. Vous partagez la vôtre avec lui. Avant de repartir au galop, il vous remercie de quelques pièces."
         },
         "timeGains": {
-          "6": "Derrière le chevalier, vous filez au galop sur le chemin. Mais vous rebondissez à chaque foulée, et vous demandez bientôt à descendre. Le chevalier vous laisse au bord du chemin, et vous finissez la route à pied, le dos en compote.",
-          "10": "En croupe derrière le chevalier, vous filez au galop entre les vieux murets. Il connaît chaque allée du Dédale et coupe par des passages que vous n'auriez jamais trouvés, sans ralentir une seule fois."
+          "6": "Derrière le chevalier, vous filez au galop sur le chemin. Mais vous rebondissez à chaque foulée, et vous demandez bientôt à descendre. Le chevalier vous laisse au bord du chemin, et vous finissez la route à pied, le dos en compote."
         }
       }
     }
