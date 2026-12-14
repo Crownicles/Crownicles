@@ -115,8 +115,20 @@
 		"date": "2026-12-10",
 		"fingerprint": "ce7e24de"
 	},
+	"60": {
+		"date": "2026-12-14",
+		"fingerprint": "3e510b2c"
+	},
+	"61": {
+		"date": "2026-12-14",
+		"fingerprint": "214921f5"
+	},
 	"90": {
 		"date": "2026-11-26",
 		"fingerprint": "fa484e1b"
+	},
+	"95": {
+		"date": "2026-12-14",
+		"fingerprint": "1862b960"
 	}
 }
