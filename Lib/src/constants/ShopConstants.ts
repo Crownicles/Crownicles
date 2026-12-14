@@ -54,7 +54,7 @@ export abstract class ShopConstants {
 	};
 
 	/**
-	 * The apothecary sells the cooked remedies very expensive: a few days of the money the player earns, more for a
+	 * The apothecary sells the cooked remedies at a few hours of the money the player earns, more for a
 	 * remedy whose recipe is harder, so that cooking stays the cheaper way and the purchase is a sink of money.
 	 * The price follows the income of the level so that a remedy weighs as much on a veteran as on a beginner: a fixed
 	 * price would be out of reach of the first or nothing to the second. In the game, the price shows the rank of the
@@ -75,8 +75,8 @@ export abstract class ShopConstants {
 
 		// The customers are served at the newcomer rank below the low income level, then as adventurers, as veterans from this level, and as renowned adventurers from the high income level
 		VETERAN_RANK_LEVEL: 80,
-		BASE_DAYS_OF_INCOME: 1.5,
-		DAYS_OF_INCOME_PER_RECIPE_LEVEL: 0.25,
+		BASE_HOURS_OF_INCOME: 4.5,
+		HOURS_OF_INCOME_PER_RECIPE_LEVEL: 0.75,
 		PRICE_ROUNDING: 50
 	};
 }

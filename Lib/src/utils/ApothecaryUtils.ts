@@ -2,6 +2,7 @@ import {
 	APOTHECARY_CUSTOMER_RANKS, APOTHECARY_WEEKLY_LIMITS, ApothecaryCustomerRank, ShopConstants
 } from "../constants/ShopConstants";
 import { ShopItemType } from "../constants/LogsConstants";
+import { TimeConstants } from "../constants/TimeConstants";
 import {
 	COOKED_REMEDIES, CookedRemedy
 } from "../constants/AlterationConstants";
@@ -40,16 +41,16 @@ export function getDailyIncome(level: number): number {
 }
 
 /**
- * Price of a remedy at the apothecary: a few days of the money the player earns, more for a harder recipe
+ * Price of a remedy at the apothecary: a few hours of the money the player earns, more for a harder recipe
  * @param level - Level of the player
  * @param recipeLevel - Level of the recipe of the remedy
  */
 export function getApothecaryRemedyPrice(level: number, recipeLevel: number): number {
 	const {
-		BASE_DAYS_OF_INCOME, DAYS_OF_INCOME_PER_RECIPE_LEVEL, PRICE_ROUNDING
+		BASE_HOURS_OF_INCOME, HOURS_OF_INCOME_PER_RECIPE_LEVEL, PRICE_ROUNDING
 	} = ShopConstants.APOTHECARY;
-	const days = BASE_DAYS_OF_INCOME + recipeLevel * DAYS_OF_INCOME_PER_RECIPE_LEVEL;
-	return Math.round(getDailyIncome(level) * days / PRICE_ROUNDING) * PRICE_ROUNDING;
+	const hours = BASE_HOURS_OF_INCOME + recipeLevel * HOURS_OF_INCOME_PER_RECIPE_LEVEL;
+	return Math.round(getDailyIncome(level) * hours / TimeConstants.HOURS_IN_DAY / PRICE_ROUNDING) * PRICE_ROUNDING;
 }
 
 /**

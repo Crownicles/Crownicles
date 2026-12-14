@@ -17,11 +17,11 @@ describe("getDailyIncome", () => {
 });
 
 describe("getApothecaryRemedyPrice", () => {
-	it("costs a few days of income, more for a harder recipe, rounded to fifty", () => {
-		expect(getApothecaryRemedyPrice(30, 1)).toBe(1250);
-		expect(getApothecaryRemedyPrice(30, 8)).toBe(2450);
-		expect(getApothecaryRemedyPrice(110, 1)).toBe(7200);
-		expect(getApothecaryRemedyPrice(110, 8)).toBe(14350);
+	it("costs a few hours of income, more for a harder recipe, rounded to fifty", () => {
+		expect(getApothecaryRemedyPrice(30, 1)).toBe(150);
+		expect(getApothecaryRemedyPrice(30, 8)).toBe(300);
+		expect(getApothecaryRemedyPrice(110, 1)).toBe(900);
+		expect(getApothecaryRemedyPrice(110, 8)).toBe(1800);
 	});
 });
 
