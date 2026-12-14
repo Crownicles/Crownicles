@@ -305,6 +305,20 @@
             }
           },
           "karma": -20
+        },
+        "9": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "money": 700,
+          "randomItem": {
+            "rarity": {
+              "min": 4
+            }
+          },
+          "karma": -20
         }
       }
     },

@@ -1625,7 +1625,8 @@
           "5": "Le blessé a gardé un couteau à portée de main. Quand vous levez la main sur lui, il vous entaille le dos de la main, puis pointe la lame vers vous en hurlant. Vous reculez en pressant la coupure. Il garde son couteau levé jusqu'à ce que vous atteigniez les fourrés.",
           "6": "Le blessé vous reconnaît avant que vous n'ayez fait un geste : on parle de vos crimes jusque dans les auberges. Livide, il pousse sa bourse vers vous et vous supplie de l'épargner. Vous l'empochez et le laissez là, tremblant dans les feuilles mortes.",
           "7": "Personne en vue. Vous achevez le blessé et videz son sac : une bourse bien garnie et un objet. Votre familier s'approche, attiré par l'odeur du sang. Vous le chassez d'un cri, et il garde ses distances avec vous un long moment.",
-          "8": "Pendant que vous fouillez la clairière du regard, le blessé, à bout de forces, s'assoupit contre l'abri. Vous l'achevez sans qu'il se réveille. Personne n'a rien entendu : vous videz son sac en silence, une bourse pleine et un objet, et regagnez le sentier comme si de rien n'était."
+          "8": "Pendant que vous fouillez la clairière du regard, le blessé, à bout de forces, s'assoupit contre l'abri. Vous l'achevez sans qu'il se réveille. Personne n'a rien entendu : vous videz son sac en silence, une bourse pleine et un objet, et regagnez le sentier comme si de rien n'était.",
+          "9": "Vous n'hésitez pas une seconde. Avant que le blessé n'ait compris, votre arme a fait son office : pas un cri, pas un bruit, pas une goutte de sang sur vos vêtements. Vous videz son sac, essuyez votre arme sur sa cape et regagnez le sentier d'un pas tranquille, une bourse bien lourde à la ceinture."
         }
       },
       "yell": {
