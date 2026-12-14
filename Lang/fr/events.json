@@ -1462,7 +1462,7 @@
       "duke": {
         "text": "Aller voir le duc.",
         "outcomes": {
-          "0": "Vous vous frayez un chemin jusqu'au duc et lui dites que sa fête est magnifique. Ravi, il claque des doigts. Un valet vous conduit à une chambre d'amis, où vous vous reposez un moment au calme.",
+          "0": "Vous vous frayez un chemin jusqu'au duc et lui dites que sa fête est magnifique. Ravi du compliment, il vous trouve l'air fatigué par la route et vous fait installer dans un fauteuil, à l'écart du bruit. Vous y restez plus longtemps que prévu, à reprendre des forces.",
           "1": "Vous complimentez le duc sur ses bananes, les meilleures de la région selon vous. Flatté, il vous remercie d'être venu et vous invite à goûter ses plats. Il vous glisse une bourse et vous demande d'en faire bon usage, puis il retourne à sa fête.",
           "2": "Vous voulez complimenter le duc et lui assurez qu'il ne fait pas du tout ses 30 ans. Toute la salle se tait. Vexé, le duc vous fait jeter dans un cachot du château. On vous y laisse jusqu'au lendemain.",
           "3": "Vous avez à peine ouvert la bouche qu'un garde vous reconnaît et avertit le duc : on raconte que vous détroussez les voyageurs. Deux gardes vous jettent dehors, et vous tombez rudement sur les cailloux du chemin.",
