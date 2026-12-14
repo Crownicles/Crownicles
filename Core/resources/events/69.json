@@ -55,7 +55,7 @@
           },
           "effect": "occupied",
           "lostTime": 15,
-          "health": 20,
+          "health": 80,
           "karma": 1
         },
         "6": {
@@ -69,7 +69,11 @@
           },
           "effect": "occupied",
           "lostTime": 15,
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
           "karma": 1
         },
         "7": {

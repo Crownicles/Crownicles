@@ -44,8 +44,8 @@
               "max": 230
             }
           },
-          "effect": "confounded",
-          "health": -25,
+          "effect": "hurt",
+          "health": -45,
           "karma": 5
         },
         "6": {
@@ -100,8 +100,8 @@
               "max": 39
             }
           },
-          "effect": "hurt",
-          "health": -35,
+          "effect": "injured",
+          "health": -60,
           "karma": 2
         },
         "9": {
@@ -359,7 +359,7 @@
             }
           },
           "forceStayInCity": true,
-          "health": 30,
+          "health": 60,
           "karma": 3
         },
         "6": {

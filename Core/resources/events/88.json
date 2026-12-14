@@ -30,7 +30,7 @@
             }
           },
           "effect": "sick",
-          "health": -15
+          "health": -25
         },
         "6": {
           "requirements": {
@@ -141,7 +141,7 @@
               "min": 700
             }
           },
-          "money": 150
+          "money": 600
         },
         "8": {
           "requirements": {

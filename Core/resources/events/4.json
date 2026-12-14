@@ -168,7 +168,11 @@
               "top_glory"
             ]
           },
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
           "karma": 1
         },
         "10": {

@@ -1739,6 +1739,10 @@
       "name": "Mercenaire",
       "description": "Une épée à louer, rompue à tous les combats. Il se bat vite et proprement, prend le temps de jauger son adversaire, et ne frappe jamais plus fort qu'on ne le paie."
     },
+    "blackKnight": {
+      "name": "Chevalier sans Blason",
+      "description": "Un chevalier en armure noire, au bouclier sans blason, qui galope sur toutes les routes de la Contrée. Il se bat avec la précision d'un maître d'armes, encaisse sans broncher derrière son bouclier et ne croise le fer qu'avec ceux qu'il estime."
+    },
     "corruptGuard": {
       "name": "Garde corrompu",
       "description": "Un garde qui se sert de l'uniforme de la cité pour racketter les passants. Bien armé et protégé par son bouclier, il frappe fort et compte sur sa position pour qu'on ne le dénonce jamais."

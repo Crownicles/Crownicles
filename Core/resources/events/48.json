@@ -110,7 +110,8 @@
     "fight": {
       "outcomes": {
         "0": {
-          "karma": -3
+          "karma": -3,
+          "health": -10
         },
         "1": {
           "effect": "occupied",
@@ -202,8 +203,8 @@
               "max": 39
             }
           },
-          "health": -35,
-          "effect": "hurt",
+          "health": -55,
+          "effect": "injured",
           "karma": -5
         },
         "7": {
@@ -360,7 +361,7 @@
               "min": 130
             }
           },
-          "health": -10,
+          "health": -30,
           "effect": "feetHurt",
           "karma": 1
         },
@@ -458,8 +459,12 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "money": 150,
-          "karma": 2
+          "karma": 2,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         },
         "15": {
           "requirements": {

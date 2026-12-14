@@ -145,7 +145,7 @@
             }
           },
           "effect": "burning",
-          "health": -20
+          "health": -35
         },
         "2": {
           "requirements": {
@@ -155,7 +155,7 @@
             }
           },
           "effect": "burning",
-          "health": -8
+          "health": -12
         },
         "3": {
           "requirements": {
@@ -376,7 +376,10 @@
             ]
           },
           "randomItem": {
-            "category": 0
+            "category": 0,
+            "rarity": {
+              "min": 5
+            }
           }
         }
       }

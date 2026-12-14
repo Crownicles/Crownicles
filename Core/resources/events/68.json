@@ -148,7 +148,7 @@
           },
           "effect": "occupied",
           "lostTime": 40,
-          "money": 200,
+          "money": 600,
           "petLove": 2
         },
         "12": {
@@ -254,7 +254,7 @@
               "max": 40
             }
           },
-          "health": -10,
+          "health": -40,
           "effect": "feetHurt"
         },
         "6": {

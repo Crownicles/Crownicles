@@ -593,6 +593,36 @@ function checkOrdinaryFoes(report, dp, tp) {
 	}
 }
 
+// The worst scene of an event hurts for real, and its rarest condition pays big (SKILL.md, « Ose les extrêmes »)
+const SEVERE_LOSS = -30;
+const BIG_MONEY = 400;
+const RARE_ITEM = 5;
+const BIG_EXPERIENCE = 500;
+const BIG_HEAL = 50;
+
+/**
+ * Warn of an event whose outcomes all stay mild: no real wound, no big reward
+ * @param {Report} report
+ * @param {object} dp data possibilities
+ */
+function checkAmplitude(report, dp) {
+	const outcomes = entriesOf(dp).flatMap(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).map(([, x]) => x));
+	const results = outcomes.flatMap(x => [x, get(get(x, "fight", {}), "won", {}), get(get(x, "fight", {}), "lost", {})]);
+	const losses = results.map(x => get(x, "health", 0)).filter(health => health < 0);
+	const worst = Math.min(0, ...losses);
+	if (losses.length > 0 && worst > SEVERE_LOSS && !results.some(x => get(x, "effect") === "injured")) {
+		report.warnings.push(`the worst outcome costs ${worst} health: let the scene that hurts most hurt for real (-40 to -80, injured), on its weakest tier or its exhausted player`);
+	}
+	const bigReward = results.some(x => get(x, "money", 0) >= BIG_MONEY
+		|| (get(get(get(x, "randomItem", {}), "rarity", {}), "min", 0) ?? 0) >= RARE_ITEM
+		|| get(x, "gems", 0) > 0
+		|| get(x, "bonusExperience", 0) >= BIG_EXPERIENCE
+		|| get(x, "health", 0) >= BIG_HEAL);
+	if (!bigReward) {
+		report.warnings.push(`no outcome pays big: let the rarest condition be generous (${BIG_MONEY}+ coins, an item of rarity ${RARE_ITEM}+, gems, ${BIG_EXPERIENCE}+ experience, ${BIG_HEAL}+ health)`);
+	}
+}
+
 /**
  * Outcomes whose text names a person but whose data leaves the karma unchanged
  * @param {Report} report
@@ -775,8 +805,41 @@ function checkTriggers(report, inp, data) {
 	const draftData = get(getOrEmpty(inp, "draft"), "data", {});
 	const inputTriggers = need(inp, "triggers");
 	const expectedTriggers = isObject(draftData) && Object.hasOwn(draftData, "triggers") ? draftData.triggers : inputTriggers;
-	if (!pyEqual(get(data, "triggers"), expectedTriggers)) {
-		report.errors.push("data.triggers must equal the triggers of the input (or of the draft when there is one)");
+	const triggers = get(data, "triggers");
+	// The place is where the event happens: it never moves. The date, the level and the frequency change on the owner's request only
+	const places = list => (Array.isArray(list) ? list : []).map(trigger => [get(trigger, "mapId", null), get(trigger, "mapAttributes", null)]);
+	if (!pyEqual(places(triggers), places(expectedTriggers))) {
+		report.errors.push("data.triggers must keep the places of the input (mapId, mapAttributes; or of the draft when there is one): an event does not move");
+	}
+	else if (!pyEqual(triggers, expectedTriggers)) {
+		report.warnings.push("data.triggers change the date, the level or the frequency of the input: only on the owner's request");
+	}
+}
+
+/**
+ * Check the condition of a possibility: a minimum level, room for a new pet, or a trace of the event the intro shows
+ * @param {Report} report
+ * @param {string} name possibility
+ * @param {object} condition
+ * @param {Set<string>} leftVariants the intro variants the outcomes of the event leave
+ */
+function checkPossibilityCondition(report, name, condition, leftVariants) {
+	for (const key of keysOf(condition).filter(conditionKey => !["level", "canAcceptPet", "introVariants"].includes(conditionKey))) {
+		report.errors.push(`${name}.condition: unknown key ${pyStr(key)} (level, canAcceptPet, introVariants)`);
+	}
+	if (Object.hasOwn(condition, "level") && !(Number.isInteger(condition.level) && condition.level > 0)) {
+		report.errors.push(`${name}.condition.level must be a positive integer`);
+	}
+	if (Object.hasOwn(condition, "introVariants")) {
+		const variants = condition.introVariants;
+		if (!Array.isArray(variants) || variants.length === 0) {
+			report.errors.push(`${name}.condition.introVariants must list the traces of the event that open the possibility`);
+		}
+		else {
+			for (const variant of variants.filter(listed => !leftVariants.has(listed))) {
+				report.errors.push(`${name}.condition.introVariants: no outcome of the event leaves the intro variant ${pyStr(variant)}`);
+			}
+		}
 	}
 }
 
@@ -798,6 +861,8 @@ function checkData(report, inp, out, game) {
 		inp, neighbourTypes: new Set(need(inp, "neighbours").map(neighbour => need(neighbour, "type"))), ...game
 	};
 	const counts = { total: 0, conditional: 0 };
+	const leftVariants = new Set(entriesOf(dp).flatMap(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).map(([, x]) => get(x, "introVariant")))
+		.filter(variant => typeof variant === "string"));
 	for (const [name, possibility] of entriesOf(dp)) {
 		const outs = get(possibility, "outcomes", {});
 		checkOutcomeIds(report, name, keysOf(outs), get(get(tp, name, {}), "outcomes", {}));
@@ -813,17 +878,20 @@ function checkData(report, inp, out, game) {
 		if (unconditional > MAX_UNCONDITIONAL_OUTCOMES) {
 			report.warnings.push(`${name}: ${unconditional} outcomes without condition (at most ${MAX_UNCONDITIONAL_OUTCOMES})`);
 		}
-		const coverageError = checkCoverage(name, entriesOf(outs).map(([, x]) => x), game.pets, placesOf(inp));
+		const condition = getOrEmpty(possibility, "condition");
+		checkPossibilityCondition(report, name, condition, leftVariants);
+		const coverageError = checkCoverage(name, entriesOf(outs).map(([, x]) => x), game.pets, placesOf(inp), { condition, leftVariants: [...leftVariants] });
 		if (coverageError) {
 			report.errors.push(coverageError);
 		}
 		// The player picks every possibility but end, where the free character makes the scene vary on its own
-		const monotony = name === "end" ? null : checkMonotony(name, entriesOf(outs), game.pets);
+		const monotony = name === "end" ? null : checkMonotony(name, entriesOf(outs), game.pets, condition);
 		if (monotony) {
 			report.warnings.push(monotony);
 		}
 	}
 	checkTierVariety(report, dp);
+	checkAmplitude(report, dp);
 	checkKarmaOfPeople(report, dp, tp);
 	checkOrdinaryFoes(report, dp, tp);
 	checkSameSpeciesPets(report, dp, tp, game.pets);

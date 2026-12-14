@@ -150,8 +150,8 @@
               "max": 340
             }
           },
-          "effect": "confounded",
-          "health": -12
+          "effect": "hurt",
+          "health": -30
         },
         "4": {
           "requirements": {
@@ -240,8 +240,8 @@
               "max": 39
             }
           },
-          "effect": "hurt",
-          "health": -25
+          "effect": "injured",
+          "health": -55
         }
       }
     },
@@ -353,7 +353,7 @@
           },
           "effect": "occupied",
           "lostTime": 90,
-          "money": 150,
+          "money": 600,
           "karma": 3
         },
         "7": {

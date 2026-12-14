@@ -81,12 +81,25 @@ describe("Event JSON Validation", () => {
 				}).not.toThrow();
 			});
 
-			it("should end with an outcome any player can get, played when the chosen possibility has none left", () => {
-				const conditionKeys = ["requirements", "condition", "consumeMaterials", "useBed", "avoidPreviousMap"];
-				const endOutcomes = Object.values(eventData.possibilities?.end?.outcomes ?? {}) as Record<string, unknown>[];
+			it("should end, whatever trace its intro shows, with an outcome any player can get, played when the chosen possibility has none left", () => {
+				const conditionKeys = ["condition", "consumeMaterials", "useBed", "avoidPreviousMap"];
 
-				expect(endOutcomes.some(outcome => conditionKeys.every(key => !outcome[key])
-					&& !((outcome.tags ?? []) as string[]).includes(BigEventConstants.MONEY_USAGE_TAG))).toBe(true);
+				// The trace shown by the intro is the only requirement an outcome for any player may have: every player shows one
+				const introTraceKeys = ["introVariant", "excludedIntroVariants"];
+				const endOutcomes = Object.values(eventData.possibilities?.end?.outcomes ?? {}) as Record<string, unknown>[];
+				const isForAnyPlayerShowing = (outcome: Record<string, unknown>, shownVariant: string | undefined): boolean => {
+					const requirements = (outcome.requirements ?? {}) as {
+						introVariant?: string; excludedIntroVariants?: string[];
+					};
+					return conditionKeys.every(key => !outcome[key])
+						&& Object.keys(requirements).every(key => introTraceKeys.includes(key))
+						&& (requirements.introVariant === undefined || requirements.introVariant === shownVariant)
+						&& !(shownVariant !== undefined && requirements.excludedIntroVariants?.includes(shownVariant))
+						&& !((outcome.tags ?? []) as string[]).includes(BigEventConstants.MONEY_USAGE_TAG);
+				};
+				const shownVariants = [undefined, ...leftVariantsByEvent.get(parseInt(filename, 10)) ?? []];
+
+				expect(shownVariants.filter(shownVariant => !endOutcomes.some(outcome => isForAnyPlayerShowing(outcome, shownVariant)))).toEqual([]);
 			});
 
 			it("should not contain deprecated petTypeId in requirements", () => {

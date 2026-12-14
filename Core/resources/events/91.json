@@ -137,8 +137,8 @@
               "knottedRope"
             ]
           },
-          "health": -30,
-          "effect": "hurt",
+          "health": -55,
+          "effect": "injured",
           "money": -150
         },
         "3": {
@@ -191,7 +191,8 @@
             ]
           },
           "karma": 2,
-          "introVariant": "knottedRope"
+          "introVariant": "knottedRope",
+          "money": 450
         },
         "7": {
           "requirements": {

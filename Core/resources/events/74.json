@@ -93,7 +93,8 @@
               38
             ],
             "quantity": 1
-          }
+          },
+          "health": 50
         },
         "6": {
           "requirements": {

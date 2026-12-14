@@ -17,7 +17,7 @@
               86
             ]
           },
-          "health": -3,
+          "health": -10,
           "effect": "feetHurt"
         },
         "3": {
@@ -134,7 +134,11 @@
               24
             ]
           },
-          "randomItem": {},
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
           "karma": 2
         },
         "5": {
@@ -172,7 +176,7 @@
               24
             ]
           },
-          "health": 5
+          "health": 60
         },
         "3": {
           "requirements": {
@@ -233,7 +237,7 @@
             }
           },
           "effect": "confounded",
-          "health": -10,
+          "health": -20,
           "karma": 1
         },
         "1": {

@@ -3,7 +3,8 @@
     "face": {
       "outcomes": {
         "0": {
-          "health": -10
+          "health": -25,
+          "effect": "feetHurt"
         },
         "1": {},
         "2": {
@@ -62,8 +63,8 @@
               "max": 39
             }
           },
-          "health": -25,
-          "effect": "hurt"
+          "health": -55,
+          "effect": "injured"
         },
         "5": {
           "requirements": {
@@ -88,7 +89,8 @@
             "level": {
               "min": 130
             }
-          }
+          },
+          "money": 500
         },
         "8": {
           "requirements": {
@@ -107,7 +109,7 @@
               "max": 40
             }
           },
-          "health": -15,
+          "health": -30,
           "effect": "occupied",
           "lostTime": 120
         },
@@ -330,7 +332,8 @@
           "effect": "scared"
         },
         "1": {
-          "health": -12
+          "health": -25,
+          "effect": "hurt"
         },
         "2": {
           "requirements": {

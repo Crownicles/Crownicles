@@ -185,7 +185,7 @@
               "max": 30
             }
           },
-          "health": -30,
+          "health": -40,
           "effect": "hurt",
           "karma": -10
         },
@@ -247,8 +247,12 @@
           },
           "effect": "occupied",
           "lostTime": 10,
-          "money": 95,
-          "karma": 4
+          "karma": 4,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         },
         "2": {
           "requirements": {

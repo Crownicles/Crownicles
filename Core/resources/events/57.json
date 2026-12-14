@@ -15,7 +15,7 @@
               "max": 25
             }
           },
-          "health": -6,
+          "health": -12,
           "effect": "confounded"
         },
         "4": {
@@ -114,7 +114,8 @@
           "health": -5
         },
         "2": {
-          "effect": "confounded"
+          "effect": "confounded",
+          "health": -10
         },
         "3": {
           "effect": "occupied",
@@ -273,8 +274,8 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 15,
-          "health": 12
+          "lostTime": 25,
+          "health": 50
         },
         "10": {
           "requirements": {

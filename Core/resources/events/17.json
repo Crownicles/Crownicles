@@ -402,7 +402,7 @@
               "max": 440
             }
           },
-          "health": -20,
+          "health": -40,
           "effect": "hurt"
         },
         "4": {

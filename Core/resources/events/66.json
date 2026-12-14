@@ -162,7 +162,8 @@
               "min": 130
             }
           },
-          "karma": 2
+          "karma": 2,
+          "bonusExperience": 1000
         },
         "6": {
           "requirements": {
@@ -226,7 +227,7 @@
               "max": 25
             }
           },
-          "health": -6,
+          "health": -40,
           "effect": "confounded"
         },
         "2": {

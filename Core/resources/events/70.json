@@ -102,7 +102,8 @@
               "max": 350
             }
           },
-          "health": -12
+          "health": -25,
+          "effect": "hurt"
         },
         "8": {
           "requirements": {
@@ -124,7 +125,8 @@
               67
             ],
             "quantity": 2
-          }
+          },
+          "gems": 20
         },
         "10": {
           "requirements": {
@@ -209,7 +211,8 @@
               15
             ]
           },
-          "health": -22
+          "health": -40,
+          "effect": "hurt"
         },
         "14": {
           "requirements": {
@@ -286,7 +289,7 @@
           "lostTime": 30,
           "randomItem": {
             "rarity": {
-              "min": 3
+              "min": 5
             }
           }
         },

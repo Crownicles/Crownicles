@@ -21,8 +21,8 @@
               "max": 60
             }
           },
-          "health": -14,
-          "effect": "confounded"
+          "health": -25,
+          "effect": "hurt"
         },
         "2": {
           "requirements": {
@@ -86,7 +86,7 @@
               "min": 700
             }
           },
-          "money": 150,
+          "money": 450,
           "karma": 2
         },
         "9": {
@@ -274,7 +274,11 @@
               37
             ]
           },
-          "randomItem": {}
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          }
         }
       }
     },

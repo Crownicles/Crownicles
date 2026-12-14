@@ -8,7 +8,7 @@
               "max": 135
             }
           },
-          "health": -10,
+          "health": -25,
           "effect": "feetHurt"
         },
         "1": {
@@ -27,7 +27,7 @@
               "min": 500
             }
           },
-          "money": 200,
+          "money": 450,
           "randomItem": {}
         },
         "3": {
@@ -37,7 +37,7 @@
               "max": 499
             }
           },
-          "health": -8,
+          "health": -14,
           "effect": "confounded"
         },
         "4": {
@@ -115,8 +115,8 @@
               "max": 39
             }
           },
-          "health": -15,
-          "effect": "confounded",
+          "health": -55,
+          "effect": "injured",
           "money": -120
         },
         "8": {
@@ -199,8 +199,8 @@
               "max": 180
             }
           },
-          "health": -12,
-          "effect": "confounded",
+          "health": -30,
+          "effect": "hurt",
           "money": -100
         },
         "3": {
@@ -246,7 +246,7 @@
               "min": 700
             }
           },
-          "money": 250,
+          "money": 500,
           "randomItem": {}
         },
         "7": {

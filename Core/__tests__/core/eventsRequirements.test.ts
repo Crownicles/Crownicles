@@ -51,6 +51,9 @@ interface Outcome {
 
 interface Possibility {
 	outcomes?: Record<string, Outcome>;
+
+	/** The possibility only shows to the players who meet it */
+	condition?: { level?: number; introVariants?: string[] };
 }
 
 interface Event {
@@ -135,7 +138,7 @@ function rangeBoundaries(outcomes: Outcome[], key: typeof RANGE_KEYS[number]): n
 		.filter(v => key !== 'energyPercent' || v <= 100);
 }
 
-function buildDimensions(outcomes: Outcome[], arrivals: Arrival[]): Dimension[] {
+function buildDimensions(outcomes: Outcome[], arrivals: Arrival[], leftVariants: string[]): Dimension[] {
 	const dimensions: Dimension[] = RANGE_KEYS.map(key => ({
 		name: key,
 		values: rangeBoundaries(outcomes, key),
@@ -223,14 +226,15 @@ function buildDimensions(outcomes: Outcome[], arrivals: Arrival[]): Dimension[] 
 		accepts: (o, value) => !o.requirements?.badges || value as boolean
 	});
 
-	// The player who has the trace gets the outcomes left for the intro variant, and loses those hidden from it
+	// The player carries no trace of the event or one of the variants its outcomes leave: each variant opens its outcomes and hides the excluded ones
 	dimensions.push({
 		name: 'introVariant',
-		values: [false, true],
+		values: [null, ...leftVariants],
 		constrains: o => o.requirements?.introVariant !== undefined || o.requirements?.excludedIntroVariants !== undefined,
-		accepts: (o, value) => (value as boolean
-			? o.requirements?.excludedIntroVariants === undefined
-			: o.requirements?.introVariant === undefined)
+		accepts: (o, value) => (value === null
+			? o.requirements?.introVariant === undefined
+			: (o.requirements?.introVariant === undefined || o.requirements.introVariant === value)
+				&& !(o.requirements?.excludedIntroVariants ?? []).includes(value as string))
 	});
 
 	// For each other event whose trace is read, the player carries none of its traces or exactly one of them
@@ -280,6 +284,21 @@ function buildDimensions(outcomes: Outcome[], arrivals: Arrival[]): Dimension[] 
 }
 
 /**
+ * Keep only the profiles to whom the possibility shows: its condition asks for a minimum level or for a trace of the event
+ */
+function restrictToCondition(dimensions: Dimension[], condition: Possibility['condition']): Dimension[] {
+	return dimensions.map(dimension => {
+		if (dimension.name === 'level' && condition?.level !== undefined) {
+			return { ...dimension, values: [...new Set([condition.level, ...dimension.values as number[]])].filter(level => level >= (condition.level ?? 0)) };
+		}
+		if (dimension.name === 'introVariant' && condition?.introVariants !== undefined) {
+			return { ...dimension, values: dimension.values.filter(variant => condition.introVariants?.includes(variant as string)) };
+		}
+		return dimension;
+	});
+}
+
+/**
  * Explore the profiles dimension by dimension and return one without any possible outcome, or null.
  * A branch stops as soon as a remaining outcome has no condition on the dimensions left to explore.
  */
@@ -324,6 +343,9 @@ describe('Event requirements validation', () => {
 		const filePath = path.join(EVENTS_DIR, file);
 		const event: Event = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 		const possibilities = event.possibilities || {};
+		const leftVariants = [...new Set(Object.values(possibilities).flatMap(possibility => Object.values(possibility.outcomes || {}))
+			.map(outcome => outcome.introVariant)
+			.filter((variant): variant is string => variant !== undefined))];
 
 		describe(`${file}`, () => {
 			for (const [possibilityName, possibility] of Object.entries(possibilities)) {
@@ -333,7 +355,8 @@ describe('Event requirements validation', () => {
 						return;
 					}
 
-					const gap = findProfileWithoutOutcome(outcomes, buildDimensions(outcomes, arrivalsOf(event)), 0, {});
+					const dimensions = restrictToCondition(buildDimensions(outcomes, arrivalsOf(event), leftVariants), possibility.condition);
+					const gap = findProfileWithoutOutcome(outcomes, dimensions, 0, {});
 					expect(gap, `no outcome for the player profile ${JSON.stringify(gap)}`).toBeNull();
 				});
 

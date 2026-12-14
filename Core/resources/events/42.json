@@ -174,8 +174,8 @@
               "max": 440
             }
           },
-          "effect": "confounded",
-          "health": -12,
+          "effect": "hurt",
+          "health": -40,
           "karma": -1
         },
         "5": {
@@ -185,7 +185,7 @@
               "max": 699
             }
           },
-          "health": -7,
+          "health": -12,
           "karma": -1
         },
         "6": {
@@ -323,8 +323,9 @@
               "max": 230
             }
           },
-          "health": -12,
-          "karma": 2
+          "health": -35,
+          "karma": 2,
+          "effect": "hurt"
         },
         "5": {
           "requirements": {

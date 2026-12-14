@@ -942,7 +942,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 80 | Sans prévenir, un brouillard glacé monte du sol et vous enveloppe. Les bruits s'atténuent autour de vous. Juste devant vos pieds, une bande |
 | 81 | Au bout du sentier brumeux, une vieille demeure sort du brouillard : la Maison hantée. Derrière ses vitres fissurées dansent des ombres. Vou |
 | 82 | Dans la Cour du Château, en longeant la muraille qui entoure la cité royale, vous remarquez une fissure qui descend jusqu'à un trou au ras d |
-| 83 | En traversant la Cour du Château, vous entendez des éclats de voix par une porte ouverte de l'aile ouest. Le bailli y juge Margot, une vieil |
+| 83 | En traversant la Cour du Château, vous entendez des éclats de voix par une porte ouverte de l'aile ouest. Le bailli y juge une vieille femme |
 | 84 | Au pied du pont de pierre, sur les quais bruyants de la Rivière aux Crabes, des porteurs remplissent leurs hottes pour les poissonniers de C |
 | 85 | Pour couper un lacet du Chemin du Dédale, vous prenez un corridor entre deux parois de roche moussue. Les marchands l'ont abandonné aux détr |
 | 86 | Sur une rive reculée du Lac Mirage, loin des plages où se retrouvent les familles, vous débouchez dans une clairière silencieuse. Sans un so |
@@ -956,6 +956,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 94 | Sur le Chemin aux Loups, le sentier longe la Vacarme au pied d'un talus planté de hêtres. Un hurlement monte derrière vous, un autre lui rép |
 | 95 | À Boug-Coton, vous demandez Sir Rowan à l'Auberge du Seigneur. On vous envoie dans la cour, où un vieux chevalier désarme un jeune noble déj |
 | 96 | Un peu à l'écart de votre chemin, des claquements de bois sec vous font tourner la tête. Dans un coin tranquille, Sir Rowan entraîne une élè |
+| 97 | Sur la Grande Rue, une vieille porte de péage à demi effondrée se dresse au-dessus des pavés ébréchés. Au-dessus de l'arche, un écusson a ét |
 
 ## Mini-événements (/test smallEvent <nom>)
 

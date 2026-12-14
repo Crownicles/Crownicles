@@ -64,8 +64,8 @@
 		"fingerprint": "405ffbfc"
 	},
 	"17": {
-		"date": "2026-11-29",
-		"fingerprint": "20b97e3c"
+		"date": "2026-12-14",
+		"fingerprint": "3d3329c6"
 	},
 	"18": {
 		"date": "2026-11-26",
@@ -80,8 +80,8 @@
 		"fingerprint": "f116ed1a"
 	},
 	"21": {
-		"date": "2026-11-30",
-		"fingerprint": "f6afaa2a"
+		"date": "2026-12-14",
+		"fingerprint": "a5d245d7"
 	},
 	"22": {
 		"date": "2026-12-13",
@@ -100,12 +100,12 @@
 		"fingerprint": "3c07e884"
 	},
 	"26": {
-		"date": "2026-11-25",
-		"fingerprint": "643809ea"
+		"date": "2026-12-14",
+		"fingerprint": "2aed9206"
 	},
 	"27": {
-		"date": "2026-12-10",
-		"fingerprint": "f61bc60a"
+		"date": "2026-12-14",
+		"fingerprint": "79b9d288"
 	},
 	"28": {
 		"date": "2026-12-13",
@@ -115,8 +115,28 @@
 		"date": "2026-12-10",
 		"fingerprint": "ce7e24de"
 	},
+	"30": {
+		"date": "2026-12-14",
+		"fingerprint": "70fec3e7"
+	},
+	"31": {
+		"date": "2026-12-14",
+		"fingerprint": "6332aa97"
+	},
+	"60": {
+		"date": "2026-12-14",
+		"fingerprint": "3e510b2c"
+	},
+	"61": {
+		"date": "2026-12-14",
+		"fingerprint": "214921f5"
+	},
 	"90": {
 		"date": "2026-11-26",
 		"fingerprint": "fa484e1b"
+	},
+	"95": {
+		"date": "2026-12-14",
+		"fingerprint": "1862b960"
 	}
 }

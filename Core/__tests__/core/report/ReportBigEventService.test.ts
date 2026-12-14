@@ -261,11 +261,11 @@ describe("doRandomBigEvent", () => {
 
 	it("should show the intro variant left by the outcome the player got the last time", async () => {
 		const guardEvent = bigEvent(20, { skip: { outcomes: { 3: {} } } });
-		vi.spyOn(guardEvent, "getIntroVariant").mockResolvedValue("newRecruit");
+		vi.spyOn(guardEvent, "getTraces").mockResolvedValue(new EventTraces("newRecruit"));
 
 		await startBigEvent(guardEvent);
 
-		expect(guardEvent.getIntroVariant).toHaveBeenCalledWith(row);
+		expect(guardEvent.getTraces).toHaveBeenCalledWith(row);
 		expect(doubles.collectors[0].reactionCollector).toEqual(new ReactionCollectorBigEvent(20, [{ name: "skip" }], "newRecruit"));
 	});
 
@@ -279,6 +279,16 @@ describe("doRandomBigEvent", () => {
 
 		expect(doubles.collectors[0].reactionCollector)
 			.toEqual(new ReactionCollectorBigEvent(5, [{ name: "north" }, { name: "end" }], undefined, affection?.effects.masksChoices === true));
+	});
+
+	it("should offer the possibilities the trace shown by the intro opens", async () => {
+		const knightEvent = bigEvent(97, { talk: { outcomes: { 0: {} } } });
+		vi.spyOn(knightEvent, "getTraces").mockResolvedValue(new EventTraces("friend"));
+		vi.spyOn(knightEvent, "getPossibilities");
+
+		await startBigEvent(knightEvent);
+
+		expect(knightEvent.getPossibilities).toHaveBeenCalledWith(row, "friend");
 	});
 
 	it("should report a destination without big event and leave the player travelling", async () => {

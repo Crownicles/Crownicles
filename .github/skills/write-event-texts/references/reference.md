@@ -128,7 +128,7 @@ Une issue peut déclencher un combat :
 }
 ```
 
-- `monster` : un fichier de `Core/resources/monsters`. Les monstres sans île (`"maps": []`) sont réservés aux events : `bandit` (détrousseur rapide), `corruptGuard` (garde corrompu, bouclier), `mercenary` (épée à louer), `boar` (sanglier), `giantFish` (poisson géant). Les monstres des îles servent aussi quand la scène s'y prête (`skeleton` dans le château en ruine de l'event 16).
+- `monster` : un fichier de `Core/resources/monsters`. Les monstres sans île (`"maps": []`) sont réservés aux events : `bandit` (détrousseur rapide), `corruptGuard` (garde corrompu, bouclier), `blackKnight` (le Chevalier sans Blason, très fort : réservé au duel amical de l'event 97), `mercenary` (épée à louer), `boar` (sanglier), `giantFish` (poisson géant). Les monstres des îles servent aussi quand la scène s'y prête (`skeleton` dans le château en ruine de l'event 16).
 - Repères : un monstre de même niveau que le joueur fait un combat équilibré ; un écart de 30 niveaux le rend facile ou difficile. Varie les tranches et les niveaux selon l'adversaire, par exemple :
 
   | Adversaire | Joueurs | Monstre |

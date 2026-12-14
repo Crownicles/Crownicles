@@ -1686,6 +1686,20 @@ export const CrowniclesIcons: {
 			greetRowan: "👋",
 			sparStudent: "🤺",
 			watchSilently: "👀"
+		},
+		97: {
+			duel: "⚔️",
+			end: {
+				0: "🛡️",
+				1: "🐴",
+				2: "😴",
+				3: "🤝",
+				4: "🔥"
+			},
+			help: "🪨",
+			rob: "👜",
+			skip: "🚶",
+			talk: "💬"
 		}
 	},
 	mapTypes: {
@@ -2191,6 +2205,7 @@ export const CrowniclesIcons: {
 		boar: "🐗",
 		mercenary: "🤺",
 		corruptGuard: "💂",
+		blackKnight: "🛡️",
 		spider: "🕷️",
 		slimyMutant: "🦠",
 		skeleton: "💀",

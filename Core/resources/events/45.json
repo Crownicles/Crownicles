@@ -162,8 +162,8 @@
               "max": 25
             }
           },
-          "health": -20,
-          "effect": "feetHurt"
+          "health": -50,
+          "effect": "injured"
         },
         "1": {
           "requirements": {
@@ -214,7 +214,7 @@
               "max": 280
             }
           },
-          "health": -7
+          "health": -12
         },
         "9": {
           "requirements": {
@@ -236,7 +236,7 @@
               "min": 520
             }
           },
-          "money": 200,
+          "money": 400,
           "karma": 3,
           "effect": "occupied",
           "lostTime": 45
@@ -425,7 +425,7 @@
               "min": 6
             }
           },
-          "money": 150,
+          "money": 500,
           "karma": 1
         },
         "8": {

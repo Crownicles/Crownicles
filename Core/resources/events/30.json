@@ -363,18 +363,26 @@
         },
         "3": {
           "requirements": {
-            "karma": {
-              "min": 80
-            }
+            "badges": [
+              "master_chef"
+            ]
           },
-          "health": 5
+          "health": 10,
+          "karma": 1
         }
       }
     }
   },
   "triggers": [
     {
-      "mapId": 16
+      "mapId": 16,
+      "date": {
+        "month": {
+          "from": 2,
+          "to": 2
+        }
+      },
+      "oncePer": "year"
     }
   ]
 }

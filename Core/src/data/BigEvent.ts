@@ -30,13 +30,14 @@ export class BigEvent extends Data<number> {
 	/**
 	 * The possibility condition is checked to choose to allow the possibility or not
 	 * @param player
+	 * @param shownIntroVariant - The trace of the event the intro of this occurrence shows, if any
 	 */
-	public async getPossibilities(player: Player): Promise<[string, Possibility][]> {
+	public async getPossibilities(player: Player, shownIntroVariant?: string): Promise<[string, Possibility][]> {
 		const possibilities: [string, Possibility][] = [];
 
 		for (const entry of Object.entries(this.possibilities)) {
 			const possibility = entry[1];
-			if (!possibility.condition || await verifyPossibilityCondition(possibility.condition, player)) {
+			if (!possibility.condition || await verifyPossibilityCondition(possibility.condition, player, shownIntroVariant)) {
 				possibilities.push(entry);
 			}
 		}

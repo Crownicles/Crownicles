@@ -1,0 +1,546 @@
+{
+  "possibilities": {
+    "talk": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 10
+        },
+        "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1,
+          "introVariant": "acquaintance"
+        },
+        "2": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "min": 120
+            }
+          },
+          "karma": 1,
+          "introVariant": "acquaintance"
+        },
+        "4": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "max": 30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 25,
+          "bonusExperience": 200,
+          "introVariant": "acquaintance"
+        },
+        "5": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "karma": {
+              "min": -29
+            },
+            "petTags": [
+              "mount"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "petLove": 1,
+          "karma": 1,
+          "introVariant": "acquaintance"
+        },
+        "6": {
+          "requirements": {
+            "introVariant": "acquaintance",
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "health": 15,
+          "karma": 2,
+          "introVariant": "friend"
+        },
+        "7": {
+          "requirements": {
+            "introVariant": "acquaintance"
+          },
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "acquaintance",
+            "karma": {
+              "max": -30
+            }
+          },
+          "removeIntroVariant": true
+        },
+        "9": {
+          "requirements": {
+            "introVariant": "acquaintance",
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "min": 96
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 40,
+          "karma": 2,
+          "introVariant": "friend"
+        },
+        "10": {
+          "requirements": {
+            "introVariant": "friend"
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 2
+        },
+        "11": {
+          "requirements": {
+            "introVariant": "friend"
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 35,
+          "karma": 1
+        },
+        "12": {
+          "requirements": {
+            "introVariant": "friend",
+            "level": {
+              "max": 124
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "health": -10,
+          "bonusExperience": 200
+        },
+        "13": {
+          "requirements": {
+            "introVariant": "friend",
+            "karma": {
+              "max": -30
+            }
+          },
+          "removeIntroVariant": true
+        }
+      }
+    },
+    "help": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 40,
+          "money": 200,
+          "karma": 2,
+          "introVariant": "acquaintance"
+        },
+        "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 1
+        },
+        "2": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "attack": {
+              "min": 600
+            }
+          },
+          "karma": -1
+        },
+        "3": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "speed": {
+              "max": 25
+            }
+          },
+          "health": -30,
+          "effect": "hurt",
+          "introVariant": "acquaintance"
+        },
+        "4": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          },
+          "consumeMaterials": {
+            "ids": [
+              20,
+              25
+            ],
+            "quantity": 1
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "karma": 2,
+          "introVariant": "acquaintance"
+        },
+        "5": {
+          "requirements": {
+            "introVariant": "acquaintance"
+          },
+          "effect": "occupied",
+          "lostTime": 120,
+          "karma": 2,
+          "introVariant": "friend"
+        },
+        "6": {
+          "requirements": {
+            "introVariant": "acquaintance"
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "health": 10,
+          "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "introVariant": "friend"
+          },
+          "effect": "occupied",
+          "lostTime": 45,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
+          "karma": 2
+        },
+        "8": {
+          "requirements": {
+            "introVariant": "friend"
+          },
+          "effect": "occupied",
+          "lostTime": 30,
+          "health": 15,
+          "karma": 1
+        }
+      }
+    },
+    "rob": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "defense": {
+              "max": 180
+            }
+          },
+          "health": -50,
+          "effect": "injured",
+          "karma": -5
+        },
+        "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "defense": {
+              "min": 181,
+              "max": 519
+            }
+          },
+          "health": -20,
+          "effect": "confounded",
+          "karma": -5
+        },
+        "2": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "defense": {
+              "min": 520
+            }
+          },
+          "health": -6,
+          "karma": -5
+        },
+        "3": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          },
+          "karma": -3
+        },
+        "4": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          },
+          "money": 120,
+          "karma": -8
+        },
+        "5": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ],
+            "speed": {
+              "min": 350
+            }
+          },
+          "money": 250,
+          "karma": -10
+        },
+        "6": {
+          "requirements": {
+            "introVariant": "acquaintance"
+          },
+          "karma": -8,
+          "removeIntroVariant": true
+        },
+        "7": {
+          "requirements": {
+            "introVariant": "friend"
+          },
+          "money": 150,
+          "karma": -12,
+          "removeIntroVariant": true
+        }
+      }
+    },
+    "skip": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          }
+        },
+        "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          }
+        },
+        "2": {
+          "requirements": {
+            "introVariant": "acquaintance"
+          }
+        },
+        "3": {
+          "requirements": {
+            "introVariant": "friend"
+          },
+          "health": 5
+        }
+      }
+    },
+    "duel": {
+      "condition": {
+        "level": 125,
+        "introVariants": [
+          "friend"
+        ]
+      },
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "level": {
+              "min": 125,
+              "max": 139
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "karma": 1,
+          "fight": {
+            "monster": "blackKnight",
+            "level": 155,
+            "won": {
+              "money": 700,
+              "experience": 400,
+              "randomItem": {
+                "rarity": {
+                  "min": 5
+                }
+              }
+            },
+            "lost": {
+              "health": -15,
+              "experience": 100
+            }
+          }
+        },
+        "1": {
+          "requirements": {
+            "level": {
+              "min": 140
+            },
+            "energyPercent": {
+              "min": 40
+            }
+          },
+          "karma": 1,
+          "fight": {
+            "monster": "blackKnight",
+            "level": 175,
+            "won": {
+              "money": 1200,
+              "experience": 700,
+              "randomItem": {
+                "rarity": {
+                  "min": 6
+                }
+              }
+            },
+            "lost": {
+              "health": -20,
+              "experience": 150
+            }
+          }
+        },
+        "2": {
+          "requirements": {
+            "energyPercent": {
+              "max": 39
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "health": 40
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        },
+        "1": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "acquaintance",
+              "friend"
+            ]
+          },
+          "health": 3
+        },
+        "2": {
+          "requirements": {
+            "energyPercent": {
+              "max": 30
+            }
+          },
+          "effect": "sleeping"
+        },
+        "3": {
+          "requirements": {
+            "introVariant": "acquaintance"
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
+        },
+        "4": {
+          "requirements": {
+            "introVariant": "friend"
+          },
+          "effect": "occupied",
+          "lostTime": 40,
+          "health": 20
+        }
+      }
+    }
+  },
+  "triggers": [
+    {
+      "mapId": 9
+    }
+  ]
+}

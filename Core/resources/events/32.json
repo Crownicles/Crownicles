@@ -137,7 +137,7 @@
           },
           "effect": "occupied",
           "lostTime": 20,
-          "money": 200,
+          "money": 600,
           "karma": 5
         },
         "8": {
@@ -251,8 +251,8 @@
               "max": 25
             }
           },
-          "health": -20,
-          "effect": "confounded",
+          "health": -60,
+          "effect": "injured",
           "karma": -20
         },
         "3": {
@@ -296,6 +296,29 @@
           "randomItem": {},
           "karma": -20,
           "petLove": -3
+        },
+        "8": {
+          "money": 450,
+          "randomItem": {
+            "rarity": {
+              "min": 3
+            }
+          },
+          "karma": -20
+        },
+        "9": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "money": 700,
+          "randomItem": {
+            "rarity": {
+              "min": 4
+            }
+          },
+          "karma": -20
         }
       }
     },
@@ -334,7 +357,7 @@
               "max": 180
             }
           },
-          "health": -15,
+          "health": -35,
           "effect": "feetHurt",
           "karma": 3
         },
@@ -345,7 +368,7 @@
               "max": 519
             }
           },
-          "health": -8,
+          "health": -12,
           "effect": "confounded",
           "karma": 3
         },

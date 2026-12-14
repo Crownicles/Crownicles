@@ -217,8 +217,9 @@
               "max": 340
             }
           },
-          "health": -15,
-          "karma": -1
+          "health": -40,
+          "karma": -1,
+          "effect": "hurt"
         },
         "6": {
           "requirements": {
@@ -227,7 +228,7 @@
               "max": 739
             }
           },
-          "health": -7,
+          "health": -12,
           "karma": -2
         },
         "7": {
@@ -254,7 +255,8 @@
               "max": 25
             }
           },
-          "effect": "feetHurt"
+          "effect": "feetHurt",
+          "health": -20
         },
         "10": {
           "consumeMaterials": {
@@ -363,7 +365,8 @@
             "badges": [
               "oracle_patron"
             ]
-          }
+          },
+          "money": 500
         },
         "10": {
           "requirements": {
@@ -453,7 +456,8 @@
             "quantity": 1
           },
           "effect": "confounded",
-          "karma": -1
+          "karma": -1,
+          "health": -10
         }
       }
     },

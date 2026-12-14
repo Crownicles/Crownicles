@@ -61,7 +61,7 @@
               "min": 700
             }
           },
-          "money": 220,
+          "money": 450,
           "mapTypesDestination": [
             "ro"
           ]
@@ -149,7 +149,7 @@
               "min": 80
             }
           },
-          "money": 100,
+          "money": 500,
           "forceStayInCity": true,
           "effect": "occupied",
           "lostTime": 120,
@@ -284,8 +284,8 @@
             }
           },
           "karma": -5,
-          "effect": "hurt",
-          "health": -30,
+          "effect": "injured",
+          "health": -55,
           "money": -100
         }
       }

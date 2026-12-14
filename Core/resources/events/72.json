@@ -113,8 +113,12 @@
               10
             ]
           },
-          "money": 300,
-          "randomItem": {},
+          "money": 600,
+          "randomItem": {
+            "rarity": {
+              "min": 5
+            }
+          },
           "effect": "occupied",
           "lostTime": 60
         },
@@ -192,8 +196,8 @@
               "max": 180
             }
           },
-          "health": -20,
-          "effect": "feetHurt"
+          "health": -60,
+          "effect": "injured"
         },
         "2": {
           "requirements": {
@@ -205,7 +209,7 @@
               "max": 519
             }
           },
-          "health": -8
+          "health": -18
         },
         "3": {
           "requirements": {
@@ -448,9 +452,10 @@
               "top_glory"
             ]
           },
-          "health": 10,
+          "health": 60,
           "effect": "occupied",
-          "lostTime": 60
+          "lostTime": 60,
+          "money": 600
         },
         "8": {
           "effect": "confounded"

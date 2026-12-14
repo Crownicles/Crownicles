@@ -487,7 +487,8 @@
               69
             ],
             "quantity": 1
-          }
+          },
+          "gems": 20
         },
         "4": {
           "requirements": {

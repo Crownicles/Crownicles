@@ -77,7 +77,7 @@
               "top_glory"
             ]
           },
-          "money": 200,
+          "money": 650,
           "bonusPoints": 300,
           "karma": 1
         },
@@ -103,7 +103,8 @@
             }
           },
           "bonusPoints": 200,
-          "karma": 2
+          "karma": 2,
+          "money": 450
         },
         "9": {
           "requirements": {
@@ -125,7 +126,7 @@
             ]
           },
           "money": -60,
-          "health": 15,
+          "health": 60,
           "karma": 1,
           "tags": [
             "moneyUsage"

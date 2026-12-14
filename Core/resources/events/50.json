@@ -114,9 +114,9 @@
               "max": 39
             }
           },
-          "health": -25,
+          "health": -55,
           "money": -200,
-          "effect": "hurt"
+          "effect": "injured"
         },
         "9": {
           "requirements": {
@@ -201,7 +201,7 @@
               "aquatic"
             ]
           },
-          "money": 100
+          "money": 500
         },
         "8": {
           "requirements": {
