@@ -367,8 +367,8 @@
               "max": 180
             }
           },
-          "health": -50,
-          "effect": "injured"
+          "health": -35,
+          "effect": "hurt"
         },
         "5": {
           "requirements": {
