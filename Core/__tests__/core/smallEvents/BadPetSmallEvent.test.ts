@@ -57,7 +57,7 @@ type TestPetModel = {
 type BadPetPlayer = TestPlayer & {
 	speed: number;
 	defense: number;
-	getCumulativeSpeed: () => number;
+	getEventSpeed: () => number;
 	getCumulativeDefense: () => number;
 };
 
@@ -73,7 +73,7 @@ function createBadPetPlayer(): BadPetPlayer {
 	}), {
 		speed: 0,
 		defense: 0,
-		getCumulativeSpeed: (): number => player.speed,
+		getEventSpeed: (): number => player.speed,
 		getCumulativeDefense: (): number => player.defense
 	});
 	return player;

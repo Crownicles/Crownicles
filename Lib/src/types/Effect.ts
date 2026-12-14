@@ -342,7 +342,10 @@ export class Effect {
 	public static readonly SLOW = new Effect("slow", ":snail:", Effect.FEET_HURT.timeMinutes, {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
-		effects: { fight: { startingAlteration: FIGHT_ALTERATIONS.SLOWED } },
+		effects: {
+			sluggish: true,
+			fight: { startingAlteration: FIGHT_ALTERATIONS.SLOWED }
+		},
 		remedies: [ALTERATION_REMEDIES.BED],
 		yieldsToCurrentAffection: true
 	});

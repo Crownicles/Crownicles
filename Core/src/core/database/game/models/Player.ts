@@ -1355,6 +1355,16 @@ export class Player extends Model {
 	}
 
 	/**
+	 * The speed the events read: none while the affection of the player makes them sluggish (Slow), so that they outrun
+	 * nothing. The fights keep the effect the affection has in them
+	 * @param playerActiveObjects
+	 * @param date
+	 */
+	public getEventSpeed(playerActiveObjects: PlayerActiveObjects, date = new Date()): number {
+		return this.getAffectionEffects(date)?.sluggish ? 0 : this.getCumulativeSpeed(playerActiveObjects);
+	}
+
+	/**
 	 * Get the player cumulative energy
 	 */
 	public getCumulativeEnergy(playerActiveObjects: PlayerActiveObjects): number {

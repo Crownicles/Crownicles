@@ -77,6 +77,9 @@ export type AffectionEffects = {
 	// Hunger: the first ration given to the pet during this hunger is eaten by the character
 	hungry?: boolean;
 
+	// Sluggishness: the events read a speed of 0, the character outruns nothing. The fights keep their own effect
+	sluggish?: boolean;
+
 	// Impaired judgement: the character signs nothing (class change, pet sale, guild creation, purchase at the notary)
 	impairedJudgement?: boolean;
 

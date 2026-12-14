@@ -240,7 +240,7 @@ function areStatRequirementsValid(
 		[req.karma, player.karma],
 		[req.defense, player.getCumulativeDefense(playerActiveObjects)],
 		[req.attack, player.getCumulativeAttack(playerActiveObjects)],
-		[req.speed, player.getCumulativeSpeed(playerActiveObjects)],
+		[req.speed, player.getEventSpeed(playerActiveObjects)],
 		[req.money, player.money],
 		[req.cookingLevel, player.cookingLevel ?? 0],
 		[req.weaponLevel, playerActiveObjects.weapon?.itemLevel ?? 0],

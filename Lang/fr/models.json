@@ -2834,6 +2834,7 @@
       "fearful": "Vous refusez tout combat et n'osez pas prendre le bateau pour l'île.",
       "disoriented": "Vous ne retrouvez plus le chemin du port.",
       "hungry": "Vous avalerez la prochaine ration destinée à votre familier.",
+      "sluggish": "Vous ne pouvez plus compter sur votre vitesse en chemin.",
       "impairedJudgement": "Personne ne vous fait rien signer : ni changement de classe, ni vente de familier, ni guilde, ni achat chez le notaire."
     },
     "sheet": {

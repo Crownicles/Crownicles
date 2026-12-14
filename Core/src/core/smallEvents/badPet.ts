@@ -262,7 +262,7 @@ async function handleFlee(_petEntity: PetEntity, _petModel: Pet, player: Player)
 	} = SmallEventConstants.BAD_PET;
 
 	const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
-	const playerSpeed = player.getCumulativeSpeed(playerActiveObjects);
+	const playerSpeed = player.getEventSpeed(playerActiveObjects);
 
 	const successChance = playerSpeed > THRESHOLDS.PLAYER_SPEED_FAST ? THRESHOLDS.FLEE_SUCCESS_CHANCE_FAST : 0;
 

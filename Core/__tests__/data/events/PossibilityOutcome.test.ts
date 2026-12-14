@@ -44,7 +44,7 @@ describe("PossibilityOutcome Requirements", () => {
 			petId: 123,
 			getCumulativeDefense: vi.fn().mockReturnValue(20),
 			getCumulativeAttack: vi.fn().mockReturnValue(15),
-			getCumulativeSpeed: vi.fn().mockReturnValue(10)
+			getEventSpeed: vi.fn().mockReturnValue(10)
 		} as Partial<Player>;
 
 		// Mock des inventaires actifs
