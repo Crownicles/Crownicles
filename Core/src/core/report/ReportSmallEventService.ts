@@ -14,6 +14,10 @@ import { crowniclesInstance } from "../../app";
 import { InventorySlots } from "../database/game/models/InventorySlot";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import {
+	ReactionCollectorController, ReactionCollectorInstance
+} from "../utils/ReactionsCollector";
+import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import {
 	applySpreadHealthLossUnderLock, onEventEndedUnderLock
 } from "../alterations/PlayerAlterations";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
@@ -198,14 +202,46 @@ async function runSmallEventUnderLock(
 		const smallEventRecord = PlayerSmallEvents.createPlayerSmallEvent(lockedPlayer.id, event, eventStartDate.valueOf());
 		await smallEventRecord.save();
 		await applySpreadHealthLossUnderLock(lockedPlayer, execution.response, eventStartDate);
+		const packetsBefore = execution.response.length;
 		await smallEvent.executeSmallEvent(lockedPlayer, execution);
 		await lockedPlayer.save();
 		await MissionsController.update(lockedPlayer, execution.response, { missionId: "doReports" });
+
+		// An interactive small event plays its outcome once the player answers: the affection lives it before the event ends for it
+		const collector = getCollectorStartedBy(execution.response.slice(packetsBefore));
+		if (collector) {
+			collector.afterEnd(response => endInteractiveSmallEvent(lockedPlayer, eventStartDate, response));
+			return;
+		}
 		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
 			response: execution.response,
 			notify: true
 		});
 	}, additionalLockKeys);
+}
+
+/**
+ * The collector a small event started to wait for the answer of the player, if any
+ * @param packets - The packets the small event pushed
+ */
+function getCollectorStartedBy(packets: CrowniclesPacket[]): ReactionCollectorInstance | null {
+	const creationPacket = packets.find(packet => packet instanceof ReactionCollectorCreationPacket);
+	return creationPacket ? ReactionCollectorController.getRunning(creationPacket) : null;
+}
+
+/**
+ * End an interactive small event for the affection of the player, once its outcome is played
+ * @param player
+ * @param eventStartDate
+ * @param response
+ */
+async function endInteractiveSmallEvent(player: Player, eventStartDate: Date, response: CrowniclesPacket[]): Promise<void> {
+	await withLockedPlayerAndMissionsSafe(player, "endInteractiveSmallEvent", async lockedPlayer => {
+		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
+			response,
+			notify: true
+		});
+	});
 }
 
 /**

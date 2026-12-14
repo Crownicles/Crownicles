@@ -30,13 +30,18 @@ import { PacketUtils } from "../../../src/core/utils/PacketUtils";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import {
-	CrowniclesPacket, PacketContext
+	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { LockKey } from "../../../../Lib/src/locks/withLockedEntities";
 import {
 	PlayerMissionsInfo, PlayerMissionsInfos
 } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { ONBOARDING_MISSIONS } from "../../../../Lib/src/constants/OnboardingConstants";
+import * as PlayerAlterations from "../../../src/core/alterations/PlayerAlterations";
+import {
+	ReactionCollectorController, ReactionCollectorInstance
+} from "../../../src/core/utils/ReactionsCollector";
+import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 
 const context = { keycloakId: "traveller" } as PacketContext;
 const activeObjects = {} as PlayerActiveObjects;
@@ -158,6 +163,43 @@ describe("executeSmallEvent", () => {
 		expect(MissionsController.update).toHaveBeenCalledWith(lockedPlayer, response, { missionId: "doReports" });
 		expect(forced.canBeExecuted).not.toHaveBeenCalled();
 		expect(PacketUtils.pushInternalError).not.toHaveBeenCalled();
+	});
+
+	it("should end an interactive small event for the affection only once its outcome is played", async () => {
+		smallEvents({ goblets: { rarity: 1 } });
+		const creationPacket = makePacket(ReactionCollectorCreationPacket, {});
+		vi.mocked(funcs.get("goblets")?.executeSmallEvent ?? vi.fn()).mockImplementation((_player, execution) => {
+			execution.response.push(creationPacket);
+			return Promise.resolve();
+		});
+		let afterOutcome: ((response: CrowniclesPacket[]) => Promise<void>) | undefined;
+		vi.spyOn(ReactionCollectorController, "getRunning").mockReturnValue({
+			afterEnd: (callback: (response: CrowniclesPacket[]) => Promise<void>) => {
+				afterOutcome = callback;
+			}
+		} as unknown as ReactionCollectorInstance); // Only the hook after the end is used
+		const eventEnded = vi.spyOn(PlayerAlterations, "onEventEndedUnderLock").mockResolvedValue(undefined);
+
+		await run("goblets");
+
+		expect(ReactionCollectorController.getRunning).toHaveBeenCalledWith(creationPacket);
+		expect(eventEnded).not.toHaveBeenCalled();
+		const outcomePackets: CrowniclesPacket[] = [];
+		await afterOutcome?.(outcomePackets);
+		expect(eventEnded).toHaveBeenCalledWith(lockedPlayer, new Date(NOW), {
+			response: outcomePackets, notify: true
+		});
+	});
+
+	it("should end a small event without answer for the affection right away", async () => {
+		smallEvents({ simple: { rarity: 1 } });
+		const eventEnded = vi.spyOn(PlayerAlterations, "onEventEndedUnderLock").mockResolvedValue(undefined);
+
+		const response = await run("simple");
+
+		expect(eventEnded).toHaveBeenCalledWith(lockedPlayer, new Date(NOW), {
+			response, notify: true
+		});
 	});
 
 	it("should lock only the player and its missions when the small event needs nothing else", async () => {
