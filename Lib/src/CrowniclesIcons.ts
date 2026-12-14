@@ -691,10 +691,7 @@ export const CrowniclesIcons: {
 				1: "😨",
 				2: "👣",
 				3: "🛡️",
-				4: "🐾",
-				5: "🫡",
-				6: "✋",
-				7: "🤝"
+				4: "🐾"
 			},
 			hide: "🌿",
 			keepGoing: "🚶",
@@ -1691,18 +1688,17 @@ export const CrowniclesIcons: {
 			watchSilently: "👀"
 		},
 		97: {
-			duel: "⚔️",
 			end: {
-				0: "🛡️",
-				1: "🐴",
-				2: "😴",
-				3: "🫡",
-				4: "🤝",
-				5: "🔥"
+				0: "👀",
+				1: "🛡️",
+				2: "🪙",
+				3: "😴",
+				4: "🦶",
+				5: "🐴"
 			},
-			help: "🪢",
-			loot: "👛",
 			skip: "🚶",
+			steal: "🏃",
+			strike: "⚔️",
 			talk: "💬"
 		}
 	},

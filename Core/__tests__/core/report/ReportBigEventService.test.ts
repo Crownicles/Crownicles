@@ -281,16 +281,6 @@ describe("doRandomBigEvent", () => {
 			.toEqual(new ReactionCollectorBigEvent(5, [{ name: "north" }, { name: "end" }], undefined, affection?.effects.masksChoices === true));
 	});
 
-	it("should offer the possibilities the trace shown by the intro opens", async () => {
-		const knightEvent = bigEvent(97, { talk: { outcomes: { 0: {} } } });
-		vi.spyOn(knightEvent, "getTraces").mockResolvedValue(new EventTraces("friend"));
-		vi.spyOn(knightEvent, "getPossibilities");
-
-		await startBigEvent(knightEvent);
-
-		expect(knightEvent.getPossibilities).toHaveBeenCalledWith(row, "friend");
-	});
-
 	it("should report a destination without big event and leave the player travelling", async () => {
 		vi.spyOn(BigEventDataController.instance, "getRandomEvent").mockResolvedValue(null);
 		const response: CrowniclesPacket[] = [];

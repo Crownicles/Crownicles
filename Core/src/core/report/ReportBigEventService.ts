@@ -177,7 +177,7 @@ async function resolvePlayedPossibility(event: BigEvent, chosen: PossibilityEntr
 		};
 	}
 	CrowniclesLogger.warn(`doPossibility: the possibility ${chosen[0]} of the big event ${event.id} has no outcome left for the player ${freshPlayer.id} — the end possibility is played instead`);
-	const end = (await event.getPossibilities(freshPlayer, traces.shownIntroVariant)).find(possibility => possibility[0] === ReportConstants.END_POSSIBILITY_ID);
+	const end = (await event.getPossibilities(freshPlayer)).find(possibility => possibility[0] === ReportConstants.END_POSSIBILITY_ID);
 	return {
 		possibility: end ?? chosen,
 		outcomes: end ? await getPickableOutcomes(end, freshPlayer, traces) : []
@@ -201,11 +201,11 @@ function pickRandomOutcome(played: PlayedPossibility, freshPlayer: Player): Poss
  * money is frozen by a debt cannot get the paid outcomes, which can leave a possibility without any
  * @param event
  * @param player
- * @param traces - The traces the event reads, its intro variant included: a possibility may ask for one
+ * @param traces - The traces the event reads, its intro variant included: the outcomes may ask for them
  */
 async function getOfferedPossibilities(event: BigEvent, player: Player, traces: EventTraces): Promise<PossibilityEntry[]> {
 	const offered: PossibilityEntry[] = [];
-	for (const possibility of await event.getPossibilities(player, traces.shownIntroVariant)) {
+	for (const possibility of await event.getPossibilities(player)) {
 		if ((await getPickableOutcomes(possibility, player, traces)).length > 0) {
 			offered.push(possibility);
 		}

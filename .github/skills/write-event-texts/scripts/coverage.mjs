@@ -318,20 +318,16 @@ function* profilesOf(dims) {
 }
 
 /**
- * Keep the profiles to whom the possibility shows: its condition asks for a minimum level or for a trace of the event
+ * Keep the profiles to whom the possibility shows: its condition asks for a minimum level
  * @param {[string, unknown[]][]} dims
- * @param {{level?: number, introVariants?: string[]} | null} condition condition of the possibility
+ * @param {{level?: number} | null} condition condition of the possibility
  * @returns {[string, unknown[]][]}
  */
 function restrictToCondition(dims, condition) {
 	const minLevel = get(condition ?? {}, "level", null);
-	const variants = get(condition ?? {}, "introVariants", null);
 	return dims.map(([key, values]) => {
 		if (key === "level" && minLevel !== null) {
 			return [key, [...new Set([minLevel, ...values])].filter(level => level >= minLevel).sort(byNumber)];
-		}
-		if (key === "introVariant" && variants !== null) {
-			return [key, variants];
 		}
 		return [key, values];
 	});
