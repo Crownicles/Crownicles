@@ -137,6 +137,7 @@ Le français (`Lang/fr`) est la référence. Depuis l'abandon de Crowdin (#5181)
   - Il annonce la réussite visée, pas une tentative : *Faire fuir le chien*, pas *Essayer de faire fuir le chien*. C'est l'issue qui dit si ça marche.
   - Pas de « quand même » ni de jugement sur le choix : *Rester sur le sentier principal*, pas *Traverser quand même par le sentier principal*.
 - **Ne pas déplacer un event.** Garde le déclencheur de `develop`. L'event 10 avait glissé du Lac Mirage à la Rivière Vacarme, qui avait déjà deux events au bord de l'eau.
+  - La date et la fréquence d'un event daté (`date`, `oncePer` du déclencheur) changent seulement à la demande du propriétaire. Event 30 : la fête du duc Benatis passe des derniers jours de février à tout le mois, toujours une fois par an et par joueur (`oncePer` `year` compte l'année civile de sa dernière fois). Le validateur refuse un changement de lieu (`mapId`, `mapAttributes`) et avertit d'un changement de date, de niveau ou de fréquence.
 - **Ne pas copier un autre event.** Quand deux events se ressemblent, leurs choix doivent différer. L'arbre tombé de la Forêt Du Vieillard (event 1) reprenait les choix de celui du Chemin aux Loups (event 55) ; on y a remplacé « escalader » par « rebrousser chemin ».
 - **Fidélité à l'original.**
   - Même situation, mêmes personnages, même humour, mêmes possibilités.

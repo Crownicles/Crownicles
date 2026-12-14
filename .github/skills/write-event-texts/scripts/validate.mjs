@@ -775,8 +775,14 @@ function checkTriggers(report, inp, data) {
 	const draftData = get(getOrEmpty(inp, "draft"), "data", {});
 	const inputTriggers = need(inp, "triggers");
 	const expectedTriggers = isObject(draftData) && Object.hasOwn(draftData, "triggers") ? draftData.triggers : inputTriggers;
-	if (!pyEqual(get(data, "triggers"), expectedTriggers)) {
-		report.errors.push("data.triggers must equal the triggers of the input (or of the draft when there is one)");
+	const triggers = get(data, "triggers");
+	// The place is where the event happens: it never moves. The date, the level and the frequency change on the owner's request only
+	const places = list => (Array.isArray(list) ? list : []).map(trigger => [get(trigger, "mapId", null), get(trigger, "mapAttributes", null)]);
+	if (!pyEqual(places(triggers), places(expectedTriggers))) {
+		report.errors.push("data.triggers must keep the places of the input (mapId, mapAttributes; or of the draft when there is one): an event does not move");
+	}
+	else if (!pyEqual(triggers, expectedTriggers)) {
+		report.warnings.push("data.triggers change the date, the level or the frequency of the input: only on the owner's request");
 	}
 }
 

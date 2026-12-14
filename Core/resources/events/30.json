@@ -379,10 +379,6 @@
         "month": {
           "from": 2,
           "to": 2
-        },
-        "day": {
-          "from": 20,
-          "to": 29
         }
       },
       "oncePer": "year"
