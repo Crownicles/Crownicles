@@ -1,4 +1,11 @@
+import {
+	bold, italic, unorderedList
+} from "discord.js";
 import i18n from "../translations/i18n";
+import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
+import {
+	REMEDY_SOURCES, RemedySource
+} from "../../../Lib/src/constants/AffectionSheetConstants";
 import { Language } from "../../../Lib/src/Language";
 import { HealthAffectionShare } from "../../../Lib/src/types/AlterationTypes";
 import { Effect } from "../../../Lib/src/types/Effect";
@@ -41,7 +48,7 @@ export function formatAffectionLasting(affectionId: string, endTime: number, lng
 		return i18n.t("commands:report.affectionTimeLeft", {
 			lng,
 			affectionId,
-			time: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(endTime - now)), lng)
+			time: formatTimeLeft(endTime, lng, now)
 		});
 	}
 	const waitsForDestination = Effect.getById(affectionId)?.minimumDurationTrigger === AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE;
@@ -78,11 +85,15 @@ export function formatAffectionWithInheritance(affection: {
 }, lng: Language, now = Date.now()): string {
 	return StringUtils.joinLines([
 		formatAffectionLasting(affection.id, affection.endTime, lng, now),
-		...(affection.inheritedFrom ?? []).map(affectionId => i18n.t("commands:report.affectionInherited", {
-			lng,
-			affectionId
-		}))
+		formatInheritance(affection.inheritedFrom, lng)
 	]);
+}
+
+function formatInheritance(inheritedFrom: string[] | undefined, lng: Language): string {
+	return StringUtils.joinLines((inheritedFrom ?? []).map(affectionId => italic(i18n.t("commands:report.affectionInherited", {
+		lng,
+		affectionId
+	}))));
 }
 
 /**
@@ -138,7 +149,17 @@ export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPac
 }
 
 function formatTimeLeft(endTime: number, lng: Language, now: number): string {
-	return i18n.formatDuration(millisecondsToMinutes(asMilliseconds(endTime - now)), lng);
+	return i18n.formatDuration(Math.max(1, millisecondsToMinutes(asMilliseconds(endTime - now))), lng);
+}
+
+export function formatActivityTimeLeft(endTime: number, lng: Language, now: number): string {
+	return `${CrowniclesIcons.affectionSheet.naturalEnd} ${i18n.t("commands:profile.timeLeft.fieldName", { lng })} ${bold(formatTimeLeft(endTime, lng, now))}`;
+}
+
+const LOCAL_REMEDIES: ReadonlySet<RemedySource> = new Set([REMEDY_SOURCES.INVENTORY, REMEDY_SOURCES.CITY_INN]);
+
+function isLocalRemedyReady(remedy: RemedyAvailability, now: number): boolean {
+	return LOCAL_REMEDIES.has(remedy.source) && (remedy.availableAt === undefined || remedy.availableAt <= now);
 }
 
 /**
@@ -154,10 +175,10 @@ function formatRemedy(remedy: RemedyAvailability, lng: Language, now: number): s
 	if (remedy.availableAt === undefined || remedy.availableAt <= now) {
 		return i18n.t("models:alterations.sheet.remedy", params);
 	}
-	return i18n.t("models:alterations.sheet.remedyAvailableIn", {
+	return italic(i18n.t("models:alterations.sheet.remedyAvailableIn", {
 		...params,
 		time: formatTimeLeft(remedy.availableAt, lng, now)
-	});
+	}));
 }
 
 /**
@@ -174,48 +195,46 @@ function formatNaturalEnd(sheet: AffectionSheet, lng: Language, now: number): st
 	return i18n.t(waitsForDestination ? "models:alterations.sheet.naturalEndAfterDestination" : "models:alterations.sheet.naturalEndAfterEvent", { lng });
 }
 
-/**
- * The full sheet of an affection: its name and how long it lasts, what it does, and each of its remedies with where to
- * find it, then its natural end. An affection always tells how to cure it
- * @param sheet
- * @param lng
- * @param now
- */
+function formatEffects(sheet: AffectionSheet, lng: Language): string {
+	const effects = sheet.effects.map(effect => i18n.t(`models:alterations.effects.${effect}`, { lng }));
+	return effects.length > 1 ? unorderedList(effects) : effects[0] ?? "";
+}
+
 export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
+	const remedies = [...sheet.remedies].sort((a, b) => Number(isLocalRemedyReady(b, now)) - Number(isLocalRemedyReady(a, now)));
 	return StringUtils.joinParagraphs([
 		StringUtils.joinLines([
-			formatAffectionWithInheritance({
-				id: sheet.affectionId,
-				endTime: sheet.endTime,
-				inheritedFrom: sheet.inheritedFrom
-			}, lng, now),
-			...sheet.effects.map(effect => i18n.t(`models:alterations.effects.${effect}`, { lng }))
-		]),
-		StringUtils.joinLines([
-			i18n.t("models:alterations.sheet.remediesTitle", { lng }),
-			...sheet.remedies.map(remedy => formatRemedy(remedy, lng, now)),
+			`${CrowniclesIcons.effects[sheet.affectionId]} ${bold(i18n.t(`models:alterations.names.${sheet.affectionId}`, { lng }))}`,
+			formatInheritance(sheet.inheritedFrom, lng),
+			formatEffects(sheet, lng),
 			formatNaturalEnd(sheet, lng, now)
+		]),
+		remedies.length > 0 && StringUtils.joinLines([
+			`${CrowniclesIcons.affectionSheet.heal} ${i18n.t("models:alterations.sheet.remediesTitle", { lng })}`,
+			...remedies.map(remedy => formatRemedy(remedy, lng, now))
 		])
 	]);
 }
 
 /**
- * The sheet of an affection in one line, for the head of the report: its name, how long it lasts and its remedies
+ * Keep the report focused on the consequences and remedies at hand. The heal menu lists every alternative.
  * @param sheet
  * @param lng
  * @param now
  */
 export function formatAffectionHeadline(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
+	const localRemedies = sheet.remedies.filter(remedy => isLocalRemedyReady(remedy, now));
 	return StringUtils.joinLines([
 		formatAffectionWithInheritance({
 			id: sheet.affectionId,
 			endTime: sheet.endTime,
 			inheritedFrom: sheet.inheritedFrom
 		}, lng, now),
-		sheet.remedies.length > 0
+		formatEffects(sheet, lng),
+		localRemedies.length > 0
 			? i18n.t("models:alterations.sheet.remediesHeadline", {
 				lng,
-				remedies: sheet.remedies.map(remedy => i18n.t(`{emote:alterationRemedies.${remedy.remedy}} $t(models:alterations.remedies.${remedy.remedy})`, { lng })).join(", ")
+				remedies: localRemedies.map(({ remedy }) => `${CrowniclesIcons.alterationRemedies[remedy]} ${i18n.t(`models:alterations.remedies.${remedy}`, { lng })}`).join(", ")
 			})
 			: null
 	]);

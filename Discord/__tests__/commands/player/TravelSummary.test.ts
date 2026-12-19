@@ -142,7 +142,7 @@ describe("reportTravelSummary", () => {
 		["hurt", 90 * 60_000, "encore"],
 		["hurt", -60_000, "jusqu'à la fin du prochain évènement"],
 		["lost", -60_000, "jusqu'au prochain choix de destination"]
-	])("shows the affection %s of the player, how long it lasts and its remedies", async (id, endIn, expected) => {
+	])("shows the duration and impact of %s without suggesting a distant inn", async (id, endIn, expected) => {
 		let shownEmbed: { toJSON: () => { fields?: { name: string; value: string }[] } } | undefined;
 		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
 			userLanguage: "fr",
@@ -160,7 +160,8 @@ describe("reportTravelSummary", () => {
 
 		const affectionField = shownEmbed?.toJSON().fields?.find(field => field.name === "Affection :");
 		expect(affectionField?.value).toContain(expected);
-		expect(affectionField?.value).toContain("Remèdes : 🛏️ Lit");
+		expect(affectionField?.value).toContain("Vous perdez davantage de vie.");
+		expect(affectionField?.value).not.toContain("Lit");
 	});
 
 	it("opens « Se soigner » with where to find each remedy, and keeps the other buttons usable", async () => {
@@ -218,6 +219,20 @@ describe("reportTravelSummary", () => {
 		} as CommandReportTravelSummaryRes, context);
 		return shown;
 	}
+
+	it("keeps the sleeping timer and wake-up cost together, separate from the affection", async () => {
+		const shown = await showSummary({
+			isInCity: true,
+			effect: "sleeping",
+			effectDuration: 60 * 60_000,
+			effectEndTime: Date.now() + 30 * 60_000,
+			wakeUp: { tiredDuration: 4 * 60 * 60_000 },
+			affectionSheet: affectionSheet("hurt", 90 * 60_000)
+		});
+		expect(shown.fields.slice(0, 3).map(field => field.name)).toEqual(["😴 Endormi", "Reprendre la route :", "Affection :"]);
+		expect(shown.fields[0].value).toMatch(/Temps restant : \*\*30\sminutes\*\*/u);
+		expect(shown.buttons.map(button => button.custom_id)).toEqual(["wakeUp", "heal"]);
+	});
 
 	it("offers a sleeping player to wake up, telling the tiredness it gives, and asks Core on the click", async () => {
 		const collectors: ReactionCollector[] = [];

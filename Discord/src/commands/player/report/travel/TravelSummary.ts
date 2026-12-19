@@ -13,6 +13,7 @@ import {
 	SetOffCostData
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
+import { Effect } from "../../../../../../Lib/src/types/Effect";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
 import { Language } from "../../../../../../Lib/src/Language";
 import { MessageFlags } from "discord-api-types/v10";
@@ -37,7 +38,7 @@ import {
 import { PacketUtils } from "../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import {
-	formatAffectionHeadline, formatAffectionSheet
+	formatActivityTimeLeft, formatAffectionHeadline, formatAffectionSheet
 } from "../../../../utils/AlterationDisplayUtils";
 import { addDeathThreatFields } from "./DeathThreatFields";
 
@@ -139,8 +140,17 @@ function manageMainSummaryText({
 	lng,
 	travelEmbed
 }: FieldsArguments, escapedPseudo: string, now: number): void {
-	if (isCurrentlyInEffect(packet, now)) {
-		const errorMessageObject = effectsErrorTextValue(escapedPseudo, lng, true, packet.effect!, packet.effectEndTime! - now);
+	if (packet.effect && packet.effectEndTime && isCurrentlyInEffect(packet, now)) {
+		if (Effect.getById(packet.effect)?.isActivity()) {
+			travelEmbed.addFields({
+				name: i18n.t("models:alterations.nameWithEmote", {
+					lng, affectionId: packet.effect
+				}),
+				value: formatActivityTimeLeft(packet.effectEndTime, lng, now)
+			});
+			return;
+		}
+		const errorMessageObject = effectsErrorTextValue(escapedPseudo, lng, true, packet.effect, packet.effectEndTime - now);
 		travelEmbed.addFields({
 			name: errorMessageObject.title,
 			value: errorMessageObject.description,
@@ -430,10 +440,10 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 			row.addComponents(button);
 		}
 	}
+	row.addComponents(...createActivityExitButtons(packet, lng));
 	if (packet.affectionSheet) {
 		row.addComponents(createHealButton(lng));
 	}
-	row.addComponents(...createActivityExitButtons(packet, lng));
 	return row.components.length > 0 ? row : null;
 }
 
@@ -567,8 +577,8 @@ export async function reportTravelSummary(packet: CommandReportTravelSummaryRes,
 		manageEndPathDescriptions(fieldsArguments);
 	}
 	manageMainSummaryText(fieldsArguments, await DisplayUtils.getEscapedUsername(context.keycloakId!, lng), now);
-	addAffectionField(fieldsArguments, now);
 	addActivityExitsField(fieldsArguments);
+	addAffectionField(fieldsArguments, now);
 	if (!isStuckInCityWithEffect) {
 		addEnergyAndPointsFields(travelEmbed, packet, lng);
 	}

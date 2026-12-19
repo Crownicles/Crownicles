@@ -310,7 +310,7 @@ describe("alteration events", () => {
 		}));
 
 		expect(embed.title).toContain("une affection vous gagne");
-		expect(embed.description).toContain("**Malade**, encore");
+		expect(embed.description).toContain("**Malade**");
 		expect(embed.description).toContain("Vos soins sont réduits.");
 		expect(embed.description).toContain("**Lit** : à l'auberge de cette ville");
 		expect(embed.description).toContain("**Tisane** : recette encore inconnue");

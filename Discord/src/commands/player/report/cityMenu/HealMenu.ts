@@ -129,7 +129,7 @@ export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
 }
 
 /**
- * The head of the city when the player has an affection: its sheet in one line, and the way to « Se soigner »
+ * The active affection and local remedies, with a shortcut to the full sheet
  * @param container
  * @param data
  * @param lng

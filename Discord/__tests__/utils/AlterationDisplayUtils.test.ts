@@ -49,6 +49,7 @@ describe("The sheet of an affection on Discord", () => {
 
 		expect(text).toContain("**Lit** : à l'auberge de cette ville, dans 2 heures");
 		expect(text).toContain("**Repas** : à l'auberge de cette ville\n");
+		expect(text.indexOf("**Repas**")).toBeLessThan(text.indexOf("**Lit**"));
 	});
 
 	it("tells the cooking level teaching the recipe of a remedy the player does not know yet", () => {
@@ -77,17 +78,37 @@ describe("The sheet of an affection on Discord", () => {
 		}
 	});
 
-	it("sums the sheet up in one line for the head of the report", () => {
-		expect(plain(formatAffectionHeadline(sheet({
+	it("shows only remedies at hand in the report and keeps every option in the detailed sheet", () => {
+		const affection = sheet({
+			effects: ["fragile", "healingMultiplier"],
 			remedies: [
 				{
-					remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.ANY_INN
+					remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.CITY_INN, availableAt: NOW + HOUR_MS
 				},
 				{
 					remedy: COOKED_REMEDIES.CRYSTAL_OINTMENT, source: REMEDY_SOURCES.RECIPE_UNKNOWN
+				},
+				{
+					remedy: COOKED_REMEDIES.POULTICE, source: REMEDY_SOURCES.INVENTORY
 				}
 			]
-		}), lng, NOW))).toBe("🤕 **Blessé**, encore 1 heure\nRemèdes : 🛏️ Lit, 💎 Onguent de cristal");
+		});
+		const headline = plain(formatAffectionHeadline(affection, lng, NOW));
+		expect(headline).toContain("Remèdes : 🌿 Cataplasme");
+		expect(headline).not.toMatch(/Lit|Onguent/u);
+		expect(headline).toContain("- Vous perdez davantage de vie.\n- Vos soins sont réduits.");
+		const detail = plain(formatAffectionSheet(affection, lng, NOW));
+		expect(detail).toContain("**Fin naturelle** : dans 1 heure");
+		expect(detail).not.toContain("encore 1 heure");
+		expect(detail).toContain("**Onguent de cristal**");
+		expect(detail.indexOf("**Cataplasme**")).toBeLessThan(detail.indexOf("**Lit**"));
+		expect(formatAffectionHeadline(affection, lng, NOW + HOUR_MS)).toContain("Lit");
+	});
+
+	it("does not show an empty remedies section or zero minutes before expiration", () => {
+		const detail = plain(formatAffectionSheet(sheet({ endTime: NOW + 1000 }), lng, NOW));
+		expect(detail).toContain("dans 1 minute");
+		expect(detail).not.toContain("Remèdes");
 		expect(plain(formatAffectionHeadline(sheet({}), lng, NOW))).toBe("🤕 **Blessé**, encore 1 heure");
 	});
 });

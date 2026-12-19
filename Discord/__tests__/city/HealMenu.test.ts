@@ -127,7 +127,8 @@ describe("« Se soigner » in the city", () => {
 		})));
 		const text = rendered(menu.containers);
 
-		expect(text).toContain("**Blessé**, encore");
+		expect(text).toContain("**Blessé**");
+		expect(text).toContain("**Fin naturelle**");
 		expect(text).toContain("Vous perdez davantage de vie.");
 		expect(text).toContain("**Lit** : à l'auberge de cette ville");
 		expect(text).toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}1`);
