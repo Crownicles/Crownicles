@@ -94,6 +94,37 @@ function traceDimensions(reqs) {
 		.map(eventId => [`${TRACE_DIMENSION}${eventId}`, [null, ...new Set(traces.filter(trace => trace.eventId === eventId).map(trace => trace.introVariant))]]);
 }
 
+function petProfiles(reqs, pets) {
+	// Pets listed by id, and every pet carrying a tag an outcome asks for
+	const askedTags = new Set(reqs.flatMap(r => get(r, "petTags", [])));
+	const taggedPets = [...pets].filter(([, pet]) => pet.tags.some(tag => askedTags.has(tag))).map(([id]) => id);
+	const listedPets = [...new Set([...reqs.flatMap(r => [...get(r, "validPetTypeIds", []), ...get(r, "excludedPetTypeIds", [])]), ...taggedPets])].sort(byNumber);
+	return [
+		null,
+		// A pet away on an expedition is owned (hasPet) but takes no part in the event
+		...(reqs.some(r => Object.hasOwn(r, "hasPet")) ? [PET_AWAY] : []),
+		...listedPets.filter(id => pets.has(id)).map(id => [id, pets.get(id).rarity]),
+		...boundaryValues(reqs, "petRarity", [1, 8]).filter(rarity => rarity >= 1 && rarity <= 8)
+			.map(rarity => [-1, rarity])
+	];
+}
+
+function introVariants(reqs, leftVariants) {
+	if (!reqs.some(r => Object.hasOwn(r, "introVariant") || Object.hasOwn(r, "excludedIntroVariants"))) {
+		return [null];
+	}
+	const variants = new Set(leftVariants);
+	for (const req of reqs) {
+		if (Object.hasOwn(req, "introVariant")) {
+			variants.add(req.introVariant);
+		}
+		for (const variant of get(req, "excludedIntroVariants", [])) {
+			variants.add(variant);
+		}
+	}
+	return [null, ...variants];
+}
+
 /**
  * Profiles of the dimensions to try: each key with the values to try
  * @param {object[]} reqs
@@ -102,18 +133,6 @@ function traceDimensions(reqs) {
  * @returns {[string, unknown[]][]}
  */
 function coverageDimensions(reqs, pets, leftVariants = []) {
-	// Pets listed by id, and every pet carrying a tag an outcome asks for
-	const askedTags = new Set(reqs.flatMap(r => get(r, "petTags", [])));
-	const taggedPets = [...pets].filter(([, pet]) => pet.tags.some(tag => askedTags.has(tag))).map(([id]) => id);
-	const listedPets = [...new Set([...reqs.flatMap(r => [...get(r, "validPetTypeIds", []), ...get(r, "excludedPetTypeIds", [])]), ...taggedPets])].sort(byNumber);
-	const petProfiles = [
-		null,
-		// A pet away on an expedition is owned (hasPet) but takes no part in the event
-		...(reqs.some(r => Object.hasOwn(r, "hasPet")) ? [PET_AWAY] : []),
-		...listedPets.filter(id => pets.has(id)).map(id => [id, pets.get(id).rarity]),
-		...boundaryValues(reqs, "petRarity", [1, 8]).filter(rarity => rarity >= 1 && rarity <= 8)
-			.map(rarity => [-1, rarity])
-	];
 	const uses = key => reqs.some(r => Object.hasOwn(r, key));
 	const optionalLevel = (key, defaults) => (uses(key) ? boundaryValues(reqs, key, defaults) : [0]);
 	const availability = key => uses(key) ? [false, true] : [true];
@@ -128,7 +147,7 @@ function coverageDimensions(reqs, pets, leftVariants = []) {
 		["speed", boundaryValues(reqs, "speed", [0, 2000])],
 		["money", boundaryValues(reqs, "money", [0, 10 ** 7])],
 		["class", [...new Set([...reqs.flatMap(r => get(r, "validClassIds", [])), 0])].sort(byNumber)],
-		["pet", petProfiles],
+		["pet", petProfiles(reqs, pets)],
 		["cooking", optionalLevel("cookingLevel", [0, 100])],
 		["weaponLevel", optionalLevel("weaponLevel", [0, 10])],
 		["armorLevel", optionalLevel("armorLevel", [0, 10])],
@@ -136,9 +155,7 @@ function coverageDimensions(reqs, pets, leftVariants = []) {
 		["hasMaterials", availability("materials")],
 		...BELONGING_FLAGS.map(([key, flag]) => [flag, availability(key)]),
 		// The player carries no trace of the event, or one of the variants it leaves or its outcomes name
-		["introVariant", uses("introVariant") || uses("excludedIntroVariants")
-			? [null, ...new Set([...leftVariants, ...reqs.flatMap(r => [...Object.hasOwn(r, "introVariant") ? [r.introVariant] : [], ...get(r, "excludedIntroVariants", [])])])]
-			: [null]],
+		["introVariant", introVariants(reqs, leftVariants)],
 		["bedAvailable", availability("bedAvailable")],
 		// The player comes from elsewhere (null), or from the only destination of an outcome avoiding the previous map
 		["arrival", [null, ...new Set(reqs.flatMap(r => get(r, "hidingArrivals", [])))]],
@@ -221,13 +238,13 @@ function isClassCovered(r, cls) {
  * @returns {boolean}
  */
 function isPetTypeCovered(r, pet) {
-	if (Object.hasOwn(r, "excludedPetTypeIds") && pet !== null && r.excludedPetTypeIds.includes(pet[0])) {
+	if (pet === null) {
+		return !Object.hasOwn(r, "validPetTypeIds");
+	}
+	if (get(r, "excludedPetTypeIds", []).includes(pet[0])) {
 		return false;
 	}
-	if (!Object.hasOwn(r, "validPetTypeIds")) {
-		return true;
-	}
-	return pet !== null && r.validPetTypeIds.includes(pet[0]);
+	return !Object.hasOwn(r, "validPetTypeIds") || r.validPetTypeIds.includes(pet[0]);
 }
 
 /**
