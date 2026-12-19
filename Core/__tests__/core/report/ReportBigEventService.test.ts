@@ -81,6 +81,7 @@ import { chooseDestination } from "../../../src/core/report/ReportDestinationSer
 import { startBigEventFight } from "../../../src/core/report/ReportBigEventFightService";
 import { applyPossibilityOutcome, getValidOutcomesForPlayer } from "../../../src/data/events/PossibilityOutcome";
 import { getAvailablePetEntity } from "../../../src/data/events/OutcomeRequirements";
+import { InsufficientOutcomeMaterialsError } from "../../../src/data/events/OutcomeMaterials";
 import PetEntity from "../../../src/core/database/game/models/PetEntity";
 import { verifyPossibilityOutcomeCondition } from "../../../src/data/events/PossibilityOutcomeCondition";
 import {
@@ -701,6 +702,20 @@ describe("doRandomBigEvent", () => {
 			await choose(ReportConstants.END_POSSIBILITY_ID);
 
 			expect(vi.mocked(applyPossibilityOutcome).mock.calls[0][0].possibilityName).toBe(ReportConstants.END_POSSIBILITY_ID);
+		});
+
+		it("offers a destination without logging a reward when the payment disappears under lock", async () => {
+			const fallback = asPlayer(explorerRow());
+			vi.spyOn(CrowniclesLogger, "warn").mockReturnValue(undefined);
+			vi.spyOn(Players, "getById").mockResolvedValue(fallback);
+			vi.mocked(applyPossibilityOutcome).mockRejectedValueOnce(new InsufficientOutcomeMaterialsError());
+			await startBigEvent(event);
+
+			const response = await choose("north");
+
+			expect(doubles.logBigEvent).not.toHaveBeenCalled();
+			expect(chooseDestination).toHaveBeenCalledWith(context, fallback, null, response, { mainPacket: false });
+			expect(BlockingUtils.unblockPlayer).toHaveBeenCalledWith("explorer", BlockingConstants.REASONS.REPORT);
 		});
 
 		it("should move the player on when its row vanished, even if that fails too", async () => {

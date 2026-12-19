@@ -54,6 +54,10 @@ import PetEntity from "../database/game/models/PetEntity";
 import { getAvailablePetEntity } from "../../data/events/OutcomeRequirements";
 import { EventTraces } from "../../data/events/EventTraces";
 import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
+import { InsufficientOutcomeMaterialsError } from "../../data/events/OutcomeMaterials";
+import {
+	bufferUntilCommit, runAfterCommit
+} from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { notifyQuestStepOfBigEvent } from "../quests/Quests";
 import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
@@ -286,7 +290,10 @@ function keepTimeGainForTheTripUnderLock(
 	const {
 		event, possibility, randomOutcome
 	} = outcomeContext;
-	if (!randomOutcome[1].timeGain || !Maps.isTravelling(lockedPlayer) || Maps.isArrived(lockedPlayer, new Date())) {
+	if (!randomOutcome[1].timeGain) {
+		return;
+	}
+	if (!Maps.isTravelling(lockedPlayer) || Maps.isArrived(lockedPlayer, new Date())) {
 		return;
 	}
 	lockedPlayer.pendingTimeGain = buildPendingTimeGainKey({
@@ -424,33 +431,32 @@ async function applyLockedOutcomeUnderLock(
 			eventStartDate
 		}, context, response);
 	}
-	if (!aftermath.isDead) {
-		keepTimeGainForTheTripUnderLock(lockedPlayer, outcomeContext);
-	}
-
 	await MissionsController.update(lockedPlayer, response, { missionId: "doReports" });
 	await updateTagMissions(lockedPlayer, response, event, possibility, randomOutcome);
 
+	if (!aftermath.isDead) {
+		keepTimeGainForTheTripUnderLock(lockedPlayer, outcomeContext);
+	}
 	await lockedPlayer.save();
 
-	// Log only after the outcome is durably persisted (#3760).
-	crowniclesInstance?.logsDatabase.logBigEvent(lockedPlayer.keycloakId, event.id, possibility[0], {
-		id: randomOutcome[0],
-		introVariant: nextIntroVariant
-	})
-		.then();
+	await runAfterCommit(async () => {
+		await crowniclesInstance?.logsDatabase.logBigEvent(lockedPlayer.keycloakId, event.id, possibility[0], {
+			id: randomOutcome[0],
+			introVariant: nextIntroVariant
+		}).catch(error => CrowniclesLogger.errorWithObj(`Failed to log big event ${event.id} for player ${lockedPlayer.id}`, error));
+	});
 
 	return pendingFight;
 }
 
 /**
- * Fallback when the locked row vanished between read and lock: drop the
+ * Fallback when the locked row or required materials vanished between read and lock: drop the
  * outcome but keep the Discord UI responsive by pushing the next
  * destination packet (#3760).
  */
-async function handleLockLost(freshPlayer: Player, context: PacketContext, response: CrowniclesPacket[]): Promise<void> {
+async function skipUnavailableOutcome(freshPlayer: Player, context: PacketContext, response: CrowniclesPacket[], reason: string): Promise<void> {
 	CrowniclesLogger.warn(
-		`doPossibility: locked row vanished for player ${freshPlayer.id} — skipping possibility outcome and advancing player to next destination`
+		`doPossibility: ${reason} for player ${freshPlayer.id} — skipping possibility outcome and advancing player to next destination`
 	);
 	try {
 		const fallbackPlayer = await Players.getById(freshPlayer.id);
@@ -465,14 +471,14 @@ async function handleLockLost(freshPlayer: Player, context: PacketContext, respo
 
 /**
  * Apply the outcome under the locks of the player, of its missions and of its pet when the outcome changes its love
- * points. When the player vanished in between, it goes on to its next destination without the outcome
+ * points. When the locked row or the payment vanished, skip the outcome and offer a destination
  * @param freshPlayer
  * @param outcome
  * @param context
  * @param response
  * @returns the fight the outcome triggers, if the player survived it
  */
-async function applyOutcomeUnderLocks(
+export async function applyOutcomeUnderLocks(
 	freshPlayer: Player,
 	outcome: Omit<BigEventOutcomeContext, "pet">,
 	context: PacketContext,
@@ -498,22 +504,27 @@ async function applyOutcomeUnderLocks(
 			] as const,
 			([
 				lockedPlayer, , lockedPet
-			]) => lockedPlayer.runWithTokenCapReference(() => applyLockedOutcomeUnderLock(
-				lockedPlayer,
-				{
-					...outcome,
-					pet: lockedPet ?? null
-				},
-				context,
-				response
-			))
+			]) => lockedPlayer.runWithTokenCapReference(async () => {
+				let fight: PendingBigEventFight | null = null;
+				await bufferUntilCommit(response, async packets => {
+					fight = await applyLockedOutcomeUnderLock(lockedPlayer, {
+						...outcome,
+						pet: lockedPet ?? null
+					}, context, packets);
+				});
+				return fight;
+			})
 		);
 	}
 	catch (e) {
+		if (e instanceof InsufficientOutcomeMaterialsError) {
+			await skipUnavailableOutcome(freshPlayer, context, response, e.message);
+			return null;
+		}
 		if (!(e instanceof LockedRowNotFoundError)) {
 			throw e;
 		}
-		await handleLockLost(freshPlayer, context, response);
+		await skipUnavailableOutcome(freshPlayer, context, response, "locked row vanished");
 		return null;
 	}
 }
@@ -638,34 +649,24 @@ export async function doRandomBigEvent(
 		time = ReportConstants.TIME_LIMIT;
 	}
 
-	let event: BigEvent;
-
-	// NextEvent is defined?
-	if (player.nextEvent) {
-		forceSpecificEvent = player.nextEvent;
-	}
-
-	if (forceSpecificEvent === -1 || !forceSpecificEvent) {
-		const mapId = player.getDestinationId()!;
-		const randomEvent = await BigEventDataController.instance.getRandomEvent(mapId, player);
-		if (!randomEvent) {
-			PacketUtils.pushInternalError(response, `No big event available on map ${mapId}`, {
-				context: { keycloakId: player.keycloakId }
-			});
-			return;
-		}
-		event = randomEvent;
-	}
-	else {
-		const forcedEvent = BigEventDataController.instance.getById(forceSpecificEvent);
-		if (!forcedEvent) {
-			PacketUtils.pushInternalError(response, `No big event with id ${forceSpecificEvent}`, {
-				context: { keycloakId: player.keycloakId }
-			});
-			return;
-		}
-		event = forcedEvent;
+	const event = await selectBigEvent(player, player.nextEvent || forceSpecificEvent, response);
+	if (!event) {
+		return;
 	}
 	await Maps.stopTravel(player);
 	await doEvent(event, player, time, context, response);
+}
+
+async function selectBigEvent(player: Player, eventId: number, response: CrowniclesPacket[]): Promise<BigEvent | undefined> {
+	const forced = eventId !== -1 && Boolean(eventId);
+	const mapId = player.getDestinationId();
+	const event = forced
+		? BigEventDataController.instance.getById(eventId)
+		: mapId === null ? undefined : await BigEventDataController.instance.getRandomEvent(mapId, player);
+	if (!event) {
+		const message = forced ? `No big event with id ${eventId}` : `No big event available on map ${mapId}`;
+		PacketUtils.pushInternalError(response, message, { context: { keycloakId: player.keycloakId } });
+		return undefined;
+	}
+	return event;
 }

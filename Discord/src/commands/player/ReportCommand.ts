@@ -268,6 +268,23 @@ function formatReportResult(packet: ReportResultValues, lng: Language): string {
 		.join("");
 }
 
+function formatFightResult(packet: CommandReportBigEventFightResultRes, lng: Language, pseudo: string): string {
+	return StringUtils.joinLines([
+		packet.fledAffectionId && i18n.t("commands:report.fledFight", {
+			lng,
+			affectionId: packet.fledAffectionId
+		}),
+		i18n.t("commands:report.doPossibility", {
+			lng,
+			pseudo,
+			result: formatReportResult(packet, lng),
+			event: i18n.t(`events:${packet.eventId}.possibilities.${packet.possibilityId}.fights.${packet.outcomeId}.${packet.won ? "won" : "lost"}`, { lng }),
+			emoji: CrowniclesIcons.monsters[packet.monsterId],
+			alte: packet.effect && packet.effect.name !== Effect.OCCUPIED.id ? CrowniclesIcons.effects[packet.effect.name] : ""
+		})
+	]);
+}
+
 /**
  * Display the result of the fight a big event outcome triggered
  * @param packet
@@ -280,23 +297,8 @@ export async function reportFightResult(packet: CommandReportBigEventFightResult
 		return;
 	}
 	const lng = interaction.userLanguage;
-
-	await interaction.channel.send({
-		content: StringUtils.joinLines([
-			packet.fledAffectionId && i18n.t("commands:report.fledFight", {
-				lng,
-				affectionId: packet.fledAffectionId
-			}),
-			i18n.t("commands:report.doPossibility", {
-				lng,
-				pseudo: await DisplayUtils.getEscapedUsername(context.keycloakId, lng),
-				result: formatReportResult(packet, lng),
-				event: i18n.t(`events:${packet.eventId}.possibilities.${packet.possibilityId}.fights.${packet.outcomeId}.${packet.won ? "won" : "lost"}`, { lng }),
-				emoji: CrowniclesIcons.monsters[packet.monsterId],
-				alte: packet.effect && packet.effect.name !== Effect.OCCUPIED.id ? CrowniclesIcons.effects[packet.effect.name] : ""
-			})
-		])
-	});
+	const pseudo = await DisplayUtils.getEscapedUsername(context.keycloakId, lng);
+	await interaction.channel.send({ content: formatFightResult(packet, lng, pseudo) });
 }
 
 /**

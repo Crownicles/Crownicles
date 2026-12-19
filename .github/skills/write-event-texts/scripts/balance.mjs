@@ -156,16 +156,63 @@ function isPetValid(req, pet, ownsPet = pet !== null) {
 	if (req.hasPet !== undefined && ownsPet !== req.hasPet) {
 		return false;
 	}
+	if (!isPetTypeValid(req, pet)) {
+		return false;
+	}
+	if (!req.petRarity && !req.petTags) {
+		return true;
+	}
+	return Boolean(pet) && isPetRarityAndTagValid(req, pet);
+}
+
+function isPetRarityAndTagValid(req, pet) {
+	return isRangeValid(req.petRarity, pet.rarity) && (!req.petTags || req.petTags.some(tag => pet.tags.includes(tag)));
+}
+
+function isPetTypeValid(req, pet) {
 	if (req.validPetTypeIds && !(pet && req.validPetTypeIds.includes(pet.typeId))) {
 		return false;
 	}
 	if (req.excludedPetTypeIds && pet && req.excludedPetTypeIds.includes(pet.typeId)) {
 		return false;
 	}
-	if (req.petRarity || req.petTags) {
-		return Boolean(pet) && isRangeValid(req.petRarity, pet.rarity) && (!req.petTags || req.petTags.some(tag => pet.tags.includes(tag)));
-	}
 	return true;
+}
+
+function isEquipmentValid(req, profile) {
+	if (req.enchantment && !isEnchantmentValid(req.enchantment, profile)) {
+		return false;
+	}
+	return !req.weaponTags || req.weaponTags.some(tag => profile.weapon.tags.includes(tag));
+}
+
+function areResourcesValid(req, profile, materials) {
+	if (req.materials && !isRangeValid(req.materials.quantity ?? { min: 1 }, materialCount(profile, req.materials, materials))) {
+		return false;
+	}
+	return !req.badges || req.badges.some(badge => profile.badges.includes(badge));
+}
+
+function areStatsValid(req, profile) {
+	const ranges = [
+		[req.level, profile.level], [req.health, profile.maxHealth], [req.karma, profile.karma], [req.defense, profile.defense],
+		[req.attack, profile.attack], [req.speed, profile.speed], [req.money, profile.money], [req.cookingLevel, profile.cookingLevel],
+		[req.weaponLevel, profile.weapon.level], [req.armorLevel, profile.armor.level], [req.energyPercent, profile.energyPercent]
+	];
+	return ranges.every(([range, value]) => isRangeValid(range, value))
+		&& (!req.validClassIds || req.validClassIds.includes(profile.class));
+}
+
+function areRequirementsValid(req, profile, materials) {
+	if (!areStatsValid(req, profile) || !isEquipmentValid(req, profile)) {
+		return false;
+	}
+	// A balance profile carries no trace, of the event or of another one
+	if (req.campaignCurrentMissionId !== undefined || req.introVariant !== undefined || req.traces !== undefined) {
+		return false;
+	}
+	return isPetValid(req, profile.pet, profile.ownsPet ?? profile.pet !== null)
+		&& areResourcesValid(req, profile, materials);
 }
 
 /**
@@ -179,26 +226,7 @@ export function isOutcomeValidForProfile(outcome, profile, materials) {
 	if (consumed.some(filter => materialCount(profile, filter, materials) < filter.quantity)) {
 		return false;
 	}
-	const req = outcome.requirements;
-	if (!req) {
-		return true;
-	}
-	const ranges = [
-		[req.level, profile.level], [req.health, profile.maxHealth], [req.karma, profile.karma], [req.defense, profile.defense],
-		[req.attack, profile.attack], [req.speed, profile.speed], [req.money, profile.money], [req.cookingLevel, profile.cookingLevel],
-		[req.weaponLevel, profile.weapon.level], [req.armorLevel, profile.armor.level], [req.energyPercent, profile.energyPercent]
-	];
-	return ranges.every(([range, value]) => isRangeValid(range, value))
-		&& (!req.validClassIds || req.validClassIds.includes(profile.class))
-		&& (!req.enchantment || isEnchantmentValid(req.enchantment, profile))
-		&& (!req.weaponTags || req.weaponTags.some(tag => profile.weapon.tags.includes(tag)))
-		&& req.campaignCurrentMissionId === undefined
-		// A balance profile carries no trace, of the event or of another one
-		&& req.introVariant === undefined
-		&& req.traces === undefined
-		&& isPetValid(req, profile.pet, profile.ownsPet ?? profile.pet !== null)
-		&& (!req.materials || isRangeValid(req.materials.quantity ?? { min: 1 }, materialCount(profile, req.materials, materials)))
-		&& (!req.badges || req.badges.some(badge => profile.badges.includes(badge)));
+	return !outcome.requirements || areRequirementsValid(outcome.requirements, profile, materials);
 }
 
 /**
@@ -214,23 +242,28 @@ function blockedMinutes(outcome, effects) {
 	return effects[outcome.effect] ?? 0;
 }
 
+function materialScore(result) {
+	const consumed = result.consumeMaterials ? [result.consumeMaterials].flat().reduce((sum, filter) => sum + filter.quantity, 0) : 0;
+	return SCORE.material * ((result.giveMaterials?.quantity ?? 0) - consumed);
+}
+
 /**
  * Score of what an outcome (or the result of a fight) gives and takes, for a profile
  */
 function rewardScore(result, profile, effects) {
-	const consumed = result.consumeMaterials ? [result.consumeMaterials].flat().reduce((sum, filter) => sum + filter.quantity, 0) : 0;
-	return SCORE.healthPercent * 100 * (result.health ?? 0) / profile.maxHealth
+	const amount = key => result[key] ?? 0;
+	return SCORE.healthPercent * 100 * amount("health") / profile.maxHealth
 		+ SCORE.minutes * blockedMinutes(result, effects)
-		+ SCORE.coins * (result.money ?? 0)
+		+ SCORE.coins * amount("money")
 		+ (result.randomItem ? SCORE.item : 0)
 		+ (result.givePet || result.randomPet ? SCORE.pet : 0)
-		+ SCORE.scorePoints * (result.bonusPoints ?? 0)
-		+ SCORE.gem * (result.gems ?? 0)
-		+ SCORE.token * (result.tokens ?? 0)
-		+ SCORE.experience * ((result.bonusExperience ?? 0) + (result.experience ?? 0))
-		+ SCORE.material * ((result.giveMaterials?.quantity ?? 0) - consumed)
-		+ SCORE.energy * (result.energy ?? 0)
-		+ (profile.pet ? SCORE.petLove * (result.petLove ?? 0) : 0)
+		+ SCORE.scorePoints * amount("bonusPoints")
+		+ SCORE.gem * amount("gems")
+		+ SCORE.token * amount("tokens")
+		+ SCORE.experience * (amount("bonusExperience") + amount("experience"))
+		+ materialScore(result)
+		+ SCORE.energy * amount("energy")
+		+ (profile.pet ? SCORE.petLove * amount("petLove") : 0)
 		+ (result.oneshot ? SCORE.death : 0);
 }
 
@@ -353,13 +386,8 @@ const range = values => {
 	return low === high ? percent(low) : `${percent(low)} to ${percent(high)}`;
 };
 
-/**
- * The hints an event crosses: each problem once, with the profiles it hits
- * @returns {string[]}
- */
-export function eventHints(eventId, event, context) {
-	const problems = new Map();
-	const add = (key, message, profile, value) => {
+function profileReporter(problems, profile) {
+	return (key, message, value) => {
 		if (!problems.has(key)) {
 			problems.set(key, {
 				message, profiles: [], values: []
@@ -368,42 +396,53 @@ export function eventHints(eventId, event, context) {
 		problems.get(key).profiles.push(profile.id);
 		problems.get(key).values.push(value);
 	};
-	const balances = context.data.profiles.map(profile => [profile, eventBalance(eventId, event, profile, context)]);
-	for (const [profile, balance] of balances) {
-		for (const [name, choice] of Object.entries(balance.choices)) {
-			if (choice.outcomes.length === 0) {
-				add(`empty ${name}`, `${name} has no outcome`, profile, 0);
-				continue;
-			}
-			if (name !== "end" && profile.weight > 0 && choice.outcomes.length < EVENT_HINTS.outcomes) {
-				add(`few ${name}`, `${name} offers only {count} outcomes (at least ${EVENT_HINTS.outcomes})`, profile, choice.outcomes.length);
-			}
-			if (PRUDENT_CHOICES.has(name) && choice.costly > EVENT_HINTS.prudentChoice) {
-				add(`prudent ${name}`, `the prudent choice ${name} costs {values} of the time (at most ${percent(EVENT_HINTS.prudentChoice)})`, profile, choice.costly);
-			}
-			else if (name !== "end" && !RISKY_CHOICE.test(name) && choice.costly > EVENT_HINTS.choice && !isMadeUpFor(choice.mean, profile, context)) {
-				add(`choice ${name}`, `${name} costs {values} of the time, and its reward does not make up for it (at most ${percent(EVENT_HINTS.choice)})`, profile, choice.costly);
-			}
-			if (name !== "end" && choice.rewarding > EVENT_HINTS.generousChoice && isOverRewarded(choice.mean, profile, context)) {
-				add(`generous ${name}`, `${name} rewards {values} of the time, and its risk does not balance it (at most ${percent(EVENT_HINTS.generousChoice)})`, profile, choice.rewarding);
-			}
-		}
-		if (balance.costly > EVENT_HINTS.event && !isMadeUpFor(balance.mean, profile, context)) {
-			add("event", `the event costs {values} of the time over the choices players make, and its rewards do not make up for it (at most ${percent(EVENT_HINTS.event)})`, profile, balance.costly);
-		}
-		if (balance.safest > EVENT_HINTS.safeChoice) {
-			add("safe", `no safe choice: the safest costs {values} of the time (at most ${percent(EVENT_HINTS.safeChoice)})`, profile, balance.safest);
-		}
-		if (balance.rewarding > EVENT_HINTS.generousEvent && isOverRewarded(balance.mean, profile, context)) {
-			add("generous", `the event rewards {values} of the time over the choices players make, and its risks do not balance it (at most ${percent(EVENT_HINTS.generousEvent)})`, profile, balance.rewarding);
-		}
-		if (profile.weight > 0 && balance.richest === 0) {
-			add("no reward", "no choice can reward", profile, 0);
-		}
+}
+
+function choiceCostHints(name, choice, { profile, context }, add) {
+	if (PRUDENT_CHOICES.has(name) && choice.costly > EVENT_HINTS.prudentChoice) {
+		add(`prudent ${name}`, `the prudent choice ${name} costs {values} of the time (at most ${percent(EVENT_HINTS.prudentChoice)})`, choice.costly);
+		return;
 	}
-	const flags = [...problems.values()].map(problem => `${problem.message
-		.replace("{values}", range(problem.values))
-		.replace("{count}", [...new Set(problem.values)].sort().join(" or "))}: ${profileList(problem.profiles, context)}`);
+	if (name === "end" || RISKY_CHOICE.test(name)) {
+		return;
+	}
+	if (choice.costly > EVENT_HINTS.choice && !isMadeUpFor(choice.mean, profile, context)) {
+		add(`choice ${name}`, `${name} costs {values} of the time, and its reward does not make up for it (at most ${percent(EVENT_HINTS.choice)})`, choice.costly);
+	}
+}
+
+function choiceHints(name, choice, scope, add) {
+	const { profile, context } = scope;
+	if (choice.outcomes.length === 0) {
+		add(`empty ${name}`, `${name} has no outcome`, 0);
+		return;
+	}
+	if (name !== "end" && profile.weight > 0 && choice.outcomes.length < EVENT_HINTS.outcomes) {
+		add(`few ${name}`, `${name} offers only {count} outcomes (at least ${EVENT_HINTS.outcomes})`, choice.outcomes.length);
+	}
+	choiceCostHints(name, choice, scope, add);
+	if (name !== "end" && choice.rewarding > EVENT_HINTS.generousChoice && isOverRewarded(choice.mean, profile, context)) {
+		add(`generous ${name}`, `${name} rewards {values} of the time, and its risk does not balance it (at most ${percent(EVENT_HINTS.generousChoice)})`, choice.rewarding);
+	}
+}
+
+function balanceHints(balance, profile, context, add) {
+	if (balance.costly > EVENT_HINTS.event && !isMadeUpFor(balance.mean, profile, context)) {
+		add("event", `the event costs {values} of the time over the choices players make, and its rewards do not make up for it (at most ${percent(EVENT_HINTS.event)})`, balance.costly);
+	}
+	if (balance.safest > EVENT_HINTS.safeChoice) {
+		add("safe", `no safe choice: the safest costs {values} of the time (at most ${percent(EVENT_HINTS.safeChoice)})`, balance.safest);
+	}
+	if (balance.rewarding > EVENT_HINTS.generousEvent && isOverRewarded(balance.mean, profile, context)) {
+		add("generous", `the event rewards {values} of the time over the choices players make, and its risks do not balance it (at most ${percent(EVENT_HINTS.generousEvent)})`, balance.rewarding);
+	}
+	if (profile.weight > 0 && balance.richest === 0) {
+		add("no reward", "no choice can reward", 0);
+	}
+}
+
+function profileGapHints(balances) {
+	const flags = [];
 	for (const [key, verb, bound] of [["costly", "pays", EVENT_HINTS.profileGap], ["rewarding", "gains", EVENT_HINTS.rewardGap]]) {
 		const shares = balances.filter(([profile]) => profile.weight > 0).map(([profile, balance]) => [profile.id, balance[key]]);
 		const [mostId, most] = shares.reduce((a, b) => (b[1] > a[1] ? b : a));
@@ -413,6 +452,26 @@ export function eventHints(eventId, event, context) {
 		}
 	}
 	return flags;
+}
+
+/**
+ * The hints an event crosses: each problem once, with the profiles it hits
+ * @returns {string[]}
+ */
+export function eventHints(eventId, event, context) {
+	const problems = new Map();
+	const balances = context.data.profiles.map(profile => [profile, eventBalance(eventId, event, profile, context)]);
+	for (const [profile, balance] of balances) {
+		const add = profileReporter(problems, profile);
+		for (const [name, choice] of Object.entries(balance.choices)) {
+			choiceHints(name, choice, { profile, context }, add);
+		}
+		balanceHints(balance, profile, context, add);
+	}
+	const flags = [...problems.values()].map(problem => `${problem.message
+		.replace("{values}", range(problem.values))
+		.replace("{count}", [...new Set(problem.values)].sort().join(" or "))}: ${profileList(problem.profiles, context)}`);
+	return [...flags, ...profileGapHints(balances)];
 }
 
 /**
@@ -488,16 +547,7 @@ const SHARE_KINDS = {
 	}
 };
 
-/**
- * Every global bound, crossed or not
- * @returns {{bound: string, ok: boolean, detail: string}[]}
- */
-export function globalChecks(zoneResult, context) {
-	const checks = [];
-	const check = (bound, ok, detail) => checks.push({
-		bound, ok, detail
-	});
-	const real = context.data.profiles.filter(profile => profile.weight > 0);
+function checkProfileShares(zoneResult, context, real, check) {
 	const isBetter = (better, weaker) => better !== weaker && better.rank.band >= weaker.rank.band && better.rank.tier >= weaker.rank.tier;
 	for (const [key, kind] of Object.entries(SHARE_KINDS)) {
 		const share = id => zoneResult.profiles[id][key];
@@ -523,10 +573,16 @@ export function globalChecks(zoneResult, context) {
 		check(`variants ${key}`, outliers.length === 0, `variants: ${(outliers.length === 0 ? variants : outliers)
 			.map(variant => `${variant.id} ${percent(share(variant.id))}`).join(", ")}, against ${percent(share(variants[0]?.base ?? most.id))} for ${variants[0]?.base} (${kind.variant})`);
 	}
+}
+
+function checkNetRewards(zoneResult, real, check) {
 	const losing = real.filter(profile => zoneResult.profiles[profile.id].rewarding < zoneResult.profiles[profile.id].costly);
 	check("rewarding", losing.length === 0, losing.length === 0
 		? "every real profile gains at least as often as it pays"
 		: `${losing.map(profile => `${profile.id} gains ${percent(zoneResult.profiles[profile.id].rewarding)} and pays ${percent(zoneResult.profiles[profile.id].costly)}`).join(", ")}`);
+}
+
+function checkZones(zoneResult, context, real, check) {
 	for (const zone of zoneResult.zones) {
 		const name = `${context.mapNames[zone.mapId] ?? zone.mapId} (${zone.mapId}, events ${zone.events.join(", ")})`;
 		const gap = profile => zone.profiles[profile.id].mean - zoneResult.profiles[profile.id].mean;
@@ -548,6 +604,21 @@ export function globalChecks(zoneResult, context) {
 			check(`barren ${zone.mapId}`, false, `barren zone ${name}: gains less than ${percent(BOUNDS.barrenZone)} of the time for ${profileList(barren, context)}`);
 		}
 	}
+}
+
+/**
+ * Every global bound, crossed or not
+ * @returns {{bound: string, ok: boolean, detail: string}[]}
+ */
+export function globalChecks(zoneResult, context) {
+	const checks = [];
+	const check = (bound, ok, detail) => checks.push({
+		bound, ok, detail
+	});
+	const real = context.data.profiles.filter(profile => profile.weight > 0);
+	checkProfileShares(zoneResult, context, real, check);
+	checkNetRewards(zoneResult, real, check);
+	checkZones(zoneResult, context, real, check);
 	return checks;
 }
 
@@ -594,7 +665,13 @@ export function globalImpact(eventId, event, context) {
 	// A map bound moves with the profile's mean over the game: only the maps of the event are detailed
 	const mapOf = bound => (/^(black|golden|white|barren) /u.test(bound) ? after.zones.find(zone => zone.mapId === Number(bound.split(" ")[1])) : null);
 	const isOwn = bound => !mapOf(bound) || mapOf(bound).events.includes(eventId);
-	let others = 0;
+	return [...lines, ...boundChanges(was, is, isOwn)];
+}
+
+function boundChanges(was, is, isOwn) {
+	const lines = [];
+	const removedBounds = [...was.keys()].filter(bound => !is.has(bound));
+	let others = -removedBounds.filter(bound => !isOwn(bound)).length;
 	for (const [bound, detail] of is) {
 		if (!isOwn(bound)) {
 			others += was.has(bound) ? 0 : 1;
@@ -606,18 +683,17 @@ export function globalImpact(eventId, event, context) {
 			lines.push(`still crosses: ${detail}`);
 		}
 	}
-	for (const [bound, detail] of was) {
-		if (!is.has(bound) && isOwn(bound)) {
-			lines.push(`no longer crosses: ${detail}`);
-		}
-		else if (!is.has(bound)) {
-			others -= 1;
-		}
+	for (const bound of removedBounds.filter(isOwn)) {
+		lines.push(`no longer crosses: ${was.get(bound)}`);
 	}
 	if (others !== 0) {
-		lines.push(`${others > 0 ? "+" : ""}${others} map bound${Math.abs(others) > 1 ? "s" : ""} elsewhere, because the profiles' means over the game move`);
+		lines.push(otherMapChanges(others));
 	}
 	return lines;
+}
+
+function otherMapChanges(others) {
+	return `${others > 0 ? "+" : ""}${others} map bound${Math.abs(others) > 1 ? "s" : ""} elsewhere, because the profiles' means over the game move`;
 }
 
 const pair = result => `${Math.round(result.costly * 100)}/${Math.round(result.rewarding * 100)}`;

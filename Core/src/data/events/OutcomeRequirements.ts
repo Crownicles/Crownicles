@@ -247,10 +247,14 @@ function areStatRequirementsValid(
 		[req.armorLevel, playerActiveObjects.armor?.itemLevel ?? 0]
 	];
 	return rangeChecks.every(([range, value]) => isRangeValid(range, value))
+		&& areEquipmentRequirementsValid(req, playerActiveObjects)
 		&& (!req.energyPercent || isRangeValid(req.energyPercent, Math.floor(player.getRatioCumulativeEnergy(playerActiveObjects) * 100)))
 		&& isClassValid(req.validClassIds, player.class)
-		&& isPetOwnershipValid(req.hasPet, player)
-		&& isEnchantmentValid(req.enchantment, playerActiveObjects)
+		&& isPetOwnershipValid(req.hasPet, player);
+}
+
+function areEquipmentRequirementsValid(req: OutcomeRequirements, playerActiveObjects: PlayerActiveObjects): boolean {
+	return isEnchantmentValid(req.enchantment, playerActiveObjects)
 		&& (!req.weaponTags || req.weaponTags.some(tag => playerActiveObjects.weapon?.item.tags?.includes(tag)));
 }
 

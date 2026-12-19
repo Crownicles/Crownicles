@@ -65,6 +65,11 @@ type BigEventFightResult = {
 	fledAffectionId?: string;
 };
 
+type CompletedBigEventFight = {
+	pending: PendingBigEventFight;
+	fightResult: BigEventFightResult;
+};
+
 async function chooseBigEventDestinationUnderLock(
 	lockedPlayer: Locked<Player>,
 	pending: PendingBigEventFight,
@@ -109,11 +114,13 @@ async function creditOutcomeScoreUnderLock(lockedPlayer: Locked<Player>, score: 
 
 async function endBigEventFightUnderLock(
 	lockedPlayer: Locked<Player>,
-	pending: PendingBigEventFight,
-	fightResult: BigEventFightResult,
+	completed: CompletedBigEventFight,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
+	const {
+		pending, fightResult
+	} = completed;
 	const consequences = fightResult.won ? pending.fight.won : pending.fight.lost;
 	const result = await applyOutcomeFightConsequencesUnderLock(consequences, lockedPlayer, response);
 	const lostScore = await creditOutcomeScoreUnderLock(lockedPlayer, pending.score, response);
@@ -136,8 +143,7 @@ async function endBigEventFightUnderLock(
  */
 async function endBigEventFight(
 	player: Player,
-	pending: PendingBigEventFight,
-	fightResult: BigEventFightResult,
+	completed: CompletedBigEventFight,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
@@ -145,7 +151,7 @@ async function endBigEventFight(
 	try {
 		await withLockedEntities(
 			[Player.lockKey(player.id), PlayerMissionsInfo.lockKey(player.id)] as const,
-			([lockedPlayer]) => endBigEventFightUnderLock(lockedPlayer, pending, fightResult, context, response)
+			([lockedPlayer]) => endBigEventFightUnderLock(lockedPlayer, completed, context, response)
 		);
 	}
 	catch (e) {
@@ -184,9 +190,12 @@ export async function startBigEventFight(
 
 	const fleeingAffection = getEventFightFleeingAffection(player);
 	if (fleeingAffection) {
-		await endBigEventFight(player, pending, {
-			won: false,
-			fledAffectionId: fleeingAffection.id
+		await endBigEventFight(player, {
+			pending,
+			fightResult: {
+				won: false,
+				fledAffectionId: fleeingAffection.id
+			}
 		}, context, response);
 		return;
 	}
@@ -206,7 +215,10 @@ export async function startBigEventFight(
 	);
 	fight.setEndCallback(async (endedFight, endFightResponse) => {
 		const won = endedFight.isADraw() || endedFight.getWinnerFighter() instanceof PlayerFighter;
-		await endBigEventFight(await Players.getById(player.id), pending, { won }, context, endFightResponse);
+		await endBigEventFight(await Players.getById(player.id), {
+			pending,
+			fightResult: { won }
+		}, context, endFightResponse);
 	});
 	await fight.startFight(response);
 }

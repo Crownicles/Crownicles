@@ -3,6 +3,10 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { Player } from "../database/game/models/Player";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	bufferUntilCommit, scheduleAfterCommit
+} from "../../../../Lib/src/locks/scheduleAfterCommit";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import {
 	CommandRespawnErrorAlreadyAlive, CommandRespawnPacketRes
@@ -196,20 +200,23 @@ export async function respawnUnderLock(player: Locked<Player>, response: Crownic
 		return;
 	}
 	const cost = await getRespawnCost(player, new Date());
-	await payRespawnCostUnderLock(player, cost, response);
-	await restartTravelUnderLock(player);
-	const alteration = await reapplyLethalAlterationUnderLock(player, response);
-	await PlayerSmallEvents.removeSmallEventsOfPlayer(player.id);
+	await bufferUntilCommit(response, async packets => {
+		await payRespawnCostUnderLock(player, cost, packets);
+		await restartTravelUnderLock(player);
+		const alteration = await reapplyLethalAlterationUnderLock(player, packets);
+		await PlayerSmallEvents.removeSmallEventsOfPlayer(player.id);
+		packets.push(buildRespawnPacket(player, cost, alteration));
+	});
 
-	crowniclesInstance.logsDatabase.logRespawn(player.keycloakId, {
+	const { keycloakId } = player;
+	scheduleAfterCommit(() => crowniclesInstance.logsDatabase.logRespawn(keycloakId, {
 		lostScore: cost.lostScore,
 		repairBill: cost.repairBill,
 		paidMoney: cost.settlement.paid,
 		debtAdded: cost.settlement.debtAdded,
 		debtErased: cost.settlement.debtErased,
 		debt: cost.settlement.debt
-	}).then();
-	response.push(buildRespawnPacket(player, cost, alteration));
+	}), error => CrowniclesLogger.errorWithObj("Failed to log respawn", error));
 }
 
 /**

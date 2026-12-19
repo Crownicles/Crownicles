@@ -34,7 +34,10 @@ export function parsePendingTimeGainKey(key: string): OutcomeReference | null {
 		outcomeId,
 		...rest
 	] = key.split(KEY_SEPARATOR);
-	if (!possibilityId || !outcomeId || rest.length > 0 || !(/^\d+$/u).test(eventId)) {
+	if (rest.length > 0 || !(/^\d+$/u).test(eventId)) {
+		return null;
+	}
+	if (!possibilityId || !outcomeId) {
 		return null;
 	}
 	return {

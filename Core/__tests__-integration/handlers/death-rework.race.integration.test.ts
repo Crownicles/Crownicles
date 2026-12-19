@@ -3,7 +3,7 @@ import {
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
-	CoreTestEnvironment, loadProductionModule, pinInertDailyMission, runAllOrThrow, setupCoreForTests
+	CoreTestEnvironment, createNoopLogsDatabase, loadProductionModule, pinInertDailyMission, runAllOrThrow, setupCoreForTests
 } from "../_coreSetup";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
@@ -19,6 +19,7 @@ type NotaryModule = typeof import("../../src/core/report/ReportCityNotaryService
 type InventorySlotModule = typeof import("../../src/core/database/game/models/InventorySlot");
 type RecoveryNotificationsModule = typeof import("../../src/core/death/RecoveryNotifications");
 type PacketUtilsModule = typeof import("../../src/core/utils/PacketUtils");
+type PlayerLockModule = typeof import("../../src/core/utils/withLockedPlayerAndMissions");
 
 const N_CONCURRENT = 10;
 const RARE_WEAPON_ID = 1;
@@ -44,9 +45,13 @@ describe("death rework races", () => {
 	let inventorySlots: InventorySlotModule;
 	let recoveryNotifications: RecoveryNotificationsModule;
 	let packetUtils: PacketUtilsModule;
+	let playerLock: PlayerLockModule;
+	const logs: string[] = [];
 
 	beforeAll(async () => {
 		env = await setupCoreForTests("deathrework");
+		env.crownicles.setLogsDatabaseForTests(createNoopLogsDatabase(method => logs.push(method)));
+		playerLock = loadProductionModule<PlayerLockModule>("core/utils/withLockedPlayerAndMissions");
 		const models = env.crownicles.gameDatabase.sequelize.models;
 		Player = models.Player as ModelStatic<PlayerType>;
 		PlayerMissionsInfo = models.PlayerMissionsInfo as ModelStatic<PlayerMissionsInfoType>;
@@ -64,6 +69,7 @@ describe("death rework races", () => {
 	});
 
 	beforeEach(async () => {
+		logs.length = 0;
 		const sequelize = env.crownicles.gameDatabase.sequelize;
 		await sequelize.query("SET FOREIGN_KEY_CHECKS = 0");
 		try {
@@ -123,6 +129,7 @@ describe("death rework races", () => {
 		}));
 
 		expect(packetsNamed(responses, "CommandRespawnPacketRes")).toHaveLength(1);
+		expect(logs.filter(method => method === "logRespawn")).toHaveLength(1);
 		expect(packetsNamed(responses, "CommandRespawnErrorAlreadyAlive")).toHaveLength(N_CONCURRENT - 1);
 		const revived = await Player.findByPk(dead.id);
 		expect(revived?.money).toBe(START_MONEY - bill);
@@ -156,10 +163,47 @@ describe("death rework races", () => {
 			.filter(repaid => repaid > 0);
 		expect(repaidOf(indebtedResponses)).toEqual([600]);
 		expect(repaidOf(poorResponses)).toEqual([300]);
+		expect(logs.filter(method => method === "logDebtRepayment")).toHaveLength(2);
 		await indebted.reload();
 		await poor.reload();
 		expect([indebted.money, indebted.debt]).toEqual([400, 0]);
 		expect([poor.money, poor.debt]).toEqual([0, 700]);
+	});
+
+	it("drops respawn packets and log when the outer transaction rolls back", async () => {
+		const dead = await createPlayer({
+			money: START_MONEY, score: START_SCORE, level: 10, effectId: Effect.DEAD.id
+		});
+		await dead.update({ health: 0 });
+		await equip(dead.id);
+		const response: CrowniclesPacket[] = [];
+		await expect(playerLock.withLockedPlayerAndMissions(dead.id, async locked => {
+			await respawn.respawnUnderLock(locked, response);
+			expect(locked.isDead()).toBe(false);
+			throw new Error("Rollback respawn");
+		})).rejects.toThrow("Rollback respawn");
+
+		await dead.reload();
+		expect(dead.isDead()).toBe(true);
+		expect(dead.money).toBe(START_MONEY);
+		expect(dead.score).toBe(START_SCORE);
+		expect(response).toEqual([]);
+		expect(logs).not.toContain("logRespawn");
+	});
+
+	it("drops repayment packets and log when the outer transaction rolls back", async () => {
+		const debtor = await createPlayer({ money: 300, debt: 1000 });
+		const response: CrowniclesPacket[] = [];
+		await expect(playerLock.withLockedPlayerAndMissions(debtor.id, async locked => {
+			await notary.repayDebtUnderLock(locked, response);
+			expect(locked.debt).toBe(700);
+			throw new Error("Rollback repayment");
+		})).rejects.toThrow("Rollback repayment");
+
+		await debtor.reload();
+		expect([debtor.money, debtor.debt]).toEqual([300, 1000]);
+		expect(response).toEqual([]);
+		expect(logs).not.toContain("logDebtRepayment");
 	});
 
 	it(`tells a rested dead player once when ${N_CONCURRENT} notification loops run at once`, async () => {

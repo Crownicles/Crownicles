@@ -33,32 +33,40 @@ function writeJson(path, data, template = path) {
 	writeFileSync(path, stringifyJson(data, indent.includes("\t") ? "\t" : indent.length) + (raw.endsWith("\n") ? "\n" : ""));
 }
 
+function possibilityEntry(possibility) {
+	const fields = ["text", "outcomes", "fights", "timeGains"];
+	return ordered(fields.filter(key => key === "outcomes" || possibility[key]).map(key => [key, possibility[key]]));
+}
+
 /**
  * Entry of an event in Lang/fr/events.json
  * @param {any} out writer output
  * @returns {object}
  */
 function langEntry(out) {
-	const possibilities = ordered();
-	for (const [name, possibility] of entriesOf(out.possibilities)) {
-		const value = ordered();
-		if (possibility.text) {
-			setKey(value, "text", possibility.text);
-		}
-		setKey(value, "outcomes", possibility.outcomes);
-		if (possibility.fights) {
-			setKey(value, "fights", possibility.fights);
-		}
-		if (possibility.timeGains) {
-			setKey(value, "timeGains", possibility.timeGains);
-		}
-		setKey(possibilities, name, value);
-	}
+	const possibilities = ordered(entriesOf(out.possibilities).map(([name, possibility]) => [name, possibilityEntry(possibility)]));
 	return ordered([
 		["text", out.text],
 		...isObject(out.introVariants) ? [["introVariants", out.introVariants]] : [],
 		["possibilities", possibilities]
 	]);
+}
+
+function iconLines(items, indent) {
+	return items.map((item, i) => `${indent}\t${item}${i < items.length - 1 ? "," : ""}`);
+}
+
+function iconValue(value, indent) {
+	if (!isObject(value)) {
+		return `"${value}"`;
+	}
+	const ends = Object.entries(value).sort(([a], [b]) => Number(a) - Number(b))
+		.map(([outcome, emoji]) => `${outcome}: "${emoji}"`);
+	// The repository's lint wants a short single-property object on one line
+	if (ends.length === 1) {
+		return `{ ${ends[0]} }`;
+	}
+	return ["{", ...iconLines(ends, indent), `${indent}}`].join("\n");
 }
 
 /**
@@ -69,30 +77,9 @@ function langEntry(out) {
  * @returns {string[]} lines
  */
 function iconsBlock(eventId, icons, indent = "\t\t") {
-	const lines = [`${indent}${eventId}: {`];
-	const items = Object.entries(icons).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-	items.forEach(([name, value], i) => {
-		const comma = i < items.length - 1 ? "," : "";
-		const ends = isObject(value) ? Object.entries(value) : null;
-		if (ends?.length === 1) {
-			// The repository's lint wants a short single-property object on one line
-			const [[outcome, emoji]] = ends;
-			lines.push(`${indent}\t${name}: { ${outcome}: "${emoji}" }${comma}`);
-		}
-		else if (ends) {
-			lines.push(`${indent}\t${name}: {`);
-			ends.sort(([a], [b]) => Number(a) - Number(b));
-			ends.forEach(([outcome, emoji], j) => {
-				lines.push(`${indent}\t\t${outcome}: "${emoji}"${j < ends.length - 1 ? "," : ""}`);
-			});
-			lines.push(`${indent}\t}${comma}`);
-		}
-		else {
-			lines.push(`${indent}\t${name}: "${value}"${comma}`);
-		}
-	});
-	lines.push(`${indent}}`);
-	return lines;
+	const items = Object.keys(icons).sort()
+		.map(name => `${name}: ${iconValue(icons[name], `${indent}\t`)}`);
+	return [`${indent}${eventId}: {`, ...iconLines(items, indent), `${indent}}`];
 }
 
 /**
@@ -220,6 +207,13 @@ function dropRemovedIcons(icons, possibilities) {
 	return kept;
 }
 
+function unreviewedOutputs(outDirectory, reviewed) {
+	return readdirSync(outDirectory).filter(file => !file.startsWith(".") && file.endsWith(".json"))
+		.map(file => file.slice(0, -".json".length))
+		.filter(id => !reviewed.has(id))
+		.sort();
+}
+
 /**
  * @param {string[]} argv
  * @returns {number} exit code
@@ -237,12 +231,7 @@ function main(argv) {
 		console.error(`reviewed by the owner, not rewritten: ${frozen.join(", ")} (--allow-reviewed only on his explicit request)`);
 		return 1;
 	}
-	const ids = positionals.length > 0
-		? positionals
-		: readdirSync(outDirectory).filter(file => !file.startsWith(".") && file.endsWith(".json"))
-			.map(file => file.slice(0, -".json".length))
-			.filter(id => !reviewed.has(id))
-			.sort();
+	const ids = positionals.length > 0 ? positionals : unreviewedOutputs(outDirectory, reviewed);
 	const langPath = join(REPO_ROOT, "Lang/fr/events.json");
 	const lang = readJson(langPath);
 	for (const eventId of ids) {

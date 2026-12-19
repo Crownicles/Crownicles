@@ -36,12 +36,7 @@ function stringRepr(value) {
 	return quote + escaped.replaceAll(quote, `\\${quote}`) + quote;
 }
 
-/**
- * Python's repr() of a JSON value (sets are JS Sets)
- * @param {unknown} value
- * @returns {string}
- */
-export function pyRepr(value) {
+function scalarRepr(value) {
 	if (value === null || value === undefined) {
 		return "None";
 	}
@@ -51,6 +46,15 @@ export function pyRepr(value) {
 	if (typeof value === "string") {
 		return stringRepr(value);
 	}
+	return String(value);
+}
+
+/**
+ * Python's repr() of a JSON value (sets are JS Sets)
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function pyRepr(value) {
 	if (value instanceof Set) {
 		return value.size === 0 ? "set()" : `{${[...value].map(pyRepr).join(", ")}}`;
 	}
@@ -61,7 +65,7 @@ export function pyRepr(value) {
 		return `{${entriesOf(value).map(([key, child]) => `${pyRepr(key)}: ${pyRepr(child)}`)
 			.join(", ")}}`;
 	}
-	return String(value);
+	return scalarRepr(value);
 }
 
 /**

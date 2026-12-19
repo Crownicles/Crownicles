@@ -115,29 +115,31 @@ function pickMaterialsForEveryFilter(owned: OutcomeMaterialChange[], filters: Ou
 		if (pickedForFilter.length === 0) {
 			return [];
 		}
-		for (const material of pickedForFilter) {
-			const left = remaining.find(m => m.materialId === material.materialId);
-			if (left) {
-				left.quantity -= material.quantity;
-			}
-			picked.push(material);
-		}
+		deductPickedMaterials(remaining, pickedForFilter);
+		picked.push(...pickedForFilter);
 	}
 	return picked;
 }
 
-/**
- * Consume the player's materials matching the filters
- * @returns the consumed materials as negative changes, or an empty list when nothing was consumed
- */
-async function consumeOutcomeMaterials(toConsume: OutcomeMaterialConsumption, player: Player): Promise<OutcomeMaterialChange[]> {
+function deductPickedMaterials(remaining: OutcomeMaterialChange[], picked: OutcomeMaterialChange[]): void {
+	for (const material of picked) {
+		const left = remaining.find(m => m.materialId === material.materialId);
+		if (left) {
+			left.quantity -= material.quantity;
+		}
+	}
+}
+
+export class InsufficientOutcomeMaterialsError extends Error {}
+
+export async function consumeOutcomeMaterials(toConsume: OutcomeMaterialConsumption, player: Player): Promise<OutcomeMaterialChange[]> {
 	const owned = (await Materials.getPlayerMaterials(player.id)).map(m => ({
 		materialId: m.materialId,
 		quantity: m.quantity
 	}));
 	const picked = pickMaterialsForEveryFilter(owned, getMaterialQuantities(toConsume));
 	if (picked.length === 0 || !await Materials.consumeMaterials(player.id, picked)) {
-		return [];
+		throw new InsufficientOutcomeMaterialsError("no longer owns the materials required by the outcome");
 	}
 	return picked.map(m => ({
 		materialId: m.materialId,
@@ -149,7 +151,7 @@ async function consumeOutcomeMaterials(toConsume: OutcomeMaterialConsumption, pl
  * Give the player one random material matching the filters
  * @returns the given material, or an empty list when no material matches the filters
  */
-async function giveOutcomeMaterials(toGive: OutcomeMaterialQuantity, player: Player, response: CrowniclesPacket[]): Promise<OutcomeMaterialChange[]> {
+export async function giveOutcomeMaterials(toGive: OutcomeMaterialQuantity, player: Player, response: CrowniclesPacket[]): Promise<OutcomeMaterialChange[]> {
 	const candidates = MaterialDataController.instance.getAllMaterials()
 		.filter(material => isMaterialMatching(parseInt(material.id, 10), toGive));
 	if (candidates.length === 0) {
@@ -162,20 +164,4 @@ async function giveOutcomeMaterials(toGive: OutcomeMaterialQuantity, player: Pla
 	await Materials.giveMaterial(player.id, given.materialId, given.quantity);
 	await updateCollectMaterialsMission(player, response, [given]);
 	return [given];
-}
-
-/**
- * Apply the material consumption then the material reward of an outcome
- * @returns every material change, consumed ones being negative
- */
-export async function applyOutcomeMaterials(
-	materials: {
-		consume?: OutcomeMaterialConsumption; give?: OutcomeMaterialQuantity;
-	},
-	player: Player,
-	response: CrowniclesPacket[]
-): Promise<OutcomeMaterialChange[]> {
-	const consumed = materials.consume ? await consumeOutcomeMaterials(materials.consume, player) : [];
-	const given = materials.give ? await giveOutcomeMaterials(materials.give, player, response) : [];
-	return [...consumed, ...given];
 }

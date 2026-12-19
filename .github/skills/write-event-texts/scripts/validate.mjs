@@ -185,11 +185,15 @@ function checkOutcomeMaterials(report, path, x, materials) {
 		// Only consumeMaterials may list several filters (wood and metal, for instance)
 		const filters = field === "consumeMaterials" && Array.isArray(x[field]) ? x[field] : [x[field]];
 		for (const filter of filters) {
-			checkMaterialFilter(report, `${path}.${field}`, filter, materials);
-			if (!isPositiveQuantity(get(filter, "quantity"))) {
-				report.errors.push(`${path}.${field}: quantity must be a positive integer`);
-			}
+			checkMaterialTransfer(report, `${path}.${field}`, filter, materials);
 		}
+	}
+}
+
+function checkMaterialTransfer(report, path, filter, materials) {
+	checkMaterialFilter(report, path, filter, materials);
+	if (!isPositiveQuantity(get(filter, "quantity"))) {
+		report.errors.push(`${path}: quantity must be a positive integer`);
 	}
 }
 
@@ -301,17 +305,22 @@ function checkRequirementReferences(report, path, req, game) {
 function checkTraceReferences(report, path, req, game) {
 	for (const key of ["traces", "excludedTraces"]) {
 		for (const trace of get(req, key, [])) {
-			const { eventId, introVariant } = isObject(trace) ? trace : {};
-			if (!Number.isInteger(eventId) || typeof introVariant !== "string" || keysOf(trace).length !== 2) {
-				report.errors.push(`${path}: ${key} lists { eventId, introVariant } objects`);
-			}
-			else if (eventId === Number(need(game.inp, "eventId"))) {
-				report.errors.push(`${path}: ${key} reads the trace of the event itself, use introVariant or excludedIntroVariants`);
-			}
-			else if (!game.eventTraces.get(eventId)?.has(introVariant)) {
-				report.errors.push(`${path}: ${key}: no outcome of the event ${eventId} leaves the intro variant ${pyStr(introVariant)}`);
-			}
+			checkTrace(report, `${path}: ${key}`, trace, game);
 		}
+	}
+}
+
+function checkTrace(report, path, trace, game) {
+	const { eventId, introVariant } = isObject(trace) ? trace : {};
+	const validFields = Number.isInteger(eventId) && typeof introVariant === "string";
+	if (!validFields || keysOf(trace).length !== 2) {
+		report.errors.push(`${path} lists { eventId, introVariant } objects`);
+	}
+	else if (eventId === Number(need(game.inp, "eventId"))) {
+		report.errors.push(`${path} reads the trace of the event itself, use introVariant or excludedIntroVariants`);
+	}
+	else if (!game.eventTraces.get(eventId)?.has(introVariant)) {
+		report.errors.push(`${path}: no outcome of the event ${eventId} leaves the intro variant ${pyStr(introVariant)}`);
 	}
 }
 
@@ -376,10 +385,14 @@ function checkOutcomeTravel(report, path, x, context) {
 		report.errors.push(`${path}: no neighbour of type ${pyStr(destinations)}`);
 	}
 	// Only a destination drawn among map types can leave the previous map out: a forced link or a U-turn goes where it says
-	if (Object.hasOwn(x, "avoidPreviousMap")
-		&& (x.avoidPreviousMap !== true || !truthy(destinations) || get(x, "goBackToPreviousMap") === true || Object.hasOwn(x, "mapLink"))) {
+	if (Object.hasOwn(x, "avoidPreviousMap") && !canAvoidPreviousMap(x, destinations)) {
 		report.errors.push(`${path}: avoidPreviousMap must be true and go with mapTypesDestination, without goBackToPreviousMap or mapLink`);
 	}
+}
+
+function canAvoidPreviousMap(x, destinations) {
+	const fixedDestination = get(x, "goBackToPreviousMap") === true || Object.hasOwn(x, "mapLink");
+	return x.avoidPreviousMap === true && truthy(destinations) && !fixedDestination;
 }
 
 /**
@@ -398,17 +411,23 @@ function checkOutcome(report, path, x, context) {
 		report.errors.push(`${path}: useBed must be true and go with the sleeping effect (the player sleeps in a bed)`);
 	}
 	const req = getOrEmpty(x, "requirements");
-	// Without room for it, the given pet would be lost
-	const canTakePet = get(req, "hasPet", null) === false || get(getOrEmpty(x, "condition"), "canAcceptPet", false) === true || context.acceptsPet === true;
-	if ((truthy(get(x, "givePet")) || truthy(get(x, "randomPet"))) && !canTakePet) {
-		report.errors.push(`${path}: gives a pet without "hasPet": false (or the canAcceptPet condition): a player who already has one would lose it`);
-	}
+	checkPetGift(report, path, x, context.acceptsPet);
 	if (truthy(req)) {
 		checkRequirementShapes(report, path, req);
 		checkRequirementReferences(report, path, req, context);
 		checkPriceCovered(report, path, x, req);
 	}
 	return isConditional(x);
+}
+
+function checkPetGift(report, path, x, acceptsPet) {
+	if (!truthy(get(x, "givePet")) && !truthy(get(x, "randomPet"))) {
+		return;
+	}
+	const hasRoom = get(getOrEmpty(x, "requirements"), "hasPet") === false || get(getOrEmpty(x, "condition"), "canAcceptPet") === true;
+	if (!hasRoom && acceptsPet !== true) {
+		report.errors.push(`${path}: gives a pet without "hasPet": false (or the canAcceptPet condition): a player who already has one would lose it`);
+	}
 }
 
 // Up to this amount, a money requirement describes a nearly empty purse: below it, a minimum only covers the price
@@ -424,7 +443,7 @@ const NEARLY_EMPTY_PURSE = 5000;
 function checkPriceCovered(report, path, x, req) {
 	const minimum = get(getOrEmpty(req, "money"), "min");
 	const paid = -get(x, "money", 0);
-	if (minimum !== null && paid > 0 && minimum <= NEARLY_EMPTY_PURSE && minimum <= 2 * paid) {
+	if (minimum !== null && paid > 0 && minimum <= Math.min(NEARLY_EMPTY_PURSE, 2 * paid)) {
 		report.warnings.push(`${path}: the money min ${minimum} only covers the price, the game never takes the money below zero: remove it (a money requirement describes a purse, nearly empty or rich)`);
 	}
 }
@@ -444,10 +463,9 @@ function isConditional(x) {
  * @param {Report} report
  * @param {string} path
  * @param {any} x outcome data
- * @param {any} texts the won and lost texts of the outcome (possibility.fights.<outcome>)
- * @param {Set<string>} monsters
+ * @param {{texts: any, monsters: Set<string>}} context
  */
-function checkOutcomeFight(report, path, x, texts, monsters) {
+function checkOutcomeFight(report, path, x, { texts, monsters }) {
 	const fight = get(x, "fight");
 	if (fight === null) {
 		if (texts !== null) {
@@ -455,6 +473,16 @@ function checkOutcomeFight(report, path, x, texts, monsters) {
 		}
 		return;
 	}
+	checkFightData(report, path, fight, monsters);
+	if (!(get(get(getOrEmpty(x, "requirements"), "energyPercent", {}), "min", 0) >= 1)) {
+		report.errors.push(`${path}: a fight needs requirements.energyPercent.min (a player without energy cannot fight)`);
+	}
+	if (typeof get(texts ?? {}, "won") !== "string" || typeof get(texts ?? {}, "lost") !== "string") {
+		report.errors.push(`${path}: a fight needs the texts fights.<outcome>.won and .lost`);
+	}
+}
+
+function checkFightData(report, path, fight, monsters) {
 	if (!monsters.has(get(fight, "monster"))) {
 		report.errors.push(`${path}: unknown monster ${pyStr(get(fight, "monster"))}`);
 	}
@@ -465,12 +493,6 @@ function checkOutcomeFight(report, path, x, texts, monsters) {
 		if (!FIGHT_CONSEQUENCE_KEYS.has(key)) {
 			report.errors.push(`${path}: unknown fight consequence ${key}`);
 		}
-	}
-	if (!(get(get(getOrEmpty(x, "requirements"), "energyPercent", {}), "min", 0) >= 1)) {
-		report.errors.push(`${path}: a fight needs requirements.energyPercent.min (a player without energy cannot fight)`);
-	}
-	if (typeof get(texts ?? {}, "won") !== "string" || typeof get(texts ?? {}, "lost") !== "string") {
-		report.errors.push(`${path}: a fight needs the texts fights.<outcome>.won and .lost`);
 	}
 }
 
@@ -485,10 +507,9 @@ const KEYS_DELAYING_THE_TRIP = ["fight", "forceStayInCity", "effect", "lostTime"
  * @param {Report} report
  * @param {string} path
  * @param {any} x outcome data
- * @param {any} text the text of the small event (possibility.timeGains.<outcome>)
- * @param {Record<string, {type: string, minutes: number}[]>} places neighbours of each place of the event
+ * @param {{text: any, places: Record<string, {type: string, minutes: number}[]>}} context
  */
-function checkOutcomeTimeGain(report, path, x, text, places) {
+function checkOutcomeTimeGain(report, path, x, { text, places }) {
 	const timeGain = get(x, "timeGain");
 	if (timeGain === null) {
 		if (text !== null) {
@@ -499,6 +520,14 @@ function checkOutcomeTimeGain(report, path, x, text, places) {
 	if (!Number.isInteger(timeGain) || timeGain < 1) {
 		report.errors.push(`${path}: timeGain must be a positive number of minutes`);
 	}
+	checkTimeGainTrip(report, path, x, places);
+	if (typeof text !== "string") {
+		report.errors.push(`${path}: a time gain needs the text timeGains.<outcome>, told by a small event at the first report of the trip`);
+	}
+}
+
+function checkTimeGainTrip(report, path, x, places) {
+	const timeGain = x.timeGain;
 	if (!truthy(get(x, "mapTypesDestination")) && !Object.hasOwn(x, "mapLink")) {
 		report.errors.push(`${path}: a time gain needs a forced destination (mapTypesDestination or mapLink), so that the trip starts right after the outcome`);
 	}
@@ -510,9 +539,6 @@ function checkOutcomeTimeGain(report, path, x, text, places) {
 	const trips = Object.values(places).flatMap(neighbours => neighbours.filter(neighbour => types.includes(neighbour.type)).map(neighbour => neighbour.minutes));
 	if (trips.length > 0 && timeGain > Math.min(...trips) * TIME_GAIN_MAX_TRIP_SHARE) {
 		report.errors.push(`${path}: timeGain ${timeGain} min, more than half of the shortest trip it can start (${Math.min(...trips)} min): the player walks part of the way`);
-	}
-	if (typeof text !== "string") {
-		report.errors.push(`${path}: a time gain needs the text timeGains.<outcome>, told by a small event at the first report of the trip`);
 	}
 }
 
@@ -848,35 +874,24 @@ function checkData(report, inp, out, game) {
 	const context = {
 		inp, neighbourTypes: new Set(need(inp, "neighbours").map(neighbour => need(neighbour, "type"))), ...game
 	};
+	const places = placesOf(inp);
 	const counts = { total: 0, conditional: 0 };
 	const leftVariants = new Set(entriesOf(dp).flatMap(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).map(([, x]) => get(x, "introVariant")))
 		.filter(variant => typeof variant === "string"));
 	for (const [name, possibility] of entriesOf(dp)) {
 		const outs = get(possibility, "outcomes", {});
-		checkOutcomeIds(report, name, keysOf(outs), get(get(tp, name, {}), "outcomes", {}));
-		const fightTexts = get(get(tp, name, {}), "fights", {});
+		const texts = get(tp, name, {});
+		checkOutcomeIds(report, name, keysOf(outs), get(texts, "outcomes", {}));
+		const condition = getOrEmpty(possibility, "condition");
+		const outcomeContext = { ...context, acceptsPet: get(condition, "canAcceptPet", false) === true };
 		for (const [outcome, x] of entriesOf(outs)) {
 			counts.total++;
-			const acceptsPet = get(getOrEmpty(possibility, "condition"), "canAcceptPet", false) === true;
-			counts.conditional += checkOutcome(report, `data.${name}.${outcome}`, x, { ...context, acceptsPet }) ? 1 : 0;
-			checkOutcomeFight(report, `data.${name}.${outcome}`, x, get(fightTexts, outcome), game.monsters);
-			checkOutcomeTimeGain(report, `data.${name}.${outcome}`, x, get(get(get(tp, name, {}), "timeGains", {}), outcome), placesOf(inp));
+			const path = `data.${name}.${outcome}`;
+			counts.conditional += checkOutcome(report, path, x, outcomeContext) ? 1 : 0;
+			checkOutcomeFight(report, path, x, { texts: get(get(texts, "fights", {}), outcome), monsters: game.monsters });
+			checkOutcomeTimeGain(report, path, x, { text: get(get(texts, "timeGains", {}), outcome), places });
 		}
-		const unconditional = entriesOf(outs).filter(([, x]) => !isConditional(x)).length;
-		if (unconditional > MAX_UNCONDITIONAL_OUTCOMES) {
-			report.warnings.push(`${name}: ${unconditional} outcomes without condition (at most ${MAX_UNCONDITIONAL_OUTCOMES})`);
-		}
-		const condition = getOrEmpty(possibility, "condition");
-		checkPossibilityCondition(report, name, condition);
-		const coverageError = checkCoverage(name, entriesOf(outs).map(([, x]) => x), game.pets, placesOf(inp), { condition, leftVariants: [...leftVariants] });
-		if (coverageError) {
-			report.errors.push(coverageError);
-		}
-		// The player picks every possibility but end, where the free character makes the scene vary on its own
-		const monotony = name === "end" ? null : checkMonotony(name, entriesOf(outs), game.pets, condition);
-		if (monotony) {
-			report.warnings.push(monotony);
-		}
+		checkPossibilityCoverage(report, name, entriesOf(outs), { pets: game.pets, places, condition, leftVariants });
 	}
 	checkTierVariety(report, dp);
 	checkAmplitude(report, dp);
@@ -891,6 +906,24 @@ function checkData(report, inp, out, game) {
 		report.warnings.push(`${fightingChoices.length} choices lead to a fight (at most 1 per event)`);
 	}
 	return counts;
+}
+
+function checkPossibilityCoverage(report, name, entries, { pets, places, condition, leftVariants }) {
+	const outcomes = entries.map(([, x]) => x);
+	const unconditional = outcomes.filter(x => !isConditional(x)).length;
+	if (unconditional > MAX_UNCONDITIONAL_OUTCOMES) {
+		report.warnings.push(`${name}: ${unconditional} outcomes without condition (at most ${MAX_UNCONDITIONAL_OUTCOMES})`);
+	}
+	checkPossibilityCondition(report, name, condition);
+	const coverageError = checkCoverage(name, outcomes, pets, { places, condition, leftVariants: [...leftVariants] });
+	if (coverageError) {
+		report.errors.push(coverageError);
+	}
+	// The player picks every possibility but end, where the free character makes the scene vary on its own
+	const monotony = name === "end" ? null : checkMonotony(name, entries, pets, condition);
+	if (monotony) {
+		report.warnings.push(monotony);
+	}
 }
 
 /**
@@ -932,6 +965,74 @@ function closingRequirements(req) {
 	];
 }
 
+function eventOutcomes(possibilities) {
+	return entriesOf(possibilities).flatMap(([name, possibility]) => entriesOf(get(possibility, "outcomes", {}))
+		.map(([outcome, x]) => ({ name, outcome, x, req: getOrEmpty(x, "requirements") })));
+}
+
+function collectIntroVariants(report, outcomes) {
+	const left = new Set();
+	for (const { name, outcome, x } of outcomes) {
+		if (!Object.hasOwn(x, "introVariant")) {
+			continue;
+		}
+		if (typeof x.introVariant !== "string" || !/^[a-z][A-Za-z0-9]*$/u.test(x.introVariant)) {
+			report.errors.push(`data.${name}.${outcome}: introVariant must be a camelCase key`);
+			continue;
+		}
+		left.add(x.introVariant);
+	}
+	return left;
+}
+
+function checkTraceAge(report, out, outcomes) {
+	// A trace lasts until an outcome removes it, maybe many visits later: its texts do not tie it to the previous visit
+	for (const [variant, text] of entriesOf(get(out, "introVariants", {}))) {
+		if (AGEING_WORDS.test(text)) {
+			report.warnings.push(`introVariants.${variant}: ${pyStr(text.match(AGEING_WORDS)[0])}: the trace lasts until an outcome removes it, maybe many visits later; describe it so that it stays true`);
+		}
+	}
+	const possibilities = get(out, "possibilities", {});
+	for (const { name, outcome, req } of outcomes) {
+		if (get(req, "introVariant") === null && get(req, "traces") === null) {
+			continue;
+		}
+		const text = get(get(get(possibilities, name, {}), "outcomes", {}), outcome, "");
+		if (AGEING_WORDS.test(text)) {
+			report.warnings.push(`${name}.outcomes.${outcome}: ${pyStr(text.match(AGEING_WORDS)[0])}: the trace may come from many visits ago`);
+		}
+	}
+}
+
+function checkVariantKeys(report, left, texts) {
+	for (const variant of difference(left, texts)) {
+		report.errors.push(`introVariants.${variant}: missing text for the intro variant an outcome leaves`);
+	}
+	for (const variant of difference(texts, left)) {
+		report.errors.push(`introVariants.${variant}: no outcome leaves this intro variant`);
+	}
+}
+
+function collectVariantRemovers(report, outcomes, left) {
+	const removers = new Map();
+	for (const { name, outcome, x, req } of outcomes) {
+		const path = `${name}.${outcome}`;
+		const named = [get(req, "introVariant"), ...get(req, "excludedIntroVariants", [])];
+		for (const variant of named.filter(key => key !== null && !left.has(key))) {
+			report.errors.push(`data.${path}: names the intro variant ${pyStr(variant)}, which no outcome of the event leaves`);
+		}
+		if (!Object.hasOwn(x, "removeIntroVariant")) {
+			continue;
+		}
+		if (x.removeIntroVariant !== true || get(req, "introVariant") === null) {
+			report.errors.push(`data.${path}: removeIntroVariant must be true, on an outcome that requires the intro variant it removes`);
+			continue;
+		}
+		removers.set(req.introVariant, [...removers.get(req.introVariant) ?? [], { path, closing: closingRequirements(req) }]);
+	}
+	return removers;
+}
+
 /**
  * Check that every intro variant left by an outcome has its text and an outcome that removes it, and that every variant text is left by an outcome
  * @param {Report} report
@@ -939,60 +1040,11 @@ function closingRequirements(req) {
  * @param {object} dp possibilities of the data
  */
 function checkIntroVariants(report, out, dp) {
-	const left = new Set();
-	for (const [name, possibility] of entriesOf(dp)) {
-		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
-			if (!Object.hasOwn(x, "introVariant")) {
-				continue;
-			}
-			if (typeof x.introVariant !== "string" || !/^[a-z][A-Za-z0-9]*$/u.test(x.introVariant)) {
-				report.errors.push(`data.${name}.${outcome}: introVariant must be a camelCase key`);
-				continue;
-			}
-			left.add(x.introVariant);
-		}
-	}
-	const texts = new Set(keysOf(get(out, "introVariants", {})));
-	// A trace lasts until an outcome removes it, maybe many visits later: its texts do not tie it to the previous visit
-	for (const [variant, text] of entriesOf(get(out, "introVariants", {}))) {
-		if (AGEING_WORDS.test(text)) {
-			report.warnings.push(`introVariants.${variant}: ${pyStr(text.match(AGEING_WORDS)[0])}: the trace lasts until an outcome removes it, maybe many visits later; describe it so that it stays true`);
-		}
-	}
-	for (const [name, possibility] of entriesOf(dp)) {
-		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
-			const text = get(get(get(get(out, "possibilities", {}), name, {}), "outcomes", {}), outcome, "");
-			const req = getOrEmpty(x, "requirements");
-			// A trace, of the event or of another one, may come from many visits ago
-			if ((get(req, "introVariant") !== null || get(req, "traces") !== null) && AGEING_WORDS.test(text)) {
-				report.warnings.push(`${name}.outcomes.${outcome}: ${pyStr(text.match(AGEING_WORDS)[0])}: the trace may come from many visits ago`);
-			}
-		}
-	}
-	for (const variant of difference(left, texts)) {
-		report.errors.push(`introVariants.${variant}: missing text for the intro variant an outcome leaves`);
-	}
-	for (const variant of difference(texts, left)) {
-		report.errors.push(`introVariants.${variant}: no outcome leaves this intro variant`);
-	}
-	const removers = new Map();
-	for (const [name, possibility] of entriesOf(dp)) {
-		for (const [outcome, x] of entriesOf(get(possibility, "outcomes", {}))) {
-			const req = getOrEmpty(x, "requirements");
-			const named = [get(req, "introVariant"), ...get(req, "excludedIntroVariants", [])].filter(variant => variant !== null);
-			for (const variant of named.filter(namedVariant => !left.has(namedVariant))) {
-				report.errors.push(`data.${name}.${outcome}: names the intro variant ${pyStr(variant)}, which no outcome of the event leaves`);
-			}
-			if (!Object.hasOwn(x, "removeIntroVariant")) {
-				continue;
-			}
-			if (x.removeIntroVariant !== true || get(req, "introVariant") === null) {
-				report.errors.push(`data.${name}.${outcome}: removeIntroVariant must be true, on an outcome that requires the intro variant it removes`);
-				continue;
-			}
-			removers.set(req.introVariant, [...removers.get(req.introVariant) ?? [], { path: `${name}.${outcome}`, closing: closingRequirements(req) }]);
-		}
-	}
+	const outcomes = eventOutcomes(dp);
+	const left = collectIntroVariants(report, outcomes);
+	checkTraceAge(report, out, outcomes);
+	checkVariantKeys(report, left, new Set(keysOf(get(out, "introVariants", {}))));
+	const removers = collectVariantRemovers(report, outcomes, left);
 	for (const variant of left) {
 		if (!removers.has(variant)) {
 			report.errors.push(`introVariants.${variant}: no outcome removes this trace, it would stay forever: add one that shows how it disappears (removeIntroVariant)`);
@@ -1014,12 +1066,9 @@ const DRAFT_IDEA_KEYS = ["validPetTypeIds", "petTags", "validClassIds", "badges"
  */
 function ideaValues(possibilities) {
 	const values = new Set();
-	for (const [, possibility] of entriesOf(possibilities)) {
-		for (const [, x] of entriesOf(get(possibility, "outcomes", {}))) {
-			const req = getOrEmpty(x, "requirements");
-			for (const key of DRAFT_IDEA_KEYS) {
-				get(req, key, []).forEach(value => values.add(`${key} ${value}`));
-			}
+	for (const { req } of eventOutcomes(possibilities)) {
+		for (const key of DRAFT_IDEA_KEYS) {
+			get(req, key, []).forEach(value => values.add(`${key} ${value}`));
 		}
 	}
 	return values;
@@ -1097,21 +1146,19 @@ function checkEndIcons(report, icons, tp, origPossibilities) {
  * Run the checks of an event
  * @param {any} inp workshop input
  * @param {any} out writer output
- * @param {Map<number, {rarity: number}>} pets
- * @param {Map<string, unknown>} materials
- * @param {Map<number, Set<string>>} eventTraces the traces each event leaves
+ * @param {{pets: Map<number, {rarity: number}>, materials: Map<string, unknown>, eventTraces: Map<number, Set<string>>}} game
  * @returns {{errors: string[], warnings: string[], total: number, conditional: number}}
  */
-function validate(inp, out, pets, materials, eventTraces) {
+function validate(inp, out, game) {
 	const orig = need(inp, "original");
 	const origPossibilities = need(orig, "possibilities");
 	const report = { errors: [], warnings: [] };
 	checkTexts(report, out, orig);
 	const counts = checkData(report, inp, out, {
-		pets, materials, weaponTags: loadWeaponTags(), eventBadges: loadEventBadges(), monsters: loadMonsters(), eventTraces
+		...game, weaponTags: loadWeaponTags(), eventBadges: loadEventBadges(), monsters: loadMonsters()
 	});
-	checkConsistency(report, out, pets);
-	checkDraftIdeas(report, inp, out, pets);
+	checkConsistency(report, out, game.pets);
+	checkDraftIdeas(report, inp, out, game.pets);
 	checkCharacterPlaces(report, out);
 	checkOutcomeCounts(report, counts, origPossibilities);
 	const icons = getOrEmpty(out, "icons");
@@ -1161,7 +1208,7 @@ function main(argv) {
 	const out = readJson(join(work, "out", `${eventId}.json`));
 	const {
 		errors, warnings, total, conditional
-	} = validate(inp, out, loadPets(), loadMaterials(), loadEventTraces(work));
+	} = validate(inp, out, { pets: loadPets(), materials: loadMaterials(), eventTraces: loadEventTraces(work) });
 	console.log(`${total} outcomes, ${conditional} conditional`);
 	console.log([errors.length > 0 ? "ERRORS:" : "OK, no error", ...errors].join("\n  "));
 	console.log([warnings.length > 0 ? "WARNINGS:" : "no warning", ...warnings].join("\n  "));

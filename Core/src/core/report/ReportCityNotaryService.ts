@@ -27,6 +27,9 @@ import {
 	Locked, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import {
+	bufferUntilCommit, scheduleAfterCommit
+} from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { UniqueConstraintError } from "sequelize";
 import { crowniclesInstance } from "../../app";
 import { MissionsController } from "../missions/MissionsController";
@@ -299,22 +302,27 @@ export function buildNotaryDebtData(player: Player): ReactionCollectorCityData["
  */
 export async function repayDebtUnderLock(player: Locked<Player>, response: CrowniclesPacket[]): Promise<void> {
 	const repaid = Math.min(player.money, player.debt);
-	if (repaid > 0) {
-		await player.addMoney({
-			amount: -repaid,
-			response,
-			reason: NumberChangeReason.DEBT_REPAYMENT,
-			ignoreBlessing: true
-		});
-		player.debt -= repaid;
-		await player.save();
-		crowniclesInstance.logsDatabase.logDebtRepayment(player.keycloakId, repaid, player.debt)
-			.then();
-	}
-	response.push(makePacket(CommandReportNotaryDebtRepaidRes, {
-		repaid,
-		debt: player.debt
-	}));
+	await bufferUntilCommit(response, async packets => {
+		if (repaid > 0) {
+			await player.addMoney({
+				amount: -repaid,
+				response: packets,
+				reason: NumberChangeReason.DEBT_REPAYMENT,
+				ignoreBlessing: true
+			});
+			player.debt -= repaid;
+			await player.save();
+			const {
+				keycloakId, debt
+			} = player;
+			scheduleAfterCommit(() => crowniclesInstance.logsDatabase.logDebtRepayment(keycloakId, repaid, debt),
+				error => CrowniclesLogger.errorWithObj("Failed to log debt repayment", error));
+		}
+		packets.push(makePacket(CommandReportNotaryDebtRepaidRes, {
+			repaid,
+			debt: player.debt
+		}));
+	});
 }
 
 /**

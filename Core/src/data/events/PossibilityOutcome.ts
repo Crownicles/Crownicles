@@ -28,7 +28,7 @@ import {
 } from "../../../../Lib/src/utils/TimeUtils";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import {
-	applyOutcomeMaterials, OutcomeMaterialConsumption, OutcomeMaterialQuantity
+	consumeOutcomeMaterials, giveOutcomeMaterials, OutcomeMaterialConsumption, OutcomeMaterialQuantity
 } from "./OutcomeMaterials";
 import {
 	isOutcomeValidForPlayer, OutcomeRequirements
@@ -341,7 +341,8 @@ export function getMapTypesDestinationLinks(outcome: PossibilityOutcome, player:
 	const links = findMapTypesDestinationLinks(outcome, player, excludesPreviousMap);
 
 	// Like the destination menu, an outcome that leaves the previous map out by default goes back there from a dead end
-	if (links.length === 0 && excludesPreviousMap && outcome.avoidPreviousMap !== true) {
+	const allowReturnFromDeadEnd = excludesPreviousMap && outcome.avoidPreviousMap !== true;
+	if (links.length === 0 && allowReturnFromDeadEnd) {
 		return findMapTypesDestinationLinks(outcome, player, false);
 	}
 	return links;
@@ -443,6 +444,11 @@ export type AppliedOutcome = {
  * @param response
  */
 export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, player: Locked<Player>, context: PacketContext, response: CrowniclesPacket[]): Promise<AppliedOutcome> {
+	const {
+		consumeMaterials, giveMaterials
+	} = possibilityOutcome.outcome[1];
+	const materials = consumeMaterials ? await consumeOutcomeMaterials(consumeMaterials, player) : [];
+
 	// Get player active objects for energy changes
 	const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 
@@ -480,10 +486,9 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	const effect = await applyOutcomeEffectUnderLock(possibilityOutcome.outcome[1], player, response);
 
 	// Materials
-	const materials = await applyOutcomeMaterials({
-		consume: possibilityOutcome.outcome[1].consumeMaterials,
-		give: possibilityOutcome.outcome[1].giveMaterials
-	}, player, response);
+	if (giveMaterials) {
+		materials.push(...await giveOutcomeMaterials(giveMaterials, player, response));
+	}
 
 	// Pet love
 	const petLove = await applyOutcomePetLoveUnderLock(possibilityOutcome.outcome[1], possibilityOutcome.pet, player, response);

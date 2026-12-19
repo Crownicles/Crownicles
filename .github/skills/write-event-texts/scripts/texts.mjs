@@ -173,6 +173,22 @@ const TEXT_RULES = [
 	}
 ];
 
+function checkPlaceholders(report, path, text, ref) {
+	for (const placeholder of new Set((ref || "").match(PLACEHOLDER) ?? [])) {
+		if (!text.includes(placeholder)) {
+			report.errors.push(`${path}: placeholder ${placeholder} missing`);
+		}
+	}
+}
+
+function checkLength(report, path, text, kind) {
+	const [low, high] = TEXT_LENGTHS[kind];
+	const length = [...text].length;
+	if (length < low || length > high) {
+		report.warnings.push(`${path}: ${length} chars (reasonable ${low}-${high})`);
+	}
+}
+
 /**
  * Check the style and the length of a text, and that it keeps the placeholders of the original one
  * @param {Report} report
@@ -185,18 +201,32 @@ function checkText(report, path, text, { ref = "", kind = "outcome" } = {}) {
 		report.errors.push(`${path}: empty text`);
 		return;
 	}
-	for (const placeholder of new Set((ref || "").match(PLACEHOLDER) ?? [])) {
-		if (!text.includes(placeholder)) {
-			report.errors.push(`${path}: placeholder ${placeholder} missing`);
-		}
-	}
+	checkPlaceholders(report, path, text, ref);
 	for (const rule of TEXT_RULES.filter(textRule => textRule.test(text, kind))) {
 		report[rule.level].push(`${path}: ${typeof rule.message === "function" ? rule.message(text) : rule.message}`);
 	}
-	const [low, high] = TEXT_LENGTHS[kind];
-	const length = [...text].length;
-	if (length < low || length > high) {
-		report.warnings.push(`${path}: ${length} chars (reasonable ${low}-${high})`);
+	checkLength(report, path, text, kind);
+}
+
+function checkPossibilityTexts(report, name, possibility, original) {
+	if (name !== "end") {
+		checkText(report, `${name}.text`, get(possibility, "text"), {
+			ref: get(original, "text", ""), kind: "choice"
+		});
+	}
+	else if (truthy(get(possibility, "text"))) {
+		report.errors.push("end.text: the end possibility has no choice label");
+	}
+	for (const [outcome, text] of entriesOf(get(possibility, "outcomes", {}))) {
+		checkText(report, `${name}.outcomes.${outcome}`, text, { ref: get(get(original, "outcomes", {}), outcome, "") });
+	}
+	for (const [outcome, texts] of entriesOf(get(possibility, "fights", {}))) {
+		for (const [side, text] of entriesOf(texts)) {
+			checkText(report, `${name}.fights.${outcome}.${side}`, text);
+		}
+	}
+	for (const [outcome, text] of entriesOf(get(possibility, "timeGains", {}))) {
+		checkText(report, `${name}.timeGains.${outcome}`, text);
 	}
 }
 
@@ -226,26 +256,7 @@ export function checkTexts(report, out, orig) {
 		report.warnings.push("more than 2 new possibilities");
 	}
 	for (const [name, possibility] of entriesOf(tp)) {
-		const origPossibility = get(origPossibilities, name, {});
-		if (name !== "end") {
-			checkText(report, `${name}.text`, get(possibility, "text"), {
-				ref: get(origPossibility, "text", ""), kind: "choice"
-			});
-		}
-		else if (truthy(get(possibility, "text"))) {
-			report.errors.push("end.text: the end possibility has no choice label");
-		}
-		for (const [outcome, text] of entriesOf(get(possibility, "outcomes", {}))) {
-			checkText(report, `${name}.outcomes.${outcome}`, text, { ref: get(get(origPossibility, "outcomes", {}), outcome, "") });
-		}
-		for (const [outcome, texts] of entriesOf(get(possibility, "fights", {}))) {
-			for (const [side, text] of entriesOf(texts)) {
-				checkText(report, `${name}.fights.${outcome}.${side}`, text, { ref: "" });
-			}
-		}
-		for (const [outcome, text] of entriesOf(get(possibility, "timeGains", {}))) {
-			checkText(report, `${name}.timeGains.${outcome}`, text, { ref: "" });
-		}
+		checkPossibilityTexts(report, name, possibility, get(origPossibilities, name, {}));
 	}
 }
 

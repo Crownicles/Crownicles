@@ -32,6 +32,7 @@ function blob(prefix: string): string {
 }
 
 async function insertPlayer(id: number, progression: number, campaignBlob: string, slotMissionId: string): Promise<void> {
+	await env.sequelize.query(`INSERT INTO players (id) VALUES (${id})`);
 	await env.sequelize.query(`INSERT INTO player_missions_info (playerId, campaignProgression, campaignBlob) VALUES (${id}, ${progression}, '${campaignBlob}')`);
 	await env.sequelize.query(`INSERT INTO mission_slots (playerId, missionId, missionVariant, missionObjective, numberDone, gemsToWin, xpToWin, moneyToWin, saveBlob, expiresAt)
 		VALUES (${id}, '${slotMissionId}', 0, 1, 0, 1, 10, 0, 'saved', NULL)`);
@@ -39,7 +40,8 @@ async function insertPlayer(id: number, progression: number, campaignBlob: strin
 
 async function row(id: number): Promise<Row> {
 	const [rows] = await env.sequelize.query(`
-		SELECT pmi.campaignProgression, pmi.campaignBlob, ms.missionId, ms.missionVariant, ms.numberDone
+		SELECT pmi.campaignProgression, pmi.campaignBlob, ms.missionId, ms.missionVariant, ms.numberDone,
+		       ms.missionObjective, ms.gemsToWin, ms.xpToWin, ms.moneyToWin, ms.saveBlob
 		FROM player_missions_info pmi JOIN mission_slots ms ON ms.playerId = pmi.playerId AND ms.expiresAt IS NULL
 		WHERE pmi.playerId = ${id}
 	`);
@@ -55,6 +57,7 @@ function nextPositionAfterCurrent(result: Row): number {
 describe("090-campaign-help-mission migration", () => {
 	beforeAll(async () => {
 		env = await setupIntegrationDb("campaign_help");
+		await env.sequelize.query("CREATE TABLE players (id INT PRIMARY KEY, class INT DEFAULT 0, level INT DEFAULT 1)");
 		await env.sequelize.query("CREATE TABLE player_missions_info (playerId INT PRIMARY KEY, campaignProgression INT NOT NULL, campaignBlob VARCHAR(255) NOT NULL)");
 		await env.sequelize.query(`CREATE TABLE mission_slots (id INT AUTO_INCREMENT PRIMARY KEY, playerId INT NOT NULL, missionId TEXT, missionVariant INT, missionObjective INT,
 			numberDone INT, gemsToWin INT, xpToWin INT, moneyToWin INT, saveBlob TEXT, expiresAt DATETIME NULL)`);
@@ -65,7 +68,7 @@ describe("090-campaign-help-mission migration", () => {
 	});
 
 	beforeEach(async () => {
-		for (const table of ["player_missions_info", "mission_slots"]) {
+		for (const table of ["player_missions_info", "mission_slots", "players"]) {
 			await env.sequelize.query(`DELETE FROM ${table}`);
 		}
 	});
@@ -101,6 +104,47 @@ describe("090-campaign-help-mission migration", () => {
 		const finished = await row(4);
 		expect(finished.campaignProgression).toBe(0);
 		expect(finished.campaignBlob).toBe("1".repeat(PREVIOUS_CAMPAIGN_LENGTH + 1));
+	});
+
+	it("skips help only for the veteran sent back to the map by migrations 065 and 087", async () => {
+		const veteran = blob("11111001111111111100");
+		await insertPlayer(1, 6, veteran, "commandMap");
+		await insertPlayer(2, 6, blob("11111"), "commandMap");
+		await up({ context: context() });
+		const result = await row(1);
+		expect(result.campaignProgression).toBe(6);
+		expect(nextPositionAfterCurrent(result)).toBe(8);
+		expect(nextPositionAfterCurrent(await row(2))).toBe(HELP_POSITION);
+		await down({ context: context() });
+		expect(await row(1)).toMatchObject({ campaignBlob: veteran, campaignProgression: 6, missionId: "commandMap" });
+	});
+
+	it.each([
+		{ progression: 7, missionId: "visitCityNpc", next: 8 },
+		{ progression: 8, missionId: "chooseClass", next: 9 }
+	])("resumes at $next after completing $missionId and returning to help", async ({ progression, missionId, next }) => {
+		await insertPlayer(1, progression, blob("1".repeat(progression - 1)), missionId);
+		await up({ context: context() });
+		const result = await row(1);
+		expect(nextPositionAfterCurrent(result)).toBe(HELP_POSITION);
+		await env.sequelize.query(`UPDATE player_missions_info SET campaignProgression = ${HELP_POSITION},
+			campaignBlob = INSERT(campaignBlob, ${result.campaignProgression}, 1, '1')`);
+		await env.sequelize.query("UPDATE mission_slots SET missionId = 'commandHelp'");
+		await down({ context: context() });
+		const { missionId: nextId, missionVariant, gemsToWin, xpToWin } = CampaignData.getMissions()[next];
+		expect(await row(1)).toMatchObject({
+			campaignProgression: next, campaignBlob: blob("1".repeat(progression)),
+			missionId: nextId, missionVariant, gemsToWin, xpToWin, numberDone: 0, saveBlob: null
+		});
+	});
+
+	it("retains a completed campaign slot when help was the last open mission", async () => {
+		await insertPlayer(1, HELP_POSITION, "1111110".padEnd(PREVIOUS_CAMPAIGN_LENGTH + 1, "1"), "commandHelp");
+		await down({ context: context() });
+		expect(await row(1)).toMatchObject({
+			campaignProgression: 0, campaignBlob: "1".repeat(PREVIOUS_CAMPAIGN_LENGTH),
+			missionId: "depositPetInShelter", missionObjective: 1, numberDone: 1, saveBlob: null
+		});
 	});
 
 	it("is undone by down(), moving a player on the help mission to the next one", async () => {

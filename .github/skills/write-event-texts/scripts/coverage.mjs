@@ -9,6 +9,11 @@ import { keysOf } from "./common.mjs";
 
 // The pet profile of a player whose pet is away on an expedition
 const PET_AWAY = "away";
+const BELONGING_FLAGS = [
+	["enchantment", "hasEnchantment"],
+	["weaponTags", "hasWeaponTags"],
+	["badges", "hasBadges"]
+];
 
 /**
  * Where the player can arrive from when an outcome avoids the previous map: for each place of the event and each of its
@@ -111,6 +116,7 @@ function coverageDimensions(reqs, pets, leftVariants = []) {
 	];
 	const uses = key => reqs.some(r => Object.hasOwn(r, key));
 	const optionalLevel = (key, defaults) => (uses(key) ? boundaryValues(reqs, key, defaults) : [0]);
+	const availability = key => uses(key) ? [false, true] : [true];
 
 	// Extra dimensions only vary when an outcome uses them; materials and enchantment: the player has none, or has everything
 	return [
@@ -127,15 +133,13 @@ function coverageDimensions(reqs, pets, leftVariants = []) {
 		["weaponLevel", optionalLevel("weaponLevel", [0, 10])],
 		["armorLevel", optionalLevel("armorLevel", [0, 10])],
 		["energyPercent", uses("energyPercent") ? boundaryValues(reqs, "energyPercent", [0, 100]).filter(value => value >= 0 && value <= 100) : [100]],
-		["hasMaterials", uses("materials") ? [false, true] : [true]],
-		["hasEnchantment", uses("enchantment") ? [false, true] : [true]],
-		["hasWeaponTags", uses("weaponTags") ? [false, true] : [true]],
-		["hasBadges", uses("badges") ? [false, true] : [true]],
+		["hasMaterials", availability("materials")],
+		...BELONGING_FLAGS.map(([key, flag]) => [flag, availability(key)]),
 		// The player carries no trace of the event, or one of the variants it leaves or its outcomes name
 		["introVariant", uses("introVariant") || uses("excludedIntroVariants")
 			? [null, ...new Set([...leftVariants, ...reqs.flatMap(r => [...Object.hasOwn(r, "introVariant") ? [r.introVariant] : [], ...get(r, "excludedIntroVariants", [])])])]
 			: [null]],
-		["bedAvailable", uses("bedAvailable") ? [false, true] : [true]],
+		["bedAvailable", availability("bedAvailable")],
 		// The player comes from elsewhere (null), or from the only destination of an outcome avoiding the previous map
 		["arrival", [null, ...new Set(reqs.flatMap(r => get(r, "hidingArrivals", [])))]],
 		...traceDimensions(reqs)
@@ -164,6 +168,21 @@ function areLevelsCovered(r, profile) {
 		.every(([key, value]) => inRange(get(r, key), Math.max(value, 0)));
 }
 
+function areMaterialsCovered(r, profile) {
+	if (!Object.hasOwn(r, "materials")) {
+		return true;
+	}
+	const quantity = get(r.materials, "quantity");
+	return inRange(truthy(quantity) ? quantity : { min: 1 }, profile.hasMaterials ? 10 ** 6 : 0);
+}
+
+function isIntroVariantCovered(r, profile) {
+	if (Object.hasOwn(r, "introVariant") && profile.introVariant !== r.introVariant) {
+		return false;
+	}
+	return !get(r, "excludedIntroVariants", []).includes(profile.introVariant);
+}
+
 /**
  * Whether the material and enchantment requirements accept the profile
  * @param {object} r requirements
@@ -171,18 +190,8 @@ function areLevelsCovered(r, profile) {
  * @returns {boolean}
  */
 function areBelongingsCovered(r, profile) {
-	if (Object.hasOwn(r, "materials")) {
-		const quantity = get(r.materials, "quantity");
-		if (!inRange(truthy(quantity) ? quantity : { min: 1 }, profile.hasMaterials ? 10 ** 6 : 0)) {
-			return false;
-		}
-	}
-	return (!Object.hasOwn(r, "enchantment") || profile.hasEnchantment)
-		&& (!Object.hasOwn(r, "weaponTags") || profile.hasWeaponTags)
-		&& (!Object.hasOwn(r, "badges") || profile.hasBadges)
-		&& (!Object.hasOwn(r, "introVariant") || profile.introVariant === r.introVariant)
-		&& (!Object.hasOwn(r, "excludedIntroVariants") || !r.excludedIntroVariants.includes(profile.introVariant))
-		&& (!Object.hasOwn(r, "bedAvailable") || profile.bedAvailable);
+	return areMaterialsCovered(r, profile)
+		&& BELONGING_FLAGS.every(([key, flag]) => !Object.hasOwn(r, key) || profile[flag]);
 }
 
 /**
@@ -259,6 +268,26 @@ function isPetRarityCovered(r, pet) {
 	return pet !== null && inRange(r.petRarity, pet[1]);
 }
 
+function isPetCovered(r, pet, pets) {
+	const availablePet = pet === PET_AWAY ? null : pet;
+	return isPetOwnershipCovered(r, pet)
+		&& isPetTypeCovered(r, availablePet)
+		&& isPetRarityCovered(r, availablePet)
+		&& isPetTagCovered(r, availablePet, pets);
+}
+
+function isVisitCovered(r, profile) {
+	return isIntroVariantCovered(r, profile)
+		&& (!Object.hasOwn(r, "bedAvailable") || profile.bedAvailable)
+		&& areTracesCovered(r, profile);
+}
+
+function isPlayerCovered(r, profile, pets) {
+	return areStatsCovered(r, profile)
+		&& isClassCovered(r, profile.class)
+		&& isPetCovered(r, profile.pet, pets);
+}
+
 /**
  * Whether an outcome with these requirements is valid for the profile
  * @param {object} r requirements
@@ -267,18 +296,13 @@ function isPetRarityCovered(r, pet) {
  * @returns {boolean}
  */
 function isProfileCovered(r, profile, pets) {
-	const availablePet = profile.pet === PET_AWAY ? null : profile.pet;
-	return areLevelsCovered(r, profile)
-		&& areBelongingsCovered(r, profile)
-		&& areTracesCovered(r, profile)
-		&& areStatsCovered(r, profile)
-		&& isClassCovered(r, profile.class)
-		&& isPetOwnershipCovered(r, profile.pet)
-		&& isPetTypeCovered(r, availablePet)
-		&& isPetRarityCovered(r, availablePet)
-		&& isPetTagCovered(r, availablePet, pets)
-		&& !get(r, "hidingArrivals", []).includes(profile.arrival)
-		&& !Object.hasOwn(r, "campaignCurrentMissionId");
+	if (!areLevelsCovered(r, profile) || !areBelongingsCovered(r, profile)) {
+		return false;
+	}
+	if (!isVisitCovered(r, profile) || !isPlayerCovered(r, profile, pets)) {
+		return false;
+	}
+	return !get(r, "hidingArrivals", []).includes(profile.arrival) && !Object.hasOwn(r, "campaignCurrentMissionId");
 }
 
 /**
@@ -338,11 +362,10 @@ function restrictToCondition(dims, condition) {
  * @param {string} name possibility
  * @param {any[]} outs outcomes of the possibility
  * @param {Map<number, {rarity: number, tags: string[]}>} pets
- * @param {Record<string, {mapId: number, name: string, type: string}[]>} [places] neighbours of each place of the event
- * @param {{condition?: object | null, leftVariants?: string[]}} [possibilityContext] condition of the possibility, and the intro variants the event leaves
+ * @param {{places?: Record<string, {mapId: number, name: string, type: string}[]>, condition?: object | null, leftVariants?: string[]}} [possibilityContext] neighbours, choice condition and intro variants the event leaves
  * @returns {string | null} the error for the first uncovered profile
  */
-export function checkCoverage(name, outs, pets, places = {}, { condition = null, leftVariants = [] } = {}) {
+export function checkCoverage(name, outs, pets, { places = {}, condition = null, leftVariants = [] } = {}) {
 	const reqs = coverageRequirements(outs, places);
 	if (outs.length === 0) {
 		return null;

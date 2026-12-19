@@ -81,6 +81,13 @@ function canonBlock(bible, name, mapId) {
 // Above this number of maps, an event triggered by map attributes happens "anywhere": no place, no neighbour
 const MAX_LISTED_PLACES = 6;
 
+function linksToEvent(event, eventId) {
+	return Object.values(event.possibilities ?? {})
+		.flatMap(possibility => Object.values(possibility.outcomes ?? {}))
+		.filter(outcome => String(outcome.nextEvent) === String(eventId) && outcome.mapLink !== undefined)
+		.map(outcome => outcome.mapLink);
+}
+
 /**
  * The maps an event without triggers is reached on: the end of the mapLink of every outcome that chains to it with nextEvent
  * @param {string} eventId
@@ -89,12 +96,8 @@ const MAX_LISTED_PLACES = 6;
 function nextEventMapIds(eventId) {
 	const mapIds = new Set();
 	for (const file of listJsonFiles(join(REPO_ROOT, "Core/resources/events"))) {
-		for (const possibility of Object.values(readJson(file).possibilities ?? {})) {
-			for (const outcome of Object.values(possibility.outcomes ?? {})) {
-				if (String(outcome.nextEvent) === String(eventId) && outcome.mapLink !== undefined) {
-					mapIds.add(readJson(join(REPO_ROOT, `Core/resources/mapLinks/${outcome.mapLink}.json`)).endMap);
-				}
-			}
+		for (const link of linksToEvent(readJson(file), eventId)) {
+			mapIds.add(readJson(join(REPO_ROOT, `Core/resources/mapLinks/${link}.json`)).endMap);
 		}
 	}
 	return [...mapIds].sort((a, b) => a - b);
@@ -214,13 +217,14 @@ async function main(argv) {
 		}
 	});
 	const newOnMap = options["new-on-map"];
-	if (positionals.length !== 1 || (newOnMap && options["draft-ref"])) {
+	const draftRef = options["draft-ref"];
+	const conflictingSources = newOnMap && draftRef;
+	if (positionals.length !== 1 || conflictingSources) {
 		console.error("Usage: node prepare.mjs <event id> [--draft-ref <git ref>] [--model <name>] [--bible <path>] [--work <dir>]");
 		console.error("       node prepare.mjs <new event id> --new-on-map <map id> [--model <name>] [--bible <path>] [--work <dir>]");
 		return 2;
 	}
 	const [eventId] = positionals;
-	const draftRef = options["draft-ref"];
 
 	const { devData, devLang } = newOnMap
 		? { devData: { triggers: [{ mapId: Number(newOnMap) }], possibilities: {} }, devLang: { text: "", possibilities: {} } }
