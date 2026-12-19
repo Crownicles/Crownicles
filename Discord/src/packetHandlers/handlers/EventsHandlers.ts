@@ -16,9 +16,22 @@ import { GuildLevelUpPacket } from "../../../../Lib/src/packets/events/GuildLeve
 import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "../../../../Lib/src/packets/events/MissionsExpiredPacket";
 import { PlayerDeathPacket } from "../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
+import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
+import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
+import {
+	buildAlterationEndedDescription, formatAffectionNotice, formatHealthShare
+} from "../../utils/AlterationDisplayUtils";
+import {
+	collectRemedies, remediesRow
+} from "../../utils/AffectionDetails";
 import { PlayerLeavePveIslandPacket } from "../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "../../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "../../../../Lib/src/packets/events/PlayerReceivePetPacket";
+import { RoyalLetterPacket } from "../../../../Lib/src/packets/events/RoyalLetterPacket";
+import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
+import { GuildConstants } from "../../../../Lib/src/constants/GuildConstants";
 import { buildRecipeDiscoveryMessage } from "../../utils/CookingDisplayUtils";
 
 import { GiveFoodToGuildPacket } from "../../../../Lib/src/packets/utils/GiveFoodToGuildPacket";
@@ -48,6 +61,7 @@ type MissionRewardTotals = {
 	points: number;
 	money: number;
 	xp: number;
+	tokens: number;
 };
 
 /**
@@ -63,13 +77,14 @@ function buildCompletedMissionData(missions: CompletedMission[], lng: Language):
 		[MissionType.NORMAL]: []
 	};
 	const totals: MissionRewardTotals = {
-		gems: 0, points: 0, money: 0, xp: 0
+		gems: 0, points: 0, money: 0, xp: 0, tokens: 0
 	};
 	for (const mission of missions) {
 		totals.gems += mission.gemsToWin;
 		totals.points += mission.pointsToWin;
 		totals.money += mission.moneyToWin;
 		totals.xp += mission.xpToWin;
+		totals.tokens += mission.tokensToWin ?? 0;
 		missionLists[mission.missionType].push(MissionUtils.formatCompletedMission(mission, lng));
 	}
 	return {
@@ -93,6 +108,9 @@ function buildTotalRewardsLines(totals: MissionRewardTotals, lng: Language): str
 		},
 		{
 			value: totals.xp, key: "xp"
+		},
+		{
+			value: totals.tokens, key: "tokens"
 		}
 	];
 	const lines = rewards
@@ -129,6 +147,53 @@ async function buildPlayerNotificationEmbed(
 	return discordUser
 		? new CrowniclesEmbed().formatAuthor(titleText, discordUser)
 		: new CrowniclesEmbed().setTitle(titleText);
+}
+
+/**
+ * A notification about the alterations of a player
+ */
+type AlterationNotification = {
+
+	// Name of the notification in the logs
+	name: string;
+
+	titleKey: string | ((pseudo: string, lng: Language) => string);
+
+	buildDescription: (lng: Language) => string;
+	sheet?: PlayerAffectionFallenPacket["sheet"];
+};
+
+/**
+ * Send a notification about the alterations of a player in the channel of its interaction
+ * @param context
+ * @param keycloakId
+ * @param notification
+ */
+async function sendAlterationNotification(context: PacketContext, keycloakId: string, notification: AlterationNotification): Promise<void> {
+	const interaction = context.discord ? DiscordCache.getInteraction(context.discord.interaction) : null;
+	if (!interaction) {
+		return;
+	}
+
+	const lng = interaction.userLanguage;
+	const { titleKey } = notification;
+	const embed = await buildPlayerNotificationEmbed(keycloakId, notification.name, pseudo => typeof titleKey === "function"
+		? titleKey(pseudo, lng)
+		: i18n.t(titleKey, {
+			lng, pseudo
+		}));
+	if (!embed) {
+		return;
+	}
+
+	const sheet = keycloakId === context.keycloakId ? notification.sheet : undefined;
+	const message = await interaction.channel.send({
+		embeds: [embed.setDescription(notification.buildDescription(lng))],
+		...sheet ? { components: [remediesRow(lng)] } : {}
+	});
+	if (message && sheet) {
+		collectRemedies(message, sheet, interaction.user.id, lng);
+	}
 }
 
 const QUEST_UPDATE_KINDS = {
@@ -229,6 +294,16 @@ function buildKingChallengeTierReachedLines(packet: KingChallengeTierReachedPack
 	return lines;
 }
 
+/**
+ * How the player took the road: sent back by an outcome, drawn at random by an affection, or chosen
+ */
+function getDestinationKind(packet: CommandReportChooseDestinationRes): "goBackMap" | "randomMap" | "choseMap" {
+	if (packet.isGoingBack) {
+		return "goBackMap";
+	}
+	return packet.randomDestinationAffectionId ? "randomMap" : "choseMap";
+}
+
 export default class EventsHandlers {
 	@packetHandler(CommandReportChooseDestinationRes)
 	async chooseDestinationRes(context: PacketContext, packet: CommandReportChooseDestinationRes): Promise<void> {
@@ -246,13 +321,14 @@ export default class EventsHandlers {
 		}), interaction.user);
 		let time = packet.tripDuration;
 		const timeDisplay = i18n.formatDuration(packet.tripDuration, lng);
+		const destinationKind = getDestinationKind(packet);
 		let i18nTr: string;
 		if (time < 60) {
-			i18nTr = packet.isGoingBack ? "commands:report.goBackMapMinutes" : "commands:report.choseMapMinutes";
+			i18nTr = `commands:report.${destinationKind}Minutes`;
 		}
 		else {
 			time = Math.round(minutesToHours(asMinutes(packet.tripDuration)));
-			i18nTr = packet.isGoingBack ? "commands:report.goBackMap" : "commands:report.choseMap";
+			i18nTr = `commands:report.${destinationKind}`;
 		}
 		embed.setDescription(StringUtils.joinParagraphs([
 			i18n.t(i18nTr, {
@@ -263,7 +339,8 @@ export default class EventsHandlers {
 				mapEmote: CrowniclesIcons.mapTypes[packet.mapTypeId],
 				mapName: i18n.t(`models:map_locations.${packet.mapId}.name`, { lng }),
 				time,
-				timeDisplay
+				timeDisplay,
+				affectionId: packet.randomDestinationAffectionId
 			}),
 			packet.cityStayScore
 				? i18n.t("commands:report.cityStayScore", {
@@ -417,6 +494,51 @@ export default class EventsHandlers {
 			]
 		}).then()
 			.catch();
+	}
+
+	@packetHandler(PlayerAlterationEndedPacket)
+	async playerAlterationEnded(context: PacketContext, packet: PlayerAlterationEndedPacket): Promise<void> {
+		await sendAlterationNotification(context, packet.keycloakId, {
+			name: "alteration ended",
+			titleKey: `models:alterations.ended.titles.${packet.alterationId}`,
+			buildDescription: lng => buildAlterationEndedDescription(packet, lng)
+		});
+	}
+
+	@packetHandler(PlayerAffectionFallenPacket)
+	async playerAffectionFallen(context: PacketContext, packet: PlayerAffectionFallenPacket): Promise<void> {
+		await sendAlterationNotification(context, packet.keycloakId, {
+			name: "affection fallen",
+			titleKey: packet.previousAffectionId
+				? "commands:report.status.changed"
+				: (pseudo, lng): string => `${pseudo} | ${i18n.t("models:alterations.nameWithEmote", {
+					lng, affectionId: packet.sheet.affectionId
+				})}`,
+			buildDescription: lng => formatAffectionNotice(packet, lng, { nameInTitle: !packet.previousAffectionId }),
+			sheet: packet.sheet
+		});
+	}
+
+	@packetHandler(PlayerHealthAffectedPacket)
+	async playerHealthAffected(context: PacketContext, packet: PlayerHealthAffectedPacket): Promise<void> {
+		await sendAlterationNotification(context, packet.keycloakId, {
+			name: "health affected",
+			titleKey: "models:alterations.healthShare.title",
+			buildDescription: lng => formatHealthShare(packet.share, lng)
+		});
+	}
+
+	@packetHandler(PlayerAffectionHealthLostPacket)
+	async playerAffectionHealthLost(context: PacketContext, packet: PlayerAffectionHealthLostPacket): Promise<void> {
+		await sendAlterationNotification(context, packet.keycloakId, {
+			name: "affection health lost",
+			titleKey: "models:alterations.spreadHealthLoss.title",
+			buildDescription: lng => i18n.t("models:alterations.spreadHealthLoss.description", {
+				lng,
+				affectionId: packet.affectionId,
+				health: packet.healthLost
+			})
+		});
 	}
 
 	@packetHandler(PlayerLeavePveIslandPacket)
@@ -577,6 +699,53 @@ export default class EventsHandlers {
 		await interaction.channel.send({
 			embeds: [embed]
 		});
+	}
+
+	@packetHandler(RoyalLetterPacket)
+	async royalLetter(context: PacketContext, packet: RoyalLetterPacket): Promise<void> {
+		const interactionId = context.discord?.interaction;
+		const interaction = interactionId ? DiscordCache.getInteraction(interactionId) : null;
+		if (!interaction) {
+			return;
+		}
+
+		const lng = interaction.userLanguage;
+		const embed = await buildPlayerNotificationEmbed(packet.keycloakId, "royal letter", pseudo => i18n.t("notifications:royalMail.title", {
+			lng,
+			pseudo
+		}));
+		if (!embed) {
+			return;
+		}
+
+		const gifts = ([
+			"tokens",
+			"money",
+			"gems"
+		] as const)
+			.filter(gift => packet[gift] > 0)
+			.map(gift => i18n.t(`notifications:royalMail.gift.${gift}`, {
+				lng,
+				count: packet[gift]
+			}));
+		embed.setDescription(StringUtils.joinParagraphs([
+			i18n.t("notifications:royalMail.progress", {
+				lng,
+				letter: packet.letter,
+				letters: packet.letters
+			}),
+			i18n.t(`notifications:royalMail.letters.${packet.letter}`, {
+				lng,
+				fightLevel: FightConstants.REQUIRED_LEVEL,
+				guildLevel: GuildConstants.REQUIRED_LEVEL
+			}),
+			gifts.length > 0 && StringUtils.joinLines([i18n.t("notifications:royalMail.gifts", { lng }), ...gifts]),
+			packet.ranking && i18n.t("notifications:royalMail.rank", {
+				lng,
+				...packet.ranking
+			})
+		]));
+		await interaction.channel.send({ embeds: [embed] });
 	}
 
 	@packetHandler(PlayerReceivePetPacket)

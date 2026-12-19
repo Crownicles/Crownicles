@@ -1,4 +1,35 @@
 {
+  "alterations": {
+    "names": {
+      "sleeping": "Addormentato",
+      "drunk": "Ubriaco",
+      "freezing": "Congelato",
+      "feetHurt": "Mal di piedi",
+      "hurt": "Ferito",
+      "sick": "Malato",
+      "jailed": "Incarcerato",
+      "injured": "Gravemente ferito",
+      "occupied": "Occupato",
+      "starving": "Affamato",
+      "confounded": "Stordito",
+      "scared": "Spaventato",
+      "lost": "Perso",
+      "fished": "Pesca",
+      "working": "Al lavoro",
+      "burning": "Ustionato",
+      "tired": "Stanco",
+      "slow": "Lento",
+      "famished": "Famelico",
+      "hypothermia": "Ipotermia",
+      "terrified": "Terrorizzato",
+      "deadDrunk": "Ubriaco fradicio",
+      "infectedWound": "Ferita infetta",
+      "feverish": "Febbricitante",
+      "weakened": "Indebolito",
+      "astray": "Disorientato"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})"
+  },
   "armors": {
     "0": "Nessuno scudo e armatura",
     "1": "Scudo deflettore Engi",
@@ -1519,6 +1550,19 @@
       "name": "",
       "prefix": "di"
     }
+  },
+  "petTags": {
+    "flying": "sa volare",
+    "aquatic": "a suo agio in acqua",
+    "nocturnal": "vede al buio",
+    "fire": "domina il fuoco",
+    "keenNose": "buon fiuto",
+    "mount": "può portare un cavaliere",
+    "heavy": "molto pesante",
+    "intimidating": "intimidatorio",
+    "climber": "si arrampica sugli alberi",
+    "grazer": "pascola",
+    "diver": "si tuffa sott'acqua"
   },
   "biomes": {
     "forest": "Foresta",

@@ -1,4 +1,35 @@
 {
+  "alterations": {
+    "names": {
+      "sleeping": "Adormecido",
+      "drunk": "Bêbado",
+      "freezing": "Congelado",
+      "feetHurt": "Dor nos pés",
+      "hurt": "Ferido",
+      "sick": "Doente",
+      "jailed": "Preso",
+      "injured": "Gravemente ferido",
+      "occupied": "Ocupado",
+      "starving": "Faminto",
+      "confounded": "Atordoado",
+      "scared": "Assustado",
+      "lost": "Perdido",
+      "fished": "Pesca",
+      "working": "No trabalho",
+      "burning": "Queimado",
+      "tired": "Cansado",
+      "slow": "Lento",
+      "famished": "Esfomeado",
+      "hypothermia": "Hipotermia",
+      "terrified": "Aterrorizado",
+      "deadDrunk": "Completamente bêbado",
+      "infectedWound": "Ferida infetada",
+      "feverish": "Febril",
+      "weakened": "Enfraquecido",
+      "astray": "Desorientado"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})"
+  },
   "armors": {
     "0": "Sem escudo ou armadura",
     "1": "Escudo deflector Engi",
@@ -1519,6 +1550,19 @@
       "name": "",
       "prefix": "de"
     }
+  },
+  "petTags": {
+    "flying": "sabe voar",
+    "aquatic": "à vontade na água",
+    "nocturnal": "vê no escuro",
+    "fire": "domina o fogo",
+    "keenNose": "bom faro",
+    "mount": "pode levar um cavaleiro",
+    "heavy": "muito pesado",
+    "intimidating": "intimidante",
+    "climber": "sobe em árvores",
+    "grazer": "pasta",
+    "diver": "mergulha debaixo de água"
   },
   "biomes": {
     "forest": "Floresta",

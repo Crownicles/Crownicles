@@ -21,15 +21,16 @@ import { Language } from "../../../../Lib/src/Language";
 import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
 import { PacketUtils } from "../../utils/PacketUtils";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
-import {
-	asMilliseconds, millisecondsToMinutes
-} from "../../../../Lib/src/utils/TimeUtils";
+import { printTimeBeforeDate } from "../../../../Lib/src/utils/TimeUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { resolveKeycloakDiscordUser } from "../../utils/KeycloakPlayerUtils";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { ColorConstants } from "../../../../Lib/src/constants/ColorConstants";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
+import {
+	formatAffectionSheet, formatAffectionWithInheritance
+} from "../../utils/AlterationDisplayUtils";
 
 /**
  * Display the profile of a player
@@ -108,6 +109,22 @@ function addField(fields: EmbedField[], fieldKey: string, shouldBeFielded: boole
 }
 
 /**
+ * The affection of the profile: its whole sheet on one's own profile, how long it lasts on the profile of another player
+ */
+function formatProfileAffection(playerData: CommandProfilePacketRes["playerData"], lng: Language): string {
+	if (playerData.affectionSheet) {
+		return formatAffectionSheet(playerData.affectionSheet, lng);
+	}
+	const affection = playerData.affection;
+	return affection
+		? formatAffectionWithInheritance({
+			...affection,
+			endTime: Date.now() + affection.timeLeft
+		}, lng)
+		: "";
+}
+
+/**
  * Add information field (health, money, experience, tokens)
  */
 function addInformationField(fields: EmbedField[], packet: CommandProfilePacketRes, lng: Language): void {
@@ -121,6 +138,10 @@ function addInformationField(fields: EmbedField[], packet: CommandProfilePacketR
 		experienceNeededToLevelUp: packet.playerData.experience.max,
 		tokens: packet.playerData.tokens?.value ?? 0,
 		tokensMax: packet.playerData.tokens?.max ?? TokensConstants.MAX
+	});
+	addField(fields, "debt", packet.playerData.debt !== undefined, {
+		lng,
+		debt: packet.playerData.debt ?? 0
 	});
 }
 
@@ -188,7 +209,12 @@ function addRankAndEffectFields(fields: EmbedField[], packet: CommandProfilePack
 	addField(fields, effectFieldKey, Boolean(packet.playerData.effect.hasTimeDisplay), {
 		lng,
 		effectId: packet.playerData.effect.effect,
-		timeLeft: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(packet.playerData.effect.timeLeft)), lng)
+		timeLeft: printTimeBeforeDate(Date.now() + packet.playerData.effect.timeLeft)
+	});
+
+	addField(fields, "affection", Boolean(packet.playerData.affection), {
+		lng,
+		affection: formatProfileAffection(packet.playerData, lng)
 	});
 }
 

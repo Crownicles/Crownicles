@@ -48,6 +48,7 @@ import {
 	getEnchanterDisenchantMenu, getEnchanterMenu
 } from "./cityMenu/EnchanterMenu";
 import { getManageHomeMenu } from "./cityMenu/NotaryMenu";
+import { getHealMenu } from "./cityMenu/HealMenu";
 import { getBossArchivistMenus } from "./cityMenu/BossArchivistMenu";
 import { registerCityMessageOwner } from "./CityMessageHandoff";
 
@@ -166,16 +167,26 @@ export function handleStayInCityInteraction(
 }
 
 /**
+ * Reasons to show the notary: each one is an action the player can do there
+ */
+const NOTARY_MENU_REASONS: readonly ((cityData: ReactionCollectorCityData) => boolean)[] = [
+	(cityData): boolean => Boolean(cityData.home.manage),
+	(cityData): boolean => Boolean(cityData.guildDomainNotary?.isChief),
+	(cityData): boolean => Boolean(cityData.apartmentNotary.forSale),
+	(cityData): boolean => cityData.apartmentNotary.ownedApartments.length > 0,
+	(cityData): boolean => Boolean(cityData.notaryDebt)
+];
+
+/**
  * Whether the manage home (notary) menu should be displayed.
  * True when the player can buy/upgrade/move a home, is guild chief in this city,
- * or has any apartment-related action available (buy here / claim rent / view owned).
+ * has any apartment-related action available (buy here / claim rent / view owned),
+ * or owes a debt since a death, repaid at the notary of every city.
  */
 export function shouldShowManageHomeMenu(cityData: ReactionCollectorCityData): boolean {
-	return Boolean(cityData.home.manage)
-		|| Boolean(cityData.guildDomainNotary?.isChief)
-		|| Boolean(cityData.apartmentNotary.forSale)
-		|| cityData.apartmentNotary.ownedApartments.length > 0;
+	return NOTARY_MENU_REASONS.some(hasReason => hasReason(cityData));
 }
+
 
 /**
  * Build the city sub-menus (inns, enchanter, home, manage home)
@@ -277,6 +288,10 @@ function addBossArchivistSubMenus(menus: Map<string, CrowniclesNestedMenu>, para
 function buildCitySubMenus(params: HomeMenuParams): Map<string, CrowniclesNestedMenu> {
 	const menus = new Map<string, CrowniclesNestedMenu>();
 	const cityData = params.packet.data.data as ReactionCollectorCityData;
+
+	if (cityData.affectionSheet) {
+		menus.set(ReportCityMenuIds.HEAL_MENU, getHealMenu(params));
+	}
 
 	addInnSubMenus(menus, params, cityData);
 	addEnchanterSubMenu(menus, params, cityData);

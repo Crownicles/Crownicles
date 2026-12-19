@@ -151,6 +151,9 @@ export class PlayerFighter extends PlayerBaseFighter {
 			? this.stats.maxEnergy
 			: this.player.getCumulativeEnergy(playerActiveObjects);
 		this.loadCombatStats(playerActiveObjects, isPvE, !this.withoutConsequences);
+		if (!this.withoutConsequences) {
+			this.loadAffection(playerActiveObjects);
+		}
 		this.metallicItemCount = await this.countItemsWithTag(ItemConstants.TAGS.METALLIC);
 		if (this.player.petId) {
 			// Check if pet is available based on fight role

@@ -264,7 +264,7 @@ describe("Mission interfaces", () => {
 		it("visitCityNpc draws one of the city npcs", () => {
 			const pick = vi.spyOn(RandomUtils.crowniclesRandom, "pick").mockImplementation(values => values[values.length - 1]);
 
-			expect(visitCityNpc.generateRandomVariant(MissionDifficulty.EASY, buildPlayer())).toBe(CITY_NPC_VARIANTS.materialMerchant);
+			expect(visitCityNpc.generateRandomVariant(MissionDifficulty.EASY, buildPlayer())).toBe(CITY_NPC_VARIANTS.apothecary);
 			expect(pick).toHaveBeenCalledWith(Object.values(CITY_NPC_VARIANTS));
 		});
 

@@ -25,6 +25,9 @@ export class CookingRecipeData extends Data<string> {
 
 	public readonly potionRarity?: ItemRarity;
 
+	// The precise potion brewed, instead of one drawn by nature and rarity: several remedies share both
+	public readonly potionId?: number;
+
 	public readonly petFood!: PetFoodRecipe | null;
 
 	public readonly outputMaterialId?: number;
@@ -67,5 +70,12 @@ export class CookingRecipeDataController extends DataControllerString<CookingRec
 
 	getAll(): CookingRecipeData[] {
 		return this.getValuesArray();
+	}
+
+	/**
+	 * The recipes brewing precisely the given potion
+	 */
+	getRecipesOfPotion(potionId: number): CookingRecipeData[] {
+		return this.getValuesArray().filter(recipe => recipe.potionId === potionId);
 	}
 }

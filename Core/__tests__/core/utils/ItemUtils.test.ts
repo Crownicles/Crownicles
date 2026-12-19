@@ -143,6 +143,7 @@ vi.mock('../../../src/data/Potion', () => ({
 		nature = 1;
 		power = 50;
 		isFightPotion() { return false; }
+		isRemedy() { return false; }
 	},
 	PotionDataController: {
 		instance: {
@@ -1332,6 +1333,28 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, fightPotion, { resaleMultiplier: 1, canDrinkImmediately: false });
 
 			// Assert - Fight potions cannot be drunk immediately anyway
+			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
+			expect(drinkReactionOffered()).toBe(false);
+		});
+
+		it('should NOT offer to drink a remedy right away, /drink checks the affection it cures', async () => {
+			const remedy = {
+				id: 204,
+				rarity: ItemRarity.EPIC,
+				nature: ItemNature.REMEDY,
+				power: 0,
+				categoryName: 'potions',
+				slot: 0,
+				getCategory: vi.fn().mockReturnValue(ItemCategory.POTION),
+				getItemAddedValue: vi.fn().mockReturnValue(0),
+				isFightPotion: vi.fn().mockReturnValue(false),
+				isRemedy: vi.fn().mockReturnValue(true),
+				getDisplayPacket: vi.fn().mockReturnValue({ id: 204, name: 'Remedy' })
+			};
+			Object.setPrototypeOf(remedy, Potion.prototype);
+
+			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, remedy);
+
 			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
 			expect(drinkReactionOffered()).toBe(false);
 		});

@@ -15,14 +15,15 @@ import {
 import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { Language } from "../../../Lib/src/Language";
+import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 
-function getFightPetReactions(baseReactions: ReactionCollectorFightPetReaction[], lng: Language): CrowniclesButtonReaction[] {
+function getFightPetReactions(baseReactions: ReactionCollectorFightPetReaction[], lng: Language, choicesMasked: boolean | undefined): CrowniclesButtonReaction[] {
 	const reactions: CrowniclesButtonReaction[] = [];
 	for (const reaction of baseReactions) {
 		reactions.push({
 			customId: reaction.actionId,
 			emote: CrowniclesIcons.fightPetActions[reaction.actionId],
-			description: i18n.t(`smallEvents:fightPet.fightPetActions.${reaction.actionId}.name`, { lng })
+			description: getChoiceLabel(i18n.t(`smallEvents:fightPet.fightPetActions.${reaction.actionId}.name`, { lng }), choicesMasked, lng)
 		});
 	}
 	return reactions;
@@ -44,7 +45,8 @@ export async function fightPetCollector(context: PacketContext, packet: Reaction
 				type: string; data: ReactionCollectorFightPetReaction;
 			} => r.type === ReactionCollectorFightPetReaction.name)
 			.map(r => r.data),
-		lng
+		lng,
+		data.choicesMasked
 	);
 
 	const embed = new CrowniclesSmallEventEmbed(

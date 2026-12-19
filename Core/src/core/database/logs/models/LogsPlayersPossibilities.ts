@@ -8,6 +8,8 @@ export class LogsPlayersPossibilities extends Model {
 	declare readonly possibilityId: number;
 
 	declare readonly date: number;
+
+	declare readonly introVariant: string | null;
 }
 
 export function initModel(sequelize: Sequelize): void {
@@ -23,6 +25,10 @@ export function initModel(sequelize: Sequelize): void {
 		date: {
 			type: DataTypes.INTEGER.UNSIGNED,
 			allowNull: false
+		},
+		introVariant: {
+			type: DataTypes.STRING(64), // eslint-disable-line new-cap
+			allowNull: true // Only for an outcome that leaves an intro variant
 		}
 	}, {
 		sequelize,

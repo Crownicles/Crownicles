@@ -10,7 +10,8 @@ import {
 	giveRandomItem,
 	getItemValue,
 	haveRarityOrMore,
-	sortPlayerItemList
+	sortPlayerItemList,
+	updateHaveItemRarityMission
 } from "../../../src/core/utils/ItemUtils";
 import InventorySlot, { InventorySlots } from "../../../src/core/database/game/models/InventorySlot";
 import Player from "../../../src/core/database/game/models/Player";
@@ -34,6 +35,7 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { CommandDrinkPacketRes } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
+import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 
 vi.mock("../../../src/core/missions/MissionsController", () => ({
 	MissionsController: { update: vi.fn().mockResolvedValue(undefined) }
@@ -156,6 +158,41 @@ describe("ItemUtils helpers", () => {
 
 		it("should be false when every item has a lower rarity", () => {
 			expect(haveRarityOrMore(slots, ItemRarity.LEGENDARY)).toBe(false);
+		});
+
+		it("should not count a remedy, whatever its rarity", () => {
+			const ointment = slot({
+				itemCategory: ItemCategory.POTION,
+				isPotion: true,
+				item: PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.CRYSTAL_OINTMENT)
+			});
+
+			expect(haveRarityOrMore([...slots, ointment], ItemRarity.LEGENDARY)).toBe(false);
+		});
+	});
+
+	describe("updateHaveItemRarityMission", () => {
+		afterEach(() => {
+			vi.restoreAllMocks();
+		});
+
+		it("should update the mission with the best rarity owned, remedies left aside", async () => {
+			vi.spyOn(InventorySlots, "getOfPlayer").mockResolvedValue([
+				slot({ item: firstItemOfRarity(ItemCategory.WEAPON, ItemRarity.RARE) }),
+				slot({
+					itemCategory: ItemCategory.POTION,
+					isPotion: true,
+					item: PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA)
+				})
+			]);
+			const player = { id: 1 } as Player;
+
+			await updateHaveItemRarityMission(player, []);
+
+			expect(MissionsController.update).toHaveBeenCalledWith(player, [], {
+				missionId: "haveItemRarity",
+				params: { rarity: ItemRarity.RARE }
+			});
 		});
 	});
 
@@ -382,6 +419,19 @@ describe("ItemUtils helpers", () => {
 					missionId: "drinkPotionRarity", params: { rarity: ItemRarity.COMMON }
 				},
 				{ missionId: "drinkEnergyPotion" },
+				{
+					missionId: "havePotions", count: 2, set: true
+				}
+			]);
+		});
+
+		it("should not update the rarity mission for a remedy", async () => {
+			const herbalTea = PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA) as Potion;
+
+			await checkDrinkPotionMissions([], player, herbalTea, inventory);
+
+			expect(missionUpdates()).toEqual([
+				{ missionId: "drinkPotion" },
 				{
 					missionId: "havePotions", count: 2, set: true
 				}

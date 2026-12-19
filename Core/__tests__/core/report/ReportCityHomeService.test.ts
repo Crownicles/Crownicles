@@ -37,8 +37,14 @@ vi.mock("../../../../Lib/src/locks/withLockedEntities", () => ({
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissions", () => ({
 	withLockedPlayerAndMissions: vi.fn()
 }));
+vi.mock("../../../src/core/alterations/PlayerAlterations", () => ({
+	cureAffectionUnderLock: vi.fn().mockResolvedValue(false)
+}));
 vi.mock("../../../src/core/missions/MissionsController", () => ({
 	MissionsController: { update: vi.fn().mockResolvedValue(undefined) }
+}));
+vi.mock("../../../src/core/report/ReportCatchUpSleepService", async importOriginal => ({
+	catchUpSleepOrRefuseBedUnderLock: vi.fn((await importOriginal<typeof import("../../../src/core/report/ReportCatchUpSleepService")>()).catchUpSleepOrRefuseBedUnderLock)
 }));
 vi.mock("../../../src/core/bot/GardenNotifications", () => ({
 	rescheduleGardenNotificationsUnderLock: vi.fn().mockResolvedValue(undefined)
@@ -47,6 +53,7 @@ vi.mock("../../../src/core/bot/GardenNotifications", () => ({
 import {
 	handleBuyHomeReaction, handleHomeBedReaction, handleMoveHomeReaction, handleUpgradeHomeReaction
 } from "../../../src/core/report/ReportCityHomeService";
+import { catchUpSleepOrRefuseBedUnderLock } from "../../../src/core/report/ReportCatchUpSleepService";
 import {
 	Home, Homes
 } from "../../../src/core/database/game/models/Home";
@@ -73,6 +80,9 @@ import {
 	asPlayer, CityHandlerPlayer, describePackets, lockedEntitiesOf, makeHandlerPlayer
 } from "./CityHandlerFixture";
 import { makeHome } from "../ModelStubs";
+import { cureAffectionUnderLock } from "../../../src/core/alterations/PlayerAlterations";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 const HOME_CITY_ID = "boug_coton";
 const OTHER_CITY_ID = "ville_forte";
@@ -585,6 +595,56 @@ describe("handleHomeBedReaction", () => {
 
 		expect(describePackets(response)).toEqual([["CommandReportHomeBedAlreadyFullRes", {}]]);
 		expect(player.addHealth).not.toHaveBeenCalled();
+		expect(MissionsController.update).not.toHaveBeenCalled();
+	});
+
+	it("lets a player with full health sleep to cure an affection a bed cures, before the health of the night", async () => {
+		const player = makeHandlerPlayer(0);
+		player.health = player.maxHealth;
+		player.affection = Effect.HURT;
+		lockRows(player);
+		const response: CrowniclesPacket[] = [];
+
+		await handleHomeBedReaction(asPlayer(player), bedData, response);
+
+		expect(cureAffectionUnderLock).toHaveBeenCalledWith(player, ALTERATION_REMEDIES.BED, {
+			response, notify: true
+		});
+		expect(vi.mocked(cureAffectionUnderLock).mock.invocationCallOrder[0])
+			.toBeLessThan(player.addHealth.mock.invocationCallOrder[0]);
+		expect(describePackets(response)).toEqual([["CommandReportHomeBedRes", { health: regeneration }]]);
+	});
+
+	it("refuses a player with full health whose affection a bed does not cure", async () => {
+		const player = makeHandlerPlayer(0);
+		player.health = player.maxHealth;
+		player.affection = Effect.STARVING;
+		lockRows(player);
+		const response: CrowniclesPacket[] = [];
+
+		await handleHomeBedReaction(asPlayer(player), bedData, response);
+
+		expect(describePackets(response)).toEqual([["CommandReportHomeBedAlreadyFullRes", {}]]);
+		expect(cureAffectionUnderLock).not.toHaveBeenCalled();
+	});
+
+	it("lets a tired player catch up their sleep during the cooldown, without the health of the bed nor a new cooldown", async () => {
+		const player = makeHandlerPlayer(0);
+		const lastUse = new Date(Date.now() - HomeConstants.BED_COOLDOWN_MS / 2);
+		player.lastBedUsedAt = lastUse;
+		player.affection = Effect.TIRED;
+		lockRows(player);
+		vi.mocked(catchUpSleepOrRefuseBedUnderLock).mockResolvedValueOnce(true);
+		const response: CrowniclesPacket[] = [];
+
+		await handleHomeBedReaction(asPlayer(player), bedData, response);
+
+		expect(catchUpSleepOrRefuseBedUnderLock).toHaveBeenCalledWith(player, expect.objectContaining({
+			response,
+			reason: NumberChangeReason.HOME_BED
+		}));
+		expect(player.addHealth).not.toHaveBeenCalled();
+		expect(player.lastBedUsedAt).toBe(lastUse);
 		expect(MissionsController.update).not.toHaveBeenCalled();
 	});
 

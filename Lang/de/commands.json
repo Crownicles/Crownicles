@@ -605,8 +605,6 @@
         "description": "Mit diesem Befehl erhalten Sie einen Link, über den Sie den Helpserver erreichen können!"
       }
     },
-    "forMoreHelp": ":arrow_forward: Für weitere Hilfe: ",
-    "forMoreHelpValue": "Sie können sich auf den [ wiki](https: //guide.draftbot.com/) des Bots stellen.",
     "dmNoticeTitle": "{emote:other.incoming} Crownicles spielen",
     "dmNoticeValue": "Crownicles wird ausschließlich auf Discord-Servern gespielt. Um die oben genannten Befehle zu verwenden, tretet einem Server bei, auf dem der Bot vorhanden ist, oder dem offiziellen Server des Spiels: {{inviteLink}}",
     "guildCommands": ":stadium: Gilde:",
@@ -857,7 +855,24 @@
     "remainingEnergyTitle": "Verbleibende Energie:",
     "startPoint": "Startpunkt:",
     "timeLost": "** | :clock10: Verlorene Zeit: **{{timeLost}}",
+    "petLove": "** | {emote:unitValues.petLove} Bindung zu Ihrem Haustier: **gestärkt",
+    "petLoveLost": "** | {emote:unitValues.lostPetLove} Bindung zu Ihrem Haustier: **geschwächt",
+    "karmaUp": "** | {emote:unitValues.karma} Karma: **verbessert",
+    "karmaDown": "** | {emote:unitValues.karma} Karma: **verschlechtert",
+    "materialWon": "** | {emote:materials.{{materialId}}} Erhaltenes Material: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
+    "materialLost": "** | {emote:materials.{{materialId}}} Verbrauchtes Material: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Aktuelle Reise:",
+    "status": {
+      "roadOpen": "Du kannst deine Reise fortsetzen.",
+      "paused": "Weiterreise: {{time}}",
+      "extended": "Dauer verlängert: {{state}}",
+      "changed": "{{pseudo}}, dein Zustand hat sich verändert",
+      "healingRestored": "Deine Heilung wirkt wieder vollständig.",
+      "decision": "{emote:collectors.warning} {{effect}}",
+      "destination": "Wenn du die Wahl zwischen mehreren Wegen hast, entscheidet der Zufall für dich.",
+      "fight": "Falls es zum Kampf kommt: {{effect}}",
+      "flee": "Falls es zum Kampf kommt, wirst du kampflos fliehen."
+    },
     "travellingDescription": "Es läuft alles gut, seit Ihr letztes Abenteuer {{smallEventEmoji}}. Nächster Halt {{time}}.",
     "travellingDescriptionEndTravel": "Es läuft alles gut in Ihrem Abenteuer, Sie werden bald am Ziel ankommen.",
     "travellingDescriptionWithoutSmallEvent": "Es läuft alles gut in Ihrem Abenteuer. Nächster Halt {{time}}.",
@@ -1963,8 +1978,9 @@
         "name": "{emote:shopItems.lovePointsValue} Hoftierarzt",
         "info": "Erhalten Sie detaillierte Informationen über Ihren Vertrauten.",
         "giveTitle": "{{pseudo}}Ich bin sehr zufrieden.",
-        "giveDesc": "Nachdem der Tierarzt Ihr Tier und dessen Gesundheitszustand eingehend untersucht hat, übermittelt er Ihnen seinen Bericht:\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Liebeswert**: {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Ernährung**: {{diet}}\n{emote:petInformation.force} **Kraft**: {{force, number}}\n{emote:petInformation.speed} **Geschwindigkeit**: {{speed, number}}\n{emote:petInformation.feedDelay} **Intervall zwischen den Mahlzeiten**: {{feedDelay}}\n{emote:petInformation.nextFeed} **Nächster Hunger**: {{nextFeed}}\n{emote:petInformation.age} **Alter**: {{commentOnPetAge}}\n\n{emote:petInformation.fightEffect} **Kampfeffekt**: {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
+        "giveDesc": "Nachdem der Tierarzt Ihr Tier und dessen Gesundheitszustand eingehend untersucht hat, übermittelt er Ihnen seinen Bericht:\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Liebeswert**: {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Ernährung**: {{diet}}\n{emote:petInformation.force} **Kraft**: {{force, number}}\n{emote:petInformation.speed} **Geschwindigkeit**: {{speed, number}}\n{emote:petInformation.feedDelay} **Intervall zwischen den Mahlzeiten**: {{feedDelay}}\n{emote:petInformation.nextFeed} **Nächster Hunger**: {{nextFeed}}\n{emote:petInformation.age} **Alter**: {{commentOnPetAge}}{{abilitiesSection}}\n\n{emote:petInformation.fightEffect} **Kampfeffekt**: {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
         "secondFightEffect": "\n{emote:petInformation.fightEffect} **Zweiter Kampfeffekt**: {{comment}}",
+        "abilities": "\n{emote:petInformation.abilities} **Fähigkeiten**: {{abilities}}",
         "expeditionPreferences": "\n\n{emote:expedition.map} **Explorationszulagen**:\n{{likedLocations}}{{dislikedLocations}}",
         "likedLocations": "{emote:expedition.liked} Erfolgreich in: {{locations}}",
         "dislikedLocations": "\n{emote:expedition.disliked} Misstrauisch gegenüber : {{locations}}",
@@ -2322,6 +2338,7 @@
   "notifications": {
     "types": {
       "report": "Berichte",
+      "alterationsEnded": "Natürliches Ende von Aktivitäten und Beschwerden",
       "guildDaily": "Gildenbelohnungen",
       "playerFreedFromJail": "Entlassung aus dem Gefängnis",
       "fightChallenge": "Von einem anderen Spieler angegriffen",

@@ -49,6 +49,7 @@
     "equip": "gestion de l'équipement",
     "test": "test",
     "unlock": "libération de quelqu'un",
+    "respawn": "choix du moment de votre retour",
     "witchChoose": "choix d'une action pour la sorcière",
     "altarSmallEvent": "contribution à l'autel de l'Oracle",
     "badPetSmallEvent": "réaction face au nain hostile Moltiar",
@@ -130,8 +131,8 @@
       "other": "{{pseudo}} est actuellement affamé !"
     },
     "confounded": {
-      "self": "Vous êtes actuellement confus !",
-      "other": "{{pseudo}} est actuellement confus !"
+      "self": "Vous êtes actuellement étourdi !",
+      "other": "{{pseudo}} est actuellement étourdi !"
     },
     "scared": {
       "self": "Vous êtes actuellement apeuré !",
@@ -145,6 +146,54 @@
       "self": "Vous êtes actuellement empoissonné !",
       "other": "{{pseudo}} est actuellement empoissonné !"
     },
+    "working": {
+      "self": "Vous êtes actuellement en train de travailler !",
+      "other": "{{pseudo}} est actuellement en train de travailler !"
+    },
+    "burning": {
+      "self": "Vous êtes actuellement brûlé !",
+      "other": "{{pseudo}} est actuellement brûlé !"
+    },
+    "tired": {
+      "self": "Vous êtes actuellement fatigué !",
+      "other": "{{pseudo}} est actuellement fatigué !"
+    },
+    "slow": {
+      "self": "Vous êtes actuellement ralenti !",
+      "other": "{{pseudo}} est actuellement ralenti !"
+    },
+    "famished": {
+      "self": "Vous êtes actuellement famélique !",
+      "other": "{{pseudo}} est actuellement famélique !"
+    },
+    "hypothermia": {
+      "self": "Vous êtes actuellement en hypothermie !",
+      "other": "{{pseudo}} est actuellement en hypothermie !"
+    },
+    "terrified": {
+      "self": "Vous êtes actuellement terrorisé !",
+      "other": "{{pseudo}} est actuellement terrorisé !"
+    },
+    "deadDrunk": {
+      "self": "Vous êtes actuellement ivre mort !",
+      "other": "{{pseudo}} est actuellement ivre mort !"
+    },
+    "infectedWound": {
+      "self": "Votre plaie est actuellement infectée !",
+      "other": "La plaie de {{pseudo}} est actuellement infectée !"
+    },
+    "feverish": {
+      "self": "Vous êtes actuellement fiévreux !",
+      "other": "{{pseudo}} est actuellement fiévreux !"
+    },
+    "weakened": {
+      "self": "Vous êtes actuellement affaibli !",
+      "other": "{{pseudo}} est actuellement affaibli !"
+    },
+    "astray": {
+      "self": "Vous êtes actuellement égaré !",
+      "other": "{{pseudo}} est actuellement égaré !"
+    },
     "notStartedHint": {
       "self": "Utilisez la commande {command:report} pour commencer votre aventure !",
       "other": "Impossible d'effectuer cette action."
@@ -154,6 +203,7 @@
       "other": "Impossible d'effectuer cette action."
     }
   },
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
   "errorOccurredTitle": "Une erreur est survenue",
   "errorOccurred": "Une erreur est survenue lors de l'exécution de cette commande :(\n\nMerci de rapporter ce problème à un membre de l'équipe, en précisant l'heure ainsi que le serveur sur lequel vous avez rencontré ce problème.\n\nN'hésitez pas à rejoindre notre serveur de support pour obtenir de l'aide : https://discord.gg/5JqrMtZ",
   "maintenanceTitle": "Maintenance",
@@ -166,5 +216,21 @@
   "guildFoodStorageFull": "Vous avez reçu **{{quantity, number}}x {{food}}**, mais le stock de nourriture de votre guilde est plein. La nourriture a été jetée.",
   "fightBugged": "Le combat a été annulé car il y a eu un problème technique. Ceci est en général dû à la suppression d'un message nécessaire au combat ou à un problème de permissions.",
   "resetIsNow": "{emote:announcements.trophy} Le classement de la semaine est en cours de réinitialisation ! Le gagnant sera annoncé sous peu sur le serveur du bot ! Le jeu reprendra dans moins de 5 minutes !",
-  "seasonEndIsNow": "{emote:unitValues.glory} La saison de combat est en cours de réinitialisation ! Le gagnant sera annoncé sous peu sur le serveur du bot ! Le jeu reprendra dans moins de 20 minutes !"
+  "seasonEndIsNow": "{emote:unitValues.glory} La saison de combat est en cours de réinitialisation ! Le gagnant sera annoncé sous peu sur le serveur du bot ! Le jeu reprendra dans moins de 20 minutes !",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} Vous cherchez un adversaire, mais vos mains tremblent tant que vous renoncez à vous battre.",
+      "joinBoat": "{emote:effects.{{affectionId}}} Sur le quai, la vue du bateau qui tangue vous serre la gorge : vous n'osez pas monter à bord."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} Vous cherchez la route du port, mais vous ne savez plus où vous êtes : il reste introuvable."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} La tête vous tourne trop pour apprendre un nouveau métier : mieux vaut attendre d'avoir dessoûlé.",
+      "petSale": "{emote:effects.{{affectionId}}} Votre haleine chargée de bière fait hésiter l'autre partie : personne ne conclut de vente avec vous dans cet état.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Le greffier refuse d'inscrire votre guilde : il n'enregistre rien pour un client qui sent la bière.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Le notaire range sa plume devant un client qui sent la bière : il ne vous fera rien signer dans cet état."
+    }
+  },
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Votre argent est gelé : vous devez encore **{{debt, number}}** {emote:unitValues.money} au notaire depuis votre dernier K.O. Remboursez votre dette chez le notaire de n'importe quelle ville pour dépenser à nouveau."
 }

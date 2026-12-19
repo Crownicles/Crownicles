@@ -1,0 +1,229 @@
+import {
+	CrowniclesPacket, makePacket
+} from "../../../../Lib/src/packets/CrowniclesPacket";
+import { Player } from "../database/game/models/Player";
+import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	bufferUntilCommit, scheduleAfterCommit
+} from "../../../../Lib/src/locks/scheduleAfterCommit";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
+import {
+	CommandRespawnErrorAlreadyAlive, CommandRespawnPacketRes
+} from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
+import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import {
+	getDebtCap, getFullRecoveryTime, getRespawnHealth, getRespawnHealthRatio, getRespawnScoreLoss, settleRepairBill
+} from "../../../../Lib/src/utils/RespawnUtils";
+import {
+	asMilliseconds, Millisecond
+} from "../../../../Lib/src/utils/TimeUtils";
+import { ReactionCollectorRespawnData } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
+import { RepairBillSettlement } from "../../../../Lib/src/types/RepairBill";
+import { getDeathRepairBill } from "./RepairBill";
+import {
+	LethalAlteration, reapplyLethalAlterationUnderLock
+} from "./LethalAlteration";
+import { Maps } from "../maps/Maps";
+import { MapLinkDataController } from "../../data/MapLink";
+import { TravelTime } from "../maps/TravelTime";
+import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
+import { crowniclesInstance } from "../../app";
+
+/**
+ * Time the dead player spent down since their death, 0 for a player alive
+ */
+function timeDownOf(player: Player, date: Date): Millisecond {
+	return asMilliseconds(date.valueOf() - (player.getDeathDate() ?? date).valueOf());
+}
+
+/**
+ * When the rest while down gives back the whole health of the dead player, null for a player alive
+ * @param player
+ */
+export function getFullRecoveryDate(player: Player): Date | null {
+	const deathDate = player.getDeathDate();
+	return deathDate ? new Date(deathDate.valueOf() + getFullRecoveryTime()) : null;
+}
+
+/**
+ * Whether the dead player rested long enough for /respawn to give back their whole health
+ * @param player
+ * @param date
+ */
+export function isFullyRecovered(player: Player, date: Date): boolean {
+	return player.isDead() && getRespawnHealthRatio(timeDownOf(player, date)) >= 1;
+}
+
+/**
+ * The health /respawn gives back now, and the part of it the rest while down gave
+ */
+type RespawnHealth = {
+	health: number;
+	restedHealth: number;
+};
+
+function getRespawnHealthOf(player: Player, date: Date): RespawnHealth {
+	const maxHealth = player.getMaxHealth();
+	const health = Math.max(getRespawnHealth(maxHealth, timeDownOf(player, date)), player.getHealthValue());
+	return {
+		health,
+		restedHealth: Math.max(0, health - getRespawnHealth(maxHealth, asMilliseconds(0)))
+	};
+}
+
+/**
+ * What a /respawn gives back and costs the dead player, computed before anything changes
+ */
+type RespawnCost = RespawnHealth & {
+	lostScore: number;
+	repairBill: number;
+	settlement: RepairBillSettlement;
+};
+
+async function getRespawnCost(player: Locked<Player>, date: Date): Promise<RespawnCost> {
+	const repairBill = await getDeathRepairBill(player);
+	return {
+		...getRespawnHealthOf(player, date),
+		lostScore: getRespawnScoreLoss(player),
+		repairBill,
+		settlement: settleRepairBill(repairBill, {
+			money: player.money,
+			debt: player.debt,
+			debtCap: getDebtCap(player)
+		})
+	};
+}
+
+/**
+ * What /respawn would give back and cost now, to choose between coming back now and resting longer
+ * @param player - A dead player
+ * @param date
+ */
+export async function getRespawnPreview(player: Player, date: Date): Promise<ReactionCollectorRespawnData> {
+	const cost = await getRespawnCost(player, date);
+	return {
+		health: cost.health,
+		maxHealth: player.getMaxHealth(),
+		fullRecoveryAt: getFullRecoveryDate(player)?.valueOf() ?? date.valueOf(),
+		lostScore: cost.lostScore,
+		repairBill: cost.repairBill,
+		debtAdded: cost.settlement.debtAdded
+	};
+}
+
+/**
+ * Give back a share of the health and take the score and the repair bill: the money carried pays first, the rest is owed at the notary
+ */
+async function payRespawnCostUnderLock(player: Locked<Player>, cost: RespawnCost, response: CrowniclesPacket[]): Promise<void> {
+	await player.addHealth({
+		amount: cost.health - player.getHealthValue(),
+		response,
+		reason: NumberChangeReason.RESPAWN,
+		missionHealthParameter: {
+			shouldPokeMission: false,
+			overHealCountsForMission: false
+		}
+	});
+	await player.addScore({
+		amount: -cost.lostScore,
+		response,
+		reason: NumberChangeReason.RESPAWN
+	});
+	if (cost.settlement.paid > 0) {
+		await player.addMoney({
+			amount: -cost.settlement.paid,
+			response,
+			reason: NumberChangeReason.REPAIR_BILL,
+			ignoreBlessing: true
+		});
+	}
+
+	// Remove rage in case the player died while in the pve island
+	await player.setRage(0, NumberChangeReason.RESPAWN);
+	player.debt = cost.settlement.debt;
+
+	// Back to life: nothing left to tell about the rest
+	player.convalescenceNotified = true;
+	await player.save();
+}
+
+/**
+ * The trip of the player starts again from its beginning
+ */
+async function restartTravelUnderLock(player: Locked<Player>): Promise<void> {
+	await Maps.stopTravel(player);
+	const previousMapId = player.getPreviousMapId();
+	const destinationId = player.getDestinationId();
+	const newLink = previousMapId === null || destinationId === null
+		? undefined
+		: MapLinkDataController.instance.getLinkByLocations(previousMapId, destinationId);
+	if (!newLink) {
+		throw new Error("Failed to find map link for respawn");
+	}
+
+	await TravelTime.removeEffect(player, NumberChangeReason.RESPAWN);
+	await Maps.startTravel(player, newLink, Date.now());
+}
+
+function buildRespawnPacket(player: Locked<Player>, cost: RespawnCost, alteration: LethalAlteration | null): CommandRespawnPacketRes {
+	return makePacket(CommandRespawnPacketRes, {
+		lostScore: cost.lostScore,
+		health: player.getHealth(),
+		maxHealth: player.getMaxHealth(),
+		restedHealth: cost.restedHealth,
+		repairBill: cost.repairBill,
+		paidMoney: cost.settlement.paid,
+		debtAdded: cost.settlement.debtAdded,
+		debtErased: cost.settlement.debtErased,
+		debt: cost.settlement.debt,
+		...alteration
+			? {
+				alteration: {
+					effectId: alteration.effect.id,
+					duration: TravelTime.getEffectDuration(alteration.effect, alteration.lostTime)
+				}
+			}
+			: {}
+	});
+}
+
+/**
+ * Bring a dead player back to life. Runs under the lock of the player and its missions: the death is checked on the
+ * locked row, so that two simultaneous /respawn bill the player once
+ * @param player
+ * @param response
+ */
+export async function respawnUnderLock(player: Locked<Player>, response: CrowniclesPacket[]): Promise<void> {
+	if (!player.isDead()) {
+		response.push(makePacket(CommandRespawnErrorAlreadyAlive, {}));
+		return;
+	}
+	const cost = await getRespawnCost(player, new Date());
+	await bufferUntilCommit(response, async packets => {
+		await payRespawnCostUnderLock(player, cost, packets);
+		await restartTravelUnderLock(player);
+		const alteration = await reapplyLethalAlterationUnderLock(player, packets);
+		await PlayerSmallEvents.removeSmallEventsOfPlayer(player.id);
+		packets.push(buildRespawnPacket(player, cost, alteration));
+	});
+
+	const { keycloakId } = player;
+	scheduleAfterCommit(() => crowniclesInstance.logsDatabase.logRespawn(keycloakId, {
+		lostScore: cost.lostScore,
+		repairBill: cost.repairBill,
+		paidMoney: cost.settlement.paid,
+		debtAdded: cost.settlement.debtAdded,
+		debtErased: cost.settlement.debtErased,
+		debt: cost.settlement.debt
+	}), error => CrowniclesLogger.errorWithObj("Failed to log respawn", error));
+}
+
+/**
+ * Bring a dead player back to life (/respawn)
+ * @param player
+ * @param response
+ */
+export async function respawnPlayer(player: Player, response: CrowniclesPacket[]): Promise<void> {
+	await withLockedPlayerAndMissions(player.id, lockedPlayer => respawnUnderLock(lockedPlayer, response));
+}

@@ -24,9 +24,12 @@ import { DiscordCache } from "../../../src/bot/DiscordCache";
 import { PacketUtils } from "../../../src/utils/PacketUtils";
 import { reportTravelSummary } from "../../../src/commands/player/report/travel/TravelSummary";
 import {
-	CommandReportTravelSummaryRes, CommandReportUseTokensPacketReq
+	CommandReportSetOffPacketReq, CommandReportTravelSummaryRes, CommandReportUseTokensPacketReq, CommandReportWakeUpPacketReq
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { REMEDY_SOURCES } from "../../../../Lib/src/constants/AffectionSheetConstants";
 import {
 	fakeCollectorMessage, wait
 } from "../../bot/fakeCollectorMessage";
@@ -120,5 +123,226 @@ describe("reportTravelSummary", () => {
 		expect(sentContext).toBe(context);
 		expect(sentPacket).toBeInstanceOf(CommandReportUseTokensPacketReq);
 		expect(collectors[0].ended).toBe(true);
+	});
+
+	function affectionSheet(affectionId: string, endIn: number): AffectionSheet {
+		return {
+			affectionId,
+			endTime: Date.now() + endIn,
+			effects: ["fragile"],
+			remedies: [
+				{
+					remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.ANY_INN
+				}
+			]
+		};
+	}
+
+	it.each([
+		["hurt", 90 * 60_000, "Fin <t:"],
+		["hurt", -60_000, "jusqu'à la fin du prochain évènement"],
+		["lost", -60_000, "jusqu'au prochain choix de destination"]
+	])("shows the duration and impact of %s without suggesting a distant inn", async (id, endIn, expected) => {
+		let shownEmbed: { toJSON: () => { fields?: { name: string; value: string }[] } } | undefined;
+		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
+			userLanguage: "fr",
+			user,
+			editReply: (payload: { embeds: typeof shownEmbed[] }): Promise<null> => {
+				shownEmbed = payload.embeds[0];
+				return Promise.resolve(null);
+			}
+		} as never);
+
+		await reportTravelSummary({
+			...travelSummaryWithTokens(),
+			affectionSheet: affectionSheet(id, endIn)
+		}, context);
+
+		const affectionField = shownEmbed?.toJSON().fields?.find(field => field.name === "Affection :");
+		expect(affectionField?.value).toContain(expected);
+		expect(affectionField?.value).toContain("Vous perdez davantage de vie.");
+		expect(affectionField?.value).not.toContain("Lit");
+	});
+
+	it("opens the remedies in private and keeps the other buttons usable", async () => {
+		const collectors: ReactionCollector[] = [];
+		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
+			userLanguage: "fr",
+			user,
+			editReply: (): Promise<unknown> => Promise.resolve(fakeCollectorMessage(collectors))
+		} as never);
+		await reportTravelSummary({
+			...travelSummaryWithTokens(),
+			affectionSheet: affectionSheet("hurt", 90 * 60_000)
+		}, context);
+
+		const reply = vi.fn().mockResolvedValue(undefined);
+		collectors[0].emit("collect", {
+			user, customId: "heal", reply
+		}, user);
+		await wait(0);
+
+		const sheet = (reply.mock.calls[0][0] as { embeds: { toJSON: () => { description: string } }[] }).embeds[0].toJSON().description;
+		expect(sheet).toContain("Vous perdez davantage de vie.");
+		expect(sheet).toContain("**Lit** : à l'auberge d'une ville ou dans votre maison");
+		expect(sheet).toContain("**Fin naturelle** : <t:");
+		expect(PacketUtils.sendPacketToBackend).not.toHaveBeenCalled();
+		expect(collectors[0].ended).toBe(false);
+	});
+
+	type ShownSummary = {
+		fields: { name: string; value: string }[];
+		buttons: { custom_id: string; label: string; disabled?: boolean }[];
+	};
+
+	async function showSummary(packet: Partial<CommandReportTravelSummaryRes>, collectors: ReactionCollector[] = []): Promise<ShownSummary> {
+		const shown: ShownSummary = {
+			fields: [],
+			buttons: []
+		};
+		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
+			userLanguage: "fr",
+			user,
+			editReply: (payload: {
+				embeds: { toJSON: () => { fields?: ShownSummary["fields"] } }[];
+				components?: { toJSON: () => { components: ShownSummary["buttons"] } }[];
+			}): Promise<unknown> => {
+				shown.fields = payload.embeds[0].toJSON().fields ?? [];
+				shown.buttons = payload.components?.[0].toJSON().components ?? [];
+				return Promise.resolve(fakeCollectorMessage(collectors));
+			}
+		} as never);
+		await reportTravelSummary({
+			...travelSummaryWithTokens(),
+			tokens: undefined,
+			...packet
+		} as CommandReportTravelSummaryRes, context);
+		return shown;
+	}
+
+	it("keeps the sleeping timer and wake-up cost together, separate from the affection", async () => {
+		const shown = await showSummary({
+			isInCity: true,
+			effect: "sleeping",
+			effectDuration: 60 * 60_000,
+			effectEndTime: Date.now() + 30 * 60_000,
+			wakeUp: { tiredDuration: 4 * 60 * 60_000 },
+			affectionSheet: affectionSheet("hurt", 90 * 60_000)
+		});
+		expect(shown.fields.slice(0, 3).map(field => field.name)).toEqual(["😴 Endormi", "Reprendre la route :", "Affection :"]);
+		expect(shown.fields[0].value).toMatch(/Temps restant : <t:\d+:R>/u);
+		expect(shown.buttons.map(button => button.custom_id)).toEqual(["wakeUp", "heal"]);
+		expect(shown.buttons[1].label).toBe("Voir les remèdes");
+	});
+
+	it("offers a sleeping player to wake up, telling the tiredness it gives, and asks Core on the click", async () => {
+		const collectors: ReactionCollector[] = [];
+		const shown = await showSummary({ wakeUp: { tiredDuration: 4 * 60 * 60_000 } }, collectors);
+
+		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "wakeUp", label: "Se réveiller" })]);
+		expect(shown.fields.find(field => field.name === "Reprendre la route :")?.value).toContain("Fatigué");
+
+		collectors[0].emit("collect", {
+			user,
+			customId: "wakeUp",
+			createdTimestamp: Date.now(),
+			update: (): Promise<void> => Promise.resolve(),
+			followUp: (): Promise<void> => Promise.reject(new Error("no reply")),
+			message: { edit: vi.fn().mockResolvedValue(undefined) }
+		}, user);
+		await wait(0);
+
+		expect(vi.mocked(PacketUtils.sendPacketToBackend).mock.calls[0][1]).toBeInstanceOf(CommandReportWakeUpPacketReq);
+	});
+
+	it("tells the affection that waking up or setting off would only prolong, instead of the tiredness or the slowness", async () => {
+		const wakeUpHint = (await showSummary({
+			wakeUp: {
+				tiredDuration: 4 * 60 * 60_000,
+				prolongedAffection: {
+					id: "sick", extension: 2 * 60 * 60_000
+				}
+			}
+		})).fields.find(field => field.name === "Reprendre la route :")?.value.replace(/[\u00a0\u202f]/gu, " ");
+		const setOffHint = (await showSummary({
+			setOff: {
+				healthCost: 45,
+				canSetOff: true,
+				prolongedAffection: {
+					id: "sick", extension: 60 * 60_000
+				}
+			}
+		})).fields.find(field => field.name === "Reprendre la route :")?.value.replace(/[\u00a0\u202f]/gu, " ");
+
+		expect(wakeUpHint).toContain("votre affection **Malade** durera 2 heures de plus");
+		expect(wakeUpHint).not.toContain("Fatigué");
+		expect(setOffHint).toContain("votre affection **Malade** durera 1 heure de plus");
+	});
+
+	it("shows the cost of setting off on sore feet on its button, and asks Core on the click", async () => {
+		const collectors: ReactionCollector[] = [];
+		const shown = await showSummary({
+			setOff: {
+				healthCost: 45, canSetOff: true
+			}
+		}, collectors);
+
+		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "setOff", label: "Repartir : 45 PV" })]);
+		expect(shown.buttons[0].disabled).toBeFalsy();
+
+		collectors[0].emit("collect", {
+			user,
+			customId: "setOff",
+			createdTimestamp: Date.now(),
+			update: (): Promise<void> => Promise.resolve(),
+			followUp: (): Promise<void> => Promise.reject(new Error("no reply")),
+			message: { edit: vi.fn().mockResolvedValue(undefined) }
+		}, user);
+		await wait(0);
+
+		expect(vi.mocked(PacketUtils.sendPacketToBackend).mock.calls[0][1]).toBeInstanceOf(CommandReportSetOffPacketReq);
+	});
+
+	it("tells the effects the affection kept from the fusions it replaced", async () => {
+		const shown = await showSummary({
+			affectionSheet: {
+				affectionId: "infectedWound",
+				endTime: Date.now() + 60 * 60_000,
+				effects: [],
+				remedies: [],
+				inheritedFrom: ["injured"]
+			}
+		});
+
+		expect(shown.fields.find(field => field.name === "Affection :")?.value).toContain("Garde aussi les effets de 😵 **Gravement blessé**");
+	});
+
+	it("greys the set off button out with its reason when it would kill the player", async () => {
+		const shown = await showSummary({
+			setOff: {
+				healthCost: 45, canSetOff: false
+			}
+		});
+
+		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "setOff", label: "Repartir : trop peu de vie", disabled: true })]);
+		expect(shown.fields.find(field => field.name === "Reprendre la route :")?.value).toContain("pas assez de vie");
+	});
+
+	it("replaces the random advice with how to do the current tutorial mission", async () => {
+		const editReply = vi.fn().mockResolvedValue(undefined);
+		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
+			userLanguage: "fr",
+			user,
+			editReply
+		} as never);
+		await reportTravelSummary({
+			...travelSummaryWithTokens(),
+			tokens: undefined,
+			onboardingMission: "commandMission"
+		}, context);
+
+		const embed = editReply.mock.calls[0][0].embeds[0];
+		const advice = embed.data.fields.find((field: { name: string }) => field.name.includes("Conseil"));
+		expect(advice.value).toContain("premières missions");
 	});
 });

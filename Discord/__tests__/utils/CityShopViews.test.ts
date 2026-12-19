@@ -9,8 +9,15 @@ import {
  */
 vi.mock("../../src/translations/i18n", () => ({
 	default: {
-		t: (key: string, opts?: { plantId?: number }) =>
-			(opts?.plantId !== undefined ? `${key}:${opts.plantId}` : key)
+		t: (key: string, opts?: {
+			plantId?: number; count?: number; rank?: string;
+		}): string => {
+			if (opts?.plantId !== undefined) {
+				return `${key}:${opts.plantId}`;
+			}
+			const count = opts?.count !== undefined ? `#${opts.count}` : "";
+			return `${key}${count}${opts?.rank ? `@${opts.rank}` : ""}`;
+		}
 	}
 }));
 vi.mock("../../src/utils/DisplayUtils", () => ({
@@ -23,6 +30,7 @@ vi.mock("../../src/utils/DisplayUtils", () => ({
 import {
 	buildItemDisplay,
 	buildShopAmountCustomId,
+	buildShopMainContainer,
 	CITY_SHOP_CUSTOM_IDS,
 	groupReactionsByItem,
 	parseShopAmountCustomId
@@ -30,7 +38,9 @@ import {
 import { ShopItemType } from "../../../Lib/src/constants/LogsConstants";
 import { ReactionCollectorShopItemReaction } from "../../../Lib/src/packets/interaction/ReactionCollectorShop";
 import { ReactionCollectorCreationPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorPacket";
-import { ShopCurrency } from "../../../Lib/src/constants/ShopConstants";
+import {
+	APOTHECARY_CUSTOMER_RANKS, ShopCurrency
+} from "../../../Lib/src/constants/ShopConstants";
 
 function buildItemReaction(shopItemId: ShopItemType, amount: number, price: number): {
 	type: string; data: ReactionCollectorShopItemReaction;
@@ -271,5 +281,37 @@ describe("buildItemDisplay", () => {
 		);
 		expect(display.fullName).toBe(`**${display.shortLabel}**`);
 		expect(display.shortLabel).not.toMatch(/:\d+$/); // Generic fallback doesn't append a plantId marker.
+	});
+});
+
+describe("buildShopMainContainer", () => {
+	function categoryTitleOf(shopItemId: ShopItemType, additionalShopData: Record<string, unknown>): string {
+		const container = buildShopMainContainer({
+			data: {
+				availableCurrency: 0,
+				currency: ShopCurrency.MONEY,
+				additionalShopData
+			} as unknown as Parameters<typeof buildItemDisplay>[0],
+			reactionsByItem: groupReactionsByItem({ reactions: [buildItemReaction(shopItemId, 1, 7200)] } as unknown as ReactionCollectorCreationPacket),
+			pseudo: "Joueur",
+			lng: "fr"
+		});
+		const title = JSON.stringify(container.toJSON()).match(/commands:shop\.shopCategories\.cat[^*"]*/u);
+		return title?.[0] ?? "";
+	}
+
+	it("tells in the title of the apothecary the rank of the player and the remedies left this week", () => {
+		const apothecary = {
+			remainingRemedies: 1, customerRank: APOTHECARY_CUSTOMER_RANKS.VETERAN
+		};
+
+		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { apothecary })).toBe("commands:shop.shopCategories.cat#1@veteran");
+		expect(categoryTitleOf(ShopItemType.RANDOM_ITEM, { apothecary })).toBe("commands:shop.shopCategories.cat");
+	});
+
+	it("gives no count in the title of the apothecary to the renowned adventurers, who buy without limit", () => {
+		const apothecary = { customerRank: APOTHECARY_CUSTOMER_RANKS.RENOWNED };
+
+		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { apothecary })).toBe("commands:shop.shopCategories.cat@renowned");
 	});
 });

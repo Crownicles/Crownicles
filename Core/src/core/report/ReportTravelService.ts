@@ -9,7 +9,6 @@ import { TravelTime } from "../maps/TravelTime";
 import { Maps } from "../maps/Maps";
 import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { Effect } from "../../../../Lib/src/types/Effect";
-import { calculateHealAlterationPrice } from "../utils/HealAlterationUtils";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import {
 	Millisecond, millisecondsToMinutes
@@ -17,6 +16,13 @@ import {
 import { InventorySlots } from "../database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { CityDataController } from "../../data/City";
+import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
+import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstants";
+import { buildAffectionSheet } from "../alterations/AffectionSheet";
+import { buildActivityExitsData } from "./ReportActivityExitService";
+import { buildHealthAlertData } from "../death/HealthAlert";
+import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import { currentOnboardingMission } from "../onboarding/OnboardingSmallEvents";
 
 /**
  * Token cost calculation result
@@ -34,24 +40,22 @@ export interface TokenCostUnavailable {
 }
 
 /**
- * Calculate the token cost for advancing using tokens
- * @param effectId - The current effect of the player
- * @param effectRemainingTime - The remaining time of the effect in milliseconds
+ * Calculate the token cost for advancing using tokens. The tokens also skip the activities they can end (occupied,
+ * working, fishing, sore feet), at a cost growing with the remaining time; no other activity can be skipped
+ * @param effectId - The current activity of the player
+ * @param effectRemainingTime - The remaining time of the activity in milliseconds
  */
 export function calculateTokenCost(effectId: string, effectRemainingTime: Millisecond): TokenCostResult | TokenCostUnavailable {
-	// If the effect has expired (remaining time <= 0), treat it as no effect
-	const activeEffectId = effectRemainingTime <= 0 ? Effect.NO_EFFECT.id : effectId;
-
-	// If player has an alteration other than occupied or no_effect, tokens cannot be used
-	if (activeEffectId !== Effect.NO_EFFECT.id && activeEffectId !== Effect.OCCUPIED.id) {
+	// If the activity has expired (remaining time <= 0), treat it as no activity
+	const activity = effectRemainingTime > 0 ? Effect.getById(effectId) ?? Effect.NO_EFFECT : Effect.NO_EFFECT;
+	const skipsActivity = activity !== Effect.NO_EFFECT;
+	if (skipsActivity && !activity.allowsExit(ACTIVITY_EXITS.TOKENS)) {
 		return { canUseTokens: false };
 	}
 
-	// Base cost is 1 token
+	// Base cost is 1 token, plus 1 token per 20 minutes of the remaining activity
 	let cost = TokensConstants.REPORT.BASE_COST;
-
-	// If occupied, add 1 token per 20 minutes of remaining time
-	if (activeEffectId === Effect.OCCUPIED.id) {
+	if (skipsActivity) {
 		const remainingMinutes = millisecondsToMinutes(effectRemainingTime);
 		cost += Math.ceil(remainingMinutes / TokensConstants.REPORT.MINUTES_PER_ADDITIONAL_TOKEN);
 	}
@@ -173,39 +177,23 @@ function buildTokenData(
 		return undefined;
 	}
 
-	return {
-		cost: tokenCostResult.cost,
-		canAfford: player.tokens >= tokenCostResult.cost
-	};
-}
-
-/**
- * Heal button data
- */
-interface HealButtonData {
-	price: number;
-	canAfford: boolean;
-}
-
-/**
- * Build heal button data if applicable
- */
-function buildHealData(
-	player: Player,
-	effectId: string | null
-): HealButtonData | undefined {
-	/*
-	 * OCCUPIED cannot be healed via report
-	 * JAILED should not show heal button
-	 */
-	if (!effectId || effectId === Effect.OCCUPIED.id || effectId === Effect.JAILED.id) {
+	const canAfford = player.tokens >= tokenCostResult.cost;
+	if (hidesTokenOffer(player, canAfford)) {
 		return undefined;
 	}
-	const price = calculateHealAlterationPrice(player);
+
 	return {
-		price,
-		canAfford: player.money >= price
+		cost: tokenCostResult.cost,
+		canAfford
 	};
+}
+
+/**
+ * The sheet of the affection of the player, told at the head of the report, when they have one
+ */
+async function affectionSheetField(player: Player, date: Date): Promise<Pick<CommandReportTravelSummaryRes, "affectionSheet">> {
+	const affectionSheet = await buildAffectionSheet(player, date);
+	return affectionSheet ? { affectionSheet } : {};
 }
 
 function isStationaryInCity(player: Player): boolean {
@@ -235,6 +223,7 @@ export async function sendTravelPath(
 
 	// Calculate token cost
 	const tokenCostResult = calculateTokenCost(effectId ?? Effect.NO_EFFECT.id, timeData.effectRemainingTime);
+	const onboardingMission = currentOnboardingMission(await PlayerMissionsInfos.getOfPlayer(player.id));
 
 	response.push(makePacket(CommandReportTravelSummaryRes, {
 		effect: travelSummaryData.effect ?? undefined,
@@ -256,7 +245,21 @@ export async function sendTravelPath(
 		},
 		isOnBoat: travelSummaryData.isOnBoat,
 		tokens: buildTokenData(tokenCostResult, player),
-		heal: buildHealData(player, effectId),
-		isInCity: isStationaryInCity(player)
+		...await affectionSheetField(player, date),
+		...buildActivityExitsData(player, date),
+		isInCity: isStationaryInCity(player),
+		...await buildDeathThreatData(player, date),
+		...onboardingMission ? { onboardingMission } : {}
 	}));
+}
+
+/**
+ * What the report shows about the threat of death: the health alert and the debt left by a former death
+ */
+async function buildDeathThreatData(player: Player, date: Date): Promise<Pick<CommandReportTravelSummaryRes, "healthAlert" | "debt">> {
+	const healthAlert = await buildHealthAlertData(player, date);
+	return {
+		...healthAlert ? { healthAlert } : {},
+		...player.isMoneyFrozen() ? { debt: player.debt } : {}
+	};
 }

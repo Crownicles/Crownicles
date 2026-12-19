@@ -32,6 +32,8 @@ import { DisenchantableItem } from "../../types/DisenchantableItem";
 import { EnchantmentCost } from "../../types/ItemEnchantment";
 import { EnchantmentTransferSource } from "../../types/EnchantmentTransfer";
 import { MapLocationType } from "../../constants/MapLocationConstants";
+import { AffectionSheet } from "../../types/AffectionSheet";
+import { AffectionRefusal } from "../../types/AlterationTypes";
 
 /**
  * Mernil's next stop: the city where he will be tomorrow and the enchantment he will offer there
@@ -69,6 +71,25 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 	 * Points the player is guaranteed to receive when leaving the city, the random bonus being drawn on exit
 	 */
 	minimumCityStayScore?: number;
+
+	/**
+	 * The sheet of the affection of the player, shown at the head of the city and in « Se soigner »
+	 */
+	affectionSheet?: AffectionSheet;
+
+	/**
+	 * The affection refusing the purchases at the notary, and why. Paying a debt or claiming a rent stay possible
+	 */
+	notaryPurchaseRefusal?: {
+		affectionId: string;
+		refusal: AffectionRefusal;
+	};
+
+	/**
+	 * A tired player during the cooldown of the beds only catches up this many minutes of sleep in a bed (inn room,
+	 * home or apartment), instead of a night
+	 */
+	catchUpSleepMinutes?: number;
 
 	inns?: {
 		innId: string;
@@ -186,7 +207,7 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 				/** Total garden plots available */
 				totalPlots: number;
 
-				/** Garden access level — full UI vs harvest-only when accessing remotely with talisman */
+				/** Garden access level — full UI, harvest-only when accessing remotely with talisman, or view-only when out of action */
 				accessMode: GardenAccessMode;
 
 				/** Watering state: unix-ms when watering becomes available again (null = available now) */
@@ -479,6 +500,17 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 		/** Apartments owned by the player, with their current accumulated rent. */
 		ownedApartments: OwnedApartmentSummary[];
 	};
+
+	/**
+	 * Debt the player owes at the notary since a death, present while it is not repaid: their money is frozen until then.
+	 * The notary of every city takes the repayment, in one or several times
+	 */
+	notaryDebt?: {
+		debt: number;
+
+		// Money the player carries, the most they can repay now
+		money: number;
+	};
 }
 
 export type EnchanterCityData = NonNullable<ReactionCollectorCityData["enchanter"]>;
@@ -621,6 +653,9 @@ export class ReactionCollectorApartmentClaimRentReaction extends ReactionCollect
 	apartmentId!: number;
 }
 
+/** Reaction for repaying the debt owed at the notary with the money carried, as much as it covers */
+export class ReactionCollectorNotaryRepayDebtReaction extends ReactionCollectorReaction {}
+
 /**
  * Union type for all city reactions
  */
@@ -651,7 +686,8 @@ type CityReaction =
 	| ReactionCollectorGuildDomainMenuReaction
 	| ReactionCollectorGuildDomainNotaryReaction
 	| ReactionCollectorApartmentBuyReaction
-	| ReactionCollectorApartmentClaimRentReaction;
+	| ReactionCollectorApartmentClaimRentReaction
+	| ReactionCollectorNotaryRepayDebtReaction;
 
 /**
  * Packet type for the city reaction collector
@@ -756,8 +792,9 @@ export class ReactionCollectorCity extends ReactionCollector {
 		}
 		const homeMenuReaction = this.buildReaction(ReactionCollectorHomeMenuReaction, {});
 
-		// Bed regen is suppressed in remote-garden (read-only) access: the player isn't physically home.
-		const isRemoteGardenView = this.data.home.owned.garden?.accessMode === GardenAccessMode.READ_ONLY;
+		// Bed regen is suppressed when the garden is only looked at (remote or out of action): the bed is not at hand.
+		const gardenAccessMode = this.data.home.owned.garden?.accessMode;
+		const isRemoteGardenView = gardenAccessMode !== undefined && gardenAccessMode !== GardenAccessMode.FULL;
 		const homeBedReactions = isRemoteGardenView
 			? []
 			: [this.buildReaction(ReactionCollectorHomeBedReaction, {})];
@@ -792,8 +829,10 @@ export class ReactionCollectorCity extends ReactionCollector {
 			type: string; data: ReactionCollectorReaction;
 		}[] = [];
 
-		// Harvest reaction (always available if garden exists)
-		reactions.push(this.buildReaction(ReactionCollectorGardenHarvestReaction, {}));
+		// Harvest reaction (available if the garden exists, unless the player can only look at it)
+		if (garden.accessMode !== GardenAccessMode.VIEW_ONLY) {
+			reactions.push(this.buildReaction(ReactionCollectorGardenHarvestReaction, {}));
+		}
 
 		// Water reaction only when the player is physically in their home (full access)
 		if (garden.accessMode === GardenAccessMode.FULL) {
@@ -937,6 +976,10 @@ export class ReactionCollectorCity extends ReactionCollector {
 			reactions.push(this.buildReaction(ReactionCollectorApartmentClaimRentReaction, {
 				apartmentId: owned.apartmentId
 			}));
+		}
+
+		if (this.data.notaryDebt) {
+			reactions.push(this.buildReaction(ReactionCollectorNotaryRepayDebtReaction, {}));
 		}
 
 		return reactions;

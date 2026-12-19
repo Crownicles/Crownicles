@@ -18,7 +18,10 @@ import "../../../src/packetHandlers/handlers/commands/player/ClassesCommandPacke
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { CommandClassesInfoPacketRes } from "../../../../Lib/src/packets/commands/CommandClassesInfoPacket";
 import { CommandMapDisplayRes } from "../../../../Lib/src/packets/commands/CommandMapPacket";
-import { CommandRespawnPacketRes } from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
+import {
+	CommandRespawnPacketRes, CommandRespawnWaitPacketRes
+} from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
+import { buildRespawnConfirmation } from "../../../src/commands/player/RespawnCommand";
 import { CommandUpdatePacketRes } from "../../../../Lib/src/packets/commands/CommandUpdatePacket";
 import {
 	CommandGardenClosedRes, CommandGardenNoAccessRes, GardenNoAccessReason
@@ -171,18 +174,96 @@ describe("map", () => {
 });
 
 describe("respawn", () => {
-	it.each([
-		[1, "qu'1"],
-		[250, "250"]
-	])("tells the score lost by the respawn (%i)", async (lostScore, expected) => {
+	// French numbers group thousands with a narrow no-break space
+	const bold = (amount: string): RegExp => new RegExp(`\\*\\*${amount.replace(" ", "\\s")}\\*\\*`, "u");
+	const respawned = {
+		lostScore: 1650,
+		health: 30,
+		maxHealth: 100,
+		restedHealth: 0,
+		repairBill: 0,
+		paidMoney: 0,
+		debtAdded: 0,
+		debtErased: 0,
+		debt: 0
+	};
+
+	it("tells the health given back and the score lost by the respawn", async () => {
 		const {
 			interaction, context
 		} = fakeCommand("Phoenix");
-		await dispatch(context, makePacket(CommandRespawnPacketRes, { lostScore }));
+		await dispatch(context, makePacket(CommandRespawnPacketRes, respawned));
 
-		const message = singleMessage(interaction);
-		expect(message.payload).toMatchObject({ content: expect.stringContaining("Phoenix") });
-		expect((message.payload as { content: string }).content).toContain(expected);
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.author?.name).toContain("Phoenix");
+		expect(embed.description).toContain("**30 / 100**");
+		expect(embed.description).toMatch(bold("1 650"));
+		expect(embed.description).not.toContain("notaire");
+	});
+
+	it("details the repair bill, the part paid, the debt added, the part erased and the total debt", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnPacketRes, {
+			...respawned, repairBill: 30000, paidMoney: 5000, debtAdded: 12000, debtErased: 13000, debt: 12000
+		}));
+
+		const description = embedsOf(singleMessage(interaction))[0].description ?? "";
+		for (const amount of ["30 000", "5 000", "12 000", "13 000"]) {
+			expect(description).toMatch(bold(amount));
+		}
+		expect(description).toContain("Dette totale");
+	});
+
+	it("tells the part of the health the rest while down gave back", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnPacketRes, {
+			...respawned, health: 50, restedHealth: 20
+		}));
+
+		expect(embedsOf(singleMessage(interaction))[0].description).toContain("**50 / 100**, dont **20** reprises au repos");
+	});
+
+	it("tells the player staying down when the rest gives back the whole health", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnWaitPacketRes, { fullRecoveryAt: Date.UTC(2026, 11, 14, 18) }));
+
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.author?.name).toContain("vous restez à terre");
+		expect(embed.description).toContain(`<t:${Date.UTC(2026, 11, 14, 18) / 1000}:R>`);
+	});
+
+	it("shows before coming back the health given back now, the end of the rest and what coming back costs", () => {
+		const confirmation = buildRespawnConfirmation({
+			health: 33,
+			maxHealth: 60,
+			fullRecoveryAt: Date.UTC(2026, 11, 14, 18),
+			lostScore: 1200,
+			repairBill: 3400,
+			debtAdded: 900
+		}, "fr");
+
+		expect(confirmation).toContain("Vie au retour : **33 / 60**");
+		expect(confirmation).toContain(`<t:${Date.UTC(2026, 11, 14, 18) / 1000}:R>`);
+		for (const amount of ["1 200", "3 400", "900"]) {
+			expect(confirmation).toMatch(bold(amount));
+		}
+	});
+
+	it("tells the alteration of the lethal outcome given back with its duration", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnPacketRes, {
+			...respawned, alteration: { effectId: "occupied", duration: 90 }
+		}));
+
+		expect(embedsOf(singleMessage(interaction))[0].description).toContain(CrowniclesIcons.effects.occupied);
 	});
 });
 

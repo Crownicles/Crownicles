@@ -16,6 +16,7 @@ import "../../src/packetHandlers/handlers/smallEvents/farmer";
 import "../../src/packetHandlers/handlers/smallEvents/findItem";
 import "../../src/packetHandlers/handlers/smallEvents/findPotion";
 import "../../src/packetHandlers/handlers/smallEvents/haunted";
+import "../../src/packetHandlers/handlers/smallEvents/outcomeTimeGain";
 import "../../src/packetHandlers/handlers/smallEvents/smallBad";
 import "../../src/packetHandlers/handlers/smallEvents/staffMember";
 import "../../src/packetHandlers/handlers/smallEvents/ultimateFoodMerchant";
@@ -34,6 +35,7 @@ import { SmallEventFarmerPacket } from "../../../Lib/src/packets/smallEvents/Sma
 import { SmallEventFindItemPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFindItemPacket";
 import { SmallEventFindPotionPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFindPotionPacket";
 import { SmallEventHauntedPacket } from "../../../Lib/src/packets/smallEvents/SmallEventHauntedPacket";
+import { SmallEventOutcomeTimeGainPacket } from "../../../Lib/src/packets/smallEvents/SmallEventOutcomeTimeGainPacket";
 import {
 	SmallEventBadIssue, SmallEventSmallBadPacket
 } from "../../../Lib/src/packets/smallEvents/SmallEventSmallBadPacket";
@@ -81,6 +83,10 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 	[makePacket(SmallEventFindItemPacket, {}), "findItem", []],
 	[makePacket(SmallEventFindPotionPacket, {}), "findPotion", []],
 	[makePacket(SmallEventHauntedPacket, {}), "haunted", []],
+	// The text of the outcome that gave the time gain, then the time gained
+	[makePacket(SmallEventOutcomeTimeGainPacket, {
+		amount: 60, eventId: 23, possibilityId: "help", outcomeId: "10"
+	}), "outcomeTimeGain", ["À l'arrière du chariot des comédiens", "Vous avez gagné **1 heure ⌛** sur votre trajet."]],
 	[makePacket(SmallEventSmallBadPacket, {
 		amount: 15, issue: SmallEventBadIssue.HEALTH
 	}), "smallBad", ["15"]],

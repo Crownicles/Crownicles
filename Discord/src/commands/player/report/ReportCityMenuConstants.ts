@@ -25,6 +25,9 @@ export const ReportCityMenuIds = {
 	/** Castle archivist who tracks final island boss records. */
 	BOSS_ARCHIVIST_MENU: "BOSS_ARCHIVIST_MENU",
 
+	/** « Se soigner »: the sheet of the affection and where to find its remedies */
+	HEAL_MENU: "HEAL_MENU",
+
 	BOSS_ARCHIVIST_PERSONAL_MENU: "BOSS_ARCHIVIST_PERSONAL_MENU",
 
 	BOSS_ARCHIVIST_LEADERBOARD_MENU: "BOSS_ARCHIVIST_LEADERBOARD_MENU",
@@ -86,6 +89,9 @@ export const ReportCityMenuIds = {
 
 	/** Prefix for claim-rent buttons (followed by apartmentId) */
 	APARTMENT_CLAIM_RENT_PREFIX: "APARTMENT_CLAIM_RENT_",
+
+	/** Repay the debt owed at the notary since a death */
+	NOTARY_REPAY_DEBT: "NOTARY_REPAY_DEBT",
 
 	// --- Guild domain ---
 	/** Guild domain sub-menu */

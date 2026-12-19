@@ -35,6 +35,7 @@ import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 
 type WitchEventSelection = {
@@ -98,7 +99,7 @@ async function givePotion(context: PacketContext, player: Player, potionToGive: 
  */
 async function applyOutcome(outcome: WitchActionOutcomeType, selectedEvent: WitchAction, context: PacketContext, player: Player, response: CrowniclesPacket[]): Promise<RecipeDisplayInfo | undefined> {
 	if (selectedEvent.forceEffect || outcome === WitchActionOutcomeType.EFFECT) {
-		await selectedEvent.giveEffect(player);
+		await selectedEvent.giveEffect(player, response);
 	}
 	if (outcome === WitchActionOutcomeType.LIFE_LOSS) {
 		await player.addHealth({
@@ -162,7 +163,7 @@ async function runWitchEndCallbackUnderLock(
 	// There is a chance that the player will get a no effect potion, no matter what he chose
 	if (RandomUtils.crowniclesRandom.bool(SmallEventConstants.WITCH.NO_EFFECT_CHANCE)) {
 		if (selectedEvent.forceEffect) {
-			await selectedEvent.giveEffect(player);
+			await selectedEvent.giveEffect(player, response);
 		}
 		resultPacket.outcome = WitchActionOutcomeType.POTION;
 
@@ -201,7 +202,8 @@ export const smallEventFuncs: SmallEventFuncs = {
 
 		const collector = new ReactionCollectorWitch(
 			Object.values(events)
-				.map(event => ({ id: event.id }))
+				.map(event => ({ id: event.id })),
+			hasAffectionFlag(player, "masksChoices")
 		);
 
 		const packet = new ReactionCollectorInstance(

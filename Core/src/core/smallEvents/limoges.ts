@@ -23,6 +23,8 @@ import { TravelTime } from "../maps/TravelTime";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import Player from "../database/game/models/Player";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { reportExperience } from "../onboarding/OnboardingExperience";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 const PENALTY_TYPES: SmallEventLimogesPenaltyType[] = [
 	SmallEventLimogesPenaltyType.HEALTH,
@@ -57,8 +59,8 @@ function getRandomQuestion(properties: LimogesProperties): LimogesQuestion {
 	return RandomUtils.crowniclesRandom.pick(properties.questions);
 }
 
-function createCollector(question: LimogesQuestion): ReactionCollectorLimoges {
-	return new ReactionCollectorLimoges(question.id);
+function createCollector(question: LimogesQuestion, player: Player): ReactionCollectorLimoges {
+	return new ReactionCollectorLimoges(question.id, hasAffectionFlag(player, "masksChoices"));
 }
 
 async function applyFavorableOutcome(
@@ -66,7 +68,7 @@ async function applyFavorableOutcome(
 	response: CrowniclesPacket[],
 	properties: LimogesProperties
 ): Promise<Required<SmallEventLimogesPacket>["reward"]> {
-	const experience = RandomUtils.rangedInt(properties.reward.experience);
+	const experience = reportExperience(player, RandomUtils.rangedInt(properties.reward.experience));
 	const score = RandomUtils.rangedInt(properties.reward.score);
 	await player.addExperience({
 		amount: experience,
@@ -110,7 +112,7 @@ async function applyUnfavorableOutcome(
 
 	switch (penaltyType) {
 		case SmallEventLimogesPenaltyType.HEALTH: {
-			amount = RandomUtils.rangedInt(properties.penalty.health);
+			amount = -player.capHealthLoss(-RandomUtils.rangedInt(properties.penalty.health));
 			await player.addHealth({
 				amount: -amount,
 				response,
@@ -190,7 +192,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const properties = SmallEventDataController.instance.getById("limoges")!
 			.getProperties<LimogesProperties>();
 		const question = getRandomQuestion(properties);
-		const collector = createCollector(question);
+		const collector = createCollector(question, player);
 		const packet = new ReactionCollectorInstance(
 			collector,
 			context,

@@ -12,6 +12,9 @@ import { SmallEventBigBadPacket } from "../../../../Lib/src/packets/smallEvents/
 import { Maps } from "../maps/Maps";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { SmallEventBigBadKind } from "../../../../Lib/src/types/SmallEventBigBadKind";
+import {
+	snapshotAffection, tellFallenAffection
+} from "../alterations/AffectionSheet";
 
 type BigBadProperties = {
 	alterationStories: {
@@ -30,7 +33,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const bigBadProperties = SmallEventDataController.instance.getById("bigBad")!.getProperties<BigBadProperties>();
 		switch (outRand) {
 			case SmallEventBigBadKind.LIFE_LOSS:
-				lifeLoss = RandomUtils.rangedInt(SmallEventConstants.BIG_BAD.HEALTH);
+				lifeLoss = -player.capHealthLoss(-RandomUtils.rangedInt(SmallEventConstants.BIG_BAD.HEALTH));
 				await player.addHealth({
 					amount: -lifeLoss,
 					response,
@@ -42,7 +45,9 @@ export const smallEventFuncs: SmallEventFuncs = {
 				effect = bigBadProperties.alterationStories[seFallen].alte;
 				const resolvedEffect = Effect.getById(effect);
 				if (resolvedEffect) {
+					const previous = snapshotAffection(player);
 					await TravelTime.applyEffect(player, resolvedEffect, 0, new Date(), NumberChangeReason.SMALL_EVENT);
+					await tellFallenAffection(player, resolvedEffect, response, previous);
 				}
 				const tags = bigBadProperties.alterationStories[seFallen].tags;
 				if (tags) {

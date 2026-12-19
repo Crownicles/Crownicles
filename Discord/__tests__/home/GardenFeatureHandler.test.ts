@@ -747,6 +747,21 @@ describe("GardenFeatureHandler", () => {
 			expect(compostButton).toBeUndefined();
 		});
 
+		it("tells a player out of action that the garden can only be looked at", () => {
+			const garden = {
+				...createGardenData({
+					eligibility: {
+						canHarvest: false, canPlantSeed: false, canWaterGarden: false, canCompost: false
+					}
+				}),
+				accessMode: "viewOnly"
+			} as unknown as ReturnType<typeof createGardenData>;
+			const ctx = createHandlerContext({ homeData: createHomeData({ garden }) });
+
+			expect(handler.getSubMenuDescription!(ctx)).toContain("commands:garden.viewOnly");
+			expect(handler.getSubMenuDescription!(createHandlerContext({ homeData: createHomeData({ garden: createGardenData() }) }))).not.toContain("commands:garden.viewOnly");
+		});
+
 		it("should NOT include compost button when garden is READ_ONLY", () => {
 			const garden = {
 				...createGardenData({

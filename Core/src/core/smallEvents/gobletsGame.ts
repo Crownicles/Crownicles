@@ -28,6 +28,7 @@ import {
 } from "../utils/ItemUtils";
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 /**
  * Get strategy config based on the chosen strategy
@@ -72,6 +73,7 @@ async function manageHealthLost(
 	if (malus === SmallEventGobletsGameMalus.END) {
 		packet.value = Math.round(packet.value * SmallEventConstants.GOBLETS_GAME.HEALTH_LOST.END_INTENSIFIER - SmallEventConstants.GOBLETS_GAME.HEALTH_LOST.END_ADJUSTER);
 	}
+	packet.value = -player.capHealthLoss(-packet.value);
 	await player.addHealth({
 		amount: -packet.value,
 		response,
@@ -172,7 +174,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 	executeSmallEvent: (player, {
 		response, context
 	}) => {
-		const collector = new ReactionCollectorGobletsGame();
+		const collector = new ReactionCollectorGobletsGame(hasAffectionFlag(player, "masksChoices"));
 
 		const endCallback: EndCallback = async (collector, response) => {
 			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.GOBLET_CHOOSE);

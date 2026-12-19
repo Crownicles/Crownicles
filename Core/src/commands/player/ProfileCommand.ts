@@ -37,6 +37,11 @@ import { PlayerBadgesManager } from "../../core/database/game/models/PlayerBadge
 import { getCookingGrade } from "../../../../Lib/src/constants/CookingConstants";
 import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import {
+	buildAffectionSheet, inheritedFromData
+} from "../../core/alterations/AffectionSheet";
+import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
 
 /**
  * Get the current campaign progression of the player
@@ -116,6 +121,20 @@ function buildEffectData(player: Player): {
 		healed: (new Date() >= player.effectEndDate) && player.effectId !== Effect.NO_EFFECT.id,
 		hasTimeDisplay: player.isUnderEffect()
 	};
+}
+
+/**
+ * Build affection data for profile
+ */
+function buildAffectionData(player: Player): CommandProfilePacketRes["playerData"]["affection"] {
+	const affection = player.getAffection();
+	return affection
+		? {
+			id: affection.id,
+			timeLeft: player.affectionRemainingTime(),
+			...inheritedFromData(player)
+		}
+		: undefined;
 }
 
 /**
@@ -238,6 +257,9 @@ interface ProfileFetchedData {
 	playerActiveObjects: PlayerActiveObjects;
 	home: Home | null;
 	gloryRank: number;
+
+	// The sheet of the affection, on one's own profile only
+	affectionSheet: AffectionSheet | null;
 }
 
 /**
@@ -273,6 +295,8 @@ async function buildProfilePacket(
 			destinationId: destinationId ?? undefined,
 			mapTypeId: resolveMapTypeId(destinationId),
 			effect: buildEffectData(toCheckPlayer),
+			affection: buildAffectionData(toCheckPlayer),
+			...data.affectionSheet ? { affectionSheet: data.affectionSheet } : {},
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
 			missions: {
 				gems: data.missionsInfo.gems,
@@ -288,6 +312,7 @@ async function buildProfilePacket(
 				max: toCheckPlayer.getMaxHealth()
 			},
 			money: toCheckPlayer.money,
+			...toCheckPlayer.isMoneyFrozen() ? { debt: toCheckPlayer.debt } : {},
 			tokens: tokenData,
 			kingChallengeTier: toCheckPlayer.kingChallengeTier,
 			cooking: cookingData
@@ -297,6 +322,7 @@ async function buildProfilePacket(
 
 export default class ProfileCommand {
 	@commandRequires(CommandProfilePacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -329,9 +355,10 @@ export default class ProfileCommand {
 		]);
 
 		const gloryRank = await resolveGloryRank(toCheckPlayer);
+		const affectionSheet = toCheckPlayer.id === player.id ? await buildAffectionSheet(toCheckPlayer) : null;
 
 		response.push(await buildProfilePacket(toCheckPlayer, {
-			guild, rank, numberOfPlayers, petEntity, missionsInfo, playerActiveObjects, home, gloryRank
+			guild, rank, numberOfPlayers, petEntity, missionsInfo, playerActiveObjects, home, gloryRank, affectionSheet
 		}));
 	}
 }

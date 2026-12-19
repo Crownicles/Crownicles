@@ -383,6 +383,25 @@ export class InventorySlots {
 		};
 	}
 
+	/**
+	 * Remove a potion from its slot, only while the slot still holds it: the equipped slot gets the default potion back,
+	 * a reserve slot is freed
+	 * @returns whether the potion was removed
+	 */
+	static async removePotionIfHeld(playerId: number, slot: number, potionId: number): Promise<boolean> {
+		const where = {
+			playerId,
+			slot,
+			itemCategory: ItemCategory.POTION,
+			itemId: potionId
+		};
+		if (slot === InventoryConstants.DEFAULT_SLOT_VALUE) {
+			const [updatedRows] = await InventorySlot.update({ itemId: InventoryConstants.POTION_DEFAULT_ID }, { where });
+			return updatedRows > 0;
+		}
+		return await InventorySlot.destroy({ where }) > 0;
+	}
+
 	static async getItem(playerId: number, slot: number, category: number): Promise<InventorySlot | null> {
 		return await InventorySlot.findOne({
 			where: {

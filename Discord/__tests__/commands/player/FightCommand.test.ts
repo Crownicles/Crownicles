@@ -38,6 +38,9 @@ import {
 } from "../../mocks/DiscordRenderHarness";
 import { knownPlayers } from "../../mocks/DiscordRenderMocks";
 import frenchCommands from "../../../../Lang/fr/commands.json";
+import {
+	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES, FighterAffectionEffects
+} from "../../../../Lib/src/types/FightAffection";
 
 beforeAll(() => {
 	setupRendering();
@@ -257,6 +260,140 @@ describe("fight history", () => {
 		const history = command.interaction.messages.map(renderedText).join("\n");
 		expect(history).toContain("Invocation de 7 alliés");
 		expect(history).toContain("Dégâts infligés : 120");
+	});
+});
+
+describe("affections in the fight", () => {
+	const burnedStart = {
+		alterationId: "burned", outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+	};
+	const burning: FighterAffectionEffects = {
+		affectionId: "burning",
+		startingState: burnedStart,
+		backgroundEffects: []
+	};
+	const hurt: FighterAffectionEffects = {
+		affectionId: "hurt",
+		backgroundEffects: [{
+			effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN, multiplier: 1.25
+		}]
+	};
+
+	it("warns the player of what its affection will do before it confirms the fight", () => {
+		const description = buildFightConfirmationDescription("fr", "Jack", {
+			playerStats: playerStats(),
+			affection: {
+				affectionId: "drunk",
+				backgroundEffects: [
+					{
+						effect: FIGHT_BACKGROUND_EFFECTS.ATTACK, multiplier: 1.05
+					},
+					{
+						effect: FIGHT_BACKGROUND_EFFECTS.DEFENSE, multiplier: 0.7
+					}
+				]
+			}
+		}, "common");
+
+		expect(description).toContain("Votre affection pèsera sur ce combat");
+		expect(description).toContain("**Ivre** : attaque +5 % et défense -30 %");
+	});
+
+	it("does not warn a player without affection", () => {
+		expect(buildFightConfirmationDescription("fr", "Jack", { playerStats: playerStats() }, "common")).not.toContain("affection");
+	});
+
+	it("introduces the affection of each fighter under its actions, the defender included", async () => {
+		const command = fakeCommand("Fighter");
+
+		await dispatch(command.context, introduction({
+			fightInitiatorAffection: burning,
+			fightOpponentAffection: hurt
+		}));
+
+		const [initiator, opponent] = introOf(command.interaction).fields ?? [];
+		expect(initiator.value).toContain("Affection de Fighter");
+		expect(initiator.value).toContain("**Brûlé** : commence le combat brûlé");
+		expect(opponent.value).toContain("**Blessé** : dégâts reçus +25 %");
+	});
+
+	it("tells the starting states before the first turn, set or avoided by the weapon, and the part of the affections", async () => {
+		const command = fakeCommand("Fighter");
+		const fightId = "affection-fight";
+		await dispatch(command.context, introduction({ fightId }));
+
+		await dispatch(command.context, makePacket(CommandFightHistoryItemPacket, {
+			fightId,
+			fighterKeycloakId: "Fighter-keycloak-id",
+			fightActionId: "burned",
+			affectionStartingState: {
+				affectionId: "burning", startingState: burnedStart
+			}
+		}));
+		await dispatch(command.context, makePacket(CommandFightHistoryItemPacket, {
+			fightId,
+			fighterKeycloakId: "rival-keycloak-id",
+			fightActionId: "frozen",
+			affectionStartingState: {
+				affectionId: "freezing",
+				startingState: {
+					alterationId: "frozen", outcome: FIGHT_STARTING_STATE_OUTCOMES.AVOIDED, enchantmentId: "burnedDamage1"
+				}
+			}
+		}));
+		await dispatch(command.context, makePacket(CommandFightHistoryItemPacket, {
+			fightId,
+			fighterKeycloakId: "Fighter-keycloak-id",
+			fightActionId: "simpleAttack",
+			status: "normal",
+			fightActionEffectDealt: { damages: 50 },
+			fightActionEffectReceived: { energy: 20 },
+			affectionShares: {
+				damages: {
+					affectionId: "hurt", multiplier: 1.25
+				},
+				energy: {
+					affectionId: "sick", multiplier: 0.5
+				}
+			}
+		}));
+
+		const history = command.interaction.messages.map(renderedText).join("\n");
+		expect(history).toContain("La brûlure de **Fighter** se ravive.");
+		expect(history).toContain("L'Aspect de feu de **Rival** réchauffe ses membres engourdis.");
+		expect(history).toContain(`Dégâts infligés : 50\` (dont +25 % ${CrowniclesIcons.effects.hurt})`);
+		expect(history).toContain(`Énergie récupérée : 20\` (soin -50 % ${CrowniclesIcons.effects.sick})`);
+	});
+
+	it("marks the stats an affection modifies in the status of the turn", async () => {
+		const command = fakeCommand("Fighter");
+		const fightId = "affected-status";
+		await dispatch(command.context, introduction({ fightId }));
+		const stats = {
+			power: 100, attack: 105, defense: 70, speed: 50, breath: 2, maxBreath: 6, breathRegen: 2
+		};
+
+		await dispatch(command.context, makePacket(CommandFightStatusPacket, {
+			fightId,
+			numberOfTurn: 1,
+			maxNumberOfTurn: 26,
+			activeFighter: {
+				keycloakId: "Fighter-keycloak-id",
+				stats,
+				affectedStats: {
+					affectionId: "drunk", stats: ["attack", "defense"]
+				}
+			},
+			defendingFighter: {
+				keycloakId: "rival-keycloak-id", stats
+			}
+		}));
+
+		const status = command.interaction.messages.map(renderedText).join("\n");
+		expect(status).toContain(`105 ${CrowniclesIcons.effects.drunk}`);
+		expect(status).toContain(`70 ${CrowniclesIcons.effects.drunk}`);
+		expect(status).not.toContain(`50 ${CrowniclesIcons.effects.drunk}`);
+		expect(status).not.toContain("Affection}}");
 	});
 });
 

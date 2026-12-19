@@ -132,6 +132,9 @@ async function exportMissionData(
 				dailyMissionBlob: missionsInfo.dailyMissionBlob?.toString("base64"),
 				campaignProgression: missionsInfo.campaignProgression,
 				campaignBlob: missionsInfo.campaignBlob,
+				royalLettersReceived: missionsInfo.royalLettersReceived,
+				lastRoyalLetterAt: missionsInfo.lastRoyalLetterAt,
+				royalLettersNotified: missionsInfo.royalLettersNotified,
 				createdAt: missionsInfo.createdAt,
 				updatedAt: missionsInfo.updatedAt
 			}
@@ -462,14 +465,9 @@ async function exportGuildData(
 }
 
 /**
- * Exports player core data from the game database (files 01-23)
+ * 1. Player core data (REQUIRED under GDPR Art. 15)
  */
-export async function exportPlayerData(
-	player: NonNullable<Player>,
-	anonymizer: GDPRAnonymizer,
-	csvFiles: GDPRCsvFiles
-): Promise<void> {
-	// 1. Player core data (REQUIRED under GDPR Art. 15)
+function exportPlayerCoreData(player: NonNullable<Player>, anonymizer: GDPRAnonymizer, csvFiles: GDPRCsvFiles): void {
 	csvFiles["01_player.csv"] = toCSV([
 		{
 			anonymizedId: anonymizer.getAnonymizedPlayerId(),
@@ -488,11 +486,26 @@ export async function exportPlayerData(
 			effectId: player.effectId,
 			effectEndDate: player.effectEndDate,
 			effectDuration: player.effectDuration,
+			affectionId: player.affectionId,
+			affectionStartDate: player.affectionStartDate,
+			affectionEndDate: player.affectionEndDate,
+			affectionLastsUntilTrigger: player.affectionLastsUntilTrigger,
+			affectionHealthLost: player.affectionHealthLost,
+			rationEatenAt: player.rationEatenAt,
+			affectionInheritedFrom: player.affectionInheritedFrom,
 			defenseGloryPoints: player.defenseGloryPoints,
 			attackGloryPoints: player.attackGloryPoints,
 			gloryPointsLastSeason: player.gloryPointsLastSeason,
 			guardGloryPoints: player.guardGloryPoints,
 			rage: player.rage,
+			karma: player.karma,
+			debt: player.debt,
+			deathEffectId: player.deathEffectId,
+			deathEffectLostTime: player.deathEffectLostTime,
+			recentRepairBills: player.recentRepairBills,
+			convalescenceNotified: player.convalescenceNotified,
+			activityEndPending: player.activityEndPending,
+			affectionEndPending: player.affectionEndPending,
 			fightPointsLost: player.fightPointsLost,
 			fightCountdown: player.fightCountdown,
 			mapLinkId: player.mapLinkId,
@@ -502,6 +515,7 @@ export async function exportPlayerData(
 			lastActivityAt: player.lastActivityAt,
 			lastPetFree: player.lastPetFree,
 			nextEvent: player.nextEvent,
+			pendingTimeGain: player.pendingTimeGain,
 			lastMealAt: player.lastMealAt,
 			cookingLevel: player.cookingLevel,
 			cookingExperience: player.cookingExperience,
@@ -514,6 +528,18 @@ export async function exportPlayerData(
 			updatedAt: player.updatedAt
 		}
 	]);
+}
+
+/**
+ * Exports player core data from the game database (files 01-23)
+ */
+export async function exportPlayerData(
+	player: NonNullable<Player>,
+	anonymizer: GDPRAnonymizer,
+	csvFiles: GDPRCsvFiles
+): Promise<void> {
+	// 1. Player core data (REQUIRED under GDPR Art. 15)
+	exportPlayerCoreData(player, anonymizer, csvFiles);
 
 	// 2-4. Inventory data
 	await exportInventoryData(player.id, csvFiles);

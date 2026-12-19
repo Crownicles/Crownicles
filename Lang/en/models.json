@@ -1,4 +1,35 @@
 {
+  "alterations": {
+    "names": {
+      "sleeping": "Asleep",
+      "drunk": "Drunk",
+      "freezing": "Freezing",
+      "feetHurt": "Sore feet",
+      "hurt": "Injured",
+      "sick": "Sick",
+      "jailed": "Imprisoned",
+      "injured": "Seriously injured",
+      "occupied": "Busy",
+      "starving": "Hungry",
+      "confounded": "Dazed",
+      "scared": "Scared",
+      "lost": "Lost",
+      "fished": "Fishing",
+      "working": "Working",
+      "burning": "Burned",
+      "tired": "Tired",
+      "slow": "Slow",
+      "famished": "Famished",
+      "hypothermia": "Hypothermia",
+      "terrified": "Terrified",
+      "deadDrunk": "Dead drunk",
+      "infectedWound": "Infected wound",
+      "feverish": "Feverish",
+      "weakened": "Weakened",
+      "astray": "Disoriented"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})"
+  },
   "armors": {
     "0": "No shield or armor",
     "1": "Engi deflector shield",
@@ -1519,6 +1550,19 @@
       "name": "",
       "prefix": "of the"
     }
+  },
+  "petTags": {
+    "flying": "can fly",
+    "aquatic": "at home in water",
+    "nocturnal": "sees in the dark",
+    "fire": "masters fire",
+    "keenNose": "keen nose",
+    "mount": "can carry a rider",
+    "heavy": "very heavy",
+    "intimidating": "intimidating",
+    "climber": "climbs trees",
+    "grazer": "grazes",
+    "diver": "dives underwater"
   },
   "biomes": {
     "forest": "Forest",

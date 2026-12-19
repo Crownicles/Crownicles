@@ -7,6 +7,10 @@ import { AnnouncementPacket } from "../../../../Lib/src/packets/announcements/An
 import { NotificationPacket } from "../../../../Lib/src/packets/notifications/NotificationPacket";
 import { NotificationsSerializedPacket } from "../../../../Lib/src/packets/notifications/NotificationsSerializedPacket";
 import { PlayerDeathPacket } from "../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
+import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import { ALTERATION_END_CAUSES } from "../../../../Lib/src/constants/AlterationConstants";
 import { MqttTopicUtils } from "../../../../Lib/src/utils/MqttTopicUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { ErrorInternalPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
@@ -47,27 +51,40 @@ export abstract class PacketUtils {
 	}
 
 	/**
+	 * Packets explaining what an action did to the alterations of the player (an end by a cure, the share of an
+	 * affection in a health change, the sheet of an affection that fell): they are pushed while the action runs, but
+	 * read after its message. A natural end keeps its place, at the start of the report or after the event that
+	 * ended it
+	 * @param packet
+	 */
+	private static followsTheAction(packet: CrowniclesPacket): boolean {
+		if (packet instanceof PlayerAlterationEndedPacket) {
+			return packet.cause !== ALTERATION_END_CAUSES.NATURAL;
+		}
+		return packet instanceof PlayerHealthAffectedPacket || packet instanceof PlayerAffectionFallenPacket;
+	}
+
+	/**
 	 * The death of a player is detected as soon as their health reaches 0, which can happen in the middle of a flow
 	 * (e.g. before the outcome of a big event has been described). Sending the death packets last keeps the kill
 	 * check on the only chokepoint that cannot be forgotten while preserving a readable order for the player.
+	 * The packets telling what the action did to the alterations of the player come right before them.
 	 * @param packets
 	 */
-	private static moveDeathPacketsLast(packets: CrowniclesPacket[]): CrowniclesPacket[] {
-		const deathPackets = packets.filter(packet => packet instanceof PlayerDeathPacket);
-		if (deathPackets.length === 0) {
-			return packets;
-		}
-
+	private static orderPackets(packets: CrowniclesPacket[]): CrowniclesPacket[] {
+		const isDeath = (packet: CrowniclesPacket): boolean => packet instanceof PlayerDeathPacket;
+		const isTrailing = (packet: CrowniclesPacket): boolean => !isDeath(packet) && PacketUtils.followsTheAction(packet);
 		return [
-			...packets.filter(packet => !(packet instanceof PlayerDeathPacket)),
-			...deathPackets
+			...packets.filter(packet => !isDeath(packet) && !isTrailing(packet)),
+			...packets.filter(isTrailing),
+			...packets.filter(isDeath)
 		];
 	}
 
 	static sendPackets(context: PacketContext, packets: CrowniclesPacket[]): void {
 		const responsePacket = {
 			context,
-			packets: PacketUtils.moveDeathPacketsLast(packets)
+			packets: PacketUtils.orderPackets(packets)
 				.map(responsePacket => ({
 					name: responsePacket.constructor.name,
 					packet: responsePacket

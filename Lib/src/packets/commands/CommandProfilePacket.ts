@@ -3,6 +3,7 @@ import {
 } from "../CrowniclesPacket";
 import { SexTypeShort } from "../../constants/StringConstants";
 import { Badge } from "../../types/Badge";
+import { AffectionSheet } from "../../types/AffectionSheet";
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class CommandProfilePacketReq extends CrowniclesPacket {
@@ -51,6 +52,16 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			effect: string;
 			hasTimeDisplay: boolean;
 		};
+
+		// The affection of the player while it lasts, with the time left before its normal end and the fusions whose effects it kept
+		affection?: {
+			id: string;
+			timeLeft: number;
+			inheritedFrom?: string[];
+		};
+
+		// The sheet of the affection, on one's own profile only: where to find its remedies is one's own business
+		affectionSheet?: AffectionSheet;
 		classId?: number;
 		fightRanking?: {
 			glory: number;
@@ -79,6 +90,9 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			max: number;
 		};
 		money: number;
+
+		// Debt owed at the notary since a death, present while it is not repaid
+		debt?: number;
 		tokens?: {
 			value: number;
 			max: number;

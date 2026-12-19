@@ -2,16 +2,24 @@ import {
 	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, Message, parseEmoji
 } from "discord.js";
 import {
-	makePacket, PacketContext
+	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportBuyHealPacketReq,
+	CommandReportSetOffPacketReq,
 	CommandReportTravelSummaryRes,
-	CommandReportUseTokensPacketReq
+	CommandReportUseTokensPacketReq,
+	CommandReportWakeUpPacketReq,
+	ProlongedAffectionData,
+	SetOffCostData
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
+import { Effect } from "../../../../../../Lib/src/types/Effect";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
 import { Language } from "../../../../../../Lib/src/Language";
+import { StringUtils } from "../../../../utils/StringUtils";
+import {
+	createRemediesButton, REMEDIES_BUTTON_ID, showRemedies
+} from "../../../../utils/AffectionDetails";
 import {
 	asMilliseconds,
 	hoursToMilliseconds,
@@ -29,11 +37,31 @@ import {
 } from "../../../../utils/ErrorUtils";
 import { PacketUtils } from "../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
+import {
+	formatActivityTimeLeft, formatAffectionHeadline
+} from "../../../../utils/AlterationDisplayUtils";
+import { addDeathThreatFields } from "./DeathThreatFields";
 
 const TRAVEL_BUTTON_IDS = {
-	BUY_HEAL: "buyHeal",
-	USE_TOKENS: "useTokens"
+	USE_TOKENS: "useTokens",
+	HEAL: REMEDIES_BUTTON_ID,
+	WAKE_UP: "wakeUp",
+	SET_OFF: "setOff"
 } as const;
+
+type TravelButtonId = typeof TRAVEL_BUTTON_IDS[keyof typeof TRAVEL_BUTTON_IDS];
+
+// The remedies button only shows the sheet: every other button sends a request to Core
+type TravelRequestButtonId = Exclude<TravelButtonId, typeof TRAVEL_BUTTON_IDS.HEAL>;
+
+/**
+ * The request each button of the travel summary sends to Core
+ */
+const TRAVEL_BUTTON_REQUESTS: Record<TravelRequestButtonId, () => CrowniclesPacket> = {
+	[TRAVEL_BUTTON_IDS.USE_TOKENS]: () => makePacket(CommandReportUseTokensPacketReq, {}),
+	[TRAVEL_BUTTON_IDS.WAKE_UP]: () => makePacket(CommandReportWakeUpPacketReq, {}),
+	[TRAVEL_BUTTON_IDS.SET_OFF]: () => makePacket(CommandReportSetOffPacketReq, {})
+};
 
 type FieldsArguments = {
 	packet: CommandReportTravelSummaryRes;
@@ -41,9 +69,16 @@ type FieldsArguments = {
 	travelEmbed: CrowniclesEmbed;
 };
 
-function isCurrentlyInEffect(packet: CommandReportTravelSummaryRes, now: number): boolean {
-	const effectStartTime = packet.effectEndTime && packet.effectDuration ? packet.effectEndTime - packet.effectDuration : 0;
-	return !(now < effectStartTime || now > (packet.effectEndTime ?? 0));
+type ActiveTravelSummary = CommandReportTravelSummaryRes & {
+	effect: string; effectEndTime: number;
+};
+
+function isCurrentlyInEffect(packet: CommandReportTravelSummaryRes, now: number): packet is ActiveTravelSummary {
+	if (!packet.effect || !packet.effectEndTime) {
+		return false;
+	}
+	const start = packet.effectDuration ? packet.effectEndTime - packet.effectDuration : 0;
+	return start <= now && now <= packet.effectEndTime;
 }
 
 function computePlayerTravelledTime(packet: CommandReportTravelSummaryRes, now: number, isInEffectTime: boolean): number {
@@ -113,7 +148,16 @@ function manageMainSummaryText({
 	travelEmbed
 }: FieldsArguments, escapedPseudo: string, now: number): void {
 	if (isCurrentlyInEffect(packet, now)) {
-		const errorMessageObject = effectsErrorTextValue(escapedPseudo, lng, true, packet.effect!, packet.effectEndTime! - now);
+		if (Effect.getById(packet.effect)?.isActivity()) {
+			travelEmbed.addFields({
+				name: i18n.t("models:alterations.nameWithEmote", {
+					lng, affectionId: packet.effect
+				}),
+				value: formatActivityTimeLeft(packet.effectEndTime, lng)
+			});
+			return;
+		}
+		const errorMessageObject = effectsErrorTextValue(escapedPseudo, lng, true, packet.effect, packet.effectEndTime - now);
 		travelEmbed.addFields({
 			name: errorMessageObject.title,
 			value: errorMessageObject.description,
@@ -183,13 +227,108 @@ function addEnergyAndPointsFields(
 	}
 }
 
-function addAdviceField(travelEmbed: CrowniclesEmbed, lng: Language): void {
+function addAffectionField({
+	packet,
+	lng,
+	travelEmbed
+}: FieldsArguments, now: number): void {
+	if (!packet.affectionSheet) {
+		return;
+	}
+	travelEmbed.addFields({
+		name: i18n.t("commands:report.affectionTitle", { lng }),
+		value: formatAffectionHeadline(packet.affectionSheet, lng, now),
+		inline: false
+	});
+}
+
+/**
+ * What leaving the activity right now costs: the tiredness of a forced wake, the health of setting off on sore feet
+ */
+function formatExitDuration(milliseconds: number, lng: Language): string {
+	return i18n.formatDuration(millisecondsToMinutes(asMilliseconds(milliseconds)), lng);
+}
+
+/**
+ * The affection an exit only prolongs, and by how long, for its hint
+ */
+function prolongationParams(prolonged: ProlongedAffectionData | undefined, lng: Language): {
+	affectionId?: string; time?: string;
+} {
+	return prolonged
+		? {
+			affectionId: prolonged.id,
+			time: formatExitDuration(prolonged.extension, lng)
+		}
+		: {};
+}
+
+function formatWakeUpHint(wakeUp: NonNullable<CommandReportTravelSummaryRes["wakeUp"]>, lng: Language): string {
+	return wakeUp.prolongedAffection
+		? i18n.t("commands:report.wakeUpHintProlonging", {
+			lng,
+			...prolongationParams(wakeUp.prolongedAffection, lng)
+		})
+		: i18n.t("commands:report.wakeUpHint", {
+			lng,
+			time: formatExitDuration(wakeUp.tiredDuration, lng)
+		});
+}
+
+function setOffHintKey(setOff: SetOffCostData): string {
+	if (!setOff.canSetOff) {
+		return "commands:report.setOffHintTooWeak";
+	}
+	return setOff.prolongedAffection ? "commands:report.setOffHintProlonging" : "commands:report.setOffHint";
+}
+
+function formatSetOffHint(setOff: SetOffCostData, lng: Language): string {
+	return i18n.t(setOffHintKey(setOff), {
+		lng,
+		health: setOff.healthCost,
+		...prolongationParams(setOff.prolongedAffection, lng)
+	});
+}
+
+function addActivityExitsField({
+	packet,
+	lng,
+	travelEmbed
+}: FieldsArguments): void {
+	const value = StringUtils.joinLines([
+		packet.wakeUp && formatWakeUpHint(packet.wakeUp, lng),
+		packet.setOff && formatSetOffHint(packet.setOff, lng)
+	]);
+	if (!value) {
+		return;
+	}
+	travelEmbed.addFields({
+		name: i18n.t("commands:report.activityExitsTitle", { lng }),
+		value,
+		inline: false
+	});
+}
+
+/**
+ * During the tutorial, the advice tells how to do the current mission; otherwise it is drawn at random
+ */
+function pickAdvice(packet: CommandReportTravelSummaryRes, lng: Language): string {
+	const onboardingAdvice = packet.onboardingMission
+		? i18n.tRecord("commands:report.onboardingAdvices", { lng })[packet.onboardingMission]
+		: undefined;
+	if (onboardingAdvice) {
+		return onboardingAdvice;
+	}
 	const advices = i18n.tArray("advices:advices", {
 		lng
 	});
+	return advices[Math.floor(Math.random() * advices.length)];
+}
+
+function addAdviceField(travelEmbed: CrowniclesEmbed, packet: CommandReportTravelSummaryRes, lng: Language): void {
 	travelEmbed.addFields({
 		name: i18n.t("commands:report.adviceTitle", { lng }),
-		value: advices[Math.floor(Math.random() * advices.length)],
+		value: pickAdvice(packet, lng),
 		inline: true
 	});
 }
@@ -249,16 +388,6 @@ function createCurrencyButtonFromPacket(config: CurrencyButtonConfig, lng: Langu
 
 const TRAVEL_CURRENCY_BUTTONS: ((packet: CommandReportTravelSummaryRes) => CurrencyButtonConfig)[] = [
 	(packet): CurrencyButtonConfig => ({
-		resource: packet.heal && {
-			canAfford: packet.heal.canAfford
-		},
-		customId: TRAVEL_BUTTON_IDS.BUY_HEAL,
-		sufficientLabelKey: "commands:report.buyHealButton",
-		insufficientLabelKey: "commands:report.notEnoughMoneyHealButton",
-		emoji: CrowniclesIcons.shopItems.healAlteration,
-		sufficientStyle: ButtonStyle.Success
-	}),
-	(packet): CurrencyButtonConfig => ({
 		resource: packet.tokens && {
 			canAfford: packet.tokens.canAfford
 		},
@@ -271,6 +400,34 @@ const TRAVEL_CURRENCY_BUTTONS: ((packet: CommandReportTravelSummaryRes) => Curre
 	})
 ];
 
+/**
+ * The buttons leaving the activity before its end: wake up, set off again (disabled when the health is too low)
+ */
+function createActivityExitButtons(packet: CommandReportTravelSummaryRes, lng: Language): ButtonBuilder[] {
+	const buttons: ButtonBuilder[] = [];
+	if (packet.wakeUp) {
+		buttons.push(new ButtonBuilder()
+			.setCustomId(TRAVEL_BUTTON_IDS.WAKE_UP)
+			.setLabel(i18n.t("commands:report.wakeUpButton", { lng }))
+			.setEmoji(CrowniclesIcons.effects.tired)
+			.setStyle(ButtonStyle.Secondary));
+	}
+	if (packet.setOff) {
+		buttons.push(new ButtonBuilder()
+			.setCustomId(TRAVEL_BUTTON_IDS.SET_OFF)
+			.setLabel(packet.setOff.canSetOff
+				? i18n.t("commands:report.setOffButton", {
+					lng,
+					health: packet.setOff.healthCost
+				})
+				: i18n.t("commands:report.setOffButtonTooWeak", { lng }))
+			.setEmoji(CrowniclesIcons.effects.slow)
+			.setStyle(ButtonStyle.Secondary)
+			.setDisabled(!packet.setOff.canSetOff));
+	}
+	return buttons;
+}
+
 function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Language): ActionRowBuilder<ButtonBuilder> | null {
 	const row = new ActionRowBuilder<ButtonBuilder>();
 	for (const buildConfig of TRAVEL_CURRENCY_BUTTONS) {
@@ -279,14 +436,21 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 			row.addComponents(button);
 		}
 	}
+	row.addComponents(...createActivityExitButtons(packet, lng));
+	if (packet.affectionSheet) {
+		row.addComponents(createRemediesButton(lng));
+	}
 	return row.components.length > 0 ? row : null;
 }
 
 function hasInteractiveButton(packet: CommandReportTravelSummaryRes): boolean {
 	// The token button is always interactive: advance when affordable, otherwise open the merchant
-	const tokensInteractive = Boolean(packet.tokens);
-	const healInteractive = packet.heal?.canAfford;
-	return Boolean(tokensInteractive || healInteractive);
+	return [
+		packet.tokens,
+		packet.affectionSheet,
+		packet.wakeUp,
+		packet.setOff?.canSetOff
+	].some(Boolean);
 }
 
 /**
@@ -306,29 +470,35 @@ async function showTravelActionLoading(buttonInteraction: ButtonInteraction, con
 	}
 }
 
+function isTravelRequestButtonId(customId: string): customId is TravelRequestButtonId {
+	return Object.keys(TRAVEL_BUTTON_REQUESTS).includes(customId);
+}
+
 async function handleTravelButtonInteraction(
 	buttonInteraction: ButtonInteraction,
 	context: PacketContext,
 	lng: Language
 ): Promise<void> {
-	if (buttonInteraction.customId === TRAVEL_BUTTON_IDS.USE_TOKENS) {
-		await showTravelActionLoading(buttonInteraction, i18n.t("commands:report.useTokensLoading", { lng }));
-
-		PacketUtils.sendPacketToBackend(context, makePacket(CommandReportUseTokensPacketReq, {}));
+	if (!isTravelRequestButtonId(buttonInteraction.customId)) {
+		return;
 	}
-	else if (buttonInteraction.customId === TRAVEL_BUTTON_IDS.BUY_HEAL) {
-		await showTravelActionLoading(buttonInteraction, i18n.t("commands:report.buyHealLoading", { lng }));
+	await showTravelActionLoading(buttonInteraction, i18n.t("commands:report.useTokensLoading", { lng }));
 
-		PacketUtils.sendPacketToBackend(context, makePacket(CommandReportBuyHealPacketReq, {}));
-	}
+	PacketUtils.sendPacketToBackend(context, TRAVEL_BUTTON_REQUESTS[buttonInteraction.customId]());
 }
 
 function setupTravelButtonCollector(
 	msg: Message,
 	row: ActionRowBuilder<ButtonBuilder>,
-	context: PacketContext,
-	lng: Language
+	travel: {
+		packet: CommandReportTravelSummaryRes;
+		context: PacketContext;
+		lng: Language;
+	}
 ): void {
+	const {
+		packet, context, lng
+	} = travel;
 	const buttonCollector = msg.createMessageComponentCollector({
 		time: Constants.MESSAGES.COLLECTOR_TIME
 	});
@@ -336,6 +506,10 @@ function setupTravelButtonCollector(
 	buttonCollector.on("collect", async (buttonInteraction: ButtonInteraction) => {
 		if (buttonInteraction.user.id !== context.discord?.user) {
 			await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, lng);
+			return;
+		}
+		if (buttonInteraction.customId === TRAVEL_BUTTON_IDS.HEAL && packet.affectionSheet) {
+			await showRemedies(buttonInteraction, packet.affectionSheet, lng);
 			return;
 		}
 
@@ -378,10 +552,13 @@ export async function reportTravelSummary(packet: CommandReportTravelSummaryRes,
 		manageEndPathDescriptions(fieldsArguments);
 	}
 	manageMainSummaryText(fieldsArguments, await DisplayUtils.getEscapedUsername(context.keycloakId!, lng), now);
+	addActivityExitsField(fieldsArguments);
+	addAffectionField(fieldsArguments, now);
 	if (!isStuckInCityWithEffect) {
 		addEnergyAndPointsFields(travelEmbed, packet, lng);
 	}
-	addAdviceField(travelEmbed, lng);
+	addDeathThreatFields(travelEmbed, packet, lng);
+	addAdviceField(travelEmbed, packet, lng);
 
 	const row = buildTravelActionRow(packet, lng);
 
@@ -396,6 +573,8 @@ export async function reportTravelSummary(packet: CommandReportTravelSummaryRes,
 	});
 
 	if (hasInteractiveButton(packet) && msg) {
-		setupTravelButtonCollector(msg, row, context, lng);
+		setupTravelButtonCollector(msg, row, {
+			packet, context, lng
+		});
 	}
 }

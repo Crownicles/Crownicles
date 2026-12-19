@@ -34,6 +34,7 @@ import {
 import {
 	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, reactWith, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 const { lockedRows } = vi.hoisted(() => ({ lockedRows: { rows: [] as unknown[] } }));
 
@@ -49,9 +50,9 @@ const I = InteractOtherPlayerInteraction;
 
 type OtherPlayer = TestPlayer & {
 	effectId: string;
-	underEffect: boolean;
+	shownAlteration: Effect | null;
 	leagueId: number;
-	isUnderEffect: () => boolean;
+	getShownAlteration: () => Effect | null;
 	getHealth: () => number;
 	getLeague: () => { id: number };
 };
@@ -90,9 +91,9 @@ function createOtherPlayer(): OtherPlayer {
 		id: 2, keycloakId: "other-player", level: 50, class: 3, money: 5000, health: 50
 	}), {
 		effectId: "none",
-		underEffect: false,
+		shownAlteration: null as Effect | null,
 		leagueId: 2,
-		isUnderEffect: (): boolean => otherPlayer.underEffect,
+		getShownAlteration: (): Effect | null => otherPlayer.shownAlteration,
 		getHealth: (): number => otherPlayer.health,
 		getLeague: (): { id: number } => ({ id: otherPlayer.leagueId })
 	});
@@ -358,8 +359,18 @@ describe("interact with other players small event", () => {
 		});
 
 		it("talks about an altered player", async () => {
-			otherPlayer.underEffect = true;
+			otherPlayer.shownAlteration = Effect.OCCUPIED;
 			expect(await availableInteractions()).toContain(I.EFFECT);
+		});
+
+		it("talks about the affection of a player", async () => {
+			otherPlayer.shownAlteration = Effect.HURT;
+			expect(await availableInteractions()).toContain(I.EFFECT);
+		});
+
+		it("does not talk about a knocked out player as an altered one", async () => {
+			otherPlayer.shownAlteration = Effect.DEAD;
+			expect(await availableInteractions()).not.toContain(I.EFFECT);
 		});
 
 		it("talks about the equipped items of the player", async () => {

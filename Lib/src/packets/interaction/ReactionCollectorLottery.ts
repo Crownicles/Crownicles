@@ -1,7 +1,8 @@
 import {
+	maskedChoicesData,
 	ReactionCollector,
 	ReactionCollectorCreationPacket,
-	ReactionCollectorData,
+	ReactionCollectorMaskableChoicesData,
 	ReactionCollectorReaction
 } from "./ReactionCollectorPacket";
 
@@ -17,7 +18,7 @@ export class ReactionCollectorLotteryHardReaction extends ReactionCollectorReact
 
 }
 
-export class ReactionCollectorLotteryData extends ReactionCollectorData {
+export class ReactionCollectorLotteryData extends ReactionCollectorMaskableChoicesData {
 
 }
 
@@ -28,6 +29,13 @@ export type ReactionCollectorLotteryPacket = ReactionCollectorCreationPacket<
 >;
 
 export class ReactionCollectorLottery extends ReactionCollector {
+	private readonly choicesMasked: boolean;
+
+	constructor(choicesMasked = false) {
+		super();
+		this.choicesMasked = choicesMasked;
+	}
+
 	creationPacket(id: string, endTime: number): ReactionCollectorLotteryPacket {
 		return {
 			id,
@@ -37,7 +45,7 @@ export class ReactionCollectorLottery extends ReactionCollector {
 				this.buildReaction(ReactionCollectorLotteryMediumReaction, {}),
 				this.buildReaction(ReactionCollectorLotteryHardReaction, {})
 			],
-			data: this.buildData(ReactionCollectorLotteryData, {})
+			data: this.buildData(ReactionCollectorLotteryData, maskedChoicesData(this.choicesMasked))
 		};
 	}
 }

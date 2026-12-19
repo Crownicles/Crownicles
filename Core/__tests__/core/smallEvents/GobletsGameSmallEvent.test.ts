@@ -21,7 +21,7 @@ import {
 	SmallEventGobletsGameMalus, SmallEventGobletsGamePacket, SmallEventGobletsGameStrategy
 } from "../../../../Lib/src/packets/smallEvents/SmallEventGobletsGamePacket";
 import {
-	asPlayer, createTestPlayer, endWithoutReaction, isBlocked, packetOf, reactWith, runSmallEvent, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, asPlayer, createTestPlayer, endWithoutReaction, isBlocked, packetOf, reactWith, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -229,5 +229,11 @@ describe("goblets game small event", () => {
 			});
 			expect(giveItemToPlayer).not.toHaveBeenCalled();
 		});
+	});
+
+	it.each(AFFECTION_CASES)("masks the descriptions of the goblets only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(createTestPlayer(), affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

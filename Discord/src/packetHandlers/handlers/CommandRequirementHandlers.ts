@@ -16,6 +16,15 @@ import { RequirementOracleNotMetPacket } from "../../../../Lib/src/packets/comma
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
+import {
+	buildExitButtonsRow, collectExitButtons
+} from "../../utils/AlterationExitButtons";
+import { formatAffectionLasting } from "../../utils/AlterationDisplayUtils";
+import {
+	collectRemedies, remediesRow
+} from "../../utils/AffectionDetails";
+import { StringUtils } from "../../utils/StringUtils";
+import { Language } from "../../../../Lib/src/Language";
 
 /**
  * Interaction answered with an effect error, and whether its deferred reply belongs to that answer and can be replaced
@@ -24,6 +33,25 @@ type EffectReplyTarget = {
 	interaction: CrowniclesInteraction | null;
 	ownsDeferredReply: boolean;
 };
+
+/**
+ * Explain just the restriction relevant to the refused action.
+ * @param packet
+ * @param alterationDescription - The activity or the state and its remaining time
+ * @param lng
+ */
+function buildRefusalDescription(packet: RequirementEffectPacket, alterationDescription: string, lng: Language): string {
+	if (!packet.affectionRefusal) {
+		return alterationDescription;
+	}
+	return StringUtils.joinParagraphs([
+		i18n.t(`error:alterationRefusals.${packet.affectionRefusal.flag}.${packet.affectionRefusal.action}`, {
+			lng,
+			affectionId: packet.currentEffectId
+		}),
+		packet.affectionSheet && formatAffectionLasting(packet.affectionSheet.affectionId, packet.affectionSheet.endTime, lng)
+	]);
+}
 
 export default class CommandRequirementHandlers {
 	/**
@@ -76,14 +104,29 @@ export default class CommandRequirementHandlers {
 		if (!interaction) {
 			return;
 		}
-		await replyEphemerally(interaction, {
+
+		// The exits act for the author of the command: another player refused while answering it (the buyer of a pet) gets none
+		const clickUser = MessagesUtils.getClickUser(context);
+		const exitsRow = !clickUser || clickUser.id === context.discord?.user ? buildExitButtonsRow(packet.exits, lng) : null;
+		const sheet = packet.affectionRefusal && !exitsRow ? packet.affectionSheet : undefined;
+		const row = exitsRow ?? (sheet && remediesRow(lng));
+		const message = await replyEphemerally(interaction, {
 			embeds: [
 				new CrowniclesEmbed()
 					.setErrorColor()
-					.formatAuthor(effectsText.title, MessagesUtils.getClickUser(context) ?? interaction.user)
-					.setDescription(effectsText.description)
-			]
+					.formatAuthor(effectsText.title, clickUser ?? interaction.user)
+					.setDescription(buildRefusalDescription(packet, effectsText.description, lng))
+			],
+			...row ? { components: [row] } : {}
 		}, ownsDeferredReply);
+		if (message && exitsRow) {
+			collectExitButtons(message, exitsRow, {
+				context, lng
+			});
+		}
+		if (message && sheet) {
+			collectRemedies(message, sheet, (clickUser ?? interaction.user).id, lng);
+		}
 	}
 
 	@packetHandler(RequirementGuildNeededPacket)

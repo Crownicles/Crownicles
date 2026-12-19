@@ -605,8 +605,6 @@
         "description": "Este comando proporciona un enlace al servidor de ayuda."
       }
     },
-    "forMoreHelp": ":arrow_forward: Para más ayuda : ",
-    "forMoreHelpValue": "Puedes visitar la [wiki] del bot (https://guide.draftbot.com/).",
     "dmNoticeTitle": "{emote:other.incoming} Jugar a Crownicles",
     "dmNoticeValue": "Crownicles se juega exclusivamente en servidores de Discord. Para utilizar los comandos anteriores, únete a un servidor en el que esté presente el bot o al servidor oficial del juego: {{inviteLink}}",
     "guildCommands": ":stadium: Gremio :",
@@ -857,7 +855,24 @@
     "remainingEnergyTitle": "Energía restante :",
     "startPoint": "Punto de partida :",
     "timeLost": "| :clock10: Tiempo perdido :{{timeLost}}",
+    "petLove": "** | {emote:unitValues.petLove} Vínculo con tu mascota: **reforzado",
+    "petLoveLost": "** | {emote:unitValues.lostPetLove} Vínculo con tu mascota: **debilitado",
+    "karmaUp": "** | {emote:unitValues.karma} Karma: **mejorado",
+    "karmaDown": "** | {emote:unitValues.karma} Karma: **empeorado",
+    "materialWon": "** | {emote:materials.{{materialId}}} Material obtenido: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
+    "materialLost": "** | {emote:materials.{{materialId}}} Material usado: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Viaje actual :",
+    "status": {
+      "roadOpen": "Puedes seguir tu camino.",
+      "paused": "Reanudación del viaje: {{time}}",
+      "extended": "Duración ampliada: {{state}}",
+      "changed": "{{pseudo}}, tu estado ha cambiado",
+      "healingRestored": "Tus curaciones recuperan su eficacia.",
+      "decision": "{emote:collectors.warning} {{effect}}",
+      "destination": "Si puedes elegir el camino, el azar decidirá por ti.",
+      "fight": "En caso de combate: {{effect}}",
+      "flee": "En caso de combate, huirás sin luchar."
+    },
     "travellingDescription": "Todo va bien desde su última aventura {{smallEventEmoji}}. Próxima parada {{time}}.",
     "travellingDescriptionEndTravel": "Todo va bien en tu aventura y pronto llegarás a tu destino.",
     "travellingDescriptionWithoutSmallEvent": "Tu aventura va viento en popa. Próxima parada {{time}}.",
@@ -1963,8 +1978,9 @@
         "name": "{emote:shopItems.lovePointsValue} Veterinario judicial",
         "info": "Obtenga información detallada sobre su mascota.",
         "giveTitle": "{{pseudo}}¡compra realizada!",
-        "giveDesc": "Tras examinar detenidamente a tu mascota y su estado de salud, el veterinario te entrega su informe:\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Puntuación de cariño**: {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Dieta**: {{diet}}\n{emote:petInformation.force} **Fuerza**: {{force, number}}\n{emote:petInformation.speed} **Velocidad**: {{speed, number}}\n{emote:petInformation.feedDelay} **Intervalo entre comidas**: {{feedDelay}}\n{emote:petInformation.nextFeed} **Próxima vez que tendrá hambre**: {{nextFeed}}\n{emote:petInformation.age} **Edad**: {{commentOnPetAge}}\n\n{emote:petInformation.fightEffect} **Efecto de combate**: {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
+        "giveDesc": "Tras examinar detenidamente a tu mascota y su estado de salud, el veterinario te entrega su informe:\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Puntuación de cariño**: {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Dieta**: {{diet}}\n{emote:petInformation.force} **Fuerza**: {{force, number}}\n{emote:petInformation.speed} **Velocidad**: {{speed, number}}\n{emote:petInformation.feedDelay} **Intervalo entre comidas**: {{feedDelay}}\n{emote:petInformation.nextFeed} **Próxima vez que tendrá hambre**: {{nextFeed}}\n{emote:petInformation.age} **Edad**: {{commentOnPetAge}}{{abilitiesSection}}\n\n{emote:petInformation.fightEffect} **Efecto de combate**: {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
         "secondFightEffect": "\n{emote:petInformation.fightEffect} **Segundo efecto de combate**: {{comment}}",
+        "abilities": "\n{emote:petInformation.abilities} **Aptitudes**: {{abilities}}",
         "expeditionPreferences": "\n\n{emote:expedition.map} **Incentivos de exploración**:\n{{likedLocations}}{{dislikedLocations}}",
         "likedLocations": "{emote:expedition.liked} Próspero en: {{locations}}",
         "dislikedLocations": "\n{emote:expedition.disliked} Cuidado con : {{locations}}",
@@ -2322,6 +2338,7 @@
   "notifications": {
     "types": {
       "report": "Informes",
+      "alterationsEnded": "Fin natural de actividades y afecciones",
       "guildDaily": "Recompensas del gremio",
       "playerFreedFromJail": "Puesta en libertad",
       "fightChallenge": "Atacado por otro jugador",

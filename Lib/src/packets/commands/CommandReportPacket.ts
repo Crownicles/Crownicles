@@ -10,6 +10,7 @@ import {
 	GuildBuilding, GuildDomainError
 } from "../../constants/GuildDomainConstants";
 import { ItemSlot } from "../../types/ItemSlot";
+import { OnboardingMissionId } from "../../constants/OnboardingConstants";
 import { CookingOutputTypeValue } from "../../constants/CookingConstants";
 import { PlantId } from "../../constants/PlantConstants";
 import {
@@ -18,10 +19,14 @@ import {
 import { PetFood } from "../../types/PetFood";
 import { MaterialQuantity } from "../../types/MaterialQuantity";
 import { ApartmentLocationRef } from "../../types/ApartmentLocation";
+import { AffectionSheet } from "../../types/AffectionSheet";
+import type { PlayerAffectionFallenPacket } from "../events/PlayerAffectionFallenPacket";
+import type { PlayerAlterationEndedPacket } from "../events/PlayerAlterationEndedPacket";
 import {
 	FinalPveBossId, PveBossLeaderboardEntry, PveBossPersonalRecord
 } from "../../types/PveBossRecord";
 import type { CookingRecipeId } from "../../types/CookingRecipe";
+import type { SetOffRefusal } from "../../constants/AlterationConstants";
 export {
 	CookingSlotData, CookingCraftErrors, CookingCraftError, PinnedRecipeInfo, RecipeIngredients, CookingMenuSnapshot,
 	CookingSpecialtyInfo, CookingSpecialtyErrors, CookingSpecialtyError, CookingSlotRecipeRef
@@ -29,6 +34,7 @@ export {
 import {
 	CookingCraftError, CookingMenuSnapshot, CookingSpecialtyError, RecipeDisplayInfo
 } from "../../types/CookingTypes";
+import { HealthAlertData } from "../../types/HealthAlertData";
 
 export type ChestError = typeof HomeConstants.CHEST_ERRORS[keyof typeof HomeConstants.CHEST_ERRORS];
 export type { ChestAction } from "../../constants/HomeConstants";
@@ -88,12 +94,109 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 		canAfford: boolean;
 	};
 
-	heal?: {
-		price: number;
-		canAfford: boolean;
+	// The sheet of the affection of the player while it lasts
+	affectionSheet?: AffectionSheet;
+
+	// The sleeping player can wake up now ({@link CommandReportWakeUpPacketReq}), tired for this long at least
+	wakeUp?: {
+		tiredDuration: number;
+
+		// The affection of the player the tiredness only prolongs
+		prolongedAffection?: ProlongedAffectionData;
 	};
 
+	// The player with sore feet can set off again now ({@link CommandReportSetOffPacketReq}), for this health
+	setOff?: SetOffCostData;
+
 	isInCity!: boolean;
+
+	// Alert when the health of the player makes death a threat
+	healthAlert?: HealthAlertData;
+
+	// Debt owed at the notary since a death, present while it is not repaid
+	debt?: number;
+
+	/** The tutorial mission the player is on, so that the advice of the report tells how to do it */
+	onboardingMission?: OnboardingMissionId;
+}
+
+/**
+ * An affection of the player with its normal end
+ */
+export type TimedAffectionData = {
+	id: string;
+	endTime: number;
+
+	// The fusions whose effects the affection kept when it replaced them, the most recent first
+	inheritedFrom?: string[];
+};
+
+/**
+ * The affection of the player an exit only prolongs instead of giving its own (a choice never cures), and by how many
+ * milliseconds
+ */
+export type ProlongedAffectionData = {
+	id: string;
+	extension: number;
+};
+
+/**
+ * What setting off again on sore feet costs now, Fragile included: refused when the health does not exceed it
+ */
+export type SetOffCostData = {
+	healthCost: number;
+	canSetOff: boolean;
+
+	// The affection of the player the slowness only prolongs
+	prolongedAffection?: ProlongedAffectionData;
+};
+
+/**
+ * Wake up before the end of the sleep: the travel goes on, the player is tired. Sent from the report or from the
+ * refusal of a command
+ */
+@sendablePacket(PacketDirection.FRONT_TO_BACK)
+export class CommandReportWakeUpPacketReq extends CrowniclesPacket {}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportWakeUpRes extends CrowniclesPacket {
+	recovery?: Pick<PlayerAlterationEndedPacket, "healthRecovered" | "healthAffectionShare">;
+
+	affectionNotice?: PlayerAffectionFallenPacket;
+
+	// The affection of the player once awake: the tiredness, or what it fused into
+	affection!: TimedAffectionData;
+}
+
+/**
+ * The player is no longer asleep
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportWakeUpRefusedRes extends CrowniclesPacket {}
+
+/**
+ * Set off again on sore feet, for health: the travel goes on, the player is slow. Sent from the report or from the
+ * refusal of a command
+ */
+@sendablePacket(PacketDirection.FRONT_TO_BACK)
+export class CommandReportSetOffPacketReq extends CrowniclesPacket {}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportSetOffRes extends CrowniclesPacket {
+	affectionNotice?: PlayerAffectionFallenPacket;
+
+	healthLost!: number;
+
+	// The affection of the player once on the road: the slowness, or what it fused into
+	affection!: TimedAffectionData;
+}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportSetOffRefusedRes extends CrowniclesPacket {
+	reason!: SetOffRefusal;
+
+	// The cost at the moment of the refusal, when the health is too low
+	cost?: SetOffCostData;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -149,10 +252,17 @@ export class CommandReportChooseDestinationRes extends CrowniclesPacket {
 	 * Points credited for the time spent in the city the player is leaving
 	 */
 	cityStayScore?: number;
+
+	/**
+	 * The affection that drew this destination at random
+	 */
+	randomDestinationAffectionId?: string;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventResultRes extends CrowniclesPacket {
+	affectionNotice?: PlayerAffectionFallenPacket;
+
 	eventId!: number;
 
 	possibilityId!: string;
@@ -178,7 +288,63 @@ export class CommandReportBigEventResultRes extends CrowniclesPacket {
 
 	tokens!: number;
 
+	/**
+	 * Materials won (positive quantity) or consumed (negative quantity)
+	 */
+	materials?: {
+		materialId: number;
+		quantity: number;
+	}[];
+
+	/**
+	 * Love points won (positive) or lost (negative) by the player's pet: the front only shows whether the bond grows or weakens
+	 */
+	petLove?: number;
+
+	/**
+	 * Karma won (positive) or lost (negative) by the player: the front only shows whether it improves or worsens
+	 */
+	karma?: number;
+
 	oneshot!: boolean;
+
+	// The affection that drew the possibility at random instead of the choice of the player
+	randomChoiceAffectionId?: string;
+}
+
+/**
+ * Result of the fight an outcome of a big event triggered, sent once the fight is over
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportBigEventFightResultRes extends CrowniclesPacket {
+	affectionNotice?: PlayerAffectionFallenPacket;
+
+	eventId!: number;
+
+	possibilityId!: string;
+
+	outcomeId!: string;
+
+	monsterId!: string;
+
+	won!: boolean;
+
+	// The affection that made the player flee the fight: it counts as a defeat
+	fledAffectionId?: string;
+
+	experience!: number;
+
+	effect?: {
+		name: string;
+		time: number;
+	};
+
+	health!: number;
+
+	money!: number;
+
+	// Score shown with the outcome and lost because the player died in its fight
+	lostScore?: number;
 }
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
@@ -224,29 +390,6 @@ export class CommandReportTokenMerchantCharityRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportTokenMerchantCharityAlreadyUsedRes extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.FRONT_TO_BACK)
-export class CommandReportBuyHealPacketReq extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandReportBuyHealAcceptPacketRes extends CrowniclesPacket {
-	healPrice!: number;
-
-	isArrived!: boolean;
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandReportBuyHealRefusePacketRes extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandReportBuyHealNoAlterationPacketRes extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandReportBuyHealCannotHealOccupiedPacketRes extends CrowniclesPacket {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -443,6 +586,17 @@ export class CommandReportHomeBedRes extends CrowniclesPacket {
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportHomeBedAlreadyFullRes extends CrowniclesPacket {}
 
+/**
+ * A tired player took a bed during its cooldown: they only catch up the sleep they skipped, without the health of the bed
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportCatchUpSleepRes extends CrowniclesPacket {
+	sleepMinutes!: number;
+
+	// The price of the inn room, absent for the bed of the home
+	moneySpent?: number;
+}
+
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBedCooldownRes extends CrowniclesPacket {
 	/** UNIX timestamp (ms) at which the player can use a bed again */
@@ -465,6 +619,17 @@ export class CommandReportApartmentClaimRentRes extends CrowniclesPacket impleme
 	mapLocationId!: number;
 
 	rentClaimed!: number;
+}
+
+/**
+ * The player repaid their debt at the notary with the money they carried
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportNotaryDebtRepaidRes extends CrowniclesPacket {
+	repaid!: number;
+
+	// Debt left, 0 when repaid in full
+	debt!: number;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

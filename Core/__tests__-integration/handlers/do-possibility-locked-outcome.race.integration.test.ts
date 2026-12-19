@@ -3,14 +3,22 @@ import {
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
-	CoreTestEnvironment, loadProductionModule, pinInertDailyMission, runAllOrThrow, setupCoreForTests
+	CoreTestEnvironment, createNoopLogsDatabase, loadProductionModule, pinInertDailyMission, runAllOrThrow, setupCoreForTests
 } from "../_coreSetup";
+import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
+import { Effect } from "../../../Lib/src/types/Effect";
+import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
 
 type LocksModule = typeof import("../../../Lib/src/locks/withLockedEntities");
 type PlayerModelModule = typeof import("../../src/core/database/game/models/Player");
 type MissionsInfoModelModule = typeof import("../../src/core/database/game/models/PlayerMissionsInfo");
+type ReportModule = typeof import("../../src/core/report/ReportBigEventService");
+type EventModule = typeof import("../../src/data/BigEvent");
+type MapCacheModule = typeof import("../../src/core/maps/MapCache");
+type MaterialModule = typeof import("../../src/core/database/game/models/Material");
+type OutcomeModule = typeof import("../../src/data/events/PossibilityOutcome");
 
 const N_CONCURRENT = 20;
 const MONEY_DELTA = 10;
@@ -24,11 +32,7 @@ const MONEY_DELTA = 10;
  * invariant of `#3760` — the bug that motivated wrapping the outcome
  * application in a row-level lock in the first place.
  *
- * We deliberately stay close to the production helper without dragging
- * in BigEvent / Possibility / random-outcome fixtures: the property we
- * care about is "the lock around `addMoney` + `save` on the player
- * row, while also holding the missions-info row, serialises writes
- * across concurrent doPossibility callers".
+ * The time gain cases also run the actual locked outcome, including mission resynchronisation.
  */
 describe("doPossibility locked outcome race", () => {
 	let env: CoreTestEnvironment;
@@ -40,6 +44,8 @@ describe("doPossibility locked outcome race", () => {
 
 	beforeAll(async () => {
 		env = await setupCoreForTests("dopossibilitylock");
+		const { MapCache } = loadProductionModule<MapCacheModule>("core/maps/MapCache");
+		MapCache.pveIslandMapLinks = [];
 		Player = env.crownicles.gameDatabase.sequelize.models.Player as ModelStatic<PlayerType>;
 		PlayerMissionsInfo = env.crownicles.gameDatabase.sequelize.models.PlayerMissionsInfo as ModelStatic<PlayerMissionsInfoType>;
 		locks = loadProductionModule<LocksModule>("../../Lib/src/locks/withLockedEntities");
@@ -54,6 +60,7 @@ describe("doPossibility locked outcome race", () => {
 	beforeEach(async () => {
 		await env.crownicles.gameDatabase.sequelize.query("SET FOREIGN_KEY_CHECKS = 0");
 		try {
+			await env.crownicles.gameDatabase.sequelize.models.InventorySlot.destroy({ truncate: true, force: true });
 			await PlayerMissionsInfo.destroy({ truncate: true, force: true });
 			await Player.destroy({ truncate: true, force: true });
 		}
@@ -61,6 +68,91 @@ describe("doPossibility locked outcome race", () => {
 			await env.crownicles.gameDatabase.sequelize.query("SET FOREIGN_KEY_CHECKS = 1");
 		}
 		await pinInertDailyMission(env);
+	});
+
+	async function createTraveller(keycloakId: string): Promise<PlayerType> {
+		const player = await Player.create({
+			keycloakId,
+			karma: 0,
+			level: 50,
+			health: 50,
+			effectId: Effect.NO_EFFECT.id,
+			mapLinkId: 1
+		});
+		await PlayerMissionsInfo.create({ playerId: player.id });
+		for (const itemCategory of [ItemCategory.WEAPON, ItemCategory.ARMOR, ItemCategory.POTION, ItemCategory.OBJECT]) {
+			await env.crownicles.gameDatabase.sequelize.models.InventorySlot.create({
+				playerId: player.id, slot: 0, itemCategory, itemId: 0, itemLevel: 1
+			});
+		}
+		return player;
+	}
+
+	it("only rewards one of two consumers of the last leather", async () => {
+		const player = await createTraveller("last-leather");
+		const { Materials } = loadProductionModule<MaterialModule>("core/database/game/models/Material");
+		const { applyPossibilityOutcome } = loadProductionModule<OutcomeModule>("data/events/PossibilityOutcome");
+		const { BigEventDataController } = loadProductionModule<EventModule>("data/BigEvent");
+		const outcome = BigEventDataController.instance.getById(62)?.getOutcome("searchPatures", "12");
+		if (!outcome) {
+			throw new Error("Missing event 62.searchPatures.12");
+		}
+		await Materials.giveMaterial(player.id, 29, 1);
+		const consume = () => locks.withLockedEntities([
+			playerMod.Player.lockKey(player.id),
+			missionsInfoMod.PlayerMissionsInfo.lockKey(player.id)
+		] as const, ([locked]) => applyPossibilityOutcome({
+			eventId: 62, possibilityName: "searchPatures", outcome: ["12", outcome], time: 60
+		}, locked, { frontEndOrigin: "test", frontEndSubOrigin: "test" }, []));
+		const results = await Promise.allSettled([consume(), consume()]);
+		expect(results.filter(result => result.status === "fulfilled")).toHaveLength(1);
+		expect(results.find(result => result.status === "rejected")?.reason.message).toContain("no longer owns the materials");
+		await player.reload();
+		expect(player.karma).toBe(3);
+		expect((await Materials.getPlayerMaterials(player.id)).some(material => material.quantity > 0)).toBe(false);
+	});
+
+	it.each([true, false])("persists the time gain and publishes its trace only on commit (commit=%s)", async commit => {
+		const logs: string[] = [];
+		env.crownicles.setLogsDatabaseForTests(createNoopLogsDatabase(method => logs.push(method)));
+		const report = loadProductionModule<ReportModule>("core/report/ReportBigEventService");
+		const { BigEventDataController } = loadProductionModule<EventModule>("data/BigEvent");
+		const player = await createTraveller("time-gain");
+		const event = BigEventDataController.instance.getById(64);
+		const possibility = (await event?.getPossibilities(player))?.find(([name]) => name === "accept");
+		if (!event || !possibility) {
+			throw new Error("Missing event 64.accept");
+		}
+		const response: CrowniclesPacket[] = [];
+		const execution = locks.withLockedEntities([
+			playerMod.Player.lockKey(player.id),
+			missionsInfoMod.PlayerMissionsInfo.lockKey(player.id)
+		] as const, async () => {
+			await report.applyOutcomeUnderLocks(player, {
+				event,
+				possibility,
+				randomOutcome: ["2", possibility[1].outcomes["2"]],
+				time: 60,
+				eventStartDate: new Date(),
+				nextIntroVariant: undefined
+			}, { frontEndOrigin: "test", frontEndSubOrigin: "test" }, response);
+			expect(response).toHaveLength(0);
+			expect(logs).not.toContain("logBigEvent");
+			if (!commit) {
+				throw new Error("rollback outcome");
+			}
+		});
+		if (commit) {
+			await execution;
+		}
+		else {
+			await expect(execution).rejects.toThrow("rollback outcome");
+		}
+		await player.reload();
+		expect(player.pendingTimeGain).toBe(commit ? "64.accept.2" : null);
+		expect(player.mapLinkId).toBe(commit ? 84 : 1);
+		expect(response.length > 0).toBe(commit);
+		expect(logs.filter(method => method === "logBigEvent")).toHaveLength(commit ? 1 : 0);
 	});
 
 	it(`serialises ${N_CONCURRENT} concurrent outcome applications — money is exact`, async () => {

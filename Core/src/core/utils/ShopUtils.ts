@@ -23,6 +23,7 @@ import {
 } from "../../../../Lib/src/constants/LogsConstants";
 import { ShopCurrency } from "../../../../Lib/src/constants/ShopConstants";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 /**
  * Callback fired when a shop collector is closed by the player or expires
@@ -120,12 +121,22 @@ export abstract class ShopUtils {
 		response.push(packet);
 	}
 
+	/**
+	 * Refuse a purchase paid with the money of a player whose money is frozen by a debt
+	 */
+	private static refusesFrozenMoney(player: Player, reactionInstance: ReactionCollectorShopItemReaction, response: CrowniclesPacket[]): boolean {
+		return reactionInstance.price > 0 && refuseSpendingWhileInDebt(player, response);
+	}
+
 	private static canBuyItem(
 		player: Player | PlayerMissionsInfo,
 		reactionInstance: ReactionCollectorShopItemReaction,
 		currency: ShopCurrency,
 		response: CrowniclesPacket[]
 	): boolean {
+		if (player instanceof Player && this.refusesFrozenMoney(player, reactionInstance, response)) {
+			return false;
+		}
 		const valueToCheck = player instanceof Player ? player.money : player.gems;
 		if (valueToCheck < reactionInstance.price) {
 			response.push(makePacket(CommandShopNotEnoughCurrency, {

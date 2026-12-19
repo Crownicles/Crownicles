@@ -25,9 +25,6 @@ import {
 	ReactionCollectorBuyCategorySlotReaction
 } from "../../../src/packets/interaction/ReactionCollectorBuyCategorySlot";
 import {
-	ReactionCollectorBuyHeal, ReactionCollectorBuyHealData
-} from "../../../src/packets/interaction/ReactionCollectorBuyHeal";
-import {
 	ReactionCollectorCart, ReactionCollectorCartData
 } from "../../../src/packets/interaction/ReactionCollectorCart";
 import {
@@ -231,6 +228,9 @@ import { ShopCurrency } from "../../../src/constants/ShopConstants";
 import { ShopItemType } from "../../../src/constants/LogsConstants";
 import { RecipeType } from "../../../src/constants/CookingConstants";
 import { SmallEventGobletsGameStrategy } from "../../../src/packets/smallEvents/SmallEventGobletsGamePacket";
+import {
+	FIGHT_STARTING_STATE_OUTCOMES, FighterAffectionEffects
+} from "../../../src/types/FightAffection";
 
 const ID = "collector-id";
 const END_TIME = 1_735_689_600_000;
@@ -394,7 +394,9 @@ const CASES: CollectorCase[] = [
 	},
 	{
 		name: "BadPetSmallEvent",
-		collector: () => new ReactionCollectorBadPetSmallEvent(3, "m", "Rex", [withFields(ReactionCollectorBadPetReaction, { id: "hide" })]),
+		collector: () => new ReactionCollectorBadPetSmallEvent({
+			petId: 3, sex: "m", petNickname: "Rex"
+		}, [withFields(ReactionCollectorBadPetReaction, { id: "hide" })]),
 		data: [ReactionCollectorBadPetSmallEventData, {
 			petId: 3, sex: "m", petNickname: "Rex"
 		}],
@@ -411,6 +413,14 @@ const CASES: CollectorCase[] = [
 			reaction(ReactionCollectorBigEventPossibilityReaction, { name: "fight" }),
 			reaction(ReactionCollectorBigEventPossibilityReaction, { name: "end" })
 		]
+	},
+	{
+		name: "BigEvent with the intro variant left by the last outcome",
+		collector: () => new ReactionCollectorBigEvent(20, [withFields(ReactionCollectorBigEventPossibilityReaction, { name: "skip" })], "newRecruit"),
+		data: [ReactionCollectorBigEventData, {
+			eventId: 20, introVariant: "newRecruit"
+		}],
+		reactions: [reaction(ReactionCollectorBigEventPossibilityReaction, { name: "skip" })]
 	},
 	{
 		name: "Cart",
@@ -587,7 +597,9 @@ const CASES: CollectorCase[] = [
 	},
 	{
 		name: "JoinBoat",
-		collector: () => new ReactionCollectorJoinBoat(100, 70, 120),
+		collector: () => new ReactionCollectorJoinBoat(100, {
+			current: 70, max: 120
+		}),
 		data: [ReactionCollectorJoinBoatData, {
 			price: 100,
 			energy: {
@@ -796,14 +808,6 @@ const CASES: CollectorCase[] = [
 		reactions: [reaction(ReactionCollectorWitchReaction, { id: "mushroom" })]
 	},
 	{
-		name: "BuyHeal",
-		collector: () => new ReactionCollectorBuyHeal(300, 1_000),
-		data: [ReactionCollectorBuyHealData, {
-			healPrice: 300, playerMoney: 1_000
-		}],
-		reactions: ACCEPT_REFUSE
-	},
-	{
 		name: "UseTokens",
 		collector: () => new ReactionCollectorUseTokens(2, 5),
 		data: [ReactionCollectorUseTokensData, {
@@ -864,7 +868,34 @@ describe("ReactionCollector creation packets", () => {
 	});
 });
 
+describe("ReactionCollector creation packets of masked choices", () => {
+	it.each([
+		["BigEvent", (): ReactionCollector => new ReactionCollectorBigEvent(8, [], undefined, { choicesMasked: true })],
+		["Witch", (): ReactionCollector => new ReactionCollectorWitch([], true)],
+		["GobletsGame", (): ReactionCollector => new ReactionCollectorGobletsGame(true)],
+		["Lottery", (): ReactionCollector => new ReactionCollectorLottery(true)],
+		["FightPet", (): ReactionCollector => new ReactionCollectorFightPet(3, true, [], true)],
+		["BadPetSmallEvent", (): ReactionCollector => new ReactionCollectorBadPetSmallEvent({
+			petId: 3, sex: "m"
+		}, [], true)],
+		["PetFoodSmallEvent", (): ReactionCollector => new ReactionCollectorPetFoodSmallEvent("commonFood", "f", true)],
+		["Limoges", (): ReactionCollector => new ReactionCollectorLimoges("question1", true)]
+	])("%s tells the front-end that the choices are masked", (_name, collectorOf) => {
+		expect(collectorOf().creationPacket(ID, END_TIME, true).data.data).toMatchObject({ choicesMasked: true });
+	});
+});
+
 describe("ReactionCollector creation packets with optional reactions", () => {
+	it("only offers to refuse the boat to the island to a player whose fear keeps them ashore", () => {
+		expectPacket(new ReactionCollectorGoToPVEIsland(250, 40, 100, "scared").creationPacket(ID, END_TIME), [ReactionCollectorGoToPVEIslandData, {
+			price: 250,
+			energy: {
+				current: 40, max: 100
+			},
+			fearAffectionId: "scared"
+		}], [reaction(ReactionCollectorRefuseReaction)]);
+	});
+
 	const destination = withFields(ReactionCollectorChooseDestinationReaction, {
 		mapId: 3, mapTypeId: "ro", biomes: []
 	});
@@ -925,9 +956,36 @@ describe("ReactionCollector creation packets with optional reactions", () => {
 	});
 });
 
+describe("ReactionCollector creation packets warning of the affection of the player", () => {
+	const affection: FighterAffectionEffects = {
+		affectionId: "freezing",
+		startingState: {
+			alterationId: "frozen", outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+		},
+		backgroundEffects: []
+	};
+
+	it("tells what the affection will do in the fight", () => {
+		expectPacket(new ReactionCollectorFight(PLAYER_STATS, affection).creationPacket(ID, END_TIME), [ReactionCollectorFightData, {
+			playerStats: PLAYER_STATS, affection
+		}], ACCEPT_REFUSE);
+	});
+
+	it("tells what the affection will do in the fights of the island", () => {
+		expectPacket(new ReactionCollectorJoinBoat(0, {
+			current: 70, max: 120
+		}, affection).creationPacket(ID, END_TIME), [ReactionCollectorJoinBoatData, {
+			price: 0,
+			energy: {
+				current: 70, max: 120
+			},
+			affection
+		}], ACCEPT_REFUSE);
+	});
+});
+
 describe("ReactionCollector creation packets with a main packet flag", () => {
 	it.each([
-		["BuyHeal", (): ReactionCollector => new ReactionCollectorBuyHeal(300, 1_000)],
 		["UseTokens", (): ReactionCollector => new ReactionCollectorUseTokens(2, 5)],
 		["TokenMerchant", (): ReactionCollector => new ReactionCollectorTokenMerchant(100, 1_000, 3, [1, 5])],
 		["ItemAccept", (): ReactionCollector => new ReactionCollectorItemAccept(SWORD, false)],
@@ -957,6 +1015,15 @@ describe("ReactionCollectorBuyCategorySlot", () => {
 			}),
 			reaction(ReactionCollectorBuyCategorySlotReaction, {
 				categoryId: ItemCategory.OBJECT, maxSlots: ItemConstants.SLOTS.LIMITS[ItemCategory.OBJECT] - 1, remaining: 1
+			}),
+			reaction(ReactionCollectorBuyCategorySlotCancelReaction)
+		]);
+	});
+
+	it("lets the potions grow up to seven bought slots, the eighth coming with the house", () => {
+		expectPacket(new ReactionCollectorBuyCategorySlot([0, 0, 3, 0]).creationPacket(ID, END_TIME), [ReactionCollectorBuyCategorySlotData, {}], [
+			reaction(ReactionCollectorBuyCategorySlotReaction, {
+				categoryId: ItemCategory.POTION, maxSlots: 6, remaining: 3
 			}),
 			reaction(ReactionCollectorBuyCategorySlotCancelReaction)
 		]);

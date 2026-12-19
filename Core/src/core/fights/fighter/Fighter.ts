@@ -3,11 +3,17 @@ import { FightView } from "../FightView";
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import { PVEConstants } from "../../../../../Lib/src/constants/PVEConstants";
 import { FightStatModifierOperation } from "../../../../../Lib/src/types/FightStatModifierOperation";
-import { FightAlteration } from "../../../data/FightAlteration";
+import {
+	FightAlteration, FightAlterationDataController
+} from "../../../data/FightAlteration";
 import { FightAction } from "../../../data/FightAction";
 import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { FightConstants } from "../../../../../Lib/src/constants/FightConstants";
 import { FightActionType } from "../../../../../Lib/src/types/FightActionType";
+import {
+	FIGHT_BACKGROUND_EFFECTS, FIGHT_STARTING_STATE_OUTCOMES, FightBackgroundEffect, FightBackgroundEffectId, FighterAffectionEffects
+} from "../../../../../Lib/src/types/FightAffection";
+import { getFightBackgroundMultiplier } from "../../../../../Lib/src/utils/FightAffectionUtils";
 
 type FighterStats = {
 	energy: number | null;
@@ -90,6 +96,16 @@ export abstract class Fighter {
 	 * A value below 1 reduces incoming damage. Defaults to 1 (no enchantment); set once at fight start for player fighters.
 	 */
 	private enchantmentDamageTakenMultiplier = 1;
+
+	/**
+	 * What the affection of the fighter does in this fight, null without affection (monsters, friendly fights)
+	 */
+	private affection: FighterAffectionEffects | null = null;
+
+	/**
+	 * Whether the current alteration is the starting state of the affection: an alteration inflicted by the opponent replaces it
+	 */
+	private alterationFromAffection = false;
 
 	protected constructor(level: number, availableFightActions: FightAction[]) {
 		this.stats = {
@@ -398,6 +414,65 @@ export abstract class Fighter {
 		return this.enchantmentDamageTakenMultiplier;
 	}
 
+	/**
+	 * Give the fighter the affection counting in this fight: its background effects on the stats apply at once for the
+	 * whole fight, its starting state before the first turn
+	 * @param affection
+	 */
+	public setAffection(affection: FighterAffectionEffects): void {
+		this.affection = affection;
+		for (const backgroundEffect of affection.backgroundEffects) {
+			this.applyBackgroundStatModifier(backgroundEffect);
+		}
+	}
+
+	/**
+	 * What the affection of the fighter does in this fight, null without affection
+	 */
+	public getAffection(): FighterAffectionEffects | null {
+		return this.affection;
+	}
+
+	/**
+	 * The multiplier a background effect of the affection applies to a value of the fighter (damages taken, heals), 1 without it
+	 * @param effect
+	 */
+	public getAffectionMultiplier(effect: FightBackgroundEffectId): number {
+		return getFightBackgroundMultiplier(this.affection, effect);
+	}
+
+	/**
+	 * Start the fight with the starting state of the affection, by the same path as an inflicted alteration. It is marked as
+	 * coming from the affection: an alteration the opponent inflicts replaces it, one the fighter gives itself fails as during
+	 * any alteration
+	 * @returns Whether the fighter starts the fight with it
+	 */
+	public applyAffectionStartingState(): boolean {
+		const startingState = this.affection?.startingState;
+		const alteration = startingState?.outcome === FIGHT_STARTING_STATE_OUTCOMES.SET
+			? FightAlterationDataController.instance.getById(startingState.alterationId)
+			: null;
+		if (!alteration) {
+			return false;
+		}
+		this.alterationFromAffection = this.newAlteration(alteration) === alteration;
+		return this.alterationFromAffection;
+	}
+
+	private applyBackgroundStatModifier(backgroundEffect: FightBackgroundEffect): void {
+		const modifier: FightStatModifier = {
+			origin: null,
+			operation: FightStatModifierOperation.MULTIPLIER,
+			value: backgroundEffect.multiplier
+		};
+		const statModifiers: Partial<Record<FightBackgroundEffectId, () => void>> = {
+			[FIGHT_BACKGROUND_EFFECTS.ATTACK]: () => this.applyAttackModifier(modifier),
+			[FIGHT_BACKGROUND_EFFECTS.DEFENSE]: () => this.applyDefenseModifier(modifier),
+			[FIGHT_BACKGROUND_EFFECTS.SPEED]: () => this.applySpeedModifier(modifier)
+		};
+		statModifiers[backgroundEffect.effect]?.();
+	}
+
 	public getResistanceMultiplier(type: FightActionType): number {
 		let multiplier = 1;
 		for (const resistance of this.resistances) {
@@ -495,11 +570,16 @@ export abstract class Fighter {
 	}
 
 	/**
-	 * Set a new fight alteration to the fighter
+	 * Set a new fight alteration to the fighter. A fighter keeps the alteration it has, except the starting state of its
+	 * affection, which an alteration inflicted by the opponent replaces
 	 * @param alteration - the new fight alteration
+	 * @param inflictedByOpponent - whether the opponent inflicts it, rather than the fighter giving it to itself
 	 * returns the FighterAlterationId of the fight alteration that was set or kept
 	 */
-	newAlteration(alteration: FightAlteration): FightAlteration {
+	newAlteration(alteration: FightAlteration, inflictedByOpponent = false): FightAlteration {
+		if (inflictedByOpponent && this.alterationFromAffection) {
+			this.removeAlteration();
+		}
 		if (this.alteration === null || this.alteration === alteration) {
 			this.alterationTurn = 0;
 		}
@@ -516,6 +596,7 @@ export abstract class Fighter {
 	removeAlteration(): void {
 		this.alterationTurn = 0;
 		this.alteration = null;
+		this.alterationFromAffection = false;
 	}
 
 	/**

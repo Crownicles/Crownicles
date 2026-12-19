@@ -70,6 +70,15 @@ export function countNbOfPotions(invSlots: InventorySlot[]): number {
 
 
 /**
+ * Whether the item counts for the missions about the rarity of an item (have, drink or cook one of a rarity): a remedy
+ * does not, a herbal tea must not validate cooking an epic potion
+ * @param item
+ */
+export function countsForRarityMissions(item: GenericItem): boolean {
+	return !(item instanceof Potion && item.isRemedy());
+}
+
+/**
  * Check the missions of the player corresponding to a drink of a given potion
  * @param response
  * @param player
@@ -78,10 +87,12 @@ export function countNbOfPotions(invSlots: InventorySlot[]): number {
  */
 export async function checkDrinkPotionMissions(response: CrowniclesPacket[], player: Player, potion: Potion, inventorySlots: InventorySlot[]): Promise<void> {
 	await MissionsController.update(player, response, { missionId: "drinkPotion" });
-	await MissionsController.update(player, response, {
-		missionId: "drinkPotionRarity",
-		params: { rarity: potion.rarity }
-	});
+	if (countsForRarityMissions(potion)) {
+		await MissionsController.update(player, response, {
+			missionId: "drinkPotionRarity",
+			params: { rarity: potion.rarity }
+		});
+	}
 	const tagsToVerify = potion.tags;
 	if (tagsToVerify) {
 		for (const tag of tagsToVerify) {
@@ -440,8 +451,8 @@ function canPotionBeDrunkImmediately(item: GenericItem, canDrinkImmediately: boo
 
 	const potion = item as Potion;
 
-	// Fight potions cannot be drunk immediately
-	if (potion.isFightPotion()) {
+	// Fight potions cannot be drunk immediately, nor the remedies: only /drink checks the affection they cure
+	if (potion.isFightPotion() || potion.isRemedy()) {
 		return false;
 	}
 
@@ -823,12 +834,24 @@ export function sortPlayerItemList(items: InventorySlot[]): InventorySlot[] {
 
 
 /**
- * Checks if the given inventory slots have an item with a rarity of at least the given rarity
+ * The rarities of the items of the given slots counting for the rarity missions
+ * @param slots
+ */
+function raritiesCountingForMissions(slots: InventorySlot[]): ItemRarity[] {
+	return slots
+		.map(slot => slot.getItem())
+		.filter((item): item is GenericItem => item !== null && countsForRarityMissions(item))
+		.map(item => item.rarity);
+}
+
+/**
+ * Checks if the given inventory slots have an item with a rarity of at least the given rarity, among the items counting
+ * for the rarity missions
  * @param slots
  * @param rarity
  */
 export function haveRarityOrMore(slots: InventorySlot[], rarity: ItemRarity): boolean {
-	return !slots.every(slot => slot.getItem()!.rarity < rarity);
+	return raritiesCountingForMissions(slots).some(itemRarity => itemRarity >= rarity);
 }
 
 /**
@@ -841,7 +864,7 @@ export function haveRarityOrMore(slots: InventorySlot[], rarity: ItemRarity): bo
  */
 export async function updateHaveItemRarityMission(player: Player, response: CrowniclesPacket[]): Promise<void> {
 	const slots = await InventorySlots.getOfPlayer(player.id);
-	const maxRarity = Math.max(ItemRarity.BASIC, ...slots.map(slot => slot.getItem()!.rarity)) as ItemRarity;
+	const maxRarity = Math.max(ItemRarity.BASIC, ...raritiesCountingForMissions(slots)) as ItemRarity;
 	await MissionsController.update(player, response, {
 		missionId: "haveItemRarity",
 		params: { rarity: maxRarity }

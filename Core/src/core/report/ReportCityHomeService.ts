@@ -6,6 +6,7 @@ import {
 	Home, Homes
 } from "../database/game/models/Home";
 import { HomeLevel } from "../../../../Lib/src/types/HomeLevel";
+import { HomeFeatures } from "../../../../Lib/src/types/HomeFeatures";
 import {
 	ReactionCollectorCityData
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
@@ -13,7 +14,6 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportBedCooldownRes,
 	CommandReportBuyHomeRes,
 	CommandReportCityOfferChangedRes,
 	CommandReportHomeBedAlreadyFullRes,
@@ -28,6 +28,7 @@ import {
 	LockKey, Locked, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
+import { getNextBedAvailableAt } from "../utils/BedUtils";
 import {
 	Apartment, Apartments
 } from "../database/game/models/Apartment";
@@ -40,6 +41,9 @@ import type {
 	HomePurchaseLogParams,
 	HomeUpgradeLogParams
 } from "../database/logs/LogsCityLogger";
+import { cureAffectionUnderLock } from "../alterations/PlayerAlterations";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { catchUpSleepOrRefuseBedUnderLock } from "./ReportCatchUpSleepService";
 
 /**
  * Any entity that can participate in a home-related row lock.
@@ -554,11 +558,110 @@ export async function handleMoveHomeReaction(player: Player, city: City, data: R
 }
 
 /**
+ * What resting in the home bed gave the player
+ */
+type HomeBedUse = {
+	logParams: HomeBedUseLogParams | null;
+	bedUsed: boolean;
+};
+
+const HOME_BED_NOT_USED: HomeBedUse = {
+	logParams: null,
+	bedUsed: false
+};
+
+/**
+ * A night in the home bed: it cures what a bed cures, then gives the health of the bed
+ * @param lockedPlayer
+ * @param features - The features of the home the bed belongs to
+ * @param night - When the night starts and the packets of the reaction
+ */
+async function sleepInHomeBedUnderLock(
+	lockedPlayer: Locked<Player>,
+	features: HomeFeatures,
+	night: {
+		now: Date;
+		response: CrowniclesPacket[];
+	}
+): Promise<HomeBedUse> {
+	const {
+		now, response
+	} = night;
+
+	// The night cures before the health is recovered: a cured player recovers it in full
+	await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.BED, {
+		response,
+		notify: true
+	});
+	const healthBefore = lockedPlayer.getHealth();
+	const bedCityId = lockedPlayer.getCurrentCityId() ?? undefined;
+	await lockedPlayer.addHealth({
+		amount: features.bedHealthRegeneration,
+		response,
+		reason: NumberChangeReason.HOME_BED
+	});
+	lockedPlayer.lastBedUsedAt = now;
+	await lockedPlayer.save();
+	response.push(makePacket(CommandReportHomeBedRes, {
+		health: features.bedHealthRegeneration
+	}));
+
+	if (!bedCityId) {
+		return {
+			logParams: null,
+			bedUsed: true
+		};
+	}
+	return {
+		logParams: {
+			keycloakId: lockedPlayer.keycloakId,
+			cityId: bedCityId,
+			healthGained: features.bedHealthRegeneration,
+			healthBefore
+		},
+		bedUsed: true
+	};
+}
+
+/**
+ * Rest in the home bed: refused at full health unless the bed cures the affection of the player, and during the
+ * cooldown of the beds a tired player only catches up their sleep
+ * @param lockedPlayer
+ * @param features - The features of the home the bed belongs to
+ * @param response
+ */
+async function useHomeBedUnderLock(lockedPlayer: Locked<Player>, features: HomeFeatures, response: CrowniclesPacket[]): Promise<HomeBedUse> {
+	const maxHealth = lockedPlayer.getMaxHealth();
+	const bedCuresAffection = lockedPlayer.getAffection()?.isCuredBy(ALTERATION_REMEDIES.BED) ?? false;
+	if (lockedPlayer.getHealth() >= maxHealth && !bedCuresAffection) {
+		response.push(makePacket(CommandReportHomeBedAlreadyFullRes, {}));
+		return HOME_BED_NOT_USED;
+	}
+
+	const now = new Date();
+	const nextBedAvailableAt = getNextBedAvailableAt(lockedPlayer.lastBedUsedAt, now);
+	if (nextBedAvailableAt !== null) {
+		await catchUpSleepOrRefuseBedUnderLock(lockedPlayer, {
+			response,
+			nextBedAvailableAt,
+			reason: NumberChangeReason.HOME_BED
+		});
+		return HOME_BED_NOT_USED;
+	}
+
+	return await sleepInHomeBedUnderLock(lockedPlayer, features, {
+		now,
+		response
+	});
+}
+
+/**
  * Handle home bed reaction — player rests in their home bed to recover health.
  *
  * The bed no longer applies a SLEEPING effect (so the player can keep playing),
  * but is limited to one use per `BED_COOLDOWN_MS` window across all bed sources
- * (home bed, apartment bed, inn room).
+ * (home bed, apartment bed, inn room). During that window, a tired player only
+ * catches up the sleep they skipped.
  *
  * Concurrency: read-validate-update of `lastBedUsedAt` and `health` runs under
  * a Player row lock to prevent two parallel bed reactions from doubling the heal.
@@ -574,56 +677,7 @@ export async function handleHomeBedReaction(
 		return;
 	}
 
-	const result = await withLockedPlayerAndMissions(player.id, async lockedPlayer => {
-		const maxHealth = lockedPlayer.getMaxHealth();
-		if (lockedPlayer.getHealth() >= maxHealth) {
-			response.push(makePacket(CommandReportHomeBedAlreadyFullRes, {}));
-			return {
-				logParams: null,
-				bedUsed: false
-			};
-		}
-
-		const now = new Date();
-		if (lockedPlayer.lastBedUsedAt && now.getTime() - lockedPlayer.lastBedUsedAt.getTime() < HomeConstants.BED_COOLDOWN_MS) {
-			response.push(makePacket(CommandReportBedCooldownRes, {
-				nextAvailableAt: lockedPlayer.lastBedUsedAt.getTime() + HomeConstants.BED_COOLDOWN_MS
-			}));
-			return {
-				logParams: null,
-				bedUsed: false
-			};
-		}
-
-		const healthBefore = lockedPlayer.getHealth();
-		const bedCityId = lockedPlayer.getCurrentCityId() ?? undefined;
-		await lockedPlayer.addHealth({
-			amount: homeData.features.bedHealthRegeneration,
-			response,
-			reason: NumberChangeReason.HOME_BED
-		});
-		lockedPlayer.lastBedUsedAt = now;
-		await lockedPlayer.save();
-		response.push(makePacket(CommandReportHomeBedRes, {
-			health: homeData.features.bedHealthRegeneration
-		}));
-
-		if (!bedCityId) {
-			return {
-				logParams: null,
-				bedUsed: true
-			};
-		}
-		return {
-			logParams: {
-				keycloakId: lockedPlayer.keycloakId,
-				cityId: bedCityId,
-				healthGained: homeData.features.bedHealthRegeneration,
-				healthBefore
-			},
-			bedUsed: true
-		};
-	});
+	const result = await withLockedPlayerAndMissions(player.id, lockedPlayer => useHomeBedUnderLock(lockedPlayer, homeData.features, response));
 	logHomeBedUse(result.logParams);
 
 	/*

@@ -56,7 +56,8 @@ export type LockedPlayerFollowUp = (lockedPlayer: Locked<Player>, response: Crow
 export const PLAYER_RESYNC_CALLERS = {
 	UPDATE: "MissionsController.update",
 	UPDATE_MULTIPLE: "MissionsController.updateMultiple",
-	MUTATE_LOCKED: "Player.mutateLocked"
+	MUTATE_LOCKED: "Player.mutateLocked",
+	ALTERATIONS: "PlayerAlterations.runUnderAlterationsLock"
 } as const;
 
 export type PlayerResyncCaller = typeof PLAYER_RESYNC_CALLERS[keyof typeof PLAYER_RESYNC_CALLERS];
@@ -588,8 +589,30 @@ export abstract class MissionsController {
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
 		});
+		await MissionsController.grantMissionTokens(player, completedMissions, response);
 
 		return player;
+	}
+
+	/**
+	 * Grant the tokens of the completed missions, and lower each announced amount to what the token cap actually let through
+	 */
+	private static async grantMissionTokens(player: Player, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<void> {
+		const rewardedMissions = completedMissions.filter(mission => (mission.tokensToWin ?? 0) > 0);
+		const tokens = rewardedMissions.reduce((total, mission) => total + (mission.tokensToWin ?? 0), 0);
+		if (tokens === 0) {
+			return;
+		}
+		let remainingTokens = await player.addTokensAndGetActualGain({
+			amount: tokens,
+			response,
+			reason: NumberChangeReason.MISSION_FINISHED
+		});
+		for (const mission of rewardedMissions) {
+			const grantedTokens = Math.min(mission.tokensToWin ?? 0, remainingTokens);
+			mission.tokensToWin = grantedTokens;
+			remainingTokens -= grantedTokens;
+		}
 	}
 
 	static async handleExpiredMissionsUnderLock(player: Locked<Player>, missionSlots: MissionSlot[], response: CrowniclesPacket[]): Promise<void> {

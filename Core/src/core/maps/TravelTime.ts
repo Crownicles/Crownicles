@@ -12,6 +12,18 @@ import { Constants } from "../../../../Lib/src/constants/Constants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { ReportConstants } from "../../../../Lib/src/constants/ReportConstants";
+import {
+	advanceAffection, applyAffectionUnderLock, sleepOffTiredness
+} from "../alterations/PlayerAlterations";
+
+/**
+ * What a time travel moves besides the trip
+ */
+type TimeTravelScope = {
+
+	// The affection lives the time skipped. Not when only a pause of the trip ends: no event happens in a pause
+	movesAffection: boolean;
+};
 
 /**
  * Travel time functions class
@@ -40,7 +52,8 @@ export abstract class TravelTime {
 	 *
 	 * Trivia :
 	 * - In the /report interface, the effectStart to effectEnd period is hidden and if the player is in this, he is shown as stopped
-	 * - Time travel moves all variables to the left (or right if going to the past)
+	 * - Time travel moves all variables to the left (or right if going to the past), the affection included
+	 * - Ending a pause (removeEffect) moves the travel variables only: no event happens in a pause, so the affection does not move
 	 */
 
 	/**
@@ -219,7 +232,9 @@ export abstract class TravelTime {
 	 * @param reason The reason of the time travel
 	 */
 	static async timeTravel(player: Player, time: number, reason: NumberChangeReason): Promise<void> {
-		await TravelTime.applyTimeTravel(player, minutesToMilliseconds(asMinutes(time)), time, reason);
+		const timeMs = minutesToMilliseconds(asMinutes(time));
+		await TravelTime.applyTimeTravel(player, timeMs, time, reason);
+		advanceAffection(player, timeMs);
 	}
 
 	/**
@@ -230,9 +245,13 @@ export abstract class TravelTime {
 	 * @param player The player
 	 * @param time The time in milliseconds in the future (negative for the past)
 	 * @param reason The reason of the time travel
+	 * @param scope What the time travel moves: the affection lives the time skipped, unless only a pause of the trip ends
 	 */
-	static async timeTravelMilliseconds(player: Player, time: Millisecond, reason: NumberChangeReason): Promise<void> {
+	static async timeTravelMilliseconds(player: Player, time: Millisecond, reason: NumberChangeReason, scope: TimeTravelScope = { movesAffection: true }): Promise<void> {
 		await TravelTime.applyTimeTravel(player, time, millisecondsToMinutes(time), reason);
+		if (scope.movesAffection) {
+			advanceAffection(player, time);
+		}
 	}
 
 	/**
@@ -264,14 +283,24 @@ export abstract class TravelTime {
 	}
 
 	/**
-	 * Removes the effect of a player
+	 * Removes the activity of a player: the player time travels to its end, then the activity slot is emptied.
+	 * Only the activity is touched: an affection does not pause the travel, and the pause skipped makes no time pass on
+	 * the trip, so the affection does not move
 	 * @param player
 	 * @param reason
 	 */
 	static async removeEffect(player: Player, reason: NumberChangeReason): Promise<void> {
 		// Make the player time travel to the end of the effect
-		await TravelTime.timeTravelMilliseconds(player, player.effectRemainingTime(), reason);
+		await TravelTime.timeTravelMilliseconds(player, player.effectRemainingTime(), reason, { movesAffection: false });
+		await TravelTime.clearActivity(player);
+	}
 
+	/**
+	 * Empty the activity slot of a player whose activity is over: the travel and the city stay no longer count the
+	 * time it paused them, so the player stays where they are
+	 * @param player
+	 */
+	static async clearActivity(player: Player): Promise<void> {
 		// Move the start of the travel because the effect will have a duration of 0
 		if (Maps.isTravelling(player)) {
 			// Only the part of the effect overlapping the travel delayed it (#4633, #4859)
@@ -280,10 +309,14 @@ export abstract class TravelTime {
 		}
 		TravelTime.excludeCityStayTimeUnderEffect(player);
 
-		// Now we can safely remove the effect, as the player is after the effect
+		/*
+		 * Now we can safely remove the effect, as the player is after the effect. Its end date stays when it is in the
+		 * past: the next small event is still counted from it
+		 */
 		player.effectId = Effect.NO_EFFECT.id;
+		player.activityEndPending = false;
 		player.effectDuration = 0;
-		player.effectEndDate = new Date();
+		player.effectEndDate = new Date(Math.min(player.effectEndDate.valueOf(), Date.now()));
 
 		// Save
 		await player.save();
@@ -299,7 +332,16 @@ export abstract class TravelTime {
 	}
 
 	/**
-	 * Apply an effect to a player
+	 * Duration in minutes of an effect applied with the given time
+	 * @param effect
+	 * @param time The time given with the effect, only used by the effects with a custom duration
+	 */
+	static getEffectDuration(effect: Effect, time: number): number {
+		return this.shouldUseCustomDuration(effect, time) ? time : effect.timeMinutes;
+	}
+
+	/**
+	 * Apply an effect to a player: an activity or a state replaces the activity, an affection goes to the affection slot
 	 * @param player
 	 * @param effect
 	 * @param time
@@ -307,6 +349,13 @@ export abstract class TravelTime {
 	 * @param reason
 	 */
 	static async applyEffect(player: Player, effect: Effect, time: number, date: Date, reason: NumberChangeReason): Promise<void> {
+		if (effect.isAffection()) {
+			await applyAffectionUnderLock(player, effect, {
+				date, reason
+			});
+			return;
+		}
+
 		/*
 		 * Reason is IGNORE here because you don't want to log a time warp when you get an alteration
 		 * First remove the effect (if the effect is time related)
@@ -321,14 +370,19 @@ export abstract class TravelTime {
 
 		// Apply the new effect
 		player.effectId = effect.id;
-		if (this.shouldUseCustomDuration(effect, time)) {
-			// OCCUPIED always uses custom duration, SLEEPING only if time > 0 is provided
-			player.effectDuration = time;
-		}
-		else {
-			player.effectDuration = effect.timeMinutes;
+		player.activityEndPending = effect.isActivity();
+
+		// OCCUPIED always uses custom duration, SLEEPING only if time > 0 is provided
+		player.effectDuration = this.getEffectDuration(effect, time);
+		if (effect === Effect.SLEEPING) {
+			player.effectDuration = sleepOffTiredness(player, player.effectDuration, date);
 		}
 		player.effectEndDate = new Date(date.valueOf() + minutesToMilliseconds(asMinutes(player.effectDuration)));
+
+		// A death starts a rest the player is told about once it gave back the whole health
+		if (effect === Effect.DEAD) {
+			player.convalescenceNotified = false;
+		}
 
 		// Save and log
 		await player.save();
