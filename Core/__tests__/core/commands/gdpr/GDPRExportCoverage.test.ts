@@ -308,6 +308,8 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"deathEffectLostTime",
 		"recentRepairBills",
 		"convalescenceNotified",
+		"activityEndPending",
+		"affectionEndPending",
 		"lastMealAt",
 		"cookingLevel",
 		"cookingExperience",

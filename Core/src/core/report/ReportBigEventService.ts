@@ -27,6 +27,7 @@ import {
 	EndCallback, ReactionCollectorInstance
 } from "../utils/ReactionsCollector";
 import {
+	EventChoiceEffects,
 	ReactionCollectorBigEvent,
 	ReactionCollectorBigEventPossibilityReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorBigEvent";
@@ -51,7 +52,7 @@ import {
 } from "../database/game/models/PlayerMissionsInfo";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import PetEntity from "../database/game/models/PetEntity";
-import { getAvailablePetEntity } from "../../data/events/OutcomeRequirements";
+import { getAvailablePetEntity } from "../../data/events/OutcomePetRequirements";
 import { EventTraces } from "../../data/events/EventTraces";
 import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
 import { InsufficientOutcomeMaterialsError } from "../../data/events/OutcomeMaterials";
@@ -60,7 +61,10 @@ import {
 } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { notifyQuestStepOfBigEvent } from "../quests/Quests";
 import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
-import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import {
+	getEventFightFleeingAffection, getFightAffectionWarning
+} from "../alterations/AffectionFight";
+import { InventorySlots } from "../database/game/models/InventorySlot";
 
 /**
  * The possibility of a big event the player chose, with what the outcome needs
@@ -207,14 +211,48 @@ function pickRandomOutcome(played: PlayedPossibility, freshPlayer: Player): Poss
  * @param player
  * @param traces - The traces the event reads, its intro variant included: the outcomes may ask for them
  */
-async function getOfferedPossibilities(event: BigEvent, player: Player, traces: EventTraces): Promise<PossibilityEntry[]> {
-	const offered: PossibilityEntry[] = [];
+async function getOfferedPossibilities(event: BigEvent, player: Player, traces: EventTraces): Promise<PlayedPossibility[]> {
+	const offered: PlayedPossibility[] = [];
 	for (const possibility of await event.getPossibilities(player)) {
-		if ((await getPickableOutcomes(possibility, player, traces)).length > 0) {
-			offered.push(possibility);
+		const outcomes = await getPickableOutcomes(possibility, player, traces);
+		if (outcomes.length > 0) {
+			offered.push({
+				possibility, outcomes
+			});
 		}
 	}
 	return offered;
+}
+
+function leavesDestinationOpen([, outcome]: PossibilityOutcomeEntry): boolean {
+	return !outcome.mapLink && !outcome.mapTypesDestination && !outcome.mapTypesExcludeDestination
+		&& !outcome.goBackToPreviousMap && !outcome.forceStayInCity;
+}
+
+async function getChoiceEffects(player: Player, offered: PlayedPossibility[], date: Date): Promise<EventChoiceEffects> {
+	const effects = player.getAffectionEffects(date);
+	if (!effects) {
+		return {};
+	}
+	const outcomes = offered.flatMap(choice => choice.outcomes);
+	const warnings: EventChoiceEffects = {
+		...effects.masksChoices ? { choicesMasked: true } : {},
+		...effects.randomBigEventChoiceChance && offered.length > 1 ? { randomChoice: true } : {},
+		...effects.randomDestination && outcomes.some(leavesDestinationOpen) ? { randomDestination: true } : {}
+	};
+	if (!outcomes.some(([, outcome]) => outcome.fight)) {
+		return warnings;
+	}
+	if (getEventFightFleeingAffection(player, date)) {
+		warnings.fleesFight = true;
+		return warnings;
+	}
+	const { weapon } = await InventorySlots.getPlayerActiveObjects(player.id);
+	const fight = getFightAffectionWarning(player, weapon.itemEnchantmentId);
+	if (fight) {
+		warnings.fight = fight;
+	}
+	return warnings;
 }
 
 /**
@@ -587,13 +625,14 @@ async function doPossibility(
 async function doEvent(event: BigEvent, player: Player, time: number, context: PacketContext, response: CrowniclesPacket[]): Promise<void> {
 	const eventStartDate = new Date();
 	const traces = await event.getTraces(player);
-	const possibilities = await getOfferedPossibilities(event, player, traces);
+	const offered = await getOfferedPossibilities(event, player, traces);
+	const possibilities = offered.map(choice => choice.possibility);
 
 	const collector = new ReactionCollectorBigEvent(
 		event.id,
 		possibilities.map(possibility => ({ name: possibility[0] })),
 		traces.shownIntroVariant,
-		hasAffectionFlag(player, "masksChoices", eventStartDate)
+		await getChoiceEffects(player, offered, eventStartDate)
 	);
 
 	const endCallback: EndCallback = async (collector, response) => {

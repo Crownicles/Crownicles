@@ -47,7 +47,7 @@ describe("The sheet of an affection on Discord", () => {
 			]
 		}), lng, NOW));
 
-		expect(text).toContain("**Lit** : à l'auberge de cette ville, dans 2 heures");
+		expect(text).toContain("**Lit** : à l'auberge de cette ville · Disponible <t:1795269600:R>");
 		expect(text).toContain("**Repas** : à l'auberge de cette ville\n");
 		expect(text.indexOf("**Repas**")).toBeLessThan(text.indexOf("**Lit**"));
 	});
@@ -94,21 +94,21 @@ describe("The sheet of an affection on Discord", () => {
 			]
 		});
 		const headline = plain(formatAffectionHeadline(affection, lng, NOW));
-		expect(headline).toContain("Remèdes : 🌿 Cataplasme");
+		expect(headline).toContain("**Cataplasme** : dans votre inventaire");
 		expect(headline).not.toMatch(/Lit|Onguent/u);
 		expect(headline).toContain("- Vous perdez davantage de vie.\n- Vos soins sont réduits.");
 		const detail = plain(formatAffectionSheet(affection, lng, NOW));
-		expect(detail).toContain("**Fin naturelle** : dans 1 heure");
+		expect(detail).toContain("**Fin naturelle** : <t:1795266000:R>");
 		expect(detail).not.toContain("encore 1 heure");
 		expect(detail).toContain("**Onguent de cristal**");
 		expect(detail.indexOf("**Cataplasme**")).toBeLessThan(detail.indexOf("**Lit**"));
 		expect(formatAffectionHeadline(affection, lng, NOW + HOUR_MS)).toContain("Lit");
 	});
 
-	it("does not show an empty remedies section or zero minutes before expiration", () => {
+	it("keeps the exact Discord deadline even one second before expiry", () => {
 		const detail = plain(formatAffectionSheet(sheet({ endTime: NOW + 1000 }), lng, NOW));
-		expect(detail).toContain("dans 1 minute");
+		expect(detail).toContain("<t:1795262401:R>");
 		expect(detail).not.toContain("Remèdes");
-		expect(plain(formatAffectionHeadline(sheet({}), lng, NOW))).toBe("🤕 **Blessé**, encore 1 heure");
+		expect(plain(formatAffectionHeadline(sheet({}), lng, NOW))).toBe("🤕 **Blessé** · Fin <t:1795266000:R>");
 	});
 });

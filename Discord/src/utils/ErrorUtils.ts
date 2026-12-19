@@ -11,9 +11,7 @@ import {
 import i18n from "../translations/i18n";
 import { CrowniclesEmbed } from "../messages/CrowniclesEmbed";
 import { escapeUsername } from "../../../Lib/src/utils/StringUtils";
-import {
-	asMilliseconds, millisecondsToMinutes
-} from "../../../Lib/src/utils/TimeUtils";
+import { printTimeBeforeDate } from "../../../Lib/src/utils/TimeUtils";
 import { Effect } from "../../../Lib/src/types/Effect";
 import { PacketContext } from "../../../Lib/src/packets/CrowniclesPacket";
 import { MessagesUtils } from "./MessagesUtils";
@@ -135,7 +133,7 @@ export function effectsErrorTextValue(escapedPseudo: string, lng: Language, self
 			effectId,
 			description: i18n.t(getDescriptionTranslationKey(effectId, self), {
 				lng,
-				time: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(effectRemainingTime)), lng)
+				time: printTimeBeforeDate(Date.now() + effectRemainingTime)
 			})
 		})
 	};

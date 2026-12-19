@@ -34,7 +34,7 @@ import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	ReactionCollectorAcceptReaction, ReactionCollectorCreationPacket, ReactionCollectorReactPacket
+	ReactionCollectorAcceptReaction, ReactionCollectorCreationPacket, ReactionCollectorReactPacket, ReactionCollectorRefuseReaction
 } from "../../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { ReactionCollectorPetFeedWithGuildFoodReaction } from "../../../../../Lib/src/packets/interaction/ReactionCollectorPetFeedWithGuild";
 import {
@@ -160,10 +160,7 @@ function starvingSince(startOffset: number, values: PlayerValues = {}): PlayerVa
 	};
 }
 
-/**
- * Feed the pet as the player does: run the command, then pick the reaction of the feeding collector
- */
-async function feed(values: PlayerValues, pick: (reaction: ReactionCollectorCreationPacket["reactions"][number]) => boolean): Promise<CrowniclesPacket[]> {
+async function openFeed(values: PlayerValues): Promise<ReactionCollectorCreationPacket> {
 	harness.row = {
 		...harness.row,
 		...values
@@ -175,6 +172,10 @@ async function feed(values: PlayerValues, pick: (reaction: ReactionCollectorCrea
 	if (!collector) {
 		throw new Error("The command did not open the feeding menu");
 	}
+	return collector;
+}
+
+async function choose(collector: ReactionCollectorCreationPacket, pick: (reaction: ReactionCollectorCreationPacket["reactions"][number]) => boolean): Promise<CrowniclesPacket[]> {
 	const response: CrowniclesPacket[] = [];
 	await ReactionCollectorController.reactPacket(response, makePacket(ReactionCollectorReactPacket, {
 		id: collector.id,
@@ -184,15 +185,15 @@ async function feed(values: PlayerValues, pick: (reaction: ReactionCollectorCrea
 	return response;
 }
 
-function feedFromGuild(values: PlayerValues, food: PetFood): Promise<CrowniclesPacket[]> {
-	return feed(values, reaction => (reaction.data as ReactionCollectorPetFeedWithGuildFoodReaction).food === food);
+async function feedFromGuild(values: PlayerValues, food: PetFood): Promise<CrowniclesPacket[]> {
+	return choose(await openFeed(values), reaction => (reaction.data as ReactionCollectorPetFeedWithGuildFoodReaction).food === food);
 }
 
-function buyTreat(values: PlayerValues): Promise<CrowniclesPacket[]> {
-	return feed({
+async function buyTreat(values: PlayerValues): Promise<CrowniclesPacket[]> {
+	return choose(await openFeed({
 		...values,
 		guildId: null
-	}, reaction => reaction.type === ReactionCollectorAcceptReaction.name);
+	}), reaction => reaction.type === ReactionCollectorAcceptReaction.name);
 }
 
 function rationEaten(response: CrowniclesPacket[]): CommandPetFeedRationEatenPacket | undefined {
@@ -235,6 +236,22 @@ beforeEach(() => {
 });
 
 describe("feeding the pet while hungry", () => {
+	it.each([GUILD_ID, null])("warns before committing a ration and lets the owner refuse (guild %s)", async guildId => {
+		const collector = await openFeed(starvingSince(-10 * MINUTE_MS, { guildId }));
+		expect(collector.data.data).toMatchObject({ ownerEatsRation: true });
+		await choose(collector, reaction => reaction.type === ReactionCollectorRefuseReaction.name);
+		expect(guild.removeFood).not.toHaveBeenCalled();
+		expect(harness.row.money).toBe(1000);
+		expect(harness.row.rationEatenAt ?? null).toBeNull();
+		expectPetNotFed();
+	});
+
+	it("does not warn after the first ration of the same hunger", async () => {
+		const collector = await openFeed(starvingSince(-10 * MINUTE_MS, { rationEatenAt: new Date(NOW - MINUTE_MS) }));
+		expect(collector.data.data).not.toMatchObject({ ownerEatsRation: true });
+		await choose(collector, reaction => reaction.type === ReactionCollectorRefuseReaction.name);
+	});
+
 	it.each([PetFood.MEAT, PetFood.SALAD])("makes the character sick with the %s of the guild they eat instead of the pet", async food => {
 		const response = await feedFromGuild(starvingSince(-10 * MINUTE_MS), food);
 

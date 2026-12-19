@@ -109,10 +109,7 @@ describe("handleWakeUp", () => {
 
 		await handleWakeUp(lockedPlayer, response);
 
-		expect(ActivityExits.wakeUpUnderLock).toHaveBeenCalledWith(lockedPlayer, {
-			response,
-			notify: true
-		});
+		expect(ActivityExits.wakeUpUnderLock).toHaveBeenCalledWith(lockedPlayer, expect.objectContaining({ notify: true }));
 		expect(response).toEqual([
 			expect.objectContaining({
 				constructor: CommandReportWakeUpRes,

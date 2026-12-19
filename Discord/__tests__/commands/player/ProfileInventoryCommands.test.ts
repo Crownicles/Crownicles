@@ -238,7 +238,7 @@ describe("profile", () => {
 
 		expect(fieldValue(own.embed, "Affection")).toContain("Vous perdez davantage de vie.");
 		expect(fieldValue(own.embed, "Affection")).toContain("**Lit** :");
-		expect(fieldValue(other.embed, "Affection")).toContain("**Blessé**, encore");
+		expect(fieldValue(other.embed, "Affection")).toContain("**Blessé** · Fin <t:");
 		expect(fieldValue(other.embed, "Affection")).not.toContain("**Lit**");
 	});
 

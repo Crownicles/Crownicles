@@ -81,7 +81,14 @@ describe("leaving an activity twice at once", () => {
 			expect(fresh?.effectId).toBe(Effect.NO_EFFECT.id);
 			expect(fresh?.affectionId).toBe(Effect.TIRED.id);
 			const answers = responses.flat();
-			expect(answers.filter(packet => packet instanceof packets.CommandReportWakeUpRes)).toHaveLength(1);
+			const awake = answers.filter(packet => packet instanceof packets.CommandReportWakeUpRes);
+			expect(awake).toHaveLength(1);
+			expect(awake[0]).toMatchObject({
+				affectionNotice: { sheet: { affectionId: Effect.TIRED.id } },
+				recovery: { healthRecovered: expect.any(Number) }
+			});
+			expect(answers.map(packet => packet.constructor.name)).not.toContain("PlayerAffectionFallenPacket");
+			expect(answers.map(packet => packet.constructor.name)).not.toContain("PlayerAlterationEndedPacket");
 			expect(answers.filter(packet => packet instanceof packets.CommandReportWakeUpRefusedRes)).toHaveLength(1);
 		}
 	});

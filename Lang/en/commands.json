@@ -862,6 +862,17 @@
     "materialWon": "** | {emote:materials.{{materialId}}} Material obtained: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "materialLost": "** | {emote:materials.{{materialId}}} Material used: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Current travel:",
+    "status": {
+      "roadOpen": "You can continue your journey.",
+      "paused": "Journey resumes: {{time}}",
+      "extended": "Duration extended: {{state}}",
+      "changed": "{{pseudo}}, your condition has changed",
+      "healingRestored": "Your healing is back to full strength.",
+      "decision": "{emote:collectors.warning} {{effect}}",
+      "destination": "If there is a choice of route, chance will decide for you.",
+      "fight": "If a fight breaks out: {{effect}}",
+      "flee": "If a fight breaks out, you will flee without fighting."
+    },
     "travellingDescription": "Everything is going well since your last adventure {{smallEventEmoji}}. Next stop scheduled {{time}}.",
     "travellingDescriptionEndTravel": "Everything is going well for you. You will reach your destination shortly.",
     "travellingDescriptionWithoutSmallEvent": "Everything is going well for you. Next stop scheduled {{time}}.",
@@ -2327,6 +2338,7 @@
   "notifications": {
     "types": {
       "report": "Reports",
+      "alterationsEnded": "Activities and conditions ending naturally",
       "guildDaily": "Guild daily rewards",
       "playerFreedFromJail": "Release from prison",
       "fightChallenge": "Attacked by another player",

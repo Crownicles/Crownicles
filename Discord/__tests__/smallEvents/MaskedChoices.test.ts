@@ -74,7 +74,7 @@ function buttonEmojis(message: RenderedMessage): unknown[] {
 const MASKABLE_COLLECTORS: [string, (masked: boolean) => ReactionCollector, string[]][] = [
 	[
 		"big event",
-		masked => new ReactionCollectorBigEvent(1, [{ name: "cutTree" }, { name: "turnBack" }, { name: "end" }], undefined, masked),
+		masked => new ReactionCollectorBigEvent(1, [{ name: "cutTree" }, { name: "turnBack" }, { name: "end" }], undefined, { choicesMasked: masked }),
 		[EVENTS["1"].possibilities.cutTree.text, EVENTS["1"].possibilities.turnBack.text]
 	],
 	[
@@ -116,6 +116,15 @@ beforeAll(() => {
 });
 
 describe("masked choices", () => {
+	it("warns before the choices when a decision can be changed or a fight will be lost to fear", async () => {
+		const text = renderedText(await render(new ReactionCollectorBigEvent(1, [{ name: "cutTree" }, { name: "end" }], undefined, {
+			randomChoice: true, fleesFight: true
+		})));
+		expect(text).toContain("Vos décisions partent parfois au hasard.");
+		expect(text).toContain("vous prendrez la fuite");
+		expect(text.indexOf("vous prendrez la fuite")).toBeLessThan(text.indexOf(EVENTS["1"].possibilities.cutTree.text));
+	});
+
 	it.each(MASKABLE_COLLECTORS)("%s: the labels are replaced by a confusion text and the emojis kept", async (_name, collectorOf, labels) => {
 		const readable = await render(collectorOf(false));
 		const masked = await render(collectorOf(true));

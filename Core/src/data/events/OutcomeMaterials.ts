@@ -22,6 +22,8 @@ export type OutcomeMaterialFilter = {
  */
 export type OutcomeMaterialQuantity = OutcomeMaterialFilter & { quantity: number };
 
+export type OutcomeMaterialsRequirement = OutcomeMaterialFilter & { quantity?: OutcomeRange };
+
 /**
  * Materials an outcome consumes: one filter, or several that must all be satisfied (wood and metal, for instance).
  * The filters of a list must not overlap, or a material could be counted for two of them.
@@ -31,7 +33,7 @@ export type OutcomeMaterialConsumption = OutcomeMaterialQuantity | OutcomeMateri
 /**
  * The filters of a material consumption, as a list
  */
-export function getMaterialQuantities(consumption: OutcomeMaterialConsumption): OutcomeMaterialQuantity[] {
+function getMaterialQuantities(consumption: OutcomeMaterialConsumption): OutcomeMaterialQuantity[] {
 	return Array.isArray(consumption) ? consumption : [consumption];
 }
 
@@ -63,10 +65,26 @@ export function isMaterialMatching(materialId: number, filter: OutcomeMaterialFi
  * @param player - The player owning the materials
  * @param filter - The material filters
  */
-export async function countMatchingMaterials(player: Player, filter: OutcomeMaterialFilter): Promise<number> {
+async function countMatchingMaterials(player: Player, filter: OutcomeMaterialFilter): Promise<number> {
 	return (await Materials.getPlayerMaterials(player.id))
 		.filter(owned => isMaterialMatching(owned.materialId, filter))
 		.reduce((total, owned) => total + owned.quantity, 0);
+}
+
+export async function areMaterialsValid(requirement: OutcomeMaterialsRequirement | undefined, player: Player): Promise<boolean> {
+	if (!requirement) {
+		return true;
+	}
+	return isRangeValid(requirement.quantity ?? { min: 1 }, await countMatchingMaterials(player, requirement));
+}
+
+export async function areConsumedMaterialsOwned(consumption: OutcomeMaterialConsumption, player: Player): Promise<boolean> {
+	for (const filter of getMaterialQuantities(consumption)) {
+		if (await countMatchingMaterials(player, filter) < filter.quantity) {
+			return false;
+		}
+	}
+	return true;
 }
 
 /**

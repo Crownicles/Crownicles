@@ -23,7 +23,6 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { getCookedRemedyLocation } from "./CookedRemedies";
-import { AffectionEffects } from "../../../../Lib/src/types/AlterationTypes";
 
 /**
  * What the sheet of a remedy depends on, read once per sheet
@@ -127,7 +126,8 @@ function remediesOf(player: Player, affection: Effect): AlterationRemedy[] {
 /**
  * What the affection does, told on its sheet, the effects inherited from a replaced fusion included
  */
-function shownEffectsOf(effects: AffectionEffects): ShownAffectionEffect[] {
+export function shownEffectsOf(player: Player, affection: Effect, date: Date): ShownAffectionEffect[] {
+	const effects = player.getAffectionEffects(date) ?? affection.effects;
 	return SHOWN_AFFECTION_EFFECTS.filter(effect => Boolean(effects[effect]));
 }
 
@@ -163,29 +163,61 @@ export async function buildAffectionSheet(player: Player, date = new Date()): Pr
 	return {
 		affectionId: affection.id,
 		endTime: player.affectionEndDate?.valueOf() ?? date.valueOf(),
-		effects: shownEffectsOf(player.getAffectionEffects(date) ?? affection.effects),
+		effects: shownEffectsOf(player, affection, date),
 		...inheritedFromData(player),
 		remedies
 	};
 }
 
+type AffectionSnapshot = Pick<AffectionSheet, "affectionId" | "endTime">;
+
+export function snapshotAffection(player: Player, date = new Date()): AffectionSnapshot | null {
+	if (!player.affectionEndDate || !player.getAffection(date)) {
+		return null;
+	}
+	return {
+		affectionId: player.affectionId,
+		endTime: player.affectionEndDate.valueOf()
+	};
+}
+
 /**
- * Tell the player the affection that just fell on them, with its sheet: what it does, until when, how to cure it. Called
- * in the response of the player right after an alteration is applied to them; nothing is told for an activity. With a
- * second affection, the sheet is the one of the affection the player keeps
+ * Describe the actual affection left after application, including fusions and prolongations.
  * @param player
  * @param alteration - The alteration just applied
- * @param response
+ * @param previous - The active affection just before the application
  */
-export async function tellFallenAffection(player: Player, alteration: Effect, response: CrowniclesPacket[]): Promise<void> {
+export async function buildAffectionNotice(player: Player, alteration: Effect, previous: AffectionSnapshot | null): Promise<PlayerAffectionFallenPacket | undefined> {
 	if (!alteration.isAffection()) {
-		return;
+		return undefined;
 	}
-	const sheet = await buildAffectionSheet(player);
-	if (sheet) {
-		response.push(makePacket(PlayerAffectionFallenPacket, {
-			keycloakId: player.keycloakId,
-			sheet
-		}));
+	if (previous && previous.affectionId === player.affectionId && previous.endTime >= (player.affectionEndDate?.valueOf() ?? 0)) {
+		return undefined;
+	}
+	const date = new Date();
+	const sheet = await buildAffectionSheet(player, date);
+	if (!sheet) {
+		return undefined;
+	}
+	const activity = player.getActivity(date);
+	return makePacket(PlayerAffectionFallenPacket, {
+		keycloakId: player.keycloakId,
+		...previous ? { previousAffectionId: previous.affectionId } : {},
+		canContinueTravel: !player.isDead() && activity === Effect.NO_EFFECT,
+		...activity.isActivity()
+			? {
+				activity: {
+					id: activity.id, endTime: player.effectEndDate.valueOf()
+				}
+			}
+			: {},
+		sheet
+	});
+}
+
+export async function tellFallenAffection(player: Player, alteration: Effect, response: CrowniclesPacket[], previous: AffectionSnapshot | null): Promise<void> {
+	const notice = await buildAffectionNotice(player, alteration, previous);
+	if (notice) {
+		response.push(notice);
 	}
 }

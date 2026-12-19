@@ -13,7 +13,10 @@ const doubles = vi.hoisted(() => ({
 
 vi.mock("../../../src/core/report/ReportDestinationService", () => ({ chooseDestination: vi.fn().mockResolvedValue(undefined) }));
 
-vi.mock("../../../src/data/events/PossibilityOutcome", () => ({ applyOutcomeRandomItem: vi.fn().mockResolvedValue(undefined) }));
+vi.mock("../../../src/data/events/PossibilityOutcome", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/data/events/PossibilityOutcome")>(),
+	applyOutcomeRandomItem: vi.fn().mockResolvedValue(undefined)
+}));
 
 vi.mock("../../../../Lib/src/locks/withLockedEntities", async importOriginal => ({
 	...await importOriginal<typeof import("../../../../Lib/src/locks/withLockedEntities")>(),
@@ -244,8 +247,9 @@ describe("startBigEventFight", () => {
 
 		expect(lockedPlayer.addScore).not.toHaveBeenCalled();
 		expect(response[0]).toMatchObject({
-			won: false, lostScore: 180, effect: { name: Effect.OCCUPIED.id, time: 60 }
+			won: false, lostScore: 180
 		});
+		expect((response[0] as CommandReportBigEventFightResultRes).effect).toBeUndefined();
 		expect(lockedPlayer.setLastReportWithEffect).not.toHaveBeenCalled();
 		expect(lockedPlayer).toMatchObject({
 			deathEffectId: Effect.OCCUPIED.id, deathEffectLostTime: 60

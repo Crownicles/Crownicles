@@ -1,3 +1,7 @@
+import type { OutcomeRequirements } from "./OutcomeRequirements";
+
+type TraceRequirements = Pick<OutcomeRequirements, "introVariant" | "excludedIntroVariants" | "traces" | "excludedTraces">;
+
 /**
  * A trace of another event: the intro variant one of its outcomes left (`introVariant`) and none removed since
  */
@@ -32,5 +36,17 @@ export class EventTraces {
 	 */
 	public carries(trace: EventTraceReference): boolean {
 		return this.otherEventTraces.get(trace.eventId) === trace.introVariant;
+	}
+
+	public matches(req: TraceRequirements): boolean {
+		const shown = this.shownIntroVariant;
+		if (req.introVariant !== undefined && req.introVariant !== shown) {
+			return false;
+		}
+		if (shown !== undefined && req.excludedIntroVariants?.includes(shown)) {
+			return false;
+		}
+		return (req.traces ?? []).every(trace => this.carries(trace))
+			&& !(req.excludedTraces ?? []).some(trace => this.carries(trace));
 	}
 }

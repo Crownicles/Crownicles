@@ -1,4 +1,35 @@
 {
+  "alterations": {
+    "names": {
+      "sleeping": "Dormido",
+      "drunk": "Borracho",
+      "freezing": "Congelado",
+      "feetHurt": "Dolor de pies",
+      "hurt": "Herido",
+      "sick": "Enfermo",
+      "jailed": "Encarcelado",
+      "injured": "Gravemente herido",
+      "occupied": "Ocupado",
+      "starving": "Hambriento",
+      "confounded": "Aturdido",
+      "scared": "Asustado",
+      "lost": "Perdido",
+      "fished": "Pesca",
+      "working": "Trabajando",
+      "burning": "Quemado",
+      "tired": "Cansado",
+      "slow": "Lento",
+      "famished": "Famélico",
+      "hypothermia": "Hipotermia",
+      "terrified": "Aterrorizado",
+      "deadDrunk": "Completamente ebrio",
+      "infectedWound": "Herida infectada",
+      "feverish": "Febril",
+      "weakened": "Debilitado",
+      "astray": "Desorientado"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})"
+  },
   "armors": {
     "0": "Sin escudo ni armadura",
     "1": "Escudo deflector Engi",

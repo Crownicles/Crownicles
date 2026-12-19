@@ -876,6 +876,17 @@
     "materialLost": "** | {emote:materials.{{materialId}}} Matériau utilisé : **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "materialWon": "** | {emote:materials.{{materialId}}} Matériau obtenu : **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Voyage actuel :",
+    "status": {
+      "roadOpen": "Vous pouvez continuer votre route.",
+      "paused": "Reprise du voyage : {{time}}",
+      "extended": "Durée prolongée : {{state}}",
+      "changed": "{{pseudo}}, votre état évolue",
+      "healingRestored": "Vos soins retrouvent leur efficacité.",
+      "decision": "{emote:collectors.warning} {{effect}}",
+      "destination": "Si vous avez le choix de la route, le hasard décidera pour vous.",
+      "fight": "En cas de combat : {{effect}}",
+      "flee": "En cas de combat, vous prendrez la fuite sans combattre."
+    },
     "travellingDescription": "Tout se passe bien depuis votre dernière aventure {{smallEventEmoji}}. Prochain arrêt prévu {{time}}.",
     "travellingDescriptionEndTravel": "Tout se passe bien dans votre aventure, vous arriverez bientôt à destination.",
     "travellingDescriptionWithoutSmallEvent": "Tout se passe bien dans votre aventure. Prochain arrêt prévu {{time}}.",
@@ -1667,7 +1678,7 @@
       "charityAlreadyUsedDescription": "{emote:collectors.warning} Le marchand vous reconnaît : il vous a déjà fait l'aumône cette semaine et ne peut se permettre d'être plus généreux. Revenez la semaine prochaine."
     },
     "affectionTitle": "Affection :",
-    "affectionTimeLeft": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**, encore {{time}}",
+    "affectionTimeLeft": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Fin {{time}}",
     "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**, jusqu'à la fin du prochain évènement",
     "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**, jusqu'au prochain choix de destination",
     "randomChoice": {
@@ -1678,7 +1689,6 @@
     "randomMap_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{time}} heures**.",
     "randomMapMinutes_one": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
     "randomMapMinutes_other": "{emote:effects.{{affectionId}}} Incapable de retrouver votre route, vous partez au hasard en direction {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Ce trajet durera environ **{{timeDisplay}}**.",
-    "healButton": "Se soigner",
     "healTitle": "{{pseudo}}, se soigner",
     "activityExitsTitle": "Reprendre la route :",
     "wakeUpButton": "Se réveiller",
@@ -2456,6 +2466,7 @@
   "notifications": {
     "types": {
       "report": "Rapports",
+      "alterationsEnded": "Fin naturelle des activités et affections",
       "guildDaily": "Récompenses de guilde",
       "playerFreedFromJail": "Libération de prison",
       "fightChallenge": "Attaqué par un autre joueur",

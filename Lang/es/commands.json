@@ -862,6 +862,17 @@
     "materialWon": "** | {emote:materials.{{materialId}}} Material obtenido: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "materialLost": "** | {emote:materials.{{materialId}}} Material usado: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Viaje actual :",
+    "status": {
+      "roadOpen": "Puedes seguir tu camino.",
+      "paused": "Reanudación del viaje: {{time}}",
+      "extended": "Duración ampliada: {{state}}",
+      "changed": "{{pseudo}}, tu estado ha cambiado",
+      "healingRestored": "Tus curaciones recuperan su eficacia.",
+      "decision": "{emote:collectors.warning} {{effect}}",
+      "destination": "Si puedes elegir el camino, el azar decidirá por ti.",
+      "fight": "En caso de combate: {{effect}}",
+      "flee": "En caso de combate, huirás sin luchar."
+    },
     "travellingDescription": "Todo va bien desde su última aventura {{smallEventEmoji}}. Próxima parada {{time}}.",
     "travellingDescriptionEndTravel": "Todo va bien en tu aventura y pronto llegarás a tu destino.",
     "travellingDescriptionWithoutSmallEvent": "Tu aventura va viento en popa. Próxima parada {{time}}.",
@@ -2327,6 +2338,7 @@
   "notifications": {
     "types": {
       "report": "Informes",
+      "alterationsEnded": "Fin natural de actividades y afecciones",
       "guildDaily": "Recompensas del gremio",
       "playerFreedFromJail": "Puesta en libertad",
       "fightChallenge": "Atacado por otro jugador",

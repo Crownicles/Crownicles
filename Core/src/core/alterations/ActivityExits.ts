@@ -13,7 +13,9 @@ import { Maps } from "../maps/Maps";
 import {
 	AlterationNotice, applyAffectionUnderLock, cureAffectionUnderLock, endAlterationUnderLock
 } from "./PlayerAlterations";
-import { tellFallenAffection } from "./AffectionSheet";
+import {
+	snapshotAffection, tellFallenAffection
+} from "./AffectionSheet";
 import { getNextBedAvailableAt } from "../utils/BedUtils";
 import { applyAffectionToHealthChange } from "./AffectionHealth";
 
@@ -79,6 +81,7 @@ export async function wakeUpUnderLock(player: Locked<Player>, notice: Alteration
 		return null;
 	}
 	const tiredness = getForcedWakeTiredness(player, date);
+	const previous = snapshotAffection(player, date);
 	const wokenEarlyAs = Effect.getById(player.affectionId)?.fallsAsleep?.wokenEarlyAs;
 	if (wokenEarlyAs) {
 		await endAlterationUnderLock(player, {
@@ -94,9 +97,6 @@ export async function wakeUpUnderLock(player: Locked<Player>, notice: Alteration
 		reason: NumberChangeReason.FORCED_WAKE,
 		duration: tiredness
 	});
-	if (affection === Effect.TIRED) {
-		await tellFallenAffection(player, Effect.TIRED, notice.response);
-	}
 	await endAlterationUnderLock(player, {
 		...notice,
 		date,
@@ -104,6 +104,7 @@ export async function wakeUpUnderLock(player: Locked<Player>, notice: Alteration
 		cause: ALTERATION_END_CAUSES.FORCED_WAKE,
 		reason: NumberChangeReason.FORCED_WAKE
 	});
+	await tellFallenAffection(player, Effect.TIRED, notice.response, previous);
 	return affectionAfterExit(player, affection);
 }
 
@@ -207,14 +208,13 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 		reason: NumberChangeReason.SET_OFF,
 		uncappedLoss: true
 	});
+	const previous = snapshotAffection(player, date);
 	const affection = await applyAffectionUnderLock(player, Effect.SLOW, {
 		date,
 		reason: NumberChangeReason.SET_OFF,
 		duration: slowness
 	});
-	if (affection === Effect.SLOW) {
-		await tellFallenAffection(player, Effect.SLOW, notice.response);
-	}
+	await tellFallenAffection(player, Effect.SLOW, notice.response, previous);
 	return {
 		healthLost: -healthChange.applied,
 		after: affectionAfterExit(player, affection)

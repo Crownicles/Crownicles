@@ -4,7 +4,9 @@ import {
 } from "../../../../core/CommandsTest";
 import { TravelTime } from "../../../../core/maps/TravelTime";
 import { Effect } from "../../../../../../Lib/src/types/Effect";
-import { tellFallenAffection } from "../../../../core/alterations/AffectionSheet";
+import {
+	snapshotAffection, tellFallenAffection
+} from "../../../../core/alterations/AffectionSheet";
 
 const effects = Array.from(Effect.getAll()).filter(value => [
 	Effect.NOT_STARTED,
@@ -45,9 +47,10 @@ const playerEffectTestCommand: ExecuteTestCommandLike = async (player, args, res
 		// Prevent the non initialized player to mess with the game's travel logic
 		throw new Error("Vous n'avez pas encore démarré l'aventure, laisse toi le temps de commencer (`/test command:init`) !");
 	}
+	const previous = snapshotAffection(player);
 	await TravelTime.applyEffect(player, effect, 0, new Date(), NumberChangeReason.TEST);
 	await player.save();
-	await tellFallenAffection(player, effect, response);
+	await tellFallenAffection(player, effect, response, previous);
 	return `Vous avez maintenant l'effet ${effect.id} !`;
 };
 

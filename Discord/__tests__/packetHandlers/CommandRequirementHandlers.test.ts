@@ -53,7 +53,7 @@ describe("A command refused by an alteration", () => {
 
 		const message = singleMessage(command.interaction);
 		expect(embedsOf(message)[0].author?.name).toContain("occupé");
-		expect(embedsOf(message)[0].description).toContain("30 min");
+		expect(embedsOf(message)[0].description).toMatch(/<t:\d+:R>/u);
 		expect(componentsOf(message).map(component => component.label)).toEqual(["Avancer avec des jetons"]);
 
 		await clickOn(latestCollector(command.interaction), fakeClick(command.interaction.user, `alterationExit_${ACTIVITY_EXITS.TOKENS}`));
@@ -126,7 +126,7 @@ describe("A command refused by an alteration", () => {
 		expect(description?.length).toBeGreaterThan(40);
 	});
 
-	it("gives the sheet of the affection, telling how to cure it", async () => {
+	it("explains only the refusal and lets the player inspect remedies", async () => {
 		const command = fakeCommand("Hero");
 		await dispatch(command.context, makePacket(RequirementEffectPacket, {
 			currentEffectId: "drunk",
@@ -149,7 +149,8 @@ describe("A command refused by an alteration", () => {
 		const description = embedsOf(singleMessage(command.interaction))[0].description;
 		expect(description).toContain("Le notaire range sa plume");
 		expect(description).toContain("**Ivre**");
-		expect(description).toContain("**Sommeil** : en dormant");
-		expect(description).toContain("**Fin naturelle** : dans");
+		expect(description).not.toContain("en dormant");
+		expect(description).toMatch(/Fin <t:\d+:R>/u);
+		expect(JSON.stringify(singleMessage(command.interaction).payload)).toContain("Voir les remèdes");
 	});
 });

@@ -139,7 +139,7 @@ describe("reportTravelSummary", () => {
 	}
 
 	it.each([
-		["hurt", 90 * 60_000, "encore"],
+		["hurt", 90 * 60_000, "Fin <t:"],
 		["hurt", -60_000, "jusqu'à la fin du prochain évènement"],
 		["lost", -60_000, "jusqu'au prochain choix de destination"]
 	])("shows the duration and impact of %s without suggesting a distant inn", async (id, endIn, expected) => {
@@ -164,7 +164,7 @@ describe("reportTravelSummary", () => {
 		expect(affectionField?.value).not.toContain("Lit");
 	});
 
-	it("opens « Se soigner » with where to find each remedy, and keeps the other buttons usable", async () => {
+	it("opens the remedies in private and keeps the other buttons usable", async () => {
 		const collectors: ReactionCollector[] = [];
 		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
 			userLanguage: "fr",
@@ -185,7 +185,7 @@ describe("reportTravelSummary", () => {
 		const sheet = (reply.mock.calls[0][0] as { embeds: { toJSON: () => { description: string } }[] }).embeds[0].toJSON().description;
 		expect(sheet).toContain("Vous perdez davantage de vie.");
 		expect(sheet).toContain("**Lit** : à l'auberge d'une ville ou dans votre maison");
-		expect(sheet).toContain("**Fin naturelle** : dans");
+		expect(sheet).toContain("**Fin naturelle** : <t:");
 		expect(PacketUtils.sendPacketToBackend).not.toHaveBeenCalled();
 		expect(collectors[0].ended).toBe(false);
 	});
@@ -230,8 +230,9 @@ describe("reportTravelSummary", () => {
 			affectionSheet: affectionSheet("hurt", 90 * 60_000)
 		});
 		expect(shown.fields.slice(0, 3).map(field => field.name)).toEqual(["😴 Endormi", "Reprendre la route :", "Affection :"]);
-		expect(shown.fields[0].value).toMatch(/Temps restant : \*\*30\sminutes\*\*/u);
+		expect(shown.fields[0].value).toMatch(/Temps restant : <t:\d+:R>/u);
 		expect(shown.buttons.map(button => button.custom_id)).toEqual(["wakeUp", "heal"]);
+		expect(shown.buttons[1].label).toBe("Voir les remèdes");
 	});
 
 	it("offers a sleeping player to wake up, telling the tiredness it gives, and asks Core on the click", async () => {

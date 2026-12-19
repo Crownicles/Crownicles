@@ -352,6 +352,19 @@ describe("PossibilityOutcome Requirements", () => {
 			expect(await isValid([PetConstants.TAGS.KEEN_NOSE, PetConstants.TAGS.FLYING])).toBe(true);
 		});
 
+		it("checks type, exclusion, rarity and tags against the same available pet", async () => {
+			vi.mocked(PetEntities.getById).mockClear();
+			const requirements = {
+				validPetTypeIds: [58],
+				excludedPetTypeIds: [19],
+				petRarity: { min: 6 },
+				petTags: [PetConstants.TAGS.FLYING]
+			};
+			const valid = await getValidOutcomesForPlayer({ fly: { requirements } }, mockPlayer as Player);
+			expect(valid.map(([id]) => id)).toEqual(["fly"]);
+			expect(PetEntities.getById).toHaveBeenCalledOnce();
+		});
+
 		it("should reject a pet carrying none of the tags", async () => {
 			expect(await isValid([PetConstants.TAGS.MOUNT])).toBe(false);
 		});

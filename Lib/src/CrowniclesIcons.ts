@@ -3069,7 +3069,8 @@ export const CrowniclesIcons: {
 			gardenPlantReady: "🌱",
 			gardenAllPlantsReady: "🧺",
 			royalLetter: "✉️",
-			recovered: "❤️‍🩹"
+			recovered: "❤️‍🩹",
+			alterationsEnded: "⌛"
 		}
 	},
 	kingChallenge: {

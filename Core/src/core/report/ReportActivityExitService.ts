@@ -16,7 +16,11 @@ import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMission
 import {
 	AffectionAfterExit, computeSetOffCost, getForcedWakeTiredness, getSetOffSlowness, SetOffCost, setOffUnderLock, wakeUpUnderLock
 } from "../alterations/ActivityExits";
-import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstants";
+import {
+	ACTIVITY_EXITS, ALTERATION_END_CAUSES
+} from "../../../../Lib/src/constants/AlterationConstants";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { getAffectionProlongation } from "../alterations/PlayerAlterations";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { Millisecond } from "../../../../Lib/src/utils/TimeUtils";
@@ -26,6 +30,28 @@ function toTimedAffectionData(after: AffectionAfterExit): TimedAffectionData {
 		id: after.affection.id,
 		endTime: after.endDate.valueOf()
 	};
+}
+
+type ExitNotices = Pick<CommandReportWakeUpRes, "affectionNotice" | "recovery">;
+
+// A forced wake can otherwise send three separate messages describing the same action.
+function collectExitNotices(packets: CrowniclesPacket[], response: CrowniclesPacket[]): ExitNotices {
+	const notices: ExitNotices = {};
+	for (const packet of packets) {
+		if (packet instanceof PlayerAffectionFallenPacket) {
+			notices.affectionNotice = packet;
+		}
+		else if (packet instanceof PlayerAlterationEndedPacket && packet.cause === ALTERATION_END_CAUSES.FORCED_WAKE) {
+			notices.recovery = {
+				...packet.healthRecovered ? { healthRecovered: packet.healthRecovered } : {},
+				...packet.healthAffectionShare ? { healthAffectionShare: packet.healthAffectionShare } : {}
+			};
+		}
+		else {
+			response.push(packet);
+		}
+	}
+	return notices;
 }
 
 function toSetOffCostData(cost: SetOffCost): SetOffCostData {
@@ -85,12 +111,16 @@ export function buildActivityExitsData(player: Player, date: Date): Pick<Command
  */
 export async function handleWakeUp(player: Player, response: CrowniclesPacket[]): Promise<void> {
 	await withLockedPlayerAndMissions(player.id, async lockedPlayer => {
+		const packets: CrowniclesPacket[] = [];
 		const awake = await wakeUpUnderLock(lockedPlayer, {
-			response,
+			response: packets,
 			notify: true
 		});
+		const notices = collectExitNotices(packets, response);
 		response.push(awake
-			? makePacket(CommandReportWakeUpRes, { affection: toTimedAffectionData(awake) })
+			? makePacket(CommandReportWakeUpRes, {
+				affection: toTimedAffectionData(awake), ...notices
+			})
 			: makePacket(CommandReportWakeUpRefusedRes, {}));
 	});
 }
@@ -103,10 +133,12 @@ export async function handleWakeUp(player: Player, response: CrowniclesPacket[])
  */
 export async function handleSetOff(player: Player, response: CrowniclesPacket[]): Promise<void> {
 	await withLockedPlayerAndMissions(player.id, async lockedPlayer => {
+		const packets: CrowniclesPacket[] = [];
 		const result = await setOffUnderLock(lockedPlayer, {
-			response,
+			response: packets,
 			notify: true
 		});
+		const notices = collectExitNotices(packets, response);
 		if (result.refusal) {
 			response.push(makePacket(CommandReportSetOffRefusedRes, {
 				reason: result.refusal,
@@ -115,6 +147,7 @@ export async function handleSetOff(player: Player, response: CrowniclesPacket[])
 			return;
 		}
 		response.push(makePacket(CommandReportSetOffRes, {
+			...notices,
 			healthLost: result.healthLost,
 			affection: toTimedAffectionData(result.after)
 		}));

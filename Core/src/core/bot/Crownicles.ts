@@ -31,6 +31,7 @@ import { processDueExpeditionNotifications } from "./ExpeditionNotifications";
 import { processDueGardenNotifications } from "./GardenNotifications";
 import { processDueRoyalLetterNotifications } from "../onboarding/RoyalLetterNotifications";
 import { processDueRecoveryNotifications } from "../death/RecoveryNotifications";
+import { processDueAlterationNotifications } from "../alterations/AlterationNotifications";
 import { processDueReportNotifications } from "./ReportNotifications";
 import { CrowniclesDaily } from "./cronJobs/CrowniclesDaily";
 import { CrowniclesSunday } from "./cronJobs/CrowniclesSunday";
@@ -155,6 +156,7 @@ export class Crownicles {
 			return;
 		}
 		await processDueRecoveryNotifications();
+		await processDueAlterationNotifications();
 	}
 
 	static async gardenNotifications(): Promise<void> {

@@ -144,7 +144,10 @@ describe("wakeUpUnderLock", () => {
 			})
 		]);
 		expect(response.filter(packet => packet instanceof PlayerAffectionFallenPacket)).toEqual([
-			expect.objectContaining({ sheet: expect.objectContaining({ affectionId: Effect.TIRED.id }) })
+			expect.objectContaining({
+				sheet: expect.objectContaining({ affectionId: Effect.TIRED.id }),
+				canContinueTravel: true
+			})
 		]);
 	});
 
@@ -153,10 +156,18 @@ describe("wakeUpUnderLock", () => {
 			...inActivity(Effect.SLEEPING, 180, 30),
 			...affected(Effect.DRUNK, 3 * HOUR_MS)
 		});
+		const response: CrowniclesPacket[] = [];
 
-		await underLock(() => wakeUpUnderLock(player, notice()));
+		await underLock(() => wakeUpUnderLock(player, notice(response)));
 
 		expect(harness.row.affectionId).toBe(Effect.DRUNK.id);
+		expect(response.find(packet => packet instanceof PlayerAffectionFallenPacket)).toMatchObject({
+			previousAffectionId: Effect.DRUNK.id,
+			sheet: {
+				affectionId: Effect.DRUNK.id,
+				endTime: NOW + 3 * HOUR_MS + 30 * MINUTE_MS
+			}
+		});
 	});
 
 	it("leaves a dead drunk character woken up early drunk, for half of the tiredness longer", async () => {
@@ -171,7 +182,14 @@ describe("wakeUpUnderLock", () => {
 		expect(harness.row.affectionId).toBe(Effect.DRUNK.id);
 		expect(harness.row.affectionEndDate).toEqual(new Date(NOW + (210 + 170) * MINUTE_MS));
 		expect(response.filter(packet => packet instanceof PlayerAlterationEndedPacket).map(packet => packet.alterationId)).toEqual([Effect.SLEEPING.id]);
-		expect(response.some(packet => packet instanceof PlayerAffectionFallenPacket)).toBe(false);
+		expect(response.find(packet => packet instanceof PlayerAffectionFallenPacket)).toMatchObject({
+			previousAffectionId: Effect.DEAD_DRUNK.id,
+			canContinueTravel: true,
+			sheet: {
+				affectionId: Effect.DRUNK.id,
+				endTime: NOW + (210 + 170) * MINUTE_MS
+			}
+		});
 	});
 
 	it("refuses to wake up a player who is not asleep anymore", async () => {

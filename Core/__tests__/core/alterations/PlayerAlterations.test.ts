@@ -122,6 +122,7 @@ describe("applyAffectionUnderLock", () => {
 			affectionId: Effect.HURT.id,
 			affectionStartDate: new Date(NOW),
 			affectionEndDate: new Date(NOW + Effect.HURT.timeMinutes * MINUTE_MS),
+			affectionEndPending: true,
 			affectionLastsUntilTrigger: true,
 			affectionHealthLost: 0
 		});
@@ -251,6 +252,7 @@ describe("endAlterationUnderLock", () => {
 			affectionId: Effect.NO_EFFECT.id,
 			affectionStartDate: null,
 			affectionEndDate: null,
+			affectionEndPending: false,
 			affectionLastsUntilTrigger: false
 		});
 		expect(recoveries()).toBe(1);
@@ -381,6 +383,7 @@ describe("endAlterationUnderLock", () => {
 			})
 		]);
 		expect(endPackets(response)[0].remainingAffectionId).toBeUndefined();
+		expect(endPackets(response)[0].remainingEffects).toBeUndefined();
 	});
 
 	it("halves the health of the sleep of a sick player, and tells the sickness remains", async () => {
@@ -409,7 +412,8 @@ describe("endAlterationUnderLock", () => {
 					nominal,
 					affected: Math.round(nominal / 2)
 				},
-				remainingAffectionId: Effect.SICK.id
+				remainingAffectionId: Effect.SICK.id,
+				remainingEffects: ["healingMultiplier"]
 			})
 		]);
 	});

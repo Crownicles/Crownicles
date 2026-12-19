@@ -16,10 +16,10 @@ import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Effect } from "../../../../../../Lib/src/types/Effect";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
 import { Language } from "../../../../../../Lib/src/Language";
-import { MessageFlags } from "discord-api-types/v10";
+import { StringUtils } from "../../../../utils/StringUtils";
 import {
-	escapeUsername, StringUtils
-} from "../../../../utils/StringUtils";
+	createRemediesButton, REMEDIES_BUTTON_ID, showRemedies
+} from "../../../../utils/AffectionDetails";
 import {
 	asMilliseconds,
 	hoursToMilliseconds,
@@ -38,20 +38,20 @@ import {
 import { PacketUtils } from "../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import {
-	formatActivityTimeLeft, formatAffectionHeadline, formatAffectionSheet
+	formatActivityTimeLeft, formatAffectionHeadline
 } from "../../../../utils/AlterationDisplayUtils";
 import { addDeathThreatFields } from "./DeathThreatFields";
 
 const TRAVEL_BUTTON_IDS = {
 	USE_TOKENS: "useTokens",
-	HEAL: "heal",
+	HEAL: REMEDIES_BUTTON_ID,
 	WAKE_UP: "wakeUp",
 	SET_OFF: "setOff"
 } as const;
 
 type TravelButtonId = typeof TRAVEL_BUTTON_IDS[keyof typeof TRAVEL_BUTTON_IDS];
 
-// « Se soigner » only shows the sheet of the affection: every other button sends a request to Core
+// The remedies button only shows the sheet: every other button sends a request to Core
 type TravelRequestButtonId = Exclude<TravelButtonId, typeof TRAVEL_BUTTON_IDS.HEAL>;
 
 /**
@@ -69,9 +69,16 @@ type FieldsArguments = {
 	travelEmbed: CrowniclesEmbed;
 };
 
-function isCurrentlyInEffect(packet: CommandReportTravelSummaryRes, now: number): boolean {
-	const effectStartTime = packet.effectEndTime && packet.effectDuration ? packet.effectEndTime - packet.effectDuration : 0;
-	return !(now < effectStartTime || now > (packet.effectEndTime ?? 0));
+type ActiveTravelSummary = CommandReportTravelSummaryRes & {
+	effect: string; effectEndTime: number;
+};
+
+function isCurrentlyInEffect(packet: CommandReportTravelSummaryRes, now: number): packet is ActiveTravelSummary {
+	if (!packet.effect || !packet.effectEndTime) {
+		return false;
+	}
+	const start = packet.effectDuration ? packet.effectEndTime - packet.effectDuration : 0;
+	return start <= now && now <= packet.effectEndTime;
 }
 
 function computePlayerTravelledTime(packet: CommandReportTravelSummaryRes, now: number, isInEffectTime: boolean): number {
@@ -140,13 +147,13 @@ function manageMainSummaryText({
 	lng,
 	travelEmbed
 }: FieldsArguments, escapedPseudo: string, now: number): void {
-	if (packet.effect && packet.effectEndTime && isCurrentlyInEffect(packet, now)) {
+	if (isCurrentlyInEffect(packet, now)) {
 		if (Effect.getById(packet.effect)?.isActivity()) {
 			travelEmbed.addFields({
 				name: i18n.t("models:alterations.nameWithEmote", {
 					lng, affectionId: packet.effect
 				}),
-				value: formatActivityTimeLeft(packet.effectEndTime, lng, now)
+				value: formatActivityTimeLeft(packet.effectEndTime, lng)
 			});
 			return;
 		}
@@ -394,17 +401,6 @@ const TRAVEL_CURRENCY_BUTTONS: ((packet: CommandReportTravelSummaryRes) => Curre
 ];
 
 /**
- * The « Se soigner » button, opening the sheet of the affection with where to find each remedy
- */
-function createHealButton(lng: Language): ButtonBuilder {
-	return new ButtonBuilder()
-		.setCustomId(TRAVEL_BUTTON_IDS.HEAL)
-		.setLabel(i18n.t("commands:report.healButton", { lng }))
-		.setEmoji(CrowniclesIcons.affectionSheet.heal)
-		.setStyle(ButtonStyle.Secondary);
-}
-
-/**
  * The buttons leaving the activity before its end: wake up, set off again (disabled when the health is too low)
  */
 function createActivityExitButtons(packet: CommandReportTravelSummaryRes, lng: Language): ButtonBuilder[] {
@@ -442,7 +438,7 @@ function buildTravelActionRow(packet: CommandReportTravelSummaryRes, lng: Langua
 	}
 	row.addComponents(...createActivityExitButtons(packet, lng));
 	if (packet.affectionSheet) {
-		row.addComponents(createHealButton(lng));
+		row.addComponents(createRemediesButton(lng));
 	}
 	return row.components.length > 0 ? row : null;
 }
@@ -455,27 +451,6 @@ function hasInteractiveButton(packet: CommandReportTravelSummaryRes): boolean {
 		packet.wakeUp,
 		packet.setOff?.canSetOff
 	].some(Boolean);
-}
-
-/**
- * « Se soigner »: the sheet of the affection, with where to find each of its remedies from where the player is. It only
- * informs, so the other buttons of the report stay usable
- */
-async function showHealSheet(buttonInteraction: ButtonInteraction, packet: CommandReportTravelSummaryRes, lng: Language): Promise<void> {
-	if (!packet.affectionSheet) {
-		return;
-	}
-	await buttonInteraction.reply({
-		embeds: [
-			new CrowniclesEmbed()
-				.formatAuthor(i18n.t("commands:report.healTitle", {
-					lng,
-					pseudo: escapeUsername(buttonInteraction.user.displayName)
-				}), buttonInteraction.user)
-				.setDescription(formatAffectionSheet(packet.affectionSheet, lng))
-		],
-		flags: MessageFlags.Ephemeral
-	});
 }
 
 /**
@@ -533,8 +508,8 @@ function setupTravelButtonCollector(
 			await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, lng);
 			return;
 		}
-		if (buttonInteraction.customId === TRAVEL_BUTTON_IDS.HEAL) {
-			await showHealSheet(buttonInteraction, packet, lng);
+		if (buttonInteraction.customId === TRAVEL_BUTTON_IDS.HEAL && packet.affectionSheet) {
+			await showRemedies(buttonInteraction, packet.affectionSheet, lng);
 			return;
 		}
 

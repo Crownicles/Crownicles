@@ -279,7 +279,8 @@ function withoutGuildPetFeed(context: PacketContext, response: CrowniclesPacket[
 	const collector = new ReactionCollectorPetFeedWithoutGuild(
 		authorPet.asOwnedPet(),
 		PetFood.CANDY,
-		GuildDomainConstants.SHOP_PRICES.FOOD[getFoodIndexOf(PetConstants.PET_FOOD.COMMON_FOOD)]
+		GuildDomainConstants.SHOP_PRICES.FOOD[getFoodIndexOf(PetConstants.PET_FOOD.COMMON_FOOD)],
+		eatsPetRation(player, new Date())
 	);
 
 	const collectorPacket = new ReactionCollectorInstance(
@@ -504,7 +505,8 @@ async function withGuildPetFeed(context: PacketContext, response: CrowniclesPack
 
 	const collector = new ReactionCollectorPetFeedWithGuild(
 		authorPet.asOwnedPet(),
-		reactions
+		reactions,
+		eatsPetRation(player, new Date())
 	);
 
 	const collectorPacket = new ReactionCollectorInstance(

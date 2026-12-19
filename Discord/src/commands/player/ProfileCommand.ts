@@ -21,9 +21,7 @@ import { Language } from "../../../../Lib/src/Language";
 import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
 import { PacketUtils } from "../../utils/PacketUtils";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
-import {
-	asMilliseconds, millisecondsToMinutes
-} from "../../../../Lib/src/utils/TimeUtils";
+import { printTimeBeforeDate } from "../../../../Lib/src/utils/TimeUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { resolveKeycloakDiscordUser } from "../../utils/KeycloakPlayerUtils";
 import { Badge } from "../../../../Lib/src/types/Badge";
@@ -211,7 +209,7 @@ function addRankAndEffectFields(fields: EmbedField[], packet: CommandProfilePack
 	addField(fields, effectFieldKey, Boolean(packet.playerData.effect.hasTimeDisplay), {
 		lng,
 		effectId: packet.playerData.effect.effect,
-		timeLeft: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(packet.playerData.effect.timeLeft)), lng)
+		timeLeft: printTimeBeforeDate(Date.now() + packet.playerData.effect.timeLeft)
 	});
 
 	addField(fields, "affection", Boolean(packet.playerData.affection), {

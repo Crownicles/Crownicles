@@ -1,23 +1,19 @@
 import Player from "../../core/database/game/models/Player";
 import { PlayerMissionsInfos } from "../../core/database/game/models/PlayerMissionsInfo";
-import PetEntity, { PetEntities } from "../../core/database/game/models/PetEntity";
-import { PetUtils } from "../../core/utils/PetUtils";
+import { arePetRequirementsValid } from "./OutcomePetRequirements";
 import { getNextBedAvailableAt } from "../../core/utils/BedUtils";
 import {
 	EquippedMainItem, PlayerActiveObjects
 } from "../../core/database/game/models/PlayerActiveObjects";
-import { PetDataController } from "../Pet";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
-import {
-	PetConstants, PetTag
-} from "../../../../Lib/src/constants/PetConstants";
+import { PetTag } from "../../../../Lib/src/constants/PetConstants";
 import { EventOutcomeBadge } from "../../../../Lib/src/types/Badge";
 import { PlayerBadgesManager } from "../../core/database/game/models/PlayerBadges";
 import {
 	isRangeValid, OutcomeRange
 } from "./OutcomeRange";
 import {
-	countMatchingMaterials, getMaterialQuantities, OutcomeMaterialConsumption, OutcomeMaterialFilter
+	areConsumedMaterialsOwned, areMaterialsValid, OutcomeMaterialConsumption, OutcomeMaterialsRequirement
 } from "./OutcomeMaterials";
 import {
 	EventTraceReference, EventTraces
@@ -33,11 +29,6 @@ export type OutcomeEnchantmentRequirement = {
 	kinds?: string[];
 	level?: OutcomeRange;
 };
-
-/**
- * Material filters with the range of the total quantity owned
- */
-export type OutcomeMaterialsRequirement = OutcomeMaterialFilter & { quantity?: OutcomeRange };
 
 export type OutcomeRequirements = {
 	level?: OutcomeRange;
@@ -186,7 +177,7 @@ export async function isOutcomeValidForPlayer(
 		return true;
 	}
 
-	return areTraceRequirementsValid(req, traces)
+	return traces.matches(req)
 		&& areStatRequirementsValid(req, player, playerActiveObjects)
 		&& await areProgressionRequirementsValid(req, player);
 }
@@ -198,32 +189,6 @@ export async function isOutcomeValidForPlayer(
  */
 function isPaidWithFrozenMoney(tags: string[] | undefined, player: Player): boolean {
 	return (tags ?? []).includes(BigEventConstants.MONEY_USAGE_TAG) && player.isMoneyFrozen();
-}
-
-/**
- * Check the traces the requirements ask for or exclude: the one of the event itself, shown by its intro, and those of other events
- */
-function areTraceRequirementsValid(req: OutcomeRequirements, traces: EventTraces): boolean {
-	const shown = traces.shownIntroVariant;
-	return (req.introVariant === undefined || req.introVariant === shown)
-		&& (shown === undefined || !req.excludedIntroVariants?.includes(shown))
-		&& (req.traces ?? []).every(trace => traces.carries(trace))
-		&& !(req.excludedTraces ?? []).some(trace => traces.carries(trace));
-}
-
-/**
- * Check that the player owns enough materials for every filter of the consumption
- */
-async function areConsumedMaterialsOwned(consumption: OutcomeMaterialConsumption, player: Player): Promise<boolean> {
-	for (const filter of getMaterialQuantities(consumption)) {
-		if (!await areMaterialsValid({
-			...filter,
-			quantity: { min: filter.quantity }
-		}, player)) {
-			return false;
-		}
-	}
-	return true;
 }
 
 /**
@@ -263,9 +228,7 @@ function areEquipmentRequirementsValid(req: OutcomeRequirements, playerActiveObj
  */
 async function areProgressionRequirementsValid(req: OutcomeRequirements, player: Player): Promise<boolean> {
 	return await isCampaignMissionValid(req.campaignCurrentMissionId, player)
-		&& await isPetTypeValid(req.validPetTypeIds, player)
-		&& await isPetTypeNotExcluded(req.excludedPetTypeIds, player)
-		&& await isPetDataValid(req, player)
+		&& await arePetRequirementsValid(req, player)
 		&& await areMaterialsValid(req.materials, player)
 		&& await areBadgesValid(req.badges, player);
 }
@@ -320,67 +283,6 @@ async function isCampaignMissionValid(requiredCampaignMissionId: number | undefi
 }
 
 /**
- * Check if the player's pet type matches the requirement
- * @param validPetTypeIds - The list of valid pet type IDs
- * @param player - The player to check
- */
-async function isPetTypeValid(validPetTypeIds: number[] | undefined, player: Player): Promise<boolean> {
-	if (!validPetTypeIds) {
-		return true;
-	}
-
-	const petEntity = await getAvailablePetEntity(player);
-	return petEntity !== null && validPetTypeIds.includes(petEntity.typeId);
-}
-
-/**
- * Check that the player's pet is not one of the excluded types (a player without an available pet is never excluded)
- * @param excludedPetTypeIds - The pet types that make the outcome illogical
- * @param player - The player to check
- */
-async function isPetTypeNotExcluded(excludedPetTypeIds: number[] | undefined, player: Player): Promise<boolean> {
-	if (!excludedPetTypeIds) {
-		return true;
-	}
-
-	const petEntity = await getAvailablePetEntity(player);
-	return petEntity === null || !excludedPetTypeIds.includes(petEntity.typeId);
-}
-
-/**
- * Get the player's pet if it can take part in a big event: a pet on an expedition only counts with the clone talisman
- * @param player - The player whose pet is read
- */
-export async function getAvailablePetEntity(player: Player): Promise<PetEntity | null> {
-	if (!player.petId || !await PetUtils.isPetAvailable(player, PetConstants.AVAILABILITY_CONTEXT.BIG_EVENT)) {
-		return null;
-	}
-	return await PetEntities.getById(player.petId);
-}
-
-/**
- * Check if the player's pet rarity and tags match the requirement
- * @param req - The requirements, of which the pet rarity range and the pet tags are checked
- * @param player - The player to check
- */
-async function isPetDataValid(req: OutcomeRequirements, player: Player): Promise<boolean> {
-	const {
-		petRarity, petTags
-	} = req;
-	if (!petRarity && !petTags) {
-		return true;
-	}
-
-	const petEntity = await getAvailablePetEntity(player);
-	const petData = petEntity ? PetDataController.instance.getById(petEntity.typeId) : undefined;
-	if (!petData) {
-		return false;
-	}
-	return isRangeValid(petRarity, petData.rarity)
-		&& (!petTags || petTags.some(tag => petData.hasTag(tag)));
-}
-
-/**
  * Check if an equipped item carries an enchantment matching every filter of the requirement
  */
 function isItemEnchantmentMatching(item: EquippedMainItem | undefined, requirement: OutcomeEnchantmentRequirement): boolean {
@@ -407,17 +309,4 @@ function isEnchantmentValid(requirement: OutcomeEnchantmentRequirement | undefin
 		? [playerActiveObjects[requirement.slot]]
 		: [playerActiveObjects.weapon, playerActiveObjects.armor];
 	return equipped.some(item => isItemEnchantmentMatching(item, requirement));
-}
-
-/**
- * Check if the quantity of the player's materials matching the filters is within the required range
- * @param requirement - The material filters and the required quantity (at least 1 by default)
- * @param player - The player to check
- */
-async function areMaterialsValid(requirement: OutcomeMaterialsRequirement | undefined, player: Player): Promise<boolean> {
-	if (!requirement) {
-		return true;
-	}
-
-	return isRangeValid(requirement.quantity ?? { min: 1 }, await countMatchingMaterials(player, requirement));
 }

@@ -11,4 +11,14 @@ export class PlayerAffectionFallenPacket extends CrowniclesPacket {
 	keycloakId!: string;
 
 	sheet!: AffectionSheet;
+
+	// Absent for a new affection, equal to the sheet id for a prolongation
+	previousAffectionId?: string;
+
+	canContinueTravel?: boolean;
+
+	activity?: {
+		id: string;
+		endTime: number;
+	};
 }

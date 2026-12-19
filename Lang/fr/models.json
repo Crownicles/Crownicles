@@ -2844,14 +2844,10 @@
     "sheet": {
       "remediesTitle": "**Remèdes :**",
       "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})** : $t(models:alterations.remedySources.{{source}})",
-      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})** : $t(models:alterations.remedySources.{{source}}), dans {{time}}",
-      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fin naturelle** : dans {{time}}",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})** : $t(models:alterations.remedySources.{{source}}) · Disponible {{time}}",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fin naturelle** : {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fin naturelle** : à la fin du prochain évènement",
-      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fin naturelle** : au prochain choix de destination",
-      "remediesHeadline": "Remèdes : {{remedies}}"
-    },
-    "fallen": {
-      "title": "{{pseudo}}, une affection vous gagne"
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fin naturelle** : au prochain choix de destination"
     },
     "exits": {
       "tokens": "Avancer avec des jetons",

@@ -39,6 +39,7 @@ import { crowniclesInstance } from "../../app";
 import {
 	logAlterationEnd, snapshotAlteration
 } from "./AlterationEndLogs";
+import { shownEffectsOf } from "./AffectionSheet";
 
 /**
  * Where and when the transitions of the alterations of a player are told
@@ -179,6 +180,7 @@ export function emptyAffectionSlot(player: Player): void {
 	player.affectionId = Effect.NO_EFFECT.id;
 	player.affectionStartDate = null;
 	player.affectionEndDate = null;
+	player.affectionEndPending = false;
 	player.affectionLastsUntilTrigger = false;
 	player.affectionHealthLost = 0;
 	player.setAffectionInheritance([]);
@@ -258,7 +260,12 @@ function pushEndPacket(player: Player, ended: EndedAlteration, request: Alterati
 			keycloakId: player.keycloakId,
 			alterationId,
 			cause: request.cause,
-			...remainingAffection ? { remainingAffectionId: remainingAffection.id } : {},
+			...remainingAffection
+				? {
+					remainingAffectionId: remainingAffection.id,
+					remainingEffects: shownEffectsOf(player, remainingAffection, date)
+				}
+				: {},
 			...ended.healthRecovered ? { healthRecovered: ended.healthRecovered } : {},
 			...ended.healthAffectionShare ? { healthAffectionShare: ended.healthAffectionShare } : {}
 		}));
@@ -561,6 +568,7 @@ export async function applyAffectionUnderLock(player: Locked<Player>, affection:
 	player.affectionId = arrival.affection.id;
 	player.setAffectionInheritance(arrival.inheritedFrom);
 	player.affectionEndDate = new Date(date.valueOf() + arrival.duration);
+	player.affectionEndPending = true;
 	player.affectionLastsUntilTrigger = true;
 	await player.save();
 	logAlterationEnd(player, replaced, {

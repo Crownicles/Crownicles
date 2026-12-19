@@ -425,6 +425,7 @@ describe('TravelTime', () => {
 
 		expect(player.effectId).toBe(Effect.OCCUPIED.id);
 		expect(player.effectDuration).toBe(5);
+		expect(player.activityEndPending).toBe(true);
 		expect(player.effectEndDate.valueOf()).toBe(now + 5 * 60_000);
 		expect(save).toHaveBeenCalledOnce();
 		expect(crowniclesInstance.logsDatabase.logAlteration).toHaveBeenCalledOnce();
@@ -443,6 +444,7 @@ describe('TravelTime', () => {
 		await TravelTime.applyEffect(player, Effect.DEAD, 0, new Date(now), 0);
 
 		expect(player.convalescenceNotified).toBe(false);
+		expect(player.activityEndPending).toBe(false);
 		expect(player.save).toHaveBeenCalledOnce();
 	});
 

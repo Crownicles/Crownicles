@@ -4,7 +4,9 @@ import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { TravelTime } from "../maps/TravelTime";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { tellFallenAffection } from "../alterations/AffectionSheet";
+import {
+	snapshotAffection, tellFallenAffection
+} from "../alterations/AffectionSheet";
 
 /**
  * Alteration an outcome gives the player, with the time it lasts for the effects of custom duration
@@ -44,8 +46,9 @@ export async function reapplyLethalAlterationUnderLock(player: Locked<Player>, r
 	if (!effect) {
 		return null;
 	}
+	const previous = snapshotAffection(player);
 	await TravelTime.applyEffect(player, effect, lostTime, new Date(), NumberChangeReason.RESPAWN);
-	await tellFallenAffection(player, effect, response);
+	await tellFallenAffection(player, effect, response, previous);
 	return {
 		effect,
 		lostTime

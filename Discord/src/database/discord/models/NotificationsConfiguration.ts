@@ -87,6 +87,12 @@ export class NotificationsConfiguration extends Model {
 
 	declare recoveredChannelId?: string;
 
+	declare alterationsEndedEnabled: boolean;
+
+	declare alterationsEndedSendType: NotificationSendTypeEnum;
+
+	declare alterationsEndedChannelId?: string;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -260,6 +266,18 @@ export function initModel(sequelize: Sequelize): void {
 			defaultValue: NotificationSendTypeEnum.DM
 		},
 		recoveredChannelId: {
+			// eslint-disable-next-line new-cap
+			type: DataTypes.STRING(32)
+		},
+		alterationsEndedEnabled: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: false
+		},
+		alterationsEndedSendType: {
+			type: DataTypes.INTEGER,
+			defaultValue: NotificationSendTypeEnum.DM
+		},
+		alterationsEndedChannelId: {
 			// eslint-disable-next-line new-cap
 			type: DataTypes.STRING(32)
 		},

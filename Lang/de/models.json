@@ -1,4 +1,35 @@
 {
+  "alterations": {
+    "names": {
+      "sleeping": "Schlafend",
+      "drunk": "Betrunken",
+      "freezing": "Durchgefroren",
+      "feetHurt": "Schmerzende Füße",
+      "hurt": "Verletzt",
+      "sick": "Krank",
+      "jailed": "Eingesperrt",
+      "injured": "Schwer verletzt",
+      "occupied": "Beschäftigt",
+      "starving": "Hungrig",
+      "confounded": "Benommen",
+      "scared": "Verängstigt",
+      "lost": "Verirrt",
+      "fished": "Angeln",
+      "working": "Bei der Arbeit",
+      "burning": "Verbrannt",
+      "tired": "Müde",
+      "slow": "Langsam",
+      "famished": "Ausgehungert",
+      "hypothermia": "Unterkühlung",
+      "terrified": "Panisch",
+      "deadDrunk": "Sturzbetrunken",
+      "infectedWound": "Infizierte Wunde",
+      "feverish": "Fiebrig",
+      "weakened": "Geschwächt",
+      "astray": "Orientierungslos"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})"
+  },
   "armors": {
     "0": "Kein Schild und keine Rüstung",
     "1": "Engi Deflektorschild",

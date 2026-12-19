@@ -10,6 +10,7 @@ vi.mock("../../src/utils/PacketUtils", () => ({
 }));
 
 import "../../src/packetHandlers/handlers/EventsHandlers";
+import { MessageFlags } from "discord.js";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../Lib/src/packets/CrowniclesPacket";
@@ -45,7 +46,7 @@ import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
 import { PetConstants } from "../../../Lib/src/constants/PetConstants";
 import { PetFood } from "../../../Lib/src/types/PetFood";
 import {
-	answeredClick, dispatch, embedsOf, ERROR_COLOR, fakeCommand, FakeInteraction, RenderedEmbed, RenderedMessage, setupRendering,
+	answeredClick, clickOn, dispatch, embedsOf, ERROR_COLOR, fakeClick, fakeCommand, FakeInteraction, RenderedEmbed, RenderedMessage, setupRendering,
 	singleMessage
 } from "../mocks/DiscordRenderHarness";
 
@@ -235,10 +236,12 @@ describe("alteration events", () => {
 			healthAffectionShare: {
 				affectionId: "sick", nominal: 10, affected: 5
 			},
-			remainingAffectionId: "sick"
+			remainingAffectionId: "sick",
+			remainingEffects: ["healingMultiplier"]
 		}));
 
 		expect(embed.description).toContain("Vous ouvrez les yeux");
+		expect(embed.description).toContain("Vos soins sont réduits.");
 		expect(embed.description).not.toContain("en est venu");
 		expect(embed.description).toContain("Vie récupérée : **5**");
 		expect(embed.description).toContain("au lieu de **10**");
@@ -291,9 +294,10 @@ describe("alteration events", () => {
 		}
 	});
 
-	it("tells the sheet of an affection that falls: what it does and how to cure it", async () => {
-		const { embed } = await postedEvent(makePacket(PlayerAffectionFallenPacket, {
+	it("keeps recipes behind a private button when an affection falls", async () => {
+		const { embed, interaction, message } = await postedEvent(makePacket(PlayerAffectionFallenPacket, {
 			keycloakId: "Hero-keycloak-id",
+			canContinueTravel: true,
 			sheet: {
 				affectionId: "sick",
 				endTime: Date.now() + 90 * 60_000,
@@ -309,12 +313,26 @@ describe("alteration events", () => {
 			}
 		}));
 
-		expect(embed.title).toContain("une affection vous gagne");
-		expect(embed.description).toContain("**Malade**");
+		expect(embed.title).toContain("Hero | 🤢 Malade");
+		expect(embed.description).not.toContain("Malade");
+		expect(embed.description).toMatch(/\*\*Fin naturelle\*\* : <t:\d+:R>/u);
 		expect(embed.description).toContain("Vos soins sont réduits.");
-		expect(embed.description).toContain("**Lit** : à l'auberge de cette ville");
-		expect(embed.description).toContain("**Tisane** : recette encore inconnue");
-		expect(embed.description).toContain("**Fin naturelle** : dans");
+		expect(embed.description).toContain("Vous pouvez continuer votre route.");
+		expect(embed.description).not.toContain("recette");
+		expect(JSON.stringify(message.payload)).toContain("Voir les remèdes");
+		const click = fakeClick(interaction.user, "heal");
+		await clickOn(interaction.collectors[0], click);
+		expect(JSON.stringify(click.messages[0].payload)).toContain("**Tisane** : recette encore inconnue");
+		expect(click.messages[0].payload).toMatchObject({ flags: MessageFlags.Ephemeral });
+	});
+
+	it("announces normal healing again only when the illness has really ended", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "sick",
+			cause: ALTERATION_END_CAUSES.NATURAL
+		}));
+		expect(embed.description).toContain("Vos soins retrouvent leur efficacité.");
 	});
 
 	it("tells the health lost to the affection over time", async () => {

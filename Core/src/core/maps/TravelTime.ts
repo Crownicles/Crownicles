@@ -314,6 +314,7 @@ export abstract class TravelTime {
 		 * past: the next small event is still counted from it
 		 */
 		player.effectId = Effect.NO_EFFECT.id;
+		player.activityEndPending = false;
 		player.effectDuration = 0;
 		player.effectEndDate = new Date(Math.min(player.effectEndDate.valueOf(), Date.now()));
 
@@ -369,6 +370,7 @@ export abstract class TravelTime {
 
 		// Apply the new effect
 		player.effectId = effect.id;
+		player.activityEndPending = effect.isActivity();
 
 		// OCCUPIED always uses custom duration, SLEEPING only if time > 0 is provided
 		player.effectDuration = this.getEffectDuration(effect, time);

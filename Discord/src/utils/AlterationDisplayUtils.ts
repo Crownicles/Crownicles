@@ -17,9 +17,8 @@ import {
 	CookedRemedy
 } from "../../../Lib/src/constants/AlterationConstants";
 import { PlayerAlterationEndedPacket } from "../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
-import {
-	asMilliseconds, millisecondsToMinutes
-} from "../../../Lib/src/utils/TimeUtils";
+import { PlayerAffectionFallenPacket } from "../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import { printTimeBeforeDate } from "../../../Lib/src/utils/TimeUtils";
 import { StringUtils } from "./StringUtils";
 import {
 	AffectionSheet, RemedyAvailability
@@ -48,7 +47,7 @@ export function formatAffectionLasting(affectionId: string, endTime: number, lng
 		return i18n.t("commands:report.affectionTimeLeft", {
 			lng,
 			affectionId,
-			time: formatTimeLeft(endTime, lng, now)
+			time: printTimeBeforeDate(endTime)
 		});
 	}
 	const waitsForDestination = Effect.getById(affectionId)?.minimumDurationTrigger === AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE;
@@ -118,6 +117,17 @@ export function formatHealthShare(share: HealthAffectionShare, lng: Language): s
 	});
 }
 
+export function formatSleepRecovery(recovery: Pick<PlayerAlterationEndedPacket, "healthRecovered" | "healthAffectionShare">, lng: Language): string {
+	return StringUtils.joinLines([
+		recovery.healthRecovered
+			? i18n.t("models:alterations.ended.healthRecovered", {
+				lng, health: recovery.healthRecovered
+			})
+			: null,
+		recovery.healthAffectionShare ? formatHealthShare(recovery.healthAffectionShare, lng) : null
+	]);
+}
+
 /**
  * The message telling the end of an alteration, with what remains and the health it gave back
  * @param packet
@@ -128,32 +138,26 @@ export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPac
 		? i18n.t(`models:alterations.ended.causeDescriptions.${packet.cause}`, { lng })
 		: i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
 	const cause = TOLD_END_CAUSES.has(packet.cause) ? i18n.t(`models:alterations.ended.causes.${packet.cause}`, { lng }) : null;
-	return StringUtils.joinParagraphs([
-		cause ? `${description} ${cause}` : description,
-		StringUtils.joinLines([
-			packet.healthRecovered
-				? i18n.t("models:alterations.ended.healthRecovered", {
-					lng,
-					health: packet.healthRecovered
-				})
-				: null,
-			packet.healthAffectionShare ? formatHealthShare(packet.healthAffectionShare, lng) : null
-		]),
+	const healingRestored = !packet.remainingAffectionId && Effect.getById(packet.alterationId)?.effects.healingMultiplier;
+	return StringUtils.joinLines([
+		[
+			description,
+			cause,
+			healingRestored && i18n.t("commands:report.status.healingRestored", { lng })
+		].filter(Boolean).join(" "),
+		formatSleepRecovery(packet, lng),
 		packet.remainingAffectionId
 			? i18n.t("models:alterations.ended.remainingAffection", {
 				lng,
 				affectionId: packet.remainingAffectionId
 			})
-			: null
+			: null,
+		packet.remainingEffects && formatEffects(packet.remainingEffects, lng)
 	]);
 }
 
-function formatTimeLeft(endTime: number, lng: Language, now: number): string {
-	return i18n.formatDuration(Math.max(1, millisecondsToMinutes(asMilliseconds(endTime - now))), lng);
-}
-
-export function formatActivityTimeLeft(endTime: number, lng: Language, now: number): string {
-	return `${CrowniclesIcons.affectionSheet.naturalEnd} ${i18n.t("commands:profile.timeLeft.fieldName", { lng })} ${bold(formatTimeLeft(endTime, lng, now))}`;
+export function formatActivityTimeLeft(endTime: number, lng: Language): string {
+	return `${CrowniclesIcons.affectionSheet.naturalEnd} ${i18n.t("commands:profile.timeLeft.fieldName", { lng })} ${printTimeBeforeDate(endTime)}`;
 }
 
 const LOCAL_REMEDIES: ReadonlySet<RemedySource> = new Set([REMEDY_SOURCES.INVENTORY, REMEDY_SOURCES.CITY_INN]);
@@ -177,7 +181,7 @@ function formatRemedy(remedy: RemedyAvailability, lng: Language, now: number): s
 	}
 	return italic(i18n.t("models:alterations.sheet.remedyAvailableIn", {
 		...params,
-		time: formatTimeLeft(remedy.availableAt, lng, now)
+		time: printTimeBeforeDate(remedy.availableAt)
 	}));
 }
 
@@ -188,16 +192,48 @@ function formatNaturalEnd(sheet: AffectionSheet, lng: Language, now: number): st
 	if (sheet.endTime > now) {
 		return i18n.t("models:alterations.sheet.naturalEnd", {
 			lng,
-			time: formatTimeLeft(sheet.endTime, lng, now)
+			time: printTimeBeforeDate(sheet.endTime)
 		});
 	}
 	const waitsForDestination = Effect.getById(sheet.affectionId)?.minimumDurationTrigger === AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE;
 	return i18n.t(waitsForDestination ? "models:alterations.sheet.naturalEndAfterDestination" : "models:alterations.sheet.naturalEndAfterEvent", { lng });
 }
 
-function formatEffects(sheet: AffectionSheet, lng: Language): string {
-	const effects = sheet.effects.map(effect => i18n.t(`models:alterations.effects.${effect}`, { lng }));
+function formatEffects(ids: AffectionSheet["effects"], lng: Language): string {
+	const effects = ids.map(effect => i18n.t(`models:alterations.effects.${effect}`, { lng }));
 	return effects.length > 1 ? unorderedList(effects) : effects[0] ?? "";
+}
+
+export function formatAffectionNotice(notice: PlayerAffectionFallenPacket, lng: Language, options: { nameInTitle?: boolean } = {}): string {
+	const {
+		sheet, previousAffectionId
+	} = notice;
+	const state = options.nameInTitle ? formatNaturalEnd(sheet, lng, Date.now()) : formatAffectionLasting(sheet.affectionId, sheet.endTime, lng);
+	if (previousAffectionId === sheet.affectionId) {
+		return i18n.t("commands:report.status.extended", {
+			lng, state
+		});
+	}
+	const previous = previousAffectionId && i18n.t("models:alterations.nameWithEmote", {
+		lng, affectionId: previousAffectionId
+	});
+	return StringUtils.joinLines([
+		previous ? `${previous} → ${state}` : state,
+		formatEffects(sheet.effects, lng),
+		notice.activity && formatActivityPause(notice.activity.id, notice.activity.endTime, lng),
+		notice.canContinueTravel && i18n.t("commands:report.status.roadOpen", { lng })
+	]);
+}
+
+export function formatActivityPause(affectionId: string, endTime: number, lng: Language): string {
+	return StringUtils.joinLines([
+		i18n.t("models:alterations.nameWithEmote", {
+			lng, affectionId
+		}),
+		i18n.t("commands:report.status.paused", {
+			lng, time: printTimeBeforeDate(endTime)
+		})
+	]);
 }
 
 export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
@@ -206,7 +242,7 @@ export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now =
 		StringUtils.joinLines([
 			`${CrowniclesIcons.effects[sheet.affectionId]} ${bold(i18n.t(`models:alterations.names.${sheet.affectionId}`, { lng }))}`,
 			formatInheritance(sheet.inheritedFrom, lng),
-			formatEffects(sheet, lng),
+			formatEffects(sheet.effects, lng),
 			formatNaturalEnd(sheet, lng, now)
 		]),
 		remedies.length > 0 && StringUtils.joinLines([
@@ -223,19 +259,14 @@ export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now =
  * @param now
  */
 export function formatAffectionHeadline(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
-	const localRemedies = sheet.remedies.filter(remedy => isLocalRemedyReady(remedy, now));
+	const localRemedy = sheet.remedies.find(remedy => isLocalRemedyReady(remedy, now));
 	return StringUtils.joinLines([
 		formatAffectionWithInheritance({
 			id: sheet.affectionId,
 			endTime: sheet.endTime,
 			inheritedFrom: sheet.inheritedFrom
 		}, lng, now),
-		formatEffects(sheet, lng),
-		localRemedies.length > 0
-			? i18n.t("models:alterations.sheet.remediesHeadline", {
-				lng,
-				remedies: localRemedies.map(({ remedy }) => `${CrowniclesIcons.alterationRemedies[remedy]} ${i18n.t(`models:alterations.remedies.${remedy}`, { lng })}`).join(", ")
-			})
-			: null
+		formatEffects(sheet.effects, lng),
+		localRemedy && formatRemedy(localRemedy, lng, now)
 	]);
 }

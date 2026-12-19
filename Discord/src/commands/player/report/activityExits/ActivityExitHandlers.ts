@@ -13,21 +13,13 @@ import { handleClassicError } from "../../../../utils/ErrorUtils";
 import {
 	escapeUsername, StringUtils
 } from "../../../../utils/StringUtils";
-import { formatAffectionLasting } from "../../../../utils/AlterationDisplayUtils";
+import {
+	formatAffectionLasting, formatAffectionNotice, formatSleepRecovery
+} from "../../../../utils/AlterationDisplayUtils";
+import {
+	collectRemedies, remediesRow
+} from "../../../../utils/AffectionDetails";
 import { Language } from "../../../../../../Lib/src/Language";
-import { CrowniclesInteraction } from "../../../../messages/CrowniclesInteraction";
-
-/**
- * Answer the click that left the activity: the reply deferred on it when Core answers a click, a follow-up of the
- * command otherwise (the button of the report)
- */
-async function replyToActivityExit(context: PacketContext, interaction: CrowniclesInteraction, embed: CrowniclesEmbed): Promise<void> {
-	if (context.discord?.buttonInteraction) {
-		await MessagesUtils.editClickReply(context, { embeds: [embed] });
-		return;
-	}
-	await interaction.followUp({ embeds: [embed] });
-}
 
 /**
  * Tell the player left their activity, and the affection it left them with
@@ -36,6 +28,8 @@ async function sendActivityExit(context: PacketContext, exit: {
 	titleKey: string;
 	description: (lng: Language) => string;
 	affection: TimedAffectionData;
+	affectionNotice?: CommandReportWakeUpRes["affectionNotice"];
+	recovery?: CommandReportWakeUpRes["recovery"];
 }): Promise<void> {
 	const interactionId = context.discord?.interaction;
 	const interaction = interactionId ? DiscordCache.getInteraction(interactionId) : null;
@@ -43,6 +37,7 @@ async function sendActivityExit(context: PacketContext, exit: {
 		return;
 	}
 	const lng = interaction.userLanguage;
+	const { affectionNotice } = exit;
 	const embed = new CrowniclesEmbed()
 		.formatAuthor(i18n.t(exit.titleKey, {
 			lng,
@@ -50,16 +45,25 @@ async function sendActivityExit(context: PacketContext, exit: {
 		}), interaction.user)
 		.setDescription(StringUtils.joinParagraphs([
 			exit.description(lng),
-			formatAffectionLasting(exit.affection.id, exit.affection.endTime, lng)
+			exit.recovery && formatSleepRecovery(exit.recovery, lng),
+			affectionNotice ? formatAffectionNotice(affectionNotice, lng) : formatAffectionLasting(exit.affection.id, exit.affection.endTime, lng)
 		]));
-	await replyToActivityExit(context, interaction, embed);
+	const options = {
+		embeds: [embed],
+		...affectionNotice ? { components: [remediesRow(lng)] } : {}
+	};
+	const click = MessagesUtils.getButtonClick(context);
+	const message = click ? await click.editReply(options) : await interaction.followUp(options);
+	if (message && affectionNotice) {
+		collectRemedies(message, affectionNotice.sheet, interaction.user.id, lng);
+	}
 }
 
 export async function handleWakeUp(packet: CommandReportWakeUpRes, context: PacketContext): Promise<void> {
 	await sendActivityExit(context, {
 		titleKey: "commands:report.wakeUpTitle",
 		description: lng => i18n.t("commands:report.wakeUpDescription", { lng }),
-		affection: packet.affection
+		...packet
 	});
 }
 
@@ -74,7 +78,7 @@ export async function handleSetOff(packet: CommandReportSetOffRes, context: Pack
 			lng,
 			health: packet.healthLost
 		}),
-		affection: packet.affection
+		...packet
 	});
 }
 

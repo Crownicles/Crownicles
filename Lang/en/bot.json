@@ -24,6 +24,7 @@
   "topWeekAnnouncementNoWinner": "{emote:announcements.trophy} **This week's ranking is over! Unfortunately, there are no participants and therefore no winner this week.**",
   "totalUsersCount": "**Total user count: `{{count}}`**",
   "notificationTitle": "Notification",
+  "notificationAlterationsEnded": "Ended naturally: **{{alterations}}**.",
   "notificationFooter": "You are receiving this message because notifications are active. To change this setting, use the command /notifications",
   "notificationsNoChannelAccess": "{emote:messages.refuse} It seems that the bot no longer has access to your notification channel, notifications will now be in private messages. To change the notification mode, please run the {command:notifications} command.",
   "notificationReachDestination": "You arrived at **{{destination}}**!",

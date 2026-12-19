@@ -95,6 +95,12 @@ export async function handleCommandPetFeedRationEatenPacket(packet: CommandPetFe
 	});
 }
 
+function rationWarning(lng: CrowniclesInteraction["userLanguage"]): string {
+	return i18n.t("commands:report.status.decision", {
+		lng, effect: i18n.t("models:alterations.effects.hungry", { lng })
+	});
+}
+
 export async function handleCommandPetFeedWithGuildCollector(context: PacketContext, packet: ReactionCollectorPetFeedWithGuildPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 
@@ -146,10 +152,14 @@ export async function handleCommandPetFeedWithGuildCollector(context: PacketCont
 			lng,
 			pseudo: escapeUsername(interaction.user.displayName)
 		}), interaction.user)
-		.setDescription(`${i18n.t("commands:petFeed.feedDescription", {
-			lng,
-			pet: DisplayUtils.getOwnedPetInlineDisplay(data.pet, lng)
-		})}\n\n${foodsList}`);
+		.setDescription(StringUtils.joinParagraphs([
+			data.ownerEatsRation && rationWarning(lng),
+			i18n.t("commands:petFeed.feedDescription", {
+				lng,
+				pet: DisplayUtils.getOwnedPetInlineDisplay(data.pet, lng)
+			}),
+			foodsList
+		]));
 
 	const msg = await interaction?.editReply({
 		embeds: [embed],
@@ -219,14 +229,15 @@ export async function handleCommandPetFeedWithoutGuildCollector(context: PacketC
 		lng,
 		pseudo: escapeUsername(interaction.user.displayName)
 	}), interaction.user)
-		.setDescription(
+		.setDescription(StringUtils.joinParagraphs([
+			data.ownerEatsRation && rationWarning(lng),
 			i18n.t("commands:petFeed.feedWithoutGuildDesc", {
 				lng,
 				pet: DisplayUtils.getOwnedPetInlineDisplay(data.pet, lng),
 				food: StringUtils.capitalizeFirstLetter(DisplayUtils.getFoodDisplay(data.food, 1, lng, true)),
 				price: data.price
 			})
-		);
+		]));
 
 	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context);
 }

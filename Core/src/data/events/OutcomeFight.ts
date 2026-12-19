@@ -1,12 +1,10 @@
 import Player from "../../core/database/game/models/Player";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import { Effect } from "../../../../Lib/src/types/Effect";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
-import { OutcomeRandomItem } from "./PossibilityOutcome";
-import { tellFallenAffection } from "../../core/alterations/AffectionSheet";
-import { memorizeLethalAlterationUnderLock } from "../../core/death/LethalAlteration";
-import { TravelTime } from "../../core/maps/TravelTime";
+import {
+	applyOutcomeEffectUnderLock, OutcomeEffectResult, OutcomeRandomItem
+} from "./PossibilityOutcome";
 
 /**
  * Consequences of the fight of an outcome, applied once it is won or lost
@@ -43,14 +41,10 @@ export type OutcomeFight = {
 /**
  * Values shown to the player after the fight
  */
-export type OutcomeFightConsequencesResult = {
+export type OutcomeFightConsequencesResult = OutcomeEffectResult & {
 	money: number;
 	health: number;
 	experience: number;
-	effect?: {
-		name: string;
-		time: number;
-	};
 };
 
 async function applyFightMoneyUnderLock(money: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<number> {
@@ -92,35 +86,6 @@ async function applyFightHealthUnderLock(health: number | undefined, player: Loc
 }
 
 /**
- * Apply the alteration of the fight. The alteration of a fight that killed the player is kept for /respawn instead:
- * applied over the death, it would erase it
- */
-async function applyFightEffectUnderLock(
-	consequences: OutcomeFightConsequences,
-	player: Locked<Player>,
-	response: CrowniclesPacket[]
-): Promise<OutcomeFightConsequencesResult["effect"]> {
-	if (!consequences.effect) {
-		return undefined;
-	}
-	const alteration = {
-		effect: Effect.getById(consequences.effect) ?? Effect.NO_EFFECT,
-		lostTime: consequences.lostTime ?? 0
-	};
-	if (player.isDead()) {
-		await memorizeLethalAlterationUnderLock(player, alteration);
-	}
-	else {
-		await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT);
-		await tellFallenAffection(player, alteration.effect, response);
-	}
-	return {
-		name: alteration.effect.id,
-		time: alteration.effect.isAffection() ? alteration.effect.timeMinutes : TravelTime.getEffectDuration(alteration.effect, alteration.lostTime)
-	};
-}
-
-/**
  * Apply the consequences of a won or lost outcome fight, except its random item which is given once the result is shown
  * @param consequences - What the player wins or loses, nothing when undefined
  * @param player - The locked player
@@ -135,6 +100,6 @@ export async function applyOutcomeFightConsequencesUnderLock(
 		money: await applyFightMoneyUnderLock(consequences?.money, player, response),
 		experience: await applyFightExperienceUnderLock(consequences?.experience, player, response),
 		health: await applyFightHealthUnderLock(consequences?.health, player, response),
-		effect: consequences ? await applyFightEffectUnderLock(consequences, player, response) : undefined
+		...consequences?.effect ? await applyOutcomeEffectUnderLock(consequences, player) : {}
 	};
 }

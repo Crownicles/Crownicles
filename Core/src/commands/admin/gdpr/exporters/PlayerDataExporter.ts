@@ -504,6 +504,8 @@ function exportPlayerCoreData(player: NonNullable<Player>, anonymizer: GDPRAnony
 			deathEffectLostTime: player.deathEffectLostTime,
 			recentRepairBills: player.recentRepairBills,
 			convalescenceNotified: player.convalescenceNotified,
+			activityEndPending: player.activityEndPending,
+			affectionEndPending: player.affectionEndPending,
 			fightPointsLost: player.fightPointsLost,
 			fightCountdown: player.fightCountdown,
 			mapLinkId: player.mapLinkId,

@@ -19,7 +19,10 @@ import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import {
 	buildExitButtonsRow, collectExitButtons
 } from "../../utils/AlterationExitButtons";
-import { formatAffectionSheet } from "../../utils/AlterationDisplayUtils";
+import { formatAffectionLasting } from "../../utils/AlterationDisplayUtils";
+import {
+	collectRemedies, remediesRow
+} from "../../utils/AffectionDetails";
 import { StringUtils } from "../../utils/StringUtils";
 import { Language } from "../../../../Lib/src/Language";
 
@@ -32,8 +35,7 @@ type EffectReplyTarget = {
 };
 
 /**
- * Why an alteration refuses the command: the sentence of the affection refusing it, with its sheet telling how to cure
- * it, or the activity and its remaining time
+ * Explain just the restriction relevant to the refused action.
  * @param packet
  * @param alterationDescription - The activity or the state and its remaining time
  * @param lng
@@ -47,7 +49,7 @@ function buildRefusalDescription(packet: RequirementEffectPacket, alterationDesc
 			lng,
 			affectionId: packet.currentEffectId
 		}),
-		packet.affectionSheet ? formatAffectionSheet(packet.affectionSheet, lng) : null
+		packet.affectionSheet && formatAffectionLasting(packet.affectionSheet.affectionId, packet.affectionSheet.endTime, lng)
 	]);
 }
 
@@ -106,6 +108,8 @@ export default class CommandRequirementHandlers {
 		// The exits act for the author of the command: another player refused while answering it (the buyer of a pet) gets none
 		const clickUser = MessagesUtils.getClickUser(context);
 		const exitsRow = !clickUser || clickUser.id === context.discord?.user ? buildExitButtonsRow(packet.exits, lng) : null;
+		const sheet = packet.affectionRefusal && !exitsRow ? packet.affectionSheet : undefined;
+		const row = exitsRow ?? (sheet && remediesRow(lng));
 		const message = await replyEphemerally(interaction, {
 			embeds: [
 				new CrowniclesEmbed()
@@ -113,12 +117,15 @@ export default class CommandRequirementHandlers {
 					.formatAuthor(effectsText.title, clickUser ?? interaction.user)
 					.setDescription(buildRefusalDescription(packet, effectsText.description, lng))
 			],
-			...exitsRow ? { components: [exitsRow] } : {}
+			...row ? { components: [row] } : {}
 		}, ownsDeferredReply);
 		if (message && exitsRow) {
 			collectExitButtons(message, exitsRow, {
 				context, lng
 			});
+		}
+		if (message && sheet) {
+			collectRemedies(message, sheet, (clickUser ?? interaction.user).id, lng);
 		}
 	}
 

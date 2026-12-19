@@ -1,5 +1,5 @@
 import {
-	afterAll, beforeAll, beforeEach, describe, expect, it
+	afterAll, beforeAll, beforeEach, describe, expect, it, vi
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
@@ -16,6 +16,9 @@ import { ALTERATION_REMEDIES } from "../../../Lib/src/constants/AlterationConsta
 type PlayerModelModule = typeof import("../../src/core/database/game/models/Player");
 type PlayerAlterationsModule = typeof import("../../src/core/alterations/PlayerAlterations");
 type PlayerAlterationEndedPacketModule = typeof import("../../../Lib/src/packets/events/PlayerAlterationEndedPacket");
+type NotificationsModule = typeof import("../../src/core/alterations/AlterationNotifications");
+type PacketUtilsModule = typeof import("../../src/core/utils/PacketUtils");
+type NotificationMigration = typeof import("../../src/core/database/game/migrations/098-alteration-end-notifications");
 
 const HOUR_MS = 3_600_000;
 const RACE_ROUNDS = 5;
@@ -77,6 +80,7 @@ describe("an affection cured while it ends naturally", () => {
 			affectionId: Effect.HURT.id,
 			affectionStartDate: new Date(now - 6 * HOUR_MS),
 			affectionEndDate: new Date(now - HOUR_MS),
+			affectionEndPending: true,
 			affectionLastsUntilTrigger: false
 		});
 		await PlayerMissionsInfo.create({ playerId: player.id });
@@ -94,6 +98,75 @@ describe("an affection cured while it ends naturally", () => {
 		});
 		return player;
 	}
+
+	it("arms existing active timers only, then announces both slots once without resolving the report", async ({ onTestFinished }) => {
+		const migration = loadProductionModule<NotificationMigration>("core/database/game/migrations/098-alteration-end-notifications");
+		const context = env.crownicles.gameDatabase.sequelize.getQueryInterface();
+		const { PacketUtils } = loadProductionModule<PacketUtilsModule>("core/utils/PacketUtils");
+		const { processDueAlterationNotifications } = loadProductionModule<NotificationsModule>("core/alterations/AlterationNotifications");
+		const sent = vi.spyOn(PacketUtils, "sendNotifications").mockImplementation(() => undefined);
+		onTestFinished(() => sent.mockRestore());
+		const now = Date.now();
+		const active = {
+			effectId: Effect.WORKING.id,
+			effectEndDate: new Date(now + HOUR_MS),
+			affectionId: Effect.SICK.id,
+			affectionEndDate: new Date(now + HOUR_MS)
+		};
+		const player = await Player.create({ ...active, keycloakId: "both-timers" });
+		await Player.create({ ...active, keycloakId: "banned", banned: true });
+		await Player.create({ ...active, keycloakId: "dead", effectId: Effect.DEAD.id });
+		await createDuePlayer("already-expired");
+		await migration.down({ context });
+		await migration.up({ context });
+		await player.reload();
+		expect(player).toMatchObject({
+			activityEndPending: true,
+			affectionEndPending: true,
+			affectionLastsUntilTrigger: false
+		});
+		await processDueAlterationNotifications(new Date(now));
+		expect(sent).not.toHaveBeenCalled();
+
+		const later = new Date(now + 2 * HOUR_MS);
+		await runAllOrThrow(Array.from({ length: RACE_ROUNDS }, () => processDueAlterationNotifications(later)));
+		await processDueAlterationNotifications(later);
+
+		expect(sent.mock.calls.flatMap(([packets]) => packets)).toEqual([
+			{ keycloakId: player.keycloakId, alterationIds: [Effect.WORKING.id, Effect.SICK.id] }
+		]);
+		await player.reload();
+		expect(player.effectId).toBe(Effect.WORKING.id);
+		expect(player.affectionId).toBe(Effect.SICK.id);
+		expect(player.activityEndPending).toBe(false);
+		expect(player.affectionEndPending).toBe(false);
+	});
+
+	it("rejects stale reads after a postponement and a cure, even across workers", async ({ onTestFinished }) => {
+		const { PacketUtils } = loadProductionModule<PacketUtilsModule>("core/utils/PacketUtils");
+		const { processDueAlterationNotifications } = loadProductionModule<NotificationsModule>("core/alterations/AlterationNotifications");
+		const sent = vi.spyOn(PacketUtils, "sendNotifications").mockImplementation(() => undefined);
+		onTestFinished(() => sent.mockRestore());
+		const player = await createDuePlayer("postponed");
+		const beforePostponement = await playerMod.Player.findByPk(player.id, { rejectOnEmpty: true });
+		const later = new Date(Date.now() + HOUR_MS);
+		await alterations.runUnderAlterationsLock(player, async locked => {
+			locked.affectionEndDate = later;
+			await locked.save();
+		});
+		const stale = await createDuePlayer("cured");
+		const beforeCure = await playerMod.Player.findByPk(stale.id, { rejectOnEmpty: true });
+		await alterations.runUnderAlterationsLock(stale, async locked => {
+			alterations.emptyAffectionSlot(locked);
+			await locked.save();
+		});
+		const read = vi.spyOn(playerMod.Player, "findAll").mockResolvedValueOnce([beforePostponement, beforeCure]);
+		onTestFinished(() => read.mockRestore());
+		await processDueAlterationNotifications();
+		expect(sent).not.toHaveBeenCalled();
+		await processDueAlterationNotifications(later);
+		expect(sent).toHaveBeenCalledWith([{ keycloakId: player.keycloakId, alterationIds: [Effect.HURT.id] }]);
+	});
 
 	it("ends the affection exactly once, counted and told once", async () => {
 		for (let round = 0; round < RACE_ROUNDS; round++) {

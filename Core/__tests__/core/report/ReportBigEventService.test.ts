@@ -33,7 +33,7 @@ vi.mock("../../../src/data/events/PossibilityOutcome", async importOriginal => (
 	getValidOutcomesForPlayer: vi.fn((outcomes: object) => Promise.resolve(Object.entries(outcomes)))
 }));
 
-vi.mock("../../../src/data/events/OutcomeRequirements", () => ({ getAvailablePetEntity: vi.fn().mockResolvedValue(null) }));
+vi.mock("../../../src/data/events/OutcomePetRequirements", () => ({ getAvailablePetEntity: vi.fn().mockResolvedValue(null) }));
 
 vi.mock("../../../src/core/death/RepairBill", () => ({ rememberWornEquipmentBillUnderLock: vi.fn().mockResolvedValue(undefined) }));
 
@@ -80,7 +80,7 @@ import { MissionsController } from "../../../src/core/missions/MissionsControlle
 import { chooseDestination } from "../../../src/core/report/ReportDestinationService";
 import { startBigEventFight } from "../../../src/core/report/ReportBigEventFightService";
 import { applyPossibilityOutcome, getValidOutcomesForPlayer } from "../../../src/data/events/PossibilityOutcome";
-import { getAvailablePetEntity } from "../../../src/data/events/OutcomeRequirements";
+import { getAvailablePetEntity } from "../../../src/data/events/OutcomePetRequirements";
 import { InsufficientOutcomeMaterialsError } from "../../../src/data/events/OutcomeMaterials";
 import PetEntity from "../../../src/core/database/game/models/PetEntity";
 import { verifyPossibilityOutcomeCondition } from "../../../src/data/events/PossibilityOutcomeCondition";
@@ -278,8 +278,28 @@ describe("doRandomBigEvent", () => {
 
 		await startBigEvent(event);
 
-		expect(doubles.collectors[0].reactionCollector)
-			.toEqual(new ReactionCollectorBigEvent(5, [{ name: "north" }, { name: "end" }], undefined, affection?.effects.masksChoices === true));
+		const collector = doubles.collectors[0].reactionCollector;
+		expect(collector).toBeInstanceOf(ReactionCollectorBigEvent);
+		const data = (collector as ReactionCollectorBigEvent).creationPacket("test", Date.now()).data.data;
+		expect(Boolean(data.choicesMasked)).toBe(affection?.effects.masksChoices === true);
+		expect(Boolean(data.warnings?.randomChoice)).toBe(Boolean(affection?.effects.randomBigEventChoiceChance));
+		expect(Boolean(data.warnings?.randomDestination)).toBe(Boolean(affection?.effects.randomDestination));
+		expect(data.warnings?.fight).toBeUndefined();
+	});
+
+	it("warns about fleeing only if a fight can actually be drawn", async () => {
+		row.getAffection = () => Effect.SCARED;
+		Object.assign(row, { getAffectionInheritance: () => [] });
+		const encounter = bigEvent(5, {
+			north: { outcomes: { 1: { fight: { monster: "bandit", level: 10 }, condition: {} } } },
+			end: { outcomes: { 0: {} } }
+		});
+		vi.mocked(verifyPossibilityOutcomeCondition).mockResolvedValueOnce(false);
+		await startBigEvent(encounter);
+		await startBigEvent(encounter);
+		const warnings = doubles.collectors.map(({ reactionCollector }) =>
+			(reactionCollector as ReactionCollectorBigEvent).creationPacket("test", Date.now()).data.data.warnings);
+		expect(warnings).toEqual([undefined, { fleesFight: true }]);
 	});
 
 	it("should report a destination without big event and leave the player travelling", async () => {

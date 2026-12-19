@@ -11,12 +11,16 @@ import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { CityDataController } from "../../../src/data/City";
+import { applyOutcomeFightConsequencesUnderLock } from "../../../src/data/events/OutcomeFight";
 import {
-	buildAffectionSheet, tellFallenAffection
+	crowniclesInstance, setCrowniclesInstanceForTests
+} from "../../../src/app";
+import {
+	buildAffectionSheet, snapshotAffection, tellFallenAffection
 } from "../../../src/core/alterations/AffectionSheet";
 import { getCookedRemedyLocation } from "../../../src/core/alterations/CookedRemedies";
 import {
-	buildPlayer, PlayerValues
+	buildPlayer, PlayerValues, useLogsDatabase
 } from "../database/models/PlayerRowFixture";
 
 // The sheet asks where to find the cooked remedies, which reads the inventory and the recipes: none known here
@@ -240,12 +244,14 @@ describe("The sheet of an affection", () => {
 			const player = buildPlayer(affection(Effect.SICK));
 			const response: CrowniclesPacket[] = [];
 
-			await tellFallenAffection(player, Effect.SICK, response);
+			await tellFallenAffection(player, Effect.SICK, response, null);
 
 			expect(response).toHaveLength(1);
 			expect(response[0]).toBeInstanceOf(PlayerAffectionFallenPacket);
+			expect((response[0] as PlayerAffectionFallenPacket).previousAffectionId).toBeUndefined();
 			expect(response[0]).toMatchObject({
 				keycloakId: player.keycloakId,
+				canContinueTravel: true,
 				sheet: {
 					affectionId: Effect.SICK.id,
 					effects: ["healingMultiplier"]
@@ -253,18 +259,51 @@ describe("The sheet of an affection", () => {
 			});
 		});
 
-		it("tells the affection the player keeps after a second one", async () => {
+		it("embeds the actual fusion in the fight result without sending a separate notice", async ({ onTestFinished }) => {
+			const instance = crowniclesInstance;
+			onTestFinished(() => setCrowniclesInstanceForTests(instance));
+			useLogsDatabase({
+				logAlterationEnd: vi.fn().mockResolvedValue(undefined),
+				logAlteration: vi.fn().mockResolvedValue(undefined)
+			});
 			const response: CrowniclesPacket[] = [];
+			const player = buildPlayer(affection(Effect.HURT));
+			vi.spyOn(player, "save").mockResolvedValue(player);
 
-			await tellFallenAffection(buildPlayer(affection(Effect.INJURED)), Effect.HURT, response);
+			const result = await applyOutcomeFightConsequencesUnderLock({ effect: Effect.SICK.id }, player, response);
 
-			expect((response[0] as PlayerAffectionFallenPacket).sheet.affectionId).toBe(Effect.INJURED.id);
+			expect(response).toEqual([]);
+			expect(result.affectionNotice).toMatchObject({
+				previousAffectionId: Effect.HURT.id,
+				sheet: { affectionId: Effect.INFECTED_WOUND.id }
+			});
+		});
+
+		it.each([Effect.SLEEPING, Effect.DEAD])("does not promise travel during $id", async activity => {
+			const player = buildPlayer({
+				...affection(Effect.SICK),
+				effectId: activity.id,
+				effectEndDate: new Date(NOW + HOUR_MS)
+			});
+			const response: CrowniclesPacket[] = [];
+			await tellFallenAffection(player, Effect.SICK, response, null);
+			expect(response[0]).toMatchObject({ canContinueTravel: false });
+		});
+
+		it("does not announce the same affection unless its end moved later", async () => {
+			const player = buildPlayer(affection(Effect.SICK));
+			const response: CrowniclesPacket[] = [];
+			const previous = snapshotAffection(player);
+			await tellFallenAffection(player, Effect.SICK, response, previous);
+			player.affectionEndDate = new Date(NOW + HOUR_MS / 2);
+			await tellFallenAffection(player, Effect.SICK, response, previous);
+			expect(response).toEqual([]);
 		});
 
 		it("tells nothing when the affection did not stay", async () => {
 			const response: CrowniclesPacket[] = [];
 
-			await tellFallenAffection(buildPlayer(), Effect.SICK, response);
+			await tellFallenAffection(buildPlayer(), Effect.SICK, response, null);
 
 			expect(response).toEqual([]);
 		});
@@ -272,7 +311,7 @@ describe("The sheet of an affection", () => {
 		it("tells nothing for an activity", async () => {
 			const response: CrowniclesPacket[] = [];
 
-			await tellFallenAffection(buildPlayer(affection(Effect.SICK)), Effect.OCCUPIED, response);
+			await tellFallenAffection(buildPlayer(affection(Effect.SICK)), Effect.OCCUPIED, response, null);
 
 			expect(response).toEqual([]);
 		});

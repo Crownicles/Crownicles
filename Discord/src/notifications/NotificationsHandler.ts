@@ -32,6 +32,7 @@ import { GardenPlantReadyNotificationPacket } from "../../../Lib/src/packets/not
 import { GardenAllPlantsReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenAllPlantsReadyNotificationPacket";
 import { RoyalLetterNotificationPacket } from "../../../Lib/src/packets/notifications/RoyalLetterNotificationPacket";
 import { PlayerRecoveredNotificationPacket } from "../../../Lib/src/packets/notifications/PlayerRecoveredNotificationPacket";
+import { AlterationsEndedNotificationPacket } from "../../../Lib/src/packets/notifications/AlterationsEndedNotificationPacket";
 import { GDPRExportCompleteNotificationPacket } from "../../../Lib/src/packets/notifications/GDPRExportCompleteNotificationPacket";
 import { SexTypeShort } from "../../../Lib/src/constants/StringConstants";
 import { ZipArchive } from "archiver";
@@ -219,6 +220,17 @@ export abstract class NotificationsHandler {
 			case PlayerRecoveredNotificationPacket.name: {
 				notificationContent = i18n.t("bot:notificationRecovered", { lng });
 				notificationType = NotificationsTypes.RECOVERED;
+				break;
+			}
+			case AlterationsEndedNotificationPacket.name: {
+				const packet = notification.packet as AlterationsEndedNotificationPacket;
+				notificationContent = i18n.t("bot:notificationAlterationsEnded", {
+					lng,
+					alterations: packet.alterationIds.map(affectionId => i18n.t("models:alterations.nameWithEmote", {
+						lng, affectionId
+					})).join(", ")
+				});
+				notificationType = NotificationsTypes.ALTERATIONS_ENDED;
 				break;
 			}
 			case GDPRExportCompleteNotificationPacket.name: {

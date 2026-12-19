@@ -12,7 +12,9 @@ import { hasAffectionFlag } from "./AffectionFlags";
 import {
 	AlterationNotice, applyAffectionUnderLock, cureAffectionUnderLock
 } from "./PlayerAlterations";
-import { tellFallenAffection } from "./AffectionSheet";
+import {
+	snapshotAffection, tellFallenAffection
+} from "./AffectionSheet";
 
 /**
  * What the ration did to the hungry character who ate it
@@ -49,11 +51,12 @@ export function eatsPetRation(player: Player, date: Date): boolean {
  * The meat and the salad make the character sick, through the usual application of an affection
  */
 async function fallSickUnderLock(player: Locked<Player>, notice: DatedNotice): Promise<RationEaten> {
+	const previous = snapshotAffection(player, notice.date);
 	await applyAffectionUnderLock(player, Effect.SICK, {
 		date: notice.date,
 		reason: NumberChangeReason.PET_FEED
 	});
-	await tellFallenAffection(player, Effect.SICK, notice.response);
+	await tellFallenAffection(player, Effect.SICK, notice.response, previous);
 	return {
 		outcome: CommandPetFeedRationEatenOutcome.SICK,
 		affectionId: player.affectionId

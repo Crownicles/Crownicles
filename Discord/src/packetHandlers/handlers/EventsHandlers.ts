@@ -21,8 +21,11 @@ import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/
 import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
 import {
-	buildAlterationEndedDescription, formatAffectionSheet, formatHealthShare
+	buildAlterationEndedDescription, formatAffectionNotice, formatHealthShare
 } from "../../utils/AlterationDisplayUtils";
+import {
+	collectRemedies, remediesRow
+} from "../../utils/AffectionDetails";
 import { PlayerLeavePveIslandPacket } from "../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "../../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "../../../../Lib/src/packets/events/PlayerReceivePetPacket";
@@ -154,10 +157,10 @@ type AlterationNotification = {
 	// Name of the notification in the logs
 	name: string;
 
-	// Translation key of the title, receiving the pseudo of the player
-	titleKey: string;
+	titleKey: string | ((pseudo: string, lng: Language) => string);
 
 	buildDescription: (lng: Language) => string;
+	sheet?: PlayerAffectionFallenPacket["sheet"];
 };
 
 /**
@@ -173,17 +176,24 @@ async function sendAlterationNotification(context: PacketContext, keycloakId: st
 	}
 
 	const lng = interaction.userLanguage;
-	const embed = await buildPlayerNotificationEmbed(keycloakId, notification.name, pseudo => i18n.t(notification.titleKey, {
-		lng,
-		pseudo
-	}));
+	const { titleKey } = notification;
+	const embed = await buildPlayerNotificationEmbed(keycloakId, notification.name, pseudo => typeof titleKey === "function"
+		? titleKey(pseudo, lng)
+		: i18n.t(titleKey, {
+			lng, pseudo
+		}));
 	if (!embed) {
 		return;
 	}
 
-	await interaction.channel.send({
-		embeds: [embed.setDescription(notification.buildDescription(lng))]
+	const sheet = keycloakId === context.keycloakId ? notification.sheet : undefined;
+	const message = await interaction.channel.send({
+		embeds: [embed.setDescription(notification.buildDescription(lng))],
+		...sheet ? { components: [remediesRow(lng)] } : {}
 	});
+	if (message && sheet) {
+		collectRemedies(message, sheet, interaction.user.id, lng);
+	}
 }
 
 const QUEST_UPDATE_KINDS = {
@@ -499,8 +509,13 @@ export default class EventsHandlers {
 	async playerAffectionFallen(context: PacketContext, packet: PlayerAffectionFallenPacket): Promise<void> {
 		await sendAlterationNotification(context, packet.keycloakId, {
 			name: "affection fallen",
-			titleKey: "models:alterations.fallen.title",
-			buildDescription: lng => formatAffectionSheet(packet.sheet, lng)
+			titleKey: packet.previousAffectionId
+				? "commands:report.status.changed"
+				: (pseudo, lng): string => `${pseudo} | ${i18n.t("models:alterations.nameWithEmote", {
+					lng, affectionId: packet.sheet.affectionId
+				})}`,
+			buildDescription: lng => formatAffectionNotice(packet, lng, { nameInTitle: !packet.previousAffectionId }),
+			sheet: packet.sheet
 		});
 	}
 

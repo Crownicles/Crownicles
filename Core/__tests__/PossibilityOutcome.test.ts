@@ -13,6 +13,7 @@ import { Crownicles } from "../src/core/bot/Crownicles";
 import { setCrowniclesInstanceForTests } from "../src/app";
 import { PetConstants } from "../../Lib/src/constants/PetConstants";
 import { CommandReportBigEventResultRes } from "../../Lib/src/packets/commands/CommandReportPacket";
+import { PlayerAffectionFallenPacket } from "../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { ALTERATION_REMEDIES } from "../../Lib/src/constants/AlterationConstants";
 import { Effect } from "../../Lib/src/types/Effect";
 import { cureAffectionUnderLock } from "../src/core/alterations/PlayerAlterations";
@@ -511,8 +512,26 @@ describe("applyPossibilityOutcome of a lethal report", () => {
 		expect(player.deathEffectId).toBe(Effect.OCCUPIED.id);
 		expect(player.deathEffectLostTime).toBe(45);
 		expect(player.save).toHaveBeenCalled();
-		expect(resultPacket(response).effect).toEqual({
-			name: Effect.OCCUPIED.id, time: 45
+		expect(resultPacket(response).effect).toBeUndefined();
+		expect(resultPacket(response).affectionNotice).toBeUndefined();
+	});
+
+	it("embeds the affection in the event result without a standalone notice", async () => {
+		const player = makePlayer(100);
+		const response: CrowniclesPacket[] = [];
+		vi.mocked(player.setLastReportWithEffect).mockImplementationOnce((_time, effect) => {
+			player.affectionId = effect.id;
+			player.affectionEndDate = new Date(Date.now() + 60_000);
+			return Promise.resolve();
+		});
+		await applyPossibilityOutcome({
+			eventId: 4, possibilityName: "wish", outcome: ["1", { effect: Effect.TIRED.id }], time: 0
+		}, player, {} as PacketContext, response);
+
+		expect(response.some(packet => packet instanceof PlayerAffectionFallenPacket)).toBe(false);
+		expect(resultPacket(response).affectionNotice).toMatchObject({
+			canContinueTravel: true,
+			sheet: { affectionId: Effect.TIRED.id }
 		});
 	});
 

@@ -80,6 +80,6 @@ describe("reapplyLethalAlterationUnderLock", () => {
 
 		await reapplyLethalAlterationUnderLock(player, response);
 
-		expect(tellFallenAffection).toHaveBeenCalledWith(player, Effect.HURT, response);
+		expect(tellFallenAffection).toHaveBeenCalledWith(player, Effect.HURT, response, null);
 	});
 });

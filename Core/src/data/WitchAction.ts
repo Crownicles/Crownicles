@@ -10,7 +10,9 @@ import { Effect } from "../../../Lib/src/types/Effect";
 import { WitchActionOutcomeType } from "../../../Lib/src/types/WitchActionOutcomeType";
 import { GenerateRandomItemOptions } from "../core/utils/ItemUtils";
 import { importCompiledFolderExports } from "../core/utils/DynamicImportUtils";
-import { tellFallenAffection } from "../core/alterations/AffectionSheet";
+import {
+	snapshotAffection, tellFallenAffection
+} from "../core/alterations/AffectionSheet";
 
 /**
  * Base class for all witch actions
@@ -43,6 +45,7 @@ export class WitchAction extends Data<string> {
 
 	public async giveEffect(player: Player, response: CrowniclesPacket[]): Promise<void> {
 		const effect = this.getEffectType();
+		const previous = snapshotAffection(player);
 		await TravelTime.applyEffect(
 			player,
 			effect,
@@ -50,7 +53,7 @@ export class WitchAction extends Data<string> {
 			new Date(),
 			NumberChangeReason.SMALL_EVENT
 		);
-		await tellFallenAffection(player, effect, response);
+		await tellFallenAffection(player, effect, response, previous);
 	}
 
 	/**

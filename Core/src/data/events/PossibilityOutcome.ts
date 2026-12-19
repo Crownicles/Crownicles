@@ -33,12 +33,14 @@ import {
 import {
 	isOutcomeValidForPlayer, OutcomeRequirements
 } from "./OutcomeRequirements";
-import { OutcomeFight } from "./OutcomeFight";
+import type { OutcomeFight } from "./OutcomeFight";
 import { EventTraces } from "./EventTraces";
 import { reportExperience } from "../../core/onboarding/OnboardingExperience";
 import { cureAffectionUnderLock } from "../../core/alterations/PlayerAlterations";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
-import { tellFallenAffection } from "../../core/alterations/AffectionSheet";
+import {
+	buildAffectionNotice, snapshotAffection
+} from "../../core/alterations/AffectionSheet";
 
 // Tag of the outcomes offering a feast, which cures like a meal
 const BIG_FEAST_TAG = "bigFeast";
@@ -125,34 +127,34 @@ async function applyOutcomeExperience(outcome: PossibilityOutcome, player: Playe
 	return 0;
 }
 
+export type OutcomeEffectResult = Pick<CommandReportBigEventResultRes, "effect" | "affectionNotice">;
+
 /**
  * Apply the alteration of the outcome and its lost time. The alteration of the outcome that killed the player is kept
  * for /respawn instead: applied over the death, it would erase it
  */
-async function applyOutcomeEffectUnderLock(outcome: PossibilityOutcome, player: Locked<Player>, response: CrowniclesPacket[]): Promise<{
-	name: string;
-	time: number;
-} | undefined> {
+export async function applyOutcomeEffectUnderLock(outcome: Pick<PossibilityOutcome, "effect" | "lostTime">, player: Locked<Player>): Promise<OutcomeEffectResult> {
 	const alteration = {
 		effect: Effect.getById(outcome.effect ?? Effect.NO_EFFECT.id) ?? Effect.NO_EFFECT,
 		lostTime: outcome.lostTime ?? 0
 	};
 	if (player.isDead()) {
 		await memorizeLethalAlterationUnderLock(player, alteration);
+		return {};
 	}
-	else {
-		await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT);
-		await tellFallenAffection(player, alteration.effect, response);
+	const previous = snapshotAffection(player);
+	await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT);
+	if (!outcome.effect) {
+		return {};
 	}
-
-	if (outcome.effect) {
-		return {
-			time: alteration.effect.isAffection() ? alteration.effect.timeMinutes : TravelTime.getEffectDuration(alteration.effect, alteration.lostTime),
+	const affectionNotice = await buildAffectionNotice(player, alteration.effect, previous);
+	return {
+		...affectionNotice ? { affectionNotice } : {},
+		effect: {
+			time: alteration.effect.isAffection() ? alteration.effect.timeMinutes : player.effectDuration,
 			name: alteration.effect.id
-		};
-	}
-
-	return undefined;
+		}
+	};
 }
 
 /**
@@ -483,7 +485,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	const energy = applyOutcomeEnergy(possibilityOutcome.outcome[1], player, playerActiveObjects);
 
 	// Effect + lost time
-	const effect = await applyOutcomeEffectUnderLock(possibilityOutcome.outcome[1], player, response);
+	const alteration = await applyOutcomeEffectUnderLock(possibilityOutcome.outcome[1], player);
 
 	// Materials
 	if (giveMaterials) {
@@ -504,7 +506,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		gems,
 		tokens,
 		experience,
-		effect,
+		...alteration,
 		materials,
 		...petLove !== 0 ? { petLove } : {},
 		...possibilityOutcome.outcome[1].karma ? { karma: possibilityOutcome.outcome[1].karma } : {},

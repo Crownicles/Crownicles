@@ -44,7 +44,9 @@ const PET: OwnedPet = {
 	feedDelay: 0
 };
 
-async function openGuildFeed(): Promise<FakeInteraction> {
+const RATION_WARNING = "Vous avalerez la prochaine ration";
+
+async function openGuildFeed(ownerEatsRation = false): Promise<FakeInteraction> {
 	const {
 		interaction, context
 	} = fakeCommand("Owner");
@@ -55,15 +57,21 @@ async function openGuildFeed(): Promise<FakeInteraction> {
 		{
 			food: PetFood.ULTIMATE, amount: 1, maxAmount: 5
 		}
-	])));
+	], ownerEatsRation)));
 	return interaction;
 }
 
 describe("pet feed with guild", () => {
+	it("warns before the owner chooses a ration", async () => {
+		const interaction = await openGuildFeed(true);
+		expect(embedsOf(singleMessage(interaction))[0].description).toContain(RATION_WARNING);
+	});
+
 	it("lists the guild foods with their stock and one button each", async () => {
 		const interaction = await openGuildFeed();
 
 		const message = singleMessage(interaction);
+		expect(embedsOf(message)[0].description).not.toContain(RATION_WARNING);
 		const lines = embedsOf(message)[0].description?.split("\n").filter(line => line.startsWith("- ")) ?? [];
 		expect(lines).toHaveLength(2);
 		expect(lines[0]).toContain("(3 / 25)");
@@ -93,14 +101,15 @@ describe("pet feed with guild", () => {
 });
 
 describe("pet feed without guild", () => {
-	it("offers to buy the food at its price", async () => {
+	it.each([true, false])("offers candy at its price with the applicable warning (owner eats: %s)", async ownerEatsRation => {
 		const {
 			interaction, context
 		} = fakeCommand("Owner");
-		await dispatch(context, collectorPacket(new ReactionCollectorPetFeedWithoutGuild(PET, PetFood.MEAT, 80)));
+		await dispatch(context, collectorPacket(new ReactionCollectorPetFeedWithoutGuild(PET, PetFood.CANDY, 80, ownerEatsRation)));
 
 		const message = singleMessage(interaction);
 		expect(embedsOf(message)[0].description).toContain("80");
+		expect(embedsOf(message)[0].description?.includes(RATION_WARNING)).toBe(ownerEatsRation);
 		expect(componentsOf(message).map(button => button.custom_id)).toEqual(["accept", "refuse"]);
 	});
 });

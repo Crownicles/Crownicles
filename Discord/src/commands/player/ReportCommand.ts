@@ -22,7 +22,9 @@ import { DiscordCache } from "../../bot/DiscordCache";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { sendInteractionNotForYou } from "../../utils/ErrorUtils";
 import { Effect } from "../../../../Lib/src/types/Effect";
-import { minutesDisplayIntl } from "../../../../Lib/src/utils/TimeUtils";
+import {
+	asMinutes, minutesDisplayIntl, minutesToMilliseconds
+} from "../../../../Lib/src/utils/TimeUtils";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import {
 	ReactionCollectorChooseDestinationReaction,
@@ -38,6 +40,32 @@ import { DisplayUtils } from "../../utils/DisplayUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { StringUtils } from "../../utils/StringUtils";
 import { getChoiceLabel } from "../../utils/MaskedChoicesUtils";
+import {
+	collectRemedies, remediesRow
+} from "../../utils/AffectionDetails";
+import {
+	formatActivityPause, formatAffectionNotice
+} from "../../utils/AlterationDisplayUtils";
+import {
+	FIGHT_AFFECTION_PERSPECTIVES, formatFighterAffection
+} from "../../utils/FightAffectionDisplayUtils";
+import { Constants } from "../../../../Lib/src/constants/Constants";
+
+function choiceWarnings(data: ReactionCollectorBigEventData, lng: Language): string {
+	const { warnings } = data;
+	const effects = [
+		data.choicesMasked && i18n.t("models:alterations.effects.masksChoices", { lng }),
+		warnings?.randomChoice && i18n.t("models:alterations.effects.randomBigEventChoiceChance", { lng }),
+		warnings?.randomDestination && i18n.t("commands:report.status.destination", { lng }),
+		warnings?.fleesFight && i18n.t("commands:report.status.flee", { lng }),
+		warnings?.fight && i18n.t("commands:report.status.fight", {
+			lng, effect: formatFighterAffection(warnings.fight, FIGHT_AFFECTION_PERSPECTIVES.SELF, lng)
+		})
+	];
+	return StringUtils.joinLines(effects.map(effect => effect && i18n.t("commands:report.status.decision", {
+		lng, effect
+	})));
+}
 
 async function getPacket(interaction: CrowniclesInteraction): Promise<CommandReportPacketReq> {
 	await interaction.deferReply();
@@ -57,9 +85,8 @@ export async function createBigEventCollector(context: PacketContext, packet: Re
 
 	const rows = [new ActionRowBuilder<ButtonBuilder>()];
 	const introKey = data.introVariant ? `introVariants.${data.introVariant}` : "text";
-	let eventText = `${i18n.t(`events:${data.eventId}.${introKey}`, {
-		lng
-	})}\n\n`;
+	const intro = i18n.t(`events:${data.eventId}.${introKey}`, { lng });
+	const choices: string[] = [];
 	for (const possibility of reactions) {
 		if (possibility.name !== ReportConstants.END_POSSIBILITY_ID) {
 			const emoji = CrowniclesIcons.events[data.eventId.toString()][possibility.name] as string;
@@ -74,16 +101,21 @@ export async function createBigEventCollector(context: PacketContext, packet: Re
 			const reactionText = `${emoji} ${getChoiceLabel(i18n.t(`events:${data.eventId}.possibilities.${possibility.name}.text`, {
 				lng
 			}), data.choicesMasked, lng)}`;
-			eventText += `${reactionText}\n`;
+			choices.push(reactionText);
 		}
 	}
 
+	const content = i18n.t("commands:report.doEvent", {
+		lng,
+		event: StringUtils.joinParagraphs([
+			intro,
+			choiceWarnings(data, lng),
+			StringUtils.joinLines(choices)
+		]),
+		pseudo: await DisplayUtils.getEscapedUsername(context.keycloakId!, lng)
+	});
 	const msgOptions = {
-		content: i18n.t("commands:report.doEvent", {
-			lng,
-			event: eventText,
-			pseudo: await DisplayUtils.getEscapedUsername(context.keycloakId!, lng)
-		}),
+		...content.length > Constants.DM.MAX_MESSAGE_LENGTH_ALLOWED ? { embeds: [new CrowniclesEmbed().setDescription(content)] } : { content },
 		components: rows
 	};
 
@@ -268,6 +300,35 @@ function formatReportResult(packet: ReportResultValues, lng: Language): string {
 		.join("");
 }
 
+type EventResult = CommandReportBigEventResultRes | CommandReportBigEventFightResultRes;
+
+function resultStatus(packet: EventResult, lng: Language): string {
+	if (packet.affectionNotice) {
+		return formatAffectionNotice(packet.affectionNotice, lng);
+	}
+	const { effect } = packet;
+	if (!effect || effect.name === Effect.OCCUPIED.id || !Effect.getById(effect.name)?.isActivity()) {
+		return "";
+	}
+	return formatActivityPause(effect.name, Date.now() + minutesToMilliseconds(asMinutes(effect.time)), lng);
+}
+
+async function sendEventResult(interaction: CrowniclesInteraction, packet: EventResult, content: string, context: PacketContext): Promise<void> {
+	const lng = interaction.userLanguage;
+	const status = resultStatus(packet, lng);
+	const sheet = packet.affectionNotice?.sheet;
+	const options = {
+		content,
+		...status ? { embeds: [new CrowniclesEmbed().setDescription(status)] } : {},
+		...sheet ? { components: [remediesRow(lng)] } : {}
+	};
+	const click = "won" in packet ? null : MessagesUtils.getButtonClick(context);
+	const message = click ? await click.editReply(options) : await interaction.channel.send(options);
+	if (message && sheet) {
+		collectRemedies(message, sheet, interaction.user.id, lng);
+	}
+}
+
 function formatFightResult(packet: CommandReportBigEventFightResultRes, lng: Language, pseudo: string): string {
 	return StringUtils.joinLines([
 		packet.fledAffectionId && i18n.t("commands:report.fledFight", {
@@ -280,7 +341,7 @@ function formatFightResult(packet: CommandReportBigEventFightResultRes, lng: Lan
 			result: formatReportResult(packet, lng),
 			event: i18n.t(`events:${packet.eventId}.possibilities.${packet.possibilityId}.fights.${packet.outcomeId}.${packet.won ? "won" : "lost"}`, { lng }),
 			emoji: CrowniclesIcons.monsters[packet.monsterId],
-			alte: packet.effect && packet.effect.name !== Effect.OCCUPIED.id ? CrowniclesIcons.effects[packet.effect.name] : ""
+			alte: ""
 		})
 	]);
 }
@@ -298,7 +359,7 @@ export async function reportFightResult(packet: CommandReportBigEventFightResult
 	}
 	const lng = interaction.userLanguage;
 	const pseudo = await DisplayUtils.getEscapedUsername(context.keycloakId, lng);
-	await interaction.channel.send({ content: formatFightResult(packet, lng, pseudo) });
+	await sendEventResult(interaction, packet, formatFightResult(packet, lng, pseudo), context);
 }
 
 /**
@@ -322,18 +383,11 @@ export async function reportResult(packet: CommandReportBigEventResultRes, conte
 			emoji: packet.possibilityId === ReportConstants.END_POSSIBILITY_ID
 				? CrowniclesIcons.events[packet.eventId].end[packet.outcomeId]
 				: CrowniclesIcons.events[packet.eventId][packet.possibilityId] as string,
-			alte: packet.effect && packet.effect.name !== Effect.OCCUPIED.id ? CrowniclesIcons.effects[packet.effect.name] : ""
+			alte: ""
 		})
 	]);
 
-	const buttonClick = MessagesUtils.getButtonClick(context);
-
-	if (buttonClick) {
-		await buttonClick.editReply({ content });
-	}
-	else {
-		await interaction.channel.send({ content });
-	}
+	await sendEventResult(interaction, packet, content, context);
 }
 
 /**

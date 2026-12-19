@@ -870,7 +870,7 @@ describe("ReactionCollector creation packets", () => {
 
 describe("ReactionCollector creation packets of masked choices", () => {
 	it.each([
-		["BigEvent", (): ReactionCollector => new ReactionCollectorBigEvent(8, [], undefined, true)],
+		["BigEvent", (): ReactionCollector => new ReactionCollectorBigEvent(8, [], undefined, { choicesMasked: true })],
 		["Witch", (): ReactionCollector => new ReactionCollectorWitch([], true)],
 		["GobletsGame", (): ReactionCollector => new ReactionCollectorGobletsGame(true)],
 		["Lottery", (): ReactionCollector => new ReactionCollectorLottery(true)],

@@ -111,14 +111,14 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 		affection: {
 			id: "tired", endTime: Date.now() + 4 * 60 * 60_000
 		}
-	}, ["Hero, vous vous levez", "les paupières lourdes", "**Fatigué**, encore"]],
+	}, ["Hero, vous vous levez", "les paupières lourdes", "**Fatigué** · Fin <t:"]],
 	["CommandReportWakeUpRefusedRes", {}, ["Vous ne dormez plus"]],
 	["CommandReportSetOffRes", {
 		healthLost: 30,
 		affection: {
 			id: "slow", endTime: Date.now() + 40 * 60_000
 		}
-	}, ["Hero, vous repartez", "Vie perdue : **30**", "**Lent**, encore"]],
+	}, ["Hero, vous repartez", "Vie perdue : **30**", "**Lent** · Fin <t:"]],
 	["CommandReportSetOffRefusedRes", {
 		reason: "notEnoughHealth",
 		cost: {
@@ -220,6 +220,63 @@ async function renderAnswer(name: ReportPacketName, payload: object): Promise<Re
 }
 
 describe("report answers", () => {
+	it("places the actual fusion and its consequences in the journal, not a separate message", async () => {
+		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
+			...BIG_EVENT_RESULT,
+			affectionNotice: {
+				previousAffectionId: "hurt",
+				canContinueTravel: true,
+				sheet: {
+					affectionId: "infectedWound", endTime: Date.now() + 3600000, effects: ["healingMultiplier"], remedies: []
+				}
+			}
+		}));
+		expect(text).toContain("Journal de Hero");
+		expect(text).toContain("Blessé →");
+		expect(text).toContain("**Plaie infectée**");
+		expect(text).toContain("Vos soins sont réduits.");
+		expect(text).toContain("Voir les remèdes");
+	});
+
+	it("only shows the new delay for a prolongation", async () => {
+		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
+			...BIG_EVENT_RESULT,
+			affectionNotice: {
+				previousAffectionId: "sick",
+				sheet: {
+					affectionId: "sick", endTime: Date.now() + 3600000, effects: ["healingMultiplier"], remedies: []
+				}
+			}
+		}));
+		expect(text).toContain("Durée prolongée");
+		expect(text).toContain("**Malade**");
+		expect(text).not.toContain("Vos soins sont réduits.");
+	});
+
+	it("distinguishes a pause in travel from an affection", async () => {
+		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
+			...BIG_EVENT_RESULT, effect: { name: "sleeping", time: 180 }
+		}));
+		expect(text).toContain("Endormi");
+		expect(text).toMatch(/Reprise du voyage : <t:\d+:R>/u);
+		expect(text).not.toContain("Voir les remèdes");
+	});
+
+	it("keeps health recovered and the new affection in the wake-up response", async () => {
+		const text = renderedText(await renderAnswer("CommandReportWakeUpRes", {
+			affection: { id: "tired", endTime: Date.now() + 3600000 },
+			recovery: { healthRecovered: 12 },
+			affectionNotice: {
+				sheet: {
+					affectionId: "tired", endTime: Date.now() + 3600000, effects: [], remedies: []
+				}
+			}
+		}));
+		expect(text).toContain("Vie récupérée : **12**");
+		expect(text.match(/Fatigué/gu)).toHaveLength(1);
+		expect(text).toContain("Voir les remèdes");
+	});
+
 	it.each(ANSWERS)("%s %o displays its outcome", async (name, payload, expectedTexts) => {
 		const text = renderedText(await renderAnswer(name, payload));
 

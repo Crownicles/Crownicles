@@ -193,6 +193,10 @@ describe("witch small event", () => {
 
 	it("applies the effect of the ingredient and its missions, and tells the sheet of the affection that fell", async () => {
 		const player = createTestPlayer();
+		Object.assign(player, {
+			isDead: () => false,
+			getActivity: () => Effect.NO_EFFECT
+		});
 		player.getAffection.mockReturnValue(Effect.DRUNK);
 		mockDraws(WitchActionOutcomeType.EFFECT);
 

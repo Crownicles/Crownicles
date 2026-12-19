@@ -83,7 +83,9 @@ import { EnchantmentUtils } from "../../../utils/EnchantmentUtils";
 import {
 	EditValueParameters, HealthChange, HealthEditValueParameters, MissionHealthParameter
 } from "../EditValueParameters";
-import { tellFallenAffection } from "../../../alterations/AffectionSheet";
+import {
+	snapshotAffection, tellFallenAffection
+} from "../../../alterations/AffectionSheet";
 import {
 	AffectionOfHealthChange, applyAffectionToHealthChange
 } from "../../../alterations/AffectionHealth";
@@ -270,6 +272,10 @@ export class Player extends Model {
 	declare effectId: string;
 
 	declare effectEndDate: Date;
+
+	declare activityEndPending: boolean;
+
+	declare affectionEndPending: boolean;
 
 	declare effectDuration: number;
 
@@ -1566,8 +1572,9 @@ export class Player extends Model {
 				Date.now()
 			);
 		}
+		const previous = snapshotAffection(this);
 		await TravelTime.applyEffect(this, Effect.CONFOUNDED, 0, new Date(), NumberChangeReason.PVE_ISLAND);
-		await tellFallenAffection(this, Effect.CONFOUNDED, response);
+		await tellFallenAffection(this, Effect.CONFOUNDED, response, previous);
 		await PlayerSmallEvents.removeSmallEventsOfPlayer(this.id);
 		return true;
 	}
@@ -2480,6 +2487,16 @@ export function initModel(sequelize: Sequelize): void {
 		effectEndDate: {
 			type: DataTypes.DATE,
 			defaultValue: new Date()
+		},
+		activityEndPending: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false
+		},
+		affectionEndPending: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false
 		},
 		effectDuration: {
 			type: DataTypes.INTEGER,

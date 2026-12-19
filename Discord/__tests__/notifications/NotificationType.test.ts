@@ -4,6 +4,7 @@ import {
 import { NotificationsTypes } from "../../src/notifications/NotificationType";
 import { NotificationSendTypeEnum } from "../../src/notifications/NotificationSendType";
 import NotificationsConfiguration from "../../src/database/discord/models/NotificationsConfiguration";
+import { DiscordConstants } from "../../src/DiscordConstants";
 
 function configurationOfEveryType(): NotificationsConfiguration {
 	return Object.fromEntries(NotificationsTypes.ALL.flatMap(type => [
@@ -14,6 +15,10 @@ function configurationOfEveryType(): NotificationsConfiguration {
 }
 
 describe("notification types", () => {
+	it("leaves room for the back option in the notification selector", () => {
+		expect(NotificationsTypes.ALL.length + 1).toBeLessThanOrEqual(DiscordConstants.MAX_SELECT_MENU_OPTIONS);
+	});
+
 	it.each(NotificationsTypes.ALL.map(type => [type.customId, type] as const))("%s reads and changes only its own settings", (_customId, type) => {
 		const configuration = configurationOfEveryType();
 		type.toggleCallback(configuration);

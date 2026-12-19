@@ -24,6 +24,7 @@
   "topWeekAnnouncementNoWinner": "{emote:announcements.trophy} **Le classifiche di questa settimana sono ora complete! Purtroppo questa settimana non ci sono partecipanti e quindi non ci sono vincitori **.",
   "totalUsersCount": "**Numero totale di utilizzatori : `{{count}}`**",
   "notificationTitle": "Notifica",
+  "notificationAlterationsEnded": "Fine naturale: **{{alterations}}**.",
   "notificationFooter": "Si riceve questo messaggio perché le notifiche sono abilitate. Per modificare questa impostazione, utilizzare il comando /notifiche",
   "notificationsNoChannelAccess": "{emote:messages.refuse} Sembra che il bot non abbia più accesso alla stanza delle notifiche. Le notifiche saranno ora inviate come messaggi privati. Per cambiare la modalità di notifica, eseguire il comando {command:notifications}.",
   "notificationReachDestination": "Avete raggiunto **{{destination}}** !",

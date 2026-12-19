@@ -158,8 +158,8 @@ describe("« Se soigner » in the city", () => {
 		addAffectionSection(container, packetOf({ affectionSheet: sheet(REMEDY_SOURCES.CITY_INN) }).data.data as ReactionCollectorCityData, LANGUAGE.FRENCH);
 		const text = rendered([container]);
 
-		expect(text).toContain("**Blessé**, encore");
-		expect(text).toContain("Remèdes : 🛏️ Lit");
+		expect(text).toContain("**Blessé** · Fin <t:");
+		expect(text).toContain("**Lit** : à l'auberge de cette ville");
 		expect(text).toContain(ReportCityMenuIds.HEAL_MENU);
 	});
 

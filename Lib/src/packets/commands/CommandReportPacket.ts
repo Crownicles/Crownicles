@@ -20,6 +20,8 @@ import { PetFood } from "../../types/PetFood";
 import { MaterialQuantity } from "../../types/MaterialQuantity";
 import { ApartmentLocationRef } from "../../types/ApartmentLocation";
 import { AffectionSheet } from "../../types/AffectionSheet";
+import type { PlayerAffectionFallenPacket } from "../events/PlayerAffectionFallenPacket";
+import type { PlayerAlterationEndedPacket } from "../events/PlayerAlterationEndedPacket";
 import {
 	FinalPveBossId, PveBossLeaderboardEntry, PveBossPersonalRecord
 } from "../../types/PveBossRecord";
@@ -158,6 +160,10 @@ export class CommandReportWakeUpPacketReq extends CrowniclesPacket {}
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportWakeUpRes extends CrowniclesPacket {
+	recovery?: Pick<PlayerAlterationEndedPacket, "healthRecovered" | "healthAffectionShare">;
+
+	affectionNotice?: PlayerAffectionFallenPacket;
+
 	// The affection of the player once awake: the tiredness, or what it fused into
 	affection!: TimedAffectionData;
 }
@@ -177,6 +183,8 @@ export class CommandReportSetOffPacketReq extends CrowniclesPacket {}
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportSetOffRes extends CrowniclesPacket {
+	affectionNotice?: PlayerAffectionFallenPacket;
+
 	healthLost!: number;
 
 	// The affection of the player once on the road: the slowness, or what it fused into
@@ -253,6 +261,8 @@ export class CommandReportChooseDestinationRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventResultRes extends CrowniclesPacket {
+	affectionNotice?: PlayerAffectionFallenPacket;
+
 	eventId!: number;
 
 	possibilityId!: string;
@@ -307,6 +317,8 @@ export class CommandReportBigEventResultRes extends CrowniclesPacket {
  */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventFightResultRes extends CrowniclesPacket {
+	affectionNotice?: PlayerAffectionFallenPacket;
+
 	eventId!: number;
 
 	possibilityId!: string;
