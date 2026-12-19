@@ -77,6 +77,8 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 	 */
 	affectionSheet?: AffectionSheet;
 
+	doctorPrice?: number;
+
 	/**
 	 * The affection refusing the purchases at the notary, and why. Paying a debt or claiming a rent stay possible
 	 */
@@ -513,6 +515,14 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 	};
 }
 
+export type NotaryDebtData = NonNullable<ReactionCollectorCityData["notaryDebt"]>;
+
+export function getNotaryRepayment({
+	debt, money
+}: NotaryDebtData): number {
+	return Math.min(debt, money);
+}
+
 export type EnchanterCityData = NonNullable<ReactionCollectorCityData["enchanter"]>;
 
 export type UpgradeStationData = NonNullable<NonNullable<ReactionCollectorCityData["home"]["owned"]>["upgradeStation"]>;
@@ -656,11 +666,14 @@ export class ReactionCollectorApartmentClaimRentReaction extends ReactionCollect
 /** Reaction for repaying the debt owed at the notary with the money carried, as much as it covers */
 export class ReactionCollectorNotaryRepayDebtReaction extends ReactionCollectorReaction {}
 
+export class ReactionCollectorDoctorReaction extends ReactionCollectorReaction {}
+
 /**
  * Union type for all city reactions
  */
 type CityReaction =
 	| ReactionCollectorExitCityReaction
+	| ReactionCollectorDoctorReaction
 	| ReactionCollectorRefuseReaction
 	| ReactionCollectorInnMealReaction
 	| ReactionCollectorInnRoomReaction
@@ -994,6 +1007,7 @@ export class ReactionCollectorCity extends ReactionCollector {
 			: [
 				this.buildReaction(ReactionCollectorExitCityReaction, {}),
 				this.buildReaction(ReactionCollectorRefuseReaction, {}),
+				...this.data.doctorPrice && !this.data.notaryDebt ? [this.buildReaction(ReactionCollectorDoctorReaction, {})] : [],
 				...this.buildInnReactions(),
 				...this.buildEnchanterReactions(),
 				...this.buildShopReactions(),

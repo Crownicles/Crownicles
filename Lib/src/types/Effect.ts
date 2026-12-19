@@ -621,6 +621,13 @@ export class Effect {
 		return this.definition.partialCures?.[remedy] ?? null;
 	}
 
+	/** Health potions ease wounds, burns and illness, including their part in a fusion. */
+	canBeEasedByHealthPotion(): boolean {
+		return this.isCuredBy(COOKED_REMEDIES.CRYSTAL_OINTMENT)
+			|| this.isCuredBy(COOKED_REMEDIES.POULTICE)
+			|| this.isCuredBy(COOKED_REMEDIES.HERBAL_TEA);
+	}
+
 	/**
 	 * How the equipped weapon softens the affection, null when its enchantment does not
 	 * @param weaponEnchantmentId - The enchantment of the equipped weapon at the moment the effect applies

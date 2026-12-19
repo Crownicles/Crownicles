@@ -80,6 +80,21 @@
   "targetLevelTooLow": "¡Este jugador debe ser **nivel {{level, number}}** para que puedas usar este comando!",
   "notAuthorizedRight": "No dispone de los permisos necesarios para ejecutar este comando.",
   "notPossibleWithoutStatus": "Actualmente no necesita nuestros servicios",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} El miedo te impide iniciar un combate clasificatorio. Aún puedes aceptar un combate amistoso.",
+      "joinBoat": "{emote:effects.{{affectionId}}} El miedo te impide subir al barco de tu gremio."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} Has perdido el rumbo y no puedes subir al barco de tu gremio."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} Debes despejarte antes de cambiar de clase.",
+      "petSale": "{emote:effects.{{affectionId}}} No puedes comprar ni vender mascotas en este estado.",
+      "guildCreation": "{emote:effects.{{affectionId}}} El funcionario no te permite crear un gremio en este estado.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} El notario no te vende propiedades en este estado. Aún puedes pagar una deuda."
+    }
+  },
   "effects": {
     "notStarted": {
       "self": "¡Aún no has empezado!",

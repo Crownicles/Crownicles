@@ -23,11 +23,17 @@ async function discoveredLevelsAt(cookingLevel: number): Promise<number[]> {
 describe("RecipeDiscoveryService.discoverCookingLevelRecipes", () => {
 	beforeEach(() => {
 		vi.spyOn(PlayerCookingRecipe, "isRecipeDiscovered").mockResolvedValue(false);
-		vi.spyOn(PlayerCookingRecipe, "discoverRecipe").mockResolvedValue(undefined as never);
+		vi.spyOn(PlayerCookingRecipe, "discoverRecipe").mockResolvedValue(true);
 	});
 
 	afterEach(() => {
 		vi.restoreAllMocks();
+	});
+
+	it("teaches the moon infusion at the first grade change", async () => {
+		expect(await discoveredLevelsAt(10)).toEqual([]);
+		const learned = await RecipeDiscoveryService.discoverCookingLevelRecipes({ cookingLevel: 11 } as Player);
+		expect(learned.map(recipe => recipe.recipeId)).toEqual(["remedy_moon_infusion"]);
 	});
 
 	it("should not grant a recipe whose level only matches the raw cooking level", async () => {

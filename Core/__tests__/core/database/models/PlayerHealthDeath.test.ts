@@ -238,10 +238,14 @@ describe("Player health and death", () => {
 				health: 0
 			});
 			player.effectId = Effect.DEAD.id;
+			player.effectDuration = Effect.DEAD.timeMinutes;
+			const deathDate = Date.UTC(2026, 11, 19, 6);
+			player.effectEndDate = new Date(deathDate + player.effectDuration * 60_000);
 			const response: CrowniclesPacket[] = [];
 
 			expect(await player.killIfNeeded(response, NumberChangeReason.BIG_EVENT)).toBe(true);
 			expect(applyEffectSpy).not.toHaveBeenCalled();
+			expect(response[0]).toMatchObject({ fullRecoveryAt: Date.UTC(2026, 11, 19, 20) });
 			expect(countDeathPackets(response)).toBe(1);
 		});
 	});

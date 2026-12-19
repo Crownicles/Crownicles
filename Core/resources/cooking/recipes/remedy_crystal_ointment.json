@@ -1,11 +1,7 @@
 {
-  "level": 8,
+  "level": 2,
   "recipeType": "REMEDY_CRYSTAL_OINTMENT",
   "plants": [
-    {
-      "plantId": 9,
-      "quantity": 1
-    },
     {
       "plantId": 4,
       "quantity": 2
@@ -15,15 +11,11 @@
     {
       "materialId": 5,
       "quantity": 1
-    },
-    {
-      "materialId": 60,
-      "quantity": 1
     }
   ],
   "outputType": "potion",
   "potionId": 103,
   "discoveredByDefault": false,
-  "discoverySource": "COOKING_LEVEL",
+  "discoverySource": "PLAYER_LEVEL_MILESTONE",
   "petFood": null
 }

@@ -96,7 +96,7 @@ function getEndCallback(player: Player) {
 			}
 			await MissionsController.update(player, response, {
 				missionId: "havePotions",
-				count: countNbOfPotions(await InventorySlots.getOfPlayer(player.id)),
+				count: countNbOfPotions(await InventorySlots.getOfPlayer(player.id, true)),
 				set: true
 			});
 
@@ -116,7 +116,7 @@ export default class SellCommand {
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandSellPacketReq, context: PacketContext): Promise<void> {
-		const invSlots = await InventorySlots.getOfPlayer(player.id);
+		const invSlots = await InventorySlots.getOfPlayer(player.id, true);
 
 		let toSellItems = invSlots.filter(slot => !slot.isEquipped() && slot.itemId !== 0);
 		if (toSellItems.length === 0) {

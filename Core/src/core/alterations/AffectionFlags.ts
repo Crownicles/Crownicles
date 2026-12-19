@@ -9,6 +9,10 @@ export type AffectionFlag = {
 	[Key in keyof AffectionEffects]-?: NonNullable<AffectionEffects[Key]> extends boolean ? Key : never;
 }[keyof AffectionEffects];
 
+export function hasEatenRationDuringAffection(player: Player): boolean {
+	return (player.rationEatenAt?.valueOf() ?? Number.NEGATIVE_INFINITY) >= (player.affectionStartDate?.valueOf() ?? 0);
+}
+
 /**
  * The affection of the player, while it lasts, when it has the given flag
  * @param player

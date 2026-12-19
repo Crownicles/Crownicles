@@ -19,6 +19,8 @@ import { GuildLevelUpPacket } from "../../../Lib/src/packets/events/GuildLevelUp
 import { MissionsCompletedPacket } from "../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "../../../Lib/src/packets/events/MissionsExpiredPacket";
 import { PlayerDeathPacket } from "../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
+import { CommandRespawnPacketReq } from "../../../Lib/src/packets/commands/CommandRespawnPacket";
 import { PlayerAlterationEndedPacket } from "../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerHealthAffectedPacket } from "../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { PlayerAffectionHealthLostPacket } from "../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
@@ -47,7 +49,7 @@ import { PetConstants } from "../../../Lib/src/constants/PetConstants";
 import { PetFood } from "../../../Lib/src/types/PetFood";
 import {
 	answeredClick, clickOn, dispatch, embedsOf, ERROR_COLOR, fakeClick, fakeCommand, FakeInteraction, RenderedEmbed, RenderedMessage, setupRendering,
-	singleMessage
+	singleMessage, sentPackets, fakeUser
 } from "../mocks/DiscordRenderHarness";
 
 beforeAll(() => {
@@ -70,6 +72,13 @@ async function postedEvent(packet: CrowniclesPacket): Promise<{
 		message, embed: embedsOf(message)[0], interaction
 	};
 }
+
+describe("repayable debt", () => {
+	it("tells the credited player in the action channel", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerDebtRepayablePacket, { keycloakId: "Hero-keycloak-id" }));
+		expect(embed.description).toBe("Vous avez maintenant assez de pièces pour rembourser le notaire.");
+	});
+});
 
 describe("destination", () => {
 	it.each([
@@ -241,7 +250,7 @@ describe("alteration events", () => {
 		}));
 
 		expect(embed.description).toContain("Vous ouvrez les yeux");
-		expect(embed.description).toContain("Vos soins sont réduits.");
+		expect(embed.description).toContain("Les soins vous rendent moins de PV.");
 		expect(embed.description).not.toContain("en est venu");
 		expect(embed.description).toContain("Vie récupérée : **5**");
 		expect(embed.description).toContain("au lieu de **10**");
@@ -316,7 +325,7 @@ describe("alteration events", () => {
 		expect(embed.title).toContain("Hero | 🤢 Malade");
 		expect(embed.description).not.toContain("Malade");
 		expect(embed.description).toMatch(/\*\*Fin naturelle\*\* : <t:\d+:R>/u);
-		expect(embed.description).toContain("Vos soins sont réduits.");
+		expect(embed.description).toContain("Les soins vous rendent moins de PV.");
 		expect(embed.description).toContain("Vous pouvez continuer votre route.");
 		expect(embed.description).not.toContain("recette");
 		expect(JSON.stringify(message.payload)).toContain("Voir les remèdes");
@@ -360,10 +369,24 @@ describe("player events", () => {
 			}
 		});
 
-		await dispatch(context, makePacket(PlayerDeathPacket, {}));
+		await dispatch(context, makePacket(PlayerDeathPacket, { fullRecoveryAt: 1_800_000_000_000 }));
 
-		expect(embedsOf(singleMessage(interaction))[0].color).toBe(ERROR_COLOR);
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.color).toBe(ERROR_COLOR);
+		expect(embed.description).toContain("30%");
+		expect(embed.description).toContain("<t:1800000000:R>");
 		expect(privateMessages).toHaveLength(1);
+		expect(JSON.stringify(privateMessages)).toContain("<t:1800000000:R>");
+		const collector = interaction.collectors[0];
+		await clickOn(collector, fakeClick(fakeUser("Other"), "respawnPreview"));
+		expect(sentPackets(CommandRespawnPacketReq)).toHaveLength(0);
+		const click = fakeClick(interaction.user, "respawnPreview");
+		const defer = vi.spyOn(click, "deferReply");
+		await clickOn(collector, click);
+		expect(defer).toHaveBeenCalledWith({ flags: MessageFlags.Ephemeral });
+		expect(sentPackets(CommandRespawnPacketReq)).toMatchObject([{
+			context: { discord: { interaction: click.id } }, packet: { previewOnly: true }
+		}]);
 	});
 
 	it.each([

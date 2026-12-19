@@ -82,7 +82,7 @@ async function hasFurnace(player: Player): Promise<boolean> {
 }
 
 async function getAvailability(player: Player, potionId: number): Promise<CookedRemedyAvailability> {
-	if (holdsPotion(await InventorySlots.getOfPlayer(player.id), potionId)) {
+	if (holdsPotion(await InventorySlots.getOfPlayer(player.id, true), potionId)) {
 		return COOKED_REMEDY_AVAILABILITIES.IN_INVENTORY;
 	}
 	if (!await knowsRecipeOf(player, potionId)) {
@@ -140,5 +140,5 @@ export async function drinkRemedyUnderLock(player: Locked<Player>, heldRemedy: H
 		itemNature: potion.nature
 	}));
 	await cureAffectionUnderLock(player, potion.remedy, notice);
-	await checkDrinkPotionMissions(response, player, potion, await InventorySlots.getOfPlayer(player.id));
+	await checkDrinkPotionMissions(response, player, potion, await InventorySlots.getOfPlayer(player.id, true));
 }

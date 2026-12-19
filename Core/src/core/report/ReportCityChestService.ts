@@ -16,6 +16,7 @@ import {
 	ChestAction
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
+import { PotionDataController } from "../../data/Potion";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import {
 	HomeChestSlot, HomeChestSlots
@@ -213,6 +214,9 @@ function executeChestAction(
 	home: Home
 ): Promise<ChestError | null> {
 	const itemCategory = packet.itemCategory as ItemCategory;
+	if (packet.slot < 0) {
+		return Promise.resolve(HomeConstants.CHEST_ERRORS.INVALID);
+	}
 
 	switch (packet.action) {
 		case HomeConstants.CHEST_ACTIONS.DEPOSIT:
@@ -296,6 +300,11 @@ async function placeItemInInventory(
 	item: ItemSlotData
 ): Promise<ChestError | null> {
 	const playerInventory = await InventorySlots.getOfPlayer(player.id);
+
+	const potion = itemCategory === ItemCategory.POTION ? PotionDataController.instance.getById(item.itemId) : undefined;
+	if (potion?.isRemedy() && await InventorySlots.storeInRemedyPocket(player.id, potion)) {
+		return null;
+	}
 
 	const activeSlot = findEmptyActiveSlot(playerInventory, itemCategory);
 	if (activeSlot) {

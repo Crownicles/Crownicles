@@ -1,5 +1,23 @@
 {
   "alterations": {
+    "remedySources": {
+      "recipeFarmer": "receita à venda com o fazendeiro nas planícies",
+      "recipeGaspard": "receita à venda com Gaspard Jo durante as viagens",
+      "recipePlayerLevel": "receita aprendida no nível {{requiredProgress}} do personagem",
+      "recipeCampaign": "receita aprendida após {{requiredProgress}} missões da campanha"
+    },
+    "sheet": {
+      "healthPotion": "{emote:itemNatures.1} **Poção de cura**: −{{minutes}} min por ponto de potência, até {{percent}}% do tempo restante, mesmo com os PV no limite.",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fim natural**: {{time}}",
+      "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fim natural**: quando o próximo evento terminar",
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fim natural**: quando o próximo destino for escolhido",
+      "minimum": {
+        "eventEnd": "no mínimo {{time}}, quando o próximo evento terminar",
+        "destinationChoice": "no mínimo {{time}}, quando o próximo destino for escolhido"
+      },
+      "fullCure": "condição totalmente curada",
+      "partialCure": "cura parcial: permanece {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
     "names": {
       "sleeping": "Adormecido",
       "drunk": "Bêbado",
@@ -28,7 +46,21 @@
       "weakened": "Enfraquecido",
       "astray": "Desorientado"
     },
-    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})"
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
+    "effects": {
+      "fragile": "Você sofre mais dano.",
+      "healingMultiplier": "As curas recuperam menos PV.",
+      "maxHealthRatio": "As curas não podem elevar seus PV acima de **{{healthCap, number}}%** do máximo.",
+      "spreadHealthLossRatio": "Você perde PV aos poucos. Este efeito não pode deixar você com menos de **{{minHealth, number}} PV**.",
+      "randomDestination": "Seu próximo destino será escolhido aleatoriamente por você.",
+      "masksChoices": "Em alguns eventos, o texto das opções fica oculto. Você ainda pode usar os botões.",
+      "randomBigEventChoiceChance": "Em um grande evento, uma ação aleatória pode substituir a que você escolher.",
+      "fearful": "Você não pode iniciar um combate ranqueado nem embarcar para a ilha. Outros jogadores ainda podem atacar você.",
+      "disoriented": "Você não pode embarcar no barco da sua guilda.",
+      "hungry": "Você comerá a próxima ração destinada ao seu animal.",
+      "sluggish": "Nos eventos, sua velocidade conta como **0**.",
+      "impairedJudgement": "Você não pode mudar de classe, criar uma guilda, comprar ou vender um animal nem fazer compras no cartório."
+    }
   },
   "armors": {
     "0": "Sem escudo ou armadura",
@@ -2380,10 +2412,10 @@
     "levelUpDesc": "O grémio está agora no nível **{{level, number}}**!"
   },
   "players": {
-    "koTitle": "{{pseudo}}foste nocauteado!",
-    "koDesc": "{emote:effects.dead} Utilize o comando {command:respawn} para recomeçar a reprodução.",
-    "koDmTitle": "Olá, lutador!",
-    "koDmDesc": "Parece que ficaste inconsciente... {emote:effects.dead}\nGraças às nossas tecnologias avançadas, conseguimos alterar os acontecimentos de forma a salvar-te de uma morte agonizante! {emote:other.tada}\nInfelizmente, a operação é dispendiosa e a sua pontuação foi afetada por esta morte... \n\nPara recomeçar a jogar, visita {command:respawn}.",
+    "koTitle": "{{pseudo}}, perdeste os sentidos!",
+    "koDesc": "{emote:effects.dead} Usa {command:respawn} para partir já com **{{percent, number}}%** da tua vida.\nAo descansar, recuperas PV aos poucos. Terás toda a vida de volta {{time}}.",
+    "koDmTitle": "A tua viagem foi interrompida",
+    "koDmDesc": "{emote:effects.dead} Perdeste os sentidos. Podes retomar já a viagem com **{{percent, number}}%** da tua vida usando {command:respawn}.\n\nSe ficares no chão, recuperarás as forças aos poucos. Terás toda a vida de volta {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}desmaio",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Sente as suas forças a esvaírem-se, está no seu limite. Desmaias no chão...\n\n{emote:unitValues.lostMoney} Dinheiro perdido: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Pontos de guilda perdidos: **{{guildPointsLost, number}}**",

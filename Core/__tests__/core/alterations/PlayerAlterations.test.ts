@@ -6,6 +6,7 @@ import {
 	applyAffectionUnderLock,
 	applySpreadHealthLossUnderLock,
 	cureAffectionUnderLock,
+	easeAffectionUnderLock,
 	endAlterationUnderLock,
 	endFinishedAlterationsUnderLock,
 	onDestinationChosenUnderLock,
@@ -520,7 +521,71 @@ describe("cureAffectionUnderLock: partial cures", () => {
 	});
 });
 
+describe("health potion relief", () => {
+	it.each([
+		[Effect.HURT, 30, 30],
+		[Effect.SICK, 100, 60],
+		[Effect.INJURED, 270, 60],
+		[Effect.FEVERISH, 1, 1],
+		[Effect.INFECTED_WOUND, 10, 10],
+		[Effect.WEAKENED, 20, 20]
+	] as const)("shortens %s by power, capped at a quarter, without advancing travel or the event trigger", async (effect, power, minutesSaved) => {
+		const player = playerWith({
+			...affected(effect, -HOUR_MS, 4 * HOUR_MS, true),
+			startTravelDate: new Date(NOW - HOUR_MS),
+			affectionEndPending: true
+		});
+		const relief = await underLock(() => easeAffectionUnderLock(player, power, new Date(NOW)));
+		const endTime = NOW + 4 * HOUR_MS - minutesSaved * MINUTE_MS;
+		expect(relief).toEqual({ id: effect.id, endTime, minutesSaved, pendingTrigger: effect.minimumDurationTrigger });
+		expect(harness.row).toMatchObject({
+			affectionEndDate: new Date(endTime),
+			affectionStartDate: new Date(NOW - HOUR_MS),
+			startTravelDate: new Date(NOW - HOUR_MS),
+			affectionEndPending: true,
+			affectionLastsUntilTrigger: true
+		});
+		expect(recoveries()).toBe(0);
+	});
+
+	it.each([Effect.LOST, Effect.DRUNK, Effect.SCARED, Effect.STARVING, Effect.TIRED, Effect.FREEZING, Effect.SLOW])("does not shorten $id", async effect => {
+		const player = playerWith(affected(effect, -HOUR_MS, HOUR_MS));
+		expect(await underLock(() => easeAffectionUnderLock(player, 100, new Date(NOW)))).toBeUndefined();
+		expect(player.save).not.toHaveBeenCalled();
+	});
+
+	it.each([-1, 0, 4 * MINUTE_MS - 1])("cannot bypass the last trigger or round above the cap (%i ms)", async remaining => {
+		const player = playerWith(affected(Effect.HURT, -HOUR_MS, remaining, true));
+		expect(await underLock(() => easeAffectionUnderLock(player, 100, new Date(NOW)))).toBeUndefined();
+		expect(player.save).not.toHaveBeenCalled();
+	});
+
+	it("does not turn the time removed from a burn into immediate damage", async () => {
+		const player = playerWith({ ...affected(Effect.BURNING, -10 * MINUTE_MS, 10 * MINUTE_MS), health: 40 });
+		await underLock(() => applySpreadHealthLossUnderLock(player, [], new Date(NOW)));
+		const health = player.getHealth();
+		expect(await underLock(() => easeAffectionUnderLock(player, 100, new Date(NOW)))).toMatchObject({ minutesSaved: 2 });
+		await underLock(() => applySpreadHealthLossUnderLock(harness.caller(), [], new Date(NOW)));
+		expect(harness.row.health).toBe(health);
+	});
+});
+
 describe("applySpreadHealthLossUnderLock", () => {
+	it.each([true, false])("charges elapsed burn damage exactly once when cured (prior report: %s)", async priorReport => {
+		const player = playerWith({
+			...affected(Effect.BURNING, -15 * MINUTE_MS, 10 * MINUTE_MS),
+			health: 40
+		});
+		const response: CrowniclesPacket[] = [];
+		if (priorReport) {
+			await underLock(() => applySpreadHealthLossUnderLock(player, response, new Date(NOW)));
+		}
+		await underLock(() => cureAffectionUnderLock(player, COOKED_REMEDIES.POULTICE, notice(response)));
+		const due = Math.floor(Math.round(player.getMaxHealth() * 0.1) * 0.6);
+		expect(harness.row).toMatchObject({ health: 40 - due, affectionId: Effect.NO_EFFECT.id });
+		expect(response.filter(packet => packet instanceof PlayerAffectionHealthLostPacket)).toMatchObject([{ healthLost: due }]);
+	});
+
 	it("loses the share of the total loss due by now", async () => {
 		const player = playerWith({
 			health: 40,

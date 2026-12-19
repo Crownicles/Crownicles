@@ -232,24 +232,6 @@ export abstract class NotificationsTypes {
 		}
 	};
 
-	static RECOVERED: NotificationType = {
-		emote: CrowniclesIcons.notifications.types.recovered,
-		customId: "recovered",
-		i18nKey: "commands:notifications.types.recovered",
-		value: notificationsConfiguration => ({
-			enabled: notificationsConfiguration.recoveredEnabled,
-			sendType: notificationsConfiguration.recoveredSendType,
-			channelId: notificationsConfiguration.recoveredChannelId
-		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.recoveredEnabled = !notificationsConfiguration.recoveredEnabled;
-		},
-		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
-			notificationsConfiguration.recoveredSendType = sendType;
-			notificationsConfiguration.recoveredChannelId = channelId;
-		}
-	};
-
 	static ALTERATIONS_ENDED: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.alterationsEnded,
 		customId: "alterationsEnded",
@@ -281,7 +263,6 @@ export abstract class NotificationsTypes {
 		NotificationsTypes.GARDEN_PLANT_READY,
 		NotificationsTypes.GARDEN_ALL_PLANTS_READY,
 		NotificationsTypes.ROYAL_LETTER,
-		NotificationsTypes.RECOVERED,
 		NotificationsTypes.ALTERATIONS_ENDED
 	];
 }

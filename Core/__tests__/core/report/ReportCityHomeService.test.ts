@@ -652,13 +652,13 @@ describe("handleHomeBedReaction", () => {
 		vi.useFakeTimers({ toFake: ["Date"] });
 		vi.setSystemTime(new Date("2026-11-21T12:00:00Z"));
 		const player = makeHandlerPlayer(0);
-		const lastUse = Date.now() - HomeConstants.BED_COOLDOWN_MS + 1;
+		const lastUse = Date.parse("2026-11-21T04:00:00.001Z");
 		player.lastBedUsedAt = new Date(lastUse);
 		lockRows(player);
 		const response: CrowniclesPacket[] = [];
 
 		await handleHomeBedReaction(asPlayer(player), bedData, response);
-		player.lastBedUsedAt = new Date(Date.now() - HomeConstants.BED_COOLDOWN_MS);
+		player.lastBedUsedAt = new Date("2026-11-21T04:00:00.000Z");
 		await handleHomeBedReaction(asPlayer(player), bedData, response);
 		vi.useRealTimers();
 

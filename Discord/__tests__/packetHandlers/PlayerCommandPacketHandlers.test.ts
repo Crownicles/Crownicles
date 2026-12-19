@@ -23,6 +23,7 @@ import { CommandDrinkPacketRes } from "../../../Lib/src/packets/commands/Command
 import { CommandRarityPacketRes } from "../../../Lib/src/packets/commands/CommandRarityPacket";
 import { CommandBlessingPacketRes } from "../../../Lib/src/packets/commands/CommandBlessingPacket";
 import { ItemNature } from "../../../Lib/src/constants/ItemConstants";
+import { asMinutes } from "../../../Lib/src/utils/TimeUtils";
 import { BlessingType } from "../../../Lib/src/constants/BlessingConstants";
 import {
 	dispatch, embedsOf, ERROR_COLOR, fakeCommand, setupRendering, RenderedEmbed, singleMessage
@@ -79,6 +80,20 @@ describe("daily bonus packets", () => {
 });
 
 describe("drink packets", () => {
+	it("shows a shorter injury even when no HP can be restored", async () => {
+		const endTime = Date.now() + 3_600_000;
+		const embed = await renderEmbed(makePacket(CommandDrinkPacketRes, {
+			value: 0,
+			itemNature: ItemNature.HEALTH,
+			relief: { id: "injured", endTime, minutesSaved: asMinutes(30), pendingTrigger: "eventEnd" }
+		}));
+		expect(embed.description).toMatch(/Durée réduite de \*\*30\smin/u);
+		expect(embed.description).toContain("Gravement blessé");
+		expect(embed.description).toContain(`<t:${Math.floor(endTime / 1000)}:R>`);
+		expect(embed.description).toContain("prochain événement");
+		expect(embed.description).not.toContain("pas très efficace");
+	});
+
 	it("displays the effect of the potion", async () => {
 		const embed = await renderEmbed(makePacket(CommandDrinkPacketRes, {
 			value: 30,

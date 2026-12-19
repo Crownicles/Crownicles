@@ -15,6 +15,10 @@ export const REMEDY_SOURCES = {
 
 	// A cooked remedy whose recipe the player does not know yet
 	RECIPE_UNKNOWN: "recipeUnknown",
+	RECIPE_FARMER: "recipeFarmer",
+	RECIPE_GASPARD: "recipeGaspard",
+	RECIPE_PLAYER_LEVEL: "recipePlayerLevel",
+	RECIPE_CAMPAIGN: "recipeCampaign",
 
 	// A cooked remedy whose recipe the player learns on reaching a cooking level
 	RECIPE_AT_COOKING_LEVEL: "recipeAtCookingLevel",

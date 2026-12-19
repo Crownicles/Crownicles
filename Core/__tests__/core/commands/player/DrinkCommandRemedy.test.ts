@@ -4,7 +4,7 @@ import {
 import DrinkCommand from "../../../../src/commands/player/DrinkCommand";
 import { InventorySlots } from "../../../../src/core/database/game/models/InventorySlot";
 import {
-	consumePotion, toItemWithDetails
+	consumePotion, drinkHealthPotion, toItemWithDetails
 } from "../../../../src/core/utils/ItemUtils";
 import { runUnderAlterationsLock } from "../../../../src/core/alterations/PlayerAlterations";
 import { drinkRemedyUnderLock } from "../../../../src/core/alterations/CookedRemedies";
@@ -29,6 +29,7 @@ vi.mock("../../../../src/core/utils/CommandUtils", () => ({
 	}
 }));
 vi.mock("../../../../src/core/database/game/models/InventorySlot");
+vi.mock("../../../../src/core/database/game/models/PlayerCookingRecipe");
 vi.mock("../../../../src/core/utils/ItemUtils");
 vi.mock("../../../../src/core/utils/BlockingUtils");
 vi.mock("../../../../src/core/alterations/PlayerAlterations", () => ({
@@ -117,14 +118,13 @@ describe("DrinkCommand, once a potion is chosen", () => {
 		expect(player.drinkPotion).not.toHaveBeenCalled();
 	});
 
-	it("never cures an affection with an ordinary potion", async () => {
+	it("passes the selected slot to the atomic health potion flow, not the full cure", async () => {
 		const healthPotion = PotionDataController.instance.getById(1) as Potion;
 
 		await chooseTheOnlyPotion(healthPotion);
 
-		expect(consumePotion).toHaveBeenCalledWith(expect.any(Array), healthPotion, player, undefined);
-		expect(player.drinkPotion).toHaveBeenCalledWith(POTION_SLOT);
-		expect(runUnderAlterationsLock).not.toHaveBeenCalled();
+		expect(drinkHealthPotion).toHaveBeenCalledWith(expect.any(Array), healthPotion, player, POTION_SLOT);
+		expect(player.drinkPotion).not.toHaveBeenCalled();
 		expect(drinkRemedyUnderLock).not.toHaveBeenCalled();
 	});
 });

@@ -116,6 +116,7 @@ const MINUTE = 60_000;
 
 interface ExplorerRow {
 	id: number;
+	petId?: number;
 	keycloakId: string;
 	mapLinkId: number;
 	nextEvent: number | null;
@@ -351,6 +352,7 @@ describe("doRandomBigEvent", () => {
 				end: { outcomes: { 1: {} } }
 			});
 			const lockedPet = { id: 7 };
+			lockedRow.petId = lockedPet.id;
 			vi.mocked(getAvailablePetEntity).mockResolvedValue({ id: 7 } as PetEntity);
 			vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedRow, {}, lockedPet] as never));
 			await startBigEvent(petEvent);
@@ -363,6 +365,19 @@ describe("doRandomBigEvent", () => {
 				expect.any(Function)
 			);
 			expect(applyPossibilityOutcome).toHaveBeenCalledWith(expect.objectContaining({ pet: lockedPet }), lockedRow, context, response);
+		});
+
+		it("does not reward a pet transferred between the draw and the lock", async () => {
+			vi.spyOn(CrowniclesLogger, "warn").mockReturnValue(undefined);
+			vi.spyOn(Players, "getById").mockResolvedValue(asPlayer(lockedRow));
+			lockedRow.petId = 8;
+			vi.mocked(getAvailablePetEntity).mockResolvedValue({ id: 7 } as PetEntity);
+			vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedRow, {}, { id: 7 }] as never));
+			await startBigEvent(bigEvent(5, { north: { outcomes: { a: { petLove: 3 } } } }));
+			await choose("north");
+			expect(applyPossibilityOutcome).not.toHaveBeenCalled();
+			expect(rememberWornEquipmentBillUnderLock).not.toHaveBeenCalled();
+			expect(chooseDestination).toHaveBeenCalledOnce();
 		});
 
 		it("should log the intro variant the outcome leaves with it, for the next time the player gets the event", async () => {
@@ -415,7 +430,8 @@ describe("doRandomBigEvent", () => {
 			await choose(null);
 
 			expect(readerEvent.getTraces).toHaveBeenCalledWith(row);
-			expect(getValidOutcomesForPlayer).toHaveBeenLastCalledWith(outcomes, row, traces);
+			expect(getValidOutcomesForPlayer).toHaveBeenCalledWith(outcomes, row, traces);
+			expect(getValidOutcomesForPlayer).toHaveBeenLastCalledWith(expect.any(Object), lockedRow, traces);
 		});
 
 		it("should remember the bill of the equipment worn under the lock, before the outcome changes it", async () => {

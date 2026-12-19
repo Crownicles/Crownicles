@@ -289,7 +289,7 @@ function buildCitySubMenus(params: HomeMenuParams): Map<string, CrowniclesNested
 	const menus = new Map<string, CrowniclesNestedMenu>();
 	const cityData = params.packet.data.data as ReactionCollectorCityData;
 
-	if (cityData.affectionSheet) {
+	if (cityData.affectionSheet || cityData.doctorPrice) {
 		menus.set(ReportCityMenuIds.HEAL_MENU, getHealMenu(params));
 	}
 

@@ -8,7 +8,9 @@ import {
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { CommandPetFeedRationEatenOutcome } from "../../../../Lib/src/packets/commands/CommandPetFeedPacket";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
-import { hasAffectionFlag } from "./AffectionFlags";
+import {
+	hasAffectionFlag, hasEatenRationDuringAffection
+} from "./AffectionFlags";
 import {
 	AlterationNotice, applyAffectionUnderLock, cureAffectionUnderLock
 } from "./PlayerAlterations";
@@ -29,13 +31,6 @@ export type RationEaten = {
 type DatedNotice = AlterationNotice & { date: Date };
 
 type RationEffect = (player: Locked<Player>, notice: DatedNotice) => Promise<RationEaten>;
-
-/**
- * Whether the character already ate a ration during their current hunger
- */
-function hasEatenRationDuringAffection(player: Player): boolean {
-	return (player.rationEatenAt?.valueOf() ?? Number.NEGATIVE_INFINITY) >= (player.affectionStartDate?.valueOf() ?? 0);
-}
 
 /**
  * Whether the hungry character eats the ration meant for their pet: only the first ration of this hunger, they hold

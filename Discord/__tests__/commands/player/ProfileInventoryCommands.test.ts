@@ -236,10 +236,31 @@ describe("profile", () => {
 		}));
 		const other = await renderProfile(profileData({ affection }));
 
-		expect(fieldValue(own.embed, "Affection")).toContain("Vous perdez davantage de vie.");
+		expect(fieldValue(own.embed, "Affection")).toContain("Vous subissez plus de dégâts.");
 		expect(fieldValue(own.embed, "Affection")).toContain("**Lit** :");
 		expect(fieldValue(other.embed, "Affection")).toContain("**Blessé** · Fin <t:");
 		expect(fieldValue(other.embed, "Affection")).not.toContain("**Lit**");
+	});
+
+	it("keeps long inherited effects and partial cures within the profile field limit", async () => {
+		const { embed } = await renderProfile(profileData({
+			affection: { id: "infectedWound", timeLeft: 60_000 },
+			affectionSheet: {
+				affectionId: "infectedWound",
+				inheritedFrom: ["weakened", "injured", "hypothermia"],
+				effects: ["fragile", "healingMultiplier", "maxHealthRatio", "spreadHealthLossRatio", "hungry"],
+				endTime: Date.now() + 60_000,
+				pendingTrigger: "eventEnd",
+				remedies: [
+					{ remedy: "bed", source: "cityInn", availableAt: Date.now() + 60_000 },
+					{ remedy: "poultice", source: "recipeKnownWithoutFurnace" },
+					{ remedy: "herbalTea", source: "recipeKnownWithoutFurnace" },
+					{ remedy: "guildBonus", source: "guildBonus" }
+				]
+			}
+		}));
+		expect(embed.fields?.every(field => field.value.length <= 1024)).toBe(true);
+		expect(embed.fields?.some(field => field.value.includes("soin partiel"))).toBe(true);
 	});
 
 	it("reacts with each badge of the player", async () => {
@@ -265,6 +286,7 @@ function inventoryData(overrides: Partial<InventoryData> = {}): InventoryData {
 		weapon: mainItem(ItemCategory.WEAPON, 0),
 		armor: mainItem(ItemCategory.ARMOR, 0),
 		potion: supportItem(ItemCategory.POTION, 0),
+		pendingDoses: 0,
 		object: supportItem(ItemCategory.OBJECT, 0),
 		backupWeapons: [],
 		backupArmors: [],
@@ -299,9 +321,21 @@ describe("inventory", () => {
 		const message = singleMessage(interaction);
 		const [embed] = embedsOf(message);
 		expect(embed.title).toBe("Inventaire de Hero");
-		expect(embed.fields).toHaveLength(5);
-		expect(embed.fields?.[4].value).toContain("Aucun artefact");
+		expect(embed.fields?.[4].name).toContain("Poche réservée");
+		expect(embed.fields?.[4].value).toContain("Emplacement vide");
+		expect(embed.fields?.[5].value).toContain("Aucun artefact");
 		expect(componentsOf(message).map(button => button.custom_id)).toEqual(["viewBackup", "viewMaterials", "viewPlants"]);
+	});
+
+	it("shows a held remedy separately from the standard potion and explains pending doses", async () => {
+		const { interaction } = await renderInventory(inventoryData({
+			remedyPocket: supportItem(ItemCategory.POTION, 98),
+			pendingDoses: 2
+		}));
+		const pocket = embedsOf(singleMessage(interaction))[0].fields?.[4].value;
+		expect(pocket).toMatch(/tisane/iu);
+		expect(pocket).toContain("Doses offertes en attente : **2**");
+		expect(pocket).toContain("</drink:0>");
 	});
 
 	it("lists every owned talisman", async () => {
@@ -310,7 +344,7 @@ describe("inventory", () => {
 			hasRemoteHarvestTalisman: true
 		});
 
-		const talismans = embedsOf(singleMessage(interaction))[0].fields?.[4].value.split("\n");
+		const talismans = embedsOf(singleMessage(interaction))[0].fields?.[5].value.split("\n");
 		expect(talismans).toHaveLength(2);
 		expect(talismans?.[1]).toContain("</garden:0>");
 	});

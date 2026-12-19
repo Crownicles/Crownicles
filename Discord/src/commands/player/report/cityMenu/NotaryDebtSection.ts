@@ -2,7 +2,7 @@ import {
 	ButtonStyle, ContainerBuilder, SeparatorBuilder, SeparatorSpacingSize, TextDisplayBuilder
 } from "discord.js";
 import {
-	ReactionCollectorCityData, ReactionCollectorNotaryRepayDebtReaction
+	getNotaryRepayment, NotaryDebtData, ReactionCollectorNotaryRepayDebtReaction
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../../../Lib/src/Language";
@@ -11,8 +11,6 @@ import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import { addCitySection } from "../ReportCityMenu";
 import { ReportCityMenuIds } from "../ReportCityMenuConstants";
 import { CityCollectorHandlerParams } from "../ReportCityMenuTypes";
-
-type NotaryDebtData = NonNullable<ReactionCollectorCityData["notaryDebt"]>;
 
 /**
  * Show the debt owed at the notary since a death, with the button to repay it with the money carried
@@ -28,17 +26,25 @@ export function addNotaryDebtSection(container: ContainerBuilder, notaryDebt: No
 	container.addTextDisplayComponents(
 		new TextDisplayBuilder().setContent(i18n.t("commands:report.city.homes.notaryDebt.sectionTitle", { lng }))
 	);
-	const canRepay = notaryDebt.money > 0;
+	const amount = getNotaryRepayment(notaryDebt);
+	const remaining = notaryDebt.debt - amount;
+	const canRepay = amount > 0;
 	addCitySection({
 		container,
 		text: canRepay
 			? i18n.t("commands:report.city.homes.notaryDebt.description", {
-				lng, debt: notaryDebt.debt, money: notaryDebt.money
+				lng, ...notaryDebt, remaining
 			})
-			: i18n.t("commands:report.city.homes.notaryDebt.noMoney", { lng }),
+			: i18n.t("commands:report.city.homes.notaryDebt.noMoney", {
+				lng, remaining
+			}),
 		emoji: CrowniclesIcons.city.apartmentNotary.repayDebt,
 		customId: ReportCityMenuIds.NOTARY_REPAY_DEBT,
-		buttonLabel: i18n.t("commands:report.city.homes.notaryDebt.repayButtonLabel", { lng }),
+		buttonLabel: i18n.t(remaining === 0
+			? "commands:report.city.homes.notaryDebt.settleButtonLabel"
+			: "commands:report.city.homes.notaryDebt.repayButtonLabel", {
+			lng, amount
+		}),
 		buttonStyle: canRepay ? ButtonStyle.Success : ButtonStyle.Secondary,
 		disabled: !canRepay
 	});

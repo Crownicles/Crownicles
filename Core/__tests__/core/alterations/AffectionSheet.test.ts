@@ -16,7 +16,7 @@ import {
 	crowniclesInstance, setCrowniclesInstanceForTests
 } from "../../../src/app";
 import {
-	buildAffectionSheet, snapshotAffection, tellFallenAffection
+	buildAffectionSheet, getCookedRemedySource, snapshotAffection, tellFallenAffection
 } from "../../../src/core/alterations/AffectionSheet";
 import { getCookedRemedyLocation } from "../../../src/core/alterations/CookedRemedies";
 import {
@@ -69,6 +69,12 @@ describe("The sheet of an affection", () => {
 
 	it("has no sheet without an affection", async () => {
 		expect(await sheetOf({})).toBeNull();
+	});
+
+	it("stops warning about the ration after the first one was eaten", async () => {
+		const hungry = affection(Effect.STARVING);
+		expect((await sheetOf(hungry))?.effects).toContain("hungry");
+		expect((await sheetOf({ ...hungry, rationEatenAt: new Date(NOW) }))?.effects).toEqual(["spreadHealthLossRatio"]);
 	});
 
 	it("tells what the affection does, until when, and its natural end", async () => {
@@ -125,6 +131,18 @@ describe("The sheet of an affection", () => {
 		expect((await sheetOf(affection(Effect.DRUNK)))?.remedies.at(-1)).toEqual({
 			remedy: COOKED_REMEDIES.MOON_INFUSION, source: REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL, cookingLevel: 11
 		});
+	});
+
+	it.each([
+		[COOKED_REMEDIES.STEW, 101, REMEDY_SOURCES.RECIPE_FARMER, undefined],
+		[COOKED_REMEDIES.FIERY_BROTH, 100, REMEDY_SOURCES.RECIPE_GASPARD, undefined],
+		[COOKED_REMEDIES.CRYSTAL_OINTMENT, 103, REMEDY_SOURCES.RECIPE_PLAYER_LEVEL, 10],
+		[COOKED_REMEDIES.POULTICE, 102, REMEDY_SOURCES.RECIPE_CAMPAIGN, 15]
+	] as const)("points to the adventure unlock for %s", async (remedy, potionId, source, requiredProgress) => {
+		vi.mocked(getCookedRemedyLocation).mockResolvedValueOnce({
+			remedy, potionId, availability: COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN
+		});
+		expect(await getCookedRemedySource(buildPlayer({}), remedy)).toEqual({ source, requiredProgress });
 	});
 
 	it("finds the bed and the meal at the inn of the city the player stays in", async () => {
@@ -226,6 +244,12 @@ describe("The sheet of an affection", () => {
 		expect(withoutGuild?.remedies.map(remedy => remedy.remedy)).toEqual([ALTERATION_REMEDIES.CITY_ARRIVAL]);
 	});
 
+	it("includes only an outstanding trigger, even before time is up", async () => {
+		const lost = affection(Effect.LOST);
+		expect((await sheetOf({ ...lost, affectionLastsUntilTrigger: true }))?.pendingTrigger).toBe(Effect.LOST.minimumDurationTrigger);
+		expect((await sheetOf(lost))?.pendingTrigger).toBeUndefined();
+	});
+
 	it("keeps the sheet of an affection waiting for its trigger, its time being over", async () => {
 		const sheet = await sheetOf({
 			...affection(Effect.SCARED, -HOUR_MS),
@@ -234,6 +258,7 @@ describe("The sheet of an affection", () => {
 
 		expect(sheet).toMatchObject({
 			affectionId: Effect.SCARED.id,
+			pendingTrigger: Effect.SCARED.minimumDurationTrigger,
 			endTime: NOW - HOUR_MS,
 			effects: ["fearful"]
 		});

@@ -20,7 +20,9 @@ import {
 	CommandReportNotaryDebtRepaidRes,
 	CommandReportNotEnoughMoneyRes
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
-import { ReactionCollectorCityData } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
+import {
+	getNotaryRepayment, NotaryDebtData, ReactionCollectorCityData
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import {
@@ -295,13 +297,13 @@ export function buildNotaryDebtData(player: Player): ReactionCollectorCityData["
 }
 
 /**
- * Repay as much of the debt as the money carried covers. Read on the locked row: two simultaneous repayments never
- * make the money nor the debt negative
+ * Recheck both balances under lock without charging more than the button offered.
  * @param player
+ * @param offered
  * @param response
  */
-export async function repayDebtUnderLock(player: Locked<Player>, response: CrowniclesPacket[]): Promise<void> {
-	const repaid = Math.min(player.money, player.debt);
+export async function repayDebtUnderLock(player: Locked<Player>, offered: number, response: CrowniclesPacket[]): Promise<void> {
+	const repaid = Math.min(offered, getNotaryRepayment(player));
 	await bufferUntilCommit(response, async packets => {
 		if (repaid > 0) {
 			await player.addMoney({
@@ -328,8 +330,10 @@ export async function repayDebtUnderLock(player: Locked<Player>, response: Crown
 /**
  * Handle the repayment of the debt at the notary, available in every city
  * @param player
+ * @param snapshot
  * @param response
  */
-export async function handleNotaryRepayDebtReaction(player: Player, response: CrowniclesPacket[]): Promise<void> {
-	await withLockedPlayerAndMissions(player.id, lockedPlayer => repayDebtUnderLock(lockedPlayer, response));
+export async function handleNotaryRepayDebtReaction(player: Player, snapshot: NotaryDebtData, response: CrowniclesPacket[]): Promise<void> {
+	const offered = getNotaryRepayment(snapshot);
+	await withLockedPlayerAndMissions(player.id, lockedPlayer => repayDebtUnderLock(lockedPlayer, offered, response));
 }

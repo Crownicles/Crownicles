@@ -1,9 +1,9 @@
 {
-  "level": 5,
+  "level": 2,
   "recipeType": "REMEDY_FIERY_BROTH",
   "plants": [
     {
-      "plantId": 7,
+      "plantId": 2,
       "quantity": 1
     }
   ],
@@ -11,15 +11,11 @@
     {
       "materialId": 41,
       "quantity": 1
-    },
-    {
-      "materialId": 68,
-      "quantity": 1
     }
   ],
   "outputType": "potion",
   "potionId": 100,
   "discoveredByDefault": false,
-  "discoverySource": "COOKING_LEVEL",
+  "discoverySource": "GASPARD_JO",
   "petFood": null
 }

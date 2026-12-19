@@ -21,6 +21,7 @@ import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
 import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
 import { MapLocationConstants } from "../../../Lib/src/constants/MapLocationConstants";
 import { ReportCityMenuIds } from "../../src/commands/player/report/ReportCityMenuConstants";
+import { HomeMenuIds } from "../../src/commands/player/report/home";
 import { ScrapDealerMenuIds } from "../../src/commands/player/report/scrapDealer/ScrapDealerMenuConstants";
 import {
 	clickOn, collectorPacket, componentsOf, dispatch, FakeInteraction, fakeClick, fakeCommand, lastMessage, renderedText,
@@ -158,6 +159,19 @@ function sentReactionTypes(city: ReactionCollectorCity): string[] {
 }
 
 describe("city main menu", () => {
+	it("takes a debtor straight to the notary without duplicating the home management button", async () => {
+		const interaction = await openCity({
+			home: { manage: { newPrice: 500, currentMoney: 200 } },
+			notaryDebt: { money: 200, debt: 400 }
+		});
+		expect(customIds(interaction).filter(id => id === HomeMenuIds.MANAGE_HOME_MENU)).toHaveLength(1);
+		expect(renderedText(lastMessage(interaction))).toContain("400");
+		expect(renderedText(lastMessage(interaction))).toContain("Voir le notaire");
+		await click(interaction, HomeMenuIds.MANAGE_HOME_MENU);
+		expect(customIds(interaction)).toContain(ReportCityMenuIds.NOTARY_REPAY_DEBT);
+		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(0);
+	});
+
 	it("offers the inns of the city, then leaving or staying", async () => {
 		const interaction = await openCity();
 
@@ -182,6 +196,24 @@ describe("city main menu", () => {
 });
 
 describe("inn", () => {
+	it("previews the remaining condition before paying for a meal or a room", async () => {
+		const interaction = await openCity({
+			affectionSheet: {
+				affectionId: "feverish",
+				endTime: Date.now() + 60_000,
+				effects: ["healingMultiplier"],
+				remedies: [
+					{ remedy: "meal", source: "cityInn" },
+					{ remedy: "bed", source: "cityInn" }
+				]
+			}
+		});
+		await click(interaction, `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
+		const text = renderedText(lastMessage(interaction));
+		expect(text).toMatch(/Repas.*soin partiel.*Malade/u);
+		expect(text).toMatch(/Lit.*affection entièrement soignée/u);
+	});
+
 	it("lists the meals and rooms with their price, energy and health", async () => {
 		const interaction = await openCity();
 

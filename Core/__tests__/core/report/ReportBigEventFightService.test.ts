@@ -110,7 +110,7 @@ function lockedPlayerDouble(): Record<string, unknown> {
 			return Promise.resolve();
 		}),
 		addExperience: vi.fn().mockResolvedValue(undefined),
-		addHealth: vi.fn().mockResolvedValue(undefined),
+		addHealth: vi.fn().mockResolvedValue({ applied: -20 }),
 		addScore: vi.fn().mockResolvedValue(undefined),
 		setLastReportWithEffect: vi.fn().mockResolvedValue(undefined),
 		killIfNeeded: vi.fn().mockResolvedValue(false),
@@ -189,10 +189,11 @@ describe("startBigEventFight", () => {
 	});
 
 	it("should apply the losses of a lost fight", async () => {
+		lockedPlayer.addHealth = vi.fn().mockResolvedValue({ applied: -7 });
 		const response = await fightAndEnd(false);
 
 		expect(response[0]).toMatchObject({
-			won: false, money: -150, health: -20, experience: 0, effect: { name: Effect.OCCUPIED.id, time: 60 }
+			won: false, money: -150, health: -7, experience: 0, effect: { name: Effect.OCCUPIED.id, time: 60 }
 		});
 		expect(lockedPlayer.setLastReportWithEffect).toHaveBeenCalledWith(60, Effect.OCCUPIED, expect.anything());
 		expect(chooseDestination).toHaveBeenCalled();

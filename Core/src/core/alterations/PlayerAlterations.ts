@@ -39,7 +39,11 @@ import { crowniclesInstance } from "../../app";
 import {
 	logAlterationEnd, snapshotAlteration
 } from "./AlterationEndLogs";
-import { shownEffectsOf } from "./AffectionSheet";
+import {
+	pendingTriggerData, shownEffectsOf
+} from "./AffectionSheet";
+import { TimeConstants } from "../../../../Lib/src/constants/TimeConstants";
+import type { CommandDrinkPacketRes } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 
 /**
  * Where and when the transitions of the alterations of a player are told
@@ -204,20 +208,17 @@ async function keepAffectionPart(player: Player, part: Effect, date: Date): Prom
 }
 
 /**
- * Empty the affection slot, or leave the part of a fusion a partial cure did not cure. A natural end only happens once
- * the affection is due, and first applies the rest of its spread health loss
+ * Settle damage accrued before a cure or natural expiry, then clear the slot or keep the uncured part.
  */
 async function clearAffectionUnderLock(player: Locked<Player>, request: AlterationEndRequest, date: Date): Promise<EndedAlteration | null> {
 	const affection = Effect.getById(player.affectionId);
 	if (!affection?.isAffection()) {
 		return null;
 	}
-	if (request.cause === ALTERATION_END_CAUSES.NATURAL) {
-		if (!player.isAffectionDue(date)) {
-			return null;
-		}
-		await applySpreadHealthLossUnderLock(player, request.response, date);
+	if (request.cause === ALTERATION_END_CAUSES.NATURAL && !player.isAffectionDue(date)) {
+		return null;
 	}
+	await applySpreadHealthLossUnderLock(player, request.response, date);
 	if (request.remainingAffection) {
 		await keepAffectionPart(player, request.remainingAffection, date);
 	}
@@ -406,6 +407,45 @@ export async function applySpreadHealthLossUnderLock(player: Locked<Player>, res
 		affectionId: spread.affection.id,
 		healthLost: loss
 	}));
+}
+
+/**
+ * Only shorten the timer, never skip the event or move the trip. Base power counts even
+ * at the healing cap, where an injured player cannot gain any more health.
+ */
+export async function easeAffectionUnderLock(player: Locked<Player>, power: number, date: Date): Promise<CommandDrinkPacketRes["relief"]> {
+	assertUnderLock("easeAffectionUnderLock");
+	const affection = player.getAffection(date);
+	const period = getAffectionPeriod(player);
+	if (!affection?.canBeEasedByHealthPotion() || !period) {
+		return undefined;
+	}
+	const remaining = player.affectionRemainingTime(date);
+	const minutesSaved = asMinutes(Math.floor(Math.min(
+		power * AlterationConstants.HEALTH_POTION_MINUTES_PER_POWER,
+		remaining * AlterationConstants.HEALTH_POTION_MAX_REMAINING_SHARE / TimeConstants.MS_TIME.MINUTE
+	)));
+	if (minutesSaved <= 0) {
+		return undefined;
+	}
+	const saved = minutesToMilliseconds(minutesSaved);
+	const spread = await getSpreadHealthLoss(player, date);
+	if (spread && period.end > period.start && player.affectionHealthLost < spread.input.totalLoss) {
+		// Offset only the extra damage due now. Rounding up each potion would erase a whole HP even for a minute.
+		const duration = period.end - period.start;
+		const elapsed = Math.max(0, date.valueOf() - period.start);
+		const dueBefore = Math.floor(spread.input.totalLoss * (elapsed / duration));
+		const skipped = Math.floor(spread.input.totalLoss * (elapsed / (duration - saved))) - dueBefore;
+		player.affectionHealthLost = Math.min(spread.input.totalLoss, player.affectionHealthLost + skipped);
+	}
+	player.affectionEndDate = new Date(period.end - saved);
+	await player.save();
+	return {
+		id: affection.id,
+		endTime: player.affectionEndDate.valueOf(),
+		minutesSaved,
+		...pendingTriggerData(player, affection)
+	};
 }
 
 /**

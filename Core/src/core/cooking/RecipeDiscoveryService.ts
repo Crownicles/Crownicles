@@ -54,7 +54,8 @@ export class RecipeDiscoveryService {
 		return {
 			recipeId: recipe.id,
 			level: recipe.level,
-			recipeType: recipe.recipeType
+			recipeType: recipe.recipeType,
+			...CookingRecipeDataController.instance.getFirstDose(recipe.id) ? { firstDose: true } : {}
 		};
 	}
 
@@ -65,8 +66,7 @@ export class RecipeDiscoveryService {
 	private static async discoverFirstUndiscovered(player: Player, candidates: CookingRecipe[], sourceMapId?: number): Promise<CookingRecipe | null> {
 		for (const recipe of candidates) {
 			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {
-				await PlayerCookingRecipe.discoverRecipe(player, recipe.id, sourceMapId);
-				return recipe;
+				return await PlayerCookingRecipe.discoverRecipe(player, recipe.id, sourceMapId) ? recipe : null;
 			}
 		}
 		return null;
@@ -88,8 +88,7 @@ export class RecipeDiscoveryService {
 	private static async discoverAll(player: Player, recipes: CookingRecipe[]): Promise<RecipeDisplayInfo[]> {
 		const discovered: RecipeDisplayInfo[] = [];
 		for (const recipe of recipes) {
-			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {
-				await PlayerCookingRecipe.discoverRecipe(player, recipe.id);
+			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id) && await PlayerCookingRecipe.discoverRecipe(player, recipe.id)) {
 				discovered.push(RecipeDiscoveryService.toDisplayInfo(recipe));
 			}
 		}
@@ -246,7 +245,9 @@ export class RecipeDiscoveryService {
 		if (params.player.money < params.cost || await PlayerCookingRecipe.isRecipeDiscovered(params.player, params.recipeId)) {
 			return false;
 		}
-		await PlayerCookingRecipe.discoverRecipe(params.player, params.recipeId);
+		if (!await PlayerCookingRecipe.discoverRecipe(params.player, params.recipeId)) {
+			return false;
+		}
 		await params.player.spendMoney({
 			amount: params.cost,
 			response: params.response,

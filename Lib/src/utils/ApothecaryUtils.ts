@@ -41,15 +41,15 @@ export function getDailyIncome(level: number): number {
 }
 
 /**
- * Price of a remedy at the apothecary: a few hours of the money the player earns, more for a harder recipe
+ * Price of a remedy at the apothecary, independent of the cooking level of its recipe.
  * @param level - Level of the player
- * @param recipeLevel - Level of the recipe of the remedy
+ * @param priceTier - Merchant price tier of the remedy
  */
-export function getApothecaryRemedyPrice(level: number, recipeLevel: number): number {
+export function getApothecaryRemedyPrice(level: number, priceTier: number): number {
 	const {
 		BASE_HOURS_OF_INCOME, HOURS_OF_INCOME_PER_RECIPE_LEVEL, PRICE_ROUNDING
 	} = ShopConstants.APOTHECARY;
-	const hours = BASE_HOURS_OF_INCOME + recipeLevel * HOURS_OF_INCOME_PER_RECIPE_LEVEL;
+	const hours = BASE_HOURS_OF_INCOME + priceTier * HOURS_OF_INCOME_PER_RECIPE_LEVEL;
 	return Math.round(getDailyIncome(level) * hours / TimeConstants.HOURS_IN_DAY / PRICE_ROUNDING) * PRICE_ROUNDING;
 }
 

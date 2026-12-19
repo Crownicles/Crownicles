@@ -15,6 +15,7 @@ vi.mock("../../../../src/core/utils/CommandUtils", () => ({
 	}
 }));
 vi.mock("../../../../src/core/database/game/models/InventorySlot");
+vi.mock("../../../../src/core/database/game/models/PlayerCookingRecipe");
 vi.mock("../../../../src/core/utils/ItemUtils");
 
 describe("DrinkCommand", () => {

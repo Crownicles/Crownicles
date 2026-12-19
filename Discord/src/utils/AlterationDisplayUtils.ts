@@ -13,12 +13,15 @@ import {
 	AFFECTION_MINIMUM_DURATION_TRIGGERS,
 	ALTERATION_END_CAUSES,
 	ALTERATION_REMEDIES,
+	AlterationConstants,
 	AlterationEndCause,
 	CookedRemedy
 } from "../../../Lib/src/constants/AlterationConstants";
 import { PlayerAlterationEndedPacket } from "../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerAffectionFallenPacket } from "../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import type { TimedAffectionData } from "../../../Lib/src/packets/commands/CommandReportPacket";
 import { printTimeBeforeDate } from "../../../Lib/src/utils/TimeUtils";
+import { TimeConstants } from "../../../Lib/src/constants/TimeConstants";
 import { StringUtils } from "./StringUtils";
 import {
 	AffectionSheet, RemedyAvailability
@@ -35,22 +38,26 @@ const TOLD_END_CAUSES: ReadonlySet<AlterationEndCause> = new Set([...Object.valu
  */
 const END_CAUSES_WITH_OWN_DESCRIPTION: ReadonlySet<AlterationEndCause> = new Set([ALTERATION_END_CAUSES.FORCED_WAKE]);
 
-/**
- * How long the affection still lasts: its remaining time, or the trigger it waits for once its time is over
- * @param affectionId
- * @param endTime - Normal end of the affection
- * @param lng
- * @param now
- */
-export function formatAffectionLasting(affectionId: string, endTime: number, lng: Language, now = Date.now()): string {
-	if (endTime > now) {
+function formatDeadline(affection: Pick<AffectionSheet, "endTime" | "pendingTrigger">, lng: Language): string {
+	const time = printTimeBeforeDate(affection.endTime);
+	if (!affection.pendingTrigger) {
+		return time;
+	}
+	return i18n.t(`models:alterations.sheet.minimum.${affection.pendingTrigger}`, {
+		lng, time
+	});
+}
+
+export function formatAffectionLasting(affection: TimedAffectionData, lng: Language, now = Date.now()): string {
+	const { id: affectionId } = affection;
+	if (!affection.pendingTrigger || affection.endTime > now) {
 		return i18n.t("commands:report.affectionTimeLeft", {
 			lng,
 			affectionId,
-			time: printTimeBeforeDate(endTime)
+			time: formatDeadline(affection, lng)
 		});
 	}
-	const waitsForDestination = Effect.getById(affectionId)?.minimumDurationTrigger === AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE;
+	const waitsForDestination = affection.pendingTrigger === AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE;
 	return i18n.t(waitsForDestination ? "commands:report.affectionUntilDestination" : "commands:report.affectionUntilEvent", {
 		lng,
 		affectionId
@@ -58,17 +65,31 @@ export function formatAffectionLasting(affectionId: string, endTime: number, lng
 }
 
 /**
- * The affections a cooked remedy cures, with their emoji
+ * Keep names and partial cure results within the drink menu's 100-character limit.
  * @param remedy
  * @param lng
  */
 export function formatAffectionsCuredBy(remedy: CookedRemedy, lng: Language): string {
 	return Effect.getAffectionsCuredBy(remedy)
-		.map(affection => i18n.t("models:alterations.nameWithEmote", {
-			lng,
-			affectionId: affection.id
-		}))
+		.map(affection => {
+			const name = i18n.t(`models:alterations.names.${affection.id}`, { lng });
+			const remaining = affection.partialCureOf(remedy);
+			return remaining ? `${name} → ${i18n.t(`models:alterations.names.${remaining.id}`, { lng })}` : name;
+		})
 		.join(", ");
+}
+
+function timedAffection(sheet: AffectionSheet): TimedAffectionData {
+	return {
+		id: sheet.affectionId,
+		endTime: sheet.endTime,
+		...sheet.pendingTrigger ? { pendingTrigger: sheet.pendingTrigger } : {},
+		...sheet.inheritedFrom ? { inheritedFrom: sheet.inheritedFrom } : {}
+	};
+}
+
+export function formatSheetDuration(sheet: AffectionSheet, lng: Language): string {
+	return formatAffectionLasting(timedAffection(sheet), lng);
 }
 
 /**
@@ -77,13 +98,9 @@ export function formatAffectionsCuredBy(remedy: CookedRemedy, lng: Language): st
  * @param lng
  * @param now
  */
-export function formatAffectionWithInheritance(affection: {
-	id: string;
-	endTime: number;
-	inheritedFrom?: string[];
-}, lng: Language, now = Date.now()): string {
+export function formatAffectionWithInheritance(affection: TimedAffectionData, lng: Language, now = Date.now()): string {
 	return StringUtils.joinLines([
-		formatAffectionLasting(affection.id, affection.endTime, lng, now),
+		formatAffectionLasting(affection, lng, now),
 		formatInheritance(affection.inheritedFrom, lng)
 	]);
 }
@@ -169,12 +186,13 @@ function isLocalRemedyReady(remedy: RemedyAvailability, now: number): boolean {
 /**
  * One remedy of a sheet and where to find it, with the time before it can be taken again
  */
-function formatRemedy(remedy: RemedyAvailability, lng: Language, now: number): string {
+function formatRemedySource(remedy: RemedyAvailability, lng: Language, now: number): string {
 	const params = {
 		lng,
 		remedy: remedy.remedy,
 		source: remedy.source,
-		cookingLevel: remedy.cookingLevel
+		cookingLevel: remedy.cookingLevel,
+		requiredProgress: remedy.requiredProgress
 	};
 	if (remedy.availableAt === undefined || remedy.availableAt <= now) {
 		return i18n.t("models:alterations.sheet.remedy", params);
@@ -185,22 +203,49 @@ function formatRemedy(remedy: RemedyAvailability, lng: Language, now: number): s
 	}));
 }
 
+function formatPartialCure(remaining: Effect, lng: Language): string {
+	return i18n.t("models:alterations.sheet.partialCure", {
+		lng, affectionId: remaining.id
+	});
+}
+
+function formatRemedy(sheet: AffectionSheet, remedy: RemedyAvailability, lng: Language, now: number): string {
+	const source = formatRemedySource(remedy, lng, now);
+	const affection = Effect.getById(sheet.affectionId);
+	if (!affection?.isFusion) {
+		return source;
+	}
+	const remaining = affection.partialCureOf(remedy.remedy);
+	const result = remaining ? formatPartialCure(remaining, lng) : i18n.t("models:alterations.sheet.fullCure", { lng });
+	return `${source} → ${result}`;
+}
+
+export function formatInnRemedies(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
+	return StringUtils.joinLines(sheet.remedies
+		.filter(remedy => remedy.source === REMEDY_SOURCES.CITY_INN)
+		.map(remedy => formatRemedy(sheet, remedy, lng, now)));
+}
+
 /**
  * The natural end of the affection: its remaining time, or the trigger it waits for once its time is over
  */
 function formatNaturalEnd(sheet: AffectionSheet, lng: Language, now: number): string {
-	if (sheet.endTime > now) {
+	if (!sheet.pendingTrigger || sheet.endTime > now) {
 		return i18n.t("models:alterations.sheet.naturalEnd", {
 			lng,
-			time: printTimeBeforeDate(sheet.endTime)
+			time: formatDeadline(sheet, lng)
 		});
 	}
-	const waitsForDestination = Effect.getById(sheet.affectionId)?.minimumDurationTrigger === AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE;
+	const waitsForDestination = sheet.pendingTrigger === AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE;
 	return i18n.t(waitsForDestination ? "models:alterations.sheet.naturalEndAfterDestination" : "models:alterations.sheet.naturalEndAfterEvent", { lng });
 }
 
 function formatEffects(ids: AffectionSheet["effects"], lng: Language): string {
-	const effects = ids.map(effect => i18n.t(`models:alterations.effects.${effect}`, { lng }));
+	const effects = ids.map(effect => i18n.t(`models:alterations.effects.${effect}`, {
+		lng,
+		healthCap: AlterationConstants.INJURED_MAX_HEALTH_RATIO * 100,
+		minHealth: AlterationConstants.SPREAD_HEALTH_LOSS_MIN_HEALTH
+	}));
 	return effects.length > 1 ? unorderedList(effects) : effects[0] ?? "";
 }
 
@@ -208,7 +253,7 @@ export function formatAffectionNotice(notice: PlayerAffectionFallenPacket, lng: 
 	const {
 		sheet, previousAffectionId
 	} = notice;
-	const state = options.nameInTitle ? formatNaturalEnd(sheet, lng, Date.now()) : formatAffectionLasting(sheet.affectionId, sheet.endTime, lng);
+	const state = options.nameInTitle ? formatNaturalEnd(sheet, lng, Date.now()) : formatSheetDuration(sheet, lng);
 	if (previousAffectionId === sheet.affectionId) {
 		return i18n.t("commands:report.status.extended", {
 			lng, state
@@ -236,20 +281,40 @@ export function formatActivityPause(affectionId: string, endTime: number, lng: L
 	]);
 }
 
-export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
+function healthPotionHint(sheet: AffectionSheet, lng: Language, now: number): string | null {
+	const share = AlterationConstants.HEALTH_POTION_MAX_REMAINING_SHARE;
+	if ((sheet.endTime - now) * share < TimeConstants.MS_TIME.MINUTE || !Effect.getById(sheet.affectionId)?.canBeEasedByHealthPotion()) {
+		return null;
+	}
+	return i18n.t("models:alterations.sheet.healthPotion", {
+		lng,
+		minutes: AlterationConstants.HEALTH_POTION_MINUTES_PER_POWER,
+		percent: share * 100
+	});
+}
+
+export function formatAffectionSections(sheet: AffectionSheet, lng: Language, now = Date.now()): string[] {
 	const remedies = [...sheet.remedies].sort((a, b) => Number(isLocalRemedyReady(b, now)) - Number(isLocalRemedyReady(a, now)));
-	return StringUtils.joinParagraphs([
+	const sections = [
 		StringUtils.joinLines([
 			`${CrowniclesIcons.effects[sheet.affectionId]} ${bold(i18n.t(`models:alterations.names.${sheet.affectionId}`, { lng }))}`,
 			formatInheritance(sheet.inheritedFrom, lng),
 			formatEffects(sheet.effects, lng),
 			formatNaturalEnd(sheet, lng, now)
-		]),
-		remedies.length > 0 && StringUtils.joinLines([
-			`${CrowniclesIcons.affectionSheet.heal} ${i18n.t("models:alterations.sheet.remediesTitle", { lng })}`,
-			...remedies.map(remedy => formatRemedy(remedy, lng, now))
 		])
-	]);
+	];
+	if (remedies.length > 0) {
+		sections.push(StringUtils.joinLines([
+			`${CrowniclesIcons.affectionSheet.heal} ${i18n.t("models:alterations.sheet.remediesTitle", { lng })}`,
+			...remedies.map(remedy => formatRemedy(sheet, remedy, lng, now)),
+			healthPotionHint(sheet, lng, now)
+		]));
+	}
+	return sections;
+}
+
+export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
+	return StringUtils.joinParagraphs(formatAffectionSections(sheet, lng, now));
 }
 
 /**
@@ -261,12 +326,8 @@ export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now =
 export function formatAffectionHeadline(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
 	const localRemedy = sheet.remedies.find(remedy => isLocalRemedyReady(remedy, now));
 	return StringUtils.joinLines([
-		formatAffectionWithInheritance({
-			id: sheet.affectionId,
-			endTime: sheet.endTime,
-			inheritedFrom: sheet.inheritedFrom
-		}, lng, now),
+		formatAffectionWithInheritance(timedAffection(sheet), lng, now),
 		formatEffects(sheet.effects, lng),
-		localRemedy && formatRemedy(localRemedy, lng, now)
+		localRemedy && formatRemedy(sheet, localRemedy, lng, now)
 	]);
 }

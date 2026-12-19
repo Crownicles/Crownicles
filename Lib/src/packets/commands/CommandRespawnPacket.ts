@@ -4,6 +4,8 @@ import {
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class CommandRespawnPacketReq extends CrowniclesPacket {
+	// Opening the conditions from the KO message must never revive the player automatically.
+	previewOnly?: boolean;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -47,6 +49,8 @@ export class CommandRespawnErrorAlreadyAlive extends CrowniclesPacket {
  */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandRespawnWaitPacketRes extends CrowniclesPacket {
+	quoteChanged?: boolean;
+
 	// When /respawn gives back the whole health, epoch milliseconds
 	fullRecoveryAt!: number;
 }

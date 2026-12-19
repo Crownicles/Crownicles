@@ -46,7 +46,7 @@ async function sendActivityExit(context: PacketContext, exit: {
 		.setDescription(StringUtils.joinParagraphs([
 			exit.description(lng),
 			exit.recovery && formatSleepRecovery(exit.recovery, lng),
-			affectionNotice ? formatAffectionNotice(affectionNotice, lng) : formatAffectionLasting(exit.affection.id, exit.affection.endTime, lng)
+			affectionNotice ? formatAffectionNotice(affectionNotice, lng) : formatAffectionLasting(exit.affection, lng)
 		]));
 	const options = {
 		embeds: [embed],

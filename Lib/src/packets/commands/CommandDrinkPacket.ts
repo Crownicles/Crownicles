@@ -2,6 +2,8 @@ import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 import { ItemNature } from "../../constants/ItemConstants";
+import type { TimedAffectionData } from "./CommandReportPacket";
+import type { Minute } from "../../types/TimeTypes";
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class CommandDrinkPacketReq extends CrowniclesPacket {
@@ -15,6 +17,8 @@ export class CommandDrinkPacketRes extends CrowniclesPacket {
 	value!: number;
 
 	itemNature!: ItemNature;
+
+	relief?: TimedAffectionData & { minutesSaved: Minute };
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

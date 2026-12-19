@@ -62,7 +62,7 @@ describe("getApothecaryShopItems", () => {
 			ShopItemType.REMEDY_CRYSTAL_OINTMENT
 		]);
 		expect(prices.get(ShopItemType.REMEDY_HERBAL_TEA)).toBe(900);
-		expect(prices.get(ShopItemType.REMEDY_CRYSTAL_OINTMENT)).toBe(1800);
+		expect(prices.get(ShopItemType.REMEDY_CRYSTAL_OINTMENT)).toBe(1150);
 		expect(getApothecaryShopItems(veteran).every(item => item.amounts.length === 1 && item.amounts[0] === 1)).toBe(true);
 	});
 });

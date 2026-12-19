@@ -226,7 +226,7 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test givetokens <tokens>` | tokens, jetons, gtk | Ajoute ou retire des jetons au joueur testeur. Peut être négatif pour retirer des jetons |
 | `/test importPlayers <filename>` |  | Importe les joueurs depuis un fichier JSON exporté avec exportPlayers. Crée ou met à jour les joueurs, leurs pets et inventaires. |
 | `/test leaguereward` |  | Force l'exécution de la commande de récompense de ligue en ignorant les restrictions de date. Permet de tester les récompenses de classement |
-| `/test learnrecipe <recipe id>` | learnr | Apprend une recette de cuisine au joueur testeur, même sans source pour l'apprendre (remèdes). Voir Core/resources/cooking/recipes/ pour les IDs, par exemple remedy_crystal_ointment. |
+| `/test learnrecipe <recipe id>` | learnr | Apprend une recette au joueur testeur, avec sa première dose pour un remède. Voir Core/resources/cooking/recipes/ pour les IDs, par exemple remedy_crystal_ointment. |
 | `/test markallpetsseendwarf` | mapsd | Marque tous les familiers comme ayant été montrés au nain Talvar (le nain du mini event qui donne 1 gemme / animal). |
 | `/test playerhealth <health>` | health | Définit les points de vie actuels du joueur testeur. Ne peut pas dépasser les points de vie maximum. Utilisez 0 pour tuer le joueur |
 | `/test playerkarma` | karma | Affiche votre karma actuel |

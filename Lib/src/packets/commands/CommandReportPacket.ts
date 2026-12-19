@@ -116,6 +116,9 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 	// Debt owed at the notary since a death, present while it is not repaid
 	debt?: number;
 
+	// Additional money needed to settle at the next city, zero if already affordable
+	debtShortfall?: number;
+
 	/** The tutorial mission the player is on, so that the advice of the report tells how to do it */
 	onboardingMission?: OnboardingMissionId;
 }
@@ -126,6 +129,7 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 export type TimedAffectionData = {
 	id: string;
 	endTime: number;
+	pendingTrigger?: AffectionSheet["pendingTrigger"];
 
 	// The fusions whose effects the affection kept when it replaced them, the most recent first
 	inheritedFrom?: string[];
@@ -261,6 +265,8 @@ export class CommandReportChooseDestinationRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventResultRes extends CrowniclesPacket {
+	debtNowRepayable?: boolean;
+
 	affectionNotice?: PlayerAffectionFallenPacket;
 
 	eventId!: number;
@@ -317,6 +323,8 @@ export class CommandReportBigEventResultRes extends CrowniclesPacket {
  */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventFightResultRes extends CrowniclesPacket {
+	debtNowRepayable?: boolean;
+
 	affectionNotice?: PlayerAffectionFallenPacket;
 
 	eventId!: number;
@@ -394,6 +402,15 @@ export class CommandReportTokenMerchantCharityAlreadyUsedRes extends CrowniclesP
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportStayInCity extends CrowniclesPacket {}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportDoctorRes extends CrowniclesPacket {
+	health!: number;
+
+	moneySpent!: number;
+
+	curedAffectionId?: string;
+}
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportEatInnMealRes extends CrowniclesPacket {

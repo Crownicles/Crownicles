@@ -55,6 +55,9 @@ const PREVIEW: ReactionCollectorRespawnData = {
 	fullRecoveryAt: Date.UTC(2026, 11, 14, 18),
 	lostScore: 1200,
 	repairBill: 3400,
+	paidMoney: 2500,
+	debt: 900,
+	debtErased: 0,
 	debtAdded: 900
 };
 
@@ -65,9 +68,9 @@ function deadPlayer(): never {
 	} as never;
 }
 
-async function run(player: never): Promise<CrowniclesPacket[]> {
+async function run(player: never, previewOnly = false): Promise<CrowniclesPacket[]> {
 	const response: CrowniclesPacket[] = [];
-	await new RespawnCommand().execute(response, player, {} as never, {} as never);
+	await new RespawnCommand().execute(response, player, { previewOnly }, {} as never);
 	return response;
 }
 
@@ -85,13 +88,24 @@ describe("RespawnCommand", () => {
 		vi.mocked(getRespawnPreview).mockResolvedValue(PREVIEW);
 	});
 
-	it("brings back at once a player who rested long enough to come back with the whole health", async () => {
+	it("brings a fully rested player back immediately only when no debt is added", async () => {
 		vi.mocked(isFullyRecovered).mockReturnValue(true);
+		vi.mocked(getRespawnPreview).mockResolvedValueOnce({ ...PREVIEW, debtAdded: 0, debt: 0, paidMoney: 3400 });
 
 		await run(deadPlayer());
 
 		expect(respawnPlayer).toHaveBeenCalledOnce();
 		expect(builtCollectors).toBe(0);
+	});
+
+	it.each([false, true])("does not charge a rested player on opening a debt quote or using the KO shortcut (shortcut=%s)", async shortcut => {
+		vi.mocked(isFullyRecovered).mockReturnValue(true);
+		if (shortcut) {
+			vi.mocked(getRespawnPreview).mockResolvedValueOnce({ ...PREVIEW, debtAdded: 0, debt: 0, paidMoney: 3400 });
+		}
+		await run(deadPlayer(), shortcut);
+		expect(builtCollectors).toBe(1);
+		expect(respawnPlayer).not.toHaveBeenCalled();
 	});
 
 	it("asks first a player still resting, and brings them back only when they choose to come back now", async () => {
@@ -105,7 +119,7 @@ describe("RespawnCommand", () => {
 
 		await react(ReactionCollectorAcceptReaction.name);
 
-		expect(respawnPlayer).toHaveBeenCalledWith(player, expect.any(Array));
+		expect(respawnPlayer).toHaveBeenCalledWith(player, expect.any(Array), PREVIEW);
 	});
 
 	it("lets the player keep resting, telling when the rest gives back the whole health", async () => {

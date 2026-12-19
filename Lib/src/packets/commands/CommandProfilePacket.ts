@@ -57,6 +57,7 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 		affection?: {
 			id: string;
 			timeLeft: number;
+			pendingTrigger?: AffectionSheet["pendingTrigger"];
 			inheritedFrom?: string[];
 		};
 

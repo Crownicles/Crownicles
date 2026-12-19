@@ -123,7 +123,20 @@ function addHomeSection(container: ContainerBuilder, data: ReactionCollectorCity
 		});
 	}
 
-	if (shouldShowManageHomeMenu(data)) {
+	if (data.notaryDebt) {
+		addCitySection({
+			container,
+			emote: CrowniclesIcons.city.apartmentNotary.repayDebt,
+			title: i18n.t("commands:report.debt.title", { lng }),
+			description: i18n.t("commands:report.city.homes.notaryDebt.shortcut", {
+				lng, debt: data.notaryDebt.debt
+			}),
+			customId: HomeMenuIds.MANAGE_HOME_MENU,
+			buttonLabel: i18n.t("commands:report.city.homes.notaryDebt.visitButtonLabel", { lng }),
+			buttonStyle: ReportCityButtonStyles.NAVIGATE
+		});
+	}
+	else if (shouldShowManageHomeMenu(data)) {
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.city.manageHome,

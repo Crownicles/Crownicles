@@ -2,10 +2,10 @@ import {
 	describe, expect, it
 } from "vitest";
 import {
-	formatAffectionHeadline, formatAffectionSheet
+	formatAffectionHeadline, formatAffectionSheet, formatAffectionsCuredBy
 } from "../../src/utils/AlterationDisplayUtils";
 import {
-	ALTERATION_REMEDIES, COOKED_REMEDIES
+	AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES, COOKED_REMEDIES
 } from "../../../Lib/src/constants/AlterationConstants";
 import { REMEDY_SOURCES } from "../../../Lib/src/constants/AffectionSheetConstants";
 import { AffectionSheet } from "../../../Lib/src/types/AffectionSheet";
@@ -55,16 +55,51 @@ describe("The sheet of an affection on Discord", () => {
 	it("tells the cooking level teaching the recipe of a remedy the player does not know yet", () => {
 		expect(formatAffectionSheet(sheet({
 			remedies: [{
-				remedy: COOKED_REMEDIES.FIERY_BROTH, source: REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL, cookingLevel: 31
+				remedy: COOKED_REMEDIES.MOON_INFUSION, source: REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL, cookingLevel: 11
 			}]
-		}), lng, NOW)).toContain("**Bouillon ardent** : recette apprise au niveau 31 de cuisine");
+		}), lng, NOW)).toContain("**Infusion lunaire** : recette apprise au niveau 11 de cuisine");
+	});
+
+	it("distinguishes campaign progress from cooking level", () => {
+		expect(formatAffectionSheet(sheet({
+			remedies: [{
+				remedy: COOKED_REMEDIES.POULTICE, source: REMEDY_SOURCES.RECIPE_CAMPAIGN, requiredProgress: 15
+			}]
+		}), lng, NOW)).toContain("**Cataplasme** : recette apprise après 15 missions de campagne");
 	});
 
 	it("tells the natural end of an affection waiting for its trigger", () => {
-		expect(formatAffectionSheet(sheet({ endTime: NOW - HOUR_MS }), lng, NOW)).toContain("**Fin naturelle** : à la fin du prochain évènement");
 		expect(formatAffectionSheet(sheet({
-			affectionId: "lost", endTime: NOW - HOUR_MS
+			endTime: NOW - HOUR_MS, pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END
+		}), lng, NOW)).toContain("**Fin naturelle** : à la fin du prochain évènement");
+		expect(formatAffectionSheet(sheet({
+			affectionId: "lost", endTime: NOW - HOUR_MS, pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE
 		}), lng, NOW)).toContain("**Fin naturelle** : au prochain choix de destination");
+	});
+
+	it("announces the outstanding condition before the deadline and stops mentioning it once met", () => {
+		const lost = sheet({ affectionId: "lost", pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE });
+		expect(formatAffectionSheet(lost, lng, NOW)).toContain("au plus tôt <t:1795266000:R>, une fois la prochaine destination choisie");
+		expect(formatAffectionHeadline(sheet({ pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END }), lng, NOW))
+			.toContain("au plus tôt <t:1795266000:R>, une fois le prochain événement terminé");
+		expect(formatAffectionSheet(sheet({}), lng, NOW)).not.toContain("au plus tôt");
+	});
+
+	it("distinguishes a complete cure from the effects left by tea and food", () => {
+		const fever = sheet({
+			affectionId: "feverish",
+			remedies: [
+				{ remedy: COOKED_REMEDIES.HERBAL_TEA, source: REMEDY_SOURCES.INVENTORY },
+				{ remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.CITY_INN },
+				{ remedy: ALTERATION_REMEDIES.MEAL, source: REMEDY_SOURCES.CITY_INN }
+			]
+		});
+		const detail = formatAffectionSheet(fever, lng, NOW);
+		expect(detail).toMatch(/Tisane.*soin partiel.*Gelé/u);
+		expect(detail).toMatch(/Repas.*soin partiel.*Malade/u);
+		expect(detail).toMatch(/Lit.*affection entièrement soignée/u);
+		expect(formatAffectionHeadline(fever, lng, NOW)).toMatch(/Tisane.*Gelé/u);
+		expect(formatAffectionsCuredBy(COOKED_REMEDIES.HERBAL_TEA, lng)).toMatch(/Fiévreux.*Gelé/u);
 	});
 
 	it("names each remedy and each source of the game", () => {
@@ -96,13 +131,26 @@ describe("The sheet of an affection on Discord", () => {
 		const headline = plain(formatAffectionHeadline(affection, lng, NOW));
 		expect(headline).toContain("**Cataplasme** : dans votre inventaire");
 		expect(headline).not.toMatch(/Lit|Onguent/u);
-		expect(headline).toContain("- Vous perdez davantage de vie.\n- Vos soins sont réduits.");
+		expect(headline).toContain("- Vous subissez plus de dégâts.\n- Les soins vous rendent moins de PV.");
 		const detail = plain(formatAffectionSheet(affection, lng, NOW));
 		expect(detail).toContain("**Fin naturelle** : <t:1795266000:R>");
 		expect(detail).not.toContain("encore 1 heure");
 		expect(detail).toContain("**Onguent de cristal**");
 		expect(detail.indexOf("**Cataplasme**")).toBeLessThan(detail.indexOf("**Lit**"));
 		expect(formatAffectionHeadline(affection, lng, NOW + HOUR_MS)).toContain("Lit");
+	});
+
+	it("shows the healing cap and the health floor as concrete limits", () => {
+		const injured = formatAffectionSheet(sheet({ affectionId: "injured", effects: ["maxHealthRatio"] }), lng, NOW);
+		const freezing = formatAffectionHeadline(sheet({ affectionId: "freezing", effects: ["spreadHealthLossRatio"] }), lng, NOW);
+		expect(plain(injured)).toContain("**50 %** de vos PV maximum");
+		expect(plain(freezing)).toContain("**1 PV**");
+	});
+
+	it("distinguishes the boat restriction from the random destination", () => {
+		const lost = formatAffectionHeadline(sheet({ affectionId: "lost", effects: ["randomDestination", "disoriented"] }), lng, NOW);
+		expect(lost).toContain("au hasard");
+		expect(lost).toContain("Vous ne pouvez pas rejoindre le bateau de votre guilde.");
 	});
 
 	it("keeps the exact Discord deadline even one second before expiry", () => {

@@ -11,6 +11,10 @@ import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/P
 import { ALTERATION_END_CAUSES } from "../../../../Lib/src/constants/AlterationConstants";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { PlayerDeathPacket } from "../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "../../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
+import {
+	CommandReportBigEventFightResultRes, CommandReportBigEventResultRes
+} from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PlayerLevelUpPacket } from "../../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { PlayerLeavePveIslandPacket } from "../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { ErrorInternalPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
@@ -32,6 +36,34 @@ describe("PacketUtils.sendPackets", () => {
 
 	afterEach(() => {
 		vi.restoreAllMocks();
+	});
+
+	it.each([CommandReportBigEventResultRes, CommandReportBigEventFightResultRes])("includes the crossing in the %s journal only", Result => {
+		const publishSpy = vi.spyOn(mqttClient, "publish")
+			.mockImplementation(() => mqttClient);
+		PacketUtils.sendPackets({
+			...context, keycloakId: "hero"
+		}, [
+			new Result(),
+			makePacket(PlayerDebtRepayablePacket, { keycloakId: "hero" })
+		]);
+		expect(getSentPacketNames(publishSpy)).toEqual([Result.name]);
+		expect(JSON.parse(publishSpy.mock.calls[0][1] as string).packets[0].packet.debtNowRepayable).toBe(true);
+	});
+
+	it("places only the credited recipient's notice after the action, before death", () => {
+		const publishSpy = vi.spyOn(mqttClient, "publish")
+			.mockImplementation(() => mqttClient);
+		PacketUtils.sendPackets({
+			...context, keycloakId: "hero"
+		}, [
+			makePacket(PlayerDebtRepayablePacket, { keycloakId: "other" }),
+			makePacket(PlayerDebtRepayablePacket, { keycloakId: "hero" }),
+			new PlayerDeathPacket(),
+			new PlayerLevelUpPacket()
+		]);
+		expect(getSentPacketNames(publishSpy)).toEqual(["PlayerLevelUpPacket", "PlayerDebtRepayablePacket", "PlayerDeathPacket"]);
+		expect(publishSpy.mock.calls[0][1]).not.toContain("other");
 	});
 
 	it("sends the death packet last so the narration is not cut in half", () => {

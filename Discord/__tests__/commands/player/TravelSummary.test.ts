@@ -28,7 +28,9 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
-import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import {
+	AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES
+} from "../../../../Lib/src/constants/AlterationConstants";
 import { REMEDY_SOURCES } from "../../../../Lib/src/constants/AffectionSheetConstants";
 import {
 	fakeCollectorMessage, wait
@@ -155,12 +157,17 @@ describe("reportTravelSummary", () => {
 
 		await reportTravelSummary({
 			...travelSummaryWithTokens(),
-			affectionSheet: affectionSheet(id, endIn)
+			affectionSheet: {
+				...affectionSheet(id, endIn),
+				...endIn < 0 ? {
+					pendingTrigger: id === "lost" ? AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE : AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END
+				} : {}
+			}
 		}, context);
 
 		const affectionField = shownEmbed?.toJSON().fields?.find(field => field.name === "Affection :");
 		expect(affectionField?.value).toContain(expected);
-		expect(affectionField?.value).toContain("Vous perdez davantage de vie.");
+		expect(affectionField?.value).toContain("Vous subissez plus de dégâts.");
 		expect(affectionField?.value).not.toContain("Lit");
 	});
 
@@ -183,7 +190,7 @@ describe("reportTravelSummary", () => {
 		await wait(0);
 
 		const sheet = (reply.mock.calls[0][0] as { embeds: { toJSON: () => { description: string } }[] }).embeds[0].toJSON().description;
-		expect(sheet).toContain("Vous perdez davantage de vie.");
+		expect(sheet).toContain("Vous subissez plus de dégâts.");
 		expect(sheet).toContain("**Lit** : à l'auberge d'une ville ou dans votre maison");
 		expect(sheet).toContain("**Fin naturelle** : <t:");
 		expect(PacketUtils.sendPacketToBackend).not.toHaveBeenCalled();

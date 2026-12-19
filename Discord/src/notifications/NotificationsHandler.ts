@@ -219,7 +219,7 @@ export abstract class NotificationsHandler {
 			}
 			case PlayerRecoveredNotificationPacket.name: {
 				notificationContent = i18n.t("bot:notificationRecovered", { lng });
-				notificationType = NotificationsTypes.RECOVERED;
+				notificationType = NotificationsTypes.ALTERATIONS_ENDED;
 				break;
 			}
 			case AlterationsEndedNotificationPacket.name: {

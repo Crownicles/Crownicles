@@ -7,13 +7,17 @@ import { applyKingChallengeProgressUnderLock } from "../../../../src/core/kingCh
 import { UnsavedPlayerChangesError } from "../../../../src/core/missions/MissionsController";
 import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerLevelUpPacket } from "../../../../../Lib/src/packets/events/PlayerLevelUpPacket";
+import { PlayerDebtRepayablePacket } from "../../../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
 import { NumberChangeReason } from "../../../../../Lib/src/constants/LogsConstants";
 import {
 	RecipeDiscoverySource, RecipeType
 } from "../../../../../Lib/src/constants/CookingConstants";
 import { RecipeDisplayInfo } from "../../../../../Lib/src/types/CookingTypes";
 import { TokensConstants } from "../../../../../Lib/src/constants/TokensConstants";
-import { getCrowniclesNamespace } from "../../../../../Lib/src/locks/CLSNamespace";
+import {
+	CLS_TRANSACTION_KEY, getCrowniclesNamespace, runInChildContext
+} from "../../../../../Lib/src/locks/CLSNamespace";
+import { bufferUntilCommit } from "../../../../../Lib/src/locks/scheduleAfterCommit";
 import { PlayerActiveObjects } from "../../../../src/core/database/game/models/PlayerActiveObjects";
 import { Maps } from "../../../../src/core/maps/Maps";
 import { TravelTime } from "../../../../src/core/maps/TravelTime";
@@ -39,6 +43,51 @@ describe("Player resources", () => {
 	const harness = setupPlayerRowHarness();
 
 	describe("addMoney", () => {
+		it("signals only the gain that makes the locked debt affordable, including the blessing", async () => {
+			harness.row.money = 40;
+			harness.row.debt = 100;
+			harness.blessings.moneyMultiplier = 1.5;
+			const player = harness.caller({ money: 150, debt: 0 });
+			const response: CrowniclesPacket[] = [];
+			await player.addMoney({
+				amount: 40, response, reason: REASON
+			});
+			expect(harness.row.money).toBe(100);
+			expect(response).toHaveLength(1);
+			expect(response[0]).toBeInstanceOf(PlayerDebtRepayablePacket);
+			expect(response[0]).toMatchObject({ keycloakId: KEYCLOAK_ID });
+
+			const later: CrowniclesPacket[] = [];
+			await harness.caller({ money: 80 }).addMoney({
+				amount: 20, response: later, reason: REASON
+			});
+			expect(later).toEqual([]);
+		});
+
+		it("waits for the outer commit even inside a buffered reward, and ignores gains still below the debt", async () => {
+			harness.row.debt = 50;
+			harness.blessings.moneyMultiplier = 2;
+			const player = harness.caller();
+			const response: CrowniclesPacket[] = [];
+			await player.addMoney({
+				amount: 40, response, reason: REASON, ignoreBlessing: true
+			});
+			expect(response).toEqual([]);
+
+			const afterCommit = vi.fn<() => void>();
+			const transaction = { afterCommit: (callback: () => void) => afterCommit.mockImplementation(callback) };
+			await runInChildContext({ [CLS_TRANSACTION_KEY]: transaction }, () => bufferUntilCommit(response, async packets => {
+				await player.addMoney({
+					amount: 10, response: packets, reason: REASON
+				});
+				expect(packets).toEqual([]);
+			}));
+			expect(response).toEqual([]);
+			afterCommit();
+			expect(response).toHaveLength(1);
+			expect(response[0]).toBeInstanceOf(PlayerDebtRepayablePacket);
+		});
+
 		it("credits the gain on the locked row, progresses the earnMoney mission and synchronizes the caller", async () => {
 			harness.row.money = 150;
 			const player = harness.caller({ money: 100 });
@@ -181,15 +230,16 @@ describe("Player resources", () => {
 			expect(player.money).toBe(70);
 		});
 
-		it("never makes the money negative", async () => {
+		it("counts only the money available on the locked row, even for a stale caller", async () => {
 			harness.row.money = 10;
-			const player = harness.caller();
+			const player = harness.caller({ money: 100 });
 
 			await player.spendMoney({
 				amount: 30, response: [], reason: REASON
 			});
 
 			expect(player.money).toBe(0);
+			expect(harness.missionUpdates[0].count).toBe(10);
 		});
 	});
 

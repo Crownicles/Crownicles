@@ -12,6 +12,7 @@ import { PlayerAffectionFallenPacket } from "./events/PlayerAffectionFallenPacke
 import { PlayerAffectionHealthLostPacket } from "./events/PlayerAffectionHealthLostPacket";
 import { PlayerAlterationEndedPacket } from "./events/PlayerAlterationEndedPacket";
 import { PlayerDeathPacket } from "./events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "./events/PlayerDebtRepayablePacket";
 import { PlayerHealthAffectedPacket } from "./events/PlayerHealthAffectedPacket";
 import { PlayerLeavePveIslandPacket } from "./events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "./events/PlayerLevelUpPacket";
@@ -73,6 +74,7 @@ export const NOTIFICATION_PACKET_NAMES: ReadonlySet<string> = new Set([
 	PlayerAffectionHealthLostPacket.name,
 	PlayerAlterationEndedPacket.name,
 	PlayerDeathPacket.name,
+	PlayerDebtRepayablePacket.name,
 	PlayerHealthAffectedPacket.name,
 	PlayerLeavePveIslandPacket.name,
 	PlayerLevelUpPacket.name,

@@ -23,7 +23,15 @@ export class ReactionCollectorRespawnData extends ReactionCollectorData {
 	// Repair bill of the equipment, and the part of it the money carried does not cover, added to the debt
 	repairBill!: number;
 
+	paidMoney!: number;
+
 	debtAdded!: number;
+
+	debtErased!: number;
+
+	debt!: number;
+
+	alterationId?: string;
 }
 
 export type ReactionCollectorRespawnPacket = AcceptRefusePacket<ReactionCollectorRespawnData>;

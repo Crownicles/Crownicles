@@ -315,7 +315,10 @@ function resultStatus(packet: EventResult, lng: Language): string {
 
 async function sendEventResult(interaction: CrowniclesInteraction, packet: EventResult, content: string, context: PacketContext): Promise<void> {
 	const lng = interaction.userLanguage;
-	const status = resultStatus(packet, lng);
+	const status = StringUtils.joinLines([
+		resultStatus(packet, lng),
+		packet.debtNowRepayable && i18n.t("commands:report.debt.nowRepayable", { lng })
+	]);
 	const sheet = packet.affectionNotice?.sheet;
 	const options = {
 		content,

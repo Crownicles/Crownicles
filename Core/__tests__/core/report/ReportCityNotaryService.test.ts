@@ -325,10 +325,10 @@ describe("debt at the notary", () => {
 		return player;
 	};
 
-	async function repay(player: ReturnType<typeof indebted>): Promise<CrowniclesPacket[]> {
+	async function repay(player: ReturnType<typeof indebted>, snapshot = { money: player.money, debt: player.debt }): Promise<CrowniclesPacket[]> {
 		vi.mocked(withLockedPlayerAndMissions).mockImplementation((_id, body) => body(asPlayer(player)));
 		const response: CrowniclesPacket[] = [];
-		await handleNotaryRepayDebtReaction(asPlayer(player), response);
+		await handleNotaryRepayDebtReaction(asPlayer(player), snapshot, response);
 		return response;
 	}
 
@@ -366,6 +366,20 @@ describe("debt at the notary", () => {
 		expect(player.money).toBe(1000);
 		expect(player.debt).toBe(0);
 		expect(describePackets(response)).toEqual([["CommandReportNotaryDebtRepaidRes", { repaid: 4000, debt: 0 }]]);
+	});
+
+	it("never takes extra money received since opening the menu", async () => {
+		const player = indebted(5000, 4000);
+		const response = await repay(player, { money: 1500, debt: 4000 });
+		expect([player.money, player.debt]).toEqual([3500, 2500]);
+		expect(describePackets(response)).toEqual([["CommandReportNotaryDebtRepaidRes", { repaid: 1500, debt: 2500 }]]);
+	});
+
+	it("rechecks funds at payment time if the player carries less than the preview", async () => {
+		const player = indebted(300, 4000);
+		const response = await repay(player, { money: 1500, debt: 4000 });
+		expect([player.money, player.debt]).toEqual([0, 3700]);
+		expect(describePackets(response)).toEqual([["CommandReportNotaryDebtRepaidRes", { repaid: 300, debt: 3700 }]]);
 	});
 
 	it("repays nothing without money", async () => {

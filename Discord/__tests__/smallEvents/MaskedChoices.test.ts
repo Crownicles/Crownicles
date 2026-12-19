@@ -120,7 +120,7 @@ describe("masked choices", () => {
 		const text = renderedText(await render(new ReactionCollectorBigEvent(1, [{ name: "cutTree" }, { name: "end" }], undefined, {
 			randomChoice: true, fleesFight: true
 		})));
-		expect(text).toContain("Vos décisions partent parfois au hasard.");
+		expect(text).toContain("une autre action peut être choisie au hasard à la place de la vôtre.");
 		expect(text).toContain("vous prendrez la fuite");
 		expect(text.indexOf("vous prendrez la fuite")).toBeLessThan(text.indexOf(EVENTS["1"].possibilities.cutTree.text));
 	});

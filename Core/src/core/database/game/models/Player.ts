@@ -32,10 +32,13 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerDeathPacket } from "../../../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "../../../../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
 import { PlayerLeavePveIslandPacket } from "../../../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "../../../../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { MapLinkDataController } from "../../../../data/MapLink";
-import { scheduleAfterCommit } from "../../../../../../Lib/src/locks/scheduleAfterCommit";
+import {
+	bufferUntilCommit, scheduleAfterCommit
+} from "../../../../../../Lib/src/locks/scheduleAfterCommit";
 import {
 	MapLocation, MapLocationDataController
 } from "../../../../data/MapLocation";
@@ -56,6 +59,7 @@ import {
 import { TopConstants } from "../../../../../../Lib/src/constants/TopConstants";
 import { NumberChangeReason } from "../../../../../../Lib/src/constants/LogsConstants";
 import { InventoryConstants } from "../../../../../../Lib/src/constants/InventoryConstants";
+import { Potion } from "../../../../data/Potion";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
 import { FightConstants } from "../../../../../../Lib/src/constants/FightConstants";
 import { PVEConstants } from "../../../../../../Lib/src/constants/PVEConstants";
@@ -106,7 +110,9 @@ import { applyKingChallengeProgressUnderLock } from "../../../kingChallenge/King
 import { getInitialPlayerGuardGlory } from "../../../fights/kingGuards/KingGuardRating";
 import { getModelSequelize } from "../../../../../../Lib/src/database/ModelUtils";
 import { RespawnConstants } from "../../../../../../Lib/src/constants/RespawnConstants";
-import { capHealthLoss } from "../../../../../../Lib/src/utils/RespawnUtils";
+import {
+	capHealthLoss, getFullRecoveryTime
+} from "../../../../../../Lib/src/utils/RespawnUtils";
 import { MoneyFrozenByDebtError } from "../../../death/MoneyFrozenByDebtError";
 
 export type PlayerEditValueParameters = {
@@ -501,7 +507,7 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Add or remove money to the player
+	 * Add or remove money and return the actual change in parameters.amount.
 	 * @param parameters
 	 */
 	public async addMoney(parameters: EditValueParameters): Promise<Player> {
@@ -510,16 +516,27 @@ export class Player extends Model {
 		}
 		const delta = parameters.amount;
 		if (delta > 0) {
+			let debtNowRepayable = false;
 			await this.mutateWithMission(parameters.response, {
 				missionId: "earnMoney",
 				count: delta
 			}, locked => {
+				const previousMoney = locked.money;
 				locked.money = Math.max(0, locked.money + delta);
+				debtNowRepayable = previousMoney < locked.debt && locked.money >= locked.debt;
 			});
+			if (debtNowRepayable) {
+				await bufferUntilCommit(parameters.response, packets => {
+					packets.push(makePacket(PlayerDebtRepayablePacket, { keycloakId: this.keycloakId }));
+					return Promise.resolve();
+				});
+			}
 		}
 		else {
 			await this.mutateLocked(locked => {
-				locked.money = Math.max(0, locked.money + delta);
+				const previousMoney = locked.money;
+				locked.money = Math.max(0, previousMoney + delta);
+				parameters.amount = locked.money - previousMoney;
 			});
 		}
 		crowniclesInstance?.logsDatabase.logMoneyChange(this.keycloakId, this.money, parameters.reason)
@@ -528,22 +545,25 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Only use when the player is spending money, this must not be used when the player is losing money.
+	 * Only use for spending, not losses. Both the mission and parameters.amount reflect the actual debit.
 	 * The money of a player in debt is frozen: the spending throws a {@link MoneyFrozenByDebtError}, as a safety net behind
 	 * the check of each screen
 	 * @param parameters
 	 */
 	public async spendMoney(parameters: EditValueParameters): Promise<Player> {
 		const amount = Math.abs(parameters.amount);
+		let spent = 0;
 		await this.mutateWithMission(parameters.response, {
 			missionId: "spendMoney",
-			count: amount
+			count: () => spent
 		}, locked => {
 			if (amount > 0 && locked.isMoneyFrozen()) {
 				throw new MoneyFrozenByDebtError(locked.id, locked.debt);
 			}
-			locked.money = Math.max(0, locked.money - amount);
+			spent = Math.min(locked.money, amount);
+			locked.money -= spent;
 		});
+		parameters.amount = spent;
 		crowniclesInstance?.logsDatabase.logMoneyChange(this.keycloakId, this.money, parameters.reason)
 			.then();
 		return this;
@@ -703,7 +723,7 @@ export class Player extends Model {
 	 * @param newLevel
 	 */
 	public async addLevelUpPacket(response: CrowniclesPacket[], newLevel: number, discoveredRecipes: RecipeDisplayInfo[]): Promise<void> {
-		const healthRestored = newLevel % 10 === 0;
+		const healthRestored = newLevel % 10 === 0 && !this.isDead();
 
 		const packet = makePacket(PlayerLevelUpPacket, {
 			keycloakId: this.keycloakId,
@@ -813,11 +833,12 @@ export class Player extends Model {
 		if (this.health > 0) {
 			return false;
 		}
+		const deathDate = this.getDeathDate() ?? new Date();
 		if (this.effectId !== Effect.DEAD.id) {
-			await TravelTime.applyEffect(this, Effect.DEAD, 0, new Date(), reason);
+			await TravelTime.applyEffect(this, Effect.DEAD, 0, deathDate, reason);
 		}
 		if (!response.some(packet => packet instanceof PlayerDeathPacket)) {
-			response.push(makePacket(PlayerDeathPacket, {}));
+			response.push(makePacket(PlayerDeathPacket, { fullRecoveryAt: deathDate.valueOf() + getFullRecoveryTime() }));
 		}
 		return true;
 	}
@@ -1083,6 +1104,9 @@ export class Player extends Model {
 	 */
 	public async giveItem(item: GenericItem, itemLevel = 0, itemEnchantmentId: string | null = null): Promise<boolean> {
 		const invSlots = await InventorySlots.getOfPlayer(this.id);
+		if (item instanceof Potion && item.isRemedy() && await InventorySlots.storeInRemedyPocket(this.id, item)) {
+			return true;
+		}
 		const invInfo = await InventoryInfos.getOfPlayer(this.id);
 		const category = item.getCategory();
 		const equippedItem = invSlots.filter(slot => slot.itemCategory === category && slot.isEquipped())[0];

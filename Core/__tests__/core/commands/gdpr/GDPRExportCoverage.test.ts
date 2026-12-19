@@ -468,7 +468,8 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 	],
 	"PlayerCookingRecipe": [
 		"recipeId",
-		"sourceMapId"
+		"sourceMapId",
+		"firstDosePending"
 	],
 	"GlobalBlessing": [
 		"poolAmount",

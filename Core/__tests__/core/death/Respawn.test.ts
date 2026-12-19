@@ -26,7 +26,7 @@ import { Effect } from "../../../../Lib/src/types/Effect";
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import {
-	CommandRespawnErrorAlreadyAlive, CommandRespawnPacketRes
+	CommandRespawnErrorAlreadyAlive, CommandRespawnPacketRes, CommandRespawnWaitPacketRes
 } from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { EditValueParameters } from "../../../src/core/database/game/EditValueParameters";
@@ -300,6 +300,27 @@ describe("respawnUnderLock", () => {
 });
 
 describe("convalescence", () => {
+	it("quotes the debit and the total debt including an earlier debt and the lethal alteration", async () => {
+		const player = deadPlayer({ money: 30, debt: 200, deathEffectId: Effect.SICK.id });
+		const preview = await getRespawnPreview(player, new Date());
+		expect(preview).toMatchObject({
+			paidMoney: 30, debtAdded: weaponBill - 30, debt: weaponBill + 170, alterationId: Effect.SICK.id
+		});
+	});
+
+	it("does not charge a different amount if the wallet changed before confirmation", async () => {
+		const player = deadPlayer({ money: 0 });
+		const preview = await getRespawnPreview(player, new Date());
+		player.money = 10;
+		const response: CrowniclesPacket[] = [];
+		await respawnUnderLock(player, response, preview);
+		expect(response[0]).toBeInstanceOf(CommandRespawnWaitPacketRes);
+		expect(response[0]).toMatchObject({ quoteChanged: true });
+		expect(player.isDead()).toBe(true);
+		expect(player.addMoney).not.toHaveBeenCalled();
+		expect(player.addScore).not.toHaveBeenCalled();
+	});
+
 	it("is over once the rest made up the whole health, never for a player alive", () => {
 		const recovering = deadPlayer({}, 13 * HOUR_MS);
 		const recovered = deadPlayer({}, 14 * HOUR_MS);

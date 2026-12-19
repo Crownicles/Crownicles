@@ -7,6 +7,7 @@ import {
 } from "../_coreSetup";
 import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
 import { Effect } from "../../../Lib/src/types/Effect";
+import { EventTraces } from "../../src/data/events/EventTraces";
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
@@ -19,6 +20,7 @@ type EventModule = typeof import("../../src/data/BigEvent");
 type MapCacheModule = typeof import("../../src/core/maps/MapCache");
 type MaterialModule = typeof import("../../src/core/database/game/models/Material");
 type OutcomeModule = typeof import("../../src/data/events/PossibilityOutcome");
+type ReportPackets = typeof import("../../../Lib/src/packets/commands/CommandReportPacket");
 
 const N_CONCURRENT = 20;
 const MONEY_DELTA = 10;
@@ -46,6 +48,7 @@ describe("doPossibility locked outcome race", () => {
 		env = await setupCoreForTests("dopossibilitylock");
 		const { MapCache } = loadProductionModule<MapCacheModule>("core/maps/MapCache");
 		MapCache.pveIslandMapLinks = [];
+		MapCache.allPveMapLinks = [];
 		Player = env.crownicles.gameDatabase.sequelize.models.Player as ModelStatic<PlayerType>;
 		PlayerMissionsInfo = env.crownicles.gameDatabase.sequelize.models.PlayerMissionsInfo as ModelStatic<PlayerMissionsInfoType>;
 		locks = loadProductionModule<LocksModule>("../../Lib/src/locks/withLockedEntities");
@@ -87,6 +90,62 @@ describe("doPossibility locked outcome race", () => {
 		}
 		return player;
 	}
+
+	async function playOutcome(player: PlayerType, eventId: number, possibilityName: string, id: string): Promise<CrowniclesPacket[]> {
+		const { BigEventDataController } = loadProductionModule<EventModule>("data/BigEvent");
+		const event = BigEventDataController.instance.getById(eventId);
+		const possibility = (await event?.getPossibilities(player))?.find(([name]) => name === possibilityName);
+		const outcome = event?.getOutcome(possibilityName, id);
+		if (!event || !possibility || !outcome) {
+			throw new Error(`Missing outcome ${eventId}.${possibilityName}.${id}`);
+		}
+		const response: CrowniclesPacket[] = [];
+		await loadProductionModule<ReportModule>("core/report/ReportBigEventService").applyOutcomeUnderLocks(player, {
+			event, possibility, randomOutcome: [id, outcome], time: 60, eventStartDate: new Date(), traces: EventTraces.NONE
+		}, { frontEndOrigin: "test", frontEndSubOrigin: "test" }, response);
+		await player.reload();
+		return response;
+	}
+
+	it("keeps the level but not the level-up heal after a lethal blow", async () => {
+		const player = await createTraveller("lethal-level");
+		await player.update({ level: 49, health: 5 });
+		await player.update({ experience: player.getExperienceNeededToLevelUp() - 1 });
+		const response = await playOutcome(player, 97, "strike", "1");
+		expect(player).toMatchObject({ level: 50, health: 0, effectId: Effect.DEAD.id, deathEffectId: Effect.CONFOUNDED.id });
+		expect(response).toContainEqual(expect.objectContaining({ level: 50, healthRestored: false }));
+		expect(response).toContainEqual(expect.objectContaining({ eventId: 97, health: -5, score: 0 }));
+	});
+
+	it("reports no money lost or life gained at an empty purse and full health", async () => {
+		const player = await createTraveller("empty-purse");
+		await player.update({ health: player.getMaxHealth(), money: 0, mapLinkId: 3 });
+		const response = await playOutcome(player, 22, "buy", "0");
+		expect(player.money).toBe(0);
+		expect(response).toContainEqual(expect.objectContaining({ eventId: 22, money: 0, health: 0 }));
+	});
+
+	it("reports no gains at the injury cap and full energy", async () => {
+		const player = await createTraveller("capped-heal");
+		const health = Math.floor(player.getMaxHealth() / 2);
+		await player.update({
+			health, mapLinkId: 3, fightPointsLost: 0, affectionId: Effect.INJURED.id, affectionStartDate: new Date(Date.now() - 60000),
+			affectionEndDate: new Date(Date.now() + 3600000), affectionLastsUntilTrigger: true
+		});
+		const response = await playOutcome(player, 66, "hints", "1");
+		expect(player.getHealth()).toBe(health);
+		expect(response).toContainEqual(expect.objectContaining({ eventId: 66, health: 0, energy: 0 }));
+	});
+
+	it("rejects a bed used after the outcome was drawn", async () => {
+		const player = await createTraveller("stale-bed");
+		await Player.update({ lastBedUsedAt: new Date(), mapLinkId: 3 }, { where: { id: player.id } });
+		const response = await playOutcome(player, 13, "goInn", "0");
+		const { CommandReportBigEventResultRes } = loadProductionModule<ReportPackets>("../../Lib/src/packets/commands/CommandReportPacket");
+		expect(response.some(packet => packet instanceof CommandReportBigEventResultRes)).toBe(false);
+		expect(response.length).toBeGreaterThan(0);
+		expect(player).toMatchObject({ health: 50, effectId: Effect.NO_EFFECT.id });
+	});
 
 	it("only rewards one of two consumers of the last leather", async () => {
 		const player = await createTraveller("last-leather");
@@ -134,7 +193,7 @@ describe("doPossibility locked outcome race", () => {
 				randomOutcome: ["2", possibility[1].outcomes["2"]],
 				time: 60,
 				eventStartDate: new Date(),
-				nextIntroVariant: undefined
+				traces: EventTraces.NONE
 			}, { frontEndOrigin: "test", frontEndSubOrigin: "test" }, response);
 			expect(response).toHaveLength(0);
 			expect(logs).not.toContain("logBigEvent");

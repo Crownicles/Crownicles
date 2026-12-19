@@ -185,8 +185,7 @@ async function applyOutcomeHealth(outcome: PossibilityOutcome, player: Player, r
 			response,
 			reason: NumberChangeReason.BIG_EVENT
 		};
-		await player.addHealth(healthParameters);
-		return healthParameters.amount;
+		return (await player.addHealth(healthParameters)).applied;
 	}
 	return 0;
 }
@@ -208,29 +207,34 @@ async function applyOutcomeMoneyUnderLock(outcome: PossibilityOutcome, time: num
 	const isMoneyChangePositive = moneyChange > 0;
 	const moneyChangeAbs = Math.abs(moneyChange);
 	if (!isMoneyChangePositive && outcome.tags?.includes(BigEventConstants.MONEY_USAGE_TAG)) {
-		await player.spendMoney({
+		const payment = {
 			response,
 			amount: moneyChangeAbs,
 			reason: NumberChangeReason.BIG_EVENT
-		});
+		};
+		await player.spendMoney(payment);
+		moneyChange = payment.amount ? -payment.amount : 0;
 	}
 	else {
-		await player.addMoney({
+		const parameters = {
 			response,
 			amount: moneyChange,
 			reason: NumberChangeReason.BIG_EVENT
-		});
+		};
+		await player.addMoney(parameters);
+		moneyChange = parameters.amount;
 	}
 	if (!isMoneyChangePositive) {
 		await player.save();
 	}
-	return BlessingManager.getInstance().applyMoneyBlessing(moneyChange);
+	return moneyChange;
 }
 
 function applyOutcomeEnergy(outcome: PossibilityOutcome, player: Player, playerActiveObjects: PlayerActiveObjects): number {
 	if (outcome.energy && outcome.energy !== 0) {
+		const before = player.getCumulativeEnergy(playerActiveObjects);
 		player.addEnergy(outcome.energy, NumberChangeReason.BIG_EVENT, playerActiveObjects);
-		return outcome.energy;
+		return player.getCumulativeEnergy(playerActiveObjects) - before;
 	}
 	return 0;
 }

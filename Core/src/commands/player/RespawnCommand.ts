@@ -12,7 +12,9 @@ import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlock
 import {
 	getRespawnPreview, isFullyRecovered, respawnPlayer
 } from "../../core/death/Respawn";
-import { ReactionCollectorRespawn } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
+import {
+	ReactionCollectorRespawn, ReactionCollectorRespawnData
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
 import {
 	EndCallback, ReactionCollectorInstance
 } from "../../core/utils/ReactionsCollector";
@@ -23,24 +25,23 @@ import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstan
 /**
  * Come back now, or keep resting: the health /respawn gives back grows until it is whole
  */
-function getEndCallback(player: Player, fullRecoveryAt: number): EndCallback {
+function getEndCallback(player: Player, preview: ReactionCollectorRespawnData): EndCallback {
 	return async (collector, response): Promise<void> => {
 		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.RESPAWN);
 		if (collector.getFirstReaction()?.reaction.type === ReactionCollectorAcceptReaction.name) {
-			await respawnPlayer(player, response);
+			await respawnPlayer(player, response, preview);
 			return;
 		}
-		response.push(makePacket(CommandRespawnWaitPacketRes, { fullRecoveryAt }));
+		response.push(makePacket(CommandRespawnWaitPacketRes, { fullRecoveryAt: preview.fullRecoveryAt }));
 	};
 }
 
 export default class RespawnCommand {
 	/**
-	 * Respawn the player. A player who has not rested long enough to come back with their whole health chooses first
-	 * between coming back now and resting longer
+	 * Confirm incomplete recovery or new debt, and always show a preview from the KO shortcut.
 	 * @param response
 	 * @param player
-	 * @param _packet
+	 * @param packet
 	 * @param context
 	 */
 	@commandRequires(CommandRespawnPacketReq, {
@@ -49,17 +50,18 @@ export default class RespawnCommand {
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
-	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandRespawnPacketReq, context: PacketContext): Promise<void> {
+	async execute(response: CrowniclesPacket[], player: Player, packet: CommandRespawnPacketReq, context: PacketContext): Promise<void> {
 		const now = new Date();
 		if (!player.isDead()) {
 			response.push(makePacket(CommandRespawnErrorAlreadyAlive, {}));
 			return;
 		}
-		if (isFullyRecovered(player, now)) {
-			await respawnPlayer(player, response);
+		const preview = await getRespawnPreview(player, now);
+		const needsConfirmation = packet.previewOnly || preview.debtAdded > 0;
+		if (!needsConfirmation && isFullyRecovered(player, now)) {
+			await respawnPlayer(player, response, preview);
 			return;
 		}
-		const preview = await getRespawnPreview(player, now);
 		const collectorPacket = new ReactionCollectorInstance(
 			new ReactionCollectorRespawn(preview),
 			context,
@@ -67,7 +69,7 @@ export default class RespawnCommand {
 				allowedPlayerKeycloakIds: [player.keycloakId],
 				reactionLimit: 1
 			},
-			getEndCallback(player, preview.fullRecoveryAt)
+			getEndCallback(player, preview)
 		)
 			.block(player.keycloakId, BlockingConstants.REASONS.RESPAWN)
 			.build();

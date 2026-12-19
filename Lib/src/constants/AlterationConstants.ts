@@ -99,6 +99,8 @@ export const ALTERATION_END_CAUSES = {
 	// A cooked remedy was drunk
 	COOKED_REMEDY: "cookedRemedy",
 
+	DOCTOR: "doctor",
+
 	// Tokens were spent to skip the activity
 	TOKENS: "tokens",
 
@@ -147,6 +149,10 @@ export const AFFECTION_MINIMUM_DURATION_TRIGGERS = {
 export type AffectionMinimumDurationTrigger = typeof AFFECTION_MINIMUM_DURATION_TRIGGERS[keyof typeof AFFECTION_MINIMUM_DURATION_TRIGGERS];
 
 export abstract class AlterationConstants {
+	static readonly HEALTH_POTION_MINUTES_PER_POWER = 1;
+
+	static readonly HEALTH_POTION_MAX_REMAINING_SHARE = 0.25;
+
 	/**
 	 * Health losses of a fragile player (hurt, injured) are multiplied by this value
 	 */

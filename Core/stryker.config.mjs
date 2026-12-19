@@ -47,6 +47,7 @@ export default {
 		"src/core/report/ReportCatchUpSleepService.ts",
 		"src/core/report/ReportCityBlacksmithService.ts",
 		"src/core/report/ReportCityChestService.ts",
+		"src/core/report/ReportCityDoctorService.ts",
 		"src/core/report/ReportCityEnchanterService.ts",
 		"src/core/report/ReportCityFoodShopService.ts",
 		"src/core/report/ReportCityGuildDomainService.ts",

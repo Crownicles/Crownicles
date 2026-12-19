@@ -66,9 +66,33 @@ describe("migration 095: grant the cooking level recipes, remedies included, the
 
 		expect(await knownRecipeIds(beginner.id)).toEqual([]);
 		expect(await knownRecipeIds(roaster.id)).toEqual(recipeIdsUnlockedAt(31));
-		expect(await knownRecipeIds(roaster.id)).toEqual(expect.arrayContaining(["remedy_fiery_broth", "remedy_moon_infusion", "remedy_stew"]));
-		expect(await knownRecipeIds(roaster.id)).not.toContain("remedy_poultice");
+		expect(await knownRecipeIds(roaster.id)).toEqual(expect.arrayContaining(["remedy_moon_infusion", "potion_speed_5", "potion_defense_5"]));
 		expect(await knownRecipeIds(master.id)).toEqual(recipeIdsUnlockedAt(100));
-		expect(await knownRecipeIds(master.id)).toContain("remedy_crystal_ointment");
+		expect(await knownRecipeIds(master.id)).not.toContain("remedy_crystal_ointment");
+	});
+
+	it("backfills adventure milestones exactly once and preserves earlier discoveries", async () => {
+		const early = loadProductionModule<MigrationModule>("core/database/game/migrations/099-adventure-remedies");
+		const context = env.crownicles.gameDatabase.sequelize.getQueryInterface();
+		const novice = await Player.create({ keycloakId: "early-novice", level: 9, cookingLevel: 10 });
+		const cook = await Player.create({ keycloakId: "early-cook", level: 10, cookingLevel: 11 });
+		const missions = env.crownicles.gameDatabase.sequelize.models.PlayerMissionsInfo;
+		await missions.create({ playerId: novice.id, campaignBlob: "1".repeat(14) });
+		await missions.create({ playerId: cook.id, campaignBlob: "1".repeat(15) });
+		await PlayerCookingRecipe.create({ playerId: novice.id, recipeId: "potion_defense_5" });
+		await early.up({ context });
+		await early.up({ context });
+		expect(await knownRecipeIds(novice.id)).toEqual(["potion_defense_5"]);
+		expect(await knownRecipeIds(cook.id)).toEqual(["remedy_crystal_ointment", "remedy_moon_infusion", "remedy_poultice"]);
+
+		const doses = loadProductionModule<MigrationModule>("core/database/game/migrations/100-remedy-first-doses");
+		await doses.down({ context });
+		await doses.up({ context });
+		const { PlayerCookingRecipe: recipes } = loadProductionModule<typeof import("../../src/core/database/game/models/PlayerCookingRecipe")>("core/database/game/models/PlayerCookingRecipe");
+		expect(await recipes.pendingDoseCount(novice.id)).toBe(0);
+		expect(await recipes.pendingDoseCount(cook.id)).toBe(3);
+		await recipes.collectFirstDoses(cook.id);
+		await early.up({ context });
+		expect(await recipes.pendingDoseCount(cook.id)).toBe(1);
 	});
 });

@@ -11,6 +11,7 @@ import type { InventorySlot as InventorySlotType } from "../../src/core/database
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { CommandReportNotaryDebtRepaidRes } from "../../../Lib/src/packets/commands/CommandReportPacket";
 import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
+import { NumberChangeReason } from "../../../Lib/src/constants/LogsConstants";
 import { Effect } from "../../../Lib/src/types/Effect";
 
 type RespawnModule = typeof import("../../src/core/death/Respawn");
@@ -139,6 +140,41 @@ describe("death rework races", () => {
 		expect(revived?.getHealthValue()).toBe(Math.ceil((revived?.getMaxHealth() ?? 0) * 0.3));
 	});
 
+	it("refuses a stale quote and only charges the refreshed amount after confirmation", async () => {
+		const dead = await createPlayer({
+			money: 0, score: START_SCORE, level: 10, debt: 200, effectId: Effect.DEAD.id
+		});
+		await dead.update({ health: 0 });
+		await equip(dead.id);
+		await dead.reload();
+		const initial = await respawn.getRespawnPreview(dead, new Date());
+		expect(initial.debtAdded).toBeGreaterThan(0);
+		await playerLock.withLockedPlayerAndMissions(dead.id, async locked => {
+			locked.money = 10;
+			await locked.save();
+		});
+
+		const rejected: CrowniclesPacket[] = [];
+		await respawn.respawnPlayer(dead, rejected, initial);
+		expect(rejected).toMatchObject([{ quoteChanged: true }]);
+		await dead.reload();
+		expect(dead.isDead()).toBe(true);
+		expect([dead.score, dead.money, dead.debt]).toEqual([START_SCORE, 10, 200]);
+		expect(logs).not.toContain("logRespawn");
+
+		const refreshed = await respawn.getRespawnPreview(dead, new Date());
+		const accepted: CrowniclesPacket[] = [];
+		await respawn.respawnPlayer(dead, accepted, refreshed);
+		await dead.reload();
+		expect(dead.isDead()).toBe(false);
+		expect(dead.money).toBe(10 - refreshed.paidMoney);
+		expect(dead.debt).toBe(refreshed.debt);
+		expect(dead.score).toBe(START_SCORE - refreshed.lostScore);
+		expect(packetsNamed([accepted], "CommandRespawnPacketRes")).toMatchObject([{
+			debt: refreshed.debt, debtAdded: refreshed.debtAdded, paidMoney: refreshed.paidMoney
+		}]);
+	});
+
 	it(`never makes the money nor the debt negative when ${N_CONCURRENT} repayments race`, async () => {
 		const indebted = await createPlayer({
 			money: 1000, debt: 600
@@ -153,7 +189,7 @@ describe("death rework races", () => {
 			if (!fresh) {
 				throw new Error("The player vanished");
 			}
-			await notary.handleNotaryRepayDebtReaction(fresh, response);
+			await notary.handleNotaryRepayDebtReaction(fresh, { debt: fresh.debt, money: fresh.money }, response);
 			return response;
 		}));
 		const [indebtedResponses, poorResponses] = await Promise.all([repayAll(indebted.id), repayAll(poor.id)]);
@@ -191,11 +227,34 @@ describe("death rework races", () => {
 		expect(logs).not.toContain("logRespawn");
 	});
 
+	it("signals one committed gain at the repayment threshold, even when several arrive together", async () => {
+		const debtor = await createPlayer({ money: 90, debt: 100 });
+		const gain = async (response: CrowniclesPacket[], rollback = false): Promise<void> => {
+			await playerLock.withLockedPlayerAndMissions(debtor.id, async locked => {
+				await locked.addMoney({
+					response, amount: 10, ignoreBlessing: true, reason: NumberChangeReason.BIG_EVENT
+				});
+				if (rollback) {
+					throw new Error("Rollback gain");
+				}
+			});
+		};
+		const cancelled: CrowniclesPacket[] = [];
+		await expect(gain(cancelled, true)).rejects.toThrow("Rollback gain");
+		expect(packetsNamed([cancelled], "PlayerDebtRepayablePacket")).toHaveLength(0);
+
+		const responses = Array.from({ length: N_CONCURRENT }, (): CrowniclesPacket[] => []);
+		await runAllOrThrow(responses.map(response => gain(response)));
+		await debtor.reload();
+		expect(debtor.money).toBe(90 + 10 * N_CONCURRENT);
+		expect(packetsNamed(responses, "PlayerDebtRepayablePacket")).toHaveLength(1);
+	});
+
 	it("drops repayment packets and log when the outer transaction rolls back", async () => {
 		const debtor = await createPlayer({ money: 300, debt: 1000 });
 		const response: CrowniclesPacket[] = [];
 		await expect(playerLock.withLockedPlayerAndMissions(debtor.id, async locked => {
-			await notary.repayDebtUnderLock(locked, response);
+			await notary.repayDebtUnderLock(locked, 300, response);
 			expect(locked.debt).toBe(700);
 			throw new Error("Rollback repayment");
 		})).rejects.toThrow("Rollback repayment");

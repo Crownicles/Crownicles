@@ -1,6 +1,7 @@
 import { PacketContext } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	CommandReportCatchUpSleepRes,
+	CommandReportDoctorRes,
 	CommandReportEatInnMealRes,
 	CommandReportSleepRoomRes
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
@@ -11,6 +12,25 @@ import { MessagesUtils } from "../../../../utils/MessagesUtils";
 import {
 	escapeUsername, StringUtils
 } from "../../../../utils/StringUtils";
+
+export async function handleDoctor(packet: CommandReportDoctorRes, context: PacketContext): Promise<void> {
+	const interaction = MessagesUtils.getCurrentInteraction(context);
+	if (!interaction) {
+		return;
+	}
+	const lng = interaction.userLanguage;
+	const embed = new CrowniclesEmbed()
+		.setTitle(i18n.t("commands:doctor.title", { lng }))
+		.setDescription(StringUtils.joinLines([
+			i18n.t("commands:doctor.result", {
+				lng, price: packet.moneySpent, health: packet.health
+			}),
+			packet.curedAffectionId && i18n.t("commands:doctor.cured", {
+				lng, affection: i18n.t(`models:alterations.names.${packet.curedAffectionId}`, { lng })
+			})
+		]));
+	await interaction.editReply({ embeds: [embed] });
+}
 
 export async function handleEatInnMeal(packet: CommandReportEatInnMealRes, context: PacketContext): Promise<void> {
 	const interaction = MessagesUtils.getCurrentInteraction(context);

@@ -41,7 +41,16 @@ import { ReactionCollectorAcceptReaction } from "../../../../Lib/src/packets/int
 import { ItemWithDetails } from "../../../../Lib/src/types/ItemWithDetails";
 import { MainItem } from "../../data/MainItem";
 import { SupportItem } from "../../data/SupportItem";
-import { CommandDrinkPacketRes } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
+import {
+	CommandDrinkCancelDrink, CommandDrinkPacketRes
+} from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
+import {
+	bufferUntilCommit, scheduleAfterCommit
+} from "../../../../Lib/src/locks/scheduleAfterCommit";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import {
+	easeAffectionUnderLock, runUnderAlterationsLock
+} from "../alterations/PlayerAlterations";
 import { TravelTime } from "../maps/TravelTime";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { Homes } from "../database/game/models/Home";
@@ -225,8 +234,7 @@ async function manageMoneyPayment(response: CrowniclesPacket[], player: Player, 
  * @param autoSell
  */
 async function manageItemRefusal(response: CrowniclesPacket[], {
-	player,
-	inventorySlots
+	player
 }: WhoIsConcerned, item: GenericItem, money: number, autoSell: boolean): Promise<void> {
 	response.push(makePacket(ItemRefusePacket, {
 		item: {
@@ -240,7 +248,7 @@ async function manageItemRefusal(response: CrowniclesPacket[], {
 	await player.reload();
 	await MissionsController.update(player, response, {
 		missionId: "havePotions",
-		count: countNbOfPotions(inventorySlots),
+		count: countNbOfPotions(await InventorySlots.getOfPlayer(player.id, true)),
 		set: true
 	});
 }
@@ -328,7 +336,7 @@ function getMoreThan2ItemsSwitchingEndCallback(
 			await consumePotion(response, itemToGive.item as Potion, whoIsConcerned.player, InventorySlots.slotsToActiveObjects(whoIsConcerned.inventorySlots));
 			await whoIsConcerned.player.save();
 			await MissionsController.update(whoIsConcerned.player, response, { missionId: "findOrBuyItem" });
-			await checkDrinkPotionMissions(response, whoIsConcerned.player, itemToGive.item as Potion, await InventorySlots.getOfPlayer(whoIsConcerned.player.id));
+			await checkDrinkPotionMissions(response, whoIsConcerned.player, itemToGive.item as Potion, await InventorySlots.getOfPlayer(whoIsConcerned.player.id, true));
 		}
 		else {
 			await sellOrKeepItem(response, whoIsConcerned, concernedItems, sellKeepOptions);
@@ -403,7 +411,7 @@ async function manageGiveItemRelateds(response: CrowniclesPacket[], player: Play
 	await MissionsController.update(player, response, { missionId: "findOrBuyItem" });
 	await MissionsController.update(player, response, {
 		missionId: "havePotions",
-		count: countNbOfPotions(await InventorySlots.getOfPlayer(player.id)),
+		count: countNbOfPotions(await InventorySlots.getOfPlayer(player.id, true)),
 		set: true
 	});
 	await updateHaveItemRarityMission(player, response);
@@ -427,7 +435,7 @@ function getGiveItemToPlayerEndCallback(
 			await consumePotion(response, concernedItems.itemToGive.item as Potion, whoIsConcerned.player, InventorySlots.slotsToActiveObjects(whoIsConcerned.inventorySlots));
 			await whoIsConcerned.player.save();
 			await MissionsController.update(whoIsConcerned.player, response, { missionId: "findOrBuyItem" });
-			await checkDrinkPotionMissions(response, whoIsConcerned.player, concernedItems.itemToGive.item as Potion, await InventorySlots.getOfPlayer(whoIsConcerned.player.id));
+			await checkDrinkPotionMissions(response, whoIsConcerned.player, concernedItems.itemToGive.item as Potion, await InventorySlots.getOfPlayer(whoIsConcerned.player.id, true));
 		}
 		else {
 			await sellOrKeepItem(response, whoIsConcerned, concernedItems, {
@@ -904,6 +912,38 @@ export function getItemByIdAndCategory(itemId: number, category: ItemCategory): 
 }
 
 /**
+ * A found potion is consumed directly; a stored potion must still be in the selected slot.
+ * Keep the inventory change, health gain and shorter affection in one transaction.
+ */
+export async function drinkHealthPotion(response: CrowniclesPacket[], potion: Potion, player: Player, slot?: number): Promise<void> {
+	await runUnderAlterationsLock(player, async locked => {
+		if (slot !== undefined && !await InventorySlots.removePotionIfHeld(locked.id, slot, potion.id)) {
+			response.push(makePacket(CommandDrinkCancelDrink, {}));
+			return;
+		}
+		await bufferUntilCommit(response, async packets => {
+			const { applied } = await locked.addHealth({
+				amount: Math.round(potion.power * BlessingManager.getInstance().getHealthPotionMultiplier()),
+				response: packets,
+				reason: NumberChangeReason.DRINK
+			});
+			const relief = await easeAffectionUnderLock(locked, potion.power, new Date());
+			packets.push(makePacket(CommandDrinkPacketRes, {
+				value: applied,
+				itemNature: potion.nature,
+				...relief ? { relief } : {}
+			}));
+			if (slot !== undefined) {
+				await checkDrinkPotionMissions(packets, locked, potion, await InventorySlots.getOfPlayer(locked.id, true));
+				scheduleAfterCommit(async () => {
+					await crowniclesInstance.logsDatabase.logItemSell(locked.keycloakId, potion);
+				}, error => CrowniclesLogger.errorWithObj("Failed to log health potion consumption", error));
+			}
+		});
+	});
+}
+
+/**
  * Consumes the given potion
  * @param response
  * @param potion
@@ -911,6 +951,10 @@ export function getItemByIdAndCategory(itemId: number, category: ItemCategory): 
  * @param playerActiveObjects
  */
 export async function consumePotion(response: CrowniclesPacket[], potion: Potion, player: Player, playerActiveObjects: PlayerActiveObjects): Promise<void> {
+	if (potion.nature === ItemNature.HEALTH) {
+		await drinkHealthPotion(response, potion, player);
+		return;
+	}
 	const packet = makePacket(CommandDrinkPacketRes, {
 		value: potion.power,
 		itemNature: potion.nature
@@ -918,13 +962,6 @@ export async function consumePotion(response: CrowniclesPacket[], potion: Potion
 	response.push(packet);
 
 	switch (potion.nature) {
-		case ItemNature.HEALTH:
-			await player.addHealth({
-				amount: Math.round(potion.power * BlessingManager.getInstance().getHealthPotionMultiplier()),
-				response,
-				reason: NumberChangeReason.DRINK
-			});
-			break;
 		case ItemNature.ENERGY:
 			player.addEnergy(potion.power, NumberChangeReason.DRINK, playerActiveObjects);
 			break;

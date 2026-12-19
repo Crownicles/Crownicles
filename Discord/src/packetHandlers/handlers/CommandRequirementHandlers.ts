@@ -19,7 +19,7 @@ import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import {
 	buildExitButtonsRow, collectExitButtons
 } from "../../utils/AlterationExitButtons";
-import { formatAffectionLasting } from "../../utils/AlterationDisplayUtils";
+import { formatSheetDuration } from "../../utils/AlterationDisplayUtils";
 import {
 	collectRemedies, remediesRow
 } from "../../utils/AffectionDetails";
@@ -49,7 +49,7 @@ function buildRefusalDescription(packet: RequirementEffectPacket, alterationDesc
 			lng,
 			affectionId: packet.currentEffectId
 		}),
-		packet.affectionSheet && formatAffectionLasting(packet.affectionSheet.affectionId, packet.affectionSheet.endTime, lng)
+		packet.affectionSheet && formatSheetDuration(packet.affectionSheet, lng)
 	]);
 }
 

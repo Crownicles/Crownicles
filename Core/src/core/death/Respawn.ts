@@ -9,7 +9,7 @@ import {
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import {
-	CommandRespawnErrorAlreadyAlive, CommandRespawnPacketRes
+	CommandRespawnErrorAlreadyAlive, CommandRespawnPacketRes, CommandRespawnWaitPacketRes
 } from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import {
@@ -29,6 +29,8 @@ import { MapLinkDataController } from "../../data/MapLink";
 import { TravelTime } from "../maps/TravelTime";
 import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { crowniclesInstance } from "../../app";
+
+type RespawnCharges = Pick<CommandRespawnPacketRes, "lostScore" | "repairBill" | "paidMoney" | "debtAdded" | "debtErased" | "debt">;
 
 /**
  * Time the dead player spent down since their death, 0 for a player alive
@@ -95,6 +97,15 @@ async function getRespawnCost(player: Locked<Player>, date: Date): Promise<Respa
 	};
 }
 
+function chargesOf(cost: RespawnCost): RespawnCharges {
+	const {
+		paid, ...debt
+	} = cost.settlement;
+	return {
+		lostScore: cost.lostScore, repairBill: cost.repairBill, paidMoney: paid, ...debt
+	};
+}
+
 /**
  * What /respawn would give back and cost now, to choose between coming back now and resting longer
  * @param player - A dead player
@@ -106,9 +117,8 @@ export async function getRespawnPreview(player: Player, date: Date): Promise<Rea
 		health: cost.health,
 		maxHealth: player.getMaxHealth(),
 		fullRecoveryAt: getFullRecoveryDate(player)?.valueOf() ?? date.valueOf(),
-		lostScore: cost.lostScore,
-		repairBill: cost.repairBill,
-		debtAdded: cost.settlement.debtAdded
+		...chargesOf(cost),
+		...player.deathEffectId ? { alterationId: player.deathEffectId } : {}
 	};
 }
 
@@ -168,15 +178,10 @@ async function restartTravelUnderLock(player: Locked<Player>): Promise<void> {
 
 function buildRespawnPacket(player: Locked<Player>, cost: RespawnCost, alteration: LethalAlteration | null): CommandRespawnPacketRes {
 	return makePacket(CommandRespawnPacketRes, {
-		lostScore: cost.lostScore,
+		...chargesOf(cost),
 		health: player.getHealth(),
 		maxHealth: player.getMaxHealth(),
 		restedHealth: cost.restedHealth,
-		repairBill: cost.repairBill,
-		paidMoney: cost.settlement.paid,
-		debtAdded: cost.settlement.debtAdded,
-		debtErased: cost.settlement.debtErased,
-		debt: cost.settlement.debt,
 		...alteration
 			? {
 				alteration: {
@@ -188,18 +193,33 @@ function buildRespawnPacket(player: Locked<Player>, cost: RespawnCost, alteratio
 	});
 }
 
+function matchesPreview(player: Player, cost: RespawnCost, preview: ReactionCollectorRespawnData): boolean {
+	if (getFullRecoveryDate(player)?.valueOf() !== preview.fullRecoveryAt || cost.health < preview.health) {
+		return false;
+	}
+	const charges = chargesOf(cost);
+	return (Object.keys(charges) as (keyof RespawnCharges)[]).every(key => charges[key] === preview[key]);
+}
+
 /**
  * Bring a dead player back to life. Runs under the lock of the player and its missions: the death is checked on the
  * locked row, so that two simultaneous /respawn bill the player once
  * @param player
  * @param response
+ * @param preview - Recheck the quote under lock, allowing the player to recover more health while choosing
  */
-export async function respawnUnderLock(player: Locked<Player>, response: CrowniclesPacket[]): Promise<void> {
+export async function respawnUnderLock(player: Locked<Player>, response: CrowniclesPacket[], preview?: ReactionCollectorRespawnData): Promise<void> {
 	if (!player.isDead()) {
 		response.push(makePacket(CommandRespawnErrorAlreadyAlive, {}));
 		return;
 	}
 	const cost = await getRespawnCost(player, new Date());
+	if (preview && !matchesPreview(player, cost, preview)) {
+		response.push(makePacket(CommandRespawnWaitPacketRes, {
+			fullRecoveryAt: preview.fullRecoveryAt, quoteChanged: true
+		}));
+		return;
+	}
 	await bufferUntilCommit(response, async packets => {
 		await payRespawnCostUnderLock(player, cost, packets);
 		await restartTravelUnderLock(player);
@@ -209,21 +229,16 @@ export async function respawnUnderLock(player: Locked<Player>, response: Crownic
 	});
 
 	const { keycloakId } = player;
-	scheduleAfterCommit(() => crowniclesInstance.logsDatabase.logRespawn(keycloakId, {
-		lostScore: cost.lostScore,
-		repairBill: cost.repairBill,
-		paidMoney: cost.settlement.paid,
-		debtAdded: cost.settlement.debtAdded,
-		debtErased: cost.settlement.debtErased,
-		debt: cost.settlement.debt
-	}), error => CrowniclesLogger.errorWithObj("Failed to log respawn", error));
+	scheduleAfterCommit(() => crowniclesInstance.logsDatabase.logRespawn(keycloakId, chargesOf(cost)),
+		error => CrowniclesLogger.errorWithObj("Failed to log respawn", error));
 }
 
 /**
  * Bring a dead player back to life (/respawn)
  * @param player
  * @param response
+ * @param preview - The cost shown to the player
  */
-export async function respawnPlayer(player: Player, response: CrowniclesPacket[]): Promise<void> {
-	await withLockedPlayerAndMissions(player.id, lockedPlayer => respawnUnderLock(lockedPlayer, response));
+export async function respawnPlayer(player: Player, response: CrowniclesPacket[], preview?: ReactionCollectorRespawnData): Promise<void> {
+	await withLockedPlayerAndMissions(player.id, lockedPlayer => respawnUnderLock(lockedPlayer, response, preview));
 }

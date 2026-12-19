@@ -10,12 +10,17 @@ import {
 } from "../../bot/CrowniclesShard";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import {
-	asMinutes, minutesToHours
+	asMinutes, minutesToHours, printTimeBeforeDate
 } from "../../../../Lib/src/utils/TimeUtils";
+import { RespawnConstants } from "../../../../Lib/src/constants/RespawnConstants";
+import {
+	collectRespawnPreview, respawnPreviewRow
+} from "../../commands/player/RespawnCommand";
 import { GuildLevelUpPacket } from "../../../../Lib/src/packets/events/GuildLevelUpPacket";
 import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "../../../../Lib/src/packets/events/MissionsExpiredPacket";
 import { PlayerDeathPacket } from "../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "../../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
@@ -465,7 +470,7 @@ export default class EventsHandlers {
 	}
 
 	@packetHandler(PlayerDeathPacket)
-	async playerDeath(context: PacketContext, _packet: PlayerDeathPacket): Promise<void> {
+	async playerDeath(context: PacketContext, packet: PlayerDeathPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 
 		if (!interaction) {
@@ -474,26 +479,34 @@ export default class EventsHandlers {
 
 		const lng = interaction.userLanguage;
 
-		await interaction.channel.send({
+		const recovery = {
+			lng,
+			percent: Math.round(RespawnConstants.HEALTH_RESTORED_RATIO * 100),
+			time: printTimeBeforeDate(packet.fullRecoveryAt)
+		};
+		const message = await interaction.channel.send({
+			components: [respawnPreviewRow(lng)],
 			embeds: [
 				new CrowniclesEmbed()
 					.formatAuthor(i18n.t("models:players.koTitle", {
 						lng,
 						pseudo: escapeUsername(interaction.user.displayName)
 					}), interaction.user)
-					.setDescription(i18n.t("models:players.koDesc", { lng }))
+					.setDescription(i18n.t("models:players.koDesc", recovery))
 					.setErrorColor()
 			]
 		});
 
-		interaction.user.send({
+		if (message) {
+			collectRespawnPreview(message, context);
+		}
+		await interaction.user.send({
 			embeds: [
 				new CrowniclesEmbed()
 					.formatAuthor(i18n.t("models:players.koDmTitle", { lng }), interaction.user)
-					.setDescription(i18n.t("models:players.koDmDesc", { lng }))
+					.setDescription(i18n.t("models:players.koDmDesc", recovery))
 			]
-		}).then()
-			.catch();
+		}).catch(error => CrowniclesLogger.warn(`Could not send KO reminder: ${error}`));
 	}
 
 	@packetHandler(PlayerAlterationEndedPacket)
@@ -517,6 +530,19 @@ export default class EventsHandlers {
 			buildDescription: lng => formatAffectionNotice(packet, lng, { nameInTitle: !packet.previousAffectionId }),
 			sheet: packet.sheet
 		});
+	}
+
+	@packetHandler(PlayerDebtRepayablePacket)
+	async playerDebtRepayable(context: PacketContext, packet: PlayerDebtRepayablePacket): Promise<void> {
+		const interaction = context.discord ? DiscordCache.getInteraction(context.discord.interaction) : null;
+		if (!interaction || packet.keycloakId !== context.keycloakId) {
+			return;
+		}
+		const lng = interaction.userLanguage;
+		const embed = new CrowniclesEmbed()
+			.formatAuthor(i18n.t("commands:report.debt.title", { lng }), interaction.user)
+			.setDescription(i18n.t("commands:report.debt.nowRepayable", { lng }));
+		await interaction.channel.send({ embeds: [embed] });
 	}
 
 	@packetHandler(PlayerHealthAffectedPacket)

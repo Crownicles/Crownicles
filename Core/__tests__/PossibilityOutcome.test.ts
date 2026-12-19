@@ -124,7 +124,7 @@ describe("applyPossibilityOutcome", () => {
 				// The health is saved under the lock of the player, before the experience reloads it
 				currentHealth += amount;
 				persistedHealth = currentHealth;
-				return true;
+				return { applied: amount };
 			}),
 			addMoney: vi.fn().mockResolvedValue(undefined),
 			addScore: vi.fn().mockResolvedValue(undefined),
@@ -272,7 +272,7 @@ describe("applyPossibilityOutcome", () => {
 			effectId: "",
 			addEnergy: vi.fn(),
 			addExperience: vi.fn().mockResolvedValue(undefined),
-			addHealth: vi.fn().mockResolvedValue(undefined),
+			addHealth: vi.fn().mockResolvedValue({ applied: 30 }),
 			addMoney: vi.fn().mockResolvedValue(undefined),
 			addScore: vi.fn().mockResolvedValue(undefined),
 			addTokens: vi.fn().mockResolvedValue(undefined),
@@ -417,11 +417,12 @@ describe("applyPossibilityOutcome of a lethal report", () => {
 				if (!parameters.uncappedLoss) {
 					parameters.amount = Math.max(parameters.amount, -lossCap);
 				}
+				const before = health;
 				health = Math.max(0, health + parameters.amount);
 				if (health === 0) {
 					player.effectId = Effect.DEAD.id;
 				}
-				return Promise.resolve();
+				return Promise.resolve({ applied: health - before });
 			}),
 			getHealthValue: () => health,
 			addMoney: vi.fn().mockResolvedValue(undefined),

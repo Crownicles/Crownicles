@@ -1,20 +1,21 @@
 {
-  "level": 6,
+  "level": 2,
   "recipeType": "REMEDY_POULTICE",
   "plants": [
     {
-      "plantId": 6,
-      "quantity": 2
-    },
-    {
       "plantId": 1,
+      "quantity": 2
+    }
+  ],
+  "materials": [
+    {
+      "materialId": 20,
       "quantity": 1
     }
   ],
-  "materials": [],
   "outputType": "potion",
   "potionId": 102,
   "discoveredByDefault": false,
-  "discoverySource": "COOKING_LEVEL",
+  "discoverySource": "CAMPAIGN_MILESTONE",
   "petFood": null
 }

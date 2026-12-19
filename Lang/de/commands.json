@@ -624,6 +624,9 @@
     "title": ":bulb: Ideen"
   },
   "inventory": {
+    "remedyPocket": "Extra-Fach für ein Heilmittel",
+    "pendingDoses": "Ausstehende Gratisdosen: **{{amount}}**. Schaffe Platz und hole sie mit {command:drink} ab.",
+    "firstDose": "Zu jedem neuen Heilmittelrezept erhältst du eine erste Dosis gratis. Ist dein Beutel voll, kannst du sie mit {command:drink} abholen, sobald Platz frei ist.",
     "armors_one": "Armierung/Bouclier ({{count}}/{{max}}):",
     "armors_other": "Armierungen/Boucliers ({{count}}/{{max}}):",
     "emptySlot": ":black_large_square: ** Leere Position * *",
@@ -807,7 +810,30 @@
     "rarityTemplate": "$t(items:rarities.{{rarity}}) | {{percentageOrDescription}}",
     "title": ":slot_machine: Schlechtigkeit der Ausrüstung"
   },
+  "doctor": {
+    "title": "Arzt",
+    "healthOnly": "Im Gasthaus oder beim Arzt kannst du Lebenspunkte zurückgewinnen.",
+    "seeCare": "Behandlungen ansehen",
+    "preview": "Leben: **{{current}} → {{max}} LP** (+{{gain}}). Sofortige Behandlung ohne Wartezeit zwischen zwei Besuchen.",
+    "cure": "Vollständige Heilung: **{{affection}}**.",
+    "confirm": "Für {{price, number}} Münzen bestätigen",
+    "frozen": "Begleiche vor dem Arztbesuch deine Schulden beim Notar.",
+    "result": "Der Arzt stellt für **{{price, number}}** {emote:unitValues.money} alle Lebenspunkte wieder her (**{{health}} LP**).",
+    "cured": "Geheiltes Leiden: **{{affection}}**."
+  },
   "report": {
+    "affectionTimeLeft": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Ende {{time}}",
+    "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** bis zum Ende des nächsten Ereignisses",
+    "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** bis zur Wahl des nächsten Reiseziels",
+    "healthAlert": {
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Du hast nur noch wenige Lebenspunkte"
+    },
+    "debt": {
+      "title": "Schulden beim Notar",
+      "nowRepayable": "Du hast jetzt genug Münzen, um deine Schulden beim Notar zu begleichen.",
+      "description": "{emote:unitValues.lostMoney} Wegen deiner Schulden von **{{debt, number}}** {emote:unitValues.money} ist dein Geld gesperrt. Dir fehlen **{{missing, number}}** {emote:unitValues.money}, um sie beim Notar in der nächsten Stadt zu begleichen.",
+      "enough": "{emote:unitValues.lostMoney} Du hast genug, um deine Schulden von **{{debt, number}}** {emote:unitValues.money} beim Notar in der nächsten Stadt zu begleichen und dein Geld freizugeben."
+    },
     "adviceTitle": "Tipp:",
     "chooseDestinationIndications": "Wählen Sie ein Reiseziel aus. Die angegebenen Gebiete sind diejenigen, die Ihr Begleiter dort auf einer Expedition erkunden kann:",
     "choseMapMinutes_one": "Sie haben sich entschieden, eine Reise nach {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}** anzutreten. Diese Fahrt wird ungefähr **{{timeDisplay}}** dauern.",
@@ -878,6 +904,13 @@
     "travellingDescriptionWithoutSmallEvent": "Es läuft alles gut in Ihrem Abenteuer. Nächster Halt {{time}}.",
     "travellingTitle": "Sie sind gerade dabei, Fortschritte zu machen!",
     "city": {
+      "heal": {
+        "label": "Behandeln lassen",
+        "description": "Heilmittel, Arzt und Behandlungen in der Stadt.",
+        "button": "Heilmittel ansehen",
+        "title": "{{pseudo}}, Behandlung",
+        "goToInn": "Zum Gasthaus"
+      },
       "placeholder": "Wählen Sie etwas, das Sie tun wollen",
       "title": "{{pseudo}}Sie sind in der Stadt!",
       "description": "{emote:commands.report} Ihr seid in **{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name)** angekommen.\n\nDie gepflasterten Straßen rund um euch sind voller Leben: Händler, Abenteurer und Handwerker gehen ihren Geschäften nach. Es stehen euch zahlreiche Dienstleistungen zur Verfügung, doch die Straße wartet auf niemanden.",
@@ -1216,6 +1249,15 @@
         }
       },
       "homes": {
+        "notaryDebt": {
+          "visitButtonLabel": "Zum Notar",
+          "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Der Notar schlägt deinen Eintrag im Schuldenbuch auf.",
+          "shortcut": "Du schuldest **{{debt, number}}** {emote:unitValues.money}. Der Notar nimmt auch Teilzahlungen an.",
+          "description": "Du schuldest **{{debt, number}}** {emote:unitValues.money} und trägst **{{money, number}}** {emote:unitValues.money} bei dir. Dein Geld bleibt bis zur vollständigen Rückzahlung gesperrt.\nRestschuld nach dieser Zahlung: **{{remaining, number}}** {emote:unitValues.money}.",
+          "noMoney": "Du hast keine Münzen dabei. Du musst noch **{{remaining, number}}** {emote:unitValues.money} zurückzahlen, um dein Geld freizugeben.",
+          "repayButtonLabel": "{{amount, number}} zurückzahlen",
+          "settleButtonLabel": "Schulden begleichen ({{amount, number}})"
+        },
         "goToOwnedHome": "Zu Ihrem Haus gehen",
         "goToOwnedHomeDescription": "Hinter dieser Tür erwartet Sie eine Oase der Ruhe mit allen Annehmlichkeiten, die Sie brauchen, um sich auf Ihre nächsten Abenteuer vorzubereiten.",
         "goToOwnedApartment": "Besuchen Sie Ihre Unterkunft",
@@ -2331,14 +2373,48 @@
     }
   },
   "respawn": {
-    "response_other": "{{respawnEmote}} | ** {{pseudo}} ** Wir haben Sie erfolgreich wiederbelebt! Bitte beachte jedoch, dass {{count, number}} {{scoreEmote}} während der Operation von deinem Punktestand abgezogen wurden!",
-    "response_one": "{{respawnEmote}} | ** {{pseudo}} ** Wir haben Sie erfolgreich wiederbelebt! Bitte beachte jedoch, dass dir während der Operation 1 {{scoreEmote}} von deiner Punktzahl abgezogen wurde!",
-    "alreadyAlive": "Es scheint, dass Sie nicht k.o. sind... Sie brauchen unsere Dienste nicht."
+    "alreadyAlive": "Es scheint, dass Sie nicht k.o. sind... Sie brauchen unsere Dienste nicht.",
+    "title": "{{pseudo}}, Sie kommen wieder zu sich",
+    "description": "{emote:commands.respawn} Sie öffnen die Augen und brechen am Ausgangspunkt Ihrer Reise erneut auf.",
+    "previewButton": "Bedingungen für die Rückkehr ansehen",
+    "health": "{emote:unitValues.health} Lebenspunkte: **{{health, number}} / {{maxHealth, number}}**",
+    "healthWithRest": "{emote:unitValues.health} Lebenspunkte: **{{health, number}} / {{maxHealth, number}}**, davon **{{rested, number}}** durch Ruhe zurückgewonnen",
+    "confirm": {
+      "title": "{{pseudo}}, möchten Sie wieder aufbrechen?",
+      "health": "{emote:unitValues.health} Lebenspunkte bei der Rückkehr: **{{health, number}} / {{maxHealth, number}}**",
+      "fullRecovery": "{emote:notifications.types.recovered} Wenn Sie liegen bleiben, haben Sie <t:{{fullRecoveryAt}}:R> wieder alle Lebenspunkte.",
+      "ready": "{emote:notifications.types.recovered} Sie haben wieder alle Lebenspunkte.",
+      "restart": "Sie beginnen Ihre Reise wieder am Ausgangspunkt.",
+      "restHint": "Ruhe bringt Ihnen Lebenspunkte zurück, ändert aber nichts an den Kosten der Rückkehr.",
+      "costTitle": "Kosten der Rückkehr",
+      "paid": "Abbuchung bei der Rückkehr: **{{paid, number}}** {emote:unitValues.money}",
+      "debtTotal": "Schulden nach der Rückkehr: **{{debt, number}}** {emote:unitValues.money}",
+      "accept": "Mit {{health, number}} LP aufbrechen",
+      "refuse": "Weiter ausruhen",
+      "cancel": "Liegen bleiben",
+      "why": "Wie kommt der Betrag zustande?",
+      "explanation": "Die Reparaturkosten hängen von Ihrer Waffe, Ihrer Rüstung und Ihrem angelegten Gegenstand ab, einschließlich Verbesserungen und Verzauberungen. Es zählt der höchste Betrag im Vergleich zwischen Ihrer aktuellen Ausrüstung und der Ausrüstung bei den letzten {{count, number}} großen Ereignissen. Ihre Stufe bestimmt die Schuldengrenze.",
+      "frozen": "Sie können reisen und Geld verdienen, es aber erst nach Tilgung Ihrer Schulden wieder ausgeben.",
+      "changed": "Die Kosten der Rückkehr haben sich geändert. Es wurde nichts abgezogen. Rufen Sie {command:respawn} erneut auf, um die neuen Bedingungen zu sehen."
+    },
+    "wait": {
+      "title": "{{pseudo}}, Sie bleiben liegen",
+      "description": "{emote:notifications.types.recovered} Sie kommen wieder zu Kräften und haben <t:{{fullRecoveryAt}}:R> wieder alle Lebenspunkte.",
+      "ready": "{emote:notifications.types.recovered} Sie haben wieder alle Lebenspunkte, bleiben aber liegen. Rufen Sie {command:respawn} erneut auf, um aufzubrechen."
+    },
+    "lostScore": "{emote:unitValues.score} Verlorene Punkte: **{{count, number}}**",
+    "alterationPreview": "Dieser Effekt setzt bei Ihrer Rückkehr wieder ein: {emote:effects.{{effectId}}} $t(models:alterations.names.{{effectId}})",
+    "alteration": "{emote:effects.{{effectId}}} Der Effekt $t(models:alterations.names.{{effectId}}) setzt wieder ein und endet {{duration}}.",
+    "repairBill": "{emote:city.blacksmith.upgrade} Reparatur der Ausrüstung: **{{bill, number}}** {emote:unitValues.money}",
+    "paidMoney": "{emote:unitValues.lostMoney} Aus eigener Tasche bezahlt: **{{paid, number}}** {emote:unitValues.money}",
+    "debtAdded": "{emote:city.apartmentNotary.menu} Zu Ihren Schulden beim Notar hinzugekommen: **{{debtAdded, number}}** {emote:unitValues.money}",
+    "debtErased": "{emote:city.apartmentNotary.repayDebt} Erlassener Betrag über der Schuldengrenze Ihrer Stufe: **{{debtErased, number}}** {emote:unitValues.money}",
+    "debt": "{emote:city.apartmentNotary.menu} Gesamtschulden: **{{debt, number}}** {emote:unitValues.money}. Sie können weiterhin reisen und Geld verdienen. Um wieder Geld ausgeben zu können, begleichen Sie Ihre Schulden beim Notar in einer beliebigen Stadt."
   },
   "notifications": {
     "types": {
       "report": "Berichte",
-      "alterationsEnded": "Natürliches Ende von Aktivitäten und Beschwerden",
+      "alterationsEnded": "Ende von Statuseffekten und Erholung nach einem K. o.",
       "guildDaily": "Gildenbelohnungen",
       "playerFreedFromJail": "Entlassung aus dem Gefängnis",
       "fightChallenge": "Von einem anderen Spieler angegriffen",
@@ -2838,6 +2914,7 @@
     }
   },
   "drink": {
+    "relief": "Dauer um **{{duration}}** verkürzt: {{affection}}",
     "errors": {
       "noAvailablePotions": "Sie haben leider keine verbrauchbaren Tränke in Ihrem Inventar! Kampftränke können über diesen Befehl nicht konsumiert werden.",
       "cancel": "Sie trinken keinen Zaubertrank."

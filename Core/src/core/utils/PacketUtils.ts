@@ -7,6 +7,10 @@ import { AnnouncementPacket } from "../../../../Lib/src/packets/announcements/An
 import { NotificationPacket } from "../../../../Lib/src/packets/notifications/NotificationPacket";
 import { NotificationsSerializedPacket } from "../../../../Lib/src/packets/notifications/NotificationsSerializedPacket";
 import { PlayerDeathPacket } from "../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "../../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
+import {
+	CommandReportBigEventFightResultRes, CommandReportBigEventResultRes
+} from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
@@ -51,7 +55,7 @@ export abstract class PacketUtils {
 	}
 
 	/**
-	 * Packets explaining what an action did to the alterations of the player (an end by a cure, the share of an
+	 * Packets explaining what an action did to the debt or alterations of the player (an end by a cure, the share of an
 	 * affection in a health change, the sheet of an affection that fell): they are pushed while the action runs, but
 	 * read after its message. A natural end keeps its place, at the start of the report or after the event that
 	 * ended it
@@ -61,7 +65,32 @@ export abstract class PacketUtils {
 		if (packet instanceof PlayerAlterationEndedPacket) {
 			return packet.cause !== ALTERATION_END_CAUSES.NATURAL;
 		}
-		return packet instanceof PlayerHealthAffectedPacket || packet instanceof PlayerAffectionFallenPacket;
+		return packet instanceof PlayerHealthAffectedPacket || packet instanceof PlayerAffectionFallenPacket || packet instanceof PlayerDebtRepayablePacket;
+	}
+
+	/**
+	 * A shared response (guild daily, coin gift) can contain other players' gains. Only the recipient's
+	 * own action gets the notice, inside the journal when there is one.
+	 * Resolve this after all reward buffers have committed, without changing a shared reward packet.
+	 */
+	private static placeDebtNotice(packets: CrowniclesPacket[], keycloakId?: string): CrowniclesPacket[] {
+		if (!packets.some(packet => packet instanceof PlayerDebtRepayablePacket)) {
+			return packets;
+		}
+		const results = packets.filter(packet => !(packet instanceof PlayerDebtRepayablePacket));
+		const notice = packets.find(packet => packet instanceof PlayerDebtRepayablePacket && packet.keycloakId === keycloakId);
+		if (!keycloakId || !notice) {
+			return results;
+		}
+		const journal = results.find(packet => packet instanceof CommandReportBigEventResultRes || packet instanceof CommandReportBigEventFightResultRes);
+		if (journal) {
+			const copy = journal instanceof CommandReportBigEventResultRes ? new CommandReportBigEventResultRes() : new CommandReportBigEventFightResultRes();
+			results[results.indexOf(journal)] = Object.assign(copy, journal, { debtNowRepayable: true });
+		}
+		else {
+			results.push(notice);
+		}
+		return results;
 	}
 
 	/**
@@ -84,7 +113,7 @@ export abstract class PacketUtils {
 	static sendPackets(context: PacketContext, packets: CrowniclesPacket[]): void {
 		const responsePacket = {
 			context,
-			packets: PacketUtils.orderPackets(packets)
+			packets: PacketUtils.orderPackets(PacketUtils.placeDebtNotice(packets, context.keycloakId))
 				.map(responsePacket => ({
 					name: responsePacket.constructor.name,
 					packet: responsePacket

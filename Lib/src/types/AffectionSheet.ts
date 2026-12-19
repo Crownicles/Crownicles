@@ -1,4 +1,6 @@
-import { AlterationRemedy } from "../constants/AlterationConstants";
+import {
+	AffectionMinimumDurationTrigger, AlterationRemedy
+} from "../constants/AlterationConstants";
 import {
 	RemedySource, ShownAffectionEffect
 } from "../constants/AffectionSheetConstants";
@@ -15,6 +17,7 @@ export type RemedyAvailability = {
 
 	// The cooking level teaching the recipe of the remedy, with the source REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL
 	cookingLevel?: number;
+	requiredProgress?: number;
 };
 
 /**
@@ -24,8 +27,11 @@ export type RemedyAvailability = {
 export type AffectionSheet = {
 	affectionId: string;
 
-	// Normal end of the affection, epoch milliseconds. Once passed, the affection waits for its trigger
+	// Earliest natural end of the affection, epoch milliseconds
 	endTime: number;
+
+	// Absent once the event or destination condition has already been met
+	pendingTrigger?: AffectionMinimumDurationTrigger;
 
 	// What the affection does outside the fights, inherited effects included
 	effects: ShownAffectionEffect[];

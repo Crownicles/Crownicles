@@ -54,8 +54,8 @@ function addDebtField(travelEmbed: CrowniclesEmbed, packet: CommandReportTravelS
 	}
 	travelEmbed.addFields({
 		name: i18n.t("commands:report.debt.title", { lng }),
-		value: i18n.t("commands:report.debt.description", {
-			lng, debt: packet.debt
+		value: i18n.t(packet.debtShortfall === 0 ? "commands:report.debt.enough" : "commands:report.debt.description", {
+			lng, debt: packet.debt, missing: packet.debtShortfall ?? packet.debt
 		}),
 		inline: false
 	});

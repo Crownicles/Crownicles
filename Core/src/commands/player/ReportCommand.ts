@@ -29,6 +29,7 @@ import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { PacketUtils } from "../../core/utils/PacketUtils";
 import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import {
@@ -38,6 +39,7 @@ import {
 	ReactionCollectorCity,
 	ReactionCollectorCityBuyHomeReaction,
 	ReactionCollectorCityData,
+	ReactionCollectorDoctorReaction,
 	ReactionCollectorCityMoveHomeReaction,
 	ReactionCollectorCityShopReaction,
 	ReactionCollectorCityUpgradeHomeReaction,
@@ -99,6 +101,9 @@ import {
 } from "../../core/alterations/CityAlterations";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import {
+	getDoctorPrice, handleDoctorReaction
+} from "../../core/report/ReportCityDoctorService";
+import {
 	executeSmallEvent, getSmallEventToForce
 } from "../../core/report/ReportSmallEventService";
 import { chooseDestination } from "../../core/report/ReportDestinationService";
@@ -123,6 +128,7 @@ import {
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 const CITY_REACTION_MENU_MASK = new Map<string, number>([
+	[ReactionCollectorDoctorReaction.name, CityMenuMask.DOCTOR],
 	[ReactionCollectorInnMealReaction.name, CityMenuMask.INN],
 	[ReactionCollectorInnRoomReaction.name, CityMenuMask.INN],
 	[ReactionCollectorBlacksmithMenuReaction.name, CityMenuMask.BLACKSMITH],
@@ -512,6 +518,11 @@ async function runListedEquipmentAction(
 
 const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => Promise<void>>([
 	[
+		ReactionCollectorDoctorReaction.name, async (params): Promise<void> => {
+			await handleDoctorReaction(params.player, params.city, params.collectorData as ReactionCollectorCityData, params.response);
+		}
+	],
+	[
 		ReactionCollectorExitCityReaction.name, async (params): Promise<void> => {
 			let cityStayScore = 0;
 			await withLockedPlayerAndMissionsSafe(params.player, "report.exitCity", async lockedPlayer => {
@@ -669,7 +680,12 @@ const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => P
 	],
 	[
 		ReactionCollectorNotaryRepayDebtReaction.name, async (params): Promise<void> => {
-			await handleNotaryRepayDebtReaction(params.player, params.response);
+			const { notaryDebt } = params.collectorData as ReactionCollectorCityData;
+			if (!notaryDebt) {
+				PacketUtils.pushInternalError(params.response, "Missing notary repayment offer");
+				return;
+			}
+			await handleNotaryRepayDebtReaction(params.player, notaryDebt, params.response);
 		}
 	]
 ]);
@@ -678,6 +694,7 @@ const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => P
  * City reactions that spend the money of the player: refused while it is frozen by a debt at the notary
  */
 const MONEY_SPENDING_CITY_REACTIONS: ReadonlySet<string> = new Set([
+	ReactionCollectorDoctorReaction.name,
 	ReactionCollectorInnMealReaction.name,
 	ReactionCollectorInnRoomReaction.name,
 	ReactionCollectorEnchantReaction.name,
@@ -1005,6 +1022,9 @@ async function sendCityCollector(
 		...await buildCityConditionData(player)
 	};
 
+	if (collectorData.affectionSheet || collectorData.health.current < collectorData.health.max) {
+		collectorData.doctorPrice = getDoctorPrice(player.level, city);
+	}
 	const collector = new ReactionCollectorCity(collectorData);
 
 	const collectorPacket = new ReactionCollectorInstance(

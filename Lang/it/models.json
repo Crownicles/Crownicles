@@ -1,5 +1,23 @@
 {
   "alterations": {
+    "remedySources": {
+      "recipeFarmer": "ricetta in vendita dal contadino nelle pianure",
+      "recipeGaspard": "ricetta in vendita da Gaspard Jo durante i viaggi",
+      "recipePlayerLevel": "ricetta appresa al livello {{requiredProgress}} del personaggio",
+      "recipeCampaign": "ricetta appresa dopo {{requiredProgress}} missioni della campagna"
+    },
+    "sheet": {
+      "healthPotion": "{emote:itemNatures.1} **Pozione di cura**: −{{minutes}} min per punto di potenza, fino al {{percent}}% del tempo rimanente, anche con i PV al massimo.",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fine naturale**: {{time}}",
+      "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fine naturale**: alla fine del prossimo evento",
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fine naturale**: alla scelta della prossima destinazione",
+      "minimum": {
+        "eventEnd": "non prima di {{time}}, una volta terminato il prossimo evento",
+        "destinationChoice": "non prima di {{time}}, una volta scelta la prossima destinazione"
+      },
+      "fullCure": "disturbo completamente guarito",
+      "partialCure": "cura parziale: rimane {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
     "names": {
       "sleeping": "Addormentato",
       "drunk": "Ubriaco",
@@ -28,7 +46,21 @@
       "weakened": "Indebolito",
       "astray": "Disorientato"
     },
-    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})"
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
+    "effects": {
+      "fragile": "Subisci più danni.",
+      "healingMultiplier": "Le cure ti restituiscono meno PV.",
+      "maxHealthRatio": "Le cure non possono portarti oltre il **{{healthCap, number}}%** dei tuoi PV massimi.",
+      "spreadHealthLossRatio": "Perdi PV gradualmente. Questo effetto non può farti scendere sotto **{{minHealth, number}} PV**.",
+      "randomDestination": "La tua prossima destinazione sarà scelta a caso al posto tuo.",
+      "masksChoices": "In alcuni eventi il testo delle opzioni è nascosto. Puoi comunque usare i pulsanti.",
+      "randomBigEventChoiceChance": "Durante un grande evento, un'azione casuale può sostituire quella che scegli.",
+      "fearful": "Non puoi iniziare un combattimento classificato né imbarcarti per l'isola. Gli altri giocatori possono ancora attaccarti.",
+      "disoriented": "Non puoi salire sulla nave della tua gilda.",
+      "hungry": "Mangerai la prossima razione destinata al tuo animale.",
+      "sluggish": "Negli eventi, la tua velocità vale **0**.",
+      "impairedJudgement": "Non puoi cambiare classe, creare una gilda, comprare o vendere un animale né fare acquisti dal notaio."
+    }
   },
   "armors": {
     "0": "Nessuno scudo e armatura",
@@ -2380,10 +2412,10 @@
     "levelUpDesc": "La gilda è ora di livello **{{level, number}}**!"
   },
   "players": {
-    "koTitle": "{{pseudo}}sei stato messo al tappeto!",
-    "koDesc": "{emote:effects.dead} Utilizzare il comando {command:respawn} per ricominciare la riproduzione.",
-    "koDmTitle": "Ciao Combattente!",
-    "koDmDesc": "Sembra che tu sia stato messo al tappeto... {emote:effects.dead}\nGrazie alle nostre tecnologie avanzate, siamo riusciti ad alterare gli eventi in modo tale da salvarti da una morte agonizzante! {emote:other.tada}\nPurtroppo l'operazione è costosa e il tuo punteggio è stato influenzato da questa morte... \n\nPer ricominciare a giocare, vai su {command:respawn}.",
+    "koTitle": "{{pseudo}}, sei al tappeto!",
+    "koDesc": "{emote:effects.dead} Usa {command:respawn} per ripartire subito con il **{{percent, number}}%** dei tuoi punti vita.\nCon il riposo recuperi PV a poco a poco. Avrai di nuovo tutti i punti vita {{time}}.",
+    "koDmTitle": "Il tuo viaggio si è interrotto",
+    "koDmDesc": "{emote:effects.dead} Sei al tappeto. Puoi rimetterti subito in cammino con il **{{percent, number}}%** dei tuoi punti vita usando {command:respawn}.\n\nSe resti a terra, riprenderai le forze a poco a poco. Avrai di nuovo tutti i punti vita {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}svenimento",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Sentite che le vostre forze si stanno esaurendo, siete allo stremo delle forze. Si sviene sul pavimento...\n\n{emote:unitValues.lostMoney} Denaro perso: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Punti gilda persi: **{{guildPointsLost, number}}**",

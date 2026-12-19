@@ -23,11 +23,13 @@ import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { getAffectionProlongation } from "../alterations/PlayerAlterations";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { pendingTriggerData } from "../alterations/AffectionSheet";
 import { Millisecond } from "../../../../Lib/src/utils/TimeUtils";
 
-function toTimedAffectionData(after: AffectionAfterExit): TimedAffectionData {
+function toTimedAffectionData(player: Player, after: AffectionAfterExit): TimedAffectionData {
 	return {
 		id: after.affection.id,
+		...pendingTriggerData(player, after.affection),
 		endTime: after.endDate.valueOf()
 	};
 }
@@ -119,7 +121,7 @@ export async function handleWakeUp(player: Player, response: CrowniclesPacket[])
 		const notices = collectExitNotices(packets, response);
 		response.push(awake
 			? makePacket(CommandReportWakeUpRes, {
-				affection: toTimedAffectionData(awake), ...notices
+				affection: toTimedAffectionData(lockedPlayer, awake), ...notices
 			})
 			: makePacket(CommandReportWakeUpRefusedRes, {}));
 	});
@@ -149,7 +151,7 @@ export async function handleSetOff(player: Player, response: CrowniclesPacket[])
 		response.push(makePacket(CommandReportSetOffRes, {
 			...notices,
 			healthLost: result.healthLost,
-			affection: toTimedAffectionData(result.after)
+			affection: toTimedAffectionData(lockedPlayer, result.after)
 		}));
 	});
 }

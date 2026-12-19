@@ -219,17 +219,17 @@
   "seasonEndIsNow": "{emote:unitValues.glory} La saison de combat est en cours de réinitialisation ! Le gagnant sera annoncé sous peu sur le serveur du bot ! Le jeu reprendra dans moins de 20 minutes !",
   "alterationRefusals": {
     "fearful": {
-      "rankedFight": "{emote:effects.{{affectionId}}} Vous cherchez un adversaire, mais vos mains tremblent tant que vous renoncez à vous battre.",
-      "joinBoat": "{emote:effects.{{affectionId}}} Sur le quai, la vue du bateau qui tangue vous serre la gorge : vous n'osez pas monter à bord."
+      "rankedFight": "{emote:effects.{{affectionId}}} La peur vous empêche de lancer un combat classé. Vous pouvez toujours accepter un combat amical.",
+      "joinBoat": "{emote:effects.{{affectionId}}} La peur vous empêche de rejoindre le bateau de votre guilde."
     },
     "disoriented": {
-      "joinBoat": "{emote:effects.{{affectionId}}} Vous cherchez la route du port, mais vous ne savez plus où vous êtes : il reste introuvable."
+      "joinBoat": "{emote:effects.{{affectionId}}} Vous avez perdu votre chemin et ne pouvez pas rejoindre le bateau de votre guilde."
     },
     "impairedJudgement": {
-      "classChange": "{emote:effects.{{affectionId}}} La tête vous tourne trop pour apprendre un nouveau métier : mieux vaut attendre d'avoir dessoûlé.",
-      "petSale": "{emote:effects.{{affectionId}}} Votre haleine chargée de bière fait hésiter l'autre partie : personne ne conclut de vente avec vous dans cet état.",
-      "guildCreation": "{emote:effects.{{affectionId}}} Le greffier refuse d'inscrire votre guilde : il n'enregistre rien pour un client qui sent la bière.",
-      "notaryPurchase": "{emote:effects.{{affectionId}}} Le notaire range sa plume devant un client qui sent la bière : il ne vous fera rien signer dans cet état."
+      "classChange": "{emote:effects.{{affectionId}}} Vous devez retrouver vos esprits avant de changer de classe.",
+      "petSale": "{emote:effects.{{affectionId}}} Vous ne pouvez ni acheter ni vendre de familier dans cet état.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Le greffier refuse de vous laisser créer une guilde dans cet état.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Le notaire refuse de vous vendre un bien dans cet état. Vous pouvez toujours rembourser une dette."
     }
   },
   "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Votre argent est gelé : vous devez encore **{{debt, number}}** {emote:unitValues.money} au notaire depuis votre dernier K.O. Remboursez votre dette chez le notaire de n'importe quelle ville pour dépenser à nouveau."

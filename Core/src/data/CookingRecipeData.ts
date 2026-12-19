@@ -1,6 +1,9 @@
 import { DataControllerString } from "./DataController";
 import { Data } from "./Data";
 import {
+	PotionDataController, RemedyPotion
+} from "./Potion";
+import {
 	CookingRecipeMaterial, CookingRecipePlant, PetFoodRecipe
 } from "../../../Lib/src/types/CookingRecipe";
 import {
@@ -70,6 +73,15 @@ export class CookingRecipeDataController extends DataControllerString<CookingRec
 
 	getAll(): CookingRecipeData[] {
 		return this.getValuesArray();
+	}
+
+	getFirstDose(recipeId: string): RemedyPotion | undefined {
+		const recipe = this.getById(recipeId);
+		if (!recipe?.potionId || recipe.discoveredByDefault) {
+			return undefined;
+		}
+		const potion = PotionDataController.instance.getById(recipe.potionId);
+		return potion?.isRemedy() ? potion : undefined;
 	}
 
 	/**

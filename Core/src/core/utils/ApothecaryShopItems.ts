@@ -1,7 +1,9 @@
 import {
 	CommandShopBoughtTooMuchRemedies, ShopItem
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorShop";
-import { CookedRemedy } from "../../../../Lib/src/constants/AlterationConstants";
+import {
+	COOKED_REMEDIES, CookedRemedy
+} from "../../../../Lib/src/constants/AlterationConstants";
 import {
 	APOTHECARY_REMEDY_SHOP_ITEMS, getApothecaryRemedyPrice, getApothecaryWeeklyLimit
 } from "../../../../Lib/src/utils/ApothecaryUtils";
@@ -10,8 +12,6 @@ import {
 	Player, Players
 } from "../database/game/models/Player";
 import { LogsReadRequests } from "../database/logs/LogsReadRequests";
-import { CookingRecipeDataController } from "../../data/CookingRecipeData";
-import { RemedyPotion } from "../../data/Potion";
 import { getRemedyPotion } from "../alterations/CookedRemedies";
 import { giveItemToPlayer } from "./ItemUtils";
 
@@ -30,18 +30,25 @@ export async function getRemainingApothecaryRemedies(keycloakId: string, level: 
 	return Math.max(0, weeklyLimit - bought);
 }
 
-/**
- * Level of the easiest recipe brewing the remedy: a harder recipe makes the remedy dearer
- */
-function recipeLevelOf(potion: RemedyPotion): number {
-	return Math.min(...CookingRecipeDataController.instance.getRecipesOfPotion(potion.id).map(recipe => recipe.level));
+// Merchant prices stay independent of the difficulty of cooking the remedy at home.
+const PRICE_TIERS: Record<CookedRemedy, number> = {
+	[COOKED_REMEDIES.HERBAL_TEA]: 1,
+	[COOKED_REMEDIES.MOON_INFUSION]: 3,
+	[COOKED_REMEDIES.FIERY_BROTH]: 2,
+	[COOKED_REMEDIES.STEW]: 2,
+	[COOKED_REMEDIES.POULTICE]: 3,
+	[COOKED_REMEDIES.CRYSTAL_OINTMENT]: 3
+};
+
+export function getHighestRemedyPrice(level: number): number {
+	return getApothecaryRemedyPrice(level, Math.max(...Object.values(PRICE_TIERS)));
 }
 
 function getRemedyShopItem(remedy: CookedRemedy, player: Player): ShopItem {
 	const potion = getRemedyPotion(remedy);
 	return {
 		id: APOTHECARY_REMEDY_SHOP_ITEMS[remedy],
-		price: getApothecaryRemedyPrice(player.level, recipeLevelOf(potion)),
+		price: getApothecaryRemedyPrice(player.level, PRICE_TIERS[remedy]),
 		amounts: [1],
 		buyCallback: async (response, playerId, context): Promise<boolean> => {
 			const buyer = await Players.getById(playerId);

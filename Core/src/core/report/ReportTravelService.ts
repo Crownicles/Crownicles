@@ -256,10 +256,15 @@ export async function sendTravelPath(
 /**
  * What the report shows about the threat of death: the health alert and the debt left by a former death
  */
-async function buildDeathThreatData(player: Player, date: Date): Promise<Pick<CommandReportTravelSummaryRes, "healthAlert" | "debt">> {
+async function buildDeathThreatData(player: Player, date: Date): Promise<Pick<CommandReportTravelSummaryRes, "healthAlert" | "debt" | "debtShortfall">> {
 	const healthAlert = await buildHealthAlertData(player, date);
 	return {
 		...healthAlert ? { healthAlert } : {},
-		...player.isMoneyFrozen() ? { debt: player.debt } : {}
+		...player.isMoneyFrozen()
+			? {
+				debt: player.debt,
+				debtShortfall: Math.max(0, player.debt - player.money)
+			}
+			: {}
 	};
 }

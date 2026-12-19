@@ -189,15 +189,15 @@ describe("getCookedRemedyLocation", () => {
 	it("tells to cook a remedy whose recipe the player discovered, and the cooking level teaching it otherwise", async () => {
 		const player = playerWith({});
 
-		expect(await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).toMatchObject({
+		expect(await getCookedRemedyLocation(player, COOKED_REMEDIES.MOON_INFUSION)).toMatchObject({
 			availability: COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN,
-			learnedAtCookingLevel: getMinCookingLevelForRecipeLevel(recipeById("remedy_crystal_ointment").level)
+			learnedAtCookingLevel: getMinCookingLevelForRecipeLevel(recipeById("remedy_moon_infusion").level)
 		});
 
-		discoveredRecipeIds = ["remedy_crystal_ointment"];
+		discoveredRecipeIds = ["remedy_moon_infusion"];
 
-		expect(await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).not.toHaveProperty("learnedAtCookingLevel");
-		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.CRYSTAL_OINTMENT)).availability)
+		expect(await getCookedRemedyLocation(player, COOKED_REMEDIES.MOON_INFUSION)).not.toHaveProperty("learnedAtCookingLevel");
+		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.MOON_INFUSION)).availability)
 			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN);
 	});
 

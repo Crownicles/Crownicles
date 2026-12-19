@@ -54,6 +54,7 @@ describe("addDeathThreatFields", () => {
 			}
 		});
 
+		expect(alert.name).toContain("Il vous reste peu de vie");
 		expect(alert.value).toContain(CrowniclesIcons.itemCategories[2]);
 		expect(alert.value).toContain(CrowniclesIcons.city.inn);
 		expect(alert.value).toContain("Claire de Ville");
@@ -92,12 +93,19 @@ describe("addDeathThreatFields", () => {
 	it("only hints that a single hit can kill, and shows the debt owed at the notary", () => {
 		const fields = fieldsOf({
 			healthAlert: { alert: HEALTH_ALERTS.ONE_HIT },
-			debt: 4200
+			debt: 4200, debtShortfall: 1200
 		});
 
 		expect(fields).toHaveLength(2);
 		expect(fields[0].value).toContain("Un seul coup");
 		expect(fields[1].value).toMatch(/4\s200/u);
+		expect(fields[1].value).toMatch(/manque.*1\s200/u);
+	});
+
+	it("points to the next notary when the player can settle", () => {
+		const [field] = fieldsOf({ debt: 400, debtShortfall: 0 });
+		expect(field.value).toContain("prochaine ville");
+		expect(field.value).toContain("solder");
 	});
 });
 
@@ -131,13 +139,24 @@ describe("notary debt section", () => {
 
 		expect(rendered).toContain(ReportCityMenuIds.NOTARY_REPAY_DEBT);
 		expect(rendered).toMatch(/4\s000/u);
+		expect(rendered).toMatch(/Rembourser 1\s500/u);
+		expect(rendered).toMatch(/2\s500/u);
 		expect(rendered).toContain("\"disabled\":false");
 	});
 
+	it("offers to settle for the debt rather than the whole purse", () => {
+		const rendered = render({ debt: 400, money: 800 });
+		expect(rendered).toContain("Solder la dette (400)");
+		expect(rendered).toContain("**0**");
+	});
+
 	it("disables the repayment of a player who carries no coin, and shows nothing without debt", () => {
-		expect(render({
+		const rendered = render({
 			debt: 4000, money: 0
-		})).toContain("\"disabled\":true");
+		});
+		expect(rendered).toContain("\"disabled\":true");
+		expect(rendered).toContain("Rembourser 0");
+		expect(rendered).toMatch(/4\s000/u);
 		expect(render()).toBe(JSON.stringify(new ContainerBuilder().toJSON()));
 	});
 

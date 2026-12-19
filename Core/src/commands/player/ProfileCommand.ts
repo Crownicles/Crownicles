@@ -39,7 +39,7 @@ import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import {
-	buildAffectionSheet, inheritedFromData
+	buildAffectionSheet, inheritedFromData, pendingTriggerData
 } from "../../core/alterations/AffectionSheet";
 import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
 
@@ -132,6 +132,7 @@ function buildAffectionData(player: Player): CommandProfilePacketRes["playerData
 		? {
 			id: affection.id,
 			timeLeft: player.affectionRemainingTime(),
+			...pendingTriggerData(player, affection),
 			...inheritedFromData(player)
 		}
 		: undefined;

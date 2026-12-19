@@ -1,7 +1,7 @@
 import Player from "../../core/database/game/models/Player";
 import { LogsReadRequests } from "../../core/database/logs/LogsReadRequests";
 import { BigEvent } from "../BigEvent";
-import { getWeekNumber } from "../../../../Lib/src/utils/TimeUtils";
+import { DAYS } from "../../../../Lib/src/constants/TimeConstants";
 import { QuestId } from "../../../../Lib/src/constants/QuestConstants";
 import { getQuestProgress } from "../../core/quests/Quests";
 
@@ -54,8 +54,11 @@ async function verifyOncePer(bigEvent: BigEvent, trigger: BigEventTrigger, playe
 			return lastDate.getFullYear() !== now.getFullYear();
 		case "month":
 			return lastDate.getFullYear() !== now.getFullYear() || lastDate.getMonth() !== now.getMonth();
-		case "week":
-			return lastDate.getFullYear() !== now.getFullYear() || lastDate.getMonth() !== now.getMonth() || getWeekNumber(lastDate) !== getWeekNumber(now);
+		case "week": {
+			const day = now.getDay() || DAYS.SUNDAY;
+			const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day + DAYS.MONDAY);
+			return lastDate < monday;
+		}
 		case "day":
 			return lastDate.getFullYear() !== now.getFullYear() || lastDate.getMonth() !== now.getMonth() || lastDate.getDate() !== now.getDate();
 		default:

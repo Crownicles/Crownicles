@@ -63,7 +63,7 @@ async function exportInventoryData(
 		})));
 	}
 
-	const inventorySlots = await InventorySlots.getOfPlayer(playerId);
+	const inventorySlots = await InventorySlots.getOfPlayer(playerId, true);
 	if (inventorySlots.length > 0) {
 		csvFiles["03_inventory_slots.csv"] = toCSV(inventorySlots.map(slot => ({
 			slotId: slot.slot,
@@ -419,7 +419,8 @@ async function exportPlayerCookingRecipes(playerId: number, csvFiles: GDPRCsvFil
 	if (recipes.length > 0) {
 		csvFiles["22_cooking_recipes.csv"] = toCSV(recipes.map(r => ({
 			recipeId: r.recipeId,
-			sourceMapId: r.sourceMapId
+			sourceMapId: r.sourceMapId,
+			firstDosePending: r.firstDosePending
 		})));
 	}
 }

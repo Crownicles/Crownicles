@@ -2382,9 +2382,9 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, vous avez été mis K.O. !",
-    "koDesc": "{emote:effects.dead} Faites {command:respawn} pour reprendre la route.",
-    "koDmTitle": "Bonjour Combattant !",
-    "koDmDesc": "Vous avez été mis K.O. {emote:effects.dead}\n\nFaites {command:respawn} pour reprendre la route.",
+    "koDesc": "{emote:effects.dead} Vous pouvez repartir dès maintenant avec **{{percent, number}}%** de votre vie grâce à {command:respawn}.\nAu repos, vous récupérez peu à peu vos PV. Vous aurez retrouvé toute votre vie {{time}}.",
+    "koDmTitle": "Votre voyage est interrompu",
+    "koDmDesc": "{emote:effects.dead} Vous avez été mis K.O. Vous pouvez reprendre la route dès maintenant avec **{{percent, number}}%** de votre vie en faisant {command:respawn}.\n\nSi vous préférez rester à terre, vous reprendrez peu à peu des forces. Vous aurez retrouvé toute votre vie {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}, évanouissement",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Vous sentez vos forces vous quitter, vous êtes à bout. Vous vous évanouissez par terre...\n\n{emote:unitValues.lostMoney} Argent perdu : **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Points de guilde perdus : **{{guildPointsLost, number}}**",
@@ -2816,6 +2816,10 @@
       "crystalOintment": "Onguent de cristal"
     },
     "remedySources": {
+      "recipeFarmer": "recette à acheter au fermier dans les plaines",
+      "recipeGaspard": "recette à acheter à Gaspard Jo en voyage",
+      "recipePlayerLevel": "recette apprise au niveau {{requiredProgress}} de votre personnage",
+      "recipeCampaign": "recette apprise après {{requiredProgress}} missions de campagne",
       "inventory": "dans votre inventaire",
       "recipeKnown": "à cuisiner, recette connue",
       "recipeKnownWithoutFurnace": "recette connue, mais il faut une maison avec un fourneau pour la cuisiner",
@@ -2828,20 +2832,27 @@
       "guildBonus": "par chance, au bonus journalier de votre guilde"
     },
     "effects": {
-      "fragile": "Vous perdez davantage de vie.",
-      "healingMultiplier": "Vos soins sont réduits.",
-      "maxHealthRatio": "Les soins ne vous remettent pas complètement sur pied.",
-      "spreadHealthLossRatio": "Vous perdez de la vie au fil du temps.",
-      "randomDestination": "Votre prochaine destination sera tirée au hasard.",
-      "masksChoices": "Vous ne lisez plus clairement les choix qui s'offrent à vous.",
-      "randomBigEventChoiceChance": "Vos décisions partent parfois au hasard.",
-      "fearful": "Vous refusez tout combat et n'osez pas prendre le bateau pour l'île.",
-      "disoriented": "Vous ne retrouvez plus le chemin du port.",
+      "fragile": "Vous subissez plus de dégâts.",
+      "healingMultiplier": "Les soins vous rendent moins de PV.",
+      "maxHealthRatio": "Les soins ne peuvent pas vous faire dépasser **{{healthCap, number}} %** de vos PV maximum.",
+      "spreadHealthLossRatio": "Vous perdez progressivement des PV, sans descendre sous **{{minHealth, number}} PV** à cause de cet effet.",
+      "randomDestination": "Votre prochaine destination sera choisie au hasard à votre place.",
+      "masksChoices": "Dans certains événements, le texte des choix est masqué. Les boutons restent utilisables.",
+      "randomBigEventChoiceChance": "Lors d'un grand événement, une autre action peut être choisie au hasard à la place de la vôtre.",
+      "fearful": "Vous ne pouvez pas lancer de combat classé ni embarquer pour l'île. Les autres joueurs peuvent toujours vous attaquer.",
+      "disoriented": "Vous ne pouvez pas rejoindre le bateau de votre guilde.",
       "hungry": "Vous avalerez la prochaine ration destinée à votre familier.",
-      "sluggish": "Vous ne pouvez plus compter sur votre vitesse en chemin.",
-      "impairedJudgement": "Personne ne vous fait rien signer : ni changement de classe, ni vente de familier, ni guilde, ni achat chez le notaire."
+      "sluggish": "Dans les événements, votre vitesse compte pour **0**.",
+      "impairedJudgement": "Vous ne pouvez pas changer de classe, créer une guilde, acheter ou vendre un familier, ni faire d'achat chez le notaire."
     },
     "sheet": {
+      "healthPotion": "{emote:itemNatures.1} **Potion de soin** : −{{minutes}} min par point de puissance, jusqu'à {{percent}} % du temps restant, même si vos PV sont au plafond.",
+      "minimum": {
+        "eventEnd": "au plus tôt {{time}}, une fois le prochain événement terminé",
+        "destinationChoice": "au plus tôt {{time}}, une fois la prochaine destination choisie"
+      },
+      "fullCure": "affection entièrement soignée",
+      "partialCure": "soin partiel : il reste {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "remediesTitle": "**Remèdes :**",
       "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})** : $t(models:alterations.remedySources.{{source}})",
       "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})** : $t(models:alterations.remedySources.{{source}}) · Disponible {{time}}",

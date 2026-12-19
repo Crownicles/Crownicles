@@ -44,10 +44,10 @@ export const RECIPE_TYPE_BASE_PLANT: Record<RecipeType, PlantId> = {
 	[RecipeType.MATERIAL_CRAFT]: PlantId.CRYSTAL_FLOWER,
 	[RecipeType.REMEDY_HERBAL_TEA]: PlantId.COMMON_HERB,
 	[RecipeType.REMEDY_MOON_INFUSION]: PlantId.LUNAR_MOSS,
-	[RecipeType.REMEDY_FIERY_BROTH]: PlantId.FIRE_BULB,
-	[RecipeType.REMEDY_STEW]: PlantId.MEAT_PLANT,
-	[RecipeType.REMEDY_POULTICE]: PlantId.VENOMOUS_LEAF,
-	[RecipeType.REMEDY_CRYSTAL_OINTMENT]: PlantId.CRYSTAL_FLOWER
+	[RecipeType.REMEDY_FIERY_BROTH]: PlantId.GOLDEN_CLOVER,
+	[RecipeType.REMEDY_STEW]: PlantId.GOLDEN_CLOVER,
+	[RecipeType.REMEDY_POULTICE]: PlantId.COMMON_HERB,
+	[RecipeType.REMEDY_CRYSTAL_OINTMENT]: PlantId.IRON_ROOT
 };
 
 export enum RecipeDiscoverySource {

@@ -16,7 +16,8 @@ import { LANGUAGE } from "../../../Lib/src/Language";
 import {
 	ReactionCollectorApartmentClaimRentReaction,
 	ReactionCollectorCityBuyHomeReaction,
-	ReactionCollectorCityData
+	ReactionCollectorCityData,
+	ReactionCollectorDoctorReaction
 } from "../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { ReactionCollectorCreationPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { ALTERATION_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
@@ -30,6 +31,7 @@ import {
 } from "../../src/commands/player/report/cityMenu/HealMenu";
 import { ReportCityMenuIds } from "../../src/commands/player/report/ReportCityMenuConstants";
 import { CityMenuParams } from "../../src/commands/player/report/ReportCityMenuTypes";
+import { DiscordCollectorUtils } from "../../src/utils/DiscordCollectorUtils";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -105,6 +107,7 @@ function collectorOf(createCollector: ((nestedMenus: never, message: Message) =>
 			await handler?.({
 				customId,
 				user: { id: "discord-user-id" },
+				deferReply: vi.fn().mockResolvedValue(undefined),
 				deferUpdate: vi.fn().mockResolvedValue(undefined)
 			} as unknown as MessageComponentInteraction);
 		}
@@ -129,7 +132,7 @@ describe("« Se soigner » in the city", () => {
 
 		expect(text).toContain("**Blessé**");
 		expect(text).toContain("**Fin naturelle**");
-		expect(text).toContain("Vous perdez davantage de vie.");
+		expect(text).toContain("Vous subissez plus de dégâts.");
 		expect(text).toContain("**Lit** : à l'auberge de cette ville");
 		expect(text).toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}1`);
 
@@ -138,6 +141,37 @@ describe("« Se soigner » in the city", () => {
 		expect(nestedMenus.changeMenu).toHaveBeenCalledWith(`${ReportCityMenuIds.INN_PREFIX}1`);
 		await click(ReportCityMenuIds.BACK_TO_CITY);
 		expect(nestedMenus.changeToMainMenu).toHaveBeenCalledOnce();
+	});
+
+	it("offers an explicit paid consultation for missing health even without an affection", async () => {
+		const packet = packetOf({
+			health: { current: 45, max: 75 },
+			doctorPrice: 700
+		}, [ReactionCollectorDoctorReaction.name]);
+		const container = new ContainerBuilder();
+		addAffectionSection(container, packet.data.data as ReactionCollectorCityData, LANGUAGE.FRENCH);
+		expect(rendered([container])).toContain(ReportCityMenuIds.HEAL_MENU);
+		const menu = getHealMenu(paramsOf(packet));
+		const text = rendered(menu.containers);
+		expect(text).toContain("45 → 75 PV");
+		expect(text).toContain("(+30)");
+		expect(text).toContain("Confirmer pour 700 pièces");
+		expect(DiscordCollectorUtils.sendReaction).not.toHaveBeenCalled();
+		await collectorOf(menu.createCollector).click(ReportCityMenuIds.DOCTOR_CONFIRM);
+		expect(DiscordCollectorUtils.sendReaction).toHaveBeenCalledWith(packet, expect.anything(), "keycloak-id", expect.anything(), 0);
+	});
+
+	it("shows the cure at full health but disables spending while in debt", () => {
+		const menu = getHealMenu(paramsOf(packetOf({
+			health: { current: 75, max: 75 },
+			doctorPrice: 700,
+			affectionSheet: sheet(REMEDY_SOURCES.ANY_INN),
+			notaryDebt: { debt: 20, money: 1000 }
+		})));
+		const text = rendered(menu.containers);
+		expect(text).toContain("Guérison complète : **Blessé**");
+		expect(text).toContain("Réglez votre dette");
+		expect(text).toContain('"disabled":true');
 	});
 
 	it("does not lead to the inn when no remedy waits there", () => {
@@ -198,7 +232,7 @@ describe("The notary of a drunk player", () => {
 		} as Partial<ReactionCollectorCityData>, [ReactionCollectorCityBuyHomeReaction.name, ReactionCollectorApartmentClaimRentReaction.name])));
 		const text = rendered(menu.containers);
 
-		expect(text).toContain("Le notaire range sa plume");
+		expect(text).toContain("Le notaire refuse de vous vendre un bien");
 		expect(text).not.toContain(ReportCityMenuIds.BUY_HOME);
 		expect(text).not.toContain(ReportCityMenuIds.APARTMENT_BUY);
 		expect(text).toContain(ReportCityMenuIds.APARTMENT_CLAIM_RENT_PREFIX);

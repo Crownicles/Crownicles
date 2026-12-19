@@ -25,6 +25,7 @@
   "totalUsersCount": "** Gesamtzahl der Benutzer: '{{count}} ` * *",
   "notificationTitle": "Benachrichtigung",
   "notificationAlterationsEnded": "Natürliches Ende: **{{alterations}}**.",
+  "notificationRecovered": "Du bist wieder bei Kräften! Mit {command:respawn} kannst du mit **100 % deiner Lebenspunkte** weiterreisen.",
   "notificationFooter": "Sie erhalten diese Meldung, weil Benachrichtigungen aktiviert sind. Für die Parameter verändern, der Befehl /notifications verwenden",
   "notificationsNoChannelAccess": "{emote:messages.refuse} Es scheint, dass der Bot nicht mehr auf Ihren Benachrichtigungsraum zugreifen kann. Die Benachrichtigungen werden nun in Form von privaten Nachrichten erfolgen. Um den Benachrichtigungsmodus zu ändern, führen Sie bitte den Befehl {command:notifications}.",
   "notificationReachDestination": "Sie sind bei **{{destination}}** angekommen!",

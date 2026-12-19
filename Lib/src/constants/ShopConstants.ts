@@ -54,8 +54,8 @@ export abstract class ShopConstants {
 	};
 
 	/**
-	 * The apothecary sells the cooked remedies at a few hours of the money the player earns, more for a
-	 * remedy whose recipe is harder, so that cooking stays the cheaper way and the purchase is a sink of money.
+	 * The apothecary charges a few hours of income according to a fixed merchant tier, independent of
+	 * recipe difficulty, so that cooking stays the cheaper way and the purchase is a sink of money.
 	 * The price follows the income of the level so that a remedy weighs as much on a veteran as on a beginner: a fixed
 	 * price would be out of reach of the first or nothing to the second. In the game, the price shows the rank of the
 	 * customer, and the renowned adventurers of Boug-Coton insist on paying the highest one

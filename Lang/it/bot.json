@@ -25,6 +25,7 @@
   "totalUsersCount": "**Numero totale di utilizzatori : `{{count}}`**",
   "notificationTitle": "Notifica",
   "notificationAlterationsEnded": "Fine naturale: **{{alterations}}**.",
+  "notificationRecovered": "Hai recuperato tutte le forze! Usa {command:respawn} per ripartire con **il 100% dei tuoi PV**.",
   "notificationFooter": "Si riceve questo messaggio perché le notifiche sono abilitate. Per modificare questa impostazione, utilizzare il comando /notifiche",
   "notificationsNoChannelAccess": "{emote:messages.refuse} Sembra che il bot non abbia più accesso alla stanza delle notifiche. Le notifiche saranno ora inviate come messaggi privati. Per cambiare la modalità di notifica, eseguire il comando {command:notifications}.",
   "notificationReachDestination": "Avete raggiunto **{{destination}}** !",

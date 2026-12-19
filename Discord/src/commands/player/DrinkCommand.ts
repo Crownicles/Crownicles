@@ -19,7 +19,10 @@ import { DiscordCollectorUtils } from "../../utils/DiscordCollectorUtils";
 import { ReactionCollectorDrinkReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorDrink";
 import { minutesDisplayIntl } from "../../../../Lib/src/utils/TimeUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers/ReactionCollectorHandlers";
-import { escapeUsername } from "../../utils/StringUtils";
+import {
+	escapeUsername, StringUtils
+} from "../../utils/StringUtils";
+import { formatAffectionLasting } from "../../utils/AlterationDisplayUtils";
 import {
 	ActionRowBuilder,
 	parseEmoji,
@@ -159,7 +162,7 @@ function getDrinkDescriptionKey(packet: CommandDrinkPacketRes): string {
 	if (packet.itemNature === ItemNature.REMEDY) {
 		return "descriptionRemedy";
 	}
-	return packet.value === ItemNature.NONE ? "descriptionNoBonus" : "description";
+	return packet.itemNature === ItemNature.NONE ? "descriptionNoBonus" : "description";
 }
 
 export async function handleDrinkUselessRemedy(context: PacketContext, packet: CommandDrinkUselessRemedy): Promise<void> {
@@ -181,13 +184,18 @@ export async function handleDrinkConsumePotion(context: PacketContext, packet: C
 					pseudo: escapeUsername(interaction.user.displayName),
 					lng
 				}), interaction.user)
-				.setDescription(
+				.setDescription(StringUtils.joinLines([
 					i18n.t(`commands:drink.${getDrinkDescriptionKey(packet)}`, {
 						value: packet.itemNature === ItemNature.TIME_SPEEDUP ? minutesDisplayIntl(packet.value, lng) : packet.value,
 						nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
 						lng
+					}),
+					packet.relief && i18n.t("commands:drink.relief", {
+						lng,
+						duration: minutesDisplayIntl(packet.relief.minutesSaved, lng),
+						affection: formatAffectionLasting(packet.relief, lng)
 					})
-				)
+				]))
 		]
 	});
 }

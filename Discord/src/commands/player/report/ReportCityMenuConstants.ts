@@ -27,6 +27,7 @@ export const ReportCityMenuIds = {
 
 	/** « Se soigner »: the sheet of the affection and where to find its remedies */
 	HEAL_MENU: "HEAL_MENU",
+	DOCTOR_CONFIRM: "DOCTOR_CONFIRM",
 
 	BOSS_ARCHIVIST_PERSONAL_MENU: "BOSS_ARCHIVIST_PERSONAL_MENU",
 

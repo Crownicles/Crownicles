@@ -25,7 +25,8 @@
     "{emote:itemNatures.4} Defesa + {{power, number}} durante o próximo combate",
     "{emote:itemNatures.5} Tempo de antecedência {{power}}",
     "{emote:itemNatures.6} Prata + {{power, number}}",
-    "{emote:itemNatures.7} Energia + {{power, number}}"
+    "{emote:itemNatures.7} Energia + {{power, number}}",
+    "{emote:itemNatures.8} Trata: {{affections}}"
   ],
   "rarities": [
     "{emote:rarity.0} Básico",

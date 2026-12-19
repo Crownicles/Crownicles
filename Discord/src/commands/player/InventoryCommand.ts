@@ -29,6 +29,7 @@ import { disableRows } from "../../utils/DiscordCollectorUtils";
 import { ItemWithDetails } from "../../../../Lib/src/types/ItemWithDetails";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { DiscordConstants } from "../../DiscordConstants";
+import { StringUtils } from "../../utils/StringUtils";
 
 enum InventoryView {
 	EQUIPPED = 0,
@@ -123,6 +124,18 @@ function getEquippedEmbed(packet: CommandInventoryPacketRes, pseudo: string, lng
 			DiscordItemUtils.getArmorField(packet.data.armor, lng),
 			DiscordItemUtils.getPotionField(packet.data.potion, lng),
 			DiscordItemUtils.getObjectField(packet.data.object, lng),
+			{
+				name: i18n.t("commands:inventory.remedyPocket", { lng }),
+				value: StringUtils.joinLines([
+					packet.data.remedyPocket
+						? DiscordItemUtils.getPotionField(packet.data.remedyPocket, lng).value
+						: i18n.t("commands:inventory.emptySlot", { lng }),
+					packet.data.pendingDoses > 0 && i18n.t("commands:inventory.pendingDoses", {
+						lng, amount: packet.data.pendingDoses
+					})
+				]),
+				inline: false
+			},
 			{
 				name: i18n.t("commands:inventory.talisman", { lng }),
 				value: getTalismanValue(packet, lng),

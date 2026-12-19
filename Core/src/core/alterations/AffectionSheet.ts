@@ -16,6 +16,9 @@ import {
 	AffectionSheet, RemedyAvailability
 } from "../../../../Lib/src/types/AffectionSheet";
 import { CityDataController } from "../../data/City";
+import { CookingRecipeDataController } from "../../data/CookingRecipeData";
+import { RecipeDiscoverySource } from "../../../../Lib/src/constants/CookingConstants";
+import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
 import { getNextBedAvailableAt } from "../utils/BedUtils";
 import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants";
 import {
@@ -23,6 +26,7 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { getCookedRemedyLocation } from "./CookedRemedies";
+import { hasEatenRationDuringAffection } from "./AffectionFlags";
 
 /**
  * What the sheet of a remedy depends on, read once per sheet
@@ -48,12 +52,34 @@ const SOURCE_OF_COOKED_REMEDY_AVAILABILITY: Record<CookedRemedyAvailability, Rem
 	[COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN]: REMEDY_SOURCES.RECIPE_UNKNOWN
 };
 
-/**
- * Where the player finds a cooked remedy: in the inventory, to cook with a known recipe, at the cooking level teaching
- * its recipe, or not yet
- */
-export async function getCookedRemedySource(player: Player, remedy: CookedRemedy): Promise<Pick<RemedyAvailability, "source" | "cookingLevel">> {
+type RecipeHint = Pick<RemedyAvailability, "source" | "cookingLevel" | "requiredProgress">;
+
+function adventureRecipeHint(potionId: number): RecipeHint {
+	const [recipe] = CookingRecipeDataController.instance.getRecipesOfPotion(potionId);
+	const source = recipe?.discoverySource;
+	if (source === RecipeDiscoverySource.FARMER) {
+		return { source: REMEDY_SOURCES.RECIPE_FARMER };
+	}
+	if (source === RecipeDiscoverySource.GASPARD_JO) {
+		return { source: REMEDY_SOURCES.RECIPE_GASPARD };
+	}
+	if (source === RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE || source === RecipeDiscoverySource.CAMPAIGN_MILESTONE) {
+		const unlock = RecipeDiscoveryService.getProgressionUnlocks(source).find(entry => entry.recipe.id === recipe.id);
+		if (unlock) {
+			return {
+				source: source === RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE ? REMEDY_SOURCES.RECIPE_PLAYER_LEVEL : REMEDY_SOURCES.RECIPE_CAMPAIGN,
+				requiredProgress: unlock.requiredProgress
+			};
+		}
+	}
+	return { source: REMEDY_SOURCES.RECIPE_UNKNOWN };
+}
+
+export async function getCookedRemedySource(player: Player, remedy: CookedRemedy): Promise<RecipeHint> {
 	const location = await getCookedRemedyLocation(player, remedy);
+	if (location.availability === COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN && location.learnedAtCookingLevel === undefined) {
+		return adventureRecipeHint(location.potionId);
+	}
 	return location.learnedAtCookingLevel === undefined
 		? { source: SOURCE_OF_COOKED_REMEDY_AVAILABILITY[location.availability] }
 		: {
@@ -128,7 +154,7 @@ function remediesOf(player: Player, affection: Effect): AlterationRemedy[] {
  */
 export function shownEffectsOf(player: Player, affection: Effect, date: Date): ShownAffectionEffect[] {
 	const effects = player.getAffectionEffects(date) ?? affection.effects;
-	return SHOWN_AFFECTION_EFFECTS.filter(effect => Boolean(effects[effect]));
+	return SHOWN_AFFECTION_EFFECTS.filter(effect => effects[effect] && (effect !== "hungry" || !hasEatenRationDuringAffection(player)));
 }
 
 /**
@@ -138,6 +164,10 @@ export function shownEffectsOf(player: Player, affection: Effect, date: Date): S
 export function inheritedFromData(player: Player): { inheritedFrom?: string[] } {
 	const inheritedFrom = player.getAffectionInheritance().map(fusion => fusion.id);
 	return inheritedFrom.length > 0 ? { inheritedFrom } : {};
+}
+
+export function pendingTriggerData(player: Player, affection: Effect): Pick<AffectionSheet, "pendingTrigger"> {
+	return player.affectionLastsUntilTrigger ? { pendingTrigger: affection.minimumDurationTrigger } : {};
 }
 
 /**
@@ -163,6 +193,7 @@ export async function buildAffectionSheet(player: Player, date = new Date()): Pr
 	return {
 		affectionId: affection.id,
 		endTime: player.affectionEndDate?.valueOf() ?? date.valueOf(),
+		...pendingTriggerData(player, affection),
 		effects: shownEffectsOf(player, affection, date),
 		...inheritedFromData(player),
 		remedies

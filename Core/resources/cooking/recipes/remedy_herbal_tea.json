@@ -7,12 +7,7 @@
       "quantity": 2
     }
   ],
-  "materials": [
-    {
-      "materialId": 68,
-      "quantity": 1
-    }
-  ],
+  "materials": [],
   "outputType": "potion",
   "potionId": 98,
   "discoveredByDefault": true,

@@ -22,6 +22,7 @@ import {
 	CommandReportBuyHomeRes,
 	CommandReportCityOfferChangedRes,
 	CommandReportEatInnMealCooldownRes,
+	CommandReportDoctorRes,
 	CommandReportEatInnMealRes,
 	CommandReportEnchantNotEnoughCurrenciesRes,
 	CommandReportErrorNoMonsterRes,
@@ -86,6 +87,7 @@ import {
 import {
 	handleCatchUpSleep,
 	handleEatInnMeal,
+	handleDoctor,
 	handleInnRoom
 } from "../../../../commands/player/report/inn/InnHandlers";
 import {
@@ -152,6 +154,11 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportStayInCity)
 	async reportStayInCity(context: PacketContext, _packet: CommandReportStayInCity): Promise<void> {
 		await stayInCity(context);
+	}
+
+	@packetHandler(CommandReportDoctorRes)
+	async reportDoctorRes(context: PacketContext, packet: CommandReportDoctorRes): Promise<void> {
+		await handleDoctor(packet, context);
 	}
 
 	@packetHandler(CommandReportEatInnMealRes)

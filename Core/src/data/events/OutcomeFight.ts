@@ -81,8 +81,7 @@ async function applyFightHealthUnderLock(health: number | undefined, player: Loc
 		response,
 		reason: NumberChangeReason.BIG_EVENT
 	};
-	await player.addHealth(healthParameters);
-	return healthParameters.amount;
+	return (await player.addHealth(healthParameters)).applied;
 }
 
 /**

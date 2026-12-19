@@ -624,6 +624,9 @@
     "title": ":bulb: Ideias"
   },
   "inventory": {
+    "remedyPocket": "Bolso reservado para um remédio",
+    "pendingDoses": "Doses gratuitas pendentes: **{{amount}}**. Libere espaço e use {command:drink} para recebê-las.",
+    "firstDose": "Cada nova receita de remédio inclui uma primeira dose grátis. Se a bolsa estiver cheia, use {command:drink} para recebê-la quando houver espaço.",
     "armors_one": "{{count}}{{max}}Armadura/Escudo ( / ) :",
     "armors_other": "{{count}}{{max}}Armaduras / Escudos ( / ) :",
     "emptySlot": ":black_large_square: **Ranhura vazia",
@@ -807,7 +810,30 @@
     "rarityTemplate": "$t(items:rarities.{{rarity}}) | {{percentageOrDescription}}",
     "title": ":slot_machine: Escassez de equipamento"
   },
+  "doctor": {
+    "title": "Médico",
+    "healthOnly": "Você pode recuperar pontos de vida na pousada ou no médico.",
+    "seeCare": "Ver tratamentos",
+    "preview": "Vida: **{{current}} → {{max}} PV** (+{{gain}}). Tratamento imediato, sem espera entre as consultas.",
+    "cure": "Cura completa: **{{affection}}**.",
+    "confirm": "Confirmar por {{price, number}} moedas",
+    "frozen": "Quite a dívida no cartório antes de consultar o médico.",
+    "result": "O médico restaura toda a sua vida (**{{health}} PV**) por **{{price, number}}** {emote:unitValues.money}.",
+    "cured": "Afecção curada: **{{affection}}**."
+  },
   "report": {
+    "affectionTimeLeft": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Fim {{time}}",
+    "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** até o fim do próximo evento",
+    "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** até a escolha do próximo destino",
+    "healthAlert": {
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Você tem pouca vida"
+    },
+    "debt": {
+      "title": "Dívida com o notário",
+      "nowRepayable": "Agora você tem moedas suficientes para quitar sua dívida com o notário.",
+      "description": "{emote:unitValues.lostMoney} Sua dívida de **{{debt, number}}** {emote:unitValues.money} mantém seu dinheiro bloqueado. Faltam **{{missing, number}}** {emote:unitValues.money} para quitá-la com o notário da próxima cidade.",
+      "enough": "{emote:unitValues.lostMoney} Você tem o suficiente para quitar sua dívida de **{{debt, number}}** {emote:unitValues.money} com o notário da próxima cidade e desbloquear seu dinheiro."
+    },
     "adviceTitle": "Conselhos :",
     "chooseDestinationIndications": "Escolha um destino para a sua viagem. Os locais indicados são aqueles que o seu animal de estimação poderá explorar numa expedição:",
     "choseMapMinutes_one": "Decidiu ir para {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. Esta viagem demorará aproximadamente **{{timeDisplay}}**.",
@@ -878,6 +904,13 @@
     "travellingDescriptionWithoutSmallEvent": "A vossa aventura está a correr bem. {{time}}Próxima paragem .",
     "travellingTitle": "Está a fazer progressos!",
     "city": {
+      "heal": {
+        "label": "Tratar-se",
+        "description": "Remédios, médico e tratamentos disponíveis na cidade.",
+        "button": "Ver remédios",
+        "title": "{{pseudo}}, tratamentos",
+        "goToInn": "Ir à pousada"
+      },
       "placeholder": "Escolher algo para fazer",
       "title": "{{pseudo}}estás na cidade!",
       "description": "{emote:commands.report} Entrou em **{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name)**.\n\nAs ruas de calçada ganham vida à sua volta: comerciantes, aventureiros e artesãos dedicam-se às suas tarefas. Há muitos serviços à sua disposição, mas a estrada não espera por ninguém.",
@@ -1216,6 +1249,15 @@
         }
       },
       "homes": {
+        "notaryDebt": {
+          "visitButtonLabel": "Visitar o notário",
+          "sectionTitle": "{emote:city.apartmentNotary.repayDebt} O notário procura seu nome no registro de dívidas.",
+          "shortcut": "Você deve **{{debt, number}}** {emote:unitValues.money}. O notário também aceita pagamentos parciais.",
+          "description": "Você deve **{{debt, number}}** {emote:unitValues.money} e tem **{{money, number}}** {emote:unitValues.money} em mãos. Seu dinheiro fica bloqueado até a quitação da dívida.\nDívida após este pagamento: **{{remaining, number}}** {emote:unitValues.money}.",
+          "noMoney": "Você não tem moedas. Ainda precisa pagar **{{remaining, number}}** {emote:unitValues.money} para desbloquear seu dinheiro.",
+          "repayButtonLabel": "Pagar {{amount, number}}",
+          "settleButtonLabel": "Quitar dívida ({{amount, number}})"
+        },
         "goToOwnedHome": "Ir para sua casa",
         "goToOwnedHomeDescription": "Um refúgio de paz espera-o atrás desta porta, com todo o conforto necessário para se preparar para a sua próxima aventura.",
         "goToOwnedApartment": "Visite a sua casa",
@@ -2331,14 +2373,48 @@
     }
   },
   "respawn": {
-    "response_other": "{{respawnEmote}} | ** {{pseudo}} ** Ressuscitámo-lo com sucesso! No entanto, note que {{count, number}} {{scoreEmote}} foram removidos da sua pontuação durante o processo!",
-    "response_one": "{{respawnEmote}} {{pseudo}} | Conseguimos ressuscitar-te! {{scoreEmote}} No entanto, nota que foi deduzido 1 da tua pontuação durante a operação!",
-    "alreadyAlive": "Parece que não está inconsciente... Não precisas dos nossos serviços."
+    "alreadyAlive": "Parece que não está inconsciente... Não precisas dos nossos serviços.",
+    "title": "{{pseudo}}, recuperas os sentidos",
+    "description": "{emote:commands.respawn} Abres os olhos e retomas a viagem desde o ponto de partida.",
+    "previewButton": "Ver as condições do regresso",
+    "health": "{emote:unitValues.health} Vida: **{{health, number}} / {{maxHealth, number}}**",
+    "healthWithRest": "{emote:unitValues.health} Vida: **{{health, number}} / {{maxHealth, number}}**, dos quais **{{rested, number}}** recuperados com o descanso",
+    "confirm": {
+      "title": "{{pseudo}}, queres retomar a viagem?",
+      "health": "{emote:unitValues.health} Vida no regresso: **{{health, number}} / {{maxHealth, number}}**",
+      "fullRecovery": "{emote:notifications.types.recovered} Se ficares no chão, recuperarás toda a vida <t:{{fullRecoveryAt}}:R>.",
+      "ready": "{emote:notifications.types.recovered} Já recuperaste toda a vida.",
+      "restart": "Retomarás a viagem desde o ponto de partida.",
+      "restHint": "Descansar permite-te recuperar PV, mas não altera o custo do regresso.",
+      "costTitle": "Custo do regresso",
+      "paid": "A cobrar no regresso: **{{paid, number}}** {emote:unitValues.money}",
+      "debtTotal": "Dívida após o regresso: **{{debt, number}}** {emote:unitValues.money}",
+      "accept": "Partir com {{health, number}} PV",
+      "refuse": "Continuar a descansar",
+      "cancel": "Ficar no chão",
+      "why": "Porquê este valor?",
+      "explanation": "O custo das reparações depende da tua arma, da tua armadura e do objeto equipado, incluindo melhorias e encantamentos. Aplica-se o valor mais alto entre o do equipamento atual e os dos últimos {{count, number}} grandes eventos. O limite da dívida depende do teu nível.",
+      "frozen": "Podes viajar e ganhar dinheiro, mas não o podes gastar até saldares a dívida.",
+      "changed": "O custo do regresso mudou. Não te foi cobrado nada. Volta a usar {command:respawn} para veres as novas condições."
+    },
+    "wait": {
+      "title": "{{pseudo}}, ficas no chão",
+      "description": "{emote:notifications.types.recovered} Estás a recuperar as forças. Recuperarás toda a vida <t:{{fullRecoveryAt}}:R>.",
+      "ready": "{emote:notifications.types.recovered} Já recuperaste toda a vida, mas ficas no chão. Volta a usar {command:respawn} para retomares a viagem."
+    },
+    "lostScore": "{emote:unitValues.score} Pontos perdidos: **{{count, number}}**",
+    "alterationPreview": "Efeito que voltará a ficar ativo no regresso: {emote:effects.{{effectId}}} $t(models:alterations.names.{{effectId}})",
+    "alteration": "{emote:effects.{{effectId}}} O efeito $t(models:alterations.names.{{effectId}}) volta a ficar ativo e terminará {{duration}}.",
+    "repairBill": "{emote:city.blacksmith.upgrade} Reparação do equipamento: **{{bill, number}}** {emote:unitValues.money}",
+    "paidMoney": "{emote:unitValues.lostMoney} Pago do teu bolso: **{{paid, number}}** {emote:unitValues.money}",
+    "debtAdded": "{emote:city.apartmentNotary.menu} Valor acrescentado à tua dívida no notário: **{{debtAdded, number}}** {emote:unitValues.money}",
+    "debtErased": "{emote:city.apartmentNotary.repayDebt} Valor perdoado por exceder o limite de dívida do teu nível: **{{debtErased, number}}** {emote:unitValues.money}",
+    "debt": "{emote:city.apartmentNotary.menu} Dívida total: **{{debt, number}}** {emote:unitValues.money}. Podes continuar a viajar e a ganhar dinheiro. Para voltares a gastá-lo, salda a dívida no notário de qualquer cidade."
   },
   "notifications": {
     "types": {
       "report": "Relatórios",
-      "alterationsEnded": "Fim natural de atividades e condições",
+      "alterationsEnded": "Fim dos efeitos de estado e recuperação após um nocaute",
       "guildDaily": "Recompensas da guilda",
       "playerFreedFromJail": "Libertação da prisão",
       "fightChallenge": "Atacado por outro jogador",
@@ -2838,6 +2914,7 @@
     }
   },
   "drink": {
+    "relief": "Duração reduzida em **{{duration}}**: {{affection}}",
     "errors": {
       "noAvailablePotions": "Infelizmente, não tens nenhuma poção consumível no teu inventário! As poções de combate não podem ser consumidas com este comando.",
       "cancel": "Não se bebe poções."

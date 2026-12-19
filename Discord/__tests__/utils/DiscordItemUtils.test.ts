@@ -36,6 +36,15 @@ describe("DiscordItemUtils.getObjectNatureDisplay", () => {
 });
 
 describe("DiscordItemUtils.getPotionNatureDisplay", () => {
+	it.each(LANGUAGE.LANGUAGES)("keeps every remedy within the Discord drink menu description limit in %s", lng => {
+		for (const remedy of Object.values(COOKED_REMEDIES)) {
+			const display = DiscordItemUtils.getPotionNatureDisplay({
+				nature: ItemNature.REMEDY, power: 0, remedy
+			}, lng);
+			expect(display.length, display).toBeLessThanOrEqual(100);
+		}
+	});
+
 	it("tells the affections a remedy cures", () => {
 		const display = DiscordItemUtils.getPotionNatureDisplay({
 			nature: ItemNature.REMEDY, power: 0, remedy: COOKED_REMEDIES.MOON_INFUSION

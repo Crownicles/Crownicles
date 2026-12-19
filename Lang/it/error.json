@@ -80,6 +80,21 @@
   "targetLevelTooLow": "Questo giocatore deve essere di **livello {{level, number}}** per poter usare questo comando!",
   "notAuthorizedRight": "Non si dispone delle autorizzazioni necessarie per eseguire questo comando.",
   "notPossibleWithoutStatus": "Non avete attualmente bisogno dei nostri servizi",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} La paura ti impedisce di iniziare un combattimento classificato. Puoi ancora accettare un combattimento amichevole.",
+      "joinBoat": "{emote:effects.{{affectionId}}} La paura ti impedisce di salire sulla nave della tua gilda."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} Hai perso la strada e non puoi salire sulla nave della tua gilda."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} Devi ritrovare la lucidità prima di cambiare classe.",
+      "petSale": "{emote:effects.{{affectionId}}} In questo stato non puoi comprare o vendere animali.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Il funzionario non ti permette di creare una gilda in questo stato.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Il notaio non ti vende immobili in questo stato. Puoi comunque saldare un debito."
+    }
+  },
   "effects": {
     "notStarted": {
       "self": "Non hai ancora iniziato!",

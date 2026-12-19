@@ -37,6 +37,11 @@ import { CommandDrinkPacketRes } from "../../../../Lib/src/packets/commands/Comm
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 
+vi.mock("../../../src/core/alterations/PlayerAlterations", () => ({
+	runUnderAlterationsLock: (player: Player, apply: (locked: Player) => Promise<void>) => apply(player),
+	easeAffectionUnderLock: vi.fn()
+}));
+
 vi.mock("../../../src/core/missions/MissionsController", () => ({
 	MissionsController: { update: vi.fn().mockResolvedValue(undefined) }
 }));
@@ -295,7 +300,7 @@ describe("ItemUtils helpers", () => {
 		beforeEach(() => {
 			// Only the stat mutators the potion effects call
 			player = {
-				addHealth: vi.fn().mockResolvedValue(undefined),
+				addHealth: vi.fn().mockResolvedValue({ applied: 25 }),
 				addEnergy: vi.fn()
 			} as unknown as Player;
 		});

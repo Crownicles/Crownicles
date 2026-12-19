@@ -1,9 +1,9 @@
 {
-  "level": 5,
+  "level": 2,
   "recipeType": "REMEDY_STEW",
   "plants": [
     {
-      "plantId": 8,
+      "plantId": 2,
       "quantity": 1
     }
   ],
@@ -11,15 +11,11 @@
     {
       "materialId": 55,
       "quantity": 1
-    },
-    {
-      "materialId": 64,
-      "quantity": 1
     }
   ],
   "outputType": "potion",
   "potionId": 101,
   "discoveredByDefault": false,
-  "discoverySource": "COOKING_LEVEL",
+  "discoverySource": "FARMER",
   "petFood": null
 }

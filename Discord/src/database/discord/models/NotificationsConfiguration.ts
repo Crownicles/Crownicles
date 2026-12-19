@@ -81,12 +81,6 @@ export class NotificationsConfiguration extends Model {
 
 	declare royalLetterChannelId?: string;
 
-	declare recoveredEnabled: boolean;
-
-	declare recoveredSendType: number;
-
-	declare recoveredChannelId?: string;
-
 	declare alterationsEndedEnabled: boolean;
 
 	declare alterationsEndedSendType: NotificationSendTypeEnum;
@@ -254,18 +248,6 @@ export function initModel(sequelize: Sequelize): void {
 			defaultValue: NotificationSendTypeEnum.DM
 		},
 		royalLetterChannelId: {
-			// eslint-disable-next-line new-cap
-			type: DataTypes.STRING(32)
-		},
-		recoveredEnabled: {
-			type: DataTypes.BOOLEAN,
-			defaultValue: true
-		},
-		recoveredSendType: {
-			type: DataTypes.INTEGER,
-			defaultValue: NotificationSendTypeEnum.DM
-		},
-		recoveredChannelId: {
 			// eslint-disable-next-line new-cap
 			type: DataTypes.STRING(32)
 		},

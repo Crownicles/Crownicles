@@ -625,6 +625,9 @@
     "title": "{emote:other.advice} Idées"
   },
   "inventory": {
+    "remedyPocket": "Poche réservée à un remède",
+    "pendingDoses": "Doses offertes en attente : **{{amount}}**. Libérez une place puis utilisez {command:drink} pour les récupérer.",
+    "firstDose": "Une première dose est offerte avec chaque nouvelle recette de remède. Si votre sac est plein, elle vous attend dans {command:drink} dès qu'une place se libère.",
     "armors_one": "Armure/Bouclier ({{count}}/{{max}}) :",
     "armors_other": "Armures/Boucliers ({{count}}/{{max}}) :",
     "emptySlot": "{emote:inventory.empty} **Emplacement vide**",
@@ -815,6 +818,17 @@
     "earlyAvailable": "Possédé en début de jeu",
     "rarityTemplate": "$t(items:rarities.{{rarity}}) | {{percentageOrDescription}}",
     "title": "{emote:commands.rarity} Rareté des équipements"
+  },
+  "doctor": {
+    "title": "Médecin",
+    "healthOnly": "L'auberge ou le médecin peuvent vous rendre des points de vie.",
+    "seeCare": "Voir les soins",
+    "preview": "Vie : **{{current}} → {{max}} PV** (+{{gain}}). Soin immédiat, sans délai entre deux visites.",
+    "cure": "Guérison complète : **{{affection}}**.",
+    "confirm": "Confirmer pour {{price, number}} pièces",
+    "frozen": "Réglez votre dette chez le notaire avant de consulter.",
+    "result": "Le médecin vous rend toute votre vie (**{{health}} PV**) pour **{{price, number}}** {emote:unitValues.money}.",
+    "cured": "Affection guérie : **{{affection}}**."
   },
   "report": {
     "adviceTitle": "Conseil :",
@@ -1502,10 +1516,13 @@
           "betterCookingStation": "Un fourneau amélioré avec plus d'emplacements de cuisson {emote:city.homeUpgrades.cooking}"
         },
         "notaryDebt": {
+          "visitButtonLabel": "Voir le notaire",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Le notaire ouvre le registre des dettes à votre nom.",
-          "description": "Vous lui devez **{{debt, number}}** {emote:unitValues.money} depuis votre dernier K.O. Votre argent reste gelé jusqu'au remboursement complet. Vous portez **{{money, number}}** {emote:unitValues.money}.",
-          "noMoney": "Vous ne portez aucune pièce : revenez quand vous aurez de quoi rembourser.",
-          "repayButtonLabel": "Rembourser",
+          "shortcut": "Vous devez **{{debt, number}}** {emote:unitValues.money}. Le notaire accepte aussi les remboursements partiels.",
+          "description": "Vous devez **{{debt, number}}** {emote:unitValues.money} et vous portez **{{money, number}}** {emote:unitValues.money}. Votre argent reste gelé jusqu'au remboursement complet.\nDette après ce versement : **{{remaining, number}}** {emote:unitValues.money}.",
+          "noMoney": "Vous ne portez aucune pièce. Il vous reste **{{remaining, number}}** {emote:unitValues.money} à rembourser pour débloquer votre argent.",
+          "repayButtonLabel": "Rembourser {{amount, number}}",
+          "settleButtonLabel": "Solder la dette ({{amount, number}})",
           "repaidTitle": "{{pseudo}}, dette remboursée !",
           "repaidDescription": "{emote:city.apartmentNotary.repayDebt} Le notaire encaisse **{{repaid, number}}** {emote:unitValues.money} et raye votre nom du registre des dettes. Votre argent est de nouveau à vous.",
           "partlyRepaidTitle": "{{pseudo}}, dette en partie remboursée",
@@ -1634,11 +1651,10 @@
       },
       "heal": {
         "label": "Se soigner",
-        "description": "Les remèdes de votre affection, et où les trouver.",
+        "description": "Les remèdes, le médecin et les soins disponibles en ville.",
         "button": "Voir les remèdes",
         "title": "{{pseudo}}, se soigner",
-        "goToInn": "Aller à l'auberge",
-        "noAffection": "{emote:effects.none} Vous ne souffrez plus de rien."
+        "goToInn": "Aller à l'auberge"
       }
     },
     "tokenMerchantButton": "Acheter des jetons",
@@ -1714,7 +1730,7 @@
     "affectionInherited": "Garde aussi les effets de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
     "scoreLostByDeath": "** | {emote:unitValues.score} Points perdus avec le K.O. : **{{score, number}}",
     "healthAlert": {
-      "lowHealthTitle": "{emote:unitValues.lostHealth} Vous êtes gravement blessé",
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Il vous reste peu de vie",
       "lowHealthWithHeals": "Un mauvais coup pourrait vous mettre K.O. Soignez-vous avant d'aller plus loin :\n{{heals}}",
       "lowHealthWithoutHeals": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée : buvez une potion de soin dès que vous en trouvez une, ou dormez à l'auberge de la prochaine ville.",
       "lowHealthWithoutHealsInDebt": "Un mauvais coup pourrait vous mettre K.O. Aucun soin n'est à votre portée, et l'auberge n'accepte pas l'argent gelé par votre dette : buvez une potion de soin dès que vous en trouvez une.",
@@ -1728,7 +1744,9 @@
     },
     "debt": {
       "title": "Dette chez le notaire",
-      "description": "{emote:unitValues.lostMoney} **{{debt, number}}** {emote:unitValues.money}. Votre argent est gelé jusqu'au remboursement, auprès du notaire de n'importe quelle ville."
+      "nowRepayable": "Vous avez maintenant assez de pièces pour rembourser le notaire.",
+      "description": "{emote:unitValues.lostMoney} Votre dette de **{{debt, number}}** {emote:unitValues.money} gèle votre argent. Il vous manque **{{missing, number}}** {emote:unitValues.money} pour la solder chez le notaire de la prochaine ville.",
+      "enough": "{emote:unitValues.lostMoney} Vous avez de quoi solder votre dette de **{{debt, number}}** {emote:unitValues.money} chez le notaire de la prochaine ville et débloquer votre argent."
     }
   },
   "update": {
@@ -2441,32 +2459,46 @@
   "respawn": {
     "alreadyAlive": "Il semblerait que vous ne soyez pas K.O... Vous n'avez pas besoin de nos services.",
     "title": "{{pseudo}}, vous reprenez connaissance",
-    "description": "{emote:commands.respawn} Vous rouvrez les yeux et reprenez votre voyage depuis son point de départ. Votre équipement a souffert, et sa remise en état vous est facturée.",
+    "description": "{emote:commands.respawn} Vous rouvrez les yeux et reprenez votre voyage depuis son point de départ.",
+    "previewButton": "Voir les conditions du retour",
     "health": "{emote:unitValues.health} Vie : **{{health, number}} / {{maxHealth, number}}**",
     "healthWithRest": "{emote:unitValues.health} Vie : **{{health, number}} / {{maxHealth, number}}**, dont **{{rested, number}}** reprises au repos",
     "confirm": {
       "title": "{{pseudo}}, reprendre la route ?",
       "health": "{emote:unitValues.health} Vie au retour : **{{health, number}} / {{maxHealth, number}}**",
       "fullRecovery": "{emote:notifications.types.recovered} Vie complète <t:{{fullRecoveryAt}}:R> si vous restez à terre",
-      "accept": "Revenir maintenant",
-      "refuse": "Attendre"
+      "ready": "{emote:notifications.types.recovered} Vous avez retrouvé toute votre vie.",
+      "restart": "Vous reprendrez votre voyage depuis son point de départ.",
+      "restHint": "Le repos vous rend des PV, mais ne change pas le coût du retour.",
+      "costTitle": "Coût du retour",
+      "paid": "Prélevé à votre retour : **{{paid, number}}** {emote:unitValues.money}",
+      "debtTotal": "Dette après le retour : **{{debt, number}}** {emote:unitValues.money}",
+      "accept": "Repartir avec {{health, number}} PV",
+      "refuse": "Continuer à se reposer",
+      "cancel": "Rester à terre",
+      "why": "Pourquoi ce montant ?",
+      "explanation": "Le coût des réparations dépend de votre arme, de votre armure et de votre objet, améliorations et enchantements compris. Le montant retenu est le plus élevé entre celui de votre équipement actuel et ceux des {{count, number}} derniers grands événements. Le plafond de votre dette dépend de votre niveau.",
+      "frozen": "Vous pourrez voyager et gagner de l'argent, mais pas le dépenser tant que votre dette ne sera pas remboursée.",
+      "changed": "Le coût du retour a changé. Rien n'a été prélevé. Relancez {command:respawn} pour voir les nouvelles conditions."
     },
     "wait": {
       "title": "{{pseudo}}, vous restez à terre",
-      "description": "{emote:notifications.types.recovered} Vous reprenez des forces : vie complète <t:{{fullRecoveryAt}}:R>."
+      "description": "{emote:notifications.types.recovered} Vous reprenez des forces : vie complète <t:{{fullRecoveryAt}}:R>.",
+      "ready": "{emote:notifications.types.recovered} Vous avez retrouvé toute votre vie, mais vous restez à terre. Relancez {command:respawn} pour repartir."
     },
     "lostScore": "{emote:unitValues.score} Points perdus : **{{count, number}}**",
-    "alteration": "{emote:effects.{{effectId}}} Votre état avant le K.O. reprend pour **{{duration}}**",
+    "alterationPreview": "Effet qui reprendra à votre retour : {emote:effects.{{effectId}}} $t(models:alterations.names.{{effectId}})",
+    "alteration": "{emote:effects.{{effectId}}} L'effet $t(models:alterations.names.{{effectId}}) reprend et prendra fin {{duration}}.",
     "repairBill": "{emote:city.blacksmith.upgrade} Réparation de l'équipement : **{{bill, number}}** {emote:unitValues.money}",
     "paidMoney": "{emote:unitValues.lostMoney} Payé avec votre argent : **{{paid, number}}** {emote:unitValues.money}",
     "debtAdded": "{emote:city.apartmentNotary.menu} Ajouté à votre dette chez le notaire : **{{debtAdded, number}}** {emote:unitValues.money}",
     "debtErased": "{emote:city.apartmentNotary.repayDebt} Effacé, au-delà de la dette maximale à votre niveau : **{{debtErased, number}}** {emote:unitValues.money}",
-    "debt": "{emote:city.apartmentNotary.menu} Dette totale : **{{debt, number}}** {emote:unitValues.money}. Votre argent est gelé tant qu'elle n'est pas remboursée : le notaire de chaque ville accepte votre remboursement."
+    "debt": "{emote:city.apartmentNotary.menu} Dette totale : **{{debt, number}}** {emote:unitValues.money}. Vous pouvez voyager et gagner de l'argent, mais pas le dépenser. Pour débloquer vos dépenses, remboursez votre dette chez le notaire de n'importe quelle ville."
   },
   "notifications": {
     "types": {
       "report": "Rapports",
-      "alterationsEnded": "Fin naturelle des activités et affections",
+      "alterationsEnded": "Fin des altérations et récupération après un K.O.",
       "guildDaily": "Récompenses de guilde",
       "playerFreedFromJail": "Libération de prison",
       "fightChallenge": "Attaqué par un autre joueur",
@@ -2477,8 +2509,7 @@
       "petExpedition": "Expédition de familier terminée",
       "gardenPlantReady": "Plante du jardin prête à être récoltée",
       "gardenAllPlantsReady": "Toutes les plantes du jardin prêtes à être récoltées",
-      "royalLetter": "Lettre du roi",
-      "recovered": "Remis sur pied après un K.O."
+      "royalLetter": "Lettre du roi"
     },
     "enableDisable": "Activer/Désactiver",
     "sendLocationField": "Endroit d'envoi :",
@@ -3034,6 +3065,7 @@
     }
   },
   "drink": {
+    "relief": "Durée réduite de **{{duration}}** : {{affection}}",
     "errors": {
       "noAvailablePotions": "Vous n'avez malheureusement aucune potion consommable dans votre inventaire ! Les potions de combats ne peuvent pas être consommées via cette commande.",
       "cancel": "Vous ne buvez pas de potion.",

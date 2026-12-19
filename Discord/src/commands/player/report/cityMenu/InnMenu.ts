@@ -15,6 +15,7 @@ import {
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../../../Lib/src/Language";
 import { StringUtils } from "../../../../utils/StringUtils";
+import { formatInnRemedies } from "../../../../utils/AlterationDisplayUtils";
 import {
 	CrowniclesNestedMenu,
 	CrowniclesNestedMenuCollector,
@@ -135,15 +136,17 @@ function addInnStoryAndStats(
 	lng: Language
 ): void {
 	container.addTextDisplayComponents(
-		new TextDisplayBuilder().setContent(
-			`${i18n.t(`commands:report.city.inns.stories.${innId}`, { lng })}\n\n${i18n.t("commands:report.city.inns.storiesEnergyAndHealth", {
+		new TextDisplayBuilder().setContent(StringUtils.joinParagraphs([
+			i18n.t(`commands:report.city.inns.stories.${innId}`, { lng }),
+			i18n.t("commands:report.city.inns.storiesEnergyAndHealth", {
 				lng,
 				currentEnergy: cityData.energy.current,
 				maxEnergy: cityData.energy.max,
 				currentHealth: cityData.health.current,
 				maxHealth: cityData.health.max
-			})}`
-		)
+			}),
+			cityData.affectionSheet && formatInnRemedies(cityData.affectionSheet, lng)
+		]))
 	);
 }
 

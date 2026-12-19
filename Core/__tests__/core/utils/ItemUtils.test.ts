@@ -71,6 +71,10 @@ function drinkReactionOffered(): boolean {
 }
 
 // Mock all external dependencies
+vi.mock('../../../src/core/alterations/PlayerAlterations', () => ({
+	runUnderAlterationsLock: (player: Player, apply: (locked: Player) => Promise<void>) => apply(player),
+	easeAffectionUnderLock: vi.fn()
+}));
 vi.mock('../../../src/core/database/game/models/InventorySlot');
 vi.mock('../../../src/core/database/game/models/InventoryInfo');
 vi.mock('../../../src/core/database/game/models/Home', () => ({
@@ -828,7 +832,7 @@ describe('ItemUtils - giveItemToPlayer', () => {
 
 		beforeEach(() => {
 			mockPlayer.giveItem.mockResolvedValue(false);
-			mockPlayer.addHealth = vi.fn();
+			mockPlayer.addHealth = vi.fn().mockResolvedValue({ applied: 40 });
 		});
 
 		/**

@@ -10,6 +10,7 @@ import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import Player from "../../core/database/game/models/Player";
+import PlayerCookingRecipe from "../../core/database/game/models/PlayerCookingRecipe";
 import {
 	InventorySlot, InventorySlots
 } from "../../core/database/game/models/InventorySlot";
@@ -21,7 +22,7 @@ import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import {
-	checkDrinkPotionMissions, consumePotion, toItemWithDetails
+	checkDrinkPotionMissions, consumePotion, drinkHealthPotion, toItemWithDetails
 } from "../../core/utils/ItemUtils";
 import {
 	ReactionCollectorDrink,
@@ -42,7 +43,8 @@ function canDrinkTimePotion(player: Player): boolean {
 }
 
 async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
-	return (await InventorySlots.getOfPlayer(player.id)).filter(item => {
+	await PlayerCookingRecipe.collectFirstDoses(player.id);
+	return (await InventorySlots.getOfPlayer(player.id, true)).filter(item => {
 		const potion = item.getItem() as Potion;
 		return item.itemId !== 0
 			&& item.isPotion()
@@ -56,6 +58,10 @@ async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
  */
 async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, potionSlot: InventorySlot): Promise<void> {
 	const potion = potionSlot.getItem() as Potion;
+	if (potion.nature === ItemNature.HEALTH) {
+		await drinkHealthPotion(response, potion, player, potionSlot.slot);
+		return;
+	}
 	if (potion.isRemedy()) {
 		await runUnderAlterationsLock(player, locked => drinkRemedyUnderLock(locked, {
 			slot: potionSlot.slot,
@@ -69,7 +75,7 @@ async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, p
 	await consumePotion(response, potion, player, await InventorySlots.getPlayerActiveObjects(player.id));
 	await player.drinkPotion(potionSlot.slot);
 	await player.save();
-	await checkDrinkPotionMissions(response, player, potion, await InventorySlots.getOfPlayer(player.id));
+	await checkDrinkPotionMissions(response, player, potion, await InventorySlots.getOfPlayer(player.id, true));
 }
 
 export default class DrinkCommand {

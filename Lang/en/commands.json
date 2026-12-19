@@ -624,6 +624,9 @@
     "title": "{emote:other.advice} Ideas"
   },
   "inventory": {
+    "remedyPocket": "Dedicated remedy pocket",
+    "pendingDoses": "Free doses waiting: **{{amount}}**. Make room and use {command:drink} to collect them.",
+    "firstDose": "Each new remedy recipe comes with a free first dose. If your bag is full, use {command:drink} once you have room to collect it.",
     "armors_one": "Armor/Shield ({{count}}/{{max}}):",
     "armors_other": "Armors/Shields ({{count}}/{{max}}):",
     "emptySlot": "{emote:inventory.empty} **Empty slot**",
@@ -807,7 +810,30 @@
     "rarityTemplate": "$t(items:rarities.{{rarity}}) | {{percentageOrDescription}}",
     "title": "{emote:commands.rarity} Equipment rarity"
   },
+  "doctor": {
+    "title": "Doctor",
+    "healthOnly": "The inn or the doctor can restore your health.",
+    "seeCare": "View treatments",
+    "preview": "Health: **{{current}} → {{max}} HP** (+{{gain}}). Instant treatment, no wait between visits.",
+    "cure": "Full cure: **{{affection}}**.",
+    "confirm": "Confirm for {{price, number}} coins",
+    "frozen": "Settle your debt at the notary's office before seeing the doctor.",
+    "result": "The doctor restores you to full health (**{{health}} HP**) for **{{price, number}}** {emote:unitValues.money}.",
+    "cured": "Affliction cured: **{{affection}}**."
+  },
   "report": {
+    "affectionTimeLeft": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Ends {{time}}",
+    "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** until the next event ends",
+    "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** until the next destination is chosen",
+    "healthAlert": {
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Your health is low"
+    },
+    "debt": {
+      "title": "Debt at the notary's office",
+      "nowRepayable": "You now have enough coins to repay the notary.",
+      "description": "{emote:unitValues.lostMoney} Your debt of **{{debt, number}}** {emote:unitValues.money} freezes your money. You need **{{missing, number}}** {emote:unitValues.money} more to settle it with the notary in the next city.",
+      "enough": "{emote:unitValues.lostMoney} You have enough to settle your debt of **{{debt, number}}** {emote:unitValues.money} with the notary in the next city and unfreeze your money."
+    },
     "adviceTitle": "Advice:",
     "chooseDestinationIndications": "Choose a destination for your trip. The areas listed are the ones your pet can explore there on an expedition:",
     "choseMapMinutes_one": "You have decided to head for {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take approximately **{{timeDisplay}}**.",
@@ -878,6 +904,13 @@
     "travellingDescriptionWithoutSmallEvent": "Everything is going well for you. Next stop scheduled {{time}}.",
     "travellingTitle": "You are currently traveling!",
     "city": {
+      "heal": {
+        "label": "Seek treatment",
+        "description": "Remedies, the doctor and treatments available in town.",
+        "button": "View remedies",
+        "title": "{{pseudo}}, seek treatment",
+        "goToInn": "Go to the inn"
+      },
       "placeholder": "Choose something to do",
       "title": "{{pseudo}}, you are in town!",
       "description": "{emote:commands.report} You have joined **{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name)**.\n\nThe cobblestone streets come alive around you: merchants, adventurers, and artisans go about their business. Many services are available to you, but the road waits for no one.",
@@ -1216,6 +1249,15 @@
         }
       },
       "homes": {
+        "notaryDebt": {
+          "visitButtonLabel": "Visit the notary",
+          "sectionTitle": "{emote:city.apartmentNotary.repayDebt} The notary opens the debt ledger at your name.",
+          "shortcut": "You owe **{{debt, number}}** {emote:unitValues.money}. The notary also accepts partial payments.",
+          "description": "You owe **{{debt, number}}** {emote:unitValues.money} and carry **{{money, number}}** {emote:unitValues.money}. Your money stays frozen until you repay in full.\nDebt after this payment: **{{remaining, number}}** {emote:unitValues.money}.",
+          "noMoney": "You have no coins. You still owe **{{remaining, number}}** {emote:unitValues.money} before your money is unfrozen.",
+          "repayButtonLabel": "Repay {{amount, number}}",
+          "settleButtonLabel": "Settle debt ({{amount, number}})"
+        },
         "goToOwnedHome": "Go to your home",
         "goToOwnedHomeDescription": "A haven of peace awaits you behind this door, with all the necessary comfort to prepare your next adventures.",
         "goToOwnedApartment": "Visit your home",
@@ -2331,14 +2373,48 @@
     }
   },
   "respawn": {
-    "response_other": "{{respawnEmote}} | ** {{pseudo}} ** We have successfully resurrected you! However, please note that {{count, number}} {{scoreEmote}} have been deducted from your score during the operation!",
-    "response_one": "{{respawnEmote}} | **{{pseudo}}** We resurrected you successfully! However, please note that 1 {{scoreEmote}} was removed from your score during the operation!",
-    "alreadyAlive": "It seems that you are not KO'd... You don't need our services."
+    "alreadyAlive": "It seems that you are not KO'd... You don't need our services.",
+    "title": "{{pseudo}}, you regain consciousness",
+    "description": "{emote:commands.respawn} You open your eyes and set out again from the start of your journey.",
+    "previewButton": "See what returning involves",
+    "health": "{emote:unitValues.health} Health: **{{health, number}} / {{maxHealth, number}}**",
+    "healthWithRest": "{emote:unitValues.health} Health: **{{health, number}} / {{maxHealth, number}}**, including **{{rested, number}}** recovered by resting",
+    "confirm": {
+      "title": "{{pseudo}}, ready to get back on the road?",
+      "health": "{emote:unitValues.health} Health on return: **{{health, number}} / {{maxHealth, number}}**",
+      "fullRecovery": "{emote:notifications.types.recovered} Full health <t:{{fullRecoveryAt}}:R> if you stay down",
+      "ready": "{emote:notifications.types.recovered} You're back at full health.",
+      "restart": "You'll set out again from the start of your journey.",
+      "restHint": "Resting restores HP but doesn't change the cost of returning.",
+      "costTitle": "Cost of returning",
+      "paid": "To be charged on return: **{{paid, number}}** {emote:unitValues.money}",
+      "debtTotal": "Debt after returning: **{{debt, number}}** {emote:unitValues.money}",
+      "accept": "Set out with {{health, number}} HP",
+      "refuse": "Keep resting",
+      "cancel": "Stay down",
+      "why": "Why this amount?",
+      "explanation": "Repair costs depend on your weapon, armor and equipped item, including upgrades and enchantments. The bill uses the highest repair cost among your current gear and the gear you wore during the last {{count, number}} major events. Your level determines your debt limit.",
+      "frozen": "You can still travel and earn money, but you can't spend it until you repay your debt.",
+      "changed": "The cost of returning has changed. You haven't been charged. Use {command:respawn} again to see the new terms."
+    },
+    "wait": {
+      "title": "{{pseudo}}, you stay down",
+      "description": "{emote:notifications.types.recovered} You're regaining your strength. You'll be back at full health <t:{{fullRecoveryAt}}:R>.",
+      "ready": "{emote:notifications.types.recovered} You're back at full health but choose to stay down. Use {command:respawn} again to set out."
+    },
+    "lostScore": "{emote:unitValues.score} Points lost: **{{count, number}}**",
+    "alterationPreview": "Effect that will resume when you return: {emote:effects.{{effectId}}} $t(models:alterations.names.{{effectId}})",
+    "alteration": "{emote:effects.{{effectId}}} The $t(models:alterations.names.{{effectId}}) effect resumes and will end {{duration}}.",
+    "repairBill": "{emote:city.blacksmith.upgrade} Equipment repairs: **{{bill, number}}** {emote:unitValues.money}",
+    "paidMoney": "{emote:unitValues.lostMoney} Paid out of pocket: **{{paid, number}}** {emote:unitValues.money}",
+    "debtAdded": "{emote:city.apartmentNotary.menu} Added to your debt with the notary: **{{debtAdded, number}}** {emote:unitValues.money}",
+    "debtErased": "{emote:city.apartmentNotary.repayDebt} Written off above your level's debt limit: **{{debtErased, number}}** {emote:unitValues.money}",
+    "debt": "{emote:city.apartmentNotary.menu} Total debt: **{{debt, number}}** {emote:unitValues.money}. You can still travel and earn money. To spend it again, repay your debt at the notary's office in any city."
   },
   "notifications": {
     "types": {
       "report": "Reports",
-      "alterationsEnded": "Activities and conditions ending naturally",
+      "alterationsEnded": "End of status effects and recovery after a K.O.",
       "guildDaily": "Guild daily rewards",
       "playerFreedFromJail": "Release from prison",
       "fightChallenge": "Attacked by another player",
@@ -2838,6 +2914,7 @@
     }
   },
   "drink": {
+    "relief": "Duration reduced by **{{duration}}**: {{affection}}",
     "errors": {
       "noAvailablePotions": "Unfortunately, you have no consumable potions in your inventory! Combat potions cannot be consumed via this command.",
       "cancel": "You chose not to drink a potion."

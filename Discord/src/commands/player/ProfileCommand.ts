@@ -23,13 +23,15 @@ import { PacketUtils } from "../../utils/PacketUtils";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { printTimeBeforeDate } from "../../../../Lib/src/utils/TimeUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";
+import { StringUtils } from "../../utils/StringUtils";
+import { DiscordConstants } from "../../DiscordConstants";
 import { resolveKeycloakDiscordUser } from "../../utils/KeycloakPlayerUtils";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { ColorConstants } from "../../../../Lib/src/constants/ColorConstants";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
 import {
-	formatAffectionSheet, formatAffectionWithInheritance
+	formatAffectionSections, formatAffectionWithInheritance
 } from "../../utils/AlterationDisplayUtils";
 
 /**
@@ -111,17 +113,30 @@ function addField(fields: EmbedField[], fieldKey: string, shouldBeFielded: boole
 /**
  * The affection of the profile: its whole sheet on one's own profile, how long it lasts on the profile of another player
  */
-function formatProfileAffection(playerData: CommandProfilePacketRes["playerData"], lng: Language): string {
-	if (playerData.affectionSheet) {
-		return formatAffectionSheet(playerData.affectionSheet, lng);
+function addProfileAffection(fields: EmbedField[], playerData: CommandProfilePacketRes["playerData"], lng: Language): void {
+	const {
+		affection, affectionSheet
+	} = playerData;
+	if (!affection) {
+		return;
 	}
-	const affection = playerData.affection;
-	return affection
-		? formatAffectionWithInheritance({
-			...affection,
-			endTime: Date.now() + affection.timeLeft
-		}, lng)
-		: "";
+	const sections = affectionSheet
+		? formatAffectionSections(affectionSheet, lng)
+		: [
+			formatAffectionWithInheritance({
+				...affection, endTime: Date.now() + affection.timeLeft
+			}, lng)
+		];
+	const text = StringUtils.joinParagraphs(sections);
+	const split = text.length > DiscordConstants.EMBED.FIELD_VALUE_MAX_LENGTH;
+	addField(fields, "affection", true, {
+		lng, affection: split ? sections[0] : text
+	});
+	if (split && sections[1]) {
+		fields.push({
+			name: DiscordConstants.EMBED.EMPTY_FIELD_NAME, value: sections[1], inline: false
+		});
+	}
 }
 
 /**
@@ -212,10 +227,7 @@ function addRankAndEffectFields(fields: EmbedField[], packet: CommandProfilePack
 		timeLeft: printTimeBeforeDate(Date.now() + packet.playerData.effect.timeLeft)
 	});
 
-	addField(fields, "affection", Boolean(packet.playerData.affection), {
-		lng,
-		affection: formatProfileAffection(packet.playerData, lng)
-	});
+	addProfileAffection(fields, packet.playerData, lng);
 }
 
 /**

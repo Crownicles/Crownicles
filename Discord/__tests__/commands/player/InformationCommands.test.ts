@@ -21,7 +21,11 @@ import { CommandMapDisplayRes } from "../../../../Lib/src/packets/commands/Comma
 import {
 	CommandRespawnPacketRes, CommandRespawnWaitPacketRes
 } from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
-import { buildRespawnConfirmation } from "../../../src/commands/player/RespawnCommand";
+import {
+	buildRespawnConfirmation, createRespawnCollector
+} from "../../../src/commands/player/RespawnCommand";
+import { ReactionCollectorRespawn } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
+import { ReactionCollectorReactPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { CommandUpdatePacketRes } from "../../../../Lib/src/packets/commands/CommandUpdatePacket";
 import {
 	CommandGardenClosedRes, CommandGardenNoAccessRes, GardenNoAccessReason
@@ -33,7 +37,7 @@ import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import {
 	clickOn, componentsOf, dispatch, embedsOf, ERROR_COLOR, fakeClick, fakeCommand, fakeUser, lastMessage, setupRendering,
-	singleMessage
+	singleMessage, sentPackets
 } from "../../mocks/DiscordRenderHarness";
 
 beforeAll(() => {
@@ -231,28 +235,53 @@ describe("respawn", () => {
 		const {
 			interaction, context
 		} = fakeCommand("Phoenix");
-		await dispatch(context, makePacket(CommandRespawnWaitPacketRes, { fullRecoveryAt: Date.UTC(2026, 11, 14, 18) }));
+		const fullRecoveryAt = Date.now() + 3_600_000;
+		await dispatch(context, makePacket(CommandRespawnWaitPacketRes, { fullRecoveryAt }));
 
 		const [embed] = embedsOf(singleMessage(interaction));
 		expect(embed.author?.name).toContain("vous restez à terre");
-		expect(embed.description).toContain(`<t:${Date.UTC(2026, 11, 14, 18) / 1000}:R>`);
+		expect(embed.description).toContain(`<t:${Math.floor(fullRecoveryAt / 1000)}:R>`);
 	});
 
 	it("shows before coming back the health given back now, the end of the rest and what coming back costs", () => {
+		const fullRecoveryAt = Date.now() + 3_600_000;
 		const confirmation = buildRespawnConfirmation({
 			health: 33,
 			maxHealth: 60,
-			fullRecoveryAt: Date.UTC(2026, 11, 14, 18),
+			fullRecoveryAt,
 			lostScore: 1200,
 			repairBill: 3400,
+			paidMoney: 2500,
+			debt: 1100,
+			debtErased: 0,
+			alterationId: "sick",
 			debtAdded: 900
 		}, "fr");
 
 		expect(confirmation).toContain("Vie au retour : **33 / 60**");
-		expect(confirmation).toContain(`<t:${Date.UTC(2026, 11, 14, 18) / 1000}:R>`);
-		for (const amount of ["1 200", "3 400", "900"]) {
+		expect(confirmation).toContain(`<t:${Math.floor(fullRecoveryAt / 1000)}:R>`);
+		expect(confirmation).toContain("Malade");
+		for (const amount of ["1 200", "3 400", "900", "2 500", "1 100"]) {
 			expect(confirmation).toMatch(bold(amount));
 		}
+	});
+
+	it("explains repairs without confirming or closing the private preview", async () => {
+		const { interaction, context } = fakeCommand("Phoenix");
+		const packet = new ReactionCollectorRespawn({
+			...respawned, health: 100, repairBill: 1000, debtAdded: 1000, debt: 1000, fullRecoveryAt: Date.now() - 1000
+		}).creationPacket("return", Date.now() + 60_000);
+		await createRespawnCollector(context, packet);
+		const message = singleMessage(interaction);
+		expect(componentsOf(message).map(button => button.label)).toEqual(["Repartir avec 100 PV", "Rester à terre", "Pourquoi ce montant ?"]);
+		const collector = interaction.collectors[0];
+		const explain = fakeClick(interaction.user, "explainBill");
+		const before = sentPackets(ReactionCollectorReactPacket).length;
+		await clickOn(collector, explain);
+		expect(JSON.stringify(explain.messages)).toContain("5 derniers grands événements");
+		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(before);
+		await clickOn(collector, fakeClick(interaction.user, "accept"));
+		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(before + 1);
 	});
 
 	it("tells the alteration of the lethal outcome given back with its duration", async () => {

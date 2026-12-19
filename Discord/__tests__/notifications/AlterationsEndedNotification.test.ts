@@ -5,6 +5,7 @@ import { Sequelize } from "sequelize";
 import { LANGUAGE } from "../../../Lib/src/Language";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { AlterationsEndedNotificationPacket } from "../../../Lib/src/packets/notifications/AlterationsEndedNotificationPacket";
+import { PlayerRecoveredNotificationPacket } from "../../../Lib/src/packets/notifications/PlayerRecoveredNotificationPacket";
 import {
 	initModel, NotificationsConfiguration, NotificationsConfigurations
 } from "../../src/database/discord/models/NotificationsConfiguration";
@@ -63,6 +64,25 @@ async function notify(...alterationIds: string[]): Promise<void> {
 }
 
 describe("natural alteration end notifications", () => {
+	it("uses the same switch and delivery channel for full recovery after a KO", async () => {
+		discord.language = LANGUAGE.FRENCH;
+		const packet = new PlayerRecoveredNotificationPacket();
+		packet.keycloakId = "player";
+		const recovery = { type: PlayerRecoveredNotificationPacket.name, packet };
+		await NotificationsHandler["_processSingleNotification"](recovery);
+		expect(discord.send).not.toHaveBeenCalled();
+		expect(discord.broadcastEval).not.toHaveBeenCalled();
+
+		NotificationsTypes.ALTERATIONS_ENDED.toggleCallback(configuration);
+		NotificationsTypes.ALTERATIONS_ENDED.changeSendTypeCallback(configuration, NotificationSendTypeEnum.CHANNEL, "456");
+		await NotificationsHandler["_processSingleNotification"](recovery);
+		expect(discord.broadcastEval).toHaveBeenCalledOnce();
+		const { context } = discord.broadcastEval.mock.calls[0][1];
+		expect(context.channel).toBe("456");
+		expect(context.embedNotification.embeds[0].data.description).toContain("100 % de vos PV");
+		expect(discord.send).not.toHaveBeenCalled();
+	});
+
 	it("stays silent until enabled in the notifications menu", async () => {
 		expect(NotificationsTypes.ALL).toContain(NotificationsTypes.ALTERATIONS_ENDED);
 		await notify("sleeping");

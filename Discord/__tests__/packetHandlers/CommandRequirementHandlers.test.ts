@@ -147,7 +147,8 @@ describe("A command refused by an alteration", () => {
 		}));
 
 		const description = embedsOf(singleMessage(command.interaction))[0].description;
-		expect(description).toContain("Le notaire range sa plume");
+		expect(description).toContain("Le notaire refuse de vous vendre un bien");
+		expect(description).toContain("Vous pouvez toujours rembourser une dette.");
 		expect(description).toContain("**Ivre**");
 		expect(description).not.toContain("en dormant");
 		expect(description).toMatch(/Fin <t:\d+:R>/u);

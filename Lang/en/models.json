@@ -1,5 +1,23 @@
 {
   "alterations": {
+    "remedySources": {
+      "recipeFarmer": "recipe sold by the farmer in the plains",
+      "recipeGaspard": "recipe sold by Gaspard Jo on your travels",
+      "recipePlayerLevel": "recipe learned at character level {{requiredProgress}}",
+      "recipeCampaign": "recipe learned after {{requiredProgress}} campaign missions"
+    },
+    "sheet": {
+      "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per power point, up to {{percent}}% of the remaining time, even at the HP cap.",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Natural end**: {{time}}",
+      "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Natural end**: when the next event ends",
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Natural end**: when the next destination is chosen",
+      "minimum": {
+        "eventEnd": "no earlier than {{time}}, once the next event has ended",
+        "destinationChoice": "no earlier than {{time}}, once the next destination has been chosen"
+      },
+      "fullCure": "condition fully cured",
+      "partialCure": "partial cure: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** remains"
+    },
     "names": {
       "sleeping": "Asleep",
       "drunk": "Drunk",
@@ -28,7 +46,21 @@
       "weakened": "Weakened",
       "astray": "Disoriented"
     },
-    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})"
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
+    "effects": {
+      "fragile": "You take more damage.",
+      "healingMultiplier": "Healing restores fewer HP.",
+      "maxHealthRatio": "Healing cannot raise your HP above **{{healthCap, number}}%** of your maximum.",
+      "spreadHealthLossRatio": "You gradually lose HP. This effect cannot take you below **{{minHealth, number}} HP**.",
+      "randomDestination": "Your next destination will be chosen at random for you.",
+      "masksChoices": "Some events hide the text of your choices. You can still use the buttons.",
+      "randomBigEventChoiceChance": "In a major event, a random action may replace the one you choose.",
+      "fearful": "You cannot start a ranked fight or board the boat to the island. Other players can still attack you.",
+      "disoriented": "You cannot join your guild's boat.",
+      "hungry": "You will eat the next ration meant for your pet.",
+      "sluggish": "Your speed counts as **0** in events.",
+      "impairedJudgement": "You cannot change class, create a guild, buy or sell a pet, or make purchases at the notary's office."
+    }
   },
   "armors": {
     "0": "No shield or armor",
@@ -2381,9 +2413,9 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, you've been knocked out!",
-    "koDesc": "{emote:effects.dead} Use the {command:respawn} command to start playing again.",
-    "koDmTitle": "Hello Fighter!",
-    "koDmDesc": "It seems that you've been knocked out... {emote:effects.dead}\nThanks to our advanced technologies, we were able to alter events to help you avoid an agonizing death! {emote:other.tada}\nUnfortunately, the operation is costly and your score has been impacted by this death...\n\nTo start playing again, use {command:respawn}.",
+    "koDesc": "{emote:effects.dead} Use {command:respawn} to set out now with **{{percent, number}}%** of your health.\nResting gradually restores your HP. You'll be back at full health {{time}}.",
+    "koDmTitle": "Your journey has been interrupted",
+    "koDmDesc": "{emote:effects.dead} You've been knocked out. You can get back on the road now with **{{percent, number}}%** of your health by using {command:respawn}.\n\nIf you stay down, you'll gradually regain your strength. You'll be back at full health {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}, fainting",
     "leavePVEIslandDescStart": "{emote:effects.confounded} You feel your strength leave you, you're at your wits' end. You pass out on the floor...\n\n{emote:unitValues.lostMoney} Money lost: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Guild points lost: **{{guildPointsLost, number}}**",

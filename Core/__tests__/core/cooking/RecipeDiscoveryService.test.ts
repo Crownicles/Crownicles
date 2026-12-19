@@ -5,7 +5,7 @@ import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscover
 import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 import Player from "../../../src/core/database/game/models/Player";
 import {
-	PLAYER_LEVEL_RECIPE_MILESTONES, RecipeDiscoverySource, RecipeType
+	FARMER_RECIPE_COSTS, GASPARD_JO_RECIPE_COSTS, PLAYER_LEVEL_RECIPE_MILESTONES, RecipeDiscoverySource, RecipeType
 } from "../../../../Lib/src/constants/CookingConstants";
 import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData";
 import { CookingRecipe } from "../../../../Lib/src/types/CookingRecipe";
@@ -29,7 +29,7 @@ function fakeDiscoveryTable(initiallyKnown: string[] = []): DiscoveredRecipe[] {
 		table.push({
 			recipeId, sourceMapId
 		});
-		return Promise.resolve();
+		return Promise.resolve(true);
 	});
 	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockImplementation(() =>
 		Promise.resolve(table.map(row => row.recipeId)));
@@ -57,6 +57,14 @@ describe("RecipeDiscoveryService", () => {
 	});
 
 	describe("discoverFromSource", () => {
+		it("offers a remedy first at each merchant for 15 coins", async () => {
+			fakeDiscoveryTable();
+			expect(await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.FARMER, FARMER_RECIPE_COSTS))
+				.toMatchObject({ recipe: { id: "remedy_stew" }, cost: 15 });
+			expect(await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.GASPARD_JO, GASPARD_JO_RECIPE_COSTS))
+				.toMatchObject({ recipe: { id: "remedy_fiery_broth" }, cost: 15 });
+		});
+
 		it("should hand out the recipes of the source one by one, lowest level first, then nothing", async () => {
 			const table = fakeDiscoveryTable();
 			const expectedOrder = recipesOfSource(RecipeDiscoverySource.FARMER);
@@ -107,11 +115,12 @@ describe("RecipeDiscoveryService", () => {
 			const firstSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1]);
 			const secondSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1]);
 
-			expect(firstSync).toEqual(expectedRecipes.map(recipe => ({
+			expect(firstSync).toMatchObject(expectedRecipes.map(recipe => ({
 				recipeId: recipe.id,
 				level: recipe.level,
 				recipeType: recipe.recipeType
 			})));
+			expect(firstSync.filter(recipe => recipe.firstDose).map(recipe => recipe.recipeId)).toEqual(["remedy_crystal_ointment"]);
 			expect(secondSync).toEqual([]);
 			expect(table.map(row => row.recipeId)).toEqual(expectedRecipes.map(recipe => recipe.id));
 		});

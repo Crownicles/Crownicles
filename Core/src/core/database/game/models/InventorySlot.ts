@@ -121,10 +121,13 @@ export class InventorySlot extends Model {
 }
 
 export class InventorySlots {
-	public static async getOfPlayer(playerId: number): Promise<InventorySlot[]> {
+	public static async getOfPlayer(playerId: number, includeRemedyPocket = false): Promise<InventorySlot[]> {
 		const slots: InventorySlot[] = await InventorySlot.findAll({
 			where: { playerId }
 		});
+		if (!includeRemedyPocket && slots.some(slot => slot.slot === InventoryConstants.REMEDY_POCKET)) {
+			return slots.filter(slot => slot.slot !== InventoryConstants.REMEDY_POCKET);
+		}
 		if (slots.length === 0) {
 			return await InventorySlot.bulkCreate(
 				[
@@ -164,6 +167,21 @@ export class InventorySlots {
 			);
 		}
 		return slots;
+	}
+
+	static async storeInRemedyPocket(playerId: number, potion: Potion): Promise<boolean> {
+		if (!potion.isRemedy()) {
+			throw new Error(`Potion ${potion.id} is not a remedy`);
+		}
+		const [, created] = await InventorySlot.findOrCreate({
+			where: {
+				playerId,
+				itemCategory: ItemCategory.POTION,
+				slot: InventoryConstants.REMEDY_POCKET
+			},
+			defaults: { itemId: potion.id }
+		});
+		return created;
 	}
 
 	/**

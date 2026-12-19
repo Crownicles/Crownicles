@@ -12,7 +12,9 @@ import { MapLinkDataController } from "../../data/MapLink";
 import {
 	BigEvent, BigEventDataController
 } from "../../data/BigEvent";
-import { PossibilityEntry } from "../../data/events/Possibility";
+import {
+	Possibility, PossibilityEntry
+} from "../../data/events/Possibility";
 import {
 	applyPossibilityOutcome,
 	getIntroVariantAfterOutcome,
@@ -20,6 +22,7 @@ import {
 	PossibilityOutcomeEntry
 } from "../../data/events/PossibilityOutcome";
 import { verifyPossibilityOutcomeCondition } from "../../data/events/PossibilityOutcomeCondition";
+import { verifyPossibilityCondition } from "../../data/events/PossibilityCondition";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { BlockingUtils } from "../utils/BlockingUtils";
@@ -144,13 +147,13 @@ function handleFirstReportEnd(event: BigEvent, possibility: PossibilityEntry, fr
 
 /**
  * The outcomes of the possibility the player can get: their requirements and condition pass. Pure read of game data — safe outside the lock.
- * @param possibility
+ * @param outcomes
  * @param player
  * @param traces - The traces the player carries, as read by this occurrence of the event
  */
-async function getPickableOutcomes(possibility: PossibilityEntry, player: Player, traces: EventTraces): Promise<PossibilityOutcomeEntry[]> {
+async function getPickableOutcomes(outcomes: Possibility["outcomes"], player: Player, traces: EventTraces): Promise<PossibilityOutcomeEntry[]> {
 	const validOutcomes: PossibilityOutcomeEntry[] = [];
-	for (const [key, outcome] of await getValidOutcomesForPlayer(possibility[1].outcomes, player, traces)) {
+	for (const [key, outcome] of await getValidOutcomesForPlayer(outcomes, player, traces)) {
 		if (!outcome.condition || await verifyPossibilityOutcomeCondition(outcome.condition, player)) {
 			validOutcomes.push([key, outcome]);
 		}
@@ -177,7 +180,7 @@ type PlayedPossibility = {
  * @param traces - The traces the player carries, as read by this occurrence of the event
  */
 async function resolvePlayedPossibility(event: BigEvent, chosen: PossibilityEntry, freshPlayer: Player, traces: EventTraces): Promise<PlayedPossibility> {
-	const outcomes = await getPickableOutcomes(chosen, freshPlayer, traces);
+	const outcomes = await getPickableOutcomes(chosen[1].outcomes, freshPlayer, traces);
 	if (outcomes.length > 0 || chosen[0] === ReportConstants.END_POSSIBILITY_ID) {
 		return {
 			possibility: chosen,
@@ -188,7 +191,7 @@ async function resolvePlayedPossibility(event: BigEvent, chosen: PossibilityEntr
 	const end = (await event.getPossibilities(freshPlayer)).find(possibility => possibility[0] === ReportConstants.END_POSSIBILITY_ID);
 	return {
 		possibility: end ?? chosen,
-		outcomes: end ? await getPickableOutcomes(end, freshPlayer, traces) : []
+		outcomes: end ? await getPickableOutcomes(end[1].outcomes, freshPlayer, traces) : []
 	};
 }
 
@@ -214,7 +217,7 @@ function pickRandomOutcome(played: PlayedPossibility, freshPlayer: Player): Poss
 async function getOfferedPossibilities(event: BigEvent, player: Player, traces: EventTraces): Promise<PlayedPossibility[]> {
 	const offered: PlayedPossibility[] = [];
 	for (const possibility of await event.getPossibilities(player)) {
-		const outcomes = await getPickableOutcomes(possibility, player, traces);
+		const outcomes = await getPickableOutcomes(possibility[1].outcomes, player, traces);
 		if (outcomes.length > 0) {
 			offered.push({
 				possibility, outcomes
@@ -350,7 +353,7 @@ type BigEventOutcomeContext = {
 	randomOutcome: PossibilityOutcomeEntry;
 	time: number;
 	pet: Locked<PetEntity> | null;
-	nextIntroVariant: string | undefined;
+	traces: EventTraces;
 	eventStartDate: Date;
 	randomChoiceAffectionId?: string;
 };
@@ -422,6 +425,26 @@ async function endEventWithoutFightUnderLock(
 	}
 }
 
+class UnavailableOutcomeError extends Error {}
+
+async function validateOutcomeUnderLock(player: Locked<Player>, outcome: BigEventOutcomeContext): Promise<void> {
+	const {
+		possibility, randomOutcome, pet, traces
+	} = outcome;
+	if (randomOutcome[1].petLove && (!pet || player.petId !== pet.id)) {
+		throw new UnavailableOutcomeError("the selected pet is no longer available");
+	}
+	const [, choice] = possibility;
+	if (choice.condition && !await verifyPossibilityCondition(choice.condition, player)) {
+		throw new UnavailableOutcomeError("the selected possibility is no longer available");
+	}
+	const [id, selected] = randomOutcome;
+	const eligible = await getPickableOutcomes({ [id]: selected }, player, traces);
+	if (!eligible.length) {
+		throw new UnavailableOutcomeError("the selected outcome is no longer available");
+	}
+}
+
 /**
  * Body of the critical section: apply the outcome, persist the player,
  * log only after the row is durably saved. Runs under
@@ -435,8 +458,10 @@ async function applyLockedOutcomeUnderLock(
 	response: CrowniclesPacket[]
 ): Promise<PendingBigEventFight | null> {
 	const {
-		event, possibility, randomOutcome, time, pet, nextIntroVariant, eventStartDate, ...affectionChoice
+		event, possibility, randomOutcome, time, pet, eventStartDate, traces, ...affectionChoice
 	} = outcomeContext;
+	await validateOutcomeUnderLock(lockedPlayer, outcomeContext);
+	const nextIntroVariant = getIntroVariantAfterOutcome(randomOutcome[1], traces.shownIntroVariant);
 	lockedPlayer.nextEvent = null;
 	await rememberWornEquipmentBillUnderLock(lockedPlayer);
 	await lockedPlayer.save();
@@ -555,7 +580,7 @@ export async function applyOutcomeUnderLocks(
 		);
 	}
 	catch (e) {
-		if (e instanceof InsufficientOutcomeMaterialsError) {
+		if (e instanceof InsufficientOutcomeMaterialsError || e instanceof UnavailableOutcomeError) {
 			await skipUnavailableOutcome(freshPlayer, context, response, e.message);
 			return null;
 		}
@@ -574,13 +599,13 @@ export async function applyOutcomeUnderLocks(
  * @param response
  */
 async function doPossibility(
-	choice: BigEventChoice,
+	choice: BigEventChoice & { traces: EventTraces },
 	player: Player,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<void> {
 	const {
-		event, time, eventStartDate
+		event, time, eventStartDate, traces
 	} = choice;
 	const freshPlayer = await Players.getOrRegister(player.keycloakId);
 
@@ -593,8 +618,6 @@ async function doPossibility(
 		possibility: drawnPossibility, ...affectionChoice
 	} = drawPossibility(freshPlayer, choice);
 
-	// This occurrence is only logged after its outcome: the trace of the event read here is the one its intro showed
-	const traces = await event.getTraces(freshPlayer);
 	const played = await resolvePlayedPossibility(event, drawnPossibility, freshPlayer, traces);
 	const randomOutcome = pickRandomOutcome(played, freshPlayer);
 
@@ -602,8 +625,8 @@ async function doPossibility(
 		event,
 		possibility: played.possibility,
 		randomOutcome,
+		traces,
 		time,
-		nextIntroVariant: getIntroVariantAfterOutcome(randomOutcome[1], traces.shownIntroVariant),
 		eventStartDate,
 		...affectionChoice
 	}, context, response);
@@ -646,6 +669,7 @@ async function doEvent(event: BigEvent, player: Player, time: number, context: P
 		}
 		await doPossibility({
 			event,
+			traces,
 			possibility: chosenPossibility,
 			possibilities,
 			answered: Boolean(reaction),

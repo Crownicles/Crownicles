@@ -4,7 +4,9 @@ import {
 	SeparatorSpacingSize,
 	TextDisplayBuilder
 } from "discord.js";
-import { ReactionCollectorCityData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
+import {
+	ReactionCollectorCityData, ReactionCollectorDoctorReaction
+} from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { REMEDY_SOURCES } from "../../../../../../Lib/src/constants/AffectionSheetConstants";
 import { Language } from "../../../../../../Lib/src/Language";
@@ -36,7 +38,38 @@ import {
  * Whether a remedy of the affection waits at the inn of this city, so that « Se soigner » leads there
  */
 function isHealedAtCityInn(data: ReactionCollectorCityData): boolean {
-	return Boolean(data.affectionSheet?.remedies.some(remedy => remedy.source === REMEDY_SOURCES.CITY_INN));
+	return Boolean(data.affectionSheet?.remedies.some(remedy => remedy.source === REMEDY_SOURCES.CITY_INN))
+		|| Boolean(data.doctorPrice && data.health.current < data.health.max);
+}
+
+function addDoctorOffer(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
+	if (!data.doctorPrice) {
+		return;
+	}
+	const {
+		current, max
+	} = data.health;
+	const affection = data.affectionSheet;
+	addCitySection({
+		container,
+		title: i18n.t("commands:doctor.title", { lng }),
+		emote: CrowniclesIcons.affectionSheet.heal,
+		description: StringUtils.joinLines([
+			i18n.t("commands:doctor.preview", {
+				lng, current, max, gain: max - current
+			}),
+			affection && i18n.t("commands:doctor.cure", {
+				lng, affection: i18n.t(`models:alterations.names.${affection.affectionId}`, { lng })
+			}),
+			data.notaryDebt && i18n.t("commands:doctor.frozen", { lng })
+		]),
+		customId: ReportCityMenuIds.DOCTOR_CONFIRM,
+		buttonLabel: i18n.t("commands:doctor.confirm", {
+			lng, price: data.doctorPrice
+		}),
+		buttonStyle: ButtonStyle.Success,
+		disabled: Boolean(data.notaryDebt)
+	});
 }
 
 function addInnShortcuts(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
@@ -75,6 +108,15 @@ async function handleHealMenuInteraction(params: CityCollectorHandlerParams): Pr
 	const {
 		selectedValue, buttonInteraction, nestedMenus, context, packet
 	} = params;
+	if (selectedValue === ReportCityMenuIds.DOCTOR_CONFIRM) {
+		const index = packet.reactions.findIndex(reaction => reaction.type === ReactionCollectorDoctorReaction.name);
+		if (index === -1 || !context.keycloakId) {
+			throw new Error("Missing doctor offer or player in the city collector");
+		}
+		await DiscordCollectorUtils.deferReply(buttonInteraction);
+		DiscordCollectorUtils.sendReaction(packet, context, context.keycloakId, buttonInteraction, index);
+		return;
+	}
 	await DiscordCollectorUtils.deferUpdate(buttonInteraction);
 	if (selectedValue.startsWith(ReportCityMenuIds.MAIN_MENU_INN_PREFIX)) {
 		const innId = selectedValue.replace(ReportCityMenuIds.MAIN_MENU_INN_PREFIX, "");
@@ -116,10 +158,11 @@ export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
 			StringUtils.formatHeader(i18n.t("commands:report.city.heal.title", {
 				lng, pseudo: params.pseudo
 			})),
-			data.affectionSheet ? formatAffectionSheet(data.affectionSheet, lng) : i18n.t("commands:report.city.heal.noAffection", { lng })
+			data.affectionSheet ? formatAffectionSheet(data.affectionSheet, lng) : i18n.t("commands:doctor.healthOnly", { lng })
 		]))
 	);
 	addInnShortcuts(container, data, lng);
+	addDoctorOffer(container, data, lng);
 	addHealNavigation(container, lng);
 
 	return {
@@ -135,7 +178,7 @@ export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
  * @param lng
  */
 export function addAffectionSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
-	if (!data.affectionSheet) {
+	if (!data.affectionSheet && !data.doctorPrice) {
 		return;
 	}
 	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
@@ -143,9 +186,9 @@ export function addAffectionSection(container: ContainerBuilder, data: ReactionC
 		container,
 		emote: CrowniclesIcons.affectionSheet.heal,
 		title: i18n.t("commands:report.city.heal.label", { lng }),
-		description: formatAffectionHeadline(data.affectionSheet, lng),
+		description: data.affectionSheet ? formatAffectionHeadline(data.affectionSheet, lng) : i18n.t("commands:doctor.healthOnly", { lng }),
 		customId: ReportCityMenuIds.HEAL_MENU,
-		buttonLabel: i18n.t("commands:report.city.heal.button", { lng }),
+		buttonLabel: i18n.t(data.doctorPrice ? "commands:doctor.seeCare" : "commands:report.city.heal.button", { lng }),
 		buttonStyle: ReportCityButtonStyles.NAVIGATE
 	});
 }

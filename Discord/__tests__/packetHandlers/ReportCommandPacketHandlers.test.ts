@@ -56,6 +56,9 @@ const BIG_EVENT_RESULT = {
  * Answers of Core to the city and travel menus of the report, each with the texts the player must read
  */
 const ANSWERS: [ReportPacketName, object, string[]][] = [
+	["CommandReportDoctorRes", {
+		health: 130, moneySpent: 700, curedAffectionId: "hurt"
+	}, ["Médecin", "**130 PV**", "**700**", "Affection guérie : **Blessé**"]],
 	["CommandReportEatInnMealRes", {
 		energy: 40, moneySpent: 120
 	}, ["Hero, vous mangez à l'auberge !", "**40**", "**120**"]],
@@ -220,6 +223,14 @@ async function renderAnswer(name: ReportPacketName, payload: object): Promise<Re
 }
 
 describe("report answers", () => {
+	it("keeps the repayment notice alongside the activity in the same journal result", async () => {
+		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
+			...BIG_EVENT_RESULT, money: 120, debtNowRepayable: true, effect: { name: "sleeping", time: 180 }
+		}));
+		expect(text).toContain("Endormi");
+		expect(text).toContain("Vous avez maintenant assez de pièces pour rembourser le notaire.");
+	});
+
 	it("places the actual fusion and its consequences in the journal, not a separate message", async () => {
 		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
 			...BIG_EVENT_RESULT,
@@ -234,7 +245,7 @@ describe("report answers", () => {
 		expect(text).toContain("Journal de Hero");
 		expect(text).toContain("Blessé →");
 		expect(text).toContain("**Plaie infectée**");
-		expect(text).toContain("Vos soins sont réduits.");
+		expect(text).toContain("Les soins vous rendent moins de PV.");
 		expect(text).toContain("Voir les remèdes");
 	});
 
@@ -250,7 +261,7 @@ describe("report answers", () => {
 		}));
 		expect(text).toContain("Durée prolongée");
 		expect(text).toContain("**Malade**");
-		expect(text).not.toContain("Vos soins sont réduits.");
+		expect(text).not.toContain("Les soins vous rendent moins de PV.");
 	});
 
 	it("distinguishes a pause in travel from an affection", async () => {
