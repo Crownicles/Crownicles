@@ -20,10 +20,11 @@ import { Effect } from "../../../../Lib/src/types/Effect";
 import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
 import { capHealthLoss } from "../../../../Lib/src/utils/RespawnUtils";
 import { RespawnConstants } from "../../../../Lib/src/constants/RespawnConstants";
+import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 
 /**
  * Shared harness of the small event tests (#5165): a player fixture whose value mutators update its state like the
- * real model does (before blessings and missions), the collector of the small event driven through the real
+ * real model does (including money blessings, without missions), the collector of the small event driven through the real
  * `ReactionCollectorInstance`, and helpers to read the answered packets.
  *
  * The test files still have to mock, with `vi.mock` (hoisted per file), the lock helper so the critical section runs
@@ -96,7 +97,13 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	// The effects of the affection the test gives, without any inherited from a fusion
 	player.getAffectionEffects ??= vi.fn(() => player.getAffection()?.effects ?? null);
 	player.getAffectionInheritance ??= vi.fn(() => []);
-	player.addMoney = mutate("money");
+	player.addMoney = vi.fn((parameters: EditValueParameters): Promise<TestPlayer> => {
+		if (!parameters.ignoreBlessing) {
+			parameters.amount = BlessingManager.getInstance().applyMoneyBlessing(parameters.amount);
+		}
+		player.money += parameters.amount;
+		return Promise.resolve(player);
+	});
 	player.addHealth = vi.fn((parameters: HealthEditValueParameters): Promise<HealthChange> => {
 		const amount = parameters.uncappedLoss ? parameters.amount : player.capHealthLoss(parameters.amount);
 		const applied = Math.max(-player.health, Math.min(amount, player.getMaxHealth() - player.health));

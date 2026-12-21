@@ -24,7 +24,7 @@ import {
 } from "../../../../Lib/src/utils/TimeUtils";
 import { MissionsController } from "../../core/missions/MissionsController";
 import { GuildDailyNotificationPacket } from "../../../../Lib/src/packets/notifications/GuildDailyNotificationPacket";
-import { BlessingManager } from "../../core/blessings/BlessingManager";
+import { quoteMoneyReward } from "../../core/blessings/MoneyReward";
 import { PacketUtils } from "../../core/utils/PacketUtils";
 import {
 	commandRequires, CommandUtils
@@ -442,14 +442,16 @@ function generateRandomProperty(guild: Guild): string {
 async function awardMoneyToMembers(guildLike: GuildLike, response: CrowniclesPacket[], rewardPacket: CommandGuildDailyRewardPacket): Promise<void> {
 	const levelUsed = Math.min(guildLike.guild.level, GuildConstants.GOLDEN_GUILD_LEVEL);
 	const moneyWon = RandomUtils.rangedInt(GuildDailyConstants.MONEY, levelUsed, levelUsed * GuildDailyConstants.MONEY_MULTIPLIER);
+	const reward = quoteMoneyReward(moneyWon);
 	await genericAwardingFunction(guildLike.members, async member => {
 		await member.addMoney({
-			amount: moneyWon,
+			amount: reward.money,
 			response,
-			reason: NumberChangeReason.GUILD_DAILY
+			reason: NumberChangeReason.GUILD_DAILY,
+			ignoreBlessing: true
 		});
 	});
-	rewardPacket.money = BlessingManager.getInstance().applyMoneyBlessing(moneyWon);
+	Object.assign(rewardPacket, reward);
 	crowniclesInstance?.logsDatabase.logGuildDaily(guildLike.guild, GuildDailyConstants.REWARD_TYPES.MONEY).then();
 }
 

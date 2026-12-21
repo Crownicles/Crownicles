@@ -35,7 +35,7 @@ function buildBaseDescription(data: ReactionCollectorRecipeShopSmallEventData, l
 		return buildFarmerDescription(data.farmer.interactionName, data.farmer.amount, lng);
 	}
 	if (data.source === RecipeShopSource.GASPARD_JO && data.ultimateFoodMerchant) {
-		return buildUltimateFoodMerchantDescription(data.ultimateFoodMerchant.interactionName, data.ultimateFoodMerchant.amount, lng);
+		return buildUltimateFoodMerchantDescription(data.ultimateFoodMerchant, lng);
 	}
 	return "";
 }

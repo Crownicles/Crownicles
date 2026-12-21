@@ -225,6 +225,17 @@ async function renderAnswer(name: ReportPacketName, payload: object): Promise<Re
 }
 
 describe("report answers", () => {
+	it("itemizes the blessing alongside an affection without repeating either total", async () => {
+		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
+			...BIG_EVENT_RESULT, money: 17, moneyBlessingBonus: 2, health: -26, extraDamage: { affectionId: "hurt", amount: 9 }
+		}));
+		expect(text).toContain("Argent gagné : **15");
+		expect(text).toContain(`**Bourse dorée** : vous gagnez **2 ${CrowniclesIcons.unitValues.money}** de plus.`);
+		expect(text).toContain("Vie perdue : **17");
+		expect(text).toContain("**Blessé**");
+		expect(text).not.toContain("Argent gagné : **17");
+	});
+
 	it("keeps extra damage separate from the initial hit in a big event and a fight result", async () => {
 		const loss = { health: -26, extraDamage: { affectionId: "hurt", amount: 9 } };
 		const event = await renderAnswer("CommandReportBigEventResultRes", { ...BIG_EVENT_RESULT, ...loss });

@@ -19,7 +19,7 @@ import {
 	SmallEventLotteryLosePacket, SmallEventLotteryNoAnswerPacket, SmallEventLotteryPoorPacket, SmallEventLotteryWinPacket
 } from "../../../../Lib/src/packets/smallEvents/SmallEventLotteryPacket";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
-import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 import {
 	Guild, Guilds
 } from "../database/game/models/Guild";
@@ -74,10 +74,13 @@ type RewardParams = {
 type LotteryRewardType = typeof SmallEventConstants.LOTTERY.REWARD_TYPES[keyof typeof SmallEventConstants.LOTTERY.REWARD_TYPES];
 
 function pushWinPacket(response: CrowniclesPacket[], reward: {
-	amount: number; type: LotteryRewardType;
+	amount: number; type: LotteryRewardType; moneyBlessingBonus?: number;
 }, lostTime: number, levelKey: LotteryLevelKey): void {
+	const {
+		amount, type, ...bonus
+	} = reward;
 	response.push(makePacket(SmallEventLotteryWinPacket, {
-		winAmount: reward.amount, lostTime, level: levelKey, winReward: reward.type
+		winAmount: amount, lostTime, level: levelKey, winReward: type, ...bonus
 	}));
 }
 
@@ -108,13 +111,9 @@ async function giveRewardToPlayer(
 			break;
 		}
 		case SmallEventConstants.LOTTERY.REWARD_TYPES.MONEY:
-			await player.addMoney({
-				amount: SmallEventConstants.LOTTERY.REWARDS.MONEY * coefficient,
-				response,
-				reason: NumberChangeReason.SMALL_EVENT
-			});
 			pushWinPacket(response, {
-				amount: BlessingManager.getInstance().applyMoneyBlessing(SmallEventConstants.LOTTERY.REWARDS.MONEY * coefficient), type: SmallEventConstants.LOTTERY.REWARD_TYPES.MONEY
+				...await creditSmallEventMoneyUnderLock(player, response, SmallEventConstants.LOTTERY.REWARDS.MONEY * coefficient),
+				type: SmallEventConstants.LOTTERY.REWARD_TYPES.MONEY
 			}, lostTime, levelKey);
 			break;
 		case SmallEventConstants.LOTTERY.REWARD_TYPES.GUILD_XP:

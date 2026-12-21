@@ -16,6 +16,7 @@ export default {
 		"src/core/alterations/*.ts",
 		"src/data/events/OutcomePetRequirements.ts",
 		"src/core/blessings/BlessingManager.ts",
+		"src/core/blessings/MoneyReward.ts",
 		"src/core/cooking/CookingService.ts",
 		"src/core/cooking/CookingSlotRotation.ts",
 		"src/core/cooking/RecipeDiscoveryService.ts",

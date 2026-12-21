@@ -39,6 +39,9 @@ import { Language } from "../../../../Lib/src/Language";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { StringUtils } from "../../utils/StringUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../utils/MoneyDisplayUtils";
 import { getChoiceLabel } from "../../utils/MaskedChoicesUtils";
 import { sendWithRemedies } from "../../utils/AffectionDetails";
 import {
@@ -173,7 +176,7 @@ type ConditionTriplet = [Condition, string, Omit<I18nCrowniclesOptions, "lng">];
 /**
  * Values displayed after a big event outcome or after the fight it triggered
  */
-type ReportResultValues = Pick<CommandReportBigEventResultRes, "money" | "health" | "extraDamage" | "experience" | "effect">
+type ReportResultValues = Pick<CommandReportBigEventResultRes, "money" | "moneyBlessingBonus" | "health" | "extraDamage" | "experience" | "effect">
 	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove" | "karma">>
 	& Partial<Pick<CommandReportBigEventFightResultRes, "lostScore">>;
 
@@ -197,7 +200,7 @@ function getScoreAndMoneyTriplets(packet: ReportResultValues): ConditionTriplet[
 		[
 			packet.money > 0,
 			"money",
-			{ money: packet.money }
+			{ money: baseMoney(packet.money, packet.moneyBlessingBonus) }
 		]
 	];
 }
@@ -324,7 +327,7 @@ async function sendEventResult(interaction: CrowniclesInteraction, packet: Event
 	]);
 	const click = "won" in packet ? null : MessagesUtils.getButtonClick(context);
 	await sendWithRemedies(interaction, packet.affectionNotice?.sheet, {
-		content: withExtraDamage(content, packet.extraDamage, lng),
+		content: withMoneyBlessing(withExtraDamage(content, packet.extraDamage, lng), packet.moneyBlessingBonus, lng),
 		...status ? { embeds: [new CrowniclesEmbed().setDescription(status)] } : {}
 	}, options => click ? click.editReply(options) : interaction.channel.send(options));
 }

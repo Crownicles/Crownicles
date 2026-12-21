@@ -267,6 +267,8 @@ export class CommandReportChooseDestinationRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventResultRes extends CrowniclesPacket {
+	moneyBlessingBonus?: number;
+
 	extraDamage?: ExtraDamage;
 
 	debtNowRepayable?: boolean;
@@ -327,6 +329,8 @@ export class CommandReportBigEventResultRes extends CrowniclesPacket {
  */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventFightResultRes extends CrowniclesPacket {
+	moneyBlessingBonus?: number;
+
 	extraDamage?: ExtraDamage;
 
 	debtNowRepayable?: boolean;

@@ -31,6 +31,7 @@ import { SexTypeShort } from "../../../../Lib/src/constants/StringConstants";
 import { PetFood } from "../../../../Lib/src/types/PetFood";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 import { PetUtils } from "../utils/PetUtils";
 import { PlayerBadgesManager } from "../database/game/models/PlayerBadges";
 import { applySmallEventDamageUnderLock } from "./eventDamage";
@@ -146,17 +147,13 @@ const INTERACTION_HANDLERS: Record<string, PetInteractionConfig> = {
 			player, amount, response, reason: NumberChangeReason.SMALL_EVENT
 		})
 	}),
-	[PetConstants.PET_INTERACTIONS_NAMES.WIN_MONEY]: createStatInteraction({
-		range: SmallEventConstants.PET.MONEY,
-		apply: ({
-			response, player
-		}, amount) => player.addMoney({
-			amount, response, reason: NumberChangeReason.SMALL_EVENT
-		}),
-		afterApply: ({ packet }) => {
-			packet.amount = BlessingManager.getInstance().applyMoneyBlessing(packet.amount!);
+	[PetConstants.PET_INTERACTIONS_NAMES.WIN_MONEY]: {
+		execute: async ({
+			player, response, packet
+		}) => {
+			Object.assign(packet, await creditSmallEventMoneyUnderLock(player, response, RandomUtils.rangedInt(SmallEventConstants.PET.MONEY)));
 		}
-	}),
+	},
 	[PetConstants.PET_INTERACTIONS_NAMES.WIN_TIME]: {
 		range: SmallEventConstants.PET.TIME,
 		execute: async ({

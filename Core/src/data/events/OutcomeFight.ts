@@ -3,6 +3,9 @@ import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import {
+	creditMoneyUnderLock, MoneyReward
+} from "../../core/blessings/MoneyReward";
+import {
 	applyOutcomeEffectUnderLock, applyOutcomeHealthUnderLock, OutcomeEffectResult, OutcomeHealthResult, OutcomeRandomItem
 } from "./PossibilityOutcome";
 
@@ -41,22 +44,19 @@ export type OutcomeFight = {
 /**
  * Values shown to the player after the fight
  */
-export type OutcomeFightConsequencesResult = OutcomeEffectResult & OutcomeHealthResult & {
-	money: number;
+export type OutcomeFightConsequencesResult = OutcomeEffectResult & OutcomeHealthResult & MoneyReward & {
 	experience: number;
 };
 
-async function applyFightMoneyUnderLock(money: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<number> {
+async function applyFightMoneyUnderLock(money: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<MoneyReward> {
 	if (!money) {
-		return 0;
+		return { money: 0 };
 	}
-	const parameters = {
+	return await creditMoneyUnderLock(player, {
 		response,
 		amount: money,
 		reason: NumberChangeReason.BIG_EVENT
-	};
-	await player.addMoney(parameters);
-	return parameters.amount;
+	});
 }
 
 async function applyFightExperienceUnderLock(experience: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<number> {
@@ -83,7 +83,7 @@ export async function applyOutcomeFightConsequencesUnderLock(
 	response: CrowniclesPacket[]
 ): Promise<OutcomeFightConsequencesResult> {
 	return {
-		money: await applyFightMoneyUnderLock(consequences?.money, player, response),
+		...await applyFightMoneyUnderLock(consequences?.money, player, response),
 		experience: await applyFightExperienceUnderLock(consequences?.experience, player, response),
 		...await applyOutcomeHealthUnderLock(consequences?.health, player, response),
 		...consequences?.effect ? await applyOutcomeEffectUnderLock(consequences, player, response) : {}

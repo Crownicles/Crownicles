@@ -117,6 +117,17 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 ];
 
 describe("story small events", () => {
+	it("separates the merchant's gift from the extra coins without a third amount", async () => {
+		const { interaction, context } = fakeCommand("Traveller");
+		await dispatch(context, makePacket(SmallEventUltimateFoodMerchantPacket, {
+			interactionName: "money", amount: 110, moneyBlessingBonus: 10
+		}));
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.description).toContain(`**100** ${CrowniclesIcons.unitValues.money}`);
+		expect(embed.description).toContain(`\n${CrowniclesIcons.blessingCommand.active} **Bourse dorée** : vous gagnez **10 ${CrowniclesIcons.unitValues.money}** de plus.`);
+		expect(embed.description).not.toContain("110");
+	});
+
 	it("explains the 17 HP hit and the 9 extra HP from the wound in the same journal without repeating the total", async () => {
 		vi.spyOn(Math, "random").mockReturnValue(0);
 		const { interaction, context } = fakeCommand("Traveller");

@@ -21,5 +21,7 @@ export class SmallEventPetPacket extends SmallEventWithDamage {
 
 	amount?: number; // Quantity of win/lose health points,money,energy,etc.
 
+	moneyBlessingBonus?: number;
+
 	food?: PetFood; // The name of the food
 }

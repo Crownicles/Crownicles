@@ -3,6 +3,9 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
 import { StringUtils } from "../../../utils/StringUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../../utils/MoneyDisplayUtils";
 import i18n from "../../../translations/i18n";
 import { CrowniclesIcons } from "../../../../../Lib/src/CrowniclesIcons";
 import { DisplayUtils } from "../../../utils/DisplayUtils";
@@ -23,7 +26,9 @@ export default class PetSmallEventHandler {
 	async smallEventPet(context: PacketContext, packet: SmallEventPetPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		const lng = interaction!.userLanguage;
-		const amount = packet.amount && baseDamage(packet.amount, packet.extraDamage);
+		const amount = packet.extraDamage && packet.amount
+			? baseDamage(packet.amount, packet.extraDamage)
+			: baseMoney(packet.amount, packet.moneyBlessingBonus);
 		const amountDisplay = amount && PET_TIME_INTERACTIONS.has(packet.interactionName)
 			? i18n.formatDuration(amount, lng)
 			: amount;
@@ -44,7 +49,7 @@ export default class PetSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"pet",
-					withExtraDamage(story, packet.extraDamage, lng),
+					withMoneyBlessing(withExtraDamage(story, packet.extraDamage, lng), packet.moneyBlessingBonus, lng),
 					interaction.user,
 					lng
 				)

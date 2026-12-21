@@ -24,6 +24,9 @@ import { PlayerActiveObjects } from "../../core/database/game/models/PlayerActiv
 import { InventorySlots } from "../../core/database/game/models/InventorySlot";
 import { BlessingManager } from "../../core/blessings/BlessingManager";
 import {
+	creditMoneyUnderLock, MoneyReward
+} from "../../core/blessings/MoneyReward";
+import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
@@ -201,38 +204,33 @@ async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, re
 	}
 }
 
-async function applyOutcomeMoneyUnderLock(outcome: PossibilityOutcome, time: number, player: Locked<Player>, response: CrowniclesPacket[]): Promise<number> {
+async function applyOutcomeMoneyUnderLock(outcome: PossibilityOutcome, time: number, player: Locked<Player>, response: CrowniclesPacket[]): Promise<MoneyReward> {
 	let moneyChange = (outcome.money ?? 0) + Math.round(time / 10 + RandomUtils.crowniclesRandom.integer(0, time / 10 + player.level / 5 - 1));
 	if (outcome.money && outcome.money < 0 && moneyChange > 0) {
 		moneyChange = Math.floor(outcome.money / 2);
 	}
 	if (moneyChange === 0) {
-		return 0;
+		return { money: 0 };
 	}
-	const isMoneyChangePositive = moneyChange > 0;
-	const moneyChangeAbs = Math.abs(moneyChange);
-	if (!isMoneyChangePositive && outcome.tags?.includes(BigEventConstants.MONEY_USAGE_TAG)) {
+	if (moneyChange < 0 && outcome.tags?.includes(BigEventConstants.MONEY_USAGE_TAG)) {
 		const payment = {
 			response,
-			amount: moneyChangeAbs,
+			amount: -moneyChange,
 			reason: NumberChangeReason.BIG_EVENT
 		};
 		await player.spendMoney(payment);
-		moneyChange = payment.amount ? -payment.amount : 0;
+		await player.save();
+		return { money: payment.amount ? -payment.amount : 0 };
 	}
-	else {
-		const parameters = {
-			response,
-			amount: moneyChange,
-			reason: NumberChangeReason.BIG_EVENT
-		};
-		await player.addMoney(parameters);
-		moneyChange = parameters.amount;
-	}
-	if (!isMoneyChangePositive) {
+	const reward = await creditMoneyUnderLock(player, {
+		response,
+		amount: moneyChange,
+		reason: NumberChangeReason.BIG_EVENT
+	});
+	if (moneyChange < 0) {
 		await player.save();
 	}
-	return moneyChange;
+	return reward;
 }
 
 function applyOutcomeEnergy(outcome: PossibilityOutcome, player: Player, playerActiveObjects: PlayerActiveObjects): number {
@@ -477,7 +475,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	} = await applyOutcomeScore(possibilityOutcome.outcome[1], possibilityOutcome.time, player, response);
 
 	// Money
-	const money = await applyOutcomeMoneyUnderLock(possibilityOutcome.outcome[1], possibilityOutcome.time, player, response);
+	const moneyReward = await applyOutcomeMoneyUnderLock(possibilityOutcome.outcome[1], possibilityOutcome.time, player, response);
 
 	// Gems
 	const gems = await applyOutcomeGems(possibilityOutcome.outcome[1], player);
@@ -510,7 +508,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		possibilityId: possibilityOutcome.possibilityName,
 		outcomeId: possibilityOutcome.outcome[0],
 		score,
-		money,
+		...moneyReward,
 		...healthResult,
 		energy,
 		gems,

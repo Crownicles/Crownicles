@@ -114,8 +114,9 @@ describe("lottery small event", () => {
 		const response = await play(player, ReactionCollectorLotteryMediumReaction);
 
 		expect(bool).toHaveBeenCalledWith(0.5);
-		expect(player.addMoney).toHaveBeenCalledWith(expect.objectContaining({ amount: REWARDS.MONEY * 3 }));
+		expect(player.money - 1000).toBe(Math.round(REWARDS.MONEY * 3 * 1.5));
 		expect(packetOf(response, SmallEventLotteryWinPacket)).toMatchObject({
+			moneyBlessingBonus: player.money - 1000 - REWARDS.MONEY * 3,
 			winAmount: Math.round(REWARDS.MONEY * 3 * 1.5), lostTime: LOST_TIME, level: "medium", winReward: TYPES.MONEY
 		});
 		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, LOST_TIME, expect.anything());

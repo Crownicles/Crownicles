@@ -29,6 +29,9 @@ import { MapConstants } from "../../../../../Lib/src/constants/MapConstants";
 import { Effect } from "../../../../../Lib/src/types/Effect";
 import { MoneyFrozenByDebtError } from "../../../../src/core/death/MoneyFrozenByDebtError";
 import {
+	creditMoneyUnderLock, quoteMoneyReward
+} from "../../../../src/core/blessings/MoneyReward";
+import {
 	KEYCLOAK_ID, PLAYER_ID, setupPlayerRowHarness
 } from "./PlayerRowFixture";
 
@@ -42,6 +45,29 @@ describe("Player resources", () => {
 	const harness = setupPlayerRowHarness();
 
 	describe("addMoney", () => {
+		it("keeps a quoted reward intact when the blessing expires before the payout", async () => {
+			harness.blessings.moneyMultiplier = 1.1;
+			const quote = quoteMoneyReward(15);
+			harness.blessings.moneyMultiplier = 1;
+			await harness.caller().addMoney({ amount: quote.money, response: [], reason: REASON, ignoreBlessing: true });
+			expect(harness.row.money).toBe(17);
+			expect(quote.moneyBlessingBonus).toBe(2);
+		});
+
+		it.each([
+			[15, 17, 2],
+			[4, 4, undefined],
+			[-120, -100, undefined],
+			[0, 0, undefined]
+		])("attributes only the extra coins actually credited for a change of %i", async (amount, credited, bonus) => {
+			harness.row.money = 100;
+			harness.blessings.moneyMultiplier = 1.1;
+			const reward = await creditMoneyUnderLock(harness.caller(), { amount, response: [], reason: REASON });
+			expect(harness.row.money).toBe(100 + credited);
+			expect(reward.money).toBe(credited);
+			expect(reward.moneyBlessingBonus).toBe(bonus);
+		});
+
 		it("signals only the gain that makes the locked debt affordable, including the blessing", async () => {
 			harness.row.money = 40;
 			harness.row.debt = 100;
