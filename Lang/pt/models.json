@@ -2,7 +2,8 @@
   "alterations": {
     "healthShare": {
       "loss": "{emote:unitValues.lostHealth} Vida perdida: **{{amount, number}}**.",
-      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: perdes mais **{{amount, number}} {emote:unitValues.lostHealth}**.",
+      "damageBreakdown": "{{base, number}} + {{extra, number}}",
+      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** aumenta o dano que sofres.",
       "title": "{{pseudo}}, o teu estado afeta a tua saúde",
       "heal": "{emote:unitValues.health} PV recuperados: **{{affected, number}}** em vez de **{{nominal, number}}**, {{reason}}.",
       "reason": "porque estás {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",

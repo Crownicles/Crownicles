@@ -6,7 +6,7 @@ import { WitchActionOutcomeType } from "../../../Lib/src/types/WitchActionOutcom
 import i18n from "../translations/i18n";
 import { StringUtils } from "../utils/StringUtils";
 import {
-	baseDamage, withExtraDamage
+	formatDamage, withDamageCause
 } from "../utils/AlterationDisplayUtils";
 
 /**
@@ -66,6 +66,6 @@ export function buildWitchResultDescription(packet: SmallEventWitchResultPacket,
 		witchEvent: `${i18n.t(`smallEvents:witch.witchEventNames.${packet.ingredientId}`, { lng })} ${CrowniclesIcons.witchSmallEvent[packet.ingredientId]}`
 			.toLowerCase()
 	});
-	const outcome = StringUtils.getRandomTranslation(outcomeTranslationToLoad, lng, { lifeLoss: baseDamage(packet.lifeLoss, packet.extraDamage) });
-	return withExtraDamage(`${intro} ${outcome}${buildTimeOutro(packet, lng)}${buildForcedEffectEmoji(packet)}`, packet.extraDamage, lng);
+	const outcome = StringUtils.getRandomTranslation(outcomeTranslationToLoad, lng, { lifeLoss: formatDamage(packet.lifeLoss, packet.extraDamage, lng) });
+	return withDamageCause(`${intro} ${outcome}${buildTimeOutro(packet, lng)}${buildForcedEffectEmoji(packet)}`, packet.extraDamage, lng);
 }

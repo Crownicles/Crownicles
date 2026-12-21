@@ -231,22 +231,22 @@ describe("report answers", () => {
 		}));
 		expect(text).toContain("Argent gagné : **15");
 		expect(text).toContain(`**Bourse dorée** : vous gagnez **2 ${CrowniclesIcons.unitValues.money}** de plus.`);
-		expect(text).toContain("Vie perdue : **17");
+		expect(text).toContain("Vie perdue : **17 + 9**");
 		expect(text).toContain("**Blessé**");
 		expect(text).not.toContain("Argent gagné : **17");
 	});
 
-	it("keeps extra damage separate from the initial hit in a big event and a fight result", async () => {
-		const loss = { health: -26, extraDamage: { affectionId: "hurt", amount: 9 } };
+	it("adds only the actual extra damage to the hit in a big event and a fight result", async () => {
+		const loss = { health: -20, extraDamage: { affectionId: "hurt", amount: 3 } };
 		const event = await renderAnswer("CommandReportBigEventResultRes", { ...BIG_EVENT_RESULT, ...loss });
 		const fight = await renderAnswer("CommandReportBigEventFightResultRes", {
 			eventId: 11, possibilityId: "followHint", outcomeId: "8", monsterId: "bandit", won: false, money: 0, experience: 0, ...loss
 		});
 		for (const message of [event, fight]) {
 			const text = renderedText(message);
-			expect(text).toContain("Vie perdue : **17");
-			expect(text).toContain(`**Blessé** : vous perdez **9 ${CrowniclesIcons.unitValues.lostHealth}** de plus.`);
-			expect(text).not.toContain("Vie perdue : **26");
+			expect(text).toContain("Vie perdue : **17 + 3**");
+			expect(text).toContain("**Blessé** augmente les dégâts subis.");
+			expect(text).not.toContain("Vie perdue : **20");
 		}
 	});
 
@@ -255,8 +255,8 @@ describe("report answers", () => {
 			healthLost: 45, extraDamage: { affectionId: "hurt", amount: 15 },
 			affection: { id: "slow", endTime: Date.now() + 40 * 60_000 }
 		}));
-		expect(text).toContain("Vie perdue : **30**");
-		expect(text).toContain(`**Blessé** : vous perdez **15 ${CrowniclesIcons.unitValues.lostHealth}** de plus.`);
+		expect(text).toContain("Vie perdue : **30 + 15**");
+		expect(text).toContain("**Blessé** augmente les dégâts subis.");
 		expect(text).toContain("**Lent** · Fin");
 	});
 

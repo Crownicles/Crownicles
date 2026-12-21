@@ -10,7 +10,7 @@ import {
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import { CrowniclesEmbed } from "../../../messages/CrowniclesEmbed";
 import {
-	baseDamage, withExtraDamage
+	formatDamage, withDamageCause
 } from "../../../utils/AlterationDisplayUtils";
 
 export default class GobletsGameSmallEventHandler {
@@ -34,7 +34,7 @@ export default class GobletsGameSmallEventHandler {
 		const gobletEmote = CrowniclesIcons.goblets[goblet] ?? "";
 		const story = i18n.t(resultKey, {
 			lng,
-			quantity: packet.malus === SmallEventGobletsGameMalus.TIME ? i18n.formatDuration(packet.value, lng) : baseDamage(packet.value, packet.extraDamage),
+			quantity: packet.malus === SmallEventGobletsGameMalus.TIME ? i18n.formatDuration(packet.value, lng) : formatDamage(packet.value, packet.extraDamage, lng),
 			goblet
 		});
 
@@ -48,7 +48,7 @@ export default class GobletsGameSmallEventHandler {
 						}),
 						interaction.user
 					)
-					.setDescription(withExtraDamage(`${gobletEmote} ${story}`, packet.extraDamage, lng))
+					.setDescription(withDamageCause(`${gobletEmote} ${story}`, packet.extraDamage, lng))
 			]
 		});
 	}

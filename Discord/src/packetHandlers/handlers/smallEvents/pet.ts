@@ -13,7 +13,7 @@ import { PetUtils } from "../../../utils/PetUtils";
 import { SmallEventPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventPetPacket";
 import { Badge } from "../../../../../Lib/src/types/Badge";
 import {
-	baseDamage, withExtraDamage
+	formatDamage, withDamageCause
 } from "../../../utils/AlterationDisplayUtils";
 
 const PET_TIME_INTERACTIONS = new Set([
@@ -27,10 +27,10 @@ export default class PetSmallEventHandler {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		const lng = interaction!.userLanguage;
 		const amount = packet.extraDamage && packet.amount
-			? baseDamage(packet.amount, packet.extraDamage)
+			? formatDamage(packet.amount, packet.extraDamage, lng)
 			: baseMoney(packet.amount, packet.moneyBlessingBonus);
-		const amountDisplay = amount && PET_TIME_INTERACTIONS.has(packet.interactionName)
-			? i18n.formatDuration(amount, lng)
+		const amountDisplay = packet.amount && PET_TIME_INTERACTIONS.has(packet.interactionName)
+			? i18n.formatDuration(packet.amount, lng)
 			: amount;
 		const story = StringUtils.getRandomTranslation(`smallEvents:pet.stories.${packet.interactionName}`, lng, {
 			context: packet.petSex,
@@ -49,7 +49,7 @@ export default class PetSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"pet",
-					withMoneyBlessing(withExtraDamage(story, packet.extraDamage, lng), packet.moneyBlessingBonus, lng),
+					withMoneyBlessing(withDamageCause(story, packet.extraDamage, lng), packet.moneyBlessingBonus, lng),
 					interaction.user,
 					lng
 				)

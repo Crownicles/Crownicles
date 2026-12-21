@@ -45,7 +45,7 @@ import {
 import { getChoiceLabel } from "../../utils/MaskedChoicesUtils";
 import { sendWithRemedies } from "../../utils/AffectionDetails";
 import {
-	baseDamage, formatActivityPause, formatAffectionNotice, withExtraDamage
+	formatActivityPause, formatAffectionNotice, formatDamage, withDamageCause
 } from "../../utils/AlterationDisplayUtils";
 import {
 	FIGHT_AFFECTION_PERSPECTIVES, formatFighterAffection
@@ -210,7 +210,7 @@ function getStatsTriplets(packet: ReportResultValues, lng: Language): ConditionT
 		[
 			packet.health < 0,
 			"healthLoose",
-			{ health: baseDamage(-packet.health, packet.extraDamage) }
+			{ health: formatDamage(-packet.health, packet.extraDamage, lng) }
 		],
 		[
 			packet.health > 0,
@@ -327,7 +327,7 @@ async function sendEventResult(interaction: CrowniclesInteraction, packet: Event
 	]);
 	const click = "won" in packet ? null : MessagesUtils.getButtonClick(context);
 	await sendWithRemedies(interaction, packet.affectionNotice?.sheet, {
-		content: withMoneyBlessing(withExtraDamage(content, packet.extraDamage, lng), packet.moneyBlessingBonus, lng),
+		content: withMoneyBlessing(withDamageCause(content, packet.extraDamage, lng), packet.moneyBlessingBonus, lng),
 		...status ? { embeds: [new CrowniclesEmbed().setDescription(status)] } : {}
 	}, options => click ? click.editReply(options) : interaction.channel.send(options));
 }

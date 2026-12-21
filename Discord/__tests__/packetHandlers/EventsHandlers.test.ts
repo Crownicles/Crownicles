@@ -313,7 +313,7 @@ describe("alteration events", () => {
 	it.each([
 		[{
 			affectionId: "hurt", nominal: -10, affected: -15
-		}, ["Vie perdue : **10**", `**Blessé** : vous perdez **5 ${CrowniclesIcons.unitValues.lostHealth}** de plus.`]],
+		}, ["Vie perdue : **10 + 5**", "**Blessé** augmente les dégâts subis."]],
 		[{
 			affectionId: "sick", nominal: 40, affected: 20
 		}, ["Vie gagnée : **20**", "au lieu de **40**", "**Malade**"]]

@@ -5,7 +5,7 @@ import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEven
 import { StringUtils } from "../../../utils/StringUtils";
 import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
 import {
-	baseDamage, withExtraDamage
+	formatDamage, withDamageCause
 } from "../../../utils/AlterationDisplayUtils";
 import {
 	SmallEventBadIssue, SmallEventSmallBadPacket
@@ -19,7 +19,7 @@ export default class SmallBadSmallEventHandler {
 		const lng = interaction!.userLanguage;
 		const amountDisplay = packet.issue === SmallEventBadIssue.TIME
 			? i18n.formatDuration(packet.amount, lng)
-			: baseDamage(packet.amount, packet.extraDamage);
+			: formatDamage(packet.amount, packet.extraDamage, lng);
 
 		// For TIME issue, choose translation key based on effectId
 		let translationKey = `smallEvents:smallBad.${packet.issue}.stories`;
@@ -32,7 +32,7 @@ export default class SmallBadSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"smallBad",
-					withExtraDamage(story, packet.extraDamage, lng),
+					withDamageCause(story, packet.extraDamage, lng),
 					interaction.user,
 					lng
 				)

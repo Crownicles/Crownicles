@@ -13,7 +13,7 @@ import {
 	escapeUsername, StringUtils
 } from "../../../../utils/StringUtils";
 import {
-	baseDamage, formatActionAffection, formatAffectionNotice, formatSleepRecovery, withExtraDamage
+	formatActionAffection, formatAffectionNotice, formatDamage, formatSleepRecovery, withDamageCause
 } from "../../../../utils/AlterationDisplayUtils";
 import { sendWithRemedies } from "../../../../utils/AffectionDetails";
 import { Language } from "../../../../../../Lib/src/Language";
@@ -22,8 +22,8 @@ type ActivityExit = CommandReportWakeUpRes | CommandReportSetOffRes;
 
 function formatExitDescription(exit: ActivityExit, lng: Language): string {
 	const description = "healthLost" in exit
-		? withExtraDamage(i18n.t("commands:report.setOffDescription", {
-			lng, health: baseDamage(exit.healthLost, exit.extraDamage)
+		? withDamageCause(i18n.t("commands:report.setOffDescription", {
+			lng, health: formatDamage(exit.healthLost, exit.extraDamage, lng)
 		}), exit.extraDamage, lng)
 		: i18n.t("commands:report.wakeUpDescription", { lng });
 	return StringUtils.joinParagraphs([

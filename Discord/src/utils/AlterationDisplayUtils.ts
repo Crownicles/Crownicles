@@ -116,28 +116,34 @@ function formatInheritance(inheritedFrom: string[] | undefined, lng: Language): 
 	}))));
 }
 
-export function baseDamage(total: number, extra?: ExtraDamage): number {
-	return total - (extra?.amount ?? 0);
+/** Core already includes the extra damage in the loss. Show both parts in the same amount slot. */
+export function formatDamage(total: number, extra: ExtraDamage | undefined, lng: Language): number | string {
+	return extra
+		? i18n.t("models:alterations.healthShare.damageBreakdown", {
+			lng, base: total - extra.amount, extra: extra.amount
+		})
+		: total;
 }
 
-export function withExtraDamage(story: string, extra: ExtraDamage | undefined, lng: Language): string {
+export function withDamageCause(story: string, extra: ExtraDamage | undefined, lng: Language): string {
 	if (!extra) {
 		return story;
 	}
 	return StringUtils.joinLines([
 		story, i18n.t("models:alterations.healthShare.extraDamage", {
-			lng, ...extra
+			lng, affectionId: extra.affectionId
 		})
 	]);
 }
 
 export function formatHealthShare(share: HealthAffectionShare, lng: Language): string {
 	if (share.nominal < 0) {
-		return withExtraDamage(i18n.t("models:alterations.healthShare.loss", {
-			lng, amount: -share.nominal
-		}), {
+		const extra = {
 			affectionId: share.affectionId, amount: share.nominal - share.affected
-		}, lng);
+		};
+		return withDamageCause(i18n.t("models:alterations.healthShare.loss", {
+			lng, amount: formatDamage(-share.affected, extra, lng)
+		}), extra, lng);
 	}
 	return i18n.t("models:alterations.healthShare.heal", {
 		lng,

@@ -9,7 +9,7 @@ import { DiscordCollectorUtils } from "../utils/DiscordCollectorUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { StringUtils } from "../utils/StringUtils";
 import {
-	baseDamage, withExtraDamage
+	formatDamage, withDamageCause
 } from "../utils/AlterationDisplayUtils";
 import { SmallEventLimogesPacket } from "../../../Lib/src/packets/smallEvents/SmallEventLimogesPacket";
 import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
@@ -59,8 +59,8 @@ export async function limogesResult(packet: SmallEventLimogesPacket, context: Pa
 		outcome = i18n.t("smallEvents:limoges.failureFallback", { lng });
 	}
 	else {
-		const amount = baseDamage(packet.penalty.amount, packet.extraDamage);
-		const amountDisplay = packet.penalty.type === "time" ? i18n.formatDuration(amount, lng) : amount;
+		const amount = formatDamage(packet.penalty.amount, packet.extraDamage, lng);
+		const amountDisplay = packet.penalty.type === "time" ? i18n.formatDuration(packet.penalty.amount, lng) : amount;
 		outcome = i18n.t(`smallEvents:limoges.penalties.${packet.penalty.type}`, {
 			lng,
 			amount,
@@ -69,7 +69,7 @@ export async function limogesResult(packet: SmallEventLimogesPacket, context: Pa
 	}
 
 	const recapKey = `smallEvents:limoges.recap.${packet.isSuccess ? "success" : "failure"}.${packet.shouldHaveAccepted ? "accept" : "refuse"}`;
-	const description = StringUtils.joinParagraphs([i18n.t(recapKey, { lng }), withExtraDamage(outcome, packet.extraDamage, lng)]);
+	const description = StringUtils.joinParagraphs([i18n.t(recapKey, { lng }), withDamageCause(outcome, packet.extraDamage, lng)]);
 
 	await MessagesUtils.editClickReply(context, {
 		embeds: [

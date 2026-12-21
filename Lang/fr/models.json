@@ -2791,7 +2791,8 @@
     },
     "healthShare": {
       "loss": "{emote:unitValues.lostHealth} Vie perdue : **{{amount, number}}**.",
-      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** : vous perdez **{{amount, number}} {emote:unitValues.lostHealth}** de plus.",
+      "damageBreakdown": "{{base, number}} + {{extra, number}}",
+      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** augmente les dégâts subis.",
       "heal": "{emote:unitValues.health} Vie gagnée : **{{affected, number}}** au lieu de **{{nominal, number}}**, {{reason}}.",
       "reason": "car vous êtes {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "reason_infectedWound": "car vous avez une {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",

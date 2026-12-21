@@ -5,7 +5,7 @@ import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEven
 import i18n from "../../../translations/i18n";
 import { StringUtils } from "../../../utils/StringUtils";
 import {
-	baseDamage, withExtraDamage
+	formatDamage, withDamageCause
 } from "../../../utils/AlterationDisplayUtils";
 import { SmallEventBonusGuildPVEIslandPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventBonusGuildPVEIslandPacket";
 
@@ -18,7 +18,7 @@ export default class BonusGuildPVEIslandSmallEventHandler {
 			i18n.t(`smallEvents:bonusGuildPVEIsland.events.${packet.event}.intro`, { lng }),
 			i18n.t(`smallEvents:bonusGuildPVEIsland.events.${packet.event}.${packet.result}.${packet.surrounding}`, {
 				lng,
-				amount: baseDamage(packet.amount, packet.extraDamage),
+				amount: formatDamage(packet.amount, packet.extraDamage, lng),
 				emoteKey: packet.emoteKey
 			})
 		]);
@@ -26,7 +26,7 @@ export default class BonusGuildPVEIslandSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"bonusGuildPVEIsland",
-					withExtraDamage(story, packet.extraDamage, lng),
+					withDamageCause(story, packet.extraDamage, lng),
 					interaction.user,
 					lng
 				)

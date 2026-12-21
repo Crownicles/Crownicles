@@ -128,18 +128,18 @@ describe("story small events", () => {
 		expect(embed.description).not.toContain("110");
 	});
 
-	it("explains the 17 HP hit and the 9 extra HP from the wound in the same journal without repeating the total", async () => {
+	it("shows the hit and the wound as one addition, with no second loss or repeated total", async () => {
 		vi.spyOn(Math, "random").mockReturnValue(0);
 		const { interaction, context } = fakeCommand("Traveller");
 		await dispatch(context, makePacket(SmallEventBigBadPacket, {
-			kind: SmallEventBigBadKind.LIFE_LOSS, lifeLost: 26, receivedStory: "", moneyLost: 0,
-			extraDamage: { affectionId: Effect.HURT.id, amount: 9 }
+			kind: SmallEventBigBadKind.LIFE_LOSS, lifeLost: 41, receivedStory: "", moneyLost: 0,
+			extraDamage: { affectionId: Effect.HURT.id, amount: 14 }
 		}));
 
 		const embeds = embedsOf(singleMessage(interaction));
 		expect(embeds).toHaveLength(1);
-		expect(embeds[0].description).toContain(`Vous perdez **17 ${CrowniclesIcons.unitValues.lostHealth}**.\n${CrowniclesIcons.effects.hurt} **Blessé** : vous perdez **9 ${CrowniclesIcons.unitValues.lostHealth}** de plus.`);
-		expect(embeds[0].description).not.toContain("26");
+		expect(embeds[0].description).toContain(`Vous perdez **27 + 14 ${CrowniclesIcons.unitValues.lostHealth}**.\n${CrowniclesIcons.effects.hurt} **Blessé** augmente les dégâts subis.`);
+		expect(embeds[0].description?.match(/\d+/gu)).toEqual(["27", "14"]);
 	});
 
 	it.each(SMALL_EVENTS)("%o is told in the report journal of the player", async (packet, smallEventId, expectedTexts) => {
