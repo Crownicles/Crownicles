@@ -42,8 +42,10 @@ describe("LogsDatabase teleportation", () => {
 
 	beforeEach(() => {
 		vi.restoreAllMocks();
+		// findOrCreatePlayer is private: the class type does not let the spy name it
 		vi.spyOn(LogsDatabase as unknown as { findOrCreatePlayer: () => Promise<{ id: number }> }, "findOrCreatePlayer")
 			.mockResolvedValue({ id: LOG_PLAYER_ID });
+		// Sequelize types findOrCreate with whole model instances, the logging only reads their id
 		vi.spyOn(LogsMapLinks, "findOrCreate").mockImplementation(((options: FindOrCreateOptions) => Promise.resolve([
 			{ id: LOGS_MAP_LINK_IDS.get(`${options.where.start}-${options.where.end}`) },
 			false

@@ -8,7 +8,9 @@ import {
 	CoreTestEnvironment, loadProductionModule, setupCoreForTests
 } from "../_coreSetup";
 import { botConfig } from "../../src/bootstrap";
-import { MapLinkDataController } from "../../src/data/MapLink";
+import {
+	MapLink, MapLinkDataController
+} from "../../src/data/MapLink";
 import type { LogsDatabase as LogsDatabaseType } from "../../src/core/database/logs/LogsDatabase";
 
 type BootstrapModule = typeof import("../../src/bootstrap");
@@ -34,6 +36,14 @@ type TeleportationWithMapLinks = {
 	newStart: number;
 	newEnd: number;
 };
+
+function getGameMapLink(id: number): MapLink {
+	const gameMapLink = MapLinkDataController.instance.getById(id);
+	if (!gameMapLink) {
+		throw new Error(`Unknown game map link ${id}`);
+	}
+	return gameMapLink;
+}
 
 describe("Logs migration 047: teleportations use the logs map link ids", () => {
 	let env: CoreTestEnvironment;
@@ -70,9 +80,9 @@ describe("Logs migration 047: teleportations use the logs map link ids", () => {
 	});
 
 	it("converts the unambiguous game ids, keeps the others in the legacy table, and can run again", async () => {
-		const gameMapLink1 = MapLinkDataController.instance.getById(1)!;
-		const gameMapLink2 = MapLinkDataController.instance.getById(2)!;
-		const gameMapLink6 = MapLinkDataController.instance.getById(6)!;
+		const gameMapLink1 = getGameMapLink(1);
+		const gameMapLink2 = getGameMapLink(2);
+		const gameMapLink6 = getGameMapLink(6);
 
 		await logsDatabase.umzug.up({ to: LAST_MIGRATION_BEFORE_TELEPORTATIONS_LOGS_MAP_LINKS });
 
