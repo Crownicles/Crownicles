@@ -1,6 +1,11 @@
 import {
 	beforeAll, beforeEach, describe, expect, it, vi
 } from "vitest";
+import {
+	readdirSync, readFileSync
+} from "node:fs";
+import { resolve } from "node:path";
+import type { City } from "../../../Core/src/data/City";
 
 vi.mock("../../src/bot/CrowniclesShard", async () => (await import("../mocks/DiscordRenderMocks")).shardMock);
 vi.mock("../../../Lib/src/keycloak/KeycloakUtils", async () => (await import("../mocks/DiscordRenderMocks")).keycloakUtilsMock);
@@ -20,7 +25,11 @@ import {
 	ReactionCollectorCity, ReactionCollectorCityData
 } from "../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { ReactionCollectorReactPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import { ReactionCollectorShop } from "../../../Lib/src/packets/interaction/ReactionCollectorShop";
+import { APOTHECARY_REMEDY_SHOP_ITEMS } from "../../../Lib/src/utils/ApothecaryUtils";
+import { APOTHECARY_CUSTOMER_RANKS } from "../../../Lib/src/constants/ShopConstants";
 import { CITY_SERVICES } from "../../../Lib/src/constants/CityServiceConstants";
+import { LANGUAGE } from "../../../Lib/src/Language";
 import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
 import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
 import { HomeLevel } from "../../../Lib/src/types/HomeLevel";
@@ -28,10 +37,13 @@ import { MapLocationConstants } from "../../../Lib/src/constants/MapLocationCons
 import { ReportCityMenuIds } from "../../src/commands/player/report/ReportCityMenuConstants";
 import { HomeMenuIds } from "../../src/commands/player/report/home";
 import { ScrapDealerMenuIds } from "../../src/commands/player/report/scrapDealer/ScrapDealerMenuConstants";
+import { RoyalBlacksmithMenuIds } from "../../src/commands/player/report/royalBlacksmith/RoyalBlacksmithMenuConstants";
+import { CITY_SHOP_CUSTOM_IDS } from "../../src/utils/cityShop/CityShopViews";
 import {
-	clickOn, collectorPacket, componentsOf, dispatch, FakeInteraction, fakeClick, fakeCommand, lastMessage, renderedText,
-	RenderedComponent, sentPackets, setupRendering, singleMessage
+	clickOn, collectorPacket, componentsOf, dispatch, FakeInteraction, fakeClick, fakeCommand, lastMessage, latestCollector, renderedText,
+	sentPackets, setupRendering, singleMessage
 } from "../mocks/DiscordRenderHarness";
+import { messageComponentCount } from "../mocks/DiscordComponentLimits";
 
 beforeAll(() => {
 	setupRendering();
@@ -129,10 +141,10 @@ function enchanter(): NonNullable<ReactionCollectorCityData["enchanter"]> {
  */
 const lifecycleCollectors = new WeakMap<FakeInteraction, ReactionCollector>();
 
-async function openCity(overrides: CityOverrides = {}): Promise<FakeInteraction> {
+async function openCity(overrides: CityOverrides = {}, lng = LANGUAGE.FRENCH): Promise<FakeInteraction> {
 	const {
 		interaction, context
-	} = fakeCommand("Citizen");
+	} = fakeCommand("Citizen", lng);
 	await dispatch(context, collectorPacket(new ReactionCollectorCity(cityData(overrides))));
 	const lifecycle = interaction.collectors.at(-1);
 	expect(lifecycle).toBeDefined();
@@ -154,11 +166,6 @@ function customIds(interaction: FakeInteraction): (string | undefined)[] {
 	return componentsOf(lastMessage(interaction)).map(component => component.custom_id);
 }
 
-function countRenderedComponents(components: RenderedComponent[]): number {
-	return components.reduce((count, component) => count + 1 + countRenderedComponents(component.components ?? [])
-		+ (component.accessory ? 1 : 0), 0);
-}
-
 async function click(interaction: FakeInteraction, customId: string): Promise<void> {
 	await clickOn(menuCollector(interaction), fakeClick(interaction.user, customId));
 }
@@ -168,7 +175,120 @@ function sentReactionTypes(city: ReactionCollectorCity): string[] {
 	return sentPackets(ReactionCollectorReactPacket).map(reaction => packet.reactions[reaction.packet.reactionIndex].type);
 }
 
+type CityResource = Pick<City, "maps" | "services" | "inns" | "shops">;
+const resources = resolve(__dirname, "../../../Core/resources");
+const cities = readdirSync(resolve(resources, "cities")).filter(file => file.endsWith(".json")).map(file => {
+	const city: CityResource = JSON.parse(readFileSync(resolve(resources, "cities", file), "utf8"));
+	return { file, city };
+});
+
+function crowdedCity(city: CityResource): ReactionCollectorCityData {
+	const mapLocationId = city.maps[0];
+	const location = JSON.parse(readFileSync(resolve(resources, "mapLocations", `${mapLocationId}.json`), "utf8"));
+	return cityData({
+		mapLocationId,
+		mapTypeId: location.type,
+		availableServices: [...new Set([...city.services, CITY_SERVICES.ENCHANTER])],
+		shops: (city.shops ?? []).map(shopId => ({ shopId })),
+		inns: city.inns.map(inn => ({
+			innId: inn.id,
+			meals: inn.meals.slice(0, 3).map(({ id, ...meal }) => ({ mealId: id, ...meal })),
+			rooms: inn.rooms.map(({ id, ...room }) => ({ roomId: id, ...room }))
+		})),
+		minimumCityStayScore: 1000,
+		doctorPrice: 1500,
+		notaryDebt: { money: 100, debt: 200 },
+		affectionSheet: {
+			affectionId: "sick", endTime: Date.now() + 60_000, effects: ["healingMultiplier"],
+			remedies: [{ remedy: "bed", source: "cityInn" }]
+		},
+		home: { owned: { level: 1, features: HomeLevel.LEVEL_1.features, cooking: { level: 0 } } },
+		guildDomain: {
+			isInCity: true, guildName: "Guild", guildLevel: 100, isChief: true, isElder: false,
+			shopLevel: 1, shelterLevel: 1, pantryLevel: 1, trainingGroundLevel: 1,
+			treasury: 1000, playerMoney: 100, shelterPets: [], shelterMaxCount: 1,
+			food: { common: 1, carnivorous: 1, herbivorous: 1, ultimate: 1 },
+			foodCaps: [10, 10, 10, 10], maxBuyableFood: [0, 0, 0, 0],
+			canUpgradeBuildings: { shop: null, shelter: null, pantry: null, trainingGround: null },
+			canDeposit: { small: false, big: false, huge: false }
+		},
+		enchanter: enchanter(),
+		...city.services.includes(CITY_SERVICES.BLACKSMITH)
+			? { blacksmith: { upgradeableItems: [], enchantmentTransfers: [], playerMoney: 100 } } : {},
+		...city.services.includes(CITY_SERVICES.SCRAP_DEALER)
+			? { scrapDealer: { recyclableItems: [] } } : {},
+		...city.services.includes(CITY_SERVICES.ROYAL_BLACKSMITH)
+			? { royalBlacksmith: { status: "all_maxed", playerLevel: 120, upgradeableItems: [], playerMoney: 100, playerGems: 10 } } : {}
+	});
+}
+
+function navigationIds(interaction: FakeInteraction): string[] {
+	const message = interaction.messages.at(-1);
+	if (!message) {
+		throw new Error("Expected a displayed city menu");
+	}
+	return componentsOf(message).flatMap(button => button.custom_id ? [button.custom_id] : []);
+}
+
+async function visitCityMenus(interaction: FakeInteraction, main: string[]): Promise<void> {
+	const backButtons = [ReportCityMenuIds.BACK_TO_CITY, HomeMenuIds.LEAVE_HOME, RoyalBlacksmithMenuIds.BACK_TO_CITY, ScrapDealerMenuIds.BACK_TO_CITY];
+	for (const id of main) {
+		if (id.startsWith(ReportCityMenuIds.CITY_SHOP_PREFIX)
+			|| id === ReportCityMenuIds.MAIN_MENU_EXIT_CITY || id === ReportCityMenuIds.MAIN_MENU_STAY_CITY) {
+			continue;
+		}
+		await click(interaction, id);
+		const submenu = navigationIds(interaction);
+		const back = backButtons.find(button => submenu.includes(button));
+		if (!back) {
+			throw new Error(`No return to town from ${id}`);
+		}
+		await click(interaction, back);
+		expect(navigationIds(interaction)).toEqual(main);
+	}
+}
+
 describe("city main menu", () => {
+	it.each(cities)("keeps all actions in $file with care, enchanter, housing and guild access", async ({ city }) => {
+		const data = crowdedCity(city);
+		const shortcuts = [
+			ReportCityMenuIds.HEAL_MENU, HomeMenuIds.HOME_MENU, HomeMenuIds.MANAGE_HOME_MENU, ReportCityMenuIds.GUILD_DOMAIN_MENU,
+			ReportCityMenuIds.MAIN_MENU_EXIT_CITY, ReportCityMenuIds.MAIN_MENU_STAY_CITY,
+			...city.inns.map(inn => `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}${inn.id}`),
+			...(city.shops ?? []).map(id => `${ReportCityMenuIds.CITY_SHOP_PREFIX}${id}`)
+		];
+		for (const lng of LANGUAGE.LANGUAGES) {
+			const interaction = await openCity(data, lng);
+			const ids = navigationIds(interaction);
+			expect(ids, lng).toEqual(expect.arrayContaining(shortcuts));
+			expect(new Set(ids).size, lng).toBe(shortcuts.length + data.availableServices.length);
+			await visitCityMenus(interaction, ids);
+		}
+	});
+
+	it("checks the standalone shop message, its confirmation and the return to the catalogue", async () => {
+		const { interaction, context } = fakeCommand();
+		const items = Object.values(APOTHECARY_REMEDY_SHOP_ITEMS).map(id => ({
+			id, price: 1000, amounts: [1], buyCallback: vi.fn()
+		}));
+		const shop = new ReactionCollectorShop([{ id: "remedies", items }], 4000, {
+			apothecary: { customerRank: APOTHECARY_CUSTOMER_RANKS.NEWCOMER, remainingRemedies: 2 }
+		});
+		await dispatch(context, collectorPacket(shop));
+		const main = customIds(interaction);
+		const buy = main.find(id => id?.startsWith(CITY_SHOP_CUSTOM_IDS.BUY_PREFIX));
+		if (!buy) {
+			throw new Error("Missing apothecary purchase button");
+		}
+		const collector = latestCollector(interaction);
+		const purchase = fakeClick(interaction.user, buy);
+		await clickOn(collector, purchase);
+		expect(componentsOf(singleMessage(purchase)).map(button => button.custom_id)).toContain(CITY_SHOP_CUSTOM_IDS.CANCEL_PURCHASE);
+		const cancel = fakeClick(interaction.user, CITY_SHOP_CUSTOM_IDS.CANCEL_PURCHASE);
+		await clickOn(collector, cancel);
+		expect(componentsOf(singleMessage(cancel)).map(button => button.custom_id)).toEqual(main);
+	});
+
 	it("drops only decorative separators when navigating to a menu with 13 action sections", async () => {
 		const container = new ContainerBuilder();
 		for (let index = 0; index < 13; index++) {
@@ -188,8 +308,7 @@ describe("city main menu", () => {
 		const menus = new CrowniclesNestedMenus({ containers: [first] }, new Map([["services", { containers: [container] }]]));
 		await menus.send(command);
 		await menus.changeMenu("services");
-		const rendered = JSON.parse(renderedText(lastMessage(interaction)));
-		expect(countRenderedComponents(rendered.components)).toBe(40);
+		expect(messageComponentCount(lastMessage(interaction).payload)).toBe(40);
 		expect(customIds(interaction)).toEqual(Array.from({ length: 13 }, (_, index) => `visit-${index}`));
 		await menus.stopCurrentCollector();
 		expect(componentsOf(lastMessage(interaction)).filter(button => button.disabled)).toHaveLength(13);
@@ -215,12 +334,13 @@ describe("city main menu", () => {
 			}
 		});
 		const checkMenu = (): void => {
-			const rendered = JSON.parse(renderedText(lastMessage(interaction)));
-			expect(countRenderedComponents(rendered.components)).toBeLessThan(40);
 			const text = renderedText(lastMessage(interaction));
 			expect(text).toContain("Mergagnan");
 			expect(text).toContain("**80** / 120");
 			expect(text).toContain("**40** / 100");
+			expect(text).toContain("Obtenir un bilan de votre familier.");
+			expect(componentsOf(lastMessage(interaction)).find(button => button.custom_id === ReportCityMenuIds.HEAL_MENU))
+				.toMatchObject({ style: ButtonStyle.Secondary, disabled: false });
 			const shops = componentsOf(lastMessage(interaction)).filter(button => button.custom_id?.startsWith(ReportCityMenuIds.CITY_SHOP_PREFIX));
 			expect(shops).toMatchObject([
 				{ label: "Boutique générale", disabled: false },
