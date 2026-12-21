@@ -1,8 +1,7 @@
 import {
-	ComponentType, InteractionEditReplyOptions, Message, MessageFlags
+	ComponentType, ContainerBuilder, InteractionEditReplyOptions, Message, MessageFlags
 } from "discord.js";
 import { CrowniclesInteraction } from "./CrowniclesInteraction";
-import type { ContainerBuilder } from "@discordjs/builders";
 import { DiscordConstants } from "../DiscordConstants";
 
 function countComponents(container: ContainerBuilder): number {
