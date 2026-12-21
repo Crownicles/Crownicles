@@ -25,6 +25,7 @@ import Player from "../database/game/models/Player";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { reportExperience } from "../onboarding/OnboardingExperience";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 
 const PENALTY_TYPES: SmallEventLimogesPenaltyType[] = [
 	SmallEventLimogesPenaltyType.HEALTH,
@@ -112,12 +113,7 @@ async function applyUnfavorableOutcome(
 
 	switch (penaltyType) {
 		case SmallEventLimogesPenaltyType.HEALTH: {
-			amount = -player.capHealthLoss(-RandomUtils.rangedInt(properties.penalty.health));
-			await player.addHealth({
-				amount: -amount,
-				response,
-				reason: NumberChangeReason.SMALL_EVENT
-			});
+			amount = await applySmallEventDamageUnderLock(player, response, RandomUtils.rangedInt(properties.penalty.health));
 			await player.save();
 			break;
 		}

@@ -13,8 +13,12 @@ import type {
 	CrowniclesPacket, PacketContext
 } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { SmallEventClassPacket } from "../../../Lib/src/packets/smallEvents/SmallEventClassPacket";
+import { SmallEventBigBadKind } from "../../../Lib/src/types/SmallEventBigBadKind";
+import { Effect } from "../../../Lib/src/types/Effect";
 
 type ReportSmallEventModule = typeof import("../../src/core/report/ReportSmallEventService");
+type BadEventModule = typeof import("../../../Lib/src/packets/smallEvents/SmallEventBigBadPacket");
+type HealthAffectedModule = typeof import("../../../Lib/src/packets/events/PlayerHealthAffectedPacket");
 type RandomUtilsModule = typeof import("../../../Lib/src/utils/RandomUtils");
 type ClassConstantsModule = typeof import("../../../Lib/src/constants/ClassConstants");
 type LogsConstantsModule = typeof import("../../../Lib/src/constants/LogsConstants");
@@ -111,6 +115,32 @@ describe("small event player state", () => {
 		]));
 		const freshPlayer = await Player.findByPk(player.id);
 		expect(freshPlayer?.getHealthValue()).toBe(INITIAL_HEALTH + HEALTH_GAIN);
+	});
+
+	it("reports the exact persisted loss once when a wound amplifies a hit", async () => {
+		const { SmallEventBigBadPacket } = loadProductionModule<BadEventModule>("../../Lib/src/packets/smallEvents/SmallEventBigBadPacket");
+		const { PlayerHealthAffectedPacket } = loadProductionModule<HealthAffectedModule>("../../Lib/src/packets/events/PlayerHealthAffectedPacket");
+		const player = await Player.create({
+			keycloakId: "small-event-hurt", class: OTHER_CLASS_ID, level: 100, health: 50,
+			affectionId: Effect.HURT.id,
+			affectionStartDate: new Date(),
+			affectionEndDate: new Date(Date.now() + 3_600_000)
+		});
+		await PlayerMissionsInfo.create({ playerId: player.id });
+		await DailyMission.create({
+			id: 0, missionId: "doReports", missionObjective: 100, missionVariant: 0,
+			gemsToWin: 0, xpToWin: 0, pointsToWin: 0, moneyToWin: 0, lastDate: new Date()
+		});
+		vi.spyOn(randomUtils.RandomUtils.crowniclesRandom, "integer").mockReturnValueOnce(SmallEventBigBadKind.LIFE_LOSS);
+		vi.spyOn(randomUtils.RandomUtils, "rangedInt").mockReturnValueOnce(17);
+		const response: CrowniclesPacket[] = [];
+		expect(player.getHealth()).toBe(50);
+
+		await reportSmallEvent.executeSmallEvent(response, player, {} as PacketContext, "bigBad");
+
+		expect((await Player.findByPk(player.id))?.getHealthValue()).toBe(24);
+		expect(response.filter(packet => packet instanceof SmallEventBigBadPacket)).toMatchObject([{ lifeLost: 26 }]);
+		expect(response.some(packet => packet instanceof PlayerHealthAffectedPacket)).toBe(false);
 	});
 
 	it("persists health atomically with mission state", async () => {

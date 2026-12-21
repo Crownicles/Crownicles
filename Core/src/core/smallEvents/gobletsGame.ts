@@ -29,6 +29,7 @@ import {
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 
 /**
  * Get strategy config based on the chosen strategy
@@ -73,12 +74,7 @@ async function manageHealthLost(
 	if (malus === SmallEventGobletsGameMalus.END) {
 		packet.value = Math.round(packet.value * SmallEventConstants.GOBLETS_GAME.HEALTH_LOST.END_INTENSIFIER - SmallEventConstants.GOBLETS_GAME.HEALTH_LOST.END_ADJUSTER);
 	}
-	packet.value = -player.capHealthLoss(-packet.value);
-	await player.addHealth({
-		amount: -packet.value,
-		response,
-		reason: NumberChangeReason.SMALL_EVENT
-	});
+	packet.value = await applySmallEventDamageUnderLock(player, response, packet.value);
 }
 
 /**

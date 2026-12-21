@@ -27,12 +27,11 @@ import {
 	ReactionCollectorWitch,
 	ReactionCollectorWitchReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorWitch";
-import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 import { WitchActionOutcomeType } from "../../../../Lib/src/types/WitchActionOutcomeType";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
-import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
@@ -91,22 +90,19 @@ async function givePotion(context: PacketContext, player: Player, potionToGive: 
 
 /**
  * Execute the relevant action for the selected event and outcome
- * @param outcome
+ * @param result
  * @param selectedEvent
  * @param context
  * @param player
  * @param response
  */
-async function applyOutcome(outcome: WitchActionOutcomeType, selectedEvent: WitchAction, context: PacketContext, player: Player, response: CrowniclesPacket[]): Promise<RecipeDisplayInfo | undefined> {
+async function applyOutcome(result: SmallEventWitchResultPacket, selectedEvent: WitchAction, context: PacketContext, player: Player, response: CrowniclesPacket[]): Promise<void> {
+	const { outcome } = result;
 	if (selectedEvent.forceEffect || outcome === WitchActionOutcomeType.EFFECT) {
 		await selectedEvent.giveEffect(player, response);
 	}
 	if (outcome === WitchActionOutcomeType.LIFE_LOSS) {
-		await player.addHealth({
-			amount: -SmallEventConstants.WITCH.BASE_LIFE_POINTS_REMOVED_AMOUNT,
-			response,
-			reason: NumberChangeReason.SMALL_EVENT
-		});
+		result.lifeLoss = await applySmallEventDamageUnderLock(player, response, SmallEventConstants.WITCH.BASE_LIFE_POINTS_REMOVED_AMOUNT);
 	}
 	else if (outcome === WitchActionOutcomeType.POTION) {
 		const potionToGive: GenerateRandomItemOptions = selectedEvent.generatePotionWitchAction() ?? {};
@@ -122,12 +118,10 @@ async function applyOutcome(outcome: WitchActionOutcomeType, selectedEvent: Witc
 		const potionNature = potionToGive.subType ?? ItemNature.NONE;
 		const discovered = await RecipeDiscoveryService.discoverWitchRecipe(player, potionNature);
 		if (discovered) {
-			await player.save();
-			return RecipeDiscoveryService.toDisplayInfo(discovered);
+			result.discoveredRecipe = RecipeDiscoveryService.toDisplayInfo(discovered);
 		}
 	}
 	await player.save();
-	return undefined;
 }
 
 function getEndCallback(player: Player): EndCallback {
@@ -176,10 +170,7 @@ async function runWitchEndCallbackUnderLock(
 		return;
 	}
 
-	const discoveredRecipe = await applyOutcome(outcome, selectedEvent, collector.context, player, response);
-	if (discoveredRecipe) {
-		resultPacket.discoveredRecipe = discoveredRecipe;
-	}
+	await applyOutcome(resultPacket, selectedEvent, collector.context, player, response);
 
 	response.push(resultPacket);
 

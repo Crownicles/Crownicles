@@ -3,7 +3,7 @@ import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import {
-	applyOutcomeEffectUnderLock, OutcomeEffectResult, OutcomeRandomItem
+	applyOutcomeEffectUnderLock, applyOutcomeHealthUnderLock, OutcomeEffectResult, OutcomeRandomItem
 } from "./PossibilityOutcome";
 
 /**
@@ -72,18 +72,6 @@ async function applyFightExperienceUnderLock(experience: number | undefined, pla
 	return experience;
 }
 
-async function applyFightHealthUnderLock(health: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<number> {
-	if (!health) {
-		return 0;
-	}
-	const healthParameters = {
-		amount: health,
-		response,
-		reason: NumberChangeReason.BIG_EVENT
-	};
-	return (await player.addHealth(healthParameters)).applied;
-}
-
 /**
  * Apply the consequences of a won or lost outcome fight, except its random item which is given once the result is shown
  * @param consequences - What the player wins or loses, nothing when undefined
@@ -98,7 +86,7 @@ export async function applyOutcomeFightConsequencesUnderLock(
 	return {
 		money: await applyFightMoneyUnderLock(consequences?.money, player, response),
 		experience: await applyFightExperienceUnderLock(consequences?.experience, player, response),
-		health: await applyFightHealthUnderLock(consequences?.health, player, response),
+		health: await applyOutcomeHealthUnderLock(consequences?.health, player, response),
 		...consequences?.effect ? await applyOutcomeEffectUnderLock(consequences, player, response) : {}
 	};
 }

@@ -33,6 +33,7 @@ import { Badge } from "../../../../Lib/src/types/Badge";
 import { BlessingManager } from "../blessings/BlessingManager";
 import { PetUtils } from "../utils/PetUtils";
 import { PlayerBadgesManager } from "../database/game/models/PlayerBadges";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 
 /**
  * Context object passed to interaction handlers
@@ -192,15 +193,13 @@ const INTERACTION_HANDLERS: Record<string, PetInteractionConfig> = {
 			await PlayerBadgesManager.addBadge(player.id, Badge.LEGENDARY_PET);
 		}
 	},
-	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_HEALTH]: createStatInteraction({
-		range: SmallEventConstants.PET.HEALTH,
-		negateAmount: true,
-		apply: ({
-			response, player
-		}, amount) => player.addHealth({
-			amount, response, reason: NumberChangeReason.SMALL_EVENT
-		})
-	}),
+	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_HEALTH]: {
+		execute: async ({
+			player, response, packet
+		}) => {
+			packet.amount = await applySmallEventDamageUnderLock(player, response, RandomUtils.rangedInt(SmallEventConstants.PET.HEALTH));
+		}
+	},
 	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_MONEY]: createStatInteraction({
 		range: SmallEventConstants.PET.MONEY,
 		negateAmount: true,

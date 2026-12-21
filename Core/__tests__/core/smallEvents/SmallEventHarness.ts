@@ -12,7 +12,9 @@ import {
 	ReactionCollectorCreationPacket, ReactionCollectorMaskableChoicesData
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
-import type { EditValueParameters } from "../../../src/core/database/game/EditValueParameters";
+import type {
+	EditValueParameters, HealthChange, HealthEditValueParameters
+} from "../../../src/core/database/game/EditValueParameters";
 import { asPlayer } from "../ModelStubs";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
@@ -95,7 +97,12 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	player.getAffectionEffects ??= vi.fn(() => player.getAffection()?.effects ?? null);
 	player.getAffectionInheritance ??= vi.fn(() => []);
 	player.addMoney = mutate("money");
-	player.addHealth = mutate("health");
+	player.addHealth = vi.fn((parameters: HealthEditValueParameters): Promise<HealthChange> => {
+		const amount = parameters.uncappedLoss ? parameters.amount : player.capHealthLoss(parameters.amount);
+		const applied = Math.max(-player.health, Math.min(amount, player.getMaxHealth() - player.health));
+		player.health += applied;
+		return Promise.resolve({ applied });
+	});
 	player.addExperience = mutate("experience");
 	player.addScore = mutate("score");
 	player.addRage = mutate("rage");
@@ -193,7 +200,7 @@ export function useSmallEventHarness(): void {
  */
 export async function runSmallEvent(
 	funcs: SmallEventFuncs,
-	player: TestPlayer,
+	player: TestPlayer | Player,
 	options: {
 		playerActiveObjects?: PlayerActiveObjects; testArgs?: string[];
 	} = {}

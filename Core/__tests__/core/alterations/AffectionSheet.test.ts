@@ -20,7 +20,7 @@ import {
 } from "../../../src/core/alterations/AffectionSheet";
 import { getCookedRemedyLocation } from "../../../src/core/alterations/CookedRemedies";
 import {
-	buildPlayer, PlayerValues, useLogsDatabase
+	buildPlayer, PlayerValues, setupPlayerRowHarness, useLogsDatabase
 } from "../database/models/PlayerRowFixture";
 
 // The sheet asks where to find the cooked remedies, which reads the inventory and the recipes: none known here
@@ -54,6 +54,22 @@ function sheetOf(values: PlayerValues): ReturnType<typeof buildAffectionSheet> {
 	vi.spyOn(player, "getDestinationId").mockReturnValue(CITY_MAP_ID);
 	return buildAffectionSheet(player, new Date(NOW));
 }
+
+describe("damage in a fight outcome", () => {
+	const harness = setupPlayerRowHarness();
+
+	it("reports the actual damage in the journal without a second affection notice", async () => {
+		harness.row = {
+			...harness.row, health: 50, affectionId: Effect.HURT.id, affectionEndDate: new Date(Date.now() + HOUR_MS)
+		};
+		const response: CrowniclesPacket[] = [];
+		const result = await applyOutcomeFightConsequencesUnderLock({ health: -17 }, harness.caller(), response);
+
+		expect(result.health).toBe(-26);
+		expect(harness.row.health).toBe(24);
+		expect(response).toEqual([]);
+	});
+});
 
 describe("The sheet of an affection", () => {
 	beforeEach(() => {

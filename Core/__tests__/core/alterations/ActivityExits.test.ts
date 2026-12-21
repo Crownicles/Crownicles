@@ -15,6 +15,7 @@ import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
+import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { runInFakeTransaction as underLock } from "../FakeTransaction";
 import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
@@ -333,8 +334,10 @@ describe("setOffUnderLock", () => {
 		});
 		const shownCost = computeSetOffCost(player, new Date(NOW)).healthCost;
 
-		const result = await underLock(() => setOffUnderLock(player, notice()));
+		const response: CrowniclesPacket[] = [];
+		const result = await underLock(() => setOffUnderLock(player, notice(response)));
 
+		expect(response.some(packet => packet instanceof PlayerHealthAffectedPacket)).toBe(false);
 		expect(shownCost).toBe(Math.ceil(30 * AlterationConstants.FRAGILE_HEALTH_LOSS_MULTIPLIER));
 		expect(harness.row.health).toBe(50 - shownCost);
 		expect(result).toMatchObject({

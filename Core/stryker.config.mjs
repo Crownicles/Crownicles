@@ -65,6 +65,7 @@ export default {
 		"src/core/smallEvents/altar.ts",
 		"src/core/smallEvents/badPet.ts",
 		"src/core/smallEvents/dwarfPetFan.ts",
+		"src/core/smallEvents/eventDamage.ts",
 		"src/core/smallEvents/expeditionAdvice.ts",
 		"src/core/smallEvents/fightPet.ts",
 		"src/core/smallEvents/gardener.ts",

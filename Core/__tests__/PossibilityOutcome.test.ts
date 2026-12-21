@@ -148,6 +148,7 @@ describe("applyPossibilityOutcome", () => {
 		expect(player.addHealth).toHaveBeenCalledWith({
 			amount: 15,
 			reason: NumberChangeReason.BIG_EVENT,
+			inlineAffectionShare: false,
 			response
 		});
 		expect(vi.mocked(player.addHealth).mock.invocationCallOrder[0])

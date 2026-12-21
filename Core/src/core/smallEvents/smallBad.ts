@@ -6,7 +6,7 @@ import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventCon
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { TravelTime } from "../maps/TravelTime";
 import { Effect } from "../../../../Lib/src/types/Effect";
-import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 import {
 	SmallEventBadIssue,
 	SmallEventSmallBadPacket
@@ -20,14 +20,18 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const packet: SmallEventSmallBadPacket = new SmallEventSmallBadPacket();
 		packet.issue = RandomUtils.crowniclesRandom.pick(Object.values(SmallEventBadIssue)) as SmallEventBadIssue;
 
+		// Queue the journal before any packets produced by the outcome, then fill in the actual loss.
+		response.push(packet);
 		switch (packet.issue) {
 			case SmallEventBadIssue.HEALTH:
-				packet.amount = RandomUtils.rangedInt(SmallEventConstants.SMALL_BAD.HEALTH);
-
+				packet.amount = await applySmallEventDamageUnderLock(player, response, RandomUtils.rangedInt(SmallEventConstants.SMALL_BAD.HEALTH));
 				break;
 
 			case SmallEventBadIssue.MONEY:
 				packet.amount = RandomUtils.rangedInt(SmallEventConstants.SMALL_BAD.MONEY);
+				await player.addMoney({
+					amount: -packet.amount, response, reason: NumberChangeReason.SMALL_EVENT
+				});
 				break;
 
 			default: {
@@ -39,32 +43,9 @@ export const smallEventFuncs: SmallEventFuncs = {
 					? Effect.SLEEPING
 					: Effect.OCCUPIED;
 				packet.effectId = effect.id;
+				await TravelTime.applyEffect(player, effect, packet.amount, { reason: NumberChangeReason.SMALL_EVENT });
 				break;
 			}
-		}
-
-		// Push the small event packet before applying effects to ensure correct packet order
-		response.push(makePacket(SmallEventSmallBadPacket, packet));
-
-		// Apply the effects after the small event packet is sent
-		switch (packet.issue) {
-			case SmallEventBadIssue.HEALTH:
-				await player.addHealth({
-					amount: -packet.amount,
-					response,
-					reason: NumberChangeReason.SMALL_EVENT
-				});
-				break;
-
-			case SmallEventBadIssue.MONEY:
-				await player.addMoney({
-					amount: -packet.amount, response, reason: NumberChangeReason.SMALL_EVENT
-				});
-				break;
-
-			default:
-				await TravelTime.applyEffect(player, packet.effectId === Effect.SLEEPING.id ? Effect.SLEEPING : Effect.OCCUPIED, packet.amount, { reason: NumberChangeReason.SMALL_EVENT });
-				break;
 		}
 
 		await player.save();

@@ -174,20 +174,18 @@ async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player
 	}
 }
 
-/**
- * Apply the health change of the outcome
- * @returns The change actually applied, a loss being capped
- */
-async function applyOutcomeHealth(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<number> {
-	if (outcome.health && outcome.health !== 0) {
-		const healthParameters = {
-			amount: outcome.health,
-			response,
-			reason: NumberChangeReason.BIG_EVENT
-		};
-		return (await player.addHealth(healthParameters)).applied;
+/** Both the journal and fight results already include the actual damage. */
+export async function applyOutcomeHealthUnderLock(health: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<number> {
+	if (!health) {
+		return 0;
 	}
-	return 0;
+	const { applied } = await player.addHealth({
+		amount: health,
+		response,
+		reason: NumberChangeReason.BIG_EVENT,
+		inlineAffectionShare: health < 0
+	});
+	return applied;
 }
 
 async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<void> {
@@ -325,6 +323,7 @@ async function applyOutcomeOneshot(outcome: PossibilityOutcome, player: Player, 
 			amount: -player.getHealthValue(),
 			response,
 			reason: NumberChangeReason.BIG_EVENT,
+			inlineAffectionShare: true,
 			uncappedLoss: true
 		});
 	}
@@ -462,7 +461,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	await applyOutcomeRemediesUnderLock(possibilityOutcome.outcome[1], player, response);
 
 	// Health and oneshot before the score: the report that kills gives no points
-	const health = await applyOutcomeHealth(possibilityOutcome.outcome[1], player, response);
+	const health = await applyOutcomeHealthUnderLock(possibilityOutcome.outcome[1].health, player, response);
 	await applyOutcomeOneshot(possibilityOutcome.outcome[1], player, response);
 
 	// Score

@@ -210,6 +210,7 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 		amount: -cost.nominalHealthCost,
 		response: notice.response,
 		reason: NumberChangeReason.SET_OFF,
+		inlineAffectionShare: true,
 		uncappedLoss: true
 	});
 	const previous = snapshotAffection(player, date);
