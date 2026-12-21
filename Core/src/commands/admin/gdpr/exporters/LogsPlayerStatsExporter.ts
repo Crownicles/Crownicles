@@ -16,6 +16,7 @@ import { LogsPlayersGloryPoints } from "../../../../core/database/logs/models/Lo
 import { LogsPlayersClassChanges } from "../../../../core/database/logs/models/LogsPlayersClassChanges";
 import { LogsPlayersTravels } from "../../../../core/database/logs/models/LogsPlayersTravels";
 import { LogsPlayersTeleportations } from "../../../../core/database/logs/models/LogsPlayersTeleportations";
+import { LogsPlayersTeleportationsLegacy } from "../../../../core/database/logs/models/LogsPlayersTeleportationsLegacy";
 import { LogsPlayersTimewarps } from "../../../../core/database/logs/models/LogsPlayersTimewarps";
 import { LogsPlayersPossibilities } from "../../../../core/database/logs/models/LogsPlayersPossibilities";
 import { LogsPlayersSmallEvents } from "../../../../core/database/logs/models/LogsPlayersSmallEvents";
@@ -138,6 +139,17 @@ async function exportMovementStats(logsPlayerId: number, csvFiles: GDPRCsvFiles)
 	);
 	if (teleportationsCsv) {
 		csvFiles["logs/27_teleportations.csv"] = teleportationsCsv;
+	}
+
+	const legacyTeleportationsCsv = await streamToCSV(
+		LogsPlayersTeleportationsLegacy,
+		playerIdWhere(logsPlayerId),
+		t => ({
+			originGameMapLinkId: t.originMapLinkId, newGameMapLinkId: t.newMapLinkId, date: t.date
+		})
+	);
+	if (legacyTeleportationsCsv) {
+		csvFiles["logs/27_teleportations_legacy.csv"] = legacyTeleportationsCsv;
 	}
 
 	const timewarpsCsv = await streamToCSV(
