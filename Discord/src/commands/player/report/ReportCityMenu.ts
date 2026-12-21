@@ -1,7 +1,8 @@
 import {
 	CrowniclesNestedMenu,
 	CrowniclesNestedMenuCollector,
-	CrowniclesNestedMenus
+	CrowniclesNestedMenus,
+	MenuSendError
 } from "../../../messages/CrowniclesNestedMenus";
 import i18n from "../../../translations/i18n";
 import { DisplayUtils } from "../../../utils/DisplayUtils";
@@ -338,6 +339,21 @@ function resolveInitialMenu(
 
 export class ReportCityMenu {
 	public static async handleCityCollector(context: PacketContext, packet: ReactionCollectorCreationPacket): Promise<ReactionCollectorReturnTypeOrNull> {
+		try {
+			return await ReportCityMenu.openCity(context, packet);
+		}
+		catch (error) {
+			// Core is already waiting for a choice. Close this specific city or garden without spending or travelling.
+			handleStayInCityInteraction(packet, context, null);
+			if (error instanceof MenuSendError) {
+				// The interaction has already reported the failure to the player.
+				return null;
+			}
+			throw error;
+		}
+	}
+
+	private static async openCity(context: PacketContext, packet: ReactionCollectorCreationPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		if (!interaction) {
 			throw new Error("Interaction not found");

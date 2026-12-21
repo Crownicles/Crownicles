@@ -19,13 +19,14 @@ import { ReactionCollectorReactPacket } from "../../../Lib/src/packets/interacti
 import { CITY_SERVICES } from "../../../Lib/src/constants/CityServiceConstants";
 import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
 import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
+import { HomeLevel } from "../../../Lib/src/types/HomeLevel";
 import { MapLocationConstants } from "../../../Lib/src/constants/MapLocationConstants";
 import { ReportCityMenuIds } from "../../src/commands/player/report/ReportCityMenuConstants";
 import { HomeMenuIds } from "../../src/commands/player/report/home";
 import { ScrapDealerMenuIds } from "../../src/commands/player/report/scrapDealer/ScrapDealerMenuConstants";
 import {
 	clickOn, collectorPacket, componentsOf, dispatch, FakeInteraction, fakeClick, fakeCommand, lastMessage, renderedText,
-	sentPackets, setupRendering, singleMessage
+	RenderedComponent, sentPackets, setupRendering, singleMessage
 } from "../mocks/DiscordRenderHarness";
 
 beforeAll(() => {
@@ -149,6 +150,11 @@ function customIds(interaction: FakeInteraction): (string | undefined)[] {
 	return componentsOf(lastMessage(interaction)).map(component => component.custom_id);
 }
 
+function countRenderedComponents(components: RenderedComponent[]): number {
+	return components.reduce((count, component) => count + 1 + countRenderedComponents(component.components ?? [])
+		+ (component.accessory ? 1 : 0), 0);
+}
+
 async function click(interaction: FakeInteraction, customId: string): Promise<void> {
 	await clickOn(menuCollector(interaction), fakeClick(interaction.user, customId));
 }
@@ -159,6 +165,56 @@ function sentReactionTypes(city: ReactionCollectorCity): string[] {
 }
 
 describe("city main menu", () => {
+	it("keeps every action in a crowded Seawynne menu within Discord's 40-component limit, including on return", async () => {
+		const interaction = await openCity({
+			mapLocationId: 26,
+			mapTypeId: MapLocationConstants.TYPES.CITY,
+			doctorPrice: 1500,
+			home: {
+				owned: { level: 1, features: HomeLevel.LEVEL_1.features, cooking: { level: 0 } },
+				manage: { currentMoney: 100, requiredPlayerLevelForUpgrade: 15 }
+			},
+			availableServices: [CITY_SERVICES.BLACKSMITH, CITY_SERVICES.ENCHANTER],
+			blacksmith: { upgradeableItems: [], enchantmentTransfers: [], playerMoney: 100 },
+			enchanter: enchanter(),
+			shops: ["generalShop", "tanner", "veterinarian"].map(shopId => ({ shopId })),
+			inns: [{ innId: "fireside", meals: [], rooms: [] }],
+			guildFoodShop: {
+				guildName: "Guild", food: { common: 1, carnivorous: 1, herbivorous: 1, ultimate: 1 },
+				foodCaps: [10, 10, 10, 10], maxBuyableFood: [0, 0, 0, 0], playerMoney: 100, treasury: 0
+			}
+		});
+		const checkMenu = (): void => {
+			const rendered = JSON.parse(renderedText(lastMessage(interaction)));
+			expect(countRenderedComponents(rendered.components)).toBeLessThanOrEqual(40);
+			expect(customIds(interaction)).toEqual([
+				ReportCityMenuIds.HEAL_MENU, HomeMenuIds.HOME_MENU, HomeMenuIds.MANAGE_HOME_MENU,
+				ReportCityMenuIds.BLACKSMITH_MENU, ReportCityMenuIds.ENCHANTER_MENU,
+				...["generalShop", "tanner", "veterinarian"].map(id => `${ReportCityMenuIds.CITY_SHOP_PREFIX}${id}`),
+				`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}fireside`, ReportCityMenuIds.GUILD_FOOD_SHOP_MENU,
+				ReportCityMenuIds.MAIN_MENU_EXIT_CITY, ReportCityMenuIds.MAIN_MENU_STAY_CITY
+			]);
+		};
+		checkMenu();
+		await click(interaction, ReportCityMenuIds.HEAL_MENU);
+		await click(interaction, ReportCityMenuIds.BACK_TO_CITY);
+		checkMenu();
+	});
+
+	it("releases the exact city collector without leaving town when Discord could not display it", async () => {
+		const { interaction, context } = fakeCommand("Citizen");
+		Object.assign(interaction, { editReply: vi.fn().mockResolvedValue(null) });
+		const packet = collectorPacket(new ReactionCollectorCity(cityData()));
+
+		await dispatch(context, packet);
+
+		const reactions = sentPackets(ReactionCollectorReactPacket);
+		expect(reactions).toHaveLength(1);
+		expect(reactions[0].packet.id).toBe(packet.id);
+		expect(packet.reactions[reactions[0].packet.reactionIndex].type).toBe("ReactionCollectorRefuseReaction");
+		expect(interaction.collectors).toHaveLength(0);
+	});
+
 	it("takes a debtor straight to the notary without duplicating the home management button", async () => {
 		const interaction = await openCity({
 			home: { manage: { newPrice: 500, currentMoney: 200 } },
