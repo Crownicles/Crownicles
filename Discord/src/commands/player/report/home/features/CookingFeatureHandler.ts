@@ -61,7 +61,7 @@ import type {
 } from "../../../../../../../Lib/src/types/CookingTypes";
 import {
 	buildSlotRecipeCustomId, buildSpecialtiesDisplay, buildSpecialtyRotationLine, buildSpecialtySelectRow,
-	buildTimePotionLine, isSpecialtySlot
+	buildTimePotionLine, isSpecialtyRecipe
 } from "./CookingSpecialtyDisplay";
 
 /**
@@ -757,13 +757,13 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 	 * The pin button replaces the craft button on a recipe the player can't cook yet, unless it is secret, a
 	 * specialty (already offered at every ignition) or a time potion blocked until next week
 	 */
-	private canShowPinButton(slot: CookingSlotData, allDisabled: boolean): boolean {
+	private canShowPinButton(slot: CookingSlotData, ctx: HomeFeatureHandlerContext, allDisabled: boolean): boolean {
 		const recipe = slot.recipe!;
 		return !recipe.canCraft
 			&& !recipe.isSecret
 			&& !allDisabled
 			&& recipe.timePotionsLeftThisWeek !== 0
-			&& !isSpecialtySlot(slot);
+			&& !isSpecialtyRecipe(this.getState(ctx).specialties, recipe.id);
 	}
 
 	/**
@@ -772,7 +772,7 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 	private buildSlotAccessoryButton(slot: CookingSlotData, ctx: HomeFeatureHandlerContext, allDisabled: boolean): ButtonBuilder {
 		const recipe = slot.recipe!;
 
-		if (this.canShowPinButton(slot, allDisabled)) {
+		if (this.canShowPinButton(slot, ctx, allDisabled)) {
 			return this.buildPinOrUnpinButton(slot, ctx);
 		}
 

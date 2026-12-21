@@ -1,5 +1,5 @@
 import {
-	describe, expect, it
+	describe, expect, it, vi
 } from "vitest";
 import {
 	getSlotCycle, getRecipeForSlotExcluding, getUniqueRecipesForSlots, isRecipeSecret
@@ -193,28 +193,6 @@ describe("CookingSlotRotation", () => {
 			expect(recipes.every(recipe => recipe === null || recipe.outputType !== CookingOutputType.PET_FOOD)).toBe(true);
 		});
 
-		it("should never offer the excluded recipes (the specialties) and keep every station filled", () => {
-			const discovered = CookingRecipeDataController.instance.getAll().map(recipe => recipe.id);
-			for (let furnacePosition = 0; furnacePosition < 40; furnacePosition++) {
-				const options = {
-					cookingSlots: SLOT_CONFIGS.length,
-					furnacePosition,
-					daySeed: 77,
-					discoveredRecipeIds: discovered
-				};
-				// Exclude what the rotation would naturally offer on the first three stations
-				const excludedRecipeIds = new Set(getUniqueRecipesForSlots(options).slice(0, 3).map(recipe => recipe!.id));
-
-				const recipes = getUniqueRecipesForSlots({
-					...options,
-					excludedRecipeIds
-				});
-
-				expect(recipes.some(recipe => recipe && excludedRecipeIds.has(recipe.id))).toBe(false);
-				expect(recipes.every(recipe => recipe !== null)).toBe(true);
-			}
-		});
-
 		it("should guarantee at least 2 recipes at player level for low-level players", () => {
 			const discovered = CookingRecipeDataController.instance.getAll().map(recipe => recipe.id);
 			const maxRecipeLevelWithoutPenalty = 2; // Aide-cuisine grade
@@ -368,15 +346,18 @@ describe("CookingSlotRotation", () => {
 		});
 
 		it("should leave a station empty rather than fail when no recipe fits it, even with the level guarantee", () => {
+			const undiscovered = CookingRecipeDataController.instance.getAll().filter(recipe => !recipe.discoveredByDefault);
+			const recipesOfTheStation = vi.spyOn(CookingRecipeDataController.instance, "getByTypeAndLevelRange").mockReturnValue(undiscovered);
 			const recipes = getUniqueRecipesForSlots({
 				cookingSlots: SLOT_CONFIGS.length,
 				furnacePosition: 0,
 				daySeed: 1,
 				discoveredRecipeIds: [],
-				maxRecipeLevelWithoutPenalty: 2,
-				excludedRecipeIds: new Set(ALL_RECIPE_IDS)
+				maxRecipeLevelWithoutPenalty: 2
 			});
 
+			recipesOfTheStation.mockRestore();
+			expect(undiscovered).not.toHaveLength(0);
 			expect(recipes).toEqual(new Array(SLOT_CONFIGS.length).fill(null));
 		});
 
