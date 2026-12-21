@@ -1157,8 +1157,8 @@ export async function handleCookingCraft(
 		 * A first dose can finish a campaign before the craft answer exists. Discord consumes the first packet as that answer,
 		 * and what the dose completed comes before what the craft then announces, so that the quests never go backwards
 		 */
-		const [answer, ...followUps] = response;
-		return [answer, ...discoveryPackets, ...followUps];
+		response.splice(1, 0, ...discoveryPackets);
+		return response;
 	}
 	catch (error) {
 		if (error instanceof LockedRowNotFoundError) {
