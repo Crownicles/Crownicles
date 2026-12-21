@@ -46,6 +46,14 @@ describe("applyAffectionToHealthChange", () => {
 				affectionId: Effect.SICK.id, nominal: 40, affected: 20
 			}
 		});
+
+	});
+
+	it("only attributes the missing heal to sickness, not the portion above max HP", () => {
+		expect(change(53, Effect.SICK, NumberChangeReason.DRINK, 60).share).toEqual({
+			affectionId: Effect.SICK.id, nominal: 40, affected: 27
+		});
+		expect(change(53, Effect.SICK, NumberChangeReason.DRINK, 90).share).toBeUndefined();
 	});
 
 	it("never heals an injured player past half of the max health", () => {

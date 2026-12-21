@@ -18,7 +18,6 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
-import { PlayerHealthAffectedPacket } from "../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { HealthAffectionShare } from "../../../../Lib/src/types/AlterationTypes";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { TravelTime } from "../maps/TravelTime";
@@ -43,7 +42,7 @@ import {
 	pendingTriggerData, shownEffectsOf
 } from "./AffectionSheet";
 import { TimeConstants } from "../../../../Lib/src/constants/TimeConstants";
-import type { CommandDrinkPacketRes } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
+import type { HealthPotionRelief } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 
 /**
  * Where and when the transitions of the alterations of a player are told
@@ -109,14 +108,12 @@ async function creditActivityHealthUnderLock(
 		return {};
 	}
 
-	// The share of the affection is told by the end of the activity, with the health recovered
-	const healthResponse: CrowniclesPacket[] = [];
 	const change = await player.addHealth({
 		amount: recovered,
-		response: healthResponse,
+		response: request.response,
+		inlineAffectionShare: true,
 		reason: NumberChangeReason.SLEEP
 	});
-	request.response.push(...healthResponse.filter(packet => !(packet instanceof PlayerHealthAffectedPacket)));
 	return {
 		healthRecovered: change.applied,
 		...change.share ? { healthAffectionShare: change.share } : {}
@@ -424,7 +421,7 @@ function skippedDamage(spread: SpreadHealthLossInput, period: AffectionPeriod, s
  * Only shorten the timer, never skip the event or move the trip. Base power counts even
  * at the healing cap, where an injured player cannot gain any more health.
  */
-export async function easeAffectionUnderLock(player: Locked<Player>, power: number, notice: AlterationNotice): Promise<CommandDrinkPacketRes["relief"]> {
+export async function easeAffectionUnderLock(player: Locked<Player>, power: number, notice: AlterationNotice): Promise<HealthPotionRelief | undefined> {
 	assertUnderLock("easeAffectionUnderLock");
 	const date = notice.date ?? new Date();
 	const affection = player.getAffection(date);
@@ -446,13 +443,16 @@ export async function easeAffectionUnderLock(player: Locked<Player>, power: numb
 	await endAffectionIfDueUnderLock(player, {
 		...notice, date
 	});
+	const minutesSaved = asMinutes(Math.floor(saved / TimeConstants.MS_TIME.MINUTE));
 	if (!player.affectionEndDate) {
-		return undefined;
+		return {
+			id: affection.id, minutesSaved, ended: true
+		};
 	}
 	return {
 		id: affection.id,
 		endTime: player.affectionEndDate.valueOf(),
-		minutesSaved: asMinutes(Math.floor(saved / TimeConstants.MS_TIME.MINUTE)),
+		minutesSaved,
 		...pendingTriggerData(player, affection)
 	};
 }

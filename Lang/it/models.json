@@ -1,5 +1,12 @@
 {
   "alterations": {
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} PV persi: **{{affected, number}}**, di cui **{{share, number}}** {{reason}}.",
+      "heal": "{emote:unitValues.health} PV recuperati: **{{affected, number}}** invece di **{{nominal, number}}**, {{reason}}.",
+      "reason": "perché sei {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "perché hai una {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "perché soffri di {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
     "remedySources": {
       "recipeMerchants": "ricetta in vendita dal contadino delle pianure o da Gaspard Jo",
       "recipeProgression": "ricetta appresa al livello {{requiredLevel}} del personaggio o dopo {{requiredMissions}} missioni della campagna"

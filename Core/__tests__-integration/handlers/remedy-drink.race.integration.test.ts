@@ -20,6 +20,7 @@ type PlayerModelModule = typeof import("../../src/core/database/game/models/Play
 type PlayerAlterationsModule = typeof import("../../src/core/alterations/PlayerAlterations");
 type CookedRemediesModule = typeof import("../../src/core/alterations/CookedRemedies");
 type PlayerAlterationEndedPacketModule = typeof import("../../../Lib/src/packets/events/PlayerAlterationEndedPacket");
+type HealthAffectedModule = typeof import("../../../Lib/src/packets/events/PlayerHealthAffectedPacket");
 type CommandDrinkPacketModule = typeof import("../../../Lib/src/packets/commands/CommandDrinkPacket");
 type ItemUtilsModule = typeof import("../../src/core/utils/ItemUtils");
 type PotionModule = typeof import("../../src/data/Potion");
@@ -250,6 +251,28 @@ describe("a remedy drunk several times at once", () => {
 		}]);
 	});
 
+	it.each([true, false])("reports the reduced healing and timer together without a second notice (stored: %s)", async stored => {
+		const { drinkHealthPotion } = loadProductionModule<ItemUtilsModule>("core/utils/ItemUtils");
+		const { PotionDataController } = loadProductionModule<PotionModule>("data/Potion");
+		const { PlayerHealthAffectedPacket } = loadProductionModule<HealthAffectedModule>("../../Lib/src/packets/events/PlayerHealthAffectedPacket");
+		const potion = PotionDataController.instance.getById(1);
+		if (!potion) {
+			throw new Error("Missing health potion 1");
+		}
+		const player = await createSickPlayerWithTwoDoses(potion.id);
+		await player.update({ health: 5, level: 100 });
+		const response: CrowniclesPacket[] = [];
+		await drinkHealthPotion(response, potion, player, stored ? REMEDY_SLOT : undefined);
+		await player.reload();
+		expect(player.health).toBe(32);
+		expect(response.filter(packet => packet instanceof drinkPacketModule.CommandDrinkPacketRes)).toMatchObject([{
+			value: 27,
+			healthAffectionShare: { affectionId: Effect.SICK.id, nominal: 53 },
+			relief: { id: Effect.SICK.id, minutesSaved: 53, pendingTrigger: Effect.SICK.minimumDurationTrigger }
+		}]);
+		expect(response.some(packet => packet instanceof PlayerHealthAffectedPacket)).toBe(false);
+	});
+
 	it.each([true, false])("removes the entire timer even at full HP, preserving any pending trigger (%s)", async pending => {
 		const { drinkHealthPotion } = loadProductionModule<ItemUtilsModule>("core/utils/ItemUtils");
 		const { PotionDataController } = loadProductionModule<PotionModule>("data/Potion");
@@ -270,15 +293,16 @@ describe("a remedy drunk several times at once", () => {
 		expect(await InventorySlot.count({ where: { playerId: player.id, itemId: potion.id } })).toBe(1);
 		const drinks = response.filter(packet => packet instanceof drinkPacketModule.CommandDrinkPacketRes);
 		expect(drinks).toMatchObject([{ value: 0 }]);
+		expect(drinks[0].healthAffectionShare).toBeUndefined();
 		if (pending) {
 			expect(player.affectionEndDate?.valueOf()).toBeLessThanOrEqual(Date.now());
-			expect(drinks[0].relief?.pendingTrigger).toBe(Effect.SICK.minimumDurationTrigger);
+			expect(drinks[0].relief).toMatchObject({ pendingTrigger: Effect.SICK.minimumDurationTrigger });
 		}
 		else {
 			expect(player.affectionEndDate).toBeNull();
-			expect(drinks[0].relief).toBeUndefined();
+			expect(drinks[0].relief).toMatchObject({ id: Effect.SICK.id, ended: true });
 		}
-		expect(response.filter(packet => packet instanceof endedPacketModule.PlayerAlterationEndedPacket)).toHaveLength(pending ? 0 : 1);
+		expect(response.some(packet => packet instanceof endedPacketModule.PlayerAlterationEndedPacket)).toBe(false);
 		const mission = await MissionSlot.findOne({ where: { playerId: player.id, missionId: "recoverAlteration" } });
 		expect(mission?.numberDone).toBe(pending ? 0 : 1);
 	});

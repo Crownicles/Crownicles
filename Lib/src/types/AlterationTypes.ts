@@ -95,10 +95,10 @@ export type AffectionEffects = {
 export type HealthAffectionShare = {
 	affectionId: string;
 
-	// The change the source asked for
+	// The change without the affection, excluding any overheal
 	nominal: number;
 
-	// The change once the affection applied
+	// The change once the affection applied, excluding any overheal
 	affected: number;
 };
 

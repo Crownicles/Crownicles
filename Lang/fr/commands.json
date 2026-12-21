@@ -3056,6 +3056,8 @@
   },
   "drink": {
     "relief": "Durée réduite de **{{duration}}** : {{affection}}",
+    "reliefTimer": "Durée réduite de **{{duration}}** · Fin {{time}}",
+    "reliefEnded": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Guérison complète avec **{{duration}}** d'avance.",
     "errors": {
       "noAvailablePotions": "Vous n'avez malheureusement aucune potion consommable dans votre inventaire ! Les potions de combats ne peuvent pas être consommées via cette commande.",
       "cancel": "Vous ne buvez pas de potion.",

@@ -266,8 +266,8 @@ describe("alteration events", () => {
 		expect(embed.description).toContain("Vous ouvrez les yeux");
 		expect(embed.description).toContain("Les soins vous rendent moins de PV.");
 		expect(embed.description).not.toContain("en est venu");
-		expect(embed.description).toContain("Vie récupérée : **5**");
-		expect(embed.description).toContain("au lieu de **10**");
+		expect(embed.description).not.toContain("Vie récupérée");
+		expect(embed.description).toContain("Vie gagnée : **5** au lieu de **10**, car vous êtes");
 		expect(embed.description).toContain("**Malade**");
 	});
 

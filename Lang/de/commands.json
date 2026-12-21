@@ -2933,6 +2933,8 @@
   },
   "drink": {
     "relief": "Dauer um **{{duration}}** verkürzt: {{affection}}",
+    "reliefTimer": "Dauer um **{{duration}}** verkürzt · Ende {{time}}",
+    "reliefEnded": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Vollständig geheilt, **{{duration}}** gespart.",
     "errors": {
       "noAvailablePotions": "Sie haben leider keine verbrauchbaren Tränke in Ihrem Inventar! Kampftränke können über diesen Befehl nicht konsumiert werden.",
       "cancel": "Sie trinken keinen Zaubertrank.",

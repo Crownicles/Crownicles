@@ -1,5 +1,12 @@
 {
   "alterations": {
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} LP verloren: **{{affected, number}}**, davon **{{share, number}}** {{reason}}.",
+      "heal": "{emote:unitValues.health} LP erhalten: **{{affected, number}}** statt **{{nominal, number}}** {{reason}}.",
+      "reason": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
     "remedySources": {
       "recipeMerchants": "Rezept beim Bauern in der Ebene oder bei Gaspard Jo erhältlich",
       "recipeProgression": "Rezept ab Charakterstufe {{requiredLevel}} oder nach {{requiredMissions}} Kampagnenmissionen"

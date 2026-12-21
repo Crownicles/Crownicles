@@ -915,17 +915,27 @@ export async function drinkHealthPotion(response: CrowniclesPacket[], potion: Po
 			return;
 		}
 		await bufferUntilCommit(response, async packets => {
-			const { applied } = await locked.addHealth({
+			const {
+				applied, share
+			} = await locked.addHealth({
 				amount: Math.round(potion.power * BlessingManager.getInstance().getHealthPotionMultiplier()),
 				response: packets,
+				inlineAffectionShare: true,
 				reason: NumberChangeReason.DRINK
 			});
 			const relief = await easeAffectionUnderLock(locked, potion.power, {
-				response: packets, notify: true
+				response: packets, notify: false
 			});
 			packets.push(makePacket(CommandDrinkPacketRes, {
 				value: applied,
 				itemNature: potion.nature,
+				...share
+					? {
+						healthAffectionShare: {
+							affectionId: share.affectionId, nominal: share.nominal
+						}
+					}
+					: {},
 				...relief ? { relief } : {}
 			}));
 			if (slot !== undefined) {

@@ -1,5 +1,12 @@
 {
   "alterations": {
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} HP lost: **{{affected, number}}**, including **{{share, number}}** {{reason}}.",
+      "heal": "{emote:unitValues.health} HP gained: **{{affected, number}}** instead of **{{nominal, number}}**, {{reason}}.",
+      "reason": "because you are {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "because you have an {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "because you have {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
     "remedySources": {
       "recipeMerchants": "recipe sold by the plains farmer or Gaspard Jo",
       "recipeProgression": "recipe learned at character level {{requiredLevel}} or after {{requiredMissions}} campaign missions"

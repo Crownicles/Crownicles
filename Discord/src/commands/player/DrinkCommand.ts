@@ -5,7 +5,7 @@ import {
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import {
-	CommandDrinkPacketReq, CommandDrinkPacketRes
+	CommandDrinkPacketReq, CommandDrinkPacketRes, HealthPotionRelief
 } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
 import i18n from "../../translations/i18n";
@@ -17,12 +17,16 @@ import {
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { DiscordCollectorUtils } from "../../utils/DiscordCollectorUtils";
 import { ReactionCollectorDrinkReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorDrink";
-import { minutesDisplayIntl } from "../../../../Lib/src/utils/TimeUtils";
+import {
+	minutesDisplayIntl, printTimeBeforeDate
+} from "../../../../Lib/src/utils/TimeUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers/ReactionCollectorHandlers";
 import {
 	escapeUsername, StringUtils
 } from "../../utils/StringUtils";
-import { formatAffectionLasting } from "../../utils/AlterationDisplayUtils";
+import {
+	formatActionAffection, formatHealthShare
+} from "../../utils/AlterationDisplayUtils";
 import {
 	ActionRowBuilder,
 	parseEmoji,
@@ -189,6 +193,37 @@ function getDrinkDescriptionKey(packet: CommandDrinkPacketRes): string {
 	return packet.itemNature === ItemNature.NONE ? "descriptionNoBonus" : "description";
 }
 
+function formatDrinkEffect(packet: CommandDrinkPacketRes, lng: Language): string {
+	if (packet.healthAffectionShare) {
+		return formatHealthShare({
+			...packet.healthAffectionShare, affected: packet.value
+		}, lng);
+	}
+	return i18n.t(`commands:drink.${getDrinkDescriptionKey(packet)}`, {
+		...packet.remedyDoses ? { count: packet.remedyDoses } : {},
+		value: packet.itemNature === ItemNature.TIME_SPEEDUP ? minutesDisplayIntl(packet.value, lng) : packet.value,
+		nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
+		lng
+	});
+}
+
+function formatDrinkRelief(relief: HealthPotionRelief, lng: Language, mentionedId?: string): string {
+	const duration = minutesDisplayIntl(relief.minutesSaved, lng);
+	if ("ended" in relief) {
+		return i18n.t("commands:drink.reliefEnded", {
+			lng, duration, affectionId: relief.id
+		});
+	}
+	if (mentionedId === relief.id && relief.endTime > Date.now()) {
+		return i18n.t("commands:drink.reliefTimer", {
+			lng, duration, time: printTimeBeforeDate(relief.endTime)
+		});
+	}
+	return i18n.t("commands:drink.relief", {
+		lng, duration, affection: formatActionAffection(relief, lng)
+	});
+}
+
 export async function handleDrinkConsumePotion(context: PacketContext, packet: CommandDrinkPacketRes): Promise<void> {
 	const interaction = MessagesUtils.getCurrentInteraction(context);
 	if (!interaction) {
@@ -205,17 +240,8 @@ export async function handleDrinkConsumePotion(context: PacketContext, packet: C
 					lng
 				}), interaction.user)
 				.setDescription(StringUtils.joinLines([
-					i18n.t(`commands:drink.${getDrinkDescriptionKey(packet)}`, {
-						...packet.remedyDoses ? { count: packet.remedyDoses } : {},
-						value: packet.itemNature === ItemNature.TIME_SPEEDUP ? minutesDisplayIntl(packet.value, lng) : packet.value,
-						nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
-						lng
-					}),
-					packet.relief && i18n.t("commands:drink.relief", {
-						lng,
-						duration: minutesDisplayIntl(packet.relief.minutesSaved, lng),
-						affection: formatAffectionLasting(packet.relief, lng)
-					})
+					formatDrinkEffect(packet, lng),
+					packet.relief && formatDrinkRelief(packet.relief, lng, packet.healthAffectionShare?.affectionId)
 				]))
 		]
 	});

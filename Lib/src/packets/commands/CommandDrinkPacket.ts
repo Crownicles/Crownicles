@@ -4,6 +4,11 @@ import {
 import { ItemNature } from "../../constants/ItemConstants";
 import type { TimedAffectionData } from "./CommandReportPacket";
 import type { Minute } from "../../types/TimeTypes";
+import type { HealthAffectionShare } from "../../types/AlterationTypes";
+
+export type HealthPotionRelief = { minutesSaved: Minute } & (TimedAffectionData | {
+	id: string; ended: true;
+});
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class CommandDrinkPacketReq extends CrowniclesPacket {
@@ -20,7 +25,9 @@ export class CommandDrinkPacketRes extends CrowniclesPacket {
 
 	remedyDoses?: number;
 
-	relief?: TimedAffectionData & { minutesSaved: Minute };
+	healthAffectionShare?: Pick<HealthAffectionShare, "affectionId" | "nominal">;
+
+	relief?: HealthPotionRelief;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

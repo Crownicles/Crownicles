@@ -1,5 +1,12 @@
 {
   "alterations": {
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} Vida perdida: **{{affected, number}}**, de los cuales **{{share, number}}** {{reason}}.",
+      "heal": "{emote:unitValues.health} Vida recuperada: **{{affected, number}}** en lugar de **{{nominal, number}}**, {{reason}}.",
+      "reason": "porque estás {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "porque tienes una {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "porque sufres {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
     "remedySources": {
       "recipeMerchants": "receta a la venta en la granja de las llanuras o con Gaspard Jo",
       "recipeProgression": "receta aprendida al nivel {{requiredLevel}} del personaje o tras {{requiredMissions}} misiones de campaña"

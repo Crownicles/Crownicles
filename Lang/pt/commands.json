@@ -2933,6 +2933,8 @@
   },
   "drink": {
     "relief": "Duração reduzida em **{{duration}}**: {{affection}}",
+    "reliefTimer": "Duração reduzida em **{{duration}}** · Fim {{time}}",
+    "reliefEnded": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Cura completa, tempo poupado: **{{duration}}**.",
     "errors": {
       "noAvailablePotions": "Infelizmente, não tens nenhuma poção consumível no teu inventário! As poções de combate não podem ser consumidas com este comando.",
       "cancel": "Não se bebe poções.",

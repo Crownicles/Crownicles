@@ -2790,8 +2790,11 @@
       }
     },
     "healthShare": {
-      "loss": "{emote:unitValues.lostHealth} Vie perdue : **{{affected, number}}**, dont **{{share, number}}** à cause de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
-      "heal": "{emote:unitValues.health} Vie gagnée : **{{affected, number}}** au lieu de **{{nominal, number}}**, à cause de {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**.",
+      "loss": "{emote:unitValues.lostHealth} Vie perdue : **{{affected, number}}**, dont **{{share, number}}** {{reason}}.",
+      "heal": "{emote:unitValues.health} Vie gagnée : **{{affected, number}}** au lieu de **{{nominal, number}}**, {{reason}}.",
+      "reason": "car vous êtes {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "car vous avez une {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "car vous souffrez d'une {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "title": "{{pseudo}}, votre état pèse sur votre santé"
     },
     "spreadHealthLoss": {

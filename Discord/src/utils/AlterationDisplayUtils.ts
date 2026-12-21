@@ -47,7 +47,7 @@ function formatDeadline(affection: Pick<AffectionSheet, "endTime" | "pendingTrig
 	});
 }
 
-export function formatAffectionLasting(affection: TimedAffectionData, lng: Language, now = Date.now()): string {
+function formatAffectionLasting(affection: TimedAffectionData, lng: Language, now: number): string {
 	const { id: affectionId } = affection;
 	if (!affection.pendingTrigger || affection.endTime > now) {
 		return i18n.t("commands:report.affectionTimeLeft", {
@@ -61,6 +61,20 @@ export function formatAffectionLasting(affection: TimedAffectionData, lng: Langu
 		lng,
 		affectionId
 	});
+}
+
+/** In an action result, only mention a pending event once it is the last condition left. */
+function actionTiming(affection: TimedAffectionData, now: number): TimedAffectionData {
+	if (affection.endTime <= now) {
+		return affection;
+	}
+	return {
+		id: affection.id, endTime: affection.endTime
+	};
+}
+
+export function formatActionAffection(affection: TimedAffectionData, lng: Language, now = Date.now()): string {
+	return formatAffectionLasting(actionTiming(affection, now), lng, now);
 }
 
 /**
@@ -91,7 +105,7 @@ function timedAffection(sheet: AffectionSheet): TimedAffectionData {
 }
 
 export function formatSheetDuration(sheet: AffectionSheet, lng: Language): string {
-	return formatAffectionLasting(timedAffection(sheet), lng);
+	return formatActionAffection(timedAffection(sheet), lng);
 }
 
 /**
@@ -120,31 +134,34 @@ function formatInheritance(inheritedFrom: string[] | undefined, lng: Language): 
  * @param lng
  */
 export function formatHealthShare(share: HealthAffectionShare, lng: Language): string {
+	const reason = i18n.t("models:alterations.healthShare.reason", {
+		lng, context: share.affectionId, affectionId: share.affectionId
+	});
 	if (share.nominal < 0) {
 		return i18n.t("models:alterations.healthShare.loss", {
 			lng,
-			affectionId: share.affectionId,
+			reason,
 			affected: -share.affected,
 			share: share.nominal - share.affected
 		});
 	}
 	return i18n.t("models:alterations.healthShare.heal", {
 		lng,
-		affectionId: share.affectionId,
+		reason,
 		affected: share.affected,
 		nominal: share.nominal
 	});
 }
 
 export function formatSleepRecovery(recovery: Pick<PlayerAlterationEndedPacket, "healthRecovered" | "healthAffectionShare">, lng: Language): string {
-	return StringUtils.joinLines([
-		recovery.healthRecovered
-			? i18n.t("models:alterations.ended.healthRecovered", {
-				lng, health: recovery.healthRecovered
-			})
-			: null,
-		recovery.healthAffectionShare ? formatHealthShare(recovery.healthAffectionShare, lng) : null
-	]);
+	if (recovery.healthAffectionShare) {
+		return formatHealthShare(recovery.healthAffectionShare, lng);
+	}
+	return recovery.healthRecovered
+		? i18n.t("models:alterations.ended.healthRecovered", {
+			lng, health: recovery.healthRecovered
+		})
+		: "";
 }
 
 function formatAlterationEnd(packet: PlayerAlterationEndedPacket, lng: Language): string {
@@ -244,7 +261,7 @@ export function formatInnRemedies(sheet: AffectionSheet, lng: Language, now = Da
 /**
  * The natural end of the affection: its remaining time, or the trigger it waits for once its time is over
  */
-function formatNaturalEnd(sheet: AffectionSheet, lng: Language, now: number): string {
+function formatNaturalEnd(sheet: Pick<AffectionSheet, "endTime" | "pendingTrigger">, lng: Language, now: number): string {
 	if (!sheet.pendingTrigger || sheet.endTime > now) {
 		return i18n.t("models:alterations.sheet.naturalEnd", {
 			lng,
@@ -268,7 +285,9 @@ export function formatAffectionNotice(notice: PlayerAffectionFallenPacket, lng: 
 	const {
 		sheet, previousAffectionId
 	} = notice;
-	const state = options.nameInTitle ? formatNaturalEnd(sheet, lng, Date.now()) : formatSheetDuration(sheet, lng);
+	const now = Date.now();
+	const timing = actionTiming(timedAffection(sheet), now);
+	const state = options.nameInTitle ? formatNaturalEnd(timing, lng, now) : formatAffectionLasting(timing, lng, now);
 	if (previousAffectionId === sheet.affectionId) {
 		return i18n.t("commands:report.status.extended", {
 			lng, state

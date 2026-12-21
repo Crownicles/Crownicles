@@ -13,7 +13,7 @@ import {
 	escapeUsername, StringUtils
 } from "../../../../utils/StringUtils";
 import {
-	formatAffectionLasting, formatAffectionNotice, formatSleepRecovery
+	formatActionAffection, formatAffectionNotice, formatSleepRecovery
 } from "../../../../utils/AlterationDisplayUtils";
 import { sendWithRemedies } from "../../../../utils/AffectionDetails";
 import { Language } from "../../../../../../Lib/src/Language";
@@ -29,7 +29,7 @@ function formatExitDescription(exit: ActivityExit, lng: Language): string {
 	return StringUtils.joinParagraphs([
 		description,
 		"recovery" in exit && exit.recovery ? formatSleepRecovery(exit.recovery, lng) : null,
-		exit.affectionNotice ? formatAffectionNotice(exit.affectionNotice, lng) : formatAffectionLasting(exit.affection, lng)
+		exit.affectionNotice ? formatAffectionNotice(exit.affectionNotice, lng) : formatActionAffection(exit.affection, lng)
 	]);
 }
 

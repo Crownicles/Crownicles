@@ -1473,7 +1473,7 @@ export class Player extends Model {
 			parameters.amount = this.capHealthLoss(parameters.amount);
 		}
 		const change = await this.applyHealthDelta(parameters, missionParam);
-		if (change.share) {
+		if (change.share && !parameters.inlineAffectionShare) {
 			parameters.response.push(makePacket(PlayerHealthAffectedPacket, {
 				keycloakId: this.keycloakId,
 				share: change.share

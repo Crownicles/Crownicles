@@ -95,15 +95,20 @@ export function applyAffectionToHealthChange(input: AffectionHealthChangeInput):
 		return { amount: input.amount };
 	}
 	const amount = applyAffectionToAmount(input, affection);
-	if (amount === input.amount) {
+
+	// Compare actual gains, not overheal. The requested amount still drives mission progress.
+	const missing = input.maxHealth - input.health;
+	const nominal = Math.min(input.amount, missing);
+	const affected = Math.min(amount, missing);
+	if (affected === nominal) {
 		return { amount };
 	}
 	return {
 		amount,
 		share: {
 			affectionId: affection.id,
-			nominal: input.amount,
-			affected: amount
+			nominal,
+			affected
 		}
 	};
 }

@@ -337,7 +337,7 @@ describe("ItemUtils helpers", () => {
 			await consumePotion(response, potion(ItemNature.HEALTH, 25), player, activeObjects);
 
 			expect(player.addHealth).toHaveBeenCalledWith({
-				amount: 50, response, reason: NumberChangeReason.DRINK
+				amount: 50, response, reason: NumberChangeReason.DRINK, inlineAffectionShare: true
 			});
 			expect(player.addEnergy).not.toHaveBeenCalled();
 		});

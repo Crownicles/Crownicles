@@ -17,6 +17,9 @@ export type MissionHealthParameter = {
 export type HealthEditValueParameters = EditValueParameters & {
 	missionHealthParameter?: MissionHealthParameter;
 
+	// The caller includes the affection's impact in its own result instead of sending a separate notice.
+	inlineAffectionShare?: boolean;
+
 	/**
 	 * The loss is not a hit (a oneshot, the rescale of a class change, a test command): the cap of a single loss does not apply
 	 */

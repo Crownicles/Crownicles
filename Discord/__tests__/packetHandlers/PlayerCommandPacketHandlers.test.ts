@@ -121,6 +121,40 @@ describe("drink packets", () => {
 		expect(embed.description).toContain("Fiévreux → il reste Malade");
 	});
 
+	it("combines a reduced heal and its timer without repeating the affection or mission trigger", async () => {
+		const endTime = Date.now() + 3_600_000;
+		const embed = await renderEmbed(makePacket(CommandDrinkPacketRes, {
+			value: 27,
+			itemNature: ItemNature.HEALTH,
+			healthAffectionShare: { affectionId: "sick", nominal: 53 },
+			relief: { id: "sick", endTime, minutesSaved: asMinutes(53), pendingTrigger: "eventEnd" }
+		}));
+		expect(embed.description?.split("\n")).toEqual([
+			expect.stringContaining("Vie gagnée : **27** au lieu de **53**, car vous êtes 🤢 **Malade**."),
+			expect.stringMatching(/Durée réduite de \*\*53\sminutes\*\* · Fin <t:\d+:R>$/u)
+		]);
+	});
+
+	it("distinguishes a complete cure from a timer that still waits for the next event", async () => {
+		const base = { id: "infectedWound", minutesSaved: asMinutes(20) };
+		const packet = {
+			value: 27, itemNature: ItemNature.HEALTH,
+			healthAffectionShare: { affectionId: base.id, nominal: 53 }
+		};
+		const finished = await renderEmbed(makePacket(CommandDrinkPacketRes, {
+			...packet, relief: { ...base, ended: true }
+		}));
+		expect(finished.description).toContain("car vous avez une");
+		expect(finished.description).toContain("Guérison complète");
+		expect(finished.description).not.toContain("<t:");
+		const pending = await renderEmbed(makePacket(CommandDrinkPacketRes, {
+			...packet, relief: { ...base, endTime: Date.now() - 1000, pendingTrigger: "eventEnd" }
+		}));
+		expect(pending.description).toContain("fin du prochain évènement");
+		expect(pending.description).not.toContain("Guérison complète");
+		expect(pending.description).not.toContain("<t:");
+	});
+
 	it("shows a shorter injury even when no HP can be restored", async () => {
 		const endTime = Date.now() + 3_600_000;
 		const embed = await renderEmbed(makePacket(CommandDrinkPacketRes, {
@@ -131,7 +165,7 @@ describe("drink packets", () => {
 		expect(embed.description).toMatch(/Durée réduite de \*\*30\smin/u);
 		expect(embed.description).toContain("Gravement blessé");
 		expect(embed.description).toContain(`<t:${Math.floor(endTime / 1000)}:R>`);
-		expect(embed.description).toContain("prochain événement");
+		expect(embed.description).not.toContain("prochain événement");
 		expect(embed.description).not.toContain("pas très efficace");
 	});
 
