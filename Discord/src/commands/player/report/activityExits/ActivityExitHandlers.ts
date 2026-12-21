@@ -2,8 +2,7 @@ import { PacketContext } from "../../../../../../Lib/src/packets/CrowniclesPacke
 import {
 	CommandReportSetOffRefusedRes,
 	CommandReportSetOffRes,
-	CommandReportWakeUpRes,
-	TimedAffectionData
+	CommandReportWakeUpRes
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { DiscordCache } from "../../../../bot/DiscordCache";
 import { CrowniclesEmbed } from "../../../../messages/CrowniclesEmbed";
@@ -16,47 +15,41 @@ import {
 import {
 	formatAffectionLasting, formatAffectionNotice, formatSleepRecovery
 } from "../../../../utils/AlterationDisplayUtils";
-import {
-	collectRemedies, remediesRow
-} from "../../../../utils/AffectionDetails";
+import { sendWithRemedies } from "../../../../utils/AffectionDetails";
 import { Language } from "../../../../../../Lib/src/Language";
+
+type ActivityExitMessage = Pick<CommandReportWakeUpRes, "affection" | "affectionNotice" | "recovery"> & {
+	titleKey: string;
+	description: (lng: Language) => string;
+};
+
+function formatExitDescription(exit: ActivityExitMessage, lng: Language): string {
+	return StringUtils.joinParagraphs([
+		exit.description(lng),
+		exit.recovery && formatSleepRecovery(exit.recovery, lng),
+		exit.affectionNotice ? formatAffectionNotice(exit.affectionNotice, lng) : formatAffectionLasting(exit.affection, lng)
+	]);
+}
 
 /**
  * Tell the player left their activity, and the affection it left them with
  */
-async function sendActivityExit(context: PacketContext, exit: {
-	titleKey: string;
-	description: (lng: Language) => string;
-	affection: TimedAffectionData;
-	affectionNotice?: CommandReportWakeUpRes["affectionNotice"];
-	recovery?: CommandReportWakeUpRes["recovery"];
-}): Promise<void> {
+async function sendActivityExit(context: PacketContext, exit: ActivityExitMessage): Promise<void> {
 	const interactionId = context.discord?.interaction;
 	const interaction = interactionId ? DiscordCache.getInteraction(interactionId) : null;
 	if (!interaction) {
 		return;
 	}
 	const lng = interaction.userLanguage;
-	const { affectionNotice } = exit;
 	const embed = new CrowniclesEmbed()
 		.formatAuthor(i18n.t(exit.titleKey, {
 			lng,
 			pseudo: escapeUsername(interaction.user.displayName)
 		}), interaction.user)
-		.setDescription(StringUtils.joinParagraphs([
-			exit.description(lng),
-			exit.recovery && formatSleepRecovery(exit.recovery, lng),
-			affectionNotice ? formatAffectionNotice(affectionNotice, lng) : formatAffectionLasting(exit.affection, lng)
-		]));
-	const options = {
-		embeds: [embed],
-		...affectionNotice ? { components: [remediesRow(lng)] } : {}
-	};
+		.setDescription(formatExitDescription(exit, lng));
 	const click = MessagesUtils.getButtonClick(context);
-	const message = click ? await click.editReply(options) : await interaction.followUp(options);
-	if (message && affectionNotice) {
-		collectRemedies(message, affectionNotice.sheet, interaction.user.id, lng);
-	}
+	await sendWithRemedies(interaction, exit.affectionNotice?.sheet, { embeds: [embed] },
+		options => click ? click.editReply(options) : interaction.followUp(options));
 }
 
 export async function handleWakeUp(packet: CommandReportWakeUpRes, context: PacketContext): Promise<void> {

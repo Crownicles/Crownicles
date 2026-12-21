@@ -40,9 +40,7 @@ import { DisplayUtils } from "../../utils/DisplayUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { StringUtils } from "../../utils/StringUtils";
 import { getChoiceLabel } from "../../utils/MaskedChoicesUtils";
-import {
-	collectRemedies, remediesRow
-} from "../../utils/AffectionDetails";
+import { sendWithRemedies } from "../../utils/AffectionDetails";
 import {
 	formatActivityPause, formatAffectionNotice
 } from "../../utils/AlterationDisplayUtils";
@@ -52,16 +50,19 @@ import {
 import { Constants } from "../../../../Lib/src/constants/Constants";
 
 function choiceWarnings(data: ReactionCollectorBigEventData, lng: Language): string {
-	const { warnings } = data;
-	const effects = [
-		data.choicesMasked && i18n.t("models:alterations.effects.masksChoices", { lng }),
-		warnings?.randomChoice && i18n.t("models:alterations.effects.randomBigEventChoiceChance", { lng }),
-		warnings?.randomDestination && i18n.t("commands:report.status.destination", { lng }),
-		warnings?.fleesFight && i18n.t("commands:report.status.flee", { lng }),
-		warnings?.fight && i18n.t("commands:report.status.fight", {
+	const warnings = data.warnings ?? {};
+	const decisions = [
+		[data.choicesMasked, "models:alterations.effects.masksChoices"],
+		[warnings.randomChoice, "models:alterations.effects.randomBigEventChoiceChance"],
+		[warnings.randomDestination, "commands:report.status.destination"],
+		[warnings.fleesFight, "commands:report.status.flee"]
+	] as const;
+	const effects = decisions.filter(([enabled]) => enabled).map(([, key]) => i18n.t(key, { lng }));
+	if (warnings.fight) {
+		effects.push(i18n.t("commands:report.status.fight", {
 			lng, effect: formatFighterAffection(warnings.fight, FIGHT_AFFECTION_PERSPECTIVES.SELF, lng)
-		})
-	];
+		}));
+	}
 	return StringUtils.joinLines(effects.map(effect => effect && i18n.t("commands:report.status.decision", {
 		lng, effect
 	})));
@@ -307,10 +308,12 @@ function resultStatus(packet: EventResult, lng: Language): string {
 		return formatAffectionNotice(packet.affectionNotice, lng);
 	}
 	const { effect } = packet;
-	if (!effect || effect.name === Effect.OCCUPIED.id || !Effect.getById(effect.name)?.isActivity()) {
+	if (!effect || effect.name === Effect.OCCUPIED.id) {
 		return "";
 	}
-	return formatActivityPause(effect.name, Date.now() + minutesToMilliseconds(asMinutes(effect.time)), lng);
+	return Effect.getById(effect.name)?.isActivity()
+		? formatActivityPause(effect.name, Date.now() + minutesToMilliseconds(asMinutes(effect.time)), lng)
+		: "";
 }
 
 async function sendEventResult(interaction: CrowniclesInteraction, packet: EventResult, content: string, context: PacketContext): Promise<void> {
@@ -319,17 +322,11 @@ async function sendEventResult(interaction: CrowniclesInteraction, packet: Event
 		resultStatus(packet, lng),
 		packet.debtNowRepayable && i18n.t("commands:report.debt.nowRepayable", { lng })
 	]);
-	const sheet = packet.affectionNotice?.sheet;
-	const options = {
-		content,
-		...status ? { embeds: [new CrowniclesEmbed().setDescription(status)] } : {},
-		...sheet ? { components: [remediesRow(lng)] } : {}
-	};
 	const click = "won" in packet ? null : MessagesUtils.getButtonClick(context);
-	const message = click ? await click.editReply(options) : await interaction.channel.send(options);
-	if (message && sheet) {
-		collectRemedies(message, sheet, interaction.user.id, lng);
-	}
+	await sendWithRemedies(interaction, packet.affectionNotice?.sheet, {
+		content,
+		...status ? { embeds: [new CrowniclesEmbed().setDescription(status)] } : {}
+	}, options => click ? click.editReply(options) : interaction.channel.send(options));
 }
 
 function formatFightResult(packet: CommandReportBigEventFightResultRes, lng: Language, pseudo: string): string {

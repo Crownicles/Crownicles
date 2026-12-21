@@ -1,3 +1,6 @@
+import type {
+	ActionRowBuilder, ButtonBuilder, Message, User
+} from "discord.js";
 import { packetHandler } from "../PacketHandler";
 import { RequirementEffectPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementEffectPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -33,6 +36,32 @@ type EffectReplyTarget = {
 	interaction: CrowniclesInteraction | null;
 	ownsDeferredReply: boolean;
 };
+
+type RefusalAction = {
+	row: ActionRowBuilder<ButtonBuilder>;
+	collect: (message: Message, ownerId: string) => void;
+};
+
+function getRefusalAction(context: PacketContext, packet: RequirementEffectPacket, clickUser: User | null, lng: Language): RefusalAction | null {
+	// Exits act for the command author, not another player answering it (e.g. the buyer of a pet).
+	const exitsRow = !clickUser || clickUser.id === context.discord?.user ? buildExitButtonsRow(packet.exits, lng) : null;
+	if (exitsRow) {
+		return {
+			row: exitsRow,
+			collect: message => collectExitButtons(message, exitsRow, {
+				context, lng
+			})
+		};
+	}
+	const { affectionSheet } = packet;
+	if (!packet.affectionRefusal || !affectionSheet) {
+		return null;
+	}
+	return {
+		row: remediesRow(lng),
+		collect: (message, ownerId) => collectRemedies(message, affectionSheet, ownerId, lng)
+	};
+}
 
 /**
  * Explain just the restriction relevant to the refused action.
@@ -105,27 +134,20 @@ export default class CommandRequirementHandlers {
 			return;
 		}
 
-		// The exits act for the author of the command: another player refused while answering it (the buyer of a pet) gets none
 		const clickUser = MessagesUtils.getClickUser(context);
-		const exitsRow = !clickUser || clickUser.id === context.discord?.user ? buildExitButtonsRow(packet.exits, lng) : null;
-		const sheet = packet.affectionRefusal && !exitsRow ? packet.affectionSheet : undefined;
-		const row = exitsRow ?? (sheet && remediesRow(lng));
+		const author = clickUser ?? interaction.user;
+		const action = getRefusalAction(context, packet, clickUser, lng);
 		const message = await replyEphemerally(interaction, {
 			embeds: [
 				new CrowniclesEmbed()
 					.setErrorColor()
-					.formatAuthor(effectsText.title, clickUser ?? interaction.user)
+					.formatAuthor(effectsText.title, author)
 					.setDescription(buildRefusalDescription(packet, effectsText.description, lng))
 			],
-			...row ? { components: [row] } : {}
+			...action ? { components: [action.row] } : {}
 		}, ownsDeferredReply);
-		if (message && exitsRow) {
-			collectExitButtons(message, exitsRow, {
-				context, lng
-			});
-		}
-		if (message && sheet) {
-			collectRemedies(message, sheet, (clickUser ?? interaction.user).id, lng);
+		if (message) {
+			action?.collect(message, author.id);
 		}
 	}
 

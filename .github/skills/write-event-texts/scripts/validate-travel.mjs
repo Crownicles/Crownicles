@@ -1,5 +1,6 @@
 import { entriesOf } from "./common.mjs";
 import { get, getOrEmpty, need, pyStr, truthy } from "./python.mjs";
+import { eventOutcomes, isPositiveInteger, outcomeText } from "./validate-fields.mjs";
 
 /** @typedef {import("./texts.mjs").Report} Report */
 
@@ -12,6 +13,19 @@ const CHARACTER_EXCLUDED_MAPS = [
 	}
 ];
 
+function checkCityStay(report, path, x, inp) {
+	const changesCityStay = truthy(get(x, "forceStayInCity")) || truthy(get(x, "forceLeaveCity"));
+	if (changesCityStay && !truthy(need(inp, "isCity"))) {
+		report.errors.push(`${path}: forceStayInCity/forceLeaveCity outside a city`);
+	}
+}
+
+function checkNeighbours(report, path, destinations, neighbourTypes) {
+	if (truthy(destinations) && !Array.from(destinations).some(type => neighbourTypes.has(type))) {
+		report.errors.push(`${path}: no neighbour of type ${pyStr(destinations)}`);
+	}
+}
+
 /**
  * Check where an outcome sends the player: city stay only in a city, destination among the neighbours
  * @param {Report} report
@@ -20,14 +34,9 @@ const CHARACTER_EXCLUDED_MAPS = [
  * @param {{inp: any, neighbourTypes: Set<string>}} context
  */
 export function checkOutcomeTravel(report, path, x, context) {
-	const changesCityStay = truthy(get(x, "forceStayInCity")) || truthy(get(x, "forceLeaveCity"));
-	if (changesCityStay && !truthy(need(context.inp, "isCity"))) {
-		report.errors.push(`${path}: forceStayInCity/forceLeaveCity outside a city`);
-	}
+	checkCityStay(report, path, x, context.inp);
 	const destinations = get(x, "mapTypesDestination");
-	if (truthy(destinations) && !Array.from(destinations).some(type => context.neighbourTypes.has(type))) {
-		report.errors.push(`${path}: no neighbour of type ${pyStr(destinations)}`);
-	}
+	checkNeighbours(report, path, destinations, context.neighbourTypes);
 	// Only a destination drawn among map types can leave the previous map out: a forced link or a U-turn goes where it says
 	if (Object.hasOwn(x, "avoidPreviousMap") && !canAvoidPreviousMap(x, destinations)) {
 		report.errors.push(`${path}: avoidPreviousMap must be true and go with mapTypesDestination, without goBackToPreviousMap or mapLink`);
@@ -60,17 +69,13 @@ export function checkOutcomeTimeGain(report, path, x, { text, places }) {
 		}
 		return;
 	}
-	if (!Number.isInteger(timeGain) || timeGain < 1) {
-		report.errors.push(`${path}: timeGain must be a positive number of minutes`);
-	}
 	checkTimeGainTrip(report, path, x, places);
 	if (typeof text !== "string") {
 		report.errors.push(`${path}: a time gain needs the text timeGains.<outcome>, told by a small event at the first report of the trip`);
 	}
 }
 
-function checkTimeGainTrip(report, path, x, places) {
-	const timeGain = x.timeGain;
+function checkTripStart(report, path, x) {
 	if (!truthy(get(x, "mapTypesDestination")) && !Object.hasOwn(x, "mapLink")) {
 		report.errors.push(`${path}: a time gain needs a forced destination (mapTypesDestination or mapLink), so that the trip starts right after the outcome`);
 	}
@@ -78,10 +83,18 @@ function checkTimeGainTrip(report, path, x, places) {
 	if (delaying.length > 0) {
 		report.errors.push(`${path}: a time gain goes without ${delaying.join(", ")}: the trip must start right after the outcome`);
 	}
+}
+
+function checkTimeGainTrip(report, path, x, places) {
+	if (!isPositiveInteger(x.timeGain)) {
+		report.errors.push(`${path}: timeGain must be a positive number of minutes`);
+	}
+	checkTripStart(report, path, x);
 	const types = get(x, "mapTypesDestination", []);
-	const trips = Object.values(places).flatMap(neighbours => neighbours.filter(neighbour => types.includes(neighbour.type)).map(neighbour => neighbour.minutes));
-	if (trips.length > 0 && timeGain > Math.min(...trips) * TIME_GAIN_MAX_TRIP_SHARE) {
-		report.errors.push(`${path}: timeGain ${timeGain} min, more than half of the shortest trip it can start (${Math.min(...trips)} min): the player walks part of the way`);
+	const trips = Object.values(places).flat().filter(neighbour => types.includes(neighbour.type)).map(neighbour => neighbour.minutes);
+	const shortest = Math.min(...trips);
+	if (trips.length > 0 && x.timeGain > shortest * TIME_GAIN_MAX_TRIP_SHARE) {
+		report.errors.push(`${path}: timeGain ${x.timeGain} min, more than half of the shortest trip it can start (${shortest} min): the player walks part of the way`);
 	}
 }
 
@@ -97,6 +110,19 @@ function startsTrip(x) {
 	return get(x, "goBackToPreviousMap") === true || truthy(get(x, "mapLink"));
 }
 
+function arrivalPatterns(inp) {
+	return Array.from(get(inp, "neighbours", []))
+		.map(neighbour => String(get(neighbour, "name", ""))).filter(Boolean)
+		.map(place => new RegExp(`${ARRIVAL}((?:\\s+\\S+){0,4}?)\\s+${place.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu"));
+}
+
+function describesArrival(text, patterns) {
+	return patterns.some(pattern => {
+		const match = pattern.exec(text);
+		return match !== null && !OUTSIDE.test(match[1]);
+	});
+}
+
 /**
  * Outcomes that send the player to a neighbour (mapTypesDestination, goBackToPreviousMap, mapLink)
  * but already say he is there: the game plays the trip after the outcome
@@ -106,19 +132,10 @@ function startsTrip(x) {
  * @param {any} inp
  */
 export function checkArrivalNarration(report, dp, tp, inp) {
-	const names = Array.from(get(inp, "neighbours", [])).map(neighbour => String(get(neighbour, "name", ""))).filter(Boolean);
-	const found = entriesOf(dp).flatMap(([name, possibility]) => entriesOf(get(possibility, "outcomes", {}))
-		.filter(([outcome, x]) => {
-			if (!startsTrip(x)) {
-				return false;
-			}
-			const text = String(get(get(get(tp, name, {}), "outcomes", {}), outcome, ""));
-			return names.some(place => {
-				const match = new RegExp(`${ARRIVAL}((?:\\s+\\S+){0,4}?)\\s+${place.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu").exec(text);
-				return match !== null && !OUTSIDE.test(match[1]);
-			});
-		})
-		.map(([outcome]) => `${name}.${outcome}`));
+	const patterns = arrivalPatterns(inp);
+	const found = eventOutcomes(dp)
+		.filter(entry => startsTrip(entry.x) && describesArrival(String(outcomeText(tp, entry)), patterns))
+		.map(({ name, outcome }) => `${name}.${outcome}`);
 	if (found.length > 0) {
 		report.warnings.push(`${found.length} outcomes send the player to a neighbour but say he is already there: the game plays the trip after the outcome, tell the departure (vous continuez vers…, vous prenez la piste de…): ${found.join(", ")}`);
 	}

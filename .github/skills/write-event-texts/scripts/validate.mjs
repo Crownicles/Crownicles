@@ -10,28 +10,24 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
-import { entriesOf, readJson, REPO_ROOT, workDirectory } from "./common.mjs";
+import { readJson, REPO_ROOT, workDirectory } from "./common.mjs";
 import { get, getOrEmpty, need, truthy } from "./python.mjs";
 import { checkTexts } from "./texts.mjs";
 import { checkConsistency } from "./consistency.mjs";
 import { eventHints, globalImpact, loadBalanceContext } from "./balance.mjs";
+import { introVariantKeys } from "./validate-fields.mjs";
 import { checkCharacterPlaces } from "./validate-travel.mjs";
 import { checkDraftIdeas, checkEndIcons, checkOutcomeCounts, checkPossibilityIcons } from "./validate-rewrite.mjs";
 import { checkData } from "./validate-data.mjs";
 
-/**
- * Pets of the game: id -> { name, rarity, tags } (pet 0 is "no pet")
- * @returns {Map<number, {name: string, rarity: number, tags: string[]}>}
- */
-function loadPets() {
-	const names = readJson(join(REPO_ROOT, "Lang/fr/models.json")).pets;
-	const directory = join(REPO_ROOT, "Core/resources/pets");
-	return new Map(readdirSync(directory).filter(file => file.endsWith(".json"))
-		.map(file => {
-			const id = Number(basename(file, ".json"));
-			const { rarity, tags } = readJson(join(directory, file));
-			return [id, { name: names[`${id}_male`], rarity, tags: tags ?? [] }];
-		}));
+const RESOURCES = join(REPO_ROOT, "Core/resources");
+
+function jsonFiles(directory) {
+	return readdirSync(directory).filter(file => file.endsWith(".json")).map(file => join(directory, file));
+}
+
+function loadResources(folder, toEntry) {
+	return new Map(jsonFiles(join(RESOURCES, folder)).map(file => toEntry(basename(file, ".json"), readJson(file))));
 }
 
 /**
@@ -46,64 +42,41 @@ function loadEventBadges() {
 }
 
 /**
- * Tags carried by at least one weapon of the game
- * @returns {Set<string>}
- */
-function loadWeaponTags() {
-	const directory = join(REPO_ROOT, "Core/resources/weapons");
-	return new Set(readdirSync(directory).filter(file => file.endsWith(".json"))
-		.flatMap(file => readJson(join(directory, file)).tags ?? []));
-}
-
-/**
- * Ids of the monsters of the game
- * @returns {Set<string>}
- */
-function loadMonsters() {
-	return new Set(readdirSync(join(REPO_ROOT, "Core/resources/monsters")).filter(file => file.endsWith(".json"))
-		.map(file => basename(file, ".json")));
-}
-
-/**
  * Traces each event leaves (the intro variants of its outcomes), read in Core/resources/events, then in the work directory
  * for the events being rewritten
  * @param {string} work work directory
  * @returns {Map<number, Set<string>>}
  */
 function loadEventTraces(work) {
-	const traces = new Map();
-	for (const directory of [join(REPO_ROOT, "Core/resources/events"), join(work, "out")]) {
-		for (const file of readdirSync(directory).filter(name => name.endsWith(".json"))) {
-			const json = readJson(join(directory, file));
-			const data = directory.endsWith("out") ? getOrEmpty(json, "data") : json;
-			traces.set(Number(basename(file, ".json")), new Set(entriesOf(get(data, "possibilities", {}))
-				.flatMap(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).map(([, x]) => get(x, "introVariant")))
-				.filter(variant => typeof variant === "string")));
-		}
+	const variants = data => introVariantKeys(get(data, "possibilities", {}));
+	const traces = loadResources("events", (id, data) => [Number(id), variants(data)]);
+	for (const file of jsonFiles(join(work, "out"))) {
+		const data = getOrEmpty(readJson(file), "data");
+		traces.set(Number(basename(file, ".json")), variants(data));
 	}
 	return traces;
 }
 
-/**
- * Materials of the game: id -> { name, type, rarity }
- * @returns {Map<string, {name: string, type: string, rarity: number}>}
- */
-function loadMaterials() {
-	const names = readJson(join(REPO_ROOT, "Lang/fr/models.json")).materials;
-	const directory = join(REPO_ROOT, "Core/resources/materials");
-	return new Map(readdirSync(directory).filter(file => file.endsWith(".json"))
-		.map(file => {
-			const id = basename(file, ".json");
-			const { type, rarity } = readJson(join(directory, file));
-			return [id, { name: names[id], type, rarity }];
-		}));
+function loadGame(work) {
+	const names = readJson(join(REPO_ROOT, "Lang/fr/models.json"));
+	return {
+		pets: loadResources("pets", (key, { rarity, tags }) => {
+			const id = Number(key);
+			return [id, { name: names.pets[`${id}_male`], rarity, tags: tags ?? [] }];
+		}),
+		materials: loadResources("materials", (id, { type, rarity }) => [id, { name: names.materials[id], type, rarity }]),
+		eventTraces: loadEventTraces(work),
+		weaponTags: new Set(jsonFiles(join(RESOURCES, "weapons")).flatMap(file => readJson(file).tags ?? [])),
+		eventBadges: loadEventBadges(),
+		monsters: new Set(jsonFiles(join(RESOURCES, "monsters")).map(file => basename(file, ".json")))
+	};
 }
 
 /**
  * Run the checks of an event
  * @param {any} inp workshop input
  * @param {any} out writer output
- * @param {{pets: Map<number, {rarity: number}>, materials: Map<string, unknown>, eventTraces: Map<number, Set<string>>}} game
+ * @param {ReturnType<typeof loadGame>} game
  * @returns {{errors: string[], warnings: string[], total: number, conditional: number}}
  */
 function validate(inp, out, game) {
@@ -111,9 +84,7 @@ function validate(inp, out, game) {
 	const origPossibilities = need(orig, "possibilities");
 	const report = { errors: [], warnings: [] };
 	checkTexts(report, out, orig);
-	const counts = checkData(report, inp, out, {
-		...game, weaponTags: loadWeaponTags(), eventBadges: loadEventBadges(), monsters: loadMonsters()
-	});
+	const counts = checkData(report, inp, out, game);
 	checkConsistency(report, out, game.pets);
 	checkDraftIdeas(report, inp, out, game.pets);
 	checkCharacterPlaces(report, out);
@@ -165,7 +136,7 @@ function main(argv) {
 	const out = readJson(join(work, "out", `${eventId}.json`));
 	const {
 		errors, warnings, total, conditional
-	} = validate(inp, out, { pets: loadPets(), materials: loadMaterials(), eventTraces: loadEventTraces(work) });
+	} = validate(inp, out, loadGame(work));
 	console.log(`${total} outcomes, ${conditional} conditional`);
 	console.log([errors.length > 0 ? "ERRORS:" : "OK, no error", ...errors].join("\n  "));
 	console.log([warnings.length > 0 ? "WARNINGS:" : "no warning", ...warnings].join("\n  "));

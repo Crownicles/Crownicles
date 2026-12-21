@@ -96,29 +96,24 @@ function addHomeSection(container: ContainerBuilder, data: ReactionCollectorCity
 	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
 
 	if (data.home.owned) {
-		const isApartment = Boolean(data.home.owned.isApartment);
+		const labels = data.home.owned.isApartment
+			? {
+				title: "commands:report.city.homes.goToOwnedApartment",
+				description: "commands:report.city.homes.goToOwnedApartmentDescription",
+				button: "commands:report.city.buttons.goToApartment"
+			}
+			: {
+				title: "commands:report.city.homes.goToOwnedHome",
+				description: "commands:report.city.homes.goToOwnedHomeDescription",
+				button: "commands:report.city.buttons.goHome"
+			};
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.city.home[data.home.owned.level],
-			title: i18n.t(
-				isApartment
-					? "commands:report.city.homes.goToOwnedApartment"
-					: "commands:report.city.homes.goToOwnedHome",
-				{ lng }
-			),
-			description: i18n.t(
-				isApartment
-					? "commands:report.city.homes.goToOwnedApartmentDescription"
-					: "commands:report.city.homes.goToOwnedHomeDescription",
-				{ lng }
-			),
+			title: i18n.t(labels.title, { lng }),
+			description: i18n.t(labels.description, { lng }),
 			customId: HomeMenuIds.HOME_MENU,
-			buttonLabel: i18n.t(
-				isApartment
-					? "commands:report.city.buttons.goToApartment"
-					: "commands:report.city.buttons.goHome",
-				{ lng }
-			),
+			buttonLabel: i18n.t(labels.button, { lng }),
 			buttonStyle: ReportCityButtonStyles.NAVIGATE
 		});
 	}

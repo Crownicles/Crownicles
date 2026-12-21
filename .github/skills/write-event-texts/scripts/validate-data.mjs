@@ -1,6 +1,7 @@
 import { entriesOf, isObject, keysOf } from "./common.mjs";
 import { byCodePoint, difference, get, getOrEmpty, need, pyEqual, pyInt, pyRepr, pyStr } from "./python.mjs";
 import { checkCoverage, checkMonotony } from "./coverage.mjs";
+import { introVariantKeys, isPositiveInteger } from "./validate-fields.mjs";
 import { checkOutcome, checkOutcomeFight, isConditional } from "./validate-outcomes.mjs";
 import { checkOutcomeTimeGain, checkArrivalNarration } from "./validate-travel.mjs";
 import { checkTierVariety, checkOrdinaryFoes, checkAmplitude } from "./validate-difficulty.mjs";
@@ -111,7 +112,7 @@ function checkPossibilityCondition(report, name, condition) {
 	if (!Object.hasOwn(condition, "level")) {
 		return;
 	}
-	if (!Number.isInteger(condition.level) || condition.level <= 0) {
+	if (!isPositiveInteger(condition.level)) {
 		report.errors.push(`${name}.condition.level must be a positive integer`);
 	}
 }
@@ -135,8 +136,7 @@ export function checkData(report, inp, out, game) {
 	};
 	const places = placesOf(inp);
 	const counts = { total: 0, conditional: 0 };
-	const leftVariants = new Set(entriesOf(dp).flatMap(([, possibility]) => entriesOf(get(possibility, "outcomes", {})).map(([, x]) => get(x, "introVariant")))
-		.filter(variant => typeof variant === "string"));
+	const leftVariants = introVariantKeys(dp);
 	for (const [name, possibility] of entriesOf(dp)) {
 		const outs = get(possibility, "outcomes", {});
 		const texts = get(tp, name, {});

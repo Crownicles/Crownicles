@@ -148,31 +148,36 @@ export function formatSleepRecovery(recovery: Pick<PlayerAlterationEndedPacket, 
 	]);
 }
 
+function formatAlterationEnd(packet: PlayerAlterationEndedPacket, lng: Language): string {
+	const description = END_CAUSES_WITH_OWN_DESCRIPTION.has(packet.cause)
+		? i18n.t(`models:alterations.ended.causeDescriptions.${packet.cause}`, { lng })
+		: i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
+	const cause = TOLD_END_CAUSES.has(packet.cause) ? i18n.t(`models:alterations.ended.causes.${packet.cause}`, { lng }) : null;
+	const healingRestored = !packet.remainingAffectionId && Effect.getById(packet.alterationId)?.effects.healingMultiplier;
+	return [
+		description,
+		cause,
+		healingRestored && i18n.t("commands:report.status.healingRestored", { lng })
+	].filter(Boolean).join(" ");
+}
+
 /**
  * The message telling the end of an alteration, with what remains and the health it gave back
  * @param packet
  * @param lng
  */
 export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPacket, lng: Language): string {
+	const effects = packet.remainingEffects && formatEffects(packet.remainingEffects, lng);
 	if (packet.cause === ALTERATION_END_CAUSES.COOKED_REMEDY && packet.remainingAffectionId) {
 		return StringUtils.joinLines([
 			i18n.t("models:alterations.sheet.partialCure", {
 				lng, affectionId: packet.remainingAffectionId
 			}),
-			packet.remainingEffects && formatEffects(packet.remainingEffects, lng)
+			effects
 		]);
 	}
-	const description = END_CAUSES_WITH_OWN_DESCRIPTION.has(packet.cause)
-		? i18n.t(`models:alterations.ended.causeDescriptions.${packet.cause}`, { lng })
-		: i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
-	const cause = TOLD_END_CAUSES.has(packet.cause) ? i18n.t(`models:alterations.ended.causes.${packet.cause}`, { lng }) : null;
-	const healingRestored = !packet.remainingAffectionId && Effect.getById(packet.alterationId)?.effects.healingMultiplier;
 	return StringUtils.joinLines([
-		[
-			description,
-			cause,
-			healingRestored && i18n.t("commands:report.status.healingRestored", { lng })
-		].filter(Boolean).join(" "),
+		formatAlterationEnd(packet, lng),
 		formatSleepRecovery(packet, lng),
 		packet.remainingAffectionId
 			? i18n.t("models:alterations.ended.remainingAffection", {
@@ -180,7 +185,7 @@ export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPac
 				affectionId: packet.remainingAffectionId
 			})
 			: null,
-		packet.remainingEffects && formatEffects(packet.remainingEffects, lng)
+		effects
 	]);
 }
 

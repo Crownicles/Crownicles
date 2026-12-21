@@ -1,5 +1,6 @@
 import { isObject, keysOf } from "./common.mjs";
 import { difference, get, pyRepr, pyStr } from "./python.mjs";
+import { isPositiveInteger } from "./validate-fields.mjs";
 import { checkTraceReferences } from "./validate-variants.mjs";
 
 /** @typedef {import("./texts.mjs").Report} Report */
@@ -36,6 +37,13 @@ function isNonEmptyList(value) {
 	return Array.isArray(value) && value.length > 0;
 }
 
+function checkFilterKeys(report, message, filter, allowed) {
+	const unknown = difference(keysOf(filter), allowed);
+	if (unknown.size > 0) {
+		report.errors.push(`${message} ${pyRepr(unknown)}`);
+	}
+}
+
 /**
  * Check the enchantment requirement: known filters, slot, types and kinds
  * @param {Report} report
@@ -43,10 +51,7 @@ function isNonEmptyList(value) {
  * @param {object} enchantment
  */
 function checkEnchantmentRequirement(report, path, enchantment) {
-	const unknown = difference(keysOf(enchantment), ENCHANT_FILTERS);
-	if (unknown.size > 0) {
-		report.errors.push(`${path}: unknown enchantment filter ${pyRepr(unknown)}`);
-	}
+	checkFilterKeys(report, `${path}: unknown enchantment filter`, enchantment, ENCHANT_FILTERS);
 	if (![null, "weapon", "armor"].includes(get(enchantment, "slot"))) {
 		report.errors.push(`${path}: enchantment slot must be weapon or armor`);
 	}
@@ -58,6 +63,15 @@ function checkEnchantmentRequirement(report, path, enchantment) {
 	}
 }
 
+function checkRequirementKeys(report, path, req) {
+	for (const key of difference(keysOf(req), REQ_KEYS)) {
+		report.errors.push(`${path}: unknown requirement ${key}`);
+	}
+	if (Object.hasOwn(req, "hasPet") && typeof req.hasPet !== "boolean") {
+		report.errors.push(`${path}: hasPet must be true or false`);
+	}
+}
+
 /**
  * Check the shape of the requirements: known keys, valid ranges and non-empty lists
  * @param {Report} report
@@ -65,17 +79,31 @@ function checkEnchantmentRequirement(report, path, enchantment) {
  * @param {object} req
  */
 export function checkRequirementShapes(report, path, req) {
-	for (const key of difference(keysOf(req), REQ_KEYS)) {
-		report.errors.push(`${path}: unknown requirement ${key}`);
-	}
-	if (Object.hasOwn(req, "hasPet") && typeof req.hasPet !== "boolean") {
-		report.errors.push(`${path}: hasPet must be true or false`);
-	}
+	checkRequirementKeys(report, path, req);
 	for (const key of REQ_RANGES.filter(rangeKey => get(req, rangeKey) !== null && isBadRange(req[rangeKey]))) {
 		report.errors.push(`${path}: bad range for ${key}`);
 	}
 	for (const key of REQ_LISTS.filter(listKey => Object.hasOwn(req, listKey) && !isNonEmptyList(req[listKey]))) {
 		report.errors.push(`${path}: ${key} must be a non-empty list`);
+	}
+}
+
+function checkRequirementIds(report, path, req, game) {
+	const isUnknownPet = petId => !game.pets.has(typeof petId === "boolean" ? Number(petId) : petId);
+	for (const petId of [...get(req, "validPetTypeIds", []), ...get(req, "excludedPetTypeIds", [])].filter(isUnknownPet)) {
+		report.errors.push(`${path}: unknown pet ${pyStr(petId)}`);
+	}
+	for (const badge of get(req, "badges", []).filter(eventBadge => !game.eventBadges.has(eventBadge))) {
+		report.errors.push(`${path}: ${pyStr(badge)} is not an event outcome badge (EVENT_OUTCOME_BADGES)`);
+	}
+}
+
+function checkRequirementTags(report, path, req, game) {
+	const petTags = new Set([...game.pets.values()].flatMap(pet => pet.tags));
+	for (const [source, tags] of [["weapon", game.weaponTags], ["pet", petTags]]) {
+		for (const tag of get(req, `${source}Tags`, []).filter(tag => !tags.has(tag))) {
+			report.errors.push(`${path}: no ${source} has the tag ${pyStr(tag)}`);
+		}
 	}
 }
 
@@ -87,20 +115,8 @@ export function checkRequirementShapes(report, path, req) {
  * @param {{pets: Map<number, {tags: string[]}>, materials: Map<string, unknown>}} game
  */
 export function checkRequirementReferences(report, path, req, game) {
-	const isUnknownPet = petId => !game.pets.has(typeof petId === "boolean" ? Number(petId) : petId);
-	for (const petId of [...get(req, "validPetTypeIds", []), ...get(req, "excludedPetTypeIds", [])].filter(isUnknownPet)) {
-		report.errors.push(`${path}: unknown pet ${pyStr(petId)}`);
-	}
-	for (const badge of get(req, "badges", []).filter(eventBadge => !game.eventBadges.has(eventBadge))) {
-		report.errors.push(`${path}: ${pyStr(badge)} is not an event outcome badge (EVENT_OUTCOME_BADGES)`);
-	}
-	for (const tag of get(req, "weaponTags", []).filter(weaponTag => !game.weaponTags.has(weaponTag))) {
-		report.errors.push(`${path}: no weapon has the tag ${pyStr(tag)}`);
-	}
-	const carriedTags = new Set([...game.pets.values()].flatMap(pet => pet.tags));
-	for (const tag of get(req, "petTags", []).filter(petTag => !carriedTags.has(petTag))) {
-		report.errors.push(`${path}: no pet has the tag ${pyStr(tag)}`);
-	}
+	checkRequirementIds(report, path, req, game);
+	checkRequirementTags(report, path, req, game);
 	const materialFilter = get(req, "materials");
 	if (materialFilter !== null) {
 		checkMaterialFilter(report, `${path}.requirements.materials`, materialFilter, game.materials);
@@ -123,10 +139,7 @@ const MATERIAL_TYPES = new Set(["metal", "alloy", "nature", "spiritual", "magic"
  * @param {Map<string, unknown>} materials
  */
 function checkMaterialFilter(report, path, filter, materials) {
-	const unknown = difference(keysOf(filter), MATERIAL_FILTERS);
-	if (unknown.size > 0) {
-		report.errors.push(`${path}: unknown filter ${pyRepr(unknown)}`);
-	}
+	checkFilterKeys(report, `${path}: unknown filter`, filter, MATERIAL_FILTERS);
 	if (Object.hasOwn(filter, "type") && !MATERIAL_TYPES.has(filter.type)) {
 		report.errors.push(`${path}: unknown material type ${pyStr(filter.type)}`);
 	}
@@ -141,10 +154,7 @@ function checkMaterialFilter(report, path, filter, materials) {
  * @returns {boolean}
  */
 function isPositiveQuantity(quantity) {
-	if (quantity === true) {
-		return true;
-	}
-	return Number.isInteger(quantity) && quantity > 0;
+	return quantity === true || isPositiveInteger(quantity);
 }
 
 /**
@@ -155,12 +165,14 @@ function isPositiveQuantity(quantity) {
  * @param {Map<string, unknown>} materials
  */
 export function checkOutcomeMaterials(report, path, x, materials) {
-	for (const field of ["consumeMaterials", "giveMaterials"].filter(key => Object.hasOwn(x, key))) {
-		// Only consumeMaterials may list several filters (wood and metal, for instance)
-		const filters = field === "consumeMaterials" && Array.isArray(x[field]) ? x[field] : [x[field]];
-		for (const filter of filters) {
-			checkMaterialTransfer(report, `${path}.${field}`, filter, materials);
+	// Only consumeMaterials may list several filters (wood and metal, for instance)
+	if (Object.hasOwn(x, "consumeMaterials")) {
+		for (const filter of [x.consumeMaterials].flat()) {
+			checkMaterialTransfer(report, `${path}.consumeMaterials`, filter, materials);
 		}
+	}
+	if (Object.hasOwn(x, "giveMaterials")) {
+		checkMaterialTransfer(report, `${path}.giveMaterials`, x.giveMaterials, materials);
 	}
 }
 

@@ -28,9 +28,7 @@ import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/eve
 import {
 	buildAlterationEndedDescription, formatAffectionNotice, formatHealthShare
 } from "../../utils/AlterationDisplayUtils";
-import {
-	collectRemedies, remediesRow
-} from "../../utils/AffectionDetails";
+import { sendWithRemedies } from "../../utils/AffectionDetails";
 import { PlayerLeavePveIslandPacket } from "../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "../../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "../../../../Lib/src/packets/events/PlayerReceivePetPacket";
@@ -192,13 +190,9 @@ async function sendAlterationNotification(context: PacketContext, keycloakId: st
 	}
 
 	const sheet = keycloakId === context.keycloakId ? notification.sheet : undefined;
-	const message = await interaction.channel.send({
-		embeds: [embed.setDescription(notification.buildDescription(lng))],
-		...sheet ? { components: [remediesRow(lng)] } : {}
-	});
-	if (message && sheet) {
-		collectRemedies(message, sheet, interaction.user.id, lng);
-	}
+	await sendWithRemedies(interaction, sheet, {
+		embeds: [embed.setDescription(notification.buildDescription(lng))]
+	}, options => interaction.channel.send(options));
 }
 
 const QUEST_UPDATE_KINDS = {

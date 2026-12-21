@@ -7,6 +7,9 @@ import { Language } from "../../../Lib/src/Language";
 import { CrowniclesLogger } from "../../../Lib/src/logs/CrowniclesLogger";
 import { AffectionSheet } from "../../../Lib/src/types/AffectionSheet";
 import { CrowniclesEmbed } from "../messages/CrowniclesEmbed";
+import type {
+	CrowniclesInteraction, CrowniclesResponseOptions
+} from "../messages/CrowniclesInteraction";
 import i18n from "../translations/i18n";
 import { formatAffectionSheet } from "./AlterationDisplayUtils";
 import { sendInteractionNotForYou } from "./ErrorUtils";
@@ -37,6 +40,24 @@ export async function showRemedies(click: ButtonInteraction, sheet: AffectionShe
 
 export function remediesRow(lng: Language): ActionRowBuilder<ButtonBuilder> {
 	return new ActionRowBuilder<ButtonBuilder>().addComponents(createRemediesButton(lng));
+}
+
+type AffectionMessage = Pick<CrowniclesResponseOptions, "content" | "embeds" | "components">;
+
+export async function sendWithRemedies(
+	interaction: CrowniclesInteraction,
+	sheet: AffectionSheet | undefined,
+	options: AffectionMessage,
+	send: (options: AffectionMessage) => Promise<Message | null>
+): Promise<void> {
+	const lng = interaction.userLanguage;
+	const message = await send({
+		...options,
+		...sheet ? { components: [remediesRow(lng)] } : {}
+	});
+	if (message && sheet) {
+		collectRemedies(message, sheet, interaction.user.id, lng);
+	}
 }
 
 /** Only for messages whose sole action is to inspect the remedies. */
