@@ -152,6 +152,62 @@ describe("/notifications screen", () => {
 		expect(click.messages.map(message => message.method)).toEqual(["editReply"]);
 	});
 
+	/**
+	 * Keep every save pending until the test releases it
+	 */
+	function holdSaves(configuration: NotificationsConfiguration): (() => void)[] {
+		const releases: (() => void)[] = [];
+		vi.spyOn(configuration, "save").mockImplementation(() => new Promise(resolveSave => {
+			releases.push(() => resolveSave(configuration));
+		}));
+		return releases;
+	}
+
+	const nextTick = (): Promise<void> => new Promise(resolveTick => setTimeout(resolveTick, 0));
+
+	it("processes overlapping clicks one after the other", async () => {
+		const configuration = newConfiguration();
+		NotificationsTypes.setAllEnabled(configuration, true);
+		const command = await openNotifications(configuration);
+		const releases = holdSaves(configuration);
+		const first = fakeClick(command.interaction.user, "type:energy");
+		const second = fakeClick(command.interaction.user, "type:report");
+
+		await clickOn(command.interaction.collectors[0], first);
+		await clickOn(command.interaction.collectors[0], second);
+
+		// The second click is acknowledged but does not reload the settings while the first one saves them
+		expect(second.deferred).toBe(true);
+		expect(configuration.reload).toHaveBeenCalledOnce();
+
+		releases[0]();
+		await nextTick();
+		expect(configuration.reload).toHaveBeenCalledTimes(2);
+		releases[1]();
+		await nextTick();
+
+		expect(labelOf(lastMessage(second), "type:energy")).toBe("Ce salon");
+		expect(labelOf(lastMessage(second), "type:report")).toBe("Ce salon");
+	});
+
+	it("leaves the buttons disabled when the collector ends during a save", async () => {
+		const configuration = newConfiguration();
+		const command = await openNotifications(configuration);
+		const releases = holdSaves(configuration);
+		const click = fakeClick(command.interaction.user, "toggleAll");
+
+		await clickOn(command.interaction.collectors[0], click);
+		command.interaction.collectors[0].stop();
+		releases[0]();
+		await nextTick();
+
+		const messages = [click.messages.at(-1), command.interaction.messages.at(-1)] as RenderedMessage[];
+		for (const message of messages) {
+			expect(componentsOf(message).every(component => component.disabled)).toBe(true);
+		}
+		expect(command.interaction.messages.at(-1)?.method).toBe("message.edit");
+	});
+
 	it("also writes a type that another message enabled after this one was loaded", async () => {
 		const configuration = newConfiguration();
 		NotificationsTypes.setAllEnabled(configuration, true);
