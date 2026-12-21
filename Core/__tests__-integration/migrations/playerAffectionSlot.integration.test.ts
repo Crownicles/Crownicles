@@ -1,8 +1,8 @@
 import {
 	afterAll, beforeAll, describe, expect, it
 } from "vitest";
-import type {
-	ModelStatic, QueryInterface
+import {
+	DataTypes, ModelStatic, QueryInterface
 } from "sequelize";
 import {
 	CoreTestEnvironment, loadProductionModule, setupCoreForTests
@@ -112,5 +112,62 @@ describe("migration 092: the affections of the players move to their own slot", 
 		expect(occupied.effectId).toBe(Effect.OCCUPIED.id);
 		expect(occupied.effectEndDate.valueOf()).toBe(now + 30 * MINUTE_MS);
 		expect(occupied.affectionId).toBe(Effect.NO_EFFECT.id);
+	});
+
+	it("can be run again after stopping between two columns", async () => {
+		await migration.down({ context: queryInterface });
+		await queryInterface.addColumn("players", "affectionId", {
+			type: DataTypes.STRING(32), // eslint-disable-line new-cap
+			allowNull: false,
+			defaultValue: Effect.NO_EFFECT.id
+		});
+
+		await migration.up({ context: queryInterface });
+
+		expect(Object.keys(await queryInterface.describeTable("players"))).toEqual(expect.arrayContaining([
+			"affectionId",
+			"affectionStartDate",
+			"affectionEndDate",
+			"affectionLastsUntilTrigger",
+			"affectionHealthLost",
+			"affectionInheritedFrom"
+		]));
+	});
+
+	it("moves no player when one of them cannot be moved, then moves them all when run again", async () => {
+		const now = Math.floor(Date.now() / 1000) * 1000;
+		const [first, second] = await Promise.all(["migration-first", "migration-second"].map(keycloakId => Player.create({
+			keycloakId,
+			effectId: Effect.HURT.id,
+			effectDuration: 300,
+			effectEndDate: new Date(now + HOUR_MS),
+			startTravelDate: new Date(now - 5 * HOUR_MS)
+		})));
+		await migration.down({ context: queryInterface });
+		const sequelize = env.crownicles.gameDatabase.sequelize;
+		await sequelize.query(`
+			CREATE TRIGGER refuseSecondMove BEFORE UPDATE ON players FOR EACH ROW
+			BEGIN
+				IF OLD.id = ${second.id} THEN
+					SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused move';
+				END IF;
+			END
+		`);
+
+		try {
+			await expect(migration.up({ context: queryInterface })).rejects.toThrow("refused move");
+		}
+		finally {
+			await sequelize.query("DROP TRIGGER refuseSecondMove");
+		}
+		await first.reload();
+		expect(first.effectId).toBe(Effect.HURT.id);
+		expect(first.affectionId).toBe(Effect.NO_EFFECT.id);
+
+		await migration.up({ context: queryInterface });
+
+		await first.reload();
+		await second.reload();
+		expect([first.affectionId, second.affectionId]).toEqual([Effect.HURT.id, Effect.HURT.id]);
 	});
 });

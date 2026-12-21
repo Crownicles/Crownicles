@@ -1,5 +1,5 @@
 import {
-	DataTypes, QueryInterface, QueryTypes
+	DataTypes, QueryInterface, QueryTypes, Transaction
 } from "sequelize";
 
 /*
@@ -118,43 +118,55 @@ export function computeAffectionMove(row: AlteredPlayerRow, now: number): Player
 	};
 }
 
-async function addAffectionColumns(context: QueryInterface): Promise<void> {
-	await context.addColumn("players", "affectionId", {
+const AFFECTION_COLUMNS = {
+	affectionId: {
 		type: DataTypes.STRING(32), // eslint-disable-line new-cap
 		allowNull: false,
 		defaultValue: NO_ALTERATION_ID
-	});
-	await context.addColumn("players", "affectionStartDate", {
+	},
+	affectionStartDate: {
 		type: DataTypes.DATE,
 		allowNull: true,
 		defaultValue: null
-	});
-	await context.addColumn("players", "affectionEndDate", {
+	},
+	affectionEndDate: {
 		type: DataTypes.DATE,
 		allowNull: true,
 		defaultValue: null
-	});
-	await context.addColumn("players", "affectionLastsUntilTrigger", {
+	},
+	affectionLastsUntilTrigger: {
 		type: DataTypes.BOOLEAN,
 		allowNull: false,
 		defaultValue: false
-	});
-	await context.addColumn("players", "affectionHealthLost", {
+	},
+	affectionHealthLost: {
 		type: DataTypes.INTEGER,
 		allowNull: false,
 		defaultValue: 0
-	});
-	await context.addColumn("players", "affectionInheritedFrom", {
+	},
+	affectionInheritedFrom: {
 		type: DataTypes.STRING(128), // eslint-disable-line new-cap
 		allowNull: true,
 		defaultValue: null
-	});
+	}
+};
+
+/**
+ * A column is committed as soon as it is added: a migration stopped halfway only adds the missing ones when run again
+ */
+async function addAffectionColumns(context: QueryInterface): Promise<void> {
+	const existingColumns = await context.describeTable("players");
+	for (const [name, definition] of Object.entries(AFFECTION_COLUMNS)) {
+		if (!(name in existingColumns)) {
+			await context.addColumn("players", name, definition);
+		}
+	}
 }
 
 /**
  * Move the affections of the `effectId` column to the new affection slot, with their remaining time
  */
-async function moveAffectionsToTheirSlot(context: QueryInterface): Promise<void> {
+async function moveAffectionsToTheirSlot(context: QueryInterface, transaction: Transaction): Promise<void> {
 	/*
 	 * The dates are read and written as milliseconds since the epoch, computed by the database in its own time zone: raw
 	 * dates would be read and written in the time zone of the process
@@ -172,7 +184,8 @@ async function moveAffectionsToTheirSlot(context: QueryInterface): Promise<void>
 			affectionIds: AFFECTION_IDS,
 			epoch: EPOCH
 		},
-		type: QueryTypes.SELECT
+		type: QueryTypes.SELECT,
+		transaction
 	});
 	const now = Date.now();
 	for (const timestamps of rows) {
@@ -191,6 +204,7 @@ async function moveAffectionsToTheirSlot(context: QueryInterface): Promise<void>
 			    affectionEndDate = :epoch + INTERVAL :affectionEndTime * 1000 MICROSECOND
 			WHERE id = :id
 		`, {
+			transaction,
 			replacements: {
 				id: row.id,
 				epoch: EPOCH,
@@ -208,14 +222,13 @@ async function moveAffectionsToTheirSlot(context: QueryInterface): Promise<void>
 
 export async function up({ context }: { context: QueryInterface }): Promise<void> {
 	await addAffectionColumns(context);
-	await moveAffectionsToTheirSlot(context);
+
+	// All players or none: a player is moved from the dates they had before the migration
+	await context.sequelize.transaction(transaction => moveAffectionsToTheirSlot(context, transaction));
 }
 
 export async function down({ context }: { context: QueryInterface }): Promise<void> {
-	await context.removeColumn("players", "affectionInheritedFrom");
-	await context.removeColumn("players", "affectionHealthLost");
-	await context.removeColumn("players", "affectionLastsUntilTrigger");
-	await context.removeColumn("players", "affectionEndDate");
-	await context.removeColumn("players", "affectionStartDate");
-	await context.removeColumn("players", "affectionId");
+	for (const name of Object.keys(AFFECTION_COLUMNS).reverse()) {
+		await context.removeColumn("players", name);
+	}
 }
