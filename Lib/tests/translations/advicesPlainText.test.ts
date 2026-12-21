@@ -3,8 +3,9 @@ import {
 } from "vitest";
 import { readFileSync } from "fs";
 import { join } from "path";
+import { LANG_DIR } from "./langDirectory";
 
-const ADVICES_PATH = join(__dirname, "..", "..", "..", "Lang", "fr", "advices.json");
+const ADVICES_PATH = join(LANG_DIR, "fr", "advices.json");
 
 // Advices are also posted raw by the daily advice webhook, which only rewrites `{command:...}`.
 const UNSUPPORTED_PLACEHOLDER = /\{emote:|\$t\(|\{\{/u;

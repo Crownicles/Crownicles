@@ -2,6 +2,7 @@ import { Effect } from "../src/types/Effect";
 import { describe, it, expect } from "vitest";
 import fs from "fs";
 import path from "path";
+import { LANG_DIR } from "./translations/langDirectory";
 import { CrowniclesIcons } from "../src/CrowniclesIcons";
 import {
 	ALTERATION_REMEDIES, ALTERATION_SLOTS, COOKED_REMEDIES
@@ -13,7 +14,7 @@ const locales = ["fr"];
 describe("Effect entries validation", () => {
   it("should have self and other entries for each effect in error.json for all locales", () => {
     for (const locale of locales) {
-      const errorPath = path.resolve(import.meta.dirname, `../../Lang/${locale}/error.json`);
+      const errorPath = path.join(LANG_DIR, locale, "error.json");
       const errorData = JSON.parse(fs.readFileSync(errorPath, "utf8"));
       const missing: string[] = [];
       for (const effect of effects) {
@@ -35,8 +36,7 @@ describe("Effect entries validation", () => {
 
   it("should have an entry for each effect in smallEvents.json interactOtherPlayers for all locales", () => {
     for (const locale of locales) {
-      const sePath = path.resolve(import.meta.dirname, `../../Lang/${locale}/smallEvents.json`);
-      if (!fs.existsSync(sePath)) continue;
+      const sePath = path.join(LANG_DIR, locale, "smallEvents.json");
       const seData = JSON.parse(fs.readFileSync(sePath, "utf8"));
       const missing: string[] = [];
       for (const effect of effects) {
@@ -67,7 +67,7 @@ describe("Effect entries validation", () => {
 });
 
 describe("Alteration texts", () => {
-  const models = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../Lang/fr/models.json"), "utf8"));
+  const models = JSON.parse(fs.readFileSync(path.join(LANG_DIR, "fr", "models.json"), "utf8"));
   const alterations = effects.filter(effect => effect.isActivity() || effect.isAffection());
 
   it("names every activity and every affection", () => {
@@ -81,7 +81,7 @@ describe("Alteration texts", () => {
   });
 
   it("tells in the history of the fights the starting state of every affection having one, set or avoided by the weapon", () => {
-    const commands = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../Lang/fr/commands.json"), "utf8"));
+    const commands = JSON.parse(fs.readFileSync(path.join(LANG_DIR, "fr", "commands.json"), "utf8"));
     const texts = commands.fight.actions.affectionStartingState;
     const withStartingState = alterations.filter(effect => effect.effects.fight?.startingAlteration);
     expect(withStartingState.filter(effect => !texts.set[effect.id]).map(effect => effect.id)).toEqual([]);

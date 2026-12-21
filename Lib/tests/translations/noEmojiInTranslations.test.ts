@@ -2,8 +2,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFile, readdir } from "fs/promises";
 import { join } from "path";
 import { existsSync } from "fs";
-
-const LANG_DIR = join(__dirname, "..", "..", "..", "Lang");
+import { LANG_DIR } from "./langDirectory";
 
 let allEmojis: Set<string>;
 
