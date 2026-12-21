@@ -34,6 +34,10 @@ import {
 	formatAffectionHeadline, formatAffectionSheet
 } from "../../../../utils/AlterationDisplayUtils";
 
+export function hasCityCare(data: ReactionCollectorCityData): boolean {
+	return Boolean(data.affectionSheet || data.doctorPrice);
+}
+
 /**
  * Whether a remedy of the affection waits at the inn of this city, so that « Se soigner » leads there
  */
@@ -178,10 +182,9 @@ export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
  * @param lng
  */
 export function addAffectionSection(container: ContainerBuilder, data: ReactionCollectorCityData, lng: Language): void {
-	if (!data.affectionSheet && !data.doctorPrice) {
+	if (!hasCityCare(data)) {
 		return;
 	}
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
 	addCitySection({
 		container,
 		emote: CrowniclesIcons.affectionSheet.heal,

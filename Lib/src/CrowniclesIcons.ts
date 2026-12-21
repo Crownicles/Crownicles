@@ -3387,6 +3387,8 @@ export const CrowniclesIcons: {
 			tanner: "🧳",
 			herbalist: "🌿",
 			lumberjack: "🪵",
+			veterinarian: "🐾",
+			materialMerchant: "🧱",
 			apothecary: "⚗️"
 		},
 		home: {

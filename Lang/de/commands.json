@@ -914,8 +914,8 @@
         "goToInn": "Zum Gasthaus"
       },
       "placeholder": "Wählen Sie etwas, das Sie tun wollen",
-      "title": "{{pseudo}}Sie sind in der Stadt!",
-      "description": "{emote:commands.report} Ihr seid in **{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name)** angekommen.\n\nDie gepflasterten Straßen rund um euch sind voller Leben: Händler, Abenteurer und Handwerker gehen ihren Geschäften nach. Es stehen euch zahlreiche Dienstleistungen zur Verfügung, doch die Straße wartet auf niemanden.",
+      "title": "{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name) · {{pseudo}}",
+      "description": "{emote:unitValues.health} Leben **{{health, number}}** / {{maxHealth, number}} · {emote:unitValues.energy} Energie **{{energy, number}}** / {{maxEnergy, number}}",
       "minimumStayScore_one": "{emote:unitValues.score} Ihr Aufenthalt in der Stadt bringt Ihnen bei Ihrer Abreise mindestens **{{count, number}}** Punkte ein.",
       "minimumStayScore_other": "{emote:unitValues.score} Ihr Aufenthalt in der Stadt bringt Ihnen bei Ihrer Abreise mindestens **{{count, number}}** Punkte ein.",
       "buttons": {
@@ -937,7 +937,6 @@
         "meetScrapDealer": "Gorim kennenlernen",
         "recycle": "Recyceln",
         "talkToEnchanter": "Mit ihm sprechen",
-        "browseShop": "Den Stall untersuchen",
         "sitDown": "Sich an einen Tisch setzen",
         "visitDomain": "Besuchen Sie die Domain",
         "seeGuildNotary": "Den Notar konsultieren",
@@ -951,7 +950,8 @@
       "stayTitle": "{{pseudo}}Sie befinden sich in der Stadt",
       "stayDescription": "Verwenden Sie den Befehl {command:report}, um die in der Stadt verfügbaren Dienste zu nutzen oder Ihr Abenteuer fortzusetzen.",
       "stayInCityChoice": "{emote:mapTypes.ci} In die Stadt hineinfahren",
-      "shopEmptyDescription": "Derzeit werden keine Dienstleistungen angeboten.",
+      "shopLine": "{{emote}} **{{label}}** · {{description}}",
+      "shopEmptyDescription": "Zurzeit nicht verfügbar.",
       "equipmentChangedTitle": "{{pseudo}}, die Ausrüstung hat sich geändert!",
       "equipmentChangedDescription": "Die ausgewählte Ausrüstung ist an dieser Stelle im Inventar nicht mehr dieselbe: Sie wurde seit dem Öffnen des Menüs verschoben. Es wurden keine Gegenstände ausgegeben, und das Menü wurde mit deinem aktuellen Inventar aktualisiert.",
       "offerChanged": "Dieses Angebot ist nicht mehr gültig: Die Lage hat sich seit dem Öffnen des Menüs geändert. Es wurde nichts ausgegeben.",
@@ -963,7 +963,7 @@
         },
         "inn": {
           "label": "Zum Hostel gehen $t(commands:report.city.inns.names.{{innId}})",
-          "description": "Ein verlockender Duft und lautes Gelächter dringen aus dem Lokal. Der perfekte Ort, um wieder zu Kräften zu kommen."
+          "description": "Mahlzeiten geben Energie, Zimmer heilen."
         },
         "stay": {
           "label": "In der Stadt bleiben",
@@ -971,7 +971,7 @@
         },
         "enchanter": {
           "label": "Zum Zauberer gehen",
-          "description": "Ein Reisender, dessen Hände von leuchtenden Verzauberungen umhüllt sind, zieht Ihre Aufmerksamkeit auf sich. Er behauptet, jede Waffe oder jedes Rüstungsteil verzaubern und deren Verzauberungen aufheben zu können, ohne dafür eine Gegenleistung zu verlangen."
+          "description": "Ausrüstung verzaubern oder eine Verzauberung kostenlos entfernen."
         },
         "blacksmith": {
           "label": "Zum Schmied gehen",
@@ -981,39 +981,43 @@
       "shops": {
         "royalMarket": {
           "label": "Königlicher Markt",
-          "description": "Der Privatladen des Schlosses ist voll von exklusiven Schätzen. Hier können Sie Edelsteine gegen Gold und seltene Gegenstände eintauschen. Ein Gelehrter mit scharfen Augen führt dort Buch über die Quests des Königreichs und kann eine Quest, die Ihnen nicht einfällt, gegen eine andere eintauschen, die Ihnen besser gefällt."
+          "description": "Edelsteine eintauschen oder eine Mission wechseln."
         },
         "generalShop": {
-          "label": "Allgemeine Boutique",
-          "description": "Eine bunte Auslage quillt über von glitzernden Tränken und einzigartigen Ausrüstungsgegenständen. Die Auswahl wechselt jeden Tag."
+          "label": "Gemischtwaren",
+          "description": "Den Trank des Tages entdecken."
         },
         "stockExchange": {
-          "label": "Die Börse",
-          "description": "Vor großen Kursanzeigetafeln, deren Zahlen ständig wechseln, sind Börsenmakler emsig bei der Arbeit. Dort kann man sich ein prestigeträchtiges Glücksabzeichen erwerben oder eine Marktstudie in Auftrag geben, die die Entwicklung der Staatsfinanzen und der Pflanzenpreise vorhersagt."
+          "label": "Börse",
+          "description": "Marktprognosen einsehen."
         },
         "tanner": {
-          "label": "Der Gerber",
-          "description": "Der Geruch von frisch gegerbtem Leder liegt in der Luft. Dieser Handwerker stellt Satteltaschen her, die Ihr Inventar erweitern."
+          "label": "Gerber",
+          "description": "Das Inventar erweitern."
         },
         "herbalist": {
-          "label": "Der Kräuterkundler",
-          "description": "Reihen von sorgfältig gezüchteten Pflanzen bestücken den duftenden Verkaufsstand. Die Auswahl wird jede Woche erneuert."
+          "label": "Kräuterhändler",
+          "description": "Die Pflanzen der Woche kaufen."
         },
         "lumberjack": {
-          "label": "Der Holzfäller",
-          "description": "Ein Koloss, der wie eine Eiche gebaut ist, stapelt Holzscheite vor seinem Stand. Sein Holz ist berühmt dafür, die Öfen zu befeuern."
+          "label": "Holzfäller",
+          "description": "Holz für den Herd kaufen."
         },
         "veterinarian": {
-          "label": "Der Tierarzt",
-          "description": "Ein fürsorglicher Heilpraktiker untersucht die Vertrauten und kann ihnen wieder Zuneigung geben, wenn sie diese vermissen."
+          "label": "Tierarzt",
+          "description": "Die Bindung zum Begleiter stärken."
         },
         "materialMerchant": {
-          "label": "Der Materialhändler",
-          "description": "Ein reisender Händler breitet Kisten mit Materialien aus, die er in allen Ecken des Königreichs gesammelt hat. Seine Lose sind vielfältig, aber der Inhalt bleibt eine Überraschung."
+          "label": "Materialhändler",
+          "description": "Ein Überraschungspaket kaufen."
         },
         "missionManager": {
           "label": "Der Questmeister",
           "description": "Ein Gelehrter mit durchdringendem Blick wälzt schwere, in Leder gebundene Aufzeichnungen. Er kennt jede Quest, die im Königreich läuft, und kann dir vorschlagen, eine Quest, die dir nicht einfällt, gegen eine andere, die dir besser gefällt, einzutauschen."
+        },
+        "apothecary": {
+          "label": "Apotheker",
+          "description": "Gebrauchsfertige Heilmittel kaufen."
         }
       },
       "inns": {
@@ -1135,7 +1139,7 @@
       },
       "blacksmith": {
         "menuLabel": "Zum Schmied gehen",
-        "menuDescription": "Aus der Schmiede ertönt das gleichmäßige Klopfen des Ambosses. Der Schmied kann eure Ausrüstung verstärken oder deren Verzauberungen von einem Gegenstand auf einen anderen übertragen.",
+        "menuDescription": "Ausrüstung verbessern oder eine Verzauberung übertragen.",
         "placeholder": "Wählen Sie einen Dienst",
         "title": "{{pseudo}}Sie treffen den Schmied",
         "upgradeLabel": "Ausrüstung verbessern",
@@ -1189,7 +1193,7 @@
       },
       "royalBlacksmith": {
         "menuLabel": "Den königlichen Schmied treffen",
-        "menuDescription": "Eine imposante Gestalt bearbeitet unter den Bannern der Burg glühendes Metall. Man munkelt, dass er der Einzige ist, der Stücke der Stufe 5 schmieden kann.",
+        "menuDescription": "Ausrüstung der Stufe 5 schmieden.",
         "enterButton": "Sich dem königlichen Schmied nähern",
         "title": "{{pseudo}}und dem königlichen Schmied gegenüber",
         "backToCity": "Zurück zum Schloss",
@@ -1218,7 +1222,7 @@
       },
       "bossArchivist": {
         "serviceTitle": "Wenden Sie sich an den Archivar der Inseln",
-        "serviceDescription": "Unter den Gewölben des Schlosses sammelt ein Archivar die Berichte der Abenteurer, die die gefürchtetsten Kreaturen der geheimnisvollen Inseln besiegt haben.",
+        "serviceDescription": "Rekorde der Kämpfe gegen Inselbosse ansehen.",
         "visit": "Archiv einsehen",
         "title": "{{pseudo}}, Inselarchiv",
         "introduction": "{emote:city.services.bossArchivist} In hohen Regalen befinden sich die Berichte über die Kämpfe gegen die Herrscher der Inseln. Der Archivar kann eure größten Heldentaten nachschlagen oder die Champions jeder Klasse der letzten Stufe miteinander vergleichen.",
@@ -1261,9 +1265,9 @@
           "settleButtonLabel": "Schulden begleichen ({{amount, number}})"
         },
         "goToOwnedHome": "Zu Ihrem Haus gehen",
-        "goToOwnedHomeDescription": "Hinter dieser Tür erwartet Sie eine Oase der Ruhe mit allen Annehmlichkeiten, die Sie brauchen, um sich auf Ihre nächsten Abenteuer vorzubereiten.",
+        "goToOwnedHomeDescription": "Zurück ins eigene Haus auf Stufe {{level}}.",
         "goToOwnedApartment": "Besuchen Sie Ihre Unterkunft",
-        "goToOwnedApartmentDescription": "Die Wohnung, in der Sie Ihre Rente beziehen, dient Ihnen als Fußnote in der Stadt. Sie können dort schlafen, Ihre Sachen aufbewahren und eine Mahlzeit zubereiten, als ob Sie zu Hause wären.",
+        "goToOwnedApartmentDescription": "Den Komfort des eigenen Hauses auch hier genießen.",
         "homeTitle": "{{pseudo}}Willkommen zu Hause!",
         "homeIntroduction": "{emote:city.home.1} Sie betreten Ihr Zuhause. Die Ruhe und Gelassenheit, die dieser Ort ausstrahlt, beruhigt Sie.",
         "apartmentTitle": "{{pseudo}}Sie betreten Ihr Haus",
@@ -1527,7 +1531,7 @@
       },
       "guildDomain": {
         "label": "Gildenbereich",
-        "description": "Die Banner von **{{guildName}}** wehen über den Umfassungsmauern des Anwesens. Dort herrscht reges Treiben.",
+        "description": "Das Anwesen der Gilde **{{guildName}}** besuchen.",
         "notaryLabel": "Gildennotar",
         "notaryDescription": "Ein Kleriker in einer dunklen Robe winkt Ihnen aus seinem Arbeitszimmer zu. Er verwaltet die Besitztitel der Gildengüter.",
         "menuTitle": "{{pseudo}}, Domäne von {{guildName}}",

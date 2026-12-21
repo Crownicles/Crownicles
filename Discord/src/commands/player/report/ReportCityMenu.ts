@@ -49,7 +49,9 @@ import {
 	getEnchanterDisenchantMenu, getEnchanterMenu
 } from "./cityMenu/EnchanterMenu";
 import { getManageHomeMenu } from "./cityMenu/NotaryMenu";
-import { getHealMenu } from "./cityMenu/HealMenu";
+import {
+	getHealMenu, hasCityCare
+} from "./cityMenu/HealMenu";
 import { getBossArchivistMenus } from "./cityMenu/BossArchivistMenu";
 import { registerCityMessageOwner } from "./CityMessageHandoff";
 
@@ -290,7 +292,7 @@ function buildCitySubMenus(params: HomeMenuParams): Map<string, CrowniclesNested
 	const menus = new Map<string, CrowniclesNestedMenu>();
 	const cityData = params.packet.data.data as ReactionCollectorCityData;
 
-	if (cityData.affectionSheet || cityData.doctorPrice) {
+	if (hasCityCare(cityData)) {
 		menus.set(ReportCityMenuIds.HEAL_MENU, getHealMenu(params));
 	}
 

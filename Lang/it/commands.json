@@ -914,8 +914,8 @@
         "goToInn": "Vai alla locanda"
       },
       "placeholder": "Scegliere qualcosa da fare",
-      "title": "{{pseudo}}sei in città!",
-      "description": "{emote:commands.report} Siete arrivati a **{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name)**.\n\nLe strade acciottolate si animano intorno a voi: mercanti, avventurieri e artigiani sono indaffarati nelle loro attività. Ci sono molti servizi a vostra disposizione, ma la strada non aspetta nessuno.",
+      "title": "{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name) · {{pseudo}}",
+      "description": "{emote:unitValues.health} Vita **{{health, number}}** / {{maxHealth, number}} · {emote:unitValues.energy} Energia **{{energy, number}}** / {{maxEnergy, number}}",
       "minimumStayScore_one": "{emote:unitValues.score} Il vostro soggiorno in città vi farà guadagnare almeno **{{count, number}}** punti alla partenza.",
       "minimumStayScore_other": "{emote:unitValues.score} Il vostro soggiorno in città vi farà guadagnare almeno **{{count, number}}** punti alla partenza.",
       "buttons": {
@@ -937,7 +937,6 @@
         "meetScrapDealer": "Incontrare Gorim",
         "recycle": "Riciclare",
         "talkToEnchanter": "Parlare con lui",
-        "browseShop": "Esaminare la bancarella",
         "sitDown": "Siediti",
         "visitDomain": "Visita la tenuta",
         "seeGuildNotary": "Consultate il vostro notaio",
@@ -951,7 +950,8 @@
       "stayTitle": "{{pseudo}}siete in città",
       "stayDescription": "Utilizza il comando {command:report} per usufruire dei servizi disponibili in città o per riprendere la tua avventura.",
       "stayInCityChoice": "{emote:mapTypes.ci} Entrare in città",
-      "shopEmptyDescription": "Al momento non ci sono servizi da offrire.",
+      "shopLine": "{{emote}} **{{label}}** · {{description}}",
+      "shopEmptyDescription": "Al momento non disponibile.",
       "equipmentChangedTitle": "{{pseudo}}, l'attrezzatura è cambiata!",
       "equipmentChangedDescription": "L'equipaggiamento selezionato non è più lo stesso in quella posizione dell'inventario: è stato spostato dopo l'apertura del menu. Non è stato speso nulla e il menu è stato aggiornato con il tuo inventario attuale.",
       "offerChanged": "Questa offerta non è più valida: la situazione è cambiata dall'apertura del menu. Non è stato speso nulla.",
@@ -963,7 +963,7 @@
         },
         "inn": {
           "label": "Vai all'ostello $t(commands:report.city.inns.names.{{innId}})",
-          "description": "Un profumo invitante e scoppi di risa aleggiano nel locale. Il luogo perfetto per ricaricare le batterie."
+          "description": "I pasti ridanno energia, le camere restituiscono vita."
         },
         "stay": {
           "label": "Soggiornare in città",
@@ -971,7 +971,7 @@
         },
         "enchanter": {
           "label": "Andate a trovare l'incantatore",
-          "description": "Un viaggiatore con le mani ricoperte di incantesimi luminosi attira la vostra attenzione. Sostiene di poter incantare qualsiasi arma o pezzo di armatura e di poterne rimuovere gli incantesimi senza chiedere nulla in cambio."
+          "description": "Incantare un oggetto o rimuovere un incantesimo gratis."
         },
         "blacksmith": {
           "label": "Andare dal fabbro",
@@ -981,39 +981,43 @@
       "shops": {
         "royalMarket": {
           "label": "Mercato reale",
-          "description": "Il negozio privato del castello è ricco di tesori esclusivi. Le gemme possono essere scambiate con oro e oggetti rari. Uno studioso attento tiene i registri delle missioni del regno e può scambiare una missione che vi sfugge con un'altra di vostro gradimento."
+          "description": "Scambiare gemme o cambiare missione."
         },
         "generalShop": {
-          "label": "Negozio generale",
-          "description": "Un'esposizione colorata trabocca di pozioni scintillanti e attrezzature insolite. La selezione cambia ogni giorno."
+          "label": "Emporio",
+          "description": "Scoprire la pozione del giorno."
         },
         "stockExchange": {
-          "label": "La Borsa valori",
-          "description": "I broker si affaccendano davanti a grandi tabelloni con le quotazioni in continuo movimento. Lì è possibile acquistare un prestigioso distintivo della fortuna o commissionare uno studio di mercato che anticipi le tendenze del denaro del re e dei prezzi delle piante."
+          "label": "La Borsa",
+          "description": "Consultare le previsioni di mercato."
         },
         "tanner": {
-          "label": "Le Tanneur",
-          "description": "L'odore del cuoio appena conciato aleggia nell'aria. Questo artigiano produce borse da aggiungere al vostro inventario."
+          "label": "Conciatore",
+          "description": "Ampliare l'inventario."
         },
         "herbalist": {
-          "label": "L'erborista",
-          "description": "File di piante accuratamente coltivate fiancheggiano la profumata bancarella. La selezione viene rinnovata ogni settimana."
+          "label": "Erborista",
+          "description": "Acquistare le piante della settimana."
         },
         "lumberjack": {
-          "label": "Il taglialegna",
-          "description": "Un colosso alto come una quercia accatasta i tronchi davanti alla sua stalla. La sua legna serve ad alimentare le fornaci."
+          "label": "Boscaiolo",
+          "description": "Comprare legna per il fornello."
         },
         "veterinarian": {
-          "label": "Il veterinario",
-          "description": "Un professionista attento esamina gli animali domestici e può ripristinare l'affetto se manca."
+          "label": "Veterinario",
+          "description": "Rafforzare il legame con il tuo animale."
         },
         "materialMerchant": {
-          "label": "Il commerciante di materiali",
-          "description": "Un commerciante itinerante espone casse di materiali recuperati ai quattro angoli del regno. I suoi lotti sono vari, ma il contenuto rimane una sorpresa."
+          "label": "Mercante di materiali",
+          "description": "Acquistare un pacco a sorpresa."
         },
         "missionManager": {
           "label": "Il maestro di missione",
           "description": "Uno studioso dall'aspetto bisbetico compila pesanti registri rilegati in pelle. Conosce tutte le missioni in corso nel regno e può offrirvi di scambiare quella che avete perso con un'altra di vostro gradimento."
+        },
+        "apothecary": {
+          "label": "Speziale",
+          "description": "Acquistare rimedi pronti all'uso."
         }
       },
       "inns": {
@@ -1135,7 +1139,7 @@
       },
       "blacksmith": {
         "menuLabel": "Andare dal fabbro",
-        "menuDescription": "Il suono cadenzato dell'incudine risuona dalla fucina. Il fabbro può potenziare il tuo equipaggiamento o trasferire gli incantesimi da un oggetto all'altro.",
+        "menuDescription": "Migliorare l'equipaggiamento o trasferire un incantesimo.",
         "placeholder": "Scegliere un servizio",
         "title": "{{pseudo}}incontrate il fabbro",
         "upgradeLabel": "Miglioramento delle attrezzature",
@@ -1189,7 +1193,7 @@
       },
       "royalBlacksmith": {
         "menuLabel": "Incontro con il fabbro reale",
-        "menuDescription": "Una figura imponente lavora il metallo caldo sotto gli stendardi del castello. Si dice che sia l'unico a saper forgiare pezzi di livello 5.",
+        "menuDescription": "Forgiare equipaggiamento di livello 5.",
         "enterButton": "Avvicinarsi al fabbro reale",
         "title": "{{pseudo}}di fronte al fabbro reale",
         "backToCity": "Ritorno al castello",
@@ -1218,7 +1222,7 @@
       },
       "bossArchivist": {
         "serviceTitle": "Consultare l'archivista delle isole",
-        "serviceDescription": "Sotto le volte del castello, un archivista raccoglie i racconti degli avventurieri che hanno sconfitto le creature più temibili delle isole misteriose.",
+        "serviceDescription": "Consultare i record contro i boss delle isole.",
         "visit": "Consulta l'archivio",
         "title": "{{pseudo}}, archivi delle isole",
         "introduction": "{emote:city.services.bossArchivist} Sugli scaffali più alti sono conservati i resoconti delle battaglie combattute contro i sovrani delle isole. L'archivista può rintracciare le tue imprese più grandi o mettere a confronto i campioni di ogni classe dell'ultimo livello.",
@@ -1261,9 +1265,9 @@
           "settleButtonLabel": "Salda il debito ({{amount, number}})"
         },
         "goToOwnedHome": "Vai a casa tua",
-        "goToOwnedHomeDescription": "Dietro questa porta vi attende un'oasi di pace, con tutti i comfort necessari per prepararvi alla vostra prossima avventura.",
+        "goToOwnedHomeDescription": "Tornare a casa, al livello {{level}}.",
         "goToOwnedApartment": "Visita a casa tua",
-        "goToOwnedApartmentDescription": "La casa in affitto sarà il vostro pied-à-terre in questa città. Potrete dormirci, riporre le vostre cose e preparare i pasti come se foste a casa vostra.",
+        "goToOwnedApartmentDescription": "Godersi i comfort di casa in questa città.",
         "homeTitle": "{{pseudo}}Benvenuti a casa vostra!",
         "homeIntroduction": "{emote:city.home.1} Entrate nella vostra casa. La calma e la serenità di questo luogo vi tranquillizzano.",
         "apartmentTitle": "{{pseudo}} si entra in casa",
@@ -1527,7 +1531,7 @@
       },
       "guildDomain": {
         "label": "Dominio della gilda",
-        "description": "Gli striscioni di **{{guildName}}** sventolano sui muri perimetrali della tenuta. È un luogo molto frequentato.",
+        "description": "Visitare la sede di **{{guildName}}**.",
         "notaryLabel": "Gilda notarile",
         "notaryDescription": "Un chierico in toga scura vi saluta dal suo studio. Gestisce gli atti di proprietà delle tenute della gilda.",
         "menuTitle": "{{pseudo}} {{guildName}}",

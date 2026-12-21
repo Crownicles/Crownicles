@@ -10,7 +10,11 @@ vi.mock("../../src/utils/PacketUtils", () => ({
 }));
 
 import "../../src/packetHandlers/handlers/ReactionCollectorHandlers";
-import { ReactionCollector } from "discord.js";
+import {
+	ButtonBuilder, ButtonStyle, ContainerBuilder, ReactionCollector, SectionBuilder, SeparatorBuilder, TextDisplayBuilder
+} from "discord.js";
+import { CrowniclesNestedMenus } from "../../src/messages/CrowniclesNestedMenus";
+import { DiscordCache } from "../../src/bot/DiscordCache";
 import { PacketUtils } from "../../src/utils/PacketUtils";
 import {
 	ReactionCollectorCity, ReactionCollectorCityData
@@ -165,7 +169,33 @@ function sentReactionTypes(city: ReactionCollectorCity): string[] {
 }
 
 describe("city main menu", () => {
-	it("keeps every action in a crowded Seawynne menu within Discord's 40-component limit, including on return", async () => {
+	it("drops only decorative separators when navigating to a menu with 13 action sections", async () => {
+		const container = new ContainerBuilder();
+		for (let index = 0; index < 13; index++) {
+			if (index > 0) {
+				container.addSeparatorComponents(new SeparatorBuilder());
+			}
+			container.addSectionComponents(new SectionBuilder()
+				.addTextDisplayComponents(new TextDisplayBuilder().setContent(`Service ${index}`))
+				.setButtonAccessory(new ButtonBuilder().setLabel(`Visit ${index}`).setCustomId(`visit-${index}`).setStyle(ButtonStyle.Primary)));
+		}
+		const { interaction } = fakeCommand();
+		const command = DiscordCache.getInteraction(interaction.id);
+		if (!command) {
+			throw new Error("Missing cached city command");
+		}
+		const first = new ContainerBuilder().addTextDisplayComponents(new TextDisplayBuilder().setContent("City"));
+		const menus = new CrowniclesNestedMenus({ containers: [first] }, new Map([["services", { containers: [container] }]]));
+		await menus.send(command);
+		await menus.changeMenu("services");
+		const rendered = JSON.parse(renderedText(lastMessage(interaction)));
+		expect(countRenderedComponents(rendered.components)).toBe(40);
+		expect(customIds(interaction)).toEqual(Array.from({ length: 13 }, (_, index) => `visit-${index}`));
+		await menus.stopCurrentCollector();
+		expect(componentsOf(lastMessage(interaction)).filter(button => button.disabled)).toHaveLength(13);
+	});
+
+	it("keeps the crowded port menu within Discord's budget and names each shop, including on return", async () => {
 		const interaction = await openCity({
 			mapLocationId: 26,
 			mapTypeId: MapLocationConstants.TYPES.CITY,
@@ -177,7 +207,7 @@ describe("city main menu", () => {
 			availableServices: [CITY_SERVICES.BLACKSMITH, CITY_SERVICES.ENCHANTER],
 			blacksmith: { upgradeableItems: [], enchantmentTransfers: [], playerMoney: 100 },
 			enchanter: enchanter(),
-			shops: ["generalShop", "tanner", "veterinarian"].map(shopId => ({ shopId })),
+			shops: ["generalShop", "tanner", "veterinarian"].map(shopId => ({ shopId, isEmpty: shopId === "tanner" })),
 			inns: [{ innId: "fireside", meals: [], rooms: [] }],
 			guildFoodShop: {
 				guildName: "Guild", food: { common: 1, carnivorous: 1, herbivorous: 1, ultimate: 1 },
@@ -186,12 +216,22 @@ describe("city main menu", () => {
 		});
 		const checkMenu = (): void => {
 			const rendered = JSON.parse(renderedText(lastMessage(interaction)));
-			expect(countRenderedComponents(rendered.components)).toBeLessThanOrEqual(40);
+			expect(countRenderedComponents(rendered.components)).toBeLessThan(40);
+			const text = renderedText(lastMessage(interaction));
+			expect(text).toContain("Mergagnan");
+			expect(text).toContain("**80** / 120");
+			expect(text).toContain("**40** / 100");
+			const shops = componentsOf(lastMessage(interaction)).filter(button => button.custom_id?.startsWith(ReportCityMenuIds.CITY_SHOP_PREFIX));
+			expect(shops).toMatchObject([
+				{ label: "Boutique générale", disabled: false },
+				{ label: "Le Tanneur", disabled: true },
+				{ label: "Le Vétérinaire", disabled: false }
+			]);
 			expect(customIds(interaction)).toEqual([
-				ReportCityMenuIds.HEAL_MENU, HomeMenuIds.HOME_MENU, HomeMenuIds.MANAGE_HOME_MENU,
+				ReportCityMenuIds.HEAL_MENU, `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}fireside`,
+				HomeMenuIds.HOME_MENU, HomeMenuIds.MANAGE_HOME_MENU, ReportCityMenuIds.GUILD_FOOD_SHOP_MENU,
 				ReportCityMenuIds.BLACKSMITH_MENU, ReportCityMenuIds.ENCHANTER_MENU,
 				...["generalShop", "tanner", "veterinarian"].map(id => `${ReportCityMenuIds.CITY_SHOP_PREFIX}${id}`),
-				`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}fireside`, ReportCityMenuIds.GUILD_FOOD_SHOP_MENU,
 				ReportCityMenuIds.MAIN_MENU_EXIT_CITY, ReportCityMenuIds.MAIN_MENU_STAY_CITY
 			]);
 		};
