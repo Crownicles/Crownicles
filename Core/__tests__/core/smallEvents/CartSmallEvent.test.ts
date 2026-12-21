@@ -120,6 +120,7 @@ describe("cart small event", () => {
 		}
 	};
 
+	// The cart only reads a few members of the player: the stub cannot be typed as the whole Sequelize model
 	const playerStub = player as unknown as Player;
 
 	beforeEach(() => {

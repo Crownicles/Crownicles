@@ -18,6 +18,9 @@ const LAST_MIGRATION_BEFORE_TELEPORTATIONS_LOGS_MAP_LINKS = "046-alteration-ends
 
 const UNKNOWN_GAME_MAP_LINK_ID = 99999;
 
+// Id 103 went from map 23 to map 21 when teleportations were already logged, and goes elsewhere now
+const REMAPPED_GAME_MAP_LINK_ID = 103;
+
 const PLACEHOLDER_LOGS_MAP_LINK = {
 	start: 60000, end: 60001
 };
@@ -66,10 +69,10 @@ describe("Logs migration 047: teleportations use the logs map link ids", () => {
 		await env?.teardown();
 	});
 
-	it("converts the game ids in one pass even when they overlap with the logs ids, and deletes the unknown ones", async () => {
+	it("converts the unambiguous game ids, keeps the others in the legacy table, and can run again", async () => {
 		const gameMapLink1 = MapLinkDataController.instance.getById(1)!;
 		const gameMapLink2 = MapLinkDataController.instance.getById(2)!;
-		const gameMapLink3 = MapLinkDataController.instance.getById(3)!;
+		const gameMapLink6 = MapLinkDataController.instance.getById(6)!;
 
 		await logsDatabase.umzug.up({ to: LAST_MIGRATION_BEFORE_TELEPORTATIONS_LOGS_MAP_LINKS });
 
@@ -90,9 +93,9 @@ describe("Logs migration 047: teleportations use the logs map link ids", () => {
 			`INSERT INTO players_teleportations (playerId, originMapLinkId, newMapLinkId, date) VALUES
 				(1, 1, 2, 100),
 				(2, 2, 1, 100),
-				(3, 3, 1, 100),
+				(3, 6, 1, 100),
 				(4, 1, ${UNKNOWN_GAME_MAP_LINK_ID}, 100),
-				(5, ${UNKNOWN_GAME_MAP_LINK_ID}, 2, 100)`
+				(5, ${REMAPPED_GAME_MAP_LINK_ID}, 2, 100)`
 		);
 
 		await logsDatabase.umzug.up();
@@ -121,12 +124,37 @@ describe("Logs migration 047: teleportations use the logs map link ids", () => {
 		});
 
 		expect(teleportations[2]).toMatchObject({
-			originStart: gameMapLink3.startMap,
-			originEnd: gameMapLink3.endMap,
+			originStart: gameMapLink6.startMap,
+			originEnd: gameMapLink6.endMap,
 			newStart: gameMapLink1.startMap,
 			newEnd: gameMapLink1.endMap,
 			newMapLinkId: 2
 		});
+
+		const selectLegacy = (): Promise<object[]> => logsDatabase.sequelize.query(
+			"SELECT playerId, originMapLinkId, newMapLinkId FROM players_teleportations_legacy ORDER BY playerId",
+			{ type: QueryTypes.SELECT }
+		);
+		const legacyRows = [
+			{
+				playerId: 4, originMapLinkId: 1, newMapLinkId: UNKNOWN_GAME_MAP_LINK_ID
+			},
+			{
+				playerId: 5, originMapLinkId: REMAPPED_GAME_MAP_LINK_ID, newMapLinkId: 2
+			}
+		];
+		await expect(selectLegacy()).resolves.toEqual(legacyRows);
+
+		// Running it a second time must not convert the converted ids again
+		const selectConverted = (): Promise<object[]> => logsDatabase.sequelize.query(
+			"SELECT * FROM players_teleportations ORDER BY playerId",
+			{ type: QueryTypes.SELECT }
+		);
+		const convertedRows = await selectConverted();
+		await logsDatabase.umzug.down();
+		await logsDatabase.umzug.up();
+		await expect(selectConverted()).resolves.toEqual(convertedRows);
+		await expect(selectLegacy()).resolves.toEqual(legacyRows);
 
 		const [{ count }] = await logsDatabase.sequelize.query<{ count: number | bigint }>(
 			"SELECT COUNT(*) AS count FROM map_links",
