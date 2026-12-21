@@ -100,7 +100,7 @@ describe("Effect remedies", () => {
 		expect(Effect.DRUNK.isCuredBy(ALTERATION_REMEDIES.SLEEP)).toBe(true);
 		expect(Effect.BURNING.isCuredBy(ALTERATION_REMEDIES.BED)).toBe(false);
 		expect(Effect.SICK.isCuredBy(COOKED_REMEDIES.HERBAL_TEA)).toBe(true);
-		expect(Effect.SICK.isCuredBy(COOKED_REMEDIES.STEW)).toBe(false);
+		expect(Effect.SICK.isCuredBy(COOKED_REMEDIES.HOT_SOUP)).toBe(false);
 	});
 
 	it("cures every affection with the guild bonus, and no activity with a remedy", () => {
@@ -230,19 +230,33 @@ describe("Effect fights", () => {
 
 describe("Effect fusions", () => {
 	it("cures a whole fusion with its own remedies and one part of it with the remedies of the other part", () => {
-		expect(Effect.INFECTED_WOUND.isCuredBy(COOKED_REMEDIES.POULTICE)).toBe(true);
-		expect(Effect.INFECTED_WOUND.partialCureOf(COOKED_REMEDIES.POULTICE)).toBeNull();
+		expect(Effect.INFECTED_WOUND.isCuredBy(COOKED_REMEDIES.HEALING_BALM)).toBe(true);
+		expect(Effect.INFECTED_WOUND.partialCureOf(COOKED_REMEDIES.HEALING_BALM)).toBeNull();
 		expect(Effect.INFECTED_WOUND.isCuredBy(COOKED_REMEDIES.HERBAL_TEA)).toBe(true);
 		expect(Effect.INFECTED_WOUND.partialCureOf(COOKED_REMEDIES.HERBAL_TEA)).toBe(Effect.HURT);
 		expect(Effect.FEVERISH.partialCureOf(ALTERATION_REMEDIES.MEAL)).toBe(Effect.SICK);
 		expect(Effect.ASTRAY.partialCureOf(ALTERATION_REMEDIES.CITY_ARRIVAL)).toBe(Effect.CONFOUNDED);
-		expect(Effect.ASTRAY.isCuredBy(COOKED_REMEDIES.STEW)).toBe(false);
+		expect(Effect.ASTRAY.isCuredBy(COOKED_REMEDIES.HOT_SOUP)).toBe(false);
+	});
+
+	it("only the severe injury can be fully cured by taking two doses of the same remedy", () => {
+		const doubleDoses = [...Effect.getAll()].flatMap(effect => Object.values(COOKED_REMEDIES)
+			.filter(remedy => effect.canFinishWithSecondDose(remedy)).map(remedy => [effect.id, remedy]));
+		expect(doubleDoses).toEqual([[Effect.INJURED.id, COOKED_REMEDIES.HEALING_BALM]]);
+		expect(Effect.INJURED.partialCureOf(COOKED_REMEDIES.HEALING_BALM)).toBe(Effect.HURT);
+		expect(Effect.INJURED.partialCureOf(ALTERATION_REMEDIES.BED)).toBeNull();
+		expect(Effect.FEVERISH.partialCureOf(COOKED_REMEDIES.HOT_SOUP)).toBe(Effect.SICK);
+		expect(Effect.WEAKENED.partialCureOf(COOKED_REMEDIES.HOT_SOUP)).toBe(Effect.SICK);
+		for (const effect of [Effect.STARVING, Effect.FAMISHED, Effect.FREEZING, Effect.HYPOTHERMIA]) {
+			expect(effect.isCuredBy(COOKED_REMEDIES.HOT_SOUP)).toBe(true);
+			expect(effect.partialCureOf(COOKED_REMEDIES.HOT_SOUP)).toBeNull();
+		}
 	});
 
 	it("lists the remedies curing a whole fusion before those curing one part", () => {
 		expect(Effect.INFECTED_WOUND.remedies).toEqual([
 			ALTERATION_REMEDIES.BED,
-			COOKED_REMEDIES.POULTICE,
+			COOKED_REMEDIES.HEALING_BALM,
 			COOKED_REMEDIES.HERBAL_TEA
 		]);
 	});

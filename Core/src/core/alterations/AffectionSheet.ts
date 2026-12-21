@@ -18,7 +18,9 @@ import {
 import { CityDataController } from "../../data/City";
 import { CookingRecipeDataController } from "../../data/CookingRecipeData";
 import { RecipeDiscoverySource } from "../../../../Lib/src/constants/CookingConstants";
-import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import {
+	isDiscoveredFrom, RecipeDiscoveryService
+} from "../cooking/RecipeDiscoveryService";
 import { getNextBedAvailableAt } from "../utils/BedUtils";
 import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants";
 import {
@@ -52,25 +54,27 @@ const SOURCE_OF_COOKED_REMEDY_AVAILABILITY: Record<CookedRemedyAvailability, Rem
 	[COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN]: REMEDY_SOURCES.RECIPE_UNKNOWN
 };
 
-type RecipeHint = Pick<RemedyAvailability, "source" | "cookingLevel" | "requiredProgress">;
+type RecipeHint = Pick<RemedyAvailability, "source" | "cookingLevel" | "progression">;
 
 function adventureRecipeHint(potionId: number): RecipeHint {
 	const [recipe] = CookingRecipeDataController.instance.getRecipesOfPotion(potionId);
-	const source = recipe?.discoverySource;
-	if (source === RecipeDiscoverySource.FARMER) {
-		return { source: REMEDY_SOURCES.RECIPE_FARMER };
+	if (!recipe) {
+		return { source: REMEDY_SOURCES.RECIPE_UNKNOWN };
 	}
-	if (source === RecipeDiscoverySource.GASPARD_JO) {
-		return { source: REMEDY_SOURCES.RECIPE_GASPARD };
+	if (isDiscoveredFrom(recipe, RecipeDiscoverySource.FARMER) && isDiscoveredFrom(recipe, RecipeDiscoverySource.GASPARD_JO)) {
+		return { source: REMEDY_SOURCES.RECIPE_MERCHANTS };
 	}
-	if (source === RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE || source === RecipeDiscoverySource.CAMPAIGN_MILESTONE) {
-		const unlock = RecipeDiscoveryService.getProgressionUnlocks(source).find(entry => entry.recipe.id === recipe.id);
-		if (unlock) {
-			return {
-				source: source === RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE ? REMEDY_SOURCES.RECIPE_PLAYER_LEVEL : REMEDY_SOURCES.RECIPE_CAMPAIGN,
-				requiredProgress: unlock.requiredProgress
-			};
-		}
+	const requiredLevel = RecipeDiscoveryService.getProgressionUnlocks(RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE)
+		.find(entry => entry.recipe.id === recipe.id)?.requiredProgress;
+	const requiredMissions = RecipeDiscoveryService.getProgressionUnlocks(RecipeDiscoverySource.CAMPAIGN_MILESTONE)
+		.find(entry => entry.recipe.id === recipe.id)?.requiredProgress;
+	if (requiredLevel && requiredMissions) {
+		return {
+			source: REMEDY_SOURCES.RECIPE_PROGRESSION,
+			progression: {
+				requiredLevel, requiredMissions
+			}
+		};
 	}
 	return { source: REMEDY_SOURCES.RECIPE_UNKNOWN };
 }

@@ -10,6 +10,11 @@ vi.mock("../../src/utils/PacketUtils", () => ({
 }));
 
 import "../../src/packetHandlers/handlers/EventsHandlers";
+import "../../src/packetHandlers/handlers/ItemHandler";
+import { ItemFoundPacket } from "../../../Lib/src/packets/events/ItemFoundPacket";
+import {
+	ItemCategory, ItemNature
+} from "../../../Lib/src/constants/ItemConstants";
 import { MessageFlags } from "discord.js";
 import {
 	CrowniclesPacket, makePacket
@@ -49,7 +54,7 @@ import { PetConstants } from "../../../Lib/src/constants/PetConstants";
 import { PetFood } from "../../../Lib/src/types/PetFood";
 import {
 	answeredClick, clickOn, dispatch, embedsOf, ERROR_COLOR, fakeClick, fakeCommand, FakeInteraction, RenderedEmbed, RenderedMessage, setupRendering,
-	singleMessage, sentPackets, fakeUser
+	singleMessage, sentPackets, fakeUser, supportItem
 } from "../mocks/DiscordRenderHarness";
 
 beforeAll(() => {
@@ -72,6 +77,19 @@ async function postedEvent(packet: CrowniclesPacket): Promise<{
 		message, embed: embedsOf(message)[0], interaction
 	};
 }
+
+describe("potion storage", () => {
+	it("explains a full potion inventory only when the separate pocket is free", async () => {
+		const itemWithDetails = supportItem(ItemCategory.POTION, 21, ItemNature.SPEED, 10);
+		const full = await postedEvent(makePacket(ItemFoundPacket, { itemWithDetails }));
+		const pocketOnly = await postedEvent(makePacket(ItemFoundPacket, {
+			itemWithDetails, onlyRemedyPocketFree: true
+		}));
+		expect(full.embed.description).not.toContain("poche");
+		expect(pocketOnly.embed.description).toContain(full.embed.description);
+		expect(pocketOnly.embed.description).toContain("Seule la poche à remède est libre.");
+	});
+});
 
 describe("repayable debt", () => {
 	it("tells the credited player in the action channel", async () => {
@@ -331,7 +349,7 @@ describe("alteration events", () => {
 		expect(JSON.stringify(message.payload)).toContain("Voir les remèdes");
 		const click = fakeClick(interaction.user, "heal");
 		await clickOn(interaction.collectors[0], click);
-		expect(JSON.stringify(click.messages[0].payload)).toContain("**Tisane** : recette encore inconnue");
+		expect(JSON.stringify(click.messages[0].payload)).toContain("**Tisane médicinale** : recette encore inconnue");
 		expect(click.messages[0].payload).toMatchObject({ flags: MessageFlags.Ephemeral });
 	});
 

@@ -8,7 +8,10 @@ import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../Lib/src/Language";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
-import { isApothecaryRemedy } from "../../../../Lib/src/utils/ApothecaryUtils";
+import {
+	getApothecaryRemedy, isApothecaryRemedy
+} from "../../../../Lib/src/utils/ApothecaryUtils";
+import { formatAffectionsCuredBy } from "../AlterationDisplayUtils";
 import { ApothecaryCustomerRank } from "../../../../Lib/src/constants/ShopConstants";
 import {
 	ReactionCollectorShopData, ReactionCollectorShopItemReaction
@@ -485,6 +488,12 @@ function buildConfirmationInfo(
 	itemReactions: ReactionCollectorShopItemReaction[],
 	lng: Language
 ): TextDisplayBuilder {
+	const remedy = getApothecaryRemedy(itemReactions[0].shopItemId);
+	if (remedy) {
+		return new TextDisplayBuilder().setContent(i18n.t("commands:shop.remedyInfo", {
+			lng, affections: formatAffectionsCuredBy(remedy, lng)
+		}));
+	}
 	return new TextDisplayBuilder().setContent(
 		`${CrowniclesIcons.collectors.warning} ${i18n.t(
 			`commands:shop.shopItems.${shopItemTypeToId(itemReactions[0].shopItemId)}.info`,

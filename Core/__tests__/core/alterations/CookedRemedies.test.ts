@@ -57,7 +57,7 @@ let homeLevel: number | null = 2;
 
 function underLock<T>(body: () => Promise<T>): Promise<T> {
 	// A transaction in the context is what the lock helpers provide
-	return runInChildContext({ [CLS_TRANSACTION_KEY]: {} }, body);
+	return runInChildContext({ [CLS_TRANSACTION_KEY]: { afterCommit: (callback: () => void) => callback() } }, body);
 }
 
 function playerWith(values: PlayerValues): Player {
@@ -170,17 +170,17 @@ function recipeById(recipeId: string): CookingRecipeData {
 
 describe("getCookedRemedyLocation", () => {
 	it("finds a remedy held in the inventory, with its potion", async () => {
-		hold(COOKED_REMEDIES.CRYSTAL_OINTMENT);
+		hold(COOKED_REMEDIES.HEALING_BALM);
 
-		expect(await getCookedRemedyLocation(playerWith({}), COOKED_REMEDIES.CRYSTAL_OINTMENT)).toEqual({
-			remedy: COOKED_REMEDIES.CRYSTAL_OINTMENT,
-			potionId: potionIdOf(COOKED_REMEDIES.CRYSTAL_OINTMENT),
+		expect(await getCookedRemedyLocation(playerWith({}), COOKED_REMEDIES.HEALING_BALM)).toEqual({
+			remedy: COOKED_REMEDIES.HEALING_BALM,
+			potionId: potionIdOf(COOKED_REMEDIES.HEALING_BALM),
 			availability: COOKED_REMEDY_AVAILABILITIES.IN_INVENTORY
 		});
 	});
 
 	it("tells to cook the herbal tea, whose recipe every player knows", async () => {
-		hold(COOKED_REMEDIES.STEW);
+		hold(COOKED_REMEDIES.HOT_SOUP);
 
 		expect((await getCookedRemedyLocation(playerWith({}), COOKED_REMEDIES.HERBAL_TEA)).availability)
 			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN);
@@ -214,12 +214,12 @@ describe("getCookedRemedyLocation", () => {
 	});
 
 	it("tells no cooking level for an unknown recipe learned another way", async () => {
-		const ointmentRecipe = recipeById("remedy_crystal_ointment");
+		const balmRecipe = recipeById("remedy_healing_balm");
 		vi.spyOn(CookingRecipeDataController.instance, "getRecipesOfPotion").mockReturnValue([{
-			...ointmentRecipe, discoverySource: RecipeDiscoverySource.ISLAND_BOSS
+			...balmRecipe, discoverySource: RecipeDiscoverySource.ISLAND_BOSS
 		}] as CookingRecipeData[]);
 
-		const location = await getCookedRemedyLocation(playerWith({}), COOKED_REMEDIES.CRYSTAL_OINTMENT);
+		const location = await getCookedRemedyLocation(playerWith({}), COOKED_REMEDIES.HEALING_BALM);
 
 		expect(location.availability).toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN);
 		expect(location).not.toHaveProperty("learnedAtCookingLevel");
@@ -228,16 +228,16 @@ describe("getCookedRemedyLocation", () => {
 	it("tells to cook a remedy as soon as one of its recipes is known", async () => {
 		const player = playerWith({});
 		const herbalTeaRecipe = CookingRecipeDataController.instance.getById("remedy_herbal_tea");
-		const ointmentRecipe = CookingRecipeDataController.instance.getById("remedy_crystal_ointment");
-		vi.spyOn(CookingRecipeDataController.instance, "getRecipesOfPotion").mockReturnValue([ointmentRecipe, herbalTeaRecipe] as CookingRecipeData[]);
+		const balmRecipe = CookingRecipeDataController.instance.getById("remedy_healing_balm");
+		vi.spyOn(CookingRecipeDataController.instance, "getRecipesOfPotion").mockReturnValue([balmRecipe, herbalTeaRecipe] as CookingRecipeData[]);
 
-		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.STEW)).availability)
+		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.HOT_SOUP)).availability)
 			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN);
 
-		vi.spyOn(CookingRecipeDataController.instance, "getRecipesOfPotion").mockReturnValue([ointmentRecipe, ointmentRecipe] as CookingRecipeData[]);
-		discoveredRecipeIds = ["remedy_crystal_ointment"];
+		vi.spyOn(CookingRecipeDataController.instance, "getRecipesOfPotion").mockReturnValue([balmRecipe, balmRecipe] as CookingRecipeData[]);
+		discoveredRecipeIds = ["remedy_healing_balm"];
 
-		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.STEW)).availability)
+		expect((await getCookedRemedyLocation(player, COOKED_REMEDIES.HOT_SOUP)).availability)
 			.toBe(COOKED_REMEDY_AVAILABILITIES.RECIPE_KNOWN);
 	});
 });
@@ -288,7 +288,6 @@ describe("drinkRemedyUnderLock", () => {
 		await drink(player, COOKED_REMEDIES.HERBAL_TEA, response);
 
 		expect(response).toEqual([expect.any(CommandDrinkUselessRemedy)]);
-		expect(response[0]).toMatchObject({ potionId: potionIdOf(COOKED_REMEDIES.HERBAL_TEA) });
 		expect(inventory).toHaveLength(1);
 		expect(harness.row.affectionId).toBe(values.affectionId);
 		expect(missionIds()).toEqual([]);

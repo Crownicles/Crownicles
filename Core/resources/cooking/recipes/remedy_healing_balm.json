@@ -1,21 +1,22 @@
 {
   "level": 2,
-  "recipeType": "REMEDY_CRYSTAL_OINTMENT",
+  "recipeType": "REMEDY_HEALING_BALM",
   "plants": [
     {
-      "plantId": 4,
+      "plantId": 1,
       "quantity": 2
     }
   ],
   "materials": [
     {
-      "materialId": 5,
+      "materialId": 20,
       "quantity": 1
     }
   ],
   "outputType": "potion",
-  "potionId": 103,
+  "potionId": 102,
   "discoveredByDefault": false,
   "discoverySource": "PLAYER_LEVEL_MILESTONE",
+  "additionalDiscoverySources": ["CAMPAIGN_MILESTONE"],
   "petFood": null
 }

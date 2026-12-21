@@ -57,15 +57,16 @@ describe("The sheet of an affection on Discord", () => {
 			remedies: [{
 				remedy: COOKED_REMEDIES.MOON_INFUSION, source: REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL, cookingLevel: 11
 			}]
-		}), lng, NOW)).toContain("**Infusion lunaire** : recette apprise au niveau 11 de cuisine");
+		}), lng, NOW)).toContain("**Infusion de lucidité** : recette apprise au niveau 11 de cuisine");
 	});
 
 	it("distinguishes campaign progress from cooking level", () => {
 		expect(formatAffectionSheet(sheet({
 			remedies: [{
-				remedy: COOKED_REMEDIES.POULTICE, source: REMEDY_SOURCES.RECIPE_CAMPAIGN, requiredProgress: 15
+				remedy: COOKED_REMEDIES.HEALING_BALM, source: REMEDY_SOURCES.RECIPE_PROGRESSION,
+				progression: { requiredLevel: 10, requiredMissions: 15 }
 			}]
-		}), lng, NOW)).toContain("**Cataplasme** : recette apprise après 15 missions de campagne");
+		}), lng, NOW)).toContain("**Baume cicatrisant** : recette apprise au niveau 10 du personnage ou après 15 missions de campagne");
 	});
 
 	it("tells the natural end of an affection waiting for its trigger", () => {
@@ -121,22 +122,22 @@ describe("The sheet of an affection on Discord", () => {
 					remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.CITY_INN, availableAt: NOW + HOUR_MS
 				},
 				{
-					remedy: COOKED_REMEDIES.CRYSTAL_OINTMENT, source: REMEDY_SOURCES.RECIPE_UNKNOWN
+					remedy: COOKED_REMEDIES.HERBAL_TEA, source: REMEDY_SOURCES.RECIPE_UNKNOWN
 				},
 				{
-					remedy: COOKED_REMEDIES.POULTICE, source: REMEDY_SOURCES.INVENTORY
+					remedy: COOKED_REMEDIES.HEALING_BALM, source: REMEDY_SOURCES.INVENTORY
 				}
 			]
 		});
 		const headline = plain(formatAffectionHeadline(affection, lng, NOW));
-		expect(headline).toContain("**Cataplasme** : dans votre inventaire");
-		expect(headline).not.toMatch(/Lit|Onguent/u);
+		expect(headline).toContain("**Baume cicatrisant** : dans votre inventaire");
+		expect(headline).not.toMatch(/Lit|Tisane/u);
 		expect(headline).toContain("- Vous subissez plus de dégâts.\n- Les soins vous rendent moins de PV.");
 		const detail = plain(formatAffectionSheet(affection, lng, NOW));
 		expect(detail).toContain("**Fin naturelle** : <t:1795266000:R>");
 		expect(detail).not.toContain("encore 1 heure");
-		expect(detail).toContain("**Onguent de cristal**");
-		expect(detail.indexOf("**Cataplasme**")).toBeLessThan(detail.indexOf("**Lit**"));
+		expect(detail).toContain("**Tisane médicinale**");
+		expect(detail.indexOf("**Baume cicatrisant**")).toBeLessThan(detail.indexOf("**Lit**"));
 		expect(formatAffectionHeadline(affection, lng, NOW + HOUR_MS)).toContain("Lit");
 	});
 

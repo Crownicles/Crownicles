@@ -14,6 +14,16 @@ import {
 import { LogsReadRequests } from "../database/logs/LogsReadRequests";
 import { getRemedyPotion } from "../alterations/CookedRemedies";
 import { giveItemToPlayer } from "./ItemUtils";
+import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
+
+// Purchases made before the consolidation still count towards this week's allowance.
+const REMEDY_PURCHASES = [
+	...Object.values(APOTHECARY_REMEDY_SHOP_ITEMS),
+	ShopItemType.REMEDY_FIERY_BROTH,
+	ShopItemType.REMEDY_STEW,
+	ShopItemType.REMEDY_POULTICE,
+	ShopItemType.REMEDY_CRYSTAL_OINTMENT
+];
 
 /**
  * Remedies the apothecary still sells the player this week: the weekly limit of the rank of the player, minus the
@@ -26,7 +36,7 @@ export async function getRemainingApothecaryRemedies(keycloakId: string, level: 
 	if (!Number.isFinite(weeklyLimit)) {
 		return weeklyLimit;
 	}
-	const bought = await LogsReadRequests.getAmountOfShopItemsBoughtByPlayerThisWeek(keycloakId, Object.values(APOTHECARY_REMEDY_SHOP_ITEMS));
+	const bought = await LogsReadRequests.getAmountOfShopItemsBoughtByPlayerThisWeek(keycloakId, REMEDY_PURCHASES);
 	return Math.max(0, weeklyLimit - bought);
 }
 
@@ -34,10 +44,8 @@ export async function getRemainingApothecaryRemedies(keycloakId: string, level: 
 const PRICE_TIERS: Record<CookedRemedy, number> = {
 	[COOKED_REMEDIES.HERBAL_TEA]: 1,
 	[COOKED_REMEDIES.MOON_INFUSION]: 3,
-	[COOKED_REMEDIES.FIERY_BROTH]: 2,
-	[COOKED_REMEDIES.STEW]: 2,
-	[COOKED_REMEDIES.POULTICE]: 3,
-	[COOKED_REMEDIES.CRYSTAL_OINTMENT]: 3
+	[COOKED_REMEDIES.HOT_SOUP]: 2,
+	[COOKED_REMEDIES.HEALING_BALM]: 3
 };
 
 export function getHighestRemedyPrice(level: number): number {

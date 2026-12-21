@@ -40,6 +40,8 @@ export class CookingRecipeData extends Data<string> {
 	public readonly discoveredByDefault!: boolean;
 
 	public readonly discoverySource?: RecipeDiscoverySource;
+
+	public readonly additionalDiscoverySources?: RecipeDiscoverySource[];
 }
 
 export class CookingRecipeDataController extends DataControllerString<CookingRecipeData> {

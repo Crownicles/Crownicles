@@ -1,10 +1,8 @@
 {
   "alterations": {
     "remedySources": {
-      "recipeFarmer": "receita à venda com o fazendeiro nas planícies",
-      "recipeGaspard": "receita à venda com Gaspard Jo durante as viagens",
-      "recipePlayerLevel": "receita aprendida no nível {{requiredProgress}} do personagem",
-      "recipeCampaign": "receita aprendida após {{requiredProgress}} missões da campanha"
+      "recipeMerchants": "receita vendida pelo fazendeiro das planícies ou por Gaspard Jo",
+      "recipeProgression": "receita aprendida no nível {{requiredLevel}} do personagem ou após {{requiredMissions}} missões da campanha"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Poção de cura**: −{{minutes}} min por ponto de potência, até {{percent}}% do tempo restante, mesmo com os PV no limite.",
@@ -60,6 +58,12 @@
       "hungry": "Você comerá a próxima ração destinada ao seu animal.",
       "sluggish": "Nos eventos, sua velocidade conta como **0**.",
       "impairedJudgement": "Você não pode mudar de classe, criar uma guilda, comprar ou vender um animal nem fazer compras no cartório."
+    },
+    "remedies": {
+      "herbalTea": "$t(models:potions.98)",
+      "moonInfusion": "$t(models:potions.99)",
+      "hotSoup": "$t(models:potions.100)",
+      "healingBalm": "$t(models:potions.102)"
     }
   },
   "armors": {
@@ -2270,7 +2274,11 @@
     "94": "Barra ChocoChoc",
     "95": "Poção de velocidade mega incrível",
     "96": "Chá de ervas quente",
-    "97": "Infusão rápida"
+    "97": "Infusão rápida",
+    "98": "Chá medicinal",
+    "99": "Infusão de lucidez",
+    "100": "Sopa quente",
+    "102": "Bálsamo cicatrizante"
   },
   "weapons": {
     "0": "Punho",
@@ -2722,7 +2730,11 @@
       "material_explosive_3": "Detonador ancestral",
       "material_wood_1": "Madeira petrificada",
       "material_wood_2": "Madeira encantada",
-      "material_wood_3": "Madeira de árvore mundial"
+      "material_wood_3": "Madeira de árvore mundial",
+      "remedy_herbal_tea": "$t(models:potions.98)",
+      "remedy_moon_infusion": "$t(models:potions.99)",
+      "remedy_hot_soup": "$t(models:potions.100)",
+      "remedy_healing_balm": "$t(models:potions.102)"
     }
   }
 }

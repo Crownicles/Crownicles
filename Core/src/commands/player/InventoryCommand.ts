@@ -32,7 +32,7 @@ import {
 import { buildPotionDisplayPacket } from "./InventoryPotionUtils";
 import { isPlantInventoryLinkedToHome } from "../../core/utils/PlantDeliveryUtils";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
-import { InventoryConstants } from "../../../../Lib/src/constants/InventoryConstants";
+import { splitInventorySlots } from "../../core/utils/ItemSlotUtils";
 import PlayerCookingRecipe from "../../core/database/game/models/PlayerCookingRecipe";
 
 function buildMainItemBackups(
@@ -74,7 +74,7 @@ function buildObjectBackups(
 }
 
 function getBackupItems(items: InventorySlot[], categoryCheck: (item: InventorySlot) => boolean): InventorySlot[] {
-	return items.filter(item => categoryCheck(item) && !item.isEquipped() && item.slot !== InventoryConstants.REMEDY_POCKET && item.itemId !== 0);
+	return items.filter(item => categoryCheck(item) && !item.isEquipped() && item.itemId !== 0);
 }
 
 function buildPlantsData(
@@ -123,8 +123,9 @@ export default class InventoryCommand {
 
 async function buildInventoryData(toCheckPlayer: Player): Promise<CommandInventoryPacketRes> {
 	const maxStatsValues = toCheckPlayer.getMaxStatsValue();
-	const items = await InventorySlots.getOfPlayer(toCheckPlayer.id, true);
-	const pocket = items.find(item => item.slot === InventoryConstants.REMEDY_POCKET);
+	const {
+		standardSlots: items, remedyPocket
+	} = splitInventorySlots(await InventorySlots.getOfPlayer(toCheckPlayer.id, true));
 	const invInfo = await InventoryInfos.getOfPlayer(toCheckPlayer.id);
 	const talismans = await PlayerTalismansManager.getOfPlayer(toCheckPlayer.id);
 	const playerMaterials = await Materials.getPlayerMaterials(toCheckPlayer.id);
@@ -147,7 +148,7 @@ async function buildInventoryData(toCheckPlayer: Player): Promise<CommandInvento
 			weapon: (weapon.getItem() as MainItem).getDisplayPacket(weapon.itemLevel, weapon.itemEnchantmentId ?? undefined, maxStatsValues),
 			armor: (armor.getItem() as MainItem).getDisplayPacket(armor.itemLevel, armor.itemEnchantmentId ?? undefined, maxStatsValues),
 			potion: buildPotionDisplayPacket(potion),
-			...pocket ? { remedyPocket: buildPotionDisplayPacket(pocket) } : {},
+			...remedyPocket ? { remedyPocket: buildPotionDisplayPacket(remedyPocket) } : {},
 			pendingDoses: await PlayerCookingRecipe.pendingDoseCount(toCheckPlayer.id),
 			object: (object.getItem() as ObjectItem).getDisplayPacket(maxStatsValues),
 			backupWeapons: buildMainItemBackups(getBackupItems(items, item => item.isWeapon()), maxStatsValues),

@@ -624,7 +624,9 @@
     "title": "{emote:other.advice} Ideas"
   },
   "inventory": {
-    "remedyPocket": "Dedicated remedy pocket",
+    "remedyPocket": "{emote:itemNatures.8} Pocket for remedies only",
+    "emptyRemedyPocket": "Empty",
+    "onlyRemedyPocketFree": "{emote:itemNatures.8} Only the remedy pocket is free.",
     "pendingDoses": "Free doses waiting: **{{amount}}**. Make room and use {command:drink} to collect them.",
     "firstDose": "Each new remedy recipe comes with a free first dose. If your bag is full, use {command:drink} once you have room to collect it.",
     "armors_one": "Armor/Shield ({{count}}/{{max}}):",
@@ -668,8 +670,8 @@
     "randomItemTitle": "{{pseudo}}, you found something!",
     "randomItemAcceptTitle": "You already have a piece of equipment, would you like to sell it?",
     "randomItemAcceptTitlePotion": "You already have a potion. Do you want to replace your current potion with the one you found?",
-    "randomItemFooterPotion": "Use {emote:collectors.accept} to keep the found potion and replace your current one, {emote:items.drinkPotion} to consume the found potion, {emote:collectors.refuse} to discard the found potion.",
-    "randomItemFooterPotionChoice": "Use a number to replace a potion with the found potion, {emote:items.drinkPotion} to consume the found potion, {emote:collectors.refuse} to discard the found potion.",
+    "randomItemFooterPotion": "{emote:collectors.accept} Replace your current potion · {emote:items.drinkPotion} Drink the new one · {emote:collectors.refuse} Discard the new one",
+    "randomItemFooterPotionChoice": "Choose the number of the potion to replace · {emote:items.drinkPotion} Drink the new one · {emote:collectors.refuse} Discard the new one",
     "acceptedTitle": "{{pseudo}}, you have received an item!",
     "chooseItemToReplaceTitle": "Choose an item to replace"
   },
@@ -2352,8 +2354,21 @@
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} \"Quest Master\" badge",
         "info": "You will receive the badge within hours following the payment. For more information about badges, use the {command:help} command."
+      },
+      "remedyHerbalTea": {
+        "name": "{emote:potions.98} $t(models:potions.98)"
+      },
+      "remedyMoonInfusion": {
+        "name": "{emote:potions.99} $t(models:potions.99)"
+      },
+      "remedyHotSoup": {
+        "name": "{emote:potions.100} $t(models:potions.100)"
+      },
+      "remedyHealingBalm": {
+        "name": "{emote:potions.102} $t(models:potions.102)"
       }
-    }
+    },
+    "remedyInfo": "{emote:itemNatures.8} Effect of one dose: {{affections}}"
   },
   "classesInfo": {
     "title": {
@@ -2917,7 +2932,8 @@
     "relief": "Duration reduced by **{{duration}}**: {{affection}}",
     "errors": {
       "noAvailablePotions": "Unfortunately, you have no consumable potions in your inventory! Combat potions cannot be consumed via this command.",
-      "cancel": "You chose not to drink a potion."
+      "cancel": "You chose not to drink a potion.",
+      "uselessRemedy": "{emote:itemNatures.8} None of your remedies treat your current condition. You keep them all."
     },
     "title": "{{pseudo}}, You drank a potion!",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} You consume a potion... It doesn't seem very effective",
@@ -2932,7 +2948,13 @@
     "collectorTitle": "{{pseudo}}, Choose your potion!",
     "collectorDesc": "Choose a potion to drink from the list below:",
     "collectorRefuseOption": "Cancel",
-    "menuPlaceholder": "Select a potion"
+    "menuPlaceholder": "Select a potion",
+    "titleRemedy": "{{pseudo}}, you use a remedy!",
+    "descriptionRemedy": "{emote:itemNatures.8} Doses used: **{{count}}**",
+    "previewFull": "{{affection}} → full recovery",
+    "previewPartial": "{{affection}} → {{remaining}} remains",
+    "doses_one": "{{name}} · {{count}} dose",
+    "doses_other": "{{name}} · {{count}} doses"
   },
   "petSell": {
     "noPet": "You don't have any pet to sell!",

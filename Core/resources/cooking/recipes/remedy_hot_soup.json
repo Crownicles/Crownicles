@@ -1,6 +1,6 @@
 {
   "level": 2,
-  "recipeType": "REMEDY_FIERY_BROTH",
+  "recipeType": "REMEDY_HOT_SOUP",
   "plants": [
     {
       "plantId": 2,
@@ -9,13 +9,14 @@
   ],
   "materials": [
     {
-      "materialId": 41,
+      "materialId": 55,
       "quantity": 1
     }
   ],
   "outputType": "potion",
   "potionId": 100,
   "discoveredByDefault": false,
-  "discoverySource": "GASPARD_JO",
+  "discoverySource": "FARMER",
+  "additionalDiscoverySources": ["GASPARD_JO"],
   "petFood": null
 }

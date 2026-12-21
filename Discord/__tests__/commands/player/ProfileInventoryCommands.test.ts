@@ -14,7 +14,10 @@ import "../../../src/packetHandlers/handlers/commands/player/InventoryCommandPac
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { CommandProfilePacketRes } from "../../../../Lib/src/packets/commands/CommandProfilePacket";
 import { CommandInventoryPacketRes } from "../../../../Lib/src/packets/commands/CommandInventoryPacket";
-import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
+import {
+	ItemCategory, ItemNature
+} from "../../../../Lib/src/constants/ItemConstants";
+import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { Constants } from "../../../../Lib/src/constants/Constants";
@@ -253,7 +256,7 @@ describe("profile", () => {
 				pendingTrigger: "eventEnd",
 				remedies: [
 					{ remedy: "bed", source: "cityInn", availableAt: Date.now() + 60_000 },
-					{ remedy: "poultice", source: "recipeKnownWithoutFurnace" },
+					{ remedy: "healingBalm", source: "recipeKnownWithoutFurnace" },
 					{ remedy: "herbalTea", source: "recipeKnownWithoutFurnace" },
 					{ remedy: "guildBonus", source: "guildBonus" }
 				]
@@ -321,19 +324,23 @@ describe("inventory", () => {
 		const message = singleMessage(interaction);
 		const [embed] = embedsOf(message);
 		expect(embed.title).toBe("Inventaire de Hero");
-		expect(embed.fields?.[4].name).toContain("Poche réservée");
-		expect(embed.fields?.[4].value).toContain("Emplacement vide");
+		expect(embed.fields?.[4].name).toBe(`${CrowniclesIcons.itemNatures[ItemNature.REMEDY]} Poche réservée aux remèdes`);
+		expect(embed.fields?.[4].value).toBe("Vide");
 		expect(embed.fields?.[5].value).toContain("Aucun artefact");
 		expect(componentsOf(message).map(button => button.custom_id)).toEqual(["viewBackup", "viewMaterials", "viewPlants"]);
 	});
 
 	it("shows a held remedy separately from the standard potion and explains pending doses", async () => {
 		const { interaction } = await renderInventory(inventoryData({
-			remedyPocket: supportItem(ItemCategory.POTION, 98),
+			remedyPocket: {
+				...supportItem(ItemCategory.POTION, 98, ItemNature.REMEDY),
+				remedy: COOKED_REMEDIES.HERBAL_TEA
+			},
 			pendingDoses: 2
 		}));
 		const pocket = embedsOf(singleMessage(interaction))[0].fields?.[4].value;
 		expect(pocket).toMatch(/tisane/iu);
+		expect(pocket).toContain(CrowniclesIcons.itemNatures[ItemNature.REMEDY]);
 		expect(pocket).toContain("Doses offertes en attente : **2**");
 		expect(pocket).toContain("</drink:0>");
 	});
@@ -377,6 +384,7 @@ describe("inventory", () => {
 		expect(weapons.value.split("\n")[0]).toContain("Emplacement vide");
 		expect(armors.value).toContain("Aucun emplacement disponible");
 		expect(potions.name).toBe("Potion (0/1) :");
+		expect(potions.value).toContain("Emplacement vide");
 		expect(componentsOf(update).map(button => button.custom_id)).toEqual(["viewEquipped", "viewMaterials", "viewPlants"]);
 	});
 

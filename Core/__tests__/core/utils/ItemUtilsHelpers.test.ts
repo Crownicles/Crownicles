@@ -166,13 +166,13 @@ describe("ItemUtils helpers", () => {
 		});
 
 		it("should not count a remedy, whatever its rarity", () => {
-			const ointment = slot({
+			const balm = slot({
 				itemCategory: ItemCategory.POTION,
 				isPotion: true,
-				item: PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.CRYSTAL_OINTMENT)
+				item: PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HEALING_BALM)
 			});
 
-			expect(haveRarityOrMore([...slots, ointment], ItemRarity.LEGENDARY)).toBe(false);
+			expect(haveRarityOrMore([balm], ItemRarity.EPIC)).toBe(false);
 		});
 	});
 

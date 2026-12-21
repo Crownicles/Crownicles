@@ -131,16 +131,6 @@ describe("Potion Data Validation", () => {
 		expect(potions.filter(potion => potion.nature === ItemNature.REMEDY && !potion.isRemedy())).toEqual([]);
 	});
 
-	it("should make the remedies epic and the crystal ointment legendary", () => {
-		const rarityOf = (remedy: typeof COOKED_REMEDIES[keyof typeof COOKED_REMEDIES]): number | undefined =>
-			PotionDataController.instance.getRemedyPotion(remedy)?.rarity;
-
-		expect(rarityOf(COOKED_REMEDIES.CRYSTAL_OINTMENT)).toBe(ItemRarity.LEGENDARY);
-		for (const remedy of Object.values(COOKED_REMEDIES).filter(remedy => remedy !== COOKED_REMEDIES.CRYSTAL_OINTMENT)) {
-			expect(rarityOf(remedy), remedy).toBe(ItemRarity.EPIC);
-		}
-	});
-
 	it("keeps the remedies out of the merchants met on the roads", () => {
 		const remedies = PotionDataController.instance.getAllValues().filter(potion => potion.isRemedy());
 

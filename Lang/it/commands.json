@@ -624,7 +624,9 @@
     "title": ":bulb: Idee"
   },
   "inventory": {
-    "remedyPocket": "Tasca riservata a un rimedio",
+    "remedyPocket": "{emote:itemNatures.8} Tasca riservata ai rimedi",
+    "emptyRemedyPocket": "Vuota",
+    "onlyRemedyPocketFree": "{emote:itemNatures.8} Solo la tasca per i rimedi è libera.",
     "pendingDoses": "Dosi gratuite in attesa: **{{amount}}**. Libera un posto e usa {command:drink} per ritirarle.",
     "firstDose": "Ogni nuova ricetta di un rimedio include una prima dose gratuita. Se la borsa è piena, usa {command:drink} per ritirarla appena hai spazio.",
     "armors_one": "Armatura/Scudo ({{count}}/{{max}}) :",
@@ -668,8 +670,8 @@
     "randomItemTitle": "{{pseudo}}, avete trovato qualcosa !",
     "randomItemAcceptTitle": "Possedete già un'attrezzatura e volete venderla?",
     "randomItemAcceptTitlePotion": "Hai già una pozione. Vuoi sostituire la tua pozione attuale con quella che hai trovato?",
-    "randomItemFooterPotion": "Utilizzare {emote:collectors.accept} per conservare la pozione trovata e sostituire quella attuale, {emote:items.drinkPotion} per consumare la pozione trovata, {emote:collectors.refuse} per scartare la pozione trovata.",
-    "randomItemFooterPotionChoice": "Utilizzare un numero per sostituire una pozione con la pozione trovata, {emote:items.drinkPotion} per consumare la pozione trovata, {emote:collectors.refuse} per scartare la pozione trovata.",
+    "randomItemFooterPotion": "{emote:collectors.accept} Sostituisci la pozione attuale · {emote:items.drinkPotion} Bevi quella nuova · {emote:collectors.refuse} Scarta quella nuova",
+    "randomItemFooterPotionChoice": "Scegli il numero della pozione da sostituire · {emote:items.drinkPotion} Bevi quella nuova · {emote:collectors.refuse} Scarta quella nuova",
     "acceptedTitle": "{{pseudo}}, avete ricevuto un equipaggiamento !",
     "chooseItemToReplaceTitle": "Scegliete un oggetto da sostituire"
   },
@@ -2352,8 +2354,21 @@
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Distintivo Maestro delle missioni",
         "info": "Riceverete il badge entro poche ore dal pagamento. {command:help}Per ulteriori informazioni sui badge, utilizzare il comando ."
+      },
+      "remedyHerbalTea": {
+        "name": "{emote:potions.98} $t(models:potions.98)"
+      },
+      "remedyMoonInfusion": {
+        "name": "{emote:potions.99} $t(models:potions.99)"
+      },
+      "remedyHotSoup": {
+        "name": "{emote:potions.100} $t(models:potions.100)"
+      },
+      "remedyHealingBalm": {
+        "name": "{emote:potions.102} $t(models:potions.102)"
       }
-    }
+    },
+    "remedyInfo": "{emote:itemNatures.8} Effetto di una dose: {{affections}}"
   },
   "classesInfo": {
     "title": {
@@ -2917,7 +2932,8 @@
     "relief": "Durata ridotta di **{{duration}}**: {{affection}}",
     "errors": {
       "noAvailablePotions": "Purtroppo non hai pozioni consumabili nel tuo inventario! Le pozioni da combattimento non possono essere consumate con questo comando.",
-      "cancel": "Non si bevono pozioni."
+      "cancel": "Non si bevono pozioni.",
+      "uselessRemedy": "{emote:itemNatures.8} Nessun rimedio è utile nel tuo stato attuale. Li conservi tutti."
     },
     "title": "{{pseudo}}hai bevuto una pozione!",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}Consumi una pozione... Non sembra molto efficace",
@@ -2932,7 +2948,13 @@
     "collectorTitle": "{{pseudo}}Scegliete la vostra pozione!",
     "collectorDesc": "Scegliete una pozione da bere dall'elenco sottostante:",
     "collectorRefuseOption": "Annullamento",
-    "menuPlaceholder": "Selezionare una pozione"
+    "menuPlaceholder": "Selezionare una pozione",
+    "titleRemedy": "{{pseudo}}, usi un rimedio!",
+    "descriptionRemedy": "{emote:itemNatures.8} Dosi utilizzate: **{{count}}**",
+    "previewFull": "{{affection}} → guarigione completa",
+    "previewPartial": "{{affection}} → rimane {{remaining}}",
+    "doses_one": "{{name}} · {{count}} dose",
+    "doses_other": "{{name}} · {{count}} dosi"
   },
   "petSell": {
     "noPet": "Non avete animali da vendere!",

@@ -100,6 +100,7 @@ import {
 	buildCityAlterationData, findCityClosingAlteration, refuseCityReaction
 } from "../../core/alterations/CityAlterations";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { splitInventorySlots } from "../../core/utils/ItemSlotUtils";
 import {
 	getDoctorPrice, handleDoctorReaction
 } from "../../core/report/ReportCityDoctorService";
@@ -978,7 +979,7 @@ async function sendCityCollector(
 		forceSpecificEvent: number; initialMenu?: string;
 	} = { forceSpecificEvent: 0 }
 ): Promise<void> {
-	const playerInventory = await InventorySlots.getOfPlayer(player.id);
+	const playerInventory = await InventorySlots.getOfPlayer(player.id, true);
 	const playerActiveObjects = InventorySlots.slotsToActiveObjects(playerInventory);
 	const home = await Homes.getOfPlayer(player.id);
 	const homeLevel = home?.getLevel() ?? null;
@@ -986,7 +987,9 @@ async function sendCityCollector(
 	const playerData: CityPlayerData = {
 		player, inventory: playerInventory, materialMap: new Map(playerMaterials.map(m => [m.materialId, m.quantity]))
 	};
-	const services = await buildCityServicesData(playerData, city);
+	const services = await buildCityServicesData({
+		...playerData, inventory: splitInventorySlots(playerInventory).standardSlots
+	}, city);
 
 	const guildData = await buildGuildCityData({
 		player, city

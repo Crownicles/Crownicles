@@ -1,5 +1,5 @@
 import {
-	DataTypes, Model, Sequelize
+	DataTypes, Model, Op, Sequelize
 } from "sequelize";
 import Player from "./Player";
 import { CookingRecipeDataController } from "../../../../data/CookingRecipeData";
@@ -13,7 +13,7 @@ export class PlayerCookingRecipe extends Model {
 
 	declare readonly sourceMapId: number | null;
 
-	declare firstDosePending: boolean;
+	declare firstDosePending: number;
 
 	static async isRecipeDiscovered(player: Player, recipeId: string): Promise<boolean> {
 		const count = await PlayerCookingRecipe.count({
@@ -32,7 +32,7 @@ export class PlayerCookingRecipe extends Model {
 				playerId: player.id, recipeId
 			},
 			defaults: {
-				sourceMapId: sourceMapId ?? null, firstDosePending: Boolean(dose)
+				sourceMapId: sourceMapId ?? null, firstDosePending: dose ? 1 : 0
 			}
 		});
 		if (!dose) {
@@ -52,14 +52,12 @@ export class PlayerCookingRecipe extends Model {
 		if (!await player.giveItem(dose)) {
 			return false;
 		}
-		await this.update({ firstDosePending: false });
+		await this.update({ firstDosePending: this.firstDosePending - 1 });
 		return true;
 	}
 
-	static pendingDoseCount(playerId: number): Promise<number> {
-		return PlayerCookingRecipe.count({ where: {
-			playerId, firstDosePending: true
-		} });
+	static async pendingDoseCount(playerId: number): Promise<number> {
+		return await PlayerCookingRecipe.sum("firstDosePending", { where: { playerId } }) ?? 0;
 	}
 
 	static async collectFirstDoses(playerId: number): Promise<void> {
@@ -69,7 +67,7 @@ export class PlayerCookingRecipe extends Model {
 		await Player.withLocked(playerId, async locked => {
 			const pending = await PlayerCookingRecipe.findAll({
 				where: {
-					playerId, firstDosePending: true
+					playerId, firstDosePending: { [Op.gt]: 0 }
 				},
 				order: [["recipeId", "ASC"]],
 				lock: true
@@ -79,8 +77,10 @@ export class PlayerCookingRecipe extends Model {
 				if (!dose) {
 					throw new Error(`Missing first dose for recipe ${recipe.recipeId}`);
 				}
-				if (!await recipe.deliverUnderLock(locked, dose)) {
-					break;
+				while (recipe.firstDosePending > 0) {
+					if (!await recipe.deliverUnderLock(locked, dose)) {
+						return;
+					}
 				}
 			}
 		});
@@ -117,9 +117,9 @@ export function initModel(sequelize: Sequelize): void {
 			primaryKey: true
 		},
 		firstDosePending: {
-			type: DataTypes.BOOLEAN,
+			type: DataTypes.TINYINT.UNSIGNED,
 			allowNull: false,
-			defaultValue: false
+			defaultValue: 0
 		},
 		sourceMapId: {
 			type: DataTypes.INTEGER,

@@ -46,6 +46,10 @@ const POTION_NATURE_TO_RECIPE_TYPE: Partial<Record<ItemNature, RecipeType>> = {
 	[ItemNature.SPEED]: RecipeType.POTION_SPEED
 };
 
+export function isDiscoveredFrom(recipe: CookingRecipe, source: RecipeDiscoverySource): boolean {
+	return !recipe.discoveredByDefault && (recipe.discoverySource === source || recipe.additionalDiscoverySources?.includes(source) === true);
+}
+
 export class RecipeDiscoveryService {
 	/**
 	 * Keep only what the front needs to render a recipe: its name, icon and required level.
@@ -102,7 +106,7 @@ export class RecipeDiscoveryService {
 	static getProgressionUnlocks(source: ProgressionRecipeSource): ProgressionRecipeUnlock[] {
 		const milestones = PROGRESSION_RECIPE_MILESTONES[source];
 		return RecipeDiscoveryService.getSortedCandidates(
-			r => !r.discoveredByDefault && r.discoverySource === source
+			r => isDiscoveredFrom(r, source)
 		)
 			.slice(0, milestones.length)
 			.map((recipe, index) => ({
@@ -127,7 +131,7 @@ export class RecipeDiscoveryService {
 	 */
 	static async countDiscoveredFromSource(player: Player, source: RecipeDiscoverySource): Promise<number> {
 		const sourceRecipeIds = CookingRecipeDataController.instance.getAll()
-			.filter(r => !r.discoveredByDefault && r.discoverySource === source)
+			.filter(r => isDiscoveredFrom(r, source))
 			.map(r => r.id);
 		const discoveredIds = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
 		return sourceRecipeIds.filter(id => discoveredIds.includes(id)).length;
@@ -140,7 +144,7 @@ export class RecipeDiscoveryService {
 	 */
 	static discoverFromSource(player: Player, source: RecipeDiscoverySource): Promise<CookingRecipe | null> {
 		const candidates = RecipeDiscoveryService.getSortedCandidates(
-			r => !r.discoveredByDefault && r.discoverySource === source
+			r => isDiscoveredFrom(r, source)
 		);
 		return RecipeDiscoveryService.discoverFirstUndiscovered(player, candidates);
 	}
@@ -217,7 +221,7 @@ export class RecipeDiscoveryService {
 	 */
 	static async peekNextDiscovery(player: Player, source: RecipeDiscoverySource, costs: readonly number[]): Promise<RecipeDiscoveryOffer | null> {
 		const candidates = RecipeDiscoveryService.getSortedCandidates(
-			r => !r.discoveredByDefault && r.discoverySource === source
+			r => isDiscoveredFrom(r, source)
 		);
 		for (const recipe of candidates) {
 			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {

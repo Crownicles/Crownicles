@@ -1,7 +1,9 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
-import { ChestSlotsPerCategory } from "../../types/HomeFeatures";
+import {
+	ChestSlotsPerCategory, InventoryCapacity
+} from "../../types/HomeFeatures";
 import {
 	ChestAction, HomeConstants
 } from "../../constants/HomeConstants";
@@ -704,8 +706,8 @@ export class CommandReportHomeChestActionRes extends CrowniclesPacket {
 	/** Slots per category (unchanged but included for completeness) */
 	slotsPerCategory!: ChestSlotsPerCategory;
 
-	/** Max backup slots per category in the player's inventory */
-	inventoryCapacity!: ChestSlotsPerCategory;
+	/** Regular slots include equipment. Only a remedy can use the separate pocket. */
+	inventoryCapacity!: InventoryCapacity;
 }
 
 // Garden packets

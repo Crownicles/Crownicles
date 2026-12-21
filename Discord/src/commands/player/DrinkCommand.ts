@@ -5,7 +5,7 @@ import {
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import {
-	CommandDrinkPacketReq, CommandDrinkPacketRes, CommandDrinkUselessRemedy
+	CommandDrinkPacketReq, CommandDrinkPacketRes
 } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
 import i18n from "../../translations/i18n";
@@ -32,14 +32,12 @@ import {
 } from "discord.js";
 import { DiscordItemUtils } from "../../utils/DiscordItemUtils";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
-import {
-	handleClassicError, sendInteractionNotForYou
-} from "../../utils/ErrorUtils";
+import { sendInteractionNotForYou } from "../../utils/ErrorUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import {
 	ItemConstants, ItemNature
 } from "../../../../Lib/src/constants/ItemConstants";
-import { SupportItemDetails } from "../../../../Lib/src/types/SupportItemDetails";
+import { Language } from "../../../../Lib/src/Language";
 
 /**
  * Get the daily bonus packet to send to the server
@@ -48,6 +46,32 @@ import { SupportItemDetails } from "../../../../Lib/src/types/SupportItemDetails
 async function getPacket(interaction: CrowniclesInteraction): Promise<CommandDrinkPacketReq> {
 	await interaction.deferReply();
 	return makePacket(CommandDrinkPacketReq, {});
+}
+
+function drinkChoiceDescription(choice: ReactionCollectorDrinkReaction, lng: Language): string {
+	const { cure } = choice;
+	if (!cure) {
+		return DiscordItemUtils.getPotionNatureDisplay(choice.potion, lng);
+	}
+	const affection = i18n.t(`models:alterations.names.${cure.affectionId}`, { lng });
+	return cure.remainingAffectionId
+		? i18n.t("commands:drink.previewPartial", {
+			lng, affection, remaining: i18n.t(`models:alterations.names.${cure.remainingAffectionId}`, { lng })
+		})
+		: i18n.t("commands:drink.previewFull", {
+			lng, affection
+		});
+}
+
+function drinkChoiceName(choice: ReactionCollectorDrinkReaction, lng: Language): string {
+	const name = DisplayUtils.getSimpleItemName({
+		id: choice.potion.id, category: choice.potion.itemCategory
+	}, lng);
+	return choice.cure
+		? i18n.t("commands:drink.doses", {
+			lng, name, count: choice.cure.doses
+		})
+		: name;
 }
 
 export async function drinkAcceptCollector(context: PacketContext, packet: ReactionCollectorCreationPacket): Promise<ReactionCollectorReturnTypeOrNull> {
@@ -61,6 +85,7 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 	const refuseReactionIndex = packet.reactions.findIndex(r => r.type === ReactionCollectorRefuseReaction.name);
 
 	if (potions.length === 1) {
+		const [choice] = potions;
 		const embed = new CrowniclesEmbed()
 			.formatAuthor(
 				i18n.t("commands:drink.collectorTitleOneObject", {
@@ -69,10 +94,12 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 				}),
 				interaction.user
 			)
-			.setDescription(i18n.t("commands:drink.collectorDescOneObject", {
-				lng,
-				object: DisplayUtils.getItemDisplayWithStats(potions[0].potion, lng)
-			}));
+			.setDescription(choice.cure
+				? StringUtils.joinLines([drinkChoiceName(choice, lng), drinkChoiceDescription(choice, lng)])
+				: i18n.t("commands:drink.collectorDescOneObject", {
+					lng,
+					object: DisplayUtils.getItemDisplayWithStats(choice.potion, lng)
+				}));
 
 		return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context, {
 			indexes: {
@@ -101,12 +128,9 @@ export async function drinkAcceptCollector(context: PacketContext, packet: React
 					id: reaction.potion.id,
 					category: reaction.potion.itemCategory
 				}))
-				.setLabel(DisplayUtils.getSimpleItemName({
-					id: reaction.potion.id,
-					category: reaction.potion.itemCategory
-				}, lng))
+				.setLabel(drinkChoiceName(reaction, lng))
 				.setValue(i.toString(10))
-				.setDescription(DiscordItemUtils.getPotionNatureDisplay(reaction.potion as SupportItemDetails, lng))),
+				.setDescription(drinkChoiceDescription(reaction, lng))),
 			new StringSelectMenuOptionBuilder()
 				.setEmoji(parseEmoji(CrowniclesIcons.collectors.refuse)!)
 				.setLabel(i18n.t("commands:drink.collectorRefuseOption", { lng }))
@@ -165,10 +189,6 @@ function getDrinkDescriptionKey(packet: CommandDrinkPacketRes): string {
 	return packet.itemNature === ItemNature.NONE ? "descriptionNoBonus" : "description";
 }
 
-export async function handleDrinkUselessRemedy(context: PacketContext, packet: CommandDrinkUselessRemedy): Promise<void> {
-	await handleClassicError(context, "commands:drink.errors.uselessRemedy", { potionId: packet.potionId });
-}
-
 export async function handleDrinkConsumePotion(context: PacketContext, packet: CommandDrinkPacketRes): Promise<void> {
 	const interaction = MessagesUtils.getCurrentInteraction(context);
 	if (!interaction) {
@@ -186,6 +206,7 @@ export async function handleDrinkConsumePotion(context: PacketContext, packet: C
 				}), interaction.user)
 				.setDescription(StringUtils.joinLines([
 					i18n.t(`commands:drink.${getDrinkDescriptionKey(packet)}`, {
+						...packet.remedyDoses ? { count: packet.remedyDoses } : {},
 						value: packet.itemNature === ItemNature.TIME_SPEEDUP ? minutesDisplayIntl(packet.value, lng) : packet.value,
 						nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
 						lng

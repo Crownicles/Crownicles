@@ -56,7 +56,7 @@ import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects
 import { Homes } from "../database/game/models/Home";
 import { getSlotCountForCategory } from "../../../../Lib/src/types/HomeFeatures";
 import {
-	buildNewItemSlotData, ItemSlotData, itemSlotDataEquals
+	buildNewItemSlotData, ItemSlotData, itemSlotDataEquals, splitInventorySlots
 } from "./ItemSlotUtils";
 
 
@@ -502,27 +502,26 @@ export async function giveItemToPlayer(
 		item,
 		slotData
 	};
-	const inventorySlots = await InventorySlots.getOfPlayer(player.id);
-	const whoIsConcerned = {
-		player,
-		inventorySlots
-	};
+	const itemWithDetails = toItemWithDetails(player, item, slotData.itemLevel, slotData.itemEnchantmentId, slotData.remainingPotionUsages);
+	const stored = await player.giveItem(item, slotData.itemLevel, slotData.itemEnchantmentId);
+	const fullInventory = stored ? null : splitInventorySlots(await InventorySlots.getOfPlayer(player.id, true));
+	const onlyRemedyPocketFree = fullInventory && !fullInventory.remedyPocket && item instanceof Potion && !item.isRemedy();
 
 	response.push(makePacket(ItemFoundPacket, {
-		itemWithDetails: toItemWithDetails(
-			player,
-			item,
-			slotData.itemLevel,
-			slotData.itemEnchantmentId,
-			slotData.remainingPotionUsages
-		)
+		itemWithDetails,
+		...onlyRemedyPocketFree ? { onlyRemedyPocketFree } : {}
 	}));
 
-	if (await player.giveItem(item, slotData.itemLevel, slotData.itemEnchantmentId)) {
+	if (!fullInventory) {
 		await manageGiveItemRelateds(response, player, item);
 		return;
 	}
 
+	const { standardSlots: inventorySlots } = fullInventory;
+	const whoIsConcerned = {
+		player,
+		inventorySlots
+	};
 	const category = item.getCategory();
 	const invInfo = await InventoryInfos.getOfPlayer(player.id);
 	const home = await Homes.getOfPlayer(player.id);

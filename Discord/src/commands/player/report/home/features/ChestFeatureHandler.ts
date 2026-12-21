@@ -47,8 +47,13 @@ type ChestItemLists = {
 
 type ChestCapacityFlags = {
 	hasEmptySlots: boolean;
-	isInventoryFull: boolean;
+	regularSlotsFull: boolean;
+	onlyRemedyPocketFree: boolean;
 };
+
+function canWithdraw(item: ItemSlotDisplay, capacity: ChestCapacityFlags): boolean {
+	return !capacity.regularSlotsFull || (capacity.onlyRemedyPocketFree && "remedy" in item.details && item.details.remedy !== undefined);
+}
 
 export class ChestFeatureHandler implements HomeFeatureHandler {
 	public readonly featureId = HomeMenuIds.FEATURE_CHEST;
@@ -229,11 +234,12 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 	private buildItemButton(params: {
 		emoteIndex: number; customId: string; disabled?: boolean;
 	}): ButtonBuilder {
-		return new ButtonBuilder()
-			.setEmoji(parseEmoji(CrowniclesIcons.choiceEmotes[params.emoteIndex])!)
+		const button = new ButtonBuilder()
 			.setCustomId(params.customId)
 			.setStyle(ButtonStyle.Secondary)
 			.setDisabled(params.disabled ?? false);
+		const emoji = CrowniclesIcons.choiceEmotes[params.emoteIndex];
+		return emoji ? button.setEmoji(emoji) : button.setLabel(String(params.emoteIndex + 1));
 	}
 
 	/**
@@ -246,7 +252,7 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 		rows: ActionRowBuilder<ButtonBuilder>[];
 		emoteIndex: number;
 		customIdPrefix: string;
-		disabled: boolean;
+		isDisabled?: (item: ItemSlotDisplay) => boolean;
 		lng: Language;
 	}): {
 		lines: string[]; emoteIndex: number;
@@ -255,19 +261,13 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 		let { emoteIndex } = params;
 
 		for (const item of params.items) {
-			if (emoteIndex >= CrowniclesIcons.choiceEmotes.length) {
-				break;
-			}
-
-			const itemDisplay = this.formatChestItem(item.details, params.category, params.lng);
-			lines.push(`${CrowniclesIcons.choiceEmotes[emoteIndex]} - ${itemDisplay}`);
-
 			const button = this.buildItemButton({
 				emoteIndex,
-				customId: `${params.customIdPrefix}${params.category}_${item.slot}`,
-				disabled: params.disabled
+				customId: `${params.customIdPrefix}${item.slot}`,
+				disabled: params.isDisabled?.(item) ?? false
 			});
-
+			const itemDisplay = this.formatChestItem(item.details, params.category, params.lng);
+			lines.push(`${CrowniclesIcons.choiceEmotes[emoteIndex] ?? String(emoteIndex + 1)} - ${itemDisplay}`);
 			addButtonToRow(params.rows, button);
 			emoteIndex++;
 		}
@@ -446,7 +446,12 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 		const activeItem = categoryDepositableItems.find(item => item.slot === 0);
 		const backupCount = categoryDepositableItems.filter(item => item.slot > 0).length;
 		const maxBackup = Math.max(getSlotCountForCategory(chest.inventoryCapacity, catInfo.category) - 1, 0);
-		const isInventoryFull = activeItem !== undefined && backupCount >= maxBackup;
+		const regularSlotsFull = activeItem !== undefined && backupCount >= maxBackup;
+		const capacity = {
+			hasEmptySlots,
+			regularSlotsFull,
+			onlyRemedyPocketFree: regularSlotsFull && catInfo.category === ItemCategory.POTION && chest.inventoryCapacity.remedyPocketFree
+		};
 
 		const inventoryInfo = i18n.t("commands:report.city.homes.chest.inventoryInfo", {
 			lng: ctx.lng,
@@ -457,7 +462,7 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 
 		const text = StringUtils.joinParagraphs([
 			StringUtils.joinLines([header, inventoryInfo]),
-			this.buildWarningBanners(ctx.lng, hasEmptySlots, isInventoryFull),
+			this.buildWarningBanners(ctx.lng, capacity),
 			...this.buildCategorySections(
 				ctx,
 				catInfo,
@@ -465,10 +470,7 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 					chestItems: categoryChestItems,
 					depositableItems: categoryDepositableItems
 				},
-				{
-					hasEmptySlots,
-					isInventoryFull
-				},
+				capacity,
 				rows
 			)
 		]);
@@ -487,10 +489,12 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 	/**
 	 * Build warning banners for chest/inventory full states.
 	 */
-	private buildWarningBanners(lng: Language, hasEmptySlots: boolean, isInventoryFull: boolean): string {
+	private buildWarningBanners(lng: Language, capacity: ChestCapacityFlags): string {
 		return StringUtils.joinLines([
-			!hasEmptySlots && i18n.t("commands:report.city.homes.chest.chestFull", { lng }),
-			isInventoryFull && i18n.t("commands:report.city.homes.chest.inventoryFullLabel", { lng })
+			!capacity.hasEmptySlots && i18n.t("commands:report.city.homes.chest.chestFull", { lng }),
+			capacity.regularSlotsFull && i18n.t(capacity.onlyRemedyPocketFree
+				? "commands:inventory.onlyRemedyPocketFree"
+				: "commands:report.city.homes.chest.inventoryFullLabel", { lng })
 		]);
 	}
 
@@ -508,41 +512,45 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 			chestItems, depositableItems
 		} = items;
 
-		const bothFull = !capacity.hasEmptySlots && capacity.isInventoryFull;
-		const isSwapMode = bothFull && chestItems.length > 0 && depositableItems.length > 0;
-		const sections = isSwapMode
-			? this.buildChestSwapSection(ctx, catInfo, items, rows)
-			: this.buildChestDepositWithdrawSections(ctx, catInfo, items, capacity, rows);
-
-		// When nothing was displayed at all, no section could add an emote, so a dedicated hint is shown
-		const hasNoItems = chestItems.length === 0 && depositableItems.length === 0;
-		if (hasNoItems) {
-			return [...sections, i18n.t("commands:report.city.homes.chest.noStoredItems", { lng: ctx.lng })];
+		if (chestItems.length === 0 && depositableItems.length === 0) {
+			return [i18n.t("commands:report.city.homes.chest.noStoredItems", { lng: ctx.lng })];
 		}
 
-		return sections;
-	}
+		const swap = !capacity.hasEmptySlots && capacity.regularSlotsFull && chestItems.length > 0 && depositableItems.length > 0;
+		const sections: string[] = [];
+		let emoteIndex = 0;
+		if (depositableItems.length > 0) {
+			const result = this.addItemSectionWithButtons({
+				items: depositableItems,
+				category: catInfo.category,
+				rows,
+				emoteIndex,
+				customIdPrefix: `${swap ? HomeMenuIds.CHEST_SWAP_SELECT_PREFIX : HomeMenuIds.CHEST_DEPOSIT_PREFIX}${catInfo.category}_`,
+				isDisabled: () => !swap && !capacity.hasEmptySlots,
+				lng: ctx.lng
+			});
+			const title = i18n.t(swap ? "commands:report.city.homes.chest.swapSection" : "commands:report.city.homes.chest.depositSection", { lng: ctx.lng });
+			sections.push(StringUtils.joinLines([title, ...result.lines]));
+			emoteIndex = result.emoteIndex;
+		}
 
-	private buildChestSwapSection(
-		ctx: HomeFeatureHandlerContext,
-		catInfo: typeof CATEGORY_INFO[number],
-		items: ChestItemLists,
-		rows: ActionRowBuilder<ButtonBuilder>[]
-	): string[] {
-		// Swap mode: inventory items initiate the swap, chest items stay visible so the player can pick knowingly
-		const result = this.addItemSectionWithButtons({
-			items: items.depositableItems,
-			category: catInfo.category,
-			rows,
-			emoteIndex: 0,
-			customIdPrefix: HomeMenuIds.CHEST_SWAP_SELECT_PREFIX,
-			disabled: false,
-			lng: ctx.lng
-		});
-		return [
-			StringUtils.joinLines([i18n.t("commands:report.city.homes.chest.swapSection", { lng: ctx.lng }), ...result.lines]),
-			this.buildChestContentSection(ctx, catInfo, items.chestItems)
-		];
+		// A full reserve still allows a direct withdrawal into a free remedy pocket, alongside swaps.
+		if (swap && !chestItems.some(item => canWithdraw(item, capacity))) {
+			sections.push(this.buildChestContentSection(ctx, catInfo, chestItems));
+		}
+		else if (chestItems.length > 0) {
+			const result = this.addItemSectionWithButtons({
+				items: chestItems,
+				category: catInfo.category,
+				rows,
+				emoteIndex,
+				customIdPrefix: `${HomeMenuIds.CHEST_WITHDRAW_PREFIX}${catInfo.category}_`,
+				isDisabled: item => !canWithdraw(item, capacity),
+				lng: ctx.lng
+			});
+			sections.push(StringUtils.joinLines([i18n.t("commands:report.city.homes.chest.withdrawSection", { lng: ctx.lng }), ...result.lines]));
+		}
+		return sections;
 	}
 
 	/**
@@ -560,50 +568,6 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 				item: this.formatChestItem(item.details, catInfo.category, ctx.lng)
 			}))
 		]);
-	}
-
-	private buildChestDepositWithdrawSections(
-		ctx: HomeFeatureHandlerContext,
-		catInfo: typeof CATEGORY_INFO[number],
-		items: ChestItemLists,
-		capacity: ChestCapacityFlags,
-		rows: ActionRowBuilder<ButtonBuilder>[]
-	): string[] {
-		const {
-			chestItems, depositableItems
-		} = items;
-		const sections: string[] = [];
-		let emoteIndex = 0;
-
-		// Normal mode: deposit + withdraw sections
-		if (depositableItems.length > 0) {
-			const result = this.addItemSectionWithButtons({
-				items: depositableItems,
-				category: catInfo.category,
-				rows,
-				emoteIndex,
-				customIdPrefix: HomeMenuIds.CHEST_DEPOSIT_PREFIX,
-				disabled: !capacity.hasEmptySlots,
-				lng: ctx.lng
-			});
-			sections.push(StringUtils.joinLines([i18n.t("commands:report.city.homes.chest.depositSection", { lng: ctx.lng }), ...result.lines]));
-			emoteIndex = result.emoteIndex;
-		}
-
-		if (chestItems.length > 0) {
-			const result = this.addItemSectionWithButtons({
-				items: chestItems,
-				category: catInfo.category,
-				rows,
-				emoteIndex,
-				customIdPrefix: HomeMenuIds.CHEST_WITHDRAW_PREFIX,
-				disabled: capacity.isInventoryFull,
-				lng: ctx.lng
-			});
-			sections.push(StringUtils.joinLines([i18n.t("commands:report.city.homes.chest.withdrawSection", { lng: ctx.lng }), ...result.lines]));
-		}
-
-		return sections;
 	}
 
 	private async handleChestActionByPrefix({
@@ -678,20 +642,14 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 		});
 
 		const rows: ActionRowBuilder<ButtonBuilder>[] = [new ActionRowBuilder<ButtonBuilder>()];
-		const targetLines: string[] = [];
-
-		// Build swap target buttons using helper
-		for (let j = 0; j < categoryChestItems.length && j < CrowniclesIcons.choiceEmotes.length; j++) {
-			const chestItem = categoryChestItems[j];
-			targetLines.push(`${CrowniclesIcons.choiceEmotes[j]} - ${this.formatChestItem(chestItem.details, catInfo.category, ctx.lng)}`);
-
-			const button = this.buildItemButton({
-				emoteIndex: j,
-				customId: `${HomeMenuIds.CHEST_SWAP_TARGET_PREFIX}${catInfo.category}_${inventorySlot}_${chestItem.slot}`
-			});
-
-			addButtonToRow(rows, button);
-		}
+		const { lines: targetLines } = this.addItemSectionWithButtons({
+			items: categoryChestItems,
+			category: catInfo.category,
+			rows,
+			emoteIndex: 0,
+			customIdPrefix: `${HomeMenuIds.CHEST_SWAP_TARGET_PREFIX}${catInfo.category}_${inventorySlot}_`,
+			lng: ctx.lng
+		});
 
 		// Back button
 		addButtonToRow(rows, new ButtonBuilder()

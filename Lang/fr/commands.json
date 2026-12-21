@@ -625,7 +625,9 @@
     "title": "{emote:other.advice} Idées"
   },
   "inventory": {
-    "remedyPocket": "Poche réservée à un remède",
+    "remedyPocket": "{emote:itemNatures.8} Poche réservée aux remèdes",
+    "emptyRemedyPocket": "Vide",
+    "onlyRemedyPocketFree": "{emote:itemNatures.8} Seule la poche à remède est libre.",
     "pendingDoses": "Doses offertes en attente : **{{amount}}**. Libérez une place puis utilisez {command:drink} pour les récupérer.",
     "firstDose": "Une première dose est offerte avec chaque nouvelle recette de remède. Si votre sac est plein, elle vous attend dans {command:drink} dès qu'une place se libère.",
     "armors_one": "Armure/Bouclier ({{count}}/{{max}}) :",
@@ -669,8 +671,8 @@
     "randomItemTitle": "{{pseudo}}, vous avez trouvé quelque chose !",
     "randomItemAcceptTitle": "Vous avez déjà un équipement, souhaitez-vous le vendre ?",
     "randomItemAcceptTitlePotion": "Vous avez déjà une potion. Voulez-vous remplacer votre potion actuelle par la potion trouvée ?",
-    "randomItemFooterPotion": "Utilisez {emote:collectors.accept} pour garder la potion trouvée et remplacer votre potion actuelle, {emote:items.drinkPotion} pour consommer la potion trouvée, {emote:collectors.refuse} pour jeter la potion trouvée.",
-    "randomItemFooterPotionChoice": "Utilisez un numéro pour remplacer une potion par la potion trouvée, {emote:items.drinkPotion} pour consommer la potion trouvée, {emote:collectors.refuse} pour jeter la potion trouvée.",
+    "randomItemFooterPotion": "{emote:collectors.accept} Remplacer la potion actuelle · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
+    "randomItemFooterPotionChoice": "Choisissez le numéro de la potion à remplacer · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
     "acceptedTitle": "{{pseudo}}, vous avez reçu un équipement !",
     "chooseItemToReplaceTitle": "Choisissez un objet à remplacer"
   },
@@ -2414,30 +2416,19 @@
         "info": "Vous recevrez le badge dans les heures qui suivront le paiement. Pour plus d'informations sur les badges utilisez la commande {command:help}."
       },
       "remedyHerbalTea": {
-        "name": "{emote:potions.98} $t(models:potions.98)",
-        "info": "Guérit : {emote:effects.sick} **$t(models:alterations.names.sick)**. En partie : {emote:effects.infectedWound} **$t(models:alterations.names.infectedWound)**, {emote:effects.feverish} **$t(models:alterations.names.feverish)**, {emote:effects.weakened} **$t(models:alterations.names.weakened)**."
+        "name": "{emote:potions.98} $t(models:potions.98)"
       },
       "remedyMoonInfusion": {
-        "name": "{emote:potions.99} $t(models:potions.99)",
-        "info": "Guérit : {emote:effects.drunk} **$t(models:alterations.names.drunk)**, {emote:effects.confounded} **$t(models:alterations.names.confounded)**. En partie : {emote:effects.astray} **$t(models:alterations.names.astray)**."
+        "name": "{emote:potions.99} $t(models:potions.99)"
       },
-      "remedyFieryBroth": {
-        "name": "{emote:potions.100} $t(models:potions.100)",
-        "info": "Guérit : {emote:effects.freezing} **$t(models:alterations.names.freezing)**, {emote:effects.hypothermia} **$t(models:alterations.names.hypothermia)**. En partie : {emote:effects.feverish} **$t(models:alterations.names.feverish)**."
+      "remedyHotSoup": {
+        "name": "{emote:potions.100} $t(models:potions.100)"
       },
-      "remedyStew": {
-        "name": "{emote:potions.101} $t(models:potions.101)",
-        "info": "Guérit : {emote:effects.starving} **$t(models:alterations.names.starving)**, {emote:effects.famished} **$t(models:alterations.names.famished)**. En partie : {emote:effects.weakened} **$t(models:alterations.names.weakened)**."
-      },
-      "remedyPoultice": {
-        "name": "{emote:potions.102} $t(models:potions.102)",
-        "info": "Guérit : {emote:effects.burning} **$t(models:alterations.names.burning)**, {emote:effects.infectedWound} **$t(models:alterations.names.infectedWound)**."
-      },
-      "remedyCrystalOintment": {
-        "name": "{emote:potions.103} $t(models:potions.103)",
-        "info": "Guérit : {emote:effects.hurt} **$t(models:alterations.names.hurt)**, {emote:effects.injured} **$t(models:alterations.names.injured)**."
+      "remedyHealingBalm": {
+        "name": "{emote:potions.102} $t(models:potions.102)"
       }
-    }
+    },
+    "remedyInfo": "{emote:itemNatures.8} Effet d’une dose : {{affections}}"
   },
   "classesInfo": {
     "title": {
@@ -3069,13 +3060,13 @@
     "errors": {
       "noAvailablePotions": "Vous n'avez malheureusement aucune potion consommable dans votre inventaire ! Les potions de combats ne peuvent pas être consommées via cette commande.",
       "cancel": "Vous ne buvez pas de potion.",
-      "uselessRemedy": "{emote:potions.{{potionId}}} **$t(models:potions.{{potionId}})** ne soigne aucune de vos affections : vous gardez ce remède pour plus tard."
+      "uselessRemedy": "{emote:itemNatures.8} Aucun de vos remèdes ne soigne votre état actuel. Vous les conservez."
     },
     "title": "{{pseudo}}, vous avez bu une potion !",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} Vous consommez une potion... Ça ne semble pas très efficace",
     "description": "{emote:unitValues.{{nature}}} $t(commands:drink.natureText.{{nature}}) **{{value}}** !",
     "titleRemedy": "{{pseudo}}, vous prenez un remède !",
-    "descriptionRemedy": "{emote:itemNatures.8} Vous prenez votre remède.",
+    "descriptionRemedy": "{emote:itemNatures.8} Doses utilisées : **{{count}}**",
     "natureText": {
       "health": "Vie gagnée :",
       "energy": "Énergie gagnée :",
@@ -3086,7 +3077,11 @@
     "collectorTitle": "{{pseudo}}, choix de votre potion !",
     "collectorDesc": "Choisissez une potion à boire dans la liste ci-dessous :",
     "collectorRefuseOption": "Annuler",
-    "menuPlaceholder": "Sélectionnez une potion"
+    "menuPlaceholder": "Sélectionnez une potion",
+    "previewFull": "{{affection}} → guérison complète",
+    "previewPartial": "{{affection}} → il reste {{remaining}}",
+    "doses_one": "{{name}} · {{count}} dose",
+    "doses_other": "{{name}} · {{count}} doses"
   },
   "petSell": {
     "noPet": "Vous n'avez aucun familier à vendre !",

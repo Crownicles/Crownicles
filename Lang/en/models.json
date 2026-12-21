@@ -1,10 +1,8 @@
 {
   "alterations": {
     "remedySources": {
-      "recipeFarmer": "recipe sold by the farmer in the plains",
-      "recipeGaspard": "recipe sold by Gaspard Jo on your travels",
-      "recipePlayerLevel": "recipe learned at character level {{requiredProgress}}",
-      "recipeCampaign": "recipe learned after {{requiredProgress}} campaign missions"
+      "recipeMerchants": "recipe sold by the plains farmer or Gaspard Jo",
+      "recipeProgression": "recipe learned at character level {{requiredLevel}} or after {{requiredMissions}} campaign missions"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per power point, up to {{percent}}% of the remaining time, even at the HP cap.",
@@ -60,6 +58,12 @@
       "hungry": "You will eat the next ration meant for your pet.",
       "sluggish": "Your speed counts as **0** in events.",
       "impairedJudgement": "You cannot change class, create a guild, buy or sell a pet, or make purchases at the notary's office."
+    },
+    "remedies": {
+      "herbalTea": "$t(models:potions.98)",
+      "moonInfusion": "$t(models:potions.99)",
+      "hotSoup": "$t(models:potions.100)",
+      "healingBalm": "$t(models:potions.102)"
     }
   },
   "armors": {
@@ -2270,7 +2274,11 @@
     "94": "ChocoChoc bar",
     "95": "Amazing Speed Mega Potion",
     "96": "Tisane Tisane",
-    "97": "Quick Infusion"
+    "97": "Quick Infusion",
+    "98": "Medicinal tea",
+    "99": "Clarity infusion",
+    "100": "Hot soup",
+    "102": "Healing balm"
   },
   "weapons": {
     "0": "Fist",
@@ -2722,7 +2730,11 @@
       "material_explosive_3": "Ancestral Intonator",
       "material_wood_1": "Hardwood",
       "material_wood_2": "Enchanted Wood",
-      "material_wood_3": "World Tree Wood"
+      "material_wood_3": "World Tree Wood",
+      "remedy_herbal_tea": "$t(models:potions.98)",
+      "remedy_moon_infusion": "$t(models:potions.99)",
+      "remedy_hot_soup": "$t(models:potions.100)",
+      "remedy_healing_balm": "$t(models:potions.102)"
     }
   }
 }

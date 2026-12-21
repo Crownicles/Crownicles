@@ -48,7 +48,9 @@ function buildChestActionError(error: ChestError): ChestActionResult {
 		chestItems: [],
 		depositableItems: [],
 		slotsPerCategory: EMPTY_SLOTS_PER_CATEGORY,
-		inventoryCapacity: EMPTY_SLOTS_PER_CATEGORY
+		inventoryCapacity: {
+			...EMPTY_SLOTS_PER_CATEGORY, remedyPocketFree: false
+		}
 	};
 }
 
@@ -196,7 +198,7 @@ async function runChestActionUnderLock(
 	}
 
 	// Build refreshed chest data
-	const playerInventory = await InventorySlots.getOfPlayer(player.id);
+	const playerInventory = await InventorySlots.getOfPlayer(player.id, true);
 	const refreshedData = await buildChestData(home, homeLevel, playerInventory, player);
 
 	return {

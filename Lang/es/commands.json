@@ -624,7 +624,9 @@
     "title": ":bulb: Ideas"
   },
   "inventory": {
-    "remedyPocket": "Bolsillo reservado para un remedio",
+    "remedyPocket": "{emote:itemNatures.8} Bolsillo exclusivo para remedios",
+    "emptyRemedyPocket": "Vacío",
+    "onlyRemedyPocketFree": "{emote:itemNatures.8} Solo queda libre el bolsillo para remedios.",
     "pendingDoses": "Dosis gratuitas pendientes: **{{amount}}**. Haz sitio y usa {command:drink} para recogerlas.",
     "firstDose": "Con cada nueva receta de remedio recibes la primera dosis gratis. Si tienes la bolsa llena, usa {command:drink} para recogerla cuando tengas espacio.",
     "armors_one": "Armadura/Escudo ({{count}}/{{max}}) :",
@@ -668,8 +670,8 @@
     "randomItemTitle": "{{pseudo}}¡has encontrado algo!",
     "randomItemAcceptTitle": "¿Ya posee un equipo? ¿Le gustaría venderlo?",
     "randomItemAcceptTitlePotion": "Ya tienes una poción. ¿Quieres sustituir tu poción actual por la que acabas de encontrar?",
-    "randomItemFooterPotion": "Usa {emote:collectors.accept} para conservar la poción encontrada y reemplazar tu poción actual, {emote:items.drinkPotion} para consumir la poción encontrada, {emote:collectors.refuse} para descartar la poción encontrada.",
-    "randomItemFooterPotionChoice": "Utiliza un número para sustituir una poción por la poción encontrada, {emote:items.drinkPotion} para consumir la poción encontrada, {emote:collectors.refuse} para descartar la poción encontrada.",
+    "randomItemFooterPotion": "{emote:collectors.accept} Sustituir la poción actual · {emote:items.drinkPotion} Beber la nueva · {emote:collectors.refuse} Descartar la nueva",
+    "randomItemFooterPotionChoice": "Elige el número de la poción que quieres sustituir · {emote:items.drinkPotion} Beber la nueva · {emote:collectors.refuse} Descartar la nueva",
     "acceptedTitle": "{{pseudo}}¡Te han equipado!",
     "chooseItemToReplaceTitle": "Elija un objeto para sustituir"
   },
@@ -2352,8 +2354,21 @@
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Insignia de maestro de misiones",
         "info": "Recibirá su insignia en las horas siguientes al pago. {command:help}Para obtener más información sobre las insignias, utilice el comando ."
+      },
+      "remedyHerbalTea": {
+        "name": "{emote:potions.98} $t(models:potions.98)"
+      },
+      "remedyMoonInfusion": {
+        "name": "{emote:potions.99} $t(models:potions.99)"
+      },
+      "remedyHotSoup": {
+        "name": "{emote:potions.100} $t(models:potions.100)"
+      },
+      "remedyHealingBalm": {
+        "name": "{emote:potions.102} $t(models:potions.102)"
       }
-    }
+    },
+    "remedyInfo": "{emote:itemNatures.8} Efecto de una dosis: {{affections}}"
   },
   "classesInfo": {
     "title": {
@@ -2917,7 +2932,8 @@
     "relief": "Duración reducida en **{{duration}}**: {{affection}}",
     "errors": {
       "noAvailablePotions": "Desafortunadamente, ¡no tienes pociones consumibles en tu inventario! Las pociones de combate no se pueden consumir con este comando.",
-      "cancel": "No bebes pociones."
+      "cancel": "No bebes pociones.",
+      "uselessRemedy": "{emote:itemNatures.8} Ninguno de tus remedios sirve para tu estado actual. Los conservas todos."
     },
     "title": "{{pseudo}}¡te has bebido una poción!",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} Consumes una poción... No parece muy efectiva",
@@ -2932,7 +2948,13 @@
     "collectorTitle": "{{pseudo}}¡Elige tu poción!",
     "collectorDesc": "Elige una poción para beber de la siguiente lista:",
     "collectorRefuseOption": "Cancelar",
-    "menuPlaceholder": "Seleccione una poción"
+    "menuPlaceholder": "Seleccione una poción",
+    "titleRemedy": "¡{{pseudo}}, usas un remedio!",
+    "descriptionRemedy": "{emote:itemNatures.8} Dosis usadas: **{{count}}**",
+    "previewFull": "{{affection}} → curación completa",
+    "previewPartial": "{{affection}} → queda {{remaining}}",
+    "doses_one": "{{name}} · {{count}} dosis",
+    "doses_other": "{{name}} · {{count}} dosis"
   },
   "petSell": {
     "noPet": "¡No tienes mascotas que vender!",

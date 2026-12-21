@@ -580,7 +580,7 @@ describe("applySpreadHealthLossUnderLock", () => {
 		if (priorReport) {
 			await underLock(() => applySpreadHealthLossUnderLock(player, response, new Date(NOW)));
 		}
-		await underLock(() => cureAffectionUnderLock(player, COOKED_REMEDIES.POULTICE, notice(response)));
+		await underLock(() => cureAffectionUnderLock(player, COOKED_REMEDIES.HEALING_BALM, notice(response)));
 		const due = Math.floor(Math.round(player.getMaxHealth() * 0.1) * 0.6);
 		expect(harness.row).toMatchObject({ health: 40 - due, affectionId: Effect.NO_EFFECT.id });
 		expect(response.filter(packet => packet instanceof PlayerAffectionHealthLostPacket)).toMatchObject([{ healthLost: due }]);

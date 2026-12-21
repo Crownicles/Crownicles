@@ -2234,12 +2234,10 @@
     "95": "Potion méga incroyable de vitesse",
     "96": "Tisane tiède",
     "97": "Infusion rapide",
-    "98": "Tisane",
-    "99": "Infusion lunaire",
-    "100": "Bouillon ardent",
-    "101": "Ragoût",
-    "102": "Cataplasme",
-    "103": "Onguent de cristal"
+    "98": "Tisane médicinale",
+    "99": "Infusion de lucidité",
+    "100": "Soupe chaude",
+    "102": "Baume cicatrisant"
   },
   "weapons": {
     "0": "Poing",
@@ -2692,12 +2690,10 @@
       "material_wood_1": "Bois pétrifié",
       "material_wood_2": "Bois enchanté",
       "material_wood_3": "Bois de l'arbre-monde",
-      "remedy_herbal_tea": "Tisane",
-      "remedy_moon_infusion": "Infusion lunaire",
-      "remedy_fiery_broth": "Bouillon ardent",
-      "remedy_stew": "Ragoût",
-      "remedy_poultice": "Cataplasme",
-      "remedy_crystal_ointment": "Onguent de cristal"
+      "remedy_herbal_tea": "$t(models:potions.98)",
+      "remedy_moon_infusion": "$t(models:potions.99)",
+      "remedy_hot_soup": "$t(models:potions.100)",
+      "remedy_healing_balm": "$t(models:potions.102)"
     }
   },
   "alterations": {
@@ -2808,18 +2804,12 @@
       "sleep": "Sommeil",
       "cityArrival": "Arrivée en ville",
       "guildBonus": "Soins de la guilde",
-      "herbalTea": "Tisane",
-      "moonInfusion": "Infusion lunaire",
-      "fieryBroth": "Bouillon ardent",
-      "stew": "Ragoût",
-      "poultice": "Cataplasme",
-      "crystalOintment": "Onguent de cristal"
+      "herbalTea": "$t(models:potions.98)",
+      "moonInfusion": "$t(models:potions.99)",
+      "hotSoup": "$t(models:potions.100)",
+      "healingBalm": "$t(models:potions.102)"
     },
     "remedySources": {
-      "recipeFarmer": "recette à acheter au fermier dans les plaines",
-      "recipeGaspard": "recette à acheter à Gaspard Jo en voyage",
-      "recipePlayerLevel": "recette apprise au niveau {{requiredProgress}} de votre personnage",
-      "recipeCampaign": "recette apprise après {{requiredProgress}} missions de campagne",
       "inventory": "dans votre inventaire",
       "recipeKnown": "à cuisiner, recette connue",
       "recipeKnownWithoutFurnace": "recette connue, mais il faut une maison avec un fourneau pour la cuisiner",
@@ -2829,7 +2819,9 @@
       "anyInn": "à l'auberge d'une ville ou dans votre maison",
       "sleep": "en dormant",
       "cityArrival": "en arrivant en ville",
-      "guildBonus": "par chance, au bonus journalier de votre guilde"
+      "guildBonus": "par chance, au bonus journalier de votre guilde",
+      "recipeMerchants": "recette vendue par le fermier des plaines ou Gaspard Jo",
+      "recipeProgression": "recette apprise au niveau {{requiredLevel}} du personnage ou après {{requiredMissions}} missions de campagne"
     },
     "effects": {
       "fragile": "Vous subissez plus de dégâts.",

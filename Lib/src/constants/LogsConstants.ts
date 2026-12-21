@@ -138,7 +138,9 @@ export enum ShopItemType {
 	REMEDY_FIERY_BROTH,
 	REMEDY_STEW,
 	REMEDY_POULTICE,
-	REMEDY_CRYSTAL_OINTMENT
+	REMEDY_CRYSTAL_OINTMENT,
+	REMEDY_HOT_SOUP,
+	REMEDY_HEALING_BALM
 }
 
 export const ShopItemTypeToString: Record<ShopItemType, string> = {
@@ -177,5 +179,7 @@ export const ShopItemTypeToString: Record<ShopItemType, string> = {
 	[ShopItemType.REMEDY_FIERY_BROTH]: "remedyFieryBroth",
 	[ShopItemType.REMEDY_STEW]: "remedyStew",
 	[ShopItemType.REMEDY_POULTICE]: "remedyPoultice",
-	[ShopItemType.REMEDY_CRYSTAL_OINTMENT]: "remedyCrystalOintment"
+	[ShopItemType.REMEDY_CRYSTAL_OINTMENT]: "remedyCrystalOintment",
+	[ShopItemType.REMEDY_HOT_SOUP]: "remedyHotSoup",
+	[ShopItemType.REMEDY_HEALING_BALM]: "remedyHealingBalm"
 };

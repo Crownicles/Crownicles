@@ -9,7 +9,7 @@ export const commandInfo: ITestCommand = {
 	aliases: ["learnr"],
 	commandFormat: "<recipe id>",
 	typeWaited: { "recipe id": TypeKey.STRING },
-	description: "Apprend une recette au joueur testeur, avec sa première dose pour un remède. Voir Core/resources/cooking/recipes/ pour les IDs, par exemple remedy_crystal_ointment."
+	description: "Apprend une recette au joueur testeur, avec sa première dose pour un remède. Voir Core/resources/cooking/recipes/ pour les IDs, par exemple remedy_healing_balm."
 };
 
 const learnRecipeTestCommand: ExecuteTestCommandLike = async (player, args) => {

@@ -56,13 +56,11 @@ describe("getApothecaryShopItems", () => {
 		expect([...prices.keys()]).toEqual([
 			ShopItemType.REMEDY_HERBAL_TEA,
 			ShopItemType.REMEDY_MOON_INFUSION,
-			ShopItemType.REMEDY_FIERY_BROTH,
-			ShopItemType.REMEDY_STEW,
-			ShopItemType.REMEDY_POULTICE,
-			ShopItemType.REMEDY_CRYSTAL_OINTMENT
+			ShopItemType.REMEDY_HOT_SOUP,
+			ShopItemType.REMEDY_HEALING_BALM
 		]);
 		expect(prices.get(ShopItemType.REMEDY_HERBAL_TEA)).toBe(900);
-		expect(prices.get(ShopItemType.REMEDY_CRYSTAL_OINTMENT)).toBe(1150);
+		expect(prices.get(ShopItemType.REMEDY_HEALING_BALM)).toBe(1150);
 		expect(getApothecaryShopItems(veteran).every(item => item.amounts.length === 1 && item.amounts[0] === 1)).toBe(true);
 	});
 });

@@ -44,7 +44,7 @@ function fakeDiscoveryTable(initiallyKnown: string[] = []): DiscoveredRecipe[] {
 function recipesOfSource(source: RecipeDiscoverySource, recipeType?: RecipeType): CookingRecipe[] {
 	return CookingRecipeDataController.instance.getAll()
 		.filter(recipe => !recipe.discoveredByDefault
-			&& recipe.discoverySource === source
+			&& (recipe.discoverySource === source || recipe.additionalDiscoverySources?.includes(source))
 			&& (recipeType === undefined || recipe.recipeType === recipeType))
 		.sort((a, b) => a.level - b.level || a.id.localeCompare(b.id));
 }
@@ -60,9 +60,12 @@ describe("RecipeDiscoveryService", () => {
 		it("offers a remedy first at each merchant for 15 coins", async () => {
 			fakeDiscoveryTable();
 			expect(await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.FARMER, FARMER_RECIPE_COSTS))
-				.toMatchObject({ recipe: { id: "remedy_stew" }, cost: 15 });
+				.toMatchObject({ recipe: { id: "remedy_hot_soup" }, cost: 15 });
 			expect(await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.GASPARD_JO, GASPARD_JO_RECIPE_COSTS))
-				.toMatchObject({ recipe: { id: "remedy_fiery_broth" }, cost: 15 });
+				.toMatchObject({ recipe: { id: "remedy_hot_soup" }, cost: 15 });
+			await RecipeDiscoveryService.discoverFromSource(player, RecipeDiscoverySource.FARMER);
+			const next = await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.GASPARD_JO, GASPARD_JO_RECIPE_COSTS);
+			expect(next?.recipe.id).toBe("material_wood_2");
 		});
 
 		it("should hand out the recipes of the source one by one, lowest level first, then nothing", async () => {
@@ -94,7 +97,7 @@ describe("RecipeDiscoveryService", () => {
 
 			expect(await RecipeDiscoveryService.countDiscoveredFromSource(player, RecipeDiscoverySource.FARMER)).toBe(2);
 			expect(await RecipeDiscoveryService.countDiscoveredFromSource(player, RecipeDiscoverySource.WITCH)).toBe(1);
-			expect(await RecipeDiscoveryService.countDiscoveredFromSource(player, RecipeDiscoverySource.GASPARD_JO)).toBe(0);
+			expect(await RecipeDiscoveryService.countDiscoveredFromSource(player, RecipeDiscoverySource.GASPARD_JO)).toBe(1);
 		});
 	});
 
@@ -120,7 +123,8 @@ describe("RecipeDiscoveryService", () => {
 				level: recipe.level,
 				recipeType: recipe.recipeType
 			})));
-			expect(firstSync.filter(recipe => recipe.firstDose).map(recipe => recipe.recipeId)).toEqual(["remedy_crystal_ointment"]);
+			expect(firstSync.filter(recipe => recipe.firstDose).map(recipe => recipe.recipeId)).toEqual(["remedy_healing_balm"]);
+			expect(await RecipeDiscoveryService.syncProgressionRecipes(player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 15)).toEqual([]);
 			expect(secondSync).toEqual([]);
 			expect(table.map(row => row.recipeId)).toEqual(expectedRecipes.map(recipe => recipe.id));
 		});

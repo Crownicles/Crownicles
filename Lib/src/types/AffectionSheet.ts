@@ -17,7 +17,10 @@ export type RemedyAvailability = {
 
 	// The cooking level teaching the recipe of the remedy, with the source REMEDY_SOURCES.RECIPE_AT_COOKING_LEVEL
 	cookingLevel?: number;
-	requiredProgress?: number;
+	progression?: {
+		requiredLevel: number;
+		requiredMissions: number;
+	};
 };
 
 /**

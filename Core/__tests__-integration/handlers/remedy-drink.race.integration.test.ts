@@ -95,7 +95,7 @@ describe("a remedy drunk several times at once", () => {
 		});
 	});
 
-	async function createSickPlayerWithTwoHerbalTeas(herbalTeaId: number): Promise<PlayerType> {
+	async function createSickPlayerWithTwoDoses(potionId: number): Promise<PlayerType> {
 		const now = Date.now();
 		const player = await Player.create({
 			keycloakId: "remedy-drink-race",
@@ -122,7 +122,7 @@ describe("a remedy drunk several times at once", () => {
 			playerId: player.id,
 			slot,
 			itemCategory: ItemCategory.POTION,
-			itemId: herbalTeaId,
+			itemId: potionId,
 			itemLevel: 0,
 			itemEnchantmentId: null
 		})));
@@ -137,7 +137,7 @@ describe("a remedy drunk several times at once", () => {
 		if (!city) {
 			throw new Error("Missing Ville Forte");
 		}
-		const player = await createSickPlayerWithTwoHerbalTeas(remedies.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA).id);
+		const player = await createSickPlayerWithTwoDoses(remedies.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA).id);
 		await player.update({
 			insideCity: true, mapLinkId: 11, money: 2000, level: 30, health: 5, affectionId: Effect.INFECTED_WOUND.id
 		});
@@ -182,22 +182,22 @@ describe("a remedy drunk several times at once", () => {
 		expect(await player.giveItem(standard)).toBe(true);
 		expect(await player.giveItem(standard)).toBe(false);
 		const discoveries = await runAllOrThrow(Array.from({ length: N_CONCURRENT }, () =>
-			PlayerCookingRecipe.discoverRecipe(player, "remedy_stew")));
+			PlayerCookingRecipe.discoverRecipe(player, "remedy_hot_soup")));
 		expect(discoveries.filter(Boolean)).toHaveLength(1);
-		const stew = remedies.getRemedyPotion(COOKED_REMEDIES.STEW);
-		const broth = remedies.getRemedyPotion(COOKED_REMEDIES.FIERY_BROTH);
-		expect(await InventorySlots.getOfPlayer(player.id)).not.toContainEqual(expect.objectContaining({ itemId: stew.id }));
+		const soup = remedies.getRemedyPotion(COOKED_REMEDIES.HOT_SOUP);
+		const balm = remedies.getRemedyPotion(COOKED_REMEDIES.HEALING_BALM);
+		expect(await InventorySlots.getOfPlayer(player.id)).not.toContainEqual(expect.objectContaining({ itemId: soup.id }));
 		expect(await InventorySlots.getOfPlayer(player.id, true)).toContainEqual(expect.objectContaining({
-			slot: InventoryConstants.REMEDY_POCKET, itemId: stew.id
+			slot: InventoryConstants.REMEDY_POCKET, itemId: soup.id
 		}));
-		await PlayerCookingRecipe.discoverRecipe(player, "remedy_fiery_broth");
+		await PlayerCookingRecipe.discoverRecipe(player, "remedy_healing_balm");
 		await PlayerCookingRecipe.collectFirstDoses(player.id);
 		expect(await PlayerCookingRecipe.pendingDoseCount(player.id)).toBe(1);
-		expect(await InventorySlots.removePotionIfHeld(player.id, InventoryConstants.REMEDY_POCKET, stew.id)).toBe(true);
+		expect(await InventorySlots.removePotionIfHeld(player.id, InventoryConstants.REMEDY_POCKET, soup.id)).toBe(true);
 		await runAllOrThrow(Array.from({ length: N_CONCURRENT }, () => PlayerCookingRecipe.collectFirstDoses(player.id)));
 		expect(await PlayerCookingRecipe.pendingDoseCount(player.id)).toBe(0);
-		expect(await InventorySlots.removePotionIfHeld(player.id, InventoryConstants.REMEDY_POCKET, broth.id)).toBe(true);
-		expect(await PlayerCookingRecipe.discoverRecipe(player, "remedy_fiery_broth")).toBe(false);
+		expect(await InventorySlots.removePotionIfHeld(player.id, InventoryConstants.REMEDY_POCKET, balm.id)).toBe(true);
+		expect(await PlayerCookingRecipe.discoverRecipe(player, "remedy_healing_balm")).toBe(false);
 		await PlayerCookingRecipe.collectFirstDoses(player.id);
 		expect((await InventorySlots.getOfPlayer(player.id, true)).filter(slot => slot.isPotion())).toMatchObject([
 			{ slot: 0, itemId: standard.id }
@@ -252,9 +252,49 @@ describe("a remedy drunk several times at once", () => {
 		expect(await InventorySlot.count({ where: { playerId: player.id, itemId: potion.id } })).toBe(0);
 	});
 
+	it.each([1, 2])("spends exactly %i balm dose(s) even when the same injury treatment races", async doses => {
+		const potion = remedies.getRemedyPotion(COOKED_REMEDIES.HEALING_BALM);
+		const player = await createSickPlayerWithTwoDoses(potion.id);
+		await player.update({ affectionId: Effect.INJURED.id });
+		await player.reload();
+		const deadline = player.affectionEndDate;
+		const callers = await runAllOrThrow(Array.from({ length: N_CONCURRENT }, () =>
+			playerMod.Player.findByPk(player.id, { rejectOnEmpty: true })));
+		const responses: CrowniclesPacket[][] = callers.map(() => []);
+		await runAllOrThrow(callers.map((caller, index) => alterations.runUnderAlterationsLock(caller, locked =>
+			remedies.drinkRemedyUnderLock(locked, {
+				potion, slot: REMEDY_SLOT, expectedAffectionId: Effect.INJURED.id, ...doses === 2 ? { secondSlot: 0 } : {}
+			}, { response: responses[index], notify: true }))));
+		await player.reload();
+		expect(player.affectionId).toBe(doses === 1 ? Effect.HURT.id : Effect.NO_EFFECT.id);
+		expect(player.affectionEndDate).toEqual(doses === 1 ? deadline : null);
+		expect(await InventorySlot.count({ where: { playerId: player.id, itemId: potion.id } })).toBe(2 - doses);
+		expect(responses.flat().filter(p => p instanceof drinkPacketModule.CommandDrinkPacketRes)).toMatchObject([{ remedyDoses: doses }]);
+		expect(responses.flat().filter(p => p instanceof endedPacketModule.PlayerAlterationEndedPacket)).toHaveLength(1);
+	});
+
+	it("does not consume the first balm when the second dose is gone or the injury changed", async () => {
+		const potion = remedies.getRemedyPotion(COOKED_REMEDIES.HEALING_BALM);
+		const player = await createSickPlayerWithTwoDoses(potion.id);
+		await player.update({ affectionId: Effect.INJURED.id });
+		await InventorySlot.destroy({ where: { playerId: player.id, slot: REMEDY_SLOT } });
+		const response: CrowniclesPacket[] = [];
+		await alterations.runUnderAlterationsLock(player, locked => remedies.drinkRemedyUnderLock(locked, {
+			potion, slot: 0, secondSlot: REMEDY_SLOT, expectedAffectionId: Effect.INJURED.id
+		}, { response, notify: true }));
+		await player.reload();
+		expect(player.affectionId).toBe(Effect.INJURED.id);
+		await player.update({ affectionId: Effect.HURT.id });
+		await alterations.runUnderAlterationsLock(player, locked => remedies.drinkRemedyUnderLock(locked, {
+			potion, slot: 0, expectedAffectionId: Effect.INJURED.id
+		}, { response, notify: true }));
+		expect(response).toEqual([expect.any(drinkPacketModule.CommandDrinkCancelDrink), expect.any(drinkPacketModule.CommandDrinkCancelDrink)]);
+		expect(await InventorySlot.count({ where: { playerId: player.id, itemId: potion.id } })).toBe(1);
+	});
+
 	it("cures the affection exactly once, with a single remedy", async () => {
 		const herbalTea = remedies.getRemedyPotion(COOKED_REMEDIES.HERBAL_TEA);
-		const player = await createSickPlayerWithTwoHerbalTeas(herbalTea.id);
+		const player = await createSickPlayerWithTwoDoses(herbalTea.id);
 		const drinkers = await runAllOrThrow(Array.from({ length: N_CONCURRENT }, () => playerMod.Player.findByPk(player.id))) as PlayerType[];
 		const responses: CrowniclesPacket[][] = drinkers.map(() => []);
 

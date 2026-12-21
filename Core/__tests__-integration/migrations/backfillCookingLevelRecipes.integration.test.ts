@@ -68,7 +68,7 @@ describe("migration 095: grant the cooking level recipes, remedies included, the
 		expect(await knownRecipeIds(roaster.id)).toEqual(recipeIdsUnlockedAt(31));
 		expect(await knownRecipeIds(roaster.id)).toEqual(expect.arrayContaining(["remedy_moon_infusion", "potion_speed_5", "potion_defense_5"]));
 		expect(await knownRecipeIds(master.id)).toEqual(recipeIdsUnlockedAt(100));
-		expect(await knownRecipeIds(master.id)).not.toContain("remedy_crystal_ointment");
+		expect(await knownRecipeIds(master.id)).not.toContain("remedy_healing_balm");
 	});
 
 	it("backfills adventure milestones exactly once and preserves earlier discoveries", async () => {
@@ -83,16 +83,44 @@ describe("migration 095: grant the cooking level recipes, remedies included, the
 		await early.up({ context });
 		await early.up({ context });
 		expect(await knownRecipeIds(novice.id)).toEqual(["potion_defense_5"]);
-		expect(await knownRecipeIds(cook.id)).toEqual(["remedy_crystal_ointment", "remedy_moon_infusion", "remedy_poultice"]);
+		expect(await knownRecipeIds(cook.id)).toEqual(["remedy_healing_balm", "remedy_moon_infusion"]);
 
 		const doses = loadProductionModule<MigrationModule>("core/database/game/migrations/100-remedy-first-doses");
 		await doses.down({ context });
 		await doses.up({ context });
 		const { PlayerCookingRecipe: recipes } = loadProductionModule<typeof import("../../src/core/database/game/models/PlayerCookingRecipe")>("core/database/game/models/PlayerCookingRecipe");
 		expect(await recipes.pendingDoseCount(novice.id)).toBe(0);
-		expect(await recipes.pendingDoseCount(cook.id)).toBe(3);
+		expect(await recipes.pendingDoseCount(cook.id)).toBe(2);
 		await recipes.collectFirstDoses(cook.id);
 		await early.up({ context });
-		expect(await recipes.pendingDoseCount(cook.id)).toBe(1);
+		expect(await recipes.pendingDoseCount(cook.id)).toBe(0);
+	});
+
+	it("consolidates old unlocks, pins, specialties, stored remedies and undelivered doses without replaying grants", async () => {
+		const db = env.crownicles.gameDatabase.sequelize;
+		const context = db.getQueryInterface();
+		const migration = loadProductionModule<MigrationModule>("core/database/game/migrations/101-consolidate-remedies");
+		const player = await Player.create({ keycloakId: "legacy-cook", pinnedCookingRecipeId: "remedy_poultice" });
+		const playerId = player.id;
+		const home = await db.models.Home.create({ ownerId: playerId, cityId: "ville_forte", level: 4 });
+		await db.models.InventorySlot.create({ playerId, slot: -1, itemCategory: 2, itemId: 101 });
+		await db.models.HomeChestSlot.create({ homeId: home.get("id"), slot: 1, itemCategory: 2, itemId: 103 });
+		for (const recipeId of ["remedy_poultice", "remedy_crystal_ointment", "remedy_stew"]) {
+			await PlayerCookingRecipe.create({ playerId, recipeId, firstDosePending: recipeId === "remedy_stew" ? 0 : 1 });
+			await db.models.PlayerCookingSpecialty.create({ playerId, recipeId });
+		}
+		await migration.up({ context });
+		await migration.up({ context });
+		const { PlayerCookingRecipe: recipes } = loadProductionModule<typeof import("../../src/core/database/game/models/PlayerCookingRecipe")>("core/database/game/models/PlayerCookingRecipe");
+		expect(await knownRecipeIds(playerId)).toEqual(["remedy_healing_balm", "remedy_hot_soup"]);
+		expect((await player.reload()).pinnedCookingRecipeId).toBe("remedy_healing_balm");
+		expect(await db.models.PlayerCookingSpecialty.count({ where: { playerId } })).toBe(2);
+		expect(await db.models.InventorySlot.count({ where: { playerId, itemId: 100, slot: -1 } })).toBe(1);
+		expect(await db.models.HomeChestSlot.count({ where: { homeId: home.get("id"), itemId: 102 } })).toBe(1);
+		expect(await recipes.pendingDoseCount(playerId)).toBe(2);
+		await recipes.collectFirstDoses(playerId);
+		await recipes.collectFirstDoses(playerId);
+		expect(await db.models.InventorySlot.count({ where: { playerId, itemId: 102 } })).toBe(2);
+		expect(await recipes.pendingDoseCount(playerId)).toBe(0);
 	});
 });

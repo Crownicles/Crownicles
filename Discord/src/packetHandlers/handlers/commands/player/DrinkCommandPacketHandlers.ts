@@ -5,9 +5,7 @@ import {
 	CommandDrinkCancelDrink, CommandDrinkNoAvailablePotion,
 	CommandDrinkPacketRes, CommandDrinkUselessRemedy
 } from "../../../../../../Lib/src/packets/commands/CommandDrinkPacket";
-import {
-	handleDrinkConsumePotion, handleDrinkUselessRemedy
-} from "../../../../commands/player/DrinkCommand";
+import { handleDrinkConsumePotion } from "../../../../commands/player/DrinkCommand";
 
 export default class DrinkCommandPacketHandlers {
 	@packetHandler(CommandDrinkCancelDrink)
@@ -21,8 +19,8 @@ export default class DrinkCommandPacketHandlers {
 	}
 
 	@packetHandler(CommandDrinkUselessRemedy)
-	async drinkUselessRemedy(context: PacketContext, packet: CommandDrinkUselessRemedy): Promise<void> {
-		await handleDrinkUselessRemedy(context, packet);
+	async drinkUselessRemedy(context: PacketContext, _packet: CommandDrinkUselessRemedy): Promise<void> {
+		await handleClassicError(context, "commands:drink.errors.uselessRemedy");
 	}
 
 	@packetHandler(CommandDrinkNoAvailablePotion)

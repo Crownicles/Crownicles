@@ -129,7 +129,7 @@ function getEquippedEmbed(packet: CommandInventoryPacketRes, pseudo: string, lng
 				value: StringUtils.joinLines([
 					packet.data.remedyPocket
 						? DiscordItemUtils.getPotionField(packet.data.remedyPocket, lng).value
-						: i18n.t("commands:inventory.emptySlot", { lng }),
+						: i18n.t("commands:inventory.emptyRemedyPocket", { lng }),
 					packet.data.pendingDoses > 0 && i18n.t("commands:inventory.pendingDoses", {
 						lng, amount: packet.data.pendingDoses
 					})

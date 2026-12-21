@@ -432,12 +432,10 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 95 | Potion méga incroyable de vitesse |
 | 96 | Tisane tiède |
 | 97 | Infusion rapide |
-| 98 | Tisane |
-| 99 | Infusion lunaire |
-| 100 | Bouillon ardent |
-| 101 | Ragoût |
-| 102 | Cataplasme |
-| 103 | Onguent de cristal |
+| 98 | Tisane médicinale |
+| 99 | Infusion de lucidité |
+| 100 | Soupe chaude |
+| 102 | Baume cicatrisant |
 
 ## Objets (/test giveitem 3 <id>)
 

@@ -305,13 +305,13 @@ describe("buildShopMainContainer", () => {
 			remainingRemedies: 1, customerRank: APOTHECARY_CUSTOMER_RANKS.VETERAN
 		};
 
-		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { apothecary })).toBe("commands:shop.shopCategories.cat#1@veteran");
+		expect(categoryTitleOf(ShopItemType.REMEDY_HEALING_BALM, { apothecary })).toBe("commands:shop.shopCategories.cat#1@veteran");
 		expect(categoryTitleOf(ShopItemType.RANDOM_ITEM, { apothecary })).toBe("commands:shop.shopCategories.cat");
 	});
 
 	it("gives no count in the title of the apothecary to the renowned adventurers, who buy without limit", () => {
 		const apothecary = { customerRank: APOTHECARY_CUSTOMER_RANKS.RENOWNED };
 
-		expect(categoryTitleOf(ShopItemType.REMEDY_CRYSTAL_OINTMENT, { apothecary })).toBe("commands:shop.shopCategories.cat@renowned");
+		expect(categoryTitleOf(ShopItemType.REMEDY_HEALING_BALM, { apothecary })).toBe("commands:shop.shopCategories.cat@renowned");
 	});
 });

@@ -213,7 +213,7 @@ import {
 	ReactionCollectorWitch, ReactionCollectorWitchData, ReactionCollectorWitchReaction
 } from "../../../src/packets/interaction/ReactionCollectorWitch";
 import {
-	ItemCategory, ItemConstants, ItemRarity
+	ItemCategory, ItemConstants, ItemNature, ItemRarity
 } from "../../../src/constants/ItemConstants";
 import { MainItemDetails } from "../../../src/types/MainItemDetails";
 import { OwnedPet } from "../../../src/types/OwnedPet";
@@ -263,6 +263,14 @@ function withFields<T extends object>(Class: new () => T, fields: T): T {
 }
 
 const ACCEPT_REFUSE = [reaction(ReactionCollectorAcceptReaction), reaction(ReactionCollectorRefuseReaction)];
+
+const DRINK = {
+	potion: {
+		itemCategory: ItemCategory.POTION, id: 102, rarity: ItemRarity.EPIC, nature: ItemNature.REMEDY,
+		power: 0, maxPower: 0, remedy: "healingBalm"
+	},
+	cure: { affectionId: "injured", remainingAffectionId: "hurt", doses: 1 }
+} as const;
 
 const SWORD: MainItemDetails = {
 	id: 42,
@@ -451,9 +459,9 @@ const CASES: CollectorCase[] = [
 	},
 	{
 		name: "Drink",
-		collector: () => new ReactionCollectorDrink([SWORD]),
+		collector: () => new ReactionCollectorDrink([DRINK]),
 		data: [ReactionCollectorDrinkData, {}],
-		reactions: [reaction(ReactionCollectorDrinkReaction, { potion: SWORD }), reaction(ReactionCollectorRefuseReaction)]
+		reactions: [reaction(ReactionCollectorDrinkReaction, DRINK), reaction(ReactionCollectorRefuseReaction)]
 	},
 	{
 		name: "EpicShopSmallEvent",

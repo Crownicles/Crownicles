@@ -134,15 +134,13 @@ describe("The sheet of an affection", () => {
 	});
 
 	it.each([
-		[COOKED_REMEDIES.STEW, 101, REMEDY_SOURCES.RECIPE_FARMER, undefined],
-		[COOKED_REMEDIES.FIERY_BROTH, 100, REMEDY_SOURCES.RECIPE_GASPARD, undefined],
-		[COOKED_REMEDIES.CRYSTAL_OINTMENT, 103, REMEDY_SOURCES.RECIPE_PLAYER_LEVEL, 10],
-		[COOKED_REMEDIES.POULTICE, 102, REMEDY_SOURCES.RECIPE_CAMPAIGN, 15]
-	] as const)("points to the adventure unlock for %s", async (remedy, potionId, source, requiredProgress) => {
+		[COOKED_REMEDIES.HOT_SOUP, 100, REMEDY_SOURCES.RECIPE_MERCHANTS, undefined],
+		[COOKED_REMEDIES.HEALING_BALM, 102, REMEDY_SOURCES.RECIPE_PROGRESSION, { requiredLevel: 10, requiredMissions: 15 }]
+	] as const)("points to both adventure unlocks for %s", async (remedy, potionId, source, progression) => {
 		vi.mocked(getCookedRemedyLocation).mockResolvedValueOnce({
 			remedy, potionId, availability: COOKED_REMEDY_AVAILABILITIES.RECIPE_UNKNOWN
 		});
-		expect(await getCookedRemedySource(buildPlayer({}), remedy)).toEqual({ source, requiredProgress });
+		expect(await getCookedRemedySource(buildPlayer({}), remedy)).toEqual({ source, progression });
 	});
 
 	it("finds the bed and the meal at the inn of the city the player stays in", async () => {
@@ -172,7 +170,7 @@ describe("The sheet of an affection", () => {
 				remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.ANY_INN
 			},
 			{
-				remedy: COOKED_REMEDIES.CRYSTAL_OINTMENT, source: REMEDY_SOURCES.RECIPE_UNKNOWN
+				remedy: COOKED_REMEDIES.HEALING_BALM, source: REMEDY_SOURCES.RECIPE_UNKNOWN
 			}
 		]);
 	});

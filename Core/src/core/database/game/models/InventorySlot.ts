@@ -25,6 +25,7 @@ import { ItemWithDetails } from "../../../../../../Lib/src/types/ItemWithDetails
 import { MainItemDetails } from "../../../../../../Lib/src/types/MainItemDetails";
 import { ItemEnchantment } from "../../../../../../Lib/src/types/ItemEnchantment";
 import { toItemWithDetails } from "../../../utils/ItemUtils";
+import { splitInventorySlots } from "../../../utils/ItemSlotUtils";
 
 type DepositCandidate = {
 	slot: InventorySlot;
@@ -125,9 +126,6 @@ export class InventorySlots {
 		const slots: InventorySlot[] = await InventorySlot.findAll({
 			where: { playerId }
 		});
-		if (!includeRemedyPocket && slots.some(slot => slot.slot === InventoryConstants.REMEDY_POCKET)) {
-			return slots.filter(slot => slot.slot !== InventoryConstants.REMEDY_POCKET);
-		}
 		if (slots.length === 0) {
 			return await InventorySlot.bulkCreate(
 				[
@@ -166,7 +164,7 @@ export class InventorySlots {
 				]
 			);
 		}
-		return slots;
+		return includeRemedyPocket ? slots : splitInventorySlots(slots).standardSlots;
 	}
 
 	static async storeInRemedyPocket(playerId: number, potion: Potion): Promise<boolean> {

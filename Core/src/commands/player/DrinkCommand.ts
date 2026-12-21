@@ -4,7 +4,8 @@ import {
 import {
 	CommandDrinkCancelDrink,
 	CommandDrinkNoAvailablePotion,
-	CommandDrinkPacketReq
+	CommandDrinkPacketReq,
+	CommandDrinkUselessRemedy
 } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import {
 	CrowniclesPacket, makePacket, PacketContext
@@ -22,7 +23,7 @@ import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import {
-	checkDrinkPotionMissions, consumePotion, drinkHealthPotion, toItemWithDetails
+	checkDrinkPotionMissions, consumePotion, drinkHealthPotion
 } from "../../core/utils/ItemUtils";
 import {
 	ReactionCollectorDrink,
@@ -33,6 +34,9 @@ import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { runUnderAlterationsLock } from "../../core/alterations/PlayerAlterations";
 import { drinkRemedyUnderLock } from "../../core/alterations/CookedRemedies";
+import { buildPotionDisplayPacket } from "./InventoryPotionUtils";
+import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
+import { Effect } from "../../../../Lib/src/types/Effect";
 
 /**
  * A time potion moves the travel on: not in a city, and not during an activity it cannot shorten (no drinking while
@@ -53,23 +57,75 @@ async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 	});
 }
 
-/**
- * Drink the potion of the chosen slot. A remedy is drunk under the lock of the alterations, since it cures the affection
- */
-async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, potionSlot: InventorySlot): Promise<void> {
+type DrinkChoice = {
+	potionSlot: InventorySlot;
+	secondSlot?: number;
+	reaction: ReactionCollectorDrinkReaction;
+};
+
+function buildDrinkChoices(slots: InventorySlot[], affection: Effect | null): DrinkChoice[] {
+	const treatments: DrinkChoice[] = [];
+	const ordinary: DrinkChoice[] = [];
+	const offered = new Set<number>();
+	for (const potionSlot of slots) {
+		const potion = buildPotionDisplayPacket(potionSlot);
+		if (!potion.remedy) {
+			ordinary.push({
+				potionSlot, reaction: { potion }
+			});
+			continue;
+		}
+		if (!affection?.isCuredBy(potion.remedy) || offered.has(potion.id)) {
+			continue;
+		}
+		offered.add(potion.id);
+		const remaining = affection.partialCureOf(potion.remedy);
+		const affectionId = affection.id;
+		treatments.push({
+			potionSlot,
+			reaction: {
+				potion,
+				cure: {
+					affectionId, doses: 1, ...remaining ? { remainingAffectionId: remaining.id } : {}
+				}
+			}
+		});
+		const second = slots.find(slot => slot.itemId === potion.id && slot.slot !== potionSlot.slot);
+		if (second && affection.canFinishWithSecondDose(potion.remedy)) {
+			treatments.push({
+				potionSlot,
+				secondSlot: second.slot,
+				reaction: {
+					potion,
+					cure: {
+						affectionId, doses: 2
+					}
+				}
+			});
+		}
+	}
+	return [...treatments, ...ordinary];
+}
+
+async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, choice: DrinkChoice): Promise<void> {
+	const {
+		potionSlot, secondSlot, reaction
+	} = choice;
 	const potion = potionSlot.getItem() as Potion;
 	if (potion.nature === ItemNature.HEALTH) {
 		await drinkHealthPotion(response, potion, player, potionSlot.slot);
 		return;
 	}
 	if (potion.isRemedy()) {
-		await runUnderAlterationsLock(player, locked => drinkRemedyUnderLock(locked, {
+		await runUnderAlterationsLock(player, locked => bufferUntilCommit(response, packets => drinkRemedyUnderLock(locked, {
 			slot: potionSlot.slot,
-			potion
+			potion,
+			expectedAffectionId: reaction.cure?.affectionId,
+			...secondSlot === undefined ? {} : { secondSlot }
 		}, {
-			response,
+			response: packets,
 			notify: true
-		}));
+		})));
 		return;
 	}
 	await consumePotion(response, potion, player, await InventorySlots.getPlayerActiveObjects(player.id));
@@ -93,7 +149,12 @@ export default class DrinkCommand {
 			return;
 		}
 
-		const collector = new ReactionCollectorDrink(potions.map(i => toItemWithDetails(player, i.getItem()!, i.itemLevel, i.itemEnchantmentId)));
+		const choices = buildDrinkChoices(potions, player.getAffection());
+		if (choices.length === 0) {
+			response.push(makePacket(CommandDrinkUselessRemedy, {}));
+			return;
+		}
+		const collector = new ReactionCollectorDrink(choices.map(choice => choice.reaction));
 
 		const endCallback: EndCallback = async (collector: ReactionCollectorInstance, response: CrowniclesPacket[]): Promise<void> => {
 			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.DRINK);
@@ -104,13 +165,13 @@ export default class DrinkCommand {
 				return;
 			}
 
-			const potionDetails = (reaction.reaction.data as ReactionCollectorDrinkReaction).potion;
-			const potionSlot = potions.find(p => p.itemId === potionDetails.id && p.itemCategory === potionDetails.itemCategory);
-			if (!potionSlot) {
+			const selected = reaction.reaction.data as ReactionCollectorDrinkReaction;
+			const choice = choices.find(option => option.potionSlot.itemId === selected.potion.id && option.reaction.cure?.doses === selected.cure?.doses);
+			if (!choice) {
 				response.push(makePacket(CommandDrinkCancelDrink, {}));
 				return;
 			}
-			await drinkPotionOfSlot(response, player, potionSlot);
+			await drinkPotionOfSlot(response, player, choice);
 		};
 
 		const collectorPacket = new ReactionCollectorInstance(

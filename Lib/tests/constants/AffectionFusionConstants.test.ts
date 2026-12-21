@@ -6,7 +6,7 @@ import {
 	AFFECTION_FUSIONS, findAffectionFusion, FUSION_DURATIONS
 } from "../../src/constants/AffectionFusionConstants";
 import {
-	ALTERATION_REMEDIES, ALTERATION_SLOTS
+	ALTERATION_REMEDIES, ALTERATION_SLOTS, COOKED_REMEDIES
 } from "../../src/constants/AlterationConstants";
 
 const affections = Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION);
@@ -101,12 +101,13 @@ describe("Partial cures", () => {
 		}
 	});
 
-	it("leave the part the remedy does not cure", () => {
+	it("leave an untreated part, except for a severe injury which needs a second balm", () => {
 		for (const fusion of affections) {
 			for (const remedy of fusion.remedies) {
 				const left = fusion.partialCureOf(remedy);
 				if (left && fusion !== Effect.DEAD_DRUNK) {
-					expect(left.isCuredBy(remedy), `${fusion.id} cured by ${remedy}`).toBe(false);
+					const needsSecondDose = fusion === Effect.INJURED && remedy === COOKED_REMEDIES.HEALING_BALM;
+					expect(left.isCuredBy(remedy), `${fusion.id} cured by ${remedy}`).toBe(needsSecondDose);
 				}
 			}
 		}

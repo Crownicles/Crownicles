@@ -1,10 +1,8 @@
 {
   "alterations": {
     "remedySources": {
-      "recipeFarmer": "Rezept beim Bauern in der Ebene erhältlich",
-      "recipeGaspard": "Rezept auf Reisen bei Gaspard Jo erhältlich",
-      "recipePlayerLevel": "Rezept ab Charakterstufe {{requiredProgress}}",
-      "recipeCampaign": "Rezept nach {{requiredProgress}} Kampagnenmissionen"
+      "recipeMerchants": "Rezept beim Bauern in der Ebene oder bei Gaspard Jo erhältlich",
+      "recipeProgression": "Rezept ab Charakterstufe {{requiredLevel}} oder nach {{requiredMissions}} Kampagnenmissionen"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Heiltrank**: −{{minutes}} Min. pro Stärkepunkt, bis zu {{percent}} % der Restzeit, auch bei vollen LP.",
@@ -60,6 +58,12 @@
       "hungry": "Du isst die nächste Ration für dein Haustier selbst.",
       "sluggish": "Bei Ereignissen zählt deine Geschwindigkeit als **0**.",
       "impairedJudgement": "Du kannst weder die Klasse wechseln noch eine Gilde gründen, ein Haustier kaufen oder verkaufen oder beim Notar etwas kaufen."
+    },
+    "remedies": {
+      "herbalTea": "$t(models:potions.98)",
+      "moonInfusion": "$t(models:potions.99)",
+      "hotSoup": "$t(models:potions.100)",
+      "healingBalm": "$t(models:potions.102)"
     }
   },
   "armors": {
@@ -2270,7 +2274,11 @@
     "94": "ChocoChoc-Tafel",
     "95": "Erstaunlicher Mega-Geschwindigkeitstrank",
     "96": "Lauwarmer Kräutertee",
-    "97": "Schnelles Aufbrühen"
+    "97": "Schnelles Aufbrühen",
+    "98": "Heiltee",
+    "99": "Klarheitstee",
+    "100": "Heiße Suppe",
+    "102": "Heilsalbe"
   },
   "weapons": {
     "0": "Poing",
@@ -2722,7 +2730,11 @@
       "material_explosive_3": "Uralter Zünder",
       "material_wood_1": "Versteinertes Holz",
       "material_wood_2": "Verwunschener Wald",
-      "material_wood_3": "Wald des Weltenbaums"
+      "material_wood_3": "Wald des Weltenbaums",
+      "remedy_herbal_tea": "$t(models:potions.98)",
+      "remedy_moon_infusion": "$t(models:potions.99)",
+      "remedy_hot_soup": "$t(models:potions.100)",
+      "remedy_healing_balm": "$t(models:potions.102)"
     }
   }
 }

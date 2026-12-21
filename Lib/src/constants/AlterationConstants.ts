@@ -40,10 +40,8 @@ export const ALTERATION_REMEDIES = {
 export const COOKED_REMEDIES = {
 	HERBAL_TEA: "herbalTea",
 	MOON_INFUSION: "moonInfusion",
-	FIERY_BROTH: "fieryBroth",
-	STEW: "stew",
-	POULTICE: "poultice",
-	CRYSTAL_OINTMENT: "crystalOintment"
+	HOT_SOUP: "hotSoup",
+	HEALING_BALM: "healingBalm"
 } as const;
 
 export type CookedRemedy = typeof COOKED_REMEDIES[keyof typeof COOKED_REMEDIES];

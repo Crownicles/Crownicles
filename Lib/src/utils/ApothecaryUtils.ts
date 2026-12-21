@@ -13,18 +13,20 @@ import {
 export const APOTHECARY_REMEDY_SHOP_ITEMS: Readonly<Record<CookedRemedy, ShopItemType>> = {
 	[COOKED_REMEDIES.HERBAL_TEA]: ShopItemType.REMEDY_HERBAL_TEA,
 	[COOKED_REMEDIES.MOON_INFUSION]: ShopItemType.REMEDY_MOON_INFUSION,
-	[COOKED_REMEDIES.FIERY_BROTH]: ShopItemType.REMEDY_FIERY_BROTH,
-	[COOKED_REMEDIES.STEW]: ShopItemType.REMEDY_STEW,
-	[COOKED_REMEDIES.POULTICE]: ShopItemType.REMEDY_POULTICE,
-	[COOKED_REMEDIES.CRYSTAL_OINTMENT]: ShopItemType.REMEDY_CRYSTAL_OINTMENT
+	[COOKED_REMEDIES.HOT_SOUP]: ShopItemType.REMEDY_HOT_SOUP,
+	[COOKED_REMEDIES.HEALING_BALM]: ShopItemType.REMEDY_HEALING_BALM
 };
 
 /**
  * Whether a shop item is a remedy of the apothecary
  * @param shopItem
  */
+export function getApothecaryRemedy(shopItem: ShopItemType): CookedRemedy | undefined {
+	return Object.values(COOKED_REMEDIES).find(remedy => APOTHECARY_REMEDY_SHOP_ITEMS[remedy] === shopItem);
+}
+
 export function isApothecaryRemedy(shopItem: ShopItemType): boolean {
-	return Object.values(APOTHECARY_REMEDY_SHOP_ITEMS).includes(shopItem);
+	return getApothecaryRemedy(shopItem) !== undefined;
 }
 
 /**

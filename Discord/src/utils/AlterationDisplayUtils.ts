@@ -65,18 +65,21 @@ export function formatAffectionLasting(affection: TimedAffectionData, lng: Langu
 }
 
 /**
- * Keep names and partial cure results within the drink menu's 100-character limit.
+ * The inventory and apothecary show the result of one dose. The drink menu previews just the active affection.
  * @param remedy
  * @param lng
  */
 export function formatAffectionsCuredBy(remedy: CookedRemedy, lng: Language): string {
-	return Effect.getAffectionsCuredBy(remedy)
-		.map(affection => {
-			const name = i18n.t(`models:alterations.names.${affection.id}`, { lng });
-			const remaining = affection.partialCureOf(remedy);
-			return remaining ? `${name} → ${i18n.t(`models:alterations.names.${remaining.id}`, { lng })}` : name;
-		})
-		.join(", ");
+	const byOutcome = new Map<Effect | null, string[]>();
+	for (const affection of Effect.getAffectionsCuredBy(remedy)) {
+		const remaining = affection.partialCureOf(remedy);
+		const names = byOutcome.get(remaining) ?? [];
+		names.push(i18n.t(`models:alterations.names.${affection.id}`, { lng }));
+		byOutcome.set(remaining, names);
+	}
+	return Array.from(byOutcome, ([remaining, names]) => remaining
+		? `${names.join(" / ")} → ${i18n.t(`models:alterations.names.${remaining.id}`, { lng })}`
+		: names.join(", ")).join(", ");
 }
 
 function timedAffection(sheet: AffectionSheet): TimedAffectionData {
@@ -151,6 +154,14 @@ export function formatSleepRecovery(recovery: Pick<PlayerAlterationEndedPacket, 
  * @param lng
  */
 export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPacket, lng: Language): string {
+	if (packet.cause === ALTERATION_END_CAUSES.COOKED_REMEDY && packet.remainingAffectionId) {
+		return StringUtils.joinLines([
+			i18n.t("models:alterations.sheet.partialCure", {
+				lng, affectionId: packet.remainingAffectionId
+			}),
+			packet.remainingEffects && formatEffects(packet.remainingEffects, lng)
+		]);
+	}
 	const description = END_CAUSES_WITH_OWN_DESCRIPTION.has(packet.cause)
 		? i18n.t(`models:alterations.ended.causeDescriptions.${packet.cause}`, { lng })
 		: i18n.t(`models:alterations.ended.descriptions.${packet.alterationId}`, { lng });
@@ -192,7 +203,7 @@ function formatRemedySource(remedy: RemedyAvailability, lng: Language, now: numb
 		remedy: remedy.remedy,
 		source: remedy.source,
 		cookingLevel: remedy.cookingLevel,
-		requiredProgress: remedy.requiredProgress
+		...remedy.progression
 	};
 	if (remedy.availableAt === undefined || remedy.availableAt <= now) {
 		return i18n.t("models:alterations.sheet.remedy", params);

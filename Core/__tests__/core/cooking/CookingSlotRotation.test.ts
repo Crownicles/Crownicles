@@ -31,11 +31,11 @@ describe("CookingSlotRotation", () => {
 		it("offers both adventure cures on a novice's only station, even without a guild", () => {
 			const offered = new Set(Array.from({ length: SLOT_CONFIGS[0].eligibleTypes.length }, (_, furnacePosition) =>
 				getUniqueRecipesForSlots({
-					cookingSlots: 1, furnacePosition, daySeed: 12345, discoveredRecipeIds: ["remedy_crystal_ointment", "remedy_poultice"],
+					cookingSlots: 1, furnacePosition, daySeed: 12345, discoveredRecipeIds: ["remedy_healing_balm", "remedy_hot_soup"],
 					allowPetFoodRecipes: false, maxRecipeLevelWithoutPenalty: 2
 				})[0]?.recipeType));
-			expect(offered.has(RecipeType.REMEDY_CRYSTAL_OINTMENT)).toBe(true);
-			expect(offered.has(RecipeType.REMEDY_POULTICE)).toBe(true);
+			expect(offered.has(RecipeType.REMEDY_HEALING_BALM)).toBe(true);
+			expect(offered.has(RecipeType.REMEDY_HOT_SOUP)).toBe(true);
 		});
 
 		it("should be deterministic — same seed same result", () => {

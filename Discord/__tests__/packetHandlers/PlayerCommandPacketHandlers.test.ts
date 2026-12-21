@@ -22,11 +22,17 @@ import {
 import { CommandDrinkPacketRes } from "../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { CommandRarityPacketRes } from "../../../Lib/src/packets/commands/CommandRarityPacket";
 import { CommandBlessingPacketRes } from "../../../Lib/src/packets/commands/CommandBlessingPacket";
-import { ItemNature } from "../../../Lib/src/constants/ItemConstants";
+import {
+	ItemCategory, ItemNature
+} from "../../../Lib/src/constants/ItemConstants";
+import { COOKED_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
+import { LANGUAGE } from "../../../Lib/src/Language";
+import { ReactionCollectorDrink } from "../../../Lib/src/packets/interaction/ReactionCollectorDrink";
+import { drinkAcceptCollector } from "../../src/commands/player/DrinkCommand";
 import { asMinutes } from "../../../Lib/src/utils/TimeUtils";
 import { BlessingType } from "../../../Lib/src/constants/BlessingConstants";
 import {
-	dispatch, embedsOf, ERROR_COLOR, fakeCommand, setupRendering, RenderedEmbed, singleMessage
+	componentsOf, dispatch, embedsOf, ERROR_COLOR, fakeCommand, setupRendering, RenderedEmbed, singleMessage, supportItem
 } from "../mocks/DiscordRenderHarness";
 import { knownPlayers } from "../mocks/DiscordRenderMocks";
 
@@ -80,6 +86,41 @@ describe("daily bonus packets", () => {
 });
 
 describe("drink packets", () => {
+	const balm = {
+		...supportItem(ItemCategory.POTION, 102, ItemNature.REMEDY), remedy: COOKED_REMEDIES.HEALING_BALM
+	};
+
+	it.each(LANGUAGE.LANGUAGES)("shows the two distinct balm doses before spending them in %s", async lng => {
+		const { interaction, context } = fakeCommand("Hero", lng);
+		const packet = new ReactionCollectorDrink([
+			{ potion: balm, cure: { doses: 1, affectionId: "injured", remainingAffectionId: "hurt" } },
+			{ potion: balm, cure: { doses: 2, affectionId: "injured" } }
+		]).creationPacket("dose-choice", Date.now() + 60000);
+		await drinkAcceptCollector(context, packet);
+		const options = componentsOf(singleMessage(interaction))[0].options;
+		expect(options?.[0].label).toContain("1");
+		expect(options?.[1].label).toContain("2");
+		expect(options?.[0].description).not.toEqual(options?.[1].description);
+		for (const option of options?.slice(0, 2) ?? []) {
+			expect(option.description?.length).toBeLessThanOrEqual(100);
+		}
+		if (lng === LANGUAGE.FRENCH) {
+			expect(options?.[0].description).toBe("Gravement blessé → il reste Blessé");
+			expect(options?.[1].description).toBe("Gravement blessé → guérison complète");
+		}
+	});
+
+	it("shows the remaining condition when the player has a single useful remedy", async () => {
+		const { interaction, context } = fakeCommand("Hero");
+		await drinkAcceptCollector(context, new ReactionCollectorDrink([{
+			potion: { ...supportItem(ItemCategory.POTION, 100, ItemNature.REMEDY), remedy: COOKED_REMEDIES.HOT_SOUP },
+			cure: { doses: 1, affectionId: "feverish", remainingAffectionId: "sick" }
+		}]).creationPacket("soup", Date.now() + 60000));
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.description).toContain("Soupe chaude · 1 dose");
+		expect(embed.description).toContain("Fiévreux → il reste Malade");
+	});
+
 	it("shows a shorter injury even when no HP can be restored", async () => {
 		const endTime = Date.now() + 3_600_000;
 		const embed = await renderEmbed(makePacket(CommandDrinkPacketRes, {

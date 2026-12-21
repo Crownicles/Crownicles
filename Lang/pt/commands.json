@@ -624,7 +624,9 @@
     "title": ":bulb: Ideias"
   },
   "inventory": {
-    "remedyPocket": "Bolso reservado para um remédio",
+    "remedyPocket": "{emote:itemNatures.8} Bolso exclusivo para remédios",
+    "emptyRemedyPocket": "Vazio",
+    "onlyRemedyPocketFree": "{emote:itemNatures.8} Só o bolso de remédios está livre.",
     "pendingDoses": "Doses gratuitas pendentes: **{{amount}}**. Libere espaço e use {command:drink} para recebê-las.",
     "firstDose": "Cada nova receita de remédio inclui uma primeira dose grátis. Se a bolsa estiver cheia, use {command:drink} para recebê-la quando houver espaço.",
     "armors_one": "{{count}}{{max}}Armadura/Escudo ( / ) :",
@@ -668,8 +670,8 @@
     "randomItemTitle": "{{pseudo}}encontraste alguma coisa!",
     "randomItemAcceptTitle": "Já possui um equipamento e gostaria de o vender?",
     "randomItemAcceptTitlePotion": "Já tens uma poção. Queres substituir a tua poção atual pela poção que encontraste?",
-    "randomItemFooterPotion": "Usa {emote:collectors.accept} para guardar a poção encontrada e substituir a tua poção atual, {emote:items.drinkPotion} para consumir a poção encontrada, {emote:collectors.refuse} para descartar a poção encontrada.",
-    "randomItemFooterPotionChoice": "Usa um número para substituir uma poção pela poção encontrada, {emote:items.drinkPotion} para consumir a poção encontrada, {emote:collectors.refuse} para descartar a poção encontrada.",
+    "randomItemFooterPotion": "{emote:collectors.accept} Substituir a poção atual · {emote:items.drinkPotion} Beber a nova · {emote:collectors.refuse} Descartar a nova",
+    "randomItemFooterPotionChoice": "Escolha o número da poção a substituir · {emote:items.drinkPotion} Beber a nova · {emote:collectors.refuse} Descartar a nova",
     "acceptedTitle": "{{pseudo}}Foste equipado!",
     "chooseItemToReplaceTitle": "Escolher um objeto para substituir"
   },
@@ -2352,8 +2354,21 @@
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Distintivo de Mestre de Missões",
         "info": "Receberá o seu crachá dentro de algumas horas após o pagamento. {command:help}Para mais informações sobre os crachás, utilize o comando ."
+      },
+      "remedyHerbalTea": {
+        "name": "{emote:potions.98} $t(models:potions.98)"
+      },
+      "remedyMoonInfusion": {
+        "name": "{emote:potions.99} $t(models:potions.99)"
+      },
+      "remedyHotSoup": {
+        "name": "{emote:potions.100} $t(models:potions.100)"
+      },
+      "remedyHealingBalm": {
+        "name": "{emote:potions.102} $t(models:potions.102)"
       }
-    }
+    },
+    "remedyInfo": "{emote:itemNatures.8} Efeito de uma dose: {{affections}}"
   },
   "classesInfo": {
     "title": {
@@ -2917,7 +2932,8 @@
     "relief": "Duração reduzida em **{{duration}}**: {{affection}}",
     "errors": {
       "noAvailablePotions": "Infelizmente, não tens nenhuma poção consumível no teu inventário! As poções de combate não podem ser consumidas com este comando.",
-      "cancel": "Não se bebe poções."
+      "cancel": "Não se bebe poções.",
+      "uselessRemedy": "{emote:itemNatures.8} Nenhum dos seus remédios trata seu estado atual. Você conserva todos."
     },
     "title": "{{pseudo}}bebeste uma poção!",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} Consome uma poção... Não parece muito eficaz",
@@ -2932,7 +2948,13 @@
     "collectorTitle": "{{pseudo}}Escolhe a tua poção!",
     "collectorDesc": "Escolhe uma poção para beber da lista abaixo:",
     "collectorRefuseOption": "Cancelar",
-    "menuPlaceholder": "Selecionar uma poção"
+    "menuPlaceholder": "Selecionar uma poção",
+    "titleRemedy": "{{pseudo}}, você usa um remédio!",
+    "descriptionRemedy": "{emote:itemNatures.8} Doses usadas: **{{count}}**",
+    "previewFull": "{{affection}} → cura completa",
+    "previewPartial": "{{affection}} → resta {{remaining}}",
+    "doses_one": "{{name}} · {{count}} dose",
+    "doses_other": "{{name}} · {{count}} doses"
   },
   "petSell": {
     "noPet": "Não tem nenhum animal de estimação para vender!",

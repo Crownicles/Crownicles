@@ -4,7 +4,7 @@ import {
 import DrinkCommand from "../../../../src/commands/player/DrinkCommand";
 import { InventorySlots } from "../../../../src/core/database/game/models/InventorySlot";
 import {
-	consumePotion, drinkHealthPotion, toItemWithDetails
+	consumePotion, drinkHealthPotion
 } from "../../../../src/core/utils/ItemUtils";
 import { runUnderAlterationsLock } from "../../../../src/core/alterations/PlayerAlterations";
 import { drinkRemedyUnderLock } from "../../../../src/core/alterations/CookedRemedies";
@@ -13,12 +13,15 @@ import {
 } from "../../../../src/data/Potion";
 import { ItemCategory } from "../../../../../Lib/src/constants/ItemConstants";
 import { COOKED_REMEDIES } from "../../../../../Lib/src/constants/AlterationConstants";
-import { ReactionCollectorDrinkReaction } from "../../../../../Lib/src/packets/interaction/ReactionCollectorDrink";
+import {
+	ReactionCollectorDrink, ReactionCollectorDrinkReaction
+} from "../../../../../Lib/src/packets/interaction/ReactionCollectorDrink";
 import { Effect } from "../../../../../Lib/src/types/Effect";
 
 type EndCallback = (collector: unknown, response: unknown[]) => Promise<void>;
 
 let endCallback: EndCallback | undefined;
+let drinkCollector: ReactionCollectorDrink;
 
 vi.mock("../../../../src/core/utils/CommandUtils", () => ({
 	commandRequires: () => (_target: unknown, _propertyKey: string, descriptor: PropertyDescriptor) => descriptor,
@@ -40,7 +43,8 @@ vi.mock("../../../../src/core/alterations/CookedRemedies", () => ({
 }));
 vi.mock("../../../../src/core/utils/ReactionsCollector", () => ({
 	ReactionCollectorInstance: class {
-		constructor(_collector: unknown, _context: unknown, _options: unknown, callback: EndCallback) {
+		constructor(collector: ReactionCollectorDrink, _context: unknown, _options: unknown, callback: EndCallback) {
+			drinkCollector = collector;
 			endCallback = callback;
 		}
 
@@ -62,6 +66,7 @@ describe("DrinkCommand, once a potion is chosen", () => {
 		keycloakId: "player-keycloak-id",
 		insideCity: false,
 		affectionId: Effect.SICK.id,
+		getAffection: vi.fn(() => Effect.SICK),
 		drinkPotion: vi.fn(),
 		save: vi.fn()
 	};
@@ -89,7 +94,8 @@ describe("DrinkCommand, once a potion is chosen", () => {
 					data: {
 						potion: {
 							id: potion.id, itemCategory: ItemCategory.POTION
-						}
+						},
+						...potion.isRemedy() ? { cure: { affectionId: Effect.SICK.id, doses: 1 } } : {}
 					}
 				}
 			})
@@ -100,7 +106,7 @@ describe("DrinkCommand, once a potion is chosen", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		endCallback = undefined;
-		vi.mocked(toItemWithDetails).mockReturnValue({ id: 1 } as never);
+		player.getAffection.mockReturnValue(Effect.SICK);
 	});
 
 	it("drinks a remedy from its slot under the lock of the alterations", async () => {
@@ -110,12 +116,28 @@ describe("DrinkCommand, once a potion is chosen", () => {
 
 		expect(runUnderAlterationsLock).toHaveBeenCalledWith(player, expect.any(Function));
 		expect(drinkRemedyUnderLock).toHaveBeenCalledWith(player, {
-			slot: POTION_SLOT, potion: herbalTea
+			slot: POTION_SLOT, potion: herbalTea, expectedAffectionId: Effect.SICK.id
 		}, {
 			response, notify: true
 		});
 		expect(consumePotion).not.toHaveBeenCalled();
 		expect(player.drinkPotion).not.toHaveBeenCalled();
+	});
+
+	it("uses the two displayed slots when the full treatment is selected", async () => {
+		const balm = PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HEALING_BALM);
+		if (!balm) {
+			throw new Error("Missing balm");
+		}
+		player.getAffection.mockReturnValue(Effect.INJURED);
+		const slot = slotOf(balm);
+		vi.mocked(InventorySlots.getOfPlayer).mockResolvedValue([slot, Object.assign({}, slot, { slot: 0 })] as never);
+		await new DrinkCommand().execute([], player as never, {} as never, {} as never);
+		const reaction = drinkCollector.creationPacket("balm", 0).reactions[1];
+		await endCallback?.({ getFirstReaction: () => ({ reaction }) }, []);
+		expect(drinkRemedyUnderLock).toHaveBeenCalledWith(player, {
+			slot: POTION_SLOT, secondSlot: 0, potion: balm, expectedAffectionId: Effect.INJURED.id
+		}, expect.objectContaining({ notify: true }));
 	});
 
 	it("passes the selected slot to the atomic health potion flow, not the full cure", async () => {

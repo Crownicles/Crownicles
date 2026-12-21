@@ -11,7 +11,7 @@ import {
 	ItemCategory, ItemRarity
 } from "../../constants/ItemConstants";
 import {
-	HomeFeatures, ChestSlotsPerCategory
+	HomeFeatures, ChestSlotsPerCategory, InventoryCapacity
 } from "../../types/HomeFeatures";
 import {
 	BuildingUpgradeEligibilityMap, DepositTierAffordability
@@ -171,8 +171,8 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 				depositableItems: ItemSlot[];
 				slotsPerCategory: ChestSlotsPerCategory;
 
-				/** Max backup slots per category in the player's inventory */
-				inventoryCapacity: ChestSlotsPerCategory;
+				/** Regular slots include equipment. Only a remedy can use the separate pocket. */
+				inventoryCapacity: InventoryCapacity;
 
 				/** Plant storage in the chest (quantities per plant type) */
 				plantStorage?: PlantStorageEntry[];

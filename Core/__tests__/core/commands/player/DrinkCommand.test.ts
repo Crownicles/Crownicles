@@ -3,7 +3,10 @@ import {
 } from "vitest";
 import DrinkCommand from "../../../../src/commands/player/DrinkCommand";
 import { InventorySlots } from "../../../../src/core/database/game/models/InventorySlot";
-import { toItemWithDetails } from "../../../../src/core/utils/ItemUtils";
+import { PotionDataController } from "../../../../src/data/Potion";
+import { Effect } from "../../../../../Lib/src/types/Effect";
+import { COOKED_REMEDIES } from "../../../../../Lib/src/constants/AlterationConstants";
+import { makeInventorySlot } from "../../report/CityPlayerFixture";
 import { ItemCategory, ItemNature } from "../../../../../Lib/src/constants/ItemConstants";
 
 vi.mock("../../../../src/core/utils/CommandUtils", () => ({
@@ -14,7 +17,6 @@ vi.mock("../../../../src/core/utils/CommandUtils", () => ({
 		}
 	}
 }));
-vi.mock("../../../../src/core/database/game/models/InventorySlot");
 vi.mock("../../../../src/core/database/game/models/PlayerCookingRecipe");
 vi.mock("../../../../src/core/utils/ItemUtils");
 
@@ -23,6 +25,7 @@ describe("DrinkCommand", () => {
 		id: 42,
 		keycloakId: "player-keycloak-id",
 		insideCity: false,
+		getAffection: vi.fn<() => Effect | null>(() => null),
 		asleep: false,
 		canShortenActivityWithTimePotion(): boolean {
 			return !this.asleep;
@@ -37,6 +40,7 @@ describe("DrinkCommand", () => {
 		getItem: () => ({
 			id: 1,
 			nature: ItemNature.TIME_SPEEDUP,
+			getDisplayPacket: () => ({ id: 1, nature: ItemNature.TIME_SPEEDUP }),
 			isFightPotion: () => false
 		})
 	};
@@ -45,14 +49,15 @@ describe("DrinkCommand", () => {
 		getItem: () => ({
 			id: 2,
 			nature: ItemNature.HEALTH,
+			getDisplayPacket: () => ({ id: 2, nature: ItemNature.HEALTH }),
 			isFightPotion: () => false
 		})
 	};
 
 	beforeEach(() => {
 		vi.clearAllMocks();
-		vi.mocked(InventorySlots.getOfPlayer).mockResolvedValue([timePotionSlot as never]);
-		vi.mocked(toItemWithDetails).mockReturnValue({ id: 1 } as never);
+		vi.spyOn(InventorySlots, "getOfPlayer").mockResolvedValue([timePotionSlot as never]);
+		player.getAffection.mockReturnValue(null);
 		player.insideCity = false;
 		player.asleep = false;
 	});
@@ -92,5 +97,32 @@ describe("DrinkCommand", () => {
 		const response = await executeCommand();
 
 		expect(response[0]?.constructor.name).toBe("ReactionCollectorCreationPacket");
+	});
+
+	it("puts effective remedies first, with the actual outcome, and omits ineffective remedies", async () => {
+		player.getAffection.mockReturnValue(Effect.FEVERISH);
+		vi.mocked(InventorySlots.getOfPlayer).mockResolvedValue([1, 98, 102, 100].map((itemId, slot) =>
+			makeInventorySlot({ itemCategory: ItemCategory.POTION, itemId, slot })));
+		const [packet] = await executeCommand();
+		expect(packet).toMatchObject({ reactions: [
+			{ data: { cure: { doses: 1, affectionId: "feverish", remainingAffectionId: "freezing" } } },
+			{ data: { cure: { doses: 1, affectionId: "feverish", remainingAffectionId: "sick" } } },
+			{ data: { potion: { nature: ItemNature.HEALTH } } },
+			{ type: "ReactionCollectorRefuseReaction" }
+		] });
+	});
+
+	it("offers the full treatment only with two separate doses of balm", async () => {
+		player.getAffection.mockReturnValue(Effect.INJURED);
+		const balm = PotionDataController.instance.getRemedyPotion(COOKED_REMEDIES.HEALING_BALM);
+		if (!balm) {
+			throw new Error("Missing healing balm");
+		}
+		const slots = [0, 1].map(slot => makeInventorySlot({ itemCategory: ItemCategory.POTION, itemId: balm.id, slot }));
+		vi.mocked(InventorySlots.getOfPlayer).mockResolvedValueOnce(slots.slice(0, 1)).mockResolvedValueOnce(slots);
+		const partial = { data: { cure: { doses: 1, affectionId: "injured", remainingAffectionId: "hurt" } } };
+		const cancel = { type: "ReactionCollectorRefuseReaction" };
+		expect((await executeCommand())[0]).toMatchObject({ reactions: [partial, cancel] });
+		expect((await executeCommand())[0]).toMatchObject({ reactions: [partial, { data: { cure: { doses: 2, affectionId: "injured" } } }, cancel] });
 	});
 });

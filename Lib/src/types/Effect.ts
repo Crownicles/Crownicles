@@ -8,7 +8,8 @@ import {
 	AlterationConstants,
 	AlterationRemedy,
 	AlterationSlot,
-	COOKED_REMEDIES
+	COOKED_REMEDIES,
+	CookedRemedy
 } from "../constants/AlterationConstants";
 import {
 	AffectionEffects, AffectionFightEffects, AffectionSoftening
@@ -185,7 +186,7 @@ export class Effect {
 		remedies: [
 			ALTERATION_REMEDIES.BED,
 			ALTERATION_REMEDIES.MEAL,
-			COOKED_REMEDIES.FIERY_BROTH
+			COOKED_REMEDIES.HOT_SOUP
 		]
 	});
 
@@ -205,7 +206,7 @@ export class Effect {
 		slot: ALTERATION_SLOTS.AFFECTION,
 		announcesEnd: true,
 		effects: { fragile: true },
-		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.CRYSTAL_OINTMENT]
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.HEALING_BALM]
 	});
 
 	public static readonly SICK = new Effect("sick", ":sick:", 330, {
@@ -234,7 +235,8 @@ export class Effect {
 			maxHealthRatio: AlterationConstants.INJURED_MAX_HEALTH_RATIO,
 			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING }
 		},
-		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.CRYSTAL_OINTMENT]
+		remedies: [ALTERATION_REMEDIES.BED],
+		partialCures: { [COOKED_REMEDIES.HEALING_BALM]: Effect.HURT }
 	});
 
 	public static readonly OCCUPIED = new Effect("occupied", ":clock2:", 0, {
@@ -256,7 +258,7 @@ export class Effect {
 			hungry: true,
 			fight: { startingAlteration: FightConstants.FIGHT_ACTIONS.ALTERATION.WEAK }
 		},
-		remedies: [ALTERATION_REMEDIES.MEAL, COOKED_REMEDIES.STEW]
+		remedies: [ALTERATION_REMEDIES.MEAL, COOKED_REMEDIES.HOT_SOUP]
 	});
 
 	public static readonly CONFOUNDED = new Effect("confounded", ":confounded:", 40, {
@@ -326,7 +328,7 @@ export class Effect {
 				protectsFromStartingAlteration: true
 			}
 		},
-		remedies: [COOKED_REMEDIES.POULTICE]
+		remedies: [COOKED_REMEDIES.HEALING_BALM]
 	});
 
 	public static readonly TIRED = new Effect("tired", ":yawning_face:", Effect.SLEEPING.timeMinutes * AlterationConstants.TIRED_SKIPPED_SLEEP_MULTIPLIER, {
@@ -363,7 +365,7 @@ export class Effect {
 				speedMultiplier: AlterationConstants.FAMISHED_SPEED_MULTIPLIER
 			}
 		},
-		remedies: [ALTERATION_REMEDIES.MEAL, COOKED_REMEDIES.STEW]
+		remedies: [ALTERATION_REMEDIES.MEAL, COOKED_REMEDIES.HOT_SOUP]
 	});
 
 	public static readonly HYPOTHERMIA = new Effect("hypothermia", ":ice_cube:", fusionMinutes(Effect.FREEZING.timeMinutes, Effect.FREEZING.timeMinutes), {
@@ -380,7 +382,7 @@ export class Effect {
 				spreadHealthLossMultiplier: AlterationConstants.ELEMENTAL_SPREAD_HEALTH_LOSS_SOFTENING
 			}
 		},
-		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.FIERY_BROTH]
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.HOT_SOUP]
 	});
 
 	public static readonly TERRIFIED = new Effect("terrified", ":fearful:", fusionMinutes(Effect.SCARED.timeMinutes, Effect.SCARED.timeMinutes), {
@@ -431,7 +433,7 @@ export class Effect {
 				protectsFromStartingAlteration: true
 			}
 		},
-		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.POULTICE],
+		remedies: [ALTERATION_REMEDIES.BED, COOKED_REMEDIES.HEALING_BALM],
 		partialCures: { [COOKED_REMEDIES.HERBAL_TEA]: Effect.HURT }
 	});
 
@@ -454,7 +456,7 @@ export class Effect {
 		partialCures: {
 			[COOKED_REMEDIES.HERBAL_TEA]: Effect.FREEZING,
 			[ALTERATION_REMEDIES.MEAL]: Effect.SICK,
-			[COOKED_REMEDIES.FIERY_BROTH]: Effect.SICK
+			[COOKED_REMEDIES.HOT_SOUP]: Effect.SICK
 		}
 	});
 
@@ -472,7 +474,7 @@ export class Effect {
 			[ALTERATION_REMEDIES.BED]: Effect.STARVING,
 			[COOKED_REMEDIES.HERBAL_TEA]: Effect.STARVING,
 			[ALTERATION_REMEDIES.MEAL]: Effect.SICK,
-			[COOKED_REMEDIES.STEW]: Effect.SICK
+			[COOKED_REMEDIES.HOT_SOUP]: Effect.SICK
 		}
 	});
 
@@ -621,10 +623,14 @@ export class Effect {
 		return this.definition.partialCures?.[remedy] ?? null;
 	}
 
+	canFinishWithSecondDose(remedy: CookedRemedy): boolean {
+		const remaining = this.partialCureOf(remedy);
+		return Boolean(remaining?.isCuredBy(remedy) && !remaining.partialCureOf(remedy));
+	}
+
 	/** Health potions ease wounds, burns and illness, including their part in a fusion. */
 	canBeEasedByHealthPotion(): boolean {
-		return this.isCuredBy(COOKED_REMEDIES.CRYSTAL_OINTMENT)
-			|| this.isCuredBy(COOKED_REMEDIES.POULTICE)
+		return this.isCuredBy(COOKED_REMEDIES.HEALING_BALM)
 			|| this.isCuredBy(COOKED_REMEDIES.HERBAL_TEA);
 	}
 

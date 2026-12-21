@@ -2538,10 +2538,8 @@ export const CrowniclesIcons: {
 		97: "⌛",
 		98: "🍵",
 		99: "🌙",
-		100: "🔥",
-		101: "🍖",
-		102: "🌿",
-		103: "💎"
+		100: "🍲",
+		102: "🌿"
 	},
 	weapons: {
 		0: "👊",
@@ -3525,10 +3523,8 @@ export const CrowniclesIcons: {
 		MATERIAL_CRAFT: "🧱",
 		REMEDY_HERBAL_TEA: "🍵",
 		REMEDY_MOON_INFUSION: "🌙",
-		REMEDY_FIERY_BROTH: "🔥",
-		REMEDY_STEW: "🍖",
-		REMEDY_POULTICE: "🌿",
-		REMEDY_CRYSTAL_OINTMENT: "💎"
+		REMEDY_HOT_SOUP: "🍲",
+		REMEDY_HEALING_BALM: "🌿"
 	},
 	defaultMaterial: "🧱",
 	materials: {
@@ -3643,10 +3639,8 @@ export const CrowniclesIcons: {
 		guildBonus: "🛡️",
 		herbalTea: "🍵",
 		moonInfusion: "🌙",
-		fieryBroth: "🔥",
-		stew: "🍖",
-		poultice: "🌿",
-		crystalOintment: "💎"
+		hotSoup: "🍲",
+		healingBalm: "🌿"
 	},
 	affectionSheet: {
 		naturalEnd: "⏳",

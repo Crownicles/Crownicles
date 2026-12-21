@@ -43,4 +43,5 @@ export interface CookingRecipe {
 	outputMaterialQuantity?: number;
 	discoveredByDefault: boolean;
 	discoverySource?: RecipeDiscoverySource;
+	additionalDiscoverySources?: RecipeDiscoverySource[];
 }
