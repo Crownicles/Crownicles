@@ -892,7 +892,6 @@
     "materialWon": "** | {emote:materials.{{materialId}}} Matériau obtenu : **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Voyage actuel :",
     "status": {
-      "roadOpen": "Vous pouvez continuer votre route.",
       "paused": "Reprise du voyage : {{time}}",
       "extended": "Durée prolongée : {{state}}",
       "changed": "{{pseudo}}, votre état évolue",

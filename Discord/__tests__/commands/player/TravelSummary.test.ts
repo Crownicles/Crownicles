@@ -144,7 +144,7 @@ describe("reportTravelSummary", () => {
 		["hurt", 90 * 60_000, "Fin <t:"],
 		["hurt", -60_000, "jusqu'à la fin du prochain évènement"],
 		["lost", -60_000, "jusqu'au prochain choix de destination"]
-	])("shows the duration and impact of %s without suggesting a distant inn", async (id, endIn, expected) => {
+	])("shows only the duration or outstanding trigger of %s", async (id, endIn, expected) => {
 		let shownEmbed: { toJSON: () => { fields?: { name: string; value: string }[] } } | undefined;
 		vi.mocked(DiscordCache.getInteraction).mockReturnValue({
 			userLanguage: "fr",
@@ -167,7 +167,7 @@ describe("reportTravelSummary", () => {
 
 		const affectionField = shownEmbed?.toJSON().fields?.find(field => field.name === "Affection :");
 		expect(affectionField?.value).toContain(expected);
-		expect(affectionField?.value).toContain("Vous subissez plus de dégâts.");
+		expect(affectionField?.value).not.toContain("Vous subissez plus de dégâts.");
 		expect(affectionField?.value).not.toContain("Lit");
 	});
 
@@ -310,7 +310,7 @@ describe("reportTravelSummary", () => {
 		expect(vi.mocked(PacketUtils.sendPacketToBackend).mock.calls[0][1]).toBeInstanceOf(CommandReportSetOffPacketReq);
 	});
 
-	it("tells the effects the affection kept from the fusions it replaced", async () => {
+	it("does not expand inherited effects in the travel summary", async () => {
 		const shown = await showSummary({
 			affectionSheet: {
 				affectionId: "infectedWound",
@@ -321,7 +321,9 @@ describe("reportTravelSummary", () => {
 			}
 		});
 
-		expect(shown.fields.find(field => field.name === "Affection :")?.value).toContain("Garde aussi les effets de 😵 **Gravement blessé**");
+		const status = shown.fields.find(field => field.name === "Affection :")?.value;
+		expect(status).toContain("**Plaie infectée** · Fin <t:");
+		expect(status).not.toContain("Gravement blessé");
 	});
 
 	it("greys the set off button out with its reason when it would kill the player", async () => {

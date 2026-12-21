@@ -17,7 +17,9 @@ import { CommandInventoryPacketRes } from "../../../../Lib/src/packets/commands/
 import {
 	ItemCategory, ItemNature
 } from "../../../../Lib/src/constants/ItemConstants";
-import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import {
+	AFFECTION_MINIMUM_DURATION_TRIGGERS, COOKED_REMEDIES
+} from "../../../../Lib/src/constants/AlterationConstants";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { Constants } from "../../../../Lib/src/constants/Constants";
@@ -220,50 +222,24 @@ describe("profile", () => {
 		expect(embed.title).not.toContain(CrowniclesIcons.effects.sleeping);
 	});
 
-	it("shows the whole sheet of one's own affection, and only how long the affection of another player lasts", async () => {
-		const affection = {
-			id: "hurt", timeLeft: 60 * 60_000
-		};
-		const own = await renderProfile(profileData({
-			affection,
-			affectionSheet: {
-				affectionId: "hurt",
-				endTime: Date.now() + 60 * 60_000,
-				effects: ["fragile"],
-				remedies: [
-					{
-						remedy: "bed", source: "anyInn"
-					}
-				]
+	it("keeps the profile to a single deadline even before the first event", async () => {
+		const { embed } = await renderProfile(profileData({
+			affection: {
+				id: "sick", timeLeft: 60_000, pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END
 			}
 		}));
-		const other = await renderProfile(profileData({ affection }));
-
-		expect(fieldValue(own.embed, "Affection")).toContain("Vous subissez plus de dégâts.");
-		expect(fieldValue(own.embed, "Affection")).toContain("**Lit** :");
-		expect(fieldValue(other.embed, "Affection")).toContain("**Blessé** · Fin <t:");
-		expect(fieldValue(other.embed, "Affection")).not.toContain("**Lit**");
+		expect(fieldValue(embed, "Affection")).toMatch(/^[^\n]*\*\*Malade\*\* · Fin <t:\d+:R>$/u);
 	});
 
-	it("keeps long inherited effects and partial cures within the profile field limit", async () => {
+	it("shows the required destination choice instead of an expired timer", async () => {
 		const { embed } = await renderProfile(profileData({
-			affection: { id: "infectedWound", timeLeft: 60_000 },
-			affectionSheet: {
-				affectionId: "infectedWound",
-				inheritedFrom: ["weakened", "injured", "hypothermia"],
-				effects: ["fragile", "healingMultiplier", "maxHealthRatio", "spreadHealthLossRatio", "hungry"],
-				endTime: Date.now() + 60_000,
-				pendingTrigger: "eventEnd",
-				remedies: [
-					{ remedy: "bed", source: "cityInn", availableAt: Date.now() + 60_000 },
-					{ remedy: "healingBalm", source: "recipeKnownWithoutFurnace" },
-					{ remedy: "herbalTea", source: "recipeKnownWithoutFurnace" },
-					{ remedy: "guildBonus", source: "guildBonus" }
-				]
+			affection: {
+				id: "lost", timeLeft: 0, pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE
 			}
 		}));
-		expect(embed.fields?.every(field => field.value.length <= 1024)).toBe(true);
-		expect(embed.fields?.some(field => field.value.includes("soin partiel"))).toBe(true);
+		const status = fieldValue(embed, "Affection");
+		expect(status).toContain("jusqu'au prochain choix de destination");
+		expect(status).not.toContain("<t:");
 	});
 
 	it("reacts with each badge of the player", async () => {

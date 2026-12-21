@@ -281,7 +281,6 @@ describe("The sheet of an affection", () => {
 			expect((response[0] as PlayerAffectionFallenPacket).previousAffectionId).toBeUndefined();
 			expect(response[0]).toMatchObject({
 				keycloakId: player.keycloakId,
-				canContinueTravel: true,
 				sheet: {
 					affectionId: Effect.SICK.id,
 					effects: ["healingMultiplier"]
@@ -309,15 +308,18 @@ describe("The sheet of an affection", () => {
 			});
 		});
 
-		it.each([Effect.SLEEPING, Effect.DEAD])("does not promise travel during $id", async activity => {
+		it("keeps the travel pause separate from the new affection", async () => {
 			const player = buildPlayer({
 				...affection(Effect.SICK),
-				effectId: activity.id,
+				effectId: Effect.SLEEPING.id,
 				effectEndDate: new Date(NOW + HOUR_MS)
 			});
 			const response: CrowniclesPacket[] = [];
 			await tellFallenAffection(player, Effect.SICK, response, null);
-			expect(response[0]).toMatchObject({ canContinueTravel: false });
+			expect(response[0]).toMatchObject({
+				activity: { id: Effect.SLEEPING.id, endTime: NOW + HOUR_MS },
+				sheet: { affectionId: Effect.SICK.id }
+			});
 		});
 
 		it("does not announce the same affection unless its end moved later", async () => {

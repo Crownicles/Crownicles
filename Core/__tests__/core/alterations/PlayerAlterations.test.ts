@@ -377,7 +377,6 @@ describe("endAlterationUnderLock", () => {
 			})
 		]);
 		expect(endPackets(response)[0].remainingAffectionId).toBeUndefined();
-		expect(endPackets(response)[0].remainingEffects).toBeUndefined();
 	});
 
 	it("halves the health of the sleep of a sick player, and tells the sickness remains", async () => {
@@ -406,8 +405,7 @@ describe("endAlterationUnderLock", () => {
 					nominal,
 					affected: Math.round(nominal / 2)
 				},
-				remainingAffectionId: Effect.SICK.id,
-				remainingEffects: ["healingMultiplier"]
+				remainingAffectionId: Effect.SICK.id
 			})
 		]);
 	});

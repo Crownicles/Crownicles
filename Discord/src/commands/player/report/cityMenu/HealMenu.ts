@@ -22,7 +22,7 @@ import {
 } from "../ReportCityMenuConstants";
 import { CityMenuParams } from "../ReportCityMenuTypes";
 import {
-	formatAffectionHeadline, formatAffectionSheet, isInnRemedyReady
+	formatAffectionSheet, formatSheetDuration, isInnRemedyReady
 } from "../../../../utils/AlterationDisplayUtils";
 
 export function hasCityCare(data: ReactionCollectorCityData): boolean {
@@ -148,7 +148,7 @@ export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
 }
 
 /**
- * The active affection and local remedies, with a shortcut to the full sheet
+ * A short status with a shortcut to the full sheet and treatments
  * @param container
  * @param data
  * @param lng
@@ -161,7 +161,7 @@ export function addAffectionSection(container: ContainerBuilder, data: ReactionC
 		container,
 		emote: CrowniclesIcons.affectionSheet.heal,
 		title: i18n.t("commands:report.city.heal.label", { lng }),
-		description: data.affectionSheet ? formatAffectionHeadline(data.affectionSheet, lng) : missingHealth(data, lng),
+		description: data.affectionSheet ? formatSheetDuration(data.affectionSheet, lng) : missingHealth(data, lng),
 		customId: ReportCityMenuIds.HEAL_MENU,
 		buttonLabel: i18n.t(data.doctorPrice ? "commands:doctor.seeCare" : "commands:report.city.heal.button", { lng }),
 		buttonStyle: ReportCityButtonStyles.OPTION

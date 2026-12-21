@@ -202,13 +202,14 @@ describe("« Se soigner » in the city", () => {
 		expect(rendered(menu.containers)).not.toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}1`);
 	});
 
-	it("shows the affection at the head of the city, with the way to « Se soigner »", () => {
+	it("only shows the affection and its deadline before opening the city care menu", () => {
 		const container = new ContainerBuilder();
 		addAffectionSection(container, packetOf({ affectionSheet: sheet(REMEDY_SOURCES.CITY_INN) }).data.data as ReactionCollectorCityData, LANGUAGE.FRENCH);
 		const text = rendered([container]);
 
 		expect(text).toContain("**Blessé** · Fin <t:");
-		expect(text).toContain("**Lit** : à l'auberge de cette ville");
+		expect(text).not.toContain("**Lit**");
+		expect(text).not.toContain("Vous subissez plus de dégâts.");
 		expect(text).toContain(ReportCityMenuIds.HEAL_MENU);
 	});
 

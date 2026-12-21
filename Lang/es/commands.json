@@ -890,7 +890,6 @@
     "materialLost": "** | {emote:materials.{{materialId}}} Material usado: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Viaje actual :",
     "status": {
-      "roadOpen": "Puedes seguir tu camino.",
       "paused": "Reanudación del viaje: {{time}}",
       "extended": "Duración ampliada: {{state}}",
       "changed": "{{pseudo}}, tu estado ha cambiado",

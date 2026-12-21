@@ -2,7 +2,7 @@ import {
 	describe, expect, it
 } from "vitest";
 import {
-	formatAffectionHeadline, formatAffectionSheet, formatAffectionsCuredBy
+	formatAffectionSheet, formatAffectionsCuredBy, formatSheetDuration
 } from "../../src/utils/AlterationDisplayUtils";
 import {
 	AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES, COOKED_REMEDIES
@@ -92,7 +92,7 @@ describe("The sheet of an affection on Discord", () => {
 	it("announces the outstanding condition before the deadline and stops mentioning it once met", () => {
 		const lost = sheet({ affectionId: "lost", pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.DESTINATION_CHOICE });
 		expect(formatAffectionSheet(lost, lng, NOW)).toContain("au plus tôt <t:1795266000:R>, une fois la prochaine destination choisie");
-		expect(formatAffectionHeadline(sheet({ pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END }), lng, NOW))
+		expect(formatAffectionSheet(sheet({ pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END }), lng, NOW))
 			.toContain("au plus tôt <t:1795266000:R>, une fois le prochain événement terminé");
 		expect(formatAffectionSheet(sheet({}), lng, NOW)).not.toContain("au plus tôt");
 	});
@@ -110,7 +110,7 @@ describe("The sheet of an affection on Discord", () => {
 		expect(detail).toMatch(/Tisane.*soin partiel.*Gelé/u);
 		expect(detail).toMatch(/Repas.*soin partiel.*Malade/u);
 		expect(detail).toMatch(/Lit.*affection entièrement soignée/u);
-		expect(formatAffectionHeadline(fever, lng, NOW)).toMatch(/Tisane.*Gelé/u);
+		expect(formatSheetDuration(fever, lng, NOW)).not.toContain("Tisane");
 		expect(formatAffectionsCuredBy(COOKED_REMEDIES.HERBAL_TEA, lng)).toMatch(/Fiévreux.*Gelé/u);
 	});
 
@@ -125,8 +125,10 @@ describe("The sheet of an affection on Discord", () => {
 		}
 	});
 
-	it("shows only remedies at hand in the report and keeps every option in the detailed sheet", () => {
+	it("keeps effects, inherited conditions and even ready remedies in the detailed sheet only", () => {
 		const affection = sheet({
+			inheritedFrom: ["injured"],
+			pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END,
 			effects: ["fragile", "healingMultiplier"],
 			remedies: [
 				{
@@ -140,27 +142,28 @@ describe("The sheet of an affection on Discord", () => {
 				}
 			]
 		});
-		const headline = plain(formatAffectionHeadline(affection, lng, NOW));
-		expect(headline).toContain("**Baume cicatrisant** : dans votre inventaire");
-		expect(headline).not.toMatch(/Lit|Tisane/u);
-		expect(headline).toContain("- Vous subissez plus de dégâts.\n- Les soins vous rendent moins de PV.");
+		expect(formatSheetDuration(affection, lng, NOW)).toBe(`${CrowniclesIcons.effects.hurt} **Blessé** · Fin <t:1795266000:R>`);
+		expect(formatSheetDuration(affection, lng, affection.endTime)).toContain("jusqu'à la fin du prochain évènement");
 		const detail = plain(formatAffectionSheet(affection, lng, NOW));
-		expect(detail).toContain("**Fin naturelle** : <t:1795266000:R>");
-		expect(detail).not.toContain("encore 1 heure");
+		expect(detail).toContain("**Baume cicatrisant** : dans votre inventaire");
+		expect(detail).toContain("**Gravement blessé**");
+		expect(detail).toContain("- Vous subissez plus de dégâts.\n- Les soins vous rendent moins de PV.");
+		expect(detail).toContain("**Fin naturelle** : au plus tôt <t:1795266000:R>, une fois le prochain événement terminé");
 		expect(detail).toContain("**Tisane médicinale**");
 		expect(detail.indexOf("**Baume cicatrisant**")).toBeLessThan(detail.indexOf("**Lit**"));
-		expect(formatAffectionHeadline(affection, lng, NOW + HOUR_MS)).toContain("Lit");
+		const later = formatAffectionSheet(affection, lng, affection.endTime);
+		expect(later.indexOf("**Lit**")).toBeLessThan(later.indexOf("**Baume cicatrisant**"));
 	});
 
 	it("shows the healing cap and the health floor as concrete limits", () => {
 		const injured = formatAffectionSheet(sheet({ affectionId: "injured", effects: ["maxHealthRatio"] }), lng, NOW);
-		const freezing = formatAffectionHeadline(sheet({ affectionId: "freezing", effects: ["spreadHealthLossRatio"] }), lng, NOW);
+		const freezing = formatAffectionSheet(sheet({ affectionId: "freezing", effects: ["spreadHealthLossRatio"] }), lng, NOW);
 		expect(plain(injured)).toContain("**50 %** de vos PV maximum");
 		expect(plain(freezing)).toContain("**1 PV**");
 	});
 
 	it("distinguishes the boat restriction from the random destination", () => {
-		const lost = formatAffectionHeadline(sheet({ affectionId: "lost", effects: ["randomDestination", "disoriented"] }), lng, NOW);
+		const lost = formatAffectionSheet(sheet({ affectionId: "lost", effects: ["randomDestination", "disoriented"] }), lng, NOW);
 		expect(lost).toContain("au hasard");
 		expect(lost).toContain("Vous ne pouvez pas rejoindre le bateau de votre guilde.");
 	});
@@ -169,6 +172,6 @@ describe("The sheet of an affection on Discord", () => {
 		const detail = plain(formatAffectionSheet(sheet({ endTime: NOW + 1000 }), lng, NOW));
 		expect(detail).toContain("<t:1795262401:R>");
 		expect(detail).not.toContain("Remèdes");
-		expect(plain(formatAffectionHeadline(sheet({}), lng, NOW))).toBe("🤕 **Blessé** · Fin <t:1795266000:R>");
+		expect(formatSheetDuration(sheet({ endTime: NOW + 1000 }), lng, NOW)).toContain("<t:1795262401:R>");
 	});
 });

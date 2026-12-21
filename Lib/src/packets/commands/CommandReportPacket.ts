@@ -132,9 +132,6 @@ export type TimedAffectionData = {
 	id: string;
 	endTime: number;
 	pendingTrigger?: AffectionSheet["pendingTrigger"];
-
-	// The fusions whose effects the affection kept when it replaced them, the most recent first
-	inheritedFrom?: string[];
 };
 
 /**

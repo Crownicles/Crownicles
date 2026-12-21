@@ -38,9 +38,7 @@ import { logAfterCommit } from "../database/logs/logAfterCommit";
 import {
 	logAlterationEnd, snapshotAlteration
 } from "./AlterationEndLogs";
-import {
-	pendingTriggerData, shownEffectsOf
-} from "./AffectionSheet";
+import { pendingTriggerData } from "./AffectionSheet";
 import { TimeConstants } from "../../../../Lib/src/constants/TimeConstants";
 import type { HealthPotionRelief } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
 
@@ -258,12 +256,7 @@ function pushEndPacket(player: Player, ended: EndedAlteration, request: Alterati
 			keycloakId: player.keycloakId,
 			alterationId,
 			cause: request.cause,
-			...remainingAffection
-				? {
-					remainingAffectionId: remainingAffection.id,
-					remainingEffects: shownEffectsOf(player, remainingAffection, date)
-				}
-				: {},
+			...remainingAffection ? { remainingAffectionId: remainingAffection.id } : {},
 			...ended.healthRecovered ? { healthRecovered: ended.healthRecovered } : {},
 			...ended.healthAffectionShare ? { healthAffectionShare: ended.healthAffectionShare } : {}
 		}));

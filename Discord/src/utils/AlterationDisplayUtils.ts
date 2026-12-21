@@ -63,7 +63,7 @@ function formatAffectionLasting(affection: TimedAffectionData, lng: Language, no
 	});
 }
 
-/** In an action result, only mention a pending event once it is the last condition left. */
+/** Outside the detailed sheet, show a pending trigger only when it is all that remains. */
 function actionTiming(affection: TimedAffectionData, now: number): TimedAffectionData {
 	if (affection.endTime <= now) {
 		return affection;
@@ -99,26 +99,12 @@ function timedAffection(sheet: AffectionSheet): TimedAffectionData {
 	return {
 		id: sheet.affectionId,
 		endTime: sheet.endTime,
-		...sheet.pendingTrigger ? { pendingTrigger: sheet.pendingTrigger } : {},
-		...sheet.inheritedFrom ? { inheritedFrom: sheet.inheritedFrom } : {}
+		...sheet.pendingTrigger ? { pendingTrigger: sheet.pendingTrigger } : {}
 	};
 }
 
-export function formatSheetDuration(sheet: AffectionSheet, lng: Language): string {
-	return formatActionAffection(timedAffection(sheet), lng);
-}
-
-/**
- * The affection of the player, how long it lasts and the fusions whose effects it kept, one per line
- * @param affection - The affection with its normal end
- * @param lng
- * @param now
- */
-export function formatAffectionWithInheritance(affection: TimedAffectionData, lng: Language, now = Date.now()): string {
-	return StringUtils.joinLines([
-		formatAffectionLasting(affection, lng, now),
-		formatInheritance(affection.inheritedFrom, lng)
-	]);
+export function formatSheetDuration(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
+	return formatActionAffection(timedAffection(sheet), lng, now);
 }
 
 function formatInheritance(inheritedFrom: string[] | undefined, lng: Language): string {
@@ -183,25 +169,20 @@ function formatAlterationEnd(packet: PlayerAlterationEndedPacket, lng: Language)
  * @param lng
  */
 export function buildAlterationEndedDescription(packet: PlayerAlterationEndedPacket, lng: Language): string {
-	const effects = packet.remainingEffects && formatEffects(packet.remainingEffects, lng);
 	if (packet.cause === ALTERATION_END_CAUSES.COOKED_REMEDY && packet.remainingAffectionId) {
-		return StringUtils.joinLines([
-			i18n.t("models:alterations.sheet.partialCure", {
-				lng, affectionId: packet.remainingAffectionId
-			}),
-			effects
-		]);
+		return i18n.t("models:alterations.sheet.partialCure", {
+			lng, affectionId: packet.remainingAffectionId
+		});
 	}
 	return StringUtils.joinLines([
 		formatAlterationEnd(packet, lng),
 		formatSleepRecovery(packet, lng),
-		packet.remainingAffectionId
+		packet.remainingAffectionId && packet.remainingAffectionId !== packet.healthAffectionShare?.affectionId
 			? i18n.t("models:alterations.ended.remainingAffection", {
 				lng,
 				affectionId: packet.remainingAffectionId
 			})
-			: null,
-		effects
+			: null
 	]);
 }
 
@@ -313,9 +294,7 @@ export function formatAffectionNotice(notice: PlayerAffectionFallenPacket, lng: 
 	});
 	return StringUtils.joinLines([
 		previous ? `${previous} → ${state}` : state,
-		formatEffects(sheet.effects, lng),
-		notice.activity && formatActivityPause(notice.activity.id, notice.activity.endTime, lng),
-		notice.canContinueTravel && i18n.t("commands:report.status.roadOpen", { lng })
+		notice.activity && formatActivityPause(notice.activity.id, notice.activity.endTime, lng)
 	]);
 }
 
@@ -340,7 +319,7 @@ function healthPotionHint(sheet: AffectionSheet, lng: Language, now: number): st
 	});
 }
 
-export function formatAffectionSections(sheet: AffectionSheet, lng: Language, now = Date.now()): string[] {
+export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
 	const remedies = [...sheet.remedies].sort((a, b) => Number(isLocalRemedyReady(b, now)) - Number(isLocalRemedyReady(a, now)));
 	const sections = [
 		StringUtils.joinLines([
@@ -357,24 +336,5 @@ export function formatAffectionSections(sheet: AffectionSheet, lng: Language, no
 			healthPotionHint(sheet, lng, now)
 		]));
 	}
-	return sections;
-}
-
-export function formatAffectionSheet(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
-	return StringUtils.joinParagraphs(formatAffectionSections(sheet, lng, now));
-}
-
-/**
- * Keep the report focused on the consequences and remedies at hand. The heal menu lists every alternative.
- * @param sheet
- * @param lng
- * @param now
- */
-export function formatAffectionHeadline(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
-	const localRemedy = sheet.remedies.find(remedy => isLocalRemedyReady(remedy, now));
-	return StringUtils.joinLines([
-		formatAffectionWithInheritance(timedAffection(sheet), lng, now),
-		formatEffects(sheet.effects, lng),
-		localRemedy && formatRemedy(sheet, localRemedy, lng, now)
-	]);
+	return StringUtils.joinParagraphs(sections);
 }

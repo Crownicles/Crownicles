@@ -23,16 +23,12 @@ import { PacketUtils } from "../../utils/PacketUtils";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { printTimeBeforeDate } from "../../../../Lib/src/utils/TimeUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";
-import { StringUtils } from "../../utils/StringUtils";
-import { DiscordConstants } from "../../DiscordConstants";
 import { resolveKeycloakDiscordUser } from "../../utils/KeycloakPlayerUtils";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { ColorConstants } from "../../../../Lib/src/constants/ColorConstants";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
-import {
-	formatAffectionSections, formatAffectionWithInheritance
-} from "../../utils/AlterationDisplayUtils";
+import { formatActionAffection } from "../../utils/AlterationDisplayUtils";
 
 /**
  * Display the profile of a player
@@ -110,33 +106,18 @@ function addField(fields: EmbedField[], fieldKey: string, shouldBeFielded: boole
 	}
 }
 
-/**
- * The affection of the profile: its whole sheet on one's own profile, how long it lasts on the profile of another player
- */
 function addProfileAffection(fields: EmbedField[], playerData: CommandProfilePacketRes["playerData"], lng: Language): void {
-	const {
-		affection, affectionSheet
-	} = playerData;
+	const { affection } = playerData;
 	if (!affection) {
 		return;
 	}
-	const sections = affectionSheet
-		? formatAffectionSections(affectionSheet, lng)
-		: [
-			formatAffectionWithInheritance({
-				...affection, endTime: Date.now() + affection.timeLeft
-			}, lng)
-		];
-	const text = StringUtils.joinParagraphs(sections);
-	const split = text.length > DiscordConstants.EMBED.FIELD_VALUE_MAX_LENGTH;
+	const now = Date.now();
 	addField(fields, "affection", true, {
-		lng, affection: split ? sections[0] : text
+		lng,
+		affection: formatActionAffection({
+			...affection, endTime: now + affection.timeLeft
+		}, lng, now)
 	});
-	if (split && sections[1]) {
-		fields.push({
-			name: DiscordConstants.EMBED.EMPTY_FIELD_NAME, value: sections[1], inline: false
-		});
-	}
 }
 
 /**

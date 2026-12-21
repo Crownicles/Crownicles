@@ -152,7 +152,7 @@ function remediesOf(player: Player, affection: Effect): AlterationRemedy[] {
 /**
  * What the affection does, told on its sheet, the effects inherited from a replaced fusion included
  */
-export function shownEffectsOf(player: Player, affection: Effect, date: Date): ShownAffectionEffect[] {
+function shownEffectsOf(player: Player, affection: Effect, date: Date): ShownAffectionEffect[] {
 	const effects = player.getAffectionEffects(date) ?? affection.effects;
 	return SHOWN_AFFECTION_EFFECTS.filter(effect => effects[effect] && (effect !== "hungry" || !hasEatenRationDuringAffection(player)));
 }
@@ -238,7 +238,6 @@ export async function buildAffectionNotice(player: Player, alteration: Effect, p
 	return makePacket(PlayerAffectionFallenPacket, {
 		keycloakId: player.keycloakId,
 		...previous ? { previousAffectionId: previous.affectionId } : {},
-		canContinueTravel: !player.isDead() && activity === Effect.NO_EFFECT,
 		...activity.isActivity()
 			? {
 				activity: {

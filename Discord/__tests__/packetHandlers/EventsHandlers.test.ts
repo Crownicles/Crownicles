@@ -259,16 +259,15 @@ describe("alteration events", () => {
 			healthAffectionShare: {
 				affectionId: "sick", nominal: 10, affected: 5
 			},
-			remainingAffectionId: "sick",
-			remainingEffects: ["healingMultiplier"]
+			remainingAffectionId: "sick"
 		}));
 
 		expect(embed.description).toContain("Vous ouvrez les yeux");
-		expect(embed.description).toContain("Les soins vous rendent moins de PV.");
+		expect(embed.description).not.toContain("Les soins vous rendent moins de PV.");
 		expect(embed.description).not.toContain("en est venu");
 		expect(embed.description).not.toContain("Vie récupérée");
 		expect(embed.description).toContain("Vie gagnée : **5** au lieu de **10**, car vous êtes");
-		expect(embed.description).toContain("**Malade**");
+		expect(embed.description?.match(/Malade/gu)).toHaveLength(1);
 	});
 
 	it("tells a forced wake as such, with the health of the time slept and the tiredness it left", async () => {
@@ -320,7 +319,6 @@ describe("alteration events", () => {
 	it("keeps recipes behind a private button when an affection falls", async () => {
 		const { embed, interaction, message } = await postedEvent(makePacket(PlayerAffectionFallenPacket, {
 			keycloakId: "Hero-keycloak-id",
-			canContinueTravel: true,
 			sheet: {
 				affectionId: "sick",
 				endTime: Date.now() + 90 * 60_000,
@@ -338,13 +336,11 @@ describe("alteration events", () => {
 
 		expect(embed.title).toContain("Hero | 🤢 Malade");
 		expect(embed.description).not.toContain("Malade");
-		expect(embed.description).toMatch(/\*\*Fin naturelle\*\* : <t:\d+:R>/u);
-		expect(embed.description).toContain("Les soins vous rendent moins de PV.");
-		expect(embed.description).toContain("Vous pouvez continuer votre route.");
-		expect(embed.description).not.toContain("recette");
+		expect(embed.description).toMatch(/^[^\n]*\*\*Fin naturelle\*\* : <t:\d+:R>$/u);
 		expect(JSON.stringify(message.payload)).toContain("Voir les remèdes");
 		const click = fakeClick(interaction.user, "heal");
 		await clickOn(interaction.collectors[0], click);
+		expect(JSON.stringify(click.messages[0].payload)).toContain("Les soins vous rendent moins de PV.");
 		expect(JSON.stringify(click.messages[0].payload)).toContain("**Tisane médicinale** : recette encore inconnue");
 		expect(click.messages[0].payload).toMatchObject({ flags: MessageFlags.Ephemeral });
 	});

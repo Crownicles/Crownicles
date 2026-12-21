@@ -38,10 +38,7 @@ import { getCookingGrade } from "../../../../Lib/src/constants/CookingConstants"
 import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
-import {
-	buildAffectionSheet, inheritedFromData, pendingTriggerData
-} from "../../core/alterations/AffectionSheet";
-import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
+import { pendingTriggerData } from "../../core/alterations/AffectionSheet";
 
 /**
  * Get the current campaign progression of the player
@@ -132,8 +129,7 @@ function buildAffectionData(player: Player): CommandProfilePacketRes["playerData
 		? {
 			id: affection.id,
 			timeLeft: player.affectionRemainingTime(),
-			...pendingTriggerData(player, affection),
-			...inheritedFromData(player)
+			...pendingTriggerData(player, affection)
 		}
 		: undefined;
 }
@@ -258,9 +254,6 @@ interface ProfileFetchedData {
 	playerActiveObjects: PlayerActiveObjects;
 	home: Home | null;
 	gloryRank: number;
-
-	// The sheet of the affection, on one's own profile only
-	affectionSheet: AffectionSheet | null;
 }
 
 /**
@@ -297,7 +290,6 @@ async function buildProfilePacket(
 			mapTypeId: resolveMapTypeId(destinationId),
 			effect: buildEffectData(toCheckPlayer),
 			affection: buildAffectionData(toCheckPlayer),
-			...data.affectionSheet ? { affectionSheet: data.affectionSheet } : {},
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
 			missions: {
 				gems: data.missionsInfo.gems,
@@ -356,10 +348,9 @@ export default class ProfileCommand {
 		]);
 
 		const gloryRank = await resolveGloryRank(toCheckPlayer);
-		const affectionSheet = toCheckPlayer.id === player.id ? await buildAffectionSheet(toCheckPlayer) : null;
 
 		response.push(await buildProfilePacket(toCheckPlayer, {
-			guild, rank, numberOfPlayers, petEntity, missionsInfo, playerActiveObjects, home, gloryRank, affectionSheet
+			guild, rank, numberOfPlayers, petEntity, missionsInfo, playerActiveObjects, home, gloryRank
 		}));
 	}
 }

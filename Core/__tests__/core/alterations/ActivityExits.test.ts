@@ -161,8 +161,7 @@ describe("wakeUpUnderLock", () => {
 		]);
 		expect(response.filter(packet => packet instanceof PlayerAffectionFallenPacket)).toEqual([
 			expect.objectContaining({
-				sheet: expect.objectContaining({ affectionId: Effect.TIRED.id }),
-				canContinueTravel: true
+				sheet: expect.objectContaining({ affectionId: Effect.TIRED.id })
 			})
 		]);
 	});
@@ -200,7 +199,6 @@ describe("wakeUpUnderLock", () => {
 		expect(response.filter(packet => packet instanceof PlayerAlterationEndedPacket).map(packet => packet.alterationId)).toEqual([Effect.SLEEPING.id]);
 		expect(response.find(packet => packet instanceof PlayerAffectionFallenPacket)).toMatchObject({
 			previousAffectionId: Effect.DEAD_DRUNK.id,
-			canContinueTravel: true,
 			sheet: {
 				affectionId: Effect.DRUNK.id,
 				endTime: NOW + (210 + 170) * MINUTE_MS

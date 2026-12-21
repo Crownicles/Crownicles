@@ -232,12 +232,11 @@ describe("report answers", () => {
 		expect(text).toContain("Vous avez maintenant assez de pièces pour rembourser le notaire.");
 	});
 
-	it("places the actual fusion and its consequences in the journal, not a separate message", async () => {
+	it("places the fusion and its deadline in the journal and leaves effects behind the remedies button", async () => {
 		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
 			...BIG_EVENT_RESULT,
 			affectionNotice: {
 				previousAffectionId: "hurt",
-				canContinueTravel: true,
 				sheet: {
 					affectionId: "infectedWound", endTime: Date.now() + 3600000, effects: ["healingMultiplier"], remedies: []
 				}
@@ -245,8 +244,8 @@ describe("report answers", () => {
 		}));
 		expect(text).toContain("Journal de Hero");
 		expect(text).toContain("Blessé →");
-		expect(text).toContain("**Plaie infectée**");
-		expect(text).toContain("Les soins vous rendent moins de PV.");
+		expect(text).toContain("**Plaie infectée** · Fin <t:");
+		expect(text).not.toContain("Les soins vous rendent moins de PV.");
 		expect(text).toContain("Voir les remèdes");
 	});
 

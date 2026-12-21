@@ -531,7 +531,6 @@ describe("applyPossibilityOutcome of a lethal report", () => {
 
 		expect(response.some(packet => packet instanceof PlayerAffectionFallenPacket)).toBe(false);
 		expect(resultPacket(response).affectionNotice).toMatchObject({
-			canContinueTravel: true,
 			sheet: { affectionId: Effect.TIRED.id }
 		});
 	});

@@ -3,7 +3,6 @@ import {
 } from "../CrowniclesPacket";
 import { AlterationEndCause } from "../../constants/AlterationConstants";
 import { HealthAffectionShare } from "../../types/AlterationTypes";
-import { ShownAffectionEffect } from "../../constants/AffectionSheetConstants";
 
 /**
  * An activity or an affection of the player left its slot
@@ -18,8 +17,6 @@ export class PlayerAlterationEndedPacket extends CrowniclesPacket {
 
 	// The affection the player still has once this alteration ended
 	remainingAffectionId?: string;
-
-	remainingEffects?: ShownAffectionEffect[];
 
 	// Health recovered when the alteration ended (the sleep)
 	healthRecovered?: number;

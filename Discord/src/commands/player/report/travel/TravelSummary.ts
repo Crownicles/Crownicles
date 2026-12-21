@@ -38,7 +38,7 @@ import {
 import { PacketUtils } from "../../../../utils/PacketUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import {
-	formatActivityTimeLeft, formatAffectionHeadline
+	formatActivityTimeLeft, formatSheetDuration
 } from "../../../../utils/AlterationDisplayUtils";
 import { addDeathThreatFields } from "./DeathThreatFields";
 
@@ -237,7 +237,7 @@ function addAffectionField({
 	}
 	travelEmbed.addFields({
 		name: i18n.t("commands:report.affectionTitle", { lng }),
-		value: formatAffectionHeadline(packet.affectionSheet, lng, now),
+		value: formatSheetDuration(packet.affectionSheet, lng, now),
 		inline: false
 	});
 }
