@@ -452,11 +452,11 @@ Une relecture ne s'arrête pas aux phrases. Relis aussi les mécaniques de chaqu
 
 ## Events validés par le propriétaire
 
-`reviewed.json` liste les events que le propriétaire a relus et validés comme vraiment bien retravaillés, avec la date et une empreinte de leurs textes et de leurs mécaniques. Le comparateur (Crownicles/Tools) les marque « ✅ relu », ou « ⚠️ modifié depuis la relecture » quand l'event a changé ensuite.
+`reviewed.json` liste les events que le propriétaire a relus et validés comme vraiment bien retravaillés, avec la date. Le comparateur (Crownicles/Tools) les marque « ✅ relu ».
 
 - Marquer un event sur demande du propriétaire seulement : `node .github/skills/write-event-texts/scripts/review.mjs <ids>`. Retirer la marque : `--remove <ids>`.
-- **Un event validé est figé : on ne le réécrit plus.** Pas de nouvelle passe de style, de familiers ou d'issues en plus. Deux exceptions seulement : une demande du propriétaire sur cet event, ou une erreur objective trouvée lors d'une passe globale (physique impossible, incohérence avec l'intro, mécanique fausse). On la corrige alors au plus près, sans rien réécrire autour, on le dit au propriétaire, puis on marque l'event à nouveau. `apply.mjs` refuse d'écrire un event validé sans `--allow-reviewed`, pour qu'aucune retouche ne passe par mégarde.
-- `review.mjs --check` liste les events validés modifiés depuis leur relecture.
+- **Un event validé est figé : on ne le réécrit plus.** Pas de nouvelle passe de style, de familiers ou d'issues en plus. Deux exceptions seulement : une demande du propriétaire sur cet event, ou une erreur objective trouvée lors d'une passe globale (physique impossible, incohérence avec l'intro, mécanique fausse). On la corrige alors au plus près, sans rien réécrire autour et on le dit au propriétaire. `apply.mjs` refuse d'écrire un event validé sans `--allow-reviewed`, pour qu'aucune retouche ne passe par mégarde.
+- La marque reste après une retouche. Elle ne se retire (`--remove`) qu'après une énorme modification de l'event.
 
 ## Retours du propriétaire
 
