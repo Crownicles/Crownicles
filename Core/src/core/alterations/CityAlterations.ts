@@ -1,6 +1,11 @@
 import Player from "../database/game/models/Player";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import {
+	REMEDY_SOURCES, RemedySource
+} from "../../../../Lib/src/constants/AffectionSheetConstants";
+import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
 import {
 	ReactionCollectorApartmentBuyReaction,
 	ReactionCollectorCityBuyHomeReaction,
@@ -15,6 +20,25 @@ import { buildAffectionSheet } from "./AffectionSheet";
 import { refuseIfBlocked } from "./AlterationRefusal";
 
 type CityAlterationData = Pick<ReactionCollectorCityData, "affectionSheet" | "notaryPurchaseRefusal">;
+
+type CityCareContext = Pick<ReactionCollectorCityData, "home" | "catchUpSleepMinutes" | "notaryDebt">;
+
+function cityRemedySource(source: RemedySource, homeBed: boolean, frozen: boolean): RemedySource {
+	if (homeBed) {
+		return frozen || source !== REMEDY_SOURCES.CITY_INN ? REMEDY_SOURCES.HOME_BED : REMEDY_SOURCES.HOME_OR_INN;
+	}
+	return frozen && source === REMEDY_SOURCES.CITY_INN ? REMEDY_SOURCES.FROZEN_INN : source;
+}
+
+function locateCityRemedies(sheet: AffectionSheet, city: CityCareContext): void {
+	for (const remedy of sheet.remedies) {
+		const bed = remedy.remedy === ALTERATION_REMEDIES.BED;
+		remedy.source = cityRemedySource(remedy.source, bed && Boolean(city.home.owned), Boolean(city.notaryDebt));
+		if (bed && city.catchUpSleepMinutes) {
+			delete remedy.availableAt;
+		}
+	}
+}
 
 /**
  * The alteration keeping the city closed to the player, null when its menu opens: an activity closes it (the report
@@ -34,9 +58,13 @@ export function findCityClosingAlteration(player: Player, date: Date): Effect | 
  * affection refusing the purchases at the notary
  * @param player
  * @param date
+ * @param city
  */
-export async function buildCityAlterationData(player: Player, date: Date): Promise<CityAlterationData> {
+export async function buildCityAlterationData(player: Player, date: Date, city: CityCareContext): Promise<CityAlterationData> {
 	const affectionSheet = await buildAffectionSheet(player, date);
+	if (affectionSheet) {
+		locateCityRemedies(affectionSheet, city);
+	}
 	const notaryBlocking = findBlockingAlteration(player, { action: BLOCKABLE_ACTIONS.NOTARY_PURCHASE }, date);
 	return {
 		...affectionSheet ? { affectionSheet } : {},

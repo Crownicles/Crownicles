@@ -813,7 +813,7 @@
   },
   "doctor": {
     "title": "Arzt",
-    "healthOnly": "Im Gasthaus oder beim Arzt kannst du Lebenspunkte zurückgewinnen.",
+    "healthOnly": "Dir fehlen **{{missing}} LP**.",
     "seeCare": "Behandlungen ansehen",
     "preview": "Leben: **{{current}} → {{max}} LP** (+{{gain}}). Sofortige Behandlung ohne Wartezeit zwischen zwei Besuchen.",
     "cure": "Vollständige Heilung: **{{affection}}**.",
@@ -911,7 +911,10 @@
         "button": "Heilmittel ansehen",
         "title": "{{pseudo}}, der Arzt untersucht dich",
         "actions": "Behandlung in der Stadt",
-        "goToInn": "Zum Gasthaus"
+        "goToInn": "Zum Gasthaus",
+        "freeBed": "Dein Bett",
+        "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
+        "availableAt": "Verfügbar {{time}}"
       },
       "placeholder": "Wählen Sie etwas, das Sie tun wollen",
       "title": "{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name) · {{pseudo}}",
@@ -961,7 +964,6 @@
           "description": "Verlassen Sie die Stadt, um Ihr Abenteuer fortzusetzen."
         },
         "inn": {
-          "label": "Zum Hostel gehen $t(commands:report.city.inns.names.{{innId}})",
           "description": "Mahlzeiten geben Energie, Zimmer heilen."
         },
         "stay": {
@@ -1086,7 +1088,12 @@
         "embedTitle": "{{pseudo}}Sie sind im Gasthaus!",
         "eatMealTitle": "{{pseudo}}Sie essen im Gasthaus!",
         "eatMealDescription": "{emote:city.inn} Sie essen das Gericht, das Ihnen serviert wurde, mit Appetit! Das macht Sie **{{energy}}** {emote:unitValues.energy}. Sie vergessen nicht, die Rechnung von **{{price}}** {emote:unitValues.lostMoney} zu bezahlen.",
-        "eatMealCooldown": "Sie verdauen noch die letzte Mahlzeit, die Sie im Gasthaus zu sich genommen haben, und sind im Moment nicht wirklich hungrig. Sie können wieder essen <t:{{nextAvailableAt}}:R>."
+        "eatMealCooldown": "Sie verdauen noch die letzte Mahlzeit, die Sie im Gasthaus zu sich genommen haben, und sind im Moment nicht wirklich hungrig. Sie können wieder essen <t:{{nextAvailableAt}}:R>.",
+        "roomCatchUpDescription": "Schlaf: {{time}}, keine sofortige Heilung | Preis: {{price}} {emote:unitValues.money}",
+        "benefit": {
+          "bed": "{emote:alterationRemedies.bed} **Alle Zimmer** · {{header}}",
+          "meal": "{emote:alterationRemedies.meal} **Alle Mahlzeiten** · {{header}}"
+        }
       },
       "enchanter": {
         "title": "{{pseudo}}Sie treffen den Zauberer",
@@ -1253,7 +1260,7 @@
         "notaryDebt": {
           "visitButtonLabel": "Zum Notar",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Der Notar schlägt deinen Eintrag im Schuldenbuch auf.",
-          "shortcut": "Du schuldest **{{debt, number}}** {emote:unitValues.money}. Der Notar nimmt auch Teilzahlungen an.",
+          "shortcut": "Du schuldest **{{debt, number}}** {emote:unitValues.money}. Käufe sind bis zur vollständigen Rückzahlung gesperrt. Teilzahlungen sind möglich.",
           "description": "Du schuldest **{{debt, number}}** {emote:unitValues.money} und trägst **{{money, number}}** {emote:unitValues.money} bei dir. Dein Geld bleibt bis zur vollständigen Rückzahlung gesperrt.\nRestschuld nach dieser Zahlung: **{{remaining, number}}** {emote:unitValues.money}.",
           "noMoney": "Du hast keine Münzen dabei. Du musst noch **{{remaining, number}}** {emote:unitValues.money} zurückzahlen, um dein Geld freizugeben.",
           "repayButtonLabel": "{{amount, number}} zurückzahlen",
@@ -1347,11 +1354,11 @@
           "menuLabel": "Im eigenen Bett ausruhen",
           "menuDescription": "Rufen Sie {{health}} {emote:unitValues.health} kostenlos ab.",
           "buttonLabel": "Sich ausruhen",
-          "available": "{emote:city.homeUpgrades.bed} Ihr Bett ermöglicht es Ihnen, sich **{{health}}** {emote:unitValues.health} kostenlos zu erholen.",
           "restTitle": "{{pseudo}}Sie ruhen sich aus!",
           "restDescription": "{emote:city.homeUpgrades.bed} Sie legen sich in Ihr Bett und schließen für einen Moment die Augen. Diese kleine Ruhepause tut Ihnen sehr gut! Sie erholen sich **{{health}}** {emote:unitValues.health}.",
           "alreadyFull": "Sie sind bereits in Topform! Ihr Bett wird Ihnen nur dann nützlich sein, wenn Sie sich ausruhen müssen.",
-          "cooldown": "Sie haben heute bereits ein Bett genossen und sind im Moment nicht wirklich müde. Kommen Sie wieder vorbei und ruhen Sie sich aus <t:{{nextAvailableAt}}:R>."
+          "cooldown": "Sie haben heute bereits ein Bett genossen und sind im Moment nicht wirklich müde. Kommen Sie wieder vorbei und ruhen Sie sich aus <t:{{nextAvailableAt}}:R>.",
+          "catchUpMenuDescription": "Hole {{time}} Schlaf nach, ohne sofortige Heilung."
         },
         "chest": {
           "menuLabel": "Aufbewahrungskiste",
@@ -1633,7 +1640,8 @@
         "description": "Kaufen Sie Nahrung für die Vertrauten von **{{guildName}}**.",
         "menuTitle": "{{pseudo}}Betankung von {{guildName}}",
         "menuDescription": "{emote:city.guildDomain.shop} Ein reisender Händler bietet Futter für Pets an, das aus der Kasse Ihrer Gilde bezahlt wird.\n\n{emote:unitValues.money} **Ihr Geld**: {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Gildenkasse**: {{treasury, number}} {emote:unitValues.money}"
-      }
+      },
+      "frozen": "Begleiche deine Schulden beim Notar, um Münzen auszugeben."
     },
     "tokenMerchantButton": "Chips kaufen",
     "useTokensButton": "Weitergehen",

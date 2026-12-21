@@ -33,6 +33,7 @@ import { LANGUAGE } from "../../../Lib/src/Language";
 import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
 import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
 import { HomeLevel } from "../../../Lib/src/types/HomeLevel";
+import { asMilliseconds } from "../../../Lib/src/utils/TimeUtils";
 import { MapLocationConstants } from "../../../Lib/src/constants/MapLocationConstants";
 import { ReportCityMenuIds } from "../../src/commands/player/report/ReportCityMenuConstants";
 import { HomeMenuIds } from "../../src/commands/player/report/home";
@@ -382,6 +383,44 @@ describe("city main menu", () => {
 		expect(sentReactionTypes(new ReactionCollectorCity(data))).toEqual(["ReactionCollectorRefuseReaction"]);
 	});
 
+	it.each([false, true])("can cure an indebted player at full health in their free bed (apartment: %s)", async isApartment => {
+		const data = cityData({
+			home: { owned: { isApartment, level: 1, features: HomeLevel.LEVEL_1.features, cooking: { level: 0 } } },
+			health: { current: 220, max: 220 },
+			homeBedHealthGain: 0,
+			notaryDebt: { money: 100, debt: 200 },
+			doctorPrice: 700,
+			affectionSheet: {
+				affectionId: "sick", effects: ["healingMultiplier"], endTime: Date.now() + 60_000,
+				remedies: [{ remedy: "bed", source: "homeBed" }]
+			}
+		});
+		const interaction = await openCity(data);
+		const innId = `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`;
+		expect(componentsOf(lastMessage(interaction)).find(button => button.custom_id === innId)?.disabled).toBe(true);
+		await click(interaction, ReportCityMenuIds.HEAL_MENU);
+		expect(customIds(interaction)).not.toContain(innId);
+		expect(renderedText(lastMessage(interaction))).toContain("gratuit dans votre logement");
+		await click(interaction, HomeMenuIds.HOME_MENU);
+		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(0);
+		expect(componentsOf(lastMessage(interaction)).find(item => item.custom_id === HomeMenuIds.FEATURE_BED)?.disabled).toBe(false);
+		await click(interaction, HomeMenuIds.FEATURE_BED);
+		expect(sentReactionTypes(new ReactionCollectorCity(data))).toEqual(["ReactionCollectorHomeBedReaction"]);
+	});
+
+	it("shows the same bed cooldown at home and at the inn", async () => {
+		const interaction = await openCity({
+			home: { owned: { level: 1, features: HomeLevel.LEVEL_1.features, cooking: { level: 0 } } },
+			nextBedAvailableAt: asMilliseconds(Date.now() + 60_000)
+		});
+		await click(interaction, HomeMenuIds.HOME_MENU);
+		expect(componentsOf(lastMessage(interaction)).find(button => button.label === "Se reposer")?.disabled).toBe(true);
+		await click(interaction, HomeMenuIds.LEAVE_HOME);
+		await click(interaction, `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
+		expect(componentsOf(lastMessage(interaction)).find(button => button.label === "Louer")?.disabled).toBe(true);
+		expect(componentsOf(lastMessage(interaction)).find(button => button.label === "Commander")?.disabled).toBe(false);
+	});
+
 	it("releases the exact city collector without leaving town when Discord could not display it", async () => {
 		const { interaction, context } = fakeCommand("Citizen");
 		Object.assign(interaction, { editReply: vi.fn().mockResolvedValue(null) });
@@ -447,27 +486,47 @@ describe("inn", () => {
 		});
 		await click(interaction, `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
 		const text = renderedText(lastMessage(interaction));
-		expect(text).toMatch(/Repas.*soin partiel.*Malade/u);
-		expect(text).toMatch(/Lit.*affection entièrement soignée/u);
+		expect(text).toMatch(/Tous les repas.*soin partiel.*Malade/u);
+		expect(text).toMatch(/Toutes les chambres.*affection entièrement soignée/u);
 	});
 
-	it("lists the meals and rooms with their price, energy and health", async () => {
-		const interaction = await openCity();
+	it("shows actual gains next to each price without overselling a more expensive room", async () => {
+		const interaction = await openCity({
+			health: { current: 210, max: 220 },
+			inns: cities.flatMap(({ city }) => crowdedCity(city).inns ?? []).filter(inn => inn.innId === "lordInn"),
+			affectionSheet: {
+				affectionId: "sick", effects: ["healingMultiplier"], endTime: Date.now() + 60_000,
+				remedies: [{ remedy: "bed", source: "cityInn" }]
+			}
+		});
 
 		await click(interaction, `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
 
 		const text = renderedText(lastMessage(interaction));
-		expect(text).toContain("40");
-		expect(text).toContain("350");
-		expect(text).toContain("520");
-		expect(text).toContain("14");
-		expect(customIds(interaction)).toEqual([
-			`${ReportCityMenuIds.MEAL_PREFIX}breadAndCheese`,
-			`${ReportCityMenuIds.MEAL_PREFIX}stew`,
-			`${ReportCityMenuIds.ROOM_PREFIX}simpleRoom`,
-			ReportCityMenuIds.BACK_TO_CITY,
-			ReportCityMenuIds.STAY_IN_CITY
-		]);
+		expect(text.match(/Énergie \+ 60 /g)).toHaveLength(3);
+		expect(text.match(/Vie \+ 10 /g)).toHaveLength(3);
+		expect(text).toContain("Prix : 500");
+		expect(text).toContain("Prix : 1500");
+		expect(text.indexOf("Commander")).toBeLessThan(text.indexOf("affection entièrement soignée"));
+		expect(text.indexOf("affection entièrement soignée")).toBeLessThan(text.indexOf("Chambre Simple"));
+	});
+
+	it("keeps rooms available while meals are on cooldown", async () => {
+		const interaction = await openCity({ nextMealAvailableAt: asMilliseconds(Date.now() + 60_000) });
+		await click(interaction, `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
+		const message = lastMessage(interaction);
+		expect(renderedText(message)).toContain("Disponible <t:");
+		expect(componentsOf(message).filter(button => button.label === "Commander")).toMatchObject([{ disabled: true }, { disabled: true }]);
+		expect(componentsOf(message).find(button => button.label === "Louer")?.disabled).toBe(false);
+	});
+
+	it("allows catching up on sleep without promising normal room healing", async () => {
+		const interaction = await openCity({ catchUpSleepMinutes: 90 });
+		await click(interaction, `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
+		const message = lastMessage(interaction);
+		expect(renderedText(message)).toContain("sans soin immédiat");
+		expect(renderedText(message)).not.toContain("Vie +");
+		expect(componentsOf(message).find(button => button.label === "Louer")?.disabled).toBe(false);
 	});
 
 	it.each([
@@ -502,6 +561,13 @@ describe("enchanter", () => {
 		availableServices: [CITY_SERVICES.ENCHANTER],
 		enchanter: enchanter()
 	};
+
+	it("still offers free disenchantment while spending is frozen", async () => {
+		const interaction = await openCity({ ...withEnchanter, notaryDebt: { debt: 200, money: 100 } });
+		await click(interaction, ReportCityMenuIds.ENCHANTER_MENU);
+		expect(customIds(interaction)).not.toContain(`${ReportCityMenuIds.ENCHANT_ITEM_PREFIX}0`);
+		expect(customIds(interaction)).toContain(ReportCityMenuIds.ENCHANTER_DISENCHANT_MENU);
+	});
 
 	it("offers today's enchantment for the enchantable items and the removal of an enchantment", async () => {
 		const interaction = await openCity(withEnchanter);

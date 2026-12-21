@@ -813,7 +813,7 @@
   },
   "doctor": {
     "title": "Doctor",
-    "healthOnly": "The inn or the doctor can restore your health.",
+    "healthOnly": "You are missing **{{missing}} HP**.",
     "seeCare": "View treatments",
     "preview": "Health: **{{current}} → {{max}} HP** (+{{gain}}). Instant treatment, no wait between visits.",
     "cure": "Full cure: **{{affection}}**.",
@@ -911,7 +911,10 @@
         "button": "View remedies",
         "title": "{{pseudo}}, the doctor examines you",
         "actions": "Treatment in town",
-        "goToInn": "Go to the inn"
+        "goToInn": "Go to the inn",
+        "freeBed": "Your bed",
+        "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
+        "availableAt": "Available {{time}}"
       },
       "placeholder": "Choose something to do",
       "title": "{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name) · {{pseudo}}",
@@ -961,7 +964,6 @@
           "description": "Exit the city to continue your adventure."
         },
         "inn": {
-          "label": "Go to Hostel $t(commands:report.city.inns.names.{{innId}})",
           "description": "Meals restore energy, rooms restore health."
         },
         "stay": {
@@ -1086,7 +1088,12 @@
         "embedTitle": "{{pseudo}}, you are at the hostel!",
         "eatMealTitle": "{{pseudo}}, you are eating at the hostel!",
         "eatMealDescription": "{emote:city.inn} You eat the dish that served you with a call! This makes you **{{energy}}** {emote:unitValues.energy}. Don't forget to pay **{{price}}** {emote:unitValues.lostMoney}.",
-        "eatMealCooldown": "You are still digging the last meal you have taken at the hostel and you are not really hungry at the moment. You can eat <t:{{nextAvailableAt}}:R> again."
+        "eatMealCooldown": "You are still digging the last meal you have taken at the hostel and you are not really hungry at the moment. You can eat <t:{{nextAvailableAt}}:R> again.",
+        "roomCatchUpDescription": "Sleep: {{time}}, no immediate healing | Price: {{price}} {emote:unitValues.money}",
+        "benefit": {
+          "bed": "{emote:alterationRemedies.bed} **All rooms** · {{header}}",
+          "meal": "{emote:alterationRemedies.meal} **All meals** · {{header}}"
+        }
       },
       "enchanter": {
         "title": "{{pseudo}}, you meet the enchanter",
@@ -1253,7 +1260,7 @@
         "notaryDebt": {
           "visitButtonLabel": "Visit the notary",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} The notary opens the debt ledger at your name.",
-          "shortcut": "You owe **{{debt, number}}** {emote:unitValues.money}. The notary also accepts partial payments.",
+          "shortcut": "You owe **{{debt, number}}** {emote:unitValues.money}. Purchases are blocked until the debt is paid in full. Partial payments are accepted.",
           "description": "You owe **{{debt, number}}** {emote:unitValues.money} and carry **{{money, number}}** {emote:unitValues.money}. Your money stays frozen until you repay in full.\nDebt after this payment: **{{remaining, number}}** {emote:unitValues.money}.",
           "noMoney": "You have no coins. You still owe **{{remaining, number}}** {emote:unitValues.money} before your money is unfrozen.",
           "repayButtonLabel": "Repay {{amount, number}}",
@@ -1347,11 +1354,11 @@
           "menuLabel": "Relax in your bed",
           "menuDescription": "Recover {{health}} {emote:unitValues.health} for free",
           "buttonLabel": "Rest",
-          "available": "{emote:city.homeUpgrades.bed} Your bed allows you to recover **{{health}}** {emote:unitValues.health} for free.",
           "restTitle": "{{pseudo}}, you are resting!",
           "restDescription": "{emote:city.homeUpgrades.bed} You lie down in your bed and close your eyes for a few moments. This little rest makes you look great! You start **{{health}}** {emote:unitValues.health}.",
           "alreadyFull": "You are in full shape! Your bed will only be useful when you need to rest.",
-          "cooldown": "You have already used a bed today and aren't really sleepy at the moment. Come back to rest <t:{{nextAvailableAt}}:R>."
+          "cooldown": "You have already used a bed today and aren't really sleepy at the moment. Come back to rest <t:{{nextAvailableAt}}:R>.",
+          "catchUpMenuDescription": "Catch up on {{time}} of sleep without immediate healing."
         },
         "chest": {
           "menuLabel": "Storage Chest",
@@ -1633,7 +1640,8 @@
         "description": "Buy food for pets of **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, {{guildName}} supplies",
         "menuDescription": "{emote:city.guildDomain.shop} A merchant offers pet food, equal to your guild's treasure.\n\n{emote:unitValues. oney} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasure** : {{treasury, number}} {emote:unitValues.money}"
-      }
+      },
+      "frozen": "Settle your debt at the notary’s office to spend your coins."
     },
     "tokenMerchantButton": "Buy tokens",
     "useTokensButton": "Forward",

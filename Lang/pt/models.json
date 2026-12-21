@@ -9,7 +9,13 @@
     },
     "remedySources": {
       "recipeMerchants": "receita vendida pelo fazendeiro das planícies ou por Gaspard Jo",
-      "recipeProgression": "receita aprendida no nível {{requiredLevel}} do personagem ou após {{requiredMissions}} missões da campanha"
+      "recipeProgression": "receita aprendida no nível {{requiredLevel}} do personagem ou após {{requiredMissions}} missões da campanha",
+      "homeBed": "grátis no teu alojamento",
+      "homeOrInn": "grátis no teu alojamento ou a pagar na estalagem",
+      "frozenInn": "na estalagem depois de pagares a dívida",
+      "anyInnMeal": "na estalagem de uma cidade",
+      "cityInn": "na estalagem desta cidade",
+      "anyInn": "na estalagem de uma cidade ou em casa"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Poção de cura**: −{{minutes}} min por cada PV indicado na poção, mesmo com a vida no máximo.",
@@ -21,7 +27,10 @@
         "destinationChoice": "no mínimo {{time}}, quando o próximo destino for escolhido"
       },
       "fullCure": "condição totalmente curada",
-      "partialCure": "cura parcial: permanece {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+      "partialCure": "cura parcial: permanece {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Disponível {{time}}",
+      "remediesTitle": "**Remédios:**"
     },
     "names": {
       "sleeping": "Adormecido",
@@ -70,7 +79,9 @@
       "herbalTea": "$t(models:potions.98)",
       "moonInfusion": "$t(models:potions.99)",
       "hotSoup": "$t(models:potions.100)",
-      "healingBalm": "$t(models:potions.102)"
+      "healingBalm": "$t(models:potions.102)",
+      "bed": "Cama",
+      "meal": "Refeição"
     }
   },
   "armors": {

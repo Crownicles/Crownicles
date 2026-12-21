@@ -34,6 +34,7 @@ import { EnchantmentTransferSource } from "../../types/EnchantmentTransfer";
 import { MapLocationType } from "../../constants/MapLocationConstants";
 import { AffectionSheet } from "../../types/AffectionSheet";
 import { AffectionRefusal } from "../../types/AlterationTypes";
+import { Millisecond } from "../../utils/TimeUtils";
 
 /**
  * Mernil's next stop: the city where he will be tomorrow and the enchantment he will offer there
@@ -93,6 +94,12 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 	 */
 	catchUpSleepMinutes?: number;
 
+	nextBedAvailableAt?: Millisecond;
+
+	nextMealAvailableAt?: Millisecond;
+
+	homeBedHealthGain?: number;
+
 	inns?: {
 		innId: string;
 		meals: {
@@ -103,7 +110,10 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 		rooms: {
 			roomId: string;
 			price: number;
+
+			// The reaction uses the room's full power, not the gain previewed at menu creation.
 			health: number;
+			healthGain?: number;
 		}[];
 	}[];
 

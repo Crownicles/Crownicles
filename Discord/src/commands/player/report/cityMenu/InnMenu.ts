@@ -15,7 +15,9 @@ import {
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../../../Lib/src/Language";
 import { StringUtils } from "../../../../utils/StringUtils";
-import { formatInnRemedies } from "../../../../utils/AlterationDisplayUtils";
+import { formatCityRemedy } from "../../../../utils/AlterationDisplayUtils";
+import { ALTERATION_REMEDIES } from "../../../../../../Lib/src/constants/AlterationConstants";
+import { printTimeBeforeDate } from "../../../../../../Lib/src/utils/TimeUtils";
 import {
 	CrowniclesNestedMenu,
 	CrowniclesNestedMenuCollector,
@@ -39,6 +41,8 @@ type InnHandlerParams = CityCollectorHandlerParams & { innId: string };
 type InnCollectorParams = Omit<CityMenuParams, "pseudo"> & { innId: string };
 
 type InnMenuParams = CityMenuParams & { innId: string };
+
+type Inn = NonNullable<ReactionCollectorCityData["inns"]>[number];
 
 type InnReactionRoute = {
 	prefix: string;
@@ -145,20 +149,40 @@ function addInnStoryAndStats(
 				currentHealth: cityData.health.current,
 				maxHealth: cityData.health.max
 			}),
-			cityData.affectionSheet && formatInnRemedies(cityData.affectionSheet, lng)
+			cityData.notaryDebt && i18n.t("commands:report.city.frozen", { lng })
 		]))
 	);
 }
 
+type InnRemedy = typeof ALTERATION_REMEDIES.BED | typeof ALTERATION_REMEDIES.MEAL;
+
+function addInnOfferHeader(container: ContainerBuilder, remedy: InnRemedy, data: ReactionCollectorCityData, lng: Language): void {
+	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
+	const availableAt = remedy === ALTERATION_REMEDIES.BED ? data.nextBedAvailableAt : data.nextMealAvailableAt;
+	const header = StringUtils.joinLines([
+		formatCityRemedy(data.affectionSheet, remedy, lng),
+		availableAt !== undefined && i18n.t("commands:report.city.heal.availableAt", {
+			lng, time: printTimeBeforeDate(availableAt)
+		})
+	]);
+	if (header) {
+		container.addTextDisplayComponents(new TextDisplayBuilder().setContent(i18n.t(`commands:report.city.inns.benefit.${remedy}`, {
+			lng, header
+		})));
+	}
+}
+
 function addMealSections(
 	container: ContainerBuilder,
-	meals: {
-		mealId: string; price: number; energy: number;
-	}[] | undefined,
+	meals: Inn["meals"],
+	data: ReactionCollectorCityData,
 	lng: Language
 ): void {
-	for (const meal of meals ?? []) {
-		container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
+	if (!meals.length) {
+		return;
+	}
+	addInnOfferHeader(container, ALTERATION_REMEDIES.MEAL, data, lng);
+	for (const meal of meals) {
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.meals[meal.mealId],
@@ -166,10 +190,11 @@ function addMealSections(
 			description: i18n.t("commands:report.city.inns.mealDescription", {
 				lng,
 				price: meal.price,
-				energy: meal.energy
+				energy: Math.min(meal.energy, data.energy.max - data.energy.current)
 			}),
 			customId: `${ReportCityMenuIds.MEAL_PREFIX}${meal.mealId}`,
-			buttonLabel: i18n.t("commands:report.city.buttons.order", { lng })
+			buttonLabel: i18n.t("commands:report.city.buttons.order", { lng }),
+			disabled: Boolean(data.notaryDebt || data.nextMealAvailableAt)
 		});
 	}
 }
@@ -177,9 +202,8 @@ function addMealSections(
 /**
  * What a room gives: a night and its health, or only the sleep a tired player catches up during the cooldown of the beds
  */
-function roomDescription(room: {
-	price: number; health: number;
-}, catchUpSleepMinutes: number | undefined, lng: Language): string {
+function roomDescription(room: Inn["rooms"][number], data: ReactionCollectorCityData, lng: Language): string {
+	const { catchUpSleepMinutes } = data;
 	if (catchUpSleepMinutes) {
 		return i18n.t("commands:report.city.inns.roomCatchUpDescription", {
 			lng,
@@ -190,30 +214,29 @@ function roomDescription(room: {
 	return i18n.t("commands:report.city.inns.roomDescription", {
 		lng,
 		price: room.price,
-		health: room.health
+		health: room.healthGain ?? Math.min(room.health, data.health.max - data.health.current)
 	});
 }
 
 function addRoomSections(
 	container: ContainerBuilder,
-	rooms: {
-		roomId: string; price: number; health: number;
-	}[] | undefined,
-	catchUpSleepMinutes: number | undefined,
+	rooms: Inn["rooms"],
+	data: ReactionCollectorCityData,
 	lng: Language
 ): void {
-	if ((rooms?.length ?? 0) === 0) {
+	if (!rooms.length) {
 		return;
 	}
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	for (const room of rooms ?? []) {
+	addInnOfferHeader(container, ALTERATION_REMEDIES.BED, data, lng);
+	for (const room of rooms) {
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.rooms[room.roomId],
 			title: i18n.t(`commands:report.city.inns.rooms.${room.roomId}`, { lng }),
-			description: roomDescription(room, catchUpSleepMinutes, lng),
+			description: roomDescription(room, data, lng),
 			customId: `${ReportCityMenuIds.ROOM_PREFIX}${room.roomId}`,
-			buttonLabel: i18n.t("commands:report.city.buttons.rent", { lng })
+			buttonLabel: i18n.t("commands:report.city.buttons.rent", { lng }),
+			disabled: Boolean(data.notaryDebt || data.nextBedAvailableAt)
 		});
 	}
 }
@@ -226,8 +249,10 @@ export function getInnMenu(params: InnMenuParams): CrowniclesNestedMenu {
 	const container = new ContainerBuilder();
 	addInnTitle(container, lng, params.pseudo);
 	addInnStoryAndStats(container, cityData, params.innId, lng);
-	addMealSections(container, inn?.meals, lng);
-	addRoomSections(container, inn?.rooms, cityData.catchUpSleepMinutes, lng);
+	if (inn) {
+		addMealSections(container, inn.meals, cityData, lng);
+		addRoomSections(container, inn.rooms, cityData, lng);
+	}
 	addCityServicesNavigation(container, lng);
 
 	return {

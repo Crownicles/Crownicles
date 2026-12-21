@@ -127,6 +127,7 @@ function buildMainHomeContainer(
 			...option.description ? { description: option.description } : {},
 			customId: option.value,
 			buttonLabel: option.buttonLabel,
+			disabled: option.disabled,
 			buttonStyle: ReportCityButtonStyles.NAVIGATE
 		});
 	}

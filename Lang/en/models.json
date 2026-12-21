@@ -9,7 +9,13 @@
     },
     "remedySources": {
       "recipeMerchants": "recipe sold by the plains farmer or Gaspard Jo",
-      "recipeProgression": "recipe learned at character level {{requiredLevel}} or after {{requiredMissions}} campaign missions"
+      "recipeProgression": "recipe learned at character level {{requiredLevel}} or after {{requiredMissions}} campaign missions",
+      "homeBed": "free at your lodging",
+      "homeOrInn": "free at your lodging or for a fee at the inn",
+      "frozenInn": "at the inn once your debt is repaid",
+      "anyInnMeal": "at an inn in town",
+      "cityInn": "at the inn in this town",
+      "anyInn": "at an inn in town or at home"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per HP listed on the potion, even at full health.",
@@ -21,7 +27,10 @@
         "destinationChoice": "no earlier than {{time}}, once the next destination has been chosen"
       },
       "fullCure": "condition fully cured",
-      "partialCure": "partial cure: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** remains"
+      "partialCure": "partial cure: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** remains",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Available {{time}}",
+      "remediesTitle": "**Remedies:**"
     },
     "names": {
       "sleeping": "Asleep",
@@ -70,7 +79,9 @@
       "herbalTea": "$t(models:potions.98)",
       "moonInfusion": "$t(models:potions.99)",
       "hotSoup": "$t(models:potions.100)",
-      "healingBalm": "$t(models:potions.102)"
+      "healingBalm": "$t(models:potions.102)",
+      "bed": "Bed",
+      "meal": "Meal"
     }
   },
   "armors": {

@@ -189,7 +189,7 @@ describe("BedFeatureHandler", () => {
 		};
 
 		expect(bedHandler.getMenuOption(ctx)?.description).toContain("commands:report.city.homes.bed.catchUpMenuDescription");
-		expect(bedHandler.getSubMenuDescription(ctx)).toContain("commands:report.city.homes.bed.catchUpAvailable");
+		expect(bedHandler.getSubMenuDescription(ctx)).toContain("commands:report.city.homes.bed.catchUpMenuDescription");
 	});
 
 	it("should have no sub-menu (handleSubMenuSelection returns false)", async () => {

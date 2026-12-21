@@ -219,7 +219,27 @@ describe("« Se soigner » in the city", () => {
 	});
 });
 
-describe("The notary of a drunk player", () => {
+describe("Restricted purchases at the notary", () => {
+	it("leaves repayment, rent and guild funds available but hides personal purchases while in debt", () => {
+		const menu = getManageHomeMenu(paramsOf(packetOf({
+			notaryDebt: { debt: 8000, money: 7500 },
+			home: { manage: { newPrice: 950, currentMoney: 7500, canBuy: true } },
+			guildDomainNotary: { isChief: true, hasDomain: false, treasury: 2000, cost: 1000, canAfford: true },
+			apartmentNotary: {
+				forSale: { price: 6000, canAfford: true },
+				ownedApartments: [
+					{ apartmentId: 4, cityId: "seawynne", mapLocationId: 26, purchasePrice: 6000, accumulatedRent: 200, isRented: true, canClaim: true }
+				]
+			}
+		})));
+		const text = rendered(menu.containers);
+		expect(text).not.toContain(ReportCityMenuIds.BUY_HOME);
+		expect(text).not.toContain(ReportCityMenuIds.APARTMENT_BUY);
+		expect(text).toContain(ReportCityMenuIds.NOTARY_REPAY_DEBT);
+		expect(text).toContain(ReportCityMenuIds.APARTMENT_CLAIM_RENT_PREFIX);
+		expect(text).toContain(ReportCityMenuIds.GUILD_DOMAIN_CONFIRM);
+	});
+
 	it("refuses every purchase, the rent still being claimable", () => {
 		const menu = getManageHomeMenu(paramsOf(packetOf({
 			home: {

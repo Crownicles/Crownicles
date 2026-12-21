@@ -9,7 +9,13 @@
     },
     "remedySources": {
       "recipeMerchants": "ricetta in vendita dal contadino delle pianure o da Gaspard Jo",
-      "recipeProgression": "ricetta appresa al livello {{requiredLevel}} del personaggio o dopo {{requiredMissions}} missioni della campagna"
+      "recipeProgression": "ricetta appresa al livello {{requiredLevel}} del personaggio o dopo {{requiredMissions}} missioni della campagna",
+      "homeBed": "gratis nel tuo alloggio",
+      "homeOrInn": "gratis nel tuo alloggio o a pagamento alla locanda",
+      "frozenInn": "alla locanda dopo aver saldato il debito",
+      "anyInnMeal": "alla locanda di una città",
+      "cityInn": "alla locanda di questa città",
+      "anyInn": "alla locanda di una città o a casa"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Pozione di cura**: −{{minutes}} min per ogni PV indicato sulla pozione, anche con la vita al massimo.",
@@ -21,7 +27,10 @@
         "destinationChoice": "non prima di {{time}}, una volta scelta la prossima destinazione"
       },
       "fullCure": "disturbo completamente guarito",
-      "partialCure": "cura parziale: rimane {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+      "partialCure": "cura parziale: rimane {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Disponibile {{time}}",
+      "remediesTitle": "**Rimedi:**"
     },
     "names": {
       "sleeping": "Addormentato",
@@ -70,7 +79,9 @@
       "herbalTea": "$t(models:potions.98)",
       "moonInfusion": "$t(models:potions.99)",
       "hotSoup": "$t(models:potions.100)",
-      "healingBalm": "$t(models:potions.102)"
+      "healingBalm": "$t(models:potions.102)",
+      "bed": "Letto",
+      "meal": "Pasto"
     }
   },
   "armors": {

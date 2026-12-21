@@ -2824,7 +2824,11 @@
       "cityArrival": "en arrivant en ville",
       "guildBonus": "par chance, au bonus journalier de votre guilde",
       "recipeMerchants": "recette vendue par le fermier des plaines ou Gaspard Jo",
-      "recipeProgression": "recette apprise au niveau {{requiredLevel}} du personnage ou après {{requiredMissions}} missions de campagne"
+      "recipeProgression": "recette apprise au niveau {{requiredLevel}} du personnage ou après {{requiredMissions}} missions de campagne",
+      "homeBed": "gratuit dans votre logement",
+      "homeOrInn": "gratuit dans votre logement ou payant à l’auberge",
+      "frozenInn": "à l’auberge après remboursement de votre dette",
+      "anyInnMeal": "à l’auberge d’une ville"
     },
     "effects": {
       "fragile": "Vous subissez plus de dégâts.",

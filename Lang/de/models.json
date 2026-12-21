@@ -9,7 +9,13 @@
     },
     "remedySources": {
       "recipeMerchants": "Rezept beim Bauern in der Ebene oder bei Gaspard Jo erhältlich",
-      "recipeProgression": "Rezept ab Charakterstufe {{requiredLevel}} oder nach {{requiredMissions}} Kampagnenmissionen"
+      "recipeProgression": "Rezept ab Charakterstufe {{requiredLevel}} oder nach {{requiredMissions}} Kampagnenmissionen",
+      "homeBed": "kostenlos in deiner Unterkunft",
+      "homeOrInn": "kostenlos in deiner Unterkunft oder gegen Bezahlung im Gasthaus",
+      "frozenInn": "im Gasthaus nach Begleichung deiner Schulden",
+      "anyInnMeal": "in einem Gasthaus in der Stadt",
+      "cityInn": "im Gasthaus dieser Stadt",
+      "anyInn": "im Gasthaus einer Stadt oder zu Hause"
     },
     "sheet": {
       "healthPotion": "{emote:itemNatures.1} **Heiltrank**: −{{minutes}} Min. pro auf dem Trank angegebenem Lebenspunkt, auch bei voller Gesundheit.",
@@ -21,7 +27,10 @@
         "destinationChoice": "frühestens {{time}}, wenn das nächste Reiseziel gewählt wurde"
       },
       "fullCure": "Zustand vollständig geheilt",
-      "partialCure": "teilweise geheilt: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** bleibt"
+      "partialCure": "teilweise geheilt: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** bleibt",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Verfügbar {{time}}",
+      "remediesTitle": "**Heilmittel:**"
     },
     "names": {
       "sleeping": "Schlafend",
@@ -70,7 +79,9 @@
       "herbalTea": "$t(models:potions.98)",
       "moonInfusion": "$t(models:potions.99)",
       "hotSoup": "$t(models:potions.100)",
-      "healingBalm": "$t(models:potions.102)"
+      "healingBalm": "$t(models:potions.102)",
+      "bed": "Bett",
+      "meal": "Mahlzeit"
     }
   },
   "armors": {

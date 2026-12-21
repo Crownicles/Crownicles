@@ -822,7 +822,7 @@
   },
   "doctor": {
     "title": "Médecin",
-    "healthOnly": "L'auberge ou le médecin peuvent vous rendre des points de vie.",
+    "healthOnly": "Il vous manque **{{missing}} PV**.",
     "seeCare": "Voir les soins",
     "preview": "Vie : **{{current}} → {{max}} PV** (+{{gain}}). Soin immédiat, sans délai entre deux visites.",
     "cure": "Guérison complète : **{{affection}}**.",
@@ -955,7 +955,6 @@
           "description": "Sortez de la ville pour continuer votre aventure."
         },
         "inn": {
-          "label": "Aller à l'auberge $t(commands:report.city.inns.names.{{innId}})",
           "description": "Un repas pour l'énergie, une chambre pour la vie."
         },
         "stay": {
@@ -1081,7 +1080,11 @@
         "eatMealTitle": "{{pseudo}}, vous mangez à l'auberge !",
         "eatMealDescription": "{emote:city.inn} Vous mangez le plat qui a vous a été servi avec appétit ! Cela vous rend **{{energy}}** {emote:unitValues.energy}. Vous n'oubliez pas de payer la note de **{{price}}** {emote:unitValues.lostMoney}.",
         "eatMealCooldown": "Vous digérez encore le dernier repas que vous avez pris à l'auberge et vous n'avez pas vraiment faim pour le moment. Vous pourrez à nouveau manger <t:{{nextAvailableAt}}:R>.",
-        "roomCatchUpDescription": "Rattraper votre sommeil : {{time}} | Prix : {{price}} {emote:unitValues.money}"
+        "roomCatchUpDescription": "Sommeil : {{time}}, sans soin immédiat | Prix : {{price}} {emote:unitValues.money}",
+        "benefit": {
+          "bed": "{emote:alterationRemedies.bed} **Toutes les chambres** · {{header}}",
+          "meal": "{emote:alterationRemedies.meal} **Tous les repas** · {{header}}"
+        }
       },
       "enchanter": {
         "title": "{{pseudo}}, vous rencontrez l'enchanteur",
@@ -1333,13 +1336,11 @@
           "menuLabel": "Se reposer dans votre lit",
           "menuDescription": "Récupérez {{health}} {emote:unitValues.health} gratuitement",
           "buttonLabel": "Se reposer",
-          "available": "{emote:city.homeUpgrades.bed} Votre lit vous permet de récupérer **{{health}}** {emote:unitValues.health} gratuitement.",
           "restTitle": "{{pseudo}}, vous vous reposez !",
           "restDescription": "{emote:city.homeUpgrades.bed} Vous vous allongez dans votre lit et fermez les yeux quelques instants. Ce petit repos vous fait le plus grand bien ! Vous récupérez **{{health}}** {emote:unitValues.health}.",
           "alreadyFull": "Vous êtes déjà en pleine forme ! Votre lit ne vous sera utile que lorsque vous aurez besoin de vous reposer.",
           "cooldown": "Vous avez déjà profité d'un lit aujourd'hui et n'avez pas vraiment sommeil pour le moment. Repassez vous reposer <t:{{nextAvailableAt}}:R>.",
-          "catchUpMenuDescription": "Rattrapez {{time}} de sommeil",
-          "catchUpAvailable": "{emote:city.homeUpgrades.bed} Vous avez déjà dormi récemment, mais votre fatigue vous permet de vous recoucher pour rattraper **{{time}}** de sommeil."
+          "catchUpMenuDescription": "Rattrapez {{time}} de sommeil sans soin immédiat."
         },
         "chest": {
           "menuLabel": "Coffre de rangement",
@@ -1507,7 +1508,7 @@
         "notaryDebt": {
           "visitButtonLabel": "Voir le notaire",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Le notaire ouvre le registre des dettes à votre nom.",
-          "shortcut": "Vous devez **{{debt, number}}** {emote:unitValues.money}. Le notaire accepte aussi les remboursements partiels.",
+          "shortcut": "Vous devez **{{debt, number}}** {emote:unitValues.money}. Achats bloqués jusqu’au remboursement complet. Versements partiels acceptés.",
           "description": "Vous devez **{{debt, number}}** {emote:unitValues.money} et vous portez **{{money, number}}** {emote:unitValues.money}. Votre argent reste gelé jusqu'au remboursement complet.\nDette après ce versement : **{{remaining, number}}** {emote:unitValues.money}.",
           "noMoney": "Vous ne portez aucune pièce. Il vous reste **{{remaining, number}}** {emote:unitValues.money} à rembourser pour débloquer votre argent.",
           "repayButtonLabel": "Rembourser {{amount, number}}",
@@ -1642,8 +1643,12 @@
         "button": "Voir les remèdes",
         "title": "{{pseudo}}, le médecin vous examine",
         "actions": "Soins en ville",
-        "goToInn": "Aller à l'auberge"
-      }
+        "goToInn": "Aller à l'auberge",
+        "freeBed": "Votre lit",
+        "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
+        "availableAt": "Disponible {{time}}"
+      },
+      "frozen": "Réglez votre dette chez le notaire pour pouvoir dépenser vos pièces."
     },
     "tokenMerchantButton": "Acheter des jetons",
     "useTokensButton": "Avancer",

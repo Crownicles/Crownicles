@@ -195,11 +195,13 @@ function addServicesSection(container: ContainerBuilder, data: ReactionCollector
 	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
 	for (const serviceKey of data.availableServices) {
 		const service = CITY_SERVICE_DEFINITIONS[serviceKey];
+		const frozen = Boolean(data.notaryDebt) && (serviceKey === CITY_SERVICES.BLACKSMITH || serviceKey === CITY_SERVICES.ROYAL_BLACKSMITH);
 		addCitySection({
 			container,
 			emote: service.emote,
 			title: i18n.t(service.titleKey, { lng }),
 			description: i18n.t(service.descriptionKey, { lng }),
+			disabled: frozen,
 			customId: service.customId,
 			buttonLabel: i18n.t(service.buttonLabelKey, { lng }),
 			...service.buttonStyle !== undefined ? { buttonStyle: service.buttonStyle } : {}
@@ -246,10 +248,9 @@ function addRestSection(container: ContainerBuilder, data: ReactionCollectorCity
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.city.inn,
-			title: i18n.t("commands:report.city.reactions.inn.label", {
-				lng, innId: inn.innId
-			}),
+			title: i18n.t(`commands:report.city.inns.names.${inn.innId}`, { lng }),
 			description: i18n.t("commands:report.city.reactions.inn.description", { lng }),
+			disabled: Boolean(data.notaryDebt),
 			customId: `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}${inn.innId}`,
 			buttonLabel: i18n.t("commands:report.city.buttons.sitDown", { lng })
 		});

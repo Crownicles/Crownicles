@@ -696,11 +696,14 @@ export function getManageHomeMenu(params: CityMenuParams): CrowniclesNestedMenu 
 			})
 		));
 	}
-	else {
+	const personalPurchasesBlocked = purchaseRefusal || cityData.notaryDebt;
+	if (!personalPurchasesBlocked) {
 		addPersonalNotarySection(container, cityData.home.manage, lng);
+	}
+	if (!purchaseRefusal) {
 		addGuildNotarySection(container, cityData.guildDomainNotary, lng);
 	}
-	addApartmentNotarySection(container, purchaseRefusal
+	addApartmentNotarySection(container, personalPurchasesBlocked
 		? { ownedApartments: cityData.apartmentNotary.ownedApartments }
 		: cityData.apartmentNotary, lng);
 	addCityServicesNavigation(container, lng);

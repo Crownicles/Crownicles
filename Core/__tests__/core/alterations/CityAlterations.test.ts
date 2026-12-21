@@ -2,6 +2,12 @@ import {
 	afterEach, beforeEach, describe, expect, it, vi
 } from "vitest";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { HomeLevel } from "../../../../Lib/src/types/HomeLevel";
+import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
+import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants";
+import { REMEDY_SOURCES } from "../../../../Lib/src/constants/AffectionSheetConstants";
+import { CityDataController } from "../../../src/data/City";
+import { buildCityRestData } from "../../../src/core/report/ReportCityInnService";
 import {
 	AFFECTION_BLOCKING_FLAGS, BLOCKABLE_ACTIONS
 } from "../../../../Lib/src/constants/AlterationBlockingConstants";
@@ -34,6 +40,7 @@ vi.mock("../../../src/core/alterations/CookedRemedies", async importOriginal => 
 const NOW = Date.UTC(2026, 10, 21, 12);
 const HOUR_MS = 60 * 60 * 1000;
 const DATE = new Date(NOW);
+const HOME = { owned: { level: 1, features: HomeLevel.LEVEL_1.features, cooking: { level: 0 } } };
 
 function activity(effect: Effect): PlayerValues {
 	return {
@@ -105,18 +112,18 @@ describe("The alterations in the city", () => {
 
 	describe("buildCityAlterationData", () => {
 		it("tells nothing without an affection", async () => {
-			expect(await buildCityAlterationData(buildPlayer(), DATE)).toEqual({});
+			expect(await buildCityAlterationData(buildPlayer(), DATE, { home: {} })).toEqual({});
 		});
 
 		it("gives the sheet of the affection, without refusal when the notary still signs", async () => {
-			const data = await buildCityAlterationData(buildPlayer(affection(Effect.HURT)), DATE);
+			const data = await buildCityAlterationData(buildPlayer(affection(Effect.HURT)), DATE, { home: {} });
 
 			expect(data.affectionSheet?.affectionId).toBe(Effect.HURT.id);
 			expect(data).not.toHaveProperty("notaryPurchaseRefusal");
 		});
 
 		it("tells the notary refuses the purchases of a drunk player", async () => {
-			expect(await buildCityAlterationData(buildPlayer(affection(Effect.DRUNK)), DATE)).toEqual({
+			expect(await buildCityAlterationData(buildPlayer(affection(Effect.DRUNK)), DATE, { home: {} })).toEqual({
 				affectionSheet: expect.objectContaining({ affectionId: Effect.DRUNK.id }),
 				notaryPurchaseRefusal: {
 					affectionId: Effect.DRUNK.id,
@@ -126,6 +133,48 @@ describe("The alterations in the city", () => {
 					}
 				}
 			});
+		});
+
+		it("shows a free bed but no paid remedies to an indebted owner", async () => {
+			const city = CityDataController.instance.getAllValues()[0];
+			const player = buildPlayer({ ...affection(Effect.FREEZING), insideCity: true });
+			vi.spyOn(player, "getDestinationId").mockReturnValue(city.maps[0]);
+			const data = await buildCityAlterationData(player, DATE, { home: HOME, notaryDebt: { money: 1, debt: 2 } });
+			expect(data.affectionSheet?.remedies.map(remedy => remedy.source)).toEqual(expect.arrayContaining([
+				REMEDY_SOURCES.HOME_BED, REMEDY_SOURCES.FROZEN_INN
+			]));
+			const solvent = await buildCityAlterationData(player, DATE, { home: HOME });
+			expect(solvent.affectionSheet?.remedies[0].source).toBe(REMEDY_SOURCES.HOME_OR_INN);
+		});
+
+		it("previews a cured player's actual gain without changing room power", () => {
+			const city = CityDataController.instance.getAllValues().find(entry => entry.inns.some(inn => inn.id === "lordInn"));
+			if (!city) {
+				throw new Error("Missing lordInn");
+			}
+			const player = buildPlayer({ ...affection(Effect.SICK), health: 210 });
+			vi.spyOn(player, "getMaxHealth").mockReturnValue(220);
+			const data = buildCityRestData(player, city, { home: HOME, weaponEnchantmentId: null }, DATE);
+			expect(data.homeBedHealthGain).toBe(1);
+			expect(data.inns?.[0].rooms).toMatchObject([
+				{ health: 14, healthGain: 10 }, { health: 35, healthGain: 10 }, { health: 60, healthGain: 10 }
+			]);
+			expect(data.nextMealAvailableAt).toBeUndefined();
+		});
+
+		it("keeps meal and bed cooldowns independent and allows catch-up sleep", async () => {
+			const city = CityDataController.instance.getAllValues()[0];
+			const lodging = { home: HOME, weaponEnchantmentId: null };
+			const lastUse = { lastBedUsedAt: DATE, lastMealAt: DATE };
+			const data = buildCityRestData(buildPlayer(lastUse), city, lodging, DATE);
+			expect(data.nextBedAvailableAt).toBe(NOW + HomeConstants.BED_COOLDOWN_MS);
+			expect(data.nextMealAvailableAt).toBe(NOW + PlayersConstants.MEAL_COOLDOWN);
+			const tired = buildPlayer({ ...lastUse, ...affection(Effect.TIRED) });
+			const rest = buildCityRestData(tired, city, lodging, DATE);
+			expect(rest.catchUpSleepMinutes).toBeGreaterThan(0);
+			expect(rest.nextBedAvailableAt).toBeUndefined();
+			const sheet = await buildCityAlterationData(tired, DATE, { home: HOME, ...rest });
+			expect(sheet.affectionSheet?.remedies[0]).not.toHaveProperty("availableAt");
 		});
 	});
 

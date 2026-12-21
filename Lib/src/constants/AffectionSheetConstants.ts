@@ -24,8 +24,13 @@ export const REMEDY_SOURCES = {
 	// A bed or a meal at the inn of the city the player is in
 	CITY_INN: "cityInn",
 
-	// A bed or a meal, in an inn or a home of a city the player is not in
+	HOME_BED: "homeBed",
+	HOME_OR_INN: "homeOrInn",
+	FROZEN_INN: "frozenInn",
+
+	// Away from town, only a bed can also be found at home
 	ANY_INN: "anyInn",
+	ANY_INN_MEAL: "anyInnMeal",
 
 	// The natural end of the sleeping activity
 	SLEEP: "sleep",

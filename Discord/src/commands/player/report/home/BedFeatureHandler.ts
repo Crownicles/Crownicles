@@ -10,33 +10,46 @@ import {
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import { GardenAccessMode } from "../../../../../../Lib/src/types/GardenAccessMode";
+import { ALTERATION_REMEDIES } from "../../../../../../Lib/src/constants/AlterationConstants";
+import { printTimeBeforeDate } from "../../../../../../Lib/src/utils/TimeUtils";
+import { Language } from "../../../../../../Lib/src/Language";
+import { formatCityRemedy } from "../../../../utils/AlterationDisplayUtils";
+import { StringUtils } from "../../../../utils/StringUtils";
+import { HomeMenuIds } from "./HomeMenuConstants";
 
-/**
- * The sleep a tired player catches up in the bed during the cooldown of the beds, undefined for a normal night
- */
-function getCatchUpSleepMinutes(ctx: HomeFeatureHandlerContext): number | undefined {
-	return (ctx.packet.data.data as ReactionCollectorCityData).catchUpSleepMinutes;
-}
+type BedOffer = Pick<HomeFeatureMenuOption, "disabled"> & { description: string };
 
-/**
- * What the bed gives now: its health, or only the sleep a tired player catches up
- */
-function bedAvailability(ctx: HomeFeatureHandlerContext): string {
-	const catchUpSleepMinutes = getCatchUpSleepMinutes(ctx);
-	if (catchUpSleepMinutes) {
-		return i18n.t("commands:report.city.homes.bed.catchUpAvailable", {
-			lng: ctx.lng,
-			time: i18n.formatDuration(catchUpSleepMinutes, ctx.lng)
-		});
+export function homeBedOffer(data: ReactionCollectorCityData, home: HomeFeatureHandlerContext["homeData"], lng: Language): BedOffer {
+	const cure = formatCityRemedy(data.affectionSheet, ALTERATION_REMEDIES.BED, lng);
+	if (data.nextBedAvailableAt) {
+		return {
+			description: i18n.t("commands:report.city.heal.availableAt", {
+				lng, time: printTimeBeforeDate(data.nextBedAvailableAt)
+			}),
+			disabled: true
+		};
 	}
-	return i18n.t("commands:report.city.homes.bed.available", {
-		lng: ctx.lng,
-		health: ctx.homeData.features.bedHealthRegeneration
-	});
+	if (!cure && data.health && data.health.current >= data.health.max) {
+		return {
+			description: i18n.t("commands:report.city.homes.bed.alreadyFull", { lng }),
+			disabled: true
+		};
+	}
+	if (cure && data.homeBedHealthGain === 0 && !data.catchUpSleepMinutes) {
+		return { description: cure };
+	}
+	const recovery = data.catchUpSleepMinutes
+		? i18n.t("commands:report.city.homes.bed.catchUpMenuDescription", {
+			lng, time: i18n.formatDuration(data.catchUpSleepMinutes, lng)
+		})
+		: i18n.t("commands:report.city.homes.bed.menuDescription", {
+			lng, health: data.homeBedHealthGain ?? home.features.bedHealthRegeneration
+		});
+	return { description: StringUtils.joinLines([recovery, cure]) };
 }
 
 export class BedFeatureHandler implements HomeFeatureHandler {
-	public readonly featureId = "bed";
+	public readonly featureId = HomeMenuIds.FEATURE_BED;
 
 	public isAvailable(ctx: HomeFeatureHandlerContext): boolean {
 		// Bed regen is unavailable when /garden only looks at the garden (remote or out of action): the bed is not at hand.
@@ -45,18 +58,12 @@ export class BedFeatureHandler implements HomeFeatureHandler {
 	}
 
 	public getMenuOption(ctx: HomeFeatureHandlerContext): HomeFeatureMenuOption | null {
-		const catchUpSleepMinutes = getCatchUpSleepMinutes(ctx);
+		if (!this.isAvailable(ctx)) {
+			return null;
+		}
 		return {
 			label: i18n.t("commands:report.city.homes.bed.menuLabel", { lng: ctx.lng }),
-			description: catchUpSleepMinutes
-				? i18n.t("commands:report.city.homes.bed.catchUpMenuDescription", {
-					lng: ctx.lng,
-					time: i18n.formatDuration(catchUpSleepMinutes, ctx.lng)
-				})
-				: i18n.t("commands:report.city.homes.bed.menuDescription", {
-					lng: ctx.lng,
-					health: ctx.homeData.features.bedHealthRegeneration
-				}),
+			...homeBedOffer(ctx.packet.data.data as ReactionCollectorCityData, ctx.homeData, ctx.lng),
 			emoji: CrowniclesIcons.city.homeUpgrades.bed,
 			value: this.featureId,
 			buttonLabel: i18n.t("commands:report.city.homes.bed.buttonLabel", { lng: ctx.lng })
@@ -95,6 +102,6 @@ export class BedFeatureHandler implements HomeFeatureHandler {
 	}
 
 	public getSubMenuDescription(ctx: HomeFeatureHandlerContext): string {
-		return bedAvailability(ctx);
+		return homeBedOffer(ctx.packet.data.data as ReactionCollectorCityData, ctx.homeData, ctx.lng).description;
 	}
 }

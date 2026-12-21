@@ -209,7 +209,12 @@ export function formatActivityTimeLeft(endTime: number, lng: Language): string {
 	return `${CrowniclesIcons.affectionSheet.naturalEnd} ${i18n.t("commands:profile.timeLeft.fieldName", { lng })} ${printTimeBeforeDate(endTime)}`;
 }
 
-const LOCAL_REMEDIES: ReadonlySet<RemedySource> = new Set([REMEDY_SOURCES.INVENTORY, REMEDY_SOURCES.CITY_INN]);
+const LOCAL_REMEDIES: ReadonlySet<RemedySource> = new Set([
+	REMEDY_SOURCES.INVENTORY,
+	REMEDY_SOURCES.CITY_INN,
+	REMEDY_SOURCES.HOME_BED,
+	REMEDY_SOURCES.HOME_OR_INN
+]);
 
 function isLocalRemedyReady(remedy: RemedyAvailability, now: number): boolean {
 	return LOCAL_REMEDIES.has(remedy.source) && (remedy.availableAt === undefined || remedy.availableAt <= now);
@@ -235,10 +240,13 @@ function formatRemedySource(remedy: RemedyAvailability, lng: Language, now: numb
 	}));
 }
 
-function formatPartialCure(remaining: Effect, lng: Language): string {
-	return i18n.t("models:alterations.sheet.partialCure", {
-		lng, affectionId: remaining.id
-	});
+function formatCureResult(affection: Effect, remedy: RemedyAvailability["remedy"], lng: Language): string {
+	const remaining = affection.partialCureOf(remedy);
+	return remaining
+		? i18n.t("models:alterations.sheet.partialCure", {
+			lng, affectionId: remaining.id
+		})
+		: i18n.t("models:alterations.sheet.fullCure", { lng });
 }
 
 function formatRemedy(sheet: AffectionSheet, remedy: RemedyAvailability, lng: Language, now: number): string {
@@ -247,15 +255,17 @@ function formatRemedy(sheet: AffectionSheet, remedy: RemedyAvailability, lng: La
 	if (!affection?.isFusion) {
 		return source;
 	}
-	const remaining = affection.partialCureOf(remedy.remedy);
-	const result = remaining ? formatPartialCure(remaining, lng) : i18n.t("models:alterations.sheet.fullCure", { lng });
-	return `${source} → ${result}`;
+	return `${source} → ${formatCureResult(affection, remedy.remedy, lng)}`;
 }
 
-export function formatInnRemedies(sheet: AffectionSheet, lng: Language, now = Date.now()): string {
-	return StringUtils.joinLines(sheet.remedies
-		.filter(remedy => remedy.source === REMEDY_SOURCES.CITY_INN)
-		.map(remedy => formatRemedy(sheet, remedy, lng, now)));
+export function formatCityRemedy(sheet: AffectionSheet | undefined, remedy: RemedyAvailability["remedy"], lng: Language): string {
+	const affection = sheet && Effect.getById(sheet.affectionId);
+	if (!affection?.isCuredBy(remedy)) {
+		return "";
+	}
+	return i18n.t("commands:report.city.heal.effect", {
+		lng, affectionId: affection.id, result: formatCureResult(affection, remedy, lng)
+	});
 }
 
 /**

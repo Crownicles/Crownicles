@@ -336,7 +336,12 @@ export function getEnchanterMenu(params: CityMenuParams): CrowniclesNestedMenu {
 
 	const container = new ContainerBuilder();
 	addEnchanterTitle(container, lng, params.pseudo);
-	addEnchantableItemsSection(container, data, lng, cityData.mapLocationId);
+	if (cityData.notaryDebt) {
+		container.addTextDisplayComponents(new TextDisplayBuilder().setContent(i18n.t("commands:report.city.frozen", { lng })));
+	}
+	else {
+		addEnchantableItemsSection(container, data, lng, cityData.mapLocationId);
+	}
 	addDisenchantOfferSection(container, data, lng);
 	addCityServicesNavigation(container, lng);
 

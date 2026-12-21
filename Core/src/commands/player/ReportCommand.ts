@@ -90,7 +90,7 @@ import { openTokenMerchant } from "../../core/report/ReportTokenMerchantService"
 import {
 	handleSetOff, handleWakeUp
 } from "../../core/report/ReportActivityExitService";
-import { getCatchUpSleepMinutes } from "../../core/alterations/ActivityExits";
+import { buildCityRestData } from "../../core/report/ReportCityInnService";
 import { getAvailableCityServices } from "../../core/report/ReportCityServiceAvailability";
 import { USE_TOKENS_VALIDATION_REASONS } from "../../core/report/ReportValidationConstants";
 import {
@@ -881,22 +881,6 @@ async function buildGuildCityData(guildContext: GuildCityContext): Promise<Guild
 	};
 }
 
-function buildCityInnsData(city: City): ReactionCollectorCityData["inns"] {
-	return city.inns.map(inn => ({
-		innId: inn.id,
-		meals: city.getTodayInnMeals(inn, new Date()).map(meal => ({
-			mealId: meal.id,
-			price: meal.price,
-			energy: meal.energy
-		})),
-		rooms: inn.rooms.map(room => ({
-			roomId: room.id,
-			price: room.price,
-			health: room.health
-		}))
-	}));
-}
-
 type CityPlayerData = {
 	player: Player;
 	inventory: InventorySlot[];
@@ -954,22 +938,6 @@ function buildCityShopsData(player: Player, city: City): Promise<ReactionCollect
 	})));
 }
 
-type CityConditionData = Pick<ReactionCollectorCityData, "catchUpSleepMinutes" | "notaryDebt" | "affectionSheet" | "notaryPurchaseRefusal">;
-
-/**
- * What the condition of the player changes in the city menu: the sleep it can catch up, the debt it can repay at the
- * notary and its alterations
- */
-async function buildCityConditionData(player: Player): Promise<CityConditionData> {
-	const notaryDebt = buildNotaryDebtData(player);
-	const catchUpSleepMinutes = getCatchUpSleepMinutes(player, new Date());
-	return {
-		...catchUpSleepMinutes === null ? {} : { catchUpSleepMinutes },
-		...notaryDebt ? { notaryDebt } : {},
-		...await buildCityAlterationData(player, new Date())
-	};
-}
-
 async function sendCityCollector(
 	context: PacketContext,
 	response: CrowniclesPacket[],
@@ -1000,12 +968,24 @@ async function sendCityCollector(
 	 * here (if none yet) and/or claim rent from apartments owned in other cities.
 	 */
 	const apartmentNotary = await buildApartmentNotaryData(player, city, home, new Date());
+	const lodging = await buildHomeData(playerData, {
+		home, homeLevel
+	}, city);
+	const now = new Date();
+	const notaryDebt = buildNotaryDebtData(player);
+	const care = {
+		home: lodging,
+		...notaryDebt ? { notaryDebt } : {},
+		...buildCityRestData(player, city, {
+			home: lodging, weaponEnchantmentId: playerActiveObjects.weapon.itemEnchantmentId
+		}, now)
+	};
 
 	const collectorData: ReactionCollectorCityData = {
 		mapTypeId: MapLocationDataController.instance.getById(player.getDestinationId()!)!.type,
 		mapLocationId: player.getDestinationId()!,
 		...services,
-		inns: buildCityInnsData(city),
+		...care,
 		shops: await buildCityShopsData(player, city),
 		energy: {
 			current: player.getCumulativeEnergy(playerActiveObjects),
@@ -1015,14 +995,11 @@ async function sendCityCollector(
 			current: player.getHealth(),
 			max: player.getMaxHealth()
 		},
-		home: await buildHomeData(playerData, {
-			home, homeLevel
-		}, city),
 		...guildData,
 		apartmentNotary,
 		minimumCityStayScore: getRewardedCityStayMinutes(player, new Date()),
 		initialMenu: options.initialMenu,
-		...await buildCityConditionData(player)
+		...await buildCityAlterationData(player, now, care)
 	};
 
 	if (collectorData.affectionSheet || collectorData.health.current < collectorData.health.max) {

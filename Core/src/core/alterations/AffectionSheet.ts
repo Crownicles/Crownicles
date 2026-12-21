@@ -100,20 +100,16 @@ function availableAtOf(nextAvailableAt: number | null, date: Date): Pick<RemedyA
 	return nextAvailableAt !== null && nextAvailableAt > date.valueOf() ? { availableAt: nextAvailableAt } : {};
 }
 
-function innSource(context: RemedyContext): RemedySource {
-	return context.isAtCityInn ? REMEDY_SOURCES.CITY_INN : REMEDY_SOURCES.ANY_INN;
-}
-
 /**
  * Where the player finds each remedy that is not cooked
  */
 const OTHER_REMEDY_AVAILABILITIES: Readonly<Record<OtherRemedy, (context: RemedyContext) => Omit<RemedyAvailability, "remedy">>> = {
 	[ALTERATION_REMEDIES.BED]: context => ({
-		source: innSource(context),
+		source: context.isAtCityInn ? REMEDY_SOURCES.CITY_INN : REMEDY_SOURCES.ANY_INN,
 		...availableAtOf(getNextBedAvailableAt(context.player.lastBedUsedAt, context.date), context.date)
 	}),
 	[ALTERATION_REMEDIES.MEAL]: context => ({
-		source: innSource(context),
+		source: context.isAtCityInn ? REMEDY_SOURCES.CITY_INN : REMEDY_SOURCES.ANY_INN_MEAL,
 		...availableAtOf(context.player.lastMealAt ? context.player.lastMealAt.valueOf() + PlayersConstants.MEAL_COOLDOWN : null, context.date)
 	}),
 	[ALTERATION_REMEDIES.SLEEP]: () => ({ source: REMEDY_SOURCES.SLEEP }),

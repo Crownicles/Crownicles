@@ -43,6 +43,7 @@ export interface HomeFeatureHandlerContext {
 export interface HomeFeatureMenuOption {
 	label: string;
 	description?: string;
+	disabled?: boolean;
 	emoji: string;
 	value: string;
 	buttonLabel: string;

@@ -175,6 +175,13 @@ describe("The sheet of an affection", () => {
 		]);
 	});
 
+	it("does not send a hungry traveller home for an inn meal", async () => {
+		const sheet = await sheetOf(affection(Effect.STARVING));
+		expect(sheet?.remedies[0]).toEqual({
+			remedy: ALTERATION_REMEDIES.MEAL, source: REMEDY_SOURCES.ANY_INN_MEAL
+		});
+	});
+
 	it("does not send to the inn of a city without one, nor of an unknown place", async () => {
 		vi.spyOn(CityDataController.instance, "getCityByMapId").mockReturnValue({ inns: [] } as never);
 		const sheetWithoutInn = await sheetOf({

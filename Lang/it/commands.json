@@ -813,7 +813,7 @@
   },
   "doctor": {
     "title": "Medico",
-    "healthOnly": "Puoi recuperare punti vita alla locanda o dal medico.",
+    "healthOnly": "Ti mancano **{{missing}} PV**.",
     "seeCare": "Mostra le cure",
     "preview": "Vita: **{{current}} → {{max}} PV** (+{{gain}}). Cura immediata, senza attese tra le visite.",
     "cure": "Guarigione completa: **{{affection}}**.",
@@ -911,7 +911,10 @@
         "button": "Mostra i rimedi",
         "title": "{{pseudo}}, il medico ti visita",
         "actions": "Cure in città",
-        "goToInn": "Vai alla locanda"
+        "goToInn": "Vai alla locanda",
+        "freeBed": "Il tuo letto",
+        "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
+        "availableAt": "Disponibile {{time}}"
       },
       "placeholder": "Scegliere qualcosa da fare",
       "title": "{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name) · {{pseudo}}",
@@ -961,7 +964,6 @@
           "description": "Lasciate la città per continuare la vostra avventura."
         },
         "inn": {
-          "label": "Vai all'ostello $t(commands:report.city.inns.names.{{innId}})",
           "description": "I pasti ridanno energia, le camere restituiscono vita."
         },
         "stay": {
@@ -1086,7 +1088,12 @@
         "embedTitle": "{{pseudo}}Siete alla locanda!",
         "eatMealTitle": "{{pseudo}}mangiate alla locanda!",
         "eatMealDescription": "{emote:city.inn} Mangiate con appetito il piatto che vi è stato servito! Questo ti rende **{{energy}}** {emote:unitValues.energy}. Non dimentichi di pagare il conto per **{{price}}** {emote:unitValues.lostMoney}.",
-        "eatMealCooldown": "Stai ancora digerendo l'ultimo pasto che hai consumato all'ostello e al momento non hai molta fame. Potete mangiare di nuovo <t:{{nextAvailableAt}}:R>."
+        "eatMealCooldown": "Stai ancora digerendo l'ultimo pasto che hai consumato all'ostello e al momento non hai molta fame. Potete mangiare di nuovo <t:{{nextAvailableAt}}:R>.",
+        "roomCatchUpDescription": "Sonno: {{time}}, senza cure immediate | Prezzo: {{price}} {emote:unitValues.money}",
+        "benefit": {
+          "bed": "{emote:alterationRemedies.bed} **Tutte le camere** · {{header}}",
+          "meal": "{emote:alterationRemedies.meal} **Tutti i pasti** · {{header}}"
+        }
       },
       "enchanter": {
         "title": "{{pseudo}}incontri l'incantatore",
@@ -1253,7 +1260,7 @@
         "notaryDebt": {
           "visitButtonLabel": "Vai dal notaio",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Il notaio cerca il tuo nome nel registro dei debiti.",
-          "shortcut": "Devi **{{debt, number}}** {emote:unitValues.money}. Il notaio accetta anche pagamenti parziali.",
+          "shortcut": "Devi **{{debt, number}}** {emote:unitValues.money}. Acquisti bloccati fino al saldo del debito. Sono ammessi pagamenti parziali.",
           "description": "Devi **{{debt, number}}** {emote:unitValues.money} e hai con te **{{money, number}}** {emote:unitValues.money}. Il tuo denaro resta bloccato fino al saldo del debito.\nDebito dopo questo pagamento: **{{remaining, number}}** {emote:unitValues.money}.",
           "noMoney": "Non hai monete. Devi ancora pagare **{{remaining, number}}** {emote:unitValues.money} per sbloccare il tuo denaro.",
           "repayButtonLabel": "Rimborsa {{amount, number}}",
@@ -1347,11 +1354,11 @@
           "menuLabel": "Riposare nel proprio letto",
           "menuDescription": "Ottenere {{health}} {emote:unitValues.health} gratuitamente",
           "buttonLabel": "Riposo",
-          "available": "{emote:city.homeUpgrades.bed} Il tuo letto ti permette di recuperare gratuitamente **{{health}}** {emote:unitValues.health}.",
           "restTitle": "{{pseudo}}Prendetevi una pausa!",
           "restDescription": "{emote:city.homeUpgrades.bed} Vi sdraiate nel vostro letto e chiudete gli occhi per qualche istante. Questo piccolo riposo ti fa un gran bene! Si recupera **{{health}}** {emote:unitValues.health}.",
           "alreadyFull": "Siete già in ottima forma! Il vostro letto sarà utile solo quando avrete bisogno di riposare.",
-          "cooldown": "Hai già goduto di un letto oggi e non hai molto sonno al momento. Vieni a riposare di nuovo <t:{{nextAvailableAt}}:R>."
+          "cooldown": "Hai già goduto di un letto oggi e non hai molto sonno al momento. Vieni a riposare di nuovo <t:{{nextAvailableAt}}:R>.",
+          "catchUpMenuDescription": "Recupera {{time}} di sonno senza cure immediate."
         },
         "chest": {
           "menuLabel": "Scatola di immagazzinaggio",
@@ -1633,7 +1640,8 @@
         "description": "Acquistate cibo per gli animali domestici su **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, forniture da {{guildName}}",
         "menuDescription": "{emote:city.guildDomain.shop} Un mercante ambulante vende cibo per animali domestici, pagato dalla tesoreria della gilda.\n\n{emote:unitValues.money} **Il tuo denaro** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Cassa della gilda** : {{treasury, number}} {emote:unitValues.money}"
-      }
+      },
+      "frozen": "Salda il debito dal notaio per poter spendere le tue monete."
     },
     "tokenMerchantButton": "Acquistare gettoni",
     "useTokensButton": "In avanti",
