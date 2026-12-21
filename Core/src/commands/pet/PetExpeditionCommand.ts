@@ -330,7 +330,6 @@ async function applyLockedResolveExpedition(
 	await applyOutcomeEffects(outcome, player, pet, response, context);
 
 	if (outcome.rewards) {
-		outcome.rewards.money = BlessingManager.getInstance().applyMoneyBlessing(outcome.rewards.money);
 		outcome.rewards.points = Math.round(outcome.rewards.points * BlessingManager.getInstance().getScoreMultiplier());
 	}
 

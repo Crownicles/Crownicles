@@ -489,6 +489,15 @@ describe("fight reward", () => {
 		const rewards = embed.fields?.find(field => field.name === "Récompenses du combat");
 		expect(rewards?.value).toContain("150");
 		expect(rewards?.value).not.toContain("Points");
+		expect(rewards?.value).not.toContain("Bourse dorée");
+	});
+
+	it("separates the money blessing from the original fight prize", async () => {
+		const embed = await renderReward(reward({ money: 165, moneyBlessingBonus: 15 }));
+		const rewards = embed.fields?.find(field => field.name === "Récompenses du combat");
+		expect(rewards?.value).toContain("150");
+		expect(rewards?.value).toContain(`**Bourse dorée** : vous gagnez **15 ${CrowniclesIcons.unitValues.money}** de plus.`);
+		expect(rewards?.value).not.toContain("165");
 	});
 
 	it("shows the league changes of both players", async () => {

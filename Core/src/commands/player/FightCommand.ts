@@ -203,7 +203,7 @@ async function fightEndCallback(fight: FightController, response: CrowniclesPack
 	};
 
 	const scoreBonus = await calculateScoreReward(fightInitiatorInfo, response);
-	const extraMoneyBonus = await calculateMoneyReward(fightInitiatorInfo, response);
+	const moneyReward = await calculateMoneyReward(fightInitiatorInfo, response);
 
 	// Save glory before changing it
 	const player1OldGlory = initiatorPlayer.getGloryPoints();
@@ -221,7 +221,7 @@ async function fightEndCallback(fight: FightController, response: CrowniclesPack
 
 	response.push(makePacket(FightRewardPacket, {
 		points: scoreBonus,
-		money: extraMoneyBonus,
+		...moneyReward,
 		player1: buildPlayerGloryInfo(initiatorPlayer, player1OldGlory),
 		player2: buildPlayerGloryInfo(opponentPlayer, player2OldGlory),
 		draw: gameResults.isDraw,

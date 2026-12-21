@@ -26,6 +26,9 @@ import { CrowniclesLogger } from "../../../../../../Lib/src/logs/CrowniclesLogge
 import { sendInteractionNotForYou } from "../../../../utils/ErrorUtils";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import { formatMaterialLoot } from "../../../../utils/MaterialLootDisplayUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../../../utils/MoneyDisplayUtils";
 import { Language } from "../../../../../../Lib/src/Language";
 import {
 	addCitySection,
@@ -223,12 +226,12 @@ function getScrapDealerConfirmMenu(params: CityMenuParams, item: ScrapDealerItem
 	const lng = params.interaction.userLanguage;
 	const container = buildScrapDealerContainer(
 		"commands:report.city.scrapDealer.confirmTitle",
-		i18n.t("commands:report.city.scrapDealer.confirmDescription", {
+		withMoneyBlessing(i18n.t("commands:report.city.scrapDealer.confirmDescription", {
 			lng,
 			itemDisplay: DisplayUtils.getItemDisplayWithStatsWithoutMaxValues(item.details, lng),
 			materials: formatMaterialLoot(item.recoveredMaterials, lng),
-			money: item.recoveredMoney
-		}),
+			money: baseMoney(item.recoveredMoney, item.moneyBlessingBonus)
+		}), item.moneyBlessingBonus, lng),
 		params
 	);
 

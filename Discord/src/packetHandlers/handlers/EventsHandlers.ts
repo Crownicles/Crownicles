@@ -40,6 +40,7 @@ import { buildRecipeDiscoveryMessage } from "../../utils/CookingDisplayUtils";
 import { GiveFoodToGuildPacket } from "../../../../Lib/src/packets/utils/GiveFoodToGuildPacket";
 import { NoFoodSpaceInGuildPacket } from "../../../../Lib/src/packets/utils/NoFoodSpaceInGuildPacket";
 import { MissionUtils } from "../../utils/MissionUtils";
+import { withMoneyBlessing } from "../../utils/MoneyDisplayUtils";
 import {
 	CompletedMission, MissionType
 } from "../../../../Lib/src/types/CompletedMission";
@@ -402,6 +403,7 @@ export default class EventsHandlers {
 		const {
 			missionLists, totals
 		} = buildCompletedMissionData(packet.missions, lng);
+		const grouped = packet.missions.length > 1;
 		for (const [missionType, missions] of Object.entries(missionLists)
 			.filter(entry => entry[1].length !== 0)) {
 			completedMissionsEmbed.addFields({
@@ -409,13 +411,13 @@ export default class EventsHandlers {
 					lng,
 					count: missions.length
 				}),
-				value: missions.join("\n")
+				value: grouped ? missions.join("\n") : withMoneyBlessing(missions[0], packet.moneyBlessingBonus, lng)
 			});
 		}
-		if (packet.missions.length > 1) {
+		if (grouped) {
 			completedMissionsEmbed.addFields({
 				name: i18n.t("notifications:missions.completed.totalRewards", { lng }),
-				value: buildTotalRewardsLines(totals, lng).join("\n")
+				value: withMoneyBlessing(buildTotalRewardsLines(totals, lng).join("\n"), packet.moneyBlessingBonus, lng)
 			});
 		}
 		if (packet.nextCampaignMission) {

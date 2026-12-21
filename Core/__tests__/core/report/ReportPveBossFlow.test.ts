@@ -129,7 +129,6 @@ import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
-import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData";
 import { MonsterFighter } from "../../../src/core/fights/fighter/MonsterFighter";
@@ -470,7 +469,10 @@ describe("doPVEBoss fight outcome", () => {
 
 	beforeEach(() => {
 		getRewards = vi.spyOn(monster, "getRewards").mockReturnValue(REWARDS);
-		vi.spyOn(BlessingManager, "getInstance").mockReturnValue({ applyMoneyBlessing: (amount: number) => amount * 2 } as BlessingManager);
+		row.addMoney.mockImplementation((parameters: { amount: number }) => {
+			parameters.amount *= 2;
+			return Promise.resolve(row);
+		});
 	});
 
 	const rewardPacket = (response: CrowniclesPacket[]): CommandReportMonsterRewardRes => {
@@ -485,13 +487,14 @@ describe("doPVEBoss fight outcome", () => {
 
 		expect(getRewards).toHaveBeenCalledWith(monsterLevelOf());
 		expect(row.addMoney).toHaveBeenCalledWith({
-			amount: REWARDS.money, reason: NumberChangeReason.PVE_FIGHT, response
+			amount: REWARDS.money * 2, reason: NumberChangeReason.PVE_FIGHT, response
 		});
 		expect(row.addExperience).toHaveBeenCalledWith({
 			amount: REWARDS.xp, reason: NumberChangeReason.PVE_FIGHT, response
 		});
 		expect(rewardPacket(response)).toMatchObject({
 			money: REWARDS.money * 2,
+			moneyBlessingBonus: REWARDS.money,
 			experience: REWARDS.xp,
 			guildXp: 0,
 			guildPoints: 0,

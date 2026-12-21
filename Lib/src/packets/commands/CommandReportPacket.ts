@@ -209,6 +209,8 @@ export class CommandReportSetOffRefusedRes extends CrowniclesPacket {
 export class CommandReportMonsterRewardRes extends CrowniclesPacket {
 	money!: number;
 
+	moneyBlessingBonus?: number;
+
 	experience!: number;
 
 	guildXp!: number;
@@ -555,6 +557,8 @@ export class CommandReportScrapDealerRecycleRes extends CrowniclesPacket {
 	materialLoot!: MaterialQuantity[];
 
 	moneyGained!: number;
+
+	moneyBlessingBonus?: number;
 }
 
 // Royal Blacksmith packets — special NPC at the royal castle that only upgrades items to level 5.

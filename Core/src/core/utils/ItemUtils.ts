@@ -29,6 +29,9 @@ import { EnchantmentConstants } from "../../../../Lib/src/constants/EnchantmentC
 import { ItemFoundPacket } from "../../../../Lib/src/packets/events/ItemFoundPacket";
 import { BlessingManager } from "../blessings/BlessingManager";
 import {
+	creditMoneyUnderLock, MoneyReward
+} from "../blessings/MoneyReward";
+import {
 	ReactionCollectorItemChoice,
 	ReactionCollectorItemChoiceDrinkPotionReaction,
 	ReactionCollectorItemChoiceItemReaction
@@ -207,8 +210,8 @@ async function dontKeepOriginalItem(
  * @param item
  * @param money
  */
-async function manageMoneyPayment(response: CrowniclesPacket[], player: Player, item: GenericItem, money: number): Promise<void> {
-	await player.addMoney({
+async function manageMoneyPayment(response: CrowniclesPacket[], player: Player, item: GenericItem, money: number): Promise<MoneyReward> {
+	const reward = await creditMoneyUnderLock(player, {
 		amount: money,
 		response,
 		reason: NumberChangeReason.ITEM_SELL
@@ -223,6 +226,7 @@ async function manageMoneyPayment(response: CrowniclesPacket[], player: Player, 
 	await player.save();
 	crowniclesInstance?.logsDatabase.logItemSell(player.keycloakId, item)
 		.then();
+	return reward;
 }
 
 /**
@@ -231,19 +235,23 @@ async function manageMoneyPayment(response: CrowniclesPacket[], player: Player, 
  * @param player
  * @param inventorySlots
  * @param item
- * @param money
+ * @param reward
  * @param autoSell
  */
 async function manageItemRefusal(response: CrowniclesPacket[], {
 	player
-}: WhoIsConcerned, item: GenericItem, money: number, autoSell: boolean): Promise<void> {
+}: WhoIsConcerned, item: GenericItem, reward: MoneyReward, autoSell: boolean): Promise<void> {
+	const {
+		money, ...bonus
+	} = reward;
 	response.push(makePacket(ItemRefusePacket, {
 		item: {
 			id: item.id,
 			category: item.getCategory()
 		},
 		autoSell,
-		soldMoney: BlessingManager.getInstance().applyMoneyBlessing(money)
+		soldMoney: money,
+		...bonus
 	}));
 	await MissionsController.update(player, response, { missionId: "findOrBuyItem" });
 	await player.reload();
@@ -287,17 +295,17 @@ async function sellOrKeepItem(
 		item = itemToReplaceInstance!;
 		resaleMultiplier = 1;
 	}
-	let money = 0;
+	let reward: MoneyReward = { money: 0 };
 	if (item.getCategory() !== ItemCategory.POTION) {
-		money = Math.round(getItemValue(item) * resaleMultiplier);
+		const money = Math.round(getItemValue(item) * resaleMultiplier);
 
 		// For auto-sell scenarios, ensure we reload again before adding money to prevent race conditions
 		if (autoSell) {
 			await player.reload();
 		}
-		await manageMoneyPayment(response, player, item, money);
+		reward = await manageMoneyPayment(response, player, item, money);
 	}
-	await manageItemRefusal(response, whoIsConcerned, item, money, autoSell ?? false);
+	await manageItemRefusal(response, whoIsConcerned, item, reward, autoSell ?? false);
 }
 
 /**

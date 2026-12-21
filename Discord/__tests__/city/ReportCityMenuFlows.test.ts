@@ -644,7 +644,8 @@ describe("scrap dealer", () => {
 							materialId: 1, quantity: 3
 						}
 					],
-					recoveredMoney: 45
+					recoveredMoney: 50,
+					moneyBlessingBonus: 5
 				}
 			]
 		}
@@ -660,6 +661,7 @@ describe("scrap dealer", () => {
 		const preview = renderedText(lastMessage(interaction));
 		expect(preview).toContain("Chlorate de potassium");
 		expect(preview).toContain("45");
+		expect(preview).toContain("**Bourse dorée** : vous gagnez **5 ");
 		expect(sentPackets(ReactionCollectorReactPacket)).toEqual([]);
 
 		await click(interaction, ScrapDealerMenuIds.CONFIRM_RECYCLE);

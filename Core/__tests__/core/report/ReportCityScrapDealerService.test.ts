@@ -190,7 +190,7 @@ describe("getScrapDealerMoney", () => {
 	it("gives back a share of the item sell price, blessing included", () => {
 		const item = new TestMainItem(ItemRarity.EPIC, new Map());
 
-		expect(getScrapDealerMoney(item)).toBe(Math.round(
+		expect(getScrapDealerMoney(item).money).toBe(Math.round(
 			ItemConstants.RARITY.VALUES[ItemRarity.EPIC] * ScrapDealerConstants.MONEY_VALUE_RATIO
 		) * MONEY_BLESSING_MULTIPLIER);
 	});
@@ -252,7 +252,7 @@ describe("scrap dealer menu and recycling", () => {
 			category: ItemCategory.WEAPON,
 			itemId: RARE_WEAPON_ID,
 			recoveredMaterials: getScrapDealerMaterials(rareWeapon, 2),
-			recoveredMoney: getScrapDealerMoney(rareWeapon)
+			recoveredMoney: getScrapDealerMoney(rareWeapon).money
 		});
 		expect(data.recyclableItems[0].details.itemLevel).toBe(2);
 	});
@@ -283,7 +283,7 @@ describe("scrap dealer menu and recycling", () => {
 		expect(player.money).toBe(listed?.recoveredMoney);
 		expect(player.save).toHaveBeenCalled();
 		expect(describePackets(response)).toEqual([["CommandReportScrapDealerRecycleRes", {
-			materialLoot: listed?.recoveredMaterials, moneyGained: listed?.recoveredMoney
+			materialLoot: listed?.recoveredMaterials, moneyGained: listed?.recoveredMoney, moneyBlessingBonus: listed?.moneyBlessingBonus
 		}]]);
 		expect(logs?.logScrapDealerRecycle).toHaveBeenCalledWith({
 			keycloakId: player.keycloakId, cityId: "boug_coton", itemCategory: ItemCategory.WEAPON, itemId: RARE_WEAPON_ID, itemLevel: 0, slot: 1
@@ -368,7 +368,7 @@ describe("scrap dealer economy", () => {
 		// Half of the random items are potions or objects, which cannot be scrapped; the level 2 is the best looted level
 		const equipmentShare = 2 / 4;
 		const materials = equipmentShare * averageOverRandomEquipments(item => getScrapDealerMaterials(item, 2).reduce((sum, material) => sum + material.quantity, 0));
-		const coins = equipmentShare * averageOverRandomEquipments(item => getScrapDealerMoney(item)) / MONEY_BLESSING_MULTIPLIER;
+		const coins = equipmentShare * averageOverRandomEquipments(item => getScrapDealerMoney(item).money) / MONEY_BLESSING_MULTIPLIER;
 
 		expect(materials * ShopConstants.MATERIAL_MERCHANT_PRICE_PER_UNIT + coins).toBeLessThan(ShopConstants.RANDOM_ITEM_PRICE);
 	});

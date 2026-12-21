@@ -54,6 +54,15 @@ beforeAll(() => {
 });
 
 describe("daily bonus packets", () => {
+	it("shows the money from the object and the rounded blessing in the same daily reply", async () => {
+		const embed = await renderEmbed(makePacket(CommandDailyBonusPacketRes, {
+			value: 17, itemNature: ItemNature.MONEY, moneyBlessingBonus: 2
+		}));
+		expect(embed.description).toContain("**15**");
+		expect(embed.description).toContain("**Bourse dorée** : vous gagnez **2 ");
+		expect(embed.description).not.toContain("**17**");
+	});
+
 	it("displays the health won by the daily object", async () => {
 		const embed = await renderEmbed(makePacket(CommandDailyBonusPacketRes, {
 			value: 42,

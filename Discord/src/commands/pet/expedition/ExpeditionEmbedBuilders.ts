@@ -24,6 +24,9 @@ import {
 } from "./ExpeditionDisplayUtils";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { formatMaterialLoot } from "../../../utils/MaterialLootDisplayUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../../utils/MoneyDisplayUtils";
 
 /**
  * Build error embed for missing talisman
@@ -176,11 +179,12 @@ function formatRewards(
 		lines.push(i18n.t(`commands:petExpedition.rewards.dislikedExpedition.${dislikedContext.sexContext}`, { lng }));
 	}
 
-	// Add numeric rewards using a mapping approach
+	if (rewards.money > 0) {
+		lines.push(withMoneyBlessing(i18n.t("commands:petExpedition.rewards.money", {
+			lng, amount: baseMoney(rewards.money, rewards.moneyBlessingBonus)
+		}), rewards.moneyBlessingBonus, lng));
+	}
 	const numericRewards = [
-		{
-			key: "money", value: rewards.money
-		},
 		{
 			key: "experience", value: rewards.experience
 		},

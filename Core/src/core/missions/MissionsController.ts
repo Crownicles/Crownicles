@@ -31,6 +31,7 @@ import { FightActionController } from "../fights/actions/FightActionController";
 import { MissionUtils } from "../../../../Lib/src/utils/MissionUtils";
 import { MapLocationDataController } from "../../data/MapLocation";
 import { BlessingManager } from "../blessings/BlessingManager";
+import { creditMoneyUnderLock } from "../blessings/MoneyReward";
 import { PetEntities } from "../database/game/models/PetEntity";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import {
@@ -44,6 +45,8 @@ import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit
 import { importCompiledFolderExports } from "../utils/DynamicImportUtils";
 import { missionInterface as defaultMissionInterface } from "./DefaultInterface";
 
+
+type MissionPayout = Pick<MissionsCompletedPacket, "moneyBlessingBonus"> & { player: Player };
 
 export type LockedPlayerMutation = (lockedPlayer: Player) => void;
 
@@ -235,12 +238,14 @@ export abstract class MissionsController {
 				missionInfo, completedMissions
 			}
 		);
-		player = await MissionsController.updatePlayerStats(player, missionInfo, completedMissions, response);
-		MissionsController.applyBlessingsToCompletedMissions(completedMissions);
+		const payout = await MissionsController.updatePlayerStats(player, missionInfo, completedMissions, response);
+		player = payout.player;
+		MissionsController.applyScoreBlessingToCompletedMissions(completedMissions);
 		const nextCampaignMission = await MissionsController.getNextCampaignMission(player, completedMissions);
 		response.push(makePacket(MissionsCompletedPacket, {
 			missions: MissionsController.prepareBaseMissions(completedMissions),
 			keycloakId: player.keycloakId,
+			...payout.moneyBlessingBonus ? { moneyBlessingBonus: payout.moneyBlessingBonus } : {},
 			...nextCampaignMission ? { nextCampaignMission } : {},
 			...discoveredRecipes.length > 0 ? { discoveredRecipes } : {}
 		}));
@@ -266,11 +271,9 @@ export abstract class MissionsController {
 		return MissionsController.prepareMissionSlot(campaignSlot);
 	}
 
-	private static applyBlessingsToCompletedMissions(completedMissions: CompletedMission[]): void {
-		const blessings = BlessingManager.getInstance();
-		const scoreMultiplier = blessings.getScoreMultiplier();
+	private static applyScoreBlessingToCompletedMissions(completedMissions: CompletedMission[]): void {
+		const scoreMultiplier = BlessingManager.getInstance().getScoreMultiplier();
 		for (const mission of completedMissions) {
-			mission.moneyToWin = blessings.applyMoneyBlessing(mission.moneyToWin);
 			mission.pointsToWin = Math.round(mission.pointsToWin * scoreMultiplier);
 		}
 	}
@@ -599,7 +602,7 @@ export abstract class MissionsController {
 		return completedMissions;
 	}
 
-	static async updatePlayerStats(player: Player, missionInfo: PlayerMissionsInfo, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<Player> {
+	static async updatePlayerStats(player: Player, missionInfo: PlayerMissionsInfo, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<MissionPayout> {
 		// Totalizer function to sum the values of the completed missions
 		const totalizer = (mapper: (m: CompletedMission) => number): number => completedMissions.map(mapper)
 			.reduce((a, b) => a + b);
@@ -611,7 +614,7 @@ export abstract class MissionsController {
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
 		});
-		player = await player.addMoney({
+		const { moneyBlessingBonus } = await creditMoneyUnderLock(player, {
 			amount: totalizer(m => m.moneyToWin),
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
@@ -623,7 +626,9 @@ export abstract class MissionsController {
 		});
 		await MissionsController.grantMissionTokens(player, completedMissions, response);
 
-		return player;
+		return {
+			player, ...moneyBlessingBonus ? { moneyBlessingBonus } : {}
+		};
 	}
 
 	/**

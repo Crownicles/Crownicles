@@ -17,6 +17,9 @@ import {
 } from "../../utils/StringUtils";
 import { MissionUtils } from "../../utils/MissionUtils";
 import {
+	baseMoney, withMoneyBlessing
+} from "../../utils/MoneyDisplayUtils";
+import {
 	ReactionCollectorSkipMissionShopItemCloseReaction,
 	ReactionCollectorSkipMissionShopItemPacket,
 	ReactionCollectorSkipMissionShopItemReaction
@@ -40,7 +43,7 @@ import { SendManner } from "../../messages/CrowniclesInteraction";
 
 async function handleBasicMissionShopItem(context: PacketContext, descriptionString: string, descriptionFormat: {
 	[keys: string]: string | number;
-}): Promise<void> {
+}, moneyBlessingBonus?: number): Promise<void> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction!);
 	if (!interaction) {
 		return;
@@ -53,10 +56,10 @@ async function handleBasicMissionShopItem(context: PacketContext, descriptionStr
 					lng,
 					pseudo: escapeUsername(interaction.user.displayName)
 				}), interaction.user)
-				.setDescription(i18n.t(descriptionString, {
+				.setDescription(withMoneyBlessing(i18n.t(descriptionString, {
 					lng,
 					...descriptionFormat
-				}))
+				}), moneyBlessingBonus, lng))
 		]
 	});
 }
@@ -66,7 +69,9 @@ export async function handleMissionShopBadge(context: PacketContext): Promise<vo
 }
 
 export async function handleMissionShopMoney(packet: CommandMissionShopMoney, context: PacketContext): Promise<void> {
-	await handleBasicMissionShopItem(context, "commands:shop.shopItems.money.giveDescription", { amount: packet.amount });
+	await handleBasicMissionShopItem(context, "commands:shop.shopItems.money.giveDescription", {
+		amount: baseMoney(packet.amount, packet.moneyBlessingBonus)
+	}, packet.moneyBlessingBonus);
 }
 
 export async function handleMissionShopKingsFavor(packet: CommandMissionShopKingsFavor, context: PacketContext): Promise<void> {

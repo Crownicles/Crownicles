@@ -8,6 +8,7 @@ import Player from "../../../src/core/database/game/models/Player";
 import MissionSlot, { MissionSlots } from "../../../src/core/database/game/models/MissionSlot";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { Campaign } from "../../../src/core/missions/Campaign";
+import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import { PetEntities } from "../../../src/core/database/game/models/PetEntity";
 import { IMission } from "../../../src/core/missions/IMission";
@@ -414,7 +415,17 @@ describe("MissionsController", () => {
 			}]);
 		});
 
-		it("reports the completed missions with the blessings applied on the money and the points shown", async () => {
+		it("rounds the blessing once for the combined payout of two missions", async () => {
+			vi.spyOn(BlessingManager.getInstance(), "applyMoneyBlessing").mockImplementation(amount => Math.round(amount * 1.1));
+			harness.missionSlots = [secondaryMission(1, { moneyToWin: 5 }), secondaryMission(2, { moneyToWin: 5 })];
+			const response: CrowniclesPacket[] = [];
+			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
+			const [packet] = completedPackets(response);
+			expect(packet.missions.map(mission => mission.moneyToWin)).toEqual([5, 5]);
+			expect(packet.moneyBlessingBonus).toBe(1);
+		});
+
+		it("reports the blessing separately from the base reward of a single mission", async () => {
 			harness.missionSlots = [secondaryMission(1, { pointsToWin: 15 })];
 			const response: CrowniclesPacket[] = [];
 
@@ -426,12 +437,13 @@ describe("MissionsController", () => {
 			expect(packets[0].nextCampaignMission).toBeUndefined();
 			expect(packets[0].discoveredRecipes).toBeUndefined();
 			expect(packets[0].missions).toHaveLength(1);
+			expect(packets[0].moneyBlessingBonus).toBe(100 * (MONEY_BLESSING_MULTIPLIER - 1));
 			expect(packets[0].missions[0]).toMatchObject({
 				missionId: "earnMoney",
 				missionType: MissionType.NORMAL,
 				gemsToWin: 0,
 				xpToWin: 10,
-				moneyToWin: 100 * MONEY_BLESSING_MULTIPLIER,
+				moneyToWin: 100,
 				pointsToWin: Math.round(15 * SCORE_MULTIPLIER)
 			});
 		});

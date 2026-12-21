@@ -29,6 +29,8 @@ export class CommandMissionShopAlreadyBoughtPointsThisWeek extends CrowniclesPac
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandMissionShopMoney extends CrowniclesPacket {
 	amount!: number;
+
+	moneyBlessingBonus?: number;
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

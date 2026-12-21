@@ -119,12 +119,12 @@ export async function kingGuardFightEndCallback(fight: FightController, guard: K
 	};
 
 	const points = await calculateScoreReward(fightInitiatorInfo, response);
-	const money = await calculateMoneyReward(fightInitiatorInfo, response);
+	const moneyReward = await calculateMoneyReward(fightInitiatorInfo, response);
 	const petLoveChange = gameResults.isDraw ? undefined : await handlePostFightPetLove(fight, response);
 
 	response.push(makePacket(KingGuardFightRewardPacket, {
 		points,
-		money,
+		...moneyReward,
 		draw: gameResults.isDraw,
 		won: gameResults.initiatorResult === EloGameResult.WIN,
 		guard: {

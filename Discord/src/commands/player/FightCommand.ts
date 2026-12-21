@@ -1,6 +1,9 @@
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import i18n from "../../translations/i18n";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../utils/MoneyDisplayUtils";
 import { ICommand } from "../ICommand";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import {
@@ -534,7 +537,7 @@ export async function handleEndOfFight(context: PacketContext, packet: CommandFi
  * @param lng
  * @param player1Username
  */
-function generateFightRewardField(embed: CrowniclesEmbed, packet: Pick<FightRewardPacket, "money" | "points">, lng: Language, player1Username: string): void {
+function generateFightRewardField(embed: CrowniclesEmbed, packet: Pick<FightRewardPacket, "money" | "moneyBlessingBonus" | "points">, lng: Language, player1Username: string): void {
 	// Ne pas afficher le field si aucune récompense n'a été gagnée
 	if (packet.money <= 0 && packet.points <= 0) {
 		return;
@@ -544,11 +547,11 @@ function generateFightRewardField(embed: CrowniclesEmbed, packet: Pick<FightRewa
 		name: i18n.t("commands:fight.fightReward.scoreAndMoneyField", { lng }),
 		value: [
 			packet.money > 0
-				? i18n.t("commands:fight.fightReward.money", {
+				? withMoneyBlessing(i18n.t("commands:fight.fightReward.money", {
 					lng,
 					player: player1Username,
-					count: packet.money
-				})
+					count: baseMoney(packet.money, packet.moneyBlessingBonus)
+				}), packet.moneyBlessingBonus, lng)
 				: "",
 			packet.points > 0
 				? i18n.t("commands:fight.fightReward.points", {

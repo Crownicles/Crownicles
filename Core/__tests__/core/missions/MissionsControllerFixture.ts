@@ -283,7 +283,8 @@ export function setupMissionsControllerHarness(mocks: MissionsControllerMocks, m
 			return Promise.resolve(this);
 		});
 		vi.spyOn(Player.prototype, "addMoney").mockImplementation(function(this: Player, parameters) {
-			harness.rewards.money.push(parameters);
+			harness.rewards.money.push({ ...parameters });
+			parameters.amount = BlessingManager.getInstance().applyMoneyBlessing(parameters.amount);
 			return Promise.resolve(this);
 		});
 		vi.spyOn(Player.prototype, "addScore").mockImplementation(function(this: Player, parameters) {

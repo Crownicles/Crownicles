@@ -161,6 +161,17 @@ function completedMission(missionType: MissionType, rewards: Partial<CompletedMi
 }
 
 describe("missions", () => {
+	it.each([1, 2])("lists the credited money bonus once for %i completed mission(s)", async count => {
+		const { embed } = await postedEvent(makePacket(MissionsCompletedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			missions: Array.from({ length: count }, () => completedMission(MissionType.NORMAL, { moneyToWin: 5 })),
+			moneyBlessingBonus: 1
+		}));
+		const text = embed.fields?.map(field => field.value).join("\n");
+		expect(text?.match(/Bourse dorée/gu)).toHaveLength(1);
+		expect(text).toContain(`**1 ${CrowniclesIcons.unitValues.money}** de plus.`);
+	});
+
 	it("lists a single completed mission without total", async () => {
 		const { embed } = await postedEvent(makePacket(MissionsCompletedPacket, {
 			keycloakId: "Hero-keycloak-id",
