@@ -30,7 +30,7 @@ import { ItemWithDetails } from "../../../../Lib/src/types/ItemWithDetails";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { MissionsController } from "../missions/MissionsController";
 import { PlayerTalismansManager } from "../database/game/models/PlayerTalismans";
-import { BlessingManager } from "../blessings/BlessingManager";
+import { creditSmallEventMoneyUnderLock } from "../blessings/MoneyReward";
 import { notifyQuestStepCompleted } from "../quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 
@@ -168,6 +168,7 @@ interface ExpeditionPetInfo {
 interface ExpeditionBonusRewards {
 	bonusPoints?: number;
 	bonusMoney?: number;
+	moneyBlessingBonus?: number;
 	bonusItem?: ItemWithDetails;
 	bonusCombatPotion?: ItemWithDetails;
 }
@@ -227,13 +228,12 @@ async function applyExpeditionBonusRewards(
 	}
 	else if (roll < bonusConfig.MONEY_THRESHOLD) {
 		// 10% chance: money
-		rewards.bonusMoney = RandomUtils.crowniclesRandom.integer(bonusConfig.MONEY_MIN, bonusConfig.MONEY_MAX);
-		await player.addMoney({
-			amount: rewards.bonusMoney,
-			response,
-			reason: NumberChangeReason.SMALL_EVENT
-		});
-		rewards.bonusMoney = BlessingManager.getInstance().applyMoneyBlessing(rewards.bonusMoney);
+		const {
+			amount, ...bonus
+		} = await creditSmallEventMoneyUnderLock(player, response, RandomUtils.crowniclesRandom.integer(bonusConfig.MONEY_MIN, bonusConfig.MONEY_MAX));
+		return {
+			...rewards, bonusMoney: amount, ...bonus
+		};
 	}
 	else if (roll < bonusConfig.POTION_THRESHOLD) {
 		// 35% chance: combat potion

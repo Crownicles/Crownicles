@@ -7,7 +7,13 @@ import i18n from "../../translations/i18n";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../Lib/src/Language";
 import { Constants } from "../../../../Lib/src/constants/Constants";
+import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
+import {
+	getApothecaryRemedy, isApothecaryRemedy
+} from "../../../../Lib/src/utils/ApothecaryUtils";
+import { formatAffectionsCuredBy } from "../AlterationDisplayUtils";
+import { ApothecaryCustomerRank } from "../../../../Lib/src/constants/ShopConstants";
 import {
 	ReactionCollectorShopData, ReactionCollectorShopItemReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorShop";
@@ -313,18 +319,27 @@ interface CategoryBlockArgs {
 
 /**
  * Build the i18n interpolation args for a category title. Most categories
- * only need `lng`, but the daily-potion category title uses pluralization
- * driven by the `remainingPotions` count. The decision is taken from the
- * actual item content (presence of a `DAILY_POTION` reaction) so it does
- * not couple the title resolution to the category id string.
+ * only need `lng`, but the daily-potion and the apothecary category titles use
+ * pluralization driven by the `remainingPotions` / `remainingRemedies` count, and the
+ * apothecary title tells the rank the player is served at.
+ * The decision is taken from the actual item content (presence of a
+ * `DAILY_POTION` or remedy reaction) so it does not couple the title
+ * resolution to the category id string.
  */
 function buildCategoryTitleArgs(items: CategoryItem[], data: ReactionCollectorShopData, lng: Language): {
-	lng: Language; count?: number;
+	lng: Language; count?: number; rank?: ApothecaryCustomerRank;
 } {
 	if (items.some(item => item.itemId === ShopItemType.DAILY_POTION)) {
 		return {
 			lng,
 			count: data.additionalShopData.remainingPotions
+		};
+	}
+	if (items.some(item => isApothecaryRemedy(item.itemId))) {
+		return {
+			lng,
+			count: data.additionalShopData.apothecary?.remainingRemedies,
+			rank: data.additionalShopData.apothecary?.customerRank
 		};
 	}
 	return { lng };
@@ -414,8 +429,8 @@ export function buildShopMainContainer(args: MainShopViewArgs): ContainerBuilder
 			new ButtonBuilder()
 				.setCustomId(CITY_SHOP_CUSTOM_IDS.CLOSE)
 				.setLabel(i18n.t("commands:report.city.buttons.backToCity", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ButtonStyle.Secondary)
+				.setEmoji(CrowniclesIcons.city.back)
+				.setStyle(ButtonStyle.Primary)
 				.setDisabled(disabled)
 		)
 	);
@@ -474,12 +489,19 @@ function buildConfirmationInfo(
 	itemReactions: ReactionCollectorShopItemReaction[],
 	lng: Language
 ): TextDisplayBuilder {
+	const remedy = getApothecaryRemedy(itemReactions[0].shopItemId);
+	if (remedy) {
+		return new TextDisplayBuilder().setContent(i18n.t("commands:shop.remedyInfo", {
+			lng, affections: formatAffectionsCuredBy(remedy, lng)
+		}));
+	}
 	return new TextDisplayBuilder().setContent(
 		`${CrowniclesIcons.collectors.warning} ${i18n.t(
 			`commands:shop.shopItems.${shopItemTypeToId(itemReactions[0].shopItemId)}.info`,
 			{
 				lng,
 				kingsMoneyAmount: data.additionalShopData.gemToMoneyRatio,
+				careThreshold: PetConstants.TAMED_LOVE_THRESHOLD,
 				thousandPoints: Constants.MISSION_SHOP.THOUSAND_POINTS
 			}
 		)}`

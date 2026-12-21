@@ -8,11 +8,14 @@ import {
 	CommandPetFeedNoPetErrorPacket,
 	CommandPetFeedNotHungryErrorPacket,
 	CommandPetFeedPetOnExpeditionErrorPacket,
+	CommandPetFeedRationEatenPacket,
 	CommandPetFeedSituationChangedErrorPacket,
 	CommandPetFeedSuccessPacket
 } from "../../../../../../Lib/src/packets/commands/CommandPetFeedPacket";
 import { DisplayUtils } from "../../../../utils/DisplayUtils";
-import { handleCommandPetFeedSuccessPacket } from "../../../../commands/pet/PetFeedCommand";
+import {
+	handleCommandPetFeedRationEatenPacket, handleCommandPetFeedSuccessPacket
+} from "../../../../commands/pet/PetFeedCommand";
 
 export default class PetFeedCommandPacketHandlers {
 	@packetHandler(CommandPetFeedNoPetErrorPacket)
@@ -55,5 +58,10 @@ export default class PetFeedCommandPacketHandlers {
 	@packetHandler(CommandPetFeedSuccessPacket)
 	async success(context: PacketContext, packet: CommandPetFeedSuccessPacket): Promise<void> {
 		await handleCommandPetFeedSuccessPacket(packet, context);
+	}
+
+	@packetHandler(CommandPetFeedRationEatenPacket)
+	async rationEaten(context: PacketContext, packet: CommandPetFeedRationEatenPacket): Promise<void> {
+		await handleCommandPetFeedRationEatenPacket(packet, context);
 	}
 }

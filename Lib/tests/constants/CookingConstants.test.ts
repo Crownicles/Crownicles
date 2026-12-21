@@ -45,6 +45,12 @@ describe("isRecipeEligibleForSlot", () => {
 		}, 0)).toBe(false);
 	});
 
+	it("offers the herbal tea on the first station, the only one of a house of level 2", () => {
+		expect(isRecipeEligibleForSlot({
+			level: 1, recipeType: RecipeType.REMEDY_HERBAL_TEA
+		}, 0)).toBe(true);
+	});
+
 	it("never offers a rotating recipe on the specialty station", () => {
 		expect(isRecipeEligibleForSlot({
 			level: 1, recipeType: RecipeType.POTION_HEALTH

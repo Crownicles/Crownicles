@@ -30,6 +30,7 @@ import { checkNameString } from "../../../../Lib/src/utils/StringUtils";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Outcome of the in-lock description-edit flow.
@@ -123,6 +124,7 @@ function endCallback(player: Player, description: string): EndCallback {
 
 export default class GuildDescriptionCommand {
 	@commandRequires(CommandGuildDescriptionPacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,

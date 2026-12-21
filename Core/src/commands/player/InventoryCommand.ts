@@ -31,6 +31,9 @@ import {
 } from "../../../../Lib/src/constants/PlantConstants";
 import { buildPotionDisplayPacket } from "./InventoryPotionUtils";
 import { isPlantInventoryLinkedToHome } from "../../core/utils/PlantDeliveryUtils";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { splitInventorySlots } from "../../core/utils/ItemSlotUtils";
+import PlayerCookingRecipe from "../../core/database/game/models/PlayerCookingRecipe";
 
 function buildMainItemBackups(
 	items: InventorySlot[],
@@ -99,6 +102,7 @@ function buildPlantsData(
 
 export default class InventoryCommand {
 	@commandRequires(CommandInventoryPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -119,7 +123,9 @@ export default class InventoryCommand {
 
 async function buildInventoryData(toCheckPlayer: Player): Promise<CommandInventoryPacketRes> {
 	const maxStatsValues = toCheckPlayer.getMaxStatsValue();
-	const items = await InventorySlots.getOfPlayer(toCheckPlayer.id);
+	const {
+		standardSlots: items, remedyPocket
+	} = splitInventorySlots(await InventorySlots.getOfPlayer(toCheckPlayer.id, true));
 	const invInfo = await InventoryInfos.getOfPlayer(toCheckPlayer.id);
 	const talismans = await PlayerTalismansManager.getOfPlayer(toCheckPlayer.id);
 	const playerMaterials = await Materials.getPlayerMaterials(toCheckPlayer.id);
@@ -142,6 +148,8 @@ async function buildInventoryData(toCheckPlayer: Player): Promise<CommandInvento
 			weapon: (weapon.getItem() as MainItem).getDisplayPacket(weapon.itemLevel, weapon.itemEnchantmentId ?? undefined, maxStatsValues),
 			armor: (armor.getItem() as MainItem).getDisplayPacket(armor.itemLevel, armor.itemEnchantmentId ?? undefined, maxStatsValues),
 			potion: buildPotionDisplayPacket(potion),
+			...remedyPocket ? { remedyPocket: buildPotionDisplayPacket(remedyPocket) } : {},
+			pendingDoses: await PlayerCookingRecipe.pendingDoseCount(toCheckPlayer.id),
 			object: (object.getItem() as ObjectItem).getDisplayPacket(maxStatsValues),
 			backupWeapons: buildMainItemBackups(getBackupItems(items, item => item.isWeapon()), maxStatsValues),
 			backupArmors: buildMainItemBackups(getBackupItems(items, item => item.isArmor()), maxStatsValues),

@@ -16,7 +16,13 @@ export enum RecipeType {
 	PETFOOD_CANDY = "PETFOOD_CANDY",
 	PETFOOD_MEAT = "PETFOOD_MEAT",
 	PETFOOD_ULTIMATE = "PETFOOD_ULTIMATE",
-	MATERIAL_CRAFT = "MATERIAL_CRAFT"
+	MATERIAL_CRAFT = "MATERIAL_CRAFT",
+
+	// The remedies curing the affections, one recipe type each since each has its own base plant
+	REMEDY_HERBAL_TEA = "REMEDY_HERBAL_TEA",
+	REMEDY_MOON_INFUSION = "REMEDY_MOON_INFUSION",
+	REMEDY_HOT_SOUP = "REMEDY_HOT_SOUP",
+	REMEDY_HEALING_BALM = "REMEDY_HEALING_BALM"
 }
 
 /**
@@ -33,7 +39,11 @@ export const RECIPE_TYPE_BASE_PLANT: Record<RecipeType, PlantId> = {
 	[RecipeType.PETFOOD_CANDY]: PlantId.GOLDEN_CLOVER,
 	[RecipeType.PETFOOD_MEAT]: PlantId.MEAT_PLANT,
 	[RecipeType.PETFOOD_ULTIMATE]: PlantId.ANCIENT_TREE,
-	[RecipeType.MATERIAL_CRAFT]: PlantId.CRYSTAL_FLOWER
+	[RecipeType.MATERIAL_CRAFT]: PlantId.CRYSTAL_FLOWER,
+	[RecipeType.REMEDY_HERBAL_TEA]: PlantId.COMMON_HERB,
+	[RecipeType.REMEDY_MOON_INFUSION]: PlantId.LUNAR_MOSS,
+	[RecipeType.REMEDY_HOT_SOUP]: PlantId.GOLDEN_CLOVER,
+	[RecipeType.REMEDY_HEALING_BALM]: PlantId.COMMON_HERB
 };
 
 export enum RecipeDiscoverySource {
@@ -71,7 +81,11 @@ export const RECIPE_TYPE_OUTPUT_EMOJI: Record<RecipeType, string> = {
 	[RecipeType.PETFOOD_CANDY]: CrowniclesIcons.foods.commonFood,
 	[RecipeType.PETFOOD_MEAT]: CrowniclesIcons.foods.carnivorousFood,
 	[RecipeType.PETFOOD_ULTIMATE]: CrowniclesIcons.foods.ultimateFood,
-	[RecipeType.MATERIAL_CRAFT]: CrowniclesIcons.defaultMaterial
+	[RecipeType.MATERIAL_CRAFT]: CrowniclesIcons.defaultMaterial,
+	[RecipeType.REMEDY_HERBAL_TEA]: CrowniclesIcons.cookingRecipeTypes.REMEDY_HERBAL_TEA,
+	[RecipeType.REMEDY_MOON_INFUSION]: CrowniclesIcons.cookingRecipeTypes.REMEDY_MOON_INFUSION,
+	[RecipeType.REMEDY_HOT_SOUP]: CrowniclesIcons.cookingRecipeTypes.REMEDY_HOT_SOUP,
+	[RecipeType.REMEDY_HEALING_BALM]: CrowniclesIcons.cookingRecipeTypes.REMEDY_HEALING_BALM
 };
 
 export interface CookingGradeDefinition {
@@ -333,29 +347,14 @@ export interface SlotConfig {
 	potionsOnly: boolean;
 }
 
-const ALL_TYPES = [
-	RecipeType.POTION_HEALTH,
-	RecipeType.POTION_ENERGY,
-	RecipeType.POTION_TIME_SPEEDUP,
-	RecipeType.POTION_DEFENSE,
-	RecipeType.POTION_ATTACK,
-	RecipeType.POTION_SPEED,
-	RecipeType.PETFOOD_SALAD,
-	RecipeType.PETFOOD_CANDY,
-	RecipeType.PETFOOD_MEAT,
-	RecipeType.PETFOOD_ULTIMATE
-] as const;
-
-const ALL_TYPES_EXCEPT_ULTIMATE = [
-	RecipeType.POTION_HEALTH,
-	RecipeType.POTION_ENERGY,
-	RecipeType.POTION_TIME_SPEEDUP,
-	RecipeType.POTION_DEFENSE,
-	RecipeType.POTION_ATTACK,
-	RecipeType.POTION_SPEED,
-	RecipeType.PETFOOD_SALAD,
-	RecipeType.PETFOOD_CANDY,
-	RecipeType.PETFOOD_MEAT
+/**
+ * The remedies are potions: every station cooking potions offers them, within its level range
+ */
+const REMEDY_TYPES = [
+	RecipeType.REMEDY_HERBAL_TEA,
+	RecipeType.REMEDY_MOON_INFUSION,
+	RecipeType.REMEDY_HOT_SOUP,
+	RecipeType.REMEDY_HEALING_BALM
 ] as const;
 
 const POTION_TYPES_ONLY = [
@@ -364,7 +363,20 @@ const POTION_TYPES_ONLY = [
 	RecipeType.POTION_TIME_SPEEDUP,
 	RecipeType.POTION_DEFENSE,
 	RecipeType.POTION_ATTACK,
-	RecipeType.POTION_SPEED
+	RecipeType.POTION_SPEED,
+	...REMEDY_TYPES
+] as const;
+
+const ALL_TYPES_EXCEPT_ULTIMATE = [
+	...POTION_TYPES_ONLY,
+	RecipeType.PETFOOD_SALAD,
+	RecipeType.PETFOOD_CANDY,
+	RecipeType.PETFOOD_MEAT
+] as const;
+
+const ALL_TYPES = [
+	...ALL_TYPES_EXCEPT_ULTIMATE,
+	RecipeType.PETFOOD_ULTIMATE
 ] as const;
 
 const MATERIAL_TYPES_ONLY = [RecipeType.MATERIAL_CRAFT] as const;

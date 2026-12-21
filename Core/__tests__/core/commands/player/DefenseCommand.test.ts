@@ -31,7 +31,7 @@ const lockedPlayer = {
 vi.mock("../../../../src/core/utils/CommandUtils", () => ({
 	commandRequires: () => (_target: unknown, _propertyKey: string, descriptor: PropertyDescriptor) => descriptor,
 	CommandUtils: {
-		ALLOWED_EFFECTS: { NO_EFFECT: [] },
+		DISALLOWED_EFFECTS: { NOT_STARTED_OR_DEAD: [] },
 		WHERE: { EVERYWHERE: [] }
 	}
 }));

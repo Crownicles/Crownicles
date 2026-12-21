@@ -8,7 +8,9 @@ import {
 	CrowniclesPacket, PacketContext, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 import { ItemWithDetails } from "../../types/ItemWithDetails";
-import { ShopCurrency } from "../../constants/ShopConstants";
+import {
+	ApothecaryCustomerRank, ShopCurrency
+} from "../../constants/ShopConstants";
 import {
 	ShopItemType
 } from "../../constants/LogsConstants";
@@ -57,14 +59,6 @@ export class CommandShopClosed extends CrowniclesPacket {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandShopNoAlterationToHeal extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class CommandShopHealAlterationDone extends CrowniclesPacket {
-}
-
-@sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandShopAlreadyHaveBadge extends CrowniclesPacket {
 }
 
@@ -74,6 +68,13 @@ export class CommandShopBadgeBought extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandShopBoughtTooMuchDailyPotions extends CrowniclesPacket {
+}
+
+/**
+ * The player already bought the remedies the apothecary sells them this week
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandShopBoughtTooMuchRemedies extends CrowniclesPacket {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
@@ -136,6 +137,17 @@ export type additionalShopData = {
 	gemToMoneyRatio?: number;
 	remainingTokens?: number;
 	weeklyPlants?: PlantId[];
+
+	apothecary?: ApothecaryShopData;
+};
+
+export type ApothecaryShopData = {
+
+	// Remedies the apothecary still sells the player this week, absent for the renowned adventurers who buy without limit
+	remainingRemedies?: number;
+
+	// Rank the player is served at, which sets the price of the remedies
+	customerRank: ApothecaryCustomerRank;
 };
 
 type ShopReaction = ReactionCollectorShopItemReaction | ReactionCollectorShopCloseReaction;

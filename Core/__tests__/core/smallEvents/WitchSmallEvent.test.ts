@@ -22,9 +22,18 @@ import { WitchActionOutcomeType } from "../../../../Lib/src/types/WitchActionOut
 import { ReactionCollectorWitchReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorWitch";
 import { SmallEventWitchResultPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventWitchPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import {
-	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, react, runSmallEvent, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, react, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
+
+// The sheet asks where to find the cooked remedies, which reads the inventory and the recipes: none known here
+vi.mock("../../../src/core/alterations/CookedRemedies", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/alterations/CookedRemedies")>(),
+	getCookedRemedyLocation: vi.fn((_player: unknown, remedy: string) => Promise.resolve({
+		remedy, potionId: 0, availability: "recipeUnknown"
+	}))
+}));
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
 	withLockedPlayerAndMissionsSafe: (await import("./SmallEventHarness")).lockedPlayerPassthrough
@@ -182,15 +191,24 @@ describe("witch small event", () => {
 		expect(RecipeDiscoveryService.discoverWitchRecipe).toHaveBeenCalledWith(expect.anything(), ItemNature.NONE);
 	});
 
-	it("applies the effect of the ingredient and its missions", async () => {
+	it("applies the effect of the ingredient and its missions, and tells the sheet of the affection that fell", async () => {
 		const player = createTestPlayer();
+		Object.assign(player, {
+			isDead: () => false,
+			getActivity: () => Effect.NO_EFFECT
+		});
+		player.getAffection.mockReturnValue(Effect.DRUNK);
 		mockDraws(WitchActionOutcomeType.EFFECT);
 
 		const response = await chooseIngredient(player, "beer");
 
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.DRUNK, undefined, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.DRUNK, undefined, expect.objectContaining({ response: expect.any(Array) }));
 		expect(packetOf(response, SmallEventWitchResultPacket)).toMatchObject({
 			outcome: WitchActionOutcomeType.EFFECT, effectId: Effect.DRUNK.id
+		});
+		expect(packetOf(response, PlayerAffectionFallenPacket).sheet).toMatchObject({
+			affectionId: Effect.DRUNK.id,
+			effects: ["randomBigEventChoiceChance", "impairedJudgement"]
 		});
 		expect(missionUpdate).toHaveBeenCalledWith(player, response, {
 			missionId: "drinkAlcohol", params: { tags: ["drinkAlcohol"] }
@@ -203,7 +221,7 @@ describe("witch small event", () => {
 
 		const response = await chooseIngredient(player, "stir");
 
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.anything());
 		expect(packetOf(response, SmallEventWitchResultPacket)).toMatchObject({
 			outcome: WitchActionOutcomeType.NOTHING, forceEffect: true, timeLost: 5
 		});
@@ -233,7 +251,13 @@ describe("witch small event", () => {
 
 			await chooseIngredient(player, "stir");
 
-			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.any(Date), expect.anything());
+			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.anything());
 		});
+	});
+
+	it.each(AFFECTION_CASES)("masks the ingredients only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(createTestPlayer(), affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

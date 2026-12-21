@@ -9,6 +9,7 @@ import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import type { FirstDoseMissionTarget } from "../missions/MissionsController";
 
 export interface RecipeDiscoveryOffer {
 	recipe: CookingRecipe;
@@ -46,6 +47,10 @@ const POTION_NATURE_TO_RECIPE_TYPE: Partial<Record<ItemNature, RecipeType>> = {
 	[ItemNature.SPEED]: RecipeType.POTION_SPEED
 };
 
+export function isDiscoveredFrom(recipe: CookingRecipe, source: RecipeDiscoverySource): boolean {
+	return !recipe.discoveredByDefault && (recipe.discoverySource === source || recipe.additionalDiscoverySources?.includes(source) === true);
+}
+
 export class RecipeDiscoveryService {
 	/**
 	 * Keep only what the front needs to render a recipe: its name, icon and required level.
@@ -54,7 +59,8 @@ export class RecipeDiscoveryService {
 		return {
 			recipeId: recipe.id,
 			level: recipe.level,
-			recipeType: recipe.recipeType
+			recipeType: recipe.recipeType,
+			...CookingRecipeDataController.instance.getFirstDose(recipe.id) ? { firstDose: true } : {}
 		};
 	}
 
@@ -65,8 +71,7 @@ export class RecipeDiscoveryService {
 	private static async discoverFirstUndiscovered(player: Player, candidates: CookingRecipe[], sourceMapId?: number): Promise<CookingRecipe | null> {
 		for (const recipe of candidates) {
 			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {
-				await PlayerCookingRecipe.discoverRecipe(player, recipe.id, sourceMapId);
-				return recipe;
+				return await PlayerCookingRecipe.discoverRecipe(player, recipe.id, sourceMapId) ? recipe : null;
 			}
 		}
 		return null;
@@ -85,11 +90,10 @@ export class RecipeDiscoveryService {
 	/**
 	 * Discover every given recipe the player does not know yet, and return the newly discovered ones.
 	 */
-	private static async discoverAll(player: Player, recipes: CookingRecipe[]): Promise<RecipeDisplayInfo[]> {
+	private static async discoverAll(player: Player, recipes: CookingRecipe[], target: FirstDoseMissionTarget): Promise<RecipeDisplayInfo[]> {
 		const discovered: RecipeDisplayInfo[] = [];
 		for (const recipe of recipes) {
-			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {
-				await PlayerCookingRecipe.discoverRecipe(player, recipe.id);
+			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id) && await PlayerCookingRecipe.discoverRecipe(player, recipe.id, undefined, target)) {
 				discovered.push(RecipeDiscoveryService.toDisplayInfo(recipe));
 			}
 		}
@@ -103,7 +107,7 @@ export class RecipeDiscoveryService {
 	static getProgressionUnlocks(source: ProgressionRecipeSource): ProgressionRecipeUnlock[] {
 		const milestones = PROGRESSION_RECIPE_MILESTONES[source];
 		return RecipeDiscoveryService.getSortedCandidates(
-			r => !r.discoveredByDefault && r.discoverySource === source
+			r => isDiscoveredFrom(r, source)
 		)
 			.slice(0, milestones.length)
 			.map((recipe, index) => ({
@@ -116,11 +120,11 @@ export class RecipeDiscoveryService {
 	 * Grant every recipe the player's current progression entitles them to and return the newly
 	 * learned ones. Safe to call repeatedly: already known recipes are skipped.
 	 */
-	static async syncProgressionRecipes(player: Player, source: ProgressionRecipeSource, progress: number): Promise<RecipeDisplayInfo[]> {
+	static async syncProgressionRecipes(player: Player, source: ProgressionRecipeSource, progress: number, target: FirstDoseMissionTarget): Promise<RecipeDisplayInfo[]> {
 		const entitledRecipes = RecipeDiscoveryService.getProgressionUnlocks(source)
 			.filter(unlock => progress >= unlock.requiredProgress)
 			.map(unlock => unlock.recipe);
-		return await RecipeDiscoveryService.discoverAll(player, entitledRecipes);
+		return await RecipeDiscoveryService.discoverAll(player, entitledRecipes, target);
 	}
 
 	/**
@@ -128,7 +132,7 @@ export class RecipeDiscoveryService {
 	 */
 	static async countDiscoveredFromSource(player: Player, source: RecipeDiscoverySource): Promise<number> {
 		const sourceRecipeIds = CookingRecipeDataController.instance.getAll()
-			.filter(r => !r.discoveredByDefault && r.discoverySource === source)
+			.filter(r => isDiscoveredFrom(r, source))
 			.map(r => r.id);
 		const discoveredIds = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
 		return sourceRecipeIds.filter(id => discoveredIds.includes(id)).length;
@@ -141,7 +145,7 @@ export class RecipeDiscoveryService {
 	 */
 	static discoverFromSource(player: Player, source: RecipeDiscoverySource): Promise<CookingRecipe | null> {
 		const candidates = RecipeDiscoveryService.getSortedCandidates(
-			r => !r.discoveredByDefault && r.discoverySource === source
+			r => isDiscoveredFrom(r, source)
 		);
 		return RecipeDiscoveryService.discoverFirstUndiscovered(player, candidates);
 	}
@@ -205,10 +209,10 @@ export class RecipeDiscoveryService {
 	 * Discover all COOKING_LEVEL recipes unlocked at the player's cooking level.
 	 * Returns all newly discovered recipes.
 	 */
-	static discoverCookingLevelRecipes(player: Player): Promise<RecipeDisplayInfo[]> {
+	static discoverCookingLevelRecipes(player: Player, response: CrowniclesPacket[]): Promise<RecipeDisplayInfo[]> {
 		const candidates = RecipeDiscoveryService.getCookingLevelRecipes()
 			.filter(recipe => RecipeDiscoveryService.isCookingLevelRecipeUnlocked(recipe, player.cookingLevel));
-		return RecipeDiscoveryService.discoverAll(player, candidates);
+		return RecipeDiscoveryService.discoverAll(player, candidates, response);
 	}
 
 	/**
@@ -218,7 +222,7 @@ export class RecipeDiscoveryService {
 	 */
 	static async peekNextDiscovery(player: Player, source: RecipeDiscoverySource, costs: readonly number[]): Promise<RecipeDiscoveryOffer | null> {
 		const candidates = RecipeDiscoveryService.getSortedCandidates(
-			r => !r.discoveredByDefault && r.discoverySource === source
+			r => isDiscoveredFrom(r, source)
 		);
 		for (const recipe of candidates) {
 			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {
@@ -246,7 +250,9 @@ export class RecipeDiscoveryService {
 		if (params.player.money < params.cost || await PlayerCookingRecipe.isRecipeDiscovered(params.player, params.recipeId)) {
 			return false;
 		}
-		await PlayerCookingRecipe.discoverRecipe(params.player, params.recipeId);
+		if (!await PlayerCookingRecipe.discoverRecipe(params.player, params.recipeId, undefined, params.response)) {
+			return false;
+		}
 		await params.player.spendMoney({
 			amount: params.cost,
 			response: params.response,

@@ -21,9 +21,10 @@ import {
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorFightPet";
 import { SmallEventFightPetPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventFightPetPacket";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 /**
- * Returns an object composed of three random witch events
+ * Draw the actions offered to the player against the pet, only careful ones when the player is frightened
  * @param player all the information about the player
  */
 function getRandomFightPetActions(player: Player): FightPetAction[] {
@@ -40,9 +41,10 @@ function getRandomFightPetActions(player: Player): FightPetAction[] {
 	}
 
 	// Get random actions
+	const carefulOnly = hasAffectionFlag(player, "fearful");
 	const actions: FightPetAction[] = [];
 	for (let i = 0; i < amountOfActions; ++i) {
-		actions.push(FightPetActionDataController.instance.getRandomFightPetAction(actions));
+		actions.push(FightPetActionDataController.instance.getRandomFightPetAction(actions, carefulOnly));
 	}
 
 	return actions;
@@ -73,7 +75,8 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const collector = new ReactionCollectorFightPet(
 			pet.id,
 			isFemale,
-			getRandomFightPetActions(player).map(fightAction => ({ actionId: fightAction.id }))
+			getRandomFightPetActions(player).map(fightAction => ({ actionId: fightAction.id })),
+			hasAffectionFlag(player, "masksChoices")
 		);
 
 		const endCallback: EndCallback = async (collector, response) => {

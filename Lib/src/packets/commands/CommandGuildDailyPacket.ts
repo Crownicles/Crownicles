@@ -16,6 +16,8 @@ export class CommandGuildDailyRewardPacket extends CrowniclesPacket {
 
 	money?: number;
 
+	moneyBlessingBonus?: number;
+
 	fullHeal?: boolean;
 
 	heal?: number;

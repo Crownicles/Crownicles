@@ -80,6 +80,21 @@
   "targetLevelTooLow": "This player must be **level {{level, number}}** for you to use this command!",
   "notAuthorizedRight": "You do not have the required permissions to perform this command.",
   "notPossibleWithoutStatus": "You don't need our services right now",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} Fear prevents you from starting a ranked fight. You can still accept a friendly fight.",
+      "joinBoat": "{emote:effects.{{affectionId}}} Fear prevents you from boarding your guild's boat."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} You have lost your way and cannot join your guild's boat."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} You need to clear your head before changing class.",
+      "petSale": "{emote:effects.{{affectionId}}} You cannot buy or sell a pet in this state.",
+      "guildCreation": "{emote:effects.{{affectionId}}} The clerk will not let you create a guild in this state.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} The notary will not sell you property in this state. You can still repay a debt."
+    }
+  },
   "effects": {
     "notStarted": {
       "self": "You haven't started the adventure!",

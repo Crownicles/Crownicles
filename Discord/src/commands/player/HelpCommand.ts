@@ -8,7 +8,7 @@ import {
 	LANGUAGE, Language
 } from "../../../../Lib/src/Language";
 import {
-	APIEmbedField, AutocompleteInteraction, SlashCommandBuilder
+	ActionRowBuilder, APIEmbedField, AutocompleteInteraction, ButtonBuilder, ButtonStyle, SlashCommandBuilder
 } from "discord.js";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { HelpConstants } from "../../../../Lib/src/constants/HelpConstants";
@@ -24,6 +24,9 @@ import { DiscordConstants } from "../../DiscordConstants";
 import {
 	searchAutocomplete, toDiscordChoices, AutocompleteSearchItem
 } from "../../utils/AutocompleteUtils";
+import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
+import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { CommandHelpPacketReq } from "../../../../Lib/src/packets/commands/CommandHelpPacket";
 
 type HelpCommandKey = keyof typeof HelpConstants.COMMANDS_DATA;
 
@@ -111,7 +114,8 @@ function generateGenericHelpMessage(helpMessage: CrowniclesEmbed, interaction: C
 	}), interaction.user);
 	helpMessage.setDescription(
 		`${i18n.t("commands:help.helpEmbedDescription", {
-			lng
+			lng,
+			guideUrl: HelpConstants.GUIDE_URL
 		})}\n${DiscordConstants.EMBED.EMPTY_FIELD_NAME}`
 	);
 	helpMessage.addFields([
@@ -135,14 +139,24 @@ function generateGenericHelpMessage(helpMessage: CrowniclesEmbed, interaction: C
 		},
 		{
 			name: i18n.t("commands:help.petCommands", { lng }),
-			value: `${petCommands.sort()
-				.join(HelpConstants.COMMAND_SEPARATOR_FOR_GENERAL_DESCRIPTION)} \n${DiscordConstants.EMBED.EMPTY_FIELD_NAME}`
-		},
-		{
-			name: i18n.t("commands:help.forMoreHelp", { lng }),
-			value: i18n.t("commands:help.forMoreHelpValue", { lng })
+			value: petCommands.sort()
+				.join(HelpConstants.COMMAND_SEPARATOR_FOR_GENERAL_DESCRIPTION)
 		}
 	]);
+}
+
+/**
+ * Build the button opening the player's guide, shown under every help message
+ * @param lng
+ */
+function buildGuideButtonRow(lng: Language): ActionRowBuilder<ButtonBuilder> {
+	return new ActionRowBuilder<ButtonBuilder>().addComponents(
+		new ButtonBuilder()
+			.setStyle(ButtonStyle.Link)
+			.setURL(HelpConstants.GUIDE_URL)
+			.setLabel(i18n.t("commands:help.guideButton", { lng }))
+			.setEmoji(CrowniclesIcons.missions.book)
+	);
 }
 
 /**
@@ -167,7 +181,11 @@ function getCommandAliasMap(): Map<string, HelpCommandKey> {
  * @param lng
  */
 function sendHelpDm(interaction: CrowniclesInteraction, lng: Language): void {
-	crowniclesClient.shard!.broadcastEval(async (client, context) => {
+	const shard = crowniclesClient.shard;
+	if (!shard) {
+		return;
+	}
+	shard.broadcastEval(async (client, context) => {
 		const guild = await client.guilds.fetch(context.mainServerId);
 		if (guild.shard) {
 			try {
@@ -283,9 +301,9 @@ function sendHelpDmIfNotOnCooldown(interaction: CrowniclesInteraction, lng: Lang
 }
 
 /**
- * Get the list of available commands and information about what they do
+ * Display the list of available commands and information about what they do, then let the Core count the help command for the campaign
  */
-async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
+async function getPacket(interaction: CrowniclesInteraction): Promise<CommandHelpPacketReq> {
 	const helpMessage = new CrowniclesEmbed();
 	const command = interaction.options.get(i18n.t("discordBuilder:help.options.commandName.name", { lng: LANGUAGE.ENGLISH }));
 	const askedCommand = command ? command.value as string : null;
@@ -306,7 +324,8 @@ async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
 		helpMessage.addFields([buildDmNoticeField(lng)]);
 	}
 	await interaction.reply({
-		embeds: [helpMessage]
+		embeds: [helpMessage],
+		components: [buildGuideButtonRow(lng)]
 	});
 
 	// Send help DM if the user is not in the main server (skipped when already in DM or when the command was unknown)
@@ -314,7 +333,7 @@ async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
 		sendHelpDmIfNotOnCooldown(interaction, lng);
 	}
 
-	return null;
+	return makePacket(CommandHelpPacketReq, {});
 }
 
 /**

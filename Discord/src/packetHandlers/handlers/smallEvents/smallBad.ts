@@ -5,6 +5,9 @@ import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEven
 import { StringUtils } from "../../../utils/StringUtils";
 import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
 import {
+	formatDamage, withDamageCause
+} from "../../../utils/AlterationDisplayUtils";
+import {
 	SmallEventBadIssue, SmallEventSmallBadPacket
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventSmallBadPacket";
 import i18n from "../../../translations/i18n";
@@ -16,7 +19,7 @@ export default class SmallBadSmallEventHandler {
 		const lng = interaction!.userLanguage;
 		const amountDisplay = packet.issue === SmallEventBadIssue.TIME
 			? i18n.formatDuration(packet.amount, lng)
-			: packet.amount;
+			: formatDamage(packet.amount, packet.extraDamage, lng);
 
 		// For TIME issue, choose translation key based on effectId
 		let translationKey = `smallEvents:smallBad.${packet.issue}.stories`;
@@ -24,12 +27,12 @@ export default class SmallBadSmallEventHandler {
 			translationKey = `smallEvents:smallBad.${packet.issue}.${packet.effectId}.stories`;
 		}
 
+		const story = getRandomSmallEventIntro(lng) + StringUtils.getRandomTranslation(translationKey, lng, { amount: amountDisplay });
 		await interaction?.editReply({
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"smallBad",
-					getRandomSmallEventIntro(lng)
-					+ StringUtils.getRandomTranslation(translationKey, lng, { amount: amountDisplay }),
+					withDamageCause(story, packet.extraDamage, lng),
 					interaction.user,
 					lng
 				)

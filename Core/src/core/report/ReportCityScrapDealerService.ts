@@ -29,7 +29,9 @@ import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { MainItemDetails } from "../../../../Lib/src/types/MainItemDetails";
 import { getItemValue } from "../utils/ItemUtils";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import { BlessingManager } from "../blessings/BlessingManager";
+import {
+	MoneyReward, quoteMoneyReward
+} from "../blessings/MoneyReward";
 import { crowniclesInstance } from "../../app";
 import { getBlacksmithItemData } from "./ReportBlacksmithService";
 
@@ -153,8 +155,8 @@ export function getScrapDealerMaterials(item: MainItem, itemLevel: number): Mate
 }
 
 /** Coins given back on top of the materials, based on the item sell price, blessing included. */
-export function getScrapDealerMoney(item: MainItem): number {
-	return BlessingManager.getInstance().applyMoneyBlessing(Math.round(getItemValue(item) * ScrapDealerConstants.MONEY_VALUE_RATIO));
+export function getScrapDealerMoney(item: MainItem): MoneyReward {
+	return quoteMoneyReward(Math.round(getItemValue(item) * ScrapDealerConstants.MONEY_VALUE_RATIO));
 }
 
 /** An enchanted equipment must be disenchanted (enchanter) or have its enchantment moved away (blacksmith) first, so its enchantment is never silently destroyed. */
@@ -177,13 +179,17 @@ function buildRecyclableItem(inventorySlot: InventorySlot, player: Player): Scra
 		return null;
 	}
 
+	const {
+		money, ...bonus
+	} = getScrapDealerMoney(itemData);
 	return {
 		slot: inventorySlot.slot,
 		category: inventorySlot.itemCategory,
 		itemId: inventorySlot.itemId,
 		details: inventorySlot.itemWithDetails(player) as MainItemDetails,
 		recoveredMaterials,
-		recoveredMoney: getScrapDealerMoney(itemData)
+		recoveredMoney: money,
+		...bonus
 	};
 }
 
@@ -232,21 +238,20 @@ function logRecycle(player: Locked<Player>, reaction: ReactionCollectorScrapDeal
 
 async function grantRecycleRewardsUnderLock(params: {
 	player: Locked<Player>;
-	item: MainItem;
+	offer: ScrapDealerItem;
 	materialLoot: MaterialQuantity[];
 	response: CrowniclesPacket[];
 }): Promise<void> {
 	const {
-		player, item, materialLoot, response
+		player, offer, materialLoot, response
 	} = params;
 
 	await applyMaterialLoot(player.id, materialLoot);
 	await updateCollectMaterialsMission(player, response, materialLoot);
 
-	const moneyGained = getScrapDealerMoney(item);
 	await player.addMoney({
 		response,
-		amount: moneyGained,
+		amount: offer.recoveredMoney,
 		reason: NumberChangeReason.SCRAP_DEALER_RECYCLE,
 		ignoreBlessing: true
 	});
@@ -254,13 +259,15 @@ async function grantRecycleRewardsUnderLock(params: {
 
 	response.push(makePacket(CommandReportScrapDealerRecycleRes, {
 		materialLoot,
-		moneyGained
+		moneyGained: offer.recoveredMoney,
+		...offer.moneyBlessingBonus ? { moneyBlessingBonus: offer.moneyBlessingBonus } : {}
 	}));
 }
 
 async function applyScrapDealerRecycleUnderLock(
 	player: Locked<Player>,
 	reaction: ReactionCollectorScrapDealerRecycleReaction,
+	offer: ScrapDealerItem,
 	response: CrowniclesPacket[]
 ): Promise<void> {
 	const slotFilter: RecycleSlotFilter = {
@@ -290,7 +297,7 @@ async function applyScrapDealerRecycleUnderLock(
 
 	await grantRecycleRewardsUnderLock({
 		player,
-		item: itemData,
+		offer,
 		materialLoot,
 		response
 	});
@@ -303,10 +310,11 @@ export async function handleScrapDealerRecycleReaction(
 	data: ReactionCollectorCityData,
 	response: CrowniclesPacket[]
 ): Promise<void> {
-	if (!findListedItem(data, reaction)) {
+	const offer = findListedItem(data, reaction);
+	if (!offer) {
 		CrowniclesLogger.error(`Player ${player.keycloakId} tried to recycle an item that is not listed by the scrap dealer.`);
 		return;
 	}
 
-	await withLockedPlayerAndMissions(player.id, lockedPlayer => applyScrapDealerRecycleUnderLock(lockedPlayer, reaction, response));
+	await withLockedPlayerAndMissions(player.id, lockedPlayer => applyScrapDealerRecycleUnderLock(lockedPlayer, reaction, offer, response));
 }

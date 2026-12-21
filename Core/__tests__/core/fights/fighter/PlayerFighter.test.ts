@@ -60,6 +60,7 @@ import { missionInterface as finishWithAttack } from "../../../../src/core/missi
 import { FightActionController } from "../../../../src/core/fights/actions/FightActionController";
 import { PVEConstants } from "../../../../../Lib/src/constants/PVEConstants";
 import { required } from "../FightTestData";
+import { Effect } from "../../../../../Lib/src/types/Effect";
 
 function buildPlayer(level = 20): Player {
 	return {
@@ -78,7 +79,10 @@ function buildPlayer(level = 20): Player {
 		}),
 		getBaseBreath: vi.fn().mockReturnValue(2),
 		getMaxBreath: vi.fn().mockReturnValue(6),
-		getBreathRegen: vi.fn().mockReturnValue(2)
+		getBreathRegen: vi.fn().mockReturnValue(2),
+		getAffection: vi.fn().mockReturnValue(null),
+		getAffectionInheritance: vi.fn().mockReturnValue([]),
+		affectionRemainingTime: vi.fn().mockReturnValue(0)
 	} as unknown as Player;
 }
 
@@ -128,6 +132,20 @@ describe("PlayerFighter without consequences", () => {
 		await fighter.loadStats();
 
 		expect(fighter.getEnergy()).toBe(120);
+	});
+
+	it("ignores the affection of the player, which counts in its regular fights", async () => {
+		const player = buildPlayer();
+		vi.mocked(player.getAffection).mockReturnValue(Effect.DRUNK);
+		const friendly = new PlayerFighter(player, playerClass, { withoutConsequences: true });
+		const regular = new PlayerFighter(player, playerClass);
+
+		await friendly.loadStats();
+		await regular.loadStats();
+
+		expect([friendly.getAffection(), friendly.getAttack()]).toEqual([null, 10]);
+		expect(regular.getAffection()?.affectionId).toBe(Effect.DRUNK.id);
+		expect([regular.getAttack(), regular.getDefense()]).toEqual([11, 7]);
 	});
 });
 

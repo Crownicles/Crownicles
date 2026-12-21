@@ -8,6 +8,8 @@ import { MissionsController } from '../../../src/core/missions/MissionsControlle
 import { BlockingUtils } from '../../../src/core/utils/BlockingUtils';
 import { crowniclesInstance } from '../../../src/app';
 import { ItemCategory, ItemNature, ItemRarity } from '../../../../Lib/src/constants/ItemConstants';
+import { InventoryConstants } from '../../../../Lib/src/constants/InventoryConstants';
+import { splitInventorySlots } from '../../../src/core/utils/ItemSlotUtils';
 import { BlockingConstants } from '../../../../Lib/src/constants/BlockingConstants';
 import { CrowniclesPacket, PacketContext } from '../../../../Lib/src/packets/CrowniclesPacket';
 import { ItemFoundPacket } from '../../../../Lib/src/packets/events/ItemFoundPacket';
@@ -71,6 +73,10 @@ function drinkReactionOffered(): boolean {
 }
 
 // Mock all external dependencies
+vi.mock('../../../src/core/alterations/PlayerAlterations', () => ({
+	runUnderAlterationsLock: (player: Player, apply: (locked: Player) => Promise<void>) => apply(player),
+	easeAffectionUnderLock: vi.fn()
+}));
 vi.mock('../../../src/core/database/game/models/InventorySlot');
 vi.mock('../../../src/core/database/game/models/InventoryInfo');
 vi.mock('../../../src/core/database/game/models/Home', () => ({
@@ -143,6 +149,7 @@ vi.mock('../../../src/data/Potion', () => ({
 		nature = 1;
 		power = 50;
 		isFightPotion() { return false; }
+		isRemedy() { return false; }
 	},
 	PotionDataController: {
 		instance: {
@@ -827,7 +834,7 @@ describe('ItemUtils - giveItemToPlayer', () => {
 
 		beforeEach(() => {
 			mockPlayer.giveItem.mockResolvedValue(false);
-			mockPlayer.addHealth = vi.fn();
+			mockPlayer.addHealth = vi.fn().mockResolvedValue({ applied: 40 });
 		});
 
 		/**
@@ -1273,8 +1280,25 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			// Assert - Should NOT allow drinking (ReactionCollectorItemAccept with canDrink = false)
 			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
 			expect(drinkReactionOffered()).toBe(false);
-			// The constructor should have been called with canDrink = false
-			// This ensures the "drink" option is not available in the reaction collector
+			expect(mockResponse[0]).toMatchObject({ data: { itemWithDetails: { id: mockTimePotion.id } } });
+		});
+
+		it('does not offer the occupied remedy pocket for replacement', async () => {
+			mockInventoryInfo.slotLimitForCategory.mockReturnValue(2);
+			mockInventorySlots.push({
+				...mockInventorySlots[0], slot: 1, isEquipped: () => false
+			});
+			mockInventorySlots.push({
+				...mockInventorySlots[0], slot: InventoryConstants.REMEDY_POCKET, itemId: 98,
+				isEquipped: () => false
+			});
+			vi.mocked(InventorySlots.getOfPlayer).mockImplementation((_id, includePocket) =>
+				Promise.resolve(includePocket ? mockInventorySlots : splitInventorySlots(mockInventorySlots).standardSlots));
+			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, mockTimePotion);
+			expect(capturedCollectorPacket?.reactions
+				.filter(reaction => reaction.type === ReactionCollectorItemChoiceItemReaction.name)
+				.map(reaction => reaction.data.slot)).toEqual([0, 1]);
+			expect(drinkReactionOffered()).toBe(true);
 		});
 
 		it('should allow drinking TIME_SPEEDUP potions when canDrinkImmediately is true', async () => {
@@ -1332,6 +1356,31 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, fightPotion, { resaleMultiplier: 1, canDrinkImmediately: false });
 
 			// Assert - Fight potions cannot be drunk immediately anyway
+			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
+			expect(drinkReactionOffered()).toBe(false);
+			expect(mockResponse[0]).toEqual(expect.objectContaining({
+				data: { itemWithDetails: expect.objectContaining({ id: fightPotion.id }) }
+			}));
+		});
+
+		it('should NOT offer to drink a remedy right away, /drink checks the affection it cures', async () => {
+			const remedy = {
+				id: 204,
+				rarity: ItemRarity.EPIC,
+				nature: ItemNature.REMEDY,
+				power: 0,
+				categoryName: 'potions',
+				slot: 0,
+				getCategory: vi.fn().mockReturnValue(ItemCategory.POTION),
+				getItemAddedValue: vi.fn().mockReturnValue(0),
+				isFightPotion: vi.fn().mockReturnValue(false),
+				isRemedy: vi.fn().mockReturnValue(true),
+				getDisplayPacket: vi.fn().mockReturnValue({ id: 204, name: 'Remedy' })
+			};
+			Object.setPrototypeOf(remedy, Potion.prototype);
+
+			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, remedy);
+
 			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
 			expect(drinkReactionOffered()).toBe(false);
 		});

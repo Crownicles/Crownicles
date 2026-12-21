@@ -25,6 +25,7 @@ import {
 import { getDayNumber } from "../../../../Lib/src/utils/TimeUtils";
 import { frac } from "../../../../Lib/src/utils/MathUtils";
 import { withLockedEntitiesSafe } from "./withLockedEntitiesSafe";
+import { creditMoneyUnderLock } from "../blessings/MoneyReward";
 
 export function calculateGemsToMoneyRatio(dayOffset = 0): number {
 	return Constants.MISSION_SHOP.BASE_RATIO
@@ -45,29 +46,31 @@ export function getMoneyShopItem(): ShopItem {
 			 * Lock the player so `addMoney` + `save` are atomic against
 			 * concurrent gem-shop money buys on the same account (#3760).
 			 */
-			let credited = false;
+			const reward = makePacket(CommandMissionShopMoney, { amount });
 			await PlayerMissionsInfos.getOfPlayer(playerId);
-			await withLockedEntitiesSafe(
+			const credited = await withLockedEntitiesSafe(
 				[Player.lockKey(playerId), PlayerMissionsInfo.lockKey(playerId)] as const,
 				`getMoneyShopItem(player=${playerId})`,
 				async ([lockedPlayer]) => {
-					await lockedPlayer.addMoney({
+					const {
+						money, ...bonus
+					} = await creditMoneyUnderLock(lockedPlayer, {
 						amount,
 						response,
 						reason: NumberChangeReason.MISSION_SHOP
+					});
+					Object.assign(reward, {
+						amount: money, ...bonus
 					});
 					await lockedPlayer.save();
 					if (amount < Constants.MISSION_SHOP.KINGS_MONEY_VALUE_THRESHOLD_MISSION) {
 						await MissionsController.update(lockedPlayer, response, { missionId: "kingsMoneyValue" });
 					}
-					credited = true;
 				}
 			);
 
 			if (credited) {
-				response.push(makePacket(CommandMissionShopMoney, {
-					amount
-				}));
+				response.push(reward);
 			}
 			return credited;
 		}

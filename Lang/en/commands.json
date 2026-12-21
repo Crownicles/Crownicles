@@ -605,8 +605,6 @@
         "description": "This command allows you to get an invitation link to join the support server!"
       }
     },
-    "forMoreHelp": "{emote:messages.item} For more help: ",
-    "forMoreHelpValue": "You can visit the bot's [wiki](https://guide.crownicles.com/)!",
     "dmNoticeTitle": "{emote:other.incoming} Play Crownicles",
     "dmNoticeValue": "Crownicles is played exclusively on Discord servers. To use the commands above, join a server where the bot is present or the game's official server: {{inviteLink}}",
     "guildCommands": "{emote:guild.icon} Guild:",
@@ -626,6 +624,10 @@
     "title": "{emote:other.advice} Ideas"
   },
   "inventory": {
+    "remedyPocket": "{emote:itemNatures.8} Pocket for remedies only",
+    "emptyRemedyPocket": "Empty",
+    "pendingDoses": "Free doses waiting: **{{amount}}**. Make room and use {command:drink} to collect them.",
+    "firstDose": "Each new remedy recipe comes with a free first dose. If your bag is full, use {command:drink} once you have room to collect it.",
     "armors_one": "Armor/Shield ({{count}}/{{max}}):",
     "armors_other": "Armors/Shields ({{count}}/{{max}}):",
     "emptySlot": "{emote:inventory.empty} **Empty slot**",
@@ -667,8 +669,8 @@
     "randomItemTitle": "{{pseudo}}, you found something!",
     "randomItemAcceptTitle": "You already have a piece of equipment, would you like to sell it?",
     "randomItemAcceptTitlePotion": "You already have a potion. Do you want to replace your current potion with the one you found?",
-    "randomItemFooterPotion": "Use {emote:collectors.accept} to keep the found potion and replace your current one, {emote:items.drinkPotion} to consume the found potion, {emote:collectors.refuse} to discard the found potion.",
-    "randomItemFooterPotionChoice": "Use a number to replace a potion with the found potion, {emote:items.drinkPotion} to consume the found potion, {emote:collectors.refuse} to discard the found potion.",
+    "randomItemFooterPotion": "{emote:collectors.accept} Replace your current potion · {emote:items.drinkPotion} Drink the new one · {emote:collectors.refuse} Discard the new one",
+    "randomItemFooterPotionChoice": "Choose the number of the potion to replace · {emote:items.drinkPotion} Drink the new one · {emote:collectors.refuse} Discard the new one",
     "acceptedTitle": "{{pseudo}}, you have received an item!",
     "chooseItemToReplaceTitle": "Choose an item to replace"
   },
@@ -809,7 +811,31 @@
     "rarityTemplate": "$t(items:rarities.{{rarity}}) | {{percentageOrDescription}}",
     "title": "{emote:commands.rarity} Equipment rarity"
   },
+  "doctor": {
+    "title": "Doctor",
+    "healthOnly": "You are missing **{{missing}}** {emote:unitValues.health}.",
+    "seeCare": "View treatments",
+    "preview": "Health: **{{current}} → {{max}}** {emote:unitValues.health} (+{{gain}}). Instant treatment, no wait between visits.",
+    "cure": "Full cure: **{{affection}}**.",
+    "confirm": "Pay",
+    "frozen": "Settle your debt at the notary's office before seeing the doctor.",
+    "result": "The doctor restores you to full health (**{{health}}** {emote:unitValues.health}) for **{{price, number}}** {emote:unitValues.money}.",
+    "cured": "Affliction cured: **{{affection}}**."
+  },
   "report": {
+    "setOffButton": "Set out: {{health}} {emote:unitValues.lostHealth}",
+    "affectionTimeLeft": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Ends {{time}}",
+    "affectionUntilEvent": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** until the next event ends",
+    "affectionUntilDestination": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** until the next destination is chosen",
+    "healthAlert": {
+      "lowHealthTitle": "{emote:unitValues.lostHealth} Your health is low"
+    },
+    "debt": {
+      "title": "Debt at the notary's office",
+      "nowRepayable": "You now have enough coins to repay the notary.",
+      "description": "{emote:unitValues.lostMoney} Your debt of **{{debt, number}}** {emote:unitValues.money} freezes your money. You need **{{missing, number}}** {emote:unitValues.money} more to settle it with the notary in the next city.",
+      "enough": "{emote:unitValues.lostMoney} You have enough to settle your debt of **{{debt, number}}** {emote:unitValues.money} with the notary in the next city and unfreeze your money."
+    },
     "adviceTitle": "Advice:",
     "chooseDestinationIndications": "Choose a destination for your trip. The areas listed are the ones your pet can explore there on an expedition:",
     "choseMapMinutes_one": "You have decided to head for {{mapPrefix}} {{mapType}} {{mapEmote}} **{{mapName}}**. This journey will take approximately **{{timeDisplay}}**.",
@@ -857,15 +883,41 @@
     "remainingEnergyTitle": "Remaining energy:",
     "startPoint": "Start point:",
     "timeLost": "** | {emote:clocks.10} Time wasted: **{{timeLost}}",
+    "petLove": "** | {emote:unitValues.petLove} Bond with your pet: **strengthened",
+    "petLoveLost": "** | {emote:unitValues.lostPetLove} Bond with your pet: **weakened",
+    "karmaUp": "** | {emote:unitValues.karma} Karma: **improved",
+    "karmaDown": "** | {emote:unitValues.karma} Karma: **worsened",
+    "materialWon": "** | {emote:materials.{{materialId}}} Material obtained: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
+    "materialLost": "** | {emote:materials.{{materialId}}} Material used: **$t(models:materials.{{materialId}}) x{{quantity, number}}",
     "travelPathTitle": "Current travel:",
+    "status": {
+      "paused": "Journey resumes: {{time}}",
+      "extended": "Duration extended: {{state}}",
+      "changed": "{{pseudo}}, your condition has changed",
+      "healingRestored": "Your healing is back to full strength.",
+      "decision": "{emote:collectors.warning} {{effect}}",
+      "destination": "If there is a choice of route, chance will decide for you.",
+      "fight": "If a fight breaks out: {{effect}}",
+      "flee": "If a fight breaks out, you will flee without fighting."
+    },
     "travellingDescription": "Everything is going well since your last adventure {{smallEventEmoji}}. Next stop scheduled {{time}}.",
     "travellingDescriptionEndTravel": "Everything is going well for you. You will reach your destination shortly.",
     "travellingDescriptionWithoutSmallEvent": "Everything is going well for you. Next stop scheduled {{time}}.",
     "travellingTitle": "You are currently traveling!",
     "city": {
+      "heal": {
+        "label": "Seek treatment",
+        "description": "Remedies, the doctor and treatments available in town.",
+        "button": "View remedies",
+        "title": "{{pseudo}}, the doctor examines you",
+        "actions": "Treatment in town",
+        "freeBed": "Your bed",
+        "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
+        "availableAt": "Available {{time}}"
+      },
       "placeholder": "Choose something to do",
-      "title": "{{pseudo}}, you are in town!",
-      "description": "{emote:commands.report} You have joined **{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name)**.\n\nThe cobblestone streets come alive around you: merchants, adventurers, and artisans go about their business. Many services are available to you, but the road waits for no one.",
+      "title": "{emote:mapTypes.{{mapTypeId}}} $t(models:map_locations.{{mapLocationId}}.name) · {{pseudo}}",
+      "description": "{emote:unitValues.health} Health **{{health, number}}** / {{maxHealth, number}} · {emote:unitValues.energy} Energy **{{energy, number}}** / {{maxEnergy, number}}",
       "minimumStayScore_one": "{emote:unitValues.score} Your stay in the city will earn you at least **{{count, number}}** points when you leave.",
       "minimumStayScore_other": "{emote:unitValues.score} Your stay in the city will earn you at least **{{count, number}}** points when you leave.",
       "buttons": {
@@ -880,19 +932,18 @@
         "disenchant": "Disenchant",
         "transfer": "Transfer",
         "choose": "Choose",
-        "goHome": "Go home",
-        "goToApartment": "Enter the accommodation",
+        "goHome": "Home",
+        "goToApartment": "Lodging",
         "seeNotary": "View",
         "enterForge": "Enter the forge",
         "meetScrapDealer": "Meet Gorim",
         "recycle": "Recycle",
         "talkToEnchanter": "Talk to him",
-        "browseShop": "Review the state",
         "sitDown": "Take a seat",
         "visitDomain": "Visit domain",
         "seeGuildNotary": "View Notary",
         "visitFoodShop": "Supplies",
-        "backToCity": "Return to City"
+        "backToCity": "Back to services"
       },
       "confirmation": {
         "title": "{{pseudo}}, confirmation",
@@ -901,27 +952,25 @@
       "stayTitle": "{{pseudo}}, you are in the city",
       "stayDescription": "Use the {command:report} command to take advantage of the services available in town or continue your adventure.",
       "stayInCityChoice": "{emote:mapTypes.ci} Enter City",
-      "shopEmptyDescription": "No services available at the moment.",
+      "shopLine": "{{emote}} **{{label}}** · {{description}}",
+      "shopEmptyDescription": "Currently unavailable.",
       "equipmentChangedTitle": "{{pseudo}}, the equipment has changed!",
       "equipmentChangedDescription": "The selected item is no longer in that inventory slot: it has been moved since the menu was opened. Nothing has been spent, and the menu has been updated to reflect your current inventory.",
       "offerChanged": "This offer is no longer valid: the situation has changed since the menu was opened. Nothing has been spent.",
-      "exitInn": "Exit Hostel",
       "reactions": {
         "exit": {
           "label": "Exit City",
           "description": "Exit the city to continue your adventure."
         },
         "inn": {
-          "label": "Go to Hostel $t(commands:report.city.inns.names.{{innId}})",
-          "description": "An enchanting smell and laughter escaped from the establishment, the ideal place to regain strength."
+          "description": "Meals restore energy, rooms restore health."
         },
         "stay": {
-          "label": "Stay in City",
-          "description": "Stay in the city and enjoy the services available."
+          "label": "Close menu"
         },
         "enchanter": {
           "label": "Go to the Enchant",
-          "description": "A traveler whose hands are covered in glowing enchantments catches your eye. He claims he can enchant any weapon or piece of armor—and remove enchantments from them—without asking for anything in return."
+          "description": "Enchant an item or remove an enchantment for free."
         },
         "blacksmith": {
           "label": "Go to the Blacksmith",
@@ -930,40 +979,44 @@
       },
       "shops": {
         "royalMarket": {
-          "label": "Royal March",
-          "description": "The private store in the chapel is full of exclusive treasures, where you can exchange gems for gold and rare items. A perch glance with the registers of realm queens, and can trade a string that has escaped you against another, more at your discretion."
+          "label": "Royal Market",
+          "description": "Trade gems or swap a mission."
         },
         "generalShop": {
           "label": "General Store",
-          "description": "A colourful display of sparkling potions and unique equipment. Election changes daily."
+          "description": "See today's potion."
         },
         "stockExchange": {
-          "label": "The Stock Exchange",
-          "description": "Brokers bustle about in front of large, constantly updating price boards. There, one can purchase a prestigious badge of wealth or commission a market study predicting trends in royal finances and plant prices."
+          "label": "Stock Exchange",
+          "description": "Check the market forecast."
         },
         "tanner": {
-          "label": "The Tanker",
-          "description": "The smell of fresh leather floats in the air. This craftsman crafts bags that enlarge your inventory."
+          "label": "Tanner",
+          "description": "Expand your inventory."
         },
         "herbalist": {
-          "label": "The Herbalist",
-          "description": "The fragrance is topped with carefully grown herbs and the selection is renewed every week."
+          "label": "Herbalist",
+          "description": "Buy this week's plants."
         },
         "lumberjack": {
-          "label": "The Butcheron",
-          "description": "A colossus carved like a shirt stacks at its tip in front of its summer. Its wood is known to feed the furnaces."
+          "label": "Lumberjack",
+          "description": "Buy wood for the stove."
         },
         "veterinarian": {
-          "label": "The Veterinary",
-          "description": "An attentive practitioner examines pets and can give them back some affection if they lack them."
+          "label": "Veterinarian",
+          "description": "Get a checkup for your pet."
         },
         "materialMerchant": {
-          "label": "The sailing merchant",
-          "description": "A negociant baroudeur etale of the sailing crates in the four corners of the kingdom. Its lots are varied, but the content remains a surprise."
+          "label": "Materials Merchant",
+          "description": "Buy a mystery bundle."
         },
         "missionManager": {
           "label": "Queen's Mayor",
           "description": "A scholar with a piercing gaze leafing through heavy leather-bound ledgers. He knows every quest in progress in the realm and can offer to trade one that eludes you for another more to your taste."
+        },
+        "apothecary": {
+          "label": "Apothecary",
+          "description": "Buy ready-made remedies."
         }
       },
       "inns": {
@@ -1034,7 +1087,12 @@
         "embedTitle": "{{pseudo}}, you are at the hostel!",
         "eatMealTitle": "{{pseudo}}, you are eating at the hostel!",
         "eatMealDescription": "{emote:city.inn} You eat the dish that served you with a call! This makes you **{{energy}}** {emote:unitValues.energy}. Don't forget to pay **{{price}}** {emote:unitValues.lostMoney}.",
-        "eatMealCooldown": "You are still digging the last meal you have taken at the hostel and you are not really hungry at the moment. You can eat <t:{{nextAvailableAt}}:R> again."
+        "eatMealCooldown": "You are still digging the last meal you have taken at the hostel and you are not really hungry at the moment. You can eat <t:{{nextAvailableAt}}:R> again.",
+        "roomCatchUpDescription": "Sleep: {{time}}, no immediate healing | Price: {{price}} {emote:unitValues.money}",
+        "benefit": {
+          "bed": "{emote:alterationRemedies.bed} **All rooms** · {{header}}",
+          "meal": "{emote:alterationRemedies.meal} **All meals** · {{header}}"
+        }
       },
       "enchanter": {
         "title": "{{pseudo}}, you meet the enchanter",
@@ -1085,14 +1143,13 @@
       },
       "blacksmith": {
         "menuLabel": "Go to the Blacksmith",
-        "menuDescription": "The steady sound of the anvil echoes from the blacksmith's shop. The blacksmith can enhance your equipment or transfer enchantments from one piece to another.",
+        "menuDescription": "Upgrade your equipment or transfer an enchantment.",
         "placeholder": "Choose a service",
         "title": "{{pseudo}}, you meet the Blacksmith",
         "upgradeLabel": "Upgrade Equipment",
         "upgradeDescription": "Increase the level of your weapons and armour against money and sailors.",
         "enchantmentTransferLabel": "Transfer an Enchantment",
         "enchantmentTransferDescription": "Remove the enchantment from a piece of equipment and apply it to another piece of equipment of the same type.",
-        "backToCity": "Leaving the Forge",
         "descriptionBoth": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith, a colossus whose arms bear the marks of years of hard labor, looks up from his anvil and greets you with a nod. He can reinforce your equipment or remove an enchantment to apply it to another piece of equipment.",
         "descriptionUpgradeOnly": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith, a colossus whose arms bear the marks of years of hard labor, examines your equipment with an expert eye. His services don’t come cheap, but the quality of his work speaks for itself.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith notices the magical glow emanating from your enchanted gear. He knows how to remove an enchantment without breaking it, then seal it onto another piece of gear of the same type.",
@@ -1133,16 +1190,14 @@
         "confirmDescription": "{emote:city.services.scrapDealer} Gorim the Ironbreaker places the equipment on his workbench. This dismantling is permanent: the equipment will be destroyed, and only the listed materials will be recovered.\n\n{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Coins recovered: **{{money, number}}**",
         "confirmRecycle": "Confirm disassembly",
         "backToItems": "Back to Equipment",
-        "backToCity": "Leave the workshop",
         "recycleTitle": "{{pseudo}}, recycling success!",
         "recycleSuccess": "{emote:city.services.scrapDealer} Gorim the Ironbreaker methodically dismantles the equipment. The recovered materials are added to your stockpile, and he buys the scraps from you for **{{money, number}}** {emote:unitValues.money}.\n\n{{materialLoot}}"
       },
       "royalBlacksmith": {
         "menuLabel": "Encounter the Royal Blacksmith",
-        "menuDescription": "An imposing silhouette works a brutal meteor beneath the banners of the hat. It is whispered that it is the only one to know how to forge pieces of level 5.",
+        "menuDescription": "Forge level 5 equipment.",
         "enterButton": "Approach the Royal Blacksmith",
         "title": "{{pseudo}}, facing the royal blacksmith",
-        "backToCity": "Return to the chapel",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} The royal blacksmith barely glances at you, sizes up your level {{playerLevel}} appearance, and goes back to his work. His craft is reserved only for adventurers who have reached **level 100**: come back when you’re worthy of his forge.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} The royal blacksmith weighs your gear, raises an eyebrow, and sets it back down. Unless you bring him an item that’s already at **level 4**, there’s nothing he can do for you: come back after you’ve upgraded a piece of gear to its standard maximum level.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} The royal blacksmith examines your arsenal and nods respectfully. Each of your items is already at **level 5**: he has nothing more to offer you except his congratulations.",
@@ -1168,7 +1223,7 @@
       },
       "bossArchivist": {
         "serviceTitle": "Consult the Islands' Archivist",
-        "serviceDescription": "Beneath the castle's vaulted ceilings, an archivist compiles the tales of adventurers who have defeated the most fearsome creatures of the mysterious islands.",
+        "serviceDescription": "View island boss fight records.",
         "visit": "View the archives",
         "title": "{{pseudo}}, island archives",
         "introduction": "{emote:city.services.bossArchivist} Tall bookshelves hold records of the battles fought against the rulers of the islands. The archivist can look up your greatest feats or compare the champions of each class at the highest tier.",
@@ -1201,17 +1256,24 @@
         }
       },
       "homes": {
+        "notaryDebt": {
+          "visitButtonLabel": "Visit the notary",
+          "sectionTitle": "{emote:city.apartmentNotary.repayDebt} The notary opens the debt ledger at your name.",
+          "shortcut": "You owe **{{debt, number}}** {emote:unitValues.money}. Purchases are blocked until the debt is paid in full. Partial payments are accepted.",
+          "description": "Payment: **{{amount, number}}** {emote:unitValues.money} out of **{{money, number}}** {emote:unitValues.money} on hand.\nDebt: **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nYour money stays frozen until you repay in full.",
+          "noMoney": "You have no coins. You still owe **{{remaining, number}}** {emote:unitValues.money} before your money is unfrozen.",
+          "repayButtonLabel": "Repay",
+          "settleButtonLabel": "Settle"
+        },
         "goToOwnedHome": "Go to your home",
-        "goToOwnedHomeDescription": "A haven of peace awaits you behind this door, with all the necessary comfort to prepare your next adventures.",
+        "goToOwnedHomeDescription": "Return to your level {{level}} home.",
         "goToOwnedApartment": "Visit your home",
-        "goToOwnedApartmentDescription": "Your rented home is located on the ground in this city. You can sleep, keep your belongings there and prepare a meal, as if you were at home.",
+        "goToOwnedApartmentDescription": "Enjoy the comforts of home in this town.",
         "homeTitle": "{{pseudo}}, welcome to your home!",
         "homeIntroduction": "{emote:city.home.1} You enter your home. The calm and quiet of this place soothes you.",
         "apartmentTitle": "{{pseudo}}, you are entering your home",
         "apartmentIntroduction": "{emote:city.home.1} You push the door of your home. The place is modest, but it feels like home: a cozy bed awaits you, and a courier sends your belongings from your home.",
         "homePlaceholder": "Choose an action",
-        "leaveHome": "Leave your home",
-        "leaveApartment": "Leave home",
         "manageHome": "Go to Notary",
         "manageHomeDescriptionNew": "Go to the notary to buy a house.",
         "manageHomeDescriptionUpgrade": "Visit the notary to improve your home.",
@@ -1268,14 +1330,12 @@
         "upgradeItemMaxLevelDescription": "This equipment can no longer be improved at home. Go to a blacksmith for further improvements!",
         "notEnoughMoney": "You don't have enough money for this transaction!",
         "refuseAndLeaveNotary": "Deny and leave the notary's office",
-        "leaveNotary": "Leave Notary Office",
         "featurePlaceholder": "Choose a feature of your home",
         "backToHome": "Return home",
         "upgradeStation": {
           "menuLabel": "Equipment Bench",
           "menuDescription": "Improve your weapons and armor",
           "buttonLabel": "Forging",
-          "available": "{emote:city.homeUpgrades.upgradeEquipment} Your equipment bench allows you to upgrade your weapons and armour.",
           "title": "{{pseudo}}, equipment facility",
           "itemDetails": "{{itemDisplay}}\n\n**Upgrade:** Level {{currentLevel}} -> Level {{nextLevel}}\n\n**Required materials:**\n{{materials}}",
           "confirmUpgrade": "Improve",
@@ -1293,17 +1353,16 @@
           "menuLabel": "Relax in your bed",
           "menuDescription": "Recover {{health}} {emote:unitValues.health} for free",
           "buttonLabel": "Rest",
-          "available": "{emote:city.homeUpgrades.bed} Your bed allows you to recover **{{health}}** {emote:unitValues.health} for free.",
           "restTitle": "{{pseudo}}, you are resting!",
           "restDescription": "{emote:city.homeUpgrades.bed} You lie down in your bed and close your eyes for a few moments. This little rest makes you look great! You start **{{health}}** {emote:unitValues.health}.",
           "alreadyFull": "You are in full shape! Your bed will only be useful when you need to rest.",
-          "cooldown": "You have already used a bed today and aren't really sleepy at the moment. Come back to rest <t:{{nextAvailableAt}}:R>."
+          "cooldown": "You have already used a bed today and aren't really sleepy at the moment. Come back to rest <t:{{nextAvailableAt}}:R>.",
+          "catchUpMenuDescription": "Catch up on {{time}} of sleep without immediate healing."
         },
         "chest": {
           "menuLabel": "Storage Chest",
           "menuDescription": "Store your spare parts",
           "buttonLabel": "Open",
-          "available": "{emote:city.homeUpgrades.chest} Your vault allows you to store spare items.",
           "title": "{{pseudo}}, Storage Chest",
           "placeholder": "Choose a category",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} Your vault contains some items. Select a category to view its contents or store new items.",
@@ -1334,7 +1393,6 @@
           "menuLabel": "Garden",
           "menuDescription": "{{ready}}/{{total}} plants collected",
           "buttonLabel": "Garden",
-          "available": "{emote:city.homeUpgrades.garden} Your garden allows you to grow plants.",
           "title": "{{pseudo}}, Garden",
           "placeholder": "Manage your garden",
           "description": "{emote:city.homeUpgrades.garden} Here is the state of your garden:",
@@ -1381,7 +1439,6 @@
           "menuLabel": "Kitchen",
           "menuDescription": "Furnace — Level {{level}} ({{grade}})",
           "buttonLabel": "Cooking",
-          "available": "{emote:city.homeUpgrades.cooking} You have access to a furnace to prepare potions and pet food.",
           "title": "{{pseudo}}, Kitchen",
           "placeholder": "Freeze your Furnace",
           "description_one": "{emote:city.homeUpgrades.cooking} Your furnace has **{{count}} slot** of cooking.\nLight it up to see available recipes.",
@@ -1468,7 +1525,7 @@
       },
       "guildDomain": {
         "label": "Guild Domain",
-        "description": "**{{guildName}}** banners float over the grounds walls. The activity is in full swing.",
+        "description": "Visit the **{{guildName}}** guild domain.",
         "notaryLabel": "Guild Notary",
         "notaryDescription": "A dark toge clerk beckons you from his study. He manages guild domain titles.",
         "menuTitle": "{{pseudo}}, {{guildName}} domain",
@@ -1494,7 +1551,6 @@
           "pantry": "Warehouse",
           "trainingGround": "Measurement"
         },
-        "leaveDomain": "Leave domain",
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} The notary carefully reviews your guild records and nods it with satisfaction. It informs you that the city currently offers the free installation of guild domains to encourage development of the area. It leaves you the time to reflect and awaits your decision.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} The notary carefully examines your guild's records and reviews the treasury's finances. After thoroughly analyzing your situation, he informs you that relocating the domain to this city will cost **{{cost}} {emote:unitValues.money}** from the guild treasury. He gives you time to consider your decision.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} This validation will install the guild domain in this city. The installation is free of charge for this operation.",
@@ -1582,9 +1638,9 @@
         "label": "Guild Supply",
         "description": "Buy food for pets of **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, {{guildName}} supplies",
-        "menuDescription": "{emote:city.guildDomain.shop} A merchant offers pet food, equal to your guild's treasure.\n\n{emote:unitValues. oney} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasure** : {{treasury, number}} {emote:unitValues.money}",
-        "leaveShop": "Exit Merchant"
-      }
+        "menuDescription": "{emote:city.guildDomain.shop} A merchant offers pet food, equal to your guild's treasure.\n\n{emote:unitValues. oney} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasure** : {{treasury, number}} {emote:unitValues.money}"
+      },
+      "frozen": "Settle your debt at the notary’s office to spend your coins."
     },
     "tokenMerchantButton": "Buy tokens",
     "useTokensButton": "Forward",
@@ -1961,10 +2017,11 @@
       },
       "lovePointsValue": {
         "name": "{emote:shopItems.lovePointsValue} Court veterinarian",
-        "info": "Get detailed information about your pet.",
+        "info": "You receive a detailed report on your pet. If it has fewer than **{{careThreshold}} love points**, it also regains some.",
         "giveTitle": "{{pseudo}}, purchase successful!",
-        "giveDesc": "After thoroughly examining your pet and assessing its health, the veterinarian gives you their report:\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Love Score**: {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Diet**: {{diet}}\n{emote:petInformation.force} **Strength**: {{force, number}}\n{emote:petInformation.speed} **Speed**: {{speed, number}}\n{emote:petInformation.feedDelay} **Time between meals**: {{feedDelay}}\n{emote:petInformation.nextFeed} **Next hunger**: {{nextFeed}}\n{emote:petInformation.age} **Age**: {{commentOnPetAge}}\n\n{emote:petInformation.fightEffect} **Combat Effect**: {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
+        "giveDesc": "After thoroughly examining your pet and assessing its health, the veterinarian gives you their report:\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Love Score**: {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Diet**: {{diet}}\n{emote:petInformation.force} **Strength**: {{force, number}}\n{emote:petInformation.speed} **Speed**: {{speed, number}}\n{emote:petInformation.feedDelay} **Time between meals**: {{feedDelay}}\n{emote:petInformation.nextFeed} **Next hunger**: {{nextFeed}}\n{emote:petInformation.age} **Age**: {{commentOnPetAge}}{{abilitiesSection}}\n\n{emote:petInformation.fightEffect} **Combat Effect**: {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
         "secondFightEffect": "\n{emote:petInformation.fightEffect} **Second combat effect**: {{comment}}",
+        "abilities": "\n{emote:petInformation.abilities} **Abilities**: {{abilities}}",
         "expeditionPreferences": "\n\n{emote:expedition.map} **Exploration benefits**:\n{{likedLocations}}{{dislikedLocations}}",
         "likedLocations": "{emote:expedition.liked} Thrives in: {{locations}}",
         "dislikedLocations": "\n{emote:expedition.disliked} Wary of : {{locations}}",
@@ -2294,8 +2351,21 @@
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} \"Quest Master\" badge",
         "info": "You will receive the badge within hours following the payment. For more information about badges, use the {command:help} command."
+      },
+      "remedyHerbalTea": {
+        "name": "{emote:potions.98} $t(models:potions.98)"
+      },
+      "remedyMoonInfusion": {
+        "name": "{emote:potions.99} $t(models:potions.99)"
+      },
+      "remedyHotSoup": {
+        "name": "{emote:potions.100} $t(models:potions.100)"
+      },
+      "remedyHealingBalm": {
+        "name": "{emote:potions.102} $t(models:potions.102)"
       }
-    }
+    },
+    "remedyInfo": "{emote:itemNatures.8} Effect of one dose: {{affections}}"
   },
   "classesInfo": {
     "title": {
@@ -2315,13 +2385,48 @@
     }
   },
   "respawn": {
-    "response_other": "{{respawnEmote}} | ** {{pseudo}} ** We have successfully resurrected you! However, please note that {{count, number}} {{scoreEmote}} have been deducted from your score during the operation!",
-    "response_one": "{{respawnEmote}} | **{{pseudo}}** We resurrected you successfully! However, please note that 1 {{scoreEmote}} was removed from your score during the operation!",
-    "alreadyAlive": "It seems that you are not KO'd... You don't need our services."
+    "alreadyAlive": "It seems that you are not KO'd... You don't need our services.",
+    "title": "{{pseudo}}, you regain consciousness",
+    "description": "{emote:commands.respawn} You open your eyes and set out again from the start of your journey.",
+    "previewButton": "See what returning involves",
+    "health": "{emote:unitValues.health} Health: **{{health, number}} / {{maxHealth, number}}**",
+    "healthWithRest": "{emote:unitValues.health} Health: **{{health, number}} / {{maxHealth, number}}**, including **{{rested, number}}** recovered by resting",
+    "confirm": {
+      "title": "{{pseudo}}, ready to get back on the road?",
+      "health": "{emote:unitValues.health} Health on return: **{{health, number}} / {{maxHealth, number}}**",
+      "fullRecovery": "{emote:notifications.types.recovered} Full health <t:{{fullRecoveryAt}}:R> if you stay down",
+      "ready": "{emote:notifications.types.recovered} You're back at full health.",
+      "restart": "You'll set out again from the start of your journey.",
+      "restHint": "Resting restores health but doesn't change the cost of returning.",
+      "costTitle": "Cost of returning",
+      "paid": "To be charged on return: **{{paid, number}}** {emote:unitValues.money}",
+      "debtTotal": "Debt after returning: **{{debt, number}}** {emote:unitValues.money}",
+      "accept": "Set out with {{health, number}} {emote:unitValues.health}",
+      "refuse": "Keep resting",
+      "cancel": "Stay down",
+      "why": "Why this amount?",
+      "explanation": "Repair costs depend on your weapon, armor and equipped item, including upgrades and enchantments. The bill uses the highest repair cost among your current gear and the gear you wore during the last {{count, number}} major events. Your level determines your debt limit.",
+      "frozen": "You can still travel and earn money, but you can't spend it until you repay your debt.",
+      "changed": "The cost of returning has changed. You haven't been charged. Use {command:respawn} again to see the new terms."
+    },
+    "wait": {
+      "title": "{{pseudo}}, you stay down",
+      "description": "{emote:notifications.types.recovered} You're regaining your strength. You'll be back at full health <t:{{fullRecoveryAt}}:R>.",
+      "ready": "{emote:notifications.types.recovered} You're back at full health but choose to stay down. Use {command:respawn} again to set out."
+    },
+    "lostScore": "{emote:unitValues.score} Points lost: **{{count, number}}**",
+    "alterationPreview": "Effect that will resume when you return: {emote:effects.{{effectId}}} $t(models:alterations.names.{{effectId}})",
+    "alteration": "{emote:effects.{{effectId}}} The $t(models:alterations.names.{{effectId}}) effect resumes and will end {{duration}}.",
+    "repairBill": "{emote:city.blacksmith.upgrade} Equipment repairs: **{{bill, number}}** {emote:unitValues.money}",
+    "paidMoney": "{emote:unitValues.lostMoney} Paid out of pocket: **{{paid, number}}** {emote:unitValues.money}",
+    "debtAdded": "{emote:city.apartmentNotary.menu} Added to your debt with the notary: **{{debtAdded, number}}** {emote:unitValues.money}",
+    "debtErased": "{emote:city.apartmentNotary.repayDebt} Written off above your level's debt limit: **{{debtErased, number}}** {emote:unitValues.money}",
+    "debt": "{emote:city.apartmentNotary.menu} Total debt: **{{debt, number}}** {emote:unitValues.money}. You can still travel and earn money. To spend it again, repay your debt at the notary's office in any city."
   },
   "notifications": {
     "types": {
       "report": "Reports",
+      "alterationsEnded": "End of status effects and recovery after a K.O.",
       "guildDaily": "Guild daily rewards",
       "playerFreedFromJail": "Release from prison",
       "fightChallenge": "Attacked by another player",
@@ -2821,9 +2926,13 @@
     }
   },
   "drink": {
+    "relief": "Duration reduced by **{{duration}}**: {{affection}}",
+    "reliefTimer": "Duration reduced by **{{duration}}** · Ends {{time}}",
+    "reliefEnded": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Fully cured, **{{duration}}** saved.",
     "errors": {
       "noAvailablePotions": "Unfortunately, you have no consumable potions in your inventory! Combat potions cannot be consumed via this command.",
-      "cancel": "You chose not to drink a potion."
+      "cancel": "You chose not to drink a potion.",
+      "uselessRemedy": "{emote:itemNatures.8} None of your remedies treat your current condition. You keep them all."
     },
     "title": "{{pseudo}}, You drank a potion!",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} You consume a potion... It doesn't seem very effective",
@@ -2838,7 +2947,13 @@
     "collectorTitle": "{{pseudo}}, Choose your potion!",
     "collectorDesc": "Choose a potion to drink from the list below:",
     "collectorRefuseOption": "Cancel",
-    "menuPlaceholder": "Select a potion"
+    "menuPlaceholder": "Select a potion",
+    "titleRemedy": "{{pseudo}}, you use a remedy!",
+    "descriptionRemedy": "{emote:itemNatures.8} Doses used: **{{count}}**",
+    "previewFull": "{{affection}} → full recovery",
+    "previewPartial": "{{affection}} → {{remaining}} remains",
+    "doses_one": "{{name}} · {{count}} dose",
+    "doses_other": "{{name}} · {{count}} doses"
   },
   "petSell": {
     "noPet": "You don't have any pet to sell!",

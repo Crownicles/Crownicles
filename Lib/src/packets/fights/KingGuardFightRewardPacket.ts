@@ -10,6 +10,8 @@ export class KingGuardFightRewardPacket extends CrowniclesPacket {
 
 	money!: number;
 
+	moneyBlessingBonus?: number;
+
 	draw!: boolean;
 
 	won!: boolean;

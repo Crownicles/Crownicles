@@ -438,8 +438,7 @@ export class BlessingManager {
 	}
 
 	/**
-	 * Apply the money blessing multiplier to an amount (mirrors the logic in Player.addMoney).
-	 * Use this to get the actual money value for display purposes.
+	 * Apply the money blessing multiplier once. Use the credited amount for display, not a second calculation.
 	 */
 	applyMoneyBlessing(amount: number): number {
 		return amount > 0 ? Math.round(amount * this.getMoneyMultiplier()) : amount;

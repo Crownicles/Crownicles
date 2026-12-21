@@ -11,6 +11,9 @@ import { SlashCommandBuilder } from "discord.js";
 import i18n from "../../translations/i18n";
 import { Language } from "../../../../Lib/src/Language";
 import { DisplayUtils } from "../../utils/DisplayUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../utils/MoneyDisplayUtils";
 import { DiscordCache } from "../../bot/DiscordCache";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import { StringConstants } from "../../../../Lib/src/constants/StringConstants";
@@ -39,7 +42,7 @@ export function getCommandGuildDailyRewardPacketString(packet: CommandGuildDaily
 		guildXP: packet.guildXp,
 		superBadge: packet.superBadge as number | undefined,
 		badge: packet.badge as number | undefined,
-		money: packet.money,
+		money: baseMoney(packet.money, packet.moneyBlessingBonus),
 		partialHeal: packet.heal,
 		[packet.alteration?.healAmount ? "alterationHeal" : "alterationNoHeal"]: packet.alteration ? packet.alteration.healAmount ?? 1 : undefined,
 		petFood: packet.commonFood
@@ -65,7 +68,7 @@ export function getCommandGuildDailyRewardPacketString(packet: CommandGuildDaily
 		})}\n`;
 	}
 
-	return desc;
+	return withMoneyBlessing(desc, packet.moneyBlessingBonus, lng);
 }
 
 export async function handleCommandGuildDailyRewardPacket(packet: CommandGuildDailyRewardPacket, context: PacketContext, reply: boolean): Promise<void> {

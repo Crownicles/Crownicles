@@ -8,6 +8,7 @@ import Player from "../../../src/core/database/game/models/Player";
 import MissionSlot, { MissionSlots } from "../../../src/core/database/game/models/MissionSlot";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { Campaign } from "../../../src/core/missions/Campaign";
+import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import { PetEntities } from "../../../src/core/database/game/models/PetEntity";
 import { IMission } from "../../../src/core/missions/IMission";
@@ -33,6 +34,7 @@ import {
 	Mission, MissionDataController
 } from "../../../src/data/Mission";
 import { MissionDifficulty } from "../../../src/core/missions/MissionDifficulty";
+import { CampaignData } from "../../../src/data/Campaign";
 import {
 	buildDailyMission, buildMissionInfo, buildMissionSlot, buildPlayer, completedPackets, DAY_MS, expiredPackets, KEYCLOAK_ID, MONEY_BLESSING_MULTIPLIER, PLAYER_ID, SCORE_MULTIPLIER, setupMissionsControllerHarness
 } from "./MissionsControllerFixture";
@@ -414,7 +416,17 @@ describe("MissionsController", () => {
 			}]);
 		});
 
-		it("reports the completed missions with the blessings applied on the money and the points shown", async () => {
+		it("rounds the blessing once for the combined payout of two missions", async () => {
+			vi.spyOn(BlessingManager.getInstance(), "applyMoneyBlessing").mockImplementation(amount => Math.round(amount * 1.1));
+			harness.missionSlots = [secondaryMission(1, { moneyToWin: 5 }), secondaryMission(2, { moneyToWin: 5 })];
+			const response: CrowniclesPacket[] = [];
+			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
+			const [packet] = completedPackets(response);
+			expect(packet.missions.map(mission => mission.moneyToWin)).toEqual([5, 5]);
+			expect(packet.moneyBlessingBonus).toBe(1);
+		});
+
+		it("reports the blessing separately from the base reward of a single mission", async () => {
 			harness.missionSlots = [secondaryMission(1, { pointsToWin: 15 })];
 			const response: CrowniclesPacket[] = [];
 
@@ -426,12 +438,13 @@ describe("MissionsController", () => {
 			expect(packets[0].nextCampaignMission).toBeUndefined();
 			expect(packets[0].discoveredRecipes).toBeUndefined();
 			expect(packets[0].missions).toHaveLength(1);
+			expect(packets[0].moneyBlessingBonus).toBe(100 * (MONEY_BLESSING_MULTIPLIER - 1));
 			expect(packets[0].missions[0]).toMatchObject({
 				missionId: "earnMoney",
 				missionType: MissionType.NORMAL,
 				gemsToWin: 0,
 				xpToWin: 10,
-				moneyToWin: 100 * MONEY_BLESSING_MULTIPLIER,
+				moneyToWin: 100,
 				pointsToWin: Math.round(15 * SCORE_MULTIPLIER)
 			});
 		});
@@ -458,7 +471,9 @@ describe("MissionsController", () => {
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(true, harness.locked.player, harness.locked.missionInfo);
 			expect(harness.queries.missionSlotDestroy).not.toHaveBeenCalled();
 			expect(harness.rewards.gems.map(gems => gems.amount)).toEqual([4]);
-			expect(RecipeDiscoveryService.syncProgressionRecipes).toHaveBeenCalledWith(harness.locked.player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 3);
+			expect(RecipeDiscoveryService.syncProgressionRecipes).toHaveBeenCalledWith(harness.locked.player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 3, {
+				missionInfo: harness.locked.missionInfo, completedMissions: harness.campaignMissions
+			});
 			const [packet] = completedPackets(response);
 			expect(packet.missions.map(mission => mission.missionType)).toEqual([MissionType.CAMPAIGN]);
 			expect(packet.nextCampaignMission).toEqual({
@@ -514,6 +529,47 @@ describe("MissionsController", () => {
 			})];
 
 			await MissionsController.update(buildPlayer(), [], { missionId: "earnMoney" });
+
+			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(false, harness.locked.player, harness.locked.missionInfo);
+		});
+
+		it("rewards the current campaign mission completed outside of a mission update and shows the next one (#5201)", async () => {
+			vi.spyOn(CampaignData, "getMissions").mockReturnValue([{
+				missionId: "maxTokensReached", missionVariant: 0, missionObjective: 1, gemsToWin: 3, xpToWin: 150, moneyToWin: 0
+			}]);
+			// Completed by the daily job, which writes the slot without any mission update
+			const campaign = secondaryMission(2, {
+				missionId: "maxTokensReached", missionVariant: 0, numberDone: 1, expiresAt: null
+			});
+			harness.missionSlots = [secondaryMission(1, { missionObjective: 5 }), campaign];
+			harness.campaignMissions = [{
+				...campaign.toJSON(), missionType: MissionType.CAMPAIGN
+			} as CompletedMission];
+			harness.campaignSlot = buildMissionSlot({
+				missionId: "earnXP", missionObjective: 50, expiresAt: null
+			});
+			harness.locked.missionInfo.campaignProgression = 1;
+			const response: CrowniclesPacket[] = [];
+
+			await MissionsController.update(buildPlayer(), response, { missionId: "commandMission" });
+
+			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(true, harness.locked.player, harness.locked.missionInfo);
+			const [packet] = completedPackets(response);
+			expect(packet.missions.map(mission => mission.missionId)).toEqual(["maxTokensReached"]);
+			expect(packet.nextCampaignMission?.missionId).toBe("earnXP");
+		});
+
+		it("does not reward a completed campaign slot which is not the current campaign mission", async () => {
+			vi.spyOn(CampaignData, "getMissions").mockReturnValue([{
+				missionId: "sellItems", missionVariant: 0, missionObjective: 1, gemsToWin: 1, xpToWin: 25, moneyToWin: 0
+			}]);
+			// Stale slot left by an old campaign migration
+			harness.missionSlots = [secondaryMission(1, {
+				missionId: "chooseClassTier", missionVariant: 3, numberDone: 1, expiresAt: null
+			})];
+			harness.locked.missionInfo.campaignProgression = 1;
+
+			await MissionsController.update(buildPlayer(), [], { missionId: "commandMission" });
 
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(false, harness.locked.player, harness.locked.missionInfo);
 		});

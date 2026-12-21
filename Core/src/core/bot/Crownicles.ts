@@ -29,6 +29,9 @@ import { DailyBonusNotificationPacket } from "../../../../Lib/src/packets/notifi
 import { ScheduledDailyBonusNotifications } from "../database/game/models/ScheduledDailyBonusNotification";
 import { processDueExpeditionNotifications } from "./ExpeditionNotifications";
 import { processDueGardenNotifications } from "./GardenNotifications";
+import { processDueRoyalLetterNotifications } from "../onboarding/RoyalLetterNotifications";
+import { processDueRecoveryNotifications } from "../death/RecoveryNotifications";
+import { processDueAlterationNotifications } from "../alterations/AlterationNotifications";
 import { processDueReportNotifications } from "./ReportNotifications";
 import { CrowniclesDaily } from "./cronJobs/CrowniclesDaily";
 import { CrowniclesSunday } from "./cronJobs/CrowniclesSunday";
@@ -139,6 +142,23 @@ export class Crownicles {
 		await processDueExpeditionNotifications();
 	}
 
+	static async royalLetterNotifications(): Promise<void> {
+		if (!PacketUtils.isMqttConnected()) {
+			CrowniclesLogger.error(`MQTT is not connected, can't do royal letter notifications. Trying again in ${TimeoutFunctionsConstants.ROYAL_LETTER_NOTIFICATIONS} ms`);
+			return;
+		}
+		await processDueRoyalLetterNotifications();
+	}
+
+	static async recoveryNotifications(): Promise<void> {
+		if (!PacketUtils.isMqttConnected()) {
+			CrowniclesLogger.error(`MQTT is not connected, can't do recovery notifications. Trying again in ${TimeoutFunctionsConstants.RECOVERY_NOTIFICATIONS} ms`);
+			return;
+		}
+		await processDueRecoveryNotifications();
+		await processDueAlterationNotifications();
+	}
+
 	static async gardenNotifications(): Promise<void> {
 		if (!PacketUtils.isMqttConnected()) {
 			CrowniclesLogger.error(`MQTT is not connected, can't do garden notifications. Trying again in ${TimeoutFunctionsConstants.GARDEN_NOTIFICATIONS} ms`);
@@ -232,6 +252,20 @@ export class Crownicles {
 			PERIODIC_LOOPS.GARDEN_NOTIFICATIONS,
 			Crownicles.gardenNotifications,
 			asMilliseconds(TimeoutFunctionsConstants.GARDEN_NOTIFICATIONS),
+			{ startImmediately: true }
+		);
+
+		startResilientLoop(
+			PERIODIC_LOOPS.ROYAL_LETTER_NOTIFICATIONS,
+			Crownicles.royalLetterNotifications,
+			asMilliseconds(TimeoutFunctionsConstants.ROYAL_LETTER_NOTIFICATIONS),
+			{ startImmediately: true }
+		);
+
+		startResilientLoop(
+			PERIODIC_LOOPS.RECOVERY_NOTIFICATIONS,
+			Crownicles.recoveryNotifications,
+			asMilliseconds(TimeoutFunctionsConstants.RECOVERY_NOTIFICATIONS),
 			{ startImmediately: true }
 		);
 

@@ -1,4 +1,9 @@
 export abstract class BigEventConstants {
+	/**
+	 * Tag of the outcomes the player pays for: they spend money, unavailable while the money is frozen by a debt
+	 */
+	static readonly MONEY_USAGE_TAG = "moneyUsage";
+
 	static readonly EXPERIENCE = {
 		/**
 		 * Base XP given for completing a big event

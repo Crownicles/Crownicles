@@ -17,4 +17,6 @@ export class CommandSellItemSuccessPacket extends CrowniclesPacket {
 	item!: Item;
 
 	price!: number;
+
+	moneyBlessingBonus?: number;
 }

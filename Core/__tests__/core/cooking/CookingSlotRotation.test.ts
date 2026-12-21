@@ -13,11 +13,29 @@ const ALL_RECIPE_IDS = CookingRecipeDataController.instance.getAll().map(recipe 
 
 describe("CookingSlotRotation", () => {
 	describe("getSlotCycle", () => {
-		it("should return all eligible types for a slot", () => {
+		it("should return the eligible types of a slot having a recipe within its levels", () => {
 			const cycle = getSlotCycle(0, 12345);
 			const expected = SLOT_CONFIGS[0].eligibleTypes;
 			expect(cycle).toHaveLength(expected.length);
 			expect(new Set(cycle)).toEqual(new Set(expected));
+			expect(cycle).toContain(RecipeType.REMEDY_HERBAL_TEA);
+		});
+
+		it("should offer the higher level remedies on the stations of their levels", () => {
+			const potionSlotIndex = SLOT_CONFIGS.findIndex(config => config.potionsOnly);
+
+			expect(getSlotCycle(potionSlotIndex, 12345)).toContain(RecipeType.REMEDY_MOON_INFUSION);
+			expect(getSlotCycle(potionSlotIndex, 12345)).not.toContain(RecipeType.REMEDY_HERBAL_TEA);
+		});
+
+		it("offers both adventure cures on a novice's only station, even without a guild", () => {
+			const offered = new Set(Array.from({ length: SLOT_CONFIGS[0].eligibleTypes.length }, (_, furnacePosition) =>
+				getUniqueRecipesForSlots({
+					cookingSlots: 1, furnacePosition, daySeed: 12345, discoveredRecipeIds: ["remedy_healing_balm", "remedy_hot_soup"],
+					allowPetFoodRecipes: false, maxRecipeLevelWithoutPenalty: 2
+				})[0]?.recipeType));
+			expect(offered.has(RecipeType.REMEDY_HEALING_BALM)).toBe(true);
+			expect(offered.has(RecipeType.REMEDY_HOT_SOUP)).toBe(true);
 		});
 
 		it("should be deterministic — same seed same result", () => {

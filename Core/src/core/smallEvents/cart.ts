@@ -10,7 +10,9 @@ import {
 	EndCallback, ReactionCollectorInstance
 } from "../utils/ReactionsCollector";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
-import { ReactionCollectorCart } from "../../../../Lib/src/packets/interaction/ReactionCollectorCart";
+import {
+	DisplayedDestination, ReactionCollectorCart
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorCart";
 import Player from "../database/game/models/Player";
 import { ReactionCollectorAcceptReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import {
@@ -23,12 +25,15 @@ import { crowniclesInstance } from "../../app";
 import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 type CartResult = {
 	destination: MapLink;
 	scamDestination?: MapLink;
 	isScam: boolean;
 	isDisplayed: boolean;
+	hiddenByAffection?: boolean;
 	price: number;
 };
 
@@ -38,6 +43,13 @@ function getEndCallback(player: Player, destination: CartResult): EndCallback {
 		await withLockedPlayerAndMissionsSafe(player, "cart endCallback", lockedPlayer =>
 			runCartEndCallbackUnderLock(lockedPlayer, destination, collector, response));
 	};
+}
+
+/**
+ * Refuse a paid ride to a player whose money is frozen by a debt at the notary
+ */
+function refusesPaidRide(player: Player, destination: CartResult, response: CrowniclesPacket[]): boolean {
+	return destination.price > 0 && refuseSpendingWhileInDebt(player, response);
 }
 
 async function runCartEndCallbackUnderLock(
@@ -58,6 +70,9 @@ async function runCartEndCallbackUnderLock(
 	};
 
 	if (reaction && reaction.reaction.type === ReactionCollectorAcceptReaction.name) {
+		if (refusesPaidRide(player, destination, response)) {
+			return;
+		}
 		if (packet.travelDone.hasEnoughMoney) {
 			const gainScore = await PlayerSmallEvents.calculateCurrentScore(player);
 			const scoreParameters = {
@@ -119,19 +134,55 @@ function generateRandomDestination(player: Player): CartResult {
 	return result;
 }
 
+/**
+ * Whether the affection of the player keeps them from knowing where the cart goes: they lost their way or their mind is confused
+ */
+function isDestinationHiddenByAffection(player: Player): boolean {
+	return hasAffectionFlag(player, "disoriented") || hasAffectionFlag(player, "masksChoices");
+}
+
+/**
+ * The cart of a player who cannot know its destination leaves for it like the mystery cart, at the price drawn for it
+ */
+function hideDestinationFromAffectedPlayer(player: Player, result: CartResult): CartResult {
+	if (!isDestinationHiddenByAffection(player)) {
+		return result;
+	}
+	return {
+		destination: result.destination,
+		isScam: false,
+		isDisplayed: false,
+		hiddenByAffection: true,
+		price: result.price
+	};
+}
+
+/**
+ * What the player learns of the destination: nothing when their affection hides it
+ */
+function getDisplayedDestination(result: CartResult): DisplayedDestination {
+	if (result.hiddenByAffection) {
+		return {
+			isDisplayed: false,
+			hiddenByAffection: true
+		};
+	}
+	return {
+		isDisplayed: result.isDisplayed,
+		id: result.destination.endMap,
+		type: MapLocationDataController.instance.getById(result.destination.endMap)?.type
+	};
+}
+
 export const smallEventFuncs: SmallEventFuncs = {
 	canBeExecuted: Maps.isOnContinent,
 	executeSmallEvent: (player, {
 		response, context
 	}): void => {
-		const randomDestination = generateRandomDestination(player);
+		const randomDestination = hideDestinationFromAffectedPlayer(player, generateRandomDestination(player));
 
 		const collector = new ReactionCollectorCart(
-			{
-				isDisplayed: randomDestination.isDisplayed,
-				id: randomDestination.destination.endMap,
-				type: MapLocationDataController.instance.getById(randomDestination.destination.endMap)!.type
-			},
+			getDisplayedDestination(randomDestination),
 			randomDestination.price
 		);
 

@@ -1,4 +1,7 @@
 import { MapLocationConstants } from "./MapLocationConstants";
+import {
+	ItemCategory, ItemRarity
+} from "./ItemConstants";
 import type { Biome } from "../types/Biome";
 
 export abstract class SmallEventConstants {
@@ -7,6 +10,12 @@ export abstract class SmallEventConstants {
 	 * so at most one small event is guaranteed per path
 	 */
 	static readonly GUARANTEED_AFTER_SMALL_EVENTS = 3;
+
+	/**
+	 * Small event telling the time a big event outcome gained on the trip it started (`timeGain`): it never happens at
+	 * random, and shows up at the first report of that trip, without the wait between two small events
+	 */
+	static readonly OUTCOME_TIME_GAIN = "outcomeTimeGain";
 
 	static readonly HEALTH = {
 		MIN: 1,
@@ -22,7 +31,10 @@ export abstract class SmallEventConstants {
 		SCAM_PROBABILITY: 0.1,
 		BASE_MULTIPLIER: 0.6,
 		SCAM_MULTIPLIER: 5,
-		RESALE_MULTIPLIER: 0.1
+		RESALE_MULTIPLIER: 0.1,
+
+		// The travelling merchant sells nothing rarer: the remedies, epic and above, are never sold
+		MAX_RARITY: ItemRarity.SPECIAL
 	};
 
 	static readonly GUILD_EXPERIENCE = {
@@ -199,6 +211,11 @@ export abstract class SmallEventConstants {
 	static readonly FIGHT_PET = {
 		BASE_ACTION_AMOUNT: 2,
 		LEVEL_TO_UNLOCK_NEW_ACTION: 30,
+
+		// Tags of the actions in `Core/resources/fightPetActions`: a frightened player is only offered the actions without the aggressive one
+		ACTION_TAGS: {
+			AGGRESSIVE: "aggressive"
+		},
 		GUILD_SCORE_REWARDS: {
 			SMALL: {
 				MIN: 1,
@@ -323,6 +340,12 @@ export abstract class SmallEventConstants {
 	};
 
 	static readonly EPIC_ITEM_SHOP = {
+		// Never a potion, hence never a remedy
+		ITEM_CATEGORIES: [
+			ItemCategory.WEAPON,
+			ItemCategory.ARMOR,
+			ItemCategory.OBJECT
+		],
 		GREAT_DEAL_PROBABILITY: 0.1,
 		GREAT_DEAL_MULTIPLAYER: 3.5,
 		BASE_MULTIPLIER: 5.5,

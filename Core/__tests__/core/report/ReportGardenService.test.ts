@@ -275,6 +275,9 @@ describe("buildGardenData", () => {
 			expect((await build(GardenAccessMode.READ_ONLY)).eligibility).toEqual({
 				canHarvest: true, canPlantSeed: false, canWaterGarden: false, canCompost: false
 			});
+			expect((await build(GardenAccessMode.VIEW_ONLY)).eligibility).toEqual({
+				canHarvest: false, canPlantSeed: false, canWaterGarden: false, canCompost: false
+			});
 		});
 
 		it("should forbid each action whose condition is missing", async () => {

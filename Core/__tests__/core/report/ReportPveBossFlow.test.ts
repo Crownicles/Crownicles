@@ -40,6 +40,12 @@ vi.mock("../../../src/core/utils/MaterialLootUtils", () => ({
 
 vi.mock("../../../src/core/report/ReportDestinationService", () => ({ chooseDestination: vi.fn().mockResolvedValue(undefined) }));
 
+vi.mock("../../../src/core/database/logs/requests/LogsQuestRequests", () => ({
+	LogsQuestRequests: { countPveFights: vi.fn().mockResolvedValue(1) }
+}));
+
+vi.mock("../../../src/core/quests/Quests", () => ({ notifyQuestStepCompleted: vi.fn().mockResolvedValue(undefined) }));
+
 vi.mock("../../../src/core/utils/withLockedPlayerSafe", () => ({ withLockedPlayerSafe: vi.fn() }));
 
 vi.mock("../../../../Lib/src/locks/withLockedEntities", async importOriginal => ({
@@ -123,7 +129,6 @@ import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
-import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData";
 import { MonsterFighter } from "../../../src/core/fights/fighter/MonsterFighter";
@@ -132,6 +137,9 @@ import {
 	getLowLevelPveMonsterLevel, getPveBossRole
 } from "../../../src/core/report/PveMonsterLevel";
 import { PVEConstants } from "../../../../Lib/src/constants/PVEConstants";
+import { LogsQuestRequests } from "../../../src/core/database/logs/requests/LogsQuestRequests";
+import { notifyQuestStepCompleted } from "../../../src/core/quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 import { GuildConstants } from "../../../../Lib/src/constants/GuildConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
@@ -272,7 +280,7 @@ describe("doPVEBoss without monster", () => {
 		expect(response[0]).toBeInstanceOf(CommandReportErrorNoMonsterRes);
 		expect(row.leavePVEIslandIfNoEnergy).toHaveBeenCalledWith(response, activeObjects);
 		expect(Maps.stopTravel).toHaveBeenCalledWith(row);
-		expect(row.setLastReportWithEffect).toHaveBeenCalledWith(0, Effect.NO_EFFECT, NumberChangeReason.BIG_EVENT);
+		expect(row.setLastReportWithEffect).toHaveBeenCalledWith(0, Effect.NO_EFFECT, NumberChangeReason.BIG_EVENT, expect.any(Array));
 		expect(chooseDestination).toHaveBeenCalledWith(context, row, null, response);
 		expect(doubles.collectors).toHaveLength(0);
 	});
@@ -461,7 +469,10 @@ describe("doPVEBoss fight outcome", () => {
 
 	beforeEach(() => {
 		getRewards = vi.spyOn(monster, "getRewards").mockReturnValue(REWARDS);
-		vi.spyOn(BlessingManager, "getInstance").mockReturnValue({ applyMoneyBlessing: (amount: number) => amount * 2 } as BlessingManager);
+		row.addMoney.mockImplementation((parameters: { amount: number }) => {
+			parameters.amount *= 2;
+			return Promise.resolve(row);
+		});
 	});
 
 	const rewardPacket = (response: CrowniclesPacket[]): CommandReportMonsterRewardRes => {
@@ -476,13 +487,14 @@ describe("doPVEBoss fight outcome", () => {
 
 		expect(getRewards).toHaveBeenCalledWith(monsterLevelOf());
 		expect(row.addMoney).toHaveBeenCalledWith({
-			amount: REWARDS.money, reason: NumberChangeReason.PVE_FIGHT, response
+			amount: REWARDS.money * 2, reason: NumberChangeReason.PVE_FIGHT, response
 		});
 		expect(row.addExperience).toHaveBeenCalledWith({
 			amount: REWARDS.xp, reason: NumberChangeReason.PVE_FIGHT, response
 		});
 		expect(rewardPacket(response)).toMatchObject({
 			money: REWARDS.money * 2,
+			moneyBlessingBonus: REWARDS.money,
 			experience: REWARDS.xp,
 			guildXp: 0,
 			guildPoints: 0,
@@ -503,6 +515,18 @@ describe("doPVEBoss fight outcome", () => {
 		expect(lockedRow.save).toHaveBeenCalledOnce();
 		expect(doubles.logPveFight).toHaveBeenCalledWith(expect.anything(), row.level);
 		expect(chooseDestination).toHaveBeenCalledWith(context, row, null, response);
+	});
+
+	it("should tell a player about the sealed letter quest at their first fight on the island only", async () => {
+		vi.mocked(LogsQuestRequests.countPveFights).mockResolvedValueOnce(0);
+		const response = await endFight(fightWith({ winner: winner() }));
+		expect(notifyQuestStepCompleted).toHaveBeenCalledWith(response, row, {
+			questId: QUEST_IDS.SEALED_LETTER, stepId: "fightIslandMonster"
+		});
+
+		vi.mocked(notifyQuestStepCompleted).mockClear();
+		await endFight(fightWith({ winner: winner() }));
+		expect(notifyQuestStepCompleted).not.toHaveBeenCalled();
 	});
 
 	it("should reward a draw like a victory, without pet reaction", async () => {

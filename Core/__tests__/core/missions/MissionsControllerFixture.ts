@@ -26,9 +26,7 @@ import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/Miss
 import { MissionsExpiredPacket } from "../../../../Lib/src/packets/events/MissionsExpiredPacket";
 import { CompletedMission } from "../../../../Lib/src/types/CompletedMission";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import {
-	CLS_TRANSACTION_KEY, getCrowniclesNamespace
-} from "../../../../Lib/src/locks/CLSNamespace";
+import { runInFakeTransaction } from "../FakeTransaction";
 import { Effect } from "../../../../Lib/src/types/Effect";
 
 /*
@@ -47,34 +45,6 @@ initDailyMission(sequelize);
 export const PLAYER_ID = 42;
 
 export const KEYCLOAK_ID = "keycloak-42";
-
-type AfterCommitCallback = () => unknown;
-
-export type FakeTransaction = {
-	afterCommit: (callback: AfterCommitCallback) => void;
-};
-
-/**
- * Run `body` as `withLockedEntities` would: inside a transaction bound to the CLS namespace, whose `afterCommit`
- * callbacks run once the body resolved and are dropped when it throws (rollback)
- */
-export async function runInFakeTransaction<R>(body: () => Promise<R>): Promise<R> {
-	const callbacks: AfterCommitCallback[] = [];
-	const transaction: FakeTransaction = {
-		afterCommit: (callback): void => {
-			callbacks.push(callback);
-		}
-	};
-	const namespace = getCrowniclesNamespace();
-	const result = await namespace.runAndReturn(async () => {
-		namespace.set(CLS_TRANSACTION_KEY, transaction);
-		return await body();
-	});
-	for (const callback of callbacks) {
-		await callback();
-	}
-	return result;
-}
 
 /**
  * Mark the instance as persisted, as a successful query would
@@ -313,7 +283,8 @@ export function setupMissionsControllerHarness(mocks: MissionsControllerMocks, m
 			return Promise.resolve(this);
 		});
 		vi.spyOn(Player.prototype, "addMoney").mockImplementation(function(this: Player, parameters) {
-			harness.rewards.money.push(parameters);
+			harness.rewards.money.push({ ...parameters });
+			parameters.amount = BlessingManager.getInstance().applyMoneyBlessing(parameters.amount);
 			return Promise.resolve(this);
 		});
 		vi.spyOn(Player.prototype, "addScore").mockImplementation(function(this: Player, parameters) {

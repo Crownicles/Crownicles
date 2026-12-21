@@ -24,6 +24,8 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 		weapon: MainItemDetails;
 		armor: MainItemDetails;
 		potion: SupportItemDetails;
+		remedyPocket?: SupportItemDetails;
+		pendingDoses: number;
 		object: SupportItemDetails;
 		backupWeapons: {
 			display: MainItemDetails; slot: number;

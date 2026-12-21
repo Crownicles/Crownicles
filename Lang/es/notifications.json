@@ -10,7 +10,7 @@
     "completed": "{emote:quests.completed} Misión completada",
     "completedValue": "Se han completado todos los pasos de esta misión: pasa a formar parte de tus misiones completadas.",
     "journal": "{emote:quests.icon} Diario de misiones",
-    "journalValue": "Sigue el progreso de todas tus misiones con el comando {command:missions}."
+    "journalValue": "Sigue el progreso de todas tus misiones en la pestaña {emote:quests.icon} **Misiones** del comando {command:missions}."
   },
   "kingChallenge": {
     "title_one": "{{pseudo}}, ¡habéis superado la fase {{tier}}/{{tierCount}} del desafío del rey!",
@@ -42,7 +42,8 @@
         "gems": "Gemas ganadas: {{count, number}} {emote:unitValues.gem}",
         "points": "Puntos ganados: {{count, number}} {emote:unitValues.score}",
         "money": "Dinero ganado: {{count, number}} {emote:unitValues.money}",
-        "xp": "Experiencia adquirida: {{count, number}} {emote:unitValues.xp}"
+        "xp": "Experiencia adquirida: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Fichas obtenidas: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "Sin recompensa.",
       "nextCampaignMission": "{emote:missions.campaign} Próxima misión de campaña",

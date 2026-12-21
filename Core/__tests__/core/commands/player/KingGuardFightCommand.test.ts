@@ -256,6 +256,7 @@ describe("kingGuardFightEndCallback", () => {
 
 		expect(response.at(-1)).toMatchObject({
 			money: WIN_MONEY_REWARD * creditedMoneyMultiplier,
+			moneyBlessingBonus: WIN_MONEY_REWARD * (creditedMoneyMultiplier - 1),
 			points: FightConstants.REWARDS.SCORE_BONUS_AWARD * creditedScoreMultiplier
 		});
 	});
