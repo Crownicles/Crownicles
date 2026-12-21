@@ -1,8 +1,9 @@
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { AlterationConstants } from "../../../../Lib/src/constants/AlterationConstants";
 import {
-	AffectionEffects, HealthAffectionShare
+	AffectionEffects, ExtraDamage, HealthAffectionShare
 } from "../../../../Lib/src/types/AlterationTypes";
+import type { HealthChange } from "../database/game/EditValueParameters";
 
 /**
  * Health changes that are neither a loss nor a heal for the affection of the player:
@@ -110,6 +111,19 @@ export function applyAffectionToHealthChange(input: AffectionHealthChangeInput):
 			nominal,
 			affected
 		}
+	};
+}
+
+/** Only attribute HP actually lost beyond the base hit, even if the hit caused a KO. */
+export function extraDamageOf({
+	applied, share
+}: HealthChange): ExtraDamage | undefined {
+	if (!share || share.nominal >= 0 || applied >= share.nominal) {
+		return undefined;
+	}
+	return {
+		affectionId: share.affectionId,
+		amount: share.nominal - applied
 	};
 }
 

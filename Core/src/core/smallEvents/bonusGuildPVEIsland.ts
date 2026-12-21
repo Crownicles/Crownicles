@@ -113,7 +113,7 @@ async function manageClassicReward(response: CrowniclesPacket[], player: Player,
 			});
 			break;
 		case Outcome.LIFE:
-			packet.amount = await applySmallEventDamageUnderLock(player, response, amount);
+			packet.amount = await applySmallEventDamageUnderLock(player, response, packet, amount);
 			break;
 		case Outcome.EXPERIENCE:
 			await player.addExperience({

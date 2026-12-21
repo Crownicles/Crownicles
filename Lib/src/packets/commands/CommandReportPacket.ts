@@ -22,6 +22,7 @@ import { PetFood } from "../../types/PetFood";
 import { MaterialQuantity } from "../../types/MaterialQuantity";
 import { ApartmentLocationRef } from "../../types/ApartmentLocation";
 import { AffectionSheet } from "../../types/AffectionSheet";
+import type { ExtraDamage } from "../../types/AlterationTypes";
 import type { PlayerAffectionFallenPacket } from "../events/PlayerAffectionFallenPacket";
 import type { PlayerAlterationEndedPacket } from "../events/PlayerAlterationEndedPacket";
 import {
@@ -190,6 +191,8 @@ export class CommandReportSetOffRes extends CrowniclesPacket {
 
 	healthLost!: number;
 
+	extraDamage?: ExtraDamage;
+
 	// The affection of the player once on the road: the slowness, or what it fused into
 	affection!: TimedAffectionData;
 }
@@ -264,6 +267,8 @@ export class CommandReportChooseDestinationRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventResultRes extends CrowniclesPacket {
+	extraDamage?: ExtraDamage;
+
 	debtNowRepayable?: boolean;
 
 	affectionNotice?: PlayerAffectionFallenPacket;
@@ -322,6 +327,8 @@ export class CommandReportBigEventResultRes extends CrowniclesPacket {
  */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBigEventFightResultRes extends CrowniclesPacket {
+	extraDamage?: ExtraDamage;
+
 	debtNowRepayable?: boolean;
 
 	affectionNotice?: PlayerAffectionFallenPacket;

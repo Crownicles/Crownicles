@@ -16,6 +16,7 @@ import {
 	ItemCategory, ItemNature
 } from "../../../Lib/src/constants/ItemConstants";
 import { MessageFlags } from "discord.js";
+import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../Lib/src/packets/CrowniclesPacket";
@@ -301,7 +302,7 @@ describe("alteration events", () => {
 	it.each([
 		[{
 			affectionId: "hurt", nominal: -10, affected: -15
-		}, ["Vie perdue : **15**", "dont **5**", "**Blessé**"]],
+		}, ["Vie perdue : **10**", `**Blessé** : vous perdez **5 ${CrowniclesIcons.unitValues.lostHealth}** de plus.`]],
 		[{
 			affectionId: "sick", nominal: 40, affected: 20
 		}, ["Vie gagnée : **20**", "au lieu de **40**", "**Malade**"]]

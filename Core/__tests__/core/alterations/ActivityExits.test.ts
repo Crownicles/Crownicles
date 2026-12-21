@@ -342,6 +342,7 @@ describe("setOffUnderLock", () => {
 		expect(harness.row.health).toBe(50 - shownCost);
 		expect(result).toMatchObject({
 			healthLost: shownCost,
+			extraDamage: { affectionId: Effect.HURT.id, amount: 15 },
 			after: {
 				affection: Effect.HURT,
 				endDate: new Date(NOW + (30 + 20) * MINUTE_MS)

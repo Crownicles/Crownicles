@@ -1,4 +1,4 @@
-import { SmallEventPacket } from "./SmallEventPacket";
+import { SmallEventWithDamage } from "./SmallEventPacket";
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
@@ -6,7 +6,7 @@ import { SexTypeShort } from "../../constants/StringConstants";
 import { PetFood } from "../../types/PetFood";
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventPetPacket extends SmallEventPacket {
+export class SmallEventPetPacket extends SmallEventWithDamage {
 	interactionName!: string;
 
 	petTypeId!: number;

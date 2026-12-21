@@ -9,6 +9,9 @@ import { DisplayUtils } from "../../../utils/DisplayUtils";
 import { PetUtils } from "../../../utils/PetUtils";
 import { SmallEventPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventPetPacket";
 import { Badge } from "../../../../../Lib/src/types/Badge";
+import {
+	baseDamage, withExtraDamage
+} from "../../../utils/AlterationDisplayUtils";
 
 const PET_TIME_INTERACTIONS = new Set([
 	"gainTime",
@@ -20,30 +23,28 @@ export default class PetSmallEventHandler {
 	async smallEventPet(context: PacketContext, packet: SmallEventPetPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		const lng = interaction!.userLanguage;
-		const amountDisplay = packet.amount && PET_TIME_INTERACTIONS.has(packet.interactionName)
-			? i18n.formatDuration(packet.amount, lng)
-			: packet.amount;
+		const amount = packet.amount && baseDamage(packet.amount, packet.extraDamage);
+		const amountDisplay = amount && PET_TIME_INTERACTIONS.has(packet.interactionName)
+			? i18n.formatDuration(amount, lng)
+			: amount;
+		const story = StringUtils.getRandomTranslation(`smallEvents:pet.stories.${packet.interactionName}`, lng, {
+			context: packet.petSex,
+			pet: PetUtils.petToShortString(lng, packet.petNickname, packet.petTypeId, packet.petSex),
+			amount,
+			amountDisplay,
+			food: packet.food ? DisplayUtils.getFoodDisplay(packet.food, 1, lng, false) : null,
+			badge: CrowniclesIcons.badges[Badge.LEGENDARY_PET],
+			randomAnimal: i18n.t("smallEvents:pet.randomAnimal", {
+				lng,
+				context: packet.randomPetSex,
+				randomAnimal: PetUtils.petToShortString(lng, undefined, packet.randomPetTypeId, packet.randomPetSex)
+			})
+		});
 		await interaction?.editReply({
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"pet",
-					StringUtils.getRandomTranslation(
-						`smallEvents:pet.stories.${packet.interactionName}`,
-						lng,
-						{
-							context: packet.petSex,
-							pet: PetUtils.petToShortString(lng, packet.petNickname, packet.petTypeId, packet.petSex),
-							amount: packet.amount,
-							amountDisplay,
-							food: packet.food ? DisplayUtils.getFoodDisplay(packet.food, 1, lng, false) : null,
-							badge: CrowniclesIcons.badges[Badge.LEGENDARY_PET],
-							randomAnimal: i18n.t("smallEvents:pet.randomAnimal", {
-								lng,
-								context: packet.randomPetSex,
-								randomAnimal: PetUtils.petToShortString(lng, undefined, packet.randomPetTypeId, packet.randomPetSex)
-							})
-						}
-					),
+					withExtraDamage(story, packet.extraDamage, lng),
 					interaction.user,
 					lng
 				)

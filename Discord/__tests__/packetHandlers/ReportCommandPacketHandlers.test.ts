@@ -15,6 +15,7 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../Lib/src/packets/CrowniclesPacket";
 import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
+import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import {
 	answeredClick, dispatch, fakeCommand, RenderedMessage, renderedText, setupRendering, singleMessage
 } from "../mocks/DiscordRenderHarness";
@@ -224,6 +225,30 @@ async function renderAnswer(name: ReportPacketName, payload: object): Promise<Re
 }
 
 describe("report answers", () => {
+	it("keeps extra damage separate from the initial hit in a big event and a fight result", async () => {
+		const loss = { health: -26, extraDamage: { affectionId: "hurt", amount: 9 } };
+		const event = await renderAnswer("CommandReportBigEventResultRes", { ...BIG_EVENT_RESULT, ...loss });
+		const fight = await renderAnswer("CommandReportBigEventFightResultRes", {
+			eventId: 11, possibilityId: "followHint", outcomeId: "8", monsterId: "bandit", won: false, money: 0, experience: 0, ...loss
+		});
+		for (const message of [event, fight]) {
+			const text = renderedText(message);
+			expect(text).toContain("Vie perdue : **17");
+			expect(text).toContain(`**Blessé** : vous perdez **9 ${CrowniclesIcons.unitValues.lostHealth}** de plus.`);
+			expect(text).not.toContain("Vie perdue : **26");
+		}
+	});
+
+	it("attributes the cost of setting off to the old affection, not its replacement", async () => {
+		const text = renderedText(await renderAnswer("CommandReportSetOffRes", {
+			healthLost: 45, extraDamage: { affectionId: "hurt", amount: 15 },
+			affection: { id: "slow", endTime: Date.now() + 40 * 60_000 }
+		}));
+		expect(text).toContain("Vie perdue : **30**");
+		expect(text).toContain(`**Blessé** : vous perdez **15 ${CrowniclesIcons.unitValues.lostHealth}** de plus.`);
+		expect(text).toContain("**Lent** · Fin");
+	});
+
 	it("keeps the repayment notice alongside the activity in the same journal result", async () => {
 		const text = renderedText(await renderAnswer("CommandReportBigEventResultRes", {
 			...BIG_EVENT_RESULT, money: 120, debtNowRepayable: true, effect: { name: "sleeping", time: 180 }

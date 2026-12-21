@@ -3,7 +3,7 @@ import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import {
-	applyOutcomeEffectUnderLock, applyOutcomeHealthUnderLock, OutcomeEffectResult, OutcomeRandomItem
+	applyOutcomeEffectUnderLock, applyOutcomeHealthUnderLock, OutcomeEffectResult, OutcomeHealthResult, OutcomeRandomItem
 } from "./PossibilityOutcome";
 
 /**
@@ -41,9 +41,8 @@ export type OutcomeFight = {
 /**
  * Values shown to the player after the fight
  */
-export type OutcomeFightConsequencesResult = OutcomeEffectResult & {
+export type OutcomeFightConsequencesResult = OutcomeEffectResult & OutcomeHealthResult & {
 	money: number;
-	health: number;
 	experience: number;
 };
 
@@ -86,7 +85,7 @@ export async function applyOutcomeFightConsequencesUnderLock(
 	return {
 		money: await applyFightMoneyUnderLock(consequences?.money, player, response),
 		experience: await applyFightExperienceUnderLock(consequences?.experience, player, response),
-		health: await applyOutcomeHealthUnderLock(consequences?.health, player, response),
+		...await applyOutcomeHealthUnderLock(consequences?.health, player, response),
 		...consequences?.effect ? await applyOutcomeEffectUnderLock(consequences, player, response) : {}
 	};
 }

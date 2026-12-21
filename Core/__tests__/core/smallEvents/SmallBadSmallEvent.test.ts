@@ -47,7 +47,9 @@ describe("damage in the small event journal", () => {
 		const { response } = await runSmallEvent(bigBad, harness.caller());
 
 		expect(harness.row.health).toBe(50 - loss);
-		expect(packetOf(response, SmallEventBigBadPacket).lifeLost).toBe(loss);
+		const packet = packetOf(response, SmallEventBigBadPacket);
+		expect(packet.lifeLost).toBe(loss);
+		expect(packet.extraDamage).toEqual(effect === Effect.HURT ? { affectionId: effect.id, amount: 9 } : undefined);
 		expect(response.some(packet => packet instanceof PlayerHealthAffectedPacket)).toBe(false);
 	});
 

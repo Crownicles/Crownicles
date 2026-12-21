@@ -42,7 +42,7 @@ import { StringUtils } from "../../utils/StringUtils";
 import { getChoiceLabel } from "../../utils/MaskedChoicesUtils";
 import { sendWithRemedies } from "../../utils/AffectionDetails";
 import {
-	formatActivityPause, formatAffectionNotice
+	baseDamage, formatActivityPause, formatAffectionNotice, withExtraDamage
 } from "../../utils/AlterationDisplayUtils";
 import {
 	FIGHT_AFFECTION_PERSPECTIVES, formatFighterAffection
@@ -173,7 +173,7 @@ type ConditionTriplet = [Condition, string, Omit<I18nCrowniclesOptions, "lng">];
 /**
  * Values displayed after a big event outcome or after the fight it triggered
  */
-type ReportResultValues = Pick<CommandReportBigEventResultRes, "money" | "health" | "experience" | "effect">
+type ReportResultValues = Pick<CommandReportBigEventResultRes, "money" | "health" | "extraDamage" | "experience" | "effect">
 	& Partial<Pick<CommandReportBigEventResultRes, "score" | "energy" | "gems" | "tokens" | "materials" | "petLove" | "karma">>
 	& Partial<Pick<CommandReportBigEventFightResultRes, "lostScore">>;
 
@@ -207,7 +207,7 @@ function getStatsTriplets(packet: ReportResultValues, lng: Language): ConditionT
 		[
 			packet.health < 0,
 			"healthLoose",
-			{ health: -packet.health }
+			{ health: baseDamage(-packet.health, packet.extraDamage) }
 		],
 		[
 			packet.health > 0,
@@ -324,7 +324,7 @@ async function sendEventResult(interaction: CrowniclesInteraction, packet: Event
 	]);
 	const click = "won" in packet ? null : MessagesUtils.getButtonClick(context);
 	await sendWithRemedies(interaction, packet.affectionNotice?.sheet, {
-		content,
+		content: withExtraDamage(content, packet.extraDamage, lng),
 		...status ? { embeds: [new CrowniclesEmbed().setDescription(status)] } : {}
 	}, options => click ? click.editReply(options) : interaction.channel.send(options));
 }

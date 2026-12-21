@@ -1,7 +1,9 @@
 {
   "alterations": {
     "healthShare": {
-      "loss": "{emote:unitValues.lostHealth} LP verloren: **{{affected, number}}**, davon **{{share, number}}** {{reason}}.",
+      "loss": "{emote:unitValues.lostHealth} LP verloren: **{{amount, number}}**.",
+      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: Du verlierst zusätzlich **{{amount, number}} {emote:unitValues.lostHealth}**.",
+      "title": "{{pseudo}}, dein Zustand wirkt sich auf deine Gesundheit aus",
       "heal": "{emote:unitValues.health} LP erhalten: **{{affected, number}}** statt **{{nominal, number}}** {{reason}}.",
       "reason": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
       "reason_infectedWound": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",

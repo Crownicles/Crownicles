@@ -7,7 +7,9 @@ import {
 	REMEDY_SOURCES, RemedySource
 } from "../../../Lib/src/constants/AffectionSheetConstants";
 import { Language } from "../../../Lib/src/Language";
-import { HealthAffectionShare } from "../../../Lib/src/types/AlterationTypes";
+import {
+	ExtraDamage, HealthAffectionShare
+} from "../../../Lib/src/types/AlterationTypes";
 import { Effect } from "../../../Lib/src/types/Effect";
 import {
 	AFFECTION_MINIMUM_DURATION_TRIGGERS,
@@ -114,26 +116,34 @@ function formatInheritance(inheritedFrom: string[] | undefined, lng: Language): 
 	}))));
 }
 
-/**
- * The part of a health change due to the affection of the player
- * @param share
- * @param lng
- */
+export function baseDamage(total: number, extra?: ExtraDamage): number {
+	return total - (extra?.amount ?? 0);
+}
+
+export function withExtraDamage(story: string, extra: ExtraDamage | undefined, lng: Language): string {
+	if (!extra) {
+		return story;
+	}
+	return StringUtils.joinLines([
+		story, i18n.t("models:alterations.healthShare.extraDamage", {
+			lng, ...extra
+		})
+	]);
+}
+
 export function formatHealthShare(share: HealthAffectionShare, lng: Language): string {
-	const reason = i18n.t("models:alterations.healthShare.reason", {
-		lng, context: share.affectionId, affectionId: share.affectionId
-	});
 	if (share.nominal < 0) {
-		return i18n.t("models:alterations.healthShare.loss", {
-			lng,
-			reason,
-			affected: -share.affected,
-			share: share.nominal - share.affected
-		});
+		return withExtraDamage(i18n.t("models:alterations.healthShare.loss", {
+			lng, amount: -share.nominal
+		}), {
+			affectionId: share.affectionId, amount: share.nominal - share.affected
+		}, lng);
 	}
 	return i18n.t("models:alterations.healthShare.heal", {
 		lng,
-		reason,
+		reason: i18n.t("models:alterations.healthShare.reason", {
+			lng, context: share.affectionId, affectionId: share.affectionId
+		}),
 		affected: share.affected,
 		nominal: share.nominal
 	});

@@ -37,6 +37,7 @@ import type { OutcomeFight } from "./OutcomeFight";
 import { EventTraces } from "./EventTraces";
 import { reportExperience } from "../../core/onboarding/OnboardingExperience";
 import { cureAffectionUnderLock } from "../../core/alterations/PlayerAlterations";
+import { extraDamageOf } from "../../core/alterations/AffectionHealth";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import {
 	buildAffectionNotice, snapshotAffection
@@ -174,18 +175,24 @@ async function applyOutcomeRemediesUnderLock(outcome: PossibilityOutcome, player
 	}
 }
 
-/** Both the journal and fight results already include the actual damage. */
-export async function applyOutcomeHealthUnderLock(health: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<number> {
+export type OutcomeHealthResult = Pick<CommandReportBigEventResultRes, "health" | "extraDamage">;
+
+/** Capture the impact of the current affection before the outcome can replace it. */
+export async function applyOutcomeHealthUnderLock(health: number | undefined, player: Locked<Player>, response: CrowniclesPacket[]): Promise<OutcomeHealthResult> {
 	if (!health) {
-		return 0;
+		return { health: 0 };
 	}
-	const { applied } = await player.addHealth({
+	const change = await player.addHealth({
 		amount: health,
 		response,
 		reason: NumberChangeReason.BIG_EVENT,
 		inlineAffectionShare: health < 0
 	});
-	return applied;
+	const extraDamage = extraDamageOf(change);
+	return {
+		health: change.applied,
+		...extraDamage ? { extraDamage } : {}
+	};
 }
 
 async function applyOutcomeKarma(outcome: PossibilityOutcome, player: Player, response: CrowniclesPacket[]): Promise<void> {
@@ -461,7 +468,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	await applyOutcomeRemediesUnderLock(possibilityOutcome.outcome[1], player, response);
 
 	// Health and oneshot before the score: the report that kills gives no points
-	const health = await applyOutcomeHealthUnderLock(possibilityOutcome.outcome[1].health, player, response);
+	const healthResult = await applyOutcomeHealthUnderLock(possibilityOutcome.outcome[1].health, player, response);
 	await applyOutcomeOneshot(possibilityOutcome.outcome[1], player, response);
 
 	// Score
@@ -504,7 +511,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 		outcomeId: possibilityOutcome.outcome[0],
 		score,
 		money,
-		health,
+		...healthResult,
 		energy,
 		gems,
 		tokens,

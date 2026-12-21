@@ -197,7 +197,7 @@ const INTERACTION_HANDLERS: Record<string, PetInteractionConfig> = {
 		execute: async ({
 			player, response, packet
 		}) => {
-			packet.amount = await applySmallEventDamageUnderLock(player, response, RandomUtils.rangedInt(SmallEventConstants.PET.HEALTH));
+			packet.amount = await applySmallEventDamageUnderLock(player, response, packet, RandomUtils.rangedInt(SmallEventConstants.PET.HEALTH));
 		}
 	},
 	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_MONEY]: createStatInteraction({

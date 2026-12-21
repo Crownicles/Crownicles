@@ -102,6 +102,12 @@ export type HealthAffectionShare = {
 	affected: number;
 };
 
+/** Part of the reported HP loss attributable to an affection, already included in the total. */
+export type ExtraDamage = {
+	affectionId: string;
+	amount: number;
+};
+
 /**
  * Why an affection refuses an action: the flag of its effects refusing it and the action, which together pick the
  * sentence told to the player

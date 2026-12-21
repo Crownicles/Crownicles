@@ -139,7 +139,9 @@ describe("small event player state", () => {
 		await reportSmallEvent.executeSmallEvent(response, player, {} as PacketContext, "bigBad");
 
 		expect((await Player.findByPk(player.id))?.getHealthValue()).toBe(24);
-		expect(response.filter(packet => packet instanceof SmallEventBigBadPacket)).toMatchObject([{ lifeLost: 26 }]);
+		expect(response.filter(packet => packet instanceof SmallEventBigBadPacket)).toMatchObject([{
+			lifeLost: 26, extraDamage: { affectionId: Effect.HURT.id, amount: 9 }
+		}]);
 		expect(response.some(packet => packet instanceof PlayerHealthAffectedPacket)).toBe(false);
 	});
 

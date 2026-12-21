@@ -10,6 +10,7 @@ vi.mock("../../src/utils/PacketUtils", () => ({
 }));
 
 import "../../src/packetHandlers/handlers/smallEvents/advanceTime";
+import "../../src/packetHandlers/handlers/smallEvents/bigBad";
 import "../../src/packetHandlers/handlers/smallEvents/boatAdvice";
 import "../../src/packetHandlers/handlers/smallEvents/doNothing";
 import "../../src/packetHandlers/handlers/smallEvents/farmer";
@@ -29,6 +30,8 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../Lib/src/packets/CrowniclesPacket";
 import { SmallEventAdvanceTimePacket } from "../../../Lib/src/packets/smallEvents/SmallEventAdvanceTimePacket";
+import { SmallEventBigBadPacket } from "../../../Lib/src/packets/smallEvents/SmallEventBigBadPacket";
+import { SmallEventBigBadKind } from "../../../Lib/src/types/SmallEventBigBadKind";
 import { SmallEventBoatAdvicePacket } from "../../../Lib/src/packets/smallEvents/SmallEventBoatAdvicePacket";
 import { SmallEventDoNothingPacket } from "../../../Lib/src/packets/smallEvents/SmallEventDoNothingPacket";
 import { SmallEventFarmerPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFarmerPacket";
@@ -114,6 +117,20 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 ];
 
 describe("story small events", () => {
+	it("explains the 17 HP hit and the 9 extra HP from the wound in the same journal without repeating the total", async () => {
+		vi.spyOn(Math, "random").mockReturnValue(0);
+		const { interaction, context } = fakeCommand("Traveller");
+		await dispatch(context, makePacket(SmallEventBigBadPacket, {
+			kind: SmallEventBigBadKind.LIFE_LOSS, lifeLost: 26, receivedStory: "", moneyLost: 0,
+			extraDamage: { affectionId: Effect.HURT.id, amount: 9 }
+		}));
+
+		const embeds = embedsOf(singleMessage(interaction));
+		expect(embeds).toHaveLength(1);
+		expect(embeds[0].description).toContain(`Vous perdez **17 ${CrowniclesIcons.unitValues.lostHealth}**.\n${CrowniclesIcons.effects.hurt} **Blessé** : vous perdez **9 ${CrowniclesIcons.unitValues.lostHealth}** de plus.`);
+		expect(embeds[0].description).not.toContain("26");
+	});
+
 	it.each(SMALL_EVENTS)("%o is told in the report journal of the player", async (packet, smallEventId, expectedTexts) => {
 		for (const draw of DRAWS) {
 			vi.spyOn(Math, "random").mockReturnValue(draw);

@@ -66,6 +66,7 @@ describe("damage in a fight outcome", () => {
 		const result = await applyOutcomeFightConsequencesUnderLock({ health: -17 }, harness.caller(), response);
 
 		expect(result.health).toBe(-26);
+		expect(result.extraDamage).toEqual({ affectionId: Effect.HURT.id, amount: 9 });
 		expect(harness.row.health).toBe(24);
 		expect(response).toEqual([]);
 	});

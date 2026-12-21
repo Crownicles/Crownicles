@@ -1,4 +1,4 @@
-import { SmallEventPacket } from "./SmallEventPacket";
+import { SmallEventWithDamage } from "./SmallEventPacket";
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
@@ -13,7 +13,7 @@ export const SmallEventBonusGuildPVEIslandEmote = {
 export type SmallEventBonusGuildPVEIslandEmote = typeof SmallEventBonusGuildPVEIslandEmote[keyof typeof SmallEventBonusGuildPVEIslandEmote];
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventBonusGuildPVEIslandPacket extends SmallEventPacket {
+export class SmallEventBonusGuildPVEIslandPacket extends SmallEventWithDamage {
 	event!: number;
 
 	result!: SmallEventBonusGuildPVEIslandResultType;

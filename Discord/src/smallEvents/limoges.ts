@@ -8,6 +8,9 @@ import { getRandomSmallEventIntro } from "../utils/SmallEventUtils";
 import { DiscordCollectorUtils } from "../utils/DiscordCollectorUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { StringUtils } from "../utils/StringUtils";
+import {
+	baseDamage, withExtraDamage
+} from "../utils/AlterationDisplayUtils";
 import { SmallEventLimogesPacket } from "../../../Lib/src/packets/smallEvents/SmallEventLimogesPacket";
 import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 
@@ -56,18 +59,17 @@ export async function limogesResult(packet: SmallEventLimogesPacket, context: Pa
 		outcome = i18n.t("smallEvents:limoges.failureFallback", { lng });
 	}
 	else {
-		const amountDisplay = packet.penalty.type === "time"
-			? i18n.formatDuration(packet.penalty.amount, lng)
-			: packet.penalty.amount;
+		const amount = baseDamage(packet.penalty.amount, packet.extraDamage);
+		const amountDisplay = packet.penalty.type === "time" ? i18n.formatDuration(amount, lng) : amount;
 		outcome = i18n.t(`smallEvents:limoges.penalties.${packet.penalty.type}`, {
 			lng,
-			amount: packet.penalty.amount,
+			amount,
 			amountDisplay
 		});
 	}
 
 	const recapKey = `smallEvents:limoges.recap.${packet.isSuccess ? "success" : "failure"}.${packet.shouldHaveAccepted ? "accept" : "refuse"}`;
-	const description = `${i18n.t(recapKey, { lng })}\n\n${outcome}`;
+	const description = StringUtils.joinParagraphs([i18n.t(recapKey, { lng }), withExtraDamage(outcome, packet.extraDamage, lng)]);
 
 	await MessagesUtils.editClickReply(context, {
 		embeds: [

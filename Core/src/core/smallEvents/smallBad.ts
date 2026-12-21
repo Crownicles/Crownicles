@@ -24,7 +24,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 		response.push(packet);
 		switch (packet.issue) {
 			case SmallEventBadIssue.HEALTH:
-				packet.amount = await applySmallEventDamageUnderLock(player, response, RandomUtils.rangedInt(SmallEventConstants.SMALL_BAD.HEALTH));
+				packet.amount = await applySmallEventDamageUnderLock(player, response, packet, RandomUtils.rangedInt(SmallEventConstants.SMALL_BAD.HEALTH));
 				break;
 
 			case SmallEventBadIssue.MONEY:

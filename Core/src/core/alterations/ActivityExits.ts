@@ -17,7 +17,10 @@ import {
 	snapshotAffection, tellFallenAffection
 } from "./AffectionSheet";
 import { getNextBedAvailableAt } from "../utils/BedUtils";
-import { applyAffectionToHealthChange } from "./AffectionHealth";
+import {
+	applyAffectionToHealthChange, extraDamageOf
+} from "./AffectionHealth";
+import type { ExtraDamage } from "../../../../Lib/src/types/AlterationTypes";
 
 /**
  * The affection of a player once an activity was left early, with its normal end
@@ -168,6 +171,7 @@ export type SetOffResult = {
 } | {
 	refusal?: undefined;
 	healthLost: number;
+	extraDamage?: ExtraDamage;
 	after: AffectionAfterExit;
 };
 
@@ -221,8 +225,10 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 		duration: slowness
 	});
 	await tellFallenAffection(player, Effect.SLOW, notice.response, previous);
+	const extraDamage = extraDamageOf(healthChange);
 	return {
 		healthLost: -healthChange.applied,
+		...extraDamage ? { extraDamage } : {},
 		after: affectionAfterExit(player, affection)
 	};
 }

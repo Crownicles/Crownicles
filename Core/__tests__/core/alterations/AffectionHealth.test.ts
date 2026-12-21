@@ -2,7 +2,7 @@ import {
 	describe, expect, it
 } from "vitest";
 import {
-	applyAffectionToHealthChange, computeSpreadHealthLoss
+	applyAffectionToHealthChange, computeSpreadHealthLoss, extraDamageOf
 } from "../../../src/core/alterations/AffectionHealth";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
@@ -37,6 +37,17 @@ describe("applyAffectionToHealthChange", () => {
 		expect(change(10, Effect.HURT)).toEqual({ amount: 10 });
 		expect(change(-10, Effect.SICK)).toEqual({ amount: -10 });
 		expect(change(-10, Effect.INJURED)).toEqual({ amount: -10 });
+	});
+
+	it("only counts extra damage up to the HP the player could actually lose", () => {
+		const { share } = change(-17, Effect.INFECTED_WOUND);
+		expect(extraDamageOf({ applied: -20, share })).toEqual({ affectionId: Effect.INFECTED_WOUND.id, amount: 3 });
+		expect(extraDamageOf({ applied: -17, share })).toBeUndefined();
+		expect(extraDamageOf({ applied: -10, share })).toBeUndefined();
+	});
+
+	it("never treats a reduced heal as extra damage", () => {
+		expect(extraDamageOf({ applied: 5, share: change(10, Effect.SICK).share })).toBeUndefined();
 	});
 
 	it("halves the heals of a sick player", () => {

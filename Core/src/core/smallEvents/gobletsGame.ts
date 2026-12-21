@@ -74,7 +74,7 @@ async function manageHealthLost(
 	if (malus === SmallEventGobletsGameMalus.END) {
 		packet.value = Math.round(packet.value * SmallEventConstants.GOBLETS_GAME.HEALTH_LOST.END_INTENSIFIER - SmallEventConstants.GOBLETS_GAME.HEALTH_LOST.END_ADJUSTER);
 	}
-	packet.value = await applySmallEventDamageUnderLock(player, response, packet.value);
+	packet.value = await applySmallEventDamageUnderLock(player, response, packet, packet.value);
 }
 
 /**

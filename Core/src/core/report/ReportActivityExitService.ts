@@ -151,6 +151,7 @@ export async function handleSetOff(player: Player, response: CrowniclesPacket[])
 		response.push(makePacket(CommandReportSetOffRes, {
 			...notices,
 			healthLost: result.healthLost,
+			...result.extraDamage ? { extraDamage: result.extraDamage } : {},
 			affection: toTimedAffectionData(lockedPlayer, result.after)
 		}));
 	});

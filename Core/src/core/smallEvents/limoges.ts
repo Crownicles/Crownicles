@@ -93,6 +93,7 @@ async function applyFavorableOutcome(
 async function applyUnfavorableOutcome(
 	player: Player,
 	response: CrowniclesPacket[],
+	packet: SmallEventLimogesPacket,
 	properties: LimogesProperties
 ): Promise<Required<SmallEventLimogesPacket>["penalty"]> {
 	const filteredPenaltyTypes = PENALTY_TYPES.filter(type => {
@@ -113,7 +114,7 @@ async function applyUnfavorableOutcome(
 
 	switch (penaltyType) {
 		case SmallEventLimogesPenaltyType.HEALTH: {
-			amount = await applySmallEventDamageUnderLock(player, response, RandomUtils.rangedInt(properties.penalty.health));
+			amount = await applySmallEventDamageUnderLock(player, response, packet, RandomUtils.rangedInt(properties.penalty.health));
 			await player.save();
 			break;
 		}
@@ -165,7 +166,7 @@ function getEndCallback(
 				packet.reward = await applyFavorableOutcome(lockedPlayer, response, properties);
 			}
 			else {
-				packet.penalty = await applyUnfavorableOutcome(lockedPlayer, response, properties);
+				packet.penalty = await applyUnfavorableOutcome(lockedPlayer, response, packet, properties);
 			}
 
 			response.push(makePacket(SmallEventLimogesPacket, packet));

@@ -102,7 +102,7 @@ async function applyOutcome(result: SmallEventWitchResultPacket, selectedEvent: 
 		await selectedEvent.giveEffect(player, response);
 	}
 	if (outcome === WitchActionOutcomeType.LIFE_LOSS) {
-		result.lifeLoss = await applySmallEventDamageUnderLock(player, response, SmallEventConstants.WITCH.BASE_LIFE_POINTS_REMOVED_AMOUNT);
+		result.lifeLoss = await applySmallEventDamageUnderLock(player, response, result, result.lifeLoss);
 	}
 	else if (outcome === WitchActionOutcomeType.POTION) {
 		const potionToGive: GenerateRandomItemOptions = selectedEvent.generatePotionWitchAction() ?? {};

@@ -5,6 +5,9 @@ import { Effect } from "../../../Lib/src/types/Effect";
 import { WitchActionOutcomeType } from "../../../Lib/src/types/WitchActionOutcomeType";
 import i18n from "../translations/i18n";
 import { StringUtils } from "../utils/StringUtils";
+import {
+	baseDamage, withExtraDamage
+} from "../utils/AlterationDisplayUtils";
 
 /**
  * Check if the packet represents an occupied effect with a time penalty
@@ -59,8 +62,10 @@ export function buildWitchResultDescription(packet: SmallEventWitchResultPacket,
 	const outcomeTranslationToLoad = packet.outcome === WitchActionOutcomeType.EFFECT
 		? `smallEvents:witch.witchEventResults.outcomes.2.${packet.effectId}`
 		: `smallEvents:witch.witchEventResults.outcomes.${packet.outcome + 1}`;
-	return `${StringUtils.getRandomTranslation(introToLoad, lng, {
+	const intro = StringUtils.getRandomTranslation(introToLoad, lng, {
 		witchEvent: `${i18n.t(`smallEvents:witch.witchEventNames.${packet.ingredientId}`, { lng })} ${CrowniclesIcons.witchSmallEvent[packet.ingredientId]}`
 			.toLowerCase()
-	})} ${StringUtils.getRandomTranslation(outcomeTranslationToLoad, lng, { lifeLoss: packet.lifeLoss })}${buildTimeOutro(packet, lng)}${buildForcedEffectEmoji(packet)}`;
+	});
+	const outcome = StringUtils.getRandomTranslation(outcomeTranslationToLoad, lng, { lifeLoss: baseDamage(packet.lifeLoss, packet.extraDamage) });
+	return withExtraDamage(`${intro} ${outcome}${buildTimeOutro(packet, lng)}${buildForcedEffectEmoji(packet)}`, packet.extraDamage, lng);
 }
