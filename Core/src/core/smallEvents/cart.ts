@@ -52,6 +52,16 @@ function refusesPaidRide(player: Player, destination: CartResult, response: Crow
 	return destination.price > 0 && refuseSpendingWhileInDebt(player, response);
 }
 
+/**
+ * Log the ride from the map link the player is leaving
+ */
+function logCartTeleportation(player: Player, newMapLink: MapLink): void {
+	const originMapLink = MapLinkDataController.instance.getById(player.mapLinkId);
+	if (originMapLink) {
+		crowniclesInstance?.logsDatabase.logTeleportation(player.keycloakId, originMapLink, newMapLink).then();
+	}
+}
+
 async function runCartEndCallbackUnderLock(
 	player: Locked<Player>,
 	destination: CartResult,
@@ -84,10 +94,7 @@ async function runCartEndCallbackUnderLock(
 			await PlayerSmallEvents.removeSmallEventsOfPlayer(player.id);
 			packet.pointsWon = scoreParameters.amount;
 			const newMapLink = destination.isScam && destination.scamDestination ? destination.scamDestination : destination.destination;
-			const originMapLink = MapLinkDataController.instance.getById(player.mapLinkId);
-			if (originMapLink) {
-				crowniclesInstance?.logsDatabase.logTeleportation(player.keycloakId, originMapLink, newMapLink).then();
-			}
+			logCartTeleportation(player, newMapLink);
 			await player.spendMoney({
 				amount: destination.price, response, reason: NumberChangeReason.SMALL_EVENT
 			});
