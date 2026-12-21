@@ -470,6 +470,9 @@ export class CommandReportEnchanterDisenchantRes extends CrowniclesPacket {
 export class CommandReportCityOfferChangedRes extends CrowniclesPacket {}
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportCityInventoryFullRes extends CrowniclesPacket {}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportBuyHomeRes extends CrowniclesPacket {
 	cost!: number;
 }

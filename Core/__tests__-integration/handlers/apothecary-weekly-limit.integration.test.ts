@@ -180,7 +180,7 @@ describe("Weekly limit of the apothecary", () => {
 		});
 		const response: CrowniclesPacket[] = [];
 		await collectors.ReactionCollectorController.reactPacket(response, await selectTea(buyer));
-		expect(response.map(packet => packet.constructor.name)).toEqual(["ReactionCollectorStopPacket", "CommandReportCityOfferChangedRes"]);
+		expect(response.map(packet => packet.constructor.name)).toEqual(["ReactionCollectorStopPacket", "CommandReportCityInventoryFullRes"]);
 		expect((await buyer.reload()).money).toBe(TEA_PRICE);
 		expect(await countTea(buyer)).toBe(2);
 		expect(await apothecary.getRemainingApothecaryRemedies(buyer)).toBe(1);

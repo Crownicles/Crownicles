@@ -13,7 +13,9 @@ import * as ItemUtils from "../../../src/core/utils/ItemUtils";
 import {
 	CommandShopBoughtTooMuchRemedies, CommandShopNotEnoughCurrency
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorShop";
-import { CommandReportCityOfferChangedRes } from "../../../../Lib/src/packets/commands/CommandReportPacket";
+import {
+	CommandReportCityInventoryFullRes, CommandReportCityOfferChangedRes
+} from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { ErrorMoneyFrozenByDebtPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
 import {
 	CrowniclesPacket, PacketContext
@@ -178,7 +180,7 @@ describe("buying a remedy", () => {
 	it("refuses a full inventory without payment, quota claim or replacement collector", async () => {
 		vi.mocked(buyer.giveItem).mockResolvedValue(false);
 		expect(await buyTea()).toEqual({ success: false });
-		expect(response).toEqual([expect.any(CommandReportCityOfferChangedRes)]);
+		expect(response).toEqual([expect.any(CommandReportCityInventoryFullRes)]);
 		expect(buyer.money).toBe(herbalTeaOffer(newcomer).price);
 		expect(PlayerApothecaryQuota.upsert).not.toHaveBeenCalled();
 		expect(ItemUtils.recordItemDelivery).not.toHaveBeenCalled();

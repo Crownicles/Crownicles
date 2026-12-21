@@ -1,7 +1,9 @@
 import {
 	BuyCallbackResult, CommandShopBoughtTooMuchRemedies, ShopItem
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorShop";
-import { CommandReportCityOfferChangedRes } from "../../../../Lib/src/packets/commands/CommandReportPacket";
+import {
+	CommandReportCityInventoryFullRes, CommandReportCityOfferChangedRes
+} from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import {
 	COOKED_REMEDIES, CookedRemedy
 } from "../../../../Lib/src/constants/AlterationConstants";
@@ -131,7 +133,8 @@ async function buyRemedyUnderLock(buyer: Locked<Player>, offer: RemedyOffer, res
 		return { success: false };
 	}
 	if (!await buyer.giveItem(offer.potion)) {
-		return refuseOffer(response);
+		response.push(makePacket(CommandReportCityInventoryFullRes, {}));
+		return { success: false };
 	}
 	await bufferUntilCommit(response, async packets => {
 		await payForRemedyUnderLock(buyer, offer.price, packets);

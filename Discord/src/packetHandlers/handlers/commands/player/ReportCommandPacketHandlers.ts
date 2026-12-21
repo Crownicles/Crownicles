@@ -20,6 +20,7 @@ import {
 	CommandReportRoyalBlacksmithNotEnoughMoneyRes,
 	CommandReportRoyalBlacksmithUpgradeRes,
 	CommandReportBuyHomeRes,
+	CommandReportCityInventoryFullRes,
 	CommandReportCityOfferChangedRes,
 	CommandReportEatInnMealCooldownRes,
 	CommandReportDoctorRes,
@@ -383,6 +384,11 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportCityOfferChangedRes)
 	async reportCityOfferChangedRes(context: PacketContext, _packet: CommandReportCityOfferChangedRes): Promise<void> {
 		await handleClassicError(context, "commands:report.city.offerChanged");
+	}
+
+	@packetHandler(CommandReportCityInventoryFullRes)
+	async reportCityInventoryFullRes(context: PacketContext, _packet: CommandReportCityInventoryFullRes): Promise<void> {
+		await handleClassicError(context, "commands:report.city.homes.chest.inventoryFullLabel");
 	}
 
 	@packetHandler(CommandReportEquipmentChangedRes)
