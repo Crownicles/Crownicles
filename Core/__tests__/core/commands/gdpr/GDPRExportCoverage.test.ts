@@ -153,6 +153,7 @@ const EXPORTED_TABLES = {
 	"LogsPlayersClassChanges": "logs/25_class_changes.csv",
 	"LogsPlayersTravels": "logs/26_travels.csv",
 	"LogsPlayersTeleportations": "logs/27_teleportations.csv",
+	"LogsPlayersTeleportationsLegacy": "logs/27_teleportations_legacy.csv",
 	"LogsPlayersTimewarps": "logs/28_timewarps.csv",
 	"LogsPlayersPossibilities": "logs/29_event_possibilities.csv",
 	"LogsPlayersSmallEvents": "logs/30_small_events.csv",

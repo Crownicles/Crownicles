@@ -5,10 +5,9 @@ import {
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import i18n from "../../translations/i18n";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, EmbedField, User
+	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, EmbedField, User, SlashCommandBuilder
 } from "discord.js";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { DiscordCache } from "../../bot/DiscordCache";

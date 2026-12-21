@@ -2491,17 +2491,22 @@
       "gardenAllPlantsReady": "Toutes les plantes du jardin prêtes à être récoltées",
       "royalLetter": "Lettre du roi"
     },
-    "enableDisable": "Activer/Désactiver",
-    "sendLocationField": "Endroit d'envoi :",
-    "sendLocation": "Endroit d'envoi",
-    "embedTitle": "Gestion des notifications",
-    "enabledField": "Activées :",
-    "inDM": "En message privé",
-    "inChannel": "Dans le salon {{channel}}",
-    "footerEnableDisable": "Utilisez les boutons ci-dessous pour activer ou désactiver les notifications.",
-    "back": "Retour",
-    "footerSendLocation": "Utilisez les boutons ci-dessous pour choisir où vous souhaitez recevoir les notifications.",
-    "selectPlaceholder": "Sélectionnez une notification à modifier"
+    "enableAll": "Tout activer",
+    "disableAll": "Tout désactiver",
+    "title": "## {emote:notifications.bell} Gestion des notifications",
+    "categories": {
+      "adventure": "Aventure",
+      "guild": "Guilde",
+      "petAndGarden": "Familier et jardin"
+    },
+    "deliveries": {
+      "dm": "Message privé",
+      "here": "Ce salon",
+      "elsewhere": "Autre salon",
+      "off": "Désactivée"
+    },
+    "type": "{{emote}} **{{name}}**",
+    "typeElsewhere": "{{emote}} **{{name}}**\n-# Dans le salon {{channel}}"
   },
   "maintenance": {
     "title": "Maintenance",

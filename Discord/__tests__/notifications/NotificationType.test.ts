@@ -21,7 +21,7 @@ describe("notification types", () => {
 
 	it.each(NotificationsTypes.ALL.map(type => [type.customId, type] as const))("%s reads and changes only its own settings", (_customId, type) => {
 		const configuration = configurationOfEveryType();
-		type.toggleCallback(configuration);
+		type.setEnabledCallback(configuration, true);
 		type.changeSendTypeCallback(configuration, NotificationSendTypeEnum.CHANNEL, "channel");
 
 		expect(type.value(configuration)).toEqual({

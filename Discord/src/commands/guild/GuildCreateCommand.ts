@@ -5,7 +5,7 @@ import {
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import i18n from "../../translations/i18n";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
-import { SlashCommandBuilder } from "@discordjs/builders";
+import { SlashCommandBuilder } from "discord.js";
 import { DiscordCache } from "../../bot/DiscordCache";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 import { CrowniclesErrorEmbed } from "../../messages/CrowniclesErrorEmbed";
