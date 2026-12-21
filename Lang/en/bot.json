@@ -25,7 +25,7 @@
   "totalUsersCount": "**Total user count: `{{count}}`**",
   "notificationTitle": "Notification",
   "notificationAlterationsEnded": "Ended naturally: **{{alterations}}**.",
-  "notificationRecovered": "You're fully rested! Use {command:respawn} to set off again with **100% of your HP**.",
+  "notificationRecovered": "You're fully rested! Use {command:respawn} to set off again with **100% of your health**.",
   "notificationFooter": "You are receiving this message because notifications are active. To change this setting, use the command /notifications",
   "notificationsNoChannelAccess": "{emote:messages.refuse} It seems that the bot no longer has access to your notification channel, notifications will now be in private messages. To change the notification mode, please run the {command:notifications} command.",
   "notificationReachDestination": "You arrived at **{{destination}}**!",

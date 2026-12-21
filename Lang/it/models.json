@@ -1,7 +1,7 @@
 {
   "alterations": {
     "healthShare": {
-      "loss": "{emote:unitValues.lostHealth} PV persi: **{{amount, number}}**.",
+      "loss": "{emote:unitValues.lostHealth} Vita persa: **{{amount, number}}**.",
       "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: perdi **{{amount, number}} {emote:unitValues.lostHealth}** in più.",
       "title": "{{pseudo}}, la tua condizione influisce sulla tua salute",
       "heal": "{emote:unitValues.health} PV recuperati: **{{affected, number}}** invece di **{{nominal, number}}**, {{reason}}.",
@@ -20,7 +20,7 @@
       "anyInn": "alla locanda di una città o a casa"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Pozione di cura**: −{{minutes}} min per ogni PV indicato sulla pozione, anche con la vita al massimo.",
+      "healthPotion": "{emote:itemNatures.1} **Pozione di cura**: −{{minutes}} min per ogni punto vita indicato sulla pozione, anche con la vita al massimo.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fine naturale**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fine naturale**: alla fine del prossimo evento",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fine naturale**: alla scelta della prossima destinazione",
@@ -65,9 +65,9 @@
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "effects": {
       "fragile": "Subisci più danni.",
-      "healingMultiplier": "Le cure ti restituiscono meno PV.",
-      "maxHealthRatio": "Le cure non possono portarti oltre il **{{healthCap, number}}%** dei tuoi PV massimi.",
-      "spreadHealthLossRatio": "Perdi PV gradualmente. Questo effetto non può farti scendere sotto **{{minHealth, number}} PV**.",
+      "healingMultiplier": "Le cure sono meno efficaci.",
+      "maxHealthRatio": "Le cure non possono portarti oltre il **{{healthCap, number}}%** della tua vita massima.",
+      "spreadHealthLossRatio": "Perdi vita gradualmente. Questo effetto non può farti scendere sotto **{{minHealth, number}}** {emote:unitValues.health}.",
       "randomDestination": "La tua prossima destinazione sarà scelta a caso al posto tuo.",
       "masksChoices": "In alcuni eventi il testo delle opzioni è nascosto. Puoi comunque usare i pulsanti.",
       "randomBigEventChoiceChance": "Durante un grande evento, un'azione casuale può sostituire quella che scegli.",
@@ -2441,7 +2441,7 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, sei al tappeto!",
-    "koDesc": "{emote:effects.dead} Usa {command:respawn} per ripartire subito con il **{{percent, number}}%** dei tuoi punti vita.\nCon il riposo recuperi PV a poco a poco. Avrai di nuovo tutti i punti vita {{time}}.",
+    "koDesc": "{emote:effects.dead} Usa {command:respawn} per ripartire subito con il **{{percent, number}}%** dei tuoi punti vita.\nCon il riposo recuperi vita a poco a poco. Avrai di nuovo tutta la vita {{time}}.",
     "koDmTitle": "Il tuo viaggio si è interrotto",
     "koDmDesc": "{emote:effects.dead} Sei al tappeto. Puoi rimetterti subito in cammino con il **{{percent, number}}%** dei tuoi punti vita usando {command:respawn}.\n\nSe resti a terra, riprenderai le forze a poco a poco. Avrai di nuovo tutti i punti vita {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}svenimento",

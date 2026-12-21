@@ -41,7 +41,7 @@ describe("The sheet of an affection on Discord", () => {
 			remedies: [{ remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.CITY_INN }]
 		});
 		const text = plain(formatAffectionSheet(hurt, lng, NOW));
-		expect(text).toContain("−1 min par PV indiqué sur la potion, même si votre vie est au maximum.");
+		expect(text).toContain("−1 min par point de vie indiqué sur la potion, même si votre vie est au maximum.");
 		expect(text).not.toContain("25 %");
 		expect(formatAffectionSheet(hurt, lng, hurt.endTime)).not.toContain("Potion de soin");
 	});
@@ -147,7 +147,7 @@ describe("The sheet of an affection on Discord", () => {
 		const detail = plain(formatAffectionSheet(affection, lng, NOW));
 		expect(detail).toContain("**Baume cicatrisant** : dans votre inventaire");
 		expect(detail).toContain("**Gravement blessé**");
-		expect(detail).toContain("- Vous subissez plus de dégâts.\n- Les soins vous rendent moins de PV.");
+		expect(detail).toContain("- Vous subissez plus de dégâts.\n- Les soins sont moins efficaces.");
 		expect(detail).toContain("**Fin naturelle** : au plus tôt <t:1795266000:R>, une fois le prochain événement terminé");
 		expect(detail).toContain("**Tisane médicinale**");
 		expect(detail.indexOf("**Baume cicatrisant**")).toBeLessThan(detail.indexOf("**Lit**"));
@@ -158,8 +158,8 @@ describe("The sheet of an affection on Discord", () => {
 	it("shows the healing cap and the health floor as concrete limits", () => {
 		const injured = formatAffectionSheet(sheet({ affectionId: "injured", effects: ["maxHealthRatio"] }), lng, NOW);
 		const freezing = formatAffectionSheet(sheet({ affectionId: "freezing", effects: ["spreadHealthLossRatio"] }), lng, NOW);
-		expect(plain(injured)).toContain("**50 %** de vos PV maximum");
-		expect(plain(freezing)).toContain("**1 PV**");
+		expect(plain(injured)).toContain("**50 %** de votre vie maximale");
+		expect(plain(freezing)).toContain(`**1** ${CrowniclesIcons.unitValues.health}`);
 	});
 
 	it("distinguishes the boat restriction from the random destination", () => {

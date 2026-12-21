@@ -20,7 +20,7 @@
       "anyInn": "en la posada de una ciudad o en casa"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Poción de salud**: −{{minutes}} min por cada PV indicado en la poción, incluso con la vida al máximo.",
+      "healthPotion": "{emote:itemNatures.1} **Poción de salud**: −{{minutes}} min por cada punto de vida indicado en la poción, incluso con la vida al máximo.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fin natural**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fin natural**: al terminar el próximo evento",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fin natural**: al elegir el próximo destino",
@@ -65,9 +65,9 @@
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "effects": {
       "fragile": "Recibes más daño.",
-      "healingMultiplier": "Las curaciones te devuelven menos PV.",
-      "maxHealthRatio": "Las curaciones no pueden elevar tus PV por encima del **{{healthCap, number}} %** del máximo.",
-      "spreadHealthLossRatio": "Pierdes PV poco a poco. Este efecto no puede dejarte con menos de **{{minHealth, number}} PV**.",
+      "healingMultiplier": "Las curas son menos eficaces.",
+      "maxHealthRatio": "Las curas no pueden elevar tu vida por encima del **{{healthCap, number}} %** del máximo.",
+      "spreadHealthLossRatio": "Pierdes vida poco a poco. Este efecto no puede dejarte con menos de **{{minHealth, number}}** {emote:unitValues.health}.",
       "randomDestination": "Tu próximo destino se elegirá al azar por ti.",
       "masksChoices": "En algunos eventos se oculta el texto de las opciones. Puedes seguir usando los botones.",
       "randomBigEventChoiceChance": "En un evento importante, otra acción al azar puede sustituir a la que elijas.",
@@ -2441,7 +2441,7 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, ¡te han noqueado!",
-    "koDesc": "{emote:effects.dead} Usa {command:respawn} para volver ahora con el **{{percent, number}}%** de tu vida.\nAl descansar recuperas PV poco a poco. Recuperarás toda la vida {{time}}.",
+    "koDesc": "{emote:effects.dead} Usa {command:respawn} para volver ahora con el **{{percent, number}}%** de tu vida.\nAl descansar recuperas vida poco a poco. Recuperarás toda la vida {{time}}.",
     "koDmTitle": "Tu viaje se ha interrumpido",
     "koDmDesc": "{emote:effects.dead} Te han noqueado. Puedes retomar el viaje ahora con el **{{percent, number}}%** de tu vida usando {command:respawn}.\n\nSi te quedas en el suelo, irás recobrando fuerzas. Recuperarás toda la vida {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}desmayos",

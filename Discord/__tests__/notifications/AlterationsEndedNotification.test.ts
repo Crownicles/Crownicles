@@ -79,7 +79,7 @@ describe("natural alteration end notifications", () => {
 		expect(discord.broadcastEval).toHaveBeenCalledOnce();
 		const { context } = discord.broadcastEval.mock.calls[0][1];
 		expect(context.channel).toBe("456");
-		expect(context.embedNotification.embeds[0].data.description).toContain("100 % de vos PV");
+		expect(context.embedNotification.embeds[0].data.description).toContain("100 % de votre vie");
 		expect(discord.send).not.toHaveBeenCalled();
 	});
 

@@ -273,7 +273,7 @@ describe("respawn", () => {
 		}).creationPacket("return", Date.now() + 60_000);
 		await createRespawnCollector(context, packet);
 		const message = singleMessage(interaction);
-		expect(componentsOf(message).map(button => button.label)).toEqual(["Repartir avec 100 PV", "Rester à terre", "Pourquoi ce montant ?"]);
+		expect(componentsOf(message).map(button => button.label)).toEqual([`Repartir avec 100 ${CrowniclesIcons.unitValues.health}`, "Rester à terre", "Pourquoi ce montant ?"]);
 		const collector = interaction.collectors[0];
 		const explain = fakeClick(interaction.user, "explainBill");
 		const before = sentPackets(ReactionCollectorReactPacket).length;

@@ -264,7 +264,7 @@ describe("alteration events", () => {
 		}));
 
 		expect(embed.description).toContain("Vous ouvrez les yeux");
-		expect(embed.description).not.toContain("Les soins vous rendent moins de PV.");
+		expect(embed.description).not.toContain("Les soins sont moins efficaces.");
 		expect(embed.description).not.toContain("en est venu");
 		expect(embed.description).not.toContain("Vie récupérée");
 		expect(embed.description).toContain("Vie gagnée : **5** au lieu de **10**, car vous êtes");
@@ -341,7 +341,7 @@ describe("alteration events", () => {
 		expect(JSON.stringify(message.payload)).toContain("Voir les remèdes");
 		const click = fakeClick(interaction.user, "heal");
 		await clickOn(interaction.collectors[0], click);
-		expect(JSON.stringify(click.messages[0].payload)).toContain("Les soins vous rendent moins de PV.");
+		expect(JSON.stringify(click.messages[0].payload)).toContain("Les soins sont moins efficaces.");
 		expect(JSON.stringify(click.messages[0].payload)).toContain("**Tisane médicinale** : recette encore inconnue");
 		expect(click.messages[0].payload).toMatchObject({ flags: MessageFlags.Ephemeral });
 	});

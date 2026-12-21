@@ -27,6 +27,7 @@ import {
 	CommandReportSetOffPacketReq, CommandReportTravelSummaryRes, CommandReportUseTokensPacketReq, CommandReportWakeUpPacketReq
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { AffectionSheet } from "../../../../Lib/src/types/AffectionSheet";
 import {
 	AFFECTION_MINIMUM_DURATION_TRIGGERS, ALTERATION_REMEDIES
@@ -294,7 +295,7 @@ describe("reportTravelSummary", () => {
 			}
 		}, collectors);
 
-		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "setOff", label: "Repartir : 45 PV" })]);
+		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "setOff", label: `Repartir : 45 ${CrowniclesIcons.unitValues.lostHealth}` })]);
 		expect(shown.buttons[0].disabled).toBeFalsy();
 
 		collectors[0].emit("collect", {

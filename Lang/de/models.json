@@ -1,7 +1,7 @@
 {
   "alterations": {
     "healthShare": {
-      "loss": "{emote:unitValues.lostHealth} LP verloren: **{{amount, number}}**.",
+      "loss": "{emote:unitValues.lostHealth} Verlorene Lebenspunkte: **{{amount, number}}**.",
       "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: Du verlierst zusätzlich **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "title": "{{pseudo}}, dein Zustand wirkt sich auf deine Gesundheit aus",
       "heal": "{emote:unitValues.health} LP erhalten: **{{affected, number}}** statt **{{nominal, number}}** {{reason}}.",
@@ -20,7 +20,7 @@
       "anyInn": "im Gasthaus einer Stadt oder zu Hause"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Heiltrank**: −{{minutes}} Min. pro auf dem Trank angegebenem Lebenspunkt, auch bei voller Gesundheit.",
+      "healthPotion": "{emote:itemNatures.1} **Heiltrank**: −{{minutes}} Min. pro angegebenem Lebenspunkt, auch bei voller Gesundheit.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: am Ende des nächsten Ereignisses",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: bei der Wahl des nächsten Reiseziels",
@@ -65,9 +65,9 @@
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "effects": {
       "fragile": "Du erleidest mehr Schaden.",
-      "healingMultiplier": "Heilung stellt weniger Lebenspunkte wieder her.",
-      "maxHealthRatio": "Heilung kann deine Lebenspunkte nicht über **{{healthCap, number}} %** des Höchstwerts erhöhen.",
-      "spreadHealthLossRatio": "Du verlierst nach und nach Lebenspunkte. Dieser Effekt lässt dir mindestens **{{minHealth, number}} LP**.",
+      "healingMultiplier": "Heilung ist weniger wirksam.",
+      "maxHealthRatio": "Durch Heilung kann deine Gesundheit nicht über **{{healthCap, number}} %** des Höchstwerts steigen.",
+      "spreadHealthLossRatio": "Du verlierst nach und nach Lebenspunkte. Dieser Effekt lässt dir mindestens **{{minHealth, number}}** {emote:unitValues.health}.",
       "randomDestination": "Dein nächstes Reiseziel wird zufällig für dich ausgewählt.",
       "masksChoices": "Bei manchen Ereignissen ist der Text der Optionen verborgen. Die Schaltflächen funktionieren weiterhin.",
       "randomBigEventChoiceChance": "Bei einem großen Ereignis kann eine zufällige Aktion deine Wahl ersetzen.",
@@ -2441,7 +2441,7 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, Sie wurden k. o. geschlagen!",
-    "koDesc": "{emote:effects.dead} Mit {command:respawn} können Sie sofort mit **{{percent, number}}%** Ihrer Lebenspunkte aufbrechen.\nWenn Sie sich ausruhen, kehren Ihre Lebenspunkte nach und nach zurück. {{time}} haben Sie wieder alle Lebenspunkte.",
+    "koDesc": "{emote:effects.dead} Mit {command:respawn} können Sie sofort mit **{{percent, number}}%** Ihrer Lebenspunkte aufbrechen.\nBeim Ausruhen erholst du dich nach und nach. {{time}} hast du wieder alle Lebenspunkte.",
     "koDmTitle": "Ihre Reise wurde unterbrochen",
     "koDmDesc": "{emote:effects.dead} Sie wurden k. o. geschlagen. Mit {command:respawn} können Sie sofort mit **{{percent, number}}%** Ihrer Lebenspunkte wieder aufbrechen.\n\nWenn Sie liegen bleiben, kommen Sie nach und nach wieder zu Kräften. {{time}} haben Sie wieder alle Lebenspunkte.",
     "leavePVEIslandTitle": "{{pseudo}}Ohnmacht",

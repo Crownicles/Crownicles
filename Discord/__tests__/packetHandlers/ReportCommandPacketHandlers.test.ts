@@ -59,7 +59,7 @@ const BIG_EVENT_RESULT = {
 const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportDoctorRes", {
 		health: 130, moneySpent: 700, curedAffectionId: "hurt"
-	}, ["Médecin", "**130 PV**", "**700**", "Affection guérie : **Blessé**"]],
+	}, ["Médecin", `**130** ${CrowniclesIcons.unitValues.health}`, "**700**", "Affection guérie : **Blessé**"]],
 	["CommandReportEatInnMealRes", {
 		energy: 40, moneySpent: 120
 	}, ["Hero, vous mangez à l'auberge !", "**40**", "**120**"]],
@@ -270,7 +270,7 @@ describe("report answers", () => {
 		expect(text).toContain("Journal de Hero");
 		expect(text).toContain("Blessé →");
 		expect(text).toContain("**Plaie infectée** · Fin <t:");
-		expect(text).not.toContain("Les soins vous rendent moins de PV.");
+		expect(text).not.toContain("Les soins sont moins efficaces.");
 		expect(text).toContain("Voir les remèdes");
 	});
 
@@ -286,7 +286,7 @@ describe("report answers", () => {
 		}));
 		expect(text).toContain("Durée prolongée");
 		expect(text).toContain("**Malade**");
-		expect(text).not.toContain("Les soins vous rendent moins de PV.");
+		expect(text).not.toContain("Les soins sont moins efficaces.");
 	});
 
 	it("distinguishes a pause in travel from an affection", async () => {

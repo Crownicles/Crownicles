@@ -118,13 +118,15 @@ export function applyAffectionToHealthChange(input: AffectionHealthChangeInput):
 export function extraDamageOf({
 	applied, share
 }: HealthChange): ExtraDamage | undefined {
-	if (!share || share.nominal >= 0 || applied >= share.nominal) {
+	if (!share || share.nominal >= 0) {
 		return undefined;
 	}
-	return {
-		affectionId: share.affectionId,
-		amount: share.nominal - applied
-	};
+	const amount = share.nominal - applied;
+	return amount > 0
+		? {
+			affectionId: share.affectionId, amount
+		}
+		: undefined;
 }
 
 export type SpreadHealthLossInput = {

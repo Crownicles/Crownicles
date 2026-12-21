@@ -2380,7 +2380,7 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, vous avez été mis K.O. !",
-    "koDesc": "{emote:effects.dead} Vous pouvez repartir dès maintenant avec **{{percent, number}}%** de votre vie grâce à {command:respawn}.\nAu repos, vous récupérez peu à peu vos PV. Vous aurez retrouvé toute votre vie {{time}}.",
+    "koDesc": "{emote:effects.dead} Vous pouvez repartir dès maintenant avec **{{percent, number}}%** de votre vie grâce à {command:respawn}.\nVous récupérez peu à peu vos forces. Vous aurez retrouvé toute votre vie {{time}}.",
     "koDmTitle": "Votre voyage est interrompu",
     "koDmDesc": "{emote:effects.dead} Vous avez été mis K.O. Vous pouvez reprendre la route dès maintenant avec **{{percent, number}}%** de votre vie en faisant {command:respawn}.\n\nSi vous préférez rester à terre, vous reprendrez peu à peu des forces. Vous aurez retrouvé toute votre vie {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}, évanouissement",
@@ -2833,9 +2833,9 @@
     },
     "effects": {
       "fragile": "Vous subissez plus de dégâts.",
-      "healingMultiplier": "Les soins vous rendent moins de PV.",
-      "maxHealthRatio": "Les soins ne peuvent pas vous faire dépasser **{{healthCap, number}} %** de vos PV maximum.",
-      "spreadHealthLossRatio": "Vous perdez progressivement des PV, sans descendre sous **{{minHealth, number}} PV** à cause de cet effet.",
+      "healingMultiplier": "Les soins sont moins efficaces.",
+      "maxHealthRatio": "Les soins ne peuvent pas vous faire dépasser **{{healthCap, number}} %** de votre vie maximale.",
+      "spreadHealthLossRatio": "Vous perdez peu à peu de la vie. Cet effet ne peut pas vous faire descendre sous **{{minHealth, number}}** {emote:unitValues.health}.",
       "randomDestination": "Votre prochaine destination sera choisie au hasard à votre place.",
       "masksChoices": "Dans certains événements, le texte des choix est masqué. Les boutons restent utilisables.",
       "randomBigEventChoiceChance": "Lors d'un grand événement, une autre action peut être choisie au hasard à la place de la vôtre.",
@@ -2846,7 +2846,7 @@
       "impairedJudgement": "Vous ne pouvez pas changer de classe, créer une guilde, acheter ou vendre un familier, ni faire d'achat chez le notaire."
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Potion de soin** : −{{minutes}} min par PV indiqué sur la potion, même si votre vie est au maximum.",
+      "healthPotion": "{emote:itemNatures.1} **Potion de soin** : −{{minutes}} min par point de vie indiqué sur la potion, même si votre vie est au maximum.",
       "minimum": {
         "eventEnd": "au plus tôt {{time}}, une fois le prochain événement terminé",
         "destinationChoice": "au plus tôt {{time}}, une fois la prochaine destination choisie"

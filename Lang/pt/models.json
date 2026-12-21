@@ -1,7 +1,7 @@
 {
   "alterations": {
     "healthShare": {
-      "loss": "{emote:unitValues.lostHealth} PV perdidos: **{{amount, number}}**.",
+      "loss": "{emote:unitValues.lostHealth} Vida perdida: **{{amount, number}}**.",
       "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: perdes mais **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "title": "{{pseudo}}, o teu estado afeta a tua saúde",
       "heal": "{emote:unitValues.health} PV recuperados: **{{affected, number}}** em vez de **{{nominal, number}}**, {{reason}}.",
@@ -20,7 +20,7 @@
       "anyInn": "na estalagem de uma cidade ou em casa"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Poção de cura**: −{{minutes}} min por cada PV indicado na poção, mesmo com a vida no máximo.",
+      "healthPotion": "{emote:itemNatures.1} **Poção de cura**: −{{minutes}} min por cada ponto de vida indicado na poção, mesmo com a vida no máximo.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fim natural**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fim natural**: quando o próximo evento terminar",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fim natural**: quando o próximo destino for escolhido",
@@ -65,9 +65,9 @@
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "effects": {
       "fragile": "Você sofre mais dano.",
-      "healingMultiplier": "As curas recuperam menos PV.",
-      "maxHealthRatio": "As curas não podem elevar seus PV acima de **{{healthCap, number}}%** do máximo.",
-      "spreadHealthLossRatio": "Você perde PV aos poucos. Este efeito não pode deixar você com menos de **{{minHealth, number}} PV**.",
+      "healingMultiplier": "As curas são menos eficazes.",
+      "maxHealthRatio": "As curas não podem elevar a tua vida acima de **{{healthCap, number}}%** do máximo.",
+      "spreadHealthLossRatio": "Perdes vida aos poucos. Este efeito não te pode deixar com menos de **{{minHealth, number}}** {emote:unitValues.health}.",
       "randomDestination": "Seu próximo destino será escolhido aleatoriamente por você.",
       "masksChoices": "Em alguns eventos, o texto das opções fica oculto. Você ainda pode usar os botões.",
       "randomBigEventChoiceChance": "Em um grande evento, uma ação aleatória pode substituir a que você escolher.",
@@ -2441,7 +2441,7 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, perdeste os sentidos!",
-    "koDesc": "{emote:effects.dead} Usa {command:respawn} para partir já com **{{percent, number}}%** da tua vida.\nAo descansar, recuperas PV aos poucos. Terás toda a vida de volta {{time}}.",
+    "koDesc": "{emote:effects.dead} Usa {command:respawn} para partir já com **{{percent, number}}%** da tua vida.\nAo descansar, recuperas vida aos poucos. Terás toda a vida de volta {{time}}.",
     "koDmTitle": "A tua viagem foi interrompida",
     "koDmDesc": "{emote:effects.dead} Perdeste os sentidos. Podes retomar já a viagem com **{{percent, number}}%** da tua vida usando {command:respawn}.\n\nSe ficares no chão, recuperarás as forças aos poucos. Terás toda a vida de volta {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}desmaio",

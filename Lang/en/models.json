@@ -1,7 +1,7 @@
 {
   "alterations": {
     "healthShare": {
-      "loss": "{emote:unitValues.lostHealth} HP lost: **{{amount, number}}**.",
+      "loss": "{emote:unitValues.lostHealth} Health lost: **{{amount, number}}**.",
       "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**: you lose an extra **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "title": "{{pseudo}}, your condition affects your health",
       "heal": "{emote:unitValues.health} HP gained: **{{affected, number}}** instead of **{{nominal, number}}**, {{reason}}.",
@@ -20,7 +20,7 @@
       "anyInn": "at an inn in town or at home"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per HP listed on the potion, even at full health.",
+      "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per health point listed on the potion, even at full health.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Natural end**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Natural end**: when the next event ends",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Natural end**: when the next destination is chosen",
@@ -65,9 +65,9 @@
     "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
     "effects": {
       "fragile": "You take more damage.",
-      "healingMultiplier": "Healing restores fewer HP.",
-      "maxHealthRatio": "Healing cannot raise your HP above **{{healthCap, number}}%** of your maximum.",
-      "spreadHealthLossRatio": "You gradually lose HP. This effect cannot take you below **{{minHealth, number}} HP**.",
+      "healingMultiplier": "Healing is less effective.",
+      "maxHealthRatio": "Healing cannot raise your health above **{{healthCap, number}}%** of its maximum.",
+      "spreadHealthLossRatio": "You gradually lose health. This effect cannot take you below **{{minHealth, number}}** {emote:unitValues.health}.",
       "randomDestination": "Your next destination will be chosen at random for you.",
       "masksChoices": "Some events hide the text of your choices. You can still use the buttons.",
       "randomBigEventChoiceChance": "In a major event, a random action may replace the one you choose.",
@@ -2441,7 +2441,7 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, you've been knocked out!",
-    "koDesc": "{emote:effects.dead} Use {command:respawn} to set out now with **{{percent, number}}%** of your health.\nResting gradually restores your HP. You'll be back at full health {{time}}.",
+    "koDesc": "{emote:effects.dead} Use {command:respawn} to set out now with **{{percent, number}}%** of your health.\nResting gradually restores your health. You'll be back at full health {{time}}.",
     "koDmTitle": "Your journey has been interrupted",
     "koDmDesc": "{emote:effects.dead} You've been knocked out. You can get back on the road now with **{{percent, number}}%** of your health by using {command:respawn}.\n\nIf you stay down, you'll gradually regain your strength. You'll be back at full health {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}, fainting",

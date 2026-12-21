@@ -147,7 +147,7 @@ describe("« Se soigner » in the city", () => {
 		expect(actions).toContain("L'Auberge du Seigneur");
 		expect(actions).toContain('"label":"Entrer"');
 		expect(actions).toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
-		expect(actions).toContain("167 → 220 PV");
+		expect(actions).toContain(`167 → 220** ${CrowniclesIcons.unitValues.health}`);
 		expect(actions).toMatch(/Prix : .*2\s?650/u);
 		expect(actions).toContain(ReportCityMenuIds.DOCTOR_CONFIRM);
 		expect(actions).toContain(ReportCityMenuIds.BACK_TO_CITY);
@@ -191,7 +191,7 @@ describe("« Se soigner » in the city", () => {
 		expect(rendered([container])).toContain(ReportCityMenuIds.HEAL_MENU);
 		const menu = getHealMenu(paramsOf(packet));
 		const text = rendered(menu.containers);
-		expect(text).toContain("45 → 75 PV");
+		expect(text).toContain(`45 → 75** ${CrowniclesIcons.unitValues.health}`);
 		expect(text).toContain("(+30)");
 		expect(text).toContain(`700${CrowniclesIcons.unitValues.money}`);
 		expect(text).toContain('"label":"Payer"');
