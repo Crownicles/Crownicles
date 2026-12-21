@@ -4,6 +4,7 @@ const outroFightMock = vi.fn();
 const displayBugFightMock = vi.fn();
 const introduceFightMock = vi.fn();
 const addActionToHistoryMock = vi.fn();
+const addAffectionStartingStateToHistoryMock = vi.fn();
 const displayFightActionMenuMock = vi.fn();
 
 vi.mock('../../../src/core/fights/FightsManager', () => ({
@@ -29,6 +30,8 @@ vi.mock('../../../src/core/fights/FightView', () => {
 			public displayFightStatus = vi.fn();
 
 			public addActionToHistory = addActionToHistoryMock;
+
+			public addAffectionStartingStateToHistory = addAffectionStartingStateToHistoryMock;
 
 			public displayFightActionMenu = displayFightActionMenuMock;
 
@@ -76,6 +79,7 @@ import { FighterStatus } from '../../../src/core/fights/FighterStatus';
 import { TestFighter } from './actions/players/TestFighter';
 import { FightAlterations } from '../../../src/core/fights/actions/FightAlterations';
 import outOfBreath from '../../../src/core/fights/actions/interfaces/alterations/outOfBreath';
+import weak from '../../../src/core/fights/actions/interfaces/alterations/weak';
 import { CrowniclesLogger } from '../../../../Lib/src/logs/CrowniclesLogger';
 import { FightOvertimeBehavior } from '../../../src/core/fights/FightOvertimeBehavior';
 import { FightConstants } from '../../../../Lib/src/constants/FightConstants';
@@ -89,6 +93,7 @@ import {
 import {
 	fightActionById, fightAlterationById, monsterById, required
 } from './FightTestData';
+import { FIGHT_STARTING_STATE_OUTCOMES } from '../../../../Lib/src/types/FightAffection';
 
 type StubFighter = PlayerFighter & {
 	isDead: ReturnType<typeof vi.fn>;
@@ -377,6 +382,25 @@ describe('FightController turns', () => {
 
 			expect(introduceFightMock).not.toHaveBeenCalled();
 			expect(fight.isSilentMode()).toBe(true);
+		});
+
+		it('gives each fighter the starting state of its affection and tells it before the first turn', async () => {
+			vi.spyOn(FightAlterationDataController, 'getFightAlterationFunction').mockReturnValue(weak);
+			const { player, monster } = await startPveFight({
+				beforeStart: player => player.setAffection({
+					affectionId: 'starving',
+					startingState: {
+						alterationId: FightAlterations.WEAK, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+					},
+					backgroundEffects: []
+				})
+			});
+
+			// The weakness happened on the first turn of the player, who plays first
+			expect([player.alteration?.id, player.alterationTurn, monster.alteration]).toEqual([FightAlterations.WEAK, 1, null]);
+			expect(addAffectionStartingStateToHistoryMock.mock.calls.map(call => call[1])).toEqual([player, monster]);
+			expect(addAffectionStartingStateToHistoryMock.mock.invocationCallOrder[0]).toBeGreaterThan(introduceFightMock.mock.invocationCallOrder[0]);
+			expect(addAffectionStartingStateToHistoryMock.mock.invocationCallOrder[1]).toBeLessThan(addActionToHistoryMock.mock.invocationCallOrder[0]);
 		});
 
 		it('has no playing fighter before it starts', () => {

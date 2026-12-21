@@ -28,6 +28,8 @@ import {
 } from "../utils/ItemUtils";
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 
 /**
  * Get strategy config based on the chosen strategy
@@ -72,11 +74,7 @@ async function manageHealthLost(
 	if (malus === SmallEventGobletsGameMalus.END) {
 		packet.value = Math.round(packet.value * SmallEventConstants.GOBLETS_GAME.HEALTH_LOST.END_INTENSIFIER - SmallEventConstants.GOBLETS_GAME.HEALTH_LOST.END_ADJUSTER);
 	}
-	await player.addHealth({
-		amount: -packet.value,
-		response,
-		reason: NumberChangeReason.SMALL_EVENT
-	});
+	packet.value = await applySmallEventDamageUnderLock(player, response, packet, packet.value);
 }
 
 /**
@@ -128,7 +126,7 @@ async function applyMalus(
 			break;
 		case SmallEventGobletsGameMalus.TIME:
 			packet.value = computeLostValue(player.level, SmallEventConstants.GOBLETS_GAME.TIME_LOST, config.MALUS_MULTIPLIER);
-			await TravelTime.applyEffect(player, Effect.OCCUPIED, packet.value, new Date(), NumberChangeReason.SMALL_EVENT);
+			await TravelTime.applyEffect(player, Effect.OCCUPIED, packet.value, { reason: NumberChangeReason.SMALL_EVENT });
 			break;
 		case SmallEventGobletsGameMalus.ITEM: {
 			// Generate a random item with min rarity depending on player's level
@@ -172,7 +170,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 	executeSmallEvent: (player, {
 		response, context
 	}) => {
-		const collector = new ReactionCollectorGobletsGame();
+		const collector = new ReactionCollectorGobletsGame(hasAffectionFlag(player, "masksChoices"));
 
 		const endCallback: EndCallback = async (collector, response) => {
 			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.GOBLET_CHOOSE);

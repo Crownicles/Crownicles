@@ -8,6 +8,7 @@ import Player from "../../../src/core/database/game/models/Player";
 import MissionSlot, { MissionSlots } from "../../../src/core/database/game/models/MissionSlot";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { Campaign } from "../../../src/core/missions/Campaign";
+import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
@@ -35,9 +36,11 @@ import {
 	Mission, MissionDataController
 } from "../../../src/data/Mission";
 import { MissionDifficulty } from "../../../src/core/missions/MissionDifficulty";
+import { CampaignData } from "../../../src/data/Campaign";
 import {
 	buildDailyMission, buildMissionInfo, buildMissionSlot, buildPlayer, completedPackets, DAY_MS, expiredPackets, KEYCLOAK_ID, MONEY_BLESSING_MULTIPLIER, PLAYER_ID, SCORE_MULTIPLIER, setupMissionsControllerHarness
 } from "./MissionsControllerFixture";
+import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 
 const mocks = vi.hoisted(() => ({
 	withLockedEntities: vi.fn(),
@@ -83,6 +86,10 @@ const constantBlobMission: IMission = {
 	...targetedMission,
 	updateSaveBlob: (_variant, saveBlob) => saveBlob
 };
+
+beforeEach(() => {
+	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
+});
 
 describe("MissionsController", () => {
 	const harness = setupMissionsControllerHarness(mocks, {
@@ -421,7 +428,17 @@ describe("MissionsController", () => {
 			}]);
 		});
 
-		it("reports the completed missions with the blessings applied on the money and the points shown", async () => {
+		it("rounds the blessing once for the combined payout of two missions", async () => {
+			vi.spyOn(BlessingManager.getInstance(), "applyMoneyBlessing").mockImplementation(amount => Math.round(amount * 1.1));
+			harness.missionSlots = [secondaryMission(1, { moneyToWin: 5 }), secondaryMission(2, { moneyToWin: 5 })];
+			const response: CrowniclesPacket[] = [];
+			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
+			const [packet] = completedPackets(response);
+			expect(packet.missions.map(mission => mission.moneyToWin)).toEqual([5, 5]);
+			expect(packet.moneyBlessingBonus).toBe(1);
+		});
+
+		it("reports the blessing separately from the base reward of a single mission", async () => {
 			harness.missionSlots = [secondaryMission(1, { pointsToWin: 15 })];
 			const response: CrowniclesPacket[] = [];
 
@@ -433,12 +450,13 @@ describe("MissionsController", () => {
 			expect(packets[0].nextCampaignMission).toBeUndefined();
 			expect(packets[0].discoveredRecipes).toBeUndefined();
 			expect(packets[0].missions).toHaveLength(1);
+			expect(packets[0].moneyBlessingBonus).toBe(100 * (MONEY_BLESSING_MULTIPLIER - 1));
 			expect(packets[0].missions[0]).toMatchObject({
 				missionId: "earnMoney",
 				missionType: MissionType.NORMAL,
 				gemsToWin: 0,
 				xpToWin: 10,
-				moneyToWin: 100 * MONEY_BLESSING_MULTIPLIER,
+				moneyToWin: 100,
 				pointsToWin: Math.round(15 * SCORE_MULTIPLIER)
 			});
 		});
@@ -465,7 +483,9 @@ describe("MissionsController", () => {
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(true, harness.locked.player, harness.locked.missionInfo);
 			expect(harness.queries.missionSlotDestroy).not.toHaveBeenCalled();
 			expect(harness.rewards.gems.map(gems => gems.amount)).toEqual([4]);
-			expect(RecipeDiscoveryService.syncProgressionRecipes).toHaveBeenCalledWith(harness.locked.player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 3);
+			expect(RecipeDiscoveryService.syncProgressionRecipes).toHaveBeenCalledWith(harness.locked.player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 3, {
+				missionInfo: harness.locked.missionInfo, completedMissions: harness.campaignMissions
+			});
 			const [packet] = completedPackets(response);
 			expect(packet.missions.map(mission => mission.missionType)).toEqual([MissionType.CAMPAIGN]);
 			expect(packet.nextCampaignMission).toEqual({
@@ -525,6 +545,47 @@ describe("MissionsController", () => {
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(false, harness.locked.player, harness.locked.missionInfo);
 		});
 
+		it("rewards the current campaign mission completed outside of a mission update and shows the next one (#5201)", async () => {
+			vi.spyOn(CampaignData, "getMissions").mockReturnValue([{
+				missionId: "maxTokensReached", missionVariant: 0, missionObjective: 1, gemsToWin: 3, xpToWin: 150, moneyToWin: 0
+			}]);
+			// Completed by the daily job, which writes the slot without any mission update
+			const campaign = secondaryMission(2, {
+				missionId: "maxTokensReached", missionVariant: 0, numberDone: 1, expiresAt: null
+			});
+			harness.missionSlots = [secondaryMission(1, { missionObjective: 5 }), campaign];
+			harness.campaignMissions = [{
+				...campaign.toJSON(), missionType: MissionType.CAMPAIGN
+			} as CompletedMission];
+			harness.campaignSlot = buildMissionSlot({
+				missionId: "earnXP", missionObjective: 50, expiresAt: null
+			});
+			harness.locked.missionInfo.campaignProgression = 1;
+			const response: CrowniclesPacket[] = [];
+
+			await MissionsController.update(buildPlayer(), response, { missionId: "commandMission" });
+
+			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(true, harness.locked.player, harness.locked.missionInfo);
+			const [packet] = completedPackets(response);
+			expect(packet.missions.map(mission => mission.missionId)).toEqual(["maxTokensReached"]);
+			expect(packet.nextCampaignMission?.missionId).toBe("earnXP");
+		});
+
+		it("does not reward a completed campaign slot which is not the current campaign mission", async () => {
+			vi.spyOn(CampaignData, "getMissions").mockReturnValue([{
+				missionId: "sellItems", missionVariant: 0, missionObjective: 1, gemsToWin: 1, xpToWin: 25, moneyToWin: 0
+			}]);
+			// Stale slot left by an old campaign migration
+			harness.missionSlots = [secondaryMission(1, {
+				missionId: "chooseClassTier", missionVariant: 3, numberDone: 1, expiresAt: null
+			})];
+			harness.locked.missionInfo.campaignProgression = 1;
+
+			await MissionsController.update(buildPlayer(), [], { missionId: "commandMission" });
+
+			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(false, harness.locked.player, harness.locked.missionInfo);
+		});
+
 		it("does not look for a next campaign mission when only secondary missions are completed", async () => {
 			harness.missionSlots = [secondaryMission(1)];
 			harness.campaignSlot = buildMissionSlot({
@@ -551,19 +612,22 @@ const recipes: RecipeDisplayInfo[] = [{
 			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
 
 			expect(completedPackets(response)[0].discoveredRecipes).toEqual(recipes);
-			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(expect.objectContaining({ keycloakId: KEYCLOAK_ID }), recipes);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(expect.objectContaining({ keycloakId: KEYCLOAK_ID }), [], recipes);
 			expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(completedPackets(response)[0]) + 1);
 		});
 
-		it("builds the recipes quest notification before the rewards, whose experience can reach a level teaching another recipe", async () => {
+		it("reads the recipes known before the campaign ones, and builds the notification after the rewards, whose experience can reach a level", async () => {
 			vi.mocked(buildRecipesQuestPackets).mockClear();
+			const known = vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue(["potion_energy_1"]);
+			const sync = vi.spyOn(RecipeDiscoveryService, "syncProgressionRecipes");
 			const updatePlayerStats = vi.spyOn(MissionsController, "updatePlayerStats");
 			harness.missionSlots = [secondaryMission(1)];
 
 			await MissionsController.update(buildPlayer(), [], { missionId: "earnMoney" });
 
-			expect(updatePlayerStats).toHaveBeenCalledOnce();
-			expect(vi.mocked(buildRecipesQuestPackets).mock.invocationCallOrder[0]).toBeLessThan(updatePlayerStats.mock.invocationCallOrder[0]);
+			expect(known.mock.invocationCallOrder[0]).toBeLessThan(sync.mock.invocationCallOrder[0]);
+			expect(updatePlayerStats.mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(buildRecipesQuestPackets).mock.invocationCallOrder[0]);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(expect.anything(), ["potion_energy_1"], expect.any(Array));
 		});
 
 		it("gives the pet rewarded by a completed campaign mission", async () => {

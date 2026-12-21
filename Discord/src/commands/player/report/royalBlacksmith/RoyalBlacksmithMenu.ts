@@ -8,7 +8,7 @@ import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../../../Lib/src/Language";
 import { CityMenuParams } from "../ReportCityMenuTypes";
 import {
-	addCityNavigationRow, addSeparatedCitySection, buildCityMenuContainer, createCityBackButton
+	addCityServicesNavigation, addSeparatedCitySection, buildCityMenuContainer
 } from "../CityMenuLayout";
 import { createCityMenuCollector } from "../CityMenuCollector";
 import { RoyalBlacksmithMenuIds } from "./RoyalBlacksmithMenuConstants";
@@ -60,7 +60,7 @@ function getRoyalBlacksmithMenu(params: CityMenuParams, royal: RoyalBlacksmithDa
 		});
 	}
 
-	addCityNavigationRow(container, lng, [createCityBackButton(RoyalBlacksmithMenuIds.BACK_TO_CITY, i18n.t("commands:report.city.royalBlacksmith.backToCity", { lng }), CrowniclesIcons.city.exit)]);
+	addCityServicesNavigation(container, lng, RoyalBlacksmithMenuIds.BACK_TO_CITY);
 
 	return {
 		containers: [container],

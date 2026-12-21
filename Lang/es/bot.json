@@ -24,6 +24,8 @@
   "topWeekAnnouncementNoWinner": "{emote:announcements.trophy} **¡Las clasificaciones de esta semana ya están completas! Desafortunadamente, no hay participantes y por lo tanto no hay ganadores esta semana **.",
   "totalUsersCount": "**Número total de usuarios: `{{count}}`**",
   "notificationTitle": "Notificación",
+  "notificationAlterationsEnded": "Fin natural: **{{alterations}}**.",
+  "notificationRecovered": "¡Has recuperado todas tus fuerzas! Usa {command:respawn} para retomar el camino con **el 100 % de tu vida**.",
   "notificationFooter": "Está recibiendo este mensaje porque las notificaciones están activadas. Para cambiar esta configuración, utilice el comando /notificaciones",
   "notificationsNoChannelAccess": "{emote:messages.refuse} Parece que el bot ya no tiene acceso a tu sala de notificaciones. Ahora las notificaciones se enviarán como mensajes privados. Para cambiar el modo de notificación, ejecuta el comando {command:notifications}.",
   "notificationReachDestination": "{{destination}}¡Has llegado a ** ** !",
@@ -45,6 +47,7 @@
   "releaseGiftApplied": "{emote:announcements.gift} **¡Ya está aquí Crownicles 6.0.0!** {emote:announcements.gift}\n\nPara celebrar esta nueva versión, todos los aventureros recibirán un regalo: {{money, number}} {emote:unitValues.money} y el inventario de fichas lleno al máximo. ¡Que tengáis una buena aventura!",
   "blessingAnnouncement_one": "{emote:smallEvents.altar} **Bendición activada: {{blessingName}} !**\n\n¡Gracias a la generosidad de **{{playerName}}**, se ha invocado una bendición para todos los aventureros!\n\n{emote:blessingCommand.active} **Efecto:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Duración:** {{durationHours}} horas\n\n{emote:blessingCommand.topContributor} **Mayor contribuyente:** {{topContributorName}} ({{topContributorAmount, number}} {emote:unitValues.money})\n{emote:blessingCommand.contributors} **{{count}}** aventurero contribuyó a esta bendición.",
   "blessingAnnouncement_other": "{emote:smallEvents.altar} **Bendición activada: {{blessingName}} !**\n\n¡Gracias a la generosidad de **{{playerName}}**, se ha invocado una bendición para todos los aventureros!\n\n{emote:blessingCommand.active} **Efecto:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Duración:** {{durationHours}} horas\n\n{emote:blessingCommand.topContributor} **Mayor contribuyente:** {{topContributorName}} ({{topContributorAmount, number}} {emote:unitValues.money})\n{emote:blessingCommand.contributors} **{{count}}** aventureros han contribuido a esta bendición.",
+  "moneyBlessingBonus": "{emote:blessingCommand.active} **$t(bot:blessingNames.{{blessingId}})**: ganas **{{amount, number}} {emote:unitValues.money}** más.",
   "blessingNames": {
     "1": "Rabia amplificada",
     "2": "Botín de combate",

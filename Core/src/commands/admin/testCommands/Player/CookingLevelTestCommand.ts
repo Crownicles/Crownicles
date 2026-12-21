@@ -3,6 +3,7 @@ import {
 } from "../../../../core/CommandsTest";
 import { RecipeDiscoveryService } from "../../../../core/cooking/RecipeDiscoveryService";
 import { buildRecipesQuestPackets } from "../../../../core/quests/CookingRecipesQuest";
+import PlayerCookingRecipe from "../../../../core/database/game/models/PlayerCookingRecipe";
 
 const MAX_COOKING_LEVEL = 1000;
 
@@ -22,9 +23,10 @@ const cookingLevelTestCommand: ExecuteTestCommandLike = async (player, args, res
 
 	player.cookingLevel = level;
 	player.cookingExperience = 0;
-	const discoveredRecipes = await RecipeDiscoveryService.discoverCookingLevelRecipes(player);
 	await player.save();
-	response.push(...await buildRecipesQuestPackets(player, discoveredRecipes));
+	const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
+	const discoveredRecipes = await RecipeDiscoveryService.discoverCookingLevelRecipes(player, response);
+	response.push(...await buildRecipesQuestPackets(player, recipesKnownBefore, discoveredRecipes));
 
 	return `Votre niveau de cuisine est maintenant ${player.cookingLevel}. ${discoveredRecipes.length} recette(s) débloquée(s).`;
 };

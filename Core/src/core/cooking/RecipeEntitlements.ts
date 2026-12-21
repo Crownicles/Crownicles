@@ -9,6 +9,7 @@ import {
 import PlayerCookingRecipe from "../database/game/models/PlayerCookingRecipe";
 import { Settings } from "../database/game/models/Setting";
 import { MapCache } from "../maps/MapCache";
+import { CookingRecipeDataController } from "../../data/CookingRecipeData";
 import { getModelSequelize } from "../../../../Lib/src/database/ModelUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
@@ -69,20 +70,20 @@ export type IslandBossProgress = {
  */
 const PROGRESSION_GRANT_QUERIES: Readonly<Record<RecipeProgression, string>> = {
 	playerLevel: `
-		INSERT IGNORE INTO player_cooking_recipes (playerId, recipeId, sourceMapId)
-		SELECT p.id, :recipeId, NULL
+		INSERT IGNORE INTO player_cooking_recipes (playerId, recipeId, sourceMapId, firstDosePending)
+		SELECT p.id, :recipeId, NULL, :firstDosePending
 		FROM players p
 		WHERE p.level >= :requiredProgress
 	`,
 	campaign: `
-		INSERT IGNORE INTO player_cooking_recipes (playerId, recipeId, sourceMapId)
-		SELECT pmi.playerId, :recipeId, NULL
+		INSERT IGNORE INTO player_cooking_recipes (playerId, recipeId, sourceMapId, firstDosePending)
+		SELECT pmi.playerId, :recipeId, NULL, :firstDosePending
 		FROM player_missions_info pmi
 		WHERE LENGTH(pmi.campaignBlob) - LENGTH(REPLACE(pmi.campaignBlob, '1', '')) >= :requiredProgress
 	`,
 	cookingLevel: `
-		INSERT IGNORE INTO player_cooking_recipes (playerId, recipeId, sourceMapId)
-		SELECT p.id, :recipeId, NULL
+		INSERT IGNORE INTO player_cooking_recipes (playerId, recipeId, sourceMapId, firstDosePending)
+		SELECT p.id, :recipeId, NULL, :firstDosePending
 		FROM players p
 		WHERE p.cookingLevel >= :requiredProgress
 	`
@@ -138,7 +139,8 @@ export function getRecipeEntitlementRulesSignature(rules: RecipeEntitlementRules
 /**
  * Recipes of the island bosses the players are missing: a player is entitled to one recipe per final boss defeated, the first
  * ones in the order the bosses teach them. A boss is defeated when one of the recipes of the player was learned from it,
- * even if that recipe was moved to another source since
+ * even if that recipe was moved to another source since. A boss beaten once every recipe was already known left no trace:
+ * it is not counted here, and still teaches a recipe at its next defeat
  */
 export function getMissingIslandBossRecipes(rules: IslandBossRecipeRules, players: readonly IslandBossProgress[]): RecipeGrant[] {
 	return players.flatMap(player => {
@@ -154,9 +156,20 @@ export function getMissingIslandBossRecipes(rules: IslandBossRecipeRules, player
 	});
 }
 
+/**
+ * A recipe granted here owes its first dose like any recipe learned in game: the player collects it later
+ */
+function countFirstDoses(recipeId: string): number {
+	return CookingRecipeDataController.instance.getFirstDose(recipeId) ? 1 : 0;
+}
+
 async function grantProgressionUnlocks(rules: RecipeEntitlementRules, progression: RecipeProgression): Promise<void> {
 	for (const unlock of rules[progression]) {
-		await getModelSequelize(PlayerCookingRecipe).query(PROGRESSION_GRANT_QUERIES[progression], { replacements: unlock });
+		await getModelSequelize(PlayerCookingRecipe).query(PROGRESSION_GRANT_QUERIES[progression], {
+			replacements: {
+				...unlock, firstDosePending: countFirstDoses(unlock.recipeId)
+			}
+		});
 	}
 }
 
@@ -208,7 +221,8 @@ async function grantIslandBossRecipes(rules: IslandBossRecipeRules): Promise<voi
 	}
 	await PlayerCookingRecipe.bulkCreate(grants.map(grant => ({
 		...grant,
-		sourceMapId: null
+		sourceMapId: null,
+		firstDosePending: countFirstDoses(grant.recipeId)
 	})), { ignoreDuplicates: true });
 }
 

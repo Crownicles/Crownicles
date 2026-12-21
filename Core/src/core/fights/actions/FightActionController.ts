@@ -21,6 +21,7 @@ import {
 } from "../../../data/FightAlteration";
 import { PetAssistanceResult } from "../../../../../Lib/src/types/PetAssistanceResult";
 import { PetAssistance } from "../../../data/PetAssistance";
+import { FIGHT_BACKGROUND_EFFECTS } from "../../../../../Lib/src/types/FightAffection";
 
 export type attackInfo = {
 	minDamage: number; averageDamage: number; maxDamage: number;
@@ -58,19 +59,23 @@ export abstract class FightActionController {
 	}
 
 	/**
-	 * A cursed fighter only receives a share of its healing; the reduced buff is the one recorded, so the history shows the energy actually gained
+	 * A cursed fighter, or one whose affection reduces the heals, only receives a share of its healing; the reduced buff is
+	 * the one recorded, so the history shows the energy actually gained
 	 * @param buff
 	 * @param target
 	 */
-	private static reduceHealingOfCursedTarget(buff: FightActionBuff, target: Fighter): FightActionBuff {
-		const isHealing = buff.stat === FightStatBuffed.ENERGY && buff.value > 0;
-		if (!isHealing || target.alteration?.id !== FightConstants.FIGHT_ACTIONS.ALTERATION.CURSED) {
+	private static reduceHealingOfTarget(buff: FightActionBuff, target: Fighter): FightActionBuff {
+		if (buff.stat !== FightStatBuffed.ENERGY || buff.value <= 0) {
 			return buff;
 		}
-		return {
-			...buff,
-			value: Math.round(buff.value * FightConstants.CURSED_HEALING_MULTIPLIER)
-		};
+		const curseMultiplier = target.alteration?.id === FightConstants.FIGHT_ACTIONS.ALTERATION.CURSED ? FightConstants.CURSED_HEALING_MULTIPLIER : 1;
+		const multiplier = curseMultiplier * target.getAffectionMultiplier(FIGHT_BACKGROUND_EFFECTS.HEALING);
+		return multiplier === 1
+			? buff
+			: {
+				...buff,
+				value: Math.round(buff.value * multiplier)
+			};
 	}
 
 	/**
@@ -86,7 +91,7 @@ export abstract class FightActionController {
 		target: Fighter,
 		origin: FightAction | FightAlteration | PetAssistance | null | undefined
 	): void {
-		const buff = FightActionController.reduceHealingOfCursedTarget(requestedBuff, target);
+		const buff = FightActionController.reduceHealingOfTarget(requestedBuff, target);
 		const originAction = (origin ?? null) as FightAction | null;
 		switch (buff.stat) {
 			case FightStatBuffed.ATTACK:
@@ -142,7 +147,7 @@ export abstract class FightActionController {
 		if (!alterationData) {
 			return;
 		}
-		const alteration = target.newAlteration(alterationData);
+		const alteration = target.newAlteration(alterationData, !fightAlteration.selfTarget);
 		if (alteration.id !== fightAlteration.alteration) {
 			return;
 		}

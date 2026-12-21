@@ -6,6 +6,8 @@ import {
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	CommandPetFeedPacketReq,
+	CommandPetFeedRationEatenOutcome,
+	CommandPetFeedRationEatenPacket,
 	CommandPetFeedSuccessPacket
 } from "../../../../Lib/src/packets/commands/CommandPetFeedPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -55,6 +57,47 @@ export async function handleCommandPetFeedSuccessPacket(packet: CommandPetFeedSu
 				.formatAuthor(title, interaction.user)
 				.setDescription(description)
 		]
+	});
+}
+
+/**
+ * The hungry owner ate the ration meant for their pet: tell the scene, and the affection it gave them
+ * @param packet
+ * @param context
+ */
+export async function handleCommandPetFeedRationEatenPacket(packet: CommandPetFeedRationEatenPacket, context: PacketContext): Promise<void> {
+	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
+	if (!interaction) {
+		return;
+	}
+
+	const lng = context.discord!.language;
+	const scene = i18n.t(`commands:petFeed.rationEaten.${packet.outcome}`, {
+		lng,
+		pet: DisplayUtils.getOwnedPetInlineDisplay(packet.pet, lng),
+		...packet.outcome === CommandPetFeedRationEatenOutcome.SICK ? { context: packet.food } : {}
+	});
+	const affection = packet.affectionId
+		? i18n.t("commands:petFeed.rationEatenAffection", {
+			lng, affectionId: packet.affectionId
+		})
+		: null;
+
+	await MessagesUtils.editClickReply(context, {
+		embeds: [
+			new CrowniclesEmbed()
+				.formatAuthor(i18n.t("commands:petFeed.rationEatenTitle", {
+					lng,
+					pseudo: escapeUsername(interaction.user.displayName)
+				}), interaction.user)
+				.setDescription(StringUtils.joinLines([scene, affection]))
+		]
+	});
+}
+
+function rationWarning(lng: CrowniclesInteraction["userLanguage"]): string {
+	return i18n.t("commands:report.status.decision", {
+		lng, effect: i18n.t("models:alterations.effects.hungry", { lng })
 	});
 }
 
@@ -109,10 +152,14 @@ export async function handleCommandPetFeedWithGuildCollector(context: PacketCont
 			lng,
 			pseudo: escapeUsername(interaction.user.displayName)
 		}), interaction.user)
-		.setDescription(`${i18n.t("commands:petFeed.feedDescription", {
-			lng,
-			pet: DisplayUtils.getOwnedPetInlineDisplay(data.pet, lng)
-		})}\n\n${foodsList}`);
+		.setDescription(StringUtils.joinParagraphs([
+			data.ownerEatsRation && rationWarning(lng),
+			i18n.t("commands:petFeed.feedDescription", {
+				lng,
+				pet: DisplayUtils.getOwnedPetInlineDisplay(data.pet, lng)
+			}),
+			foodsList
+		]));
 
 	const msg = await interaction?.editReply({
 		embeds: [embed],
@@ -182,14 +229,15 @@ export async function handleCommandPetFeedWithoutGuildCollector(context: PacketC
 		lng,
 		pseudo: escapeUsername(interaction.user.displayName)
 	}), interaction.user)
-		.setDescription(
+		.setDescription(StringUtils.joinParagraphs([
+			data.ownerEatsRation && rationWarning(lng),
 			i18n.t("commands:petFeed.feedWithoutGuildDesc", {
 				lng,
 				pet: DisplayUtils.getOwnedPetInlineDisplay(data.pet, lng),
 				food: StringUtils.capitalizeFirstLetter(DisplayUtils.getFoodDisplay(data.food, 1, lng, true)),
 				price: data.price
 			})
-		);
+		]));
 
 	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context);
 }

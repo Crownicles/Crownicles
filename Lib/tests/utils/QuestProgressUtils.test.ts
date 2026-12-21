@@ -13,6 +13,8 @@ import {
 function recipesQuest(...counts: [found: number, total: number][]): CollectionQuestProgress {
 	return {
 		questId: QUEST_IDS.COOKING_RECIPES,
+		found: counts.reduce((sum, [found]) => sum + found, 0),
+		total: counts.reduce((sum, [, total]) => sum + total, 0),
 		categories: counts.map(([found, total], index) => ({
 			categoryId: QuestConstants.CATEGORIES[QUEST_IDS.COOKING_RECIPES][index],
 			found,
@@ -46,12 +48,6 @@ describe("QuestProgressUtils", () => {
 			RecipeDiscoverySource.GASPARD_JO,
 			RecipeDiscoverySource.ISLAND_BOSS
 		]);
-	});
-
-	it("sums the items found and held by every category", () => {
-		const quest = recipesQuest([2, 10], [0, 5], [5, 5]);
-		expect(QuestProgressUtils.countFound(quest)).toBe(7);
-		expect(QuestProgressUtils.countTotal(quest)).toBe(20);
 	});
 
 	it("completes a category once every item it holds is found", () => {

@@ -26,7 +26,7 @@ interface ConfirmationCollectorConfig {
 
 /**
  * Creates a standard accept/refuse confirmation collector with an embed
- * This function reduces code duplication between buyHeal and useTokens collectors
+ * Used by the use tokens collector
  */
 export async function createConfirmationCollector(
 	context: PacketContext,

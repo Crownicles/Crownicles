@@ -37,6 +37,12 @@ export type QuestCategoryProgress = {
 export type CollectionQuestProgress = {
 	questId: CollectionQuestId;
 
+	/** Number of items of the quest the player found, an item held by several categories counting once */
+	found: number;
+
+	/** Number of items of the quest, an item held by several categories counting once */
+	total: number;
+
 	/** Progress in each category of the quest, in the order they are displayed */
 	categories: QuestCategoryProgress[];
 };

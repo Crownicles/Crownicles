@@ -28,7 +28,7 @@ import {
 import { DailyConstants } from "../../../../Lib/src/constants/DailyConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { TravelTime } from "../../core/maps/TravelTime";
-import { BlessingManager } from "../../core/blessings/BlessingManager";
+import { creditMoneyUnderLock } from "../../core/blessings/MoneyReward";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { toItemWithDetails } from "../../core/utils/ItemUtils";
 import {
@@ -42,6 +42,7 @@ import {
 import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { withLockedEntitiesSafe } from "../../core/utils/withLockedEntitiesSafe";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Check if the active object is wrong for the daily bonus
@@ -142,14 +143,19 @@ export async function activateDailyItem(player: Player, activeObject: ObjectItem
 				case ItemNature.TIME_SPEEDUP:
 					await TravelTime.timeTravel(lockedPlayer, activeObject.power, NumberChangeReason.DAILY);
 					break;
-				default:
-					await lockedPlayer.addMoney({
+				default: {
+					const {
+						money, ...bonus
+					} = await creditMoneyUnderLock(lockedPlayer, {
 						amount: activeObject.power,
 						response,
 						reason: NumberChangeReason.DAILY
 					});
-					packet.value = BlessingManager.getInstance().applyMoneyBlessing(activeObject.power);
+					Object.assign(packet, {
+						value: money, ...bonus
+					});
 					break;
+				}
 			}
 			lockedInventoryInfo.updateLastDailyAt();
 			await Promise.all([
@@ -211,6 +217,7 @@ export default class DailyBonusCommand {
 	 * @param context
 	 */
 	@commandRequires(CommandDailyBonusPacketReq, {
+		action: BLOCKABLE_ACTIONS.SIMPLE_GESTURES,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		notBlocked: true,
 		whereAllowed: [WhereAllowed.CONTINENT]

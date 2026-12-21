@@ -209,9 +209,31 @@ describe("syncRecipeEntitlementsIfRulesChanged", () => {
 			{
 				playerId: 7,
 				recipeId: bossRecipeIds[1],
-				sourceMapId: null
+				sourceMapId: null,
+				firstDosePending: 0
 			}
 		], { ignoreDuplicates: true });
+	});
+
+	it("owes the first dose of a remedy it grants, and none for another recipe", async () => {
+		await syncRecipeEntitlements({
+			playerLevel: [
+				{
+					recipeId: "remedy_healing_balm", requiredProgress: 5
+				},
+				{
+					recipeId: "potion_health_1", requiredProgress: 5
+				}
+			],
+			campaign: [],
+			cookingLevel: [],
+			islandBoss: {
+				recipeIds: [], finalBossMapIds: []
+			}
+		});
+
+		expect(sequelize.query.mock.calls.map(call => (call[1] as { replacements: { firstDosePending: number } }).replacements.firstDosePending))
+			.toEqual([1, 0]);
 	});
 
 	it.each([

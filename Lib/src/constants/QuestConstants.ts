@@ -4,6 +4,7 @@ import { RecipeDiscoverySource } from "./CookingConstants";
 export const QUEST_IDS = {
 	EXPEDITION_TALISMANS: "expeditionTalismans",
 	SEEDS: "seeds",
+	SEALED_LETTER: "sealedLetter",
 	COOKING_RECIPES: "cookingRecipes"
 } as const;
 
@@ -85,6 +86,14 @@ export abstract class QuestConstants {
 			"meatPlant",
 			"crystalFlower",
 			"ancientTree"
+		],
+		[QUEST_IDS.SEALED_LETTER]: [
+			"meetRowan",
+			"threeLessons",
+			"winPvp",
+			"joinGuild",
+			"fightIslandMonster",
+			"meetGuide"
 		]
 	} as const satisfies Record<StepQuestId, readonly string[]>;
 
@@ -94,6 +103,17 @@ export abstract class QuestConstants {
 	static readonly CATEGORIES = {
 		[QUEST_IDS.COOKING_RECIPES]: COOKING_RECIPES_QUEST_SOURCES
 	} as const satisfies Record<CollectionQuestId, readonly string[]>;
+
+	/**
+	 * The sealed letter quest follows Sir Rowan, met in the event that opens the quest for a newcomer or on the roads as a small event,
+	 * up to the event where his secret student is revealed
+	 */
+	static readonly SEALED_LETTER = {
+		ROWAN_SMALL_EVENT: "infoFight",
+		ROWAN_EVENT_ID: 95,
+		GUIDE_EVENT_ID: 96,
+		LESSONS: 3
+	} as const;
 
 	/**
 	 * Plant to plant in the garden to complete each step of the seeds quest

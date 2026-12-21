@@ -6,6 +6,7 @@ import { ClassDataController } from '../../../../src/data/Class';
 import { PlayerActiveObjects } from '../../../../src/core/database/game/models/PlayerActiveObjects';
 import { ObjectItem } from '../../../../src/data/ObjectItem';
 import { ItemNature } from '../../../../../Lib/src/constants/ItemConstants';
+import { Effect } from '../../../../../Lib/src/types/Effect';
 
 /**
  * Build a bare Player instance without going through Sequelize's constructor/DB,
@@ -114,6 +115,30 @@ describe('Player enchantment stat calculations', () => {
 			const activeObjects = buildActiveObjects({ armorEnchantmentId: enchantmentId });
 
 			expect(player.getCumulativeSpeed(activeObjects)).toBe(Math.round(baseSpeed * multiplier));
+		});
+	});
+
+	describe('getEventSpeed', () => {
+		const withAffection = (affectionId: string, endsInMs: number): Player => Object.assign(buildPlayer(LEVEL, CLASS_ID), {
+			affectionId,
+			affectionEndDate: new Date(Date.now() + endsInMs),
+			affectionLastsUntilTrigger: false,
+			affectionInheritedFrom: null
+		});
+
+		it('reads no speed at all while the player is slow, whatever the equipment', () => {
+			const activeObjects = buildActiveObjects({ armorEnchantmentId: 'speed3' });
+
+			expect(withAffection(Effect.SLOW.id, 60_000).getEventSpeed(activeObjects)).toBe(0);
+		});
+
+		it('reads the whole speed once the slowness is over, or under another affection', () => {
+			const activeObjects = buildActiveObjects({ armorEnchantmentId: 'speed3' });
+			const fullSpeed = buildPlayer(LEVEL, CLASS_ID).getCumulativeSpeed(activeObjects);
+			expect(fullSpeed).toBeGreaterThan(0);
+
+			expect(withAffection(Effect.SLOW.id, -60_000).getEventSpeed(activeObjects)).toBe(fullSpeed);
+			expect(withAffection(Effect.TIRED.id, 60_000).getEventSpeed(activeObjects)).toBe(fullSpeed);
 		});
 	});
 

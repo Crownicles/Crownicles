@@ -1,12 +1,12 @@
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonInteraction,
+	ButtonInteraction,
 	ContainerBuilder, Message,
 	SeparatorBuilder, SeparatorSpacingSize,
 	TextDisplayBuilder
 } from "discord.js";
 import i18n from "../../../../translations/i18n";
 import { ReactionCollectorCityData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
-import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import {
 	CrowniclesNestedMenu, CrowniclesNestedMenuCollector, CrowniclesNestedMenuCollectorFactory
 } from "../../../../messages/CrowniclesNestedMenus";
@@ -17,13 +17,12 @@ import {
 } from "./HomeMenuTypes";
 import { HomeMenuIds } from "./HomeMenuConstants";
 import {
-	addCitySection, createStayInCityButton, handleStayInCityInteraction
+	addCitySection, handleStayInCityInteraction
 } from "../ReportCityMenu";
 import {
 	ReportCityButtonStyles, ReportCityMenuIds
 } from "../ReportCityMenuConstants";
 import { StringUtils } from "../../../../utils/StringUtils";
-import { Language } from "../../../../../../Lib/src/Language";
 import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 
 /**
@@ -91,19 +90,6 @@ function createFeatureSubMenu(
 	};
 }
 
-/**
- * Creates the main home menu for players to access home features.
- *
- * This menu displays available features (upgrade station, bed, chest, etc.)
- * and allows navigation to sub-menus for each feature.
- *
- * @param params - Parameters for creating the home menu
- */
-/**
- * Build the V2 container for the main home menu: title, intro + feature
- * descriptions, one section per available feature, and the footer buttons
- * (leave home/apartment + stay in city).
- */
 function buildMainHomeHeader(handlerContext: HomeFeatureHandlerContext, isApartment: boolean, pseudo: string): TextDisplayBuilder {
 	const { lng } = handlerContext;
 	return new TextDisplayBuilder().setContent(
@@ -118,39 +104,6 @@ function buildMainHomeHeader(handlerContext: HomeFeatureHandlerContext, isApartm
 	);
 }
 
-function buildMainHomeDescription(handlerContext: HomeFeatureHandlerContext, isApartment: boolean): TextDisplayBuilder {
-	const { lng } = handlerContext;
-	const descriptionParts: string[] = [
-		i18n.t(
-			isApartment
-				? "commands:report.city.homes.apartmentIntroduction"
-				: "commands:report.city.homes.homeIntroduction",
-			{ lng }
-		)
-	];
-	const featureDescriptions = homeFeatureRegistry.getDescriptionLines(handlerContext);
-	if (featureDescriptions.length > 0) {
-		descriptionParts.push("", ...featureDescriptions);
-	}
-	return new TextDisplayBuilder().setContent(descriptionParts.join("\n"));
-}
-
-function buildMainHomeFooterRow(lng: Language, isApartment: boolean): ActionRowBuilder<ButtonBuilder> {
-	return new ActionRowBuilder<ButtonBuilder>().addComponents(
-		new ButtonBuilder()
-			.setCustomId(HomeMenuIds.LEAVE_HOME)
-			.setLabel(i18n.t(
-				isApartment
-					? "commands:report.city.homes.leaveApartment"
-					: "commands:report.city.homes.leaveHome",
-				{ lng }
-			))
-			.setEmoji(CrowniclesIcons.collectors.back)
-			.setStyle(ReportCityButtonStyles.BACK),
-		createStayInCityButton(lng)
-	);
-}
-
 function buildMainHomeContainer(
 	handlerContext: HomeFeatureHandlerContext,
 	isApartment: boolean,
@@ -160,7 +113,10 @@ function buildMainHomeContainer(
 	const container = new ContainerBuilder();
 
 	container.addTextDisplayComponents(buildMainHomeHeader(handlerContext, isApartment, pseudo));
-	container.addTextDisplayComponents(buildMainHomeDescription(handlerContext, isApartment));
+	container.addTextDisplayComponents(new TextDisplayBuilder().setContent(i18n.t(
+		isApartment ? "commands:report.city.homes.apartmentIntroduction" : "commands:report.city.homes.homeIntroduction",
+		{ lng }
+	)));
 	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
 
 	for (const option of homeFeatureRegistry.getMenuOptions(handlerContext)) {
@@ -171,12 +127,12 @@ function buildMainHomeContainer(
 			...option.description ? { description: option.description } : {},
 			customId: option.value,
 			buttonLabel: option.buttonLabel,
+			disabled: option.disabled,
 			buttonStyle: ReportCityButtonStyles.NAVIGATE
 		});
 	}
 
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(buildMainHomeFooterRow(lng, isApartment));
+	addCityServicesNavigation(container, lng, HomeMenuIds.LEAVE_HOME);
 
 	return container;
 }

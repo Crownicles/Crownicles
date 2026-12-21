@@ -11,6 +11,7 @@ import { Constants } from "../../../../Lib/src/constants/Constants";
 import {
 	buildDailyMission, buildMissionInfo, buildMissionSlot, buildPlayer, completedPackets, DAY_MS, KEYCLOAK_ID, MONEY_BLESSING_MULTIPLIER, SCORE_MULTIPLIER, setupMissionsControllerHarness
 } from "./MissionsControllerFixture";
+import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 
 const mocks = vi.hoisted(() => ({
 	withLockedEntities: vi.fn(),
@@ -35,6 +36,10 @@ const targetedMission: IMission = {
 	initialNumberDone: () => 0,
 	updateSaveBlob: () => null
 };
+
+beforeEach(() => {
+	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
+});
 
 describe("MissionsController daily mission", () => {
 	const harness = setupMissionsControllerHarness(mocks, {
@@ -213,6 +218,7 @@ describe("MissionsController daily mission", () => {
 
 		const [packet] = completedPackets(response);
 		expect(packet.missions).toHaveLength(1);
+		expect(packet.moneyBlessingBonus).toBe(expectedMoney * (MONEY_BLESSING_MULTIPLIER - 1));
 		expect(packet.missions[0]).toMatchObject({
 			missionId: "earnMoney",
 			missionVariant: 2,
@@ -220,7 +226,7 @@ describe("MissionsController daily mission", () => {
 			missionType: MissionType.DAILY,
 			gemsToWin: 5,
 			xpToWin: 11,
-			moneyToWin: expectedMoney * MONEY_BLESSING_MULTIPLIER,
+			moneyToWin: expectedMoney,
 			pointsToWin: Math.round(expectedPoints * SCORE_MULTIPLIER)
 		});
 	});

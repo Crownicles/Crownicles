@@ -29,6 +29,7 @@ import { PacketUtils } from "../../core/utils/PacketUtils";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 type GuildElderRemoveLocked = {
 	chief: Player; guild: Guild;
@@ -140,6 +141,7 @@ function endCallback(player: Player, demotedElder: Player): EndCallback {
 
 export default class GuildElderRemoveCommand {
 	@commandRequires(CommandGuildElderRemovePacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,

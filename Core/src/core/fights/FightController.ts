@@ -106,6 +106,7 @@ export class FightController {
 		if (!this.silentMode) {
 			this._fightView.introduceFight(response, this.fighters[0] as PlayerFighter | AiPlayerFighter, this.fighters[1] as MonsterFighter | AiPlayerFighter);
 		}
+		this.applyAffectionStartingStates(response);
 
 		// The player with the highest speed starts the fight
 		if (this.fighters[1].getSpeed() > this.fighters[0].getSpeed() || RandomUtils.crowniclesRandom.bool() && this.fighters[1].getSpeed() === this.fighters[0].getSpeed()) {
@@ -113,6 +114,17 @@ export class FightController {
 		}
 		this.state = FightState.RUNNING;
 		await this.prepareNextTurn(response);
+	}
+
+	/**
+	 * Give each fighter the starting state of its affection before the first turn, and tell it in the history, set or avoided
+	 * @param response
+	 */
+	private applyAffectionStartingStates(response: CrowniclesPacket[]): void {
+		for (const fighter of this.fighters) {
+			fighter.applyAffectionStartingState();
+			this._fightView.addAffectionStartingStateToHistory(response, fighter);
+		}
 	}
 
 	/**
@@ -136,6 +148,14 @@ export class FightController {
 	 */
 	public getDefendingFighter(): PlayerFighter | MonsterFighter | AiPlayerFighter | null {
 		return this.state === FightState.RUNNING ? this.fighters[1] : null;
+	}
+
+	/**
+	 * Get the opponent of a fighter of this fight
+	 * @param fighter
+	 */
+	public getOpponentOf(fighter: Fighter): PlayerFighter | MonsterFighter | AiPlayerFighter {
+		return this.fighters[0] === fighter ? this.fighters[1] : this.fighters[0];
 	}
 
 	/**

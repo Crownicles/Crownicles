@@ -2,7 +2,7 @@ import {
 	COLLECTION_QUEST_IDS, CollectionQuestId, QuestConstants, QuestId
 } from "../constants/QuestConstants";
 import {
-	CollectionQuestProgress, QuestCategoryProgress, QuestProgress, StepQuestProgress
+	QuestCategoryProgress, QuestProgress, StepQuestProgress
 } from "../types/QuestProgress";
 
 export abstract class QuestProgressUtils {
@@ -23,24 +23,10 @@ export abstract class QuestProgressUtils {
 	}
 
 	/**
-	 * Number of items found in every category of a collection quest
-	 */
-	static countFound(quest: CollectionQuestProgress): number {
-		return quest.categories.reduce((sum, category) => sum + category.found, 0);
-	}
-
-	/**
-	 * Number of items held by every category of a collection quest
-	 */
-	static countTotal(quest: CollectionQuestProgress): number {
-		return quest.categories.reduce((sum, category) => sum + category.total, 0);
-	}
-
-	/**
 	 * A quest is obtained with its first progress: its first step, or the first item found in one of its categories
 	 */
 	static isObtained(quest: QuestProgress): boolean {
-		return QuestProgressUtils.isStepQuest(quest) ? quest.stepsDone > 0 : QuestProgressUtils.countFound(quest) > 0;
+		return QuestProgressUtils.isStepQuest(quest) ? quest.stepsDone > 0 : quest.found > 0;
 	}
 
 	/**

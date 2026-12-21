@@ -52,7 +52,7 @@ Ces commandes **n'existent pas** :
 
 Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (117 commandes)
+## Référence (122 commandes)
 
 Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
@@ -193,7 +193,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
-### Player (27)
+### Player (30)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
@@ -203,7 +203,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test claimscore <score> [discordId]` | claim | Associe un joueur (par score) à votre keycloakId, ou au keycloakId de l'utilisateur Discord spécifié. |
 | `/test clearbadges` |  | Supprime tous les badges du joueur testeur. Utile pour tester les mécaniques d'obtention de badges et repartir à zéro |
 | `/test cookinglevel <niveau>` | cooklvl | Définit le niveau de cuisine du joueur testeur et débloque les recettes associées. |
-| `/test destroyplayer` | destroy | Détruit la session actuelle du joueur. Il sera requis de réaliser /report ou /test skiptuto pour continuer les tests nécessitant un joueur initialisé |
+| `/test destroyplayer` | destroy | Détruit la session actuelle du joueur et détache son historique des logs (quêtes, events déjà joués, premières rencontres), pour repartir comme un nouveau joueur. Il sera requis de réaliser /report ou /test skiptuto pour continuer les tests nécessitant un joueur initialisé |
 | `/test experience <experience>` | xp | Définit l'expérience du joueur testeur. |
 | `/test exportPlayers <pattern>` |  | Exporte les joueurs dont le keycloakId correspond au pattern (supporte les wildcards %), leurs pets et inventaires dans un fichier JSON. |
 | `/test generatePlayers <level> [playersPerClass] [fixedItems] [generatePets] [petId]` |  | Génère un ensemble de joueurs dans la base de données pour chaque classe disponible au niveau donné. |
@@ -211,8 +211,10 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test givetokens <tokens>` | tokens, jetons, gtk | Ajoute ou retire des jetons au joueur testeur. Peut être négatif pour retirer des jetons |
 | `/test importPlayers <filename>` |  | Importe les joueurs depuis un fichier JSON exporté avec exportPlayers. Crée ou met à jour les joueurs, leurs pets et inventaires. |
 | `/test leaguereward` |  | Force l'exécution de la commande de récompense de ligue en ignorant les restrictions de date. Permet de tester les récompenses de classement |
+| `/test learnrecipe <recipe id>` | learnr | Apprend une recette au joueur testeur, avec sa première dose pour un remède. Voir Core/resources/cooking/recipes/ pour les IDs, par exemple remedy_healing_balm. |
 | `/test markallpetsseendwarf` | mapsd | Marque tous les familiers comme ayant été montrés au nain Talvar (le nain du mini event qui donne 1 gemme / animal). |
 | `/test playerhealth <health>` | health | Définit les points de vie actuels du joueur testeur. Ne peut pas dépasser les points de vie maximum. Utilisez 0 pour tuer le joueur |
+| `/test playerkarma` | karma | Affiche votre karma actuel |
 | `/test playerlevel <niveau>` | level, lvl | Définit le niveau du joueur testeur. Le niveau influence les points de vie, de puissance, et débloque de nouvelles fonctionnalités |
 | `/test playermoney <money>` | money | Définit l'argent du joueur testeur à la valeur spécifiée. L'argent sert aux achats d'objets, d'améliorations et aux services de guilde |
 | `/test playerscore <score>` | score | Définit le score total du joueur testeur. |
@@ -220,15 +222,18 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test playerweeklyscore <weeklyscore>` | weeklyscore | Définit le score hebdomadaire du joueur testeur. (le nombre de points gagnés depuis le début de la semaine) indépendant du score du joueur /! Remet aussi à zéro les paliers du défi du roi déjà récompensés : le prochain gain de points paie tous les paliers atteints. |
 | `/test resetpetseendwarf` | rpsd | Remet à zéro la liste des familiers montrés au nain Talvar. (Le nain qui donne une gemme chaque fois qu'il voit un animal dans le small event dédié). |
 | `/test sendnotification <type>` | sendnotif | Envoie une notification de test au joueur. Types disponibles : 'report' (destination atteinte), 'guildDaily' (mission de guilde). Utile pour tester l'affichage des notifications |
+| `/test setkarma <karma>` | setkarma | Définit votre karma à la valeur donnée |
 | `/test setup` | setupplayer, fullsetup | Configure un joueur prêt à tester : niveau 30, argent, gemmes, pet aléatoire, équipement aléatoire, voyage en cours |
 | `/test skiptutorial` | skiptuto, init | Alternative aux premiers /report. Permet de sauter le tutoriel et d'initialiser votre joueur au niveau 1 avec 2000 points |
 | `/test talisman <type = anchor/clone/harvest> <action = give/remove>` |  | Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre). Actions: give (donner), remove (retirer) |
 | `/test unblock` |  | Retire tous les blocages actifs de votre joueur. Utilisé quand une commande de test ou un bug vous a bloqué. Note : cette commande est prévue pour les tests |
 
-### Time (10)
+### Time (12)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
+| `/test advanceaffection <time>` | aaffection | Fait avancer l'affection du joueur testeur de X minutes, comme si ce temps était passé. Son trajet n'avance pas. L'affection dure toujours au moins jusqu'à la fin du prochain event (ou au prochain choix de destination pour une destination au hasard) |
+| `/test advancedeath <time>` | adeath | Recule de X minutes le K.O. du joueur testeur, comme s'il était à terre depuis plus longtemps : /revivre rend 30 % de la vie juste après la mort, puis 5 % de plus par heure, jusqu'à toute la vie après 14 heures |
 | `/test advanceguilddaily <time>` | agd | Récule la date de la dernière récompense quotidienne de guilde de X minutes. Permet de récupérer la récompense suivante X minutes plus tôt. |
 | `/test advancelastmeal <time>` | alm | Avance l'heure du dernier repas de votre joueur d'une durée en minutes donnée |
 | `/test advancepetfree <time>` | apfree | Avance la date du dernier 'pet free' de X minutes, permettant de libérer un animal plus tôt que prévu |
@@ -236,6 +241,6 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test advancetravel <time>` | atravel | Fait avancer le temps de voyage du joueur de X minutes, ou son séjour en ville s'il y est arrêté. Permet de simuler la fin d'un déplacement ou un long séjour en ville sans attendre |
 | `/test blockplayer <time>` | block | Bloque votre joueur pendant un temps donné (en secondes). Utile pour tester les mécaniques de blocage temporaire et les cooldowns |
 | `/test jailplayer <id>` | jail | Applique l'effet 'emprisonné' au joueur spécifié par son ID. Bloque le joueur et l'empêche d'effectuer des actions |
-| `/test playereffect <effect>` | effect | Applique l'effet spécifié au joueur testeur. Permet de tester les différents états de jeu et leurs conséquences Liste des effets : voir `/test help playereffect` |
-| `/test removeplayereffect` | rmeffect | Retire immédiatement l'effet actuel du joueur testeur et le remet dans l'état normal |
+| `/test playereffect <effect>` | effect | Applique l'effet spécifié au joueur testeur : une activité remplace son activité, une affection arrive comme en jeu (s'il en a déjà une, les deux forment une fusion quand elles se combinent, sinon la plus longue reste, prolongée de la moitié de l'autre ; Ivre mort endort le joueur). Permet de tester les différents états de jeu et leurs conséquences Liste des effets : voir `/test help playereffect` |
+| `/test removeplayereffect` | rmeffect | Retire immédiatement l'activité et l'affection du joueur testeur et le remet dans l'état normal |
 | `/test shiftlogsdate <days>` | shiftlogs, logsshift, sld | Décale toutes les dates dans la base de données de logs de X jours dans le passé. Utile pour tester les limites hebdomadaires/journalières |

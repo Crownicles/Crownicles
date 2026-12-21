@@ -8,9 +8,11 @@ import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 import {
 	getTopKind, getTopPacket, NO_GUILD_ID, TopKind, TopStorage
 } from "../../core/utils/TopUtils";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class TopCommand {
 	@commandRequires(CommandTopPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

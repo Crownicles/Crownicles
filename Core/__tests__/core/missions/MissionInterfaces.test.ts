@@ -18,6 +18,7 @@ import { ClassDataController } from "../../../src/data/Class";
 import { MapLocationDataController } from "../../../src/data/MapLocation";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
+import { InventoryConstants } from "../../../../Lib/src/constants/InventoryConstants";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { getDayNumber } from "../../../../Lib/src/utils/TimeUtils";
 import { missionInterface as buyApartment } from "../../../src/core/missions/interfaces/buyApartment";
@@ -77,12 +78,12 @@ initInventorySlot(new Sequelize({
 
 const PLAYER_ID = 7;
 
-function inventorySlot(itemCategory: ItemCategory, itemId: number): InventorySlot {
+function inventorySlot(itemCategory: ItemCategory, itemId: number, slot = 0): InventorySlot {
 	return InventorySlot.build({
 		playerId: PLAYER_ID,
 		itemCategory,
 		itemId,
-		slot: 0
+		slot
 	}, { isNewRecord: false });
 }
 
@@ -264,7 +265,7 @@ describe("Mission interfaces", () => {
 		it("visitCityNpc draws one of the city npcs", () => {
 			const pick = vi.spyOn(RandomUtils.crowniclesRandom, "pick").mockImplementation(values => values[values.length - 1]);
 
-			expect(visitCityNpc.generateRandomVariant(MissionDifficulty.EASY, buildPlayer())).toBe(CITY_NPC_VARIANTS.materialMerchant);
+			expect(visitCityNpc.generateRandomVariant(MissionDifficulty.EASY, buildPlayer())).toBe(CITY_NPC_VARIANTS.apothecary);
 			expect(pick).toHaveBeenCalledWith(Object.values(CITY_NPC_VARIANTS));
 		});
 
@@ -393,16 +394,15 @@ describe("Mission interfaces", () => {
 			expect(getOfPlayer).toHaveBeenCalledWith(PLAYER_ID);
 		});
 
-		it("havePotions counts the potions owned, the empty potion slot aside", async () => {
-			const getOfPlayer = vi.spyOn(InventorySlots, "getOfPlayer").mockResolvedValue([
-				inventorySlot(ItemCategory.POTION, 3),
+		it("havePotions counts the remedy pocket but not an empty potion slot", async () => {
+			vi.spyOn(InventorySlot, "findAll").mockResolvedValue([
+				inventorySlot(ItemCategory.POTION, 3, 1),
 				inventorySlot(ItemCategory.POTION, 0),
-				inventorySlot(ItemCategory.POTION, 5),
+				inventorySlot(ItemCategory.POTION, 98, InventoryConstants.REMEDY_POCKET),
 				inventorySlot(ItemCategory.WEAPON, 5)
 			]);
 
 			expect(await havePotions.initialNumberDone(buildPlayer(), 0)).toBe(2);
-			expect(getOfPlayer).toHaveBeenCalledWith(PLAYER_ID);
 		});
 
 		it("haveItemRarity is done once the player owns an item of the rarity or better", async () => {

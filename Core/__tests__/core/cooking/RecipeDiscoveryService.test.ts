@@ -5,7 +5,7 @@ import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscover
 import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 import Player from "../../../src/core/database/game/models/Player";
 import {
-	PLAYER_LEVEL_RECIPE_MILESTONES, RecipeDiscoverySource, RecipeType
+	FARMER_RECIPE_COSTS, GASPARD_JO_RECIPE_COSTS, PLAYER_LEVEL_RECIPE_MILESTONES, RecipeDiscoverySource, RecipeType
 } from "../../../../Lib/src/constants/CookingConstants";
 import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData";
 import { CookingRecipe } from "../../../../Lib/src/types/CookingRecipe";
@@ -29,7 +29,7 @@ function fakeDiscoveryTable(initiallyKnown: string[] = []): DiscoveredRecipe[] {
 		table.push({
 			recipeId, sourceMapId
 		});
-		return Promise.resolve();
+		return Promise.resolve(true);
 	});
 	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockImplementation(() =>
 		Promise.resolve(table.map(row => row.recipeId)));
@@ -44,7 +44,7 @@ function fakeDiscoveryTable(initiallyKnown: string[] = []): DiscoveredRecipe[] {
 function recipesOfSource(source: RecipeDiscoverySource, recipeType?: RecipeType): CookingRecipe[] {
 	return CookingRecipeDataController.instance.getAll()
 		.filter(recipe => !recipe.discoveredByDefault
-			&& recipe.discoverySource === source
+			&& (recipe.discoverySource === source || recipe.additionalDiscoverySources?.includes(source))
 			&& (recipeType === undefined || recipe.recipeType === recipeType))
 		.sort((a, b) => a.level - b.level || a.id.localeCompare(b.id));
 }
@@ -57,6 +57,17 @@ describe("RecipeDiscoveryService", () => {
 	});
 
 	describe("discoverFromSource", () => {
+		it("offers a remedy first at each merchant for 15 coins", async () => {
+			fakeDiscoveryTable();
+			expect(await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.FARMER, FARMER_RECIPE_COSTS))
+				.toMatchObject({ recipe: { id: "remedy_hot_soup" }, cost: 15 });
+			expect(await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.GASPARD_JO, GASPARD_JO_RECIPE_COSTS))
+				.toMatchObject({ recipe: { id: "remedy_hot_soup" }, cost: 15 });
+			await RecipeDiscoveryService.discoverFromSource(player, RecipeDiscoverySource.FARMER);
+			const next = await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.GASPARD_JO, GASPARD_JO_RECIPE_COSTS);
+			expect(next?.recipe.id).toBe("material_wood_2");
+		});
+
 		it("should hand out the recipes of the source one by one, lowest level first, then nothing", async () => {
 			const table = fakeDiscoveryTable();
 			const expectedOrder = recipesOfSource(RecipeDiscoverySource.FARMER);
@@ -86,7 +97,7 @@ describe("RecipeDiscoveryService", () => {
 
 			expect(await RecipeDiscoveryService.countDiscoveredFromSource(player, RecipeDiscoverySource.FARMER)).toBe(2);
 			expect(await RecipeDiscoveryService.countDiscoveredFromSource(player, RecipeDiscoverySource.WITCH)).toBe(1);
-			expect(await RecipeDiscoveryService.countDiscoveredFromSource(player, RecipeDiscoverySource.GASPARD_JO)).toBe(0);
+			expect(await RecipeDiscoveryService.countDiscoveredFromSource(player, RecipeDiscoverySource.GASPARD_JO)).toBe(1);
 		});
 	});
 
@@ -96,7 +107,7 @@ describe("RecipeDiscoveryService", () => {
 		it("should grant nothing below the first milestone", async () => {
 			const table = fakeDiscoveryTable();
 
-			expect(await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[0] - 1)).toEqual([]);
+			expect(await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[0] - 1, [])).toEqual([]);
 			expect(table).toEqual([]);
 		});
 
@@ -104,14 +115,16 @@ describe("RecipeDiscoveryService", () => {
 			const table = fakeDiscoveryTable();
 			const expectedRecipes = recipesOfSource(source).slice(0, 2);
 
-			const firstSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1]);
-			const secondSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1]);
+			const firstSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1], []);
+			const secondSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1], []);
 
-			expect(firstSync).toEqual(expectedRecipes.map(recipe => ({
+			expect(firstSync).toMatchObject(expectedRecipes.map(recipe => ({
 				recipeId: recipe.id,
 				level: recipe.level,
 				recipeType: recipe.recipeType
 			})));
+			expect(firstSync.filter(recipe => recipe.firstDose).map(recipe => recipe.recipeId)).toEqual(["remedy_healing_balm"]);
+			expect(await RecipeDiscoveryService.syncProgressionRecipes(player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 15, [])).toEqual([]);
 			expect(secondSync).toEqual([]);
 			expect(table.map(row => row.recipeId)).toEqual(expectedRecipes.map(recipe => recipe.id));
 		});
@@ -120,7 +133,7 @@ describe("RecipeDiscoveryService", () => {
 			const [first, second] = recipesOfSource(source);
 			fakeDiscoveryTable([second.id]);
 
-			const granted = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1]);
+			const granted = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1], []);
 
 			expect(granted.map(recipe => recipe.recipeId)).toEqual([first.id]);
 		});
@@ -260,20 +273,6 @@ describe("RecipeDiscoveryService", () => {
 				reason: NumberChangeReason.SMALL_EVENT
 			});
 			expect(save).toHaveBeenCalledOnce();
-		});
-
-		it("should spend the money first, so a recipe taught by the missions of the spending is learned before the bought one", async () => {
-			table = fakeDiscoveryTable();
-			spendMoney.mockImplementation(() => {
-				table.push({ recipeId: "campaign_recipe" });
-				return Promise.resolve();
-			});
-
-			await RecipeDiscoveryService.discoverAndPay({
-				player: buyer, recipeId: RECIPE_ID, cost: COST, response: []
-			});
-
-			expect(table.map(row => row.recipeId)).toEqual(["campaign_recipe", RECIPE_ID]);
 		});
 
 		it("should neither discover nor charge when the player lacks a single coin", async () => {

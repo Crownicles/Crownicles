@@ -76,6 +76,7 @@ export interface RecipeDisplayInfo {
 	recipeId: CookingRecipeId;
 	level: number;
 	recipeType: RecipeType;
+	firstDose?: boolean;
 }
 
 export interface PinnedRecipeInfo {

@@ -53,6 +53,8 @@ import { MissionsController } from "../../core/missions/MissionsController";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 
 /**
@@ -89,7 +91,12 @@ function getEffectiveCooldownRemainingTimeMs(player: Player, guild: Guild | null
  * @param playerPet
  */
 function getMissingMoneyToFreePet(player: Player, playerPet: PetEntity): number {
-	return playerPet.isFeisty() ? PetFreeConstants.FREE_FEISTY_COST - player.money : 0;
+	if (!playerPet.isFeisty()) {
+		return 0;
+	}
+
+	// Money frozen by a debt at the notary cannot pay
+	return PetFreeConstants.FREE_FEISTY_COST - (player.isMoneyFrozen() ? 0 : player.money);
 }
 
 /**
@@ -722,6 +729,32 @@ function handleSimplePetFreeFlow(
 }
 
 /**
+ * Free the pet of a player without any pet in the shelter: freeing a feisty pet costs money, which a debt at the notary
+ * freezes
+ */
+function handlePlayerPetFreeFlow(
+	response: CrowniclesPacket[],
+	player: Player,
+	playerPet: PetEntity,
+	context: PacketContext
+): void {
+	if (playerPet.isFeisty() && refuseSpendingWhileInDebt(player, response)) {
+		return;
+	}
+	const missingMoney = getMissingMoneyToFreePet(player, playerPet);
+	if (missingMoney > 0) {
+		response.push(makePacket(CommandPetFreePacketRes, {
+			foundPet: true,
+			petCanBeFreed: false,
+			missingMoney
+		}));
+		return;
+	}
+
+	handleSimplePetFreeFlow(response, player, playerPet, context);
+}
+
+/**
  * Check if the player has no pets to free
  */
 function hasNoPetsToFree(playerPet: PetEntity | null, shelterPetsCount: number): boolean {
@@ -743,8 +776,9 @@ async function isPetBlockedOnExpeditionWithNoAlternatives(
 
 export default class PetFreeCommand {
 	@commandRequires(CommandPetFreePacketReq, {
+		action: BLOCKABLE_ACTIONS.PET_HANDLING,
 		notBlocked: true,
-		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD_OR_JAILED,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandPetFreePacketReq, context: PacketContext): Promise<void> {
@@ -783,16 +817,6 @@ export default class PetFreeCommand {
 			return;
 		}
 
-		const missingMoney = getMissingMoneyToFreePet(player, playerPet!);
-		if (missingMoney > 0) {
-			response.push(makePacket(CommandPetFreePacketRes, {
-				foundPet: true,
-				petCanBeFreed: false,
-				missingMoney
-			}));
-			return;
-		}
-
-		handleSimplePetFreeFlow(response, player, playerPet!, context);
+		handlePlayerPetFreeFlow(response, player, playerPet!, context);
 	}
 }

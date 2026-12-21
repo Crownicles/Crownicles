@@ -18,7 +18,7 @@ import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo"
 import { Campaign } from "../missions/Campaign";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import {
-	buildCollectionQuestPackets, QuestCategoryCounts
+	buildCollectionQuestPackets
 } from "./CollectionQuests";
 
 /**
@@ -88,46 +88,62 @@ export function computeRecipeSourcesProgress(state: RecipeSourcesState): QuestCa
 }
 
 /**
- * Progress of a player in the cooking recipes quest. The recipes known from the start are not part of it
+ * Progress in the cooking recipes quest of a player in the given state. A recipe taught by several sources shows up
+ * in each of them, and counts once in the quest
  */
-export async function computeCookingRecipesQuestProgress(player: Player): Promise<CollectionQuestProgress> {
+function computeQuestProgressOfState(state: RecipeSourcesState): CollectionQuestProgress {
+	const recipeIds = new Set(COOKING_RECIPES_QUEST_SOURCES
+		.flatMap(source => RecipeDiscoveryService.getSourceRecipes(source))
+		.map(recipe => recipe.id));
+	return {
+		questId: QUEST_IDS.COOKING_RECIPES,
+		found: [...recipeIds].filter(recipeId => state.discoveredRecipeIds.has(recipeId)).length,
+		total: recipeIds.size,
+		categories: computeRecipeSourcesProgress(state)
+	};
+}
+
+async function readRecipeSourcesState(player: Player): Promise<RecipeSourcesState> {
 	const discoveredRecipeIds = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
 	const missionsInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
 	return {
-		questId: QUEST_IDS.COOKING_RECIPES,
-		categories: computeRecipeSourcesProgress({
-			discoveredRecipeIds: new Set(discoveredRecipeIds),
-			playerLevel: player.level,
-			campaignMissionsCompleted: Campaign.getAmountOfCampaignCompleted(missionsInfo.getCampaignBlob()),
-			cookingLevel: player.cookingLevel
-		})
+		discoveredRecipeIds: new Set(discoveredRecipeIds),
+		playerLevel: player.level,
+		campaignMissionsCompleted: Campaign.getAmountOfCampaignCompleted(missionsInfo.getCampaignBlob()),
+		cookingLevel: player.cookingLevel
 	};
 }
 
 /**
- * Number of recipes just learned in each source of the quest
+ * Progress of a player in the cooking recipes quest. The recipes known from the start are not part of it
  */
-function countBySource(discoveredRecipes: readonly RecipeDisplayInfo[]): QuestCategoryCounts {
-	const discoveredRecipeIds = new Set(discoveredRecipes.map(recipe => recipe.recipeId));
-	const counts: QuestCategoryCounts = {};
-	for (const source of COOKING_RECIPES_QUEST_SOURCES) {
-		const count = countKnownRecipes(RecipeDiscoveryService.getSourceRecipes(source), discoveredRecipeIds);
-		if (count > 0) {
-			counts[source] = count;
-		}
-	}
-	return counts;
+export async function computeCookingRecipesQuestProgress(player: Player): Promise<CollectionQuestProgress> {
+	return computeQuestProgressOfState(await readRecipeSourcesState(player));
 }
 
 /**
  * Notification of the milestone of the cooking recipes quest reached by the recipes just learned, if any.
- * Must be built as soon as the recipes are saved, before the flow can teach another one (a mission completed, a level reached):
- * a recipe learned in between would be taken for an older one, and the milestone it reaches announced twice or never
+ * The milestone is the one between the recipes known before the discovery and the same ones plus the recipes it taught:
+ * a discovery can finish a mission or reach a level teaching other recipes, which notify their own milestones
+ * @param player
+ * @param knownBefore - Recipes the player knew before the discovery
+ * @param discoveredRecipes - Recipes the discovery taught
  */
-export async function buildRecipesQuestPackets(player: Player, discoveredRecipes: readonly RecipeDisplayInfo[]): Promise<QuestUpdatedPacket[]> {
-	const newlyFound = countBySource(discoveredRecipes);
-	if (Object.keys(newlyFound).length === 0) {
+export async function buildRecipesQuestPackets(
+	player: Player,
+	knownBefore: readonly string[],
+	discoveredRecipes: readonly RecipeDisplayInfo[]
+): Promise<QuestUpdatedPacket[]> {
+	if (discoveredRecipes.length === 0) {
 		return [];
 	}
-	return buildCollectionQuestPackets(player, await computeCookingRecipesQuestProgress(player), newlyFound);
+	const state = await readRecipeSourcesState(player);
+	const progressKnowing = (recipeIds: readonly string[]): CollectionQuestProgress => computeQuestProgressOfState({
+		...state,
+		discoveredRecipeIds: new Set(recipeIds)
+	});
+	return buildCollectionQuestPackets(player, computeQuestProgressOfState(state), {
+		before: progressKnowing(knownBefore),
+		after: progressKnowing([...knownBefore, ...discoveredRecipes.map(recipe => recipe.recipeId)])
+	});
 }

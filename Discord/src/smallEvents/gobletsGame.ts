@@ -10,18 +10,20 @@ import {
 } from "../messages/CrowniclesButtonReactionMessage";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { Language } from "../../../Lib/src/Language";
+import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 
 /**
  * Get the reactions for the goblet game (each goblet = one strategy)
  * @param lng
+ * @param choicesMasked - Whether the affection of the player hides the descriptions of the goblets
  */
-function getGobletsGameReactions(lng: Language): CrowniclesButtonReaction[] {
+function getGobletsGameReactions(lng: Language, choicesMasked: boolean | undefined): CrowniclesButtonReaction[] {
 	const reactions: CrowniclesButtonReaction[] = [];
 	for (const [customId, emote] of Object.entries(CrowniclesIcons.goblets)) {
 		reactions.push({
 			customId,
 			emote,
-			description: i18n.t(`smallEvents:gobletsGame.goblets.${customId}.description`, { lng })
+			description: getChoiceLabel(i18n.t(`smallEvents:gobletsGame.goblets.${customId}.description`, { lng }), choicesMasked, lng)
 		});
 	}
 	return reactions;
@@ -37,7 +39,7 @@ export async function gobletsGameCollector(context: PacketContext, packet: React
 	const lng = interaction.userLanguage;
 
 	return await new CrowniclesButtonReactionMessage(interaction, {
-		reactions: getGobletsGameReactions(lng),
+		reactions: getGobletsGameReactions(lng, packet.data.data.choicesMasked),
 		embed: new CrowniclesSmallEventEmbed(
 			"gobletsGame",
 			`${getRandomSmallEventIntro(lng)}${i18n.t("smallEvents:gobletsGame.intro", { lng })}`,

@@ -76,6 +76,7 @@ import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
+import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { asPlayer } from "../ModelStubs";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
@@ -200,6 +201,7 @@ beforeEach(() => {
 	vi.spyOn(CookingService, "getSpecialtiesInfo").mockResolvedValue([]);
 	vi.spyOn(CookingService, "getPinnedRecipeInfo").mockResolvedValue(null);
 	vi.spyOn(ItemUtils, "giveItemToPlayer").mockResolvedValue(undefined);
+	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 });
 
 afterEach(() => {
@@ -617,7 +619,7 @@ describe("craft outputs", () => {
 			}));
 
 			expect(executeCraft).toHaveBeenCalledWith({
-				player: lockedCook, recipe: CookingRecipeDataController.instance.getById("potion_health_1"), homeId: HOME_ID
+				player: lockedCook, recipe: CookingRecipeDataController.instance.getById("potion_health_1"), homeId: HOME_ID, response: []
 			});
 
 			const packet = response[0] as CommandReportCookingCraftRes;
@@ -665,6 +667,17 @@ describe("craft outputs", () => {
 			expect(logCookingUse).toHaveBeenCalledWith(expect.objectContaining({ bonus: true }));
 		});
 
+		it("answers the craft before reporting a mission completed by a first dose", async () => {
+			const completion = new MissionsCompletedPacket();
+			vi.mocked(CookingService.executeCraft).mockImplementationOnce(({ response }) => {
+				response.push(completion);
+				return Promise.resolve(craftResult({ levelUp: true, newLevel: 11 }));
+			});
+
+			const response = await craft("potion_health_1", craftResult());
+			expect(response).toEqual([expect.any(CommandReportCookingCraftRes), completion]);
+		});
+
 		it("should update the cooking level mission on a level up and relay the new grade and badge", async () => {
 			lockedCook.cookingLevel = 11;
 
@@ -690,21 +703,21 @@ describe("craft outputs", () => {
 			}));
 
 			expect(response[0]).toMatchObject({ discoveredRecipes });
-			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(lockedCook, discoveredRecipes);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(lockedCook, [], discoveredRecipes);
 			expect(response[1]).toBe(recipesQuestPacket);
 		});
 
-		it("should build the recipes quest notification before giving the crafted item, which can complete a mission teaching another recipe", async () => {
+		it("should read the recipes known before the craft, which can teach some", async () => {
 			vi.mocked(buildRecipesQuestPackets).mockClear();
-			vi.mocked(ItemUtils.giveItemToPlayer).mockClear();
+			const known = vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue(["potion_energy_1"]);
 
 			await craft("potion_health_1", craftResult({
 				levelUp: true, newLevel: 31
 			}));
 
-			expect(ItemUtils.giveItemToPlayer).toHaveBeenCalledOnce();
-			expect(vi.mocked(buildRecipesQuestPackets).mock.invocationCallOrder[0])
-				.toBeLessThan(vi.mocked(ItemUtils.giveItemToPlayer).mock.invocationCallOrder[0]);
+			expect(known.mock.invocationCallOrder[0])
+				.toBeLessThan(vi.mocked(CookingService.executeCraft).mock.invocationCallOrder[0]);
+			expect(buildRecipesQuestPackets).toHaveBeenCalledWith(lockedCook, ["potion_energy_1"], []);
 		});
 
 		it("should not mention the master chef badge when it was not earned", async () => {

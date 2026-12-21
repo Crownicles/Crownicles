@@ -61,15 +61,18 @@ const SOURCES_WITHOUT_REQUIREMENT: readonly RecipeDiscoverySource[] = [RecipeDis
  * Cooking recipes quest whose every source holds 10 recipes, the next one asking for a value when the source depends on one
  */
 function recipesQuest(categories: Partial<Record<RecipeDiscoverySource, Partial<QuestCategoryProgress>>> = {}): CollectionQuestProgress {
+	const lines = COOKING_RECIPES_QUEST_SOURCES.map(categoryId => ({
+		categoryId,
+		found: 0,
+		total: 10,
+		...SOURCES_WITHOUT_REQUIREMENT.includes(categoryId) ? {} : { nextRequirement: 1000 },
+		...categories[categoryId]
+	}));
 	return {
 		questId: QUEST_IDS.COOKING_RECIPES,
-		categories: COOKING_RECIPES_QUEST_SOURCES.map(categoryId => ({
-			categoryId,
-			found: 0,
-			total: 10,
-			...SOURCES_WITHOUT_REQUIREMENT.includes(categoryId) ? {} : { nextRequirement: 1000 },
-			...categories[categoryId]
-		}))
+		found: lines.reduce((sum, category) => sum + category.found, 0),
+		total: lines.reduce((sum, category) => sum + category.total, 0),
+		categories: lines
 	};
 }
 

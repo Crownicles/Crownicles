@@ -49,13 +49,14 @@ describe("computeRecipeSourcesProgress", () => {
 		vi.restoreAllMocks();
 	});
 
-	it("holds every recipe a player has to discover, each in the source teaching it", () => {
+	it("holds every recipe a player has to discover in each source teaching it", () => {
 		const progress = computeRecipeSourcesProgress(NEW_PLAYER);
 		const recipesToDiscover = CookingRecipeDataController.instance.getAll()
 			.filter(recipe => !recipe.discoveredByDefault);
 
 		expect(progress.map(category => category.categoryId)).toEqual([...COOKING_RECIPES_QUEST_SOURCES]);
-		expect(progress.reduce((sum, category) => sum + category.total, 0)).toBe(recipesToDiscover.length);
+		const sourceCount = recipesToDiscover.reduce((sum, recipe) => sum + 1 + (recipe.additionalDiscoverySources?.length ?? 0), 0);
+		expect(progress.reduce((sum, category) => sum + category.total, 0)).toBe(sourceCount);
 		expect(progress.every(category => category.found === 0)).toBe(true);
 	});
 
@@ -208,7 +209,7 @@ describe("buildRecipesQuestPackets", () => {
 
 	async function notify(knownRecipeIds: string[], learnedRecipeIds: string[]): Promise<QuestUpdatedPacket[]> {
 		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([...knownRecipeIds, ...learnedRecipeIds]);
-		return await buildRecipesQuestPackets(player, displayInfo(learnedRecipeIds));
+		return await buildRecipesQuestPackets(player, knownRecipeIds, displayInfo(learnedRecipeIds));
 	}
 
 	beforeEach(() => {
@@ -243,20 +244,40 @@ describe("buildRecipesQuestPackets", () => {
 	});
 
 	it("completes the quest with the last recipe of the kingdom", async () => {
-		const allRecipeIds = COOKING_RECIPES_QUEST_SOURCES.flatMap(source => idsOf(source, Infinity));
-		const response = await notify(allRecipeIds.slice(1), allRecipeIds.slice(0, 1));
+		const allRecipeIds = [...new Set(COOKING_RECIPES_QUEST_SOURCES.flatMap(source => idsOf(source, Infinity)))];
+		const [last] = idsOf(RecipeDiscoverySource.WITCH, 1);
+		const response = await notify(allRecipeIds.filter(recipeId => recipeId !== last), [last]);
 
 		expect(response[0]).toMatchObject({
 			update: QUEST_UPDATE_KINDS.COMPLETED,
-			completedCategories: [COOKING_RECIPES_QUEST_SOURCES[0]]
+			completedCategories: [RecipeDiscoverySource.WITCH]
 		});
 	});
 
 	it("reads nothing when no recipe of the quest was learned", async () => {
 		const discoveredRecipeIds = vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds");
 
-		expect(await buildRecipesQuestPackets(player, [])).toEqual([]);
-		expect(await buildRecipesQuestPackets(player, displayInfo([DEFAULT_RECIPE_ID]))).toEqual([]);
+		expect(await buildRecipesQuestPackets(player, [], [])).toEqual([]);
 		expect(discoveredRecipeIds).not.toHaveBeenCalled();
+	});
+
+	it("notifies nothing for a recipe outside the quest", async () => {
+		expect(await notify([], [DEFAULT_RECIPE_ID])).toEqual([]);
+	});
+
+	it("leaves to a discovery made meanwhile the milestones it reaches, and shows the current progress", async () => {
+		const [first, second] = idsOf(RecipeDiscoverySource.WITCH, 2);
+		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([first, second]);
+
+		const [packet] = await buildRecipesQuestPackets(player, [], displayInfo([first]));
+
+		expect(packet.update).toBe(QUEST_UPDATE_KINDS.OBTAINED);
+		expect(packet.quest).toMatchObject({ found: 2 });
+	});
+
+	it("counts once a recipe taught by two sources", async () => {
+		const [packet] = await notify([], ["remedy_hot_soup"]);
+
+		expect(packet.quest).toMatchObject({ found: 1 });
 	});
 });

@@ -13,26 +13,36 @@ export async function goToPVEIslandCollector(context: PacketContext, packet: Rea
 	const data = packet.data.data;
 	const lng = interaction!.userLanguage;
 
-	const embed = new CrowniclesSmallEventEmbed(
-		"goToPVEIsland",
-		`${getRandomSmallEventIntro(lng)
-		+ StringUtils.getRandomTranslation(
-			"smallEvents:goToPVEIsland.stories",
+	// A frightened player does not dare to board: the fear replaces the question, and only refusing is offered
+	const prompt = data.fearAffectionId
+		? i18n.t("smallEvents:goToPVEIsland.fearful", {
 			lng,
-			{
-				priceText: i18n.t(`smallEvents:goToPVEIsland.price${data.price === 0 ? "Free" : "Money"}`, {
-					lng,
-					price: data.price
-				})
-			}
-		)}\n\n${i18n.t("smallEvents:goToPVEIsland.confirm", {
+			affectionId: data.fearAffectionId
+		})
+		: i18n.t("smallEvents:goToPVEIsland.confirm", {
 			lng,
 			energy: data.energy.current,
 			energyMax: data.energy.max
-		})}`,
+		});
+	const embed = new CrowniclesSmallEventEmbed(
+		"goToPVEIsland",
+		StringUtils.joinParagraphs([
+			getRandomSmallEventIntro(lng)
+			+ StringUtils.getRandomTranslation(
+				"smallEvents:goToPVEIsland.stories",
+				lng,
+				{
+					priceText: i18n.t(`smallEvents:goToPVEIsland.price${data.price === 0 ? "Free" : "Money"}`, {
+						lng,
+						price: data.price
+					})
+				}
+			),
+			prompt
+		]),
 		interaction.user,
 		lng
 	);
 
-	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context);
+	return await DiscordCollectorUtils.createAcceptRefuseCollector(interaction, embed, packet, context, { acceptDisabled: Boolean(data.fearAffectionId) });
 }

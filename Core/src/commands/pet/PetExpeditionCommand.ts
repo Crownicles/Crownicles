@@ -54,6 +54,8 @@ import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { refuseIfBlocked } from "../../core/alterations/AlterationRefusal";
 
 /**
  * Expedition log parameters
@@ -328,7 +330,6 @@ async function applyLockedResolveExpedition(
 	await applyOutcomeEffects(outcome, player, pet, response, context);
 
 	if (outcome.rewards) {
-		outcome.rewards.money = BlessingManager.getInstance().applyMoneyBlessing(outcome.rewards.money);
 		outcome.rewards.points = Math.round(outcome.rewards.points * BlessingManager.getInstance().getScoreMultiplier());
 	}
 
@@ -362,6 +363,7 @@ export default class PetExpeditionCommand {
 	 * - Error/status message for invalid states
 	 */
 	@commandRequires(CommandPetExpeditionPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -389,6 +391,11 @@ export default class PetExpeditionCommand {
 		const activeExpedition = await PetExpeditions.getActiveExpeditionForPlayer(player.id);
 		if (activeExpedition) {
 			response.push(handleActiveExpedition(petEntity, activeExpedition, context));
+			return;
+		}
+
+		// Looking at an expedition is always possible, sending the pet on one needs to act (not asleep nor jailed)
+		if (await refuseIfBlocked(player, { action: BLOCKABLE_ACTIONS.PET_HANDLING }, response)) {
 			return;
 		}
 
@@ -496,6 +503,7 @@ export default class PetExpeditionCommand {
 	 * Resolve a completed expedition
 	 */
 	@commandRequires(CommandPetExpeditionResolvePacketReq, {
+		action: BLOCKABLE_ACTIONS.PET_EXPEDITION_RETURN,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

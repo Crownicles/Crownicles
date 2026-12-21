@@ -1,5 +1,8 @@
 import { ICommand } from "../ICommand";
 import {
+	baseMoney, withMoneyBlessing
+} from "../../utils/MoneyDisplayUtils";
+import {
 	makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
@@ -93,13 +96,11 @@ export async function handleDailyBonusRes(context: PacketContext, packet: Comman
 					pseudo: escapeUsername(interaction.user.displayName),
 					lng
 				}), interaction.user)
-				.setDescription(
-					i18n.t("commands:daily.description", {
-						value: packet.itemNature === ItemNature.TIME_SPEEDUP ? i18n.formatDuration(packet.value, lng) : packet.value,
-						nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
-						lng
-					})
-				)
+				.setDescription(withMoneyBlessing(i18n.t("commands:daily.description", {
+					value: packet.itemNature === ItemNature.TIME_SPEEDUP ? i18n.formatDuration(packet.value, lng) : baseMoney(packet.value, packet.moneyBlessingBonus),
+					nature: ItemConstants.NATURE_ID_TO_NAME[packet.itemNature],
+					lng
+				}), packet.moneyBlessingBonus, lng))
 		]
 	});
 }

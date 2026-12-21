@@ -24,6 +24,21 @@ export abstract class ReactionCollectorData {
 
 }
 
+/**
+ * Data of a collector whose choices an affection of the player can mask: the front-end hides their labels and keeps their emojis
+ */
+export abstract class ReactionCollectorMaskableChoicesData extends ReactionCollectorData {
+	choicesMasked?: boolean;
+}
+
+/**
+ * The masked choices flag of the data of a collector, omitted when the choices are readable
+ * @param choicesMasked
+ */
+export function maskedChoicesData(choicesMasked: boolean): Pick<ReactionCollectorMaskableChoicesData, "choicesMasked"> {
+	return choicesMasked ? { choicesMasked } : {};
+}
+
 export class ReactionCollectorAcceptReaction extends ReactionCollectorReaction {
 
 }

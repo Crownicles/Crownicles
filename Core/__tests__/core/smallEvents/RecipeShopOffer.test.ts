@@ -17,6 +17,7 @@ import { SmallEventFuncs } from "../../../src/data/SmallEvent";
 import {
 	createTestPlayer, packetsOf, reactWith, runSmallEvent, SmallEventRun, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
+import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
 	withLockedPlayerAndMissionsSafe: (await import("./SmallEventHarness")).lockedPlayerPassthrough
@@ -57,6 +58,10 @@ async function offer(player: TestPlayer, bought = true): Promise<SmallEventRun> 
 	return await runSmallEvent(offerFarmerRecipe, player);
 }
 
+beforeEach(() => {
+	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
+});
+
 describe("recipe shop offer", () => {
 	useSmallEventHarness();
 
@@ -78,7 +83,7 @@ describe("recipe shop offer", () => {
 			recipe: RecipeDiscoveryService.toDisplayInfo(recipe),
 			recipeCost: 15
 		});
-		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, [RecipeDiscoveryService.toDisplayInfo(recipe)]);
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, [], [RecipeDiscoveryService.toDisplayInfo(recipe)]);
 		expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(packetsOf(response, SmallEventRecipeShopAcceptedPacket)[0]) + 1);
 	});
 

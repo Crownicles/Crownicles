@@ -32,6 +32,9 @@ import { withLockedPlayerSafe } from "../utils/withLockedPlayerSafe";
 import {
 	cityStayScoreFields, enterCity
 } from "./ReportCityStayScoreService";
+import {
+	affectionDestinationFields, drawAffectionDestination, onAffectionDestinationChosen
+} from "./ReportAffectionDestinationService";
 
 type ChosenDestination = {
 	mapLink: MapLink;
@@ -39,12 +42,16 @@ type ChosenDestination = {
 	tripDuration: number;
 	isGoingBack?: boolean;
 	cityStayScore?: number;
+	randomDestinationAffectionId?: string;
 };
 
 type AutomaticDestinationChoice = {
 	forcedLink: MapLink | null;
 	destinationMaps: number[];
 	cityStayScore?: number;
+
+	// The affection drawing the destination at random, if any
+	randomDestinationAffectionId?: string;
 };
 
 type DestinationCollectorOptions = {
@@ -107,7 +114,8 @@ function addDestinationResToResponse(response: CrowniclesPacket[], destination: 
 		mapTypeId: destination.mapTypeId,
 		tripDuration: destination.tripDuration,
 		...destination.isGoingBack ? { isGoingBack: true } : {},
-		...cityStayScoreFields(destination.cityStayScore)
+		...cityStayScoreFields(destination.cityStayScore),
+		...affectionDestinationFields(destination.randomDestinationAffectionId)
 	}));
 }
 
@@ -116,7 +124,7 @@ function addDestinationResToResponse(response: CrowniclesPacket[], destination: 
  */
 async function automaticChooseDestination(player: Player, response: CrowniclesPacket[], choice: AutomaticDestinationChoice): Promise<void> {
 	const {
-		forcedLink, destinationMaps, cityStayScore
+		forcedLink, destinationMaps, cityStayScore, randomDestinationAffectionId
 	} = choice;
 	let newLink: MapLink | undefined;
 	if (forcedLink && forcedLink.id !== -1) {
@@ -144,7 +152,8 @@ async function automaticChooseDestination(player: Player, response: CrowniclesPa
 		mapTypeId: endMap.type,
 		tripDuration: newLink.tripDuration ?? 0,
 		isGoingBack,
-		cityStayScore
+		cityStayScore,
+		randomDestinationAffectionId
 	});
 }
 
@@ -254,13 +263,18 @@ function sendDestinationCollector(
 }
 
 /**
+ * Whether the player stands on a city map location without being forcibly teleported
+ */
+function standsInCityUnforced(player: Player, forcedLink: MapLink | null): boolean {
+	return !forcedLink && Boolean(CityDataController.instance.getCityByMapId(player.getDestinationId()!));
+}
+
+/**
  * Whether the player can defer the destination choice and stay in the city.
  * Only possible when standing on a city map location and not forcibly teleported.
  */
 export function canStayInCity(player: Player, forcedLink: MapLink | null, allowStayInCity: boolean): boolean {
-	return allowStayInCity
-		&& !forcedLink
-		&& Boolean(CityDataController.instance.getCityByMapId(player.getDestinationId()!));
+	return allowStayInCity && standsInCityUnforced(player, forcedLink);
 }
 
 /**
@@ -268,9 +282,7 @@ export function canStayInCity(player: Player, forcedLink: MapLink | null, allowS
  * Only when the outcome requests it, the player is on a city and is not forcibly teleported.
  */
 export function mustForceStayInCity(player: Player, forcedLink: MapLink | null, forceStayInCity: boolean): boolean {
-	return forceStayInCity
-		&& !forcedLink
-		&& Boolean(CityDataController.instance.getCityByMapId(player.getDestinationId()!));
+	return forceStayInCity && standsInCityUnforced(player, forcedLink);
 }
 
 /**
@@ -316,6 +328,19 @@ export async function chooseDestination(
 
 	if (destinationMaps.length === 0) {
 		CrowniclesLogger.error(`Player ${player.id} hasn't any destination map (current map: ${player.getDestinationId()})`);
+		return;
+	}
+
+	// A player whose affection draws the destination at random goes there without choosing
+	const affectionDestination = drawAffectionDestination(player, forcedLink, destinationMaps);
+	if (affectionDestination) {
+		await automaticChooseDestination(player, response, {
+			forcedLink: null,
+			destinationMaps: [affectionDestination.mapId],
+			cityStayScore,
+			randomDestinationAffectionId: affectionDestination.affectionId
+		});
+		await onAffectionDestinationChosen(player, response);
 		return;
 	}
 

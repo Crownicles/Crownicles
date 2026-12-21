@@ -1,0 +1,471 @@
+{
+  "possibilities": {
+    "strike": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "level": {
+              "max": 55
+            },
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "1": {
+          "requirements": {
+            "level": {
+              "max": 55
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": -10,
+          "effect": "confounded",
+          "bonusExperience": 100
+        },
+        "2": {
+          "requirements": {
+            "level": {
+              "max": 55
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 100
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "max": 30
+            },
+            "attack": {
+              "max": 90
+            },
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": -20,
+          "effect": "confounded"
+        },
+        "5": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "bonusExperience": 150
+        },
+        "6": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "attack": {
+              "min": 600
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": -15,
+          "effect": "confounded",
+          "bonusExperience": 300
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "defense": {
+              "max": 180
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": -40,
+          "effect": "hurt"
+        },
+        "8": {
+          "requirements": {
+            "level": {
+              "min": 56,
+              "max": 124
+            },
+            "validClassIds": [
+              15,
+              16,
+              21,
+              22
+            ],
+            "karma": {
+              "min": -29
+            }
+          },
+          "health": -15,
+          "effect": "confounded",
+          "karma": 1
+        },
+        "9": {
+          "requirements": {
+            "level": {
+              "min": 125,
+              "max": 139
+            },
+            "energyPercent": {
+              "min": 40
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "fight": {
+            "monster": "blackKnight",
+            "level": 155,
+            "won": {
+              "money": 1200,
+              "experience": 500,
+              "randomItem": {
+                "rarity": {
+                  "min": 5
+                }
+              }
+            },
+            "lost": {
+              "health": -20,
+              "experience": 100
+            }
+          }
+        },
+        "10": {
+          "requirements": {
+            "level": {
+              "min": 140
+            },
+            "energyPercent": {
+              "min": 40
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "fight": {
+            "monster": "blackKnight",
+            "level": 175,
+            "won": {
+              "money": 2000,
+              "experience": 800,
+              "randomItem": {
+                "rarity": {
+                  "min": 6
+                }
+              }
+            },
+            "lost": {
+              "health": -25,
+              "experience": 150
+            }
+          }
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 125
+            },
+            "energyPercent": {
+              "max": 39
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "health": 30
+        },
+        "12": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "13": {
+          "requirements": {
+            "level": {
+              "max": 124
+            },
+            "petTags": [
+              "intimidating"
+            ],
+            "karma": {
+              "min": -29
+            }
+          }
+        }
+      }
+    },
+    "talk": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "2": {
+          "requirements": {
+            "karma": {
+              "min": 50
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 60,
+          "karma": 1
+        },
+        "3": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "min": 130
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "health": 15
+        },
+        "5": {
+          "requirements": {
+            "petTags": [
+              "flying"
+            ],
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "grazer"
+            ],
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 80
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15
+        }
+      }
+    },
+    "steal": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "speed": {
+              "max": 40
+            }
+          },
+          "health": -35,
+          "effect": "hurt",
+          "karma": -5
+        },
+        "1": {
+          "requirements": {
+            "speed": {
+              "min": 41,
+              "max": 349
+            }
+          },
+          "health": -20,
+          "effect": "confounded",
+          "karma": -5
+        },
+        "2": {
+          "requirements": {
+            "speed": {
+              "min": 350,
+              "max": 559
+            }
+          },
+          "money": 300,
+          "karma": -8
+        },
+        "3": {
+          "requirements": {
+            "speed": {
+              "min": 560
+            }
+          },
+          "money": 900,
+          "karma": -10
+        },
+        "4": {
+          "health": -10,
+          "effect": "confounded",
+          "karma": -2
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "health": -45,
+          "effect": "hurt",
+          "karma": -5
+        },
+        "6": {
+          "requirements": {
+            "petTags": [
+              "climber"
+            ]
+          },
+          "health": -5,
+          "karma": -3
+        }
+      }
+    },
+    "skip": {
+      "outcomes": {
+        "0": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "1": {},
+        "2": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          }
+        },
+        "3": {
+          "requirements": {
+            "level": {
+              "min": 130
+            },
+            "karma": {
+              "min": -29
+            }
+          }
+        },
+        "4": {
+          "requirements": {
+            "petTags": [
+              "keenNose"
+            ]
+          },
+          "money": 150
+        },
+        "5": {
+          "randomItem": {
+            "category": 0
+          }
+        },
+        "6": {
+          "health": -15,
+          "effect": "confounded"
+        }
+      }
+    },
+    "end": {
+      "outcomes": {
+        "0": {
+          "effect": "occupied",
+          "lostTime": 60
+        },
+        "1": {},
+        "2": {
+          "money": 150
+        },
+        "3": {
+          "health": -10,
+          "effect": "confounded"
+        },
+        "4": {
+          "requirements": {
+            "level": {
+              "max": 55
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "effect": "scared"
+        },
+        "5": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "karma": -2
+        }
+      }
+    }
+  },
+  "triggers": [
+    {
+      "mapId": 9
+    }
+  ]
+}

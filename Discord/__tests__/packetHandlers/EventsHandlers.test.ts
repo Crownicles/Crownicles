@@ -10,6 +10,13 @@ vi.mock("../../src/utils/PacketUtils", () => ({
 }));
 
 import "../../src/packetHandlers/handlers/EventsHandlers";
+import "../../src/packetHandlers/handlers/ItemHandler";
+import { ItemFoundPacket } from "../../../Lib/src/packets/events/ItemFoundPacket";
+import {
+	ItemCategory, ItemNature
+} from "../../../Lib/src/constants/ItemConstants";
+import { MessageFlags } from "discord.js";
+import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../Lib/src/packets/CrowniclesPacket";
@@ -18,11 +25,23 @@ import { GuildLevelUpPacket } from "../../../Lib/src/packets/events/GuildLevelUp
 import { MissionsCompletedPacket } from "../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { MissionsExpiredPacket } from "../../../Lib/src/packets/events/MissionsExpiredPacket";
 import { PlayerDeathPacket } from "../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
+import { CommandRespawnPacketReq } from "../../../Lib/src/packets/commands/CommandRespawnPacket";
+import { PlayerAlterationEndedPacket } from "../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
+import { PlayerHealthAffectedPacket } from "../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
+import { PlayerAffectionHealthLostPacket } from "../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
+import {
+	ALTERATION_END_CAUSES, ALTERATION_REMEDIES, COOKED_REMEDIES
+} from "../../../Lib/src/constants/AlterationConstants";
+import { REMEDY_SOURCES } from "../../../Lib/src/constants/AffectionSheetConstants";
+import { PlayerAffectionFallenPacket } from "../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import { PlayerLeavePveIslandPacket } from "../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { KingChallengeTierReachedPacket } from "../../../Lib/src/packets/events/KingChallengeTierReachedPacket";
 import { QuestUpdatedPacket } from "../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { PlayerLevelUpPacket } from "../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { PlayerReceivePetPacket } from "../../../Lib/src/packets/events/PlayerReceivePetPacket";
+import { RoyalLetterPacket } from "../../../Lib/src/packets/events/RoyalLetterPacket";
+import { FightConstants } from "../../../Lib/src/constants/FightConstants";
 import { GiveFoodToGuildPacket } from "../../../Lib/src/packets/utils/GiveFoodToGuildPacket";
 import { NoFoodSpaceInGuildPacket } from "../../../Lib/src/packets/utils/NoFoodSpaceInGuildPacket";
 import {
@@ -37,8 +56,8 @@ import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
 import { PetConstants } from "../../../Lib/src/constants/PetConstants";
 import { PetFood } from "../../../Lib/src/types/PetFood";
 import {
-	answeredClick, dispatch, embedsOf, ERROR_COLOR, fakeCommand, FakeInteraction, RenderedEmbed, RenderedMessage, setupRendering,
-	singleMessage
+	answeredClick, clickOn, dispatch, embedsOf, ERROR_COLOR, fakeClick, fakeCommand, FakeInteraction, RenderedEmbed, RenderedMessage, setupRendering,
+	singleMessage, sentPackets, fakeUser, supportItem
 } from "../mocks/DiscordRenderHarness";
 
 beforeAll(() => {
@@ -62,6 +81,22 @@ async function postedEvent(packet: CrowniclesPacket): Promise<{
 	};
 }
 
+describe("potion storage", () => {
+	it("describes the potion found without an unrelated storage warning", async () => {
+		const itemWithDetails = supportItem(ItemCategory.POTION, 21, ItemNature.SPEED, 10);
+		const { embed } = await postedEvent(makePacket(ItemFoundPacket, { itemWithDetails }));
+		expect(embed.description).toContain("Vitesse");
+		expect(embed.description).not.toContain("poche");
+	});
+});
+
+describe("repayable debt", () => {
+	it("tells the credited player in the action channel", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerDebtRepayablePacket, { keycloakId: "Hero-keycloak-id" }));
+		expect(embed.description).toBe("Vous avez maintenant assez de pièces pour rembourser le notaire.");
+	});
+});
+
 describe("destination", () => {
 	it.each([
 		[45, false, "**45 min"],
@@ -76,6 +111,19 @@ describe("destination", () => {
 		}));
 
 		expect(embed.description).toContain(expected);
+		expect(embed.description).toContain("Plage Sentinelle");
+	});
+
+	it("tells that a lost player goes on a road drawn at random", async () => {
+		const { embed } = await postedEvent(makePacket(CommandReportChooseDestinationRes, {
+			mapId: 1,
+			mapTypeId: "be",
+			tripDuration: 150,
+			randomDestinationAffectionId: "lost"
+		}));
+
+		expect(embed.description).toContain("partez au hasard");
+		expect(embed.description).not.toContain("Vous avez décidé");
 		expect(embed.description).toContain("Plage Sentinelle");
 	});
 
@@ -115,6 +163,17 @@ function completedMission(missionType: MissionType, rewards: Partial<CompletedMi
 }
 
 describe("missions", () => {
+	it.each([1, 2])("lists the credited money bonus once for %i completed mission(s)", async count => {
+		const { embed } = await postedEvent(makePacket(MissionsCompletedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			missions: Array.from({ length: count }, () => completedMission(MissionType.NORMAL, { moneyToWin: 5 })),
+			moneyBlessingBonus: 1
+		}));
+		const text = embed.fields?.map(field => field.value).join("\n");
+		expect(text?.match(/Bourse dorée/gu)).toHaveLength(1);
+		expect(text).toContain(`**1 ${CrowniclesIcons.unitValues.money}** de plus.`);
+	});
+
 	it("lists a single completed mission without total", async () => {
 		const { embed } = await postedEvent(makePacket(MissionsCompletedPacket, {
 			keycloakId: "Hero-keycloak-id",
@@ -143,6 +202,19 @@ describe("missions", () => {
 		expect(total).toHaveLength(2);
 		expect(total[0]).toContain("150");
 		expect(total[1]).toContain("30");
+	});
+
+	it("adds the tokens of the completed missions to the total", async () => {
+		const { embed } = await postedEvent(makePacket(MissionsCompletedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			missions: [
+				completedMission(MissionType.CAMPAIGN, { tokensToWin: 4 }),
+				completedMission(MissionType.NORMAL, { moneyToWin: 50 })
+			]
+		}));
+
+		expect(embed.fields?.[0].value).toContain("+4");
+		expect(embed.fields?.at(-1)?.value.split("\n").some(line => line.includes("Jetons") && line.includes("4"))).toBe(true);
 	});
 
 	it("tells when several completed missions brought no reward", async () => {
@@ -180,6 +252,134 @@ describe("missions", () => {
 	});
 });
 
+describe("alteration events", () => {
+	it("tells the cure of an affection with its remedy", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "hurt",
+			cause: ALTERATION_END_CAUSES.BED
+		}));
+
+		expect(embed.description).toContain("Vos blessures se sont refermées");
+		expect(embed.description).toContain("vrai lit");
+	});
+
+	it("tells the end of the sleep with the health recovered, its share lost to the affection and what remains", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "sleeping",
+			cause: ALTERATION_END_CAUSES.NATURAL,
+			healthRecovered: 5,
+			healthAffectionShare: {
+				affectionId: "sick", nominal: 10, affected: 5
+			},
+			remainingAffectionId: "sick"
+		}));
+
+		expect(embed.description).toContain("Vous ouvrez les yeux");
+		expect(embed.description).not.toContain("Les soins sont moins efficaces.");
+		expect(embed.description).not.toContain("en est venu");
+		expect(embed.description).not.toContain("Vie récupérée");
+		expect(embed.description).toContain("Vie gagnée : **5** au lieu de **10**, car vous êtes");
+		expect(embed.description?.match(/Malade/gu)).toHaveLength(1);
+	});
+
+	it("tells a forced wake as such, with the health of the time slept and the tiredness it left", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "sleeping",
+			cause: ALTERATION_END_CAUSES.FORCED_WAKE,
+			healthRecovered: 3,
+			remainingAffectionId: "tired"
+		}));
+
+		expect(embed.description).toContain("avant la fin de votre sommeil");
+		expect(embed.description).not.toContain("reposé");
+		expect(embed.description).toContain("Vie récupérée : **3**");
+		expect(embed.description).toContain("**Fatigué**");
+	});
+
+	it("tells the part of a fusion a partial cure left", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "feverish",
+			cause: ALTERATION_END_CAUSES.MEAL,
+			remainingAffectionId: "sick"
+		}));
+
+		expect(embed.description).toContain("Votre fièvre est tombée");
+		expect(embed.description).toContain("Un bon repas");
+		expect(embed.description).toContain("**Malade**");
+	});
+
+	it.each([
+		[{
+			affectionId: "hurt", nominal: -10, affected: -15
+		}, ["Vie perdue : **10 + 5**", "**Blessé** augmente les dégâts subis."]],
+		[{
+			affectionId: "sick", nominal: 40, affected: 20
+		}, ["Vie gagnée : **20**", "au lieu de **40**", "**Malade**"]]
+	])("tells the share of the affection in a health change (%o)", async (share, expected) => {
+		const { embed } = await postedEvent(makePacket(PlayerHealthAffectedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			share
+		}));
+
+		for (const text of expected) {
+			expect(embed.description).toContain(text);
+		}
+	});
+
+	it("keeps recipes behind a private button when an affection falls", async () => {
+		const { embed, interaction, message } = await postedEvent(makePacket(PlayerAffectionFallenPacket, {
+			keycloakId: "Hero-keycloak-id",
+			sheet: {
+				affectionId: "sick",
+				endTime: Date.now() + 90 * 60_000,
+				effects: ["healingMultiplier"],
+				remedies: [
+					{
+						remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.CITY_INN
+					},
+					{
+						remedy: COOKED_REMEDIES.HERBAL_TEA, source: REMEDY_SOURCES.RECIPE_UNKNOWN
+					}
+				]
+			}
+		}));
+
+		expect(embed.title).toContain("Hero | 🤢 Malade");
+		expect(embed.description).not.toContain("Malade");
+		expect(embed.description).toMatch(/^[^\n]*\*\*Fin naturelle\*\* : <t:\d+:R>$/u);
+		expect(JSON.stringify(message.payload)).toContain("Voir les remèdes");
+		const click = fakeClick(interaction.user, "heal");
+		await clickOn(interaction.collectors[0], click);
+		expect(JSON.stringify(click.messages[0].payload)).toContain("Les soins sont moins efficaces.");
+		expect(JSON.stringify(click.messages[0].payload)).toContain("**Tisane médicinale** : recette encore inconnue");
+		expect(click.messages[0].payload).toMatchObject({ flags: MessageFlags.Ephemeral });
+	});
+
+	it("announces normal healing again only when the illness has really ended", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAlterationEndedPacket, {
+			keycloakId: "Hero-keycloak-id",
+			alterationId: "sick",
+			cause: ALTERATION_END_CAUSES.NATURAL
+		}));
+		expect(embed.description).toContain("Vos soins retrouvent leur efficacité.");
+	});
+
+	it("tells the health lost to the affection over time", async () => {
+		const { embed } = await postedEvent(makePacket(PlayerAffectionHealthLostPacket, {
+			keycloakId: "Hero-keycloak-id",
+			affectionId: "starving",
+			healthLost: 3
+		}));
+
+		expect(embed.description).toContain("**Affamé**");
+		expect(embed.description).toContain("Vie perdue : **3**");
+	});
+});
+
 describe("player events", () => {
 	it("announces the knock-out in the channel and in private", async () => {
 		const {
@@ -193,10 +393,24 @@ describe("player events", () => {
 			}
 		});
 
-		await dispatch(context, makePacket(PlayerDeathPacket, {}));
+		await dispatch(context, makePacket(PlayerDeathPacket, { fullRecoveryAt: 1_800_000_000_000 }));
 
-		expect(embedsOf(singleMessage(interaction))[0].color).toBe(ERROR_COLOR);
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.color).toBe(ERROR_COLOR);
+		expect(embed.description).toContain("30%");
+		expect(embed.description).toContain("<t:1800000000:R>");
 		expect(privateMessages).toHaveLength(1);
+		expect(JSON.stringify(privateMessages)).toContain("<t:1800000000:R>");
+		const collector = interaction.collectors[0];
+		await clickOn(collector, fakeClick(fakeUser("Other"), "respawnPreview"));
+		expect(sentPackets(CommandRespawnPacketReq)).toHaveLength(0);
+		const click = fakeClick(interaction.user, "respawnPreview");
+		const defer = vi.spyOn(click, "deferReply");
+		await clickOn(collector, click);
+		expect(defer).toHaveBeenCalledWith({ flags: MessageFlags.Ephemeral });
+		expect(sentPackets(CommandRespawnPacketReq)).toMatchObject([{
+			context: { discord: { interaction: click.id } }, packet: { previewOnly: true }
+		}]);
 	});
 
 	it.each([
@@ -339,6 +553,46 @@ describe("king's challenge", () => {
 	});
 });
 
+describe("royal letters", () => {
+	it("lists the gifts of the letter and the place of the player in the Contest", async () => {
+		const { embed } = await postedEvent(makePacket(RoyalLetterPacket, {
+			keycloakId: "Hero-keycloak-id",
+			letter: 4,
+			letters: 7,
+			tokens: 20,
+			money: 2000,
+			gems: 0,
+			ranking: {
+				rank: 12,
+				rankedPlayers: 340
+			}
+		}));
+
+		const paragraphs = embed.description?.split("\n\n") ?? [];
+		expect(paragraphs).toHaveLength(4);
+		expect(paragraphs[0]).toContain("4 sur 7");
+		expect(paragraphs[1]).toContain(`niveau ${FightConstants.REQUIRED_LEVEL}`);
+		expect(paragraphs[2].split("\n")).toHaveLength(3);
+		expect(paragraphs[3]).toContain("12 sur 340");
+	});
+
+	it("leaves out the gifts the letter does not bring and the place of an unranked player", async () => {
+		const { embed } = await postedEvent(makePacket(RoyalLetterPacket, {
+			keycloakId: "Hero-keycloak-id",
+			letter: 7,
+			letters: 7,
+			tokens: 0,
+			money: 2000,
+			gems: 5
+		}));
+
+		const paragraphs = embed.description?.split("\n\n") ?? [];
+		expect(paragraphs).toHaveLength(3);
+		expect(paragraphs[2].split("\n")).toHaveLength(3);
+		expect(paragraphs[2]).not.toContain("jeton");
+	});
+});
+
 describe("quests", () => {
 	const steps = QuestConstants.STEPS[QUEST_IDS.SEEDS].length;
 
@@ -387,6 +641,8 @@ describe("quests", () => {
 		function recipesQuest(found: (total: number) => number): CollectionQuestProgress {
 			return {
 				questId: QUEST_IDS.COOKING_RECIPES,
+				found: found(5) * COOKING_RECIPES_QUEST_SOURCES.length,
+				total: 5 * COOKING_RECIPES_QUEST_SOURCES.length,
 				categories: COOKING_RECIPES_QUEST_SOURCES.map(categoryId => ({
 					categoryId,
 					found: found(5),

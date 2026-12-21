@@ -20,6 +20,7 @@ import { PetDataController } from "../../data/Pet";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { GuildDomainConstants } from "../../../../Lib/src/constants/GuildDomainConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { getFoodIndexOf } from "../utils/FoodUtils";
 import {
 	getCookingGrade,
@@ -493,6 +494,7 @@ export class CookingService {
 		player: Player;
 		recipe: CookingRecipe;
 		homeId: number;
+		response: CrowniclesPacket[];
 	}): Promise<CraftResult> {
 		const {
 			player, recipe, homeId
@@ -523,7 +525,7 @@ export class CookingService {
 
 		// Discover cooking-level recipes on level up
 		const discoveredRecipes = levelResult.levelUp
-			? await RecipeDiscoveryService.discoverCookingLevelRecipes(player)
+			? await RecipeDiscoveryService.discoverCookingLevelRecipes(player, params.response)
 			: [];
 
 		return {

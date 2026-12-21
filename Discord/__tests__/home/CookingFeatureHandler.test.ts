@@ -254,24 +254,6 @@ describe("CookingFeatureHandler", () => {
 		});
 	});
 
-	describe("getDescriptionLines", () => {
-		it("should return description when available", () => {
-			const ctx = createHandlerContext({
-				homeData: createCookingHomeData(2)
-			});
-			const lines = handler.getDescriptionLines(ctx);
-			expect(lines).toHaveLength(1);
-			expect(lines[0]).toContain("commands:report.city.homes.cooking.available");
-		});
-
-		it("should return empty array when not available", () => {
-			const ctx = createHandlerContext({
-				homeData: createCookingHomeData(0)
-			});
-			expect(handler.getDescriptionLines(ctx)).toEqual([]);
-		});
-	});
-
 	describe("handleFeatureSelection", () => {
 		it("should defer update and register cooking menu", async () => {
 			const ctx = createHandlerContext({

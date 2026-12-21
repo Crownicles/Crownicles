@@ -25,6 +25,7 @@ import {
 } from "../../../../Lib/src/constants/CookingConstants";
 import { openRecipeShopOffer } from "./recipeShopOffer";
 import { RecipeShopSource } from "../../../../Lib/src/packets/interaction/ReactionCollectorRecipeShopSmallEvent";
+import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 
 const FARMER_INTERACTIONS = {
 	SALAD: "salad",
@@ -65,25 +66,26 @@ export const smallEventFuncs: SmallEventFuncs = {
 	executeSmallEvent: async (player, {
 		response, context
 	}): Promise<void> => {
-		let guild;
-		try {
-			guild = await Guilds.getById(player.guildId);
-		}
-		catch {
-			guild = null;
-		}
+		const guild = await Guilds.getById(player.guildId);
 
+		const reward = new SmallEventFarmerPacket();
 		if (!guild || guild.herbivorousFood >= guild.getFoodCapacityFor(PetConstants.PET_FOOD.HERBIVOROUS_FOOD)) {
-			// Salad storage is full or no guild — farmer gives a random item instead
+			reward.interactionName = FARMER_INTERACTIONS.ITEM;
+			const before = response.length;
 			await giveItemToPlayer(response, context, player, generateRandomItem({ maxRarity: ItemRarity.RARE }));
-			response.push(makePacket(SmallEventFarmerPacket, { interactionName: FARMER_INTERACTIONS.ITEM }));
-			return;
-		}
 
-		// Give salad to the guild
-		const maxGiveable = guild.getFoodCapacityFor(PetConstants.PET_FOOD.HERBIVOROUS_FOOD) - guild.herbivorousFood;
-		const amount = Math.min(RandomUtils.randInt(SALAD_AMOUNT.MIN, SALAD_AMOUNT.MAX + 1), maxGiveable);
-		await giveFoodToGuild(response, player, PetConstants.PET_FOOD.HERBIVOROUS_FOOD, amount, NumberChangeReason.SMALL_EVENT);
+			// Never open a second choice while the player is deciding what to do with the item.
+			if (response.slice(before).some(packet => packet instanceof ReactionCollectorCreationPacket)) {
+				response.push(makePacket(SmallEventFarmerPacket, reward));
+				return;
+			}
+		}
+		else {
+			const maxGiveable = guild.getFoodCapacityFor(PetConstants.PET_FOOD.HERBIVOROUS_FOOD) - guild.herbivorousFood;
+			reward.interactionName = FARMER_INTERACTIONS.SALAD;
+			reward.amount = Math.min(RandomUtils.randInt(SALAD_AMOUNT.MIN, SALAD_AMOUNT.MAX + 1), maxGiveable);
+			await giveFoodToGuild(response, player, PetConstants.PET_FOOD.HERBIVOROUS_FOOD, reward.amount, NumberChangeReason.SMALL_EVENT);
+		}
 
 		// Offer to buy a farmer recipe if one is available and the player can afford it
 		const offer = await RecipeDiscoveryService.peekNextDiscovery(player, RecipeDiscoverySource.FARMER, FARMER_RECIPE_COSTS);
@@ -94,17 +96,11 @@ export const smallEventFuncs: SmallEventFuncs = {
 				context,
 				source: RecipeShopSource.FARMER,
 				offer,
-				farmer: {
-					interactionName: FARMER_INTERACTIONS.SALAD,
-					amount
-				}
+				farmer: reward
 			});
 			return;
 		}
 
-		response.push(makePacket(SmallEventFarmerPacket, {
-			interactionName: FARMER_INTERACTIONS.SALAD,
-			amount
-		}));
+		response.push(makePacket(SmallEventFarmerPacket, reward));
 	}
 };
