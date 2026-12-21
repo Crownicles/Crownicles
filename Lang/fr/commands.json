@@ -627,7 +627,6 @@
   "inventory": {
     "remedyPocket": "{emote:itemNatures.8} Poche réservée aux remèdes",
     "emptyRemedyPocket": "Vide",
-    "onlyRemedyPocketFree": "{emote:itemNatures.8} Seule la poche à remède est libre.",
     "pendingDoses": "Doses offertes en attente : **{{amount}}**. Libérez une place puis utilisez {command:drink} pour les récupérer.",
     "firstDose": "Une première dose est offerte avec chaque nouvelle recette de remède. Si votre sac est plein, elle vous attend dans {command:drink} dès qu'une place se libère.",
     "armors_one": "Armure/Bouclier ({{count}}/{{max}}) :",
@@ -1000,7 +999,7 @@
         },
         "veterinarian": {
           "label": "Le Vétérinaire",
-          "description": "Renforcer le lien avec votre familier."
+          "description": "Obtenir un bilan de votre familier."
         },
         "materialMerchant": {
           "label": "Le Marchand de matériaux",
@@ -2080,7 +2079,7 @@
       },
       "lovePointsValue": {
         "name": "{emote:shopItems.lovePointsValue} Vétérinaire de la cour",
-        "info": "Obtenir des informations détaillées sur votre familier.",
+        "info": "Vous recevez un bilan détaillé de votre familier. S'il a moins de **{{careThreshold}} points d'amour**, il en regagne aussi.",
         "giveTitle": "{{pseudo}}, achat effectué !",
         "giveDesc": "Après avoir longuement étudié votre animal et son état de santé, le vétérinaire vous donne son rapport :\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Score d'amour** : {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Régime alimentaire** : {{diet}}\n{emote:petInformation.force} **Force** : {{force, number}}\n{emote:petInformation.speed} **Vitesse** : {{speed, number}}\n{emote:petInformation.feedDelay} **Intervalle entre repas** : {{feedDelay}}\n{emote:petInformation.nextFeed} **Prochaine faim** : {{nextFeed}}\n{emote:petInformation.age} **Âge** : {{commentOnPetAge}}{{abilitiesSection}}\n\n{emote:petInformation.fightEffect} **Effet de combat** : {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
         "secondFightEffect": "\n{emote:petInformation.fightEffect} **Second effet de combat** : {{comment}}",

@@ -432,7 +432,7 @@ describe("ChestFeatureHandler", () => {
 				.toEqual([`${HomeMenuIds.CHEST_WITHDRAW_PREFIX}${category}_3`]);
 			expect(withdrawals[2].label).toBe("11");
 			expect(buttons.some(button => button.custom_id?.startsWith(HomeMenuIds.CHEST_SWAP_SELECT_PREFIX))).toBe(fullChest);
-			expect(JSON.stringify(container.toJSON())).toContain("commands:inventory.onlyRemedyPocketFree");
+			expect(JSON.stringify(container.toJSON())).not.toContain("commands:report.city.homes.chest.inventoryFullLabel");
 		});
 
 		it("should offer a swap when the chest and inventory reserve are full", async () => {

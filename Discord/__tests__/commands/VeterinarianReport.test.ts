@@ -10,6 +10,11 @@ import "../../src/packetHandlers/handlers/commands/missions/MissionShopCommandPa
 import { CommandMissionShopPetInformation } from "../../../Lib/src/packets/commands/CommandMissionShopPacket";
 import { makePacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import { PetConstants } from "../../../Lib/src/constants/PetConstants";
+import { ShopItemType } from "../../../Lib/src/constants/LogsConstants";
+import {
+	ShopConstants, ShopCurrency
+} from "../../../Lib/src/constants/ShopConstants";
+import { buildShopConfirmationContainer } from "../../src/utils/cityShop/CityShopViews";
 import {
 	dispatch, embedsOf, fakeCommand, lastMessage, setupRendering
 } from "../mocks/DiscordRenderHarness";
@@ -42,6 +47,20 @@ async function renderVeterinarianReport(tags: CommandMissionShopPetInformation["
 }
 
 describe("veterinarian report", () => {
+	it("states the love requirement before the player pays for the report", () => {
+		const confirmation = buildShopConfirmationContainer({
+			data: { currency: ShopCurrency.GEM, availableCurrency: 10, additionalShopData: {} },
+			itemReactions: [{
+				shopCategoryId: "services", shopItemId: ShopItemType.LOVE_POINTS_VALUE, amount: 1, price: ShopConstants.VETERINARIAN_PRICE
+			}],
+			pseudo: "Hero",
+			lng: "fr"
+		});
+		const text = JSON.stringify(confirmation.toJSON());
+		expect(text).toContain("bilan détaillé");
+		expect(text).toContain("moins de **50 points d'amour**");
+	});
+
 	it("lists the abilities of the pet, so that the player knows which event outcomes it can trigger", async () => {
 		const description = await renderVeterinarianReport([PetConstants.TAGS.FLYING, PetConstants.TAGS.KEEN_NOSE]);
 

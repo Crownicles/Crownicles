@@ -21,7 +21,6 @@ import { PlayerAlterationEndedPacket } from "../../../Lib/src/packets/events/Pla
 import { PlayerAffectionFallenPacket } from "../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
 import type { TimedAffectionData } from "../../../Lib/src/packets/commands/CommandReportPacket";
 import { printTimeBeforeDate } from "../../../Lib/src/utils/TimeUtils";
-import { TimeConstants } from "../../../Lib/src/constants/TimeConstants";
 import { StringUtils } from "./StringUtils";
 import {
 	AffectionSheet, RemedyAvailability
@@ -298,14 +297,12 @@ export function formatActivityPause(affectionId: string, endTime: number, lng: L
 }
 
 function healthPotionHint(sheet: AffectionSheet, lng: Language, now: number): string | null {
-	const share = AlterationConstants.HEALTH_POTION_MAX_REMAINING_SHARE;
-	if ((sheet.endTime - now) * share < TimeConstants.MS_TIME.MINUTE || !Effect.getById(sheet.affectionId)?.canBeEasedByHealthPotion()) {
+	if (sheet.endTime <= now || !Effect.getById(sheet.affectionId)?.canBeEasedByHealthPotion()) {
 		return null;
 	}
 	return i18n.t("models:alterations.sheet.healthPotion", {
 		lng,
-		minutes: AlterationConstants.HEALTH_POTION_MINUTES_PER_POWER,
-		percent: share * 100
+		minutes: AlterationConstants.HEALTH_POTION_MINUTES_PER_POWER
 	});
 }
 

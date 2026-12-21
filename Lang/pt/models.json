@@ -5,7 +5,7 @@
       "recipeProgression": "receita aprendida no nível {{requiredLevel}} do personagem ou após {{requiredMissions}} missões da campanha"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Poção de cura**: −{{minutes}} min por ponto de potência, até {{percent}}% do tempo restante, mesmo com os PV no limite.",
+      "healthPotion": "{emote:itemNatures.1} **Poção de cura**: −{{minutes}} min por cada PV indicado na poção, mesmo com a vida no máximo.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fim natural**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fim natural**: quando o próximo evento terminar",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fim natural**: quando o próximo destino for escolhido",

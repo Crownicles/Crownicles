@@ -5,7 +5,7 @@
       "recipeProgression": "Rezept ab Charakterstufe {{requiredLevel}} oder nach {{requiredMissions}} Kampagnenmissionen"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Heiltrank**: −{{minutes}} Min. pro Stärkepunkt, bis zu {{percent}} % der Restzeit, auch bei vollen LP.",
+      "healthPotion": "{emote:itemNatures.1} **Heiltrank**: −{{minutes}} Min. pro auf dem Trank angegebenem Lebenspunkt, auch bei voller Gesundheit.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: am Ende des nächsten Ereignisses",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: bei der Wahl des nächsten Reiseziels",

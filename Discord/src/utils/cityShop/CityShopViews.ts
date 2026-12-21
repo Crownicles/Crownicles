@@ -7,6 +7,7 @@ import i18n from "../../translations/i18n";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../Lib/src/Language";
 import { Constants } from "../../../../Lib/src/constants/Constants";
+import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
 import {
 	getApothecaryRemedy, isApothecaryRemedy
@@ -500,6 +501,7 @@ function buildConfirmationInfo(
 			{
 				lng,
 				kingsMoneyAmount: data.additionalShopData.gemToMoneyRatio,
+				careThreshold: PetConstants.TAMED_LOVE_THRESHOLD,
 				thousandPoints: Constants.MISSION_SHOP.THOUSAND_POINTS
 			}
 		)}`

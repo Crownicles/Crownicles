@@ -57,7 +57,7 @@ import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects
 import { Homes } from "../database/game/models/Home";
 import { getSlotCountForCategory } from "../../../../Lib/src/types/HomeFeatures";
 import {
-	buildNewItemSlotData, ItemSlotData, itemSlotDataEquals, splitInventorySlots
+	buildNewItemSlotData, ItemSlotData, itemSlotDataEquals
 } from "./ItemSlotUtils";
 
 
@@ -504,20 +504,14 @@ export async function giveItemToPlayer(
 	};
 	const itemWithDetails = toItemWithDetails(player, item, slotData.itemLevel, slotData.itemEnchantmentId, slotData.remainingPotionUsages);
 	const stored = await player.giveItem(item, slotData.itemLevel, slotData.itemEnchantmentId);
-	const fullInventory = stored ? null : splitInventorySlots(await InventorySlots.getOfPlayer(player.id, true));
-	const onlyRemedyPocketFree = fullInventory && !fullInventory.remedyPocket && item instanceof Potion && !item.isRemedy();
+	response.push(makePacket(ItemFoundPacket, { itemWithDetails }));
 
-	response.push(makePacket(ItemFoundPacket, {
-		itemWithDetails,
-		...onlyRemedyPocketFree ? { onlyRemedyPocketFree } : {}
-	}));
-
-	if (!fullInventory) {
+	if (stored) {
 		await recordItemDelivery(response, player, item);
 		return;
 	}
 
-	const { standardSlots: inventorySlots } = fullInventory;
+	const inventorySlots = await InventorySlots.getOfPlayer(player.id);
 	const whoIsConcerned = {
 		player,
 		inventorySlots
@@ -926,7 +920,9 @@ export async function drinkHealthPotion(response: CrowniclesPacket[], potion: Po
 				response: packets,
 				reason: NumberChangeReason.DRINK
 			});
-			const relief = await easeAffectionUnderLock(locked, potion.power, new Date());
+			const relief = await easeAffectionUnderLock(locked, potion.power, {
+				response: packets, notify: true
+			});
 			packets.push(makePacket(CommandDrinkPacketRes, {
 				value: applied,
 				itemNature: potion.nature,

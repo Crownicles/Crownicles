@@ -192,6 +192,6 @@ export function addAffectionSection(container: ContainerBuilder, data: ReactionC
 		description: data.affectionSheet ? formatAffectionHeadline(data.affectionSheet, lng) : i18n.t("commands:doctor.healthOnly", { lng }),
 		customId: ReportCityMenuIds.HEAL_MENU,
 		buttonLabel: i18n.t(data.doctorPrice ? "commands:doctor.seeCare" : "commands:report.city.heal.button", { lng }),
-		buttonStyle: ReportCityButtonStyles.NAVIGATE
+		buttonStyle: ReportCityButtonStyles.OPTION
 	});
 }

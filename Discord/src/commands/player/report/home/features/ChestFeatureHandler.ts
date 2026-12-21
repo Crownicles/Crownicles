@@ -462,7 +462,7 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 
 		const text = StringUtils.joinParagraphs([
 			StringUtils.joinLines([header, inventoryInfo]),
-			this.buildWarningBanners(ctx.lng, capacity),
+			this.buildWarningBanners(ctx.lng, capacity, categoryChestItems),
 			...this.buildCategorySections(
 				ctx,
 				catInfo,
@@ -489,12 +489,11 @@ export class ChestFeatureHandler implements HomeFeatureHandler {
 	/**
 	 * Build warning banners for chest/inventory full states.
 	 */
-	private buildWarningBanners(lng: Language, capacity: ChestCapacityFlags): string {
+	private buildWarningBanners(lng: Language, capacity: ChestCapacityFlags, chestItems: ItemSlotDisplay[]): string {
+		const noWithdrawal = capacity.regularSlotsFull && !chestItems.some(item => canWithdraw(item, capacity));
 		return StringUtils.joinLines([
 			!capacity.hasEmptySlots && i18n.t("commands:report.city.homes.chest.chestFull", { lng }),
-			capacity.regularSlotsFull && i18n.t(capacity.onlyRemedyPocketFree
-				? "commands:inventory.onlyRemedyPocketFree"
-				: "commands:report.city.homes.chest.inventoryFullLabel", { lng })
+			noWithdrawal && i18n.t("commands:report.city.homes.chest.inventoryFullLabel", { lng })
 		]);
 	}
 

@@ -35,6 +35,17 @@ function sheet(values: Partial<AffectionSheet>): AffectionSheet {
 }
 
 describe("The sheet of an affection on Discord", () => {
+	it("offers the nominal potion HP until the timer expires, but not for the trigger alone", () => {
+		const hurt = sheet({
+			endTime: NOW + 30_000, pendingTrigger: AFFECTION_MINIMUM_DURATION_TRIGGERS.EVENT_END,
+			remedies: [{ remedy: ALTERATION_REMEDIES.BED, source: REMEDY_SOURCES.CITY_INN }]
+		});
+		const text = plain(formatAffectionSheet(hurt, lng, NOW));
+		expect(text).toContain("−1 min par PV indiqué sur la potion, même si votre vie est au maximum.");
+		expect(text).not.toContain("25 %");
+		expect(formatAffectionSheet(hurt, lng, hurt.endTime)).not.toContain("Potion de soin");
+	});
+
 	it("tells when a remedy can be taken again", () => {
 		const text = plain(formatAffectionSheet(sheet({
 			remedies: [

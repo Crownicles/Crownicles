@@ -8,9 +8,7 @@ import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import i18n from "../../translations/i18n";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
-import {
-	escapeUsername, StringUtils
-} from "../../utils/StringUtils";
+import { escapeUsername } from "../../utils/StringUtils";
 import { MessagesUtils } from "../../utils/MessagesUtils";
 
 export default class ItemHandler {
@@ -44,10 +42,7 @@ export default class ItemHandler {
 						lng,
 						pseudo: escapeUsername(interaction.user.displayName)
 					}), interaction.user)
-					.setDescription(StringUtils.joinLines([
-						DisplayUtils.getItemDisplayWithStats(packet.itemWithDetails, lng),
-						packet.onlyRemedyPocketFree && i18n.t("commands:inventory.onlyRemedyPocketFree", { lng })
-					]))
+					.setDescription(DisplayUtils.getItemDisplayWithStats(packet.itemWithDetails, lng))
 			]
 		});
 	}

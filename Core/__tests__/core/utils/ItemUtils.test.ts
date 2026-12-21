@@ -9,6 +9,7 @@ import { BlockingUtils } from '../../../src/core/utils/BlockingUtils';
 import { crowniclesInstance } from '../../../src/app';
 import { ItemCategory, ItemNature, ItemRarity } from '../../../../Lib/src/constants/ItemConstants';
 import { InventoryConstants } from '../../../../Lib/src/constants/InventoryConstants';
+import { splitInventorySlots } from '../../../src/core/utils/ItemSlotUtils';
 import { BlockingConstants } from '../../../../Lib/src/constants/BlockingConstants';
 import { CrowniclesPacket, PacketContext } from '../../../../Lib/src/packets/CrowniclesPacket';
 import { ItemFoundPacket } from '../../../../Lib/src/packets/events/ItemFoundPacket';
@@ -1279,10 +1280,10 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			// Assert - Should NOT allow drinking (ReactionCollectorItemAccept with canDrink = false)
 			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
 			expect(drinkReactionOffered()).toBe(false);
-			expect(mockResponse[0]).toMatchObject({ data: { onlyRemedyPocketFree: true } });
+			expect(mockResponse[0]).toMatchObject({ data: { itemWithDetails: { id: mockTimePotion.id } } });
 		});
 
-		it('does not offer the occupied remedy pocket for replacement or report it as free', async () => {
+		it('does not offer the occupied remedy pocket for replacement', async () => {
 			mockInventoryInfo.slotLimitForCategory.mockReturnValue(2);
 			mockInventorySlots.push({
 				...mockInventorySlots[0], slot: 1, isEquipped: () => false
@@ -1291,8 +1292,9 @@ describe('ItemUtils - giveItemToPlayer', () => {
 				...mockInventorySlots[0], slot: InventoryConstants.REMEDY_POCKET, itemId: 98,
 				isEquipped: () => false
 			});
+			vi.mocked(InventorySlots.getOfPlayer).mockImplementation((_id, includePocket) =>
+				Promise.resolve(includePocket ? mockInventorySlots : splitInventorySlots(mockInventorySlots).standardSlots));
 			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, mockTimePotion);
-			expect(mockResponse[0]).not.toHaveProperty('data.onlyRemedyPocketFree');
 			expect(capturedCollectorPacket?.reactions
 				.filter(reaction => reaction.type === ReactionCollectorItemChoiceItemReaction.name)
 				.map(reaction => reaction.data.slot)).toEqual([0, 1]);
@@ -1356,7 +1358,9 @@ describe('ItemUtils - giveItemToPlayer', () => {
 			// Assert - Fight potions cannot be drunk immediately anyway
 			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
 			expect(drinkReactionOffered()).toBe(false);
-			expect(mockResponse[0]).toMatchObject({ data: { onlyRemedyPocketFree: true } });
+			expect(mockResponse[0]).toEqual(expect.objectContaining({
+				data: { itemWithDetails: expect.objectContaining({ id: fightPotion.id }) }
+			}));
 		});
 
 		it('should NOT offer to drink a remedy right away, /drink checks the affection it cures', async () => {
@@ -1377,7 +1381,6 @@ describe('ItemUtils - giveItemToPlayer', () => {
 
 			await giveItemToPlayer(mockResponse, mockContext, mockPlayer, remedy);
 
-			expect(mockResponse[0]).not.toHaveProperty('data.onlyRemedyPocketFree');
 			expect(mockResponse[1]).toBeInstanceOf(ReactionCollectorInstance);
 			expect(drinkReactionOffered()).toBe(false);
 		});

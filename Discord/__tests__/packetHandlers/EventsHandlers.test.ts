@@ -79,15 +79,11 @@ async function postedEvent(packet: CrowniclesPacket): Promise<{
 }
 
 describe("potion storage", () => {
-	it("explains a full potion inventory only when the separate pocket is free", async () => {
+	it("describes the potion found without an unrelated storage warning", async () => {
 		const itemWithDetails = supportItem(ItemCategory.POTION, 21, ItemNature.SPEED, 10);
-		const full = await postedEvent(makePacket(ItemFoundPacket, { itemWithDetails }));
-		const pocketOnly = await postedEvent(makePacket(ItemFoundPacket, {
-			itemWithDetails, onlyRemedyPocketFree: true
-		}));
-		expect(full.embed.description).not.toContain("poche");
-		expect(pocketOnly.embed.description).toContain(full.embed.description);
-		expect(pocketOnly.embed.description).toContain("Seule la poche à remède est libre.");
+		const { embed } = await postedEvent(makePacket(ItemFoundPacket, { itemWithDetails }));
+		expect(embed.description).toContain("Vitesse");
+		expect(embed.description).not.toContain("poche");
 	});
 });
 

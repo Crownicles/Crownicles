@@ -5,7 +5,7 @@
       "recipeProgression": "recipe learned at character level {{requiredLevel}} or after {{requiredMissions}} campaign missions"
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per power point, up to {{percent}}% of the remaining time, even at the HP cap.",
+      "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per HP listed on the potion, even at full health.",
       "naturalEnd": "{emote:affectionSheet.naturalEnd} **Natural end**: {{time}}",
       "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Natural end**: when the next event ends",
       "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Natural end**: when the next destination is chosen",

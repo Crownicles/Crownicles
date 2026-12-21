@@ -149,8 +149,6 @@ export type AffectionMinimumDurationTrigger = typeof AFFECTION_MINIMUM_DURATION_
 export abstract class AlterationConstants {
 	static readonly HEALTH_POTION_MINUTES_PER_POWER = 1;
 
-	static readonly HEALTH_POTION_MAX_REMAINING_SHARE = 0.25;
-
 	/**
 	 * Health losses of a fragile player (hurt, injured) are multiplied by this value
 	 */

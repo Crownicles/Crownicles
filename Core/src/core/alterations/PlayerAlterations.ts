@@ -410,48 +410,49 @@ export async function applySpreadHealthLossUnderLock(player: Locked<Player>, res
 }
 
 function skippedDamage(spread: SpreadHealthLossInput, period: AffectionPeriod, saved: Millisecond, date: Date): number {
-	const duration = period.end - period.start;
-	if (duration <= saved || spread.alreadyLost >= spread.totalLoss) {
-		return 0;
-	}
-
 	// Offset only the extra damage due now. Rounding up each potion would erase a whole HP even for a minute.
 	const elapsed = Math.max(0, date.valueOf() - period.start);
-	const dueBefore = Math.floor(spread.totalLoss * (elapsed / duration));
-	const skipped = Math.floor(spread.totalLoss * (elapsed / (duration - saved))) - dueBefore;
-	return Math.min(spread.totalLoss - spread.alreadyLost, skipped);
+	const duration = period.end - period.start - saved;
+	const before = computeSpreadHealthLoss(spread).totalLost;
+	const after = computeSpreadHealthLoss({
+		...spread, elapsedRatio: duration > 0 ? elapsed / duration : 1
+	}).totalLost;
+	return after - before;
 }
 
 /**
  * Only shorten the timer, never skip the event or move the trip. Base power counts even
  * at the healing cap, where an injured player cannot gain any more health.
  */
-export async function easeAffectionUnderLock(player: Locked<Player>, power: number, date: Date): Promise<CommandDrinkPacketRes["relief"]> {
+export async function easeAffectionUnderLock(player: Locked<Player>, power: number, notice: AlterationNotice): Promise<CommandDrinkPacketRes["relief"]> {
 	assertUnderLock("easeAffectionUnderLock");
+	const date = notice.date ?? new Date();
 	const affection = player.getAffection(date);
 	const period = getAffectionPeriod(player);
 	if (!affection?.canBeEasedByHealthPotion() || !period) {
 		return undefined;
 	}
-	const remaining = player.affectionRemainingTime(date);
-	const minutesSaved = asMinutes(Math.floor(Math.min(
-		power * AlterationConstants.HEALTH_POTION_MINUTES_PER_POWER,
-		remaining * AlterationConstants.HEALTH_POTION_MAX_REMAINING_SHARE / TimeConstants.MS_TIME.MINUTE
-	)));
-	if (minutesSaved <= 0) {
+	const reduction = minutesToMilliseconds(asMinutes(power * AlterationConstants.HEALTH_POTION_MINUTES_PER_POWER));
+	const saved = asMilliseconds(Math.min(reduction, player.affectionRemainingTime(date)));
+	if (saved <= 0) {
 		return undefined;
 	}
-	const saved = minutesToMilliseconds(minutesSaved);
 	const spread = await getSpreadHealthLoss(player, date);
 	if (spread) {
 		player.affectionHealthLost += skippedDamage(spread.input, period, saved, date);
 	}
 	player.affectionEndDate = new Date(period.end - saved);
 	await player.save();
+	await endAffectionIfDueUnderLock(player, {
+		...notice, date
+	});
+	if (!player.affectionEndDate) {
+		return undefined;
+	}
 	return {
 		id: affection.id,
 		endTime: player.affectionEndDate.valueOf(),
-		minutesSaved,
+		minutesSaved: asMinutes(Math.floor(saved / TimeConstants.MS_TIME.MINUTE)),
 		...pendingTriggerData(player, affection)
 	};
 }

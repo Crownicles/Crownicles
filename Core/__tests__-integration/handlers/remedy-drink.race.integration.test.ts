@@ -250,6 +250,39 @@ describe("a remedy drunk several times at once", () => {
 		}]);
 	});
 
+	it.each([true, false])("removes the entire timer even at full HP, preserving any pending trigger (%s)", async pending => {
+		const { drinkHealthPotion } = loadProductionModule<ItemUtilsModule>("core/utils/ItemUtils");
+		const { PotionDataController } = loadProductionModule<PotionModule>("data/Potion");
+		const potion = PotionDataController.instance.getById(1);
+		if (!potion) {
+			throw new Error("Missing health potion 1");
+		}
+		const player = await createSickPlayerWithTwoDoses(potion.id);
+		await player.update({
+			health: player.getMaxHealth(), affectionEndDate: new Date(Date.now() + HOUR_MS / 2),
+			affectionLastsUntilTrigger: pending, affectionEndPending: true
+		});
+		const response: CrowniclesPacket[] = [];
+		await drinkHealthPotion(response, potion, player, REMEDY_SLOT);
+		await player.reload();
+		expect(player.health).toBe(player.getMaxHealth());
+		expect(player.affectionId).toBe(pending ? Effect.SICK.id : Effect.NO_EFFECT.id);
+		expect(await InventorySlot.count({ where: { playerId: player.id, itemId: potion.id } })).toBe(1);
+		const drinks = response.filter(packet => packet instanceof drinkPacketModule.CommandDrinkPacketRes);
+		expect(drinks).toMatchObject([{ value: 0 }]);
+		if (pending) {
+			expect(player.affectionEndDate?.valueOf()).toBeLessThanOrEqual(Date.now());
+			expect(drinks[0].relief?.pendingTrigger).toBe(Effect.SICK.minimumDurationTrigger);
+		}
+		else {
+			expect(player.affectionEndDate).toBeNull();
+			expect(drinks[0].relief).toBeUndefined();
+		}
+		expect(response.filter(packet => packet instanceof endedPacketModule.PlayerAlterationEndedPacket)).toHaveLength(pending ? 0 : 1);
+		const mission = await MissionSlot.findOne({ where: { playerId: player.id, missionId: "recoverAlteration" } });
+		expect(mission?.numberDone).toBe(pending ? 0 : 1);
+	});
+
 	it("uses a single health potion once at the healing cap and keeps the event condition", async () => {
 		const { drinkHealthPotion } = loadProductionModule<ItemUtilsModule>("core/utils/ItemUtils");
 		const { PotionDataController } = loadProductionModule<PotionModule>("data/Potion");
@@ -257,7 +290,7 @@ describe("a remedy drunk several times at once", () => {
 		if (!potion) {
 			throw new Error("Missing health potion 1");
 		}
-		const end = new Date(Date.now() + 6 * HOUR_MS);
+		const end = new Date(Date.now() + HOUR_MS);
 		const player = await Player.create({
 			keycloakId: "injured",
 			effectId: Effect.NO_EFFECT.id,

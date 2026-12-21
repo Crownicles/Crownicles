@@ -2838,7 +2838,7 @@
       "impairedJudgement": "Vous ne pouvez pas changer de classe, créer une guilde, acheter ou vendre un familier, ni faire d'achat chez le notaire."
     },
     "sheet": {
-      "healthPotion": "{emote:itemNatures.1} **Potion de soin** : −{{minutes}} min par point de puissance, jusqu'à {{percent}} % du temps restant, même si vos PV sont au plafond.",
+      "healthPotion": "{emote:itemNatures.1} **Potion de soin** : −{{minutes}} min par PV indiqué sur la potion, même si votre vie est au maximum.",
       "minimum": {
         "eventEnd": "au plus tôt {{time}}, une fois le prochain événement terminé",
         "destinationChoice": "au plus tôt {{time}}, une fois la prochaine destination choisie"
