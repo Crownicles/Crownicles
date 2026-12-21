@@ -17,6 +17,7 @@ const playerSuicideTestCommand: ExecuteTestCommandLike = async (player, _args, r
 		amount: -player.getHealthValue(),
 		response,
 		reason: NumberChangeReason.TEST,
+		uncappedLoss: true,
 		missionHealthParameter: {
 			overHealCountsForMission: true,
 			shouldPokeMission: true

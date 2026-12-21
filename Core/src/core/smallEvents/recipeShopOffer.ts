@@ -23,6 +23,7 @@ import {
 	RecipeDiscoveryOffer, RecipeDiscoveryService
 } from "../cooking/RecipeDiscoveryService";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 /**
  * Build the end callback handling the player's decision on the recipe purchase offer.
@@ -35,6 +36,9 @@ function getRecipeShopEndCallback(player: Player, source: RecipeShopSource, offe
 			const accepted = reaction?.reaction.type === ReactionCollectorAcceptReaction.name;
 			if (!accepted) {
 				response.push(makePacket(SmallEventRecipeShopRefusedPacket, { source }));
+				return;
+			}
+			if (refuseSpendingWhileInDebt(lockedPlayer, response)) {
 				return;
 			}
 			const bought = await RecipeDiscoveryService.discoverAndPay({

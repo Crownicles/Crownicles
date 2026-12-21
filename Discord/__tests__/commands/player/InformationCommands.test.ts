@@ -18,7 +18,14 @@ import "../../../src/packetHandlers/handlers/commands/player/ClassesCommandPacke
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { CommandClassesInfoPacketRes } from "../../../../Lib/src/packets/commands/CommandClassesInfoPacket";
 import { CommandMapDisplayRes } from "../../../../Lib/src/packets/commands/CommandMapPacket";
-import { CommandRespawnPacketRes } from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
+import {
+	CommandRespawnPacketRes, CommandRespawnWaitPacketRes
+} from "../../../../Lib/src/packets/commands/CommandRespawnPacket";
+import {
+	buildRespawnConfirmation, createRespawnCollector
+} from "../../../src/commands/player/RespawnCommand";
+import { ReactionCollectorRespawn } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
+import { ReactionCollectorReactPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { CommandUpdatePacketRes } from "../../../../Lib/src/packets/commands/CommandUpdatePacket";
 import {
 	CommandGardenClosedRes, CommandGardenNoAccessRes, GardenNoAccessReason
@@ -30,7 +37,7 @@ import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import {
 	clickOn, componentsOf, dispatch, embedsOf, ERROR_COLOR, fakeClick, fakeCommand, fakeUser, lastMessage, setupRendering,
-	singleMessage
+	singleMessage, sentPackets
 } from "../../mocks/DiscordRenderHarness";
 
 beforeAll(() => {
@@ -171,18 +178,121 @@ describe("map", () => {
 });
 
 describe("respawn", () => {
-	it.each([
-		[1, "qu'1"],
-		[250, "250"]
-	])("tells the score lost by the respawn (%i)", async (lostScore, expected) => {
+	// French numbers group thousands with a narrow no-break space
+	const bold = (amount: string): RegExp => new RegExp(`\\*\\*${amount.replace(" ", "\\s")}\\*\\*`, "u");
+	const respawned = {
+		lostScore: 1650,
+		health: 30,
+		maxHealth: 100,
+		restedHealth: 0,
+		repairBill: 0,
+		paidMoney: 0,
+		debtAdded: 0,
+		debtErased: 0,
+		debt: 0
+	};
+
+	it("tells the health given back and the score lost by the respawn", async () => {
 		const {
 			interaction, context
 		} = fakeCommand("Phoenix");
-		await dispatch(context, makePacket(CommandRespawnPacketRes, { lostScore }));
+		await dispatch(context, makePacket(CommandRespawnPacketRes, respawned));
 
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.author?.name).toContain("Phoenix");
+		expect(embed.description).toContain("**30 / 100**");
+		expect(embed.description).toMatch(bold("1 650"));
+		expect(embed.description).not.toContain("notaire");
+	});
+
+	it("details the repair bill, the part paid, the debt added, the part erased and the total debt", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnPacketRes, {
+			...respawned, repairBill: 30000, paidMoney: 5000, debtAdded: 12000, debtErased: 13000, debt: 12000
+		}));
+
+		const description = embedsOf(singleMessage(interaction))[0].description ?? "";
+		for (const amount of ["30 000", "5 000", "12 000", "13 000"]) {
+			expect(description).toMatch(bold(amount));
+		}
+		expect(description).toContain("Dette totale");
+	});
+
+	it("tells the part of the health the rest while down gave back", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnPacketRes, {
+			...respawned, health: 50, restedHealth: 20
+		}));
+
+		expect(embedsOf(singleMessage(interaction))[0].description).toContain("**50 / 100**, dont **20** reprises au repos");
+	});
+
+	it("tells the player staying down when the rest gives back the whole health", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		const fullRecoveryAt = Date.now() + 3_600_000;
+		await dispatch(context, makePacket(CommandRespawnWaitPacketRes, { fullRecoveryAt }));
+
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.author?.name).toContain("vous restez à terre");
+		expect(embed.description).toContain(`<t:${Math.floor(fullRecoveryAt / 1000)}:R>`);
+	});
+
+	it("shows before coming back the health given back now, the end of the rest and what coming back costs", () => {
+		const fullRecoveryAt = Date.now() + 3_600_000;
+		const confirmation = buildRespawnConfirmation({
+			health: 33,
+			maxHealth: 60,
+			fullRecoveryAt,
+			lostScore: 1200,
+			repairBill: 3400,
+			paidMoney: 2500,
+			debt: 1100,
+			debtErased: 0,
+			alterationId: "sick",
+			debtAdded: 900
+		}, "fr");
+
+		expect(confirmation).toContain("Vie au retour : **33 / 60**");
+		expect(confirmation).toContain(`<t:${Math.floor(fullRecoveryAt / 1000)}:R>`);
+		expect(confirmation).toContain("Malade");
+		for (const amount of ["1 200", "3 400", "900", "2 500", "1 100"]) {
+			expect(confirmation).toMatch(bold(amount));
+		}
+	});
+
+	it("explains repairs without confirming or closing the private preview", async () => {
+		const { interaction, context } = fakeCommand("Phoenix");
+		const packet = new ReactionCollectorRespawn({
+			...respawned, health: 100, repairBill: 1000, debtAdded: 1000, debt: 1000, fullRecoveryAt: Date.now() - 1000
+		}).creationPacket("return", Date.now() + 60_000);
+		await createRespawnCollector(context, packet);
 		const message = singleMessage(interaction);
-		expect(message.payload).toMatchObject({ content: expect.stringContaining("Phoenix") });
-		expect((message.payload as { content: string }).content).toContain(expected);
+		expect(componentsOf(message).map(button => button.label)).toEqual([`Repartir avec 100 ${CrowniclesIcons.unitValues.health}`, "Rester à terre", "Pourquoi ce montant ?"]);
+		const collector = interaction.collectors[0];
+		const explain = fakeClick(interaction.user, "explainBill");
+		const before = sentPackets(ReactionCollectorReactPacket).length;
+		await clickOn(collector, explain);
+		expect(JSON.stringify(explain.messages)).toContain("5 derniers grands événements");
+		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(before);
+		await clickOn(collector, fakeClick(interaction.user, "accept"));
+		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(before + 1);
+	});
+
+	it("tells the alteration of the lethal outcome given back with its duration", async () => {
+		const {
+			interaction, context
+		} = fakeCommand("Phoenix");
+		await dispatch(context, makePacket(CommandRespawnPacketRes, {
+			...respawned, alteration: { effectId: "occupied", duration: 90 }
+		}));
+
+		expect(embedsOf(singleMessage(interaction))[0].description).toContain(CrowniclesIcons.effects.occupied);
 	});
 });
 

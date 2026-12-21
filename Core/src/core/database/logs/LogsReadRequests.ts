@@ -60,6 +60,7 @@ export type WeeklyShopBuyoutScope = {
 	startOfWeek: Second;
 };
 
+
 /**
  * This class is used to read some information in the log database in case it is needed for gameplay purposes
  */
@@ -155,10 +156,11 @@ export class LogsReadRequests {
 	}
 
 	/**
-	 * Get the number of times a specific player has received the token merchant charity this week
+	 * Get the number of shop items of the given kinds a specific player has bought this week
 	 * @param playerKeycloakId - The keycloak id of the player we want to check on
+	 * @param shopItems - The kinds of shop items counted
 	 */
-	static async getTokenCharityCountReceivedByPlayerThisWeek(playerKeycloakId: string): Promise<number> {
+	static async getAmountOfShopItemsBoughtByPlayerThisWeek(playerKeycloakId: string, shopItems: readonly ShopItemType[]): Promise<number> {
 		const scope = await LogsReadRequests.resolveWeeklyShopBuyoutScope(playerKeycloakId);
 		if (!scope) {
 			return 0;
@@ -166,10 +168,18 @@ export class LogsReadRequests {
 		return LogsClassicalShopBuyouts.count({
 			where: {
 				playerId: scope.playerId,
-				shopItem: ShopItemType.TOKEN_CHARITY,
+				shopItem: { [Op.in]: [...shopItems] },
 				date: { [Op.gt]: scope.startOfWeek }
 			}
 		});
+	}
+
+	/**
+	 * Get the number of times a specific player has received the token merchant charity this week
+	 * @param playerKeycloakId - The keycloak id of the player we want to check on
+	 */
+	static getTokenCharityCountReceivedByPlayerThisWeek(playerKeycloakId: string): Promise<number> {
+		return LogsReadRequests.getAmountOfShopItemsBoughtByPlayerThisWeek(playerKeycloakId, [ShopItemType.TOKEN_CHARITY]);
 	}
 
 	/**
@@ -241,11 +251,11 @@ export class LogsReadRequests {
 	}
 
 	/**
-	 * Get the date of the last event id for the player
+	 * Get the log of the last time the player got the big event
 	 * @param keycloakId
 	 * @param eventId
 	 */
-	static async getLastEventDate(keycloakId: string, eventId: number): Promise<Date | null> {
+	private static async getLastEventLog(keycloakId: string, eventId: number): Promise<LogsPlayersPossibilities | null> {
 		// Skip if keycloakId is invalid (can happen with deleted/corrupted players)
 		if (!keycloakId) {
 			return null;
@@ -267,7 +277,7 @@ export class LogsReadRequests {
 		}
 
 		// Find the last one
-		const lastEvent = await LogsPlayersPossibilities.findOne({
+		return LogsPlayersPossibilities.findOne({
 			order: [["date", "DESC"]],
 			where: {
 				possibilityId: {
@@ -276,8 +286,25 @@ export class LogsReadRequests {
 				playerId: logsPlayer.id
 			}
 		});
+	}
 
+	/**
+	 * Get the date of the last event id for the player
+	 * @param keycloakId
+	 * @param eventId
+	 */
+	static async getLastEventDate(keycloakId: string, eventId: number): Promise<Date | null> {
+		const lastEvent = await this.getLastEventLog(keycloakId, eventId);
 		return lastEvent ? new Date(lastEvent.date * 1000) : null;
+	}
+
+	/**
+	 * Get the intro variant left by the outcome the player got the last time they got the big event
+	 * @param keycloakId
+	 * @param eventId
+	 */
+	static async getLastEventIntroVariant(keycloakId: string, eventId: number): Promise<string | null> {
+		return (await this.getLastEventLog(keycloakId, eventId))?.introVariant ?? null;
 	}
 
 	/**

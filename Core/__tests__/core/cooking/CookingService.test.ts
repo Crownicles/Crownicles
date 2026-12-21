@@ -775,7 +775,7 @@ describe("CookingService.executeCraft", () => {
 
 	const craft = (cook: Player, craftedRecipe = recipe): ReturnType<typeof CookingService.executeCraft> =>
 		CookingService.executeCraft({
-			player: cook, recipe: craftedRecipe, homeId: 10
+			player: cook, recipe: craftedRecipe, homeId: 10, response: []
 		});
 
 	afterEach(() => {

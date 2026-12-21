@@ -162,13 +162,6 @@ export class CookingFeatureHandler implements HomeFeatureHandler {
 		};
 	}
 
-	public getDescriptionLines(ctx: HomeFeatureHandlerContext): string[] {
-		if (!this.isAvailable(ctx)) {
-			return [];
-		}
-		return [i18n.t("commands:report.city.homes.cooking.available", { lng: ctx.lng })];
-	}
-
 	public async handleFeatureSelection(
 		ctx: HomeFeatureHandlerContext,
 		componentInteraction: ComponentInteraction,

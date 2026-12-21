@@ -71,6 +71,7 @@ import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
+import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { asPlayer } from "../ModelStubs";
 
 const KEYCLOAK_ID = "cook-keycloak-id";
@@ -609,7 +610,7 @@ describe("craft outputs", () => {
 			}));
 
 			expect(executeCraft).toHaveBeenCalledWith({
-				player: lockedCook, recipe: CookingRecipeDataController.instance.getById("potion_health_1"), homeId: HOME_ID
+				player: lockedCook, recipe: CookingRecipeDataController.instance.getById("potion_health_1"), homeId: HOME_ID, response: []
 			});
 
 			const packet = response[0] as CommandReportCookingCraftRes;
@@ -655,6 +656,17 @@ describe("craft outputs", () => {
 				potionRarity: ItemRarity.UNCOMMON, bonusOutput: true
 			});
 			expect(logCookingUse).toHaveBeenCalledWith(expect.objectContaining({ bonus: true }));
+		});
+
+		it("answers the craft before reporting a mission completed by a first dose", async () => {
+			const completion = new MissionsCompletedPacket();
+			vi.mocked(CookingService.executeCraft).mockImplementationOnce(({ response }) => {
+				response.push(completion);
+				return Promise.resolve(craftResult({ levelUp: true, newLevel: 11 }));
+			});
+
+			const response = await craft("potion_health_1", craftResult());
+			expect(response).toEqual([expect.any(CommandReportCookingCraftRes), completion]);
 		});
 
 		it("should update the cooking level mission on a level up and relay the new grade and badge", async () => {

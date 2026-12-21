@@ -30,7 +30,9 @@ import {
 import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
+import {
+	ItemCategory, ItemConstants
+} from "../../../../Lib/src/constants/ItemConstants";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import {
 	NumberChangeReason, ShopItemType
@@ -149,7 +151,7 @@ describe("TannerShopItems", () => {
 	describe("getSlotExtensionShopItem", () => {
 		it("should not sell a slot when every category is full", async () => {
 			vi.spyOn(InventoryInfos, "getOfPlayer").mockResolvedValue(buildInventoryInfo({
-				weaponSlots: 2, armorSlots: 2, potionSlots: 4, objectSlots: 4
+				weaponSlots: 2, armorSlots: 2, potionSlots: 7, objectSlots: 4
 			}));
 
 			expect(await getSlotExtensionShopItem(7)).toBeNull();
@@ -160,7 +162,13 @@ describe("TannerShopItems", () => {
 			[{ armorSlots: 2 }, 1000],
 			[{
 				weaponSlots: 2, armorSlots: 2, potionSlots: 4, objectSlots: 3
-			}, 30000]
+			}, 30000],
+			[{
+				weaponSlots: 2, armorSlots: 2, potionSlots: 4, objectSlots: 4
+			}, 40000],
+			[{
+				weaponSlots: 2, armorSlots: 2, potionSlots: 6, objectSlots: 4
+			}, 60000]
 		])("should price the next slot after the slots already bought (%o)", async (slots, price) => {
 			vi.spyOn(InventoryInfos, "getOfPlayer").mockResolvedValue(buildInventoryInfo(slots));
 
@@ -170,7 +178,7 @@ describe("TannerShopItems", () => {
 		});
 
 		it("should not sell a slot without a price for the number of slots already owned", async () => {
-			vi.spyOn(InventoryInfos, "getOfPlayer").mockResolvedValue(buildInventoryInfo({ weaponSlots: 10 }));
+			vi.spyOn(InventoryInfos, "getOfPlayer").mockResolvedValue(buildInventoryInfo({ weaponSlots: ItemConstants.SLOTS.PRICES.length + 1 }));
 
 			expect(await getSlotExtensionShopItem(7)).toBeNull();
 		});
@@ -189,7 +197,7 @@ describe("TannerShopItems", () => {
 				.filter(reaction => reaction.type === ReactionCollectorBuyCategorySlotReaction.name)
 				.map(reaction => [reaction.data.categoryId, reaction.data.remaining])).toEqual([
 				[ItemCategory.ARMOR, 1],
-				[ItemCategory.POTION, 1],
+				[ItemCategory.POTION, 4],
 				[ItemCategory.OBJECT, 3]
 			]);
 			expect(captured.options).toEqual({ allowedPlayerKeycloakIds: ["kc"] });

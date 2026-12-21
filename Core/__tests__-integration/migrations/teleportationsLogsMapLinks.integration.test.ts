@@ -14,7 +14,7 @@ import type { LogsDatabase as LogsDatabaseType } from "../../src/core/database/l
 type BootstrapModule = typeof import("../../src/bootstrap");
 type LogsDatabaseModule = typeof import("../../src/core/database/logs/LogsDatabase");
 
-const LAST_MIGRATION_BEFORE_TELEPORTATIONS_LOGS_MAP_LINKS = "041-fights-results-defense-count-index.js";
+const LAST_MIGRATION_BEFORE_TELEPORTATIONS_LOGS_MAP_LINKS = "046-alteration-ends.js";
 
 const UNKNOWN_GAME_MAP_LINK_ID = 99999;
 
@@ -32,7 +32,7 @@ type TeleportationWithMapLinks = {
 	newEnd: number;
 };
 
-describe("Logs migration 039: teleportations use the logs map link ids", () => {
+describe("Logs migration 047: teleportations use the logs map link ids", () => {
 	let env: CoreTestEnvironment;
 	let distBootstrap: BootstrapModule;
 	let logsDatabase: LogsDatabaseType;

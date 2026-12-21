@@ -23,6 +23,9 @@ import { TravelTime } from "../maps/TravelTime";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import Player from "../database/game/models/Player";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { reportExperience } from "../onboarding/OnboardingExperience";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
 
 const PENALTY_TYPES: SmallEventLimogesPenaltyType[] = [
 	SmallEventLimogesPenaltyType.HEALTH,
@@ -57,8 +60,8 @@ function getRandomQuestion(properties: LimogesProperties): LimogesQuestion {
 	return RandomUtils.crowniclesRandom.pick(properties.questions);
 }
 
-function createCollector(question: LimogesQuestion): ReactionCollectorLimoges {
-	return new ReactionCollectorLimoges(question.id);
+function createCollector(question: LimogesQuestion, player: Player): ReactionCollectorLimoges {
+	return new ReactionCollectorLimoges(question.id, hasAffectionFlag(player, "masksChoices"));
 }
 
 async function applyFavorableOutcome(
@@ -66,7 +69,7 @@ async function applyFavorableOutcome(
 	response: CrowniclesPacket[],
 	properties: LimogesProperties
 ): Promise<Required<SmallEventLimogesPacket>["reward"]> {
-	const experience = RandomUtils.rangedInt(properties.reward.experience);
+	const experience = reportExperience(player, RandomUtils.rangedInt(properties.reward.experience));
 	const score = RandomUtils.rangedInt(properties.reward.score);
 	await player.addExperience({
 		amount: experience,
@@ -90,6 +93,7 @@ async function applyFavorableOutcome(
 async function applyUnfavorableOutcome(
 	player: Player,
 	response: CrowniclesPacket[],
+	packet: SmallEventLimogesPacket,
 	properties: LimogesProperties
 ): Promise<Required<SmallEventLimogesPacket>["penalty"]> {
 	const filteredPenaltyTypes = PENALTY_TYPES.filter(type => {
@@ -110,12 +114,7 @@ async function applyUnfavorableOutcome(
 
 	switch (penaltyType) {
 		case SmallEventLimogesPenaltyType.HEALTH: {
-			amount = RandomUtils.rangedInt(properties.penalty.health);
-			await player.addHealth({
-				amount: -amount,
-				response,
-				reason: NumberChangeReason.SMALL_EVENT
-			});
+			amount = await applySmallEventDamageUnderLock(player, response, packet, RandomUtils.rangedInt(properties.penalty.health));
 			await player.save();
 			break;
 		}
@@ -131,13 +130,7 @@ async function applyUnfavorableOutcome(
 		}
 		case SmallEventLimogesPenaltyType.TIME: {
 			amount = RandomUtils.rangedInt(properties.penalty.time);
-			await TravelTime.applyEffect(
-				player,
-				Effect.OCCUPIED,
-				amount,
-				new Date(),
-				NumberChangeReason.SMALL_EVENT
-			);
+			await TravelTime.applyEffect(player, Effect.OCCUPIED, amount, { reason: NumberChangeReason.SMALL_EVENT });
 			break;
 		}
 		default:
@@ -173,7 +166,7 @@ function getEndCallback(
 				packet.reward = await applyFavorableOutcome(lockedPlayer, response, properties);
 			}
 			else {
-				packet.penalty = await applyUnfavorableOutcome(lockedPlayer, response, properties);
+				packet.penalty = await applyUnfavorableOutcome(lockedPlayer, response, packet, properties);
 			}
 
 			response.push(makePacket(SmallEventLimogesPacket, packet));
@@ -190,7 +183,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 		const properties = SmallEventDataController.instance.getById("limoges")!
 			.getProperties<LimogesProperties>();
 		const question = getRandomQuestion(properties);
-		const collector = createCollector(question);
+		const collector = createCollector(question, player);
 		const packet = new ReactionCollectorInstance(
 			collector,
 			context,

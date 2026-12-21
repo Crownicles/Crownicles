@@ -29,6 +29,33 @@ import {
 	KingGuardChallengerRecord, KingGuardFightStats
 } from "../../../../Lib/src/types/KingGuardFightStats";
 import { KingGuardUtils } from "../../utils/KingGuardUtils";
+import {
+	FIGHT_AFFECTION_PERSPECTIVES, formatFighterAffection
+} from "../../utils/FightAffectionDisplayUtils";
+import { FightAffections } from "../../../../Lib/src/types/FightAffection";
+
+/**
+ * The « États » lines of a fight of the history: what the affection of each fighter did, empty when neither had one
+ * @param affections
+ * @param lng
+ */
+function getAffectionsLines(affections: FightAffections | undefined, lng: Language): string {
+	if (!affections) {
+		return "";
+	}
+	const states = (["me", "opponent"] as const)
+		.map(side => {
+			const affection = affections[side];
+			return affection && i18n.t(`commands:fightHistory.affectionOf.${side}`, {
+				lng,
+				affection: formatFighterAffection(affection, FIGHT_AFFECTION_PERSPECTIVES.FIGHTER, lng)
+			});
+		});
+	return i18n.t("commands:fightHistory.affections", {
+		lng,
+		states: StringUtils.joinLines(states)
+	});
+}
 
 /**
  * Get the league change string
@@ -93,7 +120,7 @@ async function buildPlayerFightHistoryLine(fight: PlayerFightHistoryItem, lng: L
 		opponentInitialGlory: fight.glory.initial.opponent,
 		opponentFinalGlory: fight.glory.initial.opponent + fight.glory.change.opponent,
 		meLeagueChange: getLeagueChange(lng, leagueChange)
-	});
+	}) + getAffectionsLines(fight.affections, lng);
 }
 
 /**
@@ -113,7 +140,7 @@ function buildKingGuardFightHistoryLine(fight: KingGuardFightHistoryItem, lng: L
 		guardLevel: fight.kingGuard.level,
 		guardClassId: fight.classes.opponent,
 		resultSentence: getResultSentence(fight.result, lng)
-	});
+	}) + getAffectionsLines(fight.affections, lng);
 }
 
 /**

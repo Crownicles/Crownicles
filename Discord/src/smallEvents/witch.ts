@@ -16,6 +16,7 @@ import { SmallEventWitchResultPacket } from "../../../Lib/src/packets/smallEvent
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { MessagesUtils } from "../utils/MessagesUtils";
 import { buildWitchResultDescription } from "./WitchResultDescription";
+import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 
 export async function witchCollector(context: PacketContext, packet: ReactionCollectorWitchPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction)!;
@@ -26,7 +27,7 @@ export async function witchCollector(context: PacketContext, packet: ReactionCol
 	for (const reaction of packet.reactions) {
 		const ingredientId = reaction.data.id;
 		const emoji = CrowniclesIcons.witchSmallEvent[ingredientId];
-		witchIngredients += `${emoji} ${i18n.t(`smallEvents:witch.witchEventNames.${ingredientId}`, { lng })}\n`;
+		witchIngredients += `${emoji} ${getChoiceLabel(i18n.t(`smallEvents:witch.witchEventNames.${ingredientId}`, { lng }), packet.data.data.choicesMasked, lng)}\n`;
 		reactions.push([ingredientId, emoji]);
 	}
 

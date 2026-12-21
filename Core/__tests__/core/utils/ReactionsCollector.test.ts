@@ -29,7 +29,7 @@ import {
 
 const COLLECTOR_TIME = 60_000;
 
-function buildCollector(): ReactionCollectorInstance {
+function buildCollector(endCallback = vi.fn()): ReactionCollectorInstance {
 	const model: Pick<ReactionCollector, "creationPacket"> = {
 		creationPacket: (id, endTime, mainPacket) => ({
 			id,
@@ -38,7 +38,7 @@ function buildCollector(): ReactionCollectorInstance {
 			reactions: [] as ReactionCollectorCreationPacket["reactions"]
 		}) as ReactionCollectorCreationPacket
 	};
-	const collector = new ReactionCollectorInstance(model as ReactionCollector, {} as PacketContext, { time: COLLECTOR_TIME }, vi.fn());
+	const collector = new ReactionCollectorInstance(model as ReactionCollector, {} as PacketContext, { time: COLLECTOR_TIME }, endCallback);
 	collector.build();
 	return collector;
 }
@@ -72,5 +72,45 @@ describe("ReactionCollectorController.resetTimer", () => {
 		vi.advanceTimersByTime(COLLECTOR_TIME / 2);
 		await vi.runAllTimersAsync();
 		expect(collector.hasEnded).toBe(true);
+	});
+});
+
+describe("ReactionCollectorInstance.afterEnd", () => {
+	beforeEach(() => {
+		vi.useFakeTimers();
+	});
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	it("runs once the end callback played the outcome, with the packets it pushed", async () => {
+		const order: string[] = [];
+		const collector = buildCollector(vi.fn((_collector: ReactionCollectorInstance, response: CrowniclesPacket[]) => {
+			order.push("end");
+			response.push({ outcome: true } as unknown as CrowniclesPacket);
+		}));
+		const afterEnd = vi.fn((response: CrowniclesPacket[]) => {
+			order.push(`after:${response.some(packet => (packet as unknown as { outcome?: boolean }).outcome)}`);
+			return Promise.resolve();
+		});
+		collector.afterEnd(afterEnd);
+
+		await collector.end([]);
+
+		expect(order).toEqual(["end", "after:true"]);
+	});
+
+	it("also runs when nobody answers before the time runs out, and is found running until then", async () => {
+		const collector = buildCollector();
+		const afterEnd = vi.fn().mockResolvedValue(undefined);
+		collector.afterEnd(afterEnd);
+
+		expect(ReactionCollectorController.getRunning(collector.creationPacket)).toBe(collector);
+		vi.advanceTimersByTime(COLLECTOR_TIME);
+		await vi.runAllTimersAsync();
+
+		expect(afterEnd).toHaveBeenCalledOnce();
+		expect(ReactionCollectorController.getRunning(collector.creationPacket)).toBeNull();
 	});
 });

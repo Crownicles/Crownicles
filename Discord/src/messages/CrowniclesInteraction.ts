@@ -6,8 +6,7 @@ import {
 	Client,
 	CommandInteraction,
 	CommandInteractionOptionResolver,
-	DiscordjsError,
-	DiscordjsErrorCodes,
+	DiscordAPIError,
 	GuildTextBasedChannel,
 	InteractionCallbackResponse,
 	InteractionEditReplyOptions,
@@ -16,6 +15,7 @@ import {
 	Message,
 	MessageCreateOptions,
 	MessagePayload,
+	RESTJSONErrorCodes,
 	StringSelectMenuInteraction
 } from "discord.js";
 import i18n from "../translations/i18n";
@@ -58,14 +58,6 @@ type FallbackAlert = {
 	content?: string;
 	embeds?: CrowniclesEmbed[];
 };
-
-/**
- * Errors due to a development mistake, and not to a weird permission error
- */
-const DEV_MISTAKE_ERROR_CODES = [
-	DiscordjsErrorCodes.InteractionAlreadyReplied,
-	DiscordjsErrorCodes.InteractionNotReplied
-];
 
 const NO_FALLBACK: Fallback = (): void => {
 	// Nothing to do when the message could not be sent
@@ -396,8 +388,8 @@ export class CrowniclesInteraction extends CrowniclesInteractionWithoutSendComma
 			return await functionPrototype(options);
 		}
 		catch (e) {
-			CrowniclesLogger.errorWithObj("An error occurred during a send, either a permission issue or a send/reply/followUp/editReply conflict", e);
-			await CrowniclesInteraction.prototype.manageFallback.bind(this)(functionPrototype, e as Error);
+			CrowniclesLogger.errorWithObj("Failed to send an interaction response", e);
+			await CrowniclesInteraction.prototype.manageFallback.bind(this)(functionPrototype, e);
 			await fallback();
 			return null;
 		}
@@ -408,19 +400,22 @@ export class CrowniclesInteraction extends CrowniclesInteractionWithoutSendComma
 	 * @param interaction
 	 * @param e - Error raised by the send
 	 */
-	private static getFallbackAlert(interaction: CrowniclesInteraction, e: Error): FallbackAlert {
+	private static getFallbackAlert(interaction: CrowniclesInteraction, e: unknown): FallbackAlert {
 		const lng = interaction.userLanguage;
-		if (e?.constructor.name === DiscordjsError.name && DEV_MISTAKE_ERROR_CODES.includes((e as DiscordjsError).code)) {
-			return {
-				embeds: [
-					new CrowniclesEmbed()
-						.formatAuthor(i18n.t("error:errorOccurredTitle", { lng }), interaction.user)
-						.setDescription(i18n.t("error:aDevMessedUp", { lng }))
-						.setErrorColor()
-				]
-			};
+		if (e instanceof DiscordAPIError && e.code === RESTJSONErrorCodes.MissingAccess) {
+			return { content: i18n.t("bot:noChannelAccess", { lng }) };
 		}
-		return { content: i18n.t("bot:noSpeakPermission", { lng }) };
+		if (e instanceof DiscordAPIError && e.code === RESTJSONErrorCodes.MissingPermissions) {
+			return { content: i18n.t("bot:noSpeakPermission", { lng }) };
+		}
+		return {
+			embeds: [
+				new CrowniclesEmbed()
+					.formatAuthor(i18n.t("error:errorOccurredTitle", { lng }), interaction.user)
+					.setDescription(i18n.t("error:aDevMessedUp", { lng }))
+					.setErrorColor()
+			]
+		};
 	}
 
 	/**
@@ -429,12 +424,12 @@ export class CrowniclesInteraction extends CrowniclesInteractionWithoutSendComma
 	 */
 	private async manageFallback<OptionType>(
 		functionPrototype: ReplyFunctionLike<OptionType>,
-		e: Error
+		e: unknown
 	): Promise<void> {
 		// Check if the command timeout-ed and then ignore
 		if (
-			e?.constructor.name === "DiscordAPIError"
-			&& (e as unknown as { code: number }).code === 10062
+			e instanceof DiscordAPIError
+			&& e.code === RESTJSONErrorCodes.UnknownInteraction
 			&& !this.deferred
 			&& this.createdTimestamp + DiscordConstants.COMMAND_TIMEOUT_MS < Date.now()
 		) {
@@ -463,7 +458,7 @@ export class CrowniclesInteraction extends CrowniclesInteractionWithoutSendComma
 			await this.user.send(alert);
 		}
 		catch (dmError) {
-			CrowniclesLogger.errorWithObj(`Unable to alert user of no speak permission : c:${this.channel?.id} / u:${this.user?.id}`, dmError);
+			CrowniclesLogger.errorWithObj("Unable to alert user of a failed interaction response", dmError);
 		}
 	}
 }

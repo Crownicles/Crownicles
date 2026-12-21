@@ -24,6 +24,9 @@ import {
 } from "./ExpeditionDisplayUtils";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { formatMaterialLoot } from "../../../utils/MaterialLootDisplayUtils";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../../utils/MoneyDisplayUtils";
 
 /**
  * Build error embed for missing talisman
@@ -160,41 +163,17 @@ interface ExpeditionResolutionContext {
 	lng: Language;
 }
 
-/**
- * Format rewards for display
- */
-function formatRewards(
-	rewards: ExpeditionRewardData,
-	lng: Language,
-	badgeEarned?: string,
-	dislikedContext?: { sexContext: string }
-): string {
-	const lines: string[] = [i18n.t("commands:petExpedition.rewards.title", { lng })];
-
-	// Show warning if pet disliked the expedition
-	if (dislikedContext) {
-		lines.push(i18n.t(`commands:petExpedition.rewards.dislikedExpedition.${dislikedContext.sexContext}`, { lng }));
+function numericRewardLines(rewards: ExpeditionRewardData, lng: Language): string[] {
+	const lines: string[] = [];
+	if (rewards.money > 0) {
+		lines.push(withMoneyBlessing(i18n.t("commands:petExpedition.rewards.money", {
+			lng, amount: baseMoney(rewards.money, rewards.moneyBlessingBonus)
+		}), rewards.moneyBlessingBonus, lng));
 	}
-
-	// Add numeric rewards using a mapping approach
-	const numericRewards = [
-		{
-			key: "money", value: rewards.money
-		},
-		{
-			key: "experience", value: rewards.experience
-		},
-		{
-			key: "points", value: rewards.points
-		}
-	];
-
-	for (const {
-		key, value
-	} of numericRewards) {
-		if (value > 0) {
+	for (const key of ["experience", "points"] as const) {
+		if (rewards[key] > 0) {
 			lines.push(i18n.t(`commands:petExpedition.rewards.${key}`, {
-				lng, amount: value
+				lng, amount: rewards[key]
 			}));
 		}
 	}
@@ -205,6 +184,20 @@ function formatRewards(
 			lng, count: rewards.tokens
 		}));
 	}
+	return lines;
+}
+
+function formatRewards(
+	rewards: ExpeditionRewardData,
+	lng: Language,
+	badgeEarned?: string,
+	dislikedContext?: { sexContext: string }
+): string {
+	const lines: string[] = [i18n.t("commands:petExpedition.rewards.title", { lng })];
+	if (dislikedContext) {
+		lines.push(i18n.t(`commands:petExpedition.rewards.dislikedExpedition.${dislikedContext.sexContext}`, { lng }));
+	}
+	lines.push(...numericRewardLines(rewards, lng));
 
 	// Boolean / flag rewards driven by a declarative table
 	const flagRewards: {

@@ -20,6 +20,7 @@ import { KeycloakUtils } from "../../../Lib/src/keycloak/KeycloakUtils";
 import { keycloakConfig } from "../bot/CrowniclesShard";
 import { sendInteractionNotForYou } from "../utils/ErrorUtils";
 import { SmallEventConstants } from "../../../Lib/src/constants/SmallEventConstants";
+import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 
 /**
  * Valid action ID type derived from SmallEventConstants
@@ -62,9 +63,9 @@ export async function badPetCollector(context: PacketContext, packet: ReactionCo
 		if (actionId && isValidActionId(actionId)) {
 			const icon = CrowniclesIcons.badPetSmallEvent[actionId];
 
-			description += `${icon} ${i18n.t(`smallEvents:badPet.choices.${actionId}`, {
+			description += `${icon} ${getChoiceLabel(i18n.t(`smallEvents:badPet.choices.${actionId}`, {
 				lng, context: sexContext
-			})}\n`;
+			}), data.choicesMasked, lng)}\n`;
 
 			row.addComponents(
 				new ButtonBuilder()

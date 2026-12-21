@@ -216,9 +216,10 @@ describe("Talvar, the dwarf pet fan small event", () => {
 
 			const response = await meet();
 
-			expect(player.money).toBe(1000 + DWARF.ALL_PETS_SEEN.MONEY_REWARD);
 			expect(player.save).toHaveBeenCalled();
 			const packet = packetOf(response, SmallEventDwarfPetFanPacket);
+			expect(player.money - 1000).toBe(packet.amount);
+			expect(packet.moneyBlessingBonus).toBe(player.money - 1000 - DWARF.ALL_PETS_SEEN.MONEY_REWARD);
 			expect(packet).toEqual(expect.objectContaining({
 				interactionName: NAMES.ALL_PETS_SEEN, amount: Math.round(DWARF.ALL_PETS_SEEN.MONEY_REWARD * 1.5)
 			}));
@@ -245,7 +246,7 @@ describe("Talvar, the dwarf pet fan small event", () => {
 			const response = await meet();
 
 			expect(packetOf(response, SmallEventDwarfPetFanPacket).interactionName).toBe(NAMES.ALL_PETS_SEEN);
-			expect(player.money).toBe(1000 + DWARF.ALL_PETS_SEEN.MONEY_REWARD);
+			expect(player.money).toBe(1000 + Math.round(DWARF.ALL_PETS_SEEN.MONEY_REWARD * 1.5));
 		});
 	});
 });

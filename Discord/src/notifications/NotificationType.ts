@@ -214,6 +214,42 @@ export abstract class NotificationsTypes {
 		}
 	};
 
+	static ROYAL_LETTER: NotificationType = {
+		emote: CrowniclesIcons.notifications.types.royalLetter,
+		customId: "royalLetter",
+		i18nKey: "commands:notifications.types.royalLetter",
+		value: notificationsConfiguration => ({
+			enabled: notificationsConfiguration.royalLetterEnabled,
+			sendType: notificationsConfiguration.royalLetterSendType,
+			channelId: notificationsConfiguration.royalLetterChannelId
+		}),
+		toggleCallback: (notificationsConfiguration): void => {
+			notificationsConfiguration.royalLetterEnabled = !notificationsConfiguration.royalLetterEnabled;
+		},
+		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
+			notificationsConfiguration.royalLetterSendType = sendType;
+			notificationsConfiguration.royalLetterChannelId = channelId;
+		}
+	};
+
+	static ALTERATIONS_ENDED: NotificationType = {
+		emote: CrowniclesIcons.notifications.types.alterationsEnded,
+		customId: "alterationsEnded",
+		i18nKey: "commands:notifications.types.alterationsEnded",
+		value: notificationsConfiguration => ({
+			enabled: notificationsConfiguration.alterationsEndedEnabled,
+			sendType: notificationsConfiguration.alterationsEndedSendType,
+			channelId: notificationsConfiguration.alterationsEndedChannelId
+		}),
+		toggleCallback: (notificationsConfiguration): void => {
+			notificationsConfiguration.alterationsEndedEnabled = !notificationsConfiguration.alterationsEndedEnabled;
+		},
+		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
+			notificationsConfiguration.alterationsEndedSendType = sendType;
+			notificationsConfiguration.alterationsEndedChannelId = channelId;
+		}
+	};
+
 	static ALL: NotificationType[] = [
 		NotificationsTypes.REPORT,
 		NotificationsTypes.GUILD_DAILY,
@@ -225,6 +261,8 @@ export abstract class NotificationsTypes {
 		NotificationsTypes.DAILY_BONUS,
 		NotificationsTypes.PET_EXPEDITION,
 		NotificationsTypes.GARDEN_PLANT_READY,
-		NotificationsTypes.GARDEN_ALL_PLANTS_READY
+		NotificationsTypes.GARDEN_ALL_PLANTS_READY,
+		NotificationsTypes.ROYAL_LETTER,
+		NotificationsTypes.ALTERATIONS_ENDED
 	];
 }

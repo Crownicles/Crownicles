@@ -10,12 +10,14 @@ vi.mock("../../src/utils/PacketUtils", () => ({
 }));
 
 import "../../src/packetHandlers/handlers/smallEvents/advanceTime";
+import "../../src/packetHandlers/handlers/smallEvents/bigBad";
 import "../../src/packetHandlers/handlers/smallEvents/boatAdvice";
 import "../../src/packetHandlers/handlers/smallEvents/doNothing";
 import "../../src/packetHandlers/handlers/smallEvents/farmer";
 import "../../src/packetHandlers/handlers/smallEvents/findItem";
 import "../../src/packetHandlers/handlers/smallEvents/findPotion";
 import "../../src/packetHandlers/handlers/smallEvents/haunted";
+import "../../src/packetHandlers/handlers/smallEvents/outcomeTimeGain";
 import "../../src/packetHandlers/handlers/smallEvents/smallBad";
 import "../../src/packetHandlers/handlers/smallEvents/staffMember";
 import "../../src/packetHandlers/handlers/smallEvents/ultimateFoodMerchant";
@@ -28,12 +30,15 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../Lib/src/packets/CrowniclesPacket";
 import { SmallEventAdvanceTimePacket } from "../../../Lib/src/packets/smallEvents/SmallEventAdvanceTimePacket";
+import { SmallEventBigBadPacket } from "../../../Lib/src/packets/smallEvents/SmallEventBigBadPacket";
+import { SmallEventBigBadKind } from "../../../Lib/src/types/SmallEventBigBadKind";
 import { SmallEventBoatAdvicePacket } from "../../../Lib/src/packets/smallEvents/SmallEventBoatAdvicePacket";
 import { SmallEventDoNothingPacket } from "../../../Lib/src/packets/smallEvents/SmallEventDoNothingPacket";
 import { SmallEventFarmerPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFarmerPacket";
 import { SmallEventFindItemPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFindItemPacket";
 import { SmallEventFindPotionPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFindPotionPacket";
 import { SmallEventHauntedPacket } from "../../../Lib/src/packets/smallEvents/SmallEventHauntedPacket";
+import { SmallEventOutcomeTimeGainPacket } from "../../../Lib/src/packets/smallEvents/SmallEventOutcomeTimeGainPacket";
 import {
 	SmallEventBadIssue, SmallEventSmallBadPacket
 } from "../../../Lib/src/packets/smallEvents/SmallEventSmallBadPacket";
@@ -81,6 +86,10 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 	[makePacket(SmallEventFindItemPacket, {}), "findItem", []],
 	[makePacket(SmallEventFindPotionPacket, {}), "findPotion", []],
 	[makePacket(SmallEventHauntedPacket, {}), "haunted", []],
+	// The text of the outcome that gave the time gain, then the time gained
+	[makePacket(SmallEventOutcomeTimeGainPacket, {
+		amount: 60, eventId: 23, possibilityId: "help", outcomeId: "10"
+	}), "outcomeTimeGain", ["À l'arrière du chariot des comédiens", "Vous avez gagné **1 heure ⌛** sur votre trajet."]],
 	[makePacket(SmallEventSmallBadPacket, {
 		amount: 15, issue: SmallEventBadIssue.HEALTH
 	}), "smallBad", ["15"]],
@@ -108,6 +117,31 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 ];
 
 describe("story small events", () => {
+	it("separates the merchant's gift from the extra coins without a third amount", async () => {
+		const { interaction, context } = fakeCommand("Traveller");
+		await dispatch(context, makePacket(SmallEventUltimateFoodMerchantPacket, {
+			interactionName: "money", amount: 110, moneyBlessingBonus: 10
+		}));
+		const [embed] = embedsOf(singleMessage(interaction));
+		expect(embed.description).toContain(`**100** ${CrowniclesIcons.unitValues.money}`);
+		expect(embed.description).toContain(`\n${CrowniclesIcons.blessingCommand.active} **Bourse dorée** : vous gagnez **10 ${CrowniclesIcons.unitValues.money}** de plus.`);
+		expect(embed.description).not.toContain("110");
+	});
+
+	it("shows the hit and the wound as one addition, with no second loss or repeated total", async () => {
+		vi.spyOn(Math, "random").mockReturnValue(0);
+		const { interaction, context } = fakeCommand("Traveller");
+		await dispatch(context, makePacket(SmallEventBigBadPacket, {
+			kind: SmallEventBigBadKind.LIFE_LOSS, lifeLost: 41, receivedStory: "", moneyLost: 0,
+			extraDamage: { affectionId: Effect.HURT.id, amount: 14 }
+		}));
+
+		const embeds = embedsOf(singleMessage(interaction));
+		expect(embeds).toHaveLength(1);
+		expect(embeds[0].description).toContain(`Vous perdez **27 + 14 ${CrowniclesIcons.unitValues.lostHealth}**.\n${CrowniclesIcons.effects.hurt} **Blessé** augmente les dégâts subis.`);
+		expect(embeds[0].description?.match(/\d+/gu)).toEqual(["27", "14"]);
+	});
+
 	it.each(SMALL_EVENTS)("%o is told in the report journal of the player", async (packet, smallEventId, expectedTexts) => {
 		for (const draw of DRAWS) {
 			vi.spyOn(Math, "random").mockReturnValue(draw);

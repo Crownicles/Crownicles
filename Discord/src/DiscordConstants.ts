@@ -3,6 +3,8 @@ import {
 } from "../../Lib/src/types/TimeTypes";
 
 export abstract class DiscordConstants {
+	static readonly MAX_MESSAGE_COMPONENTS = 40;
+
 	static MAX_BUTTONS_PER_ROW = 5;
 
 	static MAX_BUTTON_LABEL_LENGTH = 80;

@@ -3,6 +3,7 @@ import {
 } from "../CrowniclesPacket";
 import { SexTypeShort } from "../../constants/StringConstants";
 import { Badge } from "../../types/Badge";
+import { AffectionSheet } from "../../types/AffectionSheet";
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class CommandProfilePacketReq extends CrowniclesPacket {
@@ -51,6 +52,12 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			effect: string;
 			hasTimeDisplay: boolean;
 		};
+
+		affection?: {
+			id: string;
+			timeLeft: number;
+			pendingTrigger?: AffectionSheet["pendingTrigger"];
+		};
 		classId?: number;
 		fightRanking?: {
 			glory: number;
@@ -79,6 +86,9 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			max: number;
 		};
 		money: number;
+
+		// Debt owed at the notary since a death, present while it is not repaid
+		debt?: number;
 		tokens?: {
 			value: number;
 			max: number;

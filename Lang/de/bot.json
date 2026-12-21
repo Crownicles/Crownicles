@@ -24,6 +24,8 @@
   "topWeekAnnouncementNoWinner": "{emote:announcements.trophy} **Die Rangliste der Woche ist fertig! Leider gibt es in dieser Woche keinen Teilnehmer und somit auch keinen Gewinner.**",
   "totalUsersCount": "** Gesamtzahl der Benutzer: '{{count}} ` * *",
   "notificationTitle": "Benachrichtigung",
+  "notificationAlterationsEnded": "Natürliches Ende: **{{alterations}}**.",
+  "notificationRecovered": "Du bist wieder bei Kräften! Mit {command:respawn} kannst du bei **voller Gesundheit** weiterreisen.",
   "notificationFooter": "Sie erhalten diese Meldung, weil Benachrichtigungen aktiviert sind. Für die Parameter verändern, der Befehl /notifications verwenden",
   "notificationsNoChannelAccess": "{emote:messages.refuse} Es scheint, dass der Bot nicht mehr auf Ihren Benachrichtigungsraum zugreifen kann. Die Benachrichtigungen werden nun in Form von privaten Nachrichten erfolgen. Um den Benachrichtigungsmodus zu ändern, führen Sie bitte den Befehl {command:notifications}.",
   "notificationReachDestination": "Sie sind bei **{{destination}}** angekommen!",
@@ -45,6 +47,7 @@
   "releaseGiftApplied": "{emote:announcements.gift} **Crownicles 6.0.0 ist da!** {emote:announcements.gift}\n\nZur Feier dieser neuen Version erhalten alle Abenteurer ein Geschenk: {{money, number}} {emote:unitValues.money} und einen voll aufgefüllten Token-Vorrat. Viel Spaß beim Abenteuer!",
   "blessingAnnouncement_one": "{emote:smallEvents.altar} **Segen aktiviert: {{blessingName}}!**\n\nDank der Großzügigkeit von **{{playerName}}** wurde ein Segen für alle Abenteurer heraufbeschworen!\n\n{emote:blessingCommand.active} **Wirkung:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Dauer:** {{durationHours}} Stunden\n\n{emote:blessingCommand.topContributor} **Größter Beitragszahler:** {{topContributorName}} ({{topContributorAmount, number}} {emote:unitValues.money})\n{emote:blessingCommand.contributors} **{{count}}** Abenteurer hat zu diesem Segen beigetragen.",
   "blessingAnnouncement_other": "{emote:smallEvents.altar} **Segen aktiviert: {{blessingName}}!**\n\nDank der Großzügigkeit von **{{playerName}}** wurde ein Segen für alle Abenteurer heraufbeschworen!\n\n{emote:blessingCommand.active} **Wirkung:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Dauer:** {{durationHours}} Stunden\n\n{emote:blessingCommand.topContributor} **Größter Beitragszahler:** {{topContributorName}} ({{topContributorAmount, number}} {emote:unitValues.money})\n{emote:blessingCommand.contributors} **{{count}}** Abenteurer haben zu diesem Segen beigetragen.",
+  "moneyBlessingBonus": "{emote:blessingCommand.active} **$t(bot:blessingNames.{{blessingId}})**: Du erhältst zusätzlich **{{amount, number}} {emote:unitValues.money}**.",
   "blessingNames": {
     "1": "Verstärkte Wut",
     "2": "Kampfbeute",

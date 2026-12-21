@@ -32,6 +32,7 @@ import { PacketUtils } from "../../core/utils/PacketUtils";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Check if the kicked player is only blocked by this command
@@ -217,6 +218,7 @@ async function isNotEligible(player: Player, kickedPlayer: Player | null, respon
 
 export default class GuildKickCommand {
 	@commandRequires(CommandGuildKickPacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,

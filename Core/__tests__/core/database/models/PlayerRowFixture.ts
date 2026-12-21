@@ -100,7 +100,8 @@ export type PlayerRowHarness = {
 	};
 	logs: Record<
 		"logMoneyChange" | "logScoreChange" | "logExperienceChange" | "logLevelChange" | "logTokensChange" | "logRageChange"
-		| "logHealthChange" | "logEnergyChange" | "logPlayersAttackGloryPoints" | "logPlayersDefenseGloryPoints" | "logPlayerNewPet",
+		| "logHealthChange" | "logEnergyChange" | "logPlayersAttackGloryPoints" | "logPlayersDefenseGloryPoints" | "logPlayerNewPet"
+		| "logAlterationEnd",
 		LogMock
 	>;
 
@@ -143,7 +144,8 @@ export function setupPlayerRowHarness(): PlayerRowHarness {
 			},
 			logs: Object.fromEntries([
 				"logMoneyChange", "logScoreChange", "logExperienceChange", "logLevelChange", "logTokensChange", "logRageChange",
-				"logHealthChange", "logEnergyChange", "logPlayersAttackGloryPoints", "logPlayersDefenseGloryPoints", "logPlayerNewPet"
+				"logHealthChange", "logEnergyChange", "logPlayersAttackGloryPoints", "logPlayersDefenseGloryPoints", "logPlayerNewPet",
+				"logAlterationEnd"
 			].map(name => [name, vi.fn().mockResolvedValue(undefined)])),
 			caller: (staleValues: PlayerValues = {}): Player => buildPlayer({
 				...harness.row,

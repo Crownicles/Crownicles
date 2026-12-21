@@ -4,5 +4,5 @@ import {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class PlayerDeathPacket extends CrowniclesPacket {
-
+	fullRecoveryAt!: number;
 }
