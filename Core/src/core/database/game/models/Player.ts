@@ -116,7 +116,7 @@ import {
 	capHealthLoss, getFullRecoveryTime
 } from "../../../../../../Lib/src/utils/RespawnUtils";
 import { MoneyFrozenByDebtError } from "../../../death/MoneyFrozenByDebtError";
-import PlayerCookingRecipe from "../../../database/game/models/PlayerCookingRecipe";
+import PlayerCookingRecipe from "./PlayerCookingRecipe";
 
 export type PlayerEditValueParameters = {
 	player: Player;
