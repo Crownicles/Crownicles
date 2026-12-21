@@ -27,6 +27,7 @@ export default {
 		"src/core/database/game/models/PetEntity.ts",
 		"src/core/database/game/models/Player.ts",
 		"src/core/fights/FightController.ts",
+		"src/core/fights/aiClassBehaviors/IntenseAttackPacing.ts",
 		"src/core/fights/actions/FightActionController.ts",
 		"src/core/fights/actions/interfaces/alterations/*.ts",
 		"src/core/fights/actions/interfaces/players/*.ts",
