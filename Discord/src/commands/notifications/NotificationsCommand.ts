@@ -189,8 +189,10 @@ async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
 			return;
 		}
 
+		// Saving may outlast the few seconds Discord leaves to acknowledge a click
+		await componentInteraction.deferUpdate();
 		await applyClick(componentInteraction.customId, view);
-		await componentInteraction.update({ components: [getContainer(view)] });
+		await componentInteraction.editReply({ components: [getContainer(view)] });
 	});
 
 	collector.on("end", async () => {

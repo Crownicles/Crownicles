@@ -136,6 +136,22 @@ describe("/notifications screen", () => {
 		expect(NotificationsTypes.ALL.every(type => type.value(configuration).enabled)).toBe(true);
 	});
 
+	it("acknowledges the click before saving, which may outlast the delay Discord leaves", async () => {
+		const configuration = newConfiguration();
+		const command = await openNotifications(configuration);
+		const click = fakeClick(command.interaction.user, "toggleAll");
+		let acknowledgedWhenSaving = false;
+		vi.spyOn(configuration, "save").mockImplementation(() => {
+			acknowledgedWhenSaving = click.deferred;
+			return Promise.resolve(configuration);
+		});
+
+		await clickOn(command.interaction.collectors[0], click);
+
+		expect(acknowledgedWhenSaving).toBe(true);
+		expect(click.messages.map(message => message.method)).toEqual(["editReply"]);
+	});
+
 	it("also writes a type that another message enabled after this one was loaded", async () => {
 		const configuration = newConfiguration();
 		NotificationsTypes.setAllEnabled(configuration, true);
