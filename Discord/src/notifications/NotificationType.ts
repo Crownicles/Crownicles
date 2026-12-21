@@ -223,8 +223,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.royalLetterSendType,
 			channelId: notificationsConfiguration.royalLetterChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.royalLetterEnabled = !notificationsConfiguration.royalLetterEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.royalLetterEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.royalLetterSendType = sendType;
@@ -241,8 +241,8 @@ export abstract class NotificationsTypes {
 			sendType: notificationsConfiguration.alterationsEndedSendType,
 			channelId: notificationsConfiguration.alterationsEndedChannelId
 		}),
-		toggleCallback: (notificationsConfiguration): void => {
-			notificationsConfiguration.alterationsEndedEnabled = !notificationsConfiguration.alterationsEndedEnabled;
+		setEnabledCallback: (notificationsConfiguration, enabled): void => {
+			notificationsConfiguration.alterationsEndedEnabled = enabled;
 		},
 		changeSendTypeCallback: (notificationsConfiguration, sendType, channelId): void => {
 			notificationsConfiguration.alterationsEndedSendType = sendType;

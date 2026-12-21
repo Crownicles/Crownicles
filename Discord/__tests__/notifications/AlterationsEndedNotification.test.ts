@@ -73,7 +73,7 @@ describe("natural alteration end notifications", () => {
 		expect(discord.send).not.toHaveBeenCalled();
 		expect(discord.broadcastEval).not.toHaveBeenCalled();
 
-		NotificationsTypes.ALTERATIONS_ENDED.toggleCallback(configuration);
+		NotificationsTypes.ALTERATIONS_ENDED.setEnabledCallback(configuration, true);
 		NotificationsTypes.ALTERATIONS_ENDED.changeSendTypeCallback(configuration, NotificationSendTypeEnum.CHANNEL, "456");
 		await NotificationsHandler["_processSingleNotification"](recovery);
 		expect(discord.broadcastEval).toHaveBeenCalledOnce();
@@ -99,7 +99,7 @@ describe("natural alteration end notifications", () => {
 		[LANGUAGE.PORTUGUESE, "Ocupado", "Dor nos pés"]
 	])("sends a single DM with both localized names in %s", async (lng, occupied, feetHurt) => {
 		discord.language = lng;
-		NotificationsTypes.ALTERATIONS_ENDED.toggleCallback(configuration);
+		NotificationsTypes.ALTERATIONS_ENDED.setEnabledCallback(configuration, true);
 		await notify("occupied", "feetHurt");
 		expect(discord.send).toHaveBeenCalledTimes(1);
 		const text = discord.send.mock.calls[0][0].embeds[0].data.description;
@@ -109,7 +109,7 @@ describe("natural alteration end notifications", () => {
 
 	it.each([["working", "Working"], ["fished", "Fishing"]])("sends %s to the configured channel", async (id, name) => {
 		discord.language = LANGUAGE.ENGLISH;
-		NotificationsTypes.ALTERATIONS_ENDED.toggleCallback(configuration);
+		NotificationsTypes.ALTERATIONS_ENDED.setEnabledCallback(configuration, true);
 		NotificationsTypes.ALTERATIONS_ENDED.changeSendTypeCallback(configuration, NotificationSendTypeEnum.CHANNEL, "456");
 		await notify(id);
 		const { context } = discord.broadcastEval.mock.calls[0][1];
