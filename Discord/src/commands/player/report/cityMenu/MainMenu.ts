@@ -333,7 +333,7 @@ const EXIT_STAY_BUTTON_CONFIGS: Record<string, ExitStayButtonConfig> = {
 	[ReactionCollectorRefuseReaction.name]: {
 		customId: ReportCityMenuIds.MAIN_MENU_STAY_CITY,
 		labelKey: "commands:report.city.reactions.stay.label",
-		emoji: CrowniclesIcons.city.stay,
+		emoji: CrowniclesIcons.collectors.refuse,
 		style: ReportCityButtonStyles.STAY
 	}
 };

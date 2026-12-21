@@ -935,7 +935,7 @@
         "visitDomain": "Visiter le domaine",
         "seeGuildNotary": "Consulter le notaire",
         "visitFoodShop": "Ravitailler",
-        "backToCity": "Retourner en ville"
+        "backToCity": "Retour aux services"
       },
       "confirmation": {
         "title": "{{pseudo}}, confirmation",
@@ -949,7 +949,6 @@
       "equipmentChangedTitle": "{{pseudo}}, l'équipement a changé !",
       "equipmentChangedDescription": "L'équipement choisi n'est plus le même à cet emplacement de l'inventaire : il a été déplacé depuis l'ouverture du menu. Rien n'a été dépensé et le menu a été mis à jour avec votre inventaire actuel.",
       "offerChanged": "Cette offre n'est plus valable : la situation a changé depuis l'ouverture du menu. Rien n'a été dépensé.",
-      "exitInn": "Sortir de l'auberge",
       "reactions": {
         "exit": {
           "label": "Sortir de la ville",
@@ -960,8 +959,7 @@
           "description": "Un repas pour l'énergie, une chambre pour la vie."
         },
         "stay": {
-          "label": "Rester en ville",
-          "description": "Restez en ville et profitez des services disponibles."
+          "label": "Fermer le menu"
         },
         "enchanter": {
           "label": "Aller voir l'enchanteur",
@@ -1141,7 +1139,6 @@
         "upgradeDescription": "Améliorez le niveau de vos armes et armures contre de l'argent et des matériaux.",
         "enchantmentTransferLabel": "Transférer un enchantement",
         "enchantmentTransferDescription": "Détachez l'enchantement d'un équipement pour le fixer sur un autre équipement du même type.",
-        "backToCity": "Sortir de la forge",
         "descriptionBoth": "{emote:city.services.blacksmith} La chaleur du brasier vous enveloppe alors que vous pénétrez dans la forge. Le forgeron, un colosse aux bras marqués par des années de labeur, lève les yeux de son enclume et vous salue d'un hochement de tête. Il peut renforcer vos équipements ou détacher un enchantement pour le sceller sur un autre équipement.",
         "descriptionUpgradeOnly": "{emote:city.services.blacksmith} La chaleur du brasier vous enveloppe alors que vous pénétrez dans la forge. Le forgeron, un colosse aux bras marqués par des années de labeur, examine vos équipements d'un œil expert. Ses services ne sont pas donnés, mais la qualité de son travail parle d'elle-même.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} La chaleur du brasier vous enveloppe alors que vous pénétrez dans la forge. Le forgeron remarque les lueurs magiques émanant de vos équipements enchantés. Il sait détacher un enchantement sans le briser, puis le sceller sur un autre équipement du même type.",
@@ -1182,7 +1179,6 @@
         "confirmDescription": "{emote:city.services.scrapDealer} Gorim le Brise-Fer pose l'équipement sur son établi. Le démontage est définitif : l'équipement sera détruit et seuls les matériaux listés seront récupérés.\n\n{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Pièces récupérées : **{{money, number}}**",
         "confirmRecycle": "Confirmer le démontage",
         "backToItems": "Retourner aux équipements",
-        "backToCity": "Quitter l'atelier",
         "recycleTitle": "{{pseudo}}, recyclage réussi !",
         "recycleSuccess": "{emote:city.services.scrapDealer} Gorim le Brise-Fer démonte l'équipement avec méthode. Les matériaux récupérés rejoignent votre réserve, et il vous rachète les chutes pour **{{money, number}}** {emote:unitValues.money}.\n\n{{materialLoot}}"
       },
@@ -1191,7 +1187,6 @@
         "menuDescription": "Forger des équipements de niveau 5.",
         "enterButton": "Approcher le forgeron royal",
         "title": "{{pseudo}}, face au forgeron royal",
-        "backToCity": "Retourner au château",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Le forgeron royal vous toise à peine, jauge votre allure de niveau {{playerLevel}} et retourne à son ouvrage. Son art n'est réservé qu'aux aventuriers ayant atteint le **niveau 100** : revenez quand vous serez digne de sa forge.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Le forgeron royal soupèse vos équipements, hausse un sourcil et les repose. Tant que vous ne lui apporterez pas une pièce déjà au **niveau 4**, il n'a rien à faire pour vous : revenez après avoir poussé un équipement à son maximum classique.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Le forgeron royal observe votre arsenal et hoche la tête avec respect. Chacune de vos pièces est déjà au **niveau 5** : il n'a plus rien à vous offrir, si ce n'est ses félicitations.",
@@ -1259,8 +1254,6 @@
         "apartmentTitle": "{{pseudo}}, vous entrez dans votre logis",
         "apartmentIntroduction": "{emote:city.home.1} Vous poussez la porte de votre logis. L'endroit est modeste, mais on s'y sent comme chez soi : un lit douillet vous y attend, et un coursier achemine régulièrement vos affaires depuis votre maison.",
         "homePlaceholder": "Choisissez une action",
-        "leaveHome": "Quitter votre maison",
-        "leaveApartment": "Quitter le logis",
         "manageHome": "Aller voir le notaire",
         "manageHomeDescriptionNew": "Allez voir le notaire pour acheter une maison.",
         "manageHomeDescriptionUpgrade": "Allez voir le notaire pour améliorer votre maison.",
@@ -1317,14 +1310,12 @@
         "upgradeItemMaxLevelDescription": "Cet équipement ne peut plus être amélioré à la maison. Rendez-vous chez un forgeron pour des améliorations plus avancées !",
         "notEnoughMoney": "Vous n'avez pas assez d'argent pour cette transaction !",
         "refuseAndLeaveNotary": "Refuser et quitter le bureau du notaire",
-        "leaveNotary": "Quitter le bureau du notaire",
         "featurePlaceholder": "Choisissez une fonctionnalité de votre maison",
         "backToHome": "Retour à la maison",
         "upgradeStation": {
           "menuLabel": "Établi d'équipement",
           "menuDescription": "Améliorez vos armes et armures",
           "buttonLabel": "Forger",
-          "available": "{emote:city.homeUpgrades.upgradeEquipment} Votre établi d'équipement vous permet d'améliorer vos armes et armures.",
           "title": "{{pseudo}}, établi d'équipement",
           "itemDetails": "{{itemDisplay}}\n\n**Amélioration :** niv. {{currentLevel}} -> niv. {{nextLevel}}\n\n**Matériaux nécessaires :**\n{{materials}}",
           "confirmUpgrade": "Améliorer",
@@ -1354,7 +1345,6 @@
           "menuLabel": "Coffre de rangement",
           "menuDescription": "Stockez vos objets de rechange",
           "buttonLabel": "Ouvrir",
-          "available": "{emote:city.homeUpgrades.chest} Votre coffre vous permet de stocker des objets de rechange.",
           "title": "{{pseudo}}, coffre de rangement",
           "placeholder": "Choisissez une catégorie",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} Votre coffre contient quelques objets. Sélectionnez une catégorie pour consulter son contenu ou y ranger de nouveaux objets.",
@@ -1385,7 +1375,6 @@
           "menuLabel": "Jardin",
           "menuDescription": "{{ready}}/{{total}} plantes prêtes à être récoltées",
           "buttonLabel": "Jardiner",
-          "available": "{emote:city.homeUpgrades.garden} Votre jardin vous permet de cultiver des plantes.",
           "title": "{{pseudo}}, jardin",
           "placeholder": "Gérer votre jardin",
           "description": "{emote:city.homeUpgrades.garden} Voici l'état de votre jardin :",
@@ -1432,7 +1421,6 @@
           "menuLabel": "Cuisine",
           "menuDescription": "Fourneau — Niveau {{level}} ({{grade}})",
           "buttonLabel": "Cuisiner",
-          "available": "{emote:city.homeUpgrades.cooking} Vous avez accès à un fourneau pour préparer des potions et de la nourriture pour familiers.",
           "title": "{{pseudo}}, cuisine",
           "placeholder": "Gérer votre fourneau",
           "description_one": "{emote:city.homeUpgrades.cooking} Votre fourneau dispose de **{{count}} emplacement** de cuisson.\nAllumez-le pour voir les recettes disponibles.",
@@ -1559,7 +1547,6 @@
           "pantry": "Entrepôt",
           "trainingGround": "Ménagerie"
         },
-        "leaveDomain": "Quitter le domaine",
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} Le notaire examine attentivement les registres de votre guilde et hoche la tête avec satisfaction. Il vous informe que la ville propose actuellement l'installation gratuite de domaines de guilde pour encourager le développement de la région. Il vous laisse le temps de réfléchir et attend votre décision.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} Le notaire examine attentivement les registres de votre guilde et consulte les finances de la trésorerie. Après avoir consciencieusement analysé votre situation, il vous informe que le déménagement du domaine vers cette ville coûtera **{{cost}} {emote:unitValues.money}** depuis la trésorerie de guilde. Il vous laisse le temps de réfléchir à votre décision.\n\nTrésorerie actuelle : **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} Cette validation installera le domaine de guilde dans cette ville. L'installation est gratuite pour cette opération.",
@@ -1647,8 +1634,7 @@
         "label": "Ravitaillement de guilde",
         "description": "Achetez de la nourriture pour les familiers de **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, ravitaillement de {{guildName}}",
-        "menuDescription": "{emote:city.guildDomain.shop} Un marchand itinérant propose de la nourriture pour familiers, réglée sur la trésorerie de votre guilde.\n\n{emote:unitValues.money} **Votre argent** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Trésorerie de la guilde** : {{treasury, number}} {emote:unitValues.money}",
-        "leaveShop": "Quitter le marchand"
+        "menuDescription": "{emote:city.guildDomain.shop} Un marchand itinérant propose de la nourriture pour familiers, réglée sur la trésorerie de votre guilde.\n\n{emote:unitValues.money} **Votre argent** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Trésorerie de la guilde** : {{treasury, number}} {emote:unitValues.money}"
       },
       "heal": {
         "label": "Se soigner",

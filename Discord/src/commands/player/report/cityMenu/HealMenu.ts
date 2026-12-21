@@ -1,8 +1,5 @@
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder, Message,
-	SeparatorBuilder,
-	SeparatorSpacingSize,
-	TextDisplayBuilder
+	ButtonStyle, ContainerBuilder, Message, TextDisplayBuilder
 } from "discord.js";
 import {
 	ReactionCollectorCityData, ReactionCollectorDoctorReaction
@@ -21,9 +18,9 @@ import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import {
 	addCitySection,
 	createCityCollector,
-	createStayInCityButton,
 	handleStayInCityInteraction
 } from "../ReportCityMenu";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import {
 	ReportCityButtonStyles, ReportCityMenuIds
 } from "../ReportCityMenuConstants";
@@ -92,20 +89,6 @@ function addInnShortcuts(container: ContainerBuilder, data: ReactionCollectorCit
 	}
 }
 
-function addHealNavigation(container: ContainerBuilder, lng: Language): void {
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(
-		new ActionRowBuilder<ButtonBuilder>().addComponents(
-			new ButtonBuilder()
-				.setCustomId(ReportCityMenuIds.BACK_TO_CITY)
-				.setLabel(i18n.t("commands:report.city.buttons.backToCity", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ButtonStyle.Secondary),
-			createStayInCityButton(lng)
-		)
-	);
-}
-
 async function handleHealMenuInteraction(params: CityCollectorHandlerParams): Promise<void> {
 	const {
 		selectedValue, buttonInteraction, nestedMenus, context, packet
@@ -162,7 +145,7 @@ export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
 	);
 	addInnShortcuts(actions, data, lng);
 	addDoctorOffer(actions, data, lng);
-	addHealNavigation(actions, lng);
+	addCityServicesNavigation(actions, lng);
 
 	return {
 		containers: [consultation, actions],

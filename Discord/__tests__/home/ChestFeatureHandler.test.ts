@@ -231,29 +231,6 @@ describe("ChestFeatureHandler", () => {
 		});
 	});
 
-	describe("getDescriptionLines", () => {
-		it("should return description when available", () => {
-			const ctx = createHandlerContext({
-				homeData: createChestHomeData()
-			});
-			const lines = handler.getDescriptionLines(ctx);
-			expect(lines).toHaveLength(1);
-			expect(lines[0]).toContain("commands:report.city.homes.chest.available");
-		});
-
-		it("should return empty array when not available", () => {
-			const ctx = createHandlerContext({
-				homeData: createChestHomeData({
-					chestSlots: {
-						weapon: 0, armor: 0, object: 0, potion: 0
-					}
-				})
-			});
-			const lines = handler.getDescriptionLines(ctx);
-			expect(lines).toHaveLength(0);
-		});
-	});
-
 	describe("handleFeatureSelection", () => {
 		it("should defer update and navigate to chest menu", async () => {
 			const ctx = createHandlerContext({

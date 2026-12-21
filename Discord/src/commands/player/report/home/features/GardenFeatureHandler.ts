@@ -91,13 +91,6 @@ export class GardenFeatureHandler implements HomeFeatureHandler {
 		};
 	}
 
-	public getDescriptionLines(ctx: HomeFeatureHandlerContext): string[] {
-		if (!this.isAvailable(ctx)) {
-			return [];
-		}
-		return [i18n.t("commands:report.city.homes.garden.available", { lng: ctx.lng })];
-	}
-
 	public async handleFeatureSelection(
 		_ctx: HomeFeatureHandlerContext,
 		componentInteraction: ComponentInteraction,

@@ -167,23 +167,6 @@ describe("GardenFeatureHandler", () => {
 		});
 	});
 
-	describe("getDescriptionLines", () => {
-		it("should return description line when garden is available", () => {
-			const ctx = createHandlerContext();
-			const lines = handler.getDescriptionLines(ctx);
-			expect(lines).toHaveLength(1);
-			expect(lines[0]).toContain("commands:report.city.homes.garden.available");
-		});
-
-		it("should return empty array when garden is not available", () => {
-			const ctx = createHandlerContext({
-				homeData: createHomeData({ garden: undefined })
-			});
-			const lines = handler.getDescriptionLines(ctx);
-			expect(lines).toHaveLength(0);
-		});
-	});
-
 	describe("handleFeatureSelection", () => {
 		it("should defer update and navigate to garden menu", async () => {
 			const ctx = createHandlerContext();

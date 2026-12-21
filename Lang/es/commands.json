@@ -941,7 +941,7 @@
         "visitDomain": "Visite la finca",
         "seeGuildNotary": "Consulte a su notario",
         "visitFoodShop": "Repostar",
-        "backToCity": "De vuelta a la ciudad"
+        "backToCity": "Volver a los servicios"
       },
       "confirmation": {
         "title": "{{pseudo}}confirmación",
@@ -955,7 +955,6 @@
       "equipmentChangedTitle": "{{pseudo}}, ¡el equipamiento ha cambiado!",
       "equipmentChangedDescription": "El equipo seleccionado ya no es el mismo en esa posición del inventario: se ha desplazado desde que se abrió el menú. No se ha gastado nada y el menú se ha actualizado con tu inventario actual.",
       "offerChanged": "Esta oferta ya no es válida: la situación ha cambiado desde que se abrió el menú. No se ha gastado nada.",
-      "exitInn": "Fuera de peligro",
       "reactions": {
         "exit": {
           "label": "Salir de la ciudad",
@@ -966,8 +965,7 @@
           "description": "La comida recupera energía y las habitaciones, vida."
         },
         "stay": {
-          "label": "Alojarse en la ciudad",
-          "description": "Quédese en la ciudad y aproveche los servicios disponibles."
+          "label": "Cerrar el menú"
         },
         "enchanter": {
           "label": "Ve a ver al encantador",
@@ -1146,7 +1144,6 @@
         "upgradeDescription": "Mejora tus armas y armaduras a cambio de dinero y materiales.",
         "enchantmentTransferLabel": "Transferir un encantamiento",
         "enchantmentTransferDescription": "Retira el encantamiento de un equipo para aplicarlo a otro equipo del mismo tipo.",
-        "backToCity": "Salir de la forja",
         "descriptionBoth": "{emote:city.services.blacksmith} El calor del hornillo te envuelve al entrar en la herrería. El herrero, un coloso cuyos brazos están marcados por años de trabajo, levanta la vista de su yunque y te saluda con un movimiento de cabeza. Puede reforzar tu equipamiento o separar un encantamiento para sellarlo en otra pieza de equipamiento.",
         "descriptionUpgradeOnly": "{emote:city.services.blacksmith} El calor del horno te envuelve al entrar en la herrería. El herrero, un coloso cuyos brazos llevan la huella de años de trabajo, examina tu equipo con ojo experto. Sus servicios no son baratos, pero la calidad de su trabajo habla por sí sola.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} El calor del hornillo te envuelve al entrar en la forja. El herrero se fija en los destellos mágicos que emanan de tu equipo encantado. Sabe cómo separar un encantamiento sin romperlo y, a continuación, sellarlo en otro equipo del mismo tipo.",
@@ -1187,7 +1184,6 @@
         "confirmDescription": "{emote:city.services.scrapDealer} Gorim el Rompehierros coloca el equipo en su banco de trabajo. El desmontaje es definitivo: el equipo se destruirá y solo se recuperarán los materiales indicados.\n\n{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Monedas recuperadas: **{{money, number}}**",
         "confirmRecycle": "Confirmar el desmontaje",
         "backToItems": "Volver a los equipos",
-        "backToCity": "Salir del taller",
         "recycleTitle": "{{pseudo}}, ¡reciclaje exitoso!",
         "recycleSuccess": "{emote:city.services.scrapDealer} Gorim el Desmontador de Hierro desmonta el equipo con método. Los materiales recuperados se añaden a tu reserva, y él te compra los restos por **{{money, number}}** {emote:unitValues.money}.\n\n{{materialLoot}}"
       },
@@ -1196,7 +1192,6 @@
         "menuDescription": "Forjar equipo de nivel 5.",
         "enterButton": "Acercarse al herrero real",
         "title": "{{pseudo}}frente al herrero real",
-        "backToCity": "De vuelta al castillo",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} El herrero real apenas te mira de reojo, evalúa tu aspecto de nivel {{playerLevel}} y vuelve a su trabajo. Su arte está reservado únicamente a los aventureros que hayan alcanzado el **nivel 100**: vuelve cuando seas digno de su forja.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} El herrero real sopesa tu equipo, arquea una ceja y lo vuelve a dejar en su sitio. Mientras no le traigas una pieza que ya esté en el **nivel 4**, no tiene nada que hacer por ti: vuelve cuando hayas llevado un equipo hasta su máximo clásico.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} El herrero real examina tu arsenal y asiente con la cabeza con respeto. Todas tus armas están ya en el **nivel 5**: no tiene nada más que ofrecerte, salvo sus felicitaciones.",
@@ -1273,8 +1268,6 @@
         "apartmentTitle": "{{pseudo}} entras en tu casa",
         "apartmentIntroduction": "{emote:city.home.1} Abres la puerta de tu casa. Es un lugar modesto, pero te sientes como en casa: te espera una cama acogedora y un mensajero entrega regularmente tus pertenencias desde tu casa.",
         "homePlaceholder": "Elija una acción",
-        "leaveHome": "Salir de casa",
-        "leaveApartment": "Salir de casa",
         "manageHome": "Ir a ver al notario",
         "manageHomeDescriptionNew": "Ir al notario para comprar una casa.",
         "manageHomeDescriptionUpgrade": "Acuda al notario para mejorar su vivienda.",
@@ -1331,14 +1324,12 @@
         "upgradeItemMaxLevelDescription": "Este equipo ya no se puede mejorar en casa. Visita a un herrero para obtener mejoras más avanzadas.",
         "notEnoughMoney": "¡No tienes suficiente dinero para esta transacción!",
         "refuseAndLeaveNotary": "Negarse y abandonar la notaría",
-        "leaveNotary": "Salir de la notaría",
         "featurePlaceholder": "Elija una característica de su casa",
         "backToHome": "Volver a casa",
         "upgradeStation": {
           "menuLabel": "Equipamiento banco de trabajo",
           "menuDescription": "Mejora tus armas y armaduras",
           "buttonLabel": "Falsificador",
-          "available": "{emote:city.homeUpgrades.upgradeEquipment} Tu banco de trabajo de equipamiento te permite mejorar tus armas y armaduras.",
           "title": "{{pseudo}}equipamiento banco de trabajo",
           "itemDetails": "{{itemDisplay}}\n\n**Mejora:** nivel {{currentLevel}} -> nivel {{nextLevel}}\n\n**Materiales necesarios:**\n{{materials}}",
           "confirmUpgrade": "Mejorar",
@@ -1366,7 +1357,6 @@
           "menuLabel": "Caja de almacenamiento",
           "menuDescription": "Guarda tus repuestos",
           "buttonLabel": "Abrir",
-          "available": "{emote:city.homeUpgrades.chest} Tu cofre te permite guardar objetos de repuesto.",
           "title": "{{pseudo}}caja de almacenaje",
           "placeholder": "Elija una categoría",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} Tu cofre contiene varios objetos. Selecciona una categoría para ver su contenido o añadir nuevos objetos.",
@@ -1397,7 +1387,6 @@
           "menuLabel": "Jardín",
           "menuDescription": "{{ready}}/{{total}} plantas listas para cosechar",
           "buttonLabel": "Jardinería",
-          "available": "{emote:city.homeUpgrades.garden} Puedes cultivar plantas en tu jardín.",
           "title": "{{pseudo}}jardín",
           "placeholder": "Gestión de su jardín",
           "description": "{emote:city.homeUpgrades.garden} Este es el estado de su jardín:",
@@ -1444,7 +1433,6 @@
           "menuLabel": "Cocina",
           "menuDescription": "Horno - Nivel {{level}} ({{grade}})",
           "buttonLabel": "Cocinar",
-          "available": "{emote:city.homeUpgrades.cooking} Tienes acceso a un hornillo para preparar pociones y comida para mascotas.",
           "title": "{{pseudo}}cocina",
           "placeholder": "Gestionar su estufa",
           "description_one": "{emote:city.homeUpgrades.cooking} Su cocina tiene **{{count}} ranuras de cocción**.\nEnciéndela para ver las recetas disponibles.",
@@ -1557,7 +1545,6 @@
           "pantry": "Almacén",
           "trainingGround": "Menagerie"
         },
-        "leaveDomain": "Abandonar el dominio",
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} El notario examina cuidadosamente los registros de tu gremio y asiente con satisfacción. Te informa de que la ciudad está ofreciendo dominios gremiales gratuitos para fomentar el desarrollo de la región. Te da tiempo para pensarlo y espera tu decisión.",
         "notaryRelocateDescription": "{emote:ciudad.guildDomainNotary} El notario examina cuidadosamente los registros de tu gremio y consulta las finanzas de la tesorería. Tras analizar detenidamente tu situación, te informa de que trasladar el dominio a esta ciudad costará **{{cost}} {emote:unitValues.money}** de la tesorería del gremio. Te da tiempo para que consideres tu decisión.\n\nTesorería actual: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} Esta validación instalará el dominio del gremio en esta ciudad. La instalación es gratuita para esta operación.",
@@ -1645,8 +1632,7 @@
         "label": "Suministros del gremio",
         "description": "Compra comida para las mascotas en **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, suministros de {{guildName}}",
-        "menuDescription": "{emote:ciudad.guildDomain.tienda} Un mercader ambulante vende comida para mascotas, pagada con la tesorería de tu gremio.\n\n{emote:unitValues.money} **Tu dinero** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Dinero del gremio** : {{treasury, number}} {emote:unitValues.money}",
-        "leaveShop": "Dejar al comerciante"
+        "menuDescription": "{emote:ciudad.guildDomain.tienda} Un mercader ambulante vende comida para mascotas, pagada con la tesorería de tu gremio.\n\n{emote:unitValues.money} **Tu dinero** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Dinero del gremio** : {{treasury, number}} {emote:unitValues.money}"
       }
     },
     "tokenMerchantButton": "Comprar fichas",

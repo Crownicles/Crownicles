@@ -1,5 +1,5 @@
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder, Message,
+	ContainerBuilder, Message,
 	SeparatorBuilder,
 	SeparatorSpacingSize,
 	TextDisplayBuilder
@@ -26,9 +26,9 @@ import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import {
 	addCitySection,
 	createCityCollector,
-	createStayInCityButton,
 	handleStayInCityInteraction
 } from "../ReportCityMenu";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import { ReportCityMenuIds } from "../ReportCityMenuConstants";
 import {
 	CityCollectorHandlerParams, CityMenuParams
@@ -218,20 +218,6 @@ function addRoomSections(
 	}
 }
 
-function addInnNavigation(container: ContainerBuilder, lng: Language): void {
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(
-		new ActionRowBuilder<ButtonBuilder>().addComponents(
-			new ButtonBuilder()
-				.setCustomId(ReportCityMenuIds.BACK_TO_CITY)
-				.setLabel(i18n.t("commands:report.city.exitInn", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ButtonStyle.Secondary),
-			createStayInCityButton(lng)
-		)
-	);
-}
-
 export function getInnMenu(params: InnMenuParams): CrowniclesNestedMenu {
 	const cityData = params.packet.data.data as ReactionCollectorCityData;
 	const lng = params.interaction.userLanguage;
@@ -242,7 +228,7 @@ export function getInnMenu(params: InnMenuParams): CrowniclesNestedMenu {
 	addInnStoryAndStats(container, cityData, params.innId, lng);
 	addMealSections(container, inn?.meals, lng);
 	addRoomSections(container, inn?.rooms, cityData.catchUpSleepMinutes, lng);
-	addInnNavigation(container, lng);
+	addCityServicesNavigation(container, lng);
 
 	return {
 		containers: [container],

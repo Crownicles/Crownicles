@@ -429,8 +429,8 @@ export function buildShopMainContainer(args: MainShopViewArgs): ContainerBuilder
 			new ButtonBuilder()
 				.setCustomId(CITY_SHOP_CUSTOM_IDS.CLOSE)
 				.setLabel(i18n.t("commands:report.city.buttons.backToCity", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ButtonStyle.Secondary)
+				.setEmoji(CrowniclesIcons.city.back)
+				.setStyle(ButtonStyle.Primary)
 				.setDisabled(disabled)
 		)
 	);

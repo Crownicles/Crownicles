@@ -37,6 +37,7 @@ import {
 	ReportCityMenuIds
 } from "../ReportCityMenuConstants";
 import { CityMenuParams } from "../ReportCityMenuTypes";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import {
 	getScrapDealerDetailMenuId, ScrapDealerMenuIds
 } from "./ScrapDealerMenuConstants";
@@ -210,17 +211,7 @@ function getScrapDealerListMenu(params: CityMenuParams, recyclableItems: ScrapDe
 		});
 	}
 
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(
-		new ActionRowBuilder<ButtonBuilder>().addComponents(
-			new ButtonBuilder()
-				.setCustomId(ScrapDealerMenuIds.BACK_TO_CITY)
-				.setLabel(i18n.t("commands:report.city.scrapDealer.backToCity", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ReportCityButtonStyles.BACK),
-			createStayInCityButton(lng)
-		)
-	);
+	addCityServicesNavigation(container, lng, ScrapDealerMenuIds.BACK_TO_CITY);
 
 	return {
 		containers: [container],

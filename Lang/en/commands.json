@@ -941,7 +941,7 @@
         "visitDomain": "Visit domain",
         "seeGuildNotary": "View Notary",
         "visitFoodShop": "Supplies",
-        "backToCity": "Return to City"
+        "backToCity": "Back to services"
       },
       "confirmation": {
         "title": "{{pseudo}}, confirmation",
@@ -955,7 +955,6 @@
       "equipmentChangedTitle": "{{pseudo}}, the equipment has changed!",
       "equipmentChangedDescription": "The selected item is no longer in that inventory slot: it has been moved since the menu was opened. Nothing has been spent, and the menu has been updated to reflect your current inventory.",
       "offerChanged": "This offer is no longer valid: the situation has changed since the menu was opened. Nothing has been spent.",
-      "exitInn": "Exit Hostel",
       "reactions": {
         "exit": {
           "label": "Exit City",
@@ -966,8 +965,7 @@
           "description": "Meals restore energy, rooms restore health."
         },
         "stay": {
-          "label": "Stay in City",
-          "description": "Stay in the city and enjoy the services available."
+          "label": "Close menu"
         },
         "enchanter": {
           "label": "Go to the Enchant",
@@ -1146,7 +1144,6 @@
         "upgradeDescription": "Increase the level of your weapons and armour against money and sailors.",
         "enchantmentTransferLabel": "Transfer an Enchantment",
         "enchantmentTransferDescription": "Remove the enchantment from a piece of equipment and apply it to another piece of equipment of the same type.",
-        "backToCity": "Leaving the Forge",
         "descriptionBoth": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith, a colossus whose arms bear the marks of years of hard labor, looks up from his anvil and greets you with a nod. He can reinforce your equipment or remove an enchantment to apply it to another piece of equipment.",
         "descriptionUpgradeOnly": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith, a colossus whose arms bear the marks of years of hard labor, examines your equipment with an expert eye. His services don’t come cheap, but the quality of his work speaks for itself.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} The heat from the forge envelops you as you step inside. The blacksmith notices the magical glow emanating from your enchanted gear. He knows how to remove an enchantment without breaking it, then seal it onto another piece of gear of the same type.",
@@ -1187,7 +1184,6 @@
         "confirmDescription": "{emote:city.services.scrapDealer} Gorim the Ironbreaker places the equipment on his workbench. This dismantling is permanent: the equipment will be destroyed, and only the listed materials will be recovered.\n\n{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Coins recovered: **{{money, number}}**",
         "confirmRecycle": "Confirm disassembly",
         "backToItems": "Back to Equipment",
-        "backToCity": "Leave the workshop",
         "recycleTitle": "{{pseudo}}, recycling success!",
         "recycleSuccess": "{emote:city.services.scrapDealer} Gorim the Ironbreaker methodically dismantles the equipment. The recovered materials are added to your stockpile, and he buys the scraps from you for **{{money, number}}** {emote:unitValues.money}.\n\n{{materialLoot}}"
       },
@@ -1196,7 +1192,6 @@
         "menuDescription": "Forge level 5 equipment.",
         "enterButton": "Approach the Royal Blacksmith",
         "title": "{{pseudo}}, facing the royal blacksmith",
-        "backToCity": "Return to the chapel",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} The royal blacksmith barely glances at you, sizes up your level {{playerLevel}} appearance, and goes back to his work. His craft is reserved only for adventurers who have reached **level 100**: come back when you’re worthy of his forge.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} The royal blacksmith weighs your gear, raises an eyebrow, and sets it back down. Unless you bring him an item that’s already at **level 4**, there’s nothing he can do for you: come back after you’ve upgraded a piece of gear to its standard maximum level.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} The royal blacksmith examines your arsenal and nods respectfully. Each of your items is already at **level 5**: he has nothing more to offer you except his congratulations.",
@@ -1273,8 +1268,6 @@
         "apartmentTitle": "{{pseudo}}, you are entering your home",
         "apartmentIntroduction": "{emote:city.home.1} You push the door of your home. The place is modest, but it feels like home: a cozy bed awaits you, and a courier sends your belongings from your home.",
         "homePlaceholder": "Choose an action",
-        "leaveHome": "Leave your home",
-        "leaveApartment": "Leave home",
         "manageHome": "Go to Notary",
         "manageHomeDescriptionNew": "Go to the notary to buy a house.",
         "manageHomeDescriptionUpgrade": "Visit the notary to improve your home.",
@@ -1331,14 +1324,12 @@
         "upgradeItemMaxLevelDescription": "This equipment can no longer be improved at home. Go to a blacksmith for further improvements!",
         "notEnoughMoney": "You don't have enough money for this transaction!",
         "refuseAndLeaveNotary": "Deny and leave the notary's office",
-        "leaveNotary": "Leave Notary Office",
         "featurePlaceholder": "Choose a feature of your home",
         "backToHome": "Return home",
         "upgradeStation": {
           "menuLabel": "Equipment Bench",
           "menuDescription": "Improve your weapons and armor",
           "buttonLabel": "Forging",
-          "available": "{emote:city.homeUpgrades.upgradeEquipment} Your equipment bench allows you to upgrade your weapons and armour.",
           "title": "{{pseudo}}, equipment facility",
           "itemDetails": "{{itemDisplay}}\n\n**Upgrade:** Level {{currentLevel}} -> Level {{nextLevel}}\n\n**Required materials:**\n{{materials}}",
           "confirmUpgrade": "Improve",
@@ -1366,7 +1357,6 @@
           "menuLabel": "Storage Chest",
           "menuDescription": "Store your spare parts",
           "buttonLabel": "Open",
-          "available": "{emote:city.homeUpgrades.chest} Your vault allows you to store spare items.",
           "title": "{{pseudo}}, Storage Chest",
           "placeholder": "Choose a category",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} Your vault contains some items. Select a category to view its contents or store new items.",
@@ -1397,7 +1387,6 @@
           "menuLabel": "Garden",
           "menuDescription": "{{ready}}/{{total}} plants collected",
           "buttonLabel": "Garden",
-          "available": "{emote:city.homeUpgrades.garden} Your garden allows you to grow plants.",
           "title": "{{pseudo}}, Garden",
           "placeholder": "Manage your garden",
           "description": "{emote:city.homeUpgrades.garden} Here is the state of your garden:",
@@ -1444,7 +1433,6 @@
           "menuLabel": "Kitchen",
           "menuDescription": "Furnace — Level {{level}} ({{grade}})",
           "buttonLabel": "Cooking",
-          "available": "{emote:city.homeUpgrades.cooking} You have access to a furnace to prepare potions and pet food.",
           "title": "{{pseudo}}, Kitchen",
           "placeholder": "Freeze your Furnace",
           "description_one": "{emote:city.homeUpgrades.cooking} Your furnace has **{{count}} slot** of cooking.\nLight it up to see available recipes.",
@@ -1557,7 +1545,6 @@
           "pantry": "Warehouse",
           "trainingGround": "Measurement"
         },
-        "leaveDomain": "Leave domain",
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} The notary carefully reviews your guild records and nods it with satisfaction. It informs you that the city currently offers the free installation of guild domains to encourage development of the area. It leaves you the time to reflect and awaits your decision.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} The notary carefully examines your guild's records and reviews the treasury's finances. After thoroughly analyzing your situation, he informs you that relocating the domain to this city will cost **{{cost}} {emote:unitValues.money}** from the guild treasury. He gives you time to consider your decision.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} This validation will install the guild domain in this city. The installation is free of charge for this operation.",
@@ -1645,8 +1632,7 @@
         "label": "Guild Supply",
         "description": "Buy food for pets of **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, {{guildName}} supplies",
-        "menuDescription": "{emote:city.guildDomain.shop} A merchant offers pet food, equal to your guild's treasure.\n\n{emote:unitValues. oney} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasure** : {{treasury, number}} {emote:unitValues.money}",
-        "leaveShop": "Exit Merchant"
+        "menuDescription": "{emote:city.guildDomain.shop} A merchant offers pet food, equal to your guild's treasure.\n\n{emote:unitValues. oney} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasure** : {{treasury, number}} {emote:unitValues.money}"
       }
     },
     "tokenMerchantButton": "Buy tokens",

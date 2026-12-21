@@ -941,7 +941,7 @@
         "visitDomain": "Visita la tenuta",
         "seeGuildNotary": "Consultate il vostro notaio",
         "visitFoodShop": "Rifornimento di carburante",
-        "backToCity": "Ritorno alla città"
+        "backToCity": "Torna ai servizi"
       },
       "confirmation": {
         "title": "{{pseudo}}conferma",
@@ -955,7 +955,6 @@
       "equipmentChangedTitle": "{{pseudo}}, l'attrezzatura è cambiata!",
       "equipmentChangedDescription": "L'equipaggiamento selezionato non è più lo stesso in quella posizione dell'inventario: è stato spostato dopo l'apertura del menu. Non è stato speso nulla e il menu è stato aggiornato con il tuo inventario attuale.",
       "offerChanged": "Questa offerta non è più valida: la situazione è cambiata dall'apertura del menu. Non è stato speso nulla.",
-      "exitInn": "Fuori dal bosco",
       "reactions": {
         "exit": {
           "label": "Uscire dalla città",
@@ -966,8 +965,7 @@
           "description": "I pasti ridanno energia, le camere restituiscono vita."
         },
         "stay": {
-          "label": "Soggiornare in città",
-          "description": "Rimanete in città e approfittate dei servizi disponibili."
+          "label": "Chiudi il menu"
         },
         "enchanter": {
           "label": "Andate a trovare l'incantatore",
@@ -1146,7 +1144,6 @@
         "upgradeDescription": "Potenzia le tue armi e armature per ottenere denaro e materiali.",
         "enchantmentTransferLabel": "Trasferire un incantesimo",
         "enchantmentTransferDescription": "Rimuovi l'incantesimo da un oggetto per applicarlo a un altro oggetto dello stesso tipo.",
-        "backToCity": "Uscire dalla fucina",
         "descriptionBoth": "{emote:city.services.blacksmith} Il calore dell'incandescente fornace ti avvolge mentre entri nella fucina. Il fabbro, un colosso dalle braccia segnate da anni di duro lavoro, alza lo sguardo dall'incudine e ti saluta con un cenno del capo. Può potenziare il tuo equipaggiamento o rimuovere un incantesimo per applicarlo a un altro oggetto.",
         "descriptionUpgradeOnly": "{emote:city.services.blacksmith} Il calore dell'incandescente focolare ti avvolge non appena entri nella fucina. Il fabbro, un colosso dalle braccia segnate da anni di duro lavoro, esamina il tuo equipaggiamento con occhio esperto. I suoi servizi non sono a buon mercato, ma la qualità del suo lavoro parla da sé.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} Il calore dell'incandescente focolare ti avvolge mentre entri nella fucina. Il fabbro nota i bagliori magici che emanano dai tuoi equipaggiamenti incantati. Sa come rimuovere un incantesimo senza distruggerlo, per poi applicarlo a un altro equipaggiamento dello stesso tipo.",
@@ -1187,7 +1184,6 @@
         "confirmDescription": "{emote:city.services.scrapDealer} Gorim il Rompiferro appoggia l'attrezzatura sul suo banco da lavoro. Lo smontaggio è definitivo: l'equipaggiamento verrà distrutto e verranno recuperati solo i materiali elencati.\n\n{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Monete recuperate: **{{money, number}}**",
         "confirmRecycle": "Confermare lo smontaggio",
         "backToItems": "Torna all'elenco delle attrezzature",
-        "backToCity": "Uscire dal laboratorio",
         "recycleTitle": "{{pseudo}}, riciclaggio riuscito!",
         "recycleSuccess": "{emote:city.services.scrapDealer} Gorim il Demolitore smonta l'equipaggiamento con metodo. I materiali recuperati vengono aggiunti alla tua riserva e lui ti ricompensa per gli scarti con **{{money, number}}** {emote:unitValues.money}.\n\n{{materialLoot}}"
       },
@@ -1196,7 +1192,6 @@
         "menuDescription": "Forgiare equipaggiamento di livello 5.",
         "enterButton": "Avvicinarsi al fabbro reale",
         "title": "{{pseudo}}di fronte al fabbro reale",
-        "backToCity": "Ritorno al castello",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Il fabbro reale ti lancia appena un'occhiata, valuta il tuo aspetto da livello {{playerLevel}} e torna al suo lavoro. La sua arte è riservata solo agli avventurieri che hanno raggiunto il **livello 100**: tornate quando sarete degni della sua fucina.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Il fabbro reale esamina attentamente il vostro equipaggiamento, inarca un sopracciglio e lo ripone. Finché non gli porterete un oggetto già al **livello 4**, non potrà fare nulla per voi: tornate dopo aver potenziato un oggetto al suo massimo livello standard.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Il fabbro reale osserva il tuo arsenale e annuisce con rispetto. Ciascuno dei tuoi oggetti è già al **livello 5**: non ha più nulla da offrirti, se non le sue congratulazioni.",
@@ -1273,8 +1268,6 @@
         "apartmentTitle": "{{pseudo}} si entra in casa",
         "apartmentIntroduction": "{emote:city.home.1} Aprite la porta di casa vostra. È un posto modesto, ma sembra di essere a casa: un letto accogliente vi aspetta e un corriere consegna regolarmente le vostre cose a casa vostra.",
         "homePlaceholder": "Scegliere un'azione",
-        "leaveHome": "Lasciare la propria casa",
-        "leaveApartment": "Lasciare la casa",
         "manageHome": "Andare dal notaio",
         "manageHomeDescriptionNew": "Andare dal notaio per acquistare una casa.",
         "manageHomeDescriptionUpgrade": "Andate dal notaio per migliorare la vostra casa.",
@@ -1331,14 +1324,12 @@
         "upgradeItemMaxLevelDescription": "Questo equipaggiamento non può più essere migliorato a casa. Visitate un fabbro per ottenere potenziamenti più avanzati!",
         "notEnoughMoney": "Non hai abbastanza soldi per questa transazione!",
         "refuseAndLeaveNotary": "Rifiutare e lasciare l'ufficio del notaio",
-        "leaveNotary": "Lasciare lo studio notarile",
         "featurePlaceholder": "Scegliete una caratteristica della vostra casa",
         "backToHome": "Torna a casa",
         "upgradeStation": {
           "menuLabel": "Banco di lavoro per attrezzature",
           "menuDescription": "Migliorare le armi e le armature",
           "buttonLabel": "Falsario",
-          "available": "{emote:city.homeUpgrades.upgradeEquipment} Il banco di lavoro dell'equipaggiamento consente di potenziare armi e armature.",
           "title": "{{pseudo}}banco da lavoro per attrezzature",
           "itemDetails": "{{itemDisplay}}\n\n**Miglioramento:** liv. {{currentLevel}} -> liv. {{nextLevel}}\n\n**Materiali necessari:**\n{{materials}}",
           "confirmUpgrade": "Migliorare",
@@ -1366,7 +1357,6 @@
           "menuLabel": "Scatola di immagazzinaggio",
           "menuDescription": "Conservate i vostri ricambi",
           "buttonLabel": "Aperto",
-          "available": "{emote:city.homeUpgrades.chest} Il forziere consente di conservare gli oggetti di riserva.",
           "title": "{{pseudo}}scatola di immagazzinaggio",
           "placeholder": "Scegliere una categoria",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} Il forziere contiene una serie di oggetti. Selezionate una categoria per visualizzarne il contenuto o aggiungere nuovi oggetti.",
@@ -1397,7 +1387,6 @@
           "menuLabel": "Giardino",
           "menuDescription": "{{ready}}/{{total}} piante pronte per il raccolto",
           "buttonLabel": "Giardinaggio",
-          "available": "{emote:city.homeUpgrades.garden} È possibile coltivare piante nel proprio giardino.",
           "title": "{{pseudo}}giardino",
           "placeholder": "Gestione del giardino",
           "description": "{emote:city.homeUpgrades.garden} Questo è lo stato del giardino:",
@@ -1444,7 +1433,6 @@
           "menuLabel": "Cucina",
           "menuDescription": "Fornace - Livello {{level}} ({{grade}})",
           "buttonLabel": "Cucina",
-          "available": "{emote:city.homeUpgrades.cooking} Si ha accesso a un fornello per preparare pozioni e cibo per animali.",
           "title": "{{pseudo}}cucina",
           "placeholder": "Gestione della stufa",
           "description_one": "{emote:city.homeUpgrades.cooking} Il vostro fornello ha **{{count}} slot di cottura**.\nAccendetelo per vedere le ricette disponibili.",
@@ -1557,7 +1545,6 @@
           "pantry": "Magazzino",
           "trainingGround": "Menagerie"
         },
-        "leaveDomain": "Lasciare il dominio",
         "notaryPurchaseDescription": "{Il notaio esamina attentamente i documenti della vostra gilda e annuisce soddisfatto. Vi informa che la città sta offrendo domini di gilda gratuiti per incoraggiare lo sviluppo della regione. Vi lascia il tempo di pensarci e attende la vostra decisione.",
         "notaryRelocateDescription": "{Il notaio esamina attentamente i registri della gilda e consulta le finanze della tesoreria. Dopo aver analizzato attentamente la vostra situazione, vi informa che spostare il dominio in questa città costerà **{{cost}} {emote:unitValues.money}** dalla tesoreria della gilda. Vi lascia il tempo di riflettere sulla vostra decisione.\n\nTesoreria attuale: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} Questa convalida installerà il dominio della gilda in questa città. L'installazione è gratuita per questa operazione.",
@@ -1645,8 +1632,7 @@
         "label": "Forniture della gilda",
         "description": "Acquistate cibo per gli animali domestici su **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, forniture da {{guildName}}",
-        "menuDescription": "{emote:city.guildDomain.shop} Un mercante ambulante vende cibo per animali domestici, pagato dalla tesoreria della gilda.\n\n{emote:unitValues.money} **Il tuo denaro** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Cassa della gilda** : {{treasury, number}} {emote:unitValues.money}",
-        "leaveShop": "Lasciare il commerciante"
+        "menuDescription": "{emote:city.guildDomain.shop} Un mercante ambulante vende cibo per animali domestici, pagato dalla tesoreria della gilda.\n\n{emote:unitValues.money} **Il tuo denaro** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Cassa della gilda** : {{treasury, number}} {emote:unitValues.money}"
       }
     },
     "tokenMerchantButton": "Acquistare gettoni",

@@ -941,7 +941,7 @@
         "visitDomain": "Visitar a propriedade",
         "seeGuildNotary": "Consultar o seu notário",
         "visitFoodShop": "Reabastecimento",
-        "backToCity": "Regresso à cidade"
+        "backToCity": "Voltar aos serviços"
       },
       "confirmation": {
         "title": "{{pseudo}}confirmação",
@@ -955,7 +955,6 @@
       "equipmentChangedTitle": "{{pseudo}}, o equipamento mudou!",
       "equipmentChangedDescription": "O equipamento selecionado já não é o mesmo neste local do inventário: foi movido desde que o menu foi aberto. Não foi gasto nada e o menu foi atualizado com o seu inventário atual.",
       "offerChanged": "Esta oferta já não é válida: a situação mudou desde a abertura do menu. Nada foi gasto.",
-      "exitInn": "Fora da floresta",
       "reactions": {
         "exit": {
           "label": "Sair da cidade",
@@ -966,8 +965,7 @@
           "description": "As refeições dão energia e os quartos recuperam vida."
         },
         "stay": {
-          "label": "Ficar na cidade",
-          "description": "Fique na cidade e tire partido dos serviços disponíveis."
+          "label": "Fechar o menu"
         },
         "enchanter": {
           "label": "Vai ver o encantador",
@@ -1146,7 +1144,6 @@
         "upgradeDescription": "Melhore as suas armas e armaduras para ganhar dinheiro e materiais.",
         "enchantmentTransferLabel": "Transferir um encantamento",
         "enchantmentTransferDescription": "Retire o encantamento de um equipamento para o aplicar noutro equipamento do mesmo tipo.",
-        "backToCity": "Sair da forja",
         "descriptionBoth": "{emote:city.services.blacksmith} O calor da forja envolve-te assim que entras na oficina. O ferreiro, um colosso com os braços marcados por anos de trabalho árduo, levanta os olhos da sua bigorna e cumprimenta-te com um aceno de cabeça. Ele pode reforçar o teu equipamento ou retirar um encantamento para o selar noutro equipamento.",
         "descriptionUpgradeOnly": "{emote:city.services.blacksmith} O calor da forja envolve-te assim que entras na oficina. O ferreiro, um colosso com os braços marcados por anos de trabalho árduo, examina o teu equipamento com um olhar experiente. Os seus serviços não são baratos, mas a qualidade do seu trabalho fala por si.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} O calor da forja envolve-te assim que entras na oficina. O ferreiro repara nos brilhos mágicos que emanam do teu equipamento encantado. Ele sabe como retirar um encantamento sem o destruir e, em seguida, selá-lo noutro equipamento do mesmo tipo.",
@@ -1187,7 +1184,6 @@
         "confirmDescription": "{emote:city.services.scrapDealer} Gorim, o Quebra-Ferro, coloca o equipamento na sua bancada. A desmontagem é definitiva: o equipamento será destruído e apenas os materiais indicados serão recuperados.\n\n{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Moedas recuperadas: **{{money, number}}**",
         "confirmRecycle": "Confirmar a desmontagem",
         "backToItems": "Voltar aos equipamentos",
-        "backToCity": "Sair da oficina",
         "recycleTitle": "{{pseudo}}, reciclagem bem-sucedida!",
         "recycleSuccess": "{emote:city.services.scrapDealer} Gorim, o Quebra-Ferro, desmonta o equipamento de forma metódica. Os materiais recuperados vão para a tua reserva e ele compra-te os restos por **{{money, number}}** {emote:unitValues.money}.\n\n{{materialLoot}}"
       },
@@ -1196,7 +1192,6 @@
         "menuDescription": "Forjar equipamento de nível 5.",
         "enterButton": "Aproximação ao ferreiro real",
         "title": "{{pseudo}}face ao ferreiro real",
-        "backToCity": "Regresso ao castelo",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} O ferreiro real mal te olha de cima a baixo, avalia o teu aspeto de nível {{playerLevel}} e volta ao seu trabalho. A sua arte está reservada apenas aos aventureiros que tenham atingido o **nível 100**: volte quando for digno da sua forja.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} O ferreiro real examina o vosso equipamento, levanta uma sobrancelha e volta a pousá-lo. Enquanto não lhe trouxerem uma peça que já esteja no **nível 4**, ele não tem nada a fazer por vocês: voltem depois de terem melhorado um equipamento até ao seu máximo normal.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} O ferreiro real observa o teu arsenal e acena com a cabeça em sinal de respeito. Cada uma das tuas peças já está no **nível 5**: ele já não tem mais nada para te oferecer, a não ser os seus parabéns.",
@@ -1273,8 +1268,6 @@
         "apartmentTitle": "{{pseudo}}entra em sua casa",
         "apartmentIntroduction": "{emote:city.home.1} Abre a porta da sua casa. É um local modesto, mas parece um lar: uma cama acolhedora espera-o e um estafeta entrega regularmente os seus pertences em sua casa.",
         "homePlaceholder": "Escolher uma ação",
-        "leaveHome": "Deixar a sua casa",
-        "leaveApartment": "Sair de casa",
         "manageHome": "Ir ver o notário",
         "manageHomeDescriptionNew": "Ir ao notário para comprar uma casa.",
         "manageHomeDescriptionUpgrade": "Dirija-se ao notário para melhorar a sua casa.",
@@ -1331,14 +1324,12 @@
         "upgradeItemMaxLevelDescription": "Este equipamento já não pode ser melhorado em casa. Visita um ferreiro para melhoramentos mais avançados!",
         "notEnoughMoney": "Não tem dinheiro suficiente para esta transação!",
         "refuseAndLeaveNotary": "Recusar e abandonar o cartório",
-        "leaveNotary": "Saída do cartório",
         "featurePlaceholder": "Escolha uma caraterística da sua casa",
         "backToHome": "Voltar para casa",
         "upgradeStation": {
           "menuLabel": "Bancada de trabalho do equipamento",
           "menuDescription": "Melhore as suas armas e armaduras",
           "buttonLabel": "Forjador",
-          "available": "{emote:city.homeUpgrades.upgradeEquipment} A tua bancada de equipamento permite-te melhorar as tuas armas e armaduras.",
           "title": "{{pseudo}}bancada de equipamento",
           "itemDetails": "{{itemDisplay}}\n\n**Melhoria:** nível {{currentLevel}} -> nível {{nextLevel}}\n\n**Materiais necessários:**\n{{materials}}",
           "confirmUpgrade": "Melhorar",
@@ -1366,7 +1357,6 @@
           "menuLabel": "Caixa de arrumação",
           "menuDescription": "Armazene as suas peças sobressalentes",
           "buttonLabel": "Aberto",
-          "available": "{emote:city.homeUpgrades.chest} O teu baú permite-te guardar objectos de reserva.",
           "title": "{{pseudo}}caixa de arrumação",
           "placeholder": "Selecionar uma categoria",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} O teu baú contém uma série de itens. Seleciona uma categoria para ver o seu conteúdo ou adicionar novos itens.",
@@ -1397,7 +1387,6 @@
           "menuLabel": "Jardim",
           "menuDescription": "{{ready}}/{{total}} plantas prontas a colher",
           "buttonLabel": "Jardinagem",
-          "available": "{emote:city.homeUpgrades.garden} Podes cultivar plantas no teu jardim.",
           "title": "{{pseudo}}jardim",
           "placeholder": "Gerir o seu jardim",
           "description": "{emote:city.homeUpgrades.garden} Este é o estado do seu jardim:",
@@ -1444,7 +1433,6 @@
           "menuLabel": "Cozinha",
           "menuDescription": "Forno - Nível {{level}} ({{grade}})",
           "buttonLabel": "Cozinhar",
-          "available": "{emote:city.homeUpgrades.cooking} Tens acesso a um fogão para preparar poções e comida para o teu animal de estimação.",
           "title": "{{pseudo}}cozinha",
           "placeholder": "Gerir o seu fogão",
           "description_one": "{emote:city.homeUpgrades.cooking} O seu fogão tem **{{count}} espaços de cozedura**.\nLiga-o para ver as receitas disponíveis.",
@@ -1557,7 +1545,6 @@
           "pantry": "Armazém",
           "trainingGround": "Menagerie"
         },
-        "leaveDomain": "Deixar o domínio",
         "notaryPurchaseDescription": "{O notário examina cuidadosamente os registos do teu grémio e acena com a cabeça com satisfação. Informa-te que a cidade está atualmente a oferecer domínios de grémio gratuitos para encorajar o desenvolvimento da região. Dá-te tempo para pensares no assunto e aguarda a tua decisão.",
         "notaryRelocateDescription": "{O notário examina cuidadosamente os registos do teu grémio e consulta as finanças do tesouro. Depois de analisar cuidadosamente a vossa situação, ele informa-vos que a mudança do domínio para esta cidade irá custar **{{cost}} {emote:unitValues.money}** à tesouraria do grémio. Ele dá-te tempo para considerares a tua decisão.\n\nTesouro atual: **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{Esta validação vai instalar o domínio da guilda nesta cidade. A instalação é gratuita para esta operação.",
@@ -1645,8 +1632,7 @@
         "label": "Fornecimentos para a guilda",
         "description": "Comprar comida para os animais de estimação em **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, fornecimentos de {{guildName}}",
-        "menuDescription": "{Um comerciante ambulante vende comida para animais de estimação, paga com o dinheiro do tesouro da tua guilda.\n\n{**O teu dinheiro**} **O teu dinheiro** : {{playerMoney, number}}\n{emote:cidade.domínioGuilda.loja} **Dinheiro da guilda** : {{treasury, number}} {emote:unitValues.money}",
-        "leaveShop": "Deixar o comerciante"
+        "menuDescription": "{Um comerciante ambulante vende comida para animais de estimação, paga com o dinheiro do tesouro da tua guilda.\n\n{**O teu dinheiro**} **O teu dinheiro** : {{playerMoney, number}}\n{emote:cidade.domínioGuilda.loja} **Dinheiro da guilda** : {{treasury, number}} {emote:unitValues.money}"
       }
     },
     "tokenMerchantButton": "Comprar fichas",

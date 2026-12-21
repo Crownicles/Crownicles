@@ -510,7 +510,7 @@ export async function shopCollector(context: PacketContext, packet: ReactionColl
 	 * replied (or deferred) to the interaction. We edit that same message in
 	 * place so the shop takes over the city message instead of spawning a new
 	 * one below it. This keeps the whole city visit on a single message and
-	 * lets "Retourner en ville" re-render the menu where the player is already
+	 * lets "Retour aux services" re-render the menu where the player is already
 	 * looking, instead of reviving the now-stale message above (#4337).
 	 */
 	let msg: Message | null;

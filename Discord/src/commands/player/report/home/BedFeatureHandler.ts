@@ -63,10 +63,6 @@ export class BedFeatureHandler implements HomeFeatureHandler {
 		};
 	}
 
-	public getDescriptionLines(ctx: HomeFeatureHandlerContext): string[] {
-		return [bedAvailability(ctx)];
-	}
-
 	public async handleFeatureSelection(
 		ctx: HomeFeatureHandlerContext,
 		componentInteraction: ComponentInteraction,

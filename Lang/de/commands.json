@@ -941,7 +941,7 @@
         "visitDomain": "Besuchen Sie die Domain",
         "seeGuildNotary": "Den Notar konsultieren",
         "visitFoodShop": "Betanken",
-        "backToCity": "Zurück in die Stadt"
+        "backToCity": "Zurück zu den Diensten"
       },
       "confirmation": {
         "title": "{{pseudo}}Bestätigung",
@@ -955,7 +955,6 @@
       "equipmentChangedTitle": "{{pseudo}}, die Ausrüstung hat sich geändert!",
       "equipmentChangedDescription": "Die ausgewählte Ausrüstung ist an dieser Stelle im Inventar nicht mehr dieselbe: Sie wurde seit dem Öffnen des Menüs verschoben. Es wurden keine Gegenstände ausgegeben, und das Menü wurde mit deinem aktuellen Inventar aktualisiert.",
       "offerChanged": "Dieses Angebot ist nicht mehr gültig: Die Lage hat sich seit dem Öffnen des Menüs geändert. Es wurde nichts ausgegeben.",
-      "exitInn": "Aus der Herberge herauskommen",
       "reactions": {
         "exit": {
           "label": "Aus der Stadt hinausgehen",
@@ -966,8 +965,7 @@
           "description": "Mahlzeiten geben Energie, Zimmer heilen."
         },
         "stay": {
-          "label": "In der Stadt bleiben",
-          "description": "Bleiben Sie in der Stadt und nutzen Sie die verfügbaren Dienstleistungen."
+          "label": "Menü schließen"
         },
         "enchanter": {
           "label": "Zum Zauberer gehen",
@@ -1146,7 +1144,6 @@
         "upgradeDescription": "Verbessern Sie Ihre Waffen und Rüstungen gegen Geld und Materialien.",
         "enchantmentTransferLabel": "Eine Verzauberung übertragen",
         "enchantmentTransferDescription": "Entferne den Zauber von einem Ausrüstungsgegenstand, um ihn auf einen anderen Ausrüstungsgegenstand desselben Typs zu übertragen.",
-        "backToCity": "Die Schmiede verlassen",
         "descriptionBoth": "{emote:city.services.blacksmith} Die Hitze des Feuers umhüllt euch, als ihr die Schmiede betretet. Der Schmied, ein Hüne, dessen Arme von jahrelanger Arbeit gezeichnet sind, blickt von seinem Amboss auf und grüßt dich mit einem Nicken. Er kann deine Ausrüstung verstärken oder einen Zauber entfernen, um ihn auf ein anderes Ausrüstungsteil zu übertragen.",
         "descriptionUpgradeOnly": "{emote:city.services.blacksmith} Die Hitze des Feuers umhüllt euch, als ihr die Schmiede betretet. Der Schmied, ein Hüne, dessen Arme von jahrelanger Arbeit gezeichnet sind, begutachtet deine Ausrüstung mit fachkundigem Blick. Seine Dienste sind nicht billig, aber die Qualität seiner Arbeit spricht für sich.",
         "descriptionEnchantmentTransferOnly": "{emote:city.services.blacksmith} Die Hitze des Feuers umhüllt euch, als ihr die Schmiede betretet. Der Schmied bemerkt das magische Leuchten, das von deiner verzauberten Ausrüstung ausgeht. Er versteht es, einen Zauber zu entfernen, ohne ihn zu zerstören, und ihn dann auf ein anderes Ausrüstungsteil derselben Art zu übertragen.",
@@ -1187,7 +1184,6 @@
         "confirmDescription": "{emote:city.services.scrapDealer} Gorim der Eisenbrecher legt die Ausrüstung auf seine Werkbank. Die Demontage ist endgültig: Die Ausrüstung wird zerstört und nur die aufgeführten Materialien werden wiedergewonnen.\n\n{{itemDisplay}}\n\n{{materials}}\n{emote:unitValues.money} Wiedergewonnene Münzen: **{{money, number}}**",
         "confirmRecycle": "Demontage bestätigen",
         "backToItems": "Zurück zur Ausrüstung",
-        "backToCity": "Die Werkstatt verlassen",
         "recycleTitle": "{{pseudo}}, Recycling gelungen!",
         "recycleSuccess": "{emote:city.services.scrapDealer} Gorim der Schrottzerstörer zerlegt die Ausrüstung methodisch. Die gewonnenen Materialien werden deinem Vorrat hinzugefügt, und er kauft dir die Reststücke für **{{money, number}}** {emote:unitValues.money} ab.\n\n{{materialLoot}}"
       },
@@ -1196,7 +1192,6 @@
         "menuDescription": "Ausrüstung der Stufe 5 schmieden.",
         "enterButton": "Sich dem königlichen Schmied nähern",
         "title": "{{pseudo}}und dem königlichen Schmied gegenüber",
-        "backToCity": "Zurück zum Schloss",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Der königliche Schmied wirft dir kaum einen Blick zu, schätzt dein Aussehen auf Stufe {{playerLevel}} ein und kehrt dann zu seiner Arbeit zurück. Seine Kunst ist ausschließlich Abenteurern vorbehalten, die **Stufe 100** erreicht haben: Kommt wieder, wenn ihr seiner Schmiede würdig seid.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Der königliche Schmied wägt eure Ausrüstung ab, zieht eine Augenbraue hoch und legt sie wieder hin. Solange ihr ihm kein Teil bringt, das bereits **Stufe 4** erreicht hat, kann er nichts für euch tun: Kommt wieder, nachdem ihr ein Ausrüstungsteil auf sein klassisches Maximum verbessert habt.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Der königliche Schmied betrachtet eure Waffenausrüstung und nickt voller Respekt. Jedes eurer Waffenstücke hat bereits **Stufe 5** erreicht: Er kann euch nichts mehr bieten, außer seinen Glückwünschen.",
@@ -1273,8 +1268,6 @@
         "apartmentTitle": "{{pseudo}}Sie betreten Ihr Haus",
         "apartmentIntroduction": "{emote:city.home.1} Sie öffnen die Tür zu Ihrem Zuhause. Es ist ein gemütliches Bett und ein Kurier bringt regelmäßig Ihre Sachen von zu Hause aus.",
         "homePlaceholder": "Wählen Sie eine Aktion",
-        "leaveHome": "Ihr Haus verlassen",
-        "leaveApartment": "Die Unterkunft verlassen",
         "manageHome": "Zum Notar gehen",
         "manageHomeDescriptionNew": "Gehen Sie zum Notar, um ein Haus zu kaufen.",
         "manageHomeDescriptionUpgrade": "Gehen Sie zum Notar, um Ihr Haus zu verbessern.",
@@ -1331,14 +1324,12 @@
         "upgradeItemMaxLevelDescription": "Diese Ausrüstung kann zu Hause nicht mehr verbessert werden. Besuchen Sie einen Schmied für fortschrittlichere Verbesserungen!",
         "notEnoughMoney": "Sie haben nicht genug Geld für diese Transaktion!",
         "refuseAndLeaveNotary": "Ablehnen und das Büro des Notars verlassen",
-        "leaveNotary": "Das Büro des Notars verlassen",
         "featurePlaceholder": "Wählen Sie eine Funktionalität Ihres Hauses",
         "backToHome": "Rückkehr nach Hause",
         "upgradeStation": {
           "menuLabel": "Werkbank für Ausrüstung",
           "menuDescription": "Verbessern Sie Ihre Waffen und Rüstungen",
           "buttonLabel": "Schmieden",
-          "available": "{emote:city.homeUpgrades.upgradeEquipment} An deiner Ausrüstungswerkbank kannst du deine Waffen und Rüstungen verbessern.",
           "title": "{{pseudo}}, Ausrüstungsgegenstände",
           "itemDetails": "{{itemDisplay}}\n\n**Verbesserung:** Stufe {{currentLevel}} -> Stufe {{nextLevel}}\n\n**Benötigte Materialien:**\n{{materials}}",
           "confirmUpgrade": "Verbessern",
@@ -1366,7 +1357,6 @@
           "menuLabel": "Aufbewahrungskiste",
           "menuDescription": "Bewahren Sie Ihre Ersatzteile auf",
           "buttonLabel": "Öffnen",
-          "available": "{emote:city.homeUpgrades.chest} In Ihrem Kofferraum können Sie Ersatzgegenstände aufbewahren.",
           "title": "{{pseudo}}Aufbewahrungsbox",
           "placeholder": "Wählen Sie eine Kategorie",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} Ihre Truhe enthält einige Gegenstände. Wählen Sie eine Kategorie, um ihren Inhalt anzusehen oder neue Gegenstände darin zu verstauen.",
@@ -1397,7 +1387,6 @@
           "menuLabel": "Garten",
           "menuDescription": "{{ready}}/{{total}} Pflanzen, die bereit sind, geerntet zu werden",
           "buttonLabel": "Gartenarbeit",
-          "available": "{emote:city.homeUpgrades.garden} In Ihrem Garten können Sie Pflanzen anbauen.",
           "title": "{{pseudo}}Garten",
           "placeholder": "Ihren Garten verwalten",
           "description": "{emote:city.homeUpgrades.garden} Hier ist der Zustand Ihres Gartens :",
@@ -1444,7 +1433,6 @@
           "menuLabel": "Küche",
           "menuDescription": "Herd - Ebene {{level}} ({{grade}})",
           "buttonLabel": "Kochen",
-          "available": "{emote:city.homeUpgrades.cooking} Sie haben Zugang zu einem Herd, auf dem Sie Tränke und Nahrung für Begleiter zubereiten können.",
           "title": "{{pseudo}}, Küche",
           "placeholder": "Ihren Herd verwalten",
           "description_one": "{emote:city.homeUpgrades.cooking} Ihr Herd verfügt über **{{count}} Platz** zum Kochen.\nSchalten Sie ihn ein, um die verfügbaren Rezepte zu sehen.",
@@ -1557,7 +1545,6 @@
           "pantry": "Lager",
           "trainingGround": "Menagerie"
         },
-        "leaveDomain": "Domain verlassen",
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} Der Notar schaut sich die Aufzeichnungen Ihrer Gilde genau an und nickt zufrieden. Er informiert Sie darüber, dass die Stadt derzeit die kostenlose Einrichtung von Gildendomänen anbietet, um die Entwicklung der Region zu fördern. Er lässt Ihnen Zeit zum Nachdenken und wartet auf Ihre Entscheidung.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} Der Notar sieht sich die Aufzeichnungen Ihrer Gilde genau an und konsultiert die Finanzen der Schatzkammer. Nachdem er Ihre Situation gewissenhaft analysiert hat, teilt er Ihnen mit, dass der Umzug der Domäne in diese Stadt **{{cost}} {emote:unitValues.money}** aus der Gildenkasse kosten wird. Er gibt Ihnen Zeit, Ihre Entscheidung zu überdenken.\n\nAktuelle Gildenkasse : **{{treasury}} {emote:unitValues.money}**",
         "notaryConfirmPurchaseDescription": "{emote:collectors.warning} Diese Bestätigung wird die Gildendomäne in dieser Stadt installieren. Die Installation ist für diesen Vorgang kostenlos.",
@@ -1645,8 +1632,7 @@
         "label": "Versorgung der Gilde",
         "description": "Kaufen Sie Nahrung für die Vertrauten von **{{guildName}}**.",
         "menuTitle": "{{pseudo}}Betankung von {{guildName}}",
-        "menuDescription": "{emote:city.guildDomain.shop} Ein reisender Händler bietet Futter für Pets an, das aus der Kasse Ihrer Gilde bezahlt wird.\n\n{emote:unitValues.money} **Ihr Geld**: {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Gildenkasse**: {{treasury, number}} {emote:unitValues.money}",
-        "leaveShop": "Den Händler verlassen"
+        "menuDescription": "{emote:city.guildDomain.shop} Ein reisender Händler bietet Futter für Pets an, das aus der Kasse Ihrer Gilde bezahlt wird.\n\n{emote:unitValues.money} **Ihr Geld**: {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Gildenkasse**: {{treasury, number}} {emote:unitValues.money}"
       }
     },
     "tokenMerchantButton": "Chips kaufen",

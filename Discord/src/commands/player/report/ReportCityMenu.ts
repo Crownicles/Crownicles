@@ -142,13 +142,13 @@ export function addCitySection(params: AddCitySectionParams): void {
 }
 
 /**
- * Create a "stay in city" button for use in sub-menu action rows
+ * Close the report without leaving town
  */
 export function createStayInCityButton(lng: Language): ButtonBuilder {
 	return new ButtonBuilder()
 		.setCustomId(ReportCityMenuIds.STAY_IN_CITY)
 		.setLabel(i18n.t("commands:report.city.reactions.stay.label", { lng }))
-		.setEmoji(CrowniclesIcons.city.stay)
+		.setEmoji(CrowniclesIcons.collectors.refuse)
 		.setStyle(ReportCityButtonStyles.STAY);
 }
 

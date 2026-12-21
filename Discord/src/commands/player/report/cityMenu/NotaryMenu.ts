@@ -1,5 +1,5 @@
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder, Message,
+	ButtonStyle, ContainerBuilder, Message,
 	SeparatorBuilder,
 	SeparatorSpacingSize,
 	TextDisplayBuilder
@@ -31,9 +31,9 @@ import { DiscordCollectorUtils } from "../../../../utils/DiscordCollectorUtils";
 import {
 	addCitySection,
 	createCityCollector,
-	createStayInCityButton,
 	handleStayInCityInteraction
 } from "../ReportCityMenu";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import {
 	ReportCityMenuIds, buildApartmentClaimRentId, parseApartmentClaimRentId
 } from "../ReportCityMenuConstants";
@@ -433,20 +433,6 @@ function addApartmentNotarySection(container: ContainerBuilder, apartmentData: A
 	}
 }
 
-function addNotaryNavigation(container: ContainerBuilder, lng: Language): void {
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(
-		new ActionRowBuilder<ButtonBuilder>().addComponents(
-			new ButtonBuilder()
-				.setCustomId(ReportCityMenuIds.BACK_TO_CITY)
-				.setLabel(i18n.t("commands:report.city.homes.leaveNotary", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ButtonStyle.Secondary),
-			createStayInCityButton(lng)
-		)
-	);
-}
-
 const NOTARY_CONFIRMATION_ACTIONS = new Set<string>([
 	ReportCityMenuIds.BUY_HOME,
 	ReportCityMenuIds.UPGRADE_HOME,
@@ -717,7 +703,7 @@ export function getManageHomeMenu(params: CityMenuParams): CrowniclesNestedMenu 
 	addApartmentNotarySection(container, purchaseRefusal
 		? { ownedApartments: cityData.apartmentNotary.ownedApartments }
 		: cityData.apartmentNotary, lng);
-	addNotaryNavigation(container, lng);
+	addCityServicesNavigation(container, lng);
 
 	return {
 		containers: [container],

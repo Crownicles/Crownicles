@@ -357,8 +357,29 @@ describe("city main menu", () => {
 		};
 		checkMenu();
 		await click(interaction, ReportCityMenuIds.HEAL_MENU);
+		expect(componentsOf(lastMessage(interaction)).filter(button => button.custom_id === ReportCityMenuIds.BACK_TO_CITY
+			|| button.custom_id === ReportCityMenuIds.STAY_IN_CITY)).toMatchObject([
+			{ label: "Retour aux services", style: ButtonStyle.Primary },
+			{ label: "Fermer le menu", style: ButtonStyle.Secondary }
+		]);
 		await click(interaction, ReportCityMenuIds.BACK_TO_CITY);
+		expect(sentPackets(ReactionCollectorReactPacket)).toHaveLength(0);
 		checkMenu();
+	});
+
+	it("keeps the home introduction but presents each feature only next to its button", async () => {
+		const data = cityData({
+			home: { owned: { level: 1, features: HomeLevel.LEVEL_1.features, cooking: { level: 0 } } }
+		});
+		const interaction = await openCity(data);
+		await click(interaction, HomeMenuIds.HOME_MENU);
+		const text = renderedText(lastMessage(interaction));
+		expect(text).toContain("Vous entrez dans votre maison");
+		expect(text.match(/gratuitement/g)).toHaveLength(1);
+		expect(text.match(/objets de rechange/g)).toHaveLength(1);
+		expect(text).toContain("Améliorez vos armes et armures");
+		await click(interaction, ReportCityMenuIds.STAY_IN_CITY);
+		expect(sentReactionTypes(new ReactionCollectorCity(data))).toEqual(["ReactionCollectorRefuseReaction"]);
 	});
 
 	it("releases the exact city collector without leaving town when Discord could not display it", async () => {

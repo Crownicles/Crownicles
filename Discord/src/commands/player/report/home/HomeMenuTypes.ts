@@ -71,11 +71,6 @@ export interface HomeFeatureHandler {
 	getMenuOption(ctx: HomeFeatureHandlerContext): HomeFeatureMenuOption | null;
 
 	/**
-	 * Get description lines to show in the main home menu
-	 */
-	getDescriptionLines(ctx: HomeFeatureHandlerContext): string[];
-
-	/**
 	 * Handle when the user selects this feature from the main menu.
 	 * This should typically open a sub-menu with detailed options.
 	 */
