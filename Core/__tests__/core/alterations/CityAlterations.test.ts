@@ -7,7 +7,7 @@ import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants";
 import { REMEDY_SOURCES } from "../../../../Lib/src/constants/AffectionSheetConstants";
 import { CityDataController } from "../../../src/data/City";
-import { buildCityRestData } from "../../../src/core/report/ReportCityInnService";
+import { buildCityRestData } from "../../../src/core/report/ReportCityServiceAvailability";
 import {
 	AFFECTION_BLOCKING_FLAGS, BLOCKABLE_ACTIONS
 } from "../../../../Lib/src/constants/AlterationBlockingConstants";

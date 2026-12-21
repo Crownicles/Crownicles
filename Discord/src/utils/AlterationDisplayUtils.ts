@@ -220,6 +220,11 @@ function isLocalRemedyReady(remedy: RemedyAvailability, now: number): boolean {
 	return LOCAL_REMEDIES.has(remedy.source) && (remedy.availableAt === undefined || remedy.availableAt <= now);
 }
 
+export function isInnRemedyReady(remedy: RemedyAvailability): boolean {
+	const atInn = remedy.source === REMEDY_SOURCES.CITY_INN || remedy.source === REMEDY_SOURCES.HOME_OR_INN;
+	return atInn && isLocalRemedyReady(remedy, Date.now());
+}
+
 /**
  * One remedy of a sheet and where to find it, with the time before it can be taken again
  */

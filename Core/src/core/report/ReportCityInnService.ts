@@ -6,7 +6,6 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	ReactionCollectorCityData,
 	ReactionCollectorInnMealReaction,
 	ReactionCollectorInnRoomReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
@@ -23,63 +22,6 @@ import { MissionsController } from "../missions/MissionsController";
 import { cureAffectionUnderLock } from "../alterations/PlayerAlterations";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 import { catchUpSleepOrRefuseBedUnderLock } from "./ReportCatchUpSleepService";
-import { getCatchUpSleepMinutes } from "../alterations/ActivityExits";
-import { applyAffectionToHealthChange } from "../alterations/AffectionHealth";
-import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
-import { City } from "../../data/City";
-
-type CityRestData = Pick<ReactionCollectorCityData, "inns" | "nextBedAvailableAt" | "nextMealAvailableAt" | "homeBedHealthGain" | "catchUpSleepMinutes">;
-type CityLodging = {
-	home: ReactionCollectorCityData["home"];
-	weaponEnchantmentId: string | null;
-};
-
-function bedHealingPreview(player: Player, weaponEnchantmentId: string | null, date: Date): (amount: number) => number {
-	const current = player.getAffection(date);
-	const cured = current?.isCuredBy(ALTERATION_REMEDIES.BED);
-	const remaining = current?.partialCureOf(ALTERATION_REMEDIES.BED);
-
-	// Both beds cure before healing. A partial cure also clears inherited effects.
-	const afterCure = remaining
-		? {
-			id: remaining.id, effects: remaining.effects
-		}
-		: null;
-	const affection = cured ? afterCure : player.getAffectionOfHealthChange(weaponEnchantmentId);
-	const health = player.getHealth();
-	const maxHealth = player.getMaxHealth();
-	return amount => Math.min(maxHealth - health, applyAffectionToHealthChange({
-		amount, health, maxHealth, affection, reason: NumberChangeReason.INN_ROOM
-	}).amount);
-}
-
-export function buildCityRestData(player: Player, city: City, lodging: CityLodging, date: Date): CityRestData {
-	const catchUpSleepMinutes = getCatchUpSleepMinutes(player, date);
-	const nextBed = getNextBedAvailableAt(player.lastBedUsedAt, date);
-	const nextMeal = player.lastMealAt && player.nextMealAvailableAt();
-	const gain = bedHealingPreview(player, lodging.weaponEnchantmentId, date);
-	const owned = lodging.home.owned;
-	return {
-		...catchUpSleepMinutes ? { catchUpSleepMinutes } : {},
-		...nextBed && !catchUpSleepMinutes ? { nextBedAvailableAt: asMilliseconds(nextBed) } : {},
-		...nextMeal && nextMeal > date.valueOf() ? { nextMealAvailableAt: asMilliseconds(nextMeal) } : {},
-		...owned ? { homeBedHealthGain: gain(owned.features.bedHealthRegeneration) } : {},
-		inns: city.inns.map(inn => ({
-			innId: inn.id,
-			meals: city.getTodayInnMeals(inn, date).map(meal => ({
-				mealId: meal.id,
-				price: meal.price,
-				energy: meal.energy
-			})),
-			rooms: inn.rooms.map(room => ({
-				roomId: room.id,
-				price: room.price,
-				health: room.health,
-				healthGain: gain(room.health)
-			}))
-		}))
-	};
-}
 
 /**
  * Handle inn meal reaction — player eats a meal at an inn

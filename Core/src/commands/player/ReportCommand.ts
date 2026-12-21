@@ -90,8 +90,9 @@ import { openTokenMerchant } from "../../core/report/ReportTokenMerchantService"
 import {
 	handleSetOff, handleWakeUp
 } from "../../core/report/ReportActivityExitService";
-import { buildCityRestData } from "../../core/report/ReportCityInnService";
-import { getAvailableCityServices } from "../../core/report/ReportCityServiceAvailability";
+import {
+	buildCityRestData, getAvailableCityServices
+} from "../../core/report/ReportCityServiceAvailability";
 import { USE_TOKENS_VALIDATION_REASONS } from "../../core/report/ReportValidationConstants";
 import {
 	cureAffectionUnderLock, endFinishedAlterationsUnderLock, runUnderAlterationsLock

@@ -56,6 +56,7 @@ function packetOf(data: Partial<ReactionCollectorCityData>, reactions: string[] 
 		data: {
 			data: {
 				home: {},
+				health: { current: 75, max: 75 },
 				apartmentNotary: { ownedApartments: [] },
 				...data
 			} as unknown as ReactionCollectorCityData
