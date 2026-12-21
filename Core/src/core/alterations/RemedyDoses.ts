@@ -19,17 +19,19 @@ export async function takeDosesUnderLock(player: Locked<Player>, held: HeldRemed
 		return false;
 	}
 	if (held.secondSlot === undefined) {
-		return InventorySlots.removePotionIfHeld(player.id, held.slot, held.potion.id);
+		return await InventorySlots.removePotionIfHeld(player.id, held.slot, held.potion.id);
 	}
 	if (!affection.canFinishWithSecondDose(held.potion.remedy)) {
 		return false;
 	}
+	return await takeBothDosesUnderLock(player, held.potion, [held.slot, held.secondSlot]);
+}
 
+async function takeBothDosesUnderLock(player: Locked<Player>, potion: RemedyPotion, slots: [number, number]): Promise<boolean> {
 	// Lock both doses before removing either: the displayed offer may have gone stale.
-	const slots = [held.slot, held.secondSlot];
 	const heldSlots = await InventorySlot.findAll({
 		where: {
-			playerId: player.id, itemCategory: ItemCategory.POTION, itemId: held.potion.id, slot: slots
+			playerId: player.id, itemCategory: ItemCategory.POTION, itemId: potion.id, slot: slots
 		},
 		lock: true
 	});
@@ -37,7 +39,7 @@ export async function takeDosesUnderLock(player: Locked<Player>, held: HeldRemed
 		return false;
 	}
 	for (const slot of slots) {
-		if (!await InventorySlots.removePotionIfHeld(player.id, slot, held.potion.id)) {
+		if (!await InventorySlots.removePotionIfHeld(player.id, slot, potion.id)) {
 			throw new Error("A locked remedy slot changed during a two-dose treatment");
 		}
 	}

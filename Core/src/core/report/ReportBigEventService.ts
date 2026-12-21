@@ -344,20 +344,22 @@ async function endEventWithoutFightUnderLock(
 
 class UnavailableOutcomeError extends Error {}
 
-async function validateOutcomeUnderLock(player: Locked<Player>, outcome: BigEventOutcomeContext): Promise<void> {
-	const {
-		possibility, randomOutcome, pet, traces
-	} = outcome;
-	const [id, selected] = randomOutcome;
-	const petAvailable = pet !== null && player.petId === pet.id;
-	if (selected.petLove && !petAvailable) {
+function validateOutcomePet(player: Player, pet: Locked<PetEntity> | null): void {
+	if (!pet || player.petId !== pet.id) {
 		throw new UnavailableOutcomeError("the selected pet is no longer available");
 	}
-	const [, choice] = possibility;
+}
+
+async function validateOutcomeUnderLock(player: Locked<Player>, outcome: BigEventOutcomeContext): Promise<void> {
+	const [id, selected] = outcome.randomOutcome;
+	if (selected.petLove) {
+		validateOutcomePet(player, outcome.pet);
+	}
+	const [, choice] = outcome.possibility;
 	if (choice.condition && !await verifyPossibilityCondition(choice.condition, player)) {
 		throw new UnavailableOutcomeError("the selected possibility is no longer available");
 	}
-	const eligible = await getPickableOutcomes({ [id]: selected }, player, traces);
+	const eligible = await getPickableOutcomes({ [id]: selected }, player, outcome.traces);
 	if (!eligible.length) {
 		throw new UnavailableOutcomeError("the selected outcome is no longer available");
 	}

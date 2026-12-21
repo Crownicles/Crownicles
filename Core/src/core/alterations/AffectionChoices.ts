@@ -50,8 +50,11 @@ export async function getChoiceEffects(player: Player, offered: PossibilityOutco
 /** A random choice only replaces an actual answer, never the timeout outcome. */
 export function drawPossibility(player: Player, choice: EventChoice): DrawnPossibility {
 	const affection = player.getAffection();
+	if (!choice.answered || !affection) {
+		return { possibility: choice.possibility };
+	}
 	const chance = player.getAffectionEffects()?.randomBigEventChoiceChance;
-	if (!affection || chance === undefined || !choice.answered) {
+	if (chance === undefined) {
 		return { possibility: choice.possibility };
 	}
 	const others = choice.possibilities.filter(possibility => possibility[0] !== choice.possibility[0]);

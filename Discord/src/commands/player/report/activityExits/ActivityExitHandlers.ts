@@ -18,15 +18,17 @@ import {
 import { sendWithRemedies } from "../../../../utils/AffectionDetails";
 import { Language } from "../../../../../../Lib/src/Language";
 
-type ActivityExitMessage = Pick<CommandReportWakeUpRes, "affection" | "affectionNotice" | "recovery"> & {
-	titleKey: string;
-	description: (lng: Language) => string;
-};
+type ActivityExit = CommandReportWakeUpRes | CommandReportSetOffRes;
 
-function formatExitDescription(exit: ActivityExitMessage, lng: Language): string {
+function formatExitDescription(exit: ActivityExit, lng: Language): string {
+	const description = "healthLost" in exit
+		? i18n.t("commands:report.setOffDescription", {
+			lng, health: exit.healthLost
+		})
+		: i18n.t("commands:report.wakeUpDescription", { lng });
 	return StringUtils.joinParagraphs([
-		exit.description(lng),
-		exit.recovery && formatSleepRecovery(exit.recovery, lng),
+		description,
+		"recovery" in exit && exit.recovery ? formatSleepRecovery(exit.recovery, lng) : null,
 		exit.affectionNotice ? formatAffectionNotice(exit.affectionNotice, lng) : formatAffectionLasting(exit.affection, lng)
 	]);
 }
@@ -34,15 +36,15 @@ function formatExitDescription(exit: ActivityExitMessage, lng: Language): string
 /**
  * Tell the player left their activity, and the affection it left them with
  */
-async function sendActivityExit(context: PacketContext, exit: ActivityExitMessage): Promise<void> {
-	const interactionId = context.discord?.interaction;
-	const interaction = interactionId ? DiscordCache.getInteraction(interactionId) : null;
+export async function handleActivityExit(exit: ActivityExit, context: PacketContext): Promise<void> {
+	const interaction = context.discord ? DiscordCache.getInteraction(context.discord.interaction) : null;
 	if (!interaction) {
 		return;
 	}
 	const lng = interaction.userLanguage;
+	const titleKey = "healthLost" in exit ? "commands:report.setOffTitle" : "commands:report.wakeUpTitle";
 	const embed = new CrowniclesEmbed()
-		.formatAuthor(i18n.t(exit.titleKey, {
+		.formatAuthor(i18n.t(titleKey, {
 			lng,
 			pseudo: escapeUsername(interaction.user.displayName)
 		}), interaction.user)
@@ -52,27 +54,8 @@ async function sendActivityExit(context: PacketContext, exit: ActivityExitMessag
 		options => click ? click.editReply(options) : interaction.followUp(options));
 }
 
-export async function handleWakeUp(packet: CommandReportWakeUpRes, context: PacketContext): Promise<void> {
-	await sendActivityExit(context, {
-		titleKey: "commands:report.wakeUpTitle",
-		description: lng => i18n.t("commands:report.wakeUpDescription", { lng }),
-		...packet
-	});
-}
-
 export async function handleWakeUpRefused(context: PacketContext): Promise<void> {
 	await handleClassicError(context, "commands:report.wakeUpRefused");
-}
-
-export async function handleSetOff(packet: CommandReportSetOffRes, context: PacketContext): Promise<void> {
-	await sendActivityExit(context, {
-		titleKey: "commands:report.setOffTitle",
-		description: lng => i18n.t("commands:report.setOffDescription", {
-			lng,
-			health: packet.healthLost
-		}),
-		...packet
-	});
 }
 
 export async function handleSetOffRefused(packet: CommandReportSetOffRefusedRes, context: PacketContext): Promise<void> {

@@ -78,6 +78,7 @@ export default {
 		"src/core/utils/ApothecaryShopItems.ts",
 		"src/core/utils/BedUtils.ts",
 		"src/core/utils/ItemUtils.ts",
+		"src/core/utils/ShopPayment.ts",
 		"src/core/utils/ShopUtils.ts",
 		"src/core/utils/TannerShopItems.ts",
 		"src/data/Potion.ts",

@@ -193,8 +193,8 @@ export abstract class MissionsController {
 		}
 		const missionId = campaign.missionId;
 		const count = await MissionsController.getMissionInterface(missionId).initialNumberDone(player, campaign.missionVariant);
-		const update = {
-			missionId, count, set: true
+		const update: ResolvedMissionInformations = {
+			missionId, count, set: true, params: {}
 		};
 		if (Array.isArray(target)) {
 			await bufferUntilCommit(target, async packets => {

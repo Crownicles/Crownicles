@@ -34,10 +34,10 @@ import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { runUnderAlterationsLock } from "../../core/alterations/PlayerAlterations";
 import { drinkRemedyUnderLock } from "../../core/alterations/CookedRemedies";
-import { buildPotionDisplayPacket } from "./InventoryPotionUtils";
+import {
+	buildDrinkChoices, DrinkChoice
+} from "./InventoryPotionUtils";
 import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
-import { Effect } from "../../../../Lib/src/types/Effect";
-import { SupportItemDetails } from "../../../../Lib/src/types/SupportItemDetails";
 
 /**
  * A time potion moves the travel on: not in a city, and not during an activity it cannot shorten (no drinking while
@@ -55,64 +55,6 @@ async function getDrinkablePotions(player: Player): Promise<InventorySlot[]> {
 			&& !potion.isFightPotion()
 			&& (potion.nature !== ItemNature.TIME_SPEEDUP || canDrinkTimePotion(player));
 	});
-}
-
-type DrinkChoice = {
-	potionSlot: InventorySlot;
-	secondSlot?: number;
-	reaction: ReactionCollectorDrinkReaction;
-};
-
-function buildTreatmentChoices(potionSlot: InventorySlot, potion: SupportItemDetails, slots: InventorySlot[], affection: Effect | null): DrinkChoice[] {
-	if (!potion.remedy || !affection?.isCuredBy(potion.remedy)) {
-		return [];
-	}
-	const remaining = affection.partialCureOf(potion.remedy);
-	const affectionId = affection.id;
-	const choices: DrinkChoice[] = [
-		{
-			potionSlot,
-			reaction: {
-				potion,
-				cure: {
-					affectionId, doses: 1, ...remaining ? { remainingAffectionId: remaining.id } : {}
-				}
-			}
-		}
-	];
-	const second = slots.find(slot => slot.itemId === potion.id && slot.slot !== potionSlot.slot);
-	if (second && affection.canFinishWithSecondDose(potion.remedy)) {
-		choices.push({
-			potionSlot,
-			secondSlot: second.slot,
-			reaction: {
-				potion,
-				cure: {
-					affectionId, doses: 2
-				}
-			}
-		});
-	}
-	return choices;
-}
-
-function buildDrinkChoices(slots: InventorySlot[], affection: Effect | null): DrinkChoice[] {
-	const treatments: DrinkChoice[] = [];
-	const ordinary: DrinkChoice[] = [];
-	const offered = new Set<number>();
-	for (const potionSlot of slots) {
-		const potion = buildPotionDisplayPacket(potionSlot);
-		if (!potion.remedy) {
-			ordinary.push({
-				potionSlot, reaction: { potion }
-			});
-		}
-		else if (!offered.has(potion.id)) {
-			offered.add(potion.id);
-			treatments.push(...buildTreatmentChoices(potionSlot, potion, slots, affection));
-		}
-	}
-	return [...treatments, ...ordinary];
 }
 
 async function drinkPotionOfSlot(response: CrowniclesPacket[], player: Player, choice: DrinkChoice): Promise<void> {

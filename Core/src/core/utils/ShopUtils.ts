@@ -3,7 +3,6 @@ import {
 	BuyCallbackResult,
 	CommandShopClosed,
 	CommandShopGenericPurchase,
-	CommandShopNotEnoughCurrency,
 	ReactionCollectorShop,
 	ReactionCollectorShopCloseReaction,
 	ReactionCollectorShopItemReaction,
@@ -18,15 +17,15 @@ import {
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { BlockingUtils } from "./BlockingUtils";
 import Player from "../database/game/models/Player";
-import {
-	NumberChangeReason, ShopItemType
-} from "../../../../Lib/src/constants/LogsConstants";
+import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
 import { ShopCurrency } from "../../../../Lib/src/constants/ShopConstants";
 import { isApothecaryRemedy } from "../../../../Lib/src/utils/ApothecaryUtils";
 import { scheduleAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
-import PlayerMissionsInfo, { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
-import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
+import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
+import {
+	canAfford, chargePurchase
+} from "./ShopPayment";
 
 /**
  * Callback fired when a shop collector is closed by the player or expires
@@ -85,7 +84,7 @@ export abstract class ShopUtils {
 				return;
 			}
 			const reactionInstance = reaction.reaction.data as ReactionCollectorShopItemReaction;
-			if (!isApothecaryRemedy(reactionInstance.shopItemId) && !this.canAfford(interestingPlayerInfo, reactionInstance.price, collectorShop.currency, response)) {
+			if (!isApothecaryRemedy(reactionInstance.shopItemId) && !canAfford(interestingPlayerInfo, reactionInstance.price, collectorShop.currency, response)) {
 				return;
 			}
 			const item = shopCategories.find(category => category.id === reactionInstance.shopCategoryId)?.items
@@ -126,7 +125,7 @@ export abstract class ShopUtils {
 			player, additionalShopData = {}, logger, cityId
 		} = shop;
 		if (!purchase.currencySpent) {
-			await this.chargePurchase(player, additionalShopData.currency ?? ShopCurrency.MONEY, reaction, response);
+			await chargePurchase(player, additionalShopData.currency ?? ShopCurrency.MONEY, reaction.price, response);
 		}
 		await purchase.postPurchase?.();
 		scheduleAfterCommit(async () => {
@@ -135,58 +134,6 @@ export abstract class ShopUtils {
 			}
 			await logger?.(player.keycloakId, reaction.shopItemId, reaction.amount, cityId);
 		}, error => CrowniclesLogger.errorWithObj("Failed to log shop purchase", error));
-	}
-
-	public static canAfford(
-		player: Player | PlayerMissionsInfo,
-		price: number,
-		currency: ShopCurrency,
-		response: CrowniclesPacket[]
-	): boolean {
-		if (player instanceof Player && price > 0 && refuseSpendingWhileInDebt(player, response)) {
-			return false;
-		}
-		const valueToCheck = player instanceof Player ? player.money : player.gems;
-		if (valueToCheck < price) {
-			response.push(makePacket(CommandShopNotEnoughCurrency, {
-				missingCurrency: price - valueToCheck,
-				currency
-			}));
-			return false;
-		}
-		return true;
-	}
-
-	/**
-	 * Charge the price of a purchase whose buy callback did not already do it under its own lock
-	 */
-	private static async chargePurchase(
-		player: Player,
-		currency: ShopCurrency,
-		reactionInstance: ReactionCollectorShopItemReaction,
-		response: CrowniclesPacket[]
-	): Promise<void> {
-		// Get fresh PlayerMissionsInfo after buyCallback in case missions updated gem count
-		const currentPlayerInfo = currency === ShopCurrency.MONEY ? player : await PlayerMissionsInfos.getOfPlayer(player.id);
-		await this.manageCurrencySpending(currentPlayerInfo, reactionInstance, response);
-	}
-
-	private static async manageCurrencySpending(
-		player: Player | PlayerMissionsInfo,
-		reactionInstance: ReactionCollectorShopItemReaction,
-		response: CrowniclesPacket[]
-	): Promise<void> {
-		if (player instanceof Player) {
-			await player.spendMoney({
-				amount: reactionInstance.price,
-				reason: NumberChangeReason.SHOP,
-				response
-			});
-		}
-		else {
-			await player.spendGems(reactionInstance.price, response, NumberChangeReason.MISSION_SHOP);
-		}
-		await player.save();
 	}
 
 	private static buildGenericPurchasePacket(

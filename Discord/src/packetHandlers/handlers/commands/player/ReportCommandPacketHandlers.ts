@@ -104,9 +104,8 @@ import {
 	handleUseTokensRefuse
 } from "../../../../commands/player/report/useTokens/UseTokensHandlers";
 import {
-	handleSetOff,
+	handleActivityExit,
 	handleSetOffRefused,
-	handleWakeUp,
 	handleWakeUpRefused
 } from "../../../../commands/player/report/activityExits/ActivityExitHandlers";
 import {
@@ -300,7 +299,7 @@ export default class ReportCommandPacketHandlers {
 
 	@packetHandler(CommandReportWakeUpRes)
 	async reportWakeUpRes(context: PacketContext, packet: CommandReportWakeUpRes): Promise<void> {
-		await handleWakeUp(packet, context);
+		await handleActivityExit(packet, context);
 	}
 
 	@packetHandler(CommandReportWakeUpRefusedRes)
@@ -310,7 +309,7 @@ export default class ReportCommandPacketHandlers {
 
 	@packetHandler(CommandReportSetOffRes)
 	async reportSetOffRes(context: PacketContext, packet: CommandReportSetOffRes): Promise<void> {
-		await handleSetOff(packet, context);
+		await handleActivityExit(packet, context);
 	}
 
 	@packetHandler(CommandReportSetOffRefusedRes)

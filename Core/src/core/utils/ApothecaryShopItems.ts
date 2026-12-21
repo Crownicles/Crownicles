@@ -36,7 +36,7 @@ import { LogsReadRequests } from "../database/logs/LogsReadRequests";
 import { getRemedyPotion } from "../alterations/CookedRemedies";
 import { findCityClosingAlteration } from "../alterations/CityAlterations";
 import { recordItemDelivery } from "./ItemUtils";
-import { ShopUtils } from "./ShopUtils";
+import { canAfford } from "./ShopPayment";
 import { withLockedPlayerAndMissions } from "./withLockedPlayerAndMissions";
 
 // Purchases made before the consolidation still count towards this week's allowance.
@@ -120,7 +120,7 @@ async function buyRemedyUnderLock(buyer: Locked<Player>, offer: RemedyOffer, res
 	if (!matchesOffer(buyer, offer)) {
 		return refuseOffer(response);
 	}
-	if (!ShopUtils.canAfford(buyer, offer.price, ShopCurrency.MONEY, response)) {
+	if (!canAfford(buyer, offer.price, ShopCurrency.MONEY, response)) {
 		return { success: false };
 	}
 	const {

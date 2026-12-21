@@ -236,6 +236,26 @@ describe("getCookedRemedyLocation", () => {
 });
 
 describe("drinkRemedyUnderLock", () => {
+	it.each([
+		{ expectedAffectionId: Effect.INJURED.id },
+		{ expectedAffectionId: Effect.HURT.id, secondSlot: 0 }
+	])("keeps both balms when the proposed treatment is no longer valid: %o", async proposal => {
+		const player = playerWith(affectedBy(Effect.HURT));
+		const potion = getRemedyPotion(COOKED_REMEDIES.HEALING_BALM);
+		inventory = [REMEDY_SLOT, 0].map(slot => ({ slot, potionId: potion.id }));
+		vi.spyOn(InventorySlot, "findAll").mockResolvedValue(await InventorySlots.getOfPlayer(player.id, true));
+		const response: CrowniclesPacket[] = [];
+
+		await underLock(() => drinkRemedyUnderLock(player, {
+			slot: REMEDY_SLOT, potion, ...proposal
+		}, { response, notify: true }));
+
+		expect(response).toEqual([expect.any(CommandDrinkCancelDrink)]);
+		expect(inventory).toHaveLength(2);
+		expect(harness.row.affectionId).toBe(Effect.HURT.id);
+		expect(missionIds()).toEqual([]);
+	});
+
 	it.each([1, 2])("only finishes an injury when both doses are still held (%i left)", async count => {
 		const player = playerWith(affectedBy(Effect.INJURED));
 		const potion = getRemedyPotion(COOKED_REMEDIES.HEALING_BALM);
