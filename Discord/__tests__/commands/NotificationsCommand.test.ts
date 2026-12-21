@@ -29,6 +29,7 @@ beforeAll(() => {
 function newConfiguration(): NotificationsConfiguration {
 	const configuration = NotificationsConfiguration.build({ discordId: "discord-id" });
 	vi.spyOn(configuration, "save").mockResolvedValue(configuration);
+	vi.spyOn(configuration, "reload").mockResolvedValue(configuration);
 	return configuration;
 }
 
@@ -100,5 +101,29 @@ describe("/notifications toggle all button", () => {
 		expect(NotificationsTypes.ALL.every(type => type.value(configuration).enabled)).toBe(true);
 		expect(configuration.save).toHaveBeenCalledTimes(2);
 		expect(componentsOf(lastMessage(enableClick))[1].label).toBe("Tout désactiver");
+	});
+
+	it("also writes a type that another message enabled after this one was loaded", async () => {
+		const configuration = newConfiguration();
+		configuration.set({ reportEnabled: false }, { raw: true });
+		vi.spyOn(NotificationsConfigurations, "getOrRegister").mockResolvedValue(configuration);
+		const command = fakeCommand("Owner");
+		await commandInfo.getPacket(command.interaction as unknown as CrowniclesInteraction, command.context.keycloakId);
+
+		// The database now has the report enabled: reload reads it back without marking it as changed
+		vi.spyOn(configuration, "reload").mockImplementation(() => {
+			configuration.set({ reportEnabled: true }, { raw: true });
+			return Promise.resolve(configuration);
+		});
+		let writtenColumns: string[] = [];
+		vi.spyOn(configuration, "save").mockImplementation(() => {
+			writtenColumns = configuration.changed() || [];
+			return Promise.resolve(configuration);
+		});
+
+		await clickOn(command.interaction.collectors[0], pageClick(fakeClick(command.interaction.user, "toggleAll"), []));
+
+		expect(writtenColumns).toContain("reportEnabled");
+		expect(NotificationsTypes.areAllDisabled(configuration)).toBe(true);
 	});
 });

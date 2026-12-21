@@ -131,7 +131,12 @@ async function mainPage(interaction: CrowniclesInteraction | ButtonInteraction |
 
 		if (buttonInteraction.customId === toggleAllCustomId) {
 			buttonCollector.stop(forceStopReason);
-			NotificationsTypes.setAllEnabled(notificationsConfiguration, NotificationsTypes.areAllDisabled(notificationsConfiguration));
+
+			// Another /notifications message may have written since this one was loaded, and save() only writes what differs from the instance
+			await notificationsConfiguration.reload();
+
+			// allTypesDisabled, not the reloaded state: the click does what the button showed
+			NotificationsTypes.setAllEnabled(notificationsConfiguration, allTypesDisabled);
 			await notificationsConfiguration.save();
 			await mainPage(buttonInteraction, notificationsConfiguration, lng);
 		}
