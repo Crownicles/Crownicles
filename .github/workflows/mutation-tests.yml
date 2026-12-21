@@ -28,6 +28,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A schedule always starts from master, the default branch: the nightly run tests develop, where the work lands
+          ref: ${{ github.event_name == 'schedule' && 'develop' || github.ref }}
 
       - name: Setup Node.js and PNPM
         uses: ./.github/actions/setup-pnpm
