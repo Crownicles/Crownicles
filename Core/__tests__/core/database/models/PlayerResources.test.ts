@@ -7,6 +7,7 @@ import { applyKingChallengeProgressUnderLock } from "../../../../src/core/kingCh
 import { UnsavedPlayerChangesError } from "../../../../src/core/missions/MissionsController";
 import { CrowniclesPacket } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerLevelUpPacket } from "../../../../../Lib/src/packets/events/PlayerLevelUpPacket";
+import { PlayerDebtRepayablePacket } from "../../../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
 import { NumberChangeReason } from "../../../../../Lib/src/constants/LogsConstants";
 import {
 	RecipeDiscoverySource, RecipeType
@@ -14,6 +15,8 @@ import {
 import { RecipeDisplayInfo } from "../../../../../Lib/src/types/CookingTypes";
 import { TokensConstants } from "../../../../../Lib/src/constants/TokensConstants";
 import { getCrowniclesNamespace } from "../../../../../Lib/src/locks/CLSNamespace";
+import { runInFakeTransaction } from "../../FakeTransaction";
+import { bufferUntilCommit } from "../../../../../Lib/src/locks/scheduleAfterCommit";
 import { PlayerActiveObjects } from "../../../../src/core/database/game/models/PlayerActiveObjects";
 import { Maps } from "../../../../src/core/maps/Maps";
 import { TravelTime } from "../../../../src/core/maps/TravelTime";
@@ -24,6 +27,10 @@ import { PlayerLeavePveIslandPacket } from "../../../../../Lib/src/packets/event
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import { MapConstants } from "../../../../../Lib/src/constants/MapConstants";
 import { Effect } from "../../../../../Lib/src/types/Effect";
+import { MoneyFrozenByDebtError } from "../../../../src/core/death/MoneyFrozenByDebtError";
+import {
+	creditMoneyUnderLock, quoteMoneyReward
+} from "../../../../src/core/blessings/MoneyReward";
 import {
 	KEYCLOAK_ID, PLAYER_ID, setupPlayerRowHarness
 } from "./PlayerRowFixture";
@@ -38,6 +45,76 @@ describe("Player resources", () => {
 	const harness = setupPlayerRowHarness();
 
 	describe("addMoney", () => {
+		it("keeps a quoted reward intact when the blessing expires before the payout", async () => {
+			harness.blessings.moneyMultiplier = 1.1;
+			const quote = quoteMoneyReward(15);
+			harness.blessings.moneyMultiplier = 1;
+			await harness.caller().addMoney({ amount: quote.money, response: [], reason: REASON, ignoreBlessing: true });
+			expect(harness.row.money).toBe(17);
+			expect(quote.moneyBlessingBonus).toBe(2);
+		});
+
+		it.each([
+			[15, 17, 2],
+			[4, 4, undefined],
+			[-120, -100, undefined],
+			[0, 0, undefined]
+		])("attributes only the extra coins actually credited for a change of %i", async (amount, credited, bonus) => {
+			harness.row.money = 100;
+			harness.blessings.moneyMultiplier = 1.1;
+			const reward = await creditMoneyUnderLock(harness.caller(), { amount, response: [], reason: REASON });
+			expect(harness.row.money).toBe(100 + credited);
+			expect(reward.money).toBe(credited);
+			expect(reward.moneyBlessingBonus).toBe(bonus);
+		});
+
+		it("signals only the gain that makes the locked debt affordable, including the blessing", async () => {
+			harness.row.money = 40;
+			harness.row.debt = 100;
+			harness.blessings.moneyMultiplier = 1.5;
+			const player = harness.caller({ money: 150, debt: 0 });
+			const response: CrowniclesPacket[] = [];
+			await player.addMoney({
+				amount: 40, response, reason: REASON
+			});
+			expect(harness.row.money).toBe(100);
+			expect(response).toHaveLength(1);
+			expect(response[0]).toBeInstanceOf(PlayerDebtRepayablePacket);
+			expect(response[0]).toMatchObject({ keycloakId: KEYCLOAK_ID });
+
+			const later: CrowniclesPacket[] = [];
+			await harness.caller({ money: 80 }).addMoney({
+				amount: 20, response: later, reason: REASON
+			});
+			expect(later).toEqual([]);
+		});
+
+		it("waits for the outer commit even inside a buffered reward, and ignores gains still below the debt", async () => {
+			harness.row.debt = 50;
+			harness.blessings.moneyMultiplier = 2;
+			const player = harness.caller();
+			const response: CrowniclesPacket[] = [];
+			await player.addMoney({
+				amount: 40, response, reason: REASON, ignoreBlessing: true
+			});
+			expect(response).toEqual([]);
+
+			harness.logs.logMoneyChange.mockClear();
+			await runInFakeTransaction(async () => {
+				await bufferUntilCommit(response, async packets => {
+					await player.addMoney({
+						amount: 10, response: packets, reason: REASON
+					});
+					expect(packets).toEqual([]);
+				});
+				expect(response).toEqual([]);
+				expect(harness.logs.logMoneyChange).not.toHaveBeenCalled();
+			});
+			expect(harness.logs.logMoneyChange).toHaveBeenCalledWith(KEYCLOAK_ID, 60, REASON);
+			expect(response).toHaveLength(1);
+			expect(response[0]).toBeInstanceOf(PlayerDebtRepayablePacket);
+		});
+
 		it("credits the gain on the locked row, progresses the earnMoney mission and synchronizes the caller", async () => {
 			harness.row.money = 150;
 			const player = harness.caller({ money: 100 });
@@ -139,15 +216,57 @@ describe("Player resources", () => {
 			expect(harness.logs.logMoneyChange).toHaveBeenLastCalledWith(KEYCLOAK_ID, 50, REASON);
 		});
 
-		it("never makes the money negative", async () => {
-			harness.row.money = 10;
+		it("refuses any spending while the money is frozen by a debt, the money staying untouched", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
 			const player = harness.caller();
+
+			await expect(player.spendMoney({
+				amount: 30, response: [], reason: REASON
+			})).rejects.toThrow(MoneyFrozenByDebtError);
+
+			expect(harness.row.money).toBe(100);
+			expect(harness.missionUpdates).toEqual([]);
+		});
+
+		it("lets a player in debt take what is free, and a player whose debt is repaid spend again", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
+			const player = harness.caller();
+
+			await player.spendMoney({
+				amount: 0, response: [], reason: REASON
+			});
+			harness.row.debt = 0;
+			await player.spendMoney({
+				amount: 30, response: [], reason: REASON
+			});
+
+			expect(player.money).toBe(70);
+		});
+
+		it("still lets a player in debt lose money", async () => {
+			harness.row.money = 100;
+			harness.row.debt = 500;
+			const player = harness.caller();
+
+			await player.addMoney({
+				amount: -30, response: [], reason: REASON
+			});
+
+			expect(player.money).toBe(70);
+		});
+
+		it("counts only the money available on the locked row, even for a stale caller", async () => {
+			harness.row.money = 10;
+			const player = harness.caller({ money: 100 });
 
 			await player.spendMoney({
 				amount: 30, response: [], reason: REASON
 			});
 
 			expect(player.money).toBe(0);
+			expect(harness.missionUpdates[0].count).toBe(10);
 		});
 	});
 
@@ -285,8 +404,8 @@ describe("Player resources", () => {
 				missionId: "reachLevel", count: 11, set: true
 			}]);
 			expect(levelUpPackets(response).map(packet => packet.level)).toEqual([10, 11]);
-			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 10);
-			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 11);
+			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 10, response);
+			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 11, response);
 			expect(harness.logs.logLevelChange).toHaveBeenCalledWith(KEYCLOAK_ID, 11);
 			expect(harness.logs.logExperienceChange).toHaveBeenCalledWith(KEYCLOAK_ID, 5, NumberChangeReason.LEVEL_UP);
 		});
@@ -871,7 +990,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			expect(Maps.stopTravel).toHaveBeenCalledWith(player);
 			expect(RandomUtils.randInt).toHaveBeenCalledWith(0, MapConstants.WATER_MAP_LINKS.length);
 			expect(Maps.startTravel).toHaveBeenCalledWith(player, MapLinkDataController.instance.getById(MapConstants.WATER_MAP_LINKS[1]), expect.any(Number));
-			expect(TravelTime.applyEffect).toHaveBeenCalledWith(player, Effect.CONFOUNDED, 0, expect.any(Date), NumberChangeReason.PVE_ISLAND);
+			expect(TravelTime.applyEffect).toHaveBeenCalledWith(player, Effect.CONFOUNDED, 0, { reason: NumberChangeReason.PVE_ISLAND, response: expect.any(Array) });
 			expect(PlayerSmallEvents.removeSmallEventsOfPlayer).toHaveBeenCalledWith(PLAYER_ID);
 			expect(Guilds.getById).not.toHaveBeenCalled();
 		});

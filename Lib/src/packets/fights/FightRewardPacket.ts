@@ -9,6 +9,8 @@ export class FightRewardPacket extends CrowniclesPacket {
 
 	money!: number;
 
+	moneyBlessingBonus?: number;
+
 	player1!: {
 		keycloakId: string;
 		oldGlory: number;

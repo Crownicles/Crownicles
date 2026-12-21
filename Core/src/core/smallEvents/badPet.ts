@@ -39,6 +39,7 @@ import {
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 /**
  * Result of a bad pet action handler
@@ -261,7 +262,7 @@ async function handleFlee(_petEntity: PetEntity, _petModel: Pet, player: Player)
 	} = SmallEventConstants.BAD_PET;
 
 	const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
-	const playerSpeed = player.getCumulativeSpeed(playerActiveObjects);
+	const playerSpeed = player.getEventSpeed(playerActiveObjects);
 
 	const successChance = playerSpeed > THRESHOLDS.PLAYER_SPEED_FAST ? THRESHOLDS.FLEE_SUCCESS_CHANCE_FAST : 0;
 
@@ -666,10 +667,13 @@ async function executeSmallEvent(player: Player, {
 	const petData = await getPetData(player);
 
 	const collector = new ReactionCollectorBadPetSmallEvent(
-		petData.petTypeId,
-		petData.sex,
-		petData.nickname,
-		reactions
+		{
+			petId: petData.petTypeId,
+			sex: petData.sex,
+			petNickname: petData.nickname
+		},
+		reactions,
+		hasAffectionFlag(player, "masksChoices")
 	);
 
 	const packet = new ReactionCollectorInstance(

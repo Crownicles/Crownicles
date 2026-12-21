@@ -7,9 +7,11 @@ import {
 import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class UpdateCommand {
 	@commandRequires(CommandUpdatePacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})

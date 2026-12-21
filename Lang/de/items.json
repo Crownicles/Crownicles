@@ -25,7 +25,8 @@
     "{emote:itemNatures.4} Verteidigung + {{power, number}} während des nächsten Kampfes",
     "{emote:itemNatures.5} Schiebt die Zeit vor {{power}}",
     "{emote:itemNatures.6} Geld + {{power, number}}",
-    "{emote:itemNatures.7} Energie + {{power, number}}"
+    "{emote:itemNatures.7} Energie + {{power, number}}",
+    "{emote:itemNatures.8} Hilft bei: {{affections}}"
   ],
   "rarities": [
     "{emote:rarity.0} Basic",

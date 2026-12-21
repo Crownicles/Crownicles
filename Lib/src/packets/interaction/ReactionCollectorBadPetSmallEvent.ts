@@ -1,7 +1,8 @@
 import {
+	maskedChoicesData,
 	ReactionCollector,
 	ReactionCollectorCreationPacket,
-	ReactionCollectorData,
+	ReactionCollectorMaskableChoicesData,
 	ReactionCollectorReaction
 } from "./ReactionCollectorPacket";
 
@@ -13,13 +14,18 @@ export class ReactionCollectorBadPetReaction extends ReactionCollectorReaction {
 	id!: string;
 }
 
-export class ReactionCollectorBadPetSmallEventData extends ReactionCollectorData {
+export class ReactionCollectorBadPetSmallEventData extends ReactionCollectorMaskableChoicesData {
 	petId!: number;
 
 	sex!: string;
 
 	petNickname?: string;
 }
+
+/**
+ * The pet of the player the bad pet small event threatens
+ */
+export type BadPetSmallEventPet = Pick<ReactionCollectorBadPetSmallEventData, "petId" | "sex" | "petNickname">;
 
 export type ReactionCollectorBadPetSmallEventPacket = ReactionCollectorCreationPacket<
 	ReactionCollectorBadPetSmallEventData,
@@ -29,18 +35,15 @@ export type ReactionCollectorBadPetSmallEventPacket = ReactionCollectorCreationP
 export class ReactionCollectorBadPetSmallEvent extends ReactionCollector {
 	private readonly reactions: ReactionCollectorBadPetReaction[];
 
-	private readonly petId: number;
+	private readonly pet: BadPetSmallEventPet;
 
-	private readonly sex: string;
+	private readonly choicesMasked: boolean;
 
-	private readonly petNickname: string | undefined;
-
-	constructor(petId: number, sex: string, petNickname: string | undefined, reactions: ReactionCollectorBadPetReaction[]) {
+	constructor(pet: BadPetSmallEventPet, reactions: ReactionCollectorBadPetReaction[], choicesMasked = false) {
 		super();
-		this.petId = petId;
-		this.sex = sex;
-		this.petNickname = petNickname;
+		this.pet = pet;
 		this.reactions = reactions;
+		this.choicesMasked = choicesMasked;
 	}
 
 	/**
@@ -55,9 +58,8 @@ export class ReactionCollectorBadPetSmallEvent extends ReactionCollector {
 			endTime,
 			reactions: this.reactions.map(reaction => this.buildReaction(ReactionCollectorBadPetReaction, reaction)),
 			data: this.buildData(ReactionCollectorBadPetSmallEventData, {
-				petId: this.petId,
-				sex: this.sex,
-				petNickname: this.petNickname
+				...this.pet,
+				...maskedChoicesData(this.choicesMasked)
 			})
 		};
 	}

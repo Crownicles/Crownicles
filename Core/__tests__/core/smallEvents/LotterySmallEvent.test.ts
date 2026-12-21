@@ -15,7 +15,7 @@ import {
 	SmallEventLotteryLosePacket, SmallEventLotteryNoAnswerPacket, SmallEventLotteryPoorPacket, SmallEventLotteryWinPacket
 } from "../../../../Lib/src/packets/smallEvents/SmallEventLotteryPacket";
 import {
-	createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, TestPlayer, useSmallEventHarness
+	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, packetsOf, reactWith, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
@@ -114,11 +114,12 @@ describe("lottery small event", () => {
 		const response = await play(player, ReactionCollectorLotteryMediumReaction);
 
 		expect(bool).toHaveBeenCalledWith(0.5);
-		expect(player.addMoney).toHaveBeenCalledWith(expect.objectContaining({ amount: REWARDS.MONEY * 3 }));
+		expect(player.money - 1000).toBe(Math.round(REWARDS.MONEY * 3 * 1.5));
 		expect(packetOf(response, SmallEventLotteryWinPacket)).toMatchObject({
+			moneyBlessingBonus: player.money - 1000 - REWARDS.MONEY * 3,
 			winAmount: Math.round(REWARDS.MONEY * 3 * 1.5), lostTime: LOST_TIME, level: "medium", winReward: TYPES.MONEY
 		});
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, LOST_TIME, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, LOST_TIME, expect.anything());
 	});
 
 	it("wins ten times the points at the hard level", async () => {
@@ -224,5 +225,11 @@ describe("lottery small event", () => {
 		});
 		expect(player.money).toBe(1000);
 		expect(player.experience).toBe(0);
+	});
+
+	it.each(AFFECTION_CASES)("masks the rewards only during an affection that masks the choices (%s)", async (_id, affection) => {
+		const run = await runSmallEvent(smallEventFuncs, afflict(createTestPlayer(), affection));
+
+		expect(areChoicesMasked(run)).toBe(affection?.effects.masksChoices === true);
 	});
 });

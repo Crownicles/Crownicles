@@ -14,9 +14,11 @@ import {
 import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
 import Player from "../../core/database/game/models/Player";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class ClassesInfoCommand {
 	@commandRequires(CommandClassesInfoPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: ClassConstants.REQUIRED_LEVEL,

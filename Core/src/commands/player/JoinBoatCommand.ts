@@ -37,6 +37,8 @@ import { PlayerActiveObjects } from "../../core/database/game/models/PlayerActiv
 import { InventorySlots } from "../../core/database/game/models/InventorySlot";
 import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { getFightAffectionWarning } from "../../core/alterations/AffectionFight";
 
 
 /**
@@ -143,8 +145,9 @@ function endCallback(player: Player, playerActiveObjects: PlayerActiveObjects): 
 
 export default class JoinBoatCommand {
 	@commandRequires(CommandJoinBoatPacketReq, {
+		action: BLOCKABLE_ACTIONS.JOIN_BOAT,
 		notBlocked: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: PVEConstants.MIN_LEVEL,
 		guildNeeded: true,
 		whereAllowed: [WhereAllowed.CONTINENT]
@@ -158,8 +161,11 @@ export default class JoinBoatCommand {
 
 		const collector = new ReactionCollectorJoinBoat(
 			price,
-			player.getCumulativeEnergy(playerActiveObjects),
-			player.getMaxCumulativeEnergy(playerActiveObjects)
+			{
+				current: player.getCumulativeEnergy(playerActiveObjects),
+				max: player.getMaxCumulativeEnergy(playerActiveObjects)
+			},
+			getFightAffectionWarning(player, playerActiveObjects.weapon.itemEnchantmentId)
 		);
 
 		const collectorPacket = new ReactionCollectorInstance(

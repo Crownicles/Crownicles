@@ -1,6 +1,9 @@
 import { DataControllerString } from "./DataController";
 import { Data } from "./Data";
 import {
+	PotionDataController, RemedyPotion
+} from "./Potion";
+import {
 	CookingRecipeMaterial, CookingRecipePlant, PetFoodRecipe
 } from "../../../Lib/src/types/CookingRecipe";
 import {
@@ -25,6 +28,9 @@ export class CookingRecipeData extends Data<string> {
 
 	public readonly potionRarity?: ItemRarity;
 
+	// The precise potion brewed, instead of one drawn by nature and rarity: several remedies share both
+	public readonly potionId?: number;
+
 	public readonly petFood!: PetFoodRecipe | null;
 
 	public readonly outputMaterialId?: number;
@@ -34,6 +40,8 @@ export class CookingRecipeData extends Data<string> {
 	public readonly discoveredByDefault!: boolean;
 
 	public readonly discoverySource?: RecipeDiscoverySource;
+
+	public readonly additionalDiscoverySources?: RecipeDiscoverySource[];
 }
 
 export class CookingRecipeDataController extends DataControllerString<CookingRecipeData> {
@@ -67,5 +75,21 @@ export class CookingRecipeDataController extends DataControllerString<CookingRec
 
 	getAll(): CookingRecipeData[] {
 		return this.getValuesArray();
+	}
+
+	getFirstDose(recipeId: string): RemedyPotion | undefined {
+		const recipe = this.getById(recipeId);
+		if (!recipe?.potionId || recipe.discoveredByDefault) {
+			return undefined;
+		}
+		const potion = PotionDataController.instance.getById(recipe.potionId);
+		return potion?.isRemedy() ? potion : undefined;
+	}
+
+	/**
+	 * The recipes brewing precisely the given potion
+	 */
+	getRecipesOfPotion(potionId: number): CookingRecipeData[] {
+		return this.getValuesArray().filter(recipe => recipe.potionId === potionId);
 	}
 }

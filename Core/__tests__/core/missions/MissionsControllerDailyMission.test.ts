@@ -213,6 +213,7 @@ describe("MissionsController daily mission", () => {
 
 		const [packet] = completedPackets(response);
 		expect(packet.missions).toHaveLength(1);
+		expect(packet.moneyBlessingBonus).toBe(expectedMoney * (MONEY_BLESSING_MULTIPLIER - 1));
 		expect(packet.missions[0]).toMatchObject({
 			missionId: "earnMoney",
 			missionVariant: 2,
@@ -220,7 +221,7 @@ describe("MissionsController daily mission", () => {
 			missionType: MissionType.DAILY,
 			gemsToWin: 5,
 			xpToWin: 11,
-			moneyToWin: expectedMoney * MONEY_BLESSING_MULTIPLIER,
+			moneyToWin: expectedMoney,
 			pointsToWin: Math.round(expectedPoints * SCORE_MULTIPLIER)
 		});
 	});

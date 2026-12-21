@@ -3,7 +3,7 @@ import { PacketContext } from "../../../../../../Lib/src/packets/CrowniclesPacke
 import { handleClassicError } from "../../../../utils/ErrorUtils";
 import {
 	CommandDrinkCancelDrink, CommandDrinkNoAvailablePotion,
-	CommandDrinkPacketRes
+	CommandDrinkPacketRes, CommandDrinkUselessRemedy
 } from "../../../../../../Lib/src/packets/commands/CommandDrinkPacket";
 import { handleDrinkConsumePotion } from "../../../../commands/player/DrinkCommand";
 
@@ -16,6 +16,11 @@ export default class DrinkCommandPacketHandlers {
 	@packetHandler(CommandDrinkPacketRes)
 	async dailyBonusRes(context: PacketContext, packet: CommandDrinkPacketRes): Promise<void> {
 		await handleDrinkConsumePotion(context, packet);
+	}
+
+	@packetHandler(CommandDrinkUselessRemedy)
+	async drinkUselessRemedy(context: PacketContext, _packet: CommandDrinkUselessRemedy): Promise<void> {
+		await handleClassicError(context, "commands:drink.errors.uselessRemedy");
 	}
 
 	@packetHandler(CommandDrinkNoAvailablePotion)

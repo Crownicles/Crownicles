@@ -5,6 +5,7 @@ import {
 	EnchanterCityData,
 	ReactionCollectorApartmentBuyReaction,
 	ReactionCollectorApartmentClaimRentReaction,
+	ReactionCollectorNotaryRepayDebtReaction,
 	ReactionCollectorBlacksmithEnchantmentTransferReaction,
 	ReactionCollectorBlacksmithMenuReaction,
 	ReactionCollectorBlacksmithUpgradeReaction,
@@ -274,6 +275,16 @@ describe("ReactionCollectorCity", () => {
 			]);
 		});
 
+		it("offers nothing to do in a garden a player out of action can only look at", () => {
+			expectReactions(cityData({
+				gardenOnly: true,
+				home: { owned: ownedHome({ garden: garden(GardenAccessMode.VIEW_ONLY, storage) }) }
+			}), [
+				[ReactionCollectorRefuseReaction],
+				[ReactionCollectorHomeMenuReaction]
+			]);
+		});
+
 		it("offers the home menu and the bed of a home without garden nor chest", () => {
 			expectReactions(cityData({ home: { owned: ownedHome({}) } }), [
 				...EXIT_AND_REFUSE,
@@ -382,5 +393,17 @@ describe("ReactionCollectorCity", () => {
 			[ReactionCollectorApartmentClaimRentReaction, { apartmentId: 5 }],
 			[ReactionCollectorApartmentClaimRentReaction, { apartmentId: 8 }]
 		]);
+	});
+
+	it("offers to repay the debt at the notary only while the player owes one", () => {
+		expectReactions(cityData({
+			notaryDebt: {
+				debt: 4000, money: 1500
+			}
+		}), [
+			...EXIT_AND_REFUSE,
+			[ReactionCollectorNotaryRepayDebtReaction]
+		]);
+		expectReactions(cityData(), EXIT_AND_REFUSE);
 	});
 });

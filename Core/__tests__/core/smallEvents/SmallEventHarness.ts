@@ -8,14 +8,23 @@ import { ReactionCollectorInstance } from "../../../src/core/utils/ReactionsColl
 import {
 	CrowniclesPacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import {
+	ReactionCollectorCreationPacket, ReactionCollectorMaskableChoicesData
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
-import type { EditValueParameters } from "../../../src/core/database/game/EditValueParameters";
+import type {
+	EditValueParameters, HealthChange, HealthEditValueParameters
+} from "../../../src/core/database/game/EditValueParameters";
 import { asPlayer } from "../ModelStubs";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
+import { capHealthLoss } from "../../../../Lib/src/utils/RespawnUtils";
+import { RespawnConstants } from "../../../../Lib/src/constants/RespawnConstants";
+import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 
 /**
  * Shared harness of the small event tests (#5165): a player fixture whose value mutators update its state like the
- * real model does (before blessings and missions), the collector of the small event driven through the real
+ * real model does (including money blessings, without missions), the collector of the small event driven through the real
  * `ReactionCollectorInstance`, and helpers to read the answered packets.
  *
  * The test files still have to mock, with `vi.mock` (hoisted per file), the lock helper so the critical section runs
@@ -45,7 +54,14 @@ export type TestPlayer = {
 	addTokens: ReturnType<typeof vi.fn>;
 	save: ReturnType<typeof vi.fn>;
 	getMaxHealth: ReturnType<typeof vi.fn>;
+	capHealthLoss: ReturnType<typeof vi.fn>;
+	isMoneyFrozen: ReturnType<typeof vi.fn>;
 	getMaxStatsValue: ReturnType<typeof vi.fn>;
+	getPreviousMapId: ReturnType<typeof vi.fn>;
+	getDestinationId: ReturnType<typeof vi.fn>;
+	getAffection: ReturnType<typeof vi.fn>;
+	getAffectionEffects: ReturnType<typeof vi.fn>;
+	getAffectionInheritance: ReturnType<typeof vi.fn>;
 };
 
 type NumericField = "money" | "health" | "experience" | "score" | "rage" | "tokens";
@@ -74,8 +90,26 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 		player[field] += parameters.amount;
 		return Promise.resolve(player);
 	});
-	player.addMoney = mutate("money");
-	player.addHealth = mutate("health");
+	player.getPreviousMapId ??= vi.fn(() => null);
+	player.getDestinationId ??= vi.fn(() => null);
+	player.getAffection ??= vi.fn(() => null);
+
+	// The effects of the affection the test gives, without any inherited from a fusion
+	player.getAffectionEffects ??= vi.fn(() => player.getAffection()?.effects ?? null);
+	player.getAffectionInheritance ??= vi.fn(() => []);
+	player.addMoney = vi.fn((parameters: EditValueParameters): Promise<TestPlayer> => {
+		if (!parameters.ignoreBlessing) {
+			parameters.amount = BlessingManager.getInstance().applyMoneyBlessing(parameters.amount);
+		}
+		player.money += parameters.amount;
+		return Promise.resolve(player);
+	});
+	player.addHealth = vi.fn((parameters: HealthEditValueParameters): Promise<HealthChange> => {
+		const amount = parameters.uncappedLoss ? parameters.amount : player.capHealthLoss(parameters.amount);
+		const applied = Math.max(-player.health, Math.min(amount, player.getMaxHealth() - player.health));
+		player.health += applied;
+		return Promise.resolve({ applied });
+	});
 	player.addExperience = mutate("experience");
 	player.addScore = mutate("score");
 	player.addRage = mutate("rage");
@@ -86,6 +120,11 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	});
 	player.save = vi.fn().mockResolvedValue(player);
 	player.getMaxHealth = vi.fn().mockReturnValue(100);
+	player.capHealthLoss = vi.fn((healthDelta: number) => capHealthLoss(healthDelta, {
+		maxHealth: 100,
+		capRatio: RespawnConstants.HEALTH_LOSS_CAP_RATIO
+	}));
+	player.isMoneyFrozen = vi.fn().mockReturnValue(false);
 	player.getMaxStatsValue = vi.fn().mockReturnValue({
 		attack: 100, defense: 100, speed: 100
 	});
@@ -93,6 +132,22 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 }
 
 export { asPlayer };
+
+/**
+ * No affection, then every affection, with its identifier: the cases of the tests that check what each one changes in a small event
+ */
+export const AFFECTION_CASES: [string, Effect | null][] = [
+	["none", null],
+	...Effect.getAllOfSlot(ALTERATION_SLOTS.AFFECTION).map((affection): [string, Effect] => [affection.id, affection])
+];
+
+/**
+ * Give the player the affection, which lasts during the whole test
+ */
+export function afflict<T extends TestPlayer>(player: T, affection: Effect | null): T {
+	player.getAffection = (): Effect | null => affection;
+	return player;
+}
 
 /**
  * Body of the `vi.mock` factory of `withLockedPlayerAndMissionsSafe`: the critical section receives the caller's player,
@@ -152,7 +207,7 @@ export function useSmallEventHarness(): void {
  */
 export async function runSmallEvent(
 	funcs: SmallEventFuncs,
-	player: TestPlayer,
+	player: TestPlayer | Player,
 	options: {
 		playerActiveObjects?: PlayerActiveObjects; testArgs?: string[];
 	} = {}
@@ -208,6 +263,13 @@ export async function react(
  */
 export function reactWith(run: SmallEventRun, reactionClass: { name: string }): Promise<CrowniclesPacket[]> {
 	return react(run, reaction => reaction.type === reactionClass.name);
+}
+
+/**
+ * Whether the collector of the run tells the front-end to hide the labels of its choices
+ */
+export function areChoicesMasked(run: SmallEventRun): boolean {
+	return (requireCollector(run).creationPacket.data.data as ReactionCollectorMaskableChoicesData).choicesMasked === true;
 }
 
 /**

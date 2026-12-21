@@ -4,6 +4,9 @@ import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
 import { StringUtils } from "../../../utils/StringUtils";
 import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	formatDamage, withDamageCause
+} from "../../../utils/AlterationDisplayUtils";
 import { SmallEventBigBadPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventBigBadPacket";
 import { SmallEventBigBadKind } from "../../../../../Lib/src/types/SmallEventBigBadKind";
 import i18n from "../../../translations/i18n";
@@ -20,7 +23,7 @@ export default class BigBadSmallEventHandler {
 		let story: string;
 		switch (packet.kind) {
 			case SmallEventBigBadKind.LIFE_LOSS:
-				story = StringUtils.getRandomTranslation("smallEvents:bigBad.lifeLoss", lng, { lifeLoss: packet.lifeLost });
+				story = StringUtils.getRandomTranslation("smallEvents:bigBad.lifeLoss", lng, { lifeLoss: formatDamage(packet.lifeLost, packet.extraDamage, lng) });
 				break;
 			case SmallEventBigBadKind.ALTERATION:
 				story = `${i18n.t(`smallEvents:bigBad.alterationStories.${packet.receivedStory}`, { lng })} ${CrowniclesIcons.effects[packet.effectId!]}`;
@@ -31,7 +34,7 @@ export default class BigBadSmallEventHandler {
 			default:
 				story = "";
 		}
-		const description = getRandomSmallEventIntro(lng) + story;
+		const description = withDamageCause(getRandomSmallEventIntro(lng) + story, packet.extraDamage, lng);
 		await interaction.editReply({ embeds: [new CrowniclesSmallEventEmbed("bigBad", description, interaction.user, lng)] });
 	}
 }

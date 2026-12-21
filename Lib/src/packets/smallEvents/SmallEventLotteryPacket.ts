@@ -17,6 +17,8 @@ export class SmallEventLotteryWinPacket extends SmallEventPacket {
 
 	winAmount!: number;
 
+	moneyBlessingBonus?: number;
+
 	winReward!: "money" | "xp" | "points" | "guildXp";
 
 	level!: "easy" | "medium" | "hard";

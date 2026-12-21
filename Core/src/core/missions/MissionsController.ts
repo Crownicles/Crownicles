@@ -31,6 +31,7 @@ import { FightActionController } from "../fights/actions/FightActionController";
 import { MissionUtils } from "../../../../Lib/src/utils/MissionUtils";
 import { MapLocationDataController } from "../../data/MapLocation";
 import { BlessingManager } from "../blessings/BlessingManager";
+import { creditMoneyUnderLock } from "../blessings/MoneyReward";
 import { PetEntities } from "../database/game/models/PetEntity";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import {
@@ -45,6 +46,8 @@ import { importCompiledFolderExports } from "../utils/DynamicImportUtils";
 import { missionInterface as defaultMissionInterface } from "./DefaultInterface";
 
 
+type MissionPayout = Pick<MissionsCompletedPacket, "moneyBlessingBonus"> & { player: Player };
+
 export type LockedPlayerMutation = (lockedPlayer: Player) => void;
 
 /**
@@ -56,7 +59,8 @@ export type LockedPlayerFollowUp = (lockedPlayer: Locked<Player>, response: Crow
 export const PLAYER_RESYNC_CALLERS = {
 	UPDATE: "MissionsController.update",
 	UPDATE_MULTIPLE: "MissionsController.updateMultiple",
-	MUTATE_LOCKED: "Player.mutateLocked"
+	MUTATE_LOCKED: "Player.mutateLocked",
+	ALTERATIONS: "PlayerAlterations.runUnderAlterationsLock"
 } as const;
 
 export type PlayerResyncCaller = typeof PLAYER_RESYNC_CALLERS[keyof typeof PLAYER_RESYNC_CALLERS];
@@ -134,6 +138,12 @@ type MissionLockContext = {
 	response: CrowniclesPacket[];
 };
 
+/** A campaign unlock belongs to the completion batch already being built, not to a nested mission update. */
+export type FirstDoseMissionTarget = CrowniclesPacket[] | {
+	missionInfo: Locked<PlayerMissionsInfo>;
+	completedMissions: CompletedMission[];
+};
+
 export class UnsavedPlayerChangesError extends Error {
 	constructor(caller: PlayerResyncCaller, playerId: number, changedFields: string[]) {
 		super(`${caller}: player ${playerId} has unsaved changes: ${changedFields.join(", ")}`);
@@ -175,6 +185,31 @@ export abstract class MissionsController {
 	}
 
 	/**
+	 * havePotions is campaign-only. Re-read the slot: the mission that unlocked this recipe may just have assigned it.
+	 * Outside a campaign reward, update synchronizes the caller with any experience and levels the dose earned.
+	 */
+	static async updateFirstDoseMissionUnderLock(player: Locked<Player>, target: FirstDoseMissionTarget, caller: Player = player): Promise<void> {
+		assertUnderLock("MissionsController.updateFirstDoseMissionUnderLock");
+		const campaign = await MissionSlots.getCampaignOfPlayer(player.id);
+		if (campaign?.missionId !== "havePotions" || campaign.isCompleted()) {
+			return;
+		}
+		const missionId = campaign.missionId;
+		const count = await MissionsController.getMissionInterface(missionId).initialNumberDone(player, campaign.missionVariant);
+		const update: ResolvedMissionInformations = {
+			missionId, count, set: true, params: {}
+		};
+		if (Array.isArray(target)) {
+			await bufferUntilCommit(target, async packets => {
+				await MissionsController.update(caller, packets, update);
+			});
+			return;
+		}
+		await MissionsController.updateMissionUnderLock(campaign, update);
+		target.completedMissions.push(...await Campaign.updatePlayerCampaign(campaign.isCompleted(), player, target.missionInfo));
+	}
+
+	/**
 	 * Check and update the completed missions of the Player
 	 * @param player
 	 * @param missionSlots
@@ -198,14 +233,19 @@ export abstract class MissionsController {
 		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(
 			player,
 			RecipeDiscoverySource.CAMPAIGN_MILESTONE,
-			Campaign.getAmountOfCampaignCompleted(missionInfo.getCampaignBlob())
+			Campaign.getAmountOfCampaignCompleted(missionInfo.getCampaignBlob()),
+			{
+				missionInfo, completedMissions
+			}
 		);
-		player = await MissionsController.updatePlayerStats(player, missionInfo, completedMissions, response);
-		MissionsController.applyBlessingsToCompletedMissions(completedMissions);
+		const payout = await MissionsController.updatePlayerStats(player, missionInfo, completedMissions, response);
+		player = payout.player;
+		MissionsController.applyScoreBlessingToCompletedMissions(completedMissions);
 		const nextCampaignMission = await MissionsController.getNextCampaignMission(player, completedMissions);
 		response.push(makePacket(MissionsCompletedPacket, {
 			missions: MissionsController.prepareBaseMissions(completedMissions),
 			keycloakId: player.keycloakId,
+			...payout.moneyBlessingBonus ? { moneyBlessingBonus: payout.moneyBlessingBonus } : {},
 			...nextCampaignMission ? { nextCampaignMission } : {},
 			...discoveredRecipes.length > 0 ? { discoveredRecipes } : {}
 		}));
@@ -231,11 +271,9 @@ export abstract class MissionsController {
 		return MissionsController.prepareMissionSlot(campaignSlot);
 	}
 
-	private static applyBlessingsToCompletedMissions(completedMissions: CompletedMission[]): void {
-		const blessings = BlessingManager.getInstance();
-		const scoreMultiplier = blessings.getScoreMultiplier();
+	private static applyScoreBlessingToCompletedMissions(completedMissions: CompletedMission[]): void {
+		const scoreMultiplier = BlessingManager.getInstance().getScoreMultiplier();
 		for (const mission of completedMissions) {
-			mission.moneyToWin = blessings.applyMoneyBlessing(mission.moneyToWin);
 			mission.pointsToWin = Math.round(mission.pointsToWin * scoreMultiplier);
 		}
 	}
@@ -566,7 +604,7 @@ export abstract class MissionsController {
 		return completedMissions;
 	}
 
-	static async updatePlayerStats(player: Player, missionInfo: PlayerMissionsInfo, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<Player> {
+	static async updatePlayerStats(player: Player, missionInfo: PlayerMissionsInfo, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<MissionPayout> {
 		// Totalizer function to sum the values of the completed missions
 		const totalizer = (mapper: (m: CompletedMission) => number): number => completedMissions.map(mapper)
 			.reduce((a, b) => a + b);
@@ -578,7 +616,7 @@ export abstract class MissionsController {
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
 		});
-		player = await player.addMoney({
+		const { moneyBlessingBonus } = await creditMoneyUnderLock(player, {
 			amount: totalizer(m => m.moneyToWin),
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
@@ -588,8 +626,32 @@ export abstract class MissionsController {
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
 		});
+		await MissionsController.grantMissionTokens(player, completedMissions, response);
 
-		return player;
+		return {
+			player, ...moneyBlessingBonus ? { moneyBlessingBonus } : {}
+		};
+	}
+
+	/**
+	 * Grant the tokens of the completed missions, and lower each announced amount to what the token cap actually let through
+	 */
+	private static async grantMissionTokens(player: Player, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<void> {
+		const rewardedMissions = completedMissions.filter(mission => (mission.tokensToWin ?? 0) > 0);
+		const tokens = rewardedMissions.reduce((total, mission) => total + (mission.tokensToWin ?? 0), 0);
+		if (tokens === 0) {
+			return;
+		}
+		let remainingTokens = await player.addTokensAndGetActualGain({
+			amount: tokens,
+			response,
+			reason: NumberChangeReason.MISSION_FINISHED
+		});
+		for (const mission of rewardedMissions) {
+			const grantedTokens = Math.min(mission.tokensToWin ?? 0, remainingTokens);
+			mission.tokensToWin = grantedTokens;
+			remainingTokens -= grantedTokens;
+		}
 	}
 
 	static async handleExpiredMissionsUnderLock(player: Locked<Player>, missionSlots: MissionSlot[], response: CrowniclesPacket[]): Promise<void> {

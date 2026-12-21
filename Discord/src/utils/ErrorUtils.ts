@@ -1,5 +1,5 @@
 import {
-	MessageComponentInteraction, User
+	Message, MessageComponentInteraction, User
 } from "discord.js";
 import { CrowniclesErrorEmbed } from "../messages/CrowniclesErrorEmbed";
 import {
@@ -11,9 +11,7 @@ import {
 import i18n from "../translations/i18n";
 import { CrowniclesEmbed } from "../messages/CrowniclesEmbed";
 import { escapeUsername } from "../../../Lib/src/utils/StringUtils";
-import {
-	asMilliseconds, millisecondsToMinutes
-} from "../../../Lib/src/utils/TimeUtils";
+import { printTimeBeforeDate } from "../../../Lib/src/utils/TimeUtils";
 import { Effect } from "../../../Lib/src/types/Effect";
 import { PacketContext } from "../../../Lib/src/packets/CrowniclesPacket";
 import { MessagesUtils } from "./MessagesUtils";
@@ -36,11 +34,11 @@ export async function replyEphemeralErrorMessage(context: PacketContext | null, 
  * @param options
  * @param ownsDeferredReply - false when the deferred reply holds something to keep, e.g. the collector of a command
  */
-export async function replyEphemerally(interaction: CrowniclesInteraction, options: CrowniclesResponseOptions, ownsDeferredReply = true): Promise<void> {
+export async function replyEphemerally(interaction: CrowniclesInteraction, options: CrowniclesResponseOptions, ownsDeferredReply = true): Promise<Message | null> {
 	if (ownsDeferredReply && interaction.deferred) {
 		await interaction.deleteReply();
 	}
-	await interaction.respond({
+	return await interaction.respond({
 		...options,
 		ephemeral: true
 	}, interaction.deferred ? { manner: SendManner.FOLLOWUP } : {});
@@ -130,9 +128,13 @@ export function effectsErrorTextValue(escapedPseudo: string, lng: Language, self
 			lng,
 			pseudo: escapedPseudo
 		}),
-		description: i18n.t(`{emote:effects.${effectId}} $t(${getDescriptionTranslationKey(effectId, self)})`, {
+		description: i18n.t("error:effectDescription", {
 			lng,
-			time: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(effectRemainingTime)), lng)
+			effectId,
+			description: i18n.t(getDescriptionTranslationKey(effectId, self), {
+				lng,
+				time: printTimeBeforeDate(Date.now() + effectRemainingTime)
+			})
 		})
 	};
 }

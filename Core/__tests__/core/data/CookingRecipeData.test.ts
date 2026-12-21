@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "fs";
 import { resolve } from "path";
 import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
+import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData";
+import { PotionDataController } from "../../../src/data/Potion";
+import {
+	CookingOutputType, RECIPE_TYPE_BASE_PLANT
+} from "../../../../Lib/src/constants/CookingConstants";
+import { COOKED_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
 
 interface RecipeData {
 	id: string;
@@ -114,5 +120,36 @@ describe("Cooking Recipe Data Validation", () => {
 				).toBe(true);
 			}
 		}
+	});
+
+	describe("remedy recipes", () => {
+		const remedyRecipes = CookingRecipeDataController.instance.getAll().filter(recipe => recipe.potionId !== undefined);
+
+		it("should brew either a precise potion or one of a nature and a rarity", () => {
+			const potionRecipes = CookingRecipeDataController.instance.getAll().filter(recipe => recipe.outputType === CookingOutputType.POTION);
+
+			for (const recipe of potionRecipes) {
+				const drawsByNatureAndRarity = recipe.potionNature !== undefined && recipe.potionRarity !== undefined;
+				expect(drawsByNatureAndRarity !== (recipe.potionId !== undefined), recipe.id).toBe(true);
+			}
+		});
+
+		it("should have one recipe per cooked remedy, brewing its potion from its base plant", () => {
+			const brewedRemedies = remedyRecipes.map(recipe => {
+				const potion = PotionDataController.instance.getById(recipe.potionId ?? -1);
+				expect(potion?.isRemedy(), recipe.id).toBe(true);
+				expect(recipe.plants[0].plantId, recipe.id).toBe(RECIPE_TYPE_BASE_PLANT[recipe.recipeType]);
+				return potion?.remedy;
+			});
+
+			expect(brewedRemedies.sort()).toEqual(Object.values(COOKED_REMEDIES).sort());
+		});
+
+		it("should only know the herbal tea by default", () => {
+			const knownByDefault = remedyRecipes.filter(recipe => recipe.discoveredByDefault)
+				.map(recipe => PotionDataController.instance.getById(recipe.potionId ?? -1)?.remedy);
+
+			expect(knownByDefault).toEqual([COOKED_REMEDIES.HERBAL_TEA]);
+		});
 	});
 });

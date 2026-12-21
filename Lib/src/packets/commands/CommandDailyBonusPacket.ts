@@ -25,5 +25,7 @@ export class CommandDailyBonusCancelPacket extends CrowniclesPacket {}
 export class CommandDailyBonusPacketRes extends CrowniclesPacket {
 	value!: number;
 
+	moneyBlessingBonus?: number;
+
 	itemNature!: ItemNature;
 }

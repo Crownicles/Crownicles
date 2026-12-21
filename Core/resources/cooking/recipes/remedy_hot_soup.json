@@ -1,0 +1,22 @@
+{
+  "level": 2,
+  "recipeType": "REMEDY_HOT_SOUP",
+  "plants": [
+    {
+      "plantId": 2,
+      "quantity": 1
+    }
+  ],
+  "materials": [
+    {
+      "materialId": 55,
+      "quantity": 1
+    }
+  ],
+  "outputType": "potion",
+  "potionId": 100,
+  "discoveredByDefault": false,
+  "discoverySource": "FARMER",
+  "additionalDiscoverySources": ["GASPARD_JO"],
+  "petFood": null
+}
