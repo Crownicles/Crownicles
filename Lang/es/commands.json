@@ -909,7 +909,8 @@
         "label": "Curarse",
         "description": "Remedios, médico y tratamientos disponibles en la ciudad.",
         "button": "Ver remedios",
-        "title": "{{pseudo}}, tratamientos",
+        "title": "{{pseudo}}, el médico te examina",
+        "actions": "Tratamientos en la ciudad",
         "goToInn": "Ir a la posada"
       },
       "placeholder": "Elija algo que hacer",

@@ -909,7 +909,8 @@
         "label": "Seek treatment",
         "description": "Remedies, the doctor and treatments available in town.",
         "button": "View remedies",
-        "title": "{{pseudo}}, seek treatment",
+        "title": "{{pseudo}}, the doctor examines you",
+        "actions": "Treatment in town",
         "goToInn": "Go to the inn"
       },
       "placeholder": "Choose something to do",

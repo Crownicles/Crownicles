@@ -909,7 +909,8 @@
         "label": "Curarsi",
         "description": "Rimedi, medico e cure disponibili in città.",
         "button": "Mostra i rimedi",
-        "title": "{{pseudo}}, cure",
+        "title": "{{pseudo}}, il medico ti visita",
+        "actions": "Cure in città",
         "goToInn": "Vai alla locanda"
       },
       "placeholder": "Scegliere qualcosa da fare",

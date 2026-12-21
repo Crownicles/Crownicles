@@ -909,7 +909,8 @@
         "label": "Behandeln lassen",
         "description": "Heilmittel, Arzt und Behandlungen in der Stadt.",
         "button": "Heilmittel ansehen",
-        "title": "{{pseudo}}, Behandlung",
+        "title": "{{pseudo}}, der Arzt untersucht dich",
+        "actions": "Behandlung in der Stadt",
         "goToInn": "Zum Gasthaus"
       },
       "placeholder": "Wählen Sie etwas, das Sie tun wollen",

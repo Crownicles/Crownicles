@@ -84,9 +84,7 @@ function addInnShortcuts(container: ContainerBuilder, data: ReactionCollectorCit
 		addCitySection({
 			container,
 			emote: CrowniclesIcons.city.inn,
-			title: i18n.t("commands:report.city.reactions.inn.label", {
-				lng, innId: inn.innId
-			}),
+			title: i18n.t(`commands:report.city.inns.names.${inn.innId}`, { lng }),
 			customId: `${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}${inn.innId}`,
 			buttonLabel: i18n.t("commands:report.city.heal.goToInn", { lng }),
 			buttonStyle: ReportCityButtonStyles.NAVIGATE
@@ -147,17 +145,10 @@ function createHealMenuCollector(params: CityMenuParams): (nestedMenus: Crownicl
 	});
 }
 
-/**
- * « Se soigner » of the city: the sheet of the affection with where to find each remedy, and the way to the inn when a
- * remedy waits there
- * @param params
- */
 export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
 	const data = params.packet.data.data as ReactionCollectorCityData;
 	const lng = params.interaction.userLanguage;
-	const container = new ContainerBuilder();
-
-	container.addTextDisplayComponents(
+	const consultation = new ContainerBuilder().addTextDisplayComponents(
 		new TextDisplayBuilder().setContent(StringUtils.joinParagraphs([
 			StringUtils.formatHeader(i18n.t("commands:report.city.heal.title", {
 				lng, pseudo: params.pseudo
@@ -165,12 +156,16 @@ export function getHealMenu(params: CityMenuParams): CrowniclesNestedMenu {
 			data.affectionSheet ? formatAffectionSheet(data.affectionSheet, lng) : i18n.t("commands:doctor.healthOnly", { lng })
 		]))
 	);
-	addInnShortcuts(container, data, lng);
-	addDoctorOffer(container, data, lng);
-	addHealNavigation(container, lng);
+
+	const actions = new ContainerBuilder().addTextDisplayComponents(
+		new TextDisplayBuilder().setContent(StringUtils.formatHeader(i18n.t("commands:report.city.heal.actions", { lng })))
+	);
+	addInnShortcuts(actions, data, lng);
+	addDoctorOffer(actions, data, lng);
+	addHealNavigation(actions, lng);
 
 	return {
-		containers: [container],
+		containers: [consultation, actions],
 		createCollector: createHealMenuCollector(params)
 	};
 }

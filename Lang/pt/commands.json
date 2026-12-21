@@ -909,7 +909,8 @@
         "label": "Tratar-se",
         "description": "Remédios, médico e tratamentos disponíveis na cidade.",
         "button": "Ver remédios",
-        "title": "{{pseudo}}, tratamentos",
+        "title": "{{pseudo}}, o médico examina-te",
+        "actions": "Tratamentos na cidade",
         "goToInn": "Ir à pousada"
       },
       "placeholder": "Escolher algo para fazer",

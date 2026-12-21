@@ -1654,7 +1654,8 @@
         "label": "Se soigner",
         "description": "Les remèdes, le médecin et les soins disponibles en ville.",
         "button": "Voir les remèdes",
-        "title": "{{pseudo}}, se soigner",
+        "title": "{{pseudo}}, le médecin vous examine",
+        "actions": "Soins en ville",
         "goToInn": "Aller à l'auberge"
       }
     },

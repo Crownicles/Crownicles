@@ -119,26 +119,40 @@ describe("« Se soigner » in the city", () => {
 		vi.clearAllMocks();
 	});
 
-	it("shows the sheet with where to find each remedy, and leads to the inn of the city", async () => {
+	it("separates the diagnosis and remedies from the inn, paid treatment and navigation", async () => {
 		const menu = getHealMenu(paramsOf(packetOf({
 			affectionSheet: sheet(REMEDY_SOURCES.CITY_INN),
+			health: { current: 167, max: 220 },
+			doctorPrice: 2650,
 			inns: [
 				{
-					innId: "1", meals: [], rooms: []
+					innId: "lordInn", meals: [], rooms: []
 				}
 			]
-		})));
-		const text = rendered(menu.containers);
-
-		expect(text).toContain("**Blessé**");
-		expect(text).toContain("**Fin naturelle**");
-		expect(text).toContain("Vous subissez plus de dégâts.");
-		expect(text).toContain("**Lit** : à l'auberge de cette ville");
-		expect(text).toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}1`);
+		}, [ReactionCollectorDoctorReaction.name])));
+		if (!("containers" in menu)) {
+			throw new Error("Expected a Components V2 care menu");
+		}
+		expect(menu.containers).toHaveLength(2);
+		const [consultation, actions] = menu.containers.map(container => rendered([container]));
+		expect(consultation).toContain("Player, le médecin vous examine");
+		expect(consultation).toContain("**Blessé**");
+		expect(consultation).toContain("**Fin naturelle**");
+		expect(consultation).toContain("Vous subissez plus de dégâts.");
+		expect(consultation).toContain("**Lit** : à l'auberge de cette ville");
+		expect(consultation).not.toContain("custom_id");
+		expect(actions).toContain("Soins en ville");
+		expect(actions).toContain("L'Auberge du Seigneur");
+		expect(actions).toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
+		expect(actions).toContain("167 → 220 PV");
+		expect(actions).toContain(ReportCityMenuIds.DOCTOR_CONFIRM);
+		expect(actions).toContain(ReportCityMenuIds.BACK_TO_CITY);
+		expect(actions).toContain(ReportCityMenuIds.STAY_IN_CITY);
+		expect(actions).not.toContain("**Fin naturelle**");
 
 		const { nestedMenus, click } = collectorOf(menu.createCollector);
-		await click(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}1`);
-		expect(nestedMenus.changeMenu).toHaveBeenCalledWith(`${ReportCityMenuIds.INN_PREFIX}1`);
+		await click(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
+		expect(nestedMenus.changeMenu).toHaveBeenCalledWith(`${ReportCityMenuIds.INN_PREFIX}lordInn`);
 		await click(ReportCityMenuIds.BACK_TO_CITY);
 		expect(nestedMenus.changeToMainMenu).toHaveBeenCalledOnce();
 	});
