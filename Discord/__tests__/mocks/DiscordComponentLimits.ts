@@ -9,7 +9,10 @@ function countTree(component: RenderedComponent): number {
 
 /** Count the wire payload independently of the menu builder, across all containers in one message. */
 export function messageComponentCount(payload: unknown): number {
-	if (!payload || typeof payload !== "object" || !("components" in payload) || !Array.isArray(payload.components)) {
+	if (!payload || typeof payload !== "object") {
+		return 0;
+	}
+	if (!("components" in payload) || !Array.isArray(payload.components)) {
 		return 0;
 	}
 	const components: RenderedComponent[] = JSON.parse(JSON.stringify(payload.components));
