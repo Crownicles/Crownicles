@@ -21,6 +21,14 @@ type MessageEdit = {
 	flags: string[];
 };
 
+function getLastEdit(edit: ReturnType<typeof vi.fn>): MessageEdit {
+	const lastCall = edit.mock.calls.at(-1);
+	if (!lastCall) {
+		throw new Error("The message was never edited");
+	}
+	return lastCall[0] as MessageEdit;
+}
+
 function createButton(customId: string): ButtonBuilder {
 	return new ButtonBuilder()
 		.setCustomId(customId)
@@ -36,6 +44,7 @@ async function sendMainMenu(mainMenu: CrowniclesNestedMenu, menus: Map<string, C
 	edit: ReturnType<typeof vi.fn>;
 }> {
 	const edit = vi.fn().mockResolvedValue(undefined);
+	// Partial fakes: the menus only use these two methods of the Discord objects
 	const message = { edit } as unknown as Message;
 	const interaction = {
 		editReply: vi.fn().mockResolvedValue(message)
@@ -48,7 +57,7 @@ async function sendMainMenu(mainMenu: CrowniclesNestedMenu, menus: Map<string, C
 }
 
 function getButtons(edit: ReturnType<typeof vi.fn>): APIButtonComponentWithCustomId[] {
-	const { components } = edit.mock.calls.at(-1)![0] as MessageEdit;
+	const { components } = getLastEdit(edit);
 	const container = components[0].toJSON() as APIContainerComponent;
 	return container.components.flatMap(component => {
 		if (component.type === ComponentType.ActionRow) {
@@ -77,7 +86,7 @@ describe("CrowniclesNestedMenus", () => {
 
 		await nestedMenus.changeMenu("detail");
 
-		expect((edit.mock.calls.at(-1)![0] as MessageEdit).flags).toEqual(["IsComponentsV2"]);
+		expect(getLastEdit(edit).flags).toEqual(["IsComponentsV2"]);
 		expect(getButtons(edit).map(button => button.custom_id)).toEqual(["confirm"]);
 	});
 
