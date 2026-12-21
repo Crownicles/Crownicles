@@ -2971,7 +2971,7 @@
     "mainDescription": "Selecione uma categoria para gerir o seu equipamento.",
     "categoryHeader": "**{{category}}**",
     "equippedSection": "{objeto equipado} **Objeto equipado:**",
-    "reserveSection": "{**Reserva ({{count}}/{{max}}) :**",
+    "reserveSection": "{emote:equipCommand.reserve} **Reserva ({{count}}/{{max}}) :**",
     "noEquippedItem": "Nenhum artigo instalado",
     "noReserveItems": "Nenhum item na reserva",
     "reserveFull": "Reserva total",
