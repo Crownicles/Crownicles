@@ -2,7 +2,7 @@ import Player from "../../core/database/game/models/Player";
 import { LogsReadRequests } from "../../core/database/logs/LogsReadRequests";
 import { BigEvent } from "../BigEvent";
 import { DAYS } from "../../../../Lib/src/constants/TimeConstants";
-import { QuestId } from "../../../../Lib/src/constants/QuestConstants";
+import { StepQuestId } from "../../../../Lib/src/constants/QuestConstants";
 import { getQuestProgress } from "../../core/quests/Quests";
 
 const dateFunctions: {
@@ -132,7 +132,7 @@ export interface BigEventTrigger {
 	 * waits for the steps before it and is not played again once its own step is done
 	 */
 	questSteps?: {
-		questId: QuestId;
+		questId: StepQuestId;
 		min?: number;
 		max?: number;
 	};

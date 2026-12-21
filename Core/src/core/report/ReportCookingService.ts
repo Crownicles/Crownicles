@@ -82,6 +82,7 @@ import { updateCollectMaterialsMission } from "../utils/MaterialLootUtils";
 import { MaterialQuantity } from "../../../../Lib/src/types/MaterialQuantity";
 import type { CookingUseLogParams } from "../database/logs/LogsCityLogger";
 import type { CookingRecipeId } from "../../../../Lib/src/types/CookingRecipe";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 
 interface PlayerAndHome {
 	player: Player;
@@ -1028,6 +1029,7 @@ async function executeReadyCookingCraftUnderLock(
 	reply: CraftReply
 ): Promise<CrowniclesPacket[]> {
 	const response: CrowniclesPacket[] = [];
+	const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(craftContext.player);
 	const result = await executeCraftWithinWeeklyLimitUnderLock(craftContext, reply.discoveryPackets);
 	if (!result) {
 		return [await buildBlockedCraftResponse(buildTimePotionLimitBlock(craftContext))];
@@ -1057,7 +1059,7 @@ async function executeReadyCookingCraftUnderLock(
 	});
 	response.push(buildCookingCraftResponsePacket({
 		craftContext, result, outputResult, menu
-	}));
+	}), ...await buildRecipesQuestPackets(craftContext.player, recipesKnownBefore, result.discoveredRecipes));
 	appendInventorySwapPackets(response, outputResult.inventorySwapPackets);
 	logCookingUse(buildCookingUseLogParams({
 		craftContext, result, outputResult
@@ -1151,8 +1153,12 @@ export async function handleCookingCraft(
 			getCraftLockKeys(data, packet.recipeId)
 		);
 
-		// A first dose can finish a campaign before the craft answer exists. Discord consumes the first packet as that answer.
-		return [...response, ...discoveryPackets];
+		/*
+		 * A first dose can finish a campaign before the craft answer exists. Discord consumes the first packet as that answer,
+		 * and what the dose completed comes before what the craft then announces, so that the quests never go backwards
+		 */
+		response.splice(1, 0, ...discoveryPackets);
+		return response;
 	}
 	catch (error) {
 		if (error instanceof LockedRowNotFoundError) {

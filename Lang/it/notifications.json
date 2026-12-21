@@ -7,6 +7,8 @@
     "stepDone": "{emote:quests.stepDone} Fase completata",
     "nextStep": "{emote:quests.stepCurrent} Fase successiva",
     "nextStepValue": "**Fase {{stepNumber}}**: {{label}}\n{{hint}}",
+    "categoriesCompleted_one": "{emote:quests.stepDone} Fonte completata",
+    "categoriesCompleted_other": "{emote:quests.stepDone} Fonti completate",
     "completed": "{emote:quests.completed} Missione completata",
     "completedValue": "Tutte le fasi di questa missione sono state completate: viene aggiunta alle tue missioni completate.",
     "journal": "{emote:quests.icon} Diario delle missioni",

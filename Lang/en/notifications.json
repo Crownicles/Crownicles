@@ -7,6 +7,8 @@
     "stepDone": "{emote:quests.stepDone} Step completed",
     "nextStep": "{emote:quests.stepCurrent} Next step",
     "nextStepValue": "**Step {{stepNumber}}**: {{label}}\n{{hint}}",
+    "categoriesCompleted_one": "{emote:quests.stepDone} Source completed",
+    "categoriesCompleted_other": "{emote:quests.stepDone} Sources completed",
     "completed": "{emote:quests.completed} Quest completed",
     "completedValue": "All the steps in this quest have been completed: it has been added to your completed quests.",
     "journal": "{emote:quests.icon} Quest Log",

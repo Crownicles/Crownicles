@@ -7,7 +7,7 @@ import {
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	QUEST_IDS, QuestConstants
+	QUEST_IDS, QUEST_UPDATE_KINDS, QuestConstants
 } from "../../../../Lib/src/constants/QuestConstants";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { LogsQuestRequests } from "../../../src/core/database/logs/requests/LogsQuestRequests";
@@ -16,11 +16,17 @@ import { PlayerTalismansManager } from "../../../src/core/database/game/models/P
 import { LogsReadRequests } from "../../../src/core/database/logs/LogsReadRequests";
 import { Homes } from "../../../src/core/database/game/models/Home";
 import { HomeGardenSlots } from "../../../src/core/database/game/models/HomeGardenSlot";
+import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
+import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
+import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
+import { RecipeDiscoverySource } from "../../../../Lib/src/constants/CookingConstants";
 
 const player = {
 	id: 1,
 	keycloakId: "keycloak",
-	guildId: null
+	guildId: null,
+	level: 1,
+	cookingLevel: 1
 } as never;
 
 const {
@@ -68,6 +74,8 @@ describe("Quests progress", () => {
 		vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(false);
 		vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(0);
 		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
+		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
+		vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({ getCampaignBlob: () => "0" } as never);
 	});
 
 	it("only returns the quests whose first step is completed", async () => {
@@ -115,6 +123,24 @@ describe("Quests progress", () => {
 				hasCloneTalisman: false
 			});
 			expect(await getStepsDone(QUEST_IDS.EXPEDITION_TALISMANS)).toBe(2);
+		});
+	});
+
+	describe("cooking recipes", () => {
+		it("is obtained with the first recipe learned from a source, the recipes known from the start aside", async () => {
+			const witchRecipe = RecipeDiscoveryService.getSourceRecipes(RecipeDiscoverySource.WITCH)[0];
+			vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([witchRecipe.id]);
+
+			const quest = (await getObtainedQuestsProgress(player)).find(obtained => obtained.questId === QUEST_IDS.COOKING_RECIPES);
+
+			expect(quest).toMatchObject({
+				categories: expect.arrayContaining([
+					expect.objectContaining({
+						categoryId: RecipeDiscoverySource.WITCH,
+						found: 1
+					})
+				])
+			});
 		});
 	});
 
@@ -249,9 +275,41 @@ describe("Quests progress", () => {
 				stepId: "successfulExpedition"
 			});
 			expect(response).toHaveLength(1);
+			expect(response[0]).toMatchObject({
+				quest: {
+					questId: QUEST_IDS.EXPEDITION_TALISMANS,
+					stepsDone: 3
+				},
+				update: QUEST_UPDATE_KINDS.PROGRESSED
+			});
+		});
+
+		it.each([
+			["meetVelanna", QUEST_UPDATE_KINDS.OBTAINED],
+			["cloneTalisman", QUEST_UPDATE_KINDS.COMPLETED]
+		] as const)("tells whether completing the step %s obtains or completes the quest", async (stepId, update) => {
+			const response: CrowniclesPacket[] = [];
+			await notifyQuestStepCompleted(response, player, {
+				questId: QUEST_IDS.EXPEDITION_TALISMANS,
+				stepId
+			});
+			expect((response[0] as QuestUpdatedPacket).update).toBe(update);
+		});
+
+		it("announces the step when its trace is already readable", async () => {
+			mockTalismans({
+				hasTalisman: true,
+				hasCloneTalisman: false
+			});
+			const response: CrowniclesPacket[] = [];
+			await notifyQuestStepCompleted(response, player, {
+				questId: QUEST_IDS.EXPEDITION_TALISMANS,
+				stepId: "anchorTalisman"
+			});
+			expect(response).toHaveLength(1);
 			expect((response[0] as QuestUpdatedPacket).quest).toEqual({
 				questId: QUEST_IDS.EXPEDITION_TALISMANS,
-				stepsDone: 3
+				stepsDone: 2
 			});
 		});
 

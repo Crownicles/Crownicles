@@ -64,6 +64,21 @@ export abstract class MapCache {
 		return depths;
 	}
 
+	/**
+	 * Final PVE boss locations: pve_island locations whose only outgoing links go to pve_exit (dead-ends)
+	 */
+	static computeFinalPveBossMapIds(): number[] {
+		return MapLocationDataController.instance.getWithAttributes([MapConstants.MAP_ATTRIBUTES.PVE_ISLAND])
+			.filter(location => {
+				const outgoingLinks = MapLinkDataController.instance.getLinksByMapStart(location.id);
+				return outgoingLinks.length > 0 && outgoingLinks.every(link => {
+					const endMap = MapLocationDataController.instance.getById(link.endMap);
+					return endMap?.attribute === MapConstants.MAP_ATTRIBUTES.PVE_EXIT;
+				});
+			})
+			.map(location => location.id);
+	}
+
 	static async init(): Promise<void> {
 		// Boat links entry only
 		const boatEntryMapLinksObjects = MapLinkDataController.instance.getFromAttributeToAttribute(MapConstants.MAP_ATTRIBUTES.MAIN_CONTINENT, MapConstants.MAP_ATTRIBUTES.PVE_ISLAND_ENTRY);
@@ -108,17 +123,7 @@ export abstract class MapCache {
 		this.hauntedMapLinks = MapLinkDataController.instance.getFromAttributeToAttribute(MapConstants.MAP_ATTRIBUTES.HAUNTED, MapConstants.MAP_ATTRIBUTES.HAUNTED)
 			.map(mapLink => mapLink.id);
 
-		// Final PVE boss locations: pve_island locations whose only outgoing links go to pve_exit (dead-ends)
-		const pveIslandLocations = MapLocationDataController.instance.getWithAttributes([MapConstants.MAP_ATTRIBUTES.PVE_ISLAND]);
-		this.finalPveBossMapIds = pveIslandLocations
-			.filter(location => {
-				const outgoingLinks = MapLinkDataController.instance.getLinksByMapStart(location.id);
-				return outgoingLinks.length > 0 && outgoingLinks.every(link => {
-					const endMap = MapLocationDataController.instance.getById(link.endMap);
-					return endMap?.attribute === MapConstants.MAP_ATTRIBUTES.PVE_EXIT;
-				});
-			})
-			.map(location => location.id);
+		this.finalPveBossMapIds = this.computeFinalPveBossMapIds();
 
 		this.pveIslandMapDepths = this.computePveIslandMapDepths();
 

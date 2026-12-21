@@ -7,6 +7,8 @@
     "stepDone": "{emote:quests.stepDone} Etapa concluída",
     "nextStep": "{emote:quests.stepCurrent} Próximo passo",
     "nextStepValue": "**Etapa {{stepNumber}}**: {{label}}\n{{hint}}",
+    "categoriesCompleted_one": "{emote:quests.stepDone} Fonte concluída",
+    "categoriesCompleted_other": "{emote:quests.stepDone} Fontes concluídas",
     "completed": "{emote:quests.completed} Missão concluída",
     "completedValue": "Todas as etapas desta missão foram concluídas: ela passa a fazer parte das suas missões concluídas.",
     "journal": "{emote:quests.icon} Diário de missões",

@@ -23,7 +23,9 @@ import {
 	RecipeDiscoveryOffer, RecipeDiscoveryService
 } from "../cooking/RecipeDiscoveryService";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
+import PlayerCookingRecipe from "../database/game/models/PlayerCookingRecipe";
 
 /**
  * Build the end callback handling the player's decision on the recipe purchase offer.
@@ -41,6 +43,7 @@ function getRecipeShopEndCallback(player: Player, source: RecipeShopSource, offe
 			if (refuseSpendingWhileInDebt(lockedPlayer, response)) {
 				return;
 			}
+			const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(lockedPlayer);
 			const bought = await RecipeDiscoveryService.discoverAndPay({
 				player: lockedPlayer,
 				recipeId: offer.recipe.id,
@@ -51,11 +54,12 @@ function getRecipeShopEndCallback(player: Player, source: RecipeShopSource, offe
 				response.push(makePacket(SmallEventRecipeShopCannotBuyPacket, { source }));
 				return;
 			}
+			const recipe = RecipeDiscoveryService.toDisplayInfo(offer.recipe);
 			response.push(makePacket(SmallEventRecipeShopAcceptedPacket, {
 				source,
-				recipe: RecipeDiscoveryService.toDisplayInfo(offer.recipe),
+				recipe,
 				recipeCost: offer.cost
-			}));
+			}), ...await buildRecipesQuestPackets(lockedPlayer, recipesKnownBefore, [recipe]));
 		});
 	};
 }

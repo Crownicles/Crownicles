@@ -81,6 +81,7 @@ describe("first remedy doses", () => {
 			inventory.push(potion(item.id, InventoryConstants.REMEDY_POCKET));
 			return Promise.resolve(true);
 		});
+		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 	});
 
 	it("completes the active campaign with the first dose on learning and forwards its reward", async () => {

@@ -32,9 +32,11 @@ import { WitchActionOutcomeType } from "../../../../Lib/src/types/WitchActionOut
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import PlayerCookingRecipe from "../database/game/models/PlayerCookingRecipe";
 
 
 type WitchEventSelection = {
@@ -95,8 +97,11 @@ async function givePotion(context: PacketContext, player: Player, potionToGive: 
  * @param context
  * @param player
  * @param response
+ * @returns the recipes the player knew right before the witch taught one, empty when she could not teach any.
+ * Read once the potion is given, which can complete a mission teaching another recipe
  */
-async function applyOutcome(result: SmallEventWitchResultPacket, selectedEvent: WitchAction, context: PacketContext, player: Player, response: CrowniclesPacket[]): Promise<void> {
+async function applyOutcome(result: SmallEventWitchResultPacket, selectedEvent: WitchAction, context: PacketContext, player: Player, response: CrowniclesPacket[]): Promise<string[]> {
+	let recipesKnownBefore: string[] = [];
 	const { outcome } = result;
 	if (selectedEvent.forceEffect || outcome === WitchActionOutcomeType.EFFECT) {
 		await selectedEvent.giveEffect(player, response);
@@ -116,12 +121,14 @@ async function applyOutcome(result: SmallEventWitchResultPacket, selectedEvent: 
 
 		// Discover a cooking recipe matching the potion nature
 		const potionNature = potionToGive.subType ?? ItemNature.NONE;
+		recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
 		const discovered = await RecipeDiscoveryService.discoverWitchRecipe(player, potionNature);
 		if (discovered) {
 			result.discoveredRecipe = RecipeDiscoveryService.toDisplayInfo(discovered);
 		}
 	}
 	await player.save();
+	return recipesKnownBefore;
 }
 
 function getEndCallback(player: Player): EndCallback {
@@ -170,9 +177,10 @@ async function runWitchEndCallbackUnderLock(
 		return;
 	}
 
-	await applyOutcome(resultPacket, selectedEvent, collector.context, player, response);
+	const recipesKnownBefore = await applyOutcome(resultPacket, selectedEvent, collector.context, player, response);
+	const { discoveredRecipe } = resultPacket;
 
-	response.push(resultPacket);
+	response.push(resultPacket, ...await buildRecipesQuestPackets(player, recipesKnownBefore, discoveredRecipe ? [discoveredRecipe] : []));
 
 	await selectedEvent.checkMissionsWitchAction(player, outcome, response);
 }

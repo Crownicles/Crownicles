@@ -40,10 +40,12 @@ import {
 import { assertUnderLock } from "../../../../Lib/src/locks/CLSNamespace";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 import { RecipeDiscoverySource } from "../../../../Lib/src/constants/CookingConstants";
 import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { importCompiledFolderExports } from "../utils/DynamicImportUtils";
 import { missionInterface as defaultMissionInterface } from "./DefaultInterface";
+import PlayerCookingRecipe from "../database/game/models/PlayerCookingRecipe";
 
 
 type MissionPayout = Pick<MissionsCompletedPacket, "moneyBlessingBonus"> & { player: Player };
@@ -230,6 +232,7 @@ export abstract class MissionsController {
 		if (completedMissions.length === 0) {
 			return player;
 		}
+		const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
 		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(
 			player,
 			RecipeDiscoverySource.CAMPAIGN_MILESTONE,
@@ -248,7 +251,7 @@ export abstract class MissionsController {
 			...payout.moneyBlessingBonus ? { moneyBlessingBonus: payout.moneyBlessingBonus } : {},
 			...nextCampaignMission ? { nextCampaignMission } : {},
 			...discoveredRecipes.length > 0 ? { discoveredRecipes } : {}
-		}));
+		}), ...await buildRecipesQuestPackets(player, recipesKnownBefore, discoveredRecipes));
 		await MissionsController.giveCampaignPetRewards(completedMissions, player, response);
 		return player;
 	}

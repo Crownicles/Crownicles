@@ -8,6 +8,8 @@ import {
 import { TravelTime } from "../../../src/core/maps/TravelTime";
 import { MissionsController } from "../../../src/core/missions/MissionsController";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../../../src/core/quests/CookingRecipesQuest";
+import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import {
 	generateRandomItem, giveItemToPlayer
 } from "../../../src/core/utils/ItemUtils";
@@ -26,6 +28,7 @@ import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/
 import {
 	AFFECTION_CASES, afflict, areChoicesMasked, createTestPlayer, endWithoutReaction, ignoresOtherPlayers, isBlocked, packetOf, react, runSmallEvent, TestPlayer, useSmallEventHarness
 } from "./SmallEventHarness";
+import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 
 // The sheet asks where to find the cooked remedies, which reads the inventory and the recipes: none known here
 vi.mock("../../../src/core/alterations/CookedRemedies", async importOriginal => ({
@@ -37,6 +40,11 @@ vi.mock("../../../src/core/alterations/CookedRemedies", async importOriginal => 
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
 	withLockedPlayerAndMissionsSafe: (await import("./SmallEventHarness")).lockedPlayerPassthrough
+}));
+
+vi.mock("../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
+	...await importOriginal<typeof import("../../../src/core/quests/CookingRecipesQuest")>(),
+	buildRecipesQuestPackets: vi.fn().mockResolvedValue([])
 }));
 
 vi.mock("../../../src/core/utils/ItemUtils", async importOriginal => {
@@ -85,6 +93,7 @@ describe("witch small event", () => {
 		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(null);
 		vi.mocked(generateRandomItem).mockClear();
 		vi.mocked(giveItemToPlayer).mockClear();
+		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 	});
 
 	describe("offered actions", () => {
@@ -175,11 +184,34 @@ describe("witch small event", () => {
 			id: "recipe", level: 2
 		};
 		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(recipe as never);
+		const recipesQuestPacket = new QuestUpdatedPacket();
+		vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
 
 		const response = await chooseIngredient(player, "rat");
 
 		expect(packetOf(response, SmallEventWitchResultPacket).discoveredRecipe).toEqual(RecipeDiscoveryService.toDisplayInfo(recipe as never));
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, [], [RecipeDiscoveryService.toDisplayInfo(recipe as never)]);
+		expect(response.indexOf(recipesQuestPacket)).toBe(response.indexOf(packetOf(response, SmallEventWitchResultPacket)) + 1);
 		expect(player.save).toHaveBeenCalled();
+	});
+
+	it("reads the recipes known once the potion is given, which can complete a mission teaching another recipe", async () => {
+		const player = createTestPlayer();
+		mockDraws(WitchActionOutcomeType.POTION);
+		const known: string[] = [];
+		vi.mocked(PlayerCookingRecipe.getDiscoveredRecipeIds).mockImplementation(() => Promise.resolve([...known]));
+		vi.mocked(giveItemToPlayer).mockImplementationOnce(() => {
+			known.push("taught_by_a_mission");
+			return Promise.resolve();
+		});
+		const recipe = {
+			id: "recipe", level: 2
+		};
+		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(recipe as never);
+
+		await chooseIngredient(player, "rat");
+
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, ["taught_by_a_mission"], [RecipeDiscoveryService.toDisplayInfo(recipe as never)]);
 	});
 
 	it("gives a potion without effect when the ingredient has no potion of its own", async () => {

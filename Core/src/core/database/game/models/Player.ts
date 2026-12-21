@@ -105,6 +105,7 @@ import { getSlotCountForCategory } from "../../../../../../Lib/src/types/HomeFea
 import { RecipeDiscoveryService } from "../../../cooking/RecipeDiscoveryService";
 import { RecipeDisplayInfo } from "../../../../../../Lib/src/types/CookingTypes";
 import { RecipeDiscoverySource } from "../../../../../../Lib/src/constants/CookingConstants";
+import { buildRecipesQuestPackets } from "../../../quests/CookingRecipesQuest";
 import { buildNewItemSlotData } from "../../../utils/ItemSlotUtils";
 import type { AiPersonality } from "../../../../../../Lib/src/constants/AiPersonalityConstants";
 import { applyKingChallengeProgressUnderLock } from "../../../kingChallenge/KingChallenge";
@@ -115,6 +116,7 @@ import {
 	capHealthLoss, getFullRecoveryTime
 } from "../../../../../../Lib/src/utils/RespawnUtils";
 import { MoneyFrozenByDebtError } from "../../../death/MoneyFrozenByDebtError";
+import PlayerCookingRecipe from "./PlayerCookingRecipe";
 
 export type PlayerEditValueParameters = {
 	player: Player;
@@ -808,9 +810,11 @@ export class Player extends Model {
 		crowniclesInstance?.logsDatabase.logLevelChange(this.keycloakId, this.level)
 			.then();
 
+		const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(this);
 		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(this, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, this.level, response);
 
 		await this.addLevelUpPacket(response, this.level, discoveredRecipes);
+		response.push(...await buildRecipesQuestPackets(this, recipesKnownBefore, discoveredRecipes));
 
 		await this.processLevelUps(response);
 	}

@@ -1,8 +1,10 @@
 import Player from "../database/game/models/Player";
 import {
-	QUEST_IDS, QuestConstants, QuestId, QuestStepId
+	CollectionQuestId, QUEST_IDS, QUEST_UPDATE_KINDS, QuestConstants, QuestId, QuestStepId, QuestUpdateKind, StepQuestId
 } from "../../../../Lib/src/constants/QuestConstants";
-import { QuestProgress } from "../../../../Lib/src/types/QuestProgress";
+import {
+	CollectionQuestProgress, QuestProgress
+} from "../../../../Lib/src/types/QuestProgress";
 import { PlayerTalismansManager } from "../database/game/models/PlayerTalismans";
 import { LogsReadRequests } from "../database/logs/LogsReadRequests";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
@@ -13,6 +15,8 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
+import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
+import { computeCookingRecipesQuestProgress } from "./CookingRecipesQuest";
 import { LogsQuestRequests } from "../database/logs/requests/LogsQuestRequests";
 
 type QuestStepCheck = () => boolean | Promise<boolean>;
@@ -25,7 +29,9 @@ type KnownStep = {
 	done: boolean;
 };
 
-type QuestProgressComputer = (player: Player, knownStep?: KnownStep) => Promise<number>;
+type StepQuestProgressComputer = (player: Player, knownStep?: KnownStep) => Promise<number>;
+
+type CollectionQuestProgressComputer = (player: Player) => Promise<CollectionQuestProgress>;
 
 export type SeedsQuestStepId = QuestStepId<typeof QUEST_IDS.SEEDS>;
 
@@ -34,18 +40,18 @@ export type SealedLetterQuestStepId = QuestStepId<typeof QUEST_IDS.SEALED_LETTER
 /**
  * A step of a given quest
  */
-export type QuestStepReference<Q extends QuestId> = {
+export type QuestStepReference<Q extends StepQuestId> = {
 	questId: Q;
 	stepId: QuestStepId<Q>;
 };
 
-function getQuestSteps<Q extends QuestId>(questId: Q): readonly QuestStepId<Q>[] {
+function getQuestSteps<Q extends StepQuestId>(questId: Q): readonly QuestStepId<Q>[] {
 	return QuestConstants.STEPS[questId];
 }
 
-type StepCompletion<Q extends QuestId> = (step: QuestStepId<Q>) => boolean | Promise<boolean>;
+type StepCompletion<Q extends StepQuestId> = (step: QuestStepId<Q>) => boolean | Promise<boolean>;
 
-function withKnownStep<Q extends QuestId>(isStepCompleted: StepCompletion<Q>, knownStep?: KnownStep): StepCompletion<Q> {
+function withKnownStep<Q extends StepQuestId>(isStepCompleted: StepCompletion<Q>, knownStep?: KnownStep): StepCompletion<Q> {
 	return step => knownStep?.stepId === step ? knownStep.done : isStepCompleted(step);
 }
 
@@ -53,7 +59,7 @@ function withKnownStep<Q extends QuestId>(isStepCompleted: StepCompletion<Q>, kn
  * Count the completed steps of a quest. Completing a step implies the previous ones are completed,
  * so the steps are checked from the last one and the checks of the earlier steps are skipped as soon as one is completed.
  */
-async function countCompletedSteps<Q extends QuestId>(questId: Q, isStepCompleted: StepCompletion<Q>): Promise<number> {
+async function countCompletedSteps<Q extends StepQuestId>(questId: Q, isStepCompleted: StepCompletion<Q>): Promise<number> {
 	const steps = getQuestSteps(questId);
 	for (let index = steps.length - 1; index >= 0; index--) {
 		if (await isStepCompleted(steps[index])) {
@@ -67,7 +73,7 @@ async function countCompletedSteps<Q extends QuestId>(questId: Q, isStepComplete
  * Count the steps of a quest done in their order: a step only counts once every previous one is done.
  * For a quest whose steps are independent objectives, where completing one says nothing of the others
  */
-async function countStepsDoneInOrder<Q extends QuestId>(questId: Q, isStepCompleted: StepCompletion<Q>): Promise<number> {
+async function countStepsDoneInOrder<Q extends StepQuestId>(questId: Q, isStepCompleted: StepCompletion<Q>): Promise<number> {
 	const steps = getQuestSteps(questId);
 	for (let index = 0; index < steps.length; index++) {
 		if (!await isStepCompleted(steps[index])) {
@@ -120,30 +126,51 @@ async function computeSealedLetterProgress(player: Player, knownStep?: KnownStep
 	return await countStepsDoneInOrder(QUEST_IDS.SEALED_LETTER, withKnownStep(step => checks[step](), knownStep));
 }
 
-const QUEST_PROGRESS_COMPUTERS: Record<QuestId, QuestProgressComputer> = {
+const STEP_QUEST_PROGRESS_COMPUTERS: Record<StepQuestId, StepQuestProgressComputer> = {
 	[QUEST_IDS.EXPEDITION_TALISMANS]: computeExpeditionTalismansProgress,
 	[QUEST_IDS.SEEDS]: computeSeedsProgress,
 	[QUEST_IDS.SEALED_LETTER]: computeSealedLetterProgress
 };
 
-/**
- * Progress of a player in a quest, obtained or not
- */
-export async function getQuestProgress(player: Player, questId: QuestId): Promise<number> {
-	return await QUEST_PROGRESS_COMPUTERS[questId](player);
+const COLLECTION_QUEST_PROGRESS_COMPUTERS: Record<CollectionQuestId, CollectionQuestProgressComputer> = {
+	[QUEST_IDS.COOKING_RECIPES]: computeCookingRecipesQuestProgress
+};
+
+async function computeQuestProgress(player: Player, questId: QuestId): Promise<QuestProgress> {
+	if (QuestProgressUtils.isCollectionQuestId(questId)) {
+		return await COLLECTION_QUEST_PROGRESS_COMPUTERS[questId](player);
+	}
+	return {
+		questId,
+		stepsDone: await STEP_QUEST_PROGRESS_COMPUTERS[questId](player)
+	};
 }
 
 /**
- * Progress of a player in the quests they obtained, a quest being obtained with its first step.
+ * Progress of a player in a quest followed by steps, obtained or not
+ */
+export async function getQuestProgress(player: Player, questId: StepQuestId): Promise<number> {
+	return await STEP_QUEST_PROGRESS_COMPUTERS[questId](player);
+}
+
+/**
+ * Progress of a player in the quests they obtained, a quest being obtained with its first progress.
  * Quests grant nothing by themselves: their progress is read from the state the game already keeps
  */
 export async function getObtainedQuestsProgress(player: Player): Promise<QuestProgress[]> {
 	const quests = await Promise.all(Object.values(QUEST_IDS)
-		.map(async questId => ({
-			questId,
-			stepsDone: await QUEST_PROGRESS_COMPUTERS[questId](player)
-		})));
-	return quests.filter(quest => quest.stepsDone > 0);
+		.map(questId => computeQuestProgress(player, questId)));
+	return quests.filter(QuestProgressUtils.isObtained);
+}
+
+/**
+ * Whether completing a step obtains, makes progress in or completes its quest
+ */
+function getStepQuestUpdateKind(stepsDone: number, stepCount: number): QuestUpdateKind {
+	if (stepsDone >= stepCount) {
+		return QUEST_UPDATE_KINDS.COMPLETED;
+	}
+	return stepsDone === 1 ? QUEST_UPDATE_KINDS.OBTAINED : QUEST_UPDATE_KINDS.PROGRESSED;
 }
 
 /**
@@ -161,12 +188,13 @@ export function getSeedsQuestStepOfPlant(plantId: PlantId | 0): SeedsQuestStepId
  * Nothing is sent when the quest does not progress: a later step of a quest whose steps imply the previous ones was already
  * completed, or a previous step of a quest followed in order is still missing.
  */
-export async function notifyQuestStepCompleted<Q extends QuestId>(
+export async function notifyQuestStepCompleted<Q extends StepQuestId>(
 	response: CrowniclesPacket[],
 	player: Player,
 	questStep: QuestStepReference<Q>
 ): Promise<void> {
-	const computeProgress = QUEST_PROGRESS_COMPUTERS[questStep.questId];
+	const steps = getQuestSteps(questStep.questId);
+	const computeProgress = STEP_QUEST_PROGRESS_COMPUTERS[questStep.questId];
 	const [stepsDoneWithoutStep, stepsDoneWithStep] = await Promise.all([
 		computeProgress(player, {
 			stepId: questStep.stepId, done: false
@@ -183,7 +211,8 @@ export async function notifyQuestStepCompleted<Q extends QuestId>(
 		quest: {
 			questId: questStep.questId,
 			stepsDone: stepsDoneWithStep
-		}
+		},
+		update: getStepQuestUpdateKind(stepsDoneWithStep, steps.length)
 	}));
 }
 

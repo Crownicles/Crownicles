@@ -88,6 +88,20 @@ export class RecipeDiscoveryService {
 	}
 
 	/**
+	 * Get every recipe a source teaches, in the order the source teaches them
+	 */
+	static getSourceRecipes(source: RecipeDiscoverySource): CookingRecipe[] {
+		return RecipeDiscoveryService.getSortedCandidates(r => isDiscoveredFrom(r, source));
+	}
+
+	/**
+	 * Price of the next recipe sold by a merchant, the price rising with each recipe already bought from them and staying at the last one afterwards
+	 */
+	static getRecipeCost(costs: readonly number[], alreadyDiscovered: number): number {
+		return costs[Math.min(alreadyDiscovered, costs.length - 1)];
+	}
+
+	/**
 	 * Discover every given recipe the player does not know yet, and return the newly discovered ones.
 	 */
 	private static async discoverAll(player: Player, recipes: CookingRecipe[], target: FirstDoseMissionTarget): Promise<RecipeDisplayInfo[]> {
@@ -106,9 +120,7 @@ export class RecipeDiscoveryService {
 	 */
 	static getProgressionUnlocks(source: ProgressionRecipeSource): ProgressionRecipeUnlock[] {
 		const milestones = PROGRESSION_RECIPE_MILESTONES[source];
-		return RecipeDiscoveryService.getSortedCandidates(
-			r => isDiscoveredFrom(r, source)
-		)
+		return RecipeDiscoveryService.getSourceRecipes(source)
 			.slice(0, milestones.length)
 			.map((recipe, index) => ({
 				recipe,
@@ -131,8 +143,7 @@ export class RecipeDiscoveryService {
 	 * Count how many recipes from a given source the player has already discovered
 	 */
 	static async countDiscoveredFromSource(player: Player, source: RecipeDiscoverySource): Promise<number> {
-		const sourceRecipeIds = CookingRecipeDataController.instance.getAll()
-			.filter(r => isDiscoveredFrom(r, source))
+		const sourceRecipeIds = RecipeDiscoveryService.getSourceRecipes(source)
 			.map(r => r.id);
 		const discoveredIds = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
 		return sourceRecipeIds.filter(id => discoveredIds.includes(id)).length;
@@ -144,10 +155,7 @@ export class RecipeDiscoveryService {
 	 * Returns the discovered recipe or null if none available.
 	 */
 	static discoverFromSource(player: Player, source: RecipeDiscoverySource): Promise<CookingRecipe | null> {
-		const candidates = RecipeDiscoveryService.getSortedCandidates(
-			r => isDiscoveredFrom(r, source)
-		);
-		return RecipeDiscoveryService.discoverFirstUndiscovered(player, candidates);
+		return RecipeDiscoveryService.discoverFirstUndiscovered(player, RecipeDiscoveryService.getSourceRecipes(source));
 	}
 
 	/**
@@ -159,10 +167,7 @@ export class RecipeDiscoveryService {
 			return null;
 		}
 
-		const candidates = RecipeDiscoveryService.getSortedCandidates(
-			r => !r.discoveredByDefault && r.discoverySource === RecipeDiscoverySource.ISLAND_BOSS
-		);
-		return RecipeDiscoveryService.discoverFirstUndiscovered(player, candidates, bossMapId);
+		return RecipeDiscoveryService.discoverFirstUndiscovered(player, RecipeDiscoveryService.getSourceRecipes(RecipeDiscoverySource.ISLAND_BOSS), bossMapId);
 	}
 
 	/**
@@ -191,9 +196,7 @@ export class RecipeDiscoveryService {
 	 * Get every COOKING_LEVEL recipe, the ones the player's cooking grade can prepare without penalty being unlocked
 	 */
 	static getCookingLevelRecipes(): CookingRecipe[] {
-		return RecipeDiscoveryService.getSortedCandidates(
-			r => !r.discoveredByDefault && r.discoverySource === RecipeDiscoverySource.COOKING_LEVEL
-		);
+		return RecipeDiscoveryService.getSourceRecipes(RecipeDiscoverySource.COOKING_LEVEL);
 	}
 
 	/**
@@ -221,15 +224,12 @@ export class RecipeDiscoveryService {
 	 * Returns null if no undiscovered recipe is available for that source.
 	 */
 	static async peekNextDiscovery(player: Player, source: RecipeDiscoverySource, costs: readonly number[]): Promise<RecipeDiscoveryOffer | null> {
-		const candidates = RecipeDiscoveryService.getSortedCandidates(
-			r => isDiscoveredFrom(r, source)
-		);
-		for (const recipe of candidates) {
+		for (const recipe of RecipeDiscoveryService.getSourceRecipes(source)) {
 			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {
 				const alreadyDiscovered = await RecipeDiscoveryService.countDiscoveredFromSource(player, source);
 				return {
 					recipe,
-					cost: costs[Math.min(alreadyDiscovered, costs.length - 1)]
+					cost: RecipeDiscoveryService.getRecipeCost(costs, alreadyDiscovered)
 				};
 			}
 		}

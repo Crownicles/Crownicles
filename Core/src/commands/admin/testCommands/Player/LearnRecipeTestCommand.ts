@@ -3,6 +3,8 @@ import {
 } from "../../../../core/CommandsTest";
 import { CookingRecipeDataController } from "../../../../data/CookingRecipeData";
 import PlayerCookingRecipe from "../../../../core/database/game/models/PlayerCookingRecipe";
+import { RecipeDiscoveryService } from "../../../../core/cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../../../../core/quests/CookingRecipesQuest";
 
 export const commandInfo: ITestCommand = {
 	name: "learnrecipe",
@@ -20,7 +22,9 @@ const learnRecipeTestCommand: ExecuteTestCommandLike = async (player, args, resp
 	if (recipe.discoveredByDefault || await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {
 		return `Vous connaissez déjà la recette ${recipe.id}.`;
 	}
+	const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
 	await PlayerCookingRecipe.discoverRecipe(player, recipe.id, undefined, response);
+	response.push(...await buildRecipesQuestPackets(player, recipesKnownBefore, [RecipeDiscoveryService.toDisplayInfo(recipe)]));
 	return `Vous avez appris la recette ${recipe.id}.`;
 };
 

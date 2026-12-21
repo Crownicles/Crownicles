@@ -47,6 +47,7 @@ import { InventorySlots } from "../database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { chooseDestination } from "./ReportDestinationService";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import {
 	applyMaterialLoot, generateBossLoot, updateCollectMaterialsMission
@@ -59,6 +60,7 @@ import {
 import { LogsQuestRequests } from "../database/logs/requests/LogsQuestRequests";
 import { notifyQuestStepCompleted } from "../quests/Quests";
 import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import PlayerCookingRecipe from "../database/game/models/PlayerCookingRecipe";
 
 /**
  * PVE fight rewards structure
@@ -264,12 +266,15 @@ async function applyPveBossWinRewards(ctx: ApplyPveBossWinRewardsCtx): Promise<v
 	}
 
 	const isFinalBoss = Maps.isAtFinalPveBoss(player);
+	const recipesKnownBefore = isFinalBoss ? await PlayerCookingRecipe.getDiscoveredRecipeIds(player) : [];
 	const bossRecipe = isFinalBoss ? await RecipeDiscoveryService.discoverFromBoss(player, mapId) : null;
+	const discoveredRecipe = bossRecipe ? RecipeDiscoveryService.toDisplayInfo(bossRecipe) : null;
 
 	sendMonsterRewardPacket(endFightResponse, rewards, result, fight, {
 		materialLoot,
-		...bossRecipe ? { discoveredRecipe: RecipeDiscoveryService.toDisplayInfo(bossRecipe) } : {}
+		...discoveredRecipe ? { discoveredRecipe } : {}
 	});
+	endFightResponse.push(...await buildRecipesQuestPackets(player, recipesKnownBefore, discoveredRecipe ? [discoveredRecipe] : []));
 	await MissionsController.update(player, endFightResponse, {
 		missionId: PVE_BOSS_MISSION_IDS.WIN_BOSS satisfies PveBossMissionId
 	});

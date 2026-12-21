@@ -16,10 +16,10 @@ export default defineConfig({
 			reportsDirectory: './coverage',
 			// Floors checked by `pnpm test:coverage` in CI: raise them when the coverage improves, never lower them
 			thresholds: {
-				lines: 55,
+				lines: 56,
 				branches: 55,
 				functions: 57,
-				statements: 55
+				statements: 56
 			}
 		},
 		environment: 'node',

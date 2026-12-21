@@ -11,6 +11,7 @@ import { Constants } from "../../../../Lib/src/constants/Constants";
 import {
 	buildDailyMission, buildMissionInfo, buildMissionSlot, buildPlayer, completedPackets, DAY_MS, KEYCLOAK_ID, MONEY_BLESSING_MULTIPLIER, SCORE_MULTIPLIER, setupMissionsControllerHarness
 } from "./MissionsControllerFixture";
+import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCookingRecipe";
 
 const mocks = vi.hoisted(() => ({
 	withLockedEntities: vi.fn(),
@@ -35,6 +36,10 @@ const targetedMission: IMission = {
 	initialNumberDone: () => 0,
 	updateSaveBlob: () => null
 };
+
+beforeEach(() => {
+	vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
+});
 
 describe("MissionsController daily mission", () => {
 	const harness = setupMissionsControllerHarness(mocks, {
