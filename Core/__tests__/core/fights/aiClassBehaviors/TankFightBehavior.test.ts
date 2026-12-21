@@ -2,6 +2,7 @@ import {
 	afterEach, describe, expect, it, vi
 } from "vitest";
 import TankFightBehavior from "../../../../src/core/fights/aiClassBehaviors/TankFightBehavior";
+import TankRiposteFightBehavior from "../../../../src/core/fights/aiClassBehaviors/TankRiposteFightBehavior";
 import { FightConstants } from "../../../../../Lib/src/constants/FightConstants";
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import {
@@ -97,5 +98,17 @@ describe("TankFightBehavior", () => {
 		});
 
 		expect(new TankFightBehavior().chooseAction(tank, mockFightView(15, opponent)).id).toBe(ACTIONS.SIMPLE_ATTACK);
+	});
+
+	it("uses its simple attack rather than its intense attack on an opponent with little energy left", () => {
+		const opponent = mockFighter({
+			alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.WEAK,
+			lastActionId: ACTIONS.SIMPLE_ATTACK,
+			energy: 200,
+			maxEnergy: 1000
+		});
+
+		expect(new TankFightBehavior().chooseAction(mockFighter({ breath: 10 }), mockFightView(15, opponent)).id).toBe(ACTIONS.SIMPLE_ATTACK);
+		expect(new TankRiposteFightBehavior().chooseAction(mockFighter({ breath: 10 }), mockFightView(15, opponent)).id).not.toBe(ACTIONS.INTENSE_ATTACK);
 	});
 });
