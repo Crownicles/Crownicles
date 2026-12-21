@@ -817,7 +817,7 @@
     "seeCare": "Ver tratamentos",
     "preview": "Vida: **{{current}} → {{max}} PV** (+{{gain}}). Tratamento imediato, sem espera entre as consultas.",
     "cure": "Cura completa: **{{affection}}**.",
-    "confirm": "Confirmar por {{price, number}} moedas",
+    "confirm": "Pagar",
     "frozen": "Quite a dívida no cartório antes de consultar o médico.",
     "result": "O médico restaura toda a sua vida (**{{health}} PV**) por **{{price, number}}** {emote:unitValues.money}.",
     "cured": "Afecção curada: **{{affection}}**."
@@ -910,7 +910,6 @@
         "button": "Ver remédios",
         "title": "{{pseudo}}, o médico examina-te",
         "actions": "Tratamentos na cidade",
-        "goToInn": "Ir à pousada",
         "freeBed": "A tua cama",
         "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
         "availableAt": "Disponível {{time}}"
@@ -932,8 +931,8 @@
         "disenchant": "Desencantar",
         "transfer": "Transferir",
         "choose": "Escolher",
-        "goHome": "Regresso a casa",
-        "goToApartment": "Entrar em casa",
+        "goHome": "Casa",
+        "goToApartment": "Moradia",
         "seeNotary": "Visitar",
         "enterForge": "Entrar na forja",
         "meetScrapDealer": "Conhecer o Gorim",
@@ -1260,10 +1259,10 @@
           "visitButtonLabel": "Visitar o notário",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} O notário procura seu nome no registro de dívidas.",
           "shortcut": "Deves **{{debt, number}}** {emote:unitValues.money}. Compras bloqueadas até ao pagamento total. São aceites pagamentos parciais.",
-          "description": "Você deve **{{debt, number}}** {emote:unitValues.money} e tem **{{money, number}}** {emote:unitValues.money} em mãos. Seu dinheiro fica bloqueado até a quitação da dívida.\nDívida após este pagamento: **{{remaining, number}}** {emote:unitValues.money}.",
+          "description": "Pagamento: **{{amount, number}}** {emote:unitValues.money} dos **{{money, number}}** {emote:unitValues.money} que tens contigo.\nDívida: **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nO teu dinheiro fica bloqueado até liquidares a dívida.",
           "noMoney": "Você não tem moedas. Ainda precisa pagar **{{remaining, number}}** {emote:unitValues.money} para desbloquear seu dinheiro.",
-          "repayButtonLabel": "Pagar {{amount, number}}",
-          "settleButtonLabel": "Quitar dívida ({{amount, number}})"
+          "repayButtonLabel": "Pagar",
+          "settleButtonLabel": "Liquidar"
         },
         "goToOwnedHome": "Ir para sua casa",
         "goToOwnedHomeDescription": "Voltar à tua casa de nível {{level}}.",

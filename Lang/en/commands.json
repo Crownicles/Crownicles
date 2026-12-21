@@ -817,7 +817,7 @@
     "seeCare": "View treatments",
     "preview": "Health: **{{current}} → {{max}} HP** (+{{gain}}). Instant treatment, no wait between visits.",
     "cure": "Full cure: **{{affection}}**.",
-    "confirm": "Confirm for {{price, number}} coins",
+    "confirm": "Pay",
     "frozen": "Settle your debt at the notary's office before seeing the doctor.",
     "result": "The doctor restores you to full health (**{{health}} HP**) for **{{price, number}}** {emote:unitValues.money}.",
     "cured": "Affliction cured: **{{affection}}**."
@@ -910,7 +910,6 @@
         "button": "View remedies",
         "title": "{{pseudo}}, the doctor examines you",
         "actions": "Treatment in town",
-        "goToInn": "Go to the inn",
         "freeBed": "Your bed",
         "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
         "availableAt": "Available {{time}}"
@@ -932,8 +931,8 @@
         "disenchant": "Disenchant",
         "transfer": "Transfer",
         "choose": "Choose",
-        "goHome": "Go home",
-        "goToApartment": "Enter the accommodation",
+        "goHome": "Home",
+        "goToApartment": "Lodging",
         "seeNotary": "View",
         "enterForge": "Enter the forge",
         "meetScrapDealer": "Meet Gorim",
@@ -1260,10 +1259,10 @@
           "visitButtonLabel": "Visit the notary",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} The notary opens the debt ledger at your name.",
           "shortcut": "You owe **{{debt, number}}** {emote:unitValues.money}. Purchases are blocked until the debt is paid in full. Partial payments are accepted.",
-          "description": "You owe **{{debt, number}}** {emote:unitValues.money} and carry **{{money, number}}** {emote:unitValues.money}. Your money stays frozen until you repay in full.\nDebt after this payment: **{{remaining, number}}** {emote:unitValues.money}.",
+          "description": "Payment: **{{amount, number}}** {emote:unitValues.money} out of **{{money, number}}** {emote:unitValues.money} on hand.\nDebt: **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nYour money stays frozen until you repay in full.",
           "noMoney": "You have no coins. You still owe **{{remaining, number}}** {emote:unitValues.money} before your money is unfrozen.",
-          "repayButtonLabel": "Repay {{amount, number}}",
-          "settleButtonLabel": "Settle debt ({{amount, number}})"
+          "repayButtonLabel": "Repay",
+          "settleButtonLabel": "Settle"
         },
         "goToOwnedHome": "Go to your home",
         "goToOwnedHomeDescription": "Return to your level {{level}} home.",

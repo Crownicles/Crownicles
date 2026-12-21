@@ -817,7 +817,7 @@
     "seeCare": "Mostra le cure",
     "preview": "Vita: **{{current}} → {{max}} PV** (+{{gain}}). Cura immediata, senza attese tra le visite.",
     "cure": "Guarigione completa: **{{affection}}**.",
-    "confirm": "Conferma per {{price, number}} monete",
+    "confirm": "Paga",
     "frozen": "Salda il debito dal notaio prima di andare dal medico.",
     "result": "Il medico ripristina tutti i tuoi punti vita (**{{health}} PV**) per **{{price, number}}** {emote:unitValues.money}.",
     "cured": "Affezione guarita: **{{affection}}**."
@@ -910,7 +910,6 @@
         "button": "Mostra i rimedi",
         "title": "{{pseudo}}, il medico ti visita",
         "actions": "Cure in città",
-        "goToInn": "Vai alla locanda",
         "freeBed": "Il tuo letto",
         "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
         "availableAt": "Disponibile {{time}}"
@@ -921,7 +920,7 @@
       "minimumStayScore_one": "{emote:unitValues.score} Il vostro soggiorno in città vi farà guadagnare almeno **{{count, number}}** punti alla partenza.",
       "minimumStayScore_other": "{emote:unitValues.score} Il vostro soggiorno in città vi farà guadagnare almeno **{{count, number}}** punti alla partenza.",
       "buttons": {
-        "enter": "Entrare",
+        "enter": "Entra",
         "visit": "Visita",
         "order": "Ordine",
         "rent": "Affitto",
@@ -932,8 +931,8 @@
         "disenchant": "Disincantare",
         "transfer": "Inoltra",
         "choose": "Scegliere",
-        "goHome": "Tornare a casa",
-        "goToApartment": "Entrare in casa",
+        "goHome": "Casa",
+        "goToApartment": "Alloggio",
         "seeNotary": "Visita",
         "enterForge": "Entrare nella fucina",
         "meetScrapDealer": "Incontrare Gorim",
@@ -1260,10 +1259,10 @@
           "visitButtonLabel": "Vai dal notaio",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Il notaio cerca il tuo nome nel registro dei debiti.",
           "shortcut": "Devi **{{debt, number}}** {emote:unitValues.money}. Acquisti bloccati fino al saldo del debito. Sono ammessi pagamenti parziali.",
-          "description": "Devi **{{debt, number}}** {emote:unitValues.money} e hai con te **{{money, number}}** {emote:unitValues.money}. Il tuo denaro resta bloccato fino al saldo del debito.\nDebito dopo questo pagamento: **{{remaining, number}}** {emote:unitValues.money}.",
+          "description": "Pagamento: **{{amount, number}}** {emote:unitValues.money} su **{{money, number}}** {emote:unitValues.money} in tasca.\nDebito: **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nIl tuo denaro resta bloccato fino al saldo del debito.",
           "noMoney": "Non hai monete. Devi ancora pagare **{{remaining, number}}** {emote:unitValues.money} per sbloccare il tuo denaro.",
-          "repayButtonLabel": "Rimborsa {{amount, number}}",
-          "settleButtonLabel": "Salda il debito ({{amount, number}})"
+          "repayButtonLabel": "Rimborsa",
+          "settleButtonLabel": "Salda"
         },
         "goToOwnedHome": "Vai a casa tua",
         "goToOwnedHomeDescription": "Tornare a casa, al livello {{level}}.",

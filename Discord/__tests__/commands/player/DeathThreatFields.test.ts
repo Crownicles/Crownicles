@@ -138,16 +138,17 @@ describe("notary debt section", () => {
 		});
 
 		expect(rendered).toContain(ReportCityMenuIds.NOTARY_REPAY_DEBT);
-		expect(rendered).toMatch(/4\s000/u);
-		expect(rendered).toMatch(/Rembourser 1\s500/u);
-		expect(rendered).toMatch(/2\s500/u);
+		expect(rendered).toMatch(/Versement : \*\*1\s500\*\*/u);
+		expect(rendered).toMatch(/Dette : \*\*4\s000 → 2\s500\*\*/u);
+		expect(rendered).toContain('"label":"Verser"');
 		expect(rendered).toContain("\"disabled\":false");
 	});
 
 	it("offers to settle for the debt rather than the whole purse", () => {
 		const rendered = render({ debt: 400, money: 800 });
-		expect(rendered).toContain("Solder la dette (400)");
-		expect(rendered).toContain("**0**");
+		expect(rendered).toContain("Versement : **400**");
+		expect(rendered).toContain("Dette : **400 → 0**");
+		expect(rendered).toContain('"label":"Solder"');
 	});
 
 	it("disables the repayment of a player who carries no coin, and shows nothing without debt", () => {
@@ -155,7 +156,7 @@ describe("notary debt section", () => {
 			debt: 4000, money: 0
 		});
 		expect(rendered).toContain("\"disabled\":true");
-		expect(rendered).toContain("Rembourser 0");
+		expect(rendered).not.toContain("Versement :");
 		expect(rendered).toMatch(/4\s000/u);
 		expect(render()).toBe(JSON.stringify(new ContainerBuilder().toJSON()));
 	});

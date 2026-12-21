@@ -33,7 +33,7 @@ export function addNotaryDebtSection(container: ContainerBuilder, notaryDebt: No
 		container,
 		text: canRepay
 			? i18n.t("commands:report.city.homes.notaryDebt.description", {
-				lng, ...notaryDebt, remaining
+				lng, ...notaryDebt, amount, remaining
 			})
 			: i18n.t("commands:report.city.homes.notaryDebt.noMoney", {
 				lng, remaining
@@ -42,9 +42,7 @@ export function addNotaryDebtSection(container: ContainerBuilder, notaryDebt: No
 		customId: ReportCityMenuIds.NOTARY_REPAY_DEBT,
 		buttonLabel: i18n.t(remaining === 0
 			? "commands:report.city.homes.notaryDebt.settleButtonLabel"
-			: "commands:report.city.homes.notaryDebt.repayButtonLabel", {
-			lng, amount
-		}),
+			: "commands:report.city.homes.notaryDebt.repayButtonLabel", { lng }),
 		buttonStyle: canRepay ? ButtonStyle.Success : ButtonStyle.Secondary,
 		disabled: !canRepay
 	});

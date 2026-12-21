@@ -817,7 +817,7 @@
     "seeCare": "Ver tratamientos",
     "preview": "Vida: **{{current}} → {{max}} PV** (+{{gain}}). Tratamiento inmediato, sin espera entre consultas.",
     "cure": "Curación completa: **{{affection}}**.",
-    "confirm": "Confirmar por {{price, number}} monedas",
+    "confirm": "Pagar",
     "frozen": "Saldar la deuda con el notario es necesario antes de acudir al médico.",
     "result": "El médico te devuelve toda la vida (**{{health}} PV**) por **{{price, number}}** {emote:unitValues.money}.",
     "cured": "Afección curada: **{{affection}}**."
@@ -910,7 +910,6 @@
         "button": "Ver remedios",
         "title": "{{pseudo}}, el médico te examina",
         "actions": "Tratamientos en la ciudad",
-        "goToInn": "Ir a la posada",
         "freeBed": "Tu cama",
         "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
         "availableAt": "Disponible {{time}}"
@@ -921,7 +920,7 @@
       "minimumStayScore_one": "{emote:unitValues.score} Tu estancia en la ciudad te reportará al menos **{{count, number}}** puntos a tu partida.",
       "minimumStayScore_other": "{emote:unitValues.score} Tu estancia en la ciudad te reportará al menos **{{count, number}}** puntos a tu partida.",
       "buttons": {
-        "enter": "Entre en",
+        "enter": "Entrar",
         "visit": "Visite",
         "order": "Pida",
         "rent": "Alquiler",
@@ -932,8 +931,8 @@
         "disenchant": "Disenchant",
         "transfer": "Reenviar",
         "choose": "Elegir",
-        "goHome": "Volver a casa",
-        "goToApartment": "Entrar en casa",
+        "goHome": "Casa",
+        "goToApartment": "Piso",
         "seeNotary": "Visite",
         "enterForge": "Entrar en la fragua",
         "meetScrapDealer": "Conocer a Gorim",
@@ -1260,10 +1259,10 @@
           "visitButtonLabel": "Visitar al notario",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} El notario busca tu nombre en el registro de deudas.",
           "shortcut": "Debes **{{debt, number}}** {emote:unitValues.money}. No podrás comprar hasta saldar la deuda. Se aceptan pagos parciales.",
-          "description": "Debes **{{debt, number}}** {emote:unitValues.money} y llevas **{{money, number}}** {emote:unitValues.money}. Tu dinero seguirá bloqueado hasta saldar la deuda.\nDeuda tras este pago: **{{remaining, number}}** {emote:unitValues.money}.",
+          "description": "Pago: **{{amount, number}}** {emote:unitValues.money} de los **{{money, number}}** {emote:unitValues.money} que llevas.\nDeuda: **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nTu dinero seguirá bloqueado hasta saldar la deuda.",
           "noMoney": "No llevas monedas. Aún debes pagar **{{remaining, number}}** {emote:unitValues.money} para desbloquear tu dinero.",
-          "repayButtonLabel": "Pagar {{amount, number}}",
-          "settleButtonLabel": "Saldar la deuda ({{amount, number}})"
+          "repayButtonLabel": "Pagar",
+          "settleButtonLabel": "Saldar"
         },
         "goToOwnedHome": "Vaya a su casa",
         "goToOwnedHomeDescription": "Volver a tu casa de nivel {{level}}.",

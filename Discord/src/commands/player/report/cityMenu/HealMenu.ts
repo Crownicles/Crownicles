@@ -5,6 +5,7 @@ import {
 	ReactionCollectorCityData, ReactionCollectorDoctorReaction
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
+import { ShopCurrency } from "../../../../../../Lib/src/constants/ShopConstants";
 import { Language } from "../../../../../../Lib/src/Language";
 import { StringUtils } from "../../../../utils/StringUtils";
 import { CrowniclesNestedMenu } from "../../../../messages/CrowniclesNestedMenus";
@@ -77,6 +78,9 @@ function addDoctorOffer(container: ContainerBuilder, data: ReactionCollectorCity
 		title: i18n.t("commands:doctor.title", { lng }),
 		emote: CrowniclesIcons.affectionSheet.heal,
 		description: StringUtils.joinLines([
+			i18n.t("commands:shop.itemPrice", {
+				lng, price: data.doctorPrice, currency: ShopCurrency.MONEY
+			}),
 			current < max && i18n.t("commands:doctor.preview", {
 				lng, current, max, gain: max - current
 			}),
@@ -86,9 +90,7 @@ function addDoctorOffer(container: ContainerBuilder, data: ReactionCollectorCity
 			data.notaryDebt && i18n.t("commands:doctor.frozen", { lng })
 		]),
 		customId: ReportCityMenuIds.DOCTOR_CONFIRM,
-		buttonLabel: i18n.t("commands:doctor.confirm", {
-			lng, price: data.doctorPrice
-		}),
+		buttonLabel: i18n.t("commands:doctor.confirm", { lng }),
 		buttonStyle: ButtonStyle.Success,
 		disabled: Boolean(data.notaryDebt)
 	});
@@ -106,7 +108,7 @@ function addInnShortcuts(container: ContainerBuilder, data: ReactionCollectorCit
 			emote: CrowniclesIcons.city.inn,
 			title: i18n.t(`commands:report.city.inns.names.${inn.innId}`, { lng }),
 			customId,
-			buttonLabel: i18n.t("commands:report.city.heal.goToInn", { lng }),
+			buttonLabel: i18n.t("commands:report.city.buttons.enter", { lng }),
 			buttonStyle: ReportCityButtonStyles.NAVIGATE
 		});
 	}

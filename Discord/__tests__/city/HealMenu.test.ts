@@ -12,7 +12,8 @@ vi.mock("../../src/utils/DiscordCollectorUtils", async () => ({
 	}
 }));
 
-import { LANGUAGE } from "../../../Lib/src/Language";
+import { LANGUAGE, Language } from "../../../Lib/src/Language";
+import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import {
 	ReactionCollectorApartmentClaimRentReaction,
 	ReactionCollectorCityBuyHomeReaction,
@@ -64,7 +65,7 @@ function packetOf(data: Partial<ReactionCollectorCityData>, reactions: string[] 
 	} as unknown as ReactionCollectorCreationPacket;
 }
 
-function paramsOf(packet: ReactionCollectorCreationPacket): CityMenuParams {
+function paramsOf(packet: ReactionCollectorCreationPacket, lng: Language = LANGUAGE.FRENCH): CityMenuParams {
 	return {
 		context: {
 			keycloakId: "keycloak-id",
@@ -72,7 +73,7 @@ function paramsOf(packet: ReactionCollectorCreationPacket): CityMenuParams {
 		} as never,
 		interaction: {
 			user: { id: "discord-user-id" },
-			userLanguage: LANGUAGE.FRENCH
+			userLanguage: lng
 		} as never,
 		packet,
 		collectorTime: 1000,
@@ -144,8 +145,10 @@ describe("« Se soigner » in the city", () => {
 		expect(consultation).not.toContain("custom_id");
 		expect(actions).toContain("Soins en ville");
 		expect(actions).toContain("L'Auberge du Seigneur");
+		expect(actions).toContain('"label":"Entrer"');
 		expect(actions).toContain(`${ReportCityMenuIds.MAIN_MENU_INN_PREFIX}lordInn`);
 		expect(actions).toContain("167 → 220 PV");
+		expect(actions).toMatch(/Prix : .*2\s?650/u);
 		expect(actions).toContain(ReportCityMenuIds.DOCTOR_CONFIRM);
 		expect(actions).toContain(ReportCityMenuIds.BACK_TO_CITY);
 		expect(actions).toContain(ReportCityMenuIds.STAY_IN_CITY);
@@ -156,6 +159,26 @@ describe("« Se soigner » in the city", () => {
 		expect(nestedMenus.changeMenu).toHaveBeenCalledWith(`${ReportCityMenuIds.INN_PREFIX}lordInn`);
 		await click(ReportCityMenuIds.BACK_TO_CITY);
 		expect(nestedMenus.changeToMainMenu).toHaveBeenCalledOnce();
+	});
+
+	it.each(LANGUAGE.LANGUAGES)("shows the full price in the doctor's text even if the mobile button is clipped (%s)", lng => {
+		const menu = getHealMenu(paramsOf(packetOf({
+			health: { current: 220, max: 220 },
+			affectionSheet: sheet(REMEDY_SOURCES.CITY_INN),
+			doctorPrice: 1_234_567
+		}, [ReactionCollectorDoctorReaction.name]), lng));
+		if (!("containers" in menu)) {
+			throw new Error("Expected a Components V2 care menu");
+		}
+		expect(menu.containers[1].toJSON().components).toContainEqual(expect.objectContaining({
+			components: [expect.objectContaining({
+				content: expect.stringMatching(/1\D?234\D?567/u)
+			})],
+			accessory: expect.objectContaining({
+				custom_id: ReportCityMenuIds.DOCTOR_CONFIRM,
+				label: expect.stringMatching(/^\D+$/u)
+			})
+		}));
 	});
 
 	it("offers an explicit paid consultation for missing health even without an affection", async () => {
@@ -170,7 +193,8 @@ describe("« Se soigner » in the city", () => {
 		const text = rendered(menu.containers);
 		expect(text).toContain("45 → 75 PV");
 		expect(text).toContain("(+30)");
-		expect(text).toContain("Confirmer pour 700 pièces");
+		expect(text).toContain(`700${CrowniclesIcons.unitValues.money}`);
+		expect(text).toContain('"label":"Payer"');
 		expect(DiscordCollectorUtils.sendReaction).not.toHaveBeenCalled();
 		await collectorOf(menu.createCollector).click(ReportCityMenuIds.DOCTOR_CONFIRM);
 		expect(DiscordCollectorUtils.sendReaction).toHaveBeenCalledWith(packet, expect.anything(), "keycloak-id", expect.anything(), 0);
@@ -185,6 +209,7 @@ describe("« Se soigner » in the city", () => {
 		})));
 		const text = rendered(menu.containers);
 		expect(text).toContain("Guérison complète : **Blessé**");
+		expect(text).toContain(`700${CrowniclesIcons.unitValues.money}`);
 		expect(text).toContain("Réglez votre dette");
 		expect(text).toContain('"disabled":true');
 	});

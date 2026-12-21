@@ -817,7 +817,7 @@
     "seeCare": "Behandlungen ansehen",
     "preview": "Leben: **{{current}} → {{max}} LP** (+{{gain}}). Sofortige Behandlung ohne Wartezeit zwischen zwei Besuchen.",
     "cure": "Vollständige Heilung: **{{affection}}**.",
-    "confirm": "Für {{price, number}} Münzen bestätigen",
+    "confirm": "Zahlen",
     "frozen": "Begleiche vor dem Arztbesuch deine Schulden beim Notar.",
     "result": "Der Arzt stellt für **{{price, number}}** {emote:unitValues.money} alle Lebenspunkte wieder her (**{{health}} LP**).",
     "cured": "Geheiltes Leiden: **{{affection}}**."
@@ -910,7 +910,6 @@
         "button": "Heilmittel ansehen",
         "title": "{{pseudo}}, der Arzt untersucht dich",
         "actions": "Behandlung in der Stadt",
-        "goToInn": "Zum Gasthaus",
         "freeBed": "Dein Bett",
         "effect": "**$t(models:alterations.names.{{affectionId}})** → {{result}}",
         "availableAt": "Verfügbar {{time}}"
@@ -921,7 +920,7 @@
       "minimumStayScore_one": "{emote:unitValues.score} Ihr Aufenthalt in der Stadt bringt Ihnen bei Ihrer Abreise mindestens **{{count, number}}** Punkte ein.",
       "minimumStayScore_other": "{emote:unitValues.score} Ihr Aufenthalt in der Stadt bringt Ihnen bei Ihrer Abreise mindestens **{{count, number}}** Punkte ein.",
       "buttons": {
-        "enter": "Eingeben",
+        "enter": "Betreten",
         "visit": "Besuchen Sie",
         "order": "Bestellen",
         "rent": "Vermieten",
@@ -932,8 +931,8 @@
         "disenchant": "Entzaubern",
         "transfer": "Weiterleiten",
         "choose": "Auswählen",
-        "goHome": "Nach Hause gehen",
-        "goToApartment": "Betreten des Logis",
+        "goHome": "Zuhause",
+        "goToApartment": "Logis",
         "seeNotary": "Besuchen Sie",
         "enterForge": "Die Schmiede betreten",
         "meetScrapDealer": "Gorim kennenlernen",
@@ -1260,10 +1259,10 @@
           "visitButtonLabel": "Zum Notar",
           "sectionTitle": "{emote:city.apartmentNotary.repayDebt} Der Notar schlägt deinen Eintrag im Schuldenbuch auf.",
           "shortcut": "Du schuldest **{{debt, number}}** {emote:unitValues.money}. Käufe sind bis zur vollständigen Rückzahlung gesperrt. Teilzahlungen sind möglich.",
-          "description": "Du schuldest **{{debt, number}}** {emote:unitValues.money} und trägst **{{money, number}}** {emote:unitValues.money} bei dir. Dein Geld bleibt bis zur vollständigen Rückzahlung gesperrt.\nRestschuld nach dieser Zahlung: **{{remaining, number}}** {emote:unitValues.money}.",
+          "description": "Zahlung: **{{amount, number}}** {emote:unitValues.money} von **{{money, number}}** {emote:unitValues.money} in deinem Beutel.\nSchulden: **{{debt, number}} → {{remaining, number}}** {emote:unitValues.money}.\nDein Geld bleibt bis zur vollständigen Rückzahlung gesperrt.",
           "noMoney": "Du hast keine Münzen dabei. Du musst noch **{{remaining, number}}** {emote:unitValues.money} zurückzahlen, um dein Geld freizugeben.",
-          "repayButtonLabel": "{{amount, number}} zurückzahlen",
-          "settleButtonLabel": "Schulden begleichen ({{amount, number}})"
+          "repayButtonLabel": "Zahlen",
+          "settleButtonLabel": "Tilgen"
         },
         "goToOwnedHome": "Zu Ihrem Haus gehen",
         "goToOwnedHomeDescription": "Zurück ins eigene Haus auf Stufe {{level}}.",
