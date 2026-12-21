@@ -109,6 +109,6 @@ describe("TankFightBehavior", () => {
 		});
 
 		expect(new TankFightBehavior().chooseAction(mockFighter({ breath: 10 }), mockFightView(15, opponent)).id).toBe(ACTIONS.SIMPLE_ATTACK);
-		expect(new TankRiposteFightBehavior().chooseAction(mockFighter({ breath: 10 }), mockFightView(15, opponent)).id).not.toBe(ACTIONS.INTENSE_ATTACK);
+		expect(new TankRiposteFightBehavior().chooseAction(mockFighter({ breath: 10 }), mockFightView(15, opponent)).id).toBe(ACTIONS.SIMPLE_ATTACK);
 	});
 });
