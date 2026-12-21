@@ -201,7 +201,7 @@ export class CookingService {
 		const grade = getCookingGrade(player.cookingLevel);
 		const guild = player.guildId ? await Guilds.getById(player.guildId) : null;
 
-		// The specialties have their own station: the rotating stations offer other recipes
+		// The specialties have their own station and leave the rotation unchanged, even when it offers one of them
 		const specialties = await CookingService.getSpecialties(player, discoveredIds);
 		const specialtyIds = new Set(specialties.map(specialty => specialty.id));
 		const slotRecipes = getUniqueRecipesForSlots({
@@ -210,8 +210,7 @@ export class CookingService {
 			daySeed,
 			discoveredRecipeIds: discoveredIds,
 			allowPetFoodRecipes: Boolean(guild),
-			maxRecipeLevelWithoutPenalty: grade.maxRecipeLevelWithoutPenalty,
-			excludedRecipeIds: specialtyIds
+			maxRecipeLevelWithoutPenalty: grade.maxRecipeLevelWithoutPenalty
 		});
 
 		CookingService.injectPinnedRecipeIfEligible({

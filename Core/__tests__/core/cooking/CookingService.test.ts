@@ -1401,13 +1401,26 @@ describe("CookingService.getSlotRecipes", () => {
 
 		for (const slots of [firstRoll, secondRoll]) {
 			expect(slots.map(slot => slot.slotIndex)).toEqual([0, 1, 2, 3, 4, SPECIALTY_SLOT_INDEX]);
-			// The rotating stations never offer a specialty
-			expect(slots.slice(0, cookingSlots).some(slot => specialties.includes(slot.recipe?.id ?? ""))).toBe(false);
 		}
 		expect(firstRoll[cookingSlots].recipe).toMatchObject({
 			id: "potion_health_1", isSecret: false
 		});
 		expect(secondRoll[cookingSlots].recipe?.id).toBe("potion_energy_1");
+	});
+
+	it("should keep the recipes of the rotating stations whatever the specialties, so changing them reveals no other recipe", async () => {
+		for (let furnacePosition = 0; furnacePosition < 20; furnacePosition++) {
+			const cook = makeCook(allSpecialtiesLevel, {
+				furnacePosition, guildId: null
+			});
+			const rotation = (await openFurnace(cook, [])).map(slot => slot.recipe!.id);
+
+			for (const specialtyId of rotation) {
+				const slots = await openFurnace(cook, [specialtyId]);
+				expect(slots.slice(0, cookingSlots).map(slot => slot.recipe?.id)).toEqual(rotation);
+				expect(slots[cookingSlots].recipe?.id).toBe(specialtyId);
+			}
+		}
 	});
 
 	it("should have no specialty station for a cook without specialty", async () => {
