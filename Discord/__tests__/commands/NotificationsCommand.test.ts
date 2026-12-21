@@ -7,7 +7,7 @@ vi.mock("../../../Lib/src/keycloak/KeycloakUtils", async () => (await import("..
 vi.mock("../../../Lib/src/logs/CrowniclesLogger", async () => (await import("../mocks/DiscordRenderMocks")).loggerMock);
 
 import { Sequelize } from "sequelize";
-import { ReactionCollector } from "discord.js";
+import { MessageFlags } from "discord.js";
 import {
 	initModel, NotificationsConfiguration, NotificationsConfigurations
 } from "../../src/database/discord/models/NotificationsConfiguration";
@@ -16,9 +16,8 @@ import { NotificationSendTypeEnum } from "../../src/notifications/NotificationSe
 import { commandInfo } from "../../src/commands/notifications/NotificationsCommand";
 import { CrowniclesInteraction } from "../../src/messages/CrowniclesInteraction";
 import {
-	clickOn, componentsOf, fakeClick, FakeClick, fakeCommand, lastMessage, RenderedMessage, setupRendering
+	clickOn, componentsOf, fakeClick, fakeCommand, FakeCommand, lastMessage, renderedText, RenderedMessage, setupRendering
 } from "../mocks/DiscordRenderHarness";
-import { fakeCollectorMessage } from "../bot/fakeCollectorMessage";
 
 beforeAll(() => {
 	// The model is only built in memory: the instance never connects to the database
@@ -33,20 +32,27 @@ function newConfiguration(): NotificationsConfiguration {
 	return configuration;
 }
 
-/**
- * Click whose update displays a new page with its own collectors, as discord.js does with `withResponse`
- */
-function pageClick(click: FakeClick, collectors: ReactionCollector[]): FakeClick {
-	click.update = (payload: unknown): Promise<never> => {
-		click.messages.push({
-			method: "update", payload
-		});
-		return Promise.resolve({ resource: { message: fakeCollectorMessage(collectors) } } as never);
-	};
-	return click;
+async function openNotifications(configuration: NotificationsConfiguration): Promise<FakeCommand> {
+	vi.spyOn(NotificationsConfigurations, "getOrRegister").mockResolvedValue(configuration);
+	const command = fakeCommand("Owner");
+	Object.assign(command.interaction.channel, { id: "here" });
+
+	// The fake implements the members of CrowniclesInteraction the command calls, not the whole discord.js class
+	await commandInfo.getPacket(command.interaction as unknown as CrowniclesInteraction, command.context.keycloakId);
+	return command;
 }
 
-function buttonIds(message: RenderedMessage): (string | undefined)[] {
+async function answer(command: FakeCommand, customId: string): Promise<RenderedMessage> {
+	const click = fakeClick(command.interaction.user, customId);
+	await clickOn(command.interaction.collectors[0], click);
+	return lastMessage(click);
+}
+
+function labelOf(message: RenderedMessage, customId: string): string | undefined {
+	return componentsOf(message).find(component => component.custom_id === customId)?.label;
+}
+
+function idsOf(message: RenderedMessage): (string | undefined)[] {
 	return componentsOf(message).map(component => component.custom_id);
 }
 
@@ -73,42 +79,68 @@ describe("NotificationsTypes.setAllEnabled", () => {
 	});
 });
 
-describe("/notifications toggle all button", () => {
+describe("/notifications screen", () => {
+	it("shows one button per notification of the category, telling where it is sent", async () => {
+		const configuration = newConfiguration();
+		NotificationsTypes.setAllEnabled(configuration, true);
+		NotificationsTypes.ENERGY.changeSendTypeCallback(configuration, NotificationSendTypeEnum.CHANNEL, "here");
+		NotificationsTypes.REPORT.changeSendTypeCallback(configuration, NotificationSendTypeEnum.CHANNEL, "elsewhere");
+		NotificationsTypes.DAILY_BONUS.setEnabledCallback(configuration, false);
+
+		const message = lastMessage((await openNotifications(configuration)).interaction);
+
+		expect((message.payload as { flags: number }).flags).toBe(MessageFlags.IsComponentsV2);
+		expect(idsOf(message)).not.toContain("type:guildKick");
+		expect(labelOf(message, "type:energy")).toBe("Ce salon");
+		expect(labelOf(message, "type:report")).toBe("Autre salon");
+		expect(renderedText(message)).toContain("<#elsewhere>");
+		expect(labelOf(message, "type:dailyBonus")).toBe("Désactivée");
+		expect(labelOf(message, "type:fightChallenge")).toBe("Message privé");
+	});
+
+	it("switches a notification from direct message to this channel, then off, then back", async () => {
+		const configuration = newConfiguration();
+		NotificationsTypes.setAllEnabled(configuration, true);
+		const command = await openNotifications(configuration);
+
+		expect(labelOf(await answer(command, "type:energy"), "type:energy")).toBe("Ce salon");
+		expect(NotificationsTypes.ENERGY.value(configuration)).toMatchObject({
+			sendType: NotificationSendTypeEnum.CHANNEL, channelId: "here"
+		});
+		expect(labelOf(await answer(command, "type:energy"), "type:energy")).toBe("Désactivée");
+		expect(NotificationsTypes.ENERGY.value(configuration).enabled).toBe(false);
+		expect(labelOf(await answer(command, "type:energy"), "type:energy")).toBe("Message privé");
+		expect(configuration.save).toHaveBeenCalledTimes(3);
+	});
+
+	it("shows another category without saving anything", async () => {
+		const configuration = newConfiguration();
+		const command = await openNotifications(configuration);
+
+		const message = await answer(command, "category:guild");
+
+		expect(idsOf(message)).toContain("type:guildKick");
+		expect(idsOf(message)).not.toContain("type:energy");
+		expect(configuration.save).not.toHaveBeenCalled();
+	});
+
 	it("disables every notification at once, then enables them all again", async () => {
 		const configuration = newConfiguration();
-		vi.spyOn(NotificationsConfigurations, "getOrRegister").mockResolvedValue(configuration);
-		const command = fakeCommand("Owner");
+		NotificationsTypes.setAllEnabled(configuration, true);
+		const command = await openNotifications(configuration);
 
-		// The fake implements the members of CrowniclesInteraction the command calls, not the whole discord.js class
-		await commandInfo.getPacket(command.interaction as unknown as CrowniclesInteraction, command.context.keycloakId);
-		const mainPage = lastMessage(command.interaction);
-		expect(buttonIds(mainPage)).toEqual(["chooseEnabled", "toggleAll", "chooseSendType"]);
-		expect(componentsOf(mainPage)[1].label).toBe("Tout désactiver");
-
-		const collectors: ReactionCollector[] = [];
-		const disableClick = pageClick(fakeClick(command.interaction.user, "toggleAll"), collectors);
-		await clickOn(command.interaction.collectors[0], disableClick);
-
+		expect(labelOf(await answer(command, "toggleAll"), "toggleAll")).toBe("Tout activer");
 		expect(NotificationsTypes.areAllDisabled(configuration)).toBe(true);
-		expect(configuration.save).toHaveBeenCalledTimes(1);
-		const disabledPage = lastMessage(disableClick);
-		expect(buttonIds(disabledPage)).toEqual(["chooseEnabled", "toggleAll"]);
-		expect(componentsOf(disabledPage)[1].label).toBe("Tout activer");
 
-		const enableClick = pageClick(fakeClick(command.interaction.user, "toggleAll"), collectors);
-		await clickOn(collectors[0], enableClick);
-
+		await answer(command, "toggleAll");
 		expect(NotificationsTypes.ALL.every(type => type.value(configuration).enabled)).toBe(true);
-		expect(configuration.save).toHaveBeenCalledTimes(2);
-		expect(componentsOf(lastMessage(enableClick))[1].label).toBe("Tout désactiver");
 	});
 
 	it("also writes a type that another message enabled after this one was loaded", async () => {
 		const configuration = newConfiguration();
+		NotificationsTypes.setAllEnabled(configuration, true);
 		configuration.set({ reportEnabled: false }, { raw: true });
-		vi.spyOn(NotificationsConfigurations, "getOrRegister").mockResolvedValue(configuration);
-		const command = fakeCommand("Owner");
-		await commandInfo.getPacket(command.interaction as unknown as CrowniclesInteraction, command.context.keycloakId);
+		const command = await openNotifications(configuration);
 
 		// The database now has the report enabled: reload reads it back without marking it as changed
 		vi.spyOn(configuration, "reload").mockImplementation(() => {
@@ -121,7 +153,7 @@ describe("/notifications toggle all button", () => {
 			return Promise.resolve(configuration);
 		});
 
-		await clickOn(command.interaction.collectors[0], pageClick(fakeClick(command.interaction.user, "toggleAll"), []));
+		await answer(command, "toggleAll");
 
 		expect(writtenColumns).toContain("reportEnabled");
 		expect(NotificationsTypes.areAllDisabled(configuration)).toBe(true);

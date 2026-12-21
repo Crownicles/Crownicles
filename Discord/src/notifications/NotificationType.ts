@@ -2,7 +2,16 @@ import { NotificationSendTypeEnum } from "./NotificationSendType";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import NotificationsConfiguration from "../database/discord/models/NotificationsConfiguration";
 
+export const NOTIFICATION_CATEGORIES = {
+	ADVENTURE: "adventure",
+	GUILD: "guild",
+	PET_AND_GARDEN: "petAndGarden"
+} as const;
+
+export type NotificationCategory = typeof NOTIFICATION_CATEGORIES[keyof typeof NOTIFICATION_CATEGORIES];
+
 export type NotificationType = {
+	category: NotificationCategory;
 	emote: string;
 	customId: string;
 	i18nKey: string;
@@ -19,6 +28,7 @@ export abstract class NotificationsTypes {
 	static REPORT: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.report,
 		customId: "report",
+		category: NOTIFICATION_CATEGORIES.ADVENTURE,
 		i18nKey: "commands:notifications.types.report",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.reportEnabled,
@@ -37,6 +47,7 @@ export abstract class NotificationsTypes {
 	static DAILY_BONUS: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.dailyBonus,
 		customId: "dailyBonus",
+		category: NOTIFICATION_CATEGORIES.ADVENTURE,
 		i18nKey: "commands:notifications.types.dailyBonus",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.dailyBonusEnabled,
@@ -55,6 +66,7 @@ export abstract class NotificationsTypes {
 	static ENERGY: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.energy,
 		customId: "energy",
+		category: NOTIFICATION_CATEGORIES.ADVENTURE,
 		i18nKey: "commands:notifications.types.energy",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.energyEnabled,
@@ -73,6 +85,7 @@ export abstract class NotificationsTypes {
 	static GUILD_DAILY: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.guildDaily,
 		customId: "guildDaily",
+		category: NOTIFICATION_CATEGORIES.GUILD,
 		i18nKey: "commands:notifications.types.guildDaily",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.guildDailyEnabled,
@@ -91,6 +104,7 @@ export abstract class NotificationsTypes {
 	static GUILD_KICK: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.guildKick,
 		customId: "guildKick",
+		category: NOTIFICATION_CATEGORIES.GUILD,
 		i18nKey: "commands:notifications.types.guildKick",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.guildKickEnabled,
@@ -109,6 +123,7 @@ export abstract class NotificationsTypes {
 	static GUILD_STATUS_CHANGE: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.guildStatusChange,
 		customId: "guildStatusChange",
+		category: NOTIFICATION_CATEGORIES.GUILD,
 		i18nKey: "commands:notifications.types.guildStatusChange",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.guildStatusChangeEnabled,
@@ -127,6 +142,7 @@ export abstract class NotificationsTypes {
 	static PLAYER_FREED_FROM_JAIL: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.playerFreedFromJail,
 		customId: "playerFreedFromJail",
+		category: NOTIFICATION_CATEGORIES.ADVENTURE,
 		i18nKey: "commands:notifications.types.playerFreedFromJail",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.playerFreedFromJailEnabled,
@@ -145,6 +161,7 @@ export abstract class NotificationsTypes {
 	static FIGHT_CHALLENGE: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.fightChallenge,
 		customId: "fightChallenge",
+		category: NOTIFICATION_CATEGORIES.ADVENTURE,
 		i18nKey: "commands:notifications.types.fightChallenge",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.fightChallengeEnabled,
@@ -163,6 +180,7 @@ export abstract class NotificationsTypes {
 	static PET_EXPEDITION: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.petExpedition,
 		customId: "petExpedition",
+		category: NOTIFICATION_CATEGORIES.PET_AND_GARDEN,
 		i18nKey: "commands:notifications.types.petExpedition",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.petExpeditionEnabled,
@@ -181,6 +199,7 @@ export abstract class NotificationsTypes {
 	static GARDEN_PLANT_READY: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.gardenPlantReady,
 		customId: "gardenPlantReady",
+		category: NOTIFICATION_CATEGORIES.PET_AND_GARDEN,
 		i18nKey: "commands:notifications.types.gardenPlantReady",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.gardenPlantReadyEnabled,
@@ -199,6 +218,7 @@ export abstract class NotificationsTypes {
 	static GARDEN_ALL_PLANTS_READY: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.gardenAllPlantsReady,
 		customId: "gardenAllPlantsReady",
+		category: NOTIFICATION_CATEGORIES.PET_AND_GARDEN,
 		i18nKey: "commands:notifications.types.gardenAllPlantsReady",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.gardenAllPlantsReadyEnabled,
@@ -217,6 +237,7 @@ export abstract class NotificationsTypes {
 	static ROYAL_LETTER: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.royalLetter,
 		customId: "royalLetter",
+		category: NOTIFICATION_CATEGORIES.ADVENTURE,
 		i18nKey: "commands:notifications.types.royalLetter",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.royalLetterEnabled,
@@ -235,6 +256,7 @@ export abstract class NotificationsTypes {
 	static ALTERATIONS_ENDED: NotificationType = {
 		emote: CrowniclesIcons.notifications.types.alterationsEnded,
 		customId: "alterationsEnded",
+		category: NOTIFICATION_CATEGORIES.ADVENTURE,
 		i18nKey: "commands:notifications.types.alterationsEnded",
 		value: notificationsConfiguration => ({
 			enabled: notificationsConfiguration.alterationsEndedEnabled,
