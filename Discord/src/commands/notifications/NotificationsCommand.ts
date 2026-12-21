@@ -21,6 +21,11 @@ import { Language } from "../../../../Lib/src/Language";
 
 const currentCollectors = new Map<string, () => void>();
 
+/**
+ * Last click being processed for each player, across all their /notifications messages
+ */
+const pendingClicks = new Map<string, Promise<void>>();
+
 const CUSTOM_IDS = {
 	TOGGLE_ALL: "toggleAll",
 	CATEGORY_PREFIX: "category:",
@@ -58,6 +63,11 @@ type NotificationsView = {
 	category: NotificationCategory;
 	channelId: string;
 	lng: Language;
+
+	/**
+	 * The collector ended: nothing listens to the buttons anymore
+	 */
+	ended: boolean;
 };
 
 function getDelivery(type: NotificationType, view: NotificationsView): Delivery {
@@ -78,7 +88,7 @@ function setDelivery(type: NotificationType, delivery: Delivery, view: Notificat
 	}
 }
 
-function getTypeSection(type: NotificationType, view: NotificationsView, disabled: boolean): SectionBuilder {
+function getTypeSection(type: NotificationType, view: NotificationsView): SectionBuilder {
 	const delivery = getDelivery(type, view);
 	const value = type.value(view.configuration);
 	const name = i18n.t(type.i18nKey, { lng: view.lng });
@@ -99,36 +109,36 @@ function getTypeSection(type: NotificationType, view: NotificationsView, disable
 			.setEmoji(DELIVERY_EMOJIS[delivery])
 			.setLabel(i18n.t(`commands:notifications.deliveries.${delivery}`, { lng: view.lng }))
 			.setStyle(delivery === DELIVERIES.OFF ? ButtonStyle.Secondary : ButtonStyle.Success)
-			.setDisabled(disabled));
+			.setDisabled(view.ended));
 }
 
-function getCategoryRow(view: NotificationsView, disabled: boolean): ActionRowBuilder<ButtonBuilder> {
+function getCategoryRow(view: NotificationsView): ActionRowBuilder<ButtonBuilder> {
 	return new ActionRowBuilder<ButtonBuilder>().addComponents(Object.values(NOTIFICATION_CATEGORIES).map(category => new ButtonBuilder()
 		.setCustomId(`${CUSTOM_IDS.CATEGORY_PREFIX}${category}`)
 		.setLabel(i18n.t(`commands:notifications.categories.${category}`, { lng: view.lng }))
 		.setStyle(category === view.category ? ButtonStyle.Primary : ButtonStyle.Secondary)
-		.setDisabled(disabled)));
+		.setDisabled(view.ended)));
 }
 
-function getContainer(view: NotificationsView, disabled = false): ContainerBuilder {
+function getContainer(view: NotificationsView): ContainerBuilder {
 	const { lng } = view;
 	const allTypesDisabled = NotificationsTypes.areAllDisabled(view.configuration);
 	const separator = (): SeparatorBuilder => new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small);
 
 	return new ContainerBuilder()
 		.addTextDisplayComponents(new TextDisplayBuilder().setContent(i18n.t("commands:notifications.title", { lng })))
-		.addActionRowComponents(getCategoryRow(view, disabled))
+		.addActionRowComponents(getCategoryRow(view))
 		.addSeparatorComponents(separator())
 		.addSectionComponents(NotificationsTypes.ALL
 			.filter(type => type.category === view.category)
-			.map(type => getTypeSection(type, view, disabled)))
+			.map(type => getTypeSection(type, view)))
 		.addSeparatorComponents(separator())
 		.addActionRowComponents(new ActionRowBuilder<ButtonBuilder>().addComponents(new ButtonBuilder()
 			.setEmoji(allTypesDisabled ? CrowniclesIcons.notifications.enableAll : CrowniclesIcons.notifications.disableAll)
 			.setCustomId(CUSTOM_IDS.TOGGLE_ALL)
 			.setLabel(i18n.t(allTypesDisabled ? "commands:notifications.enableAll" : "commands:notifications.disableAll", { lng }))
 			.setStyle(ButtonStyle.Secondary)
-			.setDisabled(disabled)));
+			.setDisabled(view.ended)));
 }
 
 /**
@@ -141,24 +151,60 @@ async function saveChange(view: NotificationsView, change: () => void): Promise<
 	await view.configuration.save();
 }
 
-async function applyClick(customId: string, view: NotificationsView): Promise<void> {
+/**
+ * What a click does, decided right away from what the message showed when the player clicked
+ */
+function getClickAction(customId: string, view: NotificationsView): () => Promise<void> {
 	const category = Object.values(NOTIFICATION_CATEGORIES).find(category => customId === `${CUSTOM_IDS.CATEGORY_PREFIX}${category}`);
 	if (category) {
-		view.category = category;
-		return;
+		return (): Promise<void> => {
+			view.category = category;
+			return Promise.resolve();
+		};
 	}
 
 	if (customId === CUSTOM_IDS.TOGGLE_ALL) {
 		const enable = NotificationsTypes.areAllDisabled(view.configuration);
-		await saveChange(view, () => NotificationsTypes.setAllEnabled(view.configuration, enable));
-		return;
+		return () => saveChange(view, () => NotificationsTypes.setAllEnabled(view.configuration, enable));
 	}
 
 	const type = NotificationsTypes.ALL.find(type => customId === `${CUSTOM_IDS.TYPE_PREFIX}${type.customId}`);
 	if (type) {
 		const delivery = NEXT_DELIVERY[getDelivery(type, view)];
-		await saveChange(view, () => setDelivery(type, delivery, view));
+		return () => saveChange(view, () => setDelivery(type, delivery, view));
 	}
+	return (): Promise<void> => Promise.resolve();
+}
+
+/**
+ * Run the tasks of a player one after the other: they share the settings, and reloading them during a save loses its changes
+ */
+function enqueue(userId: string, task: () => Promise<void>): Promise<void> {
+	const run = (pendingClicks.get(userId) ?? Promise.resolve()).then(task);
+	const settled: Promise<void> = run
+		.catch(() => undefined) // The caller gets the error through run, the next task runs anyway
+		.then(() => {
+			if (pendingClicks.get(userId) === settled) {
+				pendingClicks.delete(userId);
+			}
+		});
+	pendingClicks.set(userId, settled);
+	return run;
+}
+
+async function handleClick(componentInteraction: MessageComponentInteraction, view: NotificationsView): Promise<void> {
+	const action = getClickAction(componentInteraction.customId, view);
+
+	// Saving may outlast the few seconds Discord leaves to acknowledge a click, so it does not wait for its turn
+	const acknowledgement = componentInteraction.deferUpdate();
+	await Promise.all([
+		acknowledgement,
+		enqueue(componentInteraction.user.id, async () => {
+			await acknowledgement;
+			await action();
+			await componentInteraction.editReply({ components: [getContainer(view)] });
+		})
+	]);
 }
 
 async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
@@ -166,7 +212,8 @@ async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
 		configuration: await NotificationsConfigurations.getOrRegister(interaction.user.id),
 		category: NOTIFICATION_CATEGORIES.ADVENTURE,
 		channelId: interaction.channel.id,
-		lng: interaction.userLanguage
+		lng: interaction.userLanguage,
+		ended: false
 	};
 
 	currentCollectors.get(interaction.user.id)?.();
@@ -189,17 +236,19 @@ async function getPacket(interaction: CrowniclesInteraction): Promise<null> {
 			return;
 		}
 
-		// Saving may outlast the few seconds Discord leaves to acknowledge a click
-		await componentInteraction.deferUpdate();
-		await applyClick(componentInteraction.customId, view);
-		await componentInteraction.editReply({ components: [getContainer(view)] });
+		await handleClick(componentInteraction, view);
 	});
 
 	collector.on("end", async () => {
 		if (currentCollectors.get(interaction.user.id) === stopCollector) {
 			currentCollectors.delete(interaction.user.id);
 		}
-		await msg.edit({ components: [getContainer(view, true)] });
+		view.ended = true;
+
+		// After the clicks still being saved, whose edits would otherwise land last
+		await enqueue(interaction.user.id, async () => {
+			await msg.edit({ components: [getContainer(view)] });
+		});
 	});
 
 	return null;
