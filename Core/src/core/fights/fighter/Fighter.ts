@@ -594,6 +594,12 @@ export abstract class Fighter {
 	 * Remove the player alteration
 	 */
 	removeAlteration(): void {
+		// An opponent or a pet can end the starting state before its last turn cleans up its modifiers.
+		if (this.alterationFromAffection && this.alteration) {
+			this.removeAttackModifiers(this.alteration);
+			this.removeDefenseModifiers(this.alteration);
+			this.removeSpeedModifiers(this.alteration);
+		}
 		this.alterationTurn = 0;
 		this.alteration = null;
 		this.alterationFromAffection = false;

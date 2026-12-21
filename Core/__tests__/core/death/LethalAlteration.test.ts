@@ -58,7 +58,7 @@ describe("reapplyLethalAlterationUnderLock", () => {
 			effect: Effect.OCCUPIED, lostTime: 45
 		});
 
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 45, expect.any(Date), NumberChangeReason.RESPAWN);
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 45, { reason: NumberChangeReason.RESPAWN, response: expect.any(Array) });
 		expect(player).toMatchObject({
 			deathEffectId: null, deathEffectLostTime: 0
 		});

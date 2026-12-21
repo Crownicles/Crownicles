@@ -133,13 +133,7 @@ async function applyUnfavorableOutcome(
 		}
 		case SmallEventLimogesPenaltyType.TIME: {
 			amount = RandomUtils.rangedInt(properties.penalty.time);
-			await TravelTime.applyEffect(
-				player,
-				Effect.OCCUPIED,
-				amount,
-				new Date(),
-				NumberChangeReason.SMALL_EVENT
-			);
+			await TravelTime.applyEffect(player, Effect.OCCUPIED, amount, { reason: NumberChangeReason.SMALL_EVENT });
 			break;
 		}
 		default:

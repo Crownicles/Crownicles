@@ -99,6 +99,6 @@ export async function applyOutcomeFightConsequencesUnderLock(
 		money: await applyFightMoneyUnderLock(consequences?.money, player, response),
 		experience: await applyFightExperienceUnderLock(consequences?.experience, player, response),
 		health: await applyFightHealthUnderLock(consequences?.health, player, response),
-		...consequences?.effect ? await applyOutcomeEffectUnderLock(consequences, player) : {}
+		...consequences?.effect ? await applyOutcomeEffectUnderLock(consequences, player, response) : {}
 	};
 }

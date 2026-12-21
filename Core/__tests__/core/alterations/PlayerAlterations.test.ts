@@ -25,9 +25,7 @@ import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import {
-	CLS_TRANSACTION_KEY, runInChildContext
-} from "../../../../Lib/src/locks/CLSNamespace";
+import { runInFakeTransaction as underLock } from "../FakeTransaction";
 import {
 	PlayerValues, setupPlayerRowHarness, useLogsDatabase
 } from "../database/models/PlayerRowFixture";
@@ -41,11 +39,6 @@ const logAlteration = vi.fn().mockResolvedValue(undefined);
 
 function weaponEnchantment(itemEnchantmentId: string | null): void {
 	vi.spyOn(InventorySlots, "getMainWeaponSlot").mockResolvedValue({ itemEnchantmentId } as InventorySlot);
-}
-
-function underLock<T>(body: () => Promise<T>): Promise<T> {
-	// A transaction in the context is what the lock helpers provide
-	return runInChildContext({ [CLS_TRANSACTION_KEY]: {} }, body);
 }
 
 function playerWith(values: PlayerValues): Player {

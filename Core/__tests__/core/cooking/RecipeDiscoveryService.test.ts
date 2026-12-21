@@ -107,7 +107,7 @@ describe("RecipeDiscoveryService", () => {
 		it("should grant nothing below the first milestone", async () => {
 			const table = fakeDiscoveryTable();
 
-			expect(await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[0] - 1)).toEqual([]);
+			expect(await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[0] - 1, [])).toEqual([]);
 			expect(table).toEqual([]);
 		});
 
@@ -115,8 +115,8 @@ describe("RecipeDiscoveryService", () => {
 			const table = fakeDiscoveryTable();
 			const expectedRecipes = recipesOfSource(source).slice(0, 2);
 
-			const firstSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1]);
-			const secondSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1]);
+			const firstSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1], []);
+			const secondSync = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1], []);
 
 			expect(firstSync).toMatchObject(expectedRecipes.map(recipe => ({
 				recipeId: recipe.id,
@@ -124,7 +124,7 @@ describe("RecipeDiscoveryService", () => {
 				recipeType: recipe.recipeType
 			})));
 			expect(firstSync.filter(recipe => recipe.firstDose).map(recipe => recipe.recipeId)).toEqual(["remedy_healing_balm"]);
-			expect(await RecipeDiscoveryService.syncProgressionRecipes(player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 15)).toEqual([]);
+			expect(await RecipeDiscoveryService.syncProgressionRecipes(player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 15, [])).toEqual([]);
 			expect(secondSync).toEqual([]);
 			expect(table.map(row => row.recipeId)).toEqual(expectedRecipes.map(recipe => recipe.id));
 		});
@@ -133,7 +133,7 @@ describe("RecipeDiscoveryService", () => {
 			const [first, second] = recipesOfSource(source);
 			fakeDiscoveryTable([second.id]);
 
-			const granted = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1]);
+			const granted = await RecipeDiscoveryService.syncProgressionRecipes(player, source, PLAYER_LEVEL_RECIPE_MILESTONES[1], []);
 
 			expect(granted.map(recipe => recipe.recipeId)).toEqual([first.id]);
 		});

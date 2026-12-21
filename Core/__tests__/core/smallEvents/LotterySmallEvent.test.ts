@@ -118,7 +118,7 @@ describe("lottery small event", () => {
 		expect(packetOf(response, SmallEventLotteryWinPacket)).toMatchObject({
 			winAmount: Math.round(REWARDS.MONEY * 3 * 1.5), lostTime: LOST_TIME, level: "medium", winReward: TYPES.MONEY
 		});
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, LOST_TIME, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, LOST_TIME, expect.anything());
 	});
 
 	it("wins ten times the points at the hard level", async () => {

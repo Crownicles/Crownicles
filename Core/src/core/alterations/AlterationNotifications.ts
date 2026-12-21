@@ -5,47 +5,48 @@ import { Effect } from "../../../../Lib/src/types/Effect";
 import { Player } from "../database/game/models/Player";
 import { PacketUtils } from "../utils/PacketUtils";
 
+type PendingFlags = Pick<Player, "activityEndPending" | "affectionEndPending">;
+type TimerSnapshot = PendingFlags & Pick<Player, "effectEndDate" | "affectionId" | "affectionEndDate" | "affectionLastsUntilTrigger">;
+
+function isActivityDue(player: Player, now: Date): boolean {
+	return player.activityEndPending && player.currentEffectFinished(now) && Boolean(Effect.getById(player.effectId)?.isActivity());
+}
+
 /**
  * Claim both timers in one write. A concurrent cure, new timer or report invalidates the
  * snapshot. Only the report settles health, travel and missions, never the notification job.
  */
 async function claimEndedAlterations(player: Player, now: Date): Promise<string[]> {
-	const activity = player.activityEndPending && player.currentEffectFinished(now) && Effect.getById(player.effectId)?.isActivity();
-	const affection = player.affectionEndPending && player.isAffectionDue(now);
-	if (!activity && !affection) {
+	const ended: string[] = [];
+	const changes: Partial<PendingFlags> = {};
+	const timers: Partial<TimerSnapshot> = {};
+	if (isActivityDue(player, now)) {
+		ended.push(player.effectId);
+		changes.activityEndPending = false;
+		timers.activityEndPending = true;
+		timers.effectEndDate = player.effectEndDate;
+	}
+	if (player.affectionEndPending && player.isAffectionDue(now)) {
+		ended.push(player.affectionId);
+		changes.affectionEndPending = false;
+		timers.affectionEndPending = true;
+		timers.affectionId = player.affectionId;
+		timers.affectionEndDate = player.affectionEndDate;
+		timers.affectionLastsUntilTrigger = false;
+	}
+	if (!ended.length) {
 		return [];
 	}
-	const [claimed] = await Player.update({
-		...activity ? { activityEndPending: false } : {},
-		...affection ? { affectionEndPending: false } : {}
-	}, {
+	const [claimed] = await Player.update(changes, {
 		silent: true,
 		where: {
 			id: player.id,
 			banned: false,
 			effectId: player.effectId,
-			...activity
-				? {
-					activityEndPending: true, effectEndDate: player.effectEndDate
-				}
-				: {},
-			...affection
-				? {
-					affectionEndPending: true,
-					affectionId: player.affectionId,
-					affectionEndDate: player.affectionEndDate,
-					affectionLastsUntilTrigger: false
-				}
-				: {}
+			...timers
 		}
 	});
-	if (!claimed) {
-		return [];
-	}
-	return [
-		...activity ? [player.effectId] : [],
-		...affection ? [player.affectionId] : []
-	];
+	return claimed ? ended : [];
 }
 
 export async function processDueAlterationNotifications(now = new Date()): Promise<void> {

@@ -46,13 +46,9 @@ export class WitchAction extends Data<string> {
 	public async giveEffect(player: Player, response: CrowniclesPacket[]): Promise<void> {
 		const effect = this.getEffectType();
 		const previous = snapshotAffection(player);
-		await TravelTime.applyEffect(
-			player,
-			effect,
-			this.timePenalty,
-			new Date(),
-			NumberChangeReason.SMALL_EVENT
-		);
+		await TravelTime.applyEffect(player, effect, this.timePenalty, {
+			reason: NumberChangeReason.SMALL_EVENT, response
+		});
 		await tellFallenAffection(player, effect, response, previous);
 	}
 

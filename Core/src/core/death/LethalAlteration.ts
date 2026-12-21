@@ -47,7 +47,9 @@ export async function reapplyLethalAlterationUnderLock(player: Locked<Player>, r
 		return null;
 	}
 	const previous = snapshotAffection(player);
-	await TravelTime.applyEffect(player, effect, lostTime, new Date(), NumberChangeReason.RESPAWN);
+	await TravelTime.applyEffect(player, effect, lostTime, {
+		reason: NumberChangeReason.RESPAWN, response
+	});
 	await tellFallenAffection(player, effect, response, previous);
 	return {
 		effect,

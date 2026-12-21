@@ -421,7 +421,7 @@ describe('TravelTime', () => {
 			keycloakId: 'user123'
 		};
 
-		await TravelTime.applyEffect(player, Effect.OCCUPIED, 5, new Date(now), 0);
+		await TravelTime.applyEffect(player, Effect.OCCUPIED, 5, { date: new Date(now), reason: 0 });
 
 		expect(player.effectId).toBe(Effect.OCCUPIED.id);
 		expect(player.effectDuration).toBe(5);
@@ -441,7 +441,7 @@ describe('TravelTime', () => {
 			keycloakId: 'user123'
 		};
 
-		await TravelTime.applyEffect(player, Effect.DEAD, 0, new Date(now), 0);
+		await TravelTime.applyEffect(player, Effect.DEAD, 0, { date: new Date(now), reason: 0 });
 
 		expect(player.convalescenceNotified).toBe(false);
 		expect(player.activityEndPending).toBe(false);

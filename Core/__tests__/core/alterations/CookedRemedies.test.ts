@@ -30,9 +30,7 @@ import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/
 import {
 	CommandDrinkCancelDrink, CommandDrinkPacketRes, CommandDrinkUselessRemedy
 } from "../../../../Lib/src/packets/commands/CommandDrinkPacket";
-import {
-	CLS_TRANSACTION_KEY, runInChildContext
-} from "../../../../Lib/src/locks/CLSNamespace";
+import { runInFakeTransaction as underLock } from "../FakeTransaction";
 import {
 	PlayerValues, setupPlayerRowHarness, useLogsDatabase
 } from "../database/models/PlayerRowFixture";
@@ -54,11 +52,6 @@ let discoveredRecipeIds: string[] = [];
 
 // Level of the home of the player, null without a home: a home of level 1 has no furnace
 let homeLevel: number | null = 2;
-
-function underLock<T>(body: () => Promise<T>): Promise<T> {
-	// A transaction in the context is what the lock helpers provide
-	return runInChildContext({ [CLS_TRANSACTION_KEY]: { afterCommit: (callback: () => void) => callback() } }, body);
-}
 
 function playerWith(values: PlayerValues): Player {
 	harness.row = {
@@ -243,6 +236,27 @@ describe("getCookedRemedyLocation", () => {
 });
 
 describe("drinkRemedyUnderLock", () => {
+	it.each([1, 2])("only finishes an injury when both doses are still held (%i left)", async count => {
+		const player = playerWith(affectedBy(Effect.INJURED));
+		const potion = getRemedyPotion(COOKED_REMEDIES.HEALING_BALM);
+		inventory = [REMEDY_SLOT, 0].slice(0, count).map(slot => ({ slot, potionId: potion.id }));
+		vi.spyOn(InventorySlot, "findAll").mockResolvedValue(await InventorySlots.getOfPlayer(player.id, true));
+		const response: CrowniclesPacket[] = [];
+		await underLock(() => drinkRemedyUnderLock(player, {
+			slot: REMEDY_SLOT, secondSlot: 0, potion, expectedAffectionId: Effect.INJURED.id
+		}, { response, notify: true }));
+		if (count === 1) {
+			expect(inventory).toHaveLength(1);
+			expect(harness.row.affectionId).toBe(Effect.INJURED.id);
+			expect(response[0]).toBeInstanceOf(CommandDrinkCancelDrink);
+			return;
+		}
+		expect(inventory).toEqual([]);
+		expect(harness.row.affectionId).toBe(Effect.NO_EFFECT.id);
+		expect(response[0]).toMatchObject({ remedyDoses: 2 });
+		expect(missionIds().filter(id => id === "drinkPotion")).toHaveLength(2);
+	});
+
 	it("cures the affection the remedy is made for, and uses the remedy up", async () => {
 		const player = playerWith(affectedBy(Effect.SICK));
 		hold(COOKED_REMEDIES.HERBAL_TEA);

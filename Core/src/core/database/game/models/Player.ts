@@ -43,6 +43,7 @@ import {
 	MapLocation, MapLocationDataController
 } from "../../../../data/MapLocation";
 import { crowniclesInstance } from "../../../../app";
+import { logAfterCommit } from "../../logs/logAfterCommit";
 import { GenericItem } from "../../../../data/GenericItem";
 import {
 	Class, ClassDataController
@@ -539,9 +540,15 @@ export class Player extends Model {
 				parameters.amount = locked.money - previousMoney;
 			});
 		}
-		crowniclesInstance?.logsDatabase.logMoneyChange(this.keycloakId, this.money, parameters.reason)
-			.then();
+		this.logBalanceAfterCommit(parameters.reason);
 		return this;
+	}
+
+	private logBalanceAfterCommit(reason: NumberChangeReason): void {
+		const {
+			keycloakId, money
+		} = this;
+		logAfterCommit(logs => logs.logMoneyChange(keycloakId, money, reason));
 	}
 
 	/**
@@ -564,8 +571,7 @@ export class Player extends Model {
 			locked.money -= spent;
 		});
 		parameters.amount = spent;
-		crowniclesInstance?.logsDatabase.logMoneyChange(this.keycloakId, this.money, parameters.reason)
-			.then();
+		this.logBalanceAfterCommit(parameters.reason);
 		return this;
 	}
 
@@ -802,7 +808,7 @@ export class Player extends Model {
 		crowniclesInstance?.logsDatabase.logLevelChange(this.keycloakId, this.level)
 			.then();
 
-		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(this, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, this.level);
+		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(this, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, this.level, response);
 
 		await this.addLevelUpPacket(response, this.level, discoveredRecipes);
 
@@ -814,9 +820,12 @@ export class Player extends Model {
 	 * @param timeMalus
 	 * @param effect
 	 * @param reason
+	 * @param response
 	 */
-	public async setLastReportWithEffect(timeMalus: number, effect: Effect, reason: NumberChangeReason): Promise<void> {
-		await TravelTime.applyEffect(this, effect, timeMalus, new Date(), reason);
+	public async setLastReportWithEffect(timeMalus: number, effect: Effect, reason: NumberChangeReason, response: CrowniclesPacket[]): Promise<void> {
+		await TravelTime.applyEffect(this, effect, timeMalus, {
+			reason, response
+		});
 		await this.save();
 	}
 
@@ -835,7 +844,9 @@ export class Player extends Model {
 		}
 		const deathDate = this.getDeathDate() ?? new Date();
 		if (this.effectId !== Effect.DEAD.id) {
-			await TravelTime.applyEffect(this, Effect.DEAD, 0, deathDate, reason);
+			await TravelTime.applyEffect(this, Effect.DEAD, 0, {
+				date: deathDate, reason
+			});
 		}
 		if (!response.some(packet => packet instanceof PlayerDeathPacket)) {
 			response.push(makePacket(PlayerDeathPacket, { fullRecoveryAt: deathDate.valueOf() + getFullRecoveryTime() }));
@@ -1469,8 +1480,10 @@ export class Player extends Model {
 			}));
 		}
 
-		crowniclesInstance?.logsDatabase.logHealthChange(this.keycloakId, this.health, parameters.reason)
-			.then();
+		const {
+			keycloakId, health
+		} = this;
+		logAfterCommit(logs => logs.logHealthChange(keycloakId, health, parameters.reason));
 		await this.killIfNeeded(parameters.response, parameters.reason);
 		return change;
 	}
@@ -1565,8 +1578,10 @@ export class Player extends Model {
 	 */
 	public setEnergyLost(energy: number, reason: NumberChangeReason, playerActiveObjects: PlayerActiveObjects): void {
 		this.fightPointsLost = Math.min(energy, this.getMaxCumulativeEnergy(playerActiveObjects));
-		crowniclesInstance?.logsDatabase.logEnergyChange(this.keycloakId, this.fightPointsLost, reason)
-			.then();
+		const {
+			keycloakId, fightPointsLost
+		} = this;
+		logAfterCommit(logs => logs.logEnergyChange(keycloakId, fightPointsLost, reason));
 	}
 
 	/**
@@ -1597,7 +1612,9 @@ export class Player extends Model {
 			);
 		}
 		const previous = snapshotAffection(this);
-		await TravelTime.applyEffect(this, Effect.CONFOUNDED, 0, new Date(), NumberChangeReason.PVE_ISLAND);
+		await TravelTime.applyEffect(this, Effect.CONFOUNDED, 0, {
+			reason: NumberChangeReason.PVE_ISLAND, response
+		});
 		await tellFallenAffection(this, Effect.CONFOUNDED, response, previous);
 		await PlayerSmallEvents.removeSmallEventsOfPlayer(this.id);
 		return true;
@@ -1762,8 +1779,7 @@ export class Player extends Model {
 		await this.mutateLocked(locked => {
 			locked.karma += karmas;
 		});
-		crowniclesInstance?.logsDatabase.logKarmaChange(this.keycloakId, this.karma, reason)
-			.then();
+		this.logKarmaAfterCommit(reason);
 	}
 
 	/**
@@ -1775,8 +1791,14 @@ export class Player extends Model {
 		await this.mutateLocked(locked => {
 			locked.karma = karmas;
 		});
-		crowniclesInstance?.logsDatabase.logKarmaChange(this.keycloakId, this.karma, reason)
-			.then();
+		this.logKarmaAfterCommit(reason);
+	}
+
+	private logKarmaAfterCommit(reason: NumberChangeReason): void {
+		const {
+			keycloakId, karma
+		} = this;
+		logAfterCommit(logs => logs.logKarmaChange(keycloakId, karma, reason));
 	}
 
 	/**

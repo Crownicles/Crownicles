@@ -12,7 +12,7 @@ export const commandInfo: ITestCommand = {
 	description: "Apprend une recette au joueur testeur, avec sa première dose pour un remède. Voir Core/resources/cooking/recipes/ pour les IDs, par exemple remedy_healing_balm."
 };
 
-const learnRecipeTestCommand: ExecuteTestCommandLike = async (player, args) => {
+const learnRecipeTestCommand: ExecuteTestCommandLike = async (player, args, response) => {
 	const recipe = CookingRecipeDataController.instance.getById(args[0]);
 	if (!recipe) {
 		throw new Error("Id de recette inconnu !");
@@ -20,7 +20,7 @@ const learnRecipeTestCommand: ExecuteTestCommandLike = async (player, args) => {
 	if (recipe.discoveredByDefault || await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id)) {
 		return `Vous connaissez déjà la recette ${recipe.id}.`;
 	}
-	await PlayerCookingRecipe.discoverRecipe(player, recipe.id);
+	await PlayerCookingRecipe.discoverRecipe(player, recipe.id, undefined, response);
 	return `Vous avez appris la recette ${recipe.id}.`;
 };
 

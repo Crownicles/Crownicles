@@ -22,6 +22,9 @@ import {
 	NumberChangeReason, ShopItemType
 } from "../../../../Lib/src/constants/LogsConstants";
 import { ShopCurrency } from "../../../../Lib/src/constants/ShopConstants";
+import { isApothecaryRemedy } from "../../../../Lib/src/utils/ApothecaryUtils";
+import { scheduleAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
 import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
@@ -58,15 +61,11 @@ export abstract class ShopUtils {
 	public static async createAndSendShopCollector(
 		context: PacketContext,
 		response: CrowniclesPacket[],
-		{
-			shopCategories,
-			player,
-			additionalShopData = {},
-			logger,
-			cityId,
-			onClose
-		}: ShopInformations
+		shop: ShopInformations
 	): Promise<void> {
+		const {
+			shopCategories, player, additionalShopData = {}, onClose
+		} = shop;
 		additionalShopData.currency ??= ShopCurrency.MONEY;
 		const interestingPlayerInfo = additionalShopData.currency === ShopCurrency.MONEY ? player : await PlayerMissionsInfos.getOfPlayer(player.id);
 		const availableCurrency = interestingPlayerInfo instanceof Player ? interestingPlayerInfo.money : interestingPlayerInfo.gems;
@@ -86,25 +85,17 @@ export abstract class ShopUtils {
 				return;
 			}
 			const reactionInstance = reaction.reaction.data as ReactionCollectorShopItemReaction;
-			if (!this.canBuyItem(interestingPlayerInfo, reactionInstance, collectorShop.currency, response)) {
+			if (!isApothecaryRemedy(reactionInstance.shopItemId) && !this.canAfford(interestingPlayerInfo, reactionInstance.price, collectorShop.currency, response)) {
 				return;
 			}
-			const buyResult = await shopCategories
-				.find(category => category.id === reactionInstance.shopCategoryId)!.items
-				.find(item => item.id === reactionInstance.shopItemId)!.buyCallback(response, player.id, context, reactionInstance.amount);
-			const isDetailedResult = typeof buyResult !== "boolean";
-			const parsed: ShopUtilsBuyCallbackResult = isDetailedResult ? buyResult as ShopUtilsBuyCallbackResult : { success: buyResult as boolean };
-			if (!parsed.success) {
+			const item = shopCategories.find(category => category.id === reactionInstance.shopCategoryId)?.items
+				.find(candidate => candidate.id === reactionInstance.shopItemId);
+			if (!item) {
+				response.push(makePacket(CommandShopClosed, {}));
 				return;
 			}
-			if (!parsed.currencySpent) {
-				await this.chargePurchase(player, collectorShop.currency, reactionInstance, response);
-			}
-			await parsed.postPurchase?.();
-			if (isDetailedResult) {
-				response.push(this.buildGenericPurchasePacket(reactionInstance, parsed, additionalShopData));
-			}
-			logger?.(player.keycloakId, reactionInstance.shopItemId, reactionInstance.amount, cityId).then();
+			const buyResult = await item.buyCallback(response, player.id, context, reactionInstance.amount);
+			await this.completePurchase(shop, reactionInstance, buyResult, response);
 		};
 
 		const packet = new ReactionCollectorInstance(
@@ -121,26 +112,44 @@ export abstract class ShopUtils {
 		response.push(packet);
 	}
 
-	/**
-	 * Refuse a purchase paid with the money of a player whose money is frozen by a debt
-	 */
-	private static refusesFrozenMoney(player: Player, reactionInstance: ReactionCollectorShopItemReaction, response: CrowniclesPacket[]): boolean {
-		return reactionInstance.price > 0 && refuseSpendingWhileInDebt(player, response);
+	private static async completePurchase(
+		shop: ShopInformations,
+		reaction: ReactionCollectorShopItemReaction,
+		result: boolean | ShopUtilsBuyCallbackResult,
+		response: CrowniclesPacket[]
+	): Promise<void> {
+		const purchase = typeof result === "boolean" ? { success: result } : result;
+		if (!purchase.success) {
+			return;
+		}
+		const {
+			player, additionalShopData = {}, logger, cityId
+		} = shop;
+		if (!purchase.currencySpent) {
+			await this.chargePurchase(player, additionalShopData.currency ?? ShopCurrency.MONEY, reaction, response);
+		}
+		await purchase.postPurchase?.();
+		scheduleAfterCommit(async () => {
+			if (typeof result !== "boolean") {
+				response.push(this.buildGenericPurchasePacket(reaction, result, additionalShopData));
+			}
+			await logger?.(player.keycloakId, reaction.shopItemId, reaction.amount, cityId);
+		}, error => CrowniclesLogger.errorWithObj("Failed to log shop purchase", error));
 	}
 
-	private static canBuyItem(
+	public static canAfford(
 		player: Player | PlayerMissionsInfo,
-		reactionInstance: ReactionCollectorShopItemReaction,
+		price: number,
 		currency: ShopCurrency,
 		response: CrowniclesPacket[]
 	): boolean {
-		if (player instanceof Player && this.refusesFrozenMoney(player, reactionInstance, response)) {
+		if (player instanceof Player && price > 0 && refuseSpendingWhileInDebt(player, response)) {
 			return false;
 		}
 		const valueToCheck = player instanceof Player ? player.money : player.gems;
-		if (valueToCheck < reactionInstance.price) {
+		if (valueToCheck < price) {
 			response.push(makePacket(CommandShopNotEnoughCurrency, {
-				missingCurrency: reactionInstance.price - valueToCheck,
+				missingCurrency: price - valueToCheck,
 				currency
 			}));
 			return false;

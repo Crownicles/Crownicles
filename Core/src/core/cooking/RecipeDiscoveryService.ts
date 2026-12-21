@@ -9,6 +9,7 @@ import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import { ItemNature } from "../../../../Lib/src/constants/ItemConstants";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import type { FirstDoseMissionTarget } from "../missions/MissionsController";
 
 export interface RecipeDiscoveryOffer {
 	recipe: CookingRecipe;
@@ -89,10 +90,10 @@ export class RecipeDiscoveryService {
 	/**
 	 * Discover every given recipe the player does not know yet, and return the newly discovered ones.
 	 */
-	private static async discoverAll(player: Player, recipes: CookingRecipe[]): Promise<RecipeDisplayInfo[]> {
+	private static async discoverAll(player: Player, recipes: CookingRecipe[], target: FirstDoseMissionTarget): Promise<RecipeDisplayInfo[]> {
 		const discovered: RecipeDisplayInfo[] = [];
 		for (const recipe of recipes) {
-			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id) && await PlayerCookingRecipe.discoverRecipe(player, recipe.id)) {
+			if (!await PlayerCookingRecipe.isRecipeDiscovered(player, recipe.id) && await PlayerCookingRecipe.discoverRecipe(player, recipe.id, undefined, target)) {
 				discovered.push(RecipeDiscoveryService.toDisplayInfo(recipe));
 			}
 		}
@@ -119,11 +120,11 @@ export class RecipeDiscoveryService {
 	 * Grant every recipe the player's current progression entitles them to and return the newly
 	 * learned ones. Safe to call repeatedly: already known recipes are skipped.
 	 */
-	static async syncProgressionRecipes(player: Player, source: ProgressionRecipeSource, progress: number): Promise<RecipeDisplayInfo[]> {
+	static async syncProgressionRecipes(player: Player, source: ProgressionRecipeSource, progress: number, target: FirstDoseMissionTarget): Promise<RecipeDisplayInfo[]> {
 		const entitledRecipes = RecipeDiscoveryService.getProgressionUnlocks(source)
 			.filter(unlock => progress >= unlock.requiredProgress)
 			.map(unlock => unlock.recipe);
-		return await RecipeDiscoveryService.discoverAll(player, entitledRecipes);
+		return await RecipeDiscoveryService.discoverAll(player, entitledRecipes, target);
 	}
 
 	/**
@@ -208,10 +209,10 @@ export class RecipeDiscoveryService {
 	 * Discover all COOKING_LEVEL recipes unlocked at the player's cooking level.
 	 * Returns all newly discovered recipes.
 	 */
-	static discoverCookingLevelRecipes(player: Player): Promise<RecipeDisplayInfo[]> {
+	static discoverCookingLevelRecipes(player: Player, response: CrowniclesPacket[]): Promise<RecipeDisplayInfo[]> {
 		const candidates = RecipeDiscoveryService.getCookingLevelRecipes()
 			.filter(recipe => RecipeDiscoveryService.isCookingLevelRecipeUnlocked(recipe, player.cookingLevel));
-		return RecipeDiscoveryService.discoverAll(player, candidates);
+		return RecipeDiscoveryService.discoverAll(player, candidates, response);
 	}
 
 	/**
@@ -249,7 +250,7 @@ export class RecipeDiscoveryService {
 		if (params.player.money < params.cost || await PlayerCookingRecipe.isRecipeDiscovered(params.player, params.recipeId)) {
 			return false;
 		}
-		if (!await PlayerCookingRecipe.discoverRecipe(params.player, params.recipeId)) {
+		if (!await PlayerCookingRecipe.discoverRecipe(params.player, params.recipeId, undefined, params.response)) {
 			return false;
 		}
 		await params.player.spendMoney({

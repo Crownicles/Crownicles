@@ -17,7 +17,7 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { getNextBedAvailableAt } from "../utils/BedUtils";
-import { crowniclesInstance } from "../../app";
+import { logAfterCommit } from "../database/logs/logAfterCommit";
 import { MissionsController } from "../missions/MissionsController";
 import { cureAffectionUnderLock } from "../alterations/PlayerAlterations";
 import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
@@ -67,17 +67,18 @@ export async function handleInnMealReaction(
 			return false;
 		}
 
-		const energyBefore = lockedPlayer.getCumulativeEnergy(playerActiveObjects);
 		await lockedPlayer.spendMoney({
 			response,
 			amount: reaction.meal.price,
 			reason: NumberChangeReason.INN_MEAL
 		});
+		const energyBefore = lockedPlayer.getCumulativeEnergy(playerActiveObjects);
 		lockedPlayer.addEnergy(reaction.meal.energy, NumberChangeReason.INN_MEAL, playerActiveObjects);
+		const energyGained = lockedPlayer.getCumulativeEnergy(playerActiveObjects) - energyBefore;
 		lockedPlayer.eatMeal();
 		await lockedPlayer.save();
 		response.push(makePacket(CommandReportEatInnMealRes, {
-			energy: reaction.meal.energy,
+			energy: energyGained,
 			moneySpent: reaction.meal.price
 		}));
 		await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.MEAL, {
@@ -87,15 +88,16 @@ export async function handleInnMealReaction(
 
 		const cityId = lockedPlayer.getCurrentCityId();
 		if (cityId) {
-			crowniclesInstance?.logsDatabase.logInnMeal({
+			const meal = {
 				keycloakId: lockedPlayer.keycloakId,
 				cityId,
 				innId: reaction.innId,
 				mealId: reaction.meal.mealId,
 				price: reaction.meal.price,
-				energyGained: reaction.meal.energy,
+				energyGained,
 				energyBefore
-			}).then();
+			};
+			logAfterCommit(logs => logs.logInnMeal(meal));
 		}
 		return true;
 	});
@@ -150,7 +152,7 @@ async function sleepInInnRoomUnderLock(
 		notify: true
 	});
 	const healthBefore = lockedPlayer.getHealth();
-	await lockedPlayer.addHealth({
+	const { applied } = await lockedPlayer.addHealth({
 		amount: reaction.room.health,
 		response,
 		reason: NumberChangeReason.INN_ROOM
@@ -164,21 +166,22 @@ async function sleepInInnRoomUnderLock(
 	await lockedPlayer.save();
 	response.push(makePacket(CommandReportSleepRoomRes, {
 		roomId: reaction.room.roomId,
-		health: reaction.room.health,
+		health: applied,
 		moneySpent: reaction.room.price
 	}));
 
 	const cityId = lockedPlayer.getCurrentCityId();
 	if (cityId) {
-		crowniclesInstance?.logsDatabase.logInnRoom({
+		const room = {
 			keycloakId: lockedPlayer.keycloakId,
 			cityId,
 			innId: reaction.innId,
 			roomId: reaction.room.roomId,
 			price: reaction.room.price,
-			healthGained: reaction.room.health,
+			healthGained: applied,
 			healthBefore
-		}).then();
+		};
+		logAfterCommit(logs => logs.logInnRoom(room));
 	}
 }
 

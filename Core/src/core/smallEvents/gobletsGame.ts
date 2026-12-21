@@ -130,7 +130,7 @@ async function applyMalus(
 			break;
 		case SmallEventGobletsGameMalus.TIME:
 			packet.value = computeLostValue(player.level, SmallEventConstants.GOBLETS_GAME.TIME_LOST, config.MALUS_MULTIPLIER);
-			await TravelTime.applyEffect(player, Effect.OCCUPIED, packet.value, new Date(), NumberChangeReason.SMALL_EVENT);
+			await TravelTime.applyEffect(player, Effect.OCCUPIED, packet.value, { reason: NumberChangeReason.SMALL_EVENT });
 			break;
 		case SmallEventGobletsGameMalus.ITEM: {
 			// Generate a random item with min rarity depending on player's level

@@ -202,7 +202,7 @@ async function applyOutcome(
  * @param properties
  */
 async function handleInvestigateReaction(player: Player, properties: PetFoodProperties): Promise<string> {
-	await TravelTime.applyEffect(player, Effect.OCCUPIED, SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES, new Date(), NumberChangeReason.SMALL_EVENT);
+	await TravelTime.applyEffect(player, Effect.OCCUPIED, SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES, { reason: NumberChangeReason.SMALL_EVENT });
 	await player.save();
 	if (RandomUtils.crowniclesRandom.realZeroToOneInclusive() < properties.probabilities.investigateFind) {
 		return SmallEventConstants.PET_FOOD.OUTCOMES.FOUND_BY_PLAYER;

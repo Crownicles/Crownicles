@@ -28,6 +28,7 @@ type CityModule = typeof import("../../src/data/City");
 type ReportModule = typeof import("../../../Lib/src/packets/commands/CommandReportPacket");
 type RecipeModule = typeof import("../../src/core/database/game/models/PlayerCookingRecipe");
 type SlotsModule = typeof import("../../src/core/database/game/models/InventorySlot");
+type CampaignModule = typeof import("../../src/data/Campaign");
 
 const HOUR_MS = 3_600_000;
 const N_CONCURRENT = 5;
@@ -202,6 +203,51 @@ describe("a remedy drunk several times at once", () => {
 		expect((await InventorySlots.getOfPlayer(player.id, true)).filter(slot => slot.isPotion())).toMatchObject([
 			{ slot: 0, itemId: standard.id }
 		]);
+	});
+
+	it("fills the last pocket with a useful fusion treatment and awards havePotions only once", async () => {
+		const { PlayerCookingRecipe } = loadProductionModule<RecipeModule>("core/database/game/models/PlayerCookingRecipe");
+		const campaign = loadProductionModule<CampaignModule>("data/Campaign").CampaignData.getMissions();
+		const index = campaign.findIndex(mission => mission.missionId === "havePotions");
+		const { id: playerId } = await Player.create({
+			keycloakId: "pending-fusion-dose",
+			level: 30,
+			effectId: Effect.NO_EFFECT.id,
+			affectionId: Effect.ASTRAY.id,
+			affectionEndDate: new Date(Date.now() + HOUR_MS)
+		});
+		await PlayerMissionsInfo.create({
+			playerId,
+			campaignBlob: "1".repeat(index) + "0".repeat(campaign.length - index),
+			campaignProgression: index + 1
+		});
+		await MissionSlot.create({
+			...campaign[index], playerId, expiresAt: null, numberDone: 1, pointsToWin: 0
+		});
+		await InventorySlot.create({
+			playerId, itemCategory: ItemCategory.POTION, slot: 0, itemId: 1, itemLevel: 0
+		});
+		await PlayerCookingRecipe.bulkCreate(["remedy_healing_balm", "remedy_moon_infusion"].map(recipeId => ({
+			playerId, recipeId, firstDosePending: 1
+		})));
+
+		const responses = await runAllOrThrow(Array.from({ length: N_CONCURRENT }, async () => {
+			const response: CrowniclesPacket[] = [];
+			await PlayerCookingRecipe.collectFirstDoses(playerId, response);
+			return response;
+		}));
+
+		expect(await InventorySlot.findOne({ where: { playerId, slot: InventoryConstants.REMEDY_POCKET } })).toMatchObject({
+			itemId: remedies.getRemedyPotion(COOKED_REMEDIES.MOON_INFUSION).id
+		});
+		expect(await PlayerCookingRecipe.findAll({ where: { playerId, firstDosePending: 1 } })).toMatchObject([{ recipeId: "remedy_healing_balm" }]);
+		expect(await PlayerMissionsInfo.findByPk(playerId)).toMatchObject({
+			campaignProgression: index + 2, gems: campaign[index].gemsToWin
+		});
+		expect(responses.flat().filter(packet => packet.constructor.name === "MissionsCompletedPacket")).toMatchObject([{
+			missions: [{ missionId: "havePotions", numberDone: 2 }],
+			nextCampaignMission: { missionId: campaign[index + 1].missionId }
+		}]);
 	});
 
 	it("uses a single health potion once at the healing cap and keeps the event condition", async () => {

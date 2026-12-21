@@ -171,6 +171,39 @@ describe("doPossibility locked outcome race", () => {
 		expect((await Materials.getPlayerMaterials(player.id)).some(material => material.quantity > 0)).toBe(false);
 	});
 
+	it.each([true, false])("logs karma and the expired affection only if the outcome commits (commit=%s)", async commit => {
+		const logs: string[] = [];
+		env.crownicles.setLogsDatabaseForTests(createNoopLogsDatabase(method => logs.push(method)));
+		const player = await createTraveller("expired-affection");
+		await player.update({
+			mapLinkId: 3, affectionId: Effect.HURT.id, affectionStartDate: new Date(Date.now() - 3600000),
+			affectionEndDate: new Date(Date.now() - 1000), affectionLastsUntilTrigger: false
+		});
+		const execution = locks.withLockedEntities([
+			playerMod.Player.lockKey(player.id),
+			missionsInfoMod.PlayerMissionsInfo.lockKey(player.id)
+		] as const, async () => {
+			await playOutcome(player, 66, "hints", "1");
+			expect(logs).not.toContain("logKarmaChange");
+			expect(logs).not.toContain("logAlterationEnd");
+			if (!commit) {
+				throw new Error("rollback outcome");
+			}
+		});
+		if (commit) {
+			await execution;
+		}
+		else {
+			await expect(execution).rejects.toThrow("rollback outcome");
+		}
+		await player.reload();
+		expect(player.karma).toBe(commit ? 1 : 0);
+		expect(player.affectionId).toBe(commit ? Effect.NO_EFFECT.id : Effect.HURT.id);
+		for (const method of ["logKarmaChange", "logAlterationEnd", "logHealthChange"]) {
+			expect(logs.filter(log => log === method)).toHaveLength(commit ? 1 : 0);
+		}
+	});
+
 	it.each([true, false])("persists the time gain and publishes its trace only on commit (commit=%s)", async commit => {
 		const logs: string[] = [];
 		env.crownicles.setLogsDatabaseForTests(createNoopLogsDatabase(method => logs.push(method)));

@@ -281,7 +281,7 @@ describe("doPVEBoss without monster", () => {
 		expect(response[0]).toBeInstanceOf(CommandReportErrorNoMonsterRes);
 		expect(row.leavePVEIslandIfNoEnergy).toHaveBeenCalledWith(response, activeObjects);
 		expect(Maps.stopTravel).toHaveBeenCalledWith(row);
-		expect(row.setLastReportWithEffect).toHaveBeenCalledWith(0, Effect.NO_EFFECT, NumberChangeReason.BIG_EVENT);
+		expect(row.setLastReportWithEffect).toHaveBeenCalledWith(0, Effect.NO_EFFECT, NumberChangeReason.BIG_EVENT, expect.any(Array));
 		expect(chooseDestination).toHaveBeenCalledWith(context, row, null, response);
 		expect(doubles.collectors).toHaveLength(0);
 	});

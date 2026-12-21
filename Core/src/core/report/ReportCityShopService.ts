@@ -200,7 +200,7 @@ const SHOP_EMPTY_CHECKS: Partial<Record<CityShopType, (player: Player) => Promis
 		]);
 		return slotExtension === null && plantSlotExtension === null;
 	},
-	apothecary: async player => await getRemainingApothecaryRemedies(player.keycloakId, player.level) === 0
+	apothecary: async player => await getRemainingApothecaryRemedies(player) === 0
 };
 
 async function playerHasUnlockedGarden(playerId: number): Promise<boolean> {
@@ -550,12 +550,12 @@ export async function openVeterinarian({
 export async function openApothecary({
 	player, city, context, response, onClose
 }: CityShopOpenerContext): Promise<void> {
-	const remainingRemedies = await getRemainingApothecaryRemedies(player.keycloakId, player.level);
+	const remainingRemedies = await getRemainingApothecaryRemedies(player);
 	await ShopUtils.createAndSendShopCollector(context, response, {
 		shopCategories: [
 			{
 				id: "remedies",
-				items: getApothecaryShopItems(player)
+				items: getApothecaryShopItems(player, city.id)
 			}
 		],
 		player,

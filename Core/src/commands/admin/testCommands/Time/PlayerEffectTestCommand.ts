@@ -48,7 +48,9 @@ const playerEffectTestCommand: ExecuteTestCommandLike = async (player, args, res
 		throw new Error("Vous n'avez pas encore démarré l'aventure, laisse toi le temps de commencer (`/test command:init`) !");
 	}
 	const previous = snapshotAffection(player);
-	await TravelTime.applyEffect(player, effect, 0, new Date(), NumberChangeReason.TEST);
+	await TravelTime.applyEffect(player, effect, 0, {
+		reason: NumberChangeReason.TEST, response
+	});
 	await player.save();
 	await tellFallenAffection(player, effect, response, previous);
 	return `Vous avez maintenant l'effet ${effect.id} !`;

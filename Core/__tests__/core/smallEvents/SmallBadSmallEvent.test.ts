@@ -34,12 +34,12 @@ describe("small bad small event", () => {
 	it("puts a player who learnt the game to sleep when the delay is a nap", async () => {
 		const packet = await delayAt(OnboardingConstants.CAMPAIGN_LENGTH + 1);
 		expect(packet.effectId).toBe(Effect.SLEEPING.id);
-		expect(TravelTime.applyEffect).toHaveBeenCalledWith(expect.anything(), Effect.SLEEPING, packet.amount, expect.any(Date), expect.anything());
+		expect(TravelTime.applyEffect).toHaveBeenCalledWith(expect.anything(), Effect.SLEEPING, packet.amount, expect.anything());
 	});
 
 	it("only occupies a newcomer, whose delay tokens can shorten", async () => {
 		const packet = await delayAt(1);
 		expect(packet.effectId).toBe(Effect.OCCUPIED.id);
-		expect(TravelTime.applyEffect).toHaveBeenCalledWith(expect.anything(), Effect.OCCUPIED, packet.amount, expect.any(Date), expect.anything());
+		expect(TravelTime.applyEffect).toHaveBeenCalledWith(expect.anything(), Effect.OCCUPIED, packet.amount, expect.anything());
 	});
 });

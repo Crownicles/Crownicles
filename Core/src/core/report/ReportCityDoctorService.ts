@@ -28,17 +28,26 @@ export function getDoctorPrice(level: number, city: City): number {
 	return remedy + Math.max(remedy, ...city.inns.flatMap(inn => inn.rooms.map(room => room.price)));
 }
 
-function matchesOffer(player: Player, city: City, offer: DoctorOffer, date: Date): boolean {
-	if (!player.insideCity || player.getDestinationId() !== offer.mapLocationId || !city.maps.includes(offer.mapLocationId)
-		|| player.isDead() || findCityClosingAlteration(player, date)) {
+function canReachDoctor(player: Player, city: City, mapId: number, date: Date): boolean {
+	return player.insideCity && player.getDestinationId() === mapId && city.maps.includes(mapId)
+		&& !player.isDead() && !findCityClosingAlteration(player, date);
+}
+
+function matchesTreatment(player: Player, offer: DoctorOffer, date: Date): boolean {
+	if (offer.health.current !== player.getHealth() || offer.health.max !== player.getMaxHealth()) {
 		return false;
 	}
 	const affection = player.getAffection(date);
-	return Boolean(affection || player.getHealth() < player.getMaxHealth())
+	if (!affection) {
+		return !offer.affectionSheet && offer.health.current < offer.health.max;
+	}
+	return offer.affectionSheet?.affectionId === affection.id && offer.affectionSheet.endTime === player.affectionEndDate?.valueOf();
+}
+
+function matchesOffer(player: Player, city: City, offer: DoctorOffer, date: Date): boolean {
+	return canReachDoctor(player, city, offer.mapLocationId, date)
 		&& offer.doctorPrice === getDoctorPrice(player.level, city)
-		&& offer.health.current === player.getHealth() && offer.health.max === player.getMaxHealth()
-		&& offer.affectionSheet?.affectionId === affection?.id
-		&& (!affection || offer.affectionSheet?.endTime === player.affectionEndDate?.valueOf());
+		&& matchesTreatment(player, offer, date);
 }
 
 async function treatUnderLock(player: Locked<Player>, city: City, offer: DoctorOffer, response: CrowniclesPacket[]): Promise<void> {

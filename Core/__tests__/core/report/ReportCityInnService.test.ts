@@ -17,6 +17,7 @@ import {
 } from "../../../src/core/report/ReportCityInnService";
 import { withLockedPlayerAndMissions } from "../../../src/core/utils/withLockedPlayerAndMissions";
 import { catchUpSleepOrRefuseBedUnderLock } from "../../../src/core/report/ReportCatchUpSleepService";
+import { crowniclesInstance } from "../../../src/app";
 
 vi.mock("../../../src/app", () => ({
 	crowniclesInstance: {
@@ -126,6 +127,17 @@ describe("handleInnMealReaction", () => {
 			.toBeLessThan(vi.mocked(cureAffectionUnderLock).mock.invocationCallOrder[0]);
 	});
 
+	it("announces and logs only the energy recovered at the cap", async () => {
+		player.getCurrentCityId.mockReturnValueOnce("boug_coton");
+		player.getCumulativeEnergy.mockReturnValueOnce(99).mockReturnValueOnce(100);
+		const response: CrowniclesPacket[] = [];
+		await handleInnMealReaction(player as Player, reaction, response);
+		expect(response).toMatchObject([{ energy: 1 }]);
+		expect(crowniclesInstance?.logsDatabase.logInnMeal).toHaveBeenCalledWith(expect.objectContaining({
+			energyBefore: 99, energyGained: 1
+		}));
+	});
+
 	it("cures nothing when the player cannot eat", async () => {
 		player.canEat.mockReturnValue(false);
 
@@ -163,6 +175,9 @@ describe("handleInnRoomReaction", () => {
 	});
 
 	it("cures the affections a bed cures before the health of the night", async () => {
+		player.getCurrentCityId.mockReturnValueOnce("boug_coton");
+		player.getHealth.mockReturnValueOnce(99);
+		player.addHealth.mockResolvedValueOnce({ applied: 1 });
 		const response: CrowniclesPacket[] = [];
 
 		await handleInnRoomReaction(player as unknown as Player, reaction, response);
@@ -172,6 +187,10 @@ describe("handleInnRoomReaction", () => {
 		});
 		expect(vi.mocked(cureAffectionUnderLock).mock.invocationCallOrder[0])
 			.toBeLessThan(player.addHealth.mock.invocationCallOrder[0]);
+		expect(response).toMatchObject([{ health: 1 }]);
+		expect(crowniclesInstance?.logsDatabase.logInnRoom).toHaveBeenCalledWith(expect.objectContaining({
+			healthBefore: 99, healthGained: 1
+		}));
 	});
 
 	it("cures nothing while the beds are on cooldown, and leaves the room to the sleep a tired player catches up", async () => {

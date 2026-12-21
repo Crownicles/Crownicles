@@ -598,9 +598,9 @@ describe("handleHomeBedReaction", () => {
 		expect(MissionsController.update).not.toHaveBeenCalled();
 	});
 
-	it("lets a player with full health sleep to cure an affection a bed cures, before the health of the night", async () => {
+	it.each([0, 1])("cures the affection and reports only the %i missing health", async missing => {
 		const player = makeHandlerPlayer(0);
-		player.health = player.maxHealth;
+		player.health = player.maxHealth - missing;
 		player.affection = Effect.HURT;
 		lockRows(player);
 		const response: CrowniclesPacket[] = [];
@@ -612,7 +612,8 @@ describe("handleHomeBedReaction", () => {
 		});
 		expect(vi.mocked(cureAffectionUnderLock).mock.invocationCallOrder[0])
 			.toBeLessThan(player.addHealth.mock.invocationCallOrder[0]);
-		expect(describePackets(response)).toEqual([["CommandReportHomeBedRes", { health: regeneration }]]);
+		expect(describePackets(response)).toEqual([["CommandReportHomeBedRes", { health: missing }]]);
+		expect(logs?.logHomeBedUse).toHaveBeenCalledWith(expect.objectContaining({ healthGained: missing }));
 	});
 
 	it("refuses a player with full health whose affection a bed does not cure", async () => {

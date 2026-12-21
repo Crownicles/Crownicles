@@ -21,6 +21,7 @@ import { ArmorDataController } from "../../data/Armor";
 import { ObjectItemDataController } from "../../data/ObjectItem";
 import { ItemDataController } from "../../data/DataController";
 import { crowniclesInstance } from "../../app";
+import { logAfterCommit } from "../database/logs/logAfterCommit";
 import { ItemRefusePacket } from "../../../../Lib/src/packets/events/ItemRefusePacket";
 import { ItemAcceptPacket } from "../../../../Lib/src/packets/events/ItemAcceptPacket";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
@@ -407,7 +408,7 @@ function manageMoreThan2ItemsSwitching(
 }
 
 
-async function manageGiveItemRelateds(response: CrowniclesPacket[], player: Player, item: GenericItem): Promise<void> {
+export async function recordItemDelivery(response: CrowniclesPacket[], player: Player, item: GenericItem): Promise<void> {
 	await MissionsController.update(player, response, { missionId: "findOrBuyItem" });
 	await MissionsController.update(player, response, {
 		missionId: "havePotions",
@@ -415,8 +416,7 @@ async function manageGiveItemRelateds(response: CrowniclesPacket[], player: Play
 		set: true
 	});
 	await updateHaveItemRarityMission(player, response);
-	crowniclesInstance?.logsDatabase.logItemGain(player.keycloakId, item)
-		.then();
+	logAfterCommit(logs => logs.logItemGain(player.keycloakId, item));
 }
 
 function getGiveItemToPlayerEndCallback(
@@ -513,7 +513,7 @@ export async function giveItemToPlayer(
 	}));
 
 	if (!fullInventory) {
-		await manageGiveItemRelateds(response, player, item);
+		await recordItemDelivery(response, player, item);
 		return;
 	}
 

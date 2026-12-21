@@ -35,7 +35,7 @@ import {
 import {
 	AffectionArrival, resolveAffectionArrival, TimedAffection
 } from "./AffectionFusion";
-import { crowniclesInstance } from "../../app";
+import { logAfterCommit } from "../database/logs/logAfterCommit";
 import {
 	logAlterationEnd, snapshotAlteration
 } from "./AlterationEndLogs";
@@ -409,6 +409,19 @@ export async function applySpreadHealthLossUnderLock(player: Locked<Player>, res
 	}));
 }
 
+function skippedDamage(spread: SpreadHealthLossInput, period: AffectionPeriod, saved: Millisecond, date: Date): number {
+	const duration = period.end - period.start;
+	if (duration <= saved || spread.alreadyLost >= spread.totalLoss) {
+		return 0;
+	}
+
+	// Offset only the extra damage due now. Rounding up each potion would erase a whole HP even for a minute.
+	const elapsed = Math.max(0, date.valueOf() - period.start);
+	const dueBefore = Math.floor(spread.totalLoss * (elapsed / duration));
+	const skipped = Math.floor(spread.totalLoss * (elapsed / (duration - saved))) - dueBefore;
+	return Math.min(spread.totalLoss - spread.alreadyLost, skipped);
+}
+
 /**
  * Only shorten the timer, never skip the event or move the trip. Base power counts even
  * at the healing cap, where an injured player cannot gain any more health.
@@ -430,13 +443,8 @@ export async function easeAffectionUnderLock(player: Locked<Player>, power: numb
 	}
 	const saved = minutesToMilliseconds(minutesSaved);
 	const spread = await getSpreadHealthLoss(player, date);
-	if (spread && period.end > period.start && player.affectionHealthLost < spread.input.totalLoss) {
-		// Offset only the extra damage due now. Rounding up each potion would erase a whole HP even for a minute.
-		const duration = period.end - period.start;
-		const elapsed = Math.max(0, date.valueOf() - period.start);
-		const dueBefore = Math.floor(spread.input.totalLoss * (elapsed / duration));
-		const skipped = Math.floor(spread.input.totalLoss * (elapsed / (duration - saved))) - dueBefore;
-		player.affectionHealthLost = Math.min(spread.input.totalLoss, player.affectionHealthLost + skipped);
+	if (spread) {
+		player.affectionHealthLost += skippedDamage(spread.input, period, saved, date);
 	}
 	player.affectionEndDate = new Date(period.end - saved);
 	await player.save();
@@ -468,7 +476,7 @@ export async function endFinishedAlterationsUnderLock(player: Locked<Player>, no
 	});
 }
 
-async function endAffectionIfDueUnderLock(player: Locked<Player>, notice: AlterationNotice): Promise<void> {
+export async function endAffectionIfDueUnderLock(player: Locked<Player>, notice: AlterationNotice): Promise<void> {
 	if (!player.isAffectionDue(notice.date ?? new Date())) {
 		return;
 	}
@@ -529,6 +537,7 @@ export async function onDestinationChosenUnderLock(player: Locked<Player>, notic
 export type AffectionApplication = {
 	date: Date;
 	reason: NumberChangeReason;
+	response?: CrowniclesPacket[];
 
 	// The duration of the affection when it is not its usual one (the tiredness of a forced wake)
 	duration?: Millisecond;
@@ -591,7 +600,14 @@ export function getAffectionProlongation(player: Player, incoming: Effect, durat
  * @returns the affection the slot holds afterwards
  */
 export async function applyAffectionUnderLock(player: Locked<Player>, affection: Effect, context: AffectionApplication): Promise<Effect> {
-	const { date } = context;
+	const {
+		date, response, reason
+	} = context;
+
+	// A direct action can replace an expired slot before /report settles its remaining damage and missions.
+	await endAffectionIfDueUnderLock(player, {
+		date, response: response ?? [], notify: response !== undefined
+	});
 	const incoming: TimedAffection = {
 		affection,
 		duration: context.duration ?? minutesToMilliseconds(asMinutes(affection.timeMinutes)),
@@ -616,11 +632,12 @@ export async function applyAffectionUnderLock(player: Locked<Player>, affection:
 		following: arrival.affection,
 		date
 	});
-	crowniclesInstance?.logsDatabase.logAlteration(player.keycloakId, affection.id, context.reason, millisecondsToMinutes(incoming.duration))
-		.then();
+	logAfterCommit(logs => logs.logAlteration(player.keycloakId, affection.id, reason, millisecondsToMinutes(incoming.duration)));
 	const sleep = arrival.keepsCurrent ? undefined : arrival.affection.fallsAsleep;
 	if (sleep) {
-		await TravelTime.applyEffect(player, Effect.SLEEPING, sleep.minutes, date, context.reason);
+		await TravelTime.applyEffect(player, Effect.SLEEPING, sleep.minutes, {
+			date, reason
+		});
 	}
 	return arrival.affection;
 }

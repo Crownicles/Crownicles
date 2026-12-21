@@ -23,6 +23,7 @@ import {
 	Locked, LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { chooseDestination } from "./ReportDestinationService";
 import { withLockedPlayerSafe } from "../utils/withLockedPlayerSafe";
@@ -151,7 +152,7 @@ async function endBigEventFight(
 	try {
 		await withLockedEntities(
 			[Player.lockKey(player.id), PlayerMissionsInfo.lockKey(player.id)] as const,
-			([lockedPlayer]) => endBigEventFightUnderLock(lockedPlayer, completed, context, response)
+			([lockedPlayer]) => bufferUntilCommit(response, packets => endBigEventFightUnderLock(lockedPlayer, completed, context, packets))
 		);
 	}
 	catch (e) {

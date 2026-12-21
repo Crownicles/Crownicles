@@ -46,7 +46,9 @@ export const smallEventFuncs: SmallEventFuncs = {
 				const resolvedEffect = Effect.getById(effect);
 				if (resolvedEffect) {
 					const previous = snapshotAffection(player);
-					await TravelTime.applyEffect(player, resolvedEffect, 0, new Date(), NumberChangeReason.SMALL_EVENT);
+					await TravelTime.applyEffect(player, resolvedEffect, 0, {
+						reason: NumberChangeReason.SMALL_EVENT, response
+					});
 					await tellFallenAffection(player, resolvedEffect, response, previous);
 				}
 				const tags = bigBadProperties.alterationStories[seFallen].tags;

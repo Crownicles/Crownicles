@@ -53,8 +53,9 @@ export function makeHandlerPlayer(money: number, level = 1): CityHandlerPlayer {
 			return Promise.resolve();
 		}),
 		addHealth: vi.fn(({ amount }: { amount: number }) => {
+			const before = player.health;
 			player.health = Math.min(player.maxHealth, player.health + amount);
-			return Promise.resolve();
+			return Promise.resolve({ applied: player.health - before });
 		}),
 		getHealth: () => player.health,
 		getMaxHealth: () => player.maxHealth,

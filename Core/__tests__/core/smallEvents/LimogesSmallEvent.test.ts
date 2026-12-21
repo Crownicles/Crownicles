@@ -118,7 +118,7 @@ describe("limoges small event", () => {
 		expect(packetOf(response, SmallEventLimogesPacket).penalty).toEqual({
 			type: SmallEventLimogesPenaltyType.TIME, amount: 9
 		});
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 9, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 9, expect.anything());
 		expect(player.health).toBe(100);
 		expect(player.money).toBe(1000);
 	});

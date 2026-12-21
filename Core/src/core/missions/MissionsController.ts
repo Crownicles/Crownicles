@@ -135,6 +135,12 @@ type MissionLockContext = {
 	response: CrowniclesPacket[];
 };
 
+/** A campaign unlock belongs to the completion batch already being built, not to a nested mission update. */
+export type FirstDoseMissionTarget = CrowniclesPacket[] | {
+	missionInfo: Locked<PlayerMissionsInfo>;
+	completedMissions: CompletedMission[];
+};
+
 export class UnsavedPlayerChangesError extends Error {
 	constructor(caller: PlayerResyncCaller, playerId: number, changedFields: string[]) {
 		super(`${caller}: player ${playerId} has unsaved changes: ${changedFields.join(", ")}`);
@@ -176,6 +182,31 @@ export abstract class MissionsController {
 	}
 
 	/**
+	 * havePotions is campaign-only. Re-read the slot: the mission that unlocked this recipe may just have assigned it.
+	 * Outside a campaign reward, update synchronizes the caller with any experience and levels the dose earned.
+	 */
+	static async updateFirstDoseMissionUnderLock(player: Locked<Player>, target: FirstDoseMissionTarget, caller: Player = player): Promise<void> {
+		assertUnderLock("MissionsController.updateFirstDoseMissionUnderLock");
+		const campaign = await MissionSlots.getCampaignOfPlayer(player.id);
+		if (campaign?.missionId !== "havePotions" || campaign.isCompleted()) {
+			return;
+		}
+		const missionId = campaign.missionId;
+		const count = await MissionsController.getMissionInterface(missionId).initialNumberDone(player, campaign.missionVariant);
+		const update = {
+			missionId, count, set: true
+		};
+		if (Array.isArray(target)) {
+			await bufferUntilCommit(target, async packets => {
+				await MissionsController.update(caller, packets, update);
+			});
+			return;
+		}
+		await MissionsController.updateMissionUnderLock(campaign, update);
+		target.completedMissions.push(...await Campaign.updatePlayerCampaign(campaign.isCompleted(), player, target.missionInfo));
+	}
+
+	/**
 	 * Check and update the completed missions of the Player
 	 * @param player
 	 * @param missionSlots
@@ -199,7 +230,10 @@ export abstract class MissionsController {
 		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(
 			player,
 			RecipeDiscoverySource.CAMPAIGN_MILESTONE,
-			Campaign.getAmountOfCampaignCompleted(missionInfo.getCampaignBlob())
+			Campaign.getAmountOfCampaignCompleted(missionInfo.getCampaignBlob()),
+			{
+				missionInfo, completedMissions
+			}
 		);
 		player = await MissionsController.updatePlayerStats(player, missionInfo, completedMissions, response);
 		MissionsController.applyBlessingsToCompletedMissions(completedMissions);

@@ -14,10 +14,9 @@ import {
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAlterationEndedPacket } from "../../../../Lib/src/packets/events/PlayerAlterationEndedPacket";
 import { PlayerAffectionFallenPacket } from "../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import { PlayerAffectionHealthLostPacket } from "../../../../Lib/src/packets/events/PlayerAffectionHealthLostPacket";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import {
-	CLS_TRANSACTION_KEY, runInChildContext
-} from "../../../../Lib/src/locks/CLSNamespace";
+import { runInFakeTransaction as underLock } from "../FakeTransaction";
 import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import {
 	PlayerValues, setupPlayerRowHarness, useLogsDatabase
@@ -36,10 +35,6 @@ const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
 
 const harness = setupPlayerRowHarness();
-
-function underLock<T>(body: () => Promise<T>): Promise<T> {
-	return runInChildContext({ [CLS_TRANSACTION_KEY]: {} }, body);
-}
 
 function playerWith(values: PlayerValues): Player {
 	harness.row = {
@@ -114,6 +109,27 @@ beforeEach(() => {
 });
 
 describe("wakeUpUnderLock", () => {
+	it("settles an expired burn before a direct wake replaces it with tiredness", async () => {
+		const player = playerWith({
+			...inActivity(Effect.SLEEPING, 120, 120),
+			...affected(Effect.BURNING, -MINUTE_MS),
+			health: 40, affectionHealthLost: 1
+		});
+		vi.spyOn(player, "getSofteningWeaponEnchantmentId").mockResolvedValue(null);
+		const due = Math.round(player.getMaxHealth() * AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING) - 1;
+		const response: CrowniclesPacket[] = [];
+
+		await underLock(() => wakeUpUnderLock(player, notice(response)));
+
+		expect(harness.row).toMatchObject({ health: 40 - due, affectionId: Effect.TIRED.id, affectionHealthLost: 0 });
+		expect(response.filter(packet => packet instanceof PlayerAffectionHealthLostPacket)).toMatchObject([{ healthLost: due }]);
+		expect(response.filter(packet => packet instanceof PlayerAlterationEndedPacket)).toMatchObject([
+			{ alterationId: Effect.BURNING.id, cause: ALTERATION_END_CAUSES.NATURAL },
+			{ alterationId: Effect.SLEEPING.id, cause: ALTERATION_END_CAUSES.FORCED_WAKE }
+		]);
+		expect(harness.missionUpdates.filter(update => update.missionId === "recoverAlteration")).toHaveLength(2);
+	});
+
 	it("ends the sleep, gives back the health of the time slept only and leaves the player tired for twice the sleep skipped", async () => {
 		const player = playerWith({
 			health: 10,
@@ -205,7 +221,7 @@ describe("falling asleep while tired", () => {
 	it("sleeps off the tiredness: its remaining time plus three hours, and the tiredness ends", async () => {
 		const player = playerWith(affected(Effect.TIRED, 100 * MINUTE_MS));
 
-		await underLock(() => TravelTime.applyEffect(player, Effect.SLEEPING, 0, new Date(NOW), NumberChangeReason.SMALL_EVENT));
+		await underLock(() => TravelTime.applyEffect(player, Effect.SLEEPING, 0, { reason: NumberChangeReason.SMALL_EVENT }));
 
 		expect(harness.row).toMatchObject({
 			effectId: Effect.SLEEPING.id,
@@ -217,7 +233,7 @@ describe("falling asleep while tired", () => {
 	it("adds the sleep of the outcome instead when it is longer than three hours", async () => {
 		const player = playerWith(affected(Effect.TIRED, 100 * MINUTE_MS));
 
-		await underLock(() => TravelTime.applyEffect(player, Effect.SLEEPING, 300, new Date(NOW), NumberChangeReason.BIG_EVENT));
+		await underLock(() => TravelTime.applyEffect(player, Effect.SLEEPING, 300, { reason: NumberChangeReason.BIG_EVENT }));
 
 		expect(harness.row.effectDuration).toBe(400);
 	});
@@ -225,7 +241,7 @@ describe("falling asleep while tired", () => {
 	it("sleeps as asked without tiredness", async () => {
 		const player = playerWith(affected(Effect.HURT, 100 * MINUTE_MS));
 
-		await underLock(() => TravelTime.applyEffect(player, Effect.SLEEPING, 60, new Date(NOW), NumberChangeReason.BIG_EVENT));
+		await underLock(() => TravelTime.applyEffect(player, Effect.SLEEPING, 60, { reason: NumberChangeReason.BIG_EVENT }));
 
 		expect(harness.row).toMatchObject({
 			effectDuration: 60,

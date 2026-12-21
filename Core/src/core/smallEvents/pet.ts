@@ -216,7 +216,7 @@ const INTERACTION_HANDLERS: Record<string, PetInteractionConfig> = {
 			packet, player
 		}, amount) => {
 			packet.amount = amount;
-			await TravelTime.applyEffect(player, Effect.OCCUPIED, amount!, new Date(), NumberChangeReason.SMALL_EVENT);
+			await TravelTime.applyEffect(player, Effect.OCCUPIED, amount!, { reason: NumberChangeReason.SMALL_EVENT });
 		}
 	},
 	[PetConstants.PET_INTERACTIONS_NAMES.LOSE_LOVE]: createStatInteraction({

@@ -195,7 +195,7 @@ describe("startBigEventFight", () => {
 		expect(response[0]).toMatchObject({
 			won: false, money: -150, health: -7, experience: 0, effect: { name: Effect.OCCUPIED.id, time: 60 }
 		});
-		expect(lockedPlayer.setLastReportWithEffect).toHaveBeenCalledWith(60, Effect.OCCUPIED, expect.anything());
+		expect(lockedPlayer.setLastReportWithEffect).toHaveBeenCalledWith(60, Effect.OCCUPIED, expect.anything(), expect.any(Array));
 		expect(chooseDestination).toHaveBeenCalled();
 	});
 
@@ -209,7 +209,7 @@ describe("startBigEventFight", () => {
 		expect(response[0]).toMatchObject({
 			won: false, fledAffectionId: Effect.SCARED.id, money: -150, health: -20
 		});
-		expect(lockedPlayer.setLastReportWithEffect).toHaveBeenCalledWith(60, Effect.OCCUPIED, expect.anything());
+		expect(lockedPlayer.setLastReportWithEffect).toHaveBeenCalledWith(60, Effect.OCCUPIED, expect.anything(), expect.any(Array));
 		expect(chooseDestination).toHaveBeenCalled();
 	});
 

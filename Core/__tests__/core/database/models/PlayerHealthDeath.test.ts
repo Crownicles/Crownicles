@@ -92,7 +92,7 @@ describe("Player health and death", () => {
 
 			expect(player.getHealthValue()).toBe(0);
 			expect(countDeathPackets(response)).toBe(1);
-			expect(applyEffectSpy).toHaveBeenCalledWith(player, Effect.DEAD, 0, expect.any(Date), NumberChangeReason.SMALL_EVENT);
+			expect(applyEffectSpy).toHaveBeenCalledWith(player, Effect.DEAD, 0, { date: expect.any(Date), reason: NumberChangeReason.SMALL_EVENT });
 		});
 
 		it("never lets the health go below 0 and still kills the player on overkill", async () => {

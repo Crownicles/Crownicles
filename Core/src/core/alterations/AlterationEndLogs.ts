@@ -7,7 +7,7 @@ import {
 	asMilliseconds, asMinutes, millisecondsToMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
 import { LoggedAlterationEndCause } from "../database/logs/LogsAlterationEndLogger";
-import { crowniclesInstance } from "../../app";
+import { logAfterCommit } from "../database/logs/logAfterCommit";
 
 type AlterationSlotOfPlayer = typeof ALTERATION_SLOTS.ACTIVITY | typeof ALTERATION_SLOTS.AFFECTION;
 
@@ -117,12 +117,12 @@ export function logAlterationEnd(player: Player, snapshot: AlterationSnapshot | 
 	}
 	const date = end.date.valueOf();
 	const livedUntil = snapshot.slot === ALTERATION_SLOTS.ACTIVITY ? Math.min(date, snapshot.normalEnd) : date;
-	crowniclesInstance?.logsDatabase.logAlterationEnd(player.keycloakId, {
+	const data = {
 		alterationId: snapshot.alteration.id,
 		cause,
 		...end.following ? { followingAlterationId: end.following.id } : {},
 		livedMinutes: toWholeMinutes(livedUntil - snapshot.start),
 		savedMinutes: toWholeMinutes(snapshot.normalEnd - date)
-	})
-		.then();
+	};
+	logAfterCommit(logs => logs.logAlterationEnd(player.keycloakId, data));
 }

@@ -27,9 +27,7 @@ import { PlayerMissionsInfos } from "../../../../src/core/database/game/models/P
 import { PetUtils } from "../../../../src/core/utils/PetUtils";
 import { ReactionCollectorController } from "../../../../src/core/utils/ReactionsCollector";
 import { withLockedEntities } from "../../../../../Lib/src/locks/withLockedEntities";
-import {
-	CLS_TRANSACTION_KEY, runInChildContext
-} from "../../../../../Lib/src/locks/CLSNamespace";
+import { runInFakeTransaction } from "../../FakeTransaction";
 import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../../Lib/src/packets/CrowniclesPacket";
@@ -229,7 +227,7 @@ beforeEach(() => {
 	vi.spyOn(PetUtils, "isPetOnExpedition").mockResolvedValue(false);
 	vi.spyOn(Guilds, "getById").mockResolvedValue(guild as never);
 	vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({} as never);
-	vi.mocked(withLockedEntities).mockImplementation((keys, body) => runInChildContext({ [CLS_TRANSACTION_KEY]: {} }, () => {
+	vi.mocked(withLockedEntities).mockImplementation((keys, body) => runInFakeTransaction(() => {
 		const player = harness.caller();
 		return body(keys.map(key => lockedRow(key.model, player)) as never);
 	}));

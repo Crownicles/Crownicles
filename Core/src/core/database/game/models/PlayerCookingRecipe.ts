@@ -5,6 +5,11 @@ import Player from "./Player";
 import { CookingRecipeDataController } from "../../../../data/CookingRecipeData";
 import { RemedyPotion } from "../../../../data/Potion";
 import { Locked } from "../../../../../../Lib/src/locks/withLockedEntities";
+import { CrowniclesPacket } from "../../../../../../Lib/src/packets/CrowniclesPacket";
+import { withLockedPlayerAndMissions } from "../../../utils/withLockedPlayerAndMissions";
+import {
+	FirstDoseMissionTarget, MissionsController
+} from "../../../missions/MissionsController";
 
 export class PlayerCookingRecipe extends Model {
 	declare readonly playerId: number;
@@ -25,7 +30,7 @@ export class PlayerCookingRecipe extends Model {
 		return count > 0;
 	}
 
-	static async discoverRecipe(player: Player, recipeId: string, sourceMapId?: number): Promise<boolean> {
+	static async discoverRecipe(player: Player, recipeId: string, sourceMapId?: number, target: FirstDoseMissionTarget = []): Promise<boolean> {
 		const dose = CookingRecipeDataController.instance.getFirstDose(recipeId);
 		const insert = (): Promise<[PlayerCookingRecipe, boolean]> => PlayerCookingRecipe.findOrCreate({
 			where: {
@@ -39,10 +44,10 @@ export class PlayerCookingRecipe extends Model {
 			const [, created] = await insert();
 			return created;
 		}
-		return Player.withLocked(player.id, async locked => {
+		return withLockedPlayerAndMissions(player.id, async locked => {
 			const [recipe, created] = await insert();
-			if (created) {
-				await recipe.deliverUnderLock(locked, dose);
+			if (created && await recipe.deliverUnderLock(locked, dose)) {
+				await MissionsController.updateFirstDoseMissionUnderLock(locked, target, player);
 			}
 			return created;
 		});
@@ -60,11 +65,11 @@ export class PlayerCookingRecipe extends Model {
 		return await PlayerCookingRecipe.sum("firstDosePending", { where: { playerId } }) ?? 0;
 	}
 
-	static async collectFirstDoses(playerId: number): Promise<void> {
+	static async collectFirstDoses(playerId: number, response: CrowniclesPacket[] = []): Promise<Player | undefined> {
 		if (!await PlayerCookingRecipe.pendingDoseCount(playerId)) {
-			return;
+			return undefined;
 		}
-		await Player.withLocked(playerId, async locked => {
+		return withLockedPlayerAndMissions(playerId, async locked => {
 			const pending = await PlayerCookingRecipe.findAll({
 				where: {
 					playerId, firstDosePending: { [Op.gt]: 0 }
@@ -72,18 +77,39 @@ export class PlayerCookingRecipe extends Model {
 				order: [["recipeId", "ASC"]],
 				lock: true
 			});
-			for (const recipe of pending) {
-				const dose = CookingRecipeDataController.instance.getFirstDose(recipe.recipeId);
-				if (!dose) {
-					throw new Error(`Missing first dose for recipe ${recipe.recipeId}`);
-				}
-				while (recipe.firstDosePending > 0) {
-					if (!await recipe.deliverUnderLock(locked, dose)) {
-						return;
-					}
-				}
+			if (await PlayerCookingRecipe.deliverPendingUnderLock(locked, pending)) {
+				await MissionsController.updateFirstDoseMissionUnderLock(locked, response);
 			}
+			return locked;
 		});
+	}
+
+	private static async deliverPendingUnderLock(player: Locked<Player>, pending: PlayerCookingRecipe[]): Promise<boolean> {
+		const affection = player.getAffection();
+		const doses = pending.map(recipe => {
+			const dose = CookingRecipeDataController.instance.getFirstDose(recipe.recipeId);
+			if (!dose) {
+				throw new Error(`Missing first dose for recipe ${recipe.recipeId}`);
+			}
+			return {
+				recipe, dose, useful: Boolean(affection?.isCuredBy(dose.remedy))
+			};
+		});
+
+		// Stable sort preserves recipe order within both groups, including when there is no affection.
+		doses.sort((a, b) => Number(b.useful) - Number(a.useful));
+		let delivered = false;
+		for (const {
+			recipe, dose
+		} of doses) {
+			while (recipe.firstDosePending > 0) {
+				if (!await recipe.deliverUnderLock(player, dose)) {
+					return delivered;
+				}
+				delivered = true;
+			}
+		}
+		return delivered;
 	}
 
 	static async hasDiscoveredFromMapId(player: Player, mapId: number): Promise<boolean> {

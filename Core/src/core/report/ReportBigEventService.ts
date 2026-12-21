@@ -30,7 +30,6 @@ import {
 	EndCallback, ReactionCollectorInstance
 } from "../utils/ReactionsCollector";
 import {
-	EventChoiceEffects,
 	ReactionCollectorBigEvent,
 	ReactionCollectorBigEventPossibilityReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorBigEvent";
@@ -65,36 +64,20 @@ import {
 import { notifyQuestStepOfBigEvent } from "../quests/Quests";
 import { onEventEndedUnderLock } from "../alterations/PlayerAlterations";
 import {
-	getEventFightFleeingAffection, getFightAffectionWarning
-} from "../alterations/AffectionFight";
-import { InventorySlots } from "../database/game/models/InventorySlot";
+	drawPossibility, EventChoice, getChoiceEffects
+} from "../alterations/AffectionChoices";
+import { rememberWornEquipmentBillUnderLock } from "../death/RepairBill";
 
 /**
  * The possibility of a big event the player chose, with what the outcome needs
  */
-type BigEventChoice = {
+type BigEventChoice = EventChoice & {
 	event: BigEvent;
-	possibility: PossibilityEntry;
-
-	// Every possibility offered to the player
-	possibilities: PossibilityEntry[];
-
-	// Whether the player chose, rather than letting the time run out
-	answered: boolean;
 
 	// Minutes travelled, rewarded by the outcome
 	time: number;
 	eventStartDate: Date;
 };
-
-/**
- * The possibility the outcome comes from: an affection may draw it at random instead of the choice of the player
- */
-type DrawnPossibility = {
-	possibility: PossibilityEntry;
-	randomChoiceAffectionId?: string;
-};
-import { rememberWornEquipmentBillUnderLock } from "../death/RepairBill";
 
 /**
  * Check all missions to check when you execute a big event
@@ -225,72 +208,6 @@ async function getOfferedPossibilities(event: BigEvent, player: Player, traces: 
 		}
 	}
 	return offered;
-}
-
-function leavesDestinationOpen([, outcome]: PossibilityOutcomeEntry): boolean {
-	return !outcome.mapLink && !outcome.mapTypesDestination && !outcome.mapTypesExcludeDestination
-		&& !outcome.goBackToPreviousMap && !outcome.forceStayInCity;
-}
-
-async function getChoiceEffects(player: Player, offered: PlayedPossibility[], date: Date): Promise<EventChoiceEffects> {
-	const effects = player.getAffectionEffects(date);
-	if (!effects) {
-		return {};
-	}
-	const outcomes = offered.flatMap(choice => choice.outcomes);
-	const warnings: EventChoiceEffects = {
-		...effects.masksChoices ? { choicesMasked: true } : {},
-		...effects.randomBigEventChoiceChance && offered.length > 1 ? { randomChoice: true } : {},
-		...effects.randomDestination && outcomes.some(leavesDestinationOpen) ? { randomDestination: true } : {}
-	};
-	if (!outcomes.some(([, outcome]) => outcome.fight)) {
-		return warnings;
-	}
-	if (getEventFightFleeingAffection(player, date)) {
-		warnings.fleesFight = true;
-		return warnings;
-	}
-	const { weapon } = await InventorySlots.getPlayerActiveObjects(player.id);
-	const fight = getFightAffectionWarning(player, weapon.itemEnchantmentId);
-	if (fight) {
-		warnings.fight = fight;
-	}
-	return warnings;
-}
-
-/**
- * Only a possibility the player chose can be replaced, by another one
- */
-function isChoiceDrawable(choice: BigEventChoice, otherPossibilities: PossibilityEntry[]): boolean {
-	return choice.answered && otherPossibilities.length > 0;
-}
-
-/**
- * Whether the affection of the player draws the possibility at random this time
- */
-function affectionDrawsTheChoice(player: Player, choice: BigEventChoice, otherPossibilities: PossibilityEntry[]): boolean {
-	const chance = player.getAffectionEffects()?.randomBigEventChoiceChance;
-	if (chance === undefined || !isChoiceDrawable(choice, otherPossibilities)) {
-		return false;
-	}
-	return RandomUtils.crowniclesRandom.bool(chance);
-}
-
-/**
- * The possibility the outcome comes from: a drunk player sometimes sees another possibility drawn at random
- * @param player
- * @param choice
- */
-export function drawPossibility(player: Player, choice: BigEventChoice): DrawnPossibility {
-	const affection = player.getAffection();
-	const otherPossibilities = choice.possibilities.filter(possibility => possibility[0] !== choice.possibility[0]);
-	if (!affection || !affectionDrawsTheChoice(player, choice, otherPossibilities)) {
-		return { possibility: choice.possibility };
-	}
-	return {
-		possibility: RandomUtils.crowniclesRandom.pick(otherPossibilities),
-		randomChoiceAffectionId: affection.id
-	};
 }
 
 /**
@@ -431,14 +348,15 @@ async function validateOutcomeUnderLock(player: Locked<Player>, outcome: BigEven
 	const {
 		possibility, randomOutcome, pet, traces
 	} = outcome;
-	if (randomOutcome[1].petLove && (!pet || player.petId !== pet.id)) {
+	const [id, selected] = randomOutcome;
+	const petAvailable = pet !== null && player.petId === pet.id;
+	if (selected.petLove && !petAvailable) {
 		throw new UnavailableOutcomeError("the selected pet is no longer available");
 	}
 	const [, choice] = possibility;
 	if (choice.condition && !await verifyPossibilityCondition(choice.condition, player)) {
 		throw new UnavailableOutcomeError("the selected possibility is no longer available");
 	}
-	const [id, selected] = randomOutcome;
 	const eligible = await getPickableOutcomes({ [id]: selected }, player, traces);
 	if (!eligible.length) {
 		throw new UnavailableOutcomeError("the selected outcome is no longer available");
@@ -655,7 +573,7 @@ async function doEvent(event: BigEvent, player: Player, time: number, context: P
 		event.id,
 		possibilities.map(possibility => ({ name: possibility[0] })),
 		traces.shownIntroVariant,
-		await getChoiceEffects(player, offered, eventStartDate)
+		await getChoiceEffects(player, offered.map(choice => choice.outcomes), eventStartDate)
 	);
 
 	const endCallback: EndCallback = async (collector, response) => {

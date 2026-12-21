@@ -14,9 +14,8 @@ import {
 } from "../../../../../Lib/src/constants/CookingConstants";
 import { RecipeDisplayInfo } from "../../../../../Lib/src/types/CookingTypes";
 import { TokensConstants } from "../../../../../Lib/src/constants/TokensConstants";
-import {
-	CLS_TRANSACTION_KEY, getCrowniclesNamespace, runInChildContext
-} from "../../../../../Lib/src/locks/CLSNamespace";
+import { getCrowniclesNamespace } from "../../../../../Lib/src/locks/CLSNamespace";
+import { runInFakeTransaction } from "../../FakeTransaction";
 import { bufferUntilCommit } from "../../../../../Lib/src/locks/scheduleAfterCommit";
 import { PlayerActiveObjects } from "../../../../src/core/database/game/models/PlayerActiveObjects";
 import { Maps } from "../../../../src/core/maps/Maps";
@@ -74,16 +73,18 @@ describe("Player resources", () => {
 			});
 			expect(response).toEqual([]);
 
-			const afterCommit = vi.fn<() => void>();
-			const transaction = { afterCommit: (callback: () => void) => afterCommit.mockImplementation(callback) };
-			await runInChildContext({ [CLS_TRANSACTION_KEY]: transaction }, () => bufferUntilCommit(response, async packets => {
-				await player.addMoney({
-					amount: 10, response: packets, reason: REASON
+			harness.logs.logMoneyChange.mockClear();
+			await runInFakeTransaction(async () => {
+				await bufferUntilCommit(response, async packets => {
+					await player.addMoney({
+						amount: 10, response: packets, reason: REASON
+					});
+					expect(packets).toEqual([]);
 				});
-				expect(packets).toEqual([]);
-			}));
-			expect(response).toEqual([]);
-			afterCommit();
+				expect(response).toEqual([]);
+				expect(harness.logs.logMoneyChange).not.toHaveBeenCalled();
+			});
+			expect(harness.logs.logMoneyChange).toHaveBeenCalledWith(KEYCLOAK_ID, 60, REASON);
 			expect(response).toHaveLength(1);
 			expect(response[0]).toBeInstanceOf(PlayerDebtRepayablePacket);
 		});
@@ -377,8 +378,8 @@ describe("Player resources", () => {
 				missionId: "reachLevel", count: 11, set: true
 			}]);
 			expect(levelUpPackets(response).map(packet => packet.level)).toEqual([10, 11]);
-			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 10);
-			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 11);
+			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 10, response);
+			expect(syncProgressionRecipes).toHaveBeenCalledWith(player, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, 11, response);
 			expect(harness.logs.logLevelChange).toHaveBeenCalledWith(KEYCLOAK_ID, 11);
 			expect(harness.logs.logExperienceChange).toHaveBeenCalledWith(KEYCLOAK_ID, 5, NumberChangeReason.LEVEL_UP);
 		});
@@ -963,7 +964,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			expect(Maps.stopTravel).toHaveBeenCalledWith(player);
 			expect(RandomUtils.randInt).toHaveBeenCalledWith(0, MapConstants.WATER_MAP_LINKS.length);
 			expect(Maps.startTravel).toHaveBeenCalledWith(player, MapLinkDataController.instance.getById(MapConstants.WATER_MAP_LINKS[1]), expect.any(Number));
-			expect(TravelTime.applyEffect).toHaveBeenCalledWith(player, Effect.CONFOUNDED, 0, expect.any(Date), NumberChangeReason.PVE_ISLAND);
+			expect(TravelTime.applyEffect).toHaveBeenCalledWith(player, Effect.CONFOUNDED, 0, { reason: NumberChangeReason.PVE_ISLAND, response: expect.any(Array) });
 			expect(PlayerSmallEvents.removeSmallEventsOfPlayer).toHaveBeenCalledWith(PLAYER_ID);
 			expect(Guilds.getById).not.toHaveBeenCalled();
 		});

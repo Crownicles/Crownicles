@@ -11,10 +11,13 @@ import type { DailyMission as DailyMissionType } from "../../src/core/database/g
 import type { MissionSlot as MissionSlotType } from "../../src/core/database/game/models/MissionSlot";
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import { Effect } from "../../../Lib/src/types/Effect";
-import { ALTERATION_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
+import {
+	ALTERATION_END_CAUSES, ALTERATION_REMEDIES, AlterationConstants
+} from "../../../Lib/src/constants/AlterationConstants";
 
 type PlayerModelModule = typeof import("../../src/core/database/game/models/Player");
 type PlayerAlterationsModule = typeof import("../../src/core/alterations/PlayerAlterations");
+type ActivityExitsModule = typeof import("../../src/core/report/ReportActivityExitService");
 type PlayerAlterationEndedPacketModule = typeof import("../../../Lib/src/packets/events/PlayerAlterationEndedPacket");
 type NotificationsModule = typeof import("../../src/core/alterations/AlterationNotifications");
 type PacketUtilsModule = typeof import("../../src/core/utils/PacketUtils");
@@ -166,6 +169,32 @@ describe("an affection cured while it ends naturally", () => {
 		expect(sent).not.toHaveBeenCalled();
 		await processDueAlterationNotifications(later);
 		expect(sent).toHaveBeenCalledWith([{ keycloakId: player.keycloakId, alterationIds: [Effect.HURT.id] }]);
+	});
+
+	it("settles a burn exactly once whether or not a report precedes a forced wake", async () => {
+		const { handleWakeUp } = loadProductionModule<ActivityExitsModule>("core/report/ReportActivityExitService");
+		for (const reportFirst of [true, false]) {
+			const player = await createDuePlayer(`wake-${reportFirst}`);
+			await player.update({
+				health: 40, effectId: Effect.SLEEPING.id, effectDuration: 120, effectEndDate: new Date(Date.now() + 2 * HOUR_MS),
+				affectionId: Effect.BURNING.id, affectionHealthLost: 1, mapLinkId: 1, startTravelDate: new Date()
+			});
+			const response: CrowniclesPacket[] = [];
+			if (reportFirst) {
+				await alterations.runUnderAlterationsLock(player, locked => alterations.endFinishedAlterationsUnderLock(locked, {
+					response, notify: true
+				}));
+			}
+			await handleWakeUp(player, response);
+			await player.reload();
+			expect(player.affectionId).toBe(Effect.TIRED.id);
+			expect(player.health).toBe(40 - (Math.round(player.getMaxHealth() * AlterationConstants.SPREAD_HEALTH_LOSS_RATIOS.BURNING) - 1));
+			expect(response.filter(packet => packet instanceof endedPacketModule.PlayerAlterationEndedPacket)).toMatchObject([
+				{ alterationId: Effect.BURNING.id, cause: ALTERATION_END_CAUSES.NATURAL }
+			]);
+			const mission = await MissionSlot.findOne({ where: { playerId: player.id, missionId: "recoverAlteration" } });
+			expect(mission?.numberDone).toBe(2);
+		}
 	});
 
 	it("ends the affection exactly once, counted and told once", async () => {

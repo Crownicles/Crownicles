@@ -250,7 +250,7 @@ describe("pet food small event", () => {
 
 			const response = await reactWith(await findFood(player), ReactionCollectorPetFoodInvestigateReaction);
 
-			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES, expect.any(Date), expect.anything());
+			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES, expect.anything());
 			expect(player.save).toHaveBeenCalled();
 			expect(packetOf(response, SmallEventPetFoodPacket)).toEqual(expect.objectContaining({
 				outcome: OUTCOMES.FOUND_BY_PLAYER, loveChange: LOVE.soup, timeLost: SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES

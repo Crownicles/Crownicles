@@ -16,7 +16,7 @@ function cookingLevelRecipeLevels(): number[] {
 }
 
 async function discoveredLevelsAt(cookingLevel: number): Promise<number[]> {
-	const discovered = await RecipeDiscoveryService.discoverCookingLevelRecipes({ cookingLevel } as Player);
+	const discovered = await RecipeDiscoveryService.discoverCookingLevelRecipes({ cookingLevel } as Player, []);
 	return discovered.map(recipe => recipe.level);
 }
 
@@ -32,7 +32,7 @@ describe("RecipeDiscoveryService.discoverCookingLevelRecipes", () => {
 
 	it("teaches the moon infusion at the first grade change", async () => {
 		expect(await discoveredLevelsAt(10)).toEqual([]);
-		const learned = await RecipeDiscoveryService.discoverCookingLevelRecipes({ cookingLevel: 11 } as Player);
+		const learned = await RecipeDiscoveryService.discoverCookingLevelRecipes({ cookingLevel: 11 } as Player, []);
 		expect(learned.map(recipe => recipe.recipeId)).toEqual(["remedy_moon_infusion"]);
 	});
 

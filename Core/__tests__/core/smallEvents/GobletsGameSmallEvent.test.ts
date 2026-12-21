@@ -160,7 +160,7 @@ describe("goblets game small event", () => {
 		expect(packet).toMatchObject({
 			malus: SmallEventGobletsGameMalus.TIME, goblet: "biggest", value: 21, strategy: SmallEventGobletsGameStrategy.SAFE
 		});
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 21, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 21, expect.anything());
 		expect(player.health).toBe(100);
 	});
 

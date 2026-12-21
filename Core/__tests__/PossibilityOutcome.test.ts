@@ -543,7 +543,7 @@ describe("applyPossibilityOutcome of a lethal report", () => {
 			eventId: 4, possibilityName: "wish", outcome: ["1", { health: -30, effect: Effect.OCCUPIED.id, lostTime: 45 }], time: 0
 		}, player, {} as PacketContext, []);
 
-		expect(player.setLastReportWithEffect).toHaveBeenCalledWith(45, Effect.OCCUPIED, NumberChangeReason.BIG_EVENT);
+		expect(player.setLastReportWithEffect).toHaveBeenCalledWith(45, Effect.OCCUPIED, NumberChangeReason.BIG_EVENT, expect.any(Array));
 		expect(player.deathEffectId).toBeNull();
 	});
 

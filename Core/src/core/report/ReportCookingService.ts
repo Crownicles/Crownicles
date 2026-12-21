@@ -973,13 +973,13 @@ async function giveBackWeeklyTimePotionUnderLock(lockedPlayer: Locked<Player>): 
  */
 async function executeCraftWithinWeeklyLimitUnderLock({
 	player, recipe, home
-}: ReadyCookingCraftContext): Promise<CraftResult | null> {
+}: ReadyCookingCraftContext, response: CrowniclesPacket[]): Promise<CraftResult | null> {
 	const isTimePotion = CookingService.isTimePotionRecipe(recipe);
 	if (isTimePotion && !await takeWeeklyTimePotionUnderLock(player)) {
 		return null;
 	}
 	const result = await CookingService.executeCraft({
-		player, recipe, homeId: home.id
+		player, recipe, homeId: home.id, response
 	});
 	if (isTimePotion && !result.success) {
 		await giveBackWeeklyTimePotionUnderLock(player);
@@ -1018,12 +1018,17 @@ function buildTimePotionLimitBlock({
 	};
 }
 
+type CraftReply = {
+	context: PacketContext;
+	discoveryPackets: CrowniclesPacket[];
+};
+
 async function executeReadyCookingCraftUnderLock(
 	craftContext: ReadyCookingCraftContext,
-	packetContext: PacketContext
+	reply: CraftReply
 ): Promise<CrowniclesPacket[]> {
 	const response: CrowniclesPacket[] = [];
-	const result = await executeCraftWithinWeeklyLimitUnderLock(craftContext);
+	const result = await executeCraftWithinWeeklyLimitUnderLock(craftContext, reply.discoveryPackets);
 	if (!result) {
 		return [await buildBlockedCraftResponse(buildTimePotionLimitBlock(craftContext))];
 	}
@@ -1032,7 +1037,7 @@ async function executeReadyCookingCraftUnderLock(
 		await craftContext.player.save();
 	}
 	const outputResult = await processCraftOutput({
-		context: packetContext,
+		context: reply.context,
 		player: craftContext.player,
 		recipe: craftContext.recipe,
 		result,
@@ -1087,7 +1092,7 @@ async function craftUnderLock(
 	lockedPlayer: Locked<Player>,
 	lockedHomeId: number,
 	packet: CommandReportCookingCraftReq,
-	context: PacketContext
+	reply: CraftReply
 ): Promise<CrowniclesPacket[]> {
 	// The home is read again under its lock: the one read before the lock may be stale, or no longer the player's
 	const homeWithSlots = await getHomeWithCookingSlots(lockedPlayer.id);
@@ -1112,7 +1117,7 @@ async function craftUnderLock(
 		return [await buildBlockedCookingCraftPacket(craftContext, CookingCraftErrors.CRAFT_UNAVAILABLE)];
 	}
 
-	return await executeReadyCookingCraftUnderLock(readyCraftContext, context);
+	return await executeReadyCookingCraftUnderLock(readyCraftContext, reply);
 }
 
 /**
@@ -1137,11 +1142,17 @@ export async function handleCookingCraft(
 	}
 
 	try {
-		return await withLockedPlayerAndMissions(
+		const discoveryPackets: CrowniclesPacket[] = [];
+		const response = await withLockedPlayerAndMissions(
 			data.player.id,
-			lockedPlayer => craftUnderLock(lockedPlayer, data.home.id, packet, context),
+			lockedPlayer => craftUnderLock(lockedPlayer, data.home.id, packet, {
+				context, discoveryPackets
+			}),
 			getCraftLockKeys(data, packet.recipeId)
 		);
+
+		// A first dose can finish a campaign before the craft answer exists. Discord consumes the first packet as that answer.
+		return [...response, ...discoveryPackets];
 	}
 	catch (error) {
 		if (error instanceof LockedRowNotFoundError) {

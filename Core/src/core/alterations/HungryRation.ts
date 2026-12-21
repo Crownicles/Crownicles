@@ -49,6 +49,7 @@ async function fallSickUnderLock(player: Locked<Player>, notice: DatedNotice): P
 	const previous = snapshotAffection(player, notice.date);
 	await applyAffectionUnderLock(player, Effect.SICK, {
 		date: notice.date,
+		response: notice.response,
 		reason: NumberChangeReason.PET_FEED
 	});
 	await tellFallenAffection(player, Effect.SICK, notice.response, previous);

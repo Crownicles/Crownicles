@@ -458,7 +458,9 @@ describe("MissionsController", () => {
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(true, harness.locked.player, harness.locked.missionInfo);
 			expect(harness.queries.missionSlotDestroy).not.toHaveBeenCalled();
 			expect(harness.rewards.gems.map(gems => gems.amount)).toEqual([4]);
-			expect(RecipeDiscoveryService.syncProgressionRecipes).toHaveBeenCalledWith(harness.locked.player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 3);
+			expect(RecipeDiscoveryService.syncProgressionRecipes).toHaveBeenCalledWith(harness.locked.player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 3, {
+				missionInfo: harness.locked.missionInfo, completedMissions: harness.campaignMissions
+			});
 			const [packet] = completedPackets(response);
 			expect(packet.missions.map(mission => mission.missionType)).toEqual([MissionType.CAMPAIGN]);
 			expect(packet.nextCampaignMission).toEqual({

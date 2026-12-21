@@ -28,6 +28,7 @@ import { HomeGardenSlots } from "../../../../core/database/game/models/HomeGarde
 import { HomePlantStorages } from "../../../../core/database/game/models/HomePlantStorage";
 import { PlayerCookingRecipe } from "../../../../core/database/game/models/PlayerCookingRecipe";
 import { PlayerCookingSpecialty } from "../../../../core/database/game/models/PlayerCookingSpecialty";
+import { PlayerApothecaryQuota } from "../../../../core/database/game/models/PlayerApothecaryQuota";
 import { GlobalBlessing } from "../../../../core/database/game/models/GlobalBlessing";
 
 type Player = Awaited<ReturnType<typeof Players.getByKeycloakId>>;
@@ -432,6 +433,19 @@ async function exportPlayerCookingSpecialties(playerId: number, csvFiles: GDPRCs
 	}
 }
 
+async function exportApothecaryQuota(playerId: number, anonymizer: GDPRAnonymizer, csvFiles: GDPRCsvFiles): Promise<void> {
+	const quota = await PlayerApothecaryQuota.findByPk(playerId);
+	if (quota) {
+		csvFiles["25_apothecary_quota.csv"] = toCSV([
+			{
+				playerId: anonymizer.anonymizePlayerId(quota.playerId, true),
+				weekEnd: quota.weekEnd,
+				bought: quota.bought
+			}
+		]);
+	}
+}
+
 /**
  * Exports guild-related data (files 13-14)
  */
@@ -532,7 +546,7 @@ function exportPlayerCoreData(player: NonNullable<Player>, anonymizer: GDPRAnony
 }
 
 /**
- * Exports player core data from the game database (files 01-23)
+ * Exports player core data from the game database (files 01-25)
  */
 export async function exportPlayerData(
 	player: NonNullable<Player>,
@@ -556,4 +570,6 @@ export async function exportPlayerData(
 
 	// 13-14. Guild data
 	await exportGuildData(player, anonymizer, csvFiles);
+
+	await exportApothecaryQuota(player.id, anonymizer, csvFiles);
 }

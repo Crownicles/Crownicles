@@ -333,7 +333,8 @@ async function continueAfterPveBoss(
 	await player.setLastReportWithEffect(
 		0,
 		Effect.NO_EFFECT,
-		NumberChangeReason.BIG_EVENT
+		NumberChangeReason.BIG_EVENT,
+		response
 	);
 	await chooseDestination(context, player, null, response);
 }

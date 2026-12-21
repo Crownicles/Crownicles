@@ -210,7 +210,7 @@ describe("respawnUnderLock", () => {
 
 		const response = await respawn(player);
 
-		expect(TravelTime.applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 90, expect.any(Date), NumberChangeReason.RESPAWN);
+		expect(TravelTime.applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 90, { reason: NumberChangeReason.RESPAWN, response: expect.any(Array) });
 		expect(vi.mocked(Maps.startTravel).mock.invocationCallOrder[0])
 			.toBeLessThan(vi.mocked(TravelTime.applyEffect).mock.invocationCallOrder[0]);
 		expect(player.deathEffectId).toBeNull();

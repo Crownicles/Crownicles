@@ -1,6 +1,7 @@
 import { Player } from "../database/game/models/Player";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
+import { logAfterCommit } from "../database/logs/logAfterCommit";
 import { City } from "../../data/City";
 import {
 	Home, Homes
@@ -96,7 +97,7 @@ function logHomeBedUse(params: HomeBedUseLogParams | null): void {
 	if (params === null) {
 		return;
 	}
-	crowniclesInstance?.logsDatabase.logHomeBedUse(params).then();
+	logAfterCommit(logs => logs.logHomeBedUse(params));
 }
 
 /**
@@ -595,7 +596,7 @@ async function sleepInHomeBedUnderLock(
 	});
 	const healthBefore = lockedPlayer.getHealth();
 	const bedCityId = lockedPlayer.getCurrentCityId() ?? undefined;
-	await lockedPlayer.addHealth({
+	const { applied } = await lockedPlayer.addHealth({
 		amount: features.bedHealthRegeneration,
 		response,
 		reason: NumberChangeReason.HOME_BED
@@ -603,7 +604,7 @@ async function sleepInHomeBedUnderLock(
 	lockedPlayer.lastBedUsedAt = now;
 	await lockedPlayer.save();
 	response.push(makePacket(CommandReportHomeBedRes, {
-		health: features.bedHealthRegeneration
+		health: applied
 	}));
 
 	if (!bedCityId) {
@@ -616,7 +617,7 @@ async function sleepInHomeBedUnderLock(
 		logParams: {
 			keycloakId: lockedPlayer.keycloakId,
 			cityId: bedCityId,
-			healthGained: features.bedHealthRegeneration,
+			healthGained: applied,
 			healthBefore
 		},
 		bedUsed: true

@@ -52,13 +52,7 @@ type LotteryLevelKey = typeof LOTTERY_LEVELS[keyof typeof LOTTERY_LEVELS];
 
 async function effectIfGoodRisk(levelKey: LotteryLevelKey, player: Player, dataLottery: LotteryProperties): Promise<number> {
 	if (levelKey !== LOTTERY_LEVELS.EASY) {
-		await TravelTime.applyEffect(
-			player,
-			Effect.OCCUPIED,
-			dataLottery.lostTime,
-			new Date(),
-			NumberChangeReason.SMALL_EVENT
-		);
+		await TravelTime.applyEffect(player, Effect.OCCUPIED, dataLottery.lostTime, { reason: NumberChangeReason.SMALL_EVENT });
 		return dataLottery.lostTime;
 	}
 

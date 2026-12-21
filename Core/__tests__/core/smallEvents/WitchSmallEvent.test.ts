@@ -202,7 +202,7 @@ describe("witch small event", () => {
 
 		const response = await chooseIngredient(player, "beer");
 
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.DRUNK, undefined, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.DRUNK, undefined, expect.objectContaining({ response: expect.any(Array) }));
 		expect(packetOf(response, SmallEventWitchResultPacket)).toMatchObject({
 			outcome: WitchActionOutcomeType.EFFECT, effectId: Effect.DRUNK.id
 		});
@@ -221,7 +221,7 @@ describe("witch small event", () => {
 
 		const response = await chooseIngredient(player, "stir");
 
-		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.any(Date), expect.anything());
+		expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.anything());
 		expect(packetOf(response, SmallEventWitchResultPacket)).toMatchObject({
 			outcome: WitchActionOutcomeType.NOTHING, forceEffect: true, timeLost: 5
 		});
@@ -251,7 +251,7 @@ describe("witch small event", () => {
 
 			await chooseIngredient(player, "stir");
 
-			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.any(Date), expect.anything());
+			expect(applyEffect).toHaveBeenCalledWith(player, Effect.OCCUPIED, 5, expect.anything());
 		});
 	});
 

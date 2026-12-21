@@ -11,7 +11,7 @@ import {
 import { TravelTime } from "../maps/TravelTime";
 import { Maps } from "../maps/Maps";
 import {
-	AlterationNotice, applyAffectionUnderLock, cureAffectionUnderLock, endAlterationUnderLock
+	AlterationNotice, applyAffectionUnderLock, cureAffectionUnderLock, endAffectionIfDueUnderLock, endAlterationUnderLock
 } from "./PlayerAlterations";
 import {
 	snapshotAffection, tellFallenAffection
@@ -82,7 +82,7 @@ export async function wakeUpUnderLock(player: Locked<Player>, notice: Alteration
 	}
 	const tiredness = getForcedWakeTiredness(player, date);
 	const previous = snapshotAffection(player, date);
-	const wokenEarlyAs = Effect.getById(player.affectionId)?.fallsAsleep?.wokenEarlyAs;
+	const wokenEarlyAs = player.getAffection(date)?.fallsAsleep?.wokenEarlyAs;
 	if (wokenEarlyAs) {
 		await endAlterationUnderLock(player, {
 			...notice,
@@ -94,6 +94,7 @@ export async function wakeUpUnderLock(player: Locked<Player>, notice: Alteration
 	}
 	const affection = await applyAffectionUnderLock(player, Effect.TIRED, {
 		date,
+		response: notice.response,
 		reason: NumberChangeReason.FORCED_WAKE,
 		duration: tiredness
 	});
@@ -182,6 +183,9 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 	if (!canLeaveActivity(player, ACTIVITY_EXITS.SET_OFF, date)) {
 		return { refusal: SET_OFF_REFUSALS.NOT_SORE_FEET };
 	}
+	await endAffectionIfDueUnderLock(player, {
+		...notice, date
+	});
 	const cost = computeSetOffCost(player, date);
 	if (!cost.canSetOff) {
 		return {
@@ -211,6 +215,7 @@ export async function setOffUnderLock(player: Locked<Player>, notice: Alteration
 	const previous = snapshotAffection(player, date);
 	const affection = await applyAffectionUnderLock(player, Effect.SLOW, {
 		date,
+		response: notice.response,
 		reason: NumberChangeReason.SET_OFF,
 		duration: slowness
 	});
@@ -258,6 +263,8 @@ export async function catchUpSleepUnderLock(player: Locked<Player>, bed: {
 		...bed.notice,
 		date
 	});
-	await TravelTime.applyEffect(player, Effect.SLEEPING, minutes, date, bed.reason);
+	await TravelTime.applyEffect(player, Effect.SLEEPING, minutes, {
+		date, reason: bed.reason
+	});
 	return minutes;
 }

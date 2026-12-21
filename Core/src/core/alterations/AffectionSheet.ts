@@ -206,6 +206,13 @@ export async function buildAffectionSheet(player: Player, date = new Date()): Pr
 
 type AffectionSnapshot = Pick<AffectionSheet, "affectionId" | "endTime">;
 
+function unchangedAffection(player: Player, previous: AffectionSnapshot | null): boolean {
+	if (!previous || previous.affectionId !== player.affectionId) {
+		return false;
+	}
+	return previous.endTime >= (player.affectionEndDate?.valueOf() ?? 0);
+}
+
 export function snapshotAffection(player: Player, date = new Date()): AffectionSnapshot | null {
 	if (!player.affectionEndDate || !player.getAffection(date)) {
 		return null;
@@ -223,10 +230,7 @@ export function snapshotAffection(player: Player, date = new Date()): AffectionS
  * @param previous - The active affection just before the application
  */
 export async function buildAffectionNotice(player: Player, alteration: Effect, previous: AffectionSnapshot | null): Promise<PlayerAffectionFallenPacket | undefined> {
-	if (!alteration.isAffection()) {
-		return undefined;
-	}
-	if (previous && previous.affectionId === player.affectionId && previous.endTime >= (player.affectionEndDate?.valueOf() ?? 0)) {
+	if (!alteration.isAffection() || unchangedAffection(player, previous)) {
 		return undefined;
 	}
 	const date = new Date();

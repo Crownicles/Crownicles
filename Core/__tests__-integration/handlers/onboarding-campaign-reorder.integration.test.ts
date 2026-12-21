@@ -12,6 +12,10 @@ import { CampaignData } from "../../src/data/Campaign";
 import {
 	down as restoreReportMission, up as migrateSpendTokenMission
 } from "../../src/core/database/game/migrations/089-campaign-spend-token";
+import { up as insertHelp } from "../../src/core/database/game/migrations/090-campaign-help-mission";
+import {
+	down as restoreXp, up as migrateXp
+} from "../../src/core/database/game/migrations/102-onboarding-campaign-xp";
 
 const CAMPAIGN_LENGTH = 149;
 
@@ -74,6 +78,39 @@ describe("087-onboarding-campaign-reorder migration", () => {
 		for (const table of ["players", "player_missions_info", "mission_slots"]) {
 			await env.sequelize.query(`DELETE FROM ${table}`);
 		}
+	});
+
+	it("aligns active onboarding rewards with new assignments without resetting progress", async () => {
+		const previous = [
+			[2, "commandReport", 20], [3, "earnMoney", 25], [6, "findOrBuyItem", 20],
+			[9, "drinkPotion", 25], [10, "commandMap", 40], [12, "visitCityNpc", 30]
+		] as const;
+		for (const [id, missionId, xp] of previous) {
+			await insertPlayer(id, {
+				level: 10, classId: 1, progression: id, blob: blob("1".repeat(id - 1)),
+				slot: {
+					missionId, missionVariant: id === 12 ? 2 : 0,
+					missionObjective: id === 3 ? 100 : 1, numberDone: id === 3 ? 60 : 0
+				}
+			});
+			await env.sequelize.query(`UPDATE mission_slots SET xpToWin = ${xp} WHERE playerId = ${id}`);
+		}
+		const params = { context: context() };
+		await up(params);
+		await migrateSpendTokenMission(params);
+		await insertHelp(params);
+		const before = await Promise.all(previous.map(([id]) => row(id)));
+		await migrateXp(params);
+		await migrateXp(params);
+		for (const [index, [id]] of previous.entries()) {
+			const current = await row(id);
+			const mission = CampaignData.getMissions()[current.campaignProgression - 1];
+			expect(current).toEqual({ ...before[index], xpToWin: mission.xpToWin });
+			expect(current.missionId).toBe(mission.missionId);
+		}
+		expect((await row(3)).numberDone).toBe(60);
+		await restoreXp(params);
+		expect(await Promise.all(previous.map(([id]) => row(id)))).toEqual(before);
 	});
 
 	it("keeps a newcomer who already consulted the missions on its first report", async () => {

@@ -136,6 +136,7 @@ const EXPORTED_TABLES = {
 	"PlayerCookingRecipe": "22_cooking_recipes.csv",
 	"GlobalBlessing": "23_current_blessing.csv",
 	"PlayerCookingSpecialty": "24_cooking_specialties.csv",
+	"PlayerApothecaryQuota": "25_apothecary_quota.csv",
 
 	// ============ LOGS DATABASE - Player Stats (LogsPlayerStatsExporter) ============
 	"LogsPlayersScore": "logs/15_score_history.csv",
@@ -470,6 +471,11 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"recipeId",
 		"sourceMapId",
 		"firstDosePending"
+	],
+	"PlayerApothecaryQuota": [
+		"playerId",
+		"weekEnd",
+		"bought"
 	],
 	"GlobalBlessing": [
 		"poolAmount",

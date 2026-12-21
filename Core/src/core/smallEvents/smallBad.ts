@@ -63,7 +63,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 				break;
 
 			default:
-				await TravelTime.applyEffect(player, packet.effectId === Effect.SLEEPING.id ? Effect.SLEEPING : Effect.OCCUPIED, packet.amount, new Date(), NumberChangeReason.SMALL_EVENT);
+				await TravelTime.applyEffect(player, packet.effectId === Effect.SLEEPING.id ? Effect.SLEEPING : Effect.OCCUPIED, packet.amount, { reason: NumberChangeReason.SMALL_EVENT });
 				break;
 		}
 

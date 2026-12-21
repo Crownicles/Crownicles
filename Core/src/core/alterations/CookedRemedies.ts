@@ -20,24 +20,14 @@ import {
 	AlterationNotice, cureAffectionUnderLock, endAlterationUnderLock
 } from "./PlayerAlterations";
 import { checkDrinkPotionMissions } from "../utils/ItemUtils";
-import { crowniclesInstance } from "../../app";
 import { Homes } from "../database/game/models/Home";
-import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
-import { scheduleAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
-import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { logAfterCommit } from "../database/logs/logAfterCommit";
+import {
+	HeldRemedy, takeDosesUnderLock
+} from "./RemedyDoses";
 import {
 	getMinCookingLevelForRecipeLevel, RecipeDiscoverySource
 } from "../../../../Lib/src/constants/CookingConstants";
-
-/**
- * A remedy potion held in a potion slot of the inventory
- */
-export type HeldRemedy = {
-	slot: number;
-	secondSlot?: number;
-	potion: RemedyPotion;
-	expectedAffectionId?: string;
-};
 
 /**
  * The potion of a cooked remedy: each cooked remedy has exactly one (checked by the data tests)
@@ -116,28 +106,6 @@ export async function getCookedRemedyLocation(player: Player, remedy: CookedReme
 	};
 }
 
-async function takeDosesUnderLock(player: Locked<Player>, held: HeldRemedy): Promise<boolean> {
-	if (held.secondSlot === undefined) {
-		return InventorySlots.removePotionIfHeld(player.id, held.slot, held.potion.id);
-	}
-	const slots = [held.slot, held.secondSlot];
-	const heldSlots = await InventorySlot.findAll({
-		where: {
-			playerId: player.id, itemCategory: ItemCategory.POTION, itemId: held.potion.id, slot: slots
-		},
-		lock: true
-	});
-	if (heldSlots.length !== slots.length) {
-		return false;
-	}
-	for (const slot of slots) {
-		if (!await InventorySlots.removePotionIfHeld(player.id, slot, held.potion.id)) {
-			throw new Error("A locked remedy slot changed during a two-dose treatment");
-		}
-	}
-	return true;
-}
-
 /**
  * Drink a remedy of the inventory. A remedy that cures no current affection of the player is refused and kept; otherwise
  * it leaves its slot and cures the affection. The caller holds the player and missions locks
@@ -147,7 +115,7 @@ async function takeDosesUnderLock(player: Locked<Player>, held: HeldRemedy): Pro
  */
 export async function drinkRemedyUnderLock(player: Locked<Player>, heldRemedy: HeldRemedy, notice: AlterationNotice): Promise<void> {
 	const {
-		potion, secondSlot, expectedAffectionId
+		potion, secondSlot
 	} = heldRemedy;
 	const { response } = notice;
 	const affection = player.getAffection(notice.date ?? new Date());
@@ -156,9 +124,7 @@ export async function drinkRemedyUnderLock(player: Locked<Player>, heldRemedy: H
 		return;
 	}
 	const doubleDose = secondSlot !== undefined;
-	if ((expectedAffectionId && affection.id !== expectedAffectionId)
-		|| (doubleDose && !affection.canFinishWithSecondDose(potion.remedy))
-		|| !await takeDosesUnderLock(player, heldRemedy)) {
+	if (!await takeDosesUnderLock(player, heldRemedy, affection)) {
 		response.push(makePacket(CommandDrinkCancelDrink, {}));
 		return;
 	}
@@ -179,8 +145,6 @@ export async function drinkRemedyUnderLock(player: Locked<Player>, heldRemedy: H
 	const inventory = await InventorySlots.getOfPlayer(player.id, true);
 	for (let i = 0; i < doses; i++) {
 		await checkDrinkPotionMissions(response, player, potion, inventory);
-		scheduleAfterCommit(async () => {
-			await crowniclesInstance?.logsDatabase.logItemSell(player.keycloakId, potion);
-		}, error => CrowniclesLogger.errorWithObj("Failed to log remedy use", error));
+		logAfterCommit(logs => logs.logItemSell(player.keycloakId, potion));
 	}
 }

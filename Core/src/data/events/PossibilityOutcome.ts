@@ -133,7 +133,7 @@ export type OutcomeEffectResult = Pick<CommandReportBigEventResultRes, "effect" 
  * Apply the alteration of the outcome and its lost time. The alteration of the outcome that killed the player is kept
  * for /respawn instead: applied over the death, it would erase it
  */
-export async function applyOutcomeEffectUnderLock(outcome: Pick<PossibilityOutcome, "effect" | "lostTime">, player: Locked<Player>): Promise<OutcomeEffectResult> {
+export async function applyOutcomeEffectUnderLock(outcome: Pick<PossibilityOutcome, "effect" | "lostTime">, player: Locked<Player>, response: CrowniclesPacket[]): Promise<OutcomeEffectResult> {
 	const alteration = {
 		effect: Effect.getById(outcome.effect ?? Effect.NO_EFFECT.id) ?? Effect.NO_EFFECT,
 		lostTime: outcome.lostTime ?? 0
@@ -143,7 +143,7 @@ export async function applyOutcomeEffectUnderLock(outcome: Pick<PossibilityOutco
 		return {};
 	}
 	const previous = snapshotAffection(player);
-	await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT);
+	await player.setLastReportWithEffect(alteration.lostTime, alteration.effect, NumberChangeReason.BIG_EVENT, response);
 	if (!outcome.effect) {
 		return {};
 	}
@@ -489,7 +489,7 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	const energy = applyOutcomeEnergy(possibilityOutcome.outcome[1], player, playerActiveObjects);
 
 	// Effect + lost time
-	const alteration = await applyOutcomeEffectUnderLock(possibilityOutcome.outcome[1], player);
+	const alteration = await applyOutcomeEffectUnderLock(possibilityOutcome.outcome[1], player, response);
 
 	// Materials
 	if (giveMaterials) {

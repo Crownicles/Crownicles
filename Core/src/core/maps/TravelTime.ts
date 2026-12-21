@@ -6,7 +6,8 @@ import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { Maps } from "./Maps";
 import { PVEConstants } from "../../../../Lib/src/constants/PVEConstants";
 import { MapLinkDataController } from "../../data/MapLink";
-import { crowniclesInstance } from "../../app";
+import { logAfterCommit } from "../database/logs/logAfterCommit";
+import type { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
@@ -23,6 +24,12 @@ type TimeTravelScope = {
 
 	// The affection lives the time skipped. Not when only a pause of the trip ends: no event happens in a pause
 	movesAffection: boolean;
+};
+
+type EffectApplication = {
+	reason: NumberChangeReason;
+	date?: Date;
+	response?: CrowniclesPacket[];
 };
 
 /**
@@ -217,9 +224,7 @@ export abstract class TravelTime {
 			}
 		}
 
-		// Log
-		crowniclesInstance?.logsDatabase.logTimeWarp(player.keycloakId, loggedTime, reason)
-			.then();
+		logAfterCommit(logs => logs.logTimeWarp(player.keycloakId, loggedTime, reason));
 	}
 
 	/**
@@ -345,13 +350,15 @@ export abstract class TravelTime {
 	 * @param player
 	 * @param effect
 	 * @param time
-	 * @param date The date of the beginning of the effect
-	 * @param reason
+	 * @param context The source, start time and response for any affection ending at this transition
 	 */
-	static async applyEffect(player: Player, effect: Effect, time: number, date: Date, reason: NumberChangeReason): Promise<void> {
+	static async applyEffect(player: Player, effect: Effect, time: number, context: EffectApplication): Promise<void> {
+		const {
+			date = new Date(), reason, response
+		} = context;
 		if (effect.isAffection()) {
 			await applyAffectionUnderLock(player, effect, {
-				date, reason
+				date, reason, response
 			});
 			return;
 		}
@@ -386,8 +393,7 @@ export abstract class TravelTime {
 
 		// Save and log
 		await player.save();
-		crowniclesInstance?.logsDatabase.logAlteration(player.keycloakId, effect.id, reason, time)
-			.then();
+		logAfterCommit(logs => logs.logAlteration(player.keycloakId, effect.id, reason, time));
 	}
 
 	/**
