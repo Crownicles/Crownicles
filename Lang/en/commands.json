@@ -2438,19 +2438,22 @@
       "gardenPlantReady": "Garden plant ready to be harvested",
       "gardenAllPlantsReady": "All the plants in the garden that are ready to be harvested"
     },
-    "enableDisable": "Enable/Disable",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "sendLocationField": "Send location:",
-    "sendLocation": "Sending place",
-    "embedTitle": "Notification management",
-    "enabledField": "Enabled:",
-    "inDM": "In private message",
-    "inChannel": "In channel {{channel}}",
-    "footerEnableDisable": "Use the buttons below to enable or disable notifications.",
-    "back": "Back",
-    "footerSendLocation": "Use the buttons below to choose where you want to receive notifications.",
-    "selectPlaceholder": "Select a notification to modify"
+    "title": "## {emote:notifications.bell} Notification settings",
+    "categories": {
+      "adventure": "Adventure",
+      "guild": "Guild",
+      "petAndGarden": "Pet and garden"
+    },
+    "deliveries": {
+      "dm": "Direct message",
+      "here": "This channel",
+      "elsewhere": "Other channel",
+      "off": "Disabled"
+    },
+    "type": "{{emote}} **{{name}}**",
+    "typeElsewhere": "{{emote}} **{{name}}**\n-# In channel {{channel}}"
   },
   "maintenance": {
     "title": "Maintenance",

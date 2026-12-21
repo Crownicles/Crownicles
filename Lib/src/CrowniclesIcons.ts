@@ -113,7 +113,7 @@ export const CrowniclesIcons: {
 	notifications: {
 		bell: string;
 		sendLocation: string;
-		back: string;
+		here: string;
 		enableAll: string;
 		disableAll: string;
 		types: { [notificationId: string]: string };
@@ -3055,7 +3055,7 @@ export const CrowniclesIcons: {
 	notifications: {
 		bell: "🔔",
 		sendLocation: "📩",
-		back: "↩️",
+		here: "💬",
 		enableAll: "🔊",
 		disableAll: "🔇",
 		types: {

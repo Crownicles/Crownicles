@@ -2438,19 +2438,22 @@
       "gardenPlantReady": "Pianta da giardino pronta per essere raccolta",
       "gardenAllPlantsReady": "Tutte le piante del giardino pronte per essere raccolte"
     },
-    "enableDisable": "Abilitazione/Disabilitazione",
     "enableAll": "Abilita tutte",
     "disableAll": "Disabilita tutte",
-    "sendLocationField": "Indirizzo di consegna :",
-    "sendLocation": "Luogo di spedizione",
-    "embedTitle": "Gestione delle notifiche",
-    "enabledField": "Attivato :",
-    "inDM": "Messaggio privato",
-    "inChannel": "{{channel}}Nel salone",
-    "footerEnableDisable": "Utilizzare i pulsanti sottostanti per attivare o disattivare le notifiche.",
-    "back": "Torna a",
-    "footerSendLocation": "Utilizzate i pulsanti sottostanti per scegliere dove desiderate ricevere le notifiche.",
-    "selectPlaceholder": "Selezionare una notifica da modificare"
+    "title": "## {emote:notifications.bell} Gestione delle notifiche",
+    "categories": {
+      "adventure": "Avventura",
+      "guild": "Gilda",
+      "petAndGarden": "Famiglio e giardino"
+    },
+    "deliveries": {
+      "dm": "Messaggio privato",
+      "here": "Questo canale",
+      "elsewhere": "Altro canale",
+      "off": "Disattivata"
+    },
+    "type": "{{emote}} **{{name}}**",
+    "typeElsewhere": "{{emote}} **{{name}}**\n-# Nel canale {{channel}}"
   },
   "maintenance": {
     "title": "Manutenzione",
