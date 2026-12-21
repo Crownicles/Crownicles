@@ -195,6 +195,25 @@ describe("witch small event", () => {
 		expect(player.save).toHaveBeenCalled();
 	});
 
+	it("reads the recipes known once the potion is given, which can complete a mission teaching another recipe", async () => {
+		const player = createTestPlayer();
+		mockDraws(WitchActionOutcomeType.POTION);
+		const known: string[] = [];
+		vi.mocked(PlayerCookingRecipe.getDiscoveredRecipeIds).mockImplementation(() => Promise.resolve([...known]));
+		vi.mocked(giveItemToPlayer).mockImplementationOnce(() => {
+			known.push("taught_by_a_mission");
+			return Promise.resolve();
+		});
+		const recipe = {
+			id: "recipe", level: 2
+		};
+		vi.spyOn(RecipeDiscoveryService, "discoverWitchRecipe").mockResolvedValue(recipe as never);
+
+		await chooseIngredient(player, "rat");
+
+		expect(buildRecipesQuestPackets).toHaveBeenCalledWith(player, ["taught_by_a_mission"], [RecipeDiscoveryService.toDisplayInfo(recipe as never)]);
+	});
+
 	it("gives a potion without effect when the ingredient has no potion of its own", async () => {
 		mockDraws(WitchActionOutcomeType.POTION);
 

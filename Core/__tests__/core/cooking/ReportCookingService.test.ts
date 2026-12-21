@@ -678,6 +678,22 @@ describe("craft outputs", () => {
 			expect(response).toEqual([expect.any(CommandReportCookingCraftRes), completion]);
 		});
 
+		it("sends what a first dose completed before the recipes quest of the craft, whose progress is newer", async () => {
+			const completion = new MissionsCompletedPacket();
+			const recipesQuestPacket = new QuestUpdatedPacket();
+			vi.mocked(buildRecipesQuestPackets).mockResolvedValueOnce([recipesQuestPacket]);
+			vi.mocked(CookingService.executeCraft).mockImplementationOnce(({ response }) => {
+				response.push(completion);
+				return Promise.resolve(craftResult({
+					levelUp: true, newLevel: 11
+				}));
+			});
+
+			const response = await craft("potion_health_1", craftResult());
+
+			expect(response).toEqual([expect.any(CommandReportCookingCraftRes), completion, recipesQuestPacket]);
+		});
+
 		it("should update the cooking level mission on a level up and relay the new grade and badge", async () => {
 			lockedCook.cookingLevel = 11;
 
