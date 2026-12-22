@@ -1610,7 +1610,7 @@
     "customPetDisplay_male": "{emote:pets.{{petId}}.emoteMale} **{{petName}} {{adjective}}**",
     "customPetDisplay_female": "{emote:pets.{{petId}}.emoteFemale} **{{petName}} {{adjective}}**",
     "adjectives_male": [
-      "faché",
+      "fâché",
       "affamé",
       "enragé",
       "furieux",
@@ -1643,7 +1643,7 @@
       "féroce"
     ],
     "adjectives_female": [
-      "fachée",
+      "fâchée",
       "affamée",
       "enragée",
       "furieuse",

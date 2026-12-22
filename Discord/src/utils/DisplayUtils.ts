@@ -8,7 +8,7 @@ import { Language } from "../../../Lib/src/Language";
 import { ItemWithDetails } from "../../../Lib/src/types/ItemWithDetails";
 import { Item } from "../../../Lib/src/types/Item";
 import {
-	SexTypeShort, StringConstants
+	Sex, SexTypeShort, StringConstants
 } from "../../../Lib/src/constants/StringConstants";
 import { OwnedPet } from "../../../Lib/src/types/OwnedPet";
 import { PetFood } from "../../../Lib/src/types/PetFood";
@@ -201,6 +201,21 @@ export class DisplayUtils {
 				context: sexStringContext
 			}
 		);
+	}
+
+	/**
+	 * Get the grammatical gender of the type name of a pet, which may differ from its sex ("une Tortue" for a male, "un Requin" for a female).
+	 * To use for the words that agree with the name: article, adjectives, pronouns
+	 * @param lng
+	 * @param typeId
+	 * @param sex
+	 */
+	static getPetNameGender(lng: Language, typeId: number, sex: SexTypeShort): Sex {
+		const nameGender = i18n.t(`models:petNameGenders.${typeId}`, {
+			lng,
+			context: sex === StringConstants.SEX.FEMALE.short ? StringConstants.SEX.FEMALE.long : StringConstants.SEX.MALE.long
+		});
+		return nameGender === StringConstants.SEX.FEMALE.long ? StringConstants.SEX.FEMALE : StringConstants.SEX.MALE;
 	}
 
 	/**

@@ -6,6 +6,7 @@ import { StringUtils } from "../../../utils/StringUtils";
 import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
 import { SmallEventFindPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventFindPetPacket";
 import { PetUtils } from "../../../utils/PetUtils";
+import { DisplayUtils } from "../../../utils/DisplayUtils";
 
 export default class FindPetSmallEventHandler {
 	@packetHandler(SmallEventFindPetPacket)
@@ -31,7 +32,7 @@ export default class FindPetSmallEventHandler {
 						`smallEvents:findPet.${translationKey}`,
 						lng,
 						{
-							context: packet.petSex,
+							context: DisplayUtils.getPetNameGender(lng, packet.petTypeID, packet.petSex).short,
 							pet: PetUtils.petToShortString(lng, undefined, packet.petTypeID, packet.petSex)
 						}
 					),
