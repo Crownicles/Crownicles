@@ -1069,7 +1069,7 @@
       "name_other": "Coups déloyaux"
     },
     "veilAwakening": {
-      "customMessage": "reçoit le voile que lui lance Brann : ses blessures disparaissent, et son adversaire ne sait plus où frapper.",
+      "customMessage": "reçoit le voile que lui lance Brann : ses blessures disparaissent, et son adversaire frappe bien moins fort.",
       "description": "Brann lance le voile à celui qui faiblit : ses blessures disparaissent aux yeux de son adversaire.",
       "name_one": "Réveil du voile",
       "name_other": "Réveils du voile"

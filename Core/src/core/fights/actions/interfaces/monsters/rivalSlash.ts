@@ -3,7 +3,6 @@ import {
 	attackInfo, FightActionController, statsInfo
 } from "../../FightActionController";
 import { FightAlterations } from "../../FightAlterations";
-import { isVeiled } from "../../VeiledFighter";
 import { FightActionFunc } from "../../../../../data/FightAction";
 import { simpleDamageFightAction } from "../../templates/SimpleDamageFightActionTemplate";
 import { RandomUtils } from "../../../../../../../Lib/src/utils/RandomUtils";
@@ -29,7 +28,7 @@ const use: FightActionFunc = (sender, receiver) => {
 			statsInfo: getStatsInfo(sender, receiver)
 		}
 	);
-	const canAlter = result.attackStatus !== FightActionStatus.MISSED && !isVeiled(receiver);
+	const canAlter = result.attackStatus !== FightActionStatus.MISSED && !receiver.isVeiled();
 	if (canAlter && RandomUtils.crowniclesRandom.bool(BLEEDING_PROBABILITY)) {
 		FightActionController.applyAlteration(result, {
 			selfTarget: false,

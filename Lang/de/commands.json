@@ -1209,7 +1209,7 @@
         "veilSettingLabel": "Branns Kristalle fassen lassen",
         "veilSettingDescription": "Der königliche Schmied erkennt Branns Arbeit. Er ist bereit, die Kristalle für **{{price, number}}** {emote:unitValues.money} zu fassen. Sie haben **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Fassen lassen",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} Der königliche Schmied fasst die Kristalle einen nach dem anderen an einer Silberkette und gibt sie Ihnen. Sie zahlen **{{price, number}}** {emote:unitValues.money}. Nun müssen Sie nur noch Brann wiederfinden.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Der königliche Schmied fasst die Kristalle einen nach dem anderen an einer Silberkette und gibt sie Ihnen. Sie zahlen **{{price, number}}** {emote:unitValues.money}. Nun müssen Sie sie nur noch Brann bringen.",
         "upgradeTitle": "{{pseudo}}Die Werkstatt des königlichen Schmieds",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Der königliche Schmied fordert Sie auf, die Ausrüstung zu bestimmen, die Sie auf Stufe 5 tragen sollen.\n\n{emote:unitValues.money} Sie haben **{{money, number}}** {emote:unitValues.money} - {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "Stufe {{currentLevel}} -> Stufe 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",

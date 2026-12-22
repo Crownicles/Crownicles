@@ -1209,7 +1209,7 @@
         "veilSettingLabel": "Have Brann's crystals set",
         "veilSettingDescription": "The royal blacksmith recognizes Brann's work. He agrees to set the crystals for **{{price, number}}** {emote:unitValues.money}. You have **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Have them set",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} The royal blacksmith sets the crystals one by one on a silver chain and gives it to you. You pay **{{price, number}}** {emote:unitValues.money}. All that is left is to find Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} The royal blacksmith sets the crystals one by one on a silver chain and gives it to you. You pay **{{price, number}}** {emote:unitValues.money}. All that is left is to take it back to Brann.",
         "upgradeTitle": "{{pseudo}}, the royal blacksmith's workshop",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} The royal blacksmith invites you to sign the equipment to wear to level 5.\n\n{emote:unitValues. oney} You have **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "level {{currentLevel}} -> level 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",

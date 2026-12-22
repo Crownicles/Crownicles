@@ -19,6 +19,7 @@ import {
 	FightActionResult, FightStatBuffed
 } from "../../../../../../Lib/src/types/FightActionResult";
 import { FightActionStatus } from "../../../../../../Lib/src/types/FightActionStatus";
+import { FightStatModifierOperation } from "../../../../../../Lib/src/types/FightStatModifierOperation";
 import { FightConstants } from "../../../../../../Lib/src/constants/FightConstants";
 import { VeilTalismanConstants } from "../../../../../../Lib/src/constants/VeilTalismanConstants";
 import { fightAlterationById } from "../../FightTestData";
@@ -72,7 +73,7 @@ describe("duel against Sorren", () => {
 				secondaryEffectRoll: 5, bool: true
 			});
 			expect([missed.attackStatus, player.alteration]).toEqual([FightActionStatus.MISSED, null]);
-			player.fightActionsHistory = [VEIL, action(PLAYER.SIMPLE_ATTACK)];
+			player.putOnVeil();
 			expect(use(blow, { bool: true }).damages).toBeGreaterThan(0);
 			expect(player.alteration).toBeNull();
 		});
@@ -97,8 +98,8 @@ describe("duel against Sorren", () => {
 				player.alteration = fightAlterationById(alteration);
 				expect(use(woundStrike).damages).toBe(healthy);
 			}
+			player.putOnVeil();
 			player.alteration = fightAlterationById(FightAlterations.BLEEDING);
-			player.fightActionsHistory = [VEIL];
 			expect(use(woundStrike)).toMatchObject({ damages: healthy });
 		});
 
@@ -136,53 +137,90 @@ describe("duel against Sorren", () => {
 			expect(use(woundStrike).damages! / damagesBefore).toBeCloseTo(0.6 / 1.3, 1);
 		});
 
-		/**
-		 * Player of the duel, with only what the veil depends on
-		 */
-		function veilOf(options: { receivesVeil: boolean; energy: number; history?: FightAction[] }): string | undefined {
-			const fighter = Object.assign(Object.create(PlayerFighter.prototype) as PlayerFighter, {
-				receivesVeil: options.receivesVeil,
-				fightActionsHistory: options.history ?? [],
-				stats: {
-					energy: options.energy, maxEnergy: 1000
-				}
-			});
-			return fighter.getOpeningAction()?.id;
-		}
-
-		it("is thrown once, to a player low on energy, in the duel only", () => {
-			const threshold = 1000 * VeilTalismanConstants.AWAKENING_ENERGY_RATIO;
-			expect(veilOf({ receivesVeil: true, energy: threshold - 1 })).toBe(VeilTalismanConstants.AWAKENING_ACTION_ID);
-			expect(veilOf({ receivesVeil: true, energy: threshold })).toBeUndefined();
-			expect(veilOf({ receivesVeil: false, energy: 1 })).toBeUndefined();
-			expect(veilOf({ receivesVeil: true, energy: 1, history: [VEIL] })).toBeUndefined();
+		it("keeps what the player gave itself to fight better, and clears the effects of what weakened it", () => {
+			for (const alteration of [FightAlterations.CONCENTRATED, FightAlterations.PROTECTED]) {
+				player = new TestFighter();
+				player.alteration = fightAlterationById(alteration);
+				player.putOnVeil();
+				expect(player.alteration?.id).toBe(alteration);
+			}
+			const weak = fightAlterationById(FightAlterations.WEAK);
+			player = new TestFighter();
+			player.alteration = weak;
+			for (const modify of ["applyAttackModifier", "applyDefenseModifier", "applySpeedModifier"] as const) {
+				player[modify]({
+					origin: weak, operation: FightStatModifierOperation.MULTIPLIER, value: 0.3
+				});
+			}
+			player.putOnVeil();
+			expect([player.alteration, player.getAttack(), player.getDefense(), player.getSpeed()]).toEqual([null, 100, 100, 100]);
 		});
 
-		it("comes before the bleeding of the player, who still chooses an action", async () => {
-			fixFightRandomness();
-			vi.spyOn(FightActionDataController, "getFightActionFunction").mockImplementation(id => id === VEIL.id
-				? veilAwakening
-				: () => ({
-					attackStatus: FightActionStatus.NORMAL, damages: 1
-				}));
-			const rival = new MonsterFighter(50, MonsterDataController.instance.getById(VeilTalismanConstants.RIVAL_MONSTER_ID)!);
-			player = Object.assign(new TestFighter({
-				speed: 100_000, energy: 300
-			}), { player: { rage: 0 } });
-			player.alteration = fightAlterationById(FightAlterations.BLEEDING);
-			vi.spyOn(player, "getOpeningAction").mockReturnValueOnce(VEIL).mockReturnValue(null);
-			const chooseAction = vi.spyOn(player, "chooseAction");
+		describe("in a fight", () => {
+			let fight: FightController;
+			let rival: MonsterFighter;
+			let veils: number;
 
-			await new FightController({
-				fighter1: player as never, fighter2: rival
-			}, {
-				overtimeBehavior: FightOvertimeBehavior.INCREASE_DAMAGE_PVE, context: {} as never, silentMode: true
-			}).startFight([]);
+			/**
+			 * Duel of a player deciding when the veil comes as the real one does
+			 */
+			async function startDuel(energy: number, receivesVeil = true): Promise<void> {
+				fixFightRandomness();
+				veils = 0;
+				vi.spyOn(FightActionDataController, "getFightActionFunction").mockImplementation(id => {
+					if (id === VEIL.id) {
+						veils++;
+						return veilAwakening;
+					}
+					return () => ({
+						attackStatus: FightActionStatus.NORMAL, damages: 10
+					});
+				});
+				rival = new MonsterFighter(50, MonsterDataController.instance.getById(VeilTalismanConstants.RIVAL_MONSTER_ID)!);
+				vi.spyOn(rival, "getRandomAvailableFightAction").mockReturnValue(action(MONSTER.WOUND_STRIKE));
+				player = Object.assign(new TestFighter({
+					speed: 100_000, energy
+				}), {
+					player: { rage: 0 }, receivesVeil, getOpeningAction: PlayerFighter.prototype.getOpeningAction
+				});
+				fight = new FightController({
+					fighter1: player as never, fighter2: rival
+				}, {
+					overtimeBehavior: FightOvertimeBehavior.INCREASE_DAMAGE_PVE, context: {} as never, silentMode: true
+				});
+				await fight.startFight([]);
+			}
 
-			expect([player.alteration, player.getEnergy()]).toEqual([null, 350]);
-			expect(player.fightActionsHistory.map(({ id }) => id)).toEqual([VEIL.id]);
-			expect(chooseAction).toHaveBeenCalledOnce();
-			expect(rival.fightActionsHistory).toEqual([]);
+			async function play(id: string): Promise<void> {
+				await fight.executeFightAction(action(id), true, []);
+			}
+
+			it("comes once, at the start of the first turn the player is low on energy", async () => {
+				const threshold = 1000 * VeilTalismanConstants.AWAKENING_ENERGY_RATIO;
+				await startDuel(threshold);
+				expect(veils).toBe(0);
+				await play(PLAYER.SIMPLE_ATTACK);
+				expect([veils, player.getEnergy()]).toEqual([1, threshold - 10 + 50]);
+				for (let turn = 0; turn < 8; turn++) {
+					await play(PLAYER.SIMPLE_ATTACK);
+				}
+				expect([veils, player.isVeiled()]).toEqual([1, true]);
+			});
+
+			it("never comes out of the duel", async () => {
+				await startDuel(100, false);
+				await play(PLAYER.SIMPLE_ATTACK);
+				expect(veils).toBe(0);
+			});
+
+			it("neither takes the turn of the player nor breaks a chain of two of its actions", async () => {
+				await startDuel(1000 * VeilTalismanConstants.AWAKENING_ENERGY_RATIO);
+				await play(PLAYER.RESTING);
+				expect(veils).toBe(1);
+				expect(player.getLastFightActionUsed()?.id).toBe(PLAYER.RESTING);
+				expect(fight.getPlayingFighter()).toBe(player);
+				expect(rival.fightActionsHistory).toHaveLength(1);
+			});
 		});
 	});
 });

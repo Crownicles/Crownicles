@@ -19,12 +19,12 @@ const OPPONENT_MULTIPLIERS = {
 } as const;
 
 /**
- * Brann throws the veil to the player during the duel: the alteration of the player vanishes, and the opponent is thrown
+ * Brann throws the veil to the player during the duel: the alteration weakening the player vanishes, and the opponent is thrown
  * off for the rest of the fight
  */
 const use: FightActionFunc = (sender, receiver, fightAction) => {
 	const result = customMessageActionResult();
-	sender.removeAlteration();
+	sender.putOnVeil();
 	FightActionController.applyBuff(result, {
 		selfTarget: true,
 		stat: FightStatBuffed.ENERGY,

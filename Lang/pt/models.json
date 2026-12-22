@@ -1157,7 +1157,7 @@
       "name_other": "Golpes desleais"
     },
     "veilAwakening": {
-      "customMessage": "recebe o véu que Brann lhe lança: as feridas desaparecem, e o adversário já não sabe onde atacar.",
+      "customMessage": "recebe o véu que Brann lhe lança: as feridas desaparecem, e o adversário ataca com muito menos força.",
       "description": "Brann lança o véu a quem fraqueja: as suas feridas desaparecem aos olhos do adversário.",
       "name_one": "Despertar do véu",
       "name_other": "Despertares do véu"

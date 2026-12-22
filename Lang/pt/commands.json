@@ -1209,7 +1209,7 @@
         "veilSettingLabel": "Mandar cravar os cristais de Brann",
         "veilSettingDescription": "O ferreiro real reconhece o trabalho de Brann. Aceita montar os cristais por **{{price, number}}** {emote:unitValues.money}. Tem **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Cravar",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} O ferreiro real monta os cristais um a um numa corrente de prata e entrega-lha. Paga **{{price, number}}** {emote:unitValues.money}. Só lhe falta reencontrar Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} O ferreiro real monta os cristais um a um numa corrente de prata e entrega-lha. Paga **{{price, number}}** {emote:unitValues.money}. Só lhe falta levá-la a Brann.",
         "upgradeTitle": "{{pseudo}}a oficina real do ferreiro",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} O ferreiro real convida-te a designar o equipamento a ser usado no nível 5.\n\n{emote:unitValues.money} Tens **{{money, number}}** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "nív. {{currentLevel}} -> nív. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",

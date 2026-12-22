@@ -1200,7 +1200,7 @@
         "veilSettingLabel": "Faire sertir les cristaux de Brann",
         "veilSettingDescription": "Le forgeron royal reconnaît le travail de Brann. Il accepte de monter les cristaux pour **{{price, number}}** {emote:unitValues.money}. Vous avez **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Faire sertir",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} Le forgeron royal monte les cristaux un par un sur une chaîne d'argent et vous la donne. Vous payez **{{price, number}}** {emote:unitValues.money}. Il ne vous reste plus qu'à retrouver Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Le forgeron royal monte les cristaux un par un sur une chaîne d'argent et vous la donne. Vous payez **{{price, number}}** {emote:unitValues.money}. Il ne vous reste plus qu'à la rapporter à Brann.",
         "upgradeTitle": "{{pseudo}}, atelier du forgeron royal",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Le forgeron royal vous invite à désigner l'équipement à porter au niveau 5.\n\n{emote:unitValues.money} Vous avez **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "niv. {{currentLevel}} -> niv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",

@@ -2903,7 +2903,7 @@
       "islandBosses": "Sentado na erva, Brann tece o véu diante dos seus olhos. Antes de continuar, quer saber se aguenta perante alguém mais forte. Pede-lhe que vença **chefes das ilhas**, todos diferentes.",
       "crystals": "Brann pede-lhe que conte cada um dos seus combates nas ilhas e sorri pela primeira vez. O véu está tecido, mas ainda não esconde nada. São precisas pedras e lágrimas elementares para enganar o olhar de um adversário.",
       "royalSetting": "Brann talha os cristais com uma pequena lima e devolve-lhos. Fica com o véu, mas não sabe montar estas pedras. O **ferreiro real**, no castelo, tratará disso por **{{price, number}}** {emote:unitValues.money}.",
-      "duel": "Brann espera por si à beira da estrada, com o véu na mão: está finalmente pronto. Ao lado dele, um homem observa-o de braços cruzados: é Sorren. Brann dar-lhe-á o véu se o vencer. Sorren aceita o duelo com uma condição: começará o combate com uma ferida aberta, como Brann no dia em que perdeu o título. Brann fica por perto: se o combate correr mal, não o deixará sozinho."
+      "duel": "Encontra Brann à beira da estrada: o véu está finalmente pronto, com os seus cristais. Ao lado dele, um homem observa-o de braços cruzados: é Sorren. Brann dar-lhe-á o véu se o vencer. Sorren aceita o duelo com uma condição: começará o combate com uma ferida aberta, como Brann no dia em que perdeu o título. Brann fica por perto, pronto a ajudá-lo se o combate correr mal."
     },
     "reminder": [
       "Brann caminha um pouco ao seu lado, a coxear, e pergunta-lhe em que ponto está. Continua a contar consigo.",
@@ -2920,7 +2920,7 @@
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, nível **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Resta-lhe **{{energy, number}} / {{energyMax, number}}** de energia.\n\nQuer enfrentá-lo agora?",
       "refused": "Prefere não combater agora. Brann não insiste e faz sinal a Sorren, que se afasta. O duelo ficará para outra altura.",
       "won": "Sorren larga a arma e recua. Olha para Brann e vai-se embora sem uma palavra. Brann confia-lhe o véu para sempre: ele já não precisa de se virar a cada ruído.\n\nRecebe o $t(models:talisman.veil)! A sua afeção já não conta quando um jogador o ataca.",
-      "lost": "Sorren guarda a arma e afasta-se. Brann ajuda-o a levantar-se: também ele perdeu este combate. Propor-lhe-á uma desforra quando tiver recuperado as forças."
+      "lost": "Sorren guarda a arma e afasta-se. Brann dobra o véu e ajuda-o a levantar-se: também ele perdeu este combate. Propor-lhe-á uma desforra quando tiver recuperado as forças."
     },
     "advice": [
       "Brann partilha a refeição consigo e olha para o véu que traz. Lembra-lhe que uma boa cama cura a maioria das afeções, mesmo os ferimentos mais graves.",

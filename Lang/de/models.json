@@ -1157,7 +1157,7 @@
       "name_other": "Unfaire Schläge"
     },
     "veilAwakening": {
-      "customMessage": "fängt den Schleier, den Brann wirft: Die Wunden verschwinden, und der Gegner weiß nicht mehr, wohin er schlagen soll.",
+      "customMessage": "fängt den Schleier, den Brann wirft: Die Wunden verschwinden, und der Gegner schlägt viel schwächer zu.",
       "description": "Brann wirft dem schwächer werdenden Kämpfer den Schleier zu: Seine Wunden verschwinden aus den Augen des Gegners.",
       "name_one": "Erwachen des Schleiers",
       "name_other": "Erwachen des Schleiers"
