@@ -13,7 +13,6 @@ import {
 import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
 import { Effect } from "../../../Lib/src/types/Effect";
 import { EventTraces } from "../../src/data/events/EventTraces";
-import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
 
