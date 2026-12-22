@@ -2888,17 +2888,20 @@
       "Sie treffen Brann wieder, der sich beim Gehen auf einen Stock stützt. Diesmal erzählt er seine Geschichte zu Ende. Er hatte sich kaum von einer schweren Verletzung erholt, als Sorren ihn herausforderte, und er verlor seinen Titel nach wenigen Hieben. Seitdem will er einen Schleier herstellen, der die Schwächen seines Trägers verbirgt. Ihm fehlen die Materialien und jemand, der an seiner Stelle gegen Sorren antritt."
     ],
     "levelTooLow_zero": [
-      "Brann beobachtet, wie Sie Ihre Waffe halten, und verzieht das Gesicht. Sie sind auf Stufe {{playerLevel}}, und vor **Stufe {{requiredLevel}}** vertraut er niemandem etwas an. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu ermutigen, sieht dann aber, dass Sie schon genug haben."
+      "Brann bittet Sie, ihm Ihre Deckung zu zeigen. Mit einem Stockhieb schlägt er Ihre Waffe beiseite, und Sie sitzen im Gras. Auf Stufe {{playerLevel}} würden Sie in der Arena nicht lange durchhalten. Er hilft Ihnen auf, aber vor **Stufe {{requiredLevel}}** vertraut er Ihnen nichts an. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben.",
+      "Brann hinkt um Sie herum, richtet Ihren Ellbogen und korrigiert die Stellung Ihrer Füße. Er tritt zurück, betrachtet das Ergebnis und verzieht das Gesicht. Auf Stufe {{playerLevel}} haben Sie noch viel zu lernen, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
     ],
     "levelTooLow_one": [
-      "Brann beobachtet, wie Sie Ihre Waffe halten, und verzieht das Gesicht. Sie sind auf Stufe {{playerLevel}}, und vor **Stufe {{requiredLevel}}** vertraut er niemandem etwas an. Um Sie zu ermutigen, gibt er Ihnen **{{count}}** {emote:unitValues.token}."
+      "Brann bittet Sie, ihm Ihre Deckung zu zeigen. Mit einem Stockhieb schlägt er Ihre Waffe beiseite, und Sie sitzen im Gras. Auf Stufe {{playerLevel}} würden Sie in der Arena nicht lange durchhalten. Er hilft Ihnen auf, aber vor **Stufe {{requiredLevel}}** vertraut er Ihnen nichts an. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand.",
+      "Brann hinkt um Sie herum, richtet Ihren Ellbogen und korrigiert die Stellung Ihrer Füße. Er tritt zurück, betrachtet das Ergebnis und verzieht das Gesicht. Auf Stufe {{playerLevel}} haben Sie noch viel zu lernen, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
     ],
     "levelTooLow_other": [
-      "Brann beobachtet, wie Sie Ihre Waffe halten, und verzieht das Gesicht. Sie sind auf Stufe {{playerLevel}}, und vor **Stufe {{requiredLevel}}** vertraut er niemandem etwas an. Um Sie zu ermutigen, gibt er Ihnen **{{count}}** {emote:unitValues.token}."
+      "Brann bittet Sie, ihm Ihre Deckung zu zeigen. Mit einem Stockhieb schlägt er Ihre Waffe beiseite, und Sie sitzen im Gras. Auf Stufe {{playerLevel}} würden Sie in der Arena nicht lange durchhalten. Er hilft Ihnen auf, aber vor **Stufe {{requiredLevel}}** vertraut er Ihnen nichts an. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand.",
+      "Brann hinkt um Sie herum, richtet Ihren Ellbogen und korrigiert die Stellung Ihrer Füße. Er tritt zurück, betrachtet das Ergebnis und verzieht das Gesicht. Auf Stufe {{playerLevel}} haben Sie noch viel zu lernen, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
     ],
     "steps": {
-      "arenaFights": "Brann will Ihnen gern zu dem Schleier verhelfen, aber er schützt nur diejenigen, die in der Arena kämpfen. Er bittet Sie, mit {command:fight} **Ranglistenkämpfe** zu beginnen. Ob Sie sie gewinnen, ist ihm egal, aber nur die nächsten zählen.",
-      "weakenedFights": "Brann hat Ihre Kämpfe verfolgt und nickt. Nun bittet er Sie, Ranglistenkämpfe **während eines Leidens** zu beginnen, ob verletzt, krank oder müde. Bevor Sie den Schleier tragen, müssen Sie wissen, wie es ist, geschwächt zu kämpfen.",
+      "arenaFights": "Brann bleibt mitten auf dem Weg stehen und schüttelt Ihnen die Hand: Er wird den Schleier für Sie anfertigen. Aber er gibt ihn nur jemandem, der in der Arena kämpft. Er bittet Sie, mit {command:fight} **Ranglistenkämpfe** zu beginnen. Ob Sie gewinnen, ist ihm gleich, aber nur die nächsten zählen.",
+      "weakenedFights": "Brann hat Ihre Kämpfe verfolgt und nickt. Er schlägt mit der Faust auf sein steifes Bein: Bevor Sie den Schleier tragen, müssen Sie wissen, wie es ist, geschwächt zu kämpfen. Er bittet Sie, Ranglistenkämpfe **während eines Leidens** zu beginnen, ob verletzt, krank oder müde.",
       "veilWeave": "Brann hört sich den Bericht Ihrer Kämpfe an und reibt sich das Bein: Er hat dasselbe erlebt. Er holt einen kleinen Holzrahmen aus seiner Tasche. Er kann den Schleier weben, sobald Sie ihm das Nötige bringen.",
       "islandBosses": "Im Gras sitzend webt Brann den Schleier vor Ihren Augen. Bevor er weitermacht, will er wissen, ob Sie gegen Stärkere bestehen. Er bittet Sie, **Inselbosse** zu besiegen, und zwar lauter verschiedene.",
       "crystals": "Brann lässt sich jeden Ihrer Kämpfe auf den Inseln erzählen und lächelt zum ersten Mal. Der Schleier ist gewebt, aber er verbirgt noch nichts. Es braucht Steine und Elementartränen, um den Blick eines Gegners zu täuschen.",
@@ -2906,21 +2909,26 @@
       "duel": "Sie finden Brann am Straßenrand: Der Schleier ist mit seinen Kristallen endlich fertig. Neben ihm beobachtet Sie ein Mann mit verschränkten Armen: Es ist Sorren. Brann gibt Ihnen den Schleier, wenn Sie ihn besiegen. Sorren nimmt das Duell unter einer Bedingung an: Sie beginnen den Kampf mit einer offenen Wunde, wie Brann an dem Tag, an dem er seinen Titel verlor."
     },
     "reminder": [
-      "Brann hinkt eine Weile neben Ihnen her und fragt, wie weit Sie sind. Er zählt weiterhin auf Sie.",
-      "Sie begegnen Brann, der einen Blick hinter sich wirft, bevor er Sie grüßt. Sie haben noch nicht erledigt, worum er Sie gebeten hat."
+      "Brann springt hinter einer Hecke hervor, das Schwert halb gezogen. Er erkennt Sie und steckt es sofort wieder ein, ein wenig verlegen. Er hinkt eine Weile neben Ihnen her und fragt, wie weit Sie sind.",
+      "Sie finden Brann auf einem umgestürzten Baumstamm, wo er sich das Bein reibt. Er macht Ihnen neben sich Platz und hört sich an, was Sie unterwegs erlebt haben. Sie sind noch nicht fertig, aber er drängt Sie nicht: Er wartet seit Jahren auf diesen Schleier.",
+      "Vor Ihnen hinkt jemand den Weg entlang. Sie holen ihn mühelos ein: Es ist Brann, der zusammenzuckt und dann über sich selbst lacht. Bevor er Sie weiterziehen lässt, erinnert er Sie daran, was er von Ihnen erwartet."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
     "duelFear": [
-      "Brann will mit Ihnen über das Duell sprechen, aber Sie zucken beim kleinsten Geräusch zusammen. Er legt Ihnen die Hand auf die Schulter: Sorren wird warten, bis Sie sich beruhigt haben."
+      "Auf einer Steinbrücke winkt Brann Sie heran: Sorren wartet schon auf der anderen Seite. Ein Vogel fliegt auf, und Sie werfen sich hinter der Brüstung flach auf den Bauch. Brann hilft Ihnen auf und klopft Ihnen den Staub vom Mantel. Dann geht er über die Brücke und bittet Sorren, an einem anderen Tag wiederzukommen, wenn Ihre Hände nicht mehr zittern.",
+      "Sie finden Brann an einem Feuer, einen Topf auf der Glut. Er reicht Ihnen eine Schale Suppe, aber Sie zittern so stark, dass Sie die Hälfte verschütten. Er lacht Sie nicht aus: Auch er zuckt noch beim kleinsten Geräusch zusammen. Er spricht nicht vom Duell und schenkt Ihnen nach, bis die Angst nachlässt.",
+      "Hinter Ihnen knackt ein Ast, und Sie klettern auf den nächsten Baum. Unten schaut Brann zu Ihnen hoch, einen zerbrochenen Zweig unter dem Stiefel: Er wollte Sie zum Duell abholen. Seufzend setzt er sich an den Stamm. Noch niemand hat Sorren von einem Ast aus besiegt, also wartet er, bis Ihre Angst vorbei ist."
     ],
     "duelExhausted": [
-      "Brann sieht Ihnen beim Gehen zu und findet Sie zu müde, um gegen Sorren anzutreten. Er wird Ihnen das Duell anbieten, wenn Sie mindestens **{{energyPercent}} %** Ihrer Energie haben."
+      "Brann wirft Ihnen einen Stock zu und schlägt vor, vor dem Kampf gegen Sorren ein paar Hiebe zu wechseln. Beim dritten gleitet Ihnen Ihrer aus den Händen und landet im Graben. Brann hinkt hinüber, hebt ihn auf und schüttelt den Kopf. Er holt seinen Rivalen erst, wenn Sie mindestens **{{energyPercent}} %** Ihrer Energie wiederhaben.",
+      "Brann gesellt sich am Wegrand zu Ihnen und beginnt, vom Duell zu erzählen. Sie schließen kurz die Augen, um besser zuzuhören. Als Sie sie wieder öffnen, liegt seine Decke auf Ihren Schultern, und er packt leise seine Sachen. Das Duell wartet, bis Sie mindestens **{{energyPercent}} %** Ihrer Energie haben.",
+      "Brann führt Sie zu Sorren. Trotz seines steifen Beins hängt er Sie schon an der ersten Steigung ab und muss umkehren. Er findet Sie außer Atem an einen Felsen gelehnt und geht mit Ihnen zurück. Diesen Weg nehmen Sie wieder, wenn Sie mindestens **{{energyPercent}} %** Ihrer Energie haben."
     ],
     "duel": {
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, Stufe **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Sie haben noch **{{energy, number}} / {{energyMax, number}}** Energie.\n\nMöchten Sie jetzt gegen ihn antreten?",
-      "refused": "Sie möchten jetzt lieber nicht kämpfen. Brann besteht nicht darauf und gibt Sorren ein Zeichen, der davongeht. Das Duell findet ein andermal statt.",
+      "refused": "Sie schütteln den Kopf: Diesmal nicht. Sorren hebt seinen Mantel auf und geht pfeifend davon. Brann begleitet Sie bis zur nächsten Biegung und macht Ihnen keinen Vorwurf. Er holt ihn wieder her, wenn Sie bereit sind.",
       "won": "Sorren lässt seine Waffe fallen und weicht zurück. Er sieht Brann an und geht dann wortlos fort. Brann überlässt Ihnen den Schleier: Er selbst muss sich nicht mehr bei jedem Geräusch umdrehen.\n\nSie erhalten den $t(models:talisman.veil)! Wenn ein Spieler Sie angreift, zählt das Leiden, das Sie aus dem Abenteuer mitbringen, nicht mehr. Der Talisman schützt Sie nicht vor Zuständen, die Sie während des Kampfes erleiden.",
-      "lost": "Sorren steckt seine Waffe weg und geht. Brann faltet den Schleier zusammen und hilft Ihnen auf: Auch er hat diesen Kampf verloren. Er wird Ihnen eine Revanche anbieten, sobald Sie wieder zu Kräften gekommen sind."
+      "lost": "Sie sinken auf ein Knie, und Sorren steckt seine Waffe schon weg. Er geht, ohne sich umzudrehen. Brann setzt sich mit ausgestrecktem Bein neben Sie: Er kennt diese Niederlage gut. Er faltet den Schleier zusammen, hilft Ihnen auf und verspricht Ihnen eine Revanche, sobald Sie wieder zu Kräften gekommen sind."
     },
     "advice": [
       "Brann teilt seine Mahlzeit mit Ihnen und betrachtet den Schleier, den Sie tragen. Er erinnert Sie daran, dass ein gutes Bett die meisten Leiden heilt, selbst die schwersten Verletzungen.",

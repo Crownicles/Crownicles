@@ -2888,17 +2888,20 @@
       "Vuelves a encontrar a Brann, que camina apoyado en un bastón. Esta vez termina su historia. Apenas se recuperaba de una herida grave cuando Sorren lo desafió, y perdió su título en unos pocos golpes. Desde entonces quiere fabricar un velo que oculte las debilidades de quien lo lleva. Le faltan los materiales, y alguien que se enfrente a Sorren en su lugar."
     ],
     "levelTooLow_zero": [
-      "Brann observa cómo sujetas el arma y tuerce el gesto. Eres de nivel {{playerLevel}}, y él no confía nada a nadie antes del **nivel {{requiredLevel}}**. Busca unas fichas de viaje en el bolsillo para animarte, y entonces ve que ya tienes suficientes."
+      "Brann te pide que le enseñes tu guardia. De un bastonazo aparta tu arma, y acabas en el suelo, sobre la hierba. Con nivel {{playerLevel}}, no durarías mucho en la arena. Te ayuda a levantarte, pero no te confiará nada antes del **nivel {{requiredLevel}}**. Busca unas fichas de viaje en el bolsillo para consolarte, y entonces ve que ya tienes suficientes.",
+      "Brann da vueltas a tu alrededor, cojeando, te endereza el codo y corrige la posición de tus pies. Retrocede para ver el resultado y tuerce el gesto. Con nivel {{playerLevel}}, aún te queda mucho por aprender, y te espera en el **nivel {{requiredLevel}}**. Busca unas fichas de viaje en el bolsillo para consolarte, y entonces ve que ya tienes suficientes."
     ],
     "levelTooLow_one": [
-      "Brann observa cómo sujetas el arma y tuerce el gesto. Eres de nivel {{playerLevel}}, y él no confía nada a nadie antes del **nivel {{requiredLevel}}**. Para animarte, te da **{{count}}** {emote:unitValues.token}."
+      "Brann te pide que le enseñes tu guardia. De un bastonazo aparta tu arma, y acabas en el suelo, sobre la hierba. Con nivel {{playerLevel}}, no durarías mucho en la arena. Te ayuda a levantarte, pero no te confiará nada antes del **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano.",
+      "Brann da vueltas a tu alrededor, cojeando, te endereza el codo y corrige la posición de tus pies. Retrocede para ver el resultado y tuerce el gesto. Con nivel {{playerLevel}}, aún te queda mucho por aprender, y te espera en el **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano."
     ],
     "levelTooLow_other": [
-      "Brann observa cómo sujetas el arma y tuerce el gesto. Eres de nivel {{playerLevel}}, y él no confía nada a nadie antes del **nivel {{requiredLevel}}**. Para animarte, te da **{{count}}** {emote:unitValues.token}."
+      "Brann te pide que le enseñes tu guardia. De un bastonazo aparta tu arma, y acabas en el suelo, sobre la hierba. Con nivel {{playerLevel}}, no durarías mucho en la arena. Te ayuda a levantarte, pero no te confiará nada antes del **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano.",
+      "Brann da vueltas a tu alrededor, cojeando, te endereza el codo y corrige la posición de tus pies. Retrocede para ver el resultado y tuerce el gesto. Con nivel {{playerLevel}}, aún te queda mucho por aprender, y te espera en el **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano."
     ],
     "steps": {
-      "arenaFights": "Brann acepta ayudarte a conseguir el velo, pero solo protege a quienes combaten en la arena. Te pide que inicies **combates clasificatorios** con {command:fight}. Poco le importa que los ganes, pero solo cuentan los próximos.",
-      "weakenedFights": "Brann ha seguido tus combates y asiente. Ahora te pide que inicies combates clasificatorios **durante una afección**, con heridas, enfermedad o cansancio. Antes de llevar el velo, debes saber lo que es combatir en malas condiciones.",
+      "arenaFights": "Brann se detiene en medio del camino y te estrecha la mano: hará el velo para ti. Pero solo se lo dará a alguien que combata en la arena. Te pide que inicies **combates clasificatorios** con {command:fight}. Poco le importa que los ganes, pero solo cuentan los próximos.",
+      "weakenedFights": "Brann ha seguido tus combates y asiente. Se golpea la pierna rígida con el puño: antes de llevar el velo, debes saber lo que es combatir sin estar en plena forma. Te pide que inicies combates clasificatorios **durante una afección**, ya sea por herida, enfermedad o cansancio.",
       "veilWeave": "Brann escucha el relato de tus combates y se frota la pierna: él pasó por lo mismo. Saca de su bolsa un pequeño marco de madera. Podrá tejer el velo en cuanto le traigas lo necesario.",
       "islandBosses": "Sentado en la hierba, Brann teje el velo ante tus ojos. Antes de seguir, quiere saber si aguantas frente a alguien más fuerte que tú. Te pide que venzas a **jefes de las islas**, todos distintos.",
       "crystals": "Brann te hace contar cada uno de tus combates en las islas y sonríe por primera vez. El velo está tejido, pero todavía no oculta nada. Hacen falta piedras y lágrimas elementales para engañar la mirada de un adversario.",
@@ -2906,21 +2909,26 @@
       "duel": "Encuentras a Brann al borde del camino: el velo por fin está listo, con sus cristales. A su lado, un hombre te observa con los brazos cruzados: es Sorren. Brann te dará el velo si lo vences. Sorren acepta el duelo con una condición: empezarás el combate con una herida abierta, como Brann el día en que perdió su título."
     },
     "reminder": [
-      "Brann camina un rato a tu lado, cojeando, y te pregunta cómo vas. Sigue contando contigo.",
-      "Te cruzas con Brann, que mira hacia atrás antes de saludarte. Todavía no has terminado lo que te pidió."
+      "Brann surge de detrás de un seto, con la espada a medio desenvainar. Te reconoce y la guarda enseguida, algo avergonzado. Camina un rato a tu lado, cojeando, y te pregunta cómo vas.",
+      "Encuentras a Brann sentado en un tronco caído, frotándose la pierna. Te hace sitio a su lado y escucha el relato de tu viaje. Todavía no has terminado, pero no te mete prisa: lleva años esperando este velo.",
+      "Alguien cojea delante de ti por el camino. Lo alcanzas sin esfuerzo: es Brann, que se sobresalta y luego se ríe de sí mismo. Antes de dejarte marchar, te recuerda lo que espera de ti."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
     "duelFear": [
-      "Brann quiere hablarte del duelo, pero te sobresaltas al menor ruido. Te pone la mano en el hombro: Sorren esperará a que recuperes la calma."
+      "En un puente de piedra, Brann te hace señas para que te acerques: Sorren ya espera al otro lado. Un pájaro echa a volar, y te tiras boca abajo detrás del pretil. Brann te ayuda a levantarte y te sacude el abrigo. Después cruza el puente para pedirle a Sorren que vuelva otro día, cuando ya no te tiemblen las manos.",
+      "Encuentras a Brann junto a un fuego, con una olla sobre las brasas. Te tiende un cuenco de sopa, pero tiemblas tanto que derramas la mitad. No se burla: él también se sobresalta todavía al menor ruido. No habla del duelo y te sirve más mientras se te pasa el miedo.",
+      "Una rama cruje a tu espalda, y trepas al primer árbol que ves. Abajo, Brann levanta la cabeza hacia ti, con una ramita rota bajo la bota: venía a buscarte para el duelo. Se sienta al pie del tronco con un suspiro. Nadie ha vencido nunca a Sorren desde lo alto de una rama, así que esperará a que se te pase el miedo."
     ],
     "duelExhausted": [
-      "Brann te mira caminar y ve demasiado cansancio en ti para enfrentarte a Sorren. Te propondrá el duelo cuando tengas al menos el **{{energyPercent}} %** de tu energía."
+      "Brann te lanza un palo y te propone intercambiar unos golpes antes de enfrentarte a Sorren. Al tercero, el tuyo se te escapa de las manos y acaba en la cuneta. Va a recogerlo cojeando y niega con la cabeza. Solo irá a buscar a su rival cuando hayas recuperado al menos el **{{energyPercent}} %** de tu energía.",
+      "Brann se reúne contigo al borde del camino y empieza a hablarte del duelo. Cierras los ojos un instante para escucharlo mejor. Cuando los abres, te ha puesto su manta sobre los hombros y recoge sus cosas sin hacer ruido. El duelo esperará a que tengas al menos el **{{energyPercent}} %** de tu energía.",
+      "Brann te lleva hasta Sorren. Pese a su pierna rígida, te deja atrás en la primera cuesta y tiene que volver sobre sus pasos. Te encuentra contra una roca, sin aliento, y te hace dar media vuelta. Retomarás este camino con al menos el **{{energyPercent}} %** de tu energía."
     ],
     "duel": {
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, nivel **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Te queda **{{energy, number}} / {{energyMax, number}}** de energía.\n\n¿Quieres enfrentarte a él ahora?",
-      "refused": "Prefieres no combatir ahora. Brann no insiste y hace una señal a Sorren, que se aleja. El duelo será en otra ocasión.",
+      "refused": "Niegas con la cabeza: esta vez no. Sorren recoge su abrigo y se marcha silbando. Brann te acompaña hasta la siguiente curva sin reprocharte nada. Lo hará volver cuando quieras combatir.",
       "won": "Sorren suelta su arma y retrocede. Mira a Brann y se va sin decir una palabra. Brann te confía el velo: él ya no necesita darse la vuelta a cada ruido.\n\n¡Recibes el $t(models:talisman.veil)! Cuando un jugador te ataca, la afección que traes de la aventura ya no cuenta. El talismán no te protege de las alteraciones que recibes durante el combate.",
-      "lost": "Sorren guarda su arma y se aleja. Brann dobla el velo y te ayuda a levantarte: él también perdió ese combate. Te propondrá la revancha cuando hayas recuperado las fuerzas."
+      "lost": "Hincas una rodilla en el suelo, y Sorren ya está guardando su arma. Se aleja sin mirar atrás. Brann se sienta a tu lado, con la pierna estirada: conoce bien esta derrota. Dobla el velo, te ayuda a levantarte y te promete la revancha cuando hayas recuperado las fuerzas."
     },
     "advice": [
       "Brann comparte su comida contigo y mira el velo que llevas. Te recuerda que una buena cama cura la mayoría de las afecciones, incluso las heridas más graves.",
