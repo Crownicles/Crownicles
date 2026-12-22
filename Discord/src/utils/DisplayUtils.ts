@@ -228,7 +228,15 @@ export class DisplayUtils {
 	 * @param lng
 	 */
 	static getOwnedPetInlineDisplay(ownedPet: OwnedPet, lng: Language): string {
-		return `${DisplayUtils.getPetIcon(ownedPet.typeId, ownedPet.sex)} ${DisplayUtils.getPetNicknameOrTypeName(ownedPet.nickname, ownedPet.typeId, ownedPet.sex, lng)}`;
+		const name = DisplayUtils.getPetNicknameOrTypeName(ownedPet.nickname, ownedPet.typeId, ownedPet.sex, lng);
+		return `${DisplayUtils.getPetIcon(ownedPet.typeId, ownedPet.sex)} ${name}${DisplayUtils.getIridescentMark(ownedPet.iridescent)}`;
+	}
+
+	/**
+	 * Mark following a pet which kept the colors of an aurora
+	 */
+	static getIridescentMark(iridescent: boolean | undefined): string {
+		return iridescent ? ` ${CrowniclesIcons.other.iridescentPet}` : "";
 	}
 
 	/**
@@ -289,7 +297,7 @@ export class DisplayUtils {
 		return i18n.t("commands:pet.petField", {
 			lng,
 			emote: DisplayUtils.getPetIcon(ownedPet.typeId, ownedPet.sex),
-			typeName: DisplayUtils.getPetTypeName(lng, ownedPet.typeId, ownedPet.sex),
+			typeName: DisplayUtils.getPetTypeName(lng, ownedPet.typeId, ownedPet.sex) + DisplayUtils.getIridescentMark(ownedPet.iridescent),
 			nickname: DisplayUtils.getPetDisplayNickname(lng, ownedPet.nickname),
 			rarity: DisplayUtils.getPetRarityDisplay(ownedPet.rarity, lng),
 			sex: i18n.t("commands:pet.sexDisplay", {

@@ -630,6 +630,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 88 | Branche de noyer |
 | 89 | Bougie blanche |
 | 90 | Zinc |
+| 91 | Fer météorique |
 
 ## Plantes et graines (/test giveplant <id>, /test giveseed <id>)
 
@@ -815,11 +816,11 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | kingsMoneyValue | Obtenir moins de 6500 dans l'argent du roi |
 | longExpedition | Réussir une expédition d'au moins X |
 | maxTokensReached | Atteindre le maximum de jetons X fois |
-| meetAllOracles | Rencontrer les deux oracles |
+| meetAllOracles | Rencontrer l'Oracle et l'astronome |
 | meetDifferentPlayers | Rencontrer X joueurs différents |
 | meetGruffo | Rencontrer Gruffo |
 | meetHermit | Rencontrer un ermite |
-| meetOracle | Rencontrer un oracle |
+| meetOracle | Rencontrer l'Oracle ou l'astronome |
 | meetSirRowan | Recevoir X conseils de combat de Sir Rowan |
 | meetTalvar | Rencontrer Talvar |
 | meetVelanna | Rencontrer Velanna |
@@ -958,4 +959,4 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 
 ## Mini-événements (/test smallEvent <nom>)
 
-`advanceTime`, `altar`, `badPet`, `bigBad`, `boatAdvice`, `bonusGuildPVEIsland`, `botFacts`, `cart`, `class`, `doNothing`, `dwarfPetFan`, `epicItemShop`, `expeditionAdvice`, `farmer`, `fightPet`, `findItem`, `findMaterial`, `findMaterialOnIsland`, `findMission`, `findPet`, `findPotion`, `gardener`, `goToPVEIsland`, `gobletsGame`, `haunted`, `infoFight`, `interactOtherPlayers`, `leagueReward`, `limoges`, `lottery`, `outcomeTimeGain`, `pet`, `petDropToken`, `petFood`, `shop`, `smallBad`, `space`, `staffMember`, `ultimateFoodMerchant`, `winEnergy`, `winEnergyOnIsland`, `winGuildXP`, `winHealth`, `winPersonalXP`, `witch`
+`advanceTime`, `altar`, `badPet`, `bigBad`, `boatAdvice`, `bonusGuildPVEIsland`, `botFacts`, `cart`, `class`, `crater`, `doNothing`, `dwarfPetFan`, `epicItemShop`, `expeditionAdvice`, `farmer`, `fightPet`, `findItem`, `findMaterial`, `findMaterialOnIsland`, `findMission`, `findPet`, `findPotion`, `gardener`, `goToPVEIsland`, `gobletsGame`, `haunted`, `infoFight`, `interactOtherPlayers`, `leagueReward`, `limoges`, `lottery`, `outcomeTimeGain`, `pet`, `petDropToken`, `petFood`, `shop`, `smallBad`, `space`, `staffMember`, `ultimateFoodMerchant`, `winEnergy`, `winEnergyOnIsland`, `winGuildXP`, `winHealth`, `winPersonalXP`, `witch`

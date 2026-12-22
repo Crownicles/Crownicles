@@ -5,7 +5,8 @@ export const QUEST_IDS = {
 	EXPEDITION_TALISMANS: "expeditionTalismans",
 	SEEDS: "seeds",
 	SEALED_LETTER: "sealedLetter",
-	COOKING_RECIPES: "cookingRecipes"
+	COOKING_RECIPES: "cookingRecipes",
+	SKY_NOTEBOOK: "skyNotebook"
 } as const;
 
 export type QuestId = typeof QUEST_IDS[keyof typeof QUEST_IDS];
@@ -94,6 +95,16 @@ export abstract class QuestConstants {
 			"joinGuild",
 			"fightIslandMonster",
 			"meetGuide"
+		],
+		[QUEST_IDS.SKY_NOTEBOOK]: [
+			"meetAstronomer",
+			"observeAsteroid",
+			"observeHazardous",
+			"observeFullMoon",
+			"collectFireball",
+			"observeAurora",
+			"observeGrazer",
+			"observeEclipse"
 		]
 	} as const satisfies Record<StepQuestId, readonly string[]>;
 
@@ -113,6 +124,39 @@ export abstract class QuestConstants {
 		ROWAN_EVENT_ID: 95,
 		GUIDE_EVENT_ID: 96,
 		LESSONS: 3
+	} as const;
+
+	/**
+	 * The sky notebook follows the observations of the sky, from the most common to the rarest. An observation made ahead of
+	 * its step is kept and counts once the previous ones are done. Completing each step gives a small reward, the last one a badge
+	 */
+	static readonly SKY_NOTEBOOK = {
+		STEP_REWARDS: {
+			meetAstronomer: {
+				money: 50, experience: 50
+			},
+			observeAsteroid: {
+				money: 100, experience: 100
+			},
+			observeHazardous: {
+				money: 150, experience: 120
+			},
+			observeFullMoon: {
+				money: 150, experience: 120
+			},
+			collectFireball: {
+				money: 200, experience: 150
+			},
+			observeAurora: {
+				money: 250, experience: 200
+			},
+			observeGrazer: {
+				money: 300, experience: 250
+			},
+			observeEclipse: {
+				money: 600, experience: 500
+			}
+		}
 	} as const;
 
 	/**

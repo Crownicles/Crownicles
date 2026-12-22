@@ -80,5 +80,6 @@
     "invalidCode": "{emote:collectors.refuse} O código de eliminação é inválido ou expirou. Contacte o suporte para obter um novo código.",
     "userNotFound": "{emote:collectors.refuse} Nenhuma conta está associada ao seu nome de utilizador Discord.",
     "rateLimited": "{emote:collectors.refuse} Demasiadas tentativas incorrectas. Tente novamente dentro de 15 minutos."
-  }
+  },
+  "blessingAnnouncementSky": "{emote:smallEvents.altar} **Bênção activada: {{blessingName}} !**\n\nUm astro que passou muito perto da Terra fez vibrar as Pedras do Eco, e o fundo transbordou: uma bênção estende-se sobre todos os aventureiros!\n\n{emote:blessingCommand.active} **Efeito:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Duração:** {{durationHours}} horas"
 }

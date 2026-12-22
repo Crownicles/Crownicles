@@ -44,6 +44,10 @@ import {
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
+import { SkyEvents } from "../database/game/models/SkyEvent";
+import {
+	SKY_EVENT_TYPES, SkyConstants
+} from "../../../../Lib/src/constants/SkyConstants";
 
 type AltarMissionId = "contributeToBlessing";
 
@@ -110,7 +114,7 @@ function calculateSmartContributionAmount(player: Player, blessingManager: Bless
  * Calculate the contribution amounts for a given player, capped at the remaining pool amount.
  * Filters out non-positive values, deduplicates, and sorts ascending.
  */
-function getContributionAmounts(player: Player, remainingPool: number, blessingManager: BlessingManager): number[] {
+function getContributionAmounts(player: Player, remainingMoney: number, blessingManager: BlessingManager): number[] {
 	const smartAmount = calculateSmartContributionAmount(player, blessingManager);
 
 	const cappedAmounts = [
@@ -118,9 +122,17 @@ function getContributionAmounts(player: Player, remainingPool: number, blessingM
 		Math.max(1, Math.floor(player.money * BlessingConstants.MONEY_PERCENTAGE_CONTRIBUTION)),
 		Math.max(1, player.level * BlessingConstants.LEVEL_MULTIPLIER_CONTRIBUTION),
 		smartAmount
-	].map(amount => Math.min(amount, remainingPool));
+	].map(amount => Math.min(amount, remainingMoney));
 
 	return Array.from(new Set(cappedAmounts.filter(amount => amount > 0))).sort((a, b) => a - b);
+}
+
+/**
+ * Times an offering weighs in the pool: more while a grazer makes the Echo Stones vibrate
+ */
+async function getOfferingWeight(): Promise<number> {
+	const grazers = await SkyEvents.getActive([SKY_EVENT_TYPES.GRAZER], new Date());
+	return grazers.length > 0 ? SkyConstants.GRAZER.OFFERING_MULTIPLIER : 1;
 }
 
 interface AltarBonusResult {
@@ -210,6 +222,7 @@ async function runAltarEndCallbackUnderLock(
 ): Promise<void> {
 	const reaction = collector.getFirstReaction();
 	const blessingManager = BlessingManager.getInstance();
+	const offeringWeight = await getOfferingWeight();
 
 	if (!reaction || reaction.reaction.type !== ReactionCollectorAltarContributeReaction.name) {
 		// Player refused or timeout
@@ -239,7 +252,7 @@ async function runAltarEndCallbackUnderLock(
 	});
 
 	// Contribute to pool
-	const blessingTriggered = await blessingManager.contribute(chosenAmount, player.keycloakId);
+	const blessingTriggered = await blessingManager.contribute(chosenAmount, player.keycloakId, offeringWeight);
 
 	const {
 		bonusGems, bonusItemGiven
@@ -254,7 +267,8 @@ async function runAltarEndCallbackUnderLock(
 		poolThreshold: blessingManager.getPoolThreshold(),
 		bonusGems,
 		bonusItemGiven,
-		badgeAwarded
+		badgeAwarded,
+		...offeringWeight > 1 ? { stonesVibrating: true } : {}
 	}));
 
 	BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.ALTAR_SMALL_EVENT);
@@ -319,13 +333,19 @@ export const smallEventFuncs: SmallEventFuncs = {
 		}
 
 		const blessingManager = BlessingManager.getInstance();
-		const remainingPool = blessingManager.getPoolThreshold() - blessingManager.getPoolAmount();
-		const contributionAmounts = getContributionAmounts(player, remainingPool, blessingManager);
+
+		// While the Echo Stones vibrate, less money is needed to fill the pool
+		const offeringWeight = await getOfferingWeight();
+		const remainingMoney = Math.ceil((blessingManager.getPoolThreshold() - blessingManager.getPoolAmount()) / offeringWeight);
+		const contributionAmounts = getContributionAmounts(player, remainingMoney, blessingManager);
 
 		const collector = new ReactionCollectorAltar(
 			contributionAmounts,
-			blessingManager.getPoolAmount(),
-			blessingManager.getPoolThreshold()
+			{
+				amount: blessingManager.getPoolAmount(),
+				threshold: blessingManager.getPoolThreshold()
+			},
+			offeringWeight > 1
 		);
 
 		const packet = new ReactionCollectorInstance(

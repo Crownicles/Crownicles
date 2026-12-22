@@ -30,7 +30,13 @@ type SequelizePoolStats = {
 // Sequelize 6 does not type `connectionManager.pool`, which only exists at runtime.
 type ConnectionManagerWithPool = Sequelize["connectionManager"] & { pool?: SequelizePoolStats };
 
-export const EXTERNAL_APIS = { NEO_WS: "neows" } as const;
+export const EXTERNAL_APIS = {
+	NEO_WS: "neows",
+	CAD: "cad",
+	FIREBALL: "fireball",
+	NOAA_KP: "noaa_kp",
+	DONKI: "donki"
+} as const;
 
 export type ExternalApiName = typeof EXTERNAL_APIS[keyof typeof EXTERNAL_APIS];
 
@@ -126,6 +132,12 @@ export abstract class CrowniclesCoreMetrics {
 		registers: [crowniclesMetricsRegistry]
 	});
 
+	private static skyCalendarDaysAhead = new client.Gauge({
+		name: "crownicles_sky_calendar_days_ahead",
+		help: "Days of asteroids the sky calendar holds ahead: below 2, the sources are failing",
+		registers: [crowniclesMetricsRegistry]
+	});
+
 	private static externalApiCallsCount = new client.Counter({
 		name: "crownicles_external_api_calls_count",
 		help: "Count of calls made to external APIs",
@@ -176,6 +188,10 @@ export abstract class CrowniclesCoreMetrics {
 	static observeLoopRun(loop: PeriodicLoopName): void {
 		this.loopLastRunTimestamp.labels(loop)
 			.set(Math.floor(millisecondsToSeconds(asMilliseconds(Date.now()))));
+	}
+
+	static setSkyCalendarDaysAhead(days: number): void {
+		CrowniclesCoreMetrics.skyCalendarDaysAhead.set(days);
 	}
 
 	static incrementExternalApiCall(api: ExternalApiName): void {

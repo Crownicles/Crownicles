@@ -5,6 +5,9 @@ import {
 export abstract class DiscordConstants {
 	static readonly MAX_MESSAGE_COMPONENTS = 40;
 
+	/** Time the astronomer spends watching the sky before telling what they see */
+	static readonly ASTRONOMER_SEARCH_DELAY_MS = 5000;
+
 	static MAX_BUTTONS_PER_ROW = 5;
 
 	static MAX_BUTTON_LABEL_LENGTH = 80;

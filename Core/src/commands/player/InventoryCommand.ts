@@ -34,6 +34,7 @@ import { isPlantInventoryLinkedToHome } from "../../core/utils/PlantDeliveryUtil
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { splitInventorySlots } from "../../core/utils/ItemSlotUtils";
 import PlayerCookingRecipe from "../../core/database/game/models/PlayerCookingRecipe";
+import { PlayerSpecialItems } from "../../core/database/game/models/PlayerSpecialItem";
 
 function buildMainItemBackups(
 	items: InventorySlot[],
@@ -144,6 +145,7 @@ async function buildInventoryData(toCheckPlayer: Player): Promise<CommandInvento
 		hasTalisman: talismans.hasTalisman,
 		hasCloneTalisman: talismans.hasCloneTalisman,
 		hasRemoteHarvestTalisman: talismans.hasRemoteHarvestTalisman,
+		specialItems: await PlayerSpecialItems.getOfPlayer(toCheckPlayer.id),
 		data: {
 			weapon: (weapon.getItem() as MainItem).getDisplayPacket(weapon.itemLevel, weapon.itemEnchantmentId ?? undefined, maxStatsValues),
 			armor: (armor.getItem() as MainItem).getDisplayPacket(armor.itemLevel, armor.itemEnchantmentId ?? undefined, maxStatsValues),

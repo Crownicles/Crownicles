@@ -183,13 +183,16 @@ export class BlessingManager {
 
 	/**
 	 * Contribute money to the pool. Returns true if the pool was filled and a blessing triggered.
+	 * @param amount - Money the player gave
+	 * @param playerKeycloakId
+	 * @param weight - Times the money weighs in the pool, while a grazer makes the Echo Stones vibrate
 	 */
-	async contribute(amount: number, playerKeycloakId: string): Promise<boolean> {
+	async contribute(amount: number, playerKeycloakId: string, weight = 1): Promise<boolean> {
 		if (!this.cachedBlessing) {
 			return false;
 		}
 
-		this.cachedBlessing.poolAmount += amount;
+		this.cachedBlessing.poolAmount += amount * weight;
 
 		// Track contribution
 		this.contributionsTracker.set(
@@ -207,6 +210,26 @@ export class BlessingManager {
 		if (this.cachedBlessing.poolAmount >= this.cachedBlessing.poolThreshold) {
 			// Pool filled! Trigger blessing
 			await this.triggerBlessing(playerKeycloakId);
+			return true;
+		}
+
+		await this.cachedBlessing.save();
+		return false;
+	}
+
+	/**
+	 * Add to the pool the share a grazer brings, filling it and triggering a blessing when it overflows.
+	 * No player gave it: it does not count in the contributions of anyone
+	 * @param share - Share of the threshold of the pool
+	 */
+	async contributeFromSky(share: number): Promise<boolean> {
+		if (!this.cachedBlessing) {
+			return false;
+		}
+		this.cachedBlessing.poolAmount += Math.round(this.cachedBlessing.poolThreshold * share);
+
+		if (this.cachedBlessing.poolAmount >= this.cachedBlessing.poolThreshold) {
+			await this.triggerBlessing(BlessingConstants.SKY_TRIGGER);
 			return true;
 		}
 

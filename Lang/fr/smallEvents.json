@@ -857,123 +857,59 @@
     }
   },
   "space": {
-    "before_search_format": "{{seIntro}}{{intro}}. {{searchAction}}.\n\n{emote:other.telescope} *{{search}}*.",
-    "after_search_format": "{{oldMessage}}\n\n{{actionIntro}}, {{action}} **{{specific}}**. {{outro}}.",
     "intro": [
-      "vous rencontrez un oracle prétendant se nommer **{{name}}**",
-      "un homme vous semble étrange, alors vous allez à sa rencontre. Il dit être un oracle du nom de **{{name}}**",
-      "vous rencontrez un oracle s'appelant **{{name}}**",
-      "vous passez à côté d'un oracle qui vous interpelle. Il dit s'appeler **{{name}}**",
-      "vous êtes interpelé par un homme disant s'appeler **{{name}}**",
-      "un oracle du nom de **{{name}}** vous apostrophe",
-      "un étranger prétendant s'appeler **{{name}}** vous demande d'approcher",
-      "un homme surgissant de nulle part court vers vous et se présente sous le nom de **{{name}}**",
-      "un inconnu suspect vous demande d'approcher, ce après quoi il vous dit s'appeler **{{name}}**"
-    ],
-    "searchAction": [
-      "Il vous dit qu'il peut vous donner des informations sur le ciel, mais qu'il a besoin de temps pour l'observer",
-      "Il se dit capable de vous donner des informations sur le ciel à condition de lui accorder un peu de temps",
-      "Il vous dit que si vous lui en laissez le temps, il serait capable de vous donner des informations sur le ciel",
-      "Il dit pouvoir donner des informations sur le ciel si on lui en accorde le temps nécessaire",
-      "Celui-ci prétend pouvoir lire dans les étoiles à condition que vous lui en laissiez le temps",
-      "Celui-ci affirme être capable de vous donner des informations à propos du ciel si vous lui accordez un peu de votre temps"
+      "vous croisez **Ambroise Longue-Vue**, un astronome itinérant qui déchiffre d'anciennes cartes du ciel célestrines.",
+      "**Ambroise Longue-Vue**, l'astronome des routes, a étalé ses cartes célestrines sur une souche.",
+      "au bord du chemin, **Ambroise Longue-Vue** recopie les chiffres d'une vieille carte du ciel célestrine.",
+      "vous retrouvez **Ambroise Longue-Vue** penché sur sa longue lunette de cuivre, une carte célestrine sur les genoux."
     ],
     "search": [
-      "L'homme regarde le ciel dans un petit appareil",
-      "Il se couche par terre et regarde le ciel",
-      "L'homme se met à contempler le ciel",
-      "Il semble concentré à regarder quelque chose se trouvant dans le ciel",
-      "Se penchant sur sa lunette astronomique, il observe la voûte céleste avec attention",
-      "L'oracle observe le ciel avec attention",
-      "Il lève la tête afin de contempler attentivement le ciel",
-      "Il se met à scruter intensément les étoiles",
-      "L'homme s'assoit contre un arbre et contemple le ciel",
-      "L'homme s'étend au sol et lève ses yeux vers le ciel"
+      "Il mesure un angle entre deux étoiles et refait ses calculs.",
+      "Il compare le ciel à sa carte et griffonne quelques chiffres.",
+      "Il colle l'œil à sa lunette et compte à voix basse.",
+      "Il déroule une seconde carte et suit du doigt une longue ligne courbe."
     ],
-    "actionIntro": [
-      "Après quelques minutes",
-      "Peu de temps après",
-      "Quelques minutes plus tard",
-      "Après vous avoir fait attendre quelques minutes",
-      "Après une petite attente",
-      "Quelques instants plus tard",
-      "Après avoir attendu une poignée de secondes"
+    "telescopeGift": "{emote:other.telescope} Il vous offre une petite lunette de cuivre et vous montre comment la régler. Vous pourrez **observer le ciel** depuis {command:inventory}.",
+    "fireball": "{emote:sky.fireball} Il vous prévient avant tout qu'une boule de feu est tombée sur la route entre **{{startMap}}** et **{{endMap}}** : son cratère y reste chaud quelques heures encore.",
+    "dayObject": [
+      "{emote:sky.asteroid} L'astre qui passe le plus près aujourd'hui est **{{name}}**, {{size}}. Il restera à {{distance, number}} fois la distance de la Lune.",
+      "{emote:sky.asteroid} Il a calculé la route de **{{name}}**, {{size}} : c'est l'astre le plus proche du jour, à {{distance, number}} fois la distance de la Lune.",
+      "{emote:sky.asteroid} Ses cartes désignent **{{name}}**, {{size}}. Aujourd'hui, aucun astre ne passe plus près, et il reste à {{distance, number}} fois la distance de la Lune."
     ],
-    "action": [
-      "il vous informe que",
-      "il vous met au courant que",
-      "il vous annonce que",
-      "il vous dit que",
-      "il se met à vous dire que",
-      "il déclare que"
+    "hazardous": " C'est l'un de ceux qu'il surveille de près.",
+    "cloudy": [
+      "{emote:sky.asteroid} Des nuages lui cachent le ciel : il ne peut rien dire des astres d'aujourd'hui.",
+      "{emote:sky.asteroid} Le ciel est couvert. Il replie sa carte, faute de rien y voir."
     ],
-    "outro": [
-      "Vous repartez ébahi par cette nouvelle",
-      "Vous reprenez votre chemin rêveur",
-      "Vous le remerciez et repartez heureux d'avoir appris cette nouvelle",
-      "Vous le quittez plein d'étoiles dans les yeux",
-      "Vous repartez sans regretter de vous être arrêté",
-      "Vous reprenez votre route perplexe"
-    ],
-    "nObjectsCrossTheSky_one": "{{count}} objet traversera",
-    "nObjectsCrossTheSky_other": "{{count}} objets traverseront",
-    "days_one": "jour",
-    "days_other": "jours",
-    "specific": {
-      "neoWS": [
-        "{{objectWhichWillCrossTheSky}} le ciel aujourd'hui",
-        "l'objet nommé \"{{randomObjectName}}\" avec un diamètre d'environ {{randomObjectDiameter}} mètres passe proche de la planète aujourd'hui",
-        "l'objet nommé \"{{randomObjectName}}\" passe à une distance d'environ {{randomObjectDistance}} millions de kilomètres de la planète",
-        "l'astéroïde du nom de \"{{randomObjectName}}\" dépasse notre planète d'environ {{randomObjectDistance}} millions de kilomètres",
-        "l'astéroïde du nom de \"{{randomObjectName}}\" sera peut-être visible aujourd'hui",
-        "l'astéroïde nommé \"{{randomObjectName}}\" passera à proximité de la planète",
-        "l'astéroïde nommé \"{{randomObjectName}}\" passera à {{randomObjectDistance}} millions de kilomètres de nous"
-      ],
-      "moonPhase": [
-        "c'est {{mainValue}} en ce moment",
-        "{{mainValue}} éclaire actuellement le ciel",
-        "derrière les nuages se cache {{mainValue}}",
-        "le ciel parcimonieux laisse entrevoir {{mainValue}}"
-      ],
-      "nextFullMoon": [
-        "la prochaine pleine lune est dans {{mainValue}} {{days}}",
-        "la pleine lune brillera dans {{mainValue}} {{days}}",
-        "nous apercevrons la pleine lune dans {{mainValue}} {{days}}",
-        "dans {{mainValue}} {{days}}, on pourra observer la pleine lune"
-      ],
-      "nextPartialLunarEclipse": [
-        "la prochaine éclipse lunaire partielle est dans {{mainValue}} {{days}}",
-        "dans {{mainValue}} {{days}}, on pourra apercevoir une éclipse de lune partielle",
-        "dans les {{mainValue}} {{days}} qui viennent, vous aurez la chance d'assister à une éclipse lunaire partielle",
-        "le temps avant d'apercevoir la prochaine éclipse de lune partielle est de {{mainValue}} {{days}}"
-      ],
-      "nextTotalLunarEclipse": [
-        "la prochaine éclipse lunaire totale est dans {{mainValue}} {{days}}",
-        "d'ici {{mainValue}} {{days}}, vous apercevrez une éclipse lunaire complète",
-        "dans les {{mainValue}} {{days}} qui viennent, vous aurez la chance d'assister à une éclipse lunaire totale",
-        "si vous observez le ciel dans {{mainValue}} {{days}}, vous pourrez contempler une éclipse lunaire totale"
-      ]
+    "sizes": {
+      "cart": "pas plus gros qu'une charrette",
+      "house": "grand comme une maison",
+      "tower": "haut comme une tour du château",
+      "village": "large comme Village Coco",
+      "city": "grand comme Ville Forte tout entière",
+      "mountain": "aussi grand qu'une montagne"
     },
-    "moonPhases": [
-      "la nouvelle Lune",
-      "le premier quartier de la Lune",
-      "la pleine Lune",
-      "le dernier quartier de la Lune"
-    ],
-    "names": [
-      "Claude",
-      "Pierre Alphonse",
-      "Friedrich",
-      "Wilhelm",
-      "Nicolas",
-      "Clyde",
-      "Tycho",
-      "Giordano",
-      "Johannes",
-      "Jean-Dominique",
-      "Isaac",
-      "Edwin",
-      "Albert"
+    "agendaTitle": "Voici ce qu'il attend des deux prochains jours :",
+    "agendaEmpty": "Il n'attend rien de particulier dans les deux prochains jours.",
+    "agenda": {
+      "rendezvous": "{emote:sky.asteroid} {{time}} : **{{name}}** passe, à observer à la lunette.",
+      "grazer": "{emote:sky.grazer} {{time}} : le petit astre **{{name}}** passe plus près que la Lune, et les Pierres-Échos vibreront.",
+      "fullMoon": "{emote:sky.fullMoon} {{time}} : la pleine lune.",
+      "eclipse_sun": "{emote:sky.eclipse} {{time}} : la Lune cachera le Soleil.",
+      "eclipse_moon": "{emote:sky.eclipse} {{time}} : la Lune entrera dans l'ombre de la Terre.",
+      "aurora": "{emote:sky.aurora} {{time}} : une aurore éclairera le ciel, {{zone}}.",
+      "auroraForecast": "{emote:sky.aurora} {{time}} : une aurore pourrait apparaître."
+    },
+    "auroraZones": {
+      "north": "au nord de la Contrée",
+      "celestrum": "du nord de la Contrée au massif du Célestrum",
+      "continent": "sur toute la Contrée"
+    },
+    "outro": [
+      "Vous reprenez la route, le nez en l'air.",
+      "Vous le remerciez et repartez.",
+      "Il retourne à ses calculs, et vous à votre chemin.",
+      "Vous le quittez avec des étoiles plein la tête."
     ]
   },
   "findPet": {
@@ -2767,7 +2703,9 @@
       "Vous restez immobile, perdu dans vos pensées. L'oracle attend patiemment, puis, constatant votre absence de réaction, se détourne vers l'autel et reprend sa veille silencieuse.",
       "Le silence s'étire entre vous et l'oracle. Celui-ci finit par baisser les mains et retourne à sa contemplation des runes, vous laissant poursuivre votre route."
     ],
-    "firstEncounter": "une lueur dorée à travers le brouillard vous attire vers un autel de pierre recouvert de runes anciennes. Un oracle au visage voilé se tient immobile devant l'édifice.\n\nD'un geste lent, il désigne l'autel : les runes racontent l'histoire des bénédictions, ces forces ancestrales que les voyageurs peuvent éveiller en unissant leurs offrandes. Lorsque la cagnotte collective atteint son seuil, une bénédiction se répand sur tous les aventuriers du monde, leur conférant un pouvoir temporaire.\n\nL'oracle s'approche et trace du bout des doigts une marque runique sur votre poignet. La peau picote là où les lignes incandescentes se gravent, puis la sensation s'apaise. Cette marque vous lie désormais aux mystères de l'autel. Vous pourrez consulter l'état des bénédictions à tout moment grâce à la commande {command:blessing}."
+    "firstEncounter": "une lueur dorée à travers le brouillard vous attire vers un autel de pierre recouvert de runes anciennes. Un oracle au visage voilé se tient immobile devant l'édifice.\n\nD'un geste lent, il désigne l'autel : les runes racontent l'histoire des bénédictions, ces forces ancestrales que les voyageurs peuvent éveiller en unissant leurs offrandes. Lorsque la cagnotte collective atteint son seuil, une bénédiction se répand sur tous les aventuriers du monde, leur conférant un pouvoir temporaire.\n\nL'oracle s'approche et trace du bout des doigts une marque runique sur votre poignet. La peau picote là où les lignes incandescentes se gravent, puis la sensation s'apaise. Cette marque vous lie désormais aux mystères de l'autel. Vous pourrez consulter l'état des bénédictions à tout moment grâce à la commande {command:blessing}.",
+    "vibration": "\n\n{emote:sky.grazer} La pierre vibre sous un astre passé tout près : chaque pièce offerte compte double dans la cagnotte.",
+    "vibrationContribution": " Sous la vibration, votre offrande a compté double."
   },
   "farmer": {
     "stories": [
@@ -2959,5 +2897,13 @@
   },
   "outcomeTimeGain": {
     "story": "{{story}} Vous avez gagné **{{timeDisplay}} {emote:unitValues.timeGain}** sur votre trajet."
+  },
+  "crater": {
+    "loot": "{{emote}} **{{name}}** x{{quantity}}",
+    "stories": [
+      "vous découvrez un cratère encore tiède au bord de la route entre **{{startMap}}** et **{{endMap}}**. En fouillant la terre noircie, vous ramassez :",
+      "entre **{{startMap}}** et **{{endMap}}**, des arbres couchés vous mènent à un trou fumant. Au fond, parmi les pierres vitrifiées, vous trouvez :",
+      "sur la route entre **{{startMap}}** et **{{endMap}}**, la boule de feu a creusé la terre. Vous descendez dans le cratère et en sortez les bras chargés :"
+    ]
   }
 }

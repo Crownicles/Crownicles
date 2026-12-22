@@ -179,6 +179,14 @@ export abstract class Settings {
 	);
 
 	/**
+	 * When the sky calendar started to watch the fireballs, in milliseconds (0 = not started)
+	 */
+	public static readonly SKY_FIREBALL_WATCH_START = new SettingClassNumber(
+		"skyFireballWatchStart",
+		(): Promise<number> => Promise.resolve(0)
+	);
+
+	/**
 	 * The city where the enchanter is currently located
 	 */
 	public static readonly ENCHANTER_CITY = new SettingClassString(

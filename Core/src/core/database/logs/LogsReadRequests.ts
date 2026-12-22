@@ -617,6 +617,29 @@ export class LogsReadRequests {
 	}
 
 	/**
+	 * When the player last encountered a specific small event, null if never
+	 * @param keycloakId - The keycloak id of the player
+	 * @param smallEventName - The name of the small event
+	 */
+	static async getLastSmallEventDate(keycloakId: string, smallEventName: string): Promise<Date | null> {
+		const logPlayer = await LogsDatabase.findOrCreatePlayer(keycloakId);
+		const smallEvent = await LogsSmallEvents.findOne({
+			where: { name: smallEventName }
+		});
+		if (!logPlayer || !smallEvent) {
+			return null;
+		}
+		const last = await LogsPlayersSmallEvents.findOne({
+			where: {
+				playerId: logPlayer.id,
+				smallEventId: smallEvent.id
+			},
+			order: [["date", "DESC"]]
+		});
+		return last ? new Date(secondsToMilliseconds(asSeconds(last.date))) : null;
+	}
+
+	/**
 	 * Whether the player rented a room in an inn during the given last seconds
 	 * @param keycloakId - The keycloak id of the player
 	 * @param duration - How far back to look, in seconds

@@ -1644,8 +1644,8 @@
     "meetSirRowan_other": "Recevoir {{count}} conseils de combat de Sir Rowan",
     "meetTalvar": "Rencontrer Talvar",
     "meetVelanna": "Rencontrer Velanna",
-    "meetOracle": "Rencontrer un oracle",
-    "meetAllOracles": "Rencontrer les deux oracles",
+    "meetOracle": "Rencontrer l'Oracle ou l'astronome",
+    "meetAllOracles": "Rencontrer l'Oracle et l'astronome",
     "contributeToBlessing_one": "Contribuer {{count, number}} {emote:unitValues.money} à une bénédiction",
     "contributeToBlessing_other": "Contribuer {{count, number}} {emote:unitValues.money} aux bénédictions",
     "doExpeditions_one": "Réussir {{count}} expédition de familier",
@@ -2406,7 +2406,9 @@
     "genericGiveTitle": "{{pseudo}}, obtention d'un familier",
     "genericGiveNoSlot": "Vous obtenez un nouveau familier: **{{pet}}**. Cependant, vous n'avez pas de place pour l'accueillir.",
     "genericGiveGuild": "Vous obtenez un nouveau familier: **{{pet}}**. Vous le placez dans le refuge de la guilde.",
-    "genericGivePlayer": "Vous obtenez un nouveau familier: **{{pet}}**. Vous décidez de l'emmener avec vous."
+    "genericGivePlayer": "Vous obtenez un nouveau familier: **{{pet}}**. Vous décidez de l'emmener avec vous.",
+    "iridescent_m": "{emote:other.iridescentPet} Il porte les couleurs de l'aurore : **il est irisé** !",
+    "iridescent_f": "{emote:other.iridescentPet} Elle porte les couleurs de l'aurore : **elle est irisée** !"
   },
   "pveMapsStory": {
     "1001": {
@@ -2555,7 +2557,8 @@
     "87": "Rose du néant",
     "88": "Branche de noyer",
     "89": "Bougie blanche",
-    "90": "Zinc"
+    "90": "Zinc",
+    "91": "Fer météorique"
   },
   "plants": {
     "1": "Herbe commune",

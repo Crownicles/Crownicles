@@ -80,5 +80,6 @@
     "invalidCode": "{emote:collectors.refuse} Il codice di cancellazione non è valido o è scaduto. Contattare l'assistenza per ottenere un nuovo codice.",
     "userNotFound": "{emote:collectors.refuse} Nessun account è associato al tuo nome utente Discord.",
     "rateLimited": "{emote:collectors.refuse} Troppi tentativi errati. Riprovare tra 15 minuti."
-  }
+  },
+  "blessingAnnouncementSky": "{emote:smallEvents.altar} **Benedizione attivata: {{blessingName}}!**\n\nUn astro passato vicinissimo alla Terra ha fatto vibrare le Pietre dell'Eco, e la cassa è traboccata: una benedizione si estende su tutti gli avventurieri!\n\n{emote:blessingCommand.active} **Effetto:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Durata:** {{durationHours}} ore"
 }

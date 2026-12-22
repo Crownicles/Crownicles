@@ -673,7 +673,11 @@
     "randomItemFooterPotion": "{emote:collectors.accept} Remplacer la potion actuelle · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
     "randomItemFooterPotionChoice": "Choisissez le numéro de la potion à remplacer · {emote:items.drinkPotion} Boire la nouvelle · {emote:collectors.refuse} Jeter la nouvelle",
     "acceptedTitle": "{{pseudo}}, vous avez reçu un équipement !",
-    "chooseItemToReplaceTitle": "Choisissez un objet à remplacer"
+    "chooseItemToReplaceTitle": "Choisissez un objet à remplacer",
+    "specialItems": {
+      "telescope": "{emote:other.telescope} Lunette de l'astronome - Permet d'observer le ciel"
+    },
+    "observeSky": "Observer le ciel"
   },
   "invite": {
     "discord": {
@@ -742,6 +746,7 @@
       "animal_lover": "Personne ayant montré tous les familiers à Talvar le nain",
       "expert_expediteur": "Personne ayant réussi de nombreuses expéditions avec son familier",
       "oracle_patron": "Protecteur de l'Oracle, ayant contribué généreusement à de nombreuses bénédictions",
+      "sky_observer": "Observateur du ciel, ayant complété le Carnet du ciel",
       "sentimental_crafter": "Personne ayant tenu à faire améliorer une humble relique jusqu'au sommet par le forgeron royal",
       "master_chef": "Cuisinier émérite ayant atteint le niveau 100 de cuisine"
     },
@@ -2698,6 +2703,45 @@
               "hint": "• Vaincre les boss finaux des îles : chacun vous enseigne une recette, une seule fois"
             }
           }
+        },
+        "skyNotebook": {
+          "name": "Le Carnet du ciel",
+          "icon": "{emote:sky.notebook}",
+          "description": "Ambroise Longue-Vue tient depuis des années le relevé de ce qui passe dans le ciel. Il manque encore bien des pages, et il compte sur les yeux de ceux qui parcourent les routes.",
+          "steps": {
+            "meetAstronomer": {
+              "label": "Rencontrer l'astronome",
+              "hint": "*Un astronome parcourt les routes du continent avec ses vieilles cartes du ciel.*"
+            },
+            "observeAsteroid": {
+              "label": "Observer un astre à son rendez-vous",
+              "hint": "Regardez le ciel depuis {command:inventory} pendant le passage d'un astre, la nuit ({{nightStart}} h à {{nightEnd}} h)."
+            },
+            "observeHazardous": {
+              "label": "Observer un astre dangereux",
+              "hint": "*Certains astres sont surveillés de près. L'un d'eux finira par passer à votre rendez-vous.*"
+            },
+            "observeFullMoon": {
+              "label": "Observer la pleine lune",
+              "hint": "Regardez le ciel une nuit de pleine lune."
+            },
+            "collectFireball": {
+              "label": "Ramasser un fragment de boule de feu",
+              "hint": "*L'astronome sait sur quelle route elles tombent. Leur cratère ne reste chaud qu'un jour.*"
+            },
+            "observeAurora": {
+              "label": "Observer une aurore",
+              "hint": "*Les aurores se voient d'abord dans le nord, et plus loin quand le ciel est très agité.*"
+            },
+            "observeGrazer": {
+              "label": "Observer un astre qui frôle la Terre",
+              "hint": "*Quand un astre passe plus près que la Lune, les Pierres-Échos vibrent.*"
+            },
+            "observeEclipse": {
+              "label": "Observer une éclipse",
+              "hint": "*La Lune et le Soleil ne se cachent que rarement. L'astronome vous préviendra.*"
+            }
+          }
         }
       }
     },
@@ -3479,7 +3523,8 @@
     "active": "{emote:blessingCommand.active} **{{blessingName}}**\n\n{{blessingEffect}}\n\n{emote:blessingCommand.timeLeft} Temps restant : {{timeLeft}}\n{emote:blessingCommand.triggeredBy} Déclenchée par : **{{triggeredBy}}**",
     "collecting": "Les aventuriers se cotisent pour invoquer une bénédiction.\n\n{{moneyEmote}} Progression : **{{poolAmount, number}}** / **{{poolThreshold, number}}**\n{emote:blessingCommand.timeLeft} Expiration de la cagnotte : {{poolExpiresAt}}\n\nContribuez en rencontrant l'Oracle lors de vos voyages !",
     "contributors_one": "{emote:blessingCommand.topContributor} **Plus gros contributeur :** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventurier a contribué jusqu'à présent.",
-    "contributors_other": "{emote:blessingCommand.topContributor} **Plus gros contributeur :** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventuriers ont contribué jusqu'à présent."
+    "contributors_other": "{emote:blessingCommand.topContributor} **Plus gros contributeur :** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventuriers ont contribué jusqu'à présent.",
+    "skyTrigger": "un astre passé tout près de la Terre"
   },
   "guildDomain": {
     "buildingRequired": "Le bâtiment **{{building}}** doit être construit pour accéder à cette fonctionnalité. Rendez-vous dans le domaine de votre guilde pour le construire.",
@@ -3501,5 +3546,37 @@
         "description": "Niveau {{level, number}}/{{maxLevel, number}}\nLes familiers au refuge gagnent des points d'amour quotidiennement."
       }
     }
+  },
+  "sky": {
+    "title": "{{pseudo}} observe le ciel",
+    "noTelescope": "Vous n'avez pas encore de lunette. Un astronome parcourt les routes du continent : il en a peut-être une pour vous.",
+    "rendezvous": "Vous trouvez **{{name}}** dans votre lunette, un astre {{size}} qui file à {{distance, number}} fois la distance de la Lune.",
+    "hazardous": " Les astronomes le tiennent pour dangereux et le suivent de près.",
+    "grazer": "**{{name}}**, un petit astre {{size}}, passe juste au-dessus de vous, plus près que la Lune. Pendant qu'il file, les pierres du chemin bourdonnent sous vos pieds.",
+    "fullMoon": "La pleine lune remplit votre lunette. Vous y distinguez des mers grises et de grands cratères.",
+    "eclipse_moon": "La Lune entre dans l'ombre de la Terre et perd peu à peu son éclat.",
+    "eclipse_sun": "La Lune passe devant le Soleil. Vous couvrez prudemment la lunette d'un verre noirci et regardez le jour baisser.",
+    "aurora": "Des voiles verts et roses dansent au-dessus de l'horizon, et les pierres du chemin vibrent doucement.",
+    "auroraPet_new_m": "{{pet}} lève la tête vers les lumières et ses couleurs s'en imprègnent : **le voilà irisé** {emote:other.iridescentPet}",
+    "auroraPet_new_f": "{{pet}} lève la tête vers les lumières et ses couleurs s'en imprègnent : **la voilà irisée** {emote:other.iridescentPet}",
+    "auroraPet_already": "{{pet}}, déjà aux couleurs d'une aurore, regarde le ciel à vos côtés.",
+    "auroraPet_none": "{{pet}} regarde les lumières à vos côtés, sans en garder les couleurs.",
+    "reward": "Vous gagnez **{{money, number}}** {emote:unitValues.money} et **{{experience, number}}** {emote:unitValues.xp}.",
+    "questReward": "{emote:sky.notebook} Votre Carnet du ciel avance : **+{{money, number}}** {emote:unitValues.money} et **+{{experience, number}}** {emote:unitValues.xp}.",
+    "badge": "{emote:badges.sky_observer} Vous obtenez le badge **Observateur du ciel** !",
+    "idle": "Vous parcourez le ciel à la lunette, sans rien remarquer de nouveau. {{moon}} {{daytime}}",
+    "moonPhases": {
+      "newMoon": "La nouvelle lune reste invisible.",
+      "waxingCrescent": "Un fin croissant de lune grandit de soir en soir.",
+      "firstQuarter": "La Lune en est à son premier quartier.",
+      "waxingGibbous": "La Lune est presque pleine et grossit encore.",
+      "fullMoon": "La Lune est pleine.",
+      "waningGibbous": "La Lune, encore presque ronde, commence à décroître.",
+      "lastQuarter": "La Lune en est à son dernier quartier.",
+      "waningCrescent": "Il ne reste de la Lune qu'un fin croissant."
+    },
+    "night": "Il fait nuit.",
+    "day": "Il fait jour.",
+    "nextRendezvous": "L'astronome vous a annoncé un rendez-vous : **{{name}}**, {{time}}."
   }
 }

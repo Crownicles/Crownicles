@@ -41,7 +41,7 @@ export async function altarCollector(context: PacketContext, packet: ReactionCol
 			poolAmount: data.poolAmount,
 			poolThreshold: data.poolThreshold,
 			moneyEmote: CrowniclesIcons.unitValues.money
-		})}\n\n${i18n.t("smallEvents:altar.menu", { lng })}`,
+		})}${data.stonesVibrating ? i18n.t("smallEvents:altar.vibration", { lng }) : ""}\n\n${i18n.t("smallEvents:altar.menu", { lng })}`,
 		interaction.user,
 		lng
 	);
@@ -129,6 +129,9 @@ function determineContributedStory(packet: SmallEventAltarContributedPacket): st
 
 function buildAltarBonusText(packet: SmallEventAltarContributedPacket, lng: Language): string {
 	let bonusText = "";
+	if (packet.stonesVibrating) {
+		bonusText += i18n.t("smallEvents:altar.vibrationContribution", { lng });
+	}
 	if (packet.bonusGems > 0) {
 		bonusText += `\n\n${StringUtils.getRandomTranslation("smallEvents:altar.bonusGems", lng, {
 			gems: packet.bonusGems,

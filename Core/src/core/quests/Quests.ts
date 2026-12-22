@@ -18,6 +18,12 @@ import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpda
 import { QuestProgressUtils } from "../../../../Lib/src/utils/QuestProgressUtils";
 import { computeCookingRecipesQuestProgress } from "./CookingRecipesQuest";
 import { LogsQuestRequests } from "../database/logs/requests/LogsQuestRequests";
+import { PlayerSkyObservations } from "../database/game/models/PlayerSkyObservation";
+import { PlayerSpecialItems } from "../database/game/models/PlayerSpecialItem";
+import {
+	SKY_EVENT_TYPES, SkyEventType
+} from "../../../../Lib/src/constants/SkyConstants";
+import { SPECIAL_ITEMS } from "../../../../Lib/src/types/SpecialItem";
 
 type QuestStepCheck = () => boolean | Promise<boolean>;
 
@@ -126,10 +132,31 @@ async function computeSealedLetterProgress(player: Player, knownStep?: KnownStep
 	return await countStepsDoneInOrder(QUEST_IDS.SEALED_LETTER, withKnownStep(step => checks[step](), knownStep));
 }
 
+/**
+ * The sky notebook counts observations in their order of rarity: a step only counts once every previous one is done,
+ * an observation made ahead being credited then
+ */
+async function computeSkyNotebookProgress(player: Player, knownStep?: KnownStep): Promise<number> {
+	const observations = await PlayerSkyObservations.getOfPlayer(player.id);
+	const hasObserved = (...types: SkyEventType[]): boolean => observations.some(observation => types.includes(observation.eventType));
+	const checks: Record<QuestStepId<typeof QUEST_IDS.SKY_NOTEBOOK>, QuestStepCheck> = {
+		meetAstronomer: () => PlayerSpecialItems.has(player.id, SPECIAL_ITEMS.TELESCOPE),
+		observeAsteroid: () => hasObserved(SKY_EVENT_TYPES.RENDEZVOUS, SKY_EVENT_TYPES.GRAZER),
+		observeHazardous: () => observations.some(observation => observation.hazardous),
+		observeFullMoon: () => hasObserved(SKY_EVENT_TYPES.FULL_MOON),
+		collectFireball: () => hasObserved(SKY_EVENT_TYPES.FIREBALL),
+		observeAurora: () => hasObserved(SKY_EVENT_TYPES.AURORA),
+		observeGrazer: () => hasObserved(SKY_EVENT_TYPES.GRAZER),
+		observeEclipse: () => hasObserved(SKY_EVENT_TYPES.ECLIPSE)
+	};
+	return await countStepsDoneInOrder(QUEST_IDS.SKY_NOTEBOOK, withKnownStep(step => checks[step](), knownStep));
+}
+
 const STEP_QUEST_PROGRESS_COMPUTERS: Record<StepQuestId, StepQuestProgressComputer> = {
 	[QUEST_IDS.EXPEDITION_TALISMANS]: computeExpeditionTalismansProgress,
 	[QUEST_IDS.SEEDS]: computeSeedsProgress,
-	[QUEST_IDS.SEALED_LETTER]: computeSealedLetterProgress
+	[QUEST_IDS.SEALED_LETTER]: computeSealedLetterProgress,
+	[QUEST_IDS.SKY_NOTEBOOK]: computeSkyNotebookProgress
 };
 
 const COLLECTION_QUEST_PROGRESS_COMPUTERS: Record<CollectionQuestId, CollectionQuestProgressComputer> = {

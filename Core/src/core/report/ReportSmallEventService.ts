@@ -54,9 +54,10 @@ async function checkSmallEventEligibility(
 		return null;
 	}
 
+	const weightMultiplier = await smallEvent.getWeightMultiplier?.(player) ?? 1;
 	return {
 		key,
-		rarity: SmallEventDataController.instance.getById(key)!.rarity
+		rarity: SmallEventDataController.instance.getById(key)!.rarity * weightMultiplier
 	};
 }
 

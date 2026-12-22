@@ -672,7 +672,11 @@
     "randomItemFooterPotion": "{emote:collectors.accept} Aktuellen Trank ersetzen · {emote:items.drinkPotion} Neuen Trank trinken · {emote:collectors.refuse} Neuen Trank wegwerfen",
     "randomItemFooterPotionChoice": "Wähle die Nummer des zu ersetzenden Tranks · {emote:items.drinkPotion} Neuen Trank trinken · {emote:collectors.refuse} Neuen Trank wegwerfen",
     "acceptedTitle": "{{pseudo}}Sie haben eine Ausrüstung erhalten!",
-    "chooseItemToReplaceTitle": "Wählen Sie ein zu ersetzendes Objekt"
+    "chooseItemToReplaceTitle": "Wählen Sie ein zu ersetzendes Objekt",
+    "specialItems": {
+      "telescope": "{emote:other.telescope} Fernrohr des Astronomen - Damit können Sie den Himmel beobachten"
+    },
+    "observeSky": "Den Himmel beobachten"
   },
   "invite": {
     "discord": {
@@ -741,6 +745,7 @@
       "animal_lover": "Person, die Talvar dem Zwerg alle Vertrauten gezeigt hat",
       "expert_expediteur": "Person, die mit ihrem Vertrauten viele Expeditionen erfolgreich abgeschlossen hat",
       "oracle_patron": "Beschützer des Orakels, der großzügig zu vielen Segnungen beigetragen hat",
+      "sky_observer": "Himmelsbeobachter, hat das Himmelslogbuch vollendet",
       "sentimental_crafter": "Person, die Wert darauf gelegt hat, eine bescheidene Reliquie vom königlichen Schmied bis zum Gipfel verbessern zu lassen.",
       "master_chef": "Erfahrener Koch, der Stufe 100 im Kochen erreicht hat"
     },
@@ -2614,6 +2619,45 @@
               "hint": "• Die Endbosse der Inseln besiegen: Jeder lehrt Sie ein Rezept, nur ein einziges Mal"
             }
           }
+        },
+        "skyNotebook": {
+          "name": "Das Himmelsbuch",
+          "icon": "{emote:sky.notebook}",
+          "description": "Ambroise Weitblick schreibt seit Jahren auf, was am Himmel vorüberzieht. Noch fehlen viele Seiten, und er zählt auf die Augen derer, die auf den Straßen unterwegs sind.",
+          "steps": {
+            "meetAstronomer": {
+              "label": "Den Astronomen treffen",
+              "hint": "*Ein Astronom zieht mit seinen alten Himmelskarten über die Straßen des Kontinents.*"
+            },
+            "observeAsteroid": {
+              "label": "Einen Himmelskörper zu seinem Termin beobachten",
+              "hint": "Schauen Sie über {command:inventory} in den Himmel, während ein Himmelskörper vorbeizieht, und zwar nachts ({{nightStart}} bis {{nightEnd}} Uhr)."
+            },
+            "observeHazardous": {
+              "label": "Einen gefährlichen Himmelskörper beobachten",
+              "hint": "*Manche Himmelskörper werden genau überwacht. Einer von ihnen wird irgendwann zu Ihrem Termin vorbeiziehen.*"
+            },
+            "observeFullMoon": {
+              "label": "Den Vollmond beobachten",
+              "hint": "Schauen Sie in einer Vollmondnacht in den Himmel."
+            },
+            "collectFireball": {
+              "label": "Ein Bruchstück eines Feuerballs aufsammeln",
+              "hint": "*Der Astronom weiß, auf welcher Straße sie niedergehen. Ihr Krater bleibt nur einen Tag lang heiß.*"
+            },
+            "observeAurora": {
+              "label": "Ein Polarlicht beobachten",
+              "hint": "*Polarlichter sieht man zuerst im Norden, und weiter entfernt, wenn der Himmel sehr unruhig ist.*"
+            },
+            "observeGrazer": {
+              "label": "Einen Himmelskörper beobachten, der die Erde streift",
+              "hint": "*Wenn ein Himmelskörper näher als der Mond vorbeizieht, beben die Echosteine.*"
+            },
+            "observeEclipse": {
+              "label": "Eine Finsternis beobachten",
+              "hint": "*Mond und Sonne verstecken sich nur selten. Der Astronom wird Ihnen Bescheid geben.*"
+            }
+          }
         }
       }
     },
@@ -3345,7 +3389,8 @@
     "active": "{emote:blessingCommand.active} **{{blessingName}}**\n\n{{blessingEffect}}\n\n{emote:blessingCommand.timeLeft} Verbleibende Zeit : {{timeLeft}}\n{emote:blessingCommand.triggeredBy} Ausgelöst durch: **{{triggeredBy}}**",
     "collecting": "Abenteurer zahlen zusammen, um einen Segen zu beschwören.\n\n{{moneyEmote}} Fortschritt : **{{poolAmount, number}}** / **{{poolThreshold, number}}**\n{emote:blessingCommand.timeLeft} Verfall des Preispools: {{poolExpiresAt}}\n\nSpende, indem du das Orakel auf deinen Reisen triffst!",
     "contributors_one": "{emote:blessingCommand.topContributor} **Größter Beitragszahler:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** Abenteurer hat bislang beigetragen.",
-    "contributors_other": "{emote:blessingCommand.topContributor} **Größter Beitragszahler:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** Abenteurer haben bislang Beiträge geleistet."
+    "contributors_other": "{emote:blessingCommand.topContributor} **Größter Beitragszahler:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** Abenteurer haben bislang Beiträge geleistet.",
+    "skyTrigger": "ein Himmelskörper, der ganz nah an der Erde vorbeigezogen ist"
   },
   "guildDomain": {
     "buildingRequired": "Das Gebäude **{{building}}** muss gebaut werden, um auf diese Funktion zugreifen zu können. Begeben Sie sich in den Bereich Ihrer Gilde, um es zu bauen.",
@@ -3367,5 +3412,37 @@
         "description": "Stufe {{level, number}}/{{maxLevel, number}}\nVertraute im Tierheim erhalten täglich Liebespunkte."
       }
     }
+  },
+  "sky": {
+    "title": "{{pseudo}} beobachtet den Himmel",
+    "noTelescope": "Sie haben noch kein Fernrohr. Ein Astronom zieht über die Straßen des Kontinents: Vielleicht hat er eines für Sie.",
+    "rendezvous": "In Ihrem Fernrohr finden Sie **{{name}}**, einen Himmelskörper, {{size}}, der in {{distance, number}}-facher Mondentfernung vorbeisaust.",
+    "hazardous": " Die Astronomen halten ihn für gefährlich und behalten ihn genau im Auge.",
+    "grazer": "**{{name}}**, ein kleiner Himmelskörper, {{size}}, zieht direkt über Ihnen vorbei, näher als der Mond. Während er vorbeisaust, summen die Steine des Weges unter Ihren Füßen.",
+    "fullMoon": "Der Vollmond füllt Ihr Fernrohr aus. Sie erkennen darauf graue Meere und große Krater.",
+    "eclipse_moon": "Der Mond tritt in den Schatten der Erde und verliert nach und nach seinen Glanz.",
+    "eclipse_sun": "Der Mond schiebt sich vor die Sonne. Sie bedecken Ihr Fernrohr vorsichtig mit einem geschwärzten Glas und sehen zu, wie das Tageslicht schwindet.",
+    "aurora": "Grüne und rosa Schleier tanzen über dem Horizont, und die Steine des Weges beben sanft.",
+    "auroraPet_new_m": "{{pet}} hebt den Kopf zu den Lichtern und nimmt ihre Farben an: **nun schillert er** {emote:other.iridescentPet}",
+    "auroraPet_new_f": "{{pet}} hebt den Kopf zu den Lichtern und nimmt ihre Farben an: **nun schillert sie** {emote:other.iridescentPet}",
+    "auroraPet_already": "{{pet}} trägt bereits die Farben eines Polarlichts und schaut an Ihrer Seite in den Himmel.",
+    "auroraPet_none": "{{pet}} schaut sich an Ihrer Seite die Lichter an, ohne ihre Farben zu behalten.",
+    "reward": "Sie erhalten **{{money, number}}** {emote:unitValues.money} und **{{experience, number}}** {emote:unitValues.xp}.",
+    "questReward": "{emote:sky.notebook} Ihr Himmelsbuch macht Fortschritte: **+{{money, number}}** {emote:unitValues.money} und **+{{experience, number}}** {emote:unitValues.xp}.",
+    "badge": "{emote:badges.sky_observer} Sie erhalten das Abzeichen **Himmelsbeobachter**!",
+    "idle": "Sie suchen den Himmel mit dem Fernrohr ab, ohne etwas Neues zu bemerken. {{moon}} {{daytime}}",
+    "moonPhases": {
+      "newMoon": "Der Neumond bleibt unsichtbar.",
+      "waxingCrescent": "Eine schmale Mondsichel wächst von Abend zu Abend.",
+      "firstQuarter": "Der Mond steht im ersten Viertel.",
+      "waxingGibbous": "Der Mond ist fast voll und nimmt noch zu.",
+      "fullMoon": "Es ist Vollmond.",
+      "waningGibbous": "Der Mond ist noch fast rund und beginnt abzunehmen.",
+      "lastQuarter": "Der Mond steht im letzten Viertel.",
+      "waningCrescent": "Vom Mond ist nur noch eine schmale Sichel übrig."
+    },
+    "night": "Es ist Nacht.",
+    "day": "Es ist Tag.",
+    "nextRendezvous": "Der Astronom hat Ihnen einen Termin angekündigt: **{{name}}**, {{time}}."
   }
 }

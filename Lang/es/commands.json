@@ -672,7 +672,11 @@
     "randomItemFooterPotion": "{emote:collectors.accept} Sustituir la poción actual · {emote:items.drinkPotion} Beber la nueva · {emote:collectors.refuse} Descartar la nueva",
     "randomItemFooterPotionChoice": "Elige el número de la poción que quieres sustituir · {emote:items.drinkPotion} Beber la nueva · {emote:collectors.refuse} Descartar la nueva",
     "acceptedTitle": "{{pseudo}}¡Te han equipado!",
-    "chooseItemToReplaceTitle": "Elija un objeto para sustituir"
+    "chooseItemToReplaceTitle": "Elija un objeto para sustituir",
+    "specialItems": {
+      "telescope": "{emote:other.telescope} Catalejo del astrónomo - Permite observar el cielo"
+    },
+    "observeSky": "Observar el cielo"
   },
   "invite": {
     "discord": {
@@ -741,6 +745,7 @@
       "animal_lover": "Persona que mostró todas las mascotas a Talvar el enano",
       "expert_expediteur": "Una persona que ha completado con éxito numerosas expediciones con su mascota",
       "oracle_patron": "Protector del Oráculo, habiendo contribuido generosamente a numerosas bendiciones",
+      "sky_observer": "Observador del cielo, ha completado el Cuaderno del cielo",
       "sentimental_crafter": "La persona que insistió en que el herrero real mejorara una humilde reliquia hasta la cima...",
       "master_chef": "Cocinero destacado que ha alcanzado el nivel 100 de cocina"
     },
@@ -2614,6 +2619,45 @@
               "hint": "• Derrotar a los jefes finales de las islas: cada uno te enseña una receta, una sola vez"
             }
           }
+        },
+        "skyNotebook": {
+          "name": "El cuaderno del cielo",
+          "icon": "{emote:sky.notebook}",
+          "description": "Ambroise Catalejo lleva años apuntando todo lo que pasa por el cielo. Aún faltan muchas páginas, y cuenta con los ojos de quienes recorren los caminos.",
+          "steps": {
+            "meetAstronomer": {
+              "label": "Conocer al astrónomo",
+              "hint": "*Un astrónomo recorre los caminos del continente con sus viejos mapas del cielo.*"
+            },
+            "observeAsteroid": {
+              "label": "Observar un astro en su cita",
+              "hint": "Mira el cielo desde {command:inventory} mientras pasa un astro, de noche ({{nightStart}} h a {{nightEnd}} h)."
+            },
+            "observeHazardous": {
+              "label": "Observar un astro peligroso",
+              "hint": "*Algunos astros se vigilan de cerca. Uno de ellos acabará pasando a tu cita.*"
+            },
+            "observeFullMoon": {
+              "label": "Observar la luna llena",
+              "hint": "Mira el cielo una noche de luna llena."
+            },
+            "collectFireball": {
+              "label": "Recoger un fragmento de bola de fuego",
+              "hint": "*El astrónomo sabe en qué camino caen. Su cráter solo sigue caliente un día.*"
+            },
+            "observeAurora": {
+              "label": "Observar una aurora",
+              "hint": "*Las auroras se ven primero en el norte, y más lejos cuando el cielo está muy agitado.*"
+            },
+            "observeGrazer": {
+              "label": "Observar un astro que roza la Tierra",
+              "hint": "*Cuando un astro pasa más cerca que la Luna, las Piedras del Eco vibran.*"
+            },
+            "observeEclipse": {
+              "label": "Observar un eclipse",
+              "hint": "*La Luna y el Sol rara vez se esconden. El astrónomo te avisará.*"
+            }
+          }
         }
       }
     },
@@ -3345,7 +3389,8 @@
     "active": "{emote:blessingCommand.active} **{{blessingName}}**\n\n{{blessingEffect}}\n\n{emote:blessingCommand.timeLeft} Tiempo restante : {{timeLeft}}\n{emote:blessingCommand.triggeredBy} Activado por : **{{triggeredBy}}**",
     "collecting": "Los aventureros se unen para invocar una bendición.\n\n{{moneyEmote}} Progreso: **{{poolAmount, number}}** / **{{poolThreshold, number}}**\n{emote:blessingCommand.timeLeft} Kitty expira: {{poolExpiresAt}}\n\n¡Contribuye encontrándote con el Oráculo en tus viajes!",
     "contributors_one": "{emote:blessingCommand.topContributor} **Mayor contribuyente:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventurero ha contribuido hasta ahora.",
-    "contributors_other": "{emote:blessingCommand.topContributor} **Mayor contribuyente:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventureros han contribuido hasta ahora."
+    "contributors_other": "{emote:blessingCommand.topContributor} **Mayor contribuyente:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** aventureros han contribuido hasta ahora.",
+    "skyTrigger": "un astro que ha pasado muy cerca de la Tierra"
   },
   "guildDomain": {
     "buildingRequired": "El edificio **{{building}}** debe ser construido para acceder a esta característica. Ve al dominio de tu gremio para construirlo.",
@@ -3367,5 +3412,37 @@
         "description": "Nivel {{level, number}}/{{maxLevel, number}}\nLas mascotas del refugio ganan puntos de amor cada día."
       }
     }
+  },
+  "sky": {
+    "title": "{{pseudo}} observa el cielo",
+    "noTelescope": "Todavía no tienes catalejo. Un astrónomo recorre los caminos del continente: quizá tenga uno para ti.",
+    "rendezvous": "Encuentras **{{name}}** en tu catalejo, un astro {{size}} que pasa veloz a {{distance, number}} veces la distancia de la Luna.",
+    "hazardous": " Los astrónomos lo consideran peligroso y lo siguen de cerca.",
+    "grazer": "**{{name}}**, un pequeño astro {{size}}, pasa justo por encima de ti, más cerca que la Luna. Mientras cruza el cielo, las piedras del camino zumban bajo tus pies.",
+    "fullMoon": "La luna llena ocupa todo tu catalejo. Distingues en ella mares grises y grandes cráteres.",
+    "eclipse_moon": "La Luna entra en la sombra de la Tierra y va perdiendo poco a poco su brillo.",
+    "eclipse_sun": "La Luna pasa por delante del Sol. Cubres con cuidado el catalejo con un cristal ennegrecido y ves cómo se apaga la luz del día.",
+    "aurora": "Velos verdes y rosas bailan sobre el horizonte, y las piedras del camino vibran suavemente.",
+    "auroraPet_new_m": "{{pet}} levanta la cabeza hacia las luces y sus colores se le quedan impregnados: **ya es iridiscente** {emote:other.iridescentPet}",
+    "auroraPet_new_f": "{{pet}} levanta la cabeza hacia las luces y sus colores se le quedan impregnados: **ya es iridiscente** {emote:other.iridescentPet}",
+    "auroraPet_already": "{{pet}}, que ya tiene los colores de una aurora, mira el cielo a tu lado.",
+    "auroraPet_none": "{{pet}} mira las luces a tu lado, sin quedarse con sus colores.",
+    "reward": "Ganas **{{money, number}}** {emote:unitValues.money} y **{{experience, number}}** {emote:unitValues.xp}.",
+    "questReward": "{emote:sky.notebook} Tu cuaderno del cielo avanza: **+{{money, number}}** {emote:unitValues.money} y **+{{experience, number}}** {emote:unitValues.xp}.",
+    "badge": "{emote:badges.sky_observer} ¡Consigues la insignia **Observador del cielo**!",
+    "idle": "Recorres el cielo con el catalejo, sin ver nada nuevo. {{moon}} {{daytime}}",
+    "moonPhases": {
+      "newMoon": "La luna nueva no se ve.",
+      "waxingCrescent": "Una fina luna creciente va aumentando cada noche.",
+      "firstQuarter": "La Luna está en cuarto creciente.",
+      "waxingGibbous": "La Luna está casi llena y sigue creciendo.",
+      "fullMoon": "La Luna está llena.",
+      "waningGibbous": "La Luna, todavía casi redonda, empieza a menguar.",
+      "lastQuarter": "La Luna está en cuarto menguante.",
+      "waningCrescent": "De la Luna solo queda una fina franja."
+    },
+    "night": "Es de noche.",
+    "day": "Es de día.",
+    "nextRendezvous": "El astrónomo te ha anunciado una cita: **{{name}}**, {{time}}."
   }
 }

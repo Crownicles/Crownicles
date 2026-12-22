@@ -15,4 +15,7 @@ export class SmallEventFindPetPacket extends SmallEventPacket {
 	petSex!: SexTypeShort;
 
 	isPetFood!: boolean;
+
+	/** The pet was found during an aurora night and kept its colors */
+	iridescent?: boolean;
 }

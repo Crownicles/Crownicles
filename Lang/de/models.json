@@ -1731,8 +1731,8 @@
     "meetSirRowan_other": "Erhalten Sie {{count}} Kampftipps von Sir Rowan",
     "meetTalvar": "Talvar treffen",
     "meetVelanna": "Velanna treffen",
-    "meetOracle": "Einem Orakel begegnen",
-    "meetAllOracles": "Den beiden Orakeln begegnen",
+    "meetOracle": "Dem Orakel oder dem Astronomen begegnen",
+    "meetAllOracles": "Dem Orakel und dem Astronomen begegnen",
     "contributeToBlessing_one": "Einen Beitrag {{count, number}} {emote:unitValues.money} zu einem Segen leisten",
     "contributeToBlessing_other": "Beitragen {{count, number}} {emote:unitValues.money} zu Segnungen",
     "doExpeditions_one": "Erfolgreich abschließen: „ {{count}} “ – Begleiter-Expedition",
@@ -2468,7 +2468,9 @@
     "genericGiveTitle": "{{pseudo}}Erhalt eines Vertrauten",
     "genericGiveNoSlot": "Sie erhalten einen neuen Vertrauten: **{{pet}}**. Sie haben jedoch keinen Platz, um ihn aufzunehmen.",
     "genericGiveGuild": "Sie erhalten einen neuen Vertrauten: **{{pet}}**. Du platzierst ihn in der Gildenhütte.",
-    "genericGivePlayer": "Sie erhalten einen neuen Vertrauten: **{{pet}}**. Sie beschließen, ihn mitzunehmen."
+    "genericGivePlayer": "Sie erhalten einen neuen Vertrauten: **{{pet}}**. Sie beschließen, ihn mitzunehmen.",
+    "iridescent_m": "{emote:other.iridescentPet} Er trägt die Farben des Polarlichts: **er schillert**!",
+    "iridescent_f": "{emote:other.iridescentPet} Sie trägt die Farben des Polarlichts: **sie schillert**!"
   },
   "pveMapsStory": {
     "1001": {
@@ -2617,7 +2619,8 @@
     "87": "Rose aus dem Nichts",
     "88": "Walnusszweig",
     "89": "Weiße Kerze",
-    "90": "Zink"
+    "90": "Zink",
+    "91": "Meteoreisen"
   },
   "plants": {
     "1": "Gewöhnliches Kraut",

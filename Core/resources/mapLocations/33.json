@@ -4,5 +4,6 @@
     "plains"
   ],
   "canBeGoToPlaceMissionDestination": false,
-  "attribute": "main_continent"
+  "attribute": "main_continent",
+  "auroraBand": "none"
 }

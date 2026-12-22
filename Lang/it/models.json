@@ -1731,8 +1731,8 @@
     "meetSirRowan_other": "Ottenete i consigli di combattimento di Sir Rowan su {{count}}",
     "meetTalvar": "Incontrare Talvar",
     "meetVelanna": "Incontrare Velanna",
-    "meetOracle": "Incontrare un oracolo",
-    "meetAllOracles": "Incontrare i due oracoli",
+    "meetOracle": "Incontrare l'Oracolo o l'astronomo",
+    "meetAllOracles": "Incontrare l'Oracolo e l'astronomo",
     "contributeToBlessing_one": "Contribuire {{count, number}} {emote:unitValues.money} a una benedizione",
     "contributeToBlessing_other": "Contribuire {{count, number}} {emote:unitValues.money} alle benedizioni",
     "doExpeditions_one": "Portare a termine con successo {{count}} la spedizione del famiglio",
@@ -2468,7 +2468,9 @@
     "genericGiveTitle": "{{pseudo}}ottenere un animale domestico",
     "genericGiveNoSlot": "Si ottiene un nuovo animale domestico: **{{pet}}**. Tuttavia, non avete spazio per lui.",
     "genericGiveGuild": "Si ottiene un nuovo animale domestico: **{{pet}}**. Mettilo nella capanna della gilda.",
-    "genericGivePlayer": "Si ottiene un nuovo animale domestico: **{{pet}}**. Si decide di portarlo con sé."
+    "genericGivePlayer": "Si ottiene un nuovo animale domestico: **{{pet}}**. Si decide di portarlo con sé.",
+    "iridescent_m": "{emote:other.iridescentPet} Porta i colori dell'aurora: **è iridescente**!",
+    "iridescent_f": "{emote:other.iridescentPet} Porta i colori dell'aurora: **è iridescente**!"
   },
   "pveMapsStory": {
     "1001": {
@@ -2617,7 +2619,8 @@
     "87": "Rosa di niente",
     "88": "Ramo di noce",
     "89": "Candela bianca",
-    "90": "Zinco"
+    "90": "Zinco",
+    "91": "Ferro meteorico"
   },
   "plants": {
     "1": "Erba comune",

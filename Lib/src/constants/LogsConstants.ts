@@ -99,7 +99,10 @@ export enum NumberChangeReason {
 	// Death rework (#5189): the repair bill of /respawn and the repayments of the debt at the notary
 	REPAIR_BILL,
 	DEBT_REPAYMENT,
-	DOCTOR
+	DOCTOR,
+
+	// Real sky
+	SKY
 }
 
 export enum ShopItemType {

@@ -21,4 +21,9 @@ export abstract class MaterialLootConstants {
 	static readonly LOOT_TABLE_MIN_SIZE = 3;
 
 	static readonly LOOT_TABLE_MAX_SIZE = 10;
+
+	static readonly TAGS = {
+		/** The material is only found in the crater of a fireball: no random draw gives it */
+		CRATER_ONLY: "craterOnly"
+	} as const;
 }

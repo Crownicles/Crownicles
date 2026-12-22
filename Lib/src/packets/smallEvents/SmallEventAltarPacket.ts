@@ -80,4 +80,9 @@ export class SmallEventAltarContributedPacket extends SmallEventPacket {
 	 * Whether the Oracle Patron badge was awarded
 	 */
 	badgeAwarded!: boolean;
+
+	/**
+	 * A grazer makes the Echo Stones vibrate: the contribution weighed more in the pool
+	 */
+	stonesVibrating?: boolean;
 }

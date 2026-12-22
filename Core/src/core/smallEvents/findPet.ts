@@ -6,11 +6,17 @@ import { PET_ENTITY_GIVE_RETURN } from "../../../../Lib/src/constants/PetConstan
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { SmallEventFindPetPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventFindPetPacket";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
+import { SkyConstants } from "../../../../Lib/src/constants/SkyConstants";
+import { isAuroraNightOnRoad } from "../sky/SkyZone";
 
 export const smallEventFuncs: SmallEventFuncs = {
 	canBeExecuted: Maps.isOnContinent,
+
+	// The beasts come out to watch the aurora
+	getWeightMultiplier: async player => await isAuroraNightOnRoad(player) ? SkyConstants.AURORA.FIND_PET_WEIGHT_MULTIPLIER : 1,
 	executeSmallEvent: async (player, { response }): Promise<void> => {
 		const pet = PetEntities.generateRandomPetEntityNotGuild();
+		pet.iridescent = await isAuroraNightOnRoad(player);
 		let guild;
 
 		// Search if the user has a guild
@@ -29,7 +35,8 @@ export const smallEventFuncs: SmallEventFuncs = {
 			petIsReceivedByGuild: giveReturn === PET_ENTITY_GIVE_RETURN.GUILD, // Give to the guild or the player
 			isPetFood: RandomUtils.crowniclesRandom.bool() && Boolean(guild), // 50 % chance if the player is in a guild
 			petTypeID: pet.typeId,
-			petSex: pet.sex
+			petSex: pet.sex,
+			...pet.iridescent ? { iridescent: true } : {}
 		}));
 	}
 };

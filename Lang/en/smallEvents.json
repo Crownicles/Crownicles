@@ -781,123 +781,59 @@
     }
   },
   "space": {
-    "before_search_format": "{{seIntro}}{{intro}}. {{searchAction}}.\n\n{emote:other.telescope} *{{search}}*.",
-    "after_search_format": "{{oldMessage}}\n\n{{actionIntro}}, {{action}} **{{specific}}**. {{outro}}.",
     "intro": [
-      "you encounter an oracle who pretends to be called **{{name}}**",
-      "a man seems strange to you, so you go meet him. He says to be an oracle by the name of **{{name}}**",
-      "you encounter an oracle named **{{name}}**",
-      "you pass by an oracle who is calling you out. He says his name is **{{name}}**",
-      "you are called out by a man who says to be called **{{name}}**",
-      "an oracle named **{{name}}** accosts you",
-      "a foreigner pretending to be named **{{name}}** asks you to come closer",
-      "a man who emerges from nowhere runs towards you and presents himself as **{{name}}**",
-      "a suspicious unknown asks you to come closer, after which he tells you his name is **{{name}}**"
-    ],
-    "searchAction": [
-      "He tells you he can give you information about the sky, but he needs time to observe it",
-      "He says he is able to give you information about the sky as long as you give him a little time",
-      "He tells you that if you give him time, he would be able to give you information about the sky",
-      "He says he can give information about the sky if he is given the necessary time",
-      "He claims to be able to read in the stars provided that you give him time",
-      "He claims to be able to give you information about the sky if you give him some of your time"
+      "you come across **Ambroise Longview**, a travelling astronomer who deciphers ancient Celestrin sky charts.",
+      "**Ambroise Longview**, the astronomer of the roads, has spread his Celestrin charts on a tree stump.",
+      "by the side of the road, **Ambroise Longview** is copying the figures from an old Celestrin sky chart.",
+      "you find **Ambroise Longview** again, bent over his long copper telescope, a Celestrin chart on his knees."
     ],
     "search": [
-      "The man looks at the sky in a small device",
-      "He lies on the ground and looks at the sky",
-      "The man begins to contemplate the sky",
-      "He seems focused on looking at something in the sky",
-      "Leaning on his refracting telescope, he observes the celestial vault with attention",
-      "The oracle observes the sky with attention",
-      "He lifts his head to carefully contemplate the sky",
-      "He starts to intensely scrutinize the stars",
-      "The man sits against a tree and contemplates the sky",
-      "The man lies on the ground and looks up to the sky"
+      "He measures an angle between two stars and redoes his sums.",
+      "He compares the sky with his chart and scribbles a few figures.",
+      "He puts his eye to his telescope and counts under his breath.",
+      "He unrolls a second chart and follows a long curved line with his finger."
     ],
-    "actionIntro": [
-      "After a few minutes",
-      "A short while after",
-      "A couple of minutes later",
-      "After making you wait a few minutes",
-      "After a little wait",
-      "A few moments later",
-      "After waiting a handful of seconds"
+    "telescopeGift": "{emote:other.telescope} He gives you a small copper telescope and shows you how to adjust it. You will be able to **observe the sky** from {command:inventory}.",
+    "fireball": "{emote:sky.fireball} Before anything else, he warns you that a fireball fell on the road between **{{startMap}}** and **{{endMap}}**: its crater there will stay hot for a few more hours.",
+    "dayObject": [
+      "{emote:sky.asteroid} The heavenly body passing closest today is **{{name}}**, {{size}}. It will stay at {{distance, number}} times the distance of the Moon.",
+      "{emote:sky.asteroid} He has worked out the path of **{{name}}**, {{size}}: it is the closest heavenly body of the day, at {{distance, number}} times the distance of the Moon.",
+      "{emote:sky.asteroid} His charts point to **{{name}}**, {{size}}. No heavenly body passes closer today, and it stays at {{distance, number}} times the distance of the Moon."
     ],
-    "action": [
-      "he informs you that",
-      "he lets you know that",
-      "he informs you that",
-      "he tells you that",
-      "he starts to tell you that",
-      "he declares that"
+    "hazardous": " It is one of those he watches closely.",
+    "cloudy": [
+      "{emote:sky.asteroid} Clouds hide the sky from him: he cannot say anything about today's heavenly bodies.",
+      "{emote:sky.asteroid} The sky is overcast. He folds his chart, as there is nothing to see."
     ],
-    "outro": [
-      "You are leaving astonished by this news",
-      "You resume your way dreaming",
-      "You thank him and leave happy to know this news",
-      "You leave him your eyes full of stars",
-      "You leave without regretting having stopped by",
-      "You go back on your way perplexed"
-    ],
-    "nObjectsCrossTheSky_one": "{{count}} object will cross",
-    "nObjectsCrossTheSky_other": "{{count}} objects will cross",
-    "days_one": "day",
-    "days_other": "days",
-    "specific": {
-      "neoWS": [
-        "{{objectWhichWillCrossTheSky}} sky today",
-        "object named \"{{randomObjectName}}\" with diameter of about {{randomObjectDiameter}} meters passes close to planet today",
-        "object named \"{{randomObjectName}}\" passes at a distance of about {{randomObjectDistance}} million kilometers from the planet",
-        "asteroid named \"{{randomObjectName}}\" passes our planet by about {{randomObjectDistance}} million kilometers",
-        "the asteroid of the name \"{{randomObjectName}}\" may be visible today",
-        "the asteroid named \"{{randomObjectName}}\" will pass near the planet",
-        "the asteroid named \"{{randomObjectName}}\" will pass to {{randomObjectDistance}} million kilometers of us"
-      ],
-      "moonPhase": [
-        "it's {{mainValue}} right now",
-        "{{mainValue}} currently lights up the sky",
-        "behind the clouds hides {{mainValue}}",
-        "the parsimonious sky gives a glimpse of {{mainValue}}"
-      ],
-      "nextFullMoon": [
-        "the next full moon is in {{mainValue}} {{days}}",
-        "the full moon will glow in {{mainValue}} {{days}}",
-        "we'll see the full moon in {{mainValue}} {{days}}",
-        "in {{mainValue}} {{days}}, we can observe the full moon"
-      ],
-      "nextPartialLunarEclipse": [
-        "the next partial lunar eclipse is in {{mainValue}} {{days}}",
-        "in {{mainValue}} {{days}}, a partial lunar eclipse will be visible",
-        "in the coming {{mainValue}} {{days}} , you'll be lucky enough to witness a partial lunar eclipse.",
-        "the time before seeing the next partial moon eclipse is {{mainValue}} {{days}}"
-      ],
-      "nextTotalLunarEclipse": [
-        "the next total lunar eclipse is in {{mainValue}} {{days}}",
-        "by {{mainValue}} {{days}}, you'll see a complete lunar eclipse",
-        "in the coming {{mainValue}} {{days}}, you'll be lucky enough to witness a total lunar eclipse",
-        "if you look at the sky in {{mainValue}} {{days}}, you can contemplate a total lunar eclipse"
-      ]
+    "sizes": {
+      "cart": "no bigger than a cart",
+      "house": "as big as a house",
+      "tower": "as tall as a castle tower",
+      "village": "as wide as Coco Village",
+      "city": "as big as the whole of Ville Forte",
+      "mountain": "as large as a mountain"
     },
-    "moonPhases": [
-      "the new Moon",
-      "the first quarter of the Moon",
-      "the full Moon",
-      "the last quarter of the Moon"
-    ],
-    "names": [
-      "Claude",
-      "Pierre Alphonse",
-      "Friedrich",
-      "Wilhelm",
-      "Nicolas",
-      "Clyde",
-      "Tycho",
-      "Giordano",
-      "Johannes",
-      "Jean-Dominique",
-      "Isaac",
-      "Edwin",
-      "Albert"
+    "agendaTitle": "Here is what he expects over the next two days:",
+    "agendaEmpty": "He expects nothing special over the next two days.",
+    "agenda": {
+      "rendezvous": "{emote:sky.asteroid} {{time}}: **{{name}}** passes by, to be observed with the telescope.",
+      "grazer": "{emote:sky.grazer} {{time}}: the small heavenly body **{{name}}** passes closer than the Moon, and the Echo Stones will tremble.",
+      "fullMoon": "{emote:sky.fullMoon} {{time}}: the full moon.",
+      "eclipse_sun": "{emote:sky.eclipse} {{time}}: the Moon will hide the Sun.",
+      "eclipse_moon": "{emote:sky.eclipse} {{time}}: the Moon will enter the shadow of the Earth.",
+      "aurora": "{emote:sky.aurora} {{time}}: an aurora will light up the sky, {{zone}}.",
+      "auroraForecast": "{emote:sky.aurora} {{time}}: an aurora might appear."
+    },
+    "auroraZones": {
+      "north": "in the north of the land",
+      "celestrum": "from the north of the land to the Celestrum mountains",
+      "continent": "all over the land"
+    },
+    "outro": [
+      "You set off again, your nose in the air.",
+      "You thank him and set off again.",
+      "He goes back to his sums, and you to your road.",
+      "You leave him with your head full of stars."
     ]
   },
   "findPet": {
@@ -2686,7 +2622,9 @@
       "You remain motionless, lost in thought. The oracle waits patiently, then, noticing your lack of reaction, turns away to the altar and resumes her silent vigil.",
       "Silence stretches out between you and the oracle. Eventually, he drops his hands and returns to his contemplation of the runes, leaving you to continue on your way."
     ],
-    "firstEncounter": "a golden glow through the fog draws you to a stone altar covered with ancient runes. A veiled-faced oracle stands motionless before the edifice.\n\nWith a slow gesture, he points to the altar: the runes tell the story of blessings, ancestral forces that travelers can awaken by joining their offerings. When the collective pot reaches its threshold, a blessing is showered on every adventurer in the world, conferring temporary power.\n\nThe oracle approaches and traces a runic mark on your wrist with his fingertips. Your skin tingles where the incandescent lines are etched, then the sensation subsides. This mark now links you to the mysteries of the altar. You can check the status of your blessings at any time using the {command:blessing}command."
+    "firstEncounter": "a golden glow through the fog draws you to a stone altar covered with ancient runes. A veiled-faced oracle stands motionless before the edifice.\n\nWith a slow gesture, he points to the altar: the runes tell the story of blessings, ancestral forces that travelers can awaken by joining their offerings. When the collective pot reaches its threshold, a blessing is showered on every adventurer in the world, conferring temporary power.\n\nThe oracle approaches and traces a runic mark on your wrist with his fingertips. Your skin tingles where the incandescent lines are etched, then the sensation subsides. This mark now links you to the mysteries of the altar. You can check the status of your blessings at any time using the {command:blessing}command.",
+    "vibration": "\n\n{emote:sky.grazer} The stone trembles under a heavenly body that passed very close: every coin offered counts double in the pot.",
+    "vibrationContribution": " Under the trembling, your offering counted double."
   },
   "farmer": {
     "stories": [
@@ -2878,5 +2816,13 @@
   },
   "outcomeTimeGain": {
     "story": "{{story}} You have gained **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+  },
+  "crater": {
+    "loot": "{{emote}} **{{name}}** x{{quantity}}",
+    "stories": [
+      "you discover a still warm crater by the side of the road between **{{startMap}}** and **{{endMap}}**. Searching through the blackened earth, you pick up:",
+      "between **{{startMap}}** and **{{endMap}}**, fallen trees lead you to a smoking hole. At the bottom, among the glassy stones, you find:",
+      "on the road between **{{startMap}}** and **{{endMap}}**, the fireball has dug into the ground. You climb down into the crater and come out with your arms full:"
+    ]
   }
 }

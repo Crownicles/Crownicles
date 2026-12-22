@@ -1731,8 +1731,8 @@
     "meetSirRowan_other": "Consigue en {{count}} consejos de lucha de Sir Rowan",
     "meetTalvar": "Conoce Talvar",
     "meetVelanna": "Conoce a Velanna",
-    "meetOracle": "Conoce a un oráculo",
-    "meetAllOracles": "Conoce a los dos oráculos",
+    "meetOracle": "Conoce al Oráculo o al astrónomo",
+    "meetAllOracles": "Conoce al Oráculo y al astrónomo",
     "contributeToBlessing_one": "Contribuir {{count, number}} {emote:unitValues.money} a una bendición",
     "contributeToBlessing_other": "Contribuir {{count, number}} {emote:unitValues.money} a las bendiciones",
     "doExpeditions_one": "Superar la misión « {{count}} » de expedición de mascotas",
@@ -2468,7 +2468,9 @@
     "genericGiveTitle": "{{pseudo}}obtener un animal de compañía",
     "genericGiveNoSlot": "Tienes una nueva mascota: **{{pet}}**. Sin embargo, no tienes espacio para él.",
     "genericGiveGuild": "Tienes una nueva mascota: **{{pet}}**. Colócala en la cabaña del gremio.",
-    "genericGivePlayer": "Tienes una nueva mascota: **{{pet}}**. Decides llevártelo contigo."
+    "genericGivePlayer": "Tienes una nueva mascota: **{{pet}}**. Decides llevártelo contigo.",
+    "iridescent_m": "{emote:other.iridescentPet} Lleva los colores de la aurora: **¡es iridiscente**!",
+    "iridescent_f": "{emote:other.iridescentPet} Lleva los colores de la aurora: **¡es iridiscente**!"
   },
   "pveMapsStory": {
     "1001": {
@@ -2617,7 +2619,8 @@
     "87": "Rosa de la nada",
     "88": "Rama de nogal",
     "89": "Vela blanca",
-    "90": "Zinc"
+    "90": "Zinc",
+    "91": "Hierro meteórico"
   },
   "plants": {
     "1": "Hierba común",

@@ -69,7 +69,11 @@ function getSealedLetterStepHintParams(stepIndex: number): QuestStepHintParams {
 const QUEST_STEP_HINT_PARAMS: Record<StepQuestId, (stepIndex: number) => QuestStepHintParams> = {
 	[QUEST_IDS.EXPEDITION_TALISMANS]: () => ({ level: ExpeditionConstants.TALISMAN_EVENT.TALISMAN_MIN_LEVEL }),
 	[QUEST_IDS.SEEDS]: stepIndex => getSeedStepHintParams(QuestConstants.SEEDS_STEP_PLANTS[QuestConstants.STEPS[QUEST_IDS.SEEDS][stepIndex]]),
-	[QUEST_IDS.SEALED_LETTER]: getSealedLetterStepHintParams
+	[QUEST_IDS.SEALED_LETTER]: getSealedLetterStepHintParams,
+	[QUEST_IDS.SKY_NOTEBOOK]: () => ({
+		nightStart: PlantConstants.NIGHT_THRESHOLDS.EVENING,
+		nightEnd: PlantConstants.NIGHT_THRESHOLDS.MORNING
+	})
 };
 
 /**

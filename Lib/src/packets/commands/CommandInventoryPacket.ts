@@ -5,6 +5,7 @@ import { MainItemDetails } from "../../types/MainItemDetails";
 import { SupportItemDetails } from "../../types/SupportItemDetails";
 import { MaterialQuantity } from "../../types/MaterialQuantity";
 import { PlantId } from "../../constants/PlantConstants";
+import { SpecialItemId } from "../../types/SpecialItem";
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class CommandInventoryPacketReq extends CrowniclesPacket {
@@ -75,4 +76,9 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 	 * Whether the player has the Heart of the Sylvan talisman (remote garden harvest)
 	 */
 	hasRemoteHarvestTalisman?: boolean;
+
+	/**
+	 * Special items kept with the talismans
+	 */
+	specialItems?: SpecialItemId[];
 }

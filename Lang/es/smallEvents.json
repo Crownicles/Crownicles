@@ -781,123 +781,59 @@
     }
   },
   "space": {
-    "before_search_format": "{{seIntro}}{{intro}}. {{searchAction}}.\n\n{emote:other.telescope} *{{search}}*.",
-    "after_search_format": "{{oldMessage}}\n\n{{actionIntro}} {{action}}{{specific}} {{outro}}** **. .",
     "intro": [
-      "{{name}}te encuentras con un oráculo que dice llamarse ** **",
-      "Un hombre te parece extraño, así que vas a su encuentro.{{name}}Dice ser un oráculo llamado ** **",
-      "{{name}}te encuentras con un oráculo llamado ** **",
-      "pasas junto a un oráculo que te llama.{{name}}Dice que su nombre es ** **",
-      "{{name}}se te acerca un hombre que dice llamarse ** **",
-      "{{name}}un oráculo llamado ** ** te llama",
-      "{{name}}un desconocido que dice llamarse ** ** le pide que se acerque",
-      "{{name}}un hombre aparece de la nada, corre hacia ti y se presenta como ** **",
-      "{{name}}un desconocido sospechoso te pide que te acerques, tras lo cual te dice que se llama ** **"
-    ],
-    "searchAction": [
-      "Te dice que puede darte información sobre el cielo, pero que necesita tiempo para observarlo.",
-      "Afirma ser capaz de darte información sobre el cielo, siempre que le des algo de tiempo.",
-      "Te dice que si le das tiempo suficiente, podrá darte información sobre el cielo.",
-      "Dice que puede dar información sobre el cielo si se le da tiempo suficiente.",
-      "Este afirma ser capaz de leer las estrellas si le das tiempo suficiente.",
-      "Afirma poder darte información sobre el cielo si le dedicas un poco de tu tiempo."
+      "te cruzas con **Ambroise Catalejo**, un astrónomo ambulante que descifra antiguos mapas celestrinos del cielo.",
+      "**Ambroise Catalejo**, el astrónomo de los caminos, ha extendido sus mapas celestrinos sobre un tocón.",
+      "al borde del camino, **Ambroise Catalejo** copia las cifras de un viejo mapa celestrino del cielo.",
+      "vuelves a encontrar a **Ambroise Catalejo** inclinado sobre su largo catalejo de cobre, con un mapa celestrino en las rodillas."
     ],
     "search": [
-      "El hombre mira al cielo en una pequeña cámara",
-      "Se tumba en el suelo y mira al cielo",
-      "El hombre comienza a contemplar el cielo",
-      "Parece estar concentrado mirando algo en el cielo",
-      "Inclinado sobre su telescopio, observa con atención la bóveda celeste",
-      "El oráculo observa atentamente el cielo",
-      "Levanta la cabeza para mirar bien el cielo",
-      "Comienza a escudriñar las estrellas intensamente",
-      "El hombre se sienta contra un árbol y contempla el cielo",
-      "El hombre se tumba en el suelo y mira al cielo"
+      "Mide un ángulo entre dos estrellas y rehace sus cálculos.",
+      "Compara el cielo con su mapa y garabatea unas cifras.",
+      "Pega el ojo a su catalejo y cuenta en voz baja.",
+      "Desenrolla un segundo mapa y sigue con el dedo una larga línea curva."
     ],
-    "actionIntro": [
-      "Después de unos minutos",
-      "Poco después",
-      "Unos minutos más tarde",
-      "Después de hacerte esperar unos minutos",
-      "Tras una breve espera",
-      "Unos instantes después",
-      "Tras esperar unos segundos"
+    "telescopeGift": "{emote:other.telescope} Te regala un pequeño catalejo de cobre y te enseña a ajustarlo. Podrás **observar el cielo** desde {command:inventory}.",
+    "fireball": "{emote:sky.fireball} Antes de nada, te avisa de que ha caído una bola de fuego en el camino entre **{{startMap}}** y **{{endMap}}**: su cráter seguirá caliente allí unas horas más.",
+    "dayObject": [
+      "{emote:sky.asteroid} El astro que pasa más cerca hoy es **{{name}}**, {{size}}. Se quedará a {{distance, number}} veces la distancia de la Luna.",
+      "{emote:sky.asteroid} Ha calculado el camino de **{{name}}**, {{size}}: es el astro más cercano del día, a {{distance, number}} veces la distancia de la Luna.",
+      "{emote:sky.asteroid} Sus mapas señalan **{{name}}**, {{size}}. Hoy ningún astro pasa más cerca, y se queda a {{distance, number}} veces la distancia de la Luna."
     ],
-    "action": [
-      "le informa de que",
-      "le informa de que",
-      "anuncia que",
-      "te dice que",
-      "empieza a decirte que",
-      "declara que"
+    "hazardous": " Es uno de los que vigila de cerca.",
+    "cloudy": [
+      "{emote:sky.asteroid} Las nubes le tapan el cielo: no puede decir nada de los astros de hoy.",
+      "{emote:sky.asteroid} El cielo está cubierto. Dobla su mapa, ya que no se ve nada."
     ],
-    "outro": [
-      "Saldrá asombrado de esta noticia",
-      "Reanudas tu viaje de ensueño",
-      "Le da las gracias y se marcha contento por la noticia.",
-      "Lo dejas con estrellas en los ojos",
-      "Se irá sin arrepentirse de su parada",
-      "Sigues tu camino perplejo"
-    ],
-    "nObjectsCrossTheSky_one": "{{count}} objeto cruzará",
-    "nObjectsCrossTheSky_other": "{{count}} objetos pasarán por",
-    "days_one": "día",
-    "days_other": "días",
-    "specific": {
-      "neoWS": [
-        "{{objectWhichWillCrossTheSky}} el cielo hoy",
-        "{{randomObjectName}} {{randomObjectDiameter}} el objeto llamado \" \", de unos metros de diámetro, pasa hoy cerca del planeta",
-        "{{randomObjectName}} {{randomObjectDistance}} el objeto llamado \" \" pasa a una distancia de alrededor de un millón de kilómetros del planeta",
-        "{{randomObjectName}} {{randomObjectDistance}} el asteroide llamado \" \" pasa a nuestro planeta a unos millones de kilómetros",
-        "{{randomObjectName}}el asteroide llamado \" \" puede ser visible hoy",
-        "{{randomObjectName}}el asteroide llamado \" \" pasará cerca del planeta",
-        "{{randomObjectName}} {{randomObjectDistance}} el asteroide llamado \" \" pasará a menos de un millón de kilómetros de nosotros"
-      ],
-      "moonPhase": [
-        "{{mainValue}} es en este momento",
-        "{{mainValue}} está iluminando el cielo",
-        "{{mainValue}}detrás de las nubes está",
-        "{{mainValue}}el escaso cielo deja entrever"
-      ],
-      "nextFullMoon": [
-        "{{mainValue}} {{days}}la próxima luna llena es en",
-        "{{mainValue}} {{days}}la luna llena brillará",
-        "{{mainValue}} {{days}}podemos ver la luna llena en",
-        "en {{mainValue}} {{days}}, se puede ver la luna llena"
-      ],
-      "nextPartialLunarEclipse": [
-        "{{mainValue}} {{days}}el próximo eclipse parcial de luna será en",
-        "en {{mainValue}} {{days}}, será visible un eclipse parcial de luna",
-        "en la próxima {{mainValue}} {{days}} , tendrá la suerte de presenciar un eclipse lunar parcial",
-        "{{mainValue}} {{days}}el momento de ver el próximo eclipse parcial de luna es"
-      ],
-      "nextTotalLunarEclipse": [
-        "{{mainValue}} {{days}}el próximo eclipse total de luna será en",
-        "en {{mainValue}} {{days}}, verá un eclipse lunar completo",
-        "en la próxima {{mainValue}} {{days}} , tendrá la suerte de presenciar un eclipse lunar total",
-        "si mira al cielo en {{mainValue}} {{days}}, podrá ver un eclipse lunar total"
-      ]
+    "sizes": {
+      "cart": "no más grande que una carreta",
+      "house": "grande como una casa",
+      "tower": "alto como una torre del castillo",
+      "village": "ancho como Coco Village",
+      "city": "grande como toda Ciudad fuerte",
+      "mountain": "tan grande como una montaña"
     },
-    "moonPhases": [
-      "la Luna nueva",
-      "el primer cuarto de la Luna",
-      "la Luna llena",
-      "el último cuarto de la Luna"
-    ],
-    "names": [
-      "Claude",
-      "Pierre Alphonse",
-      "Friedrich",
-      "Wilhelm",
-      "Nicolas",
-      "Clyde",
-      "Tycho",
-      "Giordano",
-      "Johannes",
-      "Jean-Dominique",
-      "Isaac",
-      "Edwin",
-      "Albert"
+    "agendaTitle": "Esto es lo que espera en los próximos dos días:",
+    "agendaEmpty": "No espera nada especial en los próximos dos días.",
+    "agenda": {
+      "rendezvous": "{emote:sky.asteroid} {{time}}: pasa **{{name}}**, para observarlo con el catalejo.",
+      "grazer": "{emote:sky.grazer} {{time}}: el pequeño astro **{{name}}** pasa más cerca que la Luna, y las Piedras del Eco vibrarán.",
+      "fullMoon": "{emote:sky.fullMoon} {{time}}: la luna llena.",
+      "eclipse_sun": "{emote:sky.eclipse} {{time}}: la Luna tapará el Sol.",
+      "eclipse_moon": "{emote:sky.eclipse} {{time}}: la Luna entrará en la sombra de la Tierra.",
+      "aurora": "{emote:sky.aurora} {{time}}: una aurora iluminará el cielo, {{zone}}.",
+      "auroraForecast": "{emote:sky.aurora} {{time}}: podría aparecer una aurora."
+    },
+    "auroraZones": {
+      "north": "en el norte de la región",
+      "celestrum": "desde el norte de la región hasta el macizo del Celestrum",
+      "continent": "en toda la región"
+    },
+    "outro": [
+      "Sigues tu camino, mirando al cielo.",
+      "Le das las gracias y te marchas.",
+      "Él vuelve a sus cálculos, y tú a tu camino.",
+      "Te despides de él con la cabeza llena de estrellas."
     ]
   },
   "findPet": {
@@ -2686,7 +2622,9 @@
       "Te quedas inmóvil, absorto en tus pensamientos. La oráculo espera pacientemente y, al notar tu falta de reacción, se vuelve hacia el altar y reanuda su silenciosa vigilia.",
       "El silencio se extiende entre el oráculo y tú. El oráculo finalmente baja las manos y vuelve a su contemplación de las runas, dejándote continuar tu camino."
     ],
-    "firstEncounter": "Un resplandor dorado a través de la niebla te atrae hacia un altar de piedra cubierto de runas antiguas. Un oráculo de rostro velado permanece inmóvil frente al edificio.\n\nCon un gesto lento, señala el altar: las runas cuentan la historia de las bendiciones, las fuerzas ancestrales que los viajeros pueden despertar uniendo sus ofrendas. Cuando el cesto colectivo alcanza su umbral, una bendición se derrama sobre todos los aventureros del mundo, otorgándoles un poder temporal.\n\nEl oráculo se acerca y traza una marca rúnica en tu muñeca con la punta de los dedos. Sientes un cosquilleo en la piel donde se han grabado las líneas incandescentes, pero luego la sensación se calma. Esta marca te vincula ahora a los misterios del altar. Puedes comprobar el estado de las bendiciones en cualquier momento utilizando el comando en {command:blessing}."
+    "firstEncounter": "Un resplandor dorado a través de la niebla te atrae hacia un altar de piedra cubierto de runas antiguas. Un oráculo de rostro velado permanece inmóvil frente al edificio.\n\nCon un gesto lento, señala el altar: las runas cuentan la historia de las bendiciones, las fuerzas ancestrales que los viajeros pueden despertar uniendo sus ofrendas. Cuando el cesto colectivo alcanza su umbral, una bendición se derrama sobre todos los aventureros del mundo, otorgándoles un poder temporal.\n\nEl oráculo se acerca y traza una marca rúnica en tu muñeca con la punta de los dedos. Sientes un cosquilleo en la piel donde se han grabado las líneas incandescentes, pero luego la sensación se calma. Esta marca te vincula ahora a los misterios del altar. Puedes comprobar el estado de las bendiciones en cualquier momento utilizando el comando en {command:blessing}.",
+    "vibration": "\n\n{emote:sky.grazer} La piedra vibra bajo un astro que ha pasado muy cerca: cada moneda ofrecida cuenta doble en el fondo.",
+    "vibrationContribution": " Con la vibración, tu ofrenda ha contado doble."
   },
   "farmer": {
     "stories": [
@@ -2878,5 +2816,13 @@
   },
   "outcomeTimeGain": {
     "story": "{{story}} Has ganado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu camino."
+  },
+  "crater": {
+    "loot": "{{emote}} **{{name}}** x{{quantity}}",
+    "stories": [
+      "descubres un cráter todavía tibio al borde del camino entre **{{startMap}}** y **{{endMap}}**. Al rebuscar en la tierra ennegrecida, recoges:",
+      "entre **{{startMap}}** y **{{endMap}}**, unos árboles caídos te llevan hasta un agujero humeante. En el fondo, entre las piedras vitrificadas, encuentras:",
+      "en el camino entre **{{startMap}}** y **{{endMap}}**, la bola de fuego ha excavado la tierra. Bajas al cráter y sales de él con los brazos cargados:"
+    ]
   }
 }

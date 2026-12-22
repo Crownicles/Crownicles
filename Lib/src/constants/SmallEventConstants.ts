@@ -5,6 +5,9 @@ import {
 import type { Biome } from "../types/Biome";
 
 export abstract class SmallEventConstants {
+	/** Small event in which the player meets the astronomer */
+	static readonly ASTRONOMER_SMALL_EVENT = "space";
+
 	/**
 	 * Small events met on a path before a guaranteed small event can be drawn: it replaces the random draw of the next one,
 	 * so at most one small event is guaranteed per path

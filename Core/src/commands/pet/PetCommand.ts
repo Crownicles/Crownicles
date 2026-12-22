@@ -20,6 +20,7 @@ import {
 	ExpeditionConstants, ExpeditionLocationType
 } from "../../../../Lib/src/constants/ExpeditionConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { applyIridescence } from "../../core/expeditions/ExpeditionRisk";
 
 export default class PetCommand {
 	@commandRequires(CommandPetPacketReq, {
@@ -57,7 +58,7 @@ export default class PetCommand {
 				expeditionInfo = {
 					endTime: currentExpedition.endDate.getTime(),
 					startTime: currentExpedition.startDate.getTime(),
-					riskRate: currentExpedition.riskRate,
+					riskRate: applyIridescence(currentExpedition.riskRate, pet.iridescent),
 					difficulty: currentExpedition.difficulty,
 					locationType: currentExpedition.locationType as ExpeditionLocationType,
 					mapLocationId: currentExpedition.mapLocationId,

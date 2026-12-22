@@ -53,6 +53,11 @@ export type AdditionalLockKeysLike = (player: Player) => Promise<LockKey<Model>[
  */
 export type IsGuaranteedLike = (player: Player) => Promise<boolean>;
 
+/**
+ * How many times more often than its rarity a small event is drawn for the player right now
+ */
+export type GetWeightMultiplierLike = (player: Player) => Promise<number>;
+
 export type SmallEventFuncs = {
 	canBeExecuted: CanBeExecutedLike;
 	executeSmallEvent: ExecuteSmallEventLike;
@@ -67,6 +72,8 @@ export type SmallEventFuncs = {
 	 * Checked on the eligible small events before the random draw: the first guaranteed one is chosen
 	 */
 	isGuaranteed?: IsGuaranteedLike;
+
+	getWeightMultiplier?: GetWeightMultiplierLike;
 };
 
 type SmallEventModule = {

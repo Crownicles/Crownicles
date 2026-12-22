@@ -1731,8 +1731,8 @@
     "meetSirRowan_other": "Receive {{count}} fighting tips from Sir Rowan",
     "meetTalvar": "Meet Talvar",
     "meetVelanna": "Meet Velanna",
-    "meetOracle": "Meet an oracle",
-    "meetAllOracles": "Meet the two oracles",
+    "meetOracle": "Meet the Oracle or the astronomer",
+    "meetAllOracles": "Meet the Oracle and the astronomer",
     "contributeToBlessing_one": "Contribute {{count, number}} {emote:unitValues.money} to a blessing",
     "contributeToBlessing_other": "Contribute {{count, number}} {emote:unitValues.money} to blessings",
     "doExpeditions_one": "Complete {{count}} pet expedition",
@@ -2468,7 +2468,9 @@
     "genericGiveTitle": "{{pseudo}} obtaining a pet",
     "genericGiveNoSlot": "You get a new pet: **{{pet}}**. However, you don't have room for it.",
     "genericGiveGuild": "You get a new pet: **{{pet}}**. Place it in the guild hut.",
-    "genericGivePlayer": "You get a new pet: **{{pet}}**. You decide to take him with you."
+    "genericGivePlayer": "You get a new pet: **{{pet}}**. You decide to take him with you.",
+    "iridescent_m": "{emote:other.iridescentPet} He wears the colors of the aurora: **he is iridescent**!",
+    "iridescent_f": "{emote:other.iridescentPet} She wears the colors of the aurora: **she is iridescent**!"
   },
   "pveMapsStory": {
     "1001": {
@@ -2617,7 +2619,8 @@
     "87": "Novice Rose",
     "88": "Walnut Branch",
     "89": "White Candle",
-    "90": "Zinc"
+    "90": "Zinc",
+    "91": "Meteoric Iron"
   },
   "plants": {
     "1": "Common grass",

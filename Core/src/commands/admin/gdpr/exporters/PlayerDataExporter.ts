@@ -19,6 +19,8 @@ import { ScheduledExpeditionNotification } from "../../../../core/database/game/
 import { ScheduledGardenNotification } from "../../../../core/database/game/models/ScheduledGardenNotification";
 import { DwarfPetsSeen } from "../../../../core/database/game/models/DwarfPetsSeen";
 import { PlayerTalismans } from "../../../../core/database/game/models/PlayerTalismans";
+import { PlayerSkyObservation } from "../../../../core/database/game/models/PlayerSkyObservation";
+import { PlayerSpecialItem } from "../../../../core/database/game/models/PlayerSpecialItem";
 import { Material } from "../../../../core/database/game/models/Material";
 import { Homes } from "../../../../core/database/game/models/Home";
 import { PlayerPlantSlot } from "../../../../core/database/game/models/PlayerPlantSlot";
@@ -159,6 +161,7 @@ async function exportPetData(
 					nickname: pet.nickname,
 					sex: pet.sex,
 					lovePoints: pet.lovePoints,
+					iridescent: pet.iridescent,
 					hungrySince: pet.hungrySince,
 					creationDate: pet.creationDate,
 					createdAt: pet.createdAt,
@@ -280,6 +283,31 @@ async function exportPlayerMaterials(playerId: number, csvFiles: GDPRCsvFiles): 
 }
 
 /**
+ * Exports the observations of the sky and the special items (files 26-27)
+ */
+async function exportSkyData(playerId: number, csvFiles: GDPRCsvFiles): Promise<void> {
+	const observations = await PlayerSkyObservation.findAll({ where: { playerId } });
+	if (observations.length > 0) {
+		csvFiles["26_sky_observations.csv"] = toCSV(observations.map(observation => ({
+			skyEventId: observation.skyEventId,
+			eventType: observation.eventType,
+			hazardous: observation.hazardous,
+			createdAt: observation.createdAt,
+			updatedAt: observation.updatedAt
+		})));
+	}
+
+	const specialItems = await PlayerSpecialItem.findAll({ where: { playerId } });
+	if (specialItems.length > 0) {
+		csvFiles["27_special_items.csv"] = toCSV(specialItems.map(item => ({
+			itemId: item.itemId,
+			createdAt: item.createdAt,
+			updatedAt: item.updatedAt
+		})));
+	}
+}
+
+/**
  * Exports miscellaneous player data (files 09-12)
  */
 async function exportMiscData(
@@ -308,6 +336,8 @@ async function exportMiscData(
 			}
 		]);
 	}
+
+	await exportSkyData(player.id, csvFiles);
 
 	const dwarfPets = await DwarfPetsSeen.findAll({ where: { playerId: player.id } });
 	if (dwarfPets.length > 0) {

@@ -4,5 +4,6 @@
     "forest"
   ],
   "canBeGoToPlaceMissionDestination": false,
-  "attribute": "haunted"
+  "attribute": "haunted",
+  "auroraBand": "none"
 }

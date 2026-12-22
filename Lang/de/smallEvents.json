@@ -781,123 +781,59 @@
     }
   },
   "space": {
-    "before_search_format": "{{seIntro}}{{intro}}. {{searchAction}}.\n\n{emote:other.telescope} *{{search}}*.",
-    "after_search_format": "{{oldMessage}}\n\n{{actionIntro}} {{action}} **{{specific}}**. {{outro}}.",
     "intro": [
-      "treffen Sie auf ein Orakel, das vorgibt, sich **{{name}}** zu nennen.",
-      "ein Mann kommt Ihnen seltsam vor, also gehen Sie auf ihn zu. Er behauptet, ein Orakel mit dem Namen **{{name}}** zu sein.",
-      "treffen Sie auf ein Orakel mit dem Namen **{{name}}**",
-      "gehen Sie an einem Orakel vorbei, das Sie anspricht. Er sagt, sein Name sei **{{name}}**.",
-      "werden Sie von einem Mann angesprochen, der sagt, dass er **{{name}}** heißt.",
-      "ein Orakel mit dem Namen **{{name}}** apostrophiert Sie",
-      "ein Fremder, der behauptet, sein Name sei **{{name}}**, bittet Sie, näher zu treten",
-      "läuft ein Mann aus dem Nichts auf Sie zu und stellt sich als **{{name}}** vor.",
-      "ein verdächtiger Fremder bittet Sie, näher zu kommen, woraufhin er Ihnen sagt, dass sein Name **{{name}}** ist"
-    ],
-    "searchAction": [
-      "Er sagt Ihnen, dass er Ihnen Informationen über den Himmel geben kann, aber er braucht Zeit, um ihn zu beobachten",
-      "Er behauptet, er könne Ihnen Informationen über den Himmel geben, wenn Sie ihm ein wenig Zeit geben",
-      "Er sagt Ihnen, dass er, wenn Sie ihm die Zeit lassen, in der Lage wäre, Ihnen Informationen über den Himmel zu geben.",
-      "Er sagt, er könne Informationen über den Himmel geben, wenn man ihm die nötige Zeit dafür einräume.",
-      "Dieser behauptet, er könne in den Sternen lesen, wenn Sie ihm nur die Zeit dazu geben.",
-      "Dieser behauptet, er könne Ihnen Informationen über den Himmel geben, wenn Sie ihm ein wenig Zeit schenken"
+      "begegnen Sie **Ambroise Weitblick**, einem wandernden Astronomen, der alte celestrinische Himmelskarten entziffert.",
+      "**Ambroise Weitblick**, der Astronom der Landstraßen, hat seine celestrinischen Karten auf einem Baumstumpf ausgebreitet.",
+      "am Wegesrand schreibt **Ambroise Weitblick** die Zahlen von einer alten celestrinischen Himmelskarte ab.",
+      "treffen Sie **Ambroise Weitblick** wieder, der sich über sein langes Fernrohr aus Kupfer beugt, eine celestrinische Karte auf den Knien."
     ],
     "search": [
-      "Der Mann schaut in einem kleinen Gerät in den Himmel",
-      "Er legt sich auf den Boden und schaut in den Himmel",
-      "Der Mensch beginnt, den Himmel zu betrachten",
-      "Er scheint konzentriert auf etwas am Himmel zu schauen",
-      "Sich über sein Fernrohr beugend, beobachtet er aufmerksam den Sternenhimmel",
-      "Das Orakel beobachtet den Himmel genau",
-      "Er hebt seinen Kopf, um den Himmel aufmerksam zu betrachten.",
-      "Er beginnt, intensiv nach den Sternen zu suchen",
-      "Der Mensch setzt sich an einen Baum und betrachtet den Himmel",
-      "Der Mann legt sich auf den Boden und hebt seine Augen zum Himmel."
+      "Er misst den Winkel zwischen zwei Sternen und rechnet noch einmal nach.",
+      "Er vergleicht den Himmel mit seiner Karte und kritzelt ein paar Zahlen hin.",
+      "Er hält das Auge an sein Fernrohr und zählt leise.",
+      "Er rollt eine zweite Karte aus und folgt mit dem Finger einer langen gebogenen Linie."
     ],
-    "actionIntro": [
-      "Nach einigen Minuten",
-      "Kurze Zeit später",
-      "Einige Minuten später",
-      "Nachdem er Sie einige Minuten warten ließ",
-      "Nach einer kurzen Wartezeit",
-      "Einige Augenblicke später",
-      "Nachdem Sie eine Handvoll Sekunden gewartet hatten"
+    "telescopeGift": "{emote:other.telescope} Er schenkt Ihnen ein kleines Fernrohr aus Kupfer und zeigt Ihnen, wie man es einstellt. Über {command:inventory} können Sie nun **den Himmel beobachten**.",
+    "fireball": "{emote:sky.fireball} Vor allem warnt er Sie, dass ein Feuerball auf die Straße zwischen **{{startMap}}** und **{{endMap}}** gefallen ist: Sein Krater dort bleibt noch ein paar Stunden heiß.",
+    "dayObject": [
+      "{emote:sky.asteroid} Der Himmelskörper, der heute am nächsten vorbeizieht, ist **{{name}}**, {{size}}. Er bleibt in {{distance, number}}-facher Mondentfernung.",
+      "{emote:sky.asteroid} Er hat die Bahn von **{{name}}** berechnet, {{size}}: Es ist der nächste Himmelskörper des Tages, in {{distance, number}}-facher Mondentfernung.",
+      "{emote:sky.asteroid} Seine Karten zeigen auf **{{name}}**, {{size}}. Heute kommt kein Himmelskörper näher, und er bleibt in {{distance, number}}-facher Mondentfernung."
     ],
-    "action": [
-      "er informiert Sie, dass",
-      "er Sie aufklärt, dass",
-      "er teilt Ihnen mit, dass",
-      "er sagt Ihnen, dass",
-      "fängt er an, Ihnen zu sagen, dass",
-      "erklärt er, dass"
+    "hazardous": " Er gehört zu denen, die er genau überwacht.",
+    "cloudy": [
+      "{emote:sky.asteroid} Wolken verdecken ihm den Himmel: Über die Himmelskörper von heute kann er nichts sagen.",
+      "{emote:sky.asteroid} Der Himmel ist bedeckt. Er faltet seine Karte zusammen, weil nichts zu sehen ist."
     ],
-    "outro": [
-      "Sie gehen verblüfft von dieser Neuigkeit nach Hause",
-      "Sie nehmen Ihren verträumten Weg wieder auf",
-      "Sie bedanken sich bei ihm und gehen glücklich nach Hause, weil Sie diese Neuigkeit erfahren haben",
-      "Sie verlassen ihn voller Sterne in den Augen",
-      "Sie fahren weiter, ohne zu bereuen, dass Sie angehalten haben",
-      "Sie setzen Ihren Weg ratlos fort"
-    ],
-    "nObjectsCrossTheSky_one": "{{count}} Objekt wird durchlaufen",
-    "nObjectsCrossTheSky_other": "{{count}} Objekte werden durchlaufen",
-    "days_one": "Tag",
-    "days_other": "Tage",
-    "specific": {
-      "neoWS": [
-        "{{objectWhichWillCrossTheSky}} der Himmel heute",
-        "das Objekt mit dem Namen \"{{randomObjectName}}\" mit einem Durchmesser von etwa {{randomObjectDiameter}} Metern passiert heute in der Nähe des Planeten",
-        "das Objekt mit dem Namen \"{{randomObjectName}}\" in einer Entfernung von etwa {{randomObjectDistance}} Millionen Kilometern am Planeten vorbeizieht",
-        "der Asteroid mit dem Namen \"{{randomObjectName}}\" unseren Planeten um etwa {{randomObjectDistance}} Millionen Kilometer überholt",
-        "der Asteroid mit dem Namen \"{{randomObjectName}}\" könnte heute sichtbar sein",
-        "der Asteroid mit dem Namen \"{{randomObjectName}}\" wird in der Nähe des Planeten vorbeifliegen",
-        "der Asteroid mit dem Namen \"{{randomObjectName}}\" wird in einer Entfernung von {{randomObjectDistance}} Millionen Kilometern an uns vorbeifliegen"
-      ],
-      "moonPhase": [
-        "das ist {{mainValue}} im Moment",
-        "{{mainValue}} beleuchtet derzeit den Himmel",
-        "hinter den Wolken verbirgt sich {{mainValue}}",
-        "der spärliche Himmel lässt einen Blick auf {{mainValue}}zu."
-      ],
-      "nextFullMoon": [
-        "der nächste Vollmond ist in {{mainValue}} {{days}}",
-        "der Vollmond wird in {{mainValue}} {{days}}scheinen",
-        "wir werden den Vollmond in {{mainValue}} {{days}}erblicken",
-        "in {{mainValue}} {{days}}, wird man den Vollmond beobachten können"
-      ],
-      "nextPartialLunarEclipse": [
-        "die nächste partielle Mondfinsternis ist in {{mainValue}} {{days}}",
-        "in {{mainValue}} {{days}}, wird eine partielle Mondfinsternis zu sehen sein",
-        "in den nächsten {{mainValue}} {{days}} haben Sie die Chance, eine partielle Mondfinsternis zu beobachten",
-        "die Zeit, bis die nächste partielle Mondfinsternis zu sehen ist, beträgt {{mainValue}} {{days}}"
-      ],
-      "nextTotalLunarEclipse": [
-        "die nächste totale Mondfinsternis ist in {{mainValue}} {{days}}",
-        "von hier aus {{mainValue}} {{days}}, werden Sie eine vollständige Mondfinsternis erblicken",
-        "in den nächsten {{mainValue}} {{days}} haben Sie die Chance, eine totale Mondfinsternis zu erleben",
-        "Wenn Sie den Himmel unter {{mainValue}} {{days}}beobachten, können Sie eine totale Mondfinsternis beobachten."
-      ]
+    "sizes": {
+      "cart": "nicht größer als ein Karren",
+      "house": "so groß wie ein Haus",
+      "tower": "so hoch wie ein Schlossturm",
+      "village": "so breit wie Coco Village",
+      "city": "so groß wie die ganze Stadt Forte",
+      "mountain": "so groß wie ein Berg"
     },
-    "moonPhases": [
-      "der neue Mond",
-      "das erste Viertel des Mondes",
-      "der Vollmond",
-      "das letzte Viertel des Mondes"
-    ],
-    "names": [
-      "Claude",
-      "Pierre Alphonse",
-      "Friedrich",
-      "Wilhelm",
-      "Nicolas",
-      "Clyde",
-      "Tycho",
-      "Giordano",
-      "Johannes",
-      "Jean-Dominique",
-      "Isaac",
-      "Edwin",
-      "Albert"
+    "agendaTitle": "Das erwartet er in den nächsten zwei Tagen:",
+    "agendaEmpty": "In den nächsten zwei Tagen erwartet er nichts Besonderes.",
+    "agenda": {
+      "rendezvous": "{emote:sky.asteroid} {{time}}: **{{name}}** zieht vorbei und kann mit dem Fernrohr beobachtet werden.",
+      "grazer": "{emote:sky.grazer} {{time}}: Der kleine Himmelskörper **{{name}}** zieht näher als der Mond vorbei, und die Echosteine werden beben.",
+      "fullMoon": "{emote:sky.fullMoon} {{time}}: Vollmond.",
+      "eclipse_sun": "{emote:sky.eclipse} {{time}}: Der Mond wird die Sonne verdecken.",
+      "eclipse_moon": "{emote:sky.eclipse} {{time}}: Der Mond wird in den Schatten der Erde treten.",
+      "aurora": "{emote:sky.aurora} {{time}}: Ein Polarlicht wird den Himmel erhellen, {{zone}}.",
+      "auroraForecast": "{emote:sky.aurora} {{time}}: Ein Polarlicht könnte erscheinen."
+    },
+    "auroraZones": {
+      "north": "im Norden des Landes",
+      "celestrum": "vom Norden des Landes bis zum Célestrum-Massiv",
+      "continent": "über dem ganzen Land"
+    },
+    "outro": [
+      "Sie ziehen weiter, den Blick nach oben gerichtet.",
+      "Sie bedanken sich bei ihm und ziehen weiter.",
+      "Er wendet sich wieder seinen Berechnungen zu und Sie Ihrem Weg.",
+      "Sie verlassen ihn mit dem Kopf voller Sterne."
     ]
   },
   "findPet": {
@@ -2686,7 +2622,9 @@
       "Sie stehen still und sind in Gedanken versunken. Das Orakel wartet geduldig und wendet sich dann, als es bemerkt, dass Sie nicht reagieren, dem Altar zu und nimmt seine stille Wache wieder auf.",
       "Zwischen Ihnen und dem Orakel herrscht Schweigen. Schließlich senkt er die Hände und widmet sich wieder seiner Betrachtung der Runen, während Sie Ihren Weg fortsetzen."
     ],
-    "firstEncounter": "ein goldenes Leuchten durch den Nebel zieht Sie zu einem Steinaltar, der mit alten Runen bedeckt ist. Ein Orakel mit verschleiertem Gesicht steht regungslos vor dem Gebäude.\n\nMit einer langsamen Geste deutet es auf den Altar: Die Runen erzählen die Geschichte der Segnungen, jener uralten Kräfte, die die Reisenden erwecken können, indem sie ihre Opfergaben vereinen. Wenn der kollektive Topf seine Schwelle erreicht, ergießt sich ein Segen über alle Abenteurer der Welt und verleiht ihnen vorübergehend Macht.\n\nDas Orakel tritt näher und zeichnet mit den Fingerspitzen ein Runenzeichen auf Ihr Handgelenk. Die Haut kribbelt an den Stellen, an denen die glühenden Linien eingeritzt werden, dann lässt das Gefühl nach. Dieses Zeichen verbindet Sie nun mit den Geheimnissen des Altars. Den Status der Segnungen können Sie jederzeit mit dem Befehl {command:blessing}abrufen."
+    "firstEncounter": "ein goldenes Leuchten durch den Nebel zieht Sie zu einem Steinaltar, der mit alten Runen bedeckt ist. Ein Orakel mit verschleiertem Gesicht steht regungslos vor dem Gebäude.\n\nMit einer langsamen Geste deutet es auf den Altar: Die Runen erzählen die Geschichte der Segnungen, jener uralten Kräfte, die die Reisenden erwecken können, indem sie ihre Opfergaben vereinen. Wenn der kollektive Topf seine Schwelle erreicht, ergießt sich ein Segen über alle Abenteurer der Welt und verleiht ihnen vorübergehend Macht.\n\nDas Orakel tritt näher und zeichnet mit den Fingerspitzen ein Runenzeichen auf Ihr Handgelenk. Die Haut kribbelt an den Stellen, an denen die glühenden Linien eingeritzt werden, dann lässt das Gefühl nach. Dieses Zeichen verbindet Sie nun mit den Geheimnissen des Altars. Den Status der Segnungen können Sie jederzeit mit dem Befehl {command:blessing}abrufen.",
+    "vibration": "\n\n{emote:sky.grazer} Der Stein bebt unter einem Himmelskörper, der ganz nah vorbeigezogen ist: Jede geopferte Münze zählt im Topf doppelt.",
+    "vibrationContribution": " Durch das Beben hat Ihre Opfergabe doppelt gezählt."
   },
   "farmer": {
     "stories": [
@@ -2878,5 +2816,13 @@
   },
   "outcomeTimeGain": {
     "story": "{{story}} Sie haben auf Ihrem Weg **{{timeDisplay}} {emote:unitValues.timeGain}** gewonnen."
+  },
+  "crater": {
+    "loot": "{{emote}} **{{name}}** x{{quantity}}",
+    "stories": [
+      "entdecken Sie einen noch warmen Krater am Rand der Straße zwischen **{{startMap}}** und **{{endMap}}**. Sie durchsuchen die geschwärzte Erde und sammeln auf:",
+      "führen Sie zwischen **{{startMap}}** und **{{endMap}}** umgestürzte Bäume zu einem rauchenden Loch. Ganz unten, zwischen den verglasten Steinen, finden Sie:",
+      "hat der Feuerball auf der Straße zwischen **{{startMap}}** und **{{endMap}}** die Erde aufgerissen. Sie steigen in den Krater hinab und kommen mit vollen Armen wieder heraus:"
+    ]
   }
 }

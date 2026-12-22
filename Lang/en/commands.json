@@ -672,7 +672,11 @@
     "randomItemFooterPotion": "{emote:collectors.accept} Replace your current potion · {emote:items.drinkPotion} Drink the new one · {emote:collectors.refuse} Discard the new one",
     "randomItemFooterPotionChoice": "Choose the number of the potion to replace · {emote:items.drinkPotion} Drink the new one · {emote:collectors.refuse} Discard the new one",
     "acceptedTitle": "{{pseudo}}, you have received an item!",
-    "chooseItemToReplaceTitle": "Choose an item to replace"
+    "chooseItemToReplaceTitle": "Choose an item to replace",
+    "specialItems": {
+      "telescope": "{emote:other.telescope} Astronomer's telescope - Lets you observe the sky"
+    },
+    "observeSky": "Observe the sky"
   },
   "invite": {
     "discord": {
@@ -741,6 +745,7 @@
       "animal_lover": "Person who has shown all the pets to Talvar the dwarf",
       "expert_expediteur": "Person who has successfully completed numerous expeditions with their pet",
       "oracle_patron": "Protector of the Oracle, having contributed generously to many blessings",
+      "sky_observer": "Sky Watcher, who completed the Sky Notebook",
       "sentimental_crafter": "Person who wanted to improve a humble relic to the top by the royal blacksmith",
       "master_chef": "An accomplished cook who has reached Level 100 in cooking"
     },
@@ -2614,6 +2619,45 @@
               "hint": "• Defeat the island final bosses: each one teaches you a recipe, only once"
             }
           }
+        },
+        "skyNotebook": {
+          "name": "The Sky Notebook",
+          "icon": "{emote:sky.notebook}",
+          "description": "For years, Ambroise Longview has been keeping a record of everything that crosses the sky. Many pages are still missing, and he is counting on the eyes of those who travel the roads.",
+          "steps": {
+            "meetAstronomer": {
+              "label": "Meet the astronomer",
+              "hint": "*An astronomer travels the roads of the continent with his old sky charts.*"
+            },
+            "observeAsteroid": {
+              "label": "Observe a heavenly body at its meeting time",
+              "hint": "Look at the sky from {command:inventory} while a heavenly body passes by, at night ({{nightStart}}:00 to {{nightEnd}}:00)."
+            },
+            "observeHazardous": {
+              "label": "Observe a dangerous heavenly body",
+              "hint": "*Some heavenly bodies are closely watched. One of them will eventually pass by at your meeting time.*"
+            },
+            "observeFullMoon": {
+              "label": "Observe the full moon",
+              "hint": "Look at the sky on a full moon night."
+            },
+            "collectFireball": {
+              "label": "Pick up a fireball fragment",
+              "hint": "*The astronomer knows which road they fall on. Their crater only stays hot for one day.*"
+            },
+            "observeAurora": {
+              "label": "Observe an aurora",
+              "hint": "*Auroras are first seen in the north, and farther away when the sky is very restless.*"
+            },
+            "observeGrazer": {
+              "label": "Observe a heavenly body that brushes past the Earth",
+              "hint": "*When a heavenly body passes closer than the Moon, the Echo Stones tremble.*"
+            },
+            "observeEclipse": {
+              "label": "Observe an eclipse",
+              "hint": "*The Moon and the Sun only rarely hide. The astronomer will warn you.*"
+            }
+          }
         }
       }
     },
@@ -3345,7 +3389,8 @@
     "active": "{emote:blessingCommand.active} **{{blessingName}}**\n\n{{blessingEffect}}\n\n{emote:blessingCommand.timeLeft} Time remaining : {{timeLeft}}\n{emote:blessingCommand.triggeredBy} Triggered by : **{{triggeredBy}}**",
     "collecting": "Adventurers join together to invoke a blessing.\n\n{{moneyEmote}} Progression: **{{poolAmount, number}}** / **{{poolThreshold, number}}**\n{emote:blessingCommand.timeLeft} Pot expiration: {{poolExpiresAt}}\n\nContribute by meeting the Oracle on your travels!",
     "contributors_one": "{emote:blessingCommand.topContributor} **Largest contributor:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** adventurer have contributed so far.",
-    "contributors_other": "{emote:blessingCommand.topContributor} **Largest contributor:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** adventurers have contributed so far."
+    "contributors_other": "{emote:blessingCommand.topContributor} **Largest contributor:** {{topContributorName}} ({{topContributorAmount, number}} {{moneyEmote}})\n{emote:blessingCommand.contributors} **{{count}}** adventurers have contributed so far.",
+    "skyTrigger": "a heavenly body passing very close to the Earth"
   },
   "guildDomain": {
     "buildingRequired": "The **{{building}}** bathing must be built to access this feature. Please go to your guild domain to build it.",
@@ -3367,5 +3412,37 @@
         "description": "Level {{level, number}}/{{maxLevel, number}}\nShelter pets gain love points daily."
       }
     }
+  },
+  "sky": {
+    "title": "{{pseudo}} observes the sky",
+    "noTelescope": "You do not have a telescope yet. An astronomer travels the roads of the continent: he may have one for you.",
+    "rendezvous": "You find **{{name}}** in your telescope, a heavenly body {{size}}, speeding by at {{distance, number}} times the distance of the Moon.",
+    "hazardous": " Astronomers consider it dangerous and follow it closely.",
+    "grazer": "**{{name}}**, a small heavenly body {{size}}, passes right above you, closer than the Moon. As it flies by, the stones of the road hum under your feet.",
+    "fullMoon": "The full moon fills your telescope. You can make out grey seas and large craters.",
+    "eclipse_moon": "The Moon enters the shadow of the Earth and slowly loses its glow.",
+    "eclipse_sun": "The Moon passes in front of the Sun. You carefully cover your telescope with a blackened glass and watch the daylight fade.",
+    "aurora": "Green and pink veils dance above the horizon, and the stones of the road tremble gently.",
+    "auroraPet_new_m": "{{pet}} looks up at the lights and their colors soak into him: **now he is iridescent** {emote:other.iridescentPet}",
+    "auroraPet_new_f": "{{pet}} looks up at the lights and their colors soak into her: **now she is iridescent** {emote:other.iridescentPet}",
+    "auroraPet_already": "{{pet}}, already wearing the colors of an aurora, looks at the sky by your side.",
+    "auroraPet_none": "{{pet}} watches the lights by your side, without keeping their colors.",
+    "reward": "You earn **{{money, number}}** {emote:unitValues.money} and **{{experience, number}}** {emote:unitValues.xp}.",
+    "questReward": "{emote:sky.notebook} Your Sky Notebook moves forward: **+{{money, number}}** {emote:unitValues.money} and **+{{experience, number}}** {emote:unitValues.xp}.",
+    "badge": "{emote:badges.sky_observer} You get the **Sky Watcher** badge!",
+    "idle": "You sweep the sky with your telescope, without noticing anything new. {{moon}} {{daytime}}",
+    "moonPhases": {
+      "newMoon": "The new moon cannot be seen.",
+      "waxingCrescent": "A thin crescent moon grows from one evening to the next.",
+      "firstQuarter": "The Moon is in its first quarter.",
+      "waxingGibbous": "The Moon is almost full and is still growing.",
+      "fullMoon": "The Moon is full.",
+      "waningGibbous": "The Moon, still almost round, is starting to shrink.",
+      "lastQuarter": "The Moon is in its last quarter.",
+      "waningCrescent": "Only a thin crescent of the Moon is left."
+    },
+    "night": "It is night.",
+    "day": "It is daytime.",
+    "nextRendezvous": "The astronomer told you about a meeting time: **{{name}}**, {{time}}."
   }
 }

@@ -15,6 +15,7 @@ import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { CrowniclesLogger } from "../../../Lib/src/logs/CrowniclesLogger";
 import { escapeUsername } from "../utils/StringUtils";
 import { resolveKeycloakPlayerName } from "../utils/KeycloakPlayerUtils";
+import { BlessingConstants } from "../../../Lib/src/constants/BlessingConstants";
 
 /**
  * A message ready to be sent in both the French and English announcement channels
@@ -129,7 +130,9 @@ export abstract class DiscordAnnouncement {
 	static async announceBlessing(packet: BlessingAnnouncementPacket): Promise<void> {
 		CrowniclesLogger.info(`Announcing blessing type ${packet.blessingType}...`);
 
-		const playerName = await resolveKeycloakPlayerName(packet.triggeredByKeycloakId, LANGUAGE.FRENCH);
+		// A grazer can fill the pool by itself: no player is to thank then
+		const triggeredBySky = packet.triggeredByKeycloakId === BlessingConstants.SKY_TRIGGER;
+		const playerName = triggeredBySky ? "" : await resolveKeycloakPlayerName(packet.triggeredByKeycloakId, LANGUAGE.FRENCH);
 
 		// Resolve top contributor name
 		let topContributorName = "";
@@ -140,7 +143,8 @@ export abstract class DiscordAnnouncement {
 			topContributorName = playerName;
 		}
 
-		const messageFr = i18n.t("bot:blessingAnnouncement", {
+		const translationKey = triggeredBySky ? "bot:blessingAnnouncementSky" : "bot:blessingAnnouncement";
+		const messageFr = i18n.t(translationKey, {
 			lng: LANGUAGE.FRENCH,
 			playerName,
 			blessingName: i18n.t(`bot:blessingNames.${packet.blessingType}`, { lng: LANGUAGE.FRENCH }),
@@ -151,7 +155,7 @@ export abstract class DiscordAnnouncement {
 			totalContributors: packet.totalContributors,
 			count: packet.totalContributors
 		});
-		const messageEn = i18n.t("bot:blessingAnnouncement", {
+		const messageEn = i18n.t(translationKey, {
 			lng: LANGUAGE.ENGLISH,
 			playerName,
 			blessingName: i18n.t(`bot:blessingNames.${packet.blessingType}`, { lng: LANGUAGE.ENGLISH }),
