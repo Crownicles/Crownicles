@@ -29,11 +29,23 @@ import { SkyEventView } from "../../../../Lib/src/types/SkyEvent";
 
 /**
  * Observe the running event of the sky the player has not seen yet, if any
+ * @param petId - Pet locked along with the player
  */
-async function observeSky(response: CrowniclesPacket[], player: Player, now: Date): Promise<SkyObservationResult | undefined> {
-	const petId = player.petId;
+async function observeSky(
+	response: CrowniclesPacket[],
+	player: Player,
+	now: Date,
+	petId: number | null = player.petId
+): Promise<SkyObservationResult | undefined> {
+	let currentPetId = petId;
 	let observation: SkyObservationResult | undefined;
 	await withLockedPlayerAndMissionsSafe(player, "observeSky", async lockedPlayer => {
+		// Nothing is recorded with another pet than the locked one: it would lose its only chance of the night
+		currentPetId = lockedPlayer.petId;
+		if (currentPetId !== petId) {
+			return;
+		}
+
 		// Chosen under the lock: a report may have moved the player, and an aurora is only seen from its zone
 		const event = await findEventToObserve(lockedPlayer, now);
 		if (!event) {
@@ -43,7 +55,9 @@ async function observeSky(response: CrowniclesPacket[], player: Player, now: Dat
 		observation = await observeSkyEventUnderLock(lockedPlayer, response, event, pet);
 		await lockedPlayer.save();
 	}, petId ? [PetEntity.lockKey(petId)] : []);
-	return observation;
+
+	// The shelter gave the player another pet before the lock was taken: observe again with the lock of the new one
+	return currentPetId === petId ? observation : await observeSky(response, player, now, currentPetId);
 }
 
 /**

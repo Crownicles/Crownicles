@@ -50,11 +50,17 @@ vi.mock("../../../src/app", () => ({
 }));
 
 // The row the lock reads again, when it differs from the one of the command
-const locked = vi.hoisted(() => ({ player: null as unknown }));
+const locked = vi.hoisted(() => ({
+	player: null as unknown, additionalKeys: [] as { id: number }[][]
+}));
 
 vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", () => ({
-	withLockedPlayerAndMissionsSafe: (player: unknown, _context: string, body: (lockedPlayer: unknown) => Promise<void>): Promise<void> =>
-		body(locked.player ?? player)
+	withLockedPlayerAndMissionsSafe: (
+		player: unknown, _context: string, body: (lockedPlayer: unknown) => Promise<void>, additionalKeys: { id: number }[]
+	): Promise<void> => {
+		locked.additionalKeys.push(additionalKeys);
+		return body(locked.player ?? player);
+	}
 }));
 
 // A night of the game, with the Moon nearly full, far enough from a change of phase for any time zone
@@ -77,6 +83,7 @@ describe("observing the sky", () => {
 		vi.useFakeTimers({ toFake: ["Date"] });
 		vi.setSystemTime(NOW);
 		locked.player = null;
+		locked.additionalKeys = [];
 		memory = mockSkyMemory();
 		player = createTestPlayer({ money: 0 });
 		memory.items.add(`${player.id}:${SPECIAL_ITEMS.TELESCOPE}`);
@@ -241,6 +248,25 @@ describe("observing the sky", () => {
 			memory.add(SKY_EVENT_TYPES.AURORA, {
 				kp: 9, band: AURORA_BANDS.CONTINENT
 			});
+		});
+
+		it("is the one the player has once locked, observed after locking it too", async () => {
+			const newPet = {
+				...pet, id: 8, iridescent: false, getBasicInfo: () => ({
+					petTypeId: 2, petSex: "f"
+				})
+			};
+			vi.spyOn(PetEntities, "getById").mockImplementation(id => Promise.resolve((id === newPet.id ? newPet : pet) as never));
+			vi.spyOn(RandomUtils.crowniclesRandom, "bool").mockReturnValue(false);
+
+			// The shelter gave another pet before the lock was taken
+			locked.player = {
+				...player, petId: newPet.id
+			};
+			const { res } = await observe();
+			expect(res.observation?.auroraPet?.pet.petTypeId).toBe(2);
+			expect(memory.observations).toHaveLength(1);
+			expect(locked.additionalKeys.map(keys => keys.map(key => key.id))).toEqual([[pet.id], [newPet.id]]);
 		});
 
 		it("keeps its colors with a greater chance when attached to its master", async () => {
