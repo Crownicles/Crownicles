@@ -156,7 +156,7 @@ describe("duel against the rival of Brann", () => {
 		const text = renderedText(message);
 		expect(text).toContain(`${CrowniclesIcons.monsters.sorren} **Sorren**, niveau **72**`);
 		expect(text).toContain("**300 / 500**");
-		expect(text).toContain("Un duelliste froid et patient");
+		expect(text).toContain("Un duelliste froid et rapide");
 		expect(text).toContain("**Gravement blessé** : vous commencerez le combat en train de saigner");
 		expect(text).not.toMatch(/undefined|\{\{|\$t\(|&#/u);
 		expect(componentsOf(message)).toHaveLength(2);

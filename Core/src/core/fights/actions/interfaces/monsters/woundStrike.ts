@@ -1,111 +1,65 @@
 import { Fighter } from "../../../fighter/Fighter";
 import {
-	attackInfo, FightActionController, statsInfo
+	attackInfo, statsInfo
 } from "../../FightActionController";
 import { FightAlterations } from "../../FightAlterations";
-import {
-	FightActionDataController, FightActionFunc
-} from "../../../../../data/FightAction";
+import { isVeiled } from "../../VeiledFighter";
+import { FightActionFunc } from "../../../../../data/FightAction";
 import { simpleDamageFightAction } from "../../templates/SimpleDamageFightActionTemplate";
-import { FightConstants } from "../../../../../../../Lib/src/constants/FightConstants";
-import { FightStatBuffed } from "../../../../../../../Lib/src/types/FightActionResult";
-import { FightStatModifierOperation } from "../../../../../../../Lib/src/types/FightStatModifierOperation";
-import { RandomUtils } from "../../../../../../../Lib/src/utils/RandomUtils";
-
-const BLEEDING_TARGET_MULTIPLIER = 1.25;
+import { FightActionStatus } from "../../../../../../../Lib/src/types/FightActionStatus";
 
 /**
- * Share of the damages left when the opponent did something else than what was studied: the strike only grazes it
+ * States the attacker takes advantage of. The ones a fighter gives itself to fight better (concentration, protection)
+ * are not weaknesses
  */
-const SURPRISED_MULTIPLIER = 0.2;
-
-/**
- * Share of its energy under which the fighter loses its calm: it studies its opponent again right after half of its
- * strikes, but lowers its guard further when it is surprised
- */
-const LOST_CALM_ENERGY_RATIO = 0.5;
-
-const FRANTIC_STUDY_PROBABILITY = 0.5;
-
-const GUARD_MULTIPLIERS = {
-	CALM: 0.85,
-	LOST_CALM: 0.75
-} as const;
-
-/**
- * Actions that are not a choice of the opponent: it could not do anything else, so it surprises nobody
- */
-const HELPLESS_ACTIONS: readonly string[] = [
-	FightConstants.FIGHT_ACTIONS.PLAYER.NONE,
-	FightConstants.FIGHT_ACTIONS.ALTERATION.OUT_OF_BREATH
+const WEAKENING_ALTERATIONS: readonly string[] = [
+	FightAlterations.BLEEDING,
+	FightAlterations.BLIND,
+	FightAlterations.BURNED,
+	FightAlterations.CONFUSED,
+	FightAlterations.CURSED,
+	FightAlterations.FROZEN,
+	FightAlterations.PARALYZED,
+	FightAlterations.POISONED,
+	FightAlterations.SLEEPING,
+	FightAlterations.SLOWED,
+	FightAlterations.STUNNED,
+	FightAlterations.WEAK
 ];
 
-/**
- * Whether the opponent answered the study with the very action that was studied, or could not answer it
- */
-function isAnswerExpected(receiver: Fighter): boolean {
-	const answer = receiver.fightActionsHistory.at(-1);
-	const studied = receiver.fightActionsHistory.at(-2);
-	return answer === undefined || answer.id === studied?.id || HELPLESS_ACTIONS.includes(answer.id);
-}
+const WEAKENED_TARGET_MULTIPLIER = 1.3;
 
-function hasLostCalm(sender: Fighter): boolean {
-	return sender.getEnergy() < sender.getMaxEnergy() * LOST_CALM_ENERGY_RATIO;
-}
-
-function getDamageMultiplier(receiver: Fighter, isExpected: boolean): number {
-	const bleedingMultiplier = receiver.alteration?.id === FightAlterations.BLEEDING ? BLEEDING_TARGET_MULTIPLIER : 1;
-	return isExpected ? bleedingMultiplier : SURPRISED_MULTIPLIER * bleedingMultiplier;
+function isWeakened(fighter: Fighter): boolean {
+	return fighter.alteration !== null && WEAKENING_ALTERATIONS.includes(fighter.alteration.id) && !isVeiled(fighter);
 }
 
 /**
- * A fighter who lost its calm may study its opponent again without waiting
+ * Heavy strike, even heavier on an opponent weakened by an alteration that no veil hides
  */
-function prepareFranticStudy(sender: Fighter): void {
-	if (hasLostCalm(sender) && RandomUtils.crowniclesRandom.bool(FRANTIC_STUDY_PROBABILITY)) {
-		sender.nextFightAction = FightActionDataController.instance.getById(FightConstants.FIGHT_ACTIONS.MONSTER.FRANTIC_STUDY) ?? null;
-	}
-}
-
-/**
- * Strike prepared by a study of the opponent: devastating when the opponent repeats itself, even more so when it bleeds.
- * An opponent who changes its action is only grazed, and the fighter lowers its guard for the rest of the fight
- */
-const use: FightActionFunc = (sender, receiver, fightAction) => {
-	const isExpected = isAnswerExpected(receiver);
+const use: FightActionFunc = (sender, receiver) => {
 	const result = simpleDamageFightAction(
 		{
 			sender,
 			receiver
 		},
 		{
-			critical: 0,
-			failure: 0
+			critical: 5,
+			failure: 15
 		},
 		{
 			attackInfo: getAttackInfo(),
 			statsInfo: getStatsInfo(sender, receiver)
 		}
 	);
+	if (result.attackStatus === FightActionStatus.MISSED || !isWeakened(receiver)) {
+		return result;
+	}
 
 	// Not given to the template: its multiplier stands for summoned allies, and is displayed as such
-	result.damages = Math.round((result.damages ?? 0) * getDamageMultiplier(receiver, isExpected));
-	prepareFranticStudy(sender);
-	if (isExpected) {
-		return {
-			...result,
-			customMessage: true
-		};
-	}
-	FightActionController.applyBuff(result, {
-		selfTarget: true,
-		stat: FightStatBuffed.DEFENSE,
-		operator: FightStatModifierOperation.MULTIPLIER,
-		value: hasLostCalm(sender) ? GUARD_MULTIPLIERS.LOST_CALM : GUARD_MULTIPLIERS.CALM
-	}, sender, fightAction);
 	return {
 		...result,
-		customMessageFail: true
+		damages: Math.round((result.damages ?? 0) * WEAKENED_TARGET_MULTIPLIER),
+		customMessage: true
 	};
 };
 
@@ -113,9 +67,9 @@ export default use;
 
 function getAttackInfo(): attackInfo {
 	return {
-		minDamage: 120,
-		averageDamage: 280,
-		maxDamage: 420
+		minDamage: 80,
+		averageDamage: 215,
+		maxDamage: 330
 	};
 }
 

@@ -90,7 +90,9 @@ async function prepareDuel(player: Player, rivalLevel: number, context: PacketCo
 	if (!playerClass) {
 		throw new Error(`Unknown class ${player.class}: the duel of the veil talisman cannot be fought`);
 	}
-	const playerFighter = new PlayerFighter(player, playerClass, { imposedAffection: DUEL_AFFECTION });
+	const playerFighter = new PlayerFighter(player, playerClass, {
+		imposedAffection: DUEL_AFFECTION, receivesVeil: true
+	});
 	await playerFighter.loadStats(true);
 	const fight = new FightController(
 		{

@@ -2130,7 +2130,8 @@
       "{emote:fightActions.petrificationAttack} La pétrification est une technique de contrôle de longue portée redoutable, car elle pétrifie la cible pendant un tour tout en doublant sa défense. Un adversaire immobilisé mais renforcé - il faut savoir en tirer parti intelligemment.",
       "{emote:fightActions.piercingAttack} L'attaque perçante, la spécialité des fins stratèges ! Grâce à leur sens de l'observation, cette technique de corps à corps ignore presque complètement la défense de l'adversaire. L'attaquant a une probabilité de réduire légèrement la défense de son adversaire. Chaque coup compte dans cette technique.",
       "{emote:fightActions.elementaryPiercingAttack} L'éclat élémentaire est une attaque précise qui peut légèrement affaiblir la défense adverse. L'élémentaire l'utilise sans bénéficier des futurs ajustements réservés aux classes de joueurs.",
-      "{emote:fightActions.woundStrike} Le coup dans la plaie se prépare : le duelliste étudie d'abord votre dernière attaque, puis frappe. Si vous la répétez, il vous attend, et c'est pire si vous saignez. Changez d'attaque, et c'est lui qui ouvre sa garde !",
+      "{emote:fightActions.woundStrike} Le coup dans la plaie est redoutable, et plus encore si vous saignez ou titubez déjà. Face à un duelliste qui le maîtrise, une blessure qui traîne coûte cher.",
+      "{emote:fightActions.lowBlow} Le coup déloyal vise les genoux ou les yeux. Il ne fait pas très mal, mais il peut vous étourdir au pire moment.",
       "{emote:fightActions.rivalSlash} L'entaille ne fait pas grand mal, mais elle fait souvent saigner. Un bon duelliste s'en sert pour préparer son prochain coup.",
       "{emote:fightActions.poisonousAttack} L'attaque empoisonnée a été développée par les alchimistes les plus doués du royaume. J'ai pu apprendre dans les archives de la cour que son poison est tiré du venin de nombreux animaux, mais sa composition exacte reste un mystère. Après une confrontation directe avec l'adversaire, elle l'empoisonne avec une altération qui dure au moins trois tours et inflige des dégâts sur la durée. J'ai aussi pu remarquer que cette attaque est beaucoup plus efficace en début de combat !",
       "{emote:fightActions.spiderPoisonAttack} Le jet de poison de l'araignée est moins fiable que l'attaque empoisonnée des joueurs : il peut échouer et ses coups critiques restent modérés, mais il inflige toujours l'altération \"empoisonné\" lorsqu'il touche.",
@@ -2983,7 +2984,7 @@
       "islandBosses": "Assis dans l'herbe, Brann tisse le voile sous vos yeux. Avant d'aller plus loin, il veut savoir si vous tenez face à plus fort que vous. Il vous demande de vaincre des **boss des îles**, tous différents.",
       "crystals": "Brann vous fait raconter chacun de vos combats sur les îles et sourit pour la première fois. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres et des larmes d'élémentaire pour tromper le regard d'un adversaire.",
       "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend. Il garde le voile, mais il ne sait pas monter ces pierres. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}.",
-      "duel": "Brann vous attend au bord de la route. À côté de lui, un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren accepte le duel, à une condition : vous commencerez le combat avec une plaie ouverte, comme Brann le jour où il a perdu son titre. Avant de s'écarter, Brann vous glisse un conseil : quand Sorren vous observe, ne lui montrez jamais deux fois la même attaque."
+      "duel": "Brann vous attend au bord de la route, le voile à la main : il est enfin prêt. À côté de lui, un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren accepte le duel, à une condition : vous commencerez le combat avec une plaie ouverte, comme Brann le jour où il a perdu son titre. Brann reste tout près : si le combat tourne mal, il ne vous laissera pas seul."
     },
     "reminder": [
       "Brann marche un moment à vos côtés en boitant et vous demande où vous en êtes. Il compte toujours sur vous.",
@@ -2999,7 +3000,7 @@
     "duel": {
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, niveau **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Il vous reste **{{energy, number}} / {{energyMax, number}}** d'énergie.\n\nVoulez-vous l'affronter maintenant ?",
       "refused": "Vous préférez ne pas vous battre maintenant. Brann n'insiste pas et fait signe à Sorren, qui s'éloigne. Le duel aura lieu une autre fois.",
-      "won": "Sorren lâche son arme et recule. Il regarde Brann, puis s'en va sans un mot. Brann accroche les cristaux au voile et vous le passe autour du cou : il n'a plus besoin de se retourner à chaque bruit.\n\nVous recevez le $t(models:talisman.veil) ! Votre affection ne compte plus quand un joueur vous attaque.",
+      "won": "Sorren lâche son arme et recule. Il regarde Brann, puis s'en va sans un mot. Brann vous confie le voile pour de bon : lui n'a plus besoin de se retourner à chaque bruit.\n\nVous recevez le $t(models:talisman.veil) ! Votre affection ne compte plus quand un joueur vous attaque.",
       "lost": "Sorren range son arme et s'éloigne. Brann vous aide à vous relever : lui aussi a perdu ce combat. Il vous proposera une revanche quand vous aurez repris des forces."
     },
     "advice": [

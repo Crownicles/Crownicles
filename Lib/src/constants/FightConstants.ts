@@ -182,8 +182,7 @@ export abstract class FightConstants {
 				TITAN_FIRE_ATTACK: "titanFireAttack",
 				ABYSSAL_AURA: "abyssalAura",
 				RIVAL_SLASH: "rivalSlash",
-				STUDY_OPPONENT: "studyOpponent",
-				FRANTIC_STUDY: "franticStudy",
+				LOW_BLOW: "lowBlow",
 				WOUND_STRIKE: "woundStrike"
 			},
 			PET: {
@@ -306,10 +305,7 @@ export abstract class FightConstants {
 		FightConstants.FIGHT_ACTIONS.MONSTER.CHARGE_DELUGE,
 		FightConstants.FIGHT_ACTIONS.MONSTER.CHARGE_MAELSTROM_ATTACK,
 		FightConstants.FIGHT_ACTIONS.MONSTER.DELUGE,
-		FightConstants.FIGHT_ACTIONS.MONSTER.MAELSTROM_ATTACK,
-		FightConstants.FIGHT_ACTIONS.MONSTER.STUDY_OPPONENT,
-		FightConstants.FIGHT_ACTIONS.MONSTER.FRANTIC_STUDY,
-		FightConstants.FIGHT_ACTIONS.MONSTER.WOUND_STRIKE
+		FightConstants.FIGHT_ACTIONS.MONSTER.MAELSTROM_ATTACK
 	];
 
 	static readonly GOD_MOVES = [

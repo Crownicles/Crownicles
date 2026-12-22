@@ -563,6 +563,13 @@ export abstract class Fighter {
 	}
 
 	/**
+	 * Action the fighter plays at the start of its turn on top of the one it chooses, before its alteration takes effect
+	 */
+	getOpeningAction(): FightAction | null {
+		return null;
+	}
+
+	/**
 	 * Check if the fighter has a fight alteration
 	 */
 	hasFightAlteration(): boolean {

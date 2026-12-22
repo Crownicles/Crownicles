@@ -1144,25 +1144,23 @@
       "name_other": "Web shots"
     },
     "woundStrike": {
-      "customMessage": "sees right through his opponent and strikes right in the wound.",
+      "customMessage": "takes advantage of the state of his opponent and strikes with all his might.",
       "name_one": "Wound strike",
-      "name_other": "Wound strikes",
-      "customMessageFail": "expected anything but that: his blow barely grazes his opponent, and his guard opens."
+      "name_other": "Wound strikes"
     },
     "rivalSlash": {
       "name_one": "Gash",
       "name_other": "Gashes"
     },
-    "studyOpponent": {
-      "customMessage": "takes a step back and studies his opponent's last attack: he is ready to see it again.",
-      "customMessageFail": "circles around his opponent, but has not seen anything useful yet.",
-      "name_one": "Observation",
-      "name_other": "Observations"
+    "lowBlow": {
+      "name_one": "Low blow",
+      "name_other": "Low blows"
     },
-    "franticStudy": {
-      "customMessage": "loses his calm and is already studying his opponent's last attack, weapon raised.",
-      "name_one": "Frantic observation",
-      "name_other": "Frantic observations"
+    "veilAwakening": {
+      "customMessage": "catches the veil thrown by Brann: the wounds vanish, and the opponent no longer knows where to strike.",
+      "description": "Brann throws the veil to the fighter who is weakening: their wounds vanish from their opponent's sight.",
+      "name_one": "Veil awakening",
+      "name_other": "Veil awakenings"
     }
   },
   "leagues": {
@@ -1912,7 +1910,7 @@
     },
     "sorren": {
       "name": "Sorren",
-      "description": "A cold and patient duelist who took the title of arena champion from Brann. He studies his opponents, waits for them to repeat themselves and strikes where they are already hurt."
+      "description": "A cold, quick duelist who took the title of arena champion from Brann. He watches his opponent for a long time, then strikes where they are already hurt."
     }
   },
   "objects": {
