@@ -98,6 +98,21 @@
               "min": 520
             }
           }
+        },
+        "9": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "attack": {
+              "max": 699
+            },
+            "excludedPetTypeIds": [
+              28
+            ]
+          },
+          "health": -45,
+          "effect": "hurt"
         }
       }
     },

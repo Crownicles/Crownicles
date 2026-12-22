@@ -131,6 +131,19 @@
           "lostTime": 20,
           "health": 15,
           "karma": 3
+        },
+        "10": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "defense": {
+              "max": 739
+            }
+          },
+          "health": -28,
+          "effect": "confounded",
+          "karma": 1
         }
       }
     },
@@ -161,11 +174,11 @@
               "min": 520
             }
           },
-          "health": 10
+          "health": 25
         },
         "3": {
           "effect": "sleeping",
-          "health": 10
+          "health": 30
         },
         "4": {
           "requirements": {
@@ -389,6 +402,19 @@
           "effect": "occupied",
           "lostTime": 20,
           "karma": -1
+        },
+        "10": {
+          "requirements": {
+            "level": {
+              "min": 96
+            },
+            "speed": {
+              "max": 499
+            }
+          },
+          "health": -40,
+          "effect": "hurt",
+          "karma": -2
         }
       }
     },
@@ -411,7 +437,8 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 150
+          "lostTime": 150,
+          "health": 25
         }
       }
     }

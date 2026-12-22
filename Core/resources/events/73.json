@@ -118,7 +118,12 @@
       "outcomes": {
         "0": {},
         "1": {
-          "effect": "lost"
+          "effect": "lost",
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "2": {
           "health": 4,
@@ -133,7 +138,8 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 10
+          "lostTime": 10,
+          "money": 80
         },
         "5": {
           "requirements": {
@@ -267,6 +273,19 @@
         },
         "12": {
           "randomItem": {},
+          "karma": 1
+        },
+        "13": {
+          "requirements": {
+            "level": {
+              "min": 96
+            },
+            "defense": {
+              "max": 739
+            }
+          },
+          "health": -30,
+          "effect": "hurt",
           "karma": 1
         }
       }

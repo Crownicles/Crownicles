@@ -244,7 +244,8 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 30
+          "lostTime": 30,
+          "money": 150
         },
         "11": {
           "requirements": {
@@ -349,7 +350,7 @@
               75
             ]
           },
-          "health": 15,
+          "health": 25,
           "effect": "occupied",
           "lostTime": 30,
           "karma": 1

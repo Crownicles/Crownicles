@@ -43,7 +43,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 15,
+          "health": 25,
           "karma": 1,
           "tags": [
             "bigFeast"
@@ -65,7 +65,7 @@
               "min": 700
             }
           },
-          "health": 10,
+          "health": 25,
           "karma": 2,
           "tags": [
             "bigFeast",
@@ -162,13 +162,25 @@
           "tags": [
             "bigFeast"
           ]
+        },
+        "15": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "money": -300,
+          "karma": 2,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },
     "eat": {
       "outcomes": {
         "0": {
-          "health": 10,
+          "health": 30,
           "tags": [
             "bigFeast"
           ]
@@ -187,14 +199,14 @@
         "2": {
           "effect": "occupied",
           "lostTime": 75,
-          "health": 5,
+          "health": 40,
           "tags": [
             "bigFeast"
           ]
         },
         "3": {
           "effect": "drunk",
-          "health": 5,
+          "health": 15,
           "tags": [
             "bigFeast",
             "drinkAlcohol"
@@ -206,7 +218,7 @@
               "min": 70
             }
           },
-          "health": 15,
+          "health": 40,
           "karma": 2,
           "tags": [
             "bigFeast"
@@ -233,7 +245,7 @@
             }
           },
           "effect": "sleeping",
-          "health": 10,
+          "health": 30,
           "tags": [
             "bigFeast"
           ]
@@ -245,7 +257,7 @@
             }
           },
           "effect": "confounded",
-          "health": 10,
+          "health": 25,
           "tags": [
             "bigFeast"
           ]
@@ -256,7 +268,7 @@
               "intimidating"
             ]
           },
-          "health": 15,
+          "health": 35,
           "petLove": 2,
           "tags": [
             "bigFeast"
@@ -289,7 +301,7 @@
               ]
             }
           },
-          "health": 15,
+          "health": 35,
           "karma": 1,
           "tags": [
             "bigFeast"
@@ -339,7 +351,7 @@
         "3": {
           "effect": "occupied",
           "lostTime": 120,
-          "health": 15,
+          "health": 30,
           "karma": 1,
           "tags": [
             "bigFeast"
@@ -388,7 +400,8 @@
           "karma": 2,
           "tags": [
             "bigFeast"
-          ]
+          ],
+          "health": 15
         },
         "9": {
           "effect": "occupied",
@@ -409,7 +422,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 10,
+          "health": 20,
           "karma": 1,
           "tags": [
             "bigFeast"

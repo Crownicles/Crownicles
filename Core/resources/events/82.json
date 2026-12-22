@@ -422,6 +422,16 @@
           "health": 15,
           "petLove": 1,
           "karma": 2
+        },
+        "8": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "health": -40,
+          "effect": "hurt",
+          "karma": 2
         }
       }
     },

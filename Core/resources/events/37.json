@@ -72,14 +72,17 @@
             "speed": {
               "min": 135
             }
-          }
+          },
+          "money": 60,
+          "karma": 1
         },
         "6": {
           "requirements": {
             "speed": {
               "min": 500
             }
-          }
+          },
+          "money": 100
         },
         "7": {
           "requirements": {
@@ -162,6 +165,15 @@
               100
             ]
           }
+        },
+        "15": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            }
+          },
+          "health": -40,
+          "effect": "hurt"
         }
       }
     },
@@ -233,7 +245,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 12,
+          "health": 25,
           "karma": 2
         },
         "8": {

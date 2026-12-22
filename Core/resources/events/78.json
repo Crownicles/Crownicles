@@ -180,7 +180,7 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 45
+          "lostTime": 10
         },
         "10": {
           "requirements": {
@@ -225,7 +225,7 @@
               "max": 49
             }
           },
-          "money": -150,
+          "money": -60,
           "tags": [
             "moneyUsage"
           ]
@@ -278,7 +278,12 @@
           }
         },
         "7": {
-          "effect": "confounded"
+          "effect": "confounded",
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "8": {
           "requirements": {

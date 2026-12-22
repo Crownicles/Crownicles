@@ -116,7 +116,8 @@
         "1": {
           "effect": "occupied",
           "lostTime": 20,
-          "karma": -5
+          "karma": -5,
+          "money": 200
         },
         "2": {
           "requirements": {
@@ -272,6 +273,16 @@
           },
           "randomItem": {},
           "karma": -10
+        },
+        "14": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "karma": -5,
+          "health": -45,
+          "effect": "hurt"
         }
       }
     },

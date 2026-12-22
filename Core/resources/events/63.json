@@ -132,6 +132,20 @@
           "effect": "occupied",
           "lostTime": 20,
           "karma": 2
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "defense": {
+              "max": 739
+            }
+          },
+          "health": -30,
+          "money": -350,
+          "effect": "confounded",
+          "karma": 1
         }
       }
     },
@@ -143,7 +157,12 @@
         "1": {
           "forceLeaveCity": true,
           "effect": "confounded",
-          "health": -15
+          "health": -15,
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "2": {
           "forceLeaveCity": true,
@@ -188,7 +207,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "money": 165,
+          "money": 300,
           "karma": -2
         },
         "2": {
@@ -338,7 +357,7 @@
         },
         "3": {
           "effect": "occupied",
-          "lostTime": 120,
+          "lostTime": 45,
           "karma": 1
         },
         "4": {

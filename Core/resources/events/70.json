@@ -105,7 +105,7 @@
               "max": 350
             }
           },
-          "health": -25,
+          "health": -40,
           "effect": "hurt"
         },
         "8": {

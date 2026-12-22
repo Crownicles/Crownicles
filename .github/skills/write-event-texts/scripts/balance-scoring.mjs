@@ -6,6 +6,7 @@ import { isOutcomeValidForProfile } from "./balance-requirements.mjs";
 export const SCORE = {
 	healthPercent: 1, // per percent of the player's maximum health
 	minutes: -1 / 20, // per minute the player is blocked (1 h = -3, a wound with hurt = -15)
+	timeGain: 1 / 20, // per minute won on the next trip
 	coins: 1 / 25, // per coin (250 coins = 10)
 	item: 10,
 	pet: 10, // a pet given by the event
@@ -55,6 +56,7 @@ function rewardScore(result, profile, effects) {
 	const amount = key => result[key] ?? 0;
 	return SCORE.healthPercent * 100 * amount("health") / profile.maxHealth
 		+ SCORE.minutes * blockedMinutes(result, effects)
+		+ SCORE.timeGain * amount("timeGain")
 		+ SCORE.coins * amount("money")
 		+ (result.randomItem ? SCORE.item : 0)
 		+ (result.givePet || result.randomPet ? SCORE.pet : 0)

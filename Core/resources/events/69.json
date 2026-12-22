@@ -80,6 +80,18 @@
           "effect": "sleeping",
           "health": 25,
           "karma": 1
+        },
+        "8": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "money": -400,
+          "karma": 1,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },
@@ -90,7 +102,8 @@
           "tags": [
             "drinkAlcohol"
           ],
-          "karma": 1
+          "karma": 1,
+          "health": 30
         },
         "1": {
           "requirements": {

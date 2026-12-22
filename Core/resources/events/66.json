@@ -79,7 +79,7 @@
               "min": 70
             }
           },
-          "health": 10,
+          "health": 20,
           "energy": 50,
           "karma": 2,
           "effect": "occupied",
@@ -183,7 +183,7 @@
               "min": 50
             }
           },
-          "health": 10,
+          "health": 20,
           "energy": 100,
           "karma": 1
         },
@@ -304,6 +304,18 @@
               "diver"
             ]
           }
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 96
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "health": -40,
+          "effect": "hurt"
         }
       }
     },

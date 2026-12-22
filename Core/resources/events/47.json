@@ -42,9 +42,7 @@
             "karma": {
               "max": -30
             }
-          },
-          "randomItem": {},
-          "karma": -10
+          }
         },
         "3": {
           "money": -150,

@@ -446,8 +446,7 @@
               "max": 90
             }
           },
-          "health": -5,
-          "karma": -1
+          "health": -5
         },
         "10": {
           "requirements": {
@@ -458,8 +457,7 @@
               "min": -29
             }
           },
-          "health": 20,
-          "karma": -1,
+          "health": 35,
           "forceStayInCity": true
         },
         "11": {},
@@ -496,7 +494,7 @@
               "keenNose"
             ]
           },
-          "health": 15,
+          "health": 25,
           "petLove": 2,
           "karma": 1
         },
