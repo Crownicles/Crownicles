@@ -130,6 +130,13 @@ describe("duel against Sorren", () => {
 			const result = veilAwakening(player, sorren, VEIL, 9, {} as never);
 
 			expect(result.customMessage).toBe(true);
+			expect(result.buffs?.map(({
+				stat, selfTarget
+			}) => [stat, selfTarget])).toEqual([
+				[FightStatBuffed.ENERGY, true],
+				[FightStatBuffed.DAMAGE_BOOST, false],
+				[FightStatBuffed.DEFENSE, false]
+			]);
 			expect([player.alteration, player.getEnergy(), sorren.getDefense()]).toEqual([null, 350, 60]);
 			for (let turn = 0; turn < 30; turn++) {
 				sorren.reduceCounters();
@@ -164,7 +171,7 @@ describe("duel against Sorren", () => {
 			/**
 			 * Duel of a player deciding when the veil comes as the real one does
 			 */
-			async function startDuel(energy: number, receivesVeil = true): Promise<void> {
+			async function startDuel(energy: number, receivesVeil = true, alteration: string | null = null): Promise<void> {
 				fixFightRandomness();
 				veils = 0;
 				vi.spyOn(FightActionDataController, "getFightActionFunction").mockImplementation(id => {
@@ -183,6 +190,7 @@ describe("duel against Sorren", () => {
 				}), {
 					player: { rage: 0 }, receivesVeil, getOpeningAction: PlayerFighter.prototype.getOpeningAction
 				});
+				player.alteration = alteration ? fightAlterationById(alteration) : null;
 				fight = new FightController({
 					fighter1: player as never, fighter2: rival
 				}, {
@@ -205,6 +213,11 @@ describe("duel against Sorren", () => {
 					await play(PLAYER.SIMPLE_ATTACK);
 				}
 				expect([veils, player.isVeiled()]).toEqual([1, true]);
+			});
+
+			it("comes before the bleeding of the player hurts", async () => {
+				await startDuel(300, true, FightAlterations.BLEEDING);
+				expect([veils, player.alteration, player.getEnergy()]).toEqual([1, null, 350]);
 			});
 
 			it("never comes out of the duel", async () => {
