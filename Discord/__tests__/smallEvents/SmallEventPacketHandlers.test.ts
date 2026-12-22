@@ -21,6 +21,17 @@ import "../../src/packetHandlers/handlers/smallEvents/outcomeTimeGain";
 import "../../src/packetHandlers/handlers/smallEvents/smallBad";
 import "../../src/packetHandlers/handlers/smallEvents/staffMember";
 import "../../src/packetHandlers/handlers/smallEvents/ultimateFoodMerchant";
+import "../../src/packetHandlers/handlers/smallEvents/botFacts";
+import "../../src/packetHandlers/handlers/smallEvents/class";
+import "../../src/packetHandlers/handlers/smallEvents/dwarfPetFan";
+import "../../src/packetHandlers/handlers/smallEvents/findMaterial";
+import "../../src/packetHandlers/handlers/smallEvents/findMission";
+import "../../src/packetHandlers/handlers/smallEvents/findPet";
+import "../../src/packetHandlers/handlers/smallEvents/infoFight";
+import "../../src/packetHandlers/handlers/smallEvents/interactOtherPlayers";
+import "../../src/packetHandlers/handlers/smallEvents/leagueReward";
+import "../../src/packetHandlers/handlers/smallEvents/petDropToken";
+import "../../src/packetHandlers/handlers/smallEvents/space";
 import "../../src/packetHandlers/handlers/smallEvents/winEnergy";
 import "../../src/packetHandlers/handlers/smallEvents/winEnergyOnIsland";
 import "../../src/packetHandlers/handlers/smallEvents/winGuildXP";
@@ -49,6 +60,20 @@ import { SmallEventWinEnergyOnIslandPacket } from "../../../Lib/src/packets/smal
 import { SmallEventWinGuildXPPacket } from "../../../Lib/src/packets/smallEvents/SmallEventWinGuildXPPacket";
 import { SmallEventWinHealthPacket } from "../../../Lib/src/packets/smallEvents/SmallEventWinHealthPacket";
 import { SmallEventWinPersonalXPPacket } from "../../../Lib/src/packets/smallEvents/SmallEventWinPersonalXPPacket";
+import { SmallEventBotFactsPacket } from "../../../Lib/src/packets/smallEvents/SmallEventBotFactsPacket";
+import { SmallEventClassPacket } from "../../../Lib/src/packets/smallEvents/SmallEventClassPacket";
+import { SmallEventDwarfPetFanPacket } from "../../../Lib/src/packets/smallEvents/SmallEventDwarfPetFanPacket";
+import { SmallEventFindMaterialPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFindMaterialPacket";
+import { SmallEventFindMissionPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFindMissionPacket";
+import { SmallEventFindPetPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFindPetPacket";
+import { SmallEventInfoFightPacket } from "../../../Lib/src/packets/smallEvents/SmallEventInfoFightPacket";
+import { SmallEventInteractOtherPlayersPacket } from "../../../Lib/src/packets/smallEvents/SmallEventInteractOtherPlayers";
+import { SmallEventLeagueRewardPacket } from "../../../Lib/src/packets/smallEvents/SmallEventLeagueReward";
+import { SmallEventPetDropTokenPacket } from "../../../Lib/src/packets/smallEvents/SmallEventPetDropTokenPacket";
+import { SmallEventSpaceInitialPacket } from "../../../Lib/src/packets/smallEvents/SmallEventSpacePacket";
+import { ClassKind } from "../../../Lib/src/types/ClassKind";
+import { MaterialRarity } from "../../../Lib/src/types/MaterialRarity";
+import { MissionType } from "../../../Lib/src/types/CompletedMission";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { Effect } from "../../../Lib/src/types/Effect";
 import {
@@ -75,7 +100,14 @@ const DRAWS = [0, 0.5, 0.999];
 const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents, string[]][] = [
 	[makePacket(SmallEventAdvanceTimePacket, { amount: 90 }), "advanceTime", ["1 heure et 30 minutes"]],
 	[makePacket(SmallEventBoatAdvicePacket, {}), "boatAdvice", []],
+	[makePacket(SmallEventBotFactsPacket, {
+		information: "levelMean", infoNumber: 12
+	}), "botFacts", ["**niveau 12**"]],
+	[makePacket(SmallEventClassPacket, {
+		classKind: "other" as ClassKind, interactionName: "winHealth", amount: 7
+	}), "class", ["**7"]],
 	[makePacket(SmallEventDoNothingPacket, {}), "doNothing", []],
+	[makePacket(SmallEventDwarfPetFanPacket, { interactionName: "noPet" }), "dwarfPetFan", ["Talvar"]],
 	[makePacket(SmallEventFarmerPacket, {
 		interactionName: "salad", amount: 1
 	}), "farmer", ["**une salade**"]],
@@ -84,12 +116,31 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 	}), "farmer", ["**4 salades**"]],
 	[makePacket(SmallEventFarmerPacket, { interactionName: "item" }), "farmer", []],
 	[makePacket(SmallEventFindItemPacket, {}), "findItem", []],
+	[makePacket(SmallEventFindMaterialPacket, {
+		materialId: "1", materialType: "wood", materialRarity: MaterialRarity.COMMON, quantity: 2
+	}), "findMaterial", ["2×"]],
+	[makePacket(SmallEventFindMissionPacket, {
+		mission: {
+			missionId: "doReports", missionObjective: 3, missionVariant: 0, numberDone: 0, missionType: MissionType.NORMAL
+		}
+	}), "findMission", ["3"]],
+	[makePacket(SmallEventFindPetPacket, {
+		isPetReceived: true, petIsReceivedByGuild: false, petTypeID: 1, petSex: "m", isPetFood: false
+	}), "findPet", ["Chien"]],
 	[makePacket(SmallEventFindPotionPacket, {}), "findPotion", []],
 	[makePacket(SmallEventHauntedPacket, {}), "haunted", []],
+	[makePacket(SmallEventInfoFightPacket, {}), "infoFight", ["Sir Rowan"]],
+	[makePacket(SmallEventInteractOtherPlayersPacket, {}), "interactOtherPlayers", []],
+	[makePacket(SmallEventLeagueRewardPacket, {
+		rewardToday: false, leagueId: 1, money: 321, xp: 100, nextRewardDate: 1_780_000_000_000, enoughFights: true
+	}), "leagueReward", ["**321**"]],
 	// The text of the outcome that gave the time gain, then the time gained
 	[makePacket(SmallEventOutcomeTimeGainPacket, {
 		amount: 60, eventId: 23, possibilityId: "help", outcomeId: "10"
 	}), "outcomeTimeGain", ["À l'arrière du chariot des comédiens", "Vous avez gagné **1 heure ⌛** sur votre trajet."]],
+	[makePacket(SmallEventPetDropTokenPacket, {
+		petTypeId: 1, petSex: "m", ownerKeycloakId: "Owner-keycloak-id"
+	}), "petDropToken", ["**jeton**"]],
 	[makePacket(SmallEventSmallBadPacket, {
 		amount: 15, issue: SmallEventBadIssue.HEALTH
 	}), "smallBad", ["15"]],
@@ -102,6 +153,7 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 	[makePacket(SmallEventSmallBadPacket, {
 		amount: 90, issue: SmallEventBadIssue.TIME, effectId: Effect.OCCUPIED.id
 	}), "smallBad", ["**1 heure et 30 minutes**"]],
+	[makePacket(SmallEventSpaceInitialPacket, {}), "space", ["ciel"]],
 	[makePacket(SmallEventStaffMemberPacket, {}), "staffMember", []],
 	[makePacket(SmallEventUltimateFoodMerchantPacket, {
 		interactionName: "ultimateFood", amount: 2
