@@ -16,6 +16,7 @@ import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
 import { collectorsStore } from "@/src/collectors/CollectorsStore";
 import { reportEventStore } from "@/src/collectors/ReportEventStore";
 import { fightStore } from "@/src/store/FightStore";
+import { newsStore } from "@/src/store/NewsStore";
 import {
 	CollisionSession, SessionConnection, SessionCoordinator, SessionStorage
 } from "./SessionCoordinator";
@@ -188,6 +189,7 @@ export function AuthProvider({ children }: PropsWithChildren): React.ReactElemen
 		collectorsStore.reset();
 		reportEventStore.reset();
 		fightStore.reset();
+		newsStore.reset();
 		resetRootTo(ROOT_SCREENS.LOGIN);
 	};
 

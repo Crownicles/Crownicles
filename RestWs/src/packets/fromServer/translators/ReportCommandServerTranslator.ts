@@ -70,8 +70,8 @@ export default class ReportCommandServerTranslator {
 			tokens: packet.tokens,
 			oneshot: packet.oneshot,
 			...packet.materials?.length ? { materials: packet.materials } : {},
-			...packet.petLove ? { petLove: packet.petLove } : {},
-			...packet.karma ? { karma: packet.karma } : {},
+			...packet.petLove ? { petLove: Math.sign(packet.petLove) } : {},
+			...packet.karma ? { karma: Math.sign(packet.karma) } : {},
 			...packet.randomChoiceAffectionId ? { randomChoiceAffectionId: packet.randomChoiceAffectionId } : {},
 			...outcomeConsequences(packet)
 		});

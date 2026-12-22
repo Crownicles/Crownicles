@@ -73,6 +73,7 @@ import { LeagueRewardOutcome } from "@/src/collectors/LeagueRewardOutcome";
 import {
 	PlayerUtilityCollector, PlayerUtilityOutcome
 } from "@/src/collectors/PlayerUtilityCollector";
+import { useDeclareOutcomeShown } from "@/src/store/OutcomeShownStore";
 import { usePlayerUtilityOutcome } from "@/src/store/usePlayerUtilityOutcome";
 import { createStyles } from "@/src/design/ThemeContext";
 
@@ -260,6 +261,7 @@ function PendingOutcomes(): ReactNode {
 		}
 	];
 	const current = outcomes.find(entry => entry.state.outcome !== null);
+	useDeclareOutcomeShown(current !== undefined);
 
 	// A small or big event that brought the item is told first: the player learns why before choosing.
 	const telling = useAdventureTelling();

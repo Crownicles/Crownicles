@@ -46,8 +46,13 @@ export const INVENTORY_MENUS = {
 	}
 } satisfies Record<string, CommandMenu>;
 
+/** A menu that turns out not to offer what the player asked for: closed with this reaction, and told in these words. */
+export type MenuDismissal = {
+	reactionIndex: number; message: string;
+};
+
 /** Picks the reaction the screen already knows the player chose, or nothing to let them choose. */
-type MenuResolver = (collector: ReactionCollectorCreation) => number | null;
+type MenuResolver = (collector: ReactionCollectorCreation) => number | MenuDismissal | null;
 
 export type CommandMenuState = {
 	message: string | null;
@@ -119,12 +124,17 @@ export function useCommandMenus(): CommandMenuState {
 			if (!active.current) {
 				return null;
 			}
-			const reactionIndex = resolve?.(answer.packet) ?? null;
-			if (reactionIndex === null) {
+			const resolution = resolve?.(answer.packet) ?? null;
+			if (resolution === null) {
 				track(answer.packet);
+				return null;
 			}
-			else { answerWithoutShowing(answer.packet.id, reactionIndex); }
-			return null;
+			if (typeof resolution === "number") {
+				answerWithoutShowing(answer.packet.id, resolution);
+				return null;
+			}
+			answerWithoutShowing(answer.packet.id, resolution.reactionIndex);
+			return refuse(resolution.message);
 		}
 		catch {
 			return refuse(i18n.t("app:common.connectionError"));

@@ -323,7 +323,8 @@
     "remedyTaken": "You use a remedy",
     "relief": "{{affection}}: duration reduced by {{time}}.",
     "reliefEnded": "{{affection}}: cured {{time}} early.",
-    "blessingBonus": "Including {{bonus}} thanks to a blessing."
+    "blessingBonus": "Including {{bonus}} thanks to a blessing.",
+    "thisRemedyUseless": "This remedy does not treat your current condition."
   },
   "dailyBonus": {
     "title": "Daily bonus",

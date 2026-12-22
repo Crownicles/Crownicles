@@ -9,6 +9,7 @@ import { QuestUpdatedRes } from "ws-packets/src/fromServer/missions/QuestUpdated
 import {
 	QUEST_UPDATE_KINDS, QuestUpdateKind
 } from "ws-packets/src/objects/Quest";
+import { ALTERATION_END_CAUSES } from "ws-packets/src/objects/Affection";
 import { AppIcons } from "@/src/AppIcons";
 import { useAnnouncementTurn } from "@/src/components/useToastTurn";
 import {
@@ -27,11 +28,13 @@ import {
 import { ADVENTURE_QUESTS } from "@/src/navigation/AdventureTools";
 import { useBlessingAnnouncement } from "@/src/store/BlessingAnnouncementStore";
 import { useCityStayScore } from "@/src/store/CityStayScoreStore";
+import { useFight } from "@/src/store/FightStore";
 import { useKingChallengeTierReached } from "@/src/store/KingChallengeStore";
 import { useLevelUp } from "@/src/store/LevelUpStore";
 import {
 	News, newsStore, useNews
 } from "@/src/store/NewsStore";
+import { useOutcomeShown } from "@/src/store/OutcomeShownStore";
 import { i18n } from "@/src/translations/i18n";
 
 const TOAST_EMBLEM_SIZE = 24;
@@ -41,13 +44,16 @@ type NewsToastContent = {
 };
 
 function endedStory(news: Extract<AffectionNews, { type: typeof AFFECTION_NEWS.ENDED }>): string {
-	if (news.remainingAffectionId) {
-		return i18n.t("app:affection.partialCure", { affection: affectionName(news.remainingAffectionId) });
+	const { remainingAffectionId } = news;
+	if (remainingAffectionId && news.cause === ALTERATION_END_CAUSES.COOKED_REMEDY) {
+		return i18n.t("app:affection.partialCure", { affection: affectionName(remainingAffectionId) });
 	}
 	return plainStory(joinLines([
 		i18n.t(`models:alterations.ended.descriptions.${news.alterationId}`),
 		news.healthAffectionShare && healthShareStory(news.healthAffectionShare),
-		news.healingRestored && i18n.t("commands:report.status.healingRestored")
+		news.healingRestored && i18n.t("commands:report.status.healingRestored"),
+		remainingAffectionId && remainingAffectionId !== news.healthAffectionShare?.affectionId
+			&& i18n.t("models:alterations.ended.remainingAffection", { affectionId: remainingAffectionId })
 	]));
 }
 
@@ -138,13 +144,15 @@ export function NewsToast(): ReactNode {
 	const router = useRouter();
 	const queued = useNews();
 	const myTurn = useAnnouncementTurn();
+	const outcomeShown = useOutcomeShown();
+	const { visible: fighting } = useFight();
 	const gainsToldFirst = [
 		useLevelUp(),
 		useCityStayScore(),
 		useKingChallengeTierReached(),
 		useBlessingAnnouncement()
 	].some(Boolean);
-	if (!queued || !myTurn || gainsToldFirst) {
+	if (!queued || !myTurn || gainsToldFirst || outcomeShown || fighting) {
 		return null;
 	}
 	const {

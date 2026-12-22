@@ -9,6 +9,7 @@ import { QuestUpdatedRes } from "ws-packets/src/fromServer/missions/QuestUpdated
 import { NewsToast } from "@/src/components/NewsToast";
 import { ADVENTURE_QUESTS } from "@/src/navigation/AdventureTools";
 import { newsStore } from "@/src/store/NewsStore";
+import { outcomeShownStore } from "@/src/store/OutcomeShownStore";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 
 const mockNavigate = jest.fn();
@@ -41,9 +42,12 @@ describe("NewsToast", () => {
 
 	it("tells the health an affection takes along the way", async () => {
 		await render(<NewsToast />);
-		await push(AffectionNewsRes.wireName, { news: {
-			type: "healthLost", affectionId: "weakened", healthLost: 5
-		} });
+		await push(AffectionNewsRes.wireName, {
+			self: true,
+			news: {
+				type: "healthLost", affectionId: "weakened", healthLost: 5
+			}
+		});
 		expect(screen.getByText("models:alterations.names.weakened")).toBeTruthy();
 		expect(screen.getByText("-5")).toBeTruthy();
 	});
@@ -61,8 +65,9 @@ describe("NewsToast", () => {
 
 	it("tells several pieces of news one after the other, and opens the quests from theirs", async () => {
 		await render(<NewsToast />);
-		await push(DebtRepayableRes.wireName, {});
+		await push(DebtRepayableRes.wireName, { self: true });
 		await push(QuestUpdatedRes.wireName, {
+			self: true,
 			update: "progressed",
 			quest: {
 				kind: "steps", questId: "seeds", steps: ["commonHerb", "goldenClover"], stepsDone: 1, hintValues: {}
@@ -78,9 +83,56 @@ describe("NewsToast", () => {
 
 	it("leaves the end the player asked for to the screen that caused it", async () => {
 		await render(<NewsToast />);
-		await push(AffectionNewsRes.wireName, { news: {
-			type: "ended", alterationId: "injured", cause: "doctor"
-		} });
+		await push(AffectionNewsRes.wireName, {
+			self: true,
+			news: {
+				type: "ended", alterationId: "injured", cause: "doctor"
+			}
+		});
 		expect(newsStore.getSnapshot()).toBeNull();
+	});
+
+	it("keeps the news of the other members of the guild out of the player's", async () => {
+		await push(AffectionNewsRes.wireName, {
+			self: false,
+			news: {
+				type: "healthLost", affectionId: "weakened", healthLost: 5
+			}
+		});
+		await push(DebtRepayableRes.wireName, { self: false });
+		expect(newsStore.getSnapshot()).toBeNull();
+	});
+
+	it("waits until the result of the action has been read", async () => {
+		await render(<NewsToast />);
+		await act(async () => outcomeShownStore.set(true));
+		await push(AffectionNewsRes.wireName, {
+			self: true,
+			news: {
+				type: "ended", alterationId: "injured", cause: "bed"
+			}
+		});
+		expect(screen.queryByText("app:affection.news.ended")).toBeNull();
+		await act(async () => outcomeShownStore.set(false));
+		expect(screen.getByText("app:affection.news.ended")).toBeTruthy();
+	});
+
+	it("only calls a cure partial when a cooked remedy left something of the affection", async () => {
+		await render(<NewsToast />);
+		await push(AffectionNewsRes.wireName, {
+			self: true,
+			news: {
+				type: "ended", alterationId: "sleeping", cause: "natural", remainingAffectionId: "injured"
+			}
+		});
+		expect(screen.queryByText("app:affection.partialCure")).toBeNull();
+		await act(async () => newsStore.told());
+		await push(AffectionNewsRes.wireName, {
+			self: true,
+			news: {
+				type: "ended", alterationId: "feverish", cause: "cookedRemedy", remainingAffectionId: "sick"
+			}
+		});
+		expect(screen.getByText("app:affection.partialCure")).toBeTruthy();
 	});
 });

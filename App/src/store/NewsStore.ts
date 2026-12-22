@@ -52,16 +52,22 @@ class NewsStore {
 
 	public constructor() {
 		const client = WebSocketClient.getInstance();
-		client.registerPushedPacketHandler<AffectionNewsRes>(AffectionNewsRes.wireName, ({ news }) => {
-			if (worthTelling(news)) {
+		client.registerPushedPacketHandler<AffectionNewsRes>(AffectionNewsRes.wireName, ({
+			news, self
+		}) => {
+			if (self && worthTelling(news)) {
 				this.push({
 					kind: "affection", news
 				});
 			}
 		});
-		client.registerPushedPacketHandler<QuestUpdatedRes>(QuestUpdatedRes.wireName, update => this.push({
-			kind: "quest", update
-		}));
+		client.registerPushedPacketHandler<QuestUpdatedRes>(QuestUpdatedRes.wireName, update => {
+			if (update.self) {
+				this.push({
+					kind: "quest", update
+				});
+			}
+		});
 		client.registerPushedPacketHandler<ReportDestinationRes>(ReportDestinationRes.wireName, ({ randomDestination }) => {
 			if (randomDestination) {
 				this.push({
@@ -69,7 +75,11 @@ class NewsStore {
 				});
 			}
 		});
-		client.registerPushedPacketHandler<DebtRepayableRes>(DebtRepayableRes.wireName, () => this.push({ kind: "debtRepayable" }));
+		client.registerPushedPacketHandler<DebtRepayableRes>(DebtRepayableRes.wireName, ({ self }) => {
+			if (self) {
+				this.push({ kind: "debtRepayable" });
+			}
+		});
 	}
 
 	public readonly subscribe = (listener: () => void): () => void => {
@@ -82,6 +92,9 @@ class NewsStore {
 	public readonly getSnapshot = (): QueuedNews | null => this.queue[0] ?? null;
 
 	public readonly told = (): void => this.set(this.queue.slice(1));
+
+	/** The news of a session are not those of the next one. */
+	public readonly reset = (): void => this.set([]);
 
 	private push(news: News): void {
 		this.set([

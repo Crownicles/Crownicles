@@ -8,6 +8,7 @@ import { reportEventStore } from "@/src/collectors/ReportEventStore";
 import { useGameInvalidations } from "@/src/store/GameInvalidations";
 import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
 import { fightStore } from "@/src/store/FightStore";
+import { newsStore } from "@/src/store/NewsStore";
 
 type CollectorsState = {
 	open: ReactionCollectorCreation[];
@@ -63,6 +64,7 @@ export function CollectorsProvider({
 			collectorsStore.reset();
 			reportEventStore.reset();
 			fightStore.reset();
+			newsStore.reset();
 			return;
 		}
 		if (hasConnected) {

@@ -121,6 +121,16 @@ function promptIntro(data: ReactionCollectorData): string {
 	return randomTranslation("smallEvents:intro", { offer: JSON.stringify(data.data) });
 }
 
+/** The driver names no destination, or the affection of the player keeps them from knowing where it is. */
+function cartDestinationKey({
+	hiddenByAffection, isDisplayed
+}: ReactionCollectorDataOf<typeof SMALL_EVENT_DATA_KINDS.CART>["data"]["displayedDestination"]): string {
+	if (hiddenByAffection) {
+		return "destinationHiddenByAffection";
+	}
+	return isDisplayed ? "knownDestination" : "unknownDestination";
+}
+
 function fightPetPrompt(collector: ReactionCollectorDataOf<typeof SMALL_EVENT_DATA_KINDS.FIGHT_PET>): string {
 	const {
 		petId, isFemale
@@ -378,7 +388,7 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 		})
 	})),
 	[SMALL_EVENT_DATA_KINDS.CART]: makeDataHandler(SMALL_EVENT_DATA_KINDS.CART, data => promptIntro(data) + randomTranslation(
-		`smallEvents:cart.${data.data.displayedDestination.isDisplayed ? "knownDestination" : "unknownDestination"}`,
+		`smallEvents:cart.${cartDestinationKey(data.data.displayedDestination)}`,
 		{
 			price: data.data.price,
 			moneyEmote: AppIcons.getIcon("unitValues.money"),

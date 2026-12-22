@@ -50,6 +50,10 @@ function isSupportItem(item: ItemWithDetails): item is SupportItem {
 	return "nature" in item;
 }
 
+export function isRemedy(item: ItemWithDetails): boolean {
+	return isSupportItem(item) && item.nature === ItemNature.REMEDY;
+}
+
 export function isDrinkable(item: ItemWithDetails): boolean {
 	return isSupportItem(item) && !FIGHT_NATURES.has(item.nature);
 }

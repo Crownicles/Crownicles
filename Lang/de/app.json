@@ -323,7 +323,8 @@
     "remedyTaken": "Sie nehmen ein Heilmittel",
     "relief": "{{affection}}: Dauer um {{time}} verkürzt.",
     "reliefEnded": "{{affection}}: {{time}} früher geheilt.",
-    "blessingBonus": "Davon {{bonus}} dank eines Segens."
+    "blessingBonus": "Davon {{bonus}} dank eines Segens.",
+    "thisRemedyUseless": "Dieses Heilmittel hilft nicht gegen Ihren jetzigen Zustand."
   },
   "dailyBonus": {
     "title": "Tagesbonus",

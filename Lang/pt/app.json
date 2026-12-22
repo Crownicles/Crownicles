@@ -323,7 +323,8 @@
     "remedyTaken": "Toma um remédio",
     "relief": "{{affection}}: duração reduzida em {{time}}.",
     "reliefEnded": "{{affection}}: cura com {{time}} de avanço.",
-    "blessingBonus": "Dos quais {{bonus}} graças a uma bênção."
+    "blessingBonus": "Dos quais {{bonus}} graças a uma bênção.",
+    "thisRemedyUseless": "Este remédio não trata o seu estado atual."
   },
   "dailyBonus": {
     "title": "Bónus diário",

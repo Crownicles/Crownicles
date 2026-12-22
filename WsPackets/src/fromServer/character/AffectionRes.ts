@@ -42,12 +42,18 @@ export type AffectionNews =
 export class AffectionNewsRes extends FromServerPacket {
 	public static readonly wireName = "AffectionNewsRes";
 
+	/** False when it happened to somebody else, such as a member the player healed. */
+	self!: boolean;
+
 	news!: AffectionNews;
 }
 
 /** Pushed once the player carries enough money to repay their debt at the next notary. */
 export class DebtRepayableRes extends FromServerPacket {
 	public static readonly wireName = "DebtRepayableRes";
+
+	/** False when somebody else can now pay their debt. */
+	self!: boolean;
 }
 
 /** Pushed when the player dies. */

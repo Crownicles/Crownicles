@@ -2,17 +2,17 @@ import { EquipActionReq } from "ws-packets/src/fromClient/EquipActionReq";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
-	DAILY_BONUS_REACTION_KINDS, DRINK_REACTION_KINDS, ReactionCollectorReaction, SELL_REACTION_KINDS
+	DAILY_BONUS_REACTION_KINDS, DRINK_REACTION_KINDS, GENERIC_REACTION_KINDS, ReactionCollectorReaction, SELL_REACTION_KINDS
 } from "ws-packets/src/fromServer/collectors";
 import {
 	EQUIP_ACTIONS, EQUIP_ERRORS, EquipAction
 } from "ws-packets/src/objects/EquipCategoryData";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import {
-	givesDailyBonus, isDrinkable
+	givesDailyBonus, isDrinkable, isRemedy
 } from "@/src/display/ItemEffects";
 import {
-	CommandMenu, INVENTORY_MENUS, useCommandMenus
+	CommandMenu, INVENTORY_MENUS, MenuDismissal, useCommandMenus
 } from "@/src/store/useInventoryMenus";
 import { useEquipmentActions } from "@/src/store/useEquipmentActions";
 import type { Lock } from "@/src/design/Sections";
@@ -106,10 +106,26 @@ const REACTION_MATCHERS: Record<MenuAction, ReactionMatcher> = {
 	[ITEM_ACTIONS.DISCARD]: sellsThisItem
 };
 
+/** The menu leaves out a remedy that cures nothing: the other potions are not what the player asked to drink. */
+function uselessRemedy(collector: ReactionCollectorCreation): MenuDismissal | null {
+	const reactionIndex = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE);
+	return reactionIndex < 0
+		? null
+		: {
+			reactionIndex, message: i18n.t("app:inventoryActions.thisRemedyUseless")
+		};
+}
+
 /** The reaction that carries out the action on this very item, or nothing to let the player pick it themselves. */
-function reactionFor(action: MenuAction, entry: InventoryItem, collector: ReactionCollectorCreation): number | null {
-	const index = collector.reactions.findIndex(reaction => REACTION_MATCHERS[action](reaction, entry));
-	return index < 0 ? null : index;
+function reactionFor(action: MenuAction, entry: InventoryItem, collector: ReactionCollectorCreation): number | MenuDismissal | null {
+	const indexes = collector.reactions.flatMap((reaction, index) => REACTION_MATCHERS[action](reaction, entry) ? [index] : []);
+	const remedy = action === ITEM_ACTIONS.DRINK && isRemedy(entry.item);
+	if (remedy && indexes.length === 0) {
+		return uselessRemedy(collector);
+	}
+
+	// One dose or two: how many to spend is the player's call.
+	return remedy && indexes.length > 1 ? null : indexes[0] ?? null;
 }
 
 const ACTION_MENUS: Record<MenuAction, CommandMenu> = {

@@ -31,8 +31,9 @@ export default class MissionsCommandServerTranslator {
 	}
 
 	@fromServerTranslator(QuestUpdatedPacket, QuestUpdatedRes)
-	public static questUpdated(_context: PacketContext, packet: QuestUpdatedPacket): Promise<QuestUpdatedRes> {
+	public static questUpdated(context: PacketContext, packet: QuestUpdatedPacket): Promise<QuestUpdatedRes> {
 		return asyncMakeFromServerPacket(QuestUpdatedRes, {
+			self: packet.keycloakId === context.keycloakId,
 			quest: questProgress(packet.quest),
 			update: packet.update,
 			...packet.completedCategories?.length ? { completedCategories: packet.completedCategories } : {}

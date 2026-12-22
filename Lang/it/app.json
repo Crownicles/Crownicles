@@ -323,7 +323,8 @@
     "remedyTaken": "Usate un rimedio",
     "relief": "{{affection}}: durata ridotta di {{time}}.",
     "reliefEnded": "{{affection}}: guarigione con {{time}} di anticipo.",
-    "blessingBonus": "Di cui {{bonus}} grazie a una benedizione."
+    "blessingBonus": "Di cui {{bonus}} grazie a una benedizione.",
+    "thisRemedyUseless": "Questo rimedio non cura il vostro stato attuale."
   },
   "dailyBonus": {
     "title": "Bonus giornaliero",

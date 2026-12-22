@@ -1,6 +1,7 @@
 import {describe, expect, it} from "vitest";
 import {makePacket, PacketContext} from "../../../Lib/src/packets/CrowniclesPacket";
 import {PlayerAffectionFallenPacket} from "../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
+import {PlayerHealthAffectedPacket} from "../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import {QuestUpdatedPacket} from "../../../Lib/src/packets/events/QuestUpdatedPacket";
 import {
 	CommandReportDoctorRes, CommandReportNotaryDebtRepaidRes, CommandReportSetOffPacketReq, CommandReportSetOffRefusedRes,
@@ -51,6 +52,14 @@ describe("affections over the WebSocket protocol", () => {
 			notice: {sheet: WIRE_SHEET, previousAffectionId: "freezing", activity: {id: "sleeping", endTime: 1_900_000_000_000}}
 		});
 		expect(JSON.stringify(result)).not.toContain("private-account");
+	});
+
+	it("marks as somebody else's the health news of a member healed by the player", async () => {
+		const packet = makePacket(PlayerHealthAffectedPacket, {
+			keycloakId: "another-member", share: {affectionId: "feverish", amount: 4}
+		} as never);
+		expect((await AffectionServerTranslator.healthAffected(CONTEXT, packet)).self).toBe(false);
+		expect((await AffectionServerTranslator.healthAffected({...CONTEXT, keycloakId: "another-member"}, packet)).self).toBe(true);
 	});
 
 	it("leaves out the fusions of an affection that replaced none", () => {

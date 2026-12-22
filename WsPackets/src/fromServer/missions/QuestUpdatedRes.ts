@@ -7,6 +7,9 @@ import {
 export class QuestUpdatedRes extends FromServerPacket {
 	public static readonly wireName = "QuestUpdatedRes";
 
+	/** False when the quest is somebody else's. */
+	public self!: boolean;
+
 	public quest!: QuestProgress;
 
 	public update!: QuestUpdateKind;

@@ -13,8 +13,11 @@ import {
 } from "../../../../../WsPackets/src/fromServer/character/AffectionRes";
 import { affectionNotice } from "../AffectionDisplay";
 
-function tell(news: AffectionNews): Promise<AffectionNewsRes> {
-	return asyncMakeFromServerPacket(AffectionNewsRes, { news });
+/** A daily bonus of the guild heals every member: only the news of the player the packet goes to is theirs. */
+function tell(context: PacketContext, keycloakId: string, news: AffectionNews): Promise<AffectionNewsRes> {
+	return asyncMakeFromServerPacket(AffectionNewsRes, {
+		self: keycloakId === context.keycloakId, news
+	});
 }
 
 function healingRestored(packet: PlayerAlterationEndedPacket): boolean {
@@ -23,15 +26,15 @@ function healingRestored(packet: PlayerAlterationEndedPacket): boolean {
 
 export default class AffectionServerTranslator {
 	@fromServerTranslator(PlayerAffectionFallenPacket, AffectionNewsRes)
-	public static fallen(_context: PacketContext, packet: PlayerAffectionFallenPacket): Promise<AffectionNewsRes> {
-		return tell({
+	public static fallen(context: PacketContext, packet: PlayerAffectionFallenPacket): Promise<AffectionNewsRes> {
+		return tell(context, packet.keycloakId, {
 			type: AFFECTION_NEWS.FALLEN, notice: affectionNotice(packet)
 		});
 	}
 
 	@fromServerTranslator(PlayerAlterationEndedPacket, AffectionNewsRes)
-	public static ended(_context: PacketContext, packet: PlayerAlterationEndedPacket): Promise<AffectionNewsRes> {
-		return tell({
+	public static ended(context: PacketContext, packet: PlayerAlterationEndedPacket): Promise<AffectionNewsRes> {
+		return tell(context, packet.keycloakId, {
 			type: AFFECTION_NEWS.ENDED,
 			alterationId: packet.alterationId,
 			cause: packet.cause,
@@ -43,22 +46,22 @@ export default class AffectionServerTranslator {
 	}
 
 	@fromServerTranslator(PlayerAffectionHealthLostPacket, AffectionNewsRes)
-	public static healthLost(_context: PacketContext, packet: PlayerAffectionHealthLostPacket): Promise<AffectionNewsRes> {
-		return tell({
+	public static healthLost(context: PacketContext, packet: PlayerAffectionHealthLostPacket): Promise<AffectionNewsRes> {
+		return tell(context, packet.keycloakId, {
 			type: AFFECTION_NEWS.HEALTH_LOST, affectionId: packet.affectionId, healthLost: packet.healthLost
 		});
 	}
 
 	@fromServerTranslator(PlayerHealthAffectedPacket, AffectionNewsRes)
-	public static healthAffected(_context: PacketContext, packet: PlayerHealthAffectedPacket): Promise<AffectionNewsRes> {
-		return tell({
+	public static healthAffected(context: PacketContext, packet: PlayerHealthAffectedPacket): Promise<AffectionNewsRes> {
+		return tell(context, packet.keycloakId, {
 			type: AFFECTION_NEWS.HEALTH_AFFECTED, share: packet.share
 		});
 	}
 
 	@fromServerTranslator(PlayerDebtRepayablePacket, DebtRepayableRes)
-	public static debtRepayable(_context: PacketContext, _packet: PlayerDebtRepayablePacket): Promise<DebtRepayableRes> {
-		return asyncMakeFromServerPacket(DebtRepayableRes, {});
+	public static debtRepayable(context: PacketContext, packet: PlayerDebtRepayablePacket): Promise<DebtRepayableRes> {
+		return asyncMakeFromServerPacket(DebtRepayableRes, { self: packet.keycloakId === context.keycloakId });
 	}
 
 	@fromServerTranslator(PlayerDeathPacket, PlayerDeathRes)

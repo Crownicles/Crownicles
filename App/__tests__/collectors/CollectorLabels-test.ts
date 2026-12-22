@@ -344,4 +344,21 @@ describe("CollectorLabels", () => {
 		}, invitation)).toBe(true);
 		expect(collectorDescription(invitation)).toContain("smallEvents:goToPVEIsland.fearful");
 	});
+
+	it.each([
+		[{ isDisplayed: true }, "knownDestination"],
+		[{ isDisplayed: false }, "unknownDestination"],
+		[
+			{
+				isDisplayed: false, hiddenByAffection: true
+			}, "destinationHiddenByAffection"
+		]
+	] as const)("tells why the destination of the cart is or is not known: %j", (displayedDestination, story) => {
+		expect(collectorDescription({
+			type: SMALL_EVENT_DATA_KINDS.CART,
+			data: {
+				displayedDestination, price: 10
+			}
+		})).toContain(`smallEvents:cart.${story}`);
+	});
 });
