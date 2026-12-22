@@ -2996,7 +2996,7 @@
       "islandBosses": "Assis dans l'herbe, Brann tisse le voile sous vos yeux. Un voile cache une faiblesse, mais il ne rend pas plus fort, et Sorren frappe plus dur que vos adversaires de l'arène. Pour vous y préparer, Brann vous demande de vaincre des **boss des îles**, tous différents : chacun vous obligera à combattre autrement.",
       "crystals": "Brann vous fait raconter chacun de vos combats sur les îles, et son sourire s'élargit à chaque boss. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres pour troubler le regard d'un adversaire, et des larmes d'élémentaire pour qu'elles ne perdent jamais leur éclat.",
       "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend. Il ne sait pas les monter, et une pierre mal fixée tomberait au premier coup. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}. En attendant, Brann garde le voile.",
-      "duel": "Brann attache la chaîne de cristaux, et le voile est enfin prêt. Un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren soutient qu'une blessure n'a jamais empêché un bon combattant de gagner. Il n'accepte donc le duel qu'à une condition : avant de commencer, il vous entaillera le bras. Brann serre les dents, mais il vous laisse décider."
+      "duel": "Brann attache la chaîne de cristaux, et le voile est enfin prêt. Un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren soutient qu'une blessure n'a jamais empêché un bon combattant de gagner. Pour le prouver, il pose une condition : avant de commencer, il vous entaillera le bras. Brann serre les dents, mais il vous laisse décider."
     },
     "reminder": [
       "Brann surgit de derrière une haie, l'épée à moitié tirée. Il vous reconnaît et la rengaine aussitôt, un peu gêné. Il marche un moment à vos côtés et vous demande où vous en êtes.",
@@ -3029,7 +3029,7 @@
     ],
     "duel": {
       "rematch": [
-        "Brann vous attend à un carrefour, le voile plié sous le bras. Adossé à une borne, Sorren aiguise son épée sans lever les yeux. Comme une blessure n'empêche pas, selon lui, un bon combattant de gagner, il vous entaillera le bras avant de commencer. Brann vous donnera le voile si vous le battez.",
+        "Brann vous attend à un carrefour, le voile plié sous le bras. Adossé à une borne, Sorren aiguise son épée sans lever les yeux. Comme une blessure n'empêche pas, selon lui, un bon combattant de gagner, il vous entaillera le bras avant de commencer. Brann, lui, ne le quitte pas des yeux.",
         "Assis sur un muret, Sorren finit une pomme. En vous voyant, il jette le trognon et tire son épée : il vous entaillera le bras, puis le duel pourra commencer. Selon lui, seuls les mauvais combattants se plaignent d'une blessure. Brann, qui tient le voile, vous fait un signe de tête.",
         "Brann et Sorren sont assis chacun d'un côté du chemin et font semblant de ne pas se voir. En vous apercevant, Sorren se lève et tire son épée : le duel commencera quand il vous aura entaillé le bras. Selon lui, une entaille n'a jamais fait perdre personne. Brann montre le voile : il est à vous si vous battez son rival."
       ],

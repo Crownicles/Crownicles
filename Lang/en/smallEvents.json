@@ -2915,7 +2915,7 @@
       "islandBosses": "Sitting in the grass, Brann weaves the veil before your eyes. A veil hides a weakness, but it does not make anyone stronger, and Sorren hits harder than your opponents in the arena. To prepare you, Brann asks you to defeat **island bosses**, all different: each one will force you to fight in another way.",
       "crystals": "Brann has you tell him about each of your fights on the islands, and his smile widens with every boss. The veil is woven, but it does not hide anything yet. It takes stones to blur the gaze of an opponent, and elemental tears so that they never lose their shine.",
       "royalSetting": "Brann cuts the crystals with a small file and gives them back to you. He does not know how to set them, and a loose stone would fall off at the first blow. The **royal blacksmith**, at the castle, will take care of it for **{{price, number}}** {emote:unitValues.money}. In the meantime, Brann keeps the veil.",
-      "duel": "Brann fastens the chain of crystals, and the veil is ready at last. A man is watching you with his arms crossed: it is Sorren. Brann will give you the veil if you beat him. Sorren maintains that a wound has never kept a good fighter from winning. So he accepts the duel on one condition only: before you start, he will cut your arm. Brann grits his teeth, but he leaves the choice to you."
+      "duel": "Brann fastens the chain of crystals, and the veil is ready at last. A man is watching you with his arms crossed: it is Sorren. Brann will give you the veil if you beat him. Sorren maintains that a wound has never kept a good fighter from winning. To prove it, he sets one condition: before you start, he will cut your arm. Brann grits his teeth, but he leaves the choice to you."
     },
     "reminder": [
       "Brann springs out from behind a hedge, his sword half drawn. He recognizes you and sheathes it at once, a little embarrassed. He walks beside you for a while and asks how far you have got.",
@@ -2948,7 +2948,7 @@
     ],
     "duel": {
       "rematch": [
-        "Brann is waiting for you at a crossroads, the veil folded under his arm. Leaning against a milestone, Sorren sharpens his sword without looking up. Since a wound, according to him, does not keep a good fighter from winning, he will cut your arm before you start. Brann will give you the veil if you beat him.",
+        "Brann is waiting for you at a crossroads, the veil folded under his arm. Leaning against a milestone, Sorren sharpens his sword without looking up. Since a wound, according to him, does not keep a good fighter from winning, he will cut your arm before you start. Brann does not take his eyes off him.",
         "Sitting on a low wall, Sorren is finishing an apple. When he sees you, he throws away the core and draws his sword: he will cut your arm, then the duel can begin. According to him, only bad fighters complain about a wound. Brann, who is holding the veil, gives you a nod.",
         "Brann and Sorren are sitting on opposite sides of the path, pretending not to see each other. When he notices you, Sorren stands up and draws his sword: the duel will begin once he has cut your arm. According to him, a cut never made anyone lose. Brann holds up the veil: it is yours if you beat his rival."
       ],
