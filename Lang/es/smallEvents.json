@@ -104,7 +104,7 @@
     "stories": [
       "te fijas en un barco parado al borde de la carretera. El capitán te llama y te ofrece una emocionante aventura en una isla infestada de monstruos. También te dice que {{priceText}}.",
       "Un hombre se te acerca y te pregunta si estás interesado en sus servicios. Te explica que es el capitán de un barco que navega entre el continente y una misteriosa isla llena de monstruos. Dice que puede llevarte allí si buscas una aventura emocionante, y añade que {{priceText}}.",
-      "se te acerca un hombre vestido de marinero, que lleva el emblema del rey. Te explica que está intentando enviar a algunos de los aventureros que compiten por la mano de la princesa a una isla llena de monstruos, de los que el reino podría deshacerse. También dice que un barco está listo para partir hacia esta isla, y te pregunta si te apuntas, señalando que {{priceText}}.",
+      "se te acerca un hombre vestido de marinero, que lleva el emblema del rey. Te explica que está intentando enviar a algunos de los aspirantes del Concurso a una isla llena de monstruos, de los que el reino podría deshacerse. También dice que un barco está listo para partir hacia esta isla, y te pregunta si te apuntas, señalando que {{priceText}}.",
       "te aborda un hombre alto con barba, que se presenta como el líder de un grupo de mercenarios de renombre en la región. Te dice que puede hacerte una oferta increíble. La oferta consiste en que viajes como cazador de monstruos a una nueva y misteriosa isla, donde hay tanto oportunidades como peligros. También añade que {{priceText}}."
     ],
     "priceFree": "el viaje **es gratis**.",
@@ -135,7 +135,7 @@
     "end": "Sin prestar más atención al individuo, continúa su camino.",
     "rewardTypeText": {
       "xp": " ¡Has ganado **{{reward, number}} {emote:unitValues.xp}**!",
-      "money": " {{reward, number}} ¡Has ganado **{emote:unitValues.money}**!",
+      "money": " ¡Has ganado **{{reward, number}} {emote:unitValues.money}**!",
       "guildXp": " ¡Tu gremio gana **{{reward, number}} {emote:unitValues.xp}**!",
       "points": " ¡Has ganado **{{reward, number}} {emote:unitValues.score}**!"
     }
@@ -202,7 +202,7 @@
     "top10": [
       "Por el camino, te encuentras con alguien importante. En efecto, ¡{{playerDisplay}} está en el top 10!",
       "¡Increíble! ¡Vas caminando por un sendero y te cruzas con uno de los héroes del momento! Seguro que lo conoces: es {{playerDisplay}}, ¡lo has visto en el top 10! Este acontecimiento te alegra el día.",
-      "Estás hablando con una figura muy conocida entre los aventureros que compiten por la mano de la princesa. ¡Es {{playerDisplay}}, que está entre los 10 primeros!"
+      "Estás hablando con una figura muy conocida entre los aspirantes del Concurso. ¡Es {{playerDisplay}}, que está entre los 10 primeros!"
     ],
     "top50": [
       "Te encuentras con alguien cuyo nombre te suena... En efecto, ¡{{playerDisplay}} se ha hecho un hueco en el top 50!",
@@ -212,7 +212,7 @@
     "top100": [
       "La perseverancia conduce al éxito, ¡eso es lo que te dice {{playerDisplay}}, que está entre los 100 mejores! Después sigues tu camino hacia tu destino.",
       "Vaya, reconoces a uno de los principiantes de los torneos, ya te lo habías cruzado en un pueblo al norte, pero sí... ¡Es {{playerDisplay}}!",
-      "Mientras trabajas para conseguir tu objetivo, conoces a {{playerDisplay}}, una estrella emergente en DraftBot. De hecho, ¡está entre los 100 primeros!"
+      "Mientras trabajas para conseguir tu objetivo, conoces a {{playerDisplay}}, una estrella emergente en Crownicles. De hecho, ¡está entre los 100 primeros!"
     ],
     "powerful_guild": [
       "{{playerDisplay}}, que te encuentras por casualidad en el camino, ¡forma parte de un poderoso gremio! Eso es lo que concluyes cuando ves su brillante insignia.",
@@ -241,7 +241,7 @@
     ],
     "staff_member": [
       "{{playerDisplay}}\n\n{{advice}}\n\nque forma parte del personal de DraftBot, tiene algunos consejos para la siguiente etapa de su aventura: A continuación, puede continuar su camino.",
-      "\"{{advice}} Eso es lo que te ha dicho {{playerDisplay}}, uno de los famosos miembros del personal del bot, ¡a quien te encuentras por el camino!",
+      "\"{{advice}}\". Eso es lo que te ha dicho {{playerDisplay}}, uno de los famosos miembros del personal del bot, ¡a quien te encuentras por el camino!",
       "Hablas con {{playerDisplay}}, un miembro del equipo de Crownicles, que te da buenos consejos para la siguiente etapa de tu aventura:\n\n{{advice}}"
     ],
     "top_week": [
@@ -260,7 +260,7 @@
       "¡Casi acabas en el suelo porque {{playerDisplay}} ha pasado corriendo a tu lado! Es muy enérgico porque tiene la vida al máximo."
     ],
     "unranked": [
-      "Te encuentras con {{playerDisplay}}, un jugador que no parece estar clasificado... Te vas preguntándote qué le llevó a venir aquí para rendirse tan rápido.",
+      "Te encuentras con {{playerDisplay}}, un jugador que no parece estar clasificado... Te vas preguntando qué le llevó a venir aquí para rendirse tan rápido.",
       "Mientras caminas, te cruzas con {{playerDisplay}}. Este jugador no parece ir bien en la competición. Te marchas después de explicarle los fundamentos del juego."
     ],
     "lower_rank_than_them": [
@@ -271,7 +271,7 @@
     ],
     "better_rank_than_them": [
       "Te encuentras con {{playerDisplay}}. Este tiene un rango inferior... Pero ten cuidado, ¡podría alcanzarte algún día!",
-      "Un jugador viene a verte al {{playerDisplay}}. Te pide consejo para mejorar y luego pasa de ti.",
+      "Un jugador viene a verte: es {{playerDisplay}}. Te pide consejo para mejorar y luego sigue su camino.",
       "Hablas con {{playerDisplay}} sobre tu clasificación. ¡Estás mejor clasificado que él!"
     ],
     "rich": [
@@ -342,7 +342,7 @@
     "object": [
       "Te encuentras con {{playerDisplay}}, que te muestra su magnífico objeto \"**{{object}}**\".",
       "Al hablar con {{playerDisplay}}, ¡te muestra su objeto \"**{{object}}**\"!",
-      "{{playerDisplay}}, un jugador que camina por la misma calle que tú saca un objeto de su colección. Te muestra con orgullo \"**{{object}}**\"."
+      "{{playerDisplay}}, un jugador que camina por la misma calle que tú, saca un objeto de su colección. Te muestra con orgullo \"**{{object}}**\"."
     ],
     "oracle_patron": [
       "Un aura mística emana de {{playerDisplay}}. Notarás la marca del Oráculo en su brazo, signo de gran generosidad hacia el fondo de bendiciones.",
@@ -377,7 +377,7 @@
     "top_glory": [
       "Te encuentras con {{playerDisplay}}, que ocupa el **{{gloryRank, number}}ésimo** lugar en la clasificación de la fama. Su reputación en la arena le precede.",
       "Las hazañas de {{playerDisplay}} en la arena son legendarias. Actualmente ocupa el **{{gloryRank, number}}ésimo puesto** en la clasificación de la fama.",
-      "{{playerDisplay}} es un verdadero campeón de la arena, clasificado **{{gloryRank, number}}e** en la máxima gloria. Lo observas con admiración."
+      "{{playerDisplay}} es un verdadero campeón de la arena, clasificado **{{gloryRank, number}}.º** en la clasificación de gloria. Lo observas con admiración."
     ],
     "many_gems": [
       "El brillo de las gemas {{playerDisplay}} llama su atención. ¡Posee **{{gems, number}}** de ellas! Un verdadero coleccionista.",
@@ -458,7 +458,7 @@
       "starving": [
         "Un rugido sordo llega a tus oídos. Descubres que es el vientre de {{playerDisplay}}. Por desgracia, hace poco que te has terminado la comida que te sobraba.",
         "Al parecer, {{playerDisplay}} no ha comido lo suficiente. ¡Le ruge la barriga! Sin nada que ofrecerle, continúas tu camino hacia nuevos horizontes.",
-        "Ves {{playerDisplay}}, que está en una loca búsqueda de comida. Corre de un lado a otro buscando algo que comer. Sin nada que ofrecerle, continúas tu camino."
+        "Ves a {{playerDisplay}}, que está en una loca búsqueda de comida. Corre de un lado a otro buscando algo que comer. Sin nada que ofrecerle, continúas tu camino."
       ],
       "sleeping": [
         "Te cruzas con {{playerDisplay}}, dormido en el arcén. Decides dejarle dormir, ya que probablemente lo necesite.",
@@ -482,7 +482,7 @@
       ],
       "drunk": [
         "{{playerDisplay}} zigzaguea a lo largo de tu ruta, parece que ha bebido un poco (demasiado). Continúa su viaje.",
-        "{{playerDisplay}}, no parece haber entendido que el alcohol debe consumirse con moderación. Continúas tu camino tras este inesperado encuentro.",
+        "{{playerDisplay}} no parece haber entendido que el alcohol debe consumirse con moderación. Continúas tu camino tras este inesperado encuentro.",
         "Ves a {{playerDisplay}} bastante achispado, por decirlo suavemente. Parece estar disfrutando... él solo. Haces lo que puedes para ignorarlo y continúas tu camino."
       ],
       "scared": [
@@ -496,7 +496,7 @@
         "En su camino, se cruza con {{playerDisplay}}, que parece muy ocupado. Intentas averiguar algo más, pero sin éxito, antes de continuar tu camino."
       ],
       "jailed": [
-        "Mientras pasea tranquilamente hacia su destino, ve a unos guardias poniéndole las esposas {{playerDisplay}}. Curioso, te acercas y oyes que se dirige directamente a la prisión. Te pones de nuevo en marcha, preguntándote qué habrá estado haciendo este hombre.",
+        "Mientras pasea tranquilamente hacia su destino, ve a unos guardias poniéndole las esposas a {{playerDisplay}}. Curioso, te acercas y oyes que se dirige directamente a la prisión. Te pones de nuevo en marcha, preguntándote qué habrá estado haciendo este hombre.",
         "Mientras avanzas con cuidado por un sendero, te cruzas con un convoy de prisioneros escoltados por guardias armados. Mientras suben la cuesta, ves a los pobres desgraciados, entre los que se encuentra {{playerDisplay}}, que está llorando. Sientes un poco de lástima por él, pero olvidas rápidamente ese sentimiento, diciéndote a ti mismo que seguramente no está ahí por casualidad."
       ],
       "lost": [
@@ -606,7 +606,7 @@
       "Durante una de tus aventuras, oyes una historia, \"{{sentence}}\", pero no conoces al héroe. Tras investigar un poco, ¡te das cuenta de que la historia trata de **{{pseudo}}**! El nombre te suena...",
       "Al entrar en un edificio del camino, charlas un rato con el encargado del establecimiento. Le pides que te hable de las leyendas locales. Te describe a **{{pseudo}}**, \"{{sentence}}\".",
       "Por el camino, te encuentras con un anciano al que decides acompañar. Mientras camináis juntos, te cuenta la historia de **{{pseudo}}**: \"{{sentence}}\".",
-      "Mientras caminas por la carretera, ves un libro maltrecho en el suelo. Titulado **{{pseudo}}**, lo abres y lees las primeras frases...{{sentence}}\"",
+      "Mientras caminas por la carretera, ves un libro maltrecho en el suelo. Titulado **{{pseudo}}**, lo abres y lees las primeras frases... \"{{sentence}}\".",
       "Tras un largo y monótono paseo, te cruzas con alguien que canta en honor de **{{pseudo}}**... {emote:other.singing} \"{{sentence}} {emote:other.singing}",
       "Mientras viajas, una nube de polvo aparece en la distancia. Unos minutos más tarde, un jinete se detiene frente a ti, diciendo que está buscando a **{{pseudo}}**. Ante tu mirada inquisitiva, añade: \"{{sentence}}\"."
     ],
@@ -739,10 +739,10 @@
     "witchEventNames": {
       "bat": "Añadir un murciélago",
       "beer": "Añadir cerveza",
-      "bigWait": "Deja reposar la poción",
+      "bigWait": "Dejar reposar la poción",
       "bigWarm": "Hervir la poción durante mucho tiempo",
       "blood": "Añadir sangre",
-      "book": "Di un conjuro del libro de hechizos",
+      "book": "Decir un conjuro del libro de hechizos",
       "bone": "Añadir un hueso",
       "cobweb": "Añadir una tela de araña",
       "cool": "Dejar enfriar la poción",
@@ -755,7 +755,7 @@
       "heart": "Añadir un corazón",
       "mushroom": "Añadir un champiñón",
       "nothing": "No hacer nada",
-      "package": "Añade un ingrediente misterioso",
+      "package": "Añadir un ingrediente misterioso",
       "rat": "Añadir una rata",
       "redApple": "Añadir una manzana roja",
       "rose": "Añadir una rosa",
@@ -769,15 +769,15 @@
       "testTube": "Añadir un tubo de ensayo",
       "turtle": "Añadir una tortuga",
       "wand": "Lanzar un hechizo",
-      "wiltedRose": "Añade una rosa marchita",
+      "wiltedRose": "Añadir una rosa marchita",
       "worm": "Añadir un gusano",
       "feather": "Añadir una pluma de fénix",
       "bubble": "Soplar pompas de jabón",
       "honey": "Añadir miel",
       "iceCrystal": "Añadir un cristal de hielo",
       "sing": "Cantar una melodía",
-      "dragonScale": "Añade una escama de dragón",
-      "windEssence": "Añade una esencia eólica"
+      "dragonScale": "Añadir una escama de dragón",
+      "windEssence": "Añadir una esencia eólica"
     }
   },
   "space": {
@@ -910,18 +910,18 @@
       "encuentras una **{{pet}}**. Al no poder acogerla, se la entregas a un mercader que pasa por allí. A cambio, te ofrece un poco de carne."
     ],
     "noFood_m": [
-      "encuentras un **{{pet}}**. Al no poder acogerlo, se lo entrega a un mercader que pasa por allí. El mercader lo rechaza y lo deja marchar.",
+      "encuentras un **{{pet}}**. Al no poder acogerlo, se lo entregas a un mercader que pasa por allí. El mercader lo rechaza y lo deja marchar.",
       "encuentras un **{{pet}}**. Como no tienes espacio para acogerlo, se lo das a un comerciante que pasa por allí. Éste lo cuida con mucho gusto.",
-      "ves a una anciana que intenta bajar un **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente la convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no es suya. Sin espacio en tu refugio, no puedes llevártelo."
+      "ves a una anciana que intenta bajar un **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente lo convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no es suya. Sin espacio en tu refugio, no puedes llevártelo."
     ],
     "noFood_f": [
-      "encuentras una **{{pet}}**. Al no poder acogerla, se la entrega a un comerciante que pasa por allí. Éste se niega y la deja marchar.",
+      "encuentras una **{{pet}}**. Al no poder acogerla, se la entregas a un comerciante que pasa por allí. Éste se niega y la deja marchar.",
       "encuentras una **{{pet}}**. Como no tienes espacio para acogerla, se la das a un comerciante que pasa por allí. Él la cuida con mucho gusto.",
       "ves a una anciana intentando bajar una **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente la convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no es suya. Sin espacio en tu refugio, no puedes llevártela."
     ],
     "givePetPlayer_m": [
       "ves un **{{pet}}** perdido. Como siempre has querido tener un compañero, caes rendido a sus encantos y decides cuidarlo.",
-      "ves a una anciana intentando bajar un **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente la convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no le pertenece. Decides llevártelo contigo.",
+      "ves a una anciana intentando bajar un **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente lo convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no le pertenece. Decides llevártelo contigo.",
       "Oyes un ruido procedente de un arbusto y, curioso, decides ir a echar un vistazo. Descubres un **{{pet}}** que te mira fijamente a los ojos y luego empieza a seguirte, así que decides adoptarlo.",
       "decides echarte una siestecita, cuando algo te despierta: ¡un **{{pet}}** estaba hurgando en tu mochila! Pero no parece querer atacarte e incluso parece que le caes bien, así que decides quedártelo."
     ],
@@ -954,21 +954,21 @@
     "possibleInfo": {
       "nbMeanPoints": "Según un recuento de puntos realizado recientemente por los organizadores, los candidatos han obtenido una puntuación media de **{{infoNumber}} {emote:unitValues.score}**. Alentados por esta noticia,",
       "meanWeeklyScore": "Según un recuento de puntos realizado recientemente por los organizadores, los candidatos han obtenido una media de **{{infoNumber}} {emote:unitValues.score} esta semana**. Nos entristece esta noticia,",
-      "levelMean": "El último censo señalaba que los aventureros habían alcanzado el **nivel {{infoNumber}}** de media. Sin saber qué hacer con esta información,",
+      "levelMean": "el último censo señalaba que los aventureros habían alcanzado el **nivel {{infoNumber}}** de media. Sin saber qué hacer con esta información,",
       "nbMeanMoney": "el banco del país contaba con una media de **{{infoNumber}} {emote:unitValues.money}** en los monederos de sus clientes. Divertido por esta noticia,",
       "sumAllMoney": "el banco del país tiene **{{infoNumber}} {emote:unitValues.money}** en circulación en este momento. Sorprendido por esta noticia,",
       "richestPlayer": "el banco del país ha estimado que el aventurero más rico dispone actualmente de **{{infoNumber}} {emote:unitValues.money}** en su cuenta. Asombrado por esta noticia,",
-      "feistyPets": "La SPAC, o Société Protectrice des Animaux de la Contrée, hace campaña para ayudar a los **animaux fielleux** a tener una vida mejor. Han contado **{{infoNumber}}**. Esta noticia me ha decepcionado y reconfortado a la vez,",
-      "percentMalePets": "La SPAC, o Société Protectrice des Animaux de la Contrée, ha descubierto que el **{{infoNumber}}%** de los animales de la zona son machos. Estoy encantado de oír estas noticias,",
-      "percentFemalePets": "La SPAC, o Société Protectrice des Animaux de la Contrée, ha descubierto que el **{{infoNumber}}%** de los animales de la zona son hembras. Estoy encantado de oír estas noticias,",
+      "feistyPets": "la SPAC, o Société Protectrice des Animaux de la Contrée, hace campaña para ayudar a los **animaux fielleux** a tener una vida mejor. Han contado **{{infoNumber}}**. Decepcionado y reconfortado a la vez por esta noticia,",
+      "percentMalePets": "la SPAC, o Société Protectrice des Animaux de la Contrée, ha descubierto que el **{{infoNumber}}%** de los animales de la zona son machos. Encantado con la noticia,",
+      "percentFemalePets": "la SPAC, o Société Protectrice des Animaux de la Contrée, ha descubierto que el **{{infoNumber}}%** de los animales de la zona son hembras. Encantado con la noticia,",
       "guildLevelMean": "La AGC, o Agencia de Gremios de la Tierra, observó que los gremios actuales han alcanzado un promedio de **nivel {{infoNumber, number}}**. Intrigados por esta información,",
       "nbPlayersHaventStartedTheAdventure_zero": "El SAFAC (Service Anti-Fraude des Aventuriers de la Contrée) ha descubierto que **ni un solo aventurero** se desvaneció en el aire inmediatamente después de obtener su licencia de aventurero. Estoy asombrado de todos estos valientes aventureros,",
       "nbPlayersHaventStartedTheAdventure_one": "El SAFAC (Service Anti-Fraude des Aventuriers de la Contrée) ha descubierto que **un aventurero** se ha desvanecido en el aire justo después de obtener su licencia de aventurero. Estamos indignados por las acciones de esta persona,",
-      "nbPlayersHaventStartedTheAdventure_other": "El SAFAC (Service Anti-Fraude des Aventuriers de la Contrée) ha descubierto que **{{infoNumber}} aventureros** se han desvanecido en el aire justo después de obtener su licencia de aventurero. Estoy indignado por las acciones de esta gente,",
+      "nbPlayersHaventStartedTheAdventure_other": "el SAFAC (Service Anti-Fraude des Aventuriers de la Contrée) ha descubierto que **{{infoNumber}} aventureros** se han desvanecido en el aire justo después de obtener su licencia de aventurero. Indignado por las acciones de esta gente,",
       "trainedPets_one": "La SPAC, o Société Protectrice des Animaux de la Contrée, desea felicitar al adiestrador del **único animal adiestrado**. Impresionados por esta hazaña,",
-      "trainedPets_other": "La SPAC, o Société Protectrice des Animaux de la Contrée, desea felicitar a los adiestradores de los **{{infoNumber}} animales adiestrados**. Impresionados por este logro,",
-      "nbPlayersWithGivenClass_zero": "según un censo reciente de aventureros, no hay jugadores con la clase **{{infoComplement}}**. Esta noticia me dejó estupefacto,",
-      "nbPlayersWithGivenClass_one": "Según un censo reciente de aventureros, sólo hay un jugador con la clase **{{infoComplement}}**. Impresionado por esta noticia,",
+      "trainedPets_other": "La SPAC, o Société Protectrice des Animaux de la Contrée, desea felicitar a los adiestradores de los **{{infoNumber}} animales adiestrados**. Impresionado por este logro,",
+      "nbPlayersWithGivenClass_zero": "según un censo reciente de aventureros, no hay jugadores con la clase **{{infoComplement}}**. Estupefacto por esta noticia,",
+      "nbPlayersWithGivenClass_one": "según un censo reciente de aventureros, sólo hay un jugador con la clase **{{infoComplement}}**. Impresionado por esta noticia,",
       "nbPlayersWithGivenClass_other": "según un censo reciente de aventureros, hay **{{infoNumber}}** jugadores con la clase **{{infoComplement}}**. Asombrado por esta noticia,",
       "nbPlayersOnYourMap_zero": "los caballeros de la zona no se encontraron con **nadie más que tú** en ese camino. Sorprendido por esta noticia,",
       "nbPlayersOnYourMap_one": "los caballeros de los alrededores sólo se han cruzado con **una persona** cabalgando hacia ti. Sorprendidos por esta noticia,",
@@ -1105,21 +1105,21 @@
         "Después de un largo paseo, decides cuidar de tu **{{pet}}** acariciándola. Este tiempo pasado con ella ha reforzado vuestro vínculo.",
         "Tras marcharse unos instantes, **{{pet}}** regresa con algo de comida que ha encontrado más adelante. Decides dársela antes de que se pierda. Eso hace que te quiera más.",
         "¡Desafortunadamente, **{{pet}}** parece haber comenzado las hostilidades con {{randomAnimal}} salvaje! Decides defenderla valientemente. Ella te quiere más y se vuelve más leal a ti.",
-        "¡Oh, qué mono! **{{pet}}** Es juguetona. Así que decides divertirte con ella. Esta parte ha reforzado vuestro vínculo."
+        "¡Oh, qué mono! ¡**{{pet}}** es juguetona! Así que decides divertirte con ella. Este juego ha reforzado vuestro vínculo."
       ],
       "food_m": [
-        "El instinto de **{{pet}}** te ha permitido encontrar un **{{food}}**. Guardas la comida y continúas tu camino.",
-        "Te das cuenta de que **{{pet}}** está mirando al suelo y decide cavar un agujero. ¡Te sorprende verle sacar un **{{food}}**!",
-        "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y le ves volver con un **{{food}}** en la boca!",
-        "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verle emerger con un **{{food}}**!",
-        "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** regresando con un **{{food}}**. Parece que se lo ha robado a un mercader. Decides marcharte antes de que se dé cuenta."
+        "El instinto de **{{pet}}** te ha permitido encontrar una **{{food}}**. Guardas la comida y continúas tu camino.",
+        "Te das cuenta de que **{{pet}}** está mirando al suelo y decide cavar un agujero. ¡Te sorprende verle sacar una **{{food}}**!",
+        "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y le ves volver con una **{{food}}** en la boca!",
+        "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verle emerger con una **{{food}}**!",
+        "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** regresando con una **{{food}}**. Parece que se la ha robado a un mercader. Decides marcharte antes de que se dé cuenta."
       ],
       "food_f": [
-        "El instinto de **{{pet}}** te ha permitido encontrar un **{{food}}**. Guardas la comida y continúas tu camino.",
-        "Te das cuenta de que **{{pet}}** está mirando al suelo y decide cavar un agujero. ¡Te sorprende verla sacar un **{{food}}**!",
-        "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y la ves volver con un **{{food}}** en la boca!",
-        "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verla emerger con un **{{food}}**!",
-        "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** regresando con un **{{food}}**. Parece habérselo robado a un mercader. Decides marcharte antes de que se dé cuenta."
+        "El instinto de **{{pet}}** te ha permitido encontrar una **{{food}}**. Guardas la comida y continúas tu camino.",
+        "Te das cuenta de que **{{pet}}** está mirando al suelo y decide cavar un agujero. ¡Te sorprende verla sacar una **{{food}}**!",
+        "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y la ves volver con una **{{food}}** en la boca!",
+        "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verla emerger con una **{{food}}**!",
+        "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** regresando con una **{{food}}**. Parece habérsela robado a un mercader. Decides marcharte antes de que se dé cuenta."
       ],
       "gainTime_m": [
         "A pesar de todos los kilómetros, **{{pet}}** está en plena forma. Súbete a su espalda durante unos minutos y ganarás **{{amountDisplay}}** {emote:unitValues.timeGain}.",
@@ -1180,26 +1180,26 @@
       "loseTime_m": [
         "Si sigues llamando **{{pet}}** para que se quede cerca de ti, perderás **{{amountDisplay}}** :clock2:.",
         "Sientes que **{{pet}}** no parece querer moverse. De todos modos, decides tirar de él a la fuerza. Por su culpa, pierdes **{{amountDisplay}}** :clock2:.",
-        "Ves a **{{pet}}** corriendo hacia ti, ¡perseguido por {{randomAnimal}} salvaje! Huyes con él. La persecución te ha hecho perder a **{{amountDisplay}}** :clock2: por el camino.",
+        "Ves a **{{pet}}** corriendo hacia ti, ¡perseguido por {{randomAnimal}} salvaje! Huyes con él. La persecución te ha hecho perder **{{amountDisplay}}** :clock2: por el camino.",
         "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes a **{{amountDisplay}}** :clock2: por el camino.",
         "Descubres que **{{pet}}** está mirando al suelo y decide cavar un agujero. Sale un cofre cerrado. Tras varios intentos, consigues abrirlo, pero está vacío. Este percance te ha costado **{{amountDisplay}}** :clock2:."
       ],
       "loseTime_f": [
         "Si sigues llamando **{{pet}}** para que se quede cerca de ti, perderás **{{amountDisplay}}** :clock2:.",
         "Sientes que **{{pet}}** no parece querer moverse. De todos modos, decides tirar de ella a la fuerza. Por su culpa, pierdes **{{amountDisplay}}** :clock2:.",
-        "Ves a **{{pet}}** corriendo hacia ti, ¡perseguido por {{randomAnimal}} salvaje! Huyes con ella. Esta persecución te ha hecho perder a **{{amountDisplay}}** :clock2: por el camino.",
+        "Ves a **{{pet}}** corriendo hacia ti, ¡perseguida por {{randomAnimal}} salvaje! Huyes con ella. Esta persecución te ha hecho perder **{{amountDisplay}}** :clock2: por el camino.",
         "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes a **{{amountDisplay}}** :clock2: por el camino.",
         "Descubres que **{{pet}}** está mirando el suelo y decide cavar un agujero. Saca un cofre cerrado. Tras varios intentos, consigues abrirlo, pero está vacío. Este percance te ha costado **{{amountDisplay}}** :clock2:."
       ],
       "petFlee_m": [
         "Después de tanto maltrato, era inevitable. **{{pet}}** no te respeta y huye en la distancia. No puedes encontrarlo y lo pierdes para siempre...",
-        "Después de pasar algún tiempo contigo, **{{pet}}** parece que ya no le gustas y decide huir. Probablemente no volverás a verle.",
+        "Después de pasar algún tiempo contigo, parece que **{{pet}}** ya no te quiere y decide huir. Probablemente no volverás a verle.",
         "Parece que **{{pet}}** ha encontrado a su alma gemela, que te abandona y te deja sola. Nunca lo volverás a ver...",
         "Su falta de atención a **{{pet}}** le ha llevado a huir. Se le pierde de vista muy rápidamente y será imposible volver a encontrarle."
       ],
       "petFlee_f": [
         "Después de tanto maltrato, era inevitable. **{{pet}}** no te respeta y huye en la distancia. No puedes encontrarla y la pierdes para siempre...",
-        "Después de pasar algún tiempo contigo, **{{pet}}** parece que ya no le gustas y decide huir. Probablemente no volverás a verla.",
+        "Después de pasar algún tiempo contigo, parece que **{{pet}}** ya no te quiere y decide huir. Probablemente no volverás a verla.",
         "Parece que **{{pet}}** ha encontrado a su alma gemela, que te abandona y te deja solo. Nunca la volverás a ver...",
         "Su falta de atención a **{{pet}}** la ha hecho huir. La pierdes de vista muy rápidamente y será imposible volver a encontrarla."
       ],
@@ -1765,7 +1765,7 @@
       "Mientras avanzas por la carretera, te encuentras cara a cara con {{name}}, que rápidamente te hace una tentadora oferta.",
       "Cuando viajas por las carreteras, a menudo te cruzas con vendedores ambulantes. Hoy es un comerciante llamado {{name}} quien tiene algo que ofrecerte.",
       "Durante tu viaje, se te acerca una mercader. Dice llamarse {{name}} y tener algunos objetos que pueden ayudarte en tu aventura.",
-      "Mientras avanzas por el camino, te cruzas con un carro en el que viaja un mercader llamado {{name}}. Te ofrece comprar uno de sus objetos, diciendo que podría serte útil en tu aventura."
+      "Mientras avanzas por el camino, te cruzas con un carro en el que viaja una mercader llamada {{name}}. Te ofrece comprar uno de sus objetos, diciendo que podría serte útil en tu aventura."
     ],
     "end": [
       "\n\n{{item}} | `{{price, number}} {emote:unitValues.money}`\n\n**Tipo:** {{type}}"
@@ -2263,7 +2263,7 @@
     ],
     "intro_female": [
       "Un enano fornido emerge de una roca, con la barba pelirroja desgreñada y los ojos llenos de un odio visceral. Al ver **{{pet}}**, escupe al suelo con asco y blande un palo nudoso. Su amiga retrocede, con las orejas pegadas al cráneo. El desconocido se presenta como Moltiar y jura que no tiene nada que ver con su hermano adorador de bichos.",
-      "Una voz ronca y furiosa te llama de repente. Un enano con una vieja cicatriz en la cara avanza a grandes zancadas, con los ojos inyectados en sangre fijos en **{{pet}}** con furia. Hace girar un garrote tachonado en un gesto amenazador. Tu amigo se estremece.",
+      "Una voz ronca y furiosa te llama de repente. Un enano con una vieja cicatriz en la cara avanza a grandes zancadas, con los ojos inyectados en sangre fijos en **{{pet}}** con furia. Hace girar un garrote tachonado en un gesto amenazador. Tu amiga se estremece.",
       "Emergiendo de detrás de una formación rocosa, un enano de aspecto enloquecido se planta delante de ti, bloqueándote el paso. Su mano derecha lleva las cicatrices de un antiguo mordisco. Mira fijamente **{{pet}}** con odio ardiente y desenvaina una daga astillada. Moltiar refunfuña que, a diferencia de su hermano Talvar, reconoce un incordio cuando lo ve.",
       "Un gruñido gutural te sobresalta. Un fornido enano emerge de una grieta, su barba trenzada traquetea con gotas de hueso. En cuanto ve **{{pet}}**, su cara se tuerce de disgusto. Te señala con un dedo acusador, mientras con la otra mano sujeta con firmeza un hacha oxidada.",
       "Tu camino se ve bloqueado de repente por una figura fornida y hostil. El enano muestra una expresión de pura repulsión al descubrir **{{pet}}** a tu lado. Una vieja herida cruza su antebrazo, testimonio de un pasado doloroso. Agarra un martillo de guerra. Moltiar gruñe que no dejará que esas repugnantes criaturas vaguen por sus tierras, piense lo que piense su ingenuo hermano.",
@@ -2301,7 +2301,7 @@
           "Adoptando una postura amenazadora, **{{pet}}** gruñe con sorprendente ferocidad al enano hostil. Éste, viendo que el enfrentamiento podría ponerse feo, escupe un último insulto antes de retirarse. Tu compañero parece satisfecho de haber plantado cara al agresor."
         ],
         "success_female": [
-          "Obedeciendo tu orden, **{{pet}}** se eleva a toda su altura y lanza un impresionante rugido. Moltiar, sorprendido por esta demostración de fuerza, retrocede un paso inseguro y murmura algunos insultos mientras se aleja a regañadientes. Tu amigo te mira orgulloso.",
+          "Obedeciendo tu orden, **{{pet}}** se eleva a toda su altura y lanza un impresionante rugido. Moltiar, sorprendido por esta demostración de fuerza, retrocede un paso inseguro y murmura algunos insultos mientras se aleja a regañadientes. Tu amiga te mira orgullosa.",
           "Adoptando una postura amenazadora, **{{pet}}** gruñe con sorprendente ferocidad al enano hostil. Éste, viendo que el enfrentamiento podría ponerse feo, escupe un último insulto antes de retirarse. Tu amigo parece satisfecho de haber plantado cara al agresor."
         ],
         "fail_male": [
@@ -2310,7 +2310,7 @@
         ],
         "fail_female": [
           "Obedeciendo tu orden, **{{pet}}** intenta parecer amenazador, pero el enano estalla en crueles carcajadas ante esta patética demostración. Blande su bastón y tu amigo retrocede, humillado.",
-          "Intentando parecer amenazadora, **{{pet}}** sólo consigue divertir a la enana, que la patea. Tu amiga chilla de dolor y te mira con reproche por haberla expuesto así."
+          "Intentando parecer amenazadora, **{{pet}}** sólo consigue divertir al enano, que le da una patada. Tu amiga chilla de dolor y te mira con reproche por haberla expuesto así."
         ]
       },
       "plead": {
@@ -2319,7 +2319,7 @@
           "Tus palabras mesuradas resuenan en el tenso silencio. Mencionas el respeto mutuo entre viajeros, y el enano, a pesar de su evidente odio a los animales, admite que pareces tener a tu bestia bajo control. Refunfuña y se aparta. **{{pet}}** se calma poco a poco."
         ],
         "success_female": [
-          "Intentas razonar con Moltiar con palabras tranquilizadoras, explicándole que tu amigo no representa ninguna amenaza. Algo en tu voz sincera parece calar hondo, y finalmente baja su arma con un gruñido. **{{pet}}** aprecia tu diplomacia.",
+          "Intentas razonar con Moltiar con palabras tranquilizadoras, explicándole que tu amiga no representa ninguna amenaza. Algo en tu voz sincera parece calar hondo, y finalmente baja su arma con un gruñido. **{{pet}}** aprecia tu diplomacia.",
           "Tus palabras mesuradas resuenan en el tenso silencio. Mencionas el respeto mutuo entre viajeros, y el enano, a pesar de su evidente odio a los animales, admite que pareces tener a tu bestia bajo control. Refunfuña y se aparta. **{{pet}}** se calma poco a poco."
         ],
         "fail_male": [
@@ -2380,11 +2380,11 @@
       "giveVegLikes": {
         "success_male": [
           "Le ofreces al enano algunas verduras, mencionando su calidad y frescura. Inesperadamente, el enano amante de la sopa acepta tu ofrecimiento con un gruñido de aprobación y se marcha. **{{pet}}** parece impresionado por tus instintos.",
-          "Las verduras que presentas al enano obviamente le traen recuerdos más agradables. Él los acepta con una apariencia de civilidad y se compromete a dejar pasar. **{{pet}}** aprecia esta resolución pacífica."
+          "Las verduras que presentas al enano obviamente le traen recuerdos más agradables. Él los acepta con una apariencia de civilidad y accede a dejarte pasar. **{{pet}}** aprecia esta resolución pacífica."
         ],
         "success_female": [
           "Le ofreces algunas verduras al enano, destacando su calidad y frescura. Inesperadamente, el enano, aficionado a las sopas, acepta tu ofrenda con un gruñido de aprobación y se marcha. **{{pet}}** parece impresionada por tu instinto.",
-          "Las verduras que presentas al enano obviamente le traen recuerdos más agradables. Él los acepta con una apariencia de civilidad y se compromete a dejar pasar. **{{pet}}** aprecia esta resolución pacífica."
+          "Las verduras que presentas al enano obviamente le traen recuerdos más agradables. Él los acepta con una apariencia de civilidad y accede a dejarte pasar. **{{pet}}** aprecia esta resolución pacífica."
         ],
         "fail_male": [
           "Le das al enano algunas verduras con la esperanza de convencerle. Se echa a reír ante la ridícula oferta y las aparta con un gesto de la mano. **{{pet}}** mira con envidia las verduras desperdiciadas.",

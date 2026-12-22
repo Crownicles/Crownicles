@@ -33,7 +33,7 @@ function getFightPetReactions(baseReactions: ReactionCollectorFightPetReaction[]
 export async function fightPetCollector(context: PacketContext, packet: ReactionCollectorFightPetPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction)!;
 	const data = packet.data.data;
-	const lng = interaction!.userLanguage;
+	const lng = interaction.userLanguage;
 
 	const sex = data.isFemale ? StringConstants.SEX.FEMALE : StringConstants.SEX.MALE;
 	const sexOptions = {

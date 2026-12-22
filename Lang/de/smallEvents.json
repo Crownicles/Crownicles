@@ -129,7 +129,7 @@
     "hard": {
       "success": "Sie gewinnen im Spiel des Menschen. Daraufhin belohnt er Sie gnädig. Sie verlieren jedoch **{{lostTimeDisplay}} :clock2:**.",
       "fail": "Sie nutzen Ihre Chance. Leider gewinnen Sie nicht, vielleicht haben Sie beim nächsten Mal mehr Glück. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} :clock2:** verloren.",
-      "failWithMalus": "Sie setzen beim Mensch-ärgere-dich-nicht-Spiel 100 Münzen ein. Sie verlieren jedoch und verlassen das Spiel entnervt, weil Sie **{{money, number}}** {emote:unitValues.lostMoney} verloren haben. Durch die Teilnahme an der Lotterie haben Sie außerdem **{{lostTimeDisplay}} verloren. :clock2:**."
+      "failWithMalus": "Sie setzen beim Mensch-ärgere-dich-nicht-Spiel 100 Münzen ein. Sie verlieren jedoch und verlassen das Spiel entnervt, weil Sie **{{money, number}}** {emote:unitValues.lostMoney} verloren haben. Durch die Teilnahme an der Lotterie haben Sie außerdem **{{lostTimeDisplay}} :clock2:** verloren."
     },
     "poor": "Sie versuchen, die Aufmerksamkeit des Mannes auf sich zu lenken und setzen eine hohe Summe. Zu Ihrem Pech zweifelt der Händler an Ihrem guten Glauben und Sie können keinen Reichtum nachweisen.",
     "end": "Ohne der Person weitere Beachtung zu schenken, setzen Sie Ihren Weg fort.",
@@ -215,7 +215,7 @@
       "Während Sie auf Ihr Ziel hinarbeiten, lernen Sie {{playerDisplay}}, einen aufsteigenden Stern bei DraftBot, kennen. Er ist in der Tat unter den Top 100!"
     ],
     "powerful_guild": [
-      "{{playerDisplay}}, Der Mann, den Sie zufällig auf Ihrem Weg treffen, ist Mitglied einer mächtigen Gilde! Das schließen Sie aus dem Anblick seines funkelnden Abzeichens.",
+      "{{playerDisplay}}, den Sie zufällig auf Ihrem Weg treffen, ist Mitglied einer mächtigen Gilde! Das schließen Sie aus dem Anblick seines funkelnden Abzeichens.",
       "Sie sehen in der Ferne eine Menschenansammlung. Sie beeilen sich, um nachzusehen, und hören: \"Macht Platz für {{playerDisplay}}\"! Dieser ist nämlich in einer ziemlich mächtigen Gilde!",
       "Es wird gemunkelt, dass ein Mitglied einer mächtigen Gilde seinen Weg auf demselben Weg wie du zurücklegt. Tatsächlich sehen Sie {{playerDisplay}} in der Ferne vorbeiziehen!"
     ],
@@ -330,19 +330,19 @@
       "Beeindruckend! {{playerDisplay}} schwingt seine prächtige Waffe \"**{{weapon}}**\" vor Ihnen. Sie nehmen erstaunt Ihren Weg wieder auf."
     ],
     "armor": [
-      "Sie treffen {{playerDisplay}} , der Ihnen seine prächtige Rüstung \"**{{armor}}** \" zeigt.",
+      "Sie treffen {{playerDisplay}}, der Ihnen seine prächtige Rüstung \"**{{armor}}**\" zeigt.",
       "Ein Wachmann spricht Sie an: Es ist {{playerDisplay}}, er kommt, um Ihnen seine Rüstung \"**{{armor}}**\" zu zeigen!",
       "{{playerDisplay}} fordert Sie heraus, seine Rüstung \"**{{armor}}**\", die ihm als Schutz dient, zu testen. Nachdem Sie seine Wirksamkeit getestet haben, setzen Sie Ihren Weg fort."
     ],
     "potion": [
-      "Du triffst dich mit {{playerDisplay}} , der dir seinen wunderschönen Trank \"**{{potion}}** \" zeigt.",
+      "Du triffst dich mit {{playerDisplay}}, der dir seinen wunderschönen Trank \"**{{potion}}**\" zeigt.",
       "{{playerDisplay}} kommt, um mit Ihnen zu sprechen, er kommt, um Ihnen seinen Trank \"**{{potion}}**\" zu zeigen!",
-      "{{playerDisplay}}, Ein Mann, den Sie auf Ihrem Weg treffen, erzählt Ihnen, dass er einen Zaubertrank in die Finger bekommen hat. Er zeigt Ihnen daher \"**{{potion}}**\"."
+      "{{playerDisplay}}, den Sie auf Ihrem Weg treffen, erzählt Ihnen, dass er einen Zaubertrank in die Finger bekommen hat. Er zeigt Ihnen daher \"**{{potion}}**\"."
     ],
     "object": [
-      "Sie treffen {{playerDisplay}} , der Ihnen sein wunderschönes Objekt \"**{{object}}** \" zeigt.",
+      "Sie treffen {{playerDisplay}}, der Ihnen sein wunderschönes Objekt \"**{{object}}**\" zeigt.",
       "Im Gespräch mit {{playerDisplay}}, zeigt er Ihnen sein Objekt \"**{{object}}**\"!",
-      "{{playerDisplay}}, Ein Spieler, der auf derselben Straße wie Sie läuft, zieht einen Gegenstand aus seiner Sammlung. Er zeigt Ihnen stolz \"**{{object}}**\"."
+      "{{playerDisplay}}, ein Spieler, der auf derselben Straße wie Sie läuft, zieht einen Gegenstand aus seiner Sammlung. Er zeigt Ihnen stolz \"**{{object}}**\"."
     ],
     "oracle_patron": [
       "Von {{playerDisplay}} geht eine mystische Aura aus. Sie bemerken das Zeichen des Orakels auf ihrem Arm, ein Zeichen für ihre Großzügigkeit gegenüber dem Segenstopf.",
@@ -377,7 +377,7 @@
     "top_glory": [
       "Sie treffen auf {{playerDisplay}}, der in der Ruhmesrangliste auf Platz **{{gloryRank, number}}** steht! Sein Ruf in der Arena eilt ihm voraus.",
       "Die Heldentaten von {{playerDisplay}} in der Arena sind legendär. Er steht derzeit auf **{{gloryRank, number}}** der Ruhmesliste!",
-      "{{playerDisplay}} ist ein echter Arenachampion, der auf Platz **{{gloryRank, number}}e** der Top-Ruhmesliste steht. Sie beobachten ihn mit Bewunderung."
+      "{{playerDisplay}} ist ein echter Arenachampion, der auf Platz **{{gloryRank, number}}** der Top-Ruhmesliste steht. Sie beobachten ihn mit Bewunderung."
     ],
     "many_gems": [
       "Der Glanz der Edelsteine von {{playerDisplay}} zieht Ihre Blicke auf sich. Er besitzt **{{gems, number}}** davon! Ein echter Sammler.",
@@ -391,7 +391,7 @@
     ],
     "has_talisman": [
       "{{playerDisplay}} trägt einen Ankertalisman um seinen Hals. Dank dieses Artefakts kann er seinen Vertrauten an seiner Stelle auf Expeditionen schicken!",
-      "Sie bemerken einen seltsamen Talisman an {{playerDisplay}} s Handgelenk. Er erklärt Ihnen, dass es sich um einen Ankertalisman handelt, einen seltenen Gegenstand, der Vertrautexpeditionen ermöglicht.",
+      "Sie bemerken einen seltsamen Talisman am Handgelenk von {{playerDisplay}}. Er erklärt Ihnen, dass es sich um einen Ankertalisman handelt, einen seltenen Gegenstand, der Vertrautexpeditionen ermöglicht.",
       "Der Ankertalisman von {{playerDisplay}} leuchtet in einem mystischen Glanz. Dieser erfahrene Abenteurer hat die Macht freigeschaltet, seinen Begleiter auf Erkundungstour durch die Welt zu schicken."
     ],
     "has_clone_talisman": [
@@ -416,12 +416,12 @@
     ],
     "beaten_magma_titan": [
       "{{playerDisplay}} erzählt dir stolz, dass er den Magma-Titan auf der Stufe **{{bossLevel, number}}** niedergestreckt hat! Die Flammen machen ihm keine Angst mehr.",
-      "Die Brandspuren auf {{playerDisplay}} s Rüstung zeugen von seinem Kampf gegen den Magma-Titanen. Er besiegte ihn auf der Stufe **{{bossLevel, number}}**!",
+      "Die Brandspuren auf der Rüstung von {{playerDisplay}} zeugen von seinem Kampf gegen den Magma-Titanen. Er besiegte ihn auf der Stufe **{{bossLevel, number}}**!",
       "Sie begegnen {{playerDisplay}}, einem Abenteurer, der sich dem schrecklichen Magma-Titan auf der Stufe **{{bossLevel, number}}** gestellt und ihn besiegt hat. Ein wahrer Held!"
     ],
     "beaten_male_ice_dragon": [
       "{{playerDisplay}} hat es gewagt, sich dem Herrn des Eises zu stellen und hat ihn auf der Stufe **{{bossLevel, number}}** besiegt! Die Kälte scheint ihm nichts mehr anhaben zu können.",
-      "Die Eiskristalle, die an {{playerDisplay}} s Rüstung hängen, stammen von seinem Kampf gegen den Eisfürsten auf der Stufe **{{bossLevel, number}}**. Was für eine Leistung!",
+      "Die Eiskristalle, die an der Rüstung von {{playerDisplay}} hängen, stammen von seinem Kampf gegen den Eisfürsten auf der Stufe **{{bossLevel, number}}**. Was für eine Leistung!",
       "Sie treffen {{playerDisplay}}, einen Helden, der auf der Stufe **{{bossLevel, number}}** über den gefürchteten Eislord triumphiert hat. Seine Kampfgeschichten lassen Sie erschauern."
     ],
     "beaten_female_ice_dragon": [
@@ -430,12 +430,12 @@
       "Sie treffen auf {{playerDisplay}}, der das Unmögliche geschafft hat, indem er die Eiskönigin im Level **{{bossLevel, number}}** besiegt hat. Sie verneigen sich respektvoll."
     ],
     "beaten_kraken": [
-      "Die abgetrennten Tentakel, die an {{playerDisplay}}s Umhang hängen, zeugen von seinem Kampf gegen den Kraken auf der Stufe **{{bossLevel, number}}**. Ein Sieg, der den Abgründen abgerungen wurde!",
+      "Die abgetrennten Tentakel, die am Umhang von {{playerDisplay}} hängen, zeugen von seinem Kampf gegen den Kraken auf der Stufe **{{bossLevel, number}}**. Ein Sieg, der den Abgründen abgerungen wurde!",
       "{{playerDisplay}} riecht immer noch nach Jod und schwarzer Tinte: Er hat den Kraken auf der Stufe **{{bossLevel, number}}** besiegt! Die Ozeane machen ihm keine Angst mehr.",
       "Du triffst {{playerDisplay}}, einen Abenteurer, der die Tiefen überlebt und den schrecklichen Kraken auf der Stufe **{{bossLevel, number}}** besiegt hat. Sein Blick trägt das Gewicht des Abgrunds."
     ],
     "beaten_leviathan": [
-      "Die kolossalen Schuppen, die an {{playerDisplay}}s Rüstung hängen, stammen von seinem Kampf gegen den Leviathan auf der Stufe **{{bossLevel, number}}**. Eine lebende Legende!",
+      "Die kolossalen Schuppen, die an der Rüstung von {{playerDisplay}} hängen, stammen von seinem Kampf gegen den Leviathan auf der Stufe **{{bossLevel, number}}**. Eine lebende Legende!",
       "{{playerDisplay}} erzählt Ihnen nüchtern, dass er den Leviathan auf der Ebene **{{bossLevel, number}}** besiegt hat. Die Wellen scheinen ihn nicht mehr verschlingen zu können.",
       "Sie kreuzen {{playerDisplay}}, die das Brüllen des Leviathans auf der Ebene **{{bossLevel, number}}** für immer zum Schweigen gebracht hat. Die Stille der Tiefsee erfasst Sie."
     ],
@@ -476,13 +476,13 @@
         "Beim Spazierengehen treffen Sie auf {{playerDisplay}} , der über Fußschmerzen klagt. Sie raten ihm, auf seine Füße zu achten und Pausen zu machen, um Verletzungen zu vermeiden."
       ],
       "confounded": [
-        "Sie versuchen, mit {{playerDisplay}} zu chatten. Versuchen Sie es. Sie reden ziemlich unzusammenhängend, also gehen Sie etwas verwirrt weiter.",
+        "Sie versuchen, mit {{playerDisplay}} zu chatten. Versuchen Sie es. Er redet ziemlich unzusammenhängend, also gehen Sie etwas verwirrt weiter.",
         "{{playerDisplay}} macht viele unzusammenhängende Aussagen. Das kommt Ihnen komisch vor, also gehen Sie schnell und verwirrt weiter!",
         "Sie sehen {{playerDisplay}} , der völlig neben der Spur zu sein scheint. Nachdem Sie vergeblich versucht haben, ihn in die Realität zurückzuholen, setzen Sie Ihren Weg schneller fort, um die verlorene Zeit aufzuholen."
       ],
       "drunk": [
         "{{playerDisplay}} Er scheint ein wenig (zu viel) getrunken zu haben. Sie setzen Ihre Reise fort.",
-        "{{playerDisplay}}, Er scheint nicht verstanden zu haben, dass man Alkohol nur in Maßen genießen sollte. Nach dieser unerwarteten Begegnung setzen Sie Ihren Weg fort.",
+        "{{playerDisplay}} scheint nicht verstanden zu haben, dass man Alkohol nur in Maßen genießen sollte. Nach dieser unerwarteten Begegnung setzen Sie Ihren Weg fort.",
         "Sie sehen {{playerDisplay}} ziemlich beschwipst, um nicht einen stärkeren Begriff zu verwenden. Dieser scheint sich gut zu amüsieren - ganz allein. Sie tun, was Sie können, um ihn zu ignorieren, und setzen Ihren Weg fort."
       ],
       "scared": [
@@ -1492,7 +1492,7 @@
       "treffen Sie auf einen {{feralPet}}.",
       "treffen Sie auf einen {{feralPet}} , der Sie anscheinend nicht passieren lassen will.",
       "stoßen Sie plötzlich ein erschrockenes Quietschen aus: Ein {{feralPet}} steht direkt vor Ihnen!",
-      "Sie beim Anblick eines {{feralPet}} verboten bleiben.",
+      "bleiben Sie beim Anblick eines {{feralPet}} wie angewurzelt stehen.",
       "sehen Sie am Horizont eine Staubwolke, die sich gefährlich nähert... Es ist ein {{feralPet}}!",
       "bemerken Sie einen geheimnisvollen Mechanismus. Neugierig geworden, beschließen Sie, ihn zu aktivieren. Es dauert nicht lange, bis Sie Ihre Tat bereuen, denn wie aus dem Nichts taucht ein {{feralPet}} auf!",
       "hören Sie ein dumpfes Geräusch hinter sich. Sie drehen sich um und entdecken einen {{feralPet}} , der Sie eindringlich anstarrt."
@@ -1502,7 +1502,7 @@
       "treffen Sie auf eine {{feralPet}}.",
       "treffen Sie auf eine {{feralPet}} , die Sie anscheinend nicht passieren lassen will.",
       "stoßen Sie plötzlich ein erschrockenes Quietschen aus: Eine {{feralPet}} steht direkt vor Ihnen!",
-      "Sie beim Anblick einer {{feralPet}} verboten bleiben.",
+      "bleiben Sie beim Anblick einer {{feralPet}} wie angewurzelt stehen.",
       "sehen Sie am Horizont eine Staubwolke, die sich gefährlich nähert... Es ist eine {{feralPet}} !",
       "bemerken Sie einen geheimnisvollen Mechanismus. Neugierig geworden, beschließen Sie, ihn zu aktivieren. Es dauert nicht lange, bis Sie Ihre Tat bereuen, denn wie aus dem Nichts taucht eine {{feralPet}} auf!",
       "hören Sie ein dumpfes Geräusch hinter sich. Sie drehen sich um und entdecken eine {{feralPet}} , die Sie eindringlich anstarrt."
@@ -2152,7 +2152,7 @@
     },
     "outcomes": {
       "found_by_player_male": "Sie nähern sich vorsichtig und, nachdem Sie das Geäst beiseitegeschoben und die Ecken **{{time}}** {emote:effects.occupied} lang akribisch durchsucht haben, finden Sie endlich **{{foodName}}**. Sie bieten es Ihrem Begleiter an, der es dankbar annimmt und sein Geschenk mit zufriedenem Grunzen verschlingt.",
-      "found_by_player_female": "Sie nähern sich vorsichtig und nachdem Sie **{{time}}** {emote:effects.occupied} das Geäst beiseite geschoben und die Ecken akribisch durchsucht haben, fällt Ihnen endlich **{{foodName}}** in die Hände. Sie bietet es Ihrer treuen Freundin an, die es dankbar annimmt und ihr Geschenk mit einem zufriedenen Grunzen verschlingt.",
+      "found_by_player_female": "Sie nähern sich vorsichtig und nachdem Sie **{{time}}** {emote:effects.occupied} das Geäst beiseite geschoben und die Ecken akribisch durchsucht haben, fällt Ihnen endlich **{{foodName}}** in die Hände. Sie bieten es Ihrer treuen Freundin an, die es dankbar annimmt und ihr Geschenk mit einem zufriedenen Grunzen verschlingt.",
       "found_by_player_soup_male": "Sie nähern sich vorsichtig dem verlassenen Kessel. Nachdem Sie **{{time}}** {emote:effects.occupied} lang überprüft haben, dass keine Gefahr lauert, entdecken Sie mit Zufriedenheit **{{foodName}}**, das noch immer sanft vor sich hin köchelt. Sie gießen eine großzügige Portion in einen Napf, den Sie Ihrem Begleiter präsentieren, welcher dieses wärmende Gericht gierig schlürft und dabei zufrieden mit dem Schwanz wedelt.",
       "found_by_player_soup_female": "Sie nähern sich vorsichtig dem verlassenen Kessel. Nachdem du **{{time}}** {emote:effects.occupied} darauf geachtet hast, dass keine Gefahr droht, entdeckst du zufrieden **{{foodName}}** den Topf, der noch leise vor sich hin köchelt. Sie schütten eine große Portion in eine Schüssel und halten sie Ihrer treuen Freundin hin, die sich das Essen gierig einverleibt und zufrieden mit dem Schwanz wedelt.",
       "found_by_pet_male": "Ihr Vertrauter macht einen flinken Sprung und verschwindet für einen Moment im Dickicht. Bald darauf kommt er in einem stolzen, triumphierenden Trab zu Ihnen zurück und hält **{{foodName}}** behutsam zwischen seinen Fängen. Seine Augen glänzen vor Stolz, während er sich mit begeisterten Kaugeräuschen niederlässt und seinen Fund genießt.",
@@ -2610,17 +2610,17 @@
         "Sie treffen auf Velanna, die sich nach einer kurzen Begrüßung hinkniet, um **{{pet}}** zu untersuchen. Nach einer Weile runzelt sie die Stirn: Diese Kreatur ist Talvar noch nie vorgestellt worden. Sie steht auf, klopft sich die Knie ab und erklärt, dass der Bergzwerg zuerst bescheinigen muss, dass Ihr Begleiter gesund ist. Das ist ein alter Pakt zwischen ihren Traditionen."
       ],
       "levelTooLow_zero": [
-        "Nach einer Kurve treffen Sie direkt auf Velanna. Sie misst Sie von Kopf bis Fuß, und Ihre Stufe {{playerLevel}} beeindruckt sie nicht sehr. Sie greift nach Ihrem Arm und tastet Ihre Muskeln mit einem kritischen Schmollmund ab: Sie müssen mindestens Level {{requiredLevel}} erreichen, bevor Sie für $t(models:talisman.anchor) geeignet sind. Sie kramt in ihrer Satteltasche, um Ihnen ein paar Reisemarken zu schenken, stellt aber fest, dass Sie bereits genug haben."
+        "Nach einer Kurve treffen Sie direkt auf Velanna. Sie misst Sie von Kopf bis Fuß, und Ihre Stufe {{playerLevel}} beeindruckt sie nicht sehr. Sie greift nach Ihrem Arm und tastet Ihre Muskeln mit einem kritischen Schmollmund ab: Sie müssen mindestens Level {{requiredLevel}} erreichen, bevor Sie des $t(models:talisman.anchor) würdig sind. Sie kramt in ihrer Satteltasche, um Ihnen ein paar Reisemarken zu schenken, stellt aber fest, dass Sie bereits genug haben."
       ],
       "levelTooLow_one": [
-        "Nach einer Kurve treffen Sie direkt auf Velanna. Sie misst Sie von Kopf bis Fuß, und Ihre Stufe {{playerLevel}} beeindruckt sie nicht sehr. Sie greift nach Ihrem Arm und tastet Ihre Muskeln mit einem kritischen Schmollmund ab: Sie müssen mindestens Level {{requiredLevel}} erreichen, um $t(models:talisman.anchor) würdig zu sein. Um Sie zu weiteren Fortschritten zu ermutigen, reicht sie Ihnen einige Reisemarken. Sie erhalten **{{count}}** {emote:unitValues.token} !"
+        "Nach einer Kurve treffen Sie direkt auf Velanna. Sie misst Sie von Kopf bis Fuß, und Ihre Stufe {{playerLevel}} beeindruckt sie nicht sehr. Sie greift nach Ihrem Arm und tastet Ihre Muskeln mit einem kritischen Schmollmund ab: Sie müssen mindestens Level {{requiredLevel}} erreichen, um des $t(models:talisman.anchor) würdig zu sein. Um Sie zu weiteren Fortschritten zu ermutigen, reicht sie Ihnen einige Reisemarken. Sie erhalten **{{count}}** {emote:unitValues.token} !"
       ],
       "levelTooLow_other": [
-        "Nach einer Kurve treffen Sie direkt auf Velanna. Sie misst Sie von Kopf bis Fuß, und Ihre Stufe {{playerLevel}} beeindruckt sie nicht sehr. Sie greift nach Ihrem Arm und tastet Ihre Muskeln mit einem kritischen Schmollmund ab: Sie müssen mindestens Level {{requiredLevel}} erreichen, um $t(models:talisman.anchor) würdig zu sein. Um Sie zu weiteren Fortschritten zu ermutigen, reicht sie Ihnen einige Reisemarken. Sie erhalten **{{count}}** {emote:unitValues.token} !"
+        "Nach einer Kurve treffen Sie direkt auf Velanna. Sie misst Sie von Kopf bis Fuß, und Ihre Stufe {{playerLevel}} beeindruckt sie nicht sehr. Sie greift nach Ihrem Arm und tastet Ihre Muskeln mit einem kritischen Schmollmund ab: Sie müssen mindestens Level {{requiredLevel}} erreichen, um des $t(models:talisman.anchor) würdig zu sein. Um Sie zu weiteren Fortschritten zu ermutigen, reicht sie Ihnen einige Reisemarken. Sie erhalten **{{count}}** {emote:unitValues.token} !"
       ]
     },
     "talismanReceived": [
-      "Velanna beobachtet Sie viele Sekunden lang schweigend. Dann zieht sie langsam einen Anhänger aus schwarzem Stein mit goldenen Adern aus ihrer Tasche. Der $t(models:talisman.anchor) pulsiert in einem sanften Licht. Sie haben sich bewährt: Passen Sie gut auf **{{pet}}** auf, denn die Verbindung zwischen einem Meister und seinem Tier ist heilig. Sie legt den Talisman in Ihre Hand, schließt Ihre Finger und lädt Sie ein, die Welt zu erkunden.\n\nSie erhalten den $t(models:talisman.anchor) ! Sie können Ihren Vertrauten nun über die Bestellung {command:pet} zum Versand bringen."
+      "Velanna beobachtet Sie viele Sekunden lang schweigend. Dann zieht sie langsam einen Anhänger aus schwarzem Stein mit goldenen Adern aus ihrer Tasche. Der $t(models:talisman.anchor) pulsiert in einem sanften Licht. Sie haben sich bewährt: Passen Sie gut auf **{{pet}}** auf, denn die Verbindung zwischen einem Meister und seinem Tier ist heilig. Sie legt den Talisman in Ihre Hand, schließt Ihre Finger und lädt Sie ein, die Welt zu erkunden.\n\nSie erhalten den $t(models:talisman.anchor) ! Sie können Ihren Vertrauten nun mit dem Befehl {command:pet} auf Expedition schicken."
     ],
     "expeditionBonus": {
       "points": "Velanna taucht aus den Schatten auf und legt eine Hand auf Ihre Schulter. Sie nimmt die Anwesenheit von **{{pet}}** meilenweit entfernt wahr und lächelt - ein seltener Anblick. Ihr Vertrauter erkundet mutig und die $t(models:talisman.anchor) stärkt eure Verbindung. Ihre Beharrlichkeit zahlt sich aus. Sie gewinnen **{{bonusPoints}} {emote:unitValues.score}**!",
@@ -2657,7 +2657,7 @@
     "intro": [
       "Auf einem nebelverhangenen Pfad lenkt ein goldener Schimmer Ihren Blick auf einen Steinaltar, der mit Runen gekrönt ist, die in einem uralten Licht pulsieren. Ein Orakel, dessen Gesicht unter einem dunklen Leinenschleier verborgen ist, steht dort regungslos wie eine Statue. Die Luft knistert vor uralter Energie, während er Ihnen mitteilt, dass sich die Reisekasse der Reisenden auf **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}}, die für die Beschwörung benötigt werden, beläuft.",
       "Ein übernatürlicher Lichtschein dringt durch die Baumkronen und führt Sie zu einer vergessenen Lichtung, auf der ein Altar aus goldgeädertem Granit steht. Die Kerzen um den Altar herum brennen ohne zu flackern, als ob selbst der Wind es nicht wagen würde, diesen heiligen Ort zu stören. Das Orakel, das über den Altar wacht, macht eine einladende Geste und teilt Ihnen mit, dass der kollektive Pool **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}}, die benötigt werden, um einen Segen zu erwecken, erreicht hat.",
-      "uraltes Gemurmel scheint aus dem Stein selbst zu kommen, wenn Sie einen einsamen Altar entdecken, der mit Efeu und blassen Kristallen umrankt ist. Ein Orakel mit verschleierten Augen steht davor, die Handflächen zum Himmel geöffnet. Ohne auch nur einen Blick zu verschwenden, verkündet es Ihnen, dass bis heute **{{poolAmount, number}}** {{moneyEmote}} von den **{{poolThreshold, number}}** {{moneyEmote}} erforderlichen in die Vertiefung des Altars gelegt worden sind."
+      "uraltes Gemurmel scheint aus dem Stein selbst zu kommen, wenn Sie einen einsamen Altar entdecken, der mit Efeu und blassen Kristallen umrankt ist. Ein Orakel mit verschleierten Augen steht davor, die Handflächen zum Himmel geöffnet. Ohne auch nur einen Blick zu verschwenden, verkündet es Ihnen, dass bis heute **{{poolAmount, number}}** {{moneyEmote}} von den erforderlichen **{{poolThreshold, number}}** {{moneyEmote}} in die Vertiefung des Altars gelegt worden sind."
     ],
     "menu": "Wie viel möchten Sie vor den Altar bringen?",
     "contributed": [
@@ -2775,7 +2775,7 @@
       "advice": {
         "needLevel": [
           "Der Gärtner mustert Sie von Kopf bis Fuß und schüttelt den Kopf. Sie haben noch nicht genug Erfahrung für seinen nächsten Samen. Kommen Sie wieder, wenn Sie die **Level {{level}}** erreicht haben\", rät er.",
-          "Theobald runzelt die Stirn, als er Ihre Statur beurteilt. Die Natur verlangt ein Mindestmaß an Reife, um diesen Samen zu verdienen, und Sie müssen die **Level {{level}}** erreichen."
+          "Theobald runzelt die Stirn, als er Ihre Statur beurteilt. Die Natur verlangt ein Mindestmaß an Reife, um diesen Samen zu verdienen, und Sie müssen das **Level {{level}}** erreichen."
         ],
         "needGarden": [
           "Theobald legt den Kopf schief, als er erfährt, dass Sie keinen Garten haben. Er rät Ihnen, in ein **Haus mit Garten** zu investieren, bevor Sie wieder zu ihm kommen.",
