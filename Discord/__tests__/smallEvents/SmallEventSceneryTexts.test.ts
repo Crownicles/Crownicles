@@ -11,6 +11,7 @@ vi.mock("../../src/utils/PacketUtils", () => ({
 
 import "../../src/packetHandlers/handlers/ReactionCollectorHandlers";
 import "../../src/packetHandlers/handlers/smallEvents/advanceTime";
+import "../../src/packetHandlers/handlers/smallEvents/arenaVeteran";
 import "../../src/packetHandlers/handlers/smallEvents/badPet";
 import "../../src/packetHandlers/handlers/smallEvents/bigBad";
 import "../../src/packetHandlers/handlers/smallEvents/botFacts";
@@ -62,6 +63,9 @@ import { ReactionCollectorPetFoodSmallEvent } from "../../../Lib/src/packets/int
 import { ReactionCollectorShopSmallEvent } from "../../../Lib/src/packets/interaction/ReactionCollectorShopSmallEvent";
 import { ReactionCollectorWitch } from "../../../Lib/src/packets/interaction/ReactionCollectorWitch";
 import { SmallEventAdvanceTimePacket } from "../../../Lib/src/packets/smallEvents/SmallEventAdvanceTimePacket";
+import {
+	ARENA_VETERAN_INTERACTIONS, SmallEventArenaVeteranPacket
+} from "../../../Lib/src/packets/smallEvents/SmallEventArenaVeteranPacket";
 import { SmallEventBadPetPacket } from "../../../Lib/src/packets/smallEvents/SmallEventBadPetPacket";
 import { SmallEventBigBadPacket } from "../../../Lib/src/packets/smallEvents/SmallEventBigBadPacket";
 import { SmallEventBotFactsPacket } from "../../../Lib/src/packets/smallEvents/SmallEventBotFactsPacket";
@@ -247,6 +251,19 @@ const SMALL_EVENTS: (() => CrowniclesPacket)[] = [
 	...[true, false].map(isFirstEncounter => (): CrowniclesPacket => makePacket(SmallEventGardenerPacket, {
 		interactionName: GARDENER_INTERACTIONS.ADVICE, plantId: 0, materialId: 0, cost: 0, conditionKey: SEED_CONDITION_FAILURE.NEED_GARDEN, isFirstEncounter
 	})),
+	...[0, 1, 2].map(tokens => (): CrowniclesPacket => makePacket(SmallEventArenaVeteranPacket, {
+		interaction: ARENA_VETERAN_INTERACTIONS.LEVEL_TOO_LOW, levelTooLow: {
+			playerLevel: 12, tokens
+		}
+	})),
+	(): CrowniclesPacket => makePacket(SmallEventArenaVeteranPacket, {
+		interaction: ARENA_VETERAN_INTERACTIONS.REMINDER, stepId: "arenaFights", objectives: [
+			{
+				done: 9, required: 15
+			}
+		]
+	}),
+	(): CrowniclesPacket => makePacket(SmallEventArenaVeteranPacket, { interaction: ARENA_VETERAN_INTERACTIONS.ADVICE }),
 	(): CrowniclesPacket => collectorPacket(new ReactionCollectorAltar([100], {
 		amount: 500, threshold: 1000
 	}, false)),

@@ -14,6 +14,7 @@ import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEven
 import i18n from "../../../translations/i18n";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { QuestUtils } from "../../../utils/QuestUtils";
+import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
 import { StringUtils } from "../../../utils/StringUtils";
 
 function getCommandInteraction(context: PacketContext): CrowniclesInteraction | null {
@@ -27,14 +28,16 @@ function getStepLabel(stepId: VeilQuestStepId, lng: Language): string {
 }
 
 function buildRandomStory(key: string): StoryBuilder {
-	return (_packet, lng) => StringUtils.getRandomTranslation(`smallEvents:arenaVeteran.${key}`, lng, {
+	return ({ sceneries }, lng) => getRandomSmallEventText(`smallEvents:arenaVeteran.${key}`, lng, sceneries, {
 		energyPercent: VeilTalismanConstants.DUEL_MINIMAL_ENERGY_PERCENT
 	});
 }
 
 const STORY_BUILDERS: Record<ArenaVeteranInteraction, StoryBuilder> = {
 	[ARENA_VETERAN_INTERACTIONS.INTRO]: ({ introNumber = 1 }, lng) => i18n.tArray("smallEvents:arenaVeteran.intro", { lng })[introNumber - 1],
-	[ARENA_VETERAN_INTERACTIONS.LEVEL_TOO_LOW]: ({ levelTooLow }, lng) => StringUtils.getRandomTranslation("smallEvents:arenaVeteran.levelTooLow", lng, {
+	[ARENA_VETERAN_INTERACTIONS.LEVEL_TOO_LOW]: ({
+		levelTooLow, sceneries
+	}, lng) => getRandomSmallEventText("smallEvents:arenaVeteran.levelTooLow", lng, sceneries, {
 		requiredLevel: VeilTalismanConstants.MIN_LEVEL,
 		playerLevel: levelTooLow?.playerLevel,
 		count: levelTooLow?.tokens ?? 0
@@ -48,9 +51,9 @@ const STORY_BUILDERS: Record<ArenaVeteranInteraction, StoryBuilder> = {
 		QuestUtils.formatObjectives(objectives, lng)
 	]),
 	[ARENA_VETERAN_INTERACTIONS.REMINDER]: ({
-		stepId, objectives
+		stepId, objectives, sceneries
 	}, lng) => StringUtils.joinParagraphs([
-		StringUtils.getRandomTranslation("smallEvents:arenaVeteran.reminder", lng),
+		getRandomSmallEventText("smallEvents:arenaVeteran.reminder", lng, sceneries),
 		StringUtils.joinLines([
 			stepId && i18n.t("smallEvents:arenaVeteran.reminderTask", {
 				lng, task: getStepLabel(stepId, lng)
