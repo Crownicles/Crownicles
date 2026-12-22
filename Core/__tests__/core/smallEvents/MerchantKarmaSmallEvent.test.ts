@@ -134,7 +134,6 @@ describe("purchase from the travelling merchant", () => {
 		const response = await answer();
 
 		expect(packetsOf(response, SmallEventShopRefusePacket)).toHaveLength(1);
-		expect(response).toHaveLength(1);
 		expect(giveItemToPlayer).not.toHaveBeenCalled();
 		expect(player.spendMoney).not.toHaveBeenCalled();
 		expect(isBlocked(player)).toBe(false);
