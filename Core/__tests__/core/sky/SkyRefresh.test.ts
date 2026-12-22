@@ -14,6 +14,7 @@ import {
 import {
 	mockSkyMemory, SkyMemory
 } from "./SkyMemory";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 vi.mock("../../../src/core/sky/SkySources", () => ({
 	fetchNeoWsApproaches: vi.fn(),
@@ -240,6 +241,121 @@ describe("sky calendar refresh", () => {
 		await SkyRefresh.run(new Date(2027, 1, 18, 12, 0));
 		expect(ofType(SKY_EVENT_TYPES.FULL_MOON)).toEqual(["2027-02-20"]);
 		expect(ofType(SKY_EVENT_TYPES.ECLIPSE)).toEqual(["moon-2027-02-21"]);
+	});
+
+	it("opens each window around the moment of the sky, and tells what it holds", async () => {
+		const pass = new Date(2026, 11, 22, 23, 0);
+		const grazer = approach("2026 WZ4", new Date(NOW.getTime() + 3 * DAY), { distanceLunar: 0.5 });
+		vi.mocked(sources.fetchCadGrazers).mockResolvedValue([grazer]);
+		await SkyRefresh.run(NOW);
+
+		const event = (type: string, prefix = ""): typeof memory.events[number] =>
+			memory.events.find(candidate => candidate.type === type && candidate.externalId.startsWith(prefix))!;
+		const rendezvous = event(SKY_EVENT_TYPES.RENDEZVOUS, "2026-12-22@");
+		expect([rendezvous.startDate, rendezvous.endDate]).toEqual([new Date(2026, 11, 22, 22, 15), new Date(2026, 11, 22, 23, 45)]);
+		expect(rendezvous.getPayload<typeof SKY_EVENT_TYPES.RENDEZVOUS>().asteroid.closeApproach).toBe(pass.getTime());
+		expect(event(SKY_EVENT_TYPES.DAY_OBJECT).getPayload<typeof SKY_EVENT_TYPES.DAY_OBJECT>().asteroid.closeApproach).toBe(pass.getTime());
+
+		const vibration = event(SKY_EVENT_TYPES.GRAZER);
+		expect(vibration.endDate.getTime() - vibration.startDate.getTime()).toBe(6 * HOUR);
+		expect(vibration.getPayload<typeof SKY_EVENT_TYPES.GRAZER>().asteroid.distanceLunar).toBe(0.5);
+	});
+
+	it("frames the full moon with its night and the eclipse around its peak", async () => {
+		await SkyRefresh.run(new Date(2027, 1, 18, 12, 0));
+		const fullMoon = memory.events.find(event => event.type === SKY_EVENT_TYPES.FULL_MOON)!;
+		expect([fullMoon.startDate.getHours(), fullMoon.endDate.getHours()]).toEqual([21, 6]);
+		expect(fullMoon.getPayload<typeof SKY_EVENT_TYPES.FULL_MOON>().peak).toBeGreaterThan(0);
+
+		const eclipse = memory.events.find(event => event.type === SKY_EVENT_TYPES.ECLIPSE)!;
+		const {
+			peak, body, kind
+		} = eclipse.getPayload<typeof SKY_EVENT_TYPES.ECLIPSE>();
+		expect({
+			body, kind
+		}).toEqual({
+			body: "moon", kind: "penumbral"
+		});
+		expect([peak - eclipse.startDate.getTime(), eclipse.endDate.getTime() - peak]).toEqual([2 * HOUR, 2 * HOUR]);
+	});
+
+	it("skips a night already over and keeps an announced one", async () => {
+		// At 07:00 the night of the day before is over: it gets no rendezvous
+		const morning = new Date(2026, 11, 23, 7, 0);
+		vi.mocked(sources.fetchNeoWsApproaches).mockResolvedValue([approach("late", new Date(2026, 11, 23, 2, 0)), ...weekOfPasses]);
+		await SkyRefresh.run(morning);
+		expect(ofType(SKY_EVENT_TYPES.RENDEZVOUS).filter(id => id.startsWith("2026-12-22@"))).toEqual([]);
+
+		// A night already announced does not gain passes discovered later
+		memory.events.splice(memory.events.findIndex(event => event.type === SKY_EVENT_TYPES.DAY_OBJECT), 1);
+		vi.mocked(sources.fetchNeoWsApproaches).mockResolvedValue([approach("newcomer", new Date(2026, 11, 23, 22, 0), { distanceLunar: 2 }), ...weekOfPasses]);
+		await SkyRefresh.run(morning);
+		expect(ofType(SKY_EVENT_TYPES.RENDEZVOUS)).not.toContain("2026-12-23@newcomer");
+	});
+
+	it.each([
+		[-1, false],
+		[HOUR, true],
+		[SkyConstants.GRAZER.POOL_CONTRIBUTION_DELAY_HOURS * HOUR + 1, false]
+	])("feeds the pool %d ms after the closest approach: %s", async (elapsed, fed) => {
+		memory.add(SKY_EVENT_TYPES.GRAZER, {
+			asteroid: {
+				name: "Testum", distanceLunar: 0.5, diameterMeters: 5, hazardous: false, closeApproach: NOW.getTime() - elapsed
+			}
+		}, { start: new Date(NOW.getTime() - 4 * HOUR) });
+		await SkyRefresh.run(NOW);
+		expect(contribute).toHaveBeenCalledTimes(fed ? 1 : 0);
+	});
+
+	it.each([
+		[SkyConstants.AURORA.MIN_KP, 0, true],
+		[SkyConstants.AURORA.MIN_KP - 0.1, DAY, false],
+		[9, -1, false],
+		[9, SkyConstants.AURORA.FORECAST_DAYS * DAY + 1, false]
+	])("forecasts an aurora for a storm of Kp %d arriving in %d ms: %s", async (kp, delay, announced) => {
+		vi.mocked(sources.fetchDonkiForecasts).mockResolvedValue([{
+			arrival: new Date(NOW.getTime() + delay), kp
+		}]);
+		await SkyRefresh.run(NOW);
+		expect(ofType(SKY_EVENT_TYPES.AURORA_FORECAST)).toHaveLength(announced ? 1 : 0);
+	});
+
+	it("keeps a weaker measure from shrinking the zone of an aurora", async () => {
+		vi.mocked(sources.fetchNoaaKp).mockResolvedValue([
+			{
+				date: NOW, kp: 8
+			},
+			{
+				date: NOW, kp: 5
+			}
+		]);
+		await SkyRefresh.run(NOW);
+		const aurora = memory.events.find(event => event.type === SKY_EVENT_TYPES.AURORA)!;
+		expect(aurora.getPayload<typeof SKY_EVENT_TYPES.AURORA>().band).toBe(AURORA_BANDS.CONTINENT);
+	});
+
+	it("only alerts when the calendar holds less than two days", async () => {
+		await SkyRefresh.run(NOW);
+		expect(CrowniclesLogger.error).not.toHaveBeenCalled();
+		memory.events.length = 0;
+		vi.mocked(sources.fetchNeoWsApproaches).mockResolvedValue(weekOfPasses.slice(0, 1));
+		await SkyRefresh.run(NOW);
+		expect(CrowniclesCoreMetrics.setSkyCalendarDaysAhead).toHaveBeenLastCalledWith(1);
+		expect(CrowniclesLogger.error).toHaveBeenCalledWith(expect.stringContaining("1 days"));
+	});
+
+	it("never runs twice at the same time", async () => {
+		await Promise.all([SkyRefresh.run(NOW), SkyRefresh.run(NOW)]);
+		expect(sources.fetchNoaaKp).toHaveBeenCalledTimes(1);
+	});
+
+	it("asks the slow sources again after a few hours only", async () => {
+		await SkyRefresh.run(NOW);
+		await SkyRefresh.run(new Date(NOW.getTime() + SkyConstants.SLOW_REFRESH_HOURS * HOUR - 1));
+		expect(sources.fetchDonkiForecasts).toHaveBeenCalledTimes(1);
+		await SkyRefresh.run(new Date(NOW.getTime() + SkyConstants.SLOW_REFRESH_HOURS * HOUR));
+		expect(sources.fetchDonkiForecasts).toHaveBeenCalledTimes(2);
+		expect(sources.fetchNoaaKp).toHaveBeenCalledTimes(3);
 	});
 
 	it("never skips the other steps when one fails", async () => {

@@ -145,6 +145,23 @@ describe("observing the sky", () => {
 		});
 	});
 
+	it("observes the rarest of the running events first", async () => {
+		for (const [type, payload] of [
+			[SKY_EVENT_TYPES.FULL_MOON, { peak: NOW.getTime() }],
+			[SKY_EVENT_TYPES.RENDEZVOUS, asteroid()],
+			[SKY_EVENT_TYPES.ECLIPSE, {
+				body: "moon", kind: "total", peak: NOW.getTime()
+			}]
+		] as const) {
+			memory.add(type, payload);
+		}
+		const seen = [];
+		for (let i = 0; i < 3; i++) {
+			seen.push((await observe()).res.observation?.event.details.type);
+		}
+		expect(seen).toEqual([SKY_EVENT_TYPES.ECLIPSE, SKY_EVENT_TYPES.RENDEZVOUS, SKY_EVENT_TYPES.FULL_MOON]);
+	});
+
 	it("observes the rarest running event first, an aurora only from its zone", async () => {
 		memory.add(SKY_EVENT_TYPES.FULL_MOON, { peak: NOW.getTime() });
 		memory.add(SKY_EVENT_TYPES.AURORA, {
