@@ -63,6 +63,12 @@ describe("AuthToken", () => {
 		expect(token.getAccessToken()).toBe("new-access-token");
 	});
 
+	it("refreshes an access about to expire, since it could expire on its way to the server", async () => {
+		const refresh = jest.spyOn(KeycloakAuth, "refresh").mockResolvedValue(refreshedToken());
+		await expect(new AuthToken(tokenData({ accessTokenExpiresAt: new Date(Date.now() + 10_000) })).refreshIfNeeded()).resolves.toBe(true);
+		expect(refresh).toHaveBeenCalledTimes(1);
+	});
+
 	it("shares one refresh between concurrent consumers", async () => {
 		const refresh = jest.spyOn(KeycloakAuth, "refresh").mockResolvedValue(refreshedToken());
 		const token = new AuthToken(tokenData({ accessTokenExpiresAt: new Date(Date.now() - 1) }));

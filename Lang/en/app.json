@@ -168,7 +168,8 @@
     "logout": "Log out",
     "reconnecting": "Offline · reconnecting",
     "waitingForConnection": "Connection lost. Waiting for the server.",
-    "toCollect": "{{count}} to collect"
+    "toCollect": "{{count}} to collect",
+    "moneyAndGems": "{{money}} and {{gems}}"
   },
   "inputIssues": {
     "forbiddenCharacter": "The character {{character}} isn't allowed.",
@@ -232,6 +233,7 @@
       "noAdventure": "No progress found on this account.",
       "progressionUnavailable": "This account's progress isn't available right now.",
       "keep": "Keep this account",
+      "confirmKeep": "Confirm and delete the other account",
       "proveEmail": "You'll need to log in to the email account to confirm",
       "proveDiscord": "You'll need to log in to Discord to continue with this account",
       "pending": "Checking and resolving…",
@@ -343,6 +345,7 @@
     "itemSlot": "{{category}} · reserve {{slot}}",
     "discard": "Discard",
     "confirmSell": "Sell this item?",
+    "confirmSellFor": "Sell this item for {{price}}?",
     "confirmDiscard": "Discard this item?"
   },
   "equipment": {
@@ -1093,12 +1096,14 @@
       "subtitleMissing_other": "Level {{from}} → {{to}} · {{count}} materials missing",
       "levels": "Level",
       "fee": "Blacksmith's fee",
+      "gemFee": "Extra gems",
       "materialsOffer_one": "You are missing {{count}} material: gather it, or let the blacksmith sell it to you for {{price}}.",
       "materialsOffer_other": "You are missing {{count}} materials: gather them, or let the blacksmith sell them to you for {{price}}.",
       "materialsMissing_one": "You are missing {{count}} material: gather it for this upgrade.",
       "materialsMissing_other": "You are missing {{count}} materials: gather them for this upgrade.",
       "upgrade": "Upgrade to level {{level}}",
-      "buyAndUpgrade": "Buy the materials and upgrade",
+      "upgradeFor": "Upgrade to level {{level}} · {{price}}",
+      "buyAndUpgrade": "Buy the materials and upgrade · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Level {{level}} reached",
         "title": "Beyond the blacksmith's knowledge",

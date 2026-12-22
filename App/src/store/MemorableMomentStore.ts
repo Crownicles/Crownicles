@@ -92,6 +92,13 @@ class MemorableMomentStore {
 		}
 	};
 
+	public readonly reset = (): void => {
+		this.queue = [];
+		this.announcedBadges.clear();
+		this.announcedReveals.clear();
+		this.notify();
+	};
+
 	private add(moment: MemorableMoment): void {
 		this.queue = [...this.queue, moment];
 		this.notify();

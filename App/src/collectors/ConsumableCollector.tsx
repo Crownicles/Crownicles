@@ -24,6 +24,7 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
 import { affectionName } from "@/src/display/Affections";
 import { joinFacts } from "@/src/display/Facts";
+import { useAnswerLock } from "@/src/collectors/useAnswerLock";
 import { i18n } from "@/src/translations/i18n";
 
 const CONSUMABLE_EMBLEM_SIZE = 26;
@@ -104,7 +105,9 @@ function ConsumableList({
 function ConsumableMenu({
 	collector, onChoose, submitting, onClose
 }: ConsumableCollectorProps & { onClose: () => void }): ReactNode {
-	const [answered, setAnswered] = useState(false);
+	const {
+		answered, take
+	} = useAnswerLock(submitting);
 	const options = consumableOptions(collector);
 	const [selected, setSelected] = useState(options.length === 1 ? options[0].index : undefined);
 	const secondsLeft = useSecondsLeft(collector.endTime);
@@ -127,11 +130,9 @@ function ConsumableMenu({
 			pending={pending}
 			disabled={selected === undefined}
 			onPress={(): void => {
-				if (selected === undefined) {
-					return;
+				if (selected !== undefined && take()) {
+					onChoose(selected);
 				}
-				setAnswered(true);
-				onChoose(selected);
 			}}
 			{...lock}
 		/>

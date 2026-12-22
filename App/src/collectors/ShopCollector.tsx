@@ -44,6 +44,7 @@ import { UnitIcon } from "@/src/components/UnitIcon";
 import { curedByRemedy } from "@/src/display/Affections";
 import { joinFacts } from "@/src/display/Facts";
 import { gameRules } from "@/src/rules/GameRules";
+import { useAnswerLock } from "@/src/collectors/useAnswerLock";
 import { i18n } from "@/src/translations/i18n";
 import { inventoryItemDetails } from "@/src/components/InventoryItemRow";
 import { ItemDetails } from "@/src/components/ItemDetails";
@@ -113,16 +114,15 @@ const COUNTED_CATEGORIES: Record<string, {
 export function useChooseOnce(onChoose: (index: number) => void, submitting: boolean): {
 	locked: boolean; choose: (index: number) => void;
 } {
-	const [answered, setAnswered] = useState(false);
-	const locked = answered || submitting;
+	const {
+		answered, take
+	} = useAnswerLock(submitting);
 	return {
-		locked,
+		locked: answered || submitting,
 		choose: (index: number): void => {
-			if (locked) {
-				return;
+			if (take()) {
+				onChoose(index);
 			}
-			setAnswered(true);
-			onChoose(index);
 		}
 	};
 }

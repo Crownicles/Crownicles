@@ -6,6 +6,9 @@ import {
 
 const REFRESH_TOKEN_NEVER_EXPIRES = "never";
 
+/** Renewed a little early: a token about to expire here may already have expired once it reaches the server. */
+const ACCESS_RENEWAL_MARGIN_MS = 30_000;
+
 export interface AuthTokenData {
 	accessToken: string;
 	refreshToken: string;
@@ -22,8 +25,8 @@ export class AuthToken {
 		this.data = data;
 	}
 
-	private isAccessTokenExpired(): boolean {
-		return Date.now() >= this.data.accessTokenExpiresAt.getTime();
+	private isAccessTokenExpired(marginMs = 0): boolean {
+		return Date.now() + marginMs >= this.data.accessTokenExpiresAt.getTime();
 	}
 
 	private isRefreshTokenExpired(): boolean {
@@ -38,6 +41,11 @@ export class AuthToken {
 		return this.data.accessToken;
 	}
 
+	/** The server refused this access although the device believed it valid: the next use renews it. */
+	public expireAccess(): void {
+		this.data.accessTokenExpiresAt = new Date(0);
+	}
+
 	/**
 	 * Checks if the access token is valid and not expired.
 	 * @returns True if the access token has been refreshed, false otherwise.
@@ -46,7 +54,7 @@ export class AuthToken {
 		if (this.refreshing) {
 			return this.refreshing;
 		}
-		if (!this.isAccessTokenExpired() || this.isRefreshTokenExpired()) {
+		if (!this.isAccessTokenExpired(ACCESS_RENEWAL_MARGIN_MS) || this.isRefreshTokenExpired()) {
 			return Promise.resolve(false);
 		}
 		this.refreshing = KeycloakAuth.refresh(this.data.refreshToken).then(refreshedToken => {

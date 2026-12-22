@@ -102,6 +102,8 @@ function isRejectedSession(error: unknown): boolean {
 	return error instanceof AuthFailure && error.reason === AUTH_FAILURES.INVALID_TOKEN;
 }
 
+const ACCESS_RENEWAL_COOLDOWN_MS = 60_000;
+
 export class SessionCoordinator {
 	private generation = 0;
 
@@ -114,6 +116,8 @@ export class SessionCoordinator {
 	private savedToken: string | null = null;
 
 	private accessing: Promise<string | null> | null = null;
+
+	private lastAccessRenewal = -Infinity;
 
 	public constructor(private readonly storage: SessionStorage, private readonly socket: SessionConnection, private readonly events: SessionEvents) {
 	}
@@ -256,6 +260,9 @@ export class SessionCoordinator {
 
 	/** Some closes decide the fate of the session itself: those never go through the socket state. */
 	private socketChanged(state: AuthStateEnum): void {
+		if (state === AuthStateEnum.TOKEN_INVALID_OR_EXPIRED && this.renewRefusedAccess()) {
+			return;
+		}
 		const ended = ENDING_SOCKET_STATES[state];
 		if (ended) {
 			this.end(ended).catch((): void => undefined);
@@ -267,6 +274,21 @@ export class SessionCoordinator {
 		}
 		this.socketState = state;
 		this.publish();
+	}
+
+	/**
+	 * A clock that drifted or an access that expired on its way is refused while the session itself still holds: it is
+	 * renewed and entered again. Refused again right after, the session is over.
+	 */
+	private renewRefusedAccess(): boolean {
+		const { token } = this;
+		if (this.phase !== SESSION_PHASES.ACTIVE || !token || Date.now() - this.lastAccessRenewal < ACCESS_RENEWAL_COOLDOWN_MS) {
+			return false;
+		}
+		this.lastAccessRenewal = Date.now();
+		token.expireAccess();
+		this.enter(token).catch((): void => undefined);
+		return true;
 	}
 
 	/** The server found a collision behind an open session: entering again brings it up. */

@@ -168,7 +168,8 @@
     "logout": "Cerrar sesión",
     "reconnecting": "Sin conexión · reconectando",
     "waitingForConnection": "Conexión interrumpida. Esperando al servidor.",
-    "toCollect": "{{count}} por recoger"
+    "toCollect": "{{count}} por recoger",
+    "moneyAndGems": "{{money}} y {{gems}}"
   },
   "inputIssues": {
     "forbiddenCharacter": "El carácter {{character}} no está permitido.",
@@ -232,6 +233,7 @@
       "noAdventure": "No se ha encontrado ningún progreso en esta cuenta.",
       "progressionUnavailable": "El progreso de esta cuenta no está disponible por el momento.",
       "keep": "Conservar esta cuenta",
+      "confirmKeep": "Confirmar y eliminar la otra cuenta",
       "proveEmail": "Inicia sesión en la cuenta de correo para confirmar",
       "proveDiscord": "Inicia sesión en Discord para continuar con esta cuenta",
       "pending": "Verificando y resolviendo…",
@@ -343,6 +345,7 @@
     "itemSlot": "{{category}} · reserva {{slot}}",
     "discard": "Tirar",
     "confirmSell": "¿Vender este objeto?",
+    "confirmSellFor": "¿Vender este objeto por {{price}}?",
     "confirmDiscard": "¿Tirar este objeto?"
   },
   "equipment": {
@@ -1093,12 +1096,14 @@
       "subtitleMissing_other": "Nivel {{from}} → {{to}} · faltan {{count}} materiales",
       "levels": "Nivel",
       "fee": "Precio del herrero",
+      "gemFee": "Suplemento en gemas",
       "materialsOffer_one": "Te falta {{count}} material: consíguelo o deja que el herrero te lo venda por {{price}}.",
       "materialsOffer_other": "Te faltan {{count}} materiales: reúnelos o deja que el herrero te los venda por {{price}}.",
       "materialsMissing_one": "Te falta {{count}} material: consíguelo para esta mejora.",
       "materialsMissing_other": "Te faltan {{count}} materiales: reúnelos para esta mejora.",
       "upgrade": "Mejorar al nivel {{level}}",
-      "buyAndUpgrade": "Comprar los materiales y mejorar",
+      "upgradeFor": "Mejorar al nivel {{level}} · {{price}}",
+      "buyAndUpgrade": "Comprar los materiales y mejorar · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Nivel {{level}} alcanzado",
         "title": "Más allá del saber del herrero",

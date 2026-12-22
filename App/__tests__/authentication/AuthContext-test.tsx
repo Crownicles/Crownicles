@@ -16,6 +16,7 @@ import {
 	deleteStoredToken, readFullStoredToken, readStoredToken, TOKEN_STORAGE_KEY_TEMPLATE, writeStoredToken
 } from "@/src/authentication/TokenStorage";
 import { AuthToken } from "@/src/authentication/AuthToken";
+import { KeycloakAuth } from "@/src/authentication/KeycloakAuth";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { RestApi } from "@/src/networking/RestApi";
 import { collectorsStore } from "@/src/collectors/CollectorsStore";
@@ -147,6 +148,7 @@ describe("account session ownership", () => {
 	});
 
 	it.each([AuthStateEnum.NO_TOKEN, AuthStateEnum.TOKEN_INVALID_OR_EXPIRED])("clears old account data and pending navigation when the server ends the session (%s)", async endedState => {
+		jest.spyOn(KeycloakAuth, "refresh").mockRejectedValue(new AuthFailure(AUTH_FAILURES.INVALID_TOKEN, "session ended"));
 		await mountSession();
 		collectorsStore.track({
 			id: "old-account-menu",

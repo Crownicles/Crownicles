@@ -55,6 +55,7 @@ function useRewardsRefresh(queryClient: QueryClient): void {
 		}
 		refresh(queryClient, GAME_ENTITIES.MISSIONS);
 		refresh(queryClient, GAME_ENTITIES.APP_STATE);
+		refresh(queryClient, GAME_ENTITIES.PROFILE);
 		if (packet.missions.some(completed => completed.reward.tokens)) {
 			refresh(queryClient, GAME_ENTITIES.REPORT);
 		}

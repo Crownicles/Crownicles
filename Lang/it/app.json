@@ -168,7 +168,8 @@
     "logout": "Esci",
     "reconnecting": "Offline · riconnessione in corso",
     "waitingForConnection": "Connessione interrotta. In attesa del server.",
-    "toCollect": "{{count}} da ritirare"
+    "toCollect": "{{count}} da ritirare",
+    "moneyAndGems": "{{money}} e {{gems}}"
   },
   "inputIssues": {
     "forbiddenCharacter": "Il carattere {{character}} non è consentito.",
@@ -232,6 +233,7 @@
       "noAdventure": "Nessun progresso trovato su questo account.",
       "progressionUnavailable": "I progressi di questo account non sono al momento disponibili.",
       "keep": "Conserva questo account",
+      "confirmKeep": "Conferma ed elimina l'altro account",
       "proveEmail": "Per confermare è richiesto l'accesso all'account e-mail",
       "proveDiscord": "Per continuare su questo account è richiesto l'accesso a Discord",
       "pending": "Verifica e risoluzione in corso…",
@@ -343,6 +345,7 @@
     "itemSlot": "{{category}} · riserva {{slot}}",
     "discard": "Getta",
     "confirmSell": "Vendere questo oggetto?",
+    "confirmSellFor": "Vendere questo oggetto per {{price}}?",
     "confirmDiscard": "Gettare questo oggetto?"
   },
   "equipment": {
@@ -1093,12 +1096,14 @@
       "subtitleMissing_other": "Livello {{from}} → {{to}} · {{count}} materiali mancanti",
       "levels": "Livello",
       "fee": "Prezzo del fabbro",
+      "gemFee": "Supplemento in gemme",
       "materialsOffer_one": "Vi manca {{count}} materiale: procuratevelo, o lasciate che il fabbro ve lo venda per {{price}}.",
       "materialsOffer_other": "Vi mancano {{count}} materiali: raccoglieteli, o lasciate che il fabbro ve li venda per {{price}}.",
       "materialsMissing_one": "Vi manca {{count}} materiale: procuratevelo per questo miglioramento.",
       "materialsMissing_other": "Vi mancano {{count}} materiali: raccoglieteli per questo miglioramento.",
       "upgrade": "Migliora al livello {{level}}",
-      "buyAndUpgrade": "Acquista i materiali e migliora",
+      "upgradeFor": "Migliora al livello {{level}} · {{price}}",
+      "buyAndUpgrade": "Acquista i materiali e migliora · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Livello {{level}} raggiunto",
         "title": "Oltre il sapere del fabbro",

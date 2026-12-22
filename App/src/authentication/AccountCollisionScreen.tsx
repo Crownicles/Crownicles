@@ -398,7 +398,7 @@ function ChoiceView({
 			previewing={previewing}
 			current={kind === current}
 			keep={{
-				detail: signInNotice(current, kind), pending: flow.pending && flow.choice === kind, disabled: busy, onPress: (): void => flow.keep(kind)
+				detail: signInNotice(current, kind), twice: !needsSecondSignIn(current, kind), pending: flow.pending && flow.choice === kind, disabled: busy, onPress: (): void => flow.keep(kind)
 			}}
 		/>)}
 		<KeepBothSection keepBoth={keepBoth} disabled={flow.pending} />

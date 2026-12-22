@@ -90,12 +90,17 @@ class CollectorsStore {
 	 */
 	public readonly syncCurrent = (): void => {
 		const sessionVersion = this.sessionVersion;
+		const openBefore = [...this.open.keys()];
 		WebSocketClient.getInstance().sendPacket(
 			makeFromClientPacket(CommandGetCurrentReactionCollectorsReq, {}),
 			{
 				[CommandGetCurrentReactionCollectorsRes.wireName]: (packet: CommandGetCurrentReactionCollectorsRes): void => {
 					if (sessionVersion !== this.sessionVersion) {
 						return;
+					}
+					const running = new Set(packet.collectors.map(collector => collector.id));
+					for (const collectorId of openBefore.filter(id => !running.has(id))) {
+						this.close(collectorId);
 					}
 					for (const collector of packet.collectors) {
 						this.track(collector);
@@ -177,16 +182,41 @@ class CollectorsStore {
 				if (sessionVersion !== this.sessionVersion) {
 					return;
 				}
-				const answeredKind = this.answeredKinds.get(collectorId);
-				this.finished.add(collectorId);
-				this.forget(collectorId);
-				this.hidden.delete(collectorId);
-				this.answeredKinds.delete(collectorId);
-				if (answeredKind) {
-					this.notifyResolution(answeredKind);
+				this.close(collectorId);
+			}
+		}, {
+			time: AppConstants.PACKET_TIMEOUT,
+			callback: (): void => {
+				if (sessionVersion === this.sessionVersion) {
+					this.release(collectorId);
 				}
 			}
 		});
+	};
+
+	/** The server no longer runs this collector: what the player answered to it needs a refresh. */
+	private readonly close = (collectorId: CollectorId): void => {
+		const answeredKind = this.answeredKinds.get(collectorId);
+		this.finished.add(collectorId);
+		this.forget(collectorId);
+		this.hidden.delete(collectorId);
+		this.answeredKinds.delete(collectorId);
+		if (answeredKind) {
+			this.notifyResolution(answeredKind);
+		}
+	};
+
+	/** The answer was lost on the way, or what it led to was: the server says whether there is still something to answer. */
+	private readonly release = (collectorId: CollectorId): void => {
+		if (this.finished.has(collectorId)) {
+			return;
+		}
+		this.hidden.delete(collectorId);
+		if (this.answering.delete(collectorId)) {
+			this.snapshot = [...this.open.values()];
+			this.notifyListeners();
+		}
+		this.syncCurrent();
 	};
 
 	private readonly stop = (packet: ReactionCollectorStop): void => {

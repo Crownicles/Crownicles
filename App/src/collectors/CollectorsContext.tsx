@@ -4,11 +4,10 @@ import {
 import { AppState } from "react-native";
 import type { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import { collectorsStore } from "@/src/collectors/CollectorsStore";
-import { reportEventStore } from "@/src/collectors/ReportEventStore";
 import { useGameInvalidations } from "@/src/store/GameInvalidations";
 import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
 import { fightStore } from "@/src/store/FightStore";
-import { newsStore } from "@/src/store/NewsStore";
+import { resetPlayerStores } from "@/src/store/PlayerStores";
 
 type CollectorsState = {
 	open: ReactionCollectorCreation[];
@@ -61,10 +60,7 @@ export function CollectorsProvider({
 			previousAuthState.current = authState;
 		}
 		if (sessionEnded) {
-			collectorsStore.reset();
-			reportEventStore.reset();
-			fightStore.reset();
-			newsStore.reset();
+			resetPlayerStores();
 			return;
 		}
 		if (hasConnected) {

@@ -8,8 +8,9 @@ import {
 	ACCOUNT_COLLISION_ENDPOINTS, ACCOUNT_COLLISION_ERRORS, AccountCollisionCheck, AccountCollisionChoice,
 	AccountCollisionError, AccountCollisionResolution
 } from "../../../WsPackets/src/objects/AccountCollision";
-
-export const REST_TIMEOUT_MS = 15_000;
+import {
+	fetchWithTimeout, REST_TIMEOUT_MS
+} from "@/src/networking/FetchWithTimeout";
 
 /** What a versioned route answers an app speaking another protocol. */
 const HTTP_UPGRADE_REQUIRED = 426;
@@ -75,21 +76,8 @@ export class RestApi {
 		return url;
 	}
 
-	private static async fetchWithTimeout(url: string, init: RequestInit, timeoutMs: number): Promise<Response> {
-		const controller = new AbortController();
-		const timeout = setTimeout(() => controller.abort(), timeoutMs);
-		try {
-			return await fetch(url, {
-				...init, signal: controller.signal
-			});
-		}
-		finally {
-			clearTimeout(timeout);
-		}
-	}
-
 	private static async get<T>(endpoint: string, headers: Record<string, string> = {}): Promise<T> {
-		const response = await RestApi.fetchWithTimeout(`${RestApi.getBaseUrl()}/${endpoint}`, {
+		const response = await fetchWithTimeout(`${RestApi.getBaseUrl()}/${endpoint}`, {
 			method: "GET",
 			headers: {
 				"Content-Type": "application/json",
@@ -123,7 +111,7 @@ export class RestApi {
 
 	private static async checkCompatibility(): Promise<AppCompatibilityStatus | null> {
 		try {
-			const response = await RestApi.fetchWithTimeout(`${RestApi.getBaseUrl()}/app/compatibility`, { method: "GET" }, REST_TIMEOUT_MS);
+			const response = await fetchWithTimeout(`${RestApi.getBaseUrl()}/app/compatibility`, { method: "GET" }, REST_TIMEOUT_MS);
 			if (response.status === 404) {
 				return compareProtocolVersions(APP_PROTOCOL_VERSION, 0);
 			}
@@ -140,7 +128,7 @@ export class RestApi {
 	}
 
 	public static async getAssetsBundle(language: AssetsBundleLanguage, etag?: string): Promise<AssetsBundleResponse> {
-		const response = await RestApi.fetchWithTimeout(`${RestApi.getBaseUrl()}/assets/bundle?lang=${encodeURIComponent(language)}`, {
+		const response = await fetchWithTimeout(`${RestApi.getBaseUrl()}/assets/bundle?lang=${encodeURIComponent(language)}`, {
 			method: "GET",
 			headers: {
 				Accept: "application/json",
@@ -167,7 +155,7 @@ export class RestApi {
 
 	private static async accountDeletionRequest(accessToken: AccessToken, code?: DeletionCode): Promise<boolean> {
 		const confirming = code !== undefined;
-		const response = await RestApi.fetchWithTimeout(`${RestApi.getBaseUrl()}/account${confirming ? "" : "/deletion-request"}`, {
+		const response = await fetchWithTimeout(`${RestApi.getBaseUrl()}/account${confirming ? "" : "/deletion-request"}`, {
 			method: confirming ? "DELETE" : "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -192,7 +180,7 @@ export class RestApi {
 	}
 
 	private static async accountCollisionRequest<T>(endpoint: AccountCollisionEndpoint, accessToken: AccessToken, body?: object): Promise<T> {
-		const response = await RestApi.fetchWithTimeout(`${RestApi.getBaseUrl()}${endpoint}`, {
+		const response = await fetchWithTimeout(`${RestApi.getBaseUrl()}${endpoint}`, {
 			method: body ? "POST" : "GET",
 			headers: {
 				"Content-Type": "application/json", "Authorization": `Bearer ${accessToken}`, [APP_PROTOCOL_HEADER]: String(APP_PROTOCOL_VERSION)

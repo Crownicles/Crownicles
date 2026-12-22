@@ -168,7 +168,8 @@
     "logout": "Se déconnecter",
     "reconnecting": "Hors ligne · reconnexion en cours",
     "waitingForConnection": "Connexion interrompue. En attente du serveur.",
-    "toCollect": "{{count}} à récupérer"
+    "toCollect": "{{count}} à récupérer",
+    "moneyAndGems": "{{money}} et {{gems}}"
   },
   "inputIssues": {
     "forbiddenCharacter": "Le caractère {{character}} n'est pas autorisé.",
@@ -232,6 +233,7 @@
       "noAdventure": "Aucune progression trouvée sur ce compte.",
       "progressionUnavailable": "La progression de ce compte n'est pas disponible pour le moment.",
       "keep": "Garder ce compte",
+      "confirmKeep": "Confirmer et supprimer l'autre compte",
       "proveEmail": "Connexion au compte e-mail demandée pour confirmer",
       "proveDiscord": "Connexion à Discord demandée pour continuer sur ce compte",
       "pending": "Vérification et résolution en cours…",
@@ -343,6 +345,7 @@
     "itemSlot": "{{category}} · réserve {{slot}}",
     "discard": "Jeter",
     "confirmSell": "Vendre cet objet ?",
+    "confirmSellFor": "Vendre cet objet pour {{price}} ?",
     "confirmDiscard": "Jeter cet objet ?"
   },
   "equipment": {
@@ -1093,12 +1096,14 @@
       "subtitleMissing_other": "Niveau {{from}} → {{to}} · {{count}} matériaux manquants",
       "levels": "Niveau",
       "fee": "Prix du forgeron",
+      "gemFee": "Supplément en gemmes",
       "materialsOffer_one": "Il vous manque {{count}} matériau : rassemblez-le, ou laissez le forgeron vous le vendre pour {{price}}.",
       "materialsOffer_other": "Il vous manque {{count}} matériaux : rassemblez-les, ou laissez le forgeron vous les vendre pour {{price}}.",
       "materialsMissing_one": "Il vous manque {{count}} matériau : rassemblez-le pour cette amélioration.",
       "materialsMissing_other": "Il vous manque {{count}} matériaux : rassemblez-les pour cette amélioration.",
       "upgrade": "Améliorer au niveau {{level}}",
-      "buyAndUpgrade": "Acheter les matériaux et améliorer",
+      "upgradeFor": "Améliorer au niveau {{level}} · {{price}}",
+      "buyAndUpgrade": "Acheter les matériaux et améliorer · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Niveau {{level}} atteint",
         "title": "Au-delà du savoir du forgeron",

@@ -1,6 +1,4 @@
-import {
-	ReactNode, useRef, useState
-} from "react";
+import { ReactNode } from "react";
 import { Text } from "react-native";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
@@ -13,6 +11,7 @@ import {
 import {
 	Check, X
 } from "@/src/design/FightIcons";
+import { useAnswerLock } from "@/src/collectors/useAnswerLock";
 import { useExpandedEntry } from "@/src/design/useExpandedEntry";
 import {
 	itemCategoryLabel, itemDisplayName
@@ -76,17 +75,15 @@ export function SellCollector({
 	const {
 		isExpanded, toggle, collapse
 	} = useExpandedEntry<number>();
-	const [answered, setAnswered] = useState(false);
-	const sent = useRef(false);
+	const {
+		answered, take
+	} = useAnswerLock(submitting);
 	const locked = submitting || answered;
 	const refuseIndex = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE);
-	const canAnswer = (index: number): boolean => index >= 0 && !sent.current && !locked;
 	const choose = (index: number): void => {
-		if (!canAnswer(index)) {
+		if (index < 0 || !take()) {
 			return;
 		}
-		sent.current = true;
-		setAnswered(true);
 		collapse();
 		onChoose(index);
 	};

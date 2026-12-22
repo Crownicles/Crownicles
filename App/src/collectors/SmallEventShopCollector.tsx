@@ -1,6 +1,4 @@
-import {
-	ReactNode, useState
-} from "react";
+import { ReactNode } from "react";
 import {
 	StyleSheet, View
 } from "react-native";
@@ -25,6 +23,7 @@ import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { Page } from "@/src/design/DetailScreen";
 import { ShoppingBag } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
+import { useAnswerLock } from "@/src/collectors/useAnswerLock";
 import { i18n } from "@/src/translations/i18n";
 
 const styles = StyleSheet.create({
@@ -80,7 +79,9 @@ export function SmallEventShopCollector({
 	onChoose: (reactionIndex: number) => void;
 	submitting: boolean;
 }): ReactNode {
-	const [answered, setAnswered] = useState(false);
+	const {
+		answered, take
+	} = useAnswerLock(submitting);
 	if (collector.data.type !== SMALL_EVENT_DATA_KINDS.SHOP
 		&& collector.data.type !== SMALL_EVENT_DATA_KINDS.EPIC_SHOP) {
 		return null;
@@ -88,11 +89,9 @@ export function SmallEventShopCollector({
 	const data = collector.data;
 	const locked = answered || submitting;
 	const choose = (index: number): void => {
-		if (locked) {
-			return;
+		if (take()) {
+			onChoose(index);
 		}
-		setAnswered(true);
-		onChoose(index);
 	};
 	const leave = (): void => choose(collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE));
 

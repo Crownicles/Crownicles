@@ -10,6 +10,7 @@ import {
 } from "expo-web-browser";
 import { Appearance } from "react-native";
 import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
+import { fetchWithTimeout } from "@/src/networking/FetchWithTimeout";
 import {
 	AUTH_FAILURES, AuthFailure, failureOfAuthResult
 } from "@/src/authentication/AuthFailure";
@@ -157,7 +158,7 @@ function getEndSessionEndpoint(): string {
 
 /** Keycloak's OpenID Connect endpoints take the app's public client and their parameters as a form. */
 function postToKeycloak(endpoint: string, params: Record<string, string>): Promise<Response> {
-	return fetch(endpoint, {
+	return fetchWithTimeout(endpoint, {
 		method: "POST",
 		headers: {
 			"Content-Type": "application/x-www-form-urlencoded"
@@ -288,7 +289,7 @@ export class KeycloakAuth {
 	}
 
 	public static async accountIdentity(accessToken: string): Promise<AccountIdentity> {
-		const response = await fetch(`${getRealmUrl()}/protocol/openid-connect/userinfo`, {
+		const response = await fetchWithTimeout(`${getRealmUrl()}/protocol/openid-connect/userinfo`, {
 			headers: { Authorization: `Bearer ${accessToken}` }
 		});
 

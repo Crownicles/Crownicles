@@ -1,5 +1,8 @@
-import { useState } from "react";
+import {
+	useEffect, useRef, useState
+} from "react";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
+import { AppConstants } from "@/src/AppConstants";
 import { GameAnswer } from "@/src/networking/GameClient";
 import { useCollectors } from "@/src/collectors/CollectorsContext";
 import { reportEventStore } from "@/src/collectors/ReportEventStore";
@@ -28,6 +31,8 @@ export function useReportShortcut<Outcome>(shortcut: ReportShortcut<Outcome>): {
 	const { answerWithoutShowing } = useCollectors();
 	const [pending, setPending] = useState(false);
 	const done = (): void => setPending(false);
+	const stopWaiting = useRef<(() => void) | null>(null);
+	useEffect(() => (): void => stopWaiting.current?.(), []);
 
 	const awaitOutcome = (onOutcome: ShortcutOutcomeHandler<Outcome>): void => {
 		const unsubscribe = reportEventStore.subscribe(() => {
@@ -35,9 +40,20 @@ export function useReportShortcut<Outcome>(shortcut: ReportShortcut<Outcome>): {
 			if (!outcome) {
 				return;
 			}
-			unsubscribe();
+			stopWaiting.current?.();
 			onOutcome(outcome, done);
 		});
+
+		// An outcome the network lost never comes: the button rests again rather than spin forever.
+		const timer = setTimeout((): void => {
+			stopWaiting.current?.();
+			done();
+		}, AppConstants.PACKET_TIMEOUT);
+		stopWaiting.current = (): void => {
+			unsubscribe();
+			clearTimeout(timer);
+			stopWaiting.current = null;
+		};
 	};
 
 	const run = (onOutcome: ShortcutOutcomeHandler<Outcome>): void => {

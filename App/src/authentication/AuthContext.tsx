@@ -13,10 +13,7 @@ import {
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { AuthToken } from "@/src/authentication/AuthToken";
 import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
-import { collectorsStore } from "@/src/collectors/CollectorsStore";
-import { reportEventStore } from "@/src/collectors/ReportEventStore";
-import { fightStore } from "@/src/store/FightStore";
-import { newsStore } from "@/src/store/NewsStore";
+import { resetPlayerStores } from "@/src/store/PlayerStores";
 import {
 	CollisionSession, SessionConnection, SessionCoordinator, SessionStorage
 } from "./SessionCoordinator";
@@ -69,8 +66,8 @@ async function loadStoredToken(): Promise<AuthToken | null> {
 	return token ? AuthToken.fromJsonString(token) : null;
 }
 
-async function clearStoredToken(): Promise<void> {
-	for (let part = 1; ; part++) {
+async function clearStoredToken(firstPart = 1): Promise<void> {
+	for (let part = firstPart; ; part++) {
 		const tokenStorageKey = `${TOKEN_STORAGE_KEY_TEMPLATE}${part}`;
 		if (!await readStoredToken(tokenStorageKey)) {
 			return;
@@ -80,12 +77,14 @@ async function clearStoredToken(): Promise<void> {
 }
 
 async function writeStoredSession(token: AuthToken): Promise<void> {
-	await clearStoredToken();
 	const tokenString = token.toJsonString();
 	const tokenParts = tokenString.match(new RegExp(`.{1,${TOKEN_PART_LENGTH}}`, "gu")) ?? [tokenString];
 	for (const [index, tokenPart] of tokenParts.entries()) {
 		await writeStoredToken(`${TOKEN_STORAGE_KEY_TEMPLATE}${index + 1}`, tokenPart);
 	}
+
+	// Last, so an app stopped in the middle of a renewal still finds a session.
+	await clearStoredToken(tokenParts.length + 1);
 }
 
 /** Keychain writes and deletes run one after the other, so a refresh never lands in the middle of a logout. */
@@ -99,7 +98,7 @@ export function createSessionStorage(): SessionStorage {
 	return {
 		read: (): Promise<AuthToken | null> => run(loadStoredToken),
 		save: (token: AuthToken): Promise<void> => run(() => writeStoredSession(token)),
-		clear: (): Promise<void> => run(clearStoredToken)
+		clear: (): Promise<void> => run(() => clearStoredToken())
 	};
 }
 
@@ -186,10 +185,7 @@ export function AuthProvider({ children }: PropsWithChildren): React.ReactElemen
 	};
 
 	const returnToLogin = (): void => {
-		collectorsStore.reset();
-		reportEventStore.reset();
-		fightStore.reset();
-		newsStore.reset();
+		resetPlayerStores();
 		resetRootTo(ROOT_SCREENS.LOGIN);
 	};
 

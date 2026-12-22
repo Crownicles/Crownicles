@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+import {
+	ReactNode, useState
+} from "react";
 import {
 	Text, View
 } from "react-native";
@@ -57,7 +59,13 @@ const useStyles = createStyles(colors => ({
 
 /** Keeping the account: pressed, the other one is deleted once the player proved it is theirs too. */
 export type KeepAccountAction = {
-	detail?: string; pending: boolean; disabled: boolean; onPress: () => void;
+	detail?: string;
+
+	/** Nothing else will be asked before the other account is deleted: the button asks for a second tap. */
+	twice?: boolean;
+	pending: boolean;
+	disabled: boolean;
+	onPress: () => void;
 };
 
 function classLabel(classId: number): string {
@@ -117,6 +125,15 @@ export function CollisionAccountCard({
 	keep: KeepAccountAction;
 }): ReactNode {
 	const styles = useStyles();
+	const [confirming, setConfirming] = useState(false);
+	const press = (): void => {
+		if (keep.twice && !confirming) {
+			setConfirming(true);
+			return;
+		}
+		setConfirming(false);
+		keep.onPress();
+	};
 	return <Card>
 		<View testID={`collision-account-${kind}`}>
 			<AccountHead kind={kind} name={account.name} current={current} />
@@ -125,11 +142,11 @@ export function CollisionAccountCard({
 			<View style={styles.action}>
 				<ActionBanner
 					icon={Check}
-					label={i18n.t("app:auth.collision.keep")}
+					label={i18n.t(confirming ? "app:auth.collision.confirmKeep" : "app:auth.collision.keep")}
 					detail={keep.detail}
 					pending={keep.pending}
 					disabled={keep.disabled}
-					onPress={keep.onPress}
+					onPress={press}
 				/>
 			</View>
 		</View>

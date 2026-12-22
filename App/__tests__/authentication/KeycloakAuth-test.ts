@@ -292,7 +292,7 @@ describe("KeycloakAuth", () => {
 		await expect(KeycloakAuth.accountEmail("access-token")).resolves.toBe("player@example.com");
 		expect(fetch).toHaveBeenCalledWith(
 			"https://keycloak.example.com/realms/crownicles/protocol/openid-connect/userinfo",
-			{ headers: { Authorization: "Bearer access-token" } }
+			expect.objectContaining({ headers: { Authorization: "Bearer access-token" } })
 		);
 	});
 

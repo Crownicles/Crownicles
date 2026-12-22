@@ -203,6 +203,8 @@ describe("account collision choice", () => {
 		expect(within(screen.getByTestId("collision-account-email")).getByText("app:auth.collision.current")).toBeTruthy();
 		expect(within(screen.getByTestId("collision-account-email")).queryByText("app:auth.collision.proveDiscord")).toBeNull();
 		await keep(ACCOUNT_COLLISION_CHOICES.EMAIL);
+		expect(RestApi.resolveAccountCollision).not.toHaveBeenCalled();
+		await fireEvent.press(screen.getByText("app:auth.collision.confirmKeep"));
 		await waitFor(() => expect(authenticated).toHaveBeenCalledTimes(1));
 		expect(KeycloakAuth.login).not.toHaveBeenCalled();
 		expect(KeycloakAuth.loginAs).not.toHaveBeenCalled();

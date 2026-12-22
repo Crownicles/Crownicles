@@ -237,4 +237,51 @@ describe("CollectorsStore", () => {
 		unsubscribe();
 		sendPacket.mockRestore();
 	});
+
+	it("gives the buttons back when the answer was lost, then asks what is still open", () => {
+		const sendPacket = jest.spyOn(WebSocketClient.getInstance(), "sendPacket").mockImplementation();
+		sendPacket.mockClear();
+		const item = collector("collector-lost-answer");
+		collectorsStore.track(item);
+		collectorsStore.react(item.id, 0);
+		expect(collectorsStore.isAnswerPending(item.id)).toBe(true);
+
+		sendPacket.mock.calls[0]?.[2]?.callback?.();
+		expect(collectorsStore.isAnswerPending(item.id)).toBe(false);
+		expect(sendPacket).toHaveBeenCalledTimes(2);
+		sendPacket.mockRestore();
+	});
+
+	it("shows a choice answered silently whose answer never reached the server", () => {
+		const sendPacket = jest.spyOn(WebSocketClient.getInstance(), "sendPacket").mockImplementation();
+		sendPacket.mockClear();
+		const item = collector("collector-lost-silent-answer");
+		collectorsStore.answerWithoutShowing(item.id, 0);
+		sendPacket.mock.calls[0]?.[2]?.callback?.();
+		sendPacket.mock.calls[1]?.[1][CommandGetCurrentReactionCollectorsRes.wireName](
+			Object.assign(new CommandGetCurrentReactionCollectorsRes(), { collectors: [item] }) as never
+		);
+		expect(collectorsStore.getSnapshot()).toEqual([item]);
+		sendPacket.mockRestore();
+	});
+
+	it("drops a choice the server closed while the app was away, and refreshes what it led to", () => {
+		const sendPacket = jest.spyOn(WebSocketClient.getInstance(), "sendPacket").mockImplementation();
+		sendPacket.mockClear();
+		const resolution = jest.fn();
+		const unsubscribe = collectorsStore.subscribeToResolution(resolution);
+		const item = collector("collector-settled-away");
+		collectorsStore.track(item);
+		collectorsStore.react(item.id, 0);
+		collectorsStore.syncCurrent();
+		const pushedMeanwhile = collector("collector-pushed-meanwhile");
+		collectorsStore.track(pushedMeanwhile);
+		sendPacket.mock.calls[1]?.[1][CommandGetCurrentReactionCollectorsRes.wireName](
+			Object.assign(new CommandGetCurrentReactionCollectorsRes(), { collectors: [] }) as never
+		);
+		expect(collectorsStore.getSnapshot()).toEqual([pushedMeanwhile]);
+		expect(resolution).toHaveBeenCalledWith("unknown");
+		unsubscribe();
+		sendPacket.mockRestore();
+	});
 });

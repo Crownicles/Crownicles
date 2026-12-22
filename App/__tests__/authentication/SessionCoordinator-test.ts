@@ -279,6 +279,27 @@ describe("session coordinator", () => {
 		expect(events.state).toHaveBeenLastCalledWith(AuthStateEnum.TOKEN_INVALID_OR_EXPIRED);
 	});
 
+	it("renews an access the server refused and keeps the session, unless it is refused again right after", async () => {
+		const current = token();
+		const refresh = jest.spyOn(KeycloakAuth, "refresh").mockResolvedValue({
+			access_token: "renewed", refresh_token: "renewed-refresh", expires_in: 300, refresh_expires_in: 0, token_type: "Bearer", session_state: "", scope: ""
+		});
+		const {
+			session, storage, socket, events, report
+		} = harness();
+		await session.enter(current);
+		report(AuthStateEnum.TOKEN_INVALID_OR_EXPIRED);
+		await flush();
+		expect(refresh).toHaveBeenCalledTimes(1);
+		expect(socket.open).toHaveBeenCalledTimes(2);
+		expect(storage.clear).not.toHaveBeenCalled();
+
+		report(AuthStateEnum.TOKEN_INVALID_OR_EXPIRED);
+		await flush();
+		expect(storage.clear).toHaveBeenCalledTimes(1);
+		expect(events.state).toHaveBeenLastCalledWith(AuthStateEnum.TOKEN_INVALID_OR_EXPIRED);
+	});
+
 	it("applies an end decided by the server even when the device cannot erase the session", async () => {
 		const {
 			session, storage, events, report

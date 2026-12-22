@@ -168,7 +168,8 @@
     "logout": "Abmelden",
     "reconnecting": "Offline · Verbindung wird wiederhergestellt",
     "waitingForConnection": "Verbindung unterbrochen. Warten auf den Server.",
-    "toCollect": "{{count}} abzuholen"
+    "toCollect": "{{count}} abzuholen",
+    "moneyAndGems": "{{money}} und {{gems}}"
   },
   "inputIssues": {
     "forbiddenCharacter": "Das Zeichen {{character}} ist nicht erlaubt.",
@@ -232,6 +233,7 @@
       "noAdventure": "Auf diesem Konto wurde kein Fortschritt gefunden.",
       "progressionUnavailable": "Der Fortschritt dieses Kontos ist derzeit nicht verfügbar.",
       "keep": "Dieses Konto behalten",
+      "confirmKeep": "Bestätigen und das andere Konto löschen",
       "proveEmail": "Zur Bestätigung ist eine Anmeldung am E-Mail-Konto nötig",
       "proveDiscord": "Um mit diesem Konto fortzufahren, ist eine Anmeldung bei Discord nötig",
       "pending": "Prüfung und Zusammenführung laufen…",
@@ -343,6 +345,7 @@
     "itemSlot": "{{category}} · Reserve {{slot}}",
     "discard": "Wegwerfen",
     "confirmSell": "Diesen Gegenstand verkaufen?",
+    "confirmSellFor": "Diesen Gegenstand für {{price}} verkaufen?",
     "confirmDiscard": "Diesen Gegenstand wegwerfen?"
   },
   "equipment": {
@@ -1093,12 +1096,14 @@
       "subtitleMissing_other": "Level {{from}} → {{to}} · {{count}} Materialien fehlen",
       "levels": "Level",
       "fee": "Preis des Schmieds",
+      "gemFee": "Zusätzliche Edelsteine",
       "materialsOffer_one": "Ihnen fehlt {{count}} Material: Besorgen Sie es selbst oder kaufen Sie es dem Schmied für {{price}} ab.",
       "materialsOffer_other": "Ihnen fehlen {{count}} Materialien: Besorgen Sie sie selbst oder kaufen Sie sie dem Schmied für {{price}} ab.",
       "materialsMissing_one": "Ihnen fehlt {{count}} Material: Besorgen Sie es für diese Verbesserung.",
       "materialsMissing_other": "Ihnen fehlen {{count}} Materialien: Besorgen Sie sie für diese Verbesserung.",
       "upgrade": "Auf Level {{level}} verbessern",
-      "buyAndUpgrade": "Materialien kaufen und verbessern",
+      "upgradeFor": "Auf Level {{level}} verbessern · {{price}}",
+      "buyAndUpgrade": "Materialien kaufen und verbessern · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Level {{level}} erreicht",
         "title": "Mehr, als der Schmied kann",

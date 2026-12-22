@@ -168,7 +168,8 @@
     "logout": "Terminar sessão",
     "reconnecting": "Offline · a restabelecer a ligação",
     "waitingForConnection": "Ligação interrompida. A aguardar o servidor.",
-    "toCollect": "{{count}} por recolher"
+    "toCollect": "{{count}} por recolher",
+    "moneyAndGems": "{{money}} e {{gems}}"
   },
   "inputIssues": {
     "forbiddenCharacter": "O carácter {{character}} não é permitido.",
@@ -232,6 +233,7 @@
       "noAdventure": "Nenhum progresso encontrado nesta conta.",
       "progressionUnavailable": "O progresso desta conta não está disponível de momento.",
       "keep": "Manter esta conta",
+      "confirmKeep": "Confirmar e eliminar a outra conta",
       "proveEmail": "É preciso iniciar sessão na conta de e-mail para confirmar",
       "proveDiscord": "É preciso iniciar sessão no Discord para continuar com esta conta",
       "pending": "Verificação e resolução em curso…",
@@ -343,6 +345,7 @@
     "itemSlot": "{{category}} · reserva {{slot}}",
     "discard": "Deitar fora",
     "confirmSell": "Vender este objeto?",
+    "confirmSellFor": "Vender este objeto por {{price}}?",
     "confirmDiscard": "Deitar fora este objeto?"
   },
   "equipment": {
@@ -1093,12 +1096,14 @@
       "subtitleMissing_other": "Nível {{from}} → {{to}} · {{count}} materiais em falta",
       "levels": "Nível",
       "fee": "Preço do ferreiro",
+      "gemFee": "Suplemento em gemas",
       "materialsOffer_one": "Falta-lhe {{count}} material: reúna-o ou deixe que o ferreiro lho venda por {{price}}.",
       "materialsOffer_other": "Faltam-lhe {{count}} materiais: reúna-os ou deixe que o ferreiro lhos venda por {{price}}.",
       "materialsMissing_one": "Falta-lhe {{count}} material: reúna-o para esta melhoria.",
       "materialsMissing_other": "Faltam-lhe {{count}} materiais: reúna-os para esta melhoria.",
       "upgrade": "Melhorar para o nível {{level}}",
-      "buyAndUpgrade": "Comprar os materiais e melhorar",
+      "upgradeFor": "Melhorar para o nível {{level}} · {{price}}",
+      "buyAndUpgrade": "Comprar os materiais e melhorar · {{price}}",
       "royalOnlyStory": {
         "eyebrow": "Nível {{level}} atingido",
         "title": "Para lá do saber do ferreiro",

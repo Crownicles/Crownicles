@@ -54,6 +54,10 @@ class JourneyStore {
 		this.newcomer = true;
 	}
 
+	public forgetNewcomer(): void {
+		this.newcomer = false;
+	}
+
 	public isNewcomer(): boolean {
 		return this.newcomer;
 	}
