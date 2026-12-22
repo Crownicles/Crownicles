@@ -58,6 +58,17 @@ export abstract class VeilTalismanConstants {
 	 */
 	static readonly RIVAL_MONSTER_ID = "sorren";
 
+	/**
+	 * Action of the duel in which Brann throws the veil to the player. It is not one of the player actions of the fights:
+	 * the model of the king guards has to know each of them
+	 */
+	static readonly AWAKENING_ACTION_ID = "veilAwakening";
+
+	/**
+	 * Share of the energy of the player under which Brann throws the veil
+	 */
+	static readonly AWAKENING_ENERGY_RATIO = 0.35;
+
 	static readonly MATERIALS = {
 
 		// Silk mesh, linen thread, silver dust

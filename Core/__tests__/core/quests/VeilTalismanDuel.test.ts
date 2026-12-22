@@ -149,7 +149,9 @@ describe("duel of the veil talisman", () => {
 	it("is fought seriously injured, whatever the affection of the player", async () => {
 		await reactWith(await offer(), ReactionCollectorAcceptReaction);
 		const [fight] = doubles.fights;
-		expect(fight.fighters.fighter1.options.imposedAffection).toBe(Effect.INJURED);
+		expect(fight.fighters.fighter1.options).toEqual({
+			imposedAffection: Effect.INJURED, receivesVeil: true
+		});
 		expect(fight.fighters.fighter1.loadStats).toHaveBeenCalledWith(true);
 		expect([fight.fighters.fighter2.level, fight.fighters.fighter2.monster.id]).toEqual([72, VeilTalismanConstants.RIVAL_MONSTER_ID]);
 		expect(fight.options.overtimeBehavior).toBe(FightOvertimeBehavior.INCREASE_DAMAGE_PVE);

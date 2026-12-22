@@ -1,7 +1,7 @@
 {
-  "baseEnergyValue": 300,
-  "attackRatio": 145,
-  "defenseRatio": 120,
+  "baseEnergyValue": 50,
+  "attackRatio": 300,
+  "defenseRatio": 70,
   "speedRatio": 95,
   "breath": 5,
   "maxBreath": 12,
@@ -18,7 +18,7 @@
     {
       "id": "simpleAttack",
       "minLevel": 0,
-      "weight": 2
+      "weight": 3
     },
     {
       "id": "quickAttack",
@@ -31,7 +31,12 @@
       "weight": 4
     },
     {
-      "id": "studyOpponent",
+      "id": "lowBlow",
+      "minLevel": 0,
+      "weight": 2
+    },
+    {
+      "id": "woundStrike",
       "minLevel": 0,
       "weight": 5
     }

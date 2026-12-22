@@ -1144,25 +1144,23 @@
       "name_other": "Attacchi getto di ragnatela"
     },
     "woundStrike": {
-      "customMessage": "legge il gioco dell'avversario e lo colpisce in piena ferita.",
+      "customMessage": "approfitta dello stato dell'avversario e colpisce con tutte le sue forze.",
       "name_one": "Colpo sulla ferita",
-      "name_other": "Colpi sulla ferita",
-      "customMessageFail": "si aspettava di tutto tranne questo: il suo colpo sfiora appena l'avversario e la sua guardia si apre."
+      "name_other": "Colpi sulla ferita"
     },
     "rivalSlash": {
       "name_one": "Taglio",
       "name_other": "Tagli"
     },
-    "studyOpponent": {
-      "customMessage": "fa un passo indietro e studia l'ultimo attacco dell'avversario: è pronto a vederlo tornare.",
-      "customMessageFail": "gira intorno all'avversario, ma non ha ancora visto nulla di utile.",
-      "name_one": "Osservazione",
-      "name_other": "Osservazioni"
+    "lowBlow": {
+      "name_one": "Colpo sleale",
+      "name_other": "Colpi sleali"
     },
-    "franticStudy": {
-      "customMessage": "perde la calma e studia già l'ultimo attacco dell'avversario, con l'arma alzata.",
-      "name_one": "Osservazione febbrile",
-      "name_other": "Osservazioni febbrili"
+    "veilAwakening": {
+      "customMessage": "riceve il velo lanciato da Brann: le ferite spariscono, e l'avversario non sa più dove colpire.",
+      "description": "Brann lancia il velo a chi sta cedendo: le sue ferite spariscono agli occhi dell'avversario.",
+      "name_one": "Risveglio del velo",
+      "name_other": "Risvegli del velo"
     }
   },
   "leagues": {
@@ -1912,7 +1910,7 @@
     },
     "sorren": {
       "name": "Sorren",
-      "description": "Un duellante freddo e paziente, che ha tolto a Brann il titolo di campione dell'arena. Studia l'avversario, aspetta che si ripeta e colpisce dove è già ferito."
+      "description": "Un duellante freddo e veloce, che ha tolto a Brann il titolo di campione dell'arena. Osserva a lungo l'avversario e colpisce dove è già ferito."
     }
   },
   "objects": {

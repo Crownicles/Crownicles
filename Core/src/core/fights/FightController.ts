@@ -395,12 +395,24 @@ export class FightController {
 	}
 
 	/**
+	 * Execute the action the playing fighter opens its turn with, if any, without using its turn
+	 */
+	private async executeOpeningAction(response: CrowniclesPacket[]): Promise<void> {
+		const openingAction = this.getPlayingFighter()?.getOpeningAction();
+		if (openingAction) {
+			await this.executeFightAction(openingAction, false, response);
+		}
+	}
+
+	/**
 	 * Execute a turn of a fight
 	 */
 	private async prepareNextTurn(response: CrowniclesPacket[]): Promise<void> {
 		if (this.overtimeBehavior === FightOvertimeBehavior.INCREASE_DAMAGE_PVE && this.turn >= FightConstants.MAX_TURNS) {
 			this.increaseDamagesPve(this.turn);
 		}
+
+		await this.executeOpeningAction(response);
 
 		const currentFighter = this.getPlayingFighter();
 		if (currentFighter instanceof PlayerBaseFighter && currentFighter.pet) {

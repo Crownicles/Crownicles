@@ -1144,25 +1144,23 @@
       "name_other": "Ataques de lançamento de teia"
     },
     "woundStrike": {
-      "customMessage": "percebe o jogo do adversário e acerta-lhe em cheio na ferida.",
+      "customMessage": "aproveita-se do estado do adversário e ataca com toda a força.",
       "name_one": "Golpe na ferida",
-      "name_other": "Golpes na ferida",
-      "customMessageFail": "esperava tudo menos isso: o golpe mal toca no adversário e a sua guarda abre-se."
+      "name_other": "Golpes na ferida"
     },
     "rivalSlash": {
       "name_one": "Corte",
       "name_other": "Cortes"
     },
-    "studyOpponent": {
-      "customMessage": "recua um passo e estuda o último ataque do adversário: está pronto para o ver voltar.",
-      "customMessageFail": "anda à volta do adversário, mas ainda não viu nada que lhe sirva.",
-      "name_one": "Observação",
-      "name_other": "Observações"
+    "lowBlow": {
+      "name_one": "Golpe desleal",
+      "name_other": "Golpes desleais"
     },
-    "franticStudy": {
-      "customMessage": "perde a calma e já estuda o último ataque do adversário, de arma erguida.",
-      "name_one": "Observação febril",
-      "name_other": "Observações febris"
+    "veilAwakening": {
+      "customMessage": "recebe o véu que Brann lhe lança: as feridas desaparecem, e o adversário já não sabe onde atacar.",
+      "description": "Brann lança o véu a quem fraqueja: as suas feridas desaparecem aos olhos do adversário.",
+      "name_one": "Despertar do véu",
+      "name_other": "Despertares do véu"
     }
   },
   "leagues": {
@@ -1912,7 +1910,7 @@
     },
     "sorren": {
       "name": "Sorren",
-      "description": "Um duelista frio e paciente, que tirou a Brann o título de campeão da arena. Estuda o adversário, espera que ele se repita e ataca onde já está ferido."
+      "description": "Um duelista frio e rápido, que tirou a Brann o título de campeão da arena. Observa longamente o adversário e ataca onde ele já está ferido."
     }
   },
   "objects": {
