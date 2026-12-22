@@ -20,16 +20,6 @@
     "{emote:itemNatures.6} Dinheiro + {{power, number}} por dia",
     "{emote:itemNatures.7} Energia + {{power, number}} por dia"
   ],
-  "objectsNaturesWithoutEmote": [
-    "Sem efeito",
-    "Vida + {{power}} por dia",
-    "Velocidade + {{power}} durante os combates",
-    "Ataque + {{power}} durante os combates",
-    "Defesa + {{power}} durante os combates",
-    "Avança o tempo em {{power}} todos os dias",
-    "Dinheiro + {{power}} por dia",
-    "Energia + {{power}} por dia"
-  ],
   "potionsFieldName": "Poção :",
   "potion_one": "Poção",
   "potion_other": "Poções",

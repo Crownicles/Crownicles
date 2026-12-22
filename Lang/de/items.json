@@ -20,16 +20,6 @@
     "{emote:itemNatures.6} Geld + {{power, number}} pro Tag",
     "{emote:itemNatures.7} Energie + {{power, number}} pro Tag"
   ],
-  "objectsNaturesWithoutEmote": [
-    "Keine Wirkung",
-    "Leben + {{power}} pro Tag",
-    "Geschwindigkeit + {{power}} im Kampf",
-    "Angriff + {{power}} im Kampf",
-    "Verteidigung + {{power}} im Kampf",
-    "Spult die Zeit jeden Tag um {{power}} vor",
-    "Geld + {{power}} pro Tag",
-    "Energie + {{power}} pro Tag"
-  ],
   "potionsFieldName": "Trank:",
   "potion_one": "Trank",
   "potion_other": "Tränke",

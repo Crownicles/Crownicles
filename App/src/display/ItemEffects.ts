@@ -108,17 +108,6 @@ export function itemEffect(nature: ItemNature, value: number): string {
 	return i18n.t(`items:potionsNaturesWithoutEmote.${nature}`, { power: effectAmount(nature, value) });
 }
 
-export function consumableDescription(item: ItemWithDetails): string {
-	if (!("nature" in item)) {
-		return i18n.t(`items:raritiesWithoutEmote.${item.rarity}`);
-	}
-	if (item.nature === ItemNature.REMEDY) {
-		return remedyEffect(item.remedy);
-	}
-	const key = isPotionCategory(item.itemCategory) ? "potionsNaturesWithoutEmote" : "objectsNaturesWithoutEmote";
-	return i18n.t(`items:${key}.${item.nature}`, { power: effectAmount(item.nature, item.power) });
-}
-
 /** The effect as Discord writes it, behind the emoji of its nature. */
 export function consumableEffect(item: SupportItem): string {
 	if (item.nature === ItemNature.REMEDY) {

@@ -68,7 +68,7 @@ type AffectionRowProps = {
 };
 
 /** The affection on one row, whose details rise over the screen. */
-export function AffectionRow({
+function AffectionRow({
 	sheet, caption
 }: AffectionRowProps): ReactNode {
 	const [expanded, setExpanded] = useState(false);

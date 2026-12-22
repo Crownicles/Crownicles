@@ -53,7 +53,7 @@ export type RemedyLine = {
 };
 
 /** Where a remedy is found, what it cures of a fusion of affections, and when it can be taken again. */
-export function remedyLine(remedy: RemedyAvailability, now: number): RemedyLine {
+function remedyLine(remedy: RemedyAvailability, now: number): RemedyLine {
 	const waiting = remedy.availableAt !== undefined && remedy.availableAt > now;
 	return {
 		icon: AppIcons.getIconOrNull(`alterationRemedies.${remedy.remedy}`),
