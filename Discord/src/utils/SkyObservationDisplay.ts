@@ -18,18 +18,19 @@ import { SkyDisplayUtils } from "./SkyDisplayUtils";
 import { DisplayUtils } from "./DisplayUtils";
 
 /**
- * What the player sees of the observed event
- */
-/**
- * The Sun cannot be looked at by night, its eclipses being the same for the whole world
+ * Each body is only seen when it is up, the Sun by day and the Moon by night. Eclipses being the same for the whole
+ * world, the other ones are followed through the figures of the astronomer
  */
 function describeEclipse(eclipse: Extract<SkyEventDetails, { type: typeof SKY_EVENT_TYPES.ECLIPSE }>, isNight: boolean, lng: Language): string {
-	const context = SkyDisplayUtils.getEclipseContext(eclipse);
+	const isHidden = (eclipse.body === ECLIPSE_BODIES.SUN) === isNight;
 	return i18n.t("commands:sky.eclipse", {
-		lng, context: context === ECLIPSE_BODIES.SUN && isNight ? `${context}_night` : context
+		lng, context: isHidden ? `${eclipse.body}_${isNight ? "night" : "day"}` : SkyDisplayUtils.getEclipseContext(eclipse)
 	});
 }
 
+/**
+ * What the player sees of the observed event
+ */
 function describeObservation(observation: SkyObservationResult, isNight: boolean, lng: Language): string {
 	const details = observation.event.details;
 	switch (details.type) {

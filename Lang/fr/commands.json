@@ -3604,6 +3604,7 @@
     "grazer": "**{{name}}**, un petit astre {{size}}, passe juste au-dessus de vous, plus près que la Lune. Pendant qu'il file, les pierres du chemin bourdonnent sous vos pieds.",
     "fullMoon": "La pleine lune remplit votre lunette. Vous y distinguez des mers grises et de grands cratères.",
     "eclipse_moon": "La Lune entre dans l'ombre de la Terre et perd peu à peu son éclat.",
+    "eclipse_moon_day": "La Lune s'éclipse, mais il fait jour ici : vous suivez l'éclipse sur les calculs d'Ambroise, la lunette pointée vers l'horizon.",
     "eclipse_moon_penumbral": "La Lune frôle le bord pâle de l'ombre de la Terre. Elle se voile si peu qu'il faut la lunette pour s'en apercevoir.",
     "eclipse_sun": "La Lune passe devant le Soleil. Vous couvrez prudemment la lunette d'un verre noirci et voyez son disque s'échancrer peu à peu.",
     "eclipse_sun_night": "La Lune passe devant le Soleil, mais il fait nuit ici : vous suivez l'éclipse sur les calculs d'Ambroise, la lunette pointée vers l'horizon.",

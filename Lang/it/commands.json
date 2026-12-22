@@ -3470,6 +3470,7 @@
     "grazer": "**{{name}}**, un piccolo astro {{size}}, passa proprio sopra di voi, più vicino della Luna. Mentre sfreccia, le pietre della strada ronzano sotto i vostri piedi.",
     "fullMoon": "La luna piena riempie il vostro cannocchiale. Vi distinguete mari grigi e grandi crateri.",
     "eclipse_moon": "La Luna entra nell'ombra della Terra e perde a poco a poco la sua luce.",
+    "eclipse_moon_day": "La Luna si eclissa, ma qui è giorno: seguite l'eclissi con i calcoli di Ambroise, il cannocchiale puntato verso l'orizzonte.",
     "eclipse_moon_penumbral": "La Luna sfiora il bordo pallido dell'ombra della Terra. Si vela così poco che solo il cannocchiale permette di accorgersene.",
     "eclipse_sun": "La Luna passa davanti al Sole. Coprite con prudenza il cannocchiale con un vetro annerito e guardate il suo disco venire morso a poco a poco.",
     "eclipse_sun_night": "La Luna passa davanti al Sole, ma qui è notte: seguite l'eclissi con i calcoli di Ambroise, il cannocchiale puntato verso l'orizzonte.",

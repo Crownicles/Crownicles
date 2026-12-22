@@ -3470,6 +3470,7 @@
     "grazer": "**{{name}}**, a small heavenly body {{size}}, passes right above you, closer than the Moon. As it flies by, the stones of the road hum under your feet.",
     "fullMoon": "The full moon fills your telescope. You can make out grey seas and large craters.",
     "eclipse_moon": "The Moon enters the shadow of the Earth and slowly loses its glow.",
+    "eclipse_moon_day": "The Moon is being eclipsed, but it is day here: you follow the eclipse through Ambroise's figures, your telescope pointed at the horizon.",
     "eclipse_moon_penumbral": "The Moon grazes the pale edge of the Earth's shadow. It dims so little that only your telescope shows it.",
     "eclipse_sun": "The Moon passes in front of the Sun. You carefully cover your telescope with a blackened glass and watch its disc being slowly bitten away.",
     "eclipse_sun_night": "The Moon passes in front of the Sun, but it is night here: you follow the eclipse through Ambroise's figures, your telescope pointed at the horizon.",

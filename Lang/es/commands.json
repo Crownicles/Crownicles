@@ -3470,6 +3470,7 @@
     "grazer": "**{{name}}**, un pequeño astro {{size}}, pasa justo por encima de ti, más cerca que la Luna. Mientras cruza el cielo, las piedras del camino zumban bajo tus pies.",
     "fullMoon": "La luna llena ocupa todo tu catalejo. Distingues en ella mares grises y grandes cráteres.",
     "eclipse_moon": "La Luna entra en la sombra de la Tierra y va perdiendo poco a poco su brillo.",
+    "eclipse_moon_day": "La Luna se eclipsa, pero aquí es de día: sigues el eclipse con los cálculos de Ambroise, el catalejo apuntando al horizonte.",
     "eclipse_moon_penumbral": "La Luna roza el borde pálido de la sombra de la Tierra. Se vela tan poco que solo el catalejo permite notarlo.",
     "eclipse_sun": "La Luna pasa por delante del Sol. Cubres con cuidado el catalejo con un cristal ennegrecido y ves cómo su disco queda mordido poco a poco.",
     "eclipse_sun_night": "La Luna pasa por delante del Sol, pero aquí es de noche: sigues el eclipse con los cálculos de Ambroise, el catalejo apuntando al horizonte.",

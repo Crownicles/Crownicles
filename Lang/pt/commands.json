@@ -3470,6 +3470,7 @@
     "grazer": "**{{name}}**, um pequeno astro {{size}}, passa mesmo por cima de si, mais perto do que a Lua. Enquanto atravessa o céu, as pedras do caminho zumbem sob os seus pés.",
     "fullMoon": "A lua cheia enche a sua luneta. Distingue nela mares cinzentos e grandes crateras.",
     "eclipse_moon": "A Lua entra na sombra da Terra e vai perdendo o brilho pouco a pouco.",
+    "eclipse_moon_day": "A Lua está a eclipsar-se, mas aqui é de dia: acompanha o eclipse pelos cálculos do Ambroise, com a luneta apontada para o horizonte.",
     "eclipse_moon_penumbral": "A Lua roça a borda pálida da sombra da Terra. Vela-se tão pouco que só a luneta permite reparar.",
     "eclipse_sun": "A Lua passa à frente do Sol. Cobre com cuidado a luneta com um vidro enegrecido e vê o disco ser mordido pouco a pouco.",
     "eclipse_sun_night": "A Lua passa à frente do Sol, mas aqui é de noite: acompanha o eclipse pelos cálculos do Ambroise, com a luneta apontada para o horizonte.",

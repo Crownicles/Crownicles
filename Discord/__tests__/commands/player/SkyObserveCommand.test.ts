@@ -247,6 +247,17 @@ describe("sky observation", () => {
 		expect(seen).toContain("lunette d'un verre noirci");
 	});
 
+	it.each(["total", "penumbral"] as const)("tells that a %s eclipse of the Moon seen by day is followed through the figures of the astronomer", async kind => {
+		const [seen] = await paragraphsOf({
+			isNight: false,
+			observation: observation({
+				type: "eclipse", body: "moon", kind, peak: DATE
+			})
+		});
+
+		expect(seen).toContain("il fait jour ici");
+	});
+
 	it("adds the progress of the sky notebook and its badge", async () => {
 		const paragraphs = await paragraphsOf({
 			observation: observation({

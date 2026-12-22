@@ -76,7 +76,7 @@ function missedAurora(pet: PetEntity): AuroraPetResult | undefined {
  * @param pet - Locked pet, without the colors yet
  * @returns whether it kept them
  */
-async function keepAuroraColorsUnderLock(pet: PetEntity): Promise<boolean> {
+async function keepAuroraColorsUnderLock(pet: Locked<PetEntity>): Promise<boolean> {
 	const chance = pet.getLoveLevelNumber() === PetConstants.LOVE_LEVEL.TRAINED
 		? SkyConstants.AURORA.IRIDESCENCE_CHANCE.ATTACHED
 		: SkyConstants.AURORA.IRIDESCENCE_CHANCE.DEFAULT;
@@ -93,7 +93,7 @@ async function keepAuroraColorsUnderLock(pet: PetEntity): Promise<boolean> {
  * @param player - Locked player, whose pet entity is locked too
  * @param pet - Locked pet of the player
  */
-async function auroraTouchesPetUnderLock(player: Player, pet: PetEntity | null): Promise<AuroraPetResult | undefined> {
+async function auroraTouchesPetUnderLock(player: Locked<Player>, pet: Locked<PetEntity> | null): Promise<AuroraPetResult | undefined> {
 	// The locked pet must still be the one of the player
 	if (pet?.id !== player.petId || !pet) {
 		return undefined;
@@ -116,7 +116,7 @@ export async function observeSkyEventUnderLock(
 	player: Locked<Player>,
 	response: CrowniclesPacket[],
 	event: SkyEvent,
-	pet: PetEntity | null
+	pet: Locked<PetEntity> | null
 ): Promise<SkyObservationResult | undefined> {
 	if (await PlayerSkyObservations.hasObserved(player.id, event.id)) {
 		return undefined;
