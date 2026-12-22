@@ -2522,7 +2522,7 @@
             "lost": "D'un coup de boutoir, le sanglier vous envoie rouler dans l'herbe, puis file à travers champs, le collet toujours à la patte. Le chasseur vous aide à vous relever en pestant contre sa prise perdue."
           },
           "9": {
-            "won": "L'énorme sanglier finit par s'enfuir. Soulagé de pouvoir regagner sa cabane, le chasseur vous donne une bonne bourse pour votre peine.",
+            "won": "L'énorme sanglier finit par s'enfuir. Soulagé de pouvoir regagner sa cabane, le chasseur vous donne une belle bourse et un objet qu'il gardait dans son sac.",
             "lost": "Le sanglier vous projette dans le fossé et disparaît dans la nuit, le collet traînant derrière lui. Vous en ressortez couvert de boue et de bleus, aidé par le chasseur."
           }
         }
@@ -2794,7 +2794,7 @@
         "outcomes": {
           "0": "Faute de réponse, Pérotin hausse les épaules et reprend ses chansons habituelles, justes mais sans âme. Rien ne s'anime, et la foule s'en va peu à peu. Vous repartez de votre côté.",
           "1": "Pérotin agite une pincée de poudre sous votre nez pour vous tirer de votre rêverie. Vous éternuez sans pouvoir vous arrêter, la tête qui tourne, pendant qu'il reprend ses chansons. Il vous faut un moment pour retrouver vos esprits.",
-          "2": "Intrigué par votre silence, Pérotin improvise une chanson sur un rêveur qui ne répond jamais, sans la moindre poudre. La foule rit de bon cœur en vous montrant du doigt. Un peu vexé, vous attendez la fin du couplet pour reprendre votre route.",
+          "2": "Intrigué par votre silence, Pérotin improvise une chanson sur un rêveur qui ne répond jamais, sans la moindre poudre. La foule rit de bon cœur en vous montrant du doigt. Un peu vexé, vous attendez la fin du couplet pour vous éclipser.",
           "3": "Pour vous laisser le temps de choisir, Pérotin vous met sa mandoline dans les mains. Vous grattez une corde au hasard, et toute la place se met à danser une gigue que personne ne connaît, vous compris. Il faut un moment à Pérotin, essoufflé, pour vous reprendre l'instrument et rendre ses danseurs à leurs chopes.",
           "4": "Vous ne répondez pas, et Pérotin approche avec une pincée de poudre. À la vue de votre familier qui s'avance, le ménestrel sursaute et respire toute la pincée. Il vous prend pour un aubergiste à qui il doit de l'argent et vous paie sa dette. Vous gardez les pièces sans rien dire.",
           "5": "Fatigué par la route, vous vous asseyez sur un banc de la terrasse pendant que Pérotin accorde sa mandoline. Ses notes, sans poudre ni chanson, vous bercent, et vous vous endormez contre le mur de l'auberge."
@@ -2856,8 +2856,8 @@
           "1": "Vous expliquez que vous êtes trop fatigué pour vous battre. La famille ne vous en veut pas et vous ressert une louche de soupe. Un peu requinqué, vous la remerciez et ressortez dans la rue.",
           "2": "Vous déclinez, et le père ramasse aussitôt la bourse du village : il vient de vous reconnaître, et ses voisins l'ont prévenu qu'avec vous, l'argent ne reste jamais longtemps sur une table. On vous laisse finir votre soupe sous trois paires d'yeux, puis on vous raccompagne jusqu'au seuil.",
           "3": "Pour ne pas avoir à refuser en face, vous invoquez la fatigue et demandez à dormir dans la grange. Dès qu'on vous laisse seul, vous filez par la porte du fond. Votre bourse accroche un clou en passant. Dans la rue, vous découvrez la déchirure : des pièces ont dû tomber dans la paille.",
-          "4": "En quittant la ville, vous croisez deux mercenaires du seigneur. Le tintement de votre bourse ne leur échappe pas : la main sur l'épée, ils réclament un droit de passage. Vous payez pour éviter les ennuis.",
-          "5": "Pour ne pas décevoir la famille, vous tentez de vous éclipser sans bruit pendant qu'elle débarrasse la table. Mais votre lourde armure cliquette au moindre pas, et tout le monde se retourne. Il vous faut un moment pour vous expliquer avant de reprendre la route.",
+          "4": "Vous déclinez l'offre. Deux rues plus loin, vous croisez deux mercenaires du seigneur. Le tintement de votre bourse ne leur échappe pas : la main sur l'épée, ils réclament un droit de passage. Vous payez pour éviter les ennuis.",
+          "5": "Pour ne pas décevoir la famille, vous tentez de vous éclipser sans bruit pendant qu'elle débarrasse la table. Mais votre lourde armure cliquette au moindre pas, et tout le monde se retourne. Il vous faut un moment pour vous expliquer avant de pouvoir sortir.",
           "6": "Vous déclinez l'offre et descendez à la Chope Sanglante, loin de ces histoires. Entre les trophées de monstres et l'odeur de bière, personne ne vient vous parler du seigneur.",
           "7": "Vous déclinez l'offre. Les enfants vous suivent jusqu'au seuil, où ils remarquent votre familier. Ils veulent tout savoir à son sujet, et vous restez un moment à répondre à leurs questions.",
           "8": "Vous déclinez l'offre. Le père ne vous en veut pas : ses voisins lui ont parlé de votre générosité. Il vous glisse un morceau de pain pour la route. Vous le mangez en marchant."
@@ -3309,7 +3309,7 @@
         "text": "Livrer le paquet.",
         "outcomes": {
           "0": "Vous suivez la rive jusqu'au bout du lac, puis le sentier qui serpente entre les roseaux. Un homme vous ouvre la porte de la maison isolée, vérifie que la ficelle du paquet est intacte et vous paie sans discuter.",
-          "1": "Dans les roseaux, une brume épaisse noie le sentier. Vous tournez des heures entre les tiges sans jamais trouver la maison. Quand vous retrouvez enfin l'endroit où attendait le coursier, il n'y est plus : quelqu'un a dû l'aider à partir. Faute de savoir à qui rendre le paquet, vous l'ouvrez et gardez l'objet qu'il contient.",
+          "1": "Dans les roseaux, une brume épaisse noie le sentier. Vous tournez des heures entre les tiges sans jamais trouver la maison. Quand vous retrouvez enfin l'endroit où attendait le coursier, un garçon y est assis à sa place : une charrette a emmené le blessé, qui l'a chargé de récupérer le paquet si vous reveniez. Il vous remet un objet pour votre peine.",
           "2": "Vous longez le lac jusqu'à la maison isolée, mais personne ne répond quand vous frappez. Vous laissez le paquet sur le seuil, à l'abri sous l'avant-toit, et reprenez votre route sans avoir été payé.",
           "3": "Au plus épais des roseaux, un homme surgit de la brume et vous pousse dans la vase. Il arrache le paquet, puis la bourse pendue à votre ceinture, et disparaît entre les tiges avant que vous n'ayez pu vous relever. Vous retournez annoncer la nouvelle au coursier, qui se prend la tête dans les mains.",
           "4": "Au plus épais des roseaux, un homme surgit de la brume et vous arrache le paquet, puis la bourse pendue à votre ceinture. Vous le prenez en chasse entre les tiges. Pour vous semer, il jette le paquet dans la vase et file avec votre bourse. Vous livrez le paquet tout crotté, mais le destinataire refuse de payer une livraison dans cet état.",
@@ -3535,7 +3535,7 @@
         "outcomes": {
           "0": "Vous laissez vos affaires sur le sable et partez nager dans la mer sombre. En revenant, vous voyez une silhouette s'éloigner de votre sac en courant. Vous la poursuivez, mais elle disparaît entre les dunes. En ouvrant votre sac, vous constatez qu'il manque des pièces.",
           "1": "En marchant dans les rochers, vous tombez sur des dizaines de petits crabes qui courent en tous sens : cette plage en est pleine. Vous les regardez filer sous les pierres à votre approche, puis vous repartez le long de la plage, en quête d'un autre abri.",
-          "2": "Vous n'avez rien mangé de la journée. Vous soulevez une pierre pour chercher des crabes, quand un grand oiseau plonge et attrape le bernard-l'ermite que vous visiez. Surpris, vous reculez, votre pied glisse sur la roche et vous vous tordez la cheville.",
+          "2": "Vous n'avez rien mangé de la journée. Vous soulevez une pierre pour chercher des crabes, quand un grand oiseau plonge et attrape celui que vous visiez. Surpris, vous reculez, votre pied glisse sur la roche et vous vous tordez la cheville.",
           "3": "Vous laissez vos affaires sur le sable et partez nager. En revenant, vous voyez un gamin s'enfuir avec votre sac. Vous le rattrapez avant les rochers, reprenez votre bien et le laissez partir. Il vous faut quelques minutes pour retrouver votre souffle.",
           "4": "Sur la plage, des pêcheurs remontent leurs filets. L'un d'eux vous reconnaît : au port, on lui a dit que les paniers se vidaient sur votre passage. Il rassemble ses paniers et vous demande de rester à distance de sa pêche. Vous faites un détour par les dunes pour éviter une dispute.",
           "5": "Vous laissez vos affaires sur le sable et partez nager. En revenant, vous voyez une silhouette filer avec votre sac. Vous la rattrapez presque, et elle le lâche pour courir plus vite. Il y manque tout de même quelques pièces.",
@@ -6014,7 +6014,7 @@
           "4": "Un voleur plonge la main dans la poche d'une spectatrice et s'enfuit. Vous le rattrapez en quelques pas et lui reprenez la bourse. Soulagée, sa propriétaire vous donne quelques pièces.",
           "5": "Votre chien se faufile entre les passants et aboie près d'un petit garçon coincé contre un mur. Vous sortez l'enfant de la foule et l'aidez à retrouver ses parents avant le passage des gardes.",
           "6": "Vous vous rangez au bord de la voie avec les autres passants. La colonne défile au pas, le carrosse au milieu. Puis la foule se disperse, et vous reprenez votre chemin.",
-          "7": "Vous vous abritez sous un porche. Une roue du carrosse passe dans une flaque et éclabousse le premier rang. Vous reprenez votre route les pieds au sec."
+          "7": "Vous vous abritez sous un porche. Une roue du carrosse passe dans une flaque et éclabousse le premier rang. Vous repartez les pieds au sec."
         }
       },
       "ignore": {

@@ -16,7 +16,8 @@
         "1": {
           "randomItem": {},
           "effect": "occupied",
-          "lostTime": 120
+          "lostTime": 120,
+          "karma": 1
         },
         "2": {
           "karma": 2,
