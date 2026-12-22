@@ -108,11 +108,11 @@ importers:
         specifier: 8.73.0
         version: 8.73.0(eslint@9.39.4)(typescript@5.9.3)
       vite:
-        specifier: 8.2.4
-        version: 8.2.4(@types/node@25.6.0)
+        specifier: 8.2.6
+        version: 8.2.6(@types/node@25.6.0)
       vitest:
         specifier: 4.1.12
-        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(vite@8.2.4(@types/node@25.6.0))
+        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(vite@8.2.6(@types/node@25.6.0))
 
 packages:
 
@@ -1768,8 +1768,8 @@ packages:
     resolution: {integrity: sha512-TQ5pAGhd5whStmqWvYF4OjQROlmv9SMFVt37qoCBdqRffuuklWYQlCNnEs2ZaIBD1kZRNnikiZOS1eqgkar0iw==}
     engines: {node: '>= 0.10'}
 
-  vite@8.2.4:
-    resolution: {integrity: sha512-lfauXnrf2x0p+UoA+wXh0dgFWnUjCyG6Js95KBkgaCwUU9k0DAHI4W6Q0WCx+h+5g+Alce1y4Zi2QjjK0UvGBw==}
+  vite@8.2.6:
+    resolution: {integrity: sha512-+4YoQBpUCk8NeFrUV/sgmJA/5RFoj+IFkDazfvidLg/wrP8h1ujnCfg9+IS8TLPaP4O5BDPJehyi9mDSrrzezQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -2405,13 +2405,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.1
 
-  '@vitest/mocker@4.1.12(vite@8.2.4(@types/node@25.6.0))':
+  '@vitest/mocker@4.1.12(vite@8.2.6(@types/node@25.6.0))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.2.4(@types/node@25.6.0)
+      vite: 8.2.6(@types/node@25.6.0)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -3499,7 +3499,7 @@ snapshots:
 
   validator@13.15.35: {}
 
-  vite@8.2.4(@types/node@25.6.0):
+  vite@8.2.6(@types/node@25.6.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -3510,10 +3510,10 @@ snapshots:
       '@types/node': 25.6.0
       fsevents: 2.3.3
 
-  vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(vite@8.2.4(@types/node@25.6.0)):
+  vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.6.0)(vite@8.2.6(@types/node@25.6.0)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.2.4(@types/node@25.6.0))
+      '@vitest/mocker': 4.1.12(vite@8.2.6(@types/node@25.6.0))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -3530,7 +3530,7 @@ snapshots:
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.1
-      vite: 8.2.4(@types/node@25.6.0)
+      vite: 8.2.6(@types/node@25.6.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@opentelemetry/api': 1.9.0
