@@ -60,13 +60,13 @@
   "petExpedition": {
     "title": "Vertraute Expeditionen",
     "noTalisman_male": [
-      "Sie greifen in Ihre Satteltasche und hoffen, dort die $t(models:talisman.anchor)zu finden, doch Ihre Finger stoßen nur auf Leere. Ohne dieses uralte Artefakt würde Ihr Begleiter den Weg zu Ihnen nicht finden können. Die Alten erzählen, dass es sich irgendwo auf den Straßen des Königreichs befindet... Sie beschließen, die Expedition auf einen günstigeren Zeitpunkt zu verschieben.",
-      "Ohne den $t(models:talisman.anchor)würde Ihr Vertrauter für immer in der Ferne umherirren. Dieses wertvolle Artefakt wartet irgendwo auf den Straßen des Königreichs auf Sie. Sie beschließen, die Expedition auf einen günstigeren Zeitpunkt zu verschieben.",
+      "Sie greifen in Ihre Satteltasche und hoffen, dort den $t(models:talisman.anchor) zu finden, doch Ihre Finger stoßen nur auf Leere. Ohne dieses uralte Artefakt würde Ihr Begleiter den Weg zu Ihnen nicht finden können. Die Alten erzählen, dass es sich irgendwo auf den Straßen des Königreichs befindet... Sie beschließen, die Expedition auf einen günstigeren Zeitpunkt zu verschieben.",
+      "Ohne den $t(models:talisman.anchor) würde Ihr Vertrauter für immer in der Ferne umherirren. Dieses wertvolle Artefakt wartet irgendwo auf den Straßen des Königreichs auf Sie. Sie beschließen, die Expedition auf einen günstigeren Zeitpunkt zu verschieben.",
       "Ihr Begleiter starrt Sie mit erwartungsvollen Augen an und ist bereit, sich auf ein Abenteuer einzulassen. Leider besitzen Sie noch nicht die $t(models:talisman.anchor), ein wertvolles Artefakt, das es dem Vertrauten ermöglicht, seinen Herrn auch in den unwirtlichsten Gegenden zu finden. Sie beschließen, die Expedition auf einen günstigeren Zeitpunkt zu verschieben.",
-      "Legenden berichten von einem magischen Talisman, der von den ersten Trainern geschmiedet wurde und eine unzerstörbare Bindung zwischen einem Vertrauten und seinem Besitzer herstellen kann. Ohne den $t(models:talisman.anchor)wäre es verrückt, Ihren Begleiter auf eine Expedition zu schicken. Sie beschließen, die Expedition auf einen günstigeren Zeitpunkt zu verschieben."
+      "Legenden berichten von einem magischen Talisman, der von den ersten Trainern geschmiedet wurde und eine unzerstörbare Bindung zwischen einem Vertrauten und seinem Besitzer herstellen kann. Ohne den $t(models:talisman.anchor) wäre es verrückt, Ihren Begleiter auf eine Expedition zu schicken. Sie beschließen, die Expedition auf einen günstigeren Zeitpunkt zu verschieben."
     ],
     "noTalisman_female": [
-      "Sie greifen in Ihre Satteltasche und hoffen, dort die $t(models:talisman.anchor)zu finden, doch Ihre Finger stoßen nur auf Leere. Ohne dieses uralte Artefakt würde Ihre Begleiterin den Weg zu Ihnen nicht finden können. Dieses wertvolle Artefakt würde sich irgendwo auf den Straßen des Königreichs befinden. Es scheint ratsam, die Expedition auf einen günstigeren Zeitpunkt zu verschieben.",
+      "Sie greifen in Ihre Satteltasche und hoffen, dort den $t(models:talisman.anchor) zu finden, doch Ihre Finger stoßen nur auf Leere. Ohne dieses uralte Artefakt würde Ihre Begleiterin den Weg zu Ihnen nicht finden können. Dieses wertvolle Artefakt würde sich irgendwo auf den Straßen des Königreichs befinden. Es scheint ratsam, die Expedition auf einen günstigeren Zeitpunkt zu verschieben.",
       "Ihre Tasche enthält nicht die $t(models:talisman.anchor). Ohne dieses Artefakt würde Ihr Vertrauter für immer in den fernen Ländern umherirren. Das Artefakt würde sich irgendwo auf den Straßen des Königreichs befinden. Es empfiehlt sich, die Expedition zu verschieben.",
       "Ihr Vertrauter starrt Sie mit erwartungsvollen Augen an und ist bereit, sich auf ein Abenteuer einzulassen. Leider befindet sich die $t(models:talisman.anchor) nicht in Ihren Sachen. Ohne dieses wertvolle Artefakt, das es den Vertrauten ermöglicht, ihre Herren auch in den unwirtlichsten Ländern zu finden, muss die Expedition warten.",
       "Der $t(models:talisman.anchor), ein legendäres Artefakt, das eine unzerstörbare Bindung zwischen einem Vertrauten und seinem Meister herstellen kann, ist in Ihrer Ausrüstung nicht zu finden. Ihre Begleiterin ohne ihn auf eine Expedition zu schicken, wäre reiner Wahnsinn. Die Expedition wird verschoben."
@@ -138,7 +138,7 @@
       "intro": "{{petDisplay}} durchstreift derzeit ferne und geheimnisvolle Länder!",
       "destination": "{emote:expedition.map} **Ziel:** **{{location}}**",
       "risk": "{{riskEmoji}} **Gefährlichkeit:** {{risk}}",
-      "returnTime": "{emote:clocks.1} ** Geplante Rückkehr:** {{returnTime}}",
+      "returnTime": "{emote:clocks.1} **Geplante Rückkehr:** {{returnTime}}",
       "warning_male": "{emote:collectors.warning} *Wenn Sie Ihren Vertrauten vorzeitig zurückrufen, bricht das Vertrauensverhältnis. Er wird ohne Beute und mit geschundenem Herzen zurückkehren...*.",
       "warning_female": "{emote:collectors.warning} *Die Vertraute vorzeitig zu rufen, wird das Vertrauensverhältnis zerstören. Sie wird ohne Beute und mit geschundenem Herzen zurückkehren...*."
     },
@@ -146,7 +146,7 @@
     "inProgressFoodInfo_other": "\n{emote:expedition.food} **Vorräte mitgenommen:** {{count, number}} Rationen",
     "recallButton": "Rückruf",
     "closeButton": "Die Erkundung fortsetzen",
-    "chooseExpeditionTitle": "{{pseudo}}Neue Sendungen verfügbar",
+    "chooseExpeditionTitle": "{{pseudo}}, Neue Sendungen verfügbar",
     "chooseExpedition": "Das „ $t(models:talisman.anchor) “ vibriert sanft in deiner Tasche. Dir kommen mehrere Reiseziele in den Sinn, die durch die Magie des Artefakts offenbart werden. „ {{petDisplay}} “ trippelt vor Ungeduld und ist bereit, eines dieser Gebiete zu erkunden:",
     "selectPlaceholder": "Wählen Sie ein Ziel aus...",
     "distantExpeditionPrefix": "Fernexpedition: {{location}}",
@@ -167,7 +167,7 @@
     "noGuildProvisionsInfo": "{emote:collectors.warning} **Sie haben keine Gilde, die Verpflegung zubereitet.**",
     "petImpatience_male": "*{{petDisplay}} stampft mit wedelndem Schwanz vor Ungeduld, bereit, sich ins Abenteuer zu stürzen!*",
     "petImpatience_female": "*{{petDisplay}} stampft ungeduldig mit wedelndem Schwanz auf, bereit, sich ins Abenteuer zu stürzen!*",
-    "startedTitle": "{{pseudo}}Expedition gestartet!",
+    "startedTitle": "{{pseudo}}, Expedition gestartet!",
     "expeditionStarted_male": "Mit einem enthusiastischen Sprung rennt {{petDisplay}} auf **{{location}}** zu! Sie sehen ihm nach, wie er mit hoffnungsvollem Herzen am Horizont verschwindet.\n\n{emote:clocks.1} Geplante Rückkehr: {{returnTime}}",
     "expeditionStarted_female": "Mit einem enthusiastischen Sprung rennt {{petDisplay}} auf **{{location}}** zu! Sie sehen ihr nach, wie sie mit hoffnungsvollem Herzen am Horizont verschwindet.\n\n{emote:clocks.1} Geplante Rückkehr: {{returnTime}}",
     "foodConsumed_one": "\n{emote:expedition.food} Mitgenommener Proviant : **{{count, number}}** Ration",
@@ -187,10 +187,10 @@
       "verySlow_male": "\n\n{emote:expedition.slow} *Ihr Begleiter bewegt sich verwirrend langsam und bleibt häufig stehen, um die Umgebung zu beschnuppern. Die Expedition wird viel länger dauern als erwartet...*.",
       "verySlow_female": "\n\n{emote:expedition.slow} *Ihre Begleiterin bewegt sich verblüffend langsam und bleibt häufig stehen, um die Umgebung zu beschnuppern. Die Expedition wird viel länger dauern als erwartet...*."
     },
-    "freeCancelledTitle": "{{pseudo}}Abgesagte Abreise",
+    "freeCancelledTitle": "{{pseudo}}, Abgesagte Abreise",
     "freeCancelled_male": "{{petDisplay}} legt den Kopf schief, etwas enttäuscht, aber verständnisvoll. Schließlich ist es ja nur eine Verschiebung! Fröhlich trottet es auf dich zu, bereit, jederzeit wieder zu gehen.\n\n{emote:collectors.warning} *Warnung: Weitere Absagen in dieser Woche führen dazu, dass dein Begleiter Zuneigungspunkte verliert.*",
     "freeCancelled_female": "{{petDisplay}} legt den Kopf schief, etwas enttäuscht, aber verständnisvoll. Schließlich ist es ja nur eine Verschiebung! Fröhlich trottet sie auf dich zu, bereit, jederzeit wieder zu gehen.\n\n{emote:collectors.warning} *Warnung: Weitere Absagen in dieser Woche führen dazu, dass dein Begleiter Zuneigungspunkte verliert.*",
-    "cancelledTitle": "{{pseudo}}Abgesagte Abreise",
+    "cancelledTitle": "{{pseudo}}, Abgesagte Abreise",
     "cancelled_male": "Als er Ihr Zögern sieht, senkt {{petDisplay}} enttäuscht den Kopf. Er dachte, er würde ein Abenteuer erleben... Sie spüren, dass das Vertrauen zwischen Ihnen leicht schwindet. Ihr Begleiter wirft Ihnen einen verletzten Blick zu, bevor er sich mit gesenktem Schwanz entfernt.",
     "cancelled_female": "Als sie ihr Zögern sieht, senkt {{petDisplay}} enttäuscht den Kopf. Sie dachte, sie würde ein Abenteuer erleben... Sie spüren, dass das Vertrauen zwischen Ihnen leicht schwindet. Ihre Begleiterin wirft Ihnen einen verletzten Blick zu, bevor sie sich mit gesenktem Schwanz entfernt.",
     "recalledTitle": "{{pseudo}}, umgangssprachlich erinnert",
@@ -207,7 +207,7 @@
       "impatience_female": "*Ihre Begleiterin stampft ungeduldig auf, weil sie es eilig hat, Ihnen zu zeigen, was sie mitgebracht hat!*"
     },
     "claimButton": "Entdecke die Beute",
-    "successTitle": "{{pseudo}}Die triumphale Rückkehr!",
+    "successTitle": "{{pseudo}}, Die triumphale Rückkehr!",
     "success_male": [
       "An der Wegbiegung taucht eine vertraute Gestalt auf! {{petDisplay}} kommt von seiner Expedition zurück: **{{location}}**, mit stolzem Gang und mit Schätzen beladenen Pfoten!",
       "Eine Staubwolke kündigt die Rückkehr von {{petDisplay}} an! Ihr tapferer Gefährte setzt nach seiner Reise zu **{{location}}** einen zufriedenen Gesichtsausdruck auf.",
@@ -218,7 +218,7 @@
       "Eine Staubwolke kündigt die Rückkehr von {{petDisplay}} an! Ihre tapfere Begleiterin setzt nach ihrer Reise zu **{{location}}** einen zufriedenen Gesichtsausdruck auf.",
       "{{petDisplay}} tauchte aus dem Gebüsch auf, mit verfilztem Fell, aber vor Stolz leuchtenden Augen! Die Expedition zu **{{location}}** war ein voller Erfolg!"
     ],
-    "partialSuccessTitle": "{{pseudo}}Ein gemischtes Feedback",
+    "partialSuccessTitle": "{{pseudo}}, Ein gemischtes Feedback",
     "partialSuccess_male": [
       "{{petDisplay}} kehrt leicht humpelnd von seiner Expedition nach **{{location}}** zurück. Es war ein hartes Abenteuer, aber Ihr mutiger Begleiter bringt dennoch einige Fundstücke mit nach Hause.",
       "Mit angelegten Ohren taucht {{petDisplay}} schließlich wieder auf. Die Expedition nach **{{location}}** ist nicht wie geplant verlaufen, aber Ihr Vertrauter ist nicht mit leeren Pfoten zurückgekehrt.",
@@ -229,7 +229,7 @@
       "Mit angelegten Ohren taucht {{petDisplay}} schließlich wieder auf. Die Expedition nach **{{location}}** ist nicht wie geplant verlaufen, aber Ihr Vertrauter ist nicht mit leeren Pfoten zurückgekehrt.",
       "Etwas zerzaust und mit Kratzern übersät kehrt {{petDisplay}} von ihrer Reise nach **{{location}}** zurück. Trotz der Schwierigkeiten, auf die sie gestoßen ist, ist es ihr gelungen, einige Schätze zu bergen."
     ],
-    "failureTitle": "{{pseudo}}Eine gescheiterte Expedition",
+    "failureTitle": "{{pseudo}}, Eine gescheiterte Expedition",
     "totalFailure_male": [
       "{{petDisplay}} kehrt von **{{location}}** mit eingezogenem Schwanz und flüchtigem Blick zurück. Das Abenteuer war zu gefährlich, und Ihr Begleiter kehrt mit leeren Händen und schwerem Herzen zurück, weil er versagt hat.",
       "Nach langer Abwesenheit taucht {{petDisplay}} endlich wieder auf, erschöpft und reumütig. Die Gefahren von **{{location}}** haben seine Suche beendet. Er schmiegt sich an Sie und bettelt um Trost.",
@@ -406,7 +406,7 @@
     "title": "{{pseudo}}... bestätigen Sie Ihre Wahl?",
     "confirmDesc": "{emote:collectors.question} {{elderPseudo}} wird der Älteste der Gilde `{{guildName}}` werden.",
     "successElderAddTitle": "{{elderPseudo}} ist der neue Älteste der Gilde {{guildName}} !",
-    "acceptedDesc": "Der Älteste dient dazu, den Anführer bei der Verwaltung der Gilde zu unterstützen. Wählen Sie ihn daher mit Bedacht aus! Aber seien Sie beruhigt: Wenn Sie mit Ihrem Ältesten nicht zufrieden sind, können Sie ihn mit dem Befehl {command:guildelder}ersetzen, oder wenn Sie eine diktatorische Ader haben, können Sie ihn mit {command:guildelderremove}endgültig entfernen.",
+    "acceptedDesc": "Der Älteste dient dazu, den Anführer bei der Verwaltung der Gilde zu unterstützen. Wählen Sie ihn daher mit Bedacht aus! Aber seien Sie beruhigt: Wenn Sie mit Ihrem Ältesten nicht zufrieden sind, können Sie ihn mit dem Befehl {command:guildelder} ersetzen, oder wenn Sie eine diktatorische Ader haben, können Sie ihn mit {command:guildelderremove} endgültig entfernen.",
     "canceledDesc": "Der Spieler wurde nicht als Ältester befördert.",
     "canceledTitle": "Stornierung berücksichtigt."
   },
@@ -607,7 +607,7 @@
         "description": "Ändern Sie den Spitznamen Ihres Vertrauten. Wenn kein Name angegeben wird, wird der aktuelle Name gelöscht."
       },
       "PET_SELL": {
-        "description": "Verkauft einen Begleiter. Die folgenden Bedingungen gelten: \n -Der Verkaufspreis muss höher sein als `{{petSellMinPrice}}{emote:unitValues.money}` und kleiner als '{{petSellMaxPrice}}{emote:unitValues.money}`. \n-Der Verkäufer wird bei der Transaktion kein Geld verdienen, sondern von der Gilde-Erfahrung. \n-Der Verkäufer und der Käufer können nicht zu derselben Gilde gehören."
+        "description": "Verkauft einen Begleiter. Die folgenden Bedingungen gelten: \n -Der Verkaufspreis muss höher sein als `{{petSellMinPrice}}{emote:unitValues.money}` und kleiner als `{{petSellMaxPrice}}{emote:unitValues.money}`. \n-Der Verkäufer wird bei der Transaktion kein Geld verdienen, sondern Gildenerfahrung. \n-Der Verkäufer und der Käufer können nicht zu derselben Gilde gehören."
       },
       "PET_TRANSFER": {
         "description": "Ermöglicht es Ihnen, einen Begleiter von oder zur Gilde zu transferieren. Sie haben die Wahl, den Begleiter, der Sie begleitet, in der Hütte abzugeben, ihn mit einem anderen zu tauschen oder einen Begleiter aus der Hütte zu entfernen."
@@ -649,7 +649,7 @@
     "dmNoticeTitle": "{emote:other.incoming} Crownicles spielen",
     "dmNoticeValue": "Crownicles wird ausschließlich auf Discord-Servern gespielt. Um die oben genannten Befehle zu verwenden, tretet einem Server bei, auf dem der Bot vorhanden ist, oder dem offiziellen Server des Spiels: {{inviteLink}}",
     "guildCommands": ":stadium: Gilde:",
-    "helpEmbedDescription": ":arrow_forward: Wenn Sie weitere Informationen zu einem bestimmten Befehl wünschen, klicken Sie hier: {{helpCommandMention}}, und geben Sie den Befehl an, mit dem Sie ein Problem mit dem Parameter haben. :wink:",
+    "helpEmbedDescription": "{emote:missions.book} **Neu bei Crownicles?** Der [Leitfaden für Spieler]({{guideUrl}}) erklärt das Spiel Schritt für Schritt.\n\n{emote:messages.item} Wenn Sie weitere Informationen zu einem bestimmten Befehl wünschen, klicken Sie hier: {command:help}, und geben Sie den Befehl, mit dem Sie ein Problem haben, als Parameter an. {emote:other.wink}",
     "helpEmbedTitle": "{{pseudo}}, hier ist die Liste der verfügbaren Befehle:",
     "missionCommands": "{emote:missions.sideMission} Mission :",
     "petCommands": ":dog: Tiere:",
@@ -671,7 +671,7 @@
     "firstDose": "Zu jedem neuen Heilmittelrezept erhältst du eine erste Dosis gratis. Ist dein Beutel voll, kannst du sie mit {command:drink} abholen, sobald Platz frei ist.",
     "armors_one": "Armierung/Bouclier ({{count}}/{{max}}):",
     "armors_other": "Armierungen/Boucliers ({{count}}/{{max}}):",
-    "emptySlot": ":black_large_square: ** Leere Position * *",
+    "emptySlot": "{emote:inventory.empty} **Leerer Platz**",
     "noSlot": ":x: Es sind keine Positionen verfügbar. Kaufen Sie mehr in den Laden!",
     "objects_one": "Betreff ({{count}}/{{max}}):",
     "objects_other": "Objekte ({{count}}/{{max}}):",
@@ -708,12 +708,12 @@
       "veilTalisman": "$t(models:talisman.veil) - Ihr Leiden zählt nicht mehr, wenn ein Spieler Sie angreift"
     },
     "talismanNotOwned": "{emote:inventory.empty} **Kein Artefakt**",
-    "randomItemTitle": "{{pseudo}}Sie haben etwas gefunden!",
+    "randomItemTitle": "{{pseudo}}, Sie haben etwas gefunden!",
     "randomItemAcceptTitle": "Sie haben bereits eine Ausrüstung, möchten Sie diese verkaufen?",
     "randomItemAcceptTitlePotion": "Sie haben bereits einen Trank. Möchten Sie Ihren aktuellen Trank durch den gefundenen Trank ersetzen?",
     "randomItemFooterPotion": "{emote:collectors.accept} Aktuellen Trank ersetzen · {emote:items.drinkPotion} Neuen Trank trinken · {emote:collectors.refuse} Neuen Trank wegwerfen",
     "randomItemFooterPotionChoice": "Wähle die Nummer des zu ersetzenden Tranks · {emote:items.drinkPotion} Neuen Trank trinken · {emote:collectors.refuse} Neuen Trank wegwerfen",
-    "acceptedTitle": "{{pseudo}}Sie haben eine Ausrüstung erhalten!",
+    "acceptedTitle": "{{pseudo}}, Sie haben eine Ausrüstung erhalten!",
     "chooseItemToReplaceTitle": "Wählen Sie ein zu ersetzendes Objekt"
   },
   "invite": {
@@ -743,7 +743,7 @@
   "ping": {
     "discord": {
       "create": "{emote:commands.ping} Pong",
-      "edit": "{emote:commands.ping} Pong\n\n** Latenz insgesamt: ** {{totalLatency}} ms\n** Latenz Discord: ** {{discordApiLatency}} ms\n** Shard-Nummer: ** {{shardId}}\n** Anzahl der shards: ** {{totalShards}} (+ main shard)"
+      "edit": "{emote:commands.ping} Pong\n\n**Latenz insgesamt:** {{totalLatency}} ms\n**Latenz Discord:** {{discordApiLatency}} ms\n**Shard-Nummer:** {{shardId}}\n**Anzahl der shards:** {{totalShards}} (+ main shard)"
     }
   },
   "profile": {
@@ -844,7 +844,7 @@
     },
     "timeLeft": {
       "fieldName": "Restdauer:",
-      "fieldValue": "{emote:effects.{{effectId}} {{timeLeft}}"
+      "fieldValue": "{emote:effects.{{effectId}}} {{timeLeft}}"
     },
     "title": "{{pseudo}} | Stufe {{level, number}}"
   },
@@ -897,29 +897,29 @@
     "destinationTitle": "{{pseudo}}, Reiseziel",
     "doChoice": "{{emoji}} {{choiceText}}\n",
     "doEvent": "{emote:commands.report} **Tagebuch von {{pseudo}} :** {{event}}\n*- Verwenden Sie die Schaltflächen, um eine Aktion auszuführen. {emote:collectors.warning} Nicht zu antworten wird als eigene Wahl betrachtet.*",
-    "doPossibility": ":newspaper: ** Protokoll von {{pseudo}} {{result}}** | {{emoji}}{{event}} {{alte}}",
+    "doPossibility": "{emote:commands.report} **Journal von {{pseudo}} {{result}}** | {{emoji}} {{event}} {{alte}}",
     "encounterMonster": [
       "Sie kommen zu Ihrem Ziel, wenn Sie plötzlich hören, dass Sie ein Geräusch hinter Ihnen hören. Ein Monster greift Sie an!"
     ],
     "encounterMonsterStats": "> **{{emoji}} {{monsterName}} ** | ** Level {{level, number}}**\n> {{description}}\n\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}}",
     "endPoint": "Einreise:",
-    "energy": "** | :zap: Energie-Gewinner: **{{energy, number}}",
+    "energy": "** | {emote:unitValues.energy} Gewonnene Energie: **{{energy, number}}",
     "experience": "** | {emote:unitValues.xp} Verdiente Erfahrung : **{{experience, number}}",
     "gems": "** | :gem: Geme-Gewinner: **{{gems, number}}",
-    "health": "** | :heart: Verlorene Vie: **{{health, number}}",
-    "healthLoose": "** | :broken_heart: Verlorene Vie: **{{health, number}}",
+    "health": "** | {emote:unitValues.health} Gewonnenes Leben: **{{health, number}}",
+    "healthLoose": "** | {emote:unitValues.lostHealth} Verlorenes Leben: **{{health, number}}",
     "journal": "Protokoll von {{pseudo}}",
     "money": "** | {emote:unitValues.money} Verdientes Geld : **{{money, number}}",
     "moneyLoose": "** | :money_with_wings: Argent verloren: **{{money, number}}",
     "tokens": "** | {emote:unitValues.token} Gewonnene Token: **{{tokens, number}}",
-    "rewardEmbedTitle": "{{pseudo}}Kampfbelohnungen",
+    "rewardEmbedTitle": "{{pseudo}}, Kampfbelohnungen",
     "monsterRewardGuildXp": "{emote:unitValues.xp} Verdiente Gildenerfahrung : **{{guildXp, number}}**",
     "monsterRewardsDescription": "{emote:unitValues.money} Silber gewonnen : **{{money, number}}**\n:star: XP verdient: **{{experience, number}}**",
     "monsterRewardsGuildPoints": "{emote:unitValues.guildPoint} Gildenpunkte verdient: **{{guildPoints, number}}**. Die Gildenkasse erhöht sich um denselben Betrag.",
     "monsterRewardsTitle": "{{pseudo}}, Kampfbelohnungen",
     "newBigEvent": ":flag_fr: Sie kamen zu **{{destination}}**!",
-    "noFight": ":newspaper: ** Journal von {{pseudo}} : ** {{waitABitReaction}} | Sie verlassen sich schnell und finden Sie ein kleines Versteck! Das Monster wartet geduldig auf Sie.",
-    "points": ": ** :medal: Gewinner: **{{score, number}}",
+    "noFight": "{emote:commands.report} **Journal von {{pseudo}}:** {emote:pveFights.waitABit} | Sie fliehen schnell und finden ein kleines Versteck! Das Monster wartet draußen geduldig auf Sie...",
+    "points": ":** {emote:unitValues.score} Gewonnene Punkte: **{{score, number}}",
     "pveEvent": "{emote:commands.report} **Tagebuch von {{pseudo}} :** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Kampf beginnen\n{emote:pveFights.waitABit} Warte kurz, bevor du den Kampf beginnst\n\n*- Benutze die Tasten, um eine Aktion auszuführen*.",
     "pveFightRefused": "{emote:commands.report} **Tagebuch von {{pseudo}} :** {emote:pveFights.waitABit} | $t(commands:report.pveFightRefusedStory)",
     "pveFightRefusedStory": "Sie beschließen, sich vorerst nicht auf einen Kampf einzulassen, und suchen in einem Versteck in der Nähe Zuflucht. Letztendlich werden Sie sich der Bestie stellen müssen, denn einen anderen Ausweg finden Sie nicht.",
@@ -989,10 +989,10 @@
         "backToCity": "Zurück zu den Diensten"
       },
       "confirmation": {
-        "title": "{{pseudo}}Bestätigung",
+        "title": "{{pseudo}}, Bestätigung",
         "cancel": "Abbrechen"
       },
-      "stayTitle": "{{pseudo}}Sie befinden sich in der Stadt",
+      "stayTitle": "{{pseudo}}, Sie befinden sich in der Stadt",
       "stayDescription": "Verwenden Sie den Befehl {command:report}, um die in der Stadt verfügbaren Dienste zu nutzen oder Ihr Abenteuer fortzusetzen.",
       "stayInCityChoice": "{emote:mapTypes.ci} In die Stadt hineinfahren",
       "shopLine": "{{emote}} **{{label}}** · {{description}}",
@@ -1123,12 +1123,12 @@
           "imperialSuite": "{emote:city.inn} Die kaiserlichen Gemächer sind mit Edelsteinen verziert und verfügen sogar über ein kleines, duftendes Bad. Jedes Detail strahlt absolute Opulenz aus.",
           "commonRoom": "{emote:city.inn} Sie beziehen einen Schlafsaal, den Sie sich mit anderen Reisenden teilen. Die Betten stehen dicht an dicht, aber wenigstens sind die Laken sauber. Das Geräusch des Schnarchens wiegt dich in den Schlaf."
         },
-        "roomTitle": "{{pseudo}}Sie mieten ein Zimmer!",
+        "roomTitle": "{{pseudo}}, Sie mieten ein Zimmer!",
         "roomEndStory": "{emote:city.innSleep} Sie schlafen ein und erholen sich **{{health}}** {emote:unitValues.health}. Sie haben **{{price}}** {emote:unitValues.lostMoney} für die Nacht ausgegeben.",
         "roomDescription": "Leben + {{health}} {emote:unitValues.health} | Preis: {{price}} {emote:unitValues.money}",
         "mealDescription": "Energie + {{energy}} {emote:unitValues.energy} | Preis: {{price}} {emote:unitValues.money}",
-        "embedTitle": "{{pseudo}}Sie sind im Gasthaus!",
-        "eatMealTitle": "{{pseudo}}Sie essen im Gasthaus!",
+        "embedTitle": "{{pseudo}}, Sie sind im Gasthaus!",
+        "eatMealTitle": "{{pseudo}}, Sie essen im Gasthaus!",
         "eatMealDescription": "{emote:city.inn} Sie essen das Gericht, das Ihnen serviert wurde, mit Appetit! Das macht Sie **{{energy}}** {emote:unitValues.energy}. Sie vergessen nicht, die Rechnung von **{{price}}** {emote:unitValues.lostMoney} zu bezahlen.",
         "eatMealCooldown": "Sie verdauen noch die letzte Mahlzeit, die Sie im Gasthaus zu sich genommen haben, und sind im Moment nicht wirklich hungrig. Sie können wieder essen <t:{{nextAvailableAt}}:R>.",
         "roomCatchUpDescription": "Schlaf: {{time}}, keine sofortige Heilung | Preis: {{price}} {emote:unitValues.money}",
@@ -1138,7 +1138,7 @@
         }
       },
       "enchanter": {
-        "title": "{{pseudo}}Sie treffen den Zauberer",
+        "title": "{{pseudo}}, Sie treffen den Zauberer",
         "emptyInventoryStory": "{emote:city.services.enchanter} Ihr begegnet einem wandernden Verzauberer, der sich als Mernil vorstellt. Mit hochmütiger Miene erklärt er dir, dass er der einzige und beste Verzauberer in der ganzen Gegend ist und dass er deine Ausrüstung mithilfe der Magie der Verzauberungen verbessern kann. Leider scheint es, als hättest du ihm im Moment keine Ausrüstung vorzuweisen, also beschließt du, zu gehen und später wiederzukommen.",
         "runeForWeaponOnlyArmorAvailableStory_one": "{emote:city.services.enchanter} Ihr begegnet einem wandernden Verzauberer, der sich als Mernil vorstellt. Mit hochmütiger Miene erklärt er euch, dass er der einzige und beste Verzauberer in der ganzen Gegend sei. Heute funktioniert sein Zauber {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** nur bei Waffen. Da Sie ihm nur eine bereits verzauberte Waffe oder Rüstungsteile vorlegen können, mustert er Sie verächtlich und seufzt, dass Sie seine Zeit verschwenden. Komm lieber an einem anderen Tag wieder oder mit einer unberührten Klinge, die es wert ist, verzaubert zu werden.",
         "runeForWeaponOnlyArmorAvailableStory_other": "{emote:city.services.enchanter} Ihr begegnet einem wandernden Verzauberer, der sich als Mernil vorstellt. Mit hochmütiger Miene erklärt er euch, dass er der einzige und beste Verzauberer in allen Landen sei. Heute funktioniert sein Zauber {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** nur auf Waffen. Da ihr ihm jedoch nur bereits verzauberte Waffen oder Rüstungsteile vorlegen könnt, mustert er euch verächtlich und seufzt, dass ihr seine Zeit verschwendet. Kommt lieber an einem anderen Tag wieder oder bringt eine unzauberte Klinge mit, die es wert ist, verzaubert zu werden.",
@@ -1148,7 +1148,7 @@
         "story": "{emote:city.services.enchanter} Ihr begegnet einem wandernden Verzauberer, der sich als Mernil vorstellt. Mit hochmütiger Miene erklärt er dir, dass er der einzige und beste Verzauberer in der ganzen Gegend sei und dass er deine Ausrüstung mithilfe der Magie der Verzauberungen verbessern könne.",
         "tomorrowStory": "Ihr nehmt euch die Zeit, über seinen Vorschlag nachzudenken. Bevor ihr aufbrecht, verrät euch Mernil die nächste Etappe seiner Reise: **{{nextCity}}**, wo er den Zauber {emote:enchantmentTypes.{{nextEnchantmentType}}} **$t(items:enchantments.{{nextEnchantmentId}})** anbieten wird. Ihr solltet euch unbedingt zu ihm gesellen, bevor er wieder aufbricht.",
         "tomorrowSameCityStory": "Sie nehmen sich Zeit, über seinen Vorschlag nachzudenken. Mernil kündigt an, dass er seinen Aufenthalt verlängert: **{{nextCity}}** wird ihn auch morgen wieder mit der Verzauberung {emote:enchantmentTypes.{{nextEnchantmentType}}} **$t(items:enchantments.{{nextEnchantmentId}})** willkommen heißen. Nutzen Sie die Gelegenheit, um Ihre Ausrüstung vorzubereiten, bevor er sich wieder auf den Weg macht.",
-        "enchantmentNoReduction": "Tatsächlich kann er Ihnen den Zauber {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** für **{{price}} ** auferlegen.",
+        "enchantmentNoReduction": "Tatsächlich kann er Ihnen den Zauber {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** für **{{price}}** auferlegen.",
         "enchantmentWithReduction": "Tatsächlich kann er euch den Zauber {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** für **{{price}}** auferlegen. Er fügt hinzu, dass er euch einen Rabatt gewährt hat, da er Menschen schätzt, die sich für Magie interessieren!",
         "descriptions": {
           "pvpAttack": "Mernil stellt euch diesen Zauber als entscheidenden Vorteil vor: Er erhöht direkt den Schaden, der anderen Abenteurern zugefügt wird, ohne die Werte der Waffe zu verändern.",
@@ -1173,7 +1173,7 @@
         "backToEnchanter": "Zurück nach Mernil",
         "confirmDescription": "{emote:collectors.warning} Diese Validierung wendet die Verzauberung {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** auf die folgende Ausrüstung:\n{{item}}\n\nKosten: **{{price}}**.\n{{balance}}",
         "acceptStory": "Er nimmt sofort eure Ausrüstung entgegen und flüstert ein paar Zaubersprüche, während er einen verzauberten Kristall darüber schwingt… Nach wenigen Augenblicken gibt er euch den Gegenstand zurück und sagt, dass es erledigt ist! Eure Ausrüstung ist nun mit {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** verzaubert. Nutzt sie gut!",
-        "acceptTitle": "{{pseudo}}Der Zauber ist gelungen!",
+        "acceptTitle": "{{pseudo}}, Der Zauber ist gelungen!",
         "priceMoneyOnly": "{{money}} {emote:unitValues.money}",
         "priceMoneyAndGems": "{{money}} {emote:unitValues.money} und {{gems}} {emote:unitValues.gem}",
         "balanceMoneyOnly": "Sie besitzen derzeit **{{money}}** {emote:unitValues.money}.",
@@ -1188,7 +1188,7 @@
         "menuLabel": "Zum Schmied gehen",
         "menuDescription": "Ausrüstung verbessern oder eine Verzauberung übertragen.",
         "placeholder": "Wählen Sie einen Dienst",
-        "title": "{{pseudo}}Sie treffen den Schmied",
+        "title": "{{pseudo}}, Sie treffen den Schmied",
         "upgradeLabel": "Ausrüstung verbessern",
         "upgradeDescription": "Verbessern Sie Ihre Waffen und Rüstungen gegen Geld und Materialien.",
         "enchantmentTransferLabel": "Eine Verzauberung übertragen",
@@ -1201,7 +1201,7 @@
         "itemUpgradePreview": "Level {{currentLevel}} -> Level {{nextLevel}} | {{cost, number}}{emote:unitValues.money}",
         "backToBlacksmith": "Zurück zum Schmied",
         "backToBlacksmithDescription": "Kehren Sie zum Hauptmenü der Schmiede zurück.",
-        "upgradeTitle": "{{pseudo}}Verbesserung der Ausrüstung",
+        "upgradeTitle": "{{pseudo}}, Verbesserung der Ausrüstung",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Der Schmied greift nach seinen Werkzeugen und wartet darauf, dass Sie auf die Ausrüstung zeigen, die er bearbeiten soll.\n\n{emote:unitValues.money} Sie haben **{{money, number}}** {emote:unitValues.money}",
         "upgradeItemDetailsBase": "{{itemDisplay}}\n\n**Verbesserung:** Stufe {{currentLevel}} -> Stufe {{nextLevel}}\n**Kosten der Verbesserung:** {{upgradeCost, number}} {emote:unitValues.money}\n\n**Erforderliche Materialien:**\n{{materials}}",
         "missingMaterialsOffer": "Ihnen fehlen einige Materialien. Der Schmied kann sie Ihnen für **{{missingMaterialsCost, number}}** {emote:unitValues.money} zusätzlich beschaffen.",
@@ -1219,7 +1219,7 @@
         "upgradeSuccessWithBuy": "{emote:city.blacksmith.upgrade} Der Schmied versorgt Sie mit den fehlenden Materialien und macht sich sofort an die Arbeit. Die Funken fliegen, während er Ihre Ausrüstung verstärkt, die nun auf Stufe {{newLevel}} ist.",
         "enchantmentTransferSuccess": "{emote:city.blacksmith.enchantmentTransfer} Der Schmied schiebt seine silbernen Zangen unter die Verzauberungsrunen {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** und löst sie eine nach der anderen. Der Transferkristall leuchtet kurz auf, dann versiegeln ein paar Hammerschläge die Runen auf eurem anderen Ausrüstungsgegenstand. Die Verzauberung hat ihren neuen Träger gefunden, ohne etwas von ihrem Glanz zu verlieren, und die alte Ausrüstung wird wieder gewöhnlich.\n\n{emote:unitValues.money} Kosten für die Übertragung: **{{cost, number}}** {emote:unitValues.money}",
         "notEnoughMoney": "{emote:messages.refuse} Der Schmied schüttelt den Kopf, während er Ihre Münzen zählt. Ihnen fehlt **{{missingMoney, number}}** {emote:unitValues.money}, um seine Dienste zu bezahlen.",
-        "missingMaterialsTitle": "{{pseudo}}Unzureichende Materialien!",
+        "missingMaterialsTitle": "{{pseudo}}, Unzureichende Materialien!",
         "missingMaterialsDescription": "Sie haben die für diese Verbesserung benötigten Materialien nicht beim Schmied. Sammle sie auf deinen Abenteuern oder kaufe sie direkt beim Schmied."
       },
       "scrapDealer": {
@@ -1240,7 +1240,7 @@
         "menuLabel": "Den königlichen Schmied treffen",
         "menuDescription": "Ausrüstung der Stufe 5 schmieden.",
         "enterButton": "Sich dem königlichen Schmied nähern",
-        "title": "{{pseudo}}und dem königlichen Schmied gegenüber",
+        "title": "{{pseudo}}, und dem königlichen Schmied gegenüber",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Der königliche Schmied wirft dir kaum einen Blick zu, schätzt dein Aussehen auf Stufe {{playerLevel}} ein und kehrt dann zu seiner Arbeit zurück. Seine Kunst ist ausschließlich Abenteurern vorbehalten, die **Stufe 100** erreicht haben: Kommt wieder, wenn ihr seiner Schmiede würdig seid.",
         "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} Der königliche Schmied wirft einen Blick auf Ihre Ausrüstung: Im Moment gibt es für ihn daran nichts zu tun. Dann bemerkt er Branns Kristalle in Ihrer Hand und winkt Sie heran.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Der königliche Schmied wägt eure Ausrüstung ab, zieht eine Augenbraue hoch und legt sie wieder hin. Solange ihr ihm kein Teil bringt, das bereits **Stufe 4** erreicht hat, kann er nichts für euch tun: Kommt wieder, nachdem ihr ein Ausrüstungsteil auf sein klassisches Maximum verbessert habt.",
@@ -1252,7 +1252,7 @@
         "veilSettingDescription": "Der königliche Schmied erkennt Branns Arbeit. Er ist bereit, die Kristalle für **{{price, number}}** {emote:unitValues.money} zu fassen. Sie haben **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Fassen lassen",
         "veilSettingSuccess": "{emote:expedition.veilTalisman} Der königliche Schmied fasst die Kristalle einen nach dem anderen an einer Silberkette und gibt sie Ihnen. Sie zahlen **{{price, number}}** {emote:unitValues.money}. Nun müssen Sie sie nur noch Brann bringen.",
-        "upgradeTitle": "{{pseudo}}Die Werkstatt des königlichen Schmieds",
+        "upgradeTitle": "{{pseudo}}, Die Werkstatt des königlichen Schmieds",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Der königliche Schmied fordert Sie auf, die Ausrüstung zu bestimmen, die Sie auf Stufe 5 tragen sollen.\n\n{emote:unitValues.money} Sie haben **{{money, number}}** {emote:unitValues.money} - {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "Stufe {{currentLevel}} -> Stufe 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
         "upgradeItemDetailsBase": "{{itemDisplay}}\n\n**Verbesserung:** Stufe {{currentLevel}} -> Stufe 5\n**Kosten für die Verbesserung:** {{upgradeCost, number}} {emote:unitValues.money} + {{gemCost, number}} {emote:unitValues.gem}\n\n**Erforderliche Materialien:**\n{{materials}}",
@@ -1317,9 +1317,9 @@
         "goToOwnedHomeDescription": "Zurück ins eigene Haus auf Stufe {{level}}.",
         "goToOwnedApartment": "Besuchen Sie Ihre Unterkunft",
         "goToOwnedApartmentDescription": "Den Komfort des eigenen Hauses auch hier genießen.",
-        "homeTitle": "{{pseudo}}Willkommen zu Hause!",
+        "homeTitle": "{{pseudo}}, Willkommen zu Hause!",
         "homeIntroduction": "{emote:city.home.1} Sie betreten Ihr Zuhause. Die Ruhe und Gelassenheit, die dieser Ort ausstrahlt, beruhigt Sie.",
-        "apartmentTitle": "{{pseudo}}Sie betreten Ihr Haus",
+        "apartmentTitle": "{{pseudo}}, Sie betreten Ihr Haus",
         "apartmentIntroduction": "{emote:city.home.1} Sie öffnen die Tür zu Ihrem Zuhause. Es ist ein gemütliches Bett und ein Kurier bringt regelmäßig Ihre Sachen von zu Hause aus.",
         "homePlaceholder": "Wählen Sie eine Aktion",
         "manageHome": "Zum Notar gehen",
@@ -1343,13 +1343,13 @@
         "notaryLevelRequired": "Nachdem der Notar Ihre Situation gewissenhaft analysiert hat, teilt er Ihnen mit, dass er im Moment leider nichts für Sie tun kann. Um die nächste Verbesserung an Ihrem Haus vornehmen zu können, müssen Sie nämlich die **Ebene {{level}}** erreichen. Er ermutigt Sie, Ihre Abenteuer fortzusetzen und ihn wieder aufzusuchen, wenn Sie mehr Erfahrung gesammelt haben.",
         "notaryMaxLevel": "Nachdem der Notar Ihre Situation gewissenhaft analysiert hat, gratuliert er Ihnen herzlich. Ihr Haus sei bereits auf **höchstem Niveau** und könne nicht mehr verbessert werden. Er versichert Ihnen, dass Sie das schönste Haus besitzen, das es gibt, und wünscht Ihnen, dass Sie es in vollen Zügen genießen.",
         "buyHome": "Ein Haus kaufen",
-        "buyHomeTitle": "{{pseudo}}Ein erfolgreicher Hauskauf!",
+        "buyHomeTitle": "{{pseudo}}, Ein erfolgreicher Hauskauf!",
         "buyHomeDescription": "Herzlichen Glückwunsch! Sie sind nun Eigentümer Ihres eigenen Hauses in dieser Stadt. Sie haben **{{cost}} {emote:unitValues.money}** ausgegeben, um es zu erwerben. Genießen Sie Ihr neues Zuhause!",
         "upgradeHome": "Ihr Haus verbessern",
-        "upgradeHomeTitle": "{{pseudo}}Die Verbesserung des Hauses ist gelungen!",
+        "upgradeHomeTitle": "{{pseudo}}, Die Verbesserung des Hauses ist gelungen!",
         "upgradeHomeDescription": "Herzlichen Glückwunsch! Ihr Haus wurde erfolgreich aufgerüstet. Sie haben **{{cost}} {emote:unitValues.money}** für das Upgrade ausgegeben. Genießen Sie die neuen Funktionen und den zusätzlichen Komfort Ihres verbesserten Hauses!",
         "moveHome": "Umzug in ein neues Haus",
-        "moveHomeTitle": "{{pseudo}}Erfolgreicher Umzug!",
+        "moveHomeTitle": "{{pseudo}}, Erfolgreicher Umzug!",
         "moveHomeDescription": "Herzlichen Glückwunsch! Sie sind erfolgreich in ein neues Haus in dieser Stadt umgezogen. Sie haben **{{cost}} {emote:unitValues.money}** für diesen Umzug ausgegeben. Genießen Sie Ihr neues Zuhause!",
         "moveHomeDescriptionWithRent": "Herzlichen Glückwunsch! Sie sind erfolgreich in ein neues Haus in dieser Stadt umgezogen. Sie haben **{{cost}} {emote:unitValues.money}** für den Umzug ausgegeben, wovon **{{rentDeducted}} {emote:unitValues.money}** durch die Miete in Ihrer alten Wohnung abgezogen wurden. Viel Spaß in Ihrem neuen Zuhause!",
         "apartmentNotary": {
@@ -1362,7 +1362,7 @@
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** - belegt, **{{rent}} {emote:unitValues.money}** aufgelaufene Miete.",
           "ownedLineEmpty": "**$t(models:map_locations.{{mapLocationId}}.name)** - unbewohnt, damit Sie einen Fuß auf dem Boden genießen können.",
           "claimButtonLabel": "{emote:unitValues.money} Miete einziehen",
-          "buyTitle": "{{pseudo}}Die neue Unterkunft wurde erworben!",
+          "buyTitle": "{{pseudo}}, Die neue Unterkunft wurde erworben!",
           "buyDescription": "Der Notar übergibt Ihnen die Schlüssel zu Ihrer neuen Unterkunft $t(models:map_locations.{{mapLocationId}}.inParticle) **$t(models:map_locations.{{mapLocationId}}.name)** gegen **{{cost}} {emote:unitValues.money}**.",
           "buyAlreadyOwned": "Sie führen bereits ein Logis $t(models:map_locations.{{mapLocationId}}.inParticle) **$t(models:map_locations.{{mapLocationId}}.name)**.",
           "buyRequiresHome": "Der Notar erklärt Ihnen höflich, dass ein Haus nur an Personen vergeben wird, die bereits über eine offizielle Wohnung verfügen. Sie sollten erst ein Haus kaufen, bevor Sie ihn wieder besuchen $t(models:map_locations.{{mapLocationId}}.inParticle) **$t(models:map_locations.{{mapLocationId}}.name)**.",
@@ -1370,11 +1370,11 @@
           "claimDescription": "Der Notar übergibt Ihnen **{{rent}} {emote:unitValues.money}** der aufgelaufenen Miete für Ihre Unterkunft $t(models:map_locations.{{mapLocationId}}.inParticle) **$t(models:map_locations.{{mapLocationId}}.name)**.",
           "claimTooLow": "Die aufgelaufene Miete für Ihre Unterkunft $t(models:map_locations.{{mapLocationId}}.inParticle) **$t(models:map_locations.{{mapLocationId}}.name)** beträgt nur **{{current}} {emote:unitValues.money}** - es braucht mindestens **{{min}} {emote:unitValues.money}**, bevor Sie sie abheben können."
         },
-        "upgradeItemTitle": "{{pseudo}}Die Ausrüstungsverbesserung ist gelungen!",
+        "upgradeItemTitle": "{{pseudo}}, Die Ausrüstungsverbesserung ist gelungen!",
         "upgradeItemDescription": "Deine Ausrüstung wurde erfolgreich auf **Level {{newLevel}}** verbessert! Die benötigten Materialien wurden verbraucht.",
-        "upgradeItemMissingMaterialsTitle": "{{pseudo}}Unzureichende Materialien!",
+        "upgradeItemMissingMaterialsTitle": "{{pseudo}}, Unzureichende Materialien!",
         "upgradeItemMissingMaterialsDescription": "Sie haben nicht die nötigen Materialien, um diese Ausrüstung zu verbessern. Sammeln Sie diese auf Ihren Abenteuern und kommen Sie später wieder!",
-        "upgradeItemMaxLevelTitle": "{{pseudo}}Die Höchststufe ist erreicht!",
+        "upgradeItemMaxLevelTitle": "{{pseudo}}, Die Höchststufe ist erreicht!",
         "upgradeItemMaxLevelDescription": "Diese Ausrüstung kann zu Hause nicht mehr verbessert werden. Besuchen Sie einen Schmied für fortschrittlichere Verbesserungen!",
         "notEnoughMoney": "Sie haben nicht genug Geld für diese Transaktion!",
         "refuseAndLeaveNotary": "Ablehnen und das Büro des Notars verlassen",
@@ -1394,14 +1394,14 @@
           "stationQualityAdvanced": "von Qualität",
           "stationQualityMaster": "von Handwerksmeister",
           "levelLimitationBasic": "Ihre Talente als Hobbyschmied beschränken sich auf Verbesserungen der Stufe {{maxLevel}}, darüber hinaus sollten Sie einen echten Schmied konsultieren.",
-          "levelLimitationAdvanced": "Ihre Beherrschung der Werkzeuge ermöglicht es Ihnen, die Stufe {{maxLevel}}zu erreichen , aber höhere Verbesserungen erfordern die Expertise eines professionellen Schmieds.",
+          "levelLimitationAdvanced": "Ihre Beherrschung der Werkzeuge ermöglicht es Ihnen, die Stufe {{maxLevel}} zu erreichen, aber höhere Verbesserungen erfordern die Expertise eines professionellen Schmieds.",
           "placeholder": "Wählen Sie eine Ausrüstung"
         },
         "bed": {
           "menuLabel": "Im eigenen Bett ausruhen",
           "menuDescription": "Rufen Sie {{health}} {emote:unitValues.health} kostenlos ab.",
           "buttonLabel": "Sich ausruhen",
-          "restTitle": "{{pseudo}}Sie ruhen sich aus!",
+          "restTitle": "{{pseudo}}, Sie ruhen sich aus!",
           "restDescription": "{emote:city.homeUpgrades.bed} Sie legen sich in Ihr Bett und schließen für einen Moment die Augen. Diese kleine Ruhepause tut Ihnen sehr gut! Sie erholen sich **{{health}}** {emote:unitValues.health}.",
           "alreadyFull": "Sie sind bereits in Topform! Ihr Bett wird Ihnen nur dann nützlich sein, wenn Sie sich ausruhen müssen.",
           "cooldown": "Sie haben heute bereits ein Bett genossen und sind im Moment nicht wirklich müde. Kommen Sie wieder vorbei und ruhen Sie sich aus <t:{{nextAvailableAt}}:R>.",
@@ -1411,7 +1411,7 @@
           "menuLabel": "Aufbewahrungskiste",
           "menuDescription": "Bewahren Sie Ihre Ersatzteile auf",
           "buttonLabel": "Öffnen",
-          "title": "{{pseudo}}Aufbewahrungsbox",
+          "title": "{{pseudo}}, Aufbewahrungsbox",
           "placeholder": "Wählen Sie eine Kategorie",
           "descriptionWithItems": "{emote:city.homeUpgrades.chest} Ihre Truhe enthält einige Gegenstände. Wählen Sie eine Kategorie, um ihren Inhalt anzusehen oder neue Gegenstände darin zu verstauen.",
           "descriptionEmpty": "{emote:city.homeUpgrades.chest} Ihre Truhe ist im Moment leer. Wählen Sie eine Kategorie, um Gegenstände aus Ihrem Inventar darin zu verstauen.",
@@ -1441,7 +1441,7 @@
           "menuLabel": "Garten",
           "menuDescription": "{{ready}}/{{total}} Pflanzen, die bereit sind, geerntet zu werden",
           "buttonLabel": "Gartenarbeit",
-          "title": "{{pseudo}}Garten",
+          "title": "{{pseudo}}, Garten",
           "placeholder": "Ihren Garten verwalten",
           "description": "{emote:city.homeUpgrades.garden} Hier ist der Zustand Ihres Gartens :",
           "emptyPlot": "{emote:city.gardenStatus.empty} Parzelle {{slot}} - *Leer*.",
@@ -1502,7 +1502,7 @@
             "5": "Veredeln"
           },
           "noWood": "{emote:messages.refuse} Sie haben kein Holz, um den Ofen anzuzünden. Sammeln Sie auf Ihren Expeditionen Holz!",
-          "woodConfirm": "{emote:messages.info} Sie haben kein gewöhnliches Holz mehr. Vom **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** wird zum Anzünden des Herdes verwendet. Bestätigen?",
+          "woodConfirm": "{emote:messages.info} Sie haben kein gewöhnliches Holz mehr. Dieses Material wird zum Anzünden des Herdes verwendet: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**. Bestätigen?",
           "confirmButton": "Bestätigen",
           "cancelButton": "Abbrechen",
           "levelInfo": "{emote:unitValues.xp} Stufe **{{level}}** ({{grade}}) - Bereiten Sie Rezepte der Stufe **{{maxLevel}}** oder niedriger zu, um bessere Ergebnisse zu erzielen.",
@@ -1523,16 +1523,16 @@
           "levelUpWithGrade": "Sie sind auf die **Kochstufe {{level}}** aufgestiegen! Neuer Rang : **{{grade}}**",
           "levelUpTitle": "{emote:city.homeUpgrades.cooking} {{pseudo}}, erhöhtes Kochniveau!",
           "masterChefBadgeEarned": "\n{emote:badges.master_chef} Deine Bemühungen am Herd werden endlich gewürdigt: Du hast ein Abzeichen erhalten, **Chefkoch**!",
-          "materialSaved": "{emote:messages.validate} Dank Ihrer Expertise kann ein **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** wurde eingespart!",
+          "materialSaved": "{emote:messages.validate} Dank Ihrer Expertise haben Sie dieses Material eingespart: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
           "bonusOutput": "{emote:city.homeUpgrades.cooking} **Supererfolg!** Ihre Meisterschaft hat es Ihnen ermöglicht, die verdienten XP zu verdoppeln und das Ergebnis dieser Zubereitung zu verbessern!",
-          "petFoodStored_one": "{emote:messages.validate} ** „{{count}} {{food}}“ ** wurde dem Lager deiner Gilde hinzugefügt.",
+          "petFoodStored_one": "{emote:messages.validate} **„{{count}} {{food}}“** wurde dem Lager deiner Gilde hinzugefügt.",
           "petFoodStored_other": "{emote:messages.validate} **{{count}} {{food}}** wurden dem Lager Ihrer Gilde hinzugefügt.",
           "recipeDiscovered": "{emote:city.homeUpgrades.cooking} Du hast ein neues Rezept gelernt: **{{recipe}}**!",
           "recipesDiscovered": "{emote:city.homeUpgrades.cooking} Du hast neue Rezepte gelernt: {{recipes}}!",
           "petFedFromSurplus": "{emote:messages.validate} Ihr Vertrauter hat eine Ration **{{food}}** direkt vom Herd gegessen!",
           "surplusRecycled": "{emote:messages.info} Überschüssiges Essen wurde zu **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**.",
           "materialCrafted": "{emote:messages.validate} Sie haben **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** !",
-          "woodConsumed": "{emote:materials.{{woodId}}} $t(models:materials.{{woodId}}) verbraucht",
+          "woodConsumed": "Verbrauchtes Holz: {emote:materials.{{woodId}}} $t(models:materials.{{woodId}})",
           "woodSaved": "{emote:messages.validate} Ihre Expertise hat Ihnen geholfen, Holz zu sparen! ({emote:materials.{{woodId}}} $t(models:materials.{{woodId}}))",
           "pinnedRecipeTitle": "{emote:messages.pin} **Angepinntes Rezept** - {emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Niv. {{level}})",
           "pinnedReady": "\n{emote:messages.validate} Sie haben alle Zutaten für dieses Rezept!",
@@ -1548,8 +1548,8 @@
           "specialtyOptionLabel": "$t(models:cooking.recipes.{{recipeId}}) (Stufe {{level}})",
           "specialtySetDescription": "Zu Ihren Spezialitäten hinzufügen",
           "specialtyRemoveDescription": "Nehmen Sie es aus Ihrem Spezialitätenangebot heraus",
-          "specialtyAdded": "{emote:cookingStations.5} ** „$t(models:cooking.recipes.{{recipeId}})“ ** wird zu Ihren Spezialitäten hinzugefügt: Der Herd bietet es Ihnen am Standort ** „$t(models:cooking.stations.5) “ ** an.",
-          "specialtyRemoved": "{emote:messages.info} ** „$t(models:cooking.recipes.{{recipeId}})“ ** gehört nicht mehr zu Ihren Spezialgebieten.",
+          "specialtyAdded": "{emote:cookingStations.5} **„$t(models:cooking.recipes.{{recipeId}})“** wird zu Ihren Spezialitäten hinzugefügt: Der Herd bietet es Ihnen am Standort **„$t(models:cooking.stations.5) “** an.",
+          "specialtyRemoved": "{emote:messages.info} **„$t(models:cooking.recipes.{{recipeId}})“** gehört nicht mehr zu Ihren Spezialgebieten.",
           "specialtyLimitReached": "{emote:messages.refuse} Du beherrschst bereits so viele Spezialitäten, wie es deine Kochstufe zulässt (**{{max}}**). Wähle eine davon ab, bevor du eine neue auswählst.",
           "specialtyUnavailable": "{emote:messages.info} Dieses Rezept kann beim derzeitigen Zustand des Ofens nicht mehr zu einer Spezialität werden. Die Vorschläge wurden überarbeitet.",
           "timePotionsLeft_one": "{emote:unitValues.timeGain} Das Manipulieren der Zeit kostet Kraft: Diese Woche sind noch **{{count}}** Zeittränke verfügbar.",
@@ -1585,13 +1585,13 @@
         "buildingMaxLevel": "{emote:collectors.accept} Höchststand erreicht",
         "foodInfo": "{emote:expedition.food} **Nahrungsmittelvorräte**:\n{emote:foods.commonFood} Kommune: {{common}}/{{commonCap}}\n{emote:foods.carnivorousFood} Fleischfresser: {{carnivorous}}/{{carnivorousCap}}\n{emote:foods.herbivorousFood} Pflanzenfresser: {{herbivorous}}/{{herbivorousCap}}\n{emote:foods.ultimateFood} Ultimativ: {{ultimate}}/{{ultimateCap}}",
         "upgradeBuilding": {
-          "shop": "{emote:city.guildDomain.shop} Boutique Lvl{{level}} ({{cost}} {emote:unitValues.money})",
+          "shop": "{emote:city.guildDomain.shop} Boutique Lvl {{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:city.guildDomain.shelter} Zuflucht Lv.{{level}} ({{cost}} {emote:unitValues.money})",
-          "pantry": "{emote:city.guildDomain.pantry} Lagerhaus Stufe{{level}} ({{cost}} {emote:unitValues.money})",
+          "pantry": "{emote:city.guildDomain.pantry} Lagerhaus Stufe {{level}} ({{cost}} {emote:unitValues.money})",
           "trainingGround": "{emote:city.guildDomain.trainingGround} Menagerie Lv.{{level}} ({{cost}} {emote:unitValues.money})",
           "recruitmentOffice": "{emote:city.guildDomain.recruitmentOffice} Rekrutierungsbüro Lvl. {{level}} ({{cost}} {emote:unitValues.money})"
         },
-        "upgradeConfirmDescription": "{emote:collectors.warning} Diese Validierung wird **{{building}}** auf ** Ebene {{level}}** für **{{cost}} {emote:unitValues.money}** aus dem Cashflow verbessern.\n\nAktueller Kassenbestand : **{{treasury}} {emote:unitValues.money}**",
+        "upgradeConfirmDescription": "{emote:collectors.warning} Diese Validierung wird **{{building}}** auf **Ebene {{level}}** für **{{cost}} {emote:unitValues.money}** aus dem Cashflow verbessern.\n\nAktueller Kassenbestand : **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} Die Arbeiter haben die Arbeiten abgeschlossen! **{{building}}** wurde auf **Level {{level}}** verbessert.\n{emote:unitValues.xp} Die Gilde erhält **{{xpGained, number}}** Erfahrungspunkte.",
         "upgradeError": "Die Verbesserung ist fehlgeschlagen: Möglicherweise hat ein anderes Mitglied gerade eine Operation an der Gilde durchgeführt. Starten Sie {command:report} erneut, um den aktuellen Status zu sehen.",
         "buildings": {
@@ -1608,7 +1608,7 @@
         "notaryConfirmLabel": "Kosten: **{{cost}} {emote:unitValues.money}** aus der Kasse",
         "confirmPurchase": "Die Domain installieren",
         "confirmRelocate": "Verschieben der Domain",
-        "purchaseTitle": "{{pseudo}}Domain installiert!",
+        "purchaseTitle": "{{pseudo}}, Domain installiert!",
         "purchaseDescription": "{emote:city.guildDomain.menu} Der Notar gratuliert Ihnen herzlich und überreicht Ihnen die offiziellen Urkunden, die mit dem Siegel der Stadt versiegelt sind. Die Domäne Ihrer Gilde ist nun in dieser Stadt verwurzelt. Die ersten Arbeiter machen sich bereits an die Arbeit, um den Boden vorzubereiten.",
         "relocateTitle": "{{pseudo}}, Domain deplaziert!",
         "relocateDescription": "{emote:city.guildDomain.menu} Der Notar schließt die Übergabedokumente ab und überreicht sie Ihnen mit einem professionellen Lächeln. Die Umzugswagen sind bereits unterwegs. Die Domäne Ihrer Gilde wird sich bald in dieser Stadt niederlassen, um **{{cost}} {emote:unitValues.money}** Bargeld zu erhalten.",
@@ -1698,7 +1698,7 @@
       "guildFoodShop": {
         "label": "Versorgung der Gilde",
         "description": "Kaufen Sie Nahrung für die Vertrauten von **{{guildName}}**.",
-        "menuTitle": "{{pseudo}}Betankung von {{guildName}}",
+        "menuTitle": "{{pseudo}}, Betankung von {{guildName}}",
         "menuDescription": "{emote:city.guildDomain.shop} Ein reisender Händler bietet Futter für Pets an, das aus der Kasse Ihrer Gilde bezahlt wird.\n\n{emote:unitValues.money} **Ihr Geld**: {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Gildenkasse**: {{treasury, number}} {emote:unitValues.money}"
       },
       "frozen": "Begleiche deine Schulden beim Notar, um Münzen auszugeben."
@@ -1709,7 +1709,7 @@
     "useTokensConfirmTitle": "{{pseudo}} Bestätigung",
     "useTokensConfirmDescription_one": "Möchten Sie **{{count}} Token** {emote:unitValues.token} ausgeben, um in die nächste Phase des Abenteuers vorzustoßen?\n\nSie haben derzeit **{{playerTokens, number}} Token** {emote:unitValues.token}.",
     "useTokensConfirmDescription_other": "Möchten Sie **{{count}} Tokens** {emote:unitValues.token} ausgeben, um in die nächste Phase des Abenteuers vorzustoßen?\n\nSie haben derzeit **{{playerTokens, number}} Token** {emote:unitValues.token}.",
-    "tokensUsedSuccessTitle": "{{pseudo}}Die Münzen werden verwendet!",
+    "tokensUsedSuccessTitle": "{{pseudo}}, Die Münzen werden verwendet!",
     "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Sie haben **{{count}} Token** ausgegeben, um auf Ihrer Reise voranzukommen.",
     "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Du hast **{{count}} Chips** ausgegeben, um auf deiner Reise voranzukommen.",
     "tokensNextStepArrived": "{emote:messages.info} Sie sind am Ziel angekommen! Nutzen Sie {command:report} , um zu sehen, was Sie erwartet.",
@@ -1719,8 +1719,8 @@
     "tokenMerchant": {
       "title": "{{pseudo}}, ein Spielmarkenhändler",
       "description": "{emote:unitValues.token} Während ihr eure Taschen nach Spielmarken durchstöbert, taucht plötzlich ein Straßenhändler um die Ecke auf. Er breitet vor euch einen Beutel voller glitzernder Spielmarken aus, die nur darauf warten, gegen ein paar Goldmünzen eingetauscht zu werden.\n\n{emote:unitValues.money} **Euer Gold**: {{playerMoney, number}}\n{emote:unitValues.token} **Eure Spielmarken**: {{playerTokens, number}}\n\nJede Spielmarke kostet euch **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Sie können täglich bis zu {{maxDaily, number}} und wöchentlich bis zu {{maxWeekly, number}} davon kaufen.",
-      "buyButton_one": "{{count}}-Token kaufen — {{price, number}} Gold",
-      "buyButton_other": "{{count}}-Token kaufen — {{price, number}}-Gold",
+      "buyButton_one": "{{count}} Token kaufen — {{price, number}} Gold",
+      "buyButton_other": "{{count}} Token kaufen — {{price, number}} Gold",
       "refuseButton": "Nichts kaufen",
       "boughtTitle": "{{pseudo}}, Kauf abgeschlossen!",
       "boughtDescription_one": "{emote:unitValues.token} Der Händler übergibt Ihnen **{{count}} Token** und steckt Ihr Gold mit einem zufriedenen Lächeln ein.\n\nVerwenden Sie {command:report}, um Ihre Reise fortzusetzen.",
@@ -1762,14 +1762,14 @@
     "title": ":ballot_box: Voter"
   },
   "map": {
-    "title": "{{pseudo}}hier ist die Karte!",
+    "title": "{{pseudo}}, hier ist die Karte!",
     "description": {
       "ongoing": "Derzeit richten Sie sich {{particle}} **{{emote}} {{destination}}**.\n> {{description}}",
       "arrived": "Sie sind an Ihrem Ziel angekommen.\n> **{{emote}} {{destination}}**.\n> {{description}}"
     }
   },
   "garden": {
-    "title": "{{pseudo}}Ihr Garten",
+    "title": "{{pseudo}}, Ihr Garten",
     "description": "Sie betrachten Ihren Garten. Wählen Sie die gewünschte Aktion aus dem untenstehenden Menü.",
     "closed": "{emote:messages.validate} Die Konsultation des Gartens ist abgeschlossen.",
     "close": "Garten schließen",
@@ -1780,25 +1780,25 @@
     }
   },
   "petFree": {
-    "title": "{{pseudo}}Befreiung eines Vertrauten",
+    "title": "{{pseudo}}, Befreiung eines Vertrauten",
     "acceptedTitle": "{{pseudo}}, Vertrauter befreit!",
-    "canceledTitle": "{{pseudo}}Die Befreiung wird aufgehoben.",
+    "canceledTitle": "{{pseudo}}, Die Befreiung wird aufgehoben.",
     "canceledDesc": "Der Vertraute wurde nicht befreit.",
     "confirmDesc": "{emote:collectors.warning} Möchten Sie **{{pet}}** wirklich freigeben? Sobald der Vorgang abgeschlossen ist, kann er nicht mehr rückgängig gemacht werden.",
     "acceptedDesc": "Adieu **{{pet}}**...",
     "isFeisty": "{emote:collectors.warning} Achtung: Die Befreiung eines galligen Vertrauten kostet Sie {{cost, number}} {emote:unitValues.money}.",
     "petOnExpedition": "Ihr Vertrauter befindet sich derzeit auf einer Expedition und kann nicht befreit werden.",
-    "selectionTitle": "{{pseudo}}Befreiung eines Vertrauten",
+    "selectionTitle": "{{pseudo}}, Befreiung eines Vertrauten",
     "selectionDesc": "Wählen Sie einen Vertrauten, den Sie befreien möchten:",
     "selectPlaceholder": "Wählen Sie einen zu befreienden Vertrauten aus",
     "ownPetOption": "Ihr persönlicher Vertrauter",
     "shelterPetOption": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "cancelButton": "Abbrechen",
-    "feistyCostPaid": "Die Befreiung hat Sie {{cost, number}} {emote:unitValues.money}gekostet.",
+    "feistyCostPaid": "Die Befreiung hat Sie {{cost, number}} {emote:unitValues.money} gekostet.",
     "luckyMeat": "Der Vertraute hat Ihnen ein Stück Fleisch hinterlassen, als er ging! {emote:foods.carnivorousFood}"
   },
   "petNick": {
-    "successTitle": "{{pseudo}}Änderung des Spitznamens des Vertrauten",
+    "successTitle": "{{pseudo}}, Änderung des Spitznamens des Vertrauten",
     "success": "Spitzname des Vertrauten geändert in **{{name}}**!",
     "successNoName": "Ihr Vertrauter hat nun keinen Spitznamen mehr!"
   },
@@ -1807,7 +1807,7 @@
     "closeShopTitle": "{{pseudo}}, Ladenschluss",
     "noAlterationToHeal": "Sie sind nicht Opfer einer Zustandsveränderung.\n{emote:effects.none}",
     "cannotHealOccupied": "Sie sind derzeit beschäftigt. Diese Alteration kann nicht im Laden geheilt werden. {emote:effects.occupied}",
-    "success": "{{pseudo}}Erfolgreiche Transaktion!",
+    "success": "{{pseudo}}, Erfolgreiche Transaktion!",
     "healAlteration": "{emote:shopItems.healAlteration} Ihre Zustandsveränderungen wurden entfernt.",
     "fullRegen": "{emote:shopItems.regen} Sie wurden vollständig versorgt.",
     "alreadyHaveBadge": "Sie besitzen diesen Ausweis bereits.",
@@ -1828,8 +1828,8 @@
     },
     "noGardenForRemoteHarvestTalisman": "Der Kräuterkundler weigert sich, Ihnen das Sylvesterherz zu verkaufen: Dieser Gegenstand wird Ihnen erst nützlich sein, wenn Sie Ihren Garten freigeschaltet haben.",
     "boughtTooMuchTokens": "Sie haben im Moment das Limit für den Kauf von Tokens erreicht. Kommen Sie später wieder!",
-    "tokensBought_one": "Sie haben **{{count}} Token** {emote:unitValues.token}gekauft.",
-    "tokensBought_other": "Sie haben **{{count}} Token** {emote:unitValues.token}gekauft.",
+    "tokensBought_one": "Sie haben **{{count}} Token** {emote:unitValues.token} gekauft.",
+    "tokensBought_other": "Sie haben **{{count}} Token** {emote:unitValues.token} gekauft.",
     "tokensFull": "Sie besitzen bereits die höchstmögliche Anzahl an Chips!",
     "title": "{emote:commands.shop} Anzeige des Magazins",
     "currentMoney": "Sie haben `{{money, number}}{emote:unitValues.{{currency}}}`.",
@@ -1840,8 +1840,8 @@
     "shopItemsSelectDescription": "{{price, number}}{emote:unitValues.{{currency}}}",
     "closeShopButton": "{emote:messages.refuse} Laden schließen",
     "backToCityButton": "Zurück in die Stadt",
-    "shopConfirmationTitle": "{{pseudo}}Sie haben das folgende Produkt ausgewählt:",
-    "shopConfirmationTitleMultiple": "{{pseudo}}Wählen Sie eine Menge für dieses Produkt:",
+    "shopConfirmationTitle": "{{pseudo}}, Sie haben das folgende Produkt ausgewählt:",
+    "shopConfirmationTitleMultiple": "{{pseudo}}, Wählen Sie eine Menge für dieses Produkt:",
     "greeting": "{{pseudo}}...blättern Sie durch die Regale und drücken Sie **Kaufen** neben dem Artikel, der Sie interessiert.",
     "buyButton": "Kaufen",
     "confirmButton": "Bestätigen",
@@ -1870,7 +1870,7 @@
       "services": "Dienste",
       "remoteHarvestTalisman": "Talisman des Sylvesterherzens"
     },
-    "chooseSlotTitle": "{{pseudo}}Neuer Inventarplatz",
+    "chooseSlotTitle": "{{pseudo}}, Neuer Inventarplatz",
     "chooseSlotIndication": "Wählen Sie einen neuen Inventarort oder brechen Sie ab :",
     "shopCategoryFormat_one": "{emote:itemKinds.{{categoryId}}} **{{category}}** ({{count}}/{{limit}} übrig)\n",
     "shopCategoryFormat_other": "{emote:itemKinds.{{categoryId}}} **{{category}}** ({{count}}/{{limit}} verbleibende)\n",
@@ -1923,7 +1923,7 @@
       "marketAnalysis": {
         "name": "{emote:shopItems.marketAnalysis} Marktanalyse",
         "info": "Ein Marktberater wird Ihnen einen ausführlichen Bericht über die Trends bei den Königssilberpreisen und den Pflanzenpreisen für die kommenden Tage vorlegen.",
-        "giveTitle": "{{pseudo}}Bericht des Marktberaters",
+        "giveTitle": "{{pseudo}}, Bericht des Marktberaters",
         "intro": "Der Berater rückt seine Brille zurecht und entrollt ein langes Pergament, das mit Notizen und Beobachtungen bedeckt ist...",
         "kingsMoneyTitle": "{emote:unitValues.money} **Königsgeldkurs:**",
         "kingsMoney": {
@@ -2053,40 +2053,40 @@
       "skipMission": {
         "name": "{emote:shopItems.skipMission} Change-mission",
         "info": "Ermöglicht es Ihnen, eine erhaltene Mission auf der Karte zu löschen und gegen eine neue Mission einzutauschen, allerdings haben Sie keine Wahl, welche Mission Sie wählen.",
-        "giveTitle": "{{pseudo}}Sie haben sich entschieden, eine Aufgabe zu ändern.",
+        "giveTitle": "{{pseudo}}, Sie haben sich entschieden, eine Aufgabe zu ändern.",
         "giveDesc": "Wählen Sie die Mission, die Sie ändern möchten:",
-        "successTitle": "{{pseudo}}Sie haben eine Mission geändert!",
+        "successTitle": "{{pseudo}}, Sie haben eine Mission geändert!",
         "successDescription": "Sie haben die Mission {emote:missions.sideMission} **{{mission}}** gelöscht.",
         "getNewMission": "Sie haben den Auftrag erhalten: \n\n{emote:missions.sideMission} **{{mission}}**"
       },
       "money": {
         "name": "{emote:unitValues.money} Geld des Königs",
         "info": "Nach den Tageskursen des Edelsteins und nach Abzug der Steuer des Königs erhalten Sie `{{kingsMoneyAmount, number}}` {emote:unitValues.money}.",
-        "giveTitle": "{{pseudo}}Ich bin sehr zufrieden.",
-        "giveDescription": "Sie haben `{{amount, number}}` {emote:unitValues.money}erhalten."
+        "giveTitle": "{{pseudo}}, Ich bin sehr zufrieden.",
+        "giveDescription": "Sie haben `{{amount, number}}` {emote:unitValues.money} erhalten."
       },
       "treasure": {
         "name": "{emote:shopItems.treasure} Königsschatz",
         "info": "Gewährt dir einen wertvollen Gegenstand aus der Schatzkammer des Königs.",
-        "give": "{{pseudo}}Sie erhalten einen neuen {{type}} :"
+        "give": "{{pseudo}}, Sie erhalten einen neuen {{type}} :"
       },
       "kingsFavor": {
         "name": "{emote:unitValues.score} Inbrunst des Königs",
         "info": "Gewährt Ihnen {{thousandPoints, number}} Punkte. Kann nur einmal pro Woche verwendet werden.",
-        "giveTitle": "{{pseudo}}Ich bin sehr zufrieden.",
-        "giveDescription": "Sie haben {{thousandPoints, number}} {emote:unitValues.score}erhalten. Bis nächste Woche mit neuem Eifer!"
+        "giveTitle": "{{pseudo}}, Ich bin sehr zufrieden.",
+        "giveDescription": "Sie haben {{thousandPoints, number}} {emote:unitValues.score} erhalten. Bis nächste Woche mit neuem Eifer!"
       },
       "lovePointsValue": {
         "name": "{emote:shopItems.lovePointsValue} Hoftierarzt",
         "info": "Du erhältst einen ausführlichen Bericht über deinen Begleiter. Hat er weniger als **{{careThreshold}} Liebespunkte**, erhält er auch einige zurück.",
-        "giveTitle": "{{pseudo}}Ich bin sehr zufrieden.",
+        "giveTitle": "{{pseudo}}, Ich bin sehr zufrieden.",
         "giveDesc": "Nachdem der Tierarzt Ihr Tier und dessen Gesundheitszustand eingehend untersucht hat, übermittelt er Ihnen seinen Bericht:\n\n**{{petName}}** {{commentOnResult}}\n{emote:petInformation.loveScore} **Liebeswert**: {{actualLP, number}} / {{maxLovePoints, number}}\n{emote:petInformation.diet} **Ernährung**: {{diet}}\n{emote:petInformation.force} **Kraft**: {{force, number}}\n{emote:petInformation.speed} **Geschwindigkeit**: {{speed, number}}\n{emote:petInformation.feedDelay} **Intervall zwischen den Mahlzeiten**: {{feedDelay}}\n{emote:petInformation.nextFeed} **Nächster Hunger**: {{nextFeed}}\n{emote:petInformation.age} **Alter**: {{commentOnPetAge}}{{abilitiesSection}}\n\n{emote:petInformation.fightEffect} **Kampfeffekt**: {{commentOnFightEffect}}{{secondFightEffect}}{{expeditionSection}}\n\n {{dwarfPet}}",
         "secondFightEffect": "\n{emote:petInformation.fightEffect} **Zweiter Kampfeffekt**: {{comment}}",
         "abilities": "\n{emote:petInformation.abilities} **Fähigkeiten**: {{abilities}}",
         "expeditionPreferences": "\n\n{emote:expedition.map} **Explorationszulagen**:\n{{likedLocations}}{{dislikedLocations}}",
         "likedLocations": "{emote:expedition.liked} Erfolgreich in: {{locations}}",
         "dislikedLocations": "\n{emote:expedition.disliked} Misstrauisch gegenüber : {{locations}}",
-        "noPreferences": "\n\n{emote:expedition.map} **Erkundungsvorteile: Ich beobachte bei Ihrem Vertrauten eine bemerkenswerte Anpassungsfähigkeit. Sein Instinkt ermöglicht es ihm, sich ohne besondere Schwierigkeiten an alle Arten von Gelände zu gewöhnen.",
+        "noPreferences": "\n\n{emote:expedition.map} **Erkundungsvorteile**: Ich beobachte bei Ihrem Vertrauten eine bemerkenswerte Anpassungsfähigkeit. Sein Instinkt ermöglicht es ihm, sich ohne besondere Schwierigkeiten an alle Arten von Gelände zu gewöhnen.",
         "petIsHungry": "{emote:effects.starving} hungrig",
         "lovePointsGained": "\n\n{emote:petInformation.loveScore} Der Tierarzt hat sich liebevoll um dein Haustier gekümmert und ihm **{{amount, number}}** Liebespunkte zurückgegeben!",
         "commentOnFightEffect": {
@@ -2355,7 +2355,7 @@
         "ageComment_veryOld": "Faszinierend! Flüstert der Tierarzt und rückt seine Brille zurecht. Ihr Vertrauter hat ein ehrwürdiges Alter erreicht, das nur wenige seiner Artgenossen kennen. Unsere Aufzeichnungen zeigen, dass nur {{age}} Vertraute länger gelebt haben. Seine Langlebigkeit ist wirklich bemerkenswert!",
         "ageComment_old": "Na so was! Ihr Begleiter hat bereits einen langen Weg zurückgelegt\", stellt der Tierarzt mit einem freundlichen Lächeln fest. Mit nur {{age}} älteren Haustieren in unseren Archiven hat er im Laufe der Jahre Weisheit und Erfahrung gesammelt. Er ist ein fitter Senior!",
         "ageComment_adult": "Ihr Vertrauter steht in der Blüte seines Lebens\", stellt der Tierarzt fest und nickt. Von all unseren Patienten hat {{age}} mehr Jahre hinter sich. Er hat seine volle Reife erreicht und vereint Kraft und Ausgeglichenheit. Das ist der ideale Zeitpunkt!",
-        "ageComment_other": "Ihr Haustier ist noch jung\", stellte der Tierarzt liebevoll fest. {{age}} Haustiere in unseren Registern sind älter als er. Er hat sein ganzes Leben noch vor sich und strotzt nur so vor Energie! Genießen Sie diese Zeit der Unbeschwertheit und des Entdeckens.",
+        "ageComment_other": "Ihr Haustier ist noch jung, stellt der Tierarzt liebevoll fest. {{age}} Haustiere in unseren Registern sind älter als er. Er hat sein ganzes Leben noch vor sich und strotzt nur so vor Energie! Genießen Sie diese Zeit der Unbeschwertheit und des Entdeckens.",
         "advice": {
           "1": [
             "scheint Sie zu hassen. Seien Sie vorsichtig, sonst könnten Sie bei Ihren Abenteuern Opfer eines bösen Streichs werden!",
@@ -2383,30 +2383,30 @@
           ]
         },
         "dwarf": [
-          "{emote:smallEvents.dwarfPetFan} Übrigens schreibt mir Talvar in letzter Zeit immer wieder über eine {{pet}} ... Ich weiß nicht genau, was er im Moment hat, aber er scheint total besessen zu sein! Wie auch immer, meinen Notizen zufolge hat er noch {{numberOfPetsNotSeen}} Kreaturen zu entdecken, falls Sie das interessieren sollte.",
-          "{emote:smallEvents.dwarfPetFan} Wissen Sie, ich habe gestern wieder einen Brief von dem lieben Talvar bekommen. Er erzählt mir, dass er einen {{pet}} gesehen hat und seitdem ist es unmöglich, ihn dazu zu bringen, über etwas anderes zu reden! Dieser Zwerg wird mit zunehmendem Alter wirklich seltsam... Ah, und nebenbei bemerkt: {{numberOfPetsNotSeen}} Arten entgehen ihm laut meinem Register immer noch.",
-          "{emote:smallEvents.dwarfPetFan} Sagt mal, kennt ihr Talvar von den Bergen? Dieser tapfere Zwerg schickt mir Briefe, in denen er von einem {{pet}} schwärmt, der ihm über den Weg gelaufen ist! Ehrlich gesagt habe ich ihn noch nie in diesem Zustand gesehen... Wenn Sie mich fragen, gibt es {{numberOfPetsNotSeen}} andere Kreaturen, die ihn in die gleiche Aufregung versetzen könnten!",
-          "{emote:smallEvents.dwarfPetFan} Ah, da fällt mir ein... Mein Freund Talvar von den Gipfeln ist in letzter Zeit völlig verrückt nach einer {{pet}} . Er schreibt mir ganze Gedichte darüber, können Sie sich das vorstellen? Ich meine, falls Sie jemals versuchen sollten, mit ihm Geschäfte zu machen, mein Archiv zeigt {{numberOfPetsNotSeen}} Arten an, die er noch nie gesehen hat!",
-          "{emote:smallEvents.dwarfPetFan} Ich weiß nicht, ob Sie Talvar schon einmal begegnet sind, aber dieser Sammlerzwerg wird immer exzentrischer! Was ist seine neueste Marotte? Ein {{pet}} , den er gesichtet hat und den er mir immer wieder in allen Einzelheiten beschreibt... Unter uns: {{numberOfPetsNotSeen}} andere Kreaturen warten noch auf seine Entdeckung.",
-          "{emote:smallEvents.dwarfPetFan} Wo wir gerade von seltsamen Dingen sprechen... Talvar aus den Höhen hat mir diese Woche drei Briefe geschickt, alle über denselben {{pet}} ! Ich fange an, mir Sorgen um seine geistige Gesundheit zu machen... Abgesehen davon, wenn Sie ihm eine Freude machen wollen, weiß er noch nichts von der Existenz von {{numberOfPetsNotSeen}} Arten in unseren Breitengraden.",
-          "{emote:smallEvents.dwarfPetFan} Oh, ich habe eine lustige Anekdote! Der alte Talvar hat mir geschrieben, dass er drei Nächte hintereinander von einem {{pet}} geträumt hat, nachdem er ihm begegnet war. Ehrlich gesagt weiß ich nicht mehr, was ich von ihm halten soll! Jedenfalls, wenn es Ihnen nützt, meine Berechnungen zeigen, dass er noch {{numberOfPetsNotSeen}} Entdeckungen machen muss.",
-          "{emote:smallEvents.dwarfPetFan} Sie werden es nie erraten... Talvar aus den Bergen hat mir eine detaillierte Skizze eines {{pet}} mit einem fünfzehnseitigen Begleitbrief geschickt! Dieser Zwerg hat wirklich zu viel Freizeit ... Übrigens, laut meiner Bestandsaufnahme haben {{numberOfPetsNotSeen}} Kreaturen noch nie eine solche künstlerische Behandlung von ihm erhalten!",
-          "{emote:smallEvents.dwarfPetFan} Ich erhalte in letzter Zeit sehr kuriose Nachrichten von Talvar. Angeblich hat er angefangen, die Schreie eines {{pet}} nachzuahmen, den er getroffen hat! Die anderen Zwerge in den Bergen fangen an, ihn seltsam anzusehen... Wenn Sie seine Gedanken ändern wollen, könnten {{numberOfPetsNotSeen}} andere Spezies seinen Geist beschäftigen!",
-          "{emote:smallEvents.dwarfPetFan} Ah, bevor ich es vergesse... Mein Brieffreund Talvar macht gerade eine gelinde gesagt ... besondere Phase durch. Er hat einen {{pet}} benannt, den er gesehen hat, und schreibt ihm Briefe! Ich weiß wirklich nicht, was ich ihm antworten soll... Nun, falls Sie jemals in der Nähe sind: {{numberOfPetsNotSeen}} Kreaturen sind in seiner kleinen persönlichen Welt noch unerforscht!",
-          "{emote:smallEvents.dwarfPetFan} Vor ein paar Tagen habe ich einen Brief von meinem Freund Talvar erhalten. Dieser Zwerg hat mich mit seiner Leidenschaft für Tiere angesteckt, aber manchmal fehlt es ihm an Gründlichkeit ... deshalb fragt er mich oft nach Ratschlägen zu bestimmten Tierarten. Dieses Mal fragt er mich nach dem besten Weg, sich einem {{pet}} zu nähern: Ich frage mich, was er sich wieder dabei gedacht hat. Durch das Zusammenstellen all unserer Briefe konnte ich eine Liste der Tiere erstellen, die er gerne beobachten würde, und das sind viele: {{numberOfPetsNotSeen}} Kreaturen, die es noch zu entdecken gilt!",
-          "{emote:smallEvents.dwarfPetFan} Oh, lustige Geschichte! Talvar hat letzte Woche versucht, einen wilden {{pet}} zu dressieren... Er endete mit drei Beulen auf seinem Schädel und einem seligen Lächeln! Dieser Zwerg ist unverbesserlich. Ich mache mir Sorgen um ihn, denn er hat mir von mindestens {{numberOfPetsNotSeen}} anderen Arten erzählt, die er hofft zu zähmen!",
-          "{emote:smallEvents.dwarfPetFan} Wissen Sie, was mir ein Händler erzählt hat, der gerade aus den Bergen zurückkam? Er hat gesehen, wie Talvar ein kleines Haus für einen {{pet}} gebaut hat! Anscheinend hat er ihm sogar einen Schal gestrickt.... Ich weiß nicht mehr, was ich von diesem Zwerg halten soll. Laut meinen Aufzeichnungen könnte {{numberOfPetsNotSeen}} Kreaturen die gleiche Vorzugsbehandlung genießen!",
-          "{emote:smallEvents.dwarfPetFan} Ich habe erfahren, dass Talvar sich kürzlich in die Küche gewagt hat ... um einem {{pet}} , den er getroffen hat, etwas Besonderes zuzubereiten! Angeblich ist seine Höhlenpilzsuppe bei dieser Spezies der Renner. Unter uns: {{numberOfPetsNotSeen}} andere Tiere hätten vielleicht auch ein individuelles Menü verdient!",
-          "{emote:smallEvents.dwarfPetFan} Mein Cousin, der Schmied, hat mir erzählt, dass Talvar bei ihm eine Miniaturrüstung bestellt hat... um einen {{pet}} vor dem Wetter zu schützen! Seine Liebe zu den Kreaturen kennt wirklich keine Grenzen mehr. Wenn das so weitergeht, wird er die {{numberOfPetsNotSeen}} Arten, die er noch nicht kennengelernt hat, ausrüsten müssen!",
-          "{emote:smallEvents.dwarfPetFan} Unglaubliche Neuigkeiten aus den Höhen! Talvar soll für einen {{pet}} eine Geburtstagsparty mit Beerenkuchen und allem Drum und Dran organisiert haben. Die anderen Zwerge glauben, dass er den Verstand verloren hat, aber ich finde das rührend. Stell dir vor, er würde die {{numberOfPetsNotSeen}} anderen Kreaturen entdecken, die sich hier herumtreiben!",
-          "{emote:smallEvents.dwarfPetFan} Also, jetzt werden Sie mir nicht glauben ... Talvar schreibt Balladen über eine {{pet}} , die ihm über den Weg gelaufen ist! Manche weinen vor Rührung, andere vor Lachen... Vielleicht würde {{numberOfPetsNotSeen}} weitere Kreaturen sein künstlerisches Genie inspirieren!",
-          "{emote:smallEvents.dwarfPetFan} Die Nachrichten aus Talvars Clan sind ... besonders. Es scheint, dass er ein riesiges Porträt eines {{pet}} an die Wand seines Hauses gemalt hat! Seine Frau ist nicht begeistert, aber er strahlt vor Stolz, da es sich dabei um sein derzeitiges Lieblingstier handelt. Wenn Sie mich fragen, vielleicht würde ihm {{numberOfPetsNotSeen}} andere Tiermodelle helfen, seine Technik zu perfektionieren!",
-          "{emote:smallEvents.dwarfPetFan} Ich habe gehört, dass Talvar auf dem Gipfel des Berges mit einem {{pet}} zu meditieren begonnen hat... Angeblich sitzen sie stundenlang zusammen! Die Dorfältesten sprechen von einer außergewöhnlichen spirituellen Verbindung. Wer weiß, vielleicht warten {{numberOfPetsNotSeen}} andere spirituelle Führer auf ihn!",
-          "{emote:smallEvents.dwarfPetFan} Das neueste Gerücht ist, dass Talvar die Sprache eines {{pet}} gelernt hat und lange Gespräche mit ihm führt! Die anderen Zwerge hören ihn in seiner Schmiede Selbstgespräche führen... na ja, anscheinend nicht ganz allein! {{numberOfPetsNotSeen}} potenzielle Gesprächspartner könnten seinen tierischen Wortschatz erweitern!",
-          "{emote:smallEvents.dwarfPetFan} Nach meinen letzten Berechnungen sind {{numberOfPetsNotSeen}} Arten für Talvar noch zu entdecken... Dieser Zwerg wird immer besessener von einer {{pet}} , die ihm über den Weg gelaufen ist! Er schreibt mir nun schon seit Wochen flammende Briefe über ihn.",
-          "{emote:smallEvents.dwarfPetFan} Meine Aufzeichnungen zeigen, dass {{numberOfPetsNotSeen}} Kreaturen Talvar noch immer entgehen... und raten Sie mal, was? Er hat sich gerade in einen {{pet}} verliebt! Seitdem ist es unmöglich, ihn dazu zu bringen, in seinen Briefen über etwas anderes zu sprechen.",
-          "{emote:smallEvents.dwarfPetFan} Meinen Aufzeichnungen zufolge warten {{numberOfPetsNotSeen}} Tiere noch darauf, von Talvar entdeckt zu werden ... Aber in der Zwischenzeit ist er völlig fasziniert von einem {{pet}} , den er getroffen hat! Dieser Zwerg wird mich immer wieder überraschen.",
-          "{emote:smallEvents.dwarfPetFan} Wenn Sie alles wissen wollen: {{numberOfPetsNotSeen}} Arten sind Talvar laut meinen Aufzeichnungen noch unbekannt... Trotzdem kann er nicht mehr aufhören, mir von einem {{pet}} zu erzählen, den er gesichtet hat! Seine Begeisterung ist wirklich ansteckend."
+          "{emote:smallEvents.dwarfPetFan} Übrigens schreibt mir Talvar in letzter Zeit immer wieder über ein Haustier ({{pet}}) ... Ich weiß nicht genau, was er im Moment hat, aber er scheint total besessen zu sein! Wie auch immer, meinen Notizen zufolge hat er noch {{numberOfPetsNotSeen}} Kreaturen zu entdecken, falls Sie das interessieren sollte.",
+          "{emote:smallEvents.dwarfPetFan} Wissen Sie, ich habe gestern wieder einen Brief von dem lieben Talvar bekommen. Er erzählt mir, dass er ein Haustier ({{pet}}) gesehen hat und seitdem ist es unmöglich, ihn dazu zu bringen, über etwas anderes zu reden! Dieser Zwerg wird mit zunehmendem Alter wirklich seltsam... Ah, und nebenbei bemerkt: {{numberOfPetsNotSeen}} Arten entgehen ihm laut meinem Register immer noch.",
+          "{emote:smallEvents.dwarfPetFan} Sagt mal, kennt ihr Talvar von den Bergen? Dieser tapfere Zwerg schickt mir Briefe, in denen er von einem Haustier ({{pet}}) schwärmt, das ihm über den Weg gelaufen ist! Ehrlich gesagt habe ich ihn noch nie in diesem Zustand gesehen... Wenn Sie mich fragen, gibt es {{numberOfPetsNotSeen}} andere Kreaturen, die ihn in die gleiche Aufregung versetzen könnten!",
+          "{emote:smallEvents.dwarfPetFan} Ah, da fällt mir ein... Mein Freund Talvar von den Gipfeln ist in letzter Zeit völlig verrückt nach einem Haustier ({{pet}}). Er schreibt mir ganze Gedichte darüber, können Sie sich das vorstellen? Ich meine, falls Sie jemals versuchen sollten, mit ihm Geschäfte zu machen, mein Archiv zeigt {{numberOfPetsNotSeen}} Arten an, die er noch nie gesehen hat!",
+          "{emote:smallEvents.dwarfPetFan} Ich weiß nicht, ob Sie Talvar schon einmal begegnet sind, aber dieser Sammlerzwerg wird immer exzentrischer! Was ist seine neueste Marotte? Ein Haustier ({{pet}}), das er gesichtet hat und das er mir immer wieder in allen Einzelheiten beschreibt... Unter uns: {{numberOfPetsNotSeen}} andere Kreaturen warten noch auf seine Entdeckung.",
+          "{emote:smallEvents.dwarfPetFan} Wo wir gerade von seltsamen Dingen sprechen... Talvar aus den Höhen hat mir diese Woche drei Briefe geschickt, alle über dasselbe Haustier ({{pet}})! Ich fange an, mir Sorgen um seine geistige Gesundheit zu machen... Abgesehen davon, wenn Sie ihm eine Freude machen wollen, weiß er noch nichts von der Existenz von {{numberOfPetsNotSeen}} Arten in unseren Breitengraden.",
+          "{emote:smallEvents.dwarfPetFan} Oh, ich habe eine lustige Anekdote! Der alte Talvar hat mir geschrieben, dass er drei Nächte hintereinander von einem Haustier ({{pet}}) geträumt hat, nachdem er ihm begegnet war. Ehrlich gesagt weiß ich nicht mehr, was ich von ihm halten soll! Jedenfalls, wenn es Ihnen nützt, meine Berechnungen zeigen, dass er noch {{numberOfPetsNotSeen}} Entdeckungen machen muss.",
+          "{emote:smallEvents.dwarfPetFan} Sie werden es nie erraten... Talvar aus den Bergen hat mir eine detaillierte Skizze eines Haustiers ({{pet}}) mit einem fünfzehnseitigen Begleitbrief geschickt! Dieser Zwerg hat wirklich zu viel Freizeit ... Übrigens, laut meiner Bestandsaufnahme haben {{numberOfPetsNotSeen}} Kreaturen noch nie eine solche künstlerische Behandlung von ihm erhalten!",
+          "{emote:smallEvents.dwarfPetFan} Ich erhalte in letzter Zeit sehr kuriose Nachrichten von Talvar. Angeblich hat er angefangen, die Schreie eines Haustiers ({{pet}}) nachzuahmen, das er getroffen hat! Die anderen Zwerge in den Bergen fangen an, ihn seltsam anzusehen... Wenn Sie seine Gedanken ändern wollen, könnten {{numberOfPetsNotSeen}} andere Spezies seinen Geist beschäftigen!",
+          "{emote:smallEvents.dwarfPetFan} Ah, bevor ich es vergesse... Mein Brieffreund Talvar macht gerade eine gelinde gesagt ... besondere Phase durch. Er hat ein Haustier ({{pet}}) benannt, das er gesehen hat, und schreibt ihm Briefe! Ich weiß wirklich nicht, was ich ihm antworten soll... Nun, falls Sie jemals in der Nähe sind: {{numberOfPetsNotSeen}} Kreaturen sind in seiner kleinen persönlichen Welt noch unerforscht!",
+          "{emote:smallEvents.dwarfPetFan} Vor ein paar Tagen habe ich einen Brief von meinem Freund Talvar erhalten. Dieser Zwerg hat mich mit seiner Leidenschaft für Tiere angesteckt, aber manchmal fehlt es ihm an Gründlichkeit ... deshalb fragt er mich oft nach Ratschlägen zu bestimmten Tierarten. Dieses Mal fragt er mich nach dem besten Weg, sich einem Haustier ({{pet}}) zu nähern: Ich frage mich, was er sich wieder dabei gedacht hat. Durch das Zusammenstellen all unserer Briefe konnte ich eine Liste der Tiere erstellen, die er gerne beobachten würde, und das sind viele: {{numberOfPetsNotSeen}} Kreaturen, die es noch zu entdecken gilt!",
+          "{emote:smallEvents.dwarfPetFan} Oh, lustige Geschichte! Talvar hat letzte Woche versucht, ein wildes Haustier ({{pet}}) zu dressieren... Er endete mit drei Beulen auf seinem Schädel und einem seligen Lächeln! Dieser Zwerg ist unverbesserlich. Ich mache mir Sorgen um ihn, denn er hat mir von mindestens {{numberOfPetsNotSeen}} anderen Arten erzählt, die er hofft zu zähmen!",
+          "{emote:smallEvents.dwarfPetFan} Wissen Sie, was mir ein Händler erzählt hat, der gerade aus den Bergen zurückkam? Er hat gesehen, wie Talvar ein kleines Haus für ein Haustier ({{pet}}) gebaut hat! Anscheinend hat er ihm sogar einen Schal gestrickt.... Ich weiß nicht mehr, was ich von diesem Zwerg halten soll. Laut meinen Aufzeichnungen könnten {{numberOfPetsNotSeen}} Kreaturen die gleiche Vorzugsbehandlung genießen!",
+          "{emote:smallEvents.dwarfPetFan} Ich habe erfahren, dass Talvar sich kürzlich in die Küche gewagt hat ... um einem Haustier ({{pet}}), das er getroffen hat, etwas Besonderes zuzubereiten! Angeblich ist seine Höhlenpilzsuppe bei dieser Spezies der Renner. Unter uns: {{numberOfPetsNotSeen}} andere Tiere hätten vielleicht auch ein individuelles Menü verdient!",
+          "{emote:smallEvents.dwarfPetFan} Mein Cousin, der Schmied, hat mir erzählt, dass Talvar bei ihm eine Miniaturrüstung bestellt hat... um ein Haustier ({{pet}}) vor dem Wetter zu schützen! Seine Liebe zu den Kreaturen kennt wirklich keine Grenzen mehr. Wenn das so weitergeht, wird er die {{numberOfPetsNotSeen}} Arten, die er noch nicht kennengelernt hat, ausrüsten müssen!",
+          "{emote:smallEvents.dwarfPetFan} Unglaubliche Neuigkeiten aus den Höhen! Talvar soll für ein Haustier ({{pet}}) eine Geburtstagsparty mit Beerenkuchen und allem Drum und Dran organisiert haben. Die anderen Zwerge glauben, dass er den Verstand verloren hat, aber ich finde das rührend. Stell dir vor, er würde die {{numberOfPetsNotSeen}} anderen Kreaturen entdecken, die sich hier herumtreiben!",
+          "{emote:smallEvents.dwarfPetFan} Also, jetzt werden Sie mir nicht glauben ... Talvar schreibt Balladen über ein Haustier ({{pet}}), das ihm über den Weg gelaufen ist! Manche weinen vor Rührung, andere vor Lachen... Vielleicht würden {{numberOfPetsNotSeen}} weitere Kreaturen sein künstlerisches Genie inspirieren!",
+          "{emote:smallEvents.dwarfPetFan} Die Nachrichten aus Talvars Clan sind ... besonders. Es scheint, dass er ein riesiges Porträt eines Haustiers ({{pet}}) an die Wand seines Hauses gemalt hat! Seine Frau ist nicht begeistert, aber er strahlt vor Stolz, da es sich dabei um sein derzeitiges Lieblingstier handelt. Wenn Sie mich fragen, vielleicht würden ihm {{numberOfPetsNotSeen}} andere Tiermodelle helfen, seine Technik zu perfektionieren!",
+          "{emote:smallEvents.dwarfPetFan} Ich habe gehört, dass Talvar auf dem Gipfel des Berges mit einem Haustier ({{pet}}) zu meditieren begonnen hat... Angeblich sitzen sie stundenlang zusammen! Die Dorfältesten sprechen von einer außergewöhnlichen spirituellen Verbindung. Wer weiß, vielleicht warten {{numberOfPetsNotSeen}} andere spirituelle Führer auf ihn!",
+          "{emote:smallEvents.dwarfPetFan} Das neueste Gerücht ist, dass Talvar die Sprache eines Haustiers ({{pet}}) gelernt hat und lange Gespräche mit ihm führt! Die anderen Zwerge hören ihn in seiner Schmiede Selbstgespräche führen... na ja, anscheinend nicht ganz allein! {{numberOfPetsNotSeen}} potenzielle Gesprächspartner könnten seinen tierischen Wortschatz erweitern!",
+          "{emote:smallEvents.dwarfPetFan} Nach meinen letzten Berechnungen sind {{numberOfPetsNotSeen}} Arten für Talvar noch zu entdecken... Dieser Zwerg wird immer besessener von einem Haustier ({{pet}}), das ihm über den Weg gelaufen ist! Er schreibt mir nun schon seit Wochen flammende Briefe darüber.",
+          "{emote:smallEvents.dwarfPetFan} Meine Aufzeichnungen zeigen, dass {{numberOfPetsNotSeen}} Kreaturen Talvar noch immer entgehen... und raten Sie mal, was? Er hat sich gerade in ein Haustier ({{pet}}) verliebt! Seitdem ist es unmöglich, ihn dazu zu bringen, in seinen Briefen über etwas anderes zu sprechen.",
+          "{emote:smallEvents.dwarfPetFan} Meinen Aufzeichnungen zufolge warten {{numberOfPetsNotSeen}} Tiere noch darauf, von Talvar entdeckt zu werden ... Aber in der Zwischenzeit ist er völlig fasziniert von einem Haustier ({{pet}}), das er getroffen hat! Dieser Zwerg wird mich immer wieder überraschen.",
+          "{emote:smallEvents.dwarfPetFan} Wenn Sie alles wissen wollen: {{numberOfPetsNotSeen}} Arten sind Talvar laut meinen Aufzeichnungen noch unbekannt... Trotzdem kann er nicht mehr aufhören, mir von einem Haustier ({{pet}}) zu erzählen, das er gesichtet hat! Seine Begeisterung ist wirklich ansteckend."
         ]
       },
       "questMasterBadge": {
@@ -2748,7 +2748,7 @@
       "fullHeal": "{emote:shopItems.regen} | Die Mitglieder der Gilde wurden vollständig geheilt.",
       "advanceTime": "{emote:unitValues.time} | Die Mitglieder der Gilde sind um {{quantity}}h vorgerückt.",
       "partialHeal": "{emote:rewards.partialHeal} | Die Mitglieder der Gilde wurden teilweise geheilt. `+ {{quantity, number}} {emote:unitValues.health}`",
-      "alterationHeal": "{emote:shopItems.healAlteration} | Die Zustandsveränderungen von Gildenmitgliedern wurden entfernt. Gesunde Mitglieder wurden teilweise geheilt. `+ {{quantity, number}} {emote:unitValues.health}``",
+      "alterationHeal": "{emote:shopItems.healAlteration} | Die Zustandsveränderungen von Gildenmitgliedern wurden entfernt. Gesunde Mitglieder wurden teilweise geheilt. `+ {{quantity, number}} {emote:unitValues.health}`",
       "alterationNoHeal": "{emote:shopItems.healAlteration} | Die Statusveränderungen von Gildenmitgliedern wurden entfernt.",
       "petFood": "{emote:foods.commonFood} {{quantity, number}} Süßigkeiten wurden dem Inventar deiner Gilde hinzugefügt.",
       "pet_male": "{emote:pets.{{petId}}.emoteMale} | Ein Vertrauter hat sich der Gildenhütte angeschlossen: **{{pet}}**",
@@ -2761,7 +2761,7 @@
       "cooldown": "Sie können Ihren Alltagsgegenstand nur alle {{cooldownTime}} Stunden verwenden. Besuchen Sie wieder {{time}}.",
       "cancel": "Sie haben die Nutzung Ihres Alltagsgegenstands abgebrochen."
     },
-    "title": "{{pseudo}}Sie haben Ihre tägliche Belohnung erhalten!",
+    "title": "{{pseudo}}, Sie haben Ihre tägliche Belohnung erhalten!",
     "description": "{emote:unitValues.{{nature}}} $t(commands:daily.natureText.{{nature}}) **{{value}}**!",
     "natureText": {
       "health": "Gewonnenes Leben :",
@@ -2769,9 +2769,9 @@
       "money": "Verdientes Geld :",
       "time": "Sie haben sich um"
     },
-    "collectorTitleOneObject": "{{pseudo}}Wenn Sie Ihre tägliche Belohnung bestätigt haben",
+    "collectorTitleOneObject": "{{pseudo}}, Wenn Sie Ihre tägliche Belohnung bestätigt haben",
     "collectorDescOneObject": "Möchten Sie Ihren Alltagsgegenstand verwenden?\n\n{{object}}",
-    "collectorTitle": "{{pseudo}}Wählen Sie Ihre tägliche Belohnung aus!",
+    "collectorTitle": "{{pseudo}}, Wählen Sie Ihre tägliche Belohnung aus!",
     "collectorDesc": "Wählen Sie aus der folgenden Liste einen Gegenstand aus, den Sie verwenden möchten:",
     "collectorRefuseOption": "Abbrechen",
     "menuPlaceholder": "Wählen Sie ein Objekt aus"
@@ -2780,14 +2780,14 @@
     "himself": "Wenn Sie sich nicht selbst befreien können, bitten Sie einen Freund, dies zu tun.",
     "notInJail": "Dieser Spieler befindet sich nicht im Gefängnis.",
     "title": "Befreiung von {{pseudo}}",
-    "confirmDesc": "Sind Sie sicher, dass Sie **{{pseudo}}** für **{{price, number}}** freigeben möchten? {emote:unitValues.money}**?",
+    "confirmDesc": "Sind Sie sicher, dass Sie **{{pseudo}}** für **{{price, number}} {emote:unitValues.money}** freilassen möchten?",
     "canceledTitle": "Befreiung abgebrochen",
     "canceledDesc": "Die Freilassung wurde rückgängig gemacht.",
     "acceptedDesc": "Sie haben **{{pseudo}}** befreit!"
   },
   "missionsshop": {
     "title": "Magazin der Missionen",
-    "success": "{{pseudo}}Erfolgreiche Transaktion!",
+    "success": "{{pseudo}}, Erfolgreiche Transaktion!",
     "error": {
       "cannotBuy": "Sie haben nicht genug Edelsteine, um diesen Gegenstand zu kaufen! Es fehlt Ihnen `{missingMoney}{emote:unitValues.gem}`.",
       "canceledPurchase": "Transaktion abgebrochen!",
@@ -2824,9 +2824,9 @@
     "nobodyInTopGuilds": "Es gibt derzeit keine Gilden in der Rangliste!"
   },
   "fight": {
-    "title": "{{pseudo}}Sie sind im Begriff, einen Kampf zu beginnen.",
-    "canceledTitle": "{{pseudo}}Sie haben die Suche abgebrochen.",
-    "confirmDesc": "{emote:fightCommand.crossedSwords} | **{{pseudo}}**{{confirmSubText}}\n\n{emote:fightCommand.crossedSwords} | **Kämpfer: {{pseudo}}** | {{glory, number}} | {{className}} {{pet}}\n\n{{stats}~ }",
+    "title": "{{pseudo}}, Sie sind im Begriff, einen Kampf zu beginnen.",
+    "canceledTitle": "{{pseudo}}, Sie haben die Suche abgebrochen.",
+    "confirmDesc": "{emote:fightCommand.crossedSwords} | **{{pseudo}}**{{confirmSubText}}\n\n{emote:fightCommand.crossedSwords} | **Kämpfer: {{pseudo}}** | {emote:unitValues.glory} {{glory, number}} | {{className}} {{pet}}\n\n{{stats}}",
     "pet": "| {{petInfo}}",
     "petOnExpedition": "| ~~{{petInfo}}~~",
     "confirmSubTexts": {
@@ -2856,7 +2856,7 @@
       },
       "attacker": "{emote:unitValues.attack} | **Stürmer : {{pseudo}}**\n",
       "defender": "\n\n{emote:unitValues.defense} | **Verteidiger : {{pseudo}}**\n",
-      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}"
+      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} und {{player2}} beenden ihren Kampf mit einem Unentschieden!**\n\n",
@@ -2867,19 +2867,19 @@
     },
     "petReactions": {
       "loveGain": [
-        "{{pet}} jubelt vor Freude über den Sieg! Er hüpft stolz um {{player}}.",
+        "{{pet}} jubelt vor Freude über den Sieg und hüpft stolz um {{player}} herum!",
         "{{pet}} strahlt vor Stolz und hüpft freudig um {{player}} herum!",
-        "{{pet}} jubelt und zeigt seine Freude, indem er um {{player}}herumschwirrt.",
+        "{{pet}} jubelt und zeigt seine Freude, indem er um {{player}} herumschwirrt.",
         "{{pet}} bricht vor Glück in Tränen aus und pariert stolz vor {{player}} !",
-        "{{pet}} zeigt seine Begeisterung, indem er an die Seite von {{player}}springt.",
+        "{{pet}} zeigt seine Begeisterung, indem er an die Seite von {{player}} springt.",
         "{{pet}} sprudelt vor Freude über und schwirrt aufgeregt um {{player}} herum!",
         "{{pet}} zeigt eine strahlende Zufriedenheit und tanzt um {{player}}.",
         "{{pet}} strahlt Zufriedenheit aus und cabriotiert fröhlich in der Nähe von {{player}} !",
-        "{{pet}} feiert diesen Sieg, indem er fröhlich um {{player}}herumhüpft.",
+        "{{pet}} feiert diesen Sieg, indem er fröhlich um {{player}} herumhüpft.",
         "{{pet}} jubelt und macht begeisterte Sprünge um {{player}} !",
         "{{pet}} zeigt seine Freude durch energische Sprünge in der Nähe von {{player}}.",
         "{{pet}} zeigt offensichtliches Glück, wenn sie stolz um {{player}} herumschwirrt!",
-        "{{pet}} drückt seinen Stolz aus, indem er fröhlich um {{player}}herumtollt.",
+        "{{pet}} drückt seinen Stolz aus, indem er fröhlich um {{player}} herumtollt.",
         "{{pet}} sprüht vor Enthusiasmus und wirbelt energisch in der Nähe von {{player}} herum!",
         "{{pet}} strahlt Zufriedenheit aus und pariert siegreich vor {{player}}.",
         "{{pet}} zeigt seine Zufriedenheit, indem er kräftig um {{player}} herumspringt!",
@@ -2889,9 +2889,9 @@
         "{{pet}} strahlt vor Glück und dreht sich stolz um {{player}} !"
       ],
       "trained": [
-        "{{pet}} bleibt ruhig und zufrieden, was ein Beweis für seine hervorragende Ausbildung ist.",
+        "{{pet}} bleibt ruhig und zufrieden, ein Beweis für eine hervorragende Ausbildung.",
         "{{pet}} zeigt eine ruhige Selbstsicherheit, die von seiner perfekten Disziplin zeugt.",
-        "{{pet}} steht stolz da, wie der gut dressierte Gefährte, der er ist.",
+        "{{pet}} steht stolz da, wie ein gut dressierter Gefährte.",
         "{{pet}} behält seine gewohnte Gelassenheit, die ein Zeichen für eine vorbildliche Dressur ist.",
         "{{pet}} zeigt eine verhaltene Zufriedenheit, die eines gut erzogenen Tieres würdig ist.",
         "{{pet}} behält seine legendäre Ruhe, die ein Beweis für seine erfolgreiche Dressur ist.",
@@ -2920,54 +2920,54 @@
       "intro": "{{emote}} | **{{fighter}}** ",
       "attacksResults": {
         "critical": [
-          "führt eine {{attack}} durch! Perfekt ausgeführt!",
-          "führt eine {{attack}} durch! Sie ist wunderschön!",
-          "führt eine großartige {{attack}} durch! Perfekt ausgeführt!",
-          "führt eine {{attack}} durch! Unglaublich erfolgreich!",
-          "realisiert eine {{attack}} ! Total brutal!",
-          "führt eine {{attack}} durch! Das war riskant, aber es geht durch!",
-          "wirft eine gute {{attack}} !",
-          "verwendet eine {{attack}} ! Sie ist PERFEKT!",
-          "verwendet eine {{attack}} ! Magistral!",
-          "realisiert eine erhabene {{attack}} !",
-          "führt eine {{attack}} durch! Sie ist perfekt!",
-          "führt eine {{attack}} durch! Der Angriff ist absolut verrückt!",
-          "verpasst seinem Gegner eine {{attack}} ! Gnadenlos!",
-          "führt eine {{attack}} durch! Es ist ein Blitzschlag!",
-          "realisiert eine {{attack}} ! OH MEIN GOTT DAS IST UNGLAUBLICH!",
-          "wählt eine {{attack}} ! Sehr gute Initiative!",
-          "führt eine {{attack}} durch! Dies ist eine ausgezeichnete {{attack}} !",
-          "führt eine {{attack}} durch! Kritischer Treffer!",
-          "wütet mit einer {{attack}} auf seinen Gegner los!"
+          "führt {{article}} „{{attack}}“ durch! Perfekt ausgeführt!",
+          "führt {{article}} „{{attack}}“ durch! Das ist wunderschön!",
+          "führt {{article}} „{{attack}}“ großartig aus! Perfekt ausgeführt!",
+          "führt {{article}} „{{attack}}“ durch! Unglaublich erfolgreich!",
+          "vollführt {{article}} „{{attack}}“! Total brutal!",
+          "führt {{article}} „{{attack}}“ durch! Das war riskant, aber es geht durch!",
+          "startet {{article}} „{{attack}}“ mit Bravour!",
+          "verwendet {{article}} „{{attack}}“! Das ist PERFEKT!",
+          "verwendet {{article}} „{{attack}}“! Meisterhaft!",
+          "vollführt {{article}} „{{attack}}“ auf erhabene Weise!",
+          "führt {{article}} „{{attack}}“ durch! Das ist perfekt!",
+          "führt {{article}} „{{attack}}“ durch! Der Angriff ist absolut verrückt!",
+          "verpasst seinem Gegner {{article}} „{{attack}}“! Gnadenlos!",
+          "führt {{article}} „{{attack}}“ durch! Das schlägt ein wie ein Blitz!",
+          "vollführt {{article}} „{{attack}}“! OH MEIN GOTT DAS IST UNGLAUBLICH!",
+          "wählt {{article}} „{{attack}}“! Sehr gute Initiative!",
+          "führt {{article}} „{{attack}}“ durch! Das Ergebnis ist ausgezeichnet!",
+          "führt {{article}} „{{attack}}“ durch! Kritischer Treffer!",
+          "stürzt sich wütend auf seinen Gegner und führt {{article}} „{{attack}}“ durch!"
         ],
         "normal": [
-          "führt eine {{attack}} durch!",
-          "startet eine {{attack}} !",
-          "verwendet eine {{attack}} !",
-          "realisiert eine {{attack}} !"
+          "führt {{article}} „{{attack}}“ durch!",
+          "startet {{article}} „{{attack}}“!",
+          "verwendet {{article}} „{{attack}}“!",
+          "vollführt {{article}} „{{attack}}“!"
         ],
         "maxUses": [
-          "versucht, eine {{attack}}zu verwenden , aber das schlägt fehl!"
+          "versucht, {{article}} „{{attack}}“ zu verwenden, aber das schlägt fehl!"
         ],
         "charging": [
-          "bereitet sich auf die Durchführung einer {{attack}} vor!"
+          "bereitet {{article}} „{{attack}}“ vor!"
         ],
         "missed": [
-          "realisiert eine {{attack}} ! Wir haben schon Besseres gesehen...",
-          "startet eine {{attack}} ! Mittelmäßig.",
-          "führt eine {{attack}} durch! Das ist nicht sehr erfolgreich.",
-          "führt eine {{attack}} durch! Das ist nicht sehr effektiv...",
-          "wählt eine {{attack}} ! Das Ergebnis ist ziemlich erbärmlich.",
-          "realisiert eine {{attack}} ! Das war nicht die beste Wahl ...",
-          "führt eine {{attack}} durch! Nicht getroffen!",
-          "führt eine {{attack}} durch! Der Angriff scheitert kläglich!",
-          "macht einen schlechten {{attack}} ! Ein grausamer Mangel an Technik für den französischen Spieler!",
-          "führt eine {{attack}} durch! Was für ein Fehler!",
-          "führt eine {{attack}} durch! Es war riskant und ging nicht durch!",
-          "wirft eine schlechte {{attack}} !",
-          "verwendet eine {{attack}} ! Eine unkluge Wahl!",
-          "wählt eine {{attack}} ! Schlechte Initiative ...",
-          "führt eine {{attack}} durch! Dies ist eine schlechte {{attack}} !"
+          "vollführt {{article}} „{{attack}}“! Wir haben schon Besseres gesehen...",
+          "startet {{article}} „{{attack}}“! Mittelmäßig.",
+          "führt {{article}} „{{attack}}“ durch! Das ist nicht sehr erfolgreich.",
+          "führt {{article}} „{{attack}}“ durch! Das ist nicht sehr effektiv...",
+          "wählt {{article}} „{{attack}}“! Das Ergebnis ist ziemlich erbärmlich.",
+          "vollführt {{article}} „{{attack}}“! Das war nicht die beste Wahl...",
+          "führt {{article}} „{{attack}}“ durch! Nicht getroffen!",
+          "führt {{article}} „{{attack}}“ durch! Der Angriff scheitert kläglich!",
+          "führt {{article}} „{{attack}}“ schlecht aus! Ein grausamer Mangel an Technik für den französischen Spieler!",
+          "führt {{article}} „{{attack}}“ durch! Was für ein Fehler!",
+          "führt {{article}} „{{attack}}“ durch! Es war riskant und ging nicht durch!",
+          "startet {{article}} „{{attack}}“, aber nur mit Mühe!",
+          "verwendet {{article}} „{{attack}}“! Eine unkluge Wahl!",
+          "wählt {{article}} „{{attack}}“! Schlechte Initiative...",
+          "führt {{article}} „{{attack}}“ durch! Das Ergebnis ist schlecht!"
         ]
       },
       "fightActionEffects": {
@@ -3071,7 +3071,7 @@
     }
   },
   "equip": {
-    "title": "{{pseudo}}Verwaltung der Ausrüstung",
+    "title": "{{pseudo}}, Verwaltung der Ausrüstung",
     "mainDescription": "Wählen Sie eine Kategorie aus, um Ihre Ausrüstung zu verwalten.",
     "categoryHeader": "**{{category}}**",
     "equippedSection": "{emote:equipCommand.equipped} **ausgestattetes Objekt:**",
@@ -3081,7 +3081,7 @@
     "reserveFull": "Volle Reserve",
     "swapSection": "{emote:equipCommand.swap} **Tauschen :**",
     "noItems": "Sie müssen sich um keine Ausrüstung kümmern!",
-    "closeTitle": "{{pseudo}}Schließen der Ausrüstung",
+    "closeTitle": "{{pseudo}}, Schließen der Ausrüstung",
     "closeDescription": "Sie haben das Ausstattungsmenü geschlossen.",
     "errors": {
       "invalid": "Diese Aktion ist nicht mehr möglich: Ihre Ausrüstung hat sich in der Zwischenzeit geändert.",
@@ -3098,7 +3098,7 @@
       "cancel": "Sie trinken keinen Zaubertrank.",
       "uselessRemedy": "{emote:itemNatures.8} Keines deiner Heilmittel hilft dir gerade. Du behältst alle."
     },
-    "title": "{{pseudo}}Sie haben einen Trank getrunken!",
+    "title": "{{pseudo}}, Sie haben einen Trank getrunken!",
     "descriptionNoBonus": "{emote:unitValues.{{nature}}} Sie konsumieren einen Trank... Er scheint nicht sehr wirksam zu sein",
     "description": "{emote:unitValues.{{nature}}} $t(commands:drink.natureText.{{nature}}) **{{value}}**!",
     "natureText": {
@@ -3108,7 +3108,7 @@
     },
     "collectorTitleOneObject": "{{pseudo}} Bestätigung :",
     "collectorDescOneObject": "Möchten Sie Ihren Trank trinken?\n\n{{object}}",
-    "collectorTitle": "{{pseudo}}Wählen Sie Ihren Trank aus!",
+    "collectorTitle": "{{pseudo}}, Wählen Sie Ihren Trank aus!",
     "collectorDesc": "Wählen Sie aus der folgenden Liste einen Trank zum Trinken aus:",
     "collectorRefuseOption": "Abbrechen",
     "menuPlaceholder": "Wählen Sie einen Trank aus",
@@ -3138,8 +3138,8 @@
     "sellDescription": "{{pseudo}} möchte einen Vertrauten für `{{price, number}}{emote:unitValues.money}` verkaufen",
     "petFieldName": "Vertraute verkauft :",
     "sellFooter": "Weitere Informationen über den Verkauf von Haustieren erhalten Sie mit dem Befehl help petsell.",
-    "successTitle": "{{pseudo}}Erfolgreiche Transaktion!",
-    "successDescription": "{{pet}} folgt Ihnen nun. Kümmern Sie sich gut darum!"
+    "successTitle": "{{pseudo}}, Erfolgreiche Transaktion!",
+    "successDescription": "{{pet}} folgt Ihnen nun. Kümmern Sie sich gut darum!\n\n{emote:unitValues.money} **{{treasury, number}}** wurden der Schatzkammer der Gilde **{{guildName}}** hinzugefügt."
   },
   "defense": {
     "title": "Verteidigungsstil von {{pseudo}}",
@@ -3251,11 +3251,11 @@
     },
     "title": "{emote:commands.classes} Die Klasse wechseln :",
     "desc": "Wählen Sie eine Klasse aus der folgenden Liste aus, um weitere Informationen zu erhalten.\n",
-    "display": "{{name}}\n\n{emote:commands.classesDescription} `{{description}}`\n\nMöchten Sie in diese Klasse wechseln? Sie können die Klasse erst nach {{time}}wechseln.",
-    "success": "{{pseudo}}Ihre Klasse wurde geändert!",
+    "display": "{{name}}\n\n{emote:commands.classesDescription} `{{description}}`\n\nMöchten Sie in diese Klasse wechseln? Sie können die Klasse erst nach {{time}} wechseln.",
+    "success": "{{pseudo}}, Ihre Klasse wurde geändert!",
     "newClass": "Ihre neue Klasse ist : **{{name}}**",
     "lostDefensePersonality": "Deine neue Klasse verfügt nicht über den von dir gewählten Verteidigungsstil {emote:defensePersonalities.{{personality}}} **{{name}}**: Dieser wurde abgeschafft. Sieh dir {command:defense} an, um zu erfahren, wie sich dein Charakter nun verteidigt.",
-    "confirm": "{{pseudo}}Sie haben die folgende Klasse ausgewählt:",
+    "confirm": "{{pseudo}}, Sie haben die folgende Klasse ausgewählt:",
     "error": {
       "canceledPurchase": "Klassenwechsel abgesagt.",
       "sameClass": "Sie gehören bereits zu dieser Klasse.",
@@ -3269,13 +3269,13 @@
     "noItemToSell": "Sie haben leider keine Gegenstände in Ihrem Vorrat!",
     "confirmSell": "Sind Sie sicher, dass Sie sich von {{item}} für **{{value, number}}** {emote:unitValues.money} trennen wollen?",
     "sellCanceled": "Der Verkauf wurde tatsächlich storniert!",
-    "sellTitle": "{{pseudo}}Bestätigung :",
+    "sellTitle": "{{pseudo}}, Bestätigung :",
     "soldMessage": "Sie haben {{item}} für **{{value, number}}** {emote:unitValues.money} verkauft!",
-    "soldMessageTitle": "{{pseudo}}Sie haben eine Ausrüstung verkauft.",
+    "soldMessageTitle": "{{pseudo}}, Sie haben eine Ausrüstung verkauft.",
     "potionDestroyedTitle": "Sie haben einen Trank zerstört.",
     "potionDestroyedMessage": "**{{item}}** wurde in ein Waschbecken geschüttet.",
-    "soldMessageAlreadyOwnTitle": "{{pseudo}}Sie haben eine Ausrüstung erhalten, die Sie bereits besessen haben.",
-    "titleChoiceEmbed": "{{pseudo}}Verkauf von Gegenständen",
+    "soldMessageAlreadyOwnTitle": "{{pseudo}}, Sie haben eine Ausrüstung erhalten, die Sie bereits besessen haben.",
+    "titleChoiceEmbed": "{{pseudo}}, Verkauf von Gegenständen",
     "sellField": "{{name}} | {{value, number}} {emote:unitValues.money}",
     "throwAwayField": "{{name}} | {emote:other.trash}",
     "confirmThrowAway": "Sind Sie sicher, dass Sie {{item}} wegwerfen möchten?",
@@ -3290,7 +3290,7 @@
     "transferCancelled": "Der Transfer wurde abgebrochen.",
     "situationChanged": "Bei der Übertragung ist etwas schief gelaufen. Bitte versuchen Sie es noch einmal.",
     "noPet": "Sie haben keine Begleiter, die Sie transferieren können, und die Hütte Ihrer Gilde ist leer.",
-    "confirmTransferTitle": "{{pseudo}}Die Übertragung wurde durchgeführt.",
+    "confirmTransferTitle": "{{pseudo}}, Die Übertragung wurde durchgeführt.",
     "confirmSwitch": "**{{oldPet}}** bleibt nun in der Hütte und **{{newPet}}** folgt Ihnen!",
     "confirmDeposit": "**{{oldPet}}** wurde in der Zuflucht Ihrer Gilde abgegeben!",
     "confirmWithdraw": "**{{newPet}}** folgt Ihnen von nun an!",
@@ -3302,7 +3302,7 @@
     "refuseButton": "Übertragung abbrechen",
     "backButton": "Zurück",
     "withdrawPlaceholder": "Wählen Sie einen Begleiter zum Entfernen",
-    "switchPlaceholder": "Wählen Sie einen Vertrauten, den Sie gegen {{pet}}eintauschen möchten.",
+    "switchPlaceholder": "Wählen Sie einen Vertrauten, den Sie gegen {{pet}} eintauschen möchten.",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "feistyError": "Sie können einen galligen Begleiter nicht übertragen.",
     "petOnExpedition": "Ihr Begleiter befindet sich derzeit auf einer Expedition und kann nicht übertragen werden.",
@@ -3324,7 +3324,7 @@
       "veryVeryHappy": "Ihr Vertrauter ist satt und springt vor Freude auf und ab!",
       "dislike": "Ihrem Vertrauten scheint das Essen nicht zu schmecken..."
     },
-    "feedTitle": "{{pseudo}}Fütterung Ihres Haustieres",
+    "feedTitle": "{{pseudo}}, Fütterung Ihres Haustieres",
     "feedDescription": "Wählen Sie eine Nahrung für **{{pet}}**:",
     "feedFoodBullet": "- **{{food}}** ({{amount, number}} / {{maxAmount, number}})",
     "cancelButton": "Abbrechen",
@@ -3336,17 +3336,17 @@
       "noPoints": "Die Liga-Belohnung ist nur für Spieler verfügbar, die in der vorherigen Saison gekämpft haben.",
       "alreadyClaimed": "Sie haben Ihre Liga-Belohnung für diese Saison bereits abgeholt."
     },
-    "title": "{{pseudo}}Sie haben Ihre Liga-Belohnung erhalten!",
+    "title": "{{pseudo}}, Sie haben Ihre Liga-Belohnung erhalten!",
     "description": {
-      "first": "Sie haben die vorherige Liga mit **{{glory, number}} Ruhm beendet. {emote:unitValues.glory}**\n\n**Sie schließen auf dem $t(models:ordinals.get, {\"count\": {{rank}}, \"context\":\"feminine\", \"ordinal\": true}) Platz ab!**\nIhre endgültige Liga ist : **{emote:leagues.{{leagueId}}~ } $t(models:leagues.{{leagueId}})**.\n\n{emote:unitValues.money} Verdientes Geld: **{{money, number}}**!\n{emote:unitValues.xp} Gewonnene Erfahrung: **{{xp, number}}**!\n{emote:unitValues.score} Verdiente Punkte: **{{score, number}}**!\n{emote:unitValues.glory} Am Ende der Saison wurde dir ein Abzeichen verliehen.\n{emote:rewards.item} Sie erhalten eine zufällige Ausrüstung!",
-      "other": "Sie haben die vorherige Liga mit **{{glory, number}} Ruhm beendet. {emote:unitValues.glory}**\n\n Sie schließen mit $t(models:ordinals.get, {\"count\": {{rank}}, \"ordinal\": true}) ab!\nIhre endgültige Liga ist : **{emote:leagues.{{leagueId}}~ }$t(models:leagues.{{leagueId}})**.\n\n{emote:unitValues.money} Verdientes Geld : **{{money, number}}**!\n{emote:unitValues.xp} Gewonnene Erfahrung: **{{xp, number}}**!\n{emote:unitValues.score} Verdiente Punkte: **{{score, number}}**!\n{emote:rewards.item} Sie erhalten eine zufällige Ausrüstung!"
+      "first": "Sie haben die vorherige Liga mit **{{glory, number}} Ruhm beendet. {emote:unitValues.glory}**\n\n**Sie schließen auf dem $t(models:ordinals.get, {\"count\": {{rank}}, \"context\":\"feminine\", \"ordinal\": true}) Platz ab!**\nIhre endgültige Liga ist : **{emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}})**.\n\n{emote:unitValues.money} Verdientes Geld: **{{money, number}}**!\n{emote:unitValues.xp} Gewonnene Erfahrung: **{{xp, number}}**!\n{emote:unitValues.score} Verdiente Punkte: **{{score, number}}**!\n{emote:unitValues.glory} Am Ende der Saison wurde dir ein Abzeichen verliehen.\n{emote:rewards.item} Sie erhalten eine zufällige Ausrüstung!",
+      "other": "Sie haben die vorherige Liga mit **{{glory, number}} Ruhm beendet. {emote:unitValues.glory}**\n\n Sie schließen auf dem $t(models:ordinals.get, {\"count\": {{rank}}, \"ordinal\": true}) Platz ab!\nIhre endgültige Liga ist : **{emote:leagues.{{leagueId}}}$t(models:leagues.{{leagueId}})**.\n\n{emote:unitValues.money} Verdientes Geld : **{{money, number}}**!\n{emote:unitValues.xp} Gewonnene Erfahrung: **{{xp, number}}**!\n{emote:unitValues.score} Verdiente Punkte: **{{score, number}}**!\n{emote:rewards.item} Sie erhalten eine zufällige Ausrüstung!"
     }
   },
   "guildStorage": {
     "embed": {
       "title": "Lagerhaus der Gilde {{guildName}}",
       "descriptionTitle": "**Essen**: ",
-      "description": "Nahrung ist nützlich, um alle Ihre Haustiere zu ernähren. Wenn es Ihnen ausgeht, können Sie es über den Befehl {command:guildshop}kaufen."
+      "description": "Nahrung ist nützlich, um alle Ihre Haustiere zu ernähren. Wenn es Ihnen ausgeht, können Sie in der Stadt welche kaufen."
     },
     "food": {
       "title": "{emote:foods.{{foodId}}} $t(models:foods.{{foodId}}, {\"context\": \"capitalized\"})",
@@ -3364,8 +3364,8 @@
     },
     "confirmationMessage": {
       "title": {
-        "confirmation": "{{pseudo}}Bestätigung :",
-        "confirmed": "{{pseudo}}Ihre Wahl:"
+        "confirmation": "{{pseudo}}, Bestätigung :",
+        "confirmed": "{{pseudo}}, Ihre Wahl:"
       },
       "description": {
         "confirmation": {
@@ -3388,19 +3388,19 @@
   "giveBadge": {
     "alreadyHaveBadge": "Der Spieler hat bereits alle Abzeichen, die es im Spiel gibt.",
     "selectBadgePlaceholder": "Wählen Sie ein Abzeichen, das der Spieler erhalten soll",
-    "selectBadgeTitle": "{{pseudo}}Auswahl eines Namensschildes",
+    "selectBadgeTitle": "{{pseudo}}, Auswahl eines Namensschildes",
     "selectBadgeDesc": "Wählen Sie aus einer der folgenden Listen ein Abzeichen aus, das Sie dem Spieler geben möchten:",
-    "confirmTitle": "{{pseudo}}Bestätigung",
+    "confirmTitle": "{{pseudo}}, Bestätigung",
     "confirmDesc": "Möchten Sie dem Spieler wirklich das Abzeichen {{badge}} geben?"
   },
   "setPlayerInfo": {
-    "playerModifiedTitle": "{{pseudo}}Änderung eines Spielers",
+    "playerModifiedTitle": "{{pseudo}}, Änderung eines Spielers",
     "playerModifiedDesc": "Der Spieler wurde erfolgreich geändert!\n\nID: **{{keycloakId}}**\nBenutzername: **{{pseudo}}**"
   },
   "fightHistory": {
     "noHistory": "Sie haben noch keine Kämpfe in Ihrem Verlauf.",
-    "title": "{{pseudo}}Geschichte der Kämpfe",
-    "historyLine": "{{date}}\n{{attackSentence}}\n**Ergebnis:** {{resultSentence}}\n**Ihr Ruhm:** {emote:unitValues.glory} {{meInitialGlory, number}} -> {{meFinalGlory, number}}{{meLeagueChange}} }\n**Gegnerischer Ruhm:** {emote:unitValues.glory} {{opponentInitialGlory, number}} -> {{opponentFinalGlory, number}}",
+    "title": "{{pseudo}}, Geschichte der Kämpfe",
+    "historyLine": "{{date}}\n{{attackSentence}}\n**Ergebnis:** {{resultSentence}}\n**Ihr Ruhm:** {emote:unitValues.glory} {{meInitialGlory, number}} -> {{meFinalGlory, number}}{{meLeagueChange}}\n**Gegnerischer Ruhm:** {emote:unitValues.glory} {{opponentInitialGlory, number}} -> {{opponentFinalGlory, number}}",
     "kingGuardFightLine": "{{date}}\n{emote:fightCommand.crossedSwords} Es war kein Gegner verfügbar: Du hast gegen **{{guard}}** der Stufe {{guardLevel}} ({emote:classes.{{guardClassId}}} $t(models:classes.{{guardClassId}}))\n**Ergebnis:** {{resultSentence}}\n**Ruhm:** {emote:unitValues.glory} Es stand kein Ruhm auf dem Spiel",
     "attackSentence": {
       "attacker": "{emote:fightCommand.crossedSwords} Sie haben angegriffen **{{opponent}}** ({emote:classes.{{opponentClassId}}} $t(models:classes.{{opponentClassId}}))",
@@ -3433,7 +3433,7 @@
   },
   "deletecode": {
     "title": "Code zum Löschen eines Kontos",
-    "success": "**Löschcode generiert**\n\n**Discord ID:** `{{discordId}}`\n**Keycloak ID:** `{{keycloakId}}`\n` **Code:** `{{code}}`\n\nSenden Sie diesen Code per E-Mail an den Benutzer. Er muss eine DM an den Bot senden mit:\n`DELETE ACCOUNT {{code}}`",
+    "success": "**Löschcode generiert**\n\n**Discord ID:** `{{discordId}}`\n**Keycloak ID:** `{{keycloakId}}`\n**Code:** `{{code}}`\n\nSenden Sie diesen Code per E-Mail an den Benutzer. Er muss eine DM an den Bot senden mit:\n`DELETE ACCOUNT {{code}}`",
     "userNotFound": "Es wurden keine Nutzer mit dieser Discord-ID gefunden."
   },
   "exportgdpr": {

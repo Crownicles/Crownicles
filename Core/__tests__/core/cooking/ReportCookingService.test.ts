@@ -853,7 +853,7 @@ describe("craft outputs", () => {
 			const [packet] = await craft("petfood_salad_1", craftResult({ bonusOutput: true }));
 
 			expect(lockedGuild.addFood).toHaveBeenCalledWith(PetConstants.PET_FOOD.HERBIVOROUS_FOOD, 1, NumberChangeReason.COOKING);
-			expect(CookingService.feedPetFromSurplus).toHaveBeenCalledWith(lockedCook, pet, PetConstants.PET_FOOD.HERBIVOROUS_FOOD);
+			expect(CookingService.feedPetFromSurplus).toHaveBeenCalledWith(lockedCook, pet, PetConstants.PET_FOOD.HERBIVOROUS_FOOD, expect.any(Array));
 			expect(Materials.giveMaterial).not.toHaveBeenCalled();
 			expect(packet).toMatchObject({
 				petFood: {
@@ -861,6 +861,28 @@ describe("craft outputs", () => {
 				},
 				bonusOutput: true
 			});
+		});
+
+		it("should announce the mission completed by the pet fed with the surplus, between the craft answer and the later missions (#5230)", async () => {
+			lockedGuild = guildWithPantry(saladCap() - 1);
+			const petCompletion = new MissionsCompletedPacket();
+			const cookCompletion = new MissionsCompletedPacket();
+			vi.mocked(CookingService.getHungryCompatiblePet).mockResolvedValue({} as PetEntity);
+			vi.mocked(CookingService.feedPetFromSurplus).mockImplementation((_player, _pet, _foodType, response) => {
+				response.push(petCompletion);
+				return Promise.resolve();
+			});
+			vi.mocked(MissionsController.update).mockImplementationOnce((player, response) => {
+				response.push(cookCompletion);
+				return Promise.resolve(player);
+			});
+
+			const response = await craft("petfood_salad_1", craftResult({ bonusOutput: true }));
+
+			expect(response).toHaveLength(3);
+			expect(response[0]).toBeInstanceOf(CommandReportCookingCraftRes);
+			expect(response[1]).toBe(petCompletion);
+			expect(response[2]).toBe(cookCompletion);
 		});
 
 		it("should recycle the whole surplus of a full pantry when no pet is hungry, counting it as collected materials", async () => {

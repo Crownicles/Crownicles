@@ -514,7 +514,7 @@
       "you discover an old, abandoned wooden hut, you decide to explore it and discover only an old grimoire that seems to have been lying around for years..."
     ],
     "reward": "{emote:unitValues.money} Money: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Points: **The number of points will depend on your final ranking.**\n{emote:rewards.item} A random equipment.",
-    "endMessage": "\n\n{emote:commands.report} \"Have an adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) that will find this text, **if you keep your glory until the end of the season**, you will be able to win these rewards:\n\n{{rewards}}\"\n\nYou will be back on your way, while enjoying your {{time}} bonus .",
+    "endMessage": "\n\n{emote:commands.report} \"To the adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) who finds this text: **if you keep your glory until the end of the season**, you will be able to win these rewards:\n\n{{rewards}}\"\n\nYou get back on your way, glad that you will be able to collect your bonus {{time}}.",
     "notEnoughFight": "\n\n{emote:commands.report} \"To the adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) who finds this text, **if you complete a few fights from {command:fight}**, you will be able to win these rewards:\n\n{{rewards}}\"\n\nYou quickly get back on your way, fearing that you won't manage to fight enough players before the season ends {{time}}.",
     "rewardToday": "\n\n{emote:commands.report} \"**League rewards are available!** Collect your reward before the end of the week from {command:leaguebonus}!\"\n\nYou resume your journey, looking forward to collecting your bonus."
   },
@@ -1994,7 +1994,7 @@
       "The wise dwarf observes **{{pet}}** with unusual suspicion. He confides that he has already had the pleasure of admiring a creature of this kind, but that this one makes him uneasy. He murmurs that this creature seems to be there without really being there, like an echo or a living shadow. He shakes his head and walks away, letting slip that he must meditate on this mystery."
     ],
     "badge": [
-      "{emote:badges.sincerity} You have shown sincere admiration for Talvar's creature. As a sign of respect, you part carrying a badge symbolizing this meeting."
+      "{emote:badges.animal_lover} You have shown sincere admiration for Talvar's creature. As a sign of respect, you part carrying a badge symbolizing this meeting."
     ]
   },
   "infoFight": {
@@ -2819,7 +2819,7 @@
         ],
         "noPlantSpace": [
           "Théobald wanted to offer you a plant, but your inventory is already full. It shrugs with a smile and wishes you well.",
-          "The gardener searches in his reserves, but finds that you have **no space to transport a plant. He advises you to cut a plant."
+          "The gardener searches through his reserves, but finds that you have **no space left** to carry a plant. He advises you to free up a slot."
         ],
         "refused": [
           "You politely delineate Théobald's offer. The gardener puts the seed in his bag with an comprehensive smile and wishes you well.",

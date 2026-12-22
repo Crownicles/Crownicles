@@ -592,10 +592,11 @@ interface PetFoodOutputParams {
 	recipe: CookingRecipeData;
 	guild: Guild;
 	bonus: boolean;
+	packetsAfterAnswer: CrowniclesPacket[];
 }
 
 async function handlePetFoodOutput({
-	player, recipe, guild, bonus
+	player, recipe, guild, bonus, packetsAfterAnswer
 }: PetFoodOutputParams): Promise<CraftOutputResult> {
 	if (!recipe.petFood) {
 		return {};
@@ -616,7 +617,9 @@ async function handlePetFoodOutput({
 
 	const surplus = effectiveQuantity - storedQuantity;
 	const surplusResult = surplus > 0
-		? await handlePetFoodSurplus(player, recipe, surplus)
+		? await handlePetFoodSurplus(player, recipe, {
+			foodType: recipe.petFood.type, quantity: surplus
+		}, packetsAfterAnswer)
 		: {};
 
 	return {
@@ -630,17 +633,23 @@ async function handlePetFoodOutput({
 	};
 }
 
+interface PetFoodSurplus {
+	foodType: string;
+	quantity: number;
+}
+
 async function handlePetFoodSurplus(
 	player: Player,
 	recipe: CookingRecipeData,
-	surplus: number
+	surplus: PetFoodSurplus,
+	packetsAfterAnswer: CrowniclesPacket[]
 ): Promise<Partial<CraftPetFoodResult>> {
 	const result: Partial<CraftPetFoodResult> = {};
-	let remaining = surplus;
+	let remaining = surplus.quantity;
 
-	const hungryPet = await CookingService.getHungryCompatiblePet(player, recipe.petFood!.type);
+	const hungryPet = await CookingService.getHungryCompatiblePet(player, surplus.foodType);
 	if (hungryPet) {
-		await CookingService.feedPetFromSurplus(player, hungryPet, recipe.petFood!.type);
+		await CookingService.feedPetFromSurplus(player, hungryPet, surplus.foodType, packetsAfterAnswer);
 		result.fedFromSurplus = true;
 		remaining--;
 	}
@@ -716,6 +725,7 @@ interface CraftOutputParams {
 		bonusOutput: boolean;
 	};
 	guild: Guild | null;
+	packetsAfterAnswer: CrowniclesPacket[];
 }
 
 async function processSuccessfulCraftOutput({
@@ -723,7 +733,8 @@ async function processSuccessfulCraftOutput({
 	player,
 	recipe,
 	guild,
-	result
+	result,
+	packetsAfterAnswer
 }: CraftOutputParams): Promise<CraftOutputResult> {
 	const bonus = result.bonusOutput;
 	switch (recipe.outputType) {
@@ -734,7 +745,7 @@ async function processSuccessfulCraftOutput({
 		case CookingOutputType.PET_FOOD:
 			return guild
 				? await handlePetFoodOutput({
-					player, recipe, guild, bonus
+					player, recipe, guild, bonus, packetsAfterAnswer
 				})
 				: {};
 		case CookingOutputType.MATERIAL:
@@ -750,7 +761,7 @@ async function processFailedCraftOutput({
 	context,
 	player,
 	recipe
-}: Omit<CraftOutputParams, "result" | "guild">): Promise<CraftOutputResult> {
+}: Omit<CraftOutputParams, "result" | "guild" | "packetsAfterAnswer">): Promise<CraftOutputResult> {
 	if (recipe.outputType === CookingOutputType.POTION) {
 		return await handleFailedPotionOutput(player, context);
 	}
@@ -1025,7 +1036,9 @@ function buildTimePotionLimitBlock({
 
 type CraftReply = {
 	context: PacketContext;
-	discoveryPackets: CrowniclesPacket[];
+
+	/** Packets produced while cooking, before the craft answer exists: they are sent right after it */
+	packetsAfterAnswer: CrowniclesPacket[];
 };
 
 async function executeReadyCookingCraftUnderLock(
@@ -1034,7 +1047,7 @@ async function executeReadyCookingCraftUnderLock(
 ): Promise<CrowniclesPacket[]> {
 	const response: CrowniclesPacket[] = [];
 	const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(craftContext.player);
-	const result = await executeCraftWithinWeeklyLimitUnderLock(craftContext, reply.discoveryPackets);
+	const result = await executeCraftWithinWeeklyLimitUnderLock(craftContext, reply.packetsAfterAnswer);
 	if (!result) {
 		return [await buildBlockedCraftResponse(buildTimePotionLimitBlock(craftContext))];
 	}
@@ -1047,7 +1060,8 @@ async function executeReadyCookingCraftUnderLock(
 		player: craftContext.player,
 		recipe: craftContext.recipe,
 		result,
-		guild: craftContext.guild
+		guild: craftContext.guild,
+		packetsAfterAnswer: reply.packetsAfterAnswer
 	});
 	const updatedSlots = await CookingService.getSlotRecipes({
 		player: craftContext.player,
@@ -1148,20 +1162,20 @@ export async function handleCookingCraft(
 	}
 
 	try {
-		const discoveryPackets: CrowniclesPacket[] = [];
+		const packetsAfterAnswer: CrowniclesPacket[] = [];
 		const response = await withLockedPlayerAndMissions(
 			data.player.id,
 			lockedPlayer => craftUnderLock(lockedPlayer, data.home.id, packet, {
-				context, discoveryPackets
+				context, packetsAfterAnswer
 			}),
 			getCraftLockKeys(data, packet.recipeId)
 		);
 
 		/*
-		 * A first dose can finish a campaign before the craft answer exists. Discord consumes the first packet as that answer,
-		 * and what the dose completed comes before what the craft then announces, so that the quests never go backwards
+		 * A first dose or a pet fed with the surplus can finish a mission before the craft answer exists. Discord consumes the first
+		 * packet as that answer, and what they completed comes before what the craft then announces, so that the quests never go backwards
 		 */
-		response.splice(1, 0, ...discoveryPackets);
+		response.splice(1, 0, ...packetsAfterAnswer);
 		return response;
 	}
 	catch (error) {

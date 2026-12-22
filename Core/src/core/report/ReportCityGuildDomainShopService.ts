@@ -27,6 +27,9 @@ import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 interface DepositTreasuryResult {
 	packet: CrowniclesPacket;
+
+	/** Announcements of the missions progressed by the spent money, sent after the answer to the deposit */
+	missionPackets: CrowniclesPacket[];
 	logParams: GuildTreasuryDepositLogParams | null;
 }
 
@@ -73,6 +76,7 @@ async function runTreasuryDepositUnderLock(
 			if (lockedPlayer.money < grossAmount) {
 				return {
 					packet: makePacket(CommandReportGuildDomainDepositTreasuryErrorRes, { error: GUILD_DOMAIN_ERROR.NOT_ENOUGH_MONEY }),
+					missionPackets: [],
 					logParams: null
 				};
 			}
@@ -82,8 +86,9 @@ async function runTreasuryDepositUnderLock(
 			lockedGuild.treasury += treasuryDeposited;
 			await lockedGuild.save();
 
+			const missionPackets: CrowniclesPacket[] = [];
 			await lockedPlayer.spendMoney({
-				amount: grossAmount, response: [], reason: NumberChangeReason.SHOP
+				amount: grossAmount, response: missionPackets, reason: NumberChangeReason.SHOP
 			});
 			await lockedPlayer.save();
 
@@ -93,6 +98,7 @@ async function runTreasuryDepositUnderLock(
 					newPlayerMoney: lockedPlayer.money,
 					newTreasury: lockedGuild.treasury
 				}),
+				missionPackets,
 				logParams: {
 					keycloakId: player.keycloakId,
 					guild: lockedGuild,
@@ -138,11 +144,11 @@ export async function handleGuildDomainDepositTreasury(keycloakId: string, packe
 	logGuildTreasuryDeposit(result.logParams);
 
 	/*
-	 * Push the command response before the mission update so it lands first in
+	 * Push the command response before the mission packets so it lands first in
 	 * the batch (mirrors the cooking-craft ordering; see AsyncPacketSender
 	 * notification handling and issue #4380).
 	 */
-	response.push(result.packet);
+	response.push(result.packet, ...result.missionPackets);
 	if (result.logParams !== null) {
 		await MissionsController.update(player, response, { missionId: "depositGuildTreasury" });
 	}

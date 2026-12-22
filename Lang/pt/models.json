@@ -255,7 +255,7 @@
     "8": "Lançadores de pedras",
     "9": "Aparadores"
   },
-  "classFormat": "{emote:classes.{{id}} $t(models:classes.{{id}})}",
+  "classFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}})",
   "classPluralFormat": "{emote:classes.{{id}}} $t(models:classes_plural.{{id}})",
   "classWithStatsFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}}) :\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{initialBreath, number}} / {{maxBreath, number}} | {emote:unitValues.health} {{health, number}}",
   "class_descriptions": {
@@ -291,12 +291,12 @@
     },
     "scentOfBlood": {
       "generalEffect": "é acompanhado por **{{petNickname}}**, que sentiu o cheiro a sangue: o tubarão morde o adversário ferido e abre uma ferida que sangra abundantemente.",
-      "success": "vê **{{petNickname}}** entrar em frenesi, enlouquecido pelo sangue que ainda escorre: o tubarão atira-se sobre o adversário e morde-o selvaticamente.",
+      "success": "vê **{{petNickname}}** entrar em frenesi por causa do sangue que ainda escorre: o tubarão atira-se sobre o adversário e morde-o selvaticamente.",
       "failure": "vê **{{petNickname}}** perder o rasto da sua presa: a hemorragia do adversário parou e o tubarão afasta-se."
     },
     "unstoppable": {
       "generalEffect": "ganha impulso ao lado de **{{petNickname}}**, cuja corrida pesada ganha velocidade: os seus ataques corpo a corpo são cada vez mais fortes.",
-      "success": "é arrastado pelo **{{petNickname}}**, que avança a toda a velocidade: parece que já nada o consegue parar.",
+      "success": "é arrastado pela corrida desenfreada de **{{petNickname}}**: parece que já nada consegue parar o animal.",
       "failure": "fica paralisado e **{{petNickname}}** perde todo o seu ímpeto; vai ser preciso recomeçar do início."
     },
     "woundedPrey": {
@@ -304,21 +304,25 @@
     },
     "drowning": {
       "customMessage": "agarra o seu adversário com um dos seus tentáculos e mergulha-o debaixo de água, sendo que apenas os adversários com fôlego escapam ilesos.",
+      "article": "um",
       "name_one": "Afogamento",
       "name_other": "Afogamento"
     },
     "sepulcralHunger": {
       "customMessage": "sente a fraqueza da sua presa e ataca com uma ferocidade redobrada, os seus olhos brilham com um brilho predador.",
+      "article": "uma",
       "name_one": "Fome sepulcral",
       "name_other": "Fomes sepulcrais"
     },
     "aerialDiveAttack": {
       "customMessage": "salta no ar para mergulhar sobre o seu adversário, mas este consegue mantê-lo à distância com os seus ataques.",
+      "article": "um",
       "name_one": "Ataque de mergulho aéreo",
       "name_other": "Ataques aéreos de mergulho"
     },
     "abyssalAura": {
       "customMessage": "utiliza uma aura abissal que comprime os pulmões do adversário e mergulha a sua alma num terror paralisante, reduzindo a regeneração do seu fôlego.",
+      "article": "uma",
       "name_one": "Aura abissal",
       "name_other": "Auras abissais"
     },
@@ -329,16 +333,19 @@
     },
     "ambush": {
       "customMessage": "está a esconder-se para preparar uma emboscada...",
+      "article": "uma",
       "name_one": "Emboscada",
       "name_other": "Emboscadas"
     },
     "aqueousEvasion": {
       "customMessage": "escorrega para fora do alcance num vórtice aquoso e atrasa o seu adversário.",
+      "article": "um",
       "name_one": "Esquivar da água",
       "name_other": "Esquiva da água"
     },
     "benediction": {
       "description": "Faz parte do grupo \"acções dos deuses\". Falha se uma ação divina já tiver sido executada em combate. Aumenta todos os atributos de quem a usa. Quanto mais tarde no combate a bênção for usada, maior será o aumento dos atributos.",
+      "article": "uma",
       "name_one": "Bênção",
       "name_other": "Bênçãos"
     },
@@ -360,11 +367,13 @@
     },
     "blizzardRageAttack": {
       "customMessage": "invoca a fúria do nevão no seu adversário, mas os ventos gelados já estão a assolar a arena.",
+      "article": "um",
       "name_one": "Ataque de fúria do Blizzard",
       "name_other": "Ataques de fúria do Blizzard"
     },
     "boomerangAttack": {
       "description": "Este ataque pode infligir até 2 retornos de dano.",
+      "article": "um",
       "name_one": "Ataque boomerang",
       "name_other": "Ataques de boomerang"
     },
@@ -375,6 +384,7 @@
       "success": "cavalga nas costas de **{{petNickname}}** para andar mais depressa."
     },
     "boulderTossAttack": {
+      "article": "um",
       "name_one": "Ataque com pedras",
       "name_other": "Ataques com pedras"
     },
@@ -384,6 +394,7 @@
     },
     "breathTakingAttack": {
       "description": "Causa poucos danos, mas pode roubar o fôlego ou abrandar o ritmo do adversário.",
+      "article": "um",
       "name_one": "Ataque de explosão",
       "name_other": "Ataques de roubo de fôlego"
     },
@@ -397,63 +408,76 @@
       "stop": "já não está queimado."
     },
     "callOfTheSea": {
+      "article": "uma",
       "name_one": "Chamada de ataque do mar",
       "name_other": "Chamadas de ataque dos mares"
     },
     "callPack": {
       "customMessage": "chama a sua alcateia com um uivo estridente.",
+      "article": "um",
       "name_one": "Chamar a matilha",
       "name_other": "Chamadas para a matilha"
     },
     "canonAttack": {
       "description": "A precisão deste ataque é reduzida em adversários que se movam rapidamente. Um bónus de dano é aplicado a este ataque se o adversário for muito lento. O adversário pode ser abrandado por este ataque. Causa mais danos se for usado várias vezes seguidas.",
+      "article": "um",
       "name_one": "Ataque de canhão",
       "name_other": "Ataques de canhão"
     },
     "chargeChargeMaelstromAttack": {
       "customMessage": "está paralisado e prepara-se para desencadear uma catástrofe.",
+      "article": "um",
       "name_one": "Maelstrom",
       "name_other": "Maelströms"
     },
     "chargeChargeRadiantBlastAttack": {
       "customMessage": "carrega a sua energia e prepara-se para lançar um ataque poderoso.",
+      "article": "um",
       "name_one": "Ataque de Raio Explosivo Radiante",
       "name_other": "Ataques explosivos de raios radiantes"
     },
     "chargeChargingAttack": {
       "description": "Ataque de 2 turnos. Durante a primeira ronda, a defesa do jogador é aumentada em 50%. Durante a segunda ronda, a defesa é reduzida, infligindo danos pesados no processo.",
+      "article": "um",
       "name_one": "Ataque carregado",
       "name_other": "Ataques carregados"
     },
     "chargeClubSmashAttack": {
+      "article": "um",
       "name_one": "Ataque a um clube",
       "name_other": "Ataques a clubes"
     },
     "chargeDeluge": {
       "customMessage": "concentra a sua energia primordial, o céu escurece e os relâmpagos começam a passar por ele.",
+      "article": "um",
       "name_one": "Ataque de dilúvio",
       "name_other": "Ataques de dilúvio"
     },
     "chargeMaelstromAttack": {
       "customMessage": "continua a concentrar a sua energia, pronto para libertar um poder devastador.",
+      "article": "um",
       "name_one": "Maelstrom",
       "name_other": "Maelströms"
     },
     "chargeRadiantBlastAttack": {
       "customMessage": "continua a carregar a sua energia e prepara-se para lançar um ataque poderoso.",
+      "article": "um",
       "name_one": "Ataque de Raio Explosivo Radiante",
       "name_other": "Ataques explosivos de raios radiantes"
     },
     "chargeUltimateAttack": {
       "description": "Requer um turno para carregar o ataque. Se o atacante tiver menos de 45% da sua energia, este ataque não pode falhar. Este ataque só pode ser usado uma vez por jogador e por batalha.",
+      "article": "um",
       "name_one": "Ataque final",
       "name_other": "Ataques finais"
     },
     "chargingAttack": {
+      "article": "um",
       "name_one": "Ataque carregado",
       "name_other": "Ataques carregados"
     },
     "clawAttack": {
+      "article": "um",
       "name_one": "Ataque com garras",
       "name_other": "Ataques com garras"
     },
@@ -461,6 +485,7 @@
       "success": "é apoiado na sua luta por **{{petNickname}}** que dá ao seu adversário um grande golpe de garra."
     },
     "clubSmashAttack": {
+      "article": "um",
       "name_one": "Ataque a um clube",
       "name_other": "Ataques a clubes"
     },
@@ -473,6 +498,7 @@
     "concentration": {
       "description": "Falha se usares esta ação enquanto estiveres alterado. A alteração \"concentrado\" aumenta consideravelmente o dano infligido pelo lutador afetado durante o turno seguinte.",
       "customMessage": "concentra-se e prepara-se para atacar com mais força.",
+      "article": "uma",
       "name_one": "Concentração",
       "name_other": "Concentrações"
     },
@@ -485,13 +511,14 @@
     },
     "counterAttack": {
       "description": "Repete a mesma ação que o teu adversário acabou de realizar. Causa mais danos contra monstros. Não funciona com certos ataques, nem se o adversário não tiver atacado.",
+      "article": "um",
       "name_one": "Ataque riposte",
       "customMessage": "não conseguiu ripostar.",
       "name_other": "Os ataques ripostam"
     },
     "createBomb": {
       "generalEffect": "é apoiado na sua luta por **{{petNickname}}** que finge assediar ferozmente o seu adversário com bicadas precisas e dolorosas.",
-      "failure": "não recebeu a ajuda de **{{petNickname}}** que, por prudência, se absteve de atuar, consciente de que a sua intervenção era mais suscetível de ferir o seu amo do que o adversário! Talvez ele tivesse sido menos escrupuloso se tivesse sentido que estavas em perigo...",
+      "failure": "não recebeu a ajuda de **{{petNickname}}** que, por prudência, preferiu não agir: a sua intervenção era mais suscetível de ferir o seu amo do que o adversário! Sentir que estavas em perigo talvez lhe tivesse tirado os escrúpulos...",
       "success": "tira partido do talento de **{{petNickname}}** que preparou discretamente uma bomba potente. Depois de ativar o detonador, sai a correr com todas as suas forças!"
     },
     "crush": {
@@ -501,10 +528,12 @@
     },
     "crystallineArmorAttack": {
       "customMessage": "brilha a sua armadura cristalina na esperança de ferir o seu adversário, mas as pontas afiadas permanecem intactas.",
+      "article": "um",
       "name_one": "Ataque de armadura cristalina",
       "name_other": "Ataques de armaduras cristalinas"
     },
     "crystalShardAttack": {
+      "article": "um",
       "name_one": "Ataque com fragmento de cristal",
       "name_other": "Ataques de estilhaços de cristal"
     },
@@ -516,10 +545,12 @@
     },
     "cursedAttack": {
       "description": "Maldito seja o adversário, talvez venha a sofrer as consequências no futuro... Enquanto estiver amaldiçoado, o adversário recupera menos energia com os cuidados e sofre o ataque sombrio com toda a potência. Cura o lançador se o adversário tiver mais de 40% da sua energia.",
+      "article": "um",
       "name_one": "Ataque amaldiçoado",
       "name_other": "Ataques amaldiçoados"
     },
     "skeletonCursedAttack": {
+      "article": "um",
       "name_one": "Feitiço mortal",
       "name_other": "Feitiços mortais"
     },
@@ -531,22 +562,26 @@
     },
     "cursedOfTheSea": {
       "customMessage": "condena o seu opositor à condenação pelo mar.",
+      "article": "uma",
       "name_one": "Maldição do mar",
       "name_other": "Maldições do mar"
     },
     "darkAttack": {
       "description": "Não tem muito em conta a defesa do adversário. É mais eficaz contra um jogador com um ataque elevado. Muito poderosa na primeira utilização, enfraquece a cada nova utilização bem-sucedida e recupera força quando o lançador não a utiliza durante algumas ações. Atinge sempre um adversário amaldiçoado com toda a potência. A sua potência atual é exibida no botão.",
+      "article": "um",
       "name_one": "Ataque negro",
       "name_other": "Ataques negros"
     },
     "defenseBuff": {
       "description": "Quanto mais esta ação for executada em sucessão, maior será o bónus de defesa.",
       "customMessage": "prepara-se para se defender...",
+      "article": "um",
       "name_one": "Reforço da defesa",
       "name_other": "Reforço da defesa"
     },
     "deluge": {
       "customMessage": "desencadeia uma tempestade cataclísmica, com relâmpagos e torrentes de água a cair sobre ti.",
+      "article": "uma",
       "name_one": "Inundação",
       "name_other": "Inundações"
     },
@@ -558,16 +593,19 @@
     },
     "divineAttack": {
       "description": "A precisão deste ataque aumenta com a duração do combate. Faz parte do grupo \"acções dos deuses\". Falha se 2 acções dos deuses já tiverem sido executadas no combate.",
+      "article": "um",
       "name_one": "Ataque divino",
       "name_other": "Ataques divinos"
     },
     "celestialLightning": {
       "customMessage": "invoca um relâmpago celestial para atingir o adversário.",
+      "article": "uns",
       "name_one": "Relâmpagos celestiais",
       "name_other": "Relâmpagos celestiais"
     },
     "earthquake": {
       "customMessage": "abala a terra, e só o mais forte dos adversários pode resistir-lhe.",
+      "article": "um",
       "name_one": "Terramoto",
       "name_other": "Terramotos"
     },
@@ -578,35 +616,41 @@
     },
     "energeticAttack": {
       "description": "Parte dos danos causados por este ataque é devolvida ao lançador sob a forma de cura. Ignora parte da defesa do adversário. Inflige mais danos a um adversário que acabou de descansar. A cura é reduzida contra monstros.",
+      "article": "um",
       "name_one": "Ataque energético",
       "name_other": "Ataques energéticos"
     },
     "eruptionAttack": {
       "customMessage": "faz com que o vulcão entre em erupção, e só os adversários mais rápidos conseguem evitar a erupção.",
+      "article": "uma",
       "name_one": "Erupção",
       "name_other": "Erupções"
     },
     "familyMealAttack": {
+      "article": "umas",
       "name_one": "Refeições em família",
       "name_other": "Refeições em família"
     },
     "fatalFlight": {
       "customMessageFail": "convoca corvos espectrais mas o seu animal de estimação ordena-lhes que regressem ao nada.",
       "customMessage": "invoca corvos espectrais que se lançam sobre o seu adversário, dilacerando-o por todo o lado.",
+      "article": "um",
       "name_one": "Voo fatídico",
       "name_other": "Voos fatídicos"
     },
     "fireAttack": {
       "description": "Queima o teu adversário. A alteração \"queimado\" inflige danos ao teu adversário ao longo do tempo.",
+      "article": "um",
       "name_one": "Ataque de incêndio",
       "name_other": "Ataques de fogo"
     },
     "titanFireAttack": {
+      "article": "uma",
       "name_one": "Bola de fogo",
       "name_other": "Bolas de fogo"
     },
     "fishProtectAgainstFire": {
-      "afraid": "pede a **{{petNickname}}** que o ajude a não se queimar, mas **{{petNickname}}** está demasiado assustado para o ajudar.",
+      "afraid": "pede a **{{petNickname}}** que o ajude a não se queimar, mas **{{petNickname}}** tem demasiado medo para o ajudar.",
       "success": "é tratado das suas queimaduras por **{{petNickname}}**."
     },
     "frozen": {
@@ -616,10 +660,12 @@
     },
     "aceratedFangs": {
       "customMessage": "morde violentamente com as suas presas afiadas, deixando uma marca sangrenta.",
+      "article": "umas",
       "name_one": "Presas afiadas",
       "name_other": "Presas afiadas"
     },
     "frozenKissAttack": {
+      "article": "um",
       "name_one": "Ataque de beijo congelado",
       "name_other": "Ataques de beijos congelados"
     },
@@ -632,15 +678,18 @@
     "getDirty": {
       "description": "Executado se o atacante tiver estado recentemente em locais sujos. O lutador sentir-se-á repelido ou doente, dependendo da situação.",
       "customMessage": "conseguiu sair de uma situação perigosa sem grandes danos, mas com o sacrifício da sua dignidade e limpeza.",
+      "article": "uma",
       "name_one": "Sujidade",
       "name_other": "Sujidade"
     },
     "glacialBreathAttack": {
+      "article": "um",
       "name_one": "Ataque de explosão de gelo",
       "name_other": "Ataques de rajada de gelo"
     },
     "glacialCaveCollapseAttack": {
       "customMessage": "ruge tão alto que as estalactites de gelo saltam do teto! Mas o inimigo está suficientemente perto para evitar o ataque.",
+      "article": "um",
       "name_one": "Ataque de colapso por congelamento",
       "name_other": "Ataques de colapso arrepiantes"
     },
@@ -648,20 +697,24 @@
       "success": "ordena a **{{petNickname}}** que ataque. O animal fica furioso e começa a bater em tudo o que se aproxima dele."
     },
     "grabAndThrowAttack": {
+      "article": "um",
       "name_one": "Ataque de projétil",
       "name_other": "Ataques de projécteis"
     },
     "guildAttack": {
       "description": "Os jogadores do grémio juntam-se para levar a cabo um poderoso ataque de grupo.",
+      "article": "um",
       "name_one": "Ataque do grémio",
       "name_other": "Ataques de guildas"
     },
     "hammerQuakeAttack": {
       "customMessage": "atinge o chão com uma força titânica, provocando um terramoto! Mas o inimigo levanta-se no ar com o seu companheiro alado, escapando aos tremores.",
+      "article": "um",
       "name_one": "Ataque de martelo sísmico",
       "name_other": "Ataque de martelo sísmico"
     },
     "hardBiteAttack": {
+      "article": "um",
       "name_one": "Poderoso ataque de mordida",
       "name_other": "Poderosos ataques de mordida"
     },
@@ -674,19 +727,23 @@
     },
     "heatDrainAttack": {
       "customMessage": "drena o calor do seu oponente.",
+      "article": "um",
       "name_one": "Dreno de calor",
       "name_other": "Drenos de calor"
     },
     "heatMudAttack": {
+      "article": "um",
       "name_one": "Ataque de lama ardente",
       "name_other": "Ataques de lama ardente"
     },
     "heavyAttack": {
       "description": "Funciona melhor quando o lançador está a descansar. A defesa do inimigo é reduzida durante as primeiras utilizações.",
+      "article": "um",
       "name_one": "Ataque pesado",
       "name_other": "Ataques pesados"
     },
     "hellishScream": {
+      "article": "um",
       "name_one": "Ataque de grito infernal",
       "name_other": "Ataques de gritos infernais"
     },
@@ -699,11 +756,13 @@
     },
     "howlAttack": {
       "customMessage": "grita para o céu.",
+      "article": "um",
       "name_one": "Uivando",
       "name_other": "Uivando"
     },
     "hydraulicHeal": {
       "customMessage": "apela às forças da água para recuperar forças.",
+      "article": "uns",
       "name_one": "Cuidados hidráulicos",
       "name_other": "Cuidados hidráulicos"
     },
@@ -711,16 +770,19 @@
       "success": "é ajudado por **{{petNickname}}** que utiliza os seus poderes hipnóticos para confundir o inimigo."
     },
     "icySeductionAttack": {
+      "article": "um",
       "name_one": "Ataque de sedução gelado",
       "name_other": "Ataque de sedução gelado"
     },
     "inkJet": {
       "customMessage": "lança um poderoso jato de tinta sobre o seu adversário.",
+      "article": "um",
       "name_one": "Jato de tinta",
       "name_other": "Jato de tinta"
     },
     "intenseAttack": {
       "description": "Defende-te eficazmente contra este ataque. Nunca falha contra um adversário mais rápido. Funciona melhor num adversário rápido. Força o lançador a usar a ação \"descansar\" no próximo turno. Não pode matar o oponente.",
+      "article": "um",
       "name_one": "Ataque intenso",
       "name_other": "Ataques intensos"
     },
@@ -732,6 +794,7 @@
     },
     "isStuckInPolarEmbrace": {
       "customMessage": "não consegue segurar o seu adversário, que se consegue libertar com os seus ataques",
+      "article": "um",
       "name_one": "Ataque do abraço polar",
       "name_other": "Ataques do abraço polar"
     },
@@ -739,24 +802,29 @@
       "generalEffect": "pede ajuda a **{{petNickname}}** que, com notável indiferença, olha fixamente para o seu adversário."
     },
     "lavaWaveAttack": {
+      "article": "um",
       "name_one": "Ataque da onda de lava",
       "name_other": "Ataque da onda de lava"
     },
     "lightRayAttack": {
+      "article": "um",
       "name_one": "Ataque de raio de luz",
       "name_other": "Ataques com feixes de luz"
     },
     "maelstromAttack": {
       "customMessage": "desencadeia um turbilhão, combinando ventos e correntes num turbilhão devastador.",
+      "article": "um",
       "name_one": "Maelstrom",
       "name_other": "Maelströms"
     },
     "magicMimicAttack": {
+      "article": "um",
       "name_one": "Ataque mágico mímico",
       "name_other": "Ataques de mímica mágica"
     },
     "magmaBathAttack": {
       "customMessage": "dá um mergulho na lava e recupera energia.",
+      "article": "um",
       "name_one": "Banho de magma",
       "name_other": "Banhos de magma"
     },
@@ -764,11 +832,13 @@
       "success": "recebe a ajuda de **{{petNickname}}** que petrifica o seu adversário com um olhar."
     },
     "mudShotAttack": {
+      "article": "um",
       "name_one": "Ataque com tiro de lama",
       "name_other": "Ataques com tiros de lama"
     },
     "mutiny": {
       "customMessage": "convoca os fantasmas da sua antiga equipa, é uma batalha geral!",
+      "article": "um",
       "name_one": "Motim",
       "name_other": "Motim"
     },
@@ -786,10 +856,12 @@
     },
     "outrageAttack": {
       "customMessage": "fica zangado.",
+      "article": "uma",
       "name_one": "Raiva",
       "name_other": "Raiva"
     },
     "packAttack": {
+      "article": "um",
       "name_one": "Ataque de matilha",
       "name_other": "Ataques de matilha"
     },
@@ -826,6 +898,7 @@
     },
     "petrificationAttack": {
       "customMessage": "petrifica o seu oponente.",
+      "article": "uma",
       "name_one": "Petrificação",
       "name_other": "Petrificações"
     },
@@ -841,6 +914,7 @@
     },
     "piercingAttack": {
       "description": "Ignora quase por completo a defesa do adversário. É provável que o atacante reduza ligeiramente a defesa do adversário.",
+      "article": "um",
       "name_one": "Ataque perfurante",
       "name_other": "Ataques perfurantes"
     },
@@ -855,10 +929,12 @@
     },
     "poisonousAttack": {
       "description": "Mais eficaz no início de um combate. Envenena o teu adversário. Envenenado\" dura pelo menos três turnos e inflige dano ao teu adversário ao longo do tempo.",
+      "article": "um",
       "name_one": "Ataque envenenado",
       "name_other": "Ataques envenenados"
     },
     "spiderPoisonAttack": {
+      "article": "um",
       "name_one": "Jato de veneno",
       "name_other": "Jatos de veneno"
     },
@@ -868,10 +944,12 @@
     },
     "powerfulAttack": {
       "description": "Este ataque tem 25% de hipóteses de causar mais danos, ao custo de atordoar o atacante. Reduz a velocidade do adversário. Após 3 utilizações, o dano do ataque é reduzido em 70%.",
+      "article": "um",
       "name_one": "Ataque poderoso",
       "name_other": "Ataques poderosos"
     },
     "guardianPowerfulAttack": {
+      "article": "um",
       "name_one": "Ataque cortante",
       "name_other": "Ataques contundentes"
     },
@@ -887,21 +965,25 @@
     "protection": {
       "description": "Falha se usares esta ação enquanto tiveres uma alteração de estado. A alteração \"protegida\" dura 3 turnos e impede-te de seres vítima de outra alteração, dando-te um aumento de 30% na tua defesa.",
       "customMessage": "protege-se a si próprio.",
+      "article": "uma",
       "name_one": "Proteção",
       "name_other": "Protecções"
     },
     "quickAttack": {
       "description": "Nunca falha num adversário mais lento. Quanto mais lento for o teu adversário, mais danos este ataque causará.",
+      "article": "um",
       "name_one": "Ataque rápido",
       "name_other": "Ataques rápidos"
     },
     "radiantBlastAttack": {
+      "article": "um",
       "name_one": "Ataque de Raio Explosivo Radiante",
       "name_other": "Ataques explosivos de raios radiantes"
     },
     "rageExplosion": {
       "description": "Liberta a raiva que acumulaste ao longo do caminho no teu inimigo.",
       "customMessage": "liberta a sua fúria sobre o inimigo!",
+      "article": "uma",
       "name_one": "Explosão de raiva",
       "name_other": "Explosões de raiva"
     },
@@ -910,17 +992,20 @@
     },
     "ramAttack": {
       "description": "Se o atacante não ficar atordoado com o ataque, recebe parte do dano infligido. O ataque também pode atordoar o adversário.",
+      "article": "um",
       "name_one": "Ataque de rams",
       "name_other": "Ataques de rams"
     },
     "resting": {
       "description": "Aplicado como uma cura para o lançador. A quantidade de energia recuperada é dividida por 4 após 4 utilizações.",
       "customMessage": "está a descansar...",
+      "article": "um",
       "name_one": "Descanso",
       "name_other": "Descanso"
     },
     "retreat": {
       "customMessage": "retira-se para a sua concha.",
+      "article": "uma",
       "name_one": "Retirada",
       "name_other": "Dobras"
     },
@@ -928,16 +1013,19 @@
       "success": "é apoiado por **{{petNickname}}** que fere o seu adversário após o seu ataque."
     },
     "roarAttack": {
+      "article": "um",
       "name_one": "Rugido",
       "name_other": "Rugidos"
     },
     "rockShieldAttack": {
       "customMessage": "acumula rocha para se defender...",
+      "article": "um",
       "name_one": "Escudo de pedra",
       "name_other": "Escudo de pedra"
     },
     "sabotageAttack": {
       "description": "Ignora completamente a defesa do adversário. Funciona melhor num adversário com pouco ataque. Um ataque de sopro baixo que pode paralisar o lançador. Se isso acontecer, o dano é aumentado.",
+      "article": "um",
       "name_one": "Ataque de sabotagem",
       "name_other": "Ataques de sabotagem"
     },
@@ -949,32 +1037,39 @@
     },
     "shieldAttack": {
       "description": "Usa a defesa do atacante para atacar, enfraquecendo o adversário e reduzindo o seu ataque em 70% durante 2 turnos.",
+      "article": "um",
       "name_one": "Ataque com escudo",
       "name_other": "Ataques com escudo"
     },
     "skeletonShieldAttack": {
+      "article": "uma",
       "name_one": "Cota de malha óssea",
       "name_other": "Armaduras ósseas"
     },
     "simpleAttack": {
       "description": "Um ataque simples.",
+      "article": "um",
       "name_one": "Ataque simples",
       "name_other": "Ataques simples"
     },
     "skeletonSimpleAttack": {
+      "article": "um",
       "name_one": "Impacto ósseo",
       "name_other": "Golpes nos ossos"
     },
     "elementaryPiercingAttack": {
+      "article": "um",
       "name_one": "Brilho elementar",
       "name_other": "Fragmentos elementares"
     },
     "sing": {
       "customMessage": "começa a cantar.",
+      "article": "uma",
       "name_one": "Canção do mar",
       "name_other": "Canções do mar"
     },
     "slamAttack": {
+      "article": "um",
       "name_one": "Ataque de impacto",
       "name_other": "Impactos"
     },
@@ -985,7 +1080,7 @@
       "stop": "acordou."
     },
     "slipping": {
-      "failure": "utiliza o **{{petNickname}}** para deslizar no solo. Este último não é o que desliza mais longe no bloco de gelo, pelo que atinge o adversário com pouca força.",
+      "failure": "utiliza **{{petNickname}}** para deslizar no solo. O animal não é o que desliza mais longe no bloco de gelo, pelo que atinge o adversário com pouca força.",
       "success": "é ajudado por **{{petNickname}}** que desliza pelo chão até embater no adversário."
     },
     "slowed": {
@@ -1001,7 +1096,7 @@
       "success": "é apoiado na sua luta por **{{petNickname}}** que dá uma pequena garra ao seu adversário, que giro..."
     },
     "smallRegen": {
-      "success": "aprende com as capacidades de regeneração de{{petNickname}}** e recupera energia."
+      "success": "aprende com as capacidades de regeneração de **{{petNickname}}** e recupera energia."
     },
     "snowBall": {
       "success": "é ajudado por **{{petNickname}}** que atira uma bola de neve ao seu adversário."
@@ -1014,11 +1109,13 @@
     },
     "solidification": {
       "customMessage": "solidifica e devolve alguns dos danos físicos.",
+      "article": "uma",
       "name_one": "Solidificação",
       "name_other": "Solidificações"
     },
     "spectralRevengeAttack": {
       "customMessage": "não consegue vingar-se do seu adversário.",
+      "article": "uma",
       "name_one": "Vingança espetral",
       "name_other": "Vingança espetral"
     },
@@ -1034,11 +1131,13 @@
     },
     "startPolarEmbraceAttack": {
       "customMessage": "não consegue apanhar a sua adversária, que a mantém a uma distância respeitável com os seus ataques",
+      "article": "um",
       "name_one": "Ataque do abraço polar",
       "name_other": "Ataques do abraço polar"
     },
     "stealth": {
       "customMessage": "esconde-se discretamente para fazer os preparativos que aumentarão o dano do seu próximo ataque...",
+      "article": "uma",
       "name_one": "Discrição",
       "name_other": "Discrições"
     },
@@ -1048,6 +1147,7 @@
     },
     "stoneSkinAttack": {
       "customMessage": "endurece a sua pele e protege-se.",
+      "article": "uma",
       "name_one": "Pele de rocha",
       "name_other": "Peles de rocha"
     },
@@ -1070,6 +1170,7 @@
       "stop": "conseguiu libertar-se da água, mas saiu completamente encharcado."
     },
     "summonAttack": {
+      "article": "uma",
       "name_one": "Convocação de aliados",
       "name_other": "Convocação de aliados"
     },
@@ -1083,6 +1184,7 @@
       "stop": "saiu ileso do animal."
     },
     "tailWhipAttack": {
+      "article": "um",
       "name_one": "Golpe de cauda",
       "name_other": "Ataques de Cue"
     },
@@ -1094,15 +1196,18 @@
     },
     "tentacleBlowAttack": {
       "customMessage": "balança um tentáculo contra o seu adversário.",
+      "article": "um",
       "name_one": "Ataque de tentáculos",
       "name_other": "Ataques de tentáculos"
     },
     "tentacleShield": {
       "customMessage": "sacode os seus tentáculos em todas as direcções, desviando alguns dos projécteis.",
+      "article": "um",
       "name_one": "Escudo de tentáculos",
       "name_other": "Escudos de tentáculos"
     },
     "tidalWave": {
+      "article": "um",
       "name_one": "Ataque de maremoto",
       "name_other": "Ataques de maremoto"
     },
@@ -1110,6 +1215,7 @@
       "success": "recorre a **{{petNickname}}** que, apesar de uma determinação feroz e de esforços incessantes, apenas consegue causar um impacto insignificante no combate."
     },
     "ultimateAttack": {
+      "article": "um",
       "name_one": "Ataque final",
       "name_other": "Ataques finais"
     },
@@ -1126,10 +1232,12 @@
       "success": "é envolvido por um suave brilho dourado enquanto **{{petNickname}}** polvilha pó de fada nas suas feridas, restaurando um pouco da sua energia."
     },
     "waterJet": {
+      "article": "um",
       "name_one": "Ataque com jato de água",
       "name_other": "Ataques com jato de água"
     },
     "wateryGust": {
+      "article": "um",
       "name_one": "Ataque de explosão aquosa",
       "name_other": "Ataques de explosão aquosa"
     },
@@ -1140,24 +1248,29 @@
       "stop": "já não está enfraquecido."
     },
     "webShotAttack": {
+      "article": "um",
       "name_one": "Ataque de lançamento da Web",
       "name_other": "Ataques de lançamento de teia"
     },
     "woundStrike": {
       "customMessage": "aproveita-se do estado do adversário e ataca com toda a força.",
+      "article": "um",
       "name_one": "Golpe na ferida",
       "name_other": "Golpes na ferida"
     },
     "rivalSlash": {
+      "article": "um",
       "name_one": "Corte",
       "name_other": "Cortes"
     },
     "lowBlow": {
+      "article": "um",
       "name_one": "Golpe desleal",
       "name_other": "Golpes desleais"
     },
     "overconfidence": {
       "customMessage": "já se julga vencedor: baixa a guarda e ataca com menos força. O seu adversário aproveita para se recompor.",
+      "article": "um",
       "name_one": "Excesso de confiança",
       "name_other": "Excessos de confiança"
     }
@@ -1650,8 +1763,8 @@
     "coast": "Costa"
   },
   "missions": {
-    "anyFight_one": "{{count}} Combater",
-    "anyFight_other": "{{count}} Lutar",
+    "anyFight_one": "Fazer {{count}} combate",
+    "anyFight_other": "Fazer {{count}} combates",
     "bigFeast": "Assistir a um grande banquete",
     "buyApartment": "Ter uma casa própria",
     "buyHome": "Comprar uma casa",
@@ -1661,19 +1774,19 @@
     "buyItemFromAlderic": "Comprar um artigo de Aldéric",
     "buyTokensFromShop_one": "Comprar {{count}} token {emote:unitValues.token} na loja de tokens",
     "buyTokensFromShop_other": "Comprar {{count}} tokens {emote:unitValues.token} na loja de tokens",
-    "buyUltimateSoups_one": "{{count}} Comprar pelo menos a última sopa",
-    "buyUltimateSoups_other": "{{count}} Comprar pelo menos as últimas sopas",
-    "chooseClass": "{emote:classes.0} Escolha uma classe diferente de Recruta",
-    "chooseClassTier": "{{variantText}} Ter um nível de classe igual ou superior a",
+    "buyUltimateSoups_one": "Comprar pelo menos {{count}} sopa suprema",
+    "buyUltimateSoups_other": "Comprar pelo menos {{count}} sopas supremas",
+    "chooseClass": "Escolher uma classe diferente de {emote:classes.0} Recruta",
+    "chooseClassTier": "Ter uma classe de nível {{variantText}} ou superior",
     "collectMaterials_one": "Recolher {{count}} material de raridade {{variantText}} ou mais",
     "collectMaterials_other": "Recolher {{count}} materiais raros {{variantText}} ou mais",
     "collectRent": "Cobrar a renda de uma habitação",
     "commandFightHistory": "Ver o histórico dos combates",
     "commandMap": "Executar o comando {command:map}",
     "commandMap_app": "Consultar o mapa",
-    "commandMission": "{command:missions}Para encomendar",
+    "commandMission": "Usar o comando {command:missions}",
     "commandMission_app": "Consultar as missões",
-    "commandReport": "{command:report}Para encomendar",
+    "commandReport": "Usar o comando {command:report}",
     "commandReport_app": "Consultar o relatório de viagem",
     "cookPotionRarity": "Preparar uma poção de raridade {{variantText}} ou superior",
     "cookRecipes_one": "Fazer a receita de « {{count}}»",
@@ -1687,16 +1800,16 @@
     "depositChestItem_other": "Guardar {{count}} objetos no cofre da sua casa",
     "depositGuildTreasury_one": "Fazer um depósito em {{count}} no tesouro da vossa guilda",
     "depositGuildTreasury_other": "Fazer {{count}} depósitos no tesouro da sua guilda",
-    "doReports_one": "{{count}} Reportar a",
-    "doReports_other": "{{count}} Elaborar relatórios",
+    "doReports_one": "Fazer {{count}} relatório",
+    "doReports_other": "Fazer {{count}} relatórios",
     "drinkAlcohol": "Beber uma bebida alcoólica",
-    "drinkEnergyPotion_one": "{{count}} Beber uma poção energética",
-    "drinkEnergyPotion_other": "{{count}} Beber poções energéticas",
-    "drinkPotionRarity": "{{variantText}} Beber uma poção de raridade ou superior",
-    "drinkPotionWithoutEffect_one": "{{count}} Beber poção sem efeito",
-    "drinkPotionWithoutEffect_other": "{{count}} Beber poções sem efeito",
-    "drinkPotion_one": "{{count}} Beber poção",
-    "drinkPotion_other": "{{count}} Beber poções",
+    "drinkEnergyPotion_one": "Beber {{count}} poção energética",
+    "drinkEnergyPotion_other": "Beber {{count}} poções energéticas",
+    "drinkPotionRarity": "Beber uma poção de raridade {{variantText}} ou superior",
+    "drinkPotionWithoutEffect_one": "Beber {{count}} poção sem efeito",
+    "drinkPotionWithoutEffect_other": "Beber {{count}} poções sem efeito",
+    "drinkPotion_one": "Beber {{count}} poção",
+    "drinkPotion_other": "Beber {{count}} poções",
     "earnLifePoints_one": "Ganhar {{count}} pontos de vida {emote:unitValues.health}",
     "earnLifePoints_other": "Ganhar {{count}} pontos de vida {emote:unitValues.health}",
     "earnMoney": "Colheita {{count, number}} {emote:unitValues.money}",
@@ -1707,32 +1820,32 @@
     "earnTokensInOneExpedition_other": "Ganhe tokens {{count}} {emote:unitValues.token} num único envio",
     "earnXP": "Ganhar {{count, number}} {emote:unitValues.xp}",
     "enchantItem": "Encantar uma arma ou um escudo",
-    "exploreDifferentPlaces": "{{count}} Explorar diferentes locais",
-    "fightAttacks": "{{count}} {{variantText}} Fazer em combates",
-    "fightHealthPercent_one": "{{count}} {{variantText}}Ganhar com menos de % da sua vida restante",
-    "fightHealthPercent_other": "{{count}} {{variantText}}Vencer combates com menos de % da sua vida restante",
+    "exploreDifferentPlaces": "Explorar {{count}} locais diferentes",
+    "fightAttacks": "Fazer {{count}} {{variantText}} em combates",
+    "fightHealthPercent_one": "Ganhar {{count}} combate com menos de {{variantText}}% da tua vida restante",
+    "fightHealthPercent_other": "Ganhar {{count}} combates com menos de {{variantText}}% da tua vida restante",
     "fightMinTurns_one": "Vencer a batalha {{count}} de pelo menos {{variantText}} rondas",
     "fightMinTurns_other": "Vencer {{count}} combates de, pelo menos, {{variantText}} assaltos",
-    "fightStreak": "{{count}} Lutar durante dias seguidos",
-    "findOrBuyItem_one": "{{count}} Encontrar ou comprar",
-    "findOrBuyItem_other": "{{count}} Procurar ou comprar artigos",
-    "finishWithAttack": "{{count}}{{variantText}} Utilizar para acabar com o adversário",
+    "fightStreak": "Fazer um combate durante {{count}} dias seguidos",
+    "findOrBuyItem_one": "Encontrar ou comprar {{count}} item",
+    "findOrBuyItem_other": "Encontrar ou comprar {{count}} itens",
+    "finishWithAttack": "Usar {{count}} vezes {{variantText}} para acabar com o adversário",
     "fromPlaceToPlace": "{{variantText}}",
     "gainRage_one": "Ganhe {{count}} pontos de raiva {emote:unitValues.rage} derrotando animais selvagens",
     "gainRage_other": "Ganhe {{count}} pontos de raiva {emote:unitValues.rage} derrotando animais selvagens",
-    "goToPlace": "{{variantText}}Viajar para",
+    "goToPlace": "Viajar até {{variantText}}",
     "guildDailyFromSomeoneElse": "Receber uma recompensa da guilda sem a ter reclamado",
-    "guildDaily_one": "{{count}} Receber recompensa da guilda",
-    "guildDaily_other": "{{count}} Receber recompensas da guilda",
+    "guildDaily_one": "Receber {{count}} recompensa da guilda",
+    "guildDaily_other": "Receber {{count}} recompensas da guilda",
     "guildHasPoints": "Ajuda a tua guilda a obter mais {{count, number}} pontos de guilda {emote:unitValues.guildPoint}",
     "guildLevel": "Fazer parte de uma guilda de nível {{count, number}} ou superior",
-    "haveItemRarity": "{{variantText}} Equipamento raro ou melhor",
+    "haveItemRarity": "Possuir um equipamento de raridade {{variantText}} ou melhor",
     "havePet": "Ter um animal de estimação consigo",
     "haveGardenTalisman": "Possuir o $t(models:talisman.remoteHarvest)",
     "depositPetInShelter": "Deixar ou libertar o seu animal de estimação",
     "petCaress": "Acariciar o seu animal de estimação",
     "petAssistedFight": "Obter ajuda do seu animal de estimação em combate",
-    "havePotions": "{{count}} Possuir poções ao mesmo tempo",
+    "havePotions": "Possuir {{count}} poções ao mesmo tempo",
     "healInBed_one": "Tratar-se {{count}} vezes numa cama",
     "healInBed_other": "Tratar-se {{count}} vezes numa cama",
     "innMeal_one": "Comer {{count}} refeições na pousada",
@@ -1741,11 +1854,11 @@
     "joinGuildHouse": "Fazer parte de um domínio de guilda",
     "joinMemberOnBoat": "Juntar-se a um membro na ilha",
     "joinPVEIsland": "Chegar à ilha misteriosa",
-    "kingsMoneyValue": "{emote:unitValues.money} Receber menos de 6.500 em dinheiro do rei",
+    "kingsMoneyValue": "Obter menos de 6500 {emote:unitValues.money} no dinheiro do rei",
     "maxTokensReached_one": "Atingir o número máximo de fichas {emote:unitValues.token} {{count}} vezes",
     "maxTokensReached_other": "Atingir o número máximo de fichas {emote:unitValues.token} {{count}} vezes",
-    "meetDifferentPlayers_one": "{{count}} Conhecer o jogador",
-    "meetDifferentPlayers_other": "{{count}} Conhecer jogadores diferentes",
+    "meetDifferentPlayers_one": "Conhecer {{count}} jogador",
+    "meetDifferentPlayers_other": "Conhecer {{count}} jogadores diferentes",
     "meetGruffo": "Conheça o Gruffo",
     "meetHermit": "Conhecer um eremita",
     "meetSirRowan_one": "Receber {{count}} conselhos de luta de Sir Rowan",
@@ -1768,14 +1881,14 @@
     "petEarnHealth": "Obter vida de um animal de estimação",
     "plantSeed": "Plantar uma semente no seu jardim",
     "reachCookingLevel": "Tornar-se um « $t(models:cooking.grades.roaster) » na cozinha",
-    "reachGlory": "{{count}} pontos de glória {emote:unitValues.glory} ou mais",
-    "reachLevel": "{{count}}Atingir o nível",
-    "reachScore": "{{count}} {emote:unitValues.score}Pontuação acima",
-    "recoverAlteration_one": "{{count}} Recuperação de",
-    "recoverAlteration_other": "{{count}} Recuperação de",
+    "reachGlory": "Ter {{count}} pontos de glória {emote:unitValues.glory} ou mais",
+    "reachLevel": "Atingir o nível {{count}}",
+    "reachScore": "Ter uma pontuação superior a {{count}} {emote:unitValues.score}",
+    "recoverAlteration_one": "Recuperar de {{count}} alteração de estado",
+    "recoverAlteration_other": "Recuperar de {{count}} alterações de estado",
     "replaceMission": "Substituir uma missão",
-    "sellItemWithGivenCost_one": "{{count}} {{variantText}} {emote:unitValues.money}Vender equipamento por mais de",
-    "sellItemWithGivenCost_other": "{{count}} {{variantText}} {emote:unitValues.money}Vender equipamento por mais de",
+    "sellItemWithGivenCost_one": "Vender {{count}} equipamento por mais de {{variantText}} {emote:unitValues.money}",
+    "sellItemWithGivenCost_other": "Vender {{count}} equipamentos por mais de {{variantText}} {emote:unitValues.money}",
     "sellItems_one": "Vender {{count}}",
     "sellItems_other": "Vender {{count}} itens",
     "sellOrTradePet": "Vender uma mascote a outro jogador",
@@ -1812,12 +1925,12 @@
     "cookPotionRarity": "$t(items:rarities.{{variant}})",
     "haveItemRarity": "$t(items:rarities.{{variant}})",
     "fightMinTurns": "{{variant}}",
-    "fromPlaceToPlace_order": "{{place1}}{{place2}} {{time}} Fazer - em menos de horas",
-    "fromPlaceToPlace_noOrder": "{{place1}}{{place2}} {{time}} - (ou vice-versa) em menos de horas",
+    "fromPlaceToPlace_order": "Fazer {{place1}}-{{place2}} em menos de {{time}} horas",
+    "fromPlaceToPlace_noOrder": "Fazer {{place1}}-{{place2}} (ou vice-versa) em menos de {{time}} horas",
     "fromPlaceToPlace_secondPart": "Aceder a {{place}} antes de {{time}}",
-    "goToPlace": "{emote:mapTypes.{{mapType}} $t(models:map_locations.{{variant}}.name)}",
-    "fightAttacks": "{emote:fightActions.{{variant}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})}",
-    "finishWithAttack": "{emote:fightActions.{{variant}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})}"
+    "goToPlace": "{emote:mapTypes.{{mapType}}} $t(models:map_locations.{{variant}}.name)",
+    "fightAttacks": "{emote:fightActions.{{variant}}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})",
+    "finishWithAttack": "{emote:fightActions.{{variant}}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})"
   },
   "materialRarityNames": {
     "1": "município",
@@ -2223,6 +2336,216 @@
     "9_female": "Semear",
     "9_male": "Carne de porco"
   },
+  "petNameGenders": {
+    "0_female": "female",
+    "0_male": "male",
+    "100_male": "male",
+    "100_female": "male",
+    "101_male": "male",
+    "101_female": "male",
+    "102_male": "male",
+    "102_female": "female",
+    "103_male": "male",
+    "103_female": "male",
+    "10_female": "female",
+    "10_male": "male",
+    "11_female": "female",
+    "11_male": "female",
+    "12_female": "male",
+    "12_male": "male",
+    "13_female": "female",
+    "13_male": "male",
+    "14_female": "female",
+    "14_male": "female",
+    "15_female": "female",
+    "15_male": "female",
+    "16_female": "female",
+    "16_male": "male",
+    "17_female": "female",
+    "17_male": "male",
+    "18_female": "female",
+    "18_male": "female",
+    "19_female": "female",
+    "19_male": "female",
+    "1_female": "male",
+    "1_male": "male",
+    "20_female": "female",
+    "20_male": "female",
+    "21_female": "male",
+    "21_male": "male",
+    "22_female": "male",
+    "22_male": "male",
+    "23_female": "female",
+    "23_male": "male",
+    "24_female": "female",
+    "24_male": "male",
+    "25_female": "male",
+    "25_male": "male",
+    "26_female": "female",
+    "26_male": "female",
+    "27_female": "male",
+    "27_male": "male",
+    "28_female": "female",
+    "28_male": "male",
+    "29_female": "female",
+    "29_male": "male",
+    "2_female": "male",
+    "2_male": "male",
+    "30_female": "male",
+    "30_male": "male",
+    "31_female": "male",
+    "31_male": "male",
+    "32_female": "male",
+    "32_male": "male",
+    "33_female": "male",
+    "33_male": "male",
+    "34_female": "male",
+    "34_male": "male",
+    "35_female": "female",
+    "35_male": "male",
+    "36_female": "male",
+    "36_male": "male",
+    "37_female": "male",
+    "37_male": "male",
+    "38_female": "male",
+    "38_male": "male",
+    "39_female": "male",
+    "39_male": "male",
+    "3_female": "female",
+    "3_male": "male",
+    "40_female": "male",
+    "40_male": "male",
+    "41_female": "female",
+    "41_male": "male",
+    "42_female": "male",
+    "42_male": "male",
+    "43_female": "male",
+    "43_male": "male",
+    "44_female": "male",
+    "44_male": "male",
+    "45_female": "male",
+    "45_male": "male",
+    "46_female": "male",
+    "46_male": "male",
+    "47_female": "female",
+    "47_male": "female",
+    "48_female": "male",
+    "48_male": "male",
+    "49_female": "female",
+    "49_male": "male",
+    "4_female": "male",
+    "4_male": "male",
+    "50_female": "female",
+    "50_male": "male",
+    "51_female": "female",
+    "51_male": "female",
+    "52_female": "male",
+    "52_male": "male",
+    "53_female": "female",
+    "53_male": "male",
+    "54_female": "male",
+    "54_male": "male",
+    "55_female": "female",
+    "55_male": "female",
+    "56_female": "female",
+    "56_male": "male",
+    "57_female": "female",
+    "57_male": "male",
+    "58_female": "female",
+    "58_male": "female",
+    "59_female": "male",
+    "59_male": "male",
+    "5_female": "male",
+    "5_male": "male",
+    "60_female": "male",
+    "60_male": "male",
+    "61_female": "male",
+    "61_male": "male",
+    "62_female": "female",
+    "62_male": "female",
+    "63_female": "male",
+    "63_male": "male",
+    "64_female": "female",
+    "64_male": "male",
+    "65_female": "male",
+    "65_male": "male",
+    "66_female": "male",
+    "66_male": "male",
+    "67_female": "female",
+    "67_male": "male",
+    "68_female": "male",
+    "68_male": "male",
+    "69_female": "female",
+    "69_male": "male",
+    "6_female": "male",
+    "6_male": "male",
+    "70_female": "female",
+    "70_male": "male",
+    "71_female": "male",
+    "71_male": "male",
+    "72_female": "female",
+    "72_male": "male",
+    "73_female": "male",
+    "73_male": "male",
+    "74_female": "male",
+    "74_male": "male",
+    "75_female": "male",
+    "75_male": "male",
+    "76_female": "female",
+    "76_male": "female",
+    "77_female": "male",
+    "77_male": "male",
+    "78_female": "female",
+    "78_male": "female",
+    "79_female": "female",
+    "79_male": "female",
+    "7_female": "male",
+    "7_male": "male",
+    "80_female": "male",
+    "80_male": "male",
+    "81_female": "female",
+    "81_male": "female",
+    "82_female": "male",
+    "82_male": "male",
+    "83_female": "female",
+    "83_male": "female",
+    "84_female": "male",
+    "84_male": "male",
+    "85_female": "male",
+    "85_male": "male",
+    "86_female": "male",
+    "86_male": "male",
+    "87_female": "female",
+    "87_male": "male",
+    "88_female": "male",
+    "88_male": "male",
+    "89_female": "female",
+    "89_male": "male",
+    "8_female": "female",
+    "8_male": "female",
+    "90_female": "male",
+    "90_male": "male",
+    "91_female": "male",
+    "91_male": "male",
+    "92_female": "male",
+    "92_male": "male",
+    "93_female": "female",
+    "93_male": "male",
+    "94_female": "male",
+    "94_male": "male",
+    "95_female": "male",
+    "95_male": "male",
+    "96_female": "male",
+    "96_male": "male",
+    "97_female": "male",
+    "97_male": "male",
+    "98_female": "male",
+    "98_male": "male",
+    "99_male": "female",
+    "99_female": "female",
+    "9_female": "female",
+    "9_male": "female"
+  },
   "potions": {
     "0": "Sem poção",
     "1": "Poção vermelha",
@@ -2437,12 +2760,12 @@
     "carnivorousFood_one": "carne",
     "carnivorousFood_other": "carnes",
     "carnivorousFood_capitalized": "Carne",
-    "ultimateFood_one": "a melhor sopa",
-    "ultimateFood_other": "sopas definitivas",
-    "ultimateFood_capitalized": "A melhor sopa",
-    "commonFood_one": "tratar",
-    "commonFood_other": "doces",
-    "commonFood_capitalized": "Doces"
+    "ultimateFood_one": "sopa suprema",
+    "ultimateFood_other": "sopas supremas",
+    "ultimateFood_capitalized": "Sopa suprema",
+    "commonFood_one": "guloseima",
+    "commonFood_other": "guloseimas",
+    "commonFood_capitalized": "Guloseima"
   },
   "diet_omnivorous": "{emote:diet.omnivorous} Omnívoro",
   "diet_herbivorous": "{emote:diet.herbivorous} Herbívoro",
@@ -2452,8 +2775,8 @@
     "female": "Feminino"
   },
   "talisman": {
-    "anchor": "{emote:expedition.talisman} **Talismã de Ancoragem",
-    "clone": "{emote:expedition.cloneTalisman} **Talismã de clonagem",
+    "anchor": "{emote:expedition.talisman} **Talismã de Ancoragem**",
+    "clone": "{emote:expedition.cloneTalisman} **Talismã de clonagem**",
     "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Sylvester Heart**",
     "veil": "{emote:expedition.veilTalisman} **Talismã do Véu**"
   },
@@ -2472,12 +2795,12 @@
     "koDesc": "{emote:effects.dead} Usa {command:respawn} para partir já com **{{percent, number}}%** da tua vida.\nAo descansar, recuperas vida aos poucos. Terás toda a vida de volta {{time}}.",
     "koDmTitle": "A tua viagem foi interrompida",
     "koDmDesc": "{emote:effects.dead} Perdeste os sentidos. Podes retomar já a viagem com **{{percent, number}}%** da tua vida usando {command:respawn}.\n\nSe ficares no chão, recuperarás as forças aos poucos. Terás toda a vida de volta {{time}}.",
-    "leavePVEIslandTitle": "{{pseudo}}desmaio",
+    "leavePVEIslandTitle": "{{pseudo}}, desmaio",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Sente as suas forças a esvaírem-se, está no seu limite. Desmaias no chão...\n\n{emote:unitValues.lostMoney} Dinheiro perdido: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Pontos de guilda perdidos: **{{guildPointsLost, number}}**",
     "leavePVEIslandDescEnd": "\n\nUm barco vai buscá-lo e levá-lo de volta a uma costa no continente.",
     "levelUp": {
-      "title": "{{pseudo}}Estás a subir um nível!",
+      "title": "{{pseudo}}, estás a subir um nível!",
       "description": "{emote:unitValues.xp} Agora estás no nível **{{level, number}}**!\n\n",
       "rewards": {
         "healthRestored": "{emote:unitValues.health} | A tua vida foi restaurada.",
@@ -2492,7 +2815,7 @@
     }
   },
   "petReceived": {
-    "genericGiveTitle": "{{pseudo}}obter um animal de estimação",
+    "genericGiveTitle": "{{pseudo}}, obter um animal de estimação",
     "genericGiveNoSlot": "Recebe um novo animal de estimação: **{{pet}}**. No entanto, não tens espaço para ele.",
     "genericGiveGuild": "Recebe um novo animal de estimação: **{{pet}}**. Coloca-o na cabana do grémio.",
     "genericGivePlayer": "Recebe um novo animal de estimação: **{{pet}}**. Decide levá-lo consigo."

@@ -41,7 +41,7 @@ export default class PetSmallEventHandler {
 			badge: CrowniclesIcons.badges[Badge.LEGENDARY_PET],
 			randomAnimal: i18n.t("smallEvents:pet.randomAnimal", {
 				lng,
-				context: packet.randomPetSex,
+				context: DisplayUtils.getPetNameGender(lng, packet.randomPetTypeId, packet.randomPetSex).short,
 				randomAnimal: PetUtils.petToShortString(lng, undefined, packet.randomPetTypeId, packet.randomPetSex)
 			})
 		});
