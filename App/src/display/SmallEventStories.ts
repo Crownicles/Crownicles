@@ -212,23 +212,20 @@ function anyAdvice(): string {
 
 function otherPlayerDetails(details: Data): Record<string, unknown> {
 	const petId = num(details, "petId");
-	const hasPet = Boolean(petId) && Boolean(details.petSex);
+	const nickname = str(details, "petName");
+	const pet = petId && details.petSex
+		? {
+			typeId: petId, sex: sex(details.petSex), ...nickname ? { nickname } : {}
+		}
+		: null;
 	const leagueId = num(details, "leagueId");
 	const bossId = str(details, "bossId");
 	return {
 		level: num(details, "level"),
 		...classDisplays(details),
 		advice: anyAdvice(),
-		petEmote: hasPet
-			? petIcon({
-				typeId: petId!, sex: sex(details.petSex)
-			})
-			: "",
-		petName: hasPet
-			? petName({
-				typeId: petId!, sex: sex(details.petSex), ...str(details, "petName") ? { nickname: str(details, "petName") } : {}
-			})
-			: "",
+		petEmote: pet ? petIcon(pet) : "",
+		petName: pet ? petName(pet) : "",
 		guildName: str(details, "guildName"),
 		...equipmentDisplays(details),
 		leagueEmoji: leagueId === undefined ? "" : icon(`leagues.${leagueId}`),

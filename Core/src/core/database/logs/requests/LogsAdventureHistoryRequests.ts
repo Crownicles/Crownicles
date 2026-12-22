@@ -8,6 +8,7 @@ import {
 } from "../../../../../../Lib/src/utils/TimeUtils";
 import { LogsPlayersPossibilities } from "../models/LogsPlayersPossibilities";
 import { LogsPlayers } from "../models/LogsPlayers";
+import { getModelSequelize } from "../../../../../../Lib/src/database/ModelUtils";
 
 type AdventureHistoryRow = Omit<AdventureHistoryEvent, "mapId"> & { mapId: number | null };
 
@@ -50,7 +51,7 @@ export async function getAdventureHistory(playerKeycloakId: string, page = 0, un
 	}
 
 	// The event is logged after its outcome sends the player on, so the arrival is the last travel started strictly before it.
-	const rows = await LogsPlayersPossibilities.sequelize!.query<AdventureHistoryRow>(`
+	const rows = await getModelSequelize(LogsPlayersPossibilities).query<AdventureHistoryRow>(`
 		SELECT entry.date, possibility.bigEventId AS eventId,
 			COALESCE(possibility.possibilityName, :expiredPossibility) AS possibilityId,
 			CAST(possibility.issueIndex AS CHAR) AS outcomeId,

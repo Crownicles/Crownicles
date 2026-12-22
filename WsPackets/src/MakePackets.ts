@@ -41,9 +41,3 @@ export function makeFromClientPacket<Packet extends FromClientPacket>(PacketObje
 	Object.assign(instance, args);
 	return instance;
 }
-
-export function asyncMakeFromClientPacket<Packet extends FromClientPacket>(PacketObject: FromClientPacketLike<Packet>, { ...args }: Packet): Promise<Packet> {
-	const instance = new PacketObject();
-	Object.assign(instance, args);
-	return Promise.resolve(instance);
-}

@@ -129,6 +129,6 @@ export function FightLog({
 	if (!entries.length) {
 		return <Note>{i18n.t("app:battle.opening")}</Note>;
 	}
-	const latestSequence = entries.at(-1)!.sequence;
+	const latestSequence = entries.at(-1)?.sequence;
 	return entries.map(record => <FightLogLine key={record.sequence} record={record} compact={compact} current={record.sequence === latestSequence} />);
 }

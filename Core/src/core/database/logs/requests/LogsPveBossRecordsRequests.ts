@@ -134,7 +134,7 @@ export abstract class LogsPveBossRecordsRequests {
 		monsterId: string;
 		classId: number;
 	}): Promise<number | null> {
-		const rows = await LogsPveFightsResults.sequelize!.query<PveBossBestLevelRow>(`
+		const rows = await getModelSequelize(LogsPveFightsResults).query<PveBossBestLevelRow>(`
 			SELECT MAX(pve.monsterLevel) AS level
 			FROM pve_fights_results pve
 			INNER JOIN players player ON player.id = pve.playerId

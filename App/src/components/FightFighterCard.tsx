@@ -228,11 +228,12 @@ function FighterStats({
 function FighterRole({ fighter }: { fighter: FightFighter }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	const alterationIcon = fighter.alteration ? AppIcons.getIconOrNull(`fightActions.${fighter.alteration}`) : null;
+	const { alteration } = fighter;
+	const alterationIcon = alteration ? AppIcons.getIconOrNull(`fightActions.${alteration}`) : null;
 	return <View style={styles.roleRow}>
 		<View style={[styles.sideMark, { backgroundColor: fighter.isSelf ? colors.blue : colors.red }]} />
 		<Text style={styles.role} numberOfLines={1}>{i18n.t(fighter.isSelf ? "app:arena.you" : "app:arena.opponent")}</Text>
-		{alterationIcon ? <View accessible accessibilityLabel={fightActionName(fighter.alteration!)}><TwemojiIcon emoji={alterationIcon} size={15} /></View> : null}
+		{alteration && alterationIcon ? <View accessible accessibilityLabel={fightActionName(alteration)}><TwemojiIcon emoji={alterationIcon} size={15} /></View> : null}
 		<Info size={14} color={colors.faint} />
 	</View>;
 }

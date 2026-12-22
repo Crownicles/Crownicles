@@ -4,8 +4,6 @@ export const LEAGUE_REWARD_BLOCKERS = {
 	ALREADY_CLAIMED: "alreadyClaimed"
 } as const;
 
-export type LeagueRewardBlocker = typeof LEAGUE_REWARD_BLOCKERS[keyof typeof LEAGUE_REWARD_BLOCKERS];
-
 /**
  * Why the season reward cannot be claimed, so a frontend can say so before the player asks for it.
  * `null` means the reward is claimable right now.

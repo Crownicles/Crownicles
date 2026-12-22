@@ -83,10 +83,9 @@ export class BlessingManager {
 	 * This ensures contributions are not lost across Core restarts.
 	 */
 	private async rebuildContributionsTracker(): Promise<void> {
-		if (this.hasActiveBlessing() && this.cachedBlessing!.lastBlessingTriggeredAt) {
-			this.completedPoolContributions = await crowniclesInstance.logsDatabase.getContributionsOfCompletedPool(
-				this.cachedBlessing!.lastBlessingTriggeredAt
-			);
+		const lastBlessingTriggeredAt = this.cachedBlessing?.lastBlessingTriggeredAt;
+		if (this.hasActiveBlessing() && lastBlessingTriggeredAt) {
+			this.completedPoolContributions = await crowniclesInstance.logsDatabase.getContributionsOfCompletedPool(lastBlessingTriggeredAt);
 		}
 		if (!this.cachedBlessing?.poolStartedAt) {
 			return;
