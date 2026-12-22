@@ -1,5 +1,6 @@
 import type { CityListItem } from "@/src/collectors/CityCollector";
 import { i18n } from "@/src/translations/i18n";
+import { gameRules } from "@/src/rules/GameRules";
 
 const ENCHANTMENT_CATALOG = [
 	{
@@ -26,7 +27,8 @@ const ENCHANTMENT_CATALOG = [
 ];
 
 export function enchantmentCatalogItems(): CityListItem[] {
+	const { enchantments } = gameRules();
 	return ENCHANTMENT_CATALOG.map(entry => ({
-		kind: "info" as const, key: `enchantment-${entry.key}`, iconPath: entry.iconPath, title: i18n.t(entry.titleKey), subtitle: i18n.t(entry.subtitleKey)
+		kind: "info" as const, key: `enchantment-${entry.key}`, iconPath: entry.iconPath, title: i18n.t(entry.titleKey), subtitle: i18n.t(entry.subtitleKey, enchantments)
 	}));
 }

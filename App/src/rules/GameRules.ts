@@ -15,7 +15,9 @@ const GAME_RULES_SECTIONS: Record<keyof GameRules, true> = {
 	onboardingTrials: true,
 	kingChallenge: true,
 	affections: true,
-	respawn: true
+	respawn: true,
+	enchantments: true,
+	royalBlacksmithItemLevel: true
 };
 
 export function hasEveryGameRule(rules: Record<string, unknown>): boolean {

@@ -105,7 +105,9 @@ import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import {
 	useMissionsToClaim, useOwnInventory
 } from "@/src/store/useClaimables";
-import { useTravelAdvicesShown } from "@/src/preferences/TravelAdvicePreference";
+import {
+	TRAVEL_ADVICE_LEVEL, useTravelAdvicesShown
+} from "@/src/preferences/TravelAdvicePreference";
 import { WorldMap } from "@/src/components/WorldMap";
 import { DetailScreen } from "@/src/design/DetailScreen";
 import { Missions } from "@/src/components/Missions";
@@ -396,9 +398,6 @@ function travelAdvice(stopTime: number): string {
 	const advices = i18n.tArrayWithoutCommands("advices:advices");
 	return advices.length === 0 ? "" : advices[Math.abs(stopTime) % advices.length];
 }
-
-/** A newcomer already has the guide to follow; the advices wait until they find their feet. */
-const TRAVEL_ADVICE_LEVEL = 5;
 
 function useTravelAdvice(stopTime: number): string {
 	const shown = useTravelAdvicesShown();

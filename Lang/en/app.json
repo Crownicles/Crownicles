@@ -380,7 +380,7 @@
     },
     "travelAdvices": {
       "label": "Travel tips",
-      "hint": "Tips about the game appear on the Adventure page from level 5."
+      "hint": "Tips about the game appear on the Adventure page from level {{level}}."
     },
     "haptics": {
       "label": "Vibrations",
@@ -1024,19 +1024,19 @@
     "enchantmentCatalog": {
       "title": "Enchantment catalog",
       "attack": "Attack I to III",
-      "attackDetails": "Up to +10% damage · weapons",
+      "attackDetails": "Up to +{{attackPercent, number}}% damage · weapons",
       "pvpPveAttack": "PvP and PvE Attack I to III",
-      "pvpPveAttackDetails": "Up to +12% against players or monsters · weapons",
+      "pvpPveAttackDetails": "Up to +{{targetedAttackPercent, number}}% against players or monsters · weapons",
       "defense": "Defense I to III",
-      "defenseDetails": "Up to −8.3% damage taken · armor",
+      "defenseDetails": "Up to −{{damageTakenPercent, number}}% damage taken · armor",
       "speed": "Speed I to III",
-      "speedDetails": "Up to +20% speed · armor",
+      "speedDetails": "Up to +{{speedPercent, number}}% speed · armor",
       "energy": "Max Energy I to III",
-      "energyDetails": "Up to +9% energy · armor",
+      "energyDetails": "Up to +{{energyPercent, number}}% energy · armor",
       "breath": "Base Breath I to II and Max Breath",
-      "breathDetails": "+2 starting breath, +3 maximum breath",
+      "breathDetails": "+{{baseBreath, number}} starting breath, +{{maxBreath, number}} maximum breath",
       "elemental": "Fire, Frost or Venom Aspect",
-      "elementalDetails": "+20% status effect damage and +25% resistance"
+      "elementalDetails": "+{{alterationDamagePercent, number}}% status effect damage and +{{alterationResistancePercent, number}}% resistance"
     },
     "garden": {
       "plot": "Plot {{slot}}",
@@ -1194,7 +1194,7 @@
       "unavailable": "This action isn't available right now."
     },
     "notes": {
-      "royalBlacksmith": "The royal blacksmith is the only craftsman able to bring equipment to level 5.",
+      "royalBlacksmith": "The royal blacksmith is the only craftsman able to bring equipment to level {{level}}.",
       "enchanter": "Mernil moves to a different city every day and offers a single daily enchantment. He also removes enchantments from your equipment for free.",
       "inn": "A meal is available every {{mealHours}} hours and a room every {{roomHours}} hours.",
       "garden": "You can water every {{hours}} hours. Away from home, you can only harvest the garden.",
@@ -1218,7 +1218,7 @@
       "scrapDealer": "Go to the scrap dealer",
       "recycle": "Recycle equipment",
       "royalBlacksmith": "Go to the royal blacksmith",
-      "royalBlacksmithUpgrade": "Upgrade equipment to level 5",
+      "royalBlacksmithUpgrade": "Upgrade equipment to level {{level}}",
       "gardenHarvest": "Harvest the garden",
       "gardenWater": "Water the garden",
       "gardenCompost": "Compost plants ({{quantity}})",

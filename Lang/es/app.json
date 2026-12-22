@@ -380,7 +380,7 @@
     },
     "travelAdvices": {
       "label": "Consejos de viaje",
-      "hint": "A partir del nivel 5, la página Aventura muestra trucos sobre el juego."
+      "hint": "A partir del nivel {{level}}, la página Aventura muestra trucos sobre el juego."
     },
     "haptics": {
       "label": "Vibración",
@@ -1024,19 +1024,19 @@
     "enchantmentCatalog": {
       "title": "Catálogo de encantamientos",
       "attack": "Ataque I a III",
-      "attackDetails": "Hasta +10 % de daño · armas",
+      "attackDetails": "Hasta +{{attackPercent, number}} % de daño · armas",
       "pvpPveAttack": "Ataque PvP y PvE I a III",
-      "pvpPveAttackDetails": "Hasta +12 % contra jugadores o monstruos · armas",
+      "pvpPveAttackDetails": "Hasta +{{targetedAttackPercent, number}} % contra jugadores o monstruos · armas",
       "defense": "Defensa I a III",
-      "defenseDetails": "Hasta −8,3 % de daño recibido · armaduras",
+      "defenseDetails": "Hasta −{{damageTakenPercent, number}} % de daño recibido · armaduras",
       "speed": "Velocidad I a III",
-      "speedDetails": "Hasta +20 % de velocidad · armaduras",
+      "speedDetails": "Hasta +{{speedPercent, number}} % de velocidad · armaduras",
       "energy": "Energía máxima I a III",
-      "energyDetails": "Hasta +9 % de energía · armaduras",
+      "energyDetails": "Hasta +{{energyPercent, number}} % de energía · armaduras",
       "breath": "Respiración básica I a II y respiración máxima",
-      "breathDetails": "+2 de aliento inicial, +3 de aliento máximo",
+      "breathDetails": "+{{baseBreath, number}} de aliento inicial, +{{maxBreath, number}} de aliento máximo",
       "elemental": "Aspecto del fuego, de escarcha o del veneno",
-      "elementalDetails": "+20 % de daño de alteración y +25 % de resistencia"
+      "elementalDetails": "+{{alterationDamagePercent, number}} % de daño de alteración y +{{alterationResistancePercent, number}} % de resistencia"
     },
     "garden": {
       "plot": "Parcela {{slot}}",
@@ -1194,7 +1194,7 @@
       "unavailable": "Esta acción no está disponible por el momento."
     },
     "notes": {
-      "royalBlacksmith": "El herrero real es el único artesano capaz de subir un equipamiento al nivel 5.",
+      "royalBlacksmith": "El herrero real es el único artesano capaz de subir un equipamiento al nivel {{level}}.",
       "enchanter": "Mernil cambia de ciudad cada día y ofrece un solo encantamiento diario. También retira gratis los encantamientos de tu equipamiento.",
       "inn": "Hay una comida disponible cada {{mealHours}} h y una habitación cada {{roomHours}} h.",
       "garden": "Se puede regar cada {{hours}} horas. A distancia, el jardín solo permite cosechar.",
@@ -1218,7 +1218,7 @@
       "scrapDealer": "Ir al chatarrero",
       "recycle": "Reciclar un equipamiento",
       "royalBlacksmith": "Ir al herrero real",
-      "royalBlacksmithUpgrade": "Mejorar un equipamiento al nivel 5",
+      "royalBlacksmithUpgrade": "Mejorar un equipamiento al nivel {{level}}",
       "gardenHarvest": "Cosechar el jardín",
       "gardenWater": "Regar el jardín",
       "gardenCompost": "Compostar plantas ({{quantity}})",

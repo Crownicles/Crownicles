@@ -21,7 +21,7 @@ import {
 } from "@/src/authentication/AccountAction";
 import { PreferencesContext } from "@/src/preferences/PreferencesContext";
 import {
-	travelAdvicePreference, useTravelAdvicesShown
+	TRAVEL_ADVICE_LEVEL, travelAdvicePreference, useTravelAdvicesShown
 } from "@/src/preferences/TravelAdvicePreference";
 import {
 	HAPTICS_MODES, HapticsMode, hapticsPreference, useHapticsMode
@@ -112,7 +112,7 @@ function GameSettings(): ReactNode {
 			</ChoiceRow>
 			<SwitchRow
 				label={i18n.t("app:settings.travelAdvices.label")}
-				caption={i18n.t("app:settings.travelAdvices.hint")}
+				caption={i18n.t("app:settings.travelAdvices.hint", { level: TRAVEL_ADVICE_LEVEL })}
 				value={travelAdvices}
 				onChange={travelAdvicePreference.set}
 			/>

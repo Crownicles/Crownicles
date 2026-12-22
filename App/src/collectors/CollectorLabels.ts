@@ -22,6 +22,7 @@ import {
 	SmallEventBadPetActionId, SmallEventGobletId, SmallEventGobletStrategy,
 	ReactionCollectorData, ReactionCollectorDataOf, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
+import { gameRules } from "@/src/rules/GameRules";
 import { Item } from "ws-packets/src/objects/Item";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { PetSex } from "ws-packets/src/objects/OwnedPet";
@@ -577,7 +578,7 @@ const REACTION_LABEL_HANDLERS: Record<ReactionCollectorReaction["type"], Reactio
 	[CITY_REACTION_KINDS.SCRAP_DEALER_MENU]: makeReactionHandler(CITY_REACTION_KINDS.SCRAP_DEALER_MENU, () => cityReactionLabel("scrapDealer")),
 	[CITY_REACTION_KINDS.SCRAP_DEALER_RECYCLE]: makeReactionHandler(CITY_REACTION_KINDS.SCRAP_DEALER_RECYCLE, () => cityReactionLabel("recycle")),
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_MENU]: makeReactionHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_MENU, () => cityReactionLabel("royalBlacksmith")),
-	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE]: makeReactionHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE, reaction => i18n.t("app:city.reactions.royalBlacksmithUpgrade", { buyMaterials: reaction.data.buyMaterials })),
+	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE]: makeReactionHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE, () => i18n.t("app:city.reactions.royalBlacksmithUpgrade", { level: gameRules().royalBlacksmithItemLevel })),
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: makeReactionHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING, () => cityReactionLabel("veilSetting")),
 	[CITY_REACTION_KINDS.DOCTOR]: makeReactionHandler(CITY_REACTION_KINDS.DOCTOR, () => cityReactionLabel("doctor")),
 	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: makeReactionHandler(CITY_REACTION_KINDS.NOTARY_REPAY_DEBT, () => cityReactionLabel("repayDebt")),

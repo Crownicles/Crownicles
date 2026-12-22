@@ -8,7 +8,7 @@ type CityNoteView = string;
 type NoteResolver = (snapshot: CityMobileSnapshot) => string | undefined;
 
 const NOTE_RESOLVERS: Record<string, NoteResolver> = {
-	royalBlacksmith: snapshot => snapshot.royalBlacksmith ? i18n.t("app:city.notes.royalBlacksmith") : undefined,
+	royalBlacksmith: snapshot => snapshot.royalBlacksmith ? i18n.t("app:city.notes.royalBlacksmith", { level: gameRules().royalBlacksmithItemLevel }) : undefined,
 	inn: snapshot => snapshot.inns
 		? i18n.t("app:city.notes.inn", {
 			mealHours: gameRules().cooldownHours.innMeal, roomHours: gameRules().cooldownHours.innRoom

@@ -117,5 +117,17 @@ export const fakeGameRules: GameRules = {
 			]
 		}
 	},
-	respawn: { repairBillMemoryBigEvents: 5 }
+	respawn: { repairBillMemoryBigEvents: 5 },
+	enchantments: {
+		attackPercent: 10,
+		targetedAttackPercent: 12,
+		damageTakenPercent: 8.3,
+		speedPercent: 20,
+		energyPercent: 9,
+		baseBreath: 2,
+		maxBreath: 3,
+		alterationDamagePercent: 20,
+		alterationResistancePercent: 25
+	},
+	royalBlacksmithItemLevel: 5
 };

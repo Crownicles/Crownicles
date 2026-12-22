@@ -1,5 +1,5 @@
 import {
-	CuredAffection, GameRules
+	CuredAffection, EnchantmentRules, GameRules
 } from "../../../WsPackets/src/objects/GameRules";
 import {
 	AlterationConstants, COOKED_REMEDIES, CookedRemedy
@@ -25,6 +25,9 @@ import { GardenConstants } from "../../../Lib/src/constants/GardenConstants";
 import { TimeConstants } from "../../../Lib/src/constants/TimeConstants";
 import { KingChallengeConstants } from "../../../Lib/src/constants/KingChallengeConstants";
 import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
+import { EnchantmentConstants } from "../../../Lib/src/constants/EnchantmentConstants";
+import { ItemEnchantment } from "../../../Lib/src/types/ItemEnchantment";
+import { RoyalBlacksmithConstants } from "../../../Lib/src/constants/BlacksmithConstants";
 
 function toWireTextRule(rule: TextRule): WireTextRule {
 	return {
@@ -37,6 +40,9 @@ function toWireTextRule(rule: TextRule): WireTextRule {
 
 const PERCENTAGE_SCALE = 100;
 
+/** Rounds to one decimal. */
+const DECIMAL_PRECISION = 10;
+
 function curedAffections(remedy: CookedRemedy): CuredAffection[] {
 	return Effect.getAffectionsCuredBy(remedy).map(affection => {
 		const remaining = affection.partialCureOf(remedy);
@@ -44,6 +50,31 @@ function curedAffections(remedy: CookedRemedy): CuredAffection[] {
 			affectionId: affection.id, ...remaining ? { remainingAffectionId: remaining.id } : {}
 		};
 	});
+}
+
+/** How much a multiplier changes a value, in percent with one decimal at most: 1.2 and 0.8 are both 20. */
+function percentageChange(multiplier: number): number {
+	return Math.round(Math.abs(multiplier - 1) * PERCENTAGE_SCALE * DECIMAL_PRECISION) / DECIMAL_PRECISION;
+}
+
+function buildEnchantmentRules(): EnchantmentRules {
+	return {
+		attackPercent: percentageChange(Math.max(...EnchantmentConstants.ALL_ATTACK_MULTIPLIER)),
+		targetedAttackPercent: percentageChange(Math.max(...EnchantmentConstants.PVP_ATTACK_MULTIPLIER, ...EnchantmentConstants.PVE_ATTACK_MULTIPLIER)),
+
+		// The defense divides the damage taken
+		damageTakenPercent: percentageChange(1 / Math.max(...EnchantmentConstants.DEFENSE_MULTIPLIER)),
+		speedPercent: percentageChange(Math.max(...EnchantmentConstants.SPEED_MULTIPLIER)),
+		energyPercent: percentageChange(Math.max(...EnchantmentConstants.MAX_ENERGY_MULTIPLIER)),
+		baseBreath: ItemEnchantment.BASE_BREATH_2.level * EnchantmentConstants.BASE_BREATH_BONUS,
+		maxBreath: EnchantmentConstants.MAX_BREATH_BONUS,
+		alterationDamagePercent: percentageChange(Math.max(
+			EnchantmentConstants.BURNED_DAMAGE_BONUS_MULTIPLIER,
+			EnchantmentConstants.FROZEN_DAMAGE_BONUS_MULTIPLIER,
+			EnchantmentConstants.POISONED_DAMAGE_BONUS_MULTIPLIER
+		)),
+		alterationResistancePercent: percentageChange(EnchantmentConstants.DOT_ENCHANT_RESISTANCE_MULTIPLIER)
+	};
 }
 
 /** Core's values the app reads instead of keeping its own copy. */
@@ -101,6 +132,8 @@ export function buildGameRules(): GameRules {
 			lingeringLossMinHealth: AlterationConstants.SPREAD_HEALTH_LOSS_MIN_HEALTH,
 			healthPotionMinutesPerPoint: AlterationConstants.HEALTH_POTION_MINUTES_PER_POWER,
 			cookedRemedies: Object.fromEntries(Object.values(COOKED_REMEDIES).map(remedy => [remedy, curedAffections(remedy)]))
-		}
+		},
+		enchantments: buildEnchantmentRules(),
+		royalBlacksmithItemLevel: RoyalBlacksmithConstants.TARGET_LEVEL
 	};
 }

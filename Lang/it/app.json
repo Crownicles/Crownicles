@@ -380,7 +380,7 @@
     },
     "travelAdvices": {
       "label": "Consigli di viaggio",
-      "hint": "Dal livello 5, nella pagina Avventura compaiono dei suggerimenti sul gioco."
+      "hint": "Dal livello {{level}}, nella pagina Avventura compaiono dei suggerimenti sul gioco."
     },
     "haptics": {
       "label": "Vibrazione",
@@ -1024,19 +1024,19 @@
     "enchantmentCatalog": {
       "title": "Catalogo degli incantesimi",
       "attack": "Attacco da I a III",
-      "attackDetails": "Fino a +10 % di danni · armi",
+      "attackDetails": "Fino a +{{attackPercent, number}} % di danni · armi",
       "pvpPveAttack": "Attacco PvP e PvE da I a III",
-      "pvpPveAttackDetails": "Fino a +12 % contro giocatori o mostri · armi",
+      "pvpPveAttackDetails": "Fino a +{{targetedAttackPercent, number}} % contro giocatori o mostri · armi",
       "defense": "Difesa da I a III",
-      "defenseDetails": "Fino a −8,3 % di danni subiti · armature",
+      "defenseDetails": "Fino a −{{damageTakenPercent, number}} % di danni subiti · armature",
       "speed": "Velocità da I a III",
-      "speedDetails": "Fino a +20 % di velocità · armature",
+      "speedDetails": "Fino a +{{speedPercent, number}} % di velocità · armature",
       "energy": "Energia max da I a III",
-      "energyDetails": "Fino a +9 % di energia · armature",
+      "energyDetails": "Fino a +{{energyPercent, number}} % di energia · armature",
       "breath": "Respiro di base da I a II e respiro massimo",
-      "breathDetails": "+2 al respiro iniziale, +3 al respiro massimo",
+      "breathDetails": "+{{baseBreath, number}} al respiro iniziale, +{{maxBreath, number}} al respiro massimo",
       "elemental": "Aspetto del fuoco, del gelo o del veleno",
-      "elementalDetails": "+20 % di danni da alterazione e +25 % di resistenza"
+      "elementalDetails": "+{{alterationDamagePercent, number}} % di danni da alterazione e +{{alterationResistancePercent, number}} % di resistenza"
     },
     "garden": {
       "plot": "Appezzamento {{slot}}",
@@ -1194,7 +1194,7 @@
       "unavailable": "Questa azione non è disponibile per il momento."
     },
     "notes": {
-      "royalBlacksmith": "Il fabbro reale è l'unico artigiano capace di portare un equipaggiamento al livello 5.",
+      "royalBlacksmith": "Il fabbro reale è l'unico artigiano capace di portare un equipaggiamento al livello {{level}}.",
       "enchanter": "Mernil cambia città ogni giorno e propone un solo incantesimo quotidiano. Rimuove anche gratuitamente gli incantesimi dai vostri equipaggiamenti.",
       "inn": "Un pasto è disponibile ogni {{mealHours}} h e una camera ogni {{roomHours}} h.",
       "garden": "Si può annaffiare ogni {{hours}} ore. A distanza, il giardino permette solo la raccolta.",
@@ -1218,7 +1218,7 @@
       "scrapDealer": "Vai dal rottamatore",
       "recycle": "Ricicla un equipaggiamento",
       "royalBlacksmith": "Vai dal fabbro reale",
-      "royalBlacksmithUpgrade": "Migliora un equipaggiamento al livello 5",
+      "royalBlacksmithUpgrade": "Migliora un equipaggiamento al livello {{level}}",
       "gardenHarvest": "Raccogli le piante",
       "gardenWater": "Annaffia il giardino",
       "gardenCompost": "Composta delle piante ({{quantity}})",

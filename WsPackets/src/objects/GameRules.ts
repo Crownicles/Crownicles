@@ -32,6 +32,21 @@ export type AffectionRules = {
 	cookedRemedies: Record<string, CuredAffection[]>;
 };
 
+/** What the best level of each enchantment brings, in percent except for the breath, counted in points. */
+export type EnchantmentRules = {
+	attackPercent: number;
+
+	/** Against players only, or monsters only. */
+	targetedAttackPercent: number;
+	damageTakenPercent: number;
+	speedPercent: number;
+	energyPercent: number;
+	baseBreath: number;
+	maxBreath: number;
+	alterationDamagePercent: number;
+	alterationResistancePercent: number;
+};
+
 /**
  * The game values the app needs before asking anything, read from Core's constants and sent with
  * the assets bundle: a balance change reaches installed apps without a store release.
@@ -83,6 +98,11 @@ export type GameRules = {
 	kingChallenge: KingChallengeRules;
 
 	affections: AffectionRules;
+
+	enchantments: EnchantmentRules;
+
+	/** The level only the royal blacksmith can bring an item to. */
+	royalBlacksmithItemLevel: number;
 
 	respawn: {
 

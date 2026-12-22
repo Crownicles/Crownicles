@@ -74,3 +74,23 @@ describe("affection rules sent to the app", () => {
 		expect(Number.isInteger(healthCapPercent)).toBe(true);
 	});
 });
+
+describe("enchantment rules sent to the app", () => {
+	it("tell what the best level of each enchantment brings", () => {
+		expect(buildGameRules().enchantments).toEqual({
+			attackPercent: 10,
+			targetedAttackPercent: 12,
+			damageTakenPercent: 8.3,
+			speedPercent: 20,
+			energyPercent: 9,
+			baseBreath: 2,
+			maxBreath: 3,
+			alterationDamagePercent: 20,
+			alterationResistancePercent: 25
+		});
+	});
+
+	it("tell the level the royal blacksmith alone can reach", () => {
+		expect(buildGameRules().royalBlacksmithItemLevel).toBe(5);
+	});
+});

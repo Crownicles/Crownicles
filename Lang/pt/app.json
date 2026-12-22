@@ -380,7 +380,7 @@
     },
     "travelAdvices": {
       "label": "Conselhos de viagem",
-      "hint": "A partir do nível 5, surgem dicas sobre o jogo na página Aventura."
+      "hint": "A partir do nível {{level}}, surgem dicas sobre o jogo na página Aventura."
     },
     "haptics": {
       "label": "Vibrações",
@@ -1024,19 +1024,19 @@
     "enchantmentCatalog": {
       "title": "Catálogo de encantamentos",
       "attack": "Ataque I a III",
-      "attackDetails": "Até +10% de dano · armas",
+      "attackDetails": "Até +{{attackPercent, number}}% de dano · armas",
       "pvpPveAttack": "Ataque PvP e PvE I a III",
-      "pvpPveAttackDetails": "Até +12% contra jogadores ou monstros · armas",
+      "pvpPveAttackDetails": "Até +{{targetedAttackPercent, number}}% contra jogadores ou monstros · armas",
       "defense": "Defesa I a III",
-      "defenseDetails": "Até −8,3% de dano recebido · armaduras",
+      "defenseDetails": "Até −{{damageTakenPercent, number}}% de dano recebido · armaduras",
       "speed": "Velocidade I a III",
-      "speedDetails": "Até +20% de velocidade · armaduras",
+      "speedDetails": "Até +{{speedPercent, number}}% de velocidade · armaduras",
       "energy": "Energia máxima I a III",
-      "energyDetails": "Até +9% de energia · armaduras",
+      "energyDetails": "Até +{{energyPercent, number}}% de energia · armaduras",
       "breath": "Respiração básica I a II e respiração máxima",
-      "breathDetails": "+2 no fôlego inicial, +3 no fôlego máximo",
+      "breathDetails": "+{{baseBreath, number}} no fôlego inicial, +{{maxBreath, number}} no fôlego máximo",
       "elemental": "Aspecto do fogo, de gelo ou do veneno",
-      "elementalDetails": "+20% de dano de efeitos de estado e +25% de resistência"
+      "elementalDetails": "+{{alterationDamagePercent, number}}% de dano de efeitos de estado e +{{alterationResistancePercent, number}}% de resistência"
     },
     "garden": {
       "plot": "Parcela {{slot}}",
@@ -1194,7 +1194,7 @@
       "unavailable": "Esta ação não está disponível de momento."
     },
     "notes": {
-      "royalBlacksmith": "O ferreiro real é o único artesão capaz de elevar um equipamento ao nível 5.",
+      "royalBlacksmith": "O ferreiro real é o único artesão capaz de elevar um equipamento ao nível {{level}}.",
       "enchanter": "Mernil muda de cidade todos os dias e propõe um único encantamento diário. Também retira gratuitamente os encantamentos dos seus equipamentos.",
       "inn": "Há uma refeição disponível a cada {{mealHours}} h e um quarto a cada {{roomHours}} h.",
       "garden": "É possível regar a cada {{hours}} horas. À distância, o jardim só permite a colheita.",
@@ -1218,7 +1218,7 @@
       "scrapDealer": "Ir ao sucateiro",
       "recycle": "Reciclar um equipamento",
       "royalBlacksmith": "Ir ao ferreiro real",
-      "royalBlacksmithUpgrade": "Melhorar um equipamento para o nível 5",
+      "royalBlacksmithUpgrade": "Melhorar um equipamento para o nível {{level}}",
       "gardenHarvest": "Colher o jardim",
       "gardenWater": "Regar o jardim",
       "gardenCompost": "Compostar plantas ({{quantity}})",

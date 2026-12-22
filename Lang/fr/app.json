@@ -380,7 +380,7 @@
     },
     "travelAdvices": {
       "label": "Conseils de voyage",
-      "hint": "Des astuces sur le jeu apparaissent sur la page Aventure à partir du niveau 5."
+      "hint": "Des astuces sur le jeu apparaissent sur la page Aventure à partir du niveau {{level}}."
     },
     "haptics": {
       "label": "Vibrations",
@@ -1024,19 +1024,19 @@
     "enchantmentCatalog": {
       "title": "Catalogue des enchantements",
       "attack": "Attaque I à III",
-      "attackDetails": "Jusqu'à +10 % de dégâts · armes",
+      "attackDetails": "Jusqu'à +{{attackPercent, number}} % de dégâts · armes",
       "pvpPveAttack": "Attaque PvP et PvE I à III",
-      "pvpPveAttackDetails": "Jusqu'à +12 % contre joueurs ou monstres · armes",
+      "pvpPveAttackDetails": "Jusqu'à +{{targetedAttackPercent, number}} % contre joueurs ou monstres · armes",
       "defense": "Défense I à III",
-      "defenseDetails": "Jusqu'à −8,3 % de dégâts reçus · armures",
+      "defenseDetails": "Jusqu'à −{{damageTakenPercent, number}} % de dégâts reçus · armures",
       "speed": "Vitesse I à III",
-      "speedDetails": "Jusqu'à +20 % de vitesse · armures",
+      "speedDetails": "Jusqu'à +{{speedPercent, number}} % de vitesse · armures",
       "energy": "Énergie max I à III",
-      "energyDetails": "Jusqu'à +9 % d'énergie · armures",
+      "energyDetails": "Jusqu'à +{{energyPercent, number}} % d'énergie · armures",
       "breath": "Souffle de base I à II et souffle max",
-      "breathDetails": "+2 au souffle initial, +3 au souffle maximal",
+      "breathDetails": "+{{baseBreath, number}} au souffle initial, +{{maxBreath, number}} au souffle maximal",
       "elemental": "Aspect de feu, de givre ou de venin",
-      "elementalDetails": "+20 % de dégâts d'altération et +25 % de résistance"
+      "elementalDetails": "+{{alterationDamagePercent, number}} % de dégâts d'altération et +{{alterationResistancePercent, number}} % de résistance"
     },
     "garden": {
       "plot": "Parcelle {{slot}}",
@@ -1194,7 +1194,7 @@
       "unavailable": "Cette action n'est pas disponible pour le moment."
     },
     "notes": {
-      "royalBlacksmith": "Le forgeron royal est le seul artisan capable de porter un équipement au niveau 5.",
+      "royalBlacksmith": "Le forgeron royal est le seul artisan capable de porter un équipement au niveau {{level}}.",
       "enchanter": "Mernil change de ville chaque jour et propose un seul enchantement quotidien. Il retire aussi gratuitement les enchantements de vos équipements.",
       "inn": "Un repas est disponible toutes les {{mealHours}} h et une chambre toutes les {{roomHours}} h.",
       "garden": "L'arrosage est possible toutes les {{hours}} heures. Le jardin à distance permet seulement la récolte.",
@@ -1218,7 +1218,7 @@
       "scrapDealer": "Aller chez le ferrailleur",
       "recycle": "Recycler un équipement",
       "royalBlacksmith": "Aller chez le forgeron royal",
-      "royalBlacksmithUpgrade": "Améliorer un équipement au niveau 5",
+      "royalBlacksmithUpgrade": "Améliorer un équipement au niveau {{level}}",
       "gardenHarvest": "Récolter le jardin",
       "gardenWater": "Arroser le jardin",
       "gardenCompost": "Composter des plantes ({{quantity}})",

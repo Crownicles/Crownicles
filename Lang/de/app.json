@@ -380,7 +380,7 @@
     },
     "travelAdvices": {
       "label": "Reisetipps",
-      "hint": "Ab Level 5 erscheinen auf der Abenteuerseite Tipps zum Spiel."
+      "hint": "Ab Level {{level}} erscheinen auf der Abenteuerseite Tipps zum Spiel."
     },
     "haptics": {
       "label": "Vibrationen",
@@ -1024,19 +1024,19 @@
     "enchantmentCatalog": {
       "title": "Katalog der Verzauberungen",
       "attack": "Angriff I bis III",
-      "attackDetails": "Bis zu +10 % Schaden · Waffen",
+      "attackDetails": "Bis zu +{{attackPercent, number}} % Schaden · Waffen",
       "pvpPveAttack": "PvP- und PvE-Angriff I bis III",
-      "pvpPveAttackDetails": "Bis zu +12 % gegen Spieler oder Monster · Waffen",
+      "pvpPveAttackDetails": "Bis zu +{{targetedAttackPercent, number}} % gegen Spieler oder Monster · Waffen",
       "defense": "Verteidigung I bis III",
-      "defenseDetails": "Bis zu −8,3 % erlittener Schaden · Rüstungen",
+      "defenseDetails": "Bis zu −{{damageTakenPercent, number}} % erlittener Schaden · Rüstungen",
       "speed": "Geschwindigkeit I bis III",
-      "speedDetails": "Bis zu +20 % Geschwindigkeit · Rüstungen",
+      "speedDetails": "Bis zu +{{speedPercent, number}} % Geschwindigkeit · Rüstungen",
       "energy": "Max. Energie I bis III",
-      "energyDetails": "Bis zu +9 % Energie · Rüstungen",
+      "energyDetails": "Bis zu +{{energyPercent, number}} % Energie · Rüstungen",
       "breath": "Grundatem I bis II und max. Atem",
-      "breathDetails": "+2 Atem zu Beginn, +3 maximaler Atem",
+      "breathDetails": "+{{baseBreath, number}} Atem zu Beginn, +{{maxBreath, number}} maximaler Atem",
       "elemental": "Aspekt des Feuers, des Frosts oder des Gifts",
-      "elementalDetails": "+20 % Schaden durch Zustände und +25 % Resistenz"
+      "elementalDetails": "+{{alterationDamagePercent, number}} % Schaden durch Zustände und +{{alterationResistancePercent, number}} % Resistenz"
     },
     "garden": {
       "plot": "Parzelle {{slot}}",
@@ -1194,7 +1194,7 @@
       "unavailable": "Diese Aktion ist derzeit nicht verfügbar."
     },
     "notes": {
-      "royalBlacksmith": "Der königliche Schmied ist der einzige Handwerker, der Ausrüstung auf Level 5 bringen kann.",
+      "royalBlacksmith": "Der königliche Schmied ist der einzige Handwerker, der Ausrüstung auf Level {{level}} bringen kann.",
       "enchanter": "Mernil zieht jeden Tag in eine andere Stadt und bietet täglich nur eine Verzauberung an. Außerdem entfernt er gratis Verzauberungen von Ihrer Ausrüstung.",
       "inn": "Alle {{mealHours}} Std. gibt es eine Mahlzeit und alle {{roomHours}} Std. ein Zimmer.",
       "garden": "Gießen ist alle {{hours}} Stunden möglich. Aus der Ferne können Sie im Garten nur ernten.",
@@ -1218,7 +1218,7 @@
       "scrapDealer": "Zum Schrotthändler gehen",
       "recycle": "Ausrüstung zerlegen",
       "royalBlacksmith": "Zum königlichen Schmied gehen",
-      "royalBlacksmithUpgrade": "Ausrüstung auf Level 5 verbessern",
+      "royalBlacksmithUpgrade": "Ausrüstung auf Level {{level}} verbessern",
       "gardenHarvest": "Garten abernten",
       "gardenWater": "Garten gießen",
       "gardenCompost": "Pflanzen kompostieren ({{quantity}})",
