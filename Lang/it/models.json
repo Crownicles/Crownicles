@@ -1670,8 +1670,11 @@
     "collectRent": "Incassare l'affitto di un alloggio",
     "commandFightHistory": "Visualizza la cronologia degli incontri",
     "commandMap": "Eseguire il comando {command:map}",
+    "commandMap_app": "Consultare la mappa",
     "commandMission": "{command:missions}Per ordinare",
+    "commandMission_app": "Consultare le missioni",
     "commandReport": "{command:report}Per ordinare",
+    "commandReport_app": "Consultare il rapporto di viaggio",
     "cookPotionRarity": "Preparare una pozione di rarità {{variantText}} o o superiore",
     "cookRecipes_one": "Realizza la ricetta \" {{count}}\"",
     "cookRecipes_other": "Realizza le ricette di {{count}}",
@@ -1798,7 +1801,8 @@
     "winAnyBossWithDifferentClasses_one": "Sconfiggi il boss {{count}}",
     "winAnyBossWithDifferentClasses_other": "Sconfiggi i boss utilizzando {{count}} classi diverse",
     "winBossWithDifferentClasses_one": "Sconfiggere un boss finale dell'isola (conta solo l'ultimo boss di ogni isola)",
-    "winBossWithDifferentClasses_other": "Sconfiggere i boss finali delle isole utilizzando {{count}} classi diverse (conta solo l'ultimo boss di ogni isola)"
+    "winBossWithDifferentClasses_other": "Sconfiggere i boss finali delle isole utilizzando {{count}} classi diverse (conta solo l'ultimo boss di ogni isola)",
+    "commandHelp_app": "Consultare la guida"
   },
   "missionVariants": {
     "default": "{{variant}}",

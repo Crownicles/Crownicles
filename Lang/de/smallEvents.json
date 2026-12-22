@@ -85,18 +85,18 @@
       "Eine Insel besteht aus einer endlichen Anzahl von Orten. Sobald Sie den letzten Ort besucht haben, werden Sie auf den Hauptkontinent zurückgebracht",
       "Die geheimnisvolle Insel wechselt jede Woche",
       "Wenn im Kampf gegen ein Monster die maximale Rundenzahl überschritten wird, wird das Monster sehr schnell sehr mächtig.",
-      "Wenn ein Mitglied Ihrer Gilde sich Ihnen auf dem Schiff anschließen möchte, kann es {command:joinboat}ausführen.",
+      "Wenn ein Mitglied Ihrer Gilde sich Ihnen auf dem Schiff anschließen möchte, kann es das über {command:joinboat} tun",
       "Die Aktionen, die während des Kampfes gegen Tiere verfügbar sind, hängen von deinen Statistiken, Gegenständen, Vertrauten etc. ab.",
       "Die feindselige Insel wird Ihnen keine Abenteuer schenken. Aber wenn Sie sich mit Ihren Gildenmitgliedern zusammenschließen, werden Sie gemeinsam viel stärker sein.",
-      "Mit dem Befehl {command:map} können Sie sich die Karte der Insel ansehen",
+      "Die Karte der Insel ist über {command:map} zu sehen",
       "Sie können sich nach jedem Monsterkampf entscheiden, ob Sie die Insel verlassen möchten. Wenn Ihre Energie niedrig ist, ist es sinnvoller, bei noch vorhandenem Bewusstsein zu gehen",
       "Einige Aktionen wie das Trinken eines Tranks, das Betreten des Ladens oder das Erhalten der täglichen Boni sind auf der Insel nicht verfügbar.",
       "Deine Stufe beeinflusst nicht die Anzahl der Gildenpunkte, aber sie beeinflusst andere Belohnungen",
       "Ein Sieg gegen ein Monster weiter hinten auf der Insel bringt mehr Gildenpunkte als zu Beginn.",
       "Es wird erzählt, dass, wenn mehrere Mitglieder einer Gilde gleichzeitig auf der Insel sind, es möglich ist, die Kräfte der einzelnen Mitglieder zu kombinieren, um einen verheerenden Angriff zu starten",
       "Mitglieder Ihrer Gilde können Ihnen beim Kampf gegen Monster helfen, wenn Sie eine geheimnisvolle Insel besuchen.",
-      "Es ist möglich, die Mitglieder Ihrer Gilde, die sich auf einer geheimnisvollen Insel befinden, mit dem Befehl {command:guild}zu sehen.",
-      "Mit dem Befehl {command:guild} können Sie sehen, wie viele Verbündete Ihnen auf der geheimnisvollen Insel helfen werden.",
+      "Welche Mitglieder Ihrer Gilde auf einer geheimnisvollen Insel sind, sehen Sie über {command:guild}",
+      "Wie viele Verbündete Ihnen auf der geheimnisvollen Insel helfen werden, sehen Sie über {command:guild}",
       "Ein \"Verbündeter\" ist ein Mitglied Ihrer Gilde, das sich derzeit auf der geheimnisvollen Insel aufhält oder sie vor kurzem verlassen hat."
     ]
   },
@@ -123,13 +123,13 @@
       "fail": "Sie verlieren beim Mensch-ärgere-dich-nicht-Spiel. Die Teilnahme war jedoch kostenlos. Sie beschließen daher, Ihre Reise fortzusetzen."
     },
     "medium": {
-      "success": "Sie versuchen Ihr Glück und gewinnen das Spiel. Der Mann belohnt Sie angemessen. Allerdings verlieren Sie **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "Sie nehmen am Spiel des Mannes teil. Sie gewinnen jedoch nicht und verlassen das Spiel in der Hoffnung, beim nächsten Mal mehr Glück zu haben. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} :clock2:** verloren."
+      "success": "Sie versuchen Ihr Glück und gewinnen das Spiel. Der Mann belohnt Sie angemessen. Allerdings verlieren Sie **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Sie nehmen am Spiel des Mannes teil. Sie gewinnen jedoch nicht und ziehen weiter, in der Hoffnung, beim nächsten Mal mehr Glück zu haben. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} {emote:clocks.10}** verloren."
     },
     "hard": {
-      "success": "Sie gewinnen im Spiel des Menschen. Daraufhin belohnt er Sie gnädig. Sie verlieren jedoch **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "Sie nutzen Ihre Chance. Leider gewinnen Sie nicht, vielleicht haben Sie beim nächsten Mal mehr Glück. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} :clock2:** verloren.",
-      "failWithMalus": "Sie setzen beim Mensch-ärgere-dich-nicht-Spiel 100 Münzen ein. Sie verlieren jedoch und verlassen das Spiel entnervt, weil Sie **{{money, number}}** {emote:unitValues.lostMoney}verloren haben. Durch die Teilnahme an der Lotterie haben Sie außerdem **{{lostTimeDisplay}} verloren. :clock2:**."
+      "success": "Sie gewinnen das Spiel des Mannes. Daraufhin belohnt er Sie großzügig. Sie verlieren jedoch **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Sie nutzen Ihre Chance. Leider gewinnen Sie nicht, vielleicht haben Sie beim nächsten Mal mehr Glück. Durch die Teilnahme an der Lotterie haben Sie **{{lostTimeDisplay}} {emote:clocks.10}** verloren.",
+      "failWithMalus": "Sie setzen beim Spiel des Mannes rund hundert Münzen. Sie verlieren jedoch und ziehen weiter, verärgert über den Verlust von **{{money, number}}** {emote:unitValues.lostMoney}. Durch die Teilnahme an der Lotterie haben Sie außerdem **{{lostTimeDisplay}} {emote:clocks.10}** verloren."
     },
     "poor": "Sie versuchen, die Aufmerksamkeit des Mannes auf sich zu lenken und setzen eine hohe Summe. Zu Ihrem Pech zweifelt der Händler an Ihrem guten Glauben und Sie können keinen Reichtum nachweisen.",
     "end": "Ohne der Person weitere Beachtung zu schenken, setzen Sie Ihren Weg fort.",
@@ -181,7 +181,7 @@
     "penalties": {
       "health": "Ihre lauwarme Antwort kühlt seinen Enthusiasmus sofort ab. Enttäuscht wendet er sich abrupt von Ihnen ab. Als Sie sich selbst abwenden, stolpern Sie über einen glänzenden Pflasterstein und verletzen sich **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "money": "Verärgert über Ihr mangelndes Staunen verlangt er von Ihnen einen Obolus \"für den Unterhalt der heiligen Öfen und den Ruhm der Handwerker\". Um den lästigen Mann loszuwerden, geben Sie ihm schließlich widerwillig **{{amount, number}} {emote:unitValues.lostMoney}**.",
-      "time": "Der Fremde weigert sich hartnäckig, Sie gehen zu lassen, ohne Ihnen jedes Wunder der Stadt im Detail vor Augen geführt zu haben. Seine endlose Schwärmerei hält Sie **{{amountDisplay}} :clock2:** auf."
+      "time": "Der Fremde weigert sich hartnäckig, Sie gehen zu lassen, ohne Ihnen jedes Wunder der Stadt im Detail vor Augen geführt zu haben. Seine endlose Schwärmerei hält Sie **{{amountDisplay}} {emote:clocks.10}** auf."
     },
     "failureFallback": "Der Fremde verbeugt sich mit einer enttäuschten Steifheit, bevor er im Gedränge der Passanten verschwindet und Sie bitter über Ihren mangelnden Enthusiasmus nachdenken lässt."
   },
@@ -515,8 +515,8 @@
     ],
     "reward": "{emote:unitValues.money} Silber: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Punkte: **Die Anzahl der Punkte hängt von deiner endgültigen Platzierung ab.**\n{emote:rewards.item} Eine zufällige Ausrüstung.",
     "endMessage": "\n\n{emote:commands.report} \"An den Abenteurer, der der {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) , der diesen Text findet, **wenn Sie Ihren Ruhm bis zum Ende der Saison** aufrechterhalten, können Sie diese Belohnungen gewinnen:\n\n{{rewards}}\"\n\nSie setzen Ihre Reise fort und freuen sich darauf, Ihren Bonus abzuholen {{time}}.",
-    "notEnoughFight": "\n\n{emote:commands.report} \"An den Abenteurer, der zu den {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) , der diesen Text findet, **wenn Sie einige Kämpfe mit dem Befehl {command:fight}** durchführen, können Sie diese Belohnungen gewinnen:\n\n{{rewards}}\"\n\nSie machen sich schnell wieder auf den Weg, da Sie befürchten, dass Sie bis zum Ende der Saison nicht genügend Spieler bekämpfen werden {{time}}.",
-    "rewardToday": "\n\n{emote:commands.report} \"**Liga-Belohnungen sind verfügbar!** Holen Sie sich Ihre Belohnung mit dem Befehl {command:leaguebonus} noch vor Ende der Woche!\"\n\nSie setzen Ihre Reise fort und freuen sich darauf, Ihren Bonus abzuholen."
+    "notEnoughFight": "\n\n{emote:commands.report} \"An den Abenteurer der Liga {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}), der diesen Text findet: **Wenn Sie über {command:fight} einige Kämpfe bestreiten**, können Sie diese Belohnungen gewinnen:\n\n{{rewards}}\"\n\nSie machen sich schnell wieder auf den Weg, da Sie befürchten, bis zum Ende der Saison nicht gegen genügend Spieler kämpfen zu können {{time}}.",
+    "rewardToday": "\n\n{emote:commands.report} \"**Die Liga-Belohnungen sind verfügbar!** Holen Sie sich Ihre Belohnung noch vor Ende der Woche über {command:leaguebonus} ab!\"\n\nSie setzen Ihre Reise fort und freuen sich darauf, Ihren Bonus abzuholen."
   },
   "winGuildXP": {
     "stories": [
@@ -693,9 +693,9 @@
         ],
         "2": {
           "time": [
-            "Als Sie Ihre Fahrt fortsetzen, stellen Sie fest, dass dieser Stopp länger gedauert hat, als Sie erwartet hatten. Sie verlieren **{{lostTimeDisplay}} :clock2:**",
-            "Während Sie sich auf den Weg machen, fällt Ihnen auf, wie viel Zeit Sie mit der Vorbereitung verschwendet haben. Sie verlieren **{{lostTimeDisplay}} :clock2:**",
-            "Wenn Sie zurückgehen, beginnen Sie die Zeit zu bereuen, die Sie mit dem Warten auf diese Vorbereitung verschwendet haben. Sie verlieren **{{lostTimeDisplay}} :clock2:**"
+            "Als Sie Ihre Reise fortsetzen, stellen Sie fest, dass dieser Halt länger gedauert hat als erwartet. Sie verlieren **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "Während Sie sich wieder auf den Weg machen, wird Ihnen klar, wie viel Zeit Sie mit diesem Gebräu verloren haben. Sie verlieren **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "Als Sie zurückgehen, beginnen Sie die Zeit zu bereuen, die Sie mit dem Warten auf dieses Gebräu verschwendet haben. Sie verlieren **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
             "Nachdem der Trank fertig ist, beschließen Sie, einen kleinen Schluck zu trinken. Sofort werden Sie durch eine intensive Halluzination transportiert. Ihre Zukunft scheint nicht sehr vielversprechend zu sein... {emote:effects.scared}",
@@ -1178,18 +1178,18 @@
         "Als du mit **{{pet}}** spielen willst, versetzst du ihr einen Schlag. Sie wird verletzt und Sie bringen sie zu einem Heiler, um sie zu heilen. Nachdem der Heiler sie geheilt hat, nimmt er Ihnen **{{amount, number}}** {emote:unitValues.lostMoney}ab."
       ],
       "loseTime_m": [
-        "Wenn du immer wieder **{{pet}}** anrufst, damit er in deiner Nähe bleibt, verlierst du **{{amountDisplay}}** :clock2:.",
-        "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, ihn mit Gewalt zu ziehen. Durch seine Schuld verlieren Sie **{{amountDisplay}}** :clock2:.",
-        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}} wild! Sie ergreifen mit ihm die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** :clock2: auf Ihrem Weg verloren.",
-        "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Vertrauten, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Vertrauten und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** :clock2: verloren.",
-        "Sie entdecken, dass **{{pet}}** eindringlich auf den Boden schaut und beschließt, ein Loch zu graben. Daraus kommt eine verschlossene Truhe zum Vorschein. Nach mehreren Versuchen gelingt es Ihnen, die Truhe zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ziemlich **{{amountDisplay}}** :clock2:."
+        "Weil Sie **{{pet}}** ständig zurückrufen müssen, damit er in Ihrer Nähe bleibt, verlieren Sie **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, ihn mit Gewalt zu ziehen. Durch seine Schuld verlieren Sie **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}} aus der Wildnis! Sie ergreifen mit ihm die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** {emote:clocks.10} auf Ihrem Weg verloren.",
+        "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Vertrauten, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Vertrauten, und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** {emote:clocks.10} verloren.",
+        "Sie bemerken, dass **{{pet}}** eindringlich auf den Boden starrt und beschließt, dort ein Loch zu graben. Er holt eine verschlossene Truhe heraus. Nach mehreren Versuchen gelingt es Ihnen, sie zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ganze **{{amountDisplay}}** {emote:clocks.10} gekostet."
       ],
       "loseTime_f": [
-        "Wenn du immer wieder **{{pet}}** anrufst, damit sie in deiner Nähe bleibt, verlierst du **{{amountDisplay}}** :clock2:.",
-        "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, sie mit Gewalt zu ziehen. Durch ihre Schuld verlieren Sie **{{amountDisplay}}** :clock2:.",
-        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}} wild! Sie ergreifen mit ihr die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** :clock2: auf Ihrem Weg verloren.",
-        "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Vertrauten, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Vertrauten und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** :clock2: verloren.",
-        "Sie entdecken, dass **{{pet}}** eindringlich auf den Boden schaut und beschließt, ein Loch zu graben. Sie holt eine verschlossene Truhe heraus. Nach mehreren Versuchen gelingt es Ihnen, die Truhe zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ziemlich **{{amountDisplay}}** :clock2:."
+        "Weil Sie **{{pet}}** ständig zurückrufen müssen, damit sie in Ihrer Nähe bleibt, verlieren Sie **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, sie mit Gewalt zu ziehen. Durch ihre Schuld verlieren Sie **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}} aus der Wildnis! Sie ergreifen mit ihr die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** {emote:clocks.10} auf Ihrem Weg verloren.",
+        "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Vertrauten, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Vertrauten, und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** {emote:clocks.10} verloren.",
+        "Sie bemerken, dass **{{pet}}** eindringlich auf den Boden starrt und beschließt, dort ein Loch zu graben. Sie holt eine verschlossene Truhe heraus. Nach mehreren Versuchen gelingt es Ihnen, sie zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ganze **{{amountDisplay}}** {emote:clocks.10} gekostet."
       ],
       "petFlee_m": [
         "Nach so vielen Misshandlungen war das unvermeidlich.**{{pet}}** respektiert Sie nicht und rennt deshalb in die Ferne. Sie können ihn nicht finden und verlieren ihn für immer...",
@@ -2620,7 +2620,7 @@
       ]
     },
     "talismanReceived": [
-      "Velanna beobachtet Sie viele Sekunden lang schweigend. Dann zieht sie langsam einen Anhänger aus schwarzem Stein mit goldenen Adern aus ihrer Tasche. Der $t(models:talisman.anchor) pulsiert in einem sanften Licht. Sie haben sich bewährt: Passen Sie gut auf **{{pet}}** auf, denn die Verbindung zwischen einem Meister und seinem Tier ist heilig. Sie legt den Talisman in Ihre Hand, schließt Ihre Finger und lädt Sie ein, die Welt zu erkunden.\n\nSie erhalten den $t(models:talisman.anchor) ! Sie können Ihren Vertrauten nun über die Bestellung {command:pet}zum Versand bringen."
+      "Velanna beobachtet Sie viele Sekunden lang schweigend. Dann zieht sie langsam einen Anhänger aus schwarzem Stein mit goldenen Adern aus ihrer Tasche. Der $t(models:talisman.anchor) pulsiert in einem sanften Licht. Sie haben sich bewährt: Passen Sie gut auf **{{pet}}** auf, denn die Verbindung zwischen einem Meister und seinem Tier ist heilig. Sie legt den Talisman in Ihre Hand, schließt Ihre Finger darum und lädt Sie ein, die Welt zu erkunden.\n\nSie erhalten den $t(models:talisman.anchor)! Von nun an können Sie Ihren Vertrauten über {command:pet} auf Expedition schicken."
     ],
     "expeditionBonus": {
       "points": "Velanna taucht aus den Schatten auf und legt eine Hand auf Ihre Schulter. Sie nimmt die Anwesenheit von **{{pet}}** meilenweit entfernt wahr und lächelt - ein seltener Anblick. Ihr Vertrauter erkundet mutig und die $t(models:talisman.anchor) stärkt eure Verbindung. Ihre Beharrlichkeit zahlt sich aus. Sie gewinnen **{{bonusPoints}} {emote:unitValues.score}**!",
@@ -2689,7 +2689,7 @@
       "Sie stehen still und sind in Gedanken versunken. Das Orakel wartet geduldig und wendet sich dann, als es bemerkt, dass Sie nicht reagieren, dem Altar zu und nimmt seine stille Wache wieder auf.",
       "Zwischen Ihnen und dem Orakel herrscht Schweigen. Schließlich senkt er die Hände und widmet sich wieder seiner Betrachtung der Runen, während Sie Ihren Weg fortsetzen."
     ],
-    "firstEncounter": "ein goldenes Leuchten durch den Nebel zieht Sie zu einem Steinaltar, der mit alten Runen bedeckt ist. Ein Orakel mit verschleiertem Gesicht steht regungslos vor dem Gebäude.\n\nMit einer langsamen Geste deutet es auf den Altar: Die Runen erzählen die Geschichte der Segnungen, jener uralten Kräfte, die die Reisenden erwecken können, indem sie ihre Opfergaben vereinen. Wenn der kollektive Topf seine Schwelle erreicht, ergießt sich ein Segen über alle Abenteurer der Welt und verleiht ihnen vorübergehend Macht.\n\nDas Orakel tritt näher und zeichnet mit den Fingerspitzen ein Runenzeichen auf Ihr Handgelenk. Die Haut kribbelt an den Stellen, an denen die glühenden Linien eingeritzt werden, dann lässt das Gefühl nach. Dieses Zeichen verbindet Sie nun mit den Geheimnissen des Altars. Den Status der Segnungen können Sie jederzeit mit dem Befehl {command:blessing}abrufen."
+    "firstEncounter": "ein goldenes Leuchten durch den Nebel zieht Sie zu einem Steinaltar, der mit alten Runen bedeckt ist. Ein Orakel mit verschleiertem Gesicht steht regungslos vor dem Bauwerk.\n\nMit einer langsamen Geste deutet es auf den Altar: Die Runen erzählen die Geschichte der Segnungen, jener uralten Kräfte, die die Reisenden erwecken können, indem sie ihre Opfergaben vereinen. Wenn die gemeinsame Opferkasse ihre Schwelle erreicht, ergießt sich ein Segen über alle Abenteurer der Welt und verleiht ihnen vorübergehend Macht.\n\nDas Orakel tritt näher und zeichnet mit den Fingerspitzen ein Runenzeichen auf Ihr Handgelenk. Die Haut kribbelt an den Stellen, an denen sich die glühenden Linien einprägen, dann lässt das Gefühl nach. Dieses Zeichen verbindet Sie nun mit den Geheimnissen des Altars. Den Stand der Segnungen können Sie jederzeit über {command:blessing} einsehen."
   },
   "farmer": {
     "stories": [

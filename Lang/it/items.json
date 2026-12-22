@@ -2,10 +2,14 @@
   "armorsFieldName": "Armatura/scudo:",
   "stat": "{{value}}",
   "statNerf": "~~{{oldDisplay}}~~ {{max}}",
+  "armor_one": "Armatura",
+  "armor_other": "Armature",
   "attack": "{emote:unitValues.attack} {{value, number}}",
   "defense": "{emote:unitValues.defense} {{value, number}}",
   "nameDisplay": "{emote:{{itemCategory}}.{{itemId}}} **$t(models:{{itemCategory}}.{{itemId}})**",
   "objectsFieldName": "Oggetto :",
+  "object_one": "Oggetto",
+  "object_other": "Oggetti",
   "objectsNatures": [
     "{emote:itemNatures.0} Nessuno effetto",
     "{emote:itemNatures.1} Vita + {{power, number}} ogni giorno",
@@ -16,7 +20,19 @@
     "{emote:itemNatures.6} Soldi + {{power, number}} ogni giorno",
     "{emote:itemNatures.7} Energia + {{power, number}} ogni giorno"
   ],
+  "objectsNaturesWithoutEmote": [
+    "Nessun effetto",
+    "Vita + {{power}} al giorno",
+    "Velocità + {{power}} durante i combattimenti",
+    "Attacco + {{power}} durante i combattimenti",
+    "Difesa + {{power}} durante i combattimenti",
+    "Avanza il tempo di {{power}} ogni giorno",
+    "Denaro + {{power}} al giorno",
+    "Energia + {{power}} al giorno"
+  ],
   "potionsFieldName": "Pozione :",
+  "potion_one": "Pozione",
+  "potion_other": "Pozioni",
   "potionsNatures": [
     "{emote:itemNatures.0} Nessuno effetto",
     "{emote:itemNatures.1} Vita + {{power, number}}",
@@ -27,6 +43,16 @@
     "{emote:itemNatures.6} Soldi + {{power, number}}",
     "{emote:itemNatures.7} Energia + {{power, number}}",
     "{emote:itemNatures.8} Cura: {{affections}}"
+  ],
+  "potionsNaturesWithoutEmote": [
+    "Nessun effetto",
+    "Vita + {{power}}",
+    "Velocità + {{power}} durante il prossimo combattimento",
+    "Attacco + {{power}} durante il prossimo combattimento",
+    "Difesa + {{power}} durante il prossimo combattimento",
+    "Avanza il tempo di {{power}}",
+    "Denaro + {{power}}",
+    "Energia + {{power}}"
   ],
   "rarities": [
     "{emote:rarity.0} Basico",
@@ -39,8 +65,21 @@
     "{emote:rarity.7} Leggendario",
     "{emote:rarity.8} Mitico"
   ],
+  "raritiesWithoutEmote": [
+    "Basico",
+    "Comune",
+    "Poco comune",
+    "Esotico",
+    "Raro",
+    "Speciale",
+    "Epico",
+    "Leggendario",
+    "Mitico"
+  ],
   "speed": "{emote:unitValues.speed} {{value, number}}",
   "weaponsFieldName": "Arma :",
+  "weapon_one": "Arma",
+  "weapon_other": "Armi",
   "mainItemsFieldNoUpgradeNoEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}}",
   "mainItemsFieldNoUpgradeEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
   "mainItemsFieldUpgrade": "**{{emote}} {{name}} (niv. {{level}})** | {{rarity}} | {{values}}",

@@ -1670,8 +1670,11 @@
     "collectRent": "Collect rent for a dwelling",
     "commandFightHistory": "View the battle history",
     "commandMap": "Execute the {command:map} command",
+    "commandMap_app": "Check the map",
     "commandMission": "Use the {command:missions} command",
+    "commandMission_app": "Check your missions",
     "commandReport": "Use the {command:report} command",
+    "commandReport_app": "Check your travel report",
     "cookPotionRarity": "Brew a potion of rarity {{variantText}} or higher",
     "cookRecipes_one": "Make the \" {{count}} \" recipe",
     "cookRecipes_other": "Make {{count}} recipes",
@@ -1798,7 +1801,8 @@
     "winAnyBossWithDifferentClasses_one": "Defeat {{count}} boss",
     "winAnyBossWithDifferentClasses_other": "Defeat bosses using {{count}} different classes",
     "winBossWithDifferentClasses_one": "Defeat a final island boss (only the last boss on each island counts)",
-    "winBossWithDifferentClasses_other": "Defeat final island bosses using {{count}} different classes (only the last boss on each island counts)"
+    "winBossWithDifferentClasses_other": "Defeat final island bosses using {{count}} different classes (only the last boss on each island counts)",
+    "commandHelp_app": "Check the guide"
   },
   "missionVariants": {
     "default": "{{variant}}",

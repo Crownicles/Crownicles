@@ -1,0 +1,2445 @@
+{
+  "garden": {
+    "plots": "Plots",
+    "plant": "Plant",
+    "water": "Water",
+    "harvest": "Harvest",
+    "compost": "Compost",
+    "storage": "Plant stock",
+    "ready": "Ready to harvest",
+    "locks": {
+      "watering": "Next watering in {{time}}."
+    },
+    "refresh": "Refresh the garden",
+    "remote": "Remote harvest. You need to go home for the other actions.",
+    "quantity_one": "×{{count}}",
+    "quantity_other": "×{{count}}",
+    "confirmPlant": "Plant {{plant}} in plot {{slot}}?",
+    "confirmCompost_one": "Turn {{count}} {{plant}} into a material?",
+    "confirmCompost_other": "Turn {{count}} {{plant}} into materials?",
+    "planted": "{{plant}} has been planted in plot {{slot}}.",
+    "watered_one": "{{count}} plot watered, {{ready}} now ready to harvest.",
+    "watered_other": "{{count}} plots watered, {{ready}} now ready to harvest.",
+    "harvested": "Plants stored: {{stored}}. Plants composted for lack of space: {{composted}}.",
+    "composted_one": "{{count}} plant composted.",
+    "composted_other": "{{count}} plants composted.",
+    "notEnoughPlants": "There aren't enough plants left in stock to compost that many.",
+    "noAccess": {
+      "noHome": "You don't own a home.",
+      "noGarden": "Your home doesn't have a garden yet.",
+      "noTalisman": "Go home or obtain the Sylvan Heart to check on your garden."
+    },
+    "errors": {
+      "notAtHome": "You need to be at home to do this.",
+      "invalidAction": "This action is no longer available.",
+      "noReadyPlants": "No plants are ready to harvest.",
+      "noSeed": "You aren't carrying any seed to plant.",
+      "noEmptyPlot": "There are no empty plots available.",
+      "seedAlreadyPlanted": "This plant is already growing in your garden.",
+      "wateringOnCooldown": "You can't water again just yet.",
+      "noPlantsToWater": "No plants need watering."
+    }
+  },
+  "cooking": {
+    "level": "Cooking level",
+    "grade": "Grade",
+    "furnace": "Stove",
+    "lit": "Lit",
+    "unlit": "Unlit",
+    "ignite": "Light the stove",
+    "revive": "Restart the stove",
+    "craft": "Prepare",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "pinned": "Pinned recipe",
+    "recipeLevelShort": "Lv. {{level}}",
+    "locks": {
+      "unlit": "The stove is out: light it to start cooking.",
+      "missingIngredients": "You're missing ingredients for this recipe.",
+      "timePotionsExhausted": "Time has taken quite a beating this week: no more time potions until next week."
+    },
+    "secretRecipe": "Mysterious recipe",
+    "emptySlot": "Slot {{slot}} is empty.",
+    "ingredientQuantity": "{{owned}} / {{required}}",
+    "notReady": "The requirements for this recipe aren't met.",
+    "noWood": "You have no wood to feed the stove.",
+    "unavailable": "This cooking action is no longer available.",
+    "confirmCraft": "Prepare {{recipe}}? The ingredients are used up even if you fail.",
+    "confirmRevive": "Feed the stove some wood to refresh the available recipes?",
+    "rareWood": "Use rare wood",
+    "confirmWood": "Use up one {{material}}, a material of rarity {{rarity}}?",
+    "woodConsumed": "Wood used: {{material}}.",
+    "woodSaved": "Wood saved: {{material}}.",
+    "success": "Successful preparation",
+    "failed": "Failed preparation",
+    "potion": "Potion obtained",
+    "consolation": "Consolation potion",
+    "foodStored": "{{stored}} stored out of {{quantity}} prepared",
+    "petFed": "Your pet made the most of the surplus food.",
+    "savedMaterial": "Material saved: {{material}}.",
+    "bonusOutput": "You got a bonus batch.",
+    "xpGained": "Cooking experience gained",
+    "levelUp": "Cooking level {{level}} · {{grade}}",
+    "discovered": "Recipe discovered: {{recipe}} · level {{level}}",
+    "badge": "Badge earned: {{badge}}",
+    "timePotionsLeft_one": "Manipulating time is exhausting: {{count}} time potion left this week.",
+    "timePotionsLeft_other": "Manipulating time is exhausting: {{count}} time potions left this week.",
+    "specialties": {
+      "title": "Your specialties",
+      "none_one": "Your mastery of the stove lets you have {{count}} specialty: the stove will offer it every time you light it, in the {{station}} slot, on top of the usual recipes. Light it to pick your specialty from the recipes on offer.",
+      "none_other": "Your mastery of the stove lets you have up to {{count}} specialties: the stove will offer you one every time you light it, in the {{station}} slot, on top of the usual recipes. Light it to pick them from the recipes on offer.",
+      "noneLit_one": "Your mastery of the stove lets you have {{count}} specialty: pick it from the recipes the stove is offering, and it will then come up every time you light the stove, in the {{station}} slot, on top of the usual recipes.",
+      "noneLit_other": "Your mastery of the stove lets you have up to {{count}} specialties: pick them from the recipes the stove is offering, and one of them will come up every time you light the stove, in the {{station}} slot, on top of the usual recipes.",
+      "ready": "You have all the ingredients",
+      "nextUnlock": "An additional specialty will unlock at cooking level {{level}}.",
+      "rotation": "Specialty {{current}}/{{total}}: restart the stove to move on to the next one.",
+      "add": "Make it a specialty",
+      "remove": "Remove from your specialties",
+      "full_one": "You've already picked your specialty: remove it to make room for this one.",
+      "full_other": "You've already picked your {{count}} specialties: remove one to make room for this one.",
+      "added": "{{recipe}} joins your specialties: the stove will offer it to you in the {{station}} slot.",
+      "removed": "{{recipe}} is no longer one of your specialties."
+    },
+    "errors": {
+      "craftUnavailable": "The recipe or its ingredients have changed. The list has been refreshed.",
+      "inventoryFull": "There's no room in your inventory for this preparation.",
+      "guildRequired": "This recipe requires a guild.",
+      "guildStorageFull": "Your guild's food storage is full.",
+      "timePotionWeeklyLimit": "You've already prepared all the time potions allowed this week.",
+      "specialtyLimitReached": "You already have as many specialties as your cooking level allows ({{max}}). Remove one before choosing a new one.",
+      "specialtyUnavailable": "This recipe can no longer become a specialty given the current state of the stove. The suggestions have been refreshed."
+    },
+    "firstDose": "You get a free first dose of the remedy. If your bag is full, it will be waiting for you in the inventory."
+  },
+  "homeChest": {
+    "title": "Home chest",
+    "views": {
+      "equipment": "Equipment",
+      "plants": "Plants"
+    },
+    "chest": "In the chest",
+    "inventory": "In the inventory",
+    "slot": "Slot {{slot}}",
+    "emptyChest": "There is no equipment in the chest.",
+    "emptyInventory": "No equipment to deposit.",
+    "noStoredPlants": "No plants in the chest.",
+    "locks": {
+      "chestFull": "The chest is full for this category: swap with one of the items below instead.",
+      "inventoryFull": "Your inventory is full for this category: swap with one of the items below instead."
+    },
+    "plantCapacity_one": "Capacity per plant: {{count}}",
+    "plantCapacity_other": "Capacity per plant: {{count}}",
+    "swapWith": "Swap with",
+    "unavailable": "You don't have access to a chest.",
+    "actions": {
+      "deposit": "Deposit",
+      "withdraw": "Withdraw",
+      "swap": "Swap",
+      "plantDeposit": "Deposit a plant",
+      "plantWithdraw": "Withdraw a plant"
+    },
+    "done": {
+      "deposit": "Equipment placed in the chest.",
+      "withdraw": "Equipment taken out of the chest.",
+      "swap": "Equipment swapped.",
+      "plantDeposit": "Plant placed in the chest.",
+      "plantWithdraw": "Plant taken out of the chest."
+    },
+    "errors": {
+      "invalid": "This move is no longer available. Refresh the chest and try again.",
+      "chestFull": "The chest is full for this category.",
+      "inventoryFull": "Your inventory is full for this category.",
+      "storageFull": "The storage for this plant is full.",
+      "noEmptySlot": "You have no free slot for this plant.",
+      "notFound": "This plant is no longer available."
+    }
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "The information couldn't be retrieved",
+    "retry": "Try again",
+    "back": "Back",
+    "continue": "Continue",
+    "yes": "Yes",
+    "no": "No",
+    "connectionError": "Can't reach the server. Check your connection and try again.",
+    "reconnect": "Log back in",
+    "logout": "Log out",
+    "reconnecting": "Offline · reconnecting",
+    "waitingForConnection": "Connection lost. Waiting for the server.",
+    "toCollect": "{{count}} to collect"
+  },
+  "inputIssues": {
+    "forbiddenCharacter": "The character {{character}} isn't allowed.",
+    "doublePunctuation": "Two punctuation marks can't be next to each other.",
+    "digitsOnly": "At least one letter is required.",
+    "doubleSpace": "Two spaces can't be next to each other.",
+    "tripleAccent": "Three accented letters can't be next to each other.",
+    "tooLong": "{{max}} characters maximum.",
+    "tooShort": "{{min}} characters minimum.",
+    "notWholeNumber": "Please enter a whole number.",
+    "belowMin": "The minimum value is {{min}}.",
+    "aboveMax": "The maximum value is {{max}}."
+  },
+  "boot": {
+    "updating": "Preparing the kingdom…",
+    "error": "The translations couldn't be loaded. Check your connection and try again.",
+    "retry": "Try again",
+    "appOutdated": "A new version of the app is available. Update it from your app store to continue the adventure.",
+    "serverOutdated": "The kingdom is being updated. Try again in a few moments."
+  },
+  "crash": {
+    "eyebrow": "Incident",
+    "title": "The app has stopped",
+    "description": "An unexpected error brought this screen to a halt. Your adventure, however, is kept safe by the server: restart the app and it will pick up right where it is.",
+    "restart": "Restart the app",
+    "report": "Error report",
+    "share": "Share the report",
+    "reportText": "Crownicles {{version}} · {{platform}} · {{date}}\n\n{{message}}\n\n{{stack}}\n{{componentStack}}"
+  },
+  "auth": {
+    "caption": "Welcome",
+    "title": "Crownicles",
+    "welcome": "The kingdom awaits you.",
+    "alreadyHaveAccount": "I already have an account",
+    "loginTitle": "Log in",
+    "chooseAccount": "Resume your adventure with your account.",
+    "withDiscord": "Continue with Discord",
+    "withAccount": "Log in with email",
+    "createAccount": "Start the adventure",
+    "connecting": "Logging in",
+    "collision": {
+      "caption": "Account choice",
+      "title": "Two accounts, one address",
+      "intro": {
+        "discord": "You're logged in with Discord, but a Crownicles account was also created with the email address of your Discord account. An address can only belong to one account.",
+        "email": "You're logged in with your email address, but it's also the one used by your Discord account, which already has its own Crownicles account. An address can only belong to one account."
+      },
+      "choose": "Which account do you want to keep?",
+      "deletion": "The account you don't keep will be deleted: you won't be able to log in to it anymore, and its progress won't be transferred.",
+      "accounts": {
+        "discord": "Discord account",
+        "email": "Email account"
+      },
+      "current": "Logged in",
+      "fields": {
+        "level": "Level",
+        "class": "Class",
+        "score": "Score",
+        "createdAt": "Created on"
+      },
+      "noAdventure": "No progress found on this account.",
+      "progressionUnavailable": "This account's progress isn't available right now.",
+      "keep": "Keep this account",
+      "proveEmail": "You'll need to log in to the email account to confirm",
+      "proveDiscord": "You'll need to log in to Discord to continue with this account",
+      "pending": "Checking and resolving…",
+      "keepBoth": {
+        "title": "Keep both accounts",
+        "explanation": "Log in to the email account and replace its address with another one. Each account will then have its own, and both will be kept.",
+        "action": "Change the email account's address",
+        "awaitingLink": "A confirmation link has been sent to the new address. Open it, then come back here to continue the adventure.",
+        "failed": "The address couldn't be changed. Try again in a moment."
+      },
+      "resumeTitle": "Finish choosing your account",
+      "resumeNote": "Your choice has already been saved. All that's left is to finish it and join the kingdom.",
+      "resume": "Finish choosing",
+      "errors": {
+        "unauthorized": "Log in to the requested account to confirm that both accounts belong to you.",
+        "unverifiedEmail": "The address must be verified before this conflict can be resolved.",
+        "accountChanged": "The accounts have changed in the meantime. Choose again which account to keep.",
+        "conflict": "Another linked account is preventing this from being resolved. If you've already confirmed your choice, you can resume it; otherwise, contact support.",
+        "unavailable": "This couldn't be completed. Try again; no other identity will be chosen automatically."
+      }
+    },
+    "sessionExpired": "Your session has expired. Log back in to resume your adventure.",
+    "loginFailed": "Unable to continue",
+    "failures": {
+      "denied": "Authorization was denied. Agree to share your identity to join the kingdom.",
+      "unreachable": "The kingdom can't be reached. Check your connection and try again.",
+      "invalidToken": "The response received can't be used. Try again in a moment.",
+      "unknown": "The login didn't go through. Try again in a moment."
+    }
+  },
+  "requirements": {
+    "guildRole": "This action requires the {{role}} role in the guild.",
+    "guild": "You must belong to a guild to do this.",
+    "oracle": "You must first meet the Oracle on your travels.",
+    "level": "This action unlocks at level {{level}}.",
+    "location": "This action isn't available at your current location.",
+    "effect": "{{effect}} Time remaining: {{duration}}.",
+    "exits": "You can get out of it sooner from your adventure."
+  },
+  "inventory": {
+    "views": {
+      "equipped": "Equipment",
+      "reserve": "Reserve",
+      "materials": "Materials",
+      "plants": "Plants"
+    },
+    "actions": {
+      "equip": "Equip",
+      "deposit": "Put away",
+      "drink": "Drink",
+      "daily": "Daily bonus",
+      "sell": "Sell",
+      "discard": "Discard",
+      "confirm": "Confirm"
+    },
+    "stat": "{{emoji}} {{value}}",
+    "level": "Level {{level}}",
+    "usages": "{{usages}}/{{max}} uses",
+    "noMaterials": "You aren't carrying any materials.",
+    "noPlants": "You aren't carrying any plants or seeds.",
+    "noSeed": "You aren't carrying any seeds.",
+    "noCarriedPlants": "You aren't carrying any plants.",
+    "seed": "Seed",
+    "plantSlot": "Slot {{slot}}",
+    "owned": "Obtained",
+    "absent": "Missing",
+    "artifacts": {
+      "title": "Artifacts",
+      "expedition": "Anchoring Talisman",
+      "clone": "Cloning Talisman",
+      "harvest": "Sylvan Heart",
+      "veil": "$t(models:talisman.veil)"
+    },
+    "remedyPocket": "Remedy pocket",
+    "emptyRemedyPocket": "No remedy in the pocket",
+    "pendingDoses_one": "{{count}} free dose is waiting for you: free up a slot, then drink a potion to collect it.",
+    "pendingDoses_other": "{{count}} free doses are waiting for you: free up a slot, then drink a potion to collect them."
+  },
+  "inventoryActions": {
+    "foundDetails": "{{item}}: {{details}}",
+    "gain": "+{{amount}}",
+    "noPotion": "You don't have any potion that can be used outside of a fight.",
+    "drinkTitle": "Drink a potion",
+    "drunk": "Potion consumed",
+    "found": "New item in the inventory",
+    "uselessRemedyTitle": "Remedy kept",
+    "uselessRemedy": "None of your remedies can treat your current condition.",
+    "doses_one": "{{count}} dose",
+    "doses_other": "{{count}} doses",
+    "remedyTaken": "You use a remedy",
+    "relief": "{{affection}}: duration reduced by {{time}}.",
+    "reliefEnded": "{{affection}}: cured {{time}} early.",
+    "blessingBonus": "Including {{bonus}} thanks to a blessing."
+  },
+  "dailyBonus": {
+    "title": "Daily bonus",
+    "claim": "Activate the daily bonus",
+    "received": "Daily bonus activated",
+    "noObject": "You don't have any object with a daily effect.",
+    "cooldown": "Bonus already used",
+    "availableIn": "The next bonus will be available in {{time}}.",
+    "locked": "Daily bonus already used: available again in {{time}}."
+  },
+  "sale": {
+    "eyebrow": "Inventory · reserve",
+    "title": "Sell equipment",
+    "noItems": "There is nothing to sell or discard in your reserve.",
+    "itemSlot": "{{category}} · reserve {{slot}}",
+    "discard": "Discard",
+    "confirmSell": "Sell this item?",
+    "confirmDiscard": "Discard this item?"
+  },
+  "equipment": {
+    "eyebrow": "Inventory",
+    "title": "Equipment management",
+    "equipped": "Equipped",
+    "worn": "Equipped items",
+    "reserve": "Reserve",
+    "slot": "Reserve {{slot}}",
+    "stats": {
+      "attack": "Attack",
+      "defense": "Defense",
+      "speed": "Speed"
+    },
+    "noEquippedItem": "No equipped item in this category.",
+    "emptyReserve": "No items in reserve.",
+    "capacity": "Reserve: {{count}} / {{max}}",
+    "close": "Done",
+    "confirm": {
+      "equip": "Equip this item?",
+      "deposit": "Put this item away?"
+    },
+    "errors": {
+      "invalid": "This item is no longer available. Close this menu and try again.",
+      "noItem": "No item to put away.",
+      "reserveFull": "The reserve is full."
+    }
+  },
+  "settings": {
+    "theme": {
+      "label": "Theme",
+      "system": "System",
+      "light": "Day",
+      "dark": "Night"
+    },
+    "travelAdvices": {
+      "label": "Travel tips",
+      "hint": "Tips about the game appear on the Adventure page from level 5."
+    },
+    "haptics": {
+      "label": "Vibrations",
+      "hint": "With sound, the device only vibrates if its volume isn't at zero.",
+      "always": "Always",
+      "withSound": "With sound",
+      "never": "Never"
+    },
+    "developerMode": "Developer mode",
+    "testCommands": {
+      "title": "Test commands",
+      "hint": "The same commands as /test on Discord. Several commands can be chained with &&.",
+      "command": "Command and arguments",
+      "run": "Run",
+      "results": "Results",
+      "clear": "Clear",
+      "disabled": "This server isn't in test mode: test commands are disabled on it."
+    },
+    "appVersion": "App version",
+    "appVersionValue": "{{version}} ({{build}})",
+    "lastCrash": {
+      "title": "Last crash",
+      "subtitle": "On {{date}}. Tap to share the error report."
+    },
+    "coreVersion": "Engine version",
+    "legal": {
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
+      "openFailed": "The document couldn't be opened. Select the link to try again."
+    },
+    "ping": "Ping",
+    "pingValue": "{{value}} ms",
+    "logoutHint": "Go back to the login screen, to resume this account or use another one.",
+    "leavingAccount": "Closing the session…",
+    "changeAccountFailed": "The session couldn't be closed. Try again in a moment.",
+    "email": {
+      "entry": "Email address",
+      "awaitingLink": "A confirmation link is waiting at the new address: the change will take effect once you open it.",
+      "failed": "The address change couldn't be opened. Try again in a moment."
+    },
+    "password": {
+      "entry": "Password",
+      "hint": "Optional: log in without waiting for an email link",
+      "saved": "Password saved: you can use it the next time you log in.",
+      "failed": "The password page couldn't be opened. Try again in a moment."
+    },
+    "title": "Settings",
+    "eyebrow": "App",
+    "sections": {
+      "game": "Game",
+      "display": "Display",
+      "notifications": "Notifications",
+      "account": "Account",
+      "about": "About"
+    },
+    "gameServices": {
+      "providers": {
+        "gameCenter": "Game Center",
+        "playGames": "Google Play Games"
+      },
+      "connect": "Sign in to {{provider}}",
+      "profile": "Profile",
+      "record": "Topweek record",
+      "achievements": "Achievements",
+      "leaderboard": "Topweek record leaderboard",
+      "pending": "Syncing...",
+      "localTest": "Local test profile",
+      "resetLocal": "Clear local test tracking",
+      "failed": "Syncing failed. Your achievements and record are still saved on this device.",
+      "retry": "Retry syncing",
+      "unavailable": {
+        "notConfigured": "Game services aren't set up for this version yet.",
+        "nativeUnavailable": "Game services aren't available in this version of the app."
+      }
+    },
+    "logoutConfirm": {
+      "title": "Log out?",
+      "subtitle": "Your progress stays saved: just log back in to resume the adventure."
+    },
+    "notifications": {
+      "label": "Notifications",
+      "entry": "What you get notified about",
+      "independent": "These settings only affect the app: your Discord ones stay unchanged.",
+      "summary": {
+        "count": "{{enabled}} of {{total}} enabled",
+        "off": "Blocked by the phone"
+      },
+      "permission": {
+        "off": "Your phone doesn't allow the app to notify you: you won't be told about anything while it's closed.",
+        "allow": "Allow notifications",
+        "openSettings": "Open the phone's settings"
+      },
+      "groups": {
+        "adventure": "Adventure",
+        "arena": "Arena",
+        "pet": "Pet and garden",
+        "guild": "Guild"
+      },
+      "types": {
+        "report": "Arrival at destination",
+        "dailyBonus": "Daily bonus",
+        "energy": "Full energy",
+        "guildDaily": "Guild bonus",
+        "guildKick": "Guild exclusion",
+        "guildStatusChange": "Guild role",
+        "playerFreedFromJail": "Release from prison",
+        "fightChallenge": "Attack",
+        "petExpedition": "Back from expedition",
+        "gardenPlantReady": "Plant ready",
+        "gardenAllPlantsReady": "Whole garden ready",
+        "royalLetter": "Letter from the king",
+        "alterationsEnded": "Recovery"
+      },
+      "captions": {
+        "report": "When your journey brings you to your destination",
+        "dailyBonus": "When you can claim it again",
+        "energy": "When your energy is full again",
+        "guildDaily": "When a member claims the guild bonus",
+        "guildKick": "When you are kicked out of your guild",
+        "guildStatusChange": "Promotion, demotion or new leader",
+        "playerFreedFromJail": "When a player gets you out of prison",
+        "fightChallenge": "When a player attacks you in the arena",
+        "petExpedition": "When your pet returns from an expedition",
+        "gardenPlantReady": "When a plant in your garden can be harvested",
+        "gardenAllPlantsReady": "When all your plants can be harvested",
+        "royalLetter": "When the king writes to you",
+        "alterationsEnded": "When a status effect ends, or when you have recovered from a K.O."
+      }
+    },
+    "deleteAccount": {
+      "entry": "Delete my account",
+      "title": "Delete my account",
+      "warning": "This action is permanent and can't be undone.",
+      "removed": "Your account and login details are deleted. You won't be able to log in anymore, neither from the app nor from Discord.",
+      "kept": "Your character stays visible in the rankings under an anonymous name. The names you chose for your pets and your guild are kept.",
+      "requestStep": "Step 1: request deletion",
+      "requestExplanation": "Your request is sent to the team, who check that it really comes from you. A confirmation code is then sent to the address linked to your account.",
+      "ask": "Request deletion",
+      "requested": "Your request has been sent to the team. After a manual check, a confirmation code will be emailed to you.",
+      "sessionExpired": "Your session has expired. Log back in before trying again.",
+      "unavailable": "The deletion service is unavailable right now. Try again later.",
+      "deleted": "Your account has been deleted. The session is being closed.",
+      "cleanupError": "Your account is deleted, but the session on this device couldn't be closed. Try logging out again.",
+      "finishLogout": "Finish logging out",
+      "confirmStep": "Step 2: confirm with the code",
+      "confirmExplanation": "Once you've received the code, enter it below to permanently erase your account.",
+      "codeLabel": "Confirmation code",
+      "confirm": "Permanently delete my account",
+      "codeError": "This code isn't valid. Check it, or request a new one."
+    }
+  },
+  "vitals": {
+    "health": "Health",
+    "energy": "Energy",
+    "points": "Points"
+  },
+  "collector": {
+    "accept": "Confirm",
+    "refuse": "Cancel",
+    "unknownChoice": "Choice unavailable in this version",
+    "pending": "An action is pending",
+    "answering": "Sending your choice…",
+    "yourAction": "Your action",
+    "replyBefore": "Reply before {{time}}",
+    "timeLeft": "Time left to reply: {{seconds}}s",
+    "expired": "Time's up",
+    "skipCountdown": "{emote:messages.notReplied} Don't react and skip the countdown",
+    "titles": {
+      "drink": "Which potion to drink?",
+      "bigEvent": "Event in progress",
+      "altar": "The altar of blessings",
+      "badPet": "An angry pet",
+      "cart": "A cart on the road",
+      "fightPet": "A wild pet",
+      "gardener": "The gardener",
+      "gobletsGame": "The goblets game",
+      "interactOtherPlayers": "Another adventurer",
+      "limoges": "The storyteller from Limoges",
+      "lottery": "The lottery",
+      "petFood": "A find for your pet",
+      "shopSmallEvent": "A traveling merchant",
+      "epicShopSmallEvent": "Alderic the antique dealer",
+      "recipeShopSmallEvent": "A recipe to discover",
+      "witch": "The witch",
+      "itemChoice": "Choose from the inventory",
+      "itemAccept": "Handle the item received",
+      "destination": "Where do you want to go?",
+      "city": "City",
+      "unknown": "An action is pending",
+      "arenaVeteranDuel": "The duel with Sorren"
+    },
+    "descriptions": {
+      "unknownItem": "this item",
+      "destination": "Choose the next stage of your adventure.",
+      "destinationBiomes": "Choose the next stage of your adventure. The terrains shown are the ones your pet will be able to explore there on an expedition.",
+      "unknownDuration": "unknown duration"
+    },
+    "shop": {
+      "refuse": "Move along",
+      "fields": {
+        "price": "Price"
+      }
+    },
+    "item": {
+      "keep": "Keep {{item}}",
+      "keepAll": "Keep my current items",
+      "sold": "and sell {{item}}",
+      "thrown": "and discard {{item}}",
+      "current": "Your current item",
+      "whichToKeep": "Which item to keep?",
+      "chooseToSell": "Which item to sell in order to keep {{item}}?",
+      "comparedTo": "{{found}} compared to {{item}}"
+    },
+    "choices": {
+      "altarContribute": "Offer {{amount}} {emote:unitValues.money}",
+      "drinkPotion": "Drink the potion you found",
+      "lotteryEasy": "Small reward",
+      "lotteryMedium": "Medium reward",
+      "lotteryHard": "Big reward",
+      "destination": "{{destination}} ({{duration}})",
+      "destinationBiomes": "{{destination}} ({{duration}}) · {{biomes}}",
+      "stayInCity": "Stay in the city"
+    },
+    "pveIsland": {
+      "title": "Set sail for the mysterious island",
+      "embark": "Board the boat",
+      "continueJourney": "Continue my journey"
+    },
+    "cart": {
+      "accept": "Get in the cart",
+      "refuse": "Continue on foot"
+    },
+    "arenaVeteranDuel": {
+      "refuse": "Postpone the duel"
+    }
+  },
+  "tabs": {
+    "arena": "Arena",
+    "guild": "Guild",
+    "adventure": "Adventure",
+    "profile": "Profile",
+    "pet": "Pet"
+  },
+  "commandMentions": {
+    "badges": "the $t(app:tabs.profile) tab, $t(app:profile.titles.badges) section",
+    "blessing": "the $t(app:tabs.profile) tab, $t(app:profile.titles.blessing) section",
+    "classes": "the $t(app:tabs.arena) tab, $t(app:arena.pages.classes) section",
+    "classesinfo": "the $t(app:tabs.arena) tab, $t(app:arena.pages.classes) section",
+    "fight": "the $t(app:tabs.arena) tab",
+    "fighthistory": "the $t(app:tabs.arena) tab, $t(app:arena.pages.history) section",
+    "garden": "your home's garden",
+    "guild": "the $t(app:tabs.guild) tab",
+    "guildcreate": "the $t(app:tabs.guild) tab",
+    "guilddailybonus": "the $t(app:tabs.guild) tab",
+    "guildelder": "the $t(app:tabs.guild) tab",
+    "guildelderremove": "the $t(app:tabs.guild) tab",
+    "guildinvite": "the $t(app:tabs.guild) tab",
+    "guildjoin": "the $t(app:tabs.guild) tab, $t(app:guild.pages.join) section",
+    "guildkick": "the $t(app:tabs.guild) tab",
+    "guildleave": "the $t(app:tabs.guild) tab, $t(app:guild.pages.leave) section",
+    "guildrecruitment": "the $t(app:tabs.guild) tab",
+    "help": "the $t(app:tabs.profile) tab, $t(app:profile.titles.guide) section",
+    "inventory": "the $t(app:tabs.profile) tab, $t(app:profile.titles.inventory) section",
+    "joinboat": "the $t(app:tabs.guild) tab",
+    "leaguebonus": "the $t(app:tabs.arena) tab, $t(app:arena.pages.leagues) section",
+    "map": "the $t(app:tabs.adventure) tab, $t(app:map.title) section",
+    "missions": "the $t(app:tabs.adventure) tab, $t(app:profile.titles.missions) section",
+    "pet": "the $t(app:tabs.pet) tab",
+    "pettransfer": "the $t(app:tabs.guild) tab, $t(app:guild.pages.shelter) section",
+    "report": "the $t(app:tabs.adventure) tab",
+    "respawn": "the “$t(app:death.seeTerms)” button",
+    "top glory": "the $t(app:tabs.arena) tab, $t(app:arena.pages.rankings) section",
+    "drink": "the $t(app:tabs.profile) tab, $t(app:profile.titles.inventory) section",
+    "defense": "the $t(app:tabs.arena) tab, $t(app:arena.pages.classes) section"
+  },
+  "adventure": {
+    "continueReport": "Continue the adventure",
+    "pveFight": {
+      "title": "Boss fight",
+      "start": "Start the fight",
+      "wait": "Wait a bit",
+      "stats": {
+        "energy": "Energy",
+        "attack": "Attack",
+        "defense": "Defense",
+        "speed": "Speed"
+      }
+    },
+    "eyebrow": "Your adventure",
+    "cityTitle": "Arrival in the city",
+    "citySubtitle": "Current location: {{location}}",
+    "travel": {
+      "eyebrow": "Report · traveling",
+      "title": "All is well on your adventure",
+      "titleWithLastEvent": "All has been well since your last adventure {{smallEvent}}",
+      "heading": "On the way to {{destination}}",
+      "arrivedEyebrow": "Report · arrival",
+      "arrivedTitle": "You have arrived at your destination",
+      "arrivedSubtitle": "{{destination}} is in sight: continue the adventure to find out what awaits you there."
+    },
+    "alteration": {
+      "eyebrow": "Report · status effect",
+      "title": "Status effect",
+      "description": "This status effect will last another {{time}}.",
+      "fields": {
+        "timeRemaining": "Time remaining"
+      }
+    },
+    "smallEvent": {
+      "eyebrow": "Report · mini-event",
+      "continue": "Continue"
+    },
+    "event": {
+      "eyebrow": "Your adventure",
+      "continue": "Continue the adventure",
+      "fields": {
+        "points": "Points",
+        "money": "Money",
+        "health": "Health",
+        "energy": "Energy",
+        "gems": "Gems",
+        "tokens": "Tokens",
+        "experience": "Experience",
+        "timeLost": "Time lost",
+        "blessingBonus": "Blessing",
+        "petLove": "Bond with your pet",
+        "petLoveUp": "strengthened",
+        "petLoveDown": "weakened",
+        "karma": "Karma",
+        "karmaUp": "improved",
+        "karmaDown": "worsened"
+      }
+    },
+    "destination": {
+      "eyebrow": "Report · destination"
+    },
+    "lottery": {
+      "rewards": {
+        "money": "Money earned",
+        "xp": "Experience earned",
+        "points": "Points earned",
+        "guildXp": "Guild experience earned"
+      },
+      "fields": {
+        "moneyLost": "Money lost"
+      }
+    },
+    "witch": {
+      "fields": {
+        "effect": "Status effect",
+        "recipe": "Recipe discovered"
+      }
+    },
+    "choiceResults": {
+      "fields": {
+        "pool": "Altar pot",
+        "contribution": "Offering",
+        "gems": "Gems received",
+        "blessing": "Blessing triggered",
+        "bonusItem": "Bonus item obtained",
+        "badge": "Oracle badge earned",
+        "plant": "Plant",
+        "material": "Material",
+        "cost": "Price paid",
+        "health": "Health lost",
+        "money": "Money lost",
+        "affection": "Affliction",
+        "recipe": "Recipe learned"
+      }
+    },
+    "automaticResults": {
+      "description": "This event has changed the course of your adventure.",
+      "fields": {
+        "timeGained": "Time gained"
+      }
+    },
+    "tokens": {
+      "continue": "Continue",
+      "away": {
+        "eyebrow": "Token merchant",
+        "title": "You cleaned out his stock!",
+        "description": "The merchant has nothing left to sell you for now. He heads off to refill his satchels, a smile on his face: your paths will cross again soon.",
+        "meanwhile": "In the meantime",
+        "dailyGift": "You receive new free tokens every day.",
+        "expeditions": "Your pet's expeditions bring some back too.",
+        "continue": "Back on the road"
+      },
+      "fields": {
+        "costMoney": "Total cost",
+        "remainingMoney": "Money left",
+        "received": "Tokens received"
+      },
+      "use": {
+        "title": "Reach the next stop?",
+        "description_one": "You will reach the next stop immediately for {{count}} token.",
+        "description_other": "You will reach the next stop immediately for {{count}} tokens.",
+        "confirm": "Advance",
+        "cancel": "Cancel"
+      },
+      "merchant": {
+        "eyebrow": "Report · token merchant",
+        "title": "{emote:unitValues.token} The token merchant",
+        "description": "Tokens let you advance to the next stop. The merchant offers you the bundles currently within your reach.",
+        "buyOne": "Buy {{amount}} token — {{price}} {emote:unitValues.money}",
+        "buyMany": "Buy {{amount}} tokens — {{price}} {emote:unitValues.money}",
+        "confirm": "Confirm purchase"
+      }
+    },
+    "fields": {
+      "timeRemaining": "Time remaining",
+      "nextStop": "Next stop",
+      "points": "Points collected"
+    },
+    "duration": {
+      "hoursMinutes": "{{hours}}h {{minutes}}min",
+      "hours": "{{count}}h",
+      "daysHours": "{{days}}d {{hours}}h",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "seconds_one": "{{count}} second",
+      "seconds_other": "{{count}} seconds"
+    },
+    "now": "Now",
+    "quick": {
+      "advanceWithCost_one": "Advance · {{count}} token",
+      "advanceWithCost_other": "Advance · {{count}} tokens",
+      "getTokens": "Get tokens"
+    },
+    "onTheRoad": "Progress on the road",
+    "unknownLocation": "Unknown location",
+    "empty": "No travel report available",
+    "ownJournal": "Your journal",
+    "journal": {
+      "title": "Memories",
+      "window": "Your memories go back to {{date}}.",
+      "empty": "No memories for now: your next adventures will be written here.",
+      "noAnswer": "No answer given",
+      "situation": "The situation",
+      "outcome": "What happened",
+      "more": "See older memories",
+      "unavailable": "Your memories couldn't be retrieved."
+    },
+    "exits": {
+      "wakeUpPrice": "You will be tired for at least {{time}}.",
+      "prolongs": "Your affliction will last {{time}} longer: {{affection}}.",
+      "setOffPrice": "Walking on your sore feet will cost you {{health, number}} health points and slow you down.",
+      "setOffProlongs": "You will lose {{health, number}} health points, and your affliction will last {{time}} longer: {{affection}}.",
+      "tooWeak": "You would need more than {{health, number}} health points to set off again now.",
+      "setOffStory": "You grit your teeth and limp back onto the road."
+    }
+  },
+  "city": {
+    "staleAction": "The situation has changed. The city actions have been refreshed.",
+    "notEnoughMoney": "Not enough money",
+    "free": "Free",
+    "disenchanted": {
+      "title": "Enchantment removed",
+      "description": "Mernil removed {{enchantment}} without asking for anything in return."
+    },
+    "enchantmentTransferred": {
+      "title": "Enchantment transferred",
+      "description": "The blacksmith sealed {{enchantment}} onto the chosen equipment for {{cost}}."
+    },
+    "stayScore": {
+      "title": "City stay rewarded",
+      "description": "Your points are credited when you leave the city."
+    },
+    "inn": {
+      "meal": "Meal enjoyed",
+      "room": "A restful night",
+      "roomDetails": "{{room}} · for {{cost}}",
+      "mealCooldown": "Not mealtime yet",
+      "bedCooldown": "Not bedtime yet",
+      "availableIn": "Possible again in {{time}}.",
+      "catchUpSleep": "You catch up on sleep",
+      "catchUpSleepTime": "You will sleep for {{time}}."
+    },
+    "bed": {
+      "rested": "Rest in your own bed",
+      "restedDetails": "At home, and without spending a coin",
+      "alreadyFull": "No need to rest",
+      "alreadyFullDetails": "You're already at full health.",
+      "afterRest": "After resting"
+    },
+    "rent": {
+      "title": "Rent collected",
+      "details": "Lodging $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+    },
+    "missionBoard": {
+      "title": "Mission board",
+      "description": "Your current missions and their rewards"
+    },
+    "purchases": {
+      "home": "New home",
+      "upgrade": "Home upgraded",
+      "move": "Successful move",
+      "apartment": "New pied-à-terre",
+      "apartmentRented": "New lodging rented out",
+      "homeLevel": "Level {{level}} home",
+      "cost": "For {{cost}}"
+    },
+    "firstHome": {
+      "bed": {
+        "title": "A bed",
+        "description": "To heal at home"
+      },
+      "chest": {
+        "title": "A chest",
+        "description": "To keep your belongings safe"
+      },
+      "apartments": {
+        "title": "Lodgings in other cities",
+        "description": "Sold by the notary: your chest and a bed, wherever you own one"
+      }
+    },
+    "apartmentBenefits": {
+      "rent": {
+        "title": "An income of {{rent}} per day",
+        "description": "The notary pays it out once {{min}} has built up"
+      },
+      "payback": {
+        "title": "Pays for itself in {{days}} days",
+        "description": "After that, every rent is pure profit"
+      },
+      "chest": {
+        "title": "Your home's chest",
+        "description": "Drop off and pick up your belongings here too"
+      },
+      "cooking": {
+        "title": "Your stove",
+        "description": "Cook here just like at home"
+      },
+      "bed": {
+        "title": "A bed to heal in",
+        "description": "As restful as that of a level {{level}} home at most"
+      },
+      "laterRent": {
+        "title": "An income if you move your home here",
+        "description": "{{rent}} per day as soon as your home is in this city"
+      }
+    },
+    "upgradeChanges": {
+      "chest": {
+        "title": "A chest",
+        "description": "To store your belongings"
+      },
+      "biggerChest": {
+        "title": "A bigger chest",
+        "description": "Even more room for your belongings"
+      },
+      "inventoryBonus": {
+        "title": "A bigger inventory",
+        "description": "Extra slots, for good"
+      },
+      "upgradeItemStation": {
+        "title": "A workbench",
+        "description": "To upgrade your weapons and armor"
+      },
+      "betterUpgradeItemStation": {
+        "title": "A better workbench",
+        "description": "To upgrade more powerful weapons and armor"
+      },
+      "betterBed": {
+        "title": "A better bed",
+        "description": "For a more restful sleep"
+      },
+      "garden": {
+        "title": "A garden",
+        "description": "To grow plants"
+      },
+      "biggerGarden": {
+        "title": "A bigger garden",
+        "description": "To grow even more plants"
+      },
+      "betterGardenEarth": {
+        "title": "Better soil",
+        "description": "To make plants grow faster"
+      },
+      "cookingStation": {
+        "title": "A stove",
+        "description": "To prepare potions and pet food"
+      },
+      "betterCookingStation": {
+        "title": "A better stove",
+        "description": "With more cooking slots"
+      }
+    },
+    "titles": {
+      "eyebrow": "You are in a city",
+      "housing": "Your housing",
+      "services": "Services",
+      "shops": "Shops",
+      "missions": "Missions",
+      "guild": "Guild",
+      "quit": "Leave",
+      "meals": "Meals",
+      "rooms": "Rooms",
+      "actions": "Actions",
+      "yourHome": "Your home",
+      "apartments": "Lodgings",
+      "homeServices": "Services at home",
+      "garden": "Garden",
+      "enchantmentTransfer": "Transfer an enchantment",
+      "freeDisenchant": "Disenchant for free",
+      "anvil": "On the anvil",
+      "station": "On the workbench",
+      "recycling": "To dismantle",
+      "eligibleEquipment": "Your eligible equipment"
+    },
+    "subtitles": {
+      "homeScreen": "A haven of peace to prepare for your next adventures",
+      "bed": "Recover your health for free in your own bed",
+      "chest": "Store your equipment and plants",
+      "garden": "Grow, water and harvest your plants",
+      "upgradeStation": "Upgrade your equipment with your home's resources",
+      "cookingScreen": "Prepare recipes and manage your stove",
+      "cooking": "Level {{level}} stove",
+      "homeDetails": "Level {{level}} home · {{services}}",
+      "mealDetails": "Energy +{{energy}} {emote:unitValues.energy}",
+      "roomDetails": "Health +{{health}} {emote:unitValues.health}",
+      "notary": "Buy, upgrade or move your housing",
+      "buyHome": "Your first home, in this city",
+      "upgradeHome": "More comfort and new services at home",
+      "moveHome": "Your home settles in this city",
+      "buyApartmentRented": "Rented out right away: it earns you money every day",
+      "buyApartmentFoothold": "A pied-à-terre: your chest and a bed, here too",
+      "notaryRent": "{{amount}} in rent is waiting for you",
+      "noActions": "No action available right now.",
+      "disenchantDetails": "{{enchantment}} · remove the enchantment",
+      "enchantmentTransferDetails": "{{enchantment}} · to {{target}}",
+      "exitStayScore_one": "At least {{count}} point guaranteed when you leave",
+      "exitStayScore_other": "At least {{count}} points guaranteed when you leave",
+      "catchUpSleep": "Catches up on {{time}} of sleep",
+      "veilSetting": "Brann's veil is waiting for its crystals"
+    },
+    "enchantmentCatalog": {
+      "title": "Enchantment catalog",
+      "attack": "Attack I to III",
+      "attackDetails": "Up to +10% damage · weapons",
+      "pvpPveAttack": "PvP and PvE Attack I to III",
+      "pvpPveAttackDetails": "Up to +12% against players or monsters · weapons",
+      "defense": "Defense I to III",
+      "defenseDetails": "Up to −8.3% damage taken · armor",
+      "speed": "Speed I to III",
+      "speedDetails": "Up to +20% speed · armor",
+      "energy": "Max Energy I to III",
+      "energyDetails": "Up to +9% energy · armor",
+      "breath": "Base Breath I to II and Max Breath",
+      "breathDetails": "+2 starting breath, +3 maximum breath",
+      "elemental": "Fire, Frost or Venom Aspect",
+      "elementalDetails": "+20% status effect damage and +25% resistance"
+    },
+    "garden": {
+      "plot": "Plot {{slot}}",
+      "plotPlant": "Plot {{slot}} · {{plant}}",
+      "empty": "Empty · a seed can be planted here",
+      "ready": "Ready to harvest",
+      "growing": "Growth · {{progress}}%"
+    },
+    "station": {
+      "homeLevel": "Your workbench stops at level {{max}}",
+      "rarity": "Too precious for your workbench",
+      "homeLevelStory": {
+        "eyebrow": "Level {{level}} reached",
+        "title": "Beyond your workbench",
+        "description": "Your workbench can't work past level {{max}}. A bigger home would do more, and the city blacksmiths go further."
+      },
+      "rarityStory": {
+        "eyebrow": "Equipment too precious",
+        "title": "Out of your workbench's reach",
+        "description": "Your workbench only handles equipment up to rarity {{rarity}}. A bigger home would accept more, and the city blacksmiths accept any equipment."
+      },
+      "empty": "The workbench is waiting for your equipment",
+      "nothingHeld": "You have no weapon or armor to upgrade.",
+      "maxLevel": "Up to level",
+      "maxRarity": "Maximum rarity"
+    },
+    "scrap": {
+      "subtitle_one": "Level {{level}} · gives back {{count}} material",
+      "subtitle_other": "Level {{level}} · gives back {{count}} materials",
+      "dismantle": "Dismantle the equipment",
+      "definitive": "Dismantling is permanent: the equipment will be destroyed.",
+      "enchanted": "Enchanted: disenchant it first",
+      "enchantedStory": {
+        "eyebrow": "Enchanted equipment",
+        "title": "Gorim refuses to touch it",
+        "description": "Dismantling it would destroy its enchantment. Have it removed first by a blacksmith, or for free by Mernil, the traveling enchanter, then bring it back to Gorim."
+      },
+      "empty": "Gorim's workbench stays empty",
+      "nothingRecyclable": "Only unenchanted weapons and armor from your reserve can be dismantled.",
+      "recycled": {
+        "eyebrow": "Gorim dismantled your equipment",
+        "description_one": "{{count}} material joins your reserve",
+        "description_other": "{{count}} materials join your reserve"
+      }
+    },
+    "anvil": {
+      "itemLevel": "Level {{level}}",
+      "royalOnly": "Level {{level}}: the blacksmith can't go any further, only the royal blacksmith can.",
+      "maxed": "Maximum level",
+      "empty": "The anvil stays cold",
+      "nothingHeld": "You have no weapon or armor to entrust to the blacksmith.",
+      "subtitleReady": "Level {{from}} → {{to}} · materials ready",
+      "subtitleMissing_one": "Level {{from}} → {{to}} · {{count}} material missing",
+      "subtitleMissing_other": "Level {{from}} → {{to}} · {{count}} materials missing",
+      "levels": "Level",
+      "fee": "Blacksmith's fee",
+      "materialsOffer_one": "You are missing {{count}} material: gather it, or let the blacksmith sell it to you for {{price}}.",
+      "materialsOffer_other": "You are missing {{count}} materials: gather them, or let the blacksmith sell them to you for {{price}}.",
+      "materialsMissing_one": "You are missing {{count}} material: gather it for this upgrade.",
+      "materialsMissing_other": "You are missing {{count}} materials: gather them for this upgrade.",
+      "upgrade": "Upgrade to level {{level}}",
+      "buyAndUpgrade": "Buy the materials and upgrade",
+      "royalOnlyStory": {
+        "eyebrow": "Level {{level}} reached",
+        "title": "Beyond the blacksmith's knowledge",
+        "description": "The blacksmith has taken this equipment as far as his craft allows. Only the royal blacksmith, at the castle, knows how to bring it to level {{nextLevel}}, in exchange for a few gems."
+      },
+      "maxedStory": {
+        "eyebrow": "Maximum level",
+        "title": "Equipment at its peak",
+        "description": "No craftsman in the kingdom can make it any stronger: all that's left is to let it shine in battle."
+      }
+    },
+    "upgraded": {
+      "home": "Equipment upgraded",
+      "blacksmith": "The blacksmith has worked his craft",
+      "royalBlacksmith": "The royal blacksmith's masterpiece",
+      "level": "Level {{level}} reached",
+      "levelForCost": "Level {{level}} reached for {{cost}}",
+      "levelForCostAndGems": "Level {{level}} reached for {{cost}} and {{gems}}"
+    },
+    "labels": {
+      "home": "Your home",
+      "apartment": "Your lodging",
+      "bed": "The bed",
+      "manageHome": "Manage your home",
+      "chest": "The chest",
+      "cooking": "The kitchen",
+      "garden": "The garden",
+      "upgradeStation": "The equipment workbench",
+      "enchanter": "The enchanter",
+      "blacksmith": "The blacksmith",
+      "scrapDealer": "The scrap dealer",
+      "royalBlacksmith": "The royal blacksmith",
+      "guildDomain": "Guild domain",
+      "inn": "{{name}}"
+    },
+    "summary": {
+      "energy": "Energy",
+      "health": "Health",
+      "level": "Current level",
+      "homeType": "Type of housing",
+      "apartment": "Lodging",
+      "mainHome": "Main home",
+      "cooking": "Kitchen",
+      "upgradeableItems": "Upgradable equipment",
+      "bed": "bed",
+      "chest": "chest",
+      "garden": "garden",
+      "forge": "forge",
+      "apartments": "Lodgings owned",
+      "rents": "Rental income",
+      "enchantment": "Enchantment of the day",
+      "compatibleWith": "Compatible with",
+      "price": "Cost",
+      "discount": "Mage discount",
+      "eligibleItems": "Eligible equipment",
+      "money": "Your money",
+      "status": "Status",
+      "playerLevel": "Your level",
+      "gems": "Gems",
+      "guild": "Guild",
+      "guildLevel": "Guild level",
+      "treasury": "Treasury",
+      "buildings": "Buildings",
+      "buildingLevels": "Shop {{shop}} · shelter {{shelter}} · pantry {{pantry}} · grounds {{training}} · recruitment {{recruitment}}",
+      "foodStock": "Food in stock",
+      "foodStockDetails": "Treats {{common}} · meat {{carnivorous}} · salad {{herbivorous}} · ultimate soup {{ultimate}}",
+      "domain": "Domain established",
+      "domainCost": "Domain cost"
+    },
+    "status": {
+      "not_worthy": "Required level not reached",
+      "items_too_low": "No eligible equipment",
+      "all_maxed": "Equipment already maxed out",
+      "ready": "Upgrade available"
+    },
+    "locks": {
+      "missingMoney": "You are {{amount}} short.",
+      "guildTreasury": "The guild treasury doesn't cover the {{amount}} required.",
+      "missingMaterials": "You are missing materials for this upgrade.",
+      "nothingToHarvest": "No plants are ready to harvest.",
+      "alreadyWatered": "The garden has already been watered recently.",
+      "nothingToCompost": "No plants to compost.",
+      "notRented": "Earns nothing: it's your pied-à-terre as long as your home is elsewhere.",
+      "rentTooLow": "{{current}} of rent accumulated, you need {{min}} to collect it.",
+      "apartmentRequiresHome": "You must own a home first.",
+      "homeElsewhere": "It is $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "It is $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). A lodging here would give you access to its chest and a bed.",
+      "playerLevel": "You must be level {{level}} for this upgrade.",
+      "homeMaxLevel": "Your home is already at its maximum level.",
+      "mealCooldown": "Your last meal was too recent: next meal in {{time}}.",
+      "roomCooldown": "Your last rest in a bed was too recent: next rest in {{time}}.",
+      "healthFull": "You're already at full health.",
+      "unavailable": "This action isn't available right now."
+    },
+    "notes": {
+      "royalBlacksmith": "The royal blacksmith is the only craftsman able to bring equipment to level 5.",
+      "enchanter": "Mernil moves to a different city every day and offers a single daily enchantment. He also removes enchantments from your equipment for free.",
+      "inn": "A meal is available every {{mealHours}} hours and a room every {{roomHours}} hours.",
+      "garden": "You can water every {{hours}} hours. Away from home, you can only harvest the garden.",
+      "notary": "Each city applies its own price multiplier to housing.",
+      "guildDomain": "The domain brings together your guild's shop, shelter, warehouse and menagerie.",
+      "guildFoodShop": "A traveling merchant offers pet food, paid for from your guild's treasury."
+    },
+    "reactions": {
+      "enchant": "Go see the enchanter",
+      "buyHome": "Buy a home",
+      "upgradeHome": "Upgrade your home",
+      "moveHome": "Move your home",
+      "home": "Go home",
+      "bed": "Rest at home",
+      "closeChest": "Close the chest",
+      "upgradeItem": "Upgrade the equipment",
+      "blacksmith": "Go to the blacksmith",
+      "blacksmithUpgrade": "Upgrade equipment",
+      "enchantmentTransfer": "Transfer an enchantment",
+      "enchanterDisenchant": "Have an enchantment removed",
+      "scrapDealer": "Go to the scrap dealer",
+      "recycle": "Recycle equipment",
+      "royalBlacksmith": "Go to the royal blacksmith",
+      "royalBlacksmithUpgrade": "Upgrade equipment to level 5",
+      "gardenHarvest": "Harvest the garden",
+      "gardenWater": "Water the garden",
+      "gardenCompost": "Compost plants ({{quantity}})",
+      "guildDomain": "Visit the guild domain",
+      "guildNotary": "See the guild notary",
+      "apartmentBuy": "Buy the lodging",
+      "claimRent": "Collect the rent",
+      "veilSetting": "Have the veil's crystals set",
+      "doctor": "See the doctor",
+      "repayDebt": "Repay your debt"
+    },
+    "actions": {
+      "home": "Go home",
+      "notary": "Visit the notary",
+      "back": "Back",
+      "close": "Close"
+    },
+    "shop": {
+      "title": "Shop",
+      "description": "Choose an item. The price and quantity are shown before you confirm.",
+      "item": "Buy {{amount}} × {{item}} for {{price}}",
+      "dailyPotion": "Potion of the day",
+      "buyItem": "Buy {{item}}",
+      "close": "Close the shop",
+      "slotsLeft": "{{count}} slot still available out of {{limit}}",
+      "slotsLeft_other": "{{count}} slots still available out of {{limit}}",
+      "tokens": "Tokens",
+      "balance": {
+        "money": "Your money",
+        "gem": "Your gems"
+      },
+      "stock_zero": "Sold out",
+      "stock_one": "{{count}} in stock",
+      "stock_other": "{{count}} in stock",
+      "soldOut": "Sold out for today, come back tomorrow.",
+      "perUnit": "each",
+      "amount": "×{{amount, number}}",
+      "bundles": "In bundles: {{amounts}}",
+      "quantity": "Quantity",
+      "fields": {
+        "price": "Price",
+        "lotPrice": "Bundle price",
+        "after": "After purchase"
+      },
+      "buyFor": "Buy for {{price}}",
+      "skipMission": {
+        "eyebrow": "Mission change",
+        "title": "Which mission to change?",
+        "description": "The chosen mission is abandoned and a new one, drawn at random, takes its place.",
+        "list": "Your current missions",
+        "warning": "Its progress will be lost, and you can't choose the mission that replaces it.",
+        "confirm": "Change this mission"
+      },
+      "buySlot": {
+        "eyebrow": "New slot",
+        "title": "Which reserve to expand?",
+        "description": "The slot is paid for and added to the chosen category.",
+        "list": "Inventory categories",
+        "confirm": "Add the slot here"
+      },
+      "result": {
+        "eyebrow": "At the counter",
+        "done": "Transaction complete",
+        "refused": "Transaction declined"
+      },
+      "remedies": "Remedies",
+      "remediesSoldOut": "The apothecary won't sell you any more this week.",
+      "customerRank": "Price for {{rank}}"
+    },
+    "checkup": {
+      "eyebrow": "Veterinarian's checkup",
+      "noPet": "No pet to examine",
+      "noPetDescription": "The veterinarian closes their bag: you have no companion to show them.",
+      "continue": "Continue",
+      "fedFor": "full for {{duration}}",
+      "secondFightEffect": "**Second fight effect**: {{comment}}",
+      "noPreferences": "The veterinarian notes your pet's remarkable ability to adapt: it gets used to any terrain without any particular difficulty.",
+      "headers": {
+        "diagnosis": "Diagnosis",
+        "vitals": "Vitals",
+        "feeding": "Feeding",
+        "combat": "Combat",
+        "expeditions": "Expeditions",
+        "dwarf": "Encounter"
+      },
+      "labels": {
+        "lovePoints": "Love",
+        "lovePointsGained": "Love gained",
+        "force": "Strength",
+        "speed": "Speed",
+        "diet": "Diet",
+        "feedInterval": "Time between meals",
+        "appetite": "Appetite",
+        "liked": "{emote:expedition.liked} Thrives in",
+        "disliked": "{emote:expedition.disliked} Is wary of",
+        "abilities": "Abilities"
+      }
+    },
+    "care": {
+      "missingHealth": "You are missing {{missing, number}} health points.",
+      "healed": "You're back at full health",
+      "paid": "You paid {{price}} for the visit.",
+      "offerChanged": "This offer is no longer valid",
+      "inventoryFull": "Your inventory is full",
+      "nothingSpent": "Nothing was spent."
+    },
+    "debt": {
+      "owed": "Debt of {{debt}}: your money is frozen.",
+      "settles": "Settles your debt and unfreezes your money",
+      "leaves": "You will still have {{debt}} to repay",
+      "noMoney": "You don't have a single coin on you.",
+      "settled": "Debt repaid",
+      "partlyRepaid": "You pay {{repaid}}",
+      "unfrozen": "Your money is yours again.",
+      "left": "You still have {{debt}} to repay to unfreeze your money."
+    }
+  },
+  "pet": {
+    "name": "{{icon}} {{name}}",
+    "management": {
+      "title": "Pet management",
+      "transfer": "Transfer",
+      "free": "Free a pet",
+      "shelter": "Guild shelter",
+      "emptyShelter": "There are no pets in the shelter.",
+      "boardersTitle": "Residents",
+      "shelterFull": "The shelter is full.",
+      "noOwnPet": "You don't have a pet",
+      "boarders": "{{count}} resident in the shelter",
+      "boarders_other": "{{count}} residents in the shelter",
+      "transferHint": "A pet left in the shelter remains available to the whole guild.",
+      "confirmTransfer": "Confirm this transfer",
+      "irreversible": "Freeing a pet is permanent. You won't be able to get it back.",
+      "origin": "Origin",
+      "ownPet": "Your pet",
+      "deposit": "Leave {{pet}} in the shelter",
+      "withdraw": "Adopt {{pet}}",
+      "switch": "Swap with {{pet}}",
+      "depositedToast": "{{pet}} joins the shelter.",
+      "withdrawnToast": "{{pet}} now follows you.",
+      "switched": "{{oldPet}} stays in the shelter, {{newPet}} follows you.",
+      "freed": "{{pet}} is free once more.",
+      "freedShelter": "{{pet}} has left the shelter for good.",
+      "meat": "Some meat has been added to the guild warehouse.",
+      "cooldown": "You can free another pet in {{duration}}.",
+      "probation": "You joined the guild recently: you can adopt or swap a pet from the shelter in {{duration}}.",
+      "missingMoney": "You are {{money}} short to free this pet.",
+      "available": "Your pet can be freed.",
+      "outcomes": {
+        "transfer": "Transfer complete",
+        "probation": "Trial period",
+        "freed": "Pet freed",
+        "freeStatus": "Can't free a pet",
+        "error": "Action interrupted",
+        "sold": "Sale complete",
+        "salePrice": "Invalid price",
+        "saleFunds": "Insufficient funds"
+      },
+      "errors": {
+        "busy": "Another member is already using the shelter.",
+        "cancelled": "The action was cancelled.",
+        "changed": "The situation of the pet or of a participant has changed. Please try again.",
+        "noPet": "No pet is available for this action.",
+        "feisty": "This action is impossible with a feisty pet.",
+        "expedition": "This pet is currently on an expedition.",
+        "noGuild": "You must belong to a guild to sell a pet.",
+        "self": "You can't buy your own pet.",
+        "sameGuild": "The buyer belongs to the same guild as the seller.",
+        "hasPet": "The buyer already has a pet.",
+        "ownerOnly": "Only the seller can cancel this offer.",
+        "noBuyer": "No buyer was able to respond to this offer."
+      }
+    },
+    "powers": {
+      "expedition": "A pet on an expedition doesn't take part in fights."
+    },
+    "sale": {
+      "title": "Sell your pet",
+      "offerTitle": "Pet sale",
+      "rank": "Buyer's rank",
+      "price": "Sale price",
+      "offer": "Offer for sale",
+      "seller": "Seller",
+      "buyer": "Buyer",
+      "waiting": "Waiting for the buyer's answer.",
+      "buy": "Buy the pet",
+      "cancel": "Cancel the sale",
+      "refuse": "Decline the offer",
+      "badPrice": "The price must be between {{min}} and {{max}}.",
+      "missingMoney": "The buyer is {{money}} short.",
+      "sold": "The sale of {{pet}} is complete."
+    },
+    "care": {
+      "caress": "Caress",
+      "feed": "Feed",
+      "rename": "Rename",
+      "feedPet": "Feed {{pet}}",
+      "notHungryUntil": "{{pet}} isn't hungry yet, the next meal will be possible on {{date}}.",
+      "price": "Price",
+      "enough": "{{pet}} has had enough cuddles and wanders off for a moment.",
+      "newNickname": "New nickname",
+      "save": "Save",
+      "clear": "Clear the nickname",
+      "invalidNickname": "This nickname isn't valid. It must contain letters and can't use special characters or repeated spaces.",
+      "renamed": "Your pet is now called {{nickname}}.",
+      "cleared": "Your pet's nickname has been cleared."
+    },
+    "feed": {
+      "food": "{{food}} · Warehouse: {{amount}} / {{max}}",
+      "storage": "Guild warehouse: {{amount}} / {{max}}",
+      "unavailable": "Feeding interrupted",
+      "continue": "Back to my pet",
+      "empty": {
+        "title": "The bowl stays empty",
+        "description": "{{pet}} sniffs the bowl, then looks up at you in disappointment: the guild warehouse doesn't have a single ration left to offer.",
+        "refill": "The warehouse is filled by the domain's pantry, which produces rations every day once built, and by the guild merchant, who sells them in town."
+      },
+      "errors": {
+        "expedition": "Your pet is currently on an expedition.",
+        "emptyStorage": "This food is no longer available in the guild warehouse."
+      }
+    },
+    "eyebrow": "Your pet",
+    "noPet": "You have no pet by your side at the moment",
+    "absent": {
+      "title": "No one by your side… for now",
+      "description": "No companion shares your journey yet. And yet the kingdom's roads are teeming with creatures looking for a master.",
+      "where": "Where to find a companion",
+      "roadHint": "A stray animal sometimes crosses a traveler's path and decides to follow along.",
+      "shelterHint": "The pets taken in by your guild's shelter are just waiting for a family.",
+      "shelterNoGuild": "Guilds take in pets in their shelter: join one to adopt a pet.",
+      "visitShelter": "Visit the shelter",
+      "continue": "Back on the road"
+    },
+    "fields": {
+      "nickname": "Nickname"
+    }
+  },
+  "map": {
+    "title": "Map",
+    "image": "World map and character's location",
+    "expand": "Enlarge the map",
+    "expandHint": "Tap the map to open it, then pinch to zoom.",
+    "imageError": "The map couldn't be loaded.",
+    "position": "Location",
+    "destination": "Destination"
+  },
+  "death": {
+    "eyebrow": "Adventure interrupted",
+    "description": "You can set out again right now, or keep resting to regain your strength.",
+    "comeback": "On your return",
+    "journey": "Your journey starts again from your last stage.",
+    "rest": "The longer you rest, the more health you recover.",
+    "cost": "Returning costs points and the repair of your equipment.",
+    "seeTerms": "See what returning involves",
+    "terms": {
+      "title": "Ready to get back on the road?",
+      "health": "Health on return",
+      "fullRecoveryIn": "Full health in {{time}} if you keep resting.",
+      "recovered": "You're back at full health.",
+      "lostScore": "Points lost",
+      "repairBill": "Equipment repairs",
+      "paidMoney": "Taken from your money",
+      "debtAdded": "Added to your debt at the notary's office",
+      "debtErased": "Written off, beyond the maximum debt",
+      "debt": "Debt after returning",
+      "alteration": "Effect that will resume on your return: {{alteration}}.",
+      "accept": "Set out now",
+      "changed": "The cost of returning has changed, nothing was charged. Check the new terms."
+    }
+  },
+  "welcome": {
+    "eyebrow": "New adventure",
+    "title": "Welcome to Crownicles",
+    "description": "Your character sets off on an adventure and travels from city to city. Encounters, treasures and dangers await on the road, making them stronger over time.",
+    "rhythm": "The journey goes on even when the app is closed: come back regularly to make your report and find out what happened.",
+    "road": "The road leading from the village to the castle",
+    "depart": "Set off on an adventure"
+  },
+  "journey": {
+    "unlocked": "New",
+    "unlockedAtLevel": "Level {{level}} reached",
+    "discover": "Discover",
+    "later": "Later",
+    "features": {
+      "profile": {
+        "title": "Your character",
+        "unlocked": "Statistics, progress and inventory: everything your character carries now awaits you in this new tab."
+      },
+      "classes": {
+        "title": "Classes",
+        "unlocked": "Each class shapes the way you fight. Choose the one that suits you."
+      },
+      "fights": {
+        "title": "The arena",
+        "unlocked": "Challenge other adventurers, earn glory and climb the leagues. Your first victory awaits you."
+      },
+      "guild": {
+        "title": "Guilds",
+        "unlocked": "Join a guild or found your own: together, you will build a domain and take on challenges every day."
+      },
+      "pet": {
+        "title": "Your pet",
+        "unlocked": "Your first companion has joined you: take good care of it, it fights by your side and goes on expeditions."
+      }
+    }
+  },
+  "contest": {
+    "tips": {
+      "missions": "The king entrusts missions to every contestant. Open them to discover the first one and the reward that comes with it.",
+      "openMissions": "See my missions",
+      "profile": "This new tab shows your character's statistics, progress and inventory. The inventory is where you will equip the items found along the way and drink your potions.",
+      "tokens": "Your first mission earned you a token. The road is traveled in real time, but a token lets you move faster towards the rest of the story: tap the Advance button just above to reach the next stop right away.",
+      "occupied": "Some mishaps take time. You can cut them short with tokens, or use this moment to look through your missions and inventory.",
+      "understood": "Got it",
+      "stayInCity": "The guide advises you to stay in the city for now: the general store awaits you, and there will always be time for a new road later.",
+      "help": "The traveler's guide answers the questions every contestant asks. Open it: it's also the king's next mission.",
+      "openGuide": "Open the guide"
+    },
+    "fork": {
+      "eyebrow": "On the road",
+      "title": "Your character carries on without you",
+      "description": "They will arrive at {{destination}} around {{arrival}}. Each stop will be ready for you to discover, even when the app is closed.",
+      "continue": "Continue on the road",
+      "notify": "Notify me at each stop",
+      "notified": "You will be notified as soon as a stop awaits you."
+    },
+    "seal": {
+      "eyebrow": "Royal seal",
+      "title": "You have passed the contest's trials",
+      "description": "The king salutes your first steps. The real journey begins: each destination now takes hours on the road, and the king will write to you throughout the week.",
+      "continue": "Continue the adventure"
+    },
+    "letter": {
+      "eyebrow": "Royal mail · letter {{letter}} of {{letters}}",
+      "title": "A letter from the king",
+      "rank": "Contest rank: {{rank}} of {{rankedPlayers}}",
+      "continue": "Put the letter away"
+    },
+    "stopArrived": {
+      "title": "Something happened",
+      "subtitle": "Your character kept traveling while you were away."
+    }
+  },
+  "utilities": {
+    "title": "Player services",
+    "unlock": "Free a player",
+    "prisoner": "Player to free",
+    "prisonerRank": "Rank of the player to free",
+    "boat": "Join the boat",
+    "result": "Action result",
+    "moneyError": "Your balance of {{money}} isn't enough to pay this bail.",
+    "respawned": "You resume your journey with {{health, number}} / {{maxHealth, number}} health points.",
+    "boatJoined": "You joined the boat. Your trip earned {{score}} points.",
+    "unlocked": "{{name}} has been freed.",
+    "errors": {
+      "alreadyAlive": "Your character is already alive.",
+      "noPlayer": "This player was not found.",
+      "notJailed": "This player is not in prison.",
+      "self": "You can't pay your own bail.",
+      "cancelled": "The action was cancelled.",
+      "noGuild": "You must belong to a guild.",
+      "tooManyRuns": "You have reached the limit of trips to the island this week.",
+      "noMemberOnBoat": "No member of your guild is available on a boat.",
+      "notTravelling": "You must be traveling to join a boat.",
+      "noEnergy": "You don't have enough energy.",
+      "noGems": "You don't have enough gems for this crossing."
+    },
+    "respawnedAlteration": "{{alteration}}: {{time}} left.",
+    "respawnedDebt": "Debt at the notary's office: {{debt}}. Your money is frozen until it is repaid."
+  },
+  "battle": {
+    "story": {
+      "self": "Your character",
+      "opponent": "The opponent",
+      "sentence": "**{{fighter}}** {{action}}",
+      "generic": "uses {{attack}}.",
+      "petAction": "{{pet}} steps in",
+      "substitution": "{{selected}} → {{used}}"
+    },
+    "speed": {
+      "label": "Fight animation speed",
+      "normal": "Normal (1×)",
+      "fast": "Fast (2×)"
+    },
+    "duel": "Fight · arena",
+    "friendly": "Fight · friendly",
+    "friendlyLevelCap": "Fight · friendly · level {{levelCap}} at most",
+    "encounter": "Encounter · fight",
+    "yourTurn": "Your turn",
+    "opponentTurn": "Opponent's turn",
+    "resolving": "Action in progress",
+    "finished": "Fight over",
+    "versus": "VS",
+    "level": "Lv. {{level}}",
+    "shortTurn": "Turn {{turn}}",
+    "seconds": "{{seconds}}s",
+    "availableBreath": "Available",
+    "breathRegen_one": "+{{count}} next turn",
+    "breathRegen_other": "+{{count}} next turn",
+    "actions": "Your actions",
+    "chooseAction": "Your move",
+    "wait": "Waiting",
+    "ready": "Choose your action",
+    "opening": "The fight begins",
+    "preparing": "The fighters are getting ready…",
+    "unavailable": "Unavailable",
+    "actionDetails": "Details: {{action}}",
+    "powerMultiplier": "×{{multiplier, number}} power",
+    "critical": "Critical",
+    "missed": "Missed",
+    "noEffect": "No effect",
+    "finishedAgainst": "Against {{opponent}} · {{turns}} turns",
+    "returnToArena": "Back to the arena",
+    "monsterReward": {
+      "experience": "Experience",
+      "guildXp": "Guild experience",
+      "guildPoints": "Guild points"
+    }
+  },
+  "arena": {
+    "pages": {
+      "classes": "Classes",
+      "history": "History",
+      "leagues": "Leagues",
+      "rankings": "Rankings"
+    },
+    "history": {
+      "empty": "No fights recorded yet.",
+      "noGloryAtStake": "No glory at stake",
+      "fights": "Fights"
+    },
+    "kingGuards": {
+      "record": "Your record",
+      "beaten": "{{guard}} defeated, lv. {{level}}",
+      "noRecord": "No guard defeated yet",
+      "aboveLevel_one": "{{count}} level above yours",
+      "aboveLevel_other": "{{count}} levels above yours",
+      "rankOf": "{{rank}} / {{challengers}}",
+      "tally": "Record against the guards",
+      "won": "Wins",
+      "lost": "Losses",
+      "draw": "Draws",
+      "roll": "The guard's roll of honor",
+      "rollHint": "Strongest guard defeated",
+      "unnamed": "A royal guard"
+    },
+    "leagues": {
+      "name": "{{icon}} {{name}}",
+      "reward": "League reward",
+      "claim": "Claim the reward",
+      "catalog": "The leagues",
+      "threshold": "Minimum glory",
+      "seasonMoney": "End-of-season money",
+      "seasonXp": "End-of-season experience",
+      "winMoney": "Money earned per fight won",
+      "nextClaim": "The reward can be claimed on {{date}}.",
+      "noPoints": "No glory was earned during the previous season.",
+      "alreadyClaimed": "This season's reward has already been claimed."
+    },
+    "rankings": {
+      "title": "Rankings",
+      "types": {
+        "Score": "Score",
+        "Glory": "Glory",
+        "Guild": "Guilds"
+      },
+      "period": "Period",
+      "timings": {
+        "AllTime": "All time",
+        "Week": "Week"
+      },
+      "positions": "Ranking",
+      "yourPlace": "Your rank",
+      "ofTotal": "out of {{total}} ranked",
+      "unavailable": "You can't appear in this ranking right now.",
+      "needFight_one": "One more fight before you enter the ranking.",
+      "needFight_other": "{{count}} more fights before you enter the ranking.",
+      "empty": "This ranking is still empty.",
+      "page": "Page {{page}} / {{total}}",
+      "pageWithReset": "Page {{page}} / {{total}} · Start",
+      "backToFirst": "Back to the first page",
+      "goToMyPage": "Go to the page where you are ranked",
+      "previous": "Previous",
+      "next": "Next",
+      "inactive": "Inactive",
+      "openProfile": "View {{name}}'s profile",
+      "openGuild": "View the {{name}} guild"
+    },
+    "details": "Statistics",
+    "eyebrow": "FIGHT",
+    "title": "Arena",
+    "confirm": "Prepare for the duel",
+    "start": "Find an opponent",
+    "resume": "Resume the fight",
+    "locked": "Fights unlock at level {{level}}.",
+    "lowEnergy": "You need {{required}} energy to fight, you have {{value}}.",
+    "island": "You are exploring a mysterious island: arena duels will resume when you return to the continent.",
+    "you": "You",
+    "opponent": "Opponent",
+    "energy": "Energy",
+    "breath": "Breath",
+    "glory": "Glory",
+    "league": "League",
+    "pet": "Pet",
+    "turn": "Turn {{turn}} / {{max}}",
+    "turns": "Turns played",
+    "waiting": "The opponent is choosing their action…",
+    "action": "Fight action",
+    "actionBreath": "{{value}} breath",
+    "log": "Fight log",
+    "victory": "Victory",
+    "defeat": "Defeat",
+    "draw": "Draw",
+    "gloryChange": "{{before}} → {{after}}",
+    "petLove": "Your pet gains {{count}} love points.",
+    "kingGuardNoGlory": "No opponent was available: no glory was at stake in this fight against a royal guard.",
+    "friendlyFightHint": "A friendly fight, with no consequences whatsoever, can be started from another player's profile, opened from the rankings or from a guild.",
+    "friendlyNoConsequence": "This friendly fight had no consequences: no glory, no reward, no energy lost.",
+    "stats": {
+      "attack": "Attack",
+      "defense": "Defense",
+      "speed": "Speed",
+      "breathRegen": "Breath recovery"
+    },
+    "attacks": "Attacks",
+    "effects": {
+      "newAlteration": "Status effect"
+    },
+    "errors": {
+      "energy": "You don't have enough energy to start a duel.",
+      "noOpponent": "No opponent is available right now.",
+      "bugged": "The fight was interrupted by an error. Your status is being refreshed."
+    }
+  },
+  "friendlyFight": {
+    "start": "Challenge {{pseudo}} to a friendly fight",
+    "detail": "No glory, no reward, no energy lost · level {{levelCap}} at most",
+    "errors": {
+      "opponentNotFound": "This player can't be found or hasn't started the adventure yet.",
+      "selfFight": "You can't start a friendly fight against yourself.",
+      "opponentLevelTooLow": "This player hasn't unlocked fights yet."
+    }
+  },
+  "guildDomain": {
+    "buildings": "Buildings",
+    "recruitment": {
+      "locked": "An empty stall overlooks the square. Once fitted out, it will make the guild known to all adventurers in search of a banner.",
+      "open": "The town crier announces that the guild is recruiting any adventurer with at least {{minScore}} points.",
+      "closed": "The town crier is resting: the guild isn't recruiting right now."
+    },
+    "foodShopDescription": "Food for {{guild}}'s pets",
+    "upgrade": "Upgrade the building",
+    "cost": "Cost",
+    "requiredLevel": "Required guild level",
+    "maxLevel": "This building has reached its maximum level.",
+    "installed": "The domain has been set up in this city.",
+    "relocated": "The domain has been moved to this city.",
+    "missingTreasury": "The guild treasury is {{amount}} short.",
+    "stock": "Stock",
+    "unitPrice": "Unit price",
+    "buyFood": "×{{amount}} · {{cost}}",
+    "foodDescriptions": {
+      "commonFood": "Basic food, enjoyed by all pets.",
+      "herbivorousFood": "Advanced food, for herbivorous and omnivorous pets.",
+      "carnivorousFood": "Advanced food, for carnivorous and omnivorous pets.",
+      "ultimateFood": "Excellent food, enjoyed by all pets."
+    },
+    "deposit": "Deposit money",
+    "depositNet": "{{net}} paid to the guild",
+    "reimburse": "Refund the guild",
+    "confirmReimburse": "The guild paid for this purchase. A payment of {{amount}} from your personal balance replenishes its treasury, commission-free.",
+    "reimburseAccept": "Refund {{amount}}",
+    "reimburseDecline": "Keep the money",
+    "confirmDeposit": "The deposit costs {{amount}}. The guild receives {{net}} after commission.",
+    "confirmUpgrade": "Upgrading {{building}} costs the guild treasury {{cost}}.",
+    "capacity": "Shelter spaces",
+    "production": "+{{count}} per day",
+    "training": "Pets in the shelter gain {{count}} love points per day.",
+    "outcomes": {
+      "upgrade": "Building upgraded",
+      "food": "Food purchased",
+      "deposit": "Deposit made",
+      "error": "Action impossible",
+      "notary": "Guild domain",
+      "treasuryMissing": "Insufficient treasury"
+    },
+    "errors": {
+      "noGuild": "You no longer belong to a guild.",
+      "noDomain": "The guild doesn't have a domain.",
+      "notInCity": "Go to the guild domain to act here.",
+      "noShop": "The shop hasn't been built.",
+      "notAuthorized": "Only the guild leader can do this.",
+      "invalidBuilding": "This building isn't available.",
+      "maxLevel": "The building has reached its maximum level.",
+      "guildLevelTooLow": "The guild's level is too low.",
+      "notEnoughTreasury": "The treasury is insufficient.",
+      "notEnoughMoney": "Your balance is insufficient.",
+      "invalidTier": "This tier isn't available.",
+      "invalidAmount": "The quantity requested isn't valid.",
+      "invalidFood": "This food isn't available.",
+      "storageFull": "The warehouse is full for this food.",
+      "cannotBuy": "The situation has changed or this purchase is no longer available."
+    }
+  },
+  "guild": {
+    "notFound": "This guild can't be found.",
+    "invite": "Invite a player",
+    "sendInvitation": "Send the invitation",
+    "inviteInto": "Invite to {{guild}}",
+    "inviteRank": "Player's rank",
+    "inviteRankMissing": "Enter the overall rank of the player to invite.",
+    "inviteHint": "The player receives an invitation that they must accept themselves.",
+    "invitation": "Guild invitation",
+    "confirmInvitation": "You have been invited to join the {{guild}} guild.",
+    "confirmMember": "This action concerns {{member}}, a member of {{guild}}.",
+    "requiredRoles": {
+      "0": "member",
+      "1": "elder",
+      "2": "leader"
+    },
+    "memberControls": {
+      "promote": "Promote to elder",
+      "demote": "Remove elder role",
+      "kick": "Kick the member"
+    },
+    "memberResults": {
+      "invited": "The invitation has been sent to {{member}}. Waiting for their answer.",
+      "joined": "{{member}} has joined the guild.",
+      "refused": "{{member}}'s invitation was declined or has expired.",
+      "promoted": "{{member}} has been promoted to elder.",
+      "demoted": "{{member}} is no longer elder.",
+      "kicked": "{{member}} has been kicked out of the guild."
+    },
+    "memberErrors": {
+      "notFound": "This player can't be found.",
+      "noGuild": "You no longer belong to a guild.",
+      "level": "This player's level is too low to join a guild.",
+      "full": "The guild is full.",
+      "dead": "This player is currently K.O.",
+      "island": "This player can't join a guild from the island.",
+      "alreadyMember": "This player already belongs to a guild.",
+      "sameGuild": "This player isn't part of your guild.",
+      "self": "You can't do this to yourself.",
+      "alreadyElder": "This member is already the elder.",
+      "noElder": "The guild doesn't have an elder.",
+      "blocked": "This player already has an action in progress."
+    },
+    "description": "Guild description",
+    "identity": "Identity",
+    "descriptionUnchanged": "The description hasn't changed.",
+    "confirmDescription": "New description",
+    "descriptionPreview": "As seen by other adventurers",
+    "descriptionUpdated": "Guild description saved",
+    "descriptionInvalid": "The description must be between {{min}} and {{max}} characters long and follow the naming rules.",
+    "membership": "Guild membership",
+    "leave": "Leave the guild",
+    "leaveWarning": "You are about to leave the {{name}} guild.",
+    "dissolveWarning": "You are the last member of {{name}}. If you leave, the guild will be permanently deleted.",
+    "left": "You have left the {{name}} guild.",
+    "dissolved": "The {{name}} guild has been disbanded.",
+    "newChief": "The guild is now led by {{name}}.",
+    "forbidden": "Your role in the guild doesn't allow this action.",
+    "eyebrow": "Guild",
+    "name": "Guild name",
+    "noGuild": "No guild",
+    "joinHint": "Your character doesn't belong to a guild yet. An invitation can let you join one.",
+    "create": "Create a guild",
+    "absent": {
+      "title": "No banner to march under",
+      "description": "A guild brings adventurers together: side by side, they build a domain, shelter pets and reap the fruits of their friendship every day.",
+      "perks": "What a guild brings",
+      "dailyBonus": "A daily bonus that benefits all members.",
+      "domain": "A domain to build together, with its own shop and pantry.",
+      "shelter": "A shelter to take in and adopt pets.",
+      "createWithCost": "Found a guild · {{price}}",
+      "join": "Join a guild"
+    },
+    "founding": {
+      "eyebrow": "Founding a guild",
+      "description": "A new banner is about to fly over the kingdom. Its founder becomes the leader and chooses the adventurers who will march under its colors.",
+      "cost": "Founding cost",
+      "remaining": "Money left",
+      "confirm": "Raise the banner",
+      "cancel": "Not yet"
+    },
+    "founded": {
+      "eyebrow": "Guild founded",
+      "description": "The banner now flies in the wind. All that's left is to gather adventurers under its colors.",
+      "enter": "Discover the guild"
+    },
+    "recruitment": {
+      "title": "Recruitment",
+      "statuses": {
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "openHint": "The guild is visible to adventurers in search of a banner: those who reach the minimum score can join without an invitation.",
+      "closedHint": "The guild keeps a low profile: it can only be joined by invitation.",
+      "minScore": "Minimum score",
+      "lower": "Lower",
+      "raise": "Raise",
+      "noOffice": "Build a recruitment office in the guild domain to make the guild known to all adventurers."
+    },
+    "join": {
+      "searchLabel": "Guild name",
+      "search": "Search",
+      "suggestions": "Suggestions",
+      "suggested": "Guilds opening their doors to you",
+      "results": "Guilds whose name contains “{{search}}”",
+      "yourScore": "Your score: {{score}} points.",
+      "caption": "Level {{level}} · {{members}}/{{max}} members · minimum {{minScore}}",
+      "join": "Join {{name}}",
+      "blockers": {
+        "full": "This guild is full.",
+        "minScore": "Your score is still too low for this guild."
+      },
+      "noSuggestion": "No guild is recruiting adventurers of your caliber right now. Come back later, or search for a guild by name.",
+      "noMatch": "No recruiting guild goes by this name.",
+      "invitation": "A guild can also invite you: its invitation will then appear right here."
+    },
+    "level": "Level {{level}}",
+    "maxLevel": "Level {{level}} · Maximum reached",
+    "daily": "Guild bonus",
+    "dailyCooldown": "Next bonus in {{duration}}. Time between two bonuses: {{total}}.",
+    "members": "Members",
+    "noMembers": "This guild has no members left.",
+    "you": "You",
+    "yourMoney": "Your money",
+    "memberRank": "Overall rank: {{rank}}",
+    "onProbation": "on trial",
+    "openProfile": "View profile",
+    "roles": {
+      "chief": "Leader",
+      "elder": "Elder",
+      "member": "Member"
+    },
+    "pages": {
+      "storage": "Warehouse",
+      "shelter": "Shelter",
+      "manage": "Management",
+      "domain": "Domain",
+      "rankings": "Ranking",
+      "leave": "Leave",
+      "join": "Join a guild"
+    },
+    "domainLocks": {
+      "none": "Your guild doesn't have a domain yet. Set one up at a notary's office, in town."
+    },
+    "dailyLocks": {
+      "cooldown": "Next bonus in {{duration}}.",
+      "island": "A member is exploring the mysterious island: the bonus stays locked until they return."
+    },
+    "island": {
+      "isOnPveIsland": "On the mysterious island",
+      "isOnBoat": "On the boat"
+    },
+    "boatLock": "This member has been waiting too long for anyone to join them.",
+    "errors": {
+      "alreadyMember": "You already belong to a guild.",
+      "nameTaken": "This guild name is already taken.",
+      "invalidName": "This guild name isn't valid.",
+      "missingMoney": "You are {{money}} short to create this guild.",
+      "dailyIsland": "The guild bonus can't be used from the island."
+    },
+    "rewards": {
+      "money": "Money",
+      "heal": "Health restored",
+      "personalXp": "Personal experience",
+      "guildXp": "Guild experience",
+      "guildPoints": "Guild points",
+      "commonFood": "Treats",
+      "fullHeal": "The members have been fully healed.",
+      "badge": "The powerful guild badge has been earned.",
+      "superBadge": "The exceptional guild badge has been earned.",
+      "advanceTime": "The members' journey has moved forward by {{duration}}.",
+      "alteration": "Status effects have been cured. Health restored: {{health}}.",
+      "pet": "A pet has joined the shelter: {{pet}}."
+    }
+  },
+  "expedition": {
+    "open": "Expedition",
+    "locationName": "{{icon}} {{name}}",
+    "destination": "Destination",
+    "duration": "Duration",
+    "risk": "Risk",
+    "provisions": "{{pet}} · {{rations}} in the guild",
+    "noProvisions": "{{pet}} · no guild provisions",
+    "cloneBonus": "Legendary artifact",
+    "foodConsumed": "Rations consumed",
+    "returnAt": "Expected return",
+    "remaining": "Time remaining",
+    "start": "Leave on an expedition",
+    "recall": "Recall your pet",
+    "claim": "Collect the rewards",
+    "ready": "Your pet can go on an expedition.",
+    "confirmRecall": "Recall your pet?",
+    "recallWarning": "Recalling your pet ends the expedition and may lower its morale.",
+    "cloneFound": "Cloning Talisman obtained",
+    "itemFound": "Equipment found",
+    "seeItem": "See the equipment found",
+    "plannedDuration": "Duration announced before departure: {{duration}}",
+    "away": {
+      "exploring": "{{pet}} is exploring the area · expected back on {{date}}",
+      "back": "{{pet}} is back: the spoils are just waiting for you."
+    },
+    "love": "Love points",
+    "badge": "Badge earned: {{badge}}",
+    "titles": {
+      "expeditionChoice": "Choose an expedition",
+      "expeditionProgress": "Expedition in progress",
+      "expeditionFinished": "Expedition complete"
+    },
+    "outcomes": {
+      "status": "Expedition",
+      "started": "Off on an expedition",
+      "cancelled": "Departure cancelled",
+      "recalled": "Expedition interrupted",
+      "resolved": "Expedition result",
+      "error": "Expedition unavailable"
+    },
+    "resolvedTitles": {
+      "success": "Triumphant return",
+      "partial": "Mixed return",
+      "failure": "Expedition failed"
+    },
+    "insufficientFood": {
+      "noGuild": "Without guild provisions, this expedition is riskier.",
+      "guildNoFood": "The guild didn't have enough provisions. This expedition is riskier."
+    },
+    "errors": {
+      "noPet": "You have no pet to send on an expedition.",
+      "noExpedition": "No expedition is in progress.",
+      "expeditionNotComplete": "This expedition isn't over yet.",
+      "invalidState": "Your pet's situation has changed. Check its expeditions again.",
+      "expeditionInProgress": "Your pet is already on an expedition.",
+      "noTalisman": "You need the Anchoring Talisman to send your pet on an expedition.",
+      "insufficientLove": "Your pet doesn't trust you enough to leave yet.",
+      "petHungry": "Your pet must be fed before leaving.",
+      "notOnContinent": "Your character must be on the continent to start an expedition.",
+      "cannotRecallOnIsland": "Your pet can't be recalled while you are exploring the island."
+    }
+  },
+  "levelUp": {
+    "title": "Level {{level}} reached",
+    "healthRestored": "Health restored",
+    "statsIncreased": "Statistics improved",
+    "missionSlot": "New mission slot",
+    "stronger": "Your character is growing in experience."
+  },
+  "kingChallenge": {
+    "weeklyScore": "This week's score",
+    "tiersReached": "Tiers completed",
+    "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
+    "reset": "New challenge",
+    "resetIn": "in {{duration}}",
+    "tiers": "Tiers",
+    "tier": "Tier {{tier}}",
+    "championTier": "Champion's tier",
+    "championNote": "The champion's tier calls for a score worthy of the best adventurers of past weeks.",
+    "tokenRule": "You only receive a tier's tokens if you have fewer than {{tokenCap}} tokens.",
+    "tokensHeld": "You already have {{tokens}} tokens: drop below {{tokenCap}} to receive those of the next tiers.",
+    "profileTiers": "Tiers completed this week",
+    "toast": {
+      "title_one": "Tier {{tier}} / {{tierCount}} of the King's Challenge completed",
+      "title_other": "{{count}} tiers of the King's Challenge completed ({{tier}} / {{tierCount}})",
+      "money": "Money +{{amount}}",
+      "tokens": "Tokens +{{amount}}",
+      "gems": "Gems +{{amount}}",
+      "tokensWithheld": "Tokens not awarded: you already have {{tokens}}"
+    },
+    "title": "King's Challenge"
+  },
+  "moments": {
+    "eyebrows": {
+      "badge": "New badge",
+      "mythicItem": "Mythical item",
+      "bossRecord": "New record"
+    },
+    "badgeProgress": "Badge {{owned}} of {{total}}",
+    "previousRecord": "Previous record: level {{level}}",
+    "firstWin": "First victory with this class",
+    "share": "Share this moment",
+    "shareFailed": "Sharing couldn't be opened on this device."
+  },
+  "missions": {
+    "todo": "To do",
+    "done": "Already completed",
+    "kinds": {
+      "campaign": "Campaign · step {{value}} / {{max}}",
+      "daily": "Daily mission",
+      "side": "Secondary mission"
+    },
+    "progress": "Progress",
+    "nothingToDo": "No missions to do right now.",
+    "dailyDone": "Daily mission completed · new mission on {{date}}",
+    "campaignCompleted": "You have completed the campaign.",
+    "empty": "No missions available.",
+    "resetsAt": "Renews on {{date}}",
+    "expiresAt": "Complete before {{date}}",
+    "risk": "{{icon}} {{risk}}",
+    "rewards": {
+      "section": "Rewards to open",
+      "completed_one": "Mission completed",
+      "completed_other": "{{count}} missions completed",
+      "toast": "A reward awaits you in your missions.",
+      "waiting_one": "A mission reward awaits you",
+      "waiting_other": "{{count}} mission rewards await you",
+      "claim_one": "Open my reward",
+      "claim_other": "Open my {{count}} rewards",
+      "title": "Rewards obtained",
+      "none": "This mission came with no reward.",
+      "pet": "Pet",
+      "recipe": "Recipe",
+      "nextCampaign": "Next campaign mission: {{mission}}",
+      "continue": "Continue",
+      "types": {
+        "campaign": "Campaign mission",
+        "daily": "Daily mission",
+        "sideMission": "Secondary mission"
+      }
+    }
+  },
+  "reference": {
+    "empty": "No information available.",
+    "percentage": "{{value, number}}%",
+    "guide": "Open the online guide",
+    "blessing": {
+      "activated": "Blessing activated: {{name}}",
+      "contributors": "Contributors",
+      "triggeredBy": "Triggered by",
+      "topContributor": "Largest contributor",
+      "topAmount": "Contribution",
+      "endsAt": "Blessing ends",
+      "expiresAt": "Pot expiration",
+      "pool": "The Oracle's pot",
+      "unmet": {
+        "title": "The Oracle hasn't received you yet",
+        "description": "Its altar sometimes stands by the roadside. Come across it on your travels to leave an offering: its blessings benefit the whole kingdom, and you will be able to follow the pot here.",
+        "continue": "Back on the road"
+      }
+    },
+    "badges": {
+      "total": "Badges earned: {{count}} / {{total}}",
+      "none": "No badges earned yet: tap here to see the ones you can win.",
+      "noneOther": "No badges earned yet.",
+      "names": {
+        "top_v1_player": "Best player of the first season",
+        "top_10_v1": "Top 10 of the first season",
+        "bot_owner": "Creator of Crownicles",
+        "technical_team": "Technical team",
+        "top_glory": "Top of the glory ranking",
+        "support": "Support team",
+        "contest": "Community contest",
+        "major_bug_reporter": "Major bug report",
+        "random": "Surprise distinction",
+        "first_20_members": "First members",
+        "top_1_before_reset": "First before the reset",
+        "rich": "Fortune of the kingdom",
+        "advertiser": "Ambassador",
+        "redactor": "Writing team",
+        "translator": "Translation team",
+        "top_week": "Champion of the week",
+        "christmas": "Holiday season",
+        "funny": "Remarkable humor",
+        "powerful_guild": "Powerful guild",
+        "very_powerful_guild": "Exceptional guild",
+        "tournament_winner": "Tournament winner",
+        "early_class_adopter": "Class pioneer",
+        "legendary_pet": "Legendary pet",
+        "mission_completer": "Campaign completed",
+        "good_bug_reporter": "Useful reports",
+        "animal_lover": "Friend of pets",
+        "expert_expediteur": "Expedition expert",
+        "oracle_patron": "Patron of the Oracle",
+        "sentimental_crafter": "Sentimental craftsman",
+        "master_chef": "Master Chef"
+      }
+    }
+  },
+  "classes": {
+    "name": "{{icon}} {{name}}",
+    "yours": "Your class",
+    "change": "Change class",
+    "comparison": "Compare classes",
+    "attacks": "Class attacks",
+    "breathCost": "{{cost}} {emote:unitValues.breath}",
+    "tierKind": "Tier {{tier}} · {{kind}}",
+    "current": "Current",
+    "empty": "No classes available.",
+    "cancelled": "Class change cancelled.",
+    "availableInDays_one": "Available in {{count}} day",
+    "availableInDays_other": "Available in {{count}} days",
+    "availableInHours_one": "Available in {{count}} hour",
+    "availableInHours_other": "Available in {{count}} hours",
+    "cooldownAfter": "After a change, the next one will be available in {{duration}}.",
+    "confirm": "Choose the {{name}} class?",
+    "choose": "Choose this class",
+    "availableAt": "You can change again on {{date}}.",
+    "outcomes": {
+      "success": "Class changed",
+      "cooldown": "Change unavailable",
+      "lostDefenseStyle": "Your new class doesn't know your defensive style, {{style}}: it has been dropped."
+    },
+    "kinds": {
+      "basic": "Versatile",
+      "attack": "Attack",
+      "defense": "Defense",
+      "other": "Specialized"
+    }
+  },
+  "defense": {
+    "section": "When attacked",
+    "title": "Defensive style",
+    "entry": "How your character fights when another player attacks them.",
+    "currentStyle": "Current style: {{name}}",
+    "styles": "Styles for your class",
+    "current": "Current",
+    "choose": "Adopt this style",
+    "alreadyCurrent": "This style is already defending you.",
+    "won_one": "{{count}} successful out of {{total}}",
+    "won_other": "{{count}} successful out of {{total}}",
+    "changed": "Defensive style changed",
+    "changedTo": "Your character will now defend themselves using the {{name}} style.",
+    "changedToRandom": "Your character will change defensive style in every fight."
+  },
+  "profile": {
+    "eyebrow": "Profile",
+    "subtitle": "{{className}} · level {{level, number}} · {{location}}",
+    "level": "Level {{level}}",
+    "titles": {
+      "information": "Information",
+      "scoreAndRank": "Score and Rank",
+      "statistics": "Statistics",
+      "missions": "Missions",
+      "unlock": "$t(app:utilities.unlock)",
+      "classes": "Classes",
+      "badges": "Badges",
+      "rarity": "Rarities",
+      "guide": "Guide",
+      "blessing": "Blessings",
+      "gloryAndLeague": "Glory and league",
+      "status": "Time remaining",
+      "cooking": "Cooking",
+      "guild": "Guild",
+      "destination": "Destination",
+      "pet": "Pet",
+      "inventory": "Inventory",
+      "rankings": "$t(app:arena.pages.rankings)"
+    },
+    "fields": {
+      "health": "Health",
+      "experience": "Experience",
+      "money": "Money",
+      "tokens": "Tokens",
+      "energy": "Energy",
+      "attack": "Attack",
+      "defense": "Defense",
+      "speed": "Speed",
+      "breath": "Breath",
+      "breathRegen": "Breath rec.",
+      "gems": "Gems",
+      "campaign": "Campaign",
+      "rank": "Rank",
+      "score": "Score",
+      "gloryRank": "Glory rank",
+      "glory": "Glory points",
+      "league": "League",
+      "effect": "Status",
+      "cooking": "Grade",
+      "guild": "Guild",
+      "location": "Location",
+      "pet": "Pet"
+    },
+    "formats": {
+      "number": "{{value, number}}",
+      "progress": "{{value, number}} / {{max, number}}",
+      "rank": "{{rank, number}} / {{players, number}}",
+      "cooking": "Level {{level, number}} · {{grade}}"
+    },
+    "values": {
+      "none": "None",
+      "unknown": "Unknown class",
+      "unknownLocation": "Unknown location",
+      "unranked": "Unranked",
+      "affection": "{{icon}} {{affection}} · {{timeLeft}}",
+      "debt": "Debt at the notary's office: {{debt}}. Your money is frozen until it is repaid."
+    },
+    "inventory": {
+      "empty": "No items to display",
+      "emptySlot": "Empty slot"
+    },
+    "notFound": "Profile not found"
+  },
+  "notifications": {
+    "channels": {
+      "report": "Travel reports",
+      "dailyBonus": "Daily bonus",
+      "energy": "Energy",
+      "guildDaily": "Guild bonus",
+      "guildKick": "Guild exclusion",
+      "guildStatusChange": "Guild role",
+      "playerFreedFromJail": "Release from prison",
+      "fightChallenge": "Attacks in the arena",
+      "petExpedition": "Pet expeditions",
+      "gardenPlantReady": "Plants ready to harvest",
+      "gardenAllPlantsReady": "Whole garden ready",
+      "royalLetter": "Letter from the king",
+      "alterationsEnded": "End of status effects and recovery"
+    },
+    "push": {
+      "report": {
+        "title": "Arrival at destination",
+        "body": "You have arrived at {{destination}}, the rest of your adventure awaits you."
+      },
+      "dailyBonus": {
+        "title": "Daily bonus",
+        "body": "Your daily bonus is available again."
+      },
+      "energy": {
+        "title": "Full energy",
+        "body": "You have recovered all your energy: the arena awaits you."
+      },
+      "guildDaily": {
+        "title": "Guild bonus",
+        "body": "{{pseudo}} claimed your guild's daily bonus."
+      },
+      "guildKick": {
+        "title": "Kicked out of the guild",
+        "body": "{{pseudo}} kicked you out of the {{guildName}} guild."
+      },
+      "guildStatusChange": {
+        "title": "{{guildName}} guild",
+        "body": {
+          "becomeChief": "You are now the leader of the {{guildName}} guild.",
+          "becomeElder": "You have been promoted to elder of the {{guildName}} guild.",
+          "becomeMember": "You are no longer the elder of the {{guildName}} guild."
+        }
+      },
+      "playerFreedFromJail": {
+        "title": "Released from prison",
+        "body": "{{pseudo}} freed you from prison, you can get back on the road."
+      },
+      "fightChallenge": {
+        "title": "Attacked in the arena",
+        "body": "{{pseudo}} attacked you. The outcome of the fight awaits you in your history."
+      },
+      "petExpedition": {
+        "title": "Back from expedition",
+        "body": "{{pet}} is back from an expedition and may have brought back treasures."
+      },
+      "gardenPlantReady": {
+        "title": "In the garden",
+        "body_one": "A plant in your garden is ready to harvest: {{plants}}.",
+        "body_other": "Some plants in your garden are ready to harvest: {{plants}}."
+      },
+      "gardenAllPlantsReady": {
+        "title": "In the garden",
+        "body": "All the plants in your garden are ready to harvest, time to stop by the house!"
+      },
+      "royalLetter": {
+        "title": "Letter from the king",
+        "body": "A letter from the king awaits you."
+      },
+      "alterationsEnded": {
+        "title": "Recovery",
+        "body": {
+          "ended": "Ended naturally: {{alterations}}.",
+          "recovered": "You have regained all your strength! Set out again with 100% of your health."
+        }
+      }
+    }
+  },
+  "affection": {
+    "title": "Affliction",
+    "timeLeft": "{{time}} left",
+    "ending": "About to end",
+    "atLeast": {
+      "eventEnd": "At least {{time}}, then until the end of an event",
+      "destinationChoice": "At least {{time}}, then until the next destination choice"
+    },
+    "until": {
+      "eventEnd": "Until the end of the next event",
+      "destinationChoice": "Until the next destination choice"
+    },
+    "naturalEnd": "Natural end",
+    "inherited": "Also keeps the effects of: {{affection}}.",
+    "remedies": "Remedies",
+    "atHand": "At hand",
+    "availableIn": "Available in {{time}}.",
+    "fullCure": "Fully cures the affliction.",
+    "partialCure": "Partial cure, leaving: {{affection}}.",
+    "cures": "Treats: {{affection}}",
+    "curesPartly": "Partly treats: {{affection}} → {{remaining}}",
+    "curedByRemedy": "Treats: {{affections}}",
+    "healthPotions_one": "A healing potion takes off {{count}} minute per health point shown, even if you're at full health.",
+    "healthPotions_other": "A healing potion takes off {{count}} minutes per health point shown, even if you're at full health.",
+    "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** increased the damage you took by **{{amount, number}}** {emote:unitValues.lostHealth}.",
+    "prolonged": "Duration extended. {{timeLeft}}",
+    "replaces": "Replaces: {{affection}}",
+    "activity": "{{activity}}: {{time}} left before setting off again",
+    "news": {
+      "fallen": "New affliction: {{affection}}",
+      "prolonged": "Affliction extended: {{affection}}",
+      "seeRemedies": "Check the remedies from your adventure.",
+      "ended": "Ended: {{affection}}",
+      "healthLost": "Your condition is costing you health along the way.",
+      "healthAffected": "Your condition affects your health",
+      "lost": "You have lost your way",
+      "lostTowards": "You wander off towards {{destination}}."
+    }
+  },
+  "quests": {
+    "title": "Quests",
+    "ongoing": "In progress",
+    "done": "Completed",
+    "completed": "Quest completed",
+    "collection": "Collection to complete",
+    "currentStep": "Next step",
+    "steps": "Steps",
+    "toast": {
+      "obtained": "New quest: {{quest}}",
+      "progressed": "{{quest}}",
+      "completed": "Quest completed: {{quest}}",
+      "nextStep": "Next step: {{step}}",
+      "found": "{{done}} / {{total}}"
+    }
+  }
+}

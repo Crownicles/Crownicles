@@ -103,8 +103,9 @@ Rules that make this safe, do not work around them:
 
 - **Every string goes through i18n** (`i18n.t`), every emoji through `AppIcons`. Both are downloaded
   at runtime from RestWs, so content ships without a store release.
-- **Only French translations are edited** (`Lang/fr/`). Other languages come from Crowdin and any
-  direct edit is overwritten.
+- **French is the reference, every locale follows.** A key added, edited or removed in `Lang/fr/` is
+  added, edited or removed in every other locale in the same pull request, with the same placeholders
+  (see `Lang/README.md`, checked by the `Translations` workflow).
 - Screens must not call `WebSocketClient.getInstance()` directly. Go through the data layer, so a
   screen can be rendered and tested without a socket.
 - `App/.env` is gitignored and machine-specific. On a physical device, use the LAN IP, not

@@ -162,11 +162,11 @@
       "other": "{{pseudo}} ist derzeit vergiftet!"
     },
     "notStartedHint": {
-      "self": "Verwenden Sie den Befehl {command:report} , um Ihr Abenteuer zu beginnen!",
+      "self": "Nutzen Sie {command:report}, um Ihr Abenteuer zu beginnen!",
       "other": "Es ist nicht möglich, diese Aktion auszuführen."
     },
     "deadHint": {
-      "self": "Sie können mit dem Befehl {command:respawn} wiederbelebt werden, um weiterspielen zu können.",
+      "self": "Mit {command:respawn} können Sie wiederbelebt werden, um weiterzuspielen.",
       "other": "Es ist nicht möglich, diese Aktion auszuführen."
     }
   },

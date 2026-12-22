@@ -523,7 +523,6 @@
       "deleted": "Votre compte a été supprimé. La session est en cours de fermeture.",
       "cleanupError": "Votre compte est supprimé, mais la session sur cet appareil n'a pas pu être fermée. Réessayez la déconnexion.",
       "finishLogout": "Terminer la déconnexion",
-      "requestError": "La demande n'a pas pu être transmise. Réessayez dans un instant.",
       "confirmStep": "Étape 2 : confirmer avec le code",
       "confirmExplanation": "Une fois le code reçu, saisissez-le ci-dessous pour effacer définitivement votre compte.",
       "codeLabel": "Code de confirmation",
@@ -1289,7 +1288,6 @@
       "noPet": "Aucun familier à ausculter",
       "noPetDescription": "Le vétérinaire referme sa trousse : vous n'avez aucun compagnon à lui présenter.",
       "continue": "Continuer",
-      "advice": "**{{pet}}** {{advice}}",
       "fedFor": "rassasié pour {{duration}}",
       "secondFightEffect": "**Second effet de combat** : {{comment}}",
       "noPreferences": "Le vétérinaire relève chez votre familier une remarquable capacité d'adaptation : il s'acclimate à tous les terrains sans difficulté particulière.",
@@ -1406,8 +1404,7 @@
       "refuse": "Refuser l'offre",
       "badPrice": "Le prix doit être compris entre {{min}} et {{max}}.",
       "missingMoney": "Il manque {{money}} à l'acheteur.",
-      "sold": "La vente de {{pet}} est terminée.",
-      "treasury": "Trésorerie de {{guild}}"
+      "sold": "La vente de {{pet}} est terminée."
     },
     "care": {
       "caress": "Caresser",
@@ -1787,7 +1784,6 @@
     },
     "deposit": "Déposer de l'argent",
     "depositNet": "{{net}} versés à la guilde",
-    "credited": "Somme versée à la guilde",
     "reimburse": "Rembourser la guilde",
     "confirmReimburse": "La guilde a financé cet achat. Un versement de {{amount}} depuis votre solde personnel reconstitue sa trésorerie, sans commission.",
     "reimburseAccept": "Rembourser {{amount}}",
@@ -1868,7 +1864,6 @@
     },
     "description": "Description de la guilde",
     "identity": "Identité",
-    "yourRole": "Votre rôle : {{role}}",
     "descriptionUnchanged": "La description n'a pas changé.",
     "confirmDescription": "Nouvelle description",
     "descriptionPreview": "Vue par les autres aventuriers",

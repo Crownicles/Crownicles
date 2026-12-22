@@ -91,6 +91,35 @@
       }
     }
   },
+  "guildRecruitment": {
+    "description": "Abrir o cerrar el reclutamiento del gremio y elegir la puntuación mínima exigida.",
+    "name": "reclutamientogremio",
+    "options": {
+      "status": {
+        "description": "Abrir o cerrar el reclutamiento.",
+        "name": "estado"
+      },
+      "minimum": {
+        "description": "La puntuación mínima para unirse al gremio.",
+        "name": "minimo"
+      }
+    },
+    "statuses": {
+      "open": "Abierto",
+      "closed": "Cerrado"
+    },
+    "minimumChoice": "{{score, number}} puntos"
+  },
+  "guildJoin": {
+    "description": "Unirse a un gremio que recluta.",
+    "name": "unirsegremio",
+    "options": {
+      "name": {
+        "description": "Buscar un gremio por su nombre.",
+        "name": "nombre"
+      }
+    }
+  },
   "guildInvite": {
     "description": "Recluta a un nuevo miembro para tu gremio.",
     "name": "invitacióngremio",

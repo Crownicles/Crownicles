@@ -446,6 +446,41 @@
     "noGuild": "Es scheint, dass Sie nicht mehr in einer Gilde sind.",
     "notAnElder": "Sie haben nicht mehr die erforderlichen Berechtigungen, um diesen Befehl auszuführen."
   },
+  "guildRecruitment": {
+    "title": "Rekrutierung der Gilde",
+    "statusOpen": "{emote:city.guildDomain.recruitmentOffice} Die Rekrutierung ist **offen**: Jeder Abenteurer mit mindestens **{{minScore, number}}** {emote:unitValues.score} kann der Gilde mit {command:guildjoin} beitreten.",
+    "statusClosed": "{emote:city.guildDomain.recruitmentOffice} Die Rekrutierung ist **geschlossen**: Abenteurern auf der Suche nach einem Banner wird die Gilde nicht angezeigt.",
+    "updated": "{emote:messages.info} Der Ausrufer hat seine neuen Anweisungen erhalten.",
+    "howToChange": "{emote:messages.info} Geben Sie in {command:guildrecruitment} einen Status oder einen Mindestscore an, um die Rekrutierung zu ändern.",
+    "errors": {
+      "noOffice": "Die Gilde muss zuerst ein Rekrutierungsbüro in ihrer Domäne bauen.",
+      "invalidMinScore": "Dieser Mindestscore gehört nicht zu den angebotenen Optionen."
+    }
+  },
+  "guildJoin": {
+    "title": "Gilden mit offener Rekrutierung",
+    "suggestionIntro": "Diese Gilden öffnen Ihnen ihre Tore, angefangen mit denen, die am besten zu Ihren **{{score, number}}** {emote:unitValues.score} passen.",
+    "searchIntro": "Gilden mit offener Rekrutierung, deren Name **{{search}}** enthält:",
+    "noSuggestion": "Derzeit sucht keine Gilde einen Abenteurer Ihres Formats. Kommen Sie später wieder oder suchen Sie eine Gilde nach ihrem Namen.",
+    "noMatch": "Keine Gilde mit offener Rekrutierung trägt einen Namen, der **{{search}}** enthält.",
+    "guildLine": "**{{name}}** · Lvl. {{level}} · {{members}}/{{maxMembers}} Mitglieder · mindestens {{minScore, number}} {emote:unitValues.score}",
+    "blockers": {
+      "full": "{emote:collectors.refuse} Die Gilde ist voll.",
+      "minScore": "{emote:collectors.refuse} Ihr Score ist noch zu niedrig."
+    },
+    "placeholder": "Gilde zum Beitreten wählen",
+    "optionDescription": "Lvl. {{level}} · {{members}}/{{maxMembers}} Mitglieder",
+    "joinedTitle": "Willkommen in der Gilde!",
+    "joined": "Sie gehören jetzt zur Gilde **{{guildName}}**.",
+    "errors": {
+      "full": "Diese Gilde ist voll.",
+      "minScore": "Diese Gilde verlangt mindestens {{minScore, number}} Punkte.",
+      "closed": "Diese Gilde nimmt niemanden mehr auf.",
+      "notFound": "Diese Gilde existiert nicht mehr.",
+      "alreadyInGuild": "Sie gehören bereits einer Gilde an.",
+      "onIsland": "Von der geheimnisvollen Insel oder vom Schiff dorthin können Sie keiner Gilde beitreten."
+    }
+  },
   "help": {
     "aliasFieldTitle": "Alias",
     "aliasesFieldTitle": "Alias",
@@ -522,6 +557,12 @@
       },
       "GUILD_STORAGE": {
         "description": "Zeigt den Inhalt des Inhaltslagers der Gilde an."
+      },
+      "GUILD_RECRUITMENT": {
+        "description": "Öffnet oder schließt die Rekrutierung der Gilde und legt den verlangten Mindestscore fest. Erfordert ein Rekrutierungsbüro in der Domäne sowie die Rolle des Leiters oder Ältesten der Gilde."
+      },
+      "GUILD_JOIN": {
+        "description": "Zeigt die Gilden, die Ihnen ihre Tore öffnen, oder sucht eine Gilde mit offener Rekrutierung nach ihrem Namen, um ihr ohne Einladung beizutreten."
       },
       "GUILD_TOP": {
         "description": "Zeigt die Rangliste der Gilden in Schritten von 15 Gilden an. Die Gilden werden nach den Punkten sortiert, die sie auf den geheimnisvollen Inseln gesammelt haben."
@@ -880,7 +921,8 @@
     "noFight": ":newspaper: ** Journal von {{pseudo}} : ** {{waitABitReaction}} | Sie verlassen sich schnell und finden Sie ein kleines Versteck! Das Monster wartet geduldig auf Sie.",
     "points": ": ** :medal: Gewinner: **{{score, number}}",
     "pveEvent": "{emote:commands.report} **Tagebuch von {{pseudo}} :** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Kampf beginnen\n{emote:pveFights.waitABit} Warte kurz, bevor du den Kampf beginnst\n\n*- Benutze die Tasten, um eine Aktion auszuführen*.",
-    "pveFightRefused": "{emote:commands.report} **Tagebuch von {{pseudo}} :** {emote:pveFights.waitABit} | Sie beschließen, sich vorerst nicht auf einen Kampf einzulassen und suchen in einem Versteck in der Nähe Zuflucht. Letztendlich müssen Sie sich der Bestie stellen, da Sie keinen anderen Ausweg finden.",
+    "pveFightRefused": "{emote:commands.report} **Tagebuch von {{pseudo}} :** {emote:pveFights.waitABit} | $t(commands:report.pveFightRefusedStory)",
+    "pveFightRefusedStory": "Sie beschließen, sich vorerst nicht auf einen Kampf einzulassen, und suchen in einem Versteck in der Nähe Zuflucht. Letztendlich werden Sie sich der Bestie stellen müssen, denn einen anderen Ausweg finden Sie nicht.",
     "remainingEnergyTitle": "Verbleibende Energie:",
     "startPoint": "Startpunkt:",
     "timeLost": "** | :clock10: Verlorene Zeit: **{{timeLost}}",
@@ -1312,9 +1354,9 @@
         "moveHomeDescriptionWithRent": "Herzlichen Glückwunsch! Sie sind erfolgreich in ein neues Haus in dieser Stadt umgezogen. Sie haben **{{cost}} {emote:unitValues.money}** für den Umzug ausgegeben, wovon **{{rentDeducted}} {emote:unitValues.money}** durch die Miete in Ihrer alten Wohnung abgezogen wurden. Viel Spaß in Ihrem neuen Zuhause!",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} Der Notar blättert in seinem großen Wohnungsregister.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} Eine Wohnung in dieser Stadt für **{{price}} {emote:unitValues.money}** abzutreten. Sobald es in Ihrem Besitz ist, dient es Ihnen als Anlaufstelle, wenn Ihr Zuhause weit entfernt ist, oder Sie können eine Rente beziehen, wenn Sie bereits eine Wohnung in der Nähe haben.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} Eine Wohnung in dieser Stadt steht für **{{price}} {emote:unitValues.money}** zum Verkauf. Sobald sie Ihnen gehört, dient sie Ihnen als Zweitwohnsitz, wenn Ihr Haus in einer anderen Stadt steht. Steht Ihr Haus in dieser Stadt, wird sie vermietet und bringt Ihnen Mieteinnahmen ein.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} Eine Wohnung ist in dieser Stadt für **{{cost}} {emote:unitValues.money}** abzutreten, aber Ihr Geldbeutel ist um **{{missingMoney}} {emote:unitValues.money}** zu schmal.",
-          "buyConfirmDescription": "{emote:collectors.warning} Diese Validierung wird diese Unterkunft für **{{price}} {emote:unitValues.money}** kaufen. Es wird als Anlaufstelle in dieser Stadt dienen oder eine Rente generieren, wenn Ihr Haus bereits in der Nähe ist.",
+          "buyConfirmDescription": "{emote:collectors.warning} Mit dieser Bestätigung kaufen Sie diese Wohnung für **{{price}} {emote:unitValues.money}**. Sie dient als Zweitwohnsitz, wenn Ihr Haus in einer anderen Stadt steht, oder bringt Mieteinnahmen ein, wenn Ihr Haus in dieser Stadt steht.",
           "buyButtonLabel": "Diese Unterkunft erwerben",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Ihre Unterkünfte** ({{count}}) :",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** - belegt, **{{rent}} {emote:unitValues.money}** aufgelaufene Miete.",
@@ -1546,7 +1588,8 @@
           "shop": "{emote:city.guildDomain.shop} Boutique Lvl{{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:city.guildDomain.shelter} Zuflucht Lv.{{level}} ({{cost}} {emote:unitValues.money})",
           "pantry": "{emote:city.guildDomain.pantry} Lagerhaus Stufe{{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:city.guildDomain.trainingGround} Menagerie Lv.{{level}} ({{cost}} {emote:unitValues.money})"
+          "trainingGround": "{emote:city.guildDomain.trainingGround} Menagerie Lv.{{level}} ({{cost}} {emote:unitValues.money})",
+          "recruitmentOffice": "{emote:city.guildDomain.recruitmentOffice} Rekrutierungsbüro Lvl. {{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} Diese Validierung wird **{{building}}** auf ** Ebene {{level}}** für **{{cost}} {emote:unitValues.money}** aus dem Cashflow verbessern.\n\nAktueller Kassenbestand : **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} Die Arbeiter haben die Arbeiten abgeschlossen! **{{building}}** wurde auf **Level {{level}}** verbessert.\n{emote:unitValues.xp} Die Gilde erhält **{{xpGained, number}}** Erfahrungspunkte.",
@@ -1555,7 +1598,8 @@
           "shop": "Shop",
           "shelter": "Zuflucht",
           "pantry": "Lager",
-          "trainingGround": "Menagerie"
+          "trainingGround": "Menagerie",
+          "recruitmentOffice": "Rekrutierungsbüro"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} Der Notar schaut sich die Aufzeichnungen Ihrer Gilde genau an und nickt zufrieden. Er informiert Sie darüber, dass die Stadt derzeit die kostenlose Einrichtung von Gildendomänen anbietet, um die Entwicklung der Region zu fördern. Er lässt Ihnen Zeit zum Nachdenken und wartet auf Ihre Entscheidung.",
         "notaryRelocateDescription": "{emote:city.guildDomainNotary} Der Notar sieht sich die Aufzeichnungen Ihrer Gilde genau an und konsultiert die Finanzen der Schatzkammer. Nachdem er Ihre Situation gewissenhaft analysiert hat, teilt er Ihnen mit, dass der Umzug der Domäne in diese Stadt **{{cost}} {emote:unitValues.money}** aus der Gildenkasse kosten wird. Er gibt Ihnen Zeit, Ihre Entscheidung zu überdenken.\n\nAktuelle Gildenkasse : **{{treasury}} {emote:unitValues.money}**",
@@ -1574,7 +1618,8 @@
           "shop": "Kaufen",
           "shelter": "Besuchen Sie",
           "pantry": "Inspizieren",
-          "trainingGround": "Beobachten"
+          "trainingGround": "Beobachten",
+          "recruitmentOffice": "Ansehen"
         },
         "backToDomain": "Zurück zur Domain",
         "buildingSummary": {
@@ -1587,6 +1632,10 @@
           "trainingGround": {
             "inactive": "Das Gehege ist verwahrlost. Vertraute können dort nicht üben.",
             "active": "Die Vertrauten üben jeden Tag und verdienen **+{{love}}** {emote:expedition.love} pro Tag."
+          },
+          "recruitmentOffice": {
+            "locked": "Eine leere Tafel wartet darauf, dass der Aufruf der Gilde angeschlagen wird.",
+            "built": "Ein Ausrufer macht die Gilde bei allen Abenteurern bekannt, die ein Banner suchen."
           }
         },
         "subMenus": {
@@ -1637,6 +1686,12 @@
             "title": "{emote:city.guildDomain.trainingGround} Menagerie",
             "descriptionInactive": "{emote:city.guildDomain.trainingGround} Die Menagerie ist ein großer, geschlossener Bereich mit wackeligen Palisaden und ranzigem Stroh. Die Tränken sind ausgetrocknet und die Geschicklichkeitsparcours mit Moos bedeckt. Vertraute können unter diesen Bedingungen nicht trainieren.",
             "descriptionActive": "{emote:city.guildDomain.trainingGround} In der Menagerie herrscht geschäftiges Treiben. Ein ehemaliger königlicher Trainer beaufsichtigt die täglichen Übungen der Haustiere zwischen hölzernen Hindernisparcours und gepolsterten Zielscheiben. Die Luft ist erfüllt von begeisterten Rufen und Flügelschlägen.\n\nDie Vertrauten im Tierheim erhalten **+{{love}}** {emote:expedition.love} Liebespunkte pro Tag."
+          },
+          "recruitmentOffice": {
+            "title": "{emote:city.guildDomain.recruitmentOffice} Rekrutierungsbüro",
+            "descriptionLocked": "{emote:city.guildDomain.recruitmentOffice} Eine leere Bude blickt auf den Platz. Einmal eingerichtet, können der Leiter oder der Älteste die Gilde von hier aus bei allen Abenteurern bekannt machen, die ein Banner suchen.",
+            "descriptionOpen": "{emote:city.guildDomain.recruitmentOffice} Ein Ausrufer verkündet auf dem Platz, dass die Gilde neue Mitglieder aufnimmt. Jeder Abenteurer mit mindestens **{{minScore, number}}** {emote:unitValues.score} kann ihr mit {command:guildjoin} beitreten.\n\n{emote:messages.info} Der Leiter oder der Älteste regelt die Rekrutierung mit {command:guildrecruitment}.",
+            "descriptionClosed": "{emote:city.guildDomain.recruitmentOffice} Der Ausrufer ruht sich aus: Die Gilde nimmt derzeit niemanden auf.\n\n{emote:messages.info} Der Leiter oder der Älteste kann die Rekrutierung mit {command:guildrecruitment} öffnen."
           }
         }
       },
@@ -1670,8 +1725,8 @@
       "boughtTitle": "{{pseudo}}, Kauf abgeschlossen!",
       "boughtDescription_one": "{emote:unitValues.token} Der Händler übergibt Ihnen **{{count}} Token** und steckt Ihr Gold mit einem zufriedenen Lächeln ein.\n\nVerwenden Sie {command:report}, um Ihre Reise fortzusetzen.",
       "boughtDescription_other": "{emote:unitValues.token} Der Händler händigt Ihnen **{{count}} Token** aus und steckt Ihr Gold mit einem zufriedenen Lächeln ein.\n\nVerwenden Sie {command:report}, um Ihre Reise fortzusetzen.",
-      "tooMuchTitle": "{{pseudo}}, ein verzweifelter Händler",
-      "tooMuchDescription": "{emote:collectors.warning} Der Händler zuckt mit den Schultern: Ihr habt bereits alle Jetons erworben, die er euch derzeit anbieten kann. Kommt später wieder.",
+      "tooMuchTitle": "{{pseudo}}, Vorrat leergekauft!",
+      "tooMuchDescription": "{emote:unitValues.token} Der Händler kann Ihnen im Moment nichts mehr überlassen. Mit einem Lächeln auf den Lippen zieht er los, um seine Taschen wieder zu füllen: Ihre Wege werden sich bald wieder kreuzen.",
       "fullTitle": "{{pseudo}}, mit vollem Geldbeutel",
       "fullDescription": "{emote:unitValues.token} Eure Taschen quellen bereits vor Spielmarken über: Der Händler weigert sich, euch weitere zu verkaufen.",
       "refuseTitle": "{{pseudo}}, Auftrag abgelehnt",
@@ -1842,7 +1897,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Namensschild \"Money Mouth\" (Geldmaul)",
-        "info": "Sie erhalten den Abzeichen automatisch nach der Bezahlung. Weitere Informationen zu Abzeichen erhalten Sie mit dem Befehl {command:help}."
+        "info": "Sie erhalten das Abzeichen automatisch nach der Bezahlung. Weitere Informationen zu Abzeichen finden Sie unter {command:badges}.\n\n{emote:unitValues.gem} **Tageskurs der Edelsteine**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} pro Edelstein am Königlichen Markt."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Neuer Inventarplatz",
@@ -2356,7 +2411,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Abzeichen \"Meister der Quests",
-        "info": "Sie erhalten den Abzeichen innerhalb weniger Stunden nach der Zahlung. Für weitere Informationen über Abzeichen verwenden Sie den Befehl {command:help}."
+        "info": "Sie erhalten das Abzeichen innerhalb weniger Stunden nach der Zahlung. Weitere Informationen zu Abzeichen finden Sie unter {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -3250,17 +3305,19 @@
     "switchPlaceholder": "Wählen Sie einen Vertrauten, den Sie gegen {{pet}}eintauschen möchten.",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} | {{loveLevel}}",
     "feistyError": "Sie können einen galligen Begleiter nicht übertragen.",
-    "petOnExpedition": "Ihr Begleiter befindet sich derzeit auf einer Expedition und kann nicht übertragen werden."
+    "petOnExpedition": "Ihr Begleiter befindet sich derzeit auf einer Expedition und kann nicht übertragen werden.",
+    "probationNote": "\n\nSie sind der Gilde erst kürzlich beigetreten: Einen Vertrauten aus der Zuflucht entnehmen oder tauschen können Sie {{time}}.",
+    "probationError": "Sie sind der Gilde erst kürzlich beigetreten: Einen Vertrauten aus der Zuflucht entnehmen oder tauschen können Sie {{time}}."
   },
   "petFeed": {
     "noPet": "Sie haben keine Vertrauten!",
     "petOnExpedition": "Ihr Begleiter befindet sich derzeit auf einer Expedition und kann nicht gefüttert werden.",
     "noMoney": "Sie haben nicht genug Geld, um diesen Kauf zu tätigen...",
     "notHungry": "Es scheint, dass **{{pet}}** keinen Hunger hat...",
-    "guildStorageEmpty": "Das Nahrungslager Ihrer Gilde ist leer. Kaufen Sie Nahrung mit {command:guildshop}.",
+    "guildStorageEmpty": "Das Nahrungslager Ihrer Gilde ist leer. Versorgen Sie Ihre Gilde in der Stadt über {command:report} mit Nachschub.",
     "situationChanged": "Dein Begleiter hat sich verändert, während du ihn gefüttert hast. Bitte versuche es erneut.",
     "cancelled": "Fütterung abgesagt!",
-    "resultTitle": "{{pseudo}}Fütterung durchgeführt!",
+    "resultTitle": "{{pseudo}}, es ist angerichtet!",
     "result": {
       "happy": "Ihr Vertrauter ist satt und scheint glücklich zu sein!",
       "veryHappy": "Ihr Vertrauter ist satt und scheint sehr glücklich zu sein!",

@@ -446,6 +446,41 @@
     "noGuild": "Parece que ya no formas parte de un gremio.",
     "notAnElder": "Ya no tienes los permisos necesarios para ejecutar este comando."
   },
+  "guildRecruitment": {
+    "title": "Reclutamiento del gremio",
+    "statusOpen": "{emote:city.guildDomain.recruitmentOffice} El reclutamiento está **abierto**: todo aventurero que tenga al menos **{{minScore, number}}** {emote:unitValues.score} puede unirse al gremio con {command:guildjoin}.",
+    "statusClosed": "{emote:city.guildDomain.recruitmentOffice} El reclutamiento está **cerrado**: el gremio no aparece ante los aventureros en busca de un estandarte.",
+    "updated": "{emote:messages.info} El pregonero ha recibido sus nuevas instrucciones.",
+    "howToChange": "{emote:messages.info} Indica un estado o una puntuación mínima en {command:guildrecruitment} para modificar el reclutamiento.",
+    "errors": {
+      "noOffice": "El gremio debe construir primero una oficina de reclutamiento en su dominio.",
+      "invalidMinScore": "Esta puntuación mínima no figura entre las opciones propuestas."
+    }
+  },
+  "guildJoin": {
+    "title": "Gremios que reclutan",
+    "suggestionIntro": "Estos son los gremios que te abren sus puertas, empezando por los más adecuados para tus **{{score, number}}** {emote:unitValues.score}.",
+    "searchIntro": "Gremios que reclutan y cuyo nombre contiene **{{search}}**:",
+    "noSuggestion": "Ningún gremio recluta aventureros de tu talla por el momento. Vuelve más tarde o busca un gremio por su nombre.",
+    "noMatch": "Ningún gremio que reclute lleva un nombre que contenga **{{search}}**.",
+    "guildLine": "**{{name}}** · Niv. {{level}} · {{members}}/{{maxMembers}} miembros · mínimo {{minScore, number}} {emote:unitValues.score}",
+    "blockers": {
+      "full": "{emote:collectors.refuse} El gremio está completo.",
+      "minScore": "{emote:collectors.refuse} Tu puntuación aún es demasiado baja."
+    },
+    "placeholder": "Elige el gremio al que unirte",
+    "optionDescription": "Niv. {{level}} · {{members}}/{{maxMembers}} miembros",
+    "joinedTitle": "¡Te damos la bienvenida al gremio!",
+    "joined": "Ahora formas parte del gremio **{{guildName}}**.",
+    "errors": {
+      "full": "Este gremio está completo.",
+      "minScore": "Este gremio exige al menos {{minScore, number}} puntos.",
+      "closed": "Este gremio ya no recluta.",
+      "notFound": "Este gremio ya no existe.",
+      "alreadyInGuild": "Ya formas parte de un gremio.",
+      "onIsland": "No puedes unirte a un gremio desde la isla misteriosa ni desde el barco que lleva a ella."
+    }
+  },
   "help": {
     "aliasFieldTitle": "Alias",
     "aliasesFieldTitle": "Alias",
@@ -522,6 +557,12 @@
       },
       "GUILD_STORAGE": {
         "description": "Muestra el contenido del almacén del gremio."
+      },
+      "GUILD_RECRUITMENT": {
+        "description": "Abre o cierra el reclutamiento del gremio y ajusta la puntuación mínima exigida. Requiere una oficina de reclutamiento en el dominio y ser líder o anciano del gremio."
+      },
+      "GUILD_JOIN": {
+        "description": "Muestra los gremios que te abren sus puertas, o busca por su nombre un gremio que reclute, para unirte sin invitación."
       },
       "GUILD_TOP": {
         "description": "Muestra la clasificación de los gremios en incrementos de 15 gremios. Los gremios se clasifican según los puntos obtenidos en las islas misteriosas."
@@ -880,7 +921,8 @@
     "noFight": ":newspaper: ** {{pseudo}} :** {{waitABitReaction}} | ¡Haces una rápida escapada y encuentras un pequeño escondite! El monstruo espera pacientemente fuera...",
     "points": ":** :medal: Puntos ganados : **{{score, number}}",
     "pveEvent": "{emote:commands.report} ** {{pseudo}} log:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Comienza el combate\n{emote:pveFights.waitABit} Espera un poco antes de comenzar el combate\n\n*- Utiliza los botones para realizar una acción*.",
-    "pveFightRefused": "{emote:commands.report} ** {{pseudo}} :** {emote:pveFights.waitABit} | Decides no entrar en combate por el momento y refugiarte en un escondite cercano. Al final tendrás que enfrentarte a la bestia, ya que no encuentras otra salida.",
+    "pveFightRefused": "{emote:commands.report} **Diario de {{pseudo}}:** {emote:pveFights.waitABit} | $t(commands:report.pveFightRefusedStory)",
+    "pveFightRefusedStory": "Decides no entrar en combate por el momento y refugiarte en un escondite cercano. Al final tendrás que enfrentarte a la bestia, ya que no encuentras otra salida.",
     "remainingEnergyTitle": "Energía restante :",
     "startPoint": "Punto de partida :",
     "timeLost": "| :clock10: Tiempo perdido :{{timeLost}}",
@@ -1312,9 +1354,9 @@
         "moveHomeDescriptionWithRent": "Enhorabuena. Te has mudado a una nueva casa en esta ciudad. Has gastado **{{cost}} {emote:unitValues.money}** en la mudanza, de los cuales **{{rentDeducted}} {emote:unitValues.money}** se han deducido del alquiler de tu antigua casa. Disfruta de tu nueva casa.",
         "apartmentNotary": {
           "sectionTitle": "{emote:city.apartmentNotary.menu} El notario hojea su gran registro de viviendas.",
-          "forSaleDescription": "{emote:city.apartmentNotary.buy} Una casa para vender en esta ciudad por **{{price}} {emote:unitValues.money}**. Una vez que la tengas, puedes usarla como base si tu casa está lejos, o puedes cobrar una renta si ya tienes una casa cerca.",
+          "forSaleDescription": "{emote:city.apartmentNotary.buy} Una vivienda en venta en esta ciudad por **{{price}} {emote:unitValues.money}**. Una vez en tu poder, te servirá de vivienda de paso si tu casa está en otra ciudad, o se alquilará y te dará una renta si tu casa está en esta ciudad.",
           "buyNotEnoughMoney": "{emote:city.apartmentNotary.buy} Hay un apartamento disponible en esta ciudad por **{{cost}} {emote:unitValues.money}**, pero su monedero es demasiado pequeño por **{{missingMoney}} {emote:unitValues.money}**.",
-          "buyConfirmDescription": "{emote:collectors.warning} Esta validación comprará esta casa por **{{price}} {emote:unitValues.money}**. Se utilizará como base en esta ciudad o generará un ingreso si su casa ya está cerca.",
+          "buyConfirmDescription": "{emote:collectors.warning} Al confirmar comprarás esta vivienda por **{{price}} {emote:unitValues.money}**. Servirá de vivienda de paso si tu casa está en otra ciudad, o generará una renta si tu casa está en esta ciudad.",
           "buyButtonLabel": "Comprar esta casa",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Sus viviendas** ({{count}}) :",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** - ocupado, **{{rent}} {emote:unitValues.money}** alquiler acumulado.",
@@ -1546,7 +1588,8 @@
           "shop": "{emote:city.guildDomain.shop} Tienda Niv.{{level}} ({{cost}} {emote:unitValues.money})",
           "shelter": "{emote:ciudad.gremioDominio.refugio} Refugio Niv.{{level}} ({{cost}} {emote:unidadValores.dinero})",
           "pantry": "{emote:city.guildDomain.pantry} Almacén Niv.{{level}} ({{cost}} {emote:unitValues.money})",
-          "trainingGround": "{emote:ciudad.guildDomain.trainingGround} Menagerie Niv.{{level}} ({{cost}} {emote:unitValues.money})"
+          "trainingGround": "{emote:ciudad.guildDomain.trainingGround} Menagerie Niv.{{level}} ({{cost}} {emote:unitValues.money})",
+          "recruitmentOffice": "{emote:city.guildDomain.recruitmentOffice} Oficina de reclutamiento Niv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
         "upgradeConfirmDescription": "{emote:collectors.warning} Esta validación mejorará **{{building}}** en ** {{level}}** para **{{cost}} {emote:unitValues.money}** de Tesorería.\n\nPosición actual de tesorería: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} ¡Se ha completado el trabajo! **{{building}}** ha sido actualizado a **nivel {{level}}**.\n{emote:unitValues.xp} El gremio gana **{{xpGained, number}}** puntos de experiencia.",
@@ -1555,7 +1598,8 @@
           "shop": "Tienda",
           "shelter": "Refugio",
           "pantry": "Almacén",
-          "trainingGround": "Menagerie"
+          "trainingGround": "Menagerie",
+          "recruitmentOffice": "Oficina de reclutamiento"
         },
         "notaryPurchaseDescription": "{emote:city.guildDomainNotary} El notario examina cuidadosamente los registros de tu gremio y asiente con satisfacción. Te informa de que la ciudad está ofreciendo dominios gremiales gratuitos para fomentar el desarrollo de la región. Te da tiempo para pensarlo y espera tu decisión.",
         "notaryRelocateDescription": "{emote:ciudad.guildDomainNotary} El notario examina cuidadosamente los registros de tu gremio y consulta las finanzas de la tesorería. Tras analizar detenidamente tu situación, te informa de que trasladar el dominio a esta ciudad costará **{{cost}} {emote:unitValues.money}** de la tesorería del gremio. Te da tiempo para que consideres tu decisión.\n\nTesorería actual: **{{treasury}} {emote:unitValues.money}**",
@@ -1574,7 +1618,8 @@
           "shop": "Comprar",
           "shelter": "Visite",
           "pantry": "Inspeccione",
-          "trainingGround": "Observe"
+          "trainingGround": "Observe",
+          "recruitmentOffice": "Consultar"
         },
         "backToDomain": "Volver a la finca",
         "buildingSummary": {
@@ -1587,6 +1632,10 @@
           "trainingGround": {
             "inactive": "El prado está abandonado. No se permite entrenar allí a los animales de compañía.",
             "active": "Las mascotas practican todos los días y ganan **+{{love}}** {emote:expedition.love} por día."
+          },
+          "recruitmentOffice": {
+            "locked": "Un tablón en blanco espera a que cuelguen el llamamiento del gremio.",
+            "built": "Un pregonero da a conocer el gremio a todos los aventureros en busca de un estandarte."
           }
         },
         "subMenus": {
@@ -1637,6 +1686,12 @@
             "title": "{emote:ciudad.guildDomain.trainingGround} Menagerie",
             "descriptionInactive": "{emote:ciudad.guildDomain.trainingGround} La casa de fieras es un vasto espacio cerrado con vallas desvencijadas y paja rancia. Los bebederos están secos y las pistas de agilidad están cubiertas de musgo. Las mascotas no pueden entrenar en estas condiciones.",
             "descriptionActive": "{emote:city.guildDomain.trainingGround} La casa de fieras bulle de actividad. Un antiguo entrenador real supervisa los ejercicios diarios de las mascotas, desde carreras de obstáculos de madera hasta dianas acolchadas. El aire se llena de gritos entusiastas y aleteos.\n\nLas mascotas del refugio ganan **+{{love}}** {emote:expedition.love} puntos de amor al día."
+          },
+          "recruitmentOffice": {
+            "title": "{emote:city.guildDomain.recruitmentOffice} Oficina de reclutamiento",
+            "descriptionLocked": "{emote:city.guildDomain.recruitmentOffice} Un puesto vacío da a la plaza. Una vez acondicionado, permitirá al líder o al anciano dar a conocer el gremio a todos los aventureros en busca de un estandarte.",
+            "descriptionOpen": "{emote:city.guildDomain.recruitmentOffice} Un pregonero anuncia en la plaza que el gremio acoge a nuevos miembros. Todo aventurero que tenga al menos **{{minScore, number}}** {emote:unitValues.score} puede unirse con {command:guildjoin}.\n\n{emote:messages.info} El líder o el anciano ajusta el reclutamiento con {command:guildrecruitment}.",
+            "descriptionClosed": "{emote:city.guildDomain.recruitmentOffice} El pregonero descansa: el gremio no recluta por el momento.\n\n{emote:messages.info} El líder o el anciano puede abrir el reclutamiento con {command:guildrecruitment}."
           }
         }
       },
@@ -1670,8 +1725,8 @@
       "boughtTitle": "{{pseudo}}, ¡compra cerrada!",
       "boughtDescription_one": "{emote:unitValues.token} El comerciante te entrega **{{count}} ficha** y se queda con tu oro con una sonrisa de satisfacción.\n\nUtiliza {command:report} para seguir tu camino.",
       "boughtDescription_other": "{emote:unitValues.token} El comerciante te entrega **{{count}} fichas** y se queda con tu oro con una sonrisa de satisfacción.\n\nUtiliza {command:report} para seguir tu camino.",
-      "tooMuchTitle": "{{pseudo}}, comerciante desolado",
-      "tooMuchDescription": "{emote:collectors.warning} El comerciante se encoge de hombros: ya has comprado todas las fichas que podía venderte por el momento. Vuelve más tarde.",
+      "tooMuchTitle": "{{pseudo}}, ¡existencias agotadas!",
+      "tooMuchDescription": "{emote:unitValues.token} El vendedor no puede cederte nada más por ahora. Se marcha a llenar de nuevo sus alforjas con una sonrisa en los labios: vuestros caminos volverán a cruzarse pronto.",
       "fullTitle": "{{pseudo}}, con la cartera llena",
       "fullDescription": "{emote:unitValues.token} Ya tienes los bolsillos llenos de fichas: el comerciante se niega a venderte más.",
       "refuseTitle": "{{pseudo}}, oferta rechazada",
@@ -1842,7 +1897,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Insignia \"Money Mouth",
-        "info": "Recibirá la insignia automáticamente tras el pago. Para obtener más información sobre las insignias, utilice el comando {command:help}."
+        "info": "Recibirás la insignia automáticamente tras el pago. Para más información sobre las insignias, consulta {command:badges}.\n\n{emote:unitValues.gem} **Cotización del día de las gemas**: `{{kingsMoneyAmount, number}}` {emote:unitValues.money} por gema en el Mercado Real."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} Nueva ubicación del inventario",
@@ -2356,7 +2411,7 @@
       },
       "questMasterBadge": {
         "name": "{emote:badges.mission_completer} Insignia de maestro de misiones",
-        "info": "Recibirá su insignia en las horas siguientes al pago. {command:help}Para obtener más información sobre las insignias, utilice el comando ."
+        "info": "Recibirás la insignia en las horas siguientes al pago. Para más información sobre las insignias, consulta {command:badges}."
       },
       "remedyHerbalTea": {
         "name": "{emote:potions.98} $t(models:potions.98)"
@@ -3250,17 +3305,19 @@
     "switchPlaceholder": "Elige una mascota para intercambiarla por {{pet}}",
     "selectMenuPetDetails": "{{rarity}} | {{sex}} {{loveLevel}}",
     "feistyError": "No se puede trasladar a una mascota peleona.",
-    "petOnExpedition": "Su mascota está siendo enviada y no puede ser transferida."
+    "petOnExpedition": "Su mascota está siendo enviada y no puede ser transferida.",
+    "probationNote": "\n\nTe has unido al gremio hace poco: podrás retirar o intercambiar una mascota del refugio {{time}}.",
+    "probationError": "Te has unido al gremio hace poco: podrás retirar o intercambiar una mascota del refugio {{time}}."
   },
   "petFeed": {
     "noPet": "¡No tienes mascotas!",
     "petOnExpedition": "Su mascota se encuentra de expedición y no puede ser alimentada.",
     "noMoney": "No tienes suficiente dinero para hacer esta compra...",
     "notHungry": "Parece que **{{pet}}** no tiene hambre...",
-    "guildStorageEmpty": "El almacén de comida de tu gremio está vacío. Compra comida en {command:guildshop}.",
+    "guildStorageEmpty": "El almacén de comida de tu gremio está vacío. Abastece a tu gremio en la ciudad desde {command:report}.",
     "situationChanged": "Tu mascota ha cambiado mientras la alimentabas. Inténtalo de nuevo.",
     "cancelled": "¡Alimentacion cancelada!",
-    "resultTitle": "{{pseudo}}¡alimentación llevada a cabo!",
+    "resultTitle": "{{pseudo}}, ¡la comida está servida!",
     "result": {
       "happy": "Su mascota está llena y parece feliz.",
       "veryHappy": "¡Su mascota está llena y parece muy feliz!",

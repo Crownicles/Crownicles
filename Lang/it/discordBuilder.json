@@ -91,6 +91,35 @@
       }
     }
   },
+  "guildRecruitment": {
+    "description": "Aprire o chiudere il reclutamento della gilda e scegliere il punteggio minimo richiesto.",
+    "name": "reclutamentogilda",
+    "options": {
+      "status": {
+        "description": "Aprire o chiudere il reclutamento.",
+        "name": "stato"
+      },
+      "minimum": {
+        "description": "Il punteggio minimo per unirsi alla gilda.",
+        "name": "minimo"
+      }
+    },
+    "statuses": {
+      "open": "Aperto",
+      "closed": "Chiuso"
+    },
+    "minimumChoice": "{{score, number}} punti"
+  },
+  "guildJoin": {
+    "description": "Unirsi a una gilda che recluta.",
+    "name": "unirsiallagilda",
+    "options": {
+      "name": {
+        "description": "Cercare una gilda per nome.",
+        "name": "nome"
+      }
+    }
+  },
   "guildInvite": {
     "description": "Recluta un nuovo membro nella tua gilda.",
     "name": "invitoallagilda",

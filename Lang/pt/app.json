@@ -1,0 +1,2445 @@
+{
+  "garden": {
+    "plots": "Parcelas",
+    "plant": "Plantar",
+    "water": "Regar",
+    "harvest": "Colher",
+    "compost": "Compostar",
+    "storage": "Reserva de plantas",
+    "ready": "Prontas a colher",
+    "locks": {
+      "watering": "Próxima rega dentro de {{time}}."
+    },
+    "refresh": "Atualizar o jardim",
+    "remote": "Colheita à distância. As outras ações exigem que regresse a casa.",
+    "quantity_one": "×{{count}}",
+    "quantity_other": "×{{count}}",
+    "confirmPlant": "Plantar {{plant}} na parcela {{slot}}?",
+    "confirmCompost_one": "Transformar {{count}} {{plant}} em material?",
+    "confirmCompost_other": "Transformar {{count}} {{plant}} em materiais?",
+    "planted": "Plantou {{plant}} na parcela {{slot}}.",
+    "watered_one": "{{count}} parcela regada, {{ready}} ficou pronta a colher.",
+    "watered_other": "{{count}} parcelas regadas, {{ready}} ficaram prontas a colher.",
+    "harvested": "Plantas guardadas: {{stored}}. Plantas compostadas por falta de espaço: {{composted}}.",
+    "composted_one": "{{count}} planta compostada.",
+    "composted_other": "{{count}} plantas compostadas.",
+    "notEnoughPlants": "Já não há plantas suficientes na reserva para esta compostagem.",
+    "noAccess": {
+      "noHome": "Não possui nenhuma casa.",
+      "noGarden": "A sua casa ainda não tem jardim.",
+      "noTalisman": "Regresse a casa ou obtenha o Coração Silvestre para consultar o seu jardim."
+    },
+    "errors": {
+      "notAtHome": "Esta ação exige que esteja em casa.",
+      "invalidAction": "Esta ação já não está disponível.",
+      "noReadyPlants": "Nenhuma planta está pronta a colher.",
+      "noSeed": "Não transporta nenhuma semente para plantar.",
+      "noEmptyPlot": "Não há nenhuma parcela livre disponível.",
+      "seedAlreadyPlanted": "Esta planta já está a crescer no seu jardim.",
+      "wateringOnCooldown": "A próxima rega ainda não está disponível.",
+      "noPlantsToWater": "Nenhuma planta precisa de ser regada."
+    }
+  },
+  "cooking": {
+    "level": "Nível de cozinha",
+    "grade": "Grau",
+    "furnace": "Fogão",
+    "lit": "Aceso",
+    "unlit": "Apagado",
+    "ignite": "Acender o fogão",
+    "revive": "Reavivar o fogão",
+    "craft": "Preparar",
+    "pin": "Afixar",
+    "unpin": "Desafixar",
+    "pinned": "Receita afixada",
+    "recipeLevelShort": "Nív. {{level}}",
+    "locks": {
+      "unlit": "O fogão está apagado: acenda-o para cozinhar.",
+      "missingIngredients": "Faltam ingredientes para esta receita.",
+      "timePotionsExhausted": "O tempo já foi bastante maltratado esta semana: não há mais poções do tempo até à próxima semana."
+    },
+    "secretRecipe": "Receita misteriosa",
+    "emptySlot": "Espaço {{slot}} vazio.",
+    "ingredientQuantity": "{{owned}} / {{required}}",
+    "notReady": "As condições desta receita não estão reunidas.",
+    "noWood": "Não tem lenha para alimentar o fogão.",
+    "unavailable": "Esta ação de cozinha já não está disponível.",
+    "confirmCraft": "Preparar {{recipe}}? Os ingredientes são consumidos mesmo em caso de fracasso.",
+    "confirmRevive": "Alimentar o fogão com lenha para renovar as receitas disponíveis?",
+    "rareWood": "Usar uma madeira rara",
+    "confirmWood": "Consumir um material {{material}} de raridade {{rarity}}?",
+    "woodConsumed": "Lenha consumida: {{material}}.",
+    "woodSaved": "A lenha {{material}} foi poupada.",
+    "success": "Preparação bem-sucedida",
+    "failed": "Preparação falhada",
+    "potion": "Poção obtida",
+    "consolation": "Poção de consolação",
+    "foodStored": "{{stored}} na reserva de {{quantity}} preparados",
+    "petFed": "A sua mascote aproveitou o excedente de comida.",
+    "savedMaterial": "Material poupado: {{material}}.",
+    "bonusOutput": "Obteve uma produção bónus.",
+    "xpGained": "Experiência de cozinha ganha",
+    "levelUp": "Cozinha nível {{level}} · {{grade}}",
+    "discovered": "Receita descoberta: {{recipe}} · nível {{level}}",
+    "badge": "Distintivo obtido: {{badge}}",
+    "timePotionsLeft_one": "Manipular o tempo esgota: ainda pode preparar {{count}} poção do tempo esta semana.",
+    "timePotionsLeft_other": "Manipular o tempo esgota: ainda pode preparar {{count}} poções do tempo esta semana.",
+    "specialties": {
+      "title": "As suas especialidades",
+      "none_one": "O seu domínio do fogão permite-lhe ter {{count}} especialidade: o fogão irá propô-la sempre que for aceso, no espaço {{station}}, além das receitas habituais. Acenda-o para a escolher entre as receitas propostas.",
+      "none_other": "O seu domínio do fogão permite-lhe ter até {{count}} especialidades: o fogão irá propor uma sempre que for aceso, no espaço {{station}}, além das receitas habituais. Acenda-o para as escolher entre as receitas propostas.",
+      "noneLit_one": "O seu domínio do fogão permite-lhe ter {{count}} especialidade: escolha-a entre as receitas que o fogão lhe propõe e, depois, ele irá oferecê-la sempre que for aceso, no espaço {{station}}, além das receitas habituais.",
+      "noneLit_other": "O seu domínio do fogão permite-lhe ter até {{count}} especialidades: escolha-as entre as receitas que o fogão lhe propõe e, depois, ele irá oferecer uma sempre que for aceso, no espaço {{station}}, além das receitas habituais.",
+      "ready": "Todos os ingredientes estão reunidos",
+      "nextUnlock": "Será desbloqueada uma especialidade adicional no nível {{level}} de cozinha.",
+      "rotation": "Especialidade {{current}}/{{total}}: reavive o fogão para passar à seguinte.",
+      "add": "Tornar especialidade",
+      "remove": "Retirar das especialidades",
+      "full_one": "A sua especialidade já está escolhida: retire-a para dar lugar a esta.",
+      "full_other": "As suas {{count}} especialidades já estão escolhidas: retire uma para dar lugar a esta.",
+      "added": "{{recipe}} junta-se às suas especialidades: o fogão irá propô-la no espaço {{station}}.",
+      "removed": "{{recipe}} já não faz parte das suas especialidades."
+    },
+    "errors": {
+      "craftUnavailable": "A receita ou os seus ingredientes mudaram. A lista foi atualizada.",
+      "inventoryFull": "O seu inventário não tem espaço para esta preparação.",
+      "guildRequired": "Esta receita exige uma guilda.",
+      "guildStorageFull": "A reserva de comida da sua guilda está cheia.",
+      "timePotionWeeklyLimit": "Todas as poções do tempo permitidas esta semana já foram preparadas.",
+      "specialtyLimitReached": "Já domina tantas especialidades quantas o seu nível de cozinha permite ({{max}}). Retire uma antes de escolher outra.",
+      "specialtyUnavailable": "Esta receita já não pode tornar-se uma especialidade no estado atual do fogão. As propostas foram atualizadas."
+    },
+    "firstDose": "É-lhe oferecida uma primeira dose do remédio. Se a sua mochila estiver cheia, ela espera por si no inventário."
+  },
+  "homeChest": {
+    "title": "Baú da casa",
+    "views": {
+      "equipment": "Equipamento",
+      "plants": "Plantas"
+    },
+    "chest": "No baú",
+    "inventory": "No inventário",
+    "slot": "Espaço {{slot}}",
+    "emptyChest": "O baú não contém nenhum equipamento.",
+    "emptyInventory": "Nenhum equipamento para guardar.",
+    "noStoredPlants": "Nenhuma planta no baú.",
+    "locks": {
+      "chestFull": "O baú está cheio para esta categoria: troque antes com um objeto abaixo.",
+      "inventoryFull": "O seu inventário está cheio para esta categoria: troque antes com um objeto abaixo."
+    },
+    "plantCapacity_one": "Capacidade por planta: {{count}}",
+    "plantCapacity_other": "Capacidade por planta: {{count}}",
+    "swapWith": "Trocar com",
+    "unavailable": "Não dispõe de nenhum baú acessível.",
+    "actions": {
+      "deposit": "Guardar",
+      "withdraw": "Retirar",
+      "swap": "Trocar",
+      "plantDeposit": "Guardar uma planta",
+      "plantWithdraw": "Retirar uma planta"
+    },
+    "done": {
+      "deposit": "Equipamento guardado no baú.",
+      "withdraw": "Equipamento retirado do baú.",
+      "swap": "Equipamentos trocados.",
+      "plantDeposit": "Planta guardada no baú.",
+      "plantWithdraw": "Planta retirada do baú."
+    },
+    "errors": {
+      "invalid": "Esta transferência já não está disponível. Atualize o baú e tente novamente.",
+      "chestFull": "O baú está cheio nesta categoria.",
+      "inventoryFull": "O seu inventário está cheio nesta categoria.",
+      "storageFull": "O armazenamento desta planta está cheio.",
+      "noEmptySlot": "Não tem nenhum espaço livre para esta planta.",
+      "notFound": "Esta planta já não está disponível."
+    }
+  },
+  "common": {
+    "loading": "A carregar",
+    "error": "Não foi possível obter as informações",
+    "retry": "Tentar novamente",
+    "back": "Voltar",
+    "continue": "Continuar",
+    "yes": "Sim",
+    "no": "Não",
+    "connectionError": "Não foi possível contactar o servidor. Verifique a sua ligação e tente novamente.",
+    "reconnect": "Voltar a ligar",
+    "logout": "Terminar sessão",
+    "reconnecting": "Offline · a restabelecer a ligação",
+    "waitingForConnection": "Ligação interrompida. A aguardar o servidor.",
+    "toCollect": "{{count}} por recolher"
+  },
+  "inputIssues": {
+    "forbiddenCharacter": "O carácter {{character}} não é permitido.",
+    "doublePunctuation": "Não pode haver dois sinais de pontuação seguidos.",
+    "digitsOnly": "É necessária pelo menos uma letra.",
+    "doubleSpace": "Não pode haver dois espaços seguidos.",
+    "tripleAccent": "Não pode haver três letras acentuadas seguidas.",
+    "tooLong": "Máximo de {{max}} caracteres.",
+    "tooShort": "Mínimo de {{min}} caracteres.",
+    "notWholeNumber": "É necessário um número inteiro.",
+    "belowMin": "O valor mínimo é {{min}}.",
+    "aboveMax": "O valor máximo é {{max}}."
+  },
+  "boot": {
+    "updating": "A preparar o reino…",
+    "error": "Não foi possível carregar as traduções. Verifique a sua ligação e tente novamente.",
+    "retry": "Tentar novamente",
+    "appOutdated": "Está disponível uma nova versão da aplicação. Atualize-a na sua loja de aplicações para continuar a aventura.",
+    "serverOutdated": "O reino está a ser atualizado. Tente novamente dentro de instantes."
+  },
+  "crash": {
+    "eyebrow": "Incidente",
+    "title": "A aplicação foi interrompida",
+    "description": "Um erro inesperado interrompeu o ecrã atual. A aventura, essa, está guardada no servidor: ao reiniciar a aplicação, retoma-a onde ficou.",
+    "restart": "Reiniciar a aplicação",
+    "report": "Relatório de erro",
+    "share": "Partilhar o relatório",
+    "reportText": "Crownicles {{version}} · {{platform}} · {{date}}\n\n{{message}}\n\n{{stack}}\n{{componentStack}}"
+  },
+  "auth": {
+    "caption": "Boas-vindas",
+    "title": "Crownicles",
+    "welcome": "O reino espera por si.",
+    "alreadyHaveAccount": "Já tenho uma conta",
+    "loginTitle": "Iniciar sessão",
+    "chooseAccount": "Retome a sua aventura com a sua conta.",
+    "withDiscord": "Continuar com o Discord",
+    "withAccount": "Iniciar sessão por e-mail",
+    "createAccount": "Começar a aventura",
+    "connecting": "A iniciar sessão",
+    "collision": {
+      "caption": "Escolha da conta",
+      "title": "Duas contas, um só endereço",
+      "intro": {
+        "discord": "Iniciou sessão com o Discord, mas também foi criada uma conta Crownicles com o endereço de e-mail da sua conta Discord. Um endereço só pode pertencer a uma única conta.",
+        "email": "Iniciou sessão com o seu endereço de e-mail, mas este é também o da sua conta Discord, que já tem a sua própria conta Crownicles. Um endereço só pode pertencer a uma única conta."
+      },
+      "choose": "Que conta quer manter?",
+      "deletion": "A conta que não mantiver será eliminada: deixará de poder iniciar sessão nela e o seu progresso não será transferido.",
+      "accounts": {
+        "discord": "Conta Discord",
+        "email": "Conta de e-mail"
+      },
+      "current": "Sessão iniciada",
+      "fields": {
+        "level": "Nível",
+        "class": "Classe",
+        "score": "Pontuação",
+        "createdAt": "Criada em"
+      },
+      "noAdventure": "Nenhum progresso encontrado nesta conta.",
+      "progressionUnavailable": "O progresso desta conta não está disponível de momento.",
+      "keep": "Manter esta conta",
+      "proveEmail": "É preciso iniciar sessão na conta de e-mail para confirmar",
+      "proveDiscord": "É preciso iniciar sessão no Discord para continuar com esta conta",
+      "pending": "Verificação e resolução em curso…",
+      "keepBoth": {
+        "title": "Manter as duas contas",
+        "explanation": "Inicie sessão na conta de e-mail e substitua o seu endereço por outro. Cada conta terá então o seu e ambas serão mantidas.",
+        "action": "Mudar o endereço da conta de e-mail",
+        "awaitingLink": "Foi enviada uma ligação de confirmação para o novo endereço. Abra-a e volte aqui para continuar a aventura.",
+        "failed": "Não foi possível mudar o endereço. Tente novamente dentro de momentos."
+      },
+      "resumeTitle": "Concluir a escolha da conta",
+      "resumeNote": "A sua escolha já está registada. Só falta concluí-la para entrar no reino.",
+      "resume": "Concluir a escolha",
+      "errors": {
+        "unauthorized": "Inicie sessão na conta pedida para confirmar que as duas contas lhe pertencem.",
+        "unverifiedEmail": "O endereço tem de ser verificado antes de resolver este conflito.",
+        "accountChanged": "Entretanto, as contas mudaram. Escolha novamente a conta a manter.",
+        "conflict": "Outra associação impede esta resolução. Se já confirmou a sua escolha, pode retomá-la; caso contrário, contacte o suporte.",
+        "unavailable": "Não foi possível concluir a resolução. Tente novamente; nenhuma outra identidade será escolhida automaticamente."
+      }
+    },
+    "sessionExpired": "A sua sessão expirou. Inicie sessão novamente para retomar a sua aventura.",
+    "loginFailed": "Não é possível continuar",
+    "failures": {
+      "denied": "A autorização foi recusada. Aceite partilhar a sua identidade para entrar no reino.",
+      "unreachable": "O reino está inacessível. Verifique a sua ligação e tente novamente.",
+      "invalidToken": "A resposta recebida é inutilizável. Tente novamente dentro de momentos.",
+      "unknown": "Não foi possível iniciar sessão. Tente novamente dentro de momentos."
+    }
+  },
+  "requirements": {
+    "guildRole": "Esta ação exige o cargo de {{role}} na guilda.",
+    "guild": "Tem de pertencer a uma guilda para realizar esta ação.",
+    "oracle": "Tem primeiro de encontrar o Oráculo durante as suas viagens.",
+    "level": "Esta ação está disponível a partir do nível {{level}}.",
+    "location": "Esta ação não está disponível na sua posição atual.",
+    "effect": "{{effect}} Tempo restante: {{duration}}.",
+    "exits": "Pode sair mais cedo a partir da sua aventura."
+  },
+  "inventory": {
+    "views": {
+      "equipped": "Equipamento",
+      "reserve": "Reserva",
+      "materials": "Materiais",
+      "plants": "Plantas"
+    },
+    "actions": {
+      "equip": "Equipar",
+      "deposit": "Guardar",
+      "drink": "Beber",
+      "daily": "Bónus diário",
+      "sell": "Vender",
+      "discard": "Deitar fora",
+      "confirm": "Confirmar"
+    },
+    "stat": "{{emoji}} {{value}}",
+    "level": "Nível {{level}}",
+    "usages": "{{usages}}/{{max}} utilizações",
+    "noMaterials": "Não transporta nenhum material.",
+    "noPlants": "Não transporta nenhuma planta nem semente.",
+    "noSeed": "Não transporta nenhuma semente.",
+    "noCarriedPlants": "Não transporta nenhuma planta.",
+    "seed": "Semente",
+    "plantSlot": "Espaço {{slot}}",
+    "owned": "Obtido",
+    "absent": "Em falta",
+    "artifacts": {
+      "title": "Artefactos",
+      "expedition": "Talismã de ancoragem",
+      "clone": "Talismã de clonagem",
+      "harvest": "Coração Silvestre",
+      "veil": "$t(models:talisman.veil)"
+    },
+    "remedyPocket": "Bolso para remédios",
+    "emptyRemedyPocket": "Nenhum remédio no bolso",
+    "pendingDoses_one": "{{count}} dose oferecida espera por si: liberte um espaço e depois beba uma poção para a recolher.",
+    "pendingDoses_other": "{{count}} doses oferecidas esperam por si: liberte um espaço e depois beba uma poção para as recolher."
+  },
+  "inventoryActions": {
+    "foundDetails": "{{item}}: {{details}}",
+    "gain": "+{{amount}}",
+    "noPotion": "Não possui nenhuma poção utilizável fora de combate.",
+    "drinkTitle": "Beber uma poção",
+    "drunk": "Poção consumida",
+    "found": "Novo objeto no inventário",
+    "uselessRemedyTitle": "Remédio conservado",
+    "uselessRemedy": "Nenhum dos seus remédios trata o seu estado atual.",
+    "doses_one": "{{count}} dose",
+    "doses_other": "{{count}} doses",
+    "remedyTaken": "Toma um remédio",
+    "relief": "{{affection}}: duração reduzida em {{time}}.",
+    "reliefEnded": "{{affection}}: cura com {{time}} de avanço.",
+    "blessingBonus": "Dos quais {{bonus}} graças a uma bênção."
+  },
+  "dailyBonus": {
+    "title": "Bónus diário",
+    "claim": "Ativar o bónus diário",
+    "received": "Bónus diário ativado",
+    "noObject": "Não possui nenhum objeto com efeito diário.",
+    "cooldown": "Bónus já utilizado",
+    "availableIn": "O próximo bónus estará disponível dentro de {{time}}.",
+    "locked": "Bónus diário já utilizado: disponível novamente dentro de {{time}}."
+  },
+  "sale": {
+    "eyebrow": "Inventário · reserva",
+    "title": "Vender um equipamento",
+    "noItems": "A sua reserva não contém nenhum objeto para vender ou deitar fora.",
+    "itemSlot": "{{category}} · reserva {{slot}}",
+    "discard": "Deitar fora",
+    "confirmSell": "Vender este objeto?",
+    "confirmDiscard": "Deitar fora este objeto?"
+  },
+  "equipment": {
+    "eyebrow": "Inventário",
+    "title": "Gestão do equipamento",
+    "equipped": "Equipado",
+    "worn": "Equipamento em uso",
+    "reserve": "Reserva",
+    "slot": "Reserva {{slot}}",
+    "stats": {
+      "attack": "Ataque",
+      "defense": "Defesa",
+      "speed": "Velocidade"
+    },
+    "noEquippedItem": "Nenhum objeto equipado nesta categoria.",
+    "emptyReserve": "Nenhum objeto na reserva.",
+    "capacity": "Reserva: {{count}} / {{max}}",
+    "close": "Concluir",
+    "confirm": {
+      "equip": "Equipar este objeto?",
+      "deposit": "Guardar este objeto?"
+    },
+    "errors": {
+      "invalid": "Este objeto já não está disponível. Feche este menu e tente novamente.",
+      "noItem": "Nenhum objeto para guardar.",
+      "reserveFull": "A reserva está cheia."
+    }
+  },
+  "settings": {
+    "theme": {
+      "label": "Tema",
+      "system": "Sistema",
+      "light": "Dia",
+      "dark": "Noite"
+    },
+    "travelAdvices": {
+      "label": "Conselhos de viagem",
+      "hint": "A partir do nível 5, surgem dicas sobre o jogo na página Aventura."
+    },
+    "haptics": {
+      "label": "Vibrações",
+      "hint": "Com o som, o aparelho só vibra se o volume não estiver a zero.",
+      "always": "Sempre",
+      "withSound": "Com o som",
+      "never": "Nunca"
+    },
+    "developerMode": "Modo de programador",
+    "testCommands": {
+      "title": "Comandos de teste",
+      "hint": "Os mesmos comandos que /test no Discord. É possível encadear vários comandos com &&.",
+      "command": "Comando e argumentos",
+      "run": "Executar",
+      "results": "Resultados",
+      "clear": "Limpar",
+      "disabled": "Este servidor não está em modo de teste: os comandos de teste estão desativados."
+    },
+    "appVersion": "Versão da aplicação",
+    "appVersionValue": "{{version}} ({{build}})",
+    "lastCrash": {
+      "title": "Última falha",
+      "subtitle": "Em {{date}}. Toque para partilhar o relatório de erro."
+    },
+    "coreVersion": "Versão do motor",
+    "legal": {
+      "privacy": "Política de privacidade",
+      "terms": "Condições de utilização",
+      "openFailed": "Não foi possível abrir o documento. Tente novamente selecionando a ligação."
+    },
+    "ping": "Ping",
+    "pingValue": "{{value}} ms",
+    "logoutHint": "Voltar ao ecrã de início de sessão, para retomar esta conta ou usar outra.",
+    "leavingAccount": "A terminar a sessão atual…",
+    "changeAccountFailed": "Não foi possível terminar a sessão. Tente novamente dentro de momentos.",
+    "email": {
+      "entry": "Endereço de e-mail",
+      "awaitingLink": "Há uma ligação de confirmação à espera no novo endereço: a mudança terá efeito assim que for aberta.",
+      "failed": "Não foi possível abrir a mudança de endereço. Tente novamente dentro de momentos."
+    },
+    "password": {
+      "entry": "Palavra-passe",
+      "hint": "Opcional: para iniciar sessão sem esperar por uma ligação por e-mail",
+      "saved": "Palavra-passe guardada: pode usá-la já no próximo início de sessão.",
+      "failed": "Não foi possível abrir a escolha da palavra-passe. Tente novamente dentro de momentos."
+    },
+    "title": "Definições",
+    "eyebrow": "Aplicação",
+    "sections": {
+      "game": "Jogo",
+      "display": "Visualização",
+      "notifications": "Notificações",
+      "account": "Conta",
+      "about": "Acerca"
+    },
+    "gameServices": {
+      "providers": {
+        "gameCenter": "Game Center",
+        "playGames": "Google Play Games"
+      },
+      "connect": "Ligar a {{provider}}",
+      "profile": "Perfil",
+      "record": "Recorde topweek",
+      "achievements": "Conquistas",
+      "leaderboard": "Classificação dos recordes topweek",
+      "pending": "A sincronizar...",
+      "localTest": "Perfil de teste local",
+      "resetLocal": "Apagar o registo local de teste",
+      "failed": "A sincronização falhou. As suas conquistas e o seu recorde continuam guardados neste aparelho.",
+      "retry": "Tentar sincronizar novamente",
+      "unavailable": {
+        "notConfigured": "Os serviços de jogo ainda não estão configurados para esta versão.",
+        "nativeUnavailable": "Os serviços de jogo não estão disponíveis nesta versão da aplicação."
+      }
+    },
+    "logoutConfirm": {
+      "title": "Terminar sessão?",
+      "subtitle": "O seu progresso fica guardado: bastará iniciar sessão novamente para retomar a aventura."
+    },
+    "notifications": {
+      "label": "Notificações",
+      "entry": "Aquilo de que recebe aviso",
+      "independent": "Estas definições dizem respeito apenas à aplicação: as do Discord não são alteradas.",
+      "summary": {
+        "count": "{{enabled}} de {{total}} ativadas",
+        "off": "Bloqueadas pelo telemóvel"
+      },
+      "permission": {
+        "off": "O seu telemóvel não autoriza a aplicação a enviar-lhe notificações: não receberá nenhum aviso enquanto ela estiver fechada.",
+        "allow": "Autorizar as notificações",
+        "openSettings": "Abrir as definições do telemóvel"
+      },
+      "groups": {
+        "adventure": "Aventura",
+        "arena": "Arena",
+        "pet": "Mascote e jardim",
+        "guild": "Guilda"
+      },
+      "types": {
+        "report": "Chegada ao destino",
+        "dailyBonus": "Bónus diário",
+        "energy": "Energia no máximo",
+        "guildDaily": "Bónus da guilda",
+        "guildKick": "Expulsão da guilda",
+        "guildStatusChange": "Cargo na guilda",
+        "playerFreedFromJail": "Libertação da prisão",
+        "fightChallenge": "Ataque",
+        "petExpedition": "Regresso de expedição",
+        "gardenPlantReady": "Planta pronta",
+        "gardenAllPlantsReady": "Jardim todo pronto",
+        "royalLetter": "Carta do rei",
+        "alterationsEnded": "Recuperação"
+      },
+      "captions": {
+        "report": "Quando a sua viagem o leva ao destino",
+        "dailyBonus": "Quando pode voltar a recolhê-lo",
+        "energy": "Quando a sua energia volta a estar cheia",
+        "guildDaily": "Quando um membro recolhe o bónus da guilda",
+        "guildKick": "Quando é expulso da sua guilda",
+        "guildStatusChange": "Promoção, despromoção ou novo líder",
+        "playerFreedFromJail": "Quando um jogador o liberta da prisão",
+        "fightChallenge": "Quando um jogador o ataca na arena",
+        "petExpedition": "Quando a sua mascote regressa de uma expedição",
+        "gardenPlantReady": "Quando uma planta do seu jardim pode ser colhida",
+        "gardenAllPlantsReady": "Quando todas as suas plantas podem ser colhidas",
+        "royalLetter": "Quando o rei lhe escreve",
+        "alterationsEnded": "No fim de um efeito de estado, ou quando recupera de um nocaute"
+      }
+    },
+    "deleteAccount": {
+      "entry": "Eliminar a minha conta",
+      "title": "Eliminar a minha conta",
+      "warning": "Esta ação é definitiva e não pode ser anulada.",
+      "removed": "A sua conta e os seus dados de acesso são eliminados. Não poderá voltar a iniciar sessão, nem na aplicação, nem no Discord.",
+      "kept": "A sua personagem continua visível nas classificações com um nome anónimo. Os nomes que escolheu para as suas mascotes e para a sua guilda são conservados.",
+      "requestStep": "Etapa 1: pedir a eliminação",
+      "requestExplanation": "O seu pedido é transmitido à equipa, que verifica se foi mesmo feito por si. De seguida, é-lhe enviado um código de confirmação para o endereço associado à sua conta.",
+      "ask": "Pedir a eliminação",
+      "requested": "O seu pedido foi transmitido à equipa. Após verificação manual, ser-lhe-á enviado um código de confirmação por correio eletrónico.",
+      "sessionExpired": "A sua sessão expirou. Inicie sessão novamente antes de voltar a tentar.",
+      "unavailable": "O serviço de eliminação está indisponível de momento. Tente novamente mais tarde.",
+      "deleted": "A sua conta foi eliminada. A sessão está a ser terminada.",
+      "cleanupError": "A sua conta foi eliminada, mas não foi possível terminar a sessão neste aparelho. Tente novamente terminar a sessão.",
+      "finishLogout": "Concluir o fim de sessão",
+      "confirmStep": "Etapa 2: confirmar com o código",
+      "confirmExplanation": "Depois de receber o código, introduza-o abaixo para apagar definitivamente a sua conta.",
+      "codeLabel": "Código de confirmação",
+      "confirm": "Eliminar definitivamente a minha conta",
+      "codeError": "Este código não é válido. Verifique-o ou peça um novo."
+    }
+  },
+  "vitals": {
+    "health": "Vida",
+    "energy": "Energia",
+    "points": "Pontos"
+  },
+  "collector": {
+    "accept": "Confirmar",
+    "refuse": "Cancelar",
+    "unknownChoice": "Opção indisponível nesta versão",
+    "pending": "Há uma ação pendente",
+    "answering": "A enviar a sua escolha…",
+    "yourAction": "A sua ação",
+    "replyBefore": "Responder antes de {{time}}",
+    "timeLeft": "Tempo para responder: {{seconds}} s",
+    "expired": "O tempo esgotou-se",
+    "skipCountdown": "{emote:messages.notReplied} Não reagir e saltar a contagem",
+    "titles": {
+      "drink": "Que poção beber?",
+      "bigEvent": "Evento em curso",
+      "altar": "O altar das bênçãos",
+      "badPet": "Uma mascote furiosa",
+      "cart": "Uma carroça na estrada",
+      "fightPet": "Um animal selvagem",
+      "gardener": "O jardineiro",
+      "gobletsGame": "O jogo dos copos",
+      "interactOtherPlayers": "Outro aventureiro",
+      "limoges": "O contador de histórias de Limoges",
+      "lottery": "A lotaria",
+      "petFood": "Um achado para a mascote",
+      "shopSmallEvent": "Um vendedor ambulante",
+      "epicShopSmallEvent": "Aldéric, o antiquário",
+      "recipeShopSmallEvent": "Uma receita a descobrir",
+      "witch": "A bruxa",
+      "itemChoice": "Escolher no inventário",
+      "itemAccept": "Gerir o objeto recebido",
+      "destination": "Aonde deseja ir?",
+      "city": "Cidade",
+      "unknown": "Há uma ação pendente",
+      "arenaVeteranDuel": "O duelo de Sorren"
+    },
+    "descriptions": {
+      "unknownItem": "este objeto",
+      "destination": "Escolha a próxima etapa da sua aventura.",
+      "destinationBiomes": "Escolha a próxima etapa da sua aventura. Os terrenos indicados são os que a sua mascote poderá explorar lá em expedição.",
+      "unknownDuration": "duração desconhecida"
+    },
+    "shop": {
+      "refuse": "Seguir caminho",
+      "fields": {
+        "price": "Preço"
+      }
+    },
+    "item": {
+      "keep": "Ficar com {{item}}",
+      "keepAll": "Manter os meus objetos atuais",
+      "sold": "e vender {{item}}",
+      "thrown": "e deitar fora {{item}}",
+      "current": "O seu objeto atual",
+      "whichToKeep": "Que objeto manter?",
+      "chooseToSell": "Que objeto vender para ficar com {{item}}?",
+      "comparedTo": "{{found}} em comparação com {{item}}"
+    },
+    "choices": {
+      "altarContribute": "Oferecer {{amount}} {emote:unitValues.money}",
+      "drinkPotion": "Beber a poção encontrada",
+      "lotteryEasy": "Pequena recompensa",
+      "lotteryMedium": "Recompensa média",
+      "lotteryHard": "Grande recompensa",
+      "destination": "{{destination}} ({{duration}})",
+      "destinationBiomes": "{{destination}} ({{duration}}) · {{biomes}}",
+      "stayInCity": "Ficar na cidade"
+    },
+    "pveIsland": {
+      "title": "Rumo à ilha misteriosa",
+      "embark": "Embarcar",
+      "continueJourney": "Continuar a minha viagem"
+    },
+    "cart": {
+      "accept": "Subir para a carroça",
+      "refuse": "Continuar a pé"
+    },
+    "arenaVeteranDuel": {
+      "refuse": "Adiar o duelo"
+    }
+  },
+  "tabs": {
+    "arena": "Arena",
+    "guild": "Guilda",
+    "adventure": "Aventura",
+    "profile": "Perfil",
+    "pet": "Mascote"
+  },
+  "commandMentions": {
+    "badges": "o separador $t(app:tabs.profile), secção $t(app:profile.titles.badges)",
+    "blessing": "o separador $t(app:tabs.profile), secção $t(app:profile.titles.blessing)",
+    "classes": "o separador $t(app:tabs.arena), secção $t(app:arena.pages.classes)",
+    "classesinfo": "o separador $t(app:tabs.arena), secção $t(app:arena.pages.classes)",
+    "fight": "o separador $t(app:tabs.arena)",
+    "fighthistory": "o separador $t(app:tabs.arena), secção $t(app:arena.pages.history)",
+    "garden": "o jardim da sua casa",
+    "guild": "o separador $t(app:tabs.guild)",
+    "guildcreate": "o separador $t(app:tabs.guild)",
+    "guilddailybonus": "o separador $t(app:tabs.guild)",
+    "guildelder": "o separador $t(app:tabs.guild)",
+    "guildelderremove": "o separador $t(app:tabs.guild)",
+    "guildinvite": "o separador $t(app:tabs.guild)",
+    "guildjoin": "o separador $t(app:tabs.guild), secção $t(app:guild.pages.join)",
+    "guildkick": "o separador $t(app:tabs.guild)",
+    "guildleave": "o separador $t(app:tabs.guild), secção $t(app:guild.pages.leave)",
+    "guildrecruitment": "o separador $t(app:tabs.guild)",
+    "help": "o separador $t(app:tabs.profile), secção $t(app:profile.titles.guide)",
+    "inventory": "o separador $t(app:tabs.profile), secção $t(app:profile.titles.inventory)",
+    "joinboat": "o separador $t(app:tabs.guild)",
+    "leaguebonus": "o separador $t(app:tabs.arena), secção $t(app:arena.pages.leagues)",
+    "map": "o separador $t(app:tabs.adventure), secção $t(app:map.title)",
+    "missions": "o separador $t(app:tabs.adventure), secção $t(app:profile.titles.missions)",
+    "pet": "o separador $t(app:tabs.pet)",
+    "pettransfer": "o separador $t(app:tabs.guild), secção $t(app:guild.pages.shelter)",
+    "report": "o separador $t(app:tabs.adventure)",
+    "respawn": "o botão $t(app:death.seeTerms)",
+    "top glory": "o separador $t(app:tabs.arena), secção $t(app:arena.pages.rankings)",
+    "drink": "o separador $t(app:tabs.profile), secção $t(app:profile.titles.inventory)",
+    "defense": "o separador $t(app:tabs.arena), secção $t(app:arena.pages.classes)"
+  },
+  "adventure": {
+    "continueReport": "Continuar a aventura",
+    "pveFight": {
+      "title": "Combate contra o chefe",
+      "start": "Começar o combate",
+      "wait": "Esperar um pouco",
+      "stats": {
+        "energy": "Energia",
+        "attack": "Ataque",
+        "defense": "Defesa",
+        "speed": "Velocidade"
+      }
+    },
+    "eyebrow": "A sua aventura",
+    "cityTitle": "Chegada à cidade",
+    "citySubtitle": "Posição atual: {{location}}",
+    "travel": {
+      "eyebrow": "Relatório · em viagem",
+      "title": "Tudo corre bem na sua aventura",
+      "titleWithLastEvent": "Tudo corre bem desde a sua última aventura {{smallEvent}}",
+      "heading": "A caminho de {{destination}}",
+      "arrivedEyebrow": "Relatório · chegada",
+      "arrivedTitle": "Chegou ao seu destino",
+      "arrivedSubtitle": "{{destination}} está à vista: continue a aventura para descobrir o que lá o espera."
+    },
+    "alteration": {
+      "eyebrow": "Relatório · efeito",
+      "title": "Efeito de estado",
+      "description": "Este efeito ainda o afeta durante {{time}}.",
+      "fields": {
+        "timeRemaining": "Tempo restante"
+      }
+    },
+    "smallEvent": {
+      "eyebrow": "Relatório · mini-evento",
+      "continue": "Continuar"
+    },
+    "event": {
+      "eyebrow": "A sua aventura",
+      "continue": "Prosseguir a aventura",
+      "fields": {
+        "points": "Pontos",
+        "money": "Dinheiro",
+        "health": "Vida",
+        "energy": "Energia",
+        "gems": "Gemas",
+        "tokens": "Fichas",
+        "experience": "Experiência",
+        "timeLost": "Tempo perdido",
+        "blessingBonus": "Bênção",
+        "petLove": "Laço com a mascote",
+        "petLoveUp": "reforçado",
+        "petLoveDown": "fragilizado",
+        "karma": "Karma",
+        "karmaUp": "melhorado",
+        "karmaDown": "piorado"
+      }
+    },
+    "destination": {
+      "eyebrow": "Relatório · destino"
+    },
+    "lottery": {
+      "rewards": {
+        "money": "Dinheiro ganho",
+        "xp": "Experiência ganha",
+        "points": "Pontos ganhos",
+        "guildXp": "Experiência de guilda ganha"
+      },
+      "fields": {
+        "moneyLost": "Dinheiro perdido"
+      }
+    },
+    "witch": {
+      "fields": {
+        "effect": "Efeito",
+        "recipe": "Receita descoberta"
+      }
+    },
+    "choiceResults": {
+      "fields": {
+        "pool": "Cofre do altar",
+        "contribution": "Oferenda",
+        "gems": "Gemas recebidas",
+        "blessing": "Bênção desencadeada",
+        "bonusItem": "Objeto bónus obtido",
+        "badge": "Distintivo do Oráculo obtido",
+        "plant": "Planta",
+        "material": "Material",
+        "cost": "Preço pago",
+        "health": "Vida perdida",
+        "money": "Dinheiro perdido",
+        "affection": "Afeção",
+        "recipe": "Receita aprendida"
+      }
+    },
+    "automaticResults": {
+      "description": "Este evento alterou o rumo da sua aventura.",
+      "fields": {
+        "timeGained": "Tempo ganho"
+      }
+    },
+    "tokens": {
+      "continue": "Continuar",
+      "away": {
+        "eyebrow": "Vendedor de fichas",
+        "title": "Arrebatou-lhe o stock todo!",
+        "description": "O vendedor não tem mais nada para lhe ceder por agora. Parte para voltar a encher os alforges, de sorriso nos lábios: os vossos caminhos voltarão a cruzar-se em breve.",
+        "meanwhile": "Entretanto",
+        "dailyGift": "São-lhe oferecidas novas fichas todos os dias.",
+        "expeditions": "As expedições da sua mascote também rendem algumas.",
+        "continue": "Voltar à estrada"
+      },
+      "fields": {
+        "costMoney": "Custo total",
+        "remainingMoney": "Dinheiro restante",
+        "received": "Fichas recebidas"
+      },
+      "use": {
+        "title": "Chegar à próxima paragem?",
+        "description_one": "Chegará de imediato à próxima paragem por {{count}} ficha.",
+        "description_other": "Chegará de imediato à próxima paragem por {{count}} fichas.",
+        "confirm": "Avançar",
+        "cancel": "Cancelar"
+      },
+      "merchant": {
+        "eyebrow": "Relatório · vendedor de fichas",
+        "title": "{emote:unitValues.token} O vendedor de fichas",
+        "description": "As fichas permitem avançar até à próxima paragem. O vendedor propõe-lhe os lotes atualmente acessíveis.",
+        "buyOne": "Comprar {{amount}} ficha — {{price}} {emote:unitValues.money}",
+        "buyMany": "Comprar {{amount}} fichas — {{price}} {emote:unitValues.money}",
+        "confirm": "Confirmar a compra"
+      }
+    },
+    "fields": {
+      "timeRemaining": "Tempo restante",
+      "nextStop": "Próxima paragem",
+      "points": "Pontos recolhidos"
+    },
+    "duration": {
+      "hoursMinutes": "{{hours}} h {{minutes}}",
+      "hours": "{{count}} h",
+      "daysHours": "{{days}} d {{hours}} h",
+      "days_one": "{{count}} dia",
+      "days_other": "{{count}} dias",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minutos",
+      "seconds_one": "{{count}} segundo",
+      "seconds_other": "{{count}} segundos"
+    },
+    "now": "Agora",
+    "quick": {
+      "advanceWithCost_one": "Avançar · {{count}} ficha",
+      "advanceWithCost_other": "Avançar · {{count}} fichas",
+      "getTokens": "Obter fichas"
+    },
+    "onTheRoad": "Progresso na estrada",
+    "unknownLocation": "Local desconhecido",
+    "empty": "Nenhum relatório de viagem disponível",
+    "ownJournal": "O seu diário",
+    "journal": {
+      "title": "Recordações",
+      "window": "As suas recordações remontam até {{date}}.",
+      "empty": "Nenhuma recordação de momento: as suas próximas aventuras ficarão registadas aqui.",
+      "noAnswer": "Nenhuma resposta dada",
+      "situation": "A situação",
+      "outcome": "O que aconteceu",
+      "more": "Ver recordações mais antigas",
+      "unavailable": "Não foi possível obter as recordações."
+    },
+    "exits": {
+      "wakeUpPrice": "Ficará com cansaço durante pelo menos {{time}}.",
+      "prolongs": "A sua afeção durará mais {{time}}: {{affection}}.",
+      "setOffPrice": "Caminhar com os pés doridos irá custar-lhe {{health, number}} pontos de vida e atrasá-lo.",
+      "setOffProlongs": "Perderá {{health, number}} pontos de vida e a sua afeção durará mais {{time}}: {{affection}}.",
+      "tooWeak": "Precisaria de mais de {{health, number}} pontos de vida para voltar a partir agora.",
+      "setOffStory": "Cerra os dentes e volta à estrada a coxear."
+    }
+  },
+  "city": {
+    "staleAction": "A situação mudou. As ações da cidade foram atualizadas.",
+    "notEnoughMoney": "Dinheiro insuficiente",
+    "free": "Grátis",
+    "disenchanted": {
+      "title": "Encantamento apagado",
+      "description": "Mernil retirou {{enchantment}} sem pedir nada em troca."
+    },
+    "enchantmentTransferred": {
+      "title": "Encantamento transferido",
+      "description": "O ferreiro selou {{enchantment}} no equipamento escolhido por {{cost}}."
+    },
+    "stayScore": {
+      "title": "Estadia na cidade recompensada",
+      "description": "Os seus pontos são creditados ao sair da cidade."
+    },
+    "inn": {
+      "meal": "Refeição saboreada",
+      "room": "Noite reparadora",
+      "roomDetails": "{{room}} · por {{cost}}",
+      "mealCooldown": "Ainda não são horas de comer",
+      "bedCooldown": "Ainda não são horas de descansar",
+      "availableIn": "Possível novamente dentro de {{time}}.",
+      "catchUpSleep": "Põe o sono em dia",
+      "catchUpSleepTime": "Dormirá {{time}}."
+    },
+    "bed": {
+      "rested": "Descanso na sua cama",
+      "restedDetails": "Em casa e sem gastar uma moeda",
+      "alreadyFull": "Não precisa de descanso",
+      "alreadyFullDetails": "A sua vida já está no máximo.",
+      "afterRest": "Depois do descanso"
+    },
+    "rent": {
+      "title": "Renda recebida",
+      "details": "Habitação $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+    },
+    "missionBoard": {
+      "title": "Quadro de missões",
+      "description": "As suas missões em curso e respetivas recompensas"
+    },
+    "purchases": {
+      "home": "Nova casa",
+      "upgrade": "Casa melhorada",
+      "move": "Mudança bem-sucedida",
+      "apartment": "Novo refúgio na cidade",
+      "apartmentRented": "Nova habitação arrendada",
+      "homeLevel": "Casa de nível {{level}}",
+      "cost": "Por {{cost}}"
+    },
+    "firstHome": {
+      "bed": {
+        "title": "Uma cama",
+        "description": "Para se curar em casa"
+      },
+      "chest": {
+        "title": "Um baú",
+        "description": "Para guardar as suas coisas em segurança"
+      },
+      "apartments": {
+        "title": "Habitações noutras cidades",
+        "description": "O notário vende-as: o seu baú e uma cama, onde quer que tenha uma"
+      }
+    },
+    "apartmentBenefits": {
+      "rent": {
+        "title": "Uma renda de {{rent}} por dia",
+        "description": "O notário paga-lha a partir de {{min}} acumulados"
+      },
+      "payback": {
+        "title": "Pago em {{days}} dias",
+        "description": "Depois disso, cada renda é puro lucro"
+      },
+      "chest": {
+        "title": "O baú da sua casa",
+        "description": "Guarde e recupere as suas coisas também aqui"
+      },
+      "cooking": {
+        "title": "O seu fogão",
+        "description": "Cozinhe aqui como em sua casa"
+      },
+      "bed": {
+        "title": "Uma cama para se curar",
+        "description": "Tão repousante como a de uma casa de nível {{level}}, no máximo"
+      },
+      "laterRent": {
+        "title": "Uma renda se se mudar para cá",
+        "description": "{{rent}} por dia assim que a sua casa estiver nesta cidade"
+      }
+    },
+    "upgradeChanges": {
+      "chest": {
+        "title": "Um baú",
+        "description": "Para lá guardar as suas coisas"
+      },
+      "biggerChest": {
+        "title": "Um baú maior",
+        "description": "Ainda mais espaço para as suas coisas"
+      },
+      "inventoryBonus": {
+        "title": "Um inventário maior",
+        "description": "Espaços adicionais, para sempre"
+      },
+      "upgradeItemStation": {
+        "title": "Uma bancada",
+        "description": "Para melhorar as suas armas e armaduras"
+      },
+      "betterUpgradeItemStation": {
+        "title": "Uma bancada melhor",
+        "description": "Para melhorar armas e armaduras mais poderosas"
+      },
+      "betterBed": {
+        "title": "Uma cama melhor",
+        "description": "Para um sono mais reparador"
+      },
+      "garden": {
+        "title": "Um jardim",
+        "description": "Para cultivar plantas"
+      },
+      "biggerGarden": {
+        "title": "Um jardim maior",
+        "description": "Para cultivar ainda mais plantas"
+      },
+      "betterGardenEarth": {
+        "title": "Uma terra melhor",
+        "description": "Para que as plantas cresçam mais depressa"
+      },
+      "cookingStation": {
+        "title": "Um fogão",
+        "description": "Para preparar poções e comida para mascotes"
+      },
+      "betterCookingStation": {
+        "title": "Um fogão melhor",
+        "description": "Com mais espaços para cozinhar"
+      }
+    },
+    "titles": {
+      "eyebrow": "Está na cidade",
+      "housing": "O seu alojamento",
+      "services": "Serviços",
+      "shops": "Lojas",
+      "missions": "Missões",
+      "guild": "Guilda",
+      "quit": "Sair",
+      "meals": "Refeições",
+      "rooms": "Quartos",
+      "actions": "Ações",
+      "yourHome": "A sua casa",
+      "apartments": "As habitações",
+      "homeServices": "Serviços em sua casa",
+      "garden": "Jardim",
+      "enchantmentTransfer": "Transferir um encantamento",
+      "freeDisenchant": "Desencantar gratuitamente",
+      "anvil": "Na bigorna",
+      "station": "Na bancada",
+      "recycling": "Para desmontar",
+      "eligibleEquipment": "Os seus equipamentos elegíveis"
+    },
+    "subtitles": {
+      "homeScreen": "Um refúgio de paz para preparar as suas próximas aventuras",
+      "bed": "Recupere a sua vida gratuitamente na sua cama",
+      "chest": "Armazenar os seus equipamentos e as suas plantas",
+      "garden": "Cultivar, regar e colher as suas plantas",
+      "upgradeStation": "Melhorar os seus equipamentos com os recursos da casa",
+      "cookingScreen": "Preparar receitas e gerir o seu fogão",
+      "cooking": "Fogão de nível {{level}}",
+      "homeDetails": "Casa de nível {{level}} · {{services}}",
+      "mealDetails": "Energia +{{energy}} {emote:unitValues.energy}",
+      "roomDetails": "Vida +{{health}} {emote:unitValues.health}",
+      "notary": "Comprar, melhorar ou mudar um alojamento",
+      "buyHome": "A sua primeira casa, nesta cidade",
+      "upgradeHome": "Mais conforto e novos serviços em sua casa",
+      "moveHome": "A sua casa instala-se nesta cidade",
+      "buyApartmentRented": "Arrendada assim que a comprar: rende-lhe todos os dias",
+      "buyApartmentFoothold": "Um refúgio na cidade: o seu baú e uma cama, também aqui",
+      "notaryRent": "{{amount}} de renda à sua espera",
+      "noActions": "Nenhuma ação disponível de momento.",
+      "disenchantDetails": "{{enchantment}} · retirar o encantamento",
+      "enchantmentTransferDetails": "{{enchantment}} · para {{target}}",
+      "exitStayScore_one": "Pelo menos {{count}} ponto garantido à partida",
+      "exitStayScore_other": "Pelo menos {{count}} pontos garantidos à partida",
+      "catchUpSleep": "Recupera {{time}} de sono",
+      "veilSetting": "O véu de Brann aguarda os seus cristais"
+    },
+    "enchantmentCatalog": {
+      "title": "Catálogo de encantamentos",
+      "attack": "Ataque I a III",
+      "attackDetails": "Até +10% de dano · armas",
+      "pvpPveAttack": "Ataque PvP e PvE I a III",
+      "pvpPveAttackDetails": "Até +12% contra jogadores ou monstros · armas",
+      "defense": "Defesa I a III",
+      "defenseDetails": "Até −8,3% de dano recebido · armaduras",
+      "speed": "Velocidade I a III",
+      "speedDetails": "Até +20% de velocidade · armaduras",
+      "energy": "Energia máxima I a III",
+      "energyDetails": "Até +9% de energia · armaduras",
+      "breath": "Respiração básica I a II e respiração máxima",
+      "breathDetails": "+2 no fôlego inicial, +3 no fôlego máximo",
+      "elemental": "Aspecto do fogo, de gelo ou do veneno",
+      "elementalDetails": "+20% de dano de efeitos de estado e +25% de resistência"
+    },
+    "garden": {
+      "plot": "Parcela {{slot}}",
+      "plotPlant": "Parcela {{slot}} · {{plant}}",
+      "empty": "Livre · pode plantar aqui uma semente",
+      "ready": "Pronta a colher",
+      "growing": "Crescimento · {{progress}}%"
+    },
+    "station": {
+      "homeLevel": "A sua bancada só vai até ao nível {{max}}",
+      "rarity": "Demasiado precioso para a sua bancada",
+      "homeLevelStory": {
+        "eyebrow": "Nível {{level}} atingido",
+        "title": "Para lá da sua bancada",
+        "description": "A sua bancada não trabalha além do nível {{max}}. Uma casa maior permitiria mais, e os ferreiros das cidades vão mais longe."
+      },
+      "rarityStory": {
+        "eyebrow": "Equipamento demasiado precioso",
+        "title": "Fora do alcance da sua bancada",
+        "description": "A sua bancada só trabalha equipamentos até à raridade {{rarity}}. Uma casa maior aceitaria mais, e os ferreiros das cidades aceitam todos os equipamentos."
+      },
+      "empty": "A bancada aguarda o seu equipamento",
+      "nothingHeld": "Não tem nenhuma arma nem armadura para melhorar.",
+      "maxLevel": "Até ao nível",
+      "maxRarity": "Raridade máxima"
+    },
+    "scrap": {
+      "subtitle_one": "Nível {{level}} · devolve {{count}} material",
+      "subtitle_other": "Nível {{level}} · devolve {{count}} materiais",
+      "dismantle": "Desmontar o equipamento",
+      "definitive": "A desmontagem é definitiva: o equipamento será destruído.",
+      "enchanted": "Encantado: é preciso desencantar primeiro",
+      "enchantedStory": {
+        "eyebrow": "Equipamento encantado",
+        "title": "Gorim recusa-se a tocar-lhe",
+        "description": "Desmontá-lo destruiria o seu encantamento. Mande primeiro retirá-lo num ferreiro, ou gratuitamente por Mernil, o encantador itinerante, e depois traga-o de volta a Gorim."
+      },
+      "empty": "A bancada de Gorim continua vazia",
+      "nothingRecyclable": "Só é possível desmontar as armas e armaduras da reserva que não estejam encantadas.",
+      "recycled": {
+        "eyebrow": "Gorim desmontou o seu equipamento",
+        "description_one": "{{count}} material junta-se à sua reserva",
+        "description_other": "{{count}} materiais juntam-se à sua reserva"
+      }
+    },
+    "anvil": {
+      "itemLevel": "Nível {{level}}",
+      "royalOnly": "Nível {{level}}: o ferreiro não pode ir mais longe, só o ferreiro real pode.",
+      "maxed": "Nível máximo",
+      "empty": "A bigorna continua fria",
+      "nothingHeld": "Não tem nenhuma arma nem armadura para confiar ao ferreiro.",
+      "subtitleReady": "Nível {{from}} → {{to}} · materiais reunidos",
+      "subtitleMissing_one": "Nível {{from}} → {{to}} · {{count}} material em falta",
+      "subtitleMissing_other": "Nível {{from}} → {{to}} · {{count}} materiais em falta",
+      "levels": "Nível",
+      "fee": "Preço do ferreiro",
+      "materialsOffer_one": "Falta-lhe {{count}} material: reúna-o ou deixe que o ferreiro lho venda por {{price}}.",
+      "materialsOffer_other": "Faltam-lhe {{count}} materiais: reúna-os ou deixe que o ferreiro lhos venda por {{price}}.",
+      "materialsMissing_one": "Falta-lhe {{count}} material: reúna-o para esta melhoria.",
+      "materialsMissing_other": "Faltam-lhe {{count}} materiais: reúna-os para esta melhoria.",
+      "upgrade": "Melhorar para o nível {{level}}",
+      "buyAndUpgrade": "Comprar os materiais e melhorar",
+      "royalOnlyStory": {
+        "eyebrow": "Nível {{level}} atingido",
+        "title": "Para lá do saber do ferreiro",
+        "description": "O ferreiro levou este equipamento tão longe quanto a sua arte permite. Só o ferreiro real, no castelo, sabe elevá-lo ao nível {{nextLevel}}, em troca de algumas gemas."
+      },
+      "maxedStory": {
+        "eyebrow": "Nível máximo",
+        "title": "Um equipamento no seu apogeu",
+        "description": "Nenhum artesão do reino pode torná-lo mais forte: só falta fazê-lo brilhar em combate."
+      }
+    },
+    "upgraded": {
+      "home": "Equipamento melhorado",
+      "blacksmith": "O ferreiro fez a sua obra",
+      "royalBlacksmith": "Obra-prima do ferreiro real",
+      "level": "Nível {{level}} atingido",
+      "levelForCost": "Nível {{level}} atingido por {{cost}}",
+      "levelForCostAndGems": "Nível {{level}} atingido por {{cost}} e {{gems}}"
+    },
+    "labels": {
+      "home": "A sua casa",
+      "apartment": "A sua habitação",
+      "bed": "A cama",
+      "manageHome": "Gerir a casa",
+      "chest": "O baú",
+      "cooking": "A cozinha",
+      "garden": "O jardim",
+      "upgradeStation": "A bancada de equipamento",
+      "enchanter": "O encantador",
+      "blacksmith": "O ferreiro",
+      "scrapDealer": "O sucateiro",
+      "royalBlacksmith": "O ferreiro real",
+      "guildDomain": "Domínio da guilda",
+      "inn": "{{name}}"
+    },
+    "summary": {
+      "energy": "Energia",
+      "health": "Vida",
+      "level": "Nível atual",
+      "homeType": "Tipo de alojamento",
+      "apartment": "Habitação",
+      "mainHome": "Casa principal",
+      "cooking": "Cozinha",
+      "upgradeableItems": "Equipamentos melhoráveis",
+      "bed": "cama",
+      "chest": "baú",
+      "garden": "jardim",
+      "forge": "forja",
+      "apartments": "Habitações possuídas",
+      "rents": "Rendas",
+      "enchantment": "Encantamento do dia",
+      "compatibleWith": "Compatível com",
+      "price": "Custo",
+      "discount": "Desconto de mago",
+      "eligibleItems": "Equipamentos elegíveis",
+      "money": "O seu dinheiro",
+      "status": "Estado",
+      "playerLevel": "O seu nível",
+      "gems": "Gemas",
+      "guild": "Guilda",
+      "guildLevel": "Nível da guilda",
+      "treasury": "Tesouraria",
+      "buildings": "Edifícios",
+      "buildingLevels": "Loja {{shop}} · refúgio {{shelter}} · despensa {{pantry}} · terreno {{training}} · recrutamento {{recruitment}}",
+      "foodStock": "Comida em stock",
+      "foodStockDetails": "Doces {{common}} · carne {{carnivorous}} · salada {{herbivorous}} · sopa suprema {{ultimate}}",
+      "domain": "Domínio instalado",
+      "domainCost": "Custo do domínio"
+    },
+    "status": {
+      "not_worthy": "Nível exigido não atingido",
+      "items_too_low": "Nenhum equipamento elegível",
+      "all_maxed": "Equipamentos já no máximo",
+      "ready": "Melhoria disponível"
+    },
+    "locks": {
+      "missingMoney": "Faltam-lhe {{amount}}.",
+      "guildTreasury": "A tesouraria da guilda não cobre os {{amount}} pedidos.",
+      "missingMaterials": "Faltam-lhe materiais para esta melhoria.",
+      "nothingToHarvest": "Nenhuma planta está pronta a colher.",
+      "alreadyWatered": "O jardim já foi regado recentemente.",
+      "nothingToCompost": "Nenhuma planta para compostar.",
+      "notRented": "Não rende nada: é o seu refúgio na cidade enquanto a sua casa estiver noutro lugar.",
+      "rentTooLow": "{{current}} de renda acumulada, são precisos {{min}} para a levantar.",
+      "apartmentRequiresHome": "É preciso possuir primeiro uma casa.",
+      "homeElsewhere": "Fica $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name).",
+      "homeElsewhereApartment": "Fica $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name). Uma habitação aqui dar-lhe-ia acesso ao baú da casa e a uma cama.",
+      "playerLevel": "É preciso ter o nível {{level}} para esta melhoria.",
+      "homeMaxLevel": "A sua casa já está no nível máximo.",
+      "mealCooldown": "A sua última refeição é demasiado recente: próxima refeição dentro de {{time}}.",
+      "roomCooldown": "O seu último descanso numa cama é demasiado recente: próximo descanso dentro de {{time}}.",
+      "healthFull": "A sua vida já está no máximo.",
+      "unavailable": "Esta ação não está disponível de momento."
+    },
+    "notes": {
+      "royalBlacksmith": "O ferreiro real é o único artesão capaz de elevar um equipamento ao nível 5.",
+      "enchanter": "Mernil muda de cidade todos os dias e propõe um único encantamento diário. Também retira gratuitamente os encantamentos dos seus equipamentos.",
+      "inn": "Há uma refeição disponível a cada {{mealHours}} h e um quarto a cada {{roomHours}} h.",
+      "garden": "É possível regar a cada {{hours}} horas. À distância, o jardim só permite a colheita.",
+      "notary": "Cada cidade aplica o seu próprio coeficiente de preço aos alojamentos.",
+      "guildDomain": "O domínio reúne a loja, o refúgio, o armazém e a coleção de animais da sua guilda.",
+      "guildFoodShop": "Um vendedor itinerante propõe comida para mascotes, paga pela tesouraria da sua guilda."
+    },
+    "reactions": {
+      "enchant": "Ir ver o encantador",
+      "buyHome": "Comprar uma casa",
+      "upgradeHome": "Melhorar a casa",
+      "moveHome": "Mudar a casa",
+      "home": "Regressar a casa",
+      "bed": "Descansar em casa",
+      "closeChest": "Fechar o baú",
+      "upgradeItem": "Melhorar o equipamento",
+      "blacksmith": "Ir ao ferreiro",
+      "blacksmithUpgrade": "Melhorar um equipamento",
+      "enchantmentTransfer": "Transferir um encantamento",
+      "enchanterDisenchant": "Mandar apagar um encantamento",
+      "scrapDealer": "Ir ao sucateiro",
+      "recycle": "Reciclar um equipamento",
+      "royalBlacksmith": "Ir ao ferreiro real",
+      "royalBlacksmithUpgrade": "Melhorar um equipamento para o nível 5",
+      "gardenHarvest": "Colher o jardim",
+      "gardenWater": "Regar o jardim",
+      "gardenCompost": "Compostar plantas ({{quantity}})",
+      "guildDomain": "Visitar o domínio da guilda",
+      "guildNotary": "Consultar o notário da guilda",
+      "apartmentBuy": "Comprar a habitação",
+      "claimRent": "Receber a renda",
+      "veilSetting": "Mandar cravar os cristais do véu",
+      "doctor": "Consultar o médico",
+      "repayDebt": "Pagar a sua dívida"
+    },
+    "actions": {
+      "home": "Ir para casa",
+      "notary": "Ver o notário",
+      "back": "Voltar",
+      "close": "Fechar"
+    },
+    "shop": {
+      "title": "Loja",
+      "description": "Escolha um artigo. O preço e a quantidade são mostrados antes da confirmação.",
+      "item": "Comprar {{amount}} × {{item}} por {{price}}",
+      "dailyPotion": "Poção do dia",
+      "buyItem": "Comprar {{item}}",
+      "close": "Fechar a loja",
+      "slotsLeft": "Ainda {{count}} espaço disponível em {{limit}}",
+      "slotsLeft_other": "Ainda {{count}} espaços disponíveis em {{limit}}",
+      "tokens": "Fichas",
+      "balance": {
+        "money": "O seu dinheiro",
+        "gem": "As suas gemas"
+      },
+      "stock_zero": "Esgotado",
+      "stock_one": "{{count}} em stock",
+      "stock_other": "{{count}} em stock",
+      "soldOut": "Esgotado por hoje, volte amanhã.",
+      "perUnit": "a unidade",
+      "amount": "×{{amount, number}}",
+      "bundles": "Em lotes: {{amounts}}",
+      "quantity": "Quantidade",
+      "fields": {
+        "price": "Preço",
+        "lotPrice": "Preço do lote",
+        "after": "Depois da compra"
+      },
+      "buyFor": "Comprar por {{price}}",
+      "skipMission": {
+        "eyebrow": "Mudança de missão",
+        "title": "Que missão mudar?",
+        "description": "A missão escolhida é abandonada e uma nova, tirada à sorte, toma o seu lugar.",
+        "list": "As suas missões em curso",
+        "warning": "O seu progresso será perdido e não é possível escolher a missão que a substitui.",
+        "confirm": "Mudar esta missão"
+      },
+      "buySlot": {
+        "eyebrow": "Novo espaço",
+        "title": "Que reserva ampliar?",
+        "description": "O espaço é pago e adicionado à categoria escolhida.",
+        "list": "Categorias do inventário",
+        "confirm": "Adicionar o espaço aqui"
+      },
+      "result": {
+        "eyebrow": "Ao balcão",
+        "done": "Transação bem-sucedida",
+        "refused": "Transação recusada"
+      },
+      "remedies": "Remédios",
+      "remediesSoldOut": "O boticário não lhe venderá mais nenhum esta semana.",
+      "customerRank": "Preço dos {{rank}}"
+    },
+    "checkup": {
+      "eyebrow": "Consulta do veterinário",
+      "noPet": "Nenhuma mascote para auscultar",
+      "noPetDescription": "O veterinário volta a fechar a mala: não tem nenhum companheiro para lhe apresentar.",
+      "continue": "Continuar",
+      "fedFor": "sem fome durante {{duration}}",
+      "secondFightEffect": "**Segundo efeito de combate**: {{comment}}",
+      "noPreferences": "O veterinário nota na sua mascote uma notável capacidade de adaptação: aclimata-se a todos os terrenos sem qualquer dificuldade.",
+      "headers": {
+        "diagnosis": "Diagnóstico",
+        "vitals": "Sinais vitais",
+        "feeding": "Alimentação",
+        "combat": "Combate",
+        "expeditions": "Expedições",
+        "dwarf": "Encontro"
+      },
+      "labels": {
+        "lovePoints": "Afeto",
+        "lovePointsGained": "Afeto ganho",
+        "force": "Força",
+        "speed": "Velocidade",
+        "diet": "Dieta",
+        "feedInterval": "Tempo entre refeições",
+        "appetite": "Apetite",
+        "liked": "{emote:expedition.liked} Prospera em",
+        "disliked": "{emote:expedition.disliked} Desconfia de",
+        "abilities": "Aptidões"
+      }
+    },
+    "care": {
+      "missingHealth": "Faltam-lhe {{missing, number}} pontos de vida.",
+      "healed": "Recupera toda a sua vida",
+      "paid": "Consulta paga por {{price}}.",
+      "offerChanged": "Esta oferta já não é válida",
+      "inventoryFull": "O seu inventário está cheio",
+      "nothingSpent": "Nada foi gasto."
+    },
+    "debt": {
+      "owed": "Dívida de {{debt}}: o seu dinheiro está congelado.",
+      "settles": "Salda a sua dívida e desbloqueia o seu dinheiro",
+      "leaves": "Ficarão {{debt}} por pagar",
+      "noMoney": "Não traz consigo nenhuma moeda.",
+      "settled": "Dívida paga",
+      "partlyRepaid": "Paga {{repaid}}",
+      "unfrozen": "O seu dinheiro volta a ser seu.",
+      "left": "Restam {{debt}} por pagar para desbloquear o seu dinheiro."
+    }
+  },
+  "pet": {
+    "name": "{{icon}} {{name}}",
+    "management": {
+      "title": "Gestão da mascote",
+      "transfer": "Transferir",
+      "free": "Libertar uma mascote",
+      "shelter": "Refúgio da guilda",
+      "emptyShelter": "O refúgio não acolhe nenhuma mascote.",
+      "boardersTitle": "Hóspedes",
+      "shelterFull": "O refúgio está cheio.",
+      "noOwnPet": "Não tem nenhuma mascote",
+      "boarders": "{{count}} hóspede no refúgio",
+      "boarders_other": "{{count}} hóspedes no refúgio",
+      "transferHint": "Uma mascote deixada no refúgio fica acessível a toda a guilda.",
+      "confirmTransfer": "Confirmar esta transferência",
+      "irreversible": "Esta libertação é definitiva. A mascote não poderá ser recuperada.",
+      "origin": "Proveniência",
+      "ownPet": "A sua mascote",
+      "deposit": "Deixar {{pet}} no refúgio",
+      "withdraw": "Adotar {{pet}}",
+      "switch": "Trocar com {{pet}}",
+      "depositedToast": "{{pet}} junta-se ao refúgio.",
+      "withdrawnToast": "{{pet}} segue-o a partir de agora.",
+      "switched": "{{oldPet}} fica no refúgio, {{newPet}} segue-o.",
+      "freed": "{{pet}} recuperou a liberdade.",
+      "freedShelter": "{{pet}} deixou definitivamente o refúgio.",
+      "meat": "Foi adicionada carne ao armazém da guilda.",
+      "cooldown": "Uma nova libertação será possível dentro de {{duration}}.",
+      "probation": "Entrou na guilda recentemente: poderá adotar ou trocar uma mascote do refúgio dentro de {{duration}}.",
+      "missingMoney": "Faltam-lhe {{money}} para esta libertação.",
+      "available": "A sua mascote pode ser libertada.",
+      "outcomes": {
+        "transfer": "Transferência concluída",
+        "probation": "Período de experiência",
+        "freed": "Mascote libertada",
+        "freeStatus": "Libertação indisponível",
+        "error": "Ação interrompida",
+        "sold": "Venda concluída",
+        "salePrice": "Preço inválido",
+        "saleFunds": "Fundos insuficientes"
+      },
+      "errors": {
+        "busy": "Outro membro já está a usar o refúgio.",
+        "cancelled": "A ação foi cancelada.",
+        "changed": "A situação da mascote ou de um participante mudou. Tente novamente.",
+        "noPet": "Nenhuma mascote está disponível para esta ação.",
+        "feisty": "Esta ação é impossível com uma mascote briguenta.",
+        "expedition": "Esta mascote está atualmente em expedição.",
+        "noGuild": "É preciso pertencer a uma guilda para vender uma mascote.",
+        "self": "Não pode comprar a sua própria mascote.",
+        "sameGuild": "O comprador pertence à mesma guilda que o vendedor.",
+        "hasPet": "O comprador já possui uma mascote.",
+        "ownerOnly": "Só o vendedor pode cancelar esta oferta.",
+        "noBuyer": "Nenhum comprador pôde responder a esta oferta."
+      }
+    },
+    "powers": {
+      "expedition": "Uma mascote em expedição não participa nos combates."
+    },
+    "sale": {
+      "title": "Vender a mascote",
+      "offerTitle": "Venda de mascote",
+      "rank": "Classificação do comprador",
+      "price": "Preço de venda",
+      "offer": "Propor a venda",
+      "seller": "Vendedor",
+      "buyer": "Comprador",
+      "waiting": "Aguarda-se a resposta do comprador.",
+      "buy": "Comprar a mascote",
+      "cancel": "Cancelar a venda",
+      "refuse": "Recusar a oferta",
+      "badPrice": "O preço tem de estar entre {{min}} e {{max}}.",
+      "missingMoney": "Faltam {{money}} ao comprador.",
+      "sold": "A venda de {{pet}} está concluída."
+    },
+    "care": {
+      "caress": "Acariciar",
+      "feed": "Alimentar",
+      "rename": "Mudar nome",
+      "feedPet": "Alimentar {{pet}}",
+      "notHungryUntil": "{{pet}} ainda não tem fome, a sua próxima refeição será possível em {{date}}.",
+      "price": "Preço",
+      "enough": "{{pet}} está farto de mimos e afasta-se por um instante.",
+      "newNickname": "Nova alcunha",
+      "save": "Guardar",
+      "clear": "Apagar a alcunha",
+      "invalidNickname": "Esta alcunha não é válida. Tem de conter letras e não pode usar caracteres especiais nem espaços repetidos.",
+      "renamed": "A sua mascote chama-se agora {{nickname}}.",
+      "cleared": "A alcunha da sua mascote foi apagada."
+    },
+    "feed": {
+      "food": "{{food}} · Armazém: {{amount}} / {{max}}",
+      "storage": "Armazém da guilda: {{amount}} / {{max}}",
+      "unavailable": "Alimentação interrompida",
+      "continue": "Voltar à minha mascote",
+      "empty": {
+        "title": "A tigela continua vazia",
+        "description": "{{pet}} fareja a tigela e depois lança-lhe um olhar desiludido: o armazém da guilda já não tem uma única ração para oferecer.",
+        "refill": "O armazém enche-se graças à despensa do domínio, que produz rações todos os dias depois de construída, e ao vendedor da guilda, que as vende na cidade."
+      },
+      "errors": {
+        "expedition": "A sua mascote está atualmente em expedição.",
+        "emptyStorage": "Esta comida já não está disponível no armazém da guilda."
+      }
+    },
+    "eyebrow": "A sua mascote",
+    "noPet": "Nenhuma mascote o acompanha de momento",
+    "absent": {
+      "title": "Ninguém ao seu lado… por enquanto",
+      "description": "Nenhum companheiro partilha ainda a sua estrada. No entanto, os caminhos do reino estão repletos de criaturas à procura de um dono.",
+      "where": "Onde encontrar um companheiro",
+      "roadHint": "Por vezes, um animal errante cruza-se com os viajantes e decide segui-los.",
+      "shelterHint": "As mascotes acolhidas no refúgio da sua guilda só esperam por uma família.",
+      "shelterNoGuild": "As guildas acolhem mascotes no seu refúgio: entre numa para adotar uma delas.",
+      "visitShelter": "Visitar o refúgio",
+      "continue": "Voltar à estrada"
+    },
+    "fields": {
+      "nickname": "Alcunha"
+    }
+  },
+  "map": {
+    "title": "Mapa",
+    "image": "Mapa do mundo e posição da personagem",
+    "expand": "Ampliar o mapa",
+    "expandHint": "Toque no mapa para o abrir e depois afaste os dedos para ampliar.",
+    "imageError": "Não foi possível carregar o mapa.",
+    "position": "Posição",
+    "destination": "Destino"
+  },
+  "death": {
+    "eyebrow": "Aventura interrompida",
+    "description": "Pode partir de novo já ou ficar em repouso para recuperar forças.",
+    "comeback": "No regresso",
+    "journey": "A sua viagem recomeça na sua última etapa.",
+    "rest": "Quanto mais tempo ficar em repouso, mais vida recupera.",
+    "cost": "O regresso custa pontos e a reparação do seu equipamento.",
+    "seeTerms": "Ver as condições do regresso",
+    "terms": {
+      "title": "Retomar a viagem?",
+      "health": "Vida no regresso",
+      "fullRecoveryIn": "Vida completa dentro de {{time}} se ficar em repouso.",
+      "recovered": "Recuperou toda a sua vida.",
+      "lostScore": "Pontos perdidos",
+      "repairBill": "Reparação do equipamento",
+      "paidMoney": "Retirado do seu dinheiro",
+      "debtAdded": "Somado à sua dívida com o notário",
+      "debtErased": "Apagado, acima da dívida máxima",
+      "debt": "Dívida após o regresso",
+      "alteration": "Efeito que será retomado no seu regresso: {{alteration}}.",
+      "accept": "Partir agora",
+      "changed": "O custo do regresso mudou, nada foi cobrado. Consulte as novas condições."
+    }
+  },
+  "welcome": {
+    "eyebrow": "Nova aventura",
+    "title": "Boas-vindas ao Crownicles",
+    "description": "A sua personagem parte à aventura e viaja de cidade em cidade. Na estrada esperam-na encontros, tesouros e perigos, que a tornam mais forte com o passar do tempo.",
+    "rhythm": "A viagem continua mesmo com a aplicação fechada: volte regularmente para fazer o seu relatório e descobrir o que aconteceu.",
+    "road": "A estrada que leva da aldeia ao castelo",
+    "depart": "Partir à aventura"
+  },
+  "journey": {
+    "unlocked": "Novo",
+    "unlockedAtLevel": "Nível {{level}} atingido",
+    "discover": "Descobrir",
+    "later": "Mais tarde",
+    "features": {
+      "profile": {
+        "title": "A sua personagem",
+        "unlocked": "Estatísticas, progresso e inventário: tudo o que a sua personagem transporta espera agora por si neste novo separador."
+      },
+      "classes": {
+        "title": "As classes",
+        "unlocked": "Cada classe molda a sua maneira de combater. Escolha a que mais combina consigo."
+      },
+      "fights": {
+        "title": "A arena",
+        "unlocked": "Desafie outros aventureiros, ganhe glória e suba nas ligas. A sua primeira vitória espera por si."
+      },
+      "guild": {
+        "title": "As guildas",
+        "unlocked": "Entre numa guilda ou funde a sua: juntos, construirão um domínio e superarão desafios todos os dias."
+      },
+      "pet": {
+        "title": "A sua mascote",
+        "unlocked": "O seu primeiro companheiro juntou-se a si: cuide dele, que combate ao seu lado e parte em expedição."
+      }
+    }
+  },
+  "contest": {
+    "tips": {
+      "missions": "O rei confia missões a cada candidato do concurso. Abra-as para descobrir a primeira e a recompensa que a acompanha.",
+      "openMissions": "Ver as minhas missões",
+      "profile": "Este novo separador apresenta as estatísticas, o progresso e o inventário da sua personagem. É no inventário que equipará os objetos encontrados pelo caminho e que beberá as suas poções.",
+      "tokens": "A sua primeira missão rendeu-lhe uma ficha. A estrada percorre-se em tempo real, mas uma ficha permite avançar mais depressa para a continuação da história: toque no botão Avançar logo acima para chegar já à próxima paragem.",
+      "occupied": "Certas peripécias levam tempo. Pode encurtá-las com fichas ou aproveitar este momento para consultar as suas missões e o seu inventário.",
+      "understood": "Percebido",
+      "stayInCity": "A guia aconselha-o a ficar na cidade por agora: a loja geral espera por si, e haverá sempre tempo para seguir uma nova estrada mais tarde.",
+      "help": "O guia do viajante responde às perguntas que todos os candidatos fazem. Abra-o: é também a próxima missão do rei.",
+      "openGuide": "Abrir o guia"
+    },
+    "fork": {
+      "eyebrow": "Na estrada",
+      "title": "A sua personagem continua sem si",
+      "description": "Chegará a {{destination}} por volta das {{arrival}}. Cada paragem estará pronta a ser descoberta, mesmo com a aplicação fechada.",
+      "continue": "Continuar a viagem",
+      "notify": "Avisar-me em cada paragem",
+      "notified": "Receberá um aviso assim que uma paragem estiver à sua espera."
+    },
+    "seal": {
+      "eyebrow": "Selo real",
+      "title": "As provas do concurso foram superadas",
+      "description": "O rei saúda os seus primeiros passos. A verdadeira viagem começa: cada destino exige agora horas de estrada, e o rei escrever-lhe-á ao longo de toda a semana.",
+      "continue": "Prosseguir a aventura"
+    },
+    "letter": {
+      "eyebrow": "Correio real · carta {{letter}} de {{letters}}",
+      "title": "Uma carta do rei",
+      "rank": "Lugar no concurso: {{rank}} de {{rankedPlayers}}",
+      "continue": "Guardar a carta"
+    },
+    "stopArrived": {
+      "title": "Aconteceu alguma coisa",
+      "subtitle": "A sua personagem prosseguiu viagem durante a sua ausência."
+    }
+  },
+  "utilities": {
+    "title": "Serviços ao jogador",
+    "unlock": "Libertar um jogador",
+    "prisoner": "Jogador a libertar",
+    "prisonerRank": "Classificação do jogador a libertar",
+    "boat": "Embarcar no barco",
+    "result": "Resultado da ação",
+    "moneyError": "O seu saldo de {{money}} não chega para pagar esta caução.",
+    "respawned": "Retoma a sua viagem com {{health, number}} / {{maxHealth, number}} pontos de vida.",
+    "boatJoined": "Embarcou no barco. O seu trajeto rendeu {{score}} pontos.",
+    "unlocked": "{{name}} recuperou a liberdade.",
+    "errors": {
+      "alreadyAlive": "A sua personagem já está viva.",
+      "noPlayer": "Este jogador não foi encontrado.",
+      "notJailed": "Este jogador não está na prisão.",
+      "self": "Não pode pagar a sua própria caução.",
+      "cancelled": "A ação foi cancelada.",
+      "noGuild": "Tem de pertencer a uma guilda.",
+      "tooManyRuns": "Atingiu o limite de viagens para a ilha esta semana.",
+      "noMemberOnBoat": "Nenhum membro da sua guilda está disponível num barco.",
+      "notTravelling": "Tem de estar em viagem para embarcar num barco.",
+      "noEnergy": "A sua energia é insuficiente.",
+      "noGems": "Não tem gemas suficientes para esta travessia."
+    },
+    "respawnedAlteration": "{{alteration}}: ainda {{time}}.",
+    "respawnedDebt": "Dívida com o notário: {{debt}}. O seu dinheiro fica congelado enquanto ela não for paga."
+  },
+  "battle": {
+    "story": {
+      "self": "A sua personagem",
+      "opponent": "O adversário",
+      "sentence": "**{{fighter}}** {{action}}",
+      "generic": "usa {{attack}}.",
+      "petAction": "Intervenção de {{pet}}",
+      "substitution": "{{selected}} → {{used}}"
+    },
+    "speed": {
+      "label": "Velocidade das animações de combate",
+      "normal": "Normal (1×)",
+      "fast": "Rápida (2×)"
+    },
+    "duel": "Combate · arena",
+    "friendly": "Combate · amigável",
+    "friendlyLevelCap": "Combate · amigável · nível {{levelCap}} no máximo",
+    "encounter": "Encontro · combate",
+    "yourTurn": "A sua vez",
+    "opponentTurn": "Vez do adversário",
+    "resolving": "Ação em curso",
+    "finished": "Combate terminado",
+    "versus": "VS",
+    "level": "Nív. {{level}}",
+    "shortTurn": "Turno {{turn}}",
+    "seconds": "{{seconds}} s",
+    "availableBreath": "Disponível",
+    "breathRegen_one": "+{{count}} no próximo turno",
+    "breathRegen_other": "+{{count}} no próximo turno",
+    "actions": "As suas ações",
+    "chooseAction": "É a sua vez de jogar",
+    "wait": "Em espera",
+    "ready": "Escolha a sua ação",
+    "opening": "O combate começa",
+    "preparing": "Os combatentes preparam-se…",
+    "unavailable": "Indisponível",
+    "actionDetails": "Detalhe: {{action}}",
+    "powerMultiplier": "×{{multiplier, number}} de potência",
+    "critical": "Crítico",
+    "missed": "Falhou",
+    "noEffect": "Sem efeito",
+    "finishedAgainst": "Contra {{opponent}} · {{turns}} turnos",
+    "returnToArena": "Voltar à arena",
+    "monsterReward": {
+      "experience": "Experiência",
+      "guildXp": "Experiência de guilda",
+      "guildPoints": "Pontos de guilda"
+    }
+  },
+  "arena": {
+    "pages": {
+      "classes": "Classes",
+      "history": "Histórico",
+      "leagues": "Ligas",
+      "rankings": "Classificações"
+    },
+    "history": {
+      "empty": "Ainda não há nenhum combate registado.",
+      "noGloryAtStake": "Nenhuma glória em jogo",
+      "fights": "Combates"
+    },
+    "kingGuards": {
+      "record": "O seu recorde",
+      "beaten": "Venceu {{guard}}, nív. {{level}}",
+      "noRecord": "Nenhum guarda vencido por enquanto",
+      "aboveLevel_one": "{{count}} nível acima do seu",
+      "aboveLevel_other": "{{count}} níveis acima do seu",
+      "rankOf": "{{rank}} / {{challengers}}",
+      "tally": "Balanço frente aos guardas",
+      "won": "Vitórias",
+      "lost": "Derrotas",
+      "draw": "Empates",
+      "roll": "Quadro de honra da guarda",
+      "rollHint": "Guarda mais forte vencido",
+      "unnamed": "Um guarda do rei"
+    },
+    "leagues": {
+      "name": "{{icon}} {{name}}",
+      "reward": "Recompensa de liga",
+      "claim": "Reclamar a recompensa",
+      "catalog": "As ligas",
+      "threshold": "Glória mínima",
+      "seasonMoney": "Dinheiro de fim de época",
+      "seasonXp": "Experiência de fim de época",
+      "winMoney": "Dinheiro ganho por combate vencido",
+      "nextClaim": "A recompensa poderá ser reclamada em {{date}}.",
+      "noPoints": "Não obteve nenhuma glória durante a época anterior.",
+      "alreadyClaimed": "A recompensa desta época já foi reclamada."
+    },
+    "rankings": {
+      "title": "Classificações",
+      "types": {
+        "Score": "Pontuação",
+        "Glory": "Glória",
+        "Guild": "Guildas"
+      },
+      "period": "Período",
+      "timings": {
+        "AllTime": "Geral",
+        "Week": "Semana"
+      },
+      "positions": "Classificação",
+      "yourPlace": "O seu lugar",
+      "ofTotal": "de {{total}} classificados",
+      "unavailable": "De momento, não pode figurar nesta classificação.",
+      "needFight_one": "Falta um combate para entrar na classificação.",
+      "needFight_other": "Faltam {{count}} combates para entrar na classificação.",
+      "empty": "Esta classificação ainda está vazia.",
+      "page": "Página {{page}} / {{total}}",
+      "pageWithReset": "Página {{page}} / {{total}} · Início",
+      "backToFirst": "Voltar à primeira página",
+      "goToMyPage": "Ir para a página da sua classificação",
+      "previous": "Anterior",
+      "next": "Seguinte",
+      "inactive": "Inativo",
+      "openProfile": "Ver o perfil de {{name}}",
+      "openGuild": "Ver a guilda {{name}}"
+    },
+    "details": "Estatísticas",
+    "eyebrow": "COMBATE",
+    "title": "Arena",
+    "confirm": "Preparar o duelo",
+    "start": "Procurar adversário",
+    "resume": "Retomar o combate",
+    "locked": "Os combates são desbloqueados no nível {{level}}.",
+    "lowEnergy": "São precisos {{required}} de energia para combater, tem {{value}}.",
+    "island": "Está a explorar uma ilha misteriosa: os duelos da arena serão retomados quando regressar ao continente.",
+    "you": "Você",
+    "opponent": "Adversário",
+    "energy": "Energia",
+    "breath": "Fôlego",
+    "glory": "Glória",
+    "league": "Liga",
+    "pet": "Mascote",
+    "turn": "Turno {{turn}} / {{max}}",
+    "turns": "Turnos jogados",
+    "waiting": "O adversário escolhe a sua ação…",
+    "action": "Ação de combate",
+    "actionBreath": "{{value}} de fôlego",
+    "log": "Registo do combate",
+    "victory": "Vitória",
+    "defeat": "Derrota",
+    "draw": "Empate",
+    "gloryChange": "{{before}} → {{after}}",
+    "petLove": "A sua mascote ganha {{count}} pontos de amor.",
+    "kingGuardNoGlory": "Não havia nenhum adversário disponível: este combate contra um guarda do rei não punha nenhuma glória em jogo.",
+    "friendlyFightHint": "Um combate amigável, sem quaisquer consequências, inicia-se a partir do perfil de outro jogador, aberto nas classificações ou numa guilda.",
+    "friendlyNoConsequence": "Este combate amigável não teve nenhuma consequência: nem glória, nem recompensa, nem energia perdida.",
+    "stats": {
+      "attack": "Ataque",
+      "defense": "Defesa",
+      "speed": "Velocidade",
+      "breathRegen": "Recuperação de fôlego"
+    },
+    "attacks": "Ataques",
+    "effects": {
+      "newAlteration": "Efeito"
+    },
+    "errors": {
+      "energy": "A sua energia é insuficiente para iniciar um duelo.",
+      "noOpponent": "Nenhum adversário está disponível de momento.",
+      "bugged": "O combate foi interrompido por um erro. O seu estado está a ser atualizado."
+    }
+  },
+  "friendlyFight": {
+    "start": "Desafiar {{pseudo}} para um combate amigável",
+    "detail": "Sem glória, sem recompensa, sem energia perdida · nível {{levelCap}} no máximo",
+    "errors": {
+      "opponentNotFound": "Este jogador não foi encontrado ou ainda não começou a aventura.",
+      "selfFight": "Não é possível iniciar um combate amigável contra si próprio.",
+      "opponentLevelTooLow": "Este jogador ainda não desbloqueou os combates."
+    }
+  },
+  "guildDomain": {
+    "buildings": "Edifícios",
+    "recruitment": {
+      "locked": "Uma lojinha vazia dá para a praça. Depois de arranjada, dará a conhecer a guilda a todos os aventureiros em busca de um estandarte.",
+      "open": "O pregoeiro anuncia que a guilda recruta qualquer aventureiro com pelo menos {{minScore}} pontos.",
+      "closed": "O pregoeiro descansa: de momento, a guilda não está a recrutar."
+    },
+    "foodShopDescription": "Comida para as mascotes de {{guild}}",
+    "upgrade": "Melhorar o edifício",
+    "cost": "Custo",
+    "requiredLevel": "Nível de guilda exigido",
+    "maxLevel": "Este edifício atingiu o seu nível máximo.",
+    "installed": "O domínio foi instalado nesta cidade.",
+    "relocated": "O domínio foi mudado para esta cidade.",
+    "missingTreasury": "Faltam {{amount}} à tesouraria da guilda.",
+    "stock": "Stock",
+    "unitPrice": "Preço unitário",
+    "buyFood": "×{{amount}} · {{cost}}",
+    "foodDescriptions": {
+      "commonFood": "Comida básica, apreciada por todas as mascotes.",
+      "herbivorousFood": "Comida avançada, para mascotes herbívoras e omnívoras.",
+      "carnivorousFood": "Comida avançada, para mascotes carnívoras e omnívoras.",
+      "ultimateFood": "Comida excelente, apreciada por todas as mascotes."
+    },
+    "deposit": "Depositar dinheiro",
+    "depositNet": "{{net}} entregues à guilda",
+    "reimburse": "Reembolsar a guilda",
+    "confirmReimburse": "A guilda financiou esta compra. Um pagamento de {{amount}} do seu saldo pessoal repõe a tesouraria, sem comissão.",
+    "reimburseAccept": "Reembolsar {{amount}}",
+    "reimburseDecline": "Guardar o dinheiro",
+    "confirmDeposit": "O depósito custa {{amount}}. A guilda recebe {{net}} após a comissão.",
+    "confirmUpgrade": "A melhoria de {{building}} custa {{cost}} à tesouraria da guilda.",
+    "capacity": "Lugares no refúgio",
+    "production": "+{{count}} por dia",
+    "training": "As mascotes do refúgio ganham {{count}} pontos de amor por dia.",
+    "outcomes": {
+      "upgrade": "Edifício melhorado",
+      "food": "Comida comprada",
+      "deposit": "Depósito efetuado",
+      "error": "Ação impossível",
+      "notary": "Domínio da guilda",
+      "treasuryMissing": "Tesouraria insuficiente"
+    },
+    "errors": {
+      "noGuild": "Já não pertence a nenhuma guilda.",
+      "noDomain": "A guilda não tem domínio.",
+      "notInCity": "Vá ao domínio da guilda para agir aqui.",
+      "noShop": "A loja não está construída.",
+      "notAuthorized": "Esta ação está reservada ao líder da guilda.",
+      "invalidBuilding": "Este edifício não está disponível.",
+      "maxLevel": "O edifício atingiu o seu nível máximo.",
+      "guildLevelTooLow": "O nível da guilda é insuficiente.",
+      "notEnoughTreasury": "A tesouraria é insuficiente.",
+      "notEnoughMoney": "O seu saldo é insuficiente.",
+      "invalidTier": "Este patamar não está disponível.",
+      "invalidAmount": "A quantidade pedida não é válida.",
+      "invalidFood": "Esta comida não está disponível.",
+      "storageFull": "O armazém está cheio para esta comida.",
+      "cannotBuy": "A situação mudou ou esta compra já não está disponível."
+    }
+  },
+  "guild": {
+    "notFound": "Esta guilda não foi encontrada.",
+    "invite": "Convidar um jogador",
+    "sendInvitation": "Enviar o convite",
+    "inviteInto": "Convidar para {{guild}}",
+    "inviteRank": "Classificação do jogador",
+    "inviteRankMissing": "Indique a classificação geral do jogador a convidar.",
+    "inviteHint": "O jogador recebe um convite que tem de aceitar ele próprio.",
+    "invitation": "Convite de guilda",
+    "confirmInvitation": "Recebeu um convite para entrar na guilda {{guild}}.",
+    "confirmMember": "Esta ação diz respeito a {{member}}, membro de {{guild}}.",
+    "requiredRoles": {
+      "0": "membro",
+      "1": "ancião",
+      "2": "líder"
+    },
+    "memberControls": {
+      "promote": "Nomear ancião",
+      "demote": "Retirar o cargo de ancião",
+      "kick": "Expulsar o membro"
+    },
+    "memberResults": {
+      "invited": "O convite foi enviado a {{member}}. Aguarda-se a sua resposta.",
+      "joined": "{{member}} entrou na guilda.",
+      "refused": "O convite de {{member}} foi recusado ou expirou.",
+      "promoted": "{{member}} foi nomeado ancião.",
+      "demoted": "{{member}} já não é ancião.",
+      "kicked": "{{member}} foi expulso da guilda."
+    },
+    "memberErrors": {
+      "notFound": "Este jogador não foi encontrado.",
+      "noGuild": "Já não pertence a nenhuma guilda.",
+      "level": "Este jogador não tem o nível necessário para entrar numa guilda.",
+      "full": "A guilda está cheia.",
+      "dead": "Este jogador está atualmente nocauteado.",
+      "island": "Este jogador não pode entrar numa guilda a partir da ilha.",
+      "alreadyMember": "Este jogador já pertence a uma guilda.",
+      "sameGuild": "Este jogador não faz parte da sua guilda.",
+      "self": "Não pode fazer esta ação sobre si próprio.",
+      "alreadyElder": "Este membro já é ancião.",
+      "noElder": "A guilda não tem ancião.",
+      "blocked": "Este jogador já tem uma ação em curso."
+    },
+    "description": "Descrição da guilda",
+    "identity": "Identidade",
+    "descriptionUnchanged": "A descrição não mudou.",
+    "confirmDescription": "Nova descrição",
+    "descriptionPreview": "Vista pelos outros aventureiros",
+    "descriptionUpdated": "Descrição da guilda guardada",
+    "descriptionInvalid": "A descrição tem de conter entre {{min}} e {{max}} caracteres e respeitar as regras de nomes.",
+    "membership": "Pertença à guilda",
+    "leave": "Sair da guilda",
+    "leaveWarning": "Vai sair da guilda {{name}}.",
+    "dissolveWarning": "É o último membro de {{name}}. A sua saída eliminará definitivamente a guilda.",
+    "left": "Saiu da guilda {{name}}.",
+    "dissolved": "A guilda {{name}} foi dissolvida.",
+    "newChief": "A guilda é agora liderada por {{name}}.",
+    "forbidden": "O seu cargo na guilda não permite esta ação.",
+    "eyebrow": "Guilda",
+    "name": "Nome da guilda",
+    "noGuild": "Nenhuma guilda",
+    "joinHint": "A sua personagem ainda não pertence a nenhuma guilda. Um convite pode permitir-lhe entrar numa.",
+    "create": "Criar uma guilda",
+    "absent": {
+      "title": "Nenhum estandarte sob o qual marchar",
+      "description": "Uma guilda reúne aventureiros: juntos, constroem um domínio, abrigam mascotes e colhem todos os dias os frutos do seu entendimento.",
+      "perks": "O que uma guilda oferece",
+      "dailyBonus": "Um bónus diário beneficia todos os membros.",
+      "domain": "Um domínio para construir em conjunto, com loja e despensa.",
+      "shelter": "Um refúgio onde acolher e adotar mascotes.",
+      "createWithCost": "Fundar uma guilda · {{price}}",
+      "join": "Entrar numa guilda"
+    },
+    "founding": {
+      "eyebrow": "Fundação de uma guilda",
+      "description": "Um novo estandarte está prestes a ondular sobre o reino. Quem o funda torna-se líder e escolhe os aventureiros que marcharão sob as suas cores.",
+      "cost": "Custo da fundação",
+      "remaining": "Dinheiro restante",
+      "confirm": "Içar o estandarte",
+      "cancel": "Ainda não"
+    },
+    "founded": {
+      "eyebrow": "Guilda fundada",
+      "description": "O estandarte ondula agora ao vento. Só falta reunir aventureiros sob as suas cores.",
+      "enter": "Descobrir a guilda"
+    },
+    "recruitment": {
+      "title": "Recrutamento",
+      "statuses": {
+        "open": "Aberto",
+        "closed": "Fechado"
+      },
+      "openHint": "A guilda aparece aos aventureiros em busca de um estandarte: os que atingem a pontuação mínima entram sem convite.",
+      "closedHint": "A guilda mantém-se discreta: só um convite permite entrar nela.",
+      "minScore": "Pontuação mínima",
+      "lower": "Baixar",
+      "raise": "Subir",
+      "noOffice": "Construa um gabinete de recrutamento no domínio da guilda para a dar a conhecer a todos os aventureiros."
+    },
+    "join": {
+      "searchLabel": "Nome da guilda",
+      "search": "Procurar",
+      "suggestions": "Sugestões",
+      "suggested": "Guildas que lhe abrem as portas",
+      "results": "Guildas cujo nome contém « {{search}} »",
+      "yourScore": "A sua pontuação: {{score}} pontos.",
+      "caption": "Nível {{level}} · {{members}}/{{max}} membros · mínimo {{minScore}}",
+      "join": "Entrar em {{name}}",
+      "blockers": {
+        "full": "Esta guilda está cheia.",
+        "minScore": "A sua pontuação ainda é demasiado baixa para esta guilda."
+      },
+      "noSuggestion": "De momento, nenhuma guilda recruta aventureiros do seu calibre. Volte mais tarde ou procure uma guilda pelo nome.",
+      "noMatch": "Nenhuma guilda que esteja a recrutar tem este nome.",
+      "invitation": "Uma guilda também pode convidá-lo: o convite aparece então aqui mesmo."
+    },
+    "level": "Nível {{level}}",
+    "maxLevel": "Nível {{level}} · Máximo atingido",
+    "daily": "Bónus da guilda",
+    "dailyCooldown": "Próximo bónus dentro de {{duration}}. Intervalo entre dois bónus: {{total}}.",
+    "members": "Membros",
+    "noMembers": "Esta guilda já não tem nenhum membro.",
+    "you": "Você",
+    "yourMoney": "O seu dinheiro",
+    "memberRank": "Classificação geral: {{rank}}",
+    "onProbation": "à experiência",
+    "openProfile": "Ver o perfil",
+    "roles": {
+      "chief": "Líder",
+      "elder": "Ancião",
+      "member": "Membro"
+    },
+    "pages": {
+      "storage": "Armazém",
+      "shelter": "Refúgio",
+      "manage": "Gestão",
+      "domain": "Domínio",
+      "rankings": "Classificação",
+      "leave": "Sair",
+      "join": "Entrar numa guilda"
+    },
+    "domainLocks": {
+      "none": "A sua guilda ainda não tem domínio. Instale-o num notário, na cidade."
+    },
+    "dailyLocks": {
+      "cooldown": "Próximo bónus dentro de {{duration}}.",
+      "island": "Um membro está a explorar a ilha misteriosa: o bónus fica bloqueado até ao seu regresso."
+    },
+    "island": {
+      "isOnPveIsland": "Na ilha misteriosa",
+      "isOnBoat": "No barco"
+    },
+    "boatLock": "Este membro espera há demasiado tempo para que se possa juntar a ele.",
+    "errors": {
+      "alreadyMember": "Já pertence a uma guilda.",
+      "nameTaken": "Este nome de guilda já está a ser utilizado.",
+      "invalidName": "Este nome de guilda não é válido.",
+      "missingMoney": "Faltam-lhe {{money}} para criar esta guilda.",
+      "dailyIsland": "O bónus da guilda não pode ser utilizado a partir da ilha."
+    },
+    "rewards": {
+      "money": "Dinheiro",
+      "heal": "Vida restaurada",
+      "personalXp": "Experiência pessoal",
+      "guildXp": "Experiência de guilda",
+      "guildPoints": "Pontos de guilda",
+      "commonFood": "Doces",
+      "fullHeal": "Os membros foram totalmente curados.",
+      "badge": "O distintivo de guilda poderosa foi obtido.",
+      "superBadge": "O distintivo de guilda excecional foi obtido.",
+      "advanceTime": "A viagem dos membros avançou {{duration}}.",
+      "alteration": "Os efeitos de estado foram curados. Vida restaurada: {{health}}.",
+      "pet": "Uma mascote juntou-se ao refúgio: {{pet}}."
+    }
+  },
+  "expedition": {
+    "open": "Expedição",
+    "locationName": "{{icon}} {{name}}",
+    "destination": "Destino",
+    "duration": "Duração",
+    "risk": "Risco",
+    "provisions": "{{pet}} · {{rations}} na guilda",
+    "noProvisions": "{{pet}} · nenhuma provisão de guilda",
+    "cloneBonus": "Artefacto lendário",
+    "foodConsumed": "Rações consumidas",
+    "returnAt": "Regresso previsto",
+    "remaining": "Tempo restante",
+    "start": "Partir em expedição",
+    "recall": "Chamar a mascote",
+    "claim": "Recolher as recompensas",
+    "ready": "A sua mascote pode partir em expedição.",
+    "confirmRecall": "Chamar a sua mascote de volta?",
+    "recallWarning": "Chamá-la de volta põe fim à expedição e pode diminuir o moral da sua mascote.",
+    "cloneFound": "Talismã de clonagem obtido",
+    "itemFound": "Equipamento encontrado",
+    "seeItem": "Ver o equipamento encontrado",
+    "plannedDuration": "Duração anunciada antes da partida: {{duration}}",
+    "away": {
+      "exploring": "{{pet}} explora a região · regresso previsto em {{date}}",
+      "back": "{{pet}} está de volta: os seus achados só esperam por si."
+    },
+    "love": "Pontos de amor",
+    "badge": "Distintivo obtido: {{badge}}",
+    "titles": {
+      "expeditionChoice": "Escolher uma expedição",
+      "expeditionProgress": "Expedição em curso",
+      "expeditionFinished": "Expedição terminada"
+    },
+    "outcomes": {
+      "status": "Expedição",
+      "started": "Partida em expedição",
+      "cancelled": "Partida cancelada",
+      "recalled": "Expedição interrompida",
+      "resolved": "Resultado da expedição",
+      "error": "Expedição indisponível"
+    },
+    "resolvedTitles": {
+      "success": "Regresso triunfal",
+      "partial": "Regresso agridoce",
+      "failure": "Expedição falhada"
+    },
+    "insufficientFood": {
+      "noGuild": "Sem provisões de guilda, os riscos desta expedição são maiores.",
+      "guildNoFood": "As provisões da guilda eram insuficientes. Os riscos desta expedição são maiores."
+    },
+    "errors": {
+      "noPet": "Nenhuma mascote pode partir em expedição.",
+      "noExpedition": "Não há nenhuma expedição em curso.",
+      "expeditionNotComplete": "Esta expedição ainda não terminou.",
+      "invalidState": "A situação da sua mascote mudou. Consulte novamente as suas expedições.",
+      "expeditionInProgress": "A sua mascote já está em expedição.",
+      "noTalisman": "É necessário o talismã de ancoragem para enviar a sua mascote em expedição.",
+      "insufficientLove": "A sua mascote ainda não confia o suficiente em si para partir.",
+      "petHungry": "A sua mascote tem de ser alimentada antes de partir.",
+      "notOnContinent": "A sua personagem tem de estar no continente para começar uma expedição.",
+      "cannotRecallOnIsland": "Não pode chamar a sua mascote de volta enquanto explora a ilha."
+    }
+  },
+  "levelUp": {
+    "title": "Nível {{level}} atingido",
+    "healthRestored": "Vida restaurada",
+    "statsIncreased": "Estatísticas melhoradas",
+    "missionSlot": "Novo espaço de missão",
+    "stronger": "A sua personagem ganha experiência."
+  },
+  "kingChallenge": {
+    "weeklyScore": "Pontuação da semana",
+    "tiersReached": "Patamares superados",
+    "scoreProgress": "{{value, number}} / {{max, number}} {emote:unitValues.score}",
+    "reset": "Novo desafio",
+    "resetIn": "dentro de {{duration}}",
+    "tiers": "Patamares",
+    "tier": "Patamar {{tier}}",
+    "championTier": "Patamar do campeão",
+    "championNote": "O patamar do campeão exige uma pontuação digna dos melhores aventureiros das semanas anteriores.",
+    "tokenRule": "As fichas de um patamar só lhe são entregues se possuir menos de {{tokenCap}} fichas.",
+    "tokensHeld": "Já possui {{tokens}} fichas: fique abaixo de {{tokenCap}} para receber as dos próximos patamares.",
+    "profileTiers": "Patamares superados esta semana",
+    "toast": {
+      "title_one": "Patamar {{tier}} / {{tierCount}} do desafio do rei superado",
+      "title_other": "{{count}} patamares do desafio do rei superados ({{tier}} / {{tierCount}})",
+      "money": "Dinheiro +{{amount}}",
+      "tokens": "Fichas +{{amount}}",
+      "gems": "Gemas +{{amount}}",
+      "tokensWithheld": "Fichas não entregues: já possui {{tokens}}"
+    },
+    "title": "Desafio do rei"
+  },
+  "moments": {
+    "eyebrows": {
+      "badge": "Novo distintivo",
+      "mythicItem": "Objeto mítico",
+      "bossRecord": "Novo recorde"
+    },
+    "badgeProgress": "Distintivo {{owned}} de {{total}}",
+    "previousRecord": "Recorde anterior: nível {{level}}",
+    "firstWin": "Primeira vitória desta classe",
+    "share": "Partilhar este momento",
+    "shareFailed": "Não foi possível abrir a partilha neste aparelho."
+  },
+  "missions": {
+    "todo": "Por fazer",
+    "done": "Já cumpridas",
+    "kinds": {
+      "campaign": "Campanha · etapa {{value}} / {{max}}",
+      "daily": "Missão diária",
+      "side": "Missão secundária"
+    },
+    "progress": "Progresso",
+    "nothingToDo": "Nenhuma missão por fazer de momento.",
+    "dailyDone": "Missão diária cumprida · nova missão em {{date}}",
+    "campaignCompleted": "Terminou a campanha.",
+    "empty": "Nenhuma missão disponível.",
+    "resetsAt": "Renovação em {{date}}",
+    "expiresAt": "A terminar antes de {{date}}",
+    "risk": "{{icon}} {{risk}}",
+    "rewards": {
+      "section": "Recompensas por abrir",
+      "completed_one": "Missão cumprida",
+      "completed_other": "{{count}} missões cumpridas",
+      "toast": "Há uma recompensa à sua espera nas suas missões.",
+      "waiting_one": "Há uma recompensa de missão à sua espera",
+      "waiting_other": "Há {{count}} recompensas de missões à sua espera",
+      "claim_one": "Abrir a minha recompensa",
+      "claim_other": "Abrir as minhas {{count}} recompensas",
+      "title": "Recompensas obtidas",
+      "none": "Esta missão não dava nenhuma recompensa.",
+      "pet": "Mascote",
+      "recipe": "Receita",
+      "nextCampaign": "Próxima missão de campanha: {{mission}}",
+      "continue": "Continuar",
+      "types": {
+        "campaign": "Missão de campanha",
+        "daily": "Missão diária",
+        "sideMission": "Missão secundária"
+      }
+    }
+  },
+  "reference": {
+    "empty": "Nenhuma informação disponível.",
+    "percentage": "{{value, number}}%",
+    "guide": "Abrir o guia online",
+    "blessing": {
+      "activated": "Bênção ativada: {{name}}",
+      "contributors": "Contribuidores",
+      "triggeredBy": "Desencadeada por",
+      "topContributor": "Maior contribuidor",
+      "topAmount": "Contribuição",
+      "endsAt": "Fim da bênção",
+      "expiresAt": "Expiração do cofre",
+      "pool": "Cofre do Oráculo",
+      "unmet": {
+        "title": "O Oráculo ainda não o recebeu",
+        "description": "O seu altar ergue-se por vezes à beira das estradas. Encontre-o durante as suas viagens para lá deixar uma oferenda: as suas bênçãos beneficiam todo o reino, e poderá acompanhar aqui o cofre.",
+        "continue": "Voltar à estrada"
+      }
+    },
+    "badges": {
+      "total": "Distintivos obtidos: {{count}} / {{total}}",
+      "none": "Nenhum distintivo obtido por enquanto: toque aqui para ver os que pode ganhar.",
+      "noneOther": "Nenhum distintivo obtido por enquanto.",
+      "names": {
+        "top_v1_player": "Melhor jogador da primeira época",
+        "top_10_v1": "Top 10 da primeira época",
+        "bot_owner": "Criador do Crownicles",
+        "technical_team": "Equipa técnica",
+        "top_glory": "Topo da classificação de glória",
+        "support": "Equipa de suporte",
+        "contest": "Concurso da comunidade",
+        "major_bug_reporter": "Denúncia de um bug grave",
+        "random": "Distinção surpresa",
+        "first_20_members": "Primeiros membros",
+        "top_1_before_reset": "Primeiro antes da reposição a zero",
+        "rich": "Fortuna do reino",
+        "advertiser": "Embaixador",
+        "redactor": "Equipa de redação",
+        "translator": "Equipa de tradução",
+        "top_week": "Campeão da semana",
+        "christmas": "Festas de fim de ano",
+        "funny": "Humor notável",
+        "powerful_guild": "Guilda poderosa",
+        "very_powerful_guild": "Guilda excecional",
+        "tournament_winner": "Vencedor de torneio",
+        "early_class_adopter": "Pioneiro das classes",
+        "legendary_pet": "Mascote lendária",
+        "mission_completer": "Campanha cumprida",
+        "good_bug_reporter": "Denúncias úteis",
+        "animal_lover": "Amigo das mascotes",
+        "expert_expediteur": "Perito em expedições",
+        "oracle_patron": "Mecenas do Oráculo",
+        "sentimental_crafter": "Artesão sentimental",
+        "master_chef": "Chefe de cozinha"
+      }
+    }
+  },
+  "classes": {
+    "name": "{{icon}} {{name}}",
+    "yours": "A sua classe",
+    "change": "Mudar de classe",
+    "comparison": "Comparar as classes",
+    "attacks": "Ataques da classe",
+    "breathCost": "{{cost}} {emote:unitValues.breath}",
+    "tierKind": "Patamar {{tier}} · {{kind}}",
+    "current": "Atual",
+    "empty": "Nenhuma classe disponível.",
+    "cancelled": "Mudança de classe cancelada.",
+    "availableInDays_one": "Disponível dentro de {{count}} dia",
+    "availableInDays_other": "Disponível dentro de {{count}} dias",
+    "availableInHours_one": "Disponível dentro de {{count}} hora",
+    "availableInHours_other": "Disponível dentro de {{count}} horas",
+    "cooldownAfter": "Após uma mudança, a próxima estará disponível dentro de {{duration}}.",
+    "confirm": "Escolher a classe {{name}}?",
+    "choose": "Escolher esta classe",
+    "availableAt": "Será possível uma nova mudança em {{date}}.",
+    "outcomes": {
+      "success": "Classe alterada",
+      "cooldown": "Mudança indisponível",
+      "lostDefenseStyle": "A sua nova classe não conhece o seu estilo de defesa, {{style}}: foi abandonado."
+    },
+    "kinds": {
+      "basic": "Versátil",
+      "attack": "Ataque",
+      "defense": "Defesa",
+      "other": "Especializada"
+    }
+  },
+  "defense": {
+    "section": "Perante os ataques",
+    "title": "Estilo de defesa",
+    "entry": "A forma como a sua personagem combate quando outro jogador a ataca.",
+    "currentStyle": "Estilo atual: {{name}}",
+    "styles": "Estilos da sua classe",
+    "current": "Atual",
+    "choose": "Adotar este estilo",
+    "alreadyCurrent": "Este estilo já o defende.",
+    "won_one": "{{count}} bem-sucedida em {{total}}",
+    "won_other": "{{count}} bem-sucedidas em {{total}}",
+    "changed": "Estilo de defesa alterado",
+    "changedTo": "A partir de agora, a sua personagem defender-se-á com o estilo {{name}}.",
+    "changedToRandom": "A sua personagem mudará de estilo de defesa em cada combate."
+  },
+  "profile": {
+    "eyebrow": "Perfil",
+    "subtitle": "{{className}} · nível {{level, number}} · {{location}}",
+    "level": "Nível {{level}}",
+    "titles": {
+      "information": "Informações",
+      "scoreAndRank": "Pontuação e classificação",
+      "statistics": "Estatísticas",
+      "missions": "Missões",
+      "unlock": "$t(app:utilities.unlock)",
+      "classes": "Classes",
+      "badges": "Distintivos",
+      "rarity": "Raridades",
+      "guide": "Guia",
+      "blessing": "Bênçãos",
+      "gloryAndLeague": "Glória e liga",
+      "status": "Tempo restante",
+      "cooking": "Cozinha",
+      "guild": "Guilda",
+      "destination": "Destino",
+      "pet": "Mascote",
+      "inventory": "Inventário",
+      "rankings": "$t(app:arena.pages.rankings)"
+    },
+    "fields": {
+      "health": "Vida",
+      "experience": "Experiência",
+      "money": "Dinheiro",
+      "tokens": "Fichas",
+      "energy": "Energia",
+      "attack": "Ataque",
+      "defense": "Defesa",
+      "speed": "Velocidade",
+      "breath": "Fôlego",
+      "breathRegen": "Recup. fôlego",
+      "gems": "Gemas",
+      "campaign": "Campanha",
+      "rank": "Classificação",
+      "score": "Pontuação",
+      "gloryRank": "Classificação de glória",
+      "glory": "Pontos de glória",
+      "league": "Liga",
+      "effect": "Estado",
+      "cooking": "Grau",
+      "guild": "Guilda",
+      "location": "Posição",
+      "pet": "Mascote"
+    },
+    "formats": {
+      "number": "{{value, number}}",
+      "progress": "{{value, number}} / {{max, number}}",
+      "rank": "{{rank, number}} / {{players, number}}",
+      "cooking": "Nível {{level, number}} · {{grade}}"
+    },
+    "values": {
+      "none": "Nenhum",
+      "unknown": "Classe desconhecida",
+      "unknownLocation": "Local desconhecido",
+      "unranked": "Sem classificação",
+      "affection": "{{icon}} {{affection}} · {{timeLeft}}",
+      "debt": "Dívida com o notário: {{debt}}. O seu dinheiro fica congelado enquanto ela não for paga."
+    },
+    "inventory": {
+      "empty": "Nenhum objeto para mostrar",
+      "emptySlot": "Espaço vazio"
+    },
+    "notFound": "Perfil não encontrado"
+  },
+  "notifications": {
+    "channels": {
+      "report": "Relatórios de viagem",
+      "dailyBonus": "Bónus diário",
+      "energy": "Energia",
+      "guildDaily": "Bónus da guilda",
+      "guildKick": "Expulsão da guilda",
+      "guildStatusChange": "Cargo na guilda",
+      "playerFreedFromJail": "Libertação da prisão",
+      "fightChallenge": "Ataques na arena",
+      "petExpedition": "Expedições da mascote",
+      "gardenPlantReady": "Plantas prontas a colher",
+      "gardenAllPlantsReady": "Jardim todo pronto",
+      "royalLetter": "Carta do rei",
+      "alterationsEnded": "Fim dos efeitos de estado e recuperação"
+    },
+    "push": {
+      "report": {
+        "title": "Chegada ao destino",
+        "body": "Chegou a {{destination}}, a continuação da sua aventura espera por si."
+      },
+      "dailyBonus": {
+        "title": "Bónus diário",
+        "body": "O seu bónus diário está novamente disponível."
+      },
+      "energy": {
+        "title": "Energia no máximo",
+        "body": "Recuperou toda a sua energia: a arena espera por si."
+      },
+      "guildDaily": {
+        "title": "Bónus da guilda",
+        "body": "{{pseudo}} recolheu o bónus diário da sua guilda."
+      },
+      "guildKick": {
+        "title": "Expulsão da guilda",
+        "body": "{{pseudo}} expulsou-o da guilda {{guildName}}."
+      },
+      "guildStatusChange": {
+        "title": "Guilda {{guildName}}",
+        "body": {
+          "becomeChief": "É agora líder da guilda {{guildName}}.",
+          "becomeElder": "Foi promovido a ancião da guilda {{guildName}}.",
+          "becomeMember": "Já não é ancião da guilda {{guildName}}."
+        }
+      },
+      "playerFreedFromJail": {
+        "title": "Fora da prisão",
+        "body": "{{pseudo}} libertou-o da prisão, já pode voltar à estrada."
+      },
+      "fightChallenge": {
+        "title": "Ataque na arena",
+        "body": "{{pseudo}} atacou-o. O desfecho do combate espera por si no seu histórico."
+      },
+      "petExpedition": {
+        "title": "Regresso de expedição",
+        "body": "{{pet}} regressou da expedição e talvez tenha trazido tesouros."
+      },
+      "gardenPlantReady": {
+        "title": "No jardim",
+        "body_one": "Uma planta do seu jardim está pronta a colher: {{plants}}.",
+        "body_other": "Há plantas do seu jardim prontas a colher: {{plants}}."
+      },
+      "gardenAllPlantsReady": {
+        "title": "No jardim",
+        "body": "Todas as plantas do seu jardim estão prontas a colher, está na hora de passar por casa!"
+      },
+      "royalLetter": {
+        "title": "Carta do rei",
+        "body": "Há uma carta do rei à sua espera."
+      },
+      "alterationsEnded": {
+        "title": "Recuperação",
+        "body": {
+          "ended": "Fim natural: {{alterations}}.",
+          "recovered": "Recuperou todas as suas forças! Parta de novo com 100% da sua vida."
+        }
+      }
+    }
+  },
+  "affection": {
+    "title": "Afeção",
+    "timeLeft": "Ainda {{time}}",
+    "ending": "Prestes a terminar",
+    "atLeast": {
+      "eventEnd": "Pelo menos {{time}}, depois até ao fim de um evento",
+      "destinationChoice": "Pelo menos {{time}}, depois até à próxima escolha de destino"
+    },
+    "until": {
+      "eventEnd": "Até ao fim do próximo evento",
+      "destinationChoice": "Até à próxima escolha de destino"
+    },
+    "naturalEnd": "Fim natural",
+    "inherited": "Mantém também os efeitos de: {{affection}}.",
+    "remedies": "Remédios",
+    "atHand": "À mão",
+    "availableIn": "Disponível dentro de {{time}}.",
+    "fullCure": "Cura totalmente a afeção.",
+    "partialCure": "Cura parcial, restará: {{affection}}.",
+    "cures": "Cura: {{affection}}",
+    "curesPartly": "Cura em parte: {{affection}} → {{remaining}}",
+    "curedByRemedy": "Cura: {{affections}}",
+    "healthPotions_one": "Uma poção de cura retira {{count}} minuto por ponto de vida indicado, mesmo que a sua vida esteja no máximo.",
+    "healthPotions_other": "Uma poção de cura retira {{count}} minutos por ponto de vida indicado, mesmo que a sua vida esteja no máximo.",
+    "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** agravou o dano sofrido em **{{amount, number}}** {emote:unitValues.lostHealth}.",
+    "prolonged": "Duração prolongada. {{timeLeft}}",
+    "replaces": "Substitui: {{affection}}",
+    "activity": "{{activity}}: ainda {{time}} antes de voltar a partir",
+    "news": {
+      "fallen": "Nova afeção: {{affection}}",
+      "prolonged": "Afeção prolongada: {{affection}}",
+      "seeRemedies": "Consulte os remédios a partir da sua aventura.",
+      "ended": "Terminado: {{affection}}",
+      "healthLost": "O seu estado custa-lhe vida pelo caminho.",
+      "healthAffected": "O seu estado pesa na sua saúde",
+      "lost": "Perdeu-se no caminho",
+      "lostTowards": "Parte ao acaso em direção a {{destination}}."
+    }
+  },
+  "quests": {
+    "title": "Demandas",
+    "ongoing": "Em curso",
+    "done": "Terminadas",
+    "completed": "Demanda cumprida",
+    "collection": "Coleção a completar",
+    "currentStep": "Próxima etapa",
+    "steps": "Etapas",
+    "toast": {
+      "obtained": "Nova demanda: {{quest}}",
+      "progressed": "{{quest}}",
+      "completed": "Demanda cumprida: {{quest}}",
+      "nextStep": "Próxima etapa: {{step}}",
+      "found": "{{done}} / {{total}}"
+    }
+  }
+}

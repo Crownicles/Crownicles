@@ -162,11 +162,11 @@
       "other": "{{pseudo}} is currently fished!"
     },
     "notStartedHint": {
-      "self": "Use the {command:report} command to start your adventure!",
+      "self": "Use {command:report} to start your adventure!",
       "other": "Unable to perform this action."
     },
     "deadHint": {
-      "self": "You can revive by using the {command:respawn} command to continue playing.",
+      "self": "You can revive with {command:respawn} to continue playing.",
       "other": "Unable to perform this action."
     }
   },

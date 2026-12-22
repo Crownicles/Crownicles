@@ -85,18 +85,18 @@
       "An island is made up of a finite number of locations. Once you've visited the last place, you'll be taken back to the main continent",
       "The mysterious island changes every week",
       "When fighting a monster, if the maximum number of turns is exceeded, the monster will quickly become very powerful",
-      "If a member of your guild wants to join you on the boat, they can run {command:joinboat}",
+      "If a member of your guild wants to join you on the boat, they can do so from {command:joinboat}",
       "The actions available when fighting animals depend on your stats, your items, your pets, etc.",
       "The island's hostility won't do you any favors when it comes to adventure. But if you join forces with members of your guild, you'll be much stronger together",
-      "The {command:map} command shows the map of the island",
+      "The map of the island can be seen from {command:map}",
       "You can choose to leave the island after each monster fight. If your energy is low, it's better to leave while you're still conscious",
       "Some actions, such as drinking potions, accessing the store or obtaining daily bonuses, are unavailable on the island",
       "Your level does not influence the number of guild points, but it does influence other rewards",
       "Winning against a monster further out on the island will earn you more guild points than those at the start",
       "It is said that if several members of a single guild are on the island at the same time, it is possible to combine each other's forces to perform a devastating attack",
       "Your guild members can help you fight monsters when you visit a mysterious island",
-      "You can see which members of your guild are on a mysterious island by using the command {command:guild}",
-      "The {command:guild} command lets you see the number of allies who will help you on the mysterious island",
+      "You can see which members of your guild are on a mysterious island from {command:guild}",
+      "The number of allies who will help you on the mysterious island can be seen from {command:guild}",
       "An \"ally\" is a member of your guild who is currently on the mysterious island or has recently left it"
     ]
   },
@@ -123,13 +123,13 @@
       "fail": "You lose at the man's game. However, participation was free. So you decide to continue on your way."
     },
     "medium": {
-      "success": "You try your luck and win the game. The man rewards you appropriately. However, you lose **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "You take part in the man's game. However, you don't win, so you leave hoping for better luck next time. Taking part in the lottery will have cost you **{{lostTimeDisplay}} :clock2:**."
+      "success": "You try your luck and win the game. The man rewards you appropriately. However, you lose **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "You take part in the man's game. However, you don't win, so you leave hoping for better luck next time. Taking part in the lottery will have cost you **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "You win the man's game. As a result, he rewards you graciously. However, you lose **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "You seize your chance. Unfortunately, you don't win. Maybe you'll be luckier next time. Taking part in the lottery will have cost you **{{lostTimeDisplay}} :clock2:**.",
-      "failWithMalus": "You bet a hundred coins on the man's game. You lose, however, and leave, disappointed at having lost **{{money, number}}** {emote:unitValues.lostMoney}. Taking part in the lottery will also have cost you **{{lostTimeDisplay}}. :clock2:**."
+      "success": "You win the man's game. As a result, he rewards you graciously. However, you lose **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "You seize your chance. Unfortunately, you don't win. Maybe you'll be luckier next time. Taking part in the lottery will have cost you **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "You bet a hundred coins on the man's game. You lose, however, and leave, disappointed at having lost **{{money, number}}** {emote:unitValues.lostMoney}. Taking part in the lottery will also have cost you **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "poor": "You try to fool the man and wager a large sum. Unfortunately for you, the merchant doubts your good faith, and unable to prove any wealth, you are ruthlessly rejected.",
     "end": "Without paying any further attention to the individual, you continue on your way.",
@@ -181,7 +181,7 @@
     "penalties": {
       "health": "Your lukewarm response immediately cools his enthusiasm. Disappointed, he abruptly turns his back on you. Turning away yourself, you trip on a shiny paving stone and injure yourself **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "money": "Vexed by your lack of wonder, he demands an offering \"for the upkeep of the sacred kilns and the glory of the craftsmen\". To get rid of this nuisance, you reluctantly hand him **{{amount, number}} {emote:unitValues.lostMoney}**.",
-      "time": "The stranger stubbornly refuses to let you leave without reliving every marvel of the city in detail. His interminable ranting delays you by **{{amountDisplay}} :clock2:**."
+      "time": "The stranger stubbornly refuses to let you leave without reliving every marvel of the city in detail. His interminable ranting delays you by **{{amountDisplay}} {emote:clocks.10}**."
     },
     "failureFallback": "The stranger bows with disappointed stiffness before disappearing into the throng of passers-by, leaving you to meditate bitterly on your lack of enthusiasm."
   },
@@ -515,8 +515,8 @@
     ],
     "reward": "{emote:unitValues.money} Money: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Points: **The number of points will depend on your final ranking.**\n{emote:rewards.item} A random equipment.",
     "endMessage": "\n\n{emote:commands.report} \"Have an adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) that will find this text, **if you keep your glory until the end of the season**, you will be able to win these rewards:\n\n{{rewards}}\"\n\nYou will be back on your way, while enjoying your {{time}} bonus .",
-    "notEnoughFight": "\n\n{emote:commands.report} \"Have an adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) that will find this text, **if you perform some battles using the {command:fight}command**, you will be able to win these rewards:\n\n{{rewards}}\n\nYou will quickly get back on your way Fear of failing to fight enough players before the end of the {{time}} season.",
-    "rewardToday": "\n\n{emote:commands.report} \"**League rewards are available!** Collect your reward before the end of the week using the {command:leaguebonus} command!\"\n\nYou resume your journey, looking forward to collecting your bonus."
+    "notEnoughFight": "\n\n{emote:commands.report} \"To the adventurer belonging to the {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) who finds this text, **if you complete a few fights from {command:fight}**, you will be able to win these rewards:\n\n{{rewards}}\"\n\nYou quickly get back on your way, fearing that you won't manage to fight enough players before the season ends {{time}}.",
+    "rewardToday": "\n\n{emote:commands.report} \"**League rewards are available!** Collect your reward before the end of the week from {command:leaguebonus}!\"\n\nYou resume your journey, looking forward to collecting your bonus."
   },
   "winGuildXP": {
     "stories": [
@@ -693,9 +693,9 @@
         ],
         "2": {
           "time": [
-            "As you resume your journey, you realize that this stop was longer than you had anticipated. You lose **{{lostTimeDisplay}} :clock2:**",
-            "As you leave, you realize just how much time you've wasted on this preparation. You lose **{{lostTimeDisplay}} :clock2:**",
-            "As you retrace your steps, you begin to regret the time you wasted waiting for this preparation. You lose **{{lostTimeDisplay}} :clock2:**"
+            "As you resume your journey, you realize that this stop was longer than you had anticipated. You lose **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "As you leave, you realize just how much time you've wasted on this preparation. You lose **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "As you retrace your steps, you begin to regret the time you wasted waiting for this preparation. You lose **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
             "Once the potion is finished, you decide to take a sip. Immediately, you are transported through an intense hallucination. Your future doesn't look too promising... {emote:effects.scared}",
@@ -1178,18 +1178,18 @@
         "While wanting to play with **{{pet}}**, you strike her with a blow. Injured, you take her to a vet so she can be healed. After her recovery, the healer charges you **{{amount, number}}** {emote:unitValues.lostMoney}."
       ],
       "loseTime_m": [
-        "By calling back **{{pet}}** so that he stays close to you, you lose **{{amountDisplay}}** :clock2:.",
-        "You feel that **{{pet}}** doesn't seem to want to move. You decide to pull him by force. Because of him, you lose **{{amountDisplay}}** :clock2:.",
-        "You see **{{pet}}** running towards you, pursued by a wild {{randomAnimal}}! You flee with him. The chase has cost you **{{amountDisplay}}** :clock2: along the way.",
-        "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers take fright of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** :clock2: along the way.",
-        "You discover that **{{pet}}** is staring at the ground and decides to dig a hole. What emerges is a closed chest. After several attempts, you manage to open it, but it's empty. This mishap has cost you **{{amountDisplay}}** :clock2:."
+        "By constantly calling **{{pet}}** back so that he stays close to you, you lose **{{amountDisplay}}** {emote:clocks.10}.",
+        "You feel that **{{pet}}** doesn't seem to want to move. You decide to pull him by force. Because of him, you lose **{{amountDisplay}}** {emote:clocks.10}.",
+        "You see **{{pet}}** running towards you, pursued by a wild {{randomAnimal}}! You flee with him. The chase has cost you **{{amountDisplay}}** {emote:clocks.10} along the way.",
+        "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers take fright of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** {emote:clocks.10} along the way.",
+        "You discover that **{{pet}}** is staring at the ground and decides to dig a hole. What emerges is a closed chest. After several attempts, you manage to open it, but it's empty. This mishap has cost you **{{amountDisplay}}** {emote:clocks.10}."
       ],
       "loseTime_f": [
-        "If you keep calling **{{pet}}** so that she stays close to you, you lose **{{amountDisplay}}** :clock2:.",
-        "You feel that **{{pet}}** doesn't seem to want to move. Nevertheless, you decide to pull her by force. Because of her, you lose **{{amountDisplay}}** :clock2:.",
-        "You see **{{pet}}** running towards you, pursued by a wild {{randomAnimal}}! You flee with her. This chase has caused you to lose **{{amountDisplay}}** :clock2: along the way.",
-        "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers take fright of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** :clock2: along the way.",
-        "You discover that **{{pet}}** is staring at the ground and decides to dig a hole. She pulls out a closed chest. After several attempts, you manage to open it, but it's empty. This mishap has cost you **{{amountDisplay}}** :clock2:."
+        "By constantly calling **{{pet}}** back so that she stays close to you, you lose **{{amountDisplay}}** {emote:clocks.10}.",
+        "You feel that **{{pet}}** doesn't seem to want to move. Nevertheless, you decide to pull her by force. Because of her, you lose **{{amountDisplay}}** {emote:clocks.10}.",
+        "You see **{{pet}}** running towards you, pursued by a wild {{randomAnimal}}! You flee with her. This chase has caused you to lose **{{amountDisplay}}** {emote:clocks.10} along the way.",
+        "As you enter a village, you hear a rumor that a pet resembling **{{pet}}** is attacking villagers. On seeing you, the villagers take fright of you and your pet, and you are immediately chased out of the village. As a result of this mishap, you lost **{{amountDisplay}}** {emote:clocks.10} along the way.",
+        "You discover that **{{pet}}** is staring at the ground and decides to dig a hole. She pulls out a closed chest. After several attempts, you manage to open it, but it's empty. This mishap has cost you **{{amountDisplay}}** {emote:clocks.10}."
       ],
       "petFlee_m": [
         "This was unavoidable, after all of this mistreatment. **{{pet}}** doesn't respect you and runs away from you. You can't find him and lose him forever...",
@@ -2620,7 +2620,7 @@
       ]
     },
     "talismanReceived": [
-      "Velanna watches you in silence for a few long seconds. Then, slowly, she extracts from her satchel a pendant of black stone veined with gold. The $t(models:talisman.anchor) pulses with a soft glow. You've proved yourself: take care of **{{pet}}**, for the bond between master and beast is sacred. She places the talisman in your hand and closes your fingers over it, inviting you to explore the world.\n\nYou receive the $t(models:talisman.anchor)! You can now send your pet on an expedition from {command:pet}."
+      "Velanna watches you in silence for a few long seconds. Then, slowly, she extracts from her satchel a pendant of black stone veined with gold. The $t(models:talisman.anchor) pulses with a soft glow. You've proved yourself: take care of **{{pet}}**, for the bond between master and beast is sacred. She places the talisman in your hand and closes your fingers over it, inviting you to explore the world.\n\nYou receive the $t(models:talisman.anchor)! From now on, you can send your pet on an expedition from {command:pet}."
     ],
     "expeditionBonus": {
       "points": "Velanna emerges from the shadows and puts a hand on your shoulder. She senses the presence of **{{pet}}** leagues away and smiles, a rare sight. Your pet explores bravely and $t(models:talisman.anchor) strengthens your bond. Your perseverance pays off. You win **{{bonusPoints}} {emote:unitValues.score}**!",
@@ -2689,7 +2689,7 @@
       "You remain motionless, lost in thought. The oracle waits patiently, then, noticing your lack of reaction, turns away to the altar and resumes her silent vigil.",
       "Silence stretches out between you and the oracle. Eventually, he drops his hands and returns to his contemplation of the runes, leaving you to continue on your way."
     ],
-    "firstEncounter": "a golden glow through the fog draws you to a stone altar covered with ancient runes. A veiled-faced oracle stands motionless before the edifice.\n\nWith a slow gesture, he points to the altar: the runes tell the story of blessings, ancestral forces that travelers can awaken by joining their offerings. When the collective pot reaches its threshold, a blessing is showered on every adventurer in the world, conferring temporary power.\n\nThe oracle approaches and traces a runic mark on your wrist with his fingertips. Your skin tingles where the incandescent lines are etched, then the sensation subsides. This mark now links you to the mysteries of the altar. You can check the status of your blessings at any time using the {command:blessing}command."
+    "firstEncounter": "a golden glow through the fog draws you to a stone altar covered with ancient runes. A veiled-faced oracle stands motionless before the edifice.\n\nWith a slow gesture, he points to the altar: the runes tell the story of blessings, ancestral forces that travelers can awaken by joining their offerings. When the collective pot reaches its threshold, a blessing is showered on every adventurer in the world, conferring temporary power.\n\nThe oracle approaches and traces a runic mark on your wrist with his fingertips. Your skin tingles where the incandescent lines are etched, then the sensation subsides. This mark now links you to the mysteries of the altar. You can check the status of the blessings at any time from {command:blessing}."
   },
   "farmer": {
     "stories": [

@@ -91,6 +91,35 @@
       }
     }
   },
+  "guildRecruitment": {
+    "description": "Die Rekrutierung der Gilde öffnen oder schließen und den Mindestscore festlegen.",
+    "name": "rekrutierunggilde",
+    "options": {
+      "status": {
+        "description": "Die Rekrutierung öffnen oder schließen.",
+        "name": "status"
+      },
+      "minimum": {
+        "description": "Der Mindestscore, um der Gilde beizutreten.",
+        "name": "minimum"
+      }
+    },
+    "statuses": {
+      "open": "Offen",
+      "closed": "Geschlossen"
+    },
+    "minimumChoice": "{{score, number}} Punkte"
+  },
+  "guildJoin": {
+    "description": "Einer Gilde mit offener Rekrutierung beitreten.",
+    "name": "beitretengilde",
+    "options": {
+      "name": {
+        "description": "Eine Gilde nach ihrem Namen suchen.",
+        "name": "name"
+      }
+    }
+  },
   "guildInvite": {
     "description": "Werben Sie ein neues Mitglied für Ihre Gilde.",
     "name": "einladungguilde",

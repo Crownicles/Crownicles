@@ -162,11 +162,11 @@
       "other": "{{pseudo}} è attualmente avvelenato!"
     },
     "notStartedHint": {
-      "self": "{command:report} Utilizzate il comando per iniziare la vostra avventura!",
+      "self": "Utilizzate {command:report} per iniziare la vostra avventura!",
       "other": "Impossibile eseguire questa azione."
     },
     "deadHint": {
-      "self": "{command:respawn} È possibile utilizzare il comando per continuare a giocare.",
+      "self": "Potete tornare in vita tramite {command:respawn} per continuare a giocare.",
       "other": "Impossibile eseguire questa azione."
     }
   },

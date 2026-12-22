@@ -1670,8 +1670,11 @@
     "collectRent": "Die Miete für eine Wohnung einziehen",
     "commandFightHistory": "Kampfverlauf anzeigen",
     "commandMap": "Den Befehl {command:map} ausführen",
+    "commandMap_app": "Die Karte ansehen",
     "commandMission": "Machen Sie die Bestellung {command:missions}",
+    "commandMission_app": "Die Missionen ansehen",
     "commandReport": "Machen Sie die Bestellung {command:report}",
+    "commandReport_app": "Den Reisebericht ansehen",
     "cookPotionRarity": "Einen Zaubertrank der Seltenheitsstufe „ {{variantText}} “ oder höher brauen",
     "cookRecipes_one": "Zubereitung von „ {{count}} “ – Rezept",
     "cookRecipes_other": "{{count}} -Rezepte zubereiten",
@@ -1798,7 +1801,8 @@
     "winAnyBossWithDifferentClasses_one": "Bezwinge {{count}} boss",
     "winAnyBossWithDifferentClasses_other": "Besiege Bosse mithilfe von {{count}} verschiedenen Klassen.",
     "winBossWithDifferentClasses_one": "Besiege den Endboss einer Insel (nur der letzte Endboss jeder Insel zählt)",
-    "winBossWithDifferentClasses_other": "Besiege Endbosse auf Inseln mit {{count}} verschiedenen Klassen (nur der letzte Boss auf jeder Insel zählt)."
+    "winBossWithDifferentClasses_other": "Besiege Endbosse auf Inseln mit {{count}} verschiedenen Klassen (nur der letzte Boss auf jeder Insel zählt).",
+    "commandHelp_app": "Die Anleitung ansehen"
   },
   "missionVariants": {
     "default": "{{variant}}",

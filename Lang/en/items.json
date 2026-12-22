@@ -2,10 +2,14 @@
   "armorsFieldName": "Armor/Shield:",
   "stat": "{{value}}",
   "statNerf": "~~{{oldDisplay}}~~ {{max}}",
+  "armor_one": "Armor",
+  "armor_other": "Armor",
   "attack": "{emote:unitValues.attack} {{value, number}}",
   "defense": "{emote:unitValues.defense} {{value, number}}",
   "nameDisplay": "{emote:{{itemCategory}}.{{itemId}}} **$t(models:{{itemCategory}}.{{itemId}})**",
   "objectsFieldName": "Object:",
+  "object_one": "Object",
+  "object_other": "Objects",
   "objectsNatures": [
     "{emote:itemNatures.0} No effect",
     "{emote:itemNatures.1} Health + {{power, number}} per day",
@@ -16,7 +20,19 @@
     "{emote:itemNatures.6} Money + {{power, number}} per day",
     "{emote:itemNatures.7} Energy + {{power, number}} per day"
   ],
+  "objectsNaturesWithoutEmote": [
+    "No effect",
+    "Health + {{power}} per day",
+    "Speed + {{power}} during fights",
+    "Attack + {{power}} during fights",
+    "Defense + {{power}} during fights",
+    "Advances time by {{power}} every day",
+    "Money + {{power}} per day",
+    "Energy + {{power}} per day"
+  ],
   "potionsFieldName": "Potion:",
+  "potion_one": "Potion",
+  "potion_other": "Potions",
   "potionsNatures": [
     "{emote:itemNatures.0} No effect",
     "{emote:itemNatures.1} Health + {{power, number}}",
@@ -27,6 +43,16 @@
     "{emote:itemNatures.6} Money + {{power, number}}",
     "{emote:itemNatures.7} Energy + {{power, number}}",
     "{emote:itemNatures.8} Treats: {{affections}}"
+  ],
+  "potionsNaturesWithoutEmote": [
+    "No effect",
+    "Health + {{power}}",
+    "Speed + {{power}} during the next fight",
+    "Attack + {{power}} during the next fight",
+    "Defense + {{power}} during the next fight",
+    "Advances time by {{power}}",
+    "Money + {{power}}",
+    "Energy + {{power}}"
   ],
   "rarities": [
     "{emote:rarity.0} Basic",
@@ -39,8 +65,21 @@
     "{emote:rarity.7} Legendary",
     "{emote:rarity.8} Mythical"
   ],
+  "raritiesWithoutEmote": [
+    "Basic",
+    "Common",
+    "Uncommon",
+    "Exotic",
+    "Rare",
+    "Special",
+    "Epic",
+    "Legendary",
+    "Mythical"
+  ],
   "speed": "{emote:unitValues.speed} {{value, number}}",
   "weaponsFieldName": "Weapon:",
+  "weapon_one": "Weapon",
+  "weapon_other": "Weapons",
   "mainItemsFieldNoUpgradeNoEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}}",
   "mainItemsFieldNoUpgradeEnchant": "**{{emote}} {{name}}** | {{rarity}} | {{values}} | {{enchantEmote}} {{enchant}}",
   "mainItemsFieldUpgrade": "**{{emote}} {{name}} (lvl {{level}})** | {{rarity}} | {{values}}",

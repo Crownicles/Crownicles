@@ -91,6 +91,35 @@
       }
     }
   },
+  "guildRecruitment": {
+    "description": "Open or close the guild's recruitment and choose the minimum score required.",
+    "name": "guildrecruitment",
+    "options": {
+      "status": {
+        "description": "Open or close recruitment.",
+        "name": "status"
+      },
+      "minimum": {
+        "description": "The minimum score to join the guild.",
+        "name": "minimum"
+      }
+    },
+    "statuses": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "minimumChoice": "{{score, number}} points"
+  },
+  "guildJoin": {
+    "description": "Join a recruiting guild.",
+    "name": "guildjoin",
+    "options": {
+      "name": {
+        "description": "Search for a guild by name.",
+        "name": "name"
+      }
+    }
+  },
   "guildInvite": {
     "description": "Invite a new member in your guild.",
     "name": "guildinvite",

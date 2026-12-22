@@ -1670,8 +1670,11 @@
     "collectRent": "Cobrar el alquiler de una vivienda",
     "commandFightHistory": "Consultar el historial de combates",
     "commandMap": "Ejecutar el comando {command:map}",
+    "commandMap_app": "Consultar el mapa",
     "commandMission": "{command:missions}Encargar",
+    "commandMission_app": "Consultar las misiones",
     "commandReport": "{command:report}Encargar",
+    "commandReport_app": "Consultar el informe de viaje",
     "cookPotionRarity": "Preparar una poción de rareza {{variantText}} o superior",
     "cookRecipes_one": "Preparar la receta de « {{count}}»",
     "cookRecipes_other": "Preparar {{count}} recetas",
@@ -1798,7 +1801,8 @@
     "winAnyBossWithDifferentClasses_one": "Derrota al jefe de {{count}}",
     "winAnyBossWithDifferentClasses_other": "Derrota a los jefes usando {{count}} clases diferentes",
     "winBossWithDifferentClasses_one": "Derrota a un jefe final de isla (solo cuenta el último jefe de cada isla)",
-    "winBossWithDifferentClasses_other": "Derrota a los jefes finales de las islas usando {{count}} clases diferentes (solo cuenta el último jefe de cada isla)."
+    "winBossWithDifferentClasses_other": "Derrota a los jefes finales de las islas usando {{count}} clases diferentes (solo cuenta el último jefe de cada isla).",
+    "commandHelp_app": "Consultar la guía"
   },
   "missionVariants": {
     "default": "{{variant}}",

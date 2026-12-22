@@ -85,18 +85,18 @@
       "Uma ilha é composta por um número finito de locais. Depois de visitares o último local, serás levado de volta ao continente.",
       "A Ilha Misteriosa muda todas as semanas",
       "Ao lutar contra um monstro, se o número máximo de turnos for ultrapassado, o monstro tornar-se-á rapidamente muito poderoso.",
-      "{command:joinboat}Se um membro da tua guilda quiser juntar-se a ti no barco, pode correr .",
+      "Se um membro da sua guilda quiser juntar-se a si no barco, pode fazê-lo com {command:joinboat}",
       "As acções disponíveis quando se luta contra animais dependem das suas estatísticas, itens, animais de estimação, etc.",
       "A hostilidade da ilha não te favorecerá em nada quando se trata de aventuras. Mas se juntares forças com os membros do teu grémio, juntos serão muito mais fortes.",
-      "{command:map} Clique para ver um mapa da ilha",
+      "Para ver o mapa da ilha, consulte {command:map}",
       "Podes optar por abandonar a ilha depois de cada combate com monstros. Se a tua energia estiver baixa, é melhor ires embora enquanto ainda estás consciente.",
       "Certas acções, como beber uma poção, aceder à loja ou obter bónus diários, não estão disponíveis na ilha.",
       "O seu nível não afecta o número de pontos de guilda, mas afecta outras recompensas",
       "Se ganhares a um monstro mais afastado da ilha, ganhas mais pontos de guilda do que os que ganhaste no início.",
       "Diz-se que se vários membros do mesmo grémio estiverem na ilha ao mesmo tempo, é possível combinar as forças de cada um para fazer um ataque devastador.",
       "Os membros do teu grémio podem ajudar-te a combater monstros quando visitas uma ilha misteriosa.",
-      "{command:guild}Podes usar o comando para veres quais os membros da tua guilda que estão numa ilha misteriosa.",
-      "{command:guild} O comando permite-lhe ver o número de aliados que o ajudarão na ilha misteriosa.",
+      "Para ver os membros da sua guilda que estão numa ilha misteriosa, consulte {command:guild}",
+      "Para ver o número de aliados que o ajudarão na ilha misteriosa, consulte {command:guild}",
       "Um \"aliado\" é um membro do teu grémio que está atualmente na ilha misteriosa ou que partiu recentemente."
     ]
   },
@@ -123,13 +123,13 @@
       "fail": "Perde-se no jogo dos homens. No entanto, a participação era gratuita. Por isso, decide continuar o seu caminho."
     },
     "medium": {
-      "success": "Tentas a tua sorte e ganhas o jogo. O homem recompensa-o adequadamente. No entanto, perde **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "Participa no jogo do homem. Mas não ganha e vai-se embora na esperança de ter mais sorte da próxima vez. Participar na lotaria ter-lhe-á custado **{{lostTimeDisplay}} :clock2:**."
+      "success": "Tenta a sua sorte e ganha o jogo. O homem recompensa-o devidamente. No entanto, perde **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Participa no jogo do homem. Mas não ganha e vai-se embora na esperança de ter mais sorte da próxima vez. Participar na lotaria ter-lhe-á custado **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "hard": {
-      "success": "Ganhaste o jogo do homem. Como resultado, ele recompensa-o generosamente. No entanto, perde **{{lostTimeDisplay}} :clock2:**.",
-      "fail": "Aproveita a sua oportunidade. Infelizmente, não ganha. Talvez tenha mais sorte da próxima vez. Participar na lotaria ter-lhe-á custado **{{lostTimeDisplay}} :clock2:**.",
-      "failWithMalus": "Aposta cem moedas no jogo do homem. No entanto, perde e vai-se embora, desiludido por ter perdido **{{money, number}}** {emote:unitValues.lostMoney}. Participar na lotaria também te terá feito perder **{{lostTimeDisplay}} :clock2:**."
+      "success": "Ganha o jogo do homem. Como resultado, ele recompensa-o generosamente. No entanto, perde **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "fail": "Aproveita a sua oportunidade. Infelizmente, não ganha. Talvez tenha mais sorte da próxima vez. Participar na lotaria ter-lhe-á custado **{{lostTimeDisplay}} {emote:clocks.10}**.",
+      "failWithMalus": "Aposta cem moedas no jogo do homem. No entanto, perde e vai-se embora, desiludido por ter perdido **{{money, number}}** {emote:unitValues.lostMoney}. Além disso, participar na lotaria tê-lo-á feito perder **{{lostTimeDisplay}} {emote:clocks.10}**."
     },
     "poor": "Tenta enganar o homem para que lhe pague uma grande quantia de dinheiro. Infelizmente para ti, o lojista duvida da tua boa fé e, incapaz de provar qualquer riqueza, és impiedosamente rejeitado.",
     "end": "Sem prestar mais atenção ao indivíduo, continua o seu caminho.",
@@ -181,7 +181,7 @@
     "penalties": {
       "health": "A sua reação morna diminui imediatamente o seu entusiasmo. Desapontado, ele vira-lhe abruptamente as costas. Quando te viras, tropeças numa pedra brilhante do pavimento e magoas-te **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "money": "Irritado com a tua falta de admiração, ele exige uma doação \"para a manutenção dos fornos sagrados e para a glória dos artesãos\". Para te livrares deste incómodo, cede-lhe com relutância **{{amount, number}}. {emote:unitValues.lostMoney}**.",
-      "time": "O desconhecido recusa-se obstinadamente a deixá-lo partir sem lhe dar uma descrição pormenorizada de todas as maravilhas da cidade. A sua interminável conversa atrasa-o em **{{amountDisplay}} :clock2:**."
+      "time": "O desconhecido recusa-se obstinadamente a deixá-lo partir sem lhe fazer uma descrição pormenorizada de todas as maravilhas da cidade. A sua interminável conversa atrasa-o em **{{amountDisplay}} {emote:clocks.10}**."
     },
     "failureFallback": "O estranho faz uma vénia com uma rigidez desapontada antes de desaparecer no meio da multidão de transeuntes, deixando-o a refletir amargamente sobre a sua falta de entusiasmo."
   },
@@ -515,8 +515,8 @@
     ],
     "reward": "{emote:unitValues.money} Prata: **{{money, number}}**\n{emote:unitValues.xp} XP : **{{xp, number}}**\n{emote:unitValues.score} Pontos: **O número de pontos dependerá da tua classificação final.\n{emote:rewards.item} Equipamento aleatório.",
     "endMessage": "\n\n{emote:commands.report} \"Ao aventureiro pertencente à {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) que encontrar este texto, **se mantiveres a tua glória até ao fim da época**, podes ganhar estas recompensas:\n\n{{rewards}}\"\n\nVoltas a partir, ansioso por receber o teu bónus {{time}}.",
-    "notEnoughFight": "\n\n{emote:commands.report} \"Para o aventureiro pertencente à {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) que encontrar este texto, **se travar algumas batalhas usando o comando {command:fight}**, pode ganhar estas recompensas:\n\n{{rewards}}\"\n\nVoltaste a partir rapidamente, receando não conseguir lutar com jogadores suficientes antes do final da época {{time}}.",
-    "rewardToday": "\n\n{emote:commands.report} \"Receba a sua recompensa antes do fim da semana, encomendando {command:leaguebonus} .\"\n\nEstá de volta ao seu caminho, ansioso por receber o seu bónus."
+    "notEnoughFight": "\n\n{emote:commands.report} \"Ao aventureiro pertencente à {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) que encontrar este texto: **se travar alguns combates com {command:fight}**, poderá ganhar estas recompensas:\n\n{{rewards}}\"\n\nVolta rapidamente à estrada, receando não conseguir combater jogadores suficientes antes do fim da época {{time}}.",
+    "rewardToday": "\n\n{emote:commands.report} \"**As recompensas de liga estão disponíveis!** Recolha a sua recompensa antes do fim da semana com {command:leaguebonus}!\"\n\nVolta à estrada, contente por poder recolher o seu bónus."
   },
   "winGuildXP": {
     "stories": [
@@ -693,9 +693,9 @@
         ],
         "2": {
           "time": [
-            "Ao retomar a viagem, apercebe-se de que esta paragem foi mais longa do que tinha previsto. Perde **{{lostTimeDisplay}} :clock2:**",
-            "Ao partir de novo, apercebe-se de quanto tempo perdeu com esta preparação. Perde **{{lostTimeDisplay}} :clock2:**",
-            "Ao refazer os seus passos, começa a arrepender-se do tempo que perdeu à espera desta preparação. Perde **{{lostTimeDisplay}} :clock2:**"
+            "Ao retomar a viagem, apercebe-se de que esta paragem foi mais longa do que tinha previsto. Perde **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "Ao partir de novo, apercebe-se de quanto tempo perdeu com esta preparação. Perde **{{lostTimeDisplay}} {emote:clocks.10}**",
+            "Ao refazer os seus passos, começa a arrepender-se do tempo que perdeu à espera desta preparação. Perde **{{lostTimeDisplay}} {emote:clocks.10}**"
           ],
           "scared": [
             "Depois de terminares a poção, decides tomar um gole. De imediato, és transportado para uma alucinação intensa. O teu futuro não parece muito promissor... {emote:effects.scared}",
@@ -1178,18 +1178,18 @@
         "Ao tentar brincar com **{{pet}}**, atingiu-a acidentalmente. Ferida, leva-a a um curandeiro para ser tratada. Depois de a tratar, o curandeiro livra-a de **{{amount, number}}** {emote:unitValues.lostMoney}."
       ],
       "loseTime_m": [
-        "Se continuar a chamar **{{pet}}** para que ele fique perto de si, perderá **{{amountDisplay}}** :clock2:.",
-        "Sente que **{{pet}}** não parece querer mexer-se. Decide puxá-lo à força na mesma. Por causa dele, perde **{{amountDisplay}}** :clock2:.",
-        "Vês **{{pet}}** a correr na tua direção, perseguido por {{randomAnimal}} sauvage! Foge com ele. A perseguição fez com que perdesses **{{amountDisplay}}** :clock2: pelo caminho.",
-        "Ao entrar numa aldeia, ouve um boato de que um animal de estimação parecido com o **{{pet}}** está a atacar os aldeões. Ao ver-te, os aldeões assustam-se contigo e com o teu animal de estimação e és imediatamente expulso da aldeia. Como resultado deste contratempo, perdeste **{{amountDisplay}}** :clock2: pelo caminho.",
-        "Descobre que **{{pet}}** está a olhar para o chão e decide cavar um buraco. Sai um cofre fechado. Depois de várias tentativas, consegues abri-lo, mas está vazio. Este contratempo custou-lhe **{{amountDisplay}}** :clock2:."
+        "De tanto chamar **{{pet}}** para que ele fique perto de si, perde **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sente que **{{pet}}** não parece querer mexer-se. Decide puxá-lo à força na mesma. Por causa dele, perde **{{amountDisplay}}** {emote:clocks.10}.",
+        "Vê **{{pet}}** a correr na sua direção, perseguido por {{randomAnimal}} selvagem! Foge com ele. Esta perseguição fê-lo perder **{{amountDisplay}}** {emote:clocks.10} pelo caminho.",
+        "Ao entrar numa aldeia, ouve um boato de que um animal de estimação parecido com **{{pet}}** andaria a atacar os aldeões. Ao vê-lo, os habitantes assustam-se consigo e com o seu animal de estimação e é imediatamente expulso da aldeia. Este contratempo fê-lo perder **{{amountDisplay}}** {emote:clocks.10} pelo caminho.",
+        "Descobre que **{{pet}}** está a olhar insistentemente para o chão e decide lá cavar um buraco. Ele tira de lá um cofre fechado. Depois de várias tentativas, consegue abri-lo, mas está vazio. Este contratempo custou-lhe **{{amountDisplay}}** {emote:clocks.10}."
       ],
       "loseTime_f": [
-        "Se continuar a chamar **{{pet}}** para que ela fique perto de si, perderá **{{amountDisplay}}** :clock2:.",
-        "Sente que **{{pet}}** não parece querer mexer-se. Decide puxá-la à força na mesma. Por causa dela, perde **{{amountDisplay}}** :clock2:.",
-        "Vês **{{pet}}** a correr na tua direção, perseguido por {{randomAnimal}} sauvage! Foge com ela. Esta perseguição fez com que perdesses **{{amountDisplay}}** :clock2: pelo caminho.",
-        "Ao entrar numa aldeia, ouve um rumor de que um animal de estimação parecido com o **{{pet}}** está a atacar os aldeões. Ao ver-te, os habitantes assustam-se contigo e com o teu animal de estimação e és imediatamente expulso da aldeia. Como resultado deste contratempo, perdeste **{{amountDisplay}}** :clock2: pelo caminho.",
-        "Descobre que **{{pet}}** está a olhar para o chão e decide cavar um buraco. Ela tira uma arca fechada. Depois de várias tentativas, consegue abri-la, mas está vazia. Este contratempo custou-lhe **{{amountDisplay}}** :clock2:."
+        "De tanto chamar **{{pet}}** para que ela fique perto de si, perde **{{amountDisplay}}** {emote:clocks.10}.",
+        "Sente que **{{pet}}** não parece querer mexer-se. Decide puxá-la à força na mesma. Por causa dela, perde **{{amountDisplay}}** {emote:clocks.10}.",
+        "Vê **{{pet}}** a correr na sua direção, perseguida por {{randomAnimal}} selvagem! Foge com ela. Esta perseguição fê-lo perder **{{amountDisplay}}** {emote:clocks.10} pelo caminho.",
+        "Ao entrar numa aldeia, ouve um boato de que um animal de estimação parecido com **{{pet}}** andaria a atacar os aldeões. Ao vê-lo, os habitantes assustam-se consigo e com o seu animal de estimação e é imediatamente expulso da aldeia. Este contratempo fê-lo perder **{{amountDisplay}}** {emote:clocks.10} pelo caminho.",
+        "Descobre que **{{pet}}** está a olhar insistentemente para o chão e decide lá cavar um buraco. Ela tira de lá um cofre fechado. Depois de várias tentativas, consegue abri-lo, mas está vazio. Este contratempo custou-lhe **{{amountDisplay}}** {emote:clocks.10}."
       ],
       "petFlee_m": [
         "{{pet}}Depois de tantos maus tratos, era inevitável. ** Não te respeita e foge para longe. Não o consegues encontrar e perdê-lo para sempre...",
@@ -2620,7 +2620,7 @@
       ]
     },
     "talismanReceived": [
-      "Velanna observa-o em silêncio durante longos segundos. Depois, lentamente, ela extrai da sua bolsa um pendente de pedra negra veada de ouro. O $t(models:talisman.anchor) pulsa com um brilho suave. Provou o seu valor: cuide de **{{pet}}**, pois o laço entre um mestre e a sua besta é sagrado. Ela coloca o talismã na sua mão e fecha os seus dedos sobre ele, convidando-o a explorar o mundo.\n\nRecebe o $t(models:talisman.anchor)! Pode agora enviar o seu familiar em expedição através do comando {command:pet}."
+      "Velanna observa-o em silêncio durante longos segundos. Depois, lentamente, tira da sua bolsa um pendente de pedra negra com veios de ouro. O $t(models:talisman.anchor) pulsa com um brilho suave. Provou o seu valor: cuide de **{{pet}}**, pois o laço entre um dono e o seu animal é sagrado. Ela coloca o talismã na sua mão e fecha os seus dedos sobre ele, convidando-o a explorar o mundo.\n\nRecebe o $t(models:talisman.anchor)! Pode agora enviar o seu animal de estimação em expedição com {command:pet}."
     ],
     "expeditionBonus": {
       "points": "Velanna surge das sombras e coloca uma mão no seu ombro. Ela percebe a presença de **{{pet}}** a léguas daqui e sorri, um espetáculo raro. O seu familiar explora corajosamente e o $t(models:talisman.anchor) reforça o vosso laço. A sua perseverança compensa. Ganha **{{bonusPoints}} {emote:unitValues.score}**!",
@@ -2689,7 +2689,7 @@
       "Fica imóvel, perdido em pensamentos. O oráculo espera pacientemente, depois, notando a tua falta de reação, vira-se para o altar e retoma a sua vigília silenciosa.",
       "O silêncio estende-se entre si e o oráculo. O oráculo pousa finalmente as mãos e volta a contemplar as runas, deixando-o continuar o seu caminho."
     ],
-    "firstEncounter": "Um brilho dourado através do nevoeiro atrai-o para um altar de pedra coberto de runas antigas. Um oráculo de rosto velado permanece imóvel em frente ao edifício.\n\nCom um gesto lento, ele aponta para o altar: as runas contam a história das bênçãos, as forças ancestrais que os viajantes podem despertar juntando as suas oferendas. Quando o gatinho coletivo atinge o seu limiar, uma bênção é derramada sobre todos os aventureiros do mundo, dando-lhes um poder temporário.\n\nO oráculo aproxima-se e traça uma marca rúnica no teu pulso com a ponta dos dedos. A tua pele fica com um formigueiro onde as linhas incandescentes estão gravadas, mas depois a sensação desaparece. Esta marca liga-te agora aos mistérios do altar. Podes verificar o estado das bênçãos a qualquer momento usando o comando em {command:blessing}."
+    "firstEncounter": "um brilho dourado através do nevoeiro atrai-o para um altar de pedra coberto de runas antigas. Um oráculo de rosto velado permanece imóvel diante do edifício.\n\nCom um gesto lento, ele aponta para o altar: as runas contam a história das bênçãos, forças ancestrais que os viajantes podem despertar unindo as suas oferendas. Quando o cofre coletivo atinge o seu limiar, uma bênção derrama-se sobre todos os aventureiros do mundo, dando-lhes um poder temporário.\n\nO oráculo aproxima-se e traça com a ponta dos dedos uma marca rúnica no seu pulso. A pele formiga onde as linhas incandescentes se gravam, depois a sensação acalma. Esta marca liga-o agora aos mistérios do altar. Para ver o estado das bênçãos a qualquer momento, consulte {command:blessing}."
   },
   "farmer": {
     "stories": [
