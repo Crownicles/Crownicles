@@ -82,7 +82,7 @@ describe("recruitment settings", () => {
 
 	it("explains that the guild needs an office first", async () => {
 		jest.mocked(GameClient.request).mockResolvedValueOnce({
-			kind: "alternative", packetName: GuildRecruitmentErrorRes.wireName, packet: makeFromServerPacket(GuildRecruitmentErrorRes, { error: GUILD_RECRUITMENT_ERRORS.NO_OFFICE })
+			kind: "alternative", packetName: GuildRecruitmentErrorRes.wireName, packet: { error: GUILD_RECRUITMENT_ERRORS.NO_OFFICE } as GuildRecruitmentErrorRes
 		});
 		await render(<RecruitmentSettings />);
 		expect(await screen.findByText("app:guild.recruitment.noOffice")).toBeTruthy();
@@ -129,7 +129,7 @@ describe("joining a guild", () => {
 	it("says why the guild refused the player", async () => {
 		suggest();
 		jest.mocked(GameClient.request).mockResolvedValueOnce({
-			kind: "alternative", packetName: GuildJoinErrorRes.wireName, packet: makeFromServerPacket(GuildJoinErrorRes, { error: GUILD_JOIN_ERRORS.CLOSED })
+			kind: "alternative", packetName: GuildJoinErrorRes.wireName, packet: { error: GUILD_JOIN_ERRORS.CLOSED } as GuildJoinErrorRes
 		});
 		await render(withClient(<GuildJoin />));
 		await fireEvent.press(await screen.findByRole("button", { name: "Aurore" }));

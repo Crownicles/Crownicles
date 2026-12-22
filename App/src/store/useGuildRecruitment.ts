@@ -38,8 +38,9 @@ function answerMessage<Answer extends GuildRecruitmentRes | GuildRecruitmentList
 	if (answer.kind === "timeout") {
 		return i18n.t("app:common.connectionError");
 	}
-	if (answer.kind === "alternative" && answer.packet instanceof GuildJoinErrorRes) {
-		return i18n.t(`commands:guildJoin.errors.${answer.packet.error}`, { minScore: answer.packet.minScore });
+	if (answer.kind === "alternative" && answer.packetName === GuildJoinErrorRes.wireName) {
+		const refusal = answer.packet as GuildJoinErrorRes;
+		return i18n.t(`commands:guildJoin.errors.${refusal.error}`, { minScore: refusal.minScore });
 	}
 	return null;
 }
@@ -50,8 +51,10 @@ function recruitmentState(answer: GameAnswer<GuildRecruitmentRes>): RecruitmentS
 			status: "ready", settings: answer.packet.settings
 		};
 	}
-	const refusal = answer.kind === "alternative" ? answer.packet : null;
-	return refusal instanceof GuildRecruitmentErrorRes && refusal.error === GUILD_RECRUITMENT_ERRORS.NO_OFFICE ? { status: "noOffice" } : { status: "failed" };
+	const refusal = answer.kind === "alternative" && answer.packetName === GuildRecruitmentErrorRes.wireName
+		? answer.packet as GuildRecruitmentErrorRes
+		: null;
+	return { status: refusal?.error === GUILD_RECRUITMENT_ERRORS.NO_OFFICE ? "noOffice" : "failed" };
 }
 
 function requestRecruitment(change: RecruitmentChange): Promise<GameAnswer<GuildRecruitmentRes>> {
