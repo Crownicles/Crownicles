@@ -301,13 +301,13 @@
     ],
     "pet_on_expedition": [
       "Te cruzas con {{playerDisplay}} en tu camino. Su mascota **{{petEmote}}** **{{petName}}** no está hoy con él, ¡lo ha enviado de expedición! Este entrenador sí que sabe optimizar la relación con su compañero.",
-      "{{playerDisplay}} camina solo, sin su fiel **{{petEmote}}**{{petName}}**. Mientras charlamos, te enteras de que ha enviado a su mascota a explorar tierras lejanas. ¡Un auténtico maestro adiestrador!",
-      "{{playerDisplay}} no tiene hoy a su mascota con él. Explica con orgullo que su **{{petEmote}}**{{petName}}** se ha ido de expedición. ¡Qué confianza mutua!"
+      "{{playerDisplay}} camina solo, sin su fiel mascota **{{petEmote}}** **{{petName}}**. Mientras charlamos, te enteras de que ha enviado a su mascota a explorar tierras lejanas. ¡Un auténtico maestro adiestrador!",
+      "{{playerDisplay}} no tiene hoy a su mascota con él. Explica con orgullo que su mascota **{{petEmote}}** **{{petName}}** se ha ido de expedición. ¡Qué confianza mutua!"
     ],
     "pet_clone": [
       "{{playerDisplay}} pasa junto a ti con... ¿una extraña criatura translúcida? Es **{{petEmote}}** **{{petName}}**, pero algo no está del todo bien. El animal parece casi fantasmal, como si no estuviera realmente allí...",
-      "Miras a {{playerDisplay}} con expresión desconcertada. Su **{{petEmote}}** **{{petName}}** parece... extraño. Translúcido, casi etéreo. Te explica que un antiguo talismán le permite conservar un clon de su compañero mientras el verdadero explora el mundo.",
-      "¿Es un fantasma? No, es el **{{petEmote}}** **{{petName}}** de {{playerDisplay}}, pero su silueta es extrañamente transparente. ¡La magia de un $t(models:talisman.clone), te dice, mientras su verdadero compañero está en expedición!"
+      "Miras a {{playerDisplay}} con expresión desconcertada. Su mascota **{{petEmote}}** **{{petName}}** parece... extraña. Translúcida, casi etérea. Te explica que un antiguo talismán le permite conservar un clon de su compañero mientras el verdadero explora el mundo.",
+      "¿Es un fantasma? No, es **{{petEmote}}** **{{petName}}**, la mascota de {{playerDisplay}}, pero su silueta es extrañamente transparente. ¡La magia de un $t(models:talisman.clone), te dice, mientras su verdadero compañero está en expedición!"
     ],
     "guild_chief": [
       "¡Que no cunda el pánico! {{playerDisplay}}{{guildName}}Usted está pasando , líder del gremio ** **.",
@@ -401,18 +401,18 @@
     ],
     "same_pet": [
       "¡Oh! {{playerDisplay}} tiene el mismo tipo de mascota que tú! Su **{{petEmote}}** **{{petName}}** y el tuyo parecen llevarse muy bien.",
-      "¡Qué casualidad! {{playerDisplay}} también se pasea con un **{{petEmote}}** **{{petName}}** ! Tus dos compañeros se miran con curiosidad.",
-      "Te encuentras con {{playerDisplay}} acompañado de un **{{petEmote}}** **{{petName}}**, ¡igual que tú! Las dos mascotas se olisquean amistosamente."
+      "¡Qué casualidad! {{playerDisplay}} también se pasea con una mascota de la misma especie que la tuya: **{{petEmote}}** **{{petName}}**. Vuestros dos compañeros se miran con curiosidad.",
+      "Te encuentras con {{playerDisplay}} en compañía de **{{petEmote}}** **{{petName}}**, ¡una mascota de la misma especie que la tuya! Las dos mascotas se olisquean amistosamente."
     ],
     "flying_pet": [
-      "Miras hacia arriba y ves a la mascota de {{playerDisplay}} : ¡un magnífico **{{petEmote}}** **{{petName}}** que se eleva majestuosamente por los aires!",
-      "El **{{petEmote}}** **{{petName}}** de {{playerDisplay}} sobrevuela el camino, agitando graciosamente sus alas. ¡Qué espectáculo!",
-      "{{playerDisplay}} pasa volando junto a ti mientras su **{{petEmote}}**{{petName}}** gira en el cielo sobre su cabeza. Te maravillas ante esta criatura alada."
+      "Miras hacia arriba y ves a **{{petEmote}}** **{{petName}}**, la mascota de {{playerDisplay}}, ¡que se eleva majestuosamente por los aires!",
+      "**{{petEmote}}** **{{petName}}**, la mascota de {{playerDisplay}}, sobrevuela el camino agitando graciosamente sus alas. ¡Qué espectáculo!",
+      "{{playerDisplay}} pasa junto a ti mientras su mascota **{{petEmote}}** **{{petName}}** gira en el cielo sobre su cabeza. Te maravillas ante esta criatura alada."
     ],
     "aquatic_pet": [
-      "{{playerDisplay}} ¡transporte su **{{petEmote}}** **{{petName}}** en un acuario portátil! Esta criatura acuática parece feliz en su pequeño hábitat.",
-      "Observas con curiosidad cómo {{playerDisplay}}, una criatura acuática, nada feliz en su mágica burbuja de agua.{{petEmote}}** **{{petName}}**.",
-      "El compañero acuático de {{playerDisplay}}, un **{{petEmote}}** **{{petName}}**, flota junto a él en una esfera de agua encantada. ¡Fascinante!"
+      "{{playerDisplay}} transporta a su mascota **{{petEmote}}** **{{petName}}** en un acuario portátil. ¡Esta criatura acuática parece feliz en su pequeño hábitat!",
+      "Observas con curiosidad a **{{petEmote}}** **{{petName}}**, la mascota de {{playerDisplay}}: una criatura acuática que nada feliz en su mágica burbuja de agua.",
+      "El compañero acuático de {{playerDisplay}}, **{{petEmote}}** **{{petName}}**, flota junto a él en una esfera de agua encantada. ¡Fascinante!"
     ],
     "beaten_magma_titan": [
       "{{playerDisplay}} ¡te dice orgulloso que se ha cargado al Titán de Magma en el nivel **{{bossLevel, number}}**! Ya no teme a las llamas.",

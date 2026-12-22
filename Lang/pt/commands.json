@@ -32,7 +32,7 @@
     "defaultPetName": "o seu animal de estimação",
     "petPhrases": [
       "{emote:petCommand.pet} A sua mão acaricia **{{petName}}** que se esfrega em si com o maior afeto.",
-      "{emote:petCommand.pet} Sob o seu toque benevolente, **{{petName}}** parece cheio de contentamento.",
+      "{emote:petCommand.pet} Sob o seu toque benevolente, **{{petName}}** parece transbordar de contentamento.",
       "{emote:petCommand.pet} As tuas carícias acalmam **{{petName}}** que ronrona como um sussurro suave.",
       "{emote:petCommand.pet} Com grande fervor, **{{petName}}** lambe a tua mão em sinal de devoção.",
       "{emote:petCommand.pet} A cauda de **{{petName}}** está a abanar de pura alegria com as suas atenções.",
@@ -147,7 +147,7 @@
     "recallButton": "Ligar de volta",
     "closeButton": "Continuar a explorar",
     "chooseExpeditionTitle": "{{pseudo}}novas remessas disponíveis",
-    "chooseExpedition": "O $t(models:talisman.anchor) vibra suavemente na sua mala. Vários destinos surgem na sua mente, revelados pela magia do artefacto. {{petDisplay}} está ansioso, pronto para partir à descoberta de uma dessas regiões:",
+    "chooseExpedition": "O $t(models:talisman.anchor) vibra suavemente na sua mala. Vários destinos surgem na sua mente, revelados pela magia do artefacto. {{petDisplay}} mal pode esperar por explorar uma dessas regiões:",
     "selectPlaceholder": "Escolher um destino...",
     "distantExpeditionPrefix": "Expedição de longa distância: {{location}}",
     "expeditionOption": {
@@ -1460,7 +1460,7 @@
             "5": "Sublimar"
           },
           "noWood": "{emote:messages.refuse} Não tens lenha para acender o fogão. Recolhe lenha nas tuas expedições!",
-          "woodConfirm": "{emote:messages.info} Já não tens madeira comum. **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** será usado para acender o fogão. Confirmar?",
+          "woodConfirm": "{emote:messages.info} Já não tens madeira comum. Este material será utilizado para acender o fogão: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**. Confirmar?",
           "confirmButton": "Confirmar",
           "cancelButton": "Cancelar",
           "levelInfo": "{emote:unitValues.xp} Nível **{{level}}** ({{grade}}) - Prepare receitas de nível **{{maxLevel}}** ou inferior para obter melhores resultados.",
@@ -1481,7 +1481,7 @@
           "levelUpWithGrade": "Foi promovido ao **nível {{level}}** de cozinha! Nova classificação: **{{grade}}**",
           "levelUpTitle": "{emote:city.homeUpgrades.cooking} {{pseudo}}, um novo nível de cozinha!",
           "masterChefBadgeEarned": "\n{emote:badges.master_chef} Os teus esforços na cozinha foram finalmente reconhecidos: recebeste um emblema, **Chef de cozinha**!",
-          "materialSaved": "{emote:messages.validate} Graças à tua experiência, um **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** foi poupado!",
+          "materialSaved": "{emote:messages.validate} Graças à tua experiência, poupaste este material: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
           "bonusOutput": "{emote:city.homeUpgrades.cooking} **A tua mestria permitiu-te duplicar a XP ganha e melhorar o resultado desta preparação!",
           "petFoodStored_one": "{emote:messages.validate} **{{count}} {{food}}** foi adicionada ao armazenamento da vossa guilda.",
           "petFoodStored_other": "{emote:messages.validate} **{{count}} {{food}}** foram adicionados ao armazenamento da sua guilda.",
@@ -1490,7 +1490,7 @@
           "petFedFromSurplus": "{emote:messages.validate} O seu animal de estimação comeu uma ração de **{{food}}** diretamente do forno!",
           "surplusRecycled": "{emote:messages.info} Os excedentes alimentares foram reciclados para **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**.",
           "materialCrafted": "Obteve **{{quantity}} {emote:messages.validate} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** !",
-          "woodConsumed": "{emote:materials.{{woodId}}} $t(models:materials.{{woodId}}) consumido",
+          "woodConsumed": "Madeira consumida: {emote:materials.{{woodId}}} $t(models:materials.{{woodId}})",
           "woodSaved": "{emote:messages.validate} A sua experiência poupou-lhe madeira! ({emote:materials.{{woodId}}} $t(models:materials.{{woodId}}))",
           "pinnedRecipeTitle": "{emote:messages.pin} **Receita afixada** - {emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Nível {{level}})",
           "pinnedReady": "\n{emote:messages.validate} Tem todos os ingredientes para esta receita!",
@@ -1549,7 +1549,7 @@
           "trainingGround": "{Menagerie Niv.{{level}} ({{cost}} {emote:city.guildDomain.trainingGround})"
         },
         "upgradeConfirmDescription": "{Esta validação irá melhorar **{{building}}** em ** {{level}}** para **{{cost}} {emote:unitValues.money}** do Tesouro.\n\nPosição de caixa atual: **{{treasury}} {emote:unitValues.money}**",
-        "upgradeSuccess": "{O trabalho foi concluído! **{{building}}** foi atualizado para **nível {{level}}**.\n{A equipa ganha **{{xpGained, number}}** pontos de experiência.",
+        "upgradeSuccess": "{emote:messages.info} O trabalho foi concluído! O edifício **{{building}}** foi melhorado para o **nível {{level}}**.\n{emote:unitValues.xp} A guilda ganha **{{xpGained, number}}** pontos de experiência.",
         "upgradeError": "A atualização falhou: outro membro pode ter acabado de efetuar uma operação na Guild. Reiniciar {command:report} para ver o estado atual.",
         "buildings": {
           "shop": "Loja",
@@ -2812,7 +2812,7 @@
     },
     "petReactions": {
       "loveGain": [
-        "{{pet}} está exultante com a sua vitória! Ele salta orgulhosamente em torno de {{player}}.",
+        "{{pet}} exulta de alegria com esta vitória e salta orgulhosamente em torno de {{player}}!",
         "{{pet}} sorri de orgulho e salta alegremente em {{player}} !",
         "{{pet}} está radiante e mostra a sua alegria circulando em torno de {{player}}.",
         "{{pet}} explode de felicidade e desfila orgulhosamente em frente a {{player}} !",
@@ -2834,26 +2834,26 @@
         "{{pet}} sorri de felicidade e rodopia orgulhosamente em {{player}} ."
       ],
       "trained": [
-        "{{pet}} mantém-se calmo e contente, prova da sua excelente formação.",
+        "{{pet}} mantém a calma com satisfação, prova da sua excelente formação.",
         "{{pet}} mostra uma segurança tranquila, testemunhando a sua perfeita disciplina.",
-        "{{pet}} ergue-se orgulhosamente, como o companheiro bem treinado que é.",
+        "{{pet}} ergue-se orgulhosamente, como um companheiro bem treinado.",
         "{{pet}} mantém a sua compostura habitual, sinal de uma formação exemplar.",
         "{{pet}} mostra uma satisfação contida, digna de um animal bem treinado.",
         "{{pet}} mantém a sua calma lendária, prova da sua formação completa.",
         "{{pet}} permanece estoico, como um companheiro perfeitamente disciplinado.",
         "{{pet}} apresenta um orgulho comedido, caraterístico de uma excelente dressage.",
         "{{pet}} mantém o seu comportamento calmo, sinal de uma educação irrepreensível.",
-        "{{pet}} permanece sereno, como qualquer animal de estimação bem treinado.",
+        "{{pet}} conserva toda a sua serenidade, como qualquer animal de estimação bem treinado.",
         "{{pet}} mantém o seu equilíbrio habitual, fruto de um treino rigoroso.",
         "{{pet}} permanece imperturbável, prova do seu perfeito condicionamento.",
         "{{pet}} apresenta a dignidade tranquila que é a marca de qualidade da dressage.",
         "{{pet}} mantém a calma, o que atesta a sua formação exemplar.",
         "{{pet}} permanece impassível, sinal de um treino bem feito.",
         "{{pet}} mantém a sua atitude disciplinada, prova de uma educação bem sucedida.",
-        "{{pet}} mantém-se composto, como um companheiro perfeitamente formado.",
+        "{{pet}} mantém a compostura, como um companheiro perfeitamente formado.",
         "{{pet}} apresenta uma serenidade controlada, fruto de uma excelente formação.",
         "{{pet}} mantém a sua compostura, um sinal de disciplina impecável.",
-        "{{pet}} permanece equilibrado, como qualquer animal bem treinado."
+        "{{pet}} mantém o equilíbrio, como qualquer animal bem treinado."
       ]
     },
     "fightActionChoose": {
@@ -2865,54 +2865,54 @@
       "intro": "{{emote}} |{{fighter}}** ",
       "attacksResults": {
         "critical": [
-          "executa um {{attack}} ! Executado na perfeição!",
-          "faz um {{attack}} ! Ela é tão bonita!",
-          "é um excelente {{attack}} ! Executado na perfeição!",
-          "realiza um {{attack}} ! Um sucesso incrível!",
-          "faz um {{attack}} ! Totalmente brutal!",
-          "faz um {{attack}} ! Foi uma jogada arriscada, mas valeu a pena!",
-          "Bom {{attack}} !",
-          "utilizar um {{attack}} ! É PERFEITO!",
-          "usa um {{attack}} ! Magistral!",
-          "cria um sublime {{attack}} !",
-          "executa um {{attack}} ! É perfeito!",
-          "faz um {{attack}} ! O assalto é absolutamente louco!",
-          "atinge o seu adversário com um {{attack}} ! Sem piedade!",
-          "realiza um {{attack}} ! É amor à primeira vista!",
-          "faz um {{attack}} ! OH MEU DEUS É INACREDITÁVEL!",
-          "escolhe um {{attack}} ! Que grande iniciativa!",
-          "faz um {{attack}} ! É um excelente {{attack}} !",
-          "executa um {{attack}} ! Acerto crítico!",
-          "ataca o seu adversário com um {{attack}} !"
+          "executa {{article}} {{attack}}! Execução perfeita!",
+          "executa {{article}} {{attack}}! É magnífico!",
+          "executa {{article}} {{attack}} de forma soberba! Execução perfeita!",
+          "executa {{article}} {{attack}}! Que sucesso incrível!",
+          "executa {{article}} {{attack}}! É totalmente brutal!",
+          "executa {{article}} {{attack}}! Era arriscado, mas valeu a pena!",
+          "lança {{article}} {{attack}} com brio!",
+          "utiliza {{article}} {{attack}}! É PERFEITO!",
+          "utiliza {{article}} {{attack}}! É magistral!",
+          "executa {{article}} {{attack}} de forma sublime!",
+          "executa {{article}} {{attack}}! É perfeito!",
+          "executa {{article}} {{attack}}! O assalto é absolutamente louco!",
+          "atinge o seu adversário com {{article}} {{attack}}! Sem piedade!",
+          "executa {{article}} {{attack}}! É amor à primeira vista!",
+          "executa {{article}} {{attack}}! OH MEU DEUS, É INACREDITÁVEL!",
+          "escolhe {{article}} {{attack}}! Que grande iniciativa!",
+          "executa {{article}} {{attack}}! O resultado é excelente!",
+          "executa {{article}} {{attack}}! Acerto crítico!",
+          "ataca o seu adversário com {{article}} {{attack}}!"
         ],
         "normal": [
-          "visite {{attack}} !",
-          "lançar um {{attack}} !",
-          "utilizar um {{attack}} !",
-          "visite {{attack}} !"
+          "executa {{article}} {{attack}}!",
+          "lança {{article}} {{attack}}!",
+          "utiliza {{article}} {{attack}}!",
+          "realiza {{article}} {{attack}}!"
         ],
         "maxUses": [
-          "tenta utilizar um {{attack}}, mas não consegue!"
+          "tenta utilizar {{article}} {{attack}}, mas não consegue!"
         ],
         "charging": [
-          "está a preparar-se para {{attack}} !"
+          "prepara-se para executar {{article}} {{attack}}!"
         ],
         "missed": [
-          "faz um {{attack}} ! Já vimos melhor...",
-          "lançar um {{attack}} ! Medíocre.",
-          "faz um {{attack}} ! Não parece muito bom.",
-          "faz um {{attack}} ! Não é muito eficaz...",
-          "escolhe um {{attack}} ! O resultado é bastante patético.",
-          "faz um {{attack}} ! Não foi a melhor escolha...",
-          "{{attack}} ! É uma falha!",
-          "faz um {{attack}} ! O ataque falha miseravelmente!",
-          "faz uma má {{attack}} ! Uma cruel falta de técnica do jogador francês!",
-          "faz um {{attack}} ! Que erro!",
-          "executa um {{attack}} ! Foi uma jogada arriscada e não resultou!",
-          "lançar um mau {{attack}} !",
-          "utiliza um {{attack}} ! Não é uma escolha sensata!",
-          "escolhe um {{attack}} ! Má jogada...",
-          "executa um {{attack}} ! É um mau {{attack}} !"
+          "executa {{article}} {{attack}}! Já vimos melhor...",
+          "lança {{article}} {{attack}}! Medíocre.",
+          "executa {{article}} {{attack}}! Não correu muito bem.",
+          "executa {{article}} {{attack}}! Não é muito eficaz...",
+          "escolhe {{article}} {{attack}}! O resultado é bastante patético.",
+          "executa {{article}} {{attack}}! Não foi a melhor escolha...",
+          "executa {{article}} {{attack}}! É uma falha!",
+          "executa {{article}} {{attack}}! O ataque falha miseravelmente!",
+          "executa {{article}} {{attack}} de má maneira! Uma cruel falta de técnica do jogador francês!",
+          "executa {{article}} {{attack}}! Que erro!",
+          "executa {{article}} {{attack}}! Era arriscado e não resultou!",
+          "lança {{article}} {{attack}} de forma desajeitada!",
+          "utiliza {{article}} {{attack}}! Não é uma escolha sensata!",
+          "escolhe {{article}} {{attack}}! Má iniciativa...",
+          "executa {{article}} {{attack}}! O resultado é mau!"
         ]
       },
       "fightActionEffects": {
@@ -3218,7 +3218,7 @@
     "soldMessage": "Vendeu {{item}} por **{{value, number}}** {emote:unitValues.money} !",
     "soldMessageTitle": "{{pseudo}}vendeu uma peça de equipamento.",
     "potionDestroyedTitle": "Destruíste uma poção.",
-    "potionDestroyedMessage": "**{{item}}** foi despejado num lava-loiça.",
+    "potionDestroyedMessage": "Despejaste **{{item}}** num lava-loiça.",
     "soldMessageAlreadyOwnTitle": "{{pseudo}}Recebeu uma peça de equipamento que já possuía.",
     "titleChoiceEmbed": "{{pseudo}}venda de objectos",
     "sellField": "{{name}} | {{value, number}} {emote:unitValues.money}",
@@ -3237,7 +3237,7 @@
     "noPet": "Não tens animais de estimação para transferir e a tua cabana da guilda está vazia.",
     "confirmTransferTitle": "{{pseudo}}a transferência foi efectuada.",
     "confirmSwitch": "**{{oldPet}}** está agora no refúgio e{{newPet}}** está a segui-lo!",
-    "confirmDeposit": "**{{oldPet}}** foi depositado no refúgio da tua guilda!",
+    "confirmDeposit": "Deixaste **{{oldPet}}** no refúgio da tua guilda!",
     "confirmWithdraw": "**{{newPet}}** segue-o agora!",
     "chooseActionTitle": "Transferência de animais de estimação",
     "chooseActionDesc": "Escolha uma ação a executar:",

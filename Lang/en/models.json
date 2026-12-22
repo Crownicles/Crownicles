@@ -304,21 +304,25 @@
     },
     "drowning": {
       "customMessage": "grabs his opponent with one of his tentacles and plunges him underwater, with only those with breath escaping unscathed.",
+      "article": "a",
       "name_one": "Drowning",
       "name_other": "Drownings"
     },
     "sepulcralHunger": {
       "customMessage": "senses its prey's weakness and attacks with redoubled ferocity, its eyes shining with a predatory gleam.",
+      "article": "a",
       "name_one": "Sepulchral hunger",
       "name_other": "Sepulchral hungers"
     },
     "aerialDiveAttack": {
       "customMessage": "launches into the air to dive at its opponent, but the opponent manages to keep it at bay thanks to its attacks.",
+      "article": "an",
       "name_one": "Aerial Dive Attack",
       "name_other": "Aerial Dive Attacks"
     },
     "abyssalAura": {
       "customMessage": "deploys an abyssal aura that compresses his opponent's lungs and plunges his soul into paralyzing terror, reducing his breath regeneration.",
+      "article": "an",
       "name_one": "Abyssal aura",
       "name_other": "Abyssal auras"
     },
@@ -329,16 +333,19 @@
     },
     "ambush": {
       "customMessage": "hiding to prepare ambush...",
+      "article": "an",
       "name_one": "Ambush",
       "name_other": "Ambushes"
     },
     "aqueousEvasion": {
       "customMessage": "slides out of range in a watery vortex and slows down his opponent.",
+      "article": "a",
       "name_one": "Water dodge",
       "name_other": "Water dodges"
     },
     "benediction": {
       "description": "Part of the \"actions of the gods\" group. Fails if 1 god action has already been performed in combat. Increases all the caster's stats. The later in the fight the blessing is used, the greater the increase in stats.",
+      "article": "a",
       "name_one": "Blessing",
       "name_other": "Blessings"
     },
@@ -360,11 +367,13 @@
     },
     "blizzardRageAttack": {
       "customMessage": "summons the blizzard's rage upon its opponent, but the icy winds are already raging in the arena.",
+      "article": "a",
       "name_one": "Blizzard Rage Attack",
       "name_other": "Blizzard Rage Attacks"
     },
     "boomerangAttack": {
       "description": "This attack can inflict damages up to 2 additional times.",
+      "article": "a",
       "name_one": "Boomerang attack",
       "name_other": "Boomerang attacks"
     },
@@ -375,15 +384,17 @@
       "success": "rides on the back of **{{petNickname}}** to move faster."
     },
     "boulderTossAttack": {
+      "article": "a",
       "name_one": "Boulder toss",
       "name_other": "Boulder tosses"
     },
     "breakArmor": {
-      "failure": "calls on **{{petNickname}}** who charges his opponent. Unfortunately, he misses his target completely.",
+      "failure": "calls on **{{petNickname}}** who charges the opponent. Unfortunately, the animal misses its target completely.",
       "success": "asks for help from its pet, who charges at its opponent. The latter protects himself from the attack, but his equipment is carried away by **{{petNickname}}** !"
     },
     "breathTakingAttack": {
       "description": "Inflicts a small amount of damage but can steal your opponent's breath or slow them down.",
+      "article": "a",
       "name_one": "Breath-stealing attack",
       "name_other": "Breath-taking attacks"
     },
@@ -397,63 +408,76 @@
       "stop": "is no longer burnt."
     },
     "callOfTheSea": {
+      "article": "an",
       "name_one": "Attack call from the sea",
       "name_other": "Attack calls from the seas"
     },
     "callPack": {
       "customMessage": "calls his pack with a strident howl.",
+      "article": "a",
       "name_one": "Call to Pack",
       "name_other": "Pack calls"
     },
     "canonAttack": {
       "description": "The accuracy of this attack decreases on fast opponents. A damage bonus is applied to this attack if the opponent is slow. Opponent may be slowed down by attack. Deals more damage if used multiple times in a row.",
+      "article": "a",
       "name_one": "Cannon attack",
       "name_other": "Cannon attacks"
     },
     "chargeChargeMaelstromAttack": {
       "customMessage": "comes to a standstill and prepares to unleash a disaster.",
+      "article": "a",
       "name_one": "Maelström",
       "name_other": "Maelströms"
     },
     "chargeChargeRadiantBlastAttack": {
       "customMessage": "loads its power and prepares itself to launch a powerful attack.",
+      "article": "a",
       "name_one": "Radiant explosive attack",
       "name_other": "Radiant Explosive Attacks"
     },
     "chargeChargingAttack": {
       "description": "Attacks for 2 turns. During the first turn, the user's defense is increased by 50%. During the second turn, the user's defense is decreased, dealing heavy damage in the process.",
+      "article": "a",
       "name_one": "Charging attack",
       "name_other": "Charging attacks"
     },
     "chargeClubSmashAttack": {
+      "article": "a",
       "name_one": "Club smash",
       "name_other": "Club smashes"
     },
     "chargeDeluge": {
       "customMessage": "concentrates its primordial energy, the sky darkens and lightning begins to streak across it.",
+      "article": "a",
       "name_one": "Deluge attack",
       "name_other": "Deluge attacks"
     },
     "chargeMaelstromAttack": {
       "customMessage": "continues to concentrate its energy, ready to unleash devastating power.",
+      "article": "a",
       "name_one": "Maelström",
       "name_other": "Maelströms"
     },
     "chargeRadiantBlastAttack": {
       "customMessage": "continues to charge its power and prepare to launch a powerful attack.",
+      "article": "a",
       "name_one": "Radiant explosive attack",
       "name_other": "Radiant Explosive Attacks"
     },
     "chargeUltimateAttack": {
       "description": "Requires one turn to charge the attack. If the attacker has less than 45% of their energy, this attack cannot miss. This attack can only be used once per player per battle.",
+      "article": "an",
       "name_one": "Ultimate attack",
       "name_other": "Ultimate attacks"
     },
     "chargingAttack": {
+      "article": "a",
       "name_one": "Charging attack",
       "name_other": "Charging attacks"
     },
     "clawAttack": {
+      "article": "a",
       "name_one": "Claw Attack",
       "name_other": "Claw Attacks"
     },
@@ -461,6 +485,7 @@
       "success": "is supported in his fight by **{{petNickname}}** who gives his opponent a great clawing blow."
     },
     "clubSmashAttack": {
+      "article": "a",
       "name_one": "Club smash",
       "name_other": "Club smashes"
     },
@@ -473,6 +498,7 @@
     "concentration": {
       "description": "Fails if you use this action while altered. The \"concentrated\" alteration greatly increases the damage inflicted by the affected fighter on the next turn.",
       "customMessage": "concentrates and prepares to strike harder.",
+      "article": "a",
       "name_one": "Concentration",
       "name_other": "Concentrations"
     },
@@ -485,13 +511,14 @@
     },
     "counterAttack": {
       "description": "Counter with the same action your opponent just used. Deals more damage to monsters. Does not work against certain attacks, nor if the opponent has not attacked.",
+      "article": "a",
       "name_one": "Counterattack",
       "customMessage": "can't counterattack.",
       "name_other": "Counterattacks"
     },
     "createBomb": {
       "generalEffect": "is supported in his fight by **{{petNickname}}** who pretends to ferociously harass his opponent with precise and painful pecking blows.",
-      "failure": "failed to receive help from **{{petNickname}}** who, out of caution, refrained from acting, aware that his intervention was more likely to injure his master than the adversary! Perhaps he would have been less scrupulous had he sensed you were in danger...",
+      "failure": "failed to receive help from **{{petNickname}}** who, out of caution, refrained from acting: stepping in was more likely to injure its master than the adversary! Sensing you in danger might have eased its scruples...",
       "success": "takes advantage of the talent of **{{petNickname}}** who has discreetly prepared a powerful bomb. After activating the detonator, you take off running with all your might!"
     },
     "crush": {
@@ -501,10 +528,12 @@
     },
     "crystallineArmorAttack": {
       "customMessage": "makes its crystalline armor shine hoping to injure its opponent, but the sharp spikes have not been touched.",
+      "article": "a",
       "name_one": "Crystal Armor Attack",
       "name_other": "Crystal Armor Attacks"
     },
     "crystalShardAttack": {
+      "article": "a",
       "name_one": "Crystal Shard Attack",
       "name_other": "Crystal Shard Attacks"
     },
@@ -516,10 +545,12 @@
     },
     "cursedAttack": {
       "description": "Curse the opponent—perhaps they will suffer the consequences in the future... As long as they are cursed, the opponent regains less energy from healing and takes the full brunt of the dark attack. Heals the caster if the opponent has more than 40% of their energy.",
+      "article": "a",
       "name_one": "Cursed attack",
       "name_other": "Cursed attacks"
     },
     "skeletonCursedAttack": {
+      "article": "a",
       "name_one": "Deadly Spell",
       "name_other": "Deadly Spells"
     },
@@ -531,22 +562,26 @@
     },
     "cursedOfTheSea": {
       "customMessage": "condemns his opponent to damnation by the sea.",
+      "article": "a",
       "name_one": "Curse of the sea",
       "name_other": "Curses from the sea"
     },
     "darkAttack": {
       "description": "Pay little attention to the opponent's defense. More effective against a player with a high attack stat. Very powerful the first time it’s used; it weakens with each subsequent successful use but regains strength when the caster goes without using it for a few turns. It always hits a cursed opponent at full power. Its current power level is displayed on its button.",
+      "article": "a",
       "name_one": "Dark attack",
       "name_other": "Dark attacks"
     },
     "defenseBuff": {
       "description": "The more this action is performed in succession, the greater the defense bonus.",
       "customMessage": "prepares to defend itself...",
+      "article": "a",
       "name_one": "Defense boost",
       "name_other": "Defense boosts"
     },
     "deluge": {
       "customMessage": "unleashes a cataclysmic storm, lightning and waterspouts fall on you.",
+      "article": "a",
       "name_one": "Flood",
       "name_other": "Floods"
     },
@@ -558,16 +593,19 @@
     },
     "divineAttack": {
       "description": "This attack's precision increases with the duration of the combat. It is part of the \"actions of the gods\". Fails if 2 actions of the gods have already been performed in the combat.",
+      "article": "a",
       "name_one": "Divine attack",
       "name_other": "Divine attacks"
     },
     "celestialLightning": {
       "customMessage": "summons heavenly lightning to strike the opponent.",
+      "article": "a",
       "name_one": "Heavenly lightning",
       "name_other": "Heavenly lightning"
     },
     "earthquake": {
       "customMessage": "shakes the earth, and only the strongest opponents can withstand it.",
+      "article": "an",
       "name_one": "Earthquake",
       "name_other": "Earthquakes"
     },
@@ -578,30 +616,36 @@
     },
     "energeticAttack": {
       "description": "A portion of the damage dealt by this attack is returned to the caster as healing. Ignores a portion of the opponent's defense. Deals additional damage to an opponent who has just rested. The healing is reduced against monsters.",
+      "article": "an",
       "name_one": "Energetic attack",
       "name_other": "Energetic attacks"
     },
     "eruptionAttack": {
       "customMessage": "causes the volcano to erupt, with only the fastest opponents able to avoid the eruption.",
+      "article": "an",
       "name_one": "Eruption",
       "name_other": "Eruptions"
     },
     "familyMealAttack": {
+      "article": "a",
       "name_one": "Family meal",
       "name_other": "Family meals"
     },
     "fatalFlight": {
       "customMessageFail": "summons spectral ravens, but your pet orders them to return to nothingness.",
       "customMessage": "summons spectral ravens that swoop down on his opponent, lacerating him all over.",
+      "article": "a",
       "name_one": "Fateful flight",
       "name_other": "Fateful flights"
     },
     "fireAttack": {
       "description": "Burns the opponent. The \"burned\" condition inflicts damage to your opponent over time.",
+      "article": "a",
       "name_one": "Fire attack",
       "name_other": "Fire attacks"
     },
     "titanFireAttack": {
+      "article": "a",
       "name_one": "Fireball",
       "name_other": "Fireballs"
     },
@@ -616,10 +660,12 @@
     },
     "aceratedFangs": {
       "customMessage": "bites violently with its sharp fangs, leaving a bloody mark.",
+      "article": "a",
       "name_one": "Sharp fangs",
       "name_other": "Sharp fangs"
     },
     "frozenKissAttack": {
+      "article": "a",
       "name_one": "Frozen Kiss Attack",
       "name_other": "Frozen Kiss Attacks"
     },
@@ -632,15 +678,18 @@
     "getDirty": {
       "description": "Performed if the attacker has recently found himself in dirty places. The fighter will find himself repulsed or sick, depending on the situation.",
       "customMessage": "managed to extricate himself from a perilous situation without too much damage, but at the sacrifice of his dignity and cleanliness.",
+      "article": "a",
       "name_one": "Soiling",
       "name_other": "Soiling"
     },
     "glacialBreathAttack": {
+      "article": "a",
       "name_one": "Glacial Breath Attack",
       "name_other": "Glacial Breath Attacks"
     },
     "glacialCaveCollapseAttack": {
       "customMessage": "roars so loud that ice stalactites break off from the ceiling! But the enemy is close enough to avoid attack.",
+      "article": "a",
       "name_one": "Coldbreakdown attack",
       "name_other": "Frost Fall Attacks"
     },
@@ -648,20 +697,24 @@
       "success": "orders **{{petNickname}}** to attack. The animal bursts into a rage and starts hitting everything in sight."
     },
     "grabAndThrowAttack": {
+      "article": "a",
       "name_one": "Grab and throw attack",
       "name_other": "Grab and throw attacks"
     },
     "guildAttack": {
       "description": "The players of the guild join together to carry out a powerful group attack.",
+      "article": "a",
       "name_one": "Guild attack",
       "name_other": "Guild attacks"
     },
     "hammerQuakeAttack": {
       "customMessage": "hits the ground with a titanic force, provoking an earthquake! But the enemy jumped up in the air with his winged companion, escaping from the jolt.",
+      "article": "a",
       "name_one": "Seismic Hammer Attack",
       "name_other": "Seismic Hammer Attack"
     },
     "hardBiteAttack": {
+      "article": "a",
       "name_one": "Powerful Bite Attack",
       "name_other": "Powerful Bite Attacks"
     },
@@ -674,19 +727,23 @@
     },
     "heatDrainAttack": {
       "customMessage": "drains the heat of his opponent.",
+      "article": "a",
       "name_one": "Heat drain",
       "name_other": "Heat drains"
     },
     "heatMudAttack": {
+      "article": "a",
       "name_one": "Burning mud attack",
       "name_other": "Burning mud attacks"
     },
     "heavyAttack": {
       "description": "Works best when the caster is rested. Enemy defense is reduced on first use.",
+      "article": "a",
       "name_one": "Heavy attack",
       "name_other": "Heavy attacks"
     },
     "hellishScream": {
+      "article": "an",
       "name_one": "Infernal scream attack",
       "name_other": "Infernal screams attacks"
     },
@@ -699,11 +756,13 @@
     },
     "howlAttack": {
       "customMessage": "Howls in the sky.",
+      "article": "a",
       "name_one": "Howl",
       "name_other": "Howls"
     },
     "hydraulicHeal": {
       "customMessage": "calls on the forces of water to regain strength.",
+      "article": "a",
       "name_one": "Hydraulic care",
       "name_other": "Hydraulic care"
     },
@@ -711,16 +770,19 @@
       "success": "is helped by **{{petNickname}}** who uses his hypnotic powers to confuse the enemy."
     },
     "icySeductionAttack": {
+      "article": "an",
       "name_one": "Icy Seduction Attack",
       "name_other": "Icy Seduction Attacks"
     },
     "inkJet": {
       "customMessage": "launches a powerful jet of ink at his opponent.",
+      "article": "an",
       "name_one": "Inkjet",
       "name_other": "Inkjet"
     },
     "intenseAttack": {
       "description": "Defense effectively protects against this attack. Never fails on a faster opponent. Works best on a faster opponent. Forces the user to use the \"rest\" action on the next turn. Cannot kill the opponent.",
+      "article": "an",
       "name_one": "Intense attack",
       "name_other": "Intense attacks"
     },
@@ -732,6 +794,7 @@
     },
     "isStuckInPolarEmbrace": {
       "customMessage": "fails to maintain its grip on its opponent, who manages to break free thanks to its attacks",
+      "article": "a",
       "name_one": "Polar Embrace Attack",
       "name_other": "Polar Embrace Attacks"
     },
@@ -739,24 +802,29 @@
       "generalEffect": "asks for help from **{{petNickname}}** who, with remarkable indifference, stares blankly at his opponent."
     },
     "lavaWaveAttack": {
+      "article": "a",
       "name_one": "Lava wave",
       "name_other": "Lava waves"
     },
     "lightRayAttack": {
+      "article": "a",
       "name_one": "Light Ray Attack",
       "name_other": "Light Ray Attacks"
     },
     "maelstromAttack": {
       "customMessage": "unleashes a maelstrom, combining winds and currents in a devastating whirlwind.",
+      "article": "a",
       "name_one": "Maelström",
       "name_other": "Maelströms"
     },
     "magicMimicAttack": {
+      "article": "a",
       "name_one": "Magic mimic attack",
       "name_other": "Magic mimic attacks"
     },
     "magmaBathAttack": {
       "customMessage": "bathes in the lava and recovers energy.",
+      "article": "a",
       "name_one": "Magma bath",
       "name_other": "Magma baths"
     },
@@ -764,11 +832,13 @@
       "success": "receives help from **{{petNickname}}** who petrifies his opponent with a glance."
     },
     "mudShotAttack": {
+      "article": "a",
       "name_one": "Mud shot attack",
       "name_other": "Mud shot attacks"
     },
     "mutiny": {
       "customMessage": "summons the ghosts of his old crew, it's a general battle!",
+      "article": "a",
       "name_one": "Mutiny",
       "name_other": "Mutiny"
     },
@@ -786,10 +856,12 @@
     },
     "outrageAttack": {
       "customMessage": "gets angry.",
+      "article": "an",
       "name_one": "Outrage",
       "name_other": "Outrages"
     },
     "packAttack": {
+      "article": "a",
       "name_one": "Pack Attack",
       "name_other": "Pack Attacks"
     },
@@ -826,6 +898,7 @@
     },
     "petrificationAttack": {
       "customMessage": "petrifies his opponent.",
+      "article": "a",
       "name_one": "Petrification",
       "name_other": "Petrifications"
     },
@@ -841,6 +914,7 @@
     },
     "piercingAttack": {
       "description": "Almost completely ignores the opponent's defense. The attacker has a probability of slightly reducing his opponent's defense.",
+      "article": "a",
       "name_one": "Piercing attack",
       "name_other": "Piercing attacks"
     },
@@ -855,10 +929,12 @@
     },
     "poisonousAttack": {
       "description": "Most effective at the start of a fight. Poisons the opponent. The \"poisoned\" condition lasts at least three turns and inflicts damage to your opponent over time.",
+      "article": "a",
       "name_one": "Poisonous attack",
       "name_other": "Poisonous attacks"
     },
     "spiderPoisonAttack": {
+      "article": "a",
       "name_one": "Poison Spray",
       "name_other": "Poison Blasts"
     },
@@ -868,10 +944,12 @@
     },
     "powerfulAttack": {
       "description": "This attack has a 25% chance to deal more damage, at the cost of stunning the attacker. Reduces the opponent's speed. After 3 uses, the attack's damage is reduced by 70%.",
+      "article": "a",
       "name_one": "Powerful Attack",
       "name_other": "Powerful Attacks"
     },
     "guardianPowerfulAttack": {
+      "article": "a",
       "name_one": "Sharp Attack",
       "name_other": "Sharp Attacks"
     },
@@ -887,21 +965,25 @@
     "protection": {
       "description": "Fails if you use this action while you have a status condition. The \"protected\" condition lasts 3 turns and prevents you from being afflicted by another condition while granting you a 30% defense boost.",
       "customMessage": "protects itself.",
+      "article": "a",
       "name_one": "Protection",
       "name_other": "Protections"
     },
     "quickAttack": {
       "description": "Never fail on a slower opponent. The slower your opponent, the more damage this attack will do.",
+      "article": "a",
       "name_one": "Quick attack",
       "name_other": "Quick attacks"
     },
     "radiantBlastAttack": {
+      "article": "a",
       "name_one": "Radiant explosive attack",
       "name_other": "Radiant Explosive Attacks"
     },
     "rageExplosion": {
       "description": "Explodes the rage accumulated during the journey on the enemy.",
       "customMessage": "unleashes its rage on the enemy!",
+      "article": "a",
       "name_one": "Rage explosion",
       "name_other": "Rage explosions"
     },
@@ -910,17 +992,20 @@
     },
     "ramAttack": {
       "description": "If the attacker is not stunned by the attack, he receives part of the damage inflicted. The attack can also stun the opponent.",
+      "article": "a",
       "name_one": "Ram Attack",
       "name_other": "Ram Attacks"
     },
     "resting": {
       "description": "Applied as healing to the caster. The amount of energy recovered is divided by 4 after 4 uses.",
       "customMessage": "rests...",
+      "article": "a",
       "name_one": "Rest",
       "name_other": "Rests"
     },
     "retreat": {
       "customMessage": "withdraws into its shell.",
+      "article": "a",
       "name_one": "Withdrawal",
       "name_other": "Folds"
     },
@@ -928,16 +1013,19 @@
       "success": "is supported by **{{petNickname}}** who injures his opponent following his attack."
     },
     "roarAttack": {
+      "article": "a",
       "name_one": "Roar",
       "name_other": "Roars"
     },
     "rockShieldAttack": {
       "customMessage": "accumulates rock to defend itself...",
+      "article": "a",
       "name_one": "Stone shield",
       "name_other": "Stone shields"
     },
     "sabotageAttack": {
       "description": "Completely ignores the opponent's defense. Works best on an opponent with little attack. A low-breath attack that can paralyze the caster. If so, damage is increased.",
+      "article": "a",
       "name_one": "Sabotage attack",
       "name_other": "Sabotage attacks"
     },
@@ -949,32 +1037,39 @@
     },
     "shieldAttack": {
       "description": "Use the attacker's defense to attack, weakening the opponent, reducing their attack by 70% for 2 rounds.",
+      "article": "a",
       "name_one": "Shield attack",
       "name_other": "Shield attacks"
     },
     "skeletonShieldAttack": {
+      "article": "a",
       "name_one": "Bone Armor",
       "name_other": "Bone Armor"
     },
     "simpleAttack": {
       "description": "A simple attack.",
+      "article": "a",
       "name_one": "Simple attack",
       "name_other": "Simple attacks"
     },
     "skeletonSimpleAttack": {
+      "article": "a",
       "name_one": "Bone fracture",
       "name_other": "Bone Strikes"
     },
     "elementaryPiercingAttack": {
+      "article": "an",
       "name_one": "Elemental Burst",
       "name_other": "Elemental Shards"
     },
     "sing": {
       "customMessage": "begins to sing.",
+      "article": "a",
       "name_one": "Song of the sea",
       "name_other": "Songs of the sea"
     },
     "slamAttack": {
+      "article": "a",
       "name_one": "Slam attack",
       "name_other": "Slam attacks"
     },
@@ -985,7 +1080,7 @@
       "stop": "woke up."
     },
     "slipping": {
-      "failure": "uses **{{petNickname}}** to slide along the ground. He's not the one who slides the furthest on the ice floe, so he hits his opponent with little force.",
+      "failure": "uses **{{petNickname}}** to slide along the ground. The animal isn't the one that slides the furthest on the ice floe, so it hits the opponent with little force.",
       "success": "is aided by **{{petNickname}}** which slides across the floor until it crashes into the opponent."
     },
     "slowed": {
@@ -1014,11 +1109,13 @@
     },
     "solidification": {
       "customMessage": "solidifies and returns some of the physical damage.",
+      "article": "a",
       "name_one": "Solidification",
       "name_other": "Solidifications"
     },
     "spectralRevengeAttack": {
       "customMessage": "fails to take revenge on its opponent.",
+      "article": "a",
       "name_one": "Spectral Revenge",
       "name_other": "Spectral Revenges"
     },
@@ -1034,11 +1131,13 @@
     },
     "startPolarEmbraceAttack": {
       "customMessage": "failed to catch his opponent who kept him from a respectable distance due to his attacks",
+      "article": "a",
       "name_one": "Polar Embrace Attack",
       "name_other": "Polar Embrace Attacks"
     },
     "stealth": {
       "customMessage": "discreetly hides to make preparations that will increase the damage of his next attack...",
+      "article": "a",
       "name_one": "Stealth",
       "name_other": "Stealth"
     },
@@ -1048,6 +1147,7 @@
     },
     "stoneSkinAttack": {
       "customMessage": "hardens its skin and protects itself.",
+      "article": "a",
       "name_one": "Stone skin",
       "name_other": "Stone skins"
     },
@@ -1070,6 +1170,7 @@
       "stop": "managed to extricate himself from the water, but came out completely soaked."
     },
     "summonAttack": {
+      "article": "an",
       "name_one": "Ally Summoning",
       "name_other": "Ally Summoning"
     },
@@ -1083,6 +1184,7 @@
       "stop": "emerged from the animal unharmed."
     },
     "tailWhipAttack": {
+      "article": "a",
       "name_one": "Tail Strike Attack",
       "name_other": "Tail Strikes"
     },
@@ -1094,15 +1196,18 @@
     },
     "tentacleBlowAttack": {
       "customMessage": "swings a tentacle at his opponent.",
+      "article": "a",
       "name_one": "Tentacle strike",
       "name_other": "Tentacle attacks"
     },
     "tentacleShield": {
       "customMessage": "shakes its tentacles in all directions, deflecting some of the projectiles.",
+      "article": "a",
       "name_one": "Tentacle shield",
       "name_other": "Tentacle shields"
     },
     "tidalWave": {
+      "article": "a",
       "name_one": "Tidal wave attack",
       "name_other": "Tidal wave attacks"
     },
@@ -1110,6 +1215,7 @@
       "success": "calls on **{{petNickname}}** who, despite fierce determination and relentless efforts, only manages to inflict a negligible impact on the fight."
     },
     "ultimateAttack": {
+      "article": "an",
       "name_one": "Ultimate attack",
       "name_other": "Ultimate attacks"
     },
@@ -1126,10 +1232,12 @@
       "success": "is enveloped in a soft golden glow as **{{petNickname}}** sprinkles fairy dust on his wounds, restoring some of his energy."
     },
     "waterJet": {
+      "article": "a",
       "name_one": "Water jet attack",
       "name_other": "Water jet attacks"
     },
     "wateryGust": {
+      "article": "a",
       "name_one": "Watery burst attack",
       "name_other": "Aqueous burst attacks"
     },
@@ -1140,24 +1248,29 @@
       "stop": "is no longer weakened."
     },
     "webShotAttack": {
+      "article": "a",
       "name_one": "Web shot",
       "name_other": "Web shots"
     },
     "woundStrike": {
       "customMessage": "takes advantage of the state of his opponent and strikes with all his might.",
+      "article": "a",
       "name_one": "Wound strike",
       "name_other": "Wound strikes"
     },
     "rivalSlash": {
+      "article": "a",
       "name_one": "Gash",
       "name_other": "Gashes"
     },
     "lowBlow": {
+      "article": "a",
       "name_one": "Low blow",
       "name_other": "Low blows"
     },
     "overconfidence": {
       "customMessage": "thinks he has already won: he lowers his guard and strikes with less force. His opponent takes the opportunity to recover.",
+      "article": "an",
       "name_one": "Overconfidence",
       "name_other": "Overconfidences"
     }

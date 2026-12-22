@@ -1460,7 +1460,7 @@
             "5": "Enhance"
           },
           "noWood": "{emote:messages.refuse} You don't have any wood to light the furnace. Collect wood when you expepedite it!",
-          "woodConfirm": "{emote:messages.info} You no longer have any common wood. From **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** will be used to light the furnace. Are you sure?",
+          "woodConfirm": "{emote:messages.info} You no longer have any common wood. This material will be used to light the furnace: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**. Are you sure?",
           "confirmButton": "Confirm",
           "cancelButton": "Cancel",
           "levelInfo": "{emote:unitValues.xp} Level **{{level}}** ({{grade}}) — Prepare recipes of **{{maxLevel}}** or less for better results.",
@@ -1481,7 +1481,7 @@
           "levelUpWithGrade": "You were upgraded to ** {{level}}level**! New level: **{{grade}}**",
           "levelUpTitle": "{emote:city.homeUpgrades.cooking} {{pseudo}}, cooking level increased!",
           "masterChefBadgeEarned": "\n{emote:badges.master_chef} Your hard work in the kitchen has finally been recognized: you've been awarded a badge, **Master Chef**!",
-          "materialSaved": "{emote:messages.validate} Thanks to your expertise, a **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** has been saved!",
+          "materialSaved": "{emote:messages.validate} Thanks to your expertise, you saved this material: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
           "bonusOutput": "{emote:city.homeUpgrades.cooking} **Great Achievement!** Your Mayor has allowed you to double the earned XP and improve the result of this achievement!",
           "petFoodStored_one": "{emote:messages.validate} **{{count}} {{food}}** has been added to your guild's storage.",
           "petFoodStored_other": "{emote:messages.validate} **{{count}} {{food}}** have been added to your guild's storage.",
@@ -1490,7 +1490,7 @@
           "petFedFromSurplus": "{emote:messages.validate} Your pet ate a ration of **{{food}}** directly out of the furnace!",
           "surplusRecycled": "{emote:messages.info} The surplus food has been recycled into **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**.",
           "materialCrafted": "{emote:messages.validate} You got **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
-          "woodConsumed": "{emote:materials.{{woodId}}} $t(models:materials.{{woodId}}) Consumes",
+          "woodConsumed": "Wood used: {emote:materials.{{woodId}}} $t(models:materials.{{woodId}})",
           "woodSaved": "{emote:messages.validate} Your expertise has saved you wood! ({emote:materials.{{woodId}}} $t(models:materials.{{woodId}}))",
           "pinnedRecipeTitle": "{emote:messages.pin} **Pin Recipe** — {emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Niv. {{level}})",
           "pinnedReady": "\n{emote:messages.validate} You have all the metrics for this recipe!",
@@ -2812,7 +2812,7 @@
     },
     "petReactions": {
       "loveGain": [
-        "{{pet}} exults in his victory! He proudly hops around {{player}}.",
+        "{{pet}} exults in this victory and proudly hops around {{player}}!",
         "{{pet}} beams with pride and leaps around {{player}} !",
         "{{pet}} is jubilant and joyful, circling around {{player}}.",
         "{{pet}} bursts with happiness and proudly parades in front of {{player}} !",
@@ -2834,9 +2834,9 @@
         "{{pet}} beams with happiness and twirls proudly around {{player}} !"
       ],
       "trained": [
-        "{{pet}} remains calm and content, proof of his excellent training.",
+        "{{pet}} remains calm and content, proof of excellent training.",
         "{{pet}} displays a quiet assurance, testifying to his perfect discipline.",
-        "{{pet}} stands proudly, like the well-trained companion he is.",
+        "{{pet}} stands proudly, like a well-trained companion.",
         "{{pet}} retains his usual composure, a sign of exemplary training.",
         "{{pet}} shows a restrained satisfaction, worthy of a well-trained animal.",
         "{{pet}} retains his legendary calm, proof of his accomplished training.",
@@ -2865,54 +2865,54 @@
       "intro": "{{emote}} | **{{fighter}}** ",
       "attacksResults": {
         "critical": [
-          "performs a {{attack}}! Perfectly executed!",
-          "uses a {{attack}}! It's magnificent!",
-          "performs a superb {{attack}}! Perfectly executed!",
-          "performs a {{attack}}! Incredibly successful!",
-          "launches a {{attack}}! Totally brutal!",
-          "uses a {{attack}}! It was a risky move, but it paid off!",
-          "launches a good {{attack}}!",
-          "uses a {{attack}}! It's PERFECT!",
-          "uses a {{attack}}! Masterful!",
-          "launches a beautiful {{attack}}!",
-          "performs a {{attack}}! It's perfect!",
-          "uses a {{attack}}! The assault is absolutely insane!",
-          "hits their opponent with a {{attack}}! No mercy!",
-          "performs a {{attack}}! It's love at first sight!",
-          "makes a {{attack}}! OH MY GOOOOOOOOOOOOOOD IT'S UNBELIEVABLE!",
-          "chooses a {{attack}}! Great initiative!",
-          "makes a {{attack}}! That's an excellent {{attack}}!",
-          "performs a {{attack}}! Critical hit!",
-          "beats their opponent down with a no-holds-barred {{attack}}!"
+          "performs {{article}} {{attack}}! Perfectly executed!",
+          "uses {{article}} {{attack}}! It's magnificent!",
+          "performs {{article}} {{attack}} superbly! Perfectly executed!",
+          "performs {{article}} {{attack}}! Incredibly successful!",
+          "launches {{article}} {{attack}}! Totally brutal!",
+          "uses {{article}} {{attack}}! It was a risky move, but it paid off!",
+          "launches {{article}} {{attack}} with flair!",
+          "uses {{article}} {{attack}}! It's PERFECT!",
+          "uses {{article}} {{attack}}! Masterful!",
+          "launches {{article}} {{attack}} beautifully!",
+          "performs {{article}} {{attack}}! It's perfect!",
+          "uses {{article}} {{attack}}! The assault is absolutely insane!",
+          "hits their opponent with {{article}} {{attack}}! No mercy!",
+          "performs {{article}} {{attack}}! It's love at first sight!",
+          "makes {{article}} {{attack}}! OH MY GOOOOOOOOOOOOOOD IT'S UNBELIEVABLE!",
+          "chooses {{article}} {{attack}}! Great initiative!",
+          "makes {{article}} {{attack}}! The result is excellent!",
+          "performs {{article}} {{attack}}! Critical hit!",
+          "beats their opponent down with {{article}} {{attack}}, no holds barred!"
         ],
         "normal": [
-          "executes a {{attack}}!",
-          "launches a {{attack}}!",
-          "uses a {{attack}}!",
-          "performs a {{attack}}!"
+          "executes {{article}} {{attack}}!",
+          "launches {{article}} {{attack}}!",
+          "uses {{article}} {{attack}}!",
+          "performs {{article}} {{attack}}!"
         ],
         "maxUses": [
-          "tries to use a {{attack}}, but it fails!"
+          "tries to use {{article}} {{attack}}, but it fails!"
         ],
         "charging": [
-          "prepares to launch a {{attack}}!"
+          "prepares to launch {{article}} {{attack}}!"
         ],
         "missed": [
-          "launches a {{attack}}! We've seen better...",
-          "launches a {{attack}}! Mediocre.",
-          "performs a {{attack}}! It's not very successful.",
-          "performs a {{attack}}! It's not very effective...",
-          "chooses a {{attack}}! The result is pretty pathetic.",
-          "uses a {{attack}}! It wasn't the best choice...",
-          "performs a {{attack}}! It's a miss!",
-          "performs a {{attack}}! The attack fails miserably!",
-          "makes a poor {{attack}}! A cruel lack of technique from this player!",
-          "uses a {{attack}}! What a mistake!",
-          "performs a {{attack}}! It was a risky move and it didn't work!",
-          "launches a bad {{attack}}!",
-          "uses a {{attack}}! An unwise choice!",
-          "chooses a {{attack}}! Bad move...",
-          "performs a {{attack}}! It's a bad {{attack}}!"
+          "launches {{article}} {{attack}}! We've seen better...",
+          "launches {{article}} {{attack}}! Mediocre.",
+          "performs {{article}} {{attack}}! It's not very successful.",
+          "performs {{article}} {{attack}}! It's not very effective...",
+          "chooses {{article}} {{attack}}! The result is pretty pathetic.",
+          "uses {{article}} {{attack}}! It wasn't the best choice...",
+          "performs {{article}} {{attack}}! It's a miss!",
+          "performs {{article}} {{attack}}! The attack fails miserably!",
+          "makes {{article}} {{attack}}, and makes it badly! A cruel lack of technique from this player!",
+          "uses {{article}} {{attack}}! What a mistake!",
+          "performs {{article}} {{attack}}! It was a risky move and it didn't work!",
+          "launches {{article}} {{attack}} clumsily!",
+          "uses {{article}} {{attack}}! An unwise choice!",
+          "chooses {{article}} {{attack}}! Bad move...",
+          "performs {{article}} {{attack}}! The result is bad!"
         ]
       },
       "fightActionEffects": {

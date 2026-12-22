@@ -301,13 +301,13 @@
     ],
     "pet_on_expedition": [
       "Sulla vostra strada passate davanti a {{playerDisplay}} . Il suo animale **{{petEmote}}** **{{petName}}** non è con lui oggi, lo ha mandato in spedizione! Questo addestratore sa davvero come ottimizzare il rapporto con il suo compagno.",
-      "{{playerDisplay}} cammina da solo, senza il suo fedele **{{petEmote}}**{{petName}}**. Mentre chiacchieriamo, si apprende che ha mandato il suo animale domestico a esplorare terre lontane. Un vero maestro di addestramento!",
-      "{{playerDisplay}} non ha con sé il suo animale domestico oggi. Spiega con orgoglio che il suo **{{petEmote}}**{{petName}}** è partito per una spedizione. Che fiducia reciproca!"
+      "{{playerDisplay}} cammina da solo, senza il suo fedele animale domestico **{{petEmote}}** **{{petName}}**. Mentre chiacchierate, scoprite che ha mandato il suo animale domestico a esplorare terre lontane. Un vero maestro di addestramento!",
+      "{{playerDisplay}} non ha con sé il suo animale domestico oggi. Spiega con orgoglio che il suo animale domestico **{{petEmote}}** **{{petName}}** è partito per una spedizione. Che fiducia reciproca!"
     ],
     "pet_clone": [
       "{{playerDisplay}} vi passa accanto con... una strana creatura traslucida? È **{{petEmote}}** **{{petName}}**, ma qualcosa non quadra. L'animale sembra quasi spettrale, come se non fosse realmente lì...",
-      "Si guarda {{playerDisplay}} con un'espressione perplessa. Il suo **{{petEmote}}** **{{petName}}** sembra... strano. Traslucido, quasi etereo. Spiega che un antico talismano gli permette di mantenere un clone del suo compagno mentre quello vero esplora il mondo.",
-      "È un fantasma? No, è il **{{petEmote}}** **{{petName}}** di {{playerDisplay}}, ma la sua sagoma è stranamente trasparente. La magia di $t(models:talisman.clone), vi dice, mentre il suo vero compagno è in spedizione!"
+      "Guardate {{playerDisplay}} con un'espressione perplessa. Il suo animale domestico **{{petEmote}}** **{{petName}}** sembra... strano. Traslucido, quasi etereo. Spiega che un antico talismano gli permette di mantenere un clone del suo compagno mentre quello vero esplora il mondo.",
+      "È un fantasma? No, è **{{petEmote}}** **{{petName}}**, l'animale domestico di {{playerDisplay}}, ma la sua sagoma è stranamente trasparente. La magia di $t(models:talisman.clone), vi dice, mentre il suo vero compagno è in spedizione!"
     ],
     "guild_chief": [
       "Non fatevi prendere dal panico! State passando davanti a {{playerDisplay}}, capo gilda **{{guildName}}**.",
@@ -400,19 +400,19 @@
       "Il talismano del clone indossato da {{playerDisplay}} emette un'aura soprannaturale. Grazie ad esso, non si separa mai veramente dal suo compagno, anche durante le spedizioni."
     ],
     "same_pet": [
-      "Oh! {{playerDisplay}} ha il tuo stesso tipo di animale domestico! Il suo **{{petEmote}}** **{{petName}}** e il tuo sembrano andare molto d'accordo.",
-      "Che coincidenza! Anche {{playerDisplay}} va in giro con un **{{petEmote}}** **{{petName}}** ! I due compagni si guardano con curiosità.",
-      "Vi imbattete in {{playerDisplay}} accompagnato da un **{{petEmote}}** **{{petName}}**, proprio come voi! I due animali si danno un'annusata amichevole."
+      "Oh! {{playerDisplay}} ha il tuo stesso tipo di animale domestico! Il suo animale domestico **{{petEmote}}** **{{petName}}** e il tuo sembrano andare molto d'accordo.",
+      "Che coincidenza! Anche {{playerDisplay}} va in giro con un animale domestico della stessa specie del vostro: **{{petEmote}}** **{{petName}}**! I due compagni si guardano con curiosità.",
+      "Vi imbattete in {{playerDisplay}} in compagnia di **{{petEmote}}** **{{petName}}**, un animale domestico della stessa specie del vostro! I due animali si danno un'annusata amichevole."
     ],
     "flying_pet": [
-      "Alzate lo sguardo e vedete l'animale domestico di {{playerDisplay}} : un magnifico **{{petEmote}}** **{{petName}}** che si libra maestoso nell'aria!",
-      "Il **{{petEmote}}** **{{petName}}** di {{playerDisplay}} vola sul sentiero, sbattendo con grazia le ali. Che spettacolo!",
-      "{{playerDisplay}} vola davanti a voi mentre il suo **{{petEmote}}**{{petName}}** volteggia nel cielo sopra la sua testa. Vi meravigliate di questa creatura alata."
+      "Alzate lo sguardo e vedete **{{petEmote}}** **{{petName}}**, l'animale domestico di {{playerDisplay}}, che si libra maestosamente nell'aria!",
+      "**{{petEmote}}** **{{petName}}**, l'animale domestico di {{playerDisplay}}, vola sul sentiero, sbattendo con grazia le ali. Che spettacolo!",
+      "{{playerDisplay}} passa davanti a voi mentre il suo animale domestico **{{petEmote}}** **{{petName}}** volteggia nel cielo sopra la sua testa. Vi meravigliate di questa creatura alata."
     ],
     "aquatic_pet": [
-      "{{playerDisplay}} trasporta il suo **{{petEmote}}** **{{petName}}** in un acquario portatile! Questa creatura acquatica sembra felice nel suo piccolo habitat.",
-      "Si osserva con curiosità {{playerDisplay}}, una creatura acquatica, che nuota felice nella sua magica bolla d'acqua.{{petEmote}}** **{{petName}}**.",
-      "Il compagno acquatico di {{playerDisplay}}, un **{{petEmote}}** **{{petName}}**, galleggia in una sfera d'acqua incantata al suo fianco. Affascinante!"
+      "{{playerDisplay}} trasporta il suo animale domestico **{{petEmote}}** **{{petName}}** in un acquario portatile! Questa creatura acquatica sembra felice nel suo piccolo habitat.",
+      "Osservate con curiosità **{{petEmote}}** **{{petName}}**, l'animale domestico di {{playerDisplay}}: una creatura acquatica che nuota felice nella sua magica bolla d'acqua.",
+      "Il compagno acquatico di {{playerDisplay}}, **{{petEmote}}** **{{petName}}**, galleggia in una sfera d'acqua incantata al suo fianco. Affascinante!"
     ],
     "beaten_magma_titan": [
       "{{{playerDisplay}} ti dice con orgoglio che ha abbattuto il Titano di Magma al livello **{{bossLevel, number}}**! Non ha più paura delle fiamme.",

@@ -291,12 +291,12 @@
     },
     "scentOfBlood": {
       "generalEffect": "Se le une **{{petNickname}}**, que ha olido la sangre: el tiburón muerde al adversario herido y le abre una herida que sangra profusamente.",
-      "success": "ve cómo **{{petNickname}}** entra en un estado de frenesí, enloquecido por la sangre que aún brota: el tiburón se abalanza sobre su adversario y lo muerde salvajemente.",
+      "success": "ve cómo **{{petNickname}}** entra en un estado de frenesí por la sangre que aún brota: el tiburón se abalanza sobre su adversario y lo muerde salvajemente.",
       "failure": "ve cómo **{{petNickname}}** pierde el rastro de su presa: la hemorragia del adversario se ha detenido y el tiburón se aleja."
     },
     "unstoppable": {
       "generalEffect": "cobra impulso junto a **{{petNickname}}**, cuyo pesado avance se acelera: sus ataques cuerpo a cuerpo son cada vez más contundentes.",
-      "success": "es arrastrado por **{{petNickname}}**, que avanza a toda velocidad: ya nada parece poder detenerlo.",
+      "success": "es arrastrado por la carrera desenfrenada de **{{petNickname}}**: ya nada parece poder detener al animal.",
       "failure": "queda paralizado y **{{petNickname}}** pierde todo su impulso, habrá que volver a empezar desde el principio."
     },
     "woundedPrey": {
@@ -304,21 +304,25 @@
     },
     "drowning": {
       "customMessage": "agarra a su oponente con uno de sus tentáculos y lo sumerge bajo el agua, y sólo los oponentes con aliento escapan ilesos.",
+      "article": "un",
       "name_one": "Ahogamiento",
       "name_other": "Ahogamiento"
     },
     "sepulcralHunger": {
       "customMessage": "siente la debilidad de su presa y ataca con ferocidad redoblada, sus ojos brillan con un destello depredador.",
+      "article": "una",
       "name_one": "Hambre sepulcral",
       "name_other": "Hambre sepulcral"
     },
     "aerialDiveAttack": {
       "customMessage": "salta en el aire para lanzarse sobre su adversario, pero éste consigue mantenerlo a raya con sus ataques.",
+      "article": "un",
       "name_one": "Ataque aéreo en picado",
       "name_other": "Ataques aéreos en picado"
     },
     "abyssalAura": {
       "customMessage": "despliega un aura abisal que comprime los pulmones de su adversario y sume su alma en un terror paralizante, reduciendo su regeneración respiratoria.",
+      "article": "una",
       "name_one": "Aura abisal",
       "name_other": "Auras abisales"
     },
@@ -329,16 +333,19 @@
     },
     "ambush": {
       "customMessage": "se esconde para preparar una emboscada...",
+      "article": "una",
       "name_one": "Emboscada",
       "name_other": "Emboscadas"
     },
     "aqueousEvasion": {
       "customMessage": "se desliza fuera del alcance en un vórtice acuoso y frena a su oponente.",
+      "article": "un",
       "name_one": "Esquivar el agua",
       "name_other": "Esquiva el agua"
     },
     "benediction": {
       "description": "Forma parte del grupo \"acciones de los dioses\". Falla si ya se ha realizado 1 acción de los dioses en combate. Aumenta todas las estadísticas del lanzador. Cuanto más tarde en el combate se utilice la bendición, mayor será el aumento de estadísticas.",
+      "article": "una",
       "name_one": "Bendición",
       "name_other": "Bendiciones"
     },
@@ -360,11 +367,13 @@
     },
     "blizzardRageAttack": {
       "customMessage": "invoca la furia de la ventisca sobre su oponente, pero los vientos helados ya azotan la arena.",
+      "article": "un",
       "name_one": "Blizzard ataque de rabia",
       "name_other": "Ataques de furia Blizzard"
     },
     "boomerangAttack": {
       "description": "Este ataque puede infligir hasta 2 retornos de daño.",
+      "article": "un",
       "name_one": "Ataque bumerán",
       "name_other": "Ataques bumerán"
     },
@@ -375,6 +384,7 @@
       "success": "se monta a lomos de **{{petNickname}}** para moverse más rápido."
     },
     "boulderTossAttack": {
+      "article": "un",
       "name_one": "Ataque con piedras",
       "name_other": "Ataques con piedras"
     },
@@ -384,6 +394,7 @@
     },
     "breathTakingAttack": {
       "description": "Inflige una pequeña cantidad de daño, pero puede robar el aliento o ralentizar a tu oponente.",
+      "article": "un",
       "name_one": "Ataque explosivo",
       "name_other": "Ataques de robo de aliento"
     },
@@ -397,63 +408,76 @@
       "stop": "ya no se quema."
     },
     "callOfTheSea": {
+      "article": "una",
       "name_one": "Llamada de ataque desde el mar",
       "name_other": "Llamadas de ataque desde los mares"
     },
     "callPack": {
       "customMessage": "llama a su manada con un aullido estridente.",
+      "article": "un",
       "name_one": "Llamar a la manada",
       "name_other": "Llamadas a la manada"
     },
     "canonAttack": {
       "description": "La precisión de este ataque se reduce en oponentes que se mueven rápido. Se aplica una bonificación de daño a este ataque si el oponente es muy lento. El oponente puede ser ralentizado por el ataque. Inflige más daño si se utiliza varias veces seguidas.",
+      "article": "un",
       "name_one": "Ataque con cañón",
       "name_other": "Ataques con cañón"
     },
     "chargeChargeMaelstromAttack": {
       "customMessage": "se paraliza y se prepara para desencadenar una catástrofe.",
+      "article": "un",
       "name_one": "Maelstrom",
       "name_other": "Maelströms"
     },
     "chargeChargeRadiantBlastAttack": {
       "customMessage": "carga su energía y se prepara para lanzar un poderoso ataque.",
+      "article": "un",
       "name_one": "Ataque de Rayo Explosivo Radiante",
       "name_other": "Ataques explosivos de rayo radiante"
     },
     "chargeChargingAttack": {
       "description": "Ataque de 2 turnos. Durante el primer asalto, la defensa del lanzador aumenta un 50%. Durante el segundo asalto, la defensa del lanzador se reduce, infligiendo graves daños en el proceso.",
+      "article": "un",
       "name_one": "Ataque cargado",
       "name_other": "Ataques cargados"
     },
     "chargeClubSmashAttack": {
+      "article": "un",
       "name_one": "Ataque a un club",
       "name_other": "Ataques a clubes"
     },
     "chargeDeluge": {
       "customMessage": "concentra su energía primordial, el cielo se oscurece y los relámpagos comienzan a surcarlo.",
+      "article": "un",
       "name_one": "Ataque de diluvio",
       "name_other": "Ataques de diluvio"
     },
     "chargeMaelstromAttack": {
       "customMessage": "sigue concentrando su energía, listo para desatar un poder devastador.",
+      "article": "un",
       "name_one": "Maelstrom",
       "name_other": "Maelströms"
     },
     "chargeRadiantBlastAttack": {
       "customMessage": "continúa cargando su energía y se prepara para lanzar un poderoso ataque.",
+      "article": "un",
       "name_one": "Ataque de Rayo Explosivo Radiante",
       "name_other": "Ataques explosivos de rayo radiante"
     },
     "chargeUltimateAttack": {
       "description": "Requiere un turno para cargar el ataque. Si el atacante tiene menos del 45% de su energía, este ataque no puede fallar. Este ataque sólo puede usarse una vez por jugador y batalla.",
+      "article": "un",
       "name_one": "Ataque definitivo",
       "name_other": "Ataques definitivos"
     },
     "chargingAttack": {
+      "article": "un",
       "name_one": "Ataque cargado",
       "name_other": "Ataques cargados"
     },
     "clawAttack": {
+      "article": "un",
       "name_one": "Ataque con garras",
       "name_other": "Ataques con garras"
     },
@@ -461,6 +485,7 @@
       "success": "es apoyado en su lucha por **{{petNickname}}** que da a su oponente un gran golpe de garra."
     },
     "clubSmashAttack": {
+      "article": "un",
       "name_one": "Ataque a un club",
       "name_other": "Ataques a clubes"
     },
@@ -473,6 +498,7 @@
     "concentration": {
       "description": "Falla si utilizas esta acción mientras estás alterado. La alteración \"concentrado\" aumenta enormemente el daño infligido por el luchador afectado durante el siguiente turno.",
       "customMessage": "se concentra y se prepara para golpear más fuerte.",
+      "article": "una",
       "name_one": "Concentración",
       "name_other": "Concentraciones"
     },
@@ -485,13 +511,14 @@
     },
     "counterAttack": {
       "description": "Repite la misma acción que acaba de realizar tu rival. Inflige más daño a los monstruos. No funciona con ciertos ataques, ni si el rival no ha atacado.",
+      "article": "una",
       "name_one": "Réplica de ataque",
       "customMessage": "fue incapaz de defenderse.",
       "name_other": "Los ataques contraatacan"
     },
     "createBomb": {
       "generalEffect": "es apoyado en su lucha por **{{petNickname}}** que pretende acosar ferozmente a su adversario con precisos y dolorosos picotazos.",
-      "failure": "no recibió ayuda de **{{petNickname}}** que, por precaución, se abstuvo de actuar, ¡consciente de que su intervención tenía más probabilidades de herir a su amo que al adversario! Tal vez habría sido menos escrupuloso si hubiera intuido que estabas en peligro...",
+      "failure": "no recibió ayuda de **{{petNickname}}** que, por precaución, prefirió no actuar: ¡su intervención tenía más probabilidades de herir a su amo que al adversario! Sentir que estabas en peligro quizá le habría quitado los escrúpulos...",
       "success": "aprovecha el talento de **{{petNickname}}** que ha preparado discretamente una potente bomba. Tras activar el detonador, ¡sal a correr con todas tus fuerzas!"
     },
     "crush": {
@@ -501,10 +528,12 @@
     },
     "crystallineArmorAttack": {
       "customMessage": "hace brillar su armadura cristalina con la esperanza de herir a su adversario, pero las puntas afiladas permanecen intactas.",
+      "article": "un",
       "name_one": "Ataque con armadura cristalina",
       "name_other": "Ataques con armadura cristalina"
     },
     "crystalShardAttack": {
+      "article": "un",
       "name_one": "Ataque con fragmentos de cristal",
       "name_other": "Ataques con astillas de cristal"
     },
@@ -516,10 +545,12 @@
     },
     "cursedAttack": {
       "description": "Maldito sea el adversario, quizá sufra las consecuencias en el futuro... Mientras esté maldito, el adversario recupera menos energía con los cuidados y recibe el ataque oscuro con toda su potencia. Cura al lanzador si el adversario tiene más del 40 % de su energía.",
+      "article": "un",
       "name_one": "Ataque maldito",
       "name_other": "Ataques malditos"
     },
     "skeletonCursedAttack": {
+      "article": "un",
       "name_one": "Hechizo mortal",
       "name_other": "Hechizos mortales"
     },
@@ -531,22 +562,26 @@
     },
     "cursedOfTheSea": {
       "customMessage": "condena a su oponente a la condenación por el mar.",
+      "article": "una",
       "name_one": "Maldición del mar",
       "name_other": "Maldiciones del mar"
     },
     "darkAttack": {
       "description": "No tiene muy en cuenta la defensa del adversario. Es más eficaz contra un jugador con un ataque elevado. Muy potente la primera vez que se usa, se debilita con cada nuevo uso exitoso y recupera fuerza cuando el lanzador deja de usarla durante unas cuantas acciones. Siempre golpea a un adversario maldito con toda su potencia. Su potencia actual se muestra en su botón.",
+      "article": "un",
       "name_one": "Ataque oscuro",
       "name_other": "Ataques oscuros"
     },
     "defenseBuff": {
       "description": "Cuantas más veces se realice esta acción, mayor será la bonificación de defensa.",
       "customMessage": "se prepara para defenderse...",
+      "article": "un",
       "name_one": "Impulso a la defensa",
       "name_other": "Defensa impulsa"
     },
     "deluge": {
       "customMessage": "desata una tormenta cataclísmica, con relámpagos y torrentes de agua que caen sobre ti.",
+      "article": "una",
       "name_one": "Inundación",
       "name_other": "Inundaciones"
     },
@@ -558,16 +593,19 @@
     },
     "divineAttack": {
       "description": "La precisión de este ataque aumenta con la duración del combate. Forma parte del grupo \"acciones de los dioses\". Falla si ya se han realizado 2 acciones de los dioses en el combate.",
+      "article": "un",
       "name_one": "Ataque divino",
       "name_other": "Ataques divinos"
     },
     "celestialLightning": {
       "customMessage": "invoca un rayo celestial para golpear al oponente.",
+      "article": "un",
       "name_one": "Rayo celeste",
       "name_other": "Relámpago celestial"
     },
     "earthquake": {
       "customMessage": "sacude la tierra, y sólo el más fuerte de los oponentes puede resistirlo.",
+      "article": "un",
       "name_one": "Terremoto",
       "name_other": "Terremotos"
     },
@@ -578,35 +616,41 @@
     },
     "energeticAttack": {
       "description": "Una parte del daño de este ataque se devuelve al lanzador en forma de curación. Ignora una parte de la defensa del rival. Inflige más daño a un rival que acaba de descansar. La curación se reduce contra los monstruos.",
+      "article": "un",
       "name_one": "Ataque energético",
       "name_other": "Ataques energéticos"
     },
     "eruptionAttack": {
       "customMessage": "hace que el volcán entre en erupción, y sólo los oponentes más rápidos consiguen evitar la erupción.",
+      "article": "una",
       "name_one": "Erupción",
       "name_other": "Erupciones"
     },
     "familyMealAttack": {
+      "article": "unas",
       "name_one": "Comidas familiares",
       "name_other": "Comidas familiares"
     },
     "fatalFlight": {
       "customMessageFail": "convoca cuervos espectrales pero su mascota les ordena volver a la nada.",
       "customMessage": "invoca cuervos espectrales que se abalanzan sobre su oponente, lacerándolo por todas partes.",
+      "article": "un",
       "name_one": "Vuelo fatídico",
       "name_other": "Vuelos fatídicos"
     },
     "fireAttack": {
       "description": "Quema a tu oponente. La alteración \"quemado\" inflige daño a tu oponente a lo largo del tiempo.",
+      "article": "un",
       "name_one": "Ataque de fuego",
       "name_other": "Ataques con fuego"
     },
     "titanFireAttack": {
+      "article": "una",
       "name_one": "Bola de fuego",
       "name_other": "Bolas de fuego"
     },
     "fishProtectAgainstFire": {
-      "afraid": "le pide a **{{petNickname}}** que le ayude a no quemarse pero **{{petNickname}}** está demasiado asustado para ayudarle.",
+      "afraid": "le pide a **{{petNickname}}** que le ayude a no quemarse pero **{{petNickname}}** tiene demasiado miedo para ayudarle.",
       "success": "es tratado de sus quemaduras por **{{petNickname}}**."
     },
     "frozen": {
@@ -616,10 +660,12 @@
     },
     "aceratedFangs": {
       "customMessage": "muerde violentamente con sus afilados colmillos, dejando una marca sangrienta.",
+      "article": "unos",
       "name_one": "Colmillos afilados",
       "name_other": "Colmillos afilados"
     },
     "frozenKissAttack": {
+      "article": "un",
       "name_one": "Ataque de beso helado",
       "name_other": "Ataques con besos congelados"
     },
@@ -632,15 +678,18 @@
     "getDirty": {
       "description": "Se realiza si el atacante ha estado recientemente en lugares sucios. El combatiente se encontrará repugnado o enfermo, dependiendo de la situación.",
       "customMessage": "consiguió salir de una situación peligrosa sin sufrir demasiados daños, pero sacrificando su dignidad y limpieza.",
+      "article": "una",
       "name_one": "Suciedad",
       "name_other": "Suciedad"
     },
     "glacialBreathAttack": {
+      "article": "un",
       "name_one": "Ataque de ráfaga de hielo",
       "name_other": "Ataques con ráfagas de hielo"
     },
     "glacialCaveCollapseAttack": {
       "customMessage": "¡ruge tan fuerte que estalactitas de hielo estallan del techo! Pero el enemigo está lo bastante cerca como para evitar el ataque.",
+      "article": "un",
       "name_one": "Ataque de colapso por congelación",
       "name_other": "Escalofriantes ataques de colapso"
     },
@@ -648,20 +697,24 @@
       "success": "ordena a **{{petNickname}}** que ataque. El animal estalla en cólera y empieza a golpear todo lo que se le acerca."
     },
     "grabAndThrowAttack": {
+      "article": "un",
       "name_one": "Ataque con proyectiles",
       "name_other": "Ataques con proyectiles"
     },
     "guildAttack": {
       "description": "Los jugadores del gremio se reúnen para llevar a cabo un poderoso ataque en grupo.",
+      "article": "un",
       "name_one": "Ataque gremial",
       "name_other": "Ataques gremiales"
     },
     "hammerQuakeAttack": {
       "customMessage": "golpea el suelo con una fuerza titánica, ¡provocando un terremoto! Pero el enemigo se eleva en el aire con su compañero alado, escapando a los temblores.",
+      "article": "un",
       "name_one": "Ataque sísmico con martillo",
       "name_other": "Ataque sísmico con martillo"
     },
     "hardBiteAttack": {
+      "article": "un",
       "name_one": "Poderoso ataque de mordedura",
       "name_other": "Poderosos ataques de mordedura"
     },
@@ -674,19 +727,23 @@
     },
     "heatDrainAttack": {
       "customMessage": "drena el calor de su oponente.",
+      "article": "un",
       "name_one": "Drenaje de calor",
       "name_other": "Drenajes térmicos"
     },
     "heatMudAttack": {
+      "article": "un",
       "name_one": "Ataque de barro ardiente",
       "name_other": "Ataques de barro ardiente"
     },
     "heavyAttack": {
       "description": "Funciona mejor cuando el lanzador está descansado. La defensa enemiga se reduce durante los primeros usos.",
+      "article": "un",
       "name_one": "Ataque pesado",
       "name_other": "Ataques fuertes"
     },
     "hellishScream": {
+      "article": "un",
       "name_one": "Ataque de grito infernal",
       "name_other": "Ataques con gritos infernales"
     },
@@ -699,11 +756,13 @@
     },
     "howlAttack": {
       "customMessage": "grita al cielo.",
+      "article": "un",
       "name_one": "Aullando",
       "name_other": "Aullando"
     },
     "hydraulicHeal": {
       "customMessage": "recurre a las fuerzas del agua para recuperar fuerzas.",
+      "article": "un",
       "name_one": "Cuidado hidráulico",
       "name_other": "Cuidado hidráulico"
     },
@@ -711,16 +770,19 @@
       "success": "es ayudado por **{{petNickname}}** que utiliza sus poderes hipnóticos para confundir al enemigo."
     },
     "icySeductionAttack": {
+      "article": "un",
       "name_one": "Ataque de seducción helada",
       "name_other": "Ataque de seducción helada"
     },
     "inkJet": {
       "customMessage": "lanza un potente chorro de tinta a su oponente.",
+      "article": "una",
       "name_one": "Inyección de tinta",
       "name_other": "Inyección de tinta"
     },
     "intenseAttack": {
       "description": "Defiéndete eficazmente contra este ataque. Nunca falla contra un oponente más rápido. Funciona mejor contra un oponente rápido. Obliga al lanzador a utilizar la acción \"descansar\" en el siguiente turno. No puede matar al oponente.",
+      "article": "un",
       "name_one": "Ataque intenso",
       "name_other": "Ataques intensos"
     },
@@ -732,6 +794,7 @@
     },
     "isStuckInPolarEmbrace": {
       "customMessage": "no consigue sujetar a su oponente, que logra liberarse con sus ataques",
+      "article": "un",
       "name_one": "Abrazo polar ataque",
       "name_other": "Ataques de abrazo polar"
     },
@@ -739,24 +802,29 @@
       "generalEffect": "pide ayuda a **{{petNickname}}** que, con notable indiferencia, mira fijamente a su oponente."
     },
     "lavaWaveAttack": {
+      "article": "un",
       "name_one": "Ataque de ola de lava",
       "name_other": "Ataque de ola de lava"
     },
     "lightRayAttack": {
+      "article": "un",
       "name_one": "Ataque de rayo de luz",
       "name_other": "Ataques con rayos de luz"
     },
     "maelstromAttack": {
       "customMessage": "desata un torbellino, combinando vientos y corrientes en un torbellino devastador.",
+      "article": "una",
       "name_one": "Vorágine",
       "name_other": "Maelströms"
     },
     "magicMimicAttack": {
+      "article": "un",
       "name_one": "Ataque de imitación mágica",
       "name_other": "Ataques mímicos mágicos"
     },
     "magmaBathAttack": {
       "customMessage": "se sumerge en la lava y recupera energía.",
+      "article": "un",
       "name_one": "Baño de magma",
       "name_other": "Baños de magma"
     },
@@ -764,11 +832,13 @@
       "success": "recibe ayuda de **{{petNickname}}** que petrifica a su oponente con una mirada."
     },
     "mudShotAttack": {
+      "article": "un",
       "name_one": "Ataque con disparos de barro",
       "name_other": "Ataques con disparos de barro"
     },
     "mutiny": {
       "customMessage": "convoca a los fantasmas de su antigua tripulación, ¡es una batalla general!",
+      "article": "un",
       "name_one": "Motín",
       "name_other": "Motín"
     },
@@ -786,10 +856,12 @@
     },
     "outrageAttack": {
       "customMessage": "se enfada.",
+      "article": "una",
       "name_one": "Ira",
       "name_other": "Ira"
     },
     "packAttack": {
+      "article": "un",
       "name_one": "Ataque de manada",
       "name_other": "Ataques de manada"
     },
@@ -826,6 +898,7 @@
     },
     "petrificationAttack": {
       "customMessage": "petrifica a su oponente.",
+      "article": "una",
       "name_one": "Petrificación",
       "name_other": "Petrificaciones"
     },
@@ -841,6 +914,7 @@
     },
     "piercingAttack": {
       "description": "Ignora casi por completo la defensa del adversario. Es probable que el atacante reduzca ligeramente la defensa de su adversario.",
+      "article": "un",
       "name_one": "Ataque perforante",
       "name_other": "Ataques perforantes"
     },
@@ -855,10 +929,12 @@
     },
     "poisonousAttack": {
       "description": "Más eficaz al principio de un combate. Envenena a tu oponente. Envenenado\" dura al menos tres turnos e inflige daño a tu rival a lo largo del tiempo.",
+      "article": "un",
       "name_one": "Ataque envenenado",
       "name_other": "Ataques envenenados"
     },
     "spiderPoisonAttack": {
+      "article": "un",
       "name_one": "Lanzamiento de veneno",
       "name_other": "Lanzamientos de veneno"
     },
@@ -868,10 +944,12 @@
     },
     "powerfulAttack": {
       "description": "Este ataque tiene un 25% de posibilidades de hacer más daño, a costa de aturdir al atacante. Reduce la velocidad del adversario. Tras 3 usos, el daño del ataque se reduce un 70%.",
+      "article": "un",
       "name_one": "Poderoso ataque",
       "name_other": "Poderosos ataques"
     },
     "guardianPowerfulAttack": {
+      "article": "un",
       "name_one": "Ataque contundente",
       "name_other": "Ataques contundentes"
     },
@@ -887,21 +965,25 @@
     "protection": {
       "description": "Falla si utilizas esta acción mientras tienes una alteración de estado. La alteración \"protegida\" dura 3 turnos y evita que seas víctima de otra alteración, al tiempo que te da un 30% de aumento a tu defensa.",
       "customMessage": "se protege a sí misma.",
+      "article": "una",
       "name_one": "Protección",
       "name_other": "Protecciones"
     },
     "quickAttack": {
       "description": "Nunca falla en un oponente más lento. Cuanto más lento sea tu oponente, más daño hará este ataque.",
+      "article": "un",
       "name_one": "Ataque rápido",
       "name_other": "Ataques rápidos"
     },
     "radiantBlastAttack": {
+      "article": "un",
       "name_one": "Ataque de Rayo Explosivo Radiante",
       "name_other": "Ataques explosivos de rayo radiante"
     },
     "rageExplosion": {
       "description": "Desata la rabia que has acumulado por el camino sobre tu enemigo.",
       "customMessage": "¡desata su furia sobre el enemigo!",
+      "article": "una",
       "name_one": "Explosión de rabia",
       "name_other": "Explosiones de rabia"
     },
@@ -910,17 +992,20 @@
     },
     "ramAttack": {
       "description": "Si el atacante no queda aturdido por el ataque, recibe parte del daño infligido. El ataque también puede aturdir al adversario.",
+      "article": "un",
       "name_one": "Ataque de carnero",
       "name_other": "Ataques de carnero"
     },
     "resting": {
       "description": "Se aplica como curación al lanzador. La cantidad de energía recuperada se divide por 4 tras 4 usos.",
       "customMessage": "está descansando...",
+      "article": "un",
       "name_one": "Descansa",
       "name_other": "Descansa"
     },
     "retreat": {
       "customMessage": "se repliega en su caparazón.",
+      "article": "una",
       "name_one": "Retirada",
       "name_other": "Pliegues"
     },
@@ -928,16 +1013,19 @@
       "success": "es apoyado por **{{petNickname}}** que hiere a su oponente tras su ataque."
     },
     "roarAttack": {
+      "article": "un",
       "name_one": "Rugido",
       "name_other": "Ruge"
     },
     "rockShieldAttack": {
       "customMessage": "acumula roca para defenderse...",
+      "article": "un",
       "name_one": "Escudo de roca",
       "name_other": "Escudo de roca"
     },
     "sabotageAttack": {
       "description": "Ignora completamente la defensa del oponente. Funciona mejor sobre un oponente con poco ataque. Un ataque con poco aliento que puede paralizar al lanzador. Si lo hace, el daño aumenta.",
+      "article": "un",
       "name_one": "Ataque de sabotaje",
       "name_other": "Ataques de sabotaje"
     },
@@ -949,32 +1037,39 @@
     },
     "shieldAttack": {
       "description": "Utiliza la defensa del atacante para atacar, debilitando al oponente y reduciendo su ataque en un 70% durante 2 turnos.",
+      "article": "un",
       "name_one": "Ataque con escudo",
       "name_other": "Ataques con escudo"
     },
     "skeletonShieldAttack": {
+      "article": "una",
       "name_one": "Coraza ósea",
       "name_other": "Corazas óseas"
     },
     "simpleAttack": {
       "description": "Un ataque simple.",
+      "article": "un",
       "name_one": "Ataque simple",
       "name_other": "Ataques simples"
     },
     "skeletonSimpleAttack": {
+      "article": "un",
       "name_one": "Golpe en los huesos",
       "name_other": "Golpes óseos"
     },
     "elementaryPiercingAttack": {
+      "article": "un",
       "name_one": "Destello elemental",
       "name_other": "Fragmentos elementales"
     },
     "sing": {
       "customMessage": "empieza a cantar.",
+      "article": "una",
       "name_one": "Canción del mar",
       "name_other": "Canciones del mar"
     },
     "slamAttack": {
+      "article": "un",
       "name_one": "Ataque de impacto",
       "name_other": "Impactos"
     },
@@ -985,7 +1080,7 @@
       "stop": "se ha despertado."
     },
     "slipping": {
-      "failure": "utiliza **{{petNickname}}** para deslizarse por el suelo. Este último no es el que más se desliza por la banquisa, por lo que golpea a su adversario con poca fuerza.",
+      "failure": "utiliza a **{{petNickname}}** para deslizarse por el suelo. El animal no es el que más se desliza por la banquisa, por lo que golpea al adversario con poca fuerza.",
       "success": "es ayudado por **{{petNickname}}** que se desliza por el suelo hasta chocar con su oponente."
     },
     "slowed": {
@@ -1014,11 +1109,13 @@
     },
     "solidification": {
       "customMessage": "solidifica y devuelve parte del daño físico.",
+      "article": "una",
       "name_one": "Solidificación",
       "name_other": "Solidificaciones"
     },
     "spectralRevengeAttack": {
       "customMessage": "no consigue vengarse de su oponente.",
+      "article": "una",
       "name_one": "Venganza espectral",
       "name_other": "Venganza espectral"
     },
@@ -1034,11 +1131,13 @@
     },
     "startPolarEmbraceAttack": {
       "customMessage": "no logra atrapar a su oponente, que la mantiene a una distancia respetable con sus ataques",
+      "article": "un",
       "name_one": "Abrazo polar ataque",
       "name_other": "Ataques de abrazo polar"
     },
     "stealth": {
       "customMessage": "se esconde discretamente para hacer los preparativos que aumentarán el daño de su próximo ataque...",
+      "article": "una",
       "name_one": "Discreción",
       "name_other": "Discreciones"
     },
@@ -1048,6 +1147,7 @@
     },
     "stoneSkinAttack": {
       "customMessage": "endurece su piel y se protege.",
+      "article": "una",
       "name_one": "Piel de roca",
       "name_other": "Pieles de roca"
     },
@@ -1070,6 +1170,7 @@
       "stop": "consiguió salir del agua, pero salió completamente empapado."
     },
     "summonAttack": {
+      "article": "una",
       "name_one": "Invocación de aliados",
       "name_other": "Invocación de aliados"
     },
@@ -1083,6 +1184,7 @@
       "stop": "salió ileso del animal."
     },
     "tailWhipAttack": {
+      "article": "un",
       "name_one": "Golpe de cola",
       "name_other": "Ataques de taco"
     },
@@ -1094,15 +1196,18 @@
     },
     "tentacleBlowAttack": {
       "customMessage": "balancea un tentáculo hacia su oponente.",
+      "article": "un",
       "name_one": "Golpe de tentáculo",
       "name_other": "Ataques de tentáculos"
     },
     "tentacleShield": {
       "customMessage": "agita sus tentáculos en todas direcciones, desviando algunos de los proyectiles.",
+      "article": "un",
       "name_one": "Escudo tentáculo",
       "name_other": "Escudos tentaculares"
     },
     "tidalWave": {
+      "article": "un",
       "name_one": "Ataque de maremoto",
       "name_other": "Ataques de maremotos"
     },
@@ -1110,6 +1215,7 @@
       "success": "recurre a **{{petNickname}}** que, a pesar de su feroz determinación y de sus incesantes esfuerzos, sólo consigue infligir un impacto insignificante en el combate."
     },
     "ultimateAttack": {
+      "article": "un",
       "name_one": "Ataque definitivo",
       "name_other": "Ataques definitivos"
     },
@@ -1126,10 +1232,12 @@
       "success": "se envuelve en un suave resplandor dorado mientras **{{petNickname}}** espolvorea polvo de hadas sobre sus heridas, restaurando un poco de su energía."
     },
     "waterJet": {
+      "article": "un",
       "name_one": "Ataque con chorro de agua",
       "name_other": "Ataques con chorro de agua"
     },
     "wateryGust": {
+      "article": "un",
       "name_one": "Ataque de ráfaga acuosa",
       "name_other": "Ataques de ráfaga acuosa"
     },
@@ -1140,24 +1248,29 @@
       "stop": "ya no se debilita."
     },
     "webShotAttack": {
+      "article": "un",
       "name_one": "Ataque de lanzamiento de red",
       "name_other": "Ataques con lanza telarañas"
     },
     "woundStrike": {
       "customMessage": "se aprovecha del estado de su adversario y golpea con todas sus fuerzas.",
+      "article": "un",
       "name_one": "Golpe en la herida",
       "name_other": "Golpes en la herida"
     },
     "rivalSlash": {
+      "article": "un",
       "name_one": "Tajo",
       "name_other": "Tajos"
     },
     "lowBlow": {
+      "article": "un",
       "name_one": "Golpe desleal",
       "name_other": "Golpes desleales"
     },
     "overconfidence": {
       "customMessage": "ya se cree vencedor: baja la guardia y golpea con menos fuerza. Su adversario lo aprovecha para recuperarse.",
+      "article": "un",
       "name_one": "Exceso de confianza",
       "name_other": "Excesos de confianza"
     }
