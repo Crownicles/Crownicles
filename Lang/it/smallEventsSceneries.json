@@ -1839,5 +1839,153 @@
         "tra **{{startMap}}** e **{{endMap}}**, degli alberi abbattuti vi conducono a una buca fumante. Sul fondo, tra le pietre vetrificate, trovate:"
       ]
     }
+  },
+  "arenaVeteran": {
+    "levelTooLow_zero": {
+      "forest": [
+        "Brann annoda un nastro a un ramo e vi chiede di afferrarlo con un salto. Afferrate il ramo, che vi deposita in un cespuglio. Al livello {{playerLevel}}, lo slancio c'è, ma il resto deve ancora arrivare: vi aspetta al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+      ],
+      "mountain": [
+        "Brann vi manda a toccare una roccia, in cima al pendio, e poi a tornare indietro. Al vostro ritorno, ha avuto il tempo di fare un pisolino. Al livello {{playerLevel}}, vi manca ancora il fiato: vi affiderà un compito al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+      ],
+      "desert": [
+        "Brann vi fa tenere la guardia nella sabbia molle. Non vi muovete, ma sprofondate, e lui deve tirarvi fuori per le braccia. Al livello {{playerLevel}}, il vostro equilibrio è da rivedere, e vi aspetta al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+      ],
+      "swamp": [
+        "Brann vi fa attraversare uno stagno saltando di pietra in pietra. La terza non è una pietra: è una tartaruga, e si immerge. Al livello {{playerLevel}}, vi manca ancora il colpo d'occhio. Vi affiderà un compito al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+      ],
+      "ruins": [
+        "Brann disegna un bersaglio su un vecchio muro e vi chiede di colpirlo con un sassolino. Colpite il muro accanto, poi quello di fronte. Al livello {{playerLevel}}, mirate con molta fantasia, e vi aspetta al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+      ],
+      "plains": [
+        "Brann vi chiede di acchiappare una pecora. Dopo un po', è la pecora a inseguire voi. Al livello {{playerLevel}}, correte veloci, ma nella direzione sbagliata: vi affiderà un compito al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+      ],
+      "coast": [
+        "Brann vi chiede di restare in piedi su una barca, senza tenervi. Lui non tocca niente, basta una piccola onda, e vi ripesca per il colletto. Al livello {{playerLevel}}, ve la cavate meglio sulla terraferma. Vi aspetta al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+      ],
+      "settlement": [
+        "Brann vi chiede di attraversare un gruppo di bambini che giocano senza farvi toccare. Ne uscite con due impronte di mani sulla schiena. Al livello {{playerLevel}}, siete ancora un bersaglio facile: vi affiderà un compito al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+      ]
+    },
+    "levelTooLow_one": {
+      "forest": [
+        "Brann annoda un nastro a un ramo e vi chiede di afferrarlo con un salto. Afferrate il ramo, che vi deposita in un cespuglio. Al livello {{playerLevel}}, lo slancio c'è, ma il resto deve ancora arrivare: vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "mountain": [
+        "Brann vi manda a toccare una roccia, in cima al pendio, e poi a tornare indietro. Al vostro ritorno, ha avuto il tempo di fare un pisolino. Al livello {{playerLevel}}, vi manca ancora il fiato: vi affiderà un compito al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "desert": [
+        "Brann vi fa tenere la guardia nella sabbia molle. Non vi muovete, ma sprofondate, e lui deve tirarvi fuori per le braccia. Al livello {{playerLevel}}, il vostro equilibrio è da rivedere, e vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "swamp": [
+        "Brann vi fa attraversare uno stagno saltando di pietra in pietra. La terza non è una pietra: è una tartaruga, e si immerge. Al livello {{playerLevel}}, vi manca ancora il colpo d'occhio. Vi affiderà un compito al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "ruins": [
+        "Brann disegna un bersaglio su un vecchio muro e vi chiede di colpirlo con un sassolino. Colpite il muro accanto, poi quello di fronte. Al livello {{playerLevel}}, mirate con molta fantasia, e vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "plains": [
+        "Brann vi chiede di acchiappare una pecora. Dopo un po', è la pecora a inseguire voi. Al livello {{playerLevel}}, correte veloci, ma nella direzione sbagliata: vi affiderà un compito al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "coast": [
+        "Brann vi chiede di restare in piedi su una barca, senza tenervi. Lui non tocca niente, basta una piccola onda, e vi ripesca per il colletto. Al livello {{playerLevel}}, ve la cavate meglio sulla terraferma. Vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "settlement": [
+        "Brann vi chiede di attraversare un gruppo di bambini che giocano senza farvi toccare. Ne uscite con due impronte di mani sulla schiena. Al livello {{playerLevel}}, siete ancora un bersaglio facile: vi affiderà un compito al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ]
+    },
+    "levelTooLow_other": {
+      "forest": [
+        "Brann annoda un nastro a un ramo e vi chiede di afferrarlo con un salto. Afferrate il ramo, che vi deposita in un cespuglio. Al livello {{playerLevel}}, lo slancio c'è, ma il resto deve ancora arrivare: vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "mountain": [
+        "Brann vi manda a toccare una roccia, in cima al pendio, e poi a tornare indietro. Al vostro ritorno, ha avuto il tempo di fare un pisolino. Al livello {{playerLevel}}, vi manca ancora il fiato: vi affiderà un compito al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "desert": [
+        "Brann vi fa tenere la guardia nella sabbia molle. Non vi muovete, ma sprofondate, e lui deve tirarvi fuori per le braccia. Al livello {{playerLevel}}, il vostro equilibrio è da rivedere, e vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "swamp": [
+        "Brann vi fa attraversare uno stagno saltando di pietra in pietra. La terza non è una pietra: è una tartaruga, e si immerge. Al livello {{playerLevel}}, vi manca ancora il colpo d'occhio. Vi affiderà un compito al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "ruins": [
+        "Brann disegna un bersaglio su un vecchio muro e vi chiede di colpirlo con un sassolino. Colpite il muro accanto, poi quello di fronte. Al livello {{playerLevel}}, mirate con molta fantasia, e vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "plains": [
+        "Brann vi chiede di acchiappare una pecora. Dopo un po', è la pecora a inseguire voi. Al livello {{playerLevel}}, correte veloci, ma nella direzione sbagliata: vi affiderà un compito al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "coast": [
+        "Brann vi chiede di restare in piedi su una barca, senza tenervi. Lui non tocca niente, basta una piccola onda, e vi ripesca per il colletto. Al livello {{playerLevel}}, ve la cavate meglio sulla terraferma. Vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ],
+      "settlement": [
+        "Brann vi chiede di attraversare un gruppo di bambini che giocano senza farvi toccare. Ne uscite con due impronte di mani sulla schiena. Al livello {{playerLevel}}, siete ancora un bersaglio facile: vi affiderà un compito al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+      ]
+    },
+    "reminder": {
+      "forest": [
+        "Brann conta gli alberi a bassa voce, con il dito teso: pare che uno si sia mosso da poco fa. Li ricontate con lui, e non ne manca nessuno. Rassicurato, ne approfitta per fare il punto sul vostro compito.",
+        "Uno scoiattolo scappa con il rocchetto di filo di Brann. Quando riuscite a recuperarlo in due, ha già fatto il giro di tre alberi. Brann lo riavvolge parlandovi di quello che vi resta da fare."
+      ],
+      "mountain": [
+        "Brann grida il suo nome tra le montagne, e l'eco gli risponde. Si volta lo stesso, per controllare che nessuno lo stia chiamando. Quando vi vede, viene a chiedervi notizie.",
+        "Brann si è sistemato in cima a una roccia, da dove sorveglia i due lati del sentiero. Vi ha visto arrivare da molto lontano e ha avuto tutto il tempo di preparare le sue domande sul vostro compito."
+      ],
+      "desert": [
+        "Brann cancella le sue orme nella sabbia con una scopa, perché nessuno possa seguirlo. Eppure arrivate dritti da lui, guidati dalle tracce della scopa. Un po' offeso, cambia argomento e vi parla del vostro compito.",
+        "Brann ha teso un telo tra due pali e vi fa posto lì sotto. Scuote la borsa, il cappello, poi la borraccia, e ogni volta ne esce della sabbia. Approfittate della sosta per fare il punto."
+      ],
+      "swamp": [
+        "Le rane tacciono di colpo, e Brann si immobilizza: qualcuno si avvicina. Siete soltanto voi. Lancia loro un pezzo di pane per ringraziarle di fare la guardia, poi vuole sapere come va il vostro compito.",
+        "Brann cerca di ripescare il suo stivale dal fondo di uno stagno, con un bastone. Tirate insieme a lui, e lo stivale risale, con una rana dentro. Rimette l'una in acqua, l'altro al piede, e vi ricorda che cosa si aspetta da voi."
+      ],
+      "ruins": [
+        "Brann è seduto in un angolo, tra due vecchi muri: qui nessuno può arrivargli alle spalle. Una pietra gli cade addosso. Alza gli occhi, sospira, e preferisce parlare del vostro compito camminando.",
+        "Brann ha trovato il nome di un campione dimenticato, inciso su una vecchia pietra. Soffia via la polvere perché si possa leggere, e resta un momento in silenzio. Poi si rialza e vi parla del lavoro che vi aspetta."
+      ],
+      "plains": [
+        "La pianura è sgombra, si vede arrivare chiunque da molto lontano, e questo mette Brann di buon umore. Vi fa grandi cenni finché non lo raggiungete, poi parlate del vostro compito fianco a fianco.",
+        "Brann si scusa con uno spaventapasseri che aveva scambiato per Sorren. Il cappello ne ha risentito. Lo raddrizza, indietreggia per giudicare l'effetto, poi si volta verso di voi per sapere che cosa vi resta da fare."
+      ],
+      "coast": [
+        "Brann pesca dando le spalle all'acqua, per tenere d'occhio il sentiero. Gli fate notare che la lenza si muove, ma troppo tardi: se n'è andata, e la canna con lei. La guardate allontanarsi parlando del vostro compito.",
+        "Brann ha sciacquato un rocchetto di filo e ve lo avvolge intorno alle braccia per farlo asciugare. Eccovi bloccati in riva all'acqua per un po', e lui ne approfitta per ricordarvi che cosa si aspetta da voi."
+      ],
+      "settlement": [
+        "I bambini del posto giocano a seguire Brann senza farsi vedere, e Brann gioca a non sentirli. Vi fa l'occhiolino, abbassa la voce per non rovinare la partita, e vi parla del vostro compito.",
+        "Un'imposta sbatte, e Brann si ritrova dietro una botte. Un'abitante lo aiuta a uscirne, con l'aria di chi ci è abituato. Lui si spolvera il mantello e fa finta di niente: come va il vostro compito?"
+      ]
+    },
+    "advice": {
+      "forest": [
+        "Brann vi insegna a riconoscere le piante ai piedi degli alberi: questa per la tisana medicinale, quella per il balsamo cicatrizzante. Esita a lungo davanti alla terza, poi se la getta alle spalle.",
+        "Brann ha appeso un'amaca tra due alberi, ma uno scoiattolo ci si è sistemato prima di lui. Gli offre una noce, poi due. Lo lasciate seduto ai piedi dell'albero, sconfitto e di ottimo umore."
+      ],
+      "mountain": [
+        "Brann ammira il panorama, seduto sull'orlo del vuoto, con le spalle al sentiero. Una pietra rotola giù per il pendio, e lui non si volta nemmeno. Vi mostra un puntino minuscolo, molto più in basso: sarebbe Sorren, che sale a pretendere la rivincita.",
+        "Brann vi cede la pietra più comoda, al riparo dal vento. Secondo lui, da una ferita ci si riprende meglio in un buon letto che in cima a una montagna, e vi consiglia la discesa."
+      ],
+      "desert": [
+        "Brann ha costruito un'arena di sabbia, con gli spalti e due combattenti fatti di rametti. Quello con un pezzetto di stoffa vince ogni volta. A voi lascia la parte di Sorren.",
+        "Brann vi porge la borraccia prima ancora di salutarvi. Il velo nasconde agli altri le vostre debolezze, ma non le cura: vi consiglia di fermarvi appena vi sentite male, e di non partire mai senz'acqua."
+      ],
+      "swamp": [
+        "Brann suona il flauto sulla riva di uno stagno, e le rane lo accompagnano. È stonato dall'inizio alla fine, ma non dà fastidio a nessuno. Finito il pezzo, saluta il suo pubblico, che si tuffa.",
+        "Brann riempie un vasetto di fango, ottimo per le ferite secondo lui. Per convincervi se ne mette un po' sul naso, e starnutisce a lungo. Tutto sommato, vi consiglia piuttosto il balsamo cicatrizzante."
+      ],
+      "ruins": [
+        "Brann rimette a posto una a una le pietre di un muro crollato. Trova che le cose vecchie e rovinate meritino di essere riparate, e lo dice guardandovi. Preferite credere che parli del muro.",
+        "Brann fa visitare dei vecchi muri ad alcuni viaggiatori e inventa tutto man mano. Scoprite così che Sorren vi avrebbe perso un combattimento contro una gallina. Non lo correggete."
+      ],
+      "plains": [
+        "Brann è sdraiato nell'erba, a braccia aperte, dove chiunque potrebbe sorprenderlo. Una mucca gli soffia nell'orecchio. Lui la allontana con una mano, senza aprire gli occhi, e la ringrazia della visita.",
+        "Brann insegna a uno spaventapasseri a tenere la guardia. Lo trova più dotato di Sorren, e soprattutto meno chiacchierone. Prima di lasciarvi ripartire, vi ricorda che il velo non nasconde niente quando siete voi a iniziare il combattimento."
+      ],
+      "coast": [
+        "Brann galleggia sulla schiena, con le orecchie sott'acqua, senza sentire niente di quello che gli succede intorno. Gli fate un cenno, lui vi risponde con la mano e va tranquillamente alla deriva. Qualcuno dovrebbe parlargli della barca in arrivo.",
+        "Brann ha pescato un pesce minuscolo e vi invita a dividerlo. Lo taglia in due, esita, e vi dà la parte più grossa con grande serietà. Ripartite a stomaco vuoto, ma con il sorriso sulle labbra."
+      ],
+      "settlement": [
+        "Brann racconta i suoi combattimenti ai bambini del posto. Nella sua storia, Sorren è grande come una casa e sputa fuoco. Siete voi ad avere la meglio su di lui, e nessuno dei bambini vi riconosce.",
+        "Brann torna dal medico, in piena forma e senza un soldo. Vi consiglia l'indirizzo per i casi gravi, e un buon letto per tutti gli altri."
+      ]
+    }
   }
 }
