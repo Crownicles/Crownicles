@@ -54,7 +54,8 @@ export abstract class KarmaConstants {
 	};
 
 	/**
-	 * Price multipliers of the travelling merchants
+	 * Price multipliers of the travelling merchants. The one of the `shop` small event already sells below the resale price
+	 * without any karma: the discount slightly raises that gain, limited to the single item of a random encounter
 	 */
 	static readonly MERCHANT_PRICE_MULTIPLIERS: Readonly<Record<KarmaTier, number>> = {
 		[KARMA_TIERS.LEGENDARY]: 0.8,

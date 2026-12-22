@@ -124,7 +124,9 @@ describe("reputation small event", () => {
 		const stories = new Set<string>();
 		for (const tier of Object.values(KARMA_TIERS)) {
 			for (const draw of [0, 0.5, 0.999]) {
-				vi.spyOn(Math, "random").mockReturnValue(draw);
+				// The intro is drawn first and always the same, so that only the stories can make two messages different
+				vi.spyOn(Math, "random").mockReturnValueOnce(0)
+					.mockReturnValue(draw);
 				stories.add(await render(makePacket(SmallEventReputationPacket, { tier }), lng));
 			}
 		}
