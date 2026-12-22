@@ -1142,6 +1142,11 @@
     "webShotAttack": {
       "name_one": "Ataque de lançamento da Web",
       "name_other": "Ataques de lançamento de teia"
+    },
+    "woundStrike": {
+      "customMessage": "aponta à ferida do adversário e ataca onde dói mais.",
+      "name_one": "Golpe na ferida",
+      "name_other": "Golpes na ferida"
     }
   },
   "leagues": {

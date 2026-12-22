@@ -29,6 +29,10 @@ const BOSS_ATTACK_PLANS: BossAttackPlan[] = [
 	{
 		monster: "shinyElementary",
 		attacks: ["elementaryPiercingAttack"]
+	},
+	{
+		monster: "sorren",
+		attacks: ["woundStrike"]
 	}
 ];
 

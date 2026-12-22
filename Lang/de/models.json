@@ -1142,6 +1142,11 @@
     "webShotAttack": {
       "name_one": "Leinwandwurf Attacke",
       "name_other": "Leinwandwurf Attacken"
+    },
+    "woundStrike": {
+      "customMessage": "zielt auf die Wunde des Gegners und schlägt dort zu, wo es am meisten wehtut.",
+      "name_one": "Schlag in die Wunde",
+      "name_other": "Schläge in die Wunde"
     }
   },
   "leagues": {

@@ -1142,6 +1142,11 @@
     "webShotAttack": {
       "name_one": "Web shot",
       "name_other": "Web shots"
+    },
+    "woundStrike": {
+      "customMessage": "aims at the opponent's wound and strikes where it hurts the most.",
+      "name_one": "Wound strike",
+      "name_other": "Wound strikes"
     }
   },
   "leagues": {
