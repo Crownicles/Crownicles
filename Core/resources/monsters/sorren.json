@@ -36,9 +36,9 @@
       "weight": 2
     },
     {
-      "id": "heavyAttack",
-      "minLevel": 60,
-      "weight": 2
+      "id": "woundStrike",
+      "minLevel": 0,
+      "weight": 4
     },
     {
       "id": "powerfulAttack",

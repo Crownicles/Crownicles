@@ -2841,6 +2841,7 @@ export const CrowniclesIcons: {
 		celestialLightning: "⚡",
 		earthquake: "🌎",
 		energeticAttack: "⚡",
+		woundStrike: "🔪",
 		elementaryPiercingAttack: "🔮",
 		eruptionAttack: "🌋",
 		familyMealAttack: "🍽️",

@@ -1054,6 +1054,11 @@
     "webShotAttack": {
       "name_one": "Attaque jet de toile",
       "name_other": "Attaques jets de toile"
+    },
+    "woundStrike": {
+      "customMessage": "vise la blessure de son adversaire et frappe là où ça fait le plus mal.",
+      "name_one": "Coup dans la plaie",
+      "name_other": "Coups dans la plaie"
     }
   },
   "leagues": {

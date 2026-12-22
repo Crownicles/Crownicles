@@ -1142,6 +1142,11 @@
     "webShotAttack": {
       "name_one": "Attacchi getto di ragnatela",
       "name_other": "Attacchi getto di ragnatela"
+    },
+    "woundStrike": {
+      "customMessage": "mira alla ferita dell'avversario e colpisce dove fa più male.",
+      "name_one": "Colpo sulla ferita",
+      "name_other": "Colpi sulla ferita"
     }
   },
   "leagues": {

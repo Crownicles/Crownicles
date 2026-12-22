@@ -1142,6 +1142,11 @@
     "webShotAttack": {
       "name_one": "Ataque de lanzamiento de red",
       "name_other": "Ataques con lanza telarañas"
+    },
+    "woundStrike": {
+      "customMessage": "apunta a la herida de su adversario y golpea donde más duele.",
+      "name_one": "Golpe en la herida",
+      "name_other": "Golpes en la herida"
     }
   },
   "leagues": {
