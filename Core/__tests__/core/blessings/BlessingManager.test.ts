@@ -20,6 +20,7 @@ import { BlessingAnnouncementPacket } from "../../../../Lib/src/packets/announce
 import { DailyMissions } from "../../../src/core/database/game/models/DailyMission";
 import { Op } from "sequelize";
 import { SkyConstants } from "../../../../Lib/src/constants/SkyConstants";
+import { asDays } from "../../../../Lib/src/types/TimeTypes";
 
 // Mock dependencies
 vi.mock("../../../src/core/database/game/models/GlobalBlessing", () => ({
@@ -366,7 +367,9 @@ describe("BlessingManager", () => {
 		it("should return false when no blessing is cached", async () => {
 			const manager = createManager(null);
 
-			const result = await manager.contribute(100, "test-keycloak");
+			const result = await manager.contribute({
+				amount: 100, contributor: "test-keycloak"
+			});
 
 			expect(result).toBe(false);
 		});
@@ -378,7 +381,9 @@ describe("BlessingManager", () => {
 			});
 			const manager = createManager(mockBlessing);
 
-			const result = await manager.contribute(200, "test-keycloak");
+			const result = await manager.contribute({
+				amount: 200, contributor: "test-keycloak"
+			});
 
 			expect(result).toBe(false);
 			expect(mockBlessing.poolAmount).toBe(300);
@@ -393,7 +398,9 @@ describe("BlessingManager", () => {
 			});
 			const manager = createManager(mockBlessing);
 
-			const result = await manager.contribute(200, "test-keycloak");
+			const result = await manager.contribute({
+				amount: 200, contributor: "test-keycloak"
+			});
 
 			expect(result).toBe(true);
 			expect(mockBlessing.activeBlessingType).not.toBe(BlessingType.NONE);
@@ -523,7 +530,7 @@ describe("BlessingManager", () => {
 		it("should keep threshold unchanged when filled in exactly TARGET_FILL_DAYS", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(BlessingConstants.TARGET_FILL_DAYS);
+			const result = manager.simulateNewThreshold(asDays(BlessingConstants.TARGET_FILL_DAYS));
 
 			expect(result).toBe(5000);
 		});
@@ -531,7 +538,7 @@ describe("BlessingManager", () => {
 		it("should increase threshold when filled faster than target", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(1); // 1 day, target is 3
+			const result = manager.simulateNewThreshold(asDays(1)); // 1 day, target is 3
 
 			// ratio = 3/1 = 3, raw = 15000, delta = 10000 = MAX_THRESHOLD_STEP -> clamped to 15000
 			expect(result).toBe(5000 + BlessingConstants.MAX_THRESHOLD_STEP);
@@ -540,7 +547,7 @@ describe("BlessingManager", () => {
 		it("should decrease threshold when filled slower than target", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(6); // 6 days, target is 3
+			const result = manager.simulateNewThreshold(asDays(6)); // 6 days, target is 3
 
 			// ratio = 3/6 = 0.5, raw = 2500, delta = -2500
 			expect(result).toBe(2500);
@@ -549,7 +556,7 @@ describe("BlessingManager", () => {
 		it("should clamp delta to MAX_THRESHOLD_STEP for very fast fills", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(0.1); // very fast
+			const result = manager.simulateNewThreshold(asDays(0.1)); // very fast
 
 			// ratio = 3/0.1 = 30, raw = 150000, delta = 145000 > MAX_THRESHOLD_STEP -> 5000 + 10000
 			expect(result).toBe(5000 + BlessingConstants.MAX_THRESHOLD_STEP);
@@ -558,7 +565,7 @@ describe("BlessingManager", () => {
 		it("should not go below MIN_POOL_THRESHOLD", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 500 }));
 
-			const result = manager.simulateNewThreshold(100); // very slow
+			const result = manager.simulateNewThreshold(asDays(100)); // very slow
 
 			// Result should be clamped to MIN_POOL_THRESHOLD
 			expect(result).toBe(BlessingConstants.MIN_POOL_THRESHOLD);
@@ -567,7 +574,7 @@ describe("BlessingManager", () => {
 		it("should not go above MAX_POOL_THRESHOLD", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 495000 }));
 
-			const result = manager.simulateNewThreshold(1); // fast fill on high threshold
+			const result = manager.simulateNewThreshold(asDays(1)); // fast fill on high threshold
 
 			// ratio = 3, raw = 1485000, delta clamped -> 495000 + 10000 = 505000, then clamped to MAX
 			expect(result).toBe(BlessingConstants.MAX_POOL_THRESHOLD);
@@ -576,7 +583,7 @@ describe("BlessingManager", () => {
 		it("should handle fillDurationDays of 0 by using minimum 0.1", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 5000 }));
 
-			const result = manager.simulateNewThreshold(0);
+			const result = manager.simulateNewThreshold(asDays(0));
 
 			// Math.max(0, 0.1) = 0.1 -> same as very fast fill
 			expect(result).toBe(5000 + BlessingConstants.MAX_THRESHOLD_STEP);
@@ -646,9 +653,15 @@ describe("BlessingManager", () => {
 		it("should accumulate contributions per player and log the new pool amount", async () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 100000 }));
 
-			await manager.contribute(100, "a");
-			await manager.contribute(250, "b");
-			await manager.contribute(200, "a");
+			await manager.contribute({
+				amount: 100, contributor: "a"
+			});
+			await manager.contribute({
+				amount: 250, contributor: "b"
+			});
+			await manager.contribute({
+				amount: 200, contributor: "a"
+			});
 
 			expect(manager.getTopContributor()).toEqual({
 				keycloakId: "a", amount: 300
@@ -661,11 +674,28 @@ describe("BlessingManager", () => {
 			});
 		});
 
+		it("should weigh the offering in the pool, but only count the money given", async () => {
+			const manager = createManager(createMockBlessing({ poolThreshold: 100000 }));
+
+			await manager.contribute({
+				amount: 300, contributor: "a", weight: 2
+			});
+
+			expect(manager.getPoolAmount()).toBe(600);
+			expect(manager.getTopContributor()).toEqual({
+				keycloakId: "a", amount: 300
+			});
+		});
+
 		it("should keep the first contributor on a tie", async () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 100000 }));
 
-			await manager.contribute(2000, "a");
-			await manager.contribute(2000, "b");
+			await manager.contribute({
+				amount: 2000, contributor: "a"
+			});
+			await manager.contribute({
+				amount: 2000, contributor: "b"
+			});
 
 			expect(manager.getTopContributor()).toEqual({
 				keycloakId: "a", amount: 2000
@@ -682,7 +712,9 @@ describe("BlessingManager", () => {
 		it("should not log anything when no blessing is cached", async () => {
 			const manager = createManager(null);
 
-			await manager.contribute(100, "a");
+			await manager.contribute({
+				amount: 100, contributor: "a"
+			});
 
 			expect(crowniclesInstance.logsDatabase.logBlessingContribution).not.toHaveBeenCalled();
 			expect(manager.getTotalContributors()).toBe(0);
@@ -696,7 +728,9 @@ describe("BlessingManager", () => {
 			});
 			const manager = createManager(mockBlessing);
 
-			expect(await manager.contribute(200, "a")).toBe(true);
+			expect(await manager.contribute({
+				amount: 200, contributor: "a"
+			})).toBe(true);
 			expect(manager.hasActiveBlessing()).toBe(true);
 		});
 	});
@@ -712,7 +746,9 @@ describe("BlessingManager", () => {
 			});
 
 			const change = manager.withLockedPool(async () => {
-				await manager.contribute(200, "a");
+				await manager.contribute({
+					amount: 200, contributor: "a"
+				});
 				expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([200, 1]);
 				await commit;
 			});
@@ -732,7 +768,9 @@ describe("BlessingManager", () => {
 				...committed, save: vi.fn().mockRejectedValue(new Error("database lost"))
 			} as never);
 
-			await expect(manager.contribute(200, "a")).rejects.toThrow("database lost");
+			await expect(manager.contribute({
+				amount: 200, contributor: "a"
+			})).rejects.toThrow("database lost");
 			expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([0, 0]);
 		});
 
@@ -797,9 +835,13 @@ describe("BlessingManager", () => {
 				poolStartedAt: new Date(Date.now() - poolAgeDays * DAY_MS)
 			});
 			const manager = createManager(mockBlessing);
-			await manager.contribute(1000, "a");
+			await manager.contribute({
+				amount: 1000, contributor: "a"
+			});
 			vi.mocked(RandomUtils.randInt).mockReturnValueOnce(blessingType).mockReturnValueOnce(durationHours);
-			await manager.contribute(4000, "b");
+			await manager.contribute({
+				amount: 4000, contributor: "b"
+			});
 			return {
 				manager, mockBlessing
 			};
@@ -1174,7 +1216,9 @@ describe("BlessingManager", () => {
 			vi.useFakeTimers({ now: NOW });
 			const mockBlessing = createMockBlessing({ poolThreshold: 100000 });
 			const manager = createManager(mockBlessing);
-			await manager.contribute(500, "someone");
+			await manager.contribute({
+				amount: 500, contributor: "someone"
+			});
 
 			await manager.forceActivateBlessing(BlessingType.PET_LOVE, "kc");
 
@@ -1201,7 +1245,9 @@ describe("BlessingManager", () => {
 				poolStartedAt: new Date(NOW.getTime() - DAY_MS)
 			});
 			const manager = createManager(mockBlessing);
-			await manager.contribute(500, "someone");
+			await manager.contribute({
+				amount: 500, contributor: "someone"
+			});
 
 			await manager.forceReset();
 
@@ -1236,7 +1282,7 @@ describe("BlessingManager", () => {
 		it("should limit a large decrease to MAX_THRESHOLD_STEP", () => {
 			const manager = createManager(createMockBlessing({ poolThreshold: 30000 }));
 
-			expect(manager.simulateNewThreshold(30)).toBe(30000 - BlessingConstants.MAX_THRESHOLD_STEP);
+			expect(manager.simulateNewThreshold(asDays(30))).toBe(30000 - BlessingConstants.MAX_THRESHOLD_STEP);
 		});
 	});
 });

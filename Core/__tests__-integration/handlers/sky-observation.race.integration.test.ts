@@ -317,7 +317,9 @@ describe("sky observations under concurrency", () => {
 			// Registered here so that the offering does not run inside the transaction of the grazer
 			const offering = new Promise<void>(resolve => {
 				startOffering = resolve;
-			}).then(() => manager.contribute(OFFERING, "patron"));
+			}).then(() => manager.contribute({
+				amount: OFFERING, contributor: "patron"
+			}));
 			const save = vi.spyOn(GlobalBlessing.prototype, "save").mockImplementationOnce(async () => {
 				startOffering();
 				await new Promise(resolve => {
@@ -339,7 +341,9 @@ describe("sky observations under concurrency", () => {
 			await grazerJustPassed();
 			await Promise.all([
 				feed(new Date()),
-				...Array.from({ length: RACERS }, (_unused, index) => manager.contribute(OFFERING, `patron-${index}`))
+				...Array.from({ length: RACERS }, (_unused, index) => manager.contribute({
+					amount: OFFERING, contributor: `patron-${index}`
+				}))
 			]);
 			await expectPool(RACERS * OFFERING + SHARE);
 			expect(manager.getTotalContributors()).toBe(RACERS);
@@ -352,7 +356,9 @@ describe("sky observations under concurrency", () => {
 
 			await Promise.all(patrons.map(patron => lock(patron, "race", async lockedPlayer => {
 				await SkyEvents.getActive([SKY_EVENT_TYPES.GRAZER], new Date());
-				await manager.contribute(OFFERING, lockedPlayer.keycloakId);
+				await manager.contribute({
+					amount: OFFERING, contributor: lockedPlayer.keycloakId
+				});
 			}, [pool.lockKey()])));
 
 			await expectPool(RACERS * OFFERING);
@@ -364,7 +370,9 @@ describe("sky observations under concurrency", () => {
 			const lock = loadProductionModule<LockModule>("core/utils/withLockedPlayerAndMissionsSafe").withLockedPlayerAndMissionsSafe;
 
 			await expect(lock(player, "race", async () => {
-				await manager.contribute(OFFERING, player.keycloakId);
+				await manager.contribute({
+					amount: OFFERING, contributor: player.keycloakId
+				});
 				expect(manager.getPoolAmount()).toBe(OFFERING);
 				throw new Error("database lost");
 			})).rejects.toThrow("database lost");

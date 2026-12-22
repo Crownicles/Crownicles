@@ -17,7 +17,7 @@ import {
 	datesAreOnSameDay, dateToMs, daysToMilliseconds, getTodayMidnight, getTomorrowMidnight, hoursToMilliseconds, millisecondsToDays, millisecondsToHours, minutesToMilliseconds, msDiff, nowMs
 } from "../../../../Lib/src/utils/TimeUtils";
 import {
-	asHours, asMinutes
+	asHours, asMinutes, Day
 } from "../../../../Lib/src/types/TimeTypes";
 import { PlayerMissionsInfo } from "../database/game/models/PlayerMissionsInfo";
 import {
@@ -39,12 +39,22 @@ import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 const FORCED_BLESSING_DURATION_HOURS = asHours(12);
 
 /**
- * State of the Echo Stones receiving an offering
+ * What fills the pool
  */
-export type EchoStones = {
+type PoolShare = {
+	amount: number;
 
-	/** Times the money offered weighs in the pool */
-	offeringWeight: number;
+	/** Keycloak ID of the player giving it, or what triggers the blessing when nobody does */
+	contributor: string;
+};
+
+/**
+ * Money a player gives to the Echo Stones
+ */
+type Offering = PoolShare & {
+
+	/** Times the money weighs in the pool, more than once while a grazer makes the Echo Stones vibrate */
+	weight?: number;
 };
 
 /** Total amount given by each player (keycloakId -> amount) */
@@ -288,11 +298,10 @@ export class BlessingManager {
 
 	/**
 	 * Contribute money to the pool. Returns true if the pool was filled and a blessing triggered.
-	 * @param amount - Money the player gave
-	 * @param playerKeycloakId
-	 * @param stones - How much the money weighs in the pool, more while a grazer makes the Echo Stones vibrate
 	 */
-	async contribute(amount: number, playerKeycloakId: string, stones: EchoStones = { offeringWeight: 1 }): Promise<boolean> {
+	async contribute({
+		amount, contributor, weight = 1
+	}: Offering): Promise<boolean> {
 		if (!this.cachedBlessing) {
 			return false;
 		}
@@ -300,19 +309,21 @@ export class BlessingManager {
 		return await this.withLockedPool(async blessing => {
 			// Track contribution
 			this.changeContributionsUnderLock(contributions => contributions.set(
-				playerKeycloakId,
-				(contributions.get(playerKeycloakId) ?? 0) + amount
+				contributor,
+				(contributions.get(contributor) ?? 0) + amount
 			));
 
 			// Log contribution
-			const offering = amount * stones.offeringWeight;
+			const weightedAmount = amount * weight;
 			crowniclesInstance.logsDatabase.logBlessingContribution({
-				keycloakId: playerKeycloakId,
+				keycloakId: contributor,
 				amount,
-				newPoolAmount: blessing.poolAmount + offering
+				newPoolAmount: blessing.poolAmount + weightedAmount
 			}).then();
 
-			return await this.fillPoolUnderLock(blessing, offering, playerKeycloakId);
+			return await this.fillPoolUnderLock(blessing, {
+				amount: weightedAmount, contributor
+			});
 		});
 	}
 
@@ -325,20 +336,20 @@ export class BlessingManager {
 		if (!this.cachedBlessing) {
 			return false;
 		}
-		return await this.withLockedPool(async blessing => {
-			const share = Math.round(blessing.poolThreshold * grazerPoolShare(grazer.distanceLunar));
-			return await this.fillPoolUnderLock(blessing, share, BlessingConstants.SKY_TRIGGER);
-		});
+		return await this.withLockedPool(async blessing => await this.fillPoolUnderLock(blessing, {
+			amount: Math.round(blessing.poolThreshold * grazerPoolShare(grazer.distanceLunar)),
+			contributor: BlessingConstants.SKY_TRIGGER
+		}));
 	}
 
 	/**
-	 * Add an amount to the pool. Returns true if the pool was filled and a blessing triggered.
+	 * Add a share to the pool. Returns true if the pool was filled and a blessing triggered.
 	 */
-	private async fillPoolUnderLock(blessing: Locked<GlobalBlessing>, amount: number, contributor: string): Promise<boolean> {
-		blessing.poolAmount += amount;
+	private async fillPoolUnderLock(blessing: Locked<GlobalBlessing>, share: PoolShare): Promise<boolean> {
+		blessing.poolAmount += share.amount;
 		if (blessing.poolAmount >= blessing.poolThreshold) {
 			// Pool filled! Trigger blessing
-			await this.triggerBlessingUnderLock(blessing, contributor);
+			await this.triggerBlessingUnderLock(blessing, share);
 			return true;
 		}
 
@@ -348,8 +359,11 @@ export class BlessingManager {
 
 	/**
 	 * Trigger a random blessing when the pool is filled
+	 * @param blessing
+	 * @param lastShare - The share which filled the pool
 	 */
-	private async triggerBlessingUnderLock(blessing: Locked<GlobalBlessing>, triggeredByKeycloakId: string): Promise<void> {
+	private async triggerBlessingUnderLock(blessing: Locked<GlobalBlessing>, lastShare: PoolShare): Promise<void> {
+		const triggeredByKeycloakId = lastShare.contributor;
 		const blessingType = RandomUtils.randInt(1, BlessingConstants.TOTAL_BLESSING_TYPES + 1) as BlessingType;
 		let durationHours = asHours(RandomUtils.randInt(BlessingConstants.MIN_DURATION_HOURS, BlessingConstants.MAX_DURATION_HOURS + 1));
 		let blessingEnd = new Date(Date.now() + hoursToMilliseconds(durationHours));
@@ -418,7 +432,7 @@ export class BlessingManager {
 	 * Simulate what the new threshold would be if the pool were filled in `fillDurationDays` days.
 	 * Uses the current threshold. Useful for testing dynamic pricing.
 	 */
-	simulateNewThreshold(fillDurationDays: number): number {
+	simulateNewThreshold(fillDurationDays: Day): number {
 		return this.calculateNewThreshold(this.cachedBlessing!.poolThreshold, fillDurationDays);
 	}
 
@@ -426,7 +440,7 @@ export class BlessingManager {
 	 * Calculate new threshold based on fill duration vs target.
 	 * Clamps the change to MAX_THRESHOLD_STEP per cycle to prevent wild jumps.
 	 */
-	private calculateNewThreshold(currentThreshold: number, fillDurationDays: number): number {
+	private calculateNewThreshold(currentThreshold: number, fillDurationDays: Day): number {
 		/*
 		 * ratio = targetDuration / actualDuration
 		 * Fast fill -> ratio > 1 -> threshold increases
