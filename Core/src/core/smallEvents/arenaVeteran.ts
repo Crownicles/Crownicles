@@ -136,8 +136,8 @@ async function executeSmallEvent(player: Locked<Player>, execution: SmallEventEx
 
 /**
  * Brann is guaranteed to a player he has something new to give to: his first task once his story is told, the validation
- * of a finished task, or the first offer of the duel when the player can fight it. After a refusal or a defeat, he offers it
- * again by chance only, so that he does not take the place of the other guaranteed small events on every path
+ * of a finished task, or the duel when the player can fight it. The duel can be refused or lost: he is then guaranteed once
+ * a day, so that he does not take the place of the other guaranteed small events on every path
  */
 async function isBrannGuaranteed(player: Player): Promise<boolean> {
 	const talismans = await PlayerTalismansManager.getOfPlayer(player.id);
@@ -148,7 +148,8 @@ async function isBrannGuaranteed(player: Player): Promise<boolean> {
 		return player.level >= VeilTalismanConstants.MIN_LEVEL && await countEncounters(player) >= VeilTalismanConstants.INTRO_ENCOUNTERS;
 	}
 	if (getCurrentVeilStep(talismans) === "duel") {
-		return await countEncounters(player, talismans.veilQuestStepDate) === 0
+		const lastDay = Date.now() - VeilTalismanConstants.DUEL_GUARANTEE_DELAY_MS;
+		return await countEncounters(player, new Date(Math.max(talismans.veilQuestStepDate.valueOf(), lastDay))) === 0
 			&& getDuelObstacle(player, await InventorySlots.getPlayerActiveObjects(player.id)) === null;
 	}
 	return areObjectivesReached(await getVeilStepObjectives(player, talismans));

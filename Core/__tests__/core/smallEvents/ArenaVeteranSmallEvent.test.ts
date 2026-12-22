@@ -226,13 +226,31 @@ describe("Brann, the arena veteran small event", () => {
 	});
 
 	describe("the duel", () => {
-		it("is offered when the player can fight, and only guarantees the first encounter of the step", async () => {
-			givenQuest("duel");
-			givenEncounters(0);
+		it("guarantees an encounter as soon as the step starts, then once a day until it is won", async () => {
+			const lastDay = new Date(TEST_NOW.valueOf() - VeilTalismanConstants.DUEL_GUARANTEE_DELAY_MS);
+			let encounters: Date[] = [];
+			vi.spyOn(LogsReadRequests, "getSmallEventEncounterCount")
+				.mockImplementation((_keycloakId, _name, since) => Promise.resolve(encounters.filter(date => !since || date >= since).length));
+			const minute = 60_000;
+
+			// Met today, but before the royal blacksmith set the crystals
+			const stepStart = new Date(TEST_NOW.valueOf() - minute);
+			givenQuest("duel", stepStart);
+			encounters = [new Date(stepStart.valueOf() - minute)];
 			expect(await isGuaranteed(player)).toBe(true);
-			expect(LogsReadRequests.getSmallEventEncounterCount).toHaveBeenCalledWith(player.keycloakId, VeilTalismanConstants.SMALL_EVENT_NAME, LONG_AGO);
-			givenEncounters(1);
+
+			// Met since: refused, lost, or too tired to fight
+			encounters = [stepStart];
 			expect(await isGuaranteed(player)).toBe(false);
+			givenQuest("duel", LONG_AGO);
+			encounters = [LONG_AGO, lastDay];
+			expect(await isGuaranteed(player)).toBe(false);
+			encounters = [LONG_AGO, new Date(lastDay.valueOf() - minute)];
+			expect(await isGuaranteed(player)).toBe(true);
+		});
+
+		it("is offered when the player can fight", async () => {
+			givenQuest("duel");
 			const { response } = await runSmallEvent(smallEventFuncs, player);
 			expect(packetsOf(response, SmallEventArenaVeteranPacket)).toEqual([]);
 			expect(offerDuel).toHaveBeenCalledExactlyOnceWith(player, expect.objectContaining({ response }));
