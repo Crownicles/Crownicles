@@ -11,8 +11,10 @@ import { getClientTranslator } from "../packets/fromClient/FromClientTranslator"
 import { InvalidClientPacketError } from "../packets/fromClient/InvalidClientPacketError";
 import { AccountCollisionService } from "./AccountCollisionService";
 import { ClientMessageInbox } from "./ClientMessageInbox";
+import { MessageQuota } from "./MessageQuota";
 import {
-	WEBSOCKET_APP_OUTDATED_REASON, WEBSOCKET_SERVER_OUTDATED_REASON, WEBSOCKET_SESSION_REPLACED_REASON, WEBSOCKET_ACCOUNT_COLLISION_REASON, WEBSOCKET_AUTH_UNAVAILABLE_REASON, WebSocketCloseReason
+	WEBSOCKET_APP_OUTDATED_REASON, WEBSOCKET_SERVER_OUTDATED_REASON, WEBSOCKET_SESSION_REPLACED_REASON, WEBSOCKET_ACCOUNT_COLLISION_REASON, WEBSOCKET_AUTH_UNAVAILABLE_REASON,
+	WEBSOCKET_FLOOD_REASON, WEBSOCKET_UNAUTHORIZED_REASON, WebSocketCloseReason
 } from "../../../WsPackets/src/WebSocketCloseReasons";
 import {
 	APP_COMPATIBILITY_STATUSES, APP_PROTOCOL_QUERY_PARAMETER
@@ -212,7 +214,7 @@ export class WebSocketServer {
 		}
 
 		WebSocketServer.server = new Server({
-			port, host: "0.0.0.0"
+			port, host: "0.0.0.0", maxPayload: WebSocketConstants.MAX_MESSAGE_BYTES
 		});
 
 		WebSocketServer.handleListening(port);
@@ -240,7 +242,17 @@ export class WebSocketServer {
 		WebSocketServer.server.on("connection", async (ws, req) => {
 			// Listen right away: what arrives while the token is checked must not be lost
 			const inbox = new ClientMessageInbox();
-			ws.on("message", (message: string) => inbox.receive(message));
+			const quota = new MessageQuota();
+			ws.on("message", (message: string) => {
+				if (!quota.accepts(Date.now())) {
+					WebSocketServer.refuse(ws, WEBSOCKET_FLOOD_REASON);
+					return;
+				}
+				inbox.receive(message).catch((error: unknown) => CrowniclesLogger.errorWithObj("Error while handling a client message", error));
+			});
+
+			// A message over the size limit closes the socket with an error of its own
+			ws.on("error", error => CrowniclesLogger.warn("Client socket error", { reason: error.message }));
 			try {
 				// Verify the client connection and get the keycloakId and groups
 				const connectionData = await WebSocketServer.verifyClientConnection(ws, req);
@@ -261,6 +273,9 @@ export class WebSocketServer {
 			}
 			catch (error) {
 				CrowniclesLogger.errorWithObj("Error during WebSocket connection", error);
+
+				// Left open, the socket would pass for a session the server never registered
+				WebSocketServer.refuse(ws, WEBSOCKET_AUTH_UNAVAILABLE_REASON);
 			}
 		});
 	}
@@ -302,7 +317,7 @@ export class WebSocketServer {
 		}
 	}
 
-	private static refuse(ws: WebSocket, reason: string): null {
+	private static refuse(ws: WebSocket, reason: WebSocketCloseReason): null {
 		ws.close(1008, reason);
 		return null;
 	}
@@ -311,7 +326,7 @@ export class WebSocketServer {
 	 * Why an app speaking another protocol version cannot play, if it does
 	 * @param query
 	 */
-	private static outdatedReason(query: URLSearchParams): string | null {
+	private static outdatedReason(query: URLSearchParams): WebSocketCloseReason | null {
 		const compatibility = announcedCompatibility(query.get(APP_PROTOCOL_QUERY_PARAMETER));
 		if (compatibility === APP_COMPATIBILITY_STATUSES.UP_TO_DATE) {
 			return null;
@@ -362,7 +377,7 @@ export class WebSocketServer {
 			return WebSocketServer.refuse(ws, WEBSOCKET_AUTH_UNAVAILABLE_REASON);
 		}
 		if (!token || !keycloakId) {
-			return WebSocketServer.refuse(ws, "Unauthorized");
+			return WebSocketServer.refuse(ws, WEBSOCKET_UNAUTHORIZED_REASON);
 		}
 		const refusal = await WebSocketServer.collisionRefusal(token);
 		if (refusal) {
@@ -372,7 +387,7 @@ export class WebSocketServer {
 		// Get the groups of the user
 		const groups = await KeycloakUtils.getUserGroups(keycloakConfig, keycloakId);
 		if (groups.isError) {
-			return WebSocketServer.refuse(ws, "Error while getting user groups");
+			return WebSocketServer.refuse(ws, WEBSOCKET_AUTH_UNAVAILABLE_REASON);
 		}
 
 		// Log the connection

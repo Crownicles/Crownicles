@@ -2,7 +2,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
 import {WebSocket} from "ws";
 import {WebSocketServer} from "../../src/services/WebSocketServer";
 import {APP_PROTOCOL_QUERY_PARAMETER, APP_PROTOCOL_VERSION} from "../../../WsPackets/src/AppCompatibility";
-import {WEBSOCKET_AUTH_UNAVAILABLE_REASON, WEBSOCKET_SESSION_REPLACED_REASON} from "../../../WsPackets/src/WebSocketCloseReasons";
+import {WEBSOCKET_AUTH_UNAVAILABLE_REASON, WEBSOCKET_FLOOD_REASON, WEBSOCKET_SESSION_REPLACED_REASON} from "../../../WsPackets/src/WebSocketCloseReasons";
 import {AppPresenceReq} from "../../../WsPackets/src/fromClient/AppPresenceReq";
 import {WebSocketConstants} from "../../src/constants/WebSocketConstants";
 
@@ -79,6 +79,28 @@ describe("WebSocket session ownership", () => {
 		Reflect.get(WebSocketServer, "keycloakIdToClients").clear();
 		vi.clearAllTimers();
 		vi.useRealTimers();
+	});
+
+	it("closes a socket whose rights cannot be read, instead of leaving it open and forgotten", async (): Promise<void> => {
+		const unreachable = new SocketStub();
+		mocks.getGroups.mockRejectedValueOnce(new TypeError("fetch failed"));
+		await connect(unreachable);
+		expect(unreachable.close).toHaveBeenCalledWith(1008, WEBSOCKET_AUTH_UNAVAILABLE_REASON);
+
+		const refused = new SocketStub();
+		mocks.getGroups.mockResolvedValueOnce({isError: true, status: 500});
+		await connect(refused);
+		expect(refused.close).toHaveBeenCalledWith(1008, WEBSOCKET_AUTH_UNAVAILABLE_REASON);
+		expect(WebSocketServer.isConnected(PLAYER)).toBe(false);
+	});
+
+	it("closes a socket that floods the game", async (): Promise<void> => {
+		const socket = new SocketStub();
+		await connect(socket);
+		for (let sent = 0; sent <= WebSocketConstants.MESSAGE_RESERVE; sent++) {
+			await send(socket);
+		}
+		expect(socket.close).toHaveBeenCalledWith(1008, WEBSOCKET_FLOOD_REASON);
 	});
 
 	it("publishes only the active phone's actions and preserves it after the old socket closes", async (): Promise<void> => {

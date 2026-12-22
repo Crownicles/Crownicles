@@ -5,10 +5,20 @@ import { RequirementEffectPacket } from "../../../../../Lib/src/packets/commands
 import { RequirementWherePacket } from "../../../../../Lib/src/packets/commands/requirements/RequirementWherePacket";
 import { RequirementGuildNeededPacket } from "../../../../../Lib/src/packets/commands/requirements/RequirementGuildNeededPacket";
 import { CommandRejected } from "../../../../../WsPackets/src/fromServer/common/CommandRejected";
-import { COMMAND_REJECTIONS } from "../../../../../WsPackets/src/objects/CommandRejection";
+import {
+	COMMAND_REJECTIONS, UNAVAILABILITY_CAUSES, UnavailabilityCause
+} from "../../../../../WsPackets/src/objects/CommandRejection";
 import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePackets";
-import { ErrorMoneyFrozenByDebtPacket } from "../../../../../Lib/src/packets/commands/ErrorPacket";
+import {
+	ErrorBannedPacket, ErrorInternalPacket, ErrorMaintenancePacket, ErrorMoneyFrozenByDebtPacket, ErrorResetIsNow, ErrorSeasonEndIsNow
+} from "../../../../../Lib/src/packets/commands/ErrorPacket";
 import { affectionSheet } from "../AffectionDisplay";
+
+function unavailable(cause: UnavailabilityCause): Promise<CommandRejected> {
+	return asyncMakeFromServerPacket(CommandRejected, { rejection: {
+		type: COMMAND_REJECTIONS.UNAVAILABLE, cause
+	} });
+}
 
 export default class CommandRequirementsServerTranslator {
 	@fromServerTranslator(RequirementGuildNeededPacket, CommandRejected)
@@ -45,5 +55,30 @@ export default class CommandRequirementsServerTranslator {
 	@fromServerTranslator(RequirementWherePacket, CommandRejected)
 	public static location(_context: PacketContext, _packet: RequirementWherePacket): Promise<CommandRejected> {
 		return asyncMakeFromServerPacket(CommandRejected, { rejection: { type: COMMAND_REJECTIONS.LOCATION } });
+	}
+
+	@fromServerTranslator(ErrorMaintenancePacket, CommandRejected)
+	public static maintenance(_context: PacketContext, _packet: ErrorMaintenancePacket): Promise<CommandRejected> {
+		return unavailable(UNAVAILABILITY_CAUSES.MAINTENANCE);
+	}
+
+	@fromServerTranslator(ErrorResetIsNow, CommandRejected)
+	public static reset(_context: PacketContext, _packet: ErrorResetIsNow): Promise<CommandRejected> {
+		return unavailable(UNAVAILABILITY_CAUSES.RESET);
+	}
+
+	@fromServerTranslator(ErrorSeasonEndIsNow, CommandRejected)
+	public static seasonEnd(_context: PacketContext, _packet: ErrorSeasonEndIsNow): Promise<CommandRejected> {
+		return unavailable(UNAVAILABILITY_CAUSES.SEASON_END);
+	}
+
+	@fromServerTranslator(ErrorBannedPacket, CommandRejected)
+	public static banned(_context: PacketContext, _packet: ErrorBannedPacket): Promise<CommandRejected> {
+		return unavailable(UNAVAILABILITY_CAUSES.BANNED);
+	}
+
+	@fromServerTranslator(ErrorInternalPacket, CommandRejected)
+	public static internal(_context: PacketContext, _packet: ErrorInternalPacket): Promise<CommandRejected> {
+		return unavailable(UNAVAILABILITY_CAUSES.INTERNAL);
 	}
 }

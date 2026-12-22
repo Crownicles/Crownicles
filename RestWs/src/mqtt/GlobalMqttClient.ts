@@ -55,6 +55,17 @@ async function translateForClient(context: PacketContext, corePacket: CorePacket
 	return null;
 }
 
+/** One packet that cannot be translated must not take away the others: Core already did what they tell. */
+async function translateAlone(context: PacketContext, corePacket: CorePacket): Promise<ClientPacket | null> {
+	try {
+		return await translateForClient(context, corePacket);
+	}
+	catch (error) {
+		CrowniclesLogger.errorWithObj(`Error while translating ${corePacket.name}`, error);
+		return null;
+	}
+}
+
 /**
  * Global MQTT client class for communication with the backend
  */
@@ -88,7 +99,7 @@ export class GlobalMqttClient extends RestWsMqttClient {
 		// Translate the packets to the client format
 		const translatedPackets: ClientPacket[] = [];
 		for (const packet of (dataJson.packets as CorePacket[]).flatMap(unfoldSmallEventOutcome)) {
-			const translated = await translateForClient(context, packet);
+			const translated = await translateAlone(context, packet);
 			if (translated) {
 				translatedPackets.push(translated);
 			}

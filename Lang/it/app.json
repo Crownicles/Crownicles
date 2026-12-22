@@ -271,7 +271,8 @@
     "level": "Questa azione è disponibile dal livello {{level}}.",
     "location": "Questa azione non è disponibile nella vostra posizione attuale.",
     "effect": "{{effect}} Tempo restante: {{duration}}.",
-    "exits": "Potete uscirne prima dalla vostra avventura."
+    "exits": "Potete uscirne prima dalla vostra avventura.",
+    "internal": "Il gioco ha avuto un problema. Riprovate tra un istante."
   },
   "inventory": {
     "views": {
@@ -1329,7 +1330,8 @@
       "paid": "Visita pagata {{price}}.",
       "offerChanged": "Questa offerta non è più valida",
       "inventoryFull": "Il vostro inventario è pieno",
-      "nothingSpent": "Non è stato speso nulla."
+      "nothingSpent": "Non è stato speso nulla.",
+      "enchanted": "Incantesimo applicato"
     },
     "debt": {
       "owed": "Debito di {{debt}}: il vostro denaro è bloccato.",
@@ -2474,5 +2476,16 @@
     "turns_one": "{{count}} turno",
     "turns_other": "{{count}} turni",
     "closed": "Le classifiche si consultano dall'archivista, nella corte del castello."
+  },
+  "notices": {
+    "petReceived": "Un nuovo animale",
+    "guildLevelUp": "La vostra gilda sale di livello",
+    "missionsExpired_one": "Una missione è scaduta",
+    "missionsExpired_other": "{{count}} missioni sono scadute",
+    "missionsExpiredHint": "Non compaiono più tra le vostre missioni.",
+    "islandFainted": "Siete svenuti sull'isola",
+    "islandFaintedLoss": "Denaro perso: {{money}}.",
+    "islandFaintedGuildLoss": "Denaro perso: {{money}}. Punti gilda persi: {{points, number}}.",
+    "guildFoodLost": "La dispensa della gilda è piena"
   }
 }

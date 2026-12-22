@@ -45,4 +45,13 @@ describe("account deletion request delivery", () => {
 		vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ok: false, status: 503}));
 		expect(await notifyDeletionRequest(request, {...config, WEBHOOK_URL: "https://example.test/webhook", SMTP: {...config.SMTP, HOST: "smtp.example.test", FROM: "sender@example.test", TO: "admin@example.test"}})).toBe(false);
 	});
+
+	it("keeps a player name inside its block, and lets it notify nobody", async () => {
+		const fetch = vi.fn().mockResolvedValue({ok: true});
+		vi.stubGlobal("fetch", fetch);
+		await notifyDeletionRequest({...request, username: "``` @everyone"}, {...config, WEBHOOK_URL: "https://example.test/webhook"});
+		const body = JSON.parse(fetch.mock.calls[0][1].body);
+		expect(body.allowed_mentions).toEqual({parse: []});
+		expect(body.content.split("```")).toHaveLength(3);
+	});
 });

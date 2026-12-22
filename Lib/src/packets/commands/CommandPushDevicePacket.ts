@@ -25,3 +25,8 @@ export class CommandPushDeviceUnregisterReq extends CrowniclesPacket {
 /** The device will now receive the player's notifications. */
 @sendablePacket(PacketDirection.NONE)
 export class CommandPushDeviceRes extends CrowniclesPacket {}
+
+/** The account is gone: none of its devices is to be pushed to anymore. */
+@sendablePacket(PacketDirection.FRONT_TO_BACK)
+export class CommandPushDevicesForgetReq extends CrowniclesPacket {
+}

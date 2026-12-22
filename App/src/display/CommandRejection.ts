@@ -1,5 +1,5 @@
 import {
-	COMMAND_REJECTIONS, CommandRejection
+	COMMAND_REJECTIONS, CommandRejection, UNAVAILABILITY_CAUSES, UnavailabilityCause
 } from "ws-packets/src/objects/CommandRejection";
 import {
 	ACTIVITY_EXITS, ActivityExit, AffectionRefusal
@@ -11,7 +11,6 @@ import {
 	formatDurationMinutes, MILLISECONDS_PER_MINUTE
 } from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
-
 
 export type PlayerEffect = ProfileRes["effect"];
 
@@ -44,6 +43,14 @@ function effectRejectionMessage({
 	return exits?.some(exit => EXITS_FROM_ADVENTURE.has(exit)) ? `${message} ${i18n.t("app:requirements.exits")}` : message;
 }
 
+const UNAVAILABILITY_TEXTS: Record<UnavailabilityCause, string> = {
+	[UNAVAILABILITY_CAUSES.MAINTENANCE]: "error:maintenance",
+	[UNAVAILABILITY_CAUSES.RESET]: "error:resetIsNow",
+	[UNAVAILABILITY_CAUSES.SEASON_END]: "error:seasonEndIsNow",
+	[UNAVAILABILITY_CAUSES.BANNED]: "error:banned",
+	[UNAVAILABILITY_CAUSES.INTERNAL]: "app:requirements.internal"
+};
+
 export function commandRejectionMessage(rejection: CommandRejection): string {
 	switch (rejection.type) {
 		case COMMAND_REJECTIONS.LEVEL: return i18n.t("app:requirements.level", { level: rejection.requiredLevel });
@@ -52,6 +59,7 @@ export function commandRejectionMessage(rejection: CommandRejection): string {
 		case COMMAND_REJECTIONS.GUILD: return i18n.t("app:requirements.guild");
 		case COMMAND_REJECTIONS.GUILD_ROLE: return i18n.t("app:requirements.guildRole", { role: i18n.t(`app:guild.requiredRoles.${rejection.role}`) });
 		case COMMAND_REJECTIONS.DEBT: return plainStory(i18n.t("error:moneyFrozenByDebt", { debt: rejection.debt }));
+		case COMMAND_REJECTIONS.UNAVAILABLE: return plainStory(i18n.t(UNAVAILABILITY_TEXTS[rejection.cause]));
 		default: return effectRejectionMessage(rejection);
 	}
 }

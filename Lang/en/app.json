@@ -271,7 +271,8 @@
     "level": "This action unlocks at level {{level}}.",
     "location": "This action isn't available at your current location.",
     "effect": "{{effect}} Time remaining: {{duration}}.",
-    "exits": "You can get out of it sooner from your adventure."
+    "exits": "You can get out of it sooner from your adventure.",
+    "internal": "The game ran into a problem. Try again in a moment."
   },
   "inventory": {
     "views": {
@@ -1329,7 +1330,8 @@
       "paid": "You paid {{price}} for the visit.",
       "offerChanged": "This offer is no longer valid",
       "inventoryFull": "Your inventory is full",
-      "nothingSpent": "Nothing was spent."
+      "nothingSpent": "Nothing was spent.",
+      "enchanted": "Enchantment applied"
     },
     "debt": {
       "owed": "Debt of {{debt}}: your money is frozen.",
@@ -2474,5 +2476,16 @@
     "turns_one": "{{count}} turn",
     "turns_other": "{{count}} turns",
     "closed": "The leaderboards are kept by the archivist, in the castle's courtyard."
+  },
+  "notices": {
+    "petReceived": "A new pet",
+    "guildLevelUp": "Your guild levels up",
+    "missionsExpired_one": "A mission has expired",
+    "missionsExpired_other": "{{count}} missions have expired",
+    "missionsExpiredHint": "They no longer appear in your missions.",
+    "islandFainted": "You fainted on the island",
+    "islandFaintedLoss": "Money lost: {{money}}.",
+    "islandFaintedGuildLoss": "Money lost: {{money}}. Guild points lost: {{points, number}}.",
+    "guildFoodLost": "The guild pantry is full"
   }
 }

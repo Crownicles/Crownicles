@@ -271,7 +271,8 @@
     "level": "Esta ação está disponível a partir do nível {{level}}.",
     "location": "Esta ação não está disponível na sua posição atual.",
     "effect": "{{effect}} Tempo restante: {{duration}}.",
-    "exits": "Pode sair mais cedo a partir da sua aventura."
+    "exits": "Pode sair mais cedo a partir da sua aventura.",
+    "internal": "O jogo teve um problema. Tente novamente dentro de momentos."
   },
   "inventory": {
     "views": {
@@ -1329,7 +1330,8 @@
       "paid": "Consulta paga por {{price}}.",
       "offerChanged": "Esta oferta já não é válida",
       "inventoryFull": "O seu inventário está cheio",
-      "nothingSpent": "Nada foi gasto."
+      "nothingSpent": "Nada foi gasto.",
+      "enchanted": "Encantamento aplicado"
     },
     "debt": {
       "owed": "Dívida de {{debt}}: o seu dinheiro está congelado.",
@@ -2474,5 +2476,16 @@
     "turns_one": "{{count}} turno",
     "turns_other": "{{count}} turnos",
     "closed": "As classificações consultam-se junto do arquivista, no pátio do castelo."
+  },
+  "notices": {
+    "petReceived": "Uma nova mascote",
+    "guildLevelUp": "A sua guilda sobe de nível",
+    "missionsExpired_one": "Uma missão expirou",
+    "missionsExpired_other": "{{count}} missões expiraram",
+    "missionsExpiredHint": "Já não aparecem nas suas missões.",
+    "islandFainted": "Desmaiou na ilha",
+    "islandFaintedLoss": "Dinheiro perdido: {{money}}.",
+    "islandFaintedGuildLoss": "Dinheiro perdido: {{money}}. Pontos de guilda perdidos: {{points, number}}.",
+    "guildFoodLost": "A despensa da guilda está cheia"
   }
 }

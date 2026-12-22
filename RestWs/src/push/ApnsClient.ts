@@ -172,7 +172,8 @@ export class ApnsClient implements PushSender {
 	private post(device: PushDevice, message: PushMessage): Promise<ApnsResponse> {
 		return new Promise(resolve => {
 			const collapseId = collapseKeyOf(message.notificationType);
-			const request = this.session(device.sandbox).request({
+			const session = this.session(device.sandbox);
+			const request = session.request({
 				":method": "POST",
 				":path": `/3/device/${device.token}`,
 				"authorization": `bearer ${this.providerToken()}`,
@@ -185,7 +186,11 @@ export class ApnsClient implements PushSender {
 			let status = 0;
 			let body = "";
 			request.setEncoding("utf8");
-			request.setTimeout(REQUEST_TIMEOUT_MS, () => request.close(constants.NGHTTP2_CANCEL));
+			request.setTimeout(REQUEST_TIMEOUT_MS, () => {
+				// A connection cut in silence never answers again: the next notification opens another one
+				request.close(constants.NGHTTP2_CANCEL);
+				session.destroy();
+			});
 			request.on("response", headers => {
 				status = Number(headers[constants.HTTP2_HEADER_STATUS]);
 			});

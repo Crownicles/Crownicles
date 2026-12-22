@@ -9,8 +9,19 @@ export const COMMAND_REJECTIONS = {
 	GUILD: "guild",
 	GUILD_ROLE: "guildRole",
 	LOCATION: "location",
-	DEBT: "debt"
+	DEBT: "debt",
+	UNAVAILABLE: "unavailable"
 } as const;
+
+/** Why the game answers nobody, or not this player, whatever they ask for. */
+export const UNAVAILABILITY_CAUSES = {
+	MAINTENANCE: "maintenance",
+	RESET: "reset",
+	SEASON_END: "seasonEnd",
+	BANNED: "banned",
+	INTERNAL: "internal"
+} as const;
+export type UnavailabilityCause = typeof UNAVAILABILITY_CAUSES[keyof typeof UNAVAILABILITY_CAUSES];
 
 export type CommandRejection =
 	| {
@@ -38,4 +49,7 @@ export type CommandRejection =
 	// The money of the player is frozen until the debt is repaid at a notary
 	| {
 		type: typeof COMMAND_REJECTIONS.DEBT; debt: number;
+	}
+	| {
+		type: typeof COMMAND_REJECTIONS.UNAVAILABLE; cause: UnavailabilityCause;
 	};

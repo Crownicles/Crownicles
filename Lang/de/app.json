@@ -271,7 +271,8 @@
     "level": "Diese Aktion ist ab Level {{level}} verfügbar.",
     "location": "Diese Aktion ist an Ihrem aktuellen Standort nicht verfügbar.",
     "effect": "{{effect}} Verbleibende Zeit: {{duration}}.",
-    "exits": "In Ihrem Abenteuer können Sie diesen Zustand früher beenden."
+    "exits": "In Ihrem Abenteuer können Sie diesen Zustand früher beenden.",
+    "internal": "Im Spiel ist ein Problem aufgetreten. Versuchen Sie es gleich noch einmal."
   },
   "inventory": {
     "views": {
@@ -1329,7 +1330,8 @@
       "paid": "Für die Untersuchung bezahlt: {{price}}.",
       "offerChanged": "Dieses Angebot gilt nicht mehr",
       "inventoryFull": "Ihr Inventar ist voll",
-      "nothingSpent": "Es wurde nichts ausgegeben."
+      "nothingSpent": "Es wurde nichts ausgegeben.",
+      "enchanted": "Verzauberung angebracht"
     },
     "debt": {
       "owed": "Schulden von {{debt}}: Ihr Geld ist eingefroren.",
@@ -2474,5 +2476,16 @@
     "turns_one": "{{count}} Runde",
     "turns_other": "{{count}} Runden",
     "closed": "Die Ranglisten liegen beim Archivar im Schlosshof aus."
+  },
+  "notices": {
+    "petReceived": "Ein neuer Vertrauter",
+    "guildLevelUp": "Ihre Gilde steigt ein Level auf",
+    "missionsExpired_one": "Eine Mission ist abgelaufen",
+    "missionsExpired_other": "{{count}} Missionen sind abgelaufen",
+    "missionsExpiredHint": "Sie erscheinen nicht mehr in Ihren Missionen.",
+    "islandFainted": "Sie sind auf der Insel ohnmächtig geworden",
+    "islandFaintedLoss": "Verlorenes Geld: {{money}}.",
+    "islandFaintedGuildLoss": "Verlorenes Geld: {{money}}. Verlorene Gildenpunkte: {{points, number}}.",
+    "guildFoodLost": "Die Vorratskammer der Gilde ist voll"
   }
 }

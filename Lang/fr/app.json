@@ -271,7 +271,8 @@
     "level": "Cette action est disponible à partir du niveau {{level}}.",
     "location": "Cette action n'est pas disponible à votre position actuelle.",
     "effect": "{{effect}} Temps restant : {{duration}}.",
-    "exits": "Vous pouvez en sortir plus tôt depuis votre aventure."
+    "exits": "Vous pouvez en sortir plus tôt depuis votre aventure.",
+    "internal": "Le jeu a rencontré un problème. Réessayez dans un instant."
   },
   "inventory": {
     "views": {
@@ -1329,7 +1330,8 @@
       "paid": "Consultation payée {{price}}.",
       "offerChanged": "Cette offre n'est plus valable",
       "inventoryFull": "Votre inventaire est plein",
-      "nothingSpent": "Rien n'a été dépensé."
+      "nothingSpent": "Rien n'a été dépensé.",
+      "enchanted": "Enchantement posé"
     },
     "debt": {
       "owed": "Dette de {{debt}} : votre argent est gelé.",
@@ -2474,5 +2476,16 @@
     "turns_one": "{{count}} tour",
     "turns_other": "{{count}} tours",
     "closed": "Les classements se consultent auprès de l'archiviste, à la cour du château."
+  },
+  "notices": {
+    "petReceived": "Un nouveau familier",
+    "guildLevelUp": "Votre guilde monte de niveau",
+    "missionsExpired_one": "Une mission a expiré",
+    "missionsExpired_other": "{{count}} missions ont expiré",
+    "missionsExpiredHint": "Elles ne figurent plus dans vos missions.",
+    "islandFainted": "Vous avez perdu connaissance sur l'île",
+    "islandFaintedLoss": "Argent perdu : {{money}}.",
+    "islandFaintedGuildLoss": "Argent perdu : {{money}}. Points de guilde perdus : {{points, number}}.",
+    "guildFoodLost": "Le garde-manger de la guilde est plein"
   }
 }

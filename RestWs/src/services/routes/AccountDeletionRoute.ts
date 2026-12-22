@@ -2,6 +2,7 @@ import { keycloakConfig } from "../../index";
 import { KeycloakUtils } from "../../../../Lib/src/keycloak/KeycloakUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { verifyDeletionCode } from "../../../../Lib/src/utils/AccountDeletionCode";
+import { forgetEveryDevice } from "../PushDeviceRegistry";
 import { WebSocketServer } from "../WebSocketServer";
 import { WEBSOCKET_ACCOUNT_DELETED_REASON } from "../../../../WsPackets/src/WebSocketCloseReasons";
 import {
@@ -13,8 +14,28 @@ import {
 	FastifyInstance, FastifyReply, FastifyRequest
 } from "fastify";
 import { getRequestLoggerMetadata } from "../RestApi";
+import {
+	asHours, hoursToMilliseconds
+} from "../../../../Lib/src/utils/TimeUtils";
 
 const ACCOUNT_DELETION_ERRORS = { UNAVAILABLE: "Account deletion unavailable" } as const;
+
+const REQUEST_REGISTERED = { message: "Deletion request registered" } as const;
+
+/** The administrator was already told: asking again within the hour tells them nothing new, and must not flood them. */
+const REQUEST_COOLDOWN = hoursToMilliseconds(asHours(1));
+
+const recentRequests = new Map<string, NodeJS.Timeout>();
+
+function askedRecently(keycloakId: string): boolean {
+	return recentRequests.has(keycloakId);
+}
+
+function rememberRequest(keycloakId: string): void {
+	const forget = setTimeout(() => recentRequests.delete(keycloakId), REQUEST_COOLDOWN);
+	forget.unref();
+	recentRequests.set(keycloakId, forget);
+}
 
 /**
  * Resolves the account the request is made for.
@@ -85,6 +106,10 @@ function setupDeletionRequestRoute(server: FastifyInstance, config: AccountDelet
 		if (!keycloakId) {
 			return;
 		}
+		if (askedRecently(keycloakId)) {
+			reply.send(REQUEST_REGISTERED);
+			return;
+		}
 
 		const account = await KeycloakUtils.getUserByKeycloakId(keycloakConfig, keycloakId);
 		if (account.isError) {
@@ -102,7 +127,8 @@ function setupDeletionRequestRoute(server: FastifyInstance, config: AccountDelet
 			return;
 		}
 
-		reply.send({ message: "Deletion request registered" });
+		rememberRequest(keycloakId);
+		reply.send(REQUEST_REGISTERED);
 	});
 }
 
@@ -152,6 +178,7 @@ function setupDeletionRoute(server: FastifyInstance, config: AccountDeletionConf
 			return;
 		}
 
+		forgetEveryDevice(keycloakId);
 		WebSocketServer.closeConnection(keycloakId, WEBSOCKET_ACCOUNT_DELETED_REASON);
 
 		CrowniclesLogger.info("Account deleted", { keycloakId });

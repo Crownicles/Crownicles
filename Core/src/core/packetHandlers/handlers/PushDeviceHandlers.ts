@@ -5,6 +5,7 @@ import {
 import {
 	CommandPushDeviceRegisterReq,
 	CommandPushDeviceRes,
+	CommandPushDevicesForgetReq,
 	CommandPushDeviceUnregisterReq
 } from "../../../../../Lib/src/packets/commands/CommandPushDevicePacket";
 import {
@@ -43,5 +44,11 @@ export default class PushDeviceHandlers {
 		if (isPushToken(packet.token)) {
 			await AppPushDevices.unregister(context.keycloakId!, packet.token);
 		}
+	}
+
+	/** Sent by RestWs alone, once an account was deleted: the app cannot ask it for an account that no longer exists. */
+	@packetHandler(CommandPushDevicesForgetReq)
+	async forgetAll(_response: CrowniclesPacket[], context: PacketContext, _packet: CommandPushDevicesForgetReq): Promise<void> {
+		await AppPushDevices.unregisterAll(context.keycloakId!);
 	}
 }

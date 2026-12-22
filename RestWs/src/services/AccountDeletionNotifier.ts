@@ -81,7 +81,12 @@ async function sendWebhook(request: DeletionRequest, config: AccountDeletionConf
 	const res = await fetch(config.WEBHOOK_URL, {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ content: `**Account deletion requested**\n\`\`\`\n${describeRequest(request)}\n\`\`\`` })
+		body: JSON.stringify({
+			content: `**Account deletion requested**\n\`\`\`\n${describeRequest(request).replaceAll("`", "'")}\n\`\`\``,
+
+			// The name is the player's own words: it must not leave the block nor notify anyone
+			allowed_mentions: { parse: [] } // eslint-disable-line camelcase -- Discord's field name
+		})
 	});
 
 	if (!res.ok) {

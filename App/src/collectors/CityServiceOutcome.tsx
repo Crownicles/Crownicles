@@ -39,6 +39,10 @@ function serviceToast(outcome: Exclude<Outcome, { type: typeof CITY_SERVICE_OUTC
 				title: i18n.t(outcome.debt === 0 ? "app:city.debt.settled" : "app:city.debt.partlyRepaid", { repaid: formatMoney(outcome.repaid) }),
 				subtitle: outcome.debt === 0 ? i18n.t("app:city.debt.unfrozen") : i18n.t("app:city.debt.left", { debt: formatMoney(outcome.debt) })
 			};
+		case CITY_SERVICE_OUTCOMES.ENCHANTED:
+			return {
+				icon: `enchantmentTypes.${outcome.enchantmentType}`, title: i18n.t("app:city.care.enchanted"), subtitle: i18n.t(`items:enchantments.${outcome.enchantmentId}`)
+			};
 		case CITY_SERVICE_OUTCOMES.OFFER_CHANGED:
 			return {
 				icon: "collectors.warning", title: i18n.t("app:city.care.offerChanged"), subtitle: i18n.t("app:city.care.nothingSpent")

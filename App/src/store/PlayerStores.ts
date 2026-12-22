@@ -2,6 +2,7 @@ import { collectorsStore } from "@/src/collectors/CollectorsStore";
 import { reportEventStore } from "@/src/collectors/ReportEventStore";
 import { journeyStore } from "@/src/journey/JourneyStore";
 import { fightStore } from "@/src/store/FightStore";
+import { gameNoticeStore } from "@/src/store/GameNoticeStore";
 import { memorableMomentStore } from "@/src/store/MemorableMomentStore";
 import { missionRewardsStore } from "@/src/store/MissionRewardsStore";
 import { newsStore } from "@/src/store/NewsStore";
@@ -14,6 +15,7 @@ export function resetPlayerStores(): void {
 	fightStore.reset();
 	newsStore.reset();
 	memorableMomentStore.reset();
+	gameNoticeStore.reset();
 	missionRewardsStore.announced();
 	journeyStore.forgetNewcomer();
 	PushedAnnouncementStore.forgetAll();

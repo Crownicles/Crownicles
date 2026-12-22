@@ -8,6 +8,13 @@ import { setupAccountCollisionRoutes } from "./routes/AccountCollisionRoute";
 import { setupAppCompatibilityRoutes } from "./routes/AppCompatibilityRoute";
 import { AccountDeletionConfig } from "../config/RestWsConfig";
 
+/** What lets a request act for a player: replayed from the logs, it would open their account. */
+const CREDENTIAL_HEADERS: ReadonlySet<string> = new Set(["authorization", "cookie"]);
+
+function withoutCredentials(headers: FastifyRequest["headers"]): NodeJS.Dict<string | string[]> {
+	return Object.fromEntries(Object.entries(headers).filter(([name]) => !CREDENTIAL_HEADERS.has(name.toLowerCase())));
+}
+
 /**
  * Returns the metadata for logging requests.
  * @param req
@@ -26,7 +33,7 @@ export function getRequestLoggerMetadata(req: FastifyRequest): {
 			remoteAddress: req.ip,
 			method: req.method,
 			url: req.url,
-			headers: req.headers,
+			headers: withoutCredentials(req.headers),
 			query: req.query
 		}
 	};

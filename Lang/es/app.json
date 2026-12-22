@@ -271,7 +271,8 @@
     "level": "Esta acción está disponible a partir del nivel {{level}}.",
     "location": "Esta acción no está disponible en tu posición actual.",
     "effect": "{{effect}} Tiempo restante: {{duration}}.",
-    "exits": "Puedes salir antes desde tu aventura."
+    "exits": "Puedes salir antes desde tu aventura.",
+    "internal": "El juego ha tenido un problema. Vuelve a intentarlo en un momento."
   },
   "inventory": {
     "views": {
@@ -1329,7 +1330,8 @@
       "paid": "Consulta pagada: {{price}}.",
       "offerChanged": "Esta oferta ya no es válida",
       "inventoryFull": "Tu inventario está lleno",
-      "nothingSpent": "No has gastado nada."
+      "nothingSpent": "No has gastado nada.",
+      "enchanted": "Encantamiento aplicado"
     },
     "debt": {
       "owed": "Deuda de {{debt}}: tu dinero está bloqueado.",
@@ -2474,5 +2476,16 @@
     "turns_one": "{{count}} turno",
     "turns_other": "{{count}} turnos",
     "closed": "Las clasificaciones se consultan con el archivista, en el patio del castillo."
+  },
+  "notices": {
+    "petReceived": "Una nueva mascota",
+    "guildLevelUp": "Tu gremio sube de nivel",
+    "missionsExpired_one": "Una misión ha caducado",
+    "missionsExpired_other": "{{count}} misiones han caducado",
+    "missionsExpiredHint": "Ya no aparecen en tus misiones.",
+    "islandFainted": "Te has desmayado en la isla",
+    "islandFaintedLoss": "Dinero perdido: {{money}}.",
+    "islandFaintedGuildLoss": "Dinero perdido: {{money}}. Puntos de gremio perdidos: {{points, number}}.",
+    "guildFoodLost": "La despensa del gremio está llena"
   }
 }

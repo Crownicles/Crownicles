@@ -56,6 +56,10 @@ export abstract class AppPushDevices {
 		});
 	}
 
+	static async unregisterAll(keycloakId: string): Promise<void> {
+		await AppPushDevice.destroy({ where: { keycloakId } });
+	}
+
 	/** The devices of each player, for those who have any. */
 	static async ofPlayers(keycloakIds: string[]): Promise<Map<string, PushDevice[]>> {
 		const devices = new Map<string, PushDevice[]>();

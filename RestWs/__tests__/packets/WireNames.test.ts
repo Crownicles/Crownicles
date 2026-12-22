@@ -16,7 +16,7 @@ const WIRE_NAMES = [
 	"AppStateReq", "AppStateRes",
 	"AdventureHistoryReq", "AdventureHistoryRes",
 	"ReportViewReq", "ReportViewRes", "ReportCityActionReq", "ReportCityActionRes", "InnRes",
-	"GardenInfoReq", "GardenActionReq", "GardenRes",
+	"GardenInfoReq", "GardenActionReq", "GardenRes", "GameNoticeRes",
 	"CookingMenuReq", "CookingIgniteReq", "CookingReviveReq", "CookingWoodConfirmReq", "CookingCraftReq", "CookingPinReq", "CookingUnpinReq", "CookingSetSpecialtyReq", "CookingRemoveSpecialtyReq", "CookingRes",
 	"HomeChestInfoReq", "HomeChestActionReq", "HomePlantTransferReq", "HomeChestRes", "HomePlantTransferRes", "HomePurchaseRes", "HomeBedRes", "ApartmentRentRes", "ItemUpgradeRes", "ItemRecycleRes", "EnchanterDisenchantRes", "BlacksmithEnchantmentTransferRes", "NotEnoughMoneyRes",
 	"RespawnReq", "UnlockReq", "JoinBoatReq", "VersionReq", "PlayerUtilityRes", "VersionRes",

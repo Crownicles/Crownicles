@@ -4,7 +4,8 @@ import {setupAccountDeletionRoutes} from "../../src/services/routes/AccountDelet
 import type {AccountDeletionConfig} from "../../src/config/RestWsConfig";
 import {generateDeletionCode} from "../../../Lib/src/utils/AccountDeletionCode";
 
-const mocks = vi.hoisted(() => ({authenticate: vi.fn(), getUser: vi.fn(), deleteUser: vi.fn(), notify: vi.fn(), close: vi.fn()}));
+const mocks = vi.hoisted(() => ({authenticate: vi.fn(), getUser: vi.fn(), deleteUser: vi.fn(), notify: vi.fn(), close: vi.fn(), forget: vi.fn()}));
+vi.mock("../../src/services/PushDeviceRegistry", () => ({forgetEveryDevice: mocks.forget}));
 vi.mock("../../src/index", () => ({keycloakConfig: {url: "https://keycloak.test", realm: "test", clientId: "test", clientSecret: "test-only"}}));
 vi.mock("../../../Lib/src/keycloak/KeycloakUtils", () => ({KeycloakUtils: {checkTokenAndGetKeycloakId: mocks.authenticate, getUserByKeycloakId: mocks.getUser, deleteUser: mocks.deleteUser}}));
 vi.mock("../../src/services/AccountDeletionNotifier", () => ({notifyDeletionRequest: mocks.notify}));
@@ -59,6 +60,15 @@ describe("account deletion HTTP boundary", () => {
 		expect(mocks.deleteUser).not.toHaveBeenCalled();
 	});
 
+	it("tells the administrator once for requests repeated within the hour", async () => {
+		mocks.authenticate.mockResolvedValue({isError: false, payload: {keycloakId: "insisting-player"}});
+		setup();
+		const ask = (): Promise<{statusCode: number}> => server.inject({method: "POST", url: "/account/deletion-request", headers: {authorization: "Bearer test-token"}});
+		expect((await ask()).statusCode).toBe(200);
+		expect((await ask()).statusCode).toBe(200);
+		expect(mocks.notify).toHaveBeenCalledTimes(1);
+	});
+
 	it.each(["wrong-code", 123, null])("rejects invalid codes without deletion: %s", async code => {
 		setup();
 		const response = await server.inject({method: "DELETE", url: "/account", headers: {authorization: "Bearer test-token"}, payload: {code}});
@@ -72,6 +82,7 @@ describe("account deletion HTTP boundary", () => {
 		expect(response.statusCode).toBe(200);
 		expect(mocks.deleteUser).toHaveBeenCalledWith(expect.any(Object), playerId);
 		expect(mocks.close).toHaveBeenCalledWith(playerId, expect.any(String));
+		expect(mocks.forget).toHaveBeenCalledWith(playerId);
 	});
 
 	it("does not close the session or report success when account deletion fails", async () => {
@@ -80,5 +91,6 @@ describe("account deletion HTTP boundary", () => {
 		const response = await server.inject({method: "DELETE", url: "/account", headers: {authorization: "Bearer test-token"}, payload: {code: generateDeletionCode(playerId, config.SECRET)}});
 		expect(response.statusCode).toBe(503);
 		expect(mocks.close).not.toHaveBeenCalled();
+		expect(mocks.forget).not.toHaveBeenCalled();
 	});
 });

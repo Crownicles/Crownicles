@@ -1,7 +1,5 @@
 import { MqttTopicUtils } from "../../../Lib/src/utils/MqttTopicUtils";
 import { AppNotificationsSerializedPacket } from "../../../Lib/src/packets/notifications/AppNotificationsSerializedPacket";
-import { makePacket } from "../../../Lib/src/packets/CrowniclesPacket";
-import { CommandPushDeviceUnregisterReq } from "../../../Lib/src/packets/commands/CommandPushDevicePacket";
 import { KeycloakUtils } from "../../../Lib/src/keycloak/KeycloakUtils";
 import {
 	Language, LANGUAGE
@@ -11,15 +9,14 @@ import { AppNotificationRes } from "../../../WsPackets/src/fromServer/settings/A
 import {
 	keycloakConfig, restWsConfig
 } from "../index";
+import { forgetDevice } from "../services/PushDeviceRegistry";
 import { WebSocketServer } from "../services/WebSocketServer";
-import { ContextConstants } from "../constants/ContextConstants";
 import {
 	AppNotificationDispatch, dispatchAppNotification
 } from "../push/AppNotificationDispatcher";
 import { PushServices } from "../push/PushServices";
 import { PushResult } from "../push/PushSender";
 import { RestWsMqttClient } from "./RestWsMqttClient";
-import { MqttManager } from "./MqttManager";
 import { resolvePlayerName } from "../packets/fromServer/PlayerDisplay";
 
 async function playerLanguage(keycloakId: string): Promise<Language> {
@@ -34,16 +31,6 @@ function showLive(keycloakId: string, packet: AppNotificationRes): void {
 			packet
 		}
 	]);
-}
-
-/** Core forgets the device through the same packet the app sends when logging out. */
-function forgetDevice(keycloakId: string, token: string): void {
-	MqttManager.globalMqttClient.sendToBackEnd({
-		frontEndOrigin: ContextConstants.FRONT_END_ORIGIN,
-		frontEndSubOrigin: ContextConstants.FRONT_END_SUB_ORIGIN,
-		keycloakId,
-		webSocket: {}
-	}, makePacket(CommandPushDeviceUnregisterReq, { token }));
 }
 
 /**

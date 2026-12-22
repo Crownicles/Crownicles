@@ -4,6 +4,7 @@ export const CITY_SERVICE_OUTCOMES = {
 	DOCTOR: "doctor",
 	DEBT_REPAID: "debtRepaid",
 	VEIL_SET: "veilSet",
+	ENCHANTED: "enchanted",
 	OFFER_CHANGED: "offerChanged",
 	INVENTORY_FULL: "inventoryFull"
 } as const;
@@ -19,6 +20,9 @@ export type CityServiceOutcome =
 	}
 	| {
 		type: typeof CITY_SERVICE_OUTCOMES.VEIL_SET; price: number;
+	}
+	| {
+		type: typeof CITY_SERVICE_OUTCOMES.ENCHANTED; enchantmentId: string; enchantmentType: string;
 	}
 
 	// Nothing was spent: what was offered no longer matches the state of the game, or there is no room for it

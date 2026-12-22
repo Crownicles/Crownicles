@@ -9,6 +9,7 @@ import {
 	ACCOUNT_COLLISION_CHOICES, ACCOUNT_COLLISION_ENDPOINTS, ACCOUNT_COLLISION_ERRORS, AccountCollisionChoice
 } from "../../../../WsPackets/src/objects/AccountCollision";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { forgetEveryDevice } from "../PushDeviceRegistry";
 import { WebSocketServer } from "../WebSocketServer";
 import { WEBSOCKET_ACCOUNT_DELETED_REASON } from "../../../../WsPackets/src/WebSocketCloseReasons";
 import { coreAccountAdventures } from "../CoreAccountAdventures";
@@ -37,9 +38,15 @@ async function respond(reply: FastifyReply, action: () => Promise<object>): Prom
 	}
 }
 
+/** What still points to the account a collision gave up: its open app, and the devices it is pushed to. */
+function leaveDeletedAccount(keycloakId: string): void {
+	forgetEveryDevice(keycloakId);
+	WebSocketServer.closeConnection(keycloakId, WEBSOCKET_ACCOUNT_DELETED_REASON);
+}
+
 export function setupAccountCollisionRoutes(
 	server: FastifyInstance,
-	service: AccountCollisionService = new AccountCollisionService(keycloakConfig, id => WebSocketServer.closeConnection(id, WEBSOCKET_ACCOUNT_DELETED_REASON), coreAccountAdventures)
+	service: AccountCollisionService = new AccountCollisionService(keycloakConfig, leaveDeletedAccount, coreAccountAdventures)
 ): void {
 	server.get(ACCOUNT_COLLISION_ENDPOINTS.CHECK, { onRequest: requireAppProtocol }, async (request, reply): Promise<void> => {
 		await respond(reply, () => service.check(bearerToken(request)));

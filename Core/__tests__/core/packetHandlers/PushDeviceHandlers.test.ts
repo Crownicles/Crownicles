@@ -7,7 +7,7 @@ import {
 import { AppTables } from "./AppTablesFixture";
 import "../../../src/core/packetHandlers/handlers/PushDeviceHandlers";
 import {
-	CommandPushDeviceRegisterReq, CommandPushDeviceRes, CommandPushDeviceUnregisterReq
+	CommandPushDeviceRegisterReq, CommandPushDeviceRes, CommandPushDevicesForgetReq, CommandPushDeviceUnregisterReq
 } from "../../../../Lib/src/packets/commands/CommandPushDevicePacket";
 import { ErrorInternalPacket } from "../../../../Lib/src/packets/commands/ErrorPacket";
 import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -89,5 +89,19 @@ describe("devices the app is pushed to", () => {
 		await dispatch(CommandPushDeviceUnregisterReq, { token: { ne: "" } });
 
 		expect(tables.devices.has(PHONE.token)).toBe(true);
+	});
+
+	it("forgets every device of a deleted account, and only them", async () => {
+		await dispatch(CommandPushDeviceRegisterReq, PHONE);
+		await dispatch(CommandPushDeviceRegisterReq, {
+			...PHONE, token: "tablet-token"
+		});
+		await dispatch(CommandPushDeviceRegisterReq, {
+			...PHONE, token: "neighbour-token"
+		}, OTHER_PLAYER);
+
+		expect(await dispatch(CommandPushDevicesForgetReq)).toEqual([]);
+
+		expect([...tables.devices.keys()]).toEqual(["neighbour-token"]);
 	});
 });

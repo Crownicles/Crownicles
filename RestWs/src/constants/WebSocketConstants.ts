@@ -18,4 +18,21 @@ export abstract class WebSocketConstants {
 	 * How much a socket may send while its token is being checked, so an unknown client cannot pile up memory
 	 */
 	static readonly MAX_HELD_BYTES = 64 * 1024;
+
+	/**
+	 * Size of the largest message a socket may send: the longest an app writes is a guild description
+	 */
+	static readonly MAX_MESSAGE_BYTES = 64 * 1024;
+
+	/**
+	 * How many messages a socket may send at once
+	 */
+	static readonly MESSAGE_RESERVE = 120;
+
+	/**
+	 * How many messages a socket may send per second once its reserve is spent
+	 */
+	static readonly MESSAGES_PER_SECOND = 10;
+
+	static readonly MS_PER_SECOND = 1000;
 }

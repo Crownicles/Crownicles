@@ -55,6 +55,7 @@ import {
 import { usePushRegistration } from "@/src/notifications/PushRegistration";
 import { LevelUpToast } from "@/src/components/LevelUpToast";
 import { CityStayScoreToast } from "@/src/components/CityStayScoreToast";
+import { GameNoticeToast } from "@/src/components/GameNoticeToast";
 import { KingChallengeToast } from "@/src/components/KingChallengeToast";
 import { NewsToast } from "@/src/components/NewsToast";
 import { useNewsRefresh } from "@/src/store/NewsStore";
@@ -375,6 +376,7 @@ export default function TabLayout(): ReactNode {
 			<AppNotificationToast />
 			<LevelUpToast />
 			<CityStayScoreToast />
+			<GameNoticeToast />
 			<KingChallengeToast />
 			<NewsToast />
 			<MemorableMomentOverlay />
