@@ -225,7 +225,8 @@
       "outcomes": {
         "0": {
           "money": 300,
-          "karma": -8
+          "karma": -8,
+          "forceLeaveCity": true
         },
         "1": {
           "effect": "jailed",
@@ -261,7 +262,8 @@
             }
           },
           "money": 200,
-          "karma": -12
+          "karma": -12,
+          "forceLeaveCity": true
         },
         "5": {
           "requirements": {
@@ -357,7 +359,8 @@
             ]
           },
           "money": 200,
-          "karma": -10
+          "karma": -10,
+          "forceLeaveCity": true
         }
       }
     },

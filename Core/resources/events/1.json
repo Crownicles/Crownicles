@@ -90,8 +90,7 @@
         },
         "1": {},
         "2": {
-          "effect": "occupied",
-          "lostTime": 180
+          "effect": "lost"
         },
         "3": {
           "requirements": {
@@ -100,8 +99,7 @@
             }
           },
           "health": -4,
-          "effect": "occupied",
-          "lostTime": 120
+          "effect": "lost"
         }
       }
     },
