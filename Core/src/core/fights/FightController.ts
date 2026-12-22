@@ -395,14 +395,18 @@ export class FightController {
 	}
 
 	/**
-	 * Execute the action the playing fighter opens its turn with, if any, without using its turn
+	 * Execute the action the waiting fighter reacts with to the state of the playing one, if any, without using a turn
 	 */
-	private executeOpeningAction(response: CrowniclesPacket[]): void {
-		const fighter = this.getPlayingFighter();
-		const openingAction = fighter?.getOpeningAction();
-		if (fighter && openingAction) {
-			const result = openingAction.use(fighter, this.getOpponentOf(fighter), this.turn, this);
-			this._fightView.addActionToHistory(response, fighter, openingAction, result);
+	private executeOpponentReaction(response: CrowniclesPacket[]): void {
+		const playingFighter = this.getPlayingFighter();
+		if (!playingFighter) {
+			return;
+		}
+		const opponent = this.getOpponentOf(playingFighter);
+		const reaction = opponent.getReactionTo(playingFighter);
+		if (reaction) {
+			const result = reaction.use(opponent, playingFighter, this.turn, this);
+			this._fightView.addActionToHistory(response, opponent, reaction, result);
 		}
 	}
 
@@ -414,7 +418,7 @@ export class FightController {
 			this.increaseDamagesPve(this.turn);
 		}
 
-		this.executeOpeningAction(response);
+		this.executeOpponentReaction(response);
 
 		const currentFighter = this.getPlayingFighter();
 		if (currentFighter instanceof PlayerBaseFighter && currentFighter.pet) {

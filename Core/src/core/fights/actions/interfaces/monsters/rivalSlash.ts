@@ -28,7 +28,7 @@ const use: FightActionFunc = (sender, receiver) => {
 			statsInfo: getStatsInfo(sender, receiver)
 		}
 	);
-	const canAlter = result.attackStatus !== FightActionStatus.MISSED && !receiver.isVeiled();
+	const canAlter = result.attackStatus !== FightActionStatus.MISSED && !sender.isOverconfident();
 	if (canAlter && RandomUtils.crowniclesRandom.bool(BLEEDING_PROBABILITY)) {
 		FightActionController.applyAlteration(result, {
 			selfTarget: false,

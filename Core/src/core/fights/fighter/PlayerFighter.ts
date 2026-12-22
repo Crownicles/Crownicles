@@ -25,7 +25,6 @@ import { PetUtils } from "../../utils/PetUtils";
 import { ItemConstants } from "../../../../../Lib/src/constants/ItemConstants";
 import { Effect } from "../../../../../Lib/src/types/Effect";
 import { resolveFighterAffection } from "../../alterations/AffectionFight";
-import { VeilTalismanConstants } from "../../../../../Lib/src/constants/VeilTalismanConstants";
 
 export type PveMemberStats = {
 	attack: number; speed: number;
@@ -41,9 +40,6 @@ type PlayerFighterOptions = {
 
 	// Affection the fight is fought with, whatever the one the player has in the adventure (the duel of the veil talisman)
 	imposedAffection?: Effect;
-
-	// Whether Brann throws the veil to the player when the fight goes wrong (the duel of the veil talisman)
-	receivesVeil?: boolean;
 };
 
 /**
@@ -61,26 +57,11 @@ export class PlayerFighter extends PlayerBaseFighter {
 
 	private readonly imposedAffection?: Effect;
 
-	private readonly receivesVeil: boolean;
-
 	public constructor(player: Player, playerClass: Class, options: PlayerFighterOptions = {}) {
 		super(player, FightActionDataController.instance.getListById(playerClass.fightActionsIds), options.levelCap);
 		this.petAssisted = false;
 		this.withoutConsequences = options.withoutConsequences ?? false;
 		this.imposedAffection = options.imposedAffection;
-		this.receivesVeil = options.receivesVeil ?? false;
-	}
-
-	/**
-	 * Brann throws the veil once, as soon as the player lost enough energy
-	 */
-	override getOpeningAction(): FightAction | null {
-		if (!this.receivesVeil || this.isVeiled()) {
-			return null;
-		}
-		return this.getEnergy() < this.getMaxEnergy() * VeilTalismanConstants.AWAKENING_ENERGY_RATIO
-			? FightActionDataController.instance.getById(VeilTalismanConstants.AWAKENING_ACTION_ID) ?? null
-			: null;
 	}
 
 	/**

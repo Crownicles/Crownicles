@@ -59,15 +59,15 @@ export abstract class VeilTalismanConstants {
 	static readonly RIVAL_MONSTER_ID = "sorren";
 
 	/**
-	 * Action of the duel in which Brann throws the veil to the player. It is not one of the player actions of the fights:
-	 * the model of the king guards has to know each of them
+	 * Action of the duel in which the rival thinks he has already won. It is not one of the monster actions of the fights:
+	 * Sir Rowan does not teach it
 	 */
-	static readonly AWAKENING_ACTION_ID = "veilAwakening";
+	static readonly OVERCONFIDENCE_ACTION_ID = "overconfidence";
 
 	/**
-	 * Share of the energy of the player under which Brann throws the veil
+	 * Share of the energy of the player under which the rival thinks he has already won
 	 */
-	static readonly AWAKENING_ENERGY_RATIO = 0.35;
+	static readonly OVERCONFIDENCE_ENERGY_RATIO = 0.35;
 
 	static readonly MATERIALS = {
 

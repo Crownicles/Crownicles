@@ -1156,11 +1156,10 @@
       "name_one": "Golpe desleal",
       "name_other": "Golpes desleais"
     },
-    "veilAwakening": {
-      "customMessage": "recebe o véu que Brann lhe lança: as feridas desaparecem, e o adversário ataca com muito menos força.",
-      "description": "Brann lança o véu a quem fraqueja: as suas feridas desaparecem aos olhos do adversário.",
-      "name_one": "Despertar do véu",
-      "name_other": "Despertares do véu"
+    "overconfidence": {
+      "customMessage": "já se julga vencedor e baixa a guarda. O seu adversário aproveita para se recompor.",
+      "name_one": "Excesso de confiança",
+      "name_other": "Excessos de confiança"
     }
   },
   "leagues": {

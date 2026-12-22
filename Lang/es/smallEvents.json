@@ -2903,7 +2903,7 @@
       "islandBosses": "Sentado en la hierba, Brann teje el velo ante tus ojos. Antes de seguir, quiere saber si aguantas frente a alguien más fuerte que tú. Te pide que venzas a **jefes de las islas**, todos distintos.",
       "crystals": "Brann te hace contar cada uno de tus combates en las islas y sonríe por primera vez. El velo está tejido, pero todavía no oculta nada. Hacen falta piedras y lágrimas elementales para engañar la mirada de un adversario.",
       "royalSetting": "Brann talla los cristales con una pequeña lima y te los devuelve. Él se queda con el velo, pero no sabe montar estas piedras. El **herrero real**, en el castillo, se encargará por **{{price, number}}** {emote:unitValues.money}.",
-      "duel": "Encuentras a Brann al borde del camino: el velo por fin está listo, con sus cristales. A su lado, un hombre te observa con los brazos cruzados: es Sorren. Brann te dará el velo si lo vences. Sorren acepta el duelo con una condición: empezarás el combate con una herida abierta, como Brann el día en que perdió su título. Brann se queda cerca, dispuesto a ayudarte si el combate va mal."
+      "duel": "Encuentras a Brann al borde del camino: el velo por fin está listo, con sus cristales. A su lado, un hombre te observa con los brazos cruzados: es Sorren. Brann te dará el velo si lo vences. Sorren acepta el duelo con una condición: empezarás el combate con una herida abierta, como Brann el día en que perdió su título."
     },
     "reminder": [
       "Brann camina un rato a tu lado, cojeando, y te pregunta cómo vas. Sigue contando contigo.",
@@ -2919,7 +2919,7 @@
     "duel": {
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, nivel **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Te queda **{{energy, number}} / {{energyMax, number}}** de energía.\n\n¿Quieres enfrentarte a él ahora?",
       "refused": "Prefieres no combatir ahora. Brann no insiste y hace una señal a Sorren, que se aleja. El duelo será en otra ocasión.",
-      "won": "Sorren suelta su arma y retrocede. Mira a Brann y se va sin decir una palabra. Brann te confía el velo para siempre: él ya no necesita darse la vuelta a cada ruido.\n\n¡Recibes el $t(models:talisman.veil)! Tu afección ya no cuenta cuando un jugador te ataca.",
+      "won": "Sorren suelta su arma y retrocede. Mira a Brann y se va sin decir una palabra. Brann te confía el velo: él ya no necesita darse la vuelta a cada ruido.\n\n¡Recibes el $t(models:talisman.veil)! Cuando un jugador te ataca, la afección que traes de la aventura ya no cuenta. El talismán no te protege de las alteraciones que recibes durante el combate.",
       "lost": "Sorren guarda su arma y se aleja. Brann dobla el velo y te ayuda a levantarte: él también perdió ese combate. Te propondrá la revancha cuando hayas recuperado las fuerzas."
     },
     "advice": [

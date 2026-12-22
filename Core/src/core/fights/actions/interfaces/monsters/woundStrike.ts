@@ -10,11 +10,11 @@ import { FightActionStatus } from "../../../../../../../Lib/src/types/FightActio
 const WEAKENED_TARGET_MULTIPLIER = 1.3;
 
 function isWeakened(fighter: Fighter): boolean {
-	return fighter.alteration !== null && !fighter.isVeiled() && isWeakeningAlteration(fighter.alteration);
+	return fighter.alteration !== null && isWeakeningAlteration(fighter.alteration);
 }
 
 /**
- * Heavy strike, even heavier on an opponent weakened by an alteration that no veil hides
+ * Heavy strike, even heavier on an opponent weakened by an alteration, unless the attacker thinks it has already won
  */
 const use: FightActionFunc = (sender, receiver) => {
 	const result = simpleDamageFightAction(
@@ -31,7 +31,7 @@ const use: FightActionFunc = (sender, receiver) => {
 			statsInfo: getStatsInfo(sender, receiver)
 		}
 	);
-	if (result.attackStatus === FightActionStatus.MISSED || !isWeakened(receiver)) {
+	if (result.attackStatus === FightActionStatus.MISSED || sender.isOverconfident() || !isWeakened(receiver)) {
 		return result;
 	}
 
