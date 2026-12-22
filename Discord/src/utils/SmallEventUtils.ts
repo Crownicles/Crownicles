@@ -25,7 +25,9 @@ export function getRandomSmallEventText(
 		[key: string]: unknown; context?: string;
 	} = {}
 ): string {
-	const commonKey = context ? `${key}_${context}` : key;
+	// Like i18next, a text without a variant for the context serves for all of them
+	const contextKey = `${key}_${context}`;
+	const commonKey = context && i18n.exists(contextKey, lng) ? contextKey : key;
 	const sceneryKey = commonKey.replace(SMALL_EVENTS_NAMESPACE, SCENERIES_NAMESPACE);
 	const keys = [
 		commonKey,
