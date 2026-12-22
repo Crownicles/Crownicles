@@ -134,8 +134,8 @@ async smallEvent{Name}(context: PacketContext, packet: SmallEvent{Name}Packet): 
         embeds: [
             new CrowniclesSmallEventEmbed(
                 "{name}",  // Must match CrowniclesIcons.smallEvents key
-                getRandomSmallEventIntro(lng)
-                + StringUtils.getRandomTranslation("smallEvents:{name}.stories", lng, { /* template vars */ }),
+                getRandomSmallEventIntro(lng, packet.sceneries)
+                + getRandomSmallEventText("smallEvents:{name}.stories", lng, packet.sceneries, { /* template vars */ }),
                 interaction.user,
                 lng
             )
@@ -146,8 +146,8 @@ async smallEvent{Name}(context: PacketContext, packet: SmallEvent{Name}Packet): 
 
 **Key imports available:**
 - `DiscordCache.getInteraction(context.discord!.interaction)` — get Discord interaction
-- `getRandomSmallEventIntro(lng)` — random intro phrase
-- `StringUtils.getRandomTranslation(key, lng, vars)` — pick random translation
+- `getRandomSmallEventIntro(lng, packet.sceneries)` — random intro phrase
+- `getRandomSmallEventText(key, lng, packet.sceneries, vars)` — pick a random text, among the common ones and those of the sceneries around the player
 - `CrowniclesSmallEventEmbed(eventId, description, user, lng)` — embed builder
 - `PetUtils.petToShortString(lng, nickname, typeId, sex)` — format pet name with emote
 - `DisplayUtils.getPetIcon(typeId, sex)` — get pet emoji
@@ -175,6 +175,21 @@ Add a new entry at the end of the JSON (before the closing `}`):
 - Write French first, then add the same entry (same number of stories, same placeholders) in `Lang/{de,en,es,it,pt}/smallEvents.json` — the `Translations` CI workflow fails when a locale is missing a key
 - NEVER use direct speech (no dialogue with quotes)
 - Stories are appended to a random intro phrase, so start with lowercase
+
+**Texts that depend on the place:** the texts of `smallEvents.json` must be true everywhere on the continent, from a forest to a desert: no tree, bush, ditch or roadside inn. A text with a scenery of its own goes to `Lang/{locale}/smallEventsSceneries.json`, under the same key followed by the scenery:
+
+```json
+"{name}": {
+    "stories": {
+        "forest": ["une histoire entre les arbres..."],
+        "desert": ["une histoire dans le sable..."]
+    }
+}
+```
+
+- Sceneries: `forest`, `mountain`, `desert`, `swamp`, `ruins`, `plains`, `coast` (sea, lake and river alike) and `settlement` (near the houses of a city or a village)
+- Core fills `packet.sceneries` for every small event, packet or collector: there is nothing to add in the packet
+- The scenery texts are added to the common ones in the draw, and a place can have several sceneries (La Dune is `desert` and `coast`)
 
 ## Useful Data Models
 

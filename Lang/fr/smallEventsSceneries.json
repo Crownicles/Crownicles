@@ -1,0 +1,194 @@
+{
+  "intro": {
+    "forest": [
+      "Au cours d'une petite pause contre un arbre, ",
+      "Alors que vous avancez entre les arbres, ",
+      "Tandis que le sentier s'enfonce dans les bois, "
+    ],
+    "mountain": [
+      "Alors que le sentier grimpe entre les rochers, ",
+      "Tandis que vous reprenez votre souffle après une montée, "
+    ],
+    "desert": [
+      "Alors que vos pas s'enfoncent dans le sable, ",
+      "Tandis que le vent pousse le sable sur le chemin, "
+    ],
+    "swamp": [
+      "Alors que vous avancez d'un pas prudent sur un sol boueux, ",
+      "Tandis que vous contournez une mare, "
+    ],
+    "ruins": [
+      "Alors que vous longez un vieux mur écroulé, ",
+      "Tandis que le chemin passe entre de vieilles pierres, "
+    ],
+    "plains": [
+      "Alors que le chemin file tout droit à travers la plaine, ",
+      "Tandis que le vent couche les hautes herbes, "
+    ],
+    "coast": [
+      "Alors que vous marchez au bord de l'eau, ",
+      "Tandis que des oiseaux pêchent non loin du chemin, "
+    ],
+    "settlement": [
+      "Alors que vous passez non loin de quelques maisons, ",
+      "Tandis que vous croisez des habitants des environs, "
+    ]
+  },
+  "doNothing": {
+    "stories": {
+      "forest": [
+        "Les arbres défilent, et tous se ressemblent. Rien à signaler.",
+        "Un écureuil vous regarde passer, puis retourne à ses affaires. Vous retournez aux vôtres."
+      ],
+      "mountain": [
+        "Ça monte, puis ça redescend. Rien d'autre à signaler.",
+        "Vous criez pour entendre l'écho. Il n'a rien de neuf à vous apprendre, et vous continuez votre route."
+      ],
+      "desert": [
+        "Du sable devant, du sable derrière. Au moins, vous savez où vous êtes.",
+        "Vous videz vos bottes de leur sable. Cent pas plus loin, il faut recommencer. Rien d'autre à signaler."
+      ],
+      "swamp": [
+        "Votre botte reste dans la boue, mais pas votre pied. Vous la récupérez et continuez votre route.",
+        "Les grenouilles se taisent à votre passage, puis reprennent. C'est tout ce qu'il y a à signaler."
+      ],
+      "ruins": [
+        "Vous cherchez un trésor entre les vieilles pierres. Vous trouvez d'autres pierres.",
+        "Un pan de mur tient encore debout. Vous le saluez pour sa persévérance et reprenez votre route."
+      ],
+      "plains": [
+        "La plaine s'étend à perte de vue, et il ne s'y passe rien.",
+        "Une vache lève la tête, vous regarde passer et se remet à brouter."
+      ],
+      "coast": [
+        "Vous faites ricocher une pierre sur l'eau : trois rebonds. C'est l'évènement de la journée.",
+        "Un pêcheur vous salue de la main. Ça ne mord pas, et il ne se passe rien de votre côté non plus."
+      ],
+      "settlement": [
+        "Un chien aboie derrière une porte, et quelqu'un lui crie de se taire. Vous poursuivez votre route.",
+        "Des habitants vous saluent, vous leur rendez leur salut. Rien d'autre à signaler."
+      ]
+    }
+  },
+  "smallBad": {
+    "healthLost": {
+      "stories": {
+        "forest": [
+          "vos pieds se prennent dans une racine. Blessé, vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**.",
+          "vous êtes violemment percuté par une harde de sangliers. Vous vous relevez non sans peine, et reprenez votre route en ayant perdu **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "mountain": [
+          "une pierre roule sous votre pied, et vous dévalez quelques mètres sur les fesses. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "desert": [
+          "vous vous asseyez pour vider vos bottes pleines de sable, mais un scorpion avait choisi la même pierre. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "swamp": [
+          "vous glissez sur une planche humide et tombez dans la boue. Votre coude a trouvé la seule pierre des environs. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "ruins": [
+          "vous vous appuyez contre un vieux mur, qui s'écroule. Vous vous dégagez des pierres, couvert de bleus. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "plains": [
+          "vous marchez sur un râteau oublié dans l'herbe, et le manche vous frappe en plein front. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "coast": [
+          "vous glissez sur une pierre mouillée et vous vous cognez le genou. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "settlement": [
+          "une fenêtre s'ouvre, et un pot de fleurs vous tombe sur l'épaule. Personne ne se montre. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ]
+      }
+    },
+    "timeLost": {
+      "sleeping": {
+        "stories": {
+          "forest": [
+            "épuisé par votre voyage, vous vous allongez contre un arbre pour dormir un peu. Vous vous réveillez **{{amount}}** plus tard. {emote:effects.sleeping}"
+          ],
+          "mountain": [
+            "la montée a eu raison de vos jambes. Vous vous calez entre deux rochers et dormez **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "desert": [
+            "la marche dans le sable vous a épuisé. Vous vous allongez au creux d'une dune et dormez **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "swamp": [
+            "vous trouvez enfin un coin de terre sèche. Vous vous y allongez un instant, et cet instant dure **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "ruins": [
+            "vous vous asseyez au pied d'un vieux mur pour vous reposer un moment. Vous vous réveillez **{{amount}}** plus tard. {emote:effects.sleeping}"
+          ],
+          "plains": [
+            "l'herbe a l'air si douce que vous vous y allongez une minute. Vous vous réveillez **{{amount}}** plus tard, un brin d'herbe collé à la joue. {emote:effects.sleeping}"
+          ],
+          "coast": [
+            "le bruit de l'eau vous berce. Vous fermez les yeux un instant et dormez **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "settlement": [
+            "vous trouvez une botte de paille à l'abri d'une grange. Vous y dormez **{{amount}}**, jusqu'à ce que son propriétaire vous en chasse. {emote:effects.sleeping}"
+          ]
+        }
+      },
+      "occupied": {
+        "stories": {
+          "forest": [
+            "vous marchez sur un piège. L'instant d'après vous êtes suspendu par le pied. Vous défaire de ce piège risque d'être long... vous perdez **{{amount}}**. {emote:effects.occupied}",
+            "en marchant plongé dans vos pensées, vous ne remarquez pas la branche au sol. Vous trébuchez dessus et vos affaires s'éparpillent. Vous perdez **{{amount}}**. {emote:effects.occupied}",
+            "vous entendez un bruit sourd et fracassant provenant d'un sous-bois. Votre curiosité a été piquée au vif : vous voulez savoir de quoi il s'agit, et allez inspecter la zone. Après **{{amount}}**, vous abandonnez sans avoir trouvé ni compris l'origine de ce bruit qui vous a fait sursauter. {emote:effects.occupied}"
+          ],
+          "mountain": [
+            "un éboulement barre le sentier. Il vous faut **{{amount}}** pour dégager un passage entre les pierres. {emote:effects.occupied}"
+          ],
+          "desert": [
+            "votre botte s'enfonce dans le sable et n'en ressort pas. Vous passez **{{amount}}** à creuser pour la retrouver. {emote:effects.occupied}"
+          ],
+          "swamp": [
+            "vous vous enfoncez dans la vase jusqu'aux genoux. Il vous faut **{{amount}}** pour vous en tirer, une jambe après l'autre. {emote:effects.occupied}"
+          ],
+          "ruins": [
+            "des signes gravés dans une vieille pierre attirent votre regard. Vous passez **{{amount}}** à les déchiffrer : c'est une liste de courses. {emote:effects.occupied}"
+          ],
+          "plains": [
+            "il se met à pleuvoir. Vous vous apprêtez à courir pour ne pas être trempé, mais vous apercevez un superbe arc-en-ciel. Vous ne pensez plus à la pluie et vous vous laissez absorber par le spectacle durant **{{amount}}**. {emote:effects.occupied}",
+            "un troupeau de moutons traverse le chemin, un par un. Vous attendez **{{amount}}** que le dernier se décide. {emote:effects.occupied}"
+          ],
+          "coast": [
+            "il se met à pleuvoir. Vous vous apprêtez à courir pour ne pas être trempé, mais vous apercevez un superbe arc-en-ciel. Vous ne pensez plus à la pluie et vous vous laissez absorber par le spectacle durant **{{amount}}**. {emote:effects.occupied}",
+            "un pêcheur a emmêlé ses filets et vous demande un coup de main. Vous passez **{{amount}}** à défaire les nœuds. {emote:effects.occupied}"
+          ],
+          "settlement": [
+            "une habitante vous demande de l'aider à rattraper ses poules. Vous passez **{{amount}}** à leur courir après. {emote:effects.occupied}"
+          ]
+        }
+      }
+    },
+    "moneyLost": {
+      "stories": {
+        "forest": [
+          "une pie se pose sur votre sac, attrape quelques pièces et file se percher en haut d'un arbre. Vous perdez **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "mountain": [
+          "votre bourse se détache de votre ceinture et rebondit jusqu'au fond d'un ravin. Vous perdez **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "desert": [
+          "une rafale soulève le sable et vous aveugle. Quand elle retombe, quelqu'un s'éloigne en courant avec une partie de vos pièces. Vous perdez **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "swamp": [
+          "votre bourse glisse de votre poche et disparaît dans la vase avec un drôle de bruit. Vous perdez **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "ruins": [
+          "vous vous penchez au-dessus d'un trou entre deux pierres, et quelques pièces tombent de votre poche. Vous les entendez rebondir longtemps. Vous perdez **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "plains": [
+          "une chèvre mâchonne votre sac pendant que vous refaites votre lacet. Elle a avalé quelques pièces avant que vous ne la repoussiez. Vous perdez **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "coast": [
+          "vous vous penchez au-dessus de l'eau pour regarder un poisson, et votre bourse en profite pour le rejoindre. Vous perdez **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "settlement": [
+          "traversant une foule, vous sentez une main vous fouiller vivement et alléger vos poches. Vous n'avez pas le temps de répliquer que votre détrousseur a disparu. Vous avez perdu **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ]
+      }
+    }
+  }
+}

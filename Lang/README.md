@@ -7,6 +7,7 @@ Localization and textual resources of Crownicles, one directory per locale (`de`
 - French (`fr/`) is the reference locale.
 - Every locale has exactly the same files and keys as French. When you add, edit or remove a French string, add, update or remove it in every other locale in the same pull request.
 - A translation keeps the placeholders of its French version: `{{variable}}`, `{emote:path}`, `{command:name}` and `$t(namespace:key)`.
+- `smallEventsSceneries.json` completes the texts of `smallEvents.json` with those written for a scenery (forest, desert...): same key, followed by the scenery. The texts of `smallEvents.json` must be true wherever the player is.
 - No hardcoded emojis: use `{emote:path}` interpolations.
 
 ## CI

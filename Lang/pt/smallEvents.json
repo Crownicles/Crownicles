@@ -7,7 +7,6 @@
     "Enquanto passeia tranquilamente, ",
     "Depois de uma breve paragem, ",
     "Depois de longas horas de caminhada, ",
-    "Durante uma pequena pausa contra uma árvore, ",
     "Enquanto continua a sua aventura, ",
     "Segue o teu próprio caminho, ",
     "Contemplando a berma da estrada, ",
@@ -978,11 +977,9 @@
   "smallBad": {
     "healthLost": {
       "stories": [
-        "os teus pés ficam presos numa raiz. Ferido, perdes **{{amount, number}}. {emote:unitValues.lostHealth}**.",
         "Em plena reflexão, presta pouca atenção ao chão sob os seus pés e tropeça numa pedra. Magoaste-te no joelho. Não é muito grave, mas é doloroso. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**.",
         "assobia enquanto caminha. De repente, algo entra no teu campo de visão: é um cão e vem direito a ti! Antes que possas perceber o que se passa, o animal choca contigo, mas arranca de imediato. Felizmente, só ficaste ligeiramente ferido e só perdeste **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "Choca com um cavalo a galope, mas fica apenas superficialmente ferido. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "é violentamente atingido por uma manada de javalis. Não é fácil levantares-te e partires de novo, depois de teres perdido **{{amount, number}}. {emote:unitValues.lostHealth}**."
+        "Choca com um cavalo a galope, mas fica apenas superficialmente ferido. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**."
       ]
     },
     "timeLost": {
@@ -990,24 +987,20 @@
         "stories": [
           "estás a ficar cansado. As tuas aventuras deixaram-te exausto, por isso decides descansar durante **{{amount}}**. {emote:effects.sleeping}",
           "sente-se intensamente cansado. As suas pálpebras ficam pesadas e decide fazer uma sesta reparadora para **{{amount}}**. {emote:effects.sleeping}",
-          "Exausto da viagem, deita-se contra uma árvore para dormir um pouco. Acordas **{{amount}}** mais tarde. {emote:effects.sleeping}",
           "O cansaço apodera-se de ti. Encontra um lugar confortável para descansar durante **{{amount}}**. {emote:effects.sleeping}",
           "as tuas pernas já não te sustentam. Senta-se e adormece rapidamente **{{amount}}**. {emote:effects.sleeping}"
         ]
       },
       "occupied": {
         "stories": [
-          "está a pisar uma armadilha. Quando dás por ti, estás pendurado pelo teu pé. Sair desta armadilha pode demorar muito tempo... perdes **{{amount}}**. {emote:effects.occupied}",
-          "Começa a chover. Está prestes a correr para evitar ficar encharcado, mas vê um arco-íris soberbo. Deixa de pensar na chuva e deixa-se absorver pelo espetáculo durante **{{amount}}**. {emote:effects.occupied}",
-          "Enquanto caminha, profundamente pensativo, não repara no ramo que está no chão. Tropeça nele e os seus pertences espalham-se. Perdes **{{amount}}**. {emote:effects.occupied}",
-          "ouve um barulho de estrondo vindo de um matagal. A sua curiosidade foi despertada: quer saber do que se trata e vai inspecionar o local. Após **{{amount}}**, desiste sem ter encontrado ou compreendido a origem do barulho que o assustou. {emote:effects.occupied}",
-          "encontras um velho que parece perdido. Passa **{{amount}}** a ajudá-lo a encontrar o caminho de casa. {emote:effects.occupied}"
+          "encontras um velho que parece perdido. Passa **{{amount}}** a ajudá-lo a encontrar o caminho de casa. {emote:effects.occupied}",
+          "a correia do teu saco parte-se, e todas as tuas coisas se espalham pelo caminho. Passas **{{amount}}** a apanhar tudo e a repará-la. {emote:effects.occupied}",
+          "uma carroça avariada bloqueia a passagem. Passas **{{amount}}** a ajudar o condutor a trocar uma roda. {emote:effects.occupied}"
         ]
       }
     },
     "moneyLost": {
       "stories": [
-        "Enquanto caminhas no meio de uma multidão, sentes uma mão a meter-se no teu bolso e a aliviar-te os bolsos. Não tens tempo para responder quando o teu Coletor desaparece. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**.",
         "encontras um mendigo que te pede um pouco de dinheiro para satisfazer as suas necessidades. Por pena, decides dar-lhe algum **{{amount, number}}. {emote:unitValues.lostMoney}**.",
         "És abordado por um homem mascarado que te aponta uma arma. Para salvar a tua vida, dás-lhe as **{{amount, number}} {emote:unitValues.lostMoney}** moedas no teu bolso e as chaves do teu carrinho.",
         "De repente, lembra-se de ter deixado a sua mala no quarto do último hostel por onde passou. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**.",
