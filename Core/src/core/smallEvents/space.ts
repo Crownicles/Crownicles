@@ -14,6 +14,7 @@ import {
 import {
 	SmallEventSpaceInitialPacket, SmallEventSpaceResultPacket, SpaceFunctionResult
 } from "../../../../Lib/src/packets/smallEvents/SmallEventSpacePacket";
+import { Scenery } from "../../../../Lib/src/types/Biome";
 import { PacketUtils } from "../utils/PacketUtils";
 import { MissionsController } from "../missions/MissionsController";
 
@@ -114,8 +115,9 @@ const spaceFunctions = {
 /**
  * Second part of the small event, where the astronomer is looking to the sky
  * @param context
+ * @param sceneries - Sceneries of the encounter: the result leaves after the response of the report, which fills them
  */
-async function astronomyEvent(context: PacketContext): Promise<void> {
+async function astronomyEvent(context: PacketContext, sceneries: Scenery[] = []): Promise<void> {
 	let availableSpaceFunctions = Object.keys(spaceFunctions);
 	if (nextFullMoon().mainValue === 0) {
 		availableSpaceFunctions = availableSpaceFunctions.filter(e => e !== SpaceConstants.FUNCTIONS.nextFullMoon);
@@ -128,7 +130,8 @@ async function astronomyEvent(context: PacketContext): Promise<void> {
 		PacketUtils.sendPackets(context, [
 			makePacket(SmallEventSpaceResultPacket, {
 				chosenEvent: specificEvent,
-				values: result
+				values: result,
+				sceneries
 			})
 		]);
 	}, timeLeft);
@@ -138,7 +141,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 	canBeExecuted: Maps.isOnContinent,
 
 	async executeSmallEvent(player, {
-		response, context
+		response, context, sceneries
 	}): Promise<void> {
 		// Update oracle missions for space oracle
 		await MissionsController.update(player, response, {
@@ -151,6 +154,6 @@ export const smallEventFuncs: SmallEventFuncs = {
 		});
 
 		response.push(makePacket(SmallEventSpaceInitialPacket, {}));
-		await astronomyEvent(context);
+		await astronomyEvent(context, sceneries);
 	}
 };

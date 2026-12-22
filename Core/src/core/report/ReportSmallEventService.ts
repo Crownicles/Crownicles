@@ -209,7 +209,9 @@ async function runSmallEventUnderLock(
 
 		// Read before the small event runs: it may send the player elsewhere
 		const sceneries = Maps.getSceneriesAround(lockedPlayer);
-		await smallEvent.executeSmallEvent(lockedPlayer, execution);
+		await smallEvent.executeSmallEvent(lockedPlayer, {
+			...execution, sceneries
+		});
 		await lockedPlayer.save();
 		await MissionsController.update(lockedPlayer, execution.response, { missionId: "doReports" });
 

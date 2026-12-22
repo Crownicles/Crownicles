@@ -6,6 +6,7 @@ import {
 } from "../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerActiveObjects } from "../core/database/game/models/PlayerActiveObjects";
 import { Model } from "sequelize";
+import { Scenery } from "../../../Lib/src/types/Biome";
 import {
 	Locked, LockKey
 } from "../../../Lib/src/locks/withLockedEntities";
@@ -29,6 +30,12 @@ export type SmallEventExecutionContext = {
 	response: CrowniclesPacket[];
 	context: PacketContext;
 	playerActiveObjects: PlayerActiveObjects;
+
+	/**
+	 * Sceneries around the player, that the report writes on the packets of the response: only needed by a small event
+	 * that sends a packet later on its own
+	 */
+	sceneries?: Scenery[];
 
 	/**
 	 * Outcome forced by the test command executing the small event
