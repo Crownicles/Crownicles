@@ -1,0 +1,48 @@
+diff --git a/ios/Extensions.swift b/ios/Extensions.swift
+index ad9987aa8546e8b191adb4e924650ea5edc425a8..098babadbe70ae7c8c9882b7b038803e21fbd116 100644
+--- a/ios/Extensions.swift
++++ b/ios/Extensions.swift
+@@ -25,9 +25,41 @@ class PageChildViewController: UIViewController {
+   override func viewDidLoad() {
+     super.viewDidLoad()
+     view.backgroundColor = .clear
+-    if let wrappedView {
+-      view.addSubview(wrappedView)
++    hostWrappedView()
++  }
++
++  override func viewWillAppear(_ animated: Bool) {
++    super.viewWillAppear(animated)
++    hostWrappedView()
++  }
++
++  /// SwiftUI may recreate this controller around the same page view, or show
++  /// again an older one whose view was taken since. A navigation stack inside
++  /// the page stays a child of the controller that hosted it first: UIKit then
++  /// throws UIViewControllerHierarchyInconsistency, unless it moves along.
++  private func hostWrappedView() {
++    guard let wrappedView, wrappedView.superview !== view else {
++      return
++    }
++    let nested = previousHost(of: wrappedView)?.children.filter { child in
++      child.viewIfLoaded?.isDescendant(of: wrappedView) ?? false
++    } ?? []
++    for child in nested {
++      child.willMove(toParent: nil)
++      child.removeFromParent()
+     }
++
++    // UIKit checks a new parent against the view hierarchy: the view goes first.
++    // A stack that found its parent again on the way is left alone.
++    view.addSubview(wrappedView)
++    for child in nested where child.parent == nil {
++      addChild(child)
++      child.didMove(toParent: self)
++    }
++  }
++
++  private func previousHost(of pageView: UIView) -> PageChildViewController? {
++    pageView.superview?.next as? PageChildViewController
+   }
+ 
+   override func viewDidLayoutSubviews() {

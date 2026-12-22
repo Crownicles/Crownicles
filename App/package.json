@@ -125,7 +125,8 @@
     "patchedDependencies": {
       "react-native-google-play-games@0.4.0": "patches/react-native-google-play-games@0.4.0.patch",
       "expo-game-center@1.0.1": "patches/expo-game-center@1.0.1.patch",
-      "@react-native-masked-view/masked-view@0.3.2": "patches/@react-native-masked-view__masked-view@0.3.2.patch"
+      "@react-native-masked-view/masked-view@0.3.2": "patches/@react-native-masked-view__masked-view@0.3.2.patch",
+      "react-native-pager-view@9.0.7": "patches/react-native-pager-view@9.0.7.patch"
     }
   },
   "reanimated": {
