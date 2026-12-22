@@ -24,6 +24,10 @@ import {
 import {
 	mockSkyMemory, SkyMemory
 } from "./SkyMemory";
+import { Players } from "../../../src/core/database/game/models/Player";
+import { CommandUtils } from "../../../src/core/utils/CommandUtils";
+import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
+import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 
 vi.mock("../../../../Lib/src/logs/CrowniclesLogger", () => ({
 	CrowniclesLogger: {
@@ -31,9 +35,16 @@ vi.mock("../../../../Lib/src/logs/CrowniclesLogger", () => ({
 	}
 }));
 
+// The handler the command registers, which checks its requirements before running
+const registered = vi.hoisted(() => ({ handler: null as unknown }));
+
 vi.mock("../../../src/app", () => ({
 	crowniclesInstance: {
-		packetListener: { addPacketListener: vi.fn() },
+		packetListener: {
+			addPacketListener: (_packet: unknown, handler: unknown): void => {
+				registered.handler = handler;
+			}
+		},
 		logsDatabase: {}
 	}
 }));
@@ -94,6 +105,22 @@ describe("observing the sky", () => {
 		expect(res.hasTelescope).toBe(false);
 		expect(res.observation).toBeUndefined();
 		expect(memory.observations).toEqual([]);
+	});
+
+	it("works at the end of a trip, while the choice of the destination is pending", async () => {
+		memory.add(SKY_EVENT_TYPES.RENDEZVOUS, asteroid());
+		vi.spyOn(Players, "getByKeycloakId").mockResolvedValue(player as never);
+		vi.spyOn(CommandUtils, "verifyCommandRequirements").mockResolvedValue(true);
+		BlockingUtils.blockPlayer(player.keycloakId, BlockingConstants.REASONS.CHOOSE_DESTINATION);
+		const response: CrowniclesPacket[] = [];
+		try {
+			const handler = registered.handler as (response: CrowniclesPacket[], context: object, packet: object) => Promise<void>;
+			await handler(response, { keycloakId: player.keycloakId }, {});
+		}
+		finally {
+			BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.CHOOSE_DESTINATION);
+		}
+		expect(packetOf(response, CommandSkyObservePacketRes).observation).toBeDefined();
 	});
 
 	it("tells the true Moon and hour when nothing is new in the sky", async () => {

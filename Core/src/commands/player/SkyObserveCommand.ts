@@ -62,7 +62,9 @@ async function findNextRendezvous(player: Player, now: Date): Promise<SkyEventVi
 export default class SkyObserveCommand {
 	@commandRequires(CommandSkyObservePacketReq, {
 		action: BLOCKABLE_ACTIONS.SIMPLE_GESTURES,
-		notBlocked: true,
+
+		// The telescope is used at the end of a trip or in a city, where a choice is always pending
+		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
