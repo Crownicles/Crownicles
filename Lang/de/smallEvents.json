@@ -902,44 +902,44 @@
   },
   "findPet": {
     "food_m": [
-      "finden Sie einen **{{pet}}**, der verletzt zu sein scheint. Leider haben Sie bereits einen Gefährten und keinen Platz mehr in Ihrer Gilde, um ihn aufzunehmen, sodass Sie sich dazu entschließen, ihn schnell zu erledigen, um seinen Kadaver zu erhalten.",
-      "finden Sie einen **{{pet}}**. Da Sie keine Möglichkeit haben, ihn aufzunehmen, geben Sie ihn einem Händler, der gerade vorbeikommt. Im Gegenzug bietet er Ihnen ein wenig Fleisch an."
+      "finden Sie ein Tier (**{{pet}}**), das verletzt zu sein scheint. Leider haben Sie bereits einen Gefährten und keinen Platz mehr in Ihrer Gilde, um es aufzunehmen, sodass Sie sich dazu entschließen, es schnell zu erledigen, um seinen Kadaver zu erhalten.",
+      "finden Sie ein Tier (**{{pet}}**). Da Sie keine Möglichkeit haben, es aufzunehmen, geben Sie es einem Händler, der gerade vorbeikommt. Im Gegenzug bietet er Ihnen ein wenig Fleisch an."
     ],
     "food_f": [
-      "finden Sie eine **{{pet}}**, die verletzt zu sein scheint. Leider haben Sie bereits einen Gefährten und keinen Platz mehr in Ihrer Gilde, um ihn aufzunehmen, sodass Sie sich dazu entschließen, ihn schnell zu erledigen, um seinen Kadaver zu erhalten.",
-      "finden Sie eine **{{pet}}**. Da Sie keine Möglichkeit haben, sie aufzunehmen, geben Sie sie einem Händler, der gerade vorbeikommt. Im Gegenzug bietet er Ihnen ein wenig Fleisch an."
+      "finden Sie ein Tier (**{{pet}}**), das verletzt zu sein scheint. Leider haben Sie bereits einen Gefährten und keinen Platz mehr in Ihrer Gilde, um es aufzunehmen, sodass Sie sich dazu entschließen, es schnell zu erledigen, um seinen Kadaver zu erhalten.",
+      "finden Sie ein Tier (**{{pet}}**). Da Sie keine Möglichkeit haben, es aufzunehmen, geben Sie es einem Händler, der gerade vorbeikommt. Im Gegenzug bietet er Ihnen ein wenig Fleisch an."
     ],
     "noFood_m": [
-      "finden Sie einen **{{pet}}**. Da Sie keine Möglichkeit haben, ihn aufzunehmen, geben Sie ihn einem Händler, der gerade vorbeikommt. Dieser lehnt ab und lässt ihn gehen.",
-      "finden Sie einen **{{pet}}**. Da Sie keine Möglichkeit haben, ihn aufzunehmen, geben Sie ihn einem Händler, der gerade vorbeikommt. Er nimmt ihn gerne an.",
-      "Sie sehen eine alte Frau, die versucht, einen **{{pet}}** von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen und können sie schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Da Sie keinen Platz mehr in Ihrem Tierheim haben, können Sie das Tier nicht mitnehmen."
+      "finden Sie ein Tier (**{{pet}}**). Da Sie keine Möglichkeit haben, es aufzunehmen, geben Sie es einem Händler, der gerade vorbeikommt. Dieser lehnt ab und lässt es gehen.",
+      "finden Sie ein Tier (**{{pet}}**). Da Sie keine Möglichkeit haben, es aufzunehmen, geben Sie es einem Händler, der gerade vorbeikommt. Er nimmt es gerne an.",
+      "Sie sehen eine alte Frau, die versucht, ein Tier (**{{pet}}**) von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen, und können es schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt, und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Da Sie keinen Platz mehr in Ihrem Tierheim haben, können Sie das Tier nicht mitnehmen."
     ],
     "noFood_f": [
-      "finden Sie eine **{{pet}}**. Da Sie keine Möglichkeit haben, sie aufzunehmen, geben Sie sie einem Händler, der gerade vorbeikommt. Dieser lehnt ab und lässt sie gehen.",
-      "finden Sie eine **{{pet}}**. Da Sie keine Möglichkeit haben, sie aufzunehmen, geben Sie sie einem Händler, der gerade vorbeikommt. Er nimmt sie gerne an.",
-      "Sie sehen eine alte Frau, die versucht, eine **{{pet}}** von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen und können sie schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Da Sie keinen Platz mehr in Ihrem Tierheim haben, können Sie das Tier nicht mitnehmen."
+      "finden Sie ein Tier (**{{pet}}**). Da Sie keine Möglichkeit haben, es aufzunehmen, geben Sie es einem Händler, der gerade vorbeikommt. Dieser lehnt ab und lässt es gehen.",
+      "finden Sie ein Tier (**{{pet}}**). Da Sie keine Möglichkeit haben, es aufzunehmen, geben Sie es einem Händler, der gerade vorbeikommt. Er nimmt es gerne an.",
+      "Sie sehen eine alte Frau, die versucht, ein Tier (**{{pet}}**) von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen, und können es schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt, und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Da Sie keinen Platz mehr in Ihrem Tierheim haben, können Sie das Tier nicht mitnehmen."
     ],
     "givePetPlayer_m": [
-      "sehen Sie einen **{{pet}}**, der sich verlaufen hat. Da Sie sich schon immer einen Begleiter gewünscht haben, verlieben Sie sich in ihn und beschließen, sich um ihn zu kümmern.",
-      "Sie sehen eine alte Frau, die versucht, einen **{{pet}}** von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen und können sie schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt und halten es ihr hin, stellen aber fest, dass es ihr nicht gehört. Sie beschließen, es mitzunehmen.",
-      "Sie hören ein Geräusch aus einem Busch. Sie sind neugierig und beschließen, nachzusehen. Sie entdecken einen **{{pet}}**, der Ihnen fest in die Augen schaut und dann beginnt, Ihnen zu folgen.",
-      "Sie beschließen, ein Nickerchen zu machen, als Sie von etwas geweckt werden. Ein **{{pet}}** war dabei, in Ihrer Tasche zu wühlen! Er scheint Sie jedoch nicht angreifen zu wollen und scheint Sie sogar zu mögen, sodass Sie beschließen, ihn zu behalten."
+      "sehen Sie ein Tier (**{{pet}}**), das sich verlaufen hat. Da Sie sich schon immer einen Begleiter gewünscht haben, erliegen Sie seinem Charme und beschließen, sich um das Tier zu kümmern.",
+      "Sie sehen eine alte Frau, die versucht, ein Tier (**{{pet}}**) von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen, und können es schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt, und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Sie beschließen, es mitzunehmen.",
+      "Sie hören ein Geräusch aus einem Busch. Sie sind neugierig und beschließen, nachzusehen. Sie entdecken ein Tier (**{{pet}}**), das Ihnen fest in die Augen schaut und dann beginnt, Ihnen zu folgen. Sie beschließen also, es zu adoptieren.",
+      "Sie beschließen, ein Nickerchen zu machen, als Sie von etwas geweckt werden. Ein Tier (**{{pet}}**) war dabei, in Ihrer Tasche zu wühlen! Es scheint Sie jedoch nicht angreifen zu wollen und scheint Sie sogar zu mögen, sodass Sie beschließen, es zu behalten."
     ],
     "givePetPlayer_f": [
-      "Sie sehen eine verirrte **{{pet}}**. Da Sie sich schon immer einen Begleiter gewünscht haben, verlieben Sie sich in ihn und beschließen, sich um ihn zu kümmern.",
-      "Sie sehen eine alte Frau, die versucht, eine **{{pet}}** von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen und können sie schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Sie beschließen, es mitzunehmen.",
-      "Sie hören ein Geräusch aus einem Busch. Sie sind neugierig und beschließen, nachzusehen. Sie entdecken eine **{{pet}}**, die Ihnen fest in die Augen schaut und Ihnen dann folgt.",
-      "Sie beschließen, ein Nickerchen zu machen, als Sie von etwas geweckt werden. Eine **{{pet}}** war gerade dabei, in Ihrer Tasche zu wühlen! Sie scheint Sie aber nicht anzugreifen und scheint Sie sogar zu mögen, also beschließen Sie, sie zu behalten."
+      "sehen Sie ein Tier (**{{pet}}**), das sich verlaufen hat. Da Sie sich schon immer einen Begleiter gewünscht haben, erliegen Sie seinem Charme und beschließen, sich um das Tier zu kümmern.",
+      "Sie sehen eine alte Frau, die versucht, ein Tier (**{{pet}}**) von einem Baum herunterzuholen. Sie erklären sich bereit, ihr zu helfen, und können es schnell davon überzeugen, herunterzukommen. Sie glauben, dass es sich um ihr Haustier handelt, und halten es ihr hin, müssen aber feststellen, dass es ihr nicht gehört. Sie beschließen, es mitzunehmen.",
+      "Sie hören ein Geräusch aus einem Busch. Sie sind neugierig und beschließen, nachzusehen. Sie entdecken ein Tier (**{{pet}}**), das Ihnen fest in die Augen schaut und dann beginnt, Ihnen zu folgen. Sie beschließen also, es zu adoptieren.",
+      "Sie beschließen, ein Nickerchen zu machen, als Sie von etwas geweckt werden. Ein Tier (**{{pet}}**) war dabei, in Ihrer Tasche zu wühlen! Es scheint Sie jedoch nicht angreifen zu wollen und scheint Sie sogar zu mögen, sodass Sie beschließen, es zu behalten."
     ],
     "givePetGuild_m": [
-      "erblicken Sie einen **{{pet}}**, der sich verlaufen hat. Obwohl du bereits einen Begleiter hast, beschließt du, ihn in deine Gilde zu bringen, damit sich jemand um ihn kümmert.",
-      "sehen Sie einen umherirrenden **{{pet}}**, der hungrig zu sein scheint. Sie geben ihm die Reste Ihrer letzten Mahlzeit. Er genießt es und scheint Ihnen auf Ihrer Reise folgen zu wollen. Da Sie einen Gefährten haben, überlassen Sie ihn der Fürsorge Ihrer Gilde.",
-      "sehen Sie eine Gruppe von Kindern, die im Kreis stehen. Sie gehen näher heran und entdecken, dass sie einen armen, kleinen **{{pet}}** Jungen misshandeln. Sie schicken die Kinder weg, aber er ist in einem zu schlechten Zustand. Sie schaffen es, ihn wieder aufzurichten und lassen ihn in Ihrem Unterschlupf ein wenig ausruhen."
+      "erblicken Sie ein Tier (**{{pet}}**), das sich verlaufen hat. Obwohl Sie bereits einen Begleiter haben, beschließen Sie, es in Ihre Gilde zu bringen, damit sich jemand um das Tier kümmert.",
+      "sehen Sie ein umherirrendes Tier (**{{pet}}**), das hungrig zu sein scheint. Sie geben ihm die Reste Ihrer letzten Mahlzeit. Es genießt sie und scheint Ihnen auf Ihrer Reise folgen zu wollen. Da Sie einen Gefährten haben, überlassen Sie es der Fürsorge Ihrer Gilde.",
+      "sehen Sie eine Gruppe von Kindern, die im Kreis stehen. Sie gehen näher heran und entdecken, dass sie ein armes, kleines Tier (**{{pet}}**) misshandeln. Sie schicken die Kinder weg, aber das Tier ist in einem zu schlechten Zustand. Sie schaffen es, es wieder aufzurichten, und lassen es in Ihrem Unterschlupf ein wenig ausruhen."
     ],
     "givePetGuild_f": [
-      "sehen Sie eine **{{pet}}**, die sich verlaufen hat. Obwohl du bereits einen Begleiter hast, beschließt du, sie in deine Gilde zu bringen, damit sich jemand um sie kümmern kann.",
-      "sehen Sie eine **{{pet}}** umherirrende Frau, die hungrig zu sein scheint. Sie geben ihr die Reste Ihrer letzten Mahlzeit. Sie genießt es und scheint Ihnen auf Ihrer Reise folgen zu wollen. Da Sie einen Gefährten haben, überlassen Sie sie der Obhut Ihrer Gilde.",
-      "sehen Sie eine Gruppe von Kindern, die im Kreis stehen. Sie gehen näher heran und entdecken, dass sie gerade ein armes kleines Mädchen **{{pet}}** misshandeln. Sie können sie wegschicken, aber sie ist in einem zu schlechten Zustand. Du schaffst es, sie wieder aufzurichten und lässt sie sich in deinem Unterschlupf ausruhen."
+      "erblicken Sie ein Tier (**{{pet}}**), das sich verlaufen hat. Obwohl Sie bereits einen Begleiter haben, beschließen Sie, es in Ihre Gilde zu bringen, damit sich jemand um das Tier kümmert.",
+      "sehen Sie ein umherirrendes Tier (**{{pet}}**), das hungrig zu sein scheint. Sie geben ihm die Reste Ihrer letzten Mahlzeit. Es genießt sie und scheint Ihnen auf Ihrer Reise folgen zu wollen. Da Sie einen Gefährten haben, überlassen Sie es der Fürsorge Ihrer Gilde.",
+      "sehen Sie eine Gruppe von Kindern, die im Kreis stehen. Sie gehen näher heran und entdecken, dass sie ein armes, kleines Tier (**{{pet}}**) misshandeln. Sie schicken die Kinder weg, aber das Tier ist in einem zu schlechten Zustand. Sie schaffen es, es wieder aufzurichten, und lassen es in Ihrem Unterschlupf ein wenig ausruhen."
     ]
   },
   "botFacts": {
@@ -1097,14 +1097,14 @@
         "Es scheint, dass **{{pet}}** glücklich ist, Sie in seiner Gesellschaft zu haben. Er gewinnt an Liebe und wird Ihnen gegenüber treuer.",
         "Nach einem langen Spaziergang beschließen Sie, sich um Ihren **{{pet}}** zu kümmern, indem Sie ihn streicheln. Die Zeit, die Sie mit ihm verbracht haben, hat Ihre Bindung gestärkt.",
         "Nachdem er kurz weggegangen ist, kommt **{{pet}}** mit etwas Essen zurück, das er weiter weg gefunden hat. Sie beschließen, ihm das Futter zu geben, bevor es verloren geht. Auf diese Weise liebt er Sie noch mehr.",
-        "Leider scheint **{{pet}}** die Feindseligkeiten mit {{randomAnimal}} wild ausgelöst zu haben! Sie beschließen, ihn tapfer zu verteidigen. Er liebt Sie mehr und wird Ihnen gegenüber loyaler.",
+        "Leider scheint **{{pet}}** die Feindseligkeiten mit {{randomAnimal}} ausgelöst zu haben! Sie beschließen, ihn tapfer zu verteidigen. Er liebt Sie mehr und wird Ihnen gegenüber loyaler.",
         "Oh wie süß ist das denn! **{{pet}}** ist verspielt! Daher beschließen Sie, mit ihm Spaß zu haben. Dieser Teil hat eure Beziehung gestärkt."
       ],
       "gainLove_f": [
         "Es scheint, dass **{{pet}}** glücklich ist, Sie in ihrer Gesellschaft zu haben. Sie gewinnt an Liebe und wird Ihnen gegenüber treuer.",
         "Nach einem langen Spaziergang beschließen Sie, sich um Ihre **{{pet}}** zu kümmern und sie zu streicheln. Die Zeit, die Sie mit ihr verbracht haben, hat Ihre Bindung gestärkt.",
         "Nachdem sie kurz weggegangen ist, kommt **{{pet}}** mit etwas Essen zurück, das sie weiter weg gefunden hat. Sie beschließen, es ihr zu geben, bevor es verloren geht. Auf diese Weise liebt sie Sie noch mehr.",
-        "Leider scheint **{{pet}}** die Feindseligkeiten mit {{randomAnimal}} wild ausgelöst zu haben! Sie beschließen, sie tapfer zu verteidigen. Sie liebt Sie mehr und wird Ihnen gegenüber loyaler.",
+        "Leider scheint **{{pet}}** die Feindseligkeiten mit {{randomAnimal}} ausgelöst zu haben! Sie beschließen, sie tapfer zu verteidigen. Sie liebt Sie mehr und wird Ihnen gegenüber loyaler.",
         "Oh wie süß! **{{pet}}** ist verspielt! Daher beschließen Sie, mit ihr Spaß zu haben. Dieser Teil hat eure Beziehung gestärkt."
       ],
       "food_m": [
@@ -1126,14 +1126,14 @@
         "In einer Kurve beginnt **{{pet}}** plötzlich zu rennen. Sie werden an der Leine gezogen, aber Sie haben **{{amountDisplay}}** {emote:unitValues.timeGain} gewonnen.",
         "Was für ein Elan! **{{pet}}** scheint es eilig zu haben, trotzdem gelingt es Ihnen, ihm so gut es geht zu folgen. Dank ihm gewinnen Sie **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "Der Spürsinn von **{{pet}}** hat Ihnen geholfen, eine Abkürzung zu finden. Dank ihm haben Sie **{{amountDisplay}}** {emote:unitValues.timeGain} gewonnen.",
-        "Die Verteidigung von **{{pet}}** gegen {{randomAnimal}} wild war keine leichte Aufgabe, und dieses Mal haben Sie einen Stärkeren als sich selbst gefunden. Sie beschließen, die Flucht zu ergreifen, und rennen so schnell Sie können. Durch dieses Missgeschick gewinnen Sie **{{amountDisplay}}** {emote:unitValues.timeGain} auf Ihrer Reise."
+        "Der Kampf an der Seite von **{{pet}}** mit {{randomAnimal}} war keine leichte Aufgabe, und dieses Mal haben Sie einen Stärkeren als sich selbst gefunden. Sie beschließen, die Flucht zu ergreifen, und rennen so schnell Sie können. Durch dieses Missgeschick gewinnen Sie **{{amountDisplay}}** {emote:unitValues.timeGain} auf Ihrer Reise."
       ],
       "gainTime_f": [
         "Es ist schön anzusehen, **{{pet}}** ist in Form. Sie reiten ein paar Minuten auf seinem Rücken und gewinnen **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "In einer Kurve beginnt **{{pet}}** plötzlich zu rennen. Sie werden an der Leine gezogen, aber Sie haben **{{amountDisplay}}** {emote:unitValues.timeGain} gewonnen.",
         "Sie bemerken, dass **{{pet}}** es eilig zu haben scheint, trotzdem gelingt es Ihnen, ihr so gut wie möglich zu folgen. Dank ihr gewinnen Sie **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "Der Spürsinn von **{{pet}}** hat Ihnen geholfen, eine Abkürzung zu finden. Dank ihr haben Sie **{{amountDisplay}}** {emote:unitValues.timeGain} gewonnen.",
-        "Die Verteidigung von **{{pet}}** gegen {{randomAnimal}} wild war keine leichte Aufgabe, und dieses Mal haben Sie einen Stärkeren als sich selbst gefunden. Sie beschließen, die Flucht zu ergreifen, und rennen so schnell Sie können. Durch dieses Missgeschick gewinnen Sie **{{amountDisplay}}** {emote:unitValues.timeGain} auf Ihrer Reise."
+        "Der Kampf an der Seite von **{{pet}}** mit {{randomAnimal}} war keine leichte Aufgabe, und dieses Mal haben Sie einen Stärkeren als sich selbst gefunden. Sie beschließen, die Flucht zu ergreifen, und rennen so schnell Sie können. Durch dieses Missgeschick gewinnen Sie **{{amountDisplay}}** {emote:unitValues.timeGain} auf Ihrer Reise."
       ],
       "points_m": [
         "Menschen, die Ihnen mit **{{pet}}** begegnen, werden Sie unweigerlich bemerken. Das steigert Ihren Ruf und Sie verdienen daher **{{amount, number}}** {emote:unitValues.score}.",
@@ -1153,14 +1153,14 @@
         "Während Sie versuchen, **{{pet}}** zu streicheln, lässt er nicht locker und beißt Ihnen in die Hand. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "In einer Kurve fängt **{{pet}}** plötzlich an zu rennen. Sie behalten die Leine so gut es geht in den Händen, kommen aber mit einigen Kratzern wieder heraus. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "Sie sehen **{{pet}}** gehen. Nach ein paar Minuten kommt er mit Essen zurück. Sie essen es und bereuen es einige Minuten später bitterlich. Sie haben plötzlich Bauchschmerzen.... Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "**{{pet}}** scheint mit {{randomAnimal}} wild die Feindseligkeiten angezettelt zu haben! Du beschließt, ihn zu verteidigen, aber leider verletzt dich die wilde Kreatur. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
+        "**{{pet}}** scheint mit {{randomAnimal}} die Feindseligkeiten angezettelt zu haben! Du beschließt, ihn zu verteidigen, aber leider verletzt dich die wilde Kreatur. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "**{{pet}}** scheint spielen zu wollen und stürzt sich von einem Baum. Leider bricht sein Gewicht den Ast und er fällt auf Sie. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}."
       ],
       "loseLife_f": [
         "Während Sie versuchen, **{{pet}}** zu streicheln, lässt sie nicht locker und beißt Ihnen die Hand ab. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "In einer Kurve fängt **{{pet}}** plötzlich an zu rennen. Sie behalten die Leine so gut es geht in den Händen, kommen aber mit einigen Kratzern wieder heraus. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "Sie sehen **{{pet}}** gehen. Nach ein paar Minuten kommt sie mit etwas zu essen zurück. Sie essen es und bereuen es einige Minuten später bitterlich. Sie haben plötzlich Bauchschmerzen ... . Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "**{{pet}}** scheint mit {{randomAnimal}} wild die Feindseligkeiten angezettelt zu haben! Du beschließt, sie zu verteidigen, aber leider verletzt dich die wilde Kreatur. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
+        "**{{pet}}** scheint mit {{randomAnimal}} die Feindseligkeiten angezettelt zu haben! Du beschließt, sie zu verteidigen, aber leider verletzt dich die wilde Kreatur. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "**{{pet}}** scheint spielen zu wollen und stürzt sich von einem Baum. Leider bricht ihr Gewicht den Ast und sie fällt auf Sie. Sie verlieren **{{amount, number}}** {emote:unitValues.lostHealth}."
       ],
       "loseMoney_m": [
@@ -1180,14 +1180,14 @@
       "loseTime_m": [
         "Wenn du immer wieder **{{pet}}** anrufst, damit er in deiner Nähe bleibt, verlierst du **{{amountDisplay}}** :clock2:.",
         "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, ihn mit Gewalt zu ziehen. Durch seine Schuld verlieren Sie **{{amountDisplay}}** :clock2:.",
-        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}} wild! Sie ergreifen mit ihm die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** :clock2: auf Ihrem Weg verloren.",
+        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}}! Sie ergreifen mit ihm die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** :clock2: auf Ihrem Weg verloren.",
         "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Vertrauten, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Vertrauten und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** :clock2: verloren.",
         "Sie entdecken, dass **{{pet}}** eindringlich auf den Boden schaut und beschließt, ein Loch zu graben. Daraus kommt eine verschlossene Truhe zum Vorschein. Nach mehreren Versuchen gelingt es Ihnen, die Truhe zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ziemlich **{{amountDisplay}}** :clock2:."
       ],
       "loseTime_f": [
         "Wenn du immer wieder **{{pet}}** anrufst, damit sie in deiner Nähe bleibt, verlierst du **{{amountDisplay}}** :clock2:.",
         "Sie spüren, dass **{{pet}}** sich anscheinend nicht bewegen will. Sie beschließen dennoch, sie mit Gewalt zu ziehen. Durch ihre Schuld verlieren Sie **{{amountDisplay}}** :clock2:.",
-        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}} wild! Sie ergreifen mit ihr die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** :clock2: auf Ihrem Weg verloren.",
+        "Sie sehen **{{pet}}** auf Sie zugerannt kommen, verfolgt von {{randomAnimal}}! Sie ergreifen mit ihr die Flucht. Durch diese Verfolgungsjagd haben Sie **{{amountDisplay}}** :clock2: auf Ihrem Weg verloren.",
         "Als Sie in ein Dorf kommen, hören Sie ein Gerücht über einen Vertrauten, der wie **{{pet}}** aussieht und Dorfbewohner angreifen soll. Als die Bewohner Sie sehen, bekommen sie Angst vor Ihnen und Ihrem Vertrauten und Sie werden sofort aus dem Dorf vertrieben. Durch dieses Missgeschick haben Sie auf Ihrer Reise **{{amountDisplay}}** :clock2: verloren.",
         "Sie entdecken, dass **{{pet}}** eindringlich auf den Boden schaut und beschließt, ein Loch zu graben. Sie holt eine verschlossene Truhe heraus. Nach mehreren Versuchen gelingt es Ihnen, die Truhe zu öffnen, aber sie ist leer. Dieses Missgeschick hat Sie ziemlich **{{amountDisplay}}** :clock2:."
       ],
@@ -1222,8 +1222,8 @@
         "Sie setzen Ihren Weg an der Seite von **{{pet}}** fort. Es passiert nichts Besonderes."
       ]
     },
-    "randomAnimal_m": "ein **{{randomAnimal}}**",
-    "randomAnimal_f": "eine **{{randomAnimal}}**"
+    "randomAnimal_m": "einem wilden Tier (**{{randomAnimal}}**)",
+    "randomAnimal_f": "einem wilden Tier (**{{randomAnimal}}**)"
   },
   "class": {
     "attack": {
@@ -1488,24 +1488,24 @@
   },
   "fightPet": {
     "intro_male": [
-      "stolpern Sie Nase an Nase mit einem {{feralPet}} !",
-      "treffen Sie auf einen {{feralPet}}.",
-      "treffen Sie auf einen {{feralPet}} , der Sie anscheinend nicht passieren lassen will.",
-      "stoßen Sie plötzlich ein erschrockenes Quietschen aus: Ein {{feralPet}} steht direkt vor Ihnen!",
-      "bleiben Sie beim Anblick eines {{feralPet}} wie angewurzelt stehen.",
-      "sehen Sie am Horizont eine Staubwolke, die sich gefährlich nähert... Es ist ein {{feralPet}}!",
-      "bemerken Sie einen geheimnisvollen Mechanismus. Neugierig geworden, beschließen Sie, ihn zu aktivieren. Es dauert nicht lange, bis Sie Ihre Tat bereuen, denn wie aus dem Nichts taucht ein {{feralPet}} auf!",
-      "hören Sie ein dumpfes Geräusch hinter sich. Sie drehen sich um und entdecken einen {{feralPet}} , der Sie eindringlich anstarrt."
+      "stolpern Sie Nase an Nase mit einem wilden Tier ({{feralPet}})!",
+      "treffen Sie auf ein wildes Tier ({{feralPet}}).",
+      "treffen Sie auf ein wildes Tier ({{feralPet}}), das Sie anscheinend nicht passieren lassen will.",
+      "stoßen Sie plötzlich ein erschrockenes Quietschen aus: Ein wildes Tier ({{feralPet}}) steht direkt vor Ihnen!",
+      "bleiben Sie beim Anblick eines wilden Tieres ({{feralPet}}) wie angewurzelt stehen.",
+      "sehen Sie am Horizont eine Staubwolke, die sich gefährlich nähert... Es ist ein wildes Tier ({{feralPet}})!",
+      "bemerken Sie einen geheimnisvollen Mechanismus. Neugierig geworden, beschließen Sie, ihn zu aktivieren. Es dauert nicht lange, bis Sie Ihre Tat bereuen, denn wie aus dem Nichts taucht ein wildes Tier ({{feralPet}}) auf!",
+      "hören Sie ein dumpfes Geräusch hinter sich. Sie drehen sich um und entdecken ein wildes Tier ({{feralPet}}), das Sie eindringlich anstarrt."
     ],
     "intro_female": [
-      "stolpern Sie Nase an Nase mit einer {{feralPet}} !",
-      "treffen Sie auf eine {{feralPet}}.",
-      "treffen Sie auf eine {{feralPet}} , die Sie anscheinend nicht passieren lassen will.",
-      "stoßen Sie plötzlich ein erschrockenes Quietschen aus: Eine {{feralPet}} steht direkt vor Ihnen!",
-      "bleiben Sie beim Anblick einer {{feralPet}} wie angewurzelt stehen.",
-      "sehen Sie am Horizont eine Staubwolke, die sich gefährlich nähert... Es ist eine {{feralPet}} !",
-      "bemerken Sie einen geheimnisvollen Mechanismus. Neugierig geworden, beschließen Sie, ihn zu aktivieren. Es dauert nicht lange, bis Sie Ihre Tat bereuen, denn wie aus dem Nichts taucht eine {{feralPet}} auf!",
-      "hören Sie ein dumpfes Geräusch hinter sich. Sie drehen sich um und entdecken eine {{feralPet}} , die Sie eindringlich anstarrt."
+      "stolpern Sie Nase an Nase mit einem wilden Tier ({{feralPet}})!",
+      "treffen Sie auf ein wildes Tier ({{feralPet}}).",
+      "treffen Sie auf ein wildes Tier ({{feralPet}}), das Sie anscheinend nicht passieren lassen will.",
+      "stoßen Sie plötzlich ein erschrockenes Quietschen aus: Ein wildes Tier ({{feralPet}}) steht direkt vor Ihnen!",
+      "bleiben Sie beim Anblick eines wilden Tieres ({{feralPet}}) wie angewurzelt stehen.",
+      "sehen Sie am Horizont eine Staubwolke, die sich gefährlich nähert... Es ist ein wildes Tier ({{feralPet}})!",
+      "bemerken Sie einen geheimnisvollen Mechanismus. Neugierig geworden, beschließen Sie, ihn zu aktivieren. Es dauert nicht lange, bis Sie Ihre Tat bereuen, denn wie aus dem Nichts taucht ein wildes Tier ({{feralPet}}) auf!",
+      "hören Sie ein dumpfes Geräusch hinter sich. Sie drehen sich um und entdecken ein wildes Tier ({{feralPet}}), das Sie eindringlich anstarrt."
     ],
     "situation": [
       "Das Tier scheint Ihnen unmöglich zu beruhigen... Sie versuchen, sich zu beruhigen und überlegen sich einen Plan, wie Sie das Tier loswerden können.",
@@ -1529,7 +1529,7 @@
     "customPetDisplay_male": "{emote:pets.{{petId}}.emoteMale} **{{petName}} {{adjective}}**",
     "customPetDisplay_female": "{emote:pets.{{petId}}.emoteFemale} **{{petName}} {{adjective}}**",
     "adjectives_male": [
-      "faché",
+      "verärgert",
       "hungrig",
       "wutentbrannt",
       "wütend",
@@ -1540,45 +1540,12 @@
       "feindlich",
       "gereizt",
       "wütend",
-      "furax",
+      "stinksauer",
       "wild",
       "bösartig",
       "brutal",
       "bedrohlich",
-      "Barbar",
-      "grässlich",
-      "grimmig",
-      "erbarmungslos",
-      "Schläger",
-      "nicht zufrieden",
-      "bösartig",
-      "korrupt",
-      "Schöpfkelle",
-      "verrückt",
-      "Aktenvernichter",
-      "verflucht",
-      "machiavellistisch",
-      "bösartig",
-      "heftig"
-    ],
-    "adjectives_female": [
-      "fachée",
-      "hungrig",
-      "wütend",
-      "furioso",
-      "böse",
-      "genervt",
-      "aggressiv",
-      "gewalttätig",
-      "feindlich",
-      "gereizt",
-      "wütend",
-      "furax",
-      "wild",
-      "bösartig",
-      "brutal",
-      "bedrohlich",
-      "Barbar",
+      "barbarisch",
       "grässlich",
       "grimmig",
       "erbarmungslos",
@@ -1586,7 +1553,40 @@
       "nicht zufrieden",
       "bösartig",
       "korrupt",
-      "Schöpfkelle",
+      "zwielichtig",
+      "verrückt",
+      "zerstörerisch",
+      "verflucht",
+      "machiavellistisch",
+      "bösartig",
+      "heftig"
+    ],
+    "adjectives_female": [
+      "verärgert",
+      "hungrig",
+      "wütend",
+      "rasend",
+      "böse",
+      "genervt",
+      "aggressiv",
+      "gewalttätig",
+      "feindlich",
+      "gereizt",
+      "wütend",
+      "stinksauer",
+      "wild",
+      "bösartig",
+      "brutal",
+      "bedrohlich",
+      "barbarisch",
+      "grässlich",
+      "grimmig",
+      "erbarmungslos",
+      "streitlustig",
+      "nicht zufrieden",
+      "bösartig",
+      "korrupt",
+      "zwielichtig",
       "verrückt",
       "zerstörerisch",
       "verflucht",
