@@ -1489,11 +1489,11 @@
   "fightPet": {
     "intro_male": [
       "stolpern Sie Nase an Nase mit einem {{feralPet}} !",
-      "treffen Sie auf eine {{feralPet}}.",
+      "treffen Sie auf einen {{feralPet}}.",
       "treffen Sie auf einen {{feralPet}} , der Sie anscheinend nicht passieren lassen will.",
       "stoßen Sie plötzlich ein erschrockenes Quietschen aus: Ein {{feralPet}} steht direkt vor Ihnen!",
       "Sie beim Anblick eines {{feralPet}}verboten bleiben.",
-      "sehen Sie am Horizont eine Staubwolke, die sich gefährlich nähert... Es ist eine {{feralPet}} !",
+      "sehen Sie am Horizont eine Staubwolke, die sich gefährlich nähert... Es ist ein {{feralPet}}!",
       "bemerken Sie einen geheimnisvollen Mechanismus. Neugierig geworden, beschließen Sie, ihn zu aktivieren. Es dauert nicht lange, bis Sie Ihre Tat bereuen, denn wie aus dem Nichts taucht ein {{feralPet}} auf!",
       "hören Sie ein dumpfes Geräusch hinter sich. Sie drehen sich um und entdecken einen {{feralPet}} , der Sie eindringlich anstarrt."
     ],

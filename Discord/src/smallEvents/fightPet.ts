@@ -15,6 +15,7 @@ import {
 import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { Language } from "../../../Lib/src/Language";
+import { DisplayUtils } from "../utils/DisplayUtils";
 import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 
 function getFightPetReactions(baseReactions: ReactionCollectorFightPetReaction[], lng: Language, choicesMasked: boolean | undefined): CrowniclesButtonReaction[] {
@@ -34,9 +35,14 @@ export async function fightPetCollector(context: PacketContext, packet: Reaction
 	const data = packet.data.data;
 	const lng = interaction!.userLanguage;
 
-	const formatBaseOptions = {
+	const sex = data.isFemale ? StringConstants.SEX.FEMALE : StringConstants.SEX.MALE;
+	const sexOptions = {
 		lng,
-		context: data.isFemale ? StringConstants.SEX.FEMALE.long : StringConstants.SEX.MALE.long
+		context: sex.long
+	};
+	const nameGenderOptions = {
+		lng,
+		context: DisplayUtils.getPetNameGender(lng, data.petId, sex.short).long
 	};
 
 	const reactions = getFightPetReactions(
@@ -53,12 +59,12 @@ export async function fightPetCollector(context: PacketContext, packet: Reaction
 		"fightPet",
 		`${getRandomSmallEventIntro(lng)}${
 			StringUtils.getRandomTranslation("smallEvents:fightPet.intro", lng, {
-				...formatBaseOptions,
+				...nameGenderOptions,
 				feralPet: i18n.t("smallEvents:fightPet.customPetDisplay", {
-					...formatBaseOptions,
+					...sexOptions,
 					petId: data.petId,
-					petName: i18n.t(`models:pets.${data.petId}`, formatBaseOptions),
-					adjective: StringUtils.getRandomTranslation("smallEvents:fightPet.adjectives", lng, formatBaseOptions)
+					petName: i18n.t(`models:pets.${data.petId}`, sexOptions),
+					adjective: StringUtils.getRandomTranslation("smallEvents:fightPet.adjectives", lng, nameGenderOptions)
 				})
 			})} ${StringUtils.getRandomTranslation("smallEvents:fightPet.situation", lng)}`,
 		interaction.user,
