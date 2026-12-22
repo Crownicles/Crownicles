@@ -2,8 +2,10 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
 import i18n from "../../../translations/i18n";
 import {
 	SmallEventSpaceInitialPacket, SmallEventSpaceResultPacket
@@ -11,7 +13,7 @@ import {
 
 export default class SpaceSmallEventHandler {
 	@packetHandler(SmallEventSpaceInitialPacket)
-	async smallEventSpaceInitial(context: PacketContext, _packet: SmallEventSpaceInitialPacket): Promise<void> {
+	async smallEventSpaceInitial(context: PacketContext, packet: SmallEventSpaceInitialPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		const lng = interaction!.userLanguage;
 		await interaction?.editReply({
@@ -20,12 +22,12 @@ export default class SpaceSmallEventHandler {
 					"space",
 					i18n.t("smallEvents:space.before_search_format", {
 						lng,
-						seIntro: getRandomSmallEventIntro(lng),
-						intro: StringUtils.getRandomTranslation("smallEvents:space.intro", lng, {
+						seIntro: getRandomSmallEventIntro(lng, packet.sceneries),
+						intro: getRandomSmallEventText("smallEvents:space.intro", lng, packet.sceneries, {
 							name: StringUtils.getRandomTranslation("smallEvents:space.names", lng)
 						}),
-						searchAction: StringUtils.getRandomTranslation("smallEvents:space.searchAction", lng),
-						search: StringUtils.getRandomTranslation("smallEvents:space.search", lng)
+						searchAction: getRandomSmallEventText("smallEvents:space.searchAction", lng, packet.sceneries),
+						search: getRandomSmallEventText("smallEvents:space.search", lng, packet.sceneries)
 					}),
 					interaction.user,
 					lng

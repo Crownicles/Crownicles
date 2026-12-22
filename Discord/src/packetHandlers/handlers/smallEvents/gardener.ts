@@ -4,7 +4,9 @@ import { DiscordCache } from "../../../bot/DiscordCache";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
 import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import {
 	GardenerConsolation, getGardenerStoryVariant, SmallEventGardenerPacket
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventGardenerPacket";
@@ -55,9 +57,10 @@ function buildGardenerRewardText(packet: SmallEventGardenerPacket, lng: Language
 			});
 		case GARDENER_INTERACTIONS.ADVICE:
 			return StringUtils.joinParagraphs([
-				StringUtils.getRandomTranslation(
+				getRandomSmallEventText(
 					`smallEvents:gardener.rewards.advice.${packet.conditionKey}`,
 					lng,
+					packet.sceneries,
 					buildAdviceReplacements(packet)
 				),
 				packet.consolation && buildConsolationText(packet.consolation, lng)
@@ -91,7 +94,7 @@ export default class GardenerSmallEventHandler {
 		const storyVariant = getGardenerStoryVariant(packet.isFirstEncounter);
 		const story = isFromCollector
 			? ""
-			: getRandomSmallEventIntro(lng) + StringUtils.getRandomTranslation(`smallEvents:gardener.stories.${storyVariant}`, lng);
+			: getRandomSmallEventIntro(lng, packet.sceneries) + getRandomSmallEventText(`smallEvents:gardener.stories.${storyVariant}`, lng, packet.sceneries);
 
 		const rewardText = buildGardenerRewardText(packet, lng);
 

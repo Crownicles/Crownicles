@@ -2,8 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import { SmallEventFindMissionPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventFindMissionPacket";
 import { MissionUtils } from "../../../utils/MissionUtils";
 
@@ -17,9 +18,9 @@ export default class FindMissionSmallEventHandler {
 				new CrowniclesSmallEventEmbed(
 					"findMission",
 					`${
-						getRandomSmallEventIntro(lng)
+						getRandomSmallEventIntro(lng, packet.sceneries)
 					}${
-						StringUtils.getRandomTranslation("smallEvents:findMission.intrigue", lng)
+						getRandomSmallEventText("smallEvents:findMission.intrigue", lng, packet.sceneries)
 					}\n\n**${
 						MissionUtils.formatBaseMission(packet.mission, lng)
 					}**`,

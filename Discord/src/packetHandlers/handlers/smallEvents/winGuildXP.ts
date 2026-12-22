@@ -2,9 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
 import i18n from "../../../translations/i18n";
 import { SmallEventWinGuildXPPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventWinGuildXPPacket";
+import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
 
 export default class WinGuildXPSmallEventHandler {
 	@packetHandler(SmallEventWinGuildXPPacket)
@@ -15,7 +15,7 @@ export default class WinGuildXPSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"winGuildXP",
-					`${StringUtils.getRandomTranslation("smallEvents:winGuildXP.stories", lng, { guild: packet.guildName })}${i18n.t("smallEvents:winGuildXP.end", {
+					`${getRandomSmallEventText("smallEvents:winGuildXP.stories", lng, packet.sceneries, { guild: packet.guildName })}${i18n.t("smallEvents:winGuildXP.end", {
 						lng,
 						xp: packet.amount
 					})}`,

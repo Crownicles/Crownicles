@@ -3,13 +3,13 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
 import {
 	InteractOtherPlayerInteraction, SmallEventInteractOtherPlayersAcceptToGivePoorPacket, SmallEventInteractOtherPlayersPacket, SmallEventInteractOtherPlayersRefuseToGivePoorPacket
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventInteractOtherPlayers";
 import {
 	handleEffectInteraction, handleNoPlayerInteraction, handleOtherInteractions, interactOtherPlayerGetPlayerDisplay
 } from "../../../smallEvents/interactOtherPlayers";
+import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
 
 export default class InteractOtherPlayersSmallEventHandler {
 	@packetHandler(SmallEventInteractOtherPlayersPacket)
@@ -21,7 +21,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 		const lng = interaction.userLanguage;
 
 		if (!packet.keycloakId) {
-			await handleNoPlayerInteraction(interaction, lng);
+			await handleNoPlayerInteraction(interaction, packet, lng);
 			return;
 		}
 
@@ -41,7 +41,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 
 
 	@packetHandler(SmallEventInteractOtherPlayersAcceptToGivePoorPacket)
-	async smallEventInteractOtherPlayersAcceptToGivePoor(context: PacketContext, _packet: SmallEventInteractOtherPlayersAcceptToGivePoorPacket): Promise<void> {
+	async smallEventInteractOtherPlayersAcceptToGivePoor(context: PacketContext, packet: SmallEventInteractOtherPlayersAcceptToGivePoorPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		if (!interaction) {
 			return;
@@ -51,7 +51,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"interactOtherPlayers",
-					StringUtils.getRandomTranslation("smallEvents:interactOtherPlayers.poor_give_money", lng),
+					getRandomSmallEventText("smallEvents:interactOtherPlayers.poor_give_money", lng, packet.sceneries),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)
@@ -61,7 +61,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 
 
 	@packetHandler(SmallEventInteractOtherPlayersRefuseToGivePoorPacket)
-	async smallEventInteractOtherPlayersRefuseToGivePoor(context: PacketContext, _packet: SmallEventInteractOtherPlayersRefuseToGivePoorPacket): Promise<void> {
+	async smallEventInteractOtherPlayersRefuseToGivePoor(context: PacketContext, packet: SmallEventInteractOtherPlayersRefuseToGivePoorPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		if (!interaction) {
 			return;
@@ -71,7 +71,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"interactOtherPlayers",
-					StringUtils.getRandomTranslation("smallEvents:interactOtherPlayers.poor_dont_give_money", lng),
+					getRandomSmallEventText("smallEvents:interactOtherPlayers.poor_dont_give_money", lng, packet.sceneries),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)

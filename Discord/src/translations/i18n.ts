@@ -153,6 +153,26 @@ export class I18nCrownicles {
 	}
 
 	/**
+	 * Translate a key holding either a single text or a list of texts, and return them all.
+	 * @param key
+	 * @param options
+	 */
+	static tTexts(key: string, options: I18nCrowniclesReturnObjectsOptions): string[] {
+		return Array.isArray(getReturnObjectsTranslation(key, options))
+			? I18nCrownicles.tArray(key, options)
+			: [I18nCrownicles.t(key, options)];
+	}
+
+	/**
+	 * Whether a translation exists for the given key.
+	 * @param key
+	 * @param lng
+	 */
+	static exists(key: string, lng: Language): boolean {
+		return i18next.exists(key, { lng });
+	}
+
+	/**
 	 * Translate the given key with returnObjects=true and return a string record.
 	 * @param key
 	 * @param options

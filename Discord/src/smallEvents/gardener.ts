@@ -2,8 +2,10 @@ import { PacketContext } from "../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../bot/DiscordCache";
 import { DiscordCollectorUtils } from "../utils/DiscordCollectorUtils";
 import { CrowniclesSmallEventEmbed } from "../messages/CrowniclesSmallEventEmbed";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../utils/SmallEventUtils";
 import { StringUtils } from "../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../utils/SmallEventUtils";
 import { getGardenerStoryVariant } from "../../../Lib/src/packets/smallEvents/SmallEventGardenerPacket";
 import {
 	ReactionCollectorGardenerPacket
@@ -18,8 +20,8 @@ export async function gardenerCollector(context: PacketContext, packet: Reaction
 
 	const embed = new CrowniclesSmallEventEmbed(
 		"gardener",
-		getRandomSmallEventIntro(lng)
-		+ StringUtils.getRandomTranslation(`smallEvents:gardener.stories.${storyVariant}`, lng)
+		getRandomSmallEventIntro(lng, packet.sceneries)
+		+ getRandomSmallEventText(`smallEvents:gardener.stories.${storyVariant}`, lng, packet.sceneries)
 		+ StringUtils.getRandomTranslation("smallEvents:gardener.rewards.seed.paid", lng, {
 			cost: data.cost
 		})

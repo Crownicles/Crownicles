@@ -2,8 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import i18n from "../../../translations/i18n";
 import { SmallEventWinPersonalXPPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventWinPersonalXPPacket";
 
@@ -16,7 +17,7 @@ export default class WinPersonalXPSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"winPersonalXP",
-					`${getRandomSmallEventIntro(lng)}${StringUtils.getRandomTranslation("smallEvents:winPersonalXP.stories", lng)}${i18n.t("smallEvents:winPersonalXP.end", {
+					`${getRandomSmallEventIntro(lng, packet.sceneries)}${getRandomSmallEventText("smallEvents:winPersonalXP.stories", lng, packet.sceneries)}${i18n.t("smallEvents:winPersonalXP.end", {
 						lng,
 						xp: packet.amount
 					})}`,

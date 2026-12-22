@@ -11,6 +11,7 @@ import i18n from "../translations/i18n";
 import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
+import { getRandomSmallEventText } from "../utils/SmallEventUtils";
 
 /**
  * Send the initial embed for this small event
@@ -26,7 +27,7 @@ export async function smallShopCollector(context: PacketContext, packet: Reactio
 
 	const embed = new CrowniclesSmallEventEmbed(
 		"shop",
-		StringUtils.getRandomTranslation("smallEvents:shop.intro", lng, {
+		getRandomSmallEventText("smallEvents:shop.intro", lng, packet.sceneries, {
 			context: gender.short,
 			name
 		})
