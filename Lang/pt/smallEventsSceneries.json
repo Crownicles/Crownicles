@@ -186,7 +186,7 @@
           "debruças-te sobre a água para ver um peixe, e a tua bolsa aproveita para ir ter com ele. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
         ],
         "settlement": [
-          "enquanto caminhas no meio de uma multidão, sentes uma mão a meter-se no teu bolso e a aliviar-te os bolsos. Não tens tempo para responder quando o teu Coletor desaparece. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+          "enquanto caminhas no meio de uma multidão, sentes uma mão a meter-se no teu bolso e a aliviar-te os bolsos. Não tens tempo para responder e o ladrão já desapareceu. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
         ]
       }
     }

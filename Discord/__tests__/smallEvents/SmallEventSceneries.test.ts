@@ -104,6 +104,19 @@ describe("getRandomSmallEventText", () => {
 		expect(drawn).toEqual(expected);
 	});
 
+	it("picks the variant of the context, or the text shared by all of them", () => {
+		const lng = LANGUAGE.FRENCH;
+		const nothing = getRandomSmallEventText("smallEvents:petFood.outcomes.nothing", lng, undefined, { context: "female" });
+		const failure = getRandomSmallEventText("smallEvents:petFood.outcomes.player_failed", lng, undefined, {
+			context: "female", time: "5 minutes"
+		});
+
+		expect(nothing).toBe(i18n.t("smallEvents:petFood.outcomes.nothing_female", { lng }));
+		expect(failure).toBe(i18n.t("smallEvents:petFood.outcomes.player_failed", {
+			lng, time: "5 minutes"
+		}));
+	});
+
 	it("reads a single text as a list of one", () => {
 		expect(getRandomSmallEventText("smallEvents:lottery.end", LANGUAGE.FRENCH, SCENERIES))
 			.toBe(i18n.t("smallEvents:lottery.end", { lng: LANGUAGE.FRENCH }));
