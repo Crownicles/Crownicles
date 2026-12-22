@@ -1,5 +1,8 @@
 import { PVEConstants } from "./PVEConstants";
 import {
+	asHours, hoursToMilliseconds
+} from "../utils/TimeUtils";
+import {
 	QuestStepId, QUEST_IDS
 } from "./QuestConstants";
 
@@ -44,6 +47,11 @@ export abstract class VeilTalismanConstants {
 	 * Share of the energy needed to fight the duel, the same as for a ranked fight, in percents
 	 */
 	static readonly DUEL_MINIMAL_ENERGY_PERCENT = Math.round(PVEConstants.MINIMAL_ENERGY_RATIO * 100);
+
+	/**
+	 * Time without meeting Brann after which he is guaranteed again to a player who has yet to win the duel
+	 */
+	static readonly DUEL_GUARANTEE_DELAY_MS = hoursToMilliseconds(asHours(24));
 
 	/**
 	 * Monster of the final duel, the old rival of Brann

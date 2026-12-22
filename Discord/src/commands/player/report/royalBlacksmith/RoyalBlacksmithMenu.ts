@@ -26,11 +26,12 @@ type RoyalUpgradeableItem = RoyalBlacksmithData["upgradeableItems"][number];
 function getDescriptionKey({
 	status, veilSetting
 }: RoyalBlacksmithData): string {
+	if (veilSetting && status !== "ready") {
+		return "commands:report.city.royalBlacksmith.descriptionVeilSettingOnly";
+	}
 	switch (status) {
 		case "not_worthy":
-			return veilSetting
-				? "commands:report.city.royalBlacksmith.descriptionVeilSettingOnly"
-				: "commands:report.city.royalBlacksmith.descriptionNotWorthy";
+			return "commands:report.city.royalBlacksmith.descriptionNotWorthy";
 		case "items_too_low":
 			return "commands:report.city.royalBlacksmith.descriptionItemsTooLow";
 		case "all_maxed":
