@@ -12,6 +12,11 @@ import { SmallEventConstants } from "../../../Lib/src/constants/SmallEventConsta
  */
 export class FightPetAction extends Data<string> {
 	/**
+	 * Karma won or lost by the player when the action succeeds, for the way they treat the pet
+	 */
+	public readonly successKarma?: number;
+
+	/**
 	 * Whether the action confronts the pet: a frightened player does not dare it
 	 */
 	public isAggressive(): boolean {

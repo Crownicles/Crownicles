@@ -7,6 +7,7 @@ import {
 	SexTypeShort, StringConstants
 } from "../../../../../Lib/src/constants/StringConstants";
 import { PetUtils } from "../../../utils/PetUtils";
+import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
 import { SmallEventBadPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventBadPetPacket";
 import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
 
@@ -38,7 +39,7 @@ export default class BadPetSmallEventHandler {
 
 		const embed = new CrowniclesSmallEventEmbed(
 			"badPet",
-			description,
+			withKarmaTrend(description, packet.karma, lng),
 			MessagesUtils.getClickUser(context) ?? interaction.user,
 			lng
 		);

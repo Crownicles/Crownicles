@@ -26,6 +26,7 @@ import {
 	SmallEventAltarNoContributionPacket
 } from "../../../Lib/src/packets/smallEvents/SmallEventAltarPacket";
 import { Language } from "../../../Lib/src/Language";
+import { withKarmaTrend } from "../utils/KarmaDisplayUtils";
 
 export async function altarCollector(context: PacketContext, packet: ReactionCollectorAltarPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction)!;
@@ -143,7 +144,7 @@ function buildAltarBonusText(packet: SmallEventAltarContributedPacket, lng: Lang
 	if (packet.badgeAwarded) {
 		bonusText += `\n\n${i18n.t("smallEvents:altar.badgeAwarded", { lng })}`;
 	}
-	return bonusText;
+	return withKarmaTrend(bonusText, packet.karma, lng);
 }
 
 export async function altarFirstEncounter(packet: SmallEventAltarFirstEncounterPacket, context: PacketContext): Promise<void> {

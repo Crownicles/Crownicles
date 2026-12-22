@@ -274,6 +274,11 @@
           "Vous dépassez {{playerDisplay}}, appuyé contre un muret, le teint verdâtre. Il n'a même plus la force de vous saluer."
         ]
       }
+    },
+    "good_karma": {
+      "plains": [
+        "Une fermière interrompt son travail pour offrir une pomme à {{playerDisplay}}. Elle vous explique qu'il ne passe jamais sans donner un coup de main."
+      ]
     }
   },
   "leagueReward": {
@@ -1799,6 +1804,28 @@
           "Théobald taille les rosiers d'une maison qui n'est visiblement pas la sienne. Le vieux jardinier vous explique qu'il n'a pas pu s'en empêcher. "
         ]
       }
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "vous passez devant une auberge. Une enfant vous reconnaît et court prévenir tout le monde. On vous installe à la meilleure table, on vous sert à boire, et personne ne veut de votre argent."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "des bûcherons lèvent la main et vous appellent par votre nom. Ils se serrent pour vous faire une place près de leur feu, le temps d'une pause."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "deux lavandières vous suivent du regard. Vous saisissez quelques mots : on leur a raconté un service que vous avez rendu, et elles vous adressent un signe de tête."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "une mère rappelle ses enfants en vous voyant arriver. Elle referme la barrière et attend que vous soyez loin pour les laisser ressortir."
+      ]
     }
   }
 }

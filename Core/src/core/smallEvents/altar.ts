@@ -44,6 +44,8 @@ import {
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 
 type AltarMissionId = "contributeToBlessing";
 
@@ -246,7 +248,7 @@ async function runAltarEndCallbackUnderLock(
 	} = await calculateBonusRewards(chosenAmount, player);
 	const badgeAwarded = await checkAndAwardOraclePatronBadge(player, chosenAmount);
 
-	response.push(makePacket(SmallEventAltarContributedPacket, {
+	const packet = makePacket(SmallEventAltarContributedPacket, {
 		amount: chosenAmount,
 		blessingTriggered,
 		blessingType: blessingTriggered ? blessingManager.getActiveBlessingType() : 0,
@@ -255,7 +257,12 @@ async function runAltarEndCallbackUnderLock(
 		bonusGems,
 		bonusItemGiven,
 		badgeAwarded
-	}));
+	});
+	await applySmallEventKarmaUnderLock(player, response, packet, {
+		amount: KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION,
+		reason: NumberChangeReason.ALTAR_SMALL_EVENT
+	});
+	response.push(packet);
 
 	BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.ALTAR_SMALL_EVENT);
 

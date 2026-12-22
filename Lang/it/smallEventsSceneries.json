@@ -274,6 +274,11 @@
           "{{playerDisplay}} fruga sul bordo del sentiero in cerca di bacche. È così magro che i vestiti gli ballano addosso."
         ]
       }
+    },
+    "good_karma": {
+      "plains": [
+        "Una contadina interrompe il lavoro per offrire una mela a {{playerDisplay}}. Vi spiega che non passa mai senza dare una mano."
+      ]
     }
   },
   "leagueReward": {
@@ -1799,6 +1804,28 @@
           "Théobald pota le rose di una casa che chiaramente non è la sua. Il vecchio giardiniere vi spiega che non ha saputo trattenersi. "
         ]
       }
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "passate davanti a una locanda. Una bambina vi riconosce e corre ad avvisare tutti. Vi fanno sedere al tavolo migliore, vi servono da bere e nessuno vuole il vostro denaro."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "alcuni boscaioli alzano la mano e vi chiamano per nome. Si stringono per farvi posto accanto al fuoco, il tempo di una pausa."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "due lavandaie vi seguono con lo sguardo. Cogliete qualche parola: hanno saputo di un favore che avete fatto, e vi rivolgono un cenno del capo."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "una madre richiama i figli vedendovi arrivare. Chiude il cancello e aspetta che siate lontani prima di lasciarli uscire di nuovo."
+      ]
     }
   }
 }

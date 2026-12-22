@@ -30,6 +30,7 @@ import "../../src/packetHandlers/handlers/smallEvents/leagueReward";
 import "../../src/packetHandlers/handlers/smallEvents/limoges";
 import "../../src/packetHandlers/handlers/smallEvents/pet";
 import "../../src/packetHandlers/handlers/smallEvents/petFood";
+import "../../src/packetHandlers/handlers/smallEvents/reputation";
 import "../../src/packetHandlers/handlers/smallEvents/smallBad";
 import "../../src/packetHandlers/handlers/smallEvents/space";
 import "../../src/packetHandlers/handlers/smallEvents/staffMember";
@@ -39,6 +40,7 @@ import "../../src/packetHandlers/handlers/smallEvents/winPersonalXP";
 import { readFileSync } from "fs";
 import { resolve } from "path";
 import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
+import { KARMA_TIERS } from "../../../Lib/src/constants/KarmaConstants";
 import { PetConstants } from "../../../Lib/src/constants/PetConstants";
 import {
 	GARDENER_INTERACTIONS, SEED_CONDITION_FAILURE
@@ -82,6 +84,7 @@ import { SmallEventLeagueRewardPacket } from "../../../Lib/src/packets/smallEven
 import { SmallEventLimogesPacket } from "../../../Lib/src/packets/smallEvents/SmallEventLimogesPacket";
 import { SmallEventPetFoodPacket } from "../../../Lib/src/packets/smallEvents/SmallEventPetFoodPacket";
 import { SmallEventPetPacket } from "../../../Lib/src/packets/smallEvents/SmallEventPetPacket";
+import { SmallEventReputationPacket } from "../../../Lib/src/packets/smallEvents/SmallEventReputationPacket";
 import {
 	SmallEventBadIssue, SmallEventSmallBadPacket
 } from "../../../Lib/src/packets/smallEvents/SmallEventSmallBadPacket";
@@ -135,10 +138,10 @@ function variantsOf(prefix: string): string[] {
 			.replace(/_(?:m|f|male|female)$/u, "")))];
 }
 
-function interaction(effectId: string): SmallEventInteractOtherPlayersPacket {
+function interaction(playerInteraction: InteractOtherPlayerInteraction, effectId: string = Effect.NO_EFFECT.id): SmallEventInteractOtherPlayersPacket {
 	return makePacket(SmallEventInteractOtherPlayersPacket, {
 		keycloakId: "Other-keycloak-id",
-		playerInteraction: InteractOtherPlayerInteraction.EFFECT,
+		playerInteraction,
 		data: {
 			level: 10, classId: 1, weaponId: 1, armorId: 1, potionId: 1, objectId: 1, effectId
 		}
@@ -171,7 +174,9 @@ const SMALL_EVENTS: (() => CrowniclesPacket)[] = [
 		questionId: "journeyInvitation", shouldHaveAccepted: true, isSuccess: false
 	}),
 	(): CrowniclesPacket => makePacket(SmallEventInteractOtherPlayersPacket, {}),
-	...variantsOf("interactOtherPlayers.effect").map(effectId => (): CrowniclesPacket => interaction(effectId)),
+	...variantsOf("interactOtherPlayers.effect").map(effectId => (): CrowniclesPacket => interaction(InteractOtherPlayerInteraction.EFFECT, effectId)),
+	(): CrowniclesPacket => interaction(InteractOtherPlayerInteraction.GOOD_KARMA),
+	...Object.values(KARMA_TIERS).map(tier => (): CrowniclesPacket => makePacket(SmallEventReputationPacket, { tier })),
 	(): CrowniclesPacket => makePacket(SmallEventLeagueRewardPacket, {
 		rewardToday: false, leagueId: 1, money: 100, xp: 100, nextRewardDate: Date.now(), enoughFights: true
 	}),

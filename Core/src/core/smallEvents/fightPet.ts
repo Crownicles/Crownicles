@@ -22,6 +22,7 @@ import {
 import { SmallEventFightPetPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventFightPetPacket";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
 
 /**
  * Draw the actions offered to the player against the pet, only careful ones when the player is frightened
@@ -88,11 +89,18 @@ export const smallEventFuncs: SmallEventFuncs = {
 					amount: outcomeIsSuccess ? 1 : 0, reason: NumberChangeReason.FIGHT_PET_SMALL_EVENT, response
 				});
 				await lockedPlayer.save();
-				response.push(makePacket(SmallEventFightPetPacket, {
+				const packet = makePacket(SmallEventFightPetPacket, {
 					isSuccess: outcomeIsSuccess,
 					fightPetActionId: selectedFightPetAction.id,
 					isFemale
-				}));
+				});
+				if (outcomeIsSuccess && selectedFightPetAction.successKarma) {
+					await applySmallEventKarmaUnderLock(lockedPlayer, response, packet, {
+						amount: selectedFightPetAction.successKarma,
+						reason: NumberChangeReason.FIGHT_PET_SMALL_EVENT
+					});
+				}
+				response.push(packet);
 			});
 		};
 

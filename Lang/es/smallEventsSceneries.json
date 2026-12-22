@@ -274,6 +274,11 @@
           "{{playerDisplay}} rebusca bayas al borde del camino. Está tan flaco que la ropa le baila alrededor del cuerpo."
         ]
       }
+    },
+    "good_karma": {
+      "plains": [
+        "Una granjera interrumpe su trabajo para ofrecerle una manzana a {{playerDisplay}}. Te explica que nunca pasa sin echar una mano."
+      ]
     }
   },
   "leagueReward": {
@@ -1799,6 +1804,28 @@
           "Théobald poda los rosales de una casa que claramente no es la suya. El viejo jardinero te explica que no ha podido evitarlo. "
         ]
       }
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "pasas por delante de una posada. Una niña te reconoce y corre a avisar a todo el mundo. Te sientan a la mejor mesa, te sirven de beber y nadie quiere tu dinero."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "unos leñadores levantan la mano y te llaman por tu nombre. Se aprietan para hacerte sitio junto a su fuego mientras descansas."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "dos lavanderas te siguen con la mirada. Captas algunas palabras: les han contado un favor que hiciste, y te saludan con la cabeza."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "una madre llama a sus hijos al verte llegar. Cierra la valla y espera a que estés lejos para dejarlos salir de nuevo."
+      ]
     }
   }
 }

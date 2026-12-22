@@ -274,6 +274,11 @@
           "{{playerDisplay}} sucht am Wegesrand nach Beeren. Er ist so mager, dass ihm die Kleider um den Leib schlottern."
         ]
       }
+    },
+    "good_karma": {
+      "plains": [
+        "Eine Bäuerin unterbricht ihre Arbeit, um {{playerDisplay}} einen Apfel zu schenken. Sie erklärt Ihnen, dass er nie vorbeikommt, ohne mit anzupacken."
+      ]
     }
   },
   "leagueReward": {
@@ -1799,6 +1804,28 @@
           "schneidet Theobald die Rosen an einem Haus, das ganz offensichtlich nicht seines ist. Der alte Gärtner erklärt Ihnen, dass er einfach nicht anders konnte. "
         ]
       }
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "kommen Sie an einem Gasthaus vorbei. Ein Kind erkennt Sie und läuft los, um allen Bescheid zu geben. Man setzt Sie an den besten Tisch, schenkt Ihnen ein, und niemand will Ihr Geld."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "heben einige Holzfäller die Hand und rufen Sie beim Namen. Sie rücken zusammen, um Ihnen für eine Pause Platz an ihrem Feuer zu machen."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "folgen Ihnen zwei Wäscherinnen mit dem Blick. Sie schnappen ein paar Worte auf: Man hat ihnen von einem Gefallen erzählt, den Sie jemandem getan haben, und sie nicken Ihnen zu."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "ruft eine Mutter ihre Kinder zurück, als sie Sie kommen sieht. Sie schließt das Gatter und wartet, bis Sie weit weg sind, bevor sie sie wieder hinauslässt."
+      ]
     }
   }
 }

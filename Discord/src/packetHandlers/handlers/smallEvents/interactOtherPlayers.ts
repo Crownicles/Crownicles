@@ -3,6 +3,7 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
+import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
 import {
 	InteractOtherPlayerInteraction, SmallEventInteractOtherPlayersAcceptToGivePoorPacket, SmallEventInteractOtherPlayersPacket, SmallEventInteractOtherPlayersRefuseToGivePoorPacket
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventInteractOtherPlayers";
@@ -51,7 +52,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"interactOtherPlayers",
-					getRandomSmallEventText("smallEvents:interactOtherPlayers.poor_give_money", lng, packet.sceneries),
+					withKarmaTrend(getRandomSmallEventText("smallEvents:interactOtherPlayers.poor_give_money", lng, packet.sceneries), packet.karma, lng),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)
