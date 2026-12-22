@@ -51,7 +51,8 @@ export type PlayerUtilityOutcome =
 		type: "respawn"; respawn: RespawnResult;
 	}
 	| {
-		type: "respawnWait"; fullRecoveryAt: number;
+		type: "respawnWait";
+		fullRecoveryAt: number;
 
 		/** The terms changed since they were shown: nothing happened. */
 		quoteChanged?: boolean;

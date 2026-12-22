@@ -44,7 +44,9 @@ export type RecipeIngredients = {
 	}[];
 };
 export type RecipeDisplayInfo = {
-	recipeId: string; level: number; recipeType: RecipeType;
+	recipeId: string;
+	level: number;
+	recipeType: RecipeType;
 
 	/** The recipe came with a first dose of its remedy. */
 	firstDose?: boolean;

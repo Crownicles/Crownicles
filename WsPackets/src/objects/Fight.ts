@@ -123,7 +123,14 @@ export type FightStatus = {
 	fightId: string; numberOfTurn: number; maxNumberOfTurn: number; activeFighter: FightFighter; defendingFighter: FightFighter;
 };
 export type FightEffect = {
-	newAlteration?: string; damages?: number; reflectedDamages?: number; attack?: number; defense?: number; speed?: number; breath?: number; energy?: number;
+	newAlteration?: string;
+	damages?: number;
+	reflectedDamages?: number;
+	attack?: number;
+	defense?: number;
+	speed?: number;
+	breath?: number;
+	energy?: number;
 
 	/** Number of allies a monster summoned to attack. */
 	summoning?: number;

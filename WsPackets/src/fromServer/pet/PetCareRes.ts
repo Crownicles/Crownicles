@@ -11,7 +11,8 @@ export type PetFeedOutcome =
 
 	// The hungry character ate the ration meant for the pet, which was not fed
 	| {
-		success: true; rationEaten: {
+		success: true;
+		rationEaten: {
 			food: PetFood; outcome: PetRationOutcome; pet: OwnedPet; affectionId?: string;
 		};
 	}
