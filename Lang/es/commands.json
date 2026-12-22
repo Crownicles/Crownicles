@@ -1226,7 +1226,7 @@
         "serviceDescription": "Consultar los récords contra los jefes de las islas.",
         "visit": "Consultar los archivos",
         "title": "{{pseudo}}, archivos de las islas",
-        "introduction": "{emote:city.services.bossArchivist} En las estanterías más altas se guardan los informes de las batallas libradas contra los soberanos de las islas. El archivero puede buscar tus mayores hazañas o comparar a los campeones de cada clase del último nivel.",
+        "introduction": "{emote:city.services.bossArchivist} En las estanterías más altas se guardan los informes de las batallas libradas contra los jefes de las islas. El archivero puede buscar tus mayores hazañas o comparar a los campeones de cada clase del último nivel.",
         "examine": "Consultar",
         "backToBosses": "Volver a las criaturas",
         "personal": {

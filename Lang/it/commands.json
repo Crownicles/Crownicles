@@ -1226,7 +1226,7 @@
         "serviceDescription": "Consultare i record contro i boss delle isole.",
         "visit": "Consulta l'archivio",
         "title": "{{pseudo}}, archivi delle isole",
-        "introduction": "{emote:city.services.bossArchivist} Sugli scaffali più alti sono conservati i resoconti delle battaglie combattute contro i sovrani delle isole. L'archivista può rintracciare le tue imprese più grandi o mettere a confronto i campioni di ogni classe dell'ultimo livello.",
+        "introduction": "{emote:city.services.bossArchivist} Sugli scaffali più alti sono conservati i resoconti delle battaglie combattute contro i boss delle isole. L'archivista può rintracciare le tue imprese più grandi o mettere a confronto i campioni di ogni classe dell'ultimo livello.",
         "examine": "Consultare",
         "backToBosses": "Torna alle creature",
         "personal": {

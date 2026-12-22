@@ -1226,7 +1226,7 @@
         "serviceDescription": "View island boss fight records.",
         "visit": "View the archives",
         "title": "{{pseudo}}, island archives",
-        "introduction": "{emote:city.services.bossArchivist} Tall bookshelves hold records of the battles fought against the rulers of the islands. The archivist can look up your greatest feats or compare the champions of each class at the highest tier.",
+        "introduction": "{emote:city.services.bossArchivist} Tall bookshelves hold records of the battles fought against the island bosses. The archivist can look up your greatest feats or compare the champions of each class at the highest tier.",
         "examine": "View",
         "backToBosses": "Back to the Creatures",
         "personal": {

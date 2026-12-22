@@ -1226,7 +1226,7 @@
         "serviceDescription": "Rekorde der Kämpfe gegen Inselbosse ansehen.",
         "visit": "Archiv einsehen",
         "title": "{{pseudo}}, Inselarchiv",
-        "introduction": "{emote:city.services.bossArchivist} In hohen Regalen befinden sich die Berichte über die Kämpfe gegen die Herrscher der Inseln. Der Archivar kann eure größten Heldentaten nachschlagen oder die Champions jeder Klasse der letzten Stufe miteinander vergleichen.",
+        "introduction": "{emote:city.services.bossArchivist} In hohen Regalen befinden sich die Berichte über die Kämpfe gegen die Inselbosse. Der Archivar kann eure größten Heldentaten nachschlagen oder die Champions jeder Klasse der letzten Stufe miteinander vergleichen.",
         "examine": "Einsehen",
         "backToBosses": "Zurück zu den Kreaturen",
         "personal": {
