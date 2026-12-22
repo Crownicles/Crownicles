@@ -61,9 +61,9 @@ export default class SpaceSmallEventHandler {
 						oldMessage: oldMessage.split(" ")
 							.slice(1)
 							.join(" "),
-						actionIntro: StringUtils.getRandomTranslation("smallEvents:space.actionIntro", lng),
-						action: StringUtils.getRandomTranslation("smallEvents:space.action", lng),
-						specific: StringUtils.getRandomTranslation(`smallEvents:space.specific.${packet.chosenEvent}`, lng, {
+						actionIntro: getRandomSmallEventText("smallEvents:space.actionIntro", lng, packet.sceneries),
+						action: getRandomSmallEventText("smallEvents:space.action", lng, packet.sceneries),
+						specific: getRandomSmallEventText(`smallEvents:space.specific.${packet.chosenEvent}`, lng, packet.sceneries, {
 							mainValue: packet.chosenEvent === "moonPhase"
 								? i18n.tArray("smallEvents:space.moonPhases", {
 									lng
@@ -78,7 +78,7 @@ export default class SpaceSmallEventHandler {
 							randomObjectDistance: packet.values.randomObjectDistance,
 							randomObjectDiameter: packet.values.randomObjectDiameter
 						}),
-						outro: StringUtils.getRandomTranslation("smallEvents:space.outro", lng)
+						outro: getRandomSmallEventText("smallEvents:space.outro", lng, packet.sceneries)
 					}),
 					interaction.user,
 					lng
