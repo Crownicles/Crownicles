@@ -135,7 +135,8 @@ describe("duel of the veil talisman", () => {
 				},
 				backgroundEffects: []
 			},
-			rivalIntroduced: false
+			rivalIntroduced: false,
+			alreadyWounded: false
 		});
 		expect(isBlocked(player)).toBe(true);
 	});
@@ -143,6 +144,18 @@ describe("duel of the veil talisman", () => {
 	it("tells when the rival was already introduced", async () => {
 		const run = await offer(true);
 		expect(run.collector?.creationPacket.data.data).toMatchObject({ rivalIntroduced: true });
+	});
+
+	it.each([
+		[Effect.HURT, true],
+		[Effect.INJURED, true],
+		[Effect.INFECTED_WOUND, true],
+		[Effect.SICK, false],
+		[Effect.TIRED, false]
+	])("tells whether the player is already wounded: $id", async (affection, alreadyWounded) => {
+		afflict(player, affection);
+		const run = await offer();
+		expect(run.collector?.creationPacket.data.data).toMatchObject({ alreadyWounded });
 	});
 
 	it("does nothing when the player refuses or does not answer", async () => {

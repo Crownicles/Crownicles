@@ -2952,18 +2952,25 @@
         "Sitting on his folded coat, Sorren is finishing an apple. When he sees you, he throws away the core and draws his sword: he will cut your arm, then the duel can begin. According to him, only bad fighters complain about a wound. Brann, who is holding the veil, gives you a nod.",
         "Brann and Sorren are sitting on opposite sides of the path, pretending not to see each other. When he notices you, Sorren stands up and draws his sword: the duel will begin once he has cut your arm. According to him, a cut never made anyone lose. Brann holds up the veil: it is yours if you beat his rival."
       ],
+      "wounded": {
+        "introduction": "Brann fastens the chain of crystals, and the veil is ready at last. A man is watching you with his arms crossed: it is Sorren. Brann will give you the veil if you beat him. Sorren maintains that a wound has never kept a good fighter from winning. He meant to cut your arm to prove it, but the wound you already have will do. Brann would rather treat you first, but he leaves the choice to you.",
+        "rematch": [
+          "Brann is waiting for you by the side of the path, the veil folded under his arm. Next to him, Sorren examines your wound with a satisfied look. He will not even need to cut your arm: the duel can begin right away. Brann does not take his eyes off him.",
+          "Sitting on his folded coat, Sorren is finishing an apple. He points at your wound with the core: it saves him some work, and the duel can begin. According to him, only bad fighters complain about such things. Brann, who is holding the veil, rolls his eyes."
+        ]
+      },
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, level **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} You have **{{energy, number}} / {{energyMax, number}}** energy left.\n\nDo you want to face him now?",
       "refused": [
         "You shake your head: not this time. Sorren picks up his coat and walks away whistling. Brann goes with you as far as the next bend without a word of reproach. He will bring him back when you are ready.",
         "You ask for a little time. Sorren shrugs, sheathes his sword and sets off again. Brann puts the veil away in his bag: he would rather see you wait than lose. He will bring his rival back another day.",
-        "You look at Sorren's sword, then at your arm, and you take a step back. Sorren sneers and walks away. Brann thinks you are right: he too should have refused on the day he lost his title. His offer still stands."
+        "You look at Sorren's sword, then at Brann, and you take a step back. Sorren sneers and walks away. Brann thinks you are right: he too should have refused on the day he lost his title. His offer still stands."
       ],
       "won": [
-        "Sorren's sword slips from his hand and falls at his feet. He looks at your bleeding arm, searches for an excuse and finds none: he was the one who said that a wound does not keep anyone from winning. He leaves without a word. Brann bursts out laughing, then fastens the veil around your shoulders. He no longer needs to turn around at every noise.\n\nYou receive the $t(models:talisman.veil)! When a player attacks you, your affliction no longer has any effect on the fight. The alterations you suffer during the fight still count."
+        "Sorren's sword slips from his hand and falls at his feet. He looks at your wound, searches for an excuse and finds none: he was the one who said that a wound does not keep anyone from winning. He leaves without a word. Brann bursts out laughing, then fastens the veil around your shoulders. He no longer needs to turn around at every noise.\n\nYou receive the $t(models:talisman.veil)! When a player attacks you, your affliction no longer has any effect on the fight. The alterations you suffer during the fight still count."
       ],
       "lost": [
         "You drop to one knee, and Sorren is already putting his weapon away. He leaves without looking back. Brann sits down beside you without saying anything: he knows this defeat well. He folds the veil, helps you up and promises you a rematch once you have regained your strength.",
-        "Your weapon flies far behind you, and Sorren stops there. He wipes his sword and sets off again. Brann goes to fetch it for you, then bandages your arm. He knows how you feel, and he promises you a rematch as soon as your arm is better.",
+        "Your weapon flies far behind you, and Sorren stops there. He wipes his sword and sets off again. Brann goes to fetch it for you, then treats your wound. He knows how you feel, and he promises you a rematch as soon as you feel better.",
         "You end up on your back, looking at the sky. Sorren walks away yawning. Brann lies down next to you, and you talk the fight over. According to him, you held out longer than he did back then. Next time may be the one: he promises you a rematch."
       ]
     },

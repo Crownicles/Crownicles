@@ -8,6 +8,7 @@ import { ReactionCollectorArenaVeteranDuel } from "../../../../Lib/src/packets/i
 import { ReactionCollectorAcceptReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { VeilTalismanConstants } from "../../../../Lib/src/constants/VeilTalismanConstants";
+import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { SmallEventExecutionContext } from "../../data/SmallEvent";
@@ -16,7 +17,7 @@ import {
 } from "../../data/Monster";
 import { ClassDataController } from "../../data/Class";
 import {
-	getEventFightFleeingAffection, resolveFighterAffection
+	getEventFightFleeingAffection, getFightAffection, resolveFighterAffection
 } from "../alterations/AffectionFight";
 import {
 	Player, Players
@@ -40,6 +41,15 @@ import { completeVeilStepUnderLock } from "./VeilTalismanSteps";
  */
 const DUEL_AFFECTION = Effect.INJURED;
 
+/**
+ * Affections the player already has a wound with: the rival has no need to give them one
+ */
+const WOUNDS: readonly Effect[] = [
+	Effect.HURT,
+	Effect.INJURED,
+	Effect.INFECTED_WOUND
+];
+
 type DuelObstacle = typeof ARENA_VETERAN_INTERACTIONS.DUEL_FEAR | typeof ARENA_VETERAN_INTERACTIONS.DUEL_EXHAUSTED;
 
 /**
@@ -50,6 +60,11 @@ export function getDuelObstacle(player: Player, playerActiveObjects: PlayerActiv
 		return ARENA_VETERAN_INTERACTIONS.DUEL_FEAR;
 	}
 	return player.hasEnoughEnergyToFight(playerActiveObjects) ? null : ARENA_VETERAN_INTERACTIONS.DUEL_EXHAUSTED;
+}
+
+function isWounded(player: Player): boolean {
+	const affection = getFightAffection(player, FightConstants.FIGHT_ROLES.ATTACKER);
+	return affection !== null && WOUNDS.includes(affection);
 }
 
 function pushOutcome(response: CrowniclesPacket[], outcome: ArenaVeteranDuelOutcome): void {
@@ -126,7 +141,8 @@ export function offerDuel(player: Player, {
 			max: player.getMaxCumulativeEnergy(playerActiveObjects)
 		},
 		affection: resolveFighterAffection(DUEL_AFFECTION, null),
-		rivalIntroduced
+		rivalIntroduced,
+		alreadyWounded: isWounded(player)
 	});
 
 	const unblock = (): void => BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.ARENA_VETERAN_SMALL_EVENT);

@@ -2952,18 +2952,25 @@
         "Seduto sul suo mantello piegato, Sorren finisce una mela. Quando vi vede, getta via il torsolo e sguaina la spada: vi farà un taglio sul braccio, poi il duello potrà cominciare. Secondo lui, solo i cattivi combattenti si lamentano di una ferita. Brann, che tiene il velo, vi fa un cenno con la testa.",
         "Brann e Sorren sono seduti ai due lati del sentiero e fanno finta di non vedersi. Quando vi scorge, Sorren si alza e sguaina la spada: il duello comincerà quando vi avrà fatto un taglio sul braccio. Secondo lui, un taglio non ha mai fatto perdere nessuno. Brann mostra il velo: è vostro se battete il suo rivale."
       ],
+      "wounded": {
+        "introduction": "Brann fissa la catena di cristalli, e il velo è finalmente pronto. Un uomo vi osserva a braccia conserte: è Sorren. Brann vi darà il velo se lo battete. Sorren sostiene che una ferita non ha mai impedito a un buon combattente di vincere. Contava di farvi un taglio sul braccio per dimostrarlo, ma la ferita che avete già gli basta. Brann preferirebbe curarvi prima, ma lascia decidere a voi.",
+        "rematch": [
+          "Brann vi aspetta sul bordo del sentiero, con il velo piegato sotto il braccio. Accanto a lui, Sorren esamina la vostra ferita con aria soddisfatta. Non dovrà nemmeno farvi un taglio sul braccio: il duello può cominciare subito. Brann non lo perde di vista.",
+          "Seduto sul suo mantello piegato, Sorren finisce una mela. Indica la vostra ferita con il torsolo: gli risparmia del lavoro, e il duello può cominciare. Secondo lui, solo i cattivi combattenti se ne lamentano. Brann, che tiene il velo, alza gli occhi al cielo."
+        ]
+      },
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, livello **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Vi resta **{{energy, number}} / {{energyMax, number}}** di energia.\n\nVolete affrontarlo adesso?",
       "refused": [
         "Scuotete la testa: non sarà per questa volta. Sorren raccoglie il mantello e se ne va fischiettando. Brann vi accompagna fino alla prossima curva senza rimproverarvi nulla. Lo farà tornare quando sarete pronti.",
         "Chiedete un po' di tempo. Sorren alza le spalle, rinfodera la spada e riprende la strada. Brann ripone il velo nella borsa: preferisce vedervi aspettare che perdere. Farà tornare il suo rivale un altro giorno.",
-        "Guardate la spada di Sorren, poi il vostro braccio, e fate un passo indietro. Sorren sogghigna e se ne va. Brann vi dà ragione: anche lui avrebbe fatto meglio a rifiutare, il giorno in cui ha perso il titolo. La sua offerta è sempre valida."
+        "Guardate la spada di Sorren, poi Brann, e fate un passo indietro. Sorren sogghigna e se ne va. Brann vi dà ragione: anche lui avrebbe fatto meglio a rifiutare, il giorno in cui ha perso il titolo. La sua offerta è sempre valida."
       ],
       "won": [
-        "La spada sfugge di mano a Sorren e gli cade ai piedi. Lui guarda il vostro braccio insanguinato, cerca una scusa e non la trova: era lui a dire che una ferita non impedisce di vincere. Se ne va senza una parola. Brann scoppia a ridere, poi vi fissa il velo sulle spalle. Lui non ha più bisogno di voltarsi a ogni rumore.\n\nRicevete il $t(models:talisman.veil)! Quando un giocatore vi attacca, la vostra afflizione non ha più effetto sul combattimento. Le alterazioni subite durante il combattimento, invece, contano ancora."
+        "La spada sfugge di mano a Sorren e gli cade ai piedi. Lui guarda la vostra ferita, cerca una scusa e non la trova: era lui a dire che una ferita non impedisce di vincere. Se ne va senza una parola. Brann scoppia a ridere, poi vi fissa il velo sulle spalle. Lui non ha più bisogno di voltarsi a ogni rumore.\n\nRicevete il $t(models:talisman.veil)! Quando un giocatore vi attacca, la vostra afflizione non ha più effetto sul combattimento. Le alterazioni subite durante il combattimento, invece, contano ancora."
       ],
       "lost": [
         "Posate un ginocchio a terra, e Sorren sta già riponendo l'arma. Si allontana senza voltarsi. Brann si siede accanto a voi senza dire nulla: conosce bene questa sconfitta. Ripiega il velo, vi aiuta a rialzarvi e vi promette una rivincita quando avrete ripreso le forze.",
-        "La vostra arma vola lontano dietro di voi, e Sorren si ferma lì. Pulisce la spada e riprende la strada. Brann va a riprenderla per voi, poi vi fascia il braccio. Sa come vi sentite, e vi promette una rivincita appena il vostro braccio starà meglio.",
+        "La vostra arma vola lontano dietro di voi, e Sorren si ferma lì. Pulisce la spada e riprende la strada. Brann va a riprenderla per voi, poi cura la vostra ferita. Sa come vi sentite, e vi promette una rivincita appena starete meglio.",
         "Vi ritrovate sulla schiena, a guardare il cielo. Sorren se ne va sbadigliando. Brann si sdraia accanto a voi, e riparlate del combattimento. Secondo lui, avete resistito più a lungo di quanto fece lui all'epoca. Forse la prossima volta sarà quella buona: vi promette una rivincita."
       ]
     },

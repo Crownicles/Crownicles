@@ -2952,18 +2952,25 @@
         "Sorren sitzt auf seinem gefalteten Mantel und isst einen Apfel auf. Als er Sie sieht, wirft er das Kerngehäuse weg und zieht sein Schwert: Er schneidet Ihnen in den Arm, dann kann das Duell beginnen. Seiner Meinung nach beklagen sich nur schlechte Kämpfer über eine Wunde. Brann, der den Schleier hält, nickt Ihnen zu.",
         "Brann und Sorren sitzen jeder auf einer Seite des Weges und tun so, als sähen sie einander nicht. Als Sorren Sie bemerkt, steht er auf und zieht sein Schwert: Das Duell beginnt, sobald er Ihnen in den Arm geschnitten hat. Seiner Meinung nach hat wegen eines Schnitts noch nie jemand verloren. Brann hält den Schleier hoch: Er gehört Ihnen, wenn Sie seinen Rivalen besiegen."
       ],
+      "wounded": {
+        "introduction": "Brann befestigt die Kette mit den Kristallen, und der Schleier ist endlich fertig. Ein Mann beobachtet Sie mit verschränkten Armen: Es ist Sorren. Brann gibt Ihnen den Schleier, wenn Sie ihn besiegen. Sorren behauptet, eine Wunde habe einen guten Kämpfer noch nie am Sieg gehindert. Um es zu beweisen, wollte er Ihnen in den Arm schneiden, aber Ihre Verletzung genügt ihm. Brann würde Sie lieber zuerst versorgen, überlässt die Entscheidung aber Ihnen.",
+        "rematch": [
+          "Brann erwartet Sie am Wegrand, den gefalteten Schleier unter dem Arm. Neben ihm betrachtet Sorren zufrieden Ihre Verletzung. Er muss Ihnen nicht einmal in den Arm schneiden: Das Duell kann sofort beginnen. Brann lässt ihn nicht aus den Augen.",
+          "Sorren sitzt auf seinem gefalteten Mantel und isst einen Apfel auf. Mit dem Kerngehäuse zeigt er auf Ihre Verletzung: Sie erspart ihm Arbeit, und das Duell kann beginnen. Seiner Meinung nach beklagen sich nur schlechte Kämpfer über so etwas. Brann, der den Schleier hält, verdreht die Augen."
+        ]
+      },
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, Stufe **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Sie haben noch **{{energy, number}} / {{energyMax, number}}** Energie.\n\nMöchten Sie jetzt gegen ihn antreten?",
       "refused": [
         "Sie schütteln den Kopf: Diesmal nicht. Sorren hebt seinen Mantel auf und geht pfeifend davon. Brann begleitet Sie bis zur nächsten Biegung und macht Ihnen keinen Vorwurf. Er holt ihn wieder her, wenn Sie bereit sind.",
         "Sie bitten um etwas Zeit. Sorren zuckt mit den Schultern, steckt sein Schwert ein und zieht weiter. Brann verstaut den Schleier in seiner Tasche: Er sieht Sie lieber warten als verlieren. Er holt seinen Rivalen an einem anderen Tag wieder her.",
-        "Sie betrachten Sorrens Schwert, dann Ihren Arm, und treten einen Schritt zurück. Sorren lacht höhnisch und geht. Brann gibt Ihnen recht: Auch er hätte an dem Tag, an dem er seinen Titel verlor, besser abgelehnt. Sein Angebot gilt weiterhin."
+        "Sie betrachten Sorrens Schwert, dann Brann, und treten einen Schritt zurück. Sorren lacht höhnisch und geht. Brann gibt Ihnen recht: Auch er hätte an dem Tag, an dem er seinen Titel verlor, besser abgelehnt. Sein Angebot gilt weiterhin."
       ],
       "won": [
-        "Das Schwert gleitet Sorren aus der Hand und fällt ihm vor die Füße. Er betrachtet Ihren blutenden Arm, sucht nach einer Ausrede und findet keine: Er selbst hat gesagt, dass eine Wunde niemanden am Sieg hindert. Wortlos geht er davon. Brann bricht in Gelächter aus und legt Ihnen dann den Schleier um die Schultern. Er selbst muss sich nicht mehr bei jedem Geräusch umdrehen.\n\nSie erhalten den $t(models:talisman.veil)! Wenn ein Spieler Sie angreift, hat Ihr Leiden keine Wirkung mehr auf den Kampf. Zustände, die Sie während des Kampfes erleiden, zählen weiterhin."
+        "Das Schwert gleitet Sorren aus der Hand und fällt ihm vor die Füße. Er betrachtet Ihre Wunde, sucht nach einer Ausrede und findet keine: Er selbst hat gesagt, dass eine Wunde niemanden am Sieg hindert. Wortlos geht er davon. Brann bricht in Gelächter aus und legt Ihnen dann den Schleier um die Schultern. Er selbst muss sich nicht mehr bei jedem Geräusch umdrehen.\n\nSie erhalten den $t(models:talisman.veil)! Wenn ein Spieler Sie angreift, hat Ihr Leiden keine Wirkung mehr auf den Kampf. Zustände, die Sie während des Kampfes erleiden, zählen weiterhin."
       ],
       "lost": [
         "Sie sinken auf ein Knie, und Sorren steckt seine Waffe schon weg. Er geht, ohne sich umzudrehen. Brann setzt sich schweigend neben Sie: Er kennt diese Niederlage gut. Er faltet den Schleier zusammen, hilft Ihnen auf und verspricht Ihnen eine Revanche, sobald Sie wieder zu Kräften gekommen sind.",
-        "Ihre Waffe fliegt weit hinter Sie, und Sorren lässt es dabei bewenden. Er wischt sein Schwert ab und zieht weiter. Brann holt sie Ihnen zurück und verbindet Ihnen dann den Arm. Er weiß, wie Sie sich fühlen, und verspricht Ihnen eine Revanche, sobald es Ihrem Arm besser geht.",
+        "Ihre Waffe fliegt weit hinter Sie, und Sorren lässt es dabei bewenden. Er wischt sein Schwert ab und zieht weiter. Brann holt sie Ihnen zurück und versorgt dann Ihre Wunde. Er weiß, wie Sie sich fühlen, und verspricht Ihnen eine Revanche, sobald es Ihnen besser geht.",
         "Sie finden sich auf dem Rücken wieder und blicken in den Himmel. Sorren geht gähnend davon. Brann legt sich neben Sie, und Sie sprechen noch einmal über den Kampf. Seiner Meinung nach haben Sie länger durchgehalten als er damals. Vielleicht klappt es beim nächsten Mal: Er verspricht Ihnen eine Revanche."
       ]
     },
