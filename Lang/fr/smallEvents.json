@@ -2990,12 +2990,12 @@
       "Brann vous met au défi de le surprendre. Vous approchez sur la pointe des pieds, une brindille craque, et son bâton s'arrête à un doigt de votre nez. Au niveau {{playerLevel}}, vous faites encore trop de bruit. Il vous donne rendez-vous au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main."
     ],
     "steps": {
-      "arenaFights": "Brann s'arrête au milieu du chemin et vous serre la main : il fabriquera le voile pour vous. Mais il ne le donnera qu'à quelqu'un qui fréquente l'arène. Il vous demande de lancer des **combats classés** avec {command:fight}. Victoire ou défaite, peu lui importe : il compte tous ceux que vous lancerez à partir de maintenant.",
-      "weakenedFights": "Brann a suivi vos combats et hoche la tête. Il tape du poing sur sa jambe raide : avant de porter le voile, vous devez savoir ce que c'est que de se battre diminué. Il vous demande de lancer des combats classés **pendant une affection**, blessé, malade ou fatigué.",
-      "veilWeave": "Brann écoute le récit de vos combats et se frotte la jambe : il a connu la même chose. Il sort de son sac un petit cadre de bois. Il pourra tisser le voile dès que vous lui apporterez ce qu'il faut.",
-      "islandBosses": "Assis dans l'herbe, Brann tisse le voile sous vos yeux. Avant d'aller plus loin, il veut savoir si vous tenez face à plus fort que vous. Il vous demande de vaincre des **boss des îles**, tous différents.",
-      "crystals": "Brann vous fait raconter chacun de vos combats sur les îles, et son sourire s'élargit à chaque boss. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres et des larmes d'élémentaire pour tromper le regard d'un adversaire.",
-      "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend. Il garde le voile, mais il ne sait pas monter ces pierres. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}.",
+      "arenaFights": "Brann s'arrête au milieu du chemin et vous serre la main : il fabriquera le voile pour vous. En échange, vous affronterez Sorren à sa place. Mais Sorren ne laisse aucun répit, et il vous faut d'abord l'habitude de l'arène. Brann vous demande de lancer des **combats classés** avec {command:fight}. Victoire ou défaite, peu lui importe : il compte tous ceux que vous lancerez à partir de maintenant.",
+      "weakenedFights": "Brann a suivi vos combats et hoche la tête. Il tape du poing sur sa jambe raide : il a perdu contre Sorren parce qu'il ne s'était jamais battu blessé. Il ne veut pas que cela vous arrive. Il vous demande de lancer des combats classés **pendant une affection**, blessé, malade ou fatigué.",
+      "veilWeave": "Brann écoute le récit de vos combats et se frotte la jambe : il a connu la même chose. Il sort de son sac un petit cadre de bois et vous explique son idée. La soie rendra le voile léger, le lin l'empêchera de se déchirer, et la poussière d'argent attirera l'œil loin de vos blessures. Il le tissera dès que vous lui apporterez le tout.",
+      "islandBosses": "Assis dans l'herbe, Brann tisse le voile sous vos yeux. Un voile cache une faiblesse, mais il ne rend pas plus fort, et Sorren frappe plus dur que vos adversaires de l'arène. Pour vous y préparer, Brann vous demande de vaincre des **boss des îles**, tous différents : chacun vous obligera à combattre autrement.",
+      "crystals": "Brann vous fait raconter chacun de vos combats sur les îles, et son sourire s'élargit à chaque boss. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres pour troubler le regard d'un adversaire, et des larmes d'élémentaire pour qu'elles ne perdent jamais leur éclat.",
+      "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend. Il ne sait pas les monter, et une pierre mal fixée tomberait au premier coup. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}. En attendant, Brann garde le voile.",
       "duel": "Brann attache la chaîne de cristaux, et le voile est enfin prêt. Un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren soutient qu'une blessure n'a jamais empêché un bon combattant de gagner. Il n'accepte donc le duel qu'à une condition : avant de commencer, il vous entaillera le bras. Brann serre les dents, mais il vous laisse décider."
     },
     "reminder": [
@@ -3009,6 +3009,14 @@
       "Brann a tendu une ficelle et des clochettes autour de son campement. Vous vous prenez les pieds dedans, et tout se met à tinter. Très satisfait de son piège, il vous aide à vous relever, puis vous rappelle ce qu'il attend de vous."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "reminderReasons": {
+      "arenaFights": "*Sorren ne laisse aucun répit : il vous faut l'habitude de l'arène.*",
+      "weakenedFights": "*Brann a perdu son titre parce qu'il ne s'était jamais battu blessé.*",
+      "veilWeave": "*Le voile doit être léger, solide, et attirer l'œil loin de vos blessures.*",
+      "islandBosses": "*Sorren frappe plus dur que vos adversaires de l'arène : il faut vous y préparer.*",
+      "crystals": "*Sans ces cristaux, le voile ne cache rien.*",
+      "royalSetting": "*Mal fixés, les cristaux tomberaient au premier coup.*"
+    },
     "duelFear": [
       "Sur un pont de pierre, Brann vous fait signe d'approcher : Sorren, le rival qui lui a pris son titre, vous attend de l'autre côté pour un duel. Un oiseau s'envole, et vous plongez à plat ventre derrière le parapet. Brann vous aide à vous relever et époussette votre manteau. Il traverse ensuite le pont pour demander à Sorren de revenir un autre jour, quand vos mains ne trembleront plus.",
       "Vous trouvez Brann assis près d'un feu, une marmite sur les braises. Il vous tend un bol de soupe, mais vous tremblez si fort que vous en renversez la moitié. Il ne se moque pas : lui aussi sursaute encore au moindre bruit. Il voulait vous proposer un duel contre Sorren, le rival qui lui a pris son titre, mais il attendra que la peur vous quitte.",

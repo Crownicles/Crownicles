@@ -2909,12 +2909,12 @@
       "Brann dares you to take him by surprise. You approach on tiptoe, a twig snaps, and his stick stops a finger's width from your nose. At level {{playerLevel}}, you still make too much noise. He will see you again at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
     ],
     "steps": {
-      "arenaFights": "Brann stops in the middle of the path and shakes your hand: he will make the veil for you. But he will only give it to someone who fights in the arena. He asks you to start **ranked fights** with {command:fight}. Win or lose, it is all the same to him: he counts every one you start from now on.",
-      "weakenedFights": "Brann has followed your fights and nods. He thumps his stiff leg with his fist: before wearing the veil, you must know what it is like to fight in a weakened state. He asks you to start ranked fights **during an affliction**, whether you are wounded, sick or tired.",
-      "veilWeave": "Brann listens to the story of your fights and rubs his leg: he has been through the same. He takes a small wooden frame out of his bag. He can weave the veil as soon as you bring him what it takes.",
-      "islandBosses": "Sitting in the grass, Brann weaves the veil before your eyes. Before going any further, he wants to know if you can stand up to someone stronger than you. He asks you to defeat **island bosses**, all different.",
-      "crystals": "Brann has you tell him about each of your fights on the islands, and his smile widens with every boss. The veil is woven, but it does not hide anything yet. It takes stones and elemental tears to fool the eye of an opponent.",
-      "royalSetting": "Brann cuts the crystals with a small file and gives them back to you. He keeps the veil, but he does not know how to set these stones. The **royal blacksmith**, at the castle, will do it for **{{price, number}}** {emote:unitValues.money}.",
+      "arenaFights": "Brann stops in the middle of the path and shakes your hand: he will make the veil for you. In return, you will face Sorren in his place. But Sorren gives no respite, and you must first get used to the arena. Brann asks you to start **ranked fights** with {command:fight}. Win or lose, it is all the same to him: he counts every one you start from now on.",
+      "weakenedFights": "Brann has followed your fights and nods. He thumps his stiff leg: he lost to Sorren because he had never fought while wounded. He does not want that to happen to you. He asks you to start ranked fights **while you have an affliction**, whether wounded, sick or tired.",
+      "veilWeave": "Brann listens to the tale of your fights and rubs his leg: he has been through the same thing. He takes a small wooden frame out of his bag and explains his idea to you. The silk will make the veil light, the linen will keep it from tearing, and the silver dust will draw the eye away from your wounds. He will weave it as soon as you bring him everything.",
+      "islandBosses": "Sitting in the grass, Brann weaves the veil before your eyes. A veil hides a weakness, but it does not make anyone stronger, and Sorren hits harder than your opponents in the arena. To prepare you, Brann asks you to defeat **island bosses**, all different: each one will force you to fight in another way.",
+      "crystals": "Brann has you tell him about each of your fights on the islands, and his smile widens with every boss. The veil is woven, but it does not hide anything yet. It takes stones to blur the gaze of an opponent, and elemental tears so that they never lose their shine.",
+      "royalSetting": "Brann cuts the crystals with a small file and gives them back to you. He does not know how to set them, and a loose stone would fall off at the first blow. The **royal blacksmith**, at the castle, will take care of it for **{{price, number}}** {emote:unitValues.money}. In the meantime, Brann keeps the veil.",
       "duel": "Brann fastens the chain of crystals, and the veil is ready at last. A man is watching you with his arms crossed: it is Sorren. Brann will give you the veil if you beat him. Sorren maintains that a wound has never kept a good fighter from winning. So he accepts the duel on one condition only: before you start, he will cut your arm. Brann grits his teeth, but he leaves the choice to you."
     },
     "reminder": [
@@ -2928,6 +2928,14 @@
       "Brann has strung a cord with little bells around his camp. You catch your feet in it, and everything starts jingling. Very pleased with his trap, he helps you up, then reminds you what he expects of you."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "reminderReasons": {
+      "arenaFights": "*Sorren gives no respite: you must get used to the arena.*",
+      "weakenedFights": "*Brann lost his title because he had never fought while wounded.*",
+      "veilWeave": "*The veil must be light, strong, and draw the eye away from your wounds.*",
+      "islandBosses": "*Sorren hits harder than your opponents in the arena: you must prepare for it.*",
+      "crystals": "*Without these crystals, the veil hides nothing.*",
+      "royalSetting": "*If they are loose, the crystals would fall off at the first blow.*"
+    },
     "duelFear": [
       "On a stone bridge, Brann waves you over: Sorren, the rival who took his title, is waiting for you on the other side for a duel. A bird takes flight, and you dive flat on your stomach behind the parapet. Brann helps you up and dusts off your coat. Then he crosses the bridge to ask Sorren to come back another day, when your hands have stopped shaking.",
       "You find Brann sitting by a fire, a pot on the embers. He hands you a bowl of soup, but you are shaking so hard that you spill half of it. He does not make fun of you: he still jumps at the slightest noise himself. He wanted to offer you a duel against Sorren, the rival who took his title, but he will wait until the fear leaves you.",

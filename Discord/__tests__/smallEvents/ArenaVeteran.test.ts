@@ -136,6 +136,7 @@ describe("Brann, the arena veteran", () => {
 		}));
 		expect(text).toContain("**Lancer des combats classés**");
 		expect(text).toContain("Avancement : **9/15**");
+		expect(text).toContain("*Sorren ne laisse aucun répit : il vous faut l'habitude de l'arène.*");
 	});
 });
 

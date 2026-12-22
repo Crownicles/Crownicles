@@ -2909,12 +2909,12 @@
       "Brann fordert Sie heraus, ihn zu überraschen. Sie nähern sich auf Zehenspitzen, ein Zweig knackt, und sein Stock hält einen Fingerbreit vor Ihrer Nase an. Auf Stufe {{playerLevel}} machen Sie noch zu viel Lärm. Er möchte Sie auf **Stufe {{requiredLevel}}** wiedersehen. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
     ],
     "steps": {
-      "arenaFights": "Brann bleibt mitten auf dem Weg stehen und schüttelt Ihnen die Hand: Er wird den Schleier für Sie anfertigen. Aber er gibt ihn nur jemandem, der in der Arena kämpft. Er bittet Sie, mit {command:fight} **Ranglistenkämpfe** zu beginnen. Sieg oder Niederlage, das ist ihm gleich: Er zählt alle, die Sie von jetzt an beginnen.",
-      "weakenedFights": "Brann hat Ihre Kämpfe verfolgt und nickt. Er schlägt mit der Faust auf sein steifes Bein: Bevor Sie den Schleier tragen, müssen Sie wissen, wie es ist, geschwächt zu kämpfen. Er bittet Sie, Ranglistenkämpfe **während eines Leidens** zu beginnen, ob verletzt, krank oder müde.",
-      "veilWeave": "Brann hört sich den Bericht Ihrer Kämpfe an und reibt sich das Bein: Er hat dasselbe erlebt. Er holt einen kleinen Holzrahmen aus seiner Tasche. Er kann den Schleier weben, sobald Sie ihm das Nötige bringen.",
-      "islandBosses": "Im Gras sitzend webt Brann den Schleier vor Ihren Augen. Bevor er weitermacht, will er wissen, ob Sie gegen Stärkere bestehen. Er bittet Sie, **Inselbosse** zu besiegen, und zwar lauter verschiedene.",
-      "crystals": "Brann lässt sich jeden Ihrer Kämpfe auf den Inseln erzählen, und sein Lächeln wird mit jedem Boss breiter. Der Schleier ist gewebt, aber er verbirgt noch nichts. Es braucht Steine und Elementartränen, um den Blick eines Gegners zu täuschen.",
-      "royalSetting": "Brann schleift die Kristalle mit einer kleinen Feile und gibt sie Ihnen zurück. Den Schleier behält er, aber er weiß nicht, wie man diese Steine fasst. Der **königliche Schmied** im Schloss übernimmt das für **{{price, number}}** {emote:unitValues.money}.",
+      "arenaFights": "Brann bleibt mitten auf dem Weg stehen und schüttelt Ihnen die Hand: Er wird den Schleier für Sie anfertigen. Im Gegenzug treten Sie an seiner Stelle gegen Sorren an. Aber Sorren lässt niemandem eine Atempause, und Sie müssen sich erst an die Arena gewöhnen. Brann bittet Sie, mit {command:fight} **Ranglistenkämpfe** zu beginnen. Sieg oder Niederlage, das ist ihm gleich: Er zählt alle, die Sie von jetzt an beginnen.",
+      "weakenedFights": "Brann hat Ihre Kämpfe verfolgt und nickt. Er schlägt mit der Faust auf sein steifes Bein: Er hat gegen Sorren verloren, weil er noch nie verletzt gekämpft hatte. Er will nicht, dass Ihnen das passiert. Er bittet Sie, Ranglistenkämpfe **während eines Leidens** zu beginnen, ob verletzt, krank oder müde.",
+      "veilWeave": "Brann hört sich an, wie Ihre Kämpfe verlaufen sind, und reibt sich das Bein: Er hat dasselbe erlebt. Er holt einen kleinen Holzrahmen aus seiner Tasche und erklärt Ihnen seine Idee. Die Seide macht den Schleier leicht, das Leinen verhindert, dass er reißt, und der Silberstaub lenkt den Blick von Ihren Wunden ab. Er webt ihn, sobald Sie ihm alles bringen.",
+      "islandBosses": "Im Gras sitzend webt Brann den Schleier vor Ihren Augen. Ein Schleier verbirgt eine Schwäche, aber er macht niemanden stärker, und Sorren schlägt härter zu als Ihre Gegner in der Arena. Um Sie darauf vorzubereiten, bittet Brann Sie, verschiedene **Inselbosse** zu besiegen: Jeder zwingt Sie, anders zu kämpfen.",
+      "crystals": "Brann lässt sich jeden Ihrer Kämpfe auf den Inseln erzählen, und sein Lächeln wird mit jedem Boss breiter. Der Schleier ist gewebt, aber er verbirgt noch nichts. Es braucht Steine, um den Blick eines Gegners zu trüben, und Elementartränen, damit sie nie ihren Glanz verlieren.",
+      "royalSetting": "Brann schleift die Kristalle mit einer kleinen Feile und gibt sie Ihnen zurück. Er kann sie nicht fassen, und ein lockerer Stein würde beim ersten Schlag herausfallen. Der **königliche Schmied** im Schloss übernimmt das für **{{price, number}}** {emote:unitValues.money}. In der Zwischenzeit behält Brann den Schleier.",
       "duel": "Brann befestigt die Kette mit den Kristallen, und der Schleier ist endlich fertig. Ein Mann beobachtet Sie mit verschränkten Armen: Es ist Sorren. Brann gibt Ihnen den Schleier, wenn Sie ihn besiegen. Sorren behauptet, eine Wunde habe einen guten Kämpfer noch nie am Sieg gehindert. Er nimmt das Duell deshalb nur unter einer Bedingung an: Bevor es losgeht, schneidet er Ihnen in den Arm. Brann beißt die Zähne zusammen, überlässt die Entscheidung aber Ihnen."
     },
     "reminder": [
@@ -2928,6 +2928,14 @@
       "Brann hat eine Schnur mit Glöckchen um sein Lager gespannt. Sie verfangen sich mit den Füßen darin, und alles beginnt zu bimmeln. Sehr zufrieden mit seiner Falle, hilft er Ihnen auf und erinnert Sie dann daran, was er von Ihnen erwartet."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "reminderReasons": {
+      "arenaFights": "*Sorren lässt niemandem eine Atempause: Sie müssen sich an die Arena gewöhnen.*",
+      "weakenedFights": "*Brann hat seinen Titel verloren, weil er noch nie verletzt gekämpft hatte.*",
+      "veilWeave": "*Der Schleier muss leicht und fest sein und den Blick von Ihren Wunden ablenken.*",
+      "islandBosses": "*Sorren schlägt härter zu als Ihre Gegner in der Arena: Darauf müssen Sie sich vorbereiten.*",
+      "crystals": "*Ohne diese Kristalle verbirgt der Schleier nichts.*",
+      "royalSetting": "*Schlecht befestigt würden die Kristalle beim ersten Schlag herausfallen.*"
+    },
     "duelFear": [
       "Auf einer Steinbrücke winkt Brann Sie heran: Sorren, der Rivale, der ihm den Titel genommen hat, erwartet Sie auf der anderen Seite zu einem Duell. Ein Vogel fliegt auf, und Sie werfen sich hinter der Brüstung flach auf den Bauch. Brann hilft Ihnen auf und klopft Ihnen den Staub vom Mantel. Dann geht er über die Brücke und bittet Sorren, an einem anderen Tag wiederzukommen, wenn Ihre Hände nicht mehr zittern.",
       "Sie finden Brann an einem Feuer, einen Topf auf der Glut. Er reicht Ihnen eine Schale Suppe, aber Sie zittern so stark, dass Sie die Hälfte verschütten. Er lacht Sie nicht aus: Auch er zuckt noch beim kleinsten Geräusch zusammen. Er wollte Ihnen ein Duell gegen Sorren vorschlagen, den Rivalen, der ihm den Titel genommen hat, aber er wartet, bis Ihre Angst nachlässt.",
