@@ -93,8 +93,13 @@ async function exchangeCode(current, {state, verifier}) {
 	return {sub: userInfo.sub, provider: userInfo.identity_provider, accessToken: payload.access_token};
 }
 
+// Keycloak marks its cookies Secure, and browsers send them to a loopback address over plain HTTP: the jar only does over HTTPS
+function cookieHeader(jar, url) {
+	return jar.getCookieString(url.startsWith(BASE) ? url.replace(/^http:/, "https:") : url);
+}
+
 async function browse(jar, current, formBody) {
-	const response = await fetch(current, {method: formBody ? "POST" : "GET", redirect: "manual", headers: {Cookie: await jar.getCookieString(current, {secure: current.startsWith(BASE)})}, ...(formBody ? {body: formBody} : {})});
+	const response = await fetch(current, {method: formBody ? "POST" : "GET", redirect: "manual", headers: {Cookie: await cookieHeader(jar, current)}, ...(formBody ? {body: formBody} : {})});
 	for (const cookie of response.headers.getSetCookie()) await jar.setCookie(cookie, current);
 	return response;
 }
@@ -304,7 +309,7 @@ test("real Keycloak: registration still rejects a missing email", async () => {
 	values.set("password", "synthetic-password-only");
 	values.set("password-confirm", "synthetic-password-only");
 	const url = new URL(form.action, page.url).href;
-	const response = await fetch(url, {method: "POST", redirect: "manual", headers: {Cookie: await page.jar.getCookieString(url, {secure: true})}, body: values});
+	const response = await fetch(url, {method: "POST", redirect: "manual", headers: {Cookie: await cookieHeader(page.jar, url)}, body: values});
 	const document = new JSDOM(await response.text()).window.document;
 	assert.ok(document.querySelector("#input-error-email"), document.body.textContent.trim());
 	assert.equal((await admin(`/${REALM}/users?username=registration-without-email&exact=true`)).length, 0);
