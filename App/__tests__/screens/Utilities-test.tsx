@@ -70,6 +70,10 @@ describe("player utilities", () => {
 		expect(screen.getByText("40 / 120")).toBeTruthy();
 		expect(screen.getByText("app:death.terms.repairBill")).toBeTruthy();
 		expect(screen.queryByText("app:death.terms.debtErased")).toBeNull();
+
+		// The whole debt comes from this bill: a second line with the same amount would read as another one.
+		expect(screen.getByText("app:death.terms.debtAdded")).toBeTruthy();
+		expect(screen.queryByText("app:death.terms.debt")).toBeNull();
 		expect(screen.getByText("commands:respawn.confirm.frozen")).toBeTruthy();
 		await fireEvent.press(screen.getByText("app:death.terms.accept"));
 		expect(mockReact).toHaveBeenCalledWith("respawn", 1);

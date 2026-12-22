@@ -70,7 +70,7 @@ function affectionToast(news: AffectionNews): NewsToastContent {
 		}
 		case AFFECTION_NEWS.ENDED:
 			return {
-				icon: affectionIcon(news.alterationId),
+				icon: null,
 				title: i18n.t("app:affection.news.ended", { affection: affectionName(news.alterationId) }),
 				subtitle: endedStory(news),
 				...news.healthRecovered

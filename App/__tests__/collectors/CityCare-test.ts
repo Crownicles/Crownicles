@@ -5,7 +5,7 @@ import {
 	debtRepayment, needsCare
 } from "@/src/collectors/CityCare";
 import {
-	careNavigation, groupCityEntries
+	careNavigation, groupCityEntries, remedyPlace
 } from "@/src/collectors/CityMenuModel";
 import { cityReactionAvailable } from "@/src/collectors/CityReactionAvailability";
 import { cityReactionLock } from "@/src/collectors/CityReactionLocks";
@@ -107,6 +107,26 @@ describe("care in the city", () => {
 		expect(careNavigation(injured({
 			inns, home, ...INDEBTED
 		}))).toEqual([expect.objectContaining({ view: "homeBed" })]);
+	});
+
+	it("leads each remedy to where the city gives it: the player's own bed first, the inn for a meal", () => {
+		const snapshot = injured({
+			inns: [{ innId: "goldenInn" }], home: { owned: { hasBed: true } } as CityMobileSnapshot["home"]
+		});
+		expect(remedyPlace("bed", snapshot)).toMatchObject({ view: "homeBed" });
+		expect(remedyPlace("bed", {
+			...snapshot, home: undefined
+		})).toMatchObject({ view: "inn" });
+		expect(remedyPlace("meal", snapshot)).toMatchObject({
+			view: "inn", innId: "goldenInn"
+		});
+		expect(remedyPlace("hotSoup", snapshot)).toBeUndefined();
+	});
+
+	it("leads nowhere when a debt closes the inn", () => {
+		expect(remedyPlace("meal", injured({
+			inns: [{ innId: "goldenInn" }], ...INDEBTED
+		}))).toBeUndefined();
 	});
 
 	it("tells which purchase an affection keeps the notary from making", () => {

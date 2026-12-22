@@ -57,7 +57,14 @@ function setOffPrice({
 }
 
 /** Ways out of a sleep or a rest before its end: each says what it costs, and takes the player back on the road. */
-export function ActivityExits({ packet }: { packet: ReportTravelSummaryRes }): ReactNode {
+export function ActivityExits({
+	packet, quiet
+}: {
+	packet: ReportTravelSummaryRes;
+
+	/** The report has something better to do first. */
+	quiet: boolean;
+}): ReactNode {
 	const {
 		submit, pending, message
 	} = useActivityExit();
@@ -75,6 +82,7 @@ export function ActivityExits({ packet }: { packet: ReportTravelSummaryRes }): R
 				label={i18n.t("models:alterations.exits.forcedWake")}
 				detail={wakeUpPrice(wakeUp)}
 				pending={pending}
+				quiet={quiet}
 				onPress={(): void => {
 					submit(WakeUpReq).catch(console.error);
 				}}
@@ -90,6 +98,7 @@ export function ActivityExits({ packet }: { packet: ReportTravelSummaryRes }): R
 					? { detail: setOffPrice(setOff) }
 					: { lock: { reason: i18n.t("app:adventure.exits.tooWeak", { health: setOff.healthCost }) } }}
 				pending={pending}
+				quiet={quiet}
 				onPress={(): void => {
 					submit(SetOffReq).catch(console.error);
 				}}

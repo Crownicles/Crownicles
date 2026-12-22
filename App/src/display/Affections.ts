@@ -49,13 +49,15 @@ function cureResult(cure: NonNullable<RemedyAvailability["cure"]>): string {
 }
 
 export type RemedyLine = {
-	icon: string | null; name: string; source: string; ready: boolean;
+	remedy: RemedyAvailability["remedy"]; at: RemedyAvailability["source"]; icon: string | null; name: string; source: string; ready: boolean;
 };
 
 /** Where a remedy is found, what it cures of a fusion of affections, and when it can be taken again. */
 function remedyLine(remedy: RemedyAvailability, now: number): RemedyLine {
 	const waiting = remedy.availableAt !== undefined && remedy.availableAt > now;
 	return {
+		remedy: remedy.remedy,
+		at: remedy.source,
 		icon: AppIcons.getIconOrNull(`alterationRemedies.${remedy.remedy}`),
 		name: i18n.t(`models:alterations.remedies.${remedy.remedy}`),
 		source: joinLines([

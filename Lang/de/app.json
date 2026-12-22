@@ -614,7 +614,8 @@
     },
     "arenaVeteranDuel": {
       "refuse": "Duell verschieben"
-    }
+    },
+    "acceptWithPrice": "Bestätigen · {{price}}"
   },
   "tabs": {
     "arena": "Arena",
@@ -678,7 +679,9 @@
       "heading": "Unterwegs nach {{destination}}",
       "arrivedEyebrow": "Bericht · Ankunft",
       "arrivedTitle": "Sie haben Ihr Ziel erreicht",
-      "arrivedSubtitle": "{{destination}} ist in Sicht: Setzen Sie das Abenteuer fort, um zu entdecken, was Sie dort erwartet."
+      "arrivedSubtitle": "{{destination}} ist in Sicht: Setzen Sie das Abenteuer fort, um zu entdecken, was Sie dort erwartet.",
+      "titleThreatened": "Vorsicht ist geboten",
+      "titleAffected": "Sie ziehen trotz Ihres Zustands weiter"
     },
     "alteration": {
       "eyebrow": "Bericht · Zustand",
@@ -2425,7 +2428,8 @@
       "healthAffected": "Ihr Zustand schlägt auf Ihre Gesundheit",
       "lost": "Sie haben sich verirrt",
       "lostTowards": "Sie ziehen auf gut Glück los: {{destination}}."
-    }
+    },
+    "choicesMasked": "Ihr Zustand verwischt die Auswahl: Sie können sie nicht lesen, aber trotzdem wählen."
   },
   "quests": {
     "title": "Quests",

@@ -3,7 +3,7 @@ import {
 	act, fireEvent, render, screen, waitFor, within
 } from "@testing-library/react-native";
 import {
-	Animated, Linking
+	Animated, Linking, Platform
 } from "react-native";
 import { TRAVEL_DASH_MS } from "@/src/store/TravelDashStore";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
@@ -873,8 +873,36 @@ describe("Adventure screen", () => {
 
 		await render(<Adventure />);
 
-		expect(screen.getByText("commands:report.healthAlert.oneHit")).toBeTruthy();
+		expect(within(screen.getByTestId("health-alert")).getByText("commands:report.healthAlert.oneHit")).toBeTruthy();
+		expect(screen.getByText("app:adventure.travel.titleThreatened")).toBeTruthy();
 		expect(screen.getByText("commands:report.debt.enough")).toBeTruthy();
+	});
+
+	it("no longer says all is well to a player an affection weighs on", async () => {
+		mockReport(Object.assign(report(), { affectionSheet: AFFECTION_SHEET }));
+
+		await render(<Adventure />);
+
+		expect(screen.getByText("app:adventure.travel.titleAffected")).toBeTruthy();
+	});
+
+	it("leads from a remedy the player carries to the inventory it is drunk from", async () => {
+		mockReport(Object.assign(report(), { affectionSheet: {
+			...AFFECTION_SHEET,
+			remedies: [
+				{
+					remedy: "hotSoup", source: "inventory", atHand: true, cure: {}
+				}
+			]
+		} }));
+		jest.replaceProperty(Platform, "OS", "android");
+
+		await render(<Adventure />);
+		await fireEvent.press(screen.getByText("models:alterations.names.hypothermia"));
+		await fireEvent.press(screen.getByText("models:alterations.remedies.hotSoup"));
+
+		expect(mockNavigate).toHaveBeenCalledWith("/profile/inventory");
+		expect(screen.queryByText("models:alterations.remedies.hotSoup")).toBeNull();
 	});
 
 	it("wakes a sleeping player up from the report, then tells what it cost them", async () => {

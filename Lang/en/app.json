@@ -614,7 +614,8 @@
     },
     "arenaVeteranDuel": {
       "refuse": "Postpone the duel"
-    }
+    },
+    "acceptWithPrice": "Confirm · {{price}}"
   },
   "tabs": {
     "arena": "Arena",
@@ -678,7 +679,9 @@
       "heading": "On the way to {{destination}}",
       "arrivedEyebrow": "Report · arrival",
       "arrivedTitle": "You have arrived at your destination",
-      "arrivedSubtitle": "{{destination}} is in sight: continue the adventure to find out what awaits you there."
+      "arrivedSubtitle": "{{destination}} is in sight: continue the adventure to find out what awaits you there.",
+      "titleThreatened": "Tread carefully",
+      "titleAffected": "You press on despite your condition"
     },
     "alteration": {
       "eyebrow": "Report · status effect",
@@ -2425,7 +2428,8 @@
       "healthAffected": "Your condition affects your health",
       "lost": "You have lost your way",
       "lostTowards": "You wander off towards {{destination}}."
-    }
+    },
+    "choicesMasked": "Your condition blurs the choices: you cannot read them, but you can still choose."
   },
   "quests": {
     "title": "Quests",

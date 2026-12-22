@@ -12,7 +12,7 @@ import { AppIcons } from "@/src/AppIcons";
 import { useCollectors } from "@/src/collectors/CollectorsContext";
 import { isRespawnCollector } from "@/src/collectors/CollectorRouting";
 import {
-	FullRecovery, RespawnTerms
+	FullRecovery, RespawnDecision, RespawnTerms
 } from "@/src/components/RespawnTerms";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import {
@@ -25,6 +25,7 @@ import {
 import {
 	Footprints, HeartPulse, Medal, Sparkles
 } from "@/src/design/FightIcons";
+import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useRespawn } from "@/src/components/Utilities";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
@@ -95,6 +96,9 @@ const useStyles = createStyles(colors => ({
 	},
 	content: {
 		flexGrow: 1, justifyContent: "center"
+	},
+	decision: {
+		gap: Theme.spacing.md, paddingHorizontal: Theme.spacing.lg, paddingVertical: Theme.spacing.md, borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.wash
 	},
 	wisp: {
 		position: "absolute", width: DEATH_MOTION.wisp, height: DEATH_MOTION.wisp, borderRadius: DEATH_MOTION.wisp / 2, backgroundColor: colors.muted
@@ -349,6 +353,7 @@ export function DeathScreen(): ReactNode {
 	} = useRevival();
 	const rest = useRespawnRest(rewind);
 	const collector = open.find(isRespawnCollector);
+	const quote = collector?.data.type === PLAYER_UTILITY_DATA_KINDS.RESPAWN ? collector.data.data : null;
 	return <View style={[
 		styles.backdrop, {
 			paddingTop: insets.top, paddingBottom: insets.bottom
@@ -360,19 +365,21 @@ export function DeathScreen(): ReactNode {
 				eyebrow={i18n.t("app:death.eyebrow")}
 				eyebrowColor={colors.red}
 				title={i18n.t("error:effects.dead.self")}
-				description={i18n.t("app:death.description")}
+				{...quote ? {} : { description: i18n.t("app:death.description") }}
 			/>
-			{collector?.data.type === PLAYER_UTILITY_DATA_KINDS.RESPAWN
-				? <RespawnTerms
+			{quote ? <RespawnTerms quote={quote} /> : <AskForTerms rest={rest} />}
+		</Screen>
+		{quote && collector
+			? <View style={styles.decision}>
+				<RespawnDecision
 					key={collector.id}
-					quote={collector.data.data}
 					collector={collector}
 					onChoose={(index): void => react(collector.id, index)}
 					onAccept={revive}
 					submitting={reviving || isAnswerPending(collector.id)}
 				/>
-				: <AskForTerms rest={rest} />}
-		</Screen>
+			</View>
+			: null}
 		<Animated.View pointerEvents="none" style={[
 			styles.flash, { opacity: bloom.interpolate({
 				inputRange: [

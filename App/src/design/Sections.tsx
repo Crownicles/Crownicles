@@ -18,6 +18,7 @@ import {
 	CountBadge, PendingMotion, Screen, usePressMotion
 } from "@/src/design/Primitives";
 import { SwipeBack } from "@/src/design/SwipeBack";
+import { StoryText } from "@/src/design/Story";
 import { Theme } from "@/src/design/Theme";
 import {
 	splitLeadingEmoji, TwemojiText
@@ -81,6 +82,11 @@ const bannerStylesOf = styleGroup(colors => ({
 	banner: {
 		minHeight: 52, paddingHorizontal: Theme.spacing.xl, paddingVertical: Theme.spacing.md, borderRadius: Theme.pillRadius, backgroundColor: colors.ink, flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
 	},
+	bannerQuiet: {
+		backgroundColor: colors.paper, borderWidth: 1, borderColor: colors.line
+	},
+	bannerQuietLabel: { color: colors.ink },
+	bannerQuietDetail: { color: colors.muted },
 	bannerIcon: {
 		width: 24, height: 24, alignItems: "center", justifyContent: "center"
 	},
@@ -90,6 +96,13 @@ const bannerStylesOf = styleGroup(colors => ({
 	},
 	bannerDetail: {
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.faint
+	},
+	notice: {
+		gap: Theme.spacing.xs, marginBottom: Theme.spacing.lg, padding: Theme.spacing.lg, borderRadius: Theme.radius, backgroundColor: colors.goldWash
+	},
+	noticeDanger: { backgroundColor: colors.redWash },
+	noticeText: {
+		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.bodySmall, lineHeight: Theme.lineHeight.bodySmall, color: colors.ink
 	},
 	lock: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, paddingTop: Theme.spacing.md
@@ -644,6 +657,26 @@ export function Standing({
 	</View>;
 }
 
+/** How much a notice weighs: a danger is written in red, something to settle in the warm tint of the guide. */
+export const NOTICE_TONES = {
+	DANGER: "danger", WARNING: "warning"
+} as const;
+export type NoticeTone = typeof NOTICE_TONES[keyof typeof NOTICE_TONES];
+
+/** What the player must see before acting, as long as it lasts: it stands out where a note would be skipped. */
+export function Notice({
+	tone, title, children, testID
+}: {
+	tone: NoticeTone; title: string; children: string; testID?: string;
+}): ReactNode {
+	const styles = useStyles();
+	const danger = tone === NOTICE_TONES.DANGER;
+	return <View accessible accessibilityRole="alert" style={[styles.notice, danger && styles.noticeDanger]} {...testID ? { testID } : {}}>
+		<TwemojiText textStyle={danger ? [styles.entryLabel, styles.dangerLabel] : styles.entryLabel}>{title}</TwemojiText>
+		<StoryText style={styles.noticeText}>{children}</StoryText>
+	</View>;
+}
+
 /** Whether a full screen can be left at any time, or holds the player until what it shows is over. */
 export const FULL_SCREEN_KINDS = {
 	STANDARD: "standard", BLOCKING: "blocking"
@@ -808,19 +841,19 @@ function BannerGlyph({
 }
 
 function BannerLabel({
-	label, detail
+	label, detail, quiet
 }: {
-	label: string; detail: string | undefined;
+	label: string; detail: string | undefined; quiet: boolean;
 }): ReactNode {
 	const styles = useStyles();
 	return <View style={styles.bannerLabelBox}>
-		<TwemojiText textStyle={styles.bannerLabel} numberOfLines={BANNER_LABEL_LINES}>{label}</TwemojiText>
-		{detail ? <Text style={styles.bannerDetail} numberOfLines={BANNER_LABEL_LINES}>{detail}</Text> : null}
+		<TwemojiText textStyle={quiet ? [styles.bannerLabel, styles.bannerQuietLabel] : styles.bannerLabel} numberOfLines={BANNER_LABEL_LINES}>{label}</TwemojiText>
+		{detail ? <Text style={[styles.bannerDetail, quiet && styles.bannerQuietDetail]} numberOfLines={BANNER_LABEL_LINES}>{detail}</Text> : null}
 	</View>;
 }
 
 export function ActionBanner({
-	icon: Icon, emoji, label, detail, onPress, pending = false, disabled = false, lock, hint, badge = 0, testID
+	icon: Icon, emoji, label, detail, onPress, pending = false, disabled = false, lock, hint, badge = 0, quiet = false, testID
 }: {
 	icon: LucideIcon;
 
@@ -840,10 +873,14 @@ export function ActionBanner({
 	/** What the player should know before pressing, without preventing the press. */
 	hint?: Lock;
 	badge?: number;
+
+	/** Drawn light, beside the one thing the screen expects: two dark banners would both claim to be it. */
+	quiet?: boolean;
 	testID?: string;
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
+	const glyphColor = quiet ? colors.ink : colors.paper;
 	const {
 		blocked, refusable
 	} = bannerAvailability(pending, disabled, lock);
@@ -853,7 +890,7 @@ export function ActionBanner({
 	const {
 		offset, shake
 	} = useRefusalShake();
-	const glyph = emoji ? <TwemojiIcon emoji={emoji} size={BANNER_EMOJI_SIZE} /> : <Icon size={20} color={colors.paper} />;
+	const glyph = emoji ? <TwemojiIcon emoji={emoji} size={BANNER_EMOJI_SIZE} /> : <Icon size={20} color={glyphColor} />;
 	const notice = lock ?? hint;
 	return <View>
 		{/* A locked banner stays disabled for assistive tech; the press it ignores reaches this wrapper, which shakes it. */}
@@ -869,14 +906,15 @@ export function ActionBanner({
 			>
 				{({ pressed }): ReactNode => <Animated.View style={[
 					styles.banner,
+					quiet && styles.bannerQuiet,
 					blocked && styles.disabled,
 					pressed && styles.pressed,
 					{ transform: [{ scale }, { translateX: offset }] }
 				]}>
 					<BannerGlyph glyph={glyph} pending={pending} iconScale={iconScale} />
-					<BannerLabel label={label} detail={detail} />
+					<BannerLabel label={label} detail={detail} quiet={quiet} />
 					<CountBadge count={badge} />
-					<ArrowRight size={18} color={colors.paper} />
+					<ArrowRight size={18} color={glyphColor} />
 				</Animated.View>}
 			</Pressable>
 		</Pressable>

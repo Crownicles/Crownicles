@@ -127,7 +127,8 @@ locally: a screen that declares its own `standing`, `entry` or dark-banner style
 | --- | --- |
 | `Standing` | the identity banner opening a screen: emblem, caption, title, subtitle |
 | `Figures` | a bordered row of headline numbers, unit emoji included |
-| `ActionBanner` | the one main action, as a dark pressable bar |
+| `ActionBanner` | the one main action, as a dark pressable bar; `quiet` for a second one beside it |
+| `Notice` | what the player must see before acting (danger, debt), where a `StoryNote` would be skipped |
 | `LockHint` | the single line saying why something is closed |
 | `ExpandableList` / `ExpandableEntry` | any list whose items have details |
 | `ActionStack` | the actions a page offers under a list, spaced from it as a sheet would space them |

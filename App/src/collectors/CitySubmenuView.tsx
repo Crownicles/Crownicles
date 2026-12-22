@@ -110,7 +110,11 @@ export function CitySubmenuView({
 		...overlay ? { overlay } : {}
 	};
 	const InteractiveSubmenu = INTERACTIVE_SUBMENUS[view];
-	const summary = useCitySnapshotSummary(view, snapshot);
+	const summary = useCitySnapshotSummary(view, snapshot, item => {
+		if (!locked) {
+			onNavigate(item);
+		}
+	});
 	if (InteractiveSubmenu) {
 		return <Page {...page}><InteractiveSubmenu /></Page>;
 	}

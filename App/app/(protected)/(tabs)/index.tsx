@@ -78,7 +78,9 @@ import {
 import {
 	ActivityExitOutcomeScreen, ActivityExits
 } from "@/src/components/ActivityExits";
-import { DeathThreats } from "@/src/components/DeathThreats";
+import {
+	DeathThreat, DebtNotice
+} from "@/src/components/DeathThreats";
 import {
 	isAlterationReport, reportReadyAt
 } from "@/src/display/ReportTiming";
@@ -674,7 +676,15 @@ function travelTitle(context: AdventureContext): string {
 	if (journeyStage(context) === JOURNEY_STAGES.ARRIVED) {
 		return i18n.t("app:adventure.travel.arrivedTitle");
 	}
-	const { lastSmallEventId } = context.packet;
+	const {
+		healthAlert, affectionSheet, lastSmallEventId
+	} = context.packet;
+	if (healthAlert) {
+		return i18n.t("app:adventure.travel.titleThreatened");
+	}
+	if (affectionSheet) {
+		return i18n.t("app:adventure.travel.titleAffected");
+	}
 	const lastSmallEvent = lastSmallEventId ? AppIcons.getIconOrNull(`smallEvents.${lastSmallEventId}`) : null;
 	return lastSmallEvent
 		? i18n.t("app:adventure.travel.titleWithLastEvent", { smallEvent: lastSmallEvent })
@@ -1009,7 +1019,7 @@ function AdventureActions({
 			reportAction={actions.reportAction}
 			advance={actions.advance}
 		/>
-		<ActivityExits packet={packet} />
+		<ActivityExits packet={packet} quiet={!exitReplacesReport(packet, actions.reportReady) || tokenOffer(packet, actions.reportReady) !== null} />
 	</View>;
 }
 
@@ -1027,9 +1037,10 @@ function AdventureSheet({
 	return (
 		<Screen>
 			<AdventureHeader packet={packet} dash={dash} />
+			<DeathThreat packet={packet} />
 			<AdventureActions packet={packet} actions={actions} />
 			{packet.affectionSheet ? <AffectionCard sheet={packet.affectionSheet} /> : null}
-			<DeathThreats packet={packet} />
+			<DebtNotice packet={packet} />
 			{contestRunning ? <ContestTips packet={packet} reportReady={actions.reportReady} /> : null}
 			{advice ? <StoryNote>{advice}</StoryNote> : null}
 			<MissionRewardsBanner />

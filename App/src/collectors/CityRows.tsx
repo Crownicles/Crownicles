@@ -179,15 +179,20 @@ function directReactionEntry(item: CityReactionItem, props: CityRowsProps, now: 
 	/>;
 }
 
+/** The price is repeated on the button that spends it. */
+function acceptLabel(price: string | undefined): string {
+	return price ? i18n.t("app:collector.acceptWithPrice", { price: plainStory(price) }) : i18n.t("app:collector.accept");
+}
+
 /** The button of an unfolded row, worded after its action when the menu says how. */
 function confirmationBanner(confirm: RowConfirm | undefined, {
-	pending, lock, onPress
+	price, pending, lock, onPress
 }: {
-	pending: boolean; lock: Lock | undefined; onPress: () => void;
+	price: string | undefined; pending: boolean; lock: Lock | undefined; onPress: () => void;
 }): ReactNode {
 	return <ActionBanner
 		icon={confirm?.icon ?? Check}
-		label={confirm?.label ?? i18n.t("app:collector.accept")}
+		label={confirm?.label ?? acceptLabel(price)}
 		pending={pending}
 		onPress={onPress}
 		{...lock ? { lock } : {}}
@@ -223,6 +228,7 @@ function confirmedReactionEntry(item: CityReactionItem, props: CityRowsProps, {
 	>
 		{props.rowDetails?.(reaction, snapshot)}
 		{confirmationBanner(props.rowConfirm?.(reaction, snapshot), {
+			price: props.rowEnd(reaction, snapshot),
 			pending: props.locked,
 			lock,
 			onPress: (): void => {

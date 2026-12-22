@@ -1,9 +1,11 @@
 import {
 	ReactNode, useState
 } from "react";
+import { useRouter } from "expo-router";
 import {
-	AffectionNotice, AffectionSheet
+	AffectionNotice, AffectionSheet, REMEDY_SOURCES
 } from "ws-packets/src/objects/Affection";
+import { useAfterDismissal } from "@/src/design/useAfterDismissal";
 import {
 	Card, EntryRow, ExpandableEntry, ExpandableList, LockHint
 } from "@/src/design/Sections";
@@ -27,20 +29,29 @@ export function AffectionEmblem({ affectionId }: { affectionId: string }): React
 	return icon ? <TwemojiIcon emoji={icon} size={Theme.dimensions.headerIcon} /> : null;
 }
 
-function RemedyRow({ remedy }: { remedy: RemedyLine }): ReactNode {
+/** Where a remedy is taken, when the app has a screen for it: the row then leads there. */
+export type RemedyRoute = (remedy: RemedyLine) => (() => void) | undefined;
+
+function RemedyRow({
+	remedy, routeTo
+}: {
+	remedy: RemedyLine; routeTo: RemedyRoute | undefined;
+}): ReactNode {
+	const go = remedy.ready ? routeTo?.(remedy) : undefined;
 	return <EntryRow
 		{...remedy.icon ? { emblem: <TwemojiIcon emoji={remedy.icon} size={Theme.dimensions.headerIcon} /> } : {}}
 		title={remedy.name}
 		subtitle={remedy.source}
 		{...remedy.ready ? { end: i18n.t("app:affection.atHand") } : {}}
+		{...go ? { onPress: go } : {}}
 	/>;
 }
 
 /** Everything the player should know of their affection: what it does, until when, and how to be rid of it from here. */
 export function AffectionDetails({
-	sheet, currentTime
+	sheet, currentTime, routeTo
 }: {
-	sheet: AffectionSheet; currentTime: number;
+	sheet: AffectionSheet; currentTime: number; routeTo?: RemedyRoute;
 }): ReactNode {
 	const remedies = remedyLines(sheet, currentTime);
 	return <>
@@ -51,13 +62,19 @@ export function AffectionDetails({
 		{remedies.length > 0
 			? <>
 				<SectionHeader>{i18n.t("app:affection.remedies")}</SectionHeader>
-				<ExpandableList>{remedies.map(remedy => <RemedyRow key={remedy.name} remedy={remedy} />)}</ExpandableList>
+				<ExpandableList>{remedies.map(remedy => <RemedyRow key={remedy.name} remedy={remedy} routeTo={routeTo} />)}</ExpandableList>
 			</>
 			: null}
 		{sheet.easedByHealthPotions && sheet.endTime > currentTime
 			? <Note>{i18n.t("app:affection.healthPotions", { count: gameRules().affections.healthPotionMinutesPerPoint })}</Note>
 			: null}
 	</>;
+}
+
+/** A remedy the player carries is drunk from the inventory, wherever they are. */
+export function useInventoryRemedyRoute(): RemedyRoute {
+	const router = useRouter();
+	return remedy => remedy.at === REMEDY_SOURCES.INVENTORY ? (): void => router.navigate("/profile/inventory") : undefined;
 }
 
 type AffectionRowProps = {
@@ -73,15 +90,25 @@ function AffectionRow({
 }: AffectionRowProps): ReactNode {
 	const [expanded, setExpanded] = useState(false);
 	const currentTime = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
+	const inventoryRoute = useInventoryRemedyRoute();
+	const departure = useAfterDismissal();
+	const routeTo: RemedyRoute = remedy => {
+		const go = inventoryRoute(remedy);
+		return go && ((): void => {
+			departure.defer(go);
+			setExpanded(false);
+		});
+	};
 	return <ExpandableEntry
 		emblem={<AffectionEmblem affectionId={sheet.affectionId} />}
 		label={affectionName(sheet.affectionId)}
 		caption={caption(currentTime)}
 		expanded={expanded}
 		onToggle={(): void => setExpanded(!expanded)}
+		onDismissed={departure.onDismissed}
 		testID="affection-details"
 	>
-		<AffectionDetails sheet={sheet} currentTime={currentTime} />
+		<AffectionDetails sheet={sheet} currentTime={currentTime} routeTo={routeTo} />
 	</ExpandableEntry>;
 }
 

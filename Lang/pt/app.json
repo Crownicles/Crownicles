@@ -614,7 +614,8 @@
     },
     "arenaVeteranDuel": {
       "refuse": "Adiar o duelo"
-    }
+    },
+    "acceptWithPrice": "Confirmar · {{price}}"
   },
   "tabs": {
     "arena": "Arena",
@@ -678,7 +679,9 @@
       "heading": "A caminho de {{destination}}",
       "arrivedEyebrow": "Relatório · chegada",
       "arrivedTitle": "Chegou ao seu destino",
-      "arrivedSubtitle": "{{destination}} está à vista: continue a aventura para descobrir o que lá o espera."
+      "arrivedSubtitle": "{{destination}} está à vista: continue a aventura para descobrir o que lá o espera.",
+      "titleThreatened": "Todo o cuidado é pouco",
+      "titleAffected": "Avança apesar do seu estado"
     },
     "alteration": {
       "eyebrow": "Relatório · efeito",
@@ -2425,7 +2428,8 @@
       "healthAffected": "O seu estado pesa na sua saúde",
       "lost": "Perdeu-se no caminho",
       "lostTowards": "Parte ao acaso em direção a {{destination}}."
-    }
+    },
+    "choicesMasked": "O seu estado baralha as escolhas: não consegue lê-las, mas pode escolher na mesma."
   },
   "quests": {
     "title": "Demandas",

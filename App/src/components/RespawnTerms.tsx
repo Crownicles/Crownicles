@@ -73,11 +73,41 @@ export function FullRecovery({ fullRecoveryAt }: { fullRecoveryAt: number }): Re
 	}} />;
 }
 
+/** A debt that is only what the bill just added would be read as a second one. */
+function isWorthALine(quote: RespawnQuote, { amount }: typeof CHARGES[number]): boolean {
+	return quote[amount] > 0 && !(amount === "debt" && quote.debt === quote.debtAdded);
+}
+
 /** What coming back now costs and gives, weighed against resting some more. */
-export function RespawnTerms({
-	quote, collector, onChoose, onAccept, submitting
+export function RespawnTerms({ quote }: { quote: RespawnQuote }): ReactNode {
+	return <>
+		<Figures items={[
+			{
+				caption: i18n.t("app:death.terms.health"),
+				value: `${formatNumber(quote.health)} / ${formatNumber(quote.maxHealth)}`,
+				unit: "health"
+			}
+		]} />
+		<FullRecovery fullRecoveryAt={quote.fullRecoveryAt} />
+		<SectionHeader>{i18n.t("commands:respawn.confirm.costTitle")}</SectionHeader>
+		<Card>
+			{CHARGES.filter(charge => isWorthALine(quote, charge)).map(charge => <Fact
+				key={charge.label}
+				label={i18n.t(`app:death.terms.${charge.label}`)}
+				value={formatNumber(quote[charge.amount])}
+				unit={charge.unit}
+			/>)}
+			{quote.repairBill > 0 ? <BillExplanation /> : null}
+		</Card>
+		{quote.alterationId ? <StoryNote>{i18n.t("app:death.terms.alteration", { alteration: affectionName(quote.alterationId) })}</StoryNote> : null}
+		{quote.debt > 0 ? <StoryNote>{i18n.t("commands:respawn.confirm.frozen")}</StoryNote> : null}
+	</>;
+}
+
+/** The answer to the terms, kept in sight under them however long the bill is. */
+export function RespawnDecision({
+	collector, onChoose, onAccept, submitting
 }: {
-	quote: RespawnQuote;
 	collector: ReactionCollectorCreation;
 	onChoose: (index: number) => void;
 
@@ -90,26 +120,6 @@ export function RespawnTerms({
 	} = useCollectorAnswer(collector, onChoose, submitting);
 	const reactionIndex = (kind: string): number => collector.reactions.findIndex(reaction => reaction.type === kind);
 	return <>
-		<Figures items={[
-			{
-				caption: i18n.t("app:death.terms.health"),
-				value: `${formatNumber(quote.health)} / ${formatNumber(quote.maxHealth)}`,
-				unit: "health"
-			}
-		]} />
-		<FullRecovery fullRecoveryAt={quote.fullRecoveryAt} />
-		<SectionHeader>{i18n.t("commands:respawn.confirm.costTitle")}</SectionHeader>
-		<Card>
-			{CHARGES.filter(charge => quote[charge.amount] > 0).map(charge => <Fact
-				key={charge.label}
-				label={i18n.t(`app:death.terms.${charge.label}`)}
-				value={formatNumber(quote[charge.amount])}
-				unit={charge.unit}
-			/>)}
-			{quote.repairBill > 0 ? <BillExplanation /> : null}
-		</Card>
-		{quote.alterationId ? <StoryNote>{i18n.t("app:death.terms.alteration", { alteration: affectionName(quote.alterationId) })}</StoryNote> : null}
-		{quote.debt > 0 ? <StoryNote>{i18n.t("commands:respawn.confirm.frozen")}</StoryNote> : null}
 		<ActionBanner
 			icon={HeartPulse}
 			label={i18n.t("app:death.terms.accept")}

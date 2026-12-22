@@ -614,7 +614,8 @@
     },
     "arenaVeteranDuel": {
       "refuse": "Aplazar el duelo"
-    }
+    },
+    "acceptWithPrice": "Confirmar · {{price}}"
   },
   "tabs": {
     "arena": "Arena",
@@ -678,7 +679,9 @@
       "heading": "En camino hacia {{destination}}",
       "arrivedEyebrow": "Informe · llegada",
       "arrivedTitle": "Has llegado a tu destino",
-      "arrivedSubtitle": "{{destination}} está a la vista: continúa la aventura para descubrir lo que te espera allí."
+      "arrivedSubtitle": "{{destination}} está a la vista: continúa la aventura para descubrir lo que te espera allí.",
+      "titleThreatened": "Toca andarse con cuidado",
+      "titleAffected": "Avanzas a pesar de tu estado"
     },
     "alteration": {
       "eyebrow": "Informe · alteración",
@@ -2425,7 +2428,8 @@
       "healthAffected": "Tu estado pasa factura a tu salud",
       "lost": "Has perdido el camino",
       "lostTowards": "Partes al azar hacia {{destination}}."
-    }
+    },
+    "choicesMasked": "Tu estado enturbia las opciones: no puedes leerlas, pero aún puedes elegir."
   },
   "quests": {
     "title": "Grandes misiones",

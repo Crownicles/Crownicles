@@ -229,14 +229,16 @@ export function FarewellPage({
 	eyebrow: string;
 	eyebrowColor: string;
 	title: string;
-	description: string;
+
+	/** Left out once the page has more precise things to say below. */
+	description?: string;
 }): ReactNode {
 	const styles = useStyles();
 	return <View style={styles.page}>
 		{emblem}
 		<Text style={[styles.eyebrow, { color: eyebrowColor }]}>{eyebrow}</Text>
 		<Text style={styles.title}>{title}</Text>
-		<Text style={styles.description}>{description}</Text>
+		{description ? <Text style={styles.description}>{description}</Text> : null}
 	</View>;
 }
 

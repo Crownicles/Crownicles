@@ -546,6 +546,15 @@ export function CountBadge({
 	</View>;
 }
 
+/** A lone word too long for its tile shrinks a little: broken in two, it would not read. */
+const ONE_WORD_FIT = {
+	numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.75
+} as const;
+
+function isOneWord(label: string): boolean {
+	return !label.trim().includes(" ");
+}
+
 function QuickActionContent({
 	icon, label, iconScale, badge
 }: {
@@ -556,7 +565,7 @@ function QuickActionContent({
 		<Animated.View style={iconScale ? { transform: [{ scale: iconScale }] } : undefined}>
 			<TwemojiIcon emoji={icon} size={Theme.dimensions.quickActionIcon} />
 		</Animated.View>
-		<Text style={styles.quickActionLabel}>{label}</Text>
+		<Text style={styles.quickActionLabel} {...isOneWord(label) ? ONE_WORD_FIT : {}}>{label}</Text>
 		{badge ? <View style={styles.quickActionBadge}><CountBadge count={badge} /></View> : null}
 	</>;
 }

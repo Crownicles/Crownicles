@@ -728,8 +728,8 @@ describe("AdventureCollector", () => {
 		await fireEvent.press(screen.getByText(CITY_REACTION_KINDS.BUY_HOME));
 		expect(onChoose).not.toHaveBeenCalled();
 
-		await fireEvent.press(screen.getByText("app:collector.accept"));
-		expect(screen.queryByText("app:collector.accept")).toBeNull();
+		await fireEvent.press(screen.getByText("app:collector.acceptWithPrice"));
+		expect(screen.queryByText("app:collector.acceptWithPrice")).toBeNull();
 		expect(onChoose).toHaveBeenCalledWith(1);
 	});
 
@@ -740,7 +740,7 @@ describe("AdventureCollector", () => {
 		await fireEvent.press(screen.getByText("app:city.actions.notary"));
 		await fireEvent.press(screen.getByText(CITY_REACTION_KINDS.BUY_HOME));
 
-		await fireEvent.press(screen.getByText("app:collector.accept"));
+		await fireEvent.press(screen.getByText("app:collector.acceptWithPrice"));
 		expect(onChoose).not.toHaveBeenCalled();
 	});
 
@@ -750,10 +750,10 @@ describe("AdventureCollector", () => {
 		await render(<CityMenu collector={cityInn()} onChoose={onChoose} submitting={false} />);
 		await fireEvent.press(screen.getByText("app:city.labels.inn"));
 		await fireEvent.press(screen.getByText("commands:report.city.inns.meals.soup"));
-		expect(screen.getByText("app:collector.accept")).toBeTruthy();
+		expect(screen.getByText("app:collector.acceptWithPrice")).toBeTruthy();
 
-		await fireEvent.press(screen.getByText("app:collector.accept"));
-		expect(screen.queryByText("app:collector.accept")).toBeNull();
+		await fireEvent.press(screen.getByText("app:collector.acceptWithPrice"));
+		expect(screen.queryByText("app:collector.acceptWithPrice")).toBeNull();
 		expect(onChoose).toHaveBeenCalledWith(1);
 	});
 
@@ -769,7 +769,7 @@ describe("AdventureCollector", () => {
 		expect(screen.getByText("app:city.locks.roomCooldown")).toBeTruthy();
 
 		await fireEvent.press(screen.getByText("commands:report.city.inns.meals.soup"));
-		await fireEvent.press(screen.getByText("app:collector.accept"));
+		await fireEvent.press(screen.getByText("app:collector.acceptWithPrice"));
 		expect(onChoose).not.toHaveBeenCalled();
 	});
 
@@ -787,7 +787,7 @@ describe("AdventureCollector", () => {
 		await fireEvent.press(screen.getByText("app:city.actions.notary"));
 		await fireEvent.press(screen.getByText(CITY_REACTION_KINDS.BUY_HOME));
 		await screen.rerender(<CityMenu collector={cityHomePurchase(1_500)} onChoose={refreshedChoice} submitting={false} />);
-		await fireEvent.press(screen.getByText("app:collector.accept"));
+		await fireEvent.press(screen.getByText("app:collector.acceptWithPrice"));
 		expect(refreshedChoice).toHaveBeenCalledWith(1);
 		expect(staleChoice).not.toHaveBeenCalled();
 	});

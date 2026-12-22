@@ -28,5 +28,5 @@ function eventWarnings(data: ReactionCollectorData): string[] {
 
 /** What the affection of the player may do to the choice they are about to make, told before they make it. */
 export function choiceWarnings(data: ReactionCollectorData): string[] {
-	return [...choicesMasked(data) ? [i18n.t("models:alterations.effects.masksChoices")] : [], ...eventWarnings(data)];
+	return [...choicesMasked(data) ? [i18n.t("app:affection.choicesMasked")] : [], ...eventWarnings(data)];
 }

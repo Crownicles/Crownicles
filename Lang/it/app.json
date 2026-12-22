@@ -614,7 +614,8 @@
     },
     "arenaVeteranDuel": {
       "refuse": "Rimanda il duello"
-    }
+    },
+    "acceptWithPrice": "Conferma · {{price}}"
   },
   "tabs": {
     "arena": "Arena",
@@ -678,7 +679,9 @@
       "heading": "In viaggio verso {{destination}}",
       "arrivedEyebrow": "Rapporto · arrivo",
       "arrivedTitle": "Siete arrivati a destinazione",
-      "arrivedSubtitle": "{{destination}} è in vista: continuate l'avventura per scoprire che cosa vi aspetta."
+      "arrivedSubtitle": "{{destination}} è in vista: continuate l'avventura per scoprire che cosa vi aspetta.",
+      "titleThreatened": "La prudenza è d'obbligo",
+      "titleAffected": "Avanzate nonostante il vostro stato"
     },
     "alteration": {
       "eyebrow": "Rapporto · alterazione",
@@ -2425,7 +2428,8 @@
       "healthAffected": "Il vostro stato pesa sulla vostra salute",
       "lost": "Avete perso la strada",
       "lostTowards": "Vi incamminate a caso verso {{destination}}."
-    }
+    },
+    "choicesMasked": "Il vostro stato confonde le scelte: non riuscite a leggerle, ma potete comunque scegliere."
   },
   "quests": {
     "title": "Quest",

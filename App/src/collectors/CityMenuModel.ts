@@ -4,6 +4,9 @@ import {
 	CityMobileSnapshot,
 	ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
+import {
+	ALTERATION_REMEDIES, AlterationRemedy
+} from "ws-packets/src/objects/Affection";
 import type {
 	CityEntry,
 	CityGroup,
@@ -478,6 +481,16 @@ export function careNavigation(snapshot: CityMobileSnapshot | undefined): CityLi
 		...snapshot?.home?.owned?.hasBed && bedHelps ? [navigationItem("homeBed", "care-bed")] : [],
 		...snapshot?.notaryDebt ? [] : (snapshot?.inns ?? []).map(inn => innNavigationItem(inn.innId))
 	];
+}
+
+/** The place of the city that gives a remedy: the bed of the player before the inn, which is paid for. */
+export function remedyPlace(remedy: AlterationRemedy, snapshot: CityMobileSnapshot): CityNavigationItem | undefined {
+	const places = careNavigation(snapshot).filter(item => item.kind === "navigation");
+	switch (remedy) {
+		case ALTERATION_REMEDIES.BED: return places[0];
+		case ALTERATION_REMEDIES.MEAL: return places.find(place => place.view === "inn");
+		default: return undefined;
+	}
 }
 
 export function submenuTitle(view: CitySubmenu, innId?: string): {

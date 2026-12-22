@@ -13,9 +13,11 @@ import { plantName } from "@/src/display/Resources";
 import { renderCityNotarySummary } from "@/src/collectors/CityNotarySummary";
 import { useColors } from "@/src/design/ThemeContext";
 import type { Palette } from "@/src/design/Theme";
-import type { CitySubmenu } from "@/src/collectors/CityCollector";
+import type {
+	CityNavigationItem, CitySubmenu
+} from "@/src/collectors/CityCollector";
 
-type SummaryRenderer = (snapshot: CityMobileSnapshot, colors: Palette) => ReactNode;
+type SummaryRenderer = (snapshot: CityMobileSnapshot, colors: Palette, onNavigate: ((item: CityNavigationItem) => void) | undefined) => ReactNode;
 type OwnedHome = NonNullable<NonNullable<CityMobileSnapshot["home"]>["owned"]>;
 
 function renderInnSummary(snapshot: CityMobileSnapshot, colors: Palette): ReactNode {
@@ -203,7 +205,7 @@ function renderGuildSummary(snapshot: CityMobileSnapshot): ReactNode {
 }
 
 const SUMMARY_RENDERERS: Partial<Record<CitySubmenu, SummaryRenderer>> = {
-	care: snapshot => <CityCareSummary snapshot={snapshot} />,
+	care: (snapshot, _colors, onNavigate) => <CityCareSummary snapshot={snapshot} onNavigate={onNavigate} />,
 	inn: renderInnSummary,
 	home: renderHomeSummary,
 	homeBed: renderHomeBedSummary,
@@ -216,7 +218,7 @@ const SUMMARY_RENDERERS: Partial<Record<CitySubmenu, SummaryRenderer>> = {
 };
 
 /** The figures heading a submenu, or null when it has none: the first section then opens the page. */
-export function useCitySnapshotSummary(view: CitySubmenu, snapshot?: CityMobileSnapshot): ReactNode {
+export function useCitySnapshotSummary(view: CitySubmenu, snapshot?: CityMobileSnapshot, onNavigate?: (item: CityNavigationItem) => void): ReactNode {
 	const colors = useColors();
-	return snapshot ? SUMMARY_RENDERERS[view]?.(snapshot, colors) ?? null : null;
+	return snapshot ? SUMMARY_RENDERERS[view]?.(snapshot, colors, onNavigate) ?? null : null;
 }
