@@ -72,14 +72,16 @@ function collectJoinChoice(message: Message, row: ActionRowBuilder<StringSelectM
 	const lng = interaction.userLanguage;
 	const collector = message.createMessageComponentCollector({
 		filter: menuInteraction => menuInteraction.customId === JOIN_MENU_ID,
-		time: Constants.MESSAGES.COLLECTOR_TIME,
-		max: 1
+		time: Constants.MESSAGES.COLLECTOR_TIME
 	});
 	collector.on("collect", async (menuInteraction: StringSelectMenuInteraction) => {
 		if (menuInteraction.user.id !== interaction.user.id) {
 			await sendInteractionNotForYou(menuInteraction.user, menuInteraction, lng);
 			return;
 		}
+
+		// Only the choice of the player closes the menu, not the click of somebody else
+		collector.stop();
 		await menuInteraction.deferUpdate();
 		PacketUtils.sendPacketToBackend(context, makePacket(CommandGuildJoinPacketReq, { guildId: Number(menuInteraction.values[0]) }));
 	});

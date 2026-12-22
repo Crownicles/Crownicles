@@ -21,7 +21,10 @@ describe("MqttTopicUtils", () => {
 		["notifications", (prefix: MqttPrefix): string => MqttTopicUtils.getNotificationsTopic(prefix), "prod/crownicles_notifications"],
 		["notifications consumer", (prefix: MqttPrefix): string => MqttTopicUtils.getNotificationsConsumerId(prefix), "prod/notifications-consumer"],
 		["shard manager", (prefix: MqttPrefix): string => MqttTopicUtils.getDiscordShardManagerTopic(prefix), "prod/crownicles_shard_manager"],
-		["websocket", (prefix: MqttPrefix): string => MqttTopicUtils.getWebSocketTopic(prefix), "prod/crownicles_websocket"]
+		["websocket", (prefix: MqttPrefix): string => MqttTopicUtils.getWebSocketTopic(prefix), "prod/crownicles_websocket"],
+		["notification preferences request", (prefix: MqttPrefix): string => MqttTopicUtils.getDiscordNotificationPreferencesRequestTopic(prefix), "prod/crownicles_discord_notification_preferences_request"],
+		["app notifications", (prefix: MqttPrefix): string => MqttTopicUtils.getAppNotificationsTopic(prefix), "prod/crownicles_app_notifications"],
+		["app notifications consumer", (prefix: MqttPrefix): string => MqttTopicUtils.getAppNotificationsConsumerId(prefix), "prod/app-notifications-consumer"]
 	])("builds the %s topic under the prefix", (_name, topicOf, expected) => {
 		expect(topicOf(createMqttPrefix("prod"))).toBe(expected);
 	});
