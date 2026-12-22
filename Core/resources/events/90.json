@@ -93,7 +93,10 @@
             ]
           },
           "money": 100,
-          "health": 5
+          "health": 5,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "11": {
           "requirements": {
@@ -264,7 +267,10 @@
               19
             ]
           },
-          "health": 5
+          "health": 5,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "4": {
           "requirements": {

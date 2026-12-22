@@ -35,7 +35,9 @@
     },
     "goAway": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "forceLeaveCity": true
+        },
         "1": {
           "effect": "occupied",
           "lostTime": 10,
