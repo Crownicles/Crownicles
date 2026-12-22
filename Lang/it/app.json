@@ -302,7 +302,7 @@
       "expedition": "Talismano di ancoraggio",
       "clone": "Talismano di clonazione",
       "harvest": "Cuore silvestre",
-      "veil": "$t(models:talisman.veil)"
+      "veil": "Talismano del Velo"
     },
     "remedyPocket": "Tasca dei rimedi",
     "emptyRemedyPocket": "Nessun rimedio nella tasca",
@@ -1310,7 +1310,8 @@
         "liked": "{emote:expedition.liked} Prospera in",
         "disliked": "{emote:expedition.disliked} Diffida di",
         "abilities": "Attitudini"
-      }
+      },
+      "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
       "missingHealth": "Vi mancano {{missing, number}} punti vita.",
@@ -1583,7 +1584,7 @@
       "noGems": "Non avete abbastanza gemme per questa traversata."
     },
     "respawnedAlteration": "{{alteration}}: ancora {{time}}.",
-    "respawnedDebt": "Debito con il notaio: {{debt}}. Il vostro denaro resta bloccato finché non è rimborsato."
+    "respawnTitle": "Di nuovo in avventura"
   },
   "battle": {
     "story": {
@@ -2399,7 +2400,6 @@
       "eventEnd": "Fino alla fine del prossimo evento",
       "destinationChoice": "Fino alla prossima scelta di destinazione"
     },
-    "naturalEnd": "Fine naturale",
     "inherited": "Mantiene anche gli effetti di: {{affection}}.",
     "remedies": "Rimedi",
     "atHand": "A portata di mano",

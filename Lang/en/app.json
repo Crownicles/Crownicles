@@ -302,7 +302,7 @@
       "expedition": "Anchoring Talisman",
       "clone": "Cloning Talisman",
       "harvest": "Sylvan Heart",
-      "veil": "$t(models:talisman.veil)"
+      "veil": "Veil Talisman"
     },
     "remedyPocket": "Remedy pocket",
     "emptyRemedyPocket": "No remedy in the pocket",
@@ -1310,7 +1310,8 @@
         "liked": "{emote:expedition.liked} Thrives in",
         "disliked": "{emote:expedition.disliked} Is wary of",
         "abilities": "Abilities"
-      }
+      },
+      "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
       "missingHealth": "You are missing {{missing, number}} health points.",
@@ -1583,7 +1584,7 @@
       "noGems": "You don't have enough gems for this crossing."
     },
     "respawnedAlteration": "{{alteration}}: {{time}} left.",
-    "respawnedDebt": "Debt at the notary's office: {{debt}}. Your money is frozen until it is repaid."
+    "respawnTitle": "Back to your adventure"
   },
   "battle": {
     "story": {
@@ -2399,7 +2400,6 @@
       "eventEnd": "Until the end of the next event",
       "destinationChoice": "Until the next destination choice"
     },
-    "naturalEnd": "Natural end",
     "inherited": "Also keeps the effects of: {{affection}}.",
     "remedies": "Remedies",
     "atHand": "At hand",

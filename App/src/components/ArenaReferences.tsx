@@ -230,12 +230,12 @@ function KingGuardHistoryEntry({ entry }: { entry: KingGuardFightHistoryEntry })
 			<View style={styles.meta}>
 				{classIcon ? <TwemojiIcon emoji={classIcon} size={12} /> : null}
 				<Text style={styles.metaText} numberOfLines={1}>{i18n.t(`models:classes.${entry.classes.opponent}`)} · {i18n.t("app:battle.level", { level: entry.kingGuard.level })}</Text>
-				<Text style={[styles.metaText, styles.metaDate]}>· {missionDate(entry.date)}</Text>
+			</View>
+			<View style={styles.meta}>
+				<Text style={[styles.metaText, styles.metaDate]}>{missionDate(entry.date)} ·</Text>
+				<Text style={styles.metaText} numberOfLines={1}>{i18n.t("app:arena.history.noGloryAtStake")}</Text>
 			</View>
 			<HistoryAffections affections={entry.affections} />
-		</View>
-		<View style={styles.end}>
-			<Text style={styles.metaText}>{i18n.t("app:arena.history.noGloryAtStake")}</Text>
 		</View>
 	</View>;
 }

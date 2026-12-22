@@ -302,7 +302,7 @@
       "expedition": "Ankertalisman",
       "clone": "Klon-Talisman",
       "harvest": "Sylvesterherz",
-      "veil": "$t(models:talisman.veil)"
+      "veil": "Talisman des Schleiers"
     },
     "remedyPocket": "Heilmittelfach",
     "emptyRemedyPocket": "Kein Heilmittel im Fach",
@@ -1310,7 +1310,8 @@
         "liked": "{emote:expedition.liked} Fühlt sich wohl in",
         "disliked": "{emote:expedition.disliked} Misstraut",
         "abilities": "Fähigkeiten"
-      }
+      },
+      "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
       "missingHealth": "Ihnen fehlen {{missing, number}} Lebenspunkte.",
@@ -1583,7 +1584,7 @@
       "noGems": "Sie haben nicht genug Edelsteine für diese Überfahrt."
     },
     "respawnedAlteration": "{{alteration}}: noch {{time}}.",
-    "respawnedDebt": "Schulden beim Notar: {{debt}}. Ihr Geld ist eingefroren, bis sie beglichen sind."
+    "respawnTitle": "Zurück im Abenteuer"
   },
   "battle": {
     "story": {
@@ -2399,7 +2400,6 @@
       "eventEnd": "Bis zum Ende des nächsten Ereignisses",
       "destinationChoice": "Bis zur nächsten Wahl eines Reiseziels"
     },
-    "naturalEnd": "Natürliches Ende",
     "inherited": "Behält auch die Wirkungen von: {{affection}}.",
     "remedies": "Heilmittel",
     "atHand": "Zur Hand",

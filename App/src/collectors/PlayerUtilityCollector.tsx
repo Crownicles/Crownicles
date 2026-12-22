@@ -79,9 +79,9 @@ export function utilityPacketRefusal(packet: FromServerPacket): string | null {
 	return utilityRefusal((packet as PlayerUtilityRes).outcome);
 }
 
-/** The bill was shown before the player came back: only what goes on afterwards is worth repeating. */
+/** The bill was shown before the player came back, and the report behind keeps the debt in sight. */
 function respawnResult({
-	health, maxHealth, alteration, debt
+	health, maxHealth, alteration
 }: RespawnResult): string {
 	return joinLines([
 		i18n.t("app:utilities.respawned", {
@@ -89,8 +89,7 @@ function respawnResult({
 		}),
 		alteration && i18n.t("app:utilities.respawnedAlteration", {
 			alteration: affectionName(alteration.effectId), time: formatDurationMinutes(alteration.duration)
-		}),
-		debt > 0 && i18n.t("app:utilities.respawnedDebt", { debt: formatMoney(debt) })
+		})
 	]);
 }
 
@@ -114,5 +113,5 @@ export function PlayerUtilityOutcome({
 	outcome: Outcome; onContinue: () => void;
 }): ReactNode {
 	const result = utilityResult(outcome);
-	return <Toast title={i18n.t("app:utilities.result")} {...result ? { subtitle: result } : {}} onDismiss={onContinue} />;
+	return <Toast title={i18n.t(outcome.type === "respawn" ? "app:utilities.respawnTitle" : "app:utilities.result")} {...result ? { subtitle: result } : {}} onDismiss={onContinue} />;
 }

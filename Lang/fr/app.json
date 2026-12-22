@@ -302,7 +302,7 @@
       "expedition": "Talisman d'ancrage",
       "clone": "Talisman de clonage",
       "harvest": "Cœur sylvestre",
-      "veil": "$t(models:talisman.veil)"
+      "veil": "Talisman du voile"
     },
     "remedyPocket": "Poche à remèdes",
     "emptyRemedyPocket": "Aucun remède dans la poche",
@@ -1310,7 +1310,8 @@
         "liked": "{emote:expedition.liked} Prospère dans",
         "disliked": "{emote:expedition.disliked} Se méfie de",
         "abilities": "Aptitudes"
-      }
+      },
+      "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
       "missingHealth": "Il vous manque {{missing, number}} points de vie.",
@@ -1583,7 +1584,7 @@
       "noGems": "Vous n'avez pas assez de gemmes pour cette traversée."
     },
     "respawnedAlteration": "{{alteration}} : encore {{time}}.",
-    "respawnedDebt": "Dette chez le notaire : {{debt}}. Votre argent est gelé tant qu'elle n'est pas remboursée."
+    "respawnTitle": "De retour dans l'aventure"
   },
   "battle": {
     "story": {
@@ -2399,7 +2400,6 @@
       "eventEnd": "Jusqu'à la fin du prochain évènement",
       "destinationChoice": "Jusqu'au prochain choix de destination"
     },
-    "naturalEnd": "Fin naturelle",
     "inherited": "Garde aussi les effets de : {{affection}}.",
     "remedies": "Remèdes",
     "atHand": "À portée",

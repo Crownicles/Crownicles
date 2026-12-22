@@ -302,7 +302,7 @@
       "expedition": "Talismã de ancoragem",
       "clone": "Talismã de clonagem",
       "harvest": "Coração Silvestre",
-      "veil": "$t(models:talisman.veil)"
+      "veil": "Talismã do véu"
     },
     "remedyPocket": "Bolso para remédios",
     "emptyRemedyPocket": "Nenhum remédio no bolso",
@@ -1310,7 +1310,8 @@
         "liked": "{emote:expedition.liked} Prospera em",
         "disliked": "{emote:expedition.disliked} Desconfia de",
         "abilities": "Aptidões"
-      }
+      },
+      "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
       "missingHealth": "Faltam-lhe {{missing, number}} pontos de vida.",
@@ -1583,7 +1584,7 @@
       "noGems": "Não tem gemas suficientes para esta travessia."
     },
     "respawnedAlteration": "{{alteration}}: ainda {{time}}.",
-    "respawnedDebt": "Dívida com o notário: {{debt}}. O seu dinheiro fica congelado enquanto ela não for paga."
+    "respawnTitle": "De volta à aventura"
   },
   "battle": {
     "story": {
@@ -2399,7 +2400,6 @@
       "eventEnd": "Até ao fim do próximo evento",
       "destinationChoice": "Até à próxima escolha de destino"
     },
-    "naturalEnd": "Fim natural",
     "inherited": "Mantém também os efeitos de: {{affection}}.",
     "remedies": "Remédios",
     "atHand": "À mão",

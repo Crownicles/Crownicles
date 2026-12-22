@@ -5,7 +5,7 @@ import {
 	AffectionNotice, AffectionSheet
 } from "ws-packets/src/objects/Affection";
 import {
-	Card, EntryRow, ExpandableEntry, ExpandableList, Figures, LockHint
+	Card, EntryRow, ExpandableEntry, ExpandableList, LockHint
 } from "@/src/design/Sections";
 import {
 	Note, SectionHeader, StoryNote
@@ -44,11 +44,6 @@ export function AffectionDetails({
 }): ReactNode {
 	const remedies = remedyLines(sheet, currentTime);
 	return <>
-		<Figures items={[
-			{
-				caption: i18n.t("app:affection.naturalEnd"), value: affectionTimeLeft(sheet, currentTime)
-			}
-		]} />
 		{sheet.inheritedFrom?.map(affectionId => <LockHint key={affectionId} lock={{
 			reason: i18n.t("app:affection.inherited", { affection: affectionName(affectionId) }), icon: Clock3
 		}} />)}

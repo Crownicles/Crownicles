@@ -63,7 +63,9 @@ async function runTreasuryDepositUnderLock(
 		async ([lockedGuild, lockedPlayer]) => {
 			if (lockedPlayer.guildId !== guildId) {
 				return {
-					packet: makePacket(CommandReportGuildDomainDepositTreasuryErrorRes, { error: GUILD_DOMAIN_ERROR.CANNOT_BUY }), logParams: null
+					packet: makePacket(CommandReportGuildDomainDepositTreasuryErrorRes, { error: GUILD_DOMAIN_ERROR.CANNOT_BUY }),
+					missionPackets: [],
+					logParams: null
 				};
 			}
 

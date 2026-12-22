@@ -302,7 +302,7 @@
       "expedition": "Talismán de Anclaje",
       "clone": "Talismán de Clonación",
       "harvest": "Corazón Silvestre",
-      "veil": "$t(models:talisman.veil)"
+      "veil": "Talismán del Velo"
     },
     "remedyPocket": "Bolsillo de remedios",
     "emptyRemedyPocket": "No hay remedios en el bolsillo",
@@ -1310,7 +1310,8 @@
         "liked": "{emote:expedition.liked} Prospera en",
         "disliked": "{emote:expedition.disliked} Desconfía de",
         "abilities": "Aptitudes"
-      }
+      },
+      "advice": "**{{pet}}** {{advice}}"
     },
     "care": {
       "missingHealth": "Te faltan {{missing, number}} puntos de vida.",
@@ -1583,7 +1584,7 @@
       "noGems": "No tienes suficientes gemas para esta travesía."
     },
     "respawnedAlteration": "{{alteration}}: quedan {{time}}.",
-    "respawnedDebt": "Deuda con el notario: {{debt}}. Tu dinero estará bloqueado hasta que la saldes."
+    "respawnTitle": "De vuelta a la aventura"
   },
   "battle": {
     "story": {
@@ -2399,7 +2400,6 @@
       "eventEnd": "Hasta el final del próximo evento",
       "destinationChoice": "Hasta la próxima elección de destino"
     },
-    "naturalEnd": "Fin natural",
     "inherited": "Conserva también los efectos de: {{affection}}.",
     "remedies": "Remedios",
     "atHand": "A mano",
