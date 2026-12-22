@@ -181,6 +181,9 @@ export abstract class FightConstants {
 				TENTACLE_SHIELD: "tentacleShield",
 				TITAN_FIRE_ATTACK: "titanFireAttack",
 				ABYSSAL_AURA: "abyssalAura",
+				RIVAL_SLASH: "rivalSlash",
+				STUDY_OPPONENT: "studyOpponent",
+				FRANTIC_STUDY: "franticStudy",
 				WOUND_STRIKE: "woundStrike"
 			},
 			PET: {

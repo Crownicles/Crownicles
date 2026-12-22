@@ -1144,9 +1144,25 @@
       "name_other": "Leinwandwurf Attacken"
     },
     "woundStrike": {
-      "customMessage": "zielt auf die Wunde des Gegners und schlägt dort zu, wo es am meisten wehtut.",
+      "customMessage": "hat auf diesen Angriff gewartet: Er weicht ihm aus und trifft seinen Gegner mitten in die Wunde.",
       "name_one": "Schlag in die Wunde",
-      "name_other": "Schläge in die Wunde"
+      "name_other": "Schläge in die Wunde",
+      "customMessageFail": "hatte mit allem gerechnet, nur nicht damit: Sein Schlag streift seinen Gegner kaum, und seine Deckung öffnet sich."
+    },
+    "rivalSlash": {
+      "name_one": "Schnitt",
+      "name_other": "Schnitte"
+    },
+    "studyOpponent": {
+      "customMessage": "tritt einen Schritt zurück und studiert den letzten Angriff seines Gegners: Er ist bereit, ihn wiederzusehen.",
+      "customMessageFail": "umkreist seinen Gegner, hat aber noch nichts Nützliches gesehen.",
+      "name_one": "Beobachtung",
+      "name_other": "Beobachtungen"
+    },
+    "franticStudy": {
+      "customMessage": "verliert die Ruhe und studiert bereits den letzten Angriff seines Gegners, die Waffe erhoben.",
+      "name_one": "Hektische Beobachtung",
+      "name_other": "Hektische Beobachtungen"
     }
   },
   "leagues": {
@@ -1896,7 +1912,7 @@
     },
     "sorren": {
       "name": "Sorren",
-      "description": "Ein kalter und schneller Duellant, der Brann den Titel des Arenameisters abgenommen hat. Er beobachtet seinen Gegner lange und schlägt dort zu, wo dieser schon verletzt ist."
+      "description": "Ein kalter und geduldiger Duellant, der Brann den Titel des Arenameisters abgenommen hat. Er studiert seinen Gegner, wartet, bis dieser sich wiederholt, und schlägt dort zu, wo er schon verletzt ist."
     }
   },
   "objects": {

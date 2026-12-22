@@ -32,7 +32,7 @@ const BOSS_ATTACK_PLANS: BossAttackPlan[] = [
 	},
 	{
 		monster: "sorren",
-		attacks: ["woundStrike"]
+		attacks: ["rivalSlash", "studyOpponent"]
 	}
 ];
 
@@ -66,7 +66,7 @@ describe("boss attack separation", () => {
 				const action = readJson(path.join(fightActionsPath, `${attackId}.json`));
 				expect(action.missionVariant).toBe(-1);
 				expect(typeof action.breath).toBe("number");
-				expect(["physical", "magic", "charge"]).toContain(action.type);
+				expect(["physical", "magic", "charge", "stats"]).toContain(action.type);
 			}
 		}
 	});

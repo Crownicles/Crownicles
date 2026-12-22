@@ -1144,9 +1144,25 @@
       "name_other": "Web shots"
     },
     "woundStrike": {
-      "customMessage": "aims at the opponent's wound and strikes where it hurts the most.",
+      "customMessage": "was waiting for that attack: he dodges it and strikes his opponent right in the wound.",
       "name_one": "Wound strike",
-      "name_other": "Wound strikes"
+      "name_other": "Wound strikes",
+      "customMessageFail": "expected anything but that: his blow barely grazes his opponent, and his guard opens."
+    },
+    "rivalSlash": {
+      "name_one": "Gash",
+      "name_other": "Gashes"
+    },
+    "studyOpponent": {
+      "customMessage": "takes a step back and studies his opponent's last attack: he is ready to see it again.",
+      "customMessageFail": "circles around his opponent, but has not seen anything useful yet.",
+      "name_one": "Observation",
+      "name_other": "Observations"
+    },
+    "franticStudy": {
+      "customMessage": "loses his calm and is already studying his opponent's last attack, weapon raised.",
+      "name_one": "Frantic observation",
+      "name_other": "Frantic observations"
     }
   },
   "leagues": {
@@ -1896,7 +1912,7 @@
     },
     "sorren": {
       "name": "Sorren",
-      "description": "A cold, quick duelist who took the title of arena champion from Brann. He watches his opponent for a long time, then strikes where they are already hurt."
+      "description": "A cold and patient duelist who took the title of arena champion from Brann. He studies his opponents, waits for them to repeat themselves and strikes where they are already hurt."
     }
   },
   "objects": {
