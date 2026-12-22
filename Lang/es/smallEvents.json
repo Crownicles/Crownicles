@@ -2914,7 +2914,7 @@
       "Brann te mira caminar y ve demasiado cansancio en ti para enfrentarte a Sorren. Te propondrá el duelo cuando tengas al menos el **{{energyPercent}} %** de tu energía."
     ],
     "duel": {
-      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, nivel **{{level}}**\n{emote:unitValues.energy} Te queda **{{energy, number}} / {{energyMax, number}}** de energía.\n\n¿Quieres enfrentarte a él ahora?",
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, nivel **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Te queda **{{energy, number}} / {{energyMax, number}}** de energía.\n\n¿Quieres enfrentarte a él ahora?",
       "refused": "Prefieres no combatir ahora. Brann no insiste y hace una señal a Sorren, que se aleja. El duelo será en otra ocasión.",
       "won": "Sorren suelta su arma y retrocede. Mira a Brann y se va sin decir una palabra. Brann engancha los cristales al velo y te lo pone alrededor del cuello: ya no necesita darse la vuelta a cada ruido.\n\n¡Recibes el $t(models:talisman.veil)! Tu afección ya no cuenta cuando un jugador te ataca.",
       "lost": "Sorren guarda su arma y se aleja. Brann te ayuda a levantarte: él también perdió ese combate. Te propondrá la revancha cuando hayas recuperado las fuerzas."

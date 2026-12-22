@@ -2914,7 +2914,7 @@
       "Brann sieht Ihnen beim Gehen zu und findet Sie zu müde, um gegen Sorren anzutreten. Er wird Ihnen das Duell anbieten, wenn Sie mindestens **{{energyPercent}} %** Ihrer Energie haben."
     ],
     "duel": {
-      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, Stufe **{{level}}**\n{emote:unitValues.energy} Sie haben noch **{{energy, number}} / {{energyMax, number}}** Energie.\n\nMöchten Sie jetzt gegen ihn antreten?",
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, Stufe **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Sie haben noch **{{energy, number}} / {{energyMax, number}}** Energie.\n\nMöchten Sie jetzt gegen ihn antreten?",
       "refused": "Sie möchten jetzt lieber nicht kämpfen. Brann besteht nicht darauf und gibt Sorren ein Zeichen, der davongeht. Das Duell findet ein andermal statt.",
       "won": "Sorren lässt seine Waffe fallen und weicht zurück. Er sieht Brann an und geht dann wortlos fort. Brann befestigt die Kristalle am Schleier und legt ihn Ihnen um den Hals: Er muss sich nicht mehr bei jedem Geräusch umdrehen.\n\nSie erhalten den $t(models:talisman.veil)! Ihr Leiden zählt nicht mehr, wenn ein Spieler Sie angreift.",
       "lost": "Sorren steckt seine Waffe weg und geht. Brann hilft Ihnen auf: Auch er hat diesen Kampf verloren. Er wird Ihnen eine Revanche anbieten, sobald Sie wieder zu Kräften gekommen sind."
