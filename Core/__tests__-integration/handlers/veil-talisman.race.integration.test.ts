@@ -20,6 +20,7 @@ type VeilSettingModule = typeof import("../../src/core/report/ReportCityVeilSett
 type DuelModule = typeof import("../../src/core/quests/VeilTalismanDuel");
 type ArenaVeteranModule = typeof import("../../src/core/smallEvents/arenaVeteran");
 type LockModule = typeof import("../../src/core/utils/withLockedPlayerAndMissions");
+type TalismansModule = typeof import("../../src/core/database/game/models/PlayerTalismans");
 
 const STEPS = QuestConstants.STEPS[QUEST_IDS.VEIL_TALISMAN];
 const N_CONCURRENT = 10;
@@ -60,6 +61,18 @@ describe("veil talisman quest race", () => {
 
 	afterAll(async () => {
 		await env?.teardown();
+	});
+
+	it("creates the talismans of a new player once when several quests read them together", async () => {
+		const { PlayerTalismansManager } = loadProductionModule<TalismansModule>("core/database/game/models/PlayerTalismans");
+		const player = await Player.create({ keycloakId: "veil-no-talismans" });
+
+		const talismans = await runAllOrThrow(Array.from({ length: N_CONCURRENT }, () => PlayerTalismansManager.getOfPlayer(player.id)));
+
+		expect(talismans.map(({
+			playerId, veilQuestStep, hasTalisman
+		}) => [playerId, veilQuestStep, hasTalisman])).toEqual(Array.from({ length: N_CONCURRENT }, () => [player.id, 0, false]));
+		expect(await PlayerTalismans.count({ where: { playerId: player.id } })).toBe(1);
 	});
 
 	it("sets the crystals and takes the money only once", async () => {
