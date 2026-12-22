@@ -137,7 +137,7 @@ export default class GuildCommand {
 					max: guild.getExperienceNeededToLevelUp()
 				},
 				rank: {
-					unranked: rank > -1,
+					unranked: rank < 0,
 					rank,
 					numberOfGuilds: await Guilds.getTotalRanked(),
 					score: guild.score
