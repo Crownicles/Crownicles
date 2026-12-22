@@ -153,7 +153,10 @@
           },
           "health": 12,
           "karma": 3,
-          "forceStayInCity": true
+          "forceStayInCity": true,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "10": {
           "health": -3,
