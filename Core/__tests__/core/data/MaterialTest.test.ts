@@ -8,7 +8,6 @@ import {CrowniclesIcons} from "../../../../Lib/src/CrowniclesIcons";
 import {ExpeditionConstants} from "../../../../Lib/src/constants/ExpeditionConstants";
 import {MaterialLootConstants} from "../../../../Lib/src/constants/MaterialLootConstants";
 import {MaterialRarity} from "../../../../Lib/src/types/MaterialRarity";
-import {SkyConstants} from "../../../../Lib/src/constants/SkyConstants";
 
 // Helper to get material ID from filename (without extension)
 const getMaterialIdFromFile = (fileName: string): string => {
@@ -38,8 +37,6 @@ const loadJsonFile = (dir: string, fileName: string): any => {
 		throw new Error(`Failed to load or parse JSON file '${fullPath}': ${(error as Error).message}`);
 	}
 };
-
-const isCraterOnly = (material: { tags?: string[] }): boolean => Boolean(material.tags?.includes(MaterialLootConstants.TAGS.CRATER_ONLY));
 
 describe("Materials consistency", () => {
 	it("every material file has a translation and an icon, and vice versa", () => {
@@ -97,9 +94,6 @@ describe("Materials consistency", () => {
 		for (const file of materialFiles) {
 			const material = loadMaterial(materialsDir, file);
 			const {type, rarity} = material as {type?: string; rarity?: number};
-			if (isCraterOnly(material)) {
-				continue;
-			}
 
 			// Basic shape validation so the error message is explicit
 			if (!type || (typeof type !== "string")) {
@@ -281,22 +275,7 @@ describe("Materials consistency", () => {
 			...readBiomeLoots().flatMap(([, materialIds]) => materialIds)
 		]);
 
-		const materialsDir = path.join(__dirname, "../../../../Core/resources/materials");
-		const unlootable = [...readValidMaterialIds()]
-			.filter((id) => !lootableIds.has(id) && !isCraterOnly(loadMaterial(materialsDir, `${id}.json`)))
-			.sort((a, b) => a - b);
+		const unlootable = [...readValidMaterialIds()].filter((id) => !lootableIds.has(id)).sort((a, b) => a - b);
 		expect(unlootable).toEqual([]);
-	});
-
-	it("keeps the materials only found in craters out of every loot table", () => {
-		const materialsDir = path.join(__dirname, "../../../../Core/resources/materials");
-		const craterOnly = [...readValidMaterialIds()].filter((id) => isCraterOnly(loadMaterial(materialsDir, `${id}.json`)));
-		const tables = [
-			...readMonsterLoots().flatMap(({ materialLoot }) => (Array.isArray(materialLoot) ? materialLoot as number[] : [])),
-			...readBiomeLoots().flatMap(([, materialIds]) => materialIds)
-		];
-
-		expect(craterOnly).toContain(SkyConstants.FIREBALL.METEORIC_IRON_MATERIAL_ID);
-		expect(tables.filter((id) => craterOnly.includes(id))).toEqual([]);
 	});
 });

@@ -147,7 +147,7 @@ export function pickFireballRoad<Link>(fireballKey: string, links: Link[]): Link
 }
 
 export function craterLoot(impactEnergy: number): {
-	meteoricIron: number; rareMaterials: number;
+	iron: number; rareMaterials: number;
 } {
 	const tiers = SkyConstants.FIREBALL.LOOT_TIERS;
 	return tiers.find(tier => impactEnergy < tier.maxImpactEnergy) ?? tiers[tiers.length - 1];

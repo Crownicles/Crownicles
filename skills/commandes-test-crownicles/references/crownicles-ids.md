@@ -630,7 +630,6 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 88 | Branche de noyer |
 | 89 | Bougie blanche |
 | 90 | Zinc |
-| 91 | Fer météorique |
 
 ## Plantes et graines (/test giveplant <id>, /test giveseed <id>)
 

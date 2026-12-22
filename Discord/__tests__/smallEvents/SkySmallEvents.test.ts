@@ -256,7 +256,7 @@ describe("crater small event", () => {
 			},
 			loot: [
 				{
-					materialId: 91, quantity: 2
+					materialId: 70, quantity: 2
 				},
 				{
 					materialId: 1, quantity: 1
@@ -276,7 +276,7 @@ describe("crater small event", () => {
 		expect(story.startsWith(CrowniclesIcons.smallEvents.crater)).toBe(true);
 		expect(story).toMatch(/entre \*\*.+\*\* et \*\*.+\*\*/u);
 		expect(loot.split("\n")).toEqual([
-			`${CrowniclesIcons.materials[91]} **Fer météorique** x2`,
+			`${CrowniclesIcons.materials[70]} **Fer brut** x2`,
 			expect.stringMatching(/^.+ \*\*.+\*\* x1$/u)
 		]);
 		expect(reward).toBeUndefined();

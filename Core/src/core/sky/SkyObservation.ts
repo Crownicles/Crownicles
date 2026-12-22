@@ -135,7 +135,7 @@ export async function observeSkyEventUnderLock(
 }
 
 function rollRareMaterials(count: number): MaterialQuantity[] {
-	const materials = MaterialDataController.instance.getLootableMaterials()
+	const materials = MaterialDataController.instance.getAllMaterials()
 		.filter(material => material.rarity === MaterialRarity.RARE);
 	const loot = new Map<number, number>();
 	for (let i = 0; i < count; i++) {
@@ -148,7 +148,7 @@ function rollRareMaterials(count: number): MaterialQuantity[] {
 }
 
 /**
- * Search the crater of a fireball: rare materials and meteoric iron, more for a stronger impact.
+ * Search the crater of a fireball: raw iron and rare materials, more for a stronger impact.
  * Must be called under the lock of the player and of their missions
  */
 export async function searchCraterUnderLock(
@@ -164,7 +164,7 @@ export async function searchCraterUnderLock(
 	const tier = craterLoot(fireball.getPayload<typeof SKY_EVENT_TYPES.FIREBALL>().impactEnergy);
 	const loot: SkyCraterLoot = [
 		{
-			materialId: SkyConstants.FIREBALL.METEORIC_IRON_MATERIAL_ID, quantity: tier.meteoricIron
+			materialId: SkyConstants.FIREBALL.IRON_MATERIAL_ID, quantity: tier.iron
 		},
 		...rollRareMaterials(tier.rareMaterials)
 	];

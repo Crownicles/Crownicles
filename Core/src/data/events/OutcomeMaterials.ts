@@ -170,7 +170,7 @@ export async function consumeOutcomeMaterials(toConsume: OutcomeMaterialConsumpt
  * @returns the given material, or an empty list when no material matches the filters
  */
 export async function giveOutcomeMaterials(toGive: OutcomeMaterialQuantity, player: Player, response: CrowniclesPacket[]): Promise<OutcomeMaterialChange[]> {
-	const candidates = MaterialDataController.instance.getLootableMaterials()
+	const candidates = MaterialDataController.instance.getAllMaterials()
 		.filter(material => isMaterialMatching(parseInt(material.id, 10), toGive));
 	if (candidates.length === 0) {
 		return [];

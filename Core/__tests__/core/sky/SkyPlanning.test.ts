@@ -151,16 +151,16 @@ describe("fireballs and auroras", () => {
 
 	it("fills the crater according to the energy of the impact", () => {
 		expect(craterLoot(0.1)).toMatchObject({
-			meteoricIron: 1, rareMaterials: 1
+			iron: 1, rareMaterials: 1
 		});
 		expect(craterLoot(0.2)).toMatchObject({
-			meteoricIron: 2, rareMaterials: 1
+			iron: 2, rareMaterials: 2
 		});
 		expect(craterLoot(4)).toMatchObject({
-			meteoricIron: 3, rareMaterials: 2
+			iron: 3, rareMaterials: 3
 		});
 		expect(craterLoot(30)).toMatchObject({
-			meteoricIron: 4, rareMaterials: 3
+			iron: 4, rareMaterials: 4
 		});
 	});
 

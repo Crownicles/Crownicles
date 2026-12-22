@@ -204,21 +204,21 @@ export abstract class SkyConstants {
 		/** Loot of the crater, by impact energy in kilotons: the first tier whose limit the energy is under */
 		LOOT_TIERS: [
 			{
-				maxImpactEnergy: 0.2, meteoricIron: 1, rareMaterials: 1
+				maxImpactEnergy: 0.2, iron: 1, rareMaterials: 1
 			},
 			{
-				maxImpactEnergy: 1, meteoricIron: 2, rareMaterials: 1
+				maxImpactEnergy: 1, iron: 2, rareMaterials: 2
 			},
 			{
-				maxImpactEnergy: 5, meteoricIron: 3, rareMaterials: 2
+				maxImpactEnergy: 5, iron: 3, rareMaterials: 3
 			},
 			{
-				maxImpactEnergy: Number.POSITIVE_INFINITY, meteoricIron: 4, rareMaterials: 3
+				maxImpactEnergy: Number.POSITIVE_INFINITY, iron: 4, rareMaterials: 4
 			}
 		],
 
-		/** The new material only found in craters */
-		METEORIC_IRON_MATERIAL_ID: 91
+		/** Raw iron, the fragments of the fireball itself */
+		IRON_MATERIAL_ID: 70
 	};
 
 	static readonly AURORA = {

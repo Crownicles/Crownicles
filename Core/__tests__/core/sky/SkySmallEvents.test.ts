@@ -146,15 +146,15 @@ describe("sky small events", () => {
 			expect(await crater.canBeExecuted(player as never, {} as never)).toBe(false);
 		});
 
-		it("gives meteoric iron and rare materials according to the impact", async () => {
+		it("gives raw iron and rare materials according to the impact", async () => {
 			addFireball(4);
 			const player = createTestPlayer({ mapLinkId: road().id });
 			const packet = packetOf((await runSmallEvent(crater, player)).response, SmallEventCraterPacket);
 			expect(packet.loot[0]).toEqual({
-				materialId: SkyConstants.FIREBALL.METEORIC_IRON_MATERIAL_ID, quantity: 3
+				materialId: SkyConstants.FIREBALL.IRON_MATERIAL_ID, quantity: 3
 			});
-			expect(packet.loot.slice(1).reduce((total, material) => total + material.quantity, 0)).toBe(2);
-			expect(packet.loot.slice(1).every(material => material.materialId !== SkyConstants.FIREBALL.METEORIC_IRON_MATERIAL_ID)).toBe(true);
+			expect(packet.loot.slice(1).reduce((total, material) => total + material.quantity, 0)).toBe(3);
+			expect(packet.loot.slice(1).every(material => material.materialId !== SkyConstants.FIREBALL.IRON_MATERIAL_ID)).toBe(true);
 			expect(Materials.giveMaterial).toHaveBeenCalledTimes(packet.loot.length);
 			expect(materialLoot.updateCollectMaterialsMission).toHaveBeenCalledWith(expect.anything(), expect.anything(), packet.loot);
 

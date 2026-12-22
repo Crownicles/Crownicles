@@ -179,7 +179,7 @@ describe("sky observations under concurrency", () => {
 
 		expect(responses.flat().filter(packet => packet.constructor.name === "SmallEventCraterPacket")).toHaveLength(1);
 		const [ironRows] = await env.crownicles.gameDatabase.sequelize.query(
-			`SELECT quantity FROM material WHERE playerId = ${player.id} AND materialId = ${SkyConstants.FIREBALL.METEORIC_IRON_MATERIAL_ID}`
+			`SELECT quantity FROM material WHERE playerId = ${player.id} AND materialId = ${SkyConstants.FIREBALL.IRON_MATERIAL_ID}`
 		);
 		expect(ironRows).toEqual([{ quantity: 1 }]);
 	});
