@@ -13,6 +13,7 @@ export const SCORE = {
 	token: 1,
 	experience: 1 / 40,
 	material: 2, // per material given (or taken, negative)
+	food: { commonFood: 0.4, herbivorousFood: 5, carnivorousFood: 5, ultimateFood: 12 }, // per ration given to the guild: half its shop price in coins
 	energy: 1 / 50,
 	scorePoints: 1 / 1000,
 	petLove: 1,
@@ -43,6 +44,10 @@ function materialScore(result) {
 	return SCORE.material * ((result.giveMaterials?.quantity ?? 0) - consumed);
 }
 
+function foodScore({ giveFood }) {
+	return giveFood ? SCORE.food[giveFood.type] * giveFood.quantity : 0;
+}
+
 /**
  * Score of what an outcome (or the result of a fight) gives and takes, for a profile
  */
@@ -58,6 +63,7 @@ function rewardScore(result, profile, effects) {
 		+ SCORE.token * amount("tokens")
 		+ SCORE.experience * (amount("bonusExperience") + amount("experience"))
 		+ materialScore(result)
+		+ foodScore(result)
 		+ SCORE.energy * amount("energy")
 		+ (profile.pet ? SCORE.petLove * amount("petLove") : 0)
 		+ (result.oneshot ? SCORE.death : 0);

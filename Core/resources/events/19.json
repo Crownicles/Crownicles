@@ -41,6 +41,10 @@
             ]
           },
           "money": 500,
+          "giveFood": {
+            "type": "carnivorousFood",
+            "quantity": 2
+          },
           "effect": "occupied",
           "lostTime": 40,
           "karma": 1

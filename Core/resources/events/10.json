@@ -101,6 +101,10 @@
           },
           "money": 80,
           "health": 5,
+          "giveFood": {
+            "type": "carnivorousFood",
+            "quantity": 1
+          },
           "karma": 2
         },
         "12": {

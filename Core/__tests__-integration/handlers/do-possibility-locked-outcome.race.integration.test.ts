@@ -11,6 +11,7 @@ import { EventTraces } from "../../src/data/events/EventTraces";
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { Player as PlayerType } from "../../src/core/database/game/models/Player";
 import type { PlayerMissionsInfo as PlayerMissionsInfoType } from "../../src/core/database/game/models/PlayerMissionsInfo";
+import type { Guild as GuildType } from "../../src/core/database/game/models/Guild";
 
 type LocksModule = typeof import("../../../Lib/src/locks/withLockedEntities");
 type PlayerModelModule = typeof import("../../src/core/database/game/models/Player");
@@ -169,6 +170,31 @@ describe("doPossibility locked outcome race", () => {
 		await player.reload();
 		expect(player.karma).toBe(3);
 		expect((await Materials.getPlayerMaterials(player.id)).some(material => material.quantity > 0)).toBe(false);
+	});
+
+	it("keeps the food every member of a guild brings back at the same time", async () => {
+		const Guild = env.crownicles.gameDatabase.sequelize.models.Guild as ModelStatic<GuildType>;
+		const members = await Promise.all(Array.from({ length: 5 }, (_value, index) => createTraveller(`butcher-${index}`)));
+		const guild = await Guild.create({
+			name: "butchers", chiefId: members[0].id, carnivorousFood: 0
+		});
+		await Promise.all(members.map(member => member.update({ guildId: guild.id })));
+		const { BigEventDataController } = loadProductionModule<EventModule>("data/BigEvent");
+		const { applyOutcomeUnderLocks } = loadProductionModule<ReportModule>("core/report/ReportBigEventService");
+		const event = BigEventDataController.instance.getById(19);
+		const possibility = (await event?.getPossibilities(members[0]))?.find(([name]) => name === "butch");
+		const giveFood = event?.getOutcome("butch", "2")?.giveFood;
+		if (!event || !possibility || !giveFood) {
+			throw new Error("Missing food of the outcome 19.butch.2");
+		}
+
+		// Without the strong attack the outcome asks for: only the storage is raced here
+		await runAllOrThrow(members.map(member => applyOutcomeUnderLocks(member, {
+			event, possibility, randomOutcome: ["2", { giveFood }], time: 60, eventStartDate: new Date(), traces: EventTraces.NONE
+		}, { frontEndOrigin: "test", frontEndSubOrigin: "test" }, [])));
+
+		await guild.reload();
+		expect(guild.carnivorousFood).toBe(members.length * giveFood.quantity);
 	});
 
 	it.each([true, false])("logs karma and the expired affection only if the outcome commits (commit=%s)", async commit => {

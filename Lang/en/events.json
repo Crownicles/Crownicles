@@ -360,7 +360,7 @@
         "outcomes": {
           "0": "You approach the corpse and skin it. You sell its fur to the first itinerant merchant you come across.",
           "1": "You skin the fox and set off in search of a way to sell its skin. A few minutes later, you come across a merchant who offers to trade it for one of his quality items, and you accept.",
-          "2": "You skin the fox and look for a place to sell its fur. Unfortunately, it soon rots and flies gather around you. You end up abandoning the fox by the side of the road - a bit late, as you're soon feeling quite unwell!"
+          "2": "With a steady hand, you remove the skin in one piece. The first merchant to pass the crossroads feels it, whistles through his teeth and offers you a handsome sum for it. As for the meat, it will make a good meal for a pet."
         },
         "text": "Skin the fox to resell its skin."
       },

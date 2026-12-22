@@ -360,7 +360,7 @@
         "outcomes": {
           "0": "Te acercas al cadáver y lo despellejas. Vendes su piel al primer mercader ambulante que encuentras.",
           "1": "Despellejas al zorro y te pones a buscar la forma de vender su piel. Unos minutos más tarde te encuentras con un mercader que te ofrece cambiarla por uno de sus objetos de calidad, y aceptas.",
-          "2": "Despellejas al zorro y buscas un lugar donde vender su piel. Por desgracia, pronto se pudre y te rodean las moscas. Acabas abandonándolo al borde de la carretera, un poco tarde, porque enseguida te encuentras mal."
+          "2": "Con mano firme, retiras la piel de una sola pieza. El primer mercader que pasa por el cruce la palpa, silba entre dientes y te ofrece una buena suma por ella. En cuanto a la carne, será una buena comida para una mascota."
         },
         "text": "Despellejar al zorro para vender su piel."
       },

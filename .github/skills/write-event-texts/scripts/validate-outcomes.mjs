@@ -9,7 +9,7 @@ import { checkOutcomeTravel } from "./validate-travel.mjs";
 const OUTCOME_KEYS = new Set([
 	"condition", "requirements", "lostTime", "health", "karma", "effect", "money", "energy", "gems", "tokens", "bonusExperience",
 	"bonusPoints", "randomItem", "randomPet", "givePet", "oneshot", "nextEvent", "mapTypesDestination", "mapTypesExcludeDestination",
-	"mapLink", "goBackToPreviousMap", "avoidPreviousMap", "timeGain", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "fight", "useBed", "petLove",
+	"mapLink", "goBackToPreviousMap", "avoidPreviousMap", "timeGain", "forceStayInCity", "forceLeaveCity", "tags", "consumeMaterials", "giveMaterials", "giveFood", "fight", "useBed", "petLove",
 	"introVariant", "removeIntroVariant"
 ]);
 
@@ -62,6 +62,26 @@ function checkPetLove(report, path, x) {
 	}
 }
 
+const PET_FOODS = new Set(["commonFood", "herbivorousFood", "carnivorousFood", "ultimateFood"]);
+
+/**
+ * The pet food an outcome gives to the guild of the player
+ * @param {Report} report
+ * @param {string} path
+ * @param {any} x outcome data
+ */
+function checkFood(report, path, x) {
+	if (!Object.hasOwn(x, "giveFood")) {
+		return;
+	}
+	if (!PET_FOODS.has(get(x.giveFood, "type"))) {
+		report.errors.push(`${path}: unknown food ${pyStr(get(x.giveFood, "type"))}`);
+	}
+	if (!isPositiveInteger(get(x.giveFood, "quantity"))) {
+		report.errors.push(`${path}: giveFood.quantity must be a positive integer`);
+	}
+}
+
 function checkBed(report, path, x) {
 	const sleepsInBed = x.useBed === true && get(x, "effect") === "sleeping";
 	if (Object.hasOwn(x, "useBed") && !sleepsInBed) {
@@ -88,6 +108,7 @@ export function checkOutcome(report, path, x, context) {
 	checkOutcomeTravel(report, path, x, context);
 	checkOutcomeMaterials(report, path, x, context.materials);
 	checkBed(report, path, x);
+	checkFood(report, path, x);
 	checkPetGift(report, path, x, context.acceptsPet);
 	const req = getOrEmpty(x, "requirements");
 	if (truthy(req)) {
