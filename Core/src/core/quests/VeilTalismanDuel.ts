@@ -110,10 +110,13 @@ async function prepareDuel(player: Player, rivalLevel: number, context: PacketCo
 
 /**
  * Brann offers the player to face his rival
+ * @param player
+ * @param execution
+ * @param rivalIntroduced - Whether the player already met Brann since the duel is due
  */
 export function offerDuel(player: Player, {
 	response, context, playerActiveObjects
-}: SmallEventExecutionContext): void {
+}: SmallEventExecutionContext, rivalIntroduced: boolean): void {
 	const rivalLevel = player.level;
 	const collector = new ReactionCollectorArenaVeteranDuel({
 		monsterId: getRival().id,
@@ -122,7 +125,8 @@ export function offerDuel(player: Player, {
 			current: player.getCumulativeEnergy(playerActiveObjects),
 			max: player.getMaxCumulativeEnergy(playerActiveObjects)
 		},
-		affection: resolveFighterAffection(DUEL_AFFECTION, null)
+		affection: resolveFighterAffection(DUEL_AFFECTION, null),
+		rivalIntroduced
 	});
 
 	const unblock = (): void => BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.ARENA_VETERAN_SMALL_EVENT);

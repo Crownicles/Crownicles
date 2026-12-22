@@ -87,7 +87,7 @@ export default class ArenaVeteranSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					VeilTalismanConstants.SMALL_EVENT_NAME,
-					i18n.t(`smallEvents:arenaVeteran.duel.${packet.outcome}`, { lng }),
+					StringUtils.getRandomTranslation(`smallEvents:arenaVeteran.duel.${packet.outcome}`, lng),
 					interaction.user,
 					lng
 				)

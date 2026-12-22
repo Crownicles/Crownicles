@@ -40,7 +40,10 @@ afterEach(() => {
 	setupRendering();
 });
 
-const DRAWS = [0, 0.5, 0.999];
+/**
+ * As many draws as the most varied meeting has stories: every one of them is rendered
+ */
+const DRAWS = Array.from({ length: 10 }, (_, index) => (index + 0.5) / 10);
 
 async function meet(packet: SmallEventArenaVeteranPacket, lng: Language = LANGUAGE.FRENCH): Promise<RenderedMessage> {
 	const {
@@ -137,10 +140,10 @@ describe("Brann, the arena veteran", () => {
 });
 
 describe("duel against the rival of Brann", () => {
-	it("presents the rival and the energy left, with a button to fight and one to refuse", async () => {
+	async function offerDuel(rivalIntroduced: boolean, lng: Language = LANGUAGE.FRENCH): Promise<RenderedMessage> {
 		const {
 			interaction, context
-		} = fakeCommand("Traveller");
+		} = fakeCommand("Traveller", lng);
 		await dispatch(context, collectorPacket(new ReactionCollectorArenaVeteranDuel({
 			monsterId: VeilTalismanConstants.RIVAL_MONSTER_ID, monsterLevel: 72, energy: {
 				current: 300, max: 500
@@ -150,9 +153,13 @@ describe("duel against the rival of Brann", () => {
 					alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
 				},
 				backgroundEffects: []
-			}
+			}, rivalIntroduced
 		})));
-		const message = singleMessage(interaction);
+		return singleMessage(interaction);
+	}
+
+	it("presents the rival and the energy left, with a button to fight and one to refuse", async () => {
+		const message = await offerDuel(false);
 		const text = renderedText(message);
 		expect(text).toContain(`${CrowniclesIcons.monsters.sorren} **Sorren**, niveau **72**`);
 		expect(text).toContain("**300 / 500**");
@@ -160,6 +167,19 @@ describe("duel against the rival of Brann", () => {
 		expect(text).toContain("**Gravement blessé** : vous commencerez le combat en train de saigner");
 		expect(text).not.toMatch(/undefined|\{\{|\$t\(|&#/u);
 		expect(componentsOf(message)).toHaveLength(2);
+	});
+
+	it.each(LANGUAGE.LANGUAGES)("introduces the rival only once in %s", async lng => {
+		const introduction = renderedText(await offerDuel(false, lng));
+		const rematches = new Set<string>();
+		for (const draw of DRAWS) {
+			vi.spyOn(Math, "random").mockReturnValue(draw);
+			const message = await offerDuel(true, lng);
+			expectFullyTranslated(message);
+			rematches.add(renderedText(message));
+		}
+		expect(rematches.size).toBeGreaterThan(1);
+		expect(rematches).not.toContain(introduction);
 	});
 
 	async function endDuel(outcome: ArenaVeteranDuelOutcome, clicked: boolean): Promise<{
@@ -181,6 +201,19 @@ describe("duel against the rival of Brann", () => {
 		};
 	}
 
+	it("does not always tell the same defeat, nor the same refusal", async () => {
+		for (const outcome of [ARENA_VETERAN_DUEL_OUTCOMES.LOST, ARENA_VETERAN_DUEL_OUTCOMES.REFUSED]) {
+			const stories = new Set<string>();
+			for (const draw of DRAWS) {
+				vi.spyOn(Math, "random").mockReturnValue(draw);
+				const { command: [message] } = await endDuel(outcome, false);
+				expectFullyTranslated(message);
+				stories.add(renderedText(message));
+			}
+			expect(stories.size, outcome).toBeGreaterThan(1);
+		}
+	});
+
 	it("tells the end of the fight after its last message", async () => {
 		const won = await endDuel(ARENA_VETERAN_DUEL_OUTCOMES.WON, false);
 		expect(won.command).toHaveLength(1);
@@ -192,6 +225,7 @@ describe("duel against the rival of Brann", () => {
 	});
 
 	it("answers a refusal, and a player who let the offer expire", async () => {
+		vi.spyOn(Math, "random").mockReturnValue(0);
 		const unanswered = await endDuel(ARENA_VETERAN_DUEL_OUTCOMES.REFUSED, false);
 		expect(unanswered.command.map(({ method }) => method)).toEqual(["followUp"]);
 		const refused = await endDuel(ARENA_VETERAN_DUEL_OUTCOMES.REFUSED, true);

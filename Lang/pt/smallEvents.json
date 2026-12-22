@@ -2889,29 +2889,43 @@
     ],
     "levelTooLow_zero": [
       "Brann pede-lhe que lhe mostre a sua guarda. Com uma pancada do bastão, afasta a sua arma, e você acaba sentado na erva. No nível {{playerLevel}}, não aguentaria muito tempo na arena. Ele ajuda-o a levantar-se, mas não lhe confiará nada antes do **nível {{requiredLevel}}**. Procura algumas fichas de viagem no bolso para o consolar, e depois vê que já tem que chegue.",
-      "Brann anda à sua volta a coxear, endireita-lhe o cotovelo e corrige a posição dos seus pés. Recua para avaliar o resultado e torce o nariz. No nível {{playerLevel}}, ainda tem muito que aprender, e ele espera-o no **nível {{requiredLevel}}**. Procura algumas fichas de viagem no bolso para o consolar, e depois vê que já tem que chegue."
+      "Brann anda à sua volta, endireita-lhe o cotovelo e corrige a posição dos seus pés. Recua para avaliar o resultado e torce o nariz. No nível {{playerLevel}}, ainda tem muito que aprender, e ele espera-o no **nível {{requiredLevel}}**. Procura algumas fichas de viagem no bolso para o consolar, e depois vê que já tem que chegue.",
+      "Brann tira uma maçã velha do saco, atira-a ao ar e pede-lhe que lhe acerte com a sua arma. Você golpeia o vazio, e a maçã cai-lhe na cabeça. No nível {{playerLevel}}, ainda lhe falta prática: ele confiar-lhe-á uma tarefa no **nível {{requiredLevel}}**. Procura algumas fichas de viagem no bolso para o consolar, e depois vê que já tem que chegue.",
+      "Brann põe-no a equilibrar-se num pé, com a arma estendida à sua frente. Tem tempo de apertar a bota e de beber um gole de água antes de você cair na erva. No nível {{playerLevel}}, ele acha isso encorajador, mas espera-o no **nível {{requiredLevel}}**. Procura algumas fichas de viagem no bolso para o consolar, e depois vê que já tem que chegue.",
+      "Brann desafia-o a apanhá-lo de surpresa. Você aproxima-se em bicos de pés, um raminho estala, e o bastão dele para a um dedo do seu nariz. No nível {{playerLevel}}, ainda faz demasiado barulho. Ele quer voltar a vê-lo no **nível {{requiredLevel}}**. Procura algumas fichas de viagem no bolso para o consolar, e depois vê que já tem que chegue."
     ],
     "levelTooLow_one": [
       "Brann pede-lhe que lhe mostre a sua guarda. Com uma pancada do bastão, afasta a sua arma, e você acaba sentado na erva. No nível {{playerLevel}}, não aguentaria muito tempo na arena. Ele ajuda-o a levantar-se, mas não lhe confiará nada antes do **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão.",
-      "Brann anda à sua volta a coxear, endireita-lhe o cotovelo e corrige a posição dos seus pés. Recua para avaliar o resultado e torce o nariz. No nível {{playerLevel}}, ainda tem muito que aprender, e ele espera-o no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão."
+      "Brann anda à sua volta, endireita-lhe o cotovelo e corrige a posição dos seus pés. Recua para avaliar o resultado e torce o nariz. No nível {{playerLevel}}, ainda tem muito que aprender, e ele espera-o no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão.",
+      "Brann tira uma maçã velha do saco, atira-a ao ar e pede-lhe que lhe acerte com a sua arma. Você golpeia o vazio, e a maçã cai-lhe na cabeça. No nível {{playerLevel}}, ainda lhe falta prática: ele confiar-lhe-á uma tarefa no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão.",
+      "Brann põe-no a equilibrar-se num pé, com a arma estendida à sua frente. Tem tempo de apertar a bota e de beber um gole de água antes de você cair na erva. No nível {{playerLevel}}, ele acha isso encorajador, mas espera-o no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão.",
+      "Brann desafia-o a apanhá-lo de surpresa. Você aproxima-se em bicos de pés, um raminho estala, e o bastão dele para a um dedo do seu nariz. No nível {{playerLevel}}, ainda faz demasiado barulho. Ele quer voltar a vê-lo no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão."
     ],
     "levelTooLow_other": [
       "Brann pede-lhe que lhe mostre a sua guarda. Com uma pancada do bastão, afasta a sua arma, e você acaba sentado na erva. No nível {{playerLevel}}, não aguentaria muito tempo na arena. Ele ajuda-o a levantar-se, mas não lhe confiará nada antes do **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão.",
-      "Brann anda à sua volta a coxear, endireita-lhe o cotovelo e corrige a posição dos seus pés. Recua para avaliar o resultado e torce o nariz. No nível {{playerLevel}}, ainda tem muito que aprender, e ele espera-o no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão."
+      "Brann anda à sua volta, endireita-lhe o cotovelo e corrige a posição dos seus pés. Recua para avaliar o resultado e torce o nariz. No nível {{playerLevel}}, ainda tem muito que aprender, e ele espera-o no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão.",
+      "Brann tira uma maçã velha do saco, atira-a ao ar e pede-lhe que lhe acerte com a sua arma. Você golpeia o vazio, e a maçã cai-lhe na cabeça. No nível {{playerLevel}}, ainda lhe falta prática: ele confiar-lhe-á uma tarefa no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão.",
+      "Brann põe-no a equilibrar-se num pé, com a arma estendida à sua frente. Tem tempo de apertar a bota e de beber um gole de água antes de você cair na erva. No nível {{playerLevel}}, ele acha isso encorajador, mas espera-o no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão.",
+      "Brann desafia-o a apanhá-lo de surpresa. Você aproxima-se em bicos de pés, um raminho estala, e o bastão dele para a um dedo do seu nariz. No nível {{playerLevel}}, ainda faz demasiado barulho. Ele quer voltar a vê-lo no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão."
     ],
     "steps": {
-      "arenaFights": "Brann para no meio do caminho e aperta-lhe a mão: fará o véu para si. Mas só o dará a alguém que combata na arena. Pede-lhe que inicie **combates classificados** com {command:fight}. Pouco lhe importa que os vença, mas só os próximos contam.",
+      "arenaFights": "Brann para no meio do caminho e aperta-lhe a mão: fará o véu para si. Mas só o dará a alguém que combata na arena. Pede-lhe que inicie **combates classificados** com {command:fight}. Vitória ou derrota, pouco lhe importa: conta todos os que iniciar a partir de agora.",
       "weakenedFights": "Brann acompanhou os seus combates e acena com a cabeça. Bate com o punho na perna rígida: antes de usar o véu, tem de saber o que é combater diminuído. Pede-lhe que inicie combates classificados **durante uma afeção**, ferido, doente ou cansado.",
       "veilWeave": "Brann ouve o relato dos seus combates e esfrega a perna: passou pelo mesmo. Tira da bolsa uma pequena armação de madeira. Poderá tecer o véu assim que lhe trouxer o necessário.",
       "islandBosses": "Sentado na erva, Brann tece o véu diante dos seus olhos. Antes de continuar, quer saber se aguenta perante alguém mais forte. Pede-lhe que vença **chefes das ilhas**, todos diferentes.",
-      "crystals": "Brann pede-lhe que conte cada um dos seus combates nas ilhas e sorri pela primeira vez. O véu está tecido, mas ainda não esconde nada. São precisas pedras e lágrimas elementares para enganar o olhar de um adversário.",
+      "crystals": "Brann pede-lhe que conte cada um dos seus combates nas ilhas, e o seu sorriso alarga-se a cada chefe. O véu está tecido, mas ainda não esconde nada. São precisas pedras e lágrimas elementares para enganar o olhar de um adversário.",
       "royalSetting": "Brann talha os cristais com uma pequena lima e devolve-lhos. Fica com o véu, mas não sabe montar estas pedras. O **ferreiro real**, no castelo, tratará disso por **{{price, number}}** {emote:unitValues.money}.",
-      "duel": "Encontra Brann à beira da estrada: o véu está finalmente pronto, com os seus cristais. Ao lado dele, um homem observa-o de braços cruzados: é Sorren. Brann dar-lhe-á o véu se o vencer. Sorren aceita o duelo com uma condição: começará o combate com uma ferida aberta, como Brann no dia em que perdeu o título."
+      "duel": "Brann prende a corrente de cristais, e o véu está finalmente pronto. Um homem observa-o de braços cruzados: é Sorren. Brann dar-lhe-á o véu se o vencer. Sorren defende que uma ferida nunca impediu um bom combatente de ganhar. Por isso, só aceita o duelo com uma condição: antes de começar, far-lhe-á um corte no braço. Brann cerra os dentes, mas deixa a decisão consigo."
     },
     "reminder": [
-      "Brann surge de trás de uma sebe, com a espada meio desembainhada. Reconhece-o e guarda-a logo, um pouco embaraçado. Caminha um pouco ao seu lado, a coxear, e pergunta-lhe em que ponto está.",
+      "Brann surge de trás de uma sebe, com a espada meio desembainhada. Reconhece-o e guarda-a logo, um pouco embaraçado. Caminha um pouco ao seu lado e pergunta-lhe em que ponto está.",
       "Encontra Brann sentado num tronco caído, a massajar a perna. Ele arranja-lhe lugar ao seu lado e ouve o relato da sua viagem. Ainda não terminou, mas ele não o apressa: espera por este véu há anos.",
-      "Alguém coxeia à sua frente no caminho. Alcança-o sem esforço: é Brann, que se assusta e depois se ri de si próprio. Antes de o deixar partir, recorda-lhe o que espera de si."
+      "Alguém caminha à sua frente. Alcança-o sem esforço: é Brann, que se assusta e depois se ri de si próprio. Antes de o deixar partir, recorda-lhe o que espera de si.",
+      "Brann espalhou as suas ferramentas sobre um cepo: uma agulha, uma pequena lima e um carrinho de linhas quase vazio. Faz-lhe sinal para se aproximar e pergunta-lhe em que ponto está. Um ramo estala, e tudo desaparece logo no seu saco.",
+      "À sombra de uma árvore, Brann mostra a duas crianças como segurar uma espada de madeira. Uma delas toca-lhe nas costas de surpresa, e ele dá um salto que as faz rir às gargalhadas. Manda-as brincar e depois pergunta-lhe em que ponto está.",
+      "Numa estalagem à beira da estrada, Brann escolheu a mesa do fundo, de costas para a parede e virado para a porta. Arranja-lhe lugar e empurra para si metade do seu queijo. Enquanto comem, falam do que ainda lhe falta fazer.",
+      "Brann caminha às arrecuas, para vigiar o que vem atrás dele. Choca consigo, leva a mão à espada, depois reconhece-o e pede desculpa. Dão alguns passos juntos, e ele pergunta-lhe em que ponto está.",
+      "Brann esticou um cordel com guizos à volta do seu acampamento. Você tropeça nele, e tudo começa a tilintar. Muito satisfeito com a sua armadilha, ele ajuda-o a levantar-se e depois recorda-lhe o que espera de si."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
     "duelFear": [
@@ -2920,22 +2934,42 @@
       "Um ramo estala atrás de si, e você trepa à primeira árvore que encontra. Lá em baixo, Brann levanta a cabeça, com um galho partido debaixo da bota: vinha buscá-lo para enfrentar Sorren, o rival que tirou o título a Brann. Senta-se ao pé do tronco com um suspiro. Nunca ninguém venceu Sorren empoleirado num ramo, por isso esperará que o medo lhe passe."
     ],
     "duelExhausted": [
-      "Brann atira-lhe um pau e propõe trocar uns golpes antes de enfrentar Sorren, o rival que tirou o título a Brann. Ao terceiro, o seu escapa-lhe das mãos e acaba na valeta. Ele vai apanhá-lo a coxear e abana a cabeça. Só irá buscar o rival quando você tiver recuperado pelo menos **{{energyPercent}} %** da sua energia.",
+      "Brann atira-lhe um pau e propõe trocar uns golpes antes de enfrentar Sorren, o rival que tirou o título a Brann. Ao terceiro, o seu escapa-lhe das mãos e acaba na valeta. Ele vai apanhá-lo e abana a cabeça. Só irá buscar o rival quando você tiver recuperado pelo menos **{{energyPercent}} %** da sua energia.",
       "Brann junta-se a si à beira da estrada e começa a falar-lhe de um duelo contra Sorren, o rival que tirou o título a Brann. Você fecha os olhos por um instante para o ouvir melhor. Quando os abre, ele pôs-lhe a manta sobre os ombros e arruma as suas coisas sem fazer barulho. O duelo esperará que tenha pelo menos **{{energyPercent}} %** da sua energia.",
       "Brann leva-o até Sorren, o rival que tirou o título a Brann, para um duelo. Apesar da perna rígida, deixa-o para trás logo na primeira subida e tem de voltar atrás. Encontra-o encostado a uma rocha, sem fôlego, e fá-lo dar meia-volta. Retomará este caminho com pelo menos **{{energyPercent}} %** da sua energia."
     ],
     "duel": {
+      "rematch": [
+        "Brann espera por si num cruzamento, com o véu dobrado debaixo do braço. Encostado a um marco, Sorren afia a espada sem levantar os olhos. Como, segundo ele, uma ferida não impede um bom combatente de ganhar, far-lhe-á um corte no braço antes de começar. Brann dar-lhe-á o véu se o vencer.",
+        "Sentado num murete, Sorren acaba uma maçã. Ao vê-lo, deita fora o caroço e desembainha a espada: far-lhe-á um corte no braço, e depois o duelo poderá começar. Segundo ele, só os maus combatentes se queixam de uma ferida. Brann, que segura o véu, faz-lhe um sinal com a cabeça.",
+        "Brann e Sorren estão sentados cada um do seu lado do caminho e fingem não se ver. Ao avistá-lo, Sorren levanta-se e desembainha a espada: o duelo começará quando lhe tiver feito um corte no braço. Ele afirma que um bom combatente ganha mesmo com uma ferida. Brann mostra o véu: é seu se vencer o rival dele."
+      ],
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, nível **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Resta-lhe **{{energy, number}} / {{energyMax, number}}** de energia.\n\nQuer enfrentá-lo agora?",
-      "refused": "Você abana a cabeça: não será desta vez. Sorren apanha o casaco e vai-se embora a assobiar. Brann acompanha-o até à próxima curva sem o censurar. Fará Sorren voltar quando estiver pronto.",
-      "won": "Sorren larga a arma e recua. Olha para Brann e vai-se embora sem uma palavra. Brann confia-lhe o véu: ele já não precisa de se virar a cada ruído.\n\nRecebe o $t(models:talisman.veil)! Quando um jogador o ataca, a afeção que traz da aventura já não conta. O talismã não o protege das alterações recebidas durante o combate.",
-      "lost": "Você põe um joelho no chão, e Sorren já está a guardar a arma. Afasta-se sem olhar para trás. Brann senta-se ao seu lado, com a perna esticada: conhece bem esta derrota. Dobra o véu, ajuda-o a levantar-se e promete-lhe uma desforra quando tiver recuperado as forças."
+      "refused": [
+        "Você abana a cabeça: não será desta vez. Sorren apanha o casaco e vai-se embora a assobiar. Brann acompanha-o até à próxima curva sem o censurar. Fará Sorren voltar quando estiver pronto.",
+        "Você pede um pouco de tempo. Sorren encolhe os ombros, embainha a espada e segue caminho. Brann guarda o véu no saco: prefere vê-lo esperar a vê-lo perder. Fará o rival voltar noutro dia.",
+        "Você olha para a espada de Sorren, depois para o seu braço, e dá um passo atrás. Sorren ri-se com desdém e vai-se embora. Brann dá-lhe razão: também ele teria feito melhor em recusar, no dia em que perdeu o título. A oferta dele mantém-se."
+      ],
+      "won": [
+        "A espada escapa da mão de Sorren e cai na erva. Ele olha para o seu braço ensanguentado, procura uma desculpa e não a encontra: era ele quem dizia que uma ferida não impede ninguém de ganhar. Vai-se embora sem uma palavra. Brann desata a rir e depois prende-lhe o véu sobre os ombros. Ele já não precisa de se virar a cada ruído.\n\nRecebe o $t(models:talisman.veil)! Quando um jogador o ataca, a sua afeção já não tem efeito no combate. As alterações sofridas durante o combate continuam a contar."
+      ],
+      "lost": [
+        "Você põe um joelho no chão, e Sorren já está a guardar a arma. Afasta-se sem olhar para trás. Brann senta-se ao seu lado, com a perna esticada: conhece bem esta derrota. Dobra o véu, ajuda-o a levantar-se e promete-lhe uma desforra quando tiver recuperado as forças.",
+        "A sua arma voa para os arbustos, e Sorren fica por ali. Limpa a espada e segue caminho. Brann procura a sua arma consigo e depois liga-lhe o braço. Sabe como se sente, e promete-lhe uma desforra quando tiver recuperado as forças.",
+        "Você acaba de costas no chão, a ver passar as nuvens. Sorren vai-se embora a bocejar. Brann deita-se na erva ao seu lado, e voltam a falar do combate. Segundo ele, você aguentou mais tempo do que ele na altura. Promete-lhe uma desforra quando tiver recuperado as forças."
+      ]
     },
     "advice": [
       "Brann partilha a refeição consigo e olha para o véu que traz. Lembra-lhe que uma boa cama cura a maioria das afeções, mesmo os ferimentos mais graves.",
       "Cruza-se com Brann, que seca ervas em cima da bolsa. O chá medicinal cura os doentes, e o bálsamo cicatrizante os feridos: aconselha-o a ter sempre um pouco consigo.",
       "Brann alcança-o e caminha um pouco consigo. O véu esconde a sua afeção quando é atacado, mas não quando ataca: desaconselha-o a iniciar um combate antes de estar curado.",
-      "Brann oferece-lhe uma tigela de sopa. Garante que não há nada melhor do que um prato quente contra a fome e o frio, e volta a servi-lo.",
-      "Encontra Brann sentado numa pedra, com o olhar na estrada e já não atrás de si. Em cada cidade, um médico cura tudo de uma vez, mas cobra caro: Brann só lá vai quando não tem escolha."
+      "Brann oferece-lhe uma tigela de sopa. Segundo ele, não há nada melhor do que um prato quente contra a fome e o frio, e volta a servi-lo antes de ter acabado.",
+      "Encontra Brann sentado numa pedra, com o olhar na estrada e já não atrás de si. Em cada cidade, um médico cura tudo de uma vez, mas cobra caro: Brann só lá vai quando não tem escolha.",
+      "Brann dorme profundamente ao pé de uma árvore, com a espada pousada demasiado longe dele. Um ramo seco estala debaixo do seu pé. Ele vira-se, murmura qualquer coisa e volta a ressonar.",
+      "Brann dá uma lição de espada à beira do caminho. O aluno quer saber como se vence Sorren. Brann aponta para si: cabe-lhe a si contar. O aluno ouve de boca aberta e esquece-se de manter a guarda.",
+      "Brann lê-lhe uma carta de Sorren, que exige uma desforra e afirma que tinha o sol nos olhos. Brann dobra-a com cuidado e guarda-a no saco. Recebe cartas dessas muitas vezes, e guarda-as todas para as noites de mau humor.",
+      "Brann começou a fazer malha. Mostra-lhe com orgulho um cachecol que tem mais buracos do que lã e propõe oferecer-lho. Ao ver a sua cara, fica com ele: vai ficar muito bem a Sorren.",
+      "Brann conversa com um vendedor ambulante, de costas para a estrada. Uma pilha de panelas desaba atrás dele com um estrondo terrível. Você dá um salto, ele não. Dá-lhe uma palmada no ombro, a rir: isso passa com o tempo."
     ]
   }
 }

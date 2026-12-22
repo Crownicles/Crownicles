@@ -19,12 +19,14 @@ export async function arenaVeteranDuelCollector(context: PacketContext, packet: 
 	}
 	const lng = interaction.userLanguage;
 	const {
-		monsterId, monsterLevel, energy, affection
+		monsterId, monsterLevel, energy, affection, rivalIntroduced
 	} = packet.data.data;
 	const embed = new CrowniclesSmallEventEmbed(
 		VeilTalismanConstants.SMALL_EVENT_NAME,
 		StringUtils.joinParagraphs([
-			i18n.t("smallEvents:arenaVeteran.steps.duel", { lng }),
+			rivalIntroduced
+				? StringUtils.getRandomTranslation("smallEvents:arenaVeteran.duel.rematch", lng)
+				: i18n.t("smallEvents:arenaVeteran.steps.duel", { lng }),
 			i18n.t("smallEvents:arenaVeteran.duel.offer", {
 				lng,
 				monsterId,

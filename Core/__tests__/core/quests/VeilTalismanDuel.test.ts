@@ -90,10 +90,10 @@ describe("duel of the veil talisman", () => {
 		veilQuestStep: number; veilQuestStepDate: Date | null; hasVeilTalisman: boolean; save: ReturnType<typeof vi.fn>;
 	};
 
-	function offer(): Promise<SmallEventRun> {
+	function offer(rivalIntroduced = false): Promise<SmallEventRun> {
 		return runSmallEvent({
 			canBeExecuted: () => true,
-			executeSmallEvent: (locked, execution) => offerDuel(locked, execution)
+			executeSmallEvent: (locked, execution) => offerDuel(locked, execution, rivalIntroduced)
 		}, player);
 	}
 
@@ -134,9 +134,15 @@ describe("duel of the veil talisman", () => {
 					alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
 				},
 				backgroundEffects: []
-			}
+			},
+			rivalIntroduced: false
 		});
 		expect(isBlocked(player)).toBe(true);
+	});
+
+	it("tells when the rival was already introduced", async () => {
+		const run = await offer(true);
+		expect(run.collector?.creationPacket.data.data).toMatchObject({ rivalIntroduced: true });
 	});
 
 	it("does nothing when the player refuses or does not answer", async () => {
