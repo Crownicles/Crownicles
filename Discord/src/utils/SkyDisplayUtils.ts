@@ -13,6 +13,8 @@ import {
 import { asMilliseconds } from "../../../Lib/src/types/TimeTypes";
 import { StringUtils } from "./StringUtils";
 
+type EclipseContext = EclipseBody | `${typeof ECLIPSE_BODIES.MOON}_${typeof ECLIPSE_KINDS.PENUMBRAL}`;
+
 type AsteroidParams = {
 	name: string;
 	size: string;
@@ -76,9 +78,9 @@ export abstract class SkyDisplayUtils {
 	 */
 	static getEclipseContext(eclipse: {
 		body: EclipseBody; kind: EclipseKind;
-	}): string {
+	}): EclipseContext {
 		return eclipse.body === ECLIPSE_BODIES.MOON && eclipse.kind === ECLIPSE_KINDS.PENUMBRAL
-			? `${eclipse.body}_${eclipse.kind}`
+			? `${ECLIPSE_BODIES.MOON}_${ECLIPSE_KINDS.PENUMBRAL}`
 			: eclipse.body;
 	}
 

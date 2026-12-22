@@ -68,14 +68,6 @@ describe("Map data integrity", () => {
 	 * nothing may iterate over a contiguous id range or derive an id by arithmetic. These checks
 	 * catch the references that such a removal would leave dangling.
 	 */
-	// A place without a known band never sees an aurora, and nothing else tells it
-	it("every map location tells how far the auroras reach it", () => {
-		const bands: string[] = Object.values(AURORA_BANDS);
-		const unknown = [...mapLocationIds].filter(id => !bands.includes(readMapLocation(id).auroraBand ?? ""));
-
-		expect(unknown).toEqual([]);
-	});
-
 	it("every map link points to existing map locations", () => {
 		const danglingLinks = [...mapLinks.entries()]
 			.filter(([, link]) => !mapLocationIds.has(link.startMap) || !mapLocationIds.has(link.endMap))
@@ -201,5 +193,13 @@ describe("Map data integrity", () => {
 		const icons = Object.values(MapLocationConstants.TYPES).map(type => CrowniclesIcons.mapTypes[type]);
 
 		expect(new Set(icons).size).toBe(icons.length);
+	});
+
+	// A place without a known band never sees an aurora, and nothing else tells it
+	it("every map location tells how far the auroras reach it", () => {
+		const bands: string[] = Object.values(AURORA_BANDS);
+		const unknown = [...mapLocationIds].filter(id => !bands.includes(readMapLocation(id).auroraBand ?? ""));
+
+		expect(unknown).toEqual([]);
 	});
 });

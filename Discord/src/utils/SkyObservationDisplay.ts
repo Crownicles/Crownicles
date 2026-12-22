@@ -6,8 +6,12 @@ import {
 import { DiscordCache } from "../bot/DiscordCache";
 import { CrowniclesEmbed } from "../messages/CrowniclesEmbed";
 import { Language } from "../../../Lib/src/Language";
-import { SKY_EVENT_TYPES } from "../../../Lib/src/constants/SkyConstants";
-import { SkyEventView } from "../../../Lib/src/types/SkyEvent";
+import {
+	ECLIPSE_BODIES, SKY_EVENT_TYPES
+} from "../../../Lib/src/constants/SkyConstants";
+import {
+	SkyEventDetails, SkyEventView
+} from "../../../Lib/src/types/SkyEvent";
 import { MessagesUtils } from "./MessagesUtils";
 import { StringUtils } from "./StringUtils";
 import { SkyDisplayUtils } from "./SkyDisplayUtils";
@@ -16,7 +20,17 @@ import { DisplayUtils } from "./DisplayUtils";
 /**
  * What the player sees of the observed event
  */
-function describeObservation(observation: SkyObservationResult, lng: Language): string {
+/**
+ * The Sun cannot be looked at by night, its eclipses being the same for the whole world
+ */
+function describeEclipse(eclipse: Extract<SkyEventDetails, { type: typeof SKY_EVENT_TYPES.ECLIPSE }>, isNight: boolean, lng: Language): string {
+	const context = SkyDisplayUtils.getEclipseContext(eclipse);
+	return i18n.t("commands:sky.eclipse", {
+		lng, context: context === ECLIPSE_BODIES.SUN && isNight ? `${context}_night` : context
+	});
+}
+
+function describeObservation(observation: SkyObservationResult, isNight: boolean, lng: Language): string {
 	const details = observation.event.details;
 	switch (details.type) {
 		case SKY_EVENT_TYPES.RENDEZVOUS:
@@ -27,9 +41,7 @@ function describeObservation(observation: SkyObservationResult, lng: Language): 
 			return details.asteroid.hazardous ? line + i18n.t("commands:sky.hazardous", { lng }) : line;
 		}
 		case SKY_EVENT_TYPES.ECLIPSE:
-			return i18n.t("commands:sky.eclipse", {
-				lng, context: SkyDisplayUtils.getEclipseContext(details)
-			});
+			return describeEclipse(details, isNight, lng);
 		default:
 			return i18n.t(`commands:sky.${details.type}`, { lng });
 	}
@@ -59,9 +71,9 @@ function describeAuroraPet(observation: SkyObservationResult, lng: Language): st
 	});
 }
 
-function describeWholeObservation(observation: SkyObservationResult, lng: Language): string {
+function describeWholeObservation(observation: SkyObservationResult, isNight: boolean, lng: Language): string {
 	return StringUtils.joinParagraphs([
-		describeObservation(observation, lng),
+		describeObservation(observation, isNight, lng),
 		describeAuroraPet(observation, lng),
 		i18n.t("commands:sky.reward", {
 			lng, money: observation.reward.money, experience: observation.reward.experience
@@ -86,7 +98,7 @@ function describeSky(packet: CommandSkyObservePacketRes, lng: Language): string 
 		return i18n.t("commands:sky.noTelescope", { lng });
 	}
 	return StringUtils.joinParagraphs([
-		packet.observation ? describeWholeObservation(packet.observation, lng) : describeQuietSky(packet, lng),
+		packet.observation ? describeWholeObservation(packet.observation, packet.isNight, lng) : describeQuietSky(packet, lng),
 		packet.nextRendezvous && describeNextRendezvous(packet.nextRendezvous, lng)
 	]);
 }

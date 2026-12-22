@@ -180,7 +180,7 @@ describe("sky observation", () => {
 			{
 				type: "eclipse", body: "sun", kind: "total", peak: DATE
 			},
-			"La Lune passe devant le Soleil."
+			"La Lune passe devant le Soleil"
 		],
 		[
 			{
@@ -215,12 +215,36 @@ describe("sky observation", () => {
 
 	it("says nothing of the daylight during an eclipse of the Sun, which may peak before dawn", async () => {
 		const [seen] = await paragraphsOf({
+			isNight: false,
 			observation: observation({
 				type: "eclipse", body: "sun", kind: "partial", peak: DATE
 			})
 		});
 
 		expect(seen).not.toContain("jour");
+	});
+
+	it("tells that an eclipse of the Sun seen at night is followed through the figures of the astronomer", async () => {
+		const [seen] = await paragraphsOf({
+			isNight: true,
+			observation: observation({
+				type: "eclipse", body: "sun", kind: "total", peak: DATE
+			})
+		});
+
+		expect(seen).toContain("il fait nuit ici");
+		expect(seen).not.toContain("lunette d'un verre noirci");
+	});
+
+	it("tells that the telescope is covered to look at an eclipse of the Sun by day", async () => {
+		const [seen] = await paragraphsOf({
+			isNight: false,
+			observation: observation({
+				type: "eclipse", body: "sun", kind: "total", peak: DATE
+			})
+		});
+
+		expect(seen).toContain("lunette d'un verre noirci");
 	});
 
 	it("adds the progress of the sky notebook and its badge", async () => {
@@ -294,7 +318,7 @@ describe("pet watching an aurora", () => {
 			})
 		});
 
-		expect(line).toContain("**Rex** explore au loin et n'a pas vu les lumières.");
+		expect(line).toContain("**Rex** explore au loin et ne changera pas de couleur cette nuit.");
 	});
 
 	it("names a pet without nickname after its type", async () => {
