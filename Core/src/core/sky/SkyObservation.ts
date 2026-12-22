@@ -60,8 +60,36 @@ function observationReward(event: SkyEvent): SkyReward {
 }
 
 /**
- * The pet watching the aurora with its master may keep its colors. A pet away on an expedition does not watch it, and
- * its master is told so unless it already has the colors
+ * A pet away on an expedition does not watch the aurora: its master is told so, unless it already has the colors
+ */
+function missedAurora(pet: PetEntity): AuroraPetResult | undefined {
+	if (pet.iridescent) {
+		return undefined;
+	}
+	return {
+		pet: pet.getBasicInfo(), becameIridescent: false, away: true
+	};
+}
+
+/**
+ * The pet watching the aurora may keep its colors, more often when attached to its master
+ * @param pet - Locked pet, without the colors yet
+ * @returns whether it kept them
+ */
+async function keepAuroraColorsUnderLock(pet: PetEntity): Promise<boolean> {
+	const chance = pet.getLoveLevelNumber() === PetConstants.LOVE_LEVEL.TRAINED
+		? SkyConstants.AURORA.IRIDESCENCE_CHANCE.ATTACHED
+		: SkyConstants.AURORA.IRIDESCENCE_CHANCE.DEFAULT;
+	if (!RandomUtils.crowniclesRandom.bool(chance)) {
+		return false;
+	}
+	pet.iridescent = true;
+	await pet.save();
+	return true;
+}
+
+/**
+ * What the aurora does to the pet of the player
  * @param player - Locked player, whose pet entity is locked too
  * @param pet - Locked pet of the player
  */
@@ -71,25 +99,9 @@ async function auroraTouchesPetUnderLock(player: Player, pet: PetEntity | null):
 		return undefined;
 	}
 	if (await PetExpeditions.getActiveExpeditionForPlayer(player.id)) {
-		return pet.iridescent
-			? undefined
-			: {
-				pet: pet.getBasicInfo(), becameIridescent: false, away: true
-			};
+		return missedAurora(pet);
 	}
-	if (pet.iridescent) {
-		return {
-			pet: pet.getBasicInfo(), becameIridescent: false
-		};
-	}
-	const chance = pet.getLoveLevelNumber() === PetConstants.LOVE_LEVEL.TRAINED
-		? SkyConstants.AURORA.IRIDESCENCE_CHANCE.ATTACHED
-		: SkyConstants.AURORA.IRIDESCENCE_CHANCE.DEFAULT;
-	const becameIridescent = RandomUtils.crowniclesRandom.bool(chance);
-	if (becameIridescent) {
-		pet.iridescent = true;
-		await pet.save();
-	}
+	const becameIridescent = !pet.iridescent && await keepAuroraColorsUnderLock(pet);
 	return {
 		pet: pet.getBasicInfo(), becameIridescent
 	};
