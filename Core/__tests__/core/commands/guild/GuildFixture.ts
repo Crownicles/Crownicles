@@ -100,29 +100,22 @@ export type GuildWorld = {
 	hasEverBeenInAGuild: boolean;
 };
 
-/**
- * Lock the joining player (the row of the harness), the guild of the world and the missions info. The rows are read when
- * the lock is taken, so a test can change them between the request and the lock. `withLockedEntities` has to be mocked by
- * the test file.
- */
-export function useGuildWorld(harness: PlayerRowHarness, world: GuildWorld): void {
-	function lockedRow(key: LockKey): unknown {
-		if (key.model === Player) {
-			return harness.caller();
-		}
-		if (key.model === PlayerMissionsInfo) {
-			return {};
-		}
-		if (key.model !== Guild || world.guild?.id !== key.id) {
-			throw new LockedRowNotFoundError(key.model.name, key.id);
-		}
-		return world.guild;
+function lockedGuild(key: LockKey, { guild }: GuildWorld): Guild {
+	if (key.model !== Guild || guild?.id !== key.id) {
+		throw new LockedRowNotFoundError(key.model.name, key.id);
 	}
+	return guild;
+}
 
-	vi.mocked(withLockedEntities).mockImplementation((keys, body) =>
-		runInFakeTransaction(async () => await body(keys.map(lockedRow) as never)));
+function lockedRow(key: LockKey, harness: PlayerRowHarness, world: GuildWorld): unknown {
+	if (key.model === Player) {
+		return harness.caller();
+	}
+	return key.model === PlayerMissionsInfo ? {} : lockedGuild(key, world);
+}
 
-	// A save persists the row the next lock reads
+/** A save persists the row the next lock reads */
+function persistPlayerSaves(harness: PlayerRowHarness): void {
 	vi.spyOn(Player.prototype, "save").mockImplementation(function(this: Player) {
 		harness.row = { ...this.get({ plain: true }) };
 		for (const field of this.changed() || []) {
@@ -130,6 +123,17 @@ export function useGuildWorld(harness: PlayerRowHarness, world: GuildWorld): voi
 		}
 		return Promise.resolve(this);
 	});
+}
+
+/**
+ * Lock the joining player (the row of the harness), the guild of the world and the missions info. The rows are read when
+ * the lock is taken, so a test can change them between the request and the lock. `withLockedEntities` has to be mocked by
+ * the test file.
+ */
+export function useGuildWorld(harness: PlayerRowHarness, world: GuildWorld): void {
+	vi.mocked(withLockedEntities).mockImplementation((keys, body) =>
+		runInFakeTransaction(async () => await body(keys.map(key => lockedRow(key, harness, world)) as never)));
+	persistPlayerSaves(harness);
 	vi.spyOn(Players, "getByGuild").mockImplementation(guildId =>
 		Promise.resolve(world.members.filter(member => member.guildId === guildId)));
 	vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({} as PlayerMissionsInfo);

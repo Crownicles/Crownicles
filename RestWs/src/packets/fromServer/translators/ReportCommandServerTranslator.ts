@@ -13,6 +13,21 @@ import { ReportDestinationRes } from "../../../../../WsPackets/src/fromServer/re
 import {
 	affectionSheet, optionalAffectionNotice
 } from "../AffectionDisplay";
+import { presentFields } from "../PresentFields";
+
+/** What a travel only tells when it applies: an effect, an offer to the player, a danger or a debt. */
+const OPTIONAL_TRAVEL_FIELDS = [
+	"effect",
+	"effectDuration",
+	"effectEndTime",
+	"lastSmallEventId",
+	"tokens",
+	"wakeUp",
+	"setOff",
+	"healthAlert",
+	"debt",
+	"debtShortfall"
+] as const satisfies (keyof CommandReportTravelSummaryRes)[];
 
 type OutcomeConsequences = Pick<ReportBigEventResultRes, "moneyBlessingBonus" | "extraDamage" | "debtNowRepayable" | "affectionNotice">;
 
@@ -37,20 +52,11 @@ export default class ReportCommandServerTranslator {
 			lastStopTime: packet.lastStopTime,
 			nextStopTime: packet.nextStopTime,
 			isOnBoat: packet.isOnBoat,
-			...packet.effect === undefined ? {} : { effect: packet.effect },
-			...packet.effectDuration === undefined ? {} : { effectDuration: packet.effectDuration },
-			...packet.effectEndTime === undefined ? {} : { effectEndTime: packet.effectEndTime },
 			points: packet.points,
 			energy: packet.energy,
-			...packet.lastSmallEventId === undefined ? {} : { lastSmallEventId: packet.lastSmallEventId },
-			...packet.tokens === undefined ? {} : { tokens: packet.tokens },
-			...packet.affectionSheet ? { affectionSheet: affectionSheet(packet.affectionSheet) } : {},
-			...packet.wakeUp ? { wakeUp: packet.wakeUp } : {},
-			...packet.setOff ? { setOff: packet.setOff } : {},
 			isInCity: packet.isInCity,
-			...packet.healthAlert ? { healthAlert: packet.healthAlert } : {},
-			...packet.debt === undefined ? {} : { debt: packet.debt },
-			...packet.debtShortfall === undefined ? {} : { debtShortfall: packet.debtShortfall }
+			...packet.affectionSheet ? { affectionSheet: affectionSheet(packet.affectionSheet) } : {},
+			...presentFields(packet, OPTIONAL_TRAVEL_FIELDS)
 		});
 	}
 

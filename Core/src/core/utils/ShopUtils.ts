@@ -69,6 +69,20 @@ export type ShopInformations = {
 	onClose?: OnShopCloseCallback;
 };
 
+/** The herbalist's plants of the week, one item per tier. */
+function isWeeklyPlant(itemType: ShopItemType): boolean {
+	return itemType >= ShopItemType.WEEKLY_PLANT_TIER_1 && itemType <= ShopItemType.WEEKLY_PLANT_TIER_3;
+}
+
+function balanceOf(holder: Player | PlayerMissionsInfo): number {
+	return holder instanceof Player ? holder.money : holder.gems;
+}
+
+/** The pet a bond report was asked for may have been given away since the shop opened. */
+function askedPetHasLeft(itemType: ShopItemType, asked: Player, current: Player): boolean {
+	return itemType === ShopItemType.LOVE_POINTS_VALUE && current.petId !== asked.petId;
+}
+
 type ShopUtilsBuyCallbackResult = BuyCallbackResult & {
 	postPurchase?: () => Promise<void>;
 };
@@ -84,8 +98,7 @@ export abstract class ShopUtils {
 		} = shop;
 		const additionalShopData = shop.additionalShopData ?? {};
 		additionalShopData.currency ??= ShopCurrency.MONEY;
-		const interestingPlayerInfo = await this.getCurrencyHolder(player, additionalShopData.currency);
-		const availableCurrency = interestingPlayerInfo instanceof Player ? interestingPlayerInfo.money : interestingPlayerInfo.gems;
+		const availableCurrency = balanceOf(await this.getCurrencyHolder(player, additionalShopData.currency));
 		const collectorShop = new ReactionCollectorShop(shopCategories, availableCurrency, additionalShopData, shopId);
 		const endCallback: EndCallback = (collector, response): Promise<void> => this.handleShopReaction(context, response, {
 			...shop, additionalShopData
@@ -106,25 +119,26 @@ export abstract class ShopUtils {
 	}
 
 	private static async handleShopReaction(context: PacketContext, response: CrowniclesPacket[], shop: ShopInformations, collector: ReactionCollectorInstance): Promise<void> {
-		const {
-			player, onClose
-		} = shop;
+		const { player } = shop;
 		const reaction = collector.getFirstReaction();
 		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.SHOP);
 		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.SHOP_CONFIRMATION);
 		if (!reaction || reaction.reaction.type === ReactionCollectorShopCloseReaction.name) {
-			if (onClose) {
-				await onClose(response);
-			}
-			else {
-				response.push(makePacket(CommandShopClosed, {}));
-			}
+			await this.closeShop(shop, response);
 			return;
 		}
 		await this.processPurchase(context, response, {
 			shop,
 			reaction: reaction.reaction.data as ReactionCollectorShopItemReaction
 		});
+	}
+
+	private static async closeShop({ onClose }: ShopInformations, response: CrowniclesPacket[]): Promise<void> {
+		if (onClose) {
+			await onClose(response);
+			return;
+		}
+		response.push(makePacket(CommandShopClosed, {}));
 	}
 
 	private static async processPurchase(context: PacketContext, response: CrowniclesPacket[], purchase: ShopPurchase): Promise<void> {
@@ -139,7 +153,7 @@ export abstract class ShopUtils {
 		const purchaseResponse: CrowniclesPacket[] = [];
 		try {
 			purchased = await withLockedPlayerAndMissions(player.id, async lockedPlayer => {
-				if (reaction.shopItemId === ShopItemType.LOVE_POINTS_VALUE && lockedPlayer.petId !== player.petId) {
+				if (askedPetHasLeft(reaction.shopItemId, player, lockedPlayer)) {
 					purchaseResponse.push(makePacket(CommandShopClosed, {}));
 					return false;
 				}
@@ -178,11 +192,18 @@ export abstract class ShopUtils {
 		if (itemType === ShopItemType.LOVE_POINTS_VALUE && player.petId !== null) {
 			return [PetEntity.lockKey(player.petId)];
 		}
-		if (itemType >= ShopItemType.WEEKLY_PLANT_TIER_1 && itemType <= ShopItemType.WEEKLY_PLANT_TIER_3) {
+		if (isWeeklyPlant(itemType)) {
 			// The herbalist delivers into the home plant storage, whose row must be locked before the player one
 			return await getPlantReceiverLockKeys(player);
 		}
 		return [];
+	}
+
+	private static findItem({
+		shop, reaction
+	}: ShopPurchase): ShopCategory["items"][number] | undefined {
+		return shop.shopCategories.find(category => category.id === reaction.shopCategoryId)?.items
+			.find(candidate => candidate.id === reaction.shopItemId);
 	}
 
 	private static async buyItemUnderLock(context: PacketContext, response: CrowniclesPacket[], player: Locked<Player>, purchase: ShopPurchase): Promise<boolean> {
@@ -197,8 +218,7 @@ export abstract class ShopUtils {
 		if (!isApothecaryRemedy(reaction.shopItemId) && !canAfford(payer, reaction.price, currency, response)) {
 			return false;
 		}
-		const item = shop.shopCategories.find(category => category.id === reaction.shopCategoryId)?.items
-			.find(candidate => candidate.id === reaction.shopItemId);
+		const item = this.findItem(purchase);
 		if (!item) {
 			response.push(makePacket(CommandShopClosed, {}));
 			return false;
@@ -235,13 +255,10 @@ export abstract class ShopUtils {
 	}
 
 	private static getTranslationParams(shopItemId: ShopItemType, shopData: additionalShopData): Record<string, string> | undefined {
-		if (shopItemId >= ShopItemType.WEEKLY_PLANT_TIER_1 && shopItemId <= ShopItemType.WEEKLY_PLANT_TIER_3) {
-			const tierIndex = shopItemId - ShopItemType.WEEKLY_PLANT_TIER_1;
-			const plantId = shopData.weeklyPlants?.[tierIndex];
-			if (plantId) {
-				return { plantId: String(plantId) };
-			}
+		if (!isWeeklyPlant(shopItemId)) {
+			return undefined;
 		}
-		return undefined;
+		const plantId = shopData.weeklyPlants?.[shopItemId - ShopItemType.WEEKLY_PLANT_TIER_1];
+		return plantId ? { plantId: String(plantId) } : undefined;
 	}
 }

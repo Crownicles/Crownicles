@@ -121,6 +121,19 @@ function historyStatus(result: HistoryActionResult): string {
 	return "state" in result ? result.state : result.assistanceStatus;
 }
 
+/** The action really played, when it is not the one the fighter picked. */
+function substitutedAction(result: HistoryActionResult): FightActionResult["usedAction"] {
+	return "usedAction" in result ? result.usedAction : undefined;
+}
+
+/** Whether the action is told by a text of its own, on a hit or on a failure. */
+function customMessages(result: HistoryActionResult): Pick<CommandFightHistoryItemPacket, "customMessage" | "customMessageFail"> {
+	return {
+		customMessage: "customMessage" in result ? result.customMessage : false,
+		customMessageFail: "customMessageFail" in result ? result.customMessageFail : false
+	};
+}
+
 function newAlterationOf(result: HistoryActionResult, selfTarget: boolean): string | undefined {
 	return "alterations" in result && result.alterations?.find(alteration => alteration.selfTarget === selfTarget)?.alteration || undefined;
 }
@@ -374,8 +387,9 @@ export class FightView {
 		if (this.fightController.isSilentMode()) {
 			return;
 		}
-		const usedAction = Object.prototype.hasOwnProperty.call(fightActionResult, "usedAction") ? (fightActionResult as FightActionResult).usedAction : undefined;
+		const usedAction = substitutedAction(fightActionResult);
 		const result = usedAction?.result ?? fightActionResult;
+		const identity = fighterIdentity(fighter);
 		const dealt = buildEffectDealt(result);
 		const received = buildEffectReceived(result);
 		const affectionShares = buildFightAffectionShares({
@@ -388,8 +402,8 @@ export class FightView {
 		response.push(makePacket(CommandFightHistoryItemPacket, {
 			fightId: this.fightController.id,
 			...stateAfter ? { stateAfter } : {},
-			fighterKeycloakId: fighter instanceof MonsterFighter ? undefined : fighter.player.keycloakId,
-			monsterId: fighter instanceof MonsterFighter ? fighter.monster.id : undefined,
+			fighterKeycloakId: identity.keycloakId,
+			monsterId: identity.monsterId,
 
 			/*
 			 * Sometimes fightActionResult.usedAction is not the same
@@ -398,8 +412,7 @@ export class FightView {
 			 */
 			fightActionId: fightAction.id,
 			usedFightActionId: usedAction?.id,
-			customMessage: "customMessage" in result ? result.customMessage : false,
-			customMessageFail: "customMessageFail" in result ? result.customMessageFail : false,
+			...customMessages(result),
 			status: historyStatus(result),
 			pet: getPetIfRelevant(fighter, result),
 			fightActionEffectDealt: dealt,

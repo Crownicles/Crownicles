@@ -3,6 +3,7 @@ import {
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { DisenchantableItem } from "../../../../../../Lib/src/types/DisenchantableItem";
 import { affectionSheet } from "../../AffectionDisplay";
+import { presentFields } from "../../PresentFields";
 import { homeUpgradeChanges } from "../../../../../../Lib/src/utils/HomeUpgradeChanges";
 import type {
 	CityMobileBeyondReachItem,
@@ -283,16 +284,18 @@ function mapCare(data: ReactionCollectorCityData): CityMobileCare {
 		inns: data.inns?.map(inn => ({
 			innId: inn.innId,
 			rooms: inn.rooms.map(room => ({
-				roomId: room.roomId, ...room.healthGain === undefined ? {} : { healthGain: room.healthGain }
+				roomId: room.roomId, ...presentFields(room, ["healthGain"])
 			}))
 		})),
 		...innCooldowns(data),
 		...data.affectionSheet ? { affectionSheet: affectionSheet(data.affectionSheet) } : {},
-		...data.doctorPrice === undefined ? {} : { doctorPrice: data.doctorPrice },
-		...data.notaryPurchaseRefusal ? { notaryPurchaseRefusal: data.notaryPurchaseRefusal } : {},
-		...data.catchUpSleepMinutes === undefined ? {} : { catchUpSleepMinutes: data.catchUpSleepMinutes },
-		...data.homeBedHealthGain === undefined ? {} : { homeBedHealthGain: data.homeBedHealthGain },
-		...data.notaryDebt ? { notaryDebt: { ...data.notaryDebt } } : {}
+		...presentFields(data, [
+			"doctorPrice",
+			"notaryPurchaseRefusal",
+			"catchUpSleepMinutes",
+			"homeBedHealthGain",
+			"notaryDebt"
+		])
 	};
 }
 

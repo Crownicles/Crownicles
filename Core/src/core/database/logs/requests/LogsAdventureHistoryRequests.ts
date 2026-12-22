@@ -11,13 +11,34 @@ import { LogsPlayers } from "../models/LogsPlayers";
 
 type AdventureHistoryRow = Omit<AdventureHistoryEvent, "mapId"> & { mapId: number | null };
 
-export async function getAdventureHistory(playerKeycloakId: string, page = 0, until = asSeconds(getDateLogs() - 1)): Promise<AdventureHistoryPage> {
-	if (!Number.isInteger(page) || page < 0 || page > AdventureHistoryConstants.MAX_PAGE) {
+function isWholeNumberWithin(value: number, max: number): boolean {
+	return Number.isInteger(value) && Math.min(Math.max(value, 0), max) === value;
+}
+
+function assertValidCursor(page: number, until: number): void {
+	if (!isWholeNumberWithin(page, AdventureHistoryConstants.MAX_PAGE)) {
 		throw new RangeError("Invalid adventure history page");
 	}
-	if (!Number.isInteger(until) || until < 0) {
+	if (!isWholeNumberWithin(until, Number.MAX_SAFE_INTEGER)) {
 		throw new RangeError("Invalid adventure history timestamp");
 	}
+}
+
+function toHistoryEvent({
+	mapId, ...entry
+}: AdventureHistoryRow): AdventureHistoryEvent {
+	return {
+		...entry, ...mapId === null ? {} : { mapId }
+	};
+}
+
+/** One row more than a page is read: it only tells that there is something left to read. */
+function hasNextPage(rows: AdventureHistoryRow[], page: number): boolean {
+	return rows.length > AdventureHistoryConstants.PAGE_SIZE && page < AdventureHistoryConstants.MAX_PAGE;
+}
+
+export async function getAdventureHistory(playerKeycloakId: string, page = 0, until = asSeconds(getDateLogs() - 1)): Promise<AdventureHistoryPage> {
+	assertValidCursor(page, until);
 	const upperBound = asSeconds(Math.min(until, getDateLogs() - 1));
 	const player = await LogsPlayers.findOne({
 		attributes: ["id"], where: { keycloakId: playerKeycloakId }
@@ -56,12 +77,8 @@ export async function getAdventureHistory(playerKeycloakId: string, page = 0, un
 		type: QueryTypes.SELECT
 	});
 	return {
-		entries: rows.slice(0, AdventureHistoryConstants.PAGE_SIZE).map(({
-			mapId, ...entry
-		}) => ({
-			...entry, ...mapId === null ? {} : { mapId }
-		})),
+		entries: rows.slice(0, AdventureHistoryConstants.PAGE_SIZE).map(toHistoryEvent),
 		until: upperBound,
-		...rows.length > AdventureHistoryConstants.PAGE_SIZE && page < AdventureHistoryConstants.MAX_PAGE ? { nextPage: page + 1 } : {}
+		...hasNextPage(rows, page) ? { nextPage: page + 1 } : {}
 	};
 }

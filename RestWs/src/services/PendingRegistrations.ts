@@ -18,6 +18,36 @@ function isPending(user: KeycloakUser): boolean {
 	return !user.emailVerified && user.attributes?.registrationPending?.[0] === "true";
 }
 
+async function expiredRegistrations(now: Millisecond): Promise<string[]> {
+	const expired: string[] = [];
+	let users: KeycloakUser[];
+	let first = 0;
+	do {
+		const result = await KeycloakUtils.getPendingRegistrations(keycloakConfig, first, PAGE_SIZE);
+		if (result.isError) {
+			throw new Error("Pending registrations unavailable");
+		}
+		users = result.payload.users;
+		expired.push(...users.filter(user => isPending(user) && now - user.createdTimestamp > PENDING_LIFETIME).map(user => user.id));
+		first += PAGE_SIZE;
+	} while (users.length >= PAGE_SIZE);
+	return expired;
+}
+
+/** Read again just before: the player may have confirmed the address since the list was made. */
+async function deleteStillPending(keycloakId: string): Promise<void> {
+	const current = await KeycloakUtils.getUserByKeycloakId(keycloakConfig, keycloakId);
+	if (current.isError || !isPending(current.payload.user)) {
+		return;
+	}
+	const deletion = await KeycloakUtils.deleteUser(keycloakConfig, keycloakId);
+	if (deletion.isError) {
+		CrowniclesLogger.warn("An expired registration could not be deleted", {
+			keycloakId, status: deletion.status
+		});
+	}
+}
+
 export abstract class PendingRegistrations {
 	private static running = false;
 
@@ -31,28 +61,8 @@ export abstract class PendingRegistrations {
 		}
 		PendingRegistrations.running = true;
 		try {
-			const expired: string[] = [];
-			for (let first = 0; ; first += PAGE_SIZE) {
-				const result = await KeycloakUtils.getPendingRegistrations(keycloakConfig, first, PAGE_SIZE);
-				if (result.isError) {
-					throw new Error("Pending registrations unavailable");
-				}
-				expired.push(...result.payload.users.filter(user => isPending(user) && now - user.createdTimestamp > PENDING_LIFETIME).map(user => user.id));
-				if (result.payload.users.length < PAGE_SIZE) {
-					break;
-				}
-			}
-			for (const id of expired) {
-				const current = await KeycloakUtils.getUserByKeycloakId(keycloakConfig, id);
-				if (current.isError || !isPending(current.payload.user)) {
-					continue;
-				}
-				const deletion = await KeycloakUtils.deleteUser(keycloakConfig, id);
-				if (deletion.isError) {
-					CrowniclesLogger.warn("An expired registration could not be deleted", {
-						keycloakId: id, status: deletion.status
-					});
-				}
+			for (const keycloakId of await expiredRegistrations(now)) {
+				await deleteStillPending(keycloakId);
 			}
 		}
 		finally {
