@@ -580,6 +580,10 @@ export abstract class MissionsController {
 			|| Campaign.isCurrentMissionCompleted(missionSlots.find(mission => mission.isCampaign()), missionInfo);
 		completedMissions.push(...await Campaign.updatePlayerCampaign(campaignCompleted, player, missionInfo));
 		for (const mission of missionSlots.filter(mission => mission.isCompleted() && !mission.isCampaign())) {
+			// The slots may have been read before a nested update (daily streak) which already rewarded this one
+			if (await MissionSlot.destroy({ where: { id: mission.id } }) === 0) {
+				continue;
+			}
 			completedMissions.push({
 				...mission.toJSON(),
 				missionType: MissionType.NORMAL,
@@ -587,7 +591,6 @@ export abstract class MissionsController {
 			});
 			crowniclesInstance?.logsDatabase.logMissionFinished(player.keycloakId, mission.missionId, mission.missionVariant, mission.missionObjective)
 				.then();
-			await mission.destroy();
 		}
 		if (specialMissionCompletion.daily) {
 			const blessingMultiplier = BlessingManager.getInstance().getDailyMissionMultiplier();
@@ -661,7 +664,8 @@ export abstract class MissionsController {
 		assertUnderLock("MissionsController.handleExpiredMissionsUnderLock");
 		const expiredMissions: MissionSlot[] = [];
 		for (const mission of missionSlots) {
-			if (mission.hasExpired()) {
+			// A mission completed in time is not failed, even when it is only rewarded after its expiry
+			if (mission.hasExpired() && !mission.isCompleted()) {
 				expiredMissions.push(mission);
 				crowniclesInstance?.logsDatabase.logMissionFailed(player.keycloakId, mission.missionId, mission.missionVariant, mission.missionObjective)
 					.then();
@@ -916,7 +920,7 @@ export abstract class MissionsController {
 			}
 
 			// Update blob if mission is not completed AND either params match OR mission explicitly wants to always update blob
-			if (this.shouldUpdateBlob(mission, paramsMatch, missionInterface.alwaysUpdateBlob!)) {
+			if (this.shouldUpdateBlob(mission, paramsMatch, missionInterface.alwaysUpdateBlob ?? false)) {
 				await this.updateBlobUnderLock(missionInterface, mission, missionInformations);
 			}
 		}

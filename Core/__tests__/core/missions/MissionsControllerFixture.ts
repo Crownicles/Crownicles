@@ -160,6 +160,7 @@ export function stubModelQueries(): {
 	playerSave: ReturnType<typeof vi.spyOn>;
 	missionSlotSave: ReturnType<typeof vi.spyOn>;
 	missionSlotDestroy: ReturnType<typeof vi.spyOn>;
+	missionSlotDeletion: ReturnType<typeof vi.spyOn>;
 	missionInfoSave: ReturnType<typeof vi.spyOn>;
 } {
 	return {
@@ -170,6 +171,8 @@ export function stubModelQueries(): {
 			return Promise.resolve(markSaved(this));
 		}),
 		missionSlotDestroy: vi.spyOn(MissionSlot.prototype, "destroy").mockResolvedValue(undefined),
+		// The completed secondary missions are deleted by id, to know whether the row still existed
+		missionSlotDeletion: vi.spyOn(MissionSlot, "destroy").mockResolvedValue(1),
 		missionInfoSave: vi.spyOn(PlayerMissionsInfo.prototype, "save").mockImplementation(function(this: PlayerMissionsInfo) {
 			return Promise.resolve(markSaved(this));
 		})

@@ -398,7 +398,7 @@ describe("MissionsController", () => {
 			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
 
 			expect(completedPackets(response)).toHaveLength(0);
-			expect(harness.queries.missionSlotDestroy).not.toHaveBeenCalled();
+			expect(harness.queries.missionSlotDeletion).not.toHaveBeenCalled();
 			expect(harness.rewards.money).toHaveLength(0);
 			expect(RecipeDiscoveryService.syncProgressionRecipes).not.toHaveBeenCalled();
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(false, harness.locked.player, harness.locked.missionInfo);
@@ -410,7 +410,7 @@ describe("MissionsController", () => {
 
 			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
 
-			expect(harness.queries.missionSlotDestroy).toHaveBeenCalledTimes(2);
+			expect(harness.queries.missionSlotDeletion.mock.calls).toEqual([[{ where: { id: 1 } }], [{ where: { id: 2 } }]]);
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(false, harness.locked.player, harness.locked.missionInfo);
 			expect(harness.logs.logMissionFinished).toHaveBeenCalledWith(KEYCLOAK_ID, "earnMoney", 1, 1);
 			expect(harness.logs.logMissionFinished).toHaveBeenCalledWith(KEYCLOAK_ID, "earnMoney", 2, 1);
@@ -426,6 +426,31 @@ describe("MissionsController", () => {
 			expect(harness.rewards.score).toEqual([{
 				amount: 45, response, reason: NumberChangeReason.MISSION_FINISHED
 			}]);
+		});
+
+		it("does not reward a completed mission whose slot was deleted since it was read", async () => {
+			harness.queries.missionSlotDeletion.mockResolvedValueOnce(0);
+			harness.missionSlots = [secondaryMission(1), secondaryMission(2)];
+			const response: CrowniclesPacket[] = [];
+
+			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
+
+			expect(completedPackets(response)[0].missions.map(mission => mission.moneyToWin)).toEqual([200]);
+			expect(harness.logs.logMissionFinished.mock.calls).toEqual([[KEYCLOAK_ID, "earnMoney", 2, 1]]);
+			expect(harness.rewards.money.map(money => money.amount)).toEqual([200]);
+		});
+
+		it("rewards, without failing it, a mission completed before its expiry", async () => {
+			harness.missionSlots = [secondaryMission(1, {
+				numberDone: 1, expiresAt: new Date(Date.now() - DAY_MS)
+			})];
+			const response: CrowniclesPacket[] = [];
+
+			await MissionsController.update(buildPlayer(), response, { missionId: "earnXP" });
+
+			expect(expiredPackets(response)).toHaveLength(0);
+			expect(harness.logs.logMissionFailed).not.toHaveBeenCalled();
+			expect(harness.rewards.money.map(money => money.amount)).toEqual([100]);
 		});
 
 		it("rounds the blessing once for the combined payout of two missions", async () => {
@@ -481,7 +506,7 @@ describe("MissionsController", () => {
 			await MissionsController.update(buildPlayer(), response, { missionId: "earnMoney" });
 
 			expect(Campaign.updatePlayerCampaign).toHaveBeenCalledWith(true, harness.locked.player, harness.locked.missionInfo);
-			expect(harness.queries.missionSlotDestroy).not.toHaveBeenCalled();
+			expect(harness.queries.missionSlotDeletion).not.toHaveBeenCalled();
 			expect(harness.rewards.gems.map(gems => gems.amount)).toEqual([4]);
 			expect(RecipeDiscoveryService.syncProgressionRecipes).toHaveBeenCalledWith(harness.locked.player, RecipeDiscoverySource.CAMPAIGN_MILESTONE, 3, {
 				missionInfo: harness.locked.missionInfo, completedMissions: harness.campaignMissions
