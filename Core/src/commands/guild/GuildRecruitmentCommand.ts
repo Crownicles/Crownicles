@@ -148,6 +148,30 @@ async function joinUnderLock(
 	joinError(response, result === GUILD_ATTACH_RESULTS.GUILD_FULL ? GUILD_JOIN_ERRORS.FULL : GUILD_JOIN_ERRORS.ALREADY_IN_GUILD);
 }
 
+/**
+ * Run with the guild of the player locked, unless they stopped leading it or it was disbanded while waiting for the lock
+ */
+async function runWithOwnGuildLocked(player: Player, body: (guild: Locked<Guild>) => Promise<Guild | null>): Promise<Guild | null> {
+	const { guildId } = player;
+	if (guildId === null) {
+		return null;
+	}
+	try {
+		return await withLockedEntities(
+			[Player.lockKey(player.id), Guild.lockKey(guildId)] as const,
+			([lockedPlayer, lockedGuild]) => lockedPlayer.guildId === guildId && lockedGuild.isChiefOrElder(lockedPlayer)
+				? body(lockedGuild)
+				: Promise.resolve(null)
+		);
+	}
+	catch (error) {
+		if (error instanceof LockedRowNotFoundError) {
+			return null;
+		}
+		throw error;
+	}
+}
+
 export default class GuildRecruitmentCommand {
 	@commandRequires(CommandGuildRecruitmentPacketReq, {
 		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
@@ -163,7 +187,7 @@ export default class GuildRecruitmentCommand {
 			return;
 		}
 		const changed = packet.open !== undefined || packet.minScore !== undefined;
-		const guild = await withLockedEntities([Guild.lockKey(player.guildId!)] as const, async ([locked]) => {
+		const guild = await runWithOwnGuildLocked(player, async locked => {
 			if (changed && !await applyRecruitmentChangesUnderLock(locked, packet)) {
 				return null;
 			}

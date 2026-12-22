@@ -75,6 +75,7 @@ import {
 import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
+import { keepFurnaceLit } from "../cooking/LitFurnaces";
 import { PlayerCookingRecipe } from "../database/game/models/PlayerCookingRecipe";
 import { PlayerCookingSpecialty } from "../database/game/models/PlayerCookingSpecialty";
 import { crowniclesInstance } from "../../app";
@@ -360,6 +361,7 @@ async function igniteOrReviveFurnace(
 		player.furnacePosition = lockedPlayer.furnacePosition;
 		return saved;
 	});
+	keepFurnaceLit(keycloakId);
 
 	const slots = await CookingService.getSlotRecipes({
 		player, homeId: home.id, cookingSlots
@@ -414,6 +416,7 @@ export async function handleCookingWoodConfirm(
 		await lockedPlayer.save();
 		player.furnacePosition = lockedPlayer.furnacePosition;
 	});
+	keepFurnaceLit(keycloakId);
 
 	const slots = await CookingService.getSlotRecipes({
 		player, homeId: home.id, cookingSlots

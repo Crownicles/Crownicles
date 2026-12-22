@@ -26,7 +26,6 @@ export default class LeagueInfoCommand {
 				.map(league => ({
 					id: league.id,
 					minGloryPoints: Math.max(0, league.minGloryPoints),
-					maxGloryPoints: league.maxGloryPoints,
 					money: league.getMoneyToAward(),
 					xp: league.getXPToAward(),
 					winMoney: league.getFightWinMoneyReward()

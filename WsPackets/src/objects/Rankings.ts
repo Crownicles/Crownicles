@@ -132,7 +132,7 @@ export type RankingEntry = {
 	playerRef?: string;
 };
 export type LeagueInfo = {
-	id: number; minGloryPoints: number; maxGloryPoints: number; money: number; xp: number; winMoney: number;
+	id: number; minGloryPoints: number; money: number; xp: number; winMoney: number;
 };
 
 /**

@@ -41,7 +41,7 @@ import { GuildRecruitmentConstants } from "../../../../../Lib/src/constants/Guil
 import { GuildConstants } from "../../../../../Lib/src/constants/GuildConstants";
 import { QUEST_IDS } from "../../../../../Lib/src/constants/QuestConstants";
 import {
-	KEYCLOAK_ID, PlayerValues, setupPlayerRowHarness
+	KEYCLOAK_ID, PLAYER_ID, PlayerValues, setupPlayerRowHarness
 } from "../../database/models/PlayerRowFixture";
 import { describePackets } from "../../report/CityHandlerFixture";
 import {
@@ -79,7 +79,7 @@ describe("recruitment settings", () => {
 	}
 
 	it("tells the settings without touching the guild when nothing is asked to change", async () => {
-		const guild = makeGuild({ recruitmentMinScore: MIN_SCORE });
+		const guild = makeGuild({ elderId: PLAYER_ID, recruitmentMinScore: MIN_SCORE });
 		world.guild = guild;
 
 		expect(describePackets(await changeSettings({}))).toEqual([
@@ -109,7 +109,7 @@ describe("recruitment settings", () => {
 	])("only changes what is sent: $change", async ({
 		change, settings
 	}) => {
-		const guild = makeGuild({ recruitmentMinScore: MIN_SCORE });
+		const guild = makeGuild({ elderId: PLAYER_ID, recruitmentMinScore: MIN_SCORE });
 		world.guild = guild;
 
 		expect(describePackets(await changeSettings(change))).toEqual([
@@ -126,7 +126,7 @@ describe("recruitment settings", () => {
 	});
 
 	it.each([MIN_SCORE + 1, -1])("refuses a minimum score that is not a step (%i)", async minScore => {
-		const guild = makeGuild();
+		const guild = makeGuild({ elderId: PLAYER_ID });
 		world.guild = guild;
 
 		expect(describePackets(await changeSettings({

@@ -14,11 +14,6 @@ import { Maps } from "../../core/maps/Maps";
 import {
 	guildProbationEnd, isDiscoverable, recruitingGuild
 } from "../../core/utils/GuildJoinUtils";
-
-function probationField(member: Player, guild: Guild): { probationEndsAt?: number } {
-	const end = guildProbationEnd(member, guild);
-	return end ? { probationEndsAt: end } : {};
-}
 import { MapCache } from "../../core/maps/MapCache";
 import { CityDataController } from "../../data/City";
 import {
@@ -34,6 +29,11 @@ import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+
+function probationField(member: Player, guild: Guild): { probationEndsAt?: number } {
+	const end = guildProbationEnd(member, guild);
+	return end ? { probationEndsAt: end } : {};
+}
 
 /**
  * Where the guild domain stands for the asking player, so a front-end can lock its entrance and say why.

@@ -50,9 +50,12 @@ export function storePendingReveals(info: Pick<PlayerMissionsInfo, "pendingRevea
 	info.pendingReveals = reveals.length === 0 ? null : JSON.stringify(reveals.slice(-MAX_PENDING_REVEALS));
 }
 
-/** Numbers the new reveals after the ones already kept, so an id is never given twice. */
+/**
+ * Numbers the new reveals after the ones already kept, and from the current time once all were seen: an id given twice
+ * would pass for a reveal the app has already shown.
+ */
 export function appendReveals(kept: readonly PendingReveal[], added: readonly NewReveal[]): PendingReveal[] {
-	const lastId = kept.reduce((max, reveal) => Math.max(max, reveal.id), 0);
+	const lastId = kept.reduce((max, reveal) => Math.max(max, reveal.id), Date.now());
 	return [
 		...kept, ...added.map((reveal, index) => ({
 			...reveal, id: lastId + index + 1

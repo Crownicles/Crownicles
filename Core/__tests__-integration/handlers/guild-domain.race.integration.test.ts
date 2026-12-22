@@ -51,14 +51,17 @@ describe("guild domain observable state", () => {
 	async function fixture(name: string): Promise<DomainFixture> {
 		const {CityDataController} = loadProductionModule<typeof import("../../src/data/City")>("data/City");
 		const city = CityDataController.instance.getAllValues()[0];
-		const player = await Player.create({keycloakId: `domain-${name}`, money: PLAYER_MONEY, level: 10, insideCity: false});
+		const {MapLinkDataController} = loadProductionModule<typeof import("../../src/data/MapLink")>("data/MapLink");
+		const mapLink = MapLinkDataController.instance.getValuesArray().find(link => city.maps.includes(link.endMap))!;
+		const player = await Player.create({keycloakId: `domain-${name}`, money: PLAYER_MONEY, level: 10, insideCity: true, mapLinkId: mapLink.id, effectId: ""});
 		const guild = await Guild.create({name: `domain-${name}`, chiefId: player.id, level: 150, treasury: TREASURY, domainCityId: city.id, pantryLevel: 0});
 		await player.update({guildId: guild.id});
 		return {player, guild, context: {keycloakId: player.keycloakId, frontEndOrigin: "websocket", frontEndSubOrigin: "", webSocket: {}}};
 	}
 
 	it("returns a private-free snapshot belonging only to the authenticated guild", async () => {
-		const {context, guild} = await fixture("read");
+		const {player, context, guild} = await fixture("read");
+		await player.update({insideCity: false});
 		const response: CrowniclesPacket[] = [];
 		await handlers.guildDomainInfo(response, context, Object.assign(new domainPackets.CommandGuildDomainInfoReq(), {keycloakId: "another-player", guildId: 999}));
 		const packet = response.find((value): value is InstanceType<DomainPackets["CommandGuildDomainInfoRes"]> => value instanceof domainPackets.CommandGuildDomainInfoRes)!;

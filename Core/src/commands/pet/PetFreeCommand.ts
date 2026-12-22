@@ -43,6 +43,7 @@ import {
 } from "../../core/utils/CommandUtils";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { SexTypeShort } from "../../../../Lib/src/constants/StringConstants";
+import { guildProbationEnd } from "../../core/utils/GuildJoinUtils";
 import { PetUtils } from "../../core/utils/PetUtils";
 import {
 	GuildPet, GuildPets
@@ -346,7 +347,7 @@ async function applyLockedShelterFree(
 	const {
 		player, pet, guildPet, guild
 	} = locked;
-	if (guildPet.petEntityId !== expectedPetEntityId) {
+	if (guildPet.petEntityId !== expectedPetEntityId || player.guildId !== guild.id || guildProbationEnd(player, guild) !== null) {
 		return { revalidated: false };
 	}
 
@@ -774,6 +775,17 @@ async function isPetBlockedOnExpeditionWithNoAlternatives(
 		&& shelterPetsCount === 0;
 }
 
+/**
+ * The pets of the shelter the player may free: none during the probation of a newcomer, who could otherwise empty the
+ * shelter of a guild anyone can join
+ */
+async function getFreeableShelterPets(player: Player): ReturnType<typeof buildShelterPetsEntities> {
+	const guild = player.guildId ? await Guilds.getById(player.guildId) : null;
+	return guild && guildProbationEnd(player, guild) === null
+		? await buildShelterPetsEntities(await GuildPets.getOfGuild(guild.id))
+		: [];
+}
+
 export default class PetFreeCommand {
 	@commandRequires(CommandPetFreePacketReq, {
 		action: BLOCKABLE_ACTIONS.PET_HANDLING,
@@ -783,9 +795,7 @@ export default class PetFreeCommand {
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandPetFreePacketReq, context: PacketContext): Promise<void> {
 		const playerPet = await PetEntities.getById(player.petId);
-		const shelterPets = player.guildId
-			? await buildShelterPetsEntities(await GuildPets.getOfGuild(player.guildId))
-			: [];
+		const shelterPets = await getFreeableShelterPets(player);
 
 		if (hasNoPetsToFree(playerPet, shelterPets.length)) {
 			response.push(makePacket(CommandPetFreePacketRes, { foundPet: false }));

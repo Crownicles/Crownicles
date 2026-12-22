@@ -11,6 +11,8 @@ type TransferModule = typeof import("../../src/commands/pet/PetTransferCommand")
 type RecruitmentModule = typeof import("../../src/commands/guild/GuildRecruitmentCommand");
 type TransferPacketsModule = typeof import("../../../Lib/src/packets/commands/CommandPetTransferPacket");
 type RecruitmentPacketsModule = typeof import("../../../Lib/src/packets/commands/CommandGuildRecruitmentPacket");
+type FreeModule = typeof import("../../src/commands/pet/PetFreeCommand");
+type FreePacketsModule = typeof import("../../../Lib/src/packets/commands/CommandPetFreePacket");
 type CollectorsModule = typeof import("../../src/core/utils/ReactionsCollector");
 
 const MAP_LINK_ID = 1;
@@ -111,5 +113,39 @@ describe("guild probation", () => {
 		await veteran.newcomer.update({guildJoinedAt: new Date(Date.now() - (PROBATION_HOURS + 1) * HOUR_MS)});
 		expect((await openTransfer(veteran.newcomer)).some(packet => packet instanceof transferPackets.CommandPetTransferProbationErrorPacket)).toBe(false);
 		expect(collectors.ReactionCollectorController.getCollectorsOfPlayer(veteran.newcomer.keycloakId)).toHaveLength(1);
+	});
+
+	it("does not let a newcomer free the pets of the shelter either, until the probation is over", async () => {
+		const free = loadProductionModule<FreeModule>("commands/pet/PetFreeCommand");
+		const freePackets = loadProductionModule<FreePacketsModule>("../../Lib/src/packets/commands/CommandPetFreePacket");
+		const {newcomer} = await recruitingGuildWithShelterPet("freeing");
+		const context: PacketContext = {keycloakId: newcomer.keycloakId, frontEndOrigin: "websocket", frontEndSubOrigin: "", webSocket: {}};
+		const openFree = async (): Promise<CrowniclesPacket[]> => {
+			const response: CrowniclesPacket[] = [];
+			await new free.default().execute(response, newcomer, new freePackets.CommandPetFreePacketReq(), context);
+			return response;
+		};
+		expect(await openFree()).toContainEqual(expect.objectContaining({foundPet: false}));
+		await newcomer.update({guildJoinedAt: new Date(Date.now() - (PROBATION_HOURS + 1) * HOUR_MS)});
+		await openFree();
+		expect(collectors.ReactionCollectorController.getCollectorsOfPlayer(newcomer.keycloakId)).toHaveLength(1);
+	});
+
+	it("lets a single player take the last seat when several ask for it at once", async () => {
+		const {guild} = await recruitingGuildWithShelterPet("lastseat");
+		const {GuildConstants} = loadProductionModule<typeof import("../../../Lib/src/constants/GuildConstants")>("../../Lib/src/constants/GuildConstants");
+		const seated = await Player.count({where: {guildId: guild.id}});
+		for (let seat = seated; seat < GuildConstants.MAX_GUILD_MEMBERS - 1; seat++) {
+			await Player.create({keycloakId: `seated-${seat}`, level: 20, effectId: "", mapLinkId: MAP_LINK_ID, guildId: guild.id});
+		}
+		const candidates = await Promise.all(Array.from({length: 4}, (_, index) =>
+			Player.create({keycloakId: `candidate-${index}`, level: 20, effectId: "", mapLinkId: MAP_LINK_ID})));
+		const responses = await Promise.all(candidates.map(async candidate => {
+			const response: CrowniclesPacket[] = [];
+			await new recruitment.default().join(response, candidate, Object.assign(new recruitmentPackets.CommandGuildJoinPacketReq(), {guildId: guild.id}));
+			return response;
+		}));
+		expect(responses.filter(response => response.some(packet => packet instanceof recruitmentPackets.CommandGuildJoinPacketRes))).toHaveLength(1);
+		expect(await Player.count({where: {guildId: guild.id}})).toBe(GuildConstants.MAX_GUILD_MEMBERS);
 	});
 });

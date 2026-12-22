@@ -72,8 +72,23 @@ describe("app state kept by Core", () => {
 
 	it("never gives an id twice, even after the oldest reveals were seen", () => {
 		const kept = appendReveals([], [{ letter: letter() }, { missions: missions() }]);
-		const afterSeen = kept.filter(reveal => reveal.id !== 1);
-		expect(appendReveals(afterSeen, [{ letter: letter() }]).map(reveal => reveal.id)).toEqual([2, 3]);
+		const [first, second] = kept.map(reveal => reveal.id);
+		expect(second).toBe(first + 1);
+		const afterSeen = kept.slice(1);
+		expect(appendReveals(afterSeen, [{ letter: letter() }]).map(reveal => reveal.id)).toEqual([second, second + 1]);
+	});
+
+	it("never gives an id twice, even once every reveal was seen", () => {
+		vi.useFakeTimers();
+		try {
+			const [seen] = appendReveals([], [{ letter: letter() }]);
+			vi.advanceTimersByTime(1);
+			const [next] = appendReveals([], [{ letter: letter() }]);
+			expect(next.id).toBeGreaterThan(seen.id);
+		}
+		finally {
+			vi.useRealTimers();
+		}
 	});
 
 	it("reads back what it stored, and nothing from a corrupted column", () => {

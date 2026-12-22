@@ -54,7 +54,7 @@ function buildChestActionError(error: ChestError): ChestActionResult {
 	};
 }
 
-const INVALID_CHEST_ACTION = buildChestActionError(HomeConstants.CHEST_ERRORS.INVALID);
+export const INVALID_CHEST_ACTION = buildChestActionError(HomeConstants.CHEST_ERRORS.INVALID);
 
 export async function handleHomeChestInfo(keycloakId: string, response: CrowniclesPacket[]): Promise<void> {
 	const player = await Players.getByKeycloakId(keycloakId);

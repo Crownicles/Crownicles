@@ -31,13 +31,18 @@ import {
 	CommandReportBossLeaderboardRes,
 	CommandReportGuildDomainUpgradeReq,
 	CommandReportFoodShopBuyReq,
-	CommandReportGuildDomainDepositTreasuryReq
+	CommandReportGuildDomainDepositTreasuryReq,
+	CommandReportCookingUnavailableRes,
+	CommandReportFoodShopBuyErrorRes,
+	CommandReportGuildDomainDepositTreasuryErrorRes,
+	CommandReportGuildDomainUpgradeErrorRes,
+	CommandReportHomeChestActionRes
 } from "../../../../../Lib/src/packets/commands/CommandReportPacket";
 import {
 	handleChestAction
 } from "../../report/ReportCityService";
 import {
-	handleGardenHarvest, handleGardenPlant, handleGardenWater, handlePlantTransfer
+	handleGardenHarvest, handleGardenPlant, handleGardenWater, handlePlantTransfer, makeTransferErrorPacket
 } from "../../report/ReportGardenService";
 import {
 	handleCookingIgnite, handleCookingWoodConfirm, handleCookingRevive, handleCookingCraft,
@@ -48,7 +53,17 @@ import {
 } from "../../report/ReportCityGuildDomainService";
 import { handleFoodShopBuy } from "../../report/ReportCityFoodShopService";
 import { handleGuildDomainDepositTreasury } from "../../report/ReportCityGuildDomainShopService";
-import { handleHomeChestInfo } from "../../report/ReportCityChestService";
+import {
+	handleHomeChestInfo, INVALID_CHEST_ACTION
+} from "../../report/ReportCityChestService";
+import {
+	isAtGuildDomain, isAtLodging, isInOpenCity
+} from "../../report/CityPresence";
+import {
+	isFurnaceLit, keepFurnaceLit
+} from "../../cooking/LitFurnaces";
+import { HomeConstants } from "../../../../../Lib/src/constants/HomeConstants";
+import { GUILD_DOMAIN_ERROR } from "../../../../../Lib/src/constants/GuildDomainConstants";
 import {
 	CommandEquipActionReq, CommandEquipActionRes
 } from "../../../../../Lib/src/packets/commands/CommandEquipPacket";
@@ -71,6 +86,31 @@ async function getPlayerAtBossArchivist(keycloakId: string): Promise<Player | nu
 	return player.insideCity && city?.hasService(CITY_SERVICES.BOSS_ARCHIVIST) ? player : null;
 }
 
+type CookingAction = (keycloakId: string) => Promise<CrowniclesPacket[]>;
+
+async function cook(response: CrowniclesPacket[], context: PacketContext, action: CookingAction): Promise<void> {
+	const keycloakId = context.keycloakId!;
+	response.push(...await isAtLodging(keycloakId) ? await action(keycloakId) : [makePacket(CommandReportCookingUnavailableRes, {})]);
+}
+
+/** Cooking takes a furnace that burns, and the wood is only paid when lighting it. */
+async function cookOnLitFurnace(response: CrowniclesPacket[], context: PacketContext, action: CookingAction): Promise<void> {
+	await cook(response, context, keycloakId => {
+		if (!isFurnaceLit(keycloakId)) {
+			return Promise.resolve([makePacket(CommandReportCookingUnavailableRes, {})]);
+		}
+		keepFurnaceLit(keycloakId);
+		return action(keycloakId);
+	});
+}
+
+/** The recipes of the stations only show on a burning furnace, whatever the front end says of its own view. */
+function asSeenByCore<Packet extends { fromIgnitedView: boolean }>(keycloakId: string, packet: Packet): Packet {
+	return {
+		...packet, fromIgnitedView: packet.fromIgnitedView && isFurnaceLit(keycloakId)
+	};
+}
+
 export default class CoreHandlers {
 	@packetHandler(ReactionCollectorReactPacket)
 	async reactionCollector(response: CrowniclesPacket[], _context: PacketContext, packet: ReactionCollectorReactPacket): Promise<void> {
@@ -89,11 +129,19 @@ export default class CoreHandlers {
 
 	@packetHandler(CommandReportHomeChestInfoReq)
 	async homeChestInfo(response: CrowniclesPacket[], context: PacketContext, _packet: CommandReportHomeChestInfoReq): Promise<void> {
+		if (!await isAtLodging(context.keycloakId!)) {
+			response.push(makePacket(CommandReportHomeChestActionRes, INVALID_CHEST_ACTION));
+			return;
+		}
 		await handleHomeChestInfo(context.keycloakId!, response);
 	}
 
 	@packetHandler(CommandReportHomeChestActionReq)
 	async homeChestAction(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportHomeChestActionReq): Promise<void> {
+		if (!await isAtLodging(context.keycloakId!)) {
+			response.push(makePacket(CommandReportHomeChestActionRes, INVALID_CHEST_ACTION));
+			return;
+		}
 		await handleChestAction(context.keycloakId!, packet, response);
 	}
 
@@ -120,52 +168,54 @@ export default class CoreHandlers {
 
 	@packetHandler(CommandReportPlantTransferReq)
 	async plantTransfer(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportPlantTransferReq): Promise<void> {
-		response.push(await handlePlantTransfer(context.keycloakId!, packet));
+		response.push(await isAtLodging(context.keycloakId!)
+			? await handlePlantTransfer(context.keycloakId!, packet)
+			: makeTransferErrorPacket(HomeConstants.PLANT_TRANSFER_ERRORS.INVALID));
 	}
 
 	@packetHandler(CommandReportCookingIgniteReq)
 	async cookingIgnite(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingIgniteReq): Promise<void> {
-		response.push(...await handleCookingIgnite(context.keycloakId!, packet));
+		await cook(response, context, keycloakId => handleCookingIgnite(keycloakId, packet));
 	}
 
 	@packetHandler(CommandReportCookingWoodConfirmRes)
 	async cookingWoodConfirm(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingWoodConfirmRes): Promise<void> {
-		response.push(...await handleCookingWoodConfirm(context.keycloakId!, packet));
+		await cook(response, context, keycloakId => handleCookingWoodConfirm(keycloakId, packet));
 	}
 
 	@packetHandler(CommandReportCookingReviveReq)
 	async cookingRevive(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingReviveReq): Promise<void> {
-		response.push(...await handleCookingRevive(context.keycloakId!, packet));
+		await cook(response, context, keycloakId => handleCookingRevive(keycloakId, packet));
 	}
 
 	@packetHandler(CommandReportCookingCraftReq)
 	async cookingCraft(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingCraftReq): Promise<void> {
-		response.push(...await handleCookingCraft(context.keycloakId!, packet, context));
+		await cookOnLitFurnace(response, context, keycloakId => handleCookingCraft(keycloakId, packet, context));
 	}
 
 	@packetHandler(CommandReportCookingMenuReq)
 	async cookingMenu(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingMenuReq): Promise<void> {
-		response.push(...await handleCookingMenu(context.keycloakId!, packet));
+		await cook(response, context, keycloakId => handleCookingMenu(keycloakId, packet));
 	}
 
 	@packetHandler(CommandReportCookingPinReq)
 	async cookingPin(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingPinReq): Promise<void> {
-		response.push(...await handleCookingPin(context.keycloakId!, packet));
+		await cook(response, context, keycloakId => handleCookingPin(keycloakId, asSeenByCore(keycloakId, packet)));
 	}
 
 	@packetHandler(CommandReportCookingUnpinReq)
 	async cookingUnpin(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingUnpinReq): Promise<void> {
-		response.push(...await handleCookingUnpin(context.keycloakId!, packet));
+		await cook(response, context, keycloakId => handleCookingUnpin(keycloakId, asSeenByCore(keycloakId, packet)));
 	}
 
 	@packetHandler(CommandReportCookingSetSpecialtyReq)
 	async cookingSetSpecialty(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingSetSpecialtyReq): Promise<void> {
-		response.push(...await handleCookingSetSpecialty(context.keycloakId!, packet));
+		await cookOnLitFurnace(response, context, keycloakId => handleCookingSetSpecialty(keycloakId, packet));
 	}
 
 	@packetHandler(CommandReportCookingRemoveSpecialtyReq)
 	async cookingRemoveSpecialty(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportCookingRemoveSpecialtyReq): Promise<void> {
-		response.push(...await handleCookingRemoveSpecialty(context.keycloakId!, packet));
+		await cook(response, context, keycloakId => handleCookingRemoveSpecialty(keycloakId, asSeenByCore(keycloakId, packet)));
 	}
 
 	@packetHandler(CommandReportBossPersonalRecordsReq)
@@ -196,11 +246,19 @@ export default class CoreHandlers {
 
 	@packetHandler(CommandReportGuildDomainUpgradeReq)
 	async guildDomainUpgrade(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportGuildDomainUpgradeReq): Promise<void> {
+		if (!await isAtGuildDomain(context.keycloakId!)) {
+			response.push(makePacket(CommandReportGuildDomainUpgradeErrorRes, { error: GUILD_DOMAIN_ERROR.NOT_AUTHORIZED }));
+			return;
+		}
 		await handleGuildDomainUpgrade(context.keycloakId!, packet, response);
 	}
 
 	@packetHandler(CommandReportFoodShopBuyReq)
 	async foodShopBuy(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportFoodShopBuyReq): Promise<void> {
+		if (!await isInOpenCity(context.keycloakId!)) {
+			response.push(makePacket(CommandReportFoodShopBuyErrorRes, { error: GUILD_DOMAIN_ERROR.CANNOT_BUY }));
+			return;
+		}
 		const purchase = await handleFoodShopBuy(context.keycloakId!, packet, response);
 		if (purchase && context.webSocket) {
 			offerGuildFoodReimbursement(purchase, context, response);
@@ -209,6 +267,12 @@ export default class CoreHandlers {
 
 	@packetHandler(CommandReportGuildDomainDepositTreasuryReq)
 	async guildDomainDepositTreasury(response: CrowniclesPacket[], context: PacketContext, packet: CommandReportGuildDomainDepositTreasuryReq): Promise<void> {
+		// The guild is paid back for its food wherever it was bought, any other deposit is made at the domain
+		const allowed = packet.isReimburse ? await isInOpenCity(context.keycloakId!) : await isAtGuildDomain(context.keycloakId!);
+		if (!allowed) {
+			response.push(makePacket(CommandReportGuildDomainDepositTreasuryErrorRes, { error: GUILD_DOMAIN_ERROR.NOT_AUTHORIZED }));
+			return;
+		}
 		await handleGuildDomainDepositTreasury(context.keycloakId!, packet, response);
 	}
 }

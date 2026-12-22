@@ -561,7 +561,7 @@ export async function openVeterinarian({
  * renowned adventurers
  */
 export async function openApothecary({
-	player, city, context, response, onClose
+	player, city, shopId, context, response, onClose
 }: CityShopOpenerContext): Promise<void> {
 	const remainingRemedies = await getRemainingApothecaryRemedies(player);
 	await ShopUtils.createAndSendShopCollector(context, response, {
@@ -574,6 +574,7 @@ export async function openApothecary({
 		player,
 		logger: classicalShopLogger(),
 		cityId: city.id,
+		shopId,
 		additionalShopData: {
 			apothecary: {
 				customerRank: getApothecaryCustomerRank(player.level),

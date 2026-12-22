@@ -121,10 +121,10 @@ const LEAGUES = Object.assign(new LeagueInfoRes(), {
 	rewardAvailability: null,
 	leagues: [
 		{
-			id: 0, minGloryPoints: 0, maxGloryPoints: 299, money: 250, xp: 200, winMoney: 200
+			id: 0, minGloryPoints: 0, money: 250, xp: 200, winMoney: 200
 		},
 		{
-			id: 1, minGloryPoints: 300, maxGloryPoints: 599, money: 300, xp: 350, winMoney: 250
+			id: 1, minGloryPoints: 300, money: 300, xp: 350, winMoney: 250
 		}
 	]
 });
