@@ -1142,6 +1142,24 @@
     "webShotAttack": {
       "name_one": "Ataque de lanzamiento de red",
       "name_other": "Ataques con lanza telarañas"
+    },
+    "woundStrike": {
+      "customMessage": "se aprovecha del estado de su adversario y golpea con todas sus fuerzas.",
+      "name_one": "Golpe en la herida",
+      "name_other": "Golpes en la herida"
+    },
+    "rivalSlash": {
+      "name_one": "Tajo",
+      "name_other": "Tajos"
+    },
+    "lowBlow": {
+      "name_one": "Golpe desleal",
+      "name_other": "Golpes desleales"
+    },
+    "overconfidence": {
+      "customMessage": "ya se cree vencedor: baja la guardia y golpea con menos fuerza. Su adversario lo aprovecha para recuperarse.",
+      "name_one": "Exceso de confianza",
+      "name_other": "Excesos de confianza"
     }
   },
   "leagues": {
@@ -1888,6 +1906,10 @@
     "leviathan": {
       "name": "Leviatán",
       "description": "El señor indiscutible de los océanos, capaz de invocar rayos celestiales y desatar diluvios apocalípticos. Sus afilados colmillos desgarran todo a su paso, y su hambre sepulcral es insaciable. A veces, llevado por una furia ciega, genera entonces un torbellino tan violento que sólo deja tras de sí una estela de escombros y silencio."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "Un duelista frío y rápido, que le quitó a Brann su título de campeón de la arena. Observa largo rato a su adversario y golpea donde ya está herido."
     }
   },
   "objects": {
@@ -2428,7 +2450,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Talismán de Anclaje**",
     "clone": "{emote:expedition.cloneTalisman} **Talismán de Clonación**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Corazón de Silvestre**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Corazón de Silvestre**",
+    "veil": "{emote:expedition.veilTalisman} **Talismán del Velo**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1º",

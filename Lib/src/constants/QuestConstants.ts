@@ -6,6 +6,7 @@ export const QUEST_IDS = {
 	SEEDS: "seeds",
 	SEALED_LETTER: "sealedLetter",
 	COOKING_RECIPES: "cookingRecipes",
+	VEIL_TALISMAN: "veilTalisman",
 	SKY_NOTEBOOK: "skyNotebook"
 } as const;
 
@@ -105,6 +106,16 @@ export abstract class QuestConstants {
 			"observeAurora",
 			"observeGrazer",
 			"observeEclipse"
+		],
+		[QUEST_IDS.VEIL_TALISMAN]: [
+			"meetBrann",
+			"arenaFights",
+			"weakenedFights",
+			"veilWeave",
+			"islandBosses",
+			"crystals",
+			"royalSetting",
+			"duel"
 		]
 	} as const satisfies Record<StepQuestId, readonly string[]>;
 

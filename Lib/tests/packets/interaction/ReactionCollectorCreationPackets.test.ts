@@ -69,6 +69,9 @@ import {
 	ReactionCollectorGardener, ReactionCollectorGardenerData
 } from "../../../src/packets/interaction/ReactionCollectorGardener";
 import {
+	ReactionCollectorArenaVeteranDuel, ReactionCollectorArenaVeteranDuelData
+} from "../../../src/packets/interaction/ReactionCollectorArenaVeteranDuel";
+import {
 	ReactionCollectorGoToPVEIsland, ReactionCollectorGoToPVEIslandData
 } from "../../../src/packets/interaction/ReactionCollectorGoToPVEIsland";
 import {
@@ -512,6 +515,24 @@ const CASES: CollectorCase[] = [
 		collector: () => new ReactionCollectorGardener(PlantId.LUNAR_MOSS, 300, "paid", true),
 		data: [ReactionCollectorGardenerData, {
 			seedId: PlantId.LUNAR_MOSS, cost: 300, conditionKey: "paid", isFirstEncounter: true
+		}],
+		reactions: ACCEPT_REFUSE
+	},
+	{
+		name: "ArenaVeteranDuel",
+		collector: () => new ReactionCollectorArenaVeteranDuel({
+			monsterId: "sorren", monsterLevel: 72, energy: {
+				current: 300, max: 500
+			}, affection: {
+				affectionId: "injured", backgroundEffects: []
+			}
+		}),
+		data: [ReactionCollectorArenaVeteranDuelData, {
+			monsterId: "sorren", monsterLevel: 72, energy: {
+				current: 300, max: 500
+			}, affection: {
+				affectionId: "injured", backgroundEffects: []
+			}
 		}],
 		reactions: ACCEPT_REFUSE
 	},

@@ -1,0 +1,45 @@
+{
+  "baseEnergyValue": 50,
+  "attackRatio": 300,
+  "defenseRatio": 70,
+  "speedRatio": 95,
+  "breath": 5,
+  "maxBreath": 12,
+  "breathRegen": 3,
+  "rewardFactor": 0.3,
+  "materialLoot": [
+    16,
+    81,
+    85,
+    26,
+    29
+  ],
+  "attacks": [
+    {
+      "id": "simpleAttack",
+      "minLevel": 0,
+      "weight": 3
+    },
+    {
+      "id": "quickAttack",
+      "minLevel": 0,
+      "weight": 3
+    },
+    {
+      "id": "rivalSlash",
+      "minLevel": 0,
+      "weight": 4
+    },
+    {
+      "id": "lowBlow",
+      "minLevel": 0,
+      "weight": 2
+    },
+    {
+      "id": "woundStrike",
+      "minLevel": 0,
+      "weight": 5
+    }
+  ],
+  "maps": []
+}

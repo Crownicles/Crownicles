@@ -1985,6 +1985,9 @@
       "{emote:fightActions.petrificationAttack} La petrificación es una técnica de control a larga distancia muy eficaz, ya que petrifica al objetivo durante un turno y, al mismo tiempo, duplica su defensa. Un adversario inmovilizado pero más fuerte: hay que saber aprovecharlo con inteligencia.",
       "{emote:fightActions.piercingAttack} L'attaque perçante, la spécialité des fins stratèges ! Grâce à leur sens de l'observartion, cette technique de coprs à corps ignore presque complètement la défense de l'adversaire. L'attaquant a une probabilité de réduire légèrement la défense de son adversaire. Chaque coup compte dans cette technique.",
       "{emote:fightActions.elementaryPiercingAttack} El «destello elemental» es un ataque preciso que puede debilitar ligeramente la defensa del adversario. El elemental lo utiliza sin beneficiarse de los futuros ajustes reservados a las clases de jugadores.",
+      "{emote:fightActions.woundStrike} El golpe en la herida es temible, y más aún si ya sangras o te tambaleas. Frente a un duelista que lo domina, una herida sin curar sale cara.",
+      "{emote:fightActions.lowBlow} El golpe desleal apunta a las rodillas o a los ojos. No duele mucho, pero puede aturdirte en el peor momento.",
+      "{emote:fightActions.rivalSlash} El tajo no duele mucho, pero a menudo hace sangrar. Un buen duelista no intenta acabar contigo así: prepara lo que viene después.",
       "{emote:fightActions.poisonousAttack} El ataque venenoso fue desarrollado por los alquimistas más dotados del reino. Pude averiguar en los archivos de la corte que su veneno se deriva del veneno de muchos animales, pero su composición exacta sigue siendo un misterio. Tras un enfrentamiento directo con un oponente, lo envenena con una alteración que dura al menos tres turnos e inflige daño a lo largo del tiempo. También he observado que este ataque es mucho más eficaz al principio de un combate.",
       "{emote:fightActions.spiderPoisonAttack} El lanzamiento de veneno de la araña es menos fiable que el ataque envenenado de los jugadores: puede fallar y sus golpes críticos siguen siendo moderados, pero siempre inflige el efecto «envenenado» cuando impacta.",
       "{emote:fightActions.powerfulAttack} Un ataque potente, arriesgado pero potencialmente devastador. Este ataque físico reduce la velocidad del adversario y puede hacer más daño, a costa de aturdir al atacante. Con mucha experiencia, aprenderás a realizar este ataque más a menudo. Atención: después de tres usos, el daño del ataque se reduce. Por tanto, debes aprender a utilizarlo en el momento adecuado para maximizar su eficacia.",
@@ -2823,6 +2826,62 @@
       "descubres un cráter todavía tibio al borde del camino entre **{{startMap}}** y **{{endMap}}**. Al rebuscar en la tierra ennegrecida, recoges:",
       "entre **{{startMap}}** y **{{endMap}}**, unos árboles caídos te llevan hasta un agujero humeante. En el fondo, entre las piedras vitrificadas, encuentras:",
       "en el camino entre **{{startMap}}** y **{{endMap}}**, la bola de fuego ha excavado la tierra. Bajas al cráter y sales de él con los brazos cargados:"
+    ]
+  },
+  "arenaVeteran": {
+    "intro": [
+      "Un hombre de pelo gris está sentado al borde del camino, con una pierna rígida estirada delante de él. A cada ruido, se da la vuelta y echa mano a su espada. Se llama Brann. Te cuenta que fue campeón de la arena durante años, hasta el día en que un rival llamado Sorren lo desafió. No dice cómo terminó el combate, y se marcha cojeando.",
+      "Vuelves a encontrar a Brann, que camina apoyado en un bastón. Esta vez termina su historia. Apenas se recuperaba de una herida grave cuando Sorren lo desafió, y perdió su título en unos pocos golpes. Desde entonces quiere fabricar un velo que oculte las debilidades de quien lo lleva. Le faltan los materiales, y alguien que se enfrente a Sorren en su lugar."
+    ],
+    "levelTooLow_zero": [
+      "Brann te pide que le enseñes tu guardia. De un bastonazo aparta tu arma, y acabas en el suelo, sobre la hierba. Con nivel {{playerLevel}}, no durarías mucho en la arena. Te ayuda a levantarte, pero no te confiará nada antes del **nivel {{requiredLevel}}**. Busca unas fichas de viaje en el bolsillo para consolarte, y entonces ve que ya tienes suficientes.",
+      "Brann da vueltas a tu alrededor, cojeando, te endereza el codo y corrige la posición de tus pies. Retrocede para ver el resultado y tuerce el gesto. Con nivel {{playerLevel}}, aún te queda mucho por aprender, y te espera en el **nivel {{requiredLevel}}**. Busca unas fichas de viaje en el bolsillo para consolarte, y entonces ve que ya tienes suficientes."
+    ],
+    "levelTooLow_one": [
+      "Brann te pide que le enseñes tu guardia. De un bastonazo aparta tu arma, y acabas en el suelo, sobre la hierba. Con nivel {{playerLevel}}, no durarías mucho en la arena. Te ayuda a levantarte, pero no te confiará nada antes del **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano.",
+      "Brann da vueltas a tu alrededor, cojeando, te endereza el codo y corrige la posición de tus pies. Retrocede para ver el resultado y tuerce el gesto. Con nivel {{playerLevel}}, aún te queda mucho por aprender, y te espera en el **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano."
+    ],
+    "levelTooLow_other": [
+      "Brann te pide que le enseñes tu guardia. De un bastonazo aparta tu arma, y acabas en el suelo, sobre la hierba. Con nivel {{playerLevel}}, no durarías mucho en la arena. Te ayuda a levantarte, pero no te confiará nada antes del **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano.",
+      "Brann da vueltas a tu alrededor, cojeando, te endereza el codo y corrige la posición de tus pies. Retrocede para ver el resultado y tuerce el gesto. Con nivel {{playerLevel}}, aún te queda mucho por aprender, y te espera en el **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano."
+    ],
+    "steps": {
+      "arenaFights": "Brann se detiene en medio del camino y te estrecha la mano: hará el velo para ti. Pero solo se lo dará a alguien que combata en la arena. Te pide que inicies **combates clasificatorios** con {command:fight}. Poco le importa que los ganes, pero solo cuentan los próximos.",
+      "weakenedFights": "Brann ha seguido tus combates y asiente. Se golpea la pierna rígida con el puño: antes de llevar el velo, debes saber lo que es combatir sin estar en plena forma. Te pide que inicies combates clasificatorios **durante una afección**, ya sea por herida, enfermedad o cansancio.",
+      "veilWeave": "Brann escucha el relato de tus combates y se frota la pierna: él pasó por lo mismo. Saca de su bolsa un pequeño marco de madera. Podrá tejer el velo en cuanto le traigas lo necesario.",
+      "islandBosses": "Sentado en la hierba, Brann teje el velo ante tus ojos. Antes de seguir, quiere saber si aguantas frente a alguien más fuerte que tú. Te pide que venzas a **jefes de las islas**, todos distintos.",
+      "crystals": "Brann te hace contar cada uno de tus combates en las islas y sonríe por primera vez. El velo está tejido, pero todavía no oculta nada. Hacen falta piedras y lágrimas elementales para engañar la mirada de un adversario.",
+      "royalSetting": "Brann talla los cristales con una pequeña lima y te los devuelve. Él se queda con el velo, pero no sabe montar estas piedras. El **herrero real**, en el castillo, se encargará por **{{price, number}}** {emote:unitValues.money}.",
+      "duel": "Encuentras a Brann al borde del camino: el velo por fin está listo, con sus cristales. A su lado, un hombre te observa con los brazos cruzados: es Sorren. Brann te dará el velo si lo vences. Sorren acepta el duelo con una condición: empezarás el combate con una herida abierta, como Brann el día en que perdió su título."
+    },
+    "reminder": [
+      "Brann surge de detrás de un seto, con la espada a medio desenvainar. Te reconoce y la guarda enseguida, algo avergonzado. Camina un rato a tu lado, cojeando, y te pregunta cómo vas.",
+      "Encuentras a Brann sentado en un tronco caído, frotándose la pierna. Te hace sitio a su lado y escucha el relato de tu viaje. Todavía no has terminado, pero no te mete prisa: lleva años esperando este velo.",
+      "Alguien cojea delante de ti por el camino. Lo alcanzas sin esfuerzo: es Brann, que se sobresalta y luego se ríe de sí mismo. Antes de dejarte marchar, te recuerda lo que espera de ti."
+    ],
+    "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "duelFear": [
+      "En un puente de piedra, Brann te hace señas para que te acerques: Sorren, el rival que le quitó el título, te espera al otro lado para un duelo. Un pájaro echa a volar, y te tiras boca abajo detrás del pretil. Brann te ayuda a levantarte y te sacude el abrigo. Después cruza el puente para pedirle a Sorren que vuelva otro día, cuando ya no te tiemblen las manos.",
+      "Encuentras a Brann junto a un fuego, con una olla sobre las brasas. Te tiende un cuenco de sopa, pero tiemblas tanto que derramas la mitad. No se burla: él también se sobresalta todavía al menor ruido. Quería proponerte un duelo contra Sorren, el rival que le quitó el título, pero esperará a que se te pase el miedo.",
+      "Una rama cruje a tu espalda, y trepas al primer árbol que ves. Abajo, Brann levanta la cabeza hacia ti, con una ramita rota bajo la bota: venía a buscarte para que te enfrentaras a Sorren, el rival que le quitó el título. Se sienta al pie del tronco con un suspiro. Nadie ha vencido nunca a Sorren desde lo alto de una rama, así que esperará a que se te pase el miedo."
+    ],
+    "duelExhausted": [
+      "Brann te lanza un palo y te propone intercambiar unos golpes antes de enfrentarte a Sorren, el rival que le quitó el título. Al tercero, el tuyo se te escapa de las manos y acaba en la cuneta. Va a recogerlo cojeando y niega con la cabeza. Solo irá a buscar a su rival cuando hayas recuperado al menos el **{{energyPercent}} %** de tu energía.",
+      "Brann se reúne contigo al borde del camino y empieza a hablarte de un duelo contra Sorren, el rival que le quitó el título. Cierras los ojos un instante para escucharlo mejor. Cuando los abres, te ha puesto su manta sobre los hombros y recoge sus cosas sin hacer ruido. El duelo esperará a que tengas al menos el **{{energyPercent}} %** de tu energía.",
+      "Brann te lleva hasta Sorren, el rival que le quitó el título, para un duelo. Pese a su pierna rígida, te deja atrás en la primera cuesta y tiene que volver sobre sus pasos. Te encuentra contra una roca, sin aliento, y te hace dar media vuelta. Retomarás este camino con al menos el **{{energyPercent}} %** de tu energía."
+    ],
+    "duel": {
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, nivel **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Te queda **{{energy, number}} / {{energyMax, number}}** de energía.\n\n¿Quieres enfrentarte a él ahora?",
+      "refused": "Niegas con la cabeza: esta vez no. Sorren recoge su abrigo y se marcha silbando. Brann te acompaña hasta la siguiente curva sin reprocharte nada. Lo hará volver cuando quieras combatir.",
+      "won": "Sorren suelta su arma y retrocede. Mira a Brann y se va sin decir una palabra. Brann te confía el velo: él ya no necesita darse la vuelta a cada ruido.\n\n¡Recibes el $t(models:talisman.veil)! Cuando un jugador te ataca, la afección que traes de la aventura ya no cuenta. El talismán no te protege de las alteraciones que recibes durante el combate.",
+      "lost": "Hincas una rodilla en el suelo, y Sorren ya está guardando su arma. Se aleja sin mirar atrás. Brann se sienta a tu lado, con la pierna estirada: conoce bien esta derrota. Dobla el velo, te ayuda a levantarte y te promete la revancha cuando hayas recuperado las fuerzas."
+    },
+    "advice": [
+      "Brann comparte su comida contigo y mira el velo que llevas. Te recuerda que una buena cama cura la mayoría de las afecciones, incluso las heridas más graves.",
+      "Te cruzas con Brann, que seca hierbas sobre su bolsa. La tisana medicinal cura a los enfermos, y el bálsamo cicatrizante a los heridos: te aconseja llevar siempre un poco encima.",
+      "Brann te alcanza y camina un rato contigo. El velo oculta tu afección cuando te atacan, pero no cuando atacas tú: te desaconseja iniciar un combate antes de curarte.",
+      "Brann te ofrece un cuenco de sopa. Asegura que no hay nada mejor que un plato caliente contra el hambre y el frío, y te sirve otra vez.",
+      "Encuentras a Brann sentado en una piedra, con la mirada en el camino y ya no a su espalda. En cada ciudad, un médico lo cura todo de una vez, pero cobra caro: Brann solo va cuando no tiene más remedio."
     ]
   }
 }

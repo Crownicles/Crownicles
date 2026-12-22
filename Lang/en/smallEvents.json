@@ -1985,6 +1985,9 @@
       "{emote:fightActions.petrificationAttack} Petrification is a formidable long-range control technique, as it petrifies the target for one turn while doubling its defense. An immobilized but strengthened opponent—you have to know how to use this to your advantage.",
       "{emote:fightActions.piercingAttack} The piercing attack, the specialty of fine strategists! Thanks to their keen observation, this melee technique almost completely ignores the opponent's defense. The attacker has a chance of slightly reducing their opponent's defense. Every hit counts with this technique.",
       "{emote:fightActions.elementaryPiercingAttack} The elemental blast is a precise attack that can slightly weaken the opponent's defense. The elemental uses it without benefiting from future adjustments reserved for player classes.",
+      "{emote:fightActions.woundStrike} The wound strike is fearsome, and even more so if you are already bleeding or staggering. Against a duelist who masters it, a lingering wound costs dearly.",
+      "{emote:fightActions.lowBlow} The low blow aims at the knees or the eyes. It does not hurt much, but it can stun you at the worst moment.",
+      "{emote:fightActions.rivalSlash} The gash does not hurt much, but it often makes you bleed. A good duelist does not try to finish you with it: he is preparing what comes next.",
       "{emote:fightActions.poisonousAttack} The poisoned attack was developed by the kingdom's most gifted alchemists. I was able to learn from the court archives that his poison was derived from the venom of many animals. but its exact composition remains a mystical one. After a direct confrontation with the opponent, it poisons the opponent with an alteration that lasts at least three turns and inflicts some grief on the hardness. I also noticed that this attack is much more effective in the early stage!",
       "{emote:fightActions.spiderPoisonAttack} The spider's poison spray is less reliable than players' poison attacks: it can miss, and its critical hits are only moderate, but it always inflicts the \"poisoned\" status effect when it hits.",
       "{emote:fightActions.powerfulAttack} The powerful, risky but potentially devastating attack! This physical attack reduces the opponent's speed and can do more damage, at the cost of stunning the attacker. With a lot of experience, you'll learn to perform this attack more often. Warning: after three uses, the attack's damage is reduced. You must therefore learn to use it at the right moment to optimize its effectiveness.",
@@ -2823,6 +2826,62 @@
       "you discover a still warm crater by the side of the road between **{{startMap}}** and **{{endMap}}**. Searching through the blackened earth, you pick up:",
       "between **{{startMap}}** and **{{endMap}}**, fallen trees lead you to a smoking hole. At the bottom, among the glassy stones, you find:",
       "on the road between **{{startMap}}** and **{{endMap}}**, the fireball has dug into the ground. You climb down into the crater and come out with your arms full:"
+    ]
+  },
+  "arenaVeteran": {
+    "intro": [
+      "A gray-haired man is sitting by the side of the road, one stiff leg stretched out in front of him. At every noise, he turns around and reaches for his sword. His name is Brann. He tells you that he was the arena champion for years, until the day a rival named Sorren challenged him. He does not say how the fight ended, and limps away.",
+      "You meet Brann again, walking with the help of a stick. This time, he finishes his story. He was barely recovering from a serious wound when Sorren challenged him, and he lost his title in a few blows. Since then, he has wanted to make a veil that hides the weaknesses of whoever wears it. He lacks the materials, and someone to face Sorren in his place."
+    ],
+    "levelTooLow_zero": [
+      "Brann asks you to show him your guard. With one blow of his stick, he knocks your weapon aside, and you end up sitting in the grass. At level {{playerLevel}}, you would not last long in the arena. He helps you up, but he will not entrust you with anything before **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough.",
+      "Brann limps around you, straightens your elbow and corrects the position of your feet. He steps back to judge the result and frowns. At level {{playerLevel}}, you still have a lot to learn, and he expects you back at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+    ],
+    "levelTooLow_one": [
+      "Brann asks you to show him your guard. With one blow of his stick, he knocks your weapon aside, and you end up sitting in the grass. At level {{playerLevel}}, you would not last long in the arena. He helps you up, but he will not entrust you with anything before **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand.",
+      "Brann limps around you, straightens your elbow and corrects the position of your feet. He steps back to judge the result and frowns. At level {{playerLevel}}, you still have a lot to learn, and he expects you back at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+    ],
+    "levelTooLow_other": [
+      "Brann asks you to show him your guard. With one blow of his stick, he knocks your weapon aside, and you end up sitting in the grass. At level {{playerLevel}}, you would not last long in the arena. He helps you up, but he will not entrust you with anything before **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand.",
+      "Brann limps around you, straightens your elbow and corrects the position of your feet. He steps back to judge the result and frowns. At level {{playerLevel}}, you still have a lot to learn, and he expects you back at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+    ],
+    "steps": {
+      "arenaFights": "Brann stops in the middle of the path and shakes your hand: he will make the veil for you. But he will only give it to someone who fights in the arena. He asks you to start **ranked fights** with {command:fight}. He does not care whether you win them, but only the next ones count.",
+      "weakenedFights": "Brann has followed your fights and nods. He thumps his stiff leg with his fist: before wearing the veil, you must know what it is like to fight in a weakened state. He asks you to start ranked fights **during an affliction**, whether you are wounded, sick or tired.",
+      "veilWeave": "Brann listens to the story of your fights and rubs his leg: he has been through the same. He takes a small wooden frame out of his bag. He can weave the veil as soon as you bring him what it takes.",
+      "islandBosses": "Sitting in the grass, Brann weaves the veil before your eyes. Before going any further, he wants to know if you can stand up to someone stronger than you. He asks you to defeat **island bosses**, all different.",
+      "crystals": "Brann has you tell him about each of your fights on the islands and smiles for the first time. The veil is woven, but it does not hide anything yet. It takes stones and elemental tears to fool the eye of an opponent.",
+      "royalSetting": "Brann cuts the crystals with a small file and gives them back to you. He keeps the veil, but he does not know how to set these stones. The **royal blacksmith**, at the castle, will do it for **{{price, number}}** {emote:unitValues.money}.",
+      "duel": "You find Brann by the side of the road: the veil is ready at last, with its crystals. Next to him, a man is watching you with his arms crossed: it is Sorren. Brann will give you the veil if you beat him. Sorren accepts the duel on one condition: you will start the fight with an open wound, like Brann on the day he lost his title."
+    },
+    "reminder": [
+      "Brann springs out from behind a hedge, his sword half drawn. He recognizes you and sheathes it at once, a little embarrassed. He limps along beside you for a while and asks how far you have got.",
+      "You find Brann sitting on a fallen trunk, rubbing his leg. He makes room for you beside him and listens to the tale of your journey. You are not done yet, but he does not rush you: he has been waiting for this veil for years.",
+      "Someone is limping ahead of you on the path. You catch up with him easily: it is Brann, who jumps, then laughs at himself. Before letting you go, he reminds you what he expects of you."
+    ],
+    "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "duelFear": [
+      "On a stone bridge, Brann waves you over: Sorren, the rival who took his title, is waiting for you on the other side for a duel. A bird takes flight, and you dive flat on your stomach behind the parapet. Brann helps you up and dusts off your coat. Then he crosses the bridge to ask Sorren to come back another day, when your hands have stopped shaking.",
+      "You find Brann sitting by a fire, a pot on the embers. He hands you a bowl of soup, but you are shaking so hard that you spill half of it. He does not make fun of you: he still jumps at the slightest noise himself. He wanted to offer you a duel against Sorren, the rival who took his title, but he will wait until the fear leaves you.",
+      "A branch snaps behind you, and you climb the nearest tree. Down below, Brann looks up at you, a broken twig under his boot: he was coming to fetch you to face Sorren, the rival who took his title. He sits down at the foot of the trunk with a sigh. No one has ever beaten Sorren from up a tree, so he will wait until your fear has passed."
+    ],
+    "duelExhausted": [
+      "Brann throws you a stick and suggests trading a few blows before you face Sorren, the rival who took his title. On the third one, yours slips out of your hands and lands in the ditch. He limps over to pick it up and shakes his head. He will only fetch his rival once you have recovered at least **{{energyPercent}}%** of your energy.",
+      "Brann joins you by the side of the road and starts telling you about a duel against Sorren, the rival who took his title. You close your eyes for a moment to listen better. When you open them again, he has laid his blanket over your shoulders and is quietly packing his things. The duel will wait until you have at least **{{energyPercent}}%** of your energy.",
+      "Brann leads you to Sorren, the rival who took his title, for a duel. Despite his stiff leg, he leaves you behind on the very first slope and has to come back for you. He finds you leaning against a rock, out of breath, and makes you turn around. You will take this road again with at least **{{energyPercent}}%** of your energy."
+    ],
+    "duel": {
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, level **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} You have **{{energy, number}} / {{energyMax, number}}** energy left.\n\nDo you want to face him now?",
+      "refused": "You shake your head: not this time. Sorren picks up his coat and walks away whistling. Brann goes with you as far as the next bend without a word of reproach. He will bring him back when you are ready.",
+      "won": "Sorren drops his weapon and steps back. He looks at Brann, then leaves without a word. Brann entrusts you with the veil: he no longer needs to turn around at every noise.\n\nYou receive the $t(models:talisman.veil)! When a player attacks you, the affliction you bring back from the adventure no longer counts. The talisman does not protect you from the alterations you receive during the fight.",
+      "lost": "You drop to one knee, and Sorren is already putting his weapon away. He leaves without looking back. Brann sits down beside you, his leg stretched out: he knows this defeat well. He folds the veil, helps you up and promises you a rematch once you have regained your strength."
+    },
+    "advice": [
+      "Brann shares his meal with you and looks at the veil you are wearing. He reminds you that a good bed cures most afflictions, even the most serious wounds.",
+      "You come across Brann, who is drying herbs on his bag. Medicinal tea cures the sick, and healing balm the wounded: he advises you to always keep a little with you.",
+      "Brann joins you and walks with you for a while. The veil hides your affliction when you are attacked, but not when you attack: he advises you not to start a fight before you are cured.",
+      "Brann offers you a bowl of soup. He assures you that nothing beats a hot dish against hunger and cold, then fills your bowl again.",
+      "You find Brann sitting on a stone, his eyes on the road and no longer behind him. In every city, a doctor cures everything at once, but he charges a lot: Brann only goes when he has no choice."
     ]
   }
 }

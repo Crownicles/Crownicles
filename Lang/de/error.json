@@ -51,6 +51,7 @@
     "unlock": "Person freigeben",
     "witchChoose": "Entscheidung für eine Aktion für die Hexe",
     "altarSmallEvent": "Beitrag zum Altar des Orakels",
+    "arenaVeteranSmallEvent": "Antwort auf das von Brann angebotene Duell",
     "badPetSmallEvent": "Reaktion auf den feindseligen Zwerg Moltiar",
     "limogesSmallEvent": "Antwort auf die Fragen des Reisenden mit Kapuze"
   },

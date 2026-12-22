@@ -106,7 +106,7 @@ export function formatFightAffectionShare(share: FightAffectionShare, value: "da
 
 /**
  * What the affection of an attacked player did in the fight, for the notification of the attack, with the hint of the
- * Talisman du Voile, which hides from the ranked fights during an affection. Empty when the affection did nothing
+ * Talisman du Voile, which makes the affection do nothing in defense. Empty when the affection did nothing
  * @param affection
  * @param lng
  */

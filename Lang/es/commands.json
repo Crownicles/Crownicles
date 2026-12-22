@@ -663,7 +663,8 @@
     "talismans": {
       "anchorTalisman": "$t(models:talisman.anchor) - Permite enviar a tu familiar de expedición",
       "cloneTalisman": "$t(models:talisman.clone) - Tu familiar te asiste en defensa y en los pequeños eventos incluso estando de expedición",
-      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Le permite cosechar su jardín de forma remota a través de {command:garden}."
+      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Le permite cosechar su jardín de forma remota a través de {command:garden}.",
+      "veilTalisman": "$t(models:talisman.veil) - Tu afección ya no cuenta cuando un jugador te ataca"
     },
     "talismanNotOwned": "{emote:inventory.empty} **Sin artefactos",
     "randomItemTitle": "{{pseudo}}¡has encontrado algo!",
@@ -1204,11 +1205,16 @@
         "enterButton": "Acercarse al herrero real",
         "title": "{{pseudo}}frente al herrero real",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} El herrero real apenas te mira de reojo, evalúa tu aspecto de nivel {{playerLevel}} y vuelve a su trabajo. Su arte está reservado únicamente a los aventureros que hayan alcanzado el **nivel 100**: vuelve cuando seas digno de su forja.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} El herrero real echa un vistazo a tu equipo: por ahora no tiene nada que hacer en él. Entonces ve los cristales de Brann en tu mano y te hace una señal para que te acerques.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} El herrero real sopesa tu equipo, arquea una ceja y lo vuelve a dejar en su sitio. Mientras no le traigas una pieza que ya esté en el **nivel 4**, no tiene nada que hacer por ti: vuelve cuando hayas llevado un equipo hasta su máximo clásico.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} El herrero real examina tu arsenal y asiente con la cabeza con respeto. Todas tus armas están ya en el **nivel 5**: no tiene nada más que ofrecerte, salvo sus felicitaciones.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} El herrero real te reconoce como uno de los suyos y saca sus herramientas con incrustaciones de oro. Acepta mejorar tu equipamiento de nivel 4 hasta el **nivel 5**, a cambio de oro, materiales **y** gemas.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Ver equipos subvencionables",
         "upgradeDescription": "El herrero real detallará el coste, los materiales y las gemas necesarios para cada una de tus piezas de nivel 4.",
+        "veilSettingLabel": "Hacer engastar los cristales de Brann",
+        "veilSettingDescription": "El herrero real reconoce el trabajo de Brann. Acepta montar los cristales por **{{price, number}}** {emote:unitValues.money}. Tienes **{{money, number}}** {emote:unitValues.money}.",
+        "veilSettingButton": "Engastar",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} El herrero real monta los cristales uno a uno en una cadena de plata y te la da. Pagas **{{price, number}}** {emote:unitValues.money}. Solo te queda llevársela a Brann.",
         "upgradeTitle": "{{pseudo}}el taller del herrero real",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} El herrero real te invita a designar el equipo que llevarás en el nivel 5.\n\n{emote:unitValues.money} Tienes **{{money, number}}** {emote:unitValues.money} {{ ~ ~ }** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "niv. {{currentLevel}} -> niv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -1231,7 +1237,7 @@
         "serviceDescription": "Consultar los récords contra los jefes de las islas.",
         "visit": "Consultar los archivos",
         "title": "{{pseudo}}, archivos de las islas",
-        "introduction": "{emote:city.services.bossArchivist} En las estanterías más altas se guardan los informes de las batallas libradas contra los soberanos de las islas. El archivero puede buscar tus mayores hazañas o comparar a los campeones de cada clase del último nivel.",
+        "introduction": "{emote:city.services.bossArchivist} En las estanterías más altas se guardan los informes de las batallas libradas contra los jefes de las islas. El archivero puede buscar tus mayores hazañas o comparar a los campeones de cada clase del último nivel.",
         "examine": "Consultar",
         "backToBosses": "Volver a las criaturas",
         "personal": {
@@ -1654,8 +1660,8 @@
     "useTokensConfirmDescription_one": "¿Quieres gastar **{{count}} ficha** {emote:unitValues.token} para avanzar hasta la siguiente etapa de la aventura?\n\nActualmente tienes **{{playerTokens, number}} fichas** {emote:unitValues.token}.",
     "useTokensConfirmDescription_other": "¿Quieres gastar **{{count}} fichas** {emote:unitValues.token} para avanzar hasta la siguiente etapa de la aventura?\n\nActualmente tienes **{{playerTokens, number}} fichas** {emote:unitValues.token}.",
     "tokensUsedSuccessTitle": "{{pseudo}}fichas usadas",
-    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Has gastado **{{count}} ficha** para avanzar en tu viaje.\n\n{{nextStep}}",
-    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Has gastado **{{count}} fichas** para avanzar en tu viaje.\n\n{{nextStep}}",
+    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Has gastado **{{count}} ficha** para avanzar en tu viaje.",
+    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Has gastado **{{count}} fichas** para avanzar en tu viaje.",
     "tokensNextStepArrived": "{emote:messages.info} ¡Ha llegado a su destino! Utilice {command:report} para ver lo que le espera.",
     "tokensNextStepSmallEvent": "{emote:messages.info} Te espera un evento en la carretera. Utiliza {command:report} para descubrirlo.",
     "tokensUsedRefusedTitle": "{{pseudo}}, cancelación",
@@ -2486,6 +2492,10 @@
       "progression_one": "{{progressionBar}} {{count}} etapa completada en {{max}}",
       "progression_other": "{{progressionBar}} {{count}} pasos completados en {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Paso {{stepNumber}}** : {{label}}\n{{hint}}",
+      "objectives": {
+        "count": "• Progreso: **{{done}}/{{required}}**",
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"
+      },
       "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "No tienes ninguna misión en curso. A medida que avanzas en tus aventuras por el reino, irás descubriendo nuevas misiones.",
@@ -2617,6 +2627,45 @@
               "label": "Jefes finales de las islas",
               "icon": "{emote:other.island}",
               "hint": "• Derrotar a los jefes finales de las islas: cada uno te enseña una receta, una sola vez"
+            }
+          }
+        },
+        "veilTalisman": {
+          "name": "El velo de Brann",
+          "icon": "{emote:expedition.veilTalisman}",
+          "description": "Un antiguo campeón de la arena quiere fabricar un velo que oculte las debilidades de quien lo lleva. Necesita ayuda para terminarlo, y para saldar una vieja cuenta.",
+          "steps": {
+            "meetBrann": {
+              "label": "Conocer a Brann",
+              "hint": "*Un antiguo campeón de la arena recorre cojeando los caminos del continente y se da la vuelta al menor ruido.*"
+            },
+            "arenaFights": {
+              "label": "Iniciar combates clasificatorios",
+              "hint": "• Nivel {{level}} como mínimo: Brann te confía entonces esta tarea cuando te cruzas con él\n• Iniciar combates con {command:fight}, guardias reales incluidos, y luego encontrar a Brann"
+            },
+            "weakenedFights": {
+              "label": "Iniciar combates clasificatorios durante una afección",
+              "hint": "• Todas las afecciones cuentan, mientras te dejen combatir\n• Encontrar después a Brann en los caminos del continente"
+            },
+            "veilWeave": {
+              "label": "Reunir lo necesario para tejer el velo",
+              "hint": "• $t(models:materials.75): $t(models:monsters.spider.name), $t(models:monsters.mermaid.name), $t(models:monsters.yukiOnna.name) (en las islas)\n• Encontrar después a Brann, que se queda con los materiales"
+            },
+            "islandBosses": {
+              "label": "Vencer a distintos jefes de las islas",
+              "hint": "• Cada jefe cuenta una sola vez\n• Encontrar después a Brann en los caminos del continente"
+            },
+            "crystals": {
+              "label": "Reunir los cristales del velo",
+              "hint": "• $t(models:materials.5), $t(models:materials.33): $t(models:monsters.shinyElementary.name), $t(models:monsters.waterSpirit.name) (en las islas)\n• Encontrar después a Brann, que se queda con los materiales"
+            },
+            "royalSetting": {
+              "label": "Hacer engastar los cristales",
+              "hint": "• Ver al herrero real, en el castillo\n• Precio: **{{price, number}}** {emote:unitValues.money}"
+            },
+            "duel": {
+              "label": "Vencer a Sorren",
+              "hint": "*Brann te espera en los caminos del continente con su viejo rival.*\n• Tener al menos el {{energyPercent}} % de tu energía"
             }
           }
         },

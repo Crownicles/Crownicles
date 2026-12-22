@@ -104,12 +104,6 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	}, ["n'encaisse rien", "**700**"]],
 	["CommandReportApartmentAlreadyOwnedRes", APARTMENT, ["déjà un logis dans **Boug-Coton**"]],
 	["CommandReportApartmentRequiresHomeRes", APARTMENT, ["demeure officielle", "**Boug-Coton**"]],
-	["CommandReportUseTokensAcceptPacketRes", {
-		tokensSpent: 3, isArrived: true
-	}, ["**3 jetons**", "arrivé à destination", "</report:0>"]],
-	["CommandReportUseTokensAcceptPacketRes", {
-		tokensSpent: 3, isArrived: false
-	}, ["**3 jetons**", "Un événement vous attend"]],
 	["CommandReportUseTokensRefusePacketRes", {}, ["conserver vos jetons"]],
 	["CommandReportWakeUpRes", {
 		affection: {
@@ -168,6 +162,7 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportRoyalBlacksmithUpgradeRes", {
 		itemCategory: 0, upgradeCost: 1000, materialsCost: 300, gemCost: 5, boughtMaterials: true
 	}, ["combler vos matériaux manquants", "**300**"]],
+	["CommandReportRoyalBlacksmithVeilSettingRes", { price: 30000 }, ["la rapporter à Brann"]],
 	["CommandReportRoyalBlacksmithNotEnoughMoneyRes", { missingMoney: 10 }, ["**10**"]],
 	["CommandReportRoyalBlacksmithNotEnoughGemsRes", { missingGems: 3 }, ["**3**"]],
 	["CommandReportRoyalBlacksmithMissingMaterialsRes", {}, ["matériaux précis"]],

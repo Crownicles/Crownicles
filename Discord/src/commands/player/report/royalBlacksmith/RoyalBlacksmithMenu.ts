@@ -2,7 +2,8 @@ import { CrowniclesNestedMenu } from "../../../../messages/CrowniclesNestedMenus
 import i18n from "../../../../translations/i18n";
 import {
 	ReactionCollectorCityData,
-	ReactionCollectorRoyalBlacksmithUpgradeReaction
+	ReactionCollectorRoyalBlacksmithUpgradeReaction,
+	ReactionCollectorRoyalBlacksmithVeilSettingReaction
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../../../Lib/src/Language";
@@ -10,7 +11,9 @@ import { CityMenuParams } from "../ReportCityMenuTypes";
 import {
 	addCityServicesNavigation, addSeparatedCitySection, buildCityMenuContainer
 } from "../CityMenuLayout";
-import { createCityMenuCollector } from "../CityMenuCollector";
+import {
+	createCityMenuCollector, createCityReactionAction
+} from "../CityMenuCollector";
 import { RoyalBlacksmithMenuIds } from "./RoyalBlacksmithMenuConstants";
 import { buildUpgradeDetailDescription } from "../blacksmith/BlacksmithUpgradeDetailHelper";
 import {
@@ -20,7 +23,12 @@ import {
 type RoyalBlacksmithData = NonNullable<ReactionCollectorCityData["royalBlacksmith"]>;
 type RoyalUpgradeableItem = RoyalBlacksmithData["upgradeableItems"][number];
 
-function getDescriptionKey(status: RoyalBlacksmithData["status"]): string {
+function getDescriptionKey({
+	status, veilSetting
+}: RoyalBlacksmithData): string {
+	if (veilSetting && status !== "ready") {
+		return "commands:report.city.royalBlacksmith.descriptionVeilSettingOnly";
+	}
 	switch (status) {
 		case "not_worthy":
 			return "commands:report.city.royalBlacksmith.descriptionNotWorthy";
@@ -41,7 +49,7 @@ function getRoyalBlacksmithMenu(params: CityMenuParams, royal: RoyalBlacksmithDa
 	const lng = params.interaction.userLanguage;
 	const container = buildCityMenuContainer(params, {
 		titleKey: "commands:report.city.royalBlacksmith.title",
-		description: i18n.t(getDescriptionKey(royal.status), {
+		description: i18n.t(getDescriptionKey(royal), {
 			lng,
 			playerLevel: royal.playerLevel,
 			money: royal.playerMoney,
@@ -60,13 +68,36 @@ function getRoyalBlacksmithMenu(params: CityMenuParams, royal: RoyalBlacksmithDa
 		});
 	}
 
+	if (royal.veilSetting) {
+		addSeparatedCitySection({
+			container,
+			emote: CrowniclesIcons.expedition.veilTalisman,
+			title: i18n.t("commands:report.city.royalBlacksmith.veilSettingLabel", { lng }),
+			description: i18n.t("commands:report.city.royalBlacksmith.veilSettingDescription", {
+				lng, price: royal.veilSetting.price, money: royal.playerMoney
+			}),
+			customId: RoyalBlacksmithMenuIds.VEIL_SETTING,
+			buttonLabel: i18n.t("commands:report.city.royalBlacksmith.veilSettingButton", { lng }),
+			disabled: !royal.veilSetting.canAfford
+		});
+	}
+
 	addCityServicesNavigation(container, lng, RoyalBlacksmithMenuIds.BACK_TO_CITY);
 
 	return {
 		containers: [container],
 		createCollector: createCityMenuCollector(params, {
 			menuIds: new Map([[RoyalBlacksmithMenuIds.UPGRADE_MENU, RoyalBlacksmithMenuIds.UPGRADE_MENU]]),
-			backToCityId: RoyalBlacksmithMenuIds.BACK_TO_CITY
+			backToCityId: RoyalBlacksmithMenuIds.BACK_TO_CITY,
+			actions: new Map([
+				[
+					RoyalBlacksmithMenuIds.VEIL_SETTING,
+					createCityReactionAction(params, {
+						isMatching: reaction => reaction.type === ReactionCollectorRoyalBlacksmithVeilSettingReaction.name,
+						notFoundError: "Royal blacksmith veil setting reaction not found"
+					})
+				]
+			])
 		})
 	};
 }

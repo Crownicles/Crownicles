@@ -101,6 +101,9 @@ export enum NumberChangeReason {
 	DEBT_REPAYMENT,
 	DOCTOR,
 
+	// Crystals of the veil talisman set by the royal blacksmith (#5196)
+	VEIL_SETTING,
+
 	// Real sky
 	SKY
 }

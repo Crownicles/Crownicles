@@ -18,6 +18,7 @@ import { Class } from "../../../../src/data/Class";
 import { PlayerActiveObjects } from "../../../../src/core/database/game/models/PlayerActiveObjects";
 import PetEntity, { PetEntities } from "../../../../src/core/database/game/models/PetEntity";
 import { PetUtils } from "../../../../src/core/utils/PetUtils";
+import { PlayerTalismansManager } from "../../../../src/core/database/game/models/PlayerTalismans";
 import { PetConstants } from "../../../../../Lib/src/constants/PetConstants";
 import { FightConstants } from "../../../../../Lib/src/constants/FightConstants";
 import { FighterStatus } from "../../../../src/core/fights/FighterStatus";
@@ -126,6 +127,16 @@ describe("AiPlayerFighter", () => {
 	});
 
 	describe("affection", () => {
+		let readTalismans: ReturnType<typeof vi.spyOn>;
+
+		function mockVeilTalisman(hasVeilTalisman: boolean): void {
+			readTalismans = vi.spyOn(PlayerTalismansManager, "getOfPlayer").mockResolvedValue({ hasVeilTalisman } as never);
+		}
+
+		beforeEach(() => {
+			mockVeilTalisman(false);
+		});
+
 		function scaredPlayer(remainingTime: number): Player {
 			const player = buildPlayer();
 			vi.mocked(player.getAffection).mockReturnValue(Effect.SCARED);
@@ -141,6 +152,24 @@ describe("AiPlayerFighter", () => {
 			expect(fighter.getAffection()?.startingState).toEqual({
 				alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.STUNNED, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
 			});
+		});
+
+		it("ignores the affection of a defender who has the veil talisman, but not when it attacks", async () => {
+			mockVeilTalisman(true);
+			const defender = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS);
+			await defender.loadStats();
+			expect(defender.getAffection()).toBeNull();
+			expect(defender.applyAffectionStartingState()).toBe(false);
+
+			const attacker = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS);
+			attacker.setFightRole(FightConstants.FIGHT_ROLES.ATTACKER);
+			await attacker.loadStats();
+			expect(attacker.getAffection()?.affectionId).toBe(Effect.SCARED.id);
+		});
+
+		it("does not read the talismans of a defender without affection: a king guard has none", async () => {
+			await new AiPlayerFighter(buildPlayer(), AI_CLASS).loadStats();
+			expect(readTalismans).not.toHaveBeenCalled();
 		});
 
 		it("defends without the affection waiting for its trigger", async () => {

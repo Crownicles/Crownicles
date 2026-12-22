@@ -1985,6 +1985,9 @@
       "{emote:fightActions.petrificationAttack} Die Versteinerung ist eine gefürchtete Fernkampf-Kontrolltechnik, da sie das Ziel für einen Zug versteinert und gleichzeitig dessen Verteidigung verdoppelt. Ein bewegungsunfähiger, aber gestärkter Gegner – das muss man geschickt ausnutzen.",
       "{emote:fightActions.piercingAttack} L'attaque perçante, la spécialité des fins stratèges ! Grâce à leur sens de l'observartion, cette technique de coprs à corps ignore presque complètement la défense de l'adversaire. L'attaquant a une probabilité de réduire légèrement la défense de son adversaire. Chaque coup compte dans cette technique.",
       "{emote:fightActions.elementaryPiercingAttack} Der Elementarstoß ist ein präziser Angriff, der die gegnerische Verteidigung leicht schwächen kann. Der Elementar nutzt ihn, ohne von den zukünftigen Anpassungen zu profitieren, die den Spielerklassen vorbehalten sind.",
+      "{emote:fightActions.woundStrike} Der Schlag in die Wunde ist gefürchtet, erst recht, wenn Sie schon bluten oder taumeln. Gegen einen Duellanten, der ihn beherrscht, kommt eine offene Wunde teuer zu stehen.",
+      "{emote:fightActions.lowBlow} Der unfaire Schlag zielt auf Knie oder Augen. Er tut nicht sehr weh, kann Sie aber im schlimmsten Moment betäuben.",
+      "{emote:fightActions.rivalSlash} Der Schnitt tut nicht sehr weh, lässt Sie aber oft bluten. Ein guter Duellant will Sie damit nicht erledigen: Er bereitet das Nächste vor.",
       "{emote:fightActions.poisonousAttack} Der Giftangriff wurde von den begabtesten Alchemisten des Königreichs entwickelt. Aus den Archiven des Hofes konnte ich erfahren, dass ihr Gift aus dem Gift vieler Tiere gewonnen wird, aber ihre genaue Zusammensetzung bleibt ein Rätsel. Nach einer direkten Konfrontation mit dem Gegner vergiftet sie ihn mit einer Alteration, die mindestens drei Runden anhält und über einen längeren Zeitraum Schaden verursacht. Ich konnte auch feststellen, dass dieser Angriff zu Beginn eines Kampfes viel effektiver ist!",
       "{emote:fightActions.spiderPoisonAttack} Der Giftwurf der Spinne ist weniger zuverlässig als der vergiftete Angriff der Spieler: Er kann fehlschlagen und ihre kritischen Treffer sind nur mäßig, aber er verursacht bei einem Treffer immer den Status „vergiftet“.",
       "{emote:fightActions.powerfulAttack} Der mächtige, riskante, aber potenziell verheerende Angriff! Dieser physische Angriff verringert die Geschwindigkeit des Gegners und kann mehr Schaden anrichten, allerdings um den Preis, dass der Angreifer betäubt wird. Mit viel Erfahrung werden Sie lernen, diesen Angriff häufiger erfolgreich einzusetzen. Achtung: Nach dreimaliger Anwendung wird der Schaden des Angriffs verringert. Sie müssen also lernen, ihn zum richtigen Zeitpunkt einzusetzen, um seine Wirkung zu maximieren.",
@@ -2823,6 +2826,62 @@
       "entdecken Sie einen noch warmen Krater am Rand der Straße zwischen **{{startMap}}** und **{{endMap}}**. Sie durchsuchen die geschwärzte Erde und sammeln auf:",
       "führen Sie zwischen **{{startMap}}** und **{{endMap}}** umgestürzte Bäume zu einem rauchenden Loch. Ganz unten, zwischen den verglasten Steinen, finden Sie:",
       "hat der Feuerball auf der Straße zwischen **{{startMap}}** und **{{endMap}}** die Erde aufgerissen. Sie steigen in den Krater hinab und kommen mit vollen Armen wieder heraus:"
+    ]
+  },
+  "arenaVeteran": {
+    "intro": [
+      "Ein grauhaariger Mann sitzt am Straßenrand, ein steifes Bein vor sich ausgestreckt. Bei jedem Geräusch dreht er sich um und greift nach seinem Schwert. Er heißt Brann. Er erzählt Ihnen, dass er jahrelang Arenameister war, bis ihn eines Tages ein Rivale namens Sorren herausforderte. Wie der Kampf ausging, sagt er nicht, und er hinkt davon.",
+      "Sie treffen Brann wieder, der sich beim Gehen auf einen Stock stützt. Diesmal erzählt er seine Geschichte zu Ende. Er hatte sich kaum von einer schweren Verletzung erholt, als Sorren ihn herausforderte, und er verlor seinen Titel nach wenigen Hieben. Seitdem will er einen Schleier herstellen, der die Schwächen seines Trägers verbirgt. Ihm fehlen die Materialien und jemand, der an seiner Stelle gegen Sorren antritt."
+    ],
+    "levelTooLow_zero": [
+      "Brann bittet Sie, ihm Ihre Deckung zu zeigen. Mit einem Stockhieb schlägt er Ihre Waffe beiseite, und Sie sitzen im Gras. Auf Stufe {{playerLevel}} würden Sie in der Arena nicht lange durchhalten. Er hilft Ihnen auf, aber vor **Stufe {{requiredLevel}}** vertraut er Ihnen nichts an. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben.",
+      "Brann hinkt um Sie herum, richtet Ihren Ellbogen und korrigiert die Stellung Ihrer Füße. Er tritt zurück, betrachtet das Ergebnis und verzieht das Gesicht. Auf Stufe {{playerLevel}} haben Sie noch viel zu lernen, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+    ],
+    "levelTooLow_one": [
+      "Brann bittet Sie, ihm Ihre Deckung zu zeigen. Mit einem Stockhieb schlägt er Ihre Waffe beiseite, und Sie sitzen im Gras. Auf Stufe {{playerLevel}} würden Sie in der Arena nicht lange durchhalten. Er hilft Ihnen auf, aber vor **Stufe {{requiredLevel}}** vertraut er Ihnen nichts an. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand.",
+      "Brann hinkt um Sie herum, richtet Ihren Ellbogen und korrigiert die Stellung Ihrer Füße. Er tritt zurück, betrachtet das Ergebnis und verzieht das Gesicht. Auf Stufe {{playerLevel}} haben Sie noch viel zu lernen, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+    ],
+    "levelTooLow_other": [
+      "Brann bittet Sie, ihm Ihre Deckung zu zeigen. Mit einem Stockhieb schlägt er Ihre Waffe beiseite, und Sie sitzen im Gras. Auf Stufe {{playerLevel}} würden Sie in der Arena nicht lange durchhalten. Er hilft Ihnen auf, aber vor **Stufe {{requiredLevel}}** vertraut er Ihnen nichts an. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand.",
+      "Brann hinkt um Sie herum, richtet Ihren Ellbogen und korrigiert die Stellung Ihrer Füße. Er tritt zurück, betrachtet das Ergebnis und verzieht das Gesicht. Auf Stufe {{playerLevel}} haben Sie noch viel zu lernen, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+    ],
+    "steps": {
+      "arenaFights": "Brann bleibt mitten auf dem Weg stehen und schüttelt Ihnen die Hand: Er wird den Schleier für Sie anfertigen. Aber er gibt ihn nur jemandem, der in der Arena kämpft. Er bittet Sie, mit {command:fight} **Ranglistenkämpfe** zu beginnen. Ob Sie gewinnen, ist ihm gleich, aber nur die nächsten zählen.",
+      "weakenedFights": "Brann hat Ihre Kämpfe verfolgt und nickt. Er schlägt mit der Faust auf sein steifes Bein: Bevor Sie den Schleier tragen, müssen Sie wissen, wie es ist, geschwächt zu kämpfen. Er bittet Sie, Ranglistenkämpfe **während eines Leidens** zu beginnen, ob verletzt, krank oder müde.",
+      "veilWeave": "Brann hört sich den Bericht Ihrer Kämpfe an und reibt sich das Bein: Er hat dasselbe erlebt. Er holt einen kleinen Holzrahmen aus seiner Tasche. Er kann den Schleier weben, sobald Sie ihm das Nötige bringen.",
+      "islandBosses": "Im Gras sitzend webt Brann den Schleier vor Ihren Augen. Bevor er weitermacht, will er wissen, ob Sie gegen Stärkere bestehen. Er bittet Sie, **Inselbosse** zu besiegen, und zwar lauter verschiedene.",
+      "crystals": "Brann lässt sich jeden Ihrer Kämpfe auf den Inseln erzählen und lächelt zum ersten Mal. Der Schleier ist gewebt, aber er verbirgt noch nichts. Es braucht Steine und Elementartränen, um den Blick eines Gegners zu täuschen.",
+      "royalSetting": "Brann schleift die Kristalle mit einer kleinen Feile und gibt sie Ihnen zurück. Den Schleier behält er, aber er weiß nicht, wie man diese Steine fasst. Der **königliche Schmied** im Schloss übernimmt das für **{{price, number}}** {emote:unitValues.money}.",
+      "duel": "Sie finden Brann am Straßenrand: Der Schleier ist mit seinen Kristallen endlich fertig. Neben ihm beobachtet Sie ein Mann mit verschränkten Armen: Es ist Sorren. Brann gibt Ihnen den Schleier, wenn Sie ihn besiegen. Sorren nimmt das Duell unter einer Bedingung an: Sie beginnen den Kampf mit einer offenen Wunde, wie Brann an dem Tag, an dem er seinen Titel verlor."
+    },
+    "reminder": [
+      "Brann springt hinter einer Hecke hervor, das Schwert halb gezogen. Er erkennt Sie und steckt es sofort wieder ein, ein wenig verlegen. Er hinkt eine Weile neben Ihnen her und fragt, wie weit Sie sind.",
+      "Sie finden Brann auf einem umgestürzten Baumstamm, wo er sich das Bein reibt. Er macht Ihnen neben sich Platz und hört sich an, was Sie unterwegs erlebt haben. Sie sind noch nicht fertig, aber er drängt Sie nicht: Er wartet seit Jahren auf diesen Schleier.",
+      "Vor Ihnen hinkt jemand den Weg entlang. Sie holen ihn mühelos ein: Es ist Brann, der zusammenzuckt und dann über sich selbst lacht. Bevor er Sie weiterziehen lässt, erinnert er Sie daran, was er von Ihnen erwartet."
+    ],
+    "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "duelFear": [
+      "Auf einer Steinbrücke winkt Brann Sie heran: Sorren, der Rivale, der ihm den Titel genommen hat, erwartet Sie auf der anderen Seite zu einem Duell. Ein Vogel fliegt auf, und Sie werfen sich hinter der Brüstung flach auf den Bauch. Brann hilft Ihnen auf und klopft Ihnen den Staub vom Mantel. Dann geht er über die Brücke und bittet Sorren, an einem anderen Tag wiederzukommen, wenn Ihre Hände nicht mehr zittern.",
+      "Sie finden Brann an einem Feuer, einen Topf auf der Glut. Er reicht Ihnen eine Schale Suppe, aber Sie zittern so stark, dass Sie die Hälfte verschütten. Er lacht Sie nicht aus: Auch er zuckt noch beim kleinsten Geräusch zusammen. Er wollte Ihnen ein Duell gegen Sorren vorschlagen, den Rivalen, der ihm den Titel genommen hat, aber er wartet, bis Ihre Angst nachlässt.",
+      "Hinter Ihnen knackt ein Ast, und Sie klettern auf den nächsten Baum. Unten schaut Brann zu Ihnen hoch, einen zerbrochenen Zweig unter dem Stiefel: Er wollte Sie zum Kampf gegen Sorren abholen, den Rivalen, der ihm den Titel genommen hat. Seufzend setzt er sich an den Stamm. Noch niemand hat Sorren von einem Ast aus besiegt, also wartet er, bis Ihre Angst vorbei ist."
+    ],
+    "duelExhausted": [
+      "Brann wirft Ihnen einen Stock zu und schlägt vor, ein paar Hiebe zu wechseln, bevor Sie gegen Sorren antreten, den Rivalen, der ihm den Titel genommen hat. Beim dritten gleitet Ihnen Ihrer aus den Händen und landet im Graben. Brann hinkt hinüber, hebt ihn auf und schüttelt den Kopf. Er holt seinen Rivalen erst, wenn Sie mindestens **{{energyPercent}} %** Ihrer Energie wiederhaben.",
+      "Brann gesellt sich am Wegrand zu Ihnen und beginnt, von einem Duell gegen Sorren zu erzählen, den Rivalen, der ihm den Titel genommen hat. Sie schließen kurz die Augen, um besser zuzuhören. Als Sie sie wieder öffnen, liegt seine Decke auf Ihren Schultern, und er packt leise seine Sachen. Das Duell wartet, bis Sie mindestens **{{energyPercent}} %** Ihrer Energie haben.",
+      "Brann führt Sie zum Duell gegen Sorren, den Rivalen, der ihm den Titel genommen hat. Trotz seines steifen Beins hängt er Sie schon an der ersten Steigung ab und muss umkehren. Er findet Sie außer Atem an einen Felsen gelehnt und geht mit Ihnen zurück. Diesen Weg nehmen Sie wieder, wenn Sie mindestens **{{energyPercent}} %** Ihrer Energie haben."
+    ],
+    "duel": {
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, Stufe **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Sie haben noch **{{energy, number}} / {{energyMax, number}}** Energie.\n\nMöchten Sie jetzt gegen ihn antreten?",
+      "refused": "Sie schütteln den Kopf: Diesmal nicht. Sorren hebt seinen Mantel auf und geht pfeifend davon. Brann begleitet Sie bis zur nächsten Biegung und macht Ihnen keinen Vorwurf. Er holt ihn wieder her, wenn Sie bereit sind.",
+      "won": "Sorren lässt seine Waffe fallen und weicht zurück. Er sieht Brann an und geht dann wortlos fort. Brann überlässt Ihnen den Schleier: Er selbst muss sich nicht mehr bei jedem Geräusch umdrehen.\n\nSie erhalten den $t(models:talisman.veil)! Wenn ein Spieler Sie angreift, zählt das Leiden, das Sie aus dem Abenteuer mitbringen, nicht mehr. Der Talisman schützt Sie nicht vor Zuständen, die Sie während des Kampfes erleiden.",
+      "lost": "Sie sinken auf ein Knie, und Sorren steckt seine Waffe schon weg. Er geht, ohne sich umzudrehen. Brann setzt sich mit ausgestrecktem Bein neben Sie: Er kennt diese Niederlage gut. Er faltet den Schleier zusammen, hilft Ihnen auf und verspricht Ihnen eine Revanche, sobald Sie wieder zu Kräften gekommen sind."
+    },
+    "advice": [
+      "Brann teilt seine Mahlzeit mit Ihnen und betrachtet den Schleier, den Sie tragen. Er erinnert Sie daran, dass ein gutes Bett die meisten Leiden heilt, selbst die schwersten Verletzungen.",
+      "Sie begegnen Brann, der auf seiner Tasche Kräuter trocknet. Heiltee hilft den Kranken und Heilsalbe den Verletzten: Er rät Ihnen, immer etwas davon bei sich zu haben.",
+      "Brann holt Sie ein und geht eine Weile mit Ihnen. Der Schleier verbirgt Ihr Leiden, wenn man Sie angreift, aber nicht, wenn Sie angreifen: Er rät Ihnen davon ab, einen Kampf zu beginnen, bevor Sie geheilt sind.",
+      "Brann bietet Ihnen eine Schale Suppe an. Gegen Hunger und Kälte gehe nichts über ein warmes Gericht, versichert er und schenkt Ihnen nach.",
+      "Sie finden Brann auf einem Stein sitzend, den Blick auf die Straße gerichtet und nicht mehr hinter sich. In jeder Stadt heilt ein Arzt alles auf einmal, aber er verlangt viel Geld: Brann geht nur hin, wenn er keine Wahl hat."
     ]
   }
 }

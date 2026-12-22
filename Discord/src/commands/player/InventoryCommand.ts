@@ -110,6 +110,10 @@ function getOwnedTalismanLabels(packet: CommandInventoryPacketRes, lng: Language
 		{
 			isOwned: packet.hasRemoteHarvestTalisman,
 			translationKey: "commands:inventory.talismans.remoteHarvestTalisman"
+		},
+		{
+			isOwned: packet.hasVeilTalisman,
+			translationKey: "commands:inventory.talismans.veilTalisman"
 		}
 	]
 		.filter(talisman => talisman.isOwned)

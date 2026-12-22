@@ -1,7 +1,7 @@
 import i18n from "../translations/i18n";
 import { Language } from "../../../Lib/src/Language";
 import {
-	CollectionQuestProgress, QuestCategoryProgress, QuestProgress, StepQuestProgress
+	CollectionQuestProgress, QuestCategoryProgress, QuestProgress, QuestStepObjective, StepQuestProgress
 } from "../../../Lib/src/types/QuestProgress";
 import {
 	QUEST_IDS, QuestConstants, QuestStepId, StepQuestId
@@ -14,6 +14,7 @@ import {
 	PlantConstants, PlantId
 } from "../../../Lib/src/constants/PlantConstants";
 import { ExpeditionConstants } from "../../../Lib/src/constants/ExpeditionConstants";
+import { VeilTalismanConstants } from "../../../Lib/src/constants/VeilTalismanConstants";
 import { MissionUtils } from "./MissionUtils";
 import { StringUtils } from "./StringUtils";
 
@@ -36,7 +37,7 @@ type QuestCategoryIconAndLabel = {
 /**
  * Values interpolated in the hint of a step, read from the constants the game itself checks so the hint never drifts from the rule
  */
-type QuestStepHintParams = Partial<Record<"level" | "price" | "nightStart" | "nightEnd" | "innNightHours" | "rarity", number>>;
+type QuestStepHintParams = Partial<Record<"level" | "price" | "energyPercent" | "nightStart" | "nightEnd" | "innNightHours" | "rarity", number>>;
 
 /**
  * Requirements of the gardener before handing over the seed of a plant
@@ -70,6 +71,11 @@ const QUEST_STEP_HINT_PARAMS: Record<StepQuestId, (stepIndex: number) => QuestSt
 	[QUEST_IDS.EXPEDITION_TALISMANS]: () => ({ level: ExpeditionConstants.TALISMAN_EVENT.TALISMAN_MIN_LEVEL }),
 	[QUEST_IDS.SEEDS]: stepIndex => getSeedStepHintParams(QuestConstants.SEEDS_STEP_PLANTS[QuestConstants.STEPS[QUEST_IDS.SEEDS][stepIndex]]),
 	[QUEST_IDS.SEALED_LETTER]: getSealedLetterStepHintParams,
+	[QUEST_IDS.VEIL_TALISMAN]: () => ({
+		level: VeilTalismanConstants.MIN_LEVEL,
+		price: VeilTalismanConstants.SETTING_PRICE,
+		energyPercent: VeilTalismanConstants.DUEL_MINIMAL_ENERGY_PERCENT
+	}),
 	[QUEST_IDS.SKY_NOTEBOOK]: () => ({
 		nightStart: PlantConstants.NIGHT_THRESHOLDS.EVENING,
 		nightEnd: PlantConstants.NIGHT_THRESHOLDS.MORNING
@@ -138,6 +144,18 @@ export abstract class QuestUtils {
 	}
 
 	/**
+	 * How far the player is in a step: a line for each material to gather, or for what the step counts
+	 */
+	static formatObjectives(objectives: readonly QuestStepObjective[] | undefined, lng: Language): string {
+		return StringUtils.joinLines((objectives ?? []).map(objective => i18n.t(
+			`commands:missions.quests.objectives.${objective.materialId === undefined ? "count" : "material"}`,
+			{
+				lng, ...objective
+			}
+		)));
+	}
+
+	/**
 	 * Icon and label of a category of a collection quest
 	 */
 	static getCategoryIconAndLabel(quest: CollectionQuestProgress, category: QuestCategoryProgress, lng: Language): QuestCategoryIconAndLabel {
@@ -184,7 +202,8 @@ export abstract class QuestUtils {
 					i18n.t("commands:missions.quests.currentStep", {
 						lng,
 						...QuestUtils.getStep(quest, quest.stepsDone, lng)
-					})
+					}),
+					QuestUtils.formatObjectives(quest.currentStepObjectives, lng)
 				]
 				: quest.categories.map(category => QuestUtils.formatCategory(quest, category, lng))
 		]);

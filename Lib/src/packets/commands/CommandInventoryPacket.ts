@@ -81,4 +81,9 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 	 * Special items kept with the talismans
 	 */
 	specialItems?: SpecialItemId[];
+
+	/**
+	 * Whether the player has the veil talisman (the affection is ignored in the defense fights)
+	 */
+	hasVeilTalisman?: boolean;
 }

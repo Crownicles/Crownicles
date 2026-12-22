@@ -3,6 +3,17 @@ import {
 } from "../constants/QuestConstants";
 
 /**
+ * Something to gather or to repeat to complete a step, with how far the player is
+ */
+export type QuestStepObjective = {
+	done: number;
+	required: number;
+
+	/** Material to gather, absent when the step counts something else */
+	materialId?: number;
+};
+
+/**
  * Progress of a player in a quest made of ordered steps
  */
 export type StepQuestProgress = {
@@ -10,6 +21,9 @@ export type StepQuestProgress = {
 
 	/** Number of steps completed, between 0 and the step count of the quest */
 	stepsDone: number;
+
+	/** How far the player is in the current step, when the quest counts it */
+	currentStepObjectives?: QuestStepObjective[];
 };
 
 /**

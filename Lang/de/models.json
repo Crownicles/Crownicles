@@ -1142,6 +1142,24 @@
     "webShotAttack": {
       "name_one": "Leinwandwurf Attacke",
       "name_other": "Leinwandwurf Attacken"
+    },
+    "woundStrike": {
+      "customMessage": "nutzt den Zustand seines Gegners aus und schlägt mit aller Kraft zu.",
+      "name_one": "Schlag in die Wunde",
+      "name_other": "Schläge in die Wunde"
+    },
+    "rivalSlash": {
+      "name_one": "Schnitt",
+      "name_other": "Schnitte"
+    },
+    "lowBlow": {
+      "name_one": "Unfairer Schlag",
+      "name_other": "Unfaire Schläge"
+    },
+    "overconfidence": {
+      "customMessage": "hält sich schon für den Sieger: Er lässt die Deckung sinken und schlägt schwächer zu. Sein Gegner nutzt das, um sich zu fangen.",
+      "name_one": "Selbstüberschätzung",
+      "name_other": "Selbstüberschätzungen"
     }
   },
   "leagues": {
@@ -1888,6 +1906,10 @@
     "leviathan": {
       "name": "Leviathan",
       "description": "Der unbestrittene Herrscher der Ozeane, der himmlische Blitze beschwören und apokalyptische Fluten entfesseln kann. Seine scharfen Zähne zerfetzen alles, was sich ihm in den Weg stellt, und sein Hunger ist unersättlich. Manchmal wird er von blinder Wut getrieben und erzeugt einen so gewaltigen Mahlstrom, dass er nur eine Spur aus Trümmern und Stille hinterlässt."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "Ein kalter und schneller Duellant, der Brann den Titel des Arenameisters abgenommen hat. Er beobachtet seinen Gegner lange und schlägt dort zu, wo dieser schon verletzt ist."
     }
   },
   "objects": {
@@ -2428,7 +2450,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Talisman der Verankerung**.",
     "clone": "{emote:expedition.cloneTalisman} **Klon-Talisman**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Herz Sylvester**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Herz Sylvester**",
+    "veil": "{emote:expedition.veilTalisman} **Talisman des Schleiers**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1.",

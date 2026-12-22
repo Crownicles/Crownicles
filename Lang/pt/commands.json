@@ -663,7 +663,8 @@
     "talismans": {
       "anchorTalisman": "$t(models:talisman.anchor) - Permite-lhe enviar o seu animal de estimação numa expedição",
       "cloneTalisman": "$t(models:talisman.clone) - O seu animal de estimação ajudá-lo-á a defender-se e a lidar com pequenos incidentes, mesmo em expedições.",
-      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permite-lhe colher a sua horta à distância através de {command:garden}."
+      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permite-lhe colher a sua horta à distância através de {command:garden}.",
+      "veilTalisman": "$t(models:talisman.veil) - A sua afeção já não conta quando um jogador o ataca"
     },
     "talismanNotOwned": "{emote:inventory.empty} **Sem artefactos",
     "randomItemTitle": "{{pseudo}}encontraste alguma coisa!",
@@ -1204,11 +1205,16 @@
         "enterButton": "Aproximação ao ferreiro real",
         "title": "{{pseudo}}face ao ferreiro real",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} O ferreiro real mal te olha de cima a baixo, avalia o teu aspeto de nível {{playerLevel}} e volta ao seu trabalho. A sua arte está reservada apenas aos aventureiros que tenham atingido o **nível 100**: volte quando for digno da sua forja.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} O ferreiro real dá uma vista de olhos ao seu equipamento: por agora, não tem nada a fazer nele. Depois repara nos cristais de Brann na sua mão e faz-lhe sinal para se aproximar.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} O ferreiro real examina o vosso equipamento, levanta uma sobrancelha e volta a pousá-lo. Enquanto não lhe trouxerem uma peça que já esteja no **nível 4**, ele não tem nada a fazer por vocês: voltem depois de terem melhorado um equipamento até ao seu máximo normal.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} O ferreiro real observa o teu arsenal e acena com a cabeça em sinal de respeito. Cada uma das tuas peças já está no **nível 5**: ele já não tem mais nada para te oferecer, a não ser os seus parabéns.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} O ferreiro real reconhece-te como um dos seus e mostra as suas ferramentas incrustadas em ouro. Ele aceita melhorar o seu equipamento de nível 4 até ao **nível 5**, em troca de ouro, materiais **e** gemas.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Ver equipamento elegível",
         "upgradeDescription": "O ferreiro real detalhará o custo, os materiais e as pedras preciosas necessárias para cada uma das tuas peças de nível 4.",
+        "veilSettingLabel": "Mandar cravar os cristais de Brann",
+        "veilSettingDescription": "O ferreiro real reconhece o trabalho de Brann. Aceita montar os cristais por **{{price, number}}** {emote:unitValues.money}. Tem **{{money, number}}** {emote:unitValues.money}.",
+        "veilSettingButton": "Cravar",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} O ferreiro real monta os cristais um a um numa corrente de prata e entrega-lha. Paga **{{price, number}}** {emote:unitValues.money}. Só lhe falta levá-la a Brann.",
         "upgradeTitle": "{{pseudo}}a oficina real do ferreiro",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} O ferreiro real convida-te a designar o equipamento a ser usado no nível 5.\n\n{emote:unitValues.money} Tens **{{money, number}}** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "nív. {{currentLevel}} -> nív. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -1231,7 +1237,7 @@
         "serviceDescription": "Consultar os recordes contra os chefes das ilhas.",
         "visit": "Consultar os arquivos",
         "title": "{{pseudo}}, arquivos das ilhas",
-        "introduction": "{emote:city.services.bossArchivist} Estantes altas guardam os relatos dos combates travados contra os soberanos das ilhas. O arquivista pode recuperar as vossas maiores proezas ou comparar os campeões de cada classe do último nível.",
+        "introduction": "{emote:city.services.bossArchivist} Estantes altas guardam os relatos dos combates travados contra os chefes das ilhas. O arquivista pode recuperar as vossas maiores proezas ou comparar os campeões de cada classe do último nível.",
         "examine": "Consultar",
         "backToBosses": "Voltar às criaturas",
         "personal": {
@@ -1654,8 +1660,8 @@
     "useTokensConfirmDescription_one": "Queres gastar **{{count}} fichas** {emote:unitValues.token} para avançar para a fase seguinte da aventura?\n\nAtualmente tem **{{playerTokens, number}} fichas** {emote:unitValues.token}.",
     "useTokensConfirmDescription_other": "Queres gastar **{{count}} fichas** {emote:unitValues.token} para avançar para a fase seguinte da aventura?\n\nAtualmente tem **{{playerTokens, number}} fichas** {emote:unitValues.token}.",
     "tokensUsedSuccessTitle": "{{pseudo}}fichas usadas!",
-    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Gastou **{{count}} token** para avançar na sua viagem.\n\n{{nextStep}}",
-    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Gastou **{{count}} tokens** para avançar na sua viagem.\n\n{{nextStep}}",
+    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Gastou **{{count}} token** para avançar na sua viagem.",
+    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Gastou **{{count}} tokens** para avançar na sua viagem.",
     "tokensNextStepArrived": "{emote:messages.info} Chegou ao seu destino! Utilize {command:report} para ver o que o espera.",
     "tokensNextStepSmallEvent": "{emote:messages.info} Há um evento à sua espera na estrada. Utilize {command:report} para o descobrir.",
     "tokensUsedRefusedTitle": "{{pseudo}}, cancelamento",
@@ -2486,6 +2492,10 @@
       "progression_one": "{{progressionBar}} {{count}} etapa concluída em {{max}}",
       "progression_other": "{{progressionBar}} {{count}} etapas concluídas em {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Etapa {{stepNumber}}** : {{label}}\n{{hint}}",
+      "objectives": {
+        "count": "• Progresso: **{{done}}/{{required}}**",
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"
+      },
       "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "Não tem nenhuma missão em curso. À medida que avança nas suas aventuras pelo reino, irá descobrir novas missões.",
@@ -2617,6 +2627,45 @@
               "label": "Chefes finais das ilhas",
               "icon": "{emote:other.island}",
               "hint": "• Derrotar os chefes finais das ilhas: cada um ensina-lhe uma receita, uma única vez"
+            }
+          }
+        },
+        "veilTalisman": {
+          "name": "O véu de Brann",
+          "icon": "{emote:expedition.veilTalisman}",
+          "description": "Um antigo campeão da arena quer fabricar um véu que esconda as fraquezas de quem o usa. Precisa de ajuda para o terminar, e para ajustar velhas contas.",
+          "steps": {
+            "meetBrann": {
+              "label": "Encontrar Brann",
+              "hint": "*Um antigo campeão da arena percorre a coxear as estradas do continente e vira-se ao menor ruído.*"
+            },
+            "arenaFights": {
+              "label": "Iniciar combates classificados",
+              "hint": "• Nível {{level}} no mínimo: Brann confia-lhe então esta tarefa quando o encontra\n• Iniciar combates com {command:fight}, guardas reais incluídos, e depois reencontrar Brann"
+            },
+            "weakenedFights": {
+              "label": "Iniciar combates classificados durante uma afeção",
+              "hint": "• Todas as afeções contam, desde que o deixem combater\n• Reencontrar depois Brann nas estradas do continente"
+            },
+            "veilWeave": {
+              "label": "Reunir o necessário para tecer o véu",
+              "hint": "• $t(models:materials.75): $t(models:monsters.spider.name), $t(models:monsters.mermaid.name), $t(models:monsters.yukiOnna.name) (nas ilhas)\n• Reencontrar depois Brann, que fica com os materiais"
+            },
+            "islandBosses": {
+              "label": "Vencer diferentes chefes das ilhas",
+              "hint": "• Cada chefe só conta uma vez\n• Reencontrar depois Brann nas estradas do continente"
+            },
+            "crystals": {
+              "label": "Reunir os cristais do véu",
+              "hint": "• $t(models:materials.5), $t(models:materials.33): $t(models:monsters.shinyElementary.name), $t(models:monsters.waterSpirit.name) (nas ilhas)\n• Reencontrar depois Brann, que fica com os materiais"
+            },
+            "royalSetting": {
+              "label": "Mandar cravar os cristais",
+              "hint": "• Falar com o ferreiro real, no castelo\n• Preço: **{{price, number}}** {emote:unitValues.money}"
+            },
+            "duel": {
+              "label": "Vencer Sorren",
+              "hint": "*Brann espera por si nas estradas do continente com o seu velho rival.*\n• Ter pelo menos {{energyPercent}} % da sua energia"
             }
           }
         },

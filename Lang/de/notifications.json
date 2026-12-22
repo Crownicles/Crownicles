@@ -65,7 +65,8 @@
     "description": "Sie wurden von **{{freedByPlayer}}** aus dem Gefängnis entlassen!"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} Sie wurden von **{{attackerPseudo}}** angegriffen! Finden Sie das Ergebnis dieses Kampfes heraus, indem Sie den Befehl `/historycombat` verwenden."
+    "description": "{emote:fightCommand.crossedSwords} Sie wurden von **{{attackerPseudo}}** angegriffen! Finden Sie das Ergebnis dieses Kampfes heraus, indem Sie den Befehl `/historycombat` verwenden.",
+    "veilHint": "\nMit einem Talisman des Schleiers hätte dieses Leiden nichts an Ihrer Verteidigung geändert."
   },
   "gdprExport": {
     "title": "Export RGPD abgeschlossen",

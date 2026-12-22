@@ -663,7 +663,8 @@
     "talismans": {
       "anchorTalisman": "$t(models:talisman.anchor) - Erlaubt Ihnen, Ihren Vertrauten auf eine Expedition zu schicken",
       "cloneTalisman": "$t(models:talisman.clone) - Ihr Vertrauter unterstützt Sie bei der Verteidigung und bei kleinen Ereignissen sogar auf Expeditionen.",
-      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Ermöglicht das Ernten Ihres Gartens aus der Ferne über {command:garden}."
+      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Ermöglicht das Ernten Ihres Gartens aus der Ferne über {command:garden}.",
+      "veilTalisman": "$t(models:talisman.veil) - Ihr Leiden zählt nicht mehr, wenn ein Spieler Sie angreift"
     },
     "talismanNotOwned": "{emote:inventory.empty} **Kein Artefakt**",
     "randomItemTitle": "{{pseudo}}Sie haben etwas gefunden!",
@@ -1204,11 +1205,16 @@
         "enterButton": "Sich dem königlichen Schmied nähern",
         "title": "{{pseudo}}und dem königlichen Schmied gegenüber",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Der königliche Schmied wirft dir kaum einen Blick zu, schätzt dein Aussehen auf Stufe {{playerLevel}} ein und kehrt dann zu seiner Arbeit zurück. Seine Kunst ist ausschließlich Abenteurern vorbehalten, die **Stufe 100** erreicht haben: Kommt wieder, wenn ihr seiner Schmiede würdig seid.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} Der königliche Schmied wirft einen Blick auf Ihre Ausrüstung: Im Moment gibt es für ihn daran nichts zu tun. Dann bemerkt er Branns Kristalle in Ihrer Hand und winkt Sie heran.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Der königliche Schmied wägt eure Ausrüstung ab, zieht eine Augenbraue hoch und legt sie wieder hin. Solange ihr ihm kein Teil bringt, das bereits **Stufe 4** erreicht hat, kann er nichts für euch tun: Kommt wieder, nachdem ihr ein Ausrüstungsteil auf sein klassisches Maximum verbessert habt.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Der königliche Schmied betrachtet eure Waffenausrüstung und nickt voller Respekt. Jedes eurer Waffenstücke hat bereits **Stufe 5** erreicht: Er kann euch nichts mehr bieten, außer seinen Glückwünschen.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} Der königliche Schmied erkennt dich als einen der Seinen und rollt seine mit Gold besetzten Werkzeuge aus. Er ist bereit, eure Ausrüstung der Stufe 4 gegen Gold, Materialien **und** Edelsteine auf **Stufe 5** zu verbessern.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Sehen Sie sich die förderfähigen Geräte an",
         "upgradeDescription": "Der königliche Schmied wird für Sie die Kosten, Materialien und Edelsteine detailliert aufschlüsseln, die Sie für jedes Ihrer Stücke der Stufe 4 benötigen.",
+        "veilSettingLabel": "Branns Kristalle fassen lassen",
+        "veilSettingDescription": "Der königliche Schmied erkennt Branns Arbeit. Er ist bereit, die Kristalle für **{{price, number}}** {emote:unitValues.money} zu fassen. Sie haben **{{money, number}}** {emote:unitValues.money}.",
+        "veilSettingButton": "Fassen lassen",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Der königliche Schmied fasst die Kristalle einen nach dem anderen an einer Silberkette und gibt sie Ihnen. Sie zahlen **{{price, number}}** {emote:unitValues.money}. Nun müssen Sie sie nur noch Brann bringen.",
         "upgradeTitle": "{{pseudo}}Die Werkstatt des königlichen Schmieds",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Der königliche Schmied fordert Sie auf, die Ausrüstung zu bestimmen, die Sie auf Stufe 5 tragen sollen.\n\n{emote:unitValues.money} Sie haben **{{money, number}}** {emote:unitValues.money} - {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "Stufe {{currentLevel}} -> Stufe 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -1231,7 +1237,7 @@
         "serviceDescription": "Rekorde der Kämpfe gegen Inselbosse ansehen.",
         "visit": "Archiv einsehen",
         "title": "{{pseudo}}, Inselarchiv",
-        "introduction": "{emote:city.services.bossArchivist} In hohen Regalen befinden sich die Berichte über die Kämpfe gegen die Herrscher der Inseln. Der Archivar kann eure größten Heldentaten nachschlagen oder die Champions jeder Klasse der letzten Stufe miteinander vergleichen.",
+        "introduction": "{emote:city.services.bossArchivist} In hohen Regalen befinden sich die Berichte über die Kämpfe gegen die Inselbosse. Der Archivar kann eure größten Heldentaten nachschlagen oder die Champions jeder Klasse der letzten Stufe miteinander vergleichen.",
         "examine": "Einsehen",
         "backToBosses": "Zurück zu den Kreaturen",
         "personal": {
@@ -1654,8 +1660,8 @@
     "useTokensConfirmDescription_one": "Möchten Sie **{{count}} Token** {emote:unitValues.token} ausgeben, um in die nächste Phase des Abenteuers vorzustoßen?\n\nSie haben derzeit **{{playerTokens, number}} Token** {emote:unitValues.token}.",
     "useTokensConfirmDescription_other": "Möchten Sie **{{count}} Tokens** {emote:unitValues.token} ausgeben, um in die nächste Phase des Abenteuers vorzustoßen?\n\nSie haben derzeit **{{playerTokens, number}} Token** {emote:unitValues.token}.",
     "tokensUsedSuccessTitle": "{{pseudo}}Die Münzen werden verwendet!",
-    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Sie haben **{{count}} Token** ausgegeben, um auf Ihrer Reise voranzukommen.\n\n{{nextStep}}",
-    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Du hast **{{count}} Chips** ausgegeben, um auf deiner Reise voranzukommen.\n\n{{nextStep}}",
+    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Sie haben **{{count}} Token** ausgegeben, um auf Ihrer Reise voranzukommen.",
+    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Du hast **{{count}} Chips** ausgegeben, um auf deiner Reise voranzukommen.",
     "tokensNextStepArrived": "{emote:messages.info} Sie sind am Ziel angekommen! Nutzen Sie {command:report} , um zu sehen, was Sie erwartet.",
     "tokensNextStepSmallEvent": "{emote:messages.info} Auf der Straße wartet ein Ereignis auf Sie. Nutzen Sie {command:report} , um es herauszufinden.",
     "tokensUsedRefusedTitle": "{{pseudo}}, Stornierung",
@@ -2486,6 +2492,10 @@
       "progression_one": "{{progressionBar}} {{count}} Etappe abgeschlossen auf {{max}}",
       "progression_other": "{{progressionBar}} {{count}} abgeschlossene Schritte auf {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Schritt {{stepNumber}}** : {{label}}\n{{hint}}",
+      "objectives": {
+        "count": "• Fortschritt: **{{done}}/{{required}}**",
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"
+      },
       "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "Du hast derzeit keine laufenden Quests. Im Laufe deiner Abenteuer im Königreich werden nach und nach neue Quests freigeschaltet.",
@@ -2617,6 +2627,45 @@
               "label": "Endbosse der Inseln",
               "icon": "{emote:other.island}",
               "hint": "• Die Endbosse der Inseln besiegen: Jeder lehrt Sie ein Rezept, nur ein einziges Mal"
+            }
+          }
+        },
+        "veilTalisman": {
+          "name": "Branns Schleier",
+          "icon": "{emote:expedition.veilTalisman}",
+          "description": "Ein ehemaliger Arenameister möchte einen Schleier herstellen, der die Schwächen seines Trägers verbirgt. Er braucht Hilfe, um ihn fertigzustellen und um eine alte Rechnung zu begleichen.",
+          "steps": {
+            "meetBrann": {
+              "label": "Brann treffen",
+              "hint": "*Ein ehemaliger Arenameister zieht hinkend über die Straßen des Kontinents und dreht sich beim kleinsten Geräusch um.*"
+            },
+            "arenaFights": {
+              "label": "Ranglistenkämpfe beginnen",
+              "hint": "• Mindestens Stufe {{level}}: Brann gibt Ihnen diese Aufgabe dann, wenn Sie ihm begegnen\n• Kämpfe mit {command:fight} beginnen, auch gegen die königlichen Wachen, und dann Brann wiederfinden"
+            },
+            "weakenedFights": {
+              "label": "Ranglistenkämpfe während eines Leidens beginnen",
+              "hint": "• Jedes Leiden zählt, solange es Sie kämpfen lässt\n• Danach Brann auf den Straßen des Kontinents wiederfinden"
+            },
+            "veilWeave": {
+              "label": "Das Nötige zum Weben des Schleiers sammeln",
+              "hint": "• $t(models:materials.75): $t(models:monsters.spider.name), $t(models:monsters.mermaid.name), $t(models:monsters.yukiOnna.name) (auf den Inseln)\n• Danach Brann wiederfinden, der die Materialien nimmt"
+            },
+            "islandBosses": {
+              "label": "Verschiedene Inselbosse besiegen",
+              "hint": "• Jeder Boss zählt nur einmal\n• Danach Brann auf den Straßen des Kontinents wiederfinden"
+            },
+            "crystals": {
+              "label": "Die Kristalle des Schleiers sammeln",
+              "hint": "• $t(models:materials.5), $t(models:materials.33): $t(models:monsters.shinyElementary.name), $t(models:monsters.waterSpirit.name) (auf den Inseln)\n• Danach Brann wiederfinden, der die Materialien nimmt"
+            },
+            "royalSetting": {
+              "label": "Die Kristalle fassen lassen",
+              "hint": "• Den königlichen Schmied im Schloss aufsuchen\n• Preis: **{{price, number}}** {emote:unitValues.money}"
+            },
+            "duel": {
+              "label": "Sorren besiegen",
+              "hint": "*Brann erwartet Sie mit seinem alten Rivalen auf den Straßen des Kontinents.*\n• Mindestens {{energyPercent}} % der eigenen Energie haben"
             }
           }
         },

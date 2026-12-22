@@ -52,7 +52,7 @@ Ces commandes **n'existent pas** :
 
 Les commandes de la catégorie **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (126 commandes)
+## Référence (127 commandes)
 
 Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 
@@ -193,7 +193,7 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test petlovepoints <lovePoints>` | petlp | Définit le niveau d'amour (love points) du familier actuel. Les points d'amour influencent les capacités et l'efficacité du pet |
 | `/test pet <id> <sex = m/f>` |  | Donne un familier spécifique avec l'ID et le sexe choisis. Utilisez ID 0 pour supprimer le pet actuel. Sexe: m=mâle, f=femelle. Voir Core/resources/pets/ pour les IDs |
 
-### Player (30)
+### Player (31)
 
 | Syntaxe | Alias | Description |
 |---|---|---|
@@ -225,8 +225,9 @@ Générée depuis le code du jeu (dépôt Crownicles/Crownicles).
 | `/test setkarma <karma>` | setkarma | Définit votre karma à la valeur donnée |
 | `/test setup` | setupplayer, fullsetup | Configure un joueur prêt à tester : niveau 30, argent, gemmes, pet aléatoire, équipement aléatoire, voyage en cours |
 | `/test skiptutorial` | skiptuto, init | Alternative aux premiers /report. Permet de sauter le tutoriel et d'initialiser votre joueur au niveau 1 avec 2000 points |
-| `/test talisman <type = anchor/clone/harvest> <action = give/remove>` |  | Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre). Actions: give (donner), remove (retirer) |
+| `/test talisman <type = anchor/clone/harvest/veil> <action = give/remove>` |  | Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre), veil (voile). Actions: give (donner), remove (retirer) |
 | `/test unblock` |  | Retire tous les blocages actifs de votre joueur. Utilisé quand une commande de test ou un bug vous a bloqué. Note : cette commande est prévue pour les tests |
+| `/test veilquest <étapes accomplies>` | vq | Place la quête du Talisman du Voile après ce nombre d'étapes (0 à 8) : Brann confie la suivante tout de suite, et 8 donne le talisman |
 
 ### Sky (4)
 

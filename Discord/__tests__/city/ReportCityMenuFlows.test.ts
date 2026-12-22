@@ -22,7 +22,7 @@ import { CrowniclesNestedMenus } from "../../src/messages/CrowniclesNestedMenus"
 import { DiscordCache } from "../../src/bot/DiscordCache";
 import { PacketUtils } from "../../src/utils/PacketUtils";
 import {
-	ReactionCollectorCity, ReactionCollectorCityData
+	ReactionCollectorCity, ReactionCollectorCityData, ReactionCollectorRoyalBlacksmithVeilSettingReaction
 } from "../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { ReactionCollectorReactPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { ReactionCollectorShop } from "../../../Lib/src/packets/interaction/ReactionCollectorShop";
@@ -691,5 +691,43 @@ describe("scrap dealer", () => {
 		await click(interaction, ReportCityMenuIds.SCRAP_DEALER_MENU);
 
 		expect(customIds(interaction)).not.toContain(`${ScrapDealerMenuIds.SELECT_ITEM_PREFIX}0`);
+	});
+});
+
+describe("setting of the crystals of the veil talisman", () => {
+	function royalCastle(veilSetting?: { price: number; canAfford: boolean }): CityOverrides {
+		return {
+			availableServices: [CITY_SERVICES.ROYAL_BLACKSMITH],
+			royalBlacksmith: {
+				status: "not_worthy", playerLevel: 60, upgradeableItems: [], playerMoney: 40_000, playerGems: 0,
+				...veilSetting ? { veilSetting } : {}
+			}
+		};
+	}
+
+	it("is offered to a player too weak for the upgrades and asked to Core", async () => {
+		const overrides = royalCastle({
+			price: 30_000, canAfford: true
+		});
+		const interaction = await openCity(overrides);
+		await click(interaction, ReportCityMenuIds.ROYAL_BLACKSMITH_MENU);
+		const text = renderedText(lastMessage(interaction));
+		expect(text).toContain("Faire sertir les cristaux de Brann");
+		expect(text).toContain("Puis il aperçoit les cristaux de Brann");
+		expect(text).not.toContain("Son art n'est réservé");
+		await click(interaction, RoyalBlacksmithMenuIds.VEIL_SETTING);
+		expect(sentReactionTypes(new ReactionCollectorCity(cityData(overrides)))).toEqual([ReactionCollectorRoyalBlacksmithVeilSettingReaction.name]);
+	});
+
+	it("is disabled without enough money, and hidden out of this step of the quest", async () => {
+		const poor = await openCity(royalCastle({
+			price: 30_000, canAfford: false
+		}));
+		await click(poor, ReportCityMenuIds.ROYAL_BLACKSMITH_MENU);
+		expect(componentsOf(lastMessage(poor)).find(button => button.custom_id === RoyalBlacksmithMenuIds.VEIL_SETTING)?.disabled).toBe(true);
+
+		const other = await openCity(royalCastle());
+		await click(other, ReportCityMenuIds.ROYAL_BLACKSMITH_MENU);
+		expect(customIds(other)).not.toContain(RoyalBlacksmithMenuIds.VEIL_SETTING);
 	});
 });

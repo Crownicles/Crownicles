@@ -65,7 +65,8 @@
     "description": "Lei è stato rilasciato dalla prigione da **{{freedByPlayer}}** !"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} Sei stato attaccato da **{{attackerPseudo}}**! Scopri il risultato di questo combattimento usando il comando `/historyfight`."
+    "description": "{emote:fightCommand.crossedSwords} Sei stato attaccato da **{{attackerPseudo}}**! Scopri il risultato di questo combattimento usando il comando `/historyfight`.",
+    "veilHint": "\nCon un Talismano del Velo, questa afflizione non avrebbe cambiato nulla nella tua difesa."
   },
   "gdprExport": {
     "title": "Esportazione RGPD completata",

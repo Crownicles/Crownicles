@@ -1054,6 +1054,24 @@
     "webShotAttack": {
       "name_one": "Attaque jet de toile",
       "name_other": "Attaques jets de toile"
+    },
+    "woundStrike": {
+      "customMessage": "profite de l'état de son adversaire et frappe de toutes ses forces.",
+      "name_one": "Coup dans la plaie",
+      "name_other": "Coups dans la plaie"
+    },
+    "rivalSlash": {
+      "name_one": "Entaille",
+      "name_other": "Entailles"
+    },
+    "lowBlow": {
+      "name_one": "Coup déloyal",
+      "name_other": "Coups déloyaux"
+    },
+    "overconfidence": {
+      "customMessage": "se croit déjà vainqueur : il baisse sa garde et frappe moins fort. Son adversaire en profite pour se ressaisir.",
+      "name_one": "Excès de confiance",
+      "name_other": "Excès de confiance"
     }
   },
   "leagues": {
@@ -1743,6 +1761,10 @@
       "name": "Chevalier sans Blason",
       "description": "Un chevalier en armure noire, au bouclier sans blason, qui galope sur toutes les routes de la Contrée. Il se bat avec la précision d'un maître d'armes, encaisse sans broncher derrière son bouclier et ne croise le fer qu'avec ceux qu'il estime."
     },
+    "sorren": {
+      "name": "Sorren",
+      "description": "Un duelliste froid et rapide, qui a pris à Brann son titre de champion de l'arène. Il observe longtemps son adversaire et frappe là où il est déjà blessé."
+    },
     "corruptGuard": {
       "name": "Garde corrompu",
       "description": "Un garde qui se sert de l'uniforme de la cité pour racketter les passants. Bien armé et protégé par son bouclier, il frappe fort et compte sur sa position pour qu'on ne le dénonce jamais."
@@ -2366,7 +2388,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Talisman d'Ancrage**",
     "clone": "{emote:expedition.cloneTalisman} **Talisman de Clonage**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Cœur Sylvestre**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Cœur Sylvestre**",
+    "veil": "{emote:expedition.veilTalisman} **Talisman du Voile**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1ère",

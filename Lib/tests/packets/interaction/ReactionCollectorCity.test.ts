@@ -30,6 +30,7 @@ import {
 	ReactionCollectorInnRoomReaction,
 	ReactionCollectorRoyalBlacksmithMenuReaction,
 	ReactionCollectorRoyalBlacksmithUpgradeReaction,
+	ReactionCollectorRoyalBlacksmithVeilSettingReaction,
 	ReactionCollectorScrapDealerMenuReaction,
 	ReactionCollectorScrapDealerRecycleReaction,
 	ReactionCollectorUpgradeItemReaction
@@ -358,6 +359,20 @@ describe("ReactionCollectorCity", () => {
 			[ReactionCollectorRoyalBlacksmithUpgradeReaction, {
 				slot: 0, itemCategory: ItemCategory.ARMOR, buyMaterials: true
 			}]
+		]);
+	});
+
+	it("offers to set the crystals of the veil talisman after the menu of the royal blacksmith, when he can", () => {
+		expectReactions(cityData({
+			royalBlacksmith: {
+				upgradeableItems: [], veilSetting: {
+					price: 30_000, canAfford: true
+				}
+			} as Partial<NonNullable<CityData["royalBlacksmith"]>> as NonNullable<CityData["royalBlacksmith"]>
+		}), [
+			...EXIT_AND_REFUSE,
+			[ReactionCollectorRoyalBlacksmithMenuReaction],
+			[ReactionCollectorRoyalBlacksmithVeilSettingReaction]
 		]);
 	});
 

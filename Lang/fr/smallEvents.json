@@ -2066,6 +2066,9 @@
       "{emote:fightActions.petrificationAttack} La pétrification est une technique de contrôle de longue portée redoutable, car elle pétrifie la cible pendant un tour tout en doublant sa défense. Un adversaire immobilisé mais renforcé - il faut savoir en tirer parti intelligemment.",
       "{emote:fightActions.piercingAttack} L'attaque perçante, la spécialité des fins stratèges ! Grâce à leur sens de l'observation, cette technique de corps à corps ignore presque complètement la défense de l'adversaire. L'attaquant a une probabilité de réduire légèrement la défense de son adversaire. Chaque coup compte dans cette technique.",
       "{emote:fightActions.elementaryPiercingAttack} L'éclat élémentaire est une attaque précise qui peut légèrement affaiblir la défense adverse. L'élémentaire l'utilise sans bénéficier des futurs ajustements réservés aux classes de joueurs.",
+      "{emote:fightActions.woundStrike} Le coup dans la plaie est redoutable, et plus encore si vous saignez ou titubez déjà. Face à un duelliste qui le maîtrise, une blessure qui traîne coûte cher.",
+      "{emote:fightActions.lowBlow} Le coup déloyal vise les genoux ou les yeux. Il ne fait pas très mal, mais il peut vous étourdir au pire moment.",
+      "{emote:fightActions.rivalSlash} L'entaille ne fait pas grand mal, mais elle fait souvent saigner. Un bon duelliste s'en sert pour préparer son prochain coup.",
       "{emote:fightActions.poisonousAttack} L'attaque empoisonnée a été développée par les alchimistes les plus doués du royaume. J'ai pu apprendre dans les archives de la cour que son poison est tiré du venin de nombreux animaux, mais sa composition exacte reste un mystère. Après une confrontation directe avec l'adversaire, elle l'empoisonne avec une altération qui dure au moins trois tours et inflige des dégâts sur la durée. J'ai aussi pu remarquer que cette attaque est beaucoup plus efficace en début de combat !",
       "{emote:fightActions.spiderPoisonAttack} Le jet de poison de l'araignée est moins fiable que l'attaque empoisonnée des joueurs : il peut échouer et ses coups critiques restent modérés, mais il inflige toujours l'altération \"empoisonné\" lorsqu'il touche.",
       "{emote:fightActions.powerfulAttack} L'attaque puissante, risquée mais potentiellement dévastatrice ! Cette attaque physique réduit la vitesse de l'adversaire et peut faire plus de dégâts, au prix d'un étourdissement de l'attaquant. Avec beaucoup d'expérience vous apprendrez à réussir cette attaque plus souvent. Attention : après trois utilisations, les dégâts de l'attaque sont réduits. Il faut donc apprendre à l'utiliser au bon moment pour optimiser son efficacité.",
@@ -2904,6 +2907,62 @@
       "vous découvrez un cratère encore tiède au bord de la route entre **{{startMap}}** et **{{endMap}}**. En fouillant la terre noircie, vous ramassez :",
       "entre **{{startMap}}** et **{{endMap}}**, des arbres couchés vous mènent à un trou fumant. Au fond, parmi les pierres vitrifiées, vous trouvez :",
       "sur la route entre **{{startMap}}** et **{{endMap}}**, la boule de feu a creusé la terre. Vous descendez dans le cratère et en sortez les bras chargés :"
+    ]
+  },
+  "arenaVeteran": {
+    "intro": [
+      "Un homme aux cheveux gris est assis au bord de la route, une jambe raide tendue devant lui. À chaque bruit, il se retourne et porte la main à son épée. Il s'appelle Brann. Il vous raconte qu'il a été champion de l'arène pendant des années, jusqu'au jour où un rival nommé Sorren l'a défié. Il ne dit pas comment le combat s'est terminé, et repart en boitant.",
+      "Vous retrouvez Brann, qui marche en s'appuyant sur un bâton. Cette fois, il termine son histoire. Il relevait à peine d'une blessure grave quand Sorren l'a défié, et il a perdu son titre en quelques coups. Depuis, il veut fabriquer un voile qui cache les faiblesses de celui qui le porte. Il lui manque des matériaux, et quelqu'un pour affronter Sorren à sa place."
+    ],
+    "levelTooLow_zero": [
+      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il écarte votre arme, et vous vous retrouvez assis dans l'herbe. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez.",
+      "Brann tourne autour de vous en boitant, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez."
+    ],
+    "levelTooLow_one": [
+      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il écarte votre arme, et vous vous retrouvez assis dans l'herbe. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann tourne autour de vous en boitant, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main."
+    ],
+    "levelTooLow_other": [
+      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il écarte votre arme, et vous vous retrouvez assis dans l'herbe. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann tourne autour de vous en boitant, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main."
+    ],
+    "steps": {
+      "arenaFights": "Brann s'arrête au milieu du chemin et vous serre la main : il fabriquera le voile pour vous. Mais il ne le donnera qu'à quelqu'un qui fréquente l'arène. Il vous demande de lancer des **combats classés** avec {command:fight}. Peu lui importe que vous les gagniez, mais seuls les prochains comptent.",
+      "weakenedFights": "Brann a suivi vos combats et hoche la tête. Il tape du poing sur sa jambe raide : avant de porter le voile, vous devez savoir ce que c'est que de se battre diminué. Il vous demande de lancer des combats classés **pendant une affection**, blessé, malade ou fatigué.",
+      "veilWeave": "Brann écoute le récit de vos combats et se frotte la jambe : il a connu la même chose. Il sort de son sac un petit cadre de bois. Il pourra tisser le voile dès que vous lui apporterez ce qu'il faut.",
+      "islandBosses": "Assis dans l'herbe, Brann tisse le voile sous vos yeux. Avant d'aller plus loin, il veut savoir si vous tenez face à plus fort que vous. Il vous demande de vaincre des **boss des îles**, tous différents.",
+      "crystals": "Brann vous fait raconter chacun de vos combats sur les îles et sourit pour la première fois. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres et des larmes d'élémentaire pour tromper le regard d'un adversaire.",
+      "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend. Il garde le voile, mais il ne sait pas monter ces pierres. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}.",
+      "duel": "Vous retrouvez Brann au bord de la route : le voile est enfin prêt, avec ses cristaux. À côté de lui, un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren accepte le duel, à une condition : vous commencerez le combat avec une plaie ouverte, comme Brann le jour où il a perdu son titre."
+    },
+    "reminder": [
+      "Brann surgit de derrière une haie, l'épée à moitié tirée. Il vous reconnaît et la rengaine aussitôt, un peu gêné. Il marche un moment à vos côtés en boitant et vous demande où vous en êtes.",
+      "Vous trouvez Brann assis sur un tronc couché, en train de se masser la jambe. Il vous fait une place à côté de lui et écoute le récit de votre route. Vous n'avez pas encore fini, mais il ne vous presse pas : il attend ce voile depuis des années.",
+      "Quelqu'un boite devant vous sur le chemin. Vous le rattrapez sans mal : c'est Brann, qui sursaute, puis rit de lui-même. Avant de vous laisser repartir, il vous rappelle ce qu'il attend de vous."
+    ],
+    "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "duelFear": [
+      "Sur un pont de pierre, Brann vous fait signe d'approcher : Sorren, le rival qui lui a pris son titre, vous attend de l'autre côté pour un duel. Un oiseau s'envole, et vous plongez à plat ventre derrière le parapet. Brann vous aide à vous relever et époussette votre manteau. Il traverse ensuite le pont pour demander à Sorren de revenir un autre jour, quand vos mains ne trembleront plus.",
+      "Vous trouvez Brann assis près d'un feu, une marmite sur les braises. Il vous tend un bol de soupe, mais vous tremblez si fort que vous en renversez la moitié. Il ne se moque pas : lui aussi sursaute encore au moindre bruit. Il voulait vous proposer un duel contre Sorren, le rival qui lui a pris son titre, mais il attendra que la peur vous quitte.",
+      "Une branche craque dans votre dos, et vous grimpez au premier arbre venu. En bas, Brann lève la tête vers vous, une brindille cassée sous sa botte : il venait vous chercher pour affronter Sorren, le rival qui lui a pris son titre. Il s'assoit au pied du tronc en soupirant. Personne n'a jamais battu Sorren perché sur une branche, alors il attendra que votre peur soit passée."
+    ],
+    "duelExhausted": [
+      "Brann vous lance un bâton et vous propose d'échanger quelques coups avant d'affronter Sorren, le rival qui lui a pris son titre. Au troisième, le vôtre vous échappe des mains et finit dans le fossé. Il va le ramasser en boitant et secoue la tête. Il n'ira chercher son rival que lorsque vous aurez retrouvé au moins **{{energyPercent}} %** de votre énergie.",
+      "Brann vous rejoint au bord du chemin et commence à vous parler d'un duel contre Sorren, le rival qui lui a pris son titre. Vous fermez les yeux un instant pour mieux l'écouter. Quand vous les rouvrez, il a posé sa couverture sur vos épaules et range ses affaires sans faire de bruit. Le duel attendra que vous ayez au moins **{{energyPercent}} %** de votre énergie.",
+      "Brann vous conduit jusqu'à Sorren, le rival qui lui a pris son titre, pour un duel. Malgré sa jambe raide, il vous distance dès la première côte et doit revenir sur ses pas. Il vous trouve adossé à un rocher, à bout de souffle, et vous fait faire demi-tour. Vous reprendrez cette route avec au moins **{{energyPercent}} %** de votre énergie."
+    ],
+    "duel": {
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, niveau **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Il vous reste **{{energy, number}} / {{energyMax, number}}** d'énergie.\n\nVoulez-vous l'affronter maintenant ?",
+      "refused": "Vous secouez la tête : ce ne sera pas pour cette fois. Sorren ramasse son manteau et s'en va en sifflotant. Brann vous accompagne jusqu'au prochain virage sans vous faire de reproche. Il le fera revenir quand vous serez prêt.",
+      "won": "Sorren lâche son arme et recule. Il regarde Brann, puis s'en va sans un mot. Brann vous confie le voile : lui n'a plus besoin de se retourner à chaque bruit.\n\nVous recevez le $t(models:talisman.veil) ! Quand un joueur vous attaque, l'affection que vous rapportez de l'aventure ne compte plus. Le talisman ne vous protège pas des altérations reçues pendant le combat.",
+      "lost": "Vous posez un genou à terre, et Sorren range déjà son arme. Il s'éloigne sans se retourner. Brann s'assoit à côté de vous, la jambe tendue : il connaît bien cette défaite. Il replie le voile, vous aide à vous relever et vous promet une revanche quand vous aurez repris des forces."
+    },
+    "advice": [
+      "Brann partage son repas avec vous et regarde le voile que vous portez. Il vous rappelle qu'un bon lit soigne la plupart des affections, même les blessures les plus graves.",
+      "Vous croisez Brann, qui fait sécher des herbes sur son sac. La tisane médicinale soigne les malades, et le baume cicatrisant les blessés : il vous conseille d'en garder toujours un peu sur vous.",
+      "Brann vous rejoint et marche un moment avec vous. Le voile cache votre affection quand on vous attaque, mais pas quand vous attaquez : il vous déconseille de lancer un combat avant d'être soigné.",
+      "Brann vous propose un bol de soupe. Rien de mieux qu'un plat chaud contre la faim et le froid, assure-t-il avant de vous resservir.",
+      "Vous trouvez Brann assis sur une pierre, le regard sur la route et non plus derrière lui. Dans chaque ville, un médecin soigne tout d'un coup, mais il fait payer cher : Brann n'y va que lorsqu'il n'a pas le choix."
     ]
   }
 }

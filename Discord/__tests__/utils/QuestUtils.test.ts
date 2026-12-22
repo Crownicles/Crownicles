@@ -14,6 +14,8 @@ import {
 	PlantConstants, PlantId
 } from "../../../Lib/src/constants/PlantConstants";
 import { ExpeditionConstants } from "../../../Lib/src/constants/ExpeditionConstants";
+import { VeilTalismanConstants } from "../../../Lib/src/constants/VeilTalismanConstants";
+import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 
 const STEP_QUEST_IDS = Object.keys(QuestConstants.STEPS) as StepQuestId[];
 
@@ -53,6 +55,33 @@ describe("Quest step hints (fr)", () => {
 		expect(hints.filter(hint => hint.includes(nightHours))).not.toHaveLength(0);
 		expect(hints.filter(hint => hint.includes(nightHours))
 			.every(hint => hint.includes(`${PlantConstants.NIGHT_THRESHOLDS.MORNING} h`))).toBe(true);
+	});
+
+	it("gives the level Brann asks and the price of the royal blacksmith", () => {
+		expect(getHint(QUEST_IDS.VEIL_TALISMAN, "arenaFights")).toContain(`Niveau ${VeilTalismanConstants.MIN_LEVEL} minimum`);
+		expect(getHint(QUEST_IDS.VEIL_TALISMAN, "royalSetting")).toContain(new Intl.NumberFormat(LANGUAGE.FRENCH).format(VeilTalismanConstants.SETTING_PRICE));
+	});
+
+	it("shows how far the player is in the current step, when it is counted", () => {
+		const quest = {
+			questId: QUEST_IDS.VEIL_TALISMAN, stepsDone: 1
+		};
+		const uncounted = QuestUtils.formatOngoingQuest(quest, LANGUAGE.FRENCH);
+		const counted = QuestUtils.formatOngoingQuest({
+			...quest, currentStepObjectives: [
+				{
+					done: 9, required: 15
+				},
+				{
+					materialId: 75, done: 2, required: 4
+				}
+			]
+		}, LANGUAGE.FRENCH);
+		expect(counted.startsWith(`${uncounted}\n`)).toBe(true);
+		expect(counted.split("\n").slice(-2)).toEqual([
+			"• Avancement : **9/15**",
+			`• ${CrowniclesIcons.materials[75]} Maille de soie : **2/4**`
+		]);
 	});
 
 	it("gives the price of the paid seeds", () => {

@@ -199,6 +199,7 @@ export const CrowniclesIcons: {
 		love: string;
 		talisman: string;
 		cloneTalisman: string;
+		veilTalisman: string;
 		recall: string;
 		speed: string;
 		slow: string;
@@ -1793,6 +1794,7 @@ export const CrowniclesIcons: {
 		farmer: "🧑‍🌾",
 		gardener: "🌱",
 		outcomeTimeGain: "⏩",
+		arenaVeteran: "🏟️",
 		crater: "🕳️"
 	},
 	pets: {
@@ -2220,6 +2222,7 @@ export const CrowniclesIcons: {
 		mercenary: "🤺",
 		corruptGuard: "💂",
 		blackKnight: "🛡️",
+		sorren: "⚔️",
 		spider: "🕷️",
 		slimyMutant: "🦠",
 		skeleton: "💀",
@@ -2850,6 +2853,10 @@ export const CrowniclesIcons: {
 		celestialLightning: "⚡",
 		earthquake: "🌎",
 		energeticAttack: "⚡",
+		woundStrike: "🔪",
+		rivalSlash: "🗡️",
+		lowBlow: "👊",
+		overconfidence: "😏",
 		elementaryPiercingAttack: "🔮",
 		eruptionAttack: "🌋",
 		familyMealAttack: "🍽️",
@@ -3238,6 +3245,7 @@ export const CrowniclesIcons: {
 		love: "💕",
 		talisman: "🔮",
 		cloneTalisman: "🧬",
+		veilTalisman: "💠",
 		recall: "🏠",
 		speed: "🚀",
 		slow: "🐌",

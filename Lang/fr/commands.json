@@ -664,7 +664,8 @@
     "talismans": {
       "anchorTalisman": "$t(models:talisman.anchor) - Permet d'envoyer votre familier en expédition",
       "cloneTalisman": "$t(models:talisman.clone) - Votre familier vous assiste en défense et dans les petits événements même en expédition",
-      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permet de récolter votre jardin à distance via {command:garden}"
+      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permet de récolter votre jardin à distance via {command:garden}",
+      "veilTalisman": "$t(models:talisman.veil) - Votre affection ne compte plus quand un joueur vous attaque"
     },
     "talismanNotOwned": "{emote:inventory.empty} **Aucun artefact**",
     "randomItemTitle": "{{pseudo}}, vous avez trouvé quelque chose !",
@@ -1195,11 +1196,16 @@
         "enterButton": "Approcher le forgeron royal",
         "title": "{{pseudo}}, face au forgeron royal",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Le forgeron royal vous toise à peine, jauge votre allure de niveau {{playerLevel}} et retourne à son ouvrage. Son art n'est réservé qu'aux aventuriers ayant atteint le **niveau 100** : revenez quand vous serez digne de sa forge.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} Le forgeron royal jette un œil à vos équipements : il n'a rien à y faire pour l'instant. Puis il aperçoit les cristaux de Brann dans votre main, et vous fait signe d'approcher.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Le forgeron royal soupèse vos équipements, hausse un sourcil et les repose. Tant que vous ne lui apporterez pas une pièce déjà au **niveau 4**, il n'a rien à faire pour vous : revenez après avoir poussé un équipement à son maximum classique.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Le forgeron royal observe votre arsenal et hoche la tête avec respect. Chacune de vos pièces est déjà au **niveau 5** : il n'a plus rien à vous offrir, si ce n'est ses félicitations.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} Le forgeron royal vous reconnaît comme l'un des siens et déroule ses outils sertis d'or. Il accepte de porter vos équipements de niveau 4 jusqu'au **niveau 5**, en échange d'or, de matériaux **et** de gemmes.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Voir les équipements éligibles",
         "upgradeDescription": "Le forgeron royal détaillera pour vous le coût, les matériaux et les gemmes nécessaires pour chacune de vos pièces de niveau 4.",
+        "veilSettingLabel": "Faire sertir les cristaux de Brann",
+        "veilSettingDescription": "Le forgeron royal reconnaît le travail de Brann. Il accepte de monter les cristaux pour **{{price, number}}** {emote:unitValues.money}. Vous avez **{{money, number}}** {emote:unitValues.money}.",
+        "veilSettingButton": "Faire sertir",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Le forgeron royal monte les cristaux un par un sur une chaîne d'argent et vous la donne. Vous payez **{{price, number}}** {emote:unitValues.money}. Il ne vous reste plus qu'à la rapporter à Brann.",
         "upgradeTitle": "{{pseudo}}, atelier du forgeron royal",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Le forgeron royal vous invite à désigner l'équipement à porter au niveau 5.\n\n{emote:unitValues.money} Vous avez **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "niv. {{currentLevel}} -> niv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -1222,7 +1228,7 @@
         "serviceDescription": "Consulter les records des combats contre les boss des îles.",
         "visit": "Consulter les archives",
         "title": "{{pseudo}}, archives des îles",
-        "introduction": "{emote:city.services.bossArchivist} De hauts rayonnages renferment les comptes rendus des combats menés contre les souverains des îles. L'archiviste peut retrouver vos plus grands exploits ou comparer les champions de chaque classe du dernier palier.",
+        "introduction": "{emote:city.services.bossArchivist} De hauts rayonnages renferment les comptes rendus des combats menés contre les boss des îles. L'archiviste peut retrouver vos plus grands exploits ou comparer les champions de chaque classe du dernier palier.",
         "examine": "Consulter",
         "backToBosses": "Retour aux créatures",
         "personal": {
@@ -1660,8 +1666,8 @@
     "useTokensConfirmDescription_one": "Voulez-vous dépenser **{{count}} jeton** {emote:unitValues.token} pour avancer jusqu'à la prochaine étape de l'aventure ?\n\nVous avez actuellement **{{playerTokens, number}} jetons** {emote:unitValues.token}.",
     "useTokensConfirmDescription_other": "Voulez-vous dépenser **{{count}} jetons** {emote:unitValues.token} pour avancer jusqu'à la prochaine étape de l'aventure ?\n\nVous avez actuellement **{{playerTokens, number}} jetons** {emote:unitValues.token}.",
     "tokensUsedSuccessTitle": "{{pseudo}}, jetons utilisés !",
-    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Vous avez dépensé **{{count}} jeton** pour avancer dans votre voyage.\n\n{{nextStep}}",
-    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Vous avez dépensé **{{count}} jetons** pour avancer dans votre voyage.\n\n{{nextStep}}",
+    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Vous avez dépensé **{{count}} jeton** pour avancer dans votre voyage.",
+    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Vous avez dépensé **{{count}} jetons** pour avancer dans votre voyage.",
     "tokensNextStepArrived": "{emote:messages.info} Vous êtes arrivé à destination ! Utilisez {command:report} pour voir ce qui vous attend.",
     "tokensNextStepSmallEvent": "{emote:messages.info} Un événement vous attend sur la route. Utilisez {command:report} pour le découvrir.",
     "tokensUsedRefusedTitle": "{{pseudo}}, annulation",
@@ -2539,6 +2545,10 @@
       "progression_one": "{{progressionBar}} {{count}} étape accomplie sur {{max}}",
       "progression_other": "{{progressionBar}} {{count}} étapes accomplies sur {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Étape {{stepNumber}}** : {{label}}\n{{hint}}",
+      "objectives": {
+        "count": "• Avancement : **{{done}}/{{required}}**",
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}) : **{{done}}/{{required}}**"
+      },
       "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "Vous n'avez aucune quête en cours. De nouvelles quêtes se découvrent au fil de vos aventures dans le royaume.",
@@ -2701,6 +2711,45 @@
               "label": "Boss finaux des îles",
               "icon": "{emote:other.island}",
               "hint": "• Vaincre les boss finaux des îles : chacun vous enseigne une recette, une seule fois"
+            }
+          }
+        },
+        "veilTalisman": {
+          "name": "Le voile de Brann",
+          "icon": "{emote:expedition.veilTalisman}",
+          "description": "Un ancien champion de l'arène cherche à fabriquer un voile qui cache les faiblesses de celui qui le porte. Il a besoin d'aide pour le finir, et pour régler un vieux compte.",
+          "steps": {
+            "meetBrann": {
+              "label": "Rencontrer Brann",
+              "hint": "*Un ancien champion de l'arène parcourt les routes du continent en boitant, et se retourne au moindre bruit.*"
+            },
+            "arenaFights": {
+              "label": "Lancer des combats classés",
+              "hint": "• Niveau {{level}} minimum : Brann vous confie alors cette tâche quand vous le croisez\n• Lancer des combats avec {command:fight}, gardes royaux compris, puis retrouver Brann"
+            },
+            "weakenedFights": {
+              "label": "Lancer des combats classés pendant une affection",
+              "hint": "• Toutes les affections comptent, tant qu'elles vous laissent combattre\n• Retrouver ensuite Brann sur les routes du continent"
+            },
+            "veilWeave": {
+              "label": "Réunir de quoi tisser le voile",
+              "hint": "• $t(models:materials.75) : $t(models:monsters.spider.name), $t(models:monsters.mermaid.name), $t(models:monsters.yukiOnna.name) (sur les îles)\n• Retrouver ensuite Brann, qui prend les matériaux"
+            },
+            "islandBosses": {
+              "label": "Vaincre des boss des îles différents",
+              "hint": "• Chaque boss ne compte qu'une fois\n• Retrouver ensuite Brann sur les routes du continent"
+            },
+            "crystals": {
+              "label": "Réunir les cristaux du voile",
+              "hint": "• $t(models:materials.5), $t(models:materials.33) : $t(models:monsters.shinyElementary.name), $t(models:monsters.waterSpirit.name) (sur les îles)\n• Retrouver ensuite Brann, qui prend les matériaux"
+            },
+            "royalSetting": {
+              "label": "Faire sertir les cristaux",
+              "hint": "• Voir le forgeron royal, au château\n• Prix : **{{price, number}}** {emote:unitValues.money}"
+            },
+            "duel": {
+              "label": "Vaincre Sorren",
+              "hint": "*Brann vous attend sur les routes du continent avec son vieux rival.*\n• Avoir au moins {{energyPercent}} % de son énergie"
             }
           }
         },

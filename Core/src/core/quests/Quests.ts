@@ -3,7 +3,7 @@ import {
 	CollectionQuestId, QUEST_IDS, QUEST_UPDATE_KINDS, QuestConstants, QuestId, QuestStepId, QuestUpdateKind, StepQuestId
 } from "../../../../Lib/src/constants/QuestConstants";
 import {
-	CollectionQuestProgress, QuestProgress
+	CollectionQuestProgress, QuestProgress, QuestStepObjective
 } from "../../../../Lib/src/types/QuestProgress";
 import { PlayerTalismansManager } from "../database/game/models/PlayerTalismans";
 import { LogsReadRequests } from "../database/logs/LogsReadRequests";
@@ -24,6 +24,7 @@ import {
 	SKY_EVENT_TYPES, SkyEventType
 } from "../../../../Lib/src/constants/SkyConstants";
 import { SPECIAL_ITEMS } from "../../../../Lib/src/types/SpecialItem";
+import { getVeilStepObjectives } from "./VeilTalismanQuest";
 
 type QuestStepCheck = () => boolean | Promise<boolean>;
 
@@ -152,11 +153,28 @@ async function computeSkyNotebookProgress(player: Player, knownStep?: KnownStep)
 	return await countStepsDoneInOrder(QUEST_IDS.SKY_NOTEBOOK, withKnownStep(step => checks[step](), knownStep));
 }
 
+/**
+ * The progress of the veil talisman quest is kept with the talismans, since Brann entrusts its steps one at a time
+ */
+async function computeVeilTalismanProgress(player: Player, knownStep?: KnownStep): Promise<number> {
+	const { veilQuestStep } = await PlayerTalismansManager.getOfPlayer(player.id);
+	const steps = getQuestSteps(QUEST_IDS.VEIL_TALISMAN);
+	return await countStepsDoneInOrder(QUEST_IDS.VEIL_TALISMAN, withKnownStep(step => steps.indexOf(step) < veilQuestStep, knownStep));
+}
+
 const STEP_QUEST_PROGRESS_COMPUTERS: Record<StepQuestId, StepQuestProgressComputer> = {
 	[QUEST_IDS.EXPEDITION_TALISMANS]: computeExpeditionTalismansProgress,
 	[QUEST_IDS.SEEDS]: computeSeedsProgress,
 	[QUEST_IDS.SEALED_LETTER]: computeSealedLetterProgress,
+	[QUEST_IDS.VEIL_TALISMAN]: computeVeilTalismanProgress,
 	[QUEST_IDS.SKY_NOTEBOOK]: computeSkyNotebookProgress
+};
+
+/**
+ * Quests telling how far the player is in their current step
+ */
+const CURRENT_STEP_OBJECTIVES_READERS: Partial<Record<StepQuestId, (player: Player) => Promise<QuestStepObjective[] | undefined>>> = {
+	[QUEST_IDS.VEIL_TALISMAN]: async player => await getVeilStepObjectives(player, await PlayerTalismansManager.getOfPlayer(player.id))
 };
 
 const COLLECTION_QUEST_PROGRESS_COMPUTERS: Record<CollectionQuestId, CollectionQuestProgressComputer> = {
@@ -167,9 +185,11 @@ async function computeQuestProgress(player: Player, questId: QuestId): Promise<Q
 	if (QuestProgressUtils.isCollectionQuestId(questId)) {
 		return await COLLECTION_QUEST_PROGRESS_COMPUTERS[questId](player);
 	}
+	const currentStepObjectives = await CURRENT_STEP_OBJECTIVES_READERS[questId]?.(player);
 	return {
 		questId,
-		stepsDone: await STEP_QUEST_PROGRESS_COMPUTERS[questId](player)
+		stepsDone: await STEP_QUEST_PROGRESS_COMPUTERS[questId](player),
+		...currentStepObjectives ? { currentStepObjectives } : {}
 	};
 }
 

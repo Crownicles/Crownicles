@@ -170,6 +170,29 @@ describe("collector click acknowledgement (#5059)", () => {
 		expect(reactPacket).toMatchObject({ reactionIndex: 1 });
 	});
 
+	it("processes only the first click, so a slower one cannot restore the question over the answer (#5226)", async () => {
+		const calls: string[] = [];
+		const collect = await openConfirmation(calls);
+		let acknowledgeSecondClick = (): void => {};
+		const secondClick = buttonClick("accept", () => new Promise<void>(resolve => {
+			acknowledgeSecondClick = resolve;
+		}));
+		Object.assign(secondClick, {
+			deferUpdate: vi.fn().mockResolvedValue(undefined)
+		});
+
+		const first = collect(buttonClick("accept", () => Promise.resolve()));
+		const second = collect(secondClick);
+		await first;
+		acknowledgeSecondClick();
+		await second;
+
+		expect(calls).toEqual(["edit"]);
+		expect(PacketUtils.sendPacketToBackend).toHaveBeenCalledOnce();
+		expect(secondClick.deferUpdate).toHaveBeenCalledOnce();
+		expect(secondClick.deferReply).not.toHaveBeenCalled();
+	});
+
 	it("answers Core's response through the command interaction when the click expired", async () => {
 		const click = buttonClick("accept", () => Promise.reject(unknownInteractionError()));
 

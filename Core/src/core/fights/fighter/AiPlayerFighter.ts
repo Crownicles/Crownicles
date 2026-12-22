@@ -18,6 +18,8 @@ import { FightConstants } from "../../../../../Lib/src/constants/FightConstants"
 import { PetConstants } from "../../../../../Lib/src/constants/PetConstants";
 import { PetUtils } from "../../utils/PetUtils";
 import { ItemConstants } from "../../../../../Lib/src/constants/ItemConstants";
+import { getFightAffection } from "../../alterations/AffectionFight";
+import { PlayerTalismansManager } from "../../database/game/models/PlayerTalismans";
 
 type AiPlayerFighterOptions = {
 	allowPotionConsumption?: boolean;
@@ -97,6 +99,16 @@ export class AiPlayerFighter extends PlayerBaseFighter {
 	}
 
 	/**
+	 * Whether the veil talisman hides the affection of the attacked player, which then does nothing in the fight.
+	 * The talismans are only read for a defender whose affection counts: the king guards have neither
+	 */
+	private async isAffectionVeiled(): Promise<boolean> {
+		return this.fightRole === FightConstants.FIGHT_ROLES.DEFENDER
+			&& getFightAffection(this.player, this.fightRole) !== null
+			&& (await PlayerTalismansManager.getOfPlayer(this.player.id)).hasVeilTalisman;
+	}
+
+	/**
 	 * The fighter loads its various stats
 	 * @param isPvE True if the fight is against a monster (PVE), false against another player (PVP)
 	 */
@@ -105,7 +117,7 @@ export class AiPlayerFighter extends PlayerBaseFighter {
 		this.stats.maxEnergy = this.player.getMaxCumulativeEnergy(playerActiveObjects, this.level);
 		this.stats.energy = this.stats.maxEnergy;
 		this.loadCombatStats(playerActiveObjects, isPvE, !this.withoutConsequences);
-		if (!this.withoutConsequences) {
+		if (!this.withoutConsequences && !await this.isAffectionVeiled()) {
 			this.loadAffection(playerActiveObjects);
 		}
 		this.glory = this.player.getGloryPoints();

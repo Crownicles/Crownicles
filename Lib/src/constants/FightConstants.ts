@@ -180,7 +180,10 @@ export abstract class FightConstants {
 				AQUEOUS_EVASION: "aqueousEvasion",
 				TENTACLE_SHIELD: "tentacleShield",
 				TITAN_FIRE_ATTACK: "titanFireAttack",
-				ABYSSAL_AURA: "abyssalAura"
+				ABYSSAL_AURA: "abyssalAura",
+				RIVAL_SLASH: "rivalSlash",
+				LOW_BLOW: "lowBlow",
+				WOUND_STRIKE: "woundStrike"
 			},
 			PET: {
 				BITE: "bite",

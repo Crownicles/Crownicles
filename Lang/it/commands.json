@@ -663,7 +663,8 @@
     "talismans": {
       "anchorTalisman": "$t(models:talisman.anchor) - Consente di inviare il proprio animale domestico in spedizione",
       "cloneTalisman": "$t(models:talisman.clone) - Il vostro animale domestico vi aiuterà a difendervi e a gestire i piccoli incidenti, anche durante le spedizioni.",
-      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permette di raccogliere il giardino a distanza tramite {comando:giardino}."
+      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permette di raccogliere il giardino a distanza tramite {comando:giardino}.",
+      "veilTalisman": "$t(models:talisman.veil) - La vostra afflizione non conta più quando un giocatore vi attacca"
     },
     "talismanNotOwned": "{emote:inventory.empty} **Non ci sono manufatti",
     "randomItemTitle": "{{pseudo}}, avete trovato qualcosa !",
@@ -1204,11 +1205,16 @@
         "enterButton": "Avvicinarsi al fabbro reale",
         "title": "{{pseudo}}di fronte al fabbro reale",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Il fabbro reale ti lancia appena un'occhiata, valuta il tuo aspetto da livello {{playerLevel}} e torna al suo lavoro. La sua arte è riservata solo agli avventurieri che hanno raggiunto il **livello 100**: tornate quando sarete degni della sua fucina.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} Il fabbro reale dà un'occhiata al vostro equipaggiamento: per ora non ha nulla da farci. Poi nota i cristalli di Brann nella vostra mano e vi fa cenno di avvicinarvi.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Il fabbro reale esamina attentamente il vostro equipaggiamento, inarca un sopracciglio e lo ripone. Finché non gli porterete un oggetto già al **livello 4**, non potrà fare nulla per voi: tornate dopo aver potenziato un oggetto al suo massimo livello standard.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Il fabbro reale osserva il tuo arsenale e annuisce con rispetto. Ciascuno dei tuoi oggetti è già al **livello 5**: non ha più nulla da offrirti, se non le sue congratulazioni.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} Il fabbro reale ti riconosce come uno dei suoi e tira fuori i suoi attrezzi con infilzature d'oro. Accetta di potenziare il tuo equipaggiamento di livello 4 fino al **livello 5**, in cambio di oro, materiali **e** gemme.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Vedere le attrezzature ammissibili",
         "upgradeDescription": "Il fabbro reale indicherà nel dettaglio il costo, i materiali e le gemme necessarie per ciascuno dei pezzi di livello 4.",
+        "veilSettingLabel": "Far incastonare i cristalli di Brann",
+        "veilSettingDescription": "Il fabbro reale riconosce il lavoro di Brann. Accetta di montare i cristalli per **{{price, number}}** {emote:unitValues.money}. Avete **{{money, number}}** {emote:unitValues.money}.",
+        "veilSettingButton": "Incastonare",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Il fabbro reale monta i cristalli uno a uno su una catena d'argento e ve la dà. Pagate **{{price, number}}** {emote:unitValues.money}. Non vi resta che riportarla a Brann.",
         "upgradeTitle": "{{pseudo}}l'officina del fabbro reale",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Il fabbro reale ti invita a designare l'equipaggiamento da indossare al livello 5.\n\n{emote:unitValues.money} Hai **{{money, number}}** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "liv. {{currentLevel}} -> liv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -1231,7 +1237,7 @@
         "serviceDescription": "Consultare i record contro i boss delle isole.",
         "visit": "Consulta l'archivio",
         "title": "{{pseudo}}, archivi delle isole",
-        "introduction": "{emote:city.services.bossArchivist} Sugli scaffali più alti sono conservati i resoconti delle battaglie combattute contro i sovrani delle isole. L'archivista può rintracciare le tue imprese più grandi o mettere a confronto i campioni di ogni classe dell'ultimo livello.",
+        "introduction": "{emote:city.services.bossArchivist} Sugli scaffali più alti sono conservati i resoconti delle battaglie combattute contro i boss delle isole. L'archivista può rintracciare le tue imprese più grandi o mettere a confronto i campioni di ogni classe dell'ultimo livello.",
         "examine": "Consultare",
         "backToBosses": "Torna alle creature",
         "personal": {
@@ -1654,8 +1660,8 @@
     "useTokensConfirmDescription_one": "Vuoi spendere **{{count}} gettoni** {emote:unitValues.token} per passare alla fase successiva dell'avventura?\n\nAttualmente hai **{{playerTokens, number}} gettoni** {emote:unitValues.token}.",
     "useTokensConfirmDescription_other": "Vuoi spendere **{{count}} gettoni** {emote:unitValues.token} per passare alla fase successiva dell'avventura?\n\nAttualmente hai **{{playerTokens, number}} gettoni** {emote:unitValues.token}.",
     "tokensUsedSuccessTitle": "{{pseudo}}gettoni usati!",
-    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Hai speso **{{count}} gettone** per avanzare nel tuo viaggio.\n\n{{nextStep}}",
-    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Hai speso **{{count}} gettoni** per avanzare nel tuo viaggio.\n\n{{nextStep}}",
+    "tokensUsedSuccessDescription_one": "{emote:unitValues.token} Hai speso **{{count}} gettone** per avanzare nel tuo viaggio.",
+    "tokensUsedSuccessDescription_other": "{emote:unitValues.token} Hai speso **{{count}} gettoni** per avanzare nel tuo viaggio.",
     "tokensNextStepArrived": "{emote:messages.info} Siete arrivati a destinazione! Utilizzate {command:report} per vedere cosa vi aspetta.",
     "tokensNextStepSmallEvent": "{emote:messages.info} Un evento vi aspetta in viaggio. Utilizzate {command:report} per scoprirlo.",
     "tokensUsedRefusedTitle": "{{pseudo}}, annullamento",
@@ -2486,6 +2492,10 @@
       "progression_one": "{{progressionBar}} {{count}} tappa completata su {{max}}",
       "progression_other": "{{progressionBar}} {{count}} tappe completate su {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Fase {{stepNumber}}** : {{label}}\n{{hint}}",
+      "objectives": {
+        "count": "• Progresso: **{{done}}/{{required}}**",
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"
+      },
       "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "Non hai nessuna missione in corso. Man mano che avanzi nelle tue avventure nel regno, scoprirai nuove missioni.",
@@ -2617,6 +2627,45 @@
               "label": "Boss finali delle isole",
               "icon": "{emote:other.island}",
               "hint": "• Sconfiggere i boss finali delle isole: ognuno vi insegna una ricetta, una sola volta"
+            }
+          }
+        },
+        "veilTalisman": {
+          "name": "Il velo di Brann",
+          "icon": "{emote:expedition.veilTalisman}",
+          "description": "Un ex campione dell'arena vuole fabbricare un velo che nasconda le debolezze di chi lo porta. Ha bisogno di aiuto per finirlo, e per regolare un vecchio conto.",
+          "steps": {
+            "meetBrann": {
+              "label": "Incontrare Brann",
+              "hint": "*Un ex campione dell'arena percorre zoppicando le strade del continente e si volta al minimo rumore.*"
+            },
+            "arenaFights": {
+              "label": "Iniziare dei combattimenti classificati",
+              "hint": "• Livello {{level}} minimo: Brann vi affida allora questo compito quando lo incrociate\n• Iniziare dei combattimenti con {command:fight}, guardie reali comprese, poi ritrovare Brann"
+            },
+            "weakenedFights": {
+              "label": "Iniziare dei combattimenti classificati durante un'afflizione",
+              "hint": "• Tutte le afflizioni contano, finché vi lasciano combattere\n• Ritrovare poi Brann sulle strade del continente"
+            },
+            "veilWeave": {
+              "label": "Raccogliere il necessario per tessere il velo",
+              "hint": "• $t(models:materials.75): $t(models:monsters.spider.name), $t(models:monsters.mermaid.name), $t(models:monsters.yukiOnna.name) (sulle isole)\n• Ritrovare poi Brann, che prende i materiali"
+            },
+            "islandBosses": {
+              "label": "Sconfiggere diversi boss delle isole",
+              "hint": "• Ogni boss conta una sola volta\n• Ritrovare poi Brann sulle strade del continente"
+            },
+            "crystals": {
+              "label": "Raccogliere i cristalli del velo",
+              "hint": "• $t(models:materials.5), $t(models:materials.33): $t(models:monsters.shinyElementary.name), $t(models:monsters.waterSpirit.name) (sulle isole)\n• Ritrovare poi Brann, che prende i materiali"
+            },
+            "royalSetting": {
+              "label": "Far incastonare i cristalli",
+              "hint": "• Vedere il fabbro reale, al castello\n• Prezzo: **{{price, number}}** {emote:unitValues.money}"
+            },
+            "duel": {
+              "label": "Sconfiggere Sorren",
+              "hint": "*Brann vi aspetta sulle strade del continente con il suo vecchio rivale.*\n• Avere almeno il {{energyPercent}}% della propria energia"
             }
           }
         },

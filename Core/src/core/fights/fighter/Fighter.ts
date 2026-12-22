@@ -1,3 +1,4 @@
+import { isWeakeningAlteration } from "../actions/WeakeningAlterations";
 import { FighterStatus } from "../FighterStatus";
 import { FightView } from "../FightView";
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
@@ -106,6 +107,8 @@ export abstract class Fighter {
 	 * Whether the current alteration is the starting state of the affection: an alteration inflicted by the opponent replaces it
 	 */
 	private alterationFromAffection = false;
+
+	private overconfident = false;
 
 	protected constructor(level: number, availableFightActions: FightAction[]) {
 		this.stats = {
@@ -560,6 +563,40 @@ export abstract class Fighter {
 			}
 		});
 		return playerFightActionsHistory;
+	}
+
+	/**
+	 * Whether the fighter thinks it has already won, and does not aim at the weaknesses of its opponent anymore
+	 */
+	isOverconfident(): boolean {
+		return this.overconfident;
+	}
+
+	/**
+	 * Make the fighter think it has already won, for the rest of the fight
+	 */
+	becomeOverconfident(): void {
+		this.overconfident = true;
+	}
+
+	/**
+	 * End the alteration weakening the fighter, with its effects. The ones the fighter gave itself to fight better stay
+	 */
+	recoverFromWeakness(): void {
+		if (this.alteration && isWeakeningAlteration(this.alteration)) {
+			this.removeAttackModifiers(this.alteration);
+			this.removeDefenseModifiers(this.alteration);
+			this.removeSpeedModifiers(this.alteration);
+			this.removeAlteration();
+		}
+	}
+
+	/**
+	 * Action the fighter plays at the start of the turn of its opponent, before the alteration of this one takes effect.
+	 * It is not one of its actions of the fight: it does not break a chain of two of them
+	 */
+	getReactionTo(_opponent: Fighter): FightAction | null {
+		return null;
 	}
 
 	/**
