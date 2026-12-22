@@ -148,7 +148,7 @@
         "2": {
           "forceLeaveCity": true,
           "effect": "occupied",
-          "health": 50,
+          "health": 12,
           "lostTime": 60
         },
         "3": {

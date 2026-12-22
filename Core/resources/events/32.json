@@ -7,8 +7,9 @@
           "karma": -3
         },
         "1": {
-          "effect": "lost",
-          "karma": -3
+          "effect": "occupied",
+          "karma": -3,
+          "lostTime": 180
         },
         "2": {
           "karma": -3
@@ -79,8 +80,9 @@
           "karma": 5
         },
         "3": {
-          "effect": "lost",
-          "karma": 2
+          "effect": "occupied",
+          "karma": 2,
+          "lostTime": 180
         },
         "4": {
           "requirements": {

@@ -32,7 +32,7 @@ const SKILL = join(REPO_ROOT, ".github", "skills", "write-event-texts");
  */
 function effectDurations() {
 	const source = readFileSync(join(REPO_ROOT, "Lib", "src", "types", "Effect.ts"), "utf8");
-	return Object.fromEntries([...source.matchAll(/new Effect\("(\w+)", "[^"]*", (\d+)\)/gu)].map(([, id, minutes]) => [id, Number(minutes)]));
+	return Object.fromEntries([...source.matchAll(/new Effect\("(\w+)", "[^"]*", (\d+)[,)]/gu)].map(([, id, minutes]) => [id, Number(minutes)]));
 }
 
 /**

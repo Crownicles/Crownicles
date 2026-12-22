@@ -296,7 +296,8 @@
           "avoidPreviousMap": true
         },
         "3": {
-          "effect": "lost"
+          "effect": "occupied",
+          "lostTime": 180
         },
         "4": {
           "randomItem": {}

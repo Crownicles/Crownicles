@@ -118,7 +118,8 @@
       "outcomes": {
         "0": {},
         "1": {
-          "effect": "lost"
+          "effect": "occupied",
+          "lostTime": 180
         },
         "2": {
           "health": 4,

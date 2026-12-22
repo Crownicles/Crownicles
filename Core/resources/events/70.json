@@ -69,7 +69,8 @@
               83
             ]
           },
-          "effect": "lost"
+          "effect": "occupied",
+          "lostTime": 210
         },
         "5": {
           "requirements": {

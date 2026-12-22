@@ -103,7 +103,10 @@
             ]
           },
           "effect": "drunk",
-          "karma": -1
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "11": {
           "randomItem": {},
@@ -119,7 +122,10 @@
               86
             ]
           },
-          "effect": "drunk"
+          "effect": "drunk",
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "1": {
           "requirements": {

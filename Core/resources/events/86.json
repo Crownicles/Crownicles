@@ -8,8 +8,9 @@
               "max": 96
             }
           },
-          "effect": "lost",
-          "randomItem": {}
+          "effect": "occupied",
+          "randomItem": {},
+          "lostTime": 180
         },
         "1": {
           "requirements": {

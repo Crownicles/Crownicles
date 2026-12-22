@@ -80,7 +80,7 @@
         "0": {},
         "1": {
           "effect": "feetHurt",
-          "health": -33
+          "health": -12
         },
         "2": {
           "requirements": {
@@ -116,6 +116,17 @@
           "health": 12,
           "effect": "occupied",
           "lostTime": 15
+        },
+        "6": {
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": 10,
+          "karma": 1
+        },
+        "7": {
+          "effect": "occupied",
+          "lostTime": 20,
+          "karma": 1
         }
       }
     },

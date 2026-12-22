@@ -311,7 +311,6 @@
     "searchVines": {
       "outcomes": {
         "0": {
-          "effect": "scared",
           "karma": -2
         },
         "1": {
@@ -331,7 +330,10 @@
           },
           "effect": "drunk",
           "health": 3,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "3": {
           "requirements": {

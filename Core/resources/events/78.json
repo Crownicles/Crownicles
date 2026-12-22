@@ -13,7 +13,8 @@
           ]
         },
         "2": {
-          "effect": "lost"
+          "effect": "occupied",
+          "lostTime": 180
         },
         "3": {
           "requirements": {
@@ -216,10 +217,11 @@
     "call": {
       "outcomes": {
         "0": {
-          "effect": "lost",
+          "effect": "occupied",
           "mapTypesDestination": [
             "ci"
-          ]
+          ],
+          "lostTime": 180
         },
         "1": {
           "requirements": {

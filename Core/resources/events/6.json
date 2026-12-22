@@ -112,7 +112,8 @@
               "max": 96
             }
           },
-          "effect": "lost"
+          "effect": "occupied",
+          "lostTime": 210
         },
         "4": {
           "requirements": {

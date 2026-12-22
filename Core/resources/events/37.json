@@ -79,10 +79,7 @@
             "speed": {
               "min": 500
             }
-          },
-          "mapTypesDestination": [
-            "ci"
-          ]
+          }
         },
         "7": {
           "requirements": {

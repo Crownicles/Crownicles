@@ -152,7 +152,12 @@
     "end": {
       "outcomes": {
         "0": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 95
+            }
+          }
         },
         "1": {
           "effect": "occupied",

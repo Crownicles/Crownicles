@@ -250,8 +250,6 @@
               "min": 780
             }
           },
-          "effect": "occupied",
-          "lostTime": 25,
           "karma": -2
         },
         "12": {

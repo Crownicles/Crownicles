@@ -400,7 +400,10 @@
           "lostTime": 30
         },
         "7": {
-          "effect": "drunk"
+          "effect": "drunk",
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "8": {
           "condition": {
