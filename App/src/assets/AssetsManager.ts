@@ -8,6 +8,9 @@ import {
 	readAsStringAsync,
 	writeAsStringAsync
 } from "expo-file-system/legacy";
+import {
+	nativeApplicationVersion, nativeBuildVersion
+} from "expo-application";
 import { RestApi } from "@/src/networking/RestApi";
 import { hasEveryGameRule } from "@/src/rules/GameRules";
 import type {
@@ -17,7 +20,12 @@ import type {
 export interface CachedBundle {
 	etag: string;
 	bundle: AssetsBundle;
+
+	/** The build that fetched it: another one may ask for texts these assets do not hold yet. */
+	appVersion?: string;
 }
+
+const APP_VERSION = `${nativeApplicationVersion ?? ""}+${nativeBuildVersion ?? ""}`;
 
 const MAX_SYNC_ATTEMPTS = 3;
 const RETRY_DELAYS_MS = [1_000, 3_000] as const;
@@ -37,6 +45,11 @@ function isAssetsBundle(value: unknown, language: AssetsBundleLanguage): value i
 }
 
 export class AssetsManager {
+	/** Whether these assets were fetched by this very build of the app, and so hold every text it asks for. */
+	static isUpToApp(cached: CachedBundle): boolean {
+		return cached.appVersion === APP_VERSION;
+	}
+
 	private static legacyCacheRemoved = false;
 
 	private static readonly activeSyncs = new Map<AssetsBundleLanguage, Promise<CachedBundle>>();
@@ -62,7 +75,9 @@ export class AssetsManager {
 			const parsed: unknown = JSON.parse(await readAsStringAsync(cacheFile));
 			if (isRecord(parsed) && typeof parsed.etag === "string" && isAssetsBundle(parsed.bundle, language)) {
 				return {
-					etag: parsed.etag, bundle: parsed.bundle
+					etag: parsed.etag,
+					bundle: parsed.bundle,
+					...typeof parsed.appVersion === "string" ? { appVersion: parsed.appVersion } : {}
 				};
 			}
 		}
@@ -100,20 +115,15 @@ export class AssetsManager {
 					if (!cached) {
 						throw new Error("Server returned 304 without a cached translation bundle.");
 					}
-					return cached;
+					return this.isUpToApp(cached) ? cached : await this.keepBundle(cached, language);
 				}
 
 				if (!isAssetsBundle(response.bundle, language)) {
 					throw new Error("Server returned an invalid translation bundle.");
 				}
-				const nextBundle = {
+				return await this.keepBundle({
 					bundle: response.bundle, etag: response.etag
-				};
-				webCache.set(language, nextBundle);
-				await this.writeCachedBundle(nextBundle, language).catch(error => {
-					console.warn("Failed to persist translation bundle cache:", error);
-				});
-				return nextBundle;
+				}, language);
 			}
 			catch (error) {
 				if (attempt === MAX_SYNC_ATTEMPTS - 1) {
@@ -123,6 +133,17 @@ export class AssetsManager {
 			}
 		}
 		throw new Error("Translation bundle synchronization exhausted its attempts.");
+	}
+
+	private static async keepBundle(fetched: CachedBundle, language: AssetsBundleLanguage): Promise<CachedBundle> {
+		const kept = {
+			...fetched, appVersion: APP_VERSION
+		};
+		webCache.set(language, kept);
+		await this.writeCachedBundle(kept, language).catch(error => {
+			console.warn("Failed to persist translation bundle cache:", error);
+		});
+		return kept;
 	}
 
 	private static async writeCachedBundle(cached: CachedBundle, language: AssetsBundleLanguage): Promise<void> {

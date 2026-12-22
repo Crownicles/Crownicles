@@ -1417,7 +1417,7 @@
       "feed": "Feed",
       "rename": "Rename",
       "feedPet": "Feed {{pet}}",
-      "notHungryUntil": "{{pet}} isn't hungry yet, the next meal will be possible on {{date}}.",
+      "notHungryUntil": "{{pet}} isn't hungry yet, the next meal will be possible in {{time}}.",
       "price": "Price",
       "enough": "{{pet}} has had enough cuddles and wanders off for a moment.",
       "newNickname": "New nickname",

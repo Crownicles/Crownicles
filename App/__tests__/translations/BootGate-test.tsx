@@ -13,7 +13,8 @@ import { fakeGameRules } from "@/src/testing/fakeGameRules";
 
 jest.mock("@/src/assets/AssetsManager", () => ({ AssetsManager: {
 	loadCachedBundle: jest.fn(),
-	syncBundle: jest.fn()
+	syncBundle: jest.fn(),
+	isUpToApp: jest.fn()
 } }));
 jest.mock("@/src/translations/i18nLoader", () => ({ applyServerBundle: jest.fn() }));
 jest.mock("@/src/networking/RestApi", () => ({ RestApi: {
@@ -54,6 +55,7 @@ describe("BootGate", () => {
 		jest.clearAllMocks();
 		mockedLoadCachedBundle.mockResolvedValue(null);
 		mockedSyncBundle.mockResolvedValue(bundle);
+		jest.mocked(AssetsManager.isUpToApp).mockReturnValue(true);
 		jest.mocked(RestApi.getCompatibility).mockResolvedValue("upToDate");
 		jest.mocked(RestApi.knownIncompatibility).mockReturnValue(null);
 	});
@@ -95,6 +97,35 @@ describe("BootGate", () => {
 		const view = await renderGate();
 
 		await waitFor(() => expect(view.getByText("route content")).toBeTruthy());
+	});
+
+	it("waits for the texts of a build that was just installed instead of showing those of the previous one", async () => {
+		const outdated = {
+			...bundle, etag: '"previous"'
+		};
+		let resolveSync: ((value: CachedBundle) => void) | undefined;
+		mockedLoadCachedBundle.mockResolvedValue(outdated);
+		jest.mocked(AssetsManager.isUpToApp).mockReturnValue(false);
+		mockedSyncBundle.mockReturnValue(new Promise(resolve => {
+			resolveSync = resolve;
+		}));
+		const view = await renderGate();
+
+		await waitFor(() => expect(mockedSyncBundle).toHaveBeenCalledWith("fr", outdated));
+		expect(view.queryByText("route content")).toBeNull();
+		await act(async () => resolveSync?.(bundle));
+		await waitFor(() => expect(view.getByText("route content")).toBeTruthy());
+		expect(mockedApplyServerBundle).toHaveBeenCalledTimes(1);
+	});
+
+	it("falls back on the previous build's texts when the server cannot be reached", async () => {
+		mockedLoadCachedBundle.mockResolvedValue(bundle);
+		jest.mocked(AssetsManager.isUpToApp).mockReturnValue(false);
+		mockedSyncBundle.mockRejectedValue(new Error("offline"));
+		const view = await renderGate();
+
+		await waitFor(() => expect(view.getByText("route content")).toBeTruthy());
+		expect(mockedApplyServerBundle).toHaveBeenCalledWith(bundle.bundle);
 	});
 
 	it("does not mount routes before a fresh bundle is loaded", async () => {

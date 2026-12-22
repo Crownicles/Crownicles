@@ -12,6 +12,7 @@ import { formatLongDurationMinutes } from "@/src/display/ItemEffects";
 import { formatNumber } from "@/src/display/Amounts";
 import { missionDate } from "@/src/display/Missions";
 import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
+import { capitalized } from "@/src/display/Affections";
 import { i18n } from "@/src/translations/i18n";
 import {
 	ExpandableList, Fact, Gauge
@@ -146,7 +147,7 @@ export function ExpeditionOptionRow({
 	>
 		<TwemojiIcon emoji={expeditionLocationIcon(option)} size={OPTION_EMBLEM_SIZE} />
 		<View style={styles.body}>
-			<Text style={styles.title} numberOfLines={2}>{expeditionLocationTitle(option)}</Text>
+			<Text style={styles.title} numberOfLines={2}>{capitalized(expeditionLocationTitle(option))}</Text>
 			<View style={styles.stats}>{optionStats(option).map(stat => <View key={stat.key} style={styles.stat}>
 				<TwemojiIcon emoji={stat.emoji} size={STAT_EMOJI_SIZE} />
 				<Text style={[styles.statText, styles[stat.tone]]}>{stat.text}</Text>

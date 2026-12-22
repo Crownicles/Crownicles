@@ -58,7 +58,10 @@ import {
 	activeEffect, effectLock
 } from "@/src/display/CommandRejection";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
-import { missionDate } from "@/src/display/Missions";
+import { formatTimeUntil } from "@/src/display/ItemEffects";
+import {
+	CLOCK_INTERVALS, useCurrentTime
+} from "@/src/store/useCurrentTime";
 import { i18n } from "@/src/translations/i18n";
 
 export type PetPage = "rename" | "sell";
@@ -117,14 +120,14 @@ function PetStanding({
 	</Standing>;
 }
 
-function feedLock(packet: PetRes, alteration: Lock | undefined): Lock | undefined {
+function feedLock(packet: PetRes, alteration: Lock | undefined, now: number): Lock | undefined {
 	if (alteration) {
 		return alteration;
 	}
-	return packet.feedAvailableAt
+	return packet.feedAvailableAt && packet.feedAvailableAt > now
 		? {
 			reason: i18n.t("app:pet.care.notHungryUntil", {
-				pet: petName(packet.pet), date: missionDate(packet.feedAvailableAt)
+				pet: petName(packet.pet), time: formatTimeUntil(packet.feedAvailableAt, now)
 			}),
 			icon: Clock3
 		}
@@ -170,11 +173,12 @@ function PetMainAction({
 }: {
 	packet: PetRes; menus: CommandMenuState; alteration: Lock | undefined;
 }): ReactNode {
+	const now = useCurrentTime(CLOCK_INTERVALS.MINUTE_MS);
 	const expedition = packet.expeditionInProgress;
 	if (expedition) {
 		return <PetAwayAction expedition={expedition} menus={menus} />;
 	}
-	const lock = feedLock(packet, alteration);
+	const lock = feedLock(packet, alteration, now);
 	return <ActionBanner
 		icon={Utensils}
 		label={i18n.t("app:pet.care.feedPet", { pet: petName(packet.pet) })}

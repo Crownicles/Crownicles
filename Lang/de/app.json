@@ -1417,7 +1417,7 @@
       "feed": "Füttern",
       "rename": "Umbenennen",
       "feedPet": "{{pet}} füttern",
-      "notHungryUntil": "{{pet}} hat noch keinen Hunger, die nächste Mahlzeit ist am {{date}} möglich.",
+      "notHungryUntil": "{{pet}} hat noch keinen Hunger, die nächste Mahlzeit ist in {{time}} möglich.",
       "price": "Preis",
       "enough": "{{pet}} hat genug vom Kuscheln und zieht sich einen Moment zurück.",
       "newNickname": "Neuer Spitzname",

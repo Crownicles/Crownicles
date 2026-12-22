@@ -23,6 +23,10 @@ jest.mock("expo-file-system/legacy", () => ({
 	writeAsStringAsync: jest.fn()
 }));
 
+jest.mock("expo-application", () => ({
+	nativeApplicationVersion: "6.2.0", nativeBuildVersion: "12"
+}));
+
 jest.mock("@/src/networking/RestApi", () => ({
 	RestApi: { getAssetsBundle: jest.fn() }
 }));
@@ -42,7 +46,7 @@ const bundle = {
 	rules: fakeGameRules
 };
 const cached = {
-	bundle, etag: '"bundle-hash"'
+	bundle, etag: '"bundle-hash"', appVersion: "6.2.0+12"
 };
 
 describe("AssetsManager", () => {
@@ -135,6 +139,18 @@ describe("AssetsManager", () => {
 		await expect(AssetsManager.syncBundle("fr", cached)).resolves.toEqual(cached);
 		expect(mockedGetAssetsBundle).toHaveBeenCalledWith("fr", cached.etag);
 		expect(mockedWriteAsStringAsync).not.toHaveBeenCalled();
+	});
+
+	it("signs unchanged texts with the build that just checked them, so the next start does not wait for them", async () => {
+		mockedGetAssetsBundle.mockResolvedValue({ status: "notModified" });
+		const previous = {
+			...cached, appVersion: "6.1.0+11"
+		};
+		expect(AssetsManager.isUpToApp(previous)).toBe(false);
+
+		await expect(AssetsManager.syncBundle("fr", previous)).resolves.toEqual(cached);
+		expect(mockedWriteAsStringAsync).toHaveBeenCalledTimes(1);
+		expect(AssetsManager.isUpToApp(cached)).toBe(true);
 	});
 
 	it("retries failed requests up to three times", async () => {

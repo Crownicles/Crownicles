@@ -57,7 +57,7 @@ describe("expedition collectors", () => {
 		});
 		const onChoose = jest.fn();
 		await render(<PetExpeditionCollector collector={collector} onChoose={onChoose} submitting={false} />);
-		expect(screen.getByText("commands:petExpedition.mapLocationExpeditions.12")).toBeTruthy();
+		expect(screen.getByText("Commands:petExpedition.mapLocationExpeditions.12")).toBeTruthy();
 		expect(screen.getByText("commands:petExpedition.riskCategories.extreme")).toBeTruthy();
 		expect(screen.getByText("app:expedition.cloneBonus")).toBeTruthy();
 		expect(screen.getByText("commands:petExpedition.expeditionOption.bonusTokens")).toBeTruthy();

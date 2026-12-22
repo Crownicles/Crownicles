@@ -24,6 +24,7 @@ import {
 	petIcon, petName
 } from "@/src/display/PetDisplay";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
+import { capitalized } from "@/src/display/Affections";
 import { i18n } from "@/src/translations/i18n";
 
 const MILLISECONDS_PER_SECOND = 1_000;
@@ -148,7 +149,7 @@ export function PetExpeditionJourney({
 			testID="pet-expedition-journey"
 			emblem={<TwemojiIcon emoji={expeditionLocationIcon(expedition)} size={Theme.dimensions.headerIcon} />}
 			caption={i18n.t(back ? "app:expedition.titles.expeditionFinished" : "app:expedition.titles.expeditionProgress")}
-			title={expeditionLocationTitle(expedition)}
+			title={capitalized(expeditionLocationTitle(expedition))}
 			subtitle={back
 				? i18n.t("app:expedition.away.back", { pet: petName(pet) })
 				: i18n.t("app:expedition.away.exploring", {

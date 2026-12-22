@@ -67,7 +67,7 @@ export function BootGate({ children }: PropsWithChildren): React.ReactNode {
 		const initialize = async (): Promise<void> => {
 			try {
 				const cached = await AssetsManager.loadCachedBundle("fr");
-				if (cached) {
+				if (cached && AssetsManager.isUpToApp(cached)) {
 					applyServerBundle(cached.bundle);
 					settle("ready");
 					AssetsManager.syncBundle("fr", cached)
@@ -80,7 +80,13 @@ export function BootGate({ children }: PropsWithChildren): React.ReactNode {
 					return;
 				}
 
-				const bundle = await AssetsManager.syncBundle("fr", null);
+				// Right after an update the cached texts lack the new ones: they only serve when the server cannot be reached.
+				const bundle = await AssetsManager.syncBundle("fr", cached).catch((error: unknown) => {
+					if (cached) {
+						return cached;
+					}
+					throw error;
+				});
 				if (active) {
 					applyServerBundle(bundle.bundle);
 				}

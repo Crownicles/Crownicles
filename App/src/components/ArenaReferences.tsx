@@ -57,6 +57,7 @@ import { StoryText } from "@/src/design/Story";
 import {
 	AFFECTION_PERSPECTIVES, fightAffection
 } from "@/src/display/FightAffections";
+import { capitalized } from "@/src/display/Affections";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -247,9 +248,9 @@ function HistoryEntry({ entry }: { entry: FightHistoryEntry }): ReactNode {
 }
 
 function historyMonth(date: number): string {
-	return new Intl.DateTimeFormat(i18n.language, {
+	return capitalized(new Intl.DateTimeFormat(i18n.language, {
 		month: "long", year: "numeric"
-	}).format(date);
+	}).format(date));
 }
 
 function groupHistoryByMonth(history: FightHistoryEntry[]): {
