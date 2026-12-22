@@ -21,6 +21,8 @@ import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
 import { CityDataController } from "../../data/City";
+import { ExpeditionConstants } from "../../../../Lib/src/constants/ExpeditionConstants";
+import { Scenery } from "../../../../Lib/src/types/Biome";
 import { ScheduledReportNotifications } from "../database/game/models/ScheduledReportNotification";
 
 export type OptionsStartBoatTravel = {
@@ -199,6 +201,20 @@ export class Maps {
 	 */
 	static isOnContinent(player: Player): boolean {
 		return MapCache.continentMapLinks.includes(player.mapLinkId);
+	}
+
+	/**
+	 * Get the sceneries around the player: those of the closest end of their trip, or none outside the continent
+	 * @param player
+	 */
+	static getSceneriesAround(player: Player): Scenery[] {
+		if (!Maps.isOnContinent(player)) {
+			return [];
+		}
+		const closestLocation = TravelTime.getTravelProgress(player) < ExpeditionConstants.DESTINATION_CLOSER_TRAVEL_PROGRESS
+			? player.getPreviousMap()
+			: player.getDestination();
+		return closestLocation?.getSceneries() ?? [];
 	}
 
 	/**
