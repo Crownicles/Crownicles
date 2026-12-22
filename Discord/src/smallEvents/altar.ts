@@ -13,8 +13,10 @@ import {
 } from "discord.js";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { CrowniclesSmallEventEmbed } from "../messages/CrowniclesSmallEventEmbed";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../utils/SmallEventUtils";
 import { StringUtils } from "../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../utils/SmallEventUtils";
 import i18n from "../translations/i18n";
 import { sendInteractionNotForYou } from "../utils/ErrorUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
@@ -24,6 +26,7 @@ import {
 	SmallEventAltarNoContributionPacket
 } from "../../../Lib/src/packets/smallEvents/SmallEventAltarPacket";
 import { Language } from "../../../Lib/src/Language";
+import { withKarmaTrend } from "../utils/KarmaDisplayUtils";
 
 export async function altarCollector(context: PacketContext, packet: ReactionCollectorAltarPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction)!;
@@ -37,7 +40,7 @@ export async function altarCollector(context: PacketContext, packet: ReactionCol
 
 	const embed = new CrowniclesSmallEventEmbed(
 		"altar",
-		`${getRandomSmallEventIntro(lng)}${StringUtils.getRandomTranslation("smallEvents:altar.intro", lng, {
+		`${getRandomSmallEventIntro(lng, packet.sceneries)}${getRandomSmallEventText("smallEvents:altar.intro", lng, packet.sceneries, {
 			poolAmount: data.poolAmount,
 			poolThreshold: data.poolThreshold,
 			moneyEmote: CrowniclesIcons.unitValues.money
@@ -144,10 +147,10 @@ function buildAltarBonusText(packet: SmallEventAltarContributedPacket, lng: Lang
 	if (packet.badgeAwarded) {
 		bonusText += `\n\n${i18n.t("smallEvents:altar.badgeAwarded", { lng })}`;
 	}
-	return bonusText;
+	return withKarmaTrend(bonusText, packet.karma, lng);
 }
 
-export async function altarFirstEncounter(_packet: SmallEventAltarFirstEncounterPacket, context: PacketContext): Promise<void> {
+export async function altarFirstEncounter(packet: SmallEventAltarFirstEncounterPacket, context: PacketContext): Promise<void> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 	if (!interaction) {
 		return;
@@ -158,7 +161,7 @@ export async function altarFirstEncounter(_packet: SmallEventAltarFirstEncounter
 		embeds: [
 			new CrowniclesSmallEventEmbed(
 				"altar",
-				`${getRandomSmallEventIntro(lng)}${i18n.t("smallEvents:altar.firstEncounter", { lng })}`,
+				`${getRandomSmallEventIntro(lng, packet.sceneries)}${getRandomSmallEventText("smallEvents:altar.firstEncounter", lng, packet.sceneries)}`,
 				interaction.user,
 				lng
 			)

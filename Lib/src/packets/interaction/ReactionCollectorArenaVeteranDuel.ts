@@ -13,6 +13,12 @@ type ArenaVeteranDuelOffer = {
 
 	/** Affection the player fights the duel with, whatever their own */
 	affection: FighterAffectionEffects;
+
+	/** Whether the player already met Brann since the duel is due: the veil and the rival are then not introduced again */
+	rivalIntroduced: boolean;
+
+	/** Whether the player is already wounded in the adventure: the rival then does not have to wound them */
+	alreadyWounded: boolean;
 };
 
 export class ReactionCollectorArenaVeteranDuelData extends ReactionCollectorData implements ArenaVeteranDuelOffer {
@@ -23,6 +29,10 @@ export class ReactionCollectorArenaVeteranDuelData extends ReactionCollectorData
 	energy!: ArenaVeteranDuelOffer["energy"];
 
 	affection!: FighterAffectionEffects;
+
+	rivalIntroduced!: boolean;
+
+	alreadyWounded!: boolean;
 }
 
 export type ReactionCollectorArenaVeteranDuelPacket = AcceptRefusePacket<ReactionCollectorArenaVeteranDuelData>;

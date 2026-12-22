@@ -40,6 +40,8 @@ import {
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 
 /**
  * Result of a bad pet action handler
@@ -47,6 +49,11 @@ import { hasAffectionFlag } from "../alterations/AffectionFlags";
 type BadPetActionResult = {
 	loveLost: number;
 	interactionType: string;
+
+	/**
+	 * Karma won by the player for their gesture, whatever comes of it
+	 */
+	karma?: number;
 };
 
 /**
@@ -225,7 +232,8 @@ async function handleGiveFood(guildFoodKey: GuildFoodPropertyKey, petModel: Pet,
 	if (foodConfig.canEat) {
 		return {
 			loveLost: RandomUtils.randInt(LOVE_LOST.GIVE_FOOD.JEALOUS_MIN, LOVE_LOST.GIVE_FOOD.JEALOUS_MAX),
-			interactionType: foodConfig.likesOutcome
+			interactionType: foodConfig.likesOutcome,
+			karma: KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_SHARED_FOOD
 		};
 	}
 
@@ -235,7 +243,8 @@ async function handleGiveFood(guildFoodKey: GuildFoodPropertyKey, petModel: Pet,
 
 	return {
 		loveLost: dislikesLoveLost,
-		interactionType: foodConfig.dislikesOutcome
+		interactionType: foodConfig.dislikesOutcome,
+		karma: KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_SHARED_FOOD
 	};
 }
 
@@ -314,7 +323,8 @@ async function handleProtect(_petEntity: PetEntity, _petModel: Pet, player: Play
 
 	return {
 		loveLost: calculateLoveLostFromSuccessChance(successChance, LOVE_LOST.PROTECT.FAIL_MIN, LOVE_LOST.PROTECT.FAIL_MAX),
-		interactionType: ACTION_IDS.PROTECT
+		interactionType: ACTION_IDS.PROTECT,
+		karma: KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_PROTECTION
 	};
 }
 
@@ -554,13 +564,20 @@ async function resolveOutcomeUnderLock(
 
 	const petData = await getPetData(lockedPlayer);
 
-	response.push(makePacket(SmallEventBadPetPacket, {
+	const packet = makePacket(SmallEventBadPetPacket, {
 		loveLost: result.loveLost,
 		interactionType: result.interactionType,
 		petId: petData.petTypeId,
 		sex: petData.sex,
 		petNickname: petData.nickname
-	}));
+	});
+	if (result.karma) {
+		await applySmallEventKarmaUnderLock(lockedPlayer, response, packet, {
+			amount: result.karma,
+			reason: NumberChangeReason.BAD_PET_SMALL_EVENT
+		});
+	}
+	response.push(packet);
 }
 
 /**

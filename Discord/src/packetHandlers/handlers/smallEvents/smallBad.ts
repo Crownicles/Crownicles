@@ -2,8 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import {
 	formatDamage, withDamageCause
 } from "../../../utils/AlterationDisplayUtils";
@@ -27,7 +28,7 @@ export default class SmallBadSmallEventHandler {
 			translationKey = `smallEvents:smallBad.${packet.issue}.${packet.effectId}.stories`;
 		}
 
-		const story = getRandomSmallEventIntro(lng) + StringUtils.getRandomTranslation(translationKey, lng, { amount: amountDisplay });
+		const story = getRandomSmallEventIntro(lng, packet.sceneries) + getRandomSmallEventText(translationKey, lng, packet.sceneries, { amount: amountDisplay });
 		await interaction?.editReply({
 			embeds: [
 				new CrowniclesSmallEventEmbed(

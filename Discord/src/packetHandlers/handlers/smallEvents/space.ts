@@ -3,7 +3,9 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
 import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import i18n from "../../../translations/i18n";
 import { SmallEventSpacePacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventSpacePacket";
 import { CrowniclesIcons } from "../../../../../Lib/src/CrowniclesIcons";
@@ -14,9 +16,9 @@ import { SKY_EVENT_TYPES } from "../../../../../Lib/src/constants/SkyConstants";
 
 function buildDayObjectLine(packet: SmallEventSpacePacket, lng: Language): string {
 	if (!packet.dayObject) {
-		return StringUtils.getRandomTranslation("smallEvents:space.cloudy", lng);
+		return getRandomSmallEventText("smallEvents:space.cloudy", lng, packet.sceneries);
 	}
-	const line = StringUtils.getRandomTranslation("smallEvents:space.dayObject", lng, SkyDisplayUtils.getAsteroidParams(packet.dayObject, lng));
+	const line = getRandomSmallEventText("smallEvents:space.dayObject", lng, packet.sceneries, SkyDisplayUtils.getAsteroidParams(packet.dayObject, lng));
 	return packet.dayObject.hazardous ? line + i18n.t("smallEvents:space.hazardous", { lng }) : line;
 }
 
@@ -42,7 +44,7 @@ function buildFindings(packet: SmallEventSpacePacket, lng: Language): string {
 		}),
 		buildDayObjectLine(packet, lng),
 		buildAgenda(packet, lng),
-		StringUtils.getRandomTranslation("smallEvents:space.outro", lng)
+		getRandomSmallEventText("smallEvents:space.outro", lng, packet.sceneries)
 	]);
 }
 
@@ -54,8 +56,8 @@ export default class SpaceSmallEventHandler {
 			return;
 		}
 		const lng = interaction.userLanguage;
-		const meeting = `${getRandomSmallEventIntro(lng)}${StringUtils.getRandomTranslation("smallEvents:space.intro", lng)}`;
-		const search = `${CrowniclesIcons.other.telescope} *${StringUtils.getRandomTranslation("smallEvents:space.search", lng)}*`;
+		const meeting = getRandomSmallEventIntro(lng, packet.sceneries) + getRandomSmallEventText("smallEvents:space.intro", lng, packet.sceneries);
+		const search = `${CrowniclesIcons.other.telescope} *${getRandomSmallEventText("smallEvents:space.search", lng, packet.sceneries)}*`;
 		const buildEmbed = (description: string): CrowniclesSmallEventEmbed =>
 			new CrowniclesSmallEventEmbed("space", description, interaction.user, lng);
 

@@ -183,7 +183,7 @@ Tous les lits du jeu partagent une recharge de 24 heures : le lit de la maison, 
 - Pas de `useBed` quand le joueur s'endort ailleurs que dans un lit (contre un arbre, sur un banc, sous une tente avec une couverture) : ce n'est pas un repos dans un lit.
 
 
-Il commence à 0 et n'est pas borné. Une issue le change de -1 à -5 pour une petite faute, de -10 à -20 pour un acte grave, de +1 à +5 pour un geste correct, de +8 à +15 pour un acte vraiment généreux. Une issue conditionnée par le karma montre comment le monde traite le joueur selon sa réputation, sans la nommer : on le reconnaît, on se méfie de lui, on lui fait confiance.
+Il commence à 0 et reste entre -100 et 100, bornes incluses (`KarmaConstants`) : une condition au-delà est impossible. Une issue le change de -1 à -5 pour une petite faute, de -10 à -20 pour un acte grave, de +1 à +5 pour un geste correct, de +8 à +15 pour un acte vraiment généreux. Une issue conditionnée par le karma montre comment le monde traite le joueur selon sa réputation, sans la nommer : on le reconnaît, on se méfie de lui, on lui fait confiance.
 
 **Presque chaque interaction avec un humain change le karma**, dans le sens de ce que fait le joueur : aider, partager, être aimable (+) ; voler, mentir, menacer, laisser tomber quelqu'un (-). Pas de karma quand le joueur est la victime, subit un accident ou ne fait que croiser quelqu'un. L'intention compte plus que le résultat : aider et échouer rapporte quand même un peu.
 

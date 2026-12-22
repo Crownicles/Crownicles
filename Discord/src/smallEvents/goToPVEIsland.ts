@@ -3,7 +3,9 @@ import { DiscordCache } from "../bot/DiscordCache";
 import { ReactionCollectorGoToPVEIslandPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorGoToPVEIsland";
 import i18n from "../translations/i18n";
 import { CrowniclesSmallEventEmbed } from "../messages/CrowniclesSmallEventEmbed";
-import { getRandomSmallEventIntro } from "../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../utils/SmallEventUtils";
 import { StringUtils } from "../utils/StringUtils";
 import { DiscordCollectorUtils } from "../utils/DiscordCollectorUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
@@ -27,10 +29,11 @@ export async function goToPVEIslandCollector(context: PacketContext, packet: Rea
 	const embed = new CrowniclesSmallEventEmbed(
 		"goToPVEIsland",
 		StringUtils.joinParagraphs([
-			getRandomSmallEventIntro(lng)
-			+ StringUtils.getRandomTranslation(
+			getRandomSmallEventIntro(lng, packet.sceneries)
+			+ getRandomSmallEventText(
 				"smallEvents:goToPVEIsland.stories",
 				lng,
+				packet.sceneries,
 				{
 					priceText: i18n.t(`smallEvents:goToPVEIsland.price${data.price === 0 ? "Free" : "Money"}`, {
 						lng,

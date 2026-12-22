@@ -39,12 +39,13 @@ import { TravelTime } from "../maps/TravelTime";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { Maps } from "../maps/Maps";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
-import { MapLocationType } from "../../../../Lib/src/constants/MapLocationConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { PetUtils } from "../utils/PetUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 
 type ReactionHandler = (player: Player, properties: PetFoodProperties) => Promise<string>;
 
@@ -79,7 +80,7 @@ type PetFoodProperties = {
  * @param mapLocation
  */
 function getProbabilities(mapLocation: MapLocation): { [key: string]: number } {
-	if ((SmallEventConstants.PET_FOOD.GOOD_SMELL_TYPES as readonly MapLocationType[]).includes(mapLocation.type)) {
+	if (mapLocation.isSettlement()) {
 		return SmallEventConstants.PET_FOOD.PROBABILITIES.GOOD_SMELL;
 	}
 	return SmallEventConstants.PET_FOOD.PROBABILITIES[SmallEventConstants.PET_FOOD.BIOME_PROBABILITY_PROFILES[mapLocation.pickBiome()]];
@@ -187,13 +188,20 @@ async function applyOutcome(
 
 	const timeLost = wasInvestigating ? SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES : undefined;
 
-	response.push(makePacket(SmallEventPetFoodPacket, {
+	const packet = makePacket(SmallEventPetFoodPacket, {
 		outcome,
 		foodType,
 		loveChange,
 		timeLost,
 		petSex: petEntity.sex
-	}));
+	});
+	if (wasInvestigating) {
+		await applySmallEventKarmaUnderLock(player, response, packet, {
+			amount: KarmaConstants.SMALL_EVENT_CHANGES.PET_FOOD_SEARCH,
+			reason: NumberChangeReason.PET_FOOD_SMALL_EVENT
+		});
+	}
+	response.push(packet);
 }
 
 /**

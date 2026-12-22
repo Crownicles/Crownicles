@@ -1,16 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { SmallEventConstants } from "../../src/constants/SmallEventConstants";
-import { MapLocationConstants } from "../../src/constants/MapLocationConstants";
 import { ExpeditionConstants } from "../../src/constants/ExpeditionConstants";
 
 describe("SmallEventConstants", () => {
 	describe("PET_FOOD", () => {
-		it("should only list declared map types as settlements", () => {
-			const declaredTypes: readonly string[] = Object.values(MapLocationConstants.TYPES);
-
-			expect(SmallEventConstants.PET_FOOD.GOOD_SMELL_TYPES.filter(type => !declaredTypes.includes(type))).toEqual([]);
-		});
-
 		it("should map every biome to an existing probability profile", () => {
 			const profiles = Object.keys(SmallEventConstants.PET_FOOD.PROBABILITIES);
 			const biomes = Object.values(ExpeditionConstants.EXPEDITION_LOCATION_TYPES);

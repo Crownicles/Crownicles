@@ -1795,7 +1795,8 @@ export const CrowniclesIcons: {
 		gardener: "🌱",
 		outcomeTimeGain: "⏩",
 		arenaVeteran: "🏟️",
-		crater: "🕳️"
+		crater: "🕳️",
+		reputation: "📣"
 	},
 	pets: {
 		0: {
