@@ -2915,7 +2915,7 @@
       "islandBosses": "Sentado na erva, Brann tece o véu diante dos seus olhos. Um véu esconde uma fraqueza, mas não torna ninguém mais forte, e Sorren bate com mais força do que os seus adversários da arena. Para o preparar, Brann pede-lhe que vença **chefes das ilhas**, todos diferentes: cada um obrigá-lo-á a combater de outra maneira.",
       "crystals": "Brann pede-lhe que conte cada um dos seus combates nas ilhas, e o seu sorriso alarga-se a cada chefe. O véu está tecido, mas ainda não esconde nada. São precisas pedras para turvar o olhar de um adversário, e lágrimas elementares para que nunca percam o brilho.",
       "royalSetting": "Brann talha os cristais com uma pequena lima e devolve-lhos. Não sabe cravá-los, e uma pedra mal presa cairia ao primeiro golpe. O **ferreiro real**, no castelo, tratará disso por **{{price, number}}** {emote:unitValues.money}. Entretanto, Brann guarda o véu.",
-      "duel": "Brann prende a corrente de cristais, e o véu está finalmente pronto. Um homem observa-o de braços cruzados: é Sorren. Brann dar-lhe-á o véu se o vencer. Sorren defende que uma ferida nunca impediu um bom combatente de ganhar. Por isso, só aceita o duelo com uma condição: antes de começar, far-lhe-á um corte no braço. Brann cerra os dentes, mas deixa a decisão consigo."
+      "duel": "Brann prende a corrente de cristais, e o véu está finalmente pronto. Um homem observa-o de braços cruzados: é Sorren. Brann dar-lhe-á o véu se o vencer. Sorren defende que uma ferida nunca impediu um bom combatente de ganhar. Para o provar, impõe uma condição: antes de começar, far-lhe-á um corte no braço. Brann cerra os dentes, mas deixa a decisão consigo."
     },
     "reminder": [
       "Brann surge de trás de uma sebe, com a espada meio desembainhada. Reconhece-o e guarda-a logo, um pouco embaraçado. Caminha um pouco ao seu lado e pergunta-lhe em que ponto está.",
@@ -2948,7 +2948,7 @@
     ],
     "duel": {
       "rematch": [
-        "Brann espera por si num cruzamento, com o véu dobrado debaixo do braço. Encostado a um marco, Sorren afia a espada sem levantar os olhos. Como, segundo ele, uma ferida não impede um bom combatente de ganhar, far-lhe-á um corte no braço antes de começar. Brann dar-lhe-á o véu se o vencer.",
+        "Brann espera por si num cruzamento, com o véu dobrado debaixo do braço. Encostado a um marco, Sorren afia a espada sem levantar os olhos. Como, segundo ele, uma ferida não impede um bom combatente de ganhar, far-lhe-á um corte no braço antes de começar. Brann não tira os olhos dele.",
         "Sentado num murete, Sorren acaba uma maçã. Ao vê-lo, deita fora o caroço e desembainha a espada: far-lhe-á um corte no braço, e depois o duelo poderá começar. Segundo ele, só os maus combatentes se queixam de uma ferida. Brann, que segura o véu, faz-lhe um sinal com a cabeça.",
         "Brann e Sorren estão sentados cada um do seu lado do caminho e fingem não se ver. Ao avistá-lo, Sorren levanta-se e desembainha a espada: o duelo começará quando lhe tiver feito um corte no braço. Segundo ele, um corte nunca fez ninguém perder. Brann mostra o véu: é seu se vencer o rival dele."
       ],
