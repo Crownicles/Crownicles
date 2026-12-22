@@ -1639,7 +1639,8 @@
       "experience": "Experiencia",
       "guildXp": "Experiencia de gremio",
       "guildPoints": "Puntos de gremio"
-    }
+    },
+    "opponentRecoil": "Daño sufrido por el oponente: {{amount, number}}"
   },
   "arena": {
     "pages": {

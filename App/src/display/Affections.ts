@@ -38,7 +38,8 @@ export function affectionEffects(sheet: AffectionSheet): string[] {
 	}));
 }
 
-function capitalized(text: string): string {
+/** Some names of the game are written in lower case, for the middle of a sentence. */
+export function capitalized(text: string): string {
 	return text.charAt(0).toLocaleUpperCase(i18n.language) + text.slice(1);
 }
 

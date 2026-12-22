@@ -691,17 +691,17 @@ export type FullScreenKind = typeof FULL_SCREEN_KINDS[keyof typeof FULL_SCREEN_K
  * hardware back, so a fight cannot be walked away from.
  */
 export function FullScreen({
-	onClose, onShow, kind = FULL_SCREEN_KINDS.STANDARD, tone = "paper", children
+	onClose, onShow, kind = FULL_SCREEN_KINDS.STANDARD, children
 }: {
 	onClose: () => void;
 	onShow?: () => void;
 	kind?: FullScreenKind;
-	tone?: "paper" | "wash";
 	children: ReactNode;
 }): ReactNode {
 	const blocking = kind === FULL_SCREEN_KINDS.BLOCKING;
 	return <SheetModal visible onRequestClose={blocking ? (): void => undefined : onClose} {...onShow ? { onShow } : {}}>
-		<ModalSurface tone={tone}>
+		{/* The surface shows around the insets: it takes the tone of the page it holds, or bands would frame it. */}
+		<ModalSurface tone={blocking ? "paper" : "wash"}>
 			{blocking ? children : <SwipeBack onClose={onClose}>{children}</SwipeBack>}
 		</ModalSurface>
 	</SheetModal>;

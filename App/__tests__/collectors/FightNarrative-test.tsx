@@ -104,6 +104,29 @@ describe("live combat narrative", () => {
 		expect(screen.getByText(/Dégâts reçus : 3/)).toBeTruthy();
 		expect(screen.queryByText(/`/)).toBeNull();
 	});
+	it("words what the opponent does as done to the player, and its recoil as its own", async () => {
+		const record: FightLogRecord = {
+			sequence: 3,
+			entry: {
+				fightId: "story",
+				fighter: {
+					isSelf: false, name: "Cassandre"
+				},
+				fightActionId: "shieldAttack",
+				status: "normal",
+				fightActionEffectDealt: {
+					newAlteration: "weak", damages: 308, reflectedDamages: 12
+				},
+				fightActionEffectReceived: { attack: 20 }
+			}
+		};
+		await render(<FightEventStory record={record} />);
+		expect(screen.getByText("Vous êtes désormais affaibli !")).toBeTruthy();
+		expect(screen.getByText(/Dégâts reçus : 308/)).toBeTruthy();
+		expect(screen.getByText(/Dégâts subis par l'adversaire : 12/)).toBeTruthy();
+		expect(screen.getByText(/Attaque de l'adversaire : \+ 20 %/)).toBeTruthy();
+		expect(screen.queryByText(/Dégâts infligés|Votre adversaire est/)).toBeNull();
+	});
 	it("shows the matching game icon next to each effect", async () => {
 		jest.spyOn(AppIcons, "getIconOrNull").mockImplementation((path: string) => path === "unitValues.lostHealth" ? "\u{1F494}" : null);
 		try {

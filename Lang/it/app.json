@@ -1639,7 +1639,8 @@
       "experience": "Esperienza",
       "guildXp": "Esperienza di gilda",
       "guildPoints": "Punti di gilda"
-    }
+    },
+    "opponentRecoil": "Danni subiti dall'avversario: {{amount, number}}"
   },
   "arena": {
     "pages": {

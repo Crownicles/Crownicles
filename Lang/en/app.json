@@ -1639,7 +1639,8 @@
       "experience": "Experience",
       "guildXp": "Guild experience",
       "guildPoints": "Guild points"
-    }
+    },
+    "opponentRecoil": "Damage taken by the opponent: {{amount, number}}"
   },
   "arena": {
     "pages": {

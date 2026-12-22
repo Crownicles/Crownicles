@@ -1639,7 +1639,8 @@
       "experience": "Experiência",
       "guildXp": "Experiência de guilda",
       "guildPoints": "Pontos de guilda"
-    }
+    },
+    "opponentRecoil": "Dano sofrido pelo adversário: {{amount, number}}"
   },
   "arena": {
     "pages": {

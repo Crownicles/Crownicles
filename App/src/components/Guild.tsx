@@ -46,7 +46,7 @@ import { TextField } from "@/src/design/Inputs";
 import { FormBlock } from "@/src/design/KeyboardAvoidance";
 import { guildPacketRefusal } from "@/src/collectors/GuildOutcome";
 import {
-	ArrowRight, Check, Clock3, Gift, LogOut, Star
+	ArrowRight, Check, Clock3, Gift, LogOut, Star, UserRound
 } from "@/src/design/FightIcons";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -162,8 +162,14 @@ function MemberEmblem({
 }: {
 	role: MemberRole; size?: number;
 }): ReactNode {
+	const colors = useColors();
 	const icon = AppIcons.getIconOrNull(`guild.${role}`);
-	return icon ? <TwemojiIcon emoji={icon} size={size} /> : null;
+
+	// The game marks a plain member with a black disc, which means nothing alone and vanishes at night.
+	if (role === "member" || !icon) {
+		return <UserRound size={size} color={colors.muted} />;
+	}
+	return <TwemojiIcon emoji={icon} size={size} />;
 }
 
 function MemberScore({ member }: { member: GuildMember }): ReactNode {

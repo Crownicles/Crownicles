@@ -5,7 +5,9 @@ import { i18n } from "@/src/translations/i18n";
 import { FightImpact } from "@/src/display/FightMotion";
 import type { FightEffectTone } from "@/src/components/FightNarrative";
 import { formatNumber } from "@/src/display/Amounts";
-import { affectionName } from "@/src/display/Affections";
+import {
+	affectionName, capitalized
+} from "@/src/display/Affections";
 import { fightAffectionShare } from "@/src/display/FightAffections";
 import { petName } from "@/src/display/PetDisplay";
 
@@ -84,7 +86,36 @@ export type FightConsequence = {
 	id: string; tone: FightEffectTone; text: string; iconPath?: string;
 };
 
-function effectLines(effect: FightEffect | undefined, side: "self" | "opponent"): FightConsequence[] {
+type EffectSide = "self" | "opponent";
+
+const OTHER_SIDE: Readonly<Record<EffectSide, EffectSide>> = {
+	self: "opponent", opponent: "self"
+};
+
+/** Damage an action turns back on whoever plays it, on either side of its effects. */
+const RECOIL_IDS = new Set([
+	"self-damages",
+	"self-reflectedDamages",
+	"opponent-reflectedDamages"
+]);
+
+/**
+ * The game words an effect for whoever acts, while the player always reads it as themself: what the opponent does to
+ * its own opponent is done to the player. The wording of the acting side remains for an effect the other side has none for.
+ */
+function effectText(side: EffectSide, key: string, ownAction: boolean, values: Record<string, unknown>): string {
+	const wording = (reader: EffectSide): string => i18n.t(`commands:fight.actions.fightActionEffects.${reader}.${key}`, {
+		...values, defaultValue: ""
+	});
+	if (ownAction) {
+		return wording(side);
+	}
+	return RECOIL_IDS.has(`${side}-${key}`)
+		? i18n.t("app:battle.opponentRecoil", values)
+		: wording(OTHER_SIDE[side]) || wording(side);
+}
+
+function effectLines(effect: FightEffect | undefined, side: EffectSide, ownAction: boolean): FightConsequence[] {
 	if (!effect) {
 		return [];
 	}
@@ -93,8 +124,8 @@ function effectLines(effect: FightEffect | undefined, side: "self" | "opponent")
 			id: `${side}-${key}`, tone: EFFECT_TONES[key] ?? "neutral", ...EFFECT_ICONS[key] ? { iconPath: EFFECT_ICONS[key] } : {}
 		};
 		if (typeof value === "number") {
-			const text = i18n.t(`commands:fight.actions.fightActionEffects.${side}.${key}`, {
-				operator: value >= 0 ? "+" : "-", amount: Math.abs(value), defaultValue: ""
+			const text = effectText(side, key, ownAction, {
+				operator: value >= 0 ? "+" : "-", amount: Math.abs(value)
 			});
 			return text
 				? [
@@ -107,9 +138,7 @@ function effectLines(effect: FightEffect | undefined, side: "self" | "opponent")
 		if (!value) {
 			return [];
 		}
-		const text = i18n.t(`commands:fight.actions.fightActionEffects.${side}.${key}`, {
-			effect: fightActionName(value), defaultValue: ""
-		});
+		const text = effectText(side, key, ownAction, { effect: fightActionName(value) });
 
 		// An alteration is better recognised by its own icon than by a generic one.
 		return text
@@ -149,9 +178,10 @@ function withAffectionShare(consequence: FightConsequence, shares: AffectionShar
 		: consequence;
 }
 
-/** Same wording as the Discord history: effects received by the actor, then effects dealt to its target. */
+/** In the order of the Discord history: effects received by the actor, then effects dealt to its target. */
 export function fightConsequences(entry: FightLogEntry): FightConsequence[] {
-	return [...effectLines(entry.fightActionEffectReceived, "self"), ...effectLines(entry.fightActionEffectDealt, "opponent")]
+	const ownAction = entry.fighter.isSelf;
+	return [...effectLines(entry.fightActionEffectReceived, "self", ownAction), ...effectLines(entry.fightActionEffectDealt, "opponent", ownAction)]
 		.map(consequence => withAffectionShare(consequence, entry.affectionShares));
 }
 
@@ -210,7 +240,7 @@ export function fightEntryTitle(entry: FightLogEntry): string {
 	}
 	const actionId = executedActionId(entry);
 	return actionId === entry.fightActionId
-		? fightActionName(actionId)
+		? capitalized(fightActionName(actionId))
 		: i18n.t("app:battle.story.substitution", {
 			selected: fightActionName(entry.fightActionId), used: fightActionName(actionId)
 		});

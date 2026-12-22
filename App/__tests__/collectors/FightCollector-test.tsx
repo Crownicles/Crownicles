@@ -326,8 +326,8 @@ describe("live battle presentation", () => {
 		await render(<FightLiveView fight={{
 			...initial, logs, playedSequence: 2
 		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-		expect(within(screen.getByTestId("fight-feed-self")).getByText("models:fight_actions.fireAttack.name")).toBeTruthy();
-		expect(within(screen.getByTestId("fight-feed-opponent")).getByText("models:fight_actions.heavyAttack.name")).toBeTruthy();
+		expect(within(screen.getByTestId("fight-feed-self")).getByText("Models:fight_actions.fireAttack.name")).toBeTruthy();
+		expect(within(screen.getByTestId("fight-feed-opponent")).getByText("Models:fight_actions.heavyAttack.name")).toBeTruthy();
 		expect(within(screen.getByTestId("fight-feed-opponent")).getByText("app:battle.critical")).toBeTruthy();
 		expect(screen.getAllByText("app:battle.shortTurn")).toHaveLength(1);
 
@@ -452,7 +452,7 @@ describe("live battle presentation", () => {
 		await act(() => jest.advanceTimersByTime(6500));
 		expect(screen.getByText("app:arena.victory")).toBeTruthy();
 		await fireEvent.press(screen.getAllByRole("button", { name: "app:arena.log" })[0]);
-		expect(screen.getByText("models:fight_actions.heavyAttack.name")).toBeTruthy();
+		expect(screen.getByText("Models:fight_actions.heavyAttack.name")).toBeTruthy();
 	});
 	it("ends an island boss fight on its loot and leads back to the adventure", async () => {
 		const initial = battle();
