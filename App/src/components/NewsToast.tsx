@@ -139,10 +139,8 @@ function newsContent(news: News): NewsToastContent {
 	}
 }
 
-/** What happens to the character on its own, one piece of news at a time, once the gains of the moment have been told. */
-export function NewsToast(): ReactNode {
-	const router = useRouter();
-	const queued = useNews();
+/** The gains of the moment are told first, and nothing covers a fight or the result of an action. */
+function useNewsTurn(): boolean {
 	const myTurn = useAnnouncementTurn();
 	const outcomeShown = useOutcomeShown();
 	const { visible: fighting } = useFight();
@@ -152,7 +150,19 @@ export function NewsToast(): ReactNode {
 		useKingChallengeTierReached(),
 		useBlessingAnnouncement()
 	].some(Boolean);
-	if (!queued || !myTurn || gainsToldFirst || outcomeShown || fighting) {
+	return myTurn && ![
+		gainsToldFirst,
+		outcomeShown,
+		fighting
+	].includes(true);
+}
+
+/** What happens to the character on its own, one piece of news at a time, once the gains of the moment have been told. */
+export function NewsToast(): ReactNode {
+	const router = useRouter();
+	const queued = useNews();
+	const myTurn = useNewsTurn();
+	if (!queued || !myTurn) {
 		return null;
 	}
 	const {

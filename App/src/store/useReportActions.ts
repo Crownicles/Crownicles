@@ -22,6 +22,7 @@ import {
 } from "ws-packets/src/objects/Affection";
 import { CITY_DATA_KINDS } from "ws-packets/src/fromServer/collectors";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
+import { FromServerPacket } from "ws-packets/src/fromServer/FromServerPacket";
 import { SmallEventResultRes } from "ws-packets/src/fromServer/smallEvents/SmallEventResultRes";
 import { Blocked } from "ws-packets/src/fromServer/common/Blocked";
 import { REPORT_CITY_ACTION_RESULTS } from "ws-packets/src/objects/ReportView";
@@ -51,6 +52,16 @@ function activityExitRefusal(outcome: ActivityExitOutcome): string | null {
 				: i18n.t(`commands:report.setOffRefused.${SET_OFF_REFUSALS.NOT_SORE_FEET}`);
 		default:
 			return null;
+	}
+}
+
+/** Why a request changed nothing, or null when Core did something with it. */
+function answerRefusal<Packet extends FromServerPacket>(answer: GameAnswer<Packet>): string | null {
+	switch (answer.kind) {
+		case "rejected": return commandRejectionMessage(answer.packet.rejection);
+		case "timeout": return i18n.t("app:common.connectionError");
+		case "alternative": return answer.packetName === Blocked.wireName ? i18n.t("app:collector.pending") : null;
+		default: return null;
 	}
 }
 
@@ -101,14 +112,9 @@ export function useReportAdvance(): GameMutation<void> {
 			SmallEventResultRes,
 			Blocked
 		]);
-		if (answer.kind === "rejected") {
-			return commandRejectionMessage(answer.packet.rejection);
-		}
-		if (answer.kind === "timeout") {
-			return i18n.t("app:common.connectionError");
-		}
-		if (answer.kind === "alternative" && answer.packetName === Blocked.wireName) {
-			return i18n.t("app:collector.pending");
+		const refusal = answerRefusal(answer);
+		if (refusal !== null) {
+			return refusal;
 		}
 		await refreshReport(queryClient);
 		return null;
@@ -120,14 +126,9 @@ export function useActivityExit(): GameMutation<typeof WakeUpReq | typeof SetOff
 	const queryClient = useQueryClient();
 	return useGameMutation(async (request): Promise<string | null> => {
 		const answer = await GameClient.request(makeFromClientPacket(request, {}), ActivityExitRes, [Blocked]);
-		if (answer.kind === "rejected") {
-			return commandRejectionMessage(answer.packet.rejection);
-		}
-		if (answer.kind === "timeout") {
-			return i18n.t("app:common.connectionError");
-		}
-		if (answer.kind === "alternative") {
-			return i18n.t("app:collector.pending");
+		const refusal = answerRefusal(answer);
+		if (refusal !== null || answer.kind !== "answer") {
+			return refusal;
 		}
 		await refreshReport(queryClient);
 		return activityExitRefusal(answer.packet.outcome);
@@ -138,14 +139,9 @@ export function useReportCityAction(): GameMutation<ReportCityActionReq> {
 	const queryClient = useQueryClient();
 	return useGameMutation(async (choice: ReportCityActionReq): Promise<string | null> => {
 		const answer = await GameClient.request(makeFromClientPacket(ReportCityActionReq, choice), ReportCityActionRes, [Blocked]);
-		if (answer.kind === "rejected") {
-			return commandRejectionMessage(answer.packet.rejection);
-		}
-		if (answer.kind === "timeout") {
-			return i18n.t("app:common.connectionError");
-		}
-		if (answer.kind === "alternative") {
-			return i18n.t("app:collector.pending");
+		const refusal = answerRefusal(answer);
+		if (refusal !== null || answer.kind !== "answer") {
+			return refusal;
 		}
 		await refreshReport(queryClient);
 		return answer.packet.result === REPORT_CITY_ACTION_RESULTS.STALE ? i18n.t("app:city.staleAction") : null;

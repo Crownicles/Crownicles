@@ -102,59 +102,66 @@ function drinkToast(packet: DrinkRes): OutcomeToast {
 	};
 }
 
+type OutcomeOf<Kind extends Outcome["kind"]> = Extract<Outcome, { kind: Kind }>;
+
+function saleToast({
+	price, item, moneyBlessingBonus
+}: OutcomeOf<"sale">["packet"], pseudo: string): OutcomeToast {
+	return price > 0
+		? {
+			unit: "money", title: plainStory(i18n.t("commands:sell.soldMessageTitle", { pseudo })), subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(price), "money")
+		}
+		: {
+			unit: NO_GAIN_UNIT, title: plainStory(i18n.t("commands:sell.potionDestroyedTitle")), subtitle: itemDisplayName(item)
+		};
+}
+
+function foundToast({ item }: OutcomeOf<"found">["packet"]): OutcomeToast {
+	const iconPath = itemIconPath(item);
+	return {
+		unit: NO_GAIN_UNIT,
+		title: i18n.t("app:inventoryActions.found"),
+		subtitle: i18n.t("app:inventoryActions.foundDetails", {
+			item: itemDisplayName(item), details: inventoryItemDetails(item)
+		}),
+		...iconPath ? { icon: AppIcons.getIconOrNull(iconPath) ?? undefined } : {}
+	};
+}
+
+function cooldownToast({
+	lastDailyTimestamp, cooldownHours
+}: OutcomeOf<"cooldown">["packet"]): OutcomeToast {
+	const availableAt = lastDailyTimestamp + cooldownHours * MILLISECONDS_PER_HOUR;
+	return {
+		unit: WAITING_UNIT,
+		title: i18n.t("app:dailyBonus.cooldown"),
+		subtitle: i18n.t("app:dailyBonus.availableIn", { time: formatDurationMinutes((availableAt - Date.now()) / MILLISECONDS_PER_MINUTE) })
+	};
+}
+
+function dailyToast({
+	itemNature, value, moneyBlessingBonus
+}: OutcomeOf<"daily">["packet"]): OutcomeToast {
+	const unit = natureUnit(itemNature);
+	return {
+		unit: unit ?? NO_GAIN_UNIT,
+		title: i18n.t("app:dailyBonus.received"),
+		subtitle: withBlessing(itemEffect(itemNature, value), moneyBlessingBonus),
+		...unit ? { value: gain(effectAmount(itemNature, value), unit) } : {}
+	};
+}
+
 function outcomeToast(outcome: Outcome, pseudo: string): OutcomeToast {
 	switch (outcome.kind) {
-		case "sale": {
-			const {
-				price, item, moneyBlessingBonus
-			} = outcome.packet;
-			return price > 0
-				? {
-					unit: "money", title: plainStory(i18n.t("commands:sell.soldMessageTitle", { pseudo })), subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(price), "money")
-				}
-				: {
-					unit: NO_GAIN_UNIT, title: plainStory(i18n.t("commands:sell.potionDestroyedTitle")), subtitle: itemDisplayName(item)
-				};
-		}
-		case "refused":
-			return refusedToast(outcome.packet, pseudo);
-		case "found": {
-			const iconPath = itemIconPath(outcome.packet.item);
-			return {
-				unit: NO_GAIN_UNIT,
-				title: i18n.t("app:inventoryActions.found"),
-				subtitle: i18n.t("app:inventoryActions.foundDetails", {
-					item: itemDisplayName(outcome.packet.item), details: inventoryItemDetails(outcome.packet.item)
-				}),
-				...iconPath ? { icon: AppIcons.getIconOrNull(iconPath) ?? undefined } : {}
-			};
-		}
-		case "cooldown": {
-			const availableAt = outcome.packet.lastDailyTimestamp + outcome.packet.cooldownHours * MILLISECONDS_PER_HOUR;
-			return {
-				unit: WAITING_UNIT,
-				title: i18n.t("app:dailyBonus.cooldown"),
-				subtitle: i18n.t("app:dailyBonus.availableIn", { time: formatDurationMinutes((availableAt - Date.now()) / MILLISECONDS_PER_MINUTE) })
-			};
-		}
-		case "drink":
-			return drinkToast(outcome.packet);
-		case "uselessRemedy":
-			return {
-				unit: NO_GAIN_UNIT, title: i18n.t("app:inventoryActions.uselessRemedyTitle"), subtitle: i18n.t("app:inventoryActions.uselessRemedy")
-			};
-		default: {
-			const {
-				itemNature, value, moneyBlessingBonus
-			} = outcome.packet;
-			const unit = natureUnit(itemNature);
-			return {
-				unit: unit ?? NO_GAIN_UNIT,
-				title: i18n.t("app:dailyBonus.received"),
-				subtitle: withBlessing(itemEffect(itemNature, value), moneyBlessingBonus),
-				...unit ? { value: gain(effectAmount(itemNature, value), unit) } : {}
-			};
-		}
+		case "sale": return saleToast(outcome.packet, pseudo);
+		case "refused": return refusedToast(outcome.packet, pseudo);
+		case "found": return foundToast(outcome.packet);
+		case "cooldown": return cooldownToast(outcome.packet);
+		case "drink": return drinkToast(outcome.packet);
+		case "uselessRemedy": return {
+			unit: NO_GAIN_UNIT, title: i18n.t("app:inventoryActions.uselessRemedyTitle"), subtitle: i18n.t("app:inventoryActions.uselessRemedy")
+		};
+		default: return dailyToast(outcome.packet);
 	}
 }
 
