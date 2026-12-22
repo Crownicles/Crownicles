@@ -2,13 +2,26 @@ import {
 	describe, expect, it
 } from "vitest";
 import {
-	getKarmaTier, getMerchantKarmaPrice
+	clampKarma, getKarmaTier, getMerchantKarmaPrice
 } from "../../src/utils/KarmaUtils";
 import { KARMA_TIERS } from "../../src/constants/KarmaConstants";
 
+describe("clampKarma", () => {
+	it.each([
+		[101, 100],
+		[100, 100],
+		[99, 99],
+		[0, 0],
+		[-99, -99],
+		[-100, -100],
+		[-101, -100]
+	])("keeps a karma of %i at %i", (karma, expected) => {
+		expect(clampKarma(karma)).toBe(expected);
+	});
+});
+
 describe("getKarmaTier", () => {
 	it.each([
-		[1000, KARMA_TIERS.LEGENDARY],
 		[100, KARMA_TIERS.LEGENDARY],
 		[99, KARMA_TIERS.BELOVED],
 		[80, KARMA_TIERS.BELOVED],
@@ -20,7 +33,7 @@ describe("getKarmaTier", () => {
 		[-30, KARMA_TIERS.ILL_FAMED],
 		[-49, KARMA_TIERS.ILL_FAMED],
 		[-50, KARMA_TIERS.WANTED],
-		[-1000, KARMA_TIERS.WANTED]
+		[-100, KARMA_TIERS.WANTED]
 	])("a karma of %i is the tier %s", (karma, tier) => {
 		expect(getKarmaTier(karma)).toBe(tier);
 	});

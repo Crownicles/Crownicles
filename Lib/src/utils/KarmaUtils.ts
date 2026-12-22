@@ -3,6 +3,13 @@ import {
 } from "../constants/KarmaConstants";
 
 /**
+ * Keep a karma between its bounds
+ */
+export function clampKarma(karma: number): number {
+	return Math.max(KarmaConstants.MIN, Math.min(KarmaConstants.MAX, karma));
+}
+
+/**
  * What people know of a player with this karma
  */
 export function getKarmaTier(karma: number): KarmaTier {

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
+import { KarmaConstants } from '../../../Lib/src/constants/KarmaConstants';
 
 const EVENTS_DIR = path.resolve(__dirname, '../../resources/events');
 const PETS_DIR = path.resolve(__dirname, '../../resources/pets');
@@ -133,8 +134,11 @@ function rangeBoundaries(outcomes: Outcome[], key: typeof RANGE_KEYS[number]): n
 			}
 		}
 	}
-	// Karma can be negative; a player in an event has at least 1 health point; energy is a percentage
-	return [...values].filter(v => key === 'karma' || v >= (key === 'health' ? 1 : 0))
+	if (key === 'karma') {
+		return [...values].filter(v => v >= KarmaConstants.MIN && v <= KarmaConstants.MAX);
+	}
+	// A player in an event has at least 1 health point; energy is a percentage
+	return [...values].filter(v => v >= (key === 'health' ? 1 : 0))
 		.filter(v => key !== 'energyPercent' || v <= 100);
 }
 
@@ -366,6 +370,8 @@ describe('Event requirements validation', () => {
 								throw new Error(`Outcome ${outcomeId} has impossible ${key} requirement: min(${range.min}) > max(${range.max})`);
 							}
 						}
+						expect(req.karma?.min ?? KarmaConstants.MIN, `outcome ${outcomeId} asks for more karma than a player can have`).toBeLessThanOrEqual(KarmaConstants.MAX);
+						expect(req.karma?.max ?? KarmaConstants.MAX, `outcome ${outcomeId} asks for less karma than a player can have`).toBeGreaterThanOrEqual(KarmaConstants.MIN);
 					}
 				});
 			}

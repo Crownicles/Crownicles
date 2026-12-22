@@ -24,6 +24,13 @@ export type KarmaPriceReaction = typeof KARMA_PRICE_REACTIONS[keyof typeof KARMA
 
 export abstract class KarmaConstants {
 	/**
+	 * Bounds of the karma, included, so that a player can always change what people think of them
+	 */
+	static readonly MIN = -100;
+
+	static readonly MAX = 100;
+
+	/**
 	 * Bounds of the tiers, included: a minimum for the good ones, a maximum for the bad ones
 	 */
 	static readonly THRESHOLDS = {
