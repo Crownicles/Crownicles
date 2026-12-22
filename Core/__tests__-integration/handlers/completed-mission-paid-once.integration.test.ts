@@ -12,6 +12,7 @@ import type { DailyMission as DailyMissionType } from "../../src/core/database/g
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { MissionsCompletedPacket } from "../../../Lib/src/packets/events/MissionsCompletedPacket";
 import { MissionType } from "../../../Lib/src/types/CompletedMission";
+import { NumberChangeReason } from "../../../Lib/src/constants/LogsConstants";
 import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
 import { MissionDifficulty } from "../../src/core/missions/MissionDifficulty";
 
@@ -154,6 +155,31 @@ describe("mission completed outside a mission update", () => {
 		await expectPaidOnce(player.id, response, {
 			xpToWin: slot.xpToWin, pointsToWin: slot.pointsToWin, moneyToWin: slot.moneyToWin
 		});
+	});
+
+	it("counts the money of the completed mission for another mission progressed by the same update", async () => {
+		const player = await createCappedPlayer("paidonce-other-mission");
+		await DailyMission.update({ missionId: "earnMoney" }, { where: { id: 0 } });
+		await createSlot(player.id, 1, new Date(Date.now() + IN_ONE_HOUR));
+		const earnMoney = await MissionSlot.create({
+			playerId: player.id,
+			missionId: "earnMoney",
+			missionVariant: 0,
+			missionObjective: 10_000,
+			numberDone: 0,
+			expiresAt: new Date(Date.now() + IN_ONE_HOUR),
+			gemsToWin: 0,
+			xpToWin: 0,
+			pointsToWin: 0,
+			moneyToWin: 0
+		});
+
+		await player.addMoney({
+			response: [], amount: 1, reason: NumberChangeReason.TEST, ignoreBlessing: true
+		});
+
+		await earnMoney.reload();
+		expect(earnMoney.numberDone).toBe(1 + REWARD.moneyToWin);
 	});
 
 	it("rewards, without announcing it as expired, a mission completed in time but not rewarded before its expiry", async () => {

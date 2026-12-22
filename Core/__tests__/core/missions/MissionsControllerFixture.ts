@@ -162,6 +162,7 @@ export function stubModelQueries(): {
 	missionSlotDestroy: ReturnType<typeof vi.spyOn>;
 	missionSlotDeletion: ReturnType<typeof vi.spyOn>;
 	missionInfoSave: ReturnType<typeof vi.spyOn>;
+	missionInfoReload: ReturnType<typeof vi.spyOn>;
 } {
 	return {
 		playerSave: vi.spyOn(Player.prototype, "save").mockImplementation(function(this: Player) {
@@ -175,6 +176,9 @@ export function stubModelQueries(): {
 		missionSlotDeletion: vi.spyOn(MissionSlot, "destroy").mockResolvedValue(1),
 		missionInfoSave: vi.spyOn(PlayerMissionsInfo.prototype, "save").mockImplementation(function(this: PlayerMissionsInfo) {
 			return Promise.resolve(markSaved(this));
+		}),
+		missionInfoReload: vi.spyOn(PlayerMissionsInfo.prototype, "reload").mockImplementation(function(this: PlayerMissionsInfo) {
+			return Promise.resolve(this);
 		})
 	};
 }
