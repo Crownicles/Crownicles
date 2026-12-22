@@ -150,6 +150,42 @@ async function mailedActionLink(address) {
 	return [...new JSDOM(mail.HTML).window.document.querySelectorAll("a[href]")].find(anchor => anchor.href.includes("action-token"))?.href ?? null;
 }
 
+async function pageOf(response, url, jar) {
+	return {document: new JSDOM(await response.text()).window.document, status: response.status, url, jar};
+}
+
+/** Goes to an address, then to wherever it leads: the next page, or the app's callback. */
+async function follow(jar, url, formBody) {
+	let current = url;
+	let response = await browse(jar, current, formBody);
+	for (let redirectCount = 0; response.headers.get("location") && redirectCount < MAX_REDIRECTS; redirectCount++) {
+		current = new URL(response.headers.get("location"), current).href;
+		if (current.startsWith(CALLBACK)) return {callback: current};
+		response = await browse(jar, current);
+	}
+	return pageOf(response, current, jar);
+}
+
+function submitForm(page, form, overrides = {}) {
+	const values = new URLSearchParams([...form.querySelectorAll("input[name]")].map(input => [input.name, input.value]));
+	for (const [name, value] of Object.entries(overrides)) values.set(name, value);
+	return follow(page.jar, new URL(form.action || page.url, page.url).href, values);
+}
+
+/** Opens a mailed sign-in link on another device, as a player or a mail scanner would. */
+async function openElsewhere(link, jar = new CookieJar()) {
+	return pageOf(await browse(jar, link), link, jar);
+}
+
+async function approveSignIn(link) {
+	const page = await openElsewhere(link);
+	const form = page.document.querySelector("#crownicles-approval");
+	assert.ok(form, page.document.body.textContent.trim());
+	const approved = await submitForm(page, form);
+	assert.equal(approved.status, 200);
+	assert.equal(approved.document.querySelector("#crownicles-approval"), null);
+}
+
 /** Opens the sign-in page of an application-initiated action meant for one account. */
 async function openAccountAction(action, targetId) {
 	const proof = {verifier: randomUUID().replaceAll("-", "").repeat(2), state: randomUUID()};
@@ -201,6 +237,7 @@ before(async () => {
 	await admin("", "POST", {
 		realm: REALM, enabled: true, sslRequired: "none", duplicateEmailsAllowed: false, verifyEmail: template.verifyEmail, registrationAllowed: template.registrationAllowed,
 		resetPasswordAllowed: template.resetPasswordAllowed,
+		smtpServer: {host: "host.docker.internal", port: "11025", from: "proof@example.test", auth: "false"},
 		eventsListeners: template.eventsListeners,
 		registrationFlow: template.registrationFlow,
 		resetCredentialsFlow: template.resetCredentialsFlow,
@@ -291,12 +328,17 @@ test("real Keycloak: the backfill is read-only by default and can be repeated sa
 	assert.equal(report.linked, 0);
 	assert.ok(report.alreadyLinked >= 2);
 	assert.equal(report.conflicts, 1);
+	assert.deepEqual(report.suspects, [], "Accounts the bot and Discord wrote explain themselves");
 	assert.equal((await admin(`/${REALM}/users/${pendingUser}/federated-identity`)).length, 0);
 	const apply = spawnSync(process.execPath, [new URL("../scripts/linkLegacyDiscordAccounts.mjs", import.meta.url).pathname, "--apply"], {encoding: "utf8", env: {...process.env, KEYCLOAK_URL: BASE, KEYCLOAK_REALM: REALM, KEYCLOAK_CLIENT_ID: CONFIG.clientId, KEYCLOAK_CLIENT_SECRET: CONFIG.clientSecret}});
 	assert.equal(JSON.parse(apply.stdout).linked, 1);
 	assert.equal((await admin(`/${REALM}/users/${pendingUser}/federated-identity`))[0].userId, pendingId);
 	const repeat = spawnSync(process.execPath, [new URL("../scripts/linkLegacyDiscordAccounts.mjs", import.meta.url).pathname, "--apply"], {encoding: "utf8", env: {...process.env, KEYCLOAK_URL: BASE, KEYCLOAK_REALM: REALM, KEYCLOAK_CLIENT_ID: CONFIG.clientId, KEYCLOAK_CLIENT_SECRET: CONFIG.clientSecret}});
 	assert.equal(JSON.parse(repeat.stdout).linked, 0);
+	const forgerId = await createUser({username: "forged-discord-id", email: "forged-discord-id@example.test", enabled: true, attributes: {discordId: [DISCORD_ID]}});
+	const audit = spawnSync(process.execPath, [new URL("../scripts/linkLegacyDiscordAccounts.mjs", import.meta.url).pathname], {encoding: "utf8", env: {...process.env, KEYCLOAK_URL: BASE, KEYCLOAK_REALM: REALM, KEYCLOAK_CLIENT_ID: CONFIG.clientId, KEYCLOAK_CLIENT_SECRET: CONFIG.clientSecret}});
+	assert.deepEqual(JSON.parse(audit.stdout).suspects, [forgerId], "A Discord ID no identity proves must be reported");
+	await admin(`/${REALM}/users/${forgerId}`, "DELETE");
 });
 
 test("real Keycloak: registration still rejects a missing email", async () => {
@@ -468,7 +510,7 @@ test("real Keycloak: Discord's public name survives without a global display nam
 
 test("real Keycloak: a password-bearing account defaults to an emailed link and keeps password optional", async () => {
 	const template = JSON.parse(readFileSync(new URL("../realm.json", import.meta.url), "utf8"));
-	await admin(`/${REALM}`, "PUT", {browserFlow: template.browserFlow, loginTheme: "crownicles", emailTheme: "crownicles", smtpServer: {host: "host.docker.internal", port: "11025", from: "proof@example.test", auth: "false"}});
+	await admin(`/${REALM}`, "PUT", {browserFlow: template.browserFlow, loginTheme: "crownicles", emailTheme: "crownicles"});
 	const email = "password-optional-proof@example.test";
 	const username = "password-optional-proof";
 	const userId = await createUser({username, email, emailVerified: true, enabled: true, credentials: [{type: "password", value: "synthetic-password-only", temporary: false}]});
@@ -486,8 +528,7 @@ test("real Keycloak: a password-bearing account defaults to an emailed link and 
 	assert.equal(waiting.querySelector("input[type=password]"), null);
 	const link = await mailedActionLink(email);
 	assert.ok(link, "A sign-in email must be sent");
-	const opened = await fetch(link);
-	assert.equal(opened.status, 200);
+	await approveSignIn(link);
 	const carryOn = waiting.querySelector("#crownicles-link-continue");
 	const completed = await browse(jar, carryOn.href);
 	assert.ok(completed.headers.get("location")?.startsWith(CALLBACK));
@@ -517,8 +558,8 @@ test("real Keycloak: a password-bearing account defaults to an emailed link and 
 	assert.equal((await exchangeCode(passwordResult.headers.get("location"), passwordProof)).sub, userId);
 });
 
-async function openPasswordAction(targetId, username) {
-	const {jar, proof, document: entryDocument} = await openAccountAction("UPDATE_PASSWORD", targetId);
+async function openPasswordAction(targetId, username, action = "UPDATE_PASSWORD") {
+	const {jar, proof, document: entryDocument} = await openAccountAction(action, targetId);
 	const entryForm = entryDocument.querySelector("form");
 	const waitingResponse = await browse(jar, entryForm.action, new URLSearchParams({username}));
 	const waiting = new JSDOM(await waitingResponse.text()).window.document;
@@ -564,6 +605,203 @@ test("real Keycloak: the intended account completes its password action with a c
 	assert.equal(callback.searchParams.get("kc_action_status"), "success");
 	assert.ok(callback.searchParams.get("code"));
 	assert.equal((await exchangeCode(callback.href, proof)).sub, targetId);
+});
+
+/** Fields a player could add to a form to write what only the services may. */
+function forgedAttributes(ownId) {
+	const attributes = {
+		discordId: "923456789012340001", gameUsername: "Forged", discordEmail: "forged@example.test", discordEmailVerified: "true", registrationPending: "false",
+		accountCollisionResolution: JSON.stringify({version: 1, keptId: ownId, deletedId: legacyId, discordId: "1", email: "forged@example.test", choice: "email"})
+	};
+	return Object.fromEntries(Object.entries(attributes).flatMap(([name, value]) => [[name, value], [`user.attributes.${name}`, value]]));
+}
+
+test("real Keycloak: a player can never write the attributes of the services, even once undeclared ones are open", async () => {
+	const profileRoute = `/${REALM}/users/profile`;
+	const declared = await admin(profileRoute);
+	// The state an old realm is migrated to: what is sealed must not depend on the policy
+	await admin(profileRoute, "PUT", {...declared, unmanagedAttributePolicy: "ENABLED"});
+	try {
+		const username = `forger-${randomUUID().slice(0, 8)}`;
+		const signup = await authorize(true);
+		await submitForm(signup, signup.document.querySelector("form"), {username, email: `${username}@example.test`, ...forgedAttributes("unknown")});
+		const [registered] = await admin(`/${REALM}/users?username=${username}&exact=true`);
+		assert.deepEqual(registered.attributes, {gameUsername: [username], registrationPending: ["true"]});
+
+		const ownId = await createUser({username: `${username}-2`, email: `${username}-2@example.test`, emailVerified: true, enabled: true, attributes: {language: ["fr"], discordId: ["923456789012340002"]}, credentials: [{type: "password", value: "synthetic-password-only", temporary: false}]});
+		const {response, jar} = await openPasswordAction(ownId, `${username}-2`, "UPDATE_PROFILE");
+		const page = await pageOf(response, BASE, jar);
+		const form = page.document.querySelector("form");
+		assert.equal(page.document.querySelector("input[name*=discordId]"), null, "The attributes of the services must not be shown either");
+		await submitForm(page, form, forgedAttributes(ownId));
+		assert.deepEqual((await admin(`/${REALM}/users/${ownId}`)).attributes, {language: ["fr"], discordId: ["923456789012340002"]});
+	}
+	finally {
+		await admin(profileRoute, "PUT", declared);
+	}
+});
+
+test("real Keycloak: importing the template keeps the attributes of the services sealed", async () => {
+	const template = JSON.parse(readFileSync(new URL("../realm.json", import.meta.url), "utf8"));
+	const imported = `${REALM}-import`;
+	await fetch(`${BASE}/admin/realms/${imported}`, {method: "DELETE", headers: {Authorization: `Bearer ${adminToken}`}});
+	await admin("", "POST", {...template, id: undefined, realm: imported});
+	try {
+		const live = await admin(`/${imported}/users/profile`);
+		assert.equal(live.unmanagedAttributePolicy, "ADMIN_EDIT");
+		for (const name of ["discordId", "gameUsername", "accountCollisionResolution"]) {
+			assert.deepEqual(live.attributes.find(attribute => attribute.name === name)?.permissions, {view: ["admin"], edit: ["admin"]});
+		}
+	}
+	finally {
+		await admin(`/${imported}`, "DELETE");
+	}
+});
+
+/** Asks for a sign-in link and returns the page waiting for it, with the link that was sent. */
+async function requestSignInLink(email) {
+	const proof = {verifier: randomUUID().replaceAll("-", "").repeat(2), state: randomUUID()};
+	const jar = new CookieJar();
+	const url = authorizationUrl({credentials: true, ...proof});
+	const entry = await pageOf(await browse(jar, url), url, jar);
+	const waiting = await submitForm(entry, entry.document.querySelector("form"), {username: email});
+	assert.ok(waiting.document.querySelector("#crownicles-link-status"));
+	return {proof, waiting, link: await mailedActionLink(email)};
+}
+
+async function linkState({waiting}) {
+	const response = await fetch(waiting.document.querySelector("#crownicles-link-status").dataset.polling);
+	return (await response.json()).state;
+}
+
+function carryOn({waiting}) {
+	return follow(waiting.jar, new URL(waiting.document.querySelector("#crownicles-link-continue").href, waiting.url).href);
+}
+
+test("real Keycloak: opening a sign-in link elsewhere signs nobody in until it is approved", async () => {
+	const email = `link-elsewhere-${randomUUID()}@example.test`;
+	const username = `elsewhere-${randomUUID().slice(0, 8)}`;
+	const userId = await createUser({username, email, emailVerified: true, enabled: true});
+	const request = await requestSignInLink(email);
+	const otherBrowser = new CookieJar();
+	// Twice in the same foreign browser: the first opening must not make it pass for the one that asked
+	for (let opening = 0; opening < 2; opening++) {
+		const opened = await openElsewhere(request.link, otherBrowser);
+		assert.ok(opened.document.querySelector("#crownicles-approval"), opened.document.body.textContent.trim());
+		assert.ok(opened.document.body.textContent.includes(username), "The page must name the account someone asks for");
+		assert.equal(await linkState(request), "pending");
+	}
+	const early = await carryOn(request);
+	assert.equal(early.callback, undefined, "The link was only opened, not approved");
+	assert.ok(early.document.querySelector("#crownicles-link-status"), "The browser that asked keeps waiting");
+	const page = await openElsewhere(request.link);
+	const forged = await submitForm(page, page.document.querySelector("#crownicles-approval"), {code: "guessed"});
+	assert.ok(forged.document.body.textContent.length);
+	assert.equal(await linkState(request), "pending", "A guessed code approves nothing");
+	await approveSignIn(request.link);
+	assert.equal(await linkState(request), "confirmed");
+	const completed = await carryOn({waiting: early});
+	assert.ok(completed.callback, completed.document?.body.textContent.trim());
+	assert.equal((await exchangeCode(completed.callback, request.proof)).sub, userId);
+});
+
+test("real Keycloak: opening a sign-in link in the browser that asked for it carries on without any approval", async () => {
+	const email = `link-here-${randomUUID()}@example.test`;
+	const userId = await createUser({username: `here-${randomUUID().slice(0, 8)}`, email, emailVerified: true, enabled: true});
+	const request = await requestSignInLink(email);
+	const opened = await pageOf(await browse(request.waiting.jar, request.link), request.link, request.waiting.jar);
+	assert.equal(opened.status, 200);
+	assert.equal(opened.document.querySelector("#crownicles-approval"), null);
+	assert.equal(await linkState(request), "confirmed");
+	const completed = await carryOn(request);
+	assert.ok(completed.callback, completed.document?.body.textContent.trim());
+	assert.equal((await exchangeCode(completed.callback, request.proof)).sub, userId);
+});
+
+test("real Keycloak: a link sent to one account never signs in to another one asked for meanwhile", async () => {
+	const own = `swap-own-${randomUUID()}@example.test`;
+	const target = `swap-target-${randomUUID()}@example.test`;
+	await createUser({username: `swap-own-${randomUUID().slice(0, 8)}`, email: own, emailVerified: true, enabled: true});
+	const targetId = await createUser({username: `swap-target-${randomUUID().slice(0, 8)}`, email: target, emailVerified: true, enabled: true});
+	const request = await requestSignInLink(own);
+	await browse(request.waiting.jar, new URL(request.waiting.document.querySelector("#crownicles-link-continue").href, request.waiting.url).href, new URLSearchParams({username: target}));
+	await browse(request.waiting.jar, request.link);
+	const completed = await carryOn(request);
+	if (completed.callback) assert.notEqual((await exchangeCode(completed.callback, request.proof)).sub, targetId);
+});
+
+test("real Keycloak: an address Discord has not verified is neither trusted nor taken from its owner", async () => {
+	const discordId = "923456789012340010";
+	const email = `unverified-${randomUUID()}@example.test`;
+	profile = {id: discordId, username: "unverified", global_name: "Unverified", email, verified: false};
+	const session = await authorize();
+	assert.equal(session.provider, "discord", session.document?.body.textContent.trim());
+	const stranger = await admin(`/${REALM}/users/${session.sub}`);
+	assert.equal(stranger.email, undefined);
+	assert.equal(stranger.emailVerified, false);
+	const username = `owner-${randomUUID().slice(0, 8)}`;
+	const signup = await authorize(true);
+	const waiting = await submitForm(signup, signup.document.querySelector("form"), {username, email});
+	assert.ok(waiting.document.querySelector("#crownicles-link-status"), waiting.document.body.textContent.trim());
+	const [owner] = await admin(`/${REALM}/users?email=${encodeURIComponent(email)}&exact=true`);
+	assert.equal(owner.username, username);
+	// Once the owner is there, the same unverified claim does not even lead to their account
+	profile = {...profile, id: "923456789012340011"};
+	const other = await authorize();
+	assert.equal(other.provider, "discord", other.document?.body.textContent.trim());
+	assert.notEqual(other.sub, owner.id);
+});
+
+test("real Keycloak: an address Discord verified is trusted from the first sign-in", async () => {
+	const email = `verified-${randomUUID()}@example.test`;
+	profile = {id: "923456789012340012", username: "verified", global_name: "Verified", email, verified: true};
+	const created = await admin(`/${REALM}/users/${(await authorize()).sub}`);
+	assert.equal(created.email, email);
+	assert.equal(created.emailVerified, true);
+});
+
+/** Signs in with a Discord account whose verified address belongs to an existing account, up to the proof asked for. */
+async function startLinking({discordId, email}) {
+	profile = {id: discordId, username: "linking", global_name: "Linking", email, verified: true};
+	const confirmation = await authorize();
+	assert.ok(confirmation.document?.body.textContent.includes(email), "The existing account must be named first");
+	return submitForm(confirmation, confirmation.document.querySelector("form"), {submitAction: "linkAccount"});
+}
+
+async function assertLinked({discordId, userId}) {
+	assert.equal((await admin(`/${REALM}/users/${userId}/federated-identity`))[0]?.userId, discordId);
+	assert.deepEqual((await admin(`/${REALM}/users/${userId}`)).attributes?.discordId, [discordId], "The bot finds its players by this attribute");
+	assert.equal((await authorize()).sub, userId);
+}
+
+test("real Keycloak: an account without a password links Discord with the mail sent to its address", async () => {
+	const discordId = "923456789012340020";
+	const email = `link-mail-${randomUUID()}@example.test`;
+	const userId = await createUser({username: `linkmail-${randomUUID().slice(0, 8)}`, email, emailVerified: true, enabled: true});
+	const proofPage = await startLinking({discordId, email});
+	assert.equal(proofPage.document.querySelector("input[type=password]"), null, "It has no password to give");
+	const link = await mailedActionLink(email);
+	assert.ok(link, `The owner must receive the link: ${proofPage.document.body.textContent.trim()}`);
+	const elsewhere = await openElsewhere(link);
+	assert.equal(elsewhere.status, 200);
+	assert.equal((await admin(`/${REALM}/users/${userId}/federated-identity`)).length, 0, "Opening the mail elsewhere is not enough to link");
+	const linked = await follow(proofPage.jar, link);
+	assert.ok(linked.callback, `Linking must end in the app: ${linked.document?.body.textContent.trim()}`);
+	await assertLinked({discordId, userId});
+});
+
+test("real Keycloak: an account with a password may link Discord with it instead of the mail", async () => {
+	const discordId = "923456789012340021";
+	const email = `link-password-${randomUUID()}@example.test`;
+	const userId = await createUser({username: `linkpass-${randomUUID().slice(0, 8)}`, email, emailVerified: true, enabled: true, credentials: [{type: "password", value: "synthetic-password-only", temporary: false}]});
+	const mailPage = await startLinking({discordId, email});
+	const methods = await submitForm(mailPage, mailPage.document.querySelector("#kc-select-try-another-way-form"), {tryAnotherWay: "on"});
+	const password = [...methods.document.querySelectorAll("button[name=authenticationExecution]")].at(-1);
+	const passwordPage = await submitForm(methods, password.closest("form"), {authenticationExecution: password.value});
+	assert.ok(passwordPage.document.querySelector("input[type=password]"), passwordPage.document.body.textContent.trim());
+	const linked = await submitForm(passwordPage, passwordPage.document.querySelector("form"), {password: "synthetic-password-only"});
+	assert.ok(linked.callback, linked.document?.body.textContent.trim());
+	await assertLinked({discordId, userId});
 });
 
 async function brokeredEmailAction(targetId) {
@@ -615,7 +853,7 @@ test("real Keycloak: confirming a registration retires only its pending marker",
 	assert.deepEqual(pending.attributes.gameUsername, [username]);
 	const link = await mailedActionLink(email);
 	assert.ok(link);
-	assert.equal((await fetch(link)).status, 200);
+	await approveSignIn(link);
 	const completed = await browse(signup.jar, waiting.querySelector("#crownicles-link-continue").href);
 	assert.ok(completed.headers.get("location")?.startsWith(CALLBACK));
 	const confirmed = await admin(`/${REALM}/users/${pending.id}`);
@@ -680,4 +918,23 @@ test("real Keycloak: the realm drift check reports a removed account guard and o
 	assert.ok(!(await admin(`/${REALM}/authentication/flows`)).some(flow => flow.alias.includes(" staged ")), "No staged copy may remain");
 	assert.equal((await signUpDuringAccountAction(targetId)).response.status, 400);
 	assert.deepEqual(realmDrift("--apply").report, {mode: "apply", applied: [], drift: []});
+});
+
+test("real Keycloak: the realm drift check covers the sealed attributes, the Discord mappers and the linking flow", async () => {
+	const profileRoute = `/${REALM}/users/profile`;
+	const discordRoute = `/${REALM}/identity-provider/instances/discord`;
+	const declared = await admin(profileRoute);
+	await admin(profileRoute, "PUT", {...declared, unmanagedAttributePolicy: "ENABLED", attributes: declared.attributes.filter(attribute => attribute.name !== "discordId")});
+	const mapper = (await admin(`${discordRoute}/mappers`)).find(candidate => candidate.name === "Verified address only");
+	await admin(`${discordRoute}/mappers/${mapper.id}`, "DELETE");
+	await admin(discordRoute, "PUT", {...await admin(discordRoute), firstBrokerLoginFlowAlias: "first broker login"});
+	const changed = ["identityProviderMappers.discord.Verified address only", "identityProviders.discord.firstBrokerLoginFlowAlias", "userProfile.attributes.discordId", "userProfile.unmanagedAttributePolicy"];
+	const audit = realmDrift();
+	assert.equal(audit.status, 1);
+	assert.deepEqual(audit.report.drift.map(difference => difference.setting).sort(), changed);
+	assert.equal((await admin(profileRoute)).unmanagedAttributePolicy, "ENABLED", "The default run must not change the realm");
+	const applied = realmDrift("--apply");
+	assert.equal(applied.status, 0, JSON.stringify(applied.report));
+	assert.deepEqual(applied.report.applied.sort(), changed);
+	assert.equal((await admin(profileRoute)).unmanagedAttributePolicy, "ADMIN_EDIT");
 });

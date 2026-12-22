@@ -20,7 +20,10 @@ The image is built from [Dockerfile](./Dockerfile). It adds the
 and compiles the Crownicles `account-policy` extension. The browser, post-broker, registration and
 forgotten-password flows use the account target guard, so an application-initiated email/password
 action only ever runs on the account it was opened for; the registration flow also refuses reserved bot
-usernames before creating a user. Every Keycloak importing the realm needs this image. After a change,
+usernames before creating a user. The extension also makes a sign-in link ask for an approval when it is
+opened away from the browser that requested it (see [Sign-in links](#sign-in-links)): it extends a class of
+the magic link extension, so the version in [pom.xml](extensions/account-policy/pom.xml) and the one the
+Dockerfile installs change together. Every Keycloak importing the realm needs this image. After a change,
 run `docker compose build keycloak`.
 
 ## Choosing the address Keycloak answers on
@@ -45,10 +48,10 @@ After changing it, recreate Keycloak so the issuer is updated:
 docker compose --env-file .env up -d --force-recreate keycloak
 ```
 
-Note that the shipped realm has `sslRequired` set to `none`, because this whole setup serves plain
-HTTP. Leaving the default `external` makes Keycloak reject requests as soon as it sees the client
-address as public, which happens with some Docker networking setups even on a local machine. A real
-deployment must raise it back and serve Keycloak over HTTPS.
+The shipped realm keeps `sslRequired` at `external`, which a real deployment needs, served over HTTPS.
+This local setup serves plain HTTP: if Keycloak sees your address as public, as some Docker networking
+setups cause, it answers `HTTPS required`. Lower the *running* local realm then, never the file:
+`kcadm.sh update realms/Crownicles -s sslRequired=NONE`.
 
 Keycloak waits for MariaDB to be healthy, then creates its tables on its first startup.
 
@@ -105,9 +108,10 @@ Manage -> Clients -> discord -> Credentials -> Client Secret -> Regenerate
 
 A deployed realm is never replaced by [realm.json](realm.json), which holds placeholders instead of
 users, keys and secrets. [realmDrift.mjs](scripts/realmDrift.mjs) compares only the account settings
-the game relies on: the custom browser, registration, forgotten-password and post-broker flows with
-their steps and configuration, their bindings, the Discord provider's post-broker flow, the event
-listeners and the sign-up switches.
+the game relies on: the custom browser, registration, forgotten-password, first Discord sign-in and
+post-broker flows with their steps and configuration, their bindings, the Discord provider's flows and
+mappers, the event listeners, the sign-up switches, and the user profile (the policy of undeclared
+attributes and the permissions of those only the services may write).
 
 ```bash
 KEYCLOAK_URL=... KEYCLOAK_REALM=... KEYCLOAK_CLIENT_ID=... KEYCLOAK_CLIENT_SECRET=... \
@@ -155,30 +159,32 @@ name through its *username* mapper, so a returning player is matched to the acco
 holds their progress instead of getting a second one. Changing the mapper template would cut
 existing players from their progress.
 
-The first login flow is the built-in `first broker login`. When the username already exists it asks
-the player to confirm the link, then requires a proof of ownership through *Account verification
-options*, which reads in priority order:
+The first login flow is `crownicles first broker login`. When the address or the username already
+belongs to an account, it asks the player to confirm the link, then for a proof of ownership, whichever
+they pick:
 
-1. `idp-email-verification` — a mail is sent to the address already on the account;
-2. *Verify Existing Account by Re-authentication* — **conditional**: `conditional-user-configured`
-   skips it when the account carries no password to re-enter;
-3. `idp-auto-link` — last resort.
+- `idp-email-verification`: a mail is sent to the address already on the account. This is the default,
+  since signing up asks for no password;
+- `idp-username-password-form`: the password of the account, if it has one.
 
-The third step is what keeps the migration working. An account created by the bot has **neither an
-address nor a password**: it has nothing to prove, and nothing an attacker could be given. Step 1
-fails for lack of an address, step 2 is skipped for lack of a password, and the brokered identity is
-attached. The Discord address then lands on the account through `emailClaim`, and from that point on
-step 1 guards it.
+Nothing links without a proof: this closes the takeover path described in
+[#4767](https://github.com/Crownicles/Crownicles/issues/4767), where registering under someone else's
+address captured their Discord identity. `idp-auto-link` must not come back as a last resort: Keycloak
+would offer it next to the other methods, to anyone.
 
-Conversely an account that does carry credentials never reaches step 3, because a satisfied
-conditional sub-flow is treated as required and takes precedence over the alternatives. This is what
-closes the takeover path described in
-[#4767](https://github.com/Crownicles/Crownicles/issues/4767): registering under someone else's
-address no longer captures their Discord identity.
+An account created by the bot before the provider existed has **neither an address nor a password**, so
+it can prove nothing here. The backfill below links it beforehand; without it, that player cannot sign in
+through Discord.
 
-> The precedence of a satisfied `CONDITIONAL` sub-flow over its sibling `ALTERNATIVE` executions is
-> the load-bearing assumption here. Replay both cases against a real Keycloak before deploying: a
-> legacy `discord-<id>` account, and an account holding a password.
+The `discordId` mapper is `FORCE`, so an account linked this way gets the attribute the bot finds its
+players by.
+
+### Unverified Discord addresses
+
+Discord also gives addresses it has not verified. The `Verified address only` mapper
+(`crownicles-verified-address-only`) forgets them before the first login flow: they are not written on the
+account, match nobody and stay available to their owner. `trustEmail` relies on it, and must never be on
+without that mapper. The account gets its address at the first sign-in after Discord verified it.
 
 ## Historical Discord Accounts and Email Collisions
 
@@ -248,27 +254,31 @@ collision flow to settle. The
 avoid retroactive email requirements on historical accounts. Email remains required
 by the registration profile and `verifyEmail` stays enabled.
 
-Deployment order:
+Deployment order, on an existing realm:
 
 1. Back up the realm and user data. Put login, registration and bot account creation
   into maintenance so identity ownership cannot change during the operation.
-2. Apply the targeted provider and required-action changes to the deployed realm.
-  Do not replace the live realm with this template: it contains placeholders and
-  does not contain live users, keys or service-client configuration.
-  Build/deploy the image before switching the browser and registration flows to the
-  Crownicles extension executions. Set Discord's `postBrokerLoginFlowAlias` to
-  `crownicles post broker login` as well: a brokered login skips the remainder of the
-  browser flow. Enable the `crownicles-registration-confirmation` event listener.
-  `node keycloak/scripts/realmDrift.mjs --apply` does all of this once the image runs
-  (see [Keeping a deployed realm in line](#keeping-a-deployed-realm-in-line)).
-3. Compile Lib with `pnpm --dir Lib run tsc`. Provide `KEYCLOAK_URL`,
-  `KEYCLOAK_REALM`, `KEYCLOAK_CLIENT_ID` and `KEYCLOAK_CLIENT_SECRET` through the
-  operator's environment, using a service account with query/view/manage-users.
-4. Run `node keycloak/scripts/linkLegacyDiscordAccounts.mjs` for a read-only audit.
-  Resolve every conflict manually before applying. Never use email alone as proof
-  that two game accounts should be merged.
-5. Run the same command with `--apply`, then repeat the read-only audit. Conflicts
+2. Deploy the new image and its theme (`docker compose build keycloak`, then `docker compose up -d keycloak`).
+  It must run before the realm is changed: the flows and mappers use its extensions. Do not replace the live
+  realm with this template: it contains placeholders and does not contain live users, keys or
+  service-client configuration.
+3. Compile Lib with `pnpm --dir Lib run tsc`, then run `node keycloak/scripts/realmDrift.mjs` and keep its
+  report. A `userProfile.unmanagedAttributePolicy` at `ENABLED` means players could write the attributes of
+  the services until now: a realm created before Keycloak 24 is in that state unless someone changed it.
+  Run it again with `--apply`, then without: the last report must read `"drift": []`. Only a missing
+  Discord provider stays reported; create it by hand, then apply again to add its flows and mappers.
+4. Provide `KEYCLOAK_URL`, `KEYCLOAK_REALM`, `KEYCLOAK_CLIENT_ID` and `KEYCLOAK_CLIENT_SECRET` through the
+  operator's environment, using a service account with query/view/manage-users, and run
+  `node keycloak/scripts/linkLegacyDiscordAccounts.mjs` for a read-only audit. Resolve every conflict
+  manually before applying. Never use email alone as proof that two game accounts should be merged.
+  Also examine each account of `suspects`: it carries a Discord ID no identity proves, or a pending choice
+  between two accounts. Sealing the attributes keeps the values already there, so remove those that are
+  not genuine before anyone signs in.
+5. Run the same command with `--apply`, then repeat the read-only audit. Conflicts and suspects
   produce a nonzero exit code; repeated successful links are no-ops.
+  If the Discord provider already served, look for addresses trusted without Discord's verification:
+  `kcadm.sh get users -r Crownicles -q "q=discordEmailVerified:false" --fields id,username,email,emailVerified`.
+  On each account whose address came from Discord, remove the address or mark it as not verified.
 6. Test a historical player and a distinct email account before leaving maintenance.
 
 The reproducible laboratory test is `bash keycloak/tests/run-integration.sh`, which the
@@ -283,7 +293,8 @@ synthetic OAuth provider on port 18181; it must not run against a shared or depl
 proves the broker/token identity, conflict refusal, backfill behavior, both choices with real PKCE
 tokens, losing-identity deletion, subsequent Discord login, registration email constraints, the
 account guard on every way into an application-initiated action (sign-in, Discord, sign-up,
-forgotten password) and the realm drift check; not a live Discord consent screen.
+forgotten password), the approval of sign-in links, unverified Discord addresses, linking with a mail or a
+password, the sealed attributes (after an import too) and the realm drift check; not a live Discord consent screen.
 
 ## Sending mail
 
@@ -319,6 +330,18 @@ Set them in *Realm settings → Email*, never in the versioned file. Watch out f
 Brevo **blocks** at the daily quota, it does not overflow into paid usage. The app has to cope with a
 mail that will not arrive, and an alert on the daily count gives the warning needed to switch relays
 by hand — Scaleway Transactional Email being the fallback, at €0.25 per 1 000 after the first 300.
+
+## Sign-in links
+
+A sign-in link carries on at once in the browser that asked for it. Opened anywhere else, it shows a page
+naming the account and asking to approve the sign-in: nothing happens until its button is pressed.
+Otherwise whoever knows a player's name could ask for a link and be signed in as soon as the player, or
+the scanner of their mail provider, opened it. On a phone the mail usually opens in another browser than the
+one the game uses, so this page is part of the normal path there.
+
+`SignInLinkGuard` replaces the link handler of the magic link extension, which has no such option: it has the
+same identifier with a higher order, the way Keycloak lets a provider be overridden. `SignInApproval` serves
+the approval under `/realms/{realm}/crownicles-sign-in`: a reverse proxy filtering paths must let it through.
 
 ## Looking like the game
 
@@ -360,10 +383,8 @@ exfiltrate what is being typed, through attribute selectors and background image
 
 A few settings in `realm.json` are deliberate and easy to undo by accident:
 
-- **`sslRequired` is `external`**, which is what production needs. Locally Keycloak sometimes sees a
-  public client address — a VPN, or Docker's own NAT — and then answers `HTTPS required` to
-  everything. The fix is to lower the *running* realm, never the file:
-  `kcadm.sh update realms/Crownicles -s sslRequired=NONE`.
+- **`sslRequired` is `external`**, which is what production needs. See
+  [Choosing the address Keycloak answers on](#choosing-the-address-keycloak-answers-on) for local setups.
 - **Sign-up is Keycloak's own page, with `verifyEmail` on.** The app opens it with `prompt=create`.
   It asks for a username and an address only. The emailed link confirms ownership and signs the
   player in; a password remains optional and can be configured later from settings.
@@ -372,13 +393,16 @@ A few settings in `realm.json` are deliberate and easy to undo by accident:
   marks the registration as pending. It does not apply to the bot's Admin API creation path.
   `PendingRegistrations` only releases expired unverified registrations through a paginated
   attribute search; it no longer repairs users from a bounded list of `REGISTER` events.
-- **Unmanaged attributes are `ADMIN_EDIT`.** `discordId`, `gameUsername` and `language` are not
-  declared in the user profile, so only the Admin API writes them. Under `ENABLED` a player could
-  set their own `discordId` — from the account console, or by adding a field to the sign-up
-  form — and be taken for another player by the bot. ⚠️ Importing `realm.json` resets the policy
-  to `ENABLED`: the file declares Keycloak 22, and the migration to 24 enables unmanaged attributes
-  to preserve the behaviour of the time. Set it back after every import, in *Realm settings → User
-  profile → Unmanaged attributes*.
+- **The attributes of the services are sealed.** `discordId`, `gameUsername`, `language`, the other
+  `discord*` ones, `accountCollisionResolution` and `registrationPending` are declared in the user profile
+  with admin-only permissions: the Admin API reads and writes them, players neither see nor change them. A
+  player able to write them could pass for another one with the bot, or have another account deleted. A new
+  attribute written by a service must be declared the same way. Undeclared attributes are `ADMIN_EDIT` as
+  a second barrier.
+- **`keycloakVersion` is `23.0.0` and the realm attribute `userProfileEnabled` is `true`**, for the import
+  to keep that profile: from an older version, the migrations either drop it or open undeclared attributes
+  to players. Keycloak removes the attribute itself. Do not raise the version further without exporting the
+  realm again: later migrations add client scopes the tokens need.
 - **The account console is off.** The `account-console` client is disabled and the default roles
   no longer grant `manage-account` nor `view-profile`. The app covers what it offered: the account
   deletion goes through RestWs, and a forgotten password through the sign-in page.

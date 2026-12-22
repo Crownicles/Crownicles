@@ -45,18 +45,32 @@ function isLegacyCandidate(user) {
 	return Boolean(discordId) && user.username === `discord-${discordId}`;
 }
 
+/**
+ * Attributes only the services write, found on an account they do not explain: before the user profile sealed them, a
+ * player could have written them. A choice between two accounts may also just be waiting to be finished.
+ */
+async function isSuspect(config, user) {
+	if (user.attributes?.accountCollisionResolution) return true;
+	const discordId = user.attributes?.discordId?.[0];
+	if (!discordId || isLegacyCandidate(user)) return false;
+	const {identities} = payloadOf(await KeycloakUtils.getFederatedIdentities(config, user.id), "inspect identities");
+	return discordLinkState(identities, discordId) !== "alreadyLinked";
+}
+
 async function run() {
 	const apply = applyRequested();
 	const config = configuration();
 	const totals = {scanned: 0, candidates: 0, alreadyLinked: 0, needsLink: 0, linked: 0, conflicts: 0};
+	const suspects = [];
 	for await (const user of allUsers(config)) {
 		totals.scanned++;
+		if (await isSuspect(config, user)) suspects.push(user.id);
 		if (!isLegacyCandidate(user)) continue;
 		totals.candidates++;
 		await processCandidate(config, user, {apply, totals});
 	}
-	console.log(JSON.stringify({mode: apply ? "apply" : "read-only", ...totals}, null, 2));
-	if (totals.conflicts) process.exitCode = 1;
+	console.log(JSON.stringify({mode: apply ? "apply" : "read-only", ...totals, suspects}, null, 2));
+	if (totals.conflicts || suspects.length) process.exitCode = 1;
 }
 
 function discordLinkState(identities, discordId) {

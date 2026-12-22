@@ -13,6 +13,7 @@ const REFERENCING_BINDINGS = [...FLOW_BINDINGS, "directGrantFlow", "clientAuthen
 const PROVIDER_FLOWS = ["firstBrokerLoginFlowAlias", "postBrokerLoginFlowAlias"];
 const PRIORITY_STEP = 10;
 const TEMPLATE = JSON.parse(readFileSync(new URL("../realm.json", import.meta.url), "utf8"));
+const USER_PROFILE = JSON.parse(TEMPLATE.components["org.keycloak.userprofile.UserProfileProvider"][0].config["kc.user.profile.config"][0]);
 
 function configuration() {
 	const names = {url: "KEYCLOAK_URL", realm: "KEYCLOAK_REALM", clientId: "KEYCLOAK_CLIENT_ID", clientSecret: "KEYCLOAK_CLIENT_SECRET"};
@@ -49,7 +50,8 @@ async function adminApi(config) {
 }
 
 async function liveRealm(api) {
-	return (await api("POST", "/partial-export?exportClients=false&exportGroupsAndRoles=false")).body;
+	const {body: realm} = await api("POST", "/partial-export?exportClients=false&exportGroupsAndRoles=false");
+	return {...realm, userProfile: (await api("GET", "/users/profile")).body};
 }
 
 function byPriority(executions) {
@@ -80,20 +82,58 @@ function flowShape(realm, alias) {
 
 /** The custom flows the realm must run, as the template's bindings and identity providers name them. */
 function managedFlows() {
-	const aliases = [...FLOW_BINDINGS.map(binding => TEMPLATE[binding]), ...TEMPLATE.identityProviders.map(provider => provider.postBrokerLoginFlowAlias)];
+	const aliases = [...FLOW_BINDINGS.map(binding => TEMPLATE[binding]), ...TEMPLATE.identityProviders.flatMap(provider => PROVIDER_FLOWS.map(field => provider[field]))];
 	return [...new Set(aliases.filter(alias => alias && !findFlow(TEMPLATE, alias).builtIn))];
 }
 
 function providerDrift(live) {
-	return TEMPLATE.identityProviders.filter(provider => provider.postBrokerLoginFlowAlias).flatMap(provider => {
+	return TEMPLATE.identityProviders.flatMap(provider => PROVIDER_FLOWS.filter(field => provider[field]).flatMap(field => {
 		const actual = live.identityProviders?.find(candidate => candidate.alias === provider.alias);
-		return actual?.postBrokerLoginFlowAlias === provider.postBrokerLoginFlowAlias ? [] : [{
-			setting: `identityProviders.${provider.alias}.postBrokerLoginFlowAlias`,
+		return actual?.[field] === provider[field] ? [] : [{
+			setting: `identityProviders.${provider.alias}.${field}`,
 			provider: actual ? provider.alias : null,
-			expected: provider.postBrokerLoginFlowAlias,
-			actual: actual ? actual.postBrokerLoginFlowAlias ?? null : "missing provider"
+			field,
+			expected: provider[field],
+			actual: actual ? actual[field] ?? null : "missing provider"
 		}];
-	});
+	}));
+}
+
+/** What a mapper does, without the identifiers and the empty options Keycloak adds to it. */
+function mapperShape({identityProviderMapper, config}) {
+	return {identityProviderMapper, config: Object.fromEntries(Object.entries(config ?? {}).filter(([, value]) => value))};
+}
+
+/** The mappers decide which Discord claims are trusted. Those of a missing provider wait for it. */
+function mapperDrift(live) {
+	return TEMPLATE.identityProviderMappers
+		.filter(mapper => live.identityProviders?.some(provider => provider.alias === mapper.identityProviderAlias))
+		.flatMap(mapper => {
+			const actual = live.identityProviderMappers?.find(candidate => candidate.identityProviderAlias === mapper.identityProviderAlias && candidate.name === mapper.name);
+			return actual && isDeepStrictEqual(mapperShape(actual), mapperShape(mapper)) ? [] : [{
+				setting: `identityProviderMappers.${mapper.identityProviderAlias}.${mapper.name}`, mapper, id: actual?.id ?? null, expected: "as in realm.json", actual: actual ? "different" : "missing"
+			}];
+		});
+}
+
+/** Attributes only the services write: a player able to edit one could take over another account. */
+function sealedAttributes() {
+	return USER_PROFILE.attributes.filter(attribute => !attribute.permissions.edit.includes("user"));
+}
+
+function sealingOf(attribute) {
+	return attribute ? {view: [...attribute.permissions?.view ?? []].sort(), edit: [...attribute.permissions?.edit ?? []].sort()} : null;
+}
+
+function profileDrift({userProfile}) {
+	const policy = userProfile.unmanagedAttributePolicy ?? null;
+	const differences = policy === USER_PROFILE.unmanagedAttributePolicy ? [] : [{setting: "userProfile.unmanagedAttributePolicy", expected: USER_PROFILE.unmanagedAttributePolicy, actual: policy}];
+	for (const attribute of sealedAttributes()) {
+		const expected = sealingOf(attribute);
+		const actual = sealingOf(userProfile.attributes.find(candidate => candidate.name === attribute.name));
+		if (!isDeepStrictEqual(actual, expected)) differences.push({setting: `userProfile.attributes.${attribute.name}`, expected, actual});
+	}
+	return differences;
 }
 
 function drift(live) {
@@ -106,7 +146,7 @@ function drift(live) {
 		const actual = flowShape(live, alias);
 		if (!isDeepStrictEqual(actual, flowShape(TEMPLATE, alias))) differences.push({setting: `authenticationFlows.${alias}`, expected: "as in realm.json", actual: actual ? "different" : "missing"});
 	}
-	return [...differences, ...providerDrift(live)];
+	return [...differences, ...providerDrift(live), ...mapperDrift(live).map(({mapper, id, ...difference}) => difference), ...profileDrift(live)];
 }
 
 /** Adds a template flow's steps, in order, to its staged copy; nested flows are staged the same way. */
@@ -173,8 +213,27 @@ async function replaceFlow(api, live, alias) {
 	}
 }
 
+/** Seals the attributes of the services and the policy of undeclared ones, leaving the rest of the live profile as it is. */
+async function sealProfile(api, live) {
+	const differences = profileDrift(live);
+	if (!differences.length) return [];
+	const sealed = sealedAttributes();
+	const others = live.userProfile.attributes.filter(attribute => !sealed.some(({name}) => name === attribute.name));
+	await api("PUT", "/users/profile", {...live.userProfile, attributes: [...others, ...sealed], unmanagedAttributePolicy: USER_PROFILE.unmanagedAttributePolicy});
+	return differences.map(({setting}) => setting);
+}
+
+async function restoreMappers(api, live) {
+	const differences = mapperDrift(live);
+	for (const {mapper, id} of differences) {
+		const route = `/identity-provider/instances/${encodeURIComponent(mapper.identityProviderAlias)}/mappers`;
+		await (id ? api("PUT", `${route}/${id}`, {...mapper, id}) : api("POST", route, mapper));
+	}
+	return differences.map(({setting}) => setting);
+}
+
 async function converge(api, live) {
-	const applied = [];
+	const applied = [...await sealProfile(api, live), ...await restoreMappers(api, live)];
 	for (const alias of managedFlows()) {
 		if (isDeepStrictEqual(flowShape(live, alias), flowShape(TEMPLATE, alias))) continue;
 		await replaceFlow(api, await liveRealm(api), alias);
@@ -191,7 +250,7 @@ async function converge(api, live) {
 	for (const difference of providerDrift(live).filter(candidate => candidate.provider)) {
 		const route = `/identity-provider/instances/${encodeURIComponent(difference.provider)}`;
 		const {body: current} = await api("GET", route);
-		await api("PUT", route, {...current, postBrokerLoginFlowAlias: difference.expected});
+		await api("PUT", route, {...current, [difference.field]: difference.expected});
 		applied.push(difference.setting);
 	}
 	return applied;
