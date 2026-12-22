@@ -51,7 +51,8 @@ const MOTION_ACTIONS = {
 		"intenseAttack",
 		"sabotageAttack",
 		"stealWeapon",
-		"useTool"
+		"useTool",
+		"rivalSlash"
 	],
 	rapid: [
 		"quickAttack",
@@ -60,6 +61,7 @@ const MOTION_ACTIONS = {
 	],
 	heavy: [
 		"heavyAttack",
+		"lowBlow",
 		"powerfulAttack",
 		"guardianPowerfulAttack",
 		"clubSmashAttack",
@@ -80,6 +82,7 @@ const MOTION_ACTIONS = {
 	],
 	pierce: [
 		"piercingAttack",
+		"woundStrike",
 		"elementaryPiercingAttack",
 		"aerialDiveAttack",
 		"peck",
@@ -196,6 +199,7 @@ const MOTION_ACTIONS = {
 	],
 	rest: [
 		"resting",
+		"overconfidence",
 		"helpBreathe",
 		"outOfBreath",
 		"none",

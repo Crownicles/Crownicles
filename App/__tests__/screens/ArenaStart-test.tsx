@@ -6,13 +6,17 @@ import {
 } from "@tanstack/react-query";
 import Arena from "@/app/(protected)/(tabs)/arena";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
-import { useReportView } from "@/src/store/useReportActions";
+import {
+	useAffectionSheet, useReportView
+} from "@/src/store/useReportActions";
 
 const mockOpen = jest.fn().mockResolvedValue(undefined);
 
 jest.mock("expo-router", () => ({ useRouter: (): object => ({ push: jest.fn() }) }));
 jest.mock("@/src/store/usePlayerProfile", () => ({ usePlayerProfile: jest.fn() }));
-jest.mock("@/src/store/useReportActions", () => ({ useReportView: jest.fn() }));
+jest.mock("@/src/store/useReportActions", () => ({
+	useReportView: jest.fn(), useAffectionSheet: jest.fn(() => null)
+}));
 jest.mock("@/src/store/useClaimables", () => ({ useLeagueRewardToClaim: (): number => 0 }));
 jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: (): object => ({ answerWithoutShowing: jest.fn() }) }));
 jest.mock("@/src/store/useInventoryMenus", () => ({ useCommandMenus: (): object => ({
@@ -27,16 +31,6 @@ jest.mock("@/src/translations/i18n", () => ({ i18n: {
 
 const NO_EFFECT = {
 	effect: "none", hasTimeDisplay: false, healed: false, timeLeft: 0
-};
-const TRAVEL = {
-	isInCity: false,
-	energy: {
-		show: false, current: 0, max: 0
-	},
-	effect: "sick",
-	heal: {
-		price: 120, canAfford: true
-	}
 };
 
 /** On the continent the report shows the points of the journey, on a mysterious island and its boats the energy left. */
@@ -114,12 +108,13 @@ describe("arena start", () => {
 		expect(mockOpen).not.toHaveBeenCalled();
 	});
 
-	it("offers the cure in place of the search when the ailment can be healed", async () => {
-		await renderArena(8, {
-			effect: "sick", hasTimeDisplay: true, healed: false, timeLeft: 900_000
-		}, TRAVEL);
-		expect(screen.getByRole("button", { name: "app:adventure.quick.healWithCost" })).toBeTruthy();
-		expect(screen.queryByRole("button", { name: "app:arena.start" })).toBeNull();
+	it("greys the search for a frightened player, with the words Core refuses it with", async () => {
+		jest.mocked(useAffectionSheet).mockReturnValueOnce({
+			affectionId: "scared", endTime: Date.now() + 60_000, effects: ["fearful"], remedies: []
+		});
+		await renderArena(8);
+		expect(screen.getByText("error:alterationRefusals.fearful.rankedFight")).toBeTruthy();
+		expect(screen.getByRole("button", { name: "app:arena.start" })).toBeDisabled();
 	});
 
 	it("greys the search below the energy a fight needs, and says so before the tap", async () => {

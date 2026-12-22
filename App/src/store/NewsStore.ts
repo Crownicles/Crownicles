@@ -6,11 +6,14 @@ import {
 	AFFECTION_NEWS, AffectionNews, AffectionNewsRes, DebtRepayableRes, PlayerDeathRes
 } from "ws-packets/src/fromServer/character/AffectionRes";
 import { QuestUpdatedRes } from "ws-packets/src/fromServer/missions/QuestUpdatedRes";
+import { ReportDestinationRes } from "ws-packets/src/fromServer/report/ReportDestinationRes";
 import { ALTERATION_END_CAUSES } from "ws-packets/src/objects/Affection";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import {
 	GAME_ENTITIES, GameEntity, gameKey
 } from "@/src/store/GameEntities";
+
+type RandomDestination = NonNullable<ReportDestinationRes["randomDestination"]>;
 
 export type News =
 	| {
@@ -18,6 +21,9 @@ export type News =
 	}
 	| {
 		kind: "quest"; update: QuestUpdatedRes;
+	}
+	| {
+		kind: "randomDestination"; destination: RandomDestination;
 	}
 	| { kind: "debtRepayable" };
 
@@ -56,6 +62,13 @@ class NewsStore {
 		client.registerPushedPacketHandler<QuestUpdatedRes>(QuestUpdatedRes.wireName, update => this.push({
 			kind: "quest", update
 		}));
+		client.registerPushedPacketHandler<ReportDestinationRes>(ReportDestinationRes.wireName, ({ randomDestination }) => {
+			if (randomDestination) {
+				this.push({
+					kind: "randomDestination", destination: randomDestination
+				});
+			}
+		});
 		client.registerPushedPacketHandler<DebtRepayableRes>(DebtRepayableRes.wireName, () => this.push({ kind: "debtRepayable" }));
 	}
 

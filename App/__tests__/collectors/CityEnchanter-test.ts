@@ -71,7 +71,8 @@ describe("Mernil's free disenchanting", () => {
 		const reaction = disenchant.reaction;
 
 		expect(cityRowTitle(reaction, {
-			type: "city", data: {
+			type: "city",
+			data: {
 				mapTypeId: "ci", mapLocationId: 1, availableServices: [], snapshot: enchanter
 			}
 		}, enchanter)).toBe("Seringue infectée");

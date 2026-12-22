@@ -16,6 +16,7 @@ import { GuildRecruitmentConstants } from "../../../Lib/src/constants/GuildRecru
 import { ClassConstants } from "../../../Lib/src/constants/ClassConstants";
 import { FightConstants } from "../../../Lib/src/constants/FightConstants";
 import { ONBOARDING_TRIALS } from "../../../Lib/src/constants/OnboardingConstants";
+import { PetConstants } from "../../../Lib/src/constants/PetConstants";
 import { PetSellConstants } from "../../../Lib/src/constants/PetSellConstants";
 import { PVEConstants } from "../../../Lib/src/constants/PVEConstants";
 import { PlayersConstants } from "../../../Lib/src/constants/PlayersConstants";
@@ -70,7 +71,8 @@ export function buildGameRules(): GameRules {
 			sellPrice: {
 				min: PetSellConstants.SELL_PRICE.MIN,
 				max: PetSellConstants.SELL_PRICE.MAX
-			}
+			},
+			tamedLoveThreshold: PetConstants.TAMED_LOVE_THRESHOLD
 		},
 		friendlyFight: {
 			levelCap: FightConstants.FRIENDLY_FIGHT_LEVEL_CAP

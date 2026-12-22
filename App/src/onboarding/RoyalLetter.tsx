@@ -15,6 +15,7 @@ import {
 import {
 	UnreadRoyalLetter, useReadRoyalLetter
 } from "@/src/store/RoyalLetterStore";
+import { gameRules } from "@/src/rules/GameRules";
 import { i18n } from "@/src/translations/i18n";
 
 const styles = StyleSheet.create({
@@ -27,6 +28,7 @@ const styles = StyleSheet.create({
 export function RoyalLetter({ unread }: { unread: UnreadRoyalLetter }): ReactNode {
 	const read = useReadRoyalLetter();
 	const { letter } = unread;
+	const { journeyLevels } = gameRules();
 	const close = (): void => read(unread);
 	const gifts = presentEffects([
 		amountEffect(i18n.t("app:adventure.event.fields.tokens"), letter.tokens, { gain: "token" }),
@@ -40,7 +42,9 @@ export function RoyalLetter({ unread }: { unread: UnreadRoyalLetter }): ReactNod
 			letter: letter.letter, letters: letter.letters
 		})}
 		title={i18n.t("app:contest.letter.title")}
-		description={i18n.t(`notifications:royalMail.letters.${letter.letter}`)}
+		description={i18n.t(`notifications:royalMail.letters.${letter.letter}`, {
+			fightLevel: journeyLevels.fights, guildLevel: journeyLevels.guild
+		})}
 		testID="royal-letter"
 	>
 		{gifts.length > 0 ? <View style={styles.gifts}><Effects items={gifts} /></View> : null}

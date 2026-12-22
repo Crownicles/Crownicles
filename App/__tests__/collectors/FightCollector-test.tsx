@@ -532,7 +532,7 @@ describe("live battle presentation", () => {
 		await render(<FightLiveView fight={guardFight} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
 		expect(screen.getByText("app:arena.victory")).toBeTruthy();
 		expect(screen.getByText("app:arena.kingGuardNoGlory")).toBeTruthy();
-		expect(screen.getAllByText("commands:fight.kingGuard.name").length).toBeGreaterThan(0);
+		expect(screen.getAllByText("app:arena.kingGuards.unnamed").length).toBeGreaterThan(0);
 		expect(screen.getByText("42")).toBeTruthy();
 		expect(screen.queryByText("app:arena.league")).toBeNull();
 		expect(screen.getByText("app:battle.returnToArena")).toBeTruthy();

@@ -51,9 +51,12 @@ export const fakeGameRules: GameRules = {
 		classes: 4, fights: 8, guild: 10
 	},
 	fight: { minimalEnergyRatio: 0.8 },
-	pet: { sellPrice: {
-		min: 100, max: 50_000
-	} },
+	pet: {
+		sellPrice: {
+			min: 100, max: 50_000
+		},
+		tamedLoveThreshold: 20
+	},
 	friendlyFight: { levelCap: 100 },
 	cooldownHours: {
 		innMeal: 12, innRoom: 24, gardenWatering: 12

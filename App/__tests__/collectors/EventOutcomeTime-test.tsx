@@ -1,9 +1,8 @@
 import {
 	render, screen
 } from "@testing-library/react-native";
-import {
-	BigEventOutcome, LotteryOutcome
-} from "@/src/collectors/AdventureCollector";
+import { LotteryOutcome } from "@/src/collectors/AdventureCollector";
+import { BigEventOutcome } from "@/src/collectors/BigEventOutcome";
 
 jest.mock("@/src/onboarding/Contest", () => ({
 	useContest: (): null => null

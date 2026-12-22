@@ -53,6 +53,9 @@ export type GameRules = {
 	};
 	pet: {
 		sellPrice: NumberRange;
+
+		/** The love points from which a pet is tamed: a care only cheers up those below. */
+		tamedLoveThreshold: number;
 	};
 
 	/** Fighters above this level are fought at it in a friendly fight. */

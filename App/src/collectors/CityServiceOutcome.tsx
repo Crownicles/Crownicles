@@ -11,7 +11,11 @@ import {
 import { Story } from "@/src/design/Story";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
-import { affectionName } from "@/src/display/Affections";
+import { CureEmblem } from "@/src/components/CureEmblem";
+import {
+	affectionIcon, affectionName
+} from "@/src/display/Affections";
+import { joinParagraphs } from "@/src/display/Paragraphs";
 import { formatMoney } from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
 
@@ -26,7 +30,7 @@ function serviceToast(outcome: Exclude<Outcome, { type: typeof CITY_SERVICE_OUTC
 		case CITY_SERVICE_OUTCOMES.DOCTOR:
 			return {
 				icon: "affectionSheet.heal",
-				title: outcome.curedAffectionId ? i18n.t("app:city.care.cured", { affection: affectionName(outcome.curedAffectionId) }) : i18n.t("app:city.care.healed"),
+				title: i18n.t("app:city.care.healed"),
 				subtitle: i18n.t("app:city.care.paid", { price: formatMoney(outcome.moneySpent) })
 			};
 		case CITY_SERVICE_OUTCOMES.DEBT_REPAID:
@@ -44,6 +48,34 @@ function serviceToast(outcome: Exclude<Outcome, { type: typeof CITY_SERVICE_OUTC
 				icon: "collectors.warning", title: i18n.t("app:city.care.inventoryFull"), subtitle: i18n.t("app:city.care.nothingSpent")
 			};
 	}
+}
+
+/** The doctor's cure plays on the affection it takes away; a mere check of the health only gets a word in passing. */
+function Cured({
+	outcome: {
+		health, moneySpent
+	}, affectionId, onContinue
+}: {
+	outcome: Extract<Outcome, { type: typeof CITY_SERVICE_OUTCOMES.DOCTOR }>; affectionId: string; onContinue: () => void;
+}): ReactNode {
+	return <BottomSheet onClose={onContinue}>
+		<JournalEntry
+			plain
+			emblem={<CureEmblem cure={{
+				from: affectionIcon(affectionId) ?? AppIcons.getIcon("affectionSheet.heal"), onDone: (): void => undefined
+			}} />}
+			title={i18n.t("commands:doctor.title")}
+			effects={[]}
+		>
+			<Story>{joinParagraphs([
+				i18n.t("commands:doctor.result", {
+					health, price: moneySpent
+				}),
+				i18n.t("commands:doctor.cured", { affection: affectionName(affectionId) })
+			])}</Story>
+		</JournalEntry>
+		<ActionBanner icon={Check} label={i18n.t("app:common.continue")} onPress={onContinue} />
+	</BottomSheet>;
 }
 
 /** The crystals of the veil are set once in a character's life: the craftsman's scene is worth reading. */
@@ -72,6 +104,9 @@ export function CityServiceOutcome({
 }): ReactNode {
 	if (outcome.type === CITY_SERVICE_OUTCOMES.VEIL_SET) {
 		return <VeilSet price={outcome.price} onContinue={onContinue} />;
+	}
+	if (outcome.type === CITY_SERVICE_OUTCOMES.DOCTOR && outcome.curedAffectionId) {
+		return <Cured outcome={outcome} affectionId={outcome.curedAffectionId} onContinue={onContinue} />;
 	}
 	const {
 		icon, title, subtitle

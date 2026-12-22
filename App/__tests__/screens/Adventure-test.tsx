@@ -1,3 +1,4 @@
+import { AffectionSheet } from "ws-packets/src/objects/Affection";
 import {
 	act, fireEvent, render, screen, waitFor, within
 } from "@testing-library/react-native";
@@ -20,7 +21,7 @@ import {
 import { REPORT_CITY_ACTION_RESULTS } from "ws-packets/src/objects/ReportView";
 import { ReportReq } from "ws-packets/src/fromClient/ReportReq";
 import { ReportUseTokensReq } from "ws-packets/src/fromClient/ReportUseTokensReq";
-import { ReportBuyHealReq } from "ws-packets/src/fromClient/ReportBuyHealReq";
+import { WakeUpReq } from "ws-packets/src/fromClient/ActivityExitReq";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
 	GAME_ENTITIES, gameKey
@@ -36,8 +37,12 @@ import { useCollectors } from "@/src/collectors/CollectorsContext";
 import { reportEventStore } from "@/src/collectors/ReportEventStore";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { ReportUseTokensAcceptedRes } from "ws-packets/src/fromServer/report/ReportTokenRes";
-import { ReportBuyHealAcceptedRes } from "ws-packets/src/fromServer/report/ReportHealRes";
-import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
+import {
+	ActivityExitOutcome, ActivityExitRes
+} from "ws-packets/src/fromServer/report/ActivityExitRes";
+import {
+	ReportBigEventFightResultRes, ReportBigEventResultRes
+} from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
 import { MissionsRes } from "ws-packets/src/fromServer/missions/MissionsRes";
 import { InventoryRes } from "ws-packets/src/fromServer/inventory/InventoryRes";
 import { MISSION_TYPES } from "ws-packets/src/objects/Mission";
@@ -247,6 +252,18 @@ function profile(): ProfileRes {
 		}
 	} as ProfileRes;
 }
+
+/** A fusion the player only loses in a bed, which the next city offers. */
+const AFFECTION_SHEET: AffectionSheet = {
+	affectionId: "hypothermia",
+	endTime: Date.now() + 3_600_000,
+	effects: ["spreadHealthLossRatio"],
+	remedies: [
+		{
+			remedy: "bed", source: "cityInn", atHand: true, cure: {}
+		}
+	]
+};
 
 describe("Adventure screen", () => {
 	afterEach(() => jest.restoreAllMocks());
@@ -618,15 +635,11 @@ describe("Adventure screen", () => {
 		poor.tokens = {
 			cost: 3, canAfford: false
 		};
-		poor.heal = {
-			price: 410, canAfford: false
-		};
 		mockReport(poor);
 
 		await render(<Adventure />);
 
 		expect(screen.getByText("app:adventure.quick.getTokens")).toBeTruthy();
-		expect(screen.getByText("app:adventure.quick.healNotEnough")).toBeTruthy();
 		expect(screen.queryByText("app:adventure.quick.advanceWithCost")).toBeNull();
 	});
 
@@ -841,62 +854,85 @@ describe("Adventure screen", () => {
 		expect(screen.getAllByLabelText("🌲")).toHaveLength(2);
 	});
 
-	it("shows the cure action for an alteration while staying in a city", async () => {
-		const altered = report();
-		altered.effect = "sick";
-		altered.effectDuration = 30 * 60_000;
-		altered.effectEndTime = Date.now() + altered.effectDuration;
-		altered.heal = {
-			price: 410, canAfford: true
-		};
-		altered.tokens = undefined;
-		altered.isInCity = true;
-		mockReport(altered);
+	it("shows the affection of the player with its remedies one tap away", async () => {
+		mockReport(Object.assign(report(), { affectionSheet: AFFECTION_SHEET }));
 
 		await render(<Adventure />);
 
-		expect(screen.getByText("app:adventure.alteration.eyebrow")).toBeTruthy();
-		expect(screen.getByText("app:adventure.quick.healWithCost")).toBeTruthy();
-		expect(screen.queryByText("app:adventure.quick.advanceWithCost")).toBeNull();
-		expect(screen.getByText("app:adventure.alteration.fields.timeRemaining")).toBeTruthy();
+		expect(screen.getByText("models:alterations.names.hypothermia")).toBeTruthy();
+		await fireEvent.press(screen.getByText("models:alterations.names.hypothermia"));
+		expect(screen.getByText("models:alterations.effects.spreadHealthLossRatio")).toBeTruthy();
+		expect(screen.getByText("models:alterations.remedies.bed")).toBeTruthy();
+		expect(screen.getByText("app:affection.atHand")).toBeTruthy();
 	});
 
-	it("heals in a single tap: the priced confirmation is answered without being shown", async () => {
-		const altered = report();
-		altered.effect = "sick";
-		altered.effectDuration = 30 * 60_000;
-		altered.effectEndTime = Date.now() + altered.effectDuration;
-		altered.heal = {
-			price: 410, canAfford: true
-		};
-		mockReport(altered);
-		const confirmation: ReactionCollectorCreation = {
-			id: "buy-heal",
-			endTime: Date.now() + 60_000,
-			data: {
-				type: REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL,
-				data: {
-					healPrice: 410, playerMoney: 1_000
-				}
-			},
-			reactions: [
-				{
-					type: GENERIC_REACTION_KINDS.REFUSE, data: {}
-				}, {
-					type: GENERIC_REACTION_KINDS.ACCEPT, data: {}
-				}
-			]
+	it("warns a player one blow away from death, and reminds them of their debt", async () => {
+		mockReport(Object.assign(report(), {
+			healthAlert: { alert: "oneHit" }, debt: 320, debtShortfall: 0
+		}));
+
+		await render(<Adventure />);
+
+		expect(screen.getByText("commands:report.healthAlert.oneHit")).toBeTruthy();
+		expect(screen.getByText("commands:report.debt.enough")).toBeTruthy();
+	});
+
+	it("wakes a sleeping player up from the report, then tells what it cost them", async () => {
+		const asleep = report();
+		asleep.effect = "sleeping";
+		asleep.effectDuration = 30 * 60_000;
+		asleep.effectEndTime = Date.now() + asleep.effectDuration;
+		asleep.tokens = undefined;
+		asleep.wakeUp = { tiredDuration: 60 * 60_000 };
+		mockReport(asleep);
+		const outcome: ActivityExitOutcome = {
+			type: "wokeUp",
+			affection: {
+				id: "tired", endTime: Date.now() + 60 * 60_000
+			}
 		};
 		const request = jest.spyOn(GameClient, "request").mockResolvedValueOnce({
-			kind: "answer", packet: confirmation
+			kind: "answer", packet: Object.assign(new ActivityExitRes(), { outcome })
 		});
 
 		await render(<Adventure />);
-		await fireEvent.press(screen.getByText("app:adventure.quick.healWithCost"));
+		expect(screen.queryByText("app:adventure.continueReport")).toBeNull();
+		await fireEvent.press(screen.getByText("models:alterations.exits.forcedWake"));
+		expect(request.mock.calls[0][0]).toBeInstanceOf(WakeUpReq);
 
-		expect(request.mock.calls[0][0]).toBeInstanceOf(ReportBuyHealReq);
-		expect(mockedUseCollectors.mock.results[0].value.answerWithoutShowing).toHaveBeenCalledWith("buy-heal", 1);
-		expect(screen.queryByText("app:adventure.heal.use.title")).toBeNull();
+		await act(async () => pushFromCore(ActivityExitRes.wireName, { outcome }));
+		expect(screen.getByText("commands:report.wakeUpDescription")).toBeTruthy();
+		expect(screen.getByText("models:alterations.names.tired")).toBeTruthy();
+		await act(async () => reportEventStore.clearActivityExit());
+	});
+
+	it("says how much health setting off again would take when the player has too little", async () => {
+		const sore = report();
+		sore.effect = "feetHurt";
+		sore.effectDuration = 30 * 60_000;
+		sore.effectEndTime = Date.now() + sore.effectDuration;
+		sore.setOff = {
+			healthCost: 12, canSetOff: false
+		};
+		mockReport(sore);
+
+		await render(<Adventure />);
+
+		expect(screen.getByRole("button", { name: /exits\.setOff/u })).toBeDisabled();
+		expect(screen.getByText("app:adventure.exits.tooWeak")).toBeTruthy();
+	});
+
+	it("tells how the fight an event started ended, once its outcome has been read", async () => {
+		mockReport();
+		await render(<Adventure />);
+		await act(async () => pushFromCore(ReportBigEventFightResultRes.wireName, {
+			eventId: 20, possibilityId: "surpriseAttack", outcomeId: "0", monsterId: "wolf", won: false, experience: 0, health: -12, money: 0, lostScore: 40
+		}));
+
+		expect(screen.getByText("events:20.possibilities.surpriseAttack.fights.0.lost")).toBeTruthy();
+		expect(screen.getByText("app:arena.defeat")).toBeTruthy();
+		await fireEvent.press(screen.getByText("app:adventure.event.continue"));
+		expect(screen.queryByText("app:arena.defeat")).toBeNull();
 	});
 
 	it("reloads the journey once the player leaves an event, which may have rerouted it after its collector closed", async () => {
@@ -958,110 +994,17 @@ describe("Adventure screen", () => {
 		expect(screen.queryByText(/smallEvents:ultimateFoodMerchant\.rewards/)).toBeNull();
 	});
 
-	it("plays the cure on the emblem before opening the heal result", async () => {
-		const altered = report();
-		altered.effect = "sick";
-		altered.effectDuration = 30 * 60_000;
-		altered.effectEndTime = Date.now() + altered.effectDuration;
-		altered.heal = {
-			price: 410, canAfford: true
-		};
-		mockReport(altered);
-		mockedAppIcons.getIconOrNull.mockImplementation((path: string) => ({
-			"effects.sick": "🤢", "effects.healed": "🏥", "effects.none": "😃"
-		})[path] ?? null);
-		const confirmation: ReactionCollectorCreation = {
-			id: "buy-heal",
-			endTime: Date.now() + 60_000,
-			data: {
-				type: REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL,
-				data: {
-					healPrice: 410, playerMoney: 1_000
-				}
-			},
-			reactions: [
-				{
-					type: GENERIC_REACTION_KINDS.ACCEPT, data: {}
-				}, {
-					type: GENERIC_REACTION_KINDS.REFUSE, data: {}
-				}
-			]
-		};
-		jest.spyOn(GameClient, "request").mockResolvedValueOnce({
-			kind: "answer", packet: confirmation
-		});
-
-		await render(<Adventure />);
-		await fireEvent.press(screen.getByText("app:adventure.quick.healWithCost"));
-		await act(async () => pushFromCore(ReportBuyHealAcceptedRes.wireName, {
-			healPrice: 410, isArrived: false
-		}));
-
-		expect(screen.getByText("app:adventure.alteration.eyebrow")).toBeTruthy();
-		expect(screen.getByLabelText("🤢")).toBeTruthy();
-		await waitFor(() => expect(screen.getByLabelText("🏥")).toBeTruthy(), { timeout: 3_000 });
-		await waitFor(() => expect(screen.getByLabelText("😃")).toBeTruthy(), { timeout: 3_000 });
-		await waitFor(() => expect(screen.queryByText("app:adventure.alteration.eyebrow")).toBeNull(), { timeout: 3_000 });
-		reportEventStore.clearHeal();
-	});
-
-	it("keeps the alteration report visible behind the cure confirmation", async () => {
-		const altered = report();
-		altered.effect = "sick";
-		altered.effectDuration = 30 * 60_000;
-		altered.effectEndTime = Date.now() + altered.effectDuration;
-		altered.heal = {
-			price: 410, canAfford: true
-		};
-		altered.tokens = undefined;
-		altered.isInCity = true;
-		mockReport(altered);
-		mockedUseCollectors.mockReturnValue({
-			open: [
-				{
-					id: "buy-heal",
-					endTime: Date.now() + 60_000,
-					data: {
-						type: REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL,
-						data: {
-							healPrice: 410, playerMoney: 1_000
-						}
-					},
-					reactions: [
-						{
-							type: GENERIC_REACTION_KINDS.ACCEPT, data: {}
-						},
-						{
-							type: GENERIC_REACTION_KINDS.REFUSE, data: {}
-						}
-					]
-				}
-			],
-			track: jest.fn(),
-			react: jest.fn(),
-			isAnswerPending: jest.fn(() => false),
-			answerWithoutShowing: jest.fn()
-		});
-
-		await render(<Adventure />);
-
-		expect(screen.getByText("app:adventure.alteration.eyebrow")).toBeTruthy();
-		expect(screen.getByText("app:adventure.heal.use.title")).toBeTruthy();
-	});
-
 	it("keeps token advance as the remedy for an occupied alteration", async () => {
 		const occupied = report();
 		occupied.effect = "occupied";
 		occupied.effectDuration = 30 * 60_000;
 		occupied.effectEndTime = Date.now() + occupied.effectDuration;
-		occupied.heal = undefined;
 		occupied.isInCity = true;
 		mockReport(occupied);
 
 		await render(<Adventure />);
 
 		expect(screen.getByText("app:adventure.quick.advanceWithCost")).toBeTruthy();
-		expect(screen.queryByText("app:adventure.quick.healWithCost")).toBeNull();
 	});
 
 	it("greys the report until the stop, without repeating the countdown under it", async () => {

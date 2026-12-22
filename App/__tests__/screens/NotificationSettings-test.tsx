@@ -35,7 +35,11 @@ const ALL_ON: NotificationPreferences = {
 	guildStatusChange: true,
 	playerFreedFromJail: true,
 	fightChallenge: true,
-	petExpedition: true
+	petExpedition: true,
+	gardenPlantReady: true,
+	gardenAllPlantsReady: true,
+	royalLetter: true,
+	alterationsEnded: true
 };
 
 function answer(preferences: NotificationPreferences): {

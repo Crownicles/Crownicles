@@ -308,4 +308,40 @@ describe("CollectorLabels", () => {
 			type: REPORT_COLLECTOR_REACTION_KINDS.STAY_IN_CITY, data: {}
 		}, data)).toBe("🏘️ app:collector.choices.stayInCity");
 	});
+
+	it("blurs what the choices are when the affection of the player masks them, and keeps their emoji", () => {
+		const possibility = {
+			type: BIG_EVENT_REACTION_KINDS.POSSIBILITY, data: { name: "butch" }
+		} as const;
+		const masked = {
+			type: BIG_EVENT_DATA_KINDS.COLLECTOR,
+			data: {
+				eventId: 19, choicesMasked: true
+			}
+		};
+
+		expect(reactionLabel(possibility, eventData)).toContain("events:19.possibilities.butch.text");
+		expect(reactionLabel(possibility, masked)).toBe("🦊 models:alterations.maskedChoices");
+	});
+
+	it("only leaves a frightened player the way on, away from the boat", () => {
+		const invitation: ReactionCollectorData = {
+			type: SMALL_EVENT_DATA_KINDS.PVE_ISLAND,
+			data: {
+				price: 0,
+				energy: {
+					current: 1, max: 1
+				},
+				fearAffectionId: "scared"
+			}
+		};
+
+		expect(isChoosable({
+			type: "accept", data: {}
+		}, invitation)).toBe(false);
+		expect(isChoosable({
+			type: "refuse", data: {}
+		}, invitation)).toBe(true);
+		expect(collectorDescription(invitation)).toContain("smallEvents:goToPVEIsland.fearful");
+	});
 });

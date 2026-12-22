@@ -88,14 +88,28 @@ const KING_GUARD_STATS: KingGuardFightStats = {
 	draw: 1,
 	playerLevel: 30,
 	record: {
-		level: 37, recordsBroken: 3, rank: 12, challengers: 80
+		guard: {
+			id: 5, level: 37, classId: 1
+		},
+		rank: 12,
+		challengers: 80
 	},
 	leaderboard: [
 		{
-			name: "Champion", playerRef: "ref-champion", level: 90, sameContext: false
+			name: "Champion",
+			playerRef: "ref-champion",
+			guard: {
+				id: 12, level: 90, classId: 3
+			},
+			sameContext: false
 		},
 		{
-			name: "Aventurier", playerRef: "ref-self", level: 37, sameContext: true
+			name: "Aventurier",
+			playerRef: "ref-self",
+			guard: {
+				id: 5, level: 37, classId: 1
+			},
+			sameContext: true
 		}
 	]
 };
@@ -294,12 +308,14 @@ describe("arena references", () => {
 				classes: {
 					me: 1, opponent: 3
 				},
-				kingGuard: { level: 37 }
+				kingGuard: {
+					id: 5, level: 37
+				}
 			}
 		]} />);
-		expect(screen.getByText("commands:fight.kingGuard.name")).toBeTruthy();
+		expect(screen.getByText("commands:fight.kingGuard.displayName")).toBeTruthy();
 		expect(screen.getByText("app:arena.history.noGloryAtStake")).toBeTruthy();
-		await fireEvent.press(screen.getByText("commands:fight.kingGuard.name"));
+		await fireEvent.press(screen.getByText("commands:fight.kingGuard.displayName"));
 		expect(mockPush).not.toHaveBeenCalled();
 	});
 	it("offers the king guards' summary only to a player who fought one", async () => {
@@ -323,8 +339,6 @@ describe("arena references", () => {
 		await fireEvent.press(screen.getByRole("tab", { name: KING_GUARDS_VIEW }));
 		expect(screen.getByText(/app:arena.kingGuards.aboveLevel.*"count":7/)).toBeTruthy();
 		expect(screen.getByText(/app:arena.kingGuards.rankOf.*"rank":"12","challengers":"80"/)).toBeTruthy();
-		expect(screen.getByText("app:arena.kingGuards.recordsBroken")).toBeTruthy();
-		expect(screen.getByText("3")).toBeTruthy();
 		for (const [caption, value] of [
 			["won", "4"],
 			["lost", "2"],

@@ -98,6 +98,7 @@ function inventory(): InventoryData {
 				materialId: 11, quantity: 42
 			}
 		],
+		pendingDoses: 0,
 		plants: {
 			seed: PlantId.COMMON_HERB,
 			plantSlots: [
@@ -115,13 +116,26 @@ describe("inventory views", () => {
 	afterEach(() => jest.restoreAllMocks());
 	it("shows the server artifact ownership alongside equipped items", async () => {
 		await renderWithGameQuery(<Inventory inventoryData={inventory()} artifacts={{
-			hasTalisman: true, hasCloneTalisman: false, hasRemoteHarvestTalisman: true
+			hasTalisman: true, hasCloneTalisman: false, hasRemoteHarvestTalisman: true, hasVeilTalisman: false
 		}} />);
 		expect(screen.getByText("models:weapons.7")).toBeTruthy();
 		expect(screen.getAllByText("app:inventory.owned")).toHaveLength(2);
-		expect(screen.getByText("app:inventory.absent")).toBeTruthy();
+		expect(screen.getAllByText("app:inventory.absent")).toHaveLength(2);
 		expect(screen.getByText(/items:potionsNatures\.3/)).toBeTruthy();
 		expect(screen.getByText(/items:objectsNatures\.6/)).toBeTruthy();
+	});
+
+	it("keeps the remedy pocket apart, with the free doses still waiting for a place", async () => {
+		const data = inventory();
+		data.remedyPocket = {
+			id: 100, itemCategory: 2, rarity: 1, nature: ItemNature.REMEDY, power: 1, maxPower: 1, remedy: "hotSoup"
+		};
+		data.pendingDoses = 2;
+		await renderWithGameQuery(<Inventory inventoryData={data} artifacts={{}} />);
+		expect(screen.getByText("app:inventory.remedyPocket")).toBeTruthy();
+		expect(screen.getByText("models:potions.100")).toBeTruthy();
+		expect(screen.queryByText("app:inventory.emptyRemedyPocket")).toBeNull();
+		expect(screen.getByText("app:inventory.pendingDoses")).toBeTruthy();
 	});
 
 	it("tells on the closed row how many uses a multi-use potion has left", async () => {

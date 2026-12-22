@@ -58,7 +58,7 @@ function recipeShopSource(source: RecipeShopSource): NonNullable<ReturnType<type
 }
 
 /** The figure a gardener's advice quotes, read from the seed it is about. */
-function gardenerRequirement(packet: SmallEventGardenerPacket): Pick<GardenerResult, "requiredLevel" | "requiredMoney"> {
+function gardenerRequirement(packet: SmallEventGardenerPacket): Pick<GardenerResult, "requiredLevel" | "requiredMoney" | "innNightHours"> {
 	if (packet.plantId <= 0) {
 		return {};
 	}
@@ -68,6 +68,9 @@ function gardenerRequirement(packet: SmallEventGardenerPacket): Pick<GardenerRes
 	}
 	if (packet.conditionKey === SEED_CONDITION_FAILURE.NEED_MONEY) {
 		return { requiredMoney: PlantConstants.SEED_COSTS[plantId] };
+	}
+	if (packet.conditionKey === SEED_CONDITION_FAILURE.NEED_NIGHT || packet.conditionKey === SEED_CONDITION_FAILURE.NEED_MOONLIGHT) {
+		return { innNightHours: PlantConstants.INN_NIGHT_FAVOR_HOURS };
 	}
 	return {};
 }

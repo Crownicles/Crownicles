@@ -21,7 +21,9 @@ describe("useCurrentTime", () => {
 	});
 
 	it("stops reading the time while inactive, and catches up as soon as it is active again", async () => {
-		const { result, rerender } = await renderHook(({ active }: { active: boolean }) => useCurrentTime(1_000, active), { initialProps: { active: true } });
+		const {
+			result, rerender
+		} = await renderHook(({ active }: { active: boolean }) => useCurrentTime(1_000, active), { initialProps: { active: true } });
 
 		await rerender({ active: false });
 		await act(async () => {

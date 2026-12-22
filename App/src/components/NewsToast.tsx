@@ -120,6 +120,11 @@ function newsContent(news: News): NewsToastContent {
 	switch (news.kind) {
 		case "affection": return affectionToast(news.news);
 		case "quest": return questToast(news.update);
+		case "randomDestination": return {
+			icon: affectionIcon(news.destination.affectionId),
+			title: i18n.t("app:affection.news.lost"),
+			subtitle: i18n.t("app:affection.news.lostTowards", { destination: i18n.t(`models:map_locations.${news.destination.mapId}.name`) })
+		};
 		default: return {
 			icon: AppIcons.getIconOrNull("city.apartmentNotary.menu"),
 			title: i18n.t("commands:report.debt.title"),

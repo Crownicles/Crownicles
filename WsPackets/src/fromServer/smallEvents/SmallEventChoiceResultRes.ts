@@ -38,6 +38,9 @@ export type SmallEventChoiceResult =
 		requiredLevel?: number;
 		requiredMoney?: number;
 
+		/** How recent a night at the inn must be to stand in for a night encounter. */
+		innNightHours?: number;
+
 		/** Only set when the gifted plant went straight to the home chest, the plant inventory being linked to it. */
 		sentToHomeStorage?: boolean;
 

@@ -180,7 +180,7 @@ function navigationItem(view: Exclude<CitySubmenu, "inn">, key: string): CityNav
 function homeNavigationItem(homeOwned: NonNullable<CityMobileSnapshot["home"]>["owned"]): CityNavigationItem {
 	const apartment = homeOwned?.isApartment === true;
 	return {
-		kind: "navigation", key: "home", view: "home", iconPath: homeIconPath(homeOwned?.level), title: i18n.t(apartment ? "app:city.labels.apartment" : "app:city.labels.home"), subtitle: i18n.t(apartment ? "commands:report.city.homes.goToOwnedApartmentDescription" : "commands:report.city.homes.goToOwnedHomeDescription")
+		kind: "navigation", key: "home", view: "home", iconPath: homeIconPath(homeOwned?.level), title: i18n.t(apartment ? "app:city.labels.apartment" : "app:city.labels.home"), subtitle: i18n.t(apartment ? "commands:report.city.homes.goToOwnedApartmentDescription" : "commands:report.city.homes.goToOwnedHomeDescription", { level: homeOwned?.level })
 	};
 }
 

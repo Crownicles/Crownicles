@@ -17,8 +17,9 @@ import {
 	SmallEventWitchResultRes, WITCH_OUTCOMES
 } from "ws-packets/src/fromServer/smallEvents/SmallEventWitchResultRes";
 import {
-	AdventureCollector, BigEventOutcome, HealOutcome, LotteryOutcome, TokenOutcome, WitchOutcome
+	AdventureCollector, LotteryOutcome, TokenOutcome, WitchOutcome
 } from "@/src/collectors/AdventureCollector";
+import { BigEventOutcome } from "@/src/collectors/BigEventOutcome";
 import { CityMenu } from "@/src/collectors/CityCollector";
 import { PveFightOutcomeScreen } from "@/src/collectors/PveFightCollector";
 import { PVE_FIGHT_OUTCOMES } from "@/src/collectors/ReportEventStore";
@@ -538,20 +539,6 @@ const collectorScenarios: CollectorScenario[] = [
 			expect(screen.getByText("app:adventure.tokens.use.description")).toBeTruthy();
 			expect(screen.queryByText("app:adventure.tokens.fields.currentBalance")).toBeNull();
 		}
-	},
-	{
-		name: "renders the alteration cure confirmation with the server price",
-		collector: () => confirmationCollector("buy-heal", {
-			type: REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL,
-			data: {
-				healPrice: 410, playerMoney: 1_000
-			}
-		}),
-		choiceText: "app:adventure.heal.use.confirm",
-		assertView: () => {
-			expect(screen.getByText("app:adventure.heal.use.title")).toBeTruthy();
-			expect(screen.getByText("app:adventure.heal.fields.cost")).toBeTruthy();
-		}
 	}
 ];
 
@@ -636,21 +623,6 @@ const outcomeScenarios: OutcomeScenario[] = [
 			expect(screen.getByText("app:adventure.tokens.away.title")).toBeTruthy();
 			expect(screen.getByText("app:adventure.tokens.away.dailyGift")).toBeTruthy();
 			expect(screen.getByText("app:adventure.tokens.away.expeditions")).toBeTruthy();
-		}
-	},
-	{
-		name: "shows the cure result before returning to the journey",
-		renderOutcome: onContinue => <HealOutcome outcome={{
-			kind: "accepted",
-			packet: {
-				healPrice: 410, isArrived: false
-			}
-		}} onContinue={onContinue} />,
-		continueText: "app:adventure.heal.continue",
-		assertView: () => {
-			expect(screen.getByText("commands:report.healSuccessTitle")).toBeTruthy();
-			expect(screen.getByText("commands:report.healSuccessDescription")).toBeTruthy();
-			expect(screen.getByText("app:adventure.event.fields.money")).toBeTruthy();
 		}
 	},
 	{

@@ -33,6 +33,7 @@ function buildPet(overrides: Partial<ShopPetCheckupRes> = {}): ShopPetCheckupRes
 		secondFightAssistId: undefined,
 		likedExpeditionTypes: [],
 		dislikedExpeditionTypes: [],
+		tags: [],
 		randomPetDwarf: undefined
 	};
 	return Object.assign(base, overrides);

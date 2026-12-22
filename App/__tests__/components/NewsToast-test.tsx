@@ -1,0 +1,86 @@
+import {
+	act, fireEvent, render, screen
+} from "@testing-library/react-native";
+import {
+	AffectionNewsRes, DebtRepayableRes
+} from "ws-packets/src/fromServer/character/AffectionRes";
+import { ReportDestinationRes } from "ws-packets/src/fromServer/report/ReportDestinationRes";
+import { QuestUpdatedRes } from "ws-packets/src/fromServer/missions/QuestUpdatedRes";
+import { NewsToast } from "@/src/components/NewsToast";
+import { ADVENTURE_QUESTS } from "@/src/navigation/AdventureTools";
+import { newsStore } from "@/src/store/NewsStore";
+import { WebSocketClient } from "@/src/networking/WebSocketClient";
+
+const mockNavigate = jest.fn();
+jest.mock("expo-router", () => ({ useRouter: (): object => ({ navigate: mockNavigate }) }));
+jest.mock("@/src/translations/i18n", () => ({ i18n: {
+	language: "en", t: (key: string): string => key
+} }));
+jest.mock("@/src/AppIcons", () => ({ AppIcons: {
+	getIcon: (path: string): string => `icon:${path}`, getIconOrNull: (path: string): string => `icon:${path}`
+} }));
+jest.mock("@/src/components/UnlockCelebration", () => ({ useAdventureBusy: jest.fn(() => false) }));
+jest.mock("@/src/journey/useJourney", () => ({ useJourney: (): object => ({ unannounced: null }) }));
+jest.mock("@/src/store/MissionRewardsStore", () => ({ useMissionRewards: jest.fn(() => ({ unannounced: 0 })) }));
+
+async function push(wireName: string, packet: object): Promise<void> {
+	await act(async () => {
+		Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry").dispatch(wireName, packet);
+	});
+}
+
+describe("NewsToast", () => {
+	afterEach(async () => {
+		await act(async () => {
+			while (newsStore.getSnapshot()) {
+				newsStore.told();
+			}
+		});
+		mockNavigate.mockClear();
+	});
+
+	it("tells the health an affection takes along the way", async () => {
+		await render(<NewsToast />);
+		await push(AffectionNewsRes.wireName, { news: {
+			type: "healthLost", affectionId: "weakened", healthLost: 5
+		} });
+		expect(screen.getByText("models:alterations.names.weakened")).toBeTruthy();
+		expect(screen.getByText("-5")).toBeTruthy();
+	});
+
+	it("tells a player whose affection chose the road where it leads, and nothing of a road they chose", async () => {
+		await render(<NewsToast />);
+		await push(ReportDestinationRes.wireName, {});
+		expect(newsStore.getSnapshot()).toBeNull();
+		await push(ReportDestinationRes.wireName, { randomDestination: {
+			affectionId: "confused", mapId: 4, mapTypeId: "fo"
+		} });
+		expect(screen.getByText("app:affection.news.lost")).toBeTruthy();
+		expect(screen.getByText("app:affection.news.lostTowards")).toBeTruthy();
+	});
+
+	it("tells several pieces of news one after the other, and opens the quests from theirs", async () => {
+		await render(<NewsToast />);
+		await push(DebtRepayableRes.wireName, {});
+		await push(QuestUpdatedRes.wireName, {
+			update: "progressed",
+			quest: {
+				kind: "steps", questId: "seeds", steps: ["commonHerb", "goldenClover"], stepsDone: 1, hintValues: {}
+			}
+		});
+		expect(screen.getByText("commands:report.debt.nowRepayable")).toBeTruthy();
+		expect(screen.queryByText("app:quests.toast.progressed")).toBeNull();
+		await fireEvent.press(screen.getByText("commands:report.debt.title"));
+		await fireEvent.press(screen.getByText("app:quests.toast.progressed"));
+		expect(mockNavigate).toHaveBeenCalledWith(ADVENTURE_QUESTS);
+		expect(newsStore.getSnapshot()).toBeNull();
+	});
+
+	it("leaves the end the player asked for to the screen that caused it", async () => {
+		await render(<NewsToast />);
+		await push(AffectionNewsRes.wireName, { news: {
+			type: "ended", alterationId: "injured", cause: "doctor"
+		} });
+		expect(newsStore.getSnapshot()).toBeNull();
+	});
+});

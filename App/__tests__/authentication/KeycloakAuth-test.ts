@@ -192,7 +192,7 @@ describe("KeycloakAuth", () => {
 		});
 		const fetch = jest.spyOn(globalThis, "fetch");
 
-		await expect(KeycloakAuth.changeEmail({keycloakId: "current-account"})).resolves.toBe(ACCOUNT_ACTION_OUTCOMES.PENDING);
+		await expect(KeycloakAuth.changeEmail({ keycloakId: "current-account" })).resolves.toBe(ACCOUNT_ACTION_OUTCOMES.PENDING);
 
 		expect(mockAuthRequestConfigs.at(-1)).toMatchObject({ extraParams: {
 			kc_action: "UPDATE_EMAIL", prompt: "login"
@@ -227,7 +227,7 @@ describe("KeycloakAuth", () => {
 	}) => {
 		mockOpenAuthSession.mockResolvedValue(result);
 
-		await expect(KeycloakAuth.changeEmail({keycloakId: "current-account"})).resolves.toBe(outcome);
+		await expect(KeycloakAuth.changeEmail({ keycloakId: "current-account" })).resolves.toBe(outcome);
 	});
 
 	it.each([
@@ -238,7 +238,7 @@ describe("KeycloakAuth", () => {
 			type: "success", url
 		});
 
-		await expect(KeycloakAuth.changeEmail({keycloakId: "current-account"})).rejects.toMatchObject({ reason: AUTH_FAILURES.UNKNOWN });
+		await expect(KeycloakAuth.changeEmail({ keycloakId: "current-account" })).rejects.toMatchObject({ reason: AUTH_FAILURES.UNKNOWN });
 	});
 
 	it("opens the password page in the same way, and reads that it was saved", async () => {
@@ -246,7 +246,7 @@ describe("KeycloakAuth", () => {
 			type: "success", url: "crownicles://auth?code=c&state=s&kc_action=UPDATE_PASSWORD&kc_action_status=success"
 		});
 
-		await expect(KeycloakAuth.changePassword({keycloakId: "current-account"})).resolves.toBe(ACCOUNT_ACTION_OUTCOMES.UPDATED);
+		await expect(KeycloakAuth.changePassword({ keycloakId: "current-account" })).resolves.toBe(ACCOUNT_ACTION_OUTCOMES.UPDATED);
 		expect(mockAuthRequestConfigs.at(-1)).toMatchObject({ extraParams: {
 			kc_action: "UPDATE_PASSWORD", prompt: "login"
 		} });
@@ -257,8 +257,10 @@ describe("KeycloakAuth", () => {
 		"crownicles://auth?code=c&state=s&kc_action=UPDATE_PASSWORD&kc_action_status=success",
 		"crownicles://auth?state=s&kc_action=UPDATE_EMAIL&kc_action_status=success"
 	])("rejects an uncorrelated account action: %s", async url => {
-		mockOpenAuthSession.mockResolvedValue({type: "success", url});
-		await expect(KeycloakAuth.changeEmail({keycloakId: "current-account"})).rejects.toMatchObject({reason: AUTH_FAILURES.INVALID_TOKEN});
+		mockOpenAuthSession.mockResolvedValue({
+			type: "success", url
+		});
+		await expect(KeycloakAuth.changeEmail({ keycloakId: "current-account" })).rejects.toMatchObject({ reason: AUTH_FAILURES.INVALID_TOKEN });
 	});
 
 	it("refuses an action Keycloak ran on another account than the one targeted", async () => {
@@ -267,7 +269,7 @@ describe("KeycloakAuth", () => {
 			type: "success", url: "crownicles://auth?code=c&state=s&kc_action=UPDATE_PASSWORD&kc_action_status=success"
 		});
 
-		await expect(KeycloakAuth.changePassword({keycloakId: "current-account"})).rejects.toMatchObject({reason: AUTH_FAILURES.INVALID_TOKEN});
+		await expect(KeycloakAuth.changePassword({ keycloakId: "current-account" })).rejects.toMatchObject({ reason: AUTH_FAILURES.INVALID_TOKEN });
 	});
 
 	it("keeps the offline session for the game sign-in only, not for account actions", async () => {
@@ -277,13 +279,15 @@ describe("KeycloakAuth", () => {
 		mockOpenAuthSession.mockResolvedValue({ type: "dismiss" });
 
 		await KeycloakAuth.login();
-		await KeycloakAuth.changePassword({keycloakId: "current-account"});
+		await KeycloakAuth.changePassword({ keycloakId: "current-account" });
 
 		expect(mockAuthRequestConfigs.map(config => config.scopes)).toEqual([["openid", "offline_access"], ["openid"]]);
 	});
 
 	it("reads the current address from Keycloak with the session's access token", async () => {
-		const fetch = jest.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({ sub: "current-account", email: "player@example.com" }), { status: 200 }));
+		const fetch = jest.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({
+			sub: "current-account", email: "player@example.com"
+		}), { status: 200 }));
 
 		await expect(KeycloakAuth.accountEmail("access-token")).resolves.toBe("player@example.com");
 		expect(fetch).toHaveBeenCalledWith(

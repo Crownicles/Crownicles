@@ -44,7 +44,11 @@ const APP_STACK = {
 const ROOT_STATE = {
 	key: "navigator:root",
 	index: 0,
-	routeNames: ["__root", "+not-found", "_sitemap"],
+	routeNames: [
+		"__root",
+		"+not-found",
+		"_sitemap"
+	],
 	routes: [
 		{
 			key: "__root-1", name: "__root", state: APP_STACK

@@ -193,7 +193,8 @@ const GARDENER_REWARDS: Record<string, (result: Result<"gardener">) => string> =
 	advice: result => joinParagraphs([
 		any(`gardener.rewards.advice.${result.conditionKey}`, {
 			...result.requiredLevel === undefined ? {} : { level: result.requiredLevel },
-			...result.requiredMoney === undefined ? {} : { cost: result.requiredMoney }
+			...result.requiredMoney === undefined ? {} : { cost: result.requiredMoney },
+			...result.innNightHours === undefined ? {} : { innNightHours: result.innNightHours }
 		}),
 		consolationStory(result.consolation)
 	]),

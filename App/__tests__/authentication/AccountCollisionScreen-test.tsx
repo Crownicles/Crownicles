@@ -24,8 +24,9 @@ jest.mock("@react-native-async-storage/async-storage", () => require("@react-nat
 jest.mock("@/src/networking/RestApi", () => ({
 	...jest.requireActual<typeof import("@/src/networking/RestApi")>("@/src/networking/RestApi"),
 	RestApi: {
-		previewAccountCollision: jest.fn().mockResolvedValue({collision: null}),
-		resolveAccountCollision: jest.fn(), checkAccountCollision: jest.fn()
+		previewAccountCollision: jest.fn().mockResolvedValue({ collision: null }),
+		resolveAccountCollision: jest.fn(),
+		checkAccountCollision: jest.fn()
 	}
 }));
 jest.mock("@/src/authentication/KeycloakAuth", () => ({
@@ -51,7 +52,8 @@ const collision = {
 	emailAccount: {
 		keycloakId: "email-account-id",
 		progressionAvailable: true,
-		name: "New hero", createdAt: Date.UTC(2026, 8, 30)
+		name: "New hero",
+		createdAt: Date.UTC(2026, 8, 30)
 	}
 };
 
@@ -142,7 +144,9 @@ describe("account collision choice", () => {
 			collision: {
 				...collisionWithoutProgression,
 				emailAccount: {
-					...collisionWithoutProgression.emailAccount, progressionAvailable: true, adventure: {
+					...collisionWithoutProgression.emailAccount,
+					progressionAvailable: true,
+					adventure: {
 						level: 3, score: 120, classId: 1
 					}
 				}
@@ -279,7 +283,9 @@ describe("account collision choice", () => {
 		await renderCollision();
 		await fireEvent.press(screen.getByText("app:auth.collision.keepBoth.action"));
 		await waitFor(() => expect(authenticated).toHaveBeenCalledTimes(1));
-		expect(KeycloakAuth.changeEmail).toHaveBeenCalledWith({keycloakId: "email-account-id", loginHint: collision.email});
+		expect(KeycloakAuth.changeEmail).toHaveBeenCalledWith({
+			keycloakId: "email-account-id", loginHint: collision.email
+		});
 		expect((authenticated.mock.calls[0][0] as AuthToken).getAccessToken()).toBe("discord-access");
 		expect(RestApi.resolveAccountCollision).not.toHaveBeenCalled();
 	});

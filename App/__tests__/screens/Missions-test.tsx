@@ -190,7 +190,7 @@ describe("missions screen", () => {
 		await waitFor(() => expect(screen.getByText("app:missions.todo")).toBeTruthy());
 		expect(screen.queryByText("app:kingChallenge.weeklyScore")).toBeNull();
 
-		await fireEvent.press(screen.getByText("commands:missions.kingChallenge.button"));
+		await fireEvent.press(screen.getByText("app:kingChallenge.title"));
 		expect(screen.getByText("app:kingChallenge.weeklyScore")).toBeTruthy();
 		expect(screen.queryByText("app:missions.todo")).toBeNull();
 
@@ -222,7 +222,7 @@ describe("missions screen", () => {
 		});
 		await render(<QueryClientProvider client={testClient()}><Missions /></QueryClientProvider>);
 		await waitFor(() => expect(screen.getByText("app:missions.todo")).toBeTruthy());
-		expect(screen.queryByText("commands:missions.kingChallenge.button")).toBeNull();
+		expect(screen.queryByText("app:kingChallenge.title")).toBeNull();
 	});
 
 	it("allows retrying an unavailable server and then displays its response", async () => {

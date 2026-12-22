@@ -43,6 +43,7 @@ import {
 import { UnitIcon } from "@/src/components/UnitIcon";
 import { curedByRemedy } from "@/src/display/Affections";
 import { joinFacts } from "@/src/display/Facts";
+import { gameRules } from "@/src/rules/GameRules";
 import { i18n } from "@/src/translations/i18n";
 import { inventoryItemDetails } from "@/src/components/InventoryItemRow";
 import { ItemDetails } from "@/src/components/ItemDetails";
@@ -282,7 +283,8 @@ function ArticleInfo({
 	}
 	return <Story>{i18n.t(`commands:shop.shopItems.${shopItemKey({ shopItemId: article.shopItemId })}.info`, {
 		kingsMoneyAmount: data.additionalShopData?.gemToMoneyRatio ?? 0,
-		thousandPoints: data.additionalShopData?.thousandPoints ?? 0
+		thousandPoints: data.additionalShopData?.thousandPoints ?? 0,
+		careThreshold: gameRules().pet.tamedLoveThreshold
 	})}</Story>;
 }
 

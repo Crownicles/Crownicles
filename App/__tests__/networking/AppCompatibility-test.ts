@@ -1,5 +1,9 @@
-import { AppIncompatibilityFailure, RestApi } from "@/src/networking/RestApi";
-import { APP_PROTOCOL_HEADER, APP_PROTOCOL_VERSION } from "ws-packets/src/AppCompatibility";
+import {
+	AppIncompatibilityFailure, RestApi
+} from "@/src/networking/RestApi";
+import {
+	APP_PROTOCOL_HEADER, APP_PROTOCOL_VERSION
+} from "ws-packets/src/AppCompatibility";
 
 function answer(status: number, body: object = {}): void {
 	jest.spyOn(globalThis, "fetch").mockResolvedValue({

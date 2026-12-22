@@ -40,7 +40,11 @@ describe("app presence", () => {
 		await renderHook(() => useAppPresence(AuthStateEnum.LOGGED_IN));
 		listeners.forEach(listener => listener("background"));
 		listeners.forEach(listener => listener("active"));
-		expect(announced()).toEqual([true, false, true]);
+		expect(announced()).toEqual([
+			true,
+			false,
+			true
+		]);
 	});
 
 	it("says nothing while disconnected, and tells the current state again on reconnection", async () => {

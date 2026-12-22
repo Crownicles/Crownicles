@@ -41,7 +41,6 @@ const CITY_SUBTITLE_KEYS: Partial<Record<ReactionCollectorReaction["type"], stri
 	[CITY_REACTION_KINDS.BUY_HOME]: "app:city.subtitles.buyHome",
 	[CITY_REACTION_KINDS.UPGRADE_HOME]: "app:city.subtitles.upgradeHome",
 	[CITY_REACTION_KINDS.MOVE_HOME]: "app:city.subtitles.moveHome",
-	[CITY_REACTION_KINDS.HOME_MENU]: "commands:report.city.homes.goToOwnedHomeDescription",
 	[CITY_REACTION_KINDS.HOME_BED]: "commands:report.city.homes.bed.menuDescription"
 };
 
@@ -128,6 +127,7 @@ type ContextualResolver = (reaction: ReactionCollectorReaction, snapshot: CityMo
 const CONTEXTUAL_RESOLVERS: Partial<Record<ReactionCollectorReaction["type"], ContextualResolver>> = {
 	[CITY_REACTION_KINDS.EXIT]: exitSubtitle,
 	[CITY_REACTION_KINDS.SHOP]: reaction => shopSubtitle(reaction),
+	[CITY_REACTION_KINDS.HOME_MENU]: (_, snapshot) => i18n.t("commands:report.city.homes.goToOwnedHomeDescription", { level: snapshot?.home?.owned?.level }),
 	[CITY_REACTION_KINDS.INN_MEAL]: mealSubtitle,
 	[CITY_REACTION_KINDS.INN_ROOM]: roomSubtitle,
 	[CITY_REACTION_KINDS.DOCTOR]: (_, snapshot) => doctorSubtitle(snapshot),

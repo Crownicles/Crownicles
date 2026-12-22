@@ -651,7 +651,9 @@
     "pettransfer": "l'onglet $t(app:tabs.guild), rubrique $t(app:guild.pages.shelter)",
     "report": "l'onglet $t(app:tabs.adventure)",
     "respawn": "le bouton $t(app:death.seeTerms)",
-    "top glory": "l'onglet $t(app:tabs.arena), rubrique $t(app:arena.pages.rankings)"
+    "top glory": "l'onglet $t(app:tabs.arena), rubrique $t(app:arena.pages.rankings)",
+    "drink": "l'onglet $t(app:tabs.profile), rubrique $t(app:profile.titles.inventory)",
+    "defense": "l'onglet $t(app:tabs.arena), rubrique $t(app:arena.pages.classes)"
   },
   "adventure": {
     "continueReport": "Continuer l'aventure",
@@ -1314,7 +1316,6 @@
     },
     "care": {
       "missingHealth": "Il vous manque {{missing, number}} points de vie.",
-      "cured": "Guéri : {{affection}}",
       "healed": "Vous retrouvez toute votre vie",
       "paid": "Consultation payée {{price}}.",
       "offerChanged": "Cette offre n'est plus valable",
@@ -2425,7 +2426,9 @@
       "seeRemedies": "Consultez les remèdes depuis votre aventure.",
       "ended": "Terminé : {{affection}}",
       "healthLost": "Votre état vous coûte de la vie en chemin.",
-      "healthAffected": "Votre état pèse sur votre santé"
+      "healthAffected": "Votre état pèse sur votre santé",
+      "lost": "Vous avez perdu votre route",
+      "lostTowards": "Vous partez au hasard vers {{destination}}."
     }
   },
   "quests": {

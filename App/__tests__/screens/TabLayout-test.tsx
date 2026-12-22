@@ -66,6 +66,8 @@ jest.mock("@/src/notifications/ReportNotifications", () => ({ allowPermissionPro
 jest.mock("@/src/components/AppNotificationToast", () => ({
 	AppNotificationToast: (): null => null, useAppNotificationRefresh: (): void => undefined
 }));
+jest.mock("@/src/components/NewsToast", () => ({ NewsToast: (): null => null }));
+jest.mock("@/src/store/NewsStore", () => ({ useNewsRefresh: (): void => undefined }));
 jest.mock("@/src/components/MissionRewards", () => ({ MissionCompletedToast: (): null => null }));
 jest.mock("@/src/components/BlessingActivatedToast", () => ({ BlessingActivatedToast: (): null => null }));
 jest.mock("@/src/components/LevelUpToast", () => ({ LevelUpToast: (): null => null }));

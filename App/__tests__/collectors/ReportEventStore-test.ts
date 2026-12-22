@@ -6,7 +6,7 @@ import {
 	SmallEventWitchResultRes, WITCH_OUTCOMES
 } from "ws-packets/src/fromServer/smallEvents/SmallEventWitchResultRes";
 import { ReportUseTokensAcceptedRes } from "ws-packets/src/fromServer/report/ReportTokenRes";
-import { ReportBuyHealAcceptedRes } from "ws-packets/src/fromServer/report/ReportHealRes";
+import { ActivityExitRes } from "ws-packets/src/fromServer/report/ActivityExitRes";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { reportEventStore } from "@/src/collectors/ReportEventStore";
 
@@ -158,18 +158,32 @@ describe("ReportEventStore", () => {
 		expect(snapshot()).toBeNull();
 	});
 
+	it("leaves a refused way out to the screen that asked for it", () => {
+		const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");
+		registry.dispatch(ActivityExitRes.wireName, { outcome: { type: "wakeUpRefused" } });
+
+		expect(reportEventStore.getActivityExitSnapshot()).toBeNull();
+	});
+
 	it("clears every pending result when the player session ends", () => {
 		const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");
 		registry.dispatch(ReportBigEventResultRes.wireName, outcome());
 		registry.dispatch(SmallEventResultRes.wireName, {
 			eventName: "SmallEventDoNothingPacket", data: {}
 		});
-		registry.dispatch(ReportBuyHealAcceptedRes.wireName, { price: 10 });
+		registry.dispatch(ActivityExitRes.wireName, { outcome: {
+			type: "setOff",
+			healthLost: 5,
+			affection: {
+				id: "slow", endTime: 1
+			}
+		} });
+		expect(reportEventStore.getActivityExitSnapshot()).not.toBeNull();
 
 		reportEventStore.reset();
 
 		expect(reportEventStore.getSnapshot()).toBeNull();
 		expect(reportEventStore.getAutomaticSnapshot()).toBeNull();
-		expect(reportEventStore.getHealSnapshot()).toBeNull();
+		expect(reportEventStore.getActivityExitSnapshot()).toBeNull();
 	});
 });

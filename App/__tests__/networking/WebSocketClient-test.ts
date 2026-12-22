@@ -62,7 +62,7 @@ function queuedPackets(client: WebSocketClient): unknown[] {
 
 describe("WebSocketClient", () => {
 	it("asks the session coordinator for access instead of owning token persistence", async () => {
-		const {client} = clientWithSocket();
+		const { client } = clientWithSocket();
 		const access = jest.fn().mockResolvedValue("session-access");
 		Reflect.set(client, "accessTokenProvider", access);
 		await expect(client.getCurrentAccessToken()).resolves.toBe("session-access");
@@ -70,7 +70,7 @@ describe("WebSocketClient", () => {
 	});
 
 	it("propagates temporary session access errors without expiring the account", async () => {
-		const {client} = clientWithSocket();
+		const { client } = clientWithSocket();
 		const state = jest.fn();
 		Reflect.set(client, "setState", state);
 		Reflect.set(client, "accessTokenProvider", jest.fn().mockRejectedValue(new TypeError("Network unavailable")));
@@ -79,9 +79,9 @@ describe("WebSocketClient", () => {
 	});
 
 	it("does not expose the previous account access after a disconnect", async () => {
-		const {client} = clientWithSocket();
+		const { client } = clientWithSocket();
 		let finish!: (token: string) => void;
-		Reflect.set(client, "accessTokenProvider", () => new Promise<string>(resolve => {finish = resolve;}));
+		Reflect.set(client, "accessTokenProvider", () => new Promise<string>(resolve => { finish = resolve; }));
 		const pending = client.getCurrentAccessToken();
 		client.disconnect();
 		finish("old-access");
@@ -453,7 +453,7 @@ describe("WebSocketClient", () => {
 				finishRefresh = resolve;
 			}));
 			const previousState = jest.fn();
-			const pending = client.init(async () => {await previous.refreshIfNeeded(); return previous.getAccessToken();}, previousState);
+			const pending = client.init(async () => { await previous.refreshIfNeeded(); return previous.getAccessToken(); }, previousState);
 			client.disconnect();
 			await client.init(async () => current.getAccessToken(), jest.fn());
 			finishRefresh(true);
