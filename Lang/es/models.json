@@ -1144,7 +1144,7 @@
       "name_other": "Ataques con lanza telarañas"
     },
     "woundStrike": {
-      "customMessage": "esperaba ese ataque: lo esquiva y golpea a su adversario de lleno en la herida.",
+      "customMessage": "ve venir a su adversario y lo golpea de lleno en la herida.",
       "name_one": "Golpe en la herida",
       "name_other": "Golpes en la herida",
       "customMessageFail": "se esperaba cualquier cosa menos eso: su golpe apenas roza a su adversario y su guardia se abre."

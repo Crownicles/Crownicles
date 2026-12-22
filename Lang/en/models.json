@@ -1144,7 +1144,7 @@
       "name_other": "Web shots"
     },
     "woundStrike": {
-      "customMessage": "was waiting for that attack: he dodges it and strikes his opponent right in the wound.",
+      "customMessage": "sees right through his opponent and strikes right in the wound.",
       "name_one": "Wound strike",
       "name_other": "Wound strikes",
       "customMessageFail": "expected anything but that: his blow barely grazes his opponent, and his guard opens."

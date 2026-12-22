@@ -1144,7 +1144,7 @@
       "name_other": "Leinwandwurf Attacken"
     },
     "woundStrike": {
-      "customMessage": "hat auf diesen Angriff gewartet: Er weicht ihm aus und trifft seinen Gegner mitten in die Wunde.",
+      "customMessage": "durchschaut seinen Gegner und trifft ihn mitten in die Wunde.",
       "name_one": "Schlag in die Wunde",
       "name_other": "Schläge in die Wunde",
       "customMessageFail": "hatte mit allem gerechnet, nur nicht damit: Sein Schlag streift seinen Gegner kaum, und seine Deckung öffnet sich."

@@ -1144,7 +1144,7 @@
       "name_other": "Attacchi getto di ragnatela"
     },
     "woundStrike": {
-      "customMessage": "aspettava questo attacco: lo schiva e colpisce l'avversario in piena ferita.",
+      "customMessage": "legge il gioco dell'avversario e lo colpisce in piena ferita.",
       "name_one": "Colpo sulla ferita",
       "name_other": "Colpi sulla ferita",
       "customMessageFail": "si aspettava di tutto tranne questo: il suo colpo sfiora appena l'avversario e la sua guardia si apre."
