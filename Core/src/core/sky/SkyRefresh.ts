@@ -507,8 +507,7 @@ export class SkyRefresh {
 	}
 
 	private static async runStep(step: RefreshStep, now: Date): Promise<void> {
-		const lastRun = SkyRefresh.lastRuns.get(step.name);
-		if (step.interval && lastRun !== undefined && now.getTime() - lastRun < step.interval) {
+		if (SkyRefresh.ranRecently(step, now)) {
 			return;
 		}
 		SkyRefresh.lastRuns.set(step.name, now.getTime());
@@ -518,6 +517,17 @@ export class SkyRefresh {
 		catch (error) {
 			CrowniclesLogger.errorWithObj(`Sky calendar step failed: ${step.name}`, error);
 		}
+	}
+
+	/**
+	 * Whether a step of a slow source ran too recently to run again
+	 */
+	private static ranRecently(step: RefreshStep, now: Date): boolean {
+		const lastRun = SkyRefresh.lastRuns.get(step.name);
+		if (!step.interval || lastRun === undefined) {
+			return false;
+		}
+		return now.getTime() - lastRun < step.interval;
 	}
 
 	/**

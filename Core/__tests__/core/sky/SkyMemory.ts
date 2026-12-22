@@ -65,23 +65,19 @@ export function mockSkyMemory(): SkyMemory {
 const byStart = (a: SkyEvent, b: SkyEvent): number => a.startDate.getTime() - b.startDate.getTime() || a.id - b.id;
 
 function mockEventQueries(memory: SkyMemory): void {
-	vi.spyOn(SkyEvents, "getActive").mockImplementation((types, now) => Promise.resolve(memory.events
-		.filter(event => types.includes(event.type) && event.startDate <= now && event.endDate > now)
-		.sort(byStart)));
-	vi.spyOn(SkyEvents, "getBefore").mockImplementation((types, now, until) => Promise.resolve(memory.events
-		.filter(event => types.includes(event.type) && event.startDate < until && event.endDate > now)
-		.sort(byStart)));
-	vi.spyOn(SkyEvents, "getSince").mockImplementation((type, since) => Promise.resolve(memory.events
-		.filter(event => event.type === type && event.startDate >= since)
-		.sort(byStart)));
+	const matching = (accepts: (event: SkyEvent) => boolean): SkyEvent[] => memory.events.filter(accepts).sort(byStart);
+	const ofType = (type: SkyEventType): SkyEvent[] => matching(event => event.type === type);
+	const runningBefore = (types: readonly SkyEventType[], now: Date, startsBy: (event: SkyEvent) => boolean): SkyEvent[] =>
+		matching(event => types.includes(event.type) && event.endDate > now && startsBy(event));
+
+	vi.spyOn(SkyEvents, "getActive").mockImplementation((types, now) => Promise.resolve(runningBefore(types, now, event => event.startDate <= now)));
+	vi.spyOn(SkyEvents, "getBefore").mockImplementation((types, now, until) => Promise.resolve(runningBefore(types, now, event => event.startDate < until)));
+	vi.spyOn(SkyEvents, "getSince").mockImplementation((type, since) => Promise.resolve(ofType(type).filter(event => event.startDate >= since)));
 	vi.spyOn(SkyEvents, "getByExternalId").mockImplementation((type, externalId) =>
-		Promise.resolve(memory.events.find(event => event.type === type && event.externalId === externalId) ?? null));
+		Promise.resolve(ofType(type).find(event => event.externalId === externalId) ?? null));
 	vi.spyOn(SkyEvents, "existsWithExternalIdPrefix").mockImplementation((type, prefix) =>
-		Promise.resolve(memory.events.some(event => event.type === type && event.externalId.startsWith(prefix))));
-	vi.spyOn(SkyEvents, "getLatestStart").mockImplementation(type => Promise.resolve(memory.events
-		.filter(event => event.type === type)
-		.sort(byStart)
-		.at(-1)?.startDate ?? null));
+		Promise.resolve(ofType(type).some(event => event.externalId.startsWith(prefix))));
+	vi.spyOn(SkyEvents, "getLatestStart").mockImplementation(type => Promise.resolve(ofType(type).at(-1)?.startDate ?? null));
 }
 
 function mockEventWrites(memory: SkyMemory): void {
