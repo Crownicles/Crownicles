@@ -303,20 +303,17 @@ export abstract class MissionsController {
 	 * Handle the dailyStreak mission update when a daily mission is completed.
 	 * Resets the streak if the player missed a day (last completion was not yesterday).
 	 * @param context
-	 * @param missionSlots
 	 * @param previousCompletion The daily mission completion before this one, as lastDailyMissionCompleted is already updated
 	 */
 	private static async handleDailyStreakMissionUnderLock(
 		context: MissionLockContext,
-		missionSlots: MissionSlot[],
 		previousCompletion: Date | null
-	): Promise<void> {
+	): Promise<Player> {
 		assertUnderLock("MissionsController.handleDailyStreakMissionUnderLock");
-		const streakMission = missionSlots.find(slot => slot.missionId === "dailyStreak");
+		const streakMission = (await MissionSlots.getOfPlayer(context.player.id)).find(slot => slot.missionId === "dailyStreak");
 		if (!streakMission || streakMission.isCompleted()) {
 			// Update the mission if the player doesn't have it or has already completed it
-			await MissionsController.runSingleUpdateUnderLock(context, { missionId: "dailyStreak" });
-			return;
+			return MissionsController.runSingleUpdateUnderLock(context, { missionId: "dailyStreak" });
 		}
 
 		// Check if the player completed the daily mission yesterday
@@ -336,7 +333,7 @@ export abstract class MissionsController {
 		}
 
 		// Update the dailyStreak mission
-		await MissionsController.runSingleUpdateUnderLock(context, { missionId: "dailyStreak" });
+		return MissionsController.runSingleUpdateUnderLock(context, { missionId: "dailyStreak" });
 	}
 
 	/**
@@ -446,17 +443,48 @@ export abstract class MissionsController {
 		dailyMission: DailyMission
 	): Promise<Player> {
 		const missionSlots = await MissionSlots.getOfPlayer(player.id);
+		const previousDailyCompletion = missionInfo.lastDailyMissionCompleted;
 
 		await MissionsController.handleExpiredMissionsUnderLock(player, missionSlots, response);
 		const specialMissionCompletion = await MissionsController.updateMissionsCountsUnderLock(
-			info, missionSlots, missionInfo, player, response, dailyMission
+			info, missionSlots, missionInfo, dailyMission
 		);
+		return MissionsController.completeCountedMissionsUnderLock({
+			player, missionInfo, dailyMission, response
+		}, missionSlots, specialMissionCompletion, previousDailyCompletion);
+	}
+
+	/**
+	 * Reward the missions completed by the counts of an update, then progress the daily streak if it completed the daily mission.
+	 * The streak goes last: its rewards update the missions again, which a later write of the slots read by this update would discard
+	 * @param context
+	 * @param missionSlots
+	 * @param specialMissionCompletion
+	 * @param previousDailyCompletion
+	 */
+	private static async completeCountedMissionsUnderLock(
+		context: MissionLockContext,
+		missionSlots: MissionSlot[],
+		specialMissionCompletion: SpecialMissionCompletion,
+		previousDailyCompletion: Date | null
+	): Promise<Player> {
+		assertUnderLock("MissionsController.completeCountedMissionsUnderLock");
+		const {
+			player, missionInfo, dailyMission, response
+		} = context;
 		const updated = await MissionsController.checkCompletedMissionsUnderLock(
 			player, missionSlots, missionInfo, response, specialMissionCompletion, dailyMission
 		);
-
 		await updated.save();
-		return updated;
+		if (!specialMissionCompletion.daily) {
+			return updated;
+		}
+
+		// The updates triggered by the rewards wrote the mission info through their own instance
+		await missionInfo.reload();
+		return MissionsController.handleDailyStreakMissionUnderLock({
+			...context, player: updated
+		}, previousDailyCompletion);
 	}
 
 	/**
@@ -527,6 +555,7 @@ export abstract class MissionsController {
 		dailyMission: DailyMission
 	): Promise<Player> {
 		const missionSlots = await MissionSlots.getOfPlayer(player.id);
+		const previousDailyCompletion = missionInfo.lastDailyMissionCompleted;
 
 		await MissionsController.handleExpiredMissionsUnderLock(player, missionSlots, response);
 
@@ -547,18 +576,15 @@ export abstract class MissionsController {
 				applyOnLockedPlayer: missionInformations.applyOnLockedPlayer
 			};
 			const completion = await MissionsController.updateMissionsCountsUnderLock(
-				info, missionSlots, missionInfo, player, response, dailyMission
+				info, missionSlots, missionInfo, dailyMission
 			);
 			aggregatedCompletion.daily = aggregatedCompletion.daily || completion.daily;
 			aggregatedCompletion.campaign = aggregatedCompletion.campaign || completion.campaign;
 		}
 
-		const updated = await MissionsController.checkCompletedMissionsUnderLock(
-			player, missionSlots, missionInfo, response, aggregatedCompletion, dailyMission
-		);
-
-		await updated.save();
-		return updated;
+		return MissionsController.completeCountedMissionsUnderLock({
+			player, missionInfo, dailyMission, response
+		}, missionSlots, aggregatedCompletion, previousDailyCompletion);
 	}
 
 	/**
@@ -703,7 +729,7 @@ export abstract class MissionsController {
 			baseMission.fightAction = FightActionController.variantToFightActionId(baseMission.missionVariant) ?? undefined;
 		}
 		if (MissionUtils.isRequiredMapLocationMapType(baseMission)) {
-			baseMission.mapType = MapLocationDataController.instance.getById(baseMission.missionVariant)!.type;
+			baseMission.mapType = MapLocationDataController.instance.getById(baseMission.missionVariant)?.type;
 		}
 		return baseMission;
 	}
@@ -819,12 +845,8 @@ export abstract class MissionsController {
 	}
 
 	/**
-	 * Update the counts of the different mission the user has
-	 * @param missionInformation
-	 * @param missionSlots
-	 * @param missionInfo
-	 * @param player
-	 * @param response
+	 * Update the count of the daily mission
+	 * @param ctx
 	 * @returns true if the daily mission is finished and needs to be said to the player
 	 */
 	private static async updateDailyMissionCountUnderLock(
@@ -832,16 +854,13 @@ export abstract class MissionsController {
 			missionInformation: ResolvedMissionInformations;
 			missionInterface: IMission;
 			missionInfo: Locked<PlayerMissionsInfo>;
-			missionSlots: MissionSlot[];
-			player: Locked<Player>;
-			response: CrowniclesPacket[];
 			count: number;
 			dailyMission: DailyMission;
 		}
 	): Promise<boolean> {
 		assertUnderLock("MissionsController.updateDailyMissionCountUnderLock");
 		const {
-			missionInformation, missionInterface, missionInfo, missionSlots, player, response, count, dailyMission
+			missionInformation, missionInterface, missionInfo, count, dailyMission
 		} = ctx;
 		if (missionInfo.hasCompletedDailyMission()) {
 			return false;
@@ -861,41 +880,28 @@ export abstract class MissionsController {
 		}
 		missionInfo.dailyMissionNumberDone = Math.min(missionInfo.dailyMissionNumberDone, dailyMission.missionObjective);
 		const completed = missionInfo.dailyMissionNumberDone >= dailyMission.missionObjective;
-		const previousCompletion = missionInfo.lastDailyMissionCompleted;
 		if (completed) {
 			/*
-			 * Saved before the streak: its rewards update the missions again in this transaction (e.g. its money for an
-			 * earnMoney daily mission, or a king's challenge tier its points cross), which must not complete this daily mission twice
+			 * Marked right away: the rewards of this update and of the daily streak update the missions again in this
+			 * transaction (e.g. money for an earnMoney daily mission), which must not complete this daily mission twice
 			 */
 			missionInfo.lastDailyMissionCompleted = new Date();
 		}
 		await missionInfo.save();
-		if (!completed) {
-			return false;
-		}
-
-		await MissionsController.handleDailyStreakMissionUnderLock({
-			player,
-			missionInfo,
-			dailyMission,
-			response
-		}, missionSlots, previousCompletion);
-		return true;
+		return completed;
 	}
 
 	private static async updateMissionsCountsUnderLock(
 		missionInformation: ResolvedMissionInformations,
 		missionSlots: MissionSlot[],
 		missionInfo: Locked<PlayerMissionsInfo>,
-		player: Locked<Player>,
-		response: CrowniclesPacket[],
 		dailyMission: DailyMission
 	): Promise<SpecialMissionCompletion> {
 		assertUnderLock("MissionsController.updateMissionsCountsUnderLock");
 		const missionInterface = this.getMissionInterface(missionInformation.missionId);
 		const count = missionInformation.count ?? 1;
 		const dailyCompleted = await this.updateDailyMissionCountUnderLock({
-			missionInformation, missionInterface, missionInfo, missionSlots, player, response, count, dailyMission
+			missionInformation, missionInterface, missionInfo, count, dailyMission
 		});
 		return {
 			daily: dailyCompleted,
