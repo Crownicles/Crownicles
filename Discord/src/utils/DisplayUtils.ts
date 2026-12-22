@@ -206,6 +206,7 @@ export class DisplayUtils {
 	/**
 	 * Get the grammatical gender of the type name of a pet, which may differ from its sex ("une Tortue" for a male, "un Requin" for a female).
 	 * To use for the words that agree with the name: article, adjectives, pronouns
+	 * Only masculine and feminine: a language with a neuter gender (German) must use texts that do not depend on it
 	 * @param lng
 	 * @param typeId
 	 * @param sex

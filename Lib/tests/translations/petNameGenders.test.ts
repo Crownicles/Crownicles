@@ -13,4 +13,13 @@ describe("Grammatical gender of the pet names", () => {
 		expect(Object.keys(petNameGenders).sort()).toEqual(Object.keys(pets).sort());
 		expect(Object.values(petNameGenders).filter(gender => !genders.includes(gender))).toEqual([]);
 	});
+
+	it("de should use texts that do not depend on the gender, as it has a neuter one (das Kaninchen)", () => {
+		const {findPet, fightPet, pet} = JSON.parse(fs.readFileSync(path.join(LANG_DIR, "de", "smallEvents.json"), "utf-8"));
+		for (const key of ["food", "noFood", "givePetPlayer", "givePetGuild"]) {
+			expect(findPet[`${key}_m`]).toEqual(findPet[`${key}_f`]);
+		}
+		expect(fightPet.intro_male).toEqual(fightPet.intro_female);
+		expect(pet.randomAnimal_m).toBe(pet.randomAnimal_f);
+	});
 });
