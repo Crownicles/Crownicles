@@ -7,6 +7,9 @@ import { CrowniclesSmallEventEmbed } from "../messages/CrowniclesSmallEventEmbed
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import i18n from "../translations/i18n";
 import { DiscordCollectorUtils } from "../utils/DiscordCollectorUtils";
+import {
+	FIGHT_AFFECTION_PERSPECTIVES, formatFighterAffection
+} from "../utils/FightAffectionDisplayUtils";
 import { StringUtils } from "../utils/StringUtils";
 
 export async function arenaVeteranDuelCollector(context: PacketContext, packet: ReactionCollectorArenaVeteranDuelPacket): Promise<ReactionCollectorReturnTypeOrNull> {
@@ -16,7 +19,7 @@ export async function arenaVeteranDuelCollector(context: PacketContext, packet: 
 	}
 	const lng = interaction.userLanguage;
 	const {
-		monsterId, monsterLevel, energy
+		monsterId, monsterLevel, energy, affection
 	} = packet.data.data;
 	const embed = new CrowniclesSmallEventEmbed(
 		VeilTalismanConstants.SMALL_EVENT_NAME,
@@ -27,7 +30,8 @@ export async function arenaVeteranDuelCollector(context: PacketContext, packet: 
 				monsterId,
 				level: monsterLevel,
 				energy: energy.current,
-				energyMax: energy.max
+				energyMax: energy.max,
+				affection: formatFighterAffection(affection, FIGHT_AFFECTION_PERSPECTIVES.SELF, lng)
 			})
 		]),
 		interaction.user,

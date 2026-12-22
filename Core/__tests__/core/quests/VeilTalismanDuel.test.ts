@@ -56,6 +56,8 @@ import {
 } from "../../../../Lib/src/constants/QuestConstants";
 import { VeilTalismanConstants } from "../../../../Lib/src/constants/VeilTalismanConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
+import { FIGHT_STARTING_STATE_OUTCOMES } from "../../../../Lib/src/types/FightAffection";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	ReactionCollectorAcceptReaction, ReactionCollectorRefuseReaction
@@ -124,6 +126,13 @@ describe("duel of the veil talisman", () => {
 			monsterLevel: 72,
 			energy: {
 				current: 300, max: 500
+			},
+			affection: {
+				affectionId: Effect.INJURED.id,
+				startingState: {
+					alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+				},
+				backgroundEffects: []
 			}
 		});
 		expect(isBlocked(player)).toBe(true);

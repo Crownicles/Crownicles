@@ -2914,7 +2914,7 @@
       "Brann watches you walk and finds you too tired to face Sorren. He will offer you the duel when you have at least **{{energyPercent}}%** of your energy."
     ],
     "duel": {
-      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, level **{{level}}**\n{emote:unitValues.energy} You have **{{energy, number}} / {{energyMax, number}}** energy left.\n\nDo you want to face him now?",
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, level **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} You have **{{energy, number}} / {{energyMax, number}}** energy left.\n\nDo you want to face him now?",
       "refused": "You would rather not fight now. Brann does not insist and signals to Sorren, who walks away. The duel will take place another time.",
       "won": "Sorren drops his weapon and steps back. He looks at Brann, then leaves without a word. Brann hangs the crystals on the veil and puts it around your neck: he no longer needs to turn around at every noise.\n\nYou receive the $t(models:talisman.veil)! Your affliction no longer counts when a player attacks you.",
       "lost": "Sorren puts his weapon away and leaves. Brann helps you up: he lost this fight too. He will offer you a rematch once you have regained your strength."

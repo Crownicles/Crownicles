@@ -15,7 +15,9 @@ import {
 	Monster, MonsterDataController
 } from "../../data/Monster";
 import { ClassDataController } from "../../data/Class";
-import { getEventFightFleeingAffection } from "../alterations/AffectionFight";
+import {
+	getEventFightFleeingAffection, resolveFighterAffection
+} from "../alterations/AffectionFight";
 import {
 	Player, Players
 } from "../database/game/models/Player";
@@ -32,6 +34,11 @@ import {
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { getCurrentVeilStep } from "./VeilTalismanQuest";
 import { completeVeilStepUnderLock } from "./VeilTalismanSteps";
+
+/**
+ * State of Brann the day he lost his title, which the rival imposes on the player
+ */
+const DUEL_AFFECTION = Effect.INJURED;
 
 type DuelObstacle = typeof ARENA_VETERAN_INTERACTIONS.DUEL_FEAR | typeof ARENA_VETERAN_INTERACTIONS.DUEL_EXHAUSTED;
 
@@ -83,7 +90,7 @@ async function prepareDuel(player: Player, rivalLevel: number, context: PacketCo
 	if (!playerClass) {
 		throw new Error(`Unknown class ${player.class}: the duel of the veil talisman cannot be fought`);
 	}
-	const playerFighter = new PlayerFighter(player, playerClass, { imposedAffection: Effect.INJURED });
+	const playerFighter = new PlayerFighter(player, playerClass, { imposedAffection: DUEL_AFFECTION });
 	await playerFighter.loadStats(true);
 	const fight = new FightController(
 		{
@@ -114,7 +121,8 @@ export function offerDuel(player: Player, {
 		energy: {
 			current: player.getCumulativeEnergy(playerActiveObjects),
 			max: player.getMaxCumulativeEnergy(playerActiveObjects)
-		}
+		},
+		affection: resolveFighterAffection(DUEL_AFFECTION, null)
 	});
 
 	const unblock = (): void => BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.ARENA_VETERAN_SMALL_EVENT);

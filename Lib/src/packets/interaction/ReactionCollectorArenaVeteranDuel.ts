@@ -1,6 +1,7 @@
 import {
 	AcceptRefusePacket, ReactionCollector, ReactionCollectorAcceptReaction, ReactionCollectorData, ReactionCollectorRefuseReaction
 } from "./ReactionCollectorPacket";
+import { FighterAffectionEffects } from "../../types/FightAffection";
 
 type ArenaVeteranDuelOffer = {
 	monsterId: string;
@@ -9,6 +10,9 @@ type ArenaVeteranDuelOffer = {
 		current: number;
 		max: number;
 	};
+
+	/** Affection the player fights the duel with, whatever their own */
+	affection: FighterAffectionEffects;
 };
 
 export class ReactionCollectorArenaVeteranDuelData extends ReactionCollectorData implements ArenaVeteranDuelOffer {
@@ -17,6 +21,8 @@ export class ReactionCollectorArenaVeteranDuelData extends ReactionCollectorData
 	monsterLevel!: number;
 
 	energy!: ArenaVeteranDuelOffer["energy"];
+
+	affection!: FighterAffectionEffects;
 }
 
 export type ReactionCollectorArenaVeteranDuelPacket = AcceptRefusePacket<ReactionCollectorArenaVeteranDuelData>;

@@ -21,6 +21,9 @@ import {
 } from "../../../Lib/src/constants/QuestConstants";
 import { VeilTalismanConstants } from "../../../Lib/src/constants/VeilTalismanConstants";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
+import { Effect } from "../../../Lib/src/types/Effect";
+import { FightConstants } from "../../../Lib/src/constants/FightConstants";
+import { FIGHT_STARTING_STATE_OUTCOMES } from "../../../Lib/src/types/FightAffection";
 import {
 	Language, LANGUAGE
 } from "../../../Lib/src/Language";
@@ -141,12 +144,21 @@ describe("duel against the rival of Brann", () => {
 		await dispatch(context, collectorPacket(new ReactionCollectorArenaVeteranDuel({
 			monsterId: VeilTalismanConstants.RIVAL_MONSTER_ID, monsterLevel: 72, energy: {
 				current: 300, max: 500
+			}, affection: {
+				affectionId: Effect.INJURED.id,
+				startingState: {
+					alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+				},
+				backgroundEffects: []
 			}
 		})));
 		const message = singleMessage(interaction);
 		const text = renderedText(message);
 		expect(text).toContain(`${CrowniclesIcons.monsters.sorren} **Sorren**, niveau **72**`);
 		expect(text).toContain("**300 / 500**");
+		expect(text).toContain("Un duelliste froid et rapide");
+		expect(text).toContain("**Gravement blessé** : vous commencerez le combat en train de saigner");
+		expect(text).not.toMatch(/undefined|\{\{|\$t\(|&#/u);
 		expect(componentsOf(message)).toHaveLength(2);
 	});
 
