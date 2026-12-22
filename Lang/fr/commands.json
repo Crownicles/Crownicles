@@ -2756,7 +2756,7 @@
         "skyNotebook": {
           "name": "Le Carnet du ciel",
           "icon": "{emote:sky.notebook}",
-          "description": "Ambroise Longue-Vue tient depuis des années le relevé de ce qui passe dans le ciel. Il manque encore bien des pages, et il compte sur les yeux de ceux qui parcourent les routes.",
+          "description": "Elzéar tient depuis des années le relevé de ce qui passe dans le ciel. Il manque encore bien des pages, et il compte sur les yeux de ceux qui parcourent les routes.",
           "steps": {
             "meetAstronomer": {
               "label": "Rencontrer l'astronome",
@@ -3604,10 +3604,10 @@
     "grazer": "**{{name}}**, un petit astre {{size}}, passe juste au-dessus de vous, plus près que la Lune. Pendant qu'il file, les pierres du chemin bourdonnent sous vos pieds.",
     "fullMoon": "La pleine lune remplit votre lunette. Vous y distinguez des mers grises et de grands cratères.",
     "eclipse_moon": "La Lune entre dans l'ombre de la Terre et perd peu à peu son éclat.",
-    "eclipse_moon_day": "La Lune s'éclipse, mais il fait jour ici : vous suivez l'éclipse sur les calculs d'Ambroise, la lunette pointée vers l'horizon.",
+    "eclipse_moon_day": "La Lune s'éclipse, mais il fait jour ici : vous suivez l'éclipse sur les calculs d'Elzéar, la lunette pointée vers l'horizon.",
     "eclipse_moon_penumbral": "La Lune frôle le bord pâle de l'ombre de la Terre. Elle se voile si peu qu'il faut la lunette pour s'en apercevoir.",
     "eclipse_sun": "La Lune passe devant le Soleil. Vous couvrez prudemment la lunette d'un verre noirci et voyez son disque s'échancrer peu à peu.",
-    "eclipse_sun_night": "La Lune passe devant le Soleil, mais il fait nuit ici : vous suivez l'éclipse sur les calculs d'Ambroise, la lunette pointée vers l'horizon.",
+    "eclipse_sun_night": "La Lune passe devant le Soleil, mais il fait nuit ici : vous suivez l'éclipse sur les calculs d'Elzéar, la lunette pointée vers l'horizon.",
     "aurora": "Des voiles verts et roses dansent au-dessus de l'horizon, et les pierres du chemin vibrent doucement.",
     "auroraPet_new_m": "{{pet}} lève la tête vers les lumières et ses couleurs s'en imprègnent : **le voilà irisé** {emote:other.iridescentPet}",
     "auroraPet_new_f": "{{pet}} lève la tête vers les lumières et ses couleurs s'en imprègnent : **la voilà irisée** {emote:other.iridescentPet}",

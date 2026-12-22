@@ -2672,7 +2672,7 @@
         "skyNotebook": {
           "name": "Il taccuino del cielo",
           "icon": "{emote:sky.notebook}",
-          "description": "Da anni Ambroise Cannocchiale annota tutto ciò che passa nel cielo. Mancano ancora molte pagine, e lui conta sugli occhi di chi percorre le strade.",
+          "description": "Da anni Elzéar annota tutto ciò che passa nel cielo. Mancano ancora molte pagine, e lui conta sugli occhi di chi percorre le strade.",
           "steps": {
             "meetAstronomer": {
               "label": "Incontrare l'astronomo",
@@ -3470,10 +3470,10 @@
     "grazer": "**{{name}}**, un piccolo astro {{size}}, passa proprio sopra di voi, più vicino della Luna. Mentre sfreccia, le pietre della strada ronzano sotto i vostri piedi.",
     "fullMoon": "La luna piena riempie il vostro cannocchiale. Vi distinguete mari grigi e grandi crateri.",
     "eclipse_moon": "La Luna entra nell'ombra della Terra e perde a poco a poco la sua luce.",
-    "eclipse_moon_day": "La Luna si eclissa, ma qui è giorno: seguite l'eclissi con i calcoli di Ambroise, il cannocchiale puntato verso l'orizzonte.",
+    "eclipse_moon_day": "La Luna si eclissa, ma qui è giorno: seguite l'eclissi con i calcoli di Elzéar, il cannocchiale puntato verso l'orizzonte.",
     "eclipse_moon_penumbral": "La Luna sfiora il bordo pallido dell'ombra della Terra. Si vela così poco che solo il cannocchiale permette di accorgersene.",
     "eclipse_sun": "La Luna passa davanti al Sole. Coprite con prudenza il cannocchiale con un vetro annerito e guardate il suo disco venire morso a poco a poco.",
-    "eclipse_sun_night": "La Luna passa davanti al Sole, ma qui è notte: seguite l'eclissi con i calcoli di Ambroise, il cannocchiale puntato verso l'orizzonte.",
+    "eclipse_sun_night": "La Luna passa davanti al Sole, ma qui è notte: seguite l'eclissi con i calcoli di Elzéar, il cannocchiale puntato verso l'orizzonte.",
     "aurora": "Veli verdi e rosa danzano sopra l'orizzonte, e le pietre della strada vibrano dolcemente.",
     "auroraPet_new_m": "{{pet}} alza la testa verso le luci e i loro colori lo impregnano: **eccolo iridescente** {emote:other.iridescentPet}",
     "auroraPet_new_f": "{{pet}} alza la testa verso le luci e i loro colori la impregnano: **eccola iridescente** {emote:other.iridescentPet}",

@@ -96,7 +96,7 @@ describe("astronomer small event", () => {
 
 		const searching = descriptionOf(command);
 		expect(searching.startsWith(CrowniclesIcons.smallEvents.space)).toBe(true);
-		expect(searching).toContain("Ambroise Longue-Vue");
+		expect(searching).toContain("Elzéar");
 		expect(searching).toContain(`\n\n${CrowniclesIcons.other.telescope} *`);
 		expect(searching).not.toContain("Vesperine");
 

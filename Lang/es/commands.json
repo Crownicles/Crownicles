@@ -2672,7 +2672,7 @@
         "skyNotebook": {
           "name": "El cuaderno del cielo",
           "icon": "{emote:sky.notebook}",
-          "description": "Ambroise Catalejo lleva años apuntando todo lo que pasa por el cielo. Aún faltan muchas páginas, y cuenta con los ojos de quienes recorren los caminos.",
+          "description": "Elzéar lleva años apuntando todo lo que pasa por el cielo. Aún faltan muchas páginas, y cuenta con los ojos de quienes recorren los caminos.",
           "steps": {
             "meetAstronomer": {
               "label": "Conocer al astrónomo",
@@ -3470,10 +3470,10 @@
     "grazer": "**{{name}}**, un pequeño astro {{size}}, pasa justo por encima de ti, más cerca que la Luna. Mientras cruza el cielo, las piedras del camino zumban bajo tus pies.",
     "fullMoon": "La luna llena ocupa todo tu catalejo. Distingues en ella mares grises y grandes cráteres.",
     "eclipse_moon": "La Luna entra en la sombra de la Tierra y va perdiendo poco a poco su brillo.",
-    "eclipse_moon_day": "La Luna se eclipsa, pero aquí es de día: sigues el eclipse con los cálculos de Ambroise, el catalejo apuntando al horizonte.",
+    "eclipse_moon_day": "La Luna se eclipsa, pero aquí es de día: sigues el eclipse con los cálculos de Elzéar, el catalejo apuntando al horizonte.",
     "eclipse_moon_penumbral": "La Luna roza el borde pálido de la sombra de la Tierra. Se vela tan poco que solo el catalejo permite notarlo.",
     "eclipse_sun": "La Luna pasa por delante del Sol. Cubres con cuidado el catalejo con un cristal ennegrecido y ves cómo su disco queda mordido poco a poco.",
-    "eclipse_sun_night": "La Luna pasa por delante del Sol, pero aquí es de noche: sigues el eclipse con los cálculos de Ambroise, el catalejo apuntando al horizonte.",
+    "eclipse_sun_night": "La Luna pasa por delante del Sol, pero aquí es de noche: sigues el eclipse con los cálculos de Elzéar, el catalejo apuntando al horizonte.",
     "aurora": "Velos verdes y rosas bailan sobre el horizonte, y las piedras del camino vibran suavemente.",
     "auroraPet_new_m": "{{pet}} levanta la cabeza hacia las luces y sus colores se le quedan impregnados: **ya es iridiscente** {emote:other.iridescentPet}",
     "auroraPet_new_f": "{{pet}} levanta la cabeza hacia las luces y sus colores se le quedan impregnados: **ya es iridiscente** {emote:other.iridescentPet}",

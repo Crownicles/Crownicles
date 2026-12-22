@@ -2672,7 +2672,7 @@
         "skyNotebook": {
           "name": "Das Himmelsbuch",
           "icon": "{emote:sky.notebook}",
-          "description": "Ambroise Weitblick schreibt seit Jahren auf, was am Himmel vorüberzieht. Noch fehlen viele Seiten, und er zählt auf die Augen derer, die auf den Straßen unterwegs sind.",
+          "description": "Elzéar schreibt seit Jahren auf, was am Himmel vorüberzieht. Noch fehlen viele Seiten, und er zählt auf die Augen derer, die auf den Straßen unterwegs sind.",
           "steps": {
             "meetAstronomer": {
               "label": "Den Astronomen treffen",
@@ -3470,10 +3470,10 @@
     "grazer": "**{{name}}**, ein kleiner Himmelskörper, {{size}}, zieht direkt über Ihnen vorbei, näher als der Mond. Während er vorbeisaust, summen die Steine des Weges unter Ihren Füßen.",
     "fullMoon": "Der Vollmond füllt Ihr Fernrohr aus. Sie erkennen darauf graue Meere und große Krater.",
     "eclipse_moon": "Der Mond tritt in den Schatten der Erde und verliert nach und nach seinen Glanz.",
-    "eclipse_moon_day": "Der Mond verfinstert sich, doch hier ist es Tag: Sie verfolgen die Finsternis anhand von Ambroises Berechnungen, das Fernrohr auf den Horizont gerichtet.",
+    "eclipse_moon_day": "Der Mond verfinstert sich, doch hier ist es Tag: Sie verfolgen die Finsternis anhand von Elzéars Berechnungen, das Fernrohr auf den Horizont gerichtet.",
     "eclipse_moon_penumbral": "Der Mond streift den blassen Rand des Erdschattens. Er verschleiert sich so wenig, dass man es nur durch das Fernrohr bemerkt.",
     "eclipse_sun": "Der Mond schiebt sich vor die Sonne. Sie bedecken Ihr Fernrohr vorsichtig mit einem geschwärzten Glas und sehen zu, wie die Sonnenscheibe nach und nach angeknabbert wird.",
-    "eclipse_sun_night": "Der Mond schiebt sich vor die Sonne, doch hier ist es Nacht: Sie verfolgen die Finsternis anhand von Ambroises Berechnungen, das Fernrohr auf den Horizont gerichtet.",
+    "eclipse_sun_night": "Der Mond schiebt sich vor die Sonne, doch hier ist es Nacht: Sie verfolgen die Finsternis anhand von Elzéars Berechnungen, das Fernrohr auf den Horizont gerichtet.",
     "aurora": "Grüne und rosa Schleier tanzen über dem Horizont, und die Steine des Weges beben sanft.",
     "auroraPet_new_m": "{{pet}} hebt den Kopf zu den Lichtern und nimmt ihre Farben an: **nun schillert er** {emote:other.iridescentPet}",
     "auroraPet_new_f": "{{pet}} hebt den Kopf zu den Lichtern und nimmt ihre Farben an: **nun schillert sie** {emote:other.iridescentPet}",
