@@ -31,7 +31,7 @@ export default {
 		"src/core/fights/aiClassBehaviors/IntenseAttackPacing.ts",
 		"src/core/fights/actions/FightActionController.ts",
 		"src/core/fights/actions/interfaces/alterations/*.ts",
-		"src/core/fights/actions/VeiledFighter.ts",
+		"src/core/fights/actions/WeakeningAlterations.ts",
 		"src/core/fights/actions/interfaces/monsters/lowBlow.ts",
 		"src/core/fights/actions/interfaces/monsters/rivalSlash.ts",
 		"src/core/fights/actions/interfaces/monsters/woundStrike.ts",

@@ -1,3 +1,4 @@
+import { isWeakeningAlteration } from "../actions/WeakeningAlterations";
 import { FighterStatus } from "../FighterStatus";
 import { FightView } from "../FightView";
 import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
@@ -106,6 +107,8 @@ export abstract class Fighter {
 	 * Whether the current alteration is the starting state of the affection: an alteration inflicted by the opponent replaces it
 	 */
 	private alterationFromAffection = false;
+
+	private veiled = false;
 
 	protected constructor(level: number, availableFightActions: FightAction[]) {
 		this.stats = {
@@ -563,7 +566,29 @@ export abstract class Fighter {
 	}
 
 	/**
-	 * Action the fighter plays at the start of its turn on top of the one it chooses, before its alteration takes effect
+	 * Whether the fighter received the veil during this fight, which hides its weaknesses from its opponent
+	 */
+	isVeiled(): boolean {
+		return this.veiled;
+	}
+
+	/**
+	 * Hide the weaknesses of the fighter for the rest of the fight: the alteration weakening it ends with its effects,
+	 * the ones the fighter gave itself to fight better stay
+	 */
+	putOnVeil(): void {
+		this.veiled = true;
+		if (this.alteration && isWeakeningAlteration(this.alteration)) {
+			this.removeAttackModifiers(this.alteration);
+			this.removeDefenseModifiers(this.alteration);
+			this.removeSpeedModifiers(this.alteration);
+			this.removeAlteration();
+		}
+	}
+
+	/**
+	 * Action the fighter plays at the start of its turn on top of the one it chooses, before its alteration takes effect.
+	 * It is not one of its actions of the fight: it does not break a chain of two of them
 	 */
 	getOpeningAction(): FightAction | null {
 		return null;

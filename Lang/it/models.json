@@ -1157,7 +1157,7 @@
       "name_other": "Colpi sleali"
     },
     "veilAwakening": {
-      "customMessage": "riceve il velo lanciato da Brann: le ferite spariscono, e l'avversario non sa più dove colpire.",
+      "customMessage": "riceve il velo lanciato da Brann: le ferite spariscono, e l'avversario colpisce molto meno forte.",
       "description": "Brann lancia il velo a chi sta cedendo: le sue ferite spariscono agli occhi dell'avversario.",
       "name_one": "Risveglio del velo",
       "name_other": "Risvegli del velo"

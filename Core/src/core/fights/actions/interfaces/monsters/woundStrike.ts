@@ -2,35 +2,15 @@ import { Fighter } from "../../../fighter/Fighter";
 import {
 	attackInfo, statsInfo
 } from "../../FightActionController";
-import { FightAlterations } from "../../FightAlterations";
-import { isVeiled } from "../../VeiledFighter";
+import { isWeakeningAlteration } from "../../WeakeningAlterations";
 import { FightActionFunc } from "../../../../../data/FightAction";
 import { simpleDamageFightAction } from "../../templates/SimpleDamageFightActionTemplate";
 import { FightActionStatus } from "../../../../../../../Lib/src/types/FightActionStatus";
 
-/**
- * States the attacker takes advantage of. The ones a fighter gives itself to fight better (concentration, protection)
- * are not weaknesses
- */
-const WEAKENING_ALTERATIONS: readonly string[] = [
-	FightAlterations.BLEEDING,
-	FightAlterations.BLIND,
-	FightAlterations.BURNED,
-	FightAlterations.CONFUSED,
-	FightAlterations.CURSED,
-	FightAlterations.FROZEN,
-	FightAlterations.PARALYZED,
-	FightAlterations.POISONED,
-	FightAlterations.SLEEPING,
-	FightAlterations.SLOWED,
-	FightAlterations.STUNNED,
-	FightAlterations.WEAK
-];
-
 const WEAKENED_TARGET_MULTIPLIER = 1.3;
 
 function isWeakened(fighter: Fighter): boolean {
-	return fighter.alteration !== null && WEAKENING_ALTERATIONS.includes(fighter.alteration.id) && !isVeiled(fighter);
+	return fighter.alteration !== null && !fighter.isVeiled() && isWeakeningAlteration(fighter.alteration);
 }
 
 /**

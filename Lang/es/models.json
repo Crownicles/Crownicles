@@ -1157,7 +1157,7 @@
       "name_other": "Golpes desleales"
     },
     "veilAwakening": {
-      "customMessage": "recibe el velo que le lanza Brann: sus heridas desaparecen, y su adversario ya no sabe dónde golpear.",
+      "customMessage": "recibe el velo que le lanza Brann: sus heridas desaparecen, y su adversario golpea con mucha menos fuerza.",
       "description": "Brann lanza el velo a quien flaquea: sus heridas desaparecen a los ojos de su adversario.",
       "name_one": "Despertar del velo",
       "name_other": "Despertares del velo"

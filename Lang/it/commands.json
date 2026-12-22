@@ -1209,7 +1209,7 @@
         "veilSettingLabel": "Far incastonare i cristalli di Brann",
         "veilSettingDescription": "Il fabbro reale riconosce il lavoro di Brann. Accetta di montare i cristalli per **{{price, number}}** {emote:unitValues.money}. Avete **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Incastonare",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} Il fabbro reale monta i cristalli uno a uno su una catena d'argento e ve la dà. Pagate **{{price, number}}** {emote:unitValues.money}. Non vi resta che ritrovare Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Il fabbro reale monta i cristalli uno a uno su una catena d'argento e ve la dà. Pagate **{{price, number}}** {emote:unitValues.money}. Non vi resta che riportarla a Brann.",
         "upgradeTitle": "{{pseudo}}l'officina del fabbro reale",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Il fabbro reale ti invita a designare l'equipaggiamento da indossare al livello 5.\n\n{emote:unitValues.money} Hai **{{money, number}}** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "liv. {{currentLevel}} -> liv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",

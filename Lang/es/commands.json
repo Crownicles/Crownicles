@@ -1209,7 +1209,7 @@
         "veilSettingLabel": "Hacer engastar los cristales de Brann",
         "veilSettingDescription": "El herrero real reconoce el trabajo de Brann. Acepta montar los cristales por **{{price, number}}** {emote:unitValues.money}. Tienes **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Engastar",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} El herrero real monta los cristales uno a uno en una cadena de plata y te la da. Pagas **{{price, number}}** {emote:unitValues.money}. Solo te queda encontrar a Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} El herrero real monta los cristales uno a uno en una cadena de plata y te la da. Pagas **{{price, number}}** {emote:unitValues.money}. Solo te queda llevársela a Brann.",
         "upgradeTitle": "{{pseudo}}el taller del herrero real",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} El herrero real te invita a designar el equipo que llevarás en el nivel 5.\n\n{emote:unitValues.money} Tienes **{{money, number}}** {emote:unitValues.money} {{ ~ ~ }** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "niv. {{currentLevel}} -> niv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",

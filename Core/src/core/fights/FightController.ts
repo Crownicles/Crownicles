@@ -397,10 +397,12 @@ export class FightController {
 	/**
 	 * Execute the action the playing fighter opens its turn with, if any, without using its turn
 	 */
-	private async executeOpeningAction(response: CrowniclesPacket[]): Promise<void> {
-		const openingAction = this.getPlayingFighter()?.getOpeningAction();
-		if (openingAction) {
-			await this.executeFightAction(openingAction, false, response);
+	private executeOpeningAction(response: CrowniclesPacket[]): void {
+		const fighter = this.getPlayingFighter();
+		const openingAction = fighter?.getOpeningAction();
+		if (fighter && openingAction) {
+			const result = openingAction.use(fighter, this.getOpponentOf(fighter), this.turn, this);
+			this._fightView.addActionToHistory(response, fighter, openingAction, result);
 		}
 	}
 
@@ -412,7 +414,7 @@ export class FightController {
 			this.increaseDamagesPve(this.turn);
 		}
 
-		await this.executeOpeningAction(response);
+		this.executeOpeningAction(response);
 
 		const currentFighter = this.getPlayingFighter();
 		if (currentFighter instanceof PlayerBaseFighter && currentFighter.pet) {

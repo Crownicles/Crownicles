@@ -25,7 +25,6 @@ import { PetUtils } from "../../utils/PetUtils";
 import { ItemConstants } from "../../../../../Lib/src/constants/ItemConstants";
 import { Effect } from "../../../../../Lib/src/types/Effect";
 import { resolveFighterAffection } from "../../alterations/AffectionFight";
-import { isVeiled } from "../actions/VeiledFighter";
 import { VeilTalismanConstants } from "../../../../../Lib/src/constants/VeilTalismanConstants";
 
 export type PveMemberStats = {
@@ -76,10 +75,12 @@ export class PlayerFighter extends PlayerBaseFighter {
 	 * Brann throws the veil once, as soon as the player lost enough energy
 	 */
 	override getOpeningAction(): FightAction | null {
-		if (!this.receivesVeil || isVeiled(this) || this.getEnergy() >= this.getMaxEnergy() * VeilTalismanConstants.AWAKENING_ENERGY_RATIO) {
+		if (!this.receivesVeil || this.isVeiled()) {
 			return null;
 		}
-		return FightActionDataController.instance.getById(VeilTalismanConstants.AWAKENING_ACTION_ID) ?? null;
+		return this.getEnergy() < this.getMaxEnergy() * VeilTalismanConstants.AWAKENING_ENERGY_RATIO
+			? FightActionDataController.instance.getById(VeilTalismanConstants.AWAKENING_ACTION_ID) ?? null
+			: null;
 	}
 
 	/**

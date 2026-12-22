@@ -2984,7 +2984,7 @@
       "islandBosses": "Assis dans l'herbe, Brann tisse le voile sous vos yeux. Avant d'aller plus loin, il veut savoir si vous tenez face à plus fort que vous. Il vous demande de vaincre des **boss des îles**, tous différents.",
       "crystals": "Brann vous fait raconter chacun de vos combats sur les îles et sourit pour la première fois. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres et des larmes d'élémentaire pour tromper le regard d'un adversaire.",
       "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend. Il garde le voile, mais il ne sait pas monter ces pierres. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}.",
-      "duel": "Brann vous attend au bord de la route, le voile à la main : il est enfin prêt. À côté de lui, un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren accepte le duel, à une condition : vous commencerez le combat avec une plaie ouverte, comme Brann le jour où il a perdu son titre. Brann reste tout près : si le combat tourne mal, il ne vous laissera pas seul."
+      "duel": "Vous retrouvez Brann au bord de la route : le voile est enfin prêt, avec ses cristaux. À côté de lui, un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren accepte le duel, à une condition : vous commencerez le combat avec une plaie ouverte, comme Brann le jour où il a perdu son titre. Brann reste tout près, prêt à vous aider si le combat tourne mal."
     },
     "reminder": [
       "Brann marche un moment à vos côtés en boitant et vous demande où vous en êtes. Il compte toujours sur vous.",
@@ -3001,7 +3001,7 @@
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, niveau **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Il vous reste **{{energy, number}} / {{energyMax, number}}** d'énergie.\n\nVoulez-vous l'affronter maintenant ?",
       "refused": "Vous préférez ne pas vous battre maintenant. Brann n'insiste pas et fait signe à Sorren, qui s'éloigne. Le duel aura lieu une autre fois.",
       "won": "Sorren lâche son arme et recule. Il regarde Brann, puis s'en va sans un mot. Brann vous confie le voile pour de bon : lui n'a plus besoin de se retourner à chaque bruit.\n\nVous recevez le $t(models:talisman.veil) ! Votre affection ne compte plus quand un joueur vous attaque.",
-      "lost": "Sorren range son arme et s'éloigne. Brann vous aide à vous relever : lui aussi a perdu ce combat. Il vous proposera une revanche quand vous aurez repris des forces."
+      "lost": "Sorren range son arme et s'éloigne. Brann replie le voile et vous aide à vous relever : lui aussi a perdu ce combat. Il vous proposera une revanche quand vous aurez repris des forces."
     },
     "advice": [
       "Brann partage son repas avec vous et regarde le voile que vous portez. Il vous rappelle qu'un bon lit soigne la plupart des affections, même les blessures les plus graves.",
