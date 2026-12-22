@@ -2865,54 +2865,54 @@
       "intro": "{{emote}} | **{{fighter}}** ",
       "attacksResults": {
         "critical": [
-          "führt {{article}} {{attack}} durch! Perfekt ausgeführt!",
-          "führt {{article}} {{attack}} durch! Das ist wunderschön!",
-          "führt {{article}} {{attack}} großartig aus! Perfekt ausgeführt!",
-          "führt {{article}} {{attack}} durch! Unglaublich erfolgreich!",
-          "vollführt {{article}} {{attack}}! Total brutal!",
-          "führt {{article}} {{attack}} durch! Das war riskant, aber es geht durch!",
-          "startet {{article}} {{attack}} mit Bravour!",
-          "verwendet {{article}} {{attack}}! Das ist PERFEKT!",
-          "verwendet {{article}} {{attack}}! Meisterhaft!",
-          "vollführt {{article}} {{attack}} auf erhabene Weise!",
-          "führt {{article}} {{attack}} durch! Das ist perfekt!",
-          "führt {{article}} {{attack}} durch! Der Angriff ist absolut verrückt!",
-          "verpasst seinem Gegner {{article}} {{attack}}! Gnadenlos!",
-          "führt {{article}} {{attack}} durch! Das schlägt ein wie ein Blitz!",
-          "vollführt {{article}} {{attack}}! OH MEIN GOTT DAS IST UNGLAUBLICH!",
-          "wählt {{article}} {{attack}}! Sehr gute Initiative!",
-          "führt {{article}} {{attack}} durch! Das Ergebnis ist ausgezeichnet!",
-          "führt {{article}} {{attack}} durch! Kritischer Treffer!",
-          "stürzt sich wütend auf seinen Gegner und führt {{article}} {{attack}} durch!"
+          "führt {{article}} „{{attack}}“ durch! Perfekt ausgeführt!",
+          "führt {{article}} „{{attack}}“ durch! Das ist wunderschön!",
+          "führt {{article}} „{{attack}}“ großartig aus! Perfekt ausgeführt!",
+          "führt {{article}} „{{attack}}“ durch! Unglaublich erfolgreich!",
+          "vollführt {{article}} „{{attack}}“! Total brutal!",
+          "führt {{article}} „{{attack}}“ durch! Das war riskant, aber es geht durch!",
+          "startet {{article}} „{{attack}}“ mit Bravour!",
+          "verwendet {{article}} „{{attack}}“! Das ist PERFEKT!",
+          "verwendet {{article}} „{{attack}}“! Meisterhaft!",
+          "vollführt {{article}} „{{attack}}“ auf erhabene Weise!",
+          "führt {{article}} „{{attack}}“ durch! Das ist perfekt!",
+          "führt {{article}} „{{attack}}“ durch! Der Angriff ist absolut verrückt!",
+          "verpasst seinem Gegner {{article}} „{{attack}}“! Gnadenlos!",
+          "führt {{article}} „{{attack}}“ durch! Das schlägt ein wie ein Blitz!",
+          "vollführt {{article}} „{{attack}}“! OH MEIN GOTT DAS IST UNGLAUBLICH!",
+          "wählt {{article}} „{{attack}}“! Sehr gute Initiative!",
+          "führt {{article}} „{{attack}}“ durch! Das Ergebnis ist ausgezeichnet!",
+          "führt {{article}} „{{attack}}“ durch! Kritischer Treffer!",
+          "stürzt sich wütend auf seinen Gegner und führt {{article}} „{{attack}}“ durch!"
         ],
         "normal": [
-          "führt {{article}} {{attack}} durch!",
-          "startet {{article}} {{attack}}!",
-          "verwendet {{article}} {{attack}}!",
-          "vollführt {{article}} {{attack}}!"
+          "führt {{article}} „{{attack}}“ durch!",
+          "startet {{article}} „{{attack}}“!",
+          "verwendet {{article}} „{{attack}}“!",
+          "vollführt {{article}} „{{attack}}“!"
         ],
         "maxUses": [
-          "versucht, {{article}} {{attack}} zu verwenden, aber das schlägt fehl!"
+          "versucht, {{article}} „{{attack}}“ zu verwenden, aber das schlägt fehl!"
         ],
         "charging": [
-          "bereitet {{article}} {{attack}} vor!"
+          "bereitet {{article}} „{{attack}}“ vor!"
         ],
         "missed": [
-          "vollführt {{article}} {{attack}}! Wir haben schon Besseres gesehen...",
-          "startet {{article}} {{attack}}! Mittelmäßig.",
-          "führt {{article}} {{attack}} durch! Das ist nicht sehr erfolgreich.",
-          "führt {{article}} {{attack}} durch! Das ist nicht sehr effektiv...",
-          "wählt {{article}} {{attack}}! Das Ergebnis ist ziemlich erbärmlich.",
-          "vollführt {{article}} {{attack}}! Das war nicht die beste Wahl...",
-          "führt {{article}} {{attack}} durch! Nicht getroffen!",
-          "führt {{article}} {{attack}} durch! Der Angriff scheitert kläglich!",
-          "führt {{article}} {{attack}} schlecht aus! Ein grausamer Mangel an Technik für den französischen Spieler!",
-          "führt {{article}} {{attack}} durch! Was für ein Fehler!",
-          "führt {{article}} {{attack}} durch! Es war riskant und ging nicht durch!",
-          "startet {{article}} {{attack}}, aber nur mit Mühe!",
-          "verwendet {{article}} {{attack}}! Eine unkluge Wahl!",
-          "wählt {{article}} {{attack}}! Schlechte Initiative...",
-          "führt {{article}} {{attack}} durch! Das Ergebnis ist schlecht!"
+          "vollführt {{article}} „{{attack}}“! Wir haben schon Besseres gesehen...",
+          "startet {{article}} „{{attack}}“! Mittelmäßig.",
+          "führt {{article}} „{{attack}}“ durch! Das ist nicht sehr erfolgreich.",
+          "führt {{article}} „{{attack}}“ durch! Das ist nicht sehr effektiv...",
+          "wählt {{article}} „{{attack}}“! Das Ergebnis ist ziemlich erbärmlich.",
+          "vollführt {{article}} „{{attack}}“! Das war nicht die beste Wahl...",
+          "führt {{article}} „{{attack}}“ durch! Nicht getroffen!",
+          "führt {{article}} „{{attack}}“ durch! Der Angriff scheitert kläglich!",
+          "führt {{article}} „{{attack}}“ schlecht aus! Ein grausamer Mangel an Technik für den französischen Spieler!",
+          "führt {{article}} „{{attack}}“ durch! Was für ein Fehler!",
+          "führt {{article}} „{{attack}}“ durch! Es war riskant und ging nicht durch!",
+          "startet {{article}} „{{attack}}“, aber nur mit Mühe!",
+          "verwendet {{article}} „{{attack}}“! Eine unkluge Wahl!",
+          "wählt {{article}} „{{attack}}“! Schlechte Initiative...",
+          "führt {{article}} „{{attack}}“ durch! Das Ergebnis ist schlecht!"
         ]
       },
       "fightActionEffects": {
