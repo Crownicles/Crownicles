@@ -13,6 +13,7 @@ import { DailyBonusReq } from "ws-packets/src/fromClient/DailyBonusReq";
 import {
 	DailyBonusCooldownRes, DailyBonusNoObjectRes, DailyBonusRes
 } from "ws-packets/src/fromServer/inventory/DailyBonusRes";
+import { DrinkUselessRemedy } from "ws-packets/src/fromServer/drink/DrinkRes";
 import { DrinkNoAvailablePotion } from "ws-packets/src/fromServer/drink/DrinkNoAvailablePotion";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import { Blocked } from "ws-packets/src/fromServer/common/Blocked";
@@ -38,7 +39,7 @@ export const INVENTORY_MENUS = {
 		request: SellReq, emptyPacket: SellNoItemRes, emptyMessage: "app:sale.noItems"
 	},
 	DRINK: {
-		request: DrinkReq, emptyPacket: DrinkNoAvailablePotion, emptyMessage: "app:inventoryActions.noPotion"
+		request: DrinkReq, emptyPacket: DrinkNoAvailablePotion, emptyMessage: "app:inventoryActions.noPotion", outcomePackets: [DrinkUselessRemedy], refusal: (): string => i18n.t("app:inventoryActions.uselessRemedy")
 	},
 	DAILY: {
 		request: DailyBonusReq, emptyPacket: DailyBonusNoObjectRes, emptyMessage: "app:dailyBonus.noObject", outcomePackets: [DailyBonusRes, DailyBonusCooldownRes]

@@ -2,6 +2,8 @@ import { ItemNature } from "ws-packets/src/objects/ItemNature";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import { SupportItem } from "ws-packets/src/objects/SupportItem";
 import { i18n } from "@/src/translations/i18n";
+import { AppIcons } from "@/src/AppIcons";
+import { curedByRemedy } from "@/src/display/Affections";
 import { formatNumber } from "@/src/display/Amounts";
 
 const ITEM_TYPES_BY_CATEGORY = [
@@ -97,6 +99,11 @@ export function effectAmount(nature: ItemNature, value: number): string {
 	return nature === ItemNature.TIME_SPEEDUP ? formatDurationMinutes(value) : formatNumber(value);
 }
 
+/** What a remedy cures, whatever the potion that carries it. */
+function remedyEffect(remedy: string | undefined): string {
+	return (remedy && curedByRemedy(remedy)) ?? i18n.t("app:affection.title");
+}
+
 export function itemEffect(nature: ItemNature, value: number): string {
 	return i18n.t(`items:potionsNaturesWithoutEmote.${nature}`, { power: effectAmount(nature, value) });
 }
@@ -105,12 +112,18 @@ export function consumableDescription(item: ItemWithDetails): string {
 	if (!("nature" in item)) {
 		return i18n.t(`items:raritiesWithoutEmote.${item.rarity}`);
 	}
+	if (item.nature === ItemNature.REMEDY) {
+		return remedyEffect(item.remedy);
+	}
 	const key = isPotionCategory(item.itemCategory) ? "potionsNaturesWithoutEmote" : "objectsNaturesWithoutEmote";
 	return i18n.t(`items:${key}.${item.nature}`, { power: effectAmount(item.nature, item.power) });
 }
 
 /** The effect as Discord writes it, behind the emoji of its nature. */
 export function consumableEffect(item: SupportItem): string {
+	if (item.nature === ItemNature.REMEDY) {
+		return `${AppIcons.getIconOrNull(`itemNatures.${ItemNature.REMEDY}`) ?? ""} ${remedyEffect(item.remedy)}`.trim();
+	}
 	const key = isPotionCategory(item.itemCategory) ? "potionsNatures" : "objectsNatures";
 
 	// These keys format the number themselves: a pre-formatted "1 250" would read as NaN.

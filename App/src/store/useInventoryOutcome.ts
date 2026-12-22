@@ -8,7 +8,9 @@ import {
 import {
 	DailyBonusCancelRes, DailyBonusCooldownRes, DailyBonusRes
 } from "ws-packets/src/fromServer/inventory/DailyBonusRes";
-import { DrinkRes } from "ws-packets/src/fromServer/drink/DrinkRes";
+import {
+	DrinkRes, DrinkUselessRemedy
+} from "ws-packets/src/fromServer/drink/DrinkRes";
 import { DrinkCancel } from "ws-packets/src/fromServer/drink/DrinkCancel";
 import { ItemRefusedRes } from "ws-packets/src/fromServer/inventory/ItemRefusedRes";
 import { ItemFoundRes } from "ws-packets/src/fromServer/inventory/ItemFoundRes";
@@ -35,7 +37,8 @@ export type InventoryOutcome =
 	}
 	| {
 		kind: "cooldown"; packet: DailyBonusCooldownRes;
-	};
+	}
+	| { kind: "uselessRemedy" };
 
 type InventoryOutcomeState = {
 	outcome: InventoryOutcome | null; clear: () => void;
@@ -88,6 +91,12 @@ export function useInventoryOutcome(): InventoryOutcomeState {
 			client.registerPushedPacketHandler<DailyBonusCooldownRes>(DailyBonusCooldownRes.wireName, packet => receive({
 				kind: "cooldown", packet
 			})),
+			client.registerPushedPacketHandler(DrinkUselessRemedy.wireName, (_packet, { answersRequest }) => {
+				// The inventory says it where the drink was asked for; only a remedy picked from the menu has nowhere else to answer.
+				if (!answersRequest) {
+					receive({ kind: "uselessRemedy" });
+				}
+			}),
 			client.registerPushedPacketHandler(SellCancelRes.wireName, refreshAfterCancellation),
 			client.registerPushedPacketHandler(DrinkCancel.wireName, refreshAfterCancellation),
 			client.registerPushedPacketHandler(DailyBonusCancelRes.wireName, refreshAfterCancellation)

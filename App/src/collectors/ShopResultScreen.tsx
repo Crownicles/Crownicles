@@ -106,6 +106,7 @@ function CheckupReport({ packet }: { packet: ShopPetCheckupRes }): ReactNode {
 				<Fact label={i18n.t("app:city.checkup.labels.diet")} value={summary.diet} />
 				<Fact label={i18n.t("app:city.checkup.labels.feedInterval")} value={summary.feedInterval} />
 				<Fact label={i18n.t("app:city.checkup.labels.appetite")} value={summary.appetite} />
+				{summary.abilities ? <Fact label={i18n.t("app:city.checkup.labels.abilities")} value={summary.abilities} /> : null}
 			</ExpandableList>
 
 			<SectionHeader>{i18n.t("app:city.checkup.headers.combat")}</SectionHeader>

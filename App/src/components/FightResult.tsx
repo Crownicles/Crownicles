@@ -8,10 +8,12 @@ import {
 import {
 	FightEnd, FightReward, MonsterReward
 } from "ws-packets/src/objects/Fight";
-import { Note } from "@/src/design/Primitives";
+import {
+	Note, StoryNote
+} from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
 import {
-	formatGlory, formatNumber, formatSignedNumber
+	formatGlory, formatMoney, formatNumber, formatSignedNumber
 } from "@/src/display/Amounts";
 import { leagueName } from "@/src/display/Leagues";
 import { fighterName } from "@/src/display/Fight";
@@ -20,7 +22,7 @@ import {
 	Effects, ExpandableList, Fact
 } from "@/src/design/Sections";
 import {
-	amountEffect, gainEffect, presentEffects
+	amountEffect, gainEffect, moneyEffects, presentEffects
 } from "@/src/display/OutcomeEffects";
 import { materialName } from "@/src/display/Resources";
 import { petShortField } from "@/src/display/PetDisplay";
@@ -89,13 +91,14 @@ function FightRewards({ reward }: { reward: FightReward }): ReactNode {
 			<View style={styles.reward}><Flag size={23} color={colors.blue} /><Text style={styles.rewardValue}>{formatNumber(reward.points)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:profile.fields.score")}</Text></View>
 		</View>
 		{ranking ? <GloryDetails ranking={ranking} /> : <Note>{i18n.t("app:arena.kingGuardNoGlory")}</Note>}
+		{reward.moneyBlessingBonus ? <StoryNote>{i18n.t("app:inventoryActions.blessingBonus", { bonus: formatMoney(reward.moneyBlessingBonus) })}</StoryNote> : null}
 		{reward.petLoveChange ? <Note>{i18n.t("app:arena.petLove", { count: reward.petLoveChange.loveChange })}</Note> : null}
 	</>;
 }
 
 function monsterRewardEffects(reward: MonsterReward): ReturnType<typeof presentEffects> {
 	return presentEffects([
-		amountEffect(i18n.t("app:profile.fields.money"), reward.money, { gain: "money" }),
+		...moneyEffects(i18n.t("app:profile.fields.money"), reward.money, reward.moneyBlessingBonus),
 		amountEffect(i18n.t("app:battle.monsterReward.experience"), reward.experience, { gain: "xp" }),
 		amountEffect(i18n.t("app:battle.monsterReward.guildXp"), reward.guildXp, { gain: "xp" }),
 		amountEffect(i18n.t("app:battle.monsterReward.guildPoints"), reward.guildPoints, { gain: "guildPoint" }),

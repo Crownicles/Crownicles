@@ -1,5 +1,7 @@
 import { ReactNode } from "react";
 import { InventoryOutcome as Outcome } from "@/src/store/useInventoryOutcome";
+import { DrinkRes } from "ws-packets/src/fromServer/drink/DrinkRes";
+import { ItemNature } from "ws-packets/src/objects/ItemNature";
 import { ItemRefusedRes } from "ws-packets/src/fromServer/inventory/ItemRefusedRes";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import {
@@ -12,7 +14,13 @@ import { plainStory } from "@/src/display/Markdown";
 import {
 	Toast, ToastValue
 } from "@/src/design/Sections";
-import { formatNumber } from "@/src/display/Amounts";
+import {
+	formatMoney, formatNumber
+} from "@/src/display/Amounts";
+import {
+	affectionName, healthShareStory
+} from "@/src/display/Affections";
+import { joinLines } from "@/src/display/Paragraphs";
 import {
 	effectAmount, formatDurationMinutes, itemEffect, natureUnit
 } from "@/src/display/ItemEffects";
@@ -37,6 +45,11 @@ function gain(amount: string, unit: string): ToastValue {
 	};
 }
 
+/** The coins a blessing added are already in the amount shown: they only get a line under it. */
+function withBlessing(subtitle: string, bonus: number | undefined): string {
+	return joinLines([subtitle, bonus ? i18n.t("app:inventoryActions.blessingBonus", { bonus: formatMoney(bonus) }) : null]);
+}
+
 /** Same titles as Discord: a potion is destroyed, anything else is sold, and a duplicate find says so. */
 function refusedTitleKey(autoSell: boolean, potion: boolean): string {
 	if (autoSell) {
@@ -46,7 +59,7 @@ function refusedTitleKey(autoSell: boolean, potion: boolean): string {
 }
 
 function refusedToast({
-	item, autoSell, soldMoney
+	item, autoSell, soldMoney, moneyBlessingBonus
 }: ItemRefusedRes, pseudo: string): OutcomeToast {
 	const potion = isPotionCategory(item.category);
 	const title = plainStory(i18n.t(refusedTitleKey(autoSell, potion), { pseudo }));
@@ -55,19 +68,49 @@ function refusedToast({
 			unit: NO_GAIN_UNIT, title, subtitle: itemDisplayName(item)
 		}
 		: {
-			unit: "money", title, subtitle: itemDisplayName(item), value: gain(formatNumber(soldMoney), "money")
+			unit: "money", title, subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(soldMoney), "money")
 		};
+}
+
+/** What the potion did beyond its own effect: what the affection of the player made of it, and the time it took off that affection. */
+function drinkDetails({
+	healthAffectionShare, relief, remedyDoses, value, itemNature
+}: DrinkRes): string {
+	return joinLines([
+		itemNature === ItemNature.REMEDY ? i18n.t("app:inventoryActions.doses", { count: remedyDoses ?? 1 }) : itemEffect(itemNature, value),
+		healthAffectionShare && plainStory(healthShareStory({
+			...healthAffectionShare, affected: value
+		})),
+		relief && i18n.t(relief.ended ? "app:inventoryActions.reliefEnded" : "app:inventoryActions.relief", {
+			affection: affectionName(relief.id), time: formatDurationMinutes(relief.minutesSaved)
+		})
+	]);
+}
+
+function drinkToast(packet: DrinkRes): OutcomeToast {
+	const {
+		itemNature, value
+	} = packet;
+	const unit = natureUnit(itemNature);
+	const remedyIcon = itemNature === ItemNature.REMEDY ? AppIcons.getIconOrNull(`itemNatures.${ItemNature.REMEDY}`) : null;
+	return {
+		unit: unit ?? NO_GAIN_UNIT,
+		title: i18n.t(itemNature === ItemNature.REMEDY ? "app:inventoryActions.remedyTaken" : "app:inventoryActions.drunk"),
+		subtitle: drinkDetails(packet),
+		...unit ? { value: gain(effectAmount(itemNature, value), unit) } : {},
+		...remedyIcon ? { icon: remedyIcon } : {}
+	};
 }
 
 function outcomeToast(outcome: Outcome, pseudo: string): OutcomeToast {
 	switch (outcome.kind) {
 		case "sale": {
 			const {
-				price, item
+				price, item, moneyBlessingBonus
 			} = outcome.packet;
 			return price > 0
 				? {
-					unit: "money", title: plainStory(i18n.t("commands:sell.soldMessageTitle", { pseudo })), subtitle: itemDisplayName(item), value: gain(formatNumber(price), "money")
+					unit: "money", title: plainStory(i18n.t("commands:sell.soldMessageTitle", { pseudo })), subtitle: withBlessing(itemDisplayName(item), moneyBlessingBonus), value: gain(formatNumber(price), "money")
 				}
 				: {
 					unit: NO_GAIN_UNIT, title: plainStory(i18n.t("commands:sell.potionDestroyedTitle")), subtitle: itemDisplayName(item)
@@ -94,15 +137,21 @@ function outcomeToast(outcome: Outcome, pseudo: string): OutcomeToast {
 				subtitle: i18n.t("app:dailyBonus.availableIn", { time: formatDurationMinutes((availableAt - Date.now()) / MILLISECONDS_PER_MINUTE) })
 			};
 		}
+		case "drink":
+			return drinkToast(outcome.packet);
+		case "uselessRemedy":
+			return {
+				unit: NO_GAIN_UNIT, title: i18n.t("app:inventoryActions.uselessRemedyTitle"), subtitle: i18n.t("app:inventoryActions.uselessRemedy")
+			};
 		default: {
 			const {
-				itemNature, value
+				itemNature, value, moneyBlessingBonus
 			} = outcome.packet;
 			const unit = natureUnit(itemNature);
 			return {
 				unit: unit ?? NO_GAIN_UNIT,
-				title: i18n.t(outcome.kind === "daily" ? "app:dailyBonus.received" : "app:inventoryActions.drunk"),
-				subtitle: itemEffect(itemNature, value),
+				title: i18n.t("app:dailyBonus.received"),
+				subtitle: withBlessing(itemEffect(itemNature, value), moneyBlessingBonus),
 				...unit ? { value: gain(effectAmount(itemNature, value), unit) } : {}
 			};
 		}

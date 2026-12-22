@@ -3,7 +3,7 @@ import {
 } from "react";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
-	DAILY_BONUS_DATA_KINDS, DAILY_BONUS_REACTION_KINDS, DRINK_REACTION_KINDS, GENERIC_REACTION_KINDS
+	DAILY_BONUS_DATA_KINDS, DAILY_BONUS_REACTION_KINDS, DRINK_REACTION_KINDS, GENERIC_REACTION_KINDS, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import { ItemWithDetails } from "ws-packets/src/objects/ItemWithDetails";
 import {
@@ -22,6 +22,8 @@ import {
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
+import { affectionName } from "@/src/display/Affections";
+import { joinFacts } from "@/src/display/Facts";
 import { i18n } from "@/src/translations/i18n";
 
 const CONSUMABLE_EMBLEM_SIZE = 26;
@@ -31,8 +33,10 @@ type ConsumableCollectorProps = {
 };
 
 /** The position in the collector is the answer, so every option carries the index it was sent at. */
+type RemedyCure = NonNullable<Extract<ReactionCollectorReaction, { type: typeof DRINK_REACTION_KINDS.POTION }>["data"]["cure"]>;
+
 type ConsumableOption = {
-	index: number; item: ItemWithDetails;
+	index: number; item: ItemWithDetails; cure?: RemedyCure;
 };
 
 function consumableOptions(collector: ReactionCollectorCreation): ConsumableOption[] {
@@ -40,7 +44,7 @@ function consumableOptions(collector: ReactionCollectorCreation): ConsumableOpti
 		if (reaction.type === DRINK_REACTION_KINDS.POTION) {
 			return [
 				{
-					index, item: reaction.data.potion
+					index, item: reaction.data.potion, ...reaction.data.cure ? { cure: reaction.data.cure } : {}
 				}
 			];
 		}
@@ -53,6 +57,24 @@ function consumableOptions(collector: ReactionCollectorCreation): ConsumableOpti
 		}
 		return [];
 	});
+}
+
+/** A remedy is chosen for what it does to the affection of the player, and for how many doses that takes. */
+function optionCaption({
+	item, cure
+}: ConsumableOption): string {
+	if (!cure) {
+		return inventoryItemDetails(item);
+	}
+	const affection = affectionName(cure.affectionId);
+	return joinFacts([
+		cure.remainingAffectionId
+			? i18n.t("app:affection.curesPartly", {
+				affection, remaining: affectionName(cure.remainingAffectionId)
+			})
+			: i18n.t("app:affection.cures", { affection }),
+		i18n.t("app:inventoryActions.doses", { count: cure.doses })
+	]);
 }
 
 function ConsumableEmblem({ item }: { item: ItemWithDetails }): ReactNode {
@@ -71,7 +93,7 @@ function ConsumableList({
 		key={option.index}
 		emblem={<ConsumableEmblem item={option.item} />}
 		label={itemDisplayName(option.item)}
-		caption={inventoryItemDetails(option.item)}
+		caption={optionCaption(option)}
 		expanded={selected === option.index}
 		highlighted={selected === option.index}
 		chevron={ENTRY_CHEVRONS.NONE}

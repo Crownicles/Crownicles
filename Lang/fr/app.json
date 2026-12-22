@@ -108,7 +108,8 @@
       "timePotionWeeklyLimit": "Toutes les potions de temps permises cette semaine ont déjà été préparées.",
       "specialtyLimitReached": "Vous maîtrisez déjà autant de spécialités que votre niveau de cuisine le permet ({{max}}). Retirez-en une avant d'en choisir une nouvelle.",
       "specialtyUnavailable": "Cette recette ne peut plus devenir une spécialité dans l'état actuel du fourneau. Les propositions ont été actualisées."
-    }
+    },
+    "firstDose": "Une première dose du remède vous est offerte. Si votre sac est plein, elle vous attend dans l'inventaire."
   },
   "homeChest": {
     "title": "Coffre de la maison",
@@ -300,8 +301,13 @@
       "title": "Artefacts",
       "expedition": "Talisman d'ancrage",
       "clone": "Talisman de clonage",
-      "harvest": "Cœur sylvestre"
-    }
+      "harvest": "Cœur sylvestre",
+      "veil": "$t(models:talisman.veil)"
+    },
+    "remedyPocket": "Poche à remèdes",
+    "emptyRemedyPocket": "Aucun remède dans la poche",
+    "pendingDoses_one": "{{count}} dose offerte vous attend : libérez une place, puis buvez une potion pour la récupérer.",
+    "pendingDoses_other": "{{count}} doses offertes vous attendent : libérez une place, puis buvez une potion pour les récupérer."
   },
   "inventoryActions": {
     "foundDetails": "{{item}} : {{details}}",
@@ -309,7 +315,15 @@
     "noPotion": "Vous ne possédez aucune potion utilisable hors combat.",
     "drinkTitle": "Boire une potion",
     "drunk": "Potion consommée",
-    "found": "Nouvel objet dans l'inventaire"
+    "found": "Nouvel objet dans l'inventaire",
+    "uselessRemedyTitle": "Remède conservé",
+    "uselessRemedy": "Aucun de vos remèdes ne soigne votre état actuel.",
+    "doses_one": "{{count}} dose",
+    "doses_other": "{{count}} doses",
+    "remedyTaken": "Vous prenez un remède",
+    "relief": "{{affection}} : durée réduite de {{time}}.",
+    "reliefEnded": "{{affection}} : guéri avec {{time}} d'avance.",
+    "blessingBonus": "Dont {{bonus}} grâce à une bénédiction."
   },
   "dailyBonus": {
     "title": "Bonus journalier",
@@ -636,7 +650,7 @@
     "pet": "l'onglet $t(app:tabs.pet)",
     "pettransfer": "l'onglet $t(app:tabs.guild), rubrique $t(app:guild.pages.shelter)",
     "report": "l'onglet $t(app:tabs.adventure)",
-    "respawn": "le bouton $t(app:utilities.respawn)",
+    "respawn": "le bouton $t(app:death.seeTerms)",
     "top glory": "l'onglet $t(app:tabs.arena), rubrique $t(app:arena.pages.rankings)"
   },
   "adventure": {
@@ -1263,7 +1277,10 @@
         "eyebrow": "Au comptoir",
         "done": "Transaction réussie",
         "refused": "Transaction refusée"
-      }
+      },
+      "remedies": "Remèdes",
+      "remediesSoldOut": "L'apothicaire ne vous en vendra plus cette semaine.",
+      "customerRank": "Tarif des {{rank}}"
     },
     "checkup": {
       "eyebrow": "Consultation du vétérinaire",
@@ -1291,7 +1308,8 @@
         "feedInterval": "Délai entre les repas",
         "appetite": "Appétit",
         "liked": "{emote:expedition.liked} Prospère dans",
-        "disliked": "{emote:expedition.disliked} Se méfie de"
+        "disliked": "{emote:expedition.disliked} Se méfie de",
+        "abilities": "Aptitudes"
       }
     },
     "care": {
@@ -1513,7 +1531,9 @@
       "tokens": "Votre première mission vous a rapporté un jeton. La route se parcourt en temps réel, mais un jeton permet d'avancer plus vite vers la suite de l'histoire : touchez le bouton Avancer juste au-dessus pour rejoindre tout de suite le prochain arrêt.",
       "occupied": "Certaines péripéties prennent du temps. Vous pouvez les écourter avec des jetons, ou profiter de ce moment pour parcourir vos missions et votre inventaire.",
       "understood": "Compris",
-      "stayInCity": "La guide vous conseille de rester en ville pour l'instant : le magasin général vous attend, et une nouvelle route se prendra toujours plus tard."
+      "stayInCity": "La guide vous conseille de rester en ville pour l'instant : le magasin général vous attend, et une nouvelle route se prendra toujours plus tard.",
+      "help": "Le guide du voyageur répond aux questions que se posent tous les candidats. Ouvrez-le : c'est aussi la prochaine mission du roi.",
+      "openGuide": "Ouvrir le guide"
     },
     "fork": {
       "eyebrow": "Sur la route",
@@ -1640,7 +1660,8 @@
       "lost": "Défaites",
       "draw": "Matchs nuls",
       "roll": "Tableau d'honneur de la garde",
-      "rollHint": "Plus fort garde vaincu"
+      "rollHint": "Plus fort garde vaincu",
+      "unnamed": "Un garde du roi"
     },
     "leagues": {
       "name": "{{icon}} {{name}}",
@@ -2067,7 +2088,8 @@
       "tokens": "Jetons +{{amount}}",
       "gems": "Gemmes +{{amount}}",
       "tokensWithheld": "Jetons non versés : vous en possédez déjà {{tokens}}"
-    }
+    },
+    "title": "Défi du roi"
   },
   "moments": {
     "eyebrows": {
@@ -2197,7 +2219,8 @@
     "availableAt": "Un nouveau changement sera possible le {{date}}.",
     "outcomes": {
       "success": "Classe modifiée",
-      "cooldown": "Changement indisponible"
+      "cooldown": "Changement indisponible",
+      "lostDefenseStyle": "Votre nouvelle classe ne connaît pas votre style de défense, {{style}} : il a été abandonné."
     },
     "kinds": {
       "basic": "Polyvalente",

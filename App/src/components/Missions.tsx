@@ -271,7 +271,7 @@ function MissionsViews({
 				...kingChallenge
 					? [
 						{
-							value: MISSIONS_VIEWS.KING_CHALLENGE, label: i18n.t("commands:missions.kingChallenge.button"), icon: AppIcons.getIcon("kingChallenge.icon")
+							value: MISSIONS_VIEWS.KING_CHALLENGE, label: i18n.t("app:kingChallenge.title"), icon: AppIcons.getIcon("kingChallenge.icon")
 						}
 					]
 					: []

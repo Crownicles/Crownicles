@@ -17,7 +17,7 @@ import {
 } from "@/src/display/Amounts";
 import { plainStory } from "@/src/display/Markdown";
 import {
-	shopItemKey, shopItemName
+	shopItemKey, shopItemName, shopItemRemedy
 } from "@/src/collectors/ShopLabels";
 import {
 	missionDate, missionDescription
@@ -41,6 +41,8 @@ import {
 	splitLeadingEmoji, TwemojiText
 } from "@/src/design/TwemojiText";
 import { UnitIcon } from "@/src/components/UnitIcon";
+import { curedByRemedy } from "@/src/display/Affections";
+import { joinFacts } from "@/src/display/Facts";
 import { i18n } from "@/src/translations/i18n";
 import { inventoryItemDetails } from "@/src/components/InventoryItemRow";
 import { ItemDetails } from "@/src/components/ItemDetails";
@@ -94,13 +96,16 @@ const WEEKLY_PLANT_TIERS = [
 
 /** Shelves whose stock the server counts: their header says how many are left, and an empty one is locked. */
 const COUNTED_CATEGORIES: Record<string, {
-	name: string; stock: (data: ShopData) => number | undefined;
+	name: string; stock: (data: ShopData) => number | undefined; soldOut?: string;
 }> = {
 	dailyPotion: {
 		name: "app:city.shop.dailyPotion", stock: data => data.additionalShopData?.remainingPotions
 	},
 	token: {
 		name: "app:city.shop.tokens", stock: data => data.additionalShopData?.remainingTokens
+	},
+	remedies: {
+		name: "app:city.shop.remedies", stock: data => data.additionalShopData?.apothecary?.remainingRemedies, soldOut: "app:city.shop.remediesSoldOut"
 	}
 };
 
@@ -194,9 +199,10 @@ function missingMoneyLock(price: number, available: number, currency: AmountUnit
 
 /** Why an offer cannot be bought, known before the press: nothing left today, or not enough to pay for it. */
 function offerLock(offer: ShopOffer, article: ShopArticle, data: ShopData): Lock | undefined {
-	if (COUNTED_CATEGORIES[article.categoryId]?.stock(data) === 0) {
+	const counted = COUNTED_CATEGORIES[article.categoryId];
+	if (counted?.stock(data) === 0) {
 		return {
-			reason: i18n.t("app:city.shop.soldOut"), icon: Clock3
+			reason: i18n.t(counted.soldOut ?? "app:city.shop.soldOut"), icon: Clock3
 		};
 	}
 	return missingMoneyLock(offer.reaction.data.price, data.availableCurrency, data.currency);
@@ -211,6 +217,10 @@ function articleSummary(article: ShopArticle, data: ShopData): string | undefine
 	const potion = dailyPotionOf(article, data);
 	if (potion) {
 		return inventoryItemDetails(potion);
+	}
+	const remedy = shopItemRemedy({ shopItemId: article.shopItemId });
+	if (remedy) {
+		return curedByRemedy(remedy) ?? undefined;
 	}
 	if (isSingleUnit(article)) {
 		return undefined;
@@ -266,6 +276,10 @@ function ArticleInfo({
 }: {
 	article: ShopArticle; data: ShopData;
 }): ReactNode {
+	const remedy = shopItemRemedy({ shopItemId: article.shopItemId });
+	if (remedy) {
+		return <Story>{curedByRemedy(remedy) ?? ""}</Story>;
+	}
 	return <Story>{i18n.t(`commands:shop.shopItems.${shopItemKey({ shopItemId: article.shopItemId })}.info`, {
 		kingsMoneyAmount: data.additionalShopData?.gemToMoneyRatio ?? 0,
 		thousandPoints: data.additionalShopData?.thousandPoints ?? 0
@@ -360,6 +374,16 @@ function ArticleRow({
 	</ExpandableEntry>;
 }
 
+/** How many are left on a counted shelf; the apothecary also tells which customers its prices are for. */
+function shelfHint(categoryId: string, data: ShopData, stock: number | undefined): { action?: { hint: string } } {
+	const rank = categoryId === "remedies" ? data.additionalShopData?.apothecary?.customerRank : undefined;
+	const hint = joinFacts([
+		rank ? i18n.t("app:city.shop.customerRank", { rank: i18n.t(`commands:shop.apothecaryRanks.${rank}`) }) : null,
+		stock === undefined ? null : i18n.t("app:city.shop.stock", { count: stock })
+	]);
+	return hint ? { action: { hint } } : {};
+}
+
 function ShopShelves({
 	collector, context
 }: {
@@ -370,7 +394,7 @@ function ShopShelves({
 		const counted = COUNTED_CATEGORIES[categoryId];
 		const stock = counted?.stock(context.data);
 		return <View key={categoryId}>
-			<SectionHeader {...stock === undefined ? {} : { action: { hint: i18n.t("app:city.shop.stock", { count: stock }) } }}>
+			<SectionHeader {...shelfHint(categoryId, context.data, stock)}>
 				{counted ? i18n.t(counted.name) : plainStory(i18n.t(`commands:shop.shopCategories.${categoryId}`))}
 			</SectionHeader>
 			<ExpandableList>{articles.map(article => <ArticleRow

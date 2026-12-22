@@ -12,7 +12,7 @@ import {
 	FIGHTER_GAP, FightEffects
 } from "@/src/components/FightEffects";
 import {
-	FightFighterCard, FighterActions
+	FightFighterCard, FighterCompany
 } from "@/src/components/FightFighterCard";
 import { useFightAnimation } from "@/src/store/useFightAnimation";
 import { Theme } from "@/src/design/Theme";
@@ -37,12 +37,18 @@ const useStyles = createStyles(colors => ({
 	compactVersus: { top: 36 }
 }));
 
-/** The attacks the introduction lists for this fighter, on whichever side of the fight they stand. */
-function fighterActions(introduction: FightIntroduction | null, fighter: FightFighter): FighterActions {
+/** What the introduction tells of this fighter, on whichever side of the fight they stand. */
+function fighterCompany(introduction: FightIntroduction | null, fighter: FightFighter): FighterCompany {
 	if (!introduction) {
-		return [];
+		return { actions: [] };
 	}
-	return introduction.initiator.isSelf === fighter.isSelf ? introduction.initiatorActions : introduction.opponentActions;
+	return introduction.initiator.isSelf === fighter.isSelf
+		? {
+			pet: introduction.initiatorPet, affection: introduction.initiatorAffection, actions: introduction.initiatorActions
+		}
+		: {
+			pet: introduction.opponentPet, affection: introduction.opponentAffection, actions: introduction.opponentActions
+		};
 }
 
 export function FightStage({
@@ -60,8 +66,8 @@ export function FightStage({
 	const opponent = status.activeFighter.isSelf ? status.defendingFighter : status.activeFighter;
 	return <View style={styles.stage} onLayout={event => setWidth(event.nativeEvent.layout.width)}>
 		<View style={styles.participants}>
-			<FightFighterCard fighter={self} pet={introduction?.initiatorPet} actions={fighterActions(introduction, self)} animation={animation} />
-			<FightFighterCard fighter={opponent} pet={introduction?.opponentPet} actions={fighterActions(introduction, opponent)} animation={animation} />
+			<FightFighterCard fighter={self} {...fighterCompany(introduction, self)} animation={animation} />
+			<FightFighterCard fighter={opponent} {...fighterCompany(introduction, opponent)} animation={animation} />
 		</View>
 		<View style={[styles.versus, compact && styles.compactVersus]}><Text style={styles.versusText}>{i18n.t("app:battle.versus")}</Text></View>
 		{animation.cue && !reducedMotion ? <FightEffects cue={animation.cue} progress={animation.progress} width={width} /> : null}

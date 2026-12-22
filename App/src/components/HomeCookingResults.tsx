@@ -46,6 +46,7 @@ function CookingProgress({ result }: { result: CraftResult }): ReactNode {
 		{result.discoveredRecipes?.map(recipe => <Note key={recipe.recipeId}>{i18n.t("app:cooking.discovered", {
 			recipe: i18n.t(`models:cooking.recipes.${recipe.recipeId}`), level: recipe.level
 		})}</Note>)}
+		{result.discoveredRecipes?.some(recipe => recipe.firstDose) ? <Note>{i18n.t("app:cooking.firstDose")}</Note> : null}
 	</>;
 }
 

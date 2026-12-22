@@ -11,7 +11,7 @@ import {
 } from "@/src/store/GameEntities";
 
 export type ClassOutcome = {
-	kind: "success"; classId: number;
+	kind: "success"; classId: number; lostDefensePersonality?: string;
 } | {
 	kind: "cooldown"; timestamp: number;
 };
@@ -39,7 +39,7 @@ export function useClassOutcome(): ClassOutcomeState {
 		};
 		const unregister = [
 			client.registerPushedPacketHandler<ClassesRes>(ClassesRes.wireName, packet => receive({
-				kind: "success", classId: packet.classId
+				kind: "success", classId: packet.classId, ...packet.lostDefensePersonality ? { lostDefensePersonality: packet.lostDefensePersonality } : {}
 			})),
 			client.registerPushedPacketHandler<ClassesCooldownRes>(ClassesCooldownRes.wireName, packet => receive({
 				kind: "cooldown", timestamp: packet.timestamp

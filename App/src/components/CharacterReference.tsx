@@ -39,6 +39,7 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
 import { formatNumber } from "@/src/display/Amounts";
 import { missionDate } from "@/src/display/Missions";
+import { useHelpRead } from "@/src/store/useHelpRead";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -233,6 +234,7 @@ export function Badges(): ReactNode {
 
 /** Everything a player may want to look up: the online guide first, then the tables the game never explains by itself. */
 export function Guide(): ReactNode {
+	useHelpRead();
 	return <>
 		<ActionBanner icon={BookOpen} label={i18n.t("app:reference.guide")} onPress={(): void => {
 			Linking.openURL(GUIDE_URL).catch(console.error);

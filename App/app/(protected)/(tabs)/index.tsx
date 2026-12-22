@@ -902,7 +902,7 @@ function unseen(moments: OnboardingMoments, moment: OnboardingMoment): boolean {
 }
 
 /**
- * While the contest runs, the guide leads to the first mission, then explains once what a token does,
+ * While the contest runs, the guide leads to the first mission and to the help, then explains once what a token does,
  * and once why a mishap holds the traveller back.
  */
 function ContestTips({
@@ -912,7 +912,8 @@ function ContestTips({
 }): ReactNode {
 	const router = useRouter();
 	const moments = useOnboardingMoments();
-	const missionsDue = useContest()?.missionId === ONBOARDING_MISSION_IDS.COMMAND_MISSION;
+	const missionId = useContest()?.missionId;
+	const missionsDue = missionId === ONBOARDING_MISSION_IDS.COMMAND_MISSION;
 	const tokenTip = unseen(moments, ONBOARDING_MOMENTS.TOKENS) && tokenOffer(packet, reportReady)?.canAfford === true;
 	const occupiedTip = unseen(moments, ONBOARDING_MOMENTS.OCCUPIED) && packet.effect === PLAYER_EFFECTS.OCCUPIED;
 	return <>
@@ -923,6 +924,15 @@ function ContestTips({
 					label: i18n.t("app:contest.tips.openMissions"), onPress: (): void => router.navigate(ADVENTURE_MISSIONS)
 				}}
 				testID="guide-tip-missions"
+			/>
+			: null}
+		{missionId === ONBOARDING_MISSION_IDS.COMMAND_HELP
+			? <GuideTip
+				text={i18n.t("app:contest.tips.help")}
+				action={{
+					label: i18n.t("app:contest.tips.openGuide"), onPress: (): void => router.navigate("/profile/guide")
+				}}
+				testID="guide-tip-help"
 			/>
 			: null}
 		{tokenTip ? <GuideTip text={i18n.t("app:contest.tips.tokens")} testID="guide-tip-tokens" /> : null}

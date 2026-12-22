@@ -5,6 +5,8 @@ import { InventoryRes } from "ws-packets/src/fromServer/inventory/InventoryRes";
 import { MaterialQuantity } from "ws-packets/src/objects/MaterialQuantity";
 import { InventoryItemRow } from "@/src/components/InventoryItemRow";
 import { InventoryItemCard } from "@/src/components/InventoryItemCard";
+import { ItemNature } from "ws-packets/src/objects/ItemNature";
+import { SupportItem } from "ws-packets/src/objects/SupportItem";
 import { i18n } from "@/src/translations/i18n";
 import { AppIcons } from "@/src/AppIcons";
 import {
@@ -32,13 +34,16 @@ import { useCurrentTime } from "@/src/store/useCurrentTime";
 import { CLAIMABLES_TICK_MS } from "@/src/store/useClaimables";
 
 export type InventoryData = NonNullable<InventoryRes["data"]>;
-type InventoryArtifacts = Pick<InventoryRes, "hasTalisman" | "hasCloneTalisman" | "hasRemoteHarvestTalisman">;
+type InventoryArtifacts = Pick<InventoryRes, "hasTalisman" | "hasCloneTalisman" | "hasRemoteHarvestTalisman" | "hasVeilTalisman">;
 type InventoryView = "equipped" | "reserve" | "materials" | "plants";
 type InventoryCategory = {
 	equipped: ItemKind; reserve: "backupWeapons" | "backupArmors" | "backupPotions" | "backupObjects"; slots: keyof InventoryData["slots"]; icon: string;
 };
 
 const EQUIPPED_SLOT_COUNT = 1;
+
+/** The pocket has no numbered place: this one only tells its row apart from the others. */
+const REMEDY_POCKET_SLOT = -1;
 const MILLISECONDS_PER_MINUTE = 60_000;
 
 /** The same emoji the Discord inventory uses, so the two front ends name a category the same way. */
@@ -103,6 +108,25 @@ function InventoryEquipment({
 			category
 		)}</ExpandableList>
 	</Fragment>);
+}
+
+/** The pocket only a remedy fits in, and the first doses still waiting for a free place. */
+function RemedyPocket({
+	data, rows
+}: {
+	data: InventoryData; rows: ItemRows;
+}): ReactNode {
+	const {
+		remedyPocket, pendingDoses
+	} = data;
+	return <>
+		<SectionHeader icon={AppIcons.getIconOrNull(`itemNatures.${ItemNature.REMEDY}`) ?? undefined}>{i18n.t("app:inventory.remedyPocket")}</SectionHeader>
+		<ExpandableList>{remedyPocket
+			? rows.renderPocket(remedyPocket)
+			: <EmptyState>{i18n.t("app:inventory.emptyRemedyPocket")}</EmptyState>}
+		</ExpandableList>
+		{pendingDoses > 0 ? <Note>{i18n.t("app:inventory.pendingDoses", { count: pendingDoses })}</Note> : null}
+	</>;
 }
 
 function InventoryReserve({
@@ -197,6 +221,9 @@ const ARTIFACTS = [
 	},
 	{
 		field: "hasRemoteHarvestTalisman", name: "harvest", icon: "city.gardenStatus.remoteHarvestTalisman"
+	},
+	{
+		field: "hasVeilTalisman", name: "veil", icon: "expedition.veilTalisman"
 	}
 ] as const;
 
@@ -219,7 +246,7 @@ function InventoryContent({
 	view: InventoryView; data: InventoryData; artifacts?: InventoryArtifacts; rows: ItemRows;
 }): ReactNode {
 	switch (view) {
-		case "equipped": return <><InventoryEquipment data={data} rows={rows} />{artifacts ? <InventoryArtifactList artifacts={artifacts} /> : null}</>;
+		case "equipped": return <><InventoryEquipment data={data} rows={rows} /><RemedyPocket data={data} rows={rows} />{artifacts ? <InventoryArtifactList artifacts={artifacts} /> : null}</>;
 		case "reserve": return <InventoryReserve data={data} rows={rows} />;
 		case "materials": return <InventoryMaterials materials={data.materials} />;
 		default: return <InventoryPlants plants={data.plants} />;
@@ -239,7 +266,10 @@ function dailyBonusLock(availableAt: number | undefined, now: number): Lock | un
 }
 
 /** Draws an item row, which knows from the whole inventory what the item allows. */
-type ItemRows = { render: (entry: InventoryItem, category: InventoryCategory) => ReactNode };
+type ItemRows = {
+	render: (entry: InventoryItem, category: InventoryCategory) => ReactNode;
+	renderPocket: (remedy: SupportItem) => ReactNode;
+};
 
 function useItemRows(data: InventoryData, dailyBonusAvailableAt: number | undefined, actions: InventoryItemActions, dailyBonusToClaim: number): ItemRows {
 	const unfolding = useExpandedEntry<string>();
@@ -261,7 +291,17 @@ function useItemRows(data: InventoryData, dailyBonusAvailableAt: number | undefi
 				unfolding={unfolding}
 				badge={choices.some(choice => choice.action === ITEM_ACTIONS.DAILY && !choice.lock) ? dailyBonusToClaim : 0}
 			/>;
-		}
+		},
+
+		// The pocket belongs to no category: its remedy can only be taken from there.
+		renderPocket: (remedy): ReactNode => <InventoryItemCard
+			entry={{
+				item: remedy, kind: "potion", slot: REMEDY_POCKET_SLOT, equipped: false
+			}}
+			choices={[{ action: ITEM_ACTIONS.DRINK }]}
+			actions={actions}
+			unfolding={unfolding}
+		/>
 	};
 }
 

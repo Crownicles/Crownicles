@@ -89,6 +89,9 @@ export type PetCheckupSummary = {
 	appetite: string;
 	fightEffects: string[];
 	expeditions: ExpeditionAffinities;
+
+	/** What the pet can do on its own, which some events depend on. */
+	abilities: string;
 	dwarfAside: string;
 };
 
@@ -115,6 +118,7 @@ export function petCheckupSummary(pet: ShopPetCheckupRes): PetCheckupSummary {
 		appetite: appetite(pet),
 		fightEffects: fightEffects(pet),
 		expeditions: expeditionAffinities(pet),
+		abilities: (pet.tags ?? []).map(tag => i18n.t(`models:petTags.${tag}`)).join(", "),
 		dwarfAside: dwarfAside(pet)
 	};
 }

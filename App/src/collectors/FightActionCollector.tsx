@@ -12,7 +12,7 @@ import {
 	FIGHT_DATA_KINDS, FIGHT_REACTION_KINDS, GENERIC_REACTION_KINDS, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import {
-	Button, ButtonRow, Note
+	Button, ButtonRow, Note, StoryNote
 } from "@/src/design/Primitives";
 import {
 	ExpandableList, Fact, QuestionSheet
@@ -35,6 +35,9 @@ import { expeditionPetLabel } from "@/src/display/PetExpedition";
 import {
 	formatGlory, formatNumber
 } from "@/src/display/Amounts";
+import {
+	AFFECTION_PERSPECTIVES, fightAffection
+} from "@/src/display/FightAffections";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -173,7 +176,9 @@ export function FightConfirmCollector({
 	if (collector.data.type !== FIGHT_DATA_KINDS.CONFIRM) {
 		return null;
 	}
-	const stats = collector.data.data.playerStats;
+	const {
+		playerStats: stats, affection
+	} = collector.data.data;
 	const classIcon = AppIcons.getIconOrNull(`classes.${stats.classId}`);
 	const accept = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.ACCEPT);
 	const refuse = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE);
@@ -194,6 +199,7 @@ export function FightConfirmCollector({
 			{stats.pet ? <Fact label={i18n.t("app:arena.pet")} value={expeditionPetLabel(stats.pet)} struck={stats.pet.isOnExpedition} /> : null}
 		</ExpandableList>
 		{stats.pet?.isOnExpedition ? <Note>{i18n.t("app:pet.powers.expedition")}</Note> : null}
+		{affection ? <StoryNote>{i18n.t("commands:fight.affectionWarning", { affection: fightAffection(affection, AFFECTION_PERSPECTIVES.SELF) })}</StoryNote> : null}
 		<ButtonRow><Button variant="primary" icon={Swords} disabled={locked || accept < 0} onPress={(): void => answer(accept)}>{i18n.t("app:arena.start")}</Button><Button disabled={locked || refuse < 0} onPress={(): void => answer(refuse)}>{i18n.t("app:collector.refuse")}</Button></ButtonRow>
 	</QuestionSheet>;
 }

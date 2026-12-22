@@ -31,13 +31,29 @@ const SHOP_ITEM_KEYS = [
 	"woodUncommonBundle",
 	"randomMaterialPack",
 	"remoteHarvestTalisman",
-	"tokenCharity"
+	"tokenCharity",
+	"remedyHerbalTea",
+	"remedyMoonInfusion",
+	"remedyFieryBroth",
+	"remedyStew",
+	"remedyPoultice",
+	"remedyCrystalOintment",
+	"remedyHotSoup",
+	"remedyHealingBalm"
 ] as const;
 
 type ShopItemReference = { shopItemId: number };
 
 export function shopItemKey({ shopItemId }: ShopItemReference): string {
 	return SHOP_ITEM_KEYS[shopItemId] ?? `item-${shopItemId}`;
+}
+
+const REMEDY_ITEM = /^remedy(?<remedy>[A-Z].*)$/u;
+
+/** The cooked remedy an article of the apothecary is, or null for anything else on sale. */
+export function shopItemRemedy(reference: ShopItemReference): string | null {
+	const remedy = REMEDY_ITEM.exec(shopItemKey(reference))?.groups?.remedy;
+	return remedy ? remedy.charAt(0).toLowerCase() + remedy.slice(1) : null;
 }
 
 export function shopItemName(reference: ShopItemReference): string {

@@ -283,7 +283,7 @@ function kingChallengeSection(profile: ProfileRes): ProfileSection {
 	return {
 		id: "kingChallenge",
 		icon: "kingChallenge.icon",
-		label: i18n.t("commands:missions.kingChallenge.button"),
+		label: i18n.t("app:kingChallenge.title"),
 		content: <SectionGauge
 			label={i18n.t("app:kingChallenge.profileTiers")}
 			value={profile.kingChallengeTier}

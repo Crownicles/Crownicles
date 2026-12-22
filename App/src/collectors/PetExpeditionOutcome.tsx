@@ -30,6 +30,9 @@ import { formatNumber } from "@/src/display/Amounts";
 import { materialName } from "@/src/display/Resources";
 import { randomTranslation } from "@/src/translations/RandomTranslation";
 import { AppIcons } from "@/src/AppIcons";
+import {
+	moneyEffects, presentEffects
+} from "@/src/display/OutcomeEffects";
 import { i18n } from "@/src/translations/i18n";
 
 const TOAST_EMBLEM_SIZE = 24;
@@ -70,9 +73,6 @@ function gain(label: string, amount: number, look: { unit: string } | { emoji: s
 
 const AMOUNT_GAINS = [
 	{
-		field: "money", label: "app:profile.fields.money", unit: "money"
-	},
-	{
 		field: "experience", label: "app:profile.fields.experience", unit: "xp"
 	},
 	{
@@ -96,6 +96,7 @@ function rewardEffects(rewards: ExpeditionRewards): Effect[] {
 	const talisman = rewards.cloneTalismanFound ? [gain(i18n.t("app:expedition.cloneFound"), 1, { emoji: AppIcons.getIcon("expedition.cloneTalisman") })] : [];
 	const item = rewards.itemGiven ? [gain(i18n.t("app:expedition.itemFound"), 1, { emoji: AppIcons.getIcon("commands.inventory") })] : [];
 	return [
+		...presentEffects(moneyEffects(i18n.t("app:profile.fields.money"), rewards.money, rewards.moneyBlessingBonus)),
 		...amounts,
 		...materials,
 		...talisman,

@@ -95,7 +95,7 @@ function GardenPlotRow({
 	if (!garden.eligibility.canPlantSeed) {
 		return <EntryRow
 			title={i18n.t("app:city.garden.plot", { slot: plot.slot + 1 })}
-			subtitle={i18n.t(garden.accessMode === GARDEN_ACCESS.READ_ONLY ? "app:garden.errors.notAtHome" : "app:garden.errors.noSeed")}
+			subtitle={i18n.t(garden.accessMode === GARDEN_ACCESS.FULL ? "app:garden.errors.noSeed" : "app:garden.errors.notAtHome")}
 			end={i18n.t("app:city.garden.empty")}
 		/>;
 	}
@@ -212,28 +212,30 @@ function GardenPlots({
 		<GardenFigures garden={garden} />
 		<SectionHeader>{i18n.t("app:garden.plots")}</SectionHeader>
 		<ExpandableList>{garden.plots.map(plot => <GardenPlotRow key={plot.slot} plot={plot} garden={garden} actions={actions} />)}</ExpandableList>
-		<ActionStack>
-			<ActionBanner
-				icon={Sprout}
-				label={i18n.t("app:garden.harvest")}
-				pending={actions.pending}
-				{...lockFor(garden.eligibility.canHarvest ? undefined : { reason: i18n.t("app:garden.errors.noReadyPlants") })}
-				onPress={(): void => {
-					actions.submit({ type: GARDEN_OPERATIONS.HARVEST }).catch(console.error);
-				}}
-			/>
-			{garden.accessMode === GARDEN_ACCESS.FULL
-				? <ActionBanner
-					icon={Droplets}
-					label={i18n.t("app:garden.water")}
+		{garden.accessMode === GARDEN_ACCESS.VIEW_ONLY
+			? null
+			: <ActionStack>
+				<ActionBanner
+					icon={Sprout}
+					label={i18n.t("app:garden.harvest")}
 					pending={actions.pending}
-					{...lockFor(waterLock(garden, now))}
+					{...lockFor(garden.eligibility.canHarvest ? undefined : { reason: i18n.t("app:garden.errors.noReadyPlants") })}
 					onPress={(): void => {
-						actions.submit({ type: GARDEN_OPERATIONS.WATER }).catch(console.error);
+						actions.submit({ type: GARDEN_OPERATIONS.HARVEST }).catch(console.error);
 					}}
 				/>
-				: null}
-		</ActionStack>
+				{garden.accessMode === GARDEN_ACCESS.FULL
+					? <ActionBanner
+						icon={Droplets}
+						label={i18n.t("app:garden.water")}
+						pending={actions.pending}
+						{...lockFor(waterLock(garden, now))}
+						onPress={(): void => {
+							actions.submit({ type: GARDEN_OPERATIONS.WATER }).catch(console.error);
+						}}
+					/>
+					: null}
+			</ActionStack>}
 	</>;
 }
 
@@ -260,6 +262,7 @@ function GardenContent({
 	};
 	return <>
 		{garden.accessMode === GARDEN_ACCESS.READ_ONLY ? <Note>{i18n.t("app:garden.remote")}</Note> : null}
+		{garden.accessMode === GARDEN_ACCESS.VIEW_ONLY ? <Note>{i18n.t("commands:garden.viewOnly")}</Note> : null}
 		{message ? <Note>{message}</Note> : null}
 		<GardenResult outcome={outcome} />
 		<GardenPlots garden={garden} actions={actions} />

@@ -53,6 +53,10 @@ import {
 	LeagueClaimant, leagueRewardLock
 } from "@/src/display/Leagues";
 import { kingGuardName } from "@/src/display/Fight";
+import { StoryText } from "@/src/design/Story";
+import {
+	AFFECTION_PERSPECTIVES, fightAffection
+} from "@/src/display/FightAffections";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -164,6 +168,17 @@ function HistoryLeagueChange({ change }: { change: {
 	</View>;
 }
 
+/** What the affection of each fighter did in the fight, under its result; nothing when neither had one. */
+function HistoryAffections({ affections }: { affections: FightHistoryEntry["affections"] }): ReactNode {
+	const styles = useStyles();
+	return (["me", "opponent"] as const).map(side => {
+		const affection = affections?.[side];
+		return affection
+			? <StoryText key={side} style={styles.metaText}>{i18n.t(`commands:fightHistory.affectionOf.${side}`, { affection: fightAffection(affection, AFFECTION_PERSPECTIVES.FIGHTER) })}</StoryText>
+			: null;
+	});
+}
+
 /** A tap on a fight opens the opponent's profile, as a line of a ranking does. */
 function PlayerHistoryEntry({ entry }: { entry: PlayerFightHistoryEntry }): ReactNode {
 	const styles = useStyles();
@@ -190,6 +205,7 @@ function PlayerHistoryEntry({ entry }: { entry: PlayerFightHistoryEntry }): Reac
 				<Text style={[styles.metaText, styles.metaDate]}>· {missionDate(entry.date)}</Text>
 			</View>
 			{league ? <HistoryLeagueChange change={league} /> : null}
+			<HistoryAffections affections={entry.affections} />
 		</View>
 		<View style={styles.end}>
 			<View style={styles.glory}>
@@ -216,6 +232,7 @@ function KingGuardHistoryEntry({ entry }: { entry: KingGuardFightHistoryEntry })
 				<Text style={styles.metaText} numberOfLines={1}>{i18n.t(`models:classes.${entry.classes.opponent}`)} · {i18n.t("app:battle.level", { level: entry.kingGuard.level })}</Text>
 				<Text style={[styles.metaText, styles.metaDate]}>· {missionDate(entry.date)}</Text>
 			</View>
+			<HistoryAffections affections={entry.affections} />
 		</View>
 		<View style={styles.end}>
 			<Text style={styles.metaText}>{i18n.t("app:arena.history.noGloryAtStake")}</Text>

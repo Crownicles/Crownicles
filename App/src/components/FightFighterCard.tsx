@@ -5,7 +5,9 @@ import {
 	Pressable, Text, View
 } from "react-native";
 import { Info } from "@/src/design/FightIcons";
-import { FightFighter } from "ws-packets/src/objects/Fight";
+import {
+	FightFighter, FighterAffection
+} from "ws-packets/src/objects/Fight";
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
 import { Theme } from "@/src/design/Theme";
 import { AppIcons } from "@/src/AppIcons";
@@ -13,12 +15,18 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
 	ExpandableList, Fact, QuestionSheet
 } from "@/src/design/Sections";
-import { SectionHeader } from "@/src/design/Primitives";
+import {
+	SectionHeader, StoryNote
+} from "@/src/design/Primitives";
 import {
 	fighterDisplayName, fighterSubtitle, fightActionName
 } from "@/src/display/Fight";
 import { petShortField } from "@/src/display/PetDisplay";
 import { formatNumber } from "@/src/display/Amounts";
+import { affectionIcon } from "@/src/display/Affections";
+import {
+	AFFECTION_PERSPECTIVES, fightAffection
+} from "@/src/display/FightAffections";
 import { i18n } from "@/src/translations/i18n";
 import { useCompactFight } from "@/src/components/FightControls";
 import { FightGauge } from "@/src/components/FightGauge";
@@ -143,6 +151,17 @@ function BreathMeter({ fighter }: { fighter: FightFighter }): ReactNode {
 	</View>;
 }
 
+/** The affection that weighs on a figure during the whole fight, drawn next to it. */
+function AffectedStatMark({
+	fighter, stat
+}: {
+	fighter: FightFighter; stat: "attack" | "defense" | "speed";
+}): ReactNode {
+	const { affectedStats } = fighter;
+	const icon = affectedStats?.stats.includes(stat) ? affectionIcon(affectedStats.affectionId) : null;
+	return icon ? <TwemojiIcon emoji={icon} size={11} /> : null;
+}
+
 function FighterCombatStats({ fighter }: { fighter: FightFighter }): ReactNode {
 	const styles = useStyles();
 	const side = fighter.isSelf ? "self" : "opponent";
@@ -154,6 +173,7 @@ function FighterCombatStats({ fighter }: { fighter: FightFighter }): ReactNode {
 		testID={`fight-stat-${key}-${side}`}
 	>
 		<TwemojiIcon emoji={AppIcons.getIcon(`unitValues.${key}`)} size={13} />
+		<AffectedStatMark fighter={fighter} stat={key} />
 		<Text style={styles.liveValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{formatNumber(fighter.stats[key])}</Text>
 	</View>)}</View>;
 }
@@ -169,10 +189,15 @@ function FighterAttacks({ actions }: { actions: FighterActions }): ReactNode {
 	</>;
 }
 
+/** What a fighter brings along: their pet, what their affection does to them, and the attacks they may play. */
+export type FighterCompany = {
+	pet?: OwnedPet; affection?: FighterAffection; actions: FighterActions;
+};
+
 function FighterStats({
-	fighter, pet, actions, onClose
-}: {
-	fighter: FightFighter; pet?: OwnedPet; actions: FighterActions; onClose: () => void;
+	fighter, pet, affection, actions, onClose
+}: FighterCompany & {
+	fighter: FightFighter; onClose: () => void;
 }): ReactNode {
 	const styles = useStyles();
 	return <QuestionSheet
@@ -195,6 +220,7 @@ function FighterStats({
 			{fighter.glory === undefined ? null : <Fact label={i18n.t("app:arena.glory")} value={formatNumber(fighter.glory)} unit="glory" />}
 			{pet ? <Fact label={i18n.t("app:arena.pet")} value={petShortField(pet)} /> : null}
 		</ExpandableList>
+		{affection ? <StoryNote>{fightAffection(affection, AFFECTION_PERSPECTIVES.FIGHTER)}</StoryNote> : null}
 		{actions.length > 0 ? <FighterAttacks actions={actions} /> : null}
 	</QuestionSheet>;
 }
@@ -212,9 +238,9 @@ function FighterRole({ fighter }: { fighter: FightFighter }): ReactNode {
 }
 
 export function FightFighterCard({
-	fighter, pet, actions, animation
-}: {
-	fighter: FightFighter; pet?: OwnedPet; actions: FighterActions; animation: FightAnimation;
+	fighter, pet, affection, actions, animation
+}: FighterCompany & {
+	fighter: FightFighter; animation: FightAnimation;
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
@@ -229,6 +255,6 @@ export function FightFighterCard({
 			<BreathMeter fighter={fighter} />
 			<FighterCombatStats fighter={fighter} />
 		</Pressable>
-		{expanded ? <FighterStats fighter={fighter} pet={pet} actions={actions} onClose={(): void => setExpanded(false)} /> : null}
+		{expanded ? <FighterStats fighter={fighter} pet={pet} affection={affection} actions={actions} onClose={(): void => setExpanded(false)} /> : null}
 	</View>;
 }

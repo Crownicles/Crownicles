@@ -40,6 +40,7 @@ import {
 import { itemDisplayName } from "@/src/collectors/CollectorLabels";
 import { plantName } from "@/src/display/Resources";
 import { formatNumber } from "@/src/display/Amounts";
+import { ItemNature } from "ws-packets/src/objects/ItemNature";
 import { i18n } from "@/src/translations/i18n";
 
 const CHEST_VIEWS = ["equipment", "plants"] as const;
@@ -75,8 +76,9 @@ function transferLock(item: HomeItemSlot, source: ChestSource, data: HomeChestDa
 	if (!key) {
 		return undefined;
 	}
+	const fitsRemedyPocket = "nature" in item.details && item.details.nature === ItemNature.REMEDY && data.inventoryCapacity.remedyPocketFree;
 	const full = source === "chest"
-		? countOf(data.depositableItems, item.category) >= data.inventoryCapacity[key]
+		? !fitsRemedyPocket && countOf(data.depositableItems, item.category) >= data.inventoryCapacity[key]
 		: countOf(data.chestItems, item.category) >= data.slotsPerCategory[key];
 	return full
 		? {
