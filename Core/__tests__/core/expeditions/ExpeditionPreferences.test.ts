@@ -40,6 +40,7 @@ function createParams(overrides: Partial<{
 	petLovePoints: number;
 	foodConsumed: number | null;
 	foodRequired: number | null;
+	iridescent: boolean;
 }> = {}): EffectiveRiskParams {
 	return {
 		expedition: createExpeditionData(overrides.expedition),
@@ -47,7 +48,8 @@ function createParams(overrides: Partial<{
 		petTypeId: overrides.petTypeId ?? 1,
 		petLovePoints: overrides.petLovePoints ?? 50,
 		foodConsumed: overrides.foodConsumed ?? null,
-		foodRequired: overrides.foodRequired ?? null
+		foodRequired: overrides.foodRequired ?? null,
+		iridescent: overrides.iridescent ?? false
 	};
 }
 
@@ -91,6 +93,36 @@ describe("ExpeditionService", () => {
 
 				const result = calculateEffectiveRisk(params);
 				expect(result).toBeLessThanOrEqual(100);
+			});
+		});
+
+		describe("iridescent pets", () => {
+			// Dog (id 1) dislikes swamp and likes forest; desert leaves it neutral
+			it.each([
+				["desert"],
+				["forest"],
+				["swamp"]
+			] as const)("takes 5 points of risk off in every case, here in the %s", locationType => {
+				const params = {
+					expedition: {
+						riskRate: 40, difficulty: 50, durationMinutes: 300, locationType
+					},
+					petTypeId: 1
+				};
+				const plain = calculateEffectiveRisk(createParams(params));
+				const iridescent = calculateEffectiveRisk(createParams({
+					...params, iridescent: true
+				}));
+				expect(plain - iridescent).toBe(5);
+			});
+
+			it("never goes below no risk at all", () => {
+				expect(calculateEffectiveRisk(createParams({
+					expedition: {
+						riskRate: 0, difficulty: 0
+					},
+					iridescent: true
+				}))).toBe(0);
 			});
 		});
 

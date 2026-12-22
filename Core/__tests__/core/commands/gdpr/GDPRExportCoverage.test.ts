@@ -137,6 +137,8 @@ const EXPORTED_TABLES = {
 	"GlobalBlessing": "23_current_blessing.csv",
 	"PlayerCookingSpecialty": "24_cooking_specialties.csv",
 	"PlayerApothecaryQuota": "25_apothecary_quota.csv",
+	"PlayerSkyObservation": "26_sky_observations.csv",
+	"PlayerSpecialItem": "27_special_items.csv",
 
 	// ============ LOGS DATABASE - Player Stats (LogsPlayerStatsExporter) ============
 	"LogsPlayersScore": "logs/15_score_history.csv",
@@ -382,6 +384,7 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"sex",
 		"nickname",
 		"lovePoints",
+		"iridescent",
 		"hungrySince",
 		"creationDate",
 		"createdAt",

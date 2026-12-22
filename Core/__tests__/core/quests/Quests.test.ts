@@ -20,6 +20,8 @@ import PlayerCookingRecipe from "../../../src/core/database/game/models/PlayerCo
 import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { RecipeDiscoveryService } from "../../../src/core/cooking/RecipeDiscoveryService";
 import { RecipeDiscoverySource } from "../../../../Lib/src/constants/CookingConstants";
+import { PlayerSkyObservations } from "../../../src/core/database/game/models/PlayerSkyObservation";
+import { PlayerSpecialItems } from "../../../src/core/database/game/models/PlayerSpecialItem";
 
 const player = {
 	id: 1,
@@ -74,6 +76,8 @@ describe("Quests progress", () => {
 		vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(false);
 		vi.spyOn(LogsQuestRequests, "countPveFights").mockResolvedValue(0);
 		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
+		vi.spyOn(PlayerSkyObservations, "getOfPlayer").mockResolvedValue([]);
+		vi.spyOn(PlayerSpecialItems, "has").mockResolvedValue(false);
 		vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 		vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({ getCampaignBlob: () => "0" } as never);
 	});

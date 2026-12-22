@@ -46,6 +46,15 @@ describe("Quest step hints (fr)", () => {
 		expect(hint).toContain(`${PlantConstants.NIGHT_THRESHOLDS.EVENING} h – ${PlantConstants.NIGHT_THRESHOLDS.MORNING} h`);
 	});
 
+	it("gives the night hours of the sky notebook observations", () => {
+		const hints = QuestConstants.STEPS[QUEST_IDS.SKY_NOTEBOOK].map(stepId => getHint(QUEST_IDS.SKY_NOTEBOOK, stepId));
+		const nightHours = `${PlantConstants.NIGHT_THRESHOLDS.EVENING} h`;
+
+		expect(hints.filter(hint => hint.includes(nightHours))).not.toHaveLength(0);
+		expect(hints.filter(hint => hint.includes(nightHours))
+			.every(hint => hint.includes(`${PlantConstants.NIGHT_THRESHOLDS.MORNING} h`))).toBe(true);
+	});
+
 	it("gives the price of the paid seeds", () => {
 		const price = new Intl.NumberFormat(LANGUAGE.FRENCH).format(PlantConstants.SEED_COSTS[PlantId.CRYSTAL_FLOWER]);
 		expect(getHint(QUEST_IDS.SEEDS, "crystalFlower")).toContain(price);

@@ -9,6 +9,7 @@ import { LogsReadRequests } from "../../../src/core/database/logs/LogsReadReques
 import { MissionsController } from "../../../src/core/missions/MissionsController";
 import { PlayerMissionsInfos } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { PlayerBadgesManager } from "../../../src/core/database/game/models/PlayerBadges";
+import { SkyEvents } from "../../../src/core/database/game/models/SkyEvent";
 import {
 	generateRandomItem, giveItemToPlayer
 } from "../../../src/core/utils/ItemUtils";
@@ -91,6 +92,7 @@ describe("altar small event", () => {
 		getLifetimeContributions.mockReset().mockResolvedValue(0);
 		vi.mocked(generateRandomItem).mockClear();
 		vi.mocked(giveItemToPlayer).mockClear();
+		vi.spyOn(SkyEvents, "getActive").mockResolvedValue([]);
 	});
 
 	describe("availability", () => {
@@ -263,7 +265,7 @@ describe("altar small event", () => {
 			const response = await contribute(run, 1_000);
 
 			expect(player.money).toBe(0);
-			expect(blessingManager.contribute).toHaveBeenCalledWith(1_000, player.keycloakId);
+			expect(blessingManager.contribute).toHaveBeenCalledWith(1_000, player.keycloakId, 1);
 			expect(packetOf(response, SmallEventAltarContributedPacket)).toEqual(expect.objectContaining({
 				amount: 1_000,
 				blessingTriggered: false,

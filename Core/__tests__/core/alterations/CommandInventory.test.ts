@@ -83,6 +83,7 @@ const INVENTORY: Row[] = [
 	["CommandProfilePacketReq", false, false, false],
 	["CommandTopPacketReq", false, false, false],
 	["CommandInventoryPacketReq", false, false, false],
+	["CommandSkyObservePacketReq", true, true, false],
 	["CommandMapPacketReq", false, false, false],
 	["CommandMissionsPacketReq", false, false, false],
 	["CommandPetPacketReq", false, false, false],
