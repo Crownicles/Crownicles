@@ -13,10 +13,15 @@ import type {
 	CrowniclesPacket, PacketContext
 } from "../../../Lib/src/packets/CrowniclesPacket";
 import type { SmallEventClassPacket } from "../../../Lib/src/packets/smallEvents/SmallEventClassPacket";
+import type { SmallEventReputationPacket } from "../../../Lib/src/packets/smallEvents/SmallEventReputationPacket";
+import type { SmallEventWithKarma } from "../../../Lib/src/packets/smallEvents/SmallEventPacket";
+import { KARMA_TIERS } from "../../../Lib/src/constants/KarmaConstants";
 import { SmallEventBigBadKind } from "../../../Lib/src/types/SmallEventBigBadKind";
 import { Effect } from "../../../Lib/src/types/Effect";
 
 type ReportSmallEventModule = typeof import("../../src/core/report/ReportSmallEventService");
+type EventKarmaModule = typeof import("../../src/core/smallEvents/eventKarma");
+type LockedPlayerModule = typeof import("../../src/core/utils/withLockedPlayerAndMissions");
 type BadEventModule = typeof import("../../../Lib/src/packets/smallEvents/SmallEventBigBadPacket");
 type HealthAffectedModule = typeof import("../../../Lib/src/packets/events/PlayerHealthAffectedPacket");
 type RandomUtilsModule = typeof import("../../../Lib/src/utils/RandomUtils");
@@ -71,6 +76,20 @@ describe("small event player state", () => {
 		await env?.teardown();
 	});
 
+	async function createDailyMission(): Promise<void> {
+		await DailyMission.create({
+			id: 0,
+			missionId: "doReports",
+			missionObjective: 100,
+			missionVariant: 0,
+			gemsToWin: 0,
+			xpToWin: 0,
+			pointsToWin: 0,
+			moneyToWin: 0,
+			lastDate: new Date()
+		});
+	}
+
 	it("persists class event health before the doReports mission update", async () => {
 		const player = await Player.create({
 			keycloakId: "small-event-health",
@@ -90,17 +109,7 @@ describe("small event player state", () => {
 			xpToWin: 0,
 			moneyToWin: 0
 		});
-		await DailyMission.create({
-			id: 0,
-			missionId: "doReports",
-			missionObjective: 100,
-			missionVariant: 0,
-			gemsToWin: 0,
-			xpToWin: 0,
-			pointsToWin: 0,
-			moneyToWin: 0,
-			lastDate: new Date()
-		});
+		await createDailyMission();
 		vi.spyOn(randomUtils.RandomUtils.crowniclesRandom, "pick")
 			.mockReturnValue(classConstants.ClassConstants.CLASS_SMALL_EVENT_INTERACTIONS_NAMES.WIN_HEALTH);
 		vi.spyOn(randomUtils.RandomUtils, "rangedInt").mockReturnValue(HEALTH_GAIN);
@@ -115,6 +124,37 @@ describe("small event player state", () => {
 		]));
 		const freshPlayer = await Player.findByPk(player.id);
 		expect(freshPlayer?.getHealthValue()).toBe(INITIAL_HEALTH + HEALTH_GAIN);
+	});
+
+	it("tells the player what their persisted karma is worth", async () => {
+		const player = await Player.create({
+			keycloakId: "small-event-reputation", class: OTHER_CLASS_ID, karma: -50
+		});
+		await PlayerMissionsInfo.create({ playerId: player.id });
+		await createDailyMission();
+		const response: CrowniclesPacket[] = [];
+
+		await reportSmallEvent.executeSmallEvent(response, player, {} as PacketContext, "reputation");
+
+		expect(response).toEqual(expect.arrayContaining([expect.objectContaining<Partial<SmallEventReputationPacket>>({ tier: KARMA_TIERS.WANTED })]));
+	});
+
+	it("keeps every karma change made at the same time", async () => {
+		const { applySmallEventKarmaUnderLock } = loadProductionModule<EventKarmaModule>("core/smallEvents/eventKarma");
+		const { withLockedPlayerAndMissions } = loadProductionModule<LockedPlayerModule>("core/utils/withLockedPlayerAndMissions");
+		const player = await Player.create({
+			keycloakId: "small-event-karma", class: OTHER_CLASS_ID, karma: 49
+		});
+		await PlayerMissionsInfo.create({ playerId: player.id });
+		await createDailyMission();
+		const packets: SmallEventWithKarma[] = Array.from({ length: 5 }, () => ({}));
+
+		await Promise.all(packets.map(packet => withLockedPlayerAndMissions(player.id, lockedPlayer => applySmallEventKarmaUnderLock(lockedPlayer, [], packet, {
+			amount: 1, reason: logsConstants.NumberChangeReason.ALTAR_SMALL_EVENT
+		}))));
+
+		expect((await Player.findByPk(player.id))?.karma).toBe(54);
+		expect(packets.map(packet => packet.karma)).toEqual([1, 1, 1, 1, 1]);
 	});
 
 	it("reports the exact persisted loss once when a wound amplifies a hit", async () => {
@@ -152,17 +192,7 @@ describe("small event player state", () => {
 			health: INITIAL_HEALTH
 		});
 		await PlayerMissionsInfo.create({ playerId: player.id });
-		await DailyMission.create({
-			id: 0,
-			missionId: "doReports",
-			missionObjective: 100,
-			missionVariant: 0,
-			gemsToWin: 0,
-			xpToWin: 0,
-			pointsToWin: 0,
-			moneyToWin: 0,
-			lastDate: new Date()
-		});
+		await createDailyMission();
 
 		await player.addHealth({
 			amount: HEALTH_GAIN,
@@ -183,17 +213,7 @@ describe("small event player state", () => {
 			health: 1_000_000
 		});
 		await PlayerMissionsInfo.create({ playerId: player.id });
-		await DailyMission.create({
-			id: 0,
-			missionId: "doReports",
-			missionObjective: 100,
-			missionVariant: 0,
-			gemsToWin: 0,
-			xpToWin: 0,
-			pointsToWin: 0,
-			moneyToWin: 0,
-			lastDate: new Date()
-		});
+		await createDailyMission();
 		expect(player.getHealthValue()).toBeGreaterThan(player.getMaxHealth());
 		expect(player.changed()).toBe(false);
 
@@ -216,17 +236,7 @@ describe("small event player state", () => {
 			health: INITIAL_HEALTH
 		});
 		await PlayerMissionsInfo.create({ playerId: player.id });
-		await DailyMission.create({
-			id: 0,
-			missionId: "doReports",
-			missionObjective: 100,
-			missionVariant: 0,
-			gemsToWin: 0,
-			xpToWin: 0,
-			pointsToWin: 0,
-			moneyToWin: 0,
-			lastDate: new Date()
-		});
+		await createDailyMission();
 		const stalePlayer = await Player.findByPk(player.id);
 		expect(stalePlayer).toBeTruthy();
 		player.setHealthNoCheck(INITIAL_HEALTH + HEALTH_GAIN);
