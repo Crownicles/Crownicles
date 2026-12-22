@@ -3,13 +3,13 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
 import {
 	SexTypeShort, StringConstants
 } from "../../../../../Lib/src/constants/StringConstants";
 import { PetUtils } from "../../../utils/PetUtils";
 import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
 import { SmallEventBadPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventBadPetPacket";
+import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
 
 export default class BadPetSmallEventHandler {
 	@packetHandler(SmallEventBadPetPacket)
@@ -28,9 +28,10 @@ export default class BadPetSmallEventHandler {
 			: StringConstants.SEX.FEMALE.long;
 
 		const outcomeKey = packet.loveLost === 0 ? "success" : "fail";
-		const description = StringUtils.getRandomTranslation(
+		const description = getRandomSmallEventText(
 			`smallEvents:badPet.outcomes.${packet.interactionType}.${outcomeKey}`,
 			lng,
+			packet.sceneries,
 			{
 				pet: petDisplay, context: sexContext
 			}

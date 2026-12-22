@@ -613,11 +613,11 @@ export class CookingService {
 	/**
 	 * Feed the player's pet from surplus cooking food
 	 */
-	static async feedPetFromSurplus(player: Player, petEntity: PetEntity, foodType: string): Promise<void> {
+	static async feedPetFromSurplus(player: Player, petEntity: PetEntity, foodType: string, response: CrowniclesPacket[]): Promise<void> {
 		const foodIndex = getFoodIndexOf(foodType);
 		petEntity.hungrySince = new Date();
 		await petEntity.changeLovePoints({
-			response: [],
+			response,
 			player,
 			amount: PetConstants.PET_FOOD_LOVE_POINTS_AMOUNT[foodIndex],
 			reason: NumberChangeReason.PET_FEED

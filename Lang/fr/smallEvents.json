@@ -7,7 +7,6 @@
     "Alors que vous vous baladez tranquillement, ",
     "Suite à une courte halte, ",
     "Après de longues heures de marche, ",
-    "Au cours d'une petite pause contre un arbre, ",
     "Alors que vous continuez votre aventure, ",
     "En suivant votre chemin, ",
     "Contemplant les abords de la route, ",
@@ -312,13 +311,13 @@
     ],
     "pet_on_expedition": [
       "Vous croisez {{playerDisplay}} sur votre route. Son animal **{{petEmote}}** **{{petName}}** n'est pas avec lui aujourd'hui, il l'a envoyé en expédition ! Ce dresseur sait vraiment comment optimiser ses relations avec son compagnon.",
-      "{{playerDisplay}} marche seul, sans son fidèle **{{petEmote}}** **{{petName}}**. En discutant, vous apprenez qu'il a envoyé son animal explorer des contrées lointaines. Un véritable maître dresseur !",
-      "Tiens, {{playerDisplay}} n'a pas son animal avec lui aujourd'hui. Il vous explique fièrement que son **{{petEmote}}** **{{petName}}** est parti en expédition. Quelle confiance mutuelle !"
+      "{{playerDisplay}} marche seul, sans son fidèle familier **{{petEmote}}** **{{petName}}**. En discutant, vous apprenez qu'il a envoyé son animal explorer des contrées lointaines. Un véritable maître dresseur !",
+      "Tiens, {{playerDisplay}} n'a pas son animal avec lui aujourd'hui. Il vous explique fièrement que son familier **{{petEmote}}** **{{petName}}** est parti en expédition. Quelle confiance mutuelle !"
     ],
     "pet_clone": [
       "{{playerDisplay}} passe près de vous avec... une étrange créature translucide ? C'est **{{petEmote}}** **{{petName}}**, mais quelque chose cloche. L'animal semble presque fantomatique, comme s'il n'était pas vraiment là...",
-      "Vous observez {{playerDisplay}} avec un air perplexe. Son **{{petEmote}}** **{{petName}}** a l'air... bizarre. Translucide, presque éthéré. Il vous explique qu'un talisman ancien lui permet de garder un clone de son compagnon pendant que le vrai explore le monde.",
-      "Est-ce un fantôme ? Non, c'est le **{{petEmote}}** **{{petName}}** de {{playerDisplay}}, mais sa silhouette est étrangement transparente. La magie d'un $t(models:talisman.clone), vous dit-il, pendant que son vrai compagnon est en expédition !"
+      "Vous observez {{playerDisplay}} avec un air perplexe. Son familier **{{petEmote}}** **{{petName}}** a l'air... bizarre. Translucide, presque éthéré. Il vous explique qu'un talisman ancien lui permet de garder un clone de son compagnon pendant que le vrai explore le monde.",
+      "Est-ce un fantôme ? Non, c'est **{{petEmote}}** **{{petName}}**, le familier de {{playerDisplay}}, mais sa silhouette est étrangement transparente. La magie d'un $t(models:talisman.clone), vous dit-il, pendant que son vrai compagnon est en expédition !"
     ],
     "guild_chief": [
       "Ne paniquez pas ! Vous passez à côté de {{playerDisplay}}, chef de la guilde **{{guildName}}**.",
@@ -411,19 +410,19 @@
       "Le talisman de clone que porte {{playerDisplay}} émet une aura surnaturelle. Grâce à lui, il n'est jamais vraiment séparé de son compagnon, même pendant les expéditions."
     ],
     "same_pet": [
-      "Oh ! {{playerDisplay}} a le même type de familier que vous ! Son **{{petEmote}}** **{{petName}}** et le vôtre semblent très bien s'entendre.",
-      "Quelle coïncidence ! {{playerDisplay}} se promène aussi avec un **{{petEmote}}** **{{petName}}** ! Vos deux compagnons se regardent avec curiosité.",
-      "Vous croisez {{playerDisplay}} accompagné d'un **{{petEmote}}** **{{petName}}**, tout comme vous ! Les deux familiers se reniflent amicalement."
+      "Oh ! {{playerDisplay}} a le même type de familier que vous ! Son familier **{{petEmote}}** **{{petName}}** et le vôtre semblent très bien s'entendre.",
+      "Quelle coïncidence ! {{playerDisplay}} se promène aussi avec un familier de la même espèce que le vôtre : **{{petEmote}}** **{{petName}}** ! Vos deux compagnons se regardent avec curiosité.",
+      "Vous croisez {{playerDisplay}} accompagné de **{{petEmote}}** **{{petName}}**, un familier de la même espèce que le vôtre ! Les deux familiers se reniflent amicalement."
     ],
     "flying_pet": [
-      "Vous levez les yeux et apercevez le familier de {{playerDisplay}} : un magnifique **{{petEmote}}** **{{petName}}** qui plane majestueusement dans les airs !",
-      "Le **{{petEmote}}** **{{petName}}** de {{playerDisplay}} survole le chemin en battant gracieusement des ailes. Quel spectacle !",
-      "{{playerDisplay}} passe près de vous tandis que son **{{petEmote}}** **{{petName}}** virevolte dans le ciel au-dessus de sa tête. Vous êtes émerveillé par cette créature ailée."
+      "Vous levez les yeux et apercevez **{{petEmote}}** **{{petName}}**, le familier de {{playerDisplay}}, qui plane majestueusement dans les airs !",
+      "**{{petEmote}}** **{{petName}}**, le familier de {{playerDisplay}}, survole le chemin en battant gracieusement des ailes. Quel spectacle !",
+      "{{playerDisplay}} passe près de vous tandis que son familier **{{petEmote}}** **{{petName}}** virevolte dans le ciel au-dessus de sa tête. Vous êtes émerveillé par cette créature ailée."
     ],
     "aquatic_pet": [
-      "{{playerDisplay}} transporte son **{{petEmote}}** **{{petName}}** dans un aquarium portable ! Cette créature aquatique semble heureuse dans son petit habitat.",
-      "Vous observez avec curiosité le **{{petEmote}}** **{{petName}}** de {{playerDisplay}}, une créature aquatique qui nage joyeusement dans sa bulle d'eau magique.",
-      "Le compagnon aquatique de {{playerDisplay}}, un **{{petEmote}}** **{{petName}}**, flotte dans une sphère d'eau enchantée à ses côtés. Fascinant !"
+      "{{playerDisplay}} transporte son familier **{{petEmote}}** **{{petName}}** dans un aquarium portable ! Cette créature aquatique semble heureuse dans son petit habitat.",
+      "Vous observez avec curiosité **{{petEmote}}** **{{petName}}**, le familier de {{playerDisplay}} : une créature aquatique qui nage joyeusement dans sa bulle d'eau magique.",
+      "Le compagnon aquatique de {{playerDisplay}}, **{{petEmote}}** **{{petName}}**, flotte dans une sphère d'eau enchantée à ses côtés. Fascinant !"
     ],
     "beaten_magma_titan": [
       "{{playerDisplay}} vous raconte fièrement avoir terrassé le Titan de magma au niveau **{{bossLevel, number}}** ! Les flammes ne lui font plus peur.",
@@ -1064,11 +1063,9 @@
   "smallBad": {
     "healthLost": {
       "stories": [
-        "vos pieds se prennent dans une racine. Blessé, vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**.",
         "plongé dans vos pensées, vous ne prêtez guère attention au sol sous vos pieds et trébuchez malencontreusement contre un caillou. Vous vous êtes blessé au genou. Ce n'est pas très grave, bien que douloureux. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**.",
         "vous sifflotez en marchant. Tout à coup, quelque chose entre dans votre champ de vision : il s'agit d'un chien, et il fonce droit sur vous ! Avant que vous n'ayez le temps de comprendre plus en détail ce qu'il se passe, l'animal entre en collision avec vous, mais repart aussitôt. Heureusement, vous n'avez été que légèrement blessé, et perdez seulement **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "vous percutez un cheval arrivant au galop, mais vous n'êtes blessé que superficiellement. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "vous êtes violemment percuté par une harde de sangliers. Vous vous relevez non sans peine, et reprenez votre route en ayant perdu **{{amount, number}} {emote:unitValues.lostHealth}**."
+        "vous percutez un cheval arrivant au galop, mais vous n'êtes blessé que superficiellement. Vous perdez **{{amount, number}} {emote:unitValues.lostHealth}**."
       ]
     },
     "timeLost": {
@@ -1076,24 +1073,20 @@
         "stories": [
           "vous tombez de fatigue. Vos aventures vous ont épuisé, c'est pour cela que vous décidez de vous reposer durant **{{amount}}**. {emote:effects.sleeping}",
           "vous ressentez une fatigue intense. Vos paupières deviennent lourdes et vous décidez de faire une sieste réparatrice de **{{amount}}**. {emote:effects.sleeping}",
-          "épuisé par votre voyage, vous vous allongez contre un arbre pour dormir un peu. Vous vous réveillez **{{amount}}** plus tard. {emote:effects.sleeping}",
           "la fatigue vous submerge. Vous trouvez un endroit confortable pour vous reposer durant **{{amount}}**. {emote:effects.sleeping}",
           "vos jambes ne vous portent plus. Vous vous asseyez et sombrez rapidement dans le sommeil pour **{{amount}}**. {emote:effects.sleeping}"
         ]
       },
       "occupied": {
         "stories": [
-          "vous marchez sur un piège. L'instant d'après vous êtes suspendu par le pied. Vous défaire de ce piège risque d'être long... vous perdez **{{amount}}**. {emote:effects.occupied}",
-          "il se met à pleuvoir. Vous vous apprêtez à courir pour ne pas être trempé, mais vous apercevez un superbe arc-en-ciel. Vous ne pensez plus à la pluie et vous vous laissez absorber par le spectacle durant **{{amount}}**. {emote:effects.occupied}",
-          "en marchant plongé dans vos pensées, vous ne remarquez pas la branche au sol. Vous trébuchez dessus et vos affaires s'éparpillent. Vous perdez **{{amount}}**. {emote:effects.occupied}",
-          "vous entendez un bruit sourd et fracassant provenant d'un sous-bois. Votre curiosité a été piquée au vif : vous voulez savoir de quoi il s'agit, et allez inspecter la zone. Après **{{amount}}**, vous abandonnez sans avoir trouvé ni compris l'origine de ce bruit qui vous a fait sursauter. {emote:effects.occupied}",
-          "vous croisez un vieil homme qui semble perdu. Vous passez **{{amount}}** à l'aider à retrouver son chemin. {emote:effects.occupied}"
+          "vous croisez un vieil homme qui semble perdu. Vous passez **{{amount}}** à l'aider à retrouver son chemin. {emote:effects.occupied}",
+          "la lanière de votre sac cède, et toutes vos affaires se répandent sur le chemin. Vous passez **{{amount}}** à tout ramasser et à la réparer. {emote:effects.occupied}",
+          "une charrette en panne bloque le passage. Vous passez **{{amount}}** à aider son conducteur à changer une roue. {emote:effects.occupied}"
         ]
       }
     },
     "moneyLost": {
       "stories": [
-        "traversant une foule, vous sentez une main vous fouiller vivement et alléger vos poches. Vous n'avez pas le temps de répliquer que votre détrousseur a disparu. Vous avez perdu **{{amount, number}} {emote:unitValues.lostMoney}**.",
         "vous croisez un mendiant vous demandant un peu d'argent pour subvenir à ses besoins. Pris d'un élan de pitié, vous décidez de lui donner **{{amount, number}} {emote:unitValues.lostMoney}**.",
         "un homme masqué vous interpelle, et vous menace de son arme. Afin qu'il vous laisse la vie sauve, vous lui donnez les **{{amount, number}} {emote:unitValues.lostMoney}** pièces que vous avez dans la poche, ainsi que les clés de votre charrette.",
         "vous vous souvenez soudainement avoir oublié votre bourse dans la chambre de la dernière auberge par laquelle vous êtes passé. Vous avez perdu **{{amount, number}} {emote:unitValues.lostMoney}**.",
@@ -1620,7 +1613,7 @@
     "customPetDisplay_male": "{emote:pets.{{petId}}.emoteMale} **{{petName}} {{adjective}}**",
     "customPetDisplay_female": "{emote:pets.{{petId}}.emoteFemale} **{{petName}} {{adjective}}**",
     "adjectives_male": [
-      "faché",
+      "fâché",
       "affamé",
       "enragé",
       "furieux",
@@ -1653,7 +1646,7 @@
       "féroce"
     ],
     "adjectives_female": [
-      "fachée",
+      "fâchée",
       "affamée",
       "enragée",
       "furieuse",
@@ -2991,54 +2984,103 @@
       "Vous retrouvez Brann, qui marche en s'appuyant sur un bâton. Cette fois, il termine son histoire. Il relevait à peine d'une blessure grave quand Sorren l'a défié, et il a perdu son titre en quelques coups. Depuis, il veut fabriquer un voile qui cache les faiblesses de celui qui le porte. Il lui manque des matériaux, et quelqu'un pour affronter Sorren à sa place."
     ],
     "levelTooLow_zero": [
-      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il écarte votre arme, et vous vous retrouvez assis dans l'herbe. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez.",
-      "Brann tourne autour de vous en boitant, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez."
+      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il l'écarte, et vous vous retrouvez assis par terre. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez.",
+      "Brann tourne autour de vous, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez.",
+      "Brann sort une vieille pomme de son sac, la lance en l'air et vous demande de la toucher au vol. Vous frappez dans le vide, et la pomme vous retombe sur la tête. Au niveau {{playerLevel}}, il vous manque encore de la pratique : il vous confiera une tâche au **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez.",
+      "Brann vous fait tenir en équilibre sur un pied, les bras tendus devant vous. Il a le temps de refaire son lacet et de boire une gorgée d'eau avant que vous ne perdiez l'équilibre. Au niveau {{playerLevel}}, il trouve cela encourageant, mais il vous attend au **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez.",
+      "Brann vous met au défi de le surprendre. Vous approchez sur la pointe des pieds, un caillou roule sous votre pied, et son bâton s'arrête à un doigt de votre nez. Au niveau {{playerLevel}}, vous faites encore trop de bruit. Il vous donne rendez-vous au **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous consoler, puis voit que vous en avez déjà assez."
     ],
     "levelTooLow_one": [
-      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il écarte votre arme, et vous vous retrouvez assis dans l'herbe. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
-      "Brann tourne autour de vous en boitant, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main."
+      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il l'écarte, et vous vous retrouvez assis par terre. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann tourne autour de vous, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann sort une vieille pomme de son sac, la lance en l'air et vous demande de la toucher au vol. Vous frappez dans le vide, et la pomme vous retombe sur la tête. Au niveau {{playerLevel}}, il vous manque encore de la pratique : il vous confiera une tâche au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann vous fait tenir en équilibre sur un pied, les bras tendus devant vous. Il a le temps de refaire son lacet et de boire une gorgée d'eau avant que vous ne perdiez l'équilibre. Au niveau {{playerLevel}}, il trouve cela encourageant, mais il vous attend au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann vous met au défi de le surprendre. Vous approchez sur la pointe des pieds, un caillou roule sous votre pied, et son bâton s'arrête à un doigt de votre nez. Au niveau {{playerLevel}}, vous faites encore trop de bruit. Il vous donne rendez-vous au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main."
     ],
     "levelTooLow_other": [
-      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il écarte votre arme, et vous vous retrouvez assis dans l'herbe. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
-      "Brann tourne autour de vous en boitant, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main."
+      "Brann vous demande de lui montrer votre garde. D'un coup de bâton, il l'écarte, et vous vous retrouvez assis par terre. Au niveau {{playerLevel}}, vous ne tiendriez pas longtemps dans l'arène. Il vous aide à vous relever, mais il ne vous confiera rien avant le **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann tourne autour de vous, redresse votre coude et corrige la position de vos pieds. Il recule pour juger du résultat et fait la moue. Au niveau {{playerLevel}}, vous avez encore beaucoup à apprendre, et il vous attend au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann sort une vieille pomme de son sac, la lance en l'air et vous demande de la toucher au vol. Vous frappez dans le vide, et la pomme vous retombe sur la tête. Au niveau {{playerLevel}}, il vous manque encore de la pratique : il vous confiera une tâche au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann vous fait tenir en équilibre sur un pied, les bras tendus devant vous. Il a le temps de refaire son lacet et de boire une gorgée d'eau avant que vous ne perdiez l'équilibre. Au niveau {{playerLevel}}, il trouve cela encourageant, mais il vous attend au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main.",
+      "Brann vous met au défi de le surprendre. Vous approchez sur la pointe des pieds, un caillou roule sous votre pied, et son bâton s'arrête à un doigt de votre nez. Au niveau {{playerLevel}}, vous faites encore trop de bruit. Il vous donne rendez-vous au **niveau {{requiredLevel}}**. Pour vous consoler, il vous glisse **{{count}}** {emote:unitValues.token} dans la main."
     ],
     "steps": {
-      "arenaFights": "Brann s'arrête au milieu du chemin et vous serre la main : il fabriquera le voile pour vous. Mais il ne le donnera qu'à quelqu'un qui fréquente l'arène. Il vous demande de lancer des **combats classés** avec {command:fight}. Peu lui importe que vous les gagniez, mais seuls les prochains comptent.",
-      "weakenedFights": "Brann a suivi vos combats et hoche la tête. Il tape du poing sur sa jambe raide : avant de porter le voile, vous devez savoir ce que c'est que de se battre diminué. Il vous demande de lancer des combats classés **pendant une affection**, blessé, malade ou fatigué.",
-      "veilWeave": "Brann écoute le récit de vos combats et se frotte la jambe : il a connu la même chose. Il sort de son sac un petit cadre de bois. Il pourra tisser le voile dès que vous lui apporterez ce qu'il faut.",
-      "islandBosses": "Assis dans l'herbe, Brann tisse le voile sous vos yeux. Avant d'aller plus loin, il veut savoir si vous tenez face à plus fort que vous. Il vous demande de vaincre des **boss des îles**, tous différents.",
-      "crystals": "Brann vous fait raconter chacun de vos combats sur les îles et sourit pour la première fois. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres et des larmes d'élémentaire pour tromper le regard d'un adversaire.",
-      "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend. Il garde le voile, mais il ne sait pas monter ces pierres. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}.",
-      "duel": "Vous retrouvez Brann au bord de la route : le voile est enfin prêt, avec ses cristaux. À côté de lui, un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren accepte le duel, à une condition : vous commencerez le combat avec une plaie ouverte, comme Brann le jour où il a perdu son titre."
+      "arenaFights": "Brann s'arrête au milieu du chemin et vous serre la main : il fabriquera le voile pour vous. En échange, vous affronterez Sorren à sa place. Mais Sorren ne laisse aucun répit, et il vous faut d'abord l'habitude de l'arène. Brann vous demande de lancer des **combats classés** avec {command:fight}. Victoire ou défaite, peu lui importe : il compte tous ceux que vous lancerez à partir de maintenant.",
+      "weakenedFights": "Brann a suivi vos combats et hoche la tête. Il tape du poing sur sa jambe raide : il a perdu contre Sorren parce qu'il ne s'était jamais battu blessé. Il ne veut pas que cela vous arrive. Il vous demande de lancer des combats classés **pendant une affection**, blessé, malade ou fatigué.",
+      "veilWeave": "Brann écoute le récit de vos combats et grimace aux passages qu'il connaît trop bien. Il sort de son sac un petit cadre de bois et vous explique son idée. La soie rendra le voile léger, le lin l'empêchera de se déchirer, et la poussière d'argent attirera l'œil loin de vos blessures. Il le tissera dès que vous lui apporterez le tout.",
+      "islandBosses": "Assis au bord du chemin, Brann tisse le voile sous vos yeux. Un voile cache une faiblesse, mais il ne rend pas plus fort, et Sorren frappe plus dur que vos adversaires de l'arène. Pour vous y préparer, Brann vous demande de vaincre des **boss des îles**, tous différents : chacun vous obligera à combattre autrement.",
+      "crystals": "Brann vous fait raconter chacun de vos combats sur les îles, et son sourire s'élargit à chaque boss. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres pour troubler le regard d'un adversaire, et des larmes d'élémentaire pour qu'elles ne perdent jamais leur éclat.",
+      "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend. Il ne sait pas les monter, et une pierre mal fixée tomberait au premier coup. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}. En attendant, Brann garde le voile.",
+      "duel": "Brann attache la chaîne de cristaux, et le voile est enfin prêt. Un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren soutient qu'une blessure n'a jamais empêché un bon combattant de gagner. Pour le prouver, il pose une condition : avant de commencer, il vous entaillera le bras. Brann serre les dents, mais il vous laisse décider."
     },
     "reminder": [
-      "Brann surgit de derrière une haie, l'épée à moitié tirée. Il vous reconnaît et la rengaine aussitôt, un peu gêné. Il marche un moment à vos côtés en boitant et vous demande où vous en êtes.",
-      "Vous trouvez Brann assis sur un tronc couché, en train de se masser la jambe. Il vous fait une place à côté de lui et écoute le récit de votre route. Vous n'avez pas encore fini, mais il ne vous presse pas : il attend ce voile depuis des années.",
-      "Quelqu'un boite devant vous sur le chemin. Vous le rattrapez sans mal : c'est Brann, qui sursaute, puis rit de lui-même. Avant de vous laisser repartir, il vous rappelle ce qu'il attend de vous."
+      "Brann surgit dans votre dos, l'épée à moitié tirée. Il vous reconnaît et la rengaine aussitôt, un peu gêné. Il marche un moment à vos côtés et vous demande où vous en êtes.",
+      "Vous trouvez Brann assis sur son sac, en train de tailler un sifflet. Il vous fait une place à côté de lui et écoute le récit de votre route. Vous n'avez pas encore fini, mais il ne vous presse pas : il attend ce voile depuis des années.",
+      "Quelqu'un marche devant vous sur le chemin. Vous le rattrapez sans mal : c'est Brann, qui sursaute, puis rit de lui-même. Avant de vous laisser repartir, il vous rappelle ce qu'il attend de vous.",
+      "Brann a étalé ses outils sur sa cape : une aiguille, une petite lime et une bobine de fil presque vide. Il vous fait signe d'approcher et veut tout savoir de vos progrès. Un caillou roule derrière lui, et tout disparaît aussitôt dans son sac.",
+      "Brann montre à deux jeunes voyageurs comment tenir une épée. L'un d'eux lui touche le dos par surprise, et il fait un bond qui les fait rire aux éclats. Il les laisse s'entraîner, puis prend de vos nouvelles.",
+      "Brann s'est arrêté pour manger, dos à un gros rocher et face au chemin. Il vous fait une place et pousse vers vous la moitié de son fromage. Vous parlez en mangeant de ce qu'il vous reste à faire.",
+      "Brann avance à reculons sur le chemin, pour surveiller ce qui vient derrière lui. Il vous rentre dedans, porte la main à son épée, puis vous reconnaît et s'excuse. Vous faites quelques pas ensemble, et il vous demande où vous en êtes.",
+      "Brann a tendu une ficelle et des clochettes autour de son campement. Vous vous prenez les pieds dedans, et tout se met à tinter. Très satisfait de son piège, il vous aide à vous relever, puis vous rappelle ce qu'il attend de vous."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "reminderReasons": {
+      "arenaFights": "*Sorren ne laisse aucun répit : il vous faut l'habitude de l'arène.*",
+      "weakenedFights": "*Brann a perdu son titre parce qu'il ne s'était jamais battu blessé.*",
+      "veilWeave": "*Le voile doit être léger, solide, et attirer l'œil loin de vos blessures.*",
+      "islandBosses": "*Sorren frappe plus dur que vos adversaires de l'arène : il faut vous y préparer.*",
+      "crystals": "*Sans ces cristaux, le voile ne cache rien.*",
+      "royalSetting": "*Mal fixés, les cristaux tomberaient au premier coup.*"
+    },
     "duelFear": [
-      "Sur un pont de pierre, Brann vous fait signe d'approcher : Sorren, le rival qui lui a pris son titre, vous attend de l'autre côté pour un duel. Un oiseau s'envole, et vous plongez à plat ventre derrière le parapet. Brann vous aide à vous relever et époussette votre manteau. Il traverse ensuite le pont pour demander à Sorren de revenir un autre jour, quand vos mains ne trembleront plus.",
-      "Vous trouvez Brann assis près d'un feu, une marmite sur les braises. Il vous tend un bol de soupe, mais vous tremblez si fort que vous en renversez la moitié. Il ne se moque pas : lui aussi sursaute encore au moindre bruit. Il voulait vous proposer un duel contre Sorren, le rival qui lui a pris son titre, mais il attendra que la peur vous quitte.",
-      "Une branche craque dans votre dos, et vous grimpez au premier arbre venu. En bas, Brann lève la tête vers vous, une brindille cassée sous sa botte : il venait vous chercher pour affronter Sorren, le rival qui lui a pris son titre. Il s'assoit au pied du tronc en soupirant. Personne n'a jamais battu Sorren perché sur une branche, alors il attendra que votre peur soit passée."
+      "Brann vous fait signe d'approcher : Sorren, le rival qui lui a pris son titre, vous attend un peu plus loin pour un duel. Un oiseau s'envole, et vous plongez à plat ventre au milieu du chemin. Brann vous aide à vous relever et époussette votre manteau. Il va ensuite demander à Sorren de revenir un autre jour, quand vos mains ne trembleront plus.",
+      "Vous trouvez Brann assis près d'un feu, une marmite sur les braises. Il vous tend un bol de soupe, mais vous tremblez si fort que vous en renversez la moitié. Il ne se moque pas : lui aussi sursaute encore au moindre bruit. Il voulait vous proposer un duel contre Sorren, qui l'a battu autrefois, mais il attendra que la peur vous quitte.",
+      "Des pas approchent dans votre dos, et vous plongez la tête dans votre sac. C'est Brann, qui vous tapote l'épaule : il venait vous chercher pour affronter Sorren, son vieux rival. Il s'assoit à côté de vous en soupirant. Personne n'a jamais battu Sorren la tête dans un sac, alors il attendra que votre peur soit passée."
     ],
     "duelExhausted": [
-      "Brann vous lance un bâton et vous propose d'échanger quelques coups avant d'affronter Sorren, le rival qui lui a pris son titre. Au troisième, le vôtre vous échappe des mains et finit dans le fossé. Il va le ramasser en boitant et secoue la tête. Il n'ira chercher son rival que lorsque vous aurez retrouvé au moins **{{energyPercent}} %** de votre énergie.",
-      "Brann vous rejoint au bord du chemin et commence à vous parler d'un duel contre Sorren, le rival qui lui a pris son titre. Vous fermez les yeux un instant pour mieux l'écouter. Quand vous les rouvrez, il a posé sa couverture sur vos épaules et range ses affaires sans faire de bruit. Le duel attendra que vous ayez au moins **{{energyPercent}} %** de votre énergie.",
-      "Brann vous conduit jusqu'à Sorren, le rival qui lui a pris son titre, pour un duel. Malgré sa jambe raide, il vous distance dès la première côte et doit revenir sur ses pas. Il vous trouve adossé à un rocher, à bout de souffle, et vous fait faire demi-tour. Vous reprendrez cette route avec au moins **{{energyPercent}} %** de votre énergie."
+      "Brann vous lance un bâton et vous propose d'échanger quelques coups avant d'affronter Sorren, le rival qui lui a pris son titre. Au troisième, le vôtre vous échappe des mains et atterrit dix pas plus loin. Il va le ramasser et secoue la tête. Il n'ira chercher son rival que lorsque vous aurez retrouvé au moins **{{energyPercent}} %** de votre énergie.",
+      "Brann vous rejoint au bord du chemin et commence à vous parler d'un duel contre Sorren, qui l'a battu autrefois. Vous fermez les yeux un instant pour mieux l'écouter. Quand vous les rouvrez, il a posé sa couverture sur vos épaules et range ses affaires sans faire de bruit. Le duel attendra que vous ayez au moins **{{energyPercent}} %** de votre énergie.",
+      "Brann vous conduit jusqu'à Sorren, son vieux rival, pour un duel. Il vous distance très vite et doit revenir sur ses pas. Il vous trouve adossé à un rocher, à bout de souffle, et vous fait faire demi-tour. Vous reprendrez cette route avec au moins **{{energyPercent}} %** de votre énergie."
     ],
     "duel": {
+      "rematch": [
+        "Brann vous attend au bord du chemin, le voile plié sous le bras. À côté de lui, Sorren aiguise son épée sans lever les yeux. Comme une blessure n'empêche pas, selon lui, un bon combattant de gagner, il vous entaillera le bras avant de commencer. Brann, lui, ne le quitte pas des yeux.",
+        "Assis sur son manteau plié, Sorren finit une pomme. En vous voyant, il jette le trognon et tire son épée : il vous entaillera le bras, puis le duel pourra commencer. Selon lui, seuls les mauvais combattants se plaignent d'une blessure. Brann, qui tient le voile, vous fait un signe de tête.",
+        "Brann et Sorren sont assis chacun d'un côté du chemin et font semblant de ne pas se voir. En vous apercevant, Sorren se lève et tire son épée : le duel commencera quand il vous aura entaillé le bras. Selon lui, une entaille n'a jamais fait perdre personne. Brann montre le voile : il est à vous si vous battez son rival."
+      ],
+      "wounded": {
+        "introduction": "Brann attache la chaîne de cristaux, et le voile est enfin prêt. Un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren soutient qu'une blessure n'a jamais empêché un bon combattant de gagner. Il comptait vous entailler le bras pour le prouver, mais votre blessure lui suffit. Brann voudrait vous soigner d'abord, mais il vous laisse décider.",
+        "rematch": [
+          "Brann vous attend au bord du chemin, le voile plié sous le bras. À côté de lui, Sorren examine votre blessure d'un air satisfait. Il n'aura même pas besoin de vous entailler le bras : le duel peut commencer tout de suite. Brann, lui, ne le quitte pas des yeux.",
+          "Assis sur son manteau plié, Sorren finit une pomme. Il montre votre blessure avec le trognon : elle lui évite du travail, et le duel peut commencer. Selon lui, seuls les mauvais combattants s'en plaignent. Brann, qui tient le voile, lève les yeux au ciel."
+        ]
+      },
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, niveau **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Il vous reste **{{energy, number}} / {{energyMax, number}}** d'énergie.\n\nVoulez-vous l'affronter maintenant ?",
-      "refused": "Vous secouez la tête : ce ne sera pas pour cette fois. Sorren ramasse son manteau et s'en va en sifflotant. Brann vous accompagne jusqu'au prochain virage sans vous faire de reproche. Il le fera revenir quand vous serez prêt.",
-      "won": "Sorren lâche son arme et recule. Il regarde Brann, puis s'en va sans un mot. Brann vous confie le voile : lui n'a plus besoin de se retourner à chaque bruit.\n\nVous recevez le $t(models:talisman.veil) ! Quand un joueur vous attaque, l'affection que vous rapportez de l'aventure ne compte plus. Le talisman ne vous protège pas des altérations reçues pendant le combat.",
-      "lost": "Vous posez un genou à terre, et Sorren range déjà son arme. Il s'éloigne sans se retourner. Brann s'assoit à côté de vous, la jambe tendue : il connaît bien cette défaite. Il replie le voile, vous aide à vous relever et vous promet une revanche quand vous aurez repris des forces."
+      "refused": [
+        "Vous secouez la tête : ce ne sera pas pour cette fois. Sorren ramasse son manteau et s'en va en sifflotant. Brann vous accompagne jusqu'au prochain virage sans vous faire de reproche. Il le fera revenir quand vous serez prêt.",
+        "Vous demandez un peu de temps. Sorren hausse les épaules, rengaine son épée et reprend la route. Brann range le voile dans son sac : il préfère vous voir attendre que perdre. Il fera revenir son rival un autre jour.",
+        "Vous regardez l'épée de Sorren, puis Brann, et vous reculez d'un pas. Sorren ricane et s'en va. Brann vous donne raison : il aurait mieux fait de refuser, lui aussi, le jour où il a perdu son titre. Son offre tient toujours."
+      ],
+      "won": [
+        "L'épée de Sorren lui échappe et tombe à ses pieds. Il regarde votre plaie, cherche une excuse et n'en trouve pas : c'est lui qui disait qu'une blessure n'empêche pas de gagner. Il s'en va sans un mot. Brann éclate de rire, puis vous attache le voile sur les épaules. Lui n'a plus besoin de se retourner à chaque bruit.\n\nVous recevez le $t(models:talisman.veil) ! Quand un joueur vous attaque, votre affection n'a plus d'effet sur le combat. Les altérations que vous subissez pendant le combat, elles, comptent toujours."
+      ],
+      "lost": [
+        "Vous posez un genou à terre, et Sorren range déjà son arme. Il s'éloigne sans se retourner. Brann s'assoit à côté de vous sans rien dire : il connaît bien cette défaite. Il replie le voile, vous aide à vous relever et vous promet une revanche quand vous aurez repris des forces.",
+        "Un dernier coup vous envoie rouler par terre, et Sorren s'arrête là. Il essuie son épée et reprend la route. Brann vous aide à vous asseoir, puis soigne votre plaie. Il sait ce que vous ressentez, et il vous promet une revanche dès que vous irez mieux.",
+        "Vous vous retrouvez sur le dos, à regarder le ciel. Sorren s'en va en bâillant. Brann s'allonge à côté de vous, et vous reparlez du combat. Selon lui, vous avez tenu plus longtemps que lui à l'époque. La prochaine fois sera peut-être la bonne : il vous promet une revanche."
+      ]
     },
     "advice": [
       "Brann partage son repas avec vous et regarde le voile que vous portez. Il vous rappelle qu'un bon lit soigne la plupart des affections, même les blessures les plus graves.",
       "Vous croisez Brann, qui fait sécher des herbes sur son sac. La tisane médicinale soigne les malades, et le baume cicatrisant les blessés : il vous conseille d'en garder toujours un peu sur vous.",
       "Brann vous rejoint et marche un moment avec vous. Le voile cache votre affection quand on vous attaque, mais pas quand vous attaquez : il vous déconseille de lancer un combat avant d'être soigné.",
-      "Brann vous propose un bol de soupe. Rien de mieux qu'un plat chaud contre la faim et le froid, assure-t-il avant de vous resservir.",
-      "Vous trouvez Brann assis sur une pierre, le regard sur la route et non plus derrière lui. Dans chaque ville, un médecin soigne tout d'un coup, mais il fait payer cher : Brann n'y va que lorsqu'il n'a pas le choix."
+      "Brann vous propose un bol de soupe. Selon lui, il n'y a rien de mieux qu'un plat chaud contre la faim et le froid, et il vous ressert avant que vous n'ayez fini.",
+      "Vous trouvez Brann assis sur une pierre, le regard sur la route et non plus derrière lui. Dans chaque ville, un médecin soigne tout d'un coup, mais il fait payer cher : Brann n'y va que lorsqu'il n'a pas le choix.",
+      "Brann dort à poings fermés, la tête sur son sac et son épée posée bien trop loin de lui. Vous trébuchez sur ses bottes. Il se retourne, marmonne quelque chose et se remet à ronfler.",
+      "Brann donne une leçon d'épée au bord du chemin. Son élève veut savoir comment on bat Sorren. Brann vous montre du doigt : c'est à vous de raconter. L'élève écoute, la bouche ouverte, et en oublie de tenir sa garde.",
+      "Brann vous lit une lettre de Sorren, qui réclame une revanche et affirme qu'il avait le soleil dans les yeux. Brann la replie avec soin et la range dans son sac. Il en reçoit souvent, et il les garde toutes pour les soirs de mauvaise humeur.",
+      "Brann s'est mis au tricot. Il vous montre fièrement une écharpe qui a plus de trous que de laine et propose de vous l'offrir. En voyant votre tête, il la reprend : elle ira très bien à Sorren.",
+      "Brann discute avec un colporteur, le dos tourné à la route. Une pile de marmites s'écroule derrière lui dans un vacarme terrible. Vous faites un bond, pas lui. Il vous tapote l'épaule en riant : cela passe avec le temps."
     ]
   },
   "karmaTrend": {

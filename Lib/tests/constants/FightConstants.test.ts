@@ -94,6 +94,22 @@ describe("FightConstants fight_actions models.json validation", () => {
 		}
 	});
 
+	describe("Attack sentences", () => {
+		for (const locale of fs.readdirSync(LANG_DIR).filter(entry => fs.statSync(path.join(LANG_DIR, entry)).isDirectory())) {
+			it(`${locale} should have an article for each attack name`, () => {
+				const localizedActions = JSON.parse(fs.readFileSync(path.join(LANG_DIR, locale, "models.json"), "utf-8")).fight_actions;
+				const attacksWithoutArticle = Object.keys(localizedActions).filter(id => localizedActions[id].name_one && !localizedActions[id].article);
+				expect(attacksWithoutArticle).toEqual([]);
+			});
+
+			it(`${locale} should never hardcode the article of the attack`, () => {
+				const {attacksResults} = JSON.parse(fs.readFileSync(path.join(LANG_DIR, locale, "commands.json"), "utf-8")).fight.actions;
+				const sentencesWithoutArticle = (Object.values(attacksResults).flat() as string[]).filter(sentence => !sentence.includes("{{article}}"));
+				expect(sentencesWithoutArticle).toEqual([]);
+			});
+		}
+	});
+
 	describe("ALTERATION actions", () => {
 		const ids = Object.values(FightConstants.FIGHT_ACTIONS.ALTERATION);
 		const noNameExceptions = new Set([

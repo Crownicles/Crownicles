@@ -13,6 +13,7 @@ import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/Re
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../Lib/src/Language";
 import { ReactionCollectorAnyShopSmallEventData } from "../../../Lib/src/packets/interaction/ReactionCollectorAnyShopSmallEvent";
+import { getRandomSmallEventText } from "../utils/SmallEventUtils";
 
 /**
  * How the merchant justifies the price they changed for what they heard of the player, if they did
@@ -35,7 +36,7 @@ export async function smallShopCollector(context: PacketContext, packet: Reactio
 
 	const embed = new CrowniclesSmallEventEmbed(
 		"shop",
-		StringUtils.getRandomTranslation("smallEvents:shop.intro", lng, {
+		getRandomSmallEventText("smallEvents:shop.intro", lng, packet.sceneries, {
 			context: gender.short,
 			name
 		})

@@ -36,6 +36,8 @@ import { CookingRecipeDataController } from "../../../src/data/CookingRecipeData
 import { MaterialDataController } from "../../../src/data/Material";
 import { MaterialRarity } from "../../../../Lib/src/types/MaterialRarity";
 import { PetFood } from "../../../../Lib/src/types/PetFood";
+import type { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
+import { MissionsCompletedPacket } from "../../../../Lib/src/packets/events/MissionsCompletedPacket";
 
 /**
  * Minimal recipe factory for testing
@@ -1138,23 +1140,29 @@ describe("CookingService - pet food", () => {
 		});
 	});
 
-	it("should feed the pet the love points of the food and reset its hunger", async () => {
+	it("should feed the pet the love points of the food and reset its hunger, announcing the missions it completes", async () => {
 		const cook = makeCook(0);
+		const completion = new MissionsCompletedPacket();
 		const petEntity = {
 			hungrySince: null,
-			changeLovePoints: vi.fn().mockResolvedValue(undefined),
+			changeLovePoints: vi.fn(({ response }: { response: CrowniclesPacket[] }) => {
+				response.push(completion);
+				return Promise.resolve();
+			}),
 			save: vi.fn().mockResolvedValue(undefined)
 		} as unknown as PetEntity; // Only the feeding fields are used
 		const before = Date.now();
+		const response: CrowniclesPacket[] = [];
 
-		await CookingService.feedPetFromSurplus(cook, petEntity, PetConstants.PET_FOOD.CARNIVOROUS_FOOD);
+		await CookingService.feedPetFromSurplus(cook, petEntity, PetConstants.PET_FOOD.CARNIVOROUS_FOOD, response);
 
 		expect(petEntity.changeLovePoints).toHaveBeenCalledWith({
-			response: [],
+			response,
 			player: cook,
 			amount: PetConstants.PET_FOOD_LOVE_POINTS_AMOUNT[carnivorousIndex],
 			reason: NumberChangeReason.PET_FEED
 		});
+		expect(response).toEqual([completion]);
 		expect(petEntity.hungrySince?.getTime()).toBeGreaterThanOrEqual(before);
 		expect(petEntity.save).toHaveBeenCalledOnce();
 	});

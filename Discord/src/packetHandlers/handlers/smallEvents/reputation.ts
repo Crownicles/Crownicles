@@ -2,8 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import { SmallEventReputationPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventReputationPacket";
 
 export default class ReputationSmallEventHandler {
@@ -18,8 +19,8 @@ export default class ReputationSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"reputation",
-					getRandomSmallEventIntro(lng)
-					+ StringUtils.getRandomTranslation(`smallEvents:reputation.${packet.tier}`, lng),
+					getRandomSmallEventIntro(lng, packet.sceneries)
+					+ getRandomSmallEventText(`smallEvents:reputation.${packet.tier}`, lng, packet.sceneries),
 					interaction.user,
 					lng
 				)

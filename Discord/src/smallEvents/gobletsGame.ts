@@ -42,7 +42,7 @@ export async function gobletsGameCollector(context: PacketContext, packet: React
 		reactions: getGobletsGameReactions(lng, packet.data.data.choicesMasked),
 		embed: new CrowniclesSmallEventEmbed(
 			"gobletsGame",
-			`${getRandomSmallEventIntro(lng)}${i18n.t("smallEvents:gobletsGame.intro", { lng })}`,
+			`${getRandomSmallEventIntro(lng, packet.sceneries)}${i18n.t("smallEvents:gobletsGame.intro", { lng })}`,
 			interaction.user,
 			lng
 		),

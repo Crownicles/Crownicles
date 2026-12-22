@@ -5,7 +5,6 @@ import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEven
 import {
 	baseMoney, withMoneyBlessing
 } from "../../../utils/MoneyDisplayUtils";
-import { StringUtils } from "../../../utils/StringUtils";
 import i18n from "../../../translations/i18n";
 import { SexTypeShort } from "../../../../../Lib/src/constants/StringConstants";
 import { PetUtils } from "../../../utils/PetUtils";
@@ -13,6 +12,7 @@ import { Language } from "../../../../../Lib/src/Language";
 import {
 	SmallEventExpeditionAdvicePacket, ExpeditionAdviceInteractionType
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventExpeditionAdvicePacket";
+import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
 
 type StoryBuilder = (packet: SmallEventExpeditionAdvicePacket, lng: Language) => string;
 
@@ -23,11 +23,11 @@ function getPetDisplay(packet: SmallEventExpeditionAdvicePacket, lng: Language):
 }
 
 function buildPetConditionStory(translationKey: string): StoryBuilder {
-	return (packet, lng) => StringUtils.getRandomTranslation(translationKey, lng, { pet: getPetDisplay(packet, lng) });
+	return (packet, lng) => getRandomSmallEventText(translationKey, lng, packet.sceneries, { pet: getPetDisplay(packet, lng) });
 }
 
 function buildSimpleStory(translationKey: string): StoryBuilder {
-	return (_packet, lng) => StringUtils.getRandomTranslation(translationKey, lng);
+	return (packet, lng) => getRandomSmallEventText(translationKey, lng, packet.sceneries);
 }
 
 function buildTalismanIntroStory(packet: SmallEventExpeditionAdvicePacket, lng: Language): string {
@@ -36,7 +36,7 @@ function buildTalismanIntroStory(packet: SmallEventExpeditionAdvicePacket, lng: 
 }
 
 function buildLevelTooLowStory(packet: SmallEventExpeditionAdvicePacket, lng: Language): string {
-	return StringUtils.getRandomTranslation("smallEvents:expeditionAdvice.conditions.levelTooLow", lng, {
+	return getRandomSmallEventText("smallEvents:expeditionAdvice.conditions.levelTooLow", lng, packet.sceneries, {
 		requiredLevel: packet.requiredLevel,
 		playerLevel: packet.playerLevel,
 		count: packet.consolationTokensAmount
@@ -44,7 +44,7 @@ function buildLevelTooLowStory(packet: SmallEventExpeditionAdvicePacket, lng: La
 }
 
 function buildTalismanReceivedStory(packet: SmallEventExpeditionAdvicePacket, lng: Language): string {
-	return StringUtils.getRandomTranslation("smallEvents:expeditionAdvice.talismanReceived", lng, {
+	return getRandomSmallEventText("smallEvents:expeditionAdvice.talismanReceived", lng, packet.sceneries, {
 		pet: getPetDisplay(packet, lng)
 	});
 }
@@ -63,8 +63,7 @@ function getExpeditionBonusKey(packet: SmallEventExpeditionAdvicePacket): string
 }
 
 function buildExpeditionBonusStory(packet: SmallEventExpeditionAdvicePacket, lng: Language): string {
-	return i18n.t(getExpeditionBonusKey(packet), {
-		lng,
+	return getRandomSmallEventText(getExpeditionBonusKey(packet), lng, packet.sceneries, {
 		pet: getPetDisplay(packet, lng),
 		bonusPoints: packet.bonusPoints,
 		bonusMoney: baseMoney(packet.bonusMoney, packet.moneyBlessingBonus)

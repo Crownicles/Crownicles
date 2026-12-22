@@ -215,6 +215,7 @@ export class CrowniclesHistoryCachedMessage extends CrowniclesCachedMessage<Comm
 			`commands:fight.actions.attacksResults.${packet.status}`,
 			lng,
 			{
+				article: i18n.t(`models:fight_actions.${packet.fightActionId}.article`, { lng }),
 				attack: i18n.t(`models:fight_actions.${packet.fightActionId}.name`, {
 					lng,
 					count: 1

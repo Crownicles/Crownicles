@@ -1,6 +1,7 @@
 import {
 	CrowniclesPacket, PacketDirection, PacketLike, sendablePacket
 } from "../CrowniclesPacket";
+import type { Scenery } from "../../types/Biome";
 
 @sendablePacket(PacketDirection.FRONT_TO_BACK)
 export class ReactionCollectorReactPacket extends CrowniclesPacket {
@@ -67,6 +68,11 @@ export class ReactionCollectorCreationPacket<
 	endTime!: number;
 
 	mainPacket?: boolean = true;
+
+	/**
+	 * Sceneries around the player when the collector belongs to a small event, see `SmallEventPacket`
+	 */
+	sceneries?: readonly Scenery[];
 }
 
 export abstract class ReactionCollector {

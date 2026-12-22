@@ -24,14 +24,14 @@
   },
   "missions": {
     "expired": {
-      "title_one": "{{pseudo}}Ein Auftrag ist abgelaufen",
-      "title_other": "{{pseudo}}Missionen sind abgelaufen",
+      "title_one": "{{pseudo}}, Ein Auftrag ist abgelaufen",
+      "title_other": "{{pseudo}}, Missionen sind abgelaufen",
       "description_one": "{emote:missions.expired} **Der folgende Auftrag ist abgelaufen:**\n{{missionsExpired}}",
       "description_other": "{emote:missions.expired} **Die folgenden Missionen sind abgelaufen:**\n{{missionsExpired}}"
     },
     "completed": {
-      "title_one": "{{pseudo}}Eine Mission wurde abgeschlossen.",
-      "title_other": "{{pseudo}}In den letzten Jahren wurden einige Missionen ergänzt.",
+      "title_one": "{{pseudo}}, Eine Mission wurde abgeschlossen.",
+      "title_other": "{{pseudo}}, In den letzten Jahren wurden einige Missionen ergänzt.",
       "subcategories": {
         "campaign_one": "{emote:missions.campaign} **Kampagnenauftrag**",
         "campaign_other": "{emote:missions.campaign} **Kampagnenmissionen**",
