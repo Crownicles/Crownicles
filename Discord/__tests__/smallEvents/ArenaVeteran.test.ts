@@ -141,7 +141,7 @@ describe("Brann, the arena veteran", () => {
 });
 
 describe("duel against the rival of Brann", () => {
-	async function offerDuel(rivalIntroduced: boolean, lng: Language = LANGUAGE.FRENCH): Promise<RenderedMessage> {
+	async function offerDuel(rivalIntroduced: boolean, lng: Language = LANGUAGE.FRENCH, alreadyWounded = false): Promise<RenderedMessage> {
 		const {
 			interaction, context
 		} = fakeCommand("Traveller", lng);
@@ -154,7 +154,7 @@ describe("duel against the rival of Brann", () => {
 					alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
 				},
 				backgroundEffects: []
-			}, rivalIntroduced
+			}, rivalIntroduced, alreadyWounded
 		})));
 		return singleMessage(interaction);
 	}
@@ -181,6 +181,17 @@ describe("duel against the rival of Brann", () => {
 		}
 		expect(rematches.size).toBeGreaterThan(1);
 		expect(rematches).not.toContain(introduction);
+	});
+
+	it.each(LANGUAGE.LANGUAGES)("does not wound a player who already is in %s", async lng => {
+		for (const rivalIntroduced of [false, true]) {
+			for (const draw of DRAWS) {
+				vi.spyOn(Math, "random").mockReturnValue(draw);
+				const wounded = await offerDuel(rivalIntroduced, lng, true);
+				expectFullyTranslated(wounded);
+				expect(renderedText(wounded)).not.toBe(renderedText(await offerDuel(rivalIntroduced, lng)));
+			}
+		}
 	});
 
 	async function endDuel(outcome: ArenaVeteranDuelOutcome, clicked: boolean): Promise<{

@@ -2952,18 +2952,25 @@
         "Sentado no seu casaco dobrado, Sorren acaba uma maçã. Ao vê-lo, deita fora o caroço e desembainha a espada: far-lhe-á um corte no braço, e depois o duelo poderá começar. Segundo ele, só os maus combatentes se queixam de uma ferida. Brann, que segura o véu, faz-lhe um sinal com a cabeça.",
         "Brann e Sorren estão sentados cada um do seu lado do caminho e fingem não se ver. Ao avistá-lo, Sorren levanta-se e desembainha a espada: o duelo começará quando lhe tiver feito um corte no braço. Segundo ele, um corte nunca fez ninguém perder. Brann mostra o véu: é seu se vencer o rival dele."
       ],
+      "wounded": {
+        "introduction": "Brann prende a corrente de cristais, e o véu está finalmente pronto. Um homem observa-o de braços cruzados: é Sorren. Brann dar-lhe-á o véu se o vencer. Sorren defende que uma ferida nunca impediu um bom combatente de ganhar. Contava fazer-lhe um corte no braço para o provar, mas a ferida que já tem basta-lhe. Brann preferia tratá-la primeiro, mas deixa a decisão consigo.",
+        "rematch": [
+          "Brann espera por si à beira do caminho, com o véu dobrado debaixo do braço. Ao lado dele, Sorren examina a sua ferida com um ar satisfeito. Nem sequer precisará de lhe fazer um corte no braço: o duelo pode começar já. Brann não tira os olhos dele.",
+          "Sentado no seu casaco dobrado, Sorren acaba uma maçã. Aponta para a sua ferida com o caroço: ela poupa-lhe trabalho, e o duelo pode começar. Segundo ele, só os maus combatentes se queixam disso. Brann, que segura o véu, revira os olhos."
+        ]
+      },
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, nível **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Resta-lhe **{{energy, number}} / {{energyMax, number}}** de energia.\n\nQuer enfrentá-lo agora?",
       "refused": [
         "Você abana a cabeça: não será desta vez. Sorren apanha o casaco e vai-se embora a assobiar. Brann acompanha-o até à próxima curva sem o censurar. Fará Sorren voltar quando estiver pronto.",
         "Você pede um pouco de tempo. Sorren encolhe os ombros, embainha a espada e segue caminho. Brann guarda o véu no saco: prefere vê-lo esperar a vê-lo perder. Fará o rival voltar noutro dia.",
-        "Você olha para a espada de Sorren, depois para o seu braço, e dá um passo atrás. Sorren ri-se com desdém e vai-se embora. Brann dá-lhe razão: também ele teria feito melhor em recusar, no dia em que perdeu o título. A oferta dele mantém-se."
+        "Você olha para a espada de Sorren, depois para Brann, e dá um passo atrás. Sorren ri-se com desdém e vai-se embora. Brann dá-lhe razão: também ele teria feito melhor em recusar, no dia em que perdeu o título. A oferta dele mantém-se."
       ],
       "won": [
-        "A espada escapa da mão de Sorren e cai-lhe aos pés. Ele olha para o seu braço ensanguentado, procura uma desculpa e não a encontra: era ele quem dizia que uma ferida não impede ninguém de ganhar. Vai-se embora sem uma palavra. Brann desata a rir e depois prende-lhe o véu sobre os ombros. Ele já não precisa de se virar a cada ruído.\n\nRecebe o $t(models:talisman.veil)! Quando um jogador o ataca, a sua afeção já não tem efeito no combate. As alterações sofridas durante o combate continuam a contar."
+        "A espada escapa da mão de Sorren e cai-lhe aos pés. Ele olha para a sua ferida, procura uma desculpa e não a encontra: era ele quem dizia que uma ferida não impede ninguém de ganhar. Vai-se embora sem uma palavra. Brann desata a rir e depois prende-lhe o véu sobre os ombros. Ele já não precisa de se virar a cada ruído.\n\nRecebe o $t(models:talisman.veil)! Quando um jogador o ataca, a sua afeção já não tem efeito no combate. As alterações sofridas durante o combate continuam a contar."
       ],
       "lost": [
         "Você põe um joelho no chão, e Sorren já está a guardar a arma. Afasta-se sem olhar para trás. Brann senta-se ao seu lado sem dizer nada: conhece bem esta derrota. Dobra o véu, ajuda-o a levantar-se e promete-lhe uma desforra quando tiver recuperado as forças.",
-        "A sua arma voa para longe, atrás de si, e Sorren fica por ali. Limpa a espada e segue caminho. Brann vai buscá-la e depois liga-lhe o braço. Sabe como se sente, e promete-lhe uma desforra assim que o seu braço estiver melhor.",
+        "A sua arma voa para longe, atrás de si, e Sorren fica por ali. Limpa a espada e segue caminho. Brann vai buscá-la e depois trata a sua ferida. Sabe como se sente, e promete-lhe uma desforra assim que estiver melhor.",
         "Você acaba de costas no chão, a olhar para o céu. Sorren vai-se embora a bocejar. Brann deita-se ao seu lado, e voltam a falar do combate. Segundo ele, você aguentou mais tempo do que ele na altura. Talvez a próxima vez seja a certa: promete-lhe uma desforra."
       ]
     },

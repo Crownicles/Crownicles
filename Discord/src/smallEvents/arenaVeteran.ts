@@ -1,5 +1,8 @@
 import { PacketContext } from "../../../Lib/src/packets/CrowniclesPacket";
-import { ReactionCollectorArenaVeteranDuelPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorArenaVeteranDuel";
+import {
+	ReactionCollectorArenaVeteranDuelData, ReactionCollectorArenaVeteranDuelPacket
+} from "../../../Lib/src/packets/interaction/ReactionCollectorArenaVeteranDuel";
+import { Language } from "../../../Lib/src/Language";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import { VeilTalismanConstants } from "../../../Lib/src/constants/VeilTalismanConstants";
 import { DiscordCache } from "../bot/DiscordCache";
@@ -12,6 +15,18 @@ import {
 } from "../utils/FightAffectionDisplayUtils";
 import { StringUtils } from "../utils/StringUtils";
 
+/**
+ * The rival is introduced only once, and only sets his condition to a player who is not wounded yet
+ */
+function getDuelStory({
+	rivalIntroduced, alreadyWounded
+}: ReactionCollectorArenaVeteranDuelData, lng: Language): string {
+	if (rivalIntroduced) {
+		return StringUtils.getRandomTranslation(`smallEvents:arenaVeteran.duel.${alreadyWounded ? "wounded.rematch" : "rematch"}`, lng);
+	}
+	return i18n.t(alreadyWounded ? "smallEvents:arenaVeteran.duel.wounded.introduction" : "smallEvents:arenaVeteran.steps.duel", { lng });
+}
+
 export async function arenaVeteranDuelCollector(context: PacketContext, packet: ReactionCollectorArenaVeteranDuelPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 	const interaction = context.discord ? DiscordCache.getInteraction(context.discord.interaction) : null;
 	if (!interaction) {
@@ -19,14 +34,12 @@ export async function arenaVeteranDuelCollector(context: PacketContext, packet: 
 	}
 	const lng = interaction.userLanguage;
 	const {
-		monsterId, monsterLevel, energy, affection, rivalIntroduced
+		monsterId, monsterLevel, energy, affection
 	} = packet.data.data;
 	const embed = new CrowniclesSmallEventEmbed(
 		VeilTalismanConstants.SMALL_EVENT_NAME,
 		StringUtils.joinParagraphs([
-			rivalIntroduced
-				? StringUtils.getRandomTranslation("smallEvents:arenaVeteran.duel.rematch", lng)
-				: i18n.t("smallEvents:arenaVeteran.steps.duel", { lng }),
+			getDuelStory(packet.data.data, lng),
 			i18n.t("smallEvents:arenaVeteran.duel.offer", {
 				lng,
 				monsterId,
