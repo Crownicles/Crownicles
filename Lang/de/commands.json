@@ -1460,7 +1460,7 @@
             "5": "Veredeln"
           },
           "noWood": "{emote:messages.refuse} Sie haben kein Holz, um den Ofen anzuzünden. Sammeln Sie auf Ihren Expeditionen Holz!",
-          "woodConfirm": "{emote:messages.info} Sie haben kein gewöhnliches Holz mehr. Vom **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** wird zum Anzünden des Herdes verwendet. Bestätigen?",
+          "woodConfirm": "{emote:messages.info} Sie haben kein gewöhnliches Holz mehr. Dieses Material wird zum Anzünden des Herdes verwendet: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**. Bestätigen?",
           "confirmButton": "Bestätigen",
           "cancelButton": "Abbrechen",
           "levelInfo": "{emote:unitValues.xp} Stufe **{{level}}** ({{grade}}) - Bereiten Sie Rezepte der Stufe **{{maxLevel}}** oder niedriger zu, um bessere Ergebnisse zu erzielen.",
@@ -1481,7 +1481,7 @@
           "levelUpWithGrade": "Sie sind auf die **Kochstufe {{level}}** aufgestiegen! Neuer Rang : **{{grade}}**",
           "levelUpTitle": "{emote:city.homeUpgrades.cooking} {{pseudo}}, erhöhtes Kochniveau!",
           "masterChefBadgeEarned": "\n{emote:badges.master_chef} Deine Bemühungen am Herd werden endlich gewürdigt: Du hast ein Abzeichen erhalten, **Chefkoch**!",
-          "materialSaved": "{emote:messages.validate} Dank Ihrer Expertise kann ein **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** wurde eingespart!",
+          "materialSaved": "{emote:messages.validate} Dank Ihrer Expertise haben Sie dieses Material eingespart: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
           "bonusOutput": "{emote:city.homeUpgrades.cooking} **Supererfolg!** Ihre Meisterschaft hat es Ihnen ermöglicht, die verdienten XP zu verdoppeln und das Ergebnis dieser Zubereitung zu verbessern!",
           "petFoodStored_one": "{emote:messages.validate} ** „{{count}} {{food}}“ ** wurde dem Lager deiner Gilde hinzugefügt.",
           "petFoodStored_other": "{emote:messages.validate} **{{count}} {{food}}** wurden dem Lager Ihrer Gilde hinzugefügt.",
@@ -1490,7 +1490,7 @@
           "petFedFromSurplus": "{emote:messages.validate} Ihr Vertrauter hat eine Ration **{{food}}** direkt vom Herd gegessen!",
           "surplusRecycled": "{emote:messages.info} Überschüssiges Essen wurde zu **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**.",
           "materialCrafted": "{emote:messages.validate} Sie haben **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** !",
-          "woodConsumed": "{emote:materials.{{woodId}}} $t(models:materials.{{woodId}}) verbraucht",
+          "woodConsumed": "Verbrauchtes Holz: {emote:materials.{{woodId}}} $t(models:materials.{{woodId}})",
           "woodSaved": "{emote:messages.validate} Ihre Expertise hat Ihnen geholfen, Holz zu sparen! ({emote:materials.{{woodId}}} $t(models:materials.{{woodId}}))",
           "pinnedRecipeTitle": "{emote:messages.pin} **Angepinntes Rezept** - {emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Niv. {{level}})",
           "pinnedReady": "\n{emote:messages.validate} Sie haben alle Zutaten für dieses Rezept!",
@@ -2812,7 +2812,7 @@
     },
     "petReactions": {
       "loveGain": [
-        "{{pet}} jubelt vor Freude über den Sieg! Er hüpft stolz um {{player}}.",
+        "{{pet}} jubelt vor Freude über den Sieg und hüpft stolz um {{player}} herum!",
         "{{pet}} strahlt vor Stolz und hüpft freudig um {{player}} herum!",
         "{{pet}} jubelt und zeigt seine Freude, indem er um {{player}}herumschwirrt.",
         "{{pet}} bricht vor Glück in Tränen aus und pariert stolz vor {{player}} !",
@@ -2834,9 +2834,9 @@
         "{{pet}} strahlt vor Glück und dreht sich stolz um {{player}} !"
       ],
       "trained": [
-        "{{pet}} bleibt ruhig und zufrieden, was ein Beweis für seine hervorragende Ausbildung ist.",
+        "{{pet}} bleibt ruhig und zufrieden, ein Beweis für eine hervorragende Ausbildung.",
         "{{pet}} zeigt eine ruhige Selbstsicherheit, die von seiner perfekten Disziplin zeugt.",
-        "{{pet}} steht stolz da, wie der gut dressierte Gefährte, der er ist.",
+        "{{pet}} steht stolz da, wie ein gut dressierter Gefährte.",
         "{{pet}} behält seine gewohnte Gelassenheit, die ein Zeichen für eine vorbildliche Dressur ist.",
         "{{pet}} zeigt eine verhaltene Zufriedenheit, die eines gut erzogenen Tieres würdig ist.",
         "{{pet}} behält seine legendäre Ruhe, die ein Beweis für seine erfolgreiche Dressur ist.",
@@ -2865,54 +2865,54 @@
       "intro": "{{emote}} | **{{fighter}}** ",
       "attacksResults": {
         "critical": [
-          "führt eine {{attack}} durch! Perfekt ausgeführt!",
-          "führt eine {{attack}} durch! Sie ist wunderschön!",
-          "führt eine großartige {{attack}} durch! Perfekt ausgeführt!",
-          "führt eine {{attack}} durch! Unglaublich erfolgreich!",
-          "realisiert eine {{attack}} ! Total brutal!",
-          "führt eine {{attack}} durch! Das war riskant, aber es geht durch!",
-          "wirft eine gute {{attack}} !",
-          "verwendet eine {{attack}} ! Sie ist PERFEKT!",
-          "verwendet eine {{attack}} ! Magistral!",
-          "realisiert eine erhabene {{attack}} !",
-          "führt eine {{attack}} durch! Sie ist perfekt!",
-          "führt eine {{attack}} durch! Der Angriff ist absolut verrückt!",
-          "verpasst seinem Gegner eine {{attack}} ! Gnadenlos!",
-          "führt eine {{attack}} durch! Es ist ein Blitzschlag!",
-          "realisiert eine {{attack}} ! OH MEIN GOTT DAS IST UNGLAUBLICH!",
-          "wählt eine {{attack}} ! Sehr gute Initiative!",
-          "führt eine {{attack}} durch! Dies ist eine ausgezeichnete {{attack}} !",
-          "führt eine {{attack}} durch! Kritischer Treffer!",
-          "wütet mit einer {{attack}} auf seinen Gegner los!"
+          "führt {{article}} {{attack}} durch! Perfekt ausgeführt!",
+          "führt {{article}} {{attack}} durch! Das ist wunderschön!",
+          "führt {{article}} {{attack}} großartig aus! Perfekt ausgeführt!",
+          "führt {{article}} {{attack}} durch! Unglaublich erfolgreich!",
+          "vollführt {{article}} {{attack}}! Total brutal!",
+          "führt {{article}} {{attack}} durch! Das war riskant, aber es geht durch!",
+          "startet {{article}} {{attack}} mit Bravour!",
+          "verwendet {{article}} {{attack}}! Das ist PERFEKT!",
+          "verwendet {{article}} {{attack}}! Meisterhaft!",
+          "vollführt {{article}} {{attack}} auf erhabene Weise!",
+          "führt {{article}} {{attack}} durch! Das ist perfekt!",
+          "führt {{article}} {{attack}} durch! Der Angriff ist absolut verrückt!",
+          "verpasst seinem Gegner {{article}} {{attack}}! Gnadenlos!",
+          "führt {{article}} {{attack}} durch! Das schlägt ein wie ein Blitz!",
+          "vollführt {{article}} {{attack}}! OH MEIN GOTT DAS IST UNGLAUBLICH!",
+          "wählt {{article}} {{attack}}! Sehr gute Initiative!",
+          "führt {{article}} {{attack}} durch! Das Ergebnis ist ausgezeichnet!",
+          "führt {{article}} {{attack}} durch! Kritischer Treffer!",
+          "stürzt sich wütend auf seinen Gegner und führt {{article}} {{attack}} durch!"
         ],
         "normal": [
-          "führt eine {{attack}} durch!",
-          "startet eine {{attack}} !",
-          "verwendet eine {{attack}} !",
-          "realisiert eine {{attack}} !"
+          "führt {{article}} {{attack}} durch!",
+          "startet {{article}} {{attack}}!",
+          "verwendet {{article}} {{attack}}!",
+          "vollführt {{article}} {{attack}}!"
         ],
         "maxUses": [
-          "versucht, eine {{attack}}zu verwenden , aber das schlägt fehl!"
+          "versucht, {{article}} {{attack}} zu verwenden, aber das schlägt fehl!"
         ],
         "charging": [
-          "bereitet sich auf die Durchführung einer {{attack}} vor!"
+          "bereitet {{article}} {{attack}} vor!"
         ],
         "missed": [
-          "realisiert eine {{attack}} ! Wir haben schon Besseres gesehen...",
-          "startet eine {{attack}} ! Mittelmäßig.",
-          "führt eine {{attack}} durch! Das ist nicht sehr erfolgreich.",
-          "führt eine {{attack}} durch! Das ist nicht sehr effektiv...",
-          "wählt eine {{attack}} ! Das Ergebnis ist ziemlich erbärmlich.",
-          "realisiert eine {{attack}} ! Das war nicht die beste Wahl ...",
-          "führt eine {{attack}} durch! Nicht getroffen!",
-          "führt eine {{attack}} durch! Der Angriff scheitert kläglich!",
-          "macht einen schlechten {{attack}} ! Ein grausamer Mangel an Technik für den französischen Spieler!",
-          "führt eine {{attack}} durch! Was für ein Fehler!",
-          "führt eine {{attack}} durch! Es war riskant und ging nicht durch!",
-          "wirft eine schlechte {{attack}} !",
-          "verwendet eine {{attack}} ! Eine unkluge Wahl!",
-          "wählt eine {{attack}} ! Schlechte Initiative ...",
-          "führt eine {{attack}} durch! Dies ist eine schlechte {{attack}} !"
+          "vollführt {{article}} {{attack}}! Wir haben schon Besseres gesehen...",
+          "startet {{article}} {{attack}}! Mittelmäßig.",
+          "führt {{article}} {{attack}} durch! Das ist nicht sehr erfolgreich.",
+          "führt {{article}} {{attack}} durch! Das ist nicht sehr effektiv...",
+          "wählt {{article}} {{attack}}! Das Ergebnis ist ziemlich erbärmlich.",
+          "vollführt {{article}} {{attack}}! Das war nicht die beste Wahl...",
+          "führt {{article}} {{attack}} durch! Nicht getroffen!",
+          "führt {{article}} {{attack}} durch! Der Angriff scheitert kläglich!",
+          "führt {{article}} {{attack}} schlecht aus! Ein grausamer Mangel an Technik für den französischen Spieler!",
+          "führt {{article}} {{attack}} durch! Was für ein Fehler!",
+          "führt {{article}} {{attack}} durch! Es war riskant und ging nicht durch!",
+          "startet {{article}} {{attack}}, aber nur mit Mühe!",
+          "verwendet {{article}} {{attack}}! Eine unkluge Wahl!",
+          "wählt {{article}} {{attack}}! Schlechte Initiative...",
+          "führt {{article}} {{attack}} durch! Das Ergebnis ist schlecht!"
         ]
       },
       "fightActionEffects": {

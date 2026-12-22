@@ -301,13 +301,13 @@
     ],
     "pet_on_expedition": [
       "Sie begegnen {{playerDisplay}} auf Ihrem Weg. Sein Haustier **{{petEmote}}** **{{petName}}** ist heute nicht bei ihm, er hat es auf eine Expedition geschickt! Dieser Trainer weiß wirklich, wie er die Beziehung zu seinem Haustier optimieren kann.",
-      "{{playerDisplay}} läuft allein, ohne seinen treuen **{{petEmote}}** **{{petName}}**. Im Gespräch erfahren Sie, dass er sein Tier in ferne Länder geschickt hat, um sie zu erkunden. Ein wahrer Meistertrainer!",
-      "Nanu, {{playerDisplay}} hat sein Haustier heute nicht dabei. Er erklärt Ihnen stolz, dass sein **{{petEmote}}** **{{petName}}** auf eine Expedition gegangen ist. Was für ein gegenseitiges Vertrauen!"
+      "{{playerDisplay}} läuft allein, ohne sein treues Haustier **{{petEmote}}** **{{petName}}**. Im Gespräch erfahren Sie, dass er sein Tier in ferne Länder geschickt hat, um sie zu erkunden. Ein wahrer Meistertrainer!",
+      "Nanu, {{playerDisplay}} hat sein Haustier heute nicht dabei. Er erklärt Ihnen stolz, dass sein Haustier **{{petEmote}}** **{{petName}}** auf eine Expedition gegangen ist. Was für ein gegenseitiges Vertrauen!"
     ],
     "pet_clone": [
       "{{playerDisplay}} geht an Ihnen vorbei mit ... einer seltsamen, durchscheinenden Kreatur? Es ist **{{petEmote}}** **{{petName}}**, aber etwas stimmt nicht. Das Tier wirkt fast gespenstisch, als wäre es gar nicht wirklich da ...",
-      "Sie beobachten {{playerDisplay}} mit einem verwirrten Blick. Sein **{{petEmote}}** **{{petName}}** sieht ... seltsam aus. Durchscheinend, fast ätherisch. Er erklärt Ihnen, dass ein uralter Talisman es ihm ermöglicht, einen Klon seines Begleiters zu behalten, während der echte die Welt erkundet.",
-      "Ist es ein Geist? Nein, es ist der **{{petEmote}}** **{{petName}}** von {{playerDisplay}}, aber seine Silhouette ist seltsam durchsichtig. Die Magie eines $t(models:talisman.clone), erzählt er Ihnen, während sein wirklicher Begleiter auf einer Expedition ist!"
+      "Sie beobachten {{playerDisplay}} mit einem verwirrten Blick. Sein Haustier **{{petEmote}}** **{{petName}}** sieht ... seltsam aus. Durchscheinend, fast ätherisch. Er erklärt Ihnen, dass ein uralter Talisman es ihm ermöglicht, einen Klon seines Begleiters zu behalten, während der echte die Welt erkundet.",
+      "Ist es ein Geist? Nein, es ist **{{petEmote}}** **{{petName}}**, das Haustier von {{playerDisplay}}, aber seine Silhouette ist seltsam durchsichtig. Die Magie eines $t(models:talisman.clone), erzählt er Ihnen, während sein wirklicher Begleiter auf einer Expedition ist!"
     ],
     "guild_chief": [
       "Verfallen Sie nicht in Panik! Sie laufen an {{playerDisplay}}, dem Anführer der Gilde **{{guildName}}**, vorbei.",
@@ -400,19 +400,19 @@
       "Der Klon-Talisman, den {{playerDisplay}} trägt, strahlt eine übernatürliche Aura aus. Dank dieser ist er auch auf Expeditionen nie wirklich von seinem Begleiter getrennt."
     ],
     "same_pet": [
-      "Oh! {{playerDisplay}} hat denselben Vertrautheitstyp wie Sie! Sein **{{petEmote}}** **{{petName}}** und Ihres scheinen sich sehr gut zu verstehen.",
-      "Was für ein Zufall! {{playerDisplay}} läuft auch mit einem **{{petEmote}}**{{petName}}** herum! Ihre beiden Begleiter schauen sich neugierig an.",
-      "Sie begegnen {{playerDisplay}} in Begleitung eines **{{petEmote}}** **{{petName}}**, genau wie Sie! Die beiden Vertrauten beschnuppern sich freundschaftlich."
+      "Oh! {{playerDisplay}} hat dieselbe Art von Haustier wie Sie! Sein Haustier **{{petEmote}}** **{{petName}}** und Ihres scheinen sich sehr gut zu verstehen.",
+      "Was für ein Zufall! {{playerDisplay}} ist auch mit einem Haustier derselben Art unterwegs: **{{petEmote}}** **{{petName}}**! Ihre beiden Begleiter schauen sich neugierig an.",
+      "Sie begegnen {{playerDisplay}} in Begleitung von **{{petEmote}}** **{{petName}}**, einem Haustier derselben Art wie Ihres! Die beiden Haustiere beschnuppern sich freundschaftlich."
     ],
     "flying_pet": [
-      "Du blickst auf und erblickst das Vertraute von {{playerDisplay}} : ein wunderschönes **{{petEmote}}**{{petName}}** das majestätisch durch die Luft schwebt!",
-      "Der **{{petEmote}}**{{petName}}** von {{playerDisplay}} fliegt über den Weg und schlägt anmutig mit den Flügeln. Was für ein Anblick!",
-      "{{playerDisplay}} fliegt an Ihnen vorbei, während sein **{{petEmote}}** **{{petName}}** über seinem Kopf am Himmel herumwirbelt. Sie staunen über dieses geflügelte Wesen."
+      "Du blickst auf und erblickst **{{petEmote}}** **{{petName}}**, das Haustier von {{playerDisplay}}, das majestätisch durch die Luft schwebt!",
+      "**{{petEmote}}** **{{petName}}**, das Haustier von {{playerDisplay}}, fliegt über den Weg und schlägt anmutig mit den Flügeln. Was für ein Anblick!",
+      "{{playerDisplay}} geht an Ihnen vorbei, während sein Haustier **{{petEmote}}** **{{petName}}** über seinem Kopf am Himmel herumwirbelt. Sie staunen über dieses geflügelte Wesen."
     ],
     "aquatic_pet": [
-      "{{playerDisplay}} transportiere seinen **{{petEmote}}** **{{petName}}** in einem tragbaren Aquarium! Diese Wasserkreatur scheint in ihrem kleinen Lebensraum glücklich zu sein.",
-      "Neugierig beobachten Sie den **{{petEmote}}** **{{petName}}** von {{playerDisplay}}, einem Wasserwesen, das fröhlich in seiner magischen Wasserblase schwimmt.",
-      "Der Wassergefährte von {{playerDisplay}}, ein **{{petEmote}}** **{{petName}}**, schwimmt in einer verzauberten Wassersphäre an ihrer Seite. Faszinierend!"
+      "{{playerDisplay}} transportiert sein Haustier **{{petEmote}}** **{{petName}}** in einem tragbaren Aquarium! Diese Wasserkreatur scheint in ihrem kleinen Lebensraum glücklich zu sein.",
+      "Neugierig beobachten Sie **{{petEmote}}** **{{petName}}**, das Haustier von {{playerDisplay}}: ein Wasserwesen, das fröhlich in seiner magischen Wasserblase schwimmt.",
+      "Der Wassergefährte von {{playerDisplay}}, **{{petEmote}}** **{{petName}}**, schwimmt in einer verzauberten Wassersphäre an seiner Seite. Faszinierend!"
     ],
     "beaten_magma_titan": [
       "{{playerDisplay}} } erzählt dir stolz, dass er den Magma-Titan auf der Stufe **{{bossLevel, number}}** niedergestreckt hat! Die Flammen machen ihm keine Angst mehr.",
