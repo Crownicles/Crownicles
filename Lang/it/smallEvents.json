@@ -504,7 +504,17 @@
         "Passate accanto a {{playerDisplay}}, che sembra aver perso la strada, chiaramente disorientato. Vi guarda in attesa, cercando aiuto per ritrovare la strada.",
         "Notate che {{playerDisplay}} sta girando in tondo, avendolo incrociato più volte lungo la strada. Vi avvicinate e gli chiedete se ha bisogno di aiuto. Lui spiega di essersi perso e vi chiede di accompagnarlo a destinazione."
       ]
-    }
+    },
+    "good_karma": [
+      "Incrociate {{playerDisplay}}. All'ultima locanda, alcuni viaggiatori raccontavano come li aveva aiutati a tirare fuori il loro carretto dal fango.",
+      "{{playerDisplay}} vi saluta sul ciglio della strada. Un venditore ambulante vi ha parlato di lui stamattina, ancora felice del pasto che avevano condiviso.",
+      "Una contadina interrompe il lavoro per offrire una mela a {{playerDisplay}}. Vi spiega che non passa mai senza dare una mano."
+    ],
+    "bad_karma": [
+      "Il volto di {{playerDisplay}} vi ricorda qualcosa: compare su un avviso di ricerca inchiodato all'ingresso dell'ultimo villaggio. Tenete una mano sulla borsa.",
+      "Incrociate {{playerDisplay}}. Un mercante ritira subito la sua bancarella, e voi controllate che la borsa sia ancora alla cintura.",
+      "{{playerDisplay}} cammina per un po' al vostro fianco. Avete visto il suo ritratto su un avviso di ricerca, e non lo perdete di vista fino al prossimo incrocio."
+    ]
   },
   "leagueReward": {
     "intrigue": [
@@ -1815,7 +1825,19 @@
     ],
     "refused": [
       "Declinate l'offerta e proseguite per la vostra strada."
-    ]
+    ],
+    "karmaReactions": {
+      "discount": [
+        " I viaggiatori lodano la vostra bontà a ogni tappa: il prezzo scende prima ancora che lo chiediate.",
+        " Un convoglio passato poco fa ha raccontato come aiutate la gente, e vi viene offerto uno sconto.",
+        " Vi riconoscono: siete voi che date una mano lungo le strade. Alcune monete spariscono subito dal prezzo."
+      ],
+      "markup": [
+        " Alla vostra vista, una mano si chiude sulla cassa e il prezzo sale di colpo.",
+        " Le vostre malefatte si raccontano da una tappa all'altra: il prezzo sale, prendere o lasciare.",
+        " Vi riconoscono, il cartellino viene girato in fretta e quello nuovo mostra un prezzo più alto."
+      ]
+    }
   },
   "epicItemShop": {
     "intro": [
@@ -2936,6 +2958,42 @@
       "Brann vi raggiunge e cammina un po' con voi. Il velo nasconde la vostra afflizione quando venite attaccati, ma non quando attaccate: vi sconsiglia di iniziare un combattimento prima di essere guariti.",
       "Brann vi offre una ciotola di zuppa. Assicura che non c'è niente di meglio di un piatto caldo contro la fame e il freddo, poi ve ne versa ancora.",
       "Trovate Brann seduto su una pietra, con lo sguardo sulla strada e non più dietro di sé. In ogni città un medico cura tutto in una volta, ma si fa pagare caro: Brann ci va solo quando non ha scelta."
+    ]
+  },
+  "karmaTrend": {
+    "up": "{emote:unitValues.karma} Il vostro karma migliora.",
+    "down": "{emote:unitValues.karma} Il vostro karma peggiora."
+  },
+  "reputation": {
+    "legendary": [
+      "sentite un bardo cantare sotto un albero, davanti a una decina di viaggiatori. La sua canzone racconta le vostre avventure, strofa dopo strofa. Quando vi vede si interrompe, e qualcuno vi porge un bicchiere di sidro.",
+      "passate davanti a una locanda. Una bambina vi riconosce e corre ad avvisare tutti. Vi fanno sedere al tavolo migliore, vi servono da bere e nessuno vuole il vostro denaro.",
+      "vi imbattete in alcuni bambini che combattono con spade di legno. Litigano per un ruolo: il vostro. Vedendovi tacciono, poi vi chiedono di decidere tra loro."
+    ],
+    "beloved": [
+      "una famiglia su un carretto rallenta accanto a voi. Tutti vi salutano per nome, anche se non li avete mai visti.",
+      "alcuni boscaioli alzano la mano e vi chiamano per nome. Si stringono per farvi posto accanto al fuoco, il tempo di una pausa.",
+      "una venditrice di mele vi saluta per nome. Ve ne mette una in mano e rifiuta di essere pagata."
+    ],
+    "wellKnown": [
+      "fate un tratto di strada con un venditore ambulante. Vi parla di qualcuno che aiuta la gente senza chiedere nulla, e vi serve un momento per capire che si tratta di voi.",
+      "due lavandaie vi seguono con lo sguardo. Cogliete qualche parola: hanno saputo di un favore che avete fatto, e vi rivolgono un cenno del capo.",
+      "un vecchio pastore vi chiede se è di voi che si parla al villaggio. Annuite, e lui vi indica una sorgente dove riempire la borraccia."
+    ],
+    "unknown": [
+      "incrociate un banditore. Annuncia le notizie della regione e i nomi di chi ha fatto parlare di sé. Tendete l'orecchio: il vostro non c'è.",
+      "un bardo vi chiede il nome per la sua prossima canzone. Ci pensa un momento, poi finisce per cantare i pregi della sua mula.",
+      "un gruppo di viaggiatori vi supera. Vi salutano educatamente, come si saluta chiunque, e la conversazione riprende senza di voi."
+    ],
+    "illFamed": [
+      "alcuni viaggiatori abbassano la voce al vostro avvicinarsi. Appena li avete superati, i mormorii riprendono.",
+      "una madre richiama i figli vedendovi arrivare. Chiude il cancello e aspetta che siate lontani prima di lasciarli uscire di nuovo.",
+      "chiedete la strada a un contadino. Vi risponde a denti stretti, senza lasciare il forcone né staccarvi gli occhi di dosso."
+    ],
+    "wanted": [
+      "notate un avviso di ricerca inchiodato a un albero. Il naso è sbagliato, ma non c'è dubbio: è il vostro volto. Vi calate il cappuccio e affrettate il passo.",
+      "sentite un banditore descrivere una persona ricercata dalla guardia: la vostra altezza, i vostri vestiti, perfino il vostro modo di camminare. Lasciate la strada finché non si allontana.",
+      "una pattuglia della guardia ferma i viaggiatori per confrontare i loro volti con un ritratto. Riconoscete il vostro da lontano, e aspettate in un fosso che la via sia libera."
     ]
   }
 }

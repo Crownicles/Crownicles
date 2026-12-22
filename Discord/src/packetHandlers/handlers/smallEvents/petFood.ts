@@ -4,6 +4,7 @@ import { DiscordCache } from "../../../bot/DiscordCache";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
 import { getPetFoodDescription } from "../../../smallEvents/petFood";
+import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
 import { SmallEventPetFoodPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventPetFoodPacket";
 
 export default class PetFoodSmallEventHandler {
@@ -15,7 +16,7 @@ export default class PetFoodSmallEventHandler {
 		}
 		const lng = context.discord!.language;
 
-		const description = getPetFoodDescription(packet, lng);
+		const description = withKarmaTrend(getPetFoodDescription(packet, lng), packet.karma, lng);
 
 		const embed = new CrowniclesSmallEventEmbed(
 			"petFood",

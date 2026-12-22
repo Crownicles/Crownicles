@@ -4,6 +4,7 @@ import { DiscordCache } from "../../../bot/DiscordCache";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
 import { StringUtils } from "../../../utils/StringUtils";
+import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
 import {
 	InteractOtherPlayerInteraction, SmallEventInteractOtherPlayersAcceptToGivePoorPacket, SmallEventInteractOtherPlayersPacket, SmallEventInteractOtherPlayersRefuseToGivePoorPacket
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventInteractOtherPlayers";
@@ -41,7 +42,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 
 
 	@packetHandler(SmallEventInteractOtherPlayersAcceptToGivePoorPacket)
-	async smallEventInteractOtherPlayersAcceptToGivePoor(context: PacketContext, _packet: SmallEventInteractOtherPlayersAcceptToGivePoorPacket): Promise<void> {
+	async smallEventInteractOtherPlayersAcceptToGivePoor(context: PacketContext, packet: SmallEventInteractOtherPlayersAcceptToGivePoorPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		if (!interaction) {
 			return;
@@ -51,7 +52,7 @@ export default class InteractOtherPlayersSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"interactOtherPlayers",
-					StringUtils.getRandomTranslation("smallEvents:interactOtherPlayers.poor_give_money", lng),
+					withKarmaTrend(StringUtils.getRandomTranslation("smallEvents:interactOtherPlayers.poor_give_money", lng), packet.karma, lng),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)

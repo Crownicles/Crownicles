@@ -504,7 +504,17 @@
         "{{playerDisplay}}Passa por , que parece ter-se perdido, claramente desorientado. Ele olha para ti com expetativa, procurando ajuda para encontrar o caminho de volta.",
         "{{playerDisplay}} Repara que está a andar em círculos, tendo passado por ele várias vezes no caminho. Aproxima-se dele e pergunta-lhe se precisa de ajuda. Ele explica que está perdido e pede-lhe que o acompanhe até ao seu destino."
       ]
-    }
+    },
+    "good_karma": [
+      "Cruza-se com {{playerDisplay}}. Na última estalagem, uns viajantes contavam como ele os tinha ajudado a tirar a carroça da lama.",
+      "{{playerDisplay}} cumprimenta-o à beira da estrada. Um vendedor ambulante falou-lhe dele esta manhã, ainda encantado com a refeição que tinham partilhado.",
+      "Uma agricultora interrompe o trabalho para oferecer uma maçã a {{playerDisplay}}. Explica-lhe que ele nunca passa sem dar uma ajuda."
+    ],
+    "bad_karma": [
+      "O rosto de {{playerDisplay}} lembra-lhe alguma coisa: aparece num aviso de procurado pregado à entrada da última aldeia. Mantém uma mão na sua bolsa.",
+      "Cruza-se com {{playerDisplay}}. Um mercador arruma logo a sua banca, e verifica se a sua bolsa continua no cinto.",
+      "{{playerDisplay}} caminha um pouco ao seu lado. Já viu o retrato dele num aviso de procurado, e não tira os olhos dele até ao próximo cruzamento."
+    ]
   },
   "leagueReward": {
     "intrigue": [
@@ -1815,7 +1825,19 @@
     ],
     "refused": [
       "Recusa a oferta e segue o seu caminho."
-    ]
+    ],
+    "karmaReactions": {
+      "discount": [
+        " Os viajantes elogiam a sua bondade em cada paragem: o preço baixa antes mesmo de o pedir.",
+        " Uma caravana que passou há pouco contou como ajuda as pessoas, e é-lhe oferecido um desconto.",
+        " Reconhecem-no: é quem dá uma ajuda pelas estradas. Algumas moedas desaparecem logo do preço."
+      ],
+      "markup": [
+        " Ao vê-lo, uma mão fecha-se sobre a caixa e o preço sobe de repente.",
+        " As suas más ações contam-se de paragem em paragem: o preço sobe, e é pegar ou largar.",
+        " Reconhecem-no, a etiqueta é virada à pressa e a nova mostra um preço mais alto."
+      ]
+    }
   },
   "epicItemShop": {
     "intro": [
@@ -2936,6 +2958,42 @@
       "Brann alcança-o e caminha um pouco consigo. O véu esconde a sua afeção quando é atacado, mas não quando ataca: desaconselha-o a iniciar um combate antes de estar curado.",
       "Brann oferece-lhe uma tigela de sopa. Garante que não há nada melhor do que um prato quente contra a fome e o frio, e volta a servi-lo.",
       "Encontra Brann sentado numa pedra, com o olhar na estrada e já não atrás de si. Em cada cidade, um médico cura tudo de uma vez, mas cobra caro: Brann só lá vai quando não tem escolha."
+    ]
+  },
+  "karmaTrend": {
+    "up": "{emote:unitValues.karma} O seu karma melhora.",
+    "down": "{emote:unitValues.karma} O seu karma piora."
+  },
+  "reputation": {
+    "legendary": [
+      "ouve um bardo cantar debaixo de uma árvore, diante de uma dezena de viajantes. A canção conta as suas aventuras, estrofe após estrofe. Quando o vê, ele para, e alguém lhe estende um copo de sidra.",
+      "passa em frente a uma estalagem. Uma criança reconhece-o e corre a avisar toda a gente. Sentam-no à melhor mesa, servem-lhe de beber e ninguém quer o seu dinheiro.",
+      "encontra umas crianças a lutar com espadas de madeira. Discutem por causa de um papel: o seu. Calam-se ao vê-lo e depois pedem-lhe que decida entre elas."
+    ],
+    "beloved": [
+      "uma família numa carroça abranda ao seu lado. Todos o cumprimentam pelo nome, embora nunca os tenha visto.",
+      "uns lenhadores levantam a mão e chamam-no pelo nome. Apertam-se para lhe dar lugar junto à fogueira durante uma pausa.",
+      "uma vendedora de maçãs cumprimenta-o pelo nome. Põe-lhe uma na mão e recusa ser paga."
+    ],
+    "wellKnown": [
+      "partilha um pedaço do caminho com um vendedor ambulante. Ele fala-lhe de alguém que ajuda as pessoas sem pedir nada, e demora um momento a perceber que se trata de si.",
+      "duas lavadeiras seguem-no com o olhar. Apanha algumas palavras: contaram-lhes um favor que fez, e elas acenam-lhe com a cabeça.",
+      "um velho pastor pergunta-lhe se é de si que se fala na aldeia. Acena com a cabeça, e ele indica-lhe uma nascente onde encher o cantil."
+    ],
+    "unknown": [
+      "cruza-se com um pregoeiro. Ele anuncia as notícias da região e os nomes de quem deu que falar. Apura o ouvido: o seu não está lá.",
+      "um bardo pergunta-lhe o nome para a sua próxima canção. Pensa nisso um momento e acaba por cantar as qualidades da sua mula.",
+      "um grupo de viajantes ultrapassa-o. Cumprimentam-no com educação, como a qualquer pessoa, e a conversa continua sem si."
+    ],
+    "illFamed": [
+      "uns viajantes baixam a voz quando se aproxima. Assim que os ultrapassa, os murmúrios recomeçam.",
+      "uma mãe chama os filhos ao vê-lo chegar. Fecha a cancela e espera que esteja longe para os deixar sair de novo.",
+      "pergunta o caminho a um camponês. Ele responde de má vontade, sem largar a forquilha nem tirar os olhos de si."
+    ],
+    "wanted": [
+      "repara num aviso de procurado pregado a uma árvore. O nariz está mal feito, mas não há dúvida: é o seu rosto. Baixa o capuz e apressa o passo.",
+      "ouve um pregoeiro descrever uma pessoa procurada pela guarda: a sua altura, as suas roupas, até a sua maneira de andar. Sai da estrada até ele se afastar.",
+      "uma patrulha da guarda manda parar os viajantes para comparar os rostos com um retrato. Reconhece o seu de longe, e espera numa vala até o caminho ficar livre."
     ]
   }
 }

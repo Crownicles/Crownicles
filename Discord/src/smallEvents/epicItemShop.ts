@@ -9,6 +9,7 @@ import { DisplayUtils } from "../utils/DisplayUtils";
 import i18n from "../translations/i18n";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
+import { getShopKarmaReaction } from "./shop";
 
 /**
  * Send the initial embed for this small event
@@ -27,6 +28,7 @@ export async function epicItemShopCollector(context: PacketContext, packet: Reac
 	const embed = new CrowniclesSmallEventEmbed(
 		"epicItemShop",
 		StringUtils.getRandomTranslation("smallEvents:epicItemShop.intro", lng)
+		+ getShopKarmaReaction(data, lng)
 		+ tip
 		+ StringUtils.getRandomTranslation("smallEvents:shop.end", lng, {
 			item: DisplayUtils.getItemDisplayWithStats(data.item, lng),

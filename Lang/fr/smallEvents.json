@@ -580,7 +580,17 @@
         "{{playerDisplay}} contemple un panneau en se grattant la tête, puis part du côté opposé à celui qu'il indique.",
         "Vous trouvez {{playerDisplay}} assis à un carrefour, le regard perdu. Il ne sait plus d'où il vient ni où il va."
       ]
-    }
+    },
+    "good_karma": [
+      "Vous croisez {{playerDisplay}}. À la dernière auberge, des voyageurs racontaient comment il les avait aidés à sortir leur charrette de la boue.",
+      "{{playerDisplay}} vous salue au bord de la route. Un colporteur vous a parlé de lui ce matin, encore ravi du repas qu'ils avaient partagé.",
+      "Une fermière interrompt son travail pour offrir une pomme à {{playerDisplay}}. Elle vous explique qu'il ne passe jamais sans donner un coup de main."
+    ],
+    "bad_karma": [
+      "Le visage de {{playerDisplay}} vous dit quelque chose : il figure sur un avis de recherche cloué à l'entrée du dernier village. Vous gardez une main sur votre bourse.",
+      "Vous croisez {{playerDisplay}}. Un marchand range aussitôt son étal, et vous vérifiez que votre bourse est toujours à votre ceinture.",
+      "{{playerDisplay}} marche un moment à vos côtés. Vous avez vu son portrait sur un avis de recherche, et vous ne le quittez pas des yeux jusqu'au prochain croisement."
+    ]
   },
   "leagueReward": {
     "intrigue": [
@@ -1896,7 +1906,19 @@
     ],
     "refused": [
       "Vous déclinez l'offre et reprenez votre chemin."
-    ]
+    ],
+    "karmaReactions": {
+      "discount": [
+        " Des voyageurs vantent votre bonté à chaque étape : le prix baisse avant même que vous ne le demandiez.",
+        " Un convoi passé plus tôt a raconté comment vous aidez les gens, et une remise vous est offerte.",
+        " On vous reconnaît : c'est vous qui rendez service sur les routes. Quelques pièces disparaissent aussitôt du prix."
+      ],
+      "markup": [
+        " À votre vue, une main se referme sur la caisse, et le prix monte d'un coup.",
+        " On raconte vos mauvais coups d'une étape à l'autre : le prix grimpe, et c'est à prendre ou à laisser.",
+        " On vous reconnaît, l'étiquette est vite retournée, et la nouvelle affiche un prix plus élevé."
+      ]
+    }
   },
   "epicItemShop": {
     "intro": [
@@ -3017,6 +3039,42 @@
       "Brann vous rejoint et marche un moment avec vous. Le voile cache votre affection quand on vous attaque, mais pas quand vous attaquez : il vous déconseille de lancer un combat avant d'être soigné.",
       "Brann vous propose un bol de soupe. Rien de mieux qu'un plat chaud contre la faim et le froid, assure-t-il avant de vous resservir.",
       "Vous trouvez Brann assis sur une pierre, le regard sur la route et non plus derrière lui. Dans chaque ville, un médecin soigne tout d'un coup, mais il fait payer cher : Brann n'y va que lorsqu'il n'a pas le choix."
+    ]
+  },
+  "karmaTrend": {
+    "up": "{emote:unitValues.karma} Votre karma s'améliore.",
+    "down": "{emote:unitValues.karma} Votre karma se dégrade."
+  },
+  "reputation": {
+    "legendary": [
+      "vous entendez un barde chanter sous un arbre, devant une dizaine de voyageurs. Sa chanson raconte vos aventures, couplet après couplet. Quand il vous aperçoit, il s'interrompt, et on vous tend un gobelet de cidre.",
+      "vous passez devant une auberge. Une enfant vous reconnaît et court prévenir tout le monde. On vous installe à la meilleure table, on vous sert à boire, et personne ne veut de votre argent.",
+      "vous tombez sur des enfants qui se battent avec des épées de bois. Ils se disputent un rôle : le vôtre. Ils se taisent en vous voyant, puis vous demandent de les départager."
+    ],
+    "beloved": [
+      "une famille en charrette ralentit à votre hauteur. Tous vous saluent par votre nom, alors que vous ne les avez jamais vus.",
+      "des bûcherons lèvent la main et vous appellent par votre nom. Ils se serrent pour vous faire une place près de leur feu, le temps d'une pause.",
+      "une marchande de pommes vous salue par votre nom. Elle vous en glisse une dans la main et refuse d'être payée."
+    ],
+    "wellKnown": [
+      "vous partagez un bout de chemin avec un colporteur. Il vous parle de quelqu'un qui aide les gens sans rien demander, et il vous faut un moment pour comprendre qu'il s'agit de vous.",
+      "deux lavandières vous suivent du regard. Vous saisissez quelques mots : on leur a raconté un service que vous avez rendu, et elles vous adressent un signe de tête.",
+      "un vieux berger vous demande si c'est bien de vous qu'on parle au village. Vous hochez la tête, et il vous indique une source où remplir votre gourde."
+    ],
+    "unknown": [
+      "vous croisez un crieur public. Il annonce les nouvelles de la Contrée et les noms de ceux qui ont fait parler d'eux. Vous tendez l'oreille : le vôtre n'y est pas.",
+      "un barde vous demande votre nom pour sa prochaine chanson. Il y réfléchit un moment, puis finit par chanter les mérites de sa mule.",
+      "un groupe de voyageurs vous dépasse. On vous salue poliment, comme on salue n'importe qui, et la conversation reprend sans vous."
+    ],
+    "illFamed": [
+      "des voyageurs baissent la voix à votre approche. Dès que vous les avez dépassés, les murmures reprennent.",
+      "une mère rappelle ses enfants en vous voyant arriver. Elle referme la barrière et attend que vous soyez loin pour les laisser ressortir.",
+      "vous demandez votre chemin à un paysan. Il vous répond du bout des lèvres, sans lâcher sa fourche ni vous quitter des yeux."
+    ],
+    "wanted": [
+      "vous remarquez un avis de recherche cloué à un arbre. Le nez est raté, mais aucun doute possible : c'est votre visage. Vous rabattez votre capuche et pressez le pas.",
+      "vous entendez un crieur public décrire une personne recherchée par la garde : votre taille, vos vêtements, jusqu'à votre façon de marcher. Vous quittez la route le temps qu'il s'éloigne.",
+      "une patrouille de la garde arrête les voyageurs pour comparer leur visage à un portrait. Vous reconnaissez le vôtre de loin, et vous attendez dans un fossé que la voie soit libre."
     ]
   }
 }

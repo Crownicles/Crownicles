@@ -504,7 +504,17 @@
         "You come across {{playerDisplay}}, who seems to have lost his way, obviously disorientated. He looks at you expectantly, seeking help to find his way back.",
         "You notice that {{playerDisplay}} is walking in circles, having passed him several times on the way. You approach him and ask if he needs help. He explains that he's lost and asks you to accompany him to his destination."
       ]
-    }
+    },
+    "good_karma": [
+      "You come across {{playerDisplay}}. At the last inn, travellers were telling how he had helped them pull their cart out of the mud.",
+      "{{playerDisplay}} greets you at the roadside. A pedlar told you about him this morning, still delighted with the meal they had shared.",
+      "A farmer stops her work to offer an apple to {{playerDisplay}}. She explains that he never passes by without lending a hand."
+    ],
+    "bad_karma": [
+      "The face of {{playerDisplay}} reminds you of something: it is on a wanted notice nailed up at the entrance to the last village. You keep one hand on your purse.",
+      "You come across {{playerDisplay}}. A merchant packs up his stall at once, and you check that your purse is still on your belt.",
+      "{{playerDisplay}} walks beside you for a while. You have seen his portrait on a wanted notice, and you do not take your eyes off him until the next crossroads."
+    ]
   },
   "leagueReward": {
     "intrigue": [
@@ -1815,7 +1825,19 @@
     ],
     "refused": [
       "You decline the offer and continue your travel."
-    ]
+    ],
+    "karmaReactions": {
+      "discount": [
+        " Travellers praise your kindness at every stop: the price drops before you even ask.",
+        " A convoy that came by earlier told how you help people, and you are offered a discount.",
+        " You are recognised as the one who lends a hand on the roads. A few coins vanish from the price at once."
+      ],
+      "markup": [
+        " At the sight of you, a hand closes over the cash box, and the price suddenly goes up.",
+        " Your misdeeds are told from one stop to the next: the price climbs, and you can take it or leave it.",
+        " You are recognised, the price tag is quickly turned over, and the new one shows a higher price."
+      ]
+    }
   },
   "epicItemShop": {
     "intro": [
@@ -2936,6 +2958,42 @@
       "Brann joins you and walks with you for a while. The veil hides your affliction when you are attacked, but not when you attack: he advises you not to start a fight before you are cured.",
       "Brann offers you a bowl of soup. He assures you that nothing beats a hot dish against hunger and cold, then fills your bowl again.",
       "You find Brann sitting on a stone, his eyes on the road and no longer behind him. In every city, a doctor cures everything at once, but he charges a lot: Brann only goes when he has no choice."
+    ]
+  },
+  "karmaTrend": {
+    "up": "{emote:unitValues.karma} Your karma improves.",
+    "down": "{emote:unitValues.karma} Your karma worsens."
+  },
+  "reputation": {
+    "legendary": [
+      "you hear a bard singing under a tree to a dozen travellers. His song tells of your adventures, verse after verse. When he notices you, he stops, and someone hands you a cup of cider.",
+      "you pass an inn. A child recognises you and runs to tell everyone. You are given the best table and something to drink, and nobody wants your money.",
+      "you come upon children fighting with wooden swords. They are arguing over a role: yours. They fall silent when they see you, then ask you to settle the matter."
+    ],
+    "beloved": [
+      "a family in a cart slows down beside you. They all greet you by name, although you have never seen them before.",
+      "some woodcutters raise a hand and call you by name. They squeeze together to make room for you by their fire while you take a break.",
+      "an apple seller greets you by name. She slips an apple into your hand and refuses to be paid."
+    ],
+    "wellKnown": [
+      "you share a stretch of road with a pedlar. He tells you about someone who helps people without asking for anything, and it takes you a moment to realise that he means you.",
+      "two washerwomen follow you with their eyes. You catch a few words: they were told about a favour you did, and they give you a nod.",
+      "an old shepherd asks whether you are the one they talk about in the village. You nod, and he shows you a spring where you can fill your flask."
+    ],
+    "unknown": [
+      "you come across a town crier. He announces the news of the land and the names of those who got themselves talked about. You listen closely: yours is not among them.",
+      "a bard asks your name for his next song. He thinks about it for a moment, then ends up singing the praises of his mule.",
+      "a group of travellers overtakes you. They greet you politely, as they would greet anyone, and their conversation carries on without you."
+    ],
+    "illFamed": [
+      "some travellers lower their voices as you approach. As soon as you have passed them, the whispers start again.",
+      "a mother calls her children back when she sees you coming. She closes the gate and waits until you are far away before letting them out again.",
+      "you ask a peasant for directions. He answers grudgingly, without letting go of his pitchfork or taking his eyes off you."
+    ],
+    "wanted": [
+      "you notice a wanted notice nailed to a tree. The nose is all wrong, but there is no doubt: it is your face. You pull down your hood and quicken your pace.",
+      "you hear a town crier describing someone wanted by the guard: your height, your clothes, even the way you walk. You leave the road until he has moved on.",
+      "a guard patrol is stopping travellers to compare their faces with a portrait. You recognise your own from afar, and you wait in a ditch until the way is clear."
     ]
   }
 }

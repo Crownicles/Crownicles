@@ -504,7 +504,17 @@
         "{{playerDisplay}}Te cruzas con , que parece haberse perdido, claramente desorientado. Te mira expectante, buscando ayuda para encontrar el camino de vuelta.",
         "{{playerDisplay}} Observas que está dando vueltas en círculo, habiéndote cruzado con él varias veces por el camino. Te acercas a él y le preguntas si necesita ayuda. Te explica que se ha perdido y te pide que le acompañes a su destino."
       ]
-    }
+    },
+    "good_karma": [
+      "Te cruzas con {{playerDisplay}}. En la última posada, unos viajeros contaban cómo los había ayudado a sacar su carreta del barro.",
+      "{{playerDisplay}} te saluda al borde del camino. Un buhonero te habló de él esta mañana, todavía encantado con la comida que habían compartido.",
+      "Una granjera interrumpe su trabajo para ofrecerle una manzana a {{playerDisplay}}. Te explica que nunca pasa sin echar una mano."
+    ],
+    "bad_karma": [
+      "La cara de {{playerDisplay}} te suena de algo: aparece en un cartel de búsqueda clavado a la entrada del último pueblo. No apartas la mano de tu bolsa.",
+      "Te cruzas con {{playerDisplay}}. Un mercader recoge enseguida su puesto, y compruebas que tu bolsa sigue en tu cinturón.",
+      "{{playerDisplay}} camina un rato a tu lado. Has visto su retrato en un cartel de búsqueda, y no le quitas el ojo de encima hasta el siguiente cruce."
+    ]
   },
   "leagueReward": {
     "intrigue": [
@@ -1815,7 +1825,19 @@
     ],
     "refused": [
       "Rechazas la oferta y sigues tu camino."
-    ]
+    ],
+    "karmaReactions": {
+      "discount": [
+        " Los viajeros alaban tu bondad en cada parada: el precio baja antes incluso de que lo pidas.",
+        " Una caravana que pasó antes contó cómo ayudas a la gente, y te ofrecen un descuento.",
+        " Te reconocen: eres quien echa una mano por los caminos. Unas cuantas monedas desaparecen enseguida del precio."
+      ],
+      "markup": [
+        " Al verte, una mano se cierra sobre la caja y el precio sube de golpe.",
+        " Tus fechorías se cuentan de una parada a otra: el precio sube, y lo tomas o lo dejas.",
+        " Te reconocen, le dan la vuelta rápidamente a la etiqueta y la nueva muestra un precio más alto."
+      ]
+    }
   },
   "epicItemShop": {
     "intro": [
@@ -2936,6 +2958,42 @@
       "Brann te alcanza y camina un rato contigo. El velo oculta tu afección cuando te atacan, pero no cuando atacas tú: te desaconseja iniciar un combate antes de curarte.",
       "Brann te ofrece un cuenco de sopa. Asegura que no hay nada mejor que un plato caliente contra el hambre y el frío, y te sirve otra vez.",
       "Encuentras a Brann sentado en una piedra, con la mirada en el camino y ya no a su espalda. En cada ciudad, un médico lo cura todo de una vez, pero cobra caro: Brann solo va cuando no tiene más remedio."
+    ]
+  },
+  "karmaTrend": {
+    "up": "{emote:unitValues.karma} Tu karma mejora.",
+    "down": "{emote:unitValues.karma} Tu karma empeora."
+  },
+  "reputation": {
+    "legendary": [
+      "oyes a un bardo cantar bajo un árbol ante una decena de viajeros. Su canción cuenta tus aventuras, estrofa tras estrofa. Cuando te ve, se detiene, y alguien te tiende un vaso de sidra.",
+      "pasas por delante de una posada. Una niña te reconoce y corre a avisar a todo el mundo. Te sientan a la mejor mesa, te sirven de beber y nadie quiere tu dinero.",
+      "te encuentras con unos niños que luchan con espadas de madera. Se pelean por un papel: el tuyo. Se callan al verte y luego te piden que decidas entre ellos."
+    ],
+    "beloved": [
+      "una familia en carreta aminora la marcha a tu altura. Todos te saludan por tu nombre, aunque nunca los habías visto.",
+      "unos leñadores levantan la mano y te llaman por tu nombre. Se aprietan para hacerte sitio junto a su fuego mientras descansas.",
+      "una vendedora de manzanas te saluda por tu nombre. Te pone una en la mano y se niega a cobrarte."
+    ],
+    "wellKnown": [
+      "compartes un trecho del camino con un buhonero. Te habla de alguien que ayuda a la gente sin pedir nada, y tardas un momento en comprender que se trata de ti.",
+      "dos lavanderas te siguen con la mirada. Captas algunas palabras: les han contado un favor que hiciste, y te saludan con la cabeza.",
+      "un viejo pastor te pregunta si es de ti de quien hablan en el pueblo. Asientes, y te indica un manantial donde llenar tu cantimplora."
+    ],
+    "unknown": [
+      "te cruzas con un pregonero. Anuncia las noticias de la región y los nombres de quienes han dado que hablar. Aguzas el oído: el tuyo no está.",
+      "un bardo te pregunta tu nombre para su próxima canción. Lo piensa un momento y acaba cantando las virtudes de su mula.",
+      "un grupo de viajeros te adelanta. Te saludan con educación, como a cualquiera, y la conversación sigue sin ti."
+    ],
+    "illFamed": [
+      "unos viajeros bajan la voz cuando te acercas. En cuanto los dejas atrás, los murmullos vuelven a empezar.",
+      "una madre llama a sus hijos al verte llegar. Cierra la valla y espera a que estés lejos para dejarlos salir de nuevo.",
+      "le preguntas el camino a un campesino. Te responde de mala gana, sin soltar la horca ni quitarte los ojos de encima."
+    ],
+    "wanted": [
+      "ves un cartel de búsqueda clavado en un árbol. La nariz está mal hecha, pero no cabe duda: es tu cara. Te bajas la capucha y aprietas el paso.",
+      "oyes a un pregonero describir a una persona buscada por la guardia: tu altura, tu ropa, hasta tu forma de andar. Sales del camino hasta que se aleja.",
+      "una patrulla de la guardia detiene a los viajeros para comparar su cara con un retrato. Reconoces el tuyo desde lejos, y esperas en una zanja a que el camino quede libre."
     ]
   }
 }

@@ -504,7 +504,17 @@
         "Sie treffen auf {{playerDisplay}}, der sich verlaufen zu haben scheint und sichtlich verwirrt ist. Er schaut Sie erwartungsvoll an und sucht nach Hilfe, um seinen Weg zurückzufinden.",
         "Sie bemerken, dass {{playerDisplay}} im Kreis läuft, nachdem Sie ihm auf dem Weg mehrmals begegnet sind. Sie gehen auf ihn zu und fragen ihn, ob er Hilfe braucht. Er erklärt Ihnen, dass er sich verlaufen hat und bittet Sie, ihn zu seinem Ziel zu begleiten."
       ]
-    }
+    },
+    "good_karma": [
+      "Sie begegnen {{playerDisplay}}. Im letzten Gasthaus erzählten Reisende, wie er ihnen geholfen hat, ihren Karren aus dem Schlamm zu ziehen.",
+      "{{playerDisplay}} grüßt Sie am Straßenrand. Ein Hausierer hat Ihnen heute Morgen von ihm erzählt, noch ganz begeistert von der Mahlzeit, die sie geteilt hatten.",
+      "Eine Bäuerin unterbricht ihre Arbeit, um {{playerDisplay}} einen Apfel zu schenken. Sie erklärt Ihnen, dass er nie vorbeikommt, ohne mit anzupacken."
+    ],
+    "bad_karma": [
+      "Das Gesicht von {{playerDisplay}} kommt Ihnen bekannt vor: Es ist auf einem Steckbrief am Eingang des letzten Dorfes zu sehen. Sie behalten eine Hand an Ihrem Geldbeutel.",
+      "Sie begegnen {{playerDisplay}}. Ein Händler räumt sofort seinen Stand ab, und Sie prüfen, ob Ihr Geldbeutel noch an Ihrem Gürtel hängt.",
+      "{{playerDisplay}} geht eine Weile neben Ihnen her. Sie haben sein Porträt auf einem Steckbrief gesehen und lassen ihn bis zur nächsten Kreuzung nicht aus den Augen."
+    ]
   },
   "leagueReward": {
     "intrigue": [
@@ -1815,7 +1825,19 @@
     ],
     "refused": [
       "Sie lehnen das Angebot ab und setzen Ihren Weg fort."
-    ]
+    ],
+    "karmaReactions": {
+      "discount": [
+        " Reisende loben Ihre Güte an jeder Station: Der Preis sinkt, noch bevor Sie darum bitten.",
+        " Ein Wagenzug hat vorhin erzählt, wie Sie den Leuten helfen, und Sie bekommen einen Rabatt.",
+        " Man erkennt Sie: Sie sind es, der auf den Straßen mit anpackt. Sofort verschwinden ein paar Münzen vom Preis."
+      ],
+      "markup": [
+        " Bei Ihrem Anblick schließt sich eine Hand um die Kasse, und der Preis steigt auf einen Schlag.",
+        " Von Ihren üblen Streichen erzählt man sich von Station zu Station: Der Preis klettert, und Sie können zugreifen oder es lassen.",
+        " Man erkennt Sie, das Preisschild wird schnell umgedreht, und auf dem neuen steht ein höherer Preis."
+      ]
+    }
   },
   "epicItemShop": {
     "intro": [
@@ -2936,6 +2958,42 @@
       "Brann holt Sie ein und geht eine Weile mit Ihnen. Der Schleier verbirgt Ihr Leiden, wenn man Sie angreift, aber nicht, wenn Sie angreifen: Er rät Ihnen davon ab, einen Kampf zu beginnen, bevor Sie geheilt sind.",
       "Brann bietet Ihnen eine Schale Suppe an. Gegen Hunger und Kälte gehe nichts über ein warmes Gericht, versichert er und schenkt Ihnen nach.",
       "Sie finden Brann auf einem Stein sitzend, den Blick auf die Straße gerichtet und nicht mehr hinter sich. In jeder Stadt heilt ein Arzt alles auf einmal, aber er verlangt viel Geld: Brann geht nur hin, wenn er keine Wahl hat."
+    ]
+  },
+  "karmaTrend": {
+    "up": "{emote:unitValues.karma} Ihr Karma verbessert sich.",
+    "down": "{emote:unitValues.karma} Ihr Karma verschlechtert sich."
+  },
+  "reputation": {
+    "legendary": [
+      "hören Sie einen Barden, der unter einem Baum vor einem Dutzend Reisender singt. Sein Lied erzählt Strophe um Strophe von Ihren Abenteuern. Als er Sie bemerkt, hält er inne, und man reicht Ihnen einen Becher Apfelwein.",
+      "kommen Sie an einem Gasthaus vorbei. Ein Kind erkennt Sie und läuft los, um allen Bescheid zu geben. Man setzt Sie an den besten Tisch, schenkt Ihnen ein, und niemand will Ihr Geld.",
+      "treffen Sie auf Kinder, die mit Holzschwertern kämpfen. Sie streiten sich um eine Rolle: Ihre. Als sie Sie sehen, verstummen sie und bitten Sie dann, den Streit zu schlichten."
+    ],
+    "beloved": [
+      "wird eine Familie in einem Karren neben Ihnen langsamer. Alle grüßen Sie mit Namen, obwohl Sie sie noch nie gesehen haben.",
+      "heben einige Holzfäller die Hand und rufen Sie beim Namen. Sie rücken zusammen, um Ihnen für eine Pause Platz an ihrem Feuer zu machen.",
+      "grüßt Sie eine Apfelverkäuferin mit Namen. Sie drückt Ihnen einen Apfel in die Hand und will kein Geld dafür."
+    ],
+    "wellKnown": [
+      "teilen Sie ein Stück Weg mit einem Hausierer. Er erzählt Ihnen von jemandem, der den Leuten hilft, ohne etwas zu verlangen, und Sie brauchen einen Moment, um zu begreifen, dass Sie gemeint sind.",
+      "folgen Ihnen zwei Wäscherinnen mit dem Blick. Sie schnappen ein paar Worte auf: Man hat ihnen von einem Gefallen erzählt, den Sie jemandem getan haben, und sie nicken Ihnen zu.",
+      "fragt Sie ein alter Hirte, ob Sie es sind, von dem man im Dorf spricht. Sie nicken, und er zeigt Ihnen eine Quelle, an der Sie Ihre Feldflasche füllen können."
+    ],
+    "unknown": [
+      "begegnen Sie einem Ausrufer. Er verkündet die Neuigkeiten des Landes und die Namen derer, die von sich reden gemacht haben. Sie spitzen die Ohren: Ihrer ist nicht dabei.",
+      "fragt Sie ein Barde nach Ihrem Namen für sein nächstes Lied. Er überlegt einen Moment und besingt dann doch lieber die Vorzüge seines Maultiers.",
+      "überholt Sie eine Gruppe von Reisenden. Man grüßt Sie höflich, wie man jeden grüßt, und das Gespräch geht ohne Sie weiter."
+    ],
+    "illFamed": [
+      "senken einige Reisende die Stimme, als Sie näher kommen. Kaum sind Sie an ihnen vorbei, geht das Getuschel weiter.",
+      "ruft eine Mutter ihre Kinder zurück, als sie Sie kommen sieht. Sie schließt das Gatter und wartet, bis Sie weit weg sind, bevor sie sie wieder hinauslässt.",
+      "fragen Sie einen Bauern nach dem Weg. Er antwortet widerwillig, ohne seine Mistgabel loszulassen oder Sie aus den Augen zu lassen."
+    ],
+    "wanted": [
+      "bemerken Sie einen Steckbrief, der an einen Baum genagelt ist. Die Nase ist misslungen, aber es besteht kein Zweifel: Es ist Ihr Gesicht. Sie ziehen Ihre Kapuze herunter und gehen schneller.",
+      "hören Sie einen Ausrufer jemanden beschreiben, den die Wache sucht: Ihre Größe, Ihre Kleidung, sogar Ihre Art zu gehen. Sie verlassen die Straße, bis er weitergezogen ist.",
+      "hält eine Patrouille der Wache die Reisenden an, um ihre Gesichter mit einem Porträt zu vergleichen. Sie erkennen Ihres schon von Weitem und warten in einem Graben, bis der Weg frei ist."
     ]
   }
 }

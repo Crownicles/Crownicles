@@ -7,6 +7,7 @@ import {
 	baseMoney, withMoneyBlessing
 } from "../../../utils/MoneyDisplayUtils";
 import i18n from "../../../translations/i18n";
+import { withKarmaTrend } from "../../../utils/KarmaDisplayUtils";
 import {
 	SmallEventLotteryLosePacket,
 	SmallEventLotteryNoAnswerPacket,
@@ -29,7 +30,7 @@ export default class LotterySmallEventHandler {
 
 
 	@packetHandler(SmallEventLotteryPoorPacket)
-	async smallEventLotteryPoor(context: PacketContext, _packet: SmallEventLotteryPoorPacket): Promise<void> {
+	async smallEventLotteryPoor(context: PacketContext, packet: SmallEventLotteryPoorPacket): Promise<void> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		if (!interaction) {
 			return;
@@ -39,7 +40,7 @@ export default class LotterySmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"lottery",
-					i18n.t("smallEvents:lottery.poor", { lng }),
+					withKarmaTrend(i18n.t("smallEvents:lottery.poor", { lng }), packet.karma, lng),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)
