@@ -6,6 +6,7 @@
     <#elseif section = "form">
         <p class="instruction">${msg("crowniclesApprovalRequest", approvalAccount)}</p>
         <form id="crownicles-approval" action="${approvalUrl}" method="post">
+            <input type="hidden" name="tab" value="${approvalTab}">
             <input type="hidden" name="code" value="${approvalCode}">
             <div id="kc-form-buttons">
                 <button type="submit" class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}">${msg("crowniclesApprovalSubmit")}</button>

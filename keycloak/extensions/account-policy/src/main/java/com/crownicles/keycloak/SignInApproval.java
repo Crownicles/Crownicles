@@ -5,7 +5,6 @@ import io.phasetwo.keycloak.magic.auth.util.MagicLinkConstants;
 import jakarta.ws.rs.FormParam;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.core.Response;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -29,11 +28,11 @@ public final class SignInApproval implements RealmResourceProvider {
 
     SignInApproval(KeycloakSession session) { this.session = session; }
 
-    Response ask(String sessionId, String tabId) {
-        AuthenticationSessionModel waiting = waitingSession(sessionId, tabId);
+    Response ask(WaitingTab tab) {
+        AuthenticationSessionModel waiting = waitingSession(tab);
         UserModel user = waiting == null ? null : waiting.getAuthenticatedUser();
         if (user == null) {
-            return page(FAILED_PAGE);
+            return failedPage();
         }
         // Kept from one opening to the next: a mail scanner must not void the page the player is reading
         if (waiting.getAuthNote(CODE_NOTE) == null) {
@@ -41,20 +40,20 @@ public final class SignInApproval implements RealmResourceProvider {
         }
         var context = session.getContext();
         String action = context.getUri().getBaseUriBuilder().path("realms").path(context.getRealm().getName())
-            .path(PATH).path(sessionId).path(tabId).build().toString();
+            .path(PATH).build().toString();
         return session.getProvider(LoginFormsProvider.class)
             .setAttribute("approvalUrl", action)
             .setAttribute("approvalAccount", Objects.requireNonNullElse(user.getFirstAttribute("gameUsername"), user.getUsername()))
+            .setAttribute("approvalTab", tab.write())
             .setAttribute("approvalCode", waiting.getAuthNote(CODE_NOTE))
             .createForm("sign-in-approval.ftl");
     }
 
     @POST
-    @Path("{sessionId}/{tabId}")
-    public Response approve(@PathParam("sessionId") String sessionId, @PathParam("tabId") String tabId, @FormParam("code") String code) {
-        AuthenticationSessionModel waiting = waitingSession(sessionId, tabId);
+    public Response approve(@FormParam("tab") String tab, @FormParam("code") String code) {
+        AuthenticationSessionModel waiting = waitingSession(WaitingTab.parse(tab));
         if (!isApprovedBy(waiting, code)) {
-            return page(FAILED_PAGE);
+            return failedPage();
         }
         session.getContext().setClient(waiting.getClient());
         waiting.removeAuthNote(CODE_NOTE);
@@ -68,22 +67,19 @@ public final class SignInApproval implements RealmResourceProvider {
 
     private static boolean isApprovedBy(AuthenticationSessionModel waiting, String code) {
         boolean asked = waiting != null && waiting.getAuthenticatedUser() != null;
-        return asked && matches(waiting.getAuthNote(CODE_NOTE), code);
+        String expected = asked ? waiting.getAuthNote(CODE_NOTE) : null;
+        return expected != null && code != null
+            && MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), code.getBytes(StandardCharsets.UTF_8));
     }
 
-    private Response page(String template) { return session.getProvider(LoginFormsProvider.class).createForm(template); }
+    private Response failedPage() { return session.getProvider(LoginFormsProvider.class).createForm(FAILED_PAGE); }
 
     /** The sign-in still waiting for its link in the browser that asked for it, or null once it ended or expired. */
-    private AuthenticationSessionModel waitingSession(String sessionId, String tabId) {
-        var root = session.authenticationSessions().getRootAuthenticationSession(session.getContext().getRealm(), sessionId);
-        AuthenticationSessionModel waiting = root == null ? null : root.getAuthenticationSessions().get(tabId);
+    private AuthenticationSessionModel waitingSession(WaitingTab tab) {
+        var root = session.authenticationSessions().getRootAuthenticationSession(session.getContext().getRealm(), tab.sessionId());
+        AuthenticationSessionModel waiting = root == null ? null : root.getAuthenticationSessions().get(tab.tabId());
         String expiration = waiting == null ? null : waiting.getAuthNote(MagicLinkConstants.SESSION_EXPIRATION);
         return expiration == null || ZonedDateTime.parse(expiration).isBefore(ZonedDateTime.now()) ? null : waiting;
-    }
-
-    private static boolean matches(String expected, String provided) {
-        return expected != null && provided != null
-            && MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), provided.getBytes(StandardCharsets.UTF_8));
     }
 
     @Override

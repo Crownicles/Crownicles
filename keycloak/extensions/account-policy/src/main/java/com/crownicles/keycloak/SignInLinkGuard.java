@@ -22,7 +22,7 @@ public final class SignInLinkGuard extends MagicLinkContinuationLinkActionTokenH
         if (openedWhereItWasAskedFor(token, context)) {
             return super.handleToken(token, context);
         }
-        return new SignInApproval(context.getSession()).ask(token.getSessionId(), token.getTabId());
+        return new SignInApproval(context.getSession()).ask(WaitingTab.of(token));
     }
 
     /** The signed cookie of the browser names the very session waiting for the link. */
