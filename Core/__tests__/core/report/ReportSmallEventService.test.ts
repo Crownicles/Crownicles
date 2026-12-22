@@ -161,7 +161,7 @@ describe("executeSmallEvent", () => {
 		expect(withLockedPlayerAndMissionsSafe).toHaveBeenCalledWith(player, "runSmallEventUnderPlayerLock", expect.any(Function), lockKeys);
 		expect(forced.getAdditionalLockKeys).toHaveBeenCalledWith(player);
 		expect(forced.executeSmallEvent).toHaveBeenCalledWith(lockedPlayer, {
-			response, context, playerActiveObjects: activeObjects
+			response, context, playerActiveObjects: activeObjects, sceneries: []
 		});
 		expect(lockedPlayer.save).toHaveBeenCalledOnce();
 		expect(MissionsController.update).toHaveBeenCalledWith(lockedPlayer, response, { missionId: "doReports" });
