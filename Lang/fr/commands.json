@@ -1217,7 +1217,7 @@
         "serviceDescription": "Consulter les records des combats contre les boss des îles.",
         "visit": "Consulter les archives",
         "title": "{{pseudo}}, archives des îles",
-        "introduction": "{emote:city.services.bossArchivist} De hauts rayonnages renferment les comptes rendus des combats menés contre les souverains des îles. L'archiviste peut retrouver vos plus grands exploits ou comparer les champions de chaque classe du dernier palier.",
+        "introduction": "{emote:city.services.bossArchivist} De hauts rayonnages renferment les comptes rendus des combats menés contre les boss des îles. L'archiviste peut retrouver vos plus grands exploits ou comparer les champions de chaque classe du dernier palier.",
         "examine": "Consulter",
         "backToBosses": "Retour aux créatures",
         "personal": {

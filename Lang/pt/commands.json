@@ -1226,7 +1226,7 @@
         "serviceDescription": "Consultar os recordes contra os chefes das ilhas.",
         "visit": "Consultar os arquivos",
         "title": "{{pseudo}}, arquivos das ilhas",
-        "introduction": "{emote:city.services.bossArchivist} Estantes altas guardam os relatos dos combates travados contra os soberanos das ilhas. O arquivista pode recuperar as vossas maiores proezas ou comparar os campeões de cada classe do último nível.",
+        "introduction": "{emote:city.services.bossArchivist} Estantes altas guardam os relatos dos combates travados contra os chefes das ilhas. O arquivista pode recuperar as vossas maiores proezas ou comparar os campeões de cada classe do último nível.",
         "examine": "Consultar",
         "backToBosses": "Voltar às criaturas",
         "personal": {
