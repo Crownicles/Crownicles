@@ -2899,7 +2899,7 @@
       "veilWeave": "Brann ascolta il racconto dei vostri combattimenti e si strofina la gamba: ci è passato anche lui. Tira fuori dalla borsa un piccolo telaio di legno. Potrà tessere il velo appena gli porterete il necessario.",
       "islandBosses": "Seduto sull'erba, Brann tesse il velo sotto i vostri occhi. Prima di andare avanti, vuole sapere se reggete di fronte a qualcuno più forte di voi. Vi chiede di sconfiggere dei **boss delle isole**, tutti diversi.",
       "crystals": "Brann si fa raccontare ogni vostro combattimento sulle isole e sorride per la prima volta. Il velo è tessuto, ma non nasconde ancora nulla. Servono pietre e lacrime elementari per ingannare lo sguardo di un avversario.",
-      "royalSetting": "Brann taglia i cristalli con una piccola lima e ve li restituisce, avvolti nel velo. Non sa montarli da solo. Il **fabbro reale**, al castello, se ne occuperà per **{{price, number}}** {emote:unitValues.money}.",
+      "royalSetting": "Brann taglia i cristalli con una piccola lima e ve li restituisce. Lui tiene il velo, ma non sa montare queste pietre. Il **fabbro reale**, al castello, se ne occuperà per **{{price, number}}** {emote:unitValues.money}.",
       "duel": "Brann vi aspetta sul bordo della strada. Accanto a lui, un uomo vi osserva a braccia conserte: è Sorren. Brann vi darà il velo se lo battete. Sorren accetta il duello a una condizione: inizierete il combattimento con una ferita aperta, come Brann il giorno in cui ha perso il titolo."
     },
     "reminder": [
@@ -2911,12 +2911,12 @@
       "Brann vuole parlarvi del duello, ma voi sobbalzate al minimo rumore. Vi posa la mano sulla spalla: Sorren aspetterà che abbiate ritrovato la calma."
     ],
     "duelExhausted": [
-      "Brann vi guarda camminare e vede che vi reggete a malapena in piedi. Si rifiuta di lasciarvi affrontare Sorren in questo stato. Il duello aspetterà che abbiate ripreso le forze."
+      "Brann vi guarda camminare e vi trova troppo stanchi per affrontare Sorren. Vi proporrà il duello quando avrete almeno il **{{energyPercent}}%** della vostra energia."
     ],
     "duel": {
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, livello **{{level}}**\n{emote:unitValues.energy} Vi resta **{{energy, number}} / {{energyMax, number}}** di energia.\n\nVolete affrontarlo adesso?",
       "refused": "Preferite non combattere adesso. Brann non insiste e fa un cenno a Sorren, che si allontana. Il duello si terrà un'altra volta.",
-      "won": "Sorren lascia cadere l'arma e indietreggia. Guarda Brann, poi se ne va senza una parola. Brann vi mette il velo intorno al collo: non ha più bisogno di voltarsi a ogni rumore.\n\nRicevete il $t(models:talisman.veil)! La vostra afflizione non conta più quando un giocatore vi attacca.",
+      "won": "Sorren lascia cadere l'arma e indietreggia. Guarda Brann, poi se ne va senza una parola. Brann aggancia i cristalli al velo e ve lo mette intorno al collo: non ha più bisogno di voltarsi a ogni rumore.\n\nRicevete il $t(models:talisman.veil)! La vostra afflizione non conta più quando un giocatore vi attacca.",
       "lost": "Sorren ripone l'arma e si allontana. Brann vi aiuta a rialzarvi: anche lui ha perso questo combattimento. Vi proporrà una rivincita quando avrete ripreso le forze."
     },
     "advice": [

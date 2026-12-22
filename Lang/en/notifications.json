@@ -66,7 +66,7 @@
   },
   "fightChallenge": {
     "description": "{emote:fightCommand.crossedSwords} You have been attacked by **{{attackerPseudo}}**! Find out the result of this fight using the command `/historyfight`.",
-    "veilHint": "\nWith a Veil Talisman, this affliction would have changed nothing to your defense."
+    "veilHint": "\nWith a Veil Talisman, this affliction would have changed nothing about your defense."
   },
   "gdprExport": {
     "title": "GDPR export completed",

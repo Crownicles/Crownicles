@@ -2899,7 +2899,7 @@
       "veilWeave": "Brann hört sich den Bericht Ihrer Kämpfe an und reibt sich das Bein: Er hat dasselbe erlebt. Er holt einen kleinen Holzrahmen aus seiner Tasche. Er kann den Schleier weben, sobald Sie ihm das Nötige bringen.",
       "islandBosses": "Im Gras sitzend webt Brann den Schleier vor Ihren Augen. Bevor er weitermacht, will er wissen, ob Sie gegen Stärkere bestehen. Er bittet Sie, **Inselbosse** zu besiegen, und zwar lauter verschiedene.",
       "crystals": "Brann lässt sich jeden Ihrer Kämpfe auf den Inseln erzählen und lächelt zum ersten Mal. Der Schleier ist gewebt, aber er verbirgt noch nichts. Es braucht Steine und Elementartränen, um den Blick eines Gegners zu täuschen.",
-      "royalSetting": "Brann schleift die Kristalle mit einer kleinen Feile und gibt sie Ihnen in den Schleier gewickelt zurück. Fassen kann er sie nicht selbst. Der **königliche Schmied** im Schloss übernimmt das für **{{price, number}}** {emote:unitValues.money}.",
+      "royalSetting": "Brann schleift die Kristalle mit einer kleinen Feile und gibt sie Ihnen zurück. Den Schleier behält er, aber er weiß nicht, wie man diese Steine fasst. Der **königliche Schmied** im Schloss übernimmt das für **{{price, number}}** {emote:unitValues.money}.",
       "duel": "Brann erwartet Sie am Straßenrand. Neben ihm beobachtet Sie ein Mann mit verschränkten Armen: Es ist Sorren. Brann gibt Ihnen den Schleier, wenn Sie ihn besiegen. Sorren nimmt das Duell unter einer Bedingung an: Sie beginnen den Kampf mit einer offenen Wunde, wie Brann an dem Tag, an dem er seinen Titel verlor."
     },
     "reminder": [
@@ -2911,12 +2911,12 @@
       "Brann will mit Ihnen über das Duell sprechen, aber Sie zucken beim kleinsten Geräusch zusammen. Er legt Ihnen die Hand auf die Schulter: Sorren wird warten, bis Sie sich beruhigt haben."
     ],
     "duelExhausted": [
-      "Brann sieht Ihnen beim Gehen zu und merkt, dass Sie sich kaum auf den Beinen halten. Er weigert sich, Sie in diesem Zustand gegen Sorren antreten zu lassen. Das Duell wartet, bis Sie wieder zu Kräften gekommen sind."
+      "Brann sieht Ihnen beim Gehen zu und findet Sie zu müde, um gegen Sorren anzutreten. Er wird Ihnen das Duell anbieten, wenn Sie mindestens **{{energyPercent}} %** Ihrer Energie haben."
     ],
     "duel": {
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, Stufe **{{level}}**\n{emote:unitValues.energy} Sie haben noch **{{energy, number}} / {{energyMax, number}}** Energie.\n\nMöchten Sie jetzt gegen ihn antreten?",
       "refused": "Sie möchten jetzt lieber nicht kämpfen. Brann besteht nicht darauf und gibt Sorren ein Zeichen, der davongeht. Das Duell findet ein andermal statt.",
-      "won": "Sorren lässt seine Waffe fallen und weicht zurück. Er sieht Brann an und geht dann wortlos fort. Brann legt Ihnen den Schleier um den Hals: Er muss sich nicht mehr bei jedem Geräusch umdrehen.\n\nSie erhalten den $t(models:talisman.veil)! Ihr Leiden zählt nicht mehr, wenn ein Spieler Sie angreift.",
+      "won": "Sorren lässt seine Waffe fallen und weicht zurück. Er sieht Brann an und geht dann wortlos fort. Brann befestigt die Kristalle am Schleier und legt ihn Ihnen um den Hals: Er muss sich nicht mehr bei jedem Geräusch umdrehen.\n\nSie erhalten den $t(models:talisman.veil)! Ihr Leiden zählt nicht mehr, wenn ein Spieler Sie angreift.",
       "lost": "Sorren steckt seine Waffe weg und geht. Brann hilft Ihnen auf: Auch er hat diesen Kampf verloren. Er wird Ihnen eine Revanche anbieten, sobald Sie wieder zu Kräften gekommen sind."
     },
     "advice": [

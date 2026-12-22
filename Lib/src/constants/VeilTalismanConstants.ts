@@ -1,3 +1,4 @@
+import { PVEConstants } from "./PVEConstants";
 import {
 	QuestStepId, QUEST_IDS
 } from "./QuestConstants";
@@ -38,6 +39,11 @@ export abstract class VeilTalismanConstants {
 	 * Price of the royal blacksmith to set the crystals
 	 */
 	static readonly SETTING_PRICE = 30_000;
+
+	/**
+	 * Share of the energy needed to fight the duel, the same as for a ranked fight, in percents
+	 */
+	static readonly DUEL_MINIMAL_ENERGY_PERCENT = Math.round(PVEConstants.MINIMAL_ENERGY_RATIO * 100);
 
 	/**
 	 * Monster of the final duel, the old rival of Brann

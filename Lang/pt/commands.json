@@ -1200,15 +1200,16 @@
         "enterButton": "Aproximação ao ferreiro real",
         "title": "{{pseudo}}face ao ferreiro real",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} O ferreiro real mal te olha de cima a baixo, avalia o teu aspeto de nível {{playerLevel}} e volta ao seu trabalho. A sua arte está reservada apenas aos aventureiros que tenham atingido o **nível 100**: volte quando for digno da sua forja.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} O ferreiro real mal olha para si: para o seu equipamento, terá de voltar no **nível 100**. Depois repara nos cristais de Brann na sua mão e faz-lhe sinal para se aproximar.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} O ferreiro real examina o vosso equipamento, levanta uma sobrancelha e volta a pousá-lo. Enquanto não lhe trouxerem uma peça que já esteja no **nível 4**, ele não tem nada a fazer por vocês: voltem depois de terem melhorado um equipamento até ao seu máximo normal.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} O ferreiro real observa o teu arsenal e acena com a cabeça em sinal de respeito. Cada uma das tuas peças já está no **nível 5**: ele já não tem mais nada para te oferecer, a não ser os seus parabéns.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} O ferreiro real reconhece-te como um dos seus e mostra as suas ferramentas incrustadas em ouro. Ele aceita melhorar o seu equipamento de nível 4 até ao **nível 5**, em troca de ouro, materiais **e** gemas.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Ver equipamento elegível",
         "upgradeDescription": "O ferreiro real detalhará o custo, os materiais e as pedras preciosas necessárias para cada uma das tuas peças de nível 4.",
         "veilSettingLabel": "Mandar cravar os cristais de Brann",
-        "veilSettingDescription": "O ferreiro real reconhece o trabalho de Brann. Aceita montar os cristais no véu por **{{price, number}}** {emote:unitValues.money}.",
+        "veilSettingDescription": "O ferreiro real reconhece o trabalho de Brann. Aceita montar os cristais por **{{price, number}}** {emote:unitValues.money}. Tem **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Cravar",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} O ferreiro real monta os cristais um a um no véu e devolve-lho, cuidadosamente dobrado. Paga **{{price, number}}** {emote:unitValues.money}. Só lhe falta reencontrar Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} O ferreiro real monta os cristais um a um numa corrente de prata e entrega-lha. Paga **{{price, number}}** {emote:unitValues.money}. Só lhe falta reencontrar Brann.",
         "upgradeTitle": "{{pseudo}}a oficina real do ferreiro",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} O ferreiro real convida-te a designar o equipamento a ser usado no nível 5.\n\n{emote:unitValues.money} Tens **{{money, number}}** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "nív. {{currentLevel}} -> nív. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -2659,7 +2660,7 @@
             },
             "duel": {
               "label": "Vencer Sorren",
-              "hint": "*Brann espera por si nas estradas do continente com o seu velho rival. Guarde energia suficiente para este combate.*"
+              "hint": "*Brann espera por si nas estradas do continente com o seu velho rival.*\n• Ter pelo menos {{energyPercent}} % da sua energia"
             }
           }
         }

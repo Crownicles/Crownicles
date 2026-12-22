@@ -1,5 +1,5 @@
 import {
-	afterAll, beforeAll, beforeEach, describe, expect, it
+	afterAll, beforeAll, beforeEach, describe, expect, it, vi
 } from "vitest";
 import {
 	IntegrationTestEnvironment, setupIntegrationDb
@@ -19,12 +19,28 @@ import {
 import {
 	KING_GUARD_FIGHT_WINNER, LogsKingGuardFightsResults
 } from "../../src/core/database/logs/models/LogsKingGuardFightsResults";
+import {
+	initModel as initSmallEvents, LogsSmallEvents
+} from "../../src/core/database/logs/models/LogsSmallEvents";
+import {
+	initModel as initPlayersSmallEvents, LogsPlayersSmallEvents
+} from "../../src/core/database/logs/models/LogsPlayersSmallEvents";
+import { LogsReadRequests } from "../../src/core/database/logs/LogsReadRequests";
+import { VeilTalismanConstants } from "../../../Lib/src/constants/VeilTalismanConstants";
 import { LogsQuestRequests } from "../../src/core/database/logs/requests/LogsQuestRequests";
 import { ClassConstants } from "../../../Lib/src/constants/ClassConstants";
 import { dateToLogs } from "../../../Lib/src/utils/TimeUtils";
 import {
 	logPlayerFight, setupKingGuardFightsTable
 } from "../_fightsLogsSetup";
+
+// Importing the whole LogsDatabase boots the app: only its player resolver is needed to count the encounters
+vi.mock("../../src/core/database/logs/LogsDatabase", async () => {
+	const { findOrCreateLogsPlayer } = await import("../../src/core/database/logs/LogsPlayerResolver");
+	return { LogsDatabase: { findOrCreatePlayer: findOrCreateLogsPlayer } };
+});
+vi.mock("../../src/app", () => ({ crowniclesInstance: {} }));
+vi.mock("../../src/bootstrap", () => ({ botConfig: {} }));
 
 const SINCE = new Date(2026, 10, 14, 12);
 const AT = dateToLogs(SINCE);
@@ -54,6 +70,8 @@ describe("counts of the veil talisman quest", () => {
 		initFightsResults(env.sequelize);
 		initGloryPoints(env.sequelize);
 		initPveResults(env.sequelize);
+		initSmallEvents(env.sequelize);
+		initPlayersSmallEvents(env.sequelize);
 		await env.sequelize.sync();
 		await setupKingGuardFightsTable(env.sequelize);
 	}, 60_000);
@@ -102,5 +120,15 @@ describe("counts of the veil talisman quest", () => {
 		await logBoss("yukiOnna", PVE_FIGHT_WINNER.PLAYER, AT + 4, otherId);
 
 		expect(await LogsQuestRequests.countDifferentBossesBeatenSince("veiled", SINCE)).toBe(2);
+	});
+
+	it("counts the encounters with Brann, all of them or those since a date", async () => {
+		const smallEvent = await LogsSmallEvents.create({ name: VeilTalismanConstants.SMALL_EVENT_NAME });
+		await LogsPlayersSmallEvents.bulkCreate([AT - 1, AT, AT + 5].map(date => ({
+			playerId, smallEventId: smallEvent.id, date
+		})));
+
+		expect(await LogsReadRequests.getSmallEventEncounterCount("veiled", VeilTalismanConstants.SMALL_EVENT_NAME)).toBe(3);
+		expect(await LogsReadRequests.getSmallEventEncounterCount("veiled", VeilTalismanConstants.SMALL_EVENT_NAME, SINCE)).toBe(2);
 	});
 });

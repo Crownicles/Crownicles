@@ -1191,15 +1191,16 @@
         "enterButton": "Approcher le forgeron royal",
         "title": "{{pseudo}}, face au forgeron royal",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Le forgeron royal vous toise à peine, jauge votre allure de niveau {{playerLevel}} et retourne à son ouvrage. Son art n'est réservé qu'aux aventuriers ayant atteint le **niveau 100** : revenez quand vous serez digne de sa forge.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} Le forgeron royal vous toise à peine : pour vos équipements, il faudra revenir au **niveau 100**. Puis il aperçoit les cristaux de Brann dans votre main, et vous fait signe d'approcher.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Le forgeron royal soupèse vos équipements, hausse un sourcil et les repose. Tant que vous ne lui apporterez pas une pièce déjà au **niveau 4**, il n'a rien à faire pour vous : revenez après avoir poussé un équipement à son maximum classique.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Le forgeron royal observe votre arsenal et hoche la tête avec respect. Chacune de vos pièces est déjà au **niveau 5** : il n'a plus rien à vous offrir, si ce n'est ses félicitations.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} Le forgeron royal vous reconnaît comme l'un des siens et déroule ses outils sertis d'or. Il accepte de porter vos équipements de niveau 4 jusqu'au **niveau 5**, en échange d'or, de matériaux **et** de gemmes.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Voir les équipements éligibles",
         "upgradeDescription": "Le forgeron royal détaillera pour vous le coût, les matériaux et les gemmes nécessaires pour chacune de vos pièces de niveau 4.",
         "veilSettingLabel": "Faire sertir les cristaux de Brann",
-        "veilSettingDescription": "Le forgeron royal reconnaît le travail de Brann. Il accepte de monter les cristaux sur le voile pour **{{price, number}}** {emote:unitValues.money}.",
+        "veilSettingDescription": "Le forgeron royal reconnaît le travail de Brann. Il accepte de monter les cristaux pour **{{price, number}}** {emote:unitValues.money}. Vous avez **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Faire sertir",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} Le forgeron royal monte les cristaux un par un sur le voile et vous le rend, soigneusement plié. Vous payez **{{price, number}}** {emote:unitValues.money}. Il ne vous reste plus qu'à retrouver Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Le forgeron royal monte les cristaux un par un sur une chaîne d'argent et vous la donne. Vous payez **{{price, number}}** {emote:unitValues.money}. Il ne vous reste plus qu'à retrouver Brann.",
         "upgradeTitle": "{{pseudo}}, atelier du forgeron royal",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Le forgeron royal vous invite à désigner l'équipement à porter au niveau 5.\n\n{emote:unitValues.money} Vous avez **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "niv. {{currentLevel}} -> niv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -2743,7 +2744,7 @@
             },
             "duel": {
               "label": "Vaincre Sorren",
-              "hint": "*Brann vous attend sur les routes du continent avec son vieux rival. Gardez assez d'énergie pour ce combat.*"
+              "hint": "*Brann vous attend sur les routes du continent avec son vieux rival.*\n• Avoir au moins {{energyPercent}} % de son énergie"
             }
           }
         }

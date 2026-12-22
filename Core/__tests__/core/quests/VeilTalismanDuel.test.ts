@@ -147,6 +147,20 @@ describe("duel of the veil talisman", () => {
 		expect(fight.startFight).toHaveBeenCalledOnce();
 	});
 
+	it("keeps the player blocked until the fight is ready, and frees them when it cannot be prepared", async () => {
+		let blockedWhilePreparing = false;
+		vi.spyOn(Players, "getById").mockImplementation(() => {
+			blockedWhilePreparing = isBlocked(player);
+			return Promise.resolve(asPlayer(player));
+		});
+		await reactWith(await offer(), ReactionCollectorAcceptReaction);
+		expect([blockedWhilePreparing, isBlocked(player)]).toEqual([true, false]);
+
+		player.class = -1;
+		await expect(reactWith(await offer(), ReactionCollectorAcceptReaction)).rejects.toThrow("Unknown class");
+		expect(isBlocked(player)).toBe(false);
+	});
+
 	it.each([
 		["won", { isADraw: () => false, getWinnerFighter: () => new PlayerFighter({} as never, {} as never) }, true],
 		["a draw", { isADraw: () => true, getWinnerFighter: () => null }, true],

@@ -37,7 +37,7 @@ type QuestCategoryIconAndLabel = {
 /**
  * Values interpolated in the hint of a step, read from the constants the game itself checks so the hint never drifts from the rule
  */
-type QuestStepHintParams = Partial<Record<"level" | "price" | "nightStart" | "nightEnd" | "innNightHours" | "rarity", number>>;
+type QuestStepHintParams = Partial<Record<"level" | "price" | "energyPercent" | "nightStart" | "nightEnd" | "innNightHours" | "rarity", number>>;
 
 /**
  * Requirements of the gardener before handing over the seed of a plant
@@ -72,7 +72,9 @@ const QUEST_STEP_HINT_PARAMS: Record<StepQuestId, (stepIndex: number) => QuestSt
 	[QUEST_IDS.SEEDS]: stepIndex => getSeedStepHintParams(QuestConstants.SEEDS_STEP_PLANTS[QuestConstants.STEPS[QUEST_IDS.SEEDS][stepIndex]]),
 	[QUEST_IDS.SEALED_LETTER]: getSealedLetterStepHintParams,
 	[QUEST_IDS.VEIL_TALISMAN]: () => ({
-		level: VeilTalismanConstants.MIN_LEVEL, price: VeilTalismanConstants.SETTING_PRICE
+		level: VeilTalismanConstants.MIN_LEVEL,
+		price: VeilTalismanConstants.SETTING_PRICE,
+		energyPercent: VeilTalismanConstants.DUEL_MINIMAL_ENERGY_PERCENT
 	})
 };
 

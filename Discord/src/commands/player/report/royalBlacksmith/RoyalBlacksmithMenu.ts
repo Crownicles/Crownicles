@@ -23,10 +23,14 @@ import {
 type RoyalBlacksmithData = NonNullable<ReactionCollectorCityData["royalBlacksmith"]>;
 type RoyalUpgradeableItem = RoyalBlacksmithData["upgradeableItems"][number];
 
-function getDescriptionKey(status: RoyalBlacksmithData["status"]): string {
+function getDescriptionKey({
+	status, veilSetting
+}: RoyalBlacksmithData): string {
 	switch (status) {
 		case "not_worthy":
-			return "commands:report.city.royalBlacksmith.descriptionNotWorthy";
+			return veilSetting
+				? "commands:report.city.royalBlacksmith.descriptionVeilSettingOnly"
+				: "commands:report.city.royalBlacksmith.descriptionNotWorthy";
 		case "items_too_low":
 			return "commands:report.city.royalBlacksmith.descriptionItemsTooLow";
 		case "all_maxed":
@@ -44,7 +48,7 @@ function getRoyalBlacksmithMenu(params: CityMenuParams, royal: RoyalBlacksmithDa
 	const lng = params.interaction.userLanguage;
 	const container = buildCityMenuContainer(params, {
 		titleKey: "commands:report.city.royalBlacksmith.title",
-		description: i18n.t(getDescriptionKey(royal.status), {
+		description: i18n.t(getDescriptionKey(royal), {
 			lng,
 			playerLevel: royal.playerLevel,
 			money: royal.playerMoney,
@@ -69,7 +73,7 @@ function getRoyalBlacksmithMenu(params: CityMenuParams, royal: RoyalBlacksmithDa
 			emote: CrowniclesIcons.expedition.veilTalisman,
 			title: i18n.t("commands:report.city.royalBlacksmith.veilSettingLabel", { lng }),
 			description: i18n.t("commands:report.city.royalBlacksmith.veilSettingDescription", {
-				lng, price: royal.veilSetting.price
+				lng, price: royal.veilSetting.price, money: royal.playerMoney
 			}),
 			customId: RoyalBlacksmithMenuIds.VEIL_SETTING,
 			buttonLabel: i18n.t("commands:report.city.royalBlacksmith.veilSettingButton", { lng }),
