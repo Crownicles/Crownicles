@@ -2909,12 +2909,12 @@
       "Brann desafia-o a apanhá-lo de surpresa. Você aproxima-se em bicos de pés, um raminho estala, e o bastão dele para a um dedo do seu nariz. No nível {{playerLevel}}, ainda faz demasiado barulho. Ele quer voltar a vê-lo no **nível {{requiredLevel}}**. Para o consolar, põe-lhe **{{count}}** {emote:unitValues.token} na mão."
     ],
     "steps": {
-      "arenaFights": "Brann para no meio do caminho e aperta-lhe a mão: fará o véu para si. Mas só o dará a alguém que combata na arena. Pede-lhe que inicie **combates classificados** com {command:fight}. Vitória ou derrota, pouco lhe importa: conta todos os que iniciar a partir de agora.",
-      "weakenedFights": "Brann acompanhou os seus combates e acena com a cabeça. Bate com o punho na perna rígida: antes de usar o véu, tem de saber o que é combater diminuído. Pede-lhe que inicie combates classificados **durante uma afeção**, ferido, doente ou cansado.",
-      "veilWeave": "Brann ouve o relato dos seus combates e esfrega a perna: passou pelo mesmo. Tira da bolsa uma pequena armação de madeira. Poderá tecer o véu assim que lhe trouxer o necessário.",
-      "islandBosses": "Sentado na erva, Brann tece o véu diante dos seus olhos. Antes de continuar, quer saber se aguenta perante alguém mais forte. Pede-lhe que vença **chefes das ilhas**, todos diferentes.",
-      "crystals": "Brann pede-lhe que conte cada um dos seus combates nas ilhas, e o seu sorriso alarga-se a cada chefe. O véu está tecido, mas ainda não esconde nada. São precisas pedras e lágrimas elementares para enganar o olhar de um adversário.",
-      "royalSetting": "Brann talha os cristais com uma pequena lima e devolve-lhos. Fica com o véu, mas não sabe montar estas pedras. O **ferreiro real**, no castelo, tratará disso por **{{price, number}}** {emote:unitValues.money}.",
+      "arenaFights": "Brann para no meio do caminho e aperta-lhe a mão: fará o véu para si. Em troca, você enfrentará Sorren no lugar dele. Mas Sorren não dá tréguas, e primeiro precisa de se habituar à arena. Brann pede-lhe que inicie **combates classificados** com {command:fight}. Vitória ou derrota, pouco lhe importa: conta todos os que iniciar a partir de agora.",
+      "weakenedFights": "Brann acompanhou os seus combates e acena com a cabeça. Bate com o punho na perna rígida: perdeu contra Sorren porque nunca tinha combatido com uma ferida. Não quer que isso lhe aconteça a si. Pede-lhe que inicie combates classificados **durante uma afeção**, seja uma ferida, uma doença ou o cansaço.",
+      "veilWeave": "Brann ouve o relato dos seus combates e esfrega a perna: ele passou pelo mesmo. Tira do saco uma pequena moldura de madeira e explica-lhe a sua ideia. A seda tornará o véu leve, o linho impedi-lo-á de se rasgar, e o pó de prata afastará o olhar das suas feridas. Tecê-lo-á assim que você lhe trouxer tudo.",
+      "islandBosses": "Sentado na erva, Brann tece o véu diante dos seus olhos. Um véu esconde uma fraqueza, mas não torna ninguém mais forte, e Sorren bate com mais força do que os seus adversários da arena. Para o preparar, Brann pede-lhe que vença **chefes das ilhas**, todos diferentes: cada um obrigá-lo-á a combater de outra maneira.",
+      "crystals": "Brann pede-lhe que conte cada um dos seus combates nas ilhas, e o seu sorriso alarga-se a cada chefe. O véu está tecido, mas ainda não esconde nada. São precisas pedras para turvar o olhar de um adversário, e lágrimas elementares para que nunca percam o brilho.",
+      "royalSetting": "Brann talha os cristais com uma pequena lima e devolve-lhos. Não sabe cravá-los, e uma pedra mal presa cairia ao primeiro golpe. O **ferreiro real**, no castelo, tratará disso por **{{price, number}}** {emote:unitValues.money}. Entretanto, Brann guarda o véu.",
       "duel": "Brann prende a corrente de cristais, e o véu está finalmente pronto. Um homem observa-o de braços cruzados: é Sorren. Brann dar-lhe-á o véu se o vencer. Sorren defende que uma ferida nunca impediu um bom combatente de ganhar. Por isso, só aceita o duelo com uma condição: antes de começar, far-lhe-á um corte no braço. Brann cerra os dentes, mas deixa a decisão consigo."
     },
     "reminder": [
@@ -2928,6 +2928,14 @@
       "Brann esticou um cordel com guizos à volta do seu acampamento. Você tropeça nele, e tudo começa a tilintar. Muito satisfeito com a sua armadilha, ele ajuda-o a levantar-se e depois recorda-lhe o que espera de si."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "reminderReasons": {
+      "arenaFights": "*Sorren não dá tréguas: precisa de se habituar à arena.*",
+      "weakenedFights": "*Brann perdeu o título porque nunca tinha combatido com uma ferida.*",
+      "veilWeave": "*O véu tem de ser leve, resistente e afastar o olhar das suas feridas.*",
+      "islandBosses": "*Sorren bate com mais força do que os seus adversários da arena: tem de se preparar.*",
+      "crystals": "*Sem estes cristais, o véu não esconde nada.*",
+      "royalSetting": "*Mal presos, os cristais cairiam ao primeiro golpe.*"
+    },
     "duelFear": [
       "Numa ponte de pedra, Brann faz-lhe sinal para se aproximar: Sorren, o rival que tirou o título a Brann, espera-o do outro lado para um duelo. Um pássaro levanta voo, e você atira-se de barriga para baixo atrás do parapeito. Brann ajuda-o a levantar-se e sacode-lhe o casaco. Depois atravessa a ponte para pedir a Sorren que volte noutro dia, quando as suas mãos já não tremerem.",
       "Encontra Brann junto a uma fogueira, com uma panela sobre as brasas. Ele estende-lhe uma tigela de sopa, mas você treme tanto que entorna metade. Ele não faz troça: também ainda se assusta com o menor ruído. Queria propor-lhe um duelo contra Sorren, o rival que tirou o título a Brann, mas esperará que o medo passe.",

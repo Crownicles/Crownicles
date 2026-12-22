@@ -2909,12 +2909,12 @@
       "Brann te desafía a pillarlo por sorpresa. Te acercas de puntillas, cruje una ramita, y su bastón se detiene a un dedo de tu nariz. Con nivel {{playerLevel}}, todavía haces demasiado ruido. Quiere volver a verte en el **nivel {{requiredLevel}}**. Para consolarte, te desliza **{{count}}** {emote:unitValues.token} en la mano."
     ],
     "steps": {
-      "arenaFights": "Brann se detiene en medio del camino y te estrecha la mano: hará el velo para ti. Pero solo se lo dará a alguien que combata en la arena. Te pide que inicies **combates clasificatorios** con {command:fight}. Victoria o derrota, poco le importa: cuenta todos los que inicies a partir de ahora.",
-      "weakenedFights": "Brann ha seguido tus combates y asiente. Se golpea la pierna rígida con el puño: antes de llevar el velo, debes saber lo que es combatir sin estar en plena forma. Te pide que inicies combates clasificatorios **durante una afección**, ya sea por herida, enfermedad o cansancio.",
-      "veilWeave": "Brann escucha el relato de tus combates y se frota la pierna: él pasó por lo mismo. Saca de su bolsa un pequeño marco de madera. Podrá tejer el velo en cuanto le traigas lo necesario.",
-      "islandBosses": "Sentado en la hierba, Brann teje el velo ante tus ojos. Antes de seguir, quiere saber si aguantas frente a alguien más fuerte que tú. Te pide que venzas a **jefes de las islas**, todos distintos.",
-      "crystals": "Brann te hace contar cada uno de tus combates en las islas, y su sonrisa se ensancha con cada jefe. El velo está tejido, pero todavía no oculta nada. Hacen falta piedras y lágrimas elementales para engañar la mirada de un adversario.",
-      "royalSetting": "Brann talla los cristales con una pequeña lima y te los devuelve. Él se queda con el velo, pero no sabe montar estas piedras. El **herrero real**, en el castillo, se encargará por **{{price, number}}** {emote:unitValues.money}.",
+      "arenaFights": "Brann se detiene en medio del camino y te estrecha la mano: hará el velo para ti. A cambio, te enfrentarás a Sorren en su lugar. Pero Sorren no da tregua, y antes tienes que acostumbrarte a la arena. Brann te pide que inicies **combates clasificatorios** con {command:fight}. Victoria o derrota, poco le importa: cuenta todos los que inicies a partir de ahora.",
+      "weakenedFights": "Brann ha seguido tus combates y asiente con la cabeza. Se golpea la pierna rígida con el puño: perdió contra Sorren porque nunca había combatido con una herida. No quiere que te pase lo mismo. Te pide que inicies combates clasificatorios **durante una afección**, ya sea una herida, una enfermedad o el cansancio.",
+      "veilWeave": "Brann escucha el relato de tus combates y se frota la pierna: él pasó por lo mismo. Saca de su bolsa un pequeño marco de madera y te explica su idea. La seda hará que el velo sea ligero, el lino impedirá que se rasgue, y el polvo de plata alejará la mirada de tus heridas. Lo tejerá en cuanto se lo traigas todo.",
+      "islandBosses": "Sentado en la hierba, Brann teje el velo ante tus ojos. Un velo oculta una debilidad, pero no hace más fuerte a nadie, y Sorren golpea más duro que tus adversarios de la arena. Para prepararte, Brann te pide que venzas a **jefes de las islas**, todos diferentes: cada uno te obligará a combatir de otra manera.",
+      "crystals": "Brann te hace contar cada uno de tus combates en las islas, y su sonrisa se ensancha con cada jefe. El velo está tejido, pero todavía no oculta nada. Hacen falta piedras para enturbiar la mirada de un adversario, y lágrimas elementales para que nunca pierdan su brillo.",
+      "royalSetting": "Brann talla los cristales con una lima pequeña y te los devuelve. No sabe engastarlos, y una piedra mal sujeta se caería al primer golpe. El **herrero real**, en el castillo, se encargará de ello por **{{price, number}}** {emote:unitValues.money}. Mientras tanto, Brann guarda el velo.",
       "duel": "Brann sujeta la cadena de cristales, y el velo por fin está listo. Un hombre te observa con los brazos cruzados: es Sorren. Brann te dará el velo si lo vences. Sorren sostiene que una herida nunca ha impedido ganar a un buen combatiente. Por eso solo acepta el duelo con una condición: antes de empezar, te hará un corte en el brazo. Brann aprieta los dientes, pero deja que decidas tú."
     },
     "reminder": [
@@ -2928,6 +2928,14 @@
       "Brann ha tendido un cordel con cascabeles alrededor de su campamento. Se te enredan los pies, y todo empieza a tintinear. Muy satisfecho de su trampa, te ayuda a levantarte y luego te recuerda lo que espera de ti."
     ],
     "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "reminderReasons": {
+      "arenaFights": "*Sorren no da tregua: tienes que acostumbrarte a la arena.*",
+      "weakenedFights": "*Brann perdió su título porque nunca había combatido con una herida.*",
+      "veilWeave": "*El velo debe ser ligero, resistente y alejar la mirada de tus heridas.*",
+      "islandBosses": "*Sorren golpea más duro que tus adversarios de la arena: tienes que prepararte.*",
+      "crystals": "*Sin estos cristales, el velo no oculta nada.*",
+      "royalSetting": "*Mal sujetos, los cristales se caerían al primer golpe.*"
+    },
     "duelFear": [
       "En un puente de piedra, Brann te hace señas para que te acerques: Sorren, el rival que le quitó el título, te espera al otro lado para un duelo. Un pájaro echa a volar, y te tiras boca abajo detrás del pretil. Brann te ayuda a levantarte y te sacude el abrigo. Después cruza el puente para pedirle a Sorren que vuelva otro día, cuando ya no te tiemblen las manos.",
       "Encuentras a Brann junto a un fuego, con una olla sobre las brasas. Te tiende un cuenco de sopa, pero tiemblas tanto que derramas la mitad. No se burla: él también se sobresalta todavía al menor ruido. Quería proponerte un duelo contra Sorren, el rival que le quitó el título, pero esperará a que se te pase el miedo.",
