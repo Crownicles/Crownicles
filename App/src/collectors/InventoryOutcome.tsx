@@ -22,12 +22,11 @@ import {
 } from "@/src/display/Affections";
 import { joinLines } from "@/src/display/Paragraphs";
 import {
-	effectAmount, formatDurationMinutes, itemEffect, natureUnit
+	effectAmount, formatDurationMinutes, itemEffect, MILLISECONDS_PER_MINUTE, natureUnit
 } from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
 import { inventoryItemDetails } from "@/src/components/InventoryItemRow";
 
-const MILLISECONDS_PER_MINUTE = 60_000;
 const MILLISECONDS_PER_HOUR = 60 * MILLISECONDS_PER_MINUTE;
 const EMBLEM_SIZE = 22;
 

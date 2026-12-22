@@ -28,27 +28,10 @@ import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/int
 import { crowniclesInstance } from "../../app";
 import { ItemCategory } from "../../../../Lib/src/constants/ItemConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
-import { quoteMoneyReward } from "../../core/blessings/MoneyReward";
+import { getSellPrice } from "../../core/utils/ItemSalePrice";
 import { MissionsController } from "../../core/missions/MissionsController";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
-
-/**
- * Get the money the player receives when selling the item of the given slot, money blessing included
- * @param slot
- */
-function getSellPrice(slot: InventorySlot): Pick<ReactionCollectorSellItemReaction, "price" | "moneyBlessingBonus"> {
-	const item = slot.getItem();
-	if (slot.itemCategory === ItemCategory.POTION || !item) {
-		return { price: 0 };
-	}
-	const {
-		money, ...bonus
-	} = quoteMoneyReward(getItemValue(item));
-	return {
-		price: money, ...bonus
-	};
-}
 
 function getEndCallback(player: Player) {
 	return async (collector: ReactionCollectorInstance, response: CrowniclesPacket[]): Promise<void> => {

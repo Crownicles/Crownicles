@@ -1,13 +1,14 @@
 import {
 	OwnedPet, PetSex
 } from "ws-packets/src/objects/OwnedPet";
+import { ItemRarity } from "ws-packets/src/objects/ItemRarity";
 import { i18n } from "@/src/translations/i18n";
 import { anyTranslation } from "@/src/translations/RandomTranslation";
 import { AppIcons } from "@/src/AppIcons";
 
 const RARITY_RANGE = {
-	MIN: 0,
-	MAX: 8
+	MIN: ItemRarity.BASIC,
+	MAX: ItemRarity.MYTHICAL
 };
 
 /**
@@ -46,7 +47,7 @@ export function petShortField(pet: Pick<OwnedPet, "typeId" | "sex"> & { nickname
 	});
 }
 
-export function petRarity(pet: OwnedPet): string {
+export function petRarity(pet: Pick<OwnedPet, "rarity">): string {
 	return i18n.t(`items:rarities.${Math.max(RARITY_RANGE.MIN, Math.min(pet.rarity, RARITY_RANGE.MAX))}`);
 }
 

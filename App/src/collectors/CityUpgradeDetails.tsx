@@ -5,12 +5,13 @@ import {
 } from "ws-packets/src/fromServer/collectors";
 import { materialName } from "@/src/display/Resources";
 import {
-	buysMaterials, missingMaterialUnits, upgradeForReaction
+	buysMaterials, missingMaterialUnits, upgradeForReaction, upgradePrice
 } from "@/src/collectors/CityUpgrades";
 import {
 	AMOUNT_UNITS, formatMoney, formatNumber
 } from "@/src/display/Amounts";
 import { Note } from "@/src/design/Primitives";
+import { plainStory } from "@/src/display/Markdown";
 import { Hammer } from "@/src/design/FightIcons";
 import type { RowConfirm } from "@/src/collectors/CityRows";
 import {
@@ -66,6 +67,13 @@ function UpgradeWorkOrder({ upgrade }: { upgrade: CityMobileUpgradeItem }): Reac
 						caption: i18n.t("app:city.anvil.fee"), value: formatNumber(upgrade.upgradeCost), unit: AMOUNT_UNITS.MONEY
 					}
 				]
+				: [],
+			...upgrade.gemCost
+				? [
+					{
+						caption: i18n.t("app:city.anvil.gemFee"), value: formatNumber(upgrade.gemCost), unit: AMOUNT_UNITS.GEM
+					}
+				]
 				: []
 		]} />
 		{upgrade.materials.length > 0
@@ -87,10 +95,15 @@ export function cityUpgradeConfirm(reaction: ReactionCollectorReaction, snapshot
 	if (!upgrade) {
 		return undefined;
 	}
+	const buying = buysMaterials(reaction);
+	const bill = upgradePrice(upgrade, buying);
+	const wording = {
+		level: upgrade.nextLevel, price: plainStory(bill ?? "")
+	};
 	return {
 		icon: Hammer,
-		label: buysMaterials(reaction)
-			? i18n.t("app:city.anvil.buyAndUpgrade")
-			: i18n.t("app:city.anvil.upgrade", { level: upgrade.nextLevel })
+		label: buying
+			? i18n.t("app:city.anvil.buyAndUpgrade", wording)
+			: i18n.t(bill ? "app:city.anvil.upgradeFor" : "app:city.anvil.upgrade", wording)
 	};
 }

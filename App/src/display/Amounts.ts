@@ -33,6 +33,12 @@ export function formatMoney(value: number): string {
 	return formatAmount(value, AMOUNT_UNITS.MONEY);
 }
 
+export function formatMoneyAndGems(money: number, gems: number): string {
+	return i18n.t("app:common.moneyAndGems", {
+		money: formatMoney(money), gems: formatAmount(gems, AMOUNT_UNITS.GEM)
+	});
+}
+
 export function formatGlory(value: number): string {
 	return formatAmount(value, AMOUNT_UNITS.GLORY);
 }

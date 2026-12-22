@@ -35,7 +35,13 @@ export const EQUIPPED_SLOT = 0;
 
 /** An item where the inventory shows it: worn, or kept in a numbered reserve slot. */
 export type InventoryItem = {
-	item: ItemWithDetails; kind: ItemKind; slot: number; equipped: boolean;
+	item: ItemWithDetails;
+	kind: ItemKind;
+	slot: number;
+	equipped: boolean;
+
+	/** What selling it pays, told before the second tap that sells it. */
+	sellPrice?: number;
 };
 
 /** What the rest of the inventory decides about an item: whether it can be put away, whether the daily bonus is ready. */
@@ -98,11 +104,14 @@ const sellsThisItem: ReactionMatcher = (reaction, entry) => reaction.type === SE
 	&& reaction.data.slot === entry.slot
 	&& reaction.data.item.category === entry.item.itemCategory;
 
-/** How to recognise, in the menu the server opens, the reaction aimed at the tapped item. */
+/**
+ * How to recognise, in the menu the server opens, the reaction aimed at the tapped item. A sale only goes through at the
+ * price that was confirmed: if it moved since, the menu opens and tells the new one.
+ */
 const REACTION_MATCHERS: Record<MenuAction, ReactionMatcher> = {
 	[ITEM_ACTIONS.DRINK]: (reaction, entry) => reaction.type === DRINK_REACTION_KINDS.POTION && reaction.data.potion.id === entry.item.id,
 	[ITEM_ACTIONS.DAILY]: (reaction, entry) => reaction.type === DAILY_BONUS_REACTION_KINDS.OBJECT && reaction.data.object.id === entry.item.id,
-	[ITEM_ACTIONS.SELL]: sellsThisItem,
+	[ITEM_ACTIONS.SELL]: (reaction, entry) => sellsThisItem(reaction, entry) && reaction.type === SELL_REACTION_KINDS.ITEM && reaction.data.price === entry.sellPrice,
 	[ITEM_ACTIONS.DISCARD]: sellsThisItem
 };
 

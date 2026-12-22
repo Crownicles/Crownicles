@@ -1,46 +1,5 @@
+import { SHOP_ITEM_KEYS } from "ws-packets/src/objects/ShopItem";
 import { i18n } from "@/src/translations/i18n";
-
-/** The numeric ids are defined by Lib's ShopItemType enum and are stable on the wire. */
-const SHOP_ITEM_KEYS = [
-	"dailyPotion",
-	"randomItem",
-	"alterationHeal",
-	"fullRegen",
-	"slotExtension",
-	"moneyMouthBadge",
-	"commonFood",
-	"herbivorousFood",
-	"carnivorousFood",
-	"ultimateFood",
-	"money",
-	"treasure",
-	"kingsFavor",
-	"skipMission",
-	"lovePointsValue",
-	"smallGuildXp",
-	"energyHeal",
-	"bigGuildXp",
-	"questMasterBadge",
-	"token",
-	"plantSlotExtension",
-	"weeklyPlantTier1",
-	"weeklyPlantTier2",
-	"weeklyPlantTier3",
-	"marketAnalysis",
-	"woodCommonBundle",
-	"woodUncommonBundle",
-	"randomMaterialPack",
-	"remoteHarvestTalisman",
-	"tokenCharity",
-	"remedyHerbalTea",
-	"remedyMoonInfusion",
-	"remedyFieryBroth",
-	"remedyStew",
-	"remedyPoultice",
-	"remedyCrystalOintment",
-	"remedyHotSoup",
-	"remedyHealingBalm"
-] as const;
 
 type ShopItemReference = { shopItemId: number };
 

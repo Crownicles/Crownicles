@@ -9,7 +9,9 @@ import {
 import {
 	buysMaterials, upgradeForReaction, upgradeTotalCost
 } from "@/src/collectors/CityUpgrades";
-import { formatMoney } from "@/src/display/Amounts";
+import {
+	AMOUNT_UNITS, formatAmount, formatMoney
+} from "@/src/display/Amounts";
 import { formatTimeUntil } from "@/src/display/ItemEffects";
 import {
 	CircleAlert, Clock3, Coins, HeartPulse
@@ -18,9 +20,10 @@ import type { Lock } from "@/src/design/Sections";
 import { gameRules } from "@/src/rules/GameRules";
 import { i18n } from "@/src/translations/i18n";
 
-const missingMoney = (amount: number): Lock => ({
-	reason: i18n.t("app:city.locks.missingMoney", { amount: formatMoney(Math.max(0, amount)) }), icon: Coins
+const missingAmount = (amount: string): Lock => ({
+	reason: i18n.t("app:city.locks.missingMoney", { amount }), icon: Coins
 });
+const missingMoney = (amount: number): Lock => missingAmount(formatMoney(Math.max(0, amount)));
 const blocked = (key: string): Lock => ({
 	reason: i18n.t(key), icon: CircleAlert
 });
@@ -83,9 +86,11 @@ function upgradeLock(reaction: ReactionCollectorReaction, snapshot: CityMobileSn
 		return blocked("app:city.locks.missingMaterials");
 	}
 	const shortfall = upgradeTotalCost(upgrade, buying) - (playerMoney ?? 0);
-
-	// The royal blacksmith also asks for gems, which the snapshot does not price: coins may well be enough.
-	return shortfall > 0 ? missingMoney(shortfall) : blocked("app:city.locks.unavailable");
+	if (shortfall > 0) {
+		return missingMoney(shortfall);
+	}
+	const missingGems = (upgrade.gemCost ?? 0) - (snapshot?.royalBlacksmith?.playerGems ?? 0);
+	return missingGems > 0 ? missingAmount(formatAmount(missingGems, AMOUNT_UNITS.GEM)) : blocked("app:city.locks.unavailable");
 }
 
 type ItemMatcher = (candidate: {

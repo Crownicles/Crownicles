@@ -47,6 +47,7 @@ function upgradeItemSnapshot(item: {
 	};
 	nextLevel?: number;
 	upgradeCost: number;
+	gemCost?: number;
 	missingMaterialsCost: number;
 	hasAllMaterials: boolean;
 	canUpgrade: boolean;
@@ -59,6 +60,7 @@ function upgradeItemSnapshot(item: {
 		...itemSnapshot(item),
 		nextLevel: item.nextLevel ?? item.details.itemLevel + 1,
 		upgradeCost: item.upgradeCost,
+		...item.gemCost === undefined ? {} : { gemCost: item.gemCost },
 		missingMaterialsCost: item.missingMaterialsCost,
 		hasAllMaterials: item.hasAllMaterials,
 		canUpgrade: item.canUpgrade,

@@ -6,7 +6,9 @@ import {
 } from "ws-packets/src/objects/PetManagement";
 import { Note } from "@/src/design/Primitives";
 import { formatMoney } from "@/src/display/Amounts";
-import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import {
+	formatDurationMinutes, MILLISECONDS_PER_MINUTE
+} from "@/src/display/ItemEffects";
 import {
 	petIcon, petName
 } from "@/src/display/PetDisplay";
@@ -22,7 +24,6 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 
 const TOAST_EMBLEM_SIZE = 24;
 
-const MILLISECONDS_PER_MINUTE = 60_000;
 function statusMessage(status: PetFreeStatus): string {
 	if (!status.foundPet) {
 		return i18n.t("app:pet.noPet");

@@ -4,6 +4,11 @@ import { SupportItem } from "../../objects/SupportItem";
 import { MainItem } from "../../objects/MainItem";
 import { PlantId } from "../../objects/PlantId";
 
+/** An item kept in reserve, with what selling it pays right now. */
+export type SellableItem<Item> = {
+	display: Item; slot: number; sellPrice: number;
+};
+
 export class InventoryRes extends FromServerPacket {
 	public static readonly wireName = "InventoryRes";
 
@@ -20,22 +25,13 @@ export class InventoryRes extends FromServerPacket {
 		/** First doses of remedies waiting for a free slot. */
 		pendingDoses: number;
 		object: SupportItem;
-		backupWeapons: {
-			display: MainItem;
-			slot: number;
-		}[];
-		backupArmors: {
-			display: MainItem;
-			slot: number;
-		}[];
+		backupWeapons: SellableItem<MainItem>[];
+		backupArmors: SellableItem<MainItem>[];
 		backupPotions: {
 			display: SupportItem;
 			slot: number;
 		}[];
-		backupObjects: {
-			display: SupportItem;
-			slot: number;
-		}[];
+		backupObjects: SellableItem<SupportItem>[];
 		slots: {
 			weapons: number;
 			armors: number;

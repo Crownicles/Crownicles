@@ -7,10 +7,11 @@ import {
 import { plainStory } from "@/src/display/Markdown";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import { Lock } from "@/src/design/Sections";
-import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import {
+	formatDurationMinutes, MILLISECONDS_PER_MINUTE
+} from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
 
-const MILLISECONDS_PER_MINUTE = 60_000;
 
 export type PlayerEffect = ProfileRes["effect"];
 

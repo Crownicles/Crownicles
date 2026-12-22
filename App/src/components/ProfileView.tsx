@@ -20,15 +20,15 @@ import {
 } from "@/src/display/Amounts";
 import { Theme } from "@/src/design/Theme";
 import { i18n } from "@/src/translations/i18n";
-import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import {
+	formatDurationMinutes, MILLISECONDS_PER_MINUTE
+} from "@/src/display/ItemEffects";
+import { petRarity } from "@/src/display/PetDisplay";
 import { gameRules } from "@/src/rules/GameRules";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
 
-const MILLISECONDS_PER_MINUTE = 60_000;
-const PET_RARITY_MIN = 0;
-const PET_RARITY_MAX = 8;
 const CAMPAIGN_COMPLETE = 100;
 const UNRANKED_GLORY = -1;
 const STANDING_EMBLEM_SIZE = 40;
@@ -108,8 +108,7 @@ function petLabel(profile: ProfileRes): string {
 	const { pet } = profile;
 	const icon = AppIcons.getIcon(`pets.${pet.typeId}.${pet.sex === "f" ? "emoteFemale" : "emoteMale"}`);
 	const typeName = i18n.t(`models:pets:${pet.typeId}`, { context: pet.sex === "f" ? "female" : "male" });
-	const rarity = i18n.t(`items:rarities.${Math.min(PET_RARITY_MAX, Math.max(PET_RARITY_MIN, pet.rarity))}`);
-	return `${icon} ${pet.nickname || typeName} · ${rarity}`;
+	return `${icon} ${pet.nickname || typeName} · ${petRarity(pet)}`;
 }
 
 /** What the player carries, right under who they are. */

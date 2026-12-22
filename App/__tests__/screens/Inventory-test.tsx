@@ -72,7 +72,7 @@ function inventory(): InventoryData {
 		},
 		backupWeapons: [
 			{
-				display: weapon, slot: 2
+				display: weapon, slot: 2, sellPrice: 50
 			}
 		],
 		backupArmors: [],
@@ -280,7 +280,7 @@ describe("inventory views", () => {
 		await fireEvent.press(screen.getByRole("tab", { name: "app:inventory.views.reserve" }));
 		await fireEvent.press(screen.getByRole("button", { name: "models:weapons.7" }));
 		await fireEvent.press(screen.getByRole("button", { name: "app:inventory.actions.sell" }));
-		expect(screen.getByText("app:sale.confirmSell")).toBeTruthy();
+		expect(screen.getByText("app:sale.confirmSellFor")).toBeTruthy();
 		expect(request).not.toHaveBeenCalled();
 
 		await fireEvent.press(screen.getByRole("button", { name: "app:inventory.actions.confirm" }));
@@ -353,7 +353,7 @@ describe("inventory views", () => {
 		const data = inventory();
 		data.backupObjects = [
 			{
-				display: data.object, slot: 1
+				display: data.object, slot: 1, sellPrice: 30
 			}
 		];
 		data.object = {

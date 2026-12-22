@@ -3,7 +3,9 @@ import { PetSex } from "ws-packets/src/objects/OwnedPet";
 import {
 	petIcon, petTypeName
 } from "@/src/display/PetDisplay";
-import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import {
+	formatDurationMinutes, MILLISECONDS_PER_MINUTE
+} from "@/src/display/ItemEffects";
 import {
 	biomeName, isExpeditionLocationType
 } from "@/src/display/PetExpedition";
@@ -12,7 +14,6 @@ import { randomTranslation } from "@/src/translations/RandomTranslation";
 
 const KEY = "commands:shop.shopItems.lovePointsValue";
 const APP_KEY = "app:city.checkup";
-const MILLISECONDS_PER_MINUTE = 60_000;
 
 function shortPet(typeId: number, sex: PetSex, nickname?: string): string {
 	return i18n.t("commands:pet.shortPetField", {

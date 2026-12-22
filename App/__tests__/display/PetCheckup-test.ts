@@ -10,7 +10,10 @@ jest.mock("@/src/display/PetDisplay", () => ({
 	petIcon: (): string => "petIcon",
 	petTypeName: (): string => "petName"
 }));
-jest.mock("@/src/display/ItemEffects", () => ({ formatDurationMinutes: (minutes: number): string => `duration:${minutes}` }));
+jest.mock("@/src/display/ItemEffects", () => ({
+	MILLISECONDS_PER_MINUTE: 60_000,
+	formatDurationMinutes: (minutes: number): string => `duration:${minutes}`
+}));
 
 const KEY = "commands:shop.shopItems.lovePointsValue";
 

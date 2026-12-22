@@ -35,6 +35,7 @@ import { hoursToMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
 import { isPlantInventoryLinkedToHome } from "../../core/utils/PlantDeliveryUtils";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 import { splitInventorySlots } from "../../core/utils/ItemSlotUtils";
+import { getSellPrice } from "../../core/utils/ItemSalePrice";
 import PlayerCookingRecipe from "../../core/database/game/models/PlayerCookingRecipe";
 
 function buildMainItemBackups(
@@ -43,10 +44,12 @@ function buildMainItemBackups(
 ): {
 	display: ReturnType<MainItem["getDisplayPacket"]>;
 	slot: number;
+	sellPrice: number;
 }[] {
 	return items.map(item => ({
 		display: (item.getItem() as MainItem).getDisplayPacket(item.itemLevel, item.itemEnchantmentId ?? undefined, maxStats),
-		slot: item.slot
+		slot: item.slot,
+		sellPrice: getSellPrice(item).price
 	}));
 }
 
@@ -68,10 +71,12 @@ function buildObjectBackups(
 ): {
 	display: ReturnType<ObjectItem["getDisplayPacket"]>;
 	slot: number;
+	sellPrice: number;
 }[] {
 	return items.map(item => ({
 		display: (item.getItem() as ObjectItem).getDisplayPacket(maxStats),
-		slot: item.slot
+		slot: item.slot,
+		sellPrice: getSellPrice(item).price
 	}));
 }
 

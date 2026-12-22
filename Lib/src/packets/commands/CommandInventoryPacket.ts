@@ -14,6 +14,11 @@ export class CommandInventoryPacketReq extends CrowniclesPacket {
 	};
 }
 
+/** An item kept in reserve, with what selling it pays right now. */
+export type SellableItem<Details> = {
+	display: Details; slot: number; sellPrice: number;
+};
+
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandInventoryPacketRes extends CrowniclesPacket {
 	foundPlayer!: boolean;
@@ -27,18 +32,12 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 		remedyPocket?: SupportItemDetails;
 		pendingDoses: number;
 		object: SupportItemDetails;
-		backupWeapons: {
-			display: MainItemDetails; slot: number;
-		}[];
-		backupArmors: {
-			display: MainItemDetails; slot: number;
-		}[];
+		backupWeapons: SellableItem<MainItemDetails>[];
+		backupArmors: SellableItem<MainItemDetails>[];
 		backupPotions: {
 			display: SupportItemDetails; slot: number;
 		}[];
-		backupObjects: {
-			display: SupportItemDetails; slot: number;
-		}[];
+		backupObjects: SellableItem<SupportItemDetails>[];
 		slots: {
 			weapons: number;
 			armors: number;

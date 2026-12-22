@@ -53,7 +53,9 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useExpandedEntry } from "@/src/design/useExpandedEntry";
 import { AppIcons } from "@/src/AppIcons";
 import { formatNumber } from "@/src/display/Amounts";
-import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import {
+	formatDurationMinutes, MILLISECONDS_PER_MINUTE
+} from "@/src/display/ItemEffects";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -88,7 +90,6 @@ const GUILD_PAGES = [
 const PAGE_ICONS = {
 	storage: "foods.commonFood", shelter: "city.guildDomain.shelter", domain: "city.guildDomain.menu", rankings: "top.congrats", leave: "city.exit"
 } as const;
-const MILLISECONDS_PER_MINUTE = 60_000;
 
 const useStyles = createStyles(colors => ({
 	links: { marginTop: Theme.spacing.xxl },

@@ -22,7 +22,7 @@ import { useExpandedEntry } from "@/src/design/useExpandedEntry";
 import { Clock3 } from "@/src/design/FightIcons";
 import { formatNumber } from "@/src/display/Amounts";
 import {
-	formatDurationMinutes, givesDailyBonus
+	formatDurationMinutes, givesDailyBonus, MILLISECONDS_PER_MINUTE
 } from "@/src/display/ItemEffects";
 import {
 	materialName, plantName, sortByMaterialName
@@ -44,7 +44,6 @@ const EQUIPPED_SLOT_COUNT = 1;
 
 /** The pocket has no numbered place: this one only tells its row apart from the others. */
 const REMEDY_POCKET_SLOT = -1;
-const MILLISECONDS_PER_MINUTE = 60_000;
 
 /** The same emoji the Discord inventory uses, so the two front ends name a category the same way. */
 const VIEW_ICONS: Record<InventoryView, string> = {
@@ -149,7 +148,7 @@ function InventoryReserve({
 			<ExpandableList>{items.length > 0
 				? items.map(item => <Fragment key={item.slot}>{rows.render(
 					{
-						item: item.display, kind: category.equipped, slot: item.slot, equipped: false
+						item: item.display, kind: category.equipped, slot: item.slot, equipped: false, ..."sellPrice" in item ? { sellPrice: item.sellPrice } : {}
 					},
 					category
 				)}</Fragment>)

@@ -24,7 +24,9 @@ import { materialUnits } from "@/src/collectors/CityRecycleDetails";
 import {
 	missingMaterialUnits, upgradeForReaction
 } from "@/src/collectors/CityUpgrades";
-import { formatMoney } from "@/src/display/Amounts";
+import {
+	formatMoney, formatMoneyAndGems
+} from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
 
 const CITY_SUBTITLE_KEYS: Partial<Record<ReactionCollectorReaction["type"], string>> = {
@@ -149,7 +151,7 @@ function contextualSubtitle(reaction: ReactionCollectorReaction, snapshot: CityM
 }
 
 function enchantSubtitle(snapshot: CityMobileSnapshot | undefined): string | undefined {
-	return snapshot?.enchanter ? `${AppIcons.getIcon(`enchantmentTypes.${snapshot.enchanter.enchantmentType}`)} ${i18n.t(`items:enchantments.${snapshot.enchanter.enchantmentId}`)} · ${formatMoney(snapshot.enchanter.enchantmentCost.money)} et ${snapshot.enchanter.enchantmentCost.gems} ${AppIcons.getIcon("unitValues.gem")}` : undefined;
+	return snapshot?.enchanter ? `${AppIcons.getIcon(`enchantmentTypes.${snapshot.enchanter.enchantmentType}`)} ${i18n.t(`items:enchantments.${snapshot.enchanter.enchantmentId}`)} · ${formatMoneyAndGems(snapshot.enchanter.enchantmentCost.money, snapshot.enchanter.enchantmentCost.gems)}` : undefined;
 }
 
 /** Ready, or how many materials the blacksmith will sell: the full list waits in the unfolded row. */

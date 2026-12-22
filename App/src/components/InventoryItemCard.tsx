@@ -17,6 +17,7 @@ import {
 } from "@/src/design/Sections";
 import { ItemDetails } from "@/src/components/ItemDetails";
 import { ExpandedEntry } from "@/src/design/useExpandedEntry";
+import { formatMoney } from "@/src/display/Amounts";
 import { TwemojiText } from "@/src/design/TwemojiText";
 import {
 	InventoryItem, InventoryItemActions, ITEM_ACTIONS, ItemAction, ItemActionChoice
@@ -97,15 +98,24 @@ function OtherItemAction({
 	>{actionLabel(choice.action, confirming)}</Button>;
 }
 
+/** The question the second tap answers, with the money it brings when it sells. */
+function confirmationText(action: ItemAction | null, sellPrice: number | undefined): string | undefined {
+	if (action === ITEM_ACTIONS.SELL && sellPrice) {
+		return i18n.t("app:sale.confirmSellFor", { price: formatMoney(sellPrice) });
+	}
+	const confirmation = action ? CONFIRMATIONS[action] : undefined;
+	return confirmation ? i18n.t(confirmation) : undefined;
+}
+
 function OtherItemActions({
-	choices, state
+	choices, state, sellPrice
 }: {
-	choices: ItemActionChoice[]; state: ActionPress;
+	choices: ItemActionChoice[]; state: ActionPress; sellPrice: number | undefined;
 }): ReactNode {
-	const confirmation = state.confirming ? CONFIRMATIONS[state.confirming] : undefined;
+	const confirmation = confirmationText(state.confirming, sellPrice);
 	return <>
 		{choices.length > 0 ? <ButtonRow>{choices.map(choice => <OtherItemAction key={choice.action} choice={choice} state={state} />)}</ButtonRow> : null}
-		{confirmation ? <Note>{i18n.t(confirmation)}</Note> : null}
+		{confirmation ? <Note>{confirmation}</Note> : null}
 		{choices.flatMap(choice => choice.lock ? [<LockHint key={choice.action} lock={choice.lock} />] : [])}
 	</>;
 }
@@ -144,7 +154,7 @@ function ItemActions({
 	const main = isIrreversible(choices[0].action) ? undefined : choices[0];
 	return <>
 		{main ? <MainItemAction choice={main} pending={actions.pending} press={press} badge={badge} /> : null}
-		<OtherItemActions choices={main ? choices.slice(1) : choices} state={{
+		<OtherItemActions choices={main ? choices.slice(1) : choices} sellPrice={entry.sellPrice} state={{
 			confirming, pending: actions.pending, press
 		}} />
 		{refusal ? <Refusal>{refusal}</Refusal> : null}

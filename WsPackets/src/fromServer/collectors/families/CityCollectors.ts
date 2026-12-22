@@ -205,6 +205,9 @@ export type CityMobileItem = {
 export type CityMobileUpgradeItem = CityMobileItem & {
 	nextLevel: number;
 	upgradeCost: number;
+
+	/** Only the royal blacksmith asks for gems on top of the coins. */
+	gemCost?: number;
 	missingMaterialsCost: number;
 	hasAllMaterials: boolean;
 	canUpgrade: boolean;

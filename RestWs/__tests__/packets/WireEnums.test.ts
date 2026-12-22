@@ -1,3 +1,5 @@
+import {SHOP_ITEM_KEYS} from "../../../WsPackets/src/objects/ShopItem";
+import {ShopItemType, ShopItemTypeToString} from "../../../Lib/src/constants/LogsConstants";
 import {BOSS_RECORD_STORIES, FINAL_BOSS_IDS} from "../../../WsPackets/src/objects/BossArchives";
 import {PVE_BOSS_RECORD_STORIES} from "../../../Lib/src/utils/PveBossRecordUtils";
 import {FightConstants} from "../../../Lib/src/constants/FightConstants";
@@ -142,5 +144,12 @@ describe("wire enums mirror their back-end counterpart", () => {
 		["BossRecordStories", BOSS_RECORD_STORIES, PVE_BOSS_RECORD_STORIES]
 	])("%s has the same members in the same order", (_name, wireEnum, libEnum) => {
 		expect(wireEnum).toStrictEqual(libEnum);
+	});
+});
+
+describe("shop items named by the app", () => {
+	it("follow the order of ShopItemType, which only travels as a number", () => {
+		const items = Object.values(ShopItemType).filter((value): value is ShopItemType => typeof value === "number");
+		expect([...SHOP_ITEM_KEYS]).toEqual(items.map(item => ShopItemTypeToString[item]));
 	});
 });

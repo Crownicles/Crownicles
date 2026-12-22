@@ -7,12 +7,14 @@ import {
 	enchantedItemForReaction, enchantmentTransferForReaction, itemSnapshotForReaction
 } from "@/src/collectors/CityItemPresentation";
 import { i18n } from "@/src/translations/i18n";
-import { upgradeForReaction } from "@/src/collectors/CityUpgrades";
+import {
+	buysMaterials, upgradeForReaction, upgradePrice
+} from "@/src/collectors/CityUpgrades";
 
-/** The blacksmith's own fee: materials are gathered first, buying them is only the fallback. The home station is free. */
+/** What confirming the row takes, materials included when it buys them. The home station is free. */
 function upgradeEnd(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string | undefined {
 	const upgrade = upgradeForReaction(reaction, snapshot);
-	return upgrade && upgrade.upgradeCost > 0 ? formatMoney(upgrade.upgradeCost) : undefined;
+	return upgrade ? upgradePrice(upgrade, buysMaterials(reaction)) : undefined;
 }
 
 function enchantmentTransferEnd(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string | undefined {

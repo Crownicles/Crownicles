@@ -76,11 +76,11 @@ describe("blacksmith upgrade", () => {
 		expect(lock?.reason).toMatch(/^Il vous manque 300/u);
 	});
 
-	it("sums the row up: levels, how many materials are missing, and the blacksmith's own fee", () => {
+	it("sums the row up: levels, how many materials are missing, and the whole bill", () => {
 		const snapshot = forge(upgrade());
 
 		expect(cityRowSubtitle(upgradeReaction(true), snapshot)).toBe("Niveau 2 → 3 · 2 matériaux manquants");
-		expect(cityRowEnd(upgradeReaction(true), snapshot)).toMatch(/^1\s000/u);
+		expect(cityRowEnd(upgradeReaction(true), snapshot)).toMatch(/^1\s400/u);
 	});
 
 	it("lays out the work order: levels, the blacksmith's fee, each material and the offer to sell the missing ones", async () => {
@@ -92,7 +92,7 @@ describe("blacksmith upgrade", () => {
 		expect(screen.getByText("1 / 3")).toBeTruthy();
 		expect(screen.getByText("4 / 1")).toBeTruthy();
 		expect(screen.getByText(/Il vous manque 2 matériaux : rassemblez-les, ou laissez le forgeron vous les vendre pour 400/u)).toBeTruthy();
-		expect(cityUpgradeConfirm(upgradeReaction(true), snapshot)?.label).toBe("Acheter les matériaux et améliorer");
+		expect(cityUpgradeConfirm(upgradeReaction(true), snapshot)?.label).toMatch(/^Acheter les matériaux et améliorer · 1\s400/u);
 	});
 
 	it("names the plain upgrade after the level it reaches, without any offer", async () => {
@@ -102,6 +102,28 @@ describe("blacksmith upgrade", () => {
 		await render(<>{cityUpgradeDetails(upgradeReaction(false), snapshot)}</>);
 
 		expect(screen.queryByText(/Il vous manque/u)).toBeNull();
-		expect(cityUpgradeConfirm(upgradeReaction(false), snapshot)?.label).toBe("Améliorer au niveau 3");
+		expect(cityUpgradeConfirm(upgradeReaction(false), snapshot)?.label).toMatch(/^Améliorer au niveau 3 · 1\s000/u);
+	});
+
+	it("announces the gems the royal blacksmith asks for, and names them when they are what is missing", async () => {
+		const reaction = {
+			...upgradeReaction(false), type: CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE
+		} as ReactionCollectorReaction;
+		const snapshot: CityMobileSnapshot = { royalBlacksmith: {
+			status: "ready",
+			playerLevel: 120,
+			requiredPlayerLevel: 100,
+			playerMoney: 5_000,
+			playerGems: 1,
+			upgradeableItems: [upgrade({
+				hasAllMaterials: true, missingMaterialsCost: 0, gemCost: 4
+			})]
+		} };
+		await render(<>{cityUpgradeDetails(reaction, snapshot)}</>);
+
+		expect(screen.getByText("Supplément en gemmes")).toBeTruthy();
+		expect(cityRowEnd(reaction, snapshot)).toMatch(/^1\s000 .* et 4/u);
+		expect(cityUpgradeConfirm(reaction, snapshot)?.label).toMatch(/1\s000 .* et 4/u);
+		expect(cityReactionLock(reaction, snapshot, Date.UTC(2026, 9, 15))?.reason).toMatch(/^Il vous manque 3/u);
 	});
 });

@@ -1,6 +1,9 @@
 import {
 	CITY_REACTION_KINDS, CityMobileSnapshot, CityMobileUpgradeItem, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
+import {
+	formatMoney, formatMoneyAndGems
+} from "@/src/display/Amounts";
 
 type UpgradeReactionData = {
 	slot?: number; itemCategory?: number; buyMaterials?: boolean;
@@ -29,6 +32,15 @@ export function buysMaterials(reaction: ReactionCollectorReaction): boolean {
 /** What the upgrade costs in coins, missing materials included when the blacksmith sells them. */
 export function upgradeTotalCost(upgrade: CityMobileUpgradeItem, buyingMaterials: boolean): number {
 	return upgrade.upgradeCost + (buyingMaterials ? upgrade.missingMaterialsCost : 0);
+}
+
+/** The whole bill as told before paying: coins, missing materials included, then the gems of the royal blacksmith; nothing when it is free. */
+export function upgradePrice(upgrade: CityMobileUpgradeItem, buyingMaterials: boolean): string | undefined {
+	const money = upgradeTotalCost(upgrade, buyingMaterials);
+	if (upgrade.gemCost) {
+		return formatMoneyAndGems(money, upgrade.gemCost);
+	}
+	return money > 0 ? formatMoney(money) : undefined;
 }
 
 export function missingMaterialUnits(upgrade: CityMobileUpgradeItem): number {
