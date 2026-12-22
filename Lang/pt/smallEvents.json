@@ -511,7 +511,7 @@
       "deadDrunk": [
         "Passas por cima de {{playerDisplay}}, estendido no meio do caminho, com uma garrafa vazia na mão. Ressona tão alto que os pássaros se calaram.",
         "{{playerDisplay}} dorme à beira do caminho, ainda agarrado a uma caneca. Nada parece capaz de o acordar.",
-        "Encontras {{playerDisplay}} caído contra um marco, com o hálito carregado de álcool. Viras-lo de lado e segues o teu caminho."
+        "Encontras {{playerDisplay}} caído contra um marco, com o hálito carregado de álcool. Vira-lo de lado e segues o teu caminho."
       ],
       "feverish": [
         "Passas por {{playerDisplay}}, embrulhado num cobertor e mesmo assim coberto de suor. Resmunga sozinho enquanto bate os dentes.",
@@ -934,7 +934,7 @@
     ],
     "givePetGuild_m": [
       "encontras um **{{pet}}** perdido. Embora já tenhas um companheiro, decides levá-lo para o teu grémio para que alguém possa tomar conta dele.",
-      "vês um **{{pet}}** errante que parece ter fome. Dá-lhe os restos da sua última refeição. Ele agradece e parece disposto a seguir-te na tua viagem. Tendo um companheiro, deixas-o ao cuidado da tua guilda."
+      "vês um **{{pet}}** errante que parece ter fome. Dá-lhe os restos da sua última refeição. Ele agradece e parece disposto a seguir-te na tua viagem. Tendo um companheiro, deixa-lo ao cuidado da tua guilda."
     ],
     "givePetGuild_f": [
       "encontras uma **{{pet}}** perdida. Embora já tenhas um companheiro, decides levá-la para o teu grémio para que alguém possa tomar conta dela.",
