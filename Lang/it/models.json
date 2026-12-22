@@ -1157,7 +1157,7 @@
       "name_other": "Colpi sleali"
     },
     "overconfidence": {
-      "customMessage": "si crede già vincitore e abbassa la guardia. Il suo avversario ne approfitta per riprendersi.",
+      "customMessage": "si crede già vincitore: abbassa la guardia e colpisce meno forte. Il suo avversario ne approfitta per riprendersi.",
       "name_one": "Eccesso di sicurezza",
       "name_other": "Eccessi di sicurezza"
     }

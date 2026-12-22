@@ -1157,7 +1157,7 @@
       "name_other": "Golpes desleales"
     },
     "overconfidence": {
-      "customMessage": "ya se cree vencedor y baja la guardia. Su adversario lo aprovecha para recuperarse.",
+      "customMessage": "ya se cree vencedor: baja la guardia y golpea con menos fuerza. Su adversario lo aprovecha para recuperarse.",
       "name_one": "Exceso de confianza",
       "name_other": "Excesos de confianza"
     }
