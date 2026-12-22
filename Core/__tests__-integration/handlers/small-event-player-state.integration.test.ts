@@ -21,6 +21,7 @@ type BadEventModule = typeof import("../../../Lib/src/packets/smallEvents/SmallE
 type HealthAffectedModule = typeof import("../../../Lib/src/packets/events/PlayerHealthAffectedPacket");
 type RandomUtilsModule = typeof import("../../../Lib/src/utils/RandomUtils");
 type ClassConstantsModule = typeof import("../../../Lib/src/constants/ClassConstants");
+type MapCacheModule = typeof import("../../src/core/maps/MapCache");
 type LogsConstantsModule = typeof import("../../../Lib/src/constants/LogsConstants");
 
 const HEALTH_GAIN = 3;
@@ -48,6 +49,10 @@ describe("small event player state", () => {
 		randomUtils = loadProductionModule<RandomUtilsModule>("../../Lib/src/utils/RandomUtils");
 		classConstants = loadProductionModule<ClassConstantsModule>("../../Lib/src/constants/ClassConstants");
 		logsConstants = loadProductionModule<LogsConstantsModule>("../../Lib/src/constants/LogsConstants");
+
+		// The map cache is only filled by the start of the bot: no trip is on the continent here
+		const { MapCache } = loadProductionModule<MapCacheModule>("core/maps/MapCache");
+		MapCache.continentMapLinks = [];
 	});
 
 	afterEach(() => {
