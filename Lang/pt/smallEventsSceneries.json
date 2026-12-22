@@ -104,7 +104,7 @@
       "sleeping": {
         "stories": {
           "forest": [
-            "Exausto da viagem, deita-se contra uma árvore para dormir um pouco. Acordas **{{amount}}** mais tarde. {emote:effects.sleeping}"
+            "exausto da viagem, deita-se contra uma árvore para dormir um pouco. Acordas **{{amount}}** mais tarde. {emote:effects.sleeping}"
           ],
           "mountain": [
             "a subida deu cabo das tuas pernas. Encaixas-te entre dois rochedos e dormes **{{amount}}**. {emote:effects.sleeping}"
@@ -133,7 +133,7 @@
         "stories": {
           "forest": [
             "está a pisar uma armadilha. Quando dás por ti, estás pendurado pelo teu pé. Sair desta armadilha pode demorar muito tempo... perdes **{{amount}}**. {emote:effects.occupied}",
-            "Enquanto caminha, profundamente pensativo, não repara no ramo que está no chão. Tropeça nele e os seus pertences espalham-se. Perdes **{{amount}}**. {emote:effects.occupied}",
+            "enquanto caminha, profundamente pensativo, não repara no ramo que está no chão. Tropeça nele e os seus pertences espalham-se. Perdes **{{amount}}**. {emote:effects.occupied}",
             "ouve um barulho de estrondo vindo de um matagal. A sua curiosidade foi despertada: quer saber do que se trata e vai inspecionar o local. Após **{{amount}}**, desiste sem ter encontrado ou compreendido a origem do barulho que o assustou. {emote:effects.occupied}"
           ],
           "mountain": [
@@ -149,11 +149,11 @@
             "uns sinais gravados numa velha pedra atraem o teu olhar. Passas **{{amount}}** a decifrá-los: é uma lista de compras. {emote:effects.occupied}"
           ],
           "plains": [
-            "Começa a chover. Está prestes a correr para evitar ficar encharcado, mas vê um arco-íris soberbo. Deixa de pensar na chuva e deixa-se absorver pelo espetáculo durante **{{amount}}**. {emote:effects.occupied}",
+            "começa a chover. Está prestes a correr para evitar ficar encharcado, mas vê um arco-íris soberbo. Deixa de pensar na chuva e deixa-se absorver pelo espetáculo durante **{{amount}}**. {emote:effects.occupied}",
             "um rebanho de ovelhas atravessa o caminho, uma a uma. Esperas **{{amount}}** até que a última se decida. {emote:effects.occupied}"
           ],
           "coast": [
-            "Começa a chover. Está prestes a correr para evitar ficar encharcado, mas vê um arco-íris soberbo. Deixa de pensar na chuva e deixa-se absorver pelo espetáculo durante **{{amount}}**. {emote:effects.occupied}",
+            "começa a chover. Está prestes a correr para evitar ficar encharcado, mas vê um arco-íris soberbo. Deixa de pensar na chuva e deixa-se absorver pelo espetáculo durante **{{amount}}**. {emote:effects.occupied}",
             "um pescador emaranhou as suas redes e pede-te uma ajuda. Passas **{{amount}}** a desfazer os nós. {emote:effects.occupied}"
           ],
           "settlement": [
@@ -186,7 +186,7 @@
           "debruças-te sobre a água para ver um peixe, e a tua bolsa aproveita para ir ter com ele. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
         ],
         "settlement": [
-          "Enquanto caminhas no meio de uma multidão, sentes uma mão a meter-se no teu bolso e a aliviar-te os bolsos. Não tens tempo para responder quando o teu Coletor desaparece. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+          "enquanto caminhas no meio de uma multidão, sentes uma mão a meter-se no teu bolso e a aliviar-te os bolsos. Não tens tempo para responder quando o teu Coletor desaparece. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
         ]
       }
     }

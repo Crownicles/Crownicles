@@ -74,8 +74,8 @@
     "healthLost": {
       "stories": {
         "forest": [
-          "i tuoi piedi si impigliano in una radice. Ferito, perdi **{{amount, number}}. {emote:unitValues.lostHealth}**.",
-          "si viene colpiti violentemente da un branco di cinghiali. Non è facile rialzarsi e ripartire, dopo aver perso **{{amount, number}}. {emote:unitValues.lostHealth}**."
+          "i tuoi piedi si impigliano in una radice. Ferito, perdi **{{amount, number}} {emote:unitValues.lostHealth}**.",
+          "si viene colpiti violentemente da un branco di cinghiali. Non è facile rialzarsi e ripartire, dopo aver perso **{{amount, number}} {emote:unitValues.lostHealth}**."
         ],
         "mountain": [
           "una pietra vi rotola sotto il piede, e scivolate giù per qualche metro sul sedere. Perdete **{{amount, number}} {emote:unitValues.lostHealth}**."
@@ -104,7 +104,7 @@
       "sleeping": {
         "stories": {
           "forest": [
-            "Stremati dal viaggio, ci si sdraia contro un albero per dormire un po'. Ci si sveglia **{{amount}}** più tardi. {emote:effects.sleeping}"
+            "stremati dal viaggio, ci si sdraia contro un albero per dormire un po'. Ci si sveglia **{{amount}}** più tardi. {emote:effects.sleeping}"
           ],
           "mountain": [
             "la salita ha avuto la meglio sulle vostre gambe. Vi sistemate tra due rocce e dormite **{{amount}}**. {emote:effects.sleeping}"
@@ -133,17 +133,17 @@
         "stories": {
           "forest": [
             "stai calpestando una trappola. Subito dopo ci si ritrova appesi per un piede. Uscire da questa trappola potrebbe richiedere molto tempo... si perde **{{amount}}**. {emote:effects.occupied}",
-            "Mentre camminate, immersi nei vostri pensieri, non notate il ramo a terra. Si inciampa e le proprie cose si disperdono. Si perde **{{amount}}**. {emote:effects.occupied}",
+            "mentre camminate, immersi nei vostri pensieri, non notate il ramo a terra. Si inciampa e le proprie cose si disperdono. Si perde **{{amount}}**. {emote:effects.occupied}",
             "sentite un forte rumore di schianto provenire dal sottobosco. La vostra curiosità è stata stuzzicata: volete sapere di cosa si tratta e andate a ispezionare la zona. Dopo **{{amount}}**, vi arrendete senza aver trovato o capito la fonte del rumore che vi ha spaventato. {emote:effects.occupied}"
           ],
           "mountain": [
-            "una frana sbarra il sentiero. Vi servono **{{amount}}** per aprirvi un passaggio tra le pietre. {emote:effects.occupied}"
+            "una frana sbarra il sentiero. Ci mettete **{{amount}}** ad aprirvi un passaggio tra le pietre. {emote:effects.occupied}"
           ],
           "desert": [
             "il vostro stivale affonda nella sabbia e non ne esce più. Passate **{{amount}}** a scavare per ritrovarlo. {emote:effects.occupied}"
           ],
           "swamp": [
-            "affondate nella melma fino alle ginocchia. Vi servono **{{amount}}** per venirne fuori, una gamba dopo l'altra. {emote:effects.occupied}"
+            "affondate nella melma fino alle ginocchia. Ci mettete **{{amount}}** a venirne fuori, una gamba dopo l'altra. {emote:effects.occupied}"
           ],
           "ruins": [
             "dei segni incisi su una vecchia pietra attirano il vostro sguardo. Passate **{{amount}}** a decifrarli: è una lista della spesa. {emote:effects.occupied}"
@@ -186,7 +186,7 @@
           "vi sporgete sull'acqua per guardare un pesce, e il vostro borsellino ne approfitta per raggiungerlo. Perdete **{{amount, number}} {emote:unitValues.lostMoney}**."
         ],
         "settlement": [
-          "Mentre camminate tra la folla, sentite una mano infilarsi in tasca e alleggerirvi le tasche. Non avete il tempo di replicare che il vostro Raccoglitore è scomparso. Avete perso **{{amount, number}} {emote:unitValues.lostMoney}**."
+          "mentre camminate tra la folla, sentite una mano infilarsi in tasca e alleggerirvi le tasche. Non avete il tempo di replicare che il borseggiatore è scomparso. Avete perso **{{amount, number}} {emote:unitValues.lostMoney}**."
         ]
       }
     }

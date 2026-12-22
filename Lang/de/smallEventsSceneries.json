@@ -133,7 +133,7 @@
         "stories": {
           "forest": [
             "treten Sie in eine Falle. Im nächsten Moment hängen Sie an Ihrem Fuß. Sie verlieren **{{amount}}**. {emote:effects.occupied}",
-            "Während Sie in Gedanken versunken durch die Gegend laufen, bemerken Sie den Ast am Boden nicht. Du stolperst darüber und deine Sachen werden verstreut. Du verlierst **{{amount}}**. {emote:effects.occupied}",
+            "Während Sie in Gedanken versunken durch die Gegend laufen, bemerken Sie den Ast am Boden nicht. Sie stolpern darüber, und Ihre Sachen werden verstreut. Sie verlieren **{{amount}}**. {emote:effects.occupied}",
             "hören Sie ein lautes, krachendes Geräusch aus dem Unterholz. Ihre Neugier ist geweckt: Sie wollen wissen, was es damit auf sich hat, und sehen sich in der Gegend um. Nach **{{amount}}** geben Sie auf, ohne den Ursprung des Geräusches, das Sie aufgeschreckt hat, gefunden oder verstanden zu haben. {emote:effects.occupied}"
           ],
           "mountain": [
