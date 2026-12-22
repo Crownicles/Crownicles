@@ -65,7 +65,7 @@ describe("sky calendar refresh", () => {
 			return Promise.resolve();
 		});
 		contribute = vi.spyOn(BlessingManager.getInstance(), "contributeFromSky").mockResolvedValue(false);
-		vi.spyOn(BlessingManager.getInstance(), "hasActiveBlessing").mockReturnValue(false);
+		vi.spyOn(BlessingManager.getInstance(), "canSkyFeedPool").mockReturnValue(true);
 		vi.spyOn(CrowniclesCoreMetrics, "setSkyCalendarDaysAhead").mockImplementation(() => undefined);
 		vi.mocked(sources.fetchNeoWsApproaches).mockResolvedValue(weekOfPasses);
 		vi.mocked(sources.fetchCadDailyApproaches).mockResolvedValue([]);
@@ -82,6 +82,23 @@ describe("sky calendar refresh", () => {
 	});
 
 	const ofType = (type: string): string[] => memory.events.filter(event => event.type === type).map(event => event.externalId);
+
+	it("only plans the nights the data covers whole, the last morning not being fetched yet", async () => {
+		await SkyRefresh.run(NOW);
+		const nights = new Set(ofType(SKY_EVENT_TYPES.RENDEZVOUS).map(id => id.split("@")[0]));
+		expect([...nights]).toEqual([
+			"2026-12-22",
+			"2026-12-23",
+			"2026-12-24",
+			"2026-12-25",
+			"2026-12-26",
+			"2026-12-27"
+		]);
+
+		// The next day brings the data of the morning after, and the night is planned then
+		await SkyRefresh.run(new Date(NOW.getTime() + DAY));
+		expect(ofType(SKY_EVENT_TYPES.RENDEZVOUS)).toContain("2026-12-28@2026 A6");
+	});
 
 	it("plans a week of asteroids ahead, once", async () => {
 		await SkyRefresh.run(NOW);
@@ -133,13 +150,13 @@ describe("sky calendar refresh", () => {
 		expect(ofType(SKY_EVENT_TYPES.GRAZER)).toEqual(["2026 WZ4@2026-12-25"]);
 	});
 
-	it("feeds the pool once with a grazer, at its closest approach, unless a blessing runs", async () => {
+	it("feeds the pool once with a grazer, at its closest approach, a blessing delaying it", async () => {
 		memory.add(SKY_EVENT_TYPES.GRAZER, {
 			asteroid: {
 				name: "Testum", distanceLunar: 0.5, diameterMeters: 5, hazardous: false, closeApproach: NOW.getTime() - HOUR
 			}
 		}, { start: new Date(NOW.getTime() - 4 * HOUR) });
-		vi.spyOn(BlessingManager.getInstance(), "hasActiveBlessing").mockReturnValueOnce(true);
+		vi.spyOn(BlessingManager.getInstance(), "canSkyFeedPool").mockReturnValueOnce(false);
 		await SkyRefresh.run(NOW);
 		expect(contribute).not.toHaveBeenCalled();
 		await SkyRefresh.run(NOW);
@@ -149,8 +166,8 @@ describe("sky calendar refresh", () => {
 	});
 
 	describe("fireballs", () => {
-		const record = (id: string, date: Date): { id: string; date: Date; radiatedEnergy: number; impactEnergy: number } => ({
-			id, date, radiatedEnergy: 5, impactEnergy: 0.2
+		const record = (id: string, date: Date): { id: string; date: Date; impactEnergy: number } => ({
+			id, date, impactEnergy: 0.2
 		});
 
 		it("keeps the fireballs known when the watch begins as already fallen", async () => {

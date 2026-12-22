@@ -3432,17 +3432,17 @@
     "badge": "{emote:badges.sky_observer} You get the **Sky Watcher** badge!",
     "idle": "You sweep the sky with your telescope, without noticing anything new. {{moon}} {{daytime}}",
     "moonPhases": {
-      "newMoon": "The new moon cannot be seen.",
-      "waxingCrescent": "A thin crescent moon grows from one evening to the next.",
-      "firstQuarter": "The Moon is in its first quarter.",
-      "waxingGibbous": "The Moon is almost full and is still growing.",
-      "fullMoon": "The Moon is full.",
-      "waningGibbous": "The Moon, still almost round, is starting to shrink.",
-      "lastQuarter": "The Moon is in its last quarter.",
-      "waningCrescent": "Only a thin crescent of the Moon is left."
+      "newMoon": "{emote:sky.moonPhases.newMoon} The new moon cannot be seen.",
+      "waxingCrescent": "{emote:sky.moonPhases.waxingCrescent} A thin crescent moon grows from one evening to the next.",
+      "firstQuarter": "{emote:sky.moonPhases.firstQuarter} The Moon is in its first quarter.",
+      "waxingGibbous": "{emote:sky.moonPhases.waxingGibbous} The Moon is almost full and is still growing.",
+      "fullMoon": "{emote:sky.moonPhases.fullMoon} The Moon is full.",
+      "waningGibbous": "{emote:sky.moonPhases.waningGibbous} The Moon, still almost round, is starting to shrink.",
+      "lastQuarter": "{emote:sky.moonPhases.lastQuarter} The Moon is in its last quarter.",
+      "waningCrescent": "{emote:sky.moonPhases.waningCrescent} Only a thin crescent of the Moon is left."
     },
     "night": "It is night.",
     "day": "It is daytime.",
-    "nextRendezvous": "The astronomer told you about a meeting time: **{{name}}**, {{time}}."
+    "nextRendezvous": "The astronomer told you about a rendezvous: **{{name}}**, {{time}}, to watch until {{end}}."
   }
 }

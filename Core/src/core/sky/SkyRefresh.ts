@@ -142,8 +142,16 @@ async function refreshAsteroids(now: Date): Promise<void> {
 	const approaches = {
 		approaches: fetched.data, source: fetched.source
 	};
-	for (const day of calendarDays(now)) {
+	const days = calendarDays(now);
+	for (const day of days) {
 		await planDayObject(day, approaches);
+	}
+
+	/*
+	 * The night of the last day ends on the morning after it, which the data may not reach yet: the sources give UTC days.
+	 * An announced night never changes, so it is only planned once the data covers it whole
+	 */
+	for (const day of days.slice(0, -1)) {
 		await planNight(day, approaches, now);
 	}
 }
@@ -390,8 +398,8 @@ async function refreshAuroraForecasts(now: Date): Promise<void> {
 }
 
 /**
- * At its closest approach, a grazer makes the Echo Stones add their share to the blessing pool. A running blessing delays
- * it, for the pool is emptied when it ends
+ * At its closest approach, a grazer makes the Echo Stones add their share to the blessing pool. A blessing running, or
+ * already triggered today, delays it
  */
 export async function feedPoolWithGrazers(now: Date): Promise<void> {
 	const delay = hoursToMilliseconds(SkyConstants.GRAZER.POOL_CONTRIBUTION_DELAY_HOURS);
@@ -404,7 +412,7 @@ export async function feedPoolWithGrazers(now: Date): Promise<void> {
 async function feedPoolWithGrazer(grazer: SkyEvent, now: Date, delay: number): Promise<void> {
 	const { asteroid } = grazer.getPayload<typeof SKY_EVENT_TYPES.GRAZER>();
 	const sinceApproach = now.getTime() - asteroid.closeApproach;
-	if (grazer.contributedAt || sinceApproach < 0 || sinceApproach > delay || BlessingManager.getInstance().hasActiveBlessing()) {
+	if (grazer.contributedAt || sinceApproach < 0 || sinceApproach > delay || !BlessingManager.getInstance().canSkyFeedPool()) {
 		return;
 	}
 	if (await SkyEvents.claimContribution(grazer.id, now)) {

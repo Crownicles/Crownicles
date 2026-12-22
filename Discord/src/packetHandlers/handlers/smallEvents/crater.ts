@@ -15,7 +15,7 @@ export default class CraterSmallEventHandler {
 			return;
 		}
 		const lng = interaction.userLanguage;
-		const story = StringUtils.getRandomTranslation("smallEvents:crater.stories", lng, SkyDisplayUtils.getRoadParams(packet.fireball, lng));
+		const story = StringUtils.getRandomTranslation("smallEvents:crater.stories", lng, SkyDisplayUtils.getRoadParams(packet.road, lng));
 		await interaction.editReply({
 			embeds: [
 				new CrowniclesSmallEventEmbed(

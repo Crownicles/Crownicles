@@ -3432,17 +3432,17 @@
     "badge": "{emote:badges.sky_observer} ¡Consigues la insignia **Observador del cielo**!",
     "idle": "Recorres el cielo con el catalejo, sin ver nada nuevo. {{moon}} {{daytime}}",
     "moonPhases": {
-      "newMoon": "La luna nueva no se ve.",
-      "waxingCrescent": "Una fina luna creciente va aumentando cada noche.",
-      "firstQuarter": "La Luna está en cuarto creciente.",
-      "waxingGibbous": "La Luna está casi llena y sigue creciendo.",
-      "fullMoon": "La Luna está llena.",
-      "waningGibbous": "La Luna, todavía casi redonda, empieza a menguar.",
-      "lastQuarter": "La Luna está en cuarto menguante.",
-      "waningCrescent": "De la Luna solo queda una fina franja."
+      "newMoon": "{emote:sky.moonPhases.newMoon} La luna nueva no se ve.",
+      "waxingCrescent": "{emote:sky.moonPhases.waxingCrescent} Una fina luna creciente va aumentando cada noche.",
+      "firstQuarter": "{emote:sky.moonPhases.firstQuarter} La Luna está en cuarto creciente.",
+      "waxingGibbous": "{emote:sky.moonPhases.waxingGibbous} La Luna está casi llena y sigue creciendo.",
+      "fullMoon": "{emote:sky.moonPhases.fullMoon} La Luna está llena.",
+      "waningGibbous": "{emote:sky.moonPhases.waningGibbous} La Luna, todavía casi redonda, empieza a menguar.",
+      "lastQuarter": "{emote:sky.moonPhases.lastQuarter} La Luna está en cuarto menguante.",
+      "waningCrescent": "{emote:sky.moonPhases.waningCrescent} De la Luna solo queda una fina franja."
     },
     "night": "Es de noche.",
     "day": "Es de día.",
-    "nextRendezvous": "El astrónomo te ha anunciado una cita: **{{name}}**, {{time}}."
+    "nextRendezvous": "El astrónomo te anunció una cita: **{{name}}**, {{time}}, para observar hasta las {{end}}."
   }
 }

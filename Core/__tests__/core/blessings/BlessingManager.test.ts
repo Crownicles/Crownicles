@@ -381,6 +381,49 @@ describe("BlessingManager", () => {
 		});
 	});
 
+	describe("feeding from the sky", () => {
+		const oneDayAgo = (): Date => new Date(Date.now() - 24 * 60 * 60 * 1000);
+
+		it("only feeds a closed pool, on a day without any blessing yet", () => {
+			expect(createManager(null).canSkyFeedPool()).toBe(false);
+			expect(createManager(createMockBlessing()).canSkyFeedPool()).toBe(true);
+			expect(createManager(createMockBlessing({ lastBlessingTriggeredAt: oneDayAgo() })).canSkyFeedPool()).toBe(true);
+			expect(createManager(createMockBlessing({ lastBlessingTriggeredAt: new Date() })).canSkyFeedPool()).toBe(false);
+
+			// An ended blessing not closed yet would empty the pool when closing
+			expect(createManager(createMockBlessing({
+				activeBlessingType: BlessingType.MONEY_BOOST, blessingEndAt: oneDayAgo()
+			})).canSkyFeedPool()).toBe(false);
+		});
+
+		it("adds its share of the threshold without any contributor", async () => {
+			const mockBlessing = createMockBlessing({
+				poolAmount: 100, poolThreshold: 5000
+			});
+			const manager = createManager(mockBlessing);
+
+			expect(await manager.contributeFromSky(0.2)).toBe(false);
+			expect(mockBlessing.poolAmount).toBe(1100);
+			expect(mockBlessing.save).toHaveBeenCalledOnce();
+			expect(manager.getTopContributor()).toBeNull();
+		});
+
+		it("triggers the blessing of the whole server when the pool overflows", async () => {
+			const mockBlessing = createMockBlessing({
+				poolAmount: 4900, poolThreshold: 5000, poolStartedAt: oneDayAgo()
+			});
+
+			expect(await createManager(mockBlessing).contributeFromSky(0.2)).toBe(true);
+			expect(mockBlessing.activeBlessingType).not.toBe(BlessingType.NONE);
+			expect(mockBlessing.lastTriggeredByKeycloakId).toBe(BlessingConstants.SKY_TRIGGER);
+			expect(mockBlessing.poolAmount).toBe(0);
+		});
+
+		it("does nothing without a pool", async () => {
+			expect(await createManager(null).contributeFromSky(0.2)).toBe(false);
+		});
+	});
+
 	describe("forceReset", () => {
 		it("should reset all blessing state", async () => {
 			const mockBlessing = createMockBlessing({

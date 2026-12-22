@@ -3432,17 +3432,17 @@
     "badge": "{emote:badges.sky_observer} Ottenete il distintivo **Osservatore del cielo**!",
     "idle": "Scrutate il cielo con il cannocchiale, senza notare nulla di nuovo. {{moon}} {{daytime}}",
     "moonPhases": {
-      "newMoon": "La luna nuova resta invisibile.",
-      "waxingCrescent": "Una sottile falce di luna cresce di sera in sera.",
-      "firstQuarter": "La Luna è al primo quarto.",
-      "waxingGibbous": "La Luna è quasi piena e sta ancora crescendo.",
-      "fullMoon": "La Luna è piena.",
-      "waningGibbous": "La Luna, ancora quasi rotonda, comincia a calare.",
-      "lastQuarter": "La Luna è all'ultimo quarto.",
-      "waningCrescent": "Della Luna resta solo una sottile falce."
+      "newMoon": "{emote:sky.moonPhases.newMoon} La luna nuova resta invisibile.",
+      "waxingCrescent": "{emote:sky.moonPhases.waxingCrescent} Una sottile falce di luna cresce di sera in sera.",
+      "firstQuarter": "{emote:sky.moonPhases.firstQuarter} La Luna è al primo quarto.",
+      "waxingGibbous": "{emote:sky.moonPhases.waxingGibbous} La Luna è quasi piena e sta ancora crescendo.",
+      "fullMoon": "{emote:sky.moonPhases.fullMoon} La Luna è piena.",
+      "waningGibbous": "{emote:sky.moonPhases.waningGibbous} La Luna, ancora quasi rotonda, comincia a calare.",
+      "lastQuarter": "{emote:sky.moonPhases.lastQuarter} La Luna è all'ultimo quarto.",
+      "waningCrescent": "{emote:sky.moonPhases.waningCrescent} Della Luna resta solo una sottile falce."
     },
     "night": "È notte.",
     "day": "È giorno.",
-    "nextRendezvous": "L'astronomo vi ha annunciato un appuntamento: **{{name}}**, {{time}}."
+    "nextRendezvous": "L'astronomo vi ha annunciato un appuntamento: **{{name}}**, {{time}}, da osservare fino alle {{end}}."
   }
 }

@@ -35,6 +35,7 @@ beforeAll(() => {
 
 const DATE = 1_800_000_000_000;
 const TIME = "<t:1800000000:F> (<t:1800000000:R>)";
+const END = "<t:1800003600:t>";
 
 function asteroid(overrides: Partial<SkyAsteroid> = {}): SkyAsteroid {
 	return {
@@ -204,8 +205,8 @@ describe("astronomer small event", () => {
 		const agenda = findings.split("\n\n").find(paragraph => paragraph.startsWith("Voici ce qu'il attend"));
 		const [, ...entries] = agenda?.split("\n") ?? [];
 		expect(entries).toEqual([
-			`${CrowniclesIcons.sky.asteroid} ${TIME} : **Alba** passe, à observer à la lunette.`,
-			`${CrowniclesIcons.sky.grazer} ${TIME} : le petit astre **Brume** passe plus près que la Lune, et les Pierres-Échos vibreront.`,
+			`${CrowniclesIcons.sky.asteroid} ${TIME} : **Alba** passe, à observer à la lunette jusqu'à ${END}.`,
+			`${CrowniclesIcons.sky.grazer} ${TIME} : le petit astre **Brume** passe plus près que la Lune, et les Pierres-Échos vibreront jusqu'à ${END}.`,
 			`${CrowniclesIcons.sky.fullMoon} ${TIME} : la pleine lune.`,
 			`${CrowniclesIcons.sky.eclipse} ${TIME} : la Lune cachera le Soleil.`,
 			`${CrowniclesIcons.sky.eclipse} ${TIME} : la Lune entrera dans l'ombre de la Terre.`,
@@ -238,8 +239,8 @@ describe("astronomer small event", () => {
 describe("crater small event", () => {
 	function craterPacket(overrides: Partial<SmallEventCraterPacket> = {}): SmallEventCraterPacket {
 		return makePacket(SmallEventCraterPacket, {
-			fireball: {
-				startMapId: 1, endMapId: 2, impactEnergy: 0.5
+			road: {
+				startMapId: 1, endMapId: 2
 			},
 			loot: [
 				{

@@ -816,8 +816,8 @@
     "agendaTitle": "Eis o que ele espera nos próximos dois dias:",
     "agendaEmpty": "Ele não espera nada de especial nos próximos dois dias.",
     "agenda": {
-      "rendezvous": "{emote:sky.asteroid} {{time}}: passa **{{name}}**, para observar com a luneta.",
-      "grazer": "{emote:sky.grazer} {{time}}: o pequeno astro **{{name}}** passa mais perto do que a Lua, e as Pedras do Eco vão vibrar.",
+      "rendezvous": "{emote:sky.asteroid} {{time}}: passa **{{name}}**, para observar com a luneta até às {{end}}.",
+      "grazer": "{emote:sky.grazer} {{time}}: o pequeno astro **{{name}}** passa mais perto do que a Lua, e as Pedras do Eco vão vibrar até às {{end}}.",
       "fullMoon": "{emote:sky.fullMoon} {{time}}: a lua cheia.",
       "eclipse_sun": "{emote:sky.eclipse} {{time}}: a Lua vai esconder o Sol.",
       "eclipse_moon": "{emote:sky.eclipse} {{time}}: a Lua vai entrar na sombra da Terra.",

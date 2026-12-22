@@ -5,11 +5,13 @@ import {
 	ASTEROID_SIZES, SKY_EVENT_TYPES
 } from "../../../Lib/src/constants/SkyConstants";
 import {
-	SkyAsteroid, SkyCraterLoot, SkyEventView, SkyFireball, SkyReward
+	SkyAsteroid, SkyCraterLoot, SkyEventView, SkyReward, SkyRoad
 } from "../../../Lib/src/types/SkyEvent";
 import {
-	dateDisplay, printTimeBeforeDate
+	dateDisplay, millisecondsToSeconds, printTimeBeforeDate
 } from "../../../Lib/src/utils/TimeUtils";
+import { asMilliseconds } from "../../../Lib/src/types/TimeTypes";
+import { StringUtils } from "./StringUtils";
 
 type AsteroidParams = {
 	name: string;
@@ -32,12 +34,12 @@ export abstract class SkyDisplayUtils {
 		return i18n.t(`models:map_locations.${mapId}.name`, { lng });
 	}
 
-	static getRoadParams(fireball: SkyFireball, lng: Language): {
+	static getRoadParams(road: SkyRoad, lng: Language): {
 		startMap: string; endMap: string;
 	} {
 		return {
-			startMap: SkyDisplayUtils.getMapName(fireball.startMapId, lng),
-			endMap: SkyDisplayUtils.getMapName(fireball.endMapId, lng)
+			startMap: SkyDisplayUtils.getMapName(road.startMapId, lng),
+			endMap: SkyDisplayUtils.getMapName(road.endMapId, lng)
 		};
 	}
 
@@ -49,16 +51,38 @@ export abstract class SkyDisplayUtils {
 	}
 
 	/**
+	 * The moment to remember of an event: the closest pass of a grazer, the peak of an eclipse, else its beginning
+	 */
+	static getKeyMoment(event: SkyEventView): number {
+		switch (event.details.type) {
+			case SKY_EVENT_TYPES.GRAZER:
+				return event.details.asteroid.closeApproach;
+			case SKY_EVENT_TYPES.ECLIPSE:
+				return event.details.peak;
+			default:
+				return event.startDate;
+		}
+	}
+
+	/**
+	 * Hour a phenomenon can be seen until
+	 */
+	static getEnd(event: SkyEventView): string {
+		return `<t:${Math.floor(millisecondsToSeconds(asMilliseconds(event.endDate)))}:t>`;
+	}
+
+	/**
 	 * Line of the agenda of the astronomer about one event
 	 */
 	static formatAgendaEntry(event: SkyEventView, lng: Language): string {
-		const time = SkyDisplayUtils.getTime(event.startDate);
+		const time = SkyDisplayUtils.getTime(SkyDisplayUtils.getKeyMoment(event));
+		const end = SkyDisplayUtils.getEnd(event);
 		const details = event.details;
 		switch (details.type) {
 			case SKY_EVENT_TYPES.RENDEZVOUS:
 			case SKY_EVENT_TYPES.GRAZER:
 				return i18n.t(`smallEvents:space.agenda.${details.type}`, {
-					lng, time, name: details.asteroid.name
+					lng, time, end, name: details.asteroid.name
 				});
 			case SKY_EVENT_TYPES.ECLIPSE:
 				return i18n.t("smallEvents:space.agenda.eclipse", {
@@ -76,14 +100,14 @@ export abstract class SkyDisplayUtils {
 	}
 
 	static formatLoot(loot: SkyCraterLoot, lng: Language): string {
-		return loot.map(({
+		return StringUtils.joinLines(loot.map(({
 			materialId, quantity
 		}) => i18n.t("smallEvents:crater.loot", {
 			lng,
 			emote: CrowniclesIcons.materials[materialId] ?? CrowniclesIcons.inventory.stock,
 			name: i18n.t(`models:materials.${materialId}`, { lng }),
 			quantity
-		})).join("\n");
+		})));
 	}
 
 	/**
@@ -93,6 +117,6 @@ export abstract class SkyDisplayUtils {
 		const line = i18n.t("commands:sky.questReward", {
 			lng, money: reward.money, experience: reward.experience
 		});
-		return reward.badge ? `${line}\n${i18n.t("commands:sky.badge", { lng })}` : line;
+		return StringUtils.joinLines([line, reward.badge && i18n.t("commands:sky.badge", { lng })]);
 	}
 }

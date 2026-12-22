@@ -20,12 +20,12 @@ export const smallEventFuncs: SmallEventFuncs = {
 			return;
 		}
 		const {
-			startMapId, endMapId, impactEnergy
+			startMapId, endMapId
 		} = fireball.getPayload<typeof SKY_EVENT_TYPES.FIREBALL>();
 		const crater = await searchCraterUnderLock(player, response, fireball);
 		response.push(makePacket(SmallEventCraterPacket, {
-			fireball: {
-				startMapId, endMapId, impactEnergy
+			road: {
+				startMapId, endMapId
 			},
 			...crater
 		}));

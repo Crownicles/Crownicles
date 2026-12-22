@@ -35,8 +35,7 @@ export const smallEventFuncs: SmallEventFuncs = {
 			petIsReceivedByGuild: giveReturn === PET_ENTITY_GIVE_RETURN.GUILD, // Give to the guild or the player
 			isPetFood: RandomUtils.crowniclesRandom.bool() && Boolean(guild), // 50 % chance if the player is in a guild
 			petTypeID: pet.typeId,
-			petSex: pet.sex,
-			...pet.iridescent ? { iridescent: true } : {}
+			petSex: pet.sex
 		}));
 	}
 };

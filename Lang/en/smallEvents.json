@@ -816,8 +816,8 @@
     "agendaTitle": "Here is what he expects over the next two days:",
     "agendaEmpty": "He expects nothing special over the next two days.",
     "agenda": {
-      "rendezvous": "{emote:sky.asteroid} {{time}}: **{{name}}** passes by, to be observed with the telescope.",
-      "grazer": "{emote:sky.grazer} {{time}}: the small heavenly body **{{name}}** passes closer than the Moon, and the Echo Stones will tremble.",
+      "rendezvous": "{emote:sky.asteroid} {{time}}: **{{name}}** passes by, to watch through the spyglass until {{end}}.",
+      "grazer": "{emote:sky.grazer} {{time}}: the small body **{{name}}** passes closer than the Moon, and the Echo Stones will vibrate until {{end}}.",
       "fullMoon": "{emote:sky.fullMoon} {{time}}: the full moon.",
       "eclipse_sun": "{emote:sky.eclipse} {{time}}: the Moon will hide the Sun.",
       "eclipse_moon": "{emote:sky.eclipse} {{time}}: the Moon will enter the shadow of the Earth.",

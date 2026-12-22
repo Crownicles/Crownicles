@@ -816,8 +816,8 @@
     "agendaTitle": "Das erwartet er in den nächsten zwei Tagen:",
     "agendaEmpty": "In den nächsten zwei Tagen erwartet er nichts Besonderes.",
     "agenda": {
-      "rendezvous": "{emote:sky.asteroid} {{time}}: **{{name}}** zieht vorbei und kann mit dem Fernrohr beobachtet werden.",
-      "grazer": "{emote:sky.grazer} {{time}}: Der kleine Himmelskörper **{{name}}** zieht näher als der Mond vorbei, und die Echosteine werden beben.",
+      "rendezvous": "{emote:sky.asteroid} {{time}}: **{{name}}** zieht vorbei, mit dem Fernrohr bis {{end}} zu sehen.",
+      "grazer": "{emote:sky.grazer} {{time}}: Der kleine Himmelskörper **{{name}}** zieht näher als der Mond vorbei, und die Echosteine werden bis {{end}} beben.",
       "fullMoon": "{emote:sky.fullMoon} {{time}}: Vollmond.",
       "eclipse_sun": "{emote:sky.eclipse} {{time}}: Der Mond wird die Sonne verdecken.",
       "eclipse_moon": "{emote:sky.eclipse} {{time}}: Der Mond wird in den Schatten der Erde treten.",

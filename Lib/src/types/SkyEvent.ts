@@ -24,13 +24,16 @@ export type SkyAsteroid = {
 	closeApproach: number;
 };
 
-/**
- * The road a fireball fell on
- */
-export type SkyFireball = {
+export type SkyRoad = {
 	startMapId: number;
 
 	endMapId: number;
+};
+
+/**
+ * A fireball and the road it fell on
+ */
+export type SkyFireball = SkyRoad & {
 
 	/** Energy of the impact, in kilotons of TNT */
 	impactEnergy: number;

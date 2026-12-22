@@ -182,8 +182,8 @@ export abstract class SkyConstants {
 			MAX: 0.4
 		},
 
-		/** After the closest approach, the grazer still feeds the pool for this long, a running blessing delaying it */
-		POOL_CONTRIBUTION_DELAY_HOURS: asHours(24)
+		/** After the closest approach, the grazer still feeds the pool for this long, a blessing delaying it */
+		POOL_CONTRIBUTION_DELAY_HOURS: asHours(48)
 	};
 
 	static readonly FIREBALL = {
@@ -251,7 +251,7 @@ export abstract class SkyConstants {
 	/** Points of expedition failure risk an iridescent pet avoids, on the scale of the locations it likes */
 	static readonly IRIDESCENT_RISK_REDUCTION = 5;
 
-	/** Reward of an observation with the telescope, or of a crater, for each kind of event */
+	/** Reward of an observation with the telescope, for each kind of event */
 	static readonly OBSERVATION_REWARDS = {
 		[SKY_EVENT_TYPES.RENDEZVOUS]: {
 			money: 60, experience: 40

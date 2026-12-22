@@ -182,6 +182,14 @@ export class BlessingManager {
 	}
 
 	/**
+	 * Whether a grazer can feed the pool: as with the oracle, there is at most one blessing a day, and an ended blessing
+	 * must be closed first, for closing it empties the pool
+	 */
+	canSkyFeedPool(): boolean {
+		return this.cachedBlessing?.activeBlessingType === BlessingType.NONE && !this.wasBlessingTriggeredToday();
+	}
+
+	/**
 	 * Contribute money to the pool. Returns true if the pool was filled and a blessing triggered.
 	 * @param amount - Money the player gave
 	 * @param playerKeycloakId

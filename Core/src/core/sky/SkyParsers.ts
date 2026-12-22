@@ -27,9 +27,6 @@ export type FireballRecord = {
 
 	date: Date;
 
-	/** Total radiated energy, in units of 10¹⁰ joules */
-	radiatedEnergy: number;
-
 	/** Estimated impact energy, in kilotons */
 	impactEnergy: number;
 };
@@ -189,20 +186,21 @@ function estimateDiameterMeters(magnitude: number): number {
  * @param hazardous - Whether the request only asked for potentially hazardous asteroids
  */
 export function parseCloseApproaches(answer: unknown, hazardous = false): CloseApproach[] {
-	return parseJplRows(answer).map(row => ({
-		designation: String(row.des).trim(),
-		distanceLunar: toNumber(row.dist) / LUNAR_DISTANCE_AU,
-		diameterMeters: estimateDiameterMeters(toNumber(row.h)),
-		hazardous,
-		date: parseCadDate(String(row.cd))
-	}));
+	// A few objects have no known magnitude: without a size, they are left out
+	return parseJplRows(answer).filter(row => row.h !== null)
+		.map(row => ({
+			designation: String(row.des).trim(),
+			distanceLunar: toNumber(row.dist) / LUNAR_DISTANCE_AU,
+			diameterMeters: estimateDiameterMeters(toNumber(row.h)),
+			hazardous,
+			date: parseCadDate(String(row.cd))
+		}));
 }
 
 export function parseFireballs(answer: unknown): FireballRecord[] {
 	return parseJplRows(answer).map(row => ({
 		id: String(row.date),
 		date: toUtcDate(String(row.date)),
-		radiatedEnergy: toNumber(row.energy),
 		impactEnergy: toNumber(row["impact-e"])
 	}));
 }

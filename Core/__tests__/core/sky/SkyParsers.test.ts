@@ -119,7 +119,7 @@ describe("sky API answers", () => {
 		})).toThrow("Unexpected CAD date");
 	});
 
-	it("reads the fireballs with their UTC date and energies", () => {
+	it("reads the fireballs with their UTC date and impact energy", () => {
 		expect(parseFireballs({
 			count: "1",
 			fields: [
@@ -138,25 +138,40 @@ describe("sky API answers", () => {
 			]
 		})).toEqual([
 			{
-				id: "2026-10-04 03:14:45", date: new Date(Date.UTC(2026, 9, 4, 3, 14, 45)), radiatedEnergy: 5.4, impactEnergy: 0.18
+				id: "2026-10-04 03:14:45", date: new Date(Date.UTC(2026, 9, 4, 3, 14, 45)), impactEnergy: 0.18
 			}
 		]);
 	});
 
-	it("refuses a fireball without energy", () => {
+	it("refuses a fireball without impact energy", () => {
 		expect(() => parseFireballs({
 			count: "1", fields: [
 				"date",
-				"energy",
 				"impact-e"
 			], data: [
 				[
 					"2026-10-04 03:14:45",
-					null,
-					"0.18"
+					null
 				]
 			]
 		})).toThrow("Not a number");
+	});
+
+	it("leaves out the objects without a known magnitude, which have no size", () => {
+		const row = (des: string, h: string | null): unknown[] => [
+			des,
+			"2026-Dec-25 19:16",
+			"0.001",
+			h
+		];
+		expect(parseCloseApproaches({
+			count: 2, fields: [
+				"des",
+				"cd",
+				"dist",
+				"h"
+			], data: [row("sizeless", null), row("sized", "22")]
+		}).map(approach => approach.designation)).toEqual(["sized"]);
 	});
 
 	it("reads the K indexes measured by NOAA and listed by DONKI", () => {

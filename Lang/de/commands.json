@@ -3432,17 +3432,17 @@
     "badge": "{emote:badges.sky_observer} Sie erhalten das Abzeichen **Himmelsbeobachter**!",
     "idle": "Sie suchen den Himmel mit dem Fernrohr ab, ohne etwas Neues zu bemerken. {{moon}} {{daytime}}",
     "moonPhases": {
-      "newMoon": "Der Neumond bleibt unsichtbar.",
-      "waxingCrescent": "Eine schmale Mondsichel wächst von Abend zu Abend.",
-      "firstQuarter": "Der Mond steht im ersten Viertel.",
-      "waxingGibbous": "Der Mond ist fast voll und nimmt noch zu.",
-      "fullMoon": "Es ist Vollmond.",
-      "waningGibbous": "Der Mond ist noch fast rund und beginnt abzunehmen.",
-      "lastQuarter": "Der Mond steht im letzten Viertel.",
-      "waningCrescent": "Vom Mond ist nur noch eine schmale Sichel übrig."
+      "newMoon": "{emote:sky.moonPhases.newMoon} Der Neumond bleibt unsichtbar.",
+      "waxingCrescent": "{emote:sky.moonPhases.waxingCrescent} Eine schmale Mondsichel wächst von Abend zu Abend.",
+      "firstQuarter": "{emote:sky.moonPhases.firstQuarter} Der Mond steht im ersten Viertel.",
+      "waxingGibbous": "{emote:sky.moonPhases.waxingGibbous} Der Mond ist fast voll und nimmt noch zu.",
+      "fullMoon": "{emote:sky.moonPhases.fullMoon} Es ist Vollmond.",
+      "waningGibbous": "{emote:sky.moonPhases.waningGibbous} Der Mond ist noch fast rund und beginnt abzunehmen.",
+      "lastQuarter": "{emote:sky.moonPhases.lastQuarter} Der Mond steht im letzten Viertel.",
+      "waningCrescent": "{emote:sky.moonPhases.waningCrescent} Vom Mond ist nur noch eine schmale Sichel übrig."
     },
     "night": "Es ist Nacht.",
     "day": "Es ist Tag.",
-    "nextRendezvous": "Der Astronom hat Ihnen einen Termin angekündigt: **{{name}}**, {{time}}."
+    "nextRendezvous": "Der Astronom hat Ihnen ein Stelldichein angekündigt: **{{name}}**, {{time}}, zu beobachten bis {{end}}."
   }
 }

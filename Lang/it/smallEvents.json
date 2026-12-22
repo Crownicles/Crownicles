@@ -816,8 +816,8 @@
     "agendaTitle": "Ecco cosa si aspetta nei prossimi due giorni:",
     "agendaEmpty": "Non si aspetta nulla di particolare nei prossimi due giorni.",
     "agenda": {
-      "rendezvous": "{emote:sky.asteroid} {{time}}: passa **{{name}}**, da osservare con il cannocchiale.",
-      "grazer": "{emote:sky.grazer} {{time}}: il piccolo astro **{{name}}** passa più vicino della Luna, e le Pietre dell'Eco vibreranno.",
+      "rendezvous": "{emote:sky.asteroid} {{time}}: passa **{{name}}**, da osservare al cannocchiale fino alle {{end}}.",
+      "grazer": "{emote:sky.grazer} {{time}}: il piccolo astro **{{name}}** passa più vicino della Luna, e le Pietre dell'Eco vibreranno fino alle {{end}}.",
       "fullMoon": "{emote:sky.fullMoon} {{time}}: la luna piena.",
       "eclipse_sun": "{emote:sky.eclipse} {{time}}: la Luna nasconderà il Sole.",
       "eclipse_moon": "{emote:sky.eclipse} {{time}}: la Luna entrerà nell'ombra della Terra.",

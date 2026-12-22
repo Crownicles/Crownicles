@@ -3,7 +3,7 @@ import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 import {
-	SkyCraterLoot, SkyFireball, SkyReward
+	SkyCraterLoot, SkyReward, SkyRoad
 } from "../../types/SkyEvent";
 
 /**
@@ -11,7 +11,7 @@ import {
  */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class SmallEventCraterPacket extends SmallEventPacket {
-	fireball!: SkyFireball;
+	road!: SkyRoad;
 
 	loot!: SkyCraterLoot;
 

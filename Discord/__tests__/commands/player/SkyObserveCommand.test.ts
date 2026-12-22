@@ -30,6 +30,7 @@ beforeAll(() => {
 
 const DATE = 1_800_000_000_000;
 const TIME = "<t:1800000000:F> (<t:1800000000:R>)";
+const END = "<t:1800003600:t>";
 const REWARD_LINE = `Vous gagnez **60** ${CrowniclesIcons.unitValues.money} et **40** ${CrowniclesIcons.unitValues.xp}.`;
 
 function asteroid(overrides: Partial<SkyAsteroid> = {}): SkyAsteroid {
@@ -106,12 +107,12 @@ describe("sky observation", () => {
 		[
 			"newMoon",
 			true,
-			"La nouvelle lune reste invisible. Il fait nuit."
+			`${CrowniclesIcons.sky.moonPhases.newMoon} La nouvelle lune reste invisible. Il fait nuit.`
 		],
 		[
 			"waningCrescent",
 			false,
-			"Il ne reste de la Lune qu'un fin croissant. Il fait jour."
+			`${CrowniclesIcons.sky.moonPhases.waningCrescent} Il ne reste de la Lune qu'un fin croissant. Il fait jour.`
 		]
 	] as const)("describes the moon (%s) of a quiet sky", async (moonPhase, isNight, end) => {
 		const embed = await observe({
@@ -128,7 +129,7 @@ describe("sky observation", () => {
 			})
 		});
 
-		expect(next).toBe(`L'astronome vous a annoncé un rendez-vous : **Alba**, ${TIME}.`);
+		expect(next).toBe(`L'astronome vous a annoncé un rendez-vous : **Alba**, ${TIME}, à observer jusqu'à ${END}.`);
 	});
 
 	it("announces no rendezvous about an event which is not an asteroid", async () => {

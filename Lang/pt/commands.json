@@ -3432,17 +3432,17 @@
     "badge": "{emote:badges.sky_observer} Obtém o distintivo **Observador do céu**!",
     "idle": "Percorre o céu com a luneta, sem reparar em nada de novo. {{moon}} {{daytime}}",
     "moonPhases": {
-      "newMoon": "A lua nova continua invisível.",
-      "waxingCrescent": "Um fino crescente de lua aumenta de noite para noite.",
-      "firstQuarter": "A Lua está no quarto crescente.",
-      "waxingGibbous": "A Lua está quase cheia e ainda está a crescer.",
-      "fullMoon": "A Lua está cheia.",
-      "waningGibbous": "A Lua, ainda quase redonda, começa a minguar.",
-      "lastQuarter": "A Lua está no quarto minguante.",
-      "waningCrescent": "Da Lua resta apenas um fino crescente."
+      "newMoon": "{emote:sky.moonPhases.newMoon} A lua nova continua invisível.",
+      "waxingCrescent": "{emote:sky.moonPhases.waxingCrescent} Um fino crescente de lua aumenta de noite para noite.",
+      "firstQuarter": "{emote:sky.moonPhases.firstQuarter} A Lua está no quarto crescente.",
+      "waxingGibbous": "{emote:sky.moonPhases.waxingGibbous} A Lua está quase cheia e ainda está a crescer.",
+      "fullMoon": "{emote:sky.moonPhases.fullMoon} A Lua está cheia.",
+      "waningGibbous": "{emote:sky.moonPhases.waningGibbous} A Lua, ainda quase redonda, começa a minguar.",
+      "lastQuarter": "{emote:sky.moonPhases.lastQuarter} A Lua está no quarto minguante.",
+      "waningCrescent": "{emote:sky.moonPhases.waningCrescent} Da Lua resta apenas um fino crescente."
     },
     "night": "É de noite.",
     "day": "É de dia.",
-    "nextRendezvous": "O astrónomo anunciou-lhe um encontro marcado: **{{name}}**, {{time}}."
+    "nextRendezvous": "O astrónomo anunciou-lhe um encontro: **{{name}}**, {{time}}, para observar até às {{end}}."
   }
 }

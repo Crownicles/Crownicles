@@ -3566,17 +3566,17 @@
     "badge": "{emote:badges.sky_observer} Vous obtenez le badge **Observateur du ciel** !",
     "idle": "Vous parcourez le ciel à la lunette, sans rien remarquer de nouveau. {{moon}} {{daytime}}",
     "moonPhases": {
-      "newMoon": "La nouvelle lune reste invisible.",
-      "waxingCrescent": "Un fin croissant de lune grandit de soir en soir.",
-      "firstQuarter": "La Lune en est à son premier quartier.",
-      "waxingGibbous": "La Lune est presque pleine et grossit encore.",
-      "fullMoon": "La Lune est pleine.",
-      "waningGibbous": "La Lune, encore presque ronde, commence à décroître.",
-      "lastQuarter": "La Lune en est à son dernier quartier.",
-      "waningCrescent": "Il ne reste de la Lune qu'un fin croissant."
+      "newMoon": "{emote:sky.moonPhases.newMoon} La nouvelle lune reste invisible.",
+      "waxingCrescent": "{emote:sky.moonPhases.waxingCrescent} Un fin croissant de lune grandit de soir en soir.",
+      "firstQuarter": "{emote:sky.moonPhases.firstQuarter} La Lune en est à son premier quartier.",
+      "waxingGibbous": "{emote:sky.moonPhases.waxingGibbous} La Lune est presque pleine et grossit encore.",
+      "fullMoon": "{emote:sky.moonPhases.fullMoon} La Lune est pleine.",
+      "waningGibbous": "{emote:sky.moonPhases.waningGibbous} La Lune, encore presque ronde, commence à décroître.",
+      "lastQuarter": "{emote:sky.moonPhases.lastQuarter} La Lune en est à son dernier quartier.",
+      "waningCrescent": "{emote:sky.moonPhases.waningCrescent} Il ne reste de la Lune qu'un fin croissant."
     },
     "night": "Il fait nuit.",
     "day": "Il fait jour.",
-    "nextRendezvous": "L'astronome vous a annoncé un rendez-vous : **{{name}}**, {{time}}."
+    "nextRendezvous": "L'astronome vous a annoncé un rendez-vous : **{{name}}**, {{time}}, à observer jusqu'à {{end}}."
   }
 }

@@ -117,6 +117,21 @@ describe("sky small events", () => {
 			expect(packet.dayObject).toEqual(asteroid);
 			expect(packet.agenda.map(event => event.details.type)).toEqual([SKY_EVENT_TYPES.RENDEZVOUS, SKY_EVENT_TYPES.AURORA]);
 		});
+
+		it("never lets the rendezvous push the rarer events out of the agenda, told in the order of the sky", async () => {
+			const at = (hours: number): { start: Date; end: Date } => ({
+				start: new Date(TEST_NOW.getTime() + hours * 3_600_000), end: new Date(TEST_NOW.getTime() + (hours + 1) * 3_600_000)
+			});
+			for (let hours = 1; hours <= SkyConstants.AGENDA_MAX_ENTRIES; hours++) {
+				memory.add(SKY_EVENT_TYPES.RENDEZVOUS, { asteroid }, at(hours));
+			}
+			memory.add(SKY_EVENT_TYPES.GRAZER, { asteroid }, at(40));
+
+			const { agenda } = packetOf((await runSmallEvent(space, createTestPlayer())).response, SmallEventSpacePacket);
+			expect(agenda).toHaveLength(SkyConstants.AGENDA_MAX_ENTRIES);
+			expect(agenda.at(-1)?.details.type).toBe(SKY_EVENT_TYPES.GRAZER);
+			expect(agenda.map(event => event.startDate)).toEqual([...agenda.map(event => event.startDate)].sort((a, b) => a - b));
+		});
 	});
 
 	describe("the crater", () => {
@@ -155,10 +170,21 @@ describe("sky small events", () => {
 	});
 
 	describe("a pet found during an aurora night", () => {
+		let givenColors: boolean[];
+
 		beforeEach(() => {
-			vi.spyOn(PetEntities, "generateRandomPetEntityNotGuild").mockImplementation(() => ({
-				typeId: 1, sex: "m", giveToPlayer: vi.fn().mockResolvedValue(2)
-			}) as never);
+			givenColors = [];
+			vi.spyOn(PetEntities, "generateRandomPetEntityNotGuild").mockImplementation(() => {
+				const pet = {
+					typeId: 1,
+					sex: "m",
+					giveToPlayer: vi.fn(function (this: { iridescent: boolean }) {
+						givenColors.push(this.iridescent);
+						return Promise.resolve(2);
+					})
+				};
+				return pet as never;
+			});
 			memory.add(SKY_EVENT_TYPES.AURORA, {
 				kp: 9, band: AURORA_BANDS.CONTINENT
 			}, {
@@ -168,16 +194,16 @@ describe("sky small events", () => {
 
 		it("keeps its colors, and pets come out more often", async () => {
 			const player = createTestPlayer({ mapLinkId: road().id });
-			const packet = packetOf((await runSmallEvent(findPet, player)).response, SmallEventFindPetPacket);
-			expect(packet.iridescent).toBe(true);
+			packetOf((await runSmallEvent(findPet, player)).response, SmallEventFindPetPacket);
+			expect(givenColors).toEqual([true]);
 			expect(await findPet.getWeightMultiplier!(player as never)).toBe(SkyConstants.AURORA.FIND_PET_WEIGHT_MULTIPLIER);
 		});
 
 		it("is an ordinary pet away from the aurora", async () => {
 			memory.events.length = 0;
 			const player = createTestPlayer({ mapLinkId: road().id });
-			const packet = packetOf((await runSmallEvent(findPet, player)).response, SmallEventFindPetPacket);
-			expect(packet.iridescent).toBeUndefined();
+			packetOf((await runSmallEvent(findPet, player)).response, SmallEventFindPetPacket);
+			expect(givenColors).toEqual([false]);
 			expect(await findPet.getWeightMultiplier!(player as never)).toBe(1);
 		});
 	});

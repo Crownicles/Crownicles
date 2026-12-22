@@ -94,7 +94,8 @@ function describeNextRendezvous(event: SkyEventView, lng: Language): string | nu
 	return i18n.t("commands:sky.nextRendezvous", {
 		lng,
 		name: details.asteroid.name,
-		time: SkyDisplayUtils.getTime(event.startDate)
+		time: SkyDisplayUtils.getTime(SkyDisplayUtils.getKeyMoment(event)),
+		end: SkyDisplayUtils.getEnd(event)
 	});
 }
 

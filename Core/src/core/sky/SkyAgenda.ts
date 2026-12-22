@@ -36,6 +36,16 @@ function withoutConfirmedForecasts(events: SkyEvent[]): SkyEvent[] {
 	return events.filter(event => event.type !== SKY_EVENT_TYPES.AURORA_FORECAST || !auroraNights.has(event.externalId));
 }
 
+/**
+ * The events the astronomer has room to tell: the rarer ones are never pushed out by the nightly rendezvous
+ */
+function pickAgenda(events: SkyEvent[]): SkyEvent[] {
+	const isRendezvous = (event: SkyEvent): boolean => event.type === SKY_EVENT_TYPES.RENDEZVOUS;
+	const told = new Set([...events.filter(event => !isRendezvous(event)), ...events.filter(isRendezvous)]
+		.slice(0, SkyConstants.AGENDA_MAX_ENTRIES));
+	return events.filter(event => told.has(event));
+}
+
 export async function getSkyAgenda(now: Date): Promise<SkyAgenda> {
 	const until = new Date(now.getTime() + hoursToMilliseconds(SkyConstants.AGENDA_HOURS));
 	const [
@@ -51,8 +61,7 @@ export async function getSkyAgenda(now: Date): Promise<SkyAgenda> {
 	return {
 		...fireball ? { fireball: fireball.toView() } : {},
 		...dayObject ? { dayObject: dayObject.getPayload<typeof SKY_EVENT_TYPES.DAY_OBJECT>().asteroid } : {},
-		agenda: withoutConfirmedForecasts(upcoming)
-			.slice(0, SkyConstants.AGENDA_MAX_ENTRIES)
+		agenda: pickAgenda(withoutConfirmedForecasts(upcoming))
 			.map(event => event.toView())
 	};
 }
