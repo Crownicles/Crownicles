@@ -872,9 +872,9 @@
     "telescopeGift": "{emote:other.telescope} Il vous offre une petite lunette de cuivre et vous montre comment la régler. Vous pourrez **observer le ciel** depuis {command:inventory}.",
     "fireball": "{emote:sky.fireball} Il vous prévient avant tout qu'une boule de feu est tombée sur la route entre **{{startMap}}** et **{{endMap}}** : son cratère y reste chaud quelques heures encore.",
     "dayObject": [
-      "{emote:sky.asteroid} L'astre qui passe le plus près aujourd'hui est **{{name}}**, {{size}}. Il restera à {{distance, number}} fois la distance de la Lune.",
+      "{emote:sky.asteroid} L'astre qui passe le plus près aujourd'hui est **{{name}}**, {{size}}. Son plus court passage se fera à {{distance, number}} fois la distance de la Lune.",
       "{emote:sky.asteroid} Il a calculé la route de **{{name}}**, {{size}} : c'est l'astre le plus proche du jour, à {{distance, number}} fois la distance de la Lune.",
-      "{emote:sky.asteroid} Ses cartes désignent **{{name}}**, {{size}}. Aujourd'hui, aucun astre ne passe plus près, et il reste à {{distance, number}} fois la distance de la Lune."
+      "{emote:sky.asteroid} Ses cartes désignent **{{name}}**, {{size}} : aucun astre ne passe plus près aujourd'hui, à {{distance, number}} fois la distance de la Lune."
     ],
     "hazardous": " C'est l'un de ceux qu'il surveille de près.",
     "cloudy": [

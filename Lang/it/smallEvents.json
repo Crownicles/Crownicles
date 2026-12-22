@@ -796,9 +796,9 @@
     "telescopeGift": "{emote:other.telescope} Vi regala un piccolo cannocchiale di rame e vi mostra come regolarlo. Potrete **osservare il cielo** da {command:inventory}.",
     "fireball": "{emote:sky.fireball} Prima di tutto vi avverte che una palla di fuoco è caduta sulla strada tra **{{startMap}}** e **{{endMap}}**: lì il suo cratere resta caldo ancora per qualche ora.",
     "dayObject": [
-      "{emote:sky.asteroid} L'astro che passa più vicino oggi è **{{name}}**, {{size}}. Resterà a {{distance, number}} volte la distanza della Luna.",
+      "{emote:sky.asteroid} L'astro che passa più vicino oggi è **{{name}}**, {{size}}. Nel punto più vicino sarà a {{distance, number}} volte la distanza della Luna.",
       "{emote:sky.asteroid} Ha calcolato il percorso di **{{name}}**, {{size}}: è l'astro più vicino della giornata, a {{distance, number}} volte la distanza della Luna.",
-      "{emote:sky.asteroid} Le sue carte indicano **{{name}}**, {{size}}. Oggi nessun astro passa più vicino, e resta a {{distance, number}} volte la distanza della Luna."
+      "{emote:sky.asteroid} Le sue carte indicano **{{name}}**, {{size}}: nessun astro passa più vicino oggi, a {{distance, number}} volte la distanza della Luna."
     ],
     "hazardous": " È uno di quelli che sorveglia da vicino.",
     "cloudy": [

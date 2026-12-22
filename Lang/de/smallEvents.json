@@ -796,9 +796,9 @@
     "telescopeGift": "{emote:other.telescope} Er schenkt Ihnen ein kleines Fernrohr aus Kupfer und zeigt Ihnen, wie man es einstellt. Über {command:inventory} können Sie nun **den Himmel beobachten**.",
     "fireball": "{emote:sky.fireball} Vor allem warnt er Sie, dass ein Feuerball auf die Straße zwischen **{{startMap}}** und **{{endMap}}** gefallen ist: Sein Krater dort bleibt noch ein paar Stunden heiß.",
     "dayObject": [
-      "{emote:sky.asteroid} Der Himmelskörper, der heute am nächsten vorbeizieht, ist **{{name}}**, {{size}}. Er bleibt in {{distance, number}}-facher Mondentfernung.",
+      "{emote:sky.asteroid} Der Himmelskörper, der heute am nächsten vorbeizieht, ist **{{name}}**, {{size}}. Am nächsten kommt er in {{distance, number}}-facher Mondentfernung.",
       "{emote:sky.asteroid} Er hat die Bahn von **{{name}}** berechnet, {{size}}: Es ist der nächste Himmelskörper des Tages, in {{distance, number}}-facher Mondentfernung.",
-      "{emote:sky.asteroid} Seine Karten zeigen auf **{{name}}**, {{size}}. Heute kommt kein Himmelskörper näher, und er bleibt in {{distance, number}}-facher Mondentfernung."
+      "{emote:sky.asteroid} Seine Karten zeigen auf **{{name}}**, {{size}}: Kein Himmelskörper kommt heute näher, in {{distance, number}}-facher Mondentfernung."
     ],
     "hazardous": " Er gehört zu denen, die er genau überwacht.",
     "cloudy": [

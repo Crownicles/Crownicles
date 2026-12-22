@@ -796,9 +796,9 @@
     "telescopeGift": "{emote:other.telescope} Ele oferece-lhe uma pequena luneta de cobre e mostra-lhe como a regular. Poderá **observar o céu** através de {command:inventory}.",
     "fireball": "{emote:sky.fireball} Antes de mais, avisa-o de que uma bola de fogo caiu na estrada entre **{{startMap}}** e **{{endMap}}**: a cratera continua lá quente durante mais algumas horas.",
     "dayObject": [
-      "{emote:sky.asteroid} O astro que passa mais perto hoje é **{{name}}**, {{size}}. Ficará a {{distance, number}} vezes a distância da Lua.",
+      "{emote:sky.asteroid} O astro que passa mais perto hoje é **{{name}}**, {{size}}. No ponto mais próximo, ficará a {{distance, number}} vezes a distância da Lua.",
       "{emote:sky.asteroid} Ele calculou o percurso de **{{name}}**, {{size}}: é o astro mais próximo do dia, a {{distance, number}} vezes a distância da Lua.",
-      "{emote:sky.asteroid} Os seus mapas apontam para **{{name}}**, {{size}}. Hoje nenhum astro passa mais perto, e fica a {{distance, number}} vezes a distância da Lua."
+      "{emote:sky.asteroid} Os seus mapas apontam para **{{name}}**, {{size}}: nenhum astro passa mais perto hoje, a {{distance, number}} vezes a distância da Lua."
     ],
     "hazardous": " É um dos que ele vigia de perto.",
     "cloudy": [

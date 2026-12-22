@@ -796,9 +796,9 @@
     "telescopeGift": "{emote:other.telescope} He gives you a small copper telescope and shows you how to adjust it. You will be able to **observe the sky** from {command:inventory}.",
     "fireball": "{emote:sky.fireball} Before anything else, he warns you that a fireball fell on the road between **{{startMap}}** and **{{endMap}}**: its crater there will stay hot for a few more hours.",
     "dayObject": [
-      "{emote:sky.asteroid} The heavenly body passing closest today is **{{name}}**, {{size}}. It will stay at {{distance, number}} times the distance of the Moon.",
+      "{emote:sky.asteroid} The heavenly body passing closest today is **{{name}}**, {{size}}. At its nearest, it will be {{distance, number}} times the distance of the Moon away.",
       "{emote:sky.asteroid} He has worked out the path of **{{name}}**, {{size}}: it is the closest heavenly body of the day, at {{distance, number}} times the distance of the Moon.",
-      "{emote:sky.asteroid} His charts point to **{{name}}**, {{size}}. No heavenly body passes closer today, and it stays at {{distance, number}} times the distance of the Moon."
+      "{emote:sky.asteroid} His charts point to **{{name}}**, {{size}}: no heavenly body passes closer today, at {{distance, number}} times the distance of the Moon."
     ],
     "hazardous": " It is one of those he watches closely.",
     "cloudy": [
