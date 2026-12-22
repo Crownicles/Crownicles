@@ -1,4 +1,6 @@
-import { SmallEventPacket } from "./SmallEventPacket";
+import {
+	SmallEventPacket, SmallEventWithKarma
+} from "./SmallEventPacket";
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
@@ -8,7 +10,7 @@ export class SmallEventLotteryNoAnswerPacket extends SmallEventPacket {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventLotteryPoorPacket extends SmallEventPacket {
+export class SmallEventLotteryPoorPacket extends SmallEventWithKarma {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

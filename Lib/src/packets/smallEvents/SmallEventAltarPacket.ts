@@ -1,7 +1,9 @@
 import {
 	PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
-import { SmallEventPacket } from "./SmallEventPacket";
+import {
+	SmallEventPacket, SmallEventWithKarma
+} from "./SmallEventPacket";
 
 /**
  * Sent when the player encounters the oracle for the first time (intro / rune marking)
@@ -40,7 +42,7 @@ export class SmallEventAltarNoContributionPacket extends SmallEventPacket {
  * Sent when the player successfully contributes to the pool
  */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
-export class SmallEventAltarContributedPacket extends SmallEventPacket {
+export class SmallEventAltarContributedPacket extends SmallEventWithKarma {
 	/**
 	 * Amount contributed
 	 */

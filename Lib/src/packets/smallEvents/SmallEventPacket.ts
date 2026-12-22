@@ -12,6 +12,14 @@ export class SmallEventWithDamage extends SmallEventPacket {
 }
 
 @sendablePacket(PacketDirection.NONE)
+export class SmallEventWithKarma extends SmallEventPacket {
+	/**
+	 * Karma won (positive) or lost (negative) by the choice of the player: the front only shows whether it improves or worsens
+	 */
+	karma?: number;
+}
+
+@sendablePacket(PacketDirection.NONE)
 export class SmallEventAddSomething extends SmallEventPacket {
 	amount!: number;
 }

@@ -102,7 +102,14 @@ export enum NumberChangeReason {
 	DOCTOR,
 
 	// Crystals of the veil talisman set by the royal blacksmith (#5196)
-	VEIL_SETTING
+	VEIL_SETTING,
+
+	// Karma changed by a choice of a small event (#5188)
+	ALTAR_SMALL_EVENT,
+	BAD_PET_SMALL_EVENT,
+	PET_FOOD_SMALL_EVENT,
+	LOTTERY_SMALL_EVENT,
+	INTERACT_OTHER_PLAYERS_SMALL_EVENT
 }
 
 export enum ShopItemType {
