@@ -3,7 +3,10 @@
     "accept": {
       "outcomes": {
         "0": {
-          "health": 10
+          "health": 10,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "1": {
           "requirements": {
@@ -11,7 +14,10 @@
               "min": -29
             }
           },
-          "health": 15
+          "health": 15,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "2": {
           "requirements": {
@@ -49,7 +55,10 @@
             }
           },
           "health": 10,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "6": {
           "requirements": {
@@ -58,7 +67,10 @@
             }
           },
           "health": 20,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "7": {
           "requirements": {
@@ -66,7 +78,10 @@
               "max": -30
             }
           },
-          "health": 10
+          "health": 10,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "8": {
           "requirements": {
@@ -94,7 +109,10 @@
               "min": 5
             }
           },
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "10": {
           "requirements": {
@@ -117,7 +135,10 @@
           },
           "health": 10,
           "money": 80,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "12": {
           "requirements": {
@@ -128,7 +149,10 @@
               }
             ]
           },
-          "health": 10
+          "health": 10,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     },
@@ -203,7 +227,10 @@
           "energy": 150
         },
         "1": {
-          "health": 5
+          "health": 5,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "2": {
           "health": -6
@@ -286,7 +313,10 @@
             }
           },
           "health": 10,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "2": {
           "requirements": {
@@ -372,7 +402,10 @@
             }
           },
           "health": 10,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     }

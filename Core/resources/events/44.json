@@ -282,7 +282,10 @@
             }
           },
           "effect": "sleeping",
-          "money": -400
+          "money": -400,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "4": {
           "requirements": {

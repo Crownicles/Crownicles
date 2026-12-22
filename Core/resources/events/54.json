@@ -426,7 +426,10 @@
             }
           },
           "health": 10,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "8": {
           "requirements": {

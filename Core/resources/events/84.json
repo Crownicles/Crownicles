@@ -137,7 +137,10 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 30
+          "lostTime": 30,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "2": {
           "requirements": {
@@ -163,7 +166,10 @@
           },
           "effect": "hurt",
           "money": -80,
-          "health": -40
+          "health": -40,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "4": {
           "requirements": {
@@ -185,7 +191,10 @@
             "excludedPetTypeIds": [
               86
             ]
-          }
+          },
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "6": {
           "requirements": {
@@ -207,7 +216,10 @@
               86
             ]
           },
-          "money": 100
+          "money": 100,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "8": {
           "requirements": {
@@ -234,6 +246,7 @@
           },
           "money": -150,
           "tags": [
+            "drinkAlcohol",
             "moneyUsage"
           ]
         },
@@ -263,7 +276,10 @@
               86
             ]
           },
-          "randomItem": {}
+          "randomItem": {},
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "13": {
           "requirements": {
@@ -276,7 +292,10 @@
           },
           "effect": "occupied",
           "lostTime": 210,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "14": {
           "requirements": {
@@ -353,7 +372,10 @@
           "health": 25,
           "effect": "occupied",
           "lostTime": 30,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "1": {
           "requirements": {
@@ -369,7 +391,10 @@
           "health": 10,
           "effect": "occupied",
           "lostTime": 30,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "2": {
           "requirements": {
