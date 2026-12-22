@@ -21,6 +21,7 @@ import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import {
 	InteractOtherPlayerInteraction,
@@ -425,6 +426,21 @@ describe("interact with other players small event", () => {
 			expect(await availableInteractions()).toEqual([I.CLASS]);
 		});
 
+		it.each([
+			[KarmaConstants.THRESHOLDS.WELL_KNOWN_MIN, [I.CLASS, I.GOOD_KARMA]],
+			[KarmaConstants.THRESHOLDS.WELL_KNOWN_MIN - 1, [I.CLASS]],
+			[KarmaConstants.THRESHOLDS.ILL_FAMED_MAX + 1, [I.CLASS]],
+			[KarmaConstants.THRESHOLDS.ILL_FAMED_MAX, [I.CLASS, I.BAD_KARMA]]
+		])("talks about what is known of a player with a karma of %i", async (karma, interactions) => {
+			otherPlayer.karma = karma;
+			expect(await availableInteractions()).toEqual(interactions);
+		});
+
+		it("does not talk about the karma of the player themselves", async () => {
+			player.karma = KarmaConstants.THRESHOLDS.WELL_KNOWN_MIN;
+			expect(await availableInteractions()).toEqual([I.CLASS]);
+		});
+
 		it("talks about the talismans of the player, the clone one first", async () => {
 			vi.spyOn(PlayerTalismansManager, "getOfPlayer").mockResolvedValue({
 				hasTalisman: true, hasCloneTalisman: false
@@ -619,6 +635,15 @@ describe("interact with other players small event", () => {
 			expect(isBlocked(player)).toBe(false);
 		});
 
+		it("improves the karma of the giver only", async () => {
+			const response = await reactWith(await meetPoorPlayer(), ReactionCollectorAcceptReaction);
+
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.COIN_GIVEN);
+			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.COIN_GIVEN, response, NumberChangeReason.INTERACT_OTHER_PLAYERS_SMALL_EVENT);
+			expect(otherPlayer.addKarma).not.toHaveBeenCalled();
+			expect(packetOf(response, SmallEventInteractOtherPlayersAcceptToGivePoorPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.COIN_GIVEN);
+		});
+
 		it("transfers the last coin of the player", async () => {
 			const run = await meetPoorPlayer();
 			player.money = 1;
@@ -638,6 +663,7 @@ describe("interact with other players small event", () => {
 			expect(response.some(packet => packet instanceof SmallEventInteractOtherPlayersAcceptToGivePoorPacket)).toBe(true);
 			expect(otherPlayer.money).toBe(0);
 			expect(otherPlayer.save).not.toHaveBeenCalled();
+			expect(player.addKarma).not.toHaveBeenCalled();
 		});
 
 		it.each([
@@ -648,6 +674,7 @@ describe("interact with other players small event", () => {
 
 			expect(response.some(packet => packet instanceof SmallEventInteractOtherPlayersRefuseToGivePoorPacket)).toBe(true);
 			expect(player.money).toBe(1000);
+			expect(player.karma).toBe(0);
 			expect(otherPlayer.money).toBe(0);
 			expect(isBlocked(player)).toBe(false);
 		});

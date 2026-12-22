@@ -45,6 +45,8 @@ import { PetUtils } from "../utils/PetUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 
 type ReactionHandler = (player: Player, properties: PetFoodProperties) => Promise<string>;
 
@@ -187,13 +189,20 @@ async function applyOutcome(
 
 	const timeLost = wasInvestigating ? SmallEventConstants.PET_FOOD.TRAVEL_TIME_PENALTY_MINUTES : undefined;
 
-	response.push(makePacket(SmallEventPetFoodPacket, {
+	const packet = makePacket(SmallEventPetFoodPacket, {
 		outcome,
 		foodType,
 		loveChange,
 		timeLost,
 		petSex: petEntity.sex
-	}));
+	});
+	if (wasInvestigating) {
+		await applySmallEventKarmaUnderLock(player, response, packet, {
+			amount: KarmaConstants.SMALL_EVENT_CHANGES.PET_FOOD_SEARCH,
+			reason: NumberChangeReason.PET_FOOD_SMALL_EVENT
+		});
+	}
+	response.push(packet);
 }
 
 /**

@@ -18,6 +18,7 @@ import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventCon
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { ReactionCollectorBadPetReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorBadPetSmallEvent";
 import { SmallEventBadPetPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventBadPetPacket";
 import {
@@ -464,6 +465,45 @@ describe("Moltiar, the bad pet small event", () => {
 
 			mockSuccess(true);
 			expect((await choose(actionId)).loveLost).toBe(0);
+		});
+	});
+
+	describe("karma", () => {
+		it.each([
+			[ACTIONS.GIVE_MEAT, true],
+			[ACTIONS.GIVE_MEAT, false],
+			[ACTIONS.GIVE_VEG, true],
+			[ACTIONS.GIVE_VEG, false]
+		])("improves when the player shares food (%s, liked by their pet: %s)", async (actionId, liked) => {
+			mockGuild({
+				carnivorousFood: 1, herbivorousFood: 1
+			});
+			mockPetModel({
+				canEatMeat: () => liked, canEatVegetables: () => liked
+			});
+
+			expect((await choose(actionId)).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_SHARED_FOOD);
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_SHARED_FOOD);
+			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_SHARED_FOOD, expect.anything(), NumberChangeReason.BAD_PET_SMALL_EVENT);
+		});
+
+		it.each([true, false])("improves when the player stands in front of their pet, whether it works or not (%s)", async success => {
+			mockSuccess(success);
+
+			expect((await choose(ACTIONS.PROTECT)).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_PROTECTION);
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.BAD_PET_PROTECTION);
+		});
+
+		it("does not change without any food to give", async () => {
+			mockGuild({});
+
+			expect((await choose(ACTIONS.GIVE_MEAT)).karma).toBeUndefined();
+			expect(player.addKarma).not.toHaveBeenCalled();
+		});
+
+		it.each([ACTIONS.INTIMIDATE, ACTIONS.PLEAD, ACTIONS.FLEE, ACTIONS.HIDE, ACTIONS.WAIT, ACTIONS.DISTRACT, ACTIONS.CALM, ACTIONS.IMPOSER])("does not change when the player chooses %s", async actionId => {
+			expect((await choose(actionId)).karma).toBeUndefined();
+			expect(player.addKarma).not.toHaveBeenCalled();
 		});
 	});
 

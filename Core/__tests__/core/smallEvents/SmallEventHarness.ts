@@ -42,6 +42,7 @@ export type TestPlayer = {
 	score: number;
 	rage: number;
 	tokens: number;
+	karma: number;
 	petId: number | null;
 	guildId: number | null;
 	mapLinkId: number;
@@ -52,6 +53,7 @@ export type TestPlayer = {
 	addScore: ReturnType<typeof vi.fn>;
 	addRage: ReturnType<typeof vi.fn>;
 	addTokens: ReturnType<typeof vi.fn>;
+	addKarma: ReturnType<typeof vi.fn>;
 	save: ReturnType<typeof vi.fn>;
 	getMaxHealth: ReturnType<typeof vi.fn>;
 	capHealthLoss: ReturnType<typeof vi.fn>;
@@ -64,7 +66,7 @@ export type TestPlayer = {
 	getAffectionInheritance: ReturnType<typeof vi.fn>;
 };
 
-type NumericField = "money" | "health" | "experience" | "score" | "rage" | "tokens";
+type NumericField = "money" | "health" | "experience" | "score" | "rage" | "tokens" | "karma";
 
 /**
  * Build a player whose `addX` methods change the matching field by the amount they receive
@@ -81,6 +83,7 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 		score: 0,
 		rage: 0,
 		tokens: 0,
+		karma: 0,
 		petId: null,
 		guildId: null,
 		mapLinkId: 1,
@@ -114,6 +117,10 @@ export function createTestPlayer(overrides: Partial<Omit<TestPlayer, NumericFiel
 	player.addScore = mutate("score");
 	player.addRage = mutate("rage");
 	player.addTokens = mutate("tokens");
+	player.addKarma = vi.fn((amount: number): Promise<void> => {
+		player.karma += amount;
+		return Promise.resolve();
+	});
 	player.spendMoney = vi.fn((parameters: EditValueParameters): Promise<TestPlayer> => {
 		player.money -= Math.abs(parameters.amount);
 		return Promise.resolve(player);

@@ -12,6 +12,8 @@ import {
 } from "../../../src/data/MapLocation";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import { MapLocationConstants } from "../../../../Lib/src/constants/MapLocationConstants";
@@ -260,6 +262,17 @@ describe("pet food small event", () => {
 			expect(petEntity.save).toHaveBeenCalled();
 		});
 
+		it.each([0.69, 0.7])("improves the karma of the player for their search, found or not (roll of %f)", async roll => {
+			mockPetEntity();
+			mockRolls(roll);
+
+			const response = await reactWith(await findFood(player), ReactionCollectorPetFoodInvestigateReaction);
+
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.PET_FOOD_SEARCH);
+			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.PET_FOOD_SEARCH, response, NumberChangeReason.PET_FOOD_SMALL_EVENT);
+			expect(packetOf(response, SmallEventPetFoodPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.PET_FOOD_SEARCH);
+		});
+
 		it("makes the player lose time for nothing from the chance of finding it on", async () => {
 			const petEntity = mockPetEntity({ lovePoints: 50 });
 			mockRolls(0.7);
@@ -288,6 +301,7 @@ describe("pet food small event", () => {
 				outcome, loveChange, timeLost: undefined
 			}));
 			expect(applyEffect).not.toHaveBeenCalled();
+			expect(player.addKarma).not.toHaveBeenCalled();
 		});
 	});
 

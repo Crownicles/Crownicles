@@ -46,6 +46,8 @@ import {
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { ALTERATION_SLOTS } from "../../../../Lib/src/constants/AlterationConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
 
 /**
  * Check top interactions
@@ -345,6 +347,20 @@ function checkTokens(otherPlayer: Player, interactionsList: InteractOtherPlayerI
 }
 
 /**
+ * Check karma interactions: what the player has heard of the other one
+ * @param otherPlayer
+ * @param interactionsList
+ */
+function checkKarma(otherPlayer: Player, interactionsList: InteractOtherPlayerInteraction[]): void {
+	if (otherPlayer.karma >= KarmaConstants.THRESHOLDS.WELL_KNOWN_MIN) {
+		interactionsList.push(InteractOtherPlayerInteraction.GOOD_KARMA);
+	}
+	else if (otherPlayer.karma <= KarmaConstants.THRESHOLDS.ILL_FAMED_MAX) {
+		interactionsList.push(InteractOtherPlayerInteraction.BAD_KARMA);
+	}
+}
+
+/**
  * Check talisman interactions
  * @param hasTalisman
  * @param hasCloneTalisman
@@ -516,6 +532,7 @@ async function getAvailableInteractions(otherPlayer: Player, player: Player, num
 	checkGlory(otherPlayerGloryRank, interactionsList);
 	checkGems(otherPlayerMissionsInfo.gems, interactionsList);
 	checkTokens(otherPlayer, interactionsList);
+	checkKarma(otherPlayer, interactionsList);
 	checkTalismans(otherPlayerTalismans.hasTalisman, otherPlayerTalismans.hasCloneTalisman, interactionsList);
 	checkPetType(playerPet, otherPet, interactionsList);
 	const bestBossKills = await checkBossKills(otherPlayer, interactionsList);
@@ -548,8 +565,9 @@ function buildPoorInteractionResponse(
 		const reaction = collector.getFirstReaction();
 
 		if (reaction && reaction.reaction.type === ReactionCollectorAcceptReaction.name) {
-			await sendACoin(otherPlayer, player, response);
-			response.push(makePacket(SmallEventInteractOtherPlayersAcceptToGivePoorPacket, {}));
+			const packet = makePacket(SmallEventInteractOtherPlayersAcceptToGivePoorPacket, {});
+			await sendACoin(otherPlayer, player, response, packet);
+			response.push(packet);
 		}
 		else {
 			response.push(makePacket(SmallEventInteractOtherPlayersRefuseToGivePoorPacket, {}));
@@ -572,13 +590,13 @@ function buildPoorInteractionResponse(
 }
 
 /**
- * Send a coin from the current player to the interacted one.
+ * Send a coin from the current player to the interacted one. The giver wins karma.
  *
  * Critical section: lock both player rows so a concurrent money
  * sink can't drain `player.money` below zero, and a concurrent
  * deletion of `otherPlayer` can't strand the credit.
  */
-async function sendACoin(otherPlayer: Player, player: Player, response: CrowniclesPacket[]): Promise<void> {
+async function sendACoin(otherPlayer: Player, player: Player, response: CrowniclesPacket[], packet: SmallEventInteractOtherPlayersAcceptToGivePoorPacket): Promise<void> {
 	try {
 		await Promise.all([
 			PlayerMissionsInfos.getOfPlayer(otherPlayer.id),
@@ -595,9 +613,9 @@ async function sendACoin(otherPlayer: Player, player: Player, response: Crownicl
 				if (lockedSelf.money < 1) {
 					/*
 					 * Player no longer has a coin to give; silently
-					 * abort — the calling collector already pushed
+					 * abort — the calling collector still answers with
 					 * the AcceptToGivePoor packet, but no transfer
-					 * actually happens.
+					 * actually happens and no karma is won.
 					 */
 					return;
 				}
@@ -618,6 +636,10 @@ async function sendACoin(otherPlayer: Player, player: Player, response: Crownicl
 					lockedOther.save(),
 					lockedSelf.save()
 				]);
+				await applySmallEventKarmaUnderLock(lockedSelf, response, packet, {
+					amount: KarmaConstants.SMALL_EVENT_CHANGES.COIN_GIVEN,
+					reason: NumberChangeReason.INTERACT_OTHER_PLAYERS_SMALL_EVENT
+				});
 			}
 		);
 	}

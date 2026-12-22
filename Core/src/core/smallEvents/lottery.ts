@@ -31,6 +31,8 @@ import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMis
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { reportExperience } from "../onboarding/OnboardingExperience";
 import { hasAffectionFlag } from "../alterations/AffectionFlags";
+import { applySmallEventKarmaUnderLock } from "./eventKarma";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 
 type LotteryProperties = {
 	successRate: {
@@ -161,7 +163,12 @@ async function runLotteryEndCallbackUnderLock(
 	}
 
 	if (player.money < SmallEventConstants.LOTTERY.MONEY_MALUS && levelKey === LOTTERY_LEVELS.HARD) {
-		response.push(makePacket(SmallEventLotteryPoorPacket, {}));
+		const packet = makePacket(SmallEventLotteryPoorPacket, {});
+		await applySmallEventKarmaUnderLock(player, response, packet, {
+			amount: KarmaConstants.SMALL_EVENT_CHANGES.LOTTERY_BLUFF,
+			reason: NumberChangeReason.LOTTERY_SMALL_EVENT
+		});
+		response.push(packet);
 		return;
 	}
 

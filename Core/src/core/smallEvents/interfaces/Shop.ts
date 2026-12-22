@@ -25,6 +25,7 @@ import {
 import { ReactionCollectorAnyShopSmallEventData } from "../../../../../Lib/src/packets/interaction/ReactionCollectorAnyShopSmallEvent";
 import { withLockedPlayerAndMissionsSafe } from "../../utils/withLockedPlayerAndMissionsSafe";
 import { refuseSpendingWhileInDebt } from "../../death/FrozenMoney";
+import { getMerchantKarmaPrice } from "../../../../../Lib/src/utils/KarmaUtils";
 
 export type ShopSmallEventItem = {
 	item: GenericItem;
@@ -67,7 +68,8 @@ export abstract class Shop<
 	}) => {
 		const itemMultiplier = await this.getPriceMultiplier(player);
 		const randomItem = await this.getRandomItem();
-		const itemPrice = Math.round(getItemValue(randomItem) * itemMultiplier);
+		const karmaPrice = getMerchantKarmaPrice(player.karma);
+		const itemPrice = Math.round(getItemValue(randomItem) * itemMultiplier * karmaPrice.multiplier);
 		const shopItem = {
 			item: randomItem,
 			price: itemPrice,
@@ -76,7 +78,8 @@ export abstract class Shop<
 
 		const collector = this.getPopulatedReactionCollector({
 			item: toItemWithDetails(player, randomItem, 0, null),
-			price: itemPrice
+			price: itemPrice,
+			...karmaPrice.reaction ? { karmaReaction: karmaPrice.reaction } : {}
 		}, shopItem);
 
 		const packet = new ReactionCollectorInstance(

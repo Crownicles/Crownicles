@@ -18,6 +18,7 @@ import {
 } from "../../../../Lib/src/constants/BlessingConstants";
 import { ItemRarity } from "../../../../Lib/src/constants/ItemConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import {
 	ReactionCollectorAltarContributeReaction
@@ -241,6 +242,7 @@ describe("altar small event", () => {
 			});
 			expect(player.money).toBe(50_000);
 			expect(blessingManager.contribute).not.toHaveBeenCalled();
+			expect(player.karma).toBe(0);
 			expect(isBlocked(player)).toBe(false);
 		});
 
@@ -253,6 +255,7 @@ describe("altar small event", () => {
 				amount: 1_000, hasEnoughMoney: false
 			});
 			expect(player.money).toBe(999);
+			expect(player.karma).toBe(0);
 			expect(blessingManager.contribute).not.toHaveBeenCalled();
 			expect(isBlocked(player)).toBe(false);
 		});
@@ -280,6 +283,14 @@ describe("altar small event", () => {
 			expect(giveItemToPlayer).not.toHaveBeenCalled();
 			expect(player.save).toHaveBeenCalled();
 			expect(isBlocked(player)).toBe(false);
+		});
+
+		it.each([BlessingConstants.FLAT_CONTRIBUTION, 1_000])("improves the karma of the player as much for %i coins", async amount => {
+			const response = await contribute(run, amount);
+
+			expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION);
+			expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION, response, NumberChangeReason.ALTAR_SMALL_EVENT);
+			expect(packetOf(response, SmallEventAltarContributedPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.ALTAR_CONTRIBUTION);
 		});
 
 		it("announces the blessing the contribution triggers", async () => {
