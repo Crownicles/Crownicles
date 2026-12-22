@@ -583,7 +583,7 @@
     "good_karma": [
       "Vous croisez {{playerDisplay}}. À la dernière auberge, des voyageurs racontaient comment il les avait aidés à sortir leur charrette de la boue.",
       "{{playerDisplay}} vous salue au bord de la route. Un colporteur vous a parlé de lui ce matin, encore ravi du repas qu'ils avaient partagé.",
-      "Une fermière interrompt son travail pour offrir une pomme à {{playerDisplay}}. Elle vous explique qu'il ne passe jamais sans donner un coup de main."
+      "Une marchande arrête sa charrette pour offrir une pomme à {{playerDisplay}}. Elle vous explique qu'il ne la croise jamais sans lui donner un coup de main."
     ],
     "bad_karma": [
       "Le visage de {{playerDisplay}} vous dit quelque chose : il figure sur un avis de recherche cloué à l'entrée du dernier village. Vous gardez une main sur votre bourse.",
@@ -3089,19 +3089,19 @@
   },
   "reputation": {
     "legendary": [
-      "vous entendez un barde chanter sous un arbre, devant une dizaine de voyageurs. Sa chanson raconte vos aventures, couplet après couplet. Quand il vous aperçoit, il s'interrompt, et on vous tend un gobelet de cidre.",
-      "vous passez devant une auberge. Une enfant vous reconnaît et court prévenir tout le monde. On vous installe à la meilleure table, on vous sert à boire, et personne ne veut de votre argent.",
+      "vous entendez un barde chanter devant une dizaine de voyageurs. Sa chanson raconte vos aventures, couplet après couplet. Quand il vous aperçoit, il s'interrompt, et on vous tend un gobelet de cidre.",
+      "un convoi s'arrête à votre hauteur. Une enfant vous reconnaît et prévient tout le monde. On vous installe à l'arrière d'une charrette, on vous sert à boire, et personne ne veut de votre argent.",
       "vous tombez sur des enfants qui se battent avec des épées de bois. Ils se disputent un rôle : le vôtre. Ils se taisent en vous voyant, puis vous demandent de les départager."
     ],
     "beloved": [
       "une famille en charrette ralentit à votre hauteur. Tous vous saluent par votre nom, alors que vous ne les avez jamais vus.",
-      "des bûcherons lèvent la main et vous appellent par votre nom. Ils se serrent pour vous faire une place près de leur feu, le temps d'une pause.",
+      "des muletiers lèvent la main et vous appellent par votre nom. Ils se serrent pour vous faire une place près de leur feu, le temps d'une pause.",
       "une marchande de pommes vous salue par votre nom. Elle vous en glisse une dans la main et refuse d'être payée."
     ],
     "wellKnown": [
       "vous partagez un bout de chemin avec un colporteur. Il vous parle de quelqu'un qui aide les gens sans rien demander, et il vous faut un moment pour comprendre qu'il s'agit de vous.",
-      "deux lavandières vous suivent du regard. Vous saisissez quelques mots : on leur a raconté un service que vous avez rendu, et elles vous adressent un signe de tête.",
-      "un vieux berger vous demande si c'est bien de vous qu'on parle au village. Vous hochez la tête, et il vous indique une source où remplir votre gourde."
+      "deux voyageuses vous suivent du regard. Vous saisissez quelques mots : on leur a raconté un service que vous avez rendu, et elles vous adressent un signe de tête.",
+      "un vieux berger vous demande si c'est bien de vous qu'on parle au village. Vous hochez la tête, et il partage son eau pour remplir votre gourde."
     ],
     "unknown": [
       "vous croisez un crieur public. Il annonce les nouvelles de la Contrée et les noms de ceux qui ont fait parler d'eux. Vous tendez l'oreille : le vôtre n'y est pas.",
@@ -3110,13 +3110,13 @@
     ],
     "illFamed": [
       "des voyageurs baissent la voix à votre approche. Dès que vous les avez dépassés, les murmures reprennent.",
-      "une mère rappelle ses enfants en vous voyant arriver. Elle referme la barrière et attend que vous soyez loin pour les laisser ressortir.",
+      "une mère rappelle ses enfants en vous voyant arriver. Elle les serre contre elle et attend que vous soyez loin pour les laisser courir de nouveau.",
       "vous demandez votre chemin à un paysan. Il vous répond du bout des lèvres, sans lâcher sa fourche ni vous quitter des yeux."
     ],
     "wanted": [
-      "vous remarquez un avis de recherche cloué à un arbre. Le nez est raté, mais aucun doute possible : c'est votre visage. Vous rabattez votre capuche et pressez le pas.",
+      "vous remarquez un avis de recherche cloué à un poteau. Le nez est raté, mais aucun doute possible : c'est votre visage. Vous rabattez votre capuche et pressez le pas.",
       "vous entendez un crieur public décrire une personne recherchée par la garde : votre taille, vos vêtements, jusqu'à votre façon de marcher. Vous quittez la route le temps qu'il s'éloigne.",
-      "une patrouille de la garde arrête les voyageurs pour comparer leur visage à un portrait. Vous reconnaissez le vôtre de loin, et vous attendez dans un fossé que la voie soit libre."
+      "une patrouille de la garde arrête les voyageurs pour comparer leur visage à un portrait. Vous reconnaissez le vôtre de loin, et vous attendez à l'écart que la voie soit libre."
     ]
   }
 }

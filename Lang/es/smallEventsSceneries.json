@@ -190,5 +190,34 @@
         ]
       }
     }
+  },
+  "interactOtherPlayers": {
+    "good_karma": {
+      "plains": [
+        "Una granjera interrumpe su trabajo para ofrecerle una manzana a {{playerDisplay}}. Te explica que nunca pasa sin echar una mano."
+      ]
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "pasas por delante de una posada. Una niña te reconoce y corre a avisar a todo el mundo. Te sientan a la mejor mesa, te sirven de beber y nadie quiere tu dinero."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "unos leñadores levantan la mano y te llaman por tu nombre. Se aprietan para hacerte sitio junto a su fuego mientras descansas."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "dos lavanderas te siguen con la mirada. Captas algunas palabras: les han contado un favor que hiciste, y te saludan con la cabeza."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "una madre llama a sus hijos al verte llegar. Cierra la valla y espera a que estés lejos para dejarlos salir de nuevo."
+      ]
+    }
   }
 }

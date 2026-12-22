@@ -507,7 +507,7 @@
     "good_karma": [
       "Sie begegnen {{playerDisplay}}. Im letzten Gasthaus erzählten Reisende, wie er ihnen geholfen hat, ihren Karren aus dem Schlamm zu ziehen.",
       "{{playerDisplay}} grüßt Sie am Straßenrand. Ein Hausierer hat Ihnen heute Morgen von ihm erzählt, noch ganz begeistert von der Mahlzeit, die sie geteilt hatten.",
-      "Eine Bäuerin unterbricht ihre Arbeit, um {{playerDisplay}} einen Apfel zu schenken. Sie erklärt Ihnen, dass er nie vorbeikommt, ohne mit anzupacken."
+      "Eine Händlerin hält ihren Karren an, um {{playerDisplay}} einen Apfel zu schenken. Sie erklärt Ihnen, dass er ihr nie begegnet, ohne mit anzupacken."
     ],
     "bad_karma": [
       "Das Gesicht von {{playerDisplay}} kommt Ihnen bekannt vor: Es ist auf einem Steckbrief am Eingang des letzten Dorfes zu sehen. Sie behalten eine Hand an Ihrem Geldbeutel.",
@@ -3008,19 +3008,19 @@
   },
   "reputation": {
     "legendary": [
-      "hören Sie einen Barden, der unter einem Baum vor einem Dutzend Reisender singt. Sein Lied erzählt Strophe um Strophe von Ihren Abenteuern. Als er Sie bemerkt, hält er inne, und man reicht Ihnen einen Becher Apfelwein.",
-      "kommen Sie an einem Gasthaus vorbei. Ein Kind erkennt Sie und läuft los, um allen Bescheid zu geben. Man setzt Sie an den besten Tisch, schenkt Ihnen ein, und niemand will Ihr Geld.",
+      "hören Sie einen Barden, der vor einem Dutzend Reisender singt. Sein Lied erzählt Strophe um Strophe von Ihren Abenteuern. Als er Sie bemerkt, hält er inne, und man reicht Ihnen einen Becher Apfelwein.",
+      "hält ein Wagenzug neben Ihnen an. Ein Kind erkennt Sie und gibt allen Bescheid. Man setzt Sie hinten auf einen Karren, schenkt Ihnen ein, und niemand will Ihr Geld.",
       "treffen Sie auf Kinder, die mit Holzschwertern kämpfen. Sie streiten sich um eine Rolle: Ihre. Als sie Sie sehen, verstummen sie und bitten Sie dann, den Streit zu schlichten."
     ],
     "beloved": [
       "wird eine Familie in einem Karren neben Ihnen langsamer. Alle grüßen Sie mit Namen, obwohl Sie sie noch nie gesehen haben.",
-      "heben einige Holzfäller die Hand und rufen Sie beim Namen. Sie rücken zusammen, um Ihnen für eine Pause Platz an ihrem Feuer zu machen.",
+      "heben einige Maultiertreiber die Hand und rufen Sie beim Namen. Sie rücken zusammen, um Ihnen für eine Pause Platz an ihrem Feuer zu machen.",
       "grüßt Sie eine Apfelverkäuferin mit Namen. Sie drückt Ihnen einen Apfel in die Hand und will kein Geld dafür."
     ],
     "wellKnown": [
       "teilen Sie ein Stück Weg mit einem Hausierer. Er erzählt Ihnen von jemandem, der den Leuten hilft, ohne etwas zu verlangen, und Sie brauchen einen Moment, um zu begreifen, dass Sie gemeint sind.",
-      "folgen Ihnen zwei Wäscherinnen mit dem Blick. Sie schnappen ein paar Worte auf: Man hat ihnen von einem Gefallen erzählt, den Sie jemandem getan haben, und sie nicken Ihnen zu.",
-      "fragt Sie ein alter Hirte, ob Sie es sind, von dem man im Dorf spricht. Sie nicken, und er zeigt Ihnen eine Quelle, an der Sie Ihre Feldflasche füllen können."
+      "folgen Ihnen zwei reisende Frauen mit dem Blick. Sie schnappen ein paar Worte auf: Man hat ihnen von einem Gefallen erzählt, den Sie jemandem getan haben, und sie nicken Ihnen zu.",
+      "fragt Sie ein alter Hirte, ob Sie es sind, von dem man im Dorf spricht. Sie nicken, und er teilt sein Wasser, um Ihre Feldflasche zu füllen."
     ],
     "unknown": [
       "begegnen Sie einem Ausrufer. Er verkündet die Neuigkeiten des Landes und die Namen derer, die von sich reden gemacht haben. Sie spitzen die Ohren: Ihrer ist nicht dabei.",
@@ -3029,13 +3029,13 @@
     ],
     "illFamed": [
       "senken einige Reisende die Stimme, als Sie näher kommen. Kaum sind Sie an ihnen vorbei, geht das Getuschel weiter.",
-      "ruft eine Mutter ihre Kinder zurück, als sie Sie kommen sieht. Sie schließt das Gatter und wartet, bis Sie weit weg sind, bevor sie sie wieder hinauslässt.",
+      "ruft eine Mutter ihre Kinder zurück, als sie Sie kommen sieht. Sie drückt sie an sich und wartet, bis Sie weit weg sind, bevor sie sie wieder laufen lässt.",
       "fragen Sie einen Bauern nach dem Weg. Er antwortet widerwillig, ohne seine Mistgabel loszulassen oder Sie aus den Augen zu lassen."
     ],
     "wanted": [
-      "bemerken Sie einen Steckbrief, der an einen Baum genagelt ist. Die Nase ist misslungen, aber es besteht kein Zweifel: Es ist Ihr Gesicht. Sie ziehen Ihre Kapuze herunter und gehen schneller.",
+      "bemerken Sie einen Steckbrief, der an einen Pfosten genagelt ist. Die Nase ist misslungen, aber es besteht kein Zweifel: Es ist Ihr Gesicht. Sie ziehen Ihre Kapuze herunter und gehen schneller.",
       "hören Sie einen Ausrufer jemanden beschreiben, den die Wache sucht: Ihre Größe, Ihre Kleidung, sogar Ihre Art zu gehen. Sie verlassen die Straße, bis er weitergezogen ist.",
-      "hält eine Patrouille der Wache die Reisenden an, um ihre Gesichter mit einem Porträt zu vergleichen. Sie erkennen Ihres schon von Weitem und warten in einem Graben, bis der Weg frei ist."
+      "hält eine Patrouille der Wache die Reisenden an, um ihre Gesichter mit einem Porträt zu vergleichen. Sie erkennen Ihres schon von Weitem und warten abseits, bis der Weg frei ist."
     ]
   }
 }

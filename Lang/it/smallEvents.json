@@ -507,7 +507,7 @@
     "good_karma": [
       "Incrociate {{playerDisplay}}. All'ultima locanda, alcuni viaggiatori raccontavano come li aveva aiutati a tirare fuori il loro carretto dal fango.",
       "{{playerDisplay}} vi saluta sul ciglio della strada. Un venditore ambulante vi ha parlato di lui stamattina, ancora felice del pasto che avevano condiviso.",
-      "Una contadina interrompe il lavoro per offrire una mela a {{playerDisplay}}. Vi spiega che non passa mai senza dare una mano."
+      "Una mercante ferma il suo carretto per offrire una mela a {{playerDisplay}}. Vi spiega che non la incrocia mai senza darle una mano."
     ],
     "bad_karma": [
       "Il volto di {{playerDisplay}} vi ricorda qualcosa: compare su un avviso di ricerca inchiodato all'ingresso dell'ultimo villaggio. Tenete una mano sulla borsa.",
@@ -3008,19 +3008,19 @@
   },
   "reputation": {
     "legendary": [
-      "sentite un bardo cantare sotto un albero, davanti a una decina di viaggiatori. La sua canzone racconta le vostre avventure, strofa dopo strofa. Quando vi vede si interrompe, e qualcuno vi porge un bicchiere di sidro.",
-      "passate davanti a una locanda. Una bambina vi riconosce e corre ad avvisare tutti. Vi fanno sedere al tavolo migliore, vi servono da bere e nessuno vuole il vostro denaro.",
+      "sentite un bardo cantare davanti a una decina di viaggiatori. La sua canzone racconta le vostre avventure, strofa dopo strofa. Quando vi vede si interrompe, e qualcuno vi porge un bicchiere di sidro.",
+      "un convoglio si ferma accanto a voi. Una bambina vi riconosce e avvisa tutti. Vi fanno sedere sul retro di un carretto, vi servono da bere e nessuno vuole il vostro denaro.",
       "vi imbattete in alcuni bambini che combattono con spade di legno. Litigano per un ruolo: il vostro. Vedendovi tacciono, poi vi chiedono di decidere tra loro."
     ],
     "beloved": [
       "una famiglia su un carretto rallenta accanto a voi. Tutti vi salutano per nome, anche se non li avete mai visti.",
-      "alcuni boscaioli alzano la mano e vi chiamano per nome. Si stringono per farvi posto accanto al fuoco, il tempo di una pausa.",
+      "alcuni mulattieri alzano la mano e vi chiamano per nome. Si stringono per farvi posto accanto al fuoco, il tempo di una pausa.",
       "una venditrice di mele vi saluta per nome. Ve ne mette una in mano e rifiuta di essere pagata."
     ],
     "wellKnown": [
       "fate un tratto di strada con un venditore ambulante. Vi parla di qualcuno che aiuta la gente senza chiedere nulla, e vi serve un momento per capire che si tratta di voi.",
-      "due lavandaie vi seguono con lo sguardo. Cogliete qualche parola: hanno saputo di un favore che avete fatto, e vi rivolgono un cenno del capo.",
-      "un vecchio pastore vi chiede se è di voi che si parla al villaggio. Annuite, e lui vi indica una sorgente dove riempire la borraccia."
+      "due viaggiatrici vi seguono con lo sguardo. Cogliete qualche parola: hanno saputo di un favore che avete fatto, e vi rivolgono un cenno del capo.",
+      "un vecchio pastore vi chiede se è di voi che si parla al villaggio. Annuite, e lui divide la sua acqua per riempire la vostra borraccia."
     ],
     "unknown": [
       "incrociate un banditore. Annuncia le notizie della regione e i nomi di chi ha fatto parlare di sé. Tendete l'orecchio: il vostro non c'è.",
@@ -3029,13 +3029,13 @@
     ],
     "illFamed": [
       "alcuni viaggiatori abbassano la voce al vostro avvicinarsi. Appena li avete superati, i mormorii riprendono.",
-      "una madre richiama i figli vedendovi arrivare. Chiude il cancello e aspetta che siate lontani prima di lasciarli uscire di nuovo.",
+      "una madre richiama i figli vedendovi arrivare. Li stringe a sé e aspetta che siate lontani prima di lasciarli correre di nuovo.",
       "chiedete la strada a un contadino. Vi risponde a denti stretti, senza lasciare il forcone né staccarvi gli occhi di dosso."
     ],
     "wanted": [
-      "notate un avviso di ricerca inchiodato a un albero. Il naso è sbagliato, ma non c'è dubbio: è il vostro volto. Vi calate il cappuccio e affrettate il passo.",
+      "notate un avviso di ricerca inchiodato a un palo. Il naso è sbagliato, ma non c'è dubbio: è il vostro volto. Vi calate il cappuccio e affrettate il passo.",
       "sentite un banditore descrivere una persona ricercata dalla guardia: la vostra altezza, i vostri vestiti, perfino il vostro modo di camminare. Lasciate la strada finché non si allontana.",
-      "una pattuglia della guardia ferma i viaggiatori per confrontare i loro volti con un ritratto. Riconoscete il vostro da lontano, e aspettate in un fosso che la via sia libera."
+      "una pattuglia della guardia ferma i viaggiatori per confrontare i loro volti con un ritratto. Riconoscete il vostro da lontano, e aspettate in disparte che la via sia libera."
     ]
   }
 }

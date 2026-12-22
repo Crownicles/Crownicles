@@ -507,7 +507,7 @@
     "good_karma": [
       "Te cruzas con {{playerDisplay}}. En la última posada, unos viajeros contaban cómo los había ayudado a sacar su carreta del barro.",
       "{{playerDisplay}} te saluda al borde del camino. Un buhonero te habló de él esta mañana, todavía encantado con la comida que habían compartido.",
-      "Una granjera interrumpe su trabajo para ofrecerle una manzana a {{playerDisplay}}. Te explica que nunca pasa sin echar una mano."
+      "Una mercader detiene su carreta para ofrecerle una manzana a {{playerDisplay}}. Te explica que nunca se cruza con ella sin echarle una mano."
     ],
     "bad_karma": [
       "La cara de {{playerDisplay}} te suena de algo: aparece en un cartel de búsqueda clavado a la entrada del último pueblo. No apartas la mano de tu bolsa.",
@@ -3008,19 +3008,19 @@
   },
   "reputation": {
     "legendary": [
-      "oyes a un bardo cantar bajo un árbol ante una decena de viajeros. Su canción cuenta tus aventuras, estrofa tras estrofa. Cuando te ve, se detiene, y alguien te tiende un vaso de sidra.",
-      "pasas por delante de una posada. Una niña te reconoce y corre a avisar a todo el mundo. Te sientan a la mejor mesa, te sirven de beber y nadie quiere tu dinero.",
+      "oyes a un bardo cantar ante una decena de viajeros. Su canción cuenta tus aventuras, estrofa tras estrofa. Cuando te ve, se detiene, y alguien te tiende un vaso de sidra.",
+      "un convoy se detiene a tu altura. Una niña te reconoce y avisa a todo el mundo. Te hacen sitio en la parte trasera de una carreta, te sirven de beber y nadie quiere tu dinero.",
       "te encuentras con unos niños que luchan con espadas de madera. Se pelean por un papel: el tuyo. Se callan al verte y luego te piden que decidas entre ellos."
     ],
     "beloved": [
       "una familia en carreta aminora la marcha a tu altura. Todos te saludan por tu nombre, aunque nunca los habías visto.",
-      "unos leñadores levantan la mano y te llaman por tu nombre. Se aprietan para hacerte sitio junto a su fuego mientras descansas.",
+      "unos arrieros levantan la mano y te llaman por tu nombre. Se aprietan para hacerte sitio junto a su fuego mientras descansas.",
       "una vendedora de manzanas te saluda por tu nombre. Te pone una en la mano y se niega a cobrarte."
     ],
     "wellKnown": [
       "compartes un trecho del camino con un buhonero. Te habla de alguien que ayuda a la gente sin pedir nada, y tardas un momento en comprender que se trata de ti.",
-      "dos lavanderas te siguen con la mirada. Captas algunas palabras: les han contado un favor que hiciste, y te saludan con la cabeza.",
-      "un viejo pastor te pregunta si es de ti de quien hablan en el pueblo. Asientes, y te indica un manantial donde llenar tu cantimplora."
+      "dos viajeras te siguen con la mirada. Captas algunas palabras: les han contado un favor que hiciste, y te saludan con la cabeza.",
+      "un viejo pastor te pregunta si es de ti de quien hablan en el pueblo. Asientes, y comparte su agua para llenar tu cantimplora."
     ],
     "unknown": [
       "te cruzas con un pregonero. Anuncia las noticias de la región y los nombres de quienes han dado que hablar. Aguzas el oído: el tuyo no está.",
@@ -3029,13 +3029,13 @@
     ],
     "illFamed": [
       "unos viajeros bajan la voz cuando te acercas. En cuanto los dejas atrás, los murmullos vuelven a empezar.",
-      "una madre llama a sus hijos al verte llegar. Cierra la valla y espera a que estés lejos para dejarlos salir de nuevo.",
+      "una madre llama a sus hijos al verte llegar. Los abraza contra ella y espera a que estés lejos para dejarlos correr de nuevo.",
       "le preguntas el camino a un campesino. Te responde de mala gana, sin soltar la horca ni quitarte los ojos de encima."
     ],
     "wanted": [
-      "ves un cartel de búsqueda clavado en un árbol. La nariz está mal hecha, pero no cabe duda: es tu cara. Te bajas la capucha y aprietas el paso.",
+      "ves un cartel de búsqueda clavado en un poste. La nariz está mal hecha, pero no cabe duda: es tu cara. Te bajas la capucha y aprietas el paso.",
       "oyes a un pregonero describir a una persona buscada por la guardia: tu altura, tu ropa, hasta tu forma de andar. Sales del camino hasta que se aleja.",
-      "una patrulla de la guardia detiene a los viajeros para comparar su cara con un retrato. Reconoces el tuyo desde lejos, y esperas en una zanja a que el camino quede libre."
+      "una patrulla de la guardia detiene a los viajeros para comparar su cara con un retrato. Reconoces el tuyo desde lejos, y esperas a un lado a que el camino quede libre."
     ]
   }
 }

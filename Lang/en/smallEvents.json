@@ -507,7 +507,7 @@
     "good_karma": [
       "You come across {{playerDisplay}}. At the last inn, travellers were telling how he had helped them pull their cart out of the mud.",
       "{{playerDisplay}} greets you at the roadside. A pedlar told you about him this morning, still delighted with the meal they had shared.",
-      "A farmer stops her work to offer an apple to {{playerDisplay}}. She explains that he never passes by without lending a hand."
+      "A merchant stops her cart to offer an apple to {{playerDisplay}}. She explains that he never comes across her without lending a hand."
     ],
     "bad_karma": [
       "The face of {{playerDisplay}} reminds you of something: it is on a wanted notice nailed up at the entrance to the last village. You keep one hand on your purse.",
@@ -3008,19 +3008,19 @@
   },
   "reputation": {
     "legendary": [
-      "you hear a bard singing under a tree to a dozen travellers. His song tells of your adventures, verse after verse. When he notices you, he stops, and someone hands you a cup of cider.",
-      "you pass an inn. A child recognises you and runs to tell everyone. You are given the best table and something to drink, and nobody wants your money.",
+      "you hear a bard singing to a dozen travellers. His song tells of your adventures, verse after verse. When he notices you, he stops, and someone hands you a cup of cider.",
+      "a convoy stops beside you. A child recognises you and tells everyone. You are given a seat at the back of a cart and something to drink, and nobody wants your money.",
       "you come upon children fighting with wooden swords. They are arguing over a role: yours. They fall silent when they see you, then ask you to settle the matter."
     ],
     "beloved": [
       "a family in a cart slows down beside you. They all greet you by name, although you have never seen them before.",
-      "some woodcutters raise a hand and call you by name. They squeeze together to make room for you by their fire while you take a break.",
+      "some mule drivers raise a hand and call you by name. They squeeze together to make room for you by their fire while you take a break.",
       "an apple seller greets you by name. She slips an apple into your hand and refuses to be paid."
     ],
     "wellKnown": [
       "you share a stretch of road with a pedlar. He tells you about someone who helps people without asking for anything, and it takes you a moment to realise that he means you.",
-      "two washerwomen follow you with their eyes. You catch a few words: they were told about a favour you did, and they give you a nod.",
-      "an old shepherd asks whether you are the one they talk about in the village. You nod, and he shows you a spring where you can fill your flask."
+      "two travelling women follow you with their eyes. You catch a few words: they were told about a favour you did, and they give you a nod.",
+      "an old shepherd asks whether you are the one they talk about in the village. You nod, and he shares his water to fill your flask."
     ],
     "unknown": [
       "you come across a town crier. He announces the news of the land and the names of those who got themselves talked about. You listen closely: yours is not among them.",
@@ -3029,13 +3029,13 @@
     ],
     "illFamed": [
       "some travellers lower their voices as you approach. As soon as you have passed them, the whispers start again.",
-      "a mother calls her children back when she sees you coming. She closes the gate and waits until you are far away before letting them out again.",
+      "a mother calls her children back when she sees you coming. She holds them close and waits until you are far away before letting them run again.",
       "you ask a peasant for directions. He answers grudgingly, without letting go of his pitchfork or taking his eyes off you."
     ],
     "wanted": [
-      "you notice a wanted notice nailed to a tree. The nose is all wrong, but there is no doubt: it is your face. You pull down your hood and quicken your pace.",
+      "you notice a wanted notice nailed to a post. The nose is all wrong, but there is no doubt: it is your face. You pull down your hood and quicken your pace.",
       "you hear a town crier describing someone wanted by the guard: your height, your clothes, even the way you walk. You leave the road until he has moved on.",
-      "a guard patrol is stopping travellers to compare their faces with a portrait. You recognise your own from afar, and you wait in a ditch until the way is clear."
+      "a guard patrol is stopping travellers to compare their faces with a portrait. You recognise your own from afar, and you wait out of sight until the way is clear."
     ]
   }
 }

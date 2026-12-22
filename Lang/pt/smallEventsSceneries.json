@@ -190,5 +190,34 @@
         ]
       }
     }
+  },
+  "interactOtherPlayers": {
+    "good_karma": {
+      "plains": [
+        "Uma agricultora interrompe o trabalho para oferecer uma maçã a {{playerDisplay}}. Explica-lhe que ele nunca passa sem dar uma ajuda."
+      ]
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "passa em frente a uma estalagem. Uma criança reconhece-o e corre a avisar toda a gente. Sentam-no à melhor mesa, servem-lhe de beber e ninguém quer o seu dinheiro."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "uns lenhadores levantam a mão e chamam-no pelo nome. Apertam-se para lhe dar lugar junto à fogueira durante uma pausa."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "duas lavadeiras seguem-no com o olhar. Apanha algumas palavras: contaram-lhes um favor que fez, e elas acenam-lhe com a cabeça."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "uma mãe chama os filhos ao vê-lo chegar. Fecha a cancela e espera que esteja longe para os deixar sair de novo."
+      ]
+    }
   }
 }

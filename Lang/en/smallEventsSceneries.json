@@ -190,5 +190,34 @@
         ]
       }
     }
+  },
+  "interactOtherPlayers": {
+    "good_karma": {
+      "plains": [
+        "A farmer stops her work to offer an apple to {{playerDisplay}}. She explains that he never passes by without lending a hand."
+      ]
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "you pass an inn. A child recognises you and runs to tell everyone. You are given the best table and something to drink, and nobody wants your money."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "some woodcutters raise a hand and call you by name. They squeeze together to make room for you by their fire while you take a break."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "two washerwomen follow you with their eyes. You catch a few words: they were told about a favour you did, and they give you a nod."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "a mother calls her children back when she sees you coming. She closes the gate and waits until you are far away before letting them out again."
+      ]
+    }
   }
 }

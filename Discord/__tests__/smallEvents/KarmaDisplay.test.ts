@@ -132,6 +132,14 @@ describe("reputation small event", () => {
 		}
 		expect(stories.size).toBe(Object.values(KARMA_TIERS).length * 3);
 	});
+
+	it("adds the stories of the scenery around the player", async () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.999);
+		const packet = makePacket(SmallEventReputationPacket, { tier: KARMA_TIERS.BELOVED });
+
+		expect(await render(packet)).not.toContain("bûcherons");
+		expect(await render(Object.assign(packet, { sceneries: ["forest"] }))).toContain("bûcherons");
+	});
 });
 
 describe("merchants who know the player", () => {
