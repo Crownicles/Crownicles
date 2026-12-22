@@ -24,7 +24,7 @@ import {
 } from "../../../../Lib/src/utils/TimeUtils";
 import { RespawnConstants } from "../../../../Lib/src/constants/RespawnConstants";
 import { Constants } from "../../../../Lib/src/constants/Constants";
-import { PacketUtils } from "../../utils/PacketUtils";
+import { sendPacketAsNewCommand } from "../../utils/ClickCommandUtils";
 import { sendInteractionNotForYou } from "../../utils/ErrorUtils";
 import {
 	ReactionCollectorAcceptReaction, ReactionCollectorRefuseReaction
@@ -87,16 +87,8 @@ export function collectRespawnPreview(message: Message, context: PacketContext):
 			return;
 		}
 
-		// Treat the click as a fresh command, never edit the public report that caused the KO.
-		DiscordCache.cacheInteraction(CrowniclesInteraction.cast(click, discord.language));
-		PacketUtils.sendPacketToBackend({
-			frontEndOrigin: context.frontEndOrigin,
-			frontEndSubOrigin: context.frontEndSubOrigin,
-			keycloakId: context.keycloakId,
-			discord: {
-				user: discord.user, interaction: click.id, channel: discord.channel, language: discord.language, shardId: discord.shardId
-			}
-		}, makePacket(CommandRespawnPacketReq, { previewOnly: true }));
+		// Never edit the public report that caused the KO
+		sendPacketAsNewCommand(context, CrowniclesInteraction.cast(click, discord.language), makePacket(CommandRespawnPacketReq, { previewOnly: true }));
 		collector.stop();
 	});
 	collector.on("end", async () => {
