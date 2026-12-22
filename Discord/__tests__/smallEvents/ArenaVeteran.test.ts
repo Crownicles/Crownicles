@@ -196,6 +196,6 @@ describe("duel against the rival of Brann", () => {
 		expect(unanswered.command.map(({ method }) => method)).toEqual(["followUp"]);
 		const refused = await endDuel(ARENA_VETERAN_DUEL_OUTCOMES.REFUSED, true);
 		const [answer] = [...refused.click, ...refused.command];
-		expect(renderedText(answer)).toContain("une autre fois");
+		expect(renderedText(answer)).toContain("ce ne sera pas pour cette fois");
 	});
 });
