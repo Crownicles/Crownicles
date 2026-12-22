@@ -2756,12 +2756,12 @@
     "carnivorousFood_one": "carne",
     "carnivorousFood_other": "carnes",
     "carnivorousFood_capitalized": "Carne",
-    "ultimateFood_one": "a melhor sopa",
-    "ultimateFood_other": "sopas definitivas",
-    "ultimateFood_capitalized": "A melhor sopa",
-    "commonFood_one": "tratar",
-    "commonFood_other": "doces",
-    "commonFood_capitalized": "Doces"
+    "ultimateFood_one": "sopa suprema",
+    "ultimateFood_other": "sopas supremas",
+    "ultimateFood_capitalized": "Sopa suprema",
+    "commonFood_one": "guloseima",
+    "commonFood_other": "guloseimas",
+    "commonFood_capitalized": "Guloseima"
   },
   "diet_omnivorous": "{emote:diet.omnivorous} Omnívoro",
   "diet_herbivorous": "{emote:diet.herbivorous} Herbívoro",

@@ -2758,10 +2758,10 @@
     "carnivorousFood_capitalized": "Carne",
     "ultimateFood_one": "zuppa definitiva",
     "ultimateFood_other": "zuppe definitive",
-    "ultimateFood_capitalized": "Zuppa finale",
-    "commonFood_one": "trattamento",
-    "commonFood_other": "dolci",
-    "commonFood_capitalized": "Dolci"
+    "ultimateFood_capitalized": "Zuppa definitiva",
+    "commonFood_one": "golosità",
+    "commonFood_other": "golosità",
+    "commonFood_capitalized": "Golosità"
   },
   "diet_omnivorous": "{emote:diet.omnivorous} Onnivoro",
   "diet_herbivorous": "{emote:diet.herbivorous} Erbivoro",

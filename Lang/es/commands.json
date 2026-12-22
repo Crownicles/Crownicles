@@ -175,7 +175,7 @@
     "foodConsumedDetails": "\n{emote:expedition.food} **Provisiones adoptadas:** {{foodDetails}}",
     "insufficientFoodWarning": {
       "noGuild": "\n\n{emote:collectors.warning} **No tienes un gremio que prepare raciones** para tu mascota. El riesgo de fracaso de esta expedición se **triplica**.",
-      "guildNoFood": "\n\n{emote:collectors.warning} Tu gremio no pudo proporcionar suficientes raciones, por lo que tu mascota se fue sin provisiones. El riesgo de fracaso se **triplica**. ¡Repone las reservas de tu gremio antes de la próxima expedición!"
+      "guildNoFood": "\n\n{emote:collectors.warning} **El gremio se ha quedado sin provisiones.** Tu gremio no pudo proporcionar suficientes raciones, por lo que tu mascota se fue sin provisiones. El riesgo de fracaso se **triplica**. ¡Repone las reservas de tu gremio antes de la próxima expedición!"
     },
     "speedModifier": {
       "veryFast_male": "\n\n{emote:expedition.speed} *Sus veloces patas cortan el aire con una gracia inigualable. Tu compañero llegará a su destino mucho más rápido de lo esperado.",
@@ -879,7 +879,7 @@
     "newBigEvent": "{emote:languages.fr} ¡Has llegado a **{{destination}}**!",
     "noFight": "{emote:commands.report} **Diario de {{pseudo}}:** {emote:pveFights.waitABit} | ¡Haces una rápida escapada y encuentras un pequeño escondite! El monstruo te espera pacientemente fuera...",
     "points": ":** {emote:unitValues.score} Puntos ganados: **{{score, number}}",
-    "pveEvent": "{emote:commands.report} **{{pseudo}} log:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Comienza el combate\n{emote:pveFights.waitABit} Espera un poco antes de comenzar el combate\n\n*- Utiliza los botones para realizar una acción*.",
+    "pveEvent": "{emote:commands.report} **Diario de {{pseudo}}:** {{event}}\n\n{{monsterDisplay}}\n\n{emote:pveFights.startFight} Comienza el combate\n{emote:pveFights.waitABit} Espera un poco antes de comenzar el combate\n\n*- Utiliza los botones para realizar una acción*",
     "pveFightRefused": "{emote:commands.report} **{{pseudo}} :** {emote:pveFights.waitABit} | Decides no entrar en combate por el momento y refugiarte en un escondite cercano. Al final tendrás que enfrentarte a la bestia, ya que no encuentras otra salida.",
     "remainingEnergyTitle": "Energía restante :",
     "startPoint": "Punto de partida :",
@@ -1173,7 +1173,7 @@
         "enchantmentTransferTargetPreview": "{{item}}\n**Coste de la transferencia:** {{cost, number}} {emote:unitValues.money}",
         "enchantmentTransferConfirmDescription": "{emote:collectors.warning} El encantamiento {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** se retirará del siguiente equipo:\n{{sourceItem}}\n\nA continuación, se sellará en este equipo:\n{{targetItem}}\n\n**Coste de la transferencia:** {{cost, number}} {emote:unitValues.money}",
         "confirmEnchantmentTransfer": "Reenviar ({{cost, number}})",
-        "upgradeSuccess": "{emote:city.blacksmith.upgrade} El herrero golpea el yunque con precisión, haciendo saltar chispas por el aire. Tras unos cuantos golpes expertos, te entrega el equipo mejorado {{newLevel}} con satisfacción.",
+        "upgradeSuccess": "{emote:city.blacksmith.upgrade} El herrero golpea el yunque con precisión, haciendo saltar chispas por el aire. Tras unos cuantos golpes expertos, te entrega con satisfacción el equipo mejorado al nivel {{newLevel}}.",
         "upgradeSuccessWithBuy": "{emote:city.blacksmith.upgrade} El herrero te proporciona los materiales que te faltan y se pone inmediatamente manos a la obra. Saltan chispas mientras refuerza tu equipo, ahora de nivel {{newLevel}}.",
         "enchantmentTransferSuccess": "{emote:city.blacksmith.enchantmentTransfer} El herrero desliza sus tenazas de plata bajo las runas del encantamiento {emote:enchantmentTypes.{{enchantmentType}}} **$t(items:enchantments.{{enchantmentId}})** y las desprende una a una. El cristal de transferencia se ilumina por un instante y, a continuación, unos cuantos golpes de martillo fijan las runas en tu otro equipo. El encantamiento ha encontrado a su nuevo portador sin perder nada de su esplendor, y el antiguo equipo vuelve a ser ordinario.\n\n{emote:unitValues.money} Coste de la transferencia: **{{cost, number}}** {emote:unitValues.money}",
         "notEnoughMoney": "{emote:messages.refuse} El herrero sacude la cabeza mientras cuenta tus monedas. Te falta **{{missingMoney, number}}** {emote:unitValues.money} para pagar sus servicios.",
@@ -1211,7 +1211,7 @@
         "veilSettingButton": "Engastar",
         "veilSettingSuccess": "{emote:expedition.veilTalisman} El herrero real monta los cristales uno a uno en una cadena de plata y te la da. Pagas **{{price, number}}** {emote:unitValues.money}. Solo te queda llevársela a Brann.",
         "upgradeTitle": "{{pseudo}}, el taller del herrero real",
-        "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} El herrero real te invita a designar el equipo que llevarás en el nivel 5.\n\n{emote:unitValues.money} Tienes **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
+        "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} El herrero real te invita a elegir el equipo que quieres subir al nivel 5.\n\n{emote:unitValues.money} Tienes **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "niv. {{currentLevel}} -> niv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
         "upgradeItemDetailsBase": "{{itemDisplay}}\n\n**Mejora:** niv. {{currentLevel}} -> niv. 5\n**Coste de la mejora:** {{upgradeCost, number}} {emote:unitValues.money} + {{gemCost, number}} {emote:unitValues.gem}\n\n**Materiales necesarios:**\n{{materials}}",
         "missingMaterialsOffer": "Te faltan materiales. El herrero real puede proporcionártelos por **{{missingMaterialsCost, number}}** {emote:unitValues.money} extra.",
@@ -1548,7 +1548,7 @@
           "pantry": "{emote:city.guildDomain.pantry} Almacén Niv.{{level}} ({{cost}} {emote:unitValues.money})",
           "trainingGround": "{emote:ciudad.guildDomain.trainingGround} Menagerie Niv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
-        "upgradeConfirmDescription": "{emote:collectors.warning} Esta validación mejorará **{{building}}** en **{{level}}** para **{{cost}} {emote:unitValues.money}** de Tesorería.\n\nPosición actual de tesorería: **{{treasury}} {emote:unitValues.money}**",
+        "upgradeConfirmDescription": "{emote:collectors.warning} Esta validación mejorará **{{building}}** al **nivel {{level}}** por **{{cost}} {emote:unitValues.money}** de la tesorería.\n\nTesorería actual: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} ¡Se ha completado el trabajo! El edificio **{{building}}** ha sido mejorado al **nivel {{level}}**.\n{emote:unitValues.xp} El gremio gana **{{xpGained, number}}** puntos de experiencia.",
         "upgradeError": "La actualización ha fallado: puede que otro miembro haya realizado una operación en el gremio. Reinicia {command:report} para ver el estado actual.",
         "buildings": {
@@ -1567,7 +1567,7 @@
         "purchaseTitle": "{{pseudo}}, ¡dominio instalado!",
         "purchaseDescription": "{emote:ciudad.guildDomain.menu} El notario te felicita calurosamente y te entrega las escrituras oficiales selladas con el sello de la ciudad. El dominio de tu gremio está ahora arraigado en esta ciudad. Los primeros obreros ya están trabajando duro para preparar el terreno.",
         "relocateTitle": "{{pseudo}}, un dominio fuera de lugar",
-        "relocateDescription": "{emote:city.guildDomain.menu} El notario finaliza los documentos del traslado y te los entrega con una sonrisa profesional. Los carros de la mudanza ya están en camino. El dominio de tu gremio pronto se trasladará a esta ciudad, por **{{cost}} {emote:unitValues.money}** en efectivo.",
+        "relocateDescription": "{emote:city.guildDomain.menu} El notario finaliza los documentos del traslado y te los entrega con una sonrisa profesional. Los carros de la mudanza ya están en camino. El dominio de tu gremio pronto se trasladará a esta ciudad, por **{{cost}} {emote:unitValues.money}** de la tesorería.",
         "notEnoughTreasuryDescription": "{emote:city.guildDomainNotary} Tras examinar detenidamente las finanzas de tu gremio, el notario sacude la cabeza con pesar. No hay fondos suficientes en la tesorería para esta operación: os falta **{{missingTreasury}} {emote:unitValues.money}**. Te anima a volver cuando el gremio haya ahorrado lo suficiente.",
         "levelDisplay": "Nivel {{level}}/{{maxLevel}}",
         "enterBuilding": {
@@ -1613,7 +1613,7 @@
             "depositTreasuryConfirmDescription": "{emote:collectors.warning} Esta validación pagará **{{cost}} {emote:unitValues.money}** de tu dinero personal a la tesorería del gremio. Después de la comisión, el gremio recibirá **{{treasury}} {emote:unitValues.money}**.",
             "depositTreasurySuccess": "{emote:messages.info} El mayordomo colocará tu ofrenda en la caja fuerte. **+{{treasury, number}} {emote:unitValues.money}** ¡en la tesorería del gremio!",
             "depositTreasuryError": "El pago falló: su saldo puede haber cambiado mientras tanto. Vuelva a ejecutar {command:report} para ver el estado actual.",
-            "reimbursePrompt": "{emote:messages.info} ¿Quieres reembolsar al gremio el **{{cost, number}} {emote:unitValues.money}** que acabas de utilizar? El mayordomo te pagará su comisión habitual: el importe íntegro irá a parar a la tesorería.",
+            "reimbursePrompt": "{emote:messages.info} ¿Quieres reembolsar al gremio los **{{cost, number}} {emote:unitValues.money}** que acabas de utilizar? El mayordomo renuncia a su comisión habitual: el importe íntegro irá a parar a la tesorería.",
             "reimburseAccept": "Reembolso ({{cost, number}} {emote:unitValues.money})",
             "reimburseDecline": "Quédate con el dinero",
             "reimburseSuccess": "{emote:messages.info} Le pagas al gremio. **+{{treasury, number}} {emote:unitValues.money}** al tesoro.",
@@ -1622,7 +1622,7 @@
           "shelter": {
             "title": "{emote:city.guildDomain.shelter} Refugio del gremio",
             "description": "{emote:city.guildDomain.shelter} Los corrales de madera reforzada bordean un patio interior forrado de paja fresca. Las mascotas del gremio duermen o juegan tranquilamente bajo la atenta mirada de un guardián. El aire está impregnado del tranquilizador aroma del heno y el pelo.\n\n**Capacidad:** {{slots}} plazas",
-            "petListHeader": "{emote:city.guildDomain.shelter} **Familias de acogida** ({{count}}/{{max}}) :",
+            "petListHeader": "{emote:city.guildDomain.shelter} **Mascotas del refugio** ({{count}}/{{max}}) :",
             "empty": "{emote:messages.info} El refugio está vacío en este momento.",
             "petTransferHint": "{emote:messages.info} Utiliza el comando {command:pettransfer} para mover una mascota entre tu inventario y la cabaña del gremio."
           },
@@ -1787,7 +1787,7 @@
     "backToCityButton": "De vuelta a la ciudad",
     "shopConfirmationTitle": "{{pseudo}}, ha seleccionado el siguiente producto:",
     "shopConfirmationTitleMultiple": "{{pseudo}}, seleccione una cantidad para este producto:",
-    "greeting": "{{pseudo}}, a continuación, navegue por las estanterías y pulse **Comprar** junto al artículo que le interese.",
+    "greeting": "{{pseudo}}, recorre las estanterías y pulsa **Comprar** junto al artículo que te interese.",
     "buyButton": "Comprar",
     "confirmButton": "Confirme",
     "cancelButton": "Cancelar",
@@ -1877,7 +1877,7 @@
             "drop": "- Mañana: El Tesorero Real predice un endurecimiento de los mercados de valores. Se prevé una caída de las cotizaciones bursátiles.",
             "stable": "• **Mañana** : El mercado de divisas no debería registrar movimientos particulares.",
             "rise": "• **Mañana**: En las tabernas circulan rumores de prosperidad. Se espera que suban los precios de las acciones.",
-            "bigRise": "- Mañana: El rey prepara un gran banquete y las arcas rebosarán. El plato será excepcional."
+            "bigRise": "• **Mañana**: El rey prepara un gran banquete y las arcas rebosarán. ¡La cotización será excepcional!"
           },
           "threeDays": {
             "bigDrop": "• **Dentro de 3 días**: Se avecina un periodo de gran austeridad para el reino. El precio de las acciones caerá bruscamente.",
@@ -2328,29 +2328,29 @@
           ]
         },
         "dwarf": [
-          "{emote:smallEvents.dwarfPetFan} Por cierto, Talvar no ha dejado de escribirme sobre un animal ({{pet}}) últimamente... No estoy seguro de lo que le pasa en este momento, ¡pero parece completamente obsesionado! De todos modos, según mis notas, aún le quedan criaturas por descubrir en {{numberOfPetsNotSeen}} , por si te interesa.",
-          "{emote:smallEvents.dwarfPetFan} Ayer recibí otra carta del querido Talvar. Me dice que vio un animal ({{pet}}) y que desde entonces es imposible conseguir que hable de otra cosa. Ese enano realmente se está volviendo extraño en su vejez... Ah, y por cierto, la especie {{numberOfPetsNotSeen}} sigue eludiéndole según mis registros.",
+          "{emote:smallEvents.dwarfPetFan} Por cierto, Talvar no ha dejado de escribirme sobre un animal ({{pet}}) últimamente... No estoy seguro de lo que le pasa en este momento, ¡pero parece completamente obsesionado! De todos modos, según mis notas, aún le quedan {{numberOfPetsNotSeen}} criaturas por descubrir, por si te interesa.",
+          "{emote:smallEvents.dwarfPetFan} Ayer recibí otra carta del querido Talvar. Me dice que vio un animal ({{pet}}) y que desde entonces es imposible conseguir que hable de otra cosa. Ese enano realmente se está volviendo extraño en su vejez... Ah, y por cierto, según mis registros, todavía se le escapan {{numberOfPetsNotSeen}} especies.",
           "{emote:smallEvents.dwarfPetFan} Dime, ¿conoces a Talvar de las Montañas? ¡Este valiente enano me envía cartas elogiosas sobre un animal ({{pet}}) que encontró! Francamente, nunca lo he visto en tal estado... ¡Si me preguntas, hay {{numberOfPetsNotSeen}} otras criaturas que podrían ponerlo en el mismo estado!",
-          "{emote:smallEvents.dwarfPetFan} Ah, eso me recuerda... Mi amigo Talvar des cimes se ha vuelto completamente loco por un animal ({{pet}}) recientemente. Me está escribiendo poemas enteros sobre él, ¿te lo puedes creer? De todos modos, si alguna vez quieres hacer negocios con él, mis archivos muestran {{numberOfPetsNotSeen}} ¡especies que nunca ha visto!",
+          "{emote:smallEvents.dwarfPetFan} Ah, eso me recuerda... Mi amigo Talvar de las Cumbres se ha vuelto completamente loco por un animal ({{pet}}) recientemente. Me está escribiendo poemas enteros sobre él, ¿te lo puedes creer? De todos modos, si alguna vez quieres hacer negocios con él, mis archivos muestran ¡{{numberOfPetsNotSeen}} especies que nunca ha visto!",
           "{emote:smallEvents.dwarfPetFan} No sé si conoces a Talvar, ¡pero este enano coleccionista es cada vez más excéntrico! ¿Su último capricho? Un animal ({{pet}}) que ha visto y que no para de describirme con todo lujo de detalles... Entre tú y yo, {{numberOfPetsNotSeen}} otras criaturas aún esperan ser descubiertas.",
-          "{emote:smallEvents.dwarfPetFan} Hablando de cosas extrañas... Talvar de las Alturas me ha enviado tres cartas esta semana, ¡todas sobre el mismo animal ({{pet}})! Empiezo a preocuparme por su salud mental... Dicho esto, si quieres complacerle, aún desconoce la existencia de la especie {{numberOfPetsNotSeen}} en nuestro país.",
+          "{emote:smallEvents.dwarfPetFan} Hablando de cosas extrañas... Talvar de las Alturas me ha enviado tres cartas esta semana, ¡todas sobre el mismo animal ({{pet}})! Empiezo a preocuparme por su salud mental... Dicho esto, si quieres complacerle, aún desconoce la existencia de {{numberOfPetsNotSeen}} especies en nuestro país.",
           "{emote:smallEvents.dwarfPetFan} ¡Tengo una anécdota divertida! El viejo Talvar me escribió diciendo que había soñado con un animal ({{pet}}) tres noches seguidas después de conocerle. Francamente, ¡ya no sé qué pensar de él! Bueno, si te sirve de algo, mis cálculos muestran que todavía tiene {{numberOfPetsNotSeen}} descubrimientos que hacer.",
-          "{emote:smallEvents.dwarfPetFan} Nunca adivinarías... Talvar de las Montañas me ha enviado un boceto detallado de un animal ({{pet}}) ¡con una carta de quince páginas para acompañarlo! Ese enano realmente tiene demasiado tiempo libre... De hecho, según mi inventario, ¡las criaturas de {{numberOfPetsNotSeen}} nunca han recibido un tratamiento tan artístico por su parte!",
+          "{emote:smallEvents.dwarfPetFan} Nunca adivinarías... Talvar de las Montañas me ha enviado un boceto detallado de un animal ({{pet}}) ¡con una carta de quince páginas para acompañarlo! Ese enano realmente tiene demasiado tiempo libre... De hecho, según mi inventario, ¡{{numberOfPetsNotSeen}} criaturas nunca han recibido un tratamiento tan artístico por su parte!",
           "{emote:smallEvents.dwarfPetFan} Últimamente he recibido noticias muy interesantes de Talvar. Parece que ha empezado a imitar los gritos de un animal ({{pet}}) que conoció. Los otros enanos de la montaña están empezando a mirarle de forma extraña... Si quieres hacerle cambiar de opinión, ¡ {{numberOfPetsNotSeen}} otras especies podrían ocupar su mente!",
-          "{emote:smallEvents.dwarfPetFan} Oh, antes de que se me olvide... Mi corresponsal Talvar está pasando por algo bastante... peculiar. Ha nombrado un animal ({{pet}}) que ha visto y ¡le está escribiendo cartas! Realmente no sé qué decirle... Bueno, si alguna vez estás por la zona, ¡las criaturas de {{numberOfPetsNotSeen}} permanecen inexploradas en su pequeño mundo!",
+          "{emote:smallEvents.dwarfPetFan} Oh, antes de que se me olvide... Mi corresponsal Talvar está pasando por algo bastante... peculiar. Ha nombrado un animal ({{pet}}) que ha visto y ¡le está escribiendo cartas! Realmente no sé qué decirle... Bueno, si alguna vez estás por la zona, ¡{{numberOfPetsNotSeen}} criaturas permanecen inexploradas en su pequeño mundo!",
           "{emote:smallEvents.dwarfPetFan} Hace unos días recibí una carta de mi amigo Talvar. Este enano me ha transmitido su pasión por los animales, pero a veces es un poco descuidado... así que a menudo me pide consejo sobre ciertas especies. Esta vez, me ha preguntado cuál es la mejor manera de acercarse a un animal ({{pet}}): me pregunto qué se habrá sacado de la manga. Recopilando toda nuestra correspondencia, pude hacer una lista de los animales que le gustaría ver, y son muchos: ¡todavía quedan por descubrir {{numberOfPetsNotSeen}} criaturas!",
           "{emote:smallEvents.dwarfPetFan} ¡Una historia graciosa! Talvar trató de entrenar a un animal salvaje ({{pet}}) la semana pasada... ¡Terminó con tres chichones en la cabeza y una sonrisa en la cara! Este enano es incorregible. ¡Estoy preocupado por él porque me habló de al menos {{numberOfPetsNotSeen}} otras especies que espera domar!",
-          "{emote:smallEvents.dwarfPetFan} ¿Sabes lo que me dijo un mercader cuando volvía de las montañas? ¡Vio a Talvar construyendo una casita para un animal ({{pet}})! Al parecer, incluso le tejió una bufanda... Ya no sé qué pensar de este enano. ¡Según mis registros, las criaturas de {{numberOfPetsNotSeen}} podrían beneficiarse del mismo trato de favor!",
-          "{emote:smallEvents.dwarfPetFan} Me he enterado de que Talvar se ha aficionado recientemente a la cocina... ¡para preparar platos especiales para un animal ({{pet}}) que ha conocido! Al parecer, su sopa de setas de la cueva está de moda entre esta especie. Entre tú y yo, {{numberOfPetsNotSeen}} ¡otros animales podrían merecer un menú personalizado!",
-          "{emote:smallEvents.dwarfPetFan} Mi primo, el herrero, me dice que Talvar le ha encargado una armadura en miniatura... ¡para proteger un animal ({{pet}}) de los elementos! Su amor por las criaturas realmente no tiene límites. Si esto sigue así, ¡tendremos que equipar a las especies de {{numberOfPetsNotSeen}} que aún no ha conocido!",
+          "{emote:smallEvents.dwarfPetFan} ¿Sabes lo que me dijo un mercader cuando volvía de las montañas? ¡Vio a Talvar construyendo una casita para un animal ({{pet}})! Al parecer, incluso le tejió una bufanda... Ya no sé qué pensar de este enano. ¡Según mis registros, {{numberOfPetsNotSeen}} criaturas podrían beneficiarse del mismo trato de favor!",
+          "{emote:smallEvents.dwarfPetFan} Me he enterado de que Talvar se ha aficionado recientemente a la cocina... ¡para preparar platos especiales para un animal ({{pet}}) que ha conocido! Al parecer, su sopa de setas de la cueva está de moda entre esta especie. Entre tú y yo, ¡otros {{numberOfPetsNotSeen}} animales podrían merecer un menú personalizado!",
+          "{emote:smallEvents.dwarfPetFan} Mi primo, el herrero, me dice que Talvar le ha encargado una armadura en miniatura... ¡para proteger a un animal ({{pet}}) de los elementos! Su amor por las criaturas realmente no tiene límites. Si esto sigue así, ¡tendremos que equipar a las {{numberOfPetsNotSeen}} especies que aún no ha conocido!",
           "{emote:smallEvents.dwarfPetFan} ¡Increíbles noticias desde las alturas! Talvar ha organizado una fiesta de cumpleaños para un animal ({{pet}}) con tarta de bayas y todos los adornos. Los otros enanos piensan que ha perdido la cabeza, pero a mí me parece conmovedor. Imagínate si descubriera las {{numberOfPetsNotSeen}} otras criaturas que andan por aquí.",
           "{emote:smallEvents.dwarfPetFan} No te lo vas a creer... ¡Talvar escribe baladas sobre un animal ({{pet}}) que conoció! Algunos lloran de emoción, otros ríen... ¡Quizás {{numberOfPetsNotSeen}} más criaturas inspiren su genio artístico!",
-          "{emote:smallEvents.dwarfPetFan} Las noticias del clan de Talvar son... peculiares. Parece que ha pintado un retrato gigante de un animal ({{pet}}) en la pared de su casa. A su mujer no le hace mucha gracia, pero él está radiante de orgullo porque es su animal favorito en este momento. En mi opinión, tener otros modelos de animales en {{numberOfPetsNotSeen}} le ayudaría a perfeccionar su técnica.",
+          "{emote:smallEvents.dwarfPetFan} Las noticias del clan de Talvar son... peculiares. Parece que ha pintado un retrato gigante de un animal ({{pet}}) en la pared de su casa. A su mujer no le hace mucha gracia, pero él está radiante de orgullo porque es su animal favorito en este momento. En mi opinión, tener otros {{numberOfPetsNotSeen}} modelos de animales le ayudaría a perfeccionar su técnica.",
           "{emote:smallEvents.dwarfPetFan} He oído que Talvar ha empezado a meditar con un animal ({{pet}}) en la cima de la montaña... ¡Se dice que se sientan juntos durante horas! Los ancianos del pueblo hablan de una extraordinaria conexión espiritual. Quién sabe, ¡quizás {{numberOfPetsNotSeen}} otros guías espirituales le estén esperando!",
           "{emote:smallEvents.dwarfPetFan} El último rumor es que Talvar ha aprendido el lenguaje de un animal ({{pet}}) ¡y mantiene largas conversaciones con él! Los demás enanos pueden oírle hablar solo en su fragua... ¡bueno, no solo, al parecer! ¡{{numberOfPetsNotSeen}} posibles interlocutores podrían ampliar su vocabulario animal!",
           "{emote:smallEvents.dwarfPetFan} Según mis últimos cálculos, Talvar aún tiene que descubrir {{numberOfPetsNotSeen}} especies... ¡Este enano está cada vez más obsesionado con un animal ({{pet}}) que encontró! Lleva semanas escribiéndome apasionadas cartas sobre él.",
-          "{emote:smallEvents.dwarfPetFan} Mis archivos muestran que las criaturas de {{numberOfPetsNotSeen}} siguen eludiendo a Talvar... ¿y adivina qué? ¡Acaba de caer bajo el hechizo de un animal ({{pet}})! Desde entonces, es imposible conseguir que hable de otra cosa en sus cartas.",
-          "{emote:smallEvents.dwarfPetFan} Según mis registros, los animales de {{numberOfPetsNotSeen}} aún esperan ser descubiertos por Talvar... Pero mientras tanto, ¡está completamente fascinado por un animal ({{pet}}) que ha conocido! Este enano nunca deja de sorprenderme.",
+          "{emote:smallEvents.dwarfPetFan} Mis archivos muestran que {{numberOfPetsNotSeen}} criaturas siguen eludiendo a Talvar... ¿y adivina qué? ¡Acaba de caer bajo el hechizo de un animal ({{pet}})! Desde entonces, es imposible conseguir que hable de otra cosa en sus cartas.",
+          "{emote:smallEvents.dwarfPetFan} Según mis registros, {{numberOfPetsNotSeen}} animales aún esperan ser descubiertos por Talvar... Pero mientras tanto, ¡está completamente fascinado por un animal ({{pet}}) que ha conocido! Este enano nunca deja de sorprenderme.",
           "{emote:smallEvents.dwarfPetFan} Si quieres saberlo todo, {{numberOfPetsNotSeen}} especies siguen siendo desconocidas para Talvar según mis notas... Sin embargo, ¡no para de hablarme de un animal ({{pet}}) que ha visto! Su entusiasmo es realmente contagioso."
         ]
       },
@@ -2734,7 +2734,7 @@
     "title": "Tienda de Misiones",
     "success": "{{pseudo}}, ¡una transacción exitosa!",
     "error": {
-      "cannotBuy": "No tienes suficientes gemas para comprar este objeto.{missingMoney}{emote:unitValues.gem} Te falta ` `.",
+      "cannotBuy": "¡No tienes suficientes gemas para comprar este objeto! Te faltan `{missingMoney}{emote:unitValues.gem}`.",
       "canceledPurchase": "Transacción cancelada.",
       "alreadyHadBadge": "Ya tienes la insignia \"Maestro de las misiones\". No puedes conseguir más distinciones de las que ya tienes.",
       "leaveShop": "Has salido de la tienda.",
@@ -2790,7 +2790,7 @@
     "fightIntroTitle": "{emote:fightCommand.crossedSwords} | ¡Hay una pelea entre {{fightInitiator}} y {{opponent}} !",
     "friendlyFightIntroTitle": "{emote:fightCommand.crossedSwords} | ¡Se ha iniciado un combate amistoso entre {{fightInitiator}} y {{opponent}} ! Los combatientes volverán al nivel máximo de {{levelCap}} y el combate no tendrá ninguna consecuencia.",
     "actionsOf": "**Ataques desde {{pseudo}} :**",
-    "petOf": "**{{pseudo}} family:**",
+    "petOf": "**Mascota de {{pseudo}}:**",
     "fightActionNameDisplay": "{{fightActionEmote}} - {{fightActionName}} | {emote:unitValues.breath} {{breathCost, number}}",
     "summarize": {
       "title": "Resumen del combate",

@@ -2771,16 +2771,16 @@
     "female": "Weiblich"
   },
   "talisman": {
-    "anchor": "{emote:expedition.talisman} **Talisman der Verankerung**.",
+    "anchor": "{emote:expedition.talisman} **Talisman der Verankerung**",
     "clone": "{emote:expedition.cloneTalisman} **Klon-Talisman**",
     "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Herz Sylvester**",
     "veil": "{emote:expedition.veilTalisman} **Talisman des Schleiers**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1.",
-    "get_feminine_ordinal_other": "{{count}}ème",
+    "get_feminine_ordinal_other": "{{count}}.",
     "get_ordinal_one": "1.",
-    "get_ordinal_other": "{{count}}ème"
+    "get_ordinal_other": "{{count}}."
   },
   "guilds": {
     "levelUpTitle": "{emote:unitValues.xp} Die Gilde {{guild}} steigt auf!",
@@ -2796,7 +2796,7 @@
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Verlorene Gildenpunkte : **{{guildPointsLost, number}}**",
     "leavePVEIslandDescEnd": "\n\nSie werden von einem Boot abgeholt und an eine Küste des Hauptkontinents gebracht.",
     "levelUp": {
-      "title": "{{pseudo}}, Sie haben sich in den letzten Jahren immer weiter gesteigert.",
+      "title": "{{pseudo}}, Sie sind ein Level aufgestiegen!",
       "description": "{emote:unitValues.xp} Sie sind jetzt Level **{{level, number}}**!\n\n",
       "rewards": {
         "healthRestored": "{emote:unitValues.health} | Ihr Leben wurde wiederhergestellt.",

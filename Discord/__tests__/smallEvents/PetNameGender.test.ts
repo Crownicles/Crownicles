@@ -38,7 +38,7 @@ import { fightPetCollector } from "../../src/smallEvents/fightPet";
 import { PacketContext } from "../../../Lib/src/packets/CrowniclesPacket";
 import { SmallEventFindPetPacket } from "../../../Lib/src/packets/smallEvents/SmallEventFindPetPacket";
 import { SmallEventPetPacket } from "../../../Lib/src/packets/smallEvents/SmallEventPetPacket";
-import { ReactionCollectorFightPetPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorFightPet";
+import { ReactionCollectorFightPet } from "../../../Lib/src/packets/interaction/ReactionCollectorFightPet";
 import { SexTypeShort } from "../../../Lib/src/constants/StringConstants";
 import { CrowniclesEmbed } from "../../src/messages/CrowniclesEmbed";
 
@@ -79,15 +79,8 @@ describe("Texts that agree with the name of a pet and not with its sex (#5193)",
 		["a female shark", PETS.SHARK, true, /nez à nez avec un \S+ \*\*Requin fâché\*\*/u]
 	])("fights %s", async (_name, petId, isFemale, expected) => {
 		vi.spyOn(Math, "random").mockReturnValue(0);
-		await fightPetCollector(context, {
-			reactions: [],
-			data: {
-				data: {
-					petId,
-					isFemale
-				}
-			}
-		} as unknown as ReactionCollectorFightPetPacket);
+		const collector = new ReactionCollectorFightPet(petId, isFemale, []);
+		await fightPetCollector(context, collector.creationPacket("collector-id", 0));
 		expect((sentMessage.embed as CrowniclesEmbed).data.description).toMatch(expected);
 	});
 
