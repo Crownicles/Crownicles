@@ -63,8 +63,9 @@ const identityStylesOf = styleGroup(colors => ({
 }));
 
 const bannerStylesOf = styleGroup(colors => ({
+	// Aligned on the numbers: a caption running over two lines must not push its own down.
 	figures: {
-		flexDirection: "row", paddingVertical: Theme.spacing.lg, paddingHorizontal: Theme.spacing.md
+		flexDirection: "row", alignItems: "flex-end", paddingVertical: Theme.spacing.lg, paddingHorizontal: Theme.spacing.md
 	},
 	figure: {
 		flex: 1, minWidth: 0, gap: 6
@@ -73,6 +74,7 @@ const bannerStylesOf = styleGroup(colors => ({
 		alignItems: "center", justifyContent: "space-between"
 	},
 	figureEnd: { alignItems: "flex-end" },
+	figureEndCaption: { textAlign: "right" },
 	figureValue: {
 		flexDirection: "row", alignItems: "center", gap: 4
 	},
@@ -770,10 +772,13 @@ export function Figures({ items }: { items: Figure[] }): ReactNode {
 			<FigureValue figure={items[0]} />
 		</View>;
 	}
-	return <View style={styles.figures}>{items.map((figure, index) => <View key={figure.caption} style={[styles.figure, index === items.length - 1 && index > 0 && styles.figureEnd]}>
-		<Text style={styles.caption}>{figure.caption}</Text>
-		<FigureValue figure={figure} />
-	</View>)}</View>;
+	return <View style={styles.figures}>{items.map((figure, index) => {
+		const last = index === items.length - 1 && index > 0;
+		return <View key={figure.caption} style={[styles.figure, last && styles.figureEnd]}>
+			<Text style={[styles.caption, last && styles.figureEndCaption]}>{figure.caption}</Text>
+			<FigureValue figure={figure} />
+		</View>;
+	})}</View>;
 }
 
 /** A locked button shakes its head when pressed anyway, instead of ignoring the finger. */
