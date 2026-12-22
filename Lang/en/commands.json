@@ -137,13 +137,13 @@
     "inProgressDescription": {
       "intro": "{{petDisplay}} is currently exploring far-off and mysterious lands!",
       "destination": "{emote:expedition.map} **Destination:** **{{location}}**",
-      "risk": "{{riskEmoji}} **Danger: ** {{risk}}",
+      "risk": "{{riskEmoji}} **Danger:** {{risk}}",
       "returnTime": "{emote:clocks.1} **Scheduled return:** {{returnTime}}",
       "warning_male": "{emote:collectors.warning} *Calling your pet back prematurely will break the bond of trust. He'll return with no loot and a bruised heart...*",
       "warning_female": "{emote:collectors.warning} *Calling your pet back prematurely will break the bond of trust. She'll return with no loot and a bruised heart...*"
     },
     "inProgressFoodInfo_one": "\n{emote:expedition.food} **Packed provisions:** {{count, number}} ration",
-    "inProgressFoodInfo_other": "\n{emote:expedition.food} **Provisions packed: ** {{count, number}} rations",
+    "inProgressFoodInfo_other": "\n{emote:expedition.food} **Provisions packed:** {{count, number}} rations",
     "recallButton": "Call back",
     "closeButton": "Continue exploring",
     "chooseExpeditionTitle": "{{pseudo}}, new expeditions available",
@@ -175,7 +175,7 @@
     "foodConsumedDetails": "\n{emote:expedition.food} **Provisions taken:** {{foodDetails}}",
     "insufficientFoodWarning": {
       "noGuild": "\n\n{emote:collectors.warning} **You have no guild to prepare rations** for your pet. The risk of failure of this expedition is **tripled**.",
-      "guildNoFood": "\n\n{emote:collectors.warning} **Your guild was unable to provide enough rations, so your pet left without supplies. The risk of failure is **tripled**. Restock your guild before the next expedition!"
+      "guildNoFood": "\n\n{emote:collectors.warning} **Your guild is out of rations.** It was unable to provide enough, so your pet left without supplies. The risk of failure is **tripled**. Restock your guild before the next expedition!"
     },
     "speedModifier": {
       "veryFast_male": "\n\n{emote:expedition.speed} *Its swift legs cut through the air with unrivalled grace. Your companion will reach his destination much faster than expected!*",
@@ -608,7 +608,7 @@
     "dmNoticeTitle": "{emote:other.incoming} Play Crownicles",
     "dmNoticeValue": "Crownicles is played exclusively on Discord servers. To use the commands above, join a server where the bot is present or the game's official server: {{inviteLink}}",
     "guildCommands": "{emote:guild.icon} Guild:",
-    "helpEmbedDescription": "{emote:messages.item} If you want more information about a particular command, click here: {command:help}, and give the command you are having problems with as a parameter. {emote:other.wink}",
+    "helpEmbedDescription": "{emote:missions.book} **New to Crownicles?** The [player's guide]({{guideUrl}}) explains the game step by step.\n\n{emote:messages.item} If you want more information about a particular command, click here: {command:help}, and give the command you are having problems with as a parameter. {emote:other.wink}",
     "helpEmbedTitle": "{{pseudo}}, here is the list of available commands:",
     "missionCommands": "{emote:missions.sideMission} Mission:",
     "petCommands": "{emote:userKind.pet} Pets:",
@@ -706,7 +706,7 @@
   "ping": {
     "discord": {
       "create": "{emote:commands.ping} Pong",
-      "edit": "{emote:commands.ping} Pong\n\n**Total latency: ** {{totalLatency}} ms\n**Discord latency: ** {{discordApiLatency}} ms\n**Shard number: ** {{shardId}}\n**Total shards: ** {{totalShards}} (+main shard)"
+      "edit": "{emote:commands.ping} Pong\n\n**Total latency:** {{totalLatency}} ms\n**Discord latency:** {{discordApiLatency}} ms\n**Shard number:** {{shardId}}\n**Total shards:** {{totalShards}} (+main shard)"
     }
   },
   "profile": {
@@ -861,7 +861,7 @@
     "destinationTitle": "{{pseudo}}, travel destination",
     "doChoice": "{{emoji}} {{choiceText}}\n",
     "doEvent": "{emote:commands.report} **{{pseudo}}'s log:** {{event}}\n*- Use the buttons to perform an action {emote:collectors.warning} Not answering is considered a separate choice.*",
-    "doPossibility": "{emote:commands.report} **{{pseudo}}'s log{{result}}** | {{emoji}} {{event}} {{alte}}",
+    "doPossibility": "{emote:commands.report} **{{pseudo}}'s log {{result}}** | {{emoji}} {{event}} {{alte}}",
     "encounterMonster": [
       "You arrive at your destination when suddenly, you hear a noise behind you... A monster attacks you!"
     ],
@@ -1037,7 +1037,7 @@
         "stories": {
           "lordInn": "{emote:city.inn} You enter the Lord's Inn. Here, everything is luxurious, from the furniture to the drinks. You can find renowned adventurers and nobles seeking thrills here. You have even heard that the King stayed there during his travels.",
           "bravesStop": "{emote:city.inn} Who hasn't heard of the Halte des Braves? It's the oldest and most famous inn in the region. You walk into a crowded room, filled with laughter and singing. The walls are covered with hunting trophies and antique weapons. It’s the perfect place to meet other adventurers.",
-          "hotSwallow": "{emote:city. n} You enter the Bruce Gorge, a small village inn where you can refresh yourself, contrary to what his name suggests. Its designation comes from the star drink of the establishment, a spicy beverage that heats the heart and the air. The walls are coated with memories of past travelers, and the atmosphere is warm.",
+          "hotSwallow": "{emote:city.inn} You enter the Bruce Gorge, a small village inn where you can refresh yourself, contrary to what its name suggests. Its name comes from the star drink of the establishment, a spicy beer that warms the heart and soul. The walls are covered with memories of past travelers, and the atmosphere is warm.",
           "fireside": "{emote:city.inn} You enter the Inn At Fire Corner, a place where adventurers gather to share stories about a burning fire. The smell of grilled fish floats in the air, in conjunction with the laughter and songs of customers. The decoration is simple but reminiscent of the life of sailors and fishermen.",
           "bloodyTankard": "{emote:city.inn} You enter Sanglante Hope, a popular inn for its strong drinks and dark atmosphere. Here you will find many trophies of monsters hunted by customers, and an air loaded with the smell of bee and tobacco. The food is not very good and the beds are not very good either.",
           "royalPavilion": "{emote:city.inn} You cross the doors of the Royal Pavilion, a lounge deprived of the whole reserved for the brand guests. The dishes are served on engraved silverware and the servants ensure that your desire is fulfilled. Silence is felt there, as if the walls themselves respected the label."
@@ -1216,7 +1216,7 @@
         "veilSettingButton": "Have them set",
         "veilSettingSuccess": "{emote:expedition.veilTalisman} The royal blacksmith sets the crystals one by one on a silver chain and gives it to you. You pay **{{price, number}}** {emote:unitValues.money}. All that is left is to take it back to Brann.",
         "upgradeTitle": "{{pseudo}}, the royal blacksmith's workshop",
-        "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} The royal blacksmith invites you to sign the equipment to wear to level 5.\n\n{emote:unitValues. oney} You have **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
+        "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} The royal blacksmith invites you to choose the equipment to bring to level 5.\n\n{emote:unitValues.money} You have **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "level {{currentLevel}} -> level 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
         "upgradeItemDetailsBase": "{{itemDisplay}}\n\n**Upgrade:** Lv. {{currentLevel}} -> Lv. 5\n**Upgrade Cost:** {{upgradeCost, number}} {emote:unitValues.money} + {{gemCost, number}} {emote:unitValues.gem}\n\n**Required materials:**\n{{materials}}",
         "missingMaterialsOffer": "You are missing some sailors. The royal blacksmith can provide them to **{{missingMaterialsCost, number}}** {emote:unitValues.money} additional.",
@@ -1229,7 +1229,7 @@
         "notEnoughMoney": "{emote:messages.refuse} The royal blacksmith counts your coins and shakes the tone. You are missing **{{missingMoney, number}}** {emote:unitValues.money} to get his work done.",
         "notEnoughGems": "{emote:messages.refuse} The royal blacksmith also claims gems for his art. You need them **{{missingGems, number}}** {emote:unitValues.gem}.",
         "missingMaterials": "{emote:messages.refuse} The Royal Blacksmith requires specific sailors and refuses to replace them. Bring more or let it sell to you.",
-        "mockBadgeGiven": "{emote:badges. entimental_crafter} The Royal Blacksmith looks at the humble trinket you made him improve, sighs and gravels your name in its large register of “sentimental curiosite”. You win the {emote:badges.sentimental_crafter} badge.",
+        "mockBadgeGiven": "{emote:badges.sentimental_crafter} The Royal Blacksmith looks at the humble trinket you made him improve, sighs and engraves your name in his great register of “sentimental curiosities”. You win the {emote:badges.sentimental_crafter} badge.",
         "mockBadgeAlreadyOwned": "{emote:badges.sentimental_crafter} The Royal Blacksmith raises his eyes to the sky by improving your trinket, wondering why you hold so much on that item."
       },
       "bossArchivist": {
@@ -1303,7 +1303,7 @@
         "notaryMoveHomeNoMoney": "After careful analysis of your situation, the notary informs you that you do not have enough money to move into a new home in this city. Indeed, a modeling cut **{{cost}} {emote:unitValues.money}** and you are therefore missing **{{missingMoney}} {emote:unitValues.money}** to proceed with the transfer. It explains the different options available and encourages you to come back when you have saved sufficiently.",
         "notaryMoveHomeEnoughMoney": "Having conscientiously analysed your situation the notary informs you that you have enough money to move to a new home in this city for **{{cost}} {emote:unitValues.money}**. This will be the same as your old home. It informs you that you can only have **one house at a time** and that your old home will be automatically sold. It allows you time to reflect on your decision and is waiting for your answer.\n\nWould you like to work in a new home?",
         "notaryConfirmMoveHome": "{emote:collectors.warning} This validation will take your home to this city for **{{cost}} {emote:unitValues.money}**. Your old home will be automatically sold, as only one home can be owned at a time.",
-        "notaryLevelRequired": "After careful analysis of your situation, the notary informs you that unfortunately nothing can be done for you at the moment. Indeed, to proceed to the next improvement of your home, you need to reach **level {{level}}**. He encourages you to continue your adventures and return to see him when you win in expedition .",
+        "notaryLevelRequired": "After careful analysis of your situation, the notary informs you that unfortunately nothing can be done for you at the moment. Indeed, to proceed to the next improvement of your home, you need to reach **level {{level}}**. He encourages you to continue your adventures and return to see him once you have gained experience.",
         "notaryMaxLevel": "After careful analysis of your situation, the notary gives you a warm welcome. Your house is already **maximum level** and cannot be improved. He ensures that you have the most beautiful residence and wishes you to enjoy it to the full.",
         "buyHome": "Buy a home",
         "buyHomeTitle": "{{pseudo}}, home purchase succeeded!",
@@ -1312,7 +1312,7 @@
         "upgradeHomeTitle": "{{pseudo}}, house improvement succeeded!",
         "upgradeHomeDescription": "Congratulations! Your home has been successfully improved. You spent **{{cost}} {emote:unitValues.money}** for this upgrade. Enjoy the new features and extra comfort of your improved home!",
         "moveHome": "Stay in a new home",
-        "moveHomeTitle": "{{pseudo}}succeeded!",
+        "moveHomeTitle": "{{pseudo}}, succeeded!",
         "moveHomeDescription": "Congratulations! You have successfully completed a new home in this city. You spent **{{cost}} {emote:unitValues.money}** for this transfer. Enjoy your new home!",
         "moveHomeDescriptionWithRent": "Congratulations! You have successfully completed a new home in this city. You spent **{{cost}} {emote:unitValues.money}** for this transfer, of which **{{rentDeducted}} {emote:unitValues.money}** is due to the rent from your old home. Enjoy your new home!",
         "apartmentNotary": {
@@ -1356,8 +1356,8 @@
           "stationQualityBasic": "rudimentary",
           "stationQualityAdvanced": "of quality",
           "stationQualityMaster": "master craftsman",
-          "levelLimitationBasic": "Your amateur blacksmith skills limit you to level {{maxLevel}}improvements, beyond that, you will need to consult a true blacksmith.",
-          "levelLimitationAdvanced": "Your master tools allows you to reach {{maxLevel}}level, but further enhancements require the expertise of a professional blacksmith.",
+          "levelLimitationBasic": "Your amateur blacksmith skills limit you to level {{maxLevel}} improvements, beyond that, you will need to consult a true blacksmith.",
+          "levelLimitationAdvanced": "Your mastery of tools lets you reach level {{maxLevel}}, but further enhancements require the expertise of a professional blacksmith.",
           "placeholder": "Select a equipment"
         },
         "bed": {
@@ -1465,7 +1465,7 @@
             "5": "Enhance"
           },
           "noWood": "{emote:messages.refuse} You don't have any wood to light the furnace. Collect wood when you expepedite it!",
-          "woodConfirm": "{emote:messages.info} You no longer have any common wood. From **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** will be used to light the furnace. Are you sure?",
+          "woodConfirm": "{emote:messages.info} You no longer have any common wood. This material will be used to light the furnace: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**. Are you sure?",
           "confirmButton": "Confirm",
           "cancelButton": "Cancel",
           "levelInfo": "{emote:unitValues.xp} Level **{{level}}** ({{grade}}) — Prepare recipes of **{{maxLevel}}** or less for better results.",
@@ -1483,10 +1483,10 @@
           "guildStorageFull": "{emote:messages.refuse} Your guild's food storage is full. Please add space before cooking this recipe.",
           "xpGained": "{emote:unitValues.xp} +**{{xp}}** Kitchen XP",
           "levelUp": "You were upgraded to **Level {{level}}** of the Kitchen!",
-          "levelUpWithGrade": "You were upgraded to ** {{level}}level**! New level: **{{grade}}**",
+          "levelUpWithGrade": "You reached cooking **level {{level}}**! New grade: **{{grade}}**",
           "levelUpTitle": "{emote:city.homeUpgrades.cooking} {{pseudo}}, cooking level increased!",
           "masterChefBadgeEarned": "\n{emote:badges.master_chef} Your hard work in the kitchen has finally been recognized: you've been awarded a badge, **Master Chef**!",
-          "materialSaved": "{emote:messages.validate} Thanks to your expertise, a **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})** has been saved!",
+          "materialSaved": "{emote:messages.validate} Thanks to your expertise, you saved this material: **{emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
           "bonusOutput": "{emote:city.homeUpgrades.cooking} **Great Achievement!** Your Mayor has allowed you to double the earned XP and improve the result of this achievement!",
           "petFoodStored_one": "{emote:messages.validate} **{{count}} {{food}}** has been added to your guild's storage.",
           "petFoodStored_other": "{emote:messages.validate} **{{count}} {{food}}** have been added to your guild's storage.",
@@ -1495,7 +1495,7 @@
           "petFedFromSurplus": "{emote:messages.validate} Your pet ate a ration of **{{food}}** directly out of the furnace!",
           "surplusRecycled": "{emote:messages.info} The surplus food has been recycled into **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**.",
           "materialCrafted": "{emote:messages.validate} You got **{{quantity}} {emote:materials.{{materialId}}} $t(models:materials.{{materialId}})**!",
-          "woodConsumed": "{emote:materials.{{woodId}}} $t(models:materials.{{woodId}}) Consumes",
+          "woodConsumed": "Wood used: {emote:materials.{{woodId}}} $t(models:materials.{{woodId}})",
           "woodSaved": "{emote:messages.validate} Your expertise has saved you wood! ({emote:materials.{{woodId}}} $t(models:materials.{{woodId}}))",
           "pinnedRecipeTitle": "{emote:messages.pin} **Pin Recipe** — {emote:cookingRecipeTypes.{{recipeType}}} $t(models:cooking.recipes.{{recipeId}}) (Niv. {{level}})",
           "pinnedReady": "\n{emote:messages.validate} You have all the metrics for this recipe!",
@@ -1511,7 +1511,7 @@
           "specialtyOptionLabel": "$t(models:cooking.recipes.{{recipeId}}) (Level {{level}})",
           "specialtySetDescription": "Add it to your specialties",
           "specialtyRemoveDescription": "Remove it from your specialties",
-          "specialtyAdded": "{emote:cookingStations.5} **$t(models:cooking.recipes.{{recipeId}})** has been added to your specialties: the stove will offer it to you at the **$t(models:cooking.stations.5) ** location.",
+          "specialtyAdded": "{emote:cookingStations.5} **$t(models:cooking.recipes.{{recipeId}})** has been added to your specialties: the stove will offer it to you at the **$t(models:cooking.stations.5)** location.",
           "specialtyRemoved": "{emote:messages.info} **$t(models:cooking.recipes.{{recipeId}})** is no longer one of your specialties.",
           "specialtyLimitReached": "{emote:messages.refuse} You already know as many specialties as your cooking level allows (**{{max}}**). Remove one before choosing a new one.",
           "specialtyUnavailable": "{emote:messages.info} This recipe can no longer be a specialty given the current state of the stove. The suggestions have been updated.",
@@ -1553,7 +1553,7 @@
           "pantry": "{emote:city.guildDomain.pantry} Warehouse Lv.{{level}} ({{cost}} {emote:unitValues.money})",
           "trainingGround": "{emote:city.guildDomain.trainingGround} Lv.{{level}} ({{cost}} {emote:unitValues.money})"
         },
-        "upgradeConfirmDescription": "{emote:collectors.warning} This validation will improve **{{building}}** to ** {{level}}** for **{{cost}} {emote:unitValues.money}** from the Treasure.\n\nCurrent Treasure: **{{treasury}} {emote:unitValues.money}**",
+        "upgradeConfirmDescription": "{emote:collectors.warning} This validation will improve **{{building}}** to **level {{level}}** for **{{cost}} {emote:unitValues.money}** from the Treasury.\n\nCurrent Treasury: **{{treasury}} {emote:unitValues.money}**",
         "upgradeSuccess": "{emote:messages.info} The workers finished the work! **{{building}}** was upgraded to **level {{level}}**.\n{emote:unitValues.xp} Guild wins **{{xpGained, number}}** expedition points.",
         "upgradeError": "Improvement failed: Perhaps another member will be running a guild hope. Relaunch {command:report} to see the current state.",
         "buildings": {
@@ -1573,7 +1573,7 @@
         "purchaseDescription": "{emote:city.guildDomain.menu} The notary warmly welcomes you and gives you the official acts sealed with the seal of the city. Your guild domain is rooted in this city. The first workers are already working to prepare the land.",
         "relocateTitle": "{{pseudo}}, domain moved!",
         "relocateDescription": "{emote:city.guildDomain.menu} The notary finalizes the transfer documents and gives them to you with a professional smile. The forklifts are already on the way. Your guild domain will soon be installed in this city, for **{{cost}} {emote:unitValues.money}** of the treasure.",
-        "notEnoughTreasuryDescription": "{emote:city.guildDomainNotary} After having carefully examined your guild's finances, the notary shakes his head with regret. The Treasurer does not contain enough funds for this operation — you are missing **{{missingTreasury}} {emote:unitValues. money}**. It encourages you to come back when the guild saves sufficiently.",
+        "notEnoughTreasuryDescription": "{emote:city.guildDomainNotary} After having carefully examined your guild's finances, the notary shakes his head with regret. The treasury does not contain enough funds for this operation — you are missing **{{missingTreasury}} {emote:unitValues.money}**. He encourages you to come back when the guild has saved enough.",
         "levelDisplay": "Lvl {{level}}/{{maxLevel}}",
         "enterBuilding": {
           "shop": "Buy",
@@ -1599,7 +1599,7 @@
             "title": "{emote:city.guildDomain.shop} Guild Shop",
             "notBuilt": "{emote:city.guildDomain.shop} The store location is only a vague land filled with stones. Architect plans are waiting on a knight, but the construction has not started yet. Upgrade this building to unlock the guild's supply.",
             "description": "{emote:city.guildDomain.shop} The guild steward stands behind his counter, surrounded by crates and bag of supplies. It provides pet food (equal to the guild treasure) and accepts your gold donations to bail out.\n\n{emote:unitValues.money} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasure** : {{treasury, number}} {emote:unitValues.money}",
-            "stockInfo": "{emote:expedition.food} **Current Reserve**:\n• {emote:foods.commonFood} Good: {{common}}/{{commonCap}}\n• {emote:foods. herbivorousFood} Salad: {{herbivorous}}/{{herbivorousCap}}\n• {emote:foods.carnivorousFood} Meat: {{carnivorous}}/{{carnivorousCap}}\n• {emote:foods.ultimateFood} Soup: {{ultimate}}/{{ultimateCap}}",
+            "stockInfo": "{emote:expedition.food} **Current Reserve**:\n• {emote:foods.commonFood} Treat: {{common}}/{{commonCap}}\n• {emote:foods.herbivorousFood} Salad: {{herbivorous}}/{{herbivorousCap}}\n• {emote:foods.carnivorousFood} Meat: {{carnivorous}}/{{carnivorousCap}}\n• {emote:foods.ultimateFood} Soup: {{ultimate}}/{{ultimateCap}}",
             "choosePrompt": "**What would you like to purchase?**",
             "treasuryButton": "Treasurer",
             "treasuryTitle": "Bail Treasurer",
@@ -1649,7 +1649,7 @@
         "label": "Guild Supply",
         "description": "Buy food for pets of **{{guildName}}**.",
         "menuTitle": "{{pseudo}}, {{guildName}} supplies",
-        "menuDescription": "{emote:city.guildDomain.shop} A merchant offers pet food, equal to your guild's treasure.\n\n{emote:unitValues. oney} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasure** : {{treasury, number}} {emote:unitValues.money}"
+        "menuDescription": "{emote:city.guildDomain.shop} A travelling merchant offers pet food, paid from your guild's treasury.\n\n{emote:unitValues.money} **Your money** : {{playerMoney, number}}\n{emote:city.guildDomain.shop} **Guild Treasury** : {{treasury, number}} {emote:unitValues.money}"
       },
       "frozen": "Settle your debt at the notary’s office to spend your coins."
     },
@@ -1709,7 +1709,7 @@
   },
   "vote": {
     "description": "Here is the link to support the bot:\nhttps://top.gg/bot/448110812801007618",
-    "title": "{emote:commands.vote}Vote"
+    "title": "{emote:commands.vote} Vote"
   },
   "map": {
     "title": "{{pseudo}}, here's the map!",
@@ -1847,7 +1847,7 @@
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} \"Money Mouth\" Badge",
-        "info": "You will receive the badge automatically after payment. For more information on badges, use the {command:help} command."
+        "info": "You will receive the badge automatically after payment. For more information on badges, use the {command:help} command.\n\n{emote:unitValues.gem} **Today's gem rate** : `{{kingsMoneyAmount, number}}` {emote:unitValues.money} per gem at the Royal Market."
       },
       "slotExtension": {
         "name": "{emote:shopItems.inventoryExtension} New inventory slot",
@@ -1970,7 +1970,7 @@
       },
       "remoteHarvestTalisman": {
         "name": "{emote:city.gardenStatus.remoteHarvestTalisman} Heart Sylvester",
-        "info": "A talisman braided in a living fiber, still seedling. It maintains a discreet bond with your garden or you go. Once you are on the map, {command:guen} will allow you to monitor your plantations and harvest fruit remotely. without being able to plant or sprinkle."
+        "info": "A talisman braided from a living fiber, still quivering with sap. It maintains a discreet bond with your garden wherever you go. Wherever you are on the map, {command:garden} will let you monitor your plantations and harvest their fruit remotely, but not plant or water."
       },
       "token": {
         "name": "{emote:unitValues.token} Token",
@@ -2815,7 +2815,7 @@
   "fight": {
     "title": "{{pseudo}}, you're about to start a fight",
     "canceledTitle": "{{pseudo}}, search cancelled",
-    "confirmDesc": "{emote:fightCommand.crossedSwords} | **{{pseudo}}**{{confirmSubText}}\n\n{emote:fightCommand.crossedSwords} | **Fighter: {{pseudo}}** | {{glory, number}} | {{className}} {{pet}} \n\n{{stats}}",
+    "confirmDesc": "{emote:fightCommand.crossedSwords} | **{{pseudo}}**{{confirmSubText}}\n\n{emote:fightCommand.crossedSwords} | **Fighter: {{pseudo}}** | {emote:unitValues.glory} {{glory, number}} | {{className}} {{pet}}\n\n{{stats}}",
     "pet": "| {{petInfo}}",
     "petOnExpedition": "| ~~{{petInfo}}~~",
     "confirmSubTexts": {
@@ -2844,8 +2844,8 @@
         "noProlongation": "[{{currentTurn}}/{{maxTurn}}]"
       },
       "attacker": "{emote:unitValues.attack} | **Attacker: {{pseudo}}**\n",
-      "defender": "\n\n{emote:unitValues.defense} | Defender: {{pseudo}}**\n",
-      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}"
+      "defender": "\n\n{emote:unitValues.defense} | **Defender: {{pseudo}}**\n",
+      "stats": "{emote:unitValues.energy} {{power, number}} | {emote:unitValues.attack} {{attack, number}}{{attackAffection}} | {emote:unitValues.defense} {{defense, number}}{{defenseAffection}} | {emote:unitValues.speed} {{speed, number}}{{speedAffection}} | {emote:unitValues.breath} {{breath, number}} / {{maxBreath, number}} | {emote:unitValues.breathRegen} {{breathRegen}}"
     },
     "end": {
       "draw": "{emote:commands.report} | **{{player1}} and {{player2}} end their fight on a tie!**\n\n",
@@ -2856,7 +2856,7 @@
     },
     "petReactions": {
       "loveGain": [
-        "{{pet}} exults in his victory! He proudly hops around {{player}}.",
+        "{{pet}} exults in this victory and proudly hops around {{player}}!",
         "{{pet}} beams with pride and leaps around {{player}} !",
         "{{pet}} is jubilant and joyful, circling around {{player}}.",
         "{{pet}} bursts with happiness and proudly parades in front of {{player}} !",
@@ -2878,9 +2878,9 @@
         "{{pet}} beams with happiness and twirls proudly around {{player}} !"
       ],
       "trained": [
-        "{{pet}} remains calm and content, proof of his excellent training.",
+        "{{pet}} remains calm and content, proof of excellent training.",
         "{{pet}} displays a quiet assurance, testifying to his perfect discipline.",
-        "{{pet}} stands proudly, like the well-trained companion he is.",
+        "{{pet}} stands proudly, like a well-trained companion.",
         "{{pet}} retains his usual composure, a sign of exemplary training.",
         "{{pet}} shows a restrained satisfaction, worthy of a well-trained animal.",
         "{{pet}} retains his legendary calm, proof of his accomplished training.",
@@ -2909,54 +2909,54 @@
       "intro": "{{emote}} | **{{fighter}}** ",
       "attacksResults": {
         "critical": [
-          "performs a {{attack}}! Perfectly executed!",
-          "uses a {{attack}}! It's magnificent!",
-          "performs a superb {{attack}}! Perfectly executed!",
-          "performs a {{attack}}! Incredibly successful!",
-          "launches a {{attack}}! Totally brutal!",
-          "uses a {{attack}}! It was a risky move, but it paid off!",
-          "launches a good {{attack}}!",
-          "uses a {{attack}}! It's PERFECT!",
-          "uses a {{attack}}! Masterful!",
-          "launches a beautiful {{attack}}!",
-          "performs a {{attack}}! It's perfect!",
-          "uses a {{attack}}! The assault is absolutely insane!",
-          "hits their opponent with a {{attack}}! No mercy!",
-          "performs a {{attack}}! It's love at first sight!",
-          "makes a {{attack}}! OH MY GOOOOOOOOOOOOOOD IT'S UNBELIEVABLE!",
-          "chooses a {{attack}}! Great initiative!",
-          "makes a {{attack}}! That's an excellent {{attack}}!",
-          "performs a {{attack}}! Critical hit!",
-          "beats their opponent down with a no-holds-barred {{attack}}!"
+          "performs {{article}} {{attack}}! Perfectly executed!",
+          "uses {{article}} {{attack}}! It's magnificent!",
+          "performs {{article}} {{attack}} superbly! Perfectly executed!",
+          "performs {{article}} {{attack}}! Incredibly successful!",
+          "launches {{article}} {{attack}}! Totally brutal!",
+          "uses {{article}} {{attack}}! It was a risky move, but it paid off!",
+          "launches {{article}} {{attack}} with flair!",
+          "uses {{article}} {{attack}}! It's PERFECT!",
+          "uses {{article}} {{attack}}! Masterful!",
+          "launches {{article}} {{attack}} beautifully!",
+          "performs {{article}} {{attack}}! It's perfect!",
+          "uses {{article}} {{attack}}! The assault is absolutely insane!",
+          "hits their opponent with {{article}} {{attack}}! No mercy!",
+          "performs {{article}} {{attack}}! It's love at first sight!",
+          "makes {{article}} {{attack}}! OH MY GOOOOOOOOOOOOOOD IT'S UNBELIEVABLE!",
+          "chooses {{article}} {{attack}}! Great initiative!",
+          "makes {{article}} {{attack}}! The result is excellent!",
+          "performs {{article}} {{attack}}! Critical hit!",
+          "beats their opponent down with {{article}} {{attack}}, no holds barred!"
         ],
         "normal": [
-          "executes a {{attack}}!",
-          "launches a {{attack}}!",
-          "uses a {{attack}}!",
-          "performs a {{attack}}!"
+          "executes {{article}} {{attack}}!",
+          "launches {{article}} {{attack}}!",
+          "uses {{article}} {{attack}}!",
+          "performs {{article}} {{attack}}!"
         ],
         "maxUses": [
-          "tries to use a {{attack}}, but it fails!"
+          "tries to use {{article}} {{attack}}, but it fails!"
         ],
         "charging": [
-          "prepares to launch a {{attack}}!"
+          "prepares to launch {{article}} {{attack}}!"
         ],
         "missed": [
-          "launches a {{attack}}! We've seen better...",
-          "launches a {{attack}}! Mediocre.",
-          "performs a {{attack}}! It's not very successful.",
-          "performs a {{attack}}! It's not very effective...",
-          "chooses a {{attack}}! The result is pretty pathetic.",
-          "uses a {{attack}}! It wasn't the best choice...",
-          "performs a {{attack}}! It's a miss!",
-          "performs a {{attack}}! The attack fails miserably!",
-          "makes a poor {{attack}}! A cruel lack of technique from this player!",
-          "uses a {{attack}}! What a mistake!",
-          "performs a {{attack}}! It was a risky move and it didn't work!",
-          "launches a bad {{attack}}!",
-          "uses a {{attack}}! An unwise choice!",
-          "chooses a {{attack}}! Bad move...",
-          "performs a {{attack}}! It's a bad {{attack}}!"
+          "launches {{article}} {{attack}}! We've seen better...",
+          "launches {{article}} {{attack}}! Mediocre.",
+          "performs {{article}} {{attack}}! It's not very successful.",
+          "performs {{article}} {{attack}}! It's not very effective...",
+          "chooses {{article}} {{attack}}! The result is pretty pathetic.",
+          "uses {{article}} {{attack}}! It wasn't the best choice...",
+          "performs {{article}} {{attack}}! It's a miss!",
+          "performs {{article}} {{attack}}! The attack fails miserably!",
+          "makes {{article}} {{attack}}, and makes it badly! A cruel lack of technique from this player!",
+          "uses {{article}} {{attack}}! What a mistake!",
+          "performs {{article}} {{attack}}! It was a risky move and it didn't work!",
+          "launches {{article}} {{attack}} clumsily!",
+          "uses {{article}} {{attack}}! An unwise choice!",
+          "chooses {{article}} {{attack}}! Bad move...",
+          "performs {{article}} {{attack}}! The result is bad!"
         ]
       },
       "fightActionEffects": {
@@ -3120,15 +3120,15 @@
     "noOneAvailable": "Unfortunately, no one seems to be available to buy your pet. Your sale has been cancelled.",
     "sameGuild": "You can't buy this pet since the seller is part of your guild.",
     "alreadyHavePet": "You already have a pet with you.",
-    "notEnoughMoney": "You don't have enough money to buy it. You're missing `{{missingMoney, number}}{emote:unitValues.money}**.",
+    "notEnoughMoney": "You don't have enough money to buy it. You're missing `{{missingMoney, number}}{emote:unitValues.money}`.",
     "initiatorSituationChanged": "The seller is no longer able to sell their pet. The request has been cancelled.",
     "sellTitle": "Pet Sale",
     "sellTitleWithBuyer": "{{buyer}}, {{seller}} wants to sell you a pet:",
-    "sellDescription": "{{pseudo}} would like to sell a pet for `{{price, number}}{emote:unitValues.money}**",
+    "sellDescription": "{{pseudo}} would like to sell a pet for `{{price, number}}{emote:unitValues.money}`",
     "petFieldName": "Sold pet:",
     "sellFooter": "For more information about pet sales, use the /help petsell command.",
     "successTitle": "{{pseudo}}, transaction completed!",
-    "successDescription": "{{pet}} is now following you. Take good care of it!"
+    "successDescription": "{{pet}} is now following you. Take good care of it!\n\n{emote:unitValues.money} **{{treasury, number}}** has been added to the treasury of the guild **{{guildName}}**."
   },
   "defense": {
     "title": "Defensive style of {{pseudo}}",
@@ -3138,7 +3138,7 @@
     "chooseStyle": "Choosing a Defensive Style",
     "cancel": "Cancel",
     "successTitle": "Defensive style of {{pseudo}}",
-    "success": "Your character will now defend themselves using the {emote:defensePersonalities.{{personality}}} **{{name}} ** style.",
+    "success": "Your character will now defend themselves using the {emote:defensePersonalities.{{personality}}} **{{name}}** style.",
     "successRandom": "Your character will change their defense style in every battle {emote:defensePersonalities.random}.",
     "noChoice": "Your class ({{className}}) has only one way to defend itself.",
     "recentDefensesTitle_one": "Your defenses over the past 24 hours",
@@ -3301,7 +3301,7 @@
     "petOnExpedition": "Your pet is currently on an expedition and cannot be fed.",
     "noMoney": "You don't have enough money to make this purchase...",
     "notHungry": "It seems that **{{pet}}** is not hungry...",
-    "guildStorageEmpty": "Your guild's food storage is empty. Buy food with {command:guildshop}.",
+    "guildStorageEmpty": "Your guild's food storage is empty. Buy food with {command:report}.",
     "situationChanged": "Your pet changed while you were feeding it. Please try again.",
     "cancelled": "Feeding cancelled!",
     "resultTitle": "{{pseudo}}, feeding done!",
@@ -3420,12 +3420,12 @@
   },
   "deletecode": {
     "title": "Account deletion code",
-    "success": "**Deletion code generated**\n\n**Discord ID: ** `{{discordId}}`\n**Keycloak ID: ** `{{keycloakId}}`\n**Code: ** `{{code}}`\n\nSend this code to the user by email. He will have to send a DM to the bot with:\n`DELETE ACCOUNT {{code}}`",
+    "success": "**Deletion code generated**\n\n**Discord ID:** `{{discordId}}`\n**Keycloak ID:** `{{keycloakId}}`\n**Code:** `{{code}}`\n\nSend this code to the user by email. He will have to send a DM to the bot with:\n`DELETE ACCOUNT {{code}}`",
     "userNotFound": "No users found with this Discord ID."
   },
   "exportgdpr": {
     "title": "GDPR Export",
-    "success": "The GDPR export has been generated successfully.\n\n**Anonymized player ID: ** `{{anonymizedId}}`\n**Generated files: ** {{fileCount}}",
+    "success": "The GDPR export has been generated successfully.\n\n**Anonymized player ID:** `{{anonymizedId}}`\n**Generated files:** {{fileCount}}",
     "started": "The GDPR export has been started. You will receive the result via DM once the export is complete.",
     "userNotFound": "No player found with this Discord ID.",
     "playerNotFound": "This player does not exist in the database.",

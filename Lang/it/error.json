@@ -68,9 +68,9 @@
   "alreadyInAGuild": "Fai già parte di una gilda.",
   "petDoesntExist": "Nessuno animale domestico e stato trovato.",
   "pleaseWaitForHeal": "Prima di continuare a giocare, attendere la guarigione del disturbo: {{time}}.",
-  "pleaseWaitForHisHeal": "{{time}}Per favore, aspettate fino alla fine delle cure per il deterioramento delle sue condizioni:",
-  "notEnoughMoney": "Non avete abbastanza soldi per realizzare questa azione. {{money, number}} Siete a corto di denaro {emote:unitValues.money}.",
-  "cooldownPetFree": "È possibile liberare un solo animale domestico all'ora. {{remainingTime}}È possibile liberare un altro .",
+  "pleaseWaitForHisHeal": "Aspettate la fine delle cure della sua alterazione di stato: {{time}}",
+  "notEnoughMoney": "Non avete abbastanza soldi per realizzare questa azione. Vi mancano {{money, number}} {emote:unitValues.money}.",
+  "cooldownPetFree": "È possibile liberare un solo animale domestico all'ora. È possibile liberare un altro {{remainingTime}}.",
   "unknownPlayer": "Nome utente 404",
   "petNickNotValid": "Le regole per dare un nome a un animale domestico sono le seguenti:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Le regole per descrivere una gilda sono le seguenti:\n$t(error:stringRules)",
@@ -162,11 +162,11 @@
       "other": "{{pseudo}} è attualmente avvelenato!"
     },
     "notStartedHint": {
-      "self": "{command:report} Utilizzate il comando per iniziare la vostra avventura!",
+      "self": "Utilizzate il comando {command:report} per iniziare la vostra avventura!",
       "other": "Impossibile eseguire questa azione."
     },
     "deadHint": {
-      "self": "{command:respawn} È possibile utilizzare il comando per continuare a giocare.",
+      "self": "Potete resuscitare utilizzando il comando {command:respawn} per continuare a giocare.",
       "other": "Impossibile eseguire questa azione."
     }
   },

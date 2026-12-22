@@ -312,13 +312,13 @@
     ],
     "pet_on_expedition": [
       "Vous croisez {{playerDisplay}} sur votre route. Son animal **{{petEmote}}** **{{petName}}** n'est pas avec lui aujourd'hui, il l'a envoyé en expédition ! Ce dresseur sait vraiment comment optimiser ses relations avec son compagnon.",
-      "{{playerDisplay}} marche seul, sans son fidèle **{{petEmote}}** **{{petName}}**. En discutant, vous apprenez qu'il a envoyé son animal explorer des contrées lointaines. Un véritable maître dresseur !",
-      "Tiens, {{playerDisplay}} n'a pas son animal avec lui aujourd'hui. Il vous explique fièrement que son **{{petEmote}}** **{{petName}}** est parti en expédition. Quelle confiance mutuelle !"
+      "{{playerDisplay}} marche seul, sans son fidèle familier **{{petEmote}}** **{{petName}}**. En discutant, vous apprenez qu'il a envoyé son animal explorer des contrées lointaines. Un véritable maître dresseur !",
+      "Tiens, {{playerDisplay}} n'a pas son animal avec lui aujourd'hui. Il vous explique fièrement que son familier **{{petEmote}}** **{{petName}}** est parti en expédition. Quelle confiance mutuelle !"
     ],
     "pet_clone": [
       "{{playerDisplay}} passe près de vous avec... une étrange créature translucide ? C'est **{{petEmote}}** **{{petName}}**, mais quelque chose cloche. L'animal semble presque fantomatique, comme s'il n'était pas vraiment là...",
-      "Vous observez {{playerDisplay}} avec un air perplexe. Son **{{petEmote}}** **{{petName}}** a l'air... bizarre. Translucide, presque éthéré. Il vous explique qu'un talisman ancien lui permet de garder un clone de son compagnon pendant que le vrai explore le monde.",
-      "Est-ce un fantôme ? Non, c'est le **{{petEmote}}** **{{petName}}** de {{playerDisplay}}, mais sa silhouette est étrangement transparente. La magie d'un $t(models:talisman.clone), vous dit-il, pendant que son vrai compagnon est en expédition !"
+      "Vous observez {{playerDisplay}} avec un air perplexe. Son familier **{{petEmote}}** **{{petName}}** a l'air... bizarre. Translucide, presque éthéré. Il vous explique qu'un talisman ancien lui permet de garder un clone de son compagnon pendant que le vrai explore le monde.",
+      "Est-ce un fantôme ? Non, c'est **{{petEmote}}** **{{petName}}**, le familier de {{playerDisplay}}, mais sa silhouette est étrangement transparente. La magie d'un $t(models:talisman.clone), vous dit-il, pendant que son vrai compagnon est en expédition !"
     ],
     "guild_chief": [
       "Ne paniquez pas ! Vous passez à côté de {{playerDisplay}}, chef de la guilde **{{guildName}}**.",
@@ -411,19 +411,19 @@
       "Le talisman de clone que porte {{playerDisplay}} émet une aura surnaturelle. Grâce à lui, il n'est jamais vraiment séparé de son compagnon, même pendant les expéditions."
     ],
     "same_pet": [
-      "Oh ! {{playerDisplay}} a le même type de familier que vous ! Son **{{petEmote}}** **{{petName}}** et le vôtre semblent très bien s'entendre.",
-      "Quelle coïncidence ! {{playerDisplay}} se promène aussi avec un **{{petEmote}}** **{{petName}}** ! Vos deux compagnons se regardent avec curiosité.",
-      "Vous croisez {{playerDisplay}} accompagné d'un **{{petEmote}}** **{{petName}}**, tout comme vous ! Les deux familiers se reniflent amicalement."
+      "Oh ! {{playerDisplay}} a le même type de familier que vous ! Son familier **{{petEmote}}** **{{petName}}** et le vôtre semblent très bien s'entendre.",
+      "Quelle coïncidence ! {{playerDisplay}} se promène aussi avec un familier de la même espèce que le vôtre : **{{petEmote}}** **{{petName}}** ! Vos deux compagnons se regardent avec curiosité.",
+      "Vous croisez {{playerDisplay}} accompagné de **{{petEmote}}** **{{petName}}**, un familier de la même espèce que le vôtre ! Les deux familiers se reniflent amicalement."
     ],
     "flying_pet": [
-      "Vous levez les yeux et apercevez le familier de {{playerDisplay}} : un magnifique **{{petEmote}}** **{{petName}}** qui plane majestueusement dans les airs !",
-      "Le **{{petEmote}}** **{{petName}}** de {{playerDisplay}} survole le chemin en battant gracieusement des ailes. Quel spectacle !",
-      "{{playerDisplay}} passe près de vous tandis que son **{{petEmote}}** **{{petName}}** virevolte dans le ciel au-dessus de sa tête. Vous êtes émerveillé par cette créature ailée."
+      "Vous levez les yeux et apercevez **{{petEmote}}** **{{petName}}**, le familier de {{playerDisplay}}, qui plane majestueusement dans les airs !",
+      "**{{petEmote}}** **{{petName}}**, le familier de {{playerDisplay}}, survole le chemin en battant gracieusement des ailes. Quel spectacle !",
+      "{{playerDisplay}} passe près de vous tandis que son familier **{{petEmote}}** **{{petName}}** virevolte dans le ciel au-dessus de sa tête. Vous êtes émerveillé par cette créature ailée."
     ],
     "aquatic_pet": [
-      "{{playerDisplay}} transporte son **{{petEmote}}** **{{petName}}** dans un aquarium portable ! Cette créature aquatique semble heureuse dans son petit habitat.",
-      "Vous observez avec curiosité le **{{petEmote}}** **{{petName}}** de {{playerDisplay}}, une créature aquatique qui nage joyeusement dans sa bulle d'eau magique.",
-      "Le compagnon aquatique de {{playerDisplay}}, un **{{petEmote}}** **{{petName}}**, flotte dans une sphère d'eau enchantée à ses côtés. Fascinant !"
+      "{{playerDisplay}} transporte son familier **{{petEmote}}** **{{petName}}** dans un aquarium portable ! Cette créature aquatique semble heureuse dans son petit habitat.",
+      "Vous observez avec curiosité **{{petEmote}}** **{{petName}}**, le familier de {{playerDisplay}} : une créature aquatique qui nage joyeusement dans sa bulle d'eau magique.",
+      "Le compagnon aquatique de {{playerDisplay}}, **{{petEmote}}** **{{petName}}**, flotte dans une sphère d'eau enchantée à ses côtés. Fascinant !"
     ],
     "beaten_magma_titan": [
       "{{playerDisplay}} vous raconte fièrement avoir terrassé le Titan de magma au niveau **{{bossLevel, number}}** ! Les flammes ne lui font plus peur.",
@@ -1547,7 +1547,7 @@
     "customPetDisplay_male": "{emote:pets.{{petId}}.emoteMale} **{{petName}} {{adjective}}**",
     "customPetDisplay_female": "{emote:pets.{{petId}}.emoteFemale} **{{petName}} {{adjective}}**",
     "adjectives_male": [
-      "faché",
+      "fâché",
       "affamé",
       "enragé",
       "furieux",
@@ -1580,7 +1580,7 @@
       "féroce"
     ],
     "adjectives_female": [
-      "fachée",
+      "fâchée",
       "affamée",
       "enragée",
       "furieuse",
