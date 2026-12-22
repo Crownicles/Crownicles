@@ -1068,11 +1068,10 @@
       "name_one": "Coup déloyal",
       "name_other": "Coups déloyaux"
     },
-    "veilAwakening": {
-      "customMessage": "reçoit le voile que lui lance Brann : ses blessures disparaissent, et son adversaire frappe bien moins fort.",
-      "description": "Brann lance le voile à celui qui faiblit : ses blessures disparaissent aux yeux de son adversaire.",
-      "name_one": "Réveil du voile",
-      "name_other": "Réveils du voile"
+    "overconfidence": {
+      "customMessage": "se croit déjà vainqueur et baisse sa garde. Son adversaire en profite pour se ressaisir.",
+      "name_one": "Excès de confiance",
+      "name_other": "Excès de confiance"
     }
   },
   "leagues": {

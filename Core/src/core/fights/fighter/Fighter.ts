@@ -108,7 +108,7 @@ export abstract class Fighter {
 	 */
 	private alterationFromAffection = false;
 
-	private veiled = false;
+	private overconfident = false;
 
 	protected constructor(level: number, availableFightActions: FightAction[]) {
 		this.stats = {
@@ -566,18 +566,23 @@ export abstract class Fighter {
 	}
 
 	/**
-	 * Whether the fighter received the veil during this fight, which hides its weaknesses from its opponent
+	 * Whether the fighter thinks it has already won, and does not aim at the weaknesses of its opponent anymore
 	 */
-	isVeiled(): boolean {
-		return this.veiled;
+	isOverconfident(): boolean {
+		return this.overconfident;
 	}
 
 	/**
-	 * Hide the weaknesses of the fighter for the rest of the fight: the alteration weakening it ends with its effects,
-	 * the ones the fighter gave itself to fight better stay
+	 * Make the fighter think it has already won, for the rest of the fight
 	 */
-	putOnVeil(): void {
-		this.veiled = true;
+	becomeOverconfident(): void {
+		this.overconfident = true;
+	}
+
+	/**
+	 * End the alteration weakening the fighter, with its effects. The ones the fighter gave itself to fight better stay
+	 */
+	recoverFromWeakness(): void {
 		if (this.alteration && isWeakeningAlteration(this.alteration)) {
 			this.removeAttackModifiers(this.alteration);
 			this.removeDefenseModifiers(this.alteration);
@@ -587,10 +592,10 @@ export abstract class Fighter {
 	}
 
 	/**
-	 * Action the fighter plays at the start of its turn on top of the one it chooses, before its alteration takes effect.
+	 * Action the fighter plays at the start of the turn of its opponent, before the alteration of this one takes effect.
 	 * It is not one of its actions of the fight: it does not break a chain of two of them
 	 */
-	getOpeningAction(): FightAction | null {
+	getReactionTo(_opponent: Fighter): FightAction | null {
 		return null;
 	}
 

@@ -2844,7 +2844,7 @@ export const CrowniclesIcons: {
 		woundStrike: "🔪",
 		rivalSlash: "🗡️",
 		lowBlow: "👊",
-		veilAwakening: "💠",
+		overconfidence: "😏",
 		elementaryPiercingAttack: "🔮",
 		eruptionAttack: "🌋",
 		familyMealAttack: "🍽️",

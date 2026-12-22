@@ -25,7 +25,7 @@ import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects
 import { PlayerTalismansManager } from "../database/game/models/PlayerTalismans";
 import { FightController } from "../fights/FightController";
 import { FightOvertimeBehavior } from "../fights/FightOvertimeBehavior";
-import { MonsterFighter } from "../fights/fighter/MonsterFighter";
+import { RivalFighter } from "../fights/fighter/RivalFighter";
 import { PlayerFighter } from "../fights/fighter/PlayerFighter";
 import { BlockingUtils } from "../utils/BlockingUtils";
 import {
@@ -90,14 +90,12 @@ async function prepareDuel(player: Player, rivalLevel: number, context: PacketCo
 	if (!playerClass) {
 		throw new Error(`Unknown class ${player.class}: the duel of the veil talisman cannot be fought`);
 	}
-	const playerFighter = new PlayerFighter(player, playerClass, {
-		imposedAffection: DUEL_AFFECTION, receivesVeil: true
-	});
+	const playerFighter = new PlayerFighter(player, playerClass, { imposedAffection: DUEL_AFFECTION });
 	await playerFighter.loadStats(true);
 	const fight = new FightController(
 		{
 			fighter1: playerFighter,
-			fighter2: new MonsterFighter(rivalLevel, getRival())
+			fighter2: new RivalFighter(rivalLevel, getRival())
 		},
 		{
 			overtimeBehavior: FightOvertimeBehavior.INCREASE_DAMAGE_PVE,

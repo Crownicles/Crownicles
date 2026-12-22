@@ -1156,11 +1156,10 @@
       "name_one": "Colpo sleale",
       "name_other": "Colpi sleali"
     },
-    "veilAwakening": {
-      "customMessage": "riceve il velo lanciato da Brann: le ferite spariscono, e l'avversario colpisce molto meno forte.",
-      "description": "Brann lancia il velo a chi sta cedendo: le sue ferite spariscono agli occhi dell'avversario.",
-      "name_one": "Risveglio del velo",
-      "name_other": "Risvegli del velo"
+    "overconfidence": {
+      "customMessage": "si crede già vincitore e abbassa la guardia. Il suo avversario ne approfitta per riprendersi.",
+      "name_one": "Eccesso di sicurezza",
+      "name_other": "Eccessi di sicurezza"
     }
   },
   "leagues": {

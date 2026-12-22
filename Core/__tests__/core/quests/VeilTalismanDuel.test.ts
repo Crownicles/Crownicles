@@ -47,6 +47,7 @@ import {
 	endDuel, getDuelObstacle, offerDuel
 } from "../../../src/core/quests/VeilTalismanDuel";
 import { PlayerFighter } from "../../../src/core/fights/fighter/PlayerFighter";
+import { RivalFighter } from "../../../src/core/fights/fighter/RivalFighter";
 import { FightOvertimeBehavior } from "../../../src/core/fights/FightOvertimeBehavior";
 import { Players } from "../../../src/core/database/game/models/Player";
 import { PlayerTalismansManager } from "../../../src/core/database/game/models/PlayerTalismans";
@@ -149,11 +150,10 @@ describe("duel of the veil talisman", () => {
 	it("is fought seriously injured, whatever the affection of the player", async () => {
 		await reactWith(await offer(), ReactionCollectorAcceptReaction);
 		const [fight] = doubles.fights;
-		expect(fight.fighters.fighter1.options).toEqual({
-			imposedAffection: Effect.INJURED, receivesVeil: true
-		});
+		expect(fight.fighters.fighter1.options).toEqual({ imposedAffection: Effect.INJURED });
 		expect(fight.fighters.fighter1.loadStats).toHaveBeenCalledWith(true);
 		expect([fight.fighters.fighter2.level, fight.fighters.fighter2.monster.id]).toEqual([72, VeilTalismanConstants.RIVAL_MONSTER_ID]);
+		expect(fight.fighters.fighter2).toBeInstanceOf(RivalFighter);
 		expect(fight.options.overtimeBehavior).toBe(FightOvertimeBehavior.INCREASE_DAMAGE_PVE);
 		expect(fight.startFight).toHaveBeenCalledOnce();
 	});

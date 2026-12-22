@@ -1156,11 +1156,10 @@
       "name_one": "Unfairer Schlag",
       "name_other": "Unfaire Schläge"
     },
-    "veilAwakening": {
-      "customMessage": "fängt den Schleier, den Brann wirft: Die Wunden verschwinden, und der Gegner schlägt viel schwächer zu.",
-      "description": "Brann wirft dem schwächer werdenden Kämpfer den Schleier zu: Seine Wunden verschwinden aus den Augen des Gegners.",
-      "name_one": "Erwachen des Schleiers",
-      "name_other": "Erwachen des Schleiers"
+    "overconfidence": {
+      "customMessage": "hält sich schon für den Sieger und lässt die Deckung sinken. Sein Gegner nutzt das, um sich zu fangen.",
+      "name_one": "Selbstüberschätzung",
+      "name_other": "Selbstüberschätzungen"
     }
   },
   "leagues": {
