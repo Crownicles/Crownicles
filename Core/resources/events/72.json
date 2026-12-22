@@ -623,7 +623,10 @@
       "outcomes": {
         "0": {
           "health": 15,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "1": {},
         "2": {

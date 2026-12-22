@@ -84,7 +84,10 @@
             }
           },
           "effect": "sleeping",
-          "money": -300
+          "money": -300,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     },

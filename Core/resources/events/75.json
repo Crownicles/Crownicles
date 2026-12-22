@@ -27,7 +27,10 @@
             }
           },
           "money": 150,
-          "karma": -2
+          "karma": -2,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "4": {
           "requirements": {

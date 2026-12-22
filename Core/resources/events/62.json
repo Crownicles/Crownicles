@@ -162,7 +162,10 @@
           "health": 30,
           "effect": "occupied",
           "lostTime": 120,
-          "karma": 2
+          "karma": 2,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "2": {
           "requirements": {
@@ -413,7 +416,10 @@
             }
           },
           "health": 5,
-          "karma": 2
+          "karma": 2,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "3": {
           "requirements": {

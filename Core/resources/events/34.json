@@ -129,7 +129,10 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 10
+          "health": 10,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     },
