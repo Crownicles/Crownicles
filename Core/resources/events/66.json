@@ -13,7 +13,12 @@
           "lostTime": 15
         },
         "2": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "3": {},
         "4": {
@@ -255,7 +260,12 @@
           "effect": "confounded"
         },
         "5": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "6": {
           "energy": 250

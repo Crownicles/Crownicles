@@ -206,7 +206,8 @@
           "forceStayInCity": true
         },
         "7": {
-          "effect": "lost"
+          "effect": "occupied",
+          "lostTime": 180
         },
         "8": {
           "requirements": {

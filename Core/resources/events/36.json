@@ -31,14 +31,10 @@
       "outcomes": {
         "0": {
           "health": 5,
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "1": {
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "2": {
           "requirements": {
@@ -46,9 +42,7 @@
               "max": -30
             }
           },
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "3": {
           "requirements": {
@@ -58,9 +52,12 @@
           },
           "health": 10,
           "mapTypesDestination": [
-            "ro"
+            "ro",
+            "ci",
+            "de"
           ],
-          "timeGain": 40
+          "timeGain": 40,
+          "avoidPreviousMap": true
         },
         "4": {
           "requirements": {
@@ -70,9 +67,7 @@
           },
           "effect": "occupied",
           "lostTime": 15,
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "5": {
           "requirements": {
@@ -84,9 +79,7 @@
             }
           },
           "money": -150,
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         },
         "6": {
           "requirements": {
@@ -97,9 +90,7 @@
               "min": 135
             }
           },
-          "mapTypesDestination": [
-            "ro"
-          ]
+          "forceLeaveCity": true
         }
       }
     },
@@ -120,7 +111,7 @@
         },
         "2": {
           "forceStayInCity": true,
-          "health": -15
+          "health": -4
         },
         "3": {
           "requirements": {

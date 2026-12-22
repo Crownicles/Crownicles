@@ -105,12 +105,9 @@
           "randomItem": {}
         },
         "3": {
-          "requirements": {
-            "cookingLevel": {
-              "max": 30
-            }
-          },
-          "effect": "sick"
+          "effect": "occupied",
+          "lostTime": 15,
+          "health": -4
         },
         "4": {
           "requirements": {

@@ -261,7 +261,8 @@
           },
           "effect": "drunk",
           "tags": [
-            "bigFeast"
+            "bigFeast",
+            "drinkAlcohol"
           ],
           "karma": 1
         },

@@ -184,7 +184,8 @@
     "forest": {
       "outcomes": {
         "0": {
-          "effect": "lost"
+          "effect": "occupied",
+          "lostTime": 210
         },
         "1": {
           "effect": "occupied",

@@ -20,7 +20,10 @@
             }
           },
           "effect": "drunk",
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "3": {
           "requirements": {

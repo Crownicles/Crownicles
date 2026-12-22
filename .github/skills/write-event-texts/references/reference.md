@@ -9,6 +9,19 @@
 
 `occupied` (durée = `lostTime`), `sleeping` 180, `drunk` 240, `freezing` 60, `feetHurt` 110, `hurt` 300, `sick` 330, `jailed` 1440, `injured` 660, `starving` 50, `confounded` 40, `scared` 15, `lost` 270, `fished` 5, `working` 75, `burning` 25. Utilise celles de l'original en priorité.
 
+Les **activités** bloquent le joueur et mettent le trajet en pause : `occupied`, `sleeping`, `feetHurt`, `working`, `jailed`, `fished`. Les autres sont des **affections** : le trajet continue, et le joueur en subit l'effet pendant leur durée.
+
+| Affection | Ce qu'elle fait |
+|---|---|
+| `hurt` | perd plus de vie à chaque perte |
+| `injured` | soins plafonnés à la moitié de la vie, commence ses combats en saignant |
+| `sick` | soins réduits de moitié |
+| `drunk` | un choix d'event sur trois part au hasard, combat moins bien |
+| `confounded` | les libellés des choix sont masqués |
+| `scared` | fuit les combats des events |
+| `lost` | sa prochaine destination est tirée au hasard |
+| `freezing`, `burning`, `starving` | perdent un peu de vie au fil du temps |
+
 `confounded` veut dire **étourdi**, pas « confus » : c'est l'altération d'une petite blessure (un coup, une chute, une morsure légère). Préfère-la à `hurt`, qui dure 5 heures et doit rester pour une vraie blessure. Une simple égratignure n'a pas d'altération.
 
 ## Conditions (`requirements`)

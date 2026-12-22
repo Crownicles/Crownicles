@@ -13,14 +13,15 @@
               98
             ]
           },
-          "effect": "occupied",
+          "effect": "sleeping",
           "health": 30,
           "lostTime": 210,
           "money": -200,
           "karma": 1,
           "tags": [
             "moneyUsage"
-          ]
+          ],
+          "useBed": true
         },
         "2": {
           "requirements": {
@@ -98,7 +99,12 @@
         "2": {
           "effect": "occupied",
           "health": -5,
-          "lostTime": 10
+          "lostTime": 10,
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "3": {
           "requirements": {

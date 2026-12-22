@@ -57,6 +57,8 @@ Chaque issue reçoit un score en points ; 1 point vaut environ 1 % de la vie max
 | `oneshot` | -100 |
 | combat | -3 d'énergie, plus l'espérance des issues `won` et `lost`, avec une chance de victoire de 1 / (1 + e^(-(niveau du joueur - niveau du monstre + 10) / 15)) |
 
+Depuis la refonte des altérations, une affection (`hurt`, `sick`, `lost`…) ne bloque plus le joueur : sa durée compte ici comme une estimation du handicap, avec le même poids qu'avant. Ce poids reste à recaler sur les données de production.
+
 Une issue est **coûteuse** (le joueur « prend cher ») à **-10 ou moins** : 10 % de la vie, 3 h 20 bloqué ou 250 pièces. Elle est **gratifiante** à +5 ou plus. Une sieste de 3 heures (-9) n'est pas coûteuse ; se perdre 4 h 30 ou se blesser, si. Le karma ne compte pas : ce n'est pas une perte immédiate.
 
 ## Les pondérations

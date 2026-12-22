@@ -194,7 +194,10 @@
             },
             "defense": {
               "max": 180
-            }
+            },
+            "excludedPetTypeIds": [
+              13
+            ]
           },
           "health": -60,
           "effect": "injured"
@@ -207,7 +210,10 @@
             "defense": {
               "min": 181,
               "max": 519
-            }
+            },
+            "excludedPetTypeIds": [
+              13
+            ]
           },
           "health": -18
         },
@@ -218,7 +224,10 @@
             },
             "defense": {
               "min": 520
-            }
+            },
+            "excludedPetTypeIds": [
+              13
+            ]
           }
         },
         "4": {
@@ -226,7 +235,10 @@
             "attack": {
               "min": 441,
               "max": 699
-            }
+            },
+            "excludedPetTypeIds": [
+              13
+            ]
           },
           "money": 300,
           "effect": "occupied",
@@ -236,7 +248,10 @@
           "requirements": {
             "attack": {
               "min": 700
-            }
+            },
+            "excludedPetTypeIds": [
+              13
+            ]
           },
           "money": 450,
           "randomItem": {},
@@ -284,7 +299,10 @@
           "requirements": {
             "defense": {
               "min": 740
-            }
+            },
+            "excludedPetTypeIds": [
+              13
+            ]
           },
           "effect": "occupied",
           "lostTime": 15
@@ -293,7 +311,10 @@
           "requirements": {
             "money": {
               "min": 100000
-            }
+            },
+            "excludedPetTypeIds": [
+              13
+            ]
           },
           "money": -250,
           "effect": "confounded",
@@ -308,6 +329,9 @@
               13,
               15,
               21
+            ],
+            "excludedPetTypeIds": [
+              13
             ]
           },
           "randomItem": {},
@@ -322,7 +346,12 @@
           "money": 100,
           "karma": 1,
           "effect": "occupied",
-          "lostTime": 20
+          "lostTime": 20,
+          "requirements": {
+            "excludedPetTypeIds": [
+              13
+            ]
+          }
         },
         "13": {
           "requirements": {
@@ -342,6 +371,32 @@
           "karma": 1,
           "effect": "occupied",
           "lostTime": 40
+        },
+        "14": {
+          "requirements": {
+            "validPetTypeIds": [
+              13
+            ],
+            "attack": {
+              "max": 440
+            }
+          },
+          "health": -8,
+          "petLove": 1
+        },
+        "15": {
+          "requirements": {
+            "validPetTypeIds": [
+              13
+            ],
+            "attack": {
+              "min": 441
+            }
+          },
+          "money": 450,
+          "petLove": 1,
+          "effect": "occupied",
+          "lostTime": 90
         }
       }
     },
@@ -545,7 +600,10 @@
           "money": 80
         },
         "9": {
-          "effect": "drunk"
+          "effect": "drunk",
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     },

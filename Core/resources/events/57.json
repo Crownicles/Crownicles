@@ -221,12 +221,8 @@
           "health": 20
         },
         "6": {
-          "requirements": {
-            "cookingLevel": {
-              "max": 30
-            }
-          },
-          "effect": "sick"
+          "effect": "occupied",
+          "lostTime": 10
         },
         "7": {
           "requirements": {

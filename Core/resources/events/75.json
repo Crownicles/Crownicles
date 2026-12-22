@@ -5,7 +5,10 @@
         "0": {
           "effect": "drunk",
           "health": -5,
-          "karma": 1
+          "karma": 1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "1": {
           "effect": "occupied",
@@ -97,7 +100,10 @@
             }
           },
           "effect": "drunk",
-          "karma": -1
+          "karma": -1,
+          "tags": [
+            "drinkAlcohol"
+          ]
         }
       }
     },
