@@ -175,6 +175,18 @@ describe("astronomer small event", () => {
 		expect(findings).toContain(`${CrowniclesIcons.badges[Badge.SKY_OBSERVER]} Vous obtenez le badge **Observateur du ciel**`);
 	});
 
+	it("announces a penumbral eclipse of the Moon as a mere veil", async () => {
+		const findings = await meetAstronomer(spacePacket({
+			agenda: [
+				skyEvent({
+					type: "eclipse", body: "moon", kind: "penumbral", peak: DATE
+				})
+			]
+		}));
+
+		expect(findings).toContain(`${CrowniclesIcons.sky.eclipse} ${TIME} : la Lune se voilera légèrement au bord de l'ombre de la Terre.`);
+	});
+
 	it("lists every event of the agenda with its date and the time left before it", async () => {
 		const findings = await meetAstronomer(spacePacket({
 			agenda: [

@@ -60,7 +60,8 @@ function observationReward(event: SkyEvent): SkyReward {
 }
 
 /**
- * The pet watching the aurora with its master may keep its colors. A pet away on an expedition does not watch it
+ * The pet watching the aurora with its master may keep its colors. A pet away on an expedition does not watch it, and
+ * its master is told so unless it already has the colors
  * @param player - Locked player, whose pet entity is locked too
  * @param pet - Locked pet of the player
  */
@@ -70,7 +71,11 @@ async function auroraTouchesPetUnderLock(player: Player, pet: PetEntity | null):
 		return undefined;
 	}
 	if (await PetExpeditions.getActiveExpeditionForPlayer(player.id)) {
-		return undefined;
+		return pet.iridescent
+			? undefined
+			: {
+				pet: pet.getBasicInfo(), becameIridescent: false, away: true
+			};
 	}
 	if (pet.iridescent) {
 		return {

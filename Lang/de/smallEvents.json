@@ -821,6 +821,7 @@
       "fullMoon": "{emote:sky.fullMoon} {{time}}: Vollmond.",
       "eclipse_sun": "{emote:sky.eclipse} {{time}}: Der Mond wird die Sonne verdecken.",
       "eclipse_moon": "{emote:sky.eclipse} {{time}}: Der Mond wird in den Schatten der Erde treten.",
+      "eclipse_moon_penumbral": "{emote:sky.eclipse} {{time}}: Der Mond wird sich am Rand des Erdschattens leicht verschleiern.",
       "aurora": "{emote:sky.aurora} {{time}}: Ein Polarlicht wird den Himmel erhellen, {{zone}}.",
       "auroraForecast": "{emote:sky.aurora} {{time}}: Ein Polarlicht könnte erscheinen."
     },

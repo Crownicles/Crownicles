@@ -821,6 +821,7 @@
       "fullMoon": "{emote:sky.fullMoon} {{time}}: a lua cheia.",
       "eclipse_sun": "{emote:sky.eclipse} {{time}}: a Lua vai esconder o Sol.",
       "eclipse_moon": "{emote:sky.eclipse} {{time}}: a Lua vai entrar na sombra da Terra.",
+      "eclipse_moon_penumbral": "{emote:sky.eclipse} {{time}}: a Lua vai ficar ligeiramente velada na borda da sombra da Terra.",
       "aurora": "{emote:sky.aurora} {{time}}: uma aurora iluminará o céu, {{zone}}.",
       "auroraForecast": "{emote:sky.aurora} {{time}}: poderá surgir uma aurora."
     },

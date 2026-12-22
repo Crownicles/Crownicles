@@ -2,7 +2,7 @@ import i18n from "../translations/i18n";
 import { Language } from "../../../Lib/src/Language";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import {
-	ASTEROID_SIZES, SKY_EVENT_TYPES
+	ASTEROID_SIZES, ECLIPSE_BODIES, ECLIPSE_KINDS, EclipseBody, EclipseKind, SKY_EVENT_TYPES
 } from "../../../Lib/src/constants/SkyConstants";
 import {
 	SkyAsteroid, SkyCraterLoot, SkyEventView, SkyReward, SkyRoad
@@ -72,6 +72,17 @@ export abstract class SkyDisplayUtils {
 	}
 
 	/**
+	 * Which text tells an eclipse: a penumbral one of the Moon only veils it
+	 */
+	static getEclipseContext(eclipse: {
+		body: EclipseBody; kind: EclipseKind;
+	}): string {
+		return eclipse.body === ECLIPSE_BODIES.MOON && eclipse.kind === ECLIPSE_KINDS.PENUMBRAL
+			? `${eclipse.body}_${eclipse.kind}`
+			: eclipse.body;
+	}
+
+	/**
 	 * Line of the agenda of the astronomer about one event
 	 */
 	static formatAgendaEntry(event: SkyEventView, lng: Language): string {
@@ -86,7 +97,7 @@ export abstract class SkyDisplayUtils {
 				});
 			case SKY_EVENT_TYPES.ECLIPSE:
 				return i18n.t("smallEvents:space.agenda.eclipse", {
-					lng, time, context: details.body
+					lng, time, context: SkyDisplayUtils.getEclipseContext(details)
 				});
 			case SKY_EVENT_TYPES.AURORA:
 				return i18n.t("smallEvents:space.agenda.aurora", {

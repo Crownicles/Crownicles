@@ -264,15 +264,28 @@ describe("observing the sky", () => {
 			expect(pet.save).not.toHaveBeenCalled();
 		});
 
-		it("does not change an iridescent pet, nor touch a pet away on expedition", async () => {
+		it("does not change an iridescent pet", async () => {
 			pet.iridescent = true;
 			expect((await observe()).res.observation?.auroraPet?.becameIridescent).toBe(false);
+			expect(pet.save).not.toHaveBeenCalled();
+		});
 
-			memory.observations.length = 0;
-			pet.iridescent = false;
+		it("tells that a pet away on expedition missed the lights", async () => {
+			vi.spyOn(PetExpeditions, "getActiveExpeditionForPlayer").mockResolvedValue({} as never);
+			const chance = vi.spyOn(RandomUtils.crowniclesRandom, "bool");
+			expect((await observe()).res.observation?.auroraPet).toEqual({
+				pet: {
+					petTypeId: 1, petSex: "m"
+				}, becameIridescent: false, away: true
+			});
+			expect(chance).not.toHaveBeenCalled();
+			expect(pet.iridescent).toBe(false);
+		});
+
+		it("says nothing of an iridescent pet away on expedition, which misses nothing", async () => {
+			pet.iridescent = true;
 			vi.spyOn(PetExpeditions, "getActiveExpeditionForPlayer").mockResolvedValue({} as never);
 			expect((await observe()).res.observation?.auroraPet).toBeUndefined();
-			expect(pet.iridescent).toBe(false);
 		});
 	});
 

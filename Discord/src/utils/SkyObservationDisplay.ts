@@ -28,7 +28,7 @@ function describeObservation(observation: SkyObservationResult, lng: Language): 
 		}
 		case SKY_EVENT_TYPES.ECLIPSE:
 			return i18n.t("commands:sky.eclipse", {
-				lng, context: details.body
+				lng, context: SkyDisplayUtils.getEclipseContext(details)
 			});
 		default:
 			return i18n.t(`commands:sky.${details.type}`, { lng });
@@ -44,6 +44,11 @@ function describeAuroraPet(observation: SkyObservationResult, lng: Language): st
 	} = observation.auroraPet;
 	const name = DisplayUtils.getPetNicknameOrTypeName(pet.petNickname ?? null, pet.petTypeId, pet.petSex, lng);
 	const petDisplay = `${DisplayUtils.getPetIcon(pet.petTypeId, pet.petSex)} **${name}**`;
+	if (observation.auroraPet.away) {
+		return i18n.t("commands:sky.auroraPet_away", {
+			lng, pet: petDisplay
+		});
+	}
 	if (becameIridescent) {
 		return i18n.t("commands:sky.auroraPet_new", {
 			lng, pet: petDisplay, context: pet.petSex

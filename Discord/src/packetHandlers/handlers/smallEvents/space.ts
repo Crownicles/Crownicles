@@ -10,6 +10,7 @@ import { CrowniclesIcons } from "../../../../../Lib/src/CrowniclesIcons";
 import { Language } from "../../../../../Lib/src/Language";
 import { SkyDisplayUtils } from "../../../utils/SkyDisplayUtils";
 import { DiscordConstants } from "../../../DiscordConstants";
+import { SKY_EVENT_TYPES } from "../../../../../Lib/src/constants/SkyConstants";
 
 function buildDayObjectLine(packet: SmallEventSpacePacket, lng: Language): string {
 	if (!packet.dayObject) {
@@ -36,7 +37,7 @@ function buildFindings(packet: SmallEventSpacePacket, lng: Language): string {
 	return StringUtils.joinParagraphs([
 		packet.telescopeGiven && i18n.t("smallEvents:space.telescopeGift", { lng }),
 		packet.questReward && SkyDisplayUtils.formatQuestReward(packet.questReward, lng),
-		packet.fireball?.details.type === "fireball" && i18n.t("smallEvents:space.fireball", {
+		packet.fireball?.details.type === SKY_EVENT_TYPES.FIREBALL && i18n.t("smallEvents:space.fireball", {
 			lng, ...SkyDisplayUtils.getRoadParams(packet.fireball.details, lng)
 		}),
 		buildDayObjectLine(packet, lng),

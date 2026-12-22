@@ -821,6 +821,7 @@
       "fullMoon": "{emote:sky.fullMoon} {{time}}: la luna piena.",
       "eclipse_sun": "{emote:sky.eclipse} {{time}}: la Luna nasconderà il Sole.",
       "eclipse_moon": "{emote:sky.eclipse} {{time}}: la Luna entrerà nell'ombra della Terra.",
+      "eclipse_moon_penumbral": "{emote:sky.eclipse} {{time}}: la Luna si velerà leggermente al bordo dell'ombra della Terra.",
       "aurora": "{emote:sky.aurora} {{time}}: un'aurora illuminerà il cielo, {{zone}}.",
       "auroraForecast": "{emote:sky.aurora} {{time}}: potrebbe apparire un'aurora."
     },

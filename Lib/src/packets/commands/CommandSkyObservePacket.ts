@@ -22,6 +22,9 @@ export type AuroraPetResult = {
 
 	/** The pet kept the colors of the aurora */
 	becameIridescent: boolean;
+
+	/** The pet was on an expedition, and missed the only chance of that night */
+	away?: boolean;
 };
 
 export type SkyObservationResult = {

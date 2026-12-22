@@ -202,6 +202,27 @@ describe("sky observation", () => {
 		expect(reward).toBe(REWARD_LINE);
 	});
 
+	it("tells that a penumbral eclipse of the Moon only veils it", async () => {
+		const [seen] = await paragraphsOf({
+			observation: observation({
+				type: "eclipse", body: "moon", kind: "penumbral", peak: DATE
+			})
+		});
+
+		expect(seen).toContain("Elle se voile si peu");
+		expect(seen).not.toContain("La Lune entre dans l'ombre de la Terre");
+	});
+
+	it("says nothing of the daylight during an eclipse of the Sun, which may peak before dawn", async () => {
+		const [seen] = await paragraphsOf({
+			observation: observation({
+				type: "eclipse", body: "sun", kind: "partial", peak: DATE
+			})
+		});
+
+		expect(seen).not.toContain("jour");
+	});
+
 	it("adds the progress of the sky notebook and its badge", async () => {
 		const paragraphs = await paragraphsOf({
 			observation: observation({
@@ -262,6 +283,18 @@ describe("pet watching an aurora", () => {
 		const line = await petLine(pet(), false);
 
 		expect(line).toContain("**Rex** regarde les lumières à vos côtés, sans en garder les couleurs.");
+	});
+
+	it("tells that a pet away on expedition missed the lights", async () => {
+		const [, line] = await paragraphsOf({
+			observation: observation(AURORA, {
+				auroraPet: {
+					pet: pet(), becameIridescent: false, away: true
+				}
+			})
+		});
+
+		expect(line).toContain("**Rex** explore au loin et n'a pas vu les lumières.");
 	});
 
 	it("names a pet without nickname after its type", async () => {
