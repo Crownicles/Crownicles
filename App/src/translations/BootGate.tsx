@@ -4,7 +4,9 @@ import React, {
 import {
 	ActivityIndicator, Text, View
 } from "react-native";
-import { AssetsManager } from "@/src/assets/AssetsManager";
+import {
+	AssetsManager, CachedBundle
+} from "@/src/assets/AssetsManager";
 import { Button } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
 import { applyServerBundle } from "@/src/translations/i18nLoader";
@@ -47,6 +49,32 @@ const useStyles = createStyles(colors => ({
 	}
 }));
 
+/** Right after an update the cached texts lack the new ones: they only serve when the server cannot be reached. */
+async function fetchTexts(cached: CachedBundle | null): Promise<CachedBundle> {
+	try {
+		return await AssetsManager.syncBundle("fr", cached);
+	}
+	catch (error) {
+		if (cached) {
+			return cached;
+		}
+		throw error;
+	}
+}
+
+/** Hands over the texts to start with, then the refreshed ones when it started from those already on the device. */
+async function loadTexts(onTexts: (texts: CachedBundle) => void): Promise<void> {
+	const cached = await AssetsManager.loadCachedBundle("fr");
+	if (!cached || !AssetsManager.isUpToApp(cached)) {
+		onTexts(await fetchTexts(cached));
+		return;
+	}
+	onTexts(cached);
+	AssetsManager.syncBundle("fr", cached)
+		.then(onTexts)
+		.catch(error => console.warn("Failed to revalidate cached translation bundle:", error));
+}
+
 export function BootGate({ children }: PropsWithChildren): React.ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
@@ -66,30 +94,11 @@ export function BootGate({ children }: PropsWithChildren): React.ReactNode {
 		};
 		const initialize = async (): Promise<void> => {
 			try {
-				const cached = await AssetsManager.loadCachedBundle("fr");
-				if (cached && AssetsManager.isUpToApp(cached)) {
-					applyServerBundle(cached.bundle);
-					settle("ready");
-					AssetsManager.syncBundle("fr", cached)
-						.then(bundle => {
-							if (active) {
-								applyServerBundle(bundle.bundle);
-							}
-						})
-						.catch(error => console.warn("Failed to revalidate cached translation bundle:", error));
-					return;
-				}
-
-				// Right after an update the cached texts lack the new ones: they only serve when the server cannot be reached.
-				const bundle = await AssetsManager.syncBundle("fr", cached).catch((error: unknown) => {
-					if (cached) {
-						return cached;
+				await loadTexts(texts => {
+					if (active) {
+						applyServerBundle(texts.bundle);
 					}
-					throw error;
 				});
-				if (active) {
-					applyServerBundle(bundle.bundle);
-				}
 				settle("ready");
 			}
 			catch (error) {

@@ -22,8 +22,11 @@ export function pveBossRecordStory(turns: number): PveBossRecordStory {
 
 /** The action used most in the fight, the first one on a tie; undefined when none was logged. */
 export function dominantBossRecordAction(record: Pick<PveBossPersonalRecord, "actions">): PveBossRecordAction | undefined {
-	return record.actions.reduce<PveBossRecordAction | undefined>(
-		(dominant, action) => dominant && dominant.count >= action.count ? dominant : action,
-		undefined
-	);
+	let dominant: PveBossRecordAction | undefined;
+	for (const action of record.actions) {
+		if (!dominant || action.count > dominant.count) {
+			dominant = action;
+		}
+	}
+	return dominant;
 }
