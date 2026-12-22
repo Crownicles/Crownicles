@@ -1056,7 +1056,7 @@
       "name_other": "Attaques jets de toile"
     },
     "woundStrike": {
-      "customMessage": "attendait cette attaque : il l'esquive et frappe son adversaire en plein dans la plaie.",
+      "customMessage": "voit clair dans le jeu de son adversaire et le frappe en plein dans la plaie.",
       "name_one": "Coup dans la plaie",
       "name_other": "Coups dans la plaie",
       "customMessageFail": "s'attendait à tout sauf à ça : son coup effleure à peine son adversaire, et sa garde s'ouvre."

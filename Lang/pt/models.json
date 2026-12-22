@@ -1144,7 +1144,7 @@
       "name_other": "Ataques de lançamento de teia"
     },
     "woundStrike": {
-      "customMessage": "esperava este ataque: esquiva-se e acerta no adversário em cheio na ferida.",
+      "customMessage": "percebe o jogo do adversário e acerta-lhe em cheio na ferida.",
       "name_one": "Golpe na ferida",
       "name_other": "Golpes na ferida",
       "customMessageFail": "esperava tudo menos isso: o golpe mal toca no adversário e a sua guarda abre-se."

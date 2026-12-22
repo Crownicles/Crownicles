@@ -10,7 +10,15 @@ import {
 	FightAction, FightActionDataController, FightActionFunc
 } from "../../../../../src/data/FightAction";
 import { ClassDataController } from "../../../../../src/data/Class";
-import { FightActionResult } from "../../../../../../Lib/src/types/FightActionResult";
+import { MonsterDataController } from "../../../../../src/data/Monster";
+import counterAttack from "../../../../../src/core/fights/actions/interfaces/players/counterAttack";
+import { FightController } from "../../../../../src/core/fights/FightController";
+import { FightOvertimeBehavior } from "../../../../../src/core/fights/FightOvertimeBehavior";
+import type { Fighter } from "../../../../../src/core/fights/fighter/Fighter";
+import { MonsterFighter } from "../../../../../src/core/fights/fighter/MonsterFighter";
+import {
+	FightActionResult, FightStatBuffed
+} from "../../../../../../Lib/src/types/FightActionResult";
 import { FightActionStatus } from "../../../../../../Lib/src/types/FightActionStatus";
 import { FightConstants } from "../../../../../../Lib/src/constants/FightConstants";
 import { fightAlterationById } from "../../FightTestData";
@@ -118,6 +126,77 @@ describe("moves of Sorren", () => {
 		it("leaves every class with an answer: another action than the one studied", () => {
 			for (const playerClass of ClassDataController.instance.getValuesArray()) {
 				expect(new Set(playerClass.fightActionsIds).size, String(playerClass.id)).toBeGreaterThanOrEqual(3);
+			}
+		});
+	});
+
+	describe("in a fight", () => {
+		const MOVES: Record<string, FightActionFunc> = {
+			[MONSTER.STUDY_OPPONENT]: studyOpponent,
+			[MONSTER.FRANTIC_STUDY]: franticStudy,
+			[MONSTER.WOUND_STRIKE]: woundStrike,
+			[PLAYER.COUNTER_ATTACK]: counterAttack
+		};
+		const HIT: FightActionFunc = () => ({
+			attackStatus: FightActionStatus.NORMAL, damages: 1
+		});
+
+		/**
+		 * Fight started by the player, against Sorren who studies as soon as he can choose
+		 */
+		async function startDuel(): Promise<{ fight: FightController; rival: MonsterFighter }> {
+			fixFightRandomness();
+			vi.spyOn(FightActionDataController, "getFightActionFunction").mockImplementation(id => MOVES[id] ?? HIT);
+			const rival = new MonsterFighter(50, MonsterDataController.instance.getById("sorren")!);
+			vi.spyOn(rival, "getRandomAvailableFightAction").mockReturnValue(action(MONSTER.STUDY_OPPONENT));
+			player = Object.assign(new TestFighter({ speed: 100_000 }), { player: { rage: 0 } });
+			const fight = new FightController({
+				fighter1: player as never, fighter2: rival
+			}, {
+				overtimeBehavior: FightOvertimeBehavior.INCREASE_DAMAGE_PVE, context: {} as never, silentMode: true
+			});
+			await fight.startFight([]);
+			return {
+				fight, rival
+			};
+		}
+
+		function moves(fighter: Fighter): string[] {
+			return fighter.fightActionsHistory.map(({ id }) => id);
+		}
+
+		it("follows each study with the strike, judging the answer to that study", async () => {
+			const {
+				fight, rival
+			} = await startDuel();
+			await fight.executeFightAction(action(PLAYER.QUICK_ATTACK), true, []);
+			expect(moves(rival)).toEqual([MONSTER.STUDY_OPPONENT]);
+
+			const energy = player.getEnergy();
+			await fight.executeFightAction(action(PLAYER.QUICK_ATTACK), true, []);
+			const punished = energy - player.getEnergy();
+			expect(moves(rival)).toEqual([MONSTER.STUDY_OPPONENT, MONSTER.WOUND_STRIKE]);
+
+			await fight.executeFightAction(action(PLAYER.QUICK_ATTACK), true, []);
+			const energyBeforeGraze = player.getEnergy();
+			await fight.executeFightAction(action(PLAYER.SIMPLE_ATTACK), true, []);
+			expect(moves(rival).slice(2)).toEqual([MONSTER.STUDY_OPPONENT, MONSTER.WOUND_STRIKE]);
+			expect(energyBeforeGraze - player.getEnergy()).toBeLessThan(punished / 3);
+		});
+
+		it.each([MONSTER.STUDY_OPPONENT, MONSTER.FRANTIC_STUDY, MONSTER.WOUND_STRIKE])("cannot be turned against him by a counter attack: %s", id => {
+			sorren.fightActionsHistory = [action(id)];
+			const result = counterAttack(player, sorren, action(PLAYER.COUNTER_ATTACK), 3, {} as never);
+			expect(result.usedAction).toBeUndefined();
+			expect(player.nextFightAction).toBeNull();
+			expect(player.getDefense()).toBe(100);
+		});
+
+		it("never tells of allies he does not have", () => {
+			player.alteration = fightAlterationById(FightAlterations.BLEEDING);
+			for (const answer of [PLAYER.QUICK_ATTACK, PLAYER.SIMPLE_ATTACK]) {
+				const stats = (strikeAfter(PLAYER.QUICK_ATTACK, answer).buffs ?? []).map(({ stat }) => stat);
+				expect(stats).not.toContain(FightStatBuffed.SUMMON);
 			}
 		});
 	});

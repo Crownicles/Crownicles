@@ -49,13 +49,30 @@ function isAnswerExpected(receiver: Fighter): boolean {
 	return answer === undefined || answer.id === studied?.id || HELPLESS_ACTIONS.includes(answer.id);
 }
 
+function hasLostCalm(sender: Fighter): boolean {
+	return sender.getEnergy() < sender.getMaxEnergy() * LOST_CALM_ENERGY_RATIO;
+}
+
+function getDamageMultiplier(receiver: Fighter, isExpected: boolean): number {
+	const bleedingMultiplier = receiver.alteration?.id === FightAlterations.BLEEDING ? BLEEDING_TARGET_MULTIPLIER : 1;
+	return isExpected ? bleedingMultiplier : SURPRISED_MULTIPLIER * bleedingMultiplier;
+}
+
+/**
+ * A fighter who lost its calm may study its opponent again without waiting
+ */
+function prepareFranticStudy(sender: Fighter): void {
+	if (hasLostCalm(sender) && RandomUtils.crowniclesRandom.bool(FRANTIC_STUDY_PROBABILITY)) {
+		sender.nextFightAction = FightActionDataController.instance.getById(FightConstants.FIGHT_ACTIONS.MONSTER.FRANTIC_STUDY) ?? null;
+	}
+}
+
 /**
  * Strike prepared by a study of the opponent: devastating when the opponent repeats itself, even more so when it bleeds.
  * An opponent who changes its action is only grazed, and the fighter lowers its guard for the rest of the fight
  */
 const use: FightActionFunc = (sender, receiver, fightAction) => {
 	const isExpected = isAnswerExpected(receiver);
-	const hasLostCalm = sender.getEnergy() < sender.getMaxEnergy() * LOST_CALM_ENERGY_RATIO;
 	const result = simpleDamageFightAction(
 		{
 			sender,
@@ -68,23 +85,27 @@ const use: FightActionFunc = (sender, receiver, fightAction) => {
 		{
 			attackInfo: getAttackInfo(),
 			statsInfo: getStatsInfo(sender, receiver)
-		},
-		(isExpected ? 1 : SURPRISED_MULTIPLIER) * (receiver.alteration?.id === FightAlterations.BLEEDING ? BLEEDING_TARGET_MULTIPLIER : 1)
+		}
 	);
-	if (!isExpected) {
-		FightActionController.applyBuff(result, {
-			selfTarget: true,
-			stat: FightStatBuffed.DEFENSE,
-			operator: FightStatModifierOperation.MULTIPLIER,
-			value: hasLostCalm ? GUARD_MULTIPLIERS.LOST_CALM : GUARD_MULTIPLIERS.CALM
-		}, sender, fightAction);
+
+	// Not given to the template: its multiplier stands for summoned allies, and is displayed as such
+	result.damages = Math.round((result.damages ?? 0) * getDamageMultiplier(receiver, isExpected));
+	prepareFranticStudy(sender);
+	if (isExpected) {
+		return {
+			...result,
+			customMessage: true
+		};
 	}
-	if (hasLostCalm && RandomUtils.crowniclesRandom.bool(FRANTIC_STUDY_PROBABILITY)) {
-		sender.nextFightAction = FightActionDataController.instance.getById(FightConstants.FIGHT_ACTIONS.MONSTER.FRANTIC_STUDY) ?? null;
-	}
+	FightActionController.applyBuff(result, {
+		selfTarget: true,
+		stat: FightStatBuffed.DEFENSE,
+		operator: FightStatModifierOperation.MULTIPLIER,
+		value: hasLostCalm(sender) ? GUARD_MULTIPLIERS.LOST_CALM : GUARD_MULTIPLIERS.CALM
+	}, sender, fightAction);
 	return {
 		...result,
-		...isExpected ? { customMessage: true } : { customMessageFail: true }
+		customMessageFail: true
 	};
 };
 
