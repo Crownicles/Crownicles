@@ -4,9 +4,8 @@ import {
 import {
 	AccessibilityInfo, Animated, StyleSheet, TextStyle
 } from "react-native";
-import {
-	FightConfirmCollector, FightActions
-} from "@/src/collectors/FightActionCollector";
+import { FightActions } from "@/src/collectors/FightActionCollector";
+import { FightConfirmCollector } from "@/src/collectors/FightConfirmCollector";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
 	fightStore, FightSnapshot

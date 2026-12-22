@@ -67,7 +67,7 @@ import { useGuildOutcome } from "@/src/store/useGuildOutcome";
 import { useGuildDomainOutcome } from "@/src/store/useGuildDomainOutcome";
 import { GuildDomainOutcome } from "@/src/collectors/GuildDomainOutcome";
 import { FightSession } from "@/src/collectors/FightCollector";
-import { FightConfirmCollector } from "@/src/collectors/FightActionCollector";
+import { FightConfirmCollector } from "@/src/collectors/FightConfirmCollector";
 import { useLeagueRewardOutcome } from "@/src/store/useLeagueRewardOutcome";
 import { LeagueRewardOutcome } from "@/src/collectors/LeagueRewardOutcome";
 import {

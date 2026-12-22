@@ -28,33 +28,21 @@ jest.mock("@/src/store/usePlayerProfile", () => ({ usePlayerProfile: jest.fn(() 
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIcon: (): string => "", getIconOrNull: (): null => null
 } }));
-jest.mock("@/src/translations/i18n", () => ({ i18n: {
-	language: "en",
-	t: (key: string, options?: Record<string, unknown>): string => {
-		if (key === "app:classes.name") {
-			return String(options?.name);
-		}
-		if (key === "app:classes.breathCost") {
-			return `breath ${options?.cost}`;
-		}
-		if (key === "app:classes.availableInDays") {
-			return `available in ${options?.count} days`;
-		}
-		if (key === "app:requirements.level") {
-			return `required level ${options?.level}`;
-		}
-		if (key === "app:requirements.effect") {
-			return `busy for ${options?.duration}`;
-		}
-		if (key === "app:arena.locked") {
-			return `fights at level ${options?.level}`;
-		}
-		if (key === "commands:defense.noChoice") {
-			return `single style for ${options?.className}`;
-		}
-		return key;
-	}
-} }));
+jest.mock("@/src/translations/i18n", () => {
+	const texts: Record<string, (options?: Record<string, unknown>) => string> = {
+		"app:classes.name": options => String(options?.name),
+		"app:classes.breathCost": options => `breath ${options?.cost}`,
+		"app:classes.availableInDays": options => `available in ${options?.count} days`,
+		"app:requirements.level": options => `required level ${options?.level}`,
+		"app:requirements.effect": options => `busy for ${options?.duration}`,
+		"app:arena.locked": options => `fights at level ${options?.level}`,
+		"commands:defense.noChoice": options => `single style for ${options?.className}`
+	};
+	return { i18n: {
+		language: "en",
+		t: (key: string, options?: Record<string, unknown>): string => texts[key]?.(options) ?? key
+	} };
+});
 
 const MILLISECONDS_PER_DAY = 86_400_000;
 

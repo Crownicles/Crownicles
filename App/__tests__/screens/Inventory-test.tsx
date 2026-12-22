@@ -28,32 +28,20 @@ jest.mock("@/src/collectors/CollectorsContext", () => ({ useCollectors: () => ({
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIconOrNull: (): null => null, getIcon: (): string => ""
 } }));
-jest.mock("@/src/translations/i18n", () => ({ i18n: { t: (key: string, options?: {
-	count?: number; max?: number; slot?: number; value?: number; details?: string; usages?: number;
-}): string => {
-	const materialNames: Record<string, string> = {
-		"models:materials.101": "Plume", "models:materials.102": "Écorce", "models:materials.103": "Acier", "models:materials.104": "Bois"
+jest.mock("@/src/translations/i18n", () => {
+	const texts: Record<string, (options?: Record<string, unknown>) => string> = {
+		"models:materials.101": () => "Plume",
+		"models:materials.102": () => "Écorce",
+		"models:materials.103": () => "Acier",
+		"models:materials.104": () => "Bois",
+		"app:profile.formats.progress": options => `${options?.value} / ${options?.max}`,
+		"items:attack": options => `attack ${Number(options?.value)}`,
+		"app:inventory.itemSummary": options => String(options?.details),
+		"app:inventory.usages": options => `${options?.usages}/${options?.max} uses`,
+		"app:inventory.stat": options => String(options?.value)
 	};
-	if (key in materialNames) {
-		return materialNames[key];
-	}
-	if (key === "app:profile.formats.progress") {
-		return `${options?.value} / ${options?.max}`;
-	}
-	if (key === "items:attack") {
-		return `attack ${Number(options?.value)}`;
-	}
-	if (key === "app:inventory.itemSummary") {
-		return options?.details ?? key;
-	}
-	if (key === "app:inventory.usages") {
-		return `${options?.usages}/${options?.max} uses`;
-	}
-	if (key === "app:inventory.stat") {
-		return String(options?.value);
-	}
-	return key;
-} } }));
+	return { i18n: { t: (key: string, options?: Record<string, unknown>): string => texts[key]?.(options) ?? key } };
+});
 
 function inventory(): InventoryData {
 	const weapon = {

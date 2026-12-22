@@ -75,77 +75,88 @@ async function loadTexts(onTexts: (texts: CachedBundle) => void): Promise<void> 
 		.catch(error => console.warn("Failed to revalidate cached translation bundle:", error));
 }
 
-export function BootGate({ children }: PropsWithChildren): React.ReactNode {
-	const styles = useStyles();
-	const colors = useColors();
+function isOutdated(state: BootState): state is AppOutdatedStatus {
+	return state in OUTDATED_NOTICES;
+}
 
+/** Settles on a mismatch between the app and the server, if there is one; a server that cannot tell is no reason to wait. */
+async function checkCompatibility(onOutdated: (status: AppOutdatedStatus) => void): Promise<void> {
+	const compatibility = await RestApi.getCompatibility();
+	if (compatibility && compatibility !== APP_COMPATIBILITY_STATUSES.UP_TO_DATE) {
+		onOutdated(compatibility);
+	}
+}
+
+/** Loads the texts and checks the versions side by side: a mismatch outranks whatever the texts end up doing. */
+function useBoot(): {
+	state: BootState; retry: () => void;
+} {
 	// Navigating while the notice hides the routes remounts the whole root: a known refusal must not boot again.
 	const [state, setState] = useState<BootState>(() => RestApi.knownIncompatibility() ?? "loading");
 	const [retryCount, setRetryCount] = useState(0);
-
 	useEffect((): () => void => {
 		let active = true;
-
-		// A version mismatch outranks whatever the translations end up doing.
-		const settle = (next: "ready" | "error"): void => {
+		const whileActive = (action: () => void): void => {
 			if (active) {
-				setState(previous => previous in OUTDATED_NOTICES ? previous : next);
+				action();
 			}
 		};
-		const initialize = async (): Promise<void> => {
-			try {
-				await loadTexts(texts => {
-					if (active) {
-						applyServerBundle(texts.bundle);
-					}
-				});
-				settle("ready");
-			}
-			catch (error) {
+		const settle = (next: BootState): void => whileActive(() => setState(previous => isOutdated(previous) ? previous : next));
+		loadTexts(texts => whileActive(() => applyServerBundle(texts.bundle)))
+			.then(() => settle("ready"))
+			.catch((error: unknown) => {
 				console.error("Failed to load translation bundle:", error);
 				settle("error");
-			}
-		};
-		initialize().catch(error => console.error("Unexpected translation startup failure:", error));
+			});
 
-		// Checked alongside the translations so a cached start is not delayed; a mismatch overrides it.
-		RestApi.getCompatibility().then(compatibility => {
-			if (active && compatibility && compatibility !== APP_COMPATIBILITY_STATUSES.UP_TO_DATE) {
-				setState(compatibility);
-			}
-		})
+		// Checked alongside the texts so a cached start is not delayed; a mismatch overrides it.
+		checkCompatibility(status => whileActive(() => setState(status)))
 			.catch(error => console.warn("Unexpected compatibility check failure:", error));
 		return (): void => {
 			active = false;
 		};
 	}, [retryCount]);
-
-	const retry = (): void => {
-		setState("loading");
-		setRetryCount(count => count + 1);
+	return {
+		state,
+		retry: (): void => {
+			setState("loading");
+			setRetryCount(count => count + 1);
+		}
 	};
+}
 
-	if (state === "ready") {
-		return children;
-	}
-
-	if (state === APP_COMPATIBILITY_STATUSES.APP_OUTDATED || state === APP_COMPATIBILITY_STATUSES.SERVER_OUTDATED) {
-		const notice = OUTDATED_NOTICES[state];
-		return <View style={styles.container} testID="boot-outdated">
-			<Text style={styles.text}>{i18n.t(notice.message)}</Text>
-			{notice.canRetry ? <Button variant="primary" onPress={retry}>{i18n.t("app:boot.retry")}</Button> : null}
-		</View>;
-	}
-
-	return <View style={styles.container}>
-		{state === "error"
-			? <>
-				<Text style={styles.text}>{i18n.t("app:boot.error")}</Text>
-				<Button variant="primary" onPress={retry}>{i18n.t("app:boot.retry")}</Button>
-			</>
-			: <>
-				<ActivityIndicator size="large" color={colors.ink} />
-				<Text style={styles.text}>{i18n.t("app:boot.updating")}</Text>
-			</>}
+function BootNotice({
+	message, onRetry, testID
+}: {
+	message: string; onRetry?: () => void; testID?: string;
+}): React.ReactNode {
+	const styles = useStyles();
+	return <View style={styles.container} testID={testID}>
+		<Text style={styles.text}>{i18n.t(message)}</Text>
+		{onRetry ? <Button variant="primary" onPress={onRetry}>{i18n.t("app:boot.retry")}</Button> : null}
 	</View>;
+}
+
+function BootProgress(): React.ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	return <View style={styles.container}>
+		<ActivityIndicator size="large" color={colors.ink} />
+		<Text style={styles.text}>{i18n.t("app:boot.updating")}</Text>
+	</View>;
+}
+
+export function BootGate({ children }: PropsWithChildren): React.ReactNode {
+	const {
+		state, retry
+	} = useBoot();
+	if (isOutdated(state)) {
+		const notice = OUTDATED_NOTICES[state];
+		return <BootNotice message={notice.message} testID="boot-outdated" {...notice.canRetry ? { onRetry: retry } : {}} />;
+	}
+	switch (state) {
+		case "ready": return children;
+		case "error": return <BootNotice message="app:boot.error" onRetry={retry} />;
+		default: return <BootProgress />;
+	}
 }

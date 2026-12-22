@@ -33,23 +33,17 @@ jest.mock("@/src/AppIcons", () => {
 	};
 });
 
-jest.mock("@/src/translations/i18n", () => ({
-	i18n: {
-		t: (key: string, options?: Record<string, unknown>): string => {
-			if (key === "app:adventure.duration.minutes") {
-				return `${options?.count} minutes`;
-			}
-			if (key === "app:collector.choices.destinationBiomes") {
-				return `${options?.destination} (${options?.duration}) · ${options?.biomes}`;
-			}
-			if (key === "app:expedition.locationName") {
-				return `${options?.icon} ${options?.name}`;
-			}
-			return key;
-		},
+jest.mock("@/src/translations/i18n", () => {
+	const texts: Record<string, (options?: Record<string, unknown>) => string> = {
+		"app:adventure.duration.minutes": options => `${options?.count} minutes`,
+		"app:collector.choices.destinationBiomes": options => `${options?.destination} (${options?.duration}) · ${options?.biomes}`,
+		"app:expedition.locationName": options => `${options?.icon} ${options?.name}`
+	};
+	return { i18n: {
+		t: (key: string, options?: Record<string, unknown>): string => texts[key]?.(options) ?? key,
 		tArray: (): string[] => []
-	}
-}));
+	} };
+});
 
 const eventData = {
 	type: BIG_EVENT_DATA_KINDS.COLLECTOR,

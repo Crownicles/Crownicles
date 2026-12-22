@@ -31,27 +31,26 @@ jest.mock("@/src/store/AppState", () => require("@/src/testing/fakeAppState").fa
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 	getIcon: (path: string): string => path, getIconOrNull: (path: string): string => path
 } }));
-jest.mock("@/src/translations/i18n", () => ({ i18n: {
-	language: "fr",
-	t: (key: string | string[], options?: Record<string, unknown>): string => {
-		const resolved = Array.isArray(key) ? key[0] : key;
-		if (resolved === "app:profile.formats.progress") {
-			return `${options?.value} / ${options?.max}`;
+jest.mock("@/src/translations/i18n", () => {
+	const texts: [string, (key: string, options?: Record<string, unknown>) => string][] = [
+		["app:profile.formats.progress", (_key, options) => `${options?.value} / ${options?.max}`],
+		["app:missions.resetsIn", (_key, options) => `reset ${options?.time}`],
+		["models:missions.", (key, options) => `${key} ${options?.variantText}`],
+		[
+			"models:missionVariants.", (key, options) => JSON.stringify({
+				key, ...options
+			})
+		]
+	];
+	return { i18n: {
+		language: "fr",
+		t: (key: string | string[], options?: Record<string, unknown>): string => {
+			const [resolved] = [key].flat();
+			const text = texts.find(([prefix]) => resolved.startsWith(prefix));
+			return text ? text[1](resolved, options) : resolved;
 		}
-		if (resolved === "app:missions.resetsIn") {
-			return `reset ${options?.date}`;
-		}
-		if (resolved.startsWith("models:missions.")) {
-			return `${resolved} ${options?.variantText}`;
-		}
-		if (resolved.startsWith("models:missionVariants.")) {
-			return JSON.stringify({
-				key: resolved, ...options
-			});
-		}
-		return resolved;
-	}
-} }));
+	} };
+});
 
 const NOW = Date.parse("2026-09-10T09:00:00Z");
 

@@ -118,6 +118,23 @@ function FeedAction({
 	/>;
 }
 
+/** A food of the list, which unfolds on its button unless it is the only one: the button then stands under it. */
+function FeedEntry({
+	option, lock, lone, expanded, onToggle, children
+}: {
+	option: FeedOption; lock: Lock | null; lone: boolean; expanded: boolean; onToggle: () => void; children: ReactNode;
+}): ReactNode {
+	return <ExpandableEntry
+		emblem={<FoodEmblem food={option.food} />}
+		label={foodName(option.food)}
+		caption={lock && !expanded ? <LockHint lock={lock} /> : option.caption}
+		dimmed={Boolean(lock)}
+		expanded={expanded}
+		{...lone ? { chevron: ENTRY_CHEVRONS.NONE } : {}}
+		onToggle={lone ? (): void => undefined : onToggle}
+	>{children}</ExpandableEntry>;
+}
+
 function FeedMenu({
 	collector, pet, onChoose, submitting, onClose
 }: PetFeedProps & {
@@ -144,26 +161,16 @@ function FeedMenu({
 			title={i18n.t("app:pet.care.feedPet", { pet: petName(pet) })}
 		/>
 		{ownerEatsRation(collector) ? <StoryNote>{i18n.t("models:alterations.effects.hungry")}</StoryNote> : null}
-		<ExpandableList>{options.map(option => {
-			const lock = feedLock(option, secondsLeft === 0);
-			const open = expanded === option.index;
-			return <ExpandableEntry
-				key={option.index}
-				emblem={<FoodEmblem food={option.food} />}
-				label={foodName(option.food)}
-				caption={lock && !open ? <LockHint lock={lock} /> : option.caption}
-				dimmed={Boolean(lock)}
-				expanded={open}
-				{...lone ? { chevron: ENTRY_CHEVRONS.NONE } : {}}
-				onToggle={(): void => {
-					if (!lone) {
-						setExpanded(previous => previous === option.index ? undefined : option.index);
-					}
-				}}
-			>
-				<FeedAction lock={lock} pending={pending} onPress={(): void => choose(option.index)} />
-			</ExpandableEntry>;
-		})}</ExpandableList>
+		<ExpandableList>{options.map(option => <FeedEntry
+			key={option.index}
+			option={option}
+			lock={feedLock(option, secondsLeft === 0)}
+			lone={lone !== null}
+			expanded={expanded === option.index}
+			onToggle={(): void => setExpanded(previous => previous === option.index ? undefined : option.index)}
+		>
+			<FeedAction lock={feedLock(option, secondsLeft === 0)} pending={pending} onPress={(): void => choose(option.index)} />
+		</FeedEntry>)}</ExpandableList>
 		{lone ? <View style={styles.decision}><FeedAction lock={feedLock(lone, secondsLeft === 0)} pending={pending} onPress={(): void => choose(lone.index)} /></View> : null}
 		<Note>{countdownLabel(secondsLeft, pending)}</Note>
 	</Screen>;

@@ -477,13 +477,23 @@ export function groupCityEntries(entries: CityEntry[], options: CityGroupingOpti
 	return model;
 }
 
+/** The bed of the player, when a night there would do them good. */
+function careBeds(snapshot: CityMobileSnapshot | undefined): CityListItem[] {
+	const bedHelps = missingHealth(snapshot) > 0 || bedCuresAffection(snapshot);
+	return bedHelps && snapshot?.home?.owned?.hasBed ? [navigationItem("homeBed", "care-bed")] : [];
+}
+
+/** The inns of the city, closed to a player whose money a debt freezes. */
+function careInns(snapshot: CityMobileSnapshot | undefined): CityListItem[] {
+	if (!snapshot?.inns || snapshot.notaryDebt) {
+		return [];
+	}
+	return snapshot.inns.map(inn => innNavigationItem(inn.innId));
+}
+
 /** Where else the city treats the player: their own bed first, which is free, then the inns. */
 export function careNavigation(snapshot: CityMobileSnapshot | undefined): CityListItem[] {
-	const bedHelps = missingHealth(snapshot) > 0 || bedCuresAffection(snapshot);
-	return [
-		...snapshot?.home?.owned?.hasBed && bedHelps ? [navigationItem("homeBed", "care-bed")] : [],
-		...snapshot?.notaryDebt ? [] : (snapshot?.inns ?? []).map(inn => innNavigationItem(inn.innId))
-	];
+	return [...careBeds(snapshot), ...careInns(snapshot)];
 }
 
 /** The place of the city that gives a remedy: the bed of the player before the inn, which is paid for. */

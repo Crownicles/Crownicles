@@ -9,14 +9,10 @@ import {
 } from "@/src/design/FightIcons";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
-	FIGHT_DATA_KINDS, FIGHT_REACTION_KINDS, GENERIC_REACTION_KINDS, ReactionCollectorReaction
+	FIGHT_REACTION_KINDS, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
-import {
-	Button, ButtonRow, Note, StoryNote
-} from "@/src/design/Primitives";
-import {
-	ExpandableList, Fact, QuestionSheet
-} from "@/src/design/Sections";
+import { Note } from "@/src/design/Primitives";
+import { QuestionSheet } from "@/src/design/Sections";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
@@ -26,18 +22,10 @@ import {
 import {
 	FIGHT_ACTION_MOTIONS, FIGHT_MOTIONS
 } from "@/src/display/FightMotion";
-import { FightGauge } from "@/src/components/FightGauge";
 import type { FighterActions } from "@/src/components/FightFighterCard";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import { useFight } from "@/src/store/FightStore";
 import { fightActionName } from "@/src/display/Fight";
-import { expeditionPetLabel } from "@/src/display/PetExpedition";
-import {
-	formatGlory, formatNumber
-} from "@/src/display/Amounts";
-import {
-	AFFECTION_PERSPECTIVES, fightAffection
-} from "@/src/display/FightAffections";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -98,25 +86,7 @@ const useStyles = createStyles(colors => ({
 	compactLabel: {
 		fontSize: 12, lineHeight: 16
 	},
-	compactChoices: { gap: 6 },
-	preparation: {
-		alignItems: "center", gap: 9, paddingVertical: 10
-	},
-	preparationName: {
-		fontFamily: Theme.fonts.bold, fontSize: 17, color: colors.ink
-	},
-	preparationStats: {
-		flexDirection: "row", justifyContent: "space-around", paddingVertical: 18, borderBottomWidth: 1, borderColor: colors.line, marginBottom: 12
-	},
-	preparationStat: {
-		alignItems: "center", gap: 6
-	},
-	statValue: {
-		fontFamily: Theme.fonts.bold, fontSize: 17, color: colors.ink
-	},
-	statLabel: {
-		fontFamily: Theme.fonts.medium, fontSize: 10, color: colors.muted
-	}
+	compactChoices: { gap: 6 }
 }));
 
 const URGENT_REMAINING_SECONDS = 10;
@@ -138,6 +108,19 @@ function ActionFigures({
 	</View>;
 }
 
+function ActionName({
+	actionId, compact
+}: {
+	actionId: string; compact: boolean;
+}): ReactNode {
+	const styles = useStyles();
+	const icon = AppIcons.getIconOrNull(`fightActions.${actionId}`);
+	return <View style={styles.name}>
+		{icon ? <TwemojiIcon emoji={icon} size={compact ? 17 : 20} /> : null}
+		<Text style={[styles.label, compact && styles.compactLabel]} numberOfLines={2}>{fightActionName(actionId)}</Text>
+	</View>;
+}
+
 function FightActionButton({
 	actionId, figures, disabled, onPress, onDetails
 }: {
@@ -145,7 +128,6 @@ function FightActionButton({
 }): ReactNode {
 	const styles = useStyles();
 	const compact = useCompactFight();
-	const icon = AppIcons.getIconOrNull(`fightActions.${actionId}`);
 	const description = i18n.t(`models:fight_actions.${actionId}.description`, { defaultValue: "" });
 	const resting = FIGHT_ACTION_MOTIONS.get(actionId) === FIGHT_MOTIONS.REST;
 	return <View style={[styles.card, resting && styles.rest]}>
@@ -155,53 +137,31 @@ function FightActionButton({
 			pressed && styles.pressed,
 			disabled && styles.disabled
 		]}>
-			<View style={styles.name}>
-				{icon ? <TwemojiIcon emoji={icon} size={compact ? 17 : 20} /> : null}
-				<Text style={[styles.label, compact && styles.compactLabel]} numberOfLines={2}>{fightActionName(actionId)}</Text>
-			</View>
+			<ActionName actionId={actionId} compact={compact} />
 			<ActionFigures {...figures} />
 		</Pressable>
 		<View style={styles.info}><FightIconButton icon={Info} label={i18n.t("app:battle.actionDetails", { action: fightActionName(actionId) })} onPress={onDetails} /></View>
 	</View>;
 }
 
-export function FightConfirmCollector({
-	collector, onChoose, submitting
-}: CollectorProps): ReactNode {
+/** An action of the grid; one this app does not know keeps its place, switched off. */
+function ActionChoice({
+	option, locked, onChoose, onDetails
+}: {
+	option: ActionOption; locked: boolean; onChoose: (index: number) => void; onDetails: (actionId: string) => void;
+}): ReactNode {
 	const styles = useStyles();
-	const colors = useColors();
-	const {
-		answer, locked
-	} = useCollectorAnswer(collector, onChoose, submitting);
-	if (collector.data.type !== FIGHT_DATA_KINDS.CONFIRM) {
-		return null;
+	const actionId = option.id;
+	if (!actionId) {
+		return <View style={[styles.card, styles.disabled]}><Note>{i18n.t("app:collector.unknownChoice")}</Note></View>;
 	}
-	const {
-		playerStats: stats, affection
-	} = collector.data.data;
-	const classIcon = AppIcons.getIconOrNull(`classes.${stats.classId}`);
-	const accept = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.ACCEPT);
-	const refuse = collector.reactions.findIndex(reaction => reaction.type === GENERIC_REACTION_KINDS.REFUSE);
-	return <QuestionSheet
-		caption={i18n.t("app:arena.eyebrow")}
-		title={i18n.t("app:arena.confirm")}
-		onClose={(): void => answer(refuse)}
-	>
-		<View style={styles.preparation}>{classIcon ? <TwemojiIcon emoji={classIcon} size={44} /> : <Swords size={36} color={colors.muted} />}<Text style={styles.preparationName}>{i18n.t(`models:classes.${stats.classId}`)}</Text></View>
-		<FightGauge emoji={AppIcons.getIcon("unitValues.energy")} label={i18n.t("app:arena.energy")} value={stats.energy.value} max={stats.energy.max} color={colors.green} reducedMotion />
-		<View style={styles.preparationStats}>{([
-			"attack",
-			"defense",
-			"speed"
-		] as const).map(key => <View key={key} style={styles.preparationStat}><TwemojiIcon emoji={AppIcons.getIcon(`unitValues.${key}`)} size={18} /><Text style={styles.statValue}>{formatNumber(stats[key])}</Text><Text style={styles.statLabel}>{i18n.t(`app:arena.stats.${key}`)}</Text></View>)}</View>
-		<ExpandableList>
-			<Fact label={i18n.t("app:arena.glory")} value={formatGlory(stats.fightRanking.glory)} />
-			{stats.pet ? <Fact label={i18n.t("app:arena.pet")} value={expeditionPetLabel(stats.pet)} struck={stats.pet.isOnExpedition} /> : null}
-		</ExpandableList>
-		{stats.pet?.isOnExpedition ? <Note>{i18n.t("app:pet.powers.expedition")}</Note> : null}
-		{affection ? <StoryNote>{i18n.t("commands:fight.affectionWarning", { affection: fightAffection(affection, AFFECTION_PERSPECTIVES.SELF) })}</StoryNote> : null}
-		<ButtonRow><Button variant="primary" icon={Swords} disabled={locked || accept < 0} onPress={(): void => answer(accept)}>{i18n.t("app:arena.start")}</Button><Button disabled={locked || refuse < 0} onPress={(): void => answer(refuse)}>{i18n.t("app:collector.refuse")}</Button></ButtonRow>
-	</QuestionSheet>;
+	return <FightActionButton
+		actionId={actionId}
+		figures={option}
+		disabled={locked || option.index < 0}
+		onPress={(): void => onChoose(option.index)}
+		onDetails={(): void => onDetails(actionId)}
+	/>;
 }
 
 function ActionGrid({
@@ -214,20 +174,7 @@ function ActionGrid({
 	const compact = useCompactFight();
 	return <>
 		<View style={[styles.choices, compact && styles.compactChoices]}>
-			{options.map(option => {
-				if (!option.id) {
-					return <View key={`unknown:${option.index}`} style={[styles.card, styles.disabled]}><Note>{i18n.t("app:collector.unknownChoice")}</Note></View>;
-				}
-				const actionId = option.id;
-				return <FightActionButton
-					key={actionId}
-					actionId={actionId}
-					figures={option}
-					disabled={locked || option.index < 0}
-					onPress={(): void => onChoose(option.index)}
-					onDetails={(): void => setDetails(actionId)}
-				/>;
-			})}
+			{options.map(option => <ActionChoice key={option.id ?? `unknown:${option.index}`} option={option} locked={locked} onChoose={onChoose} onDetails={setDetails} />)}
 		</View>
 		{details
 			? <QuestionSheet
@@ -270,18 +217,24 @@ function actionOptions(collector: ReactionCollectorCreation, actions: FighterAct
 	return options;
 }
 
+/** The time left to act, in red once it runs out. */
+function TurnTimer({ secondsLeft }: { secondsLeft: number }): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	const urgent = secondsLeft <= URGENT_REMAINING_SECONDS;
+	return <View style={styles.timer}><Clock3 size={13} color={urgent ? colors.red : colors.muted} /><Text style={[styles.timerText, urgent && styles.urgent]}>{i18n.t("app:battle.seconds", { seconds: secondsLeft })}</Text></View>;
+}
+
 export function FightActions({
 	collector, onChoose, submitting
 }: CollectorProps): ReactNode {
 	const styles = useStyles();
-	const colors = useColors();
 	const {
 		answer, locked, secondsLeft
 	} = useCollectorAnswer(collector, onChoose, submitting);
 	const { introduction } = useFight();
-	const urgent = secondsLeft <= URGENT_REMAINING_SECONDS;
 	return <>
-		<View style={styles.header}><Text style={styles.heading}>{i18n.t(locked ? "app:battle.actions" : "app:battle.chooseAction")}</Text><View style={styles.timer}><Clock3 size={13} color={urgent ? colors.red : colors.muted} /><Text style={[styles.timerText, urgent && styles.urgent]}>{i18n.t("app:battle.seconds", { seconds: secondsLeft })}</Text></View></View>
+		<View style={styles.header}><Text style={styles.heading}>{i18n.t(locked ? "app:battle.actions" : "app:battle.chooseAction")}</Text><TurnTimer secondsLeft={secondsLeft} /></View>
 		<ActionGrid options={actionOptions(collector, introduction?.initiatorActions ?? [])} locked={locked} onChoose={answer} />
 	</>;
 }

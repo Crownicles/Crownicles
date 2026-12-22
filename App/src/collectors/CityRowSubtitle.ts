@@ -75,16 +75,22 @@ function mealSubtitle(reaction: ReactionCollectorReaction, snapshot: CityMobileS
 	return joinFacts([i18n.t("app:city.subtitles.mealDetails", reaction.data as { energy: number }), remedyOutcome(snapshot?.affectionSheet, ALTERATION_REMEDIES.MEAL)]);
 }
 
+type InnRoomChoice = {
+	innId: string; roomId: string; health: number;
+};
+
+/** The health a night in this room gives this player, or what the room is worth when the city does not say. */
+function roomHealthGain(choice: InnRoomChoice, snapshot: CityMobileSnapshot | undefined): number {
+	const room = snapshot?.inns?.find(inn => inn.innId === choice.innId)?.rooms?.find(candidate => candidate.roomId === choice.roomId);
+	return room?.healthGain ?? choice.health;
+}
+
 /** What the room really gives back, the affection of the player counted, or only the sleep they skipped. */
 function roomSubtitle(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string {
-	const {
-		innId, roomId, health
-	} = reaction.data as {
-		innId: string; roomId: string; health: number;
-	};
-	const healthGain = snapshot?.inns?.find(inn => inn.innId === innId)?.rooms?.find(room => room.roomId === roomId)?.healthGain;
 	return joinFacts([
-		snapshot?.catchUpSleepMinutes ? catchUpSleep(snapshot.catchUpSleepMinutes) : i18n.t("app:city.subtitles.roomDetails", { health: healthGain ?? health }),
+		snapshot?.catchUpSleepMinutes
+			? catchUpSleep(snapshot.catchUpSleepMinutes)
+			: i18n.t("app:city.subtitles.roomDetails", { health: roomHealthGain(reaction.data as InnRoomChoice, snapshot) }),
 		remedyOutcome(snapshot?.affectionSheet, ALTERATION_REMEDIES.BED)
 	]);
 }

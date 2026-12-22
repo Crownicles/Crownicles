@@ -128,20 +128,35 @@ function MonsterRewards({ reward }: { reward: MonsterReward }): ReactNode {
 	</View>;
 }
 
+/** The verdict, from the player's side. */
+function resultTitleKey(result: FightEnd): string {
+	if (result.draw) {
+		return "app:arena.draw";
+	}
+	return result.winner.isSelf ? "app:arena.victory" : "app:arena.defeat";
+}
+
+function ResultBanner({ result }: { result: FightEnd }): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	const opponent = result.winner.isSelf ? result.loser : result.winner;
+	const won = !result.draw && result.winner.isSelf;
+	return <View style={styles.result}>
+		<View style={styles.emblem}>{won ? <Trophy size={43} color={colors.gold} /> : <Swords size={43} color={colors.muted} />}</View>
+		<Text style={styles.resultTitle}>{i18n.t(resultTitleKey(result))}</Text>
+		<Text style={styles.resultSubtitle}>{i18n.t("app:battle.finishedAgainst", {
+			opponent: fighterName(opponent), turns: result.turns
+		})}</Text>
+	</View>;
+}
+
 export function FightResult({
 	result, reward, monsterReward, friendly
 }: {
 	result: FightEnd; reward: FightReward | null; monsterReward: MonsterReward | null; friendly: boolean;
 }): ReactNode {
-	const styles = useStyles();
-	const colors = useColors();
-	const opponent = result.winner.isSelf ? result.loser : result.winner;
-	const won = !result.draw && result.winner.isSelf;
-	const Icon = won ? Trophy : Swords;
 	return <>
-		<View style={styles.result}><View style={styles.emblem}><Icon size={43} color={won ? colors.gold : colors.muted} /></View><Text style={styles.resultTitle}>{i18n.t(result.draw ? "app:arena.draw" : won ? "app:arena.victory" : "app:arena.defeat")}</Text><Text style={styles.resultSubtitle}>{i18n.t("app:battle.finishedAgainst", {
-			opponent: fighterName(opponent), turns: result.turns
-		})}</Text></View>
+		<ResultBanner result={result} />
 		{reward ? <FightRewards reward={reward} /> : null}
 		{friendly ? <Note>{i18n.t("app:arena.friendlyNoConsequence")}</Note> : null}
 		{monsterReward ? <MonsterRewards reward={monsterReward} /> : null}
