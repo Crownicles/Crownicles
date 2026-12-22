@@ -24,20 +24,20 @@
   },
   "missions": {
     "expired": {
-      "title_one": "{{pseudo}}uma missão expirou",
-      "title_other": "{{pseudo}}as missões expiraram",
+      "title_one": "{{pseudo}}, uma missão expirou",
+      "title_other": "{{pseudo}}, as missões expiraram",
       "description_one": "{emote:missions.expired}\n{{missionsExpired}}**A seguinte missão expirou:**",
       "description_other": "{emote:missions.expired}\n{{missionsExpired}}**As atribuições seguintes expiraram:**"
     },
     "completed": {
-      "title_one": "{{pseudo}}Uma missão foi concluída.",
-      "title_other": "{{pseudo}}missões foram concluídas.",
+      "title_one": "{{pseudo}}, uma missão foi concluída.",
+      "title_other": "{{pseudo}}, missões foram concluídas.",
       "subcategories": {
-        "campaign_one": "{emote:missions.campaign} **Missão da campanha",
-        "campaign_other": "{emote:missions.campaign} **Missões de campanha",
-        "daily": "{emote:missions.daily} **Missão diária",
-        "sideMission_one": "{emote:missions.sideMission} **Missão secundária",
-        "sideMission_other": "{emote:missions.sideMission} **Missões secundárias"
+        "campaign_one": "{emote:missions.campaign} **Missão da campanha**",
+        "campaign_other": "{emote:missions.campaign} **Missões de campanha**",
+        "daily": "{emote:missions.daily} **Missão diária**",
+        "sideMission_one": "{emote:missions.sideMission} **Missão secundária**",
+        "sideMission_other": "{emote:missions.sideMission} **Missões secundárias**"
       },
       "totalRewards": "{emote:missions.total} Total de prémios",
       "totalDisplay": {
@@ -49,7 +49,7 @@
       },
       "noRewards": "Nenhuma recompensa.",
       "nextCampaignMission": "{emote:missions.campaign} Próxima missão da campanha",
-      "missionDisplay": "{{missionDescription}}{{missionsReward}}-",
+      "missionDisplay": "- {{missionDescription}}{{missionsReward}}",
       "pointsDisplay": "+{{count, number}} {emote:unitValues.score}",
       "gemsDisplay": "+{{count, number}} {emote:unitValues.gem}",
       "moneyDisplay": "+{{count, number}} {emote:unitValues.money}",

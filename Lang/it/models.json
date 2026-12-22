@@ -255,7 +255,7 @@
     "8": "Lanciatori di pietre",
     "9": "Fronde"
   },
-  "classFormat": "{emote:classes.{{id}} $t(models:classes.{{id}})}",
+  "classFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}})",
   "classPluralFormat": "{emote:classes.{{id}}} $t(models:classes_plural.{{id}})",
   "classWithStatsFormat": "{emote:classes.{{id}}} $t(models:classes.{{id}}) :\n{emote:unitValues.energy} {{energy, number}} | {emote:unitValues.attack} {{attack, number}} | {emote:unitValues.defense} {{defense, number}} | {emote:unitValues.speed} {{speed, number}} | {emote:unitValues.breath} {{initialBreath, number}} / {{maxBreath, number}} | {emote:unitValues.health} {{health, number}}",
   "class_descriptions": {
@@ -1096,7 +1096,7 @@
       "success": "è supportato nella sua lotta da **{{petNickname}}** che dà al suo avversario un piccolo artiglio, che carino..."
     },
     "smallRegen": {
-      "success": "impara dalle capacità rigenerative di{{petNickname}}** e recupera energia."
+      "success": "impara dalle capacità rigenerative di **{{petNickname}}** e recupera energia."
     },
     "snowBall": {
       "success": "è aiutato da **{{petNickname}}** che lancia una palla di neve all'avversario."
@@ -1776,15 +1776,15 @@
     "buyTokensFromShop_other": "Acquista {{count}} gettoni {emote:unitValues.token} dal venditore di gettoni",
     "buyUltimateSoups_one": "Acquistare almeno {{count}} zuppa ultime",
     "buyUltimateSoups_other": "Acquistare almeno {{count}} zuppe ultime",
-    "chooseClass": "{emote:classes.0} Scegliere una classe diversa da Recluta",
+    "chooseClass": "Scegliere una classe diversa da {emote:classes.0} Recluta",
     "chooseClassTier": "Avere un livello di classe pari o superiore a {{variantText}}",
     "collectMaterials_one": "Raccogliere {{count}} materiale raro {{variantText}} o più",
     "collectMaterials_other": "Raccogliere {{count}} materiali rari {{variantText}} o più",
     "collectRent": "Incassare l'affitto di un alloggio",
     "commandFightHistory": "Visualizza la cronologia degli incontri",
     "commandMap": "Eseguire il comando {command:map}",
-    "commandMission": "{command:missions}Per ordinare",
-    "commandReport": "{command:report}Per ordinare",
+    "commandMission": "Usare il comando {command:missions}",
+    "commandReport": "Usare il comando {command:report}",
     "cookPotionRarity": "Preparare una pozione di rarità {{variantText}} o o superiore",
     "cookRecipes_one": "Realizza la ricetta \" {{count}}\"",
     "cookRecipes_other": "Realizza le ricette di {{count}}",
@@ -1830,7 +1830,7 @@
     "fromPlaceToPlace": "{{variantText}}",
     "gainRage_one": "Ottenete {{count}} punti rabbia {emote:unitValues.rage} sconfiggendo gli animali selvatici.",
     "gainRage_other": "Guadagna {{count}} punti rabbia {emote:unitValues.rage} sconfiggendo gli animali selvatici",
-    "goToPlace": "{{variantText}}Viaggio a",
+    "goToPlace": "Viaggiare fino a {{variantText}}",
     "guildDailyFromSomeoneElse": "Ricevere una ricompensa di gilda senza averla reclamata",
     "guildDaily_one": "Ricevere {{count}} ricompensa di gilda",
     "guildDaily_other": "Ricevere {{count}} ricompense di gilda",
@@ -1851,7 +1851,7 @@
     "joinGuildHouse": "Far parte di un dominio di gilda",
     "joinMemberOnBoat": "Unirsi a un membro sull'isola",
     "joinPVEIsland": "Raggiungere l'isola misteriosa",
-    "kingsMoneyValue": "{emote:unitValues.money} Ottenere meno di 6.500 in denaro del re",
+    "kingsMoneyValue": "Ottenere meno di 6500 {emote:unitValues.money} nel denaro del re",
     "maxTokensReached_one": "Raggiungere il numero massimo di gettoni {emote:unitValues.token} {{count}} volte",
     "maxTokensReached_other": "Raggiungere il numero massimo di gettoni {emote:unitValues.token} {{count}} volte",
     "meetDifferentPlayers_one": "Incontrare {{count}} giocatore",
@@ -1878,14 +1878,14 @@
     "petEarnHealth": "Ottenere della vita con un animale domestico",
     "plantSeed": "Piantare un seme nel proprio giardino",
     "reachCookingLevel": "Diventare un $t(models:cooking.grades.roaster) e in cucina",
-    "reachGlory": "{{count}} punti gloria {emote:unitValues.glory} o più",
+    "reachGlory": "Avere {{count}} punti gloria {emote:unitValues.glory} o più",
     "reachLevel": "Raggiungere il livello {{count}}",
-    "reachScore": "{{count}} {emote:unitValues.score}Punteggio superiore",
+    "reachScore": "Avere un punteggio superiore a {{count}} {emote:unitValues.score}",
     "recoverAlteration_one": "Recuperarsi da {{count}} alterazione di stato",
     "recoverAlteration_other": "Recuperarsi da {{count}} alterazione di stato",
     "replaceMission": "Sostituire un incarico",
-    "sellItemWithGivenCost_one": "{{count}} {{variantText}} {emote:unitValues.money}Vendere attrezzature per più di",
-    "sellItemWithGivenCost_other": "{{count}} {{variantText}} {emote:unitValues.money}Vendere attrezzature per più di",
+    "sellItemWithGivenCost_one": "Vendere {{count}} equipaggiamento per più di {{variantText}} {emote:unitValues.money}",
+    "sellItemWithGivenCost_other": "Vendere {{count}} equipaggiamenti per più di {{variantText}} {emote:unitValues.money}",
     "sellItems_one": "Vendere {{count}}",
     "sellItems_other": "Vendere articoli di {{count}}",
     "sellOrTradePet": "Vendere un animale domestico a un altro giocatore",
@@ -1921,12 +1921,12 @@
     "cookPotionRarity": "$t(items:rarities.{{variant}})",
     "haveItemRarity": "$t(items:rarities.{{variant}})",
     "fightMinTurns": "{{variant}}",
-    "fromPlaceToPlace_order": "{{place1}}{{place2}} {{time}} Realizzare - in meno di ore",
-    "fromPlaceToPlace_noOrder": "{{place1}}{{place2}} {{time}} - (o viceversa) in meno di ore",
+    "fromPlaceToPlace_order": "Fare {{place1}}-{{place2}} in meno di {{time}} ore",
+    "fromPlaceToPlace_noOrder": "Fare {{place1}}-{{place2}} (o viceversa) in meno di {{time}} ore",
     "fromPlaceToPlace_secondPart": "Raggiungere {{place}} prima di {{time}}",
-    "goToPlace": "{emote:mapTypes.{{mapType}} $t(models:map_locations.{{variant}}.name)}",
-    "fightAttacks": "{emote:fightActions.{{variant}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})}",
-    "finishWithAttack": "{emote:fightActions.{{variant}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})}"
+    "goToPlace": "{emote:mapTypes.{{mapType}}} $t(models:map_locations.{{variant}}.name)",
+    "fightAttacks": "{emote:fightActions.{{variant}}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})",
+    "finishWithAttack": "{emote:fightActions.{{variant}}} $t(models:fight_actions.{{variant}}.name, {\"count\": {{count}}})"
   },
   "materialRarityNames": {
     "1": "comune",
@@ -2771,8 +2771,8 @@
     "female": "Femmina"
   },
   "talisman": {
-    "anchor": "{emote:expedition.talisman} **Talismano dell'Incoronazione",
-    "clone": "{emote:expedition.cloneTalisman} **Talismano di clonazione",
+    "anchor": "{emote:expedition.talisman} **Talismano di Ancoraggio**",
+    "clone": "{emote:expedition.cloneTalisman} **Talismano di clonazione**",
     "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Cuore di silvestro**",
     "veil": "{emote:expedition.veilTalisman} **Talismano del Velo**"
   },
@@ -2791,12 +2791,12 @@
     "koDesc": "{emote:effects.dead} Usa {command:respawn} per ripartire subito con il **{{percent, number}}%** dei tuoi punti vita.\nCon il riposo recuperi vita a poco a poco. Avrai di nuovo tutta la vita {{time}}.",
     "koDmTitle": "Il tuo viaggio si è interrotto",
     "koDmDesc": "{emote:effects.dead} Sei al tappeto. Puoi rimetterti subito in cammino con il **{{percent, number}}%** dei tuoi punti vita usando {command:respawn}.\n\nSe resti a terra, riprenderai le forze a poco a poco. Avrai di nuovo tutti i punti vita {{time}}.",
-    "leavePVEIslandTitle": "{{pseudo}}svenimento",
+    "leavePVEIslandTitle": "{{pseudo}}, svenimento",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Sentite che le vostre forze si stanno esaurendo, siete allo stremo delle forze. Si sviene sul pavimento...\n\n{emote:unitValues.lostMoney} Denaro perso: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Punti gilda persi: **{{guildPointsLost, number}}**",
     "leavePVEIslandDescEnd": "\n\nUna barca vi preleverà e vi riporterà su una costa della terraferma.",
     "levelUp": {
-      "title": "{{pseudo}}Stai salendo di livello!",
+      "title": "{{pseudo}}, stai salendo di livello!",
       "description": "{emote:unitValues.xp} Ora sei al livello **{{level, number}}**!\n\n",
       "rewards": {
         "healthRestored": "{emote:unitValues.health} | La vostra vita è stata ripristinata.",
@@ -2811,7 +2811,7 @@
     }
   },
   "petReceived": {
-    "genericGiveTitle": "{{pseudo}}ottenere un animale domestico",
+    "genericGiveTitle": "{{pseudo}}, ottenere un animale domestico",
     "genericGiveNoSlot": "Si ottiene un nuovo animale domestico: **{{pet}}**. Tuttavia, non avete spazio per lui.",
     "genericGiveGuild": "Si ottiene un nuovo animale domestico: **{{pet}}**. Mettilo nella capanna della gilda.",
     "genericGivePlayer": "Si ottiene un nuovo animale domestico: **{{pet}}**. Si decide di portarlo con sé."
