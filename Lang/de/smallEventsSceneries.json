@@ -1839,5 +1839,153 @@
         "führen Sie zwischen **{{startMap}}** und **{{endMap}}** umgestürzte Bäume zu einem rauchenden Loch. Ganz unten, zwischen den verglasten Steinen, finden Sie:"
       ]
     }
+  },
+  "arenaVeteran": {
+    "levelTooLow_zero": {
+      "forest": [
+        "Brann bindet ein Band an einen Ast und bittet Sie, es im Sprung zu fangen. Sie erwischen den Ast, und er setzt Sie in einem Gebüsch ab. Auf Stufe {{playerLevel}} ist der Schwung da, aber der Rest muss noch kommen: Er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+      ],
+      "mountain": [
+        "Brann schickt Sie los, einen Felsen ganz oben am Hang zu berühren und zurückzukommen. Bis Sie wieder da sind, hat er ein Nickerchen gemacht. Auf Stufe {{playerLevel}} geht Ihnen noch die Puste aus: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+      ],
+      "desert": [
+        "Brann lässt Sie Ihre Deckung im weichen Sand halten. Sie rühren sich nicht, aber Sie sinken ein, und er muss Sie an den Armen herausziehen. Auf Stufe {{playerLevel}} fehlt Ihnen noch der feste Stand, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+      ],
+      "swamp": [
+        "Brann lässt Sie einen Tümpel überqueren, von Stein zu Stein. Der dritte ist kein Stein: Es ist eine Schildkröte, und sie taucht ab. Auf Stufe {{playerLevel}} fehlt Ihnen noch der Blick dafür. Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+      ],
+      "ruins": [
+        "Brann zeichnet eine Zielscheibe auf eine alte Mauer und bittet Sie, sie mit einem Kiesel zu treffen. Sie treffen die Mauer daneben, dann die gegenüber. Auf Stufe {{playerLevel}} zielen Sie mit viel Fantasie, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+      ],
+      "plains": [
+        "Brann bittet Sie, ein Schaf zu fangen. Nach einer Weile verfolgt das Schaf Sie. Auf Stufe {{playerLevel}} laufen Sie schnell, aber in die falsche Richtung: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+      ],
+      "coast": [
+        "Brann bittet Sie, freihändig in einem Boot zu stehen. Er rührt nichts an, eine kleine Welle genügt, und er fischt Sie am Kragen heraus. Auf Stufe {{playerLevel}} stehen Sie auf festem Boden besser. Er erwartet Sie auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+      ],
+      "settlement": [
+        "Brann bittet Sie, durch eine Gruppe spielender Kinder zu gehen, ohne sich berühren zu lassen. Sie kommen mit zwei Handabdrücken auf dem Rücken heraus. Auf Stufe {{playerLevel}} sind Sie noch ein leichtes Ziel: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu trösten, sieht dann aber, dass Sie schon genug haben."
+      ]
+    },
+    "levelTooLow_one": {
+      "forest": [
+        "Brann bindet ein Band an einen Ast und bittet Sie, es im Sprung zu fangen. Sie erwischen den Ast, und er setzt Sie in einem Gebüsch ab. Auf Stufe {{playerLevel}} ist der Schwung da, aber der Rest muss noch kommen: Er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "mountain": [
+        "Brann schickt Sie los, einen Felsen ganz oben am Hang zu berühren und zurückzukommen. Bis Sie wieder da sind, hat er ein Nickerchen gemacht. Auf Stufe {{playerLevel}} geht Ihnen noch die Puste aus: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "desert": [
+        "Brann lässt Sie Ihre Deckung im weichen Sand halten. Sie rühren sich nicht, aber Sie sinken ein, und er muss Sie an den Armen herausziehen. Auf Stufe {{playerLevel}} fehlt Ihnen noch der feste Stand, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "swamp": [
+        "Brann lässt Sie einen Tümpel überqueren, von Stein zu Stein. Der dritte ist kein Stein: Es ist eine Schildkröte, und sie taucht ab. Auf Stufe {{playerLevel}} fehlt Ihnen noch der Blick dafür. Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "ruins": [
+        "Brann zeichnet eine Zielscheibe auf eine alte Mauer und bittet Sie, sie mit einem Kiesel zu treffen. Sie treffen die Mauer daneben, dann die gegenüber. Auf Stufe {{playerLevel}} zielen Sie mit viel Fantasie, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "plains": [
+        "Brann bittet Sie, ein Schaf zu fangen. Nach einer Weile verfolgt das Schaf Sie. Auf Stufe {{playerLevel}} laufen Sie schnell, aber in die falsche Richtung: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "coast": [
+        "Brann bittet Sie, freihändig in einem Boot zu stehen. Er rührt nichts an, eine kleine Welle genügt, und er fischt Sie am Kragen heraus. Auf Stufe {{playerLevel}} stehen Sie auf festem Boden besser. Er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "settlement": [
+        "Brann bittet Sie, durch eine Gruppe spielender Kinder zu gehen, ohne sich berühren zu lassen. Sie kommen mit zwei Handabdrücken auf dem Rücken heraus. Auf Stufe {{playerLevel}} sind Sie noch ein leichtes Ziel: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ]
+    },
+    "levelTooLow_other": {
+      "forest": [
+        "Brann bindet ein Band an einen Ast und bittet Sie, es im Sprung zu fangen. Sie erwischen den Ast, und er setzt Sie in einem Gebüsch ab. Auf Stufe {{playerLevel}} ist der Schwung da, aber der Rest muss noch kommen: Er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "mountain": [
+        "Brann schickt Sie los, einen Felsen ganz oben am Hang zu berühren und zurückzukommen. Bis Sie wieder da sind, hat er ein Nickerchen gemacht. Auf Stufe {{playerLevel}} geht Ihnen noch die Puste aus: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "desert": [
+        "Brann lässt Sie Ihre Deckung im weichen Sand halten. Sie rühren sich nicht, aber Sie sinken ein, und er muss Sie an den Armen herausziehen. Auf Stufe {{playerLevel}} fehlt Ihnen noch der feste Stand, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "swamp": [
+        "Brann lässt Sie einen Tümpel überqueren, von Stein zu Stein. Der dritte ist kein Stein: Es ist eine Schildkröte, und sie taucht ab. Auf Stufe {{playerLevel}} fehlt Ihnen noch der Blick dafür. Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "ruins": [
+        "Brann zeichnet eine Zielscheibe auf eine alte Mauer und bittet Sie, sie mit einem Kiesel zu treffen. Sie treffen die Mauer daneben, dann die gegenüber. Auf Stufe {{playerLevel}} zielen Sie mit viel Fantasie, und er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "plains": [
+        "Brann bittet Sie, ein Schaf zu fangen. Nach einer Weile verfolgt das Schaf Sie. Auf Stufe {{playerLevel}} laufen Sie schnell, aber in die falsche Richtung: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "coast": [
+        "Brann bittet Sie, freihändig in einem Boot zu stehen. Er rührt nichts an, eine kleine Welle genügt, und er fischt Sie am Kragen heraus. Auf Stufe {{playerLevel}} stehen Sie auf festem Boden besser. Er erwartet Sie auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ],
+      "settlement": [
+        "Brann bittet Sie, durch eine Gruppe spielender Kinder zu gehen, ohne sich berühren zu lassen. Sie kommen mit zwei Handabdrücken auf dem Rücken heraus. Auf Stufe {{playerLevel}} sind Sie noch ein leichtes Ziel: Er gibt Ihnen eine Aufgabe auf **Stufe {{requiredLevel}}**. Zum Trost drückt er Ihnen **{{count}}** {emote:unitValues.token} in die Hand."
+      ]
+    },
+    "reminder": {
+      "forest": [
+        "Brann zählt leise die Bäume, den Finger ausgestreckt: Einer von ihnen soll sich seit vorhin bewegt haben. Sie zählen mit ihm nach, und es fehlt keiner. Beruhigt nutzt er die Gelegenheit, um mit Ihnen über Ihre Aufgabe zu sprechen.",
+        "Ein Eichhörnchen läuft mit Branns Garnspule davon. Bis Sie beide sie zurückhaben, ist sie um drei Bäume gewandert. Brann wickelt sie wieder auf und spricht mit Ihnen über das, was Sie noch zu tun haben."
+      ],
+      "mountain": [
+        "Brann ruft seinen Namen in die Berge, und das Echo antwortet ihm. Er dreht sich trotzdem um, um sicherzugehen, dass ihn niemand ruft. Als er Sie entdeckt, fragt er nach Neuigkeiten.",
+        "Brann hat es sich ganz oben auf einem Felsen bequem gemacht, von dem aus er beide Seiten des Pfades überwacht. Er hat Sie schon von Weitem kommen sehen und hatte genug Zeit, seine Fragen zu Ihrer Aufgabe vorzubereiten."
+      ],
+      "desert": [
+        "Brann verwischt seine Fußspuren im Sand mit einem Besen, damit ihm niemand folgen kann. Trotzdem kommen Sie geradewegs auf ihn zu, geführt von den Spuren des Besens. Ein wenig gekränkt wechselt er das Thema und spricht über Ihre Aufgabe.",
+        "Brann hat ein Tuch zwischen zwei Pfosten gespannt und macht Ihnen darunter Platz. Er schüttelt seine Tasche aus, seinen Hut, dann seine Feldflasche, und jedes Mal fällt Sand heraus. Sie nutzen die Rast für eine Bestandsaufnahme."
+      ],
+      "swamp": [
+        "Die Frösche verstummen plötzlich, und Brann erstarrt: Jemand kommt näher. Es sind nur Sie. Er wirft ihnen ein Stück Brot zu, als Dank für die Wache, und will dann wissen, wie es um Ihre Aufgabe steht.",
+        "Brann versucht, mit einem Stock seinen Stiefel aus einem Tümpel zu fischen. Sie ziehen mit, und er kommt hoch, mit einem Frosch darin. Brann setzt den einen zurück ins Wasser, zieht den anderen an und erinnert Sie daran, was er von Ihnen erwartet."
+      ],
+      "ruins": [
+        "Brann sitzt in einer Ecke zwischen zwei alten Mauern: Hier kann sich niemand von hinten nähern. Ein Stein fällt ihm auf die Schulter. Er blickt nach oben, seufzt und spricht lieber im Gehen über Ihre Aufgabe.",
+        "Brann hat den Namen eines vergessenen Champions gefunden, eingemeißelt in einen alten Stein. Er bläst den Staub fort, damit man ihn lesen kann, und schweigt einen Moment. Dann steht er auf und spricht mit Ihnen über die Arbeit, die auf Sie wartet."
+      ],
+      "plains": [
+        "Die Ebene ist weit und offen, man sieht jeden schon von Weitem kommen, und das versetzt Brann in gute Laune. Er winkt Ihnen zu, bis Sie bei ihm sind, und dann sprechen Sie Seite an Seite über Ihre Aufgabe.",
+        "Brann entschuldigt sich bei einer Vogelscheuche, die er für Sorren gehalten hatte. Der Hut hat gelitten. Er rückt ihn zurecht, tritt zurück, um die Wirkung zu prüfen, und will dann von Ihnen wissen, was Sie noch zu tun haben."
+      ],
+      "coast": [
+        "Brann angelt mit dem Rücken zum Wasser, um den Weg im Auge zu behalten. Sie weisen ihn darauf hin, dass sich seine Schnur bewegt, aber zu spät: Sie ist fort, und die Angel mit ihr. Sie sehen ihr nach und sprechen dabei über Ihre Aufgabe.",
+        "Brann hat eine Spule Garn ausgespült und wickelt es zum Trocknen um Ihre Arme. Nun sitzen Sie eine Weile am Wasser fest, und er nutzt die Gelegenheit, um Sie daran zu erinnern, was er von Ihnen erwartet."
+      ],
+      "settlement": [
+        "Die Kinder aus der Gegend spielen, Brann unbemerkt zu folgen, und Brann spielt, sie nicht zu hören. Er zwinkert Ihnen zu, senkt die Stimme, um das Spiel nicht zu verderben, und spricht mit Ihnen über Ihre Aufgabe.",
+        "Ein Fensterladen knallt, und Brann findet sich hinter einem Fass wieder. Eine Einwohnerin hilft ihm heraus, mit der Miene von jemandem, der das gewohnt ist. Er klopft seinen Umhang ab und tut, als wäre nichts gewesen: Wie steht es um Ihre Aufgabe?"
+      ]
+    },
+    "advice": {
+      "forest": [
+        "Brann bringt Ihnen bei, die Pflanzen am Fuß der Bäume zu erkennen: diese hier für Heiltee, jene dort für Heilsalbe. Bei der dritten zögert er lange, dann wirft er sie über die Schulter.",
+        "Brann hat eine Hängematte zwischen zwei Bäumen aufgehängt, aber ein Eichhörnchen war schneller. Er bietet ihm eine Nuss an, dann zwei. Als Sie gehen, sitzt er am Fuß des Baumes, geschlagen und bester Laune."
+      ],
+      "mountain": [
+        "Brann genießt die Aussicht, er sitzt am Abgrund und kehrt dem Pfad den Rücken. Ein Stein poltert den Hang hinunter, und er dreht sich nicht einmal um. Er zeigt Ihnen einen winzigen Punkt tief unten: Das soll Sorren sein, der heraufkommt, um seine Revanche zu fordern.",
+        "Brann überlässt Ihnen den bequemsten Stein, im Windschatten. Seiner Meinung nach erholt man sich von einer Verletzung besser in einem guten Bett als auf einem Berg, und er empfiehlt Ihnen den Abstieg."
+      ],
+      "desert": [
+        "Brann hat eine Arena aus Sand gebaut, mit Rängen und zwei Kämpfern aus Zweigen. Der mit dem kleinen Stück Stoff gewinnt jedes Mal. Sie dürfen Sorren spielen.",
+        "Brann reicht Ihnen seine Feldflasche, noch bevor er Sie begrüßt. Der Schleier verbirgt Ihre Schwächen vor den anderen, aber er heilt sie nicht: Er rät Ihnen, anzuhalten, sobald Sie sich unwohl fühlen, und nie ohne Wasser aufzubrechen."
+      ],
+      "swamp": [
+        "Brann spielt am Rand eines Tümpels Flöte, und die Frösche begleiten ihn. Es klingt von Anfang bis Ende schief, aber das stört niemanden. Am Schluss verbeugt er sich vor seinem Publikum, das untertaucht.",
+        "Brann füllt einen Topf mit Schlamm, der ihm zufolge hervorragend gegen Wunden hilft. Um Sie zu überzeugen, streicht er sich etwas auf die Nase, und er niest lange. Alles in allem empfiehlt er Ihnen doch lieber Heilsalbe."
+      ],
+      "ruins": [
+        "Brann setzt die Steine einer eingestürzten Mauer einen nach dem anderen wieder auf. Er findet, dass alte, beschädigte Dinge es verdienen, repariert zu werden, und er sieht Sie dabei an. Sie glauben lieber, dass er die Mauer meint.",
+        "Brann führt Reisende durch ein paar alte Mauern und erfindet dabei alles. So erfahren Sie, dass Sorren hier einen Kampf gegen ein Huhn verloren haben soll. Sie berichtigen ihn nicht."
+      ],
+      "plains": [
+        "Brann liegt mit ausgebreiteten Armen im Gras, wo ihn jeder überraschen könnte. Eine Kuh schnaubt ihm ins Ohr. Er schiebt sie mit einer Hand fort, ohne die Augen zu öffnen, und dankt ihr für den Besuch.",
+        "Brann bringt einer Vogelscheuche bei, ihre Deckung zu halten. Er findet sie begabter als Sorren und vor allem weniger geschwätzig. Bevor er Sie weiterziehen lässt, erinnert er Sie daran, dass der Schleier nichts verbirgt, wenn Sie selbst den Kampf beginnen."
+      ],
+      "coast": [
+        "Brann treibt auf dem Rücken, die Ohren unter Wasser, und hört nichts von dem, was um ihn herum geschieht. Sie winken, er winkt zurück und treibt gemütlich weiter. Jemand sollte ihm von dem Boot erzählen, das da kommt.",
+        "Brann hat einen winzigen Fisch gefangen und lädt Sie ein, ihn zu teilen. Er schneidet ihn entzwei, zögert und reicht Ihnen mit großem Ernst das größere Stück. Sie ziehen mit leerem Magen weiter, aber mit einem Lächeln auf den Lippen."
+      ],
+      "settlement": [
+        "Brann erzählt den Kindern aus der Gegend von seinen Kämpfen. In seiner Geschichte ist Sorren groß wie ein Haus und speit Feuer. Sie sind es, der ihn besiegt, und keines der Kinder erkennt Sie.",
+        "Brann kommt vom Arzt zurück, in bester Verfassung und ohne eine Münze. Er empfiehlt Ihnen die Adresse für schwere Fälle und ein gutes Bett für alle anderen."
+      ]
+    }
   }
 }

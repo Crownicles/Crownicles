@@ -188,6 +188,7 @@ Add a new entry at the end of the JSON (before the closing `}`):
 ```
 
 - Sceneries: `forest`, `mountain`, `desert`, `swamp`, `ruins`, `plains`, `coast` (sea, lake and river alike) and `settlement` (near the houses of a city or a village)
+- A text with variants (`stories_m`, `rewards_one`...) keeps its suffix before the scenery: `stories_m.forest`
 - Core fills `packet.sceneries` for every small event, packet or collector: there is nothing to add in the packet
 - The scenery texts are added to the common ones in the draw, and a place can have several sceneries (La Dune is `desert` and `coast`)
 

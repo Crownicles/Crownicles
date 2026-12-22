@@ -1839,5 +1839,153 @@
         "between **{{startMap}}** and **{{endMap}}**, fallen trees lead you to a smoking hole. At the bottom, among the glassy stones, you find:"
       ]
     }
+  },
+  "arenaVeteran": {
+    "levelTooLow_zero": {
+      "forest": [
+        "Brann ties a ribbon to a branch and asks you to jump up and catch it. You catch the branch, and it drops you into a bush. At level {{playerLevel}}, the spirit is there, but the rest has yet to come: he will be waiting for you at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "mountain": [
+        "Brann sends you to touch a rock, at the very top of the slope, and come back. By the time you return, he has had time for a nap. At level {{playerLevel}}, you are still short of breath: he will give you a task at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "desert": [
+        "Brann has you hold your guard in soft sand. You do not move, but you sink, and he has to pull you out by the arms. At level {{playerLevel}}, your footing needs work, and he will be waiting for you at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "swamp": [
+        "Brann has you cross a pond by jumping from stone to stone. The third is not a stone: it is a turtle, and it dives. At level {{playerLevel}}, you still lack a sharp eye. He will give you a task at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "ruins": [
+        "Brann draws a target on an old wall and asks you to hit it with a pebble. You hit the wall next to it, then the one opposite. At level {{playerLevel}}, you aim with a lot of imagination, and he will be waiting for you at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "plains": [
+        "Brann asks you to catch a sheep. After a while, it is the sheep that is chasing you. At level {{playerLevel}}, you run fast, but in the wrong direction: he will give you a task at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "coast": [
+        "Brann asks you to stand up in a boat without holding on. He does not touch anything, a small wave is enough, and he fishes you out by the collar. At level {{playerLevel}}, you do better on dry land. He will be waiting for you at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ],
+      "settlement": [
+        "Brann asks you to walk through a group of children at play without being touched. You come out with two handprints on your back. At level {{playerLevel}}, you are still an easy target: he will give you a task at **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to console you, then sees that you already have enough."
+      ]
+    },
+    "levelTooLow_one": {
+      "forest": [
+        "Brann ties a ribbon to a branch and asks you to jump up and catch it. You catch the branch, and it drops you into a bush. At level {{playerLevel}}, the spirit is there, but the rest has yet to come: he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "mountain": [
+        "Brann sends you to touch a rock, at the very top of the slope, and come back. By the time you return, he has had time for a nap. At level {{playerLevel}}, you are still short of breath: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "desert": [
+        "Brann has you hold your guard in soft sand. You do not move, but you sink, and he has to pull you out by the arms. At level {{playerLevel}}, your footing needs work, and he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "swamp": [
+        "Brann has you cross a pond by jumping from stone to stone. The third is not a stone: it is a turtle, and it dives. At level {{playerLevel}}, you still lack a sharp eye. He will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "ruins": [
+        "Brann draws a target on an old wall and asks you to hit it with a pebble. You hit the wall next to it, then the one opposite. At level {{playerLevel}}, you aim with a lot of imagination, and he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "plains": [
+        "Brann asks you to catch a sheep. After a while, it is the sheep that is chasing you. At level {{playerLevel}}, you run fast, but in the wrong direction: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "coast": [
+        "Brann asks you to stand up in a boat without holding on. He does not touch anything, a small wave is enough, and he fishes you out by the collar. At level {{playerLevel}}, you do better on dry land. He will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "settlement": [
+        "Brann asks you to walk through a group of children at play without being touched. You come out with two handprints on your back. At level {{playerLevel}}, you are still an easy target: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ]
+    },
+    "levelTooLow_other": {
+      "forest": [
+        "Brann ties a ribbon to a branch and asks you to jump up and catch it. You catch the branch, and it drops you into a bush. At level {{playerLevel}}, the spirit is there, but the rest has yet to come: he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "mountain": [
+        "Brann sends you to touch a rock, at the very top of the slope, and come back. By the time you return, he has had time for a nap. At level {{playerLevel}}, you are still short of breath: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "desert": [
+        "Brann has you hold your guard in soft sand. You do not move, but you sink, and he has to pull you out by the arms. At level {{playerLevel}}, your footing needs work, and he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "swamp": [
+        "Brann has you cross a pond by jumping from stone to stone. The third is not a stone: it is a turtle, and it dives. At level {{playerLevel}}, you still lack a sharp eye. He will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "ruins": [
+        "Brann draws a target on an old wall and asks you to hit it with a pebble. You hit the wall next to it, then the one opposite. At level {{playerLevel}}, you aim with a lot of imagination, and he will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "plains": [
+        "Brann asks you to catch a sheep. After a while, it is the sheep that is chasing you. At level {{playerLevel}}, you run fast, but in the wrong direction: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "coast": [
+        "Brann asks you to stand up in a boat without holding on. He does not touch anything, a small wave is enough, and he fishes you out by the collar. At level {{playerLevel}}, you do better on dry land. He will be waiting for you at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ],
+      "settlement": [
+        "Brann asks you to walk through a group of children at play without being touched. You come out with two handprints on your back. At level {{playerLevel}}, you are still an easy target: he will give you a task at **level {{requiredLevel}}**. To console you, he slips **{{count}}** {emote:unitValues.token} into your hand."
+      ]
+    },
+    "reminder": {
+      "forest": [
+        "Brann is counting the trees under his breath, finger outstretched: one of them has apparently moved since earlier. You count them again with him, and none is missing. Reassured, he takes the opportunity to go over your task.",
+        "A squirrel runs off with Brann's spool of thread. By the time the two of you get it back, it has been around three trees. Brann winds it up again while talking to you about what you still have to do."
+      ],
+      "mountain": [
+        "Brann shouts his name into the mountains, and the echo answers. He turns around all the same, to make sure that nobody is calling him. When he spots you, he comes over for news.",
+        "Brann has settled at the very top of a rock, from where he watches both sides of the path. He saw you coming from far away and has had plenty of time to prepare his questions about your task."
+      ],
+      "desert": [
+        "Brann sweeps away his footprints in the sand with a broom, so that nobody can follow him. Yet you walk straight up to him, guided by the marks of the broom. A little put out, he changes the subject and talks to you about your task.",
+        "Brann has stretched a canvas between two poles and makes room for you underneath. He shakes out his bag, his hat, then his flask, and each time sand falls out. You make the most of this halt to go over things."
+      ],
+      "swamp": [
+        "The frogs suddenly fall silent, and Brann freezes: someone is coming. It is only you. He throws them a bit of bread to thank them for keeping watch, then wants to know how your task is going.",
+        "Brann is trying to fish his boot out of a pond with a stick. You pull with him, and up it comes, with a frog inside. He puts one back in the water, the other back on his foot, and reminds you what he expects of you."
+      ],
+      "ruins": [
+        "Brann is sitting in a corner between two old walls: here, nobody can come up behind him. A stone falls on his shoulder. He looks up, sighs, and would rather talk about your task while walking.",
+        "Brann has found the name of a forgotten champion, carved into an old stone. He blows the dust away so that it can be read, and stays silent for a moment. Then he gets up and talks to you about the work ahead of you."
+      ],
+      "plains": [
+        "The plain is wide open, you can see everyone coming from far away, and it puts Brann in a good mood. He waves at you until you reach him, then you talk about your task side by side.",
+        "Brann is apologizing to a scarecrow, which he had taken for Sorren. The hat has suffered. He straightens it, steps back to judge the effect, then turns to you to find out what you still have to do."
+      ],
+      "coast": [
+        "Brann fishes with his back to the water, to keep an eye on the path. You point out that his line is moving, but too late: it is gone, and the rod with it. You watch it drift away while talking about your task.",
+        "Brann has rinsed a spool of thread and winds it around your arms to dry it. You are now stuck at the water's edge for a while, and he takes the opportunity to remind you what he expects of you."
+      ],
+      "settlement": [
+        "The local children are playing at following Brann without being seen, and Brann is playing at not hearing them. He winks at you, lowers his voice so as not to spoil the game, and talks to you about your task.",
+        "A shutter slams, and Brann finds himself behind a barrel. A local woman helps him out, with the air of someone who is used to it. He dusts off his cape and acts as if nothing had happened: how is your task going?"
+      ]
+    },
+    "advice": {
+      "forest": [
+        "Brann teaches you to recognize the plants at the foot of the trees: this one for medicinal tea, that one for healing balm. He hesitates for a long time over the third, then tosses it over his shoulder.",
+        "Brann has hung a hammock between two trees, but a squirrel settled in before him. He offers it a nut, then two. You leave him sitting at the foot of the tree, beaten and in a very good mood."
+      ],
+      "mountain": [
+        "Brann is admiring the view, sitting at the edge of the drop, his back to the path. A stone tumbles down the slope, and he does not even turn around. He shows you a tiny dot, far below: it is supposedly Sorren, climbing up to demand his rematch.",
+        "Brann lets you have the most comfortable stone, out of the wind. According to him, one recovers better from a wound in a good bed than at the top of a mountain, and he recommends the way down."
+      ],
+      "desert": [
+        "Brann has built an arena out of sand, with its stands and two fighters made of twigs. The one wearing a little scrap of cloth wins every time. He lets you play Sorren.",
+        "Brann hands you his flask before he even greets you. The veil hides your weaknesses from others, but it does not cure them: he advises you to stop as soon as you feel unwell, and never to set out without water."
+      ],
+      "swamp": [
+        "Brann is playing the flute at the edge of a pond, and the frogs accompany him. It is out of tune from start to finish, but nobody seems to mind. At the end of the piece, he bows to his audience, which dives.",
+        "Brann is filling a pot with mud, which he says is excellent for wounds. To convince you, he puts some on his nose, and he sneezes for a long time. All things considered, he recommends healing balm instead."
+      ],
+      "ruins": [
+        "Brann is putting the stones of a collapsed wall back one by one. He thinks that old, damaged things deserve to be repaired, and he looks at you as he says it. You prefer to believe that he means the wall.",
+        "Brann is showing some travelers around a few old walls and making everything up as he goes. You learn that Sorren supposedly lost a fight there against a hen. You do not correct him."
+      ],
+      "plains": [
+        "Brann is lying in the grass, arms outstretched, where anyone could take him by surprise. A cow breathes into his ear. He pushes it away with one hand, without opening his eyes, and thanks it for its visit.",
+        "Brann is teaching a scarecrow to hold its guard. He finds it more gifted than Sorren, and above all less talkative. Before letting you go, he reminds you that the veil hides nothing when you are the one starting the fight."
+      ],
+      "coast": [
+        "Brann is floating on his back, his ears under water, hearing nothing of what goes on around him. You wave, he waves back and drifts along peacefully. Someone should tell him about the boat that is coming.",
+        "Brann has caught a tiny fish and invites you to share it. He cuts it in two, hesitates, and very seriously gives you the bigger half. You leave with an empty stomach, but a smile on your face."
+      ],
+      "settlement": [
+        "Brann is telling the local children about his fights. In his story, Sorren is as tall as a house and breathes fire. You are the one who defeats him, and not one of the children recognizes you.",
+        "Brann is back from the doctor's, in great shape and without a coin left. He recommends the address for serious cases, and a good bed for all the others."
+      ]
+    }
   }
 }
