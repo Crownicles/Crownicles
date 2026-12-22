@@ -14,6 +14,7 @@ import { Players } from "../../../src/core/database/game/models/Player";
 import { BlessingAnnouncementPacket } from "../../../../Lib/src/packets/announcements/BlessingAnnouncementPacket";
 import { DailyMissions } from "../../../src/core/database/game/models/DailyMission";
 import { Op } from "sequelize";
+import { SkyConstants } from "../../../../Lib/src/constants/SkyConstants";
 
 // Mock dependencies
 vi.mock("../../../src/core/database/game/models/GlobalBlessing", () => ({
@@ -383,6 +384,9 @@ describe("BlessingManager", () => {
 
 	describe("feeding from the sky", () => {
 		const oneDayAgo = (): Date => new Date(Date.now() - 24 * 60 * 60 * 1000);
+		const grazer = {
+			name: "Velorine", distanceLunar: 1, diameterMeters: 5, hazardous: false, closeApproach: 0
+		};
 
 		it("only feeds a closed pool, on a day without any blessing yet", () => {
 			expect(createManager(null).canSkyFeedPool()).toBe(false);
@@ -402,8 +406,9 @@ describe("BlessingManager", () => {
 			});
 			const manager = createManager(mockBlessing);
 
-			expect(await manager.contributeFromSky(0.2)).toBe(false);
-			expect(mockBlessing.poolAmount).toBe(1100);
+			// A grazer at the distance of the Moon brings the smallest share
+			expect(await manager.contributeFromSky(grazer)).toBe(false);
+			expect(mockBlessing.poolAmount).toBe(100 + 5000 * SkyConstants.GRAZER.POOL_SHARE.MIN);
 			expect(mockBlessing.save).toHaveBeenCalledOnce();
 			expect(manager.getTopContributor()).toBeNull();
 		});
@@ -413,14 +418,14 @@ describe("BlessingManager", () => {
 				poolAmount: 4900, poolThreshold: 5000, poolStartedAt: oneDayAgo()
 			});
 
-			expect(await createManager(mockBlessing).contributeFromSky(0.2)).toBe(true);
+			expect(await createManager(mockBlessing).contributeFromSky(grazer)).toBe(true);
 			expect(mockBlessing.activeBlessingType).not.toBe(BlessingType.NONE);
 			expect(mockBlessing.lastTriggeredByKeycloakId).toBe(BlessingConstants.SKY_TRIGGER);
 			expect(mockBlessing.poolAmount).toBe(0);
 		});
 
 		it("does nothing without a pool", async () => {
-			expect(await createManager(null).contributeFromSky(0.2)).toBe(false);
+			expect(await createManager(null).contributeFromSky(grazer)).toBe(false);
 		});
 	});
 

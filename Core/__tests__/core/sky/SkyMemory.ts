@@ -55,8 +55,16 @@ export function mockSkyMemory(): SkyMemory {
 			return event;
 		}
 	};
-	const byStart = (a: SkyEvent, b: SkyEvent): number => a.startDate.getTime() - b.startDate.getTime() || a.id - b.id;
+	mockEventQueries(memory);
+	mockEventWrites(memory);
+	mockObservations(memory);
+	mockSpecialItems(memory);
+	return memory;
+}
 
+const byStart = (a: SkyEvent, b: SkyEvent): number => a.startDate.getTime() - b.startDate.getTime() || a.id - b.id;
+
+function mockEventQueries(memory: SkyMemory): void {
 	vi.spyOn(SkyEvents, "getActive").mockImplementation((types, now) => Promise.resolve(memory.events
 		.filter(event => types.includes(event.type) && event.startDate <= now && event.endDate > now)
 		.sort(byStart)));
@@ -74,6 +82,9 @@ export function mockSkyMemory(): SkyMemory {
 		.filter(event => event.type === type)
 		.sort(byStart)
 		.at(-1)?.startDate ?? null));
+}
+
+function mockEventWrites(memory: SkyMemory): void {
 	vi.spyOn(SkyEvents, "planIfAbsent").mockImplementation(event => {
 		if (memory.events.some(other => other.type === event.type && other.externalId === event.externalId)) {
 			return Promise.resolve(false);
@@ -91,7 +102,9 @@ export function mockSkyMemory(): SkyMemory {
 		Object.assign(event, { contributedAt: now });
 		return Promise.resolve(true);
 	});
+}
 
+function mockObservations(memory: SkyMemory): void {
 	vi.spyOn(PlayerSkyObservations, "hasObserved").mockImplementation((playerId, skyEventId) =>
 		Promise.resolve(memory.observations.some(observation => observation.playerId === playerId && observation.skyEventId === skyEventId)));
 	vi.spyOn(PlayerSkyObservations, "record").mockImplementation((playerId, event) => {
@@ -102,7 +115,9 @@ export function mockSkyMemory(): SkyMemory {
 	});
 	vi.spyOn(PlayerSkyObservations, "getOfPlayer").mockImplementation(playerId =>
 		Promise.resolve(memory.observations.filter(observation => observation.playerId === playerId) as never));
+}
 
+function mockSpecialItems(memory: SkyMemory): void {
 	vi.spyOn(PlayerSpecialItems, "has").mockImplementation((playerId, itemId) => Promise.resolve(memory.items.has(`${playerId}:${itemId}`)));
 	vi.spyOn(PlayerSpecialItems, "give").mockImplementation((playerId, itemId) => {
 		const key = `${playerId}:${itemId}`;
@@ -113,6 +128,4 @@ export function mockSkyMemory(): SkyMemory {
 	vi.spyOn(PlayerSpecialItems, "getOfPlayer").mockImplementation(playerId => Promise.resolve([...memory.items]
 		.filter(key => key.startsWith(`${playerId}:`))
 		.map(key => key.split(":")[1] as never)));
-
-	return memory;
 }

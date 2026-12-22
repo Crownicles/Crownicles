@@ -14,6 +14,7 @@ import {
 import {
 	mockSkyMemory, SkyMemory
 } from "./SkyMemory";
+import { dayKey } from "../../../src/core/sky/SkyNights";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 vi.mock("../../../src/core/sky/SkySources", () => ({
@@ -162,7 +163,7 @@ describe("sky calendar refresh", () => {
 		await SkyRefresh.run(NOW);
 		await SkyRefresh.run(NOW);
 		expect(contribute).toHaveBeenCalledTimes(1);
-		expect(contribute.mock.calls[0][0]).toBeCloseTo((SkyConstants.GRAZER.POOL_SHARE.MIN + SkyConstants.GRAZER.POOL_SHARE.MAX) / 2);
+		expect(contribute.mock.calls[0][0]).toMatchObject({ distanceLunar: 0.5 });
 	});
 
 	describe("fireballs", () => {
@@ -257,7 +258,8 @@ describe("sky calendar refresh", () => {
 	it("adds the full moons and eclipses of the week", async () => {
 		await SkyRefresh.run(new Date(2027, 1, 18, 12, 0));
 		expect(ofType(SKY_EVENT_TYPES.FULL_MOON)).toEqual(["2027-02-20"]);
-		expect(ofType(SKY_EVENT_TYPES.ECLIPSE)).toEqual(["moon-2027-02-21"]);
+		// The eclipse peaks around 23:00 UTC: its date depends on the clock of the server
+		expect(ofType(SKY_EVENT_TYPES.ECLIPSE)).toEqual([`moon-${dayKey(new Date(Date.UTC(2027, 1, 20, 23, 13)))}`]);
 	});
 
 	it("opens each window around the moment of the sky, and tells what it holds", async () => {

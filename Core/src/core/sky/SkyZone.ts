@@ -38,6 +38,13 @@ export async function isAuroraNightOnRoad(player: Player, now: Date = new Date()
 	return auroras.some(aurora => isUnderAurora(player, aurora));
 }
 
+function fellOnRoad(fireball: SkyEvent, roadEnds: number[]): boolean {
+	const {
+		startMapId, endMapId
+	} = fireball.getPayload<typeof SKY_EVENT_TYPES.FIREBALL>();
+	return roadEnds.includes(startMapId) && roadEnds.includes(endMapId);
+}
+
 /**
  * The fireball whose crater is on the road of the player, unless they already searched it
  */
@@ -47,11 +54,8 @@ export async function findCraterOnRoad(player: Player, now: Date = new Date()): 
 		return null;
 	}
 	const fireballs = await SkyEvents.getActive([SKY_EVENT_TYPES.FIREBALL], now);
-	for (const fireball of fireballs) {
-		const {
-			startMapId, endMapId
-		} = fireball.getPayload<typeof SKY_EVENT_TYPES.FIREBALL>();
-		if (ends.includes(startMapId) && ends.includes(endMapId) && !await PlayerSkyObservations.hasObserved(player.id, fireball.id)) {
+	for (const fireball of fireballs.filter(candidate => fellOnRoad(candidate, ends))) {
+		if (!await PlayerSkyObservations.hasObserved(player.id, fireball.id)) {
 			return fireball;
 		}
 	}

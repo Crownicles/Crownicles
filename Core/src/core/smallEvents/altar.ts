@@ -252,7 +252,7 @@ async function runAltarEndCallbackUnderLock(
 	});
 
 	// Contribute to pool
-	const blessingTriggered = await blessingManager.contribute(chosenAmount, player.keycloakId, offeringWeight);
+	const blessingTriggered = await blessingManager.contribute(chosenAmount, player.keycloakId, { offeringWeight });
 
 	const {
 		bonusGems, bonusItemGiven

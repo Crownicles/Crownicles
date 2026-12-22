@@ -78,6 +78,14 @@ function respectsRollingLimit(times: number[]): boolean {
 }
 
 /**
+ * Whether a grazer can pass at the given time: a few days away from the others, and not one too many in a month
+ */
+function hasRoomAt(time: number, others: number[]): boolean {
+	const minGap = daysToMilliseconds(asDays(SkyConstants.GRAZER.MIN_GAP_DAYS));
+	return others.every(other => Math.abs(other - time) >= minGap) && respectsRollingLimit([...others, time]);
+}
+
+/**
  * Grazers to add to the calendar: closer than the Moon, known long enough ahead, at least a few days apart and never
  * too many in a month. An announced grazer stays, even if a closer one is discovered later
  * @param plannedTimes - Closest approaches of the grazers already planned
@@ -91,7 +99,6 @@ export function pickGrazers(
 	now: Date
 ): CloseApproach[] {
 	const earliest = now.getTime() + daysToMilliseconds(asDays(SkyConstants.GRAZER.MIN_NOTICE_DAYS));
-	const minGap = daysToMilliseconds(asDays(SkyConstants.GRAZER.MIN_GAP_DAYS));
 	const times = [...planned.times];
 	const designations = new Set(planned.designations);
 	const picked: CloseApproach[] = [];
@@ -101,9 +108,7 @@ export function pickGrazers(
 		.sort((a, b) => a.date.getTime() - b.date.getTime());
 	for (const candidate of candidates) {
 		const time = candidate.date.getTime();
-		if (designations.has(candidate.designation)
-			|| times.some(other => Math.abs(other - time) < minGap)
-			|| !respectsRollingLimit([...times, time])) {
+		if (designations.has(candidate.designation) || !hasRoomAt(time, times)) {
 			continue;
 		}
 		times.push(time);

@@ -26,8 +26,19 @@ import { Constants } from "../../../../Lib/src/constants/Constants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { Players } from "../database/game/models/Player";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { SkyAsteroid } from "../../../../Lib/src/types/SkyEvent";
+import { grazerPoolShare } from "../sky/SkyPlanning";
 
 const FORCED_BLESSING_DURATION_HOURS = asHours(12);
+
+/**
+ * State of the Echo Stones receiving an offering
+ */
+export type EchoStones = {
+
+	/** Times the money offered weighs in the pool */
+	offeringWeight: number;
+};
 
 /**
  * Singleton manager for global blessing state.
@@ -193,14 +204,14 @@ export class BlessingManager {
 	 * Contribute money to the pool. Returns true if the pool was filled and a blessing triggered.
 	 * @param amount - Money the player gave
 	 * @param playerKeycloakId
-	 * @param weight - Times the money weighs in the pool, while a grazer makes the Echo Stones vibrate
+	 * @param stones - How much the money weighs in the pool, more while a grazer makes the Echo Stones vibrate
 	 */
-	async contribute(amount: number, playerKeycloakId: string, weight = 1): Promise<boolean> {
+	async contribute(amount: number, playerKeycloakId: string, stones: EchoStones = { offeringWeight: 1 }): Promise<boolean> {
 		if (!this.cachedBlessing) {
 			return false;
 		}
 
-		this.cachedBlessing.poolAmount += amount * weight;
+		this.cachedBlessing.poolAmount += amount * stones.offeringWeight;
 
 		// Track contribution
 		this.contributionsTracker.set(
@@ -228,13 +239,13 @@ export class BlessingManager {
 	/**
 	 * Add to the pool the share a grazer brings, filling it and triggering a blessing when it overflows.
 	 * No player gave it: it does not count in the contributions of anyone
-	 * @param share - Share of the threshold of the pool
+	 * @param grazer - The closer it passed, the bigger its share of the threshold of the pool
 	 */
-	async contributeFromSky(share: number): Promise<boolean> {
+	async contributeFromSky(grazer: SkyAsteroid): Promise<boolean> {
 		if (!this.cachedBlessing) {
 			return false;
 		}
-		this.cachedBlessing.poolAmount += Math.round(this.cachedBlessing.poolThreshold * share);
+		this.cachedBlessing.poolAmount += Math.round(this.cachedBlessing.poolThreshold * grazerPoolShare(grazer.distanceLunar));
 
 		if (this.cachedBlessing.poolAmount >= this.cachedBlessing.poolThreshold) {
 			await this.triggerBlessing(BlessingConstants.SKY_TRIGGER);

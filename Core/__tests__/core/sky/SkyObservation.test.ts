@@ -42,8 +42,8 @@ vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => (
 	withLockedPlayerAndMissionsSafe: (await import("../smallEvents/SmallEventHarness")).lockedPlayerPassthrough
 }));
 
-// A night of the game, with the Moon nearly full
-const NOW = new Date(2027, 0, 20, 22, 0);
+// A night of the game, with the Moon nearly full, far enough from a change of phase for any time zone
+const NOW = new Date(2027, 0, 19, 22, 0);
 
 const HOUR = 3_600_000;
 

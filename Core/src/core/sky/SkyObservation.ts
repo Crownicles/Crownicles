@@ -65,7 +65,11 @@ function observationReward(event: SkyEvent): SkyReward {
  * @param pet - Locked pet of the player
  */
 async function auroraTouchesPetUnderLock(player: Player, pet: PetEntity | null): Promise<AuroraPetResult | undefined> {
-	if (!pet || pet.id !== player.petId || await PetExpeditions.getActiveExpeditionForPlayer(player.id)) {
+	// The locked pet must still be the one of the player
+	if (pet?.id !== player.petId || !pet) {
+		return undefined;
+	}
+	if (await PetExpeditions.getActiveExpeditionForPlayer(player.id)) {
 		return undefined;
 	}
 	if (pet.iridescent) {

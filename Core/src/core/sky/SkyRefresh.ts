@@ -22,13 +22,13 @@ import {
 	fetchCadDailyApproaches, fetchCadGrazers, fetchDonkiForecasts, fetchDonkiStorms, fetchFireballs, fetchNeoWsApproaches, fetchNoaaKp
 } from "./SkySources";
 import {
-	CloseApproach, FireballRecord, KpMeasure
+	CloseApproach, FireballRecord, KpMeasure, SolarStormForecast
 } from "./SkyParsers";
 import {
 	addDays, closestNight, dayKey, isNight, nextNightAfter, nightOfDay, startOfDay
 } from "./SkyNights";
 import {
-	auroraBandOfKp, grazerPoolShare, grazerWindow, pickDayObject, pickFireballRoad, pickGrazers, pickRendezvous, toSkyAsteroid
+	auroraBandOfKp, grazerWindow, pickDayObject, pickFireballRoad, pickGrazers, pickRendezvous, toSkyAsteroid
 } from "./SkyPlanning";
 import {
 	findEclipses, findFullMoons
@@ -374,16 +374,20 @@ async function refreshAuroras(now: Date): Promise<void> {
 }
 
 /**
+ * Whether a storm on its way is strong enough for an aurora, and close enough to be announced
+ */
+function isWorthAnnouncing(forecast: SolarStormForecast, now: Date, until: Date): boolean {
+	const arrivesSoon = forecast.arrival >= now && forecast.arrival <= until;
+	return arrivesSoon && forecast.kp >= SkyConstants.AURORA.MIN_KP;
+}
+
+/**
  * Announce the auroras the solar storms on their way may bring
  */
 async function refreshAuroraForecasts(now: Date): Promise<void> {
 	const forecasts = await fetchDonkiForecasts(now).catch(() => []);
 	const until = addDays(now, SkyConstants.AURORA.FORECAST_DAYS);
-	for (const forecast of forecasts) {
-		if (forecast.kp < SkyConstants.AURORA.MIN_KP || forecast.arrival < now || forecast.arrival > until) {
-			continue;
-		}
-
+	for (const forecast of forecasts.filter(candidate => isWorthAnnouncing(candidate, now, until))) {
 		// A storm arriving by day lights the coming night
 		const night = isNight(forecast.arrival) ? closestNight(forecast.arrival) : nextNightAfter(forecast.arrival);
 		await SkyEvents.planIfAbsent({
@@ -411,13 +415,20 @@ export async function feedPoolWithGrazers(now: Date): Promise<void> {
 
 async function feedPoolWithGrazer(grazer: SkyEvent, now: Date, delay: number): Promise<void> {
 	const { asteroid } = grazer.getPayload<typeof SKY_EVENT_TYPES.GRAZER>();
-	const sinceApproach = now.getTime() - asteroid.closeApproach;
-	if (grazer.contributedAt || sinceApproach < 0 || sinceApproach > delay || !BlessingManager.getInstance().canSkyFeedPool()) {
+	if (!isDueToFeedPool(grazer, now.getTime() - asteroid.closeApproach, delay) || !BlessingManager.getInstance().canSkyFeedPool()) {
 		return;
 	}
 	if (await SkyEvents.claimContribution(grazer.id, now)) {
-		await BlessingManager.getInstance().contributeFromSky(grazerPoolShare(asteroid.distanceLunar));
+		await BlessingManager.getInstance().contributeFromSky(asteroid);
 	}
+}
+
+/**
+ * Whether a grazer passed recently enough and has not added its share yet
+ */
+function isDueToFeedPool(grazer: SkyEvent, sinceApproach: number, delay: number): boolean {
+	const passedRecently = sinceApproach >= 0 && sinceApproach <= delay;
+	return passedRecently && !grazer.contributedAt;
 }
 
 /**

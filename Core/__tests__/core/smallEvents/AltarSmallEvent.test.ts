@@ -265,7 +265,7 @@ describe("altar small event", () => {
 			const response = await contribute(run, 1_000);
 
 			expect(player.money).toBe(0);
-			expect(blessingManager.contribute).toHaveBeenCalledWith(1_000, player.keycloakId, 1);
+			expect(blessingManager.contribute).toHaveBeenCalledWith(1_000, player.keycloakId, { offeringWeight: 1 });
 			expect(packetOf(response, SmallEventAltarContributedPacket)).toEqual(expect.objectContaining({
 				amount: 1_000,
 				blessingTriggered: false,
