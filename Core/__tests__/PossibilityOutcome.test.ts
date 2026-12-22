@@ -8,6 +8,10 @@ import {
 import Player from "../src/core/database/game/models/Player";
 import { applyPossibilityOutcome } from "../src/data/events/PossibilityOutcome";
 import PetEntity from "../src/core/database/game/models/PetEntity";
+import { Guild } from "../src/core/database/game/models/Guild";
+import { PetFood } from "../../Lib/src/types/PetFood";
+import { GiveFoodToGuildPacket } from "../../Lib/src/packets/utils/GiveFoodToGuildPacket";
+import { NoFoodSpaceInGuildPacket } from "../../Lib/src/packets/utils/NoFoodSpaceInGuildPacket";
 import { MissionsController } from "../src/core/missions/MissionsController";
 import { Crownicles } from "../src/core/bot/Crownicles";
 import { setCrowniclesInstanceForTests } from "../src/app";
@@ -259,6 +263,52 @@ describe("applyPossibilityOutcome", () => {
 			}, makePlayer(), {} as PacketContext, response);
 
 			expect(resultPacket(response).petLove).toBeUndefined();
+		});
+	});
+
+	describe("Food for the guild", () => {
+		const makePlayer = (): Player => Object.assign(Object.create(Player.prototype) as Player, {
+			id: 1,
+			level: 10,
+			effectDuration: 0,
+			effectId: "",
+			addExperience: vi.fn().mockResolvedValue(undefined),
+			addScore: vi.fn().mockResolvedValue(undefined),
+			setLastReportWithEffect: vi.fn().mockResolvedValue(undefined)
+		});
+		const butchFox = async (guild: Guild | null): Promise<CrowniclesPacket[]> => {
+			const response: CrowniclesPacket[] = [];
+			await applyPossibilityOutcome({
+				eventId: 19,
+				possibilityName: "butch",
+				outcome: ["2", { giveFood: {
+					type: PetFood.MEAT, quantity: 2
+				} }],
+				time: 0,
+				guild
+			}, makePlayer(), {} as PacketContext, response);
+			return response;
+		};
+
+		it("stores the food in the guild and announces it after the outcome", async () => {
+			const guild = {
+				isStorageFullFor: (): boolean => false,
+				addFood: vi.fn(),
+				save: vi.fn().mockResolvedValue(undefined)
+			};
+
+			const response = await butchFox(guild as unknown as Guild); // Only the storage of the guild is used
+
+			expect(guild.addFood).toHaveBeenCalledWith(PetFood.MEAT, 2, NumberChangeReason.BIG_EVENT);
+			expect(guild.save).toHaveBeenCalledOnce();
+			expect(response.map(packet => packet.constructor)).toEqual([CommandReportBigEventResultRes, GiveFoodToGuildPacket]);
+		});
+
+		it("does not tell a player without a guild that the storage of their guild is full", async () => {
+			const response = await butchFox(null);
+
+			expect(response.some(packet => packet instanceof NoFoodSpaceInGuildPacket)).toBe(false);
+			expect(response).toHaveLength(1);
 		});
 	});
 

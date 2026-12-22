@@ -50,6 +50,7 @@ Chaque issue reçoit un score en points ; 1 point vaut environ 1 % de la vie max
 | gemme, jeton | +5, +1 |
 | expérience | 1 par 40 |
 | matériau donné ou consommé | ±2 par unité |
+| nourriture donnée à la guilde | par ration : friandise +0,4, salade ou viande +5, soupe ultime +12 |
 | énergie | 1 par 50 |
 | amour du familier | ±1 par point, avec un familier seulement |
 | points de score (`bonusPoints`) | 1 par 1 000 |

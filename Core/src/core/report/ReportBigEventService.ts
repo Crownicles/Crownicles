@@ -54,6 +54,7 @@ import {
 } from "../database/game/models/PlayerMissionsInfo";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import PetEntity from "../database/game/models/PetEntity";
+import { Guild } from "../database/game/models/Guild";
 import { getAvailablePetEntity } from "../../data/events/OutcomePetRequirements";
 import { EventTraces } from "../../data/events/EventTraces";
 import { buildPendingTimeGainKey } from "../../data/events/OutcomeTimeGain";
@@ -270,6 +271,7 @@ type BigEventOutcomeContext = {
 	randomOutcome: PossibilityOutcomeEntry;
 	time: number;
 	pet: Locked<PetEntity> | null;
+	guild: Locked<Guild> | null;
 	traces: EventTraces;
 	eventStartDate: Date;
 	randomChoiceAffectionId?: string;
@@ -368,7 +370,8 @@ async function validateOutcomeUnderLock(player: Locked<Player>, outcome: BigEven
 /**
  * Body of the critical section: apply the outcome, persist the player,
  * log only after the row is durably saved. Runs under
- * `withLockedEntities([Player, PlayerMissionsInfo])`, plus the pet when the outcome changes its love points.
+ * `withLockedEntities([Player, PlayerMissionsInfo])`, plus the pet when the outcome changes its love points
+ * and the guild when the outcome gives it food.
  * @returns the fight the outcome triggers, if the player survived it: the destination is then chosen after the fight
  */
 async function applyLockedOutcomeUnderLock(
@@ -378,7 +381,7 @@ async function applyLockedOutcomeUnderLock(
 	response: CrowniclesPacket[]
 ): Promise<PendingBigEventFight | null> {
 	const {
-		event, possibility, randomOutcome, time, pet, eventStartDate, traces, ...affectionChoice
+		event, possibility, randomOutcome, time, pet, guild, eventStartDate, traces, ...affectionChoice
 	} = outcomeContext;
 	await validateOutcomeUnderLock(lockedPlayer, outcomeContext);
 	const nextIntroVariant = getIntroVariantAfterOutcome(randomOutcome[1], traces.shownIntroVariant);
@@ -394,6 +397,7 @@ async function applyLockedOutcomeUnderLock(
 		outcome: randomOutcome,
 		time,
 		pet,
+		guild,
 		...affectionChoice
 	}, lockedPlayer, context, response);
 	await notifyQuestStepOfBigEvent(response, lockedPlayer, event.id);
@@ -453,8 +457,9 @@ async function skipUnavailableOutcome(freshPlayer: Player, context: PacketContex
 }
 
 /**
- * Apply the outcome under the locks of the player, of its missions and of its pet when the outcome changes its love
- * points. When the locked row or the payment vanished, skip the outcome and offer a destination
+ * Apply the outcome under the locks of the player, of its missions, of its pet when the outcome changes its love
+ * points and of its guild when the outcome gives it food. When the locked row or the payment vanished, skip the
+ * outcome and offer a destination
  * @param freshPlayer
  * @param outcome
  * @param context
@@ -463,7 +468,7 @@ async function skipUnavailableOutcome(freshPlayer: Player, context: PacketContex
  */
 export async function applyOutcomeUnderLocks(
 	freshPlayer: Player,
-	outcome: Omit<BigEventOutcomeContext, "pet">,
+	outcome: Omit<BigEventOutcomeContext, "pet" | "guild">,
 	context: PacketContext,
 	response: CrowniclesPacket[]
 ): Promise<PendingBigEventFight | null> {
@@ -478,21 +483,28 @@ export async function applyOutcomeUnderLocks(
 	// The pet is locked with the player only when the outcome changes its love points
 	const pet = outcome.randomOutcome[1].petLove ? await getAvailablePetEntity(freshPlayer) : null;
 
+	// The guild is locked with the player only when the outcome gives it food: its members share its storage
+	const guildId = outcome.randomOutcome[1].giveFood ? freshPlayer.guildId : null;
+
 	try {
 		return await withLockedEntities(
 			[
 				Player.lockKey(freshPlayer.id),
 				PlayerMissionsInfo.lockKey(freshPlayer.id),
-				...pet ? [PetEntity.lockKey(pet.id)] : []
+				...pet ? [PetEntity.lockKey(pet.id)] : [],
+				...guildId ? [Guild.lockKey(guildId)] : []
 			] as const,
 			([
-				lockedPlayer, , lockedPet
+				lockedPlayer, , ...lockedRows
 			]) => lockedPlayer.runWithTokenCapReference(async () => {
 				let fight: PendingBigEventFight | null = null;
 				await bufferUntilCommit(response, async packets => {
 					fight = await applyLockedOutcomeUnderLock(lockedPlayer, {
 						...outcome,
-						pet: lockedPet ?? null
+						pet: lockedRows.find(row => row instanceof PetEntity) ?? null,
+
+						// The player may have left the guild since it was read: only their current guild gets the food
+						guild: lockedRows.find((row): row is Guild => row instanceof Guild && row.id === lockedPlayer.guildId) ?? null
 					}, context, packets);
 				});
 				return fight;

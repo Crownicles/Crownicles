@@ -5,7 +5,9 @@ import { MaterialType } from "../../../../Lib/src/types/MaterialType";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import { EVENT_OUTCOME_BADGES } from "../../../../Lib/src/types/Badge";
 import { BigEventConstants } from "../../../../Lib/src/constants/BigEventConstants";
+import { PetFood } from "../../../../Lib/src/types/PetFood";
 
+const petFoods: string[] = Object.values(PetFood);
 const materialTypes: string[] = Object.values(MaterialType);
 const enchantmentKinds = [...new Set(ItemEnchantment.getAllEnchantments().map(e => e.kind.id))];
 const enchantmentTypes = [...new Set(ItemEnchantment.getAllEnchantments().map(e => e.kind.type.id))];
@@ -367,6 +369,24 @@ describe("Event JSON Validation", () => {
 						const texts = frenchEventTexts[eventId]?.possibilities?.[possibilityKey]?.fights?.[outcomeKey];
 						if (typeof texts?.won !== "string" || typeof texts?.lost !== "string") {
 							invalidFields.push(`${path} triggers a fight: Lang/fr needs possibilities.${possibilityKey}.fights.${outcomeKey}.won and .lost`);
+						}
+					});
+				});
+
+				expect(invalidFields).toEqual([]);
+			});
+
+			it("should only give a known pet food, in a positive quantity", () => {
+				if (!eventData?.possibilities) return;
+
+				const invalidFields: string[] = [];
+
+				Object.entries(eventData.possibilities).forEach(([possibilityKey, possibility]: [string, any]) => {
+					Object.entries(possibility.outcomes ?? {}).forEach(([outcomeKey, outcome]: [string, any]) => {
+						if (outcome.giveFood === undefined) return;
+						const { type, quantity } = outcome.giveFood;
+						if (!petFoods.includes(type) || !Number.isInteger(quantity) || quantity < 1) {
+							invalidFields.push(`${possibilityKey}.outcomes.${outcomeKey}.giveFood is invalid: ${JSON.stringify(outcome.giveFood)}`);
 						}
 					});
 				});

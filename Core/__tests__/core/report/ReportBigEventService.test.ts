@@ -83,6 +83,8 @@ import { applyPossibilityOutcome, getValidOutcomesForPlayer } from "../../../src
 import { getAvailablePetEntity } from "../../../src/data/events/OutcomePetRequirements";
 import { InsufficientOutcomeMaterialsError } from "../../../src/data/events/OutcomeMaterials";
 import PetEntity from "../../../src/core/database/game/models/PetEntity";
+import { Guild } from "../../../src/core/database/game/models/Guild";
+import { PetFood } from "../../../../Lib/src/types/PetFood";
 import { verifyPossibilityOutcomeCondition } from "../../../src/data/events/PossibilityOutcomeCondition";
 import {
 	LockedRowNotFoundError, withLockedEntities
@@ -117,6 +119,7 @@ const MINUTE = 60_000;
 interface ExplorerRow {
 	id: number;
 	petId?: number;
+	guildId?: number;
 	keycloakId: string;
 	mapLinkId: number;
 	nextEvent: number | null;
@@ -351,7 +354,7 @@ describe("doRandomBigEvent", () => {
 				north: { outcomes: { a: { petLove: 3 } } },
 				end: { outcomes: { 1: {} } }
 			});
-			const lockedPet = { id: 7 };
+			const lockedPet = Object.assign(Object.create(PetEntity.prototype) as PetEntity, { id: 7 });
 			lockedRow.petId = lockedPet.id;
 			vi.mocked(getAvailablePetEntity).mockResolvedValue({ id: 7 } as PetEntity);
 			vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedRow, {}, lockedPet] as never));
@@ -372,12 +375,58 @@ describe("doRandomBigEvent", () => {
 			vi.spyOn(Players, "getById").mockResolvedValue(asPlayer(lockedRow));
 			lockedRow.petId = 8;
 			vi.mocked(getAvailablePetEntity).mockResolvedValue({ id: 7 } as PetEntity);
-			vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedRow, {}, { id: 7 }] as never));
+			vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedRow, {}, Object.assign(Object.create(PetEntity.prototype) as PetEntity, { id: 7 })] as never));
 			await startBigEvent(bigEvent(5, { north: { outcomes: { a: { petLove: 3 } } } }));
 			await choose("north");
 			expect(applyPossibilityOutcome).not.toHaveBeenCalled();
 			expect(rememberWornEquipmentBillUnderLock).not.toHaveBeenCalled();
 			expect(chooseDestination).toHaveBeenCalledOnce();
+		});
+
+		describe("food for the guild", () => {
+			const foodEvent = bigEvent(19, {
+				butch: { outcomes: { 2: { giveFood: {
+					type: PetFood.MEAT, quantity: 2
+				} } } }
+			});
+			const lockedGuild = Object.assign(Object.create(Guild.prototype) as Guild, { id: 4 });
+
+			it("should lock the guild with the player and pass it on when the outcome gives food", async () => {
+				row.guildId = 4;
+				lockedRow.guildId = 4;
+				vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedRow, {}, lockedGuild] as never));
+				await startBigEvent(foodEvent);
+				await choose("butch");
+
+				expect(withLockedEntities).toHaveBeenCalledWith(
+					[Player.lockKey(row.id), PlayerMissionsInfo.lockKey(row.id), Guild.lockKey(4)],
+					expect.any(Function)
+				);
+				expect(vi.mocked(applyPossibilityOutcome).mock.calls[0][0]).toMatchObject({
+					guild: lockedGuild, pet: null
+				});
+			});
+
+			it("should play the outcome without the guild the player left between the draw and the lock", async () => {
+				row.guildId = 4;
+				lockedRow.guildId = 5;
+				vi.mocked(withLockedEntities).mockImplementation((_keys, body) => body([lockedRow, {}, lockedGuild] as never));
+				await startBigEvent(foodEvent);
+				await choose("butch");
+
+				expect(vi.mocked(applyPossibilityOutcome).mock.calls[0][0].guild).toBeNull();
+			});
+
+			it("should not lock the guild when the outcome gives no food", async () => {
+				row.guildId = 4;
+				await startBigEvent(bigEvent(5, { north: { outcomes: { a: {} } } }));
+				await choose("north");
+
+				expect(withLockedEntities).toHaveBeenCalledWith(
+					[Player.lockKey(row.id), PlayerMissionsInfo.lockKey(row.id)],
+					expect.any(Function)
+				);
+			});
 		});
 
 		it("should log the intro variant the outcome leaves with it, for the next time the player gets the event", async () => {
@@ -548,7 +597,7 @@ describe("doRandomBigEvent", () => {
 			expect(lockedRow.nextEvent).toBeNull();
 			expect(lockedRow.save).toHaveBeenCalledTimes(2);
 			expect(applyPossibilityOutcome).toHaveBeenCalledWith({
-				eventId: 5, possibilityName: "north", outcome: ["a", { tags: ["outcomeTag"] }], time: 30, pet: null
+				eventId: 5, possibilityName: "north", outcome: ["a", { tags: ["outcomeTag"] }], time: 30, pet: null, guild: null
 			}, lockedRow, context, response);
 			expect(getAvailablePetEntity).not.toHaveBeenCalled();
 			expect(lockedRow.killIfNeeded).toHaveBeenCalledWith(response, NumberChangeReason.BIG_EVENT);
