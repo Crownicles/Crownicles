@@ -7,7 +7,6 @@
     "While you're taking a leisurely stroll, ",
     "After a short halt, ",
     "After long hours of walking, ",
-    "During a short break against a tree, ",
     "As you continue your adventure, ",
     "Following your path, ",
     "Contemplating the roadside, ",
@@ -978,11 +977,9 @@
   "smallBad": {
     "healthLost": {
       "stories": [
-        "your feet stumble on a root. Wounded, you lose **{{amount, number}} {emote:unitValues.lostHealth}**.",
         "deep in your thoughts, you pay little attention to the ground under your feet and accidentally trip over a pebble. You hurt your knee. It's not very serious, though it is painful. You lose **{{amount, number}} {emote:unitValues.lostHealth}**.",
         "you whistle while walking. Suddenly, something enters into your field of vision: it's a dog, and it's running straight at you! Before you have time to understand what is happening, the animal collides with you, but immediately leaves thereafter. Fortunately, you are only slightly injured. and only lose **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "you hit a galloping horse, but were only injured superficially. You lose **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "you were violently hit by a boar herd. You barely stand back up, and get back on your way whilst losing **{{amount, number}} {emote:unitValues.lostHealth}**."
+        "you hit a galloping horse, but were only injured superficially. You lose **{{amount, number}} {emote:unitValues.lostHealth}**."
       ]
     },
     "timeLost": {
@@ -990,24 +987,20 @@
         "stories": [
           "you're getting tired. Your adventures have exhausted you, so you decide to rest for **{{amount}}**. {emote:effects.sleeping}",
           "you feel intensely tired. Your eyelids become heavy and you decide to take a restorative nap for **{{amount}}**. {emote:effects.sleeping}",
-          "Exhausted by your journey, you lie down against a tree to get some sleep. You wake up **{{amount}}** later. {emote:effects.sleeping}",
           "fatigue overwhelms you. You find a comfortable place to rest for **{{amount}}**. {emote:effects.sleeping}",
           "your legs no longer support you. You sit down and quickly fall asleep for **{{amount}}**. {emote:effects.sleeping}"
         ]
       },
       "occupied": {
         "stories": [
-          "you're stepping on a trap. The next thing you know, you're hanging by your foot. Getting out of the trap may take a while... you lose **{{amount}}**. {emote:effects.occupied}",
-          "it starts to rain. You're about to run to avoid getting soaked, but then you see a beautiful rainbow. You stop thinking about the rain and let yourself be absorbed by the spectacle for **{{amount}}**. {emote:effects.occupied}",
-          "As you walk along, deep in thought, you don't notice the branch on the ground. You trip over it and your belongings scatter. You lose **{{amount}}**. {emote:effects.occupied}",
-          "you hear a loud crashing noise coming from undergrowth. Your curiosity has been piqued: you want to know what it's all about, and go to inspect the area. After **{{amount}}**, you give up without having found or understood the origin of the noise that startled you. {emote:effects.occupied}",
-          "you come across an old man who seems lost. You spend **{{amount}}** helping him find his way back. {emote:effects.occupied}"
+          "you come across an old man who seems lost. You spend **{{amount}}** helping him find his way back. {emote:effects.occupied}",
+          "the strap of your bag gives way, and all your belongings spill onto the path. You spend **{{amount}}** picking everything up and mending it. {emote:effects.occupied}",
+          "a broken-down cart is blocking the way. You spend **{{amount}}** helping its driver change a wheel. {emote:effects.occupied}"
         ]
       }
     },
     "moneyLost": {
       "stories": [
-        "crossing a crowd, you feel a hand swiftly rummaging through and lightening your pockets. You don't have time to react before your pickpocket has disappeared. You lost **{{amount, number}} {emote:unitValues.lostMoney}**.",
         "you meet a beggar asking for some money to support his needs. Taken by a surge of mercy, you decide to give him **{{amount, number}} {emote:unitValues.lostMoney}**.",
         "a masked man calls you out and threatens you with his weapon. To let him spare your life, you give him the **{{amount, number}} {emote:unitValues.lostMoney}** you have in your pocket, and the keys of your cart as well.",
         "you suddenly remember forgetting your purse in the room of the last inn you passed by. You lose **{{amount, number}} {emote:unitValues.lostMoney}**.",

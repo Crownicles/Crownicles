@@ -7,7 +7,6 @@
     "Mentre passeggi tranquillamente, ",
     "Dopo una breve sosta, ",
     "Dopo lunghe ore di cammino, ",
-    "Durante una breve pausa contro un albero, ",
     "Mentre continuate la vostra avventura, ",
     "Seguendo il vostro cammino, ",
     "Contemplando i bordi della strada, ",
@@ -978,11 +977,9 @@
   "smallBad": {
     "healthLost": {
       "stories": [
-        "i tuoi piedi si impigliano in una radice. Ferito, perdi **{{amount, number}}. {emote:unitValues.lostHealth}**.",
         "Immersi nei vostri pensieri, prestate poca attenzione al terreno sotto i vostri piedi e inciampate in un sasso. Vi siete fatti male al ginocchio. Non è grave, ma è doloroso. Perdi **{{amount, number}} {emote:unitValues.lostHealth}**.",
         "fischiate mentre camminate. All'improvviso, qualcosa entra nel vostro campo visivo: è un cane e si dirige verso di voi! Prima che possiate capire cosa sta succedendo, l'animale si scontra con voi, ma riparte subito. Fortunatamente, siete solo leggermente feriti e perdete solo **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "Ci si scontra con un cavallo al galoppo, ma ci si ferisce solo superficialmente. Si perde **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "si viene colpiti violentemente da un branco di cinghiali. Non è facile rialzarsi e ripartire, dopo aver perso **{{amount, number}}. {emote:unitValues.lostHealth}**."
+        "Ci si scontra con un cavallo al galoppo, ma ci si ferisce solo superficialmente. Si perde **{{amount, number}} {emote:unitValues.lostHealth}**."
       ]
     },
     "timeLost": {
@@ -990,24 +987,20 @@
         "stories": [
           "siete stanchi. Le tue avventure ti hanno stremato, quindi decidi di riposare per **{{amount}}**. {emote:effects.sleeping}",
           "vi sentite intensamente stanchi. Le palpebre diventano pesanti e si decide di fare un pisolino ristoratore per **{{amount}}**. {emote:effects.sleeping}",
-          "Stremati dal viaggio, ci si sdraia contro un albero per dormire un po'. Ci si sveglia **{{amount}}** più tardi. {emote:effects.sleeping}",
           "La stanchezza vi opprime. Trovate un posto comodo dove riposare per **{{amount}}**. {emote:effects.sleeping}",
           "le gambe non vi sostengono più. Ci si alza a sedere e ci si addormenta rapidamente **{{amount}}**. {emote:effects.sleeping}"
         ]
       },
       "occupied": {
         "stories": [
-          "stai calpestando una trappola. Subito dopo ci si ritrova appesi per un piede. Uscire da questa trappola potrebbe richiedere molto tempo... si perde **{{amount}}**. {emote:effects.occupied}",
-          "inizia a piovere. Si sta per correre per evitare di inzupparsi, ma si vede un superbo arcobaleno. Si smette di pensare alla pioggia e ci si lascia assorbire dallo spettacolo per **{{amount}}**. {emote:effects.occupied}",
-          "Mentre camminate, immersi nei vostri pensieri, non notate il ramo a terra. Si inciampa e le proprie cose si disperdono. Si perde **{{amount}}**. {emote:effects.occupied}",
-          "sentite un forte rumore di schianto provenire dal sottobosco. La vostra curiosità è stata stuzzicata: volete sapere di cosa si tratta e andate a ispezionare la zona. Dopo **{{amount}}**, vi arrendete senza aver trovato o capito la fonte del rumore che vi ha spaventato. {emote:effects.occupied}",
-          "si incontra un uomo anziano che sembra essersi perso. Trascorri **{{amount}}** aiutandolo a trovare la strada di casa. {emote:effects.occupied}"
+          "si incontra un uomo anziano che sembra essersi perso. Trascorri **{{amount}}** aiutandolo a trovare la strada di casa. {emote:effects.occupied}",
+          "la cinghia della vostra borsa cede, e tutte le vostre cose si spargono sul sentiero. Passate **{{amount}}** a raccogliere tutto e a ripararla. {emote:effects.occupied}",
+          "un carretto in panne blocca il passaggio. Passate **{{amount}}** ad aiutare il conducente a cambiare una ruota. {emote:effects.occupied}"
         ]
       }
     },
     "moneyLost": {
       "stories": [
-        "Mentre camminate tra la folla, sentite una mano infilarsi in tasca e alleggerirvi le tasche. Non avete il tempo di replicare che il vostro Raccoglitore è scomparso. Avete perso **{{amount, number}} {emote:unitValues.lostMoney}**.",
         "vi imbattete in un mendicante che vi chiede un po' di soldi per soddisfare i suoi bisogni. Per pietà, decidete di dargli un po' di **{{amount, number}}. {emote:unitValues.lostMoney}**.",
         "Siete stati avvicinati da un uomo mascherato che vi punta contro una pistola. Per salvarvi la vita, gli date le **{{amount, number}} {emote:unitValues.lostMoney}** monete in tasca e le chiavi del carrello.",
         "improvvisamente vi ricordate di aver lasciato la borsa nella stanza dell'ultimo ostello in cui siete passati. Avete perso **{{amount, number}} {emote:unitValues.lostMoney}**.",

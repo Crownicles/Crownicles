@@ -7,7 +7,6 @@
     "Mientras paseas tranquilamente, ",
     "Después de una breve parada, ",
     "Después de largas horas de caminata, ",
-    "Durante un breve descanso contra un árbol, ",
     "Mientras continúas tu aventura, ",
     "Sigue tu propio camino, ",
     "Contemplando el borde de la carretera, ",
@@ -978,11 +977,9 @@
   "smallBad": {
     "healthLost": {
       "stories": [
-        "tus pies se enredan en una raíz. Herido, pierdes **{{amount, number}} {emote:unitValues.lostHealth}**.",
         "sumido en tus pensamientos, no prestas mucha atención al suelo bajo tus pies y tropiezas desafortunadamente con una piedra. Te has lesionado la rodilla. No es muy grave, aunque doloroso. Pierdes **{{amount, number}} {emote:unitValues.lostHealth}**.",
         "silbas mientras caminas. De repente, algo entra en tu campo de visión: ¡es un perro que viene directo hacia ti! Antes de que tengas tiempo de entender mejor lo que sucede, el animal choca contigo, pero se va enseguida. Afortunadamente, solo has sido levemente herido y pierdes solo **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "chocas con un caballo que llega al galope, pero solo estás herido superficialmente. Pierdes **{{amount, number}} {emote:unitValues.lostHealth}**.",
-        "eres violentamente golpeado por una manada de jabalíes. Te levantas con dificultad y reemprendes tu camino habiendo perdido **{{amount, number}} {emote:unitValues.lostHealth}**."
+        "chocas con un caballo que llega al galope, pero solo estás herido superficialmente. Pierdes **{{amount, number}} {emote:unitValues.lostHealth}**."
       ]
     },
     "timeLost": {
@@ -990,24 +987,20 @@
         "stories": [
           "te estás cansando Tus aventuras te han agotado, así que decides descansar durante **{{amount}}**. {emote:effects.sleeping}",
           "te sientes intensamente cansado. Te pesan los párpados y decides echarte una siesta reparadora para **{{amount}}**. {emote:effects.sleeping}",
-          "Agotado por el viaje, te tumbas contra un árbol para dormir. Te despiertas **{{amount}}** más tarde. {emote:effects.sleeping}",
           "la fatiga te abruma. Encuentras un lugar cómodo para descansar durante **{{amount}}**. {emote:effects.sleeping}",
           "tus piernas ya no te sostienen. Te incorporas y te duermes rápidamente **{{amount}}**. {emote:effects.sleeping}"
         ]
       },
       "occupied": {
         "stories": [
-          "estás pisando una trampa. Lo siguiente que sabes es que estás colgando de tu pie. Salir de esta trampa podría llevarte mucho tiempo... pierdes **{{amount}}**. {emote:effects.occupied}",
-          "empieza a llover. Estás a punto de correr para no empaparte, pero ves un arco iris soberbio. Dejas de pensar en la lluvia y te dejas absorber por el espectáculo durante **{{amount}}**. {emote:effects.occupied}",
-          "Mientras caminas, sumido en tus pensamientos, no reparas en la rama que hay en el suelo. Tropiezas con ella y tus pertenencias se dispersan. Pierdes **{{amount}}**. {emote:effects.occupied}",
-          "oyes un fuerte ruido que proviene de la maleza. Te pica la curiosidad: quieres saber de qué se trata y vas a inspeccionar la zona. Después de **{{amount}}**, te rindes sin haber encontrado ni comprendido el origen del ruido que te ha sobresaltado. {emote:effects.occupied}",
-          "te encuentras con un anciano que parece perdido. Pasas **{{amount}}** ayudándole a encontrar el camino a casa. {emote:effects.occupied}"
+          "te encuentras con un anciano que parece perdido. Pasas **{{amount}}** ayudándole a encontrar el camino a casa. {emote:effects.occupied}",
+          "la correa de tu bolsa cede, y todas tus cosas se desparraman por el camino. Pasas **{{amount}}** recogiéndolo todo y arreglándola. {emote:effects.occupied}",
+          "una carreta averiada bloquea el paso. Pasas **{{amount}}** ayudando a su conductor a cambiar una rueda. {emote:effects.occupied}"
         ]
       }
     },
     "moneyLost": {
       "stories": [
-        "atravesando una multitud, sientes una mano que te registra rápidamente y aligerarte los bolsillos. No tienes tiempo de reaccionar cuando tu ladrón ha desaparecido. Has perdido **{{amount, number}} {emote:unitValues.lostMoney}**.",
         "te cruzas con un mendigo que te pide algo de dinero para cubrir sus necesidades. Movido por un impulso de lástima, decides darle **{{amount, number}} {emote:unitValues.lostMoney}**.",
         "un hombre enmascarado te interpela y te amenaza con su arma. Para que te deje con vida, le das las **{{amount, number}} {emote:unitValues.lostMoney}** monedas que tienes en el bolsillo, así como las llaves de tu carreta.",
         "de repente recuerdas haber olvidado tu monedero en la habitación de la última posada por la que pasaste. Has perdido **{{amount, number}} {emote:unitValues.lostMoney}**.",

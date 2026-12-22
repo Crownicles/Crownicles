@@ -1,0 +1,194 @@
+{
+  "intro": {
+    "forest": [
+      "Durante uma pequena pausa contra uma árvore, ",
+      "Enquanto avança por entre as árvores, ",
+      "Enquanto o trilho se embrenha no bosque, "
+    ],
+    "mountain": [
+      "Enquanto o trilho sobe por entre os rochedos, ",
+      "Enquanto recupera o fôlego depois de uma subida, "
+    ],
+    "desert": [
+      "Enquanto os seus passos se afundam na areia, ",
+      "Enquanto o vento empurra a areia para o caminho, "
+    ],
+    "swamp": [
+      "Enquanto avança com passo prudente por um chão lamacento, ",
+      "Enquanto contorna um charco, "
+    ],
+    "ruins": [
+      "Enquanto segue ao longo de um velho muro desmoronado, ",
+      "Enquanto o caminho passa por entre velhas pedras, "
+    ],
+    "plains": [
+      "Enquanto o caminho segue a direito pela planície, ",
+      "Enquanto o vento deita as ervas altas, "
+    ],
+    "coast": [
+      "Enquanto caminha à beira da água, ",
+      "Enquanto umas aves pescam perto do caminho, "
+    ],
+    "settlement": [
+      "Enquanto passa perto de algumas casas, ",
+      "Enquanto se cruza com habitantes das redondezas, "
+    ]
+  },
+  "doNothing": {
+    "stories": {
+      "forest": [
+        "As árvores sucedem-se, e todas se parecem. Nada a assinalar.",
+        "Um esquilo vê-o passar e depois volta aos seus afazeres. Você volta aos seus."
+      ],
+      "mountain": [
+        "Sobe, e depois desce. Nada mais a assinalar.",
+        "Grita para ouvir o eco. Ele não tem nada de novo para lhe contar, e continua o seu caminho."
+      ],
+      "desert": [
+        "Areia à frente, areia atrás. Pelo menos sabe onde está.",
+        "Tira a areia das botas. Cem passos mais à frente, é preciso recomeçar. Nada mais a assinalar."
+      ],
+      "swamp": [
+        "A sua bota fica na lama, mas o seu pé não. Recupera-a e continua o seu caminho.",
+        "As rãs calam-se à sua passagem e depois recomeçam. É tudo o que há a assinalar."
+      ],
+      "ruins": [
+        "Procura um tesouro entre as velhas pedras. Encontra outras pedras.",
+        "Um pedaço de muro ainda se mantém de pé. Saúda-o pela sua perseverança e retoma o seu caminho."
+      ],
+      "plains": [
+        "A planície estende-se a perder de vista, e não se passa lá nada.",
+        "Uma vaca levanta a cabeça, vê-o passar e volta a pastar."
+      ],
+      "coast": [
+        "Atira uma pedra a saltitar sobre a água: três ressaltos. É o acontecimento do dia.",
+        "Um pescador acena-lhe com a mão. O peixe não morde, e do seu lado também não se passa nada."
+      ],
+      "settlement": [
+        "Um cão ladra atrás de uma porta, e alguém lhe grita que se cale. Continua o seu caminho.",
+        "Alguns habitantes cumprimentam-no, e você retribui o cumprimento. Nada mais a assinalar."
+      ]
+    }
+  },
+  "smallBad": {
+    "healthLost": {
+      "stories": {
+        "forest": [
+          "os teus pés ficam presos numa raiz. Ferido, perdes **{{amount, number}}. {emote:unitValues.lostHealth}**.",
+          "é violentamente atingido por uma manada de javalis. Não é fácil levantares-te e partires de novo, depois de teres perdido **{{amount, number}}. {emote:unitValues.lostHealth}**."
+        ],
+        "mountain": [
+          "uma pedra rola debaixo do teu pé, e desces alguns metros de rabo no chão. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "desert": [
+          "sentas-te para esvaziar as botas cheias de areia, mas um escorpião tinha escolhido a mesma pedra. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "swamp": [
+          "escorregas numa tábua húmida e cais na lama. O teu cotovelo encontrou a única pedra das redondezas. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "ruins": [
+          "encostas-te a um velho muro, que desaba. Sais de debaixo das pedras coberto de nódoas negras. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "plains": [
+          "pisas um ancinho esquecido na erva, e o cabo acerta-te em cheio na testa. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "coast": [
+          "escorregas numa pedra molhada e bates com o joelho. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "settlement": [
+          "uma janela abre-se, e um vaso de flores cai-te no ombro. Ninguém aparece. Perdeste **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ]
+      }
+    },
+    "timeLost": {
+      "sleeping": {
+        "stories": {
+          "forest": [
+            "Exausto da viagem, deita-se contra uma árvore para dormir um pouco. Acordas **{{amount}}** mais tarde. {emote:effects.sleeping}"
+          ],
+          "mountain": [
+            "a subida deu cabo das tuas pernas. Encaixas-te entre dois rochedos e dormes **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "desert": [
+            "a caminhada na areia deixou-te exausto. Deitas-te no abrigo de uma duna e dormes **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "swamp": [
+            "encontras finalmente um pedaço de terra seca. Deitas-te nele por um instante, e esse instante dura **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "ruins": [
+            "sentas-te ao pé de um velho muro para descansar um pouco. Acordas **{{amount}}** mais tarde. {emote:effects.sleeping}"
+          ],
+          "plains": [
+            "a erva parece tão macia que te deitas nela por um minuto. Acordas **{{amount}}** mais tarde, com uma erva colada à bochecha. {emote:effects.sleeping}"
+          ],
+          "coast": [
+            "o som da água embala-te. Fechas os olhos por um instante e dormes **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "settlement": [
+            "encontras um fardo de palha ao abrigo de um celeiro. Dormes ali **{{amount}}**, até que o dono te expulsa. {emote:effects.sleeping}"
+          ]
+        }
+      },
+      "occupied": {
+        "stories": {
+          "forest": [
+            "está a pisar uma armadilha. Quando dás por ti, estás pendurado pelo teu pé. Sair desta armadilha pode demorar muito tempo... perdes **{{amount}}**. {emote:effects.occupied}",
+            "Enquanto caminha, profundamente pensativo, não repara no ramo que está no chão. Tropeça nele e os seus pertences espalham-se. Perdes **{{amount}}**. {emote:effects.occupied}",
+            "ouve um barulho de estrondo vindo de um matagal. A sua curiosidade foi despertada: quer saber do que se trata e vai inspecionar o local. Após **{{amount}}**, desiste sem ter encontrado ou compreendido a origem do barulho que o assustou. {emote:effects.occupied}"
+          ],
+          "mountain": [
+            "um desabamento barra o trilho. Precisas de **{{amount}}** para abrir uma passagem entre as pedras. {emote:effects.occupied}"
+          ],
+          "desert": [
+            "a tua bota afunda-se na areia e não volta a sair. Passas **{{amount}}** a escavar para a encontrar. {emote:effects.occupied}"
+          ],
+          "swamp": [
+            "afundas-te no lodo até aos joelhos. Precisas de **{{amount}}** para sair dali, uma perna de cada vez. {emote:effects.occupied}"
+          ],
+          "ruins": [
+            "uns sinais gravados numa velha pedra atraem o teu olhar. Passas **{{amount}}** a decifrá-los: é uma lista de compras. {emote:effects.occupied}"
+          ],
+          "plains": [
+            "Começa a chover. Está prestes a correr para evitar ficar encharcado, mas vê um arco-íris soberbo. Deixa de pensar na chuva e deixa-se absorver pelo espetáculo durante **{{amount}}**. {emote:effects.occupied}",
+            "um rebanho de ovelhas atravessa o caminho, uma a uma. Esperas **{{amount}}** até que a última se decida. {emote:effects.occupied}"
+          ],
+          "coast": [
+            "Começa a chover. Está prestes a correr para evitar ficar encharcado, mas vê um arco-íris soberbo. Deixa de pensar na chuva e deixa-se absorver pelo espetáculo durante **{{amount}}**. {emote:effects.occupied}",
+            "um pescador emaranhou as suas redes e pede-te uma ajuda. Passas **{{amount}}** a desfazer os nós. {emote:effects.occupied}"
+          ],
+          "settlement": [
+            "uma habitante pede-te ajuda para apanhar as suas galinhas. Passas **{{amount}}** a correr atrás delas. {emote:effects.occupied}"
+          ]
+        }
+      }
+    },
+    "moneyLost": {
+      "stories": {
+        "forest": [
+          "uma pega pousa no teu saco, apanha algumas moedas e foge para o cimo de uma árvore. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "mountain": [
+          "a tua bolsa solta-se do cinto e vai aos saltos até ao fundo de uma ravina. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "desert": [
+          "uma rajada levanta a areia e cega-te. Quando acalma, alguém se afasta a correr com uma parte das tuas moedas. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "swamp": [
+          "a tua bolsa escorrega-te do bolso e desaparece no lodo com um barulho esquisito. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "ruins": [
+          "debruças-te sobre um buraco entre duas pedras, e algumas moedas caem-te do bolso. Ouve-las saltar durante muito tempo. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "plains": [
+          "uma cabra mastiga o teu saco enquanto apertas o atacador. Engoliu algumas moedas antes de a conseguires afastar. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "coast": [
+          "debruças-te sobre a água para ver um peixe, e a tua bolsa aproveita para ir ter com ele. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "settlement": [
+          "Enquanto caminhas no meio de uma multidão, sentes uma mão a meter-se no teu bolso e a aliviar-te os bolsos. Não tens tempo para responder quando o teu Coletor desaparece. Perdeste **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ]
+      }
+    }
+  }
+}
