@@ -274,6 +274,25 @@ describe("sky calendar refresh", () => {
 		});
 	});
 
+	// The forecast names the night the storm will light once measured: the first one starting after its arrival
+	it.each([
+		[new Date(2026, 11, 23, 14, 0), "2026-12-23"],
+		[new Date(2026, 11, 23, 23, 0), "2026-12-24"],
+		[new Date(2026, 11, 24, 3, 0), "2026-12-24"]
+	])("forecasts for a storm arriving on %s the night its aurora will light: %s", async (arrival, day) => {
+		vi.mocked(sources.fetchDonkiForecasts).mockResolvedValue([{
+			arrival, kp: 7
+		}]);
+		await SkyRefresh.run(NOW);
+		expect(ofType(SKY_EVENT_TYPES.AURORA_FORECAST)).toEqual([day]);
+
+		vi.mocked(sources.fetchNoaaKp).mockResolvedValue([{
+			date: arrival, kp: 7
+		}]);
+		await SkyRefresh.run(arrival);
+		expect(ofType(SKY_EVENT_TYPES.AURORA)).toEqual([day]);
+	});
+
 	it("adds the full moons and eclipses of the week", async () => {
 		await SkyRefresh.run(new Date(2027, 1, 18, 12, 0));
 		expect(ofType(SKY_EVENT_TYPES.FULL_MOON)).toEqual(["2027-02-20"]);

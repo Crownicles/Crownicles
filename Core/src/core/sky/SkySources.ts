@@ -47,11 +47,12 @@ function fetchCad(query: string, hazardous: boolean): Promise<CloseApproach[]> {
 }
 
 /**
- * Daily asteroids from the CAD API, the hazardous ones being asked apart since CAD does not flag them
+ * Approaches from the CAD API with the hazardous ones flagged, asked apart since CAD does not flag them. JPL takes one
+ * request at a time
  */
-export async function fetchCadDailyApproaches(from: Date): Promise<CloseApproach[]> {
-	const query = `date-min=${apiDate(from)}&date-max=${apiDate(addDays(from, SkyConstants.CALENDAR_DAYS + 1))}&dist-max=${CAD_DAILY_MAX_DISTANCE_AU}`;
-	const [approaches, hazardous] = await Promise.all([fetchCad(query, false), fetchCad(`${query}&pha=true`, true)]);
+async function fetchFlaggedCad(query: string): Promise<CloseApproach[]> {
+	const approaches = await fetchCad(query, false);
+	const hazardous = await fetchCad(`${query}&pha=true`, true);
 	const hazardousDesignations = new Set(hazardous.map(approach => approach.designation));
 	return approaches.map(approach => ({
 		...approach,
@@ -60,12 +61,19 @@ export async function fetchCadDailyApproaches(from: Date): Promise<CloseApproach
 }
 
 /**
+ * Daily asteroids from the CAD API
+ */
+export function fetchCadDailyApproaches(from: Date): Promise<CloseApproach[]> {
+	return fetchFlaggedCad(`date-min=${apiDate(from)}&date-max=${apiDate(addDays(from, SkyConstants.CALENDAR_DAYS + 1))}&dist-max=${CAD_DAILY_MAX_DISTANCE_AU}`);
+}
+
+/**
  * Passes closer than the Moon from the CAD API, known at least the given days ahead
  */
 export function fetchCadGrazers(now: Date): Promise<CloseApproach[]> {
 	const from = addDays(now, SkyConstants.GRAZER.MIN_NOTICE_DAYS);
 	const until = addDays(now, SkyConstants.CALENDAR_DAYS + 1);
-	return fetchCad(`date-min=${apiDate(from)}&date-max=${apiDate(until)}&dist-max=${SkyConstants.GRAZER.MAX_DISTANCE_LUNAR}LD`, false);
+	return fetchFlaggedCad(`date-min=${apiDate(from)}&date-max=${apiDate(until)}&dist-max=${SkyConstants.GRAZER.MAX_DISTANCE_LUNAR}LD`);
 }
 
 export function fetchFireballs(since: Date): Promise<FireballRecord[]> {

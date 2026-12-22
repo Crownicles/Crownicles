@@ -25,7 +25,7 @@ import {
 	CloseApproach, FireballRecord, KpMeasure, SolarStormForecast
 } from "./SkyParsers";
 import {
-	addDays, closestNight, dayKey, isNight, nextNightAfter, nightOfDay, startOfDay
+	addDays, closestNight, dayKey, nextNightAfter, nightOfDay, startOfDay
 } from "./SkyNights";
 import {
 	auroraBandOfKp, grazerWindow, pickDayObject, pickFireballRoad, pickGrazers, pickRendezvous, toSkyAsteroid
@@ -399,8 +399,8 @@ async function refreshAuroraForecasts(now: Date): Promise<void> {
 	const forecasts = await fetchDonkiForecasts(now).catch(() => []);
 	const until = addDays(now, SkyConstants.AURORA.FORECAST_DAYS);
 	for (const forecast of forecasts.filter(candidate => isWorthAnnouncing(candidate, now, until))) {
-		// A storm arriving by day lights the coming night
-		const night = isNight(forecast.arrival) ? closestNight(forecast.arrival) : nextNightAfter(forecast.arrival);
+		// The night its aurora will light once the storm is measured, as planAurora does
+		const night = nextNightAfter(forecast.arrival);
 		await SkyEvents.planIfAbsent({
 			type: SKY_EVENT_TYPES.AURORA_FORECAST,
 			externalId: dayKey(night.day),
