@@ -33,6 +33,11 @@ vi.mock("../../../../Lib/src/logs/CrowniclesLogger", () => ({
 	}
 }));
 
+// The models are not initialized here: a transaction only runs its body
+vi.mock("../../../../Lib/src/database/ModelUtils", () => ({
+	getModelSequelize: () => ({ transaction: (body: () => Promise<void>) => body() })
+}));
+
 // Noon, server time, in the middle of a quiet week
 const NOW = new Date(2026, 11, 22, 12, 0);
 
@@ -54,6 +59,7 @@ const weekOfPasses = Array.from({ length: 8 }, (_unused, index) => approach(`202
 describe("sky calendar refresh", () => {
 	let memory: SkyMemory;
 	let watchStart: number;
+	let historyRecorded: number;
 	let contribute: ReturnType<typeof vi.spyOn>;
 
 	beforeEach(() => {
@@ -65,6 +71,13 @@ describe("sky calendar refresh", () => {
 			watchStart = value;
 			return Promise.resolve();
 		});
+		historyRecorded = 1;
+		vi.spyOn(Settings.SKY_FIREBALL_HISTORY_RECORDED, "getValue").mockImplementation(() => Promise.resolve(historyRecorded));
+		vi.spyOn(Settings.SKY_FIREBALL_HISTORY_RECORDED, "setValue").mockImplementation(value => {
+			historyRecorded = value;
+			return Promise.resolve();
+		});
+		vi.spyOn(BlessingManager.getInstance(), "reload").mockResolvedValue(undefined);
 		contribute = vi.spyOn(BlessingManager.getInstance(), "contributeFromSky").mockResolvedValue(false);
 		vi.spyOn(BlessingManager.getInstance(), "canSkyFeedPool").mockReturnValue(true);
 		vi.spyOn(CrowniclesCoreMetrics, "setSkyCalendarDaysAhead").mockImplementation(() => undefined);
@@ -173,6 +186,7 @@ describe("sky calendar refresh", () => {
 
 		it("keeps the fireballs known when the watch begins as already fallen", async () => {
 			watchStart = 0;
+			historyRecorded = 0;
 			vi.mocked(sources.fetchFireballs).mockResolvedValue([record("old", new Date(NOW.getTime() - 10 * DAY))]);
 			await SkyRefresh.run(NOW);
 			expect(watchStart).toBe(NOW.getTime());
@@ -205,11 +219,16 @@ describe("sky calendar refresh", () => {
 			expect(fireballs[0].startDate.getTime()).toBeLessThan(NOW.getTime() + DAY);
 		});
 
-		it("waits for the watch to start before judging the sky empty", async () => {
+		it("counts the drought from the first day, even with the service down since then", async () => {
 			watchStart = 0;
+			historyRecorded = 0;
 			vi.mocked(sources.fetchFireballs).mockRejectedValue(new Error("down"));
 			await SkyRefresh.run(NOW);
+			expect(watchStart).toBe(NOW.getTime());
 			expect(ofType(SKY_EVENT_TYPES.FIREBALL)).toEqual([]);
+
+			await SkyRefresh.run(new Date(NOW.getTime() + SkyConstants.FIREBALL.DROUGHT_DAYS * DAY));
+			expect(memory.events.filter(event => event.type === SKY_EVENT_TYPES.FIREBALL).map(event => event.source)).toEqual([SKY_SOURCES.FALLBACK]);
 		});
 	});
 

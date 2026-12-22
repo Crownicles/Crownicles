@@ -38,8 +38,12 @@ vi.mock("../../../src/app", () => ({
 	}
 }));
 
-vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", async () => ({
-	withLockedPlayerAndMissionsSafe: (await import("../smallEvents/SmallEventHarness")).lockedPlayerPassthrough
+// The row the lock reads again, when it differs from the one of the command
+const locked = vi.hoisted(() => ({ player: null as unknown }));
+
+vi.mock("../../../src/core/utils/withLockedPlayerAndMissionsSafe", () => ({
+	withLockedPlayerAndMissionsSafe: (player: unknown, _context: string, body: (lockedPlayer: unknown) => Promise<void>): Promise<void> =>
+		body(locked.player ?? player)
 }));
 
 // A night of the game, with the Moon nearly full, far enough from a change of phase for any time zone
@@ -61,6 +65,7 @@ describe("observing the sky", () => {
 	beforeEach(() => {
 		vi.useFakeTimers({ toFake: ["Date"] });
 		vi.setSystemTime(NOW);
+		locked.player = null;
 		memory = mockSkyMemory();
 		player = createTestPlayer({ money: 0 });
 		memory.items.add(`${player.id}:${SPECIAL_ITEMS.TELESCOPE}`);
@@ -171,6 +176,20 @@ describe("observing the sky", () => {
 		expect((await observe()).res.observation?.event.details.type).toBe(SKY_EVENT_TYPES.FULL_MOON);
 		player.mapLinkId = MapLinkDataController.instance.getLinksOfMainContinent()[0].id;
 		expect((await observe()).res.observation?.event.details.type).toBe(SKY_EVENT_TYPES.AURORA);
+	});
+
+	it("judges the zone of an aurora from the road the player is on once locked", async () => {
+		memory.add(SKY_EVENT_TYPES.AURORA, {
+			kp: 9, band: AURORA_BANDS.CONTINENT
+		});
+		player.mapLinkId = MapLinkDataController.instance.getLinksOfMainContinent()[0].id;
+
+		// A report moved the player off the continent before the lock was taken
+		locked.player = {
+			...player, mapLinkId: 0
+		};
+		expect((await observe()).res.observation).toBeUndefined();
+		expect(memory.observations).toEqual([]);
 	});
 
 	describe("the pet watching an aurora", () => {

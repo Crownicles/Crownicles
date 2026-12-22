@@ -11,6 +11,7 @@ import type { PetEntity as PetEntityType } from "../../src/core/database/game/mo
 import type { SkyEvent as SkyEventType_ } from "../../src/core/database/game/models/SkyEvent";
 import type { PlayerSkyObservation as PlayerSkyObservationType } from "../../src/core/database/game/models/PlayerSkyObservation";
 import type { PlayerSpecialItem as PlayerSpecialItemType } from "../../src/core/database/game/models/PlayerSpecialItem";
+import type { GlobalBlessing as GlobalBlessingType } from "../../src/core/database/game/models/GlobalBlessing";
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
 import {
 	AURORA_BANDS, SKY_EVENT_TYPES, SKY_SOURCES, SkyConstants
@@ -26,6 +27,7 @@ type BlessingModule = typeof import("../../src/core/blessings/BlessingManager");
 type MapLinkModule = typeof import("../../src/data/MapLink");
 type LogsReadModule = typeof import("../../src/core/database/logs/LogsReadRequests");
 type MapCacheModule = typeof import("../../src/core/maps/MapCache");
+type SkyRefreshModule = typeof import("../../src/core/sky/SkyRefresh");
 
 const RACERS = 6;
 
@@ -194,5 +196,34 @@ describe("sky observations under concurrency", () => {
 		const grazer = (await SkyEvent.findOne())!;
 		const claims = await Promise.all(Array.from({ length: RACERS }, () => SkyEvents.claimContribution(grazer.id, new Date())));
 		expect(claims.filter(Boolean)).toHaveLength(1);
+	});
+
+	it("keeps the share of a grazer for the next run when the pool fails to save", async () => {
+		const models = env.crownicles.gameDatabase.sequelize.models;
+		const GlobalBlessing = models.GlobalBlessing as ModelStatic<GlobalBlessingType>;
+		await GlobalBlessing.update({
+			poolAmount: 0, poolThreshold: 10_000, activeBlessingType: 0, lastBlessingTriggeredAt: null
+		}, { where: { id: 1 } });
+		const manager = loadProductionModule<BlessingModule>("core/blessings/BlessingManager").BlessingManager.getInstance();
+		await manager.reload();
+		await running(SKY_EVENT_TYPES.GRAZER, {
+			asteroid: {
+				name: "Testum", distanceLunar: 1, diameterMeters: 5, hazardous: false, closeApproach: Date.now() - 1000
+			}
+		});
+		const feed = loadProductionModule<SkyRefreshModule>("core/sky/SkyRefresh").feedPoolWithGrazers;
+		const save = vi.spyOn(GlobalBlessing.prototype, "save").mockRejectedValueOnce(new Error("database lost"));
+
+		await expect(feed(new Date())).rejects.toThrow("database lost");
+		expect((await SkyEvent.findOne())!.contributedAt).toBeNull();
+		expect(manager.getPoolAmount()).toBe(0);
+
+		save.mockRestore();
+		await feed(new Date());
+		await feed(new Date());
+		expect((await SkyEvent.findOne())!.contributedAt).not.toBeNull();
+		const share = 10_000 * SkyConstants.GRAZER.POOL_SHARE.MIN;
+		expect(manager.getPoolAmount()).toBe(share);
+		expect((await GlobalBlessing.findByPk(1))!.poolAmount).toBe(share);
 	});
 });

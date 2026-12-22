@@ -33,6 +33,8 @@ import {
 import {
 	findEclipses, findFullMoons
 } from "./SkyAstronomy";
+import { getModelSequelize } from "../../../../Lib/src/database/ModelUtils";
+import { SkyAsteroid } from "../../../../Lib/src/types/SkyEvent";
 
 /** Sources asked a few times a day only, the others are followed at each run */
 const SLOW_REFRESH_INTERVAL = hoursToMilliseconds(SkyConstants.SLOW_REFRESH_HOURS);
@@ -269,25 +271,36 @@ async function recordPastFireball(record: FireballRecord): Promise<void> {
 }
 
 /**
- * A fireball falls in the game when it appears in the data of NASA
- * @returns the date the watch of fireballs began, null while it could not start
+ * When the watch of the fireballs began, starting it now if needed. It does not wait for NASA to answer: a service down
+ * from the start is a drought too
  */
-async function watchFireballs(now: Date): Promise<Date | null> {
+async function getFireballWatchStart(now: Date): Promise<Date> {
 	const watchStart = await Settings.SKY_FIREBALL_WATCH_START.getValue();
+	if (watchStart) {
+		return new Date(watchStart);
+	}
+	await Settings.SKY_FIREBALL_WATCH_START.setValue(now.getTime());
+	return now;
+}
+
+/**
+ * A fireball falls in the game when it appears in the data of NASA. Those already known at the first answer are history
+ */
+async function readFireballs(now: Date): Promise<void> {
 	let records: FireballRecord[];
 	try {
 		records = await fetchFireballs(new Date(now.getTime() - daysToMilliseconds(asDays(SkyConstants.FIREBALL.HISTORY_DAYS))));
 	}
 	catch {
-		return watchStart ? new Date(watchStart) : null;
+		return;
 	}
 
-	if (!watchStart) {
+	if (!await Settings.SKY_FIREBALL_HISTORY_RECORDED.getValue()) {
 		for (const record of records) {
 			await recordPastFireball(record);
 		}
-		await Settings.SKY_FIREBALL_WATCH_START.setValue(now.getTime());
-		return now;
+		await Settings.SKY_FIREBALL_HISTORY_RECORDED.setValue(1);
+		return;
 	}
 
 	for (const record of records) {
@@ -298,7 +311,6 @@ async function watchFireballs(now: Date): Promise<Date | null> {
 			source: SKY_SOURCES.FIREBALL
 		});
 	}
-	return new Date(watchStart);
 }
 
 /**
@@ -319,10 +331,9 @@ async function planFallbackFireball(watchStart: Date, now: Date): Promise<void> 
 }
 
 async function refreshFireballs(now: Date): Promise<void> {
-	const watchStart = await watchFireballs(now);
-	if (watchStart) {
-		await planFallbackFireball(watchStart, now);
-	}
+	const watchStart = await getFireballWatchStart(now);
+	await readFireballs(now);
+	await planFallbackFireball(watchStart, now);
 }
 
 /**
@@ -415,12 +426,38 @@ export async function feedPoolWithGrazers(now: Date): Promise<void> {
 
 async function feedPoolWithGrazer(grazer: SkyEvent, now: Date, delay: number): Promise<void> {
 	const { asteroid } = grazer.getPayload<typeof SKY_EVENT_TYPES.GRAZER>();
-	if (!isDueToFeedPool(grazer, now.getTime() - asteroid.closeApproach, delay) || !BlessingManager.getInstance().canSkyFeedPool()) {
+	const blessingManager = BlessingManager.getInstance();
+	if (!isDueToFeedPool(grazer, now.getTime() - asteroid.closeApproach, delay) || !blessingManager.canSkyFeedPool()) {
 		return;
 	}
-	if (await SkyEvents.claimContribution(grazer.id, now)) {
-		await BlessingManager.getInstance().contributeFromSky(asteroid);
+
+	// The claim and the pool commit together: a failure leaves the share to add at the next run
+	try {
+		await getModelSequelize(SkyEvent).transaction(async () => {
+			// An offering may have filled the pool while the claim was being written, which undoes the claim
+			if (await SkyEvents.claimContribution(grazer.id, now) && !await addShareToOpenPool(asteroid)) {
+				throw new Error("The blessing pool closed while the grazer was feeding it");
+			}
+		});
 	}
+	catch (error) {
+		await blessingManager.reload();
+		throw error;
+	}
+}
+
+/**
+ * @returns false when the pool can not be fed anymore
+ */
+async function addShareToOpenPool(asteroid: SkyAsteroid): Promise<boolean> {
+	const blessingManager = BlessingManager.getInstance();
+	if (!blessingManager.canSkyFeedPool()) {
+		return false;
+	}
+
+	// Nothing is awaited between the check and the change of the pool: no offering can slip in between
+	await blessingManager.contributeFromSky(asteroid);
+	return true;
 }
 
 /**

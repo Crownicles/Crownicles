@@ -187,6 +187,14 @@ export abstract class Settings {
 	);
 
 	/**
+	 * Whether the fireballs which fell before the watch started were recorded (0 = not yet, 1 = done)
+	 */
+	public static readonly SKY_FIREBALL_HISTORY_RECORDED = new SettingClassNumber(
+		"skyFireballHistoryRecorded",
+		(): Promise<number> => Promise.resolve(0)
+	);
+
+	/**
 	 * The city where the enchanter is currently located
 	 */
 	public static readonly ENCHANTER_CITY = new SettingClassString(

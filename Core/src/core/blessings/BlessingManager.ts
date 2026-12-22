@@ -28,6 +28,7 @@ import { Players } from "../database/game/models/Player";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { SkyAsteroid } from "../../../../Lib/src/types/SkyEvent";
 import { grazerPoolShare } from "../sky/SkyPlanning";
+import { scheduleAfterCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
 
 const FORCED_BLESSING_DURATION_HOURS = asHours(12);
 
@@ -193,6 +194,14 @@ export class BlessingManager {
 	}
 
 	/**
+	 * Read the pool again from the database, after a change of it was rolled back
+	 */
+	async reload(): Promise<void> {
+		this.cachedBlessing = await GlobalBlessings.get();
+		await this.rebuildContributionsTracker();
+	}
+
+	/**
 	 * Whether a grazer can feed the pool: as with the oracle, there is at most one blessing a day, and an ended blessing
 	 * must be closed first, for closing it empties the pool
 	 */
@@ -296,18 +305,19 @@ export class BlessingManager {
 		// Clear contributions for the new cycle
 		this.contributionsTracker.clear();
 
-		// Send announcement
-		PacketUtils.announce(
-			makePacket(BlessingAnnouncementPacket, {
-				blessingType,
-				triggeredByKeycloakId,
-				durationHours,
-				topContributorKeycloakId: topContributor?.keycloakId ?? "",
-				topContributorAmount: topContributor?.amount ?? 0,
-				totalContributors
-			}),
-			MqttTopicUtils.getDiscordBlessingAnnouncementTopic(botConfig.PREFIX)
-		);
+		// Announced once the pool is committed: a rolled back change announces nothing
+		const announcement = makePacket(BlessingAnnouncementPacket, {
+			blessingType,
+			triggeredByKeycloakId,
+			durationHours,
+			topContributorKeycloakId: topContributor?.keycloakId ?? "",
+			topContributorAmount: topContributor?.amount ?? 0,
+			totalContributors
+		});
+		scheduleAfterCommit(() => {
+			PacketUtils.announce(announcement, MqttTopicUtils.getDiscordBlessingAnnouncementTopic(botConfig.PREFIX));
+			return Promise.resolve();
+		}, error => CrowniclesLogger.errorWithObj("Blessing announcement failed", error));
 
 		// Log activation
 		crowniclesInstance.logsDatabase.logBlessingActivation({

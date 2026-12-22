@@ -31,13 +31,14 @@ import { SkyEventView } from "../../../../Lib/src/types/SkyEvent";
  * Observe the running event of the sky the player has not seen yet, if any
  */
 async function observeSky(response: CrowniclesPacket[], player: Player, now: Date): Promise<SkyObservationResult | undefined> {
-	const event = await findEventToObserve(player, now);
-	if (!event) {
-		return undefined;
-	}
 	const petId = player.petId;
 	let observation: SkyObservationResult | undefined;
 	await withLockedPlayerAndMissionsSafe(player, "observeSky", async lockedPlayer => {
+		// Chosen under the lock: a report may have moved the player, and an aurora is only seen from its zone
+		const event = await findEventToObserve(lockedPlayer, now);
+		if (!event) {
+			return;
+		}
 		const pet = petId ? await PetEntities.getById(petId) : null;
 		observation = await observeSkyEventUnderLock(lockedPlayer, response, event, pet);
 		await lockedPlayer.save();
