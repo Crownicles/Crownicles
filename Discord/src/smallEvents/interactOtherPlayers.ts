@@ -15,6 +15,7 @@ import {
 } from "../../../Lib/src/packets/smallEvents/SmallEventInteractOtherPlayers";
 import { DisplayUtils } from "../utils/DisplayUtils";
 import { resolveKeycloakPlayerName } from "../utils/KeycloakPlayerUtils";
+import { getRandomSmallEventText } from "../utils/SmallEventUtils";
 
 export async function interactOtherPlayerGetPlayerDisplay(keycloakId: string, rank: number | undefined, lng: Language): Promise<string> {
 	const pseudo = await resolveKeycloakPlayerName(keycloakId, lng);
@@ -33,9 +34,10 @@ export async function interactOtherPlayersCollector(context: PacketContext, pack
 
 	const embed = new CrowniclesSmallEventEmbed(
 		"interactOtherPlayers",
-		StringUtils.getRandomTranslation(
+		getRandomSmallEventText(
 			"smallEvents:interactOtherPlayers.poor",
 			lng,
+			packet.sceneries,
 			{ playerDisplay }
 		),
 		interaction.user,
@@ -59,14 +61,15 @@ export async function interactOtherPlayersCollector(context: PacketContext, pack
 /**
  * Handles the case where no player is found for the interaction
  * @param interaction
+ * @param packet
  * @param lng
  */
-export async function handleNoPlayerInteraction(interaction: CrowniclesInteraction, lng: Language): Promise<void> {
+export async function handleNoPlayerInteraction(interaction: CrowniclesInteraction, packet: SmallEventInteractOtherPlayersPacket, lng: Language): Promise<void> {
 	await interaction.editReply({
 		embeds: [
 			new CrowniclesSmallEventEmbed(
 				"interactOtherPlayers",
-				StringUtils.getRandomTranslation("smallEvents:interactOtherPlayers.no_one", lng),
+				getRandomSmallEventText("smallEvents:interactOtherPlayers.no_one", lng, packet.sceneries),
 				interaction.user,
 				lng
 			)
@@ -86,7 +89,7 @@ export async function handleEffectInteraction(interaction: CrowniclesInteraction
 		embeds: [
 			new CrowniclesSmallEventEmbed(
 				"interactOtherPlayers",
-				StringUtils.getRandomTranslation(`smallEvents:interactOtherPlayers.effect.${packet.data!.effectId}`, lng, { playerDisplay }),
+				getRandomSmallEventText(`smallEvents:interactOtherPlayers.effect.${packet.data!.effectId}`, lng, packet.sceneries, { playerDisplay }),
 				interaction.user,
 				lng
 			)
@@ -108,9 +111,10 @@ export async function handleOtherInteractions(interaction: CrowniclesInteraction
 		embeds: [
 			new CrowniclesSmallEventEmbed(
 				"interactOtherPlayers",
-				StringUtils.getRandomTranslation(
+				getRandomSmallEventText(
 					`smallEvents:interactOtherPlayers.${InteractOtherPlayerInteraction[packet.playerInteraction!].toLowerCase()}`,
 					lng,
+					packet.sceneries,
 					{
 						playerDisplay,
 						level: data.level,

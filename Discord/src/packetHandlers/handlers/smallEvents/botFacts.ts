@@ -2,8 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import i18n from "../../../translations/i18n";
 import { SmallEventBotFactsPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventBotFactsPacket";
 import { DisplayUtils } from "../../../utils/DisplayUtils";
@@ -17,8 +18,8 @@ export default class BotFactsSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					"botFacts",
-					getRandomSmallEventIntro(lng)
-					+ StringUtils.getRandomTranslation("smallEvents:botFacts.stories", lng, {
+					getRandomSmallEventIntro(lng, packet.sceneries)
+					+ getRandomSmallEventText("smallEvents:botFacts.stories", lng, packet.sceneries, {
 						botFact: i18n.t(`smallEvents:botFacts.possibleInfo.${packet.information}`, {
 							lng,
 							count: packet.infoNumber,

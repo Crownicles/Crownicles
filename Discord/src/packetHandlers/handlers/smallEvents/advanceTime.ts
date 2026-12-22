@@ -3,8 +3,9 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { SmallEventAdvanceTimePacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventAdvanceTimePacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import i18n from "../../../translations/i18n";
 
 export default class AdvanceTimeSmallEventHandler {
@@ -16,8 +17,8 @@ export default class AdvanceTimeSmallEventHandler {
 		}
 		const lng = interaction.userLanguage;
 		const timeDisplay = i18n.formatDuration(packet.amount, lng);
-		const description = getRandomSmallEventIntro(lng)
-			+ StringUtils.getRandomTranslation("smallEvents:advanceTime.stories", lng, {
+		const description = getRandomSmallEventIntro(lng, packet.sceneries)
+			+ getRandomSmallEventText("smallEvents:advanceTime.stories", lng, packet.sceneries, {
 				time: packet.amount,
 				timeDisplay
 			});

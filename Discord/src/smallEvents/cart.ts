@@ -4,10 +4,12 @@ import { MessagesUtils } from "../utils/MessagesUtils";
 import { DiscordCollectorUtils } from "../utils/DiscordCollectorUtils";
 import { SmallEventCartPacket } from "../../../Lib/src/packets/smallEvents/SmallEventCartPacket";
 import { CrowniclesSmallEventEmbed } from "../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../utils/StringUtils";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import i18n from "../translations/i18n";
-import { getRandomSmallEventIntro } from "../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../utils/SmallEventUtils";
+import { StringUtils } from "../utils/StringUtils";
 import {
 	DisplayedDestination, ReactionCollectorCartPacket
 } from "../../../Lib/src/packets/interaction/ReactionCollectorCart";
@@ -43,8 +45,8 @@ export async function cartCollector(context: PacketContext, packet: ReactionColl
 
 	const embed = new CrowniclesSmallEventEmbed(
 		"cart",
-		getRandomSmallEventIntro(lng)
-		+ StringUtils.getRandomTranslation(`smallEvents:cart.${getCartOfferStory(data.displayedDestination)}`, lng, {
+		getRandomSmallEventIntro(lng, packet.sceneries)
+		+ getRandomSmallEventText(`smallEvents:cart.${getCartOfferStory(data.displayedDestination)}`, lng, packet.sceneries, {
 			price: data.price,
 			moneyEmote: CrowniclesIcons.unitValues.money,
 			destination: getDestinationDisplay(data.displayedDestination, lng)
@@ -100,7 +102,7 @@ export async function cartResult(packet: SmallEventCartPacket, context: PacketCo
 		embeds: [
 			new CrowniclesSmallEventEmbed(
 				"cart",
-				StringUtils.getRandomTranslation(`smallEvents:cart.${story}`, lng) + gainScoreText,
+				getRandomSmallEventText(`smallEvents:cart.${story}`, lng, packet.sceneries) + gainScoreText,
 				interaction.user,
 				lng
 			)

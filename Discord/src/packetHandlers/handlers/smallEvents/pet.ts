@@ -2,7 +2,6 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
 import {
 	baseMoney, withMoneyBlessing
 } from "../../../utils/MoneyDisplayUtils";
@@ -15,6 +14,7 @@ import { Badge } from "../../../../../Lib/src/types/Badge";
 import {
 	formatDamage, withDamageCause
 } from "../../../utils/AlterationDisplayUtils";
+import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
 
 const PET_TIME_INTERACTIONS = new Set([
 	"gainTime",
@@ -32,7 +32,7 @@ export default class PetSmallEventHandler {
 		const amountDisplay = packet.amount && PET_TIME_INTERACTIONS.has(packet.interactionName)
 			? i18n.formatDuration(packet.amount, lng)
 			: amount;
-		const story = StringUtils.getRandomTranslation(`smallEvents:pet.stories.${packet.interactionName}`, lng, {
+		const story = getRandomSmallEventText(`smallEvents:pet.stories.${packet.interactionName}`, lng, packet.sceneries, {
 			context: packet.petSex,
 			pet: PetUtils.petToShortString(lng, packet.petNickname, packet.petTypeId, packet.petSex),
 			amount,

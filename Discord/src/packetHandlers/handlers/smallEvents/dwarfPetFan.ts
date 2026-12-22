@@ -2,13 +2,13 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
 import {
 	baseMoney, withMoneyBlessing
 } from "../../../utils/MoneyDisplayUtils";
 import i18n from "../../../translations/i18n";
 import { PetUtils } from "../../../utils/PetUtils";
 import { SmallEventDwarfPetFanPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventDwarfPetFanPacket";
+import { getRandomSmallEventText } from "../../../utils/SmallEventUtils";
 
 export default class DwarfPetFanSmallEventHandler {
 	@packetHandler(SmallEventDwarfPetFanPacket)
@@ -24,8 +24,8 @@ export default class DwarfPetFanSmallEventHandler {
 				lng, amount: baseMoney(packet.amount, packet.moneyBlessingBonus)
 			})
 			: "";
-		const intro = StringUtils.getRandomTranslation("smallEvents:dwarfPetFan.intro", lng);
-		const story = StringUtils.getRandomTranslation(`smallEvents:dwarfPetFan.${packet.interactionName}`, lng, {
+		const intro = getRandomSmallEventText("smallEvents:dwarfPetFan.intro", lng, packet.sceneries);
+		const story = getRandomSmallEventText(`smallEvents:dwarfPetFan.${packet.interactionName}`, lng, packet.sceneries, {
 			...packet.petTypeId !== undefined && packet.petSex
 				? {
 					context: packet.petSex,

@@ -4,7 +4,9 @@ import { DiscordCache } from "../bot/DiscordCache";
 import { MessagesUtils } from "../utils/MessagesUtils";
 import i18n from "../translations/i18n";
 import { CrowniclesSmallEventEmbed } from "../messages/CrowniclesSmallEventEmbed";
-import { getRandomSmallEventIntro } from "../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../utils/SmallEventUtils";
 import { DiscordCollectorUtils } from "../utils/DiscordCollectorUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { StringUtils } from "../utils/StringUtils";
@@ -22,8 +24,8 @@ export async function limogesCollector(context: PacketContext, packet: ReactionC
 	const data = packet.data.data;
 	const lng = interaction.userLanguage;
 
-	const intro = getRandomSmallEventIntro(lng);
-	const story = StringUtils.getRandomTranslation("smallEvents:limoges.stories", lng);
+	const intro = getRandomSmallEventIntro(lng, packet.sceneries);
+	const story = getRandomSmallEventText("smallEvents:limoges.stories", lng, packet.sceneries);
 	const question = getChoiceLabel(i18n.t(`smallEvents:limoges.questions.${data.questionId}`, { lng }), data.choicesMasked, lng, "smallEvents:limoges.maskedQuestions");
 	const description = `${intro}${story}\n\n${question}`;
 
@@ -50,13 +52,13 @@ export async function limogesResult(packet: SmallEventLimogesPacket, context: Pa
 		if (!packet.reward) {
 			throw new Error("Missing reward for successful Limoges small event outcome");
 		}
-		outcome = StringUtils.getRandomTranslation("smallEvents:limoges.successStories", lng, {
+		outcome = getRandomSmallEventText("smallEvents:limoges.successStories", lng, packet.sceneries, {
 			experience: packet.reward.experience,
 			score: packet.reward.score
 		});
 	}
 	else if (!packet.penalty) {
-		outcome = i18n.t("smallEvents:limoges.failureFallback", { lng });
+		outcome = getRandomSmallEventText("smallEvents:limoges.failureFallback", lng, packet.sceneries);
 	}
 	else {
 		const amount = formatDamage(packet.penalty.amount, packet.extraDamage, lng);
