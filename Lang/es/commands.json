@@ -1200,15 +1200,16 @@
         "enterButton": "Acercarse al herrero real",
         "title": "{{pseudo}}frente al herrero real",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} El herrero real apenas te mira de reojo, evalúa tu aspecto de nivel {{playerLevel}} y vuelve a su trabajo. Su arte está reservado únicamente a los aventureros que hayan alcanzado el **nivel 100**: vuelve cuando seas digno de su forja.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} El herrero real apenas te mira: para tu equipo, tendrás que volver en el **nivel 100**. Entonces ve los cristales de Brann en tu mano y te hace una señal para que te acerques.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} El herrero real sopesa tu equipo, arquea una ceja y lo vuelve a dejar en su sitio. Mientras no le traigas una pieza que ya esté en el **nivel 4**, no tiene nada que hacer por ti: vuelve cuando hayas llevado un equipo hasta su máximo clásico.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} El herrero real examina tu arsenal y asiente con la cabeza con respeto. Todas tus armas están ya en el **nivel 5**: no tiene nada más que ofrecerte, salvo sus felicitaciones.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} El herrero real te reconoce como uno de los suyos y saca sus herramientas con incrustaciones de oro. Acepta mejorar tu equipamiento de nivel 4 hasta el **nivel 5**, a cambio de oro, materiales **y** gemas.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Ver equipos subvencionables",
         "upgradeDescription": "El herrero real detallará el coste, los materiales y las gemas necesarios para cada una de tus piezas de nivel 4.",
         "veilSettingLabel": "Hacer engastar los cristales de Brann",
-        "veilSettingDescription": "El herrero real reconoce el trabajo de Brann. Acepta montar los cristales en el velo por **{{price, number}}** {emote:unitValues.money}.",
+        "veilSettingDescription": "El herrero real reconoce el trabajo de Brann. Acepta montar los cristales por **{{price, number}}** {emote:unitValues.money}. Tienes **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Engastar",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} El herrero real monta los cristales uno a uno en el velo y te lo devuelve, bien doblado. Pagas **{{price, number}}** {emote:unitValues.money}. Solo te queda encontrar a Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} El herrero real monta los cristales uno a uno en una cadena de plata y te la da. Pagas **{{price, number}}** {emote:unitValues.money}. Solo te queda encontrar a Brann.",
         "upgradeTitle": "{{pseudo}}el taller del herrero real",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} El herrero real te invita a designar el equipo que llevarás en el nivel 5.\n\n{emote:unitValues.money} Tienes **{{money, number}}** {emote:unitValues.money} {{ ~ ~ }** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "niv. {{currentLevel}} -> niv. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -2659,7 +2660,7 @@
             },
             "duel": {
               "label": "Vencer a Sorren",
-              "hint": "*Brann te espera en los caminos del continente con su viejo rival. Guarda suficiente energía para este combate.*"
+              "hint": "*Brann te espera en los caminos del continente con su viejo rival.*\n• Tener al menos el {{energyPercent}} % de tu energía"
             }
           }
         }

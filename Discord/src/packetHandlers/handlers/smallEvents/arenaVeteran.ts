@@ -27,7 +27,9 @@ function getStepLabel(stepId: VeilQuestStepId, lng: Language): string {
 }
 
 function buildRandomStory(key: string): StoryBuilder {
-	return (_packet, lng) => StringUtils.getRandomTranslation(`smallEvents:arenaVeteran.${key}`, lng);
+	return (_packet, lng) => StringUtils.getRandomTranslation(`smallEvents:arenaVeteran.${key}`, lng, {
+		energyPercent: VeilTalismanConstants.DUEL_MINIMAL_ENERGY_PERCENT
+	});
 }
 
 const STORY_BUILDERS: Record<ArenaVeteranInteraction, StoryBuilder> = {

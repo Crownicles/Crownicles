@@ -159,6 +159,7 @@ describe("AiPlayerFighter", () => {
 			const defender = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS);
 			await defender.loadStats();
 			expect(defender.getAffection()).toBeNull();
+			expect(defender.applyAffectionStartingState()).toBe(false);
 
 			const attacker = new AiPlayerFighter(scaredPlayer(60_000), AI_CLASS);
 			attacker.setFightRole(FightConstants.FIGHT_ROLES.ATTACKER);

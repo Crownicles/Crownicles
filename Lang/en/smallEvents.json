@@ -2899,7 +2899,7 @@
       "veilWeave": "Brann listens to the story of your fights and rubs his leg: he has been through the same. He takes a small wooden frame out of his bag. He can weave the veil as soon as you bring him what it takes.",
       "islandBosses": "Sitting in the grass, Brann weaves the veil before your eyes. Before going any further, he wants to know if you can stand up to someone stronger than you. He asks you to defeat **island bosses**, all different.",
       "crystals": "Brann has you tell him about each of your fights on the islands and smiles for the first time. The veil is woven, but it does not hide anything yet. It takes stones and elemental tears to fool the eye of an opponent.",
-      "royalSetting": "Brann cuts the crystals with a small file and gives them back to you, wrapped in the veil. He cannot set them himself. The **royal blacksmith**, at the castle, will do it for **{{price, number}}** {emote:unitValues.money}.",
+      "royalSetting": "Brann cuts the crystals with a small file and gives them back to you. He keeps the veil, but he does not know how to set these stones. The **royal blacksmith**, at the castle, will do it for **{{price, number}}** {emote:unitValues.money}.",
       "duel": "Brann is waiting for you by the side of the road. Next to him, a man is watching you with his arms crossed: it is Sorren. Brann will give you the veil if you beat him. Sorren accepts the duel on one condition: you will start the fight with an open wound, like Brann on the day he lost his title."
     },
     "reminder": [
@@ -2911,12 +2911,12 @@
       "Brann wants to talk to you about the duel, but you jump at the slightest noise. He puts his hand on your shoulder: Sorren will wait until you have calmed down."
     ],
     "duelExhausted": [
-      "Brann watches you walk and sees that you can barely stand. He refuses to let you face Sorren in this state. The duel will wait until you have regained your strength."
+      "Brann watches you walk and finds you too tired to face Sorren. He will offer you the duel when you have at least **{{energyPercent}}%** of your energy."
     ],
     "duel": {
       "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, level **{{level}}**\n{emote:unitValues.energy} You have **{{energy, number}} / {{energyMax, number}}** energy left.\n\nDo you want to face him now?",
       "refused": "You would rather not fight now. Brann does not insist and signals to Sorren, who walks away. The duel will take place another time.",
-      "won": "Sorren drops his weapon and steps back. He looks at Brann, then leaves without a word. Brann puts the veil around your neck: he no longer needs to turn around at every noise.\n\nYou receive the $t(models:talisman.veil)! Your affliction no longer counts when a player attacks you.",
+      "won": "Sorren drops his weapon and steps back. He looks at Brann, then leaves without a word. Brann hangs the crystals on the veil and puts it around your neck: he no longer needs to turn around at every noise.\n\nYou receive the $t(models:talisman.veil)! Your affliction no longer counts when a player attacks you.",
       "lost": "Sorren puts his weapon away and leaves. Brann helps you up: he lost this fight too. He will offer you a rematch once you have regained your strength."
     },
     "advice": [

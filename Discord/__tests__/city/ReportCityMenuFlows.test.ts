@@ -711,7 +711,10 @@ describe("setting of the crystals of the veil talisman", () => {
 		});
 		const interaction = await openCity(overrides);
 		await click(interaction, ReportCityMenuIds.ROYAL_BLACKSMITH_MENU);
-		expect(renderedText(lastMessage(interaction))).toContain("Faire sertir les cristaux de Brann");
+		const text = renderedText(lastMessage(interaction));
+		expect(text).toContain("Faire sertir les cristaux de Brann");
+		expect(text).toContain("Puis il aperçoit les cristaux de Brann");
+		expect(text).not.toContain("Son art n'est réservé");
 		await click(interaction, RoyalBlacksmithMenuIds.VEIL_SETTING);
 		expect(sentReactionTypes(new ReactionCollectorCity(cityData(overrides)))).toEqual([ReactionCollectorRoyalBlacksmithVeilSettingReaction.name]);
 	});

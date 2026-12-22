@@ -1200,15 +1200,16 @@
         "enterButton": "Approach the Royal Blacksmith",
         "title": "{{pseudo}}, facing the royal blacksmith",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} The royal blacksmith barely glances at you, sizes up your level {{playerLevel}} appearance, and goes back to his work. His craft is reserved only for adventurers who have reached **level 100**: come back when you’re worthy of his forge.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} The royal blacksmith barely looks at you: for your equipment, you will have to come back at **level 100**. Then he notices Brann's crystals in your hand and waves you over.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} The royal blacksmith weighs your gear, raises an eyebrow, and sets it back down. Unless you bring him an item that’s already at **level 4**, there’s nothing he can do for you: come back after you’ve upgraded a piece of gear to its standard maximum level.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} The royal blacksmith examines your arsenal and nods respectfully. Each of your items is already at **level 5**: he has nothing more to offer you except his congratulations.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} The royal blacksmith recognizes you as one of his own and unfurls his gold-inlaid tools. He agrees to upgrade your level 4 gear to **level 5** in exchange for gold, materials, **and** gems.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "View eligible equipment",
         "upgradeDescription": "The Royal Blacksmith will tailor for you the necessities and gems needed for each of your Tier 4 parts.",
         "veilSettingLabel": "Have Brann's crystals set",
-        "veilSettingDescription": "The royal blacksmith recognizes Brann's work. He agrees to set the crystals on the veil for **{{price, number}}** {emote:unitValues.money}.",
+        "veilSettingDescription": "The royal blacksmith recognizes Brann's work. He agrees to set the crystals for **{{price, number}}** {emote:unitValues.money}. You have **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Have them set",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} The royal blacksmith sets the crystals one by one on the veil and hands it back to you, carefully folded. You pay **{{price, number}}** {emote:unitValues.money}. All that is left is to find Brann.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} The royal blacksmith sets the crystals one by one on a silver chain and gives it to you. You pay **{{price, number}}** {emote:unitValues.money}. All that is left is to find Brann.",
         "upgradeTitle": "{{pseudo}}, the royal blacksmith's workshop",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} The royal blacksmith invites you to sign the equipment to wear to level 5.\n\n{emote:unitValues. oney} You have **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "level {{currentLevel}} -> level 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -2659,7 +2660,7 @@
             },
             "duel": {
               "label": "Defeat Sorren",
-              "hint": "*Brann is waiting for you on the roads of the continent with his old rival. Keep enough energy for this fight.*"
+              "hint": "*Brann is waiting for you on the roads of the continent with his old rival.*\n• Have at least {{energyPercent}}% of your energy"
             }
           }
         }

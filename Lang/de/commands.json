@@ -1200,15 +1200,16 @@
         "enterButton": "Sich dem königlichen Schmied nähern",
         "title": "{{pseudo}}und dem königlichen Schmied gegenüber",
         "descriptionNotWorthy": "{emote:city.services.royalBlacksmith} Der königliche Schmied wirft dir kaum einen Blick zu, schätzt dein Aussehen auf Stufe {{playerLevel}} ein und kehrt dann zu seiner Arbeit zurück. Seine Kunst ist ausschließlich Abenteurern vorbehalten, die **Stufe 100** erreicht haben: Kommt wieder, wenn ihr seiner Schmiede würdig seid.",
+        "descriptionVeilSettingOnly": "{emote:city.services.royalBlacksmith} Der königliche Schmied würdigt Sie kaum eines Blickes: Für Ihre Ausrüstung müssen Sie mit **Stufe 100** wiederkommen. Dann bemerkt er Branns Kristalle in Ihrer Hand und winkt Sie heran.",
         "descriptionItemsTooLow": "{emote:city.services.royalBlacksmith} Der königliche Schmied wägt eure Ausrüstung ab, zieht eine Augenbraue hoch und legt sie wieder hin. Solange ihr ihm kein Teil bringt, das bereits **Stufe 4** erreicht hat, kann er nichts für euch tun: Kommt wieder, nachdem ihr ein Ausrüstungsteil auf sein klassisches Maximum verbessert habt.",
         "descriptionAllMaxed": "{emote:city.services.royalBlacksmith} Der königliche Schmied betrachtet eure Waffenausrüstung und nickt voller Respekt. Jedes eurer Waffenstücke hat bereits **Stufe 5** erreicht: Er kann euch nichts mehr bieten, außer seinen Glückwünschen.",
         "descriptionReady": "{emote:city.services.royalBlacksmith} Der königliche Schmied erkennt dich als einen der Seinen und rollt seine mit Gold besetzten Werkzeuge aus. Er ist bereit, eure Ausrüstung der Stufe 4 gegen Gold, Materialien **und** Edelsteine auf **Stufe 5** zu verbessern.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Sehen Sie sich die förderfähigen Geräte an",
         "upgradeDescription": "Der königliche Schmied wird für Sie die Kosten, Materialien und Edelsteine detailliert aufschlüsseln, die Sie für jedes Ihrer Stücke der Stufe 4 benötigen.",
         "veilSettingLabel": "Branns Kristalle fassen lassen",
-        "veilSettingDescription": "Der königliche Schmied erkennt Branns Arbeit. Er ist bereit, die Kristalle für **{{price, number}}** {emote:unitValues.money} auf den Schleier zu setzen.",
+        "veilSettingDescription": "Der königliche Schmied erkennt Branns Arbeit. Er ist bereit, die Kristalle für **{{price, number}}** {emote:unitValues.money} zu fassen. Sie haben **{{money, number}}** {emote:unitValues.money}.",
         "veilSettingButton": "Fassen lassen",
-        "veilSettingSuccess": "{emote:expedition.veilTalisman} Der königliche Schmied setzt die Kristalle einen nach dem anderen auf den Schleier und gibt ihn Ihnen sorgfältig gefaltet zurück. Sie zahlen **{{price, number}}** {emote:unitValues.money}. Nun müssen Sie nur noch Brann wiederfinden.",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} Der königliche Schmied fasst die Kristalle einen nach dem anderen an einer Silberkette und gibt sie Ihnen. Sie zahlen **{{price, number}}** {emote:unitValues.money}. Nun müssen Sie nur noch Brann wiederfinden.",
         "upgradeTitle": "{{pseudo}}Die Werkstatt des königlichen Schmieds",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} Der königliche Schmied fordert Sie auf, die Ausrüstung zu bestimmen, die Sie auf Stufe 5 tragen sollen.\n\n{emote:unitValues.money} Sie haben **{{money, number}}** {emote:unitValues.money} - {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "Stufe {{currentLevel}} -> Stufe 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -2659,7 +2660,7 @@
             },
             "duel": {
               "label": "Sorren besiegen",
-              "hint": "*Brann erwartet Sie mit seinem alten Rivalen auf den Straßen des Kontinents. Heben Sie genug Energie für diesen Kampf auf.*"
+              "hint": "*Brann erwartet Sie mit seinem alten Rivalen auf den Straßen des Kontinents.*\n• Mindestens {{energyPercent}} % der eigenen Energie haben"
             }
           }
         }

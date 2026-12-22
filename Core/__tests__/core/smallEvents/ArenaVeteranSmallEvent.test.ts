@@ -226,9 +226,13 @@ describe("Brann, the arena veteran small event", () => {
 	});
 
 	describe("the duel", () => {
-		it("is offered, and guarantees the encounter, when the player can fight", async () => {
+		it("is offered when the player can fight, and only guarantees the first encounter of the step", async () => {
 			givenQuest("duel");
+			givenEncounters(0);
 			expect(await isGuaranteed(player)).toBe(true);
+			expect(LogsReadRequests.getSmallEventEncounterCount).toHaveBeenCalledWith(player.keycloakId, VeilTalismanConstants.SMALL_EVENT_NAME, LONG_AGO);
+			givenEncounters(1);
+			expect(await isGuaranteed(player)).toBe(false);
 			const { response } = await runSmallEvent(smallEventFuncs, player);
 			expect(packetsOf(response, SmallEventArenaVeteranPacket)).toEqual([]);
 			expect(offerDuel).toHaveBeenCalledExactlyOnceWith(player, expect.objectContaining({ response }));
@@ -237,6 +241,7 @@ describe("Brann, the arena veteran small event", () => {
 		it("waits for a player who cannot fight", async () => {
 			vi.mocked(getDuelObstacle).mockReturnValue(ARENA_VETERAN_INTERACTIONS.DUEL_EXHAUSTED);
 			givenQuest("duel");
+			givenEncounters(0);
 			expect(await isGuaranteed(player)).toBe(false);
 			expect(await meet(player)).toEqual({ interaction: ARENA_VETERAN_INTERACTIONS.DUEL_EXHAUSTED });
 			expect(offerDuel).not.toHaveBeenCalled();

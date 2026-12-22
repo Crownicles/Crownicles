@@ -78,7 +78,7 @@ export async function endDuel(player: Player, won: boolean, response: Crownicles
 /**
  * The player fights with the energy they have left, in the state Brann was in when he lost his title
  */
-async function startDuel(player: Player, rivalLevel: number, context: PacketContext, response: CrowniclesPacket[]): Promise<void> {
+async function prepareDuel(player: Player, rivalLevel: number, context: PacketContext): Promise<FightController> {
 	const playerClass = ClassDataController.instance.getById(player.class);
 	if (!playerClass) {
 		throw new Error(`Unknown class ${player.class}: the duel of the veil talisman cannot be fought`);
@@ -98,7 +98,7 @@ async function startDuel(player: Player, rivalLevel: number, context: PacketCont
 	fight.setEndCallback(async (endedFight, endFightResponse) => {
 		await endDuel(player, endedFight.isADraw() || endedFight.getWinnerFighter() instanceof PlayerFighter, endFightResponse);
 	});
-	await fight.startFight(response);
+	return fight;
 }
 
 /**
@@ -117,13 +117,23 @@ export function offerDuel(player: Player, {
 		}
 	});
 
+	const unblock = (): void => BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.ARENA_VETERAN_SMALL_EVENT);
 	const endCallback: EndCallback = async (endedCollector, endResponse) => {
-		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.ARENA_VETERAN_SMALL_EVENT);
 		if (endedCollector.getFirstReaction()?.reaction.type !== ReactionCollectorAcceptReaction.name) {
+			unblock();
 			pushOutcome(endResponse, ARENA_VETERAN_DUEL_OUTCOMES.REFUSED);
 			return;
 		}
-		await startDuel(await Players.getById(player.id), rivalLevel, context, endResponse);
+
+		// The player stays blocked while the fight is prepared: it then blocks them itself
+		let duel: FightController;
+		try {
+			duel = await prepareDuel(await Players.getById(player.id), rivalLevel, context);
+		}
+		finally {
+			unblock();
+		}
+		await duel.startFight(endResponse);
 	};
 
 	response.push(new ReactionCollectorInstance(

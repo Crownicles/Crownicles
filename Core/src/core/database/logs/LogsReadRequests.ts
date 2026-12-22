@@ -594,8 +594,9 @@ export class LogsReadRequests {
 	 * Get the number of times a player has encountered a specific small event
 	 * @param keycloakId - The keycloak id of the player
 	 * @param smallEventName - The name of the small event
+	 * @param since - Only count the encounters from this date, all of them by default
 	 */
-	static async getSmallEventEncounterCount(keycloakId: string, smallEventName: string): Promise<number> {
+	static async getSmallEventEncounterCount(keycloakId: string, smallEventName: string, since?: Date): Promise<number> {
 		const logPlayer = await LogsDatabase.findOrCreatePlayer(keycloakId);
 		if (!logPlayer) {
 			return 0;
@@ -611,7 +612,8 @@ export class LogsReadRequests {
 		return await LogsPlayersSmallEvents.count({
 			where: {
 				playerId: logPlayer.id,
-				smallEventId: smallEvent.id
+				smallEventId: smallEvent.id,
+				...since ? { date: { [Op.gte]: dateToLogs(since) } } : {}
 			}
 		});
 	}
