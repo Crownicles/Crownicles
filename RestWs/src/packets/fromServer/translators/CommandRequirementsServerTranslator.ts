@@ -7,6 +7,8 @@ import { RequirementGuildNeededPacket } from "../../../../../Lib/src/packets/com
 import { CommandRejected } from "../../../../../WsPackets/src/fromServer/common/CommandRejected";
 import { COMMAND_REJECTIONS } from "../../../../../WsPackets/src/objects/CommandRejection";
 import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePackets";
+import { ErrorMoneyFrozenByDebtPacket } from "../../../../../Lib/src/packets/commands/ErrorPacket";
+import { affectionSheet } from "../AffectionDisplay";
 
 export default class CommandRequirementsServerTranslator {
 	@fromServerTranslator(RequirementGuildNeededPacket, CommandRejected)
@@ -24,7 +26,19 @@ export default class CommandRequirementsServerTranslator {
 	@fromServerTranslator(RequirementEffectPacket, CommandRejected)
 	public static effect(_context: PacketContext, packet: RequirementEffectPacket): Promise<CommandRejected> {
 		return asyncMakeFromServerPacket(CommandRejected, { rejection: {
-			type: COMMAND_REJECTIONS.EFFECT, currentEffectId: packet.currentEffectId, remainingTime: packet.remainingTime
+			type: COMMAND_REJECTIONS.EFFECT,
+			currentEffectId: packet.currentEffectId,
+			remainingTime: packet.remainingTime,
+			...packet.affectionRefusal ? { affectionRefusal: packet.affectionRefusal } : {},
+			...packet.affectionSheet ? { affectionSheet: affectionSheet(packet.affectionSheet) } : {},
+			...packet.exits?.length ? { exits: packet.exits } : {}
+		} });
+	}
+
+	@fromServerTranslator(ErrorMoneyFrozenByDebtPacket, CommandRejected)
+	public static debt(_context: PacketContext, packet: ErrorMoneyFrozenByDebtPacket): Promise<CommandRejected> {
+		return asyncMakeFromServerPacket(CommandRejected, { rejection: {
+			type: COMMAND_REJECTIONS.DEBT, debt: packet.debt
 		} });
 	}
 

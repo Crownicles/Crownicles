@@ -59,7 +59,7 @@ function context(): PacketContext {
 }
 
 function openedCollector(): ReturnType<ReactionCollectorDrink["creationPacket"]> {
-	return new ReactionCollectorDrink([potion(11), potion(WANTED_POTION_ID)]).creationPacket(COLLECTOR_ID, END_TIME, true);
+	return new ReactionCollectorDrink([{potion: potion(11)}, {potion: potion(WANTED_POTION_ID)}]).creationPacket(COLLECTOR_ID, END_TIME, true);
 }
 
 async function answer(reactionIndex: number): Promise<number> {

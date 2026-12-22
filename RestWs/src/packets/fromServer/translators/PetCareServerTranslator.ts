@@ -5,7 +5,7 @@ import { CommandPetNickPacketRes } from "../../../../../Lib/src/packets/commands
 import {
 	CommandPetFeedCancelErrorPacket, CommandPetFeedGuildStorageEmptyErrorPacket, CommandPetFeedNoMoneyFeedErrorPacket,
 	CommandPetFeedNoPetErrorPacket, CommandPetFeedNotHungryErrorPacket, CommandPetFeedPetOnExpeditionErrorPacket,
-	CommandPetFeedSituationChangedErrorPacket, CommandPetFeedSuccessPacket
+	CommandPetFeedRationEatenPacket, CommandPetFeedSituationChangedErrorPacket, CommandPetFeedSuccessPacket
 } from "../../../../../Lib/src/packets/commands/CommandPetFeedPacket";
 import {
 	PetCaressRes, PetFeedRes, PetNickRes
@@ -28,6 +28,16 @@ export default class PetCareServerTranslator {
 	public static fed(_context: PacketContext, packet: CommandPetFeedSuccessPacket): Promise<PetFeedRes> {
 		return asyncMakeFromServerPacket(PetFeedRes, { outcome: {
 			success: true, result: packet.result
+		} });
+	}
+
+	@fromServerTranslator(CommandPetFeedRationEatenPacket, PetFeedRes)
+	public static rationEaten(_context: PacketContext, packet: CommandPetFeedRationEatenPacket): Promise<PetFeedRes> {
+		return asyncMakeFromServerPacket(PetFeedRes, { outcome: {
+			success: true,
+			rationEaten: {
+				food: packet.food, outcome: packet.outcome, pet: packet.pet, ...packet.affectionId ? { affectionId: packet.affectionId } : {}
+			}
 		} });
 	}
 

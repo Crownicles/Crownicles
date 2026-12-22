@@ -32,6 +32,7 @@ export default class SmallEventWitchServerTranslator {
 			effectId: packet.effectId,
 			timeLostMinutes: packet.timeLost,
 			lifeLoss: packet.lifeLoss,
+			...packet.extraDamage ? { extraDamage: packet.extraDamage } : {},
 			outcome: toWitchOutcome(packet.outcome),
 			...packet.discoveredRecipe === undefined ? {} : { discoveredRecipe: packet.discoveredRecipe }
 		});

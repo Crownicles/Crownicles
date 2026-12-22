@@ -13,7 +13,8 @@ export default class SellCommandServerTranslator {
 	public static success(_context: PacketContext, packet: CommandSellItemSuccessPacket): Promise<SellRes> {
 		return asyncMakeFromServerPacket(SellRes, {
 			item: packet.item,
-			price: packet.price
+			price: packet.price,
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {}
 		});
 	}
 

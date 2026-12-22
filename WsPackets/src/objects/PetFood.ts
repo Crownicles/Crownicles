@@ -23,3 +23,12 @@ export const PET_FEED_ERRORS = {
 	SITUATION_CHANGED: "situationChanged",
 	CANCELLED: "cancelled"
 } as const;
+
+/** What happens when the hungry character eats the ration meant for their pet. */
+export const PET_RATION_OUTCOMES = {
+	SICK: "sick",
+	HUNGER_CURED: "hungerCured",
+	STILL_HUNGRY: "stillHungry",
+	SPAT_OUT: "spatOut"
+} as const;
+export type PetRationOutcome = typeof PET_RATION_OUTCOMES[keyof typeof PET_RATION_OUTCOMES];

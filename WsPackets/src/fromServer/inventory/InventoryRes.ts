@@ -13,6 +13,12 @@ export class InventoryRes extends FromServerPacket {
 		weapon: MainItem;
 		armor: MainItem;
 		potion: SupportItem;
+
+		/** The separate pocket only a remedy fits in. */
+		remedyPocket?: SupportItem;
+
+		/** First doses of remedies waiting for a free slot. */
+		pendingDoses: number;
 		object: SupportItem;
 		backupWeapons: {
 			display: MainItem;
@@ -55,6 +61,8 @@ export class InventoryRes extends FromServerPacket {
 	hasCloneTalisman?: boolean;
 
 	hasRemoteHarvestTalisman?: boolean;
+
+	hasVeilTalisman?: boolean;
 
 	/** When the daily bonus may be claimed again, absent while it is ready. */
 	dailyBonusAvailableAt?: number;

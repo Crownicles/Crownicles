@@ -1,7 +1,7 @@
 import { fromServerTranslator } from "../FromServerTranslator";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandRespawnPacketRes, CommandRespawnErrorAlreadyAlive
+	CommandRespawnPacketRes, CommandRespawnErrorAlreadyAlive, CommandRespawnWaitPacketRes
 } from "../../../../../Lib/src/packets/commands/CommandRespawnPacket";
 import {
 	CommandUnlockAcceptPacketRes, CommandUnlockRefusePacketRes, CommandUnlockHimself, CommandUnlockNoPlayerFound, CommandUnlockNotInJail, CommandUnlockNotEnoughMoney
@@ -31,7 +31,26 @@ export default class PlayerUtilityServerTranslator {
 	@fromServerTranslator(CommandRespawnPacketRes, PlayerUtilityRes)
 	public static respawn(_context: PacketContext, packet: CommandRespawnPacketRes): Promise<PlayerUtilityRes> {
 		return asyncMakeFromServerPacket(PlayerUtilityRes, { outcome: {
-			type: "respawn", lostScore: packet.lostScore
+			type: "respawn",
+			respawn: {
+				lostScore: packet.lostScore,
+				repairBill: packet.repairBill,
+				paidMoney: packet.paidMoney,
+				debtAdded: packet.debtAdded,
+				debtErased: packet.debtErased,
+				debt: packet.debt,
+				health: packet.health,
+				maxHealth: packet.maxHealth,
+				restedHealth: packet.restedHealth,
+				...packet.alteration ? { alteration: packet.alteration } : {}
+			}
+		} });
+	}
+
+	@fromServerTranslator(CommandRespawnWaitPacketRes, PlayerUtilityRes)
+	public static resting(_context: PacketContext, packet: CommandRespawnWaitPacketRes): Promise<PlayerUtilityRes> {
+		return asyncMakeFromServerPacket(PlayerUtilityRes, { outcome: {
+			type: "respawnWait", fullRecoveryAt: packet.fullRecoveryAt, ...packet.quoteChanged ? { quoteChanged: true } : {}
 		} });
 	}
 

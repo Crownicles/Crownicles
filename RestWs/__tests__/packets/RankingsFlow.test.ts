@@ -58,20 +58,20 @@ describe("arena reference data", () => {
 	});
 	it("tells a king guard fight apart from a ranked one, without a profile to open", async () => {
 		const result = await RankingsServerTranslator.history(CONTEXT, makePacket(CommandFightHistoryPacketRes, {history: [
-			{id: 7, result: EloGameResult.WIN, date: 223456, classes: {me: 1, opponent: 3}, kingGuard: {level: 37}},
+			{id: 7, result: EloGameResult.WIN, date: 223456, classes: {me: 1, opponent: 3}, kingGuard: {id: 5, level: 37, classId: 3}},
 			{id: 7, initiator: true, opponentKeycloakId: "private-opponent", result: EloGameResult.DRAW, date: 123456, classes: {me: 1, opponent: 2}, glory: {initial: {me: 500, opponent: 600}, change: {me: 0, opponent: 0}, leaguesChanges: {}}}
 		]}));
-		expect(result.history[0]).toEqual({type: "kingGuard", id: 7, result: EloGameResult.WIN, date: 223456, classes: {me: 1, opponent: 3}, kingGuard: {level: 37}});
+		expect(result.history[0]).toEqual({type: "kingGuard", id: 7, result: EloGameResult.WIN, date: 223456, classes: {me: 1, opponent: 3}, kingGuard: {id: 5, level: 37, classId: 3}});
 		expect(result.history[1]).toMatchObject({type: "player", id: 7, opponentName: "Aventurier"});
 	});
 	it("sums up the king guard fights and names the roll of honour without leaking accounts", async () => {
 		const result = await RankingsServerTranslator.history(CONTEXT, makePacket(CommandFightHistoryPacketRes, {history: [], kingGuardStats: {
 			won: 4, lost: 2, draw: 1, playerLevel: 30,
-			record: {level: 37, recordsBroken: 3, rank: 12, challengers: 80},
-			leaderboard: [{keycloakId: "private-champion", level: 90}, {keycloakId: CONTEXT.keycloakId!, level: 37}]
+			record: {guard: {id: 5, level: 37, classId: 1}, recordsBroken: 3, rank: 12, challengers: 80},
+			leaderboard: [{keycloakId: "private-champion", guard: {id: 12, level: 90, classId: 3}}, {keycloakId: CONTEXT.keycloakId!, guard: {id: 5, level: 37, classId: 1}}]
 		}}));
-		expect(result.kingGuardStats).toMatchObject({won: 4, lost: 2, draw: 1, playerLevel: 30, record: {level: 37, recordsBroken: 3, rank: 12, challengers: 80}});
-		expect(result.kingGuardStats!.leaderboard).toMatchObject([{name: "Aventurier", level: 90, sameContext: false}, {level: 37, sameContext: true}]);
+		expect(result.kingGuardStats).toMatchObject({won: 4, lost: 2, draw: 1, playerLevel: 30, record: {guard: {id: 5, level: 37, classId: 1}, recordsBroken: 3, rank: 12, challengers: 80}});
+		expect(result.kingGuardStats!.leaderboard).toMatchObject([{name: "Aventurier", guard: {id: 12, level: 90, classId: 3}, sameContext: false}, {guard: {id: 5, level: 37, classId: 1}, sameContext: true}]);
 		expect(resolvePlayerReference(result.kingGuardStats!.leaderboard[0].playerRef)).toBe("private-champion");
 		expect(JSON.stringify(result)).not.toContain("private-champion");
 		expect(JSON.stringify(result)).not.toContain(CONTEXT.keycloakId);

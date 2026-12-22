@@ -10,7 +10,9 @@ import {
 } from "../CollectorMapping";
 
 export const fightDataMappings: DataMapping[] = [
-	defineDataMapping(ReactionCollectorFightData, FIGHT_DATA_KINDS.CONFIRM, data => ({ playerStats: data.playerStats })),
+	defineDataMapping(ReactionCollectorFightData, FIGHT_DATA_KINDS.CONFIRM, data => ({
+		playerStats: data.playerStats, ...data.affection ? { affection: data.affection } : {}
+	})),
 	defineDataMapping(ReactionCollectorFightChooseActionData, FIGHT_DATA_KINDS.ACTION, data => ({ fightId: data.fightId }))
 ];
 export const fightReactionMappings: ReactionMapping[] = [

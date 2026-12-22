@@ -83,7 +83,7 @@ function taggedAs(type: string, data: object): ReactionCollectorCreationPacket {
 
 describe("mapCollectorCreation", () => {
 	it("translates a collector built by the back end without losing its choices", () => {
-		const packet = new ReactionCollectorDrink([potion(1), potion(2)]).creationPacket("collector-1", END_TIME, true);
+		const packet = new ReactionCollectorDrink([{potion: potion(1)}, {potion: potion(2)}]).creationPacket("collector-1", END_TIME, true);
 
 		const mapped = mapCollectorCreation(packet);
 
@@ -98,7 +98,7 @@ describe("mapCollectorCreation", () => {
 	});
 
 	it("keeps the payload of a mapped reaction", () => {
-		const packet = new ReactionCollectorDrink([potion(42)]).creationPacket("collector-1", END_TIME, true);
+		const packet = new ReactionCollectorDrink([{potion: potion(42)}]).creationPacket("collector-1", END_TIME, true);
 
 		const [first] = mapCollectorCreation(packet).reactions;
 
@@ -195,7 +195,7 @@ describe("mapCollectorCreation", () => {
 	 * take up its slot rather than be filtered out.
 	 */
 	it("keeps the position of an untranslatable reaction", () => {
-		const packet = new ReactionCollectorDrink([potion(1)]).creationPacket("collector-1", END_TIME, true);
+		const packet = new ReactionCollectorDrink([{potion: potion(1)}]).creationPacket("collector-1", END_TIME, true);
 		packet.reactions.splice(1, 0, {
 			type: "ReactionCollectorNotExposedYetReaction",
 			data: {}
@@ -227,16 +227,13 @@ describe("mapCollectorCreation", () => {
 		expect(mapCollectorCreation(packet).mainPacket).toBe(true);
 	});
 
-	/*
-	 * The back end types the drunk item as any item, so a payload that is not a potion must degrade
-	 * instead of reaching the client under a kind that promises potion fields.
-	 */
-	it("falls back on the unknown kind when the payload does not fit its kind", () => {
-		const packet = taggedAs(ReactionCollectorDrinkReaction.name, { potion: mainItem() });
+	it("tells which affection a remedy cures, and what is left of it", () => {
+		const cure = {affectionId: "hypothermia", remainingAffectionId: "freezing", doses: 1 as const};
+		const packet = new ReactionCollectorDrink([{potion: potion(42), cure}]).creationPacket("collector-1", END_TIME);
 
-		const [first] = mapCollectorCreation(packet).reactions;
-
-		expect(first.type).toBe(UNKNOWN_COLLECTOR_KIND);
+		expect(mapCollectorCreation(packet).reactions[0]).toMatchObject({
+			type: DRINK_REACTION_KINDS.POTION, data: {cure}
+		});
 	});
 });
 

@@ -9,6 +9,7 @@ import {
 	ReactionCollectorCityShopReaction,
 	ReactionCollectorCityUpgradeHomeReaction,
 	ReactionCollectorCityBuyHomeReaction,
+	ReactionCollectorDoctorReaction,
 	ReactionCollectorEnchantReaction,
 	ReactionCollectorEnchanterDisenchantReaction,
 	ReactionCollectorExitCityReaction,
@@ -23,7 +24,9 @@ import {
 	ReactionCollectorInnMealReaction,
 	ReactionCollectorInnRoomReaction,
 	ReactionCollectorRoyalBlacksmithMenuReaction,
+	ReactionCollectorNotaryRepayDebtReaction,
 	ReactionCollectorRoyalBlacksmithUpgradeReaction,
+	ReactionCollectorRoyalBlacksmithVeilSettingReaction,
 	ReactionCollectorScrapDealerMenuReaction,
 	ReactionCollectorScrapDealerRecycleReaction,
 	ReactionCollectorUpgradeItemReaction
@@ -75,6 +78,9 @@ export const cityReactionMappings: ReactionMapping[] = [
 	defineReactionMapping(ReactionCollectorRoyalBlacksmithUpgradeReaction, CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE, reaction => ({
 		slot: reaction.slot, itemCategory: reaction.itemCategory, buyMaterials: reaction.buyMaterials
 	})),
+	defineReactionMapping(ReactionCollectorRoyalBlacksmithVeilSettingReaction, CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING, () => ({})),
+	defineReactionMapping(ReactionCollectorDoctorReaction, CITY_REACTION_KINDS.DOCTOR, () => ({})),
+	defineReactionMapping(ReactionCollectorNotaryRepayDebtReaction, CITY_REACTION_KINDS.NOTARY_REPAY_DEBT, () => ({})),
 	defineReactionMapping(ReactionCollectorGardenHarvestReaction, CITY_REACTION_KINDS.GARDEN_HARVEST, () => ({})),
 	defineReactionMapping(ReactionCollectorGardenWaterReaction, CITY_REACTION_KINDS.GARDEN_WATER, () => ({})),
 	defineReactionMapping(ReactionCollectorGardenCompostReaction, CITY_REACTION_KINDS.GARDEN_COMPOST, reaction => ({

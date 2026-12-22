@@ -9,4 +9,11 @@ export class ReportDestinationRes extends FromServerPacket {
 
 	/** Points credited for the stay in the city the player just left. */
 	cityStayScore?: number;
+
+	/** The affection that drew this destination at random, and where it leads. */
+	randomDestination?: {
+		affectionId: string;
+		mapId: number;
+		mapTypeId: string;
+	};
 }

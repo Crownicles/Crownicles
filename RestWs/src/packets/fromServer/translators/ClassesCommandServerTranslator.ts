@@ -18,7 +18,10 @@ export default class ClassesCommandServerTranslator {
 
 	@fromServerTranslator(CommandClassesChangeSuccessPacket, ClassesRes)
 	public static success(_context: PacketContext, packet: CommandClassesChangeSuccessPacket): Promise<ClassesRes> {
-		return asyncMakeFromServerPacket(ClassesRes, { classId: packet.classId });
+		return asyncMakeFromServerPacket(ClassesRes, {
+			classId: packet.classId,
+			...packet.lostDefensePersonality ? { lostDefensePersonality: packet.lostDefensePersonality } : {}
+		});
 	}
 
 	@fromServerTranslator(CommandClassesCooldownErrorPacket, ClassesCooldownRes)

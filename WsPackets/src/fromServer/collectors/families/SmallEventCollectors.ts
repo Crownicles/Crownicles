@@ -4,6 +4,7 @@ import {
 import { PlantId } from "../../../objects/PlantId";
 import { PetSex } from "../../../objects/OwnedPet";
 import { ItemWithDetails } from "../../../objects/ItemWithDetails";
+import { FighterAffection } from "../../../objects/Fight";
 import { RecipeDisplay } from "../../../objects/RecipeDisplay";
 
 export const SMALL_EVENT_FOOD_TYPES = {
@@ -44,8 +45,10 @@ export const GARDENER_CONDITION_KEYS = [
 	"free",
 	"paid",
 	"paidAccepted",
-	"moon",
 	"night",
+	"flyingPet",
+	"nocturnalPet",
+	"innNight",
 	"herbivorePet",
 	"legendaryHerbivorePet",
 	"mage",
@@ -95,6 +98,9 @@ export const SMALL_EVENT_GOBLET_STRATEGIES = {
 
 export type SmallEventGobletStrategy = typeof SMALL_EVENT_GOBLET_STRATEGIES[keyof typeof SMALL_EVENT_GOBLET_STRATEGIES];
 
+/** An affection of the player may hide what the choices are: only their emojis are shown. */
+type MaskableChoices = { choicesMasked?: boolean };
+
 declare module "../ReactionCollectorProtocol" {
 	interface ReactionCollectorDataPayloads {
 		smallEventAltar: {
@@ -105,18 +111,23 @@ declare module "../ReactionCollectorProtocol" {
 			petId: number;
 			sex: PetSex;
 			petNickname?: string;
+			choicesMasked?: boolean;
 		};
 		smallEventCart: {
 			displayedDestination: {
 				isDisplayed: boolean;
 				id?: number;
 				type?: string;
+
+				/** The driver names the destination, but the affection of the player keeps them from knowing where it is. */
+				hiddenByAffection?: boolean;
 			};
 			price: number;
 		};
 		smallEventFightPet: {
 			petId: number;
 			isFemale: boolean;
+			choicesMasked?: boolean;
 		};
 		smallEventGardener: {
 			seedId: PlantId;
@@ -124,7 +135,7 @@ declare module "../ReactionCollectorProtocol" {
 			conditionKey: GardenerConditionKey;
 			isFirstEncounter?: boolean;
 		};
-		smallEventGobletsGame: Record<string, never>;
+		smallEventGobletsGame: MaskableChoices;
 		smallEventInteractOtherPlayers: {
 			rank?: number;
 
@@ -133,11 +144,13 @@ declare module "../ReactionCollectorProtocol" {
 		};
 		smallEventLimoges: {
 			questionId: string;
+			choicesMasked?: boolean;
 		};
-		smallEventLottery: Record<string, never>;
+		smallEventLottery: MaskableChoices;
 		smallEventPetFood: {
 			foodType: SmallEventFoodType;
 			petSex: PetSex;
+			choicesMasked?: boolean;
 		};
 		smallEventPveIsland: {
 			price: number;
@@ -145,6 +158,20 @@ declare module "../ReactionCollectorProtocol" {
 				current: number;
 				max: number;
 			};
+
+			/** The affection whose fear keeps the player from boarding: only refusing is offered. */
+			fearAffectionId?: string;
+		};
+		smallEventArenaVeteranDuel: {
+			monsterId: string;
+			monsterLevel: number;
+			energy: {
+				current: number;
+				max: number;
+			};
+
+			/** The affection the duel is fought with, whatever the player's own. */
+			affection: FighterAffection;
 		};
 		smallEventShop: {
 			item: ItemWithDetails;
@@ -160,7 +187,7 @@ declare module "../ReactionCollectorProtocol" {
 			recipe: RecipeDisplay;
 			recipeCost: number;
 		};
-		smallEventWitch: Record<string, never>;
+		smallEventWitch: MaskableChoices;
 	}
 
 	interface ReactionCollectorReactionPayloads {
@@ -201,6 +228,7 @@ export const SMALL_EVENT_DATA_KINDS = {
 	LOTTERY: "smallEventLottery",
 	PET_FOOD: "smallEventPetFood",
 	PVE_ISLAND: "smallEventPveIsland",
+	ARENA_VETERAN_DUEL: "smallEventArenaVeteranDuel",
 	SHOP: "smallEventShop",
 	EPIC_SHOP: "smallEventEpicShop",
 	RECIPE_SHOP: "smallEventRecipeShop",

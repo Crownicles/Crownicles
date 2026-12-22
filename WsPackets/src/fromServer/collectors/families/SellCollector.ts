@@ -13,6 +13,7 @@ declare module "../ReactionCollectorProtocol" {
 			item: Item;
 			slot: number;
 			price: number;
+			moneyBlessingBonus?: number;
 		};
 	}
 }

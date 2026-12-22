@@ -14,7 +14,8 @@ export default class ItemRecycleServerTranslator {
 			materials: packet.materialLoot.map(material => ({
 				materialId: material.materialId, quantity: material.quantity
 			})),
-			moneyGained: packet.moneyGained
+			moneyGained: packet.moneyGained,
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {}
 		});
 	}
 }

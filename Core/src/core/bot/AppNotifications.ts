@@ -14,6 +14,11 @@ import { GuildStatusChangeNotificationPacket } from "../../../../Lib/src/packets
 import { PlayerFreedFromJailNotificationPacket } from "../../../../Lib/src/packets/notifications/PlayerFreedFromJailNotificationPacket";
 import { PlayerWasAttackedNotificationPacket } from "../../../../Lib/src/packets/notifications/PlayerWasAttackedNotificationPacket";
 import { ExpeditionFinishedNotificationPacket } from "../../../../Lib/src/packets/notifications/ExpeditionFinishedNotificationPacket";
+import { GardenPlantReadyNotificationPacket } from "../../../../Lib/src/packets/notifications/GardenPlantReadyNotificationPacket";
+import { GardenAllPlantsReadyNotificationPacket } from "../../../../Lib/src/packets/notifications/GardenAllPlantsReadyNotificationPacket";
+import { RoyalLetterNotificationPacket } from "../../../../Lib/src/packets/notifications/RoyalLetterNotificationPacket";
+import { AlterationsEndedNotificationPacket } from "../../../../Lib/src/packets/notifications/AlterationsEndedNotificationPacket";
+import { PlayerRecoveredNotificationPacket } from "../../../../Lib/src/packets/notifications/PlayerRecoveredNotificationPacket";
 import { MqttTopicUtils } from "../../../../Lib/src/utils/MqttTopicUtils";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { AppNotificationPreference } from "../database/game/models/AppNotificationPreference";
@@ -31,7 +36,14 @@ const APP_NOTIFICATION_TYPES: ReadonlyMap<string, NotificationType> = new Map([
 	[GuildStatusChangeNotificationPacket.name, NOTIFICATION_TYPES.GUILD_STATUS_CHANGE],
 	[PlayerFreedFromJailNotificationPacket.name, NOTIFICATION_TYPES.PLAYER_FREED_FROM_JAIL],
 	[PlayerWasAttackedNotificationPacket.name, NOTIFICATION_TYPES.FIGHT_CHALLENGE],
-	[ExpeditionFinishedNotificationPacket.name, NOTIFICATION_TYPES.PET_EXPEDITION]
+	[ExpeditionFinishedNotificationPacket.name, NOTIFICATION_TYPES.PET_EXPEDITION],
+	[GardenPlantReadyNotificationPacket.name, NOTIFICATION_TYPES.GARDEN_PLANT_READY],
+	[GardenAllPlantsReadyNotificationPacket.name, NOTIFICATION_TYPES.GARDEN_ALL_PLANTS_READY],
+	[RoyalLetterNotificationPacket.name, NOTIFICATION_TYPES.ROYAL_LETTER],
+	[AlterationsEndedNotificationPacket.name, NOTIFICATION_TYPES.ALTERATIONS_ENDED],
+
+	// The full recovery after a death follows the same setting as the end of the alterations, as on Discord
+	[PlayerRecoveredNotificationPacket.name, NOTIFICATION_TYPES.ALTERATIONS_ENDED]
 ]);
 
 export function appNotificationType(notification: NotificationPacket): NotificationType | undefined {

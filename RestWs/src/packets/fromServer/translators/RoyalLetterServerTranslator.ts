@@ -13,11 +13,7 @@ export default class RoyalLetterServerTranslator {
 			tokens: packet.tokens,
 			money: packet.money,
 			gems: packet.gems,
-			...packet.rank === undefined || packet.rankedPlayers === undefined
-				? {}
-				: {
-					rank: packet.rank, rankedPlayers: packet.rankedPlayers
-				}
+			...packet.ranking ? { ranking: packet.ranking } : {}
 		});
 	}
 }

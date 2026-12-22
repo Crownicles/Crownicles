@@ -15,4 +15,6 @@ export class ItemRecycleRes extends FromServerPacket {
 	}[];
 
 	moneyGained!: number;
+
+	moneyBlessingBonus?: number;
 }

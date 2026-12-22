@@ -11,7 +11,7 @@ import {CommandFriendlyFightErrorPacketRes, FRIENDLY_FIGHT_ERRORS} from "../../.
 import {playerReference} from "../../src/services/PlayerReference";
 import {CommandFightHistoryItemPacket} from "../../../Lib/src/packets/fights/FightHistoryItemPacket";
 import {KingGuardFightRewardPacket} from "../../../Lib/src/packets/fights/KingGuardFightRewardPacket";
-import {FightConstants} from "../../../Lib/src/constants/FightConstants";
+import {KingGuardIdentity} from "../../../Lib/src/utils/KingGuardIdentity";
 import {resolvePlayerName} from "../../src/packets/fromServer/PlayerDisplay";
 
 vi.mock("../../src/packets/fromServer/PlayerDisplay", () => ({resolvePlayerName: vi.fn(async () => "Aventurier")}));
@@ -40,9 +40,9 @@ describe("fight protocol", () => {
 	});
 	it("names a king guard by its role, never as a player account to resolve", async () => {
 		vi.mocked(resolvePlayerName).mockClear();
-		const result = await FightServerTranslator.introduction(CONTEXT, makePacket(CommandFightIntroduceFightersPacket, {fightId: "guard", fightInitiatorKeycloakId: "private-self", fightOpponentKeycloakId: FightConstants.KING_GUARD.KEYCLOAK_ID, fightInitiatorActions: [], fightOpponentActions: []}));
-		expect(result.introduction.opponent).toEqual({isSelf: false, isKingGuard: true});
-		expect(resolvePlayerName).not.toHaveBeenCalledWith(FightConstants.KING_GUARD.KEYCLOAK_ID);
+		const result = await FightServerTranslator.introduction(CONTEXT, makePacket(CommandFightIntroduceFightersPacket, {fightId: "guard", fightInitiatorKeycloakId: "private-self", fightOpponentKeycloakId: KingGuardIdentity.toKeycloakId(112), fightInitiatorActions: [], fightOpponentActions: []}));
+		expect(result.introduction.opponent).toEqual({isSelf: false, isKingGuard: true, kingGuardId: 112});
+		expect(resolvePlayerName).not.toHaveBeenCalledWith(KingGuardIdentity.toKeycloakId(112));
 	});
 	it("ends a king guard fight on its rewards, with no glory ranking", async () => {
 		const own = {loveChange: 2, reactionType: "loveGain", petId: 1, petSex: "f", petNickname: "Milo", keycloakId: "private-self"};

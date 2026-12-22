@@ -26,11 +26,6 @@ import {
 } from "../../../Lib/src/packets/commands/CommandProfilePacket";
 import {
 	CommandReportPacketReq,
-	CommandReportBuyHealAcceptPacketRes,
-	CommandReportBuyHealCannotHealOccupiedPacketRes,
-	CommandReportBuyHealNoAlterationPacketRes,
-	CommandReportBuyHealPacketReq,
-	CommandReportBuyHealRefusePacketRes,
 	CommandReportBigEventResultRes,
 	CommandReportChooseDestinationRes,
 	CommandReportCookingRemoveSpecialtyReq,
@@ -82,7 +77,6 @@ import { PingRes } from "../../../WsPackets/src/fromServer/ping/PingRes";
 import { ProfileReq } from "../../../WsPackets/src/fromClient/ProfileReq";
 import { ProfileRes } from "../../../WsPackets/src/fromServer/profile/ProfileRes";
 import { ReportReq } from "../../../WsPackets/src/fromClient/ReportReq";
-import { ReportBuyHealReq } from "../../../WsPackets/src/fromClient/ReportBuyHealReq";
 import { ReportUseTokensReq } from "../../../WsPackets/src/fromClient/ReportUseTokensReq";
 import { ReportTravelSummaryRes } from "../../../WsPackets/src/fromServer/report/ReportTravelSummaryRes";
 import { ReportBigEventResultRes } from "../../../WsPackets/src/fromServer/report/ReportBigEventResultRes";
@@ -90,12 +84,6 @@ import { ReportStayInCity } from "../../../WsPackets/src/fromServer/report/Repor
 import { ReportDestinationRes } from "../../../WsPackets/src/fromServer/report/ReportDestinationRes";
 import { EnchanterDisenchantRes } from "../../../WsPackets/src/fromServer/report/EnchanterDisenchantRes";
 import { BlacksmithEnchantmentTransferRes } from "../../../WsPackets/src/fromServer/report/BlacksmithEnchantmentTransferRes";
-import {
-	ReportBuyHealAcceptedRes,
-	ReportBuyHealCannotHealOccupiedRes,
-	ReportBuyHealNoAlterationRes,
-	ReportBuyHealRefusedRes
-} from "../../../WsPackets/src/fromServer/report/ReportHealRes";
 import {
 	ReportTokenMerchantBoughtRes,
 	ReportTokenMerchantCannotAffordRes,
@@ -197,9 +185,10 @@ type ProfileRequestContract = Assert<IsEqual<WireShape<CommandProfilePacketReq>,
 type CollectorsRequestContract = Assert<IsEqual<WireShape<CommandGetCurrentReactionCollectorsPacket>, WireShape<WirePacketFields<CommandGetCurrentReactionCollectorsReq>>>>;
 type ReportRequestContract = Assert<IsEqual<WireShape<CommandReportPacketReq>, WireShape<WirePacketFields<ReportReq>>>>;
 type ReportUseTokensRequestContract = Assert<IsEqual<WireShape<CommandReportUseTokensPacketReq>, WireShape<WirePacketFields<ReportUseTokensReq>>>>;
-type ReportBuyHealRequestContract = Assert<IsEqual<WireShape<CommandReportBuyHealPacketReq>, WireShape<WirePacketFields<ReportBuyHealReq>>>>;
 
-type DrinkResponseContract = Assert<IsEqual<WireShape<CommandDrinkPacketRes>, WireShape<WirePacketFields<DrinkRes>>>>;
+
+/** What a health potion eases is a union in Core, flattened on the wire. */
+type DrinkResponseContract = Assert<IsEqual<WireShape<Omit<CommandDrinkPacketRes, "relief">>, WireShape<Omit<WirePacketFields<DrinkRes>, "relief">>>>;
 type DrinkCancelContract = Assert<IsEqual<WireShape<CommandDrinkCancelDrink>, WireShape<WirePacketFields<DrinkCancel>>>>;
 type DrinkUnavailableContract = Assert<IsEqual<WireShape<CommandDrinkNoAvailablePotion>, WireShape<WirePacketFields<DrinkNoAvailablePotion>>>>;
 type InventoryResponseContract = Assert<IsEqual<
@@ -222,17 +211,21 @@ type ProfileResponseContract = Assert<IsEqual<
 	WireShape<CommandProfilePacketRes["playerData"]>,
 	WireShape<Omit<WirePacketFields<ProfileRes>, "pseudo">>
 >>;
+
+/** The app reads the onboarding road from its own packet: the mission sent with the journey is for Discord. */
 type ReportTravelSummaryContract = Assert<IsEqual<
-	WireShape<CommandReportTravelSummaryRes>,
+	WireShape<Omit<CommandReportTravelSummaryRes, "onboardingMission">>,
 	WireShape<WirePacketFields<ReportTravelSummaryRes>>
 >>;
 type ReportStayInCityContract = Assert<IsEqual<
 	WireShape<CommandReportStayInCity>,
 	WireShape<WirePacketFields<ReportStayInCity>>
 >>;
+
+/** A destination drawn at random carries where it leads: the wire groups it with the affection that drew it. */
 type ReportDestinationContract = Assert<IsEqual<
 	WireShape<Pick<CommandReportChooseDestinationRes, "cityStayScore">>,
-	WireShape<WirePacketFields<ReportDestinationRes>>
+	WireShape<Omit<WirePacketFields<ReportDestinationRes>, "randomDestination">>
 >>;
 type EnchanterDisenchantContract = Assert<IsEqual<
 	WireShape<CommandReportEnchanterDisenchantRes>,
@@ -242,9 +235,11 @@ type BlacksmithEnchantmentTransferContract = Assert<IsEqual<
 	WireShape<CommandReportBlacksmithEnchantmentTransferRes>,
 	WireShape<WirePacketFields<BlacksmithEnchantmentTransferRes>>
 >>;
+
+/** The affection notice names the account of the player in Core: the wire drops it. */
 type ReportBigEventResultContract = Assert<IsEqual<
-	WireShape<CommandReportBigEventResultRes>,
-	WireShape<WirePacketFields<ReportBigEventResultRes>>
+	WireShape<Omit<CommandReportBigEventResultRes, "affectionNotice">>,
+	WireShape<Omit<WirePacketFields<ReportBigEventResultRes>, "affectionNotice">>
 >>;
 type ReportUseTokensAcceptedContract = Assert<IsEqual<
 	WireShape<CommandReportUseTokensAcceptPacketRes>,
@@ -253,22 +248,6 @@ type ReportUseTokensAcceptedContract = Assert<IsEqual<
 type ReportUseTokensRefusedContract = Assert<IsEqual<
 	WireShape<CommandReportUseTokensRefusePacketRes>,
 	WireShape<WirePacketFields<ReportUseTokensRefusedRes>>
->>;
-type ReportBuyHealAcceptedContract = Assert<IsEqual<
-	WireShape<CommandReportBuyHealAcceptPacketRes>,
-	WireShape<WirePacketFields<ReportBuyHealAcceptedRes>>
->>;
-type ReportBuyHealRefusedContract = Assert<IsEqual<
-	WireShape<CommandReportBuyHealRefusePacketRes>,
-	WireShape<WirePacketFields<ReportBuyHealRefusedRes>>
->>;
-type ReportBuyHealNoAlterationContract = Assert<IsEqual<
-	WireShape<CommandReportBuyHealNoAlterationPacketRes>,
-	WireShape<WirePacketFields<ReportBuyHealNoAlterationRes>>
->>;
-type ReportBuyHealCannotHealOccupiedContract = Assert<IsEqual<
-	WireShape<CommandReportBuyHealCannotHealOccupiedPacketRes>,
-	WireShape<WirePacketFields<ReportBuyHealCannotHealOccupiedRes>>
 >>;
 type ReportTokenMerchantBoughtContract = Assert<IsEqual<
 	WireShape<CommandReportTokenMerchantBoughtRes>,
@@ -348,7 +327,7 @@ type ClassStatsContract = Assert<IsEqual<WireShape<LibClassStats>, WireShape<Cla
 type ClassKindContract = Assert<IsEqual<LibClassKind, ClassKind>>;
 type RecruitingGuildContract = Assert<IsEqual<WireShape<LibRecruitingGuild>, WireShape<RecruitingGuild>>>;
 type GuildRecruitmentSettingsContract = Assert<IsEqual<WireShape<LibGuildRecruitmentSettings>, WireShape<GuildRecruitmentSettings>>>;
-type CookingMenuContract = Assert<IsEqual<WireShape<CookingMenuSnapshot>, WireShape<Omit<CookingMenu, "rules">>>>;
+type CookingMenuContract = Assert<IsEqual<WireShape<Omit<CookingMenuSnapshot, "pinnedRecipe">>, WireShape<Omit<CookingMenu, "rules" | "pinnedRecipe">>>>;
 type CookingSetSpecialtyRequestContract = Assert<IsEqual<WireShape<CommandReportCookingSetSpecialtyReq>, WireShape<WirePacketFields<CookingSetSpecialtyReq>>>>;
 type CookingRemoveSpecialtyRequestContract = Assert<IsEqual<WireShape<CommandReportCookingRemoveSpecialtyReq>, WireShape<WirePacketFields<CookingRemoveSpecialtyReq>>>>;
 type DefenseRequestContract = Assert<IsEqual<WireShape<CommandDefensePacketReq>, WireShape<WirePacketFields<DefenseReq>>>>;
@@ -397,7 +376,6 @@ export const packetContractChecks: {
 	collectorsRequest: CollectorsRequestContract;
 	reportRequest: ReportRequestContract;
 	reportUseTokensRequest: ReportUseTokensRequestContract;
-	reportBuyHealRequest: ReportBuyHealRequestContract;
 	drinkResponse: DrinkResponseContract;
 	drinkCancel: DrinkCancelContract;
 	drinkUnavailable: DrinkUnavailableContract;
@@ -414,10 +392,6 @@ export const packetContractChecks: {
 	reportBigEventResult: ReportBigEventResultContract;
 	reportUseTokensAccepted: ReportUseTokensAcceptedContract;
 	reportUseTokensRefused: ReportUseTokensRefusedContract;
-	reportBuyHealAccepted: ReportBuyHealAcceptedContract;
-	reportBuyHealRefused: ReportBuyHealRefusedContract;
-	reportBuyHealNoAlteration: ReportBuyHealNoAlterationContract;
-	reportBuyHealCannotHealOccupied: ReportBuyHealCannotHealOccupiedContract;
 	reportTokenMerchantBought: ReportTokenMerchantBoughtContract;
 	reportTokenMerchantTooMuch: ReportTokenMerchantTooMuchContract;
 	reportTokenMerchantFull: ReportTokenMerchantFullContract;
@@ -469,7 +443,6 @@ export const packetContractChecks: {
 	collectorsRequest: true,
 	reportRequest: true,
 	reportUseTokensRequest: true,
-	reportBuyHealRequest: true,
 	drinkResponse: true,
 	drinkCancel: true,
 	drinkUnavailable: true,
@@ -486,10 +459,6 @@ export const packetContractChecks: {
 	reportBigEventResult: true,
 	reportUseTokensAccepted: true,
 	reportUseTokensRefused: true,
-	reportBuyHealAccepted: true,
-	reportBuyHealRefused: true,
-	reportBuyHealNoAlteration: true,
-	reportBuyHealCannotHealOccupied: true,
 	reportTokenMerchantBought: true,
 	reportTokenMerchantTooMuch: true,
 	reportTokenMerchantFull: true,

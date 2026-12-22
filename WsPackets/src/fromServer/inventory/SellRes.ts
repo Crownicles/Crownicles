@@ -7,6 +7,9 @@ export class SellRes extends FromServerPacket {
 	item!: Item;
 
 	price!: number;
+
+	/** Part of the money the blessing of the kingdom added. */
+	moneyBlessingBonus?: number;
 }
 
 export class SellNoItemRes extends FromServerPacket {

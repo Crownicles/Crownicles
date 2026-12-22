@@ -13,7 +13,8 @@ export default class DailyBonusCommandServerTranslator {
 	public static success(_context: PacketContext, packet: CommandDailyBonusPacketRes): Promise<DailyBonusRes> {
 		return asyncMakeFromServerPacket(DailyBonusRes, {
 			value: packet.value,
-			itemNature: packet.itemNature
+			itemNature: packet.itemNature,
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {}
 		});
 	}
 

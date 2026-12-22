@@ -1,7 +1,7 @@
 import { fromServerTranslator } from "../FromServerTranslator";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportBedCooldownRes, CommandReportEatInnMealCooldownRes, CommandReportEatInnMealRes, CommandReportSleepRoomRes
+	CommandReportBedCooldownRes, CommandReportCatchUpSleepRes, CommandReportEatInnMealCooldownRes, CommandReportEatInnMealRes, CommandReportSleepRoomRes
 } from "../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePackets";
 import {
@@ -27,6 +27,13 @@ export default class InnServerTranslator {
 	public static mealCooldown(_context: PacketContext, packet: CommandReportEatInnMealCooldownRes): Promise<InnRes> {
 		return asyncMakeFromServerPacket(InnRes, { outcome: {
 			type: INN_OUTCOMES.MEAL_COOLDOWN, nextAvailableAt: packet.nextAvailableAt
+		} });
+	}
+
+	@fromServerTranslator(CommandReportCatchUpSleepRes, InnRes)
+	public static catchUpSleep(_context: PacketContext, packet: CommandReportCatchUpSleepRes): Promise<InnRes> {
+		return asyncMakeFromServerPacket(InnRes, { outcome: {
+			type: INN_OUTCOMES.CATCH_UP_SLEEP, sleepMinutes: packet.sleepMinutes, ...packet.moneySpent === undefined ? {} : { moneySpent: packet.moneySpent }
 		} });
 	}
 

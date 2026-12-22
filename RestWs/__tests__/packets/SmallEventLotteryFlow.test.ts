@@ -35,7 +35,8 @@ describe("lottery result over the WebSocket protocol", () => {
 			level: "medium"
 		});
 
-		expect(await SmallEventLotteryServerTranslator.translateWin(context(), source)).toMatchObject(source);
+		expect(await SmallEventLotteryServerTranslator.translateWin(context(), source)).toMatchObject(JSON.parse(JSON.stringify(source)));
+		expect(await SmallEventLotteryServerTranslator.translateWin(context(), Object.assign(source, {moneyBlessingBonus: 8}))).toMatchObject({moneyBlessingBonus: 8});
 	});
 
 	it("preserves the loss applied by an unsuccessful choice", async () => {

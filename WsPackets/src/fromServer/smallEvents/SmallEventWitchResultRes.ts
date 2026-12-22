@@ -1,5 +1,6 @@
 import { FromServerPacket } from "../FromServerPacket";
 import { RecipeDisplay } from "../../objects/RecipeDisplay";
+import { ExtraDamage } from "../../objects/Affection";
 
 export const WITCH_OUTCOMES = {
 	POTION: 0,
@@ -24,6 +25,8 @@ export class SmallEventWitchResultRes extends FromServerPacket {
 	timeLostMinutes!: number;
 
 	lifeLoss!: number;
+
+	extraDamage?: ExtraDamage;
 
 	outcome!: WitchOutcome;
 

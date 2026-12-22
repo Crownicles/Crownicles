@@ -33,7 +33,11 @@ export type HomeChestData = {
 	chestItems: HomeItemSlot[];
 	depositableItems: HomeItemSlot[];
 	slotsPerCategory: ChestCapacity;
-	inventoryCapacity: ChestCapacity;
+	inventoryCapacity: ChestCapacity & {
+
+		/** The separate pocket only a remedy fits in still has room. */
+		remedyPocketFree: boolean;
+	};
 	plantStorage?: PlantStorageEntry[];
 	playerPlantSlots?: PlayerPlantSlot[];
 	plantMaxCapacity?: number;

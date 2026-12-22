@@ -90,6 +90,8 @@ export default class FightServerTranslator {
 			opponentActions: packet.fightOpponentActions,
 			...packet.fightInitiatorPet ? { initiatorPet: packet.fightInitiatorPet } : {},
 			...packet.fightOpponentPet ? { opponentPet: packet.fightOpponentPet } : {},
+			...packet.fightInitiatorAffection ? { initiatorAffection: packet.fightInitiatorAffection } : {},
+			...packet.fightOpponentAffection ? { opponentAffection: packet.fightOpponentAffection } : {},
 			...packet.friendly ? { friendly: true } : {},
 			...packet.levelCap === undefined ? {} : { levelCap: packet.levelCap }
 		} });
@@ -134,6 +136,7 @@ export default class FightServerTranslator {
 		return asyncMakeFromServerPacket(FightRewardRes, { reward: {
 			points: packet.points,
 			money: packet.money,
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {},
 			draw: packet.draw,
 			won: packet.winnerKeycloakId === context.keycloakId,
 			player1: await rankingChange(context, packet.player1),
@@ -147,6 +150,8 @@ export default class FightServerTranslator {
 		return asyncMakeFromServerPacket(FightRewardRes, { reward: {
 			points: packet.points,
 			money: packet.money,
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {},
+			kingGuard: packet.guard,
 			draw: packet.draw,
 			won: packet.won,
 			...ownPetLoveChange(context, packet.petLoveChange)
@@ -157,6 +162,7 @@ export default class FightServerTranslator {
 	public static monsterReward(_context: PacketContext, packet: CommandReportMonsterRewardRes): Promise<FightMonsterRewardRes> {
 		return asyncMakeFromServerPacket(FightMonsterRewardRes, { reward: {
 			money: packet.money,
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {},
 			experience: packet.experience,
 			guildXp: packet.guildXp,
 			guildPoints: packet.guildPoints,

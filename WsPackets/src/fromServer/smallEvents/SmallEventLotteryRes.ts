@@ -24,6 +24,8 @@ export class SmallEventLotteryWinRes extends FromServerPacket {
 
 	winReward!: LotteryReward;
 
+	moneyBlessingBonus?: number;
+
 	level!: LotteryLevel;
 }
 

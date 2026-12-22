@@ -17,6 +17,7 @@ import {
 	CommandShopAlreadyHaveBadge,
 	CommandShopBadgeBought,
 	CommandShopBoughtTooMuchDailyPotions,
+	CommandShopBoughtTooMuchRemedies,
 	CommandShopGenericPurchase,
 	CommandShopNoGardenForRemoteHarvestTalisman,
 	CommandShopNoPlantSlotAvailable,
@@ -92,6 +93,11 @@ export default class ShopServerTranslator {
 		return outcome({ kind: "tooManyDailyPotions" });
 	}
 
+	@fromServerTranslator(CommandShopBoughtTooMuchRemedies, ShopOutcomeRes)
+	public static remediesExhausted(_context: PacketContext, _packet: CommandShopBoughtTooMuchRemedies): Promise<ShopOutcomeRes> {
+		return outcome({ kind: "tooManyRemedies" });
+	}
+
 	@fromServerTranslator(CommandShopNoPlantSlotAvailable, ShopOutcomeRes)
 	public static noPlantSlot(_context: PacketContext, packet: CommandShopNoPlantSlotAvailable): Promise<ShopOutcomeRes> {
 		return outcome({
@@ -120,7 +126,7 @@ export default class ShopServerTranslator {
 	@fromServerTranslator(CommandMissionShopMoney, ShopOutcomeRes)
 	public static kingsMoney(_context: PacketContext, packet: CommandMissionShopMoney): Promise<ShopOutcomeRes> {
 		return outcome({
-			kind: "money", amount: packet.amount
+			kind: "money", amount: packet.amount, ...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {}
 		});
 	}
 
@@ -189,6 +195,7 @@ export default class ShopServerTranslator {
 			maxLovePoints: PetConstants.MAX_LOVE_POINTS,
 			diet: packet.diet,
 			ageCategory: packet.ageCategory,
+			tags: packet.tags,
 			nextFeed: packet.nextFeed,
 			feedDelay: packet.feedDelay,
 			force: packet.force,

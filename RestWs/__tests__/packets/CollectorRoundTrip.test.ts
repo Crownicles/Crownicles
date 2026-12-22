@@ -50,7 +50,7 @@ function context(): PacketContext {
 
 describe("collector round trip", () => {
 	it("carries a choice from the back end to the client and back to the same reaction", async () => {
-		const opened = new ReactionCollectorDrink([potion(11), potion(WANTED_POTION_ID)]).creationPacket(COLLECTOR_ID, END_TIME, true);
+		const opened = new ReactionCollectorDrink([{potion: potion(11)}, {potion: potion(WANTED_POTION_ID)}]).creationPacket(COLLECTOR_ID, END_TIME, true);
 
 		const received = overTheWire(mapCollectorCreation(overTheWire(opened)));
 
@@ -72,7 +72,7 @@ describe("collector round trip", () => {
 	});
 
 	it("lets the client refuse the collector", async () => {
-		const opened = new ReactionCollectorDrink([potion(11)]).creationPacket(COLLECTOR_ID, END_TIME, true);
+		const opened = new ReactionCollectorDrink([{potion: potion(11)}]).creationPacket(COLLECTOR_ID, END_TIME, true);
 
 		const received = overTheWire(mapCollectorCreation(overTheWire(opened)));
 

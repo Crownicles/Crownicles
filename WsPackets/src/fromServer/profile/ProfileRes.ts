@@ -1,6 +1,7 @@
 import { FromServerPacket } from "../FromServerPacket";
 import { PetSex } from "../../objects/OwnedPet";
 import { ValueAndMax } from "../../objects/ValueAndMax";
+import { AffectionTrigger } from "../../objects/Affection";
 
 type Breath = {
 	base: number;
@@ -46,9 +47,14 @@ type Effect = {
 	effect: string;
 
 	hasTimeDisplay: boolean;
+};
 
-	/** Score a respawn would take away, sent only while the player is dead. */
-	respawnScoreLoss?: number;
+type Affection = {
+	id: string;
+
+	timeLeft: number;
+
+	pendingTrigger?: AffectionTrigger;
 };
 
 type Pet = {
@@ -92,6 +98,9 @@ export class ProfileRes extends FromServerPacket {
 
 	effect!: Effect;
 
+	/** The affection of the player, lived alongside `effect` which is then an activity. */
+	affection?: Affection;
+
 	classId?: number;
 
 	fightRanking?: FightRanking;
@@ -113,6 +122,9 @@ export class ProfileRes extends FromServerPacket {
 	experience!: ValueAndMax;
 
 	money!: number;
+
+	/** Debt owed at the notary since a death, present while it is not repaid. */
+	debt?: number;
 
 	tokens?: ValueAndMax;
 

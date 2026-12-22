@@ -6,6 +6,8 @@ export class DailyBonusRes extends FromServerPacket {
 
 	value!: number;
 
+	moneyBlessingBonus?: number;
+
 	itemNature!: ItemNature;
 }
 

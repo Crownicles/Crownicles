@@ -69,7 +69,7 @@ describe("small-event collector mappings", () => {
 
 		const packets: [string, ReactionCollectorCreationPacket][] = [
 			[SMALL_EVENT_DATA_KINDS.ALTAR, new ReactionCollectorAltar([1, 5], 10, 100).creationPacket("altar", END_TIME)],
-			[SMALL_EVENT_DATA_KINDS.BAD_PET, new ReactionCollectorBadPetSmallEvent(2, "m", "Milo", [badPetReaction]).creationPacket("bad-pet", END_TIME)],
+			[SMALL_EVENT_DATA_KINDS.BAD_PET, new ReactionCollectorBadPetSmallEvent({petId: 2, sex: "m", petNickname: "Milo"}, [badPetReaction]).creationPacket("bad-pet", END_TIME)],
 			[SMALL_EVENT_DATA_KINDS.CART, new ReactionCollectorCart({isDisplayed: true, id: 4, type: "vi"}, 200).creationPacket("cart", END_TIME)],
 			[SMALL_EVENT_DATA_KINDS.FIGHT_PET, new ReactionCollectorFightPet(4, false, [fightPetReaction]).creationPacket("fight-pet", END_TIME)],
 			[SMALL_EVENT_DATA_KINDS.GARDENER, new ReactionCollectorGardener(PlantId.COMMON_HERB, 10, "paid", true).creationPacket("gardener", END_TIME)],
@@ -112,7 +112,7 @@ describe("small-event collector mappings", () => {
 	it("keeps family-specific choices instead of collapsing them to unknown", () => {
 		const badPetReaction = new ReactionCollectorBadPetReaction();
 		badPetReaction.id = "plead";
-		const badPet = map(new ReactionCollectorBadPetSmallEvent(2, "m", undefined, [badPetReaction]).creationPacket("bad-pet", END_TIME));
+		const badPet = map(new ReactionCollectorBadPetSmallEvent({petId: 2, sex: "m"}, [badPetReaction]).creationPacket("bad-pet", END_TIME));
 		const goblets = map(new ReactionCollectorGobletsGame().creationPacket("goblets", END_TIME));
 		const witch = map(new ReactionCollectorWitch([{id: "ingredient"}]).creationPacket("witch", END_TIME));
 

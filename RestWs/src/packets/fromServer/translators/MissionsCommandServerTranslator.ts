@@ -7,6 +7,9 @@ import { MissionsRes } from "../../../../../WsPackets/src/fromServer/missions/Mi
 import { PlayerNotFound } from "../../../../../WsPackets/src/fromServer/common/PlayerNotFound";
 import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePackets";
 import { missionData } from "../MissionDisplay";
+import { questProgress } from "../QuestDisplay";
+import { QuestUpdatedPacket } from "../../../../../Lib/src/packets/events/QuestUpdatedPacket";
+import { QuestUpdatedRes } from "../../../../../WsPackets/src/fromServer/missions/QuestUpdatedRes";
 
 export default class MissionsCommandServerTranslator {
 	@fromServerTranslator(CommandMissionsPacketRes, MissionsRes)
@@ -22,7 +25,17 @@ export default class MissionsCommandServerTranslator {
 				tier: packet.kingChallenge.tier,
 				thresholds: packet.kingChallenge.thresholds,
 				nextResetDate: packet.kingChallenge.nextResetDate
-			}
+			},
+			quests: packet.quests.map(questProgress)
+		});
+	}
+
+	@fromServerTranslator(QuestUpdatedPacket, QuestUpdatedRes)
+	public static questUpdated(_context: PacketContext, packet: QuestUpdatedPacket): Promise<QuestUpdatedRes> {
+		return asyncMakeFromServerPacket(QuestUpdatedRes, {
+			quest: questProgress(packet.quest),
+			update: packet.update,
+			...packet.completedCategories?.length ? { completedCategories: packet.completedCategories } : {}
 		});
 	}
 

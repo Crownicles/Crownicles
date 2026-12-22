@@ -32,6 +32,7 @@ export type ExpeditionProgress = ExpeditionLocation & {
 };
 export type ExpeditionRewards = {
 	money: number;
+	moneyBlessingBonus?: number;
 	experience: number;
 	points: number;
 	tokens?: number;

@@ -36,6 +36,14 @@ export class AppNotificationPreference extends Model {
 
 	declare petExpedition: boolean;
 
+	declare gardenPlantReady: boolean;
+
+	declare gardenAllPlantsReady: boolean;
+
+	declare royalLetter: boolean;
+
+	declare alterationsEnded: boolean;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;

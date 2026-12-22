@@ -9,11 +9,11 @@ import {mapCitySnapshot} from "../../src/packets/fromServer/collectors/mappings/
 
 const CONTEXT: PacketContext = {keycloakId: "authenticated", frontEndOrigin: "websocket", frontEndSubOrigin: "", webSocket: {}};
 
-function city(innCooldowns?: ReactionCollectorCityData["innCooldowns"]): ReactionCollectorCityData {
+function city(cooldowns: Pick<ReactionCollectorCityData, "nextMealAvailableAt" | "nextBedAvailableAt"> = {}): ReactionCollectorCityData {
 	return Object.assign(new ReactionCollectorCityData(), {
 		mapTypeId: "ci", mapLocationId: 23, availableServices: [], inns: [{innId: "inn", meals: [], rooms: []}], shops: [],
 		energy: {current: 100, max: 100}, health: {current: 100, max: 100}, home: {}, apartmentNotary: {ownedApartments: []},
-		...innCooldowns ? {innCooldowns} : {}
+		...cooldowns
 	});
 }
 
@@ -33,7 +33,7 @@ describe("inn protocol", () => {
 	});
 
 	it("carries the inn cooldowns Core computed into the city snapshot", () => {
-		expect(mapCitySnapshot(city({mealAvailableAt: 5_000})).innCooldowns).toEqual({mealAvailableAt: 5_000});
+		expect(mapCitySnapshot(city({nextMealAvailableAt: 5_000})).innCooldowns).toEqual({mealAvailableAt: 5_000});
 		expect(mapCitySnapshot(city())).not.toHaveProperty("innCooldowns");
 	});
 });

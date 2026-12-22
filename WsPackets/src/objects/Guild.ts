@@ -63,6 +63,7 @@ export type GuildDailyReward = {
 		typeId: number; isFemale: boolean;
 	};
 	money?: number;
+	moneyBlessingBonus?: number;
 	fullHeal?: boolean;
 	heal?: number;
 	alteration?: { healAmount?: number };

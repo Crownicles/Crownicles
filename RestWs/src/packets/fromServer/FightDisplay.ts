@@ -1,5 +1,5 @@
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
-import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
+import { KingGuardIdentity } from "../../../../Lib/src/utils/KingGuardIdentity";
 import { FightParticipant } from "../../../../WsPackets/src/objects/Fight";
 import { resolvePlayerName } from "./PlayerDisplay";
 
@@ -8,9 +8,10 @@ type FighterIdentity = {
 };
 
 export async function fightParticipant(context: PacketContext, fighter: FighterIdentity): Promise<FightParticipant> {
-	if (fighter.keycloakId === FightConstants.KING_GUARD.KEYCLOAK_ID) {
+	const kingGuardId = KingGuardIdentity.getGuardId(fighter.keycloakId);
+	if (kingGuardId !== null) {
 		return {
-			isSelf: false, isKingGuard: true
+			isSelf: false, isKingGuard: true, kingGuardId
 		};
 	}
 	const name = fighter.keycloakId ? await resolvePlayerName(fighter.keycloakId) : null;

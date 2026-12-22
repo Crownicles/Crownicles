@@ -10,4 +10,7 @@ export class ItemRefusedRes extends FromServerPacket {
 	autoSell!: boolean;
 
 	soldMoney!: number;
+
+	/** Part of the money the blessing of the kingdom added. */
+	moneyBlessingBonus?: number;
 }

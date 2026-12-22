@@ -17,6 +17,8 @@ import { GuildStatusChangeNotificationPacket } from "../../../Lib/src/packets/no
 import { PlayerFreedFromJailNotificationPacket } from "../../../Lib/src/packets/notifications/PlayerFreedFromJailNotificationPacket";
 import { PlayerWasAttackedNotificationPacket } from "../../../Lib/src/packets/notifications/PlayerWasAttackedNotificationPacket";
 import { ExpeditionFinishedNotificationPacket } from "../../../Lib/src/packets/notifications/ExpeditionFinishedNotificationPacket";
+import { GardenPlantReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenPlantReadyNotificationPacket";
+import { AlterationsEndedNotificationPacket } from "../../../Lib/src/packets/notifications/AlterationsEndedNotificationPacket";
 import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 
 /** What a notification says, on the lock screen and in the app. */
@@ -71,6 +73,16 @@ function petName(packet: ExpeditionFinishedNotificationPacket, lng: Language): s
 	});
 }
 
+/** One setting tells both the end of alterations and the full recovery after a death: only the first names something. */
+function alterationsEndedText(packet: NotificationPacket, lng: Language): PushText {
+	const { alterationIds } = packet as Partial<AlterationsEndedNotificationPacket>;
+	return alterationIds
+		? pushText(NOTIFICATION_TYPES.ALTERATIONS_ENDED, lng, {
+			alterations: alterationIds.map(id => t(`models:alterations.names.${id}`, lng)).join(", ")
+		}, "ended")
+		: pushText(NOTIFICATION_TYPES.ALTERATIONS_ENDED, lng, {}, "recovered");
+}
+
 /** One builder per setting: a new kind of notification does not compile until it says something. */
 const TEXT_BUILDERS: Record<NotificationType, TextBuilder> = {
 	[NOTIFICATION_TYPES.REPORT]: (packet, { lng }) => pushText(NOTIFICATION_TYPES.REPORT, lng, {
@@ -104,7 +116,17 @@ const TEXT_BUILDERS: Record<NotificationType, TextBuilder> = {
 	}),
 	[NOTIFICATION_TYPES.PET_EXPEDITION]: (packet, { lng }) => pushText(NOTIFICATION_TYPES.PET_EXPEDITION, lng, {
 		pet: petName(packet as ExpeditionFinishedNotificationPacket, lng)
-	})
+	}),
+	[NOTIFICATION_TYPES.GARDEN_PLANT_READY]: (packet, { lng }) => {
+		const { plantIds } = packet as GardenPlantReadyNotificationPacket;
+		return pushText(NOTIFICATION_TYPES.GARDEN_PLANT_READY, lng, {
+			count: plantIds.length,
+			plants: plantIds.map(plantId => t(`models:plants.${plantId}`, lng)).join(", ")
+		});
+	},
+	[NOTIFICATION_TYPES.GARDEN_ALL_PLANTS_READY]: (_packet, { lng }) => pushText(NOTIFICATION_TYPES.GARDEN_ALL_PLANTS_READY, lng),
+	[NOTIFICATION_TYPES.ROYAL_LETTER]: (_packet, { lng }) => pushText(NOTIFICATION_TYPES.ROYAL_LETTER, lng),
+	[NOTIFICATION_TYPES.ALTERATIONS_ENDED]: (packet, { lng }) => alterationsEndedText(packet, lng)
 };
 
 /**

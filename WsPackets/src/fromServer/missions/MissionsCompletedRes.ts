@@ -10,6 +10,9 @@ export class MissionsCompletedRes extends FromServerPacket {
 
 	public missions!: CompletedMission[];
 
+	/** Part of the combined money the blessing of the kingdom added. */
+	public moneyBlessingBonus?: number;
+
 	public nextCampaignMission?: Mission;
 
 	public discoveredRecipes?: RecipeDisplay[];

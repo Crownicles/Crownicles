@@ -14,6 +14,7 @@ export const sellReactionMappings: ReactionMapping[] = [
 	defineReactionMapping(ReactionCollectorSellItemReaction, SELL_REACTION_KINDS.ITEM, reaction => ({
 		item: reaction.item,
 		slot: reaction.slot,
-		price: reaction.price
+		price: reaction.price,
+		...reaction.moneyBlessingBonus ? { moneyBlessingBonus: reaction.moneyBlessingBonus } : {}
 	}))
 ];

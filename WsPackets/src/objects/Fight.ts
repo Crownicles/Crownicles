@@ -11,6 +11,7 @@ export type MonsterStats = {
 /** What beating (or drawing with) an island boss brought back. */
 export type MonsterReward = {
 	money: number;
+	moneyBlessingBonus?: number;
 	experience: number;
 	guildXp: number;
 	guildPoints: number;
@@ -31,6 +32,33 @@ export type BossRecord = {
 
 	/** Absent the first time this class beats the boss. */
 	previousLevel?: number;
+};
+
+/** What became of the state an affection starts the fight with: set, or avoided thanks to a weapon enchantment. */
+export type FightStartingState = {
+	alterationId: string;
+	outcome: "set" | "avoided";
+	enchantmentId?: string;
+};
+
+export type FightBackgroundEffect = {
+	effect: "damageTaken" | "healing" | "attack" | "defense" | "speed";
+	multiplier: number;
+};
+
+/** What the affection of a fighter does in a fight. */
+export type FighterAffection = {
+	affectionId: string;
+	startingState?: FightStartingState;
+	backgroundEffects: FightBackgroundEffect[];
+
+	/** The weapon enchantment that softened the background effects. */
+	softenedBy?: string;
+};
+
+export type FightAffectionShare = {
+	affectionId: string;
+	multiplier: number;
 };
 
 export type FightPlayerStats = {
@@ -54,14 +82,25 @@ export type FightParticipant = {
 	classId?: number;
 	level?: number;
 
-	/** A king guard, fought when the arena finds no opponent: it is no player, so it has no name to show. */
+	/** A king guard, fought when the arena finds no opponent: it is no player. */
 	isKingGuard?: boolean;
+
+	/** Names the guard, as a key of `kingGuards:names`. */
+	kingGuardId?: number;
 };
 export type FightFighterStats = {
 	power: number; maxEnergy?: number; attack: number; defense: number; speed: number; breath: number; maxBreath: number; breathRegen: number;
 };
 export type FightFighter = FightParticipant & {
-	glory?: number; alteration?: string; stats: FightFighterStats;
+	glory?: number;
+	alteration?: string;
+	stats: FightFighterStats;
+
+	/** Stats the affection of the fighter modifies during the whole fight. */
+	affectedStats?: {
+		affectionId: string;
+		stats: ("attack" | "defense" | "speed")[];
+	};
 };
 export type FightIntroduction = {
 	fightId: string;
@@ -71,6 +110,8 @@ export type FightIntroduction = {
 	opponentActions: [string, number][];
 	initiatorPet?: OwnedPet;
 	opponentPet?: OwnedPet;
+	initiatorAffection?: FighterAffection;
+	opponentAffection?: FighterAffection;
 
 	/** A friendly fight has no consequence: no reward, no glory, no energy lost, no fight history entry. */
 	friendly?: boolean;
@@ -83,6 +124,9 @@ export type FightStatus = {
 };
 export type FightEffect = {
 	newAlteration?: string; damages?: number; reflectedDamages?: number; attack?: number; defense?: number; speed?: number; breath?: number; energy?: number;
+
+	/** Number of allies a monster summoned to attack. */
+	summoning?: number;
 };
 export type FightLogEntry = {
 	fightId: string;
@@ -96,6 +140,19 @@ export type FightLogEntry = {
 	stateAfter?: FightStatus;
 	fightActionEffectDealt?: FightEffect;
 	fightActionEffectReceived?: FightEffect;
+
+	/** Part of the affections in the values above. */
+	affectionShares?: {
+		damages?: FightAffectionShare;
+		energy?: FightAffectionShare;
+		opponentEnergy?: FightAffectionShare;
+	};
+
+	/** Before the first turn: the state an affection gives the fighter. `fightActionId` is then its alteration. */
+	affectionStartingState?: {
+		affectionId: string;
+		startingState: FightStartingState;
+	};
 };
 export type FightEnd = {
 	winner: FightParticipant & {
@@ -114,6 +171,15 @@ export type FightRankingChange = FightParticipant & {
 export type FightReward = {
 	points: number;
 	money: number;
+
+	/** Part of the money the blessing of the kingdom added. */
+	moneyBlessingBonus?: number;
+
+	/** Only after a fight against a king guard. */
+	kingGuard?: {
+		id: number;
+		sex: "m" | "f";
+	};
 	draw: boolean;
 	won: boolean;
 

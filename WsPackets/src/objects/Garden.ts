@@ -13,7 +13,7 @@ export type GardenOperation =
 		type: typeof GARDEN_OPERATIONS.COMPOST; plantId: PlantId; quantity: number;
 	};
 export const GARDEN_ACCESS = {
-	FULL: "full", READ_ONLY: "readOnly"
+	FULL: "full", READ_ONLY: "readOnly", VIEW_ONLY: "viewOnly"
 } as const;
 export const GARDEN_NO_ACCESS = {
 	NO_HOME: "noHome", NO_TALISMAN: "noTalisman", NO_GARDEN: "noGarden"

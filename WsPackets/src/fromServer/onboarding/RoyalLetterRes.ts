@@ -1,6 +1,6 @@
 import { FromServerPacket } from "../FromServerPacket";
 
-/** Pushed with the first report of each day of the newcomer's first week; its gifts are already credited. */
+/** Pushed by a report during the newcomer's first week; its gifts are already credited. */
 export class RoyalLetterRes extends FromServerPacket {
 	public static readonly wireName = "RoyalLetterRes";
 
@@ -15,7 +15,9 @@ export class RoyalLetterRes extends FromServerPacket {
 
 	public gems!: number;
 
-	public rank?: number;
-
-	public rankedPlayers?: number;
+	/** The player's place in the ranking of the Contest, once ranked. */
+	public ranking?: {
+		rank: number;
+		rankedPlayers: number;
+	};
 }

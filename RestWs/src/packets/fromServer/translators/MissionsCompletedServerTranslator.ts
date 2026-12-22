@@ -28,6 +28,7 @@ export default class MissionsCompletedServerTranslator {
 	public static translate(_context: PacketContext, packet: MissionsCompletedPacket): Promise<MissionsCompletedRes> {
 		return asyncMakeFromServerPacket(MissionsCompletedRes, {
 			missions: packet.missions.map(completedMission),
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {},
 			...packet.nextCampaignMission ? { nextCampaignMission: missionData(packet.nextCampaignMission) } : {},
 			...packet.discoveredRecipes ? { discoveredRecipes: packet.discoveredRecipes } : {}
 		});

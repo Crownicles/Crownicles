@@ -1,3 +1,4 @@
+import { FighterAffection } from "../../../objects/Fight";
 import {
 	ReactionCollectorDataKind, ReactionCollectorReactionKind
 } from "../ReactionCollectorProtocol";
@@ -6,6 +7,20 @@ declare module "../ReactionCollectorProtocol" {
 	interface ReactionCollectorDataPayloads {
 		bigEvent: {
 			eventId: number;
+
+			/** Replaces the usual introduction, after what the player did the last time. */
+			introVariant?: string;
+
+			/** The affection of the player hides what the choices are: only their emojis are shown. */
+			choicesMasked?: boolean;
+
+			/** What the affection of the player may do to the choice. */
+			warnings?: {
+				randomChoice?: boolean;
+				randomDestination?: boolean;
+				fleesFight?: boolean;
+				fight?: FighterAffection;
+			};
 		};
 	}
 

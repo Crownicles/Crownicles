@@ -9,4 +9,7 @@ export type SupportItem = {
 	itemCategory: number;
 	usages?: number;
 	maxUsages?: number;
+
+	/** Remedy potions only: which cooked remedy it is. */
+	remedy?: string;
 };

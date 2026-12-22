@@ -10,9 +10,11 @@ import {
 } from "../CollectorMapping";
 
 export const petFeedDataMappings: DataMapping[] = [
-	defineDataMapping(ReactionCollectorPetFeedWithGuildData, PET_FEED_DATA_KINDS.GUILD, data => ({ pet: data.pet })),
+	defineDataMapping(ReactionCollectorPetFeedWithGuildData, PET_FEED_DATA_KINDS.GUILD, data => ({
+		pet: data.pet, ...data.ownerEatsRation ? { ownerEatsRation: true } : {}
+	})),
 	defineDataMapping(ReactionCollectorPetFeedWithoutGuildData, PET_FEED_DATA_KINDS.PERSONAL, data => ({
-		pet: data.pet, food: data.food, price: data.price
+		pet: data.pet, food: data.food, price: data.price, ...data.ownerEatsRation ? { ownerEatsRation: true } : {}
 	}))
 ];
 export const petFeedReactionMappings: ReactionMapping[] = [

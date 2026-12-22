@@ -1,11 +1,16 @@
-import { FightPlayerStats } from "../../../objects/Fight";
+import {
+	FighterAffection, FightPlayerStats
+} from "../../../objects/Fight";
 import {
 	ReactionCollectorDataKind, ReactionCollectorReactionKind
 } from "../ReactionCollectorProtocol";
 
 declare module "../ReactionCollectorProtocol" {
 	interface ReactionCollectorDataPayloads {
-		fightConfirm: { playerStats: FightPlayerStats };
+		fightConfirm: {
+			playerStats: FightPlayerStats;
+			affection?: FighterAffection;
+		};
 		fightAction: { fightId: string };
 	}
 	interface ReactionCollectorReactionPayloads {

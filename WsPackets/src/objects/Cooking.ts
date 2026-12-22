@@ -12,7 +12,11 @@ export enum RecipeType {
 	PETFOOD_CANDY = "PETFOOD_CANDY",
 	PETFOOD_MEAT = "PETFOOD_MEAT",
 	PETFOOD_ULTIMATE = "PETFOOD_ULTIMATE",
-	MATERIAL_CRAFT = "MATERIAL_CRAFT"
+	MATERIAL_CRAFT = "MATERIAL_CRAFT",
+	REMEDY_HERBAL_TEA = "REMEDY_HERBAL_TEA",
+	REMEDY_MOON_INFUSION = "REMEDY_MOON_INFUSION",
+	REMEDY_HOT_SOUP = "REMEDY_HOT_SOUP",
+	REMEDY_HEALING_BALM = "REMEDY_HEALING_BALM"
 }
 export const CookingOutputType = {
 	POTION: "potion", PET_FOOD: "petFood", MATERIAL: "material"
@@ -41,6 +45,9 @@ export type RecipeIngredients = {
 };
 export type RecipeDisplayInfo = {
 	recipeId: string; level: number; recipeType: RecipeType;
+
+	/** The recipe came with a first dose of its remedy. */
+	firstDose?: boolean;
 };
 export type PinnedRecipeInfo = RecipeDisplayInfo & {
 	outputType: CookingOutput; ingredients: RecipeIngredients; canCraft: boolean;

@@ -44,6 +44,7 @@ function travelSummaryPacket(withOptionalFields: boolean): CommandReportTravelSu
 		endMap: {id: 2, type: "main"},
 		startTime: 1_700_000_000_000,
 		arriveTime: 1_700_007_200_000,
+		lastStopTime: 1_700_000_600_000,
 		nextStopTime: 1_700_003_600_000,
 		isOnBoat: false,
 		...(withOptionalFields ? {
@@ -52,7 +53,9 @@ function travelSummaryPacket(withOptionalFields: boolean): CommandReportTravelSu
 			effectEndTime: 1_700_001_300_000,
 			lastSmallEventId: "small-event",
 			tokens: {cost: 2, canAfford: true},
-			heal: {price: 50, canAfford: false}
+			affectionSheet: {affectionId: "hypothermia", endTime: 1_700_001_300_000, effects: [], inheritedFrom: ["freezing"], remedies: []},
+			healthAlert: {alert: "oneHit"},
+			debt: 320
 		} : {}),
 		points: {show: true, cumulated: 12},
 		energy: {show: true, current: 8, max: 10},
@@ -113,7 +116,7 @@ describe("/report over the WebSocket protocol", () => {
 		expect(translated).not.toHaveProperty("effectEndTime");
 		expect(translated).not.toHaveProperty("lastSmallEventId");
 		expect(translated).not.toHaveProperty("tokens");
-		expect(translated).not.toHaveProperty("heal");
+		expect(translated).not.toHaveProperty("affectionSheet");
 	});
 
 	it("transports the result of a big-event possibility", async () => {

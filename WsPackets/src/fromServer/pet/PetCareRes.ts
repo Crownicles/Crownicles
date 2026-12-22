@@ -1,12 +1,19 @@
 import { FromServerPacket } from "../FromServerPacket";
 import { OwnedPet } from "../../objects/OwnedPet";
 import {
-	PET_FEED_ERRORS, PetFeedResult
+	PET_FEED_ERRORS, PetFeedResult, PetFood, PetRationOutcome
 } from "../../objects/PetFood";
 
 export type PetFeedOutcome =
 	| {
 		success: true; result: PetFeedResult;
+	}
+
+	// The hungry character ate the ration meant for the pet, which was not fed
+	| {
+		success: true; rationEaten: {
+			food: PetFood; outcome: PetRationOutcome; pet: OwnedPet; affectionId?: string;
+		};
 	}
 	| {
 		success: false; error: typeof PET_FEED_ERRORS.NOT_HUNGRY; pet: OwnedPet;

@@ -56,7 +56,8 @@ export const shopDataMappings: DataMapping[] = [
 					...data.additionalShopData.gemToMoneyRatio === undefined ? {} : { gemToMoneyRatio: data.additionalShopData.gemToMoneyRatio },
 					...data.additionalShopData.remainingTokens === undefined ? {} : { remainingTokens: data.additionalShopData.remainingTokens },
 					...data.additionalShopData.weeklyPlants === undefined ? {} : { weeklyPlants: [...data.additionalShopData.weeklyPlants] },
-					...data.additionalShopData.thousandPoints === undefined ? {} : { thousandPoints: data.additionalShopData.thousandPoints }
+					...data.additionalShopData.thousandPoints === undefined ? {} : { thousandPoints: data.additionalShopData.thousandPoints },
+					...data.additionalShopData.apothecary === undefined ? {} : { apothecary: { ...data.additionalShopData.apothecary } }
 				}
 			}
 	})),

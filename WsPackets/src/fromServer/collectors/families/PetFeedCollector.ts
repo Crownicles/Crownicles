@@ -6,9 +6,14 @@ import {
 
 declare module "../ReactionCollectorProtocol" {
 	interface ReactionCollectorDataPayloads {
-		petFeedGuild: { pet: OwnedPet };
+		petFeedGuild: {
+			pet: OwnedPet;
+
+			/** The player is starving: they would eat the ration instead of the pet. */
+			ownerEatsRation?: boolean;
+		};
 		petFeedPersonal: {
-			pet: OwnedPet; food: PetFood; price: number;
+			pet: OwnedPet; food: PetFood; price: number; ownerEatsRation?: boolean;
 		};
 	}
 

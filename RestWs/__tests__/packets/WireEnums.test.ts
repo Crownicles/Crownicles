@@ -1,4 +1,17 @@
 import {
+	ACTIVITY_EXITS as LibActivityExits, AFFECTION_MINIMUM_DURATION_TRIGGERS as LibAffectionTriggers, ALTERATION_END_CAUSES as LibAlterationEndCauses,
+	ALTERATION_REMEDIES as LibAlterationRemedies, COOKED_REMEDIES, SET_OFF_REFUSALS as LibSetOffRefusals
+} from "../../../Lib/src/constants/AlterationConstants";
+import {REMEDY_SOURCES as LibRemedySources} from "../../../Lib/src/constants/AffectionSheetConstants";
+import {HEALTH_ALERTS as LibHealthAlerts} from "../../../Lib/src/constants/RespawnConstants";
+import {QUEST_IDS as LibQuestIds, QUEST_UPDATE_KINDS as LibQuestUpdateKinds} from "../../../Lib/src/constants/QuestConstants";
+import {GARDENER_ADVICE, SEED_CONDITION_FAILURE, SEED_CONDITION_SUCCESS} from "../../../Lib/src/constants/PlantConstants";
+import {
+	ACTIVITY_EXITS, AFFECTION_TRIGGERS, ALTERATION_END_CAUSES, ALTERATION_REMEDIES, HEALTH_ALERTS, REMEDY_SOURCES, SET_OFF_REFUSALS
+} from "../../../WsPackets/src/objects/Affection";
+import {QUEST_IDS, QUEST_UPDATE_KINDS} from "../../../WsPackets/src/objects/Quest";
+import {GARDENER_CONDITION_KEYS} from "../../../WsPackets/src/fromServer/collectors";
+import {
 	describe, expect, it
 } from "vitest";
 import {
@@ -69,6 +82,12 @@ describe("wire enums mirror their back-end counterpart", () => {
 		}
 	});
 
+	it("knows every reason the gardener can give", () => {
+		expect([...GARDENER_CONDITION_KEYS].sort()).toEqual(
+			[...Object.values(SEED_CONDITION_SUCCESS), ...Object.values(SEED_CONDITION_FAILURE), ...Object.values(GARDENER_ADVICE)].sort()
+		);
+	});
+
 	it.each([
 		["ReportCityActionResults", REPORT_CITY_ACTION_RESULTS, CoreCityActionResults],
 		["GardenOperations", GARDEN_OPERATIONS, CoreGardenOperations],
@@ -106,7 +125,16 @@ describe("wire enums mirror their back-end counterpart", () => {
 		["EquipError", EQUIP_ERRORS, ItemConstants.EQUIP_ERRORS],
 		["NotificationTypes", NOTIFICATION_TYPES, LibNotificationTypes],
 		["PushPlatforms", PUSH_PLATFORMS, LibPushPlatforms],
-		["FriendlyFightErrors", FRIENDLY_FIGHT_ERRORS, LibFriendlyFightErrors]
+		["FriendlyFightErrors", FRIENDLY_FIGHT_ERRORS, LibFriendlyFightErrors],
+		["AlterationRemedies", ALTERATION_REMEDIES, {...LibAlterationRemedies, ...COOKED_REMEDIES}],
+		["RemedySources", REMEDY_SOURCES, LibRemedySources],
+		["AlterationEndCauses", ALTERATION_END_CAUSES, LibAlterationEndCauses],
+		["ActivityExits", ACTIVITY_EXITS, LibActivityExits],
+		["AffectionTriggers", AFFECTION_TRIGGERS, LibAffectionTriggers],
+		["SetOffRefusals", SET_OFF_REFUSALS, LibSetOffRefusals],
+		["HealthAlerts", HEALTH_ALERTS, LibHealthAlerts],
+		["QuestIds", QUEST_IDS, LibQuestIds],
+		["QuestUpdateKinds", QUEST_UPDATE_KINDS, LibQuestUpdateKinds]
 	])("%s has the same members in the same order", (_name, wireEnum, libEnum) => {
 		expect(wireEnum).toStrictEqual(libEnum);
 	});

@@ -43,6 +43,7 @@ describe("missions over WebSocket", () => {
 	it("transports mission families and the server calendar without the player's identity", async () => {
 		const packet = makePacket(CommandMissionsPacketRes, {
 			keycloakId: "private-id",
+			quests: [],
 			missions: Object.values(MissionType).map(missionType => ({ missionId: "commandMission", missionType, missionObjective: 3, missionVariant: 0, numberDone: 1 })),
 			campaignProgression: 8,
 			maxCampaignNumber: 150,
@@ -59,6 +60,7 @@ describe("missions over WebSocket", () => {
 	it("carries the king's challenge of the week, with the absolute date it starts over", async () => {
 		const packet = makePacket(CommandMissionsPacketRes, {
 			keycloakId: "private-id",
+			quests: [],
 			missions: [],
 			campaignProgression: 0,
 			maxCampaignNumber: 150,
@@ -81,6 +83,7 @@ describe("missions over WebSocket", () => {
 		saved.writeUInt16LE(12, 8);
 		const packet = makePacket(CommandMissionsPacketRes, {
 			keycloakId: "private-id",
+			quests: [],
 			missions: [{ missionId: "fromPlaceToPlace", missionType: MissionType.NORMAL, missionObjective: 1, missionVariant: 1_086_358_534, numberDone: 0, saveBlob: saved.toString("binary") }],
 			campaignProgression: 0,
 			maxCampaignNumber: 150,
@@ -100,6 +103,7 @@ describe("missions over WebSocket", () => {
 	it("pushes completed missions with the rewards Core credited and the next campaign step", async () => {
 		const packet = makePacket(MissionsCompletedPacket, {
 			keycloakId: "private-id",
+			quests: [],
 			missions: [{ missionId: "commandReport", missionType: MissionType.CAMPAIGN, missionObjective: 1, missionVariant: 0, numberDone: 1, pointsToWin: 75, xpToWin: 100, gemsToWin: 6, moneyToWin: 20, petRewardTypeId: 3 }],
 			nextCampaignMission: { missionId: "travelHours", missionType: MissionType.CAMPAIGN, missionObjective: 1, missionVariant: 1, numberDone: 0 }
 		});
@@ -117,6 +121,7 @@ describe("missions over WebSocket", () => {
 	it("tells the app about the token a campaign mission hands over", async () => {
 		const packet = makePacket(MissionsCompletedPacket, {
 			keycloakId: "private-id",
+			quests: [],
 			missions: [{ missionId: "commandMission", missionType: MissionType.CAMPAIGN, missionObjective: 1, missionVariant: 0, numberDone: 1, pointsToWin: 0, xpToWin: 10, gemsToWin: 1, moneyToWin: 0, tokensToWin: 1 }]
 		});
 		const result = await MissionsCompletedServerTranslator.translate(CONTEXT, JSON.parse(JSON.stringify(packet)));

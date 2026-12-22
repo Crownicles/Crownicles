@@ -22,6 +22,14 @@ declare module "../ReactionCollectorProtocol" {
 				remainingTokens?: number;
 				weeklyPlants?: number[];
 				thousandPoints?: number;
+				apothecary?: {
+
+					/** Absent for the renowned adventurers, who buy without limit. */
+					remainingRemedies?: number;
+
+					/** Rank the player is served at, as a key of `commands:shop.apothecaryRanks`. */
+					customerRank: string;
+				};
 			};
 		};
 

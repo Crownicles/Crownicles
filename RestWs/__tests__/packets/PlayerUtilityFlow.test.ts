@@ -3,7 +3,8 @@ import {makePacket, PacketContext} from "../../../Lib/src/packets/CrowniclesPack
 import {ReactionCollectorUnlock} from "../../../Lib/src/packets/interaction/ReactionCollectorUnlock";
 import {ReactionCollectorJoinBoat} from "../../../Lib/src/packets/interaction/ReactionCollectorJoinBoat";
 import {CommandUnlockAcceptPacketRes} from "../../../Lib/src/packets/commands/CommandUnlockPacket";
-import {CommandRespawnPacketRes} from "../../../Lib/src/packets/commands/CommandRespawnPacket";
+import {ReactionCollectorRespawn} from "../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
+import {CommandRespawnPacketRes, CommandRespawnWaitPacketRes} from "../../../Lib/src/packets/commands/CommandRespawnPacket";
 import {UnlockReq} from "../../../WsPackets/src/fromClient/PlayerUtilityReq";
 import PlayerUtilityClientTranslator from "../../src/packets/fromClient/translators/PlayerUtilityClientTranslator";
 import PlayerUtilityServerTranslator from "../../src/packets/fromServer/translators/PlayerUtilityServerTranslator";
@@ -12,6 +13,8 @@ import {mapCollectorCreation} from "../../src/packets/fromServer/collectors/Reac
 
 vi.mock("../../src/packets/fromServer/PlayerDisplay", () => ({resolvePlayerName: vi.fn(async () => "Aventurier")}));
 const CONTEXT: PacketContext = {keycloakId: "authenticated", frontEndOrigin: "websocket", frontEndSubOrigin: "", webSocket: {}};
+const HYPOTHERMIA = {affectionId: "hypothermia", backgroundEffects: []};
+const CHARGES = {lostScore: 97, repairBill: 300, paidMoney: 120, debtAdded: 180, debtErased: 0, debt: 180};
 
 describe("player utility contracts", () => {
 	it("shows the server bail price and public target without exposing the account", async () => {
@@ -22,11 +25,19 @@ describe("player utility contracts", () => {
 		const success = await PlayerUtilityServerTranslator.unlock(CONTEXT, makePacket(CommandUnlockAcceptPacketRes, {unlockedKeycloakId: "private-prisoner"}));
 		expect(success.outcome).toEqual({type: "unlocked", playerName: "Aventurier"});
 	});
-	it("preserves the boat cost, energy and respawn penalty chosen by Core", async () => {
-		const result = mapCollectorCreation(new ReactionCollectorJoinBoat(7, 432, 500).creationPacket("boat", 1_900_000_000_000));
-		expect(result.data).toEqual({type: "joinBoat", data: {price: 7, energy: {current: 432, max: 500}}});
-		const respawn = await PlayerUtilityServerTranslator.respawn(CONTEXT, makePacket(CommandRespawnPacketRes, {lostScore: 97}));
-		expect(respawn.outcome).toEqual({type: "respawn", lostScore: 97});
+	it("preserves the boat cost, energy and affection chosen by Core", async () => {
+		const result = mapCollectorCreation(new ReactionCollectorJoinBoat(7, {current: 432, max: 500}, HYPOTHERMIA).creationPacket("boat", 1_900_000_000_000));
+		expect(result.data).toEqual({type: "joinBoat", data: {price: 7, energy: {current: 432, max: 500}, affection: HYPOTHERMIA}});
+	});
+	it("quotes what leaving the bed early costs, then tells what it really cost", async () => {
+		const quote = {...CHARGES, health: 40, maxHealth: 120, fullRecoveryAt: 1_900_000_000_000, alterationId: "injured"};
+		expect(mapCollectorCreation(new ReactionCollectorRespawn(quote).creationPacket("respawn", 1_900_000_000_000)).data).toEqual({type: "respawn", data: quote});
+		const result = {...CHARGES, health: 40, maxHealth: 120, restedHealth: 25, alteration: {effectId: "injured", duration: 240}};
+		expect((await PlayerUtilityServerTranslator.respawn(CONTEXT, makePacket(CommandRespawnPacketRes, result))).outcome).toEqual({type: "respawn", respawn: result});
+	});
+	it("tells a player who keeps resting when they are fully back on their feet", async () => {
+		const packet = makePacket(CommandRespawnWaitPacketRes, {fullRecoveryAt: 1_900_000_000_000, quoteChanged: true});
+		expect((await PlayerUtilityServerTranslator.resting(CONTEXT, packet)).outcome).toEqual({type: "respawnWait", fullRecoveryAt: 1_900_000_000_000, quoteChanged: true});
 	});
 	it("accepts a rank without trusting a caller-supplied account", async () => {
 		const packet = Object.assign(new UnlockReq(), {rank: 42, askedPlayer: {keycloakId: "other"}});

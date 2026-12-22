@@ -11,6 +11,15 @@ declare module "../ReactionCollectorProtocol" {
 	interface ReactionCollectorReactionPayloads {
 		drinkPotion: {
 			potion: SupportItem;
+
+			/** What a remedy does to the affection of the player. */
+			cure?: {
+				affectionId: string;
+
+				/** What is left once the dose is drunk; absent when the affection is fully cured. */
+				remainingAffectionId?: string;
+				doses: number;
+			};
 		};
 	}
 }

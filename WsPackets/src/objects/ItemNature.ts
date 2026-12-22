@@ -6,5 +6,6 @@ export enum ItemNature {
 	DEFENSE,
 	TIME_SPEEDUP,
 	MONEY,
-	ENERGY
+	ENERGY,
+	REMEDY
 }

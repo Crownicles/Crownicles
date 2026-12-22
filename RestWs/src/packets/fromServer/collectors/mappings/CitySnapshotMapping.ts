@@ -2,6 +2,7 @@ import {
 	EnchanterCityData, ReactionCollectorCityData
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { DisenchantableItem } from "../../../../../../Lib/src/types/DisenchantableItem";
+import { affectionSheet } from "../../AffectionDisplay";
 import { homeUpgradeChanges } from "../../../../../../Lib/src/utils/HomeUpgradeChanges";
 import type {
 	CityMobileBeyondReachItem,
@@ -200,7 +201,10 @@ function mapBlacksmith(data: NonNullable<ReactionCollectorCityData["blacksmith"]
 function mapScrapDealer(data: NonNullable<ReactionCollectorCityData["scrapDealer"]>): CityMobileScrapDealer {
 	return {
 		recyclableItems: data.recyclableItems.map(item => ({
-			...itemSnapshot(item), recoveredMaterials: item.recoveredMaterials.map(material => ({ ...material })), recoveredMoney: item.recoveredMoney
+			...itemSnapshot(item),
+			recoveredMaterials: item.recoveredMaterials.map(material => ({ ...material })),
+			recoveredMoney: item.recoveredMoney,
+			...item.moneyBlessingBonus ? { moneyBlessingBonus: item.moneyBlessingBonus } : {}
 		} satisfies CityMobileRecycleItem)),
 		enchantedItems: data.enchantedItems.map(itemSnapshot)
 	};
@@ -213,7 +217,8 @@ function mapRoyalBlacksmith(data: NonNullable<ReactionCollectorCityData["royalBl
 		requiredPlayerLevel: data.requiredPlayerLevel,
 		playerMoney: data.playerMoney,
 		playerGems: data.playerGems,
-		upgradeableItems: data.upgradeableItems.map(upgradeItemSnapshot)
+		upgradeableItems: data.upgradeableItems.map(upgradeItemSnapshot),
+		...data.veilSetting ? { veilSetting: { ...data.veilSetting } } : {}
 	};
 }
 
@@ -254,13 +259,48 @@ function mapGuildSnapshots(data: ReactionCollectorCityData): Pick<CityMobileSnap
 	};
 }
 
+/** When a meal or a bed can be taken again; a field is absent once it already can. */
+function innCooldowns(data: ReactionCollectorCityData): Pick<CityMobileSnapshot, "innCooldowns"> {
+	if (data.nextMealAvailableAt === undefined && data.nextBedAvailableAt === undefined) {
+		return {};
+	}
+	return {
+		innCooldowns: {
+			...data.nextMealAvailableAt === undefined ? {} : { mealAvailableAt: data.nextMealAvailableAt },
+			...data.nextBedAvailableAt === undefined ? {} : { roomAvailableAt: data.nextBedAvailableAt }
+		}
+	};
+}
+
+type CityMobileCare = Pick<
+	CityMobileSnapshot,
+	"inns" | "innCooldowns" | "affectionSheet" | "doctorPrice" | "notaryPurchaseRefusal" | "catchUpSleepMinutes" | "homeBedHealthGain" | "notaryDebt"
+>;
+
+/** How the city looks after the player: its beds and tables, its doctor, and what an affection or a debt closes to them. */
+function mapCare(data: ReactionCollectorCityData): CityMobileCare {
+	return {
+		inns: data.inns?.map(inn => ({
+			innId: inn.innId,
+			rooms: inn.rooms.map(room => ({
+				roomId: room.roomId, ...room.healthGain === undefined ? {} : { healthGain: room.healthGain }
+			}))
+		})),
+		...innCooldowns(data),
+		...data.affectionSheet ? { affectionSheet: affectionSheet(data.affectionSheet) } : {},
+		...data.doctorPrice === undefined ? {} : { doctorPrice: data.doctorPrice },
+		...data.notaryPurchaseRefusal ? { notaryPurchaseRefusal: data.notaryPurchaseRefusal } : {},
+		...data.catchUpSleepMinutes === undefined ? {} : { catchUpSleepMinutes: data.catchUpSleepMinutes },
+		...data.homeBedHealthGain === undefined ? {} : { homeBedHealthGain: data.homeBedHealthGain },
+		...data.notaryDebt ? { notaryDebt: { ...data.notaryDebt } } : {}
+	};
+}
+
 export function mapCitySnapshot(data: ReactionCollectorCityData): CityMobileSnapshot {
 	const snapshot: CityMobileSnapshot = {
 		energy: data.energy,
 		health: data.health,
-		inns: data.inns?.map(inn => ({ innId: inn.innId })),
 		...data.minimumCityStayScore ? { minimumCityStayScore: data.minimumCityStayScore } : {},
-		...data.innCooldowns === undefined ? {} : { innCooldowns: { ...data.innCooldowns } },
 		shops: data.shops?.map(shop => ({
 			shopId: shop.shopId, isEmpty: Boolean(shop.isEmpty)
 		})),
@@ -272,6 +312,6 @@ export function mapCitySnapshot(data: ReactionCollectorCityData): CityMobileSnap
 		apartmentNotary: mapApartmentNotary(data.apartmentNotary)
 	};
 	return {
-		...snapshot, ...mapEquipmentSnapshots(data), ...mapGuildSnapshots(data)
+		...snapshot, ...mapCare(data), ...mapEquipmentSnapshots(data), ...mapGuildSnapshots(data)
 	};
 }

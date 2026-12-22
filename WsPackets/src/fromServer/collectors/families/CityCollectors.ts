@@ -2,6 +2,9 @@ import {
 	GuildDomainSnapshot, GuildFoodShop
 } from "../../../objects/GuildDomain";
 import { HomeUpgradeChange } from "../../../objects/HomeUpgrade";
+import {
+	AffectionRefusal, AffectionSheet
+} from "../../../objects/Affection";
 
 import {
 	ReactionCollectorDataKind,
@@ -19,7 +22,34 @@ export type CityMobileSnapshot = {
 	health?: {
 		current: number; max: number;
 	};
-	inns?: { innId: string }[];
+	inns?: {
+		innId: string;
+
+		/** What each room really gives back, the affection and the missing health of the player counted. */
+		rooms?: {
+			roomId: string; healthGain?: number;
+		}[];
+	}[];
+
+	/** The affection of the player, and how to cure it from this city. */
+	affectionSheet?: AffectionSheet;
+
+	/** Present when the doctor has something to treat. */
+	doctorPrice?: number;
+
+	/** The affection refusing the purchases at the notary; paying a debt or claiming a rent stay possible. */
+	notaryPurchaseRefusal?: {
+		affectionId: string; refusal: AffectionRefusal;
+	};
+
+	/** A tired player during the cooldown of the beds only catches up this many minutes of sleep in one. */
+	catchUpSleepMinutes?: number;
+	homeBedHealthGain?: number;
+
+	/** Debt owed since a death: the money of the player is frozen until it is repaid here or in any other city. */
+	notaryDebt?: {
+		debt: number; money: number;
+	};
 
 	/** Points the player is sure to receive on leaving the city, a random bonus being drawn on exit. Absent when the stay has earned nothing yet. */
 	minimumCityStayScore?: number;
@@ -130,6 +160,11 @@ export type CityMobileSnapshot = {
 		playerMoney: number;
 		playerGems: number;
 		upgradeableItems: CityMobileUpgradeItem[];
+
+		/** Crystals of the veil talisman to set, during this step of its quest only. */
+		veilSetting?: {
+			price: number; canAfford: boolean;
+		};
 	};
 	guildDomain?: GuildDomainSnapshot;
 	guildDomainNotary?: {
@@ -222,6 +257,7 @@ export type CityMobileRecycleItem = CityMobileItem & {
 		materialId: number; quantity: number;
 	}[];
 	recoveredMoney: number;
+	moneyBlessingBonus?: number;
 };
 
 /**
@@ -300,6 +336,9 @@ declare module "../ReactionCollectorProtocol" {
 			itemCategory: number;
 			buyMaterials: boolean;
 		};
+		cityRoyalBlacksmithVeilSetting: Record<string, never>;
+		cityDoctor: Record<string, never>;
+		cityNotaryRepayDebt: Record<string, never>;
 		cityGardenHarvest: Record<string, never>;
 		cityGardenWater: Record<string, never>;
 		cityGardenCompost: {
@@ -340,6 +379,9 @@ export const CITY_REACTION_KINDS = {
 	SCRAP_DEALER_RECYCLE: "cityScrapDealerRecycle",
 	ROYAL_BLACKSMITH_MENU: "cityRoyalBlacksmithMenu",
 	ROYAL_BLACKSMITH_UPGRADE: "cityRoyalBlacksmithUpgrade",
+	ROYAL_BLACKSMITH_VEIL_SETTING: "cityRoyalBlacksmithVeilSetting",
+	DOCTOR: "cityDoctor",
+	NOTARY_REPAY_DEBT: "cityNotaryRepayDebt",
 	GARDEN_HARVEST: "cityGardenHarvest",
 	GARDEN_WATER: "cityGardenWater",
 	GARDEN_COMPOST: "cityGardenCompost",

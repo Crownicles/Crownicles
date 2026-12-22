@@ -1,3 +1,5 @@
+import { FighterAffection } from "./Fight";
+
 export enum TopDataType {
 	SCORE = "Score",
 	GLORY = "Glory",
@@ -26,6 +28,12 @@ type FightHistoryEntryBase = {
 		me: number; opponent: number;
 	};
 	date: number;
+
+	/** What the affection of each fighter did in the fight. */
+	affections?: {
+		me?: FighterAffection;
+		opponent?: FighterAffection;
+	};
 };
 
 export type PlayerFightHistoryEntry = FightHistoryEntryBase & {
@@ -56,19 +64,28 @@ export type PlayerFightHistoryEntry = FightHistoryEntryBase & {
 /** A fight against a king guard, when the arena found no opponent: no glory was at stake. */
 export type KingGuardFightHistoryEntry = FightHistoryEntryBase & {
 	type: typeof FIGHT_HISTORY_ENTRY_TYPES.KING_GUARD;
-	kingGuard: { level: number };
+	kingGuard: {
+		level: number;
+
+		/** Names the guard; absent for the ones fought before the library of named guards. */
+		id?: number;
+	};
 };
 
 export type FightHistoryEntry = PlayerFightHistoryEntry | KingGuardFightHistoryEntry;
 
+/** A guard of the library, named by its id as a key of `kingGuards:names`. */
+export type KingGuard = {
+	id: number;
+	level: number;
+	classId: number;
+};
+
 /** Best king guard beaten by the player, and its position among all the players who beat one. */
 export type KingGuardPersonalRecord = {
-	level: number;
+	guard: KingGuard;
 
-	/** Times the player beat a stronger guard than all the ones it beat before, the first victory included. */
-	recordsBroken: number;
-
-	/** Ties are broken by who reached the level first. */
+	/** Ties are broken by who beat its best guard first. */
 	rank: number;
 	challengers: number;
 };
@@ -79,7 +96,7 @@ export type KingGuardChallenger = {
 
 	/** Opens the player's profile, as a ranking entry's `playerRef` does. */
 	playerRef: string;
-	level: number;
+	guard: KingGuard;
 
 	/** The player reading the roll. */
 	sameContext: boolean;

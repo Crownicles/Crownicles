@@ -7,7 +7,9 @@
     "compost": "Composter",
     "storage": "Réserve de plantes",
     "ready": "Prêtes à récolter",
-    "locks": {"watering": "Prochain arrosage dans {{time}}."},
+    "locks": {
+      "watering": "Prochain arrosage dans {{time}}."
+    },
     "refresh": "Actualiser le jardin",
     "remote": "Récolte à distance. Les autres actions nécessitent de rentrer chez vous.",
     "quantity_one": "×{{count}}",
@@ -22,8 +24,21 @@
     "composted_one": "{{count}} plante compostée.",
     "composted_other": "{{count}} plantes compostées.",
     "notEnoughPlants": "Il n'y a plus assez de plantes en réserve pour ce compostage.",
-    "noAccess": {"noHome": "Vous ne possédez pas de maison.", "noGarden": "Votre maison ne possède pas encore de jardin.", "noTalisman": "Rentrez chez vous ou obtenez le Cœur Sylvestre pour consulter votre jardin."},
-    "errors": {"notAtHome": "Cette action nécessite d'être chez vous.", "invalidAction": "Cette action n'est plus disponible.", "noReadyPlants": "Aucune plante n'est prête à être récoltée.", "noSeed": "Vous ne transportez pas de graine à planter.", "noEmptyPlot": "Aucune parcelle libre n'est disponible.", "seedAlreadyPlanted": "Cette plante pousse déjà dans votre jardin.", "wateringOnCooldown": "Le prochain arrosage n'est pas encore disponible.", "noPlantsToWater": "Aucune plante n'a besoin d'être arrosée."}
+    "noAccess": {
+      "noHome": "Vous ne possédez pas de maison.",
+      "noGarden": "Votre maison ne possède pas encore de jardin.",
+      "noTalisman": "Rentrez chez vous ou obtenez le Cœur Sylvestre pour consulter votre jardin."
+    },
+    "errors": {
+      "notAtHome": "Cette action nécessite d'être chez vous.",
+      "invalidAction": "Cette action n'est plus disponible.",
+      "noReadyPlants": "Aucune plante n'est prête à être récoltée.",
+      "noSeed": "Vous ne transportez pas de graine à planter.",
+      "noEmptyPlot": "Aucune parcelle libre n'est disponible.",
+      "seedAlreadyPlanted": "Cette plante pousse déjà dans votre jardin.",
+      "wateringOnCooldown": "Le prochain arrosage n'est pas encore disponible.",
+      "noPlantsToWater": "Aucune plante n'a besoin d'être arrosée."
+    }
   },
   "cooking": {
     "level": "Niveau de cuisine",
@@ -38,7 +53,11 @@
     "unpin": "Désépingler",
     "pinned": "Recette épinglée",
     "recipeLevelShort": "Niv. {{level}}",
-    "locks": {"unlit": "Le fourneau est éteint : allumez-le pour cuisiner.", "missingIngredients": "Il manque des ingrédients pour cette recette.", "timePotionsExhausted": "Le temps a été assez malmené cette semaine : plus de potion de temps avant la semaine prochaine."},
+    "locks": {
+      "unlit": "Le fourneau est éteint : allumez-le pour cuisiner.",
+      "missingIngredients": "Il manque des ingrédients pour cette recette.",
+      "timePotionsExhausted": "Le temps a été assez malmené cette semaine : plus de potion de temps avant la semaine prochaine."
+    },
     "secretRecipe": "Recette mystérieuse",
     "emptySlot": "Emplacement {{slot}} vide.",
     "ingredientQuantity": "{{owned}} / {{required}}",
@@ -81,11 +100,22 @@
       "added": "{{recipe}} rejoint vos spécialités : le fourneau vous la proposera sur l'emplacement {{station}}.",
       "removed": "{{recipe}} ne fait plus partie de vos spécialités."
     },
-    "errors": {"craftUnavailable": "La recette ou ses ingrédients ont changé. La liste a été actualisée.", "inventoryFull": "Votre inventaire ne peut pas recevoir cette préparation.", "guildRequired": "Cette recette nécessite une guilde.", "guildStorageFull": "La réserve de nourriture de votre guilde est pleine.", "timePotionWeeklyLimit": "Toutes les potions de temps permises cette semaine ont déjà été préparées.", "specialtyLimitReached": "Vous maîtrisez déjà autant de spécialités que votre niveau de cuisine le permet ({{max}}). Retirez-en une avant d'en choisir une nouvelle.", "specialtyUnavailable": "Cette recette ne peut plus devenir une spécialité dans l'état actuel du fourneau. Les propositions ont été actualisées."}
+    "errors": {
+      "craftUnavailable": "La recette ou ses ingrédients ont changé. La liste a été actualisée.",
+      "inventoryFull": "Votre inventaire ne peut pas recevoir cette préparation.",
+      "guildRequired": "Cette recette nécessite une guilde.",
+      "guildStorageFull": "La réserve de nourriture de votre guilde est pleine.",
+      "timePotionWeeklyLimit": "Toutes les potions de temps permises cette semaine ont déjà été préparées.",
+      "specialtyLimitReached": "Vous maîtrisez déjà autant de spécialités que votre niveau de cuisine le permet ({{max}}). Retirez-en une avant d'en choisir une nouvelle.",
+      "specialtyUnavailable": "Cette recette ne peut plus devenir une spécialité dans l'état actuel du fourneau. Les propositions ont été actualisées."
+    }
   },
   "homeChest": {
     "title": "Coffre de la maison",
-    "views": {"equipment": "Équipement", "plants": "Plantes"},
+    "views": {
+      "equipment": "Équipement",
+      "plants": "Plantes"
+    },
     "chest": "Dans le coffre",
     "inventory": "Dans l'inventaire",
     "slot": "Emplacement {{slot}}",
@@ -100,9 +130,28 @@
     "plantCapacity_other": "Capacité par plante : {{count}}",
     "swapWith": "Échanger avec",
     "unavailable": "Vous ne disposez pas d'un coffre accessible.",
-    "actions": {"deposit": "Déposer", "withdraw": "Retirer", "swap": "Échanger", "plantDeposit": "Déposer une plante", "plantWithdraw": "Retirer une plante"},
-    "done": {"deposit": "Équipement déposé dans le coffre.", "withdraw": "Équipement retiré du coffre.", "swap": "Équipements échangés.", "plantDeposit": "Plante déposée dans le coffre.", "plantWithdraw": "Plante retirée du coffre."},
-    "errors": {"invalid": "Ce déplacement n'est plus disponible. Actualisez le coffre puis réessayez.", "chestFull": "Le coffre est plein dans cette catégorie.", "inventoryFull": "Votre inventaire est plein dans cette catégorie.", "storageFull": "Le stockage de cette plante est plein.", "noEmptySlot": "Vous n'avez pas d'emplacement libre pour cette plante.", "notFound": "Cette plante n'est plus disponible."}
+    "actions": {
+      "deposit": "Déposer",
+      "withdraw": "Retirer",
+      "swap": "Échanger",
+      "plantDeposit": "Déposer une plante",
+      "plantWithdraw": "Retirer une plante"
+    },
+    "done": {
+      "deposit": "Équipement déposé dans le coffre.",
+      "withdraw": "Équipement retiré du coffre.",
+      "swap": "Équipements échangés.",
+      "plantDeposit": "Plante déposée dans le coffre.",
+      "plantWithdraw": "Plante retirée du coffre."
+    },
+    "errors": {
+      "invalid": "Ce déplacement n'est plus disponible. Actualisez le coffre puis réessayez.",
+      "chestFull": "Le coffre est plein dans cette catégorie.",
+      "inventoryFull": "Votre inventaire est plein dans cette catégorie.",
+      "storageFull": "Le stockage de cette plante est plein.",
+      "noEmptySlot": "Vous n'avez pas d'emplacement libre pour cette plante.",
+      "notFound": "Cette plante n'est plus disponible."
+    }
   },
   "common": {
     "loading": "Chargement",
@@ -167,9 +216,17 @@
       },
       "choose": "Quel compte garder ?",
       "deletion": "Le compte que vous ne gardez pas sera supprimé : vous ne pourrez plus vous y connecter, et sa progression ne sera pas transférée.",
-      "accounts": {"discord": "Compte Discord", "email": "Compte e-mail"},
+      "accounts": {
+        "discord": "Compte Discord",
+        "email": "Compte e-mail"
+      },
       "current": "Connecté",
-      "fields": {"level": "Niveau", "class": "Classe", "score": "Score", "createdAt": "Créé le"},
+      "fields": {
+        "level": "Niveau",
+        "class": "Classe",
+        "score": "Score",
+        "createdAt": "Créé le"
+      },
       "noAdventure": "Aucune progression trouvée sur ce compte.",
       "progressionUnavailable": "La progression de ce compte n'est pas disponible pour le moment.",
       "keep": "Garder ce compte",
@@ -212,8 +269,21 @@
     "effect": "{{effect}} Temps restant : {{duration}}."
   },
   "inventory": {
-    "views": {"equipped": "Équipement", "reserve": "Réserve", "materials": "Matériaux", "plants": "Plantes"},
-    "actions": {"equip": "Équiper", "deposit": "Ranger", "drink": "Boire", "daily": "Bonus journalier", "sell": "Vendre", "discard": "Jeter", "confirm": "Confirmer"},
+    "views": {
+      "equipped": "Équipement",
+      "reserve": "Réserve",
+      "materials": "Matériaux",
+      "plants": "Plantes"
+    },
+    "actions": {
+      "equip": "Équiper",
+      "deposit": "Ranger",
+      "drink": "Boire",
+      "daily": "Bonus journalier",
+      "sell": "Vendre",
+      "discard": "Jeter",
+      "confirm": "Confirmer"
+    },
     "stat": "{{emoji}} {{value}}",
     "level": "Niveau {{level}}",
     "usages": "{{usages}}/{{max}} utilisations",
@@ -225,7 +295,12 @@
     "plantSlot": "Emplacement {{slot}}",
     "owned": "Obtenu",
     "absent": "Absent",
-    "artifacts": {"title": "Artefacts", "expedition": "Talisman d'ancrage", "clone": "Talisman de clonage", "harvest": "Cœur sylvestre"}
+    "artifacts": {
+      "title": "Artefacts",
+      "expedition": "Talisman d'ancrage",
+      "clone": "Talisman de clonage",
+      "harvest": "Cœur sylvestre"
+    }
   },
   "inventoryActions": {
     "foundDetails": "{{item}} : {{details}}",
@@ -698,7 +773,8 @@
       "points": "Points récoltés"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} h {{minutes}}", "hours": "{{count}} h",
+      "hoursMinutes": "{{hours}} h {{minutes}}",
+      "hours": "{{count}} h",
       "daysHours": "{{days}} j {{hours}} h",
       "days_one": "{{count}} jour",
       "days_other": "{{count}} jours",
@@ -761,7 +837,10 @@
       "alreadyFullDetails": "Votre vie est déjà au maximum.",
       "afterRest": "Après le repos"
     },
-    "rent": {"title": "Loyer perçu", "details": "Logis $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"},
+    "rent": {
+      "title": "Loyer perçu",
+      "details": "Logis $t(models:map_locations.{{mapLocationId}}.inParticle) $t(models:map_locations.{{mapLocationId}}.name)"
+    },
     "missionBoard": {
       "title": "Tableau des missions",
       "description": "Vos missions en cours et leurs récompenses"
@@ -1229,10 +1308,34 @@
       "probation": "Vous avez rejoint la guilde récemment : vous pourrez adopter ou échanger un familier du refuge dans {{duration}}.",
       "missingMoney": "Il vous manque {{money}} pour cette libération.",
       "available": "Votre familier peut être libéré.",
-      "outcomes": {"transfer": "Transfert terminé", "probation": "Période d'essai", "freed": "Familier libéré", "freeStatus": "Libération indisponible", "error": "Action interrompue", "sold": "Vente terminée", "salePrice": "Prix invalide", "saleFunds": "Fonds insuffisants"},
-      "errors": {"busy": "Un autre membre utilise déjà le refuge.", "cancelled": "L'action a été annulée.", "changed": "La situation du familier ou d'un participant a changé. Veuillez réessayer.", "noPet": "Aucun familier n'est disponible pour cette action.", "feisty": "Cette action est impossible avec un familier fielleux.", "expedition": "Ce familier est actuellement en expédition.", "noGuild": "Il faut appartenir à une guilde pour vendre un familier.", "self": "Vous ne pouvez pas acheter votre propre familier.", "sameGuild": "L'acheteur appartient à la même guilde que le vendeur.", "hasPet": "L'acheteur possède déjà un familier.", "ownerOnly": "Seul le vendeur peut annuler cette offre.", "noBuyer": "Aucun acheteur n'a pu répondre à cette offre."}
+      "outcomes": {
+        "transfer": "Transfert terminé",
+        "probation": "Période d'essai",
+        "freed": "Familier libéré",
+        "freeStatus": "Libération indisponible",
+        "error": "Action interrompue",
+        "sold": "Vente terminée",
+        "salePrice": "Prix invalide",
+        "saleFunds": "Fonds insuffisants"
+      },
+      "errors": {
+        "busy": "Un autre membre utilise déjà le refuge.",
+        "cancelled": "L'action a été annulée.",
+        "changed": "La situation du familier ou d'un participant a changé. Veuillez réessayer.",
+        "noPet": "Aucun familier n'est disponible pour cette action.",
+        "feisty": "Cette action est impossible avec un familier fielleux.",
+        "expedition": "Ce familier est actuellement en expédition.",
+        "noGuild": "Il faut appartenir à une guilde pour vendre un familier.",
+        "self": "Vous ne pouvez pas acheter votre propre familier.",
+        "sameGuild": "L'acheteur appartient à la même guilde que le vendeur.",
+        "hasPet": "L'acheteur possède déjà un familier.",
+        "ownerOnly": "Seul le vendeur peut annuler cette offre.",
+        "noBuyer": "Aucun acheteur n'a pu répondre à cette offre."
+      }
     },
-    "powers": {"expedition": "Un familier en expédition ne participe pas aux combats."},
+    "powers": {
+      "expedition": "Un familier en expédition ne participe pas aux combats."
+    },
     "sale": {
       "title": "Vendre le familier",
       "offerTitle": "Vente de familier",
@@ -1296,7 +1399,15 @@
       "nickname": "Surnom"
     }
   },
-  "map": {"title": "Carte", "image": "Carte du monde et position du personnage", "expand": "Agrandir la carte", "expandHint": "Touchez la carte pour l'ouvrir, puis pincez pour zoomer.", "imageError": "La carte n'a pas pu être chargée.", "position": "Position", "destination": "Destination"},
+  "map": {
+    "title": "Carte",
+    "image": "Carte du monde et position du personnage",
+    "expand": "Agrandir la carte",
+    "expandHint": "Touchez la carte pour l'ouvrir, puis pincez pour zoomer.",
+    "imageError": "La carte n'a pas pu être chargée.",
+    "position": "Position",
+    "destination": "Destination"
+  },
   "death": {
     "eyebrow": "Aventure interrompue",
     "description": "Vous pouvez revivre pour pouvoir continuer à jouer et reprendre l'aventure après ce petit… accident.",
@@ -1378,11 +1489,30 @@
   },
   "utilities": {
     "title": "Services au joueur",
-    "unlock": "Libérer un joueur", "prisoner": "Joueur à libérer", "prisonerRank": "Classement du joueur à libérer",
-    "boat": "Rejoindre le bateau", "respawn": "Revivre", "respawnWarning": "Une partie de votre score est retirée durant l'opération.",
-    "result": "Résultat de l'action", "moneyError": "Votre solde de {{money}} ne suffit pas pour payer cette caution.",
-    "respawned": "Vous avez été ressuscité avec succès ! Cependant, {{lostScore}} points ont été retirés de votre score durant l'opération.", "boatJoined": "Vous avez rejoint le bateau. Votre trajet a rapporté {{score}} points.", "unlocked": "{{name}} a été libéré.",
-    "errors": {"alreadyAlive": "Votre personnage est déjà en vie.", "noPlayer": "Ce joueur n'a pas été trouvé.", "notJailed": "Ce joueur n'est pas en prison.", "self": "Vous ne pouvez pas payer votre propre caution.", "cancelled": "L'action a été annulée.", "noGuild": "Vous devez appartenir à une guilde.", "tooManyRuns": "Vous avez atteint la limite de voyages vers l'île cette semaine.", "noMemberOnBoat": "Aucun membre de votre guilde n'est disponible sur un bateau.", "notTravelling": "Vous devez être en voyage pour rejoindre un bateau.", "noEnergy": "Votre énergie est insuffisante.", "noGems": "Vous n'avez pas assez de gemmes pour cette traversée."}
+    "unlock": "Libérer un joueur",
+    "prisoner": "Joueur à libérer",
+    "prisonerRank": "Classement du joueur à libérer",
+    "boat": "Rejoindre le bateau",
+    "respawn": "Revivre",
+    "respawnWarning": "Une partie de votre score est retirée durant l'opération.",
+    "result": "Résultat de l'action",
+    "moneyError": "Votre solde de {{money}} ne suffit pas pour payer cette caution.",
+    "respawned": "Vous avez été ressuscité avec succès ! Cependant, {{lostScore}} points ont été retirés de votre score durant l'opération.",
+    "boatJoined": "Vous avez rejoint le bateau. Votre trajet a rapporté {{score}} points.",
+    "unlocked": "{{name}} a été libéré.",
+    "errors": {
+      "alreadyAlive": "Votre personnage est déjà en vie.",
+      "noPlayer": "Ce joueur n'a pas été trouvé.",
+      "notJailed": "Ce joueur n'est pas en prison.",
+      "self": "Vous ne pouvez pas payer votre propre caution.",
+      "cancelled": "L'action a été annulée.",
+      "noGuild": "Vous devez appartenir à une guilde.",
+      "tooManyRuns": "Vous avez atteint la limite de voyages vers l'île cette semaine.",
+      "noMemberOnBoat": "Aucun membre de votre guilde n'est disponible sur un bateau.",
+      "notTravelling": "Vous devez être en voyage pour rejoindre un bateau.",
+      "noEnergy": "Votre énergie est insuffisante.",
+      "noGems": "Vous n'avez pas assez de gemmes pour cette traversée."
+    }
   },
   "battle": {
     "story": {
@@ -1393,13 +1523,40 @@
       "petAction": "Intervention de {{pet}}",
       "substitution": "{{selected}} → {{used}}"
     },
-    "speed": {"label": "Vitesse des animations de combat", "normal": "Normale (1×)", "fast": "Rapide (2×)"},
-    "duel": "Combat · arène", "friendly": "Combat · amical", "friendlyLevelCap": "Combat · amical · niveau {{levelCap}} au plus", "encounter": "Rencontre · combat", "yourTurn": "Votre tour", "opponentTurn": "Tour adverse", "resolving": "Action en cours", "finished": "Combat terminé",
-    "versus": "VS", "level": "Niv. {{level}}", "shortTurn": "Tour {{turn}}", "seconds": "{{seconds}} s", "availableBreath": "Disponible",
-    "breathRegen_one": "+{{count}} au prochain tour", "breathRegen_other": "+{{count}} au prochain tour",
-    "actions": "Vos actions", "chooseAction": "À vous de jouer", "wait": "En attente", "ready": "Choisissez votre action", "opening": "Le combat commence", "preparing": "Les combattants se préparent…",
-    "unavailable": "Indisponible", "actionDetails": "Détail : {{action}}", "powerMultiplier": "×{{multiplier, number}} de puissance", "critical": "Critique", "missed": "Manqué", "noEffect": "Sans effet",
-    "finishedAgainst": "Face à {{opponent}} · {{turns}} tours", "returnToArena": "Retour à l'arène",
+    "speed": {
+      "label": "Vitesse des animations de combat",
+      "normal": "Normale (1×)",
+      "fast": "Rapide (2×)"
+    },
+    "duel": "Combat · arène",
+    "friendly": "Combat · amical",
+    "friendlyLevelCap": "Combat · amical · niveau {{levelCap}} au plus",
+    "encounter": "Rencontre · combat",
+    "yourTurn": "Votre tour",
+    "opponentTurn": "Tour adverse",
+    "resolving": "Action en cours",
+    "finished": "Combat terminé",
+    "versus": "VS",
+    "level": "Niv. {{level}}",
+    "shortTurn": "Tour {{turn}}",
+    "seconds": "{{seconds}} s",
+    "availableBreath": "Disponible",
+    "breathRegen_one": "+{{count}} au prochain tour",
+    "breathRegen_other": "+{{count}} au prochain tour",
+    "actions": "Vos actions",
+    "chooseAction": "À vous de jouer",
+    "wait": "En attente",
+    "ready": "Choisissez votre action",
+    "opening": "Le combat commence",
+    "preparing": "Les combattants se préparent…",
+    "unavailable": "Indisponible",
+    "actionDetails": "Détail : {{action}}",
+    "powerMultiplier": "×{{multiplier, number}} de puissance",
+    "critical": "Critique",
+    "missed": "Manqué",
+    "noEffect": "Sans effet",
+    "finishedAgainst": "Face à {{opponent}} · {{turns}} tours",
+    "returnToArena": "Retour à l'arène",
     "monsterReward": {
       "experience": "Expérience",
       "guildXp": "Expérience de guilde",
@@ -1407,8 +1564,17 @@
     }
   },
   "arena": {
-    "pages": {"classes": "Classes", "history": "Historique", "leagues": "Ligues", "rankings": "Classements"},
-    "history": {"empty": "Aucun combat n'est encore enregistré.", "noGloryAtStake": "Aucune gloire en jeu", "fights": "Combats"},
+    "pages": {
+      "classes": "Classes",
+      "history": "Historique",
+      "leagues": "Ligues",
+      "rankings": "Classements"
+    },
+    "history": {
+      "empty": "Aucun combat n'est encore enregistré.",
+      "noGloryAtStake": "Aucune gloire en jeu",
+      "fights": "Combats"
+    },
     "kingGuards": {
       "record": "Votre record",
       "beaten": "Garde niv. {{level}} vaincu",
@@ -1424,18 +1590,93 @@
       "roll": "Tableau d'honneur de la garde",
       "rollHint": "Plus fort garde vaincu"
     },
-    "leagues": {"name": "{{icon}} {{name}}", "reward": "Récompense de ligue", "claim": "Réclamer la récompense", "catalog": "Les ligues", "threshold": "Gloire minimale", "seasonMoney": "Argent de fin de saison", "seasonXp": "Expérience de fin de saison", "winMoney": "Argent gagné par combat remporté", "nextClaim": "La récompense pourra être réclamée le {{date}}.", "noPoints": "Aucune gloire n'a été obtenue pendant la saison précédente.", "alreadyClaimed": "La récompense de cette saison a déjà été réclamée."},
-    "rankings": {"title": "Classements", "types": {"Score": "Score", "Glory": "Gloire", "Guild": "Guildes"}, "period": "Période", "timings": {"AllTime": "Général", "Week": "Semaine"}, "positions": "Classement", "yourPlace": "Votre place", "ofTotal": "sur {{total}} classés", "unavailable": "Vous ne pouvez pas figurer dans ce classement pour le moment.", "needFight_one": "Encore un combat avant d'entrer au classement.", "needFight_other": "Encore {{count}} combats avant d'entrer au classement.", "empty": "Ce classement est encore vide.", "page": "Page {{page}} / {{total}}", "pageWithReset": "Page {{page}} / {{total}} · Début", "backToFirst": "Revenir à la première page", "goToMyPage": "Aller à la page où vous êtes classé", "previous": "Précédent", "next": "Suivant", "inactive": "Inactif", "openProfile": "Voir le profil de {{name}}", "openGuild": "Voir la guilde {{name}}"},
-    "details": "Statistiques", "eyebrow": "COMBAT", "title": "Arène", "confirm": "Préparer le duel", "start": "Chercher un adversaire", "resume": "Reprendre le combat", "locked": "Les combats se débloquent au niveau {{level}}.", "lowEnergy": "Il faut {{required}} d'énergie pour se battre, vous en avez {{value}}.", "island": "Vous explorez une île mystérieuse : les duels de l'arène reprendront à votre retour sur le continent.",
-    "you": "Vous", "opponent": "Adversaire", "energy": "Énergie", "breath": "Souffle", "glory": "Gloire", "league": "Ligue", "pet": "Familier",
-    "turn": "Tour {{turn}} / {{max}}", "turns": "Tours joués", "waiting": "L'adversaire choisit son action…", "action": "Action de combat", "actionBreath": "{{value}} souffle",
-    "log": "Journal du combat", "victory": "Victoire", "defeat": "Défaite", "draw": "Match nul", "gloryChange": "{{before}} → {{after}}", "petLove": "Votre familier gagne {{count}} points d'amour.", "kingGuardNoGlory": "Aucun adversaire n'était disponible : ce combat contre un garde du roi ne mettait aucune gloire en jeu.",
+    "leagues": {
+      "name": "{{icon}} {{name}}",
+      "reward": "Récompense de ligue",
+      "claim": "Réclamer la récompense",
+      "catalog": "Les ligues",
+      "threshold": "Gloire minimale",
+      "seasonMoney": "Argent de fin de saison",
+      "seasonXp": "Expérience de fin de saison",
+      "winMoney": "Argent gagné par combat remporté",
+      "nextClaim": "La récompense pourra être réclamée le {{date}}.",
+      "noPoints": "Aucune gloire n'a été obtenue pendant la saison précédente.",
+      "alreadyClaimed": "La récompense de cette saison a déjà été réclamée."
+    },
+    "rankings": {
+      "title": "Classements",
+      "types": {
+        "Score": "Score",
+        "Glory": "Gloire",
+        "Guild": "Guildes"
+      },
+      "period": "Période",
+      "timings": {
+        "AllTime": "Général",
+        "Week": "Semaine"
+      },
+      "positions": "Classement",
+      "yourPlace": "Votre place",
+      "ofTotal": "sur {{total}} classés",
+      "unavailable": "Vous ne pouvez pas figurer dans ce classement pour le moment.",
+      "needFight_one": "Encore un combat avant d'entrer au classement.",
+      "needFight_other": "Encore {{count}} combats avant d'entrer au classement.",
+      "empty": "Ce classement est encore vide.",
+      "page": "Page {{page}} / {{total}}",
+      "pageWithReset": "Page {{page}} / {{total}} · Début",
+      "backToFirst": "Revenir à la première page",
+      "goToMyPage": "Aller à la page où vous êtes classé",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "inactive": "Inactif",
+      "openProfile": "Voir le profil de {{name}}",
+      "openGuild": "Voir la guilde {{name}}"
+    },
+    "details": "Statistiques",
+    "eyebrow": "COMBAT",
+    "title": "Arène",
+    "confirm": "Préparer le duel",
+    "start": "Chercher un adversaire",
+    "resume": "Reprendre le combat",
+    "locked": "Les combats se débloquent au niveau {{level}}.",
+    "lowEnergy": "Il faut {{required}} d'énergie pour se battre, vous en avez {{value}}.",
+    "island": "Vous explorez une île mystérieuse : les duels de l'arène reprendront à votre retour sur le continent.",
+    "you": "Vous",
+    "opponent": "Adversaire",
+    "energy": "Énergie",
+    "breath": "Souffle",
+    "glory": "Gloire",
+    "league": "Ligue",
+    "pet": "Familier",
+    "turn": "Tour {{turn}} / {{max}}",
+    "turns": "Tours joués",
+    "waiting": "L'adversaire choisit son action…",
+    "action": "Action de combat",
+    "actionBreath": "{{value}} souffle",
+    "log": "Journal du combat",
+    "victory": "Victoire",
+    "defeat": "Défaite",
+    "draw": "Match nul",
+    "gloryChange": "{{before}} → {{after}}",
+    "petLove": "Votre familier gagne {{count}} points d'amour.",
+    "kingGuardNoGlory": "Aucun adversaire n'était disponible : ce combat contre un garde du roi ne mettait aucune gloire en jeu.",
     "friendlyFightHint": "Un combat amical, sans aucune conséquence, se lance depuis le profil d'un autre joueur, ouvert depuis les classements ou depuis une guilde.",
     "friendlyNoConsequence": "Ce combat amical n'a eu aucune conséquence : ni gloire, ni récompense, ni énergie perdue.",
-    "stats": {"attack": "Attaque", "defense": "Défense", "speed": "Vitesse", "breathRegen": "Récupération de souffle"},
+    "stats": {
+      "attack": "Attaque",
+      "defense": "Défense",
+      "speed": "Vitesse",
+      "breathRegen": "Récupération de souffle"
+    },
     "attacks": "Attaques",
-    "effects": {"newAlteration": "Altération"},
-    "errors": {"energy": "Votre énergie est insuffisante pour lancer un duel.", "noOpponent": "Aucun adversaire n'est disponible pour le moment.", "bugged": "Le combat a été interrompu par une erreur. Votre état est en cours de rafraîchissement."}
+    "effects": {
+      "newAlteration": "Altération"
+    },
+    "errors": {
+      "energy": "Votre énergie est insuffisante pour lancer un duel.",
+      "noOpponent": "Aucun adversaire n'est disponible pour le moment.",
+      "bugged": "Le combat a été interrompu par une erreur. Votre état est en cours de rafraîchissement."
+    }
   },
   "friendlyFight": {
     "start": "Défier {{pseudo}} en combat amical",
@@ -1482,13 +1723,30 @@
     "capacity": "Places au refuge",
     "production": "+{{count}} par jour",
     "training": "Les familiers du refuge gagnent {{count}} points d'amour par jour.",
-    "outcomes": {"upgrade": "Bâtiment amélioré", "food": "Nourriture achetée", "deposit": "Dépôt effectué", "error": "Action impossible", "notary": "Domaine de guilde", "treasuryMissing": "Trésorerie insuffisante"},
+    "outcomes": {
+      "upgrade": "Bâtiment amélioré",
+      "food": "Nourriture achetée",
+      "deposit": "Dépôt effectué",
+      "error": "Action impossible",
+      "notary": "Domaine de guilde",
+      "treasuryMissing": "Trésorerie insuffisante"
+    },
     "errors": {
-      "noGuild": "Vous n'appartenez plus à une guilde.", "noDomain": "La guilde n'a pas de domaine.", "notInCity": "Rendez-vous sur le domaine de la guilde pour agir ici.", "noShop": "La boutique n'est pas construite.",
-      "notAuthorized": "Cette action est réservée au chef de guilde.", "invalidBuilding": "Ce bâtiment n'est pas disponible.", "maxLevel": "Le bâtiment a atteint son niveau maximal.",
-      "guildLevelTooLow": "Le niveau de la guilde est insuffisant.", "notEnoughTreasury": "La trésorerie est insuffisante.", "notEnoughMoney": "Votre solde est insuffisant.",
-      "invalidTier": "Ce palier n'est pas disponible.", "invalidAmount": "La quantité demandée n'est pas valide.", "invalidFood": "Cette nourriture n'est pas disponible.",
-      "storageFull": "L'entrepôt est plein pour cette nourriture.", "cannotBuy": "La situation a changé ou cet achat n'est plus disponible."
+      "noGuild": "Vous n'appartenez plus à une guilde.",
+      "noDomain": "La guilde n'a pas de domaine.",
+      "notInCity": "Rendez-vous sur le domaine de la guilde pour agir ici.",
+      "noShop": "La boutique n'est pas construite.",
+      "notAuthorized": "Cette action est réservée au chef de guilde.",
+      "invalidBuilding": "Ce bâtiment n'est pas disponible.",
+      "maxLevel": "Le bâtiment a atteint son niveau maximal.",
+      "guildLevelTooLow": "Le niveau de la guilde est insuffisant.",
+      "notEnoughTreasury": "La trésorerie est insuffisante.",
+      "notEnoughMoney": "Votre solde est insuffisant.",
+      "invalidTier": "Ce palier n'est pas disponible.",
+      "invalidAmount": "La quantité demandée n'est pas valide.",
+      "invalidFood": "Cette nourriture n'est pas disponible.",
+      "storageFull": "L'entrepôt est plein pour cette nourriture.",
+      "cannotBuy": "La situation a changé ou cet achat n'est plus disponible."
     }
   },
   "guild": {
@@ -1502,8 +1760,16 @@
     "invitation": "Invitation de guilde",
     "confirmInvitation": "Vous avez reçu une invitation à rejoindre la guilde {{guild}}.",
     "confirmMember": "Cette action concerne {{member}}, membre de {{guild}}.",
-    "requiredRoles": {"0": "membre", "1": "aîné", "2": "chef"},
-    "memberControls": {"promote": "Nommer aîné", "demote": "Retirer le rôle d'aîné", "kick": "Exclure le membre"},
+    "requiredRoles": {
+      "0": "membre",
+      "1": "aîné",
+      "2": "chef"
+    },
+    "memberControls": {
+      "promote": "Nommer aîné",
+      "demote": "Retirer le rôle d'aîné",
+      "kick": "Exclure le membre"
+    },
     "memberResults": {
       "invited": "L'invitation a été envoyée à {{member}}. Sa réponse est attendue.",
       "joined": "{{member}} a rejoint la guilde.",
@@ -1513,12 +1779,18 @@
       "kicked": "{{member}} a été exclu de la guilde."
     },
     "memberErrors": {
-      "notFound": "Ce joueur est introuvable.", "noGuild": "Vous n'appartenez plus à une guilde.",
-      "level": "Ce joueur n'a pas le niveau nécessaire pour rejoindre une guilde.", "full": "La guilde est complète.",
-      "dead": "Ce joueur est actuellement K.O.", "island": "Ce joueur ne peut pas rejoindre une guilde depuis l'île.",
-      "alreadyMember": "Ce joueur appartient déjà à une guilde.", "sameGuild": "Ce joueur ne fait pas partie de votre guilde.",
-      "self": "Cette action ne peut pas vous viser.", "alreadyElder": "Ce membre est déjà aîné.",
-      "noElder": "La guilde n'a pas d'aîné.", "blocked": "Ce joueur a déjà une action en cours."
+      "notFound": "Ce joueur est introuvable.",
+      "noGuild": "Vous n'appartenez plus à une guilde.",
+      "level": "Ce joueur n'a pas le niveau nécessaire pour rejoindre une guilde.",
+      "full": "La guilde est complète.",
+      "dead": "Ce joueur est actuellement K.O.",
+      "island": "Ce joueur ne peut pas rejoindre une guilde depuis l'île.",
+      "alreadyMember": "Ce joueur appartient déjà à une guilde.",
+      "sameGuild": "Ce joueur ne fait pas partie de votre guilde.",
+      "self": "Cette action ne peut pas vous viser.",
+      "alreadyElder": "Ce membre est déjà aîné.",
+      "noElder": "La guilde n'a pas d'aîné.",
+      "blocked": "Ce joueur a déjà une action en cours."
     },
     "description": "Description de la guilde",
     "identity": "Identité",
@@ -1566,7 +1838,10 @@
     },
     "recruitment": {
       "title": "Recrutement",
-      "statuses": {"open": "Ouvert", "closed": "Fermé"},
+      "statuses": {
+        "open": "Ouvert",
+        "closed": "Fermé"
+      },
       "openHint": "La guilde apparaît aux aventuriers en quête d'une bannière : ceux qui atteignent le score minimum la rejoignent sans invitation.",
       "closedHint": "La guilde reste discrète : seule une invitation permet de la rejoindre.",
       "minScore": "Score minimum",
@@ -1583,7 +1858,10 @@
       "yourScore": "Votre score : {{score}} points.",
       "caption": "Niveau {{level}} · {{members}}/{{max}} membres · minimum {{minScore}}",
       "join": "Rejoindre {{name}}",
-      "blockers": {"full": "Cette guilde est complète.", "minScore": "Votre score est encore trop bas pour cette guilde."},
+      "blockers": {
+        "full": "Cette guilde est complète.",
+        "minScore": "Votre score est encore trop bas pour cette guilde."
+      },
       "noSuggestion": "Aucune guilde ne recrute d'aventurier de votre envergure pour le moment. Revenez plus tard, ou cherchez une guilde par son nom.",
       "noMatch": "Aucune guilde qui recrute ne porte ce nom.",
       "invitation": "Une guilde peut aussi vous inviter : son invitation s'affiche alors ici même."
@@ -1599,8 +1877,20 @@
     "memberRank": "Classement général : {{rank}}",
     "onProbation": "à l'essai",
     "openProfile": "Voir le profil",
-    "roles": {"chief": "Chef", "elder": "Aîné", "member": "Membre"},
-    "pages": {"storage": "Entrepôt", "shelter": "Refuge", "manage": "Gestion", "domain": "Domaine", "rankings": "Classement", "leave": "Quitter", "join": "Rejoindre une guilde"},
+    "roles": {
+      "chief": "Chef",
+      "elder": "Aîné",
+      "member": "Membre"
+    },
+    "pages": {
+      "storage": "Entrepôt",
+      "shelter": "Refuge",
+      "manage": "Gestion",
+      "domain": "Domaine",
+      "rankings": "Classement",
+      "leave": "Quitter",
+      "join": "Rejoindre une guilde"
+    },
     "domainLocks": {
       "none": "Votre guilde n'a pas encore de domaine. Implantez-le chez un notaire, en ville."
     },
@@ -1608,10 +1898,32 @@
       "cooldown": "Prochain bonus dans {{duration}}.",
       "island": "Un membre explore l'île mystérieuse : le bonus reste bloqué jusqu'à son retour."
     },
-    "island": {"isOnPveIsland": "Sur l'île mystérieuse", "isOnBoat": "Sur le bateau"},
+    "island": {
+      "isOnPveIsland": "Sur l'île mystérieuse",
+      "isOnBoat": "Sur le bateau"
+    },
     "boatLock": "Ce membre attend depuis trop longtemps pour être rejoint.",
-    "errors": {"alreadyMember": "Vous appartenez déjà à une guilde.", "nameTaken": "Ce nom de guilde est déjà utilisé.", "invalidName": "Ce nom de guilde n'est pas valide.", "missingMoney": "Il vous manque {{money}} pour créer cette guilde.", "dailyIsland": "Le bonus de guilde ne peut pas être utilisé depuis l'île."},
-    "rewards": {"money": "Argent", "heal": "Vie restaurée", "personalXp": "Expérience personnelle", "guildXp": "Expérience de guilde", "guildPoints": "Points de guilde", "commonFood": "Friandises", "fullHeal": "Les membres ont été entièrement soignés.", "badge": "Le badge de guilde puissante a été obtenu.", "superBadge": "Le badge de guilde exceptionnelle a été obtenu.", "advanceTime": "Le voyage des membres a avancé de {{duration}}.", "alteration": "Les altérations ont été soignées. Vie restaurée : {{health}}.", "pet": "Un familier a rejoint le refuge : {{pet}}."}
+    "errors": {
+      "alreadyMember": "Vous appartenez déjà à une guilde.",
+      "nameTaken": "Ce nom de guilde est déjà utilisé.",
+      "invalidName": "Ce nom de guilde n'est pas valide.",
+      "missingMoney": "Il vous manque {{money}} pour créer cette guilde.",
+      "dailyIsland": "Le bonus de guilde ne peut pas être utilisé depuis l'île."
+    },
+    "rewards": {
+      "money": "Argent",
+      "heal": "Vie restaurée",
+      "personalXp": "Expérience personnelle",
+      "guildXp": "Expérience de guilde",
+      "guildPoints": "Points de guilde",
+      "commonFood": "Friandises",
+      "fullHeal": "Les membres ont été entièrement soignés.",
+      "badge": "Le badge de guilde puissante a été obtenu.",
+      "superBadge": "Le badge de guilde exceptionnelle a été obtenu.",
+      "advanceTime": "Le voyage des membres a avancé de {{duration}}.",
+      "alteration": "Les altérations ont été soignées. Vie restaurée : {{health}}.",
+      "pet": "Un familier a rejoint le refuge : {{pet}}."
+    }
   },
   "expedition": {
     "open": "Expédition",
@@ -1641,10 +1953,28 @@
     },
     "love": "Points d'amour",
     "badge": "Badge obtenu : {{badge}}",
-    "titles": {"expeditionChoice": "Choisir une expédition", "expeditionProgress": "Expédition en cours", "expeditionFinished": "Expédition terminée"},
-    "outcomes": {"status": "Expédition", "started": "Départ en expédition", "cancelled": "Départ annulé", "recalled": "Expédition interrompue", "resolved": "Résultat de l'expédition", "error": "Expédition indisponible"},
-    "resolvedTitles": {"success": "Retour triomphal", "partial": "Retour mitigé", "failure": "Expédition échouée"},
-    "insufficientFood": {"noGuild": "Sans provisions de guilde, les risques de cette expédition sont accrus.", "guildNoFood": "Les provisions de la guilde étaient insuffisantes. Les risques de cette expédition sont accrus."},
+    "titles": {
+      "expeditionChoice": "Choisir une expédition",
+      "expeditionProgress": "Expédition en cours",
+      "expeditionFinished": "Expédition terminée"
+    },
+    "outcomes": {
+      "status": "Expédition",
+      "started": "Départ en expédition",
+      "cancelled": "Départ annulé",
+      "recalled": "Expédition interrompue",
+      "resolved": "Résultat de l'expédition",
+      "error": "Expédition indisponible"
+    },
+    "resolvedTitles": {
+      "success": "Retour triomphal",
+      "partial": "Retour mitigé",
+      "failure": "Expédition échouée"
+    },
+    "insufficientFood": {
+      "noGuild": "Sans provisions de guilde, les risques de cette expédition sont accrus.",
+      "guildNoFood": "Les provisions de la guilde étaient insuffisantes. Les risques de cette expédition sont accrus."
+    },
     "errors": {
       "noPet": "Aucun familier ne peut partir en expédition.",
       "noExpedition": "Aucune expédition n'est en cours.",
@@ -1813,8 +2143,16 @@
     "confirm": "Choisir la classe {{name}} ?",
     "choose": "Choisir cette classe",
     "availableAt": "Un nouveau changement sera possible le {{date}}.",
-    "outcomes": {"success": "Classe modifiée", "cooldown": "Changement indisponible"},
-    "kinds": {"basic": "Polyvalente", "attack": "Attaque", "defense": "Défense", "other": "Spécialisée"}
+    "outcomes": {
+      "success": "Classe modifiée",
+      "cooldown": "Changement indisponible"
+    },
+    "kinds": {
+      "basic": "Polyvalente",
+      "attack": "Attaque",
+      "defense": "Défense",
+      "other": "Spécialisée"
+    }
   },
   "defense": {
     "section": "Face aux attaques",
@@ -1907,7 +2245,11 @@
       "guildStatusChange": "Rôle dans la guilde",
       "playerFreedFromJail": "Libération de prison",
       "fightChallenge": "Attaques dans l'arène",
-      "petExpedition": "Expéditions du familier"
+      "petExpedition": "Expéditions du familier",
+      "gardenPlantReady": "Plantes prêtes à récolter",
+      "gardenAllPlantsReady": "Jardin entièrement prêt",
+      "royalLetter": "Lettre du roi",
+      "alterationsEnded": "Fin des altérations et rétablissement"
     },
     "push": {
       "report": {
@@ -1949,6 +2291,26 @@
       "petExpedition": {
         "title": "Retour d'expédition",
         "body": "{{pet}} est de retour d'expédition et a peut-être ramené des trésors."
+      },
+      "gardenPlantReady": {
+        "title": "Au jardin",
+        "body_one": "Une plante de votre jardin est prête à être récoltée : {{plants}}.",
+        "body_other": "Des plantes de votre jardin sont prêtes à être récoltées : {{plants}}."
+      },
+      "gardenAllPlantsReady": {
+        "title": "Au jardin",
+        "body": "Toutes les plantes de votre jardin sont prêtes à être récoltées, il est temps de passer à la maison !"
+      },
+      "royalLetter": {
+        "title": "Lettre du roi",
+        "body": "Une lettre du roi vous attend."
+      },
+      "alterationsEnded": {
+        "title": "Rétablissement",
+        "body": {
+          "ended": "Fin naturelle : {{alterations}}.",
+          "recovered": "Vous avez repris toutes vos forces ! Repartez avec 100 % de votre vie."
+        }
       }
     }
   }

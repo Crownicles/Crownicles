@@ -31,6 +31,7 @@ import {
 	ReactionCollectorPetFoodSmallEventData
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorPetFoodSmallEvent";
 import { ReactionCollectorGoToPVEIslandData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorGoToPVEIsland";
+import { ReactionCollectorArenaVeteranDuelData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorArenaVeteranDuel";
 import { ReactionCollectorShopSmallEventData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorShopSmallEvent";
 import { ReactionCollectorEpicShopSmallEventData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorEpicShopSmallEvent";
 import {
@@ -47,6 +48,7 @@ import {
 	SmallEventGobletId, SmallEventGobletStrategy, SmallEventRecipeShopSource
 } from "../../../../../../WsPackets/src/fromServer/collectors";
 import { PetSex } from "../../../../../../WsPackets/src/objects/OwnedPet";
+import { maskedChoices } from "../MaskedChoices";
 import {
 	DataMapping, defineDataMapping, defineReactionMapping, ReactionMapping
 } from "../CollectorMapping";
@@ -134,7 +136,8 @@ export const smallEventDataMappings: DataMapping[] = [
 		return {
 			petId: data.petId,
 			sex,
-			...data.petNickname === undefined ? {} : { petNickname: data.petNickname }
+			...data.petNickname === undefined ? {} : { petNickname: data.petNickname },
+			...maskedChoices(data)
 		};
 	}),
 	defineDataMapping(ReactionCollectorCartData, SMALL_EVENT_DATA_KINDS.CART, data => ({
@@ -143,7 +146,8 @@ export const smallEventDataMappings: DataMapping[] = [
 	})),
 	defineDataMapping(ReactionCollectorFightPetData, SMALL_EVENT_DATA_KINDS.FIGHT_PET, data => ({
 		petId: data.petId,
-		isFemale: data.isFemale
+		isFemale: data.isFemale,
+		...maskedChoices(data)
 	})),
 	defineDataMapping(ReactionCollectorGardenerData, SMALL_EVENT_DATA_KINDS.GARDENER, data => ({
 		seedId: data.seedId,
@@ -151,26 +155,35 @@ export const smallEventDataMappings: DataMapping[] = [
 		conditionKey: data.conditionKey,
 		...data.isFirstEncounter === undefined ? {} : { isFirstEncounter: data.isFirstEncounter }
 	})),
-	defineDataMapping(ReactionCollectorGobletsGameData, SMALL_EVENT_DATA_KINDS.GOBLETS_GAME, () => ({})),
+	defineDataMapping(ReactionCollectorGobletsGameData, SMALL_EVENT_DATA_KINDS.GOBLETS_GAME, maskedChoices),
 	defineDataMapping(ReactionCollectorInteractOtherPlayersPoorData, SMALL_EVENT_DATA_KINDS.INTERACT_OTHER_PLAYERS, data => ({
 		...data.rank === undefined || data.rank <= 0 ? {} : { rank: data.rank }
 	})),
 	defineDataMapping(ReactionCollectorLimogesData, SMALL_EVENT_DATA_KINDS.LIMOGES, data => ({
-		questionId: data.questionId
+		questionId: data.questionId,
+		...maskedChoices(data)
 	})),
-	defineDataMapping(ReactionCollectorLotteryData, SMALL_EVENT_DATA_KINDS.LOTTERY, () => ({})),
+	defineDataMapping(ReactionCollectorLotteryData, SMALL_EVENT_DATA_KINDS.LOTTERY, maskedChoices),
 	defineDataMapping(ReactionCollectorPetFoodSmallEventData, SMALL_EVENT_DATA_KINDS.PET_FOOD, data => {
 		if (!isFoodType(data.foodType)) {
 			return null;
 		}
 		return {
 			foodType: data.foodType,
-			petSex: data.petSex
+			petSex: data.petSex,
+			...maskedChoices(data)
 		};
 	}),
 	defineDataMapping(ReactionCollectorGoToPVEIslandData, SMALL_EVENT_DATA_KINDS.PVE_ISLAND, data => ({
 		price: data.price,
-		energy: { ...data.energy }
+		energy: { ...data.energy },
+		...data.fearAffectionId ? { fearAffectionId: data.fearAffectionId } : {}
+	})),
+	defineDataMapping(ReactionCollectorArenaVeteranDuelData, SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL, data => ({
+		monsterId: data.monsterId,
+		monsterLevel: data.monsterLevel,
+		energy: { ...data.energy },
+		affection: data.affection
 	})),
 	defineDataMapping(ReactionCollectorShopSmallEventData, SMALL_EVENT_DATA_KINDS.SHOP, data => ({
 		item: data.item,
@@ -191,5 +204,5 @@ export const smallEventDataMappings: DataMapping[] = [
 			}
 			: null;
 	}),
-	defineDataMapping(ReactionCollectorWitchData, SMALL_EVENT_DATA_KINDS.WITCH, () => ({}))
+	defineDataMapping(ReactionCollectorWitchData, SMALL_EVENT_DATA_KINDS.WITCH, maskedChoices)
 ];

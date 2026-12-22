@@ -20,7 +20,8 @@ export default class ItemServerTranslator {
 		return asyncMakeFromServerPacket(ItemRefusedRes, {
 			item: packet.item,
 			autoSell: packet.autoSell,
-			soldMoney: packet.soldMoney
+			soldMoney: packet.soldMoney,
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {}
 		});
 	}
 }

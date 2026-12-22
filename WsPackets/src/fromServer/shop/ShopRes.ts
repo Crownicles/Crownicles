@@ -45,7 +45,7 @@ export type ShopOutcome =
 		kind: "notEnoughCurrency"; missingCurrency: number; currency: string;
 	}
 	| {
-		kind: "money"; amount: number;
+		kind: "money"; amount: number; moneyBlessingBonus?: number;
 	}
 	| {
 		kind: "kingsFavor"; thousandPoints: number;
@@ -72,6 +72,7 @@ export type ShopOutcome =
 	| {
 		kind: "slotBought"
 		| "tooManyDailyPotions"
+		| "tooManyRemedies"
 		| "noGardenForTalisman"
 		| "alreadyHasBadge"
 		| "alreadyBoughtPointsThisWeek"
@@ -106,6 +107,9 @@ export class ShopPetCheckupRes extends FromServerPacket {
 	public diet!: string;
 
 	public ageCategory!: string;
+
+	/** Abilities of the pet some big events depend on. */
+	public tags!: string[];
 
 	public nextFeed!: number;
 

@@ -31,6 +31,7 @@ export default class SmallEventLotteryServerTranslator {
 			lostTime: packet.lostTime,
 			winAmount: packet.winAmount,
 			winReward: packet.winReward,
+			...packet.moneyBlessingBonus ? { moneyBlessingBonus: packet.moneyBlessingBonus } : {},
 			level: packet.level
 		});
 	}

@@ -15,6 +15,8 @@ export default class InventoryCommandServerTranslator {
 						armor: packet.data.armor,
 						weapon: packet.data.weapon,
 						potion: packet.data.potion,
+						...packet.data.remedyPocket ? { remedyPocket: packet.data.remedyPocket } : {},
+						pendingDoses: packet.data.pendingDoses,
 						object: packet.data.object,
 						backupArmors: packet.data.backupArmors,
 						backupWeapons: packet.data.backupWeapons,
@@ -29,6 +31,7 @@ export default class InventoryCommandServerTranslator {
 			...packet.hasTalisman === undefined ? {} : { hasTalisman: packet.hasTalisman },
 			...packet.hasCloneTalisman === undefined ? {} : { hasCloneTalisman: packet.hasCloneTalisman },
 			...packet.hasRemoteHarvestTalisman === undefined ? {} : { hasRemoteHarvestTalisman: packet.hasRemoteHarvestTalisman },
+			...packet.hasVeilTalisman === undefined ? {} : { hasVeilTalisman: packet.hasVeilTalisman },
 			...packet.dailyBonusAvailableAt === undefined ? {} : { dailyBonusAvailableAt: packet.dailyBonusAvailableAt }
 		});
 	}

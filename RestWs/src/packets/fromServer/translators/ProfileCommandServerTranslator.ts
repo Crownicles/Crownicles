@@ -85,6 +85,7 @@ export function translateProfileData(pseudo: string, playerData: ProfilePlayerDa
 			unranked: playerData.rank.unranked
 		},
 		money: playerData.money,
+		...playerData.debt ? { debt: playerData.debt } : {},
 		...playerData.tokens ? { tokens: translateValueAndMax(playerData.tokens) } : {},
 		kingChallengeTier: playerData.kingChallengeTier,
 		...playerData.cooking ? { cooking: translateCooking(playerData.cooking) } : {},
@@ -92,9 +93,9 @@ export function translateProfileData(pseudo: string, playerData: ProfilePlayerDa
 			effect: playerData.effect.effect,
 			healed: playerData.effect.healed,
 			timeLeft: playerData.effect.timeLeft,
-			hasTimeDisplay: playerData.effect.hasTimeDisplay,
-			...playerData.effect.respawnScoreLoss === undefined ? {} : { respawnScoreLoss: playerData.effect.respawnScoreLoss }
+			hasTimeDisplay: playerData.effect.hasTimeDisplay
 		},
+		...playerData.affection ? { affection: playerData.affection } : {},
 		missions: {
 			gems: playerData.missions.gems,
 			campaignProgression: playerData.missions.campaignProgression

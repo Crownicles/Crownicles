@@ -3,10 +3,12 @@ import {
 	asyncMakePacket, PacketContext
 } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportBuyHealPacketReq, CommandReportPacketReq, CommandReportUseTokensPacketReq
+	CommandReportPacketReq, CommandReportSetOffPacketReq, CommandReportUseTokensPacketReq, CommandReportWakeUpPacketReq
 } from "../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { ReportReq } from "../../../../../WsPackets/src/fromClient/ReportReq";
-import { ReportBuyHealReq } from "../../../../../WsPackets/src/fromClient/ReportBuyHealReq";
+import {
+	SetOffReq, WakeUpReq
+} from "../../../../../WsPackets/src/fromClient/ActivityExitReq";
 import { ReportUseTokensReq } from "../../../../../WsPackets/src/fromClient/ReportUseTokensReq";
 
 export default class ReportCommandClientTranslator {
@@ -20,8 +22,13 @@ export default class ReportCommandClientTranslator {
 		return asyncMakePacket(CommandReportUseTokensPacketReq, {});
 	}
 
-	@fromClientTranslator(ReportBuyHealReq)
-	public static translateBuyHeal(_context: PacketContext, _packet: ReportBuyHealReq): Promise<CommandReportBuyHealPacketReq> {
-		return asyncMakePacket(CommandReportBuyHealPacketReq, {});
+	@fromClientTranslator(WakeUpReq)
+	public static translateWakeUp(_context: PacketContext, _packet: WakeUpReq): Promise<CommandReportWakeUpPacketReq> {
+		return asyncMakePacket(CommandReportWakeUpPacketReq, {});
+	}
+
+	@fromClientTranslator(SetOffReq)
+	public static translateSetOff(_context: PacketContext, _packet: SetOffReq): Promise<CommandReportSetOffPacketReq> {
+		return asyncMakePacket(CommandReportSetOffPacketReq, {});
 	}
 }

@@ -48,7 +48,7 @@ async function kingGuardChallenger(challenger: KingGuardChallengerRecord, viewer
 	const name = await resolvePlayerName(challenger.keycloakId);
 	return {
 		playerRef: playerReference(challenger.keycloakId),
-		level: challenger.level,
+		guard: challenger.guard,
 		sameContext: challenger.keycloakId === viewerKeycloakId,
 		...name ? { name } : {}
 	};

@@ -1,4 +1,7 @@
 import { FromServerPacket } from "../FromServerPacket";
+import {
+	AffectionSheet, HealthAlert, SetOffCost, WakeUpOffer
+} from "../../objects/Affection";
 
 export class ReportTravelSummaryRes extends FromServerPacket {
 	public static readonly wireName = "ReportTravelSummaryRes";
@@ -48,10 +51,22 @@ export class ReportTravelSummaryRes extends FromServerPacket {
 		canAfford: boolean;
 	};
 
-	heal?: {
-		price: number;
-		canAfford: boolean;
-	};
+	/** The sheet of the affection of the player while it lasts. */
+	affectionSheet?: AffectionSheet;
+
+	/** The sleeping player can wake up now. */
+	wakeUp?: WakeUpOffer;
+
+	/** The player with sore feet can set off again now. */
+	setOff?: SetOffCost;
 
 	isInCity!: boolean;
+
+	healthAlert?: HealthAlert;
+
+	/** Debt owed at the notary since a death, present while it is not repaid. */
+	debt?: number;
+
+	/** Money still missing to repay the debt, zero once it can be. */
+	debtShortfall?: number;
 }

@@ -12,6 +12,7 @@ export const ONBOARDING_MISSION_IDS = {
 	FIND_OR_BUY_ITEM: "findOrBuyItem",
 	DRINK_POTION: "drinkPotion",
 	COMMAND_MAP: "commandMap",
+	COMMAND_HELP: "commandHelp",
 	VISIT_CITY_NPC: "visitCityNpc",
 	CHOOSE_CLASS: "chooseClass"
 } as const;

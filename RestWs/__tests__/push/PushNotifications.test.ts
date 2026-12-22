@@ -1,3 +1,8 @@
+import {GardenPlantReadyNotificationPacket} from "../../../Lib/src/packets/notifications/GardenPlantReadyNotificationPacket";
+import {GardenAllPlantsReadyNotificationPacket} from "../../../Lib/src/packets/notifications/GardenAllPlantsReadyNotificationPacket";
+import {RoyalLetterNotificationPacket} from "../../../Lib/src/packets/notifications/RoyalLetterNotificationPacket";
+import {AlterationsEndedNotificationPacket} from "../../../Lib/src/packets/notifications/AlterationsEndedNotificationPacket";
+import {PlayerRecoveredNotificationPacket} from "../../../Lib/src/packets/notifications/PlayerRecoveredNotificationPacket";
 import {beforeAll, describe, expect, it, vi} from "vitest";
 import {generateKeyPairSync, verify} from "node:crypto";
 import {makePacket} from "../../../Lib/src/packets/CrowniclesPacket";
@@ -34,7 +39,11 @@ const SAMPLES: Record<NotificationType, NotificationPacket> = {
 	[NOTIFICATION_TYPES.GUILD_STATUS_CHANGE]: makePacket(GuildStatusChangeNotificationPacket, {keycloakId: PLAYER, guildName: "Les Fromages", becomeElder: true}),
 	[NOTIFICATION_TYPES.PLAYER_FREED_FROM_JAIL]: makePacket(PlayerFreedFromJailNotificationPacket, {keycloakId: PLAYER, freedByPlayerKeycloakId: OTHER}),
 	[NOTIFICATION_TYPES.FIGHT_CHALLENGE]: makePacket(PlayerWasAttackedNotificationPacket, {keycloakId: PLAYER, attackedByPlayerKeycloakId: OTHER}),
-	[NOTIFICATION_TYPES.PET_EXPEDITION]: makePacket(ExpeditionFinishedNotificationPacket, {keycloakId: PLAYER, petId: 1, petSex: "f", petNickname: "Brioche"})
+	[NOTIFICATION_TYPES.PET_EXPEDITION]: makePacket(ExpeditionFinishedNotificationPacket, {keycloakId: PLAYER, petId: 1, petSex: "f", petNickname: "Brioche"}),
+	[NOTIFICATION_TYPES.GARDEN_PLANT_READY]: makePacket(GardenPlantReadyNotificationPacket, {keycloakId: PLAYER, plantIds: [1, 2]}),
+	[NOTIFICATION_TYPES.GARDEN_ALL_PLANTS_READY]: makePacket(GardenAllPlantsReadyNotificationPacket, {keycloakId: PLAYER}),
+	[NOTIFICATION_TYPES.ROYAL_LETTER]: makePacket(RoyalLetterNotificationPacket, {keycloakId: PLAYER}),
+	[NOTIFICATION_TYPES.ALTERATIONS_ENDED]: makePacket(AlterationsEndedNotificationPacket, {keycloakId: PLAYER, alterationIds: ["hurt", "sick"]})
 };
 
 const IPHONE: PushDevice = {token: "a".repeat(64), platform: "ios", sandbox: true, language: "fr"};
@@ -51,6 +60,16 @@ describe("push texts", () => {
 		expect(text.body).not.toMatch(/notifications\.push|\{\{/u);
 		expect(text.title.length).toBeGreaterThan(0);
 		expect(text.body.length).toBeGreaterThan(0);
+	});
+
+	it("names the plants that are ready and the alterations that ended", async () => {
+		expect((await pushTextOf(NOTIFICATION_TYPES.GARDEN_PLANT_READY, SAMPLES.gardenPlantReady, "fr", names)).body).toContain("Trèfle doré");
+		expect((await pushTextOf(NOTIFICATION_TYPES.ALTERATIONS_ENDED, SAMPLES.alterationsEnded, "fr", names)).body).toBe("Fin naturelle : Blessé, Malade.");
+	});
+
+	it("tells the full recovery after a death under the same setting, with its own words", async () => {
+		const text = await pushTextOf(NOTIFICATION_TYPES.ALTERATIONS_ENDED, makePacket(PlayerRecoveredNotificationPacket, {keycloakId: PLAYER}), "fr", names);
+		expect(text.body).toContain("repris toutes vos forces");
 	});
 
 	it("names the destination of the travel", async () => {

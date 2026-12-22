@@ -13,6 +13,7 @@ import {
 	SmallEventGobletsGameMalus, SmallEventGobletsGamePacket
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventGobletsGamePacket";
 import { SmallEventInteractOtherPlayersAcceptToGivePoorPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventInteractOtherPlayers";
+import { SmallEventArenaVeteranDuelPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventArenaVeteranPacket";
 import { SmallEventLimogesPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventLimogesPacket";
 import { SmallEventPetFoodPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventPetFoodPacket";
 import {
@@ -158,6 +159,7 @@ export default class SmallEventChoiceResultServerTranslator {
 			cost: packet.cost,
 			...packet.isFirstEncounter === undefined ? {} : { isFirstEncounter: packet.isFirstEncounter },
 			...packet.sentToHomeStorage === undefined ? {} : { sentToHomeStorage: packet.sentToHomeStorage },
+			...packet.consolation ? { consolation: packet.consolation } : {},
 			...gardenerRequirement(packet)
 		});
 	}
@@ -179,7 +181,7 @@ export default class SmallEventChoiceResultServerTranslator {
 	@fromServerTranslator(SmallEventGobletsGamePacket, SmallEventChoiceResultRes)
 	public static goblets(_context: PacketContext, packet: SmallEventGobletsGamePacket): Promise<SmallEventChoiceResultRes> {
 		return makeResult({
-			event: "goblets", outcome: "resolved", malus: gobletsMalus(packet.malus), goblet: gobletId(packet.goblet), value: packet.value
+			event: "goblets", outcome: "resolved", malus: gobletsMalus(packet.malus), goblet: gobletId(packet.goblet), value: packet.value, ...packet.extraDamage ? { extraDamage: packet.extraDamage } : {}
 		});
 	}
 
@@ -190,10 +192,17 @@ export default class SmallEventChoiceResultServerTranslator {
 		});
 	}
 
+	@fromServerTranslator(SmallEventArenaVeteranDuelPacket, SmallEventChoiceResultRes)
+	public static arenaVeteranDuel(_context: PacketContext, packet: SmallEventArenaVeteranDuelPacket): Promise<SmallEventChoiceResultRes> {
+		return makeResult({
+			event: "arenaVeteranDuel", outcome: packet.outcome
+		});
+	}
+
 	@fromServerTranslator(SmallEventLimogesPacket, SmallEventChoiceResultRes)
 	public static limoges(_context: PacketContext, packet: SmallEventLimogesPacket): Promise<SmallEventChoiceResultRes> {
 		return makeResult({
-			event: "limoges", outcome: packet.isSuccess ? "success" : "failure", shouldHaveAccepted: packet.shouldHaveAccepted, ...packet.reward === undefined ? {} : { reward: { ...packet.reward } }, ...packet.penalty === undefined ? {} : { penalty: { ...packet.penalty } }
+			event: "limoges", outcome: packet.isSuccess ? "success" : "failure", shouldHaveAccepted: packet.shouldHaveAccepted, ...packet.reward === undefined ? {} : { reward: { ...packet.reward } }, ...packet.penalty === undefined ? {} : { penalty: { ...packet.penalty } }, ...packet.extraDamage ? { extraDamage: packet.extraDamage } : {}
 		});
 	}
 
