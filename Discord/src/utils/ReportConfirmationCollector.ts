@@ -26,7 +26,7 @@ interface ConfirmationCollectorConfig {
 
 /**
  * Creates a standard accept/refuse confirmation collector with an embed
- * This function reduces code duplication between buyHeal and useTokens collectors
+ * Used by the use tokens collector
  */
 export async function createConfirmationCollector(
 	context: PacketContext,
@@ -105,11 +105,20 @@ function setupButtonCollector(
 		time: packet.endTime - Date.now()
 	});
 
+	let answered = false;
+
 	buttonCollector.on("collect", async (buttonInteraction: ButtonInteraction) => {
 		if (buttonInteraction.user.id !== context.discord?.user) {
 			await sendInteractionNotForYou(buttonInteraction.user, buttonInteraction, lng);
 			return;
 		}
+
+		// Claimed before any await: a later click would display the question again over the answer to the first one
+		if (answered) {
+			await DiscordCollectorUtils.deferUpdate(buttonInteraction);
+			return;
+		}
+		answered = true;
 
 		await DiscordCollectorUtils.deferReply(buttonInteraction);
 
@@ -125,10 +134,9 @@ function setupButtonCollector(
 
 	buttonCollector.on("end", async () => {
 		disableRows([row]);
-		await msg!.edit({
-			embeds: [embed],
-			components: [row]
-		}).catch(() => null);
+
+		// The embed is not sent again: the answer to the confirmation may have replaced it
+		await msg!.edit({ components: [row] }).catch(() => null);
 	});
 
 	return [buttonCollector];

@@ -41,7 +41,10 @@ cd RestWs && pnpm start
 
 ### Testing & Code Quality
 - Tests: `pnpm test` (Vitest framework)
-- Coverage: `pnpm test:coverage`
+- Coverage: `pnpm test:coverage` (measures every file of `src/` and fails under the `thresholds` floors of `vitest.config.mts`: raise them when the coverage improves)
+- Coverage of a PR: CI also requires 70 % of the lines the PR adds to `src/` to be covered (`.github/scripts/patch-coverage.mjs`, label `skip-patch-coverage` to bypass it for integration-only changes)
+- Mutation: `pnpm test:mutation` in Core and Lib (Stryker, only on the files listed in `mutate` of `stryker.config.mjs`; Core mutates the files in place and restores them at the end, so do not interrupt it with `kill -9`)
+  - The nightly Mutation Tests workflow runs on `develop`. It fails, and opens or updates an issue, when a mutated file scores under 75 %. On a PR, Mutation Tests (changed files) mutates only the changed files among `mutate`, for information
 - Linting: `pnpm eslint` / `pnpm eslintFix`
 - Build: `pnpm tsc` (outputs to `dist/`)
 
@@ -94,8 +97,9 @@ async topScoreRes(context: PacketContext, packet: CommandTopPacketResScore): Pro
 - Translation files in `Lang/{locale}/` (JSON format)
 - Discord service generates types: `pnpm interface` creates `src/@types/resources.d.ts`
 - Use `i18n.t("namespace:key", { lng })` pattern
-- NEVER edit something else than the french translations, other languages are synced from there in crowdin, so any change will be overwritten.
+- French (`Lang/fr/`) is the reference locale. Every key added, edited or removed in French must be added, updated or removed in the same change in every other locale (`de`, `en`, `es`, `it`, `pt`), keeping the same placeholders (`{{variable}}`, `{emote:...}`, `{command:...}`, `$t(...)`). The `Translations` CI workflow (`.github/scripts/check-translations.mjs`) enforces it; a French-only fix that does not affect the other languages (typo, wording) can skip the update with the `no-translation-sync` PR label.
 - **NEVER use direct speech** (dialogue with quotes like `<< >>` or `" "`) in translations. All text should be narrative/descriptive, not conversational.
+- Before writing or rewriting event texts or outcome conditions, follow the `write-event-texts` skill (`.github/skills/write-event-texts/SKILL.md`): style, lore, place canon and the threshold scale.
 
 ### Docker Development
 - Each service has a `Dockerfile`

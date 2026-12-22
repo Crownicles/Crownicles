@@ -5,10 +5,11 @@ import {
 	FightAction, FightActionDataController
 } from "../../../data/FightAction";
 import { FightConstants } from "../../../../../Lib/src/constants/FightConstants";
-import { RealPlayerFighter } from "../fighter/RealPlayerFighter";
+import { PlayerBaseFighter } from "../fighter/PlayerBaseFighter";
 import {
 	canPlayShieldAttack, canStrikeWithShieldAttack, SHIELD_ATTACK_CHANCES
 } from "./ShieldAttackPacing";
+import { canTakeIntenseAttack } from "./IntenseAttackPacing";
 
 // Opponent actions costing this much breath or less are not worth copying with a counter-attack
 const MAX_IGNORED_COUNTER_BREATH = 5;
@@ -18,7 +19,7 @@ const MAX_IGNORED_COUNTER_BREATH = 5;
  * @param me
  * @param opponent
  */
-export function shouldCounterAttack(me: AiPlayerFighter, opponent: AiPlayerFighter | RealPlayerFighter): boolean {
+export function shouldCounterAttack(me: AiPlayerFighter, opponent: PlayerBaseFighter): boolean {
 	const lastOpponentAction = opponent.getLastFightActionUsed();
 	if (!lastOpponentAction) {
 		return false;
@@ -31,13 +32,14 @@ export function shouldCounterAttack(me: AiPlayerFighter, opponent: AiPlayerFight
 /**
  * Bulwark tank: raises its defense at the opening, weakens its opponent with its shield, strikes with the shield an
  * opponent that already suffers another alteration, copies its expensive actions, and hits as hard as its breath allows
+ * while its opponent has enough energy left
  */
 class TankFightBehavior implements ClassBehavior {
 	// Shield attacks cast on an opponent without alteration, which weakened it: the pacing only limits these
 	private weakeningShieldAttacks = 0;
 
 	chooseAction(me: AiPlayerFighter, fightView: FightView): FightAction {
-		const opponent = fightView.fightController.getDefendingFighter() as AiPlayerFighter | RealPlayerFighter;
+		const opponent = fightView.fightController.getDefendingFighter() as PlayerBaseFighter;
 		const actions = FightConstants.FIGHT_ACTIONS.PLAYER;
 		const getAction = (actionId: string): FightAction => FightActionDataController.instance.getById(actionId)!;
 		const canUse = (actionId: string): boolean => me.getBreath() >= FightActionDataController.getFightActionBreathCost(actionId);
@@ -63,8 +65,9 @@ class TankFightBehavior implements ClassBehavior {
 			return getAction(actions.COUNTER_ATTACK);
 		}
 
-		// The intense attack is worth its breath against any opponent: stacking more defense buffs lost more fights
-		return getAction(canUse(actions.INTENSE_ATTACK) ? actions.INTENSE_ATTACK : actions.SIMPLE_ATTACK);
+		// The intense attack is worth its breath unless the opponent is about to fall: stacking more defense buffs lost more fights
+		const useIntenseAttack = canTakeIntenseAttack(opponent) && canUse(actions.INTENSE_ATTACK);
+		return getAction(useIntenseAttack ? actions.INTENSE_ATTACK : actions.SIMPLE_ATTACK);
 	}
 }
 

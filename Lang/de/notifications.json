@@ -1,4 +1,19 @@
 {
+  "quests": {
+    "title_obtained": "{{pseudo}}, du erhältst eine neue Quest!",
+    "title_progressed": "{{pseudo}}, deine Quest schreitet voran!",
+    "title_completed": "{{pseudo}}, du hast eine Quest abgeschlossen!",
+    "description": "> {{description}}",
+    "stepDone": "{emote:quests.stepDone} Schritt abgeschlossen",
+    "nextStep": "{emote:quests.stepCurrent} Nächster Schritt",
+    "nextStepValue": "**Etappe „ {{stepNumber}}“**: {{label}}\n{{hint}}",
+    "categoriesCompleted_one": "{emote:quests.stepDone} Quelle abgeschlossen",
+    "categoriesCompleted_other": "{emote:quests.stepDone} Quellen abgeschlossen",
+    "completed": "{emote:quests.completed} Quest abgeschlossen",
+    "completedValue": "Alle Schritte dieser Quest sind abgeschlossen: Sie wird zu Ihren abgeschlossenen Quests hinzugefügt.",
+    "journal": "{emote:quests.icon} Quest-Tagebuch",
+    "journalValue": "Verfolgen Sie den Fortschritt all Ihrer Quests im Reiter {emote:quests.icon} **Quests** des Befehls {command:missions}."
+  },
   "kingChallenge": {
     "title_one": "{{pseudo}}, ihr habt die Stufe {{tier}}/{{tierCount}} der Herausforderung des Königs gemeistert!",
     "title_other": "{{pseudo}}, ihr meistert {{count}} Stufen der Herausforderung des Königs, bis hin zur Stufe {{tier}}/{{tierCount}}!",
@@ -29,7 +44,8 @@
         "gems": "Verdiente Edelsteine: {{count, number}} {emote:unitValues.gem}",
         "points": "Verdiente Punkte: {{count, number}} {emote:unitValues.score}",
         "money": "Verdientes Geld: {{count, number}} {emote:unitValues.money}",
-        "xp": "Gewonnene Erfahrung: {{count, number}} {emote:unitValues.xp}"
+        "xp": "Gewonnene Erfahrung: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Gewonnene Token: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "Keine Belohnung.",
       "nextCampaignMission": "{emote:missions.campaign} Nächste Kampagnenmission",
@@ -49,7 +65,8 @@
     "description": "Sie wurden von **{{freedByPlayer}}** aus dem Gefängnis entlassen!"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} Sie wurden von **{{attackerPseudo}}** angegriffen! Finden Sie das Ergebnis dieses Kampfes heraus, indem Sie den Befehl `/historycombat` verwenden."
+    "description": "{emote:fightCommand.crossedSwords} Sie wurden von **{{attackerPseudo}}** angegriffen! Finden Sie das Ergebnis dieses Kampfes heraus, indem Sie den Befehl `/historycombat` verwenden.",
+    "veilHint": "\nMit einem Talisman des Schleiers hätte dieses Leiden nichts an Ihrer Verteidigung geändert."
   },
   "gdprExport": {
     "title": "Export RGPD abgeschlossen",

@@ -45,9 +45,11 @@ import {
 import {
 	attachMemberUnderLock, GUILD_ATTACH_RESULTS, GuildAttachResult
 } from "../../core/utils/GuildJoinUtils";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class GuildInviteCommand {
 	@commandRequires(CommandGuildInvitePacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: false,
 		guildNeeded: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,

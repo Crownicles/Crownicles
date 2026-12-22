@@ -23,6 +23,7 @@ import { expeditionStartBlocker } from "../../core/expeditions/ExpeditionValidat
 import {
 	ExpeditionConstants, ExpeditionLocationType
 } from "../../../../Lib/src/constants/ExpeditionConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 type OwnPetDetails = Pick<CommandPetPacketRes, "hasTalisman" | "feedAvailableAt" | "expeditionInProgress" | "expeditionBlocker">;
 
@@ -62,6 +63,7 @@ async function getOwnPetDetails(player: Player, pet: PetEntity): Promise<OwnPetD
 
 export default class PetCommand {
 	@commandRequires(CommandPetPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

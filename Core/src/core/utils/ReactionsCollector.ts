@@ -88,6 +88,8 @@ export class ReactionCollectorInstance {
 
 	private endTimeout!: NodeJS.Timeout;
 
+	private readonly afterEndCallbacks: ((response: CrowniclesPacket[]) => Promise<void>)[] = [];
+
 	public constructor(reactionCollector: ReactionCollector, context: PacketContext, collectorOptions: CollectorOptions, endCallback: EndCallback, collectCallback?: CollectCallback) {
 		this.model = reactionCollector;
 		this.filter = collectorOptions.allowedPlayerKeycloakIds ? createDefaultFilter(collectorOptions.allowedPlayerKeycloakIds) : (): boolean => true;
@@ -188,6 +190,9 @@ export class ReactionCollectorInstance {
 		if (this.endCallback) {
 			await this.endCallback(this, packets);
 		}
+		for (const afterEndCallback of this.afterEndCallbacks) {
+			await afterEndCallback(packets);
+		}
 		if (!isResponseProvided) {
 			await keepPendingReveals(this._context, packets);
 			PacketUtils.sendPackets(this._context, packets);
@@ -201,6 +206,16 @@ export class ReactionCollectorInstance {
 			}
 			resolve();
 		}), error => CrowniclesLogger.errorWithObj("Failed to activate reaction collector", error));
+	}
+
+	/**
+	 * Run a callback once the collector ended, by an answer or by time, after its end callback and with the packets it
+	 * sends: what must follow the outcome the end callback plays
+	 * @param callback
+	 */
+	public afterEnd(callback: (response: CrowniclesPacket[]) => Promise<void>): this {
+		this.afterEndCallbacks.push(callback);
+		return this;
 	}
 
 	public block(keycloakId: string, reason: BlockingReason): this {
@@ -263,6 +278,15 @@ export abstract class ReactionCollectorController {
 				collectors.get(packet.id)?.discardUnpublished();
 			}
 		}
+	}
+
+	/**
+	 * The collector a creation packet started, while it runs
+	 * @param creationPacket
+	 */
+	public static getRunning(creationPacket: ReactionCollectorCreationPacket): ReactionCollectorInstance | null {
+		const collector = collectors.get(creationPacket.id);
+		return collector && !collector.hasEnded ? collector : null;
 	}
 
 	public static async reactPacket(response: CrowniclesPacket[], packet: ReactionCollectorReactPacket): Promise<void> {

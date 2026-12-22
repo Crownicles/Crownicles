@@ -1,7 +1,8 @@
 import {
 	CrowniclesNestedMenu,
 	CrowniclesNestedMenuCollector,
-	CrowniclesNestedMenus
+	CrowniclesNestedMenus,
+	MenuSendError
 } from "../../../messages/CrowniclesNestedMenus";
 import i18n from "../../../translations/i18n";
 import { DisplayUtils } from "../../../utils/DisplayUtils";
@@ -48,6 +49,9 @@ import {
 	getEnchanterDisenchantMenu, getEnchanterMenu
 } from "./cityMenu/EnchanterMenu";
 import { getManageHomeMenu } from "./cityMenu/NotaryMenu";
+import {
+	getHealMenu, hasCityCare
+} from "./cityMenu/HealMenu";
 import { getBossArchivistMenus } from "./cityMenu/BossArchivistMenu";
 import { registerCityMessageOwner } from "./CityMessageHandoff";
 
@@ -138,13 +142,13 @@ export function addCitySection(params: AddCitySectionParams): void {
 }
 
 /**
- * Create a "stay in city" button for use in sub-menu action rows
+ * Close the report without leaving town
  */
 export function createStayInCityButton(lng: Language): ButtonBuilder {
 	return new ButtonBuilder()
 		.setCustomId(ReportCityMenuIds.STAY_IN_CITY)
 		.setLabel(i18n.t("commands:report.city.reactions.stay.label", { lng }))
-		.setEmoji(CrowniclesIcons.city.stay)
+		.setEmoji(CrowniclesIcons.collectors.refuse)
 		.setStyle(ReportCityButtonStyles.STAY);
 }
 
@@ -166,16 +170,26 @@ export function handleStayInCityInteraction(
 }
 
 /**
+ * Reasons to show the notary: each one is an action the player can do there
+ */
+const NOTARY_MENU_REASONS: readonly ((cityData: ReactionCollectorCityData) => boolean)[] = [
+	(cityData): boolean => Boolean(cityData.home.manage),
+	(cityData): boolean => Boolean(cityData.guildDomainNotary?.isChief),
+	(cityData): boolean => Boolean(cityData.apartmentNotary.forSale),
+	(cityData): boolean => cityData.apartmentNotary.ownedApartments.length > 0,
+	(cityData): boolean => Boolean(cityData.notaryDebt)
+];
+
+/**
  * Whether the manage home (notary) menu should be displayed.
  * True when the player can buy/upgrade/move a home, is guild chief in this city,
- * or has any apartment-related action available (buy here / claim rent / view owned).
+ * has any apartment-related action available (buy here / claim rent / view owned),
+ * or owes a debt since a death, repaid at the notary of every city.
  */
 export function shouldShowManageHomeMenu(cityData: ReactionCollectorCityData): boolean {
-	return Boolean(cityData.home.manage)
-		|| Boolean(cityData.guildDomainNotary?.isChief)
-		|| Boolean(cityData.apartmentNotary.forSale)
-		|| cityData.apartmentNotary.ownedApartments.length > 0;
+	return NOTARY_MENU_REASONS.some(hasReason => hasReason(cityData));
 }
+
 
 /**
  * Build the city sub-menus (inns, enchanter, home, manage home)
@@ -278,6 +292,10 @@ function buildCitySubMenus(params: HomeMenuParams): Map<string, CrowniclesNested
 	const menus = new Map<string, CrowniclesNestedMenu>();
 	const cityData = params.packet.data.data as ReactionCollectorCityData;
 
+	if (hasCityCare(cityData)) {
+		menus.set(ReportCityMenuIds.HEAL_MENU, getHealMenu(params));
+	}
+
 	addInnSubMenus(menus, params, cityData);
 	addEnchanterSubMenu(menus, params, cityData);
 	addBlacksmithSubMenus(menus, params, cityData);
@@ -323,6 +341,21 @@ function resolveInitialMenu(
 
 export class ReportCityMenu {
 	public static async handleCityCollector(context: PacketContext, packet: ReactionCollectorCreationPacket): Promise<ReactionCollectorReturnTypeOrNull> {
+		try {
+			return await ReportCityMenu.openCity(context, packet);
+		}
+		catch (error) {
+			// Core is already waiting for a choice. Close this specific city or garden without spending or travelling.
+			handleStayInCityInteraction(packet, context, null);
+			if (error instanceof MenuSendError) {
+				// The interaction has already reported the failure to the player.
+				return null;
+			}
+			throw error;
+		}
+	}
+
+	private static async openCity(context: PacketContext, packet: ReactionCollectorCreationPacket): Promise<ReactionCollectorReturnTypeOrNull> {
 		const interaction = DiscordCache.getInteraction(context.discord!.interaction);
 		if (!interaction) {
 			throw new Error("Interaction not found");

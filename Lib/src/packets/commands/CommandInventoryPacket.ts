@@ -24,6 +24,8 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 		weapon: MainItemDetails;
 		armor: MainItemDetails;
 		potion: SupportItemDetails;
+		remedyPocket?: SupportItemDetails;
+		pendingDoses: number;
 		object: SupportItemDetails;
 		backupWeapons: {
 			display: MainItemDetails; slot: number;
@@ -73,6 +75,11 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 	 * Whether the player has the Heart of the Sylvan talisman (remote garden harvest)
 	 */
 	hasRemoteHarvestTalisman?: boolean;
+
+	/**
+	 * Whether the player has the veil talisman (the affection is ignored in the defense fights)
+	 */
+	hasVeilTalisman?: boolean;
 
 	/**
 	 * When the daily bonus may be claimed again, so a front end can say beforehand why it cannot be

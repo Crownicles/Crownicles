@@ -41,7 +41,8 @@
     "{emote:itemNatures.4} Défense + {{power, number}} pendant le prochain combat",
     "{emote:itemNatures.5} Avance le temps de {{power}}",
     "{emote:itemNatures.6} Argent + {{power, number}}",
-    "{emote:itemNatures.7} Énergie + {{power, number}}"
+    "{emote:itemNatures.7} Énergie + {{power, number}}",
+    "{emote:itemNatures.8} Soigne : {{affections}}"
   ],
   "potionsNaturesWithoutEmote": [
     "Aucun effet",

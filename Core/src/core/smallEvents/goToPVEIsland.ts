@@ -29,6 +29,7 @@ import { ReactionCollectorGoToPVEIsland } from "../../../../Lib/src/packets/inte
 import { ReactionCollectorAcceptReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { TravelTime } from "../maps/TravelTime";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { getAffectionWithFlag } from "../alterations/AffectionFlags";
 
 type GoToPveIslandMissionId = "joinPVEIsland";
 
@@ -47,15 +48,19 @@ export const smallEventFuncs: SmallEventFuncs = {
 			&& await LogsReadRequests.getCountPVEIslandThisWeek(player.keycloakId, player.guildId) < PVEConstants.TRAVEL_COST.length;
 	},
 
-	async executeSmallEvent(response, player, context): Promise<void> {
+	async executeSmallEvent(player, {
+		response, context
+	}): Promise<void> {
 		const price = await player.getTravelCostThisWeek();
 		const anotherMemberOnBoat = await Maps.getGuildMembersOnBoat(player);
 		const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
 
+		// A frightened player does not dare to board: the collector only offers to refuse, so nothing is ever paid
 		const collector = new ReactionCollectorGoToPVEIsland(
 			price,
 			player.getCumulativeEnergy(playerActiveObjects),
-			player.getMaxCumulativeEnergy(playerActiveObjects)
+			player.getMaxCumulativeEnergy(playerActiveObjects),
+			getAffectionWithFlag(player, "fearful")?.id
 		);
 
 		const endCallback: EndCallback = async (collector: ReactionCollectorInstance, response: CrowniclesPacket[]): Promise<void> => {

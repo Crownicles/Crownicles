@@ -51,9 +51,13 @@ import { BlessingManager } from "../../core/blessings/BlessingManager";
 import { MissionsController } from "../../core/missions/MissionsController";
 import { resetExpeditionStreakMission } from "../../core/missions/ExpeditionStreakUtils";
 import { PlayerBadgesManager } from "../../core/database/game/models/PlayerBadges";
+import { notifyQuestStepCompleted } from "../../core/quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { refuseIfBlocked } from "../../core/alterations/AlterationRefusal";
 
 /**
  * Expedition log parameters
@@ -260,7 +264,26 @@ type ResolvedExpeditionPayload = {
 	expeditionData: ExpeditionData;
 	petInfo: ReturnType<PetEntity["getBasicInfo"]>;
 	badgeEarned: string | undefined;
+	isFirstSuccessfulExpedition: boolean;
 };
+
+/**
+ * Tell the player about the steps of the expedition talismans quest the expedition just completed
+ */
+async function notifyExpeditionQuestSteps(response: CrowniclesPacket[], player: Player, resolved: ResolvedExpeditionPayload): Promise<void> {
+	if (resolved.isFirstSuccessfulExpedition) {
+		await notifyQuestStepCompleted(response, player, {
+			questId: QUEST_IDS.EXPEDITION_TALISMANS,
+			stepId: "successfulExpedition"
+		});
+	}
+	if (resolved.outcome.rewards?.cloneTalismanFound) {
+		await notifyQuestStepCompleted(response, player, {
+			questId: QUEST_IDS.EXPEDITION_TALISMANS,
+			stepId: "cloneTalisman"
+		});
+	}
+}
 
 /**
  * In-lock body for `doResolveExpedition`. Re-validates that the
@@ -298,11 +321,13 @@ async function applyLockedResolveExpedition(
 	await applyOutcomeEffects(outcome, player, pet, response, context);
 
 	if (outcome.rewards) {
-		outcome.rewards.money = BlessingManager.getInstance().applyMoneyBlessing(outcome.rewards.money);
 		outcome.rewards.points = Math.round(outcome.rewards.points * BlessingManager.getInstance().getScoreMultiplier());
 	}
 
 	const expeditionSuccess = !outcome.totalFailure;
+
+	// The completion log is written without being awaited, so the previous successes are counted before it
+	const isFirstSuccessfulExpedition = expeditionSuccess && await LogsReadRequests.countSuccessfulExpeditions(player.keycloakId) === 0;
 	await finalizeExpedition(player, pet, activeExpedition, expeditionData, expeditionSuccess, outcome);
 
 	await updateExpeditionMissions(player, response, expeditionData, expeditionSuccess);
@@ -315,7 +340,8 @@ async function applyLockedResolveExpedition(
 		expeditionSuccess,
 		expeditionData,
 		petInfo: pet.getBasicInfo(),
-		badgeEarned
+		badgeEarned,
+		isFirstSuccessfulExpedition
 	};
 }
 
@@ -328,6 +354,7 @@ export default class PetExpeditionCommand {
 	 * - Error/status message for invalid states
 	 */
 	@commandRequires(CommandPetExpeditionPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -355,6 +382,11 @@ export default class PetExpeditionCommand {
 		const activeExpedition = await PetExpeditions.getActiveExpeditionForPlayer(player.id);
 		if (activeExpedition) {
 			response.push(handleActiveExpedition(petEntity, activeExpedition, context));
+			return;
+		}
+
+		// Looking at an expedition is always possible, sending the pet on one needs to act (not asleep nor jailed)
+		if (await refuseIfBlocked(player, { action: BLOCKABLE_ACTIONS.PET_HANDLING }, response)) {
 			return;
 		}
 
@@ -455,12 +487,14 @@ export default class PetExpeditionCommand {
 			expedition: resolved.expeditionData,
 			badgeEarned: resolved.badgeEarned
 		}));
+		await notifyExpeditionQuestSteps(response, player, resolved);
 	}
 
 	/**
 	 * Resolve a completed expedition
 	 */
 	@commandRequires(CommandPetExpeditionResolvePacketReq, {
+		action: BLOCKABLE_ACTIONS.PET_EXPEDITION_RETURN,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

@@ -1,4 +1,92 @@
 {
+  "alterations": {
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} Health lost: **{{amount, number}}**.",
+      "damageBreakdown": "{{base, number}} + {{extra, number}}",
+      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** increases the damage you take.",
+      "title": "{{pseudo}}, your condition affects your health",
+      "heal": "{emote:unitValues.health} HP gained: **{{affected, number}}** instead of **{{nominal, number}}**, {{reason}}.",
+      "reason": "because you are {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "because you have an {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "because you have {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
+    "remedySources": {
+      "recipeMerchants": "recipe sold by the plains farmer or Gaspard Jo",
+      "recipeProgression": "recipe learned at character level {{requiredLevel}} or after {{requiredMissions}} campaign missions",
+      "homeBed": "free at your lodging",
+      "homeOrInn": "free at your lodging or for a fee at the inn",
+      "frozenInn": "at the inn once your debt is repaid",
+      "anyInnMeal": "at an inn in town",
+      "cityInn": "at the inn in this town",
+      "anyInn": "at an inn in town or at home"
+    },
+    "sheet": {
+      "healthPotion": "{emote:itemNatures.1} **Health potion**: −{{minutes}} min per health point listed on the potion, even at full health.",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Natural end**: {{time}}",
+      "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Natural end**: when the next event ends",
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Natural end**: when the next destination is chosen",
+      "minimum": {
+        "eventEnd": "no earlier than {{time}}, once the next event has ended",
+        "destinationChoice": "no earlier than {{time}}, once the next destination has been chosen"
+      },
+      "fullCure": "condition fully cured",
+      "partialCure": "partial cure: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** remains",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Available {{time}}",
+      "remediesTitle": "**Remedies:**"
+    },
+    "names": {
+      "sleeping": "Asleep",
+      "drunk": "Drunk",
+      "freezing": "Freezing",
+      "feetHurt": "Sore feet",
+      "hurt": "Injured",
+      "sick": "Sick",
+      "jailed": "Imprisoned",
+      "injured": "Seriously injured",
+      "occupied": "Busy",
+      "starving": "Hungry",
+      "confounded": "Dazed",
+      "scared": "Scared",
+      "lost": "Lost",
+      "fished": "Fishing",
+      "working": "Working",
+      "burning": "Burned",
+      "tired": "Tired",
+      "slow": "Slow",
+      "famished": "Famished",
+      "hypothermia": "Hypothermia",
+      "terrified": "Terrified",
+      "deadDrunk": "Dead drunk",
+      "infectedWound": "Infected wound",
+      "feverish": "Feverish",
+      "weakened": "Weakened",
+      "astray": "Disoriented"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
+    "effects": {
+      "fragile": "You take more damage.",
+      "healingMultiplier": "Healing is less effective.",
+      "maxHealthRatio": "Healing cannot raise your health above **{{healthCap, number}}%** of its maximum.",
+      "spreadHealthLossRatio": "You gradually lose health. This effect cannot take you below **{{minHealth, number}}** {emote:unitValues.health}.",
+      "randomDestination": "Your next destination will be chosen at random for you.",
+      "masksChoices": "Some events hide the text of your choices. You can still use the buttons.",
+      "randomBigEventChoiceChance": "In a major event, a random action may replace the one you choose.",
+      "fearful": "You cannot start a ranked fight or board the boat to the island. Other players can still attack you.",
+      "disoriented": "You cannot join your guild's boat.",
+      "hungry": "You will eat the next ration meant for your pet.",
+      "sluggish": "Your speed counts as **0** in events.",
+      "impairedJudgement": "You cannot change class, create a guild, buy or sell a pet, or make purchases at the notary's office."
+    },
+    "remedies": {
+      "herbalTea": "$t(models:potions.98)",
+      "moonInfusion": "$t(models:potions.99)",
+      "hotSoup": "$t(models:potions.100)",
+      "healingBalm": "$t(models:potions.102)",
+      "bed": "Bed",
+      "meal": "Meal"
+    }
+  },
   "armors": {
     "0": "No shield or armor",
     "1": "Engi deflector shield",
@@ -1054,6 +1142,24 @@
     "webShotAttack": {
       "name_one": "Web shot",
       "name_other": "Web shots"
+    },
+    "woundStrike": {
+      "customMessage": "takes advantage of the state of his opponent and strikes with all his might.",
+      "name_one": "Wound strike",
+      "name_other": "Wound strikes"
+    },
+    "rivalSlash": {
+      "name_one": "Gash",
+      "name_other": "Gashes"
+    },
+    "lowBlow": {
+      "name_one": "Low blow",
+      "name_other": "Low blows"
+    },
+    "overconfidence": {
+      "customMessage": "thinks he has already won: he lowers his guard and strikes with less force. His opponent takes the opportunity to recover.",
+      "name_one": "Overconfidence",
+      "name_other": "Overconfidences"
     }
   },
   "leagues": {
@@ -1520,6 +1626,19 @@
       "prefix": "of the"
     }
   },
+  "petTags": {
+    "flying": "can fly",
+    "aquatic": "at home in water",
+    "nocturnal": "sees in the dark",
+    "fire": "masters fire",
+    "keenNose": "keen nose",
+    "mount": "can carry a rider",
+    "heavy": "very heavy",
+    "intimidating": "intimidating",
+    "climber": "climbs trees",
+    "grazer": "grazes",
+    "diver": "dives underwater"
+  },
   "biomes": {
     "forest": "Forest",
     "mountain": "Mountain",
@@ -1787,6 +1906,10 @@
     "leviathan": {
       "name": "Leviathan",
       "description": "The undisputed lord of the oceans, capable of summoning heavenly lightning and unleashing apocalyptic deluges. His sharp fangs tear everything in their path, and his sepulchral hunger is insatiable. Sometimes carried away by blind fury, he unleashes a maelstrom so violent that it leaves behind only a wake of debris and silence."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "A cold, quick duelist who took the title of arena champion from Brann. He watches his opponent for a long time, then strikes where they are already hurt."
     }
   },
   "objects": {
@@ -2194,7 +2317,11 @@
     "94": "ChocoChoc bar",
     "95": "Amazing Speed Mega Potion",
     "96": "Tisane Tisane",
-    "97": "Quick Infusion"
+    "97": "Quick Infusion",
+    "98": "Medicinal tea",
+    "99": "Clarity infusion",
+    "100": "Hot soup",
+    "102": "Healing balm"
   },
   "weapons": {
     "0": "Fist",
@@ -2323,7 +2450,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Anchoring Talisman**",
     "clone": "{emote:expedition.cloneTalisman} **Cloning Talisman**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Silent Heart**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Silent Heart**",
+    "veil": "{emote:expedition.veilTalisman} **Veil Talisman**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1st",
@@ -2337,9 +2465,9 @@
   },
   "players": {
     "koTitle": "{{pseudo}}, you've been knocked out!",
-    "koDesc": "{emote:effects.dead} Use the {command:respawn} command to start playing again.",
-    "koDmTitle": "Hello Fighter!",
-    "koDmDesc": "It seems that you've been knocked out... {emote:effects.dead}\nThanks to our advanced technologies, we were able to alter events to help you avoid an agonizing death! {emote:other.tada}\nUnfortunately, the operation is costly and your score has been impacted by this death...\n\nTo start playing again, use {command:respawn}.",
+    "koDesc": "{emote:effects.dead} Use {command:respawn} to set out now with **{{percent, number}}%** of your health.\nResting gradually restores your health. You'll be back at full health {{time}}.",
+    "koDmTitle": "Your journey has been interrupted",
+    "koDmDesc": "{emote:effects.dead} You've been knocked out. You can get back on the road now with **{{percent, number}}%** of your health by using {command:respawn}.\n\nIf you stay down, you'll gradually regain your strength. You'll be back at full health {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}, fainting",
     "leavePVEIslandDescStart": "{emote:effects.confounded} You feel your strength leave you, you're at your wits' end. You pass out on the floor...\n\n{emote:unitValues.lostMoney} Money lost: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Guild points lost: **{{guildPointsLost, number}}**",
@@ -2646,7 +2774,11 @@
       "material_explosive_3": "Ancestral Intonator",
       "material_wood_1": "Hardwood",
       "material_wood_2": "Enchanted Wood",
-      "material_wood_3": "World Tree Wood"
+      "material_wood_3": "World Tree Wood",
+      "remedy_herbal_tea": "$t(models:potions.98)",
+      "remedy_moon_infusion": "$t(models:potions.99)",
+      "remedy_hot_soup": "$t(models:potions.100)",
+      "remedy_healing_balm": "$t(models:potions.102)"
     }
   }
 }

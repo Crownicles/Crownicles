@@ -3,6 +3,7 @@ import { RandomUtils } from "../../../../../Lib/src/utils/RandomUtils";
 import { Fighter } from "../fighter/Fighter";
 import { FightActionStatus } from "../../../../../Lib/src/types/FightActionStatus";
 import {
+	defaultFailFightActionResult,
 	defaultFightActionResult,
 	FightActionBuff,
 	FightActionResult, FightActionTypeResistance,
@@ -20,6 +21,7 @@ import {
 } from "../../../data/FightAlteration";
 import { PetAssistanceResult } from "../../../../../Lib/src/types/PetAssistanceResult";
 import { PetAssistance } from "../../../data/PetAssistance";
+import { FIGHT_BACKGROUND_EFFECTS } from "../../../../../Lib/src/types/FightAffection";
 
 export type attackInfo = {
 	minDamage: number; averageDamage: number; maxDamage: number;
@@ -57,19 +59,23 @@ export abstract class FightActionController {
 	}
 
 	/**
-	 * A cursed fighter only receives a share of its healing; the reduced buff is the one recorded, so the history shows the energy actually gained
+	 * A cursed fighter, or one whose affection reduces the heals, only receives a share of its healing; the reduced buff is
+	 * the one recorded, so the history shows the energy actually gained
 	 * @param buff
 	 * @param target
 	 */
-	private static reduceHealingOfCursedTarget(buff: FightActionBuff, target: Fighter): FightActionBuff {
-		const isHealing = buff.stat === FightStatBuffed.ENERGY && buff.value > 0;
-		if (!isHealing || target.alteration?.id !== FightConstants.FIGHT_ACTIONS.ALTERATION.CURSED) {
+	private static reduceHealingOfTarget(buff: FightActionBuff, target: Fighter): FightActionBuff {
+		if (buff.stat !== FightStatBuffed.ENERGY || buff.value <= 0) {
 			return buff;
 		}
-		return {
-			...buff,
-			value: Math.round(buff.value * FightConstants.CURSED_HEALING_MULTIPLIER)
-		};
+		const curseMultiplier = target.alteration?.id === FightConstants.FIGHT_ACTIONS.ALTERATION.CURSED ? FightConstants.CURSED_HEALING_MULTIPLIER : 1;
+		const multiplier = curseMultiplier * target.getAffectionMultiplier(FIGHT_BACKGROUND_EFFECTS.HEALING);
+		return multiplier === 1
+			? buff
+			: {
+				...buff,
+				value: Math.round(buff.value * multiplier)
+			};
 	}
 
 	/**
@@ -85,7 +91,7 @@ export abstract class FightActionController {
 		target: Fighter,
 		origin: FightAction | FightAlteration | PetAssistance | null | undefined
 	): void {
-		const buff = FightActionController.reduceHealingOfCursedTarget(requestedBuff, target);
+		const buff = FightActionController.reduceHealingOfTarget(requestedBuff, target);
 		const originAction = (origin ?? null) as FightAction | null;
 		switch (buff.stat) {
 			case FightStatBuffed.ATTACK:
@@ -124,6 +130,9 @@ export abstract class FightActionController {
 			case FightStatBuffed.BREATH_REGEN:
 				target.applyBreathRegenModifier(buff.value, buff.duration ?? 1);
 				break;
+			case FightStatBuffed.SUMMON:
+				// The summoned allies are already counted in the damage: the buff is only recorded to be displayed
+				break;
 			default:
 				return;
 		}
@@ -138,7 +147,7 @@ export abstract class FightActionController {
 		if (!alterationData) {
 			return;
 		}
-		const alteration = target.newAlteration(alterationData);
+		const alteration = target.newAlteration(alterationData, !fightAlteration.selfTarget);
 		if (alteration.id !== fightAlteration.alteration) {
 			return;
 		}
@@ -214,24 +223,25 @@ export abstract class FightActionController {
 	 * @param fight - the fight controller
 	 */
 	static useSecondAttack(sender: Fighter, receiver: Fighter, chosenAttack: FightAction, turn: number, fight: FightController): FightActionResult {
+		const result = defaultFightActionResult();
 		if (chosenAttack.breath > sender.getBreath()) {
+			// Out of breath is an alteration, not an attack: the second attack simply fails
 			if (Math.random() < FightConstants.OUT_OF_BREATH_FAILURE_PROBABILITY) {
-				chosenAttack = FightActionDataController.instance.getById("outOfBreath")!;
+				result.usedAction = {
+					id: FightConstants.FIGHT_ACTIONS.ALTERATION.OUT_OF_BREATH,
+					result: defaultFailFightActionResult()
+				};
+				return result;
 			}
-			else {
-				sender.setBreath(0);
-			}
+			sender.setBreath(0);
 		}
 		else {
 			sender.addBreath(-chosenAttack.breath);
 		}
 
-		// We now this will not be an alteration result
-		const resultLaunched = chosenAttack.use(sender, receiver, turn, fight) as FightActionResult;
-		const result = defaultFightActionResult();
 		result.usedAction = {
 			id: chosenAttack.id,
-			result: resultLaunched
+			result: chosenAttack.use(sender, receiver, turn, fight)
 		};
 		return result;
 	}

@@ -9,7 +9,7 @@ import {
 import { Player } from "../database/game/models/Player";
 import { FightController } from "../fights/FightController";
 import { FightOvertimeBehavior } from "../fights/FightOvertimeBehavior";
-import { RealPlayerFighter } from "../fights/fighter/RealPlayerFighter";
+import { PlayerFighter } from "../fights/fighter/PlayerFighter";
 import { MonsterFighter } from "../fights/fighter/MonsterFighter";
 import {
 	Monster, MonsterDataController
@@ -28,7 +28,9 @@ import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants"
 import { PostFightPetLoveOutcomes } from "../../../../Lib/src/constants/PetConstants";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { BlockingUtils } from "../utils/BlockingUtils";
-import { BlessingManager } from "../blessings/BlessingManager";
+import {
+	creditMoneyUnderLock, MoneyReward
+} from "../blessings/MoneyReward";
 import { withLockedPlayerSafe } from "../utils/withLockedPlayerSafe";
 import {
 	EndCallback, ReactionCollectorInstance
@@ -45,6 +47,7 @@ import { InventorySlots } from "../database/game/models/InventorySlot";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { chooseDestination } from "./ReportDestinationService";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 import { RecipeDisplayInfo } from "../../../../Lib/src/types/CookingTypes";
 import {
 	applyMaterialLoot, generateBossLoot, updateCollectMaterialsMission
@@ -57,6 +60,10 @@ import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import {
 	getLowLevelPveMonsterLevel, getPveBossRole, isLowLevelPlayer
 } from "./PveMonsterLevel";
+import { LogsQuestRequests } from "../database/logs/requests/LogsQuestRequests";
+import { notifyQuestStepCompleted } from "../quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import PlayerCookingRecipe from "../database/game/models/PlayerCookingRecipe";
 
 /**
  * PVE fight rewards structure
@@ -80,6 +87,7 @@ type PveBossOpponent = {
 	id: string;
 	level: number;
 };
+type CreditedPveRewards = GuildRewardsResult & MoneyReward;
 
 /**
  * Handle pet love points change for the winner of a PVE fight
@@ -94,7 +102,7 @@ async function handleWinnerPetLovePoints(
 
 	const winner = fight.getWinnerFighter();
 	const petLoveResult = fight.getPostFightPetLoveChange(winner, PostFightPetLoveOutcomes.WIN);
-	if (!petLoveResult || !(winner instanceof RealPlayerFighter)) {
+	if (!petLoveResult || !(winner instanceof PlayerFighter)) {
 		return;
 	}
 
@@ -180,10 +188,10 @@ async function handlePveFightRewards(
 	player: Player,
 	rewards: PveFightRewards,
 	endFightResponse: CrowniclesPacket[]
-): Promise<GuildRewardsResult> {
+): Promise<CreditedPveRewards> {
 	await handleWinnerPetLovePoints(fight, endFightResponse);
 
-	await player.addMoney({
+	const moneyReward = await creditMoneyUnderLock(player, {
 		amount: rewards.money,
 		reason: NumberChangeReason.PVE_FIGHT,
 		response: endFightResponse
@@ -194,7 +202,10 @@ async function handlePveFightRewards(
 		response: endFightResponse
 	});
 
-	return await applyGuildRewards(player, rewards, endFightResponse);
+	return {
+		...moneyReward,
+		...await applyGuildRewards(player, rewards, endFightResponse)
+	};
 }
 
 /**
@@ -203,7 +214,7 @@ async function handlePveFightRewards(
 function sendMonsterRewardPacket(
 	endFightResponse: CrowniclesPacket[],
 	rewards: PveFightRewards,
-	guildResult: GuildRewardsResult,
+	credited: CreditedPveRewards,
 	fight: FightController,
 	extras: {
 		materialLoot?: MaterialQuantity[];
@@ -212,10 +223,8 @@ function sendMonsterRewardPacket(
 	}
 ): void {
 	endFightResponse.push(makePacket(CommandReportMonsterRewardRes, {
-		money: BlessingManager.getInstance().applyMoneyBlessing(rewards.money),
+		...credited,
 		experience: rewards.xp,
-		guildXp: guildResult.guildXp,
-		guildPoints: guildResult.guildPoints,
 		petReaction: fight.petReactionData
 			? {
 				reactionType: fight.petReactionData.reactionType,
@@ -312,7 +321,10 @@ async function applyPveBossWinRewards(ctx: ApplyPveBossWinRewardsCtx): Promise<v
 	}
 
 	const isFinalBoss = Maps.isAtFinalPveBoss(player);
-	sendMonsterRewardPacket(endFightResponse, rewards, result, fight, await bossRewardExtras(ctx, materialLoot, isFinalBoss));
+	const recipesKnownBefore = isFinalBoss ? await PlayerCookingRecipe.getDiscoveredRecipeIds(player) : [];
+	const extras = await bossRewardExtras(ctx, materialLoot, isFinalBoss);
+	sendMonsterRewardPacket(endFightResponse, rewards, result, fight, extras);
+	endFightResponse.push(...await buildRecipesQuestPackets(player, recipesKnownBefore, extras.discoveredRecipe ? [extras.discoveredRecipe] : []));
 	await MissionsController.update(player, endFightResponse, {
 		missionId: PVE_BOSS_MISSION_IDS.WIN_BOSS satisfies PveBossMissionId
 	});
@@ -381,7 +393,8 @@ async function continueAfterPveBoss(
 	await player.setLastReportWithEffect(
 		0,
 		Effect.NO_EFFECT,
-		NumberChangeReason.BIG_EVENT
+		NumberChangeReason.BIG_EVENT,
+		response
 	);
 	await chooseDestination(context, player, null, response);
 }
@@ -464,7 +477,7 @@ export async function doPVEBoss(
 			const initialFightPointsLost = fight.fightInitiator.getMaxEnergy() - fight.fightInitiator.getEnergy();
 			player.fightPointsLost = initialFightPointsLost;
 
-			const isWinOrDraw = fight.isADraw() || fight.getWinnerFighter() instanceof RealPlayerFighter;
+			const isWinOrDraw = fight.isADraw() || fight.getWinnerFighter() instanceof PlayerFighter;
 
 			if (isWinOrDraw) {
 				await applyPveBossWinRewards({
@@ -480,8 +493,16 @@ export async function doPVEBoss(
 
 			await persistPveBossPostFightUnderLock(player, initialFightPointsLost, isWinOrDraw, playerActiveObjects);
 
+			// Read before logging the fight, which is not awaited
+			const firstIslandFight = await LogsQuestRequests.countPveFights(player.keycloakId) === 0;
 			crowniclesInstance?.logsDatabase.logPveFight(fight, playerLevel)
 				.then();
+			if (firstIslandFight) {
+				await notifyQuestStepCompleted(endFightResponse, player, {
+					questId: QUEST_IDS.SEALED_LETTER,
+					stepId: "fightIslandMonster"
+				});
+			}
 		}
 
 		await continueAfterPveBoss(player, endFightResponse, context, playerActiveObjects);
@@ -515,7 +536,7 @@ export async function doPVEBoss(
 			return;
 		}
 
-		const playerFighter = new RealPlayerFighter(player, ClassDataController.instance.getById(player.class)!);
+		const playerFighter = new PlayerFighter(player, ClassDataController.instance.getById(player.class)!);
 		await playerFighter.loadStats(true);
 		playerFighter.setBaseEnergy(playerFighter.getMaxEnergy() - player.fightPointsLost);
 
@@ -550,7 +571,7 @@ export async function doPVEBoss(
 }
 
 /**
- * Draw the level of a boss (or a king guard) of a player from LOW_LEVEL_PLAYER_THRESHOLD around its record against it
+ * Draw the level of a boss of a player from LOW_LEVEL_PLAYER_THRESHOLD around its record against it
  * @param baseLevel
  * @param seed
  * @param isFinalBoss

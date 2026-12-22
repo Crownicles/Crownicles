@@ -73,9 +73,12 @@ export abstract class HomeConstants {
 	public static readonly APARTMENT_BED_LEVEL_CAP = 4;
 
 	/**
-	 * Cooldown (in milliseconds) between two uses of any bed (home, apartment, inn).
-	 * The bed no longer applies a sleeping effect — it just heals — so we limit it
-	 * to one use per real day.
+	 * Hours between two uses of any bed
 	 */
-	public static readonly BED_COOLDOWN_MS = TimeConstants.MS_TIME.DAY;
+	public static readonly BED_COOLDOWN_HOURS = 8;
+
+	/**
+	 * Cooldown (in milliseconds) between two uses of any bed (home, apartment, inn, a bed offered by an event).
+	 */
+	public static readonly BED_COOLDOWN_MS = HomeConstants.BED_COOLDOWN_HOURS * TimeConstants.MS_TIME.HOUR;
 }

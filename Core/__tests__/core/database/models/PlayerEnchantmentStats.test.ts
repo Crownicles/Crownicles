@@ -4,6 +4,9 @@ import {
 import Player from '../../../../src/core/database/game/models/Player';
 import { ClassDataController } from '../../../../src/data/Class';
 import { PlayerActiveObjects } from '../../../../src/core/database/game/models/PlayerActiveObjects';
+import { ObjectItem } from '../../../../src/data/ObjectItem';
+import { ItemNature } from '../../../../../Lib/src/constants/ItemConstants';
+import { Effect } from '../../../../../Lib/src/types/Effect';
 
 /**
  * Build a bare Player instance without going through Sequelize's constructor/DB,
@@ -16,9 +19,17 @@ function buildPlayer(level: number, classId: number): Player {
 	return player;
 }
 
+function buildObjectItem(nature: ItemNature, power: number): ObjectItem {
+	return Object.assign(new ObjectItem(), {
+		nature,
+		power
+	});
+}
+
 function buildActiveObjects(params: {
 	weaponEnchantmentId?: string | null;
 	armorEnchantmentId?: string | null;
+	potionStat?: number;
 }): PlayerActiveObjects {
 	const zeroStatsItem = {
 		getAttack: () => 0,
@@ -37,8 +48,14 @@ function buildActiveObjects(params: {
 			itemLevel: 0,
 			itemEnchantmentId: params.armorEnchantmentId ?? null
 		},
-		potion: { item: zeroStatsItem as PlayerActiveObjects['potion']['item'] },
-		object: { item: zeroStatsItem as PlayerActiveObjects['object']['item'] }
+		potion: {
+			item: {
+				getAttack: () => params.potionStat ?? 0,
+				getDefense: () => params.potionStat ?? 0,
+				getSpeed: () => params.potionStat ?? 0
+			} as PlayerActiveObjects['potion']['item']
+		},
+		object: { item: buildObjectItem(ItemNature.NONE, 0) }
 	};
 }
 
@@ -101,6 +118,30 @@ describe('Player enchantment stat calculations', () => {
 		});
 	});
 
+	describe('getEventSpeed', () => {
+		const withAffection = (affectionId: string, endsInMs: number): Player => Object.assign(buildPlayer(LEVEL, CLASS_ID), {
+			affectionId,
+			affectionEndDate: new Date(Date.now() + endsInMs),
+			affectionLastsUntilTrigger: false,
+			affectionInheritedFrom: null
+		});
+
+		it('reads no speed at all while the player is slow, whatever the equipment', () => {
+			const activeObjects = buildActiveObjects({ armorEnchantmentId: 'speed3' });
+
+			expect(withAffection(Effect.SLOW.id, 60_000).getEventSpeed(activeObjects)).toBe(0);
+		});
+
+		it('reads the whole speed once the slowness is over, or under another affection', () => {
+			const activeObjects = buildActiveObjects({ armorEnchantmentId: 'speed3' });
+			const fullSpeed = buildPlayer(LEVEL, CLASS_ID).getCumulativeSpeed(activeObjects);
+			expect(fullSpeed).toBeGreaterThan(0);
+
+			expect(withAffection(Effect.SLOW.id, -60_000).getEventSpeed(activeObjects)).toBe(fullSpeed);
+			expect(withAffection(Effect.TIRED.id, 60_000).getEventSpeed(activeObjects)).toBe(fullSpeed);
+		});
+	});
+
 	describe('getMaxCumulativeEnergy', () => {
 		it('applies the balanced maxEnergy3 armor enchantment multiplier', () => {
 			const player = buildPlayer(LEVEL, CLASS_ID);
@@ -140,6 +181,21 @@ describe('Player enchantment stat calculations', () => {
 			expect(player.getMaxBreath(activeObjects)).toBe(playerClass.maxBreath + 3);
 			expect(player.getMaxBreath(buildActiveObjects({}))).toBe(playerClass.maxBreath);
 		});
+	});
+});
+
+describe('Player stat calculations with the active potion', () => {
+	it('counts the stats of the active potion unless it is left out', () => {
+		const player = buildPlayer(LEVEL, CLASS_ID);
+		const baseStats = player.getMaxStatsValue();
+		const activeObjects = buildActiveObjects({ potionStat: 7 });
+
+		expect(player.getCumulativeAttack(activeObjects)).toBe(baseStats.attack + 7);
+		expect(player.getCumulativeDefense(activeObjects)).toBe(baseStats.defense + 7);
+		expect(player.getCumulativeSpeed(activeObjects)).toBe(baseStats.speed + 7);
+		expect(player.getCumulativeAttack(activeObjects, false)).toBe(baseStats.attack);
+		expect(player.getCumulativeDefense(activeObjects, false)).toBe(baseStats.defense);
+		expect(player.getCumulativeSpeed(activeObjects, false)).toBe(baseStats.speed);
 	});
 });
 

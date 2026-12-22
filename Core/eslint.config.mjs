@@ -44,8 +44,10 @@ export default defineConfig([
 					"addWeeklyScore",
 					"changeClass",
 					"eatMeal",
+					"forgetDefensePersonalityNotIn",
 					"setEnergyLost",
 					"setHealthNoCheck",
+					"setAffectionInheritance",
 					"setPet",
 					"setWeeklyScore"
 				],
@@ -55,6 +57,7 @@ export default defineConfig([
 				playerReloaders: [
 					"addExperience",
 					"addHealth",
+					"addKarma",
 					"addLevelUpPacket",
 					"addMoney",
 					"addRage",
@@ -72,6 +75,8 @@ export default defineConfig([
 					"mutateWithMissions",
 					"processLevelUps",
 					"setGloryPoints",
+					"setKarma",
+					"markBedUsed",
 					"setRage",
 					"spendMoney",
 					"useTokens"
@@ -101,6 +106,7 @@ export default defineConfig([
 			"src/core/report/ReportBigEventService.ts",
 			"src/core/expeditions/ExpeditionFoodService.ts",
 			"src/commands/player/FightCommand.ts",
+			"src/commands/player/KingGuardFightCommand.ts",
 			"src/commands/player/DailyBonusCommand.ts",
 			"src/core/missions/Campaign.ts",
 			"src/commands/player/UnlockCommand.ts",

@@ -10,14 +10,12 @@ import {
 	chooseDestinationCollector,
 	createBigEventCollector
 } from "../../commands/player/ReportCommand";
-import { createBuyHealCollector } from "../../commands/player/report/buyHeal/BuyHealHandlers";
 import { handleStartPveFight } from "../../commands/player/report/pveFight/PveFightHandlers";
 import { createUseTokensCollector } from "../../commands/player/report/useTokens/UseTokensHandlers";
 import { createTokenMerchantCollector } from "../../commands/player/report/tokenMerchant/TokenMerchantHandlers";
 import { ReactionCollectorChooseDestinationData } from "../../../../Lib/src/packets/interaction/ReactionCollectorChooseDestination";
 import { ReactionCollectorUseTokensData } from "../../../../Lib/src/packets/interaction/ReactionCollectorUseTokens";
 import { ReactionCollectorTokenMerchantData } from "../../../../Lib/src/packets/interaction/ReactionCollectorTokenMerchant";
-import { ReactionCollectorBuyHealData } from "../../../../Lib/src/packets/interaction/ReactionCollectorBuyHeal";
 import { ReactionCollectorGoToPVEIslandData } from "../../../../Lib/src/packets/interaction/ReactionCollectorGoToPVEIsland";
 import { goToPVEIslandCollector } from "../../smallEvents/goToPVEIsland";
 import { ReactionCollectorLotteryData } from "../../../../Lib/src/packets/interaction/ReactionCollectorLottery";
@@ -62,6 +60,8 @@ import { ReactionCollectorGobletsGameData } from "../../../../Lib/src/packets/in
 import { gobletsGameCollector } from "../../smallEvents/gobletsGame";
 import { createUnlockCollector } from "../../commands/player/UnlockCommand";
 import { ReactionCollectorUnlockData } from "../../../../Lib/src/packets/interaction/ReactionCollectorUnlock";
+import { ReactionCollectorRespawnData } from "../../../../Lib/src/packets/interaction/ReactionCollectorRespawn";
+import { createRespawnCollector } from "../../commands/player/RespawnCommand";
 import { smallShopCollector } from "../../smallEvents/shop";
 import { epicItemShopCollector } from "../../smallEvents/epicItemShop";
 import { ReactionCollectorPetFoodSmallEventData } from "../../../../Lib/src/packets/interaction/ReactionCollectorPetFoodSmallEvent";
@@ -134,6 +134,8 @@ import { ReactionCollectorGardenerData } from "../../../../Lib/src/packets/inter
 import { gardenerCollector } from "../../smallEvents/gardener";
 import { ReactionCollectorRecipeShopSmallEventData } from "../../../../Lib/src/packets/interaction/ReactionCollectorRecipeShopSmallEvent";
 import { recipeShopCollector } from "../../smallEvents/recipeShop";
+import { ReactionCollectorArenaVeteranDuelData } from "../../../../Lib/src/packets/interaction/ReactionCollectorArenaVeteranDuel";
+import { arenaVeteranDuelCollector } from "../../smallEvents/arenaVeteran";
 
 // Needed because we need to accept any parameter
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -186,6 +188,7 @@ export default class ReactionCollectorHandler {
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorGuildInviteData.name, createGuildInviteCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorGobletsGameData.name, gobletsGameCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorUnlockData.name, createUnlockCollector);
+		ReactionCollectorHandler.collectorMap.set(ReactionCollectorRespawnData.name, createRespawnCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorShopSmallEventData.name, smallShopCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorPetFoodSmallEventData.name, petFoodCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorBadPetSmallEventData.name, badPetCollector);
@@ -210,11 +213,11 @@ export default class ReactionCollectorHandler {
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorPetExpeditionFinishedData.name, createPetExpeditionFinishedCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorUseTokensData.name, createUseTokensCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorTokenMerchantData.name, createTokenMerchantCollector);
-		ReactionCollectorHandler.collectorMap.set(ReactionCollectorBuyHealData.name, createBuyHealCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorAltarData.name, altarCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorEquipData.name, equipCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorGardenerData.name, gardenerCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorRecipeShopSmallEventData.name, recipeShopCollector);
+		ReactionCollectorHandler.collectorMap.set(ReactionCollectorArenaVeteranDuelData.name, arenaVeteranDuelCollector);
 	}
 
 	@packetHandler(ReactionCollectorCreationPacket)

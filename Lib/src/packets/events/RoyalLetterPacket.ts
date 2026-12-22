@@ -1,13 +1,14 @@
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
+import { ContestPlacement } from "../../types/ContestPlacement";
 
-/** A letter of the king, delivered with the first report of each day of the newcomer's first week. Its gifts are already credited. */
+/** A letter of the king, delivered by a report during the newcomer's first week. Its gifts are already credited. */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class RoyalLetterPacket extends CrowniclesPacket {
 	keycloakId!: string;
 
-	/** From 1 to the number of letters of the contest week. */
+	/** From 1 to the number of letters of the first week. */
 	letter!: number;
 
 	letters!: number;
@@ -18,8 +19,6 @@ export class RoyalLetterPacket extends CrowniclesPacket {
 
 	gems!: number;
 
-	/** The player's place in the contest, when they are ranked. */
-	rank?: number;
-
-	rankedPlayers?: number;
+	/** The player's place in the ranking of the Contest, when they are ranked. */
+	ranking?: ContestPlacement;
 }

@@ -12,6 +12,10 @@ import { SmallEventBigBadPacket } from "../../../../Lib/src/packets/smallEvents/
 import { Maps } from "../maps/Maps";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import { SmallEventBigBadKind } from "../../../../Lib/src/types/SmallEventBigBadKind";
+import { applySmallEventDamageUnderLock } from "./eventDamage";
+import {
+	snapshotAffection, tellFallenAffection
+} from "../alterations/AffectionSheet";
 
 type BigBadProperties = {
 	alterationStories: {
@@ -24,27 +28,32 @@ type BigBadProperties = {
 
 export const smallEventFuncs: SmallEventFuncs = {
 	canBeExecuted: Maps.isOnContinent,
-	executeSmallEvent: async (response, player): Promise<void> => {
-		const outRand: SmallEventBigBadKind = RandomUtils.crowniclesRandom.integer(0, 2);
-		let lifeLoss = 0, seFallen = "", moneyLoss = 0, effect;
+	executeSmallEvent: async (player, { response }): Promise<void> => {
+		const packet = makePacket(SmallEventBigBadPacket, {
+			kind: RandomUtils.crowniclesRandom.integer(0, 2),
+			lifeLost: 0,
+			receivedStory: "",
+			moneyLost: 0
+		});
 		const bigBadProperties = SmallEventDataController.instance.getById("bigBad")!.getProperties<BigBadProperties>();
-		switch (outRand) {
+		switch (packet.kind) {
 			case SmallEventBigBadKind.LIFE_LOSS:
-				lifeLoss = RandomUtils.rangedInt(SmallEventConstants.BIG_BAD.HEALTH);
-				await player.addHealth({
-					amount: -lifeLoss,
-					response,
-					reason: NumberChangeReason.SMALL_EVENT
-				});
+				packet.lifeLost = await applySmallEventDamageUnderLock(player, response, packet, RandomUtils.rangedInt(SmallEventConstants.BIG_BAD.HEALTH));
 				break;
 			case SmallEventBigBadKind.ALTERATION: {
-				seFallen = RandomUtils.crowniclesRandom.pick(Object.keys(bigBadProperties.alterationStories));
-				effect = bigBadProperties.alterationStories[seFallen].alte;
-				const resolvedEffect = Effect.getById(effect);
+				packet.receivedStory = RandomUtils.crowniclesRandom.pick(Object.keys(bigBadProperties.alterationStories));
+				const {
+					alte, tags
+				} = bigBadProperties.alterationStories[packet.receivedStory];
+				packet.effectId = alte;
+				const resolvedEffect = Effect.getById(alte);
 				if (resolvedEffect) {
-					await TravelTime.applyEffect(player, resolvedEffect, 0, new Date(), NumberChangeReason.SMALL_EVENT);
+					const previous = snapshotAffection(player);
+					await TravelTime.applyEffect(player, resolvedEffect, 0, {
+						reason: NumberChangeReason.SMALL_EVENT, response
+					});
+					await tellFallenAffection(player, resolvedEffect, response, previous);
 				}
-				const tags = bigBadProperties.alterationStories[seFallen].tags;
 				if (tags) {
 					for (const tag of tags) {
 						await MissionsController.update(player, response, {
@@ -56,21 +65,15 @@ export const smallEventFuncs: SmallEventFuncs = {
 				break;
 			}
 			default:
-				moneyLoss = RandomUtils.rangedInt(SmallEventConstants.BIG_BAD.MONEY);
+				packet.moneyLost = RandomUtils.rangedInt(SmallEventConstants.BIG_BAD.MONEY);
 				await player.addMoney({
-					amount: -moneyLoss,
+					amount: -packet.moneyLost,
 					response,
 					reason: NumberChangeReason.SMALL_EVENT
 				});
 				break;
 		}
-		response.push(makePacket(SmallEventBigBadPacket, {
-			kind: outRand,
-			lifeLost: lifeLoss,
-			receivedStory: seFallen,
-			moneyLost: moneyLoss,
-			effectId: effect
-		}));
+		response.push(packet);
 		await player.save();
 	}
 };

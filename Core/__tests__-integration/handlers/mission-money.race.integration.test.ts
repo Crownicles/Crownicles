@@ -1,5 +1,5 @@
 import {
-	afterAll, beforeAll, beforeEach, describe, expect, it
+	afterAll, beforeAll, beforeEach, describe, expect, it, vi
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import { ForeignKeyConstraintError } from "sequelize";
@@ -13,6 +13,8 @@ import type { ReactionCollectorCreationPacket } from "../../../Lib/src/packets/i
 import { ShopCurrency } from "../../../Lib/src/constants/ShopConstants";
 
 type MissionShopItemsModule = typeof import("../../src/core/utils/MissionShopItems");
+type BlessingsModule = typeof import("../../src/core/blessings/BlessingManager");
+type ShopPacketsModule = typeof import("../../../Lib/src/packets/commands/CommandMissionShopPacket");
 
 const N_CONCURRENT = 30;
 
@@ -58,6 +60,23 @@ describe("MissionShopItems.getMoneyShopItem race", () => {
 			await env.crownicles.gameDatabase.sequelize.query("SET FOREIGN_KEY_CHECKS = 1");
 		}
 		await pinInertDailyMission(env);
+	});
+
+	it("reports only the extra coins actually credited even if the blessing ends during payment", async ({ onTestFinished }) => {
+		const { BlessingManager } = loadProductionModule<BlessingsModule>("core/blessings/BlessingManager");
+		const { CommandMissionShopMoney } = loadProductionModule<ShopPacketsModule>("../../Lib/src/packets/commands/CommandMissionShopPacket");
+		const player = await Player.create({ keycloakId: "blessed-money-player", money: 0 });
+		await PlayerMissionsInfo.create({ playerId: player.id });
+		const multiplier = vi.spyOn(BlessingManager.getInstance(), "getMoneyMultiplier").mockReturnValueOnce(1.1).mockReturnValue(1);
+		onTestFinished(() => multiplier.mockRestore());
+		const response: CrowniclesPacket[] = [];
+		const base = missionShopItems.calculateGemsToMoneyRatio();
+		await missionShopItems.getMoneyShopItem().buyCallback(response, player.id);
+		const credited = Math.round(base * 1.1);
+		expect((await Player.findByPk(player.id))?.money).toBe(credited);
+		expect(response.filter(packet => packet instanceof CommandMissionShopMoney)).toMatchObject([{
+			amount: credited, moneyBlessingBonus: credited - base
+		}]);
 	});
 
 	it(`credits exactly N * amount when ${N_CONCURRENT} callers race`, async () => {

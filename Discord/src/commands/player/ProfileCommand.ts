@@ -9,10 +9,9 @@ import {
 	CommandProfilePacketReq,
 	CommandProfilePacketRes
 } from "../../../../Lib/src/packets/commands/CommandProfilePacket";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import {
-	ColorResolvable, EmbedField, Message, MessageReaction, ReactionCollector
+	ColorResolvable, EmbedField, Message, MessageReaction, ReactionCollector, SlashCommandBuilder
 } from "discord.js";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -21,15 +20,14 @@ import { Language } from "../../../../Lib/src/Language";
 import { KeycloakUser } from "../../../../Lib/src/keycloak/KeycloakUser";
 import { PacketUtils } from "../../utils/PacketUtils";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
-import {
-	asMilliseconds, millisecondsToMinutes
-} from "../../../../Lib/src/utils/TimeUtils";
+import { printTimeBeforeDate } from "../../../../Lib/src/utils/TimeUtils";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { resolveKeycloakDiscordUser } from "../../utils/KeycloakPlayerUtils";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { ColorConstants } from "../../../../Lib/src/constants/ColorConstants";
 import { KingChallengeConstants } from "../../../../Lib/src/constants/KingChallengeConstants";
+import { formatActionAffection } from "../../utils/AlterationDisplayUtils";
 
 /**
  * Display the profile of a player
@@ -107,6 +105,20 @@ function addField(fields: EmbedField[], fieldKey: string, shouldBeFielded: boole
 	}
 }
 
+function addProfileAffection(fields: EmbedField[], playerData: CommandProfilePacketRes["playerData"], lng: Language): void {
+	const { affection } = playerData;
+	if (!affection) {
+		return;
+	}
+	const now = Date.now();
+	addField(fields, "affection", true, {
+		lng,
+		affection: formatActionAffection({
+			...affection, endTime: now + affection.timeLeft
+		}, lng, now)
+	});
+}
+
 /**
  * Add information field (health, money, experience, tokens)
  */
@@ -121,6 +133,10 @@ function addInformationField(fields: EmbedField[], packet: CommandProfilePacketR
 		experienceNeededToLevelUp: packet.playerData.experience.max,
 		tokens: packet.playerData.tokens?.value ?? 0,
 		tokensMax: packet.playerData.tokens?.max ?? TokensConstants.MAX
+	});
+	addField(fields, "debt", packet.playerData.debt !== undefined, {
+		lng,
+		debt: packet.playerData.debt ?? 0
 	});
 }
 
@@ -188,8 +204,10 @@ function addRankAndEffectFields(fields: EmbedField[], packet: CommandProfilePack
 	addField(fields, effectFieldKey, Boolean(packet.playerData.effect.hasTimeDisplay), {
 		lng,
 		effectId: packet.playerData.effect.effect,
-		timeLeft: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(packet.playerData.effect.timeLeft)), lng)
+		timeLeft: printTimeBeforeDate(Date.now() + packet.playerData.effect.timeLeft)
 	});
+
+	addProfileAffection(fields, packet.playerData, lng);
 }
 
 /**
@@ -303,15 +321,11 @@ export async function handleCommandProfilePacketRes(packet: CommandProfilePacket
 		.setColor(<ColorResolvable>(packet.playerData.color ?? ColorConstants.PROFILE_DEFAULT))
 		.addFields(generateFields(packet, lng))
 		.formatAuthorOrTitle(title, targetUser);
-	const reply = await interaction.reply({
-		embeds: [embed],
-		withResponse: true
-	});
-	if (!reply?.resource?.message) {
+	const message = await interaction.replyWithMessage({ embeds: [embed] });
+	if (!message) {
 		// An error occurred and no message was fetched
 		return;
 	}
-	const message = reply.resource.message;
 	const collector = message.createReactionCollector({
 		filter: (reaction: MessageReaction) => reaction.me && !reaction.users.cache.last()!.bot,
 		time: Constants.MESSAGES.COLLECTOR_TIME,

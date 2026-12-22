@@ -1,4 +1,19 @@
 {
+  "quests": {
+    "title_obtained": "{{pseudo}}, you get a new quest!",
+    "title_progressed": "{{pseudo}}, your quest is moving forward!",
+    "title_completed": "{{pseudo}}, you have completed a quest!",
+    "description": "> {{description}}",
+    "stepDone": "{emote:quests.stepDone} Step completed",
+    "nextStep": "{emote:quests.stepCurrent} Next step",
+    "nextStepValue": "**Step {{stepNumber}}**: {{label}}\n{{hint}}",
+    "categoriesCompleted_one": "{emote:quests.stepDone} Source completed",
+    "categoriesCompleted_other": "{emote:quests.stepDone} Sources completed",
+    "completed": "{emote:quests.completed} Quest completed",
+    "completedValue": "All the steps in this quest have been completed: it has been added to your completed quests.",
+    "journal": "{emote:quests.icon} Quest Log",
+    "journalValue": "Track the progress of all your quests in the {emote:quests.icon} **Quests** tab of the {command:missions} command."
+  },
   "kingChallenge": {
     "title_one": "{{pseudo}}, you have cleared the level {{tier}}/{{tierCount}} of the King's Challenge!",
     "title_other": "{{pseudo}}, you've completed {{count}} levels of the King's Challenge, all the way up to level {{tier}}/{{tierCount}}!",
@@ -29,7 +44,8 @@
         "gems": "Gems earned: {{count, number}} {emote:unitValues.gem}",
         "points": "Points earned: {{count, number}} {emote:unitValues.score}",
         "money": "Money earned: {{count, number}} {emote:unitValues.money}",
-        "xp": "Experience gained: {{count, number}} {emote:unitValues.xp}"
+        "xp": "Experience gained: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Tokens gained: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "No reward.",
       "nextCampaignMission": "{emote:missions.campaign} Next campaign mission",
@@ -49,7 +65,8 @@
     "description": "You have been bailed out of prison by **{{freedByPlayer}}**!"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} You have been attacked by **{{attackerPseudo}}**! Find out the result of this fight using the command `/historyfight`."
+    "description": "{emote:fightCommand.crossedSwords} You have been attacked by **{{attackerPseudo}}**! Find out the result of this fight using the command `/historyfight`.",
+    "veilHint": "\nWith a Veil Talisman, this affliction would have changed nothing about your defense."
   },
   "gdprExport": {
     "title": "GDPR export completed",

@@ -1,11 +1,13 @@
 import { PlayerMissionsInfo } from "../database/game/models/PlayerMissionsInfo";
+import Player from "../database/game/models/Player";
+import { QuestConstants } from "../../../../Lib/src/constants/QuestConstants";
 import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { CampaignData } from "../../data/Campaign";
 import {
 	OnboardingConstants, OnboardingMissionId
 } from "../../../../Lib/src/constants/OnboardingConstants";
 
-/** The contest mission the player is on, or null once the contest is over. */
+/** The onboarding mission the player is on, or null once the first campaign missions are done. */
 export function currentOnboardingMission(missionInfo: PlayerMissionsInfo): OnboardingMissionId | null {
 	const progression = missionInfo.campaignProgression;
 	if (progression < 1 || progression > OnboardingConstants.CAMPAIGN_LENGTH) {
@@ -19,7 +21,7 @@ const STILL_NEEDED: Partial<Record<OnboardingMissionId, (objects: PlayerActiveOb
 	drinkPotion: objects => objects.potion.item.id === 0
 };
 
-/** The small event that teaches the current contest mission, if the player still needs it. */
+/** The small event that teaches the current onboarding mission, if the player still needs it. */
 export function teachingSmallEvent(missionInfo: PlayerMissionsInfo, objects: PlayerActiveObjects): string | null {
 	const mission = currentOnboardingMission(missionInfo);
 	if (!mission) {
@@ -32,6 +34,19 @@ export function teachingSmallEvent(missionInfo: PlayerMissionsInfo, objects: Pla
 	return key;
 }
 
-export function hiddenSmallEvents(missionInfo: PlayerMissionsInfo): readonly string[] {
-	return currentOnboardingMission(missionInfo) ? OnboardingConstants.HIDDEN_SMALL_EVENTS : [];
+/**
+ * Small events kept off the road of the player: the later mechanics during the onboarding, and Sir Rowan while the newcomer
+ * carries the sealed letter to him in Boug-Coton, so that the quest opens there and is not announced twice
+ */
+export function hiddenSmallEvents(player: Player, missionInfo: PlayerMissionsInfo): readonly string[] {
+	const hidden = currentOnboardingMission(missionInfo) ? OnboardingConstants.HIDDEN_SMALL_EVENTS : [];
+	const {
+		ROWAN_EVENT_ID, ROWAN_SMALL_EVENT
+	} = QuestConstants.SEALED_LETTER;
+	return player.nextEvent === ROWAN_EVENT_ID ? [...hidden, ROWAN_SMALL_EVENT] : hidden;
+}
+
+/** Whether the player is still on one of the first campaign missions, which teach the game. */
+export function isOnboarding(missionInfo: PlayerMissionsInfo): boolean {
+	return currentOnboardingMission(missionInfo) !== null;
 }

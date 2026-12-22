@@ -10,9 +10,11 @@ import {
 	CommandGetCurrentReactionCollectorsPacketRes
 } from "../../../../Lib/src/packets/commands/CommandGetCurrentReactionCollectorsPacket";
 import { ReactionCollectorController } from "../../core/utils/ReactionsCollector";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class GetCurrentReactionCollectorsCommand {
 	@commandRequires(CommandGetCurrentReactionCollectorsPacket, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})

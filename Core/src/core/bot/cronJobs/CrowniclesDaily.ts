@@ -22,6 +22,7 @@ import { CrowniclesCoreMetrics } from "../CrowniclesCoreMetrics";
 import {
 	msDiff, nowMs
 } from "../../../../../Lib/src/types/TimeTypes";
+import { getModelSequelize } from "../../../../../Lib/src/database/ModelUtils";
 
 type DailyTask = {
 	name: string;
@@ -128,7 +129,7 @@ export class CrowniclesDaily {
 	 * The daily grant above is a bulk SQL update, so it bypasses `Player.addTokens` and never
 	 * notifies the mission system: a player pushed to the cap by that grant would otherwise
 	 * stay stuck at 0/1. The reward itself is handed out by the regular completion check, on
-	 * the player's next mission update.
+	 * the player's next mission update, the campaign included (`Campaign.isCurrentMissionCompleted`).
 	 */
 	static async maxTokensReachedMissions(): Promise<void> {
 		/*
@@ -137,13 +138,13 @@ export class CrowniclesDaily {
 		 * (player locked first, mission slots written after) and deadlock a live command.
 		 * The read below is non-locking, and the write only ever touches mission_slots.
 		 *
-		 * `numberDone < 1` is not a correctness guard — the final state is the same without it —
+		 * `numberDone < 1` in the read is not a correctness guard — the final state is the same without it —
 		 * but mission completion is lazy: the slot is only advanced or dropped on the player's
 		 * next `MissionsController.update`, so for a capped yet inactive player the row stays
 		 * here indefinitely. Without the guard this nightly job would rewrite an ever-growing
 		 * set of already-done rows, and `advancedSlots` below would count no-ops.
 		 */
-		const [rows] = await MissionSlot.sequelize!.query(
+		const [rows] = await getModelSequelize(MissionSlot).query(
 			`SELECT ms.id
 			FROM mission_slots ms
 			JOIN players p ON p.id = ms.playerId
@@ -156,8 +157,19 @@ export class CrowniclesDaily {
 		if (slotIds.length === 0) {
 			return;
 		}
-		await MissionSlot.update({ numberDone: 1 }, { where: { id: { [Op.in]: slotIds } } });
-		CrowniclesLogger.info("Max tokens missions advanced", { advancedSlots: slotIds.length });
+
+		/*
+		 * The campaign keeps the same row from one mission to the next: a player update committed since the read may have
+		 * completed this mission and handed out the next one on the row, which the next mission update would then reward
+		 */
+		const [advancedSlots] = await MissionSlot.update({ numberDone: 1 }, {
+			where: {
+				id: { [Op.in]: slotIds },
+				missionId: "maxTokensReached",
+				numberDone: { [Op.lt]: 1 }
+			}
+		});
+		CrowniclesLogger.info("Max tokens missions advanced", { advancedSlots });
 	}
 
 	/**
@@ -231,7 +243,7 @@ export class CrowniclesDaily {
 			await reloadEnchanterSettings();
 			return;
 		}
-		await Setting.sequelize!.transaction(reloadEnchanterSettings);
+		await getModelSequelize(Setting).transaction(reloadEnchanterSettings);
 	}
 
 	/**
@@ -263,7 +275,7 @@ export class CrowniclesDaily {
 		 * `ELSE 0` is unreachable, the WHERE clause restricts the rows to the levels of the CASE: it only
 		 * exists because a CASE without ELSE yields NULL, which would wipe the love points it is added to.
 		 */
-		const [, affectedPets] = await Guild.sequelize!.query(
+		const [, affectedPets] = await getModelSequelize(Guild).query(
 			`UPDATE pet_entities pe
 			JOIN guild_pets gp ON gp.petEntityId = pe.id
 			JOIN guilds g ON gp.guildId = g.id

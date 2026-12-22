@@ -8,25 +8,23 @@ import { Maps } from "../maps/Maps";
 import { SmallEventFuncs } from "../../data/SmallEvent";
 import { PetDataController } from "../../data/Pet";
 import { BlockingUtils } from "../utils/BlockingUtils";
-import {
-	makePacket, PacketContext
-} from "../../../../Lib/src/packets/CrowniclesPacket";
+import { makePacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import {
 	EndCallback, ReactionCollectorInstance
 } from "../utils/ReactionsCollector";
-import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import {
 	ReactionCollectorFightPet,
 	ReactionCollectorFightPetReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorFightPet";
 import { SmallEventFightPetPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventFightPetPacket";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
+import { hasAffectionFlag } from "../alterations/AffectionFlags";
 
 /**
- * Returns an object composed of three random witch events
+ * Draw the actions offered to the player against the pet, only careful ones when the player is frightened
  * @param player all the information about the player
  */
 function getRandomFightPetActions(player: Player): FightPetAction[] {
@@ -38,14 +36,15 @@ function getRandomFightPetActions(player: Player): FightPetAction[] {
 	}
 
 	// Some classes get a bonus action
-	if (player.class in ClassInfoConstants.CLASSES_WITH_BONUS_ACTION) {
+	if (ClassInfoConstants.CLASSES_WITH_BONUS_ACTION.includes(player.class)) {
 		amountOfActions++;
 	}
 
 	// Get random actions
+	const carefulOnly = hasAffectionFlag(player, "fearful");
 	const actions: FightPetAction[] = [];
 	for (let i = 0; i < amountOfActions; ++i) {
-		actions.push(FightPetActionDataController.instance.getRandomFightPetAction(actions));
+		actions.push(FightPetActionDataController.instance.getRandomFightPetAction(actions, carefulOnly));
 	}
 
 	return actions;
@@ -67,14 +66,17 @@ function retrieveSelectedEvent(collector: ReactionCollectorInstance): FightPetAc
 
 export const smallEventFuncs: SmallEventFuncs = {
 	canBeExecuted: Maps.isOnPveIsland,
-	executeSmallEvent: (response, player, context: PacketContext, playerActiveObjects: PlayerActiveObjects) => {
+	executeSmallEvent: (player, {
+		response, context, playerActiveObjects
+	}) => {
 		const pet = PetDataController.instance.getRandom();
 		const isFemale = RandomUtils.crowniclesRandom.bool();
 
 		const collector = new ReactionCollectorFightPet(
 			pet.id,
 			isFemale,
-			getRandomFightPetActions(player).map(fightAction => ({ actionId: fightAction.id }))
+			getRandomFightPetActions(player).map(fightAction => ({ actionId: fightAction.id })),
+			hasAffectionFlag(player, "masksChoices")
 		);
 
 		const endCallback: EndCallback = async (collector, response) => {

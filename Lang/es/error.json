@@ -51,6 +51,7 @@
     "unlock": "liberar a alguien",
     "witchChoose": "elige una acción para la bruja",
     "altarSmallEvent": "contribución al altar del Oráculo",
+    "arenaVeteranSmallEvent": "respuesta al duelo propuesto por Brann",
     "badPetSmallEvent": "reacción al enano hostil Moltiar",
     "limogesSmallEvent": "respuestas a las preguntas del viajero encapuchado"
   },
@@ -73,13 +74,28 @@
   "unknownPlayer": "Nombre de usuario 404",
   "petNickNotValid": "Las normas para poner nombre a una mascota son las siguientes:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Las normas para describir un gremio son las siguientes:\n$t(error:stringRules)",
-  "stringRules": "\n\n\n {{min}} {{max}} - Utilice al menos una letra - No utilice más de 2 espacios consecutivos - No se admiten caracteres especiales - Entre y caracteres",
+  "stringRules": "- Utilice al menos una letra\n- Sin dos espacios ni dos signos de puntuación seguidos\n- No más de dos letras acentuadas seguidas\n- No se admiten caracteres especiales\n- Entre {{min}} y {{max}} caracteres",
   "notInAGuild": "Debes pertenecer a un gremio para realizar este pedido.",
   "notAuthorizedError": "No tienes los permisos necesarios para realizar este pedido dentro de tu gremio, así que pregunta a uno de tus superiores si lo necesitas.",
   "levelTooLow": "¡Debes ser **nivel {{level, number}}** para usar este comando! Vuelve más tarde.",
   "targetLevelTooLow": "¡Este jugador debe ser **nivel {{level, number}}** para que puedas usar este comando!",
   "notAuthorizedRight": "No dispone de los permisos necesarios para ejecutar este comando.",
   "notPossibleWithoutStatus": "Actualmente no necesita nuestros servicios",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} El miedo te impide iniciar un combate clasificatorio. Aún puedes aceptar un combate amistoso.",
+      "joinBoat": "{emote:effects.{{affectionId}}} El miedo te impide subir al barco de tu gremio."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} Has perdido el rumbo y no puedes subir al barco de tu gremio."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} Debes despejarte antes de cambiar de clase.",
+      "petSale": "{emote:effects.{{affectionId}}} No puedes comprar ni vender mascotas en este estado.",
+      "guildCreation": "{emote:effects.{{affectionId}}} El funcionario no te permite crear un gremio en este estado.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} El notario no te vende propiedades en este estado. Aún puedes pagar una deuda."
+    }
+  },
   "effects": {
     "notStarted": {
       "self": "¡Aún no has empezado!",

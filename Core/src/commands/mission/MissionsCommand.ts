@@ -24,9 +24,12 @@ import {
 	datesAreOnSameDay, dateToMs, getTomorrowMidnight
 } from "../../../../Lib/src/utils/TimeUtils";
 import { getKingChallengeProgress } from "../../core/kingChallenge/KingChallenge";
+import { getObtainedQuestsProgress } from "../../core/quests/Quests";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class MissionsCommand {
 	@commandRequires(CommandMissionsPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -72,7 +75,8 @@ export default class MissionsCommand {
 				completed: datesAreOnSameDay(new Date(), new Date(missionInfo.lastDailyMissionCompleted)),
 				resetsAt: dateToMs(getTomorrowMidnight())
 			},
-			kingChallenge: await getKingChallengeProgress(toCheckPlayer)
+			kingChallenge: await getKingChallengeProgress(toCheckPlayer),
+			quests: await getObtainedQuestsProgress(toCheckPlayer)
 		}));
 	}
 }

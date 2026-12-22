@@ -19,6 +19,8 @@ vi.mock("../../../../src/core/missions/Campaign", () => ({ Campaign: { getMaxCam
 vi.mock("../../../../src/core/kingChallenge/KingChallenge", () => ({ getKingChallengeProgress: vi.fn().mockResolvedValue({ tiers: [] }) }));
 vi.mock("../../../../src/core/missions/MissionsController", () => ({ MissionsController: { update: vi.fn(), prepareMissionSlots: vi.fn(() => []), prepareBaseMission: vi.fn(mission => mission) } }));
 
+vi.mock("../../../../src/core/quests/Quests", () => ({ getObtainedQuestsProgress: vi.fn().mockResolvedValue([]) }));
+
 const CONTEXT: PacketContext = { keycloakId: "player", frontEndOrigin: "websocket", frontEndSubOrigin: "", webSocket: {} };
 const PLAYER = { id: 1, keycloakId: "player", hasStartedToPlay: (): boolean => true, getMissionSlotsNumber: (): number => 2 } as Player;
 

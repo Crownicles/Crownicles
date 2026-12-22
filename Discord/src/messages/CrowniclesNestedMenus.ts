@@ -1,13 +1,12 @@
 import { CrowniclesEmbed } from "./CrowniclesEmbed";
 import {
-	ContainerBuilder, MessageActionRowComponentBuilder,
-	SectionBuilder, TextDisplayBuilder
-} from "@discordjs/builders";
-import {
-	ActionRowBuilder, ButtonBuilder, Collector, Message
+	ActionRowBuilder, ButtonBuilder, Collector, ContainerBuilder, Message, MessageActionRowComponentBuilder,
+	TextDisplayBuilder
 } from "discord.js";
 import { CrowniclesInteraction } from "./CrowniclesInteraction";
-import { editNestedMenuMessage } from "./CrowniclesNestedMenuEditUtils";
+import {
+	editNestedMenuMessage, fitMenuComponents
+} from "./CrowniclesNestedMenuEditUtils";
 import { disableRows } from "../utils/DiscordCollectorUtils";
 import { StringUtils } from "../utils/StringUtils";
 
@@ -57,7 +56,7 @@ function disableV2Containers(containers: ContainerBuilder[]): void {
 			if (component instanceof ActionRowBuilder) {
 				disableActionRowButtons(component);
 			}
-			else if (component instanceof SectionBuilder && component.accessory instanceof ButtonBuilder) {
+			else if ("accessory" in component && component.accessory instanceof ButtonBuilder) {
 				component.accessory.setDisabled(true);
 			}
 		}
@@ -104,6 +103,8 @@ function embedMenuToV2Container(
 	return container;
 }
 
+export class MenuSendError extends Error {}
+
 export class CrowniclesNestedMenus {
 	private readonly _mainMenu: CrowniclesNestedMenu;
 
@@ -147,6 +148,7 @@ export class CrowniclesNestedMenus {
 		this._interaction = interaction;
 		const menu = this._mainMenu;
 		if (isV2Menu(menu)) {
+			fitMenuComponents(menu.containers);
 			this._isV2 = true;
 		}
 		const msg = isV2Menu(menu)
@@ -160,7 +162,7 @@ export class CrowniclesNestedMenus {
 				components: menu.components
 			});
 		if (!msg) {
-			throw new Error("Failed to send message");
+			throw new MenuSendError("Failed to send message");
 		}
 		this._message = msg;
 		this._currentCollector = menu.createCollector?.(this, msg);
@@ -263,6 +265,7 @@ export class CrowniclesNestedMenus {
 			throw new Error("Message not sent yet");
 		}
 		if (isV2Menu(menu)) {
+			fitMenuComponents(menu.containers);
 			this._isV2 = true;
 			await editNestedMenuMessage(this._message, this._interaction, {
 				embeds: [],

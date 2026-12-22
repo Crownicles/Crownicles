@@ -19,6 +19,7 @@ import { MissionsController } from "../../core/missions/MissionsController";
 import { CityDataController } from "../../data/City";
 import { BlockingUtils } from "../../core/utils/BlockingUtils";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 type MapImage = {
 	name: string;
@@ -81,15 +82,16 @@ function roadImage(mapLink: MapLink, departure: MapLocation, destination: MapLoc
  */
 function getMapInformation(player: Player, destination: MapLocation, hasArrived: boolean, language: Language): MapImage {
 	const mapLink = MapLinkDataController.instance.getById(player.mapLinkId);
-	if (!mapLink) {
+	const departure = player.getPreviousMap();
+	if (!mapLink || !departure) {
 		return destinationImage(destination, language);
 	}
-	const departure = player.getPreviousMap()!;
 	return hasArrived ? arrivedImage(mapLink, departure, destination, language) : roadImage(mapLink, departure, destination, language);
 }
 
 export class MapCommand {
 	@commandRequires(CommandMapPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

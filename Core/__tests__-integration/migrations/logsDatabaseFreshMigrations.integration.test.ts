@@ -77,4 +77,17 @@ describe("Logs database migrations on a fresh schema (issue #4869)", () => {
 			}
 		]);
 	});
+
+	it("logs the intro variant an outcome leaves with it", async () => {
+		await logsDatabase.logBigEvent("explorer", 20, "skip", {
+			id: "3", introVariant: "newRecruit"
+		});
+		await logsDatabase.logBigEvent("explorer", 20, "end", { id: "0" });
+
+		const logs = await logsDatabase.sequelize.query<{ introVariant: string | null }>(
+			"SELECT introVariant FROM players_possibilities ORDER BY date, possibilityId",
+			{ type: QueryTypes.SELECT }
+		);
+		expect(logs.map(log => log.introVariant).sort()).toEqual(["newRecruit", null].sort());
+	});
 });

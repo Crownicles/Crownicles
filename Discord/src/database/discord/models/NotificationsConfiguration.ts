@@ -63,6 +63,30 @@ export class NotificationsConfiguration extends Model {
 
 	declare petExpeditionChannelId?: string;
 
+	declare gardenPlantReadyEnabled: boolean;
+
+	declare gardenPlantReadySendType: number;
+
+	declare gardenPlantReadyChannelId?: string;
+
+	declare gardenAllPlantsReadyEnabled: boolean;
+
+	declare gardenAllPlantsReadySendType: number;
+
+	declare gardenAllPlantsReadyChannelId?: string;
+
+	declare royalLetterEnabled: boolean;
+
+	declare royalLetterSendType: number;
+
+	declare royalLetterChannelId?: string;
+
+	declare alterationsEndedEnabled: boolean;
+
+	declare alterationsEndedSendType: NotificationSendTypeEnum;
+
+	declare alterationsEndedChannelId?: string;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -188,6 +212,54 @@ export function initModel(sequelize: Sequelize): void {
 			defaultValue: NotificationSendTypeEnum.DM
 		},
 		petExpeditionChannelId: {
+			// eslint-disable-next-line new-cap
+			type: DataTypes.STRING(32)
+		},
+		gardenPlantReadyEnabled: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: false
+		},
+		gardenPlantReadySendType: {
+			type: DataTypes.INTEGER,
+			defaultValue: NotificationSendTypeEnum.DM
+		},
+		gardenPlantReadyChannelId: {
+			// eslint-disable-next-line new-cap
+			type: DataTypes.STRING(32)
+		},
+		gardenAllPlantsReadyEnabled: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: true
+		},
+		gardenAllPlantsReadySendType: {
+			type: DataTypes.INTEGER,
+			defaultValue: NotificationSendTypeEnum.DM
+		},
+		gardenAllPlantsReadyChannelId: {
+			// eslint-disable-next-line new-cap
+			type: DataTypes.STRING(32)
+		},
+		royalLetterEnabled: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: true
+		},
+		royalLetterSendType: {
+			type: DataTypes.INTEGER,
+			defaultValue: NotificationSendTypeEnum.DM
+		},
+		royalLetterChannelId: {
+			// eslint-disable-next-line new-cap
+			type: DataTypes.STRING(32)
+		},
+		alterationsEndedEnabled: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: false
+		},
+		alterationsEndedSendType: {
+			type: DataTypes.INTEGER,
+			defaultValue: NotificationSendTypeEnum.DM
+		},
+		alterationsEndedChannelId: {
 			// eslint-disable-next-line new-cap
 			type: DataTypes.STRING(32)
 		},

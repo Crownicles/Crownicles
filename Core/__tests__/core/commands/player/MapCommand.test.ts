@@ -18,16 +18,25 @@ vi.mock("../../../../src/core/missions/MissionsController", () => ({MissionsCont
 const choosingDestination = vi.hoisted(() => ({value: false}));
 vi.mock("../../../../src/core/utils/BlockingUtils", () => ({BlockingUtils: {isPlayerBlockedWithReason: (): boolean => choosingDestination.value}}));
 
-function playerDepartingFrom(startMapId: number): Player {
+function playerDepartingFrom(startMapId: number, destinationId: number = MapConstants.LOCATIONS_IDS.CLAIRE_DE_VILLE): Player {
 	return {
 		keycloakId: "player",
 		mapLinkId: 1,
 		getPreviousMap: () => ({id: startMapId, attribute: MapConstants.MAP_ATTRIBUTES.MAIN_CONTINENT}),
-		getDestination: () => ({id: MapConstants.LOCATIONS_IDS.CLAIRE_DE_VILLE, type: "ci"})
+		getDestination: () => ({id: destinationId, type: "ci"})
 	} as Player;
 }
 
-describe("first map of the royal contest", () => {
+describe("first map of a newcomer", () => {
+	it.each([
+		{departure: 30, name: "fr_23_30_"},
+		{departure: 10, name: "fr_10_23_"}
+	])("names the road from $departure after its ends in increasing order", async ({departure, name}) => {
+		const response: CommandMapDisplayRes[] = [];
+		await new MapCommand().execute(response, playerDepartingFrom(departure), makePacket(CommandMapPacketReq, {language: LANGUAGE.FRENCH}));
+		expect(response[0].mapLink.name).toBe(name);
+	});
+
 	it("uses the available destination map instead of a missing castle-to-city image", async () => {
 		const response: CommandMapDisplayRes[] = [];
 		await new MapCommand().execute(response, playerDepartingFrom(MapConstants.LOCATIONS_IDS.RECEPTION_ROOM), makePacket(CommandMapPacketReq, {language: LANGUAGE.FRENCH}));

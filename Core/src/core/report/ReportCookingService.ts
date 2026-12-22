@@ -1,3 +1,4 @@
+import { Model } from "sequelize";
 import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
@@ -51,10 +52,13 @@ import {
 	Guilds, Guild
 } from "../database/game/models/Guild";
 import {
-	Locked, LockedRowNotFoundError, withLockedEntities
+	Locked, LockedRowNotFoundError, LockKey, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
 import { Materials } from "../database/game/models/Material";
-import { PotionDataController } from "../../data/Potion";
+import {
+	Potion, PotionDataController
+} from "../../data/Potion";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import {
 	getCookingGrade, CookingOutputType, CookingOutputTypeValue, getCookingSpecialtiesLimit, hasUnlockedCookingSpecialties,
@@ -65,7 +69,9 @@ import {
 import {
 	ItemNature, ItemRarity
 } from "../../../../Lib/src/constants/ItemConstants";
-import { giveItemToPlayer } from "../utils/ItemUtils";
+import {
+	countsForRarityMissions, giveItemToPlayer
+} from "../utils/ItemUtils";
 import {
 	asMinutes, minutesToMilliseconds
 } from "../../../../Lib/src/utils/TimeUtils";
@@ -77,10 +83,22 @@ import { updateCollectMaterialsMission } from "../utils/MaterialLootUtils";
 import { MaterialQuantity } from "../../../../Lib/src/types/MaterialQuantity";
 import type { CookingUseLogParams } from "../database/logs/LogsCityLogger";
 import type { CookingRecipeId } from "../../../../Lib/src/types/CookingRecipe";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 
 interface PlayerAndHome {
 	player: Player;
 	home: Home;
+	cookingSlots: number;
+}
+
+type HomeWithCookingSlots = Pick<PlayerAndHome, "home" | "cookingSlots">;
+
+/**
+ * Player and home read under the lock of a craft
+ */
+interface LockedPlayerAndHome {
+	player: Locked<Player>;
+	home: Locked<Home>;
 	cookingSlots: number;
 }
 
@@ -132,21 +150,29 @@ function consumePendingWoodConfirmation(keycloakId: string): PendingWoodConfirma
 	return confirmation;
 }
 
+async function getHomeWithCookingSlots(playerId: number): Promise<HomeWithCookingSlots | null> {
+	const home = await Homes.getOfPlayer(playerId);
+	const cookingSlots = home?.getLevel()?.features.cookingSlots ?? 0;
+	if (!home || cookingSlots <= 0) {
+		return null;
+	}
+	return {
+		home,
+		cookingSlots
+	};
+}
+
 async function getPlayerAndHome(keycloakId: string): Promise<PlayerAndHome | null> {
 	const player = await Players.getByKeycloakId(keycloakId);
 	if (!player) {
 		return null;
 	}
-	const home = await Homes.getOfPlayer(player.id);
-	const homeLevel = home?.getLevel();
-	if (!homeLevel || homeLevel.features.cookingSlots <= 0) {
-		return null;
-	}
-	return {
-		player,
-		home: home!,
-		cookingSlots: homeLevel.features.cookingSlots
-	};
+	const homeWithSlots = await getHomeWithCookingSlots(player.id);
+	return homeWithSlots
+		? {
+			player, ...homeWithSlots
+		}
+		: null;
 }
 
 interface CookingMenuSnapshotParams {
@@ -413,6 +439,8 @@ export async function handleCookingRevive(
 
 interface CraftOutputResult {
 	potionId?: number;
+
+	// Rarity counted by the cooking rarity mission, unset for a remedy
 	potionRarity?: number;
 	petFood?: CraftPetFoodResult;
 	material?: CraftMaterialResult;
@@ -455,24 +483,62 @@ interface PotionOutputParams {
 	bonus: boolean;
 }
 
-export async function handlePotionOutput({
-	player, recipe, context, bonus
-}: PotionOutputParams): Promise<CraftOutputResult> {
+type BrewedPotion = {
+	potion: Potion;
+	bonusHonored: boolean;
+};
+
+/**
+ * The potion drawn among the ones of the nature and rarity of the recipe, a rarity higher with the bonus output
+ */
+function drawPotionOfRecipe({
+	recipe, bonus
+}: Pick<PotionOutputParams, "recipe" | "bonus">): BrewedPotion | null {
 	if (recipe.potionNature === undefined || recipe.potionRarity === undefined) {
-		return {};
+		return null;
 	}
 	const effectiveRarity = computeEffectivePotionRarity(recipe.potionNature, recipe.potionRarity, bonus);
 	if (effectiveRarity === null) {
+		return null;
+	}
+	return {
+		potion: PotionDataController.instance.randomItem(recipe.potionNature, effectiveRarity),
+		bonusHonored: bonus && effectiveRarity > recipe.potionRarity
+	};
+}
+
+/**
+ * The precise potion of the recipe (the remedies): the bonus output does not change it
+ */
+function getPreciseRecipePotion(potionId: number): BrewedPotion | null {
+	const potion = PotionDataController.instance.getById(potionId);
+	return potion
+		? {
+			potion,
+			bonusHonored: false
+		}
+		: null;
+}
+
+export async function handlePotionOutput({
+	player, recipe, context, bonus
+}: PotionOutputParams): Promise<CraftOutputResult> {
+	const brewed = recipe.potionId === undefined
+		? drawPotionOfRecipe({
+			recipe, bonus
+		})
+		: getPreciseRecipePotion(recipe.potionId);
+	if (!brewed) {
 		return {};
 	}
-	const potion = PotionDataController.instance.randomItem(recipe.potionNature, effectiveRarity);
+	const { potion } = brewed;
 	const inventorySwapPackets: CrowniclesPacket[] = [];
 	await giveItemToPlayer(inventorySwapPackets, context, player, potion);
 	return {
 		potionId: potion.id,
-		potionRarity: effectiveRarity,
+		...countsForRarityMissions(potion) ? { potionRarity: potion.rarity } : {},
 		inventorySwapPackets,
-		bonusHonored: bonus && effectiveRarity > recipe.potionRarity
+		bonusHonored: brewed.bonusHonored
 	};
 }
 
@@ -705,8 +771,8 @@ interface CraftErrorInfo {
 }
 
 interface CookingCraftContext {
-	player: Player;
-	home: Home;
+	player: Locked<Player>;
+	home: Locked<Home>;
 	cookingSlots: number;
 	slot: CookingSlotData | undefined;
 	recipe: CookingRecipeData | undefined;
@@ -714,8 +780,8 @@ interface CookingCraftContext {
 }
 
 interface ReadyCookingCraftContext {
-	player: Player;
-	home: Home;
+	player: Locked<Player>;
+	home: Locked<Home>;
 	cookingSlots: number;
 	slotRecipe: NonNullable<CookingSlotData["recipe"]>;
 	recipe: CookingRecipeData;
@@ -776,13 +842,9 @@ function getTimePotionLimitError(slot: CookingSlotData | undefined, requestedRec
 }
 
 async function loadCookingCraftContext(
-	keycloakId: string,
+	data: LockedPlayerAndHome,
 	packet: CommandReportCookingCraftReq
-): Promise<CookingCraftContext | null> {
-	const data = await getPlayerAndHome(keycloakId);
-	if (!data) {
-		return null;
-	}
+): Promise<CookingCraftContext> {
 	const {
 		player, home, cookingSlots
 	} = data;
@@ -911,50 +973,23 @@ async function giveBackWeeklyTimePotionUnderLock(lockedPlayer: Locked<Player>): 
 }
 
 /**
- * Mirror the persisted count on the craft player without dirtying it, for the menu shown after the craft
- */
-function mirrorTimePotionsCooked(player: Player, lockedPlayer: Locked<Player>): void {
-	player.timePotionsCookedThisWeek = lockedPlayer.timePotionsCookedThisWeek;
-	player.changed("timePotionsCookedThisWeek", false);
-}
-
-/**
- * Cook the recipe. A time potion is first taken from the weekly limit under the player lock, and given back
- * when the craft brews none, so the limit holds even for concurrent crafts.
+ * Cook the recipe. A time potion is first taken from the weekly limit, and given back when the craft brews none.
  * @returns null when the weekly limit is reached, nothing being consumed
  */
-async function executeCraftWithinWeeklyLimit({
+async function executeCraftWithinWeeklyLimitUnderLock({
 	player, recipe, home
-}: ReadyCookingCraftContext): Promise<CraftResult | null> {
-	const craft = (): Promise<CraftResult> => CookingService.executeCraft({
-		player, recipe, homeId: home.id
-	});
-	if (!CookingService.isTimePotionRecipe(recipe)) {
-		return await craft();
-	}
-
-	const taken = await Player.withLocked(player.id, async lockedPlayer => {
-		const hasTaken = await takeWeeklyTimePotionUnderLock(lockedPlayer);
-		mirrorTimePotionsCooked(player, lockedPlayer);
-		return hasTaken;
-	});
-	if (!taken) {
+}: ReadyCookingCraftContext, response: CrowniclesPacket[]): Promise<CraftResult | null> {
+	const isTimePotion = CookingService.isTimePotionRecipe(recipe);
+	if (isTimePotion && !await takeWeeklyTimePotionUnderLock(player)) {
 		return null;
 	}
-
-	let result: CraftResult | undefined;
-	try {
-		result = await craft();
-		return result;
+	const result = await CookingService.executeCraft({
+		player, recipe, homeId: home.id, response
+	});
+	if (isTimePotion && !result.success) {
+		await giveBackWeeklyTimePotionUnderLock(player);
 	}
-	finally {
-		if (!result?.success) {
-			await Player.withLocked(player.id, async lockedPlayer => {
-				await giveBackWeeklyTimePotionUnderLock(lockedPlayer);
-				mirrorTimePotionsCooked(player, lockedPlayer);
-			});
-		}
-	}
+	return result;
 }
 
 /**
@@ -988,35 +1023,27 @@ function buildTimePotionLimitBlock({
 	};
 }
 
-async function executeReadyCookingCraft(
+type CraftReply = {
+	context: PacketContext;
+	discoveryPackets: CrowniclesPacket[];
+};
+
+async function executeReadyCookingCraftUnderLock(
 	craftContext: ReadyCookingCraftContext,
-	packetContext: PacketContext
+	reply: CraftReply
 ): Promise<CrowniclesPacket[]> {
 	const response: CrowniclesPacket[] = [];
-	const result = await executeCraftWithinWeeklyLimit(craftContext);
+	const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(craftContext.player);
+	const result = await executeCraftWithinWeeklyLimitUnderLock(craftContext, reply.discoveryPackets);
 	if (!result) {
 		return [await buildBlockedCraftResponse(buildTimePotionLimitBlock(craftContext))];
 	}
 	if (craftContext.player.pinnedCookingRecipeId === craftContext.recipe.id) {
-		const observedPinnedId = craftContext.recipe.id;
-		await Player.withLocked(craftContext.player.id, async lockedPlayer => {
-			if (lockedPlayer.pinnedCookingRecipeId === observedPinnedId) {
-				lockedPlayer.pinnedCookingRecipeId = null;
-				await lockedPlayer.save();
-
-				// Mirror the persisted value without dirtying the instance, or the mission update below throws (#4890)
-				craftContext.player.pinnedCookingRecipeId = null;
-				craftContext.player.changed("pinnedCookingRecipeId", false);
-			}
-
-			/*
-			 * otherwise: another shard pinned a different recipe between our check
-			 * and the lock, do not clobber their decision.
-			 */
-		});
+		craftContext.player.pinnedCookingRecipeId = null;
+		await craftContext.player.save();
 	}
 	const outputResult = await processCraftOutput({
-		context: packetContext,
+		context: reply.context,
 		player: craftContext.player,
 		recipe: craftContext.recipe,
 		result,
@@ -1036,7 +1063,7 @@ async function executeReadyCookingCraft(
 	});
 	response.push(buildCookingCraftResponsePacket({
 		craftContext, result, outputResult, menu
-	}));
+	}), ...await buildRecipesQuestPackets(craftContext.player, recipesKnownBefore, result.discoveredRecipes));
 	appendInventorySwapPackets(response, outputResult.inventorySwapPackets);
 	logCookingUse(buildCookingUseLogParams({
 		craftContext, result, outputResult
@@ -1063,16 +1090,24 @@ async function executeReadyCookingCraft(
 	return response;
 }
 
-export async function handleCookingCraft(
-	keycloakId: string,
+/**
+ * Validate and cook the requested recipe. The validation runs on the ingredients read under the lock,
+ * so a concurrent craft that already used them is refused instead of cooking again.
+ */
+async function craftUnderLock(
+	lockedPlayer: Locked<Player>,
+	lockedHomeId: number,
 	packet: CommandReportCookingCraftReq,
-	context: PacketContext
+	reply: CraftReply
 ): Promise<CrowniclesPacket[]> {
-	const craftContext = await loadCookingCraftContext(keycloakId, packet);
-	if (craftContext === null) {
+	// The home is read again under its lock: the one read before the lock may be stale, or no longer the player's
+	const homeWithSlots = await getHomeWithCookingSlots(lockedPlayer.id);
+	if (!homeWithSlots || homeWithSlots.home.id !== lockedHomeId) {
 		return [makePacket(CommandReportCookingUnavailableRes, {})];
 	}
-
+	const craftContext = await loadCookingCraftContext({
+		player: lockedPlayer, ...homeWithSlots
+	}, packet);
 	const validationError = getTimePotionLimitError(craftContext.slot, packet.recipeId) ?? validateCraftRequest(
 		craftContext.slot,
 		craftContext.recipe,
@@ -1088,7 +1123,54 @@ export async function handleCookingCraft(
 		return [await buildBlockedCookingCraftPacket(craftContext, CookingCraftErrors.CRAFT_UNAVAILABLE)];
 	}
 
-	return await executeReadyCookingCraft(readyCraftContext, context);
+	return await executeReadyCookingCraftUnderLock(readyCraftContext, reply);
+}
+
+/**
+ * Rows a craft mutates besides the player ones: the home plant storage, and the guild pantry for pet food
+ */
+function getCraftLockKeys({
+	player, home
+}: PlayerAndHome, recipeId: CookingRecipeId): LockKey<Model>[] {
+	const guildId = player.guildId;
+	const storesPetFood = CookingRecipeDataController.instance.getById(recipeId)?.outputType === CookingOutputType.PET_FOOD;
+	return [Home.lockKey(home.id), ...guildId !== null && storesPetFood ? [Guild.lockKey(guildId)] : []];
+}
+
+export async function handleCookingCraft(
+	keycloakId: string,
+	packet: CommandReportCookingCraftReq,
+	context: PacketContext
+): Promise<CrowniclesPacket[]> {
+	const data = await getPlayerAndHome(keycloakId);
+	if (!data) {
+		return [makePacket(CommandReportCookingUnavailableRes, {})];
+	}
+
+	try {
+		const discoveryPackets: CrowniclesPacket[] = [];
+		const response = await withLockedPlayerAndMissions(
+			data.player.id,
+			lockedPlayer => craftUnderLock(lockedPlayer, data.home.id, packet, {
+				context, discoveryPackets
+			}),
+			getCraftLockKeys(data, packet.recipeId)
+		);
+
+		/*
+		 * A first dose can finish a campaign before the craft answer exists. Discord consumes the first packet as that answer,
+		 * and what the dose completed comes before what the craft then announces, so that the quests never go backwards
+		 */
+		response.splice(1, 0, ...discoveryPackets);
+		return response;
+	}
+	catch (error) {
+		if (error instanceof LockedRowNotFoundError) {
+			// The player, their home or their guild disappeared before the lock: nothing was cooked
+			return [makePacket(CommandReportCookingUnavailableRes, {})];
+		}
+		throw error;
+	}
 }
 
 async function buildCookingMenuResponse(data: PlayerAndHome | null, isIgnited: boolean): Promise<CrowniclesPacket[]> {

@@ -1,4 +1,92 @@
 {
+  "alterations": {
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} Vida perdida: **{{amount, number}}**.",
+      "damageBreakdown": "{{base, number}} + {{extra, number}}",
+      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** aumenta el daño que recibes.",
+      "title": "{{pseudo}}, tu estado afecta a tu salud",
+      "heal": "{emote:unitValues.health} Vida recuperada: **{{affected, number}}** en lugar de **{{nominal, number}}**, {{reason}}.",
+      "reason": "porque estás {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "porque tienes una {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "porque sufres {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
+    "remedySources": {
+      "recipeMerchants": "receta a la venta en la granja de las llanuras o con Gaspard Jo",
+      "recipeProgression": "receta aprendida al nivel {{requiredLevel}} del personaje o tras {{requiredMissions}} misiones de campaña",
+      "homeBed": "gratis en tu alojamiento",
+      "homeOrInn": "gratis en tu alojamiento o de pago en la posada",
+      "frozenInn": "en la posada tras saldar tu deuda",
+      "anyInnMeal": "en la posada de una ciudad",
+      "cityInn": "en la posada de esta ciudad",
+      "anyInn": "en la posada de una ciudad o en casa"
+    },
+    "sheet": {
+      "healthPotion": "{emote:itemNatures.1} **Poción de salud**: −{{minutes}} min por cada punto de vida indicado en la poción, incluso con la vida al máximo.",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Fin natural**: {{time}}",
+      "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Fin natural**: al terminar el próximo evento",
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Fin natural**: al elegir el próximo destino",
+      "minimum": {
+        "eventEnd": "como mínimo {{time}}, una vez finalizado el próximo evento",
+        "destinationChoice": "como mínimo {{time}}, una vez elegido el próximo destino"
+      },
+      "fullCure": "afección curada por completo",
+      "partialCure": "cura parcial: permanece {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Disponible {{time}}",
+      "remediesTitle": "**Remedios:**"
+    },
+    "names": {
+      "sleeping": "Dormido",
+      "drunk": "Borracho",
+      "freezing": "Congelado",
+      "feetHurt": "Dolor de pies",
+      "hurt": "Herido",
+      "sick": "Enfermo",
+      "jailed": "Encarcelado",
+      "injured": "Gravemente herido",
+      "occupied": "Ocupado",
+      "starving": "Hambriento",
+      "confounded": "Aturdido",
+      "scared": "Asustado",
+      "lost": "Perdido",
+      "fished": "Pesca",
+      "working": "Trabajando",
+      "burning": "Quemado",
+      "tired": "Cansado",
+      "slow": "Lento",
+      "famished": "Famélico",
+      "hypothermia": "Hipotermia",
+      "terrified": "Aterrorizado",
+      "deadDrunk": "Completamente ebrio",
+      "infectedWound": "Herida infectada",
+      "feverish": "Febril",
+      "weakened": "Debilitado",
+      "astray": "Desorientado"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
+    "effects": {
+      "fragile": "Recibes más daño.",
+      "healingMultiplier": "Las curas son menos eficaces.",
+      "maxHealthRatio": "Las curas no pueden elevar tu vida por encima del **{{healthCap, number}} %** del máximo.",
+      "spreadHealthLossRatio": "Pierdes vida poco a poco. Este efecto no puede dejarte con menos de **{{minHealth, number}}** {emote:unitValues.health}.",
+      "randomDestination": "Tu próximo destino se elegirá al azar por ti.",
+      "masksChoices": "En algunos eventos se oculta el texto de las opciones. Puedes seguir usando los botones.",
+      "randomBigEventChoiceChance": "En un evento importante, otra acción al azar puede sustituir a la que elijas.",
+      "fearful": "No puedes iniciar un combate clasificatorio ni embarcar hacia la isla. Otros jugadores aún pueden atacarte.",
+      "disoriented": "No puedes subir al barco de tu gremio.",
+      "hungry": "Te comerás la próxima ración destinada a tu mascota.",
+      "sluggish": "En los eventos, tu velocidad cuenta como **0**.",
+      "impairedJudgement": "No puedes cambiar de clase, crear un gremio, comprar o vender una mascota ni hacer compras en la notaría."
+    },
+    "remedies": {
+      "herbalTea": "$t(models:potions.98)",
+      "moonInfusion": "$t(models:potions.99)",
+      "hotSoup": "$t(models:potions.100)",
+      "healingBalm": "$t(models:potions.102)",
+      "bed": "Cama",
+      "meal": "Comida"
+    }
+  },
   "armors": {
     "0": "Sin escudo ni armadura",
     "1": "Escudo deflector Engi",
@@ -1054,6 +1142,24 @@
     "webShotAttack": {
       "name_one": "Ataque de lanzamiento de red",
       "name_other": "Ataques con lanza telarañas"
+    },
+    "woundStrike": {
+      "customMessage": "se aprovecha del estado de su adversario y golpea con todas sus fuerzas.",
+      "name_one": "Golpe en la herida",
+      "name_other": "Golpes en la herida"
+    },
+    "rivalSlash": {
+      "name_one": "Tajo",
+      "name_other": "Tajos"
+    },
+    "lowBlow": {
+      "name_one": "Golpe desleal",
+      "name_other": "Golpes desleales"
+    },
+    "overconfidence": {
+      "customMessage": "ya se cree vencedor: baja la guardia y golpea con menos fuerza. Su adversario lo aprovecha para recuperarse.",
+      "name_one": "Exceso de confianza",
+      "name_other": "Excesos de confianza"
     }
   },
   "leagues": {
@@ -1520,6 +1626,19 @@
       "prefix": "de"
     }
   },
+  "petTags": {
+    "flying": "puede volar",
+    "aquatic": "a gusto en el agua",
+    "nocturnal": "ve en la oscuridad",
+    "fire": "domina el fuego",
+    "keenNose": "buen olfato",
+    "mount": "puede llevar un jinete",
+    "heavy": "muy pesado",
+    "intimidating": "intimidante",
+    "climber": "trepa a los árboles",
+    "grazer": "pasta",
+    "diver": "bucea bajo el agua"
+  },
   "biomes": {
     "forest": "Bosque",
     "mountain": "Montaña",
@@ -1787,6 +1906,10 @@
     "leviathan": {
       "name": "Leviatán",
       "description": "El señor indiscutible de los océanos, capaz de invocar rayos celestiales y desatar diluvios apocalípticos. Sus afilados colmillos desgarran todo a su paso, y su hambre sepulcral es insaciable. A veces, llevado por una furia ciega, genera entonces un torbellino tan violento que sólo deja tras de sí una estela de escombros y silencio."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "Un duelista frío y rápido, que le quitó a Brann su título de campeón de la arena. Observa largo rato a su adversario y golpea donde ya está herido."
     }
   },
   "objects": {
@@ -2194,7 +2317,11 @@
     "94": "Barra ChocoChoc",
     "95": "Poción mega increíble de velocidad",
     "96": "Té de hierbas caliente",
-    "97": "Infusión rápida"
+    "97": "Infusión rápida",
+    "98": "Tisana medicinal",
+    "99": "Infusión de lucidez",
+    "100": "Sopa caliente",
+    "102": "Bálsamo cicatrizante"
   },
   "weapons": {
     "0": "Puño",
@@ -2323,7 +2450,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Talismán de Anclaje**",
     "clone": "{emote:expedition.cloneTalisman} **Talismán de Clonación**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Corazón de Silvestre**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Corazón de Silvestre**",
+    "veil": "{emote:expedition.veilTalisman} **Talismán del Velo**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1º",
@@ -2336,10 +2464,10 @@
     "levelUpDesc": "¡El gremio ahora es nivel **{{level, number}}**!"
   },
   "players": {
-    "koTitle": "{{pseudo}}¡te han noqueado!",
-    "koDesc": "{emote:effects.dead} Utiliza el comando {command:respawn} para empezar a jugar de nuevo.",
-    "koDmTitle": "¡Hola Fighter!",
-    "koDmDesc": "Parece que te han noqueado... {emote:effects.dead}\nGracias a nuestras avanzadas tecnologías, hemos podido alterar los acontecimientos para salvarte de una muerte agónica. {emote:other.tada}\nPor desgracia, la operación es costosa y tu puntuación se ha visto afectada por esta muerte... \n\nPara volver a jugar, visita {command:respawn}.",
+    "koTitle": "{{pseudo}}, ¡te han noqueado!",
+    "koDesc": "{emote:effects.dead} Usa {command:respawn} para volver ahora con el **{{percent, number}}%** de tu vida.\nAl descansar recuperas vida poco a poco. Recuperarás toda la vida {{time}}.",
+    "koDmTitle": "Tu viaje se ha interrumpido",
+    "koDmDesc": "{emote:effects.dead} Te han noqueado. Puedes retomar el viaje ahora con el **{{percent, number}}%** de tu vida usando {command:respawn}.\n\nSi te quedas en el suelo, irás recobrando fuerzas. Recuperarás toda la vida {{time}}.",
     "leavePVEIslandTitle": "{{pseudo}}desmayos",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Sientes que tus fuerzas te abandonan, estás agotado. Te desmayas en el suelo...\n\n{emote:unitValues.lostMoney} Dinero perdido: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Puntos de gremio perdidos: **{{guildPointsLost, number}}**",
@@ -2646,7 +2774,11 @@
       "material_explosive_3": "Detonador ancestral",
       "material_wood_1": "Madera petrificada",
       "material_wood_2": "Bosque encantado",
-      "material_wood_3": "Árbol Mundial de la Madera"
+      "material_wood_3": "Árbol Mundial de la Madera",
+      "remedy_herbal_tea": "$t(models:potions.98)",
+      "remedy_moon_infusion": "$t(models:potions.99)",
+      "remedy_hot_soup": "$t(models:potions.100)",
+      "remedy_healing_balm": "$t(models:potions.102)"
     }
   }
 }

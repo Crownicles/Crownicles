@@ -14,9 +14,11 @@ import {
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import Player from "../../core/database/game/models/Player";
 import { getAdventureHistory } from "../../core/database/logs/requests/LogsAdventureHistoryRequests";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class AdventureHistoryCommand {
 	@commandRequires(CommandAdventureHistoryReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

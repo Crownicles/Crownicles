@@ -23,6 +23,8 @@ import { FightConstants } from "../../../../../Lib/src/constants/FightConstants"
 import { PetConstants } from "../../../../../Lib/src/constants/PetConstants";
 import { PetUtils } from "../../utils/PetUtils";
 import { ItemConstants } from "../../../../../Lib/src/constants/ItemConstants";
+import { Effect } from "../../../../../Lib/src/types/Effect";
+import { resolveFighterAffection } from "../../alterations/AffectionFight";
 
 export type PveMemberStats = {
 	attack: number; speed: number;
@@ -35,6 +37,9 @@ type PlayerFighterOptions = {
 
 	// Level above which the fighter is capped (friendly fights)
 	levelCap?: number;
+
+	// Affection the fight is fought with, whatever the one the player has in the adventure (the duel of the veil talisman)
+	imposedAffection?: Effect;
 };
 
 /**
@@ -50,10 +55,13 @@ export class PlayerFighter extends PlayerBaseFighter {
 
 	private readonly withoutConsequences: boolean;
 
+	private readonly imposedAffection?: Effect;
+
 	public constructor(player: Player, playerClass: Class, options: PlayerFighterOptions = {}) {
 		super(player, FightActionDataController.instance.getListById(playerClass.fightActionsIds), options.levelCap);
 		this.petAssisted = false;
 		this.withoutConsequences = options.withoutConsequences ?? false;
+		this.imposedAffection = options.imposedAffection;
 	}
 
 	/**
@@ -123,7 +131,7 @@ export class PlayerFighter extends PlayerBaseFighter {
 			await MissionsController.update(this.player, response, {
 				missionId: "finishWithAttack",
 				params: {
-					lastAttack: this.fightActionsHistory.at(-1)
+					lastAttack: this.fightActionsHistory.at(-1)?.id
 				}
 			});
 			await MissionsController.update(this.player, response, {
@@ -151,6 +159,12 @@ export class PlayerFighter extends PlayerBaseFighter {
 			? this.stats.maxEnergy
 			: this.player.getCumulativeEnergy(playerActiveObjects);
 		this.loadCombatStats(playerActiveObjects, isPvE, !this.withoutConsequences);
+		if (this.imposedAffection) {
+			this.setAffection(resolveFighterAffection(this.imposedAffection, null));
+		}
+		else if (!this.withoutConsequences) {
+			this.loadAffection(playerActiveObjects);
+		}
 		this.metallicItemCount = await this.countItemsWithTag(ItemConstants.TAGS.METALLIC);
 		if (this.player.petId) {
 			// Check if pet is available based on fight role
@@ -185,10 +199,11 @@ export class PlayerFighter extends PlayerBaseFighter {
 				this.pveMembersLoaded = true;
 				const members = await Maps.getGuildMembersOnPveIsland(this.player);
 				for (const member of members) {
-					const memberActiveObjects = await InventorySlots.getMainSlotsItems(member.id);
+					const {
+						attack, speed
+					} = member.getCumulativeStats(await InventorySlots.getMainSlotsItems(member.id));
 					this.pveMembers.push({
-						attack: member.getCumulativeAttack(memberActiveObjects),
-						speed: member.getCumulativeSpeed(memberActiveObjects)
+						attack, speed
 					});
 				}
 			}

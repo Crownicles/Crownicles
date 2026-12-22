@@ -1,5 +1,5 @@
 import {
-	afterAll, beforeAll, beforeEach, describe, expect, it
+	afterAll, beforeAll, beforeEach, describe, expect, it, vi
 } from "vitest";
 import type { ModelStatic } from "sequelize";
 import {
@@ -16,6 +16,8 @@ import { KingChallengeConstants } from "../../../Lib/src/constants/KingChallenge
 import { NumberChangeReason } from "../../../Lib/src/constants/LogsConstants";
 
 type KingChallengeModule = typeof import("../../src/core/kingChallenge/KingChallenge");
+type MissionsControllerModule = typeof import("../../src/core/missions/MissionsController");
+type CampaignDataModule = typeof import("../../src/data/Campaign");
 
 const THRESHOLDS = KingChallengeConstants.computeThresholds(KingChallengeConstants.DEFAULT_REFERENCE_SCORES);
 
@@ -28,6 +30,10 @@ const IN_ONE_HOUR = 3_600_000;
 const ONE_DAY = 24 * IN_ONE_HOUR;
 
 const STREAK_PROGRESS = 3;
+
+const SECONDARY_OBJECTIVE = 1000;
+
+const CAMPAIGN_OBJECTIVE = 50;
 
 function dailyCompletions(response: CrowniclesPacket[]): number {
 	return (response.filter(packet => packet.constructor.name === "MissionsCompletedPacket") as MissionsCompletedPacket[])
@@ -46,6 +52,7 @@ describe("daily mission completed by a reentrant mission update", () => {
 	let PlayerMissionsInfo: ModelStatic<PlayerMissionsInfoType>;
 	let MissionSlot: ModelStatic<MissionSlotType>;
 	let DailyMission: ModelStatic<DailyMissionType>;
+	let MissionsController: MissionsControllerModule["MissionsController"];
 
 	beforeAll(async () => {
 		env = await setupCoreForTests("dailyreentrant");
@@ -53,6 +60,8 @@ describe("daily mission completed by a reentrant mission update", () => {
 		PlayerMissionsInfo = env.crownicles.gameDatabase.sequelize.models.PlayerMissionsInfo as ModelStatic<PlayerMissionsInfoType>;
 		MissionSlot = env.crownicles.gameDatabase.sequelize.models.MissionSlot as ModelStatic<MissionSlotType>;
 		DailyMission = env.crownicles.gameDatabase.sequelize.models.DailyMission as ModelStatic<DailyMissionType>;
+
+		MissionsController = loadProductionModule<MissionsControllerModule>("core/missions/MissionsController").MissionsController;
 
 		// Creates the setting rows of the king's challenge thresholds, like at startup
 		await loadProductionModule<KingChallengeModule>("core/kingChallenge/KingChallenge").getKingChallengeThresholds();
@@ -128,6 +137,21 @@ describe("daily mission completed by a reentrant mission update", () => {
 	async function expectPaidOnce(playerId: number, response: CrowniclesPacket[]): Promise<void> {
 		expect(dailyCompletions(response)).toBe(1);
 		expect((await PlayerMissionsInfo.findByPk(playerId))!.gems).toBe(DAILY_GEMS);
+	}
+
+	async function seedSecondaryMoneyMission(playerId: number): Promise<MissionSlotType> {
+		return await MissionSlot.create({
+			playerId,
+			missionId: "earnMoney",
+			missionVariant: 0,
+			missionObjective: SECONDARY_OBJECTIVE,
+			numberDone: 0,
+			expiresAt: new Date(Date.now() + IN_ONE_HOUR),
+			gemsToWin: 0,
+			xpToWin: 0,
+			pointsToWin: 0,
+			moneyToWin: 0
+		});
 	}
 
 	it.each([
@@ -208,5 +232,94 @@ describe("daily mission completed by a reentrant mission update", () => {
 
 		await expectPaidOnce(player.id, response);
 		expect((await Player.findByPk(player.id))!.kingChallengeTier).toBe(1);
+	});
+
+	it("keeps the progress the money of the streak made on a secondary mission", async () => {
+		const player = await seed({
+			keycloakId: "daily-reentrant-secondary",
+			dailyMissionId: "earnMoney",
+			weeklyScore: 0,
+			streakReward: {
+				moneyToWin: STREAK_MONEY, pointsToWin: 0
+			}
+		});
+		const secondary = await seedSecondaryMoneyMission(player.id);
+
+		await player.addMoney({
+			response: [],
+			amount: 1,
+			reason: NumberChangeReason.TEST,
+			ignoreBlessing: true
+		});
+
+		expect((await MissionSlot.findByPk(secondary.id))!.numberDone).toBe(1 + STREAK_MONEY);
+	});
+
+	it("keeps that progress when the daily mission is completed in the middle of a batch update", async () => {
+		const player = await seed({
+			keycloakId: "daily-reentrant-batch",
+			dailyMissionId: "petCaress",
+			weeklyScore: 0,
+			streakReward: {
+				moneyToWin: STREAK_MONEY, pointsToWin: 0
+			}
+		});
+		const secondary = await seedSecondaryMoneyMission(player.id);
+
+		await MissionsController.updateMultiple(player, [], [
+			{ missionId: "petCaress" },
+			{ missionId: "earnMoney" }
+		]);
+
+		expect((await MissionSlot.findByPk(secondary.id))!.numberDone).toBe(1 + STREAK_MONEY);
+	});
+
+	it("pays once the last campaign mission completed by the rewards of the update completing the daily mission", async () => {
+		const player = await seed({
+			keycloakId: "daily-reentrant-last-campaign",
+			dailyMissionId: "commandMission",
+			weeklyScore: 0,
+			streakReward: {
+				moneyToWin: 0, pointsToWin: 0
+			}
+		});
+		// No campaign of today ends with a mission the rewards can progress: a one mission campaign stands for it
+		const lastMission = {
+			missionId: "earnMoney", missionVariant: 0, missionObjective: CAMPAIGN_OBJECTIVE, gemsToWin: 0, xpToWin: 0, moneyToWin: 0
+		};
+		const campaignSpy = vi.spyOn(loadProductionModule<CampaignDataModule>("data/Campaign").CampaignData, "getMissions")
+			.mockReturnValue([lastMission]);
+		await PlayerMissionsInfo.update({
+			campaignProgression: 1, campaignBlob: "0"
+		}, { where: { playerId: player.id } });
+		await MissionSlot.create({
+			...lastMission, playerId: player.id, numberDone: 0, expiresAt: null, pointsToWin: 0
+		});
+		// Already completed: its money completes the campaign mission
+		await MissionSlot.create({
+			playerId: player.id,
+			missionId: "maxTokensReached",
+			missionVariant: 0,
+			missionObjective: 1,
+			numberDone: 1,
+			expiresAt: new Date(Date.now() + IN_ONE_HOUR),
+			gemsToWin: 0,
+			xpToWin: 0,
+			pointsToWin: 0,
+			moneyToWin: CAMPAIGN_OBJECTIVE
+		});
+		const response: CrowniclesPacket[] = [];
+
+		try {
+			await MissionsController.update(await Player.findByPk(player.id, { rejectOnEmpty: true }), response, { missionId: "commandMission" });
+		}
+		finally {
+			campaignSpy.mockRestore();
+		}
+
+		const campaignRewards = (response.filter(packet => packet.constructor.name === "MissionsCompletedPacket") as MissionsCompletedPacket[])
+			.flatMap(packet => packet.missions)
+			.filter(mission => mission.missionType === MissionType.CAMPAIGN);
+		expect(campaignRewards).toHaveLength(1);
 	});
 });

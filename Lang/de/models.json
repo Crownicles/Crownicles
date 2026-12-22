@@ -1,4 +1,92 @@
 {
+  "alterations": {
+    "healthShare": {
+      "loss": "{emote:unitValues.lostHealth} Verlorene Lebenspunkte: **{{amount, number}}**.",
+      "damageBreakdown": "{{base, number}} + {{extra, number}}",
+      "extraDamage": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** erhöht den Schaden, den du erleidest.",
+      "title": "{{pseudo}}, dein Zustand wirkt sich auf deine Gesundheit aus",
+      "heal": "{emote:unitValues.health} LP erhalten: **{{affected, number}}** statt **{{nominal, number}}** {{reason}}.",
+      "reason": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_infectedWound": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**",
+      "reason_hypothermia": "durch den Zustand {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})**"
+    },
+    "remedySources": {
+      "recipeMerchants": "Rezept beim Bauern in der Ebene oder bei Gaspard Jo erhältlich",
+      "recipeProgression": "Rezept ab Charakterstufe {{requiredLevel}} oder nach {{requiredMissions}} Kampagnenmissionen",
+      "homeBed": "kostenlos in deiner Unterkunft",
+      "homeOrInn": "kostenlos in deiner Unterkunft oder gegen Bezahlung im Gasthaus",
+      "frozenInn": "im Gasthaus nach Begleichung deiner Schulden",
+      "anyInnMeal": "in einem Gasthaus in der Stadt",
+      "cityInn": "im Gasthaus dieser Stadt",
+      "anyInn": "im Gasthaus einer Stadt oder zu Hause"
+    },
+    "sheet": {
+      "healthPotion": "{emote:itemNatures.1} **Heiltrank**: −{{minutes}} Min. pro angegebenem Lebenspunkt, auch bei voller Gesundheit.",
+      "naturalEnd": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: {{time}}",
+      "naturalEndAfterEvent": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: am Ende des nächsten Ereignisses",
+      "naturalEndAfterDestination": "{emote:affectionSheet.naturalEnd} **Natürliches Ende**: bei der Wahl des nächsten Reiseziels",
+      "minimum": {
+        "eventEnd": "frühestens {{time}}, wenn das nächste Ereignis beendet ist",
+        "destinationChoice": "frühestens {{time}}, wenn das nächste Reiseziel gewählt wurde"
+      },
+      "fullCure": "Zustand vollständig geheilt",
+      "partialCure": "teilweise geheilt: {emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** bleibt",
+      "remedy": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}})",
+      "remedyAvailableIn": "{emote:alterationRemedies.{{remedy}}} **$t(models:alterations.remedies.{{remedy}})**: $t(models:alterations.remedySources.{{source}}) · Verfügbar {{time}}",
+      "remediesTitle": "**Heilmittel:**"
+    },
+    "names": {
+      "sleeping": "Schlafend",
+      "drunk": "Betrunken",
+      "freezing": "Durchgefroren",
+      "feetHurt": "Schmerzende Füße",
+      "hurt": "Verletzt",
+      "sick": "Krank",
+      "jailed": "Eingesperrt",
+      "injured": "Schwer verletzt",
+      "occupied": "Beschäftigt",
+      "starving": "Hungrig",
+      "confounded": "Benommen",
+      "scared": "Verängstigt",
+      "lost": "Verirrt",
+      "fished": "Angeln",
+      "working": "Bei der Arbeit",
+      "burning": "Verbrannt",
+      "tired": "Müde",
+      "slow": "Langsam",
+      "famished": "Ausgehungert",
+      "hypothermia": "Unterkühlung",
+      "terrified": "Panisch",
+      "deadDrunk": "Sturzbetrunken",
+      "infectedWound": "Infizierte Wunde",
+      "feverish": "Fiebrig",
+      "weakened": "Geschwächt",
+      "astray": "Orientierungslos"
+    },
+    "nameWithEmote": "{emote:effects.{{affectionId}}} $t(models:alterations.names.{{affectionId}})",
+    "effects": {
+      "fragile": "Du erleidest mehr Schaden.",
+      "healingMultiplier": "Heilung ist weniger wirksam.",
+      "maxHealthRatio": "Durch Heilung kann deine Gesundheit nicht über **{{healthCap, number}} %** des Höchstwerts steigen.",
+      "spreadHealthLossRatio": "Du verlierst nach und nach Lebenspunkte. Dieser Effekt lässt dir mindestens **{{minHealth, number}}** {emote:unitValues.health}.",
+      "randomDestination": "Dein nächstes Reiseziel wird zufällig für dich ausgewählt.",
+      "masksChoices": "Bei manchen Ereignissen ist der Text der Optionen verborgen. Die Schaltflächen funktionieren weiterhin.",
+      "randomBigEventChoiceChance": "Bei einem großen Ereignis kann eine zufällige Aktion deine Wahl ersetzen.",
+      "fearful": "Du kannst keinen Ranglistenkampf starten und nicht auf das Schiff zur Insel gehen. Andere Spieler können dich weiterhin angreifen.",
+      "disoriented": "Du kannst nicht an Bord des Schiffs deiner Gilde gehen.",
+      "hungry": "Du isst die nächste Ration für dein Haustier selbst.",
+      "sluggish": "Bei Ereignissen zählt deine Geschwindigkeit als **0**.",
+      "impairedJudgement": "Du kannst weder die Klasse wechseln noch eine Gilde gründen, ein Haustier kaufen oder verkaufen oder beim Notar etwas kaufen."
+    },
+    "remedies": {
+      "herbalTea": "$t(models:potions.98)",
+      "moonInfusion": "$t(models:potions.99)",
+      "hotSoup": "$t(models:potions.100)",
+      "healingBalm": "$t(models:potions.102)",
+      "bed": "Bett",
+      "meal": "Mahlzeit"
+    }
+  },
   "armors": {
     "0": "Kein Schild und keine Rüstung",
     "1": "Engi Deflektorschild",
@@ -1054,6 +1142,24 @@
     "webShotAttack": {
       "name_one": "Leinwandwurf Attacke",
       "name_other": "Leinwandwurf Attacken"
+    },
+    "woundStrike": {
+      "customMessage": "nutzt den Zustand seines Gegners aus und schlägt mit aller Kraft zu.",
+      "name_one": "Schlag in die Wunde",
+      "name_other": "Schläge in die Wunde"
+    },
+    "rivalSlash": {
+      "name_one": "Schnitt",
+      "name_other": "Schnitte"
+    },
+    "lowBlow": {
+      "name_one": "Unfairer Schlag",
+      "name_other": "Unfaire Schläge"
+    },
+    "overconfidence": {
+      "customMessage": "hält sich schon für den Sieger: Er lässt die Deckung sinken und schlägt schwächer zu. Sein Gegner nutzt das, um sich zu fangen.",
+      "name_one": "Selbstüberschätzung",
+      "name_other": "Selbstüberschätzungen"
     }
   },
   "leagues": {
@@ -1520,6 +1626,19 @@
       "prefix": "von"
     }
   },
+  "petTags": {
+    "flying": "kann fliegen",
+    "aquatic": "fühlt sich im Wasser wohl",
+    "nocturnal": "sieht im Dunkeln",
+    "fire": "beherrscht das Feuer",
+    "keenNose": "feine Nase",
+    "mount": "kann einen Reiter tragen",
+    "heavy": "sehr schwer",
+    "intimidating": "einschüchternd",
+    "climber": "klettert auf Bäume",
+    "grazer": "grast",
+    "diver": "taucht unter Wasser"
+  },
   "biomes": {
     "forest": "Wälder",
     "mountain": "Berg",
@@ -1787,6 +1906,10 @@
     "leviathan": {
       "name": "Leviathan",
       "description": "Der unbestrittene Herrscher der Ozeane, der himmlische Blitze beschwören und apokalyptische Fluten entfesseln kann. Seine scharfen Zähne zerfetzen alles, was sich ihm in den Weg stellt, und sein Hunger ist unersättlich. Manchmal wird er von blinder Wut getrieben und erzeugt einen so gewaltigen Mahlstrom, dass er nur eine Spur aus Trümmern und Stille hinterlässt."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "Ein kalter und schneller Duellant, der Brann den Titel des Arenameisters abgenommen hat. Er beobachtet seinen Gegner lange und schlägt dort zu, wo dieser schon verletzt ist."
     }
   },
   "objects": {
@@ -2194,7 +2317,11 @@
     "94": "ChocoChoc-Tafel",
     "95": "Erstaunlicher Mega-Geschwindigkeitstrank",
     "96": "Lauwarmer Kräutertee",
-    "97": "Schnelles Aufbrühen"
+    "97": "Schnelles Aufbrühen",
+    "98": "Heiltee",
+    "99": "Klarheitstee",
+    "100": "Heiße Suppe",
+    "102": "Heilsalbe"
   },
   "weapons": {
     "0": "Poing",
@@ -2323,7 +2450,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Talisman der Verankerung**.",
     "clone": "{emote:expedition.cloneTalisman} **Klon-Talisman**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Herz Sylvester**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Herz Sylvester**",
+    "veil": "{emote:expedition.veilTalisman} **Talisman des Schleiers**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1.",
@@ -2336,10 +2464,10 @@
     "levelUpDesc": "Die Gilde ist jetzt Level **{{level, number}}**!"
   },
   "players": {
-    "koTitle": "{{pseudo}}Sie wurden k.o. geschlagen!",
-    "koDesc": "{emote:effects.dead} Verwenden Sie den Befehl {command:respawn} , um das Spiel erneut zu starten.",
-    "koDmTitle": "Hallo Kämpfer!",
-    "koDmDesc": "Es scheint, dass Sie k.o. geschlagen wurden... {emote:effects.dead}\nDank unserer fortschrittlichen Technologie war es uns möglich, die Ereignisse so zu beeinflussen, dass Ihnen ein qualvoller Tod erspart blieb! {emote:other.tada}\nLeider ist die Operation kostspielig, sodass Ihr Punktestand durch diesen Tod beeinflusst wurde... \n\nUm das Spiel erneut zu starten, gehen Sie auf {command:respawn}.",
+    "koTitle": "{{pseudo}}, Sie wurden k. o. geschlagen!",
+    "koDesc": "{emote:effects.dead} Mit {command:respawn} können Sie sofort mit **{{percent, number}}%** Ihrer Lebenspunkte aufbrechen.\nBeim Ausruhen erholst du dich nach und nach. {{time}} hast du wieder alle Lebenspunkte.",
+    "koDmTitle": "Ihre Reise wurde unterbrochen",
+    "koDmDesc": "{emote:effects.dead} Sie wurden k. o. geschlagen. Mit {command:respawn} können Sie sofort mit **{{percent, number}}%** Ihrer Lebenspunkte wieder aufbrechen.\n\nWenn Sie liegen bleiben, kommen Sie nach und nach wieder zu Kräften. {{time}} haben Sie wieder alle Lebenspunkte.",
     "leavePVEIslandTitle": "{{pseudo}}Ohnmacht",
     "leavePVEIslandDescStart": "{emote:effects.confounded} Sie spüren, wie Ihre Kräfte Sie verlassen, Sie sind am Ende. Sie fallen ohnmächtig auf den Boden...\n\n{emote:unitValues.lostMoney} Verlorenes Geld: **{{moneyLost, number}}**",
     "leavePVEIslandMalusGuildPoints": "\n{emote:unitValues.guildPoint} Verlorene Gildenpunkte : **{{guildPointsLost, number}}**",
@@ -2646,7 +2774,11 @@
       "material_explosive_3": "Uralter Zünder",
       "material_wood_1": "Versteinertes Holz",
       "material_wood_2": "Verwunschener Wald",
-      "material_wood_3": "Wald des Weltenbaums"
+      "material_wood_3": "Wald des Weltenbaums",
+      "remedy_herbal_tea": "$t(models:potions.98)",
+      "remedy_moon_infusion": "$t(models:potions.99)",
+      "remedy_hot_soup": "$t(models:potions.100)",
+      "remedy_healing_balm": "$t(models:potions.102)"
     }
   }
 }

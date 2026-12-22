@@ -17,6 +17,7 @@ import {
 import { GardenAccessMode } from "../../../../../Lib/src/types/GardenAccessMode";
 import { ReactionCollectorGardenCompostReaction } from "../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import {GardenOperation} from "../../../../../Lib/src/types/Garden";
+import { Effect } from "../../../../../Lib/src/types/Effect";
 
 const reactionCollectorMockState = vi.hoisted(() => ({
 	endCallback: undefined as ((collector: {
@@ -104,7 +105,11 @@ describe("GardenCommand", () => {
 		getCumulativeEnergy: vi.fn(() => 100),
 		getMaxCumulativeEnergy: vi.fn(() => 200),
 		getHealth: vi.fn(() => 50),
-		getMaxHealth: vi.fn(() => 100)
+		getMaxHealth: vi.fn(() => 100),
+		getActivity: vi.fn(() => Effect.NO_EFFECT),
+		effectRemainingTime: vi.fn(() => 0),
+		getAffection: vi.fn(() => null),
+		affectionRemainingTime: vi.fn(() => 0)
 	};
 	const talismans = { hasRemoteHarvestTalisman: false };
 	const context = {};
@@ -115,6 +120,7 @@ describe("GardenCommand", () => {
 		reactionCollectorMockState.endCallback = undefined;
 		talismans.hasRemoteHarvestTalisman = false;
 		player.startTravelDate = new Date(0);
+		player.getActivity.mockReturnValue(Effect.NO_EFFECT);
 		vi.mocked(PlayerTalismansManager.getOfPlayer).mockResolvedValue(talismans as never);
 
 		vi.mocked(InventorySlots.getOfPlayer).mockResolvedValue([]);
@@ -246,6 +252,64 @@ describe("GardenCommand", () => {
 			player,
 			GardenAccessMode.READ_ONLY
 		);
+	});
+
+	it.each([Effect.SLEEPING, Effect.JAILED])("lets a player out of action (%s) only look at the garden", async activity => {
+		talismans.hasRemoteHarvestTalisman = true;
+		vi.mocked(Homes.getOfPlayer).mockResolvedValue({
+			id: 1,
+			level: 2,
+			cityId: "coco",
+			getLevel: () => ({
+				features: { gardenPlots: 1 }
+			})
+		} as never);
+		player.getCurrentCityId.mockReturnValue("coco");
+		player.getActivity.mockReturnValue(activity as never);
+
+		await new GardenCommand().execute([] as never, player as never, {} as never, context as never);
+
+		expect(buildGardenData).toHaveBeenCalledWith(
+			expect.any(Object),
+			expect.any(Object),
+			player,
+			GardenAccessMode.VIEW_ONLY
+		);
+	});
+
+	it("keeps the full garden for a busy player", async () => {
+		vi.mocked(Homes.getOfPlayer).mockResolvedValue({
+			id: 1,
+			level: 2,
+			cityId: "coco",
+			getLevel: () => ({
+				features: { gardenPlots: 1 }
+			})
+		} as never);
+		player.getCurrentCityId.mockReturnValue("coco");
+		player.getActivity.mockReturnValue(Effect.OCCUPIED as never);
+
+		await new GardenCommand().execute([] as never, player as never, {} as never, context as never);
+
+		expect(buildGardenData).toHaveBeenCalledWith(expect.any(Object), expect.any(Object), player, GardenAccessMode.FULL);
+	});
+
+	it("still refuses a player out of action away from home without the talisman", async () => {
+		vi.mocked(Homes.getOfPlayer).mockResolvedValue({
+			id: 1,
+			level: 2,
+			cityId: "coco",
+			getLevel: () => ({
+				features: { gardenPlots: 1 }
+			})
+		} as never);
+		player.getCurrentCityId.mockReturnValue("other-city");
+		player.getActivity.mockReturnValue(Effect.SLEEPING as never);
+
+		const response: { type: string; data: { reason: string } }[] = [];
+		await new GardenCommand().execute(response as never, player as never, {} as never, context as never);
+
+		expect(response[0].data.reason).toBe(GardenNoAccessReason.NO_TALISMAN);
 	});
 
 	it("handles compost reactions from the garden-only collector", async () => {

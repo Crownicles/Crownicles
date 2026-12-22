@@ -1,6 +1,6 @@
 import {
 	ActionRowBuilder, ButtonBuilder, ButtonStyle,
-	Message, parseEmoji
+	Message, MessageFlags, parseEmoji
 } from "discord.js";
 import { ICommand } from "../ICommand";
 import {
@@ -17,11 +17,12 @@ import {
 	CrowniclesNestedMenus, CrowniclesNestedMenu, CrowniclesNestedMenuCollector
 } from "../../messages/CrowniclesNestedMenus";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
+import { CrowniclesErrorEmbed } from "../../messages/CrowniclesErrorEmbed";
 import i18n from "../../translations/i18n";
 import { DisplayUtils } from "../../utils/DisplayUtils";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import {
-	ItemCategory, ItemConstants
+	EquipError, ItemCategory, ItemConstants
 } from "../../../../Lib/src/constants/ItemConstants";
 import { DiscordMQTT } from "../../bot/DiscordMQTT";
 import { PacketUtils } from "../../utils/PacketUtils";
@@ -173,6 +174,17 @@ function createMainMenuCollector(ctx: EquipMenuContext): (nestedMenus: Crownicle
  */
 
 /**
+ * Title of the reserve, with the number of items it holds out of its capacity.
+ */
+function buildReserveTitle(ctx: EquipMenuContext, categoryData: EquipCategoryData): string {
+	return i18n.t("commands:equip.reserveSection", {
+		lng: ctx.lng,
+		count: categoryData.reserveItems.length,
+		max: categoryData.maxReserveSlots
+	});
+}
+
+/**
  * Build a simplified swap section when there is exactly 1 equipped item and 1 reserve item.
  * Shows both items and a single swap button.
  */
@@ -188,7 +200,8 @@ function buildSwapSection(
 
 	let description = `\n\n${i18n.t("commands:equip.swapSection", { lng: ctx.lng })}`;
 	description += `\n${CrowniclesIcons.equipCommand.equipped} ${DisplayUtils.getItemDisplayWithStats(equippedDetails, ctx.lng)}`;
-	description += `\n${CrowniclesIcons.equipCommand.reserve} ${DisplayUtils.getItemDisplayWithStats(reserveDetails, ctx.lng)}`;
+	description += `\n\n${buildReserveTitle(ctx, categoryData)}`;
+	description += `\n${DisplayUtils.getItemDisplayWithStats(reserveDetails, ctx.lng)}`;
 
 	const button = new ButtonBuilder()
 		.setEmoji(parseEmoji(CrowniclesIcons.equipCommand.swap)!)
@@ -251,11 +264,7 @@ function buildReserveSection(
 	rows: ActionRowBuilder<ButtonBuilder>[],
 	startChoiceIndex: number
 ): string {
-	let description = `\n\n${i18n.t("commands:equip.reserveSection", {
-		lng: ctx.lng,
-		count: categoryData.reserveItems.length,
-		max: categoryData.maxReserveSlots
-	})}`;
+	let description = `\n\n${buildReserveTitle(ctx, categoryData)}`;
 
 	let choiceIndex = startChoiceIndex;
 	for (const item of categoryData.reserveItems) {
@@ -418,6 +427,20 @@ interface EquipActionParams {
 	nestedMenus: CrowniclesNestedMenus;
 }
 
+async function sendEquipActionError(ctx: EquipMenuContext, error: EquipError): Promise<void> {
+	await ctx.interaction.followUp({
+		embeds: [
+			new CrowniclesErrorEmbed(
+				ctx.interaction.user,
+				ctx.context,
+				ctx.interaction,
+				i18n.t(`commands:equip.errors.${error}`, { lng: ctx.lng })
+			)
+		],
+		flags: MessageFlags.Ephemeral
+	});
+}
+
 async function sendEquipAction({
 	ctx,
 	action,
@@ -435,6 +458,7 @@ async function sendEquipAction({
 			const response = responsePacket as unknown as CommandEquipActionRes;
 
 			if (!response.success) {
+				await sendEquipActionError(ctx, response.error ?? ItemConstants.EQUIP_ERRORS.INVALID);
 				return;
 			}
 

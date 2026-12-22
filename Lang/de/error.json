@@ -51,6 +51,7 @@
     "unlock": "Person freigeben",
     "witchChoose": "Entscheidung für eine Aktion für die Hexe",
     "altarSmallEvent": "Beitrag zum Altar des Orakels",
+    "arenaVeteranSmallEvent": "Antwort auf das von Brann angebotene Duell",
     "badPetSmallEvent": "Reaktion auf den feindseligen Zwerg Moltiar",
     "limogesSmallEvent": "Antwort auf die Fragen des Reisenden mit Kapuze"
   },
@@ -73,13 +74,28 @@
   "unknownPlayer": "Pseudo 404",
   "petNickNotValid": "Die Regeln für den Namen eines Vertrauten lauten wie folgt:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Die Regeln für die Beschreibung einer Gilde lauten wie folgt:\n$t(error:stringRules)",
-  "stringRules": "- Mindestens einen Buchstaben verwenden\n- Nicht mehr als zwei aufeinanderfolgende Leerzeichen verwenden\n- Sonderzeichen sind nicht erlaubt\n- Zwischen {{min}} und {{max}} Zeichen",
+  "stringRules": "- Mindestens einen Buchstaben verwenden\n- Keine zwei Leerzeichen und keine zwei Satzzeichen hintereinander\n- Nicht mehr als zwei Buchstaben mit Akzent hintereinander\n- Sonderzeichen sind nicht erlaubt\n- Zwischen {{min}} und {{max}} Zeichen",
   "notInAGuild": "Sie müssen zu einer Gilde gehören, um diesen Befehl ausführen zu können.",
   "notAuthorizedError": "Sie haben nicht die erforderlichen Berechtigungen, um diese Bestellung innerhalb Ihrer Gilde durchzuführen. Fragen Sie ggf. einen Ihrer Vorgesetzten.",
   "levelTooLow": "Sie müssen **level {{level, number}}** sein, um diesen Befehl zu verwenden! Kommen Sie später wieder!",
   "targetLevelTooLow": "Dieser Spieler muss **level {{level, number}}** sein, damit du diesen Befehl verwenden kannst!",
   "notAuthorizedRight": "Sie haben nicht die erforderlichen Berechtigungen, um diesen Befehl auszuführen.",
   "notPossibleWithoutStatus": "Sie benötigen unsere Dienste derzeit nicht",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} Aus Angst kannst du keinen Ranglistenkampf starten. Du kannst weiterhin einen Freundschaftskampf annehmen.",
+      "joinBoat": "{emote:effects.{{affectionId}}} Aus Angst kannst du nicht an Bord des Schiffs deiner Gilde gehen."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} Du hast dich verirrt und kannst nicht an Bord des Schiffs deiner Gilde gehen."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} Du brauchst einen klaren Kopf, um die Klasse zu wechseln.",
+      "petSale": "{emote:effects.{{affectionId}}} In diesem Zustand kannst du kein Haustier kaufen oder verkaufen.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Der Schreiber lässt dich in diesem Zustand keine Gilde gründen.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Der Notar verkauft dir in diesem Zustand keine Immobilie. Du kannst aber Schulden zurückzahlen."
+    }
+  },
   "effects": {
     "notStarted": {
       "self": "Sie haben das Abenteuer nicht begonnen!",

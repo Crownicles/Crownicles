@@ -28,10 +28,16 @@ import { GuildStatusChangeNotificationPacket } from "../../../Lib/src/packets/no
 import { EnergyFullNotificationPacket } from "../../../Lib/src/packets/notifications/EnergyFullNotificationPacket";
 import { DailyBonusNotificationPacket } from "../../../Lib/src/packets/notifications/DailyBonusNotificationPacket";
 import { ExpeditionFinishedNotificationPacket } from "../../../Lib/src/packets/notifications/ExpeditionFinishedNotificationPacket";
+import { GardenPlantReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenPlantReadyNotificationPacket";
+import { GardenAllPlantsReadyNotificationPacket } from "../../../Lib/src/packets/notifications/GardenAllPlantsReadyNotificationPacket";
+import { RoyalLetterNotificationPacket } from "../../../Lib/src/packets/notifications/RoyalLetterNotificationPacket";
+import { PlayerRecoveredNotificationPacket } from "../../../Lib/src/packets/notifications/PlayerRecoveredNotificationPacket";
+import { AlterationsEndedNotificationPacket } from "../../../Lib/src/packets/notifications/AlterationsEndedNotificationPacket";
 import { GDPRExportCompleteNotificationPacket } from "../../../Lib/src/packets/notifications/GDPRExportCompleteNotificationPacket";
 import { SexTypeShort } from "../../../Lib/src/constants/StringConstants";
 import { ZipArchive } from "archiver";
 import { DiscordConstants } from "../DiscordConstants";
+import { formatDefenderAffection } from "../utils/FightAffectionDisplayUtils";
 
 /**
  * Create a ZIP buffer from CSV files
@@ -176,7 +182,7 @@ export abstract class NotificationsHandler {
 				notificationContent = i18n.t("notifications:fightChallenge.description", {
 					lng,
 					attackerPseudo: await DisplayUtils.getEscapedUsername(packet.attackedByPlayerKeycloakId, lng)
-				});
+				}) + formatDefenderAffection(packet.defenderAffection, lng);
 				notificationType = NotificationsTypes.FIGHT_CHALLENGE;
 				break;
 			}
@@ -189,6 +195,42 @@ export abstract class NotificationsHandler {
 					petDisplay: `${petIcon} **${petName}**`
 				});
 				notificationType = NotificationsTypes.PET_EXPEDITION;
+				break;
+			}
+			case GardenPlantReadyNotificationPacket.name: {
+				const packet = notification.packet as GardenPlantReadyNotificationPacket;
+				notificationContent = i18n.t("bot:notificationGardenPlantReady", {
+					lng,
+					count: packet.plantIds.length,
+					plants: packet.plantIds.map(plantId => DisplayUtils.getPlantDisplay(plantId, lng)).join(", ")
+				});
+				notificationType = NotificationsTypes.GARDEN_PLANT_READY;
+				break;
+			}
+			case GardenAllPlantsReadyNotificationPacket.name: {
+				notificationContent = i18n.t("bot:notificationGardenAllPlantsReady", { lng });
+				notificationType = NotificationsTypes.GARDEN_ALL_PLANTS_READY;
+				break;
+			}
+			case RoyalLetterNotificationPacket.name: {
+				notificationContent = i18n.t("bot:notificationRoyalLetter", { lng });
+				notificationType = NotificationsTypes.ROYAL_LETTER;
+				break;
+			}
+			case PlayerRecoveredNotificationPacket.name: {
+				notificationContent = i18n.t("bot:notificationRecovered", { lng });
+				notificationType = NotificationsTypes.ALTERATIONS_ENDED;
+				break;
+			}
+			case AlterationsEndedNotificationPacket.name: {
+				const packet = notification.packet as AlterationsEndedNotificationPacket;
+				notificationContent = i18n.t("bot:notificationAlterationsEnded", {
+					lng,
+					alterations: packet.alterationIds.map(affectionId => i18n.t("models:alterations.nameWithEmote", {
+						lng, affectionId
+					})).join(", ")
+				});
+				notificationType = NotificationsTypes.ALTERATIONS_ENDED;
 				break;
 			}
 			case GDPRExportCompleteNotificationPacket.name: {
@@ -291,24 +333,28 @@ export abstract class NotificationsHandler {
 
 		const notificationTypeValue = notificationType.value(notificationConfiguration);
 
-		const channelAccess = await crowniclesClient.shard!.broadcastEval((client, context) =>
-			client.channels.fetch(context.channel)
-				.then(channel => {
-					if ((<BaseGuildTextChannel>channel).guild.shardId === client.shard!.ids[0]) {
-						(<TextChannel>channel).send(context.embedNotification);
-						return true;
+		const shard = crowniclesClient.shard;
+		const channelId = notificationTypeValue.channelId;
+		const channelAccess = !shard || !channelId
+			? []
+			: await shard.broadcastEval((client, context) =>
+				client.channels.fetch(context.channel)
+					.then(channel => {
+						if ((<BaseGuildTextChannel>channel).guild.shardId === client.shard?.ids[0]) {
+							(<TextChannel>channel).send(context.embedNotification);
+							return true;
+						}
+						return false;
+					})
+					.catch(() => false), {
+				context: {
+					channel: channelId,
+					embedNotification: {
+						content: getMention(user.id),
+						embeds: [embed]
 					}
-					return false;
-				})
-				.catch(() => false), {
-			context: {
-				channel: notificationTypeValue.channelId!,
-				embedNotification: {
-					content: getMention(user.id),
-					embeds: [embed]
 				}
-			}
-		});
+			});
 
 		if (!channelAccess.includes(true)) {
 			notificationType.changeSendTypeCallback(notificationConfiguration, NotificationSendTypeEnum.DM, "");

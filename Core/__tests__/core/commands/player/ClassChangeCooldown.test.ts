@@ -1,64 +1,54 @@
 import {
 	beforeEach, describe, expect, it, vi
 } from "vitest";
-import { ClassConstants } from "../../../../../Lib/src/constants/ClassConstants";
-import { secondsToMilliseconds } from "../../../../../Lib/src/utils/TimeUtils";
-import type { Player } from "../../../../src/core/database/game/models/Player";
-import type { MissionSlot } from "../../../../src/core/database/game/models/MissionSlot";
+import { classChangeCooldownUntil } from "../../../../src/commands/player/ClassChangeCooldown";
 import { MissionSlots } from "../../../../src/core/database/game/models/MissionSlot";
 import { LogsReadRequests } from "../../../../src/core/database/logs/LogsReadRequests";
-import { classChangeCooldownUntil } from "../../../../src/commands/player/ClassChangeCooldown";
+import { ClassConstants } from "../../../../../Lib/src/constants/ClassConstants";
+import type Player from "../../../../src/core/database/game/models/Player";
+import { secondsToMilliseconds } from "../../../../../Lib/src/utils/TimeUtils";
 
-vi.mock("../../../../src/core/database/game/models/MissionSlot", () => ({
-	MissionSlots: {getCampaignOfPlayer: vi.fn()}
-}));
-vi.mock("../../../../src/core/database/logs/LogsReadRequests", () => ({
-	LogsReadRequests: {getLastTimeThePlayerHasEditedHisClass: vi.fn()}
-}));
-vi.mock("../../../../src/data/Class", () => ({
-	ClassDataController: {instance: {getById: vi.fn(() => ({classGroup: 0}))}}
-}));
+const NOW = 1_800_000_000_000;
+const GROUP = 0;
+const COOLDOWN = secondsToMilliseconds(ClassConstants.TIME_BEFORE_CHANGE_CLASS[GROUP]);
 
-const RECRUIT = ClassConstants.CLASSES_ID.RECRUIT;
-
-function player(classId: number): Player {
-	return {id: 1, class: classId, keycloakId: "reset-newcomer"} as Player;
+function playerOfClass(classId: number): Player {
+	return {
+		id: 1, keycloakId: "player", class: classId
+	} as Player;
 }
 
-function campaign(missionId: string, completed = false): MissionSlot {
-	return {missionId, isCompleted: (): boolean => completed} as MissionSlot;
+function campaignMission(missionId: string, completed: boolean): void {
+	vi.spyOn(MissionSlots, "getCampaignOfPlayer").mockResolvedValue({
+		missionId, isCompleted: () => completed
+	} as never);
 }
 
-describe("class choice during the royal contest", () => {
+describe("class change cooldown", () => {
 	beforeEach(() => {
-		vi.clearAllMocks();
-		vi.mocked(MissionSlots.getCampaignOfPlayer).mockResolvedValue(campaign("chooseClass"));
-		vi.mocked(LogsReadRequests.getLastTimeThePlayerHasEditedHisClass).mockResolvedValue(new Date());
+		vi.restoreAllMocks();
+		vi.spyOn(Date, "now").mockReturnValue(NOW);
+		vi.spyOn(LogsReadRequests, "getLastTimeThePlayerHasEditedHisClass").mockResolvedValue(new Date(NOW - 1000));
 	});
 
-	it("allows a recruit on the first class mission despite class-change logs from a reset profile", async () => {
-		expect(await classChangeCooldownUntil(player(RECRUIT))).toBeNull();
-		expect(LogsReadRequests.getLastTimeThePlayerHasEditedHisClass).not.toHaveBeenCalled();
+	it("lets a recruit on the class choice mission choose at once, even with an old class change in the logs", async () => {
+		campaignMission("chooseClass", false);
+		expect(await classChangeCooldownUntil(playerOfClass(ClassConstants.CLASSES_ID.RECRUIT), GROUP)).toBeNull();
 	});
 
-	it("retains the cooldown before the class mission and once it is completed", async () => {
-		const changedAt = new Date();
-		vi.mocked(LogsReadRequests.getLastTimeThePlayerHasEditedHisClass).mockResolvedValue(changedAt);
-		vi.mocked(MissionSlots.getCampaignOfPlayer).mockResolvedValue(campaign("commandMap"));
-		expect(await classChangeCooldownUntil(player(RECRUIT)))
-			.toBe(changedAt.valueOf() + secondsToMilliseconds(ClassConstants.TIME_BEFORE_CHANGE_CLASS[0]));
-
-		vi.mocked(MissionSlots.getCampaignOfPlayer).mockResolvedValue(campaign("chooseClass", true));
-		expect(await classChangeCooldownUntil(player(RECRUIT))).toBeGreaterThan(Date.now());
+	it("keeps the cooldown of a recruit whose class choice mission is done", async () => {
+		campaignMission("chooseClass", true);
+		expect(await classChangeCooldownUntil(playerOfClass(ClassConstants.CLASSES_ID.RECRUIT), GROUP)).toBe(NOW - 1000 + COOLDOWN);
 	});
 
-	it("retains the cooldown for an experienced class even if a class mission is pending", async () => {
-		expect(await classChangeCooldownUntil(player(ClassConstants.CLASSES_ID.ESQUIRE))).toBeGreaterThan(Date.now());
+	it("keeps the cooldown of a player who already has a class", async () => {
+		const campaign = vi.spyOn(MissionSlots, "getCampaignOfPlayer");
+		expect(await classChangeCooldownUntil(playerOfClass(4), GROUP)).toBe(NOW - 1000 + COOLDOWN);
+		expect(campaign).not.toHaveBeenCalled();
 	});
 
-	it("has no cooldown when no class change was ever recorded", async () => {
-		vi.mocked(MissionSlots.getCampaignOfPlayer).mockResolvedValue(campaign("travelHours"));
-		vi.mocked(LogsReadRequests.getLastTimeThePlayerHasEditedHisClass).mockResolvedValue(new Date(0));
-		expect(await classChangeCooldownUntil(player(RECRUIT))).toBeNull();
+	it("lets a player change class once the cooldown is over", async () => {
+		vi.spyOn(LogsReadRequests, "getLastTimeThePlayerHasEditedHisClass").mockResolvedValue(new Date(NOW - COOLDOWN - 1));
+		expect(await classChangeCooldownUntil(playerOfClass(4), GROUP)).toBeNull();
 	});
 });

@@ -5,6 +5,9 @@ import { Guild } from "../database/game/models/Guild";
 import { GuildConstants } from "../../../../Lib/src/constants/GuildConstants";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { LogsDatabase } from "../database/logs/LogsDatabase";
+import { LogsQuestRequests } from "../database/logs/requests/LogsQuestRequests";
+import { notifyQuestStepCompleted } from "../quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
 import { MissionsController } from "../missions/MissionsController";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import {
@@ -96,6 +99,8 @@ export async function attachMemberUnderLock(
 		guild.save()
 	]);
 
+	// Read before logging the join, which is not awaited
+	const firstGuild = !await LogsQuestRequests.hasEverBeenInAGuild(member.keycloakId);
 	LogsDatabase.logGuildJoin(guild, member.keycloakId, addedByKeycloakId)
 		.then();
 	await MissionsController.update(member, response, { missionId: "joinGuild" });
@@ -104,5 +109,11 @@ export async function attachMemberUnderLock(
 		count: guild.level,
 		set: true
 	});
+	if (firstGuild) {
+		await notifyQuestStepCompleted(response, member, {
+			questId: QUEST_IDS.SEALED_LETTER,
+			stepId: "joinGuild"
+		});
+	}
 	return GUILD_ATTACH_RESULTS.OK;
 }

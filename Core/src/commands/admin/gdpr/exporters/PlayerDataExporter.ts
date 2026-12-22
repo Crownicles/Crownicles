@@ -20,6 +20,7 @@ import { Guilds } from "../../../../core/database/game/models/Guild";
 import { ScheduledDailyBonusNotification } from "../../../../core/database/game/models/ScheduledDailyBonusNotification";
 import { ScheduledReportNotification } from "../../../../core/database/game/models/ScheduledReportNotification";
 import { ScheduledExpeditionNotification } from "../../../../core/database/game/models/ScheduledExpeditionNotification";
+import { ScheduledGardenNotification } from "../../../../core/database/game/models/ScheduledGardenNotification";
 import { DwarfPetsSeen } from "../../../../core/database/game/models/DwarfPetsSeen";
 import { PlayerTalismans } from "../../../../core/database/game/models/PlayerTalismans";
 import { Material } from "../../../../core/database/game/models/Material";
@@ -31,6 +32,7 @@ import { HomeGardenSlots } from "../../../../core/database/game/models/HomeGarde
 import { HomePlantStorages } from "../../../../core/database/game/models/HomePlantStorage";
 import { PlayerCookingRecipe } from "../../../../core/database/game/models/PlayerCookingRecipe";
 import { PlayerCookingSpecialty } from "../../../../core/database/game/models/PlayerCookingSpecialty";
+import { PlayerApothecaryQuota } from "../../../../core/database/game/models/PlayerApothecaryQuota";
 import { GlobalBlessing } from "../../../../core/database/game/models/GlobalBlessing";
 
 type Player = Awaited<ReturnType<typeof Players.getByKeycloakId>>;
@@ -67,7 +69,7 @@ async function exportInventoryData(
 		})));
 	}
 
-	const inventorySlots = await InventorySlots.getOfPlayer(playerId);
+	const inventorySlots = await InventorySlots.getOfPlayer(playerId, true);
 	if (inventorySlots.length > 0) {
 		csvFiles["03_inventory_slots.csv"] = toCSV(inventorySlots.map(slot => ({
 			slotId: slot.slot,
@@ -138,6 +140,7 @@ async function exportMissionData(
 				campaignBlob: missionsInfo.campaignBlob,
 				royalLettersReceived: missionsInfo.royalLettersReceived,
 				lastRoyalLetterAt: missionsInfo.lastRoyalLetterAt,
+				royalLettersNotified: missionsInfo.royalLettersNotified,
 				appSeen: missionsInfo.appSeen,
 				pendingReveals: missionsInfo.pendingReveals,
 				createdAt: missionsInfo.createdAt,
@@ -224,6 +227,7 @@ async function exportScheduledNotifications(player: NonNullable<Player>, csvFile
 	const dailyBonusNotifs = await ScheduledDailyBonusNotification.findAll({ where: { playerId: player.id } });
 	const reportNotifs = await ScheduledReportNotification.findAll({ where: { playerId: player.id } });
 	const expeditionNotifs = await ScheduledExpeditionNotification.findAll({ where: { keycloakId: player.keycloakId } });
+	const gardenNotifs = await ScheduledGardenNotification.findAll({ where: { playerId: player.id } });
 
 	const notifications = [
 		...dailyBonusNotifs.map(n => ({
@@ -255,6 +259,17 @@ async function exportScheduledNotifications(player: NonNullable<Player>, csvFile
 			petId: n.petId,
 			petSex: n.petSex,
 			petNickname: n.petNickname ?? "",
+			scheduledAt: n.scheduledAt,
+			createdAt: n.createdAt,
+			updatedAt: n.updatedAt
+		})),
+		...gardenNotifs.map(n => ({
+			type: n.type,
+			mapId: "",
+			expeditionId: "",
+			petId: "",
+			petSex: "",
+			petNickname: "",
 			scheduledAt: n.scheduledAt,
 			createdAt: n.createdAt,
 			updatedAt: n.updatedAt
@@ -320,6 +335,9 @@ async function exportMiscData(
 				hasTalisman: talismans.hasTalisman,
 				hasCloneTalisman: talismans.hasCloneTalisman,
 				hasRemoteHarvestTalisman: talismans.hasRemoteHarvestTalisman,
+				hasVeilTalisman: talismans.hasVeilTalisman,
+				veilQuestStep: talismans.veilQuestStep,
+				veilQuestStepDate: talismans.veilQuestStepDate,
 				createdAt: talismans.createdAt,
 				updatedAt: talismans.updatedAt
 			}
@@ -439,7 +457,8 @@ async function exportPlayerCookingRecipes(playerId: number, csvFiles: GDPRCsvFil
 	if (recipes.length > 0) {
 		csvFiles["22_cooking_recipes.csv"] = toCSV(recipes.map(r => ({
 			recipeId: r.recipeId,
-			sourceMapId: r.sourceMapId
+			sourceMapId: r.sourceMapId,
+			firstDosePending: r.firstDosePending
 		})));
 	}
 }
@@ -448,6 +467,19 @@ async function exportPlayerCookingSpecialties(playerId: number, csvFiles: GDPRCs
 	const specialties = await PlayerCookingSpecialty.getOfPlayer(playerId);
 	if (specialties.length > 0) {
 		csvFiles["24_cooking_specialties.csv"] = toCSV(specialties.map(specialty => ({ recipeId: specialty.recipeId })));
+	}
+}
+
+async function exportApothecaryQuota(playerId: number, anonymizer: GDPRAnonymizer, csvFiles: GDPRCsvFiles): Promise<void> {
+	const quota = await PlayerApothecaryQuota.findByPk(playerId);
+	if (quota) {
+		csvFiles["25_apothecary_quota.csv"] = toCSV([
+			{
+				playerId: anonymizer.anonymizePlayerId(quota.playerId, true),
+				weekEnd: quota.weekEnd,
+				bought: quota.bought
+			}
+		]);
 	}
 }
 
@@ -485,14 +517,9 @@ async function exportGuildData(
 }
 
 /**
- * Exports player core data from the game database (files 01-23)
+ * 1. Player core data (REQUIRED under GDPR Art. 15)
  */
-export async function exportPlayerData(
-	player: NonNullable<Player>,
-	anonymizer: GDPRAnonymizer,
-	csvFiles: GDPRCsvFiles
-): Promise<void> {
-	// 1. Player core data (REQUIRED under GDPR Art. 15)
+function exportPlayerCoreData(player: NonNullable<Player>, anonymizer: GDPRAnonymizer, csvFiles: GDPRCsvFiles): void {
 	csvFiles["01_player.csv"] = toCSV([
 		{
 			anonymizedId: anonymizer.getAnonymizedPlayerId(),
@@ -511,10 +538,26 @@ export async function exportPlayerData(
 			effectId: player.effectId,
 			effectEndDate: player.effectEndDate,
 			effectDuration: player.effectDuration,
+			affectionId: player.affectionId,
+			affectionStartDate: player.affectionStartDate,
+			affectionEndDate: player.affectionEndDate,
+			affectionLastsUntilTrigger: player.affectionLastsUntilTrigger,
+			affectionHealthLost: player.affectionHealthLost,
+			rationEatenAt: player.rationEatenAt,
+			affectionInheritedFrom: player.affectionInheritedFrom,
 			defenseGloryPoints: player.defenseGloryPoints,
 			attackGloryPoints: player.attackGloryPoints,
 			gloryPointsLastSeason: player.gloryPointsLastSeason,
+			guardGloryPoints: player.guardGloryPoints,
 			rage: player.rage,
+			karma: player.karma,
+			debt: player.debt,
+			deathEffectId: player.deathEffectId,
+			deathEffectLostTime: player.deathEffectLostTime,
+			recentRepairBills: player.recentRepairBills,
+			convalescenceNotified: player.convalescenceNotified,
+			activityEndPending: player.activityEndPending,
+			affectionEndPending: player.affectionEndPending,
 			fightPointsLost: player.fightPointsLost,
 			fightCountdown: player.fightCountdown,
 			mapLinkId: player.mapLinkId,
@@ -524,6 +567,7 @@ export async function exportPlayerData(
 			lastActivityAt: player.lastActivityAt,
 			lastPetFree: player.lastPetFree,
 			nextEvent: player.nextEvent,
+			pendingTimeGain: player.pendingTimeGain,
 			lastMealAt: player.lastMealAt,
 			cookingLevel: player.cookingLevel,
 			cookingExperience: player.cookingExperience,
@@ -537,6 +581,18 @@ export async function exportPlayerData(
 			updatedAt: player.updatedAt
 		}
 	]);
+}
+
+/**
+ * Exports player core data from the game database (files 01-25)
+ */
+export async function exportPlayerData(
+	player: NonNullable<Player>,
+	anonymizer: GDPRAnonymizer,
+	csvFiles: GDPRCsvFiles
+): Promise<void> {
+	// 1. Player core data (REQUIRED under GDPR Art. 15)
+	exportPlayerCoreData(player, anonymizer, csvFiles);
 
 	// 2-4. Inventory data
 	await exportInventoryData(player.id, csvFiles);
@@ -552,4 +608,6 @@ export async function exportPlayerData(
 
 	// 13-14. Guild data
 	await exportGuildData(player, anonymizer, csvFiles);
+
+	await exportApothecaryQuota(player.id, anonymizer, csvFiles);
 }

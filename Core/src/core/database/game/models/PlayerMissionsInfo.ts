@@ -56,8 +56,11 @@ export class PlayerMissionsInfo extends Model {
 	/** Letters of the king already delivered during the newcomer's first week. */
 	declare royalLettersReceived: number;
 
-	/** When the last letter came, or when the royal mail started counting days for this player. */
+	/** When the last letter came, or when the royal mail started counting for this player. */
 	declare lastRoyalLetterAt: Date | null;
+
+	/** Number of the last letter whose arrival was notified to the player, so that a letter is announced once. */
+	declare royalLettersNotified: number;
 
 	/** Bitmask of what the app has already shown this character, see `APP_STATE_FLAGS`. */
 	declare appSeen: number;
@@ -200,6 +203,10 @@ export function initModel(sequelize: Sequelize): void {
 		lastRoyalLetterAt: {
 			type: DataTypes.DATE,
 			defaultValue: null
+		},
+		royalLettersNotified: {
+			type: DataTypes.INTEGER,
+			defaultValue: 0
 		},
 		appSeen: {
 			type: DataTypes.INTEGER.UNSIGNED,

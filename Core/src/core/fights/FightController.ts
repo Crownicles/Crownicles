@@ -10,6 +10,7 @@ import { FighterStatus } from "./FighterStatus";
 import { FightOvertimeBehavior } from "./FightOvertimeBehavior";
 import { MonsterFighter } from "./fighter/MonsterFighter";
 import { PlayerFighter } from "./fighter/PlayerFighter";
+import { PlayerBaseFighter } from "./fighter/PlayerBaseFighter";
 import { PVEConstants } from "../../../../Lib/src/constants/PVEConstants";
 import {
 	CrowniclesPacket, PacketContext
@@ -105,6 +106,7 @@ export class FightController {
 		if (!this.silentMode) {
 			this._fightView.introduceFight(response, this.fighters[0] as PlayerFighter | AiPlayerFighter, this.fighters[1] as MonsterFighter | AiPlayerFighter);
 		}
+		this.applyAffectionStartingStates(response);
 
 		// The player with the highest speed starts the fight
 		if (this.fighters[1].getSpeed() > this.fighters[0].getSpeed() || RandomUtils.crowniclesRandom.bool() && this.fighters[1].getSpeed() === this.fighters[0].getSpeed()) {
@@ -113,6 +115,17 @@ export class FightController {
 		this.state = FightState.RUNNING;
 		this._fightView.displayFightStatus(response);
 		await this.prepareNextTurn(response);
+	}
+
+	/**
+	 * Give each fighter the starting state of its affection before the first turn, and tell it in the history, set or avoided
+	 * @param response
+	 */
+	private applyAffectionStartingStates(response: CrowniclesPacket[]): void {
+		for (const fighter of this.fighters) {
+			fighter.applyAffectionStartingState();
+			this._fightView.addAffectionStartingStateToHistory(response, fighter);
+		}
 	}
 
 	/**
@@ -151,6 +164,14 @@ export class FightController {
 	}
 
 	/**
+	 * Get the opponent of a fighter of this fight
+	 * @param fighter
+	 */
+	public getOpponentOf(fighter: Fighter): PlayerFighter | MonsterFighter | AiPlayerFighter {
+		return this.fighters[0] === fighter ? this.fighters[1] : this.fighters[0];
+	}
+
+	/**
 	 * Get the fighter that is not the fight initiator
 	 * @returns
 	 */
@@ -164,6 +185,9 @@ export class FightController {
 	 * @param bug true if the fight has bugged
 	 */
 	public async endFight(response: CrowniclesPacket[], bug = false): Promise<void> {
+		if (this.isClosed()) {
+			return;
+		}
 		this.state = bug ? FightState.BUG : FightState.FINISHED;
 
 		this.checkNegativeEnergy();
@@ -194,6 +218,9 @@ export class FightController {
 	 * @param response {CrowniclesPacket[]}
 	 */
 	public async endBugFight(response: CrowniclesPacket[]): Promise<void> {
+		if (this.isClosed()) {
+			return;
+		}
 		for (const fighter of this.fighters) {
 			fighter.unblock();
 			if (fighter instanceof PlayerFighter) {
@@ -308,10 +335,10 @@ export class FightController {
 	/**
 	 * Execute a pet assistance
 	 * @param petAssistance
+	 * @param attacker The playing fighter, owner of the pet
 	 * @param response
 	 */
-	private async executePetAssistance(petAssistance: PetAssistance, response: CrowniclesPacket[]): Promise<void> {
-		const attacker = this.getPlayingFighter()!;
+	private async executePetAssistance(petAssistance: PetAssistance, attacker: PlayerFighter | AiPlayerFighter, response: CrowniclesPacket[]): Promise<void> {
 		const defender = this.getDefendingFighter()!;
 		const result = await petAssistance.execute(attacker, defender, this.turn, this);
 		if (!result) {
@@ -381,6 +408,22 @@ export class FightController {
 	}
 
 	/**
+	 * Execute the action the waiting fighter reacts with to the state of the playing one, if any, without using a turn
+	 */
+	private executeOpponentReaction(response: CrowniclesPacket[]): void {
+		const playingFighter = this.getPlayingFighter();
+		if (!playingFighter) {
+			return;
+		}
+		const opponent = this.getOpponentOf(playingFighter);
+		const reaction = opponent.getReactionTo(playingFighter);
+		if (reaction) {
+			const result = reaction.use(opponent, playingFighter, this.turn, this);
+			this._fightView.addActionToHistory(response, opponent, reaction, result);
+		}
+	}
+
+	/**
 	 * Execute a turn of a fight
 	 */
 	private async prepareNextTurn(response: CrowniclesPacket[]): Promise<void> {
@@ -388,10 +431,12 @@ export class FightController {
 			this.increaseDamagesPve(this.turn);
 		}
 
+		this.executeOpponentReaction(response);
+
 		const currentFighter = this.getPlayingFighter();
-		if ((currentFighter instanceof AiPlayerFighter || currentFighter instanceof PlayerFighter) && currentFighter.pet) {
+		if (currentFighter instanceof PlayerBaseFighter && currentFighter.pet) {
 			for (const petAction of getPetBehaviors(currentFighter.pet.typeId)) {
-				await this.executePetAssistance(petAction, response);
+				await this.executePetAssistance(petAction, currentFighter, response);
 				if (this.state !== FightState.RUNNING) {
 					break;
 				}
@@ -533,6 +578,13 @@ export class FightController {
 				.isDeadOrBug()
 			|| this.getDefendingFighter()!
 				.isDeadOrBug());
+	}
+
+	/**
+	 * Check if endFight has already run, unlike hadEnded which is also true when a fighter just died and the fight still has to be ended
+	 */
+	private isClosed(): boolean {
+		return this.state === FightState.FINISHED || this.state === FightState.BUG;
 	}
 }
 

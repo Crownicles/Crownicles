@@ -1,6 +1,6 @@
 /**
- * The royal contest that walks a newcomer through their first hours. Its trials are the first
- * campaign missions, in campaign order; a Core test keeps both lists equal.
+ * The first campaign missions, which teach a newcomer the game in the order they meet it, grouped by the trials the
+ * mobile app shows. A Core test keeps this list equal to the first missions of the campaign.
  */
 export const ONBOARDING_TRIALS = [
 	{
@@ -17,6 +17,7 @@ export const ONBOARDING_TRIALS = [
 			"findOrBuyItem",
 			"drinkPotion",
 			"commandMap",
+			"commandHelp",
 			"visitCityNpc"
 		]
 	},
@@ -29,6 +30,8 @@ export const ONBOARDING_TRIALS = [
 export type OnboardingTrial = typeof ONBOARDING_TRIALS[number];
 export type OnboardingTrialId = OnboardingTrial["id"];
 export type OnboardingMissionId = OnboardingTrial["missions"][number];
+
+export const ONBOARDING_MISSIONS: readonly OnboardingMissionId[] = ONBOARDING_TRIALS.flatMap(trial => [...trial.missions]);
 
 /**
  * Hours each royal letter waits after the previous one (the first after the report that starts the count):
@@ -45,8 +48,8 @@ const ROYAL_LETTER_DELAYS_HOURS = [
 ] as const;
 
 export abstract class OnboardingConstants {
-	/** Campaign positions 1 to this one form the contest; a newcomer is onboarding while one of them is current. */
-	static readonly CAMPAIGN_LENGTH = ONBOARDING_TRIALS.reduce((length, trial) => length + trial.missions.length, 0);
+	/** Campaign positions 1 to this one teach the game; a newcomer is onboarding while one of them is current. */
+	static readonly CAMPAIGN_LENGTH = ONBOARDING_MISSIONS.length;
 
 	/** The stop that teaches a mission: while it is the current one, the next stop of the trip is this small event, once. */
 	static readonly TEACHING_SMALL_EVENTS: Partial<Record<OnboardingMissionId, string>> = {
@@ -54,7 +57,7 @@ export abstract class OnboardingConstants {
 		drinkPotion: "findPotion"
 	};
 
-	/** Experience a single report may give while the player travels inside the king's castle, before the road to a first city. */
+	/** Experience a single report may give on the newcomer's way through the king's castle, before the road to a first city. */
 	static readonly KING_CASTLE_MAX_REPORT_EXPERIENCE = 15;
 
 	/** Small events kept off the road of a newcomer: empty stops, severe setbacks, and later mechanics. */
@@ -65,7 +68,8 @@ export abstract class OnboardingConstants {
 		"expeditionAdvice",
 		"ultimateFoodMerchant",
 		"altar",
-		"dwarfPetFan"
+		"dwarfPetFan",
+		"arenaVeteran"
 	];
 
 	/** The king writes to the newcomer during their first week, often at first and then about daily, spreading the starting purse over it. */
@@ -75,7 +79,7 @@ export abstract class OnboardingConstants {
 		TOKENS: 20,
 		MONEY: 2000,
 
-		/** The last letter closes the contest week with a few gems on top. */
+		/** The last letter closes the first week with a few gems on top. */
 		FINAL_GEMS: 5
 	} as const;
 }

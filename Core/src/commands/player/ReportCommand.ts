@@ -2,13 +2,12 @@ import {
 	CrowniclesPacket, makePacket, PacketContext
 } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	CommandReportBuyHealCannotHealOccupiedPacketRes,
-	CommandReportBuyHealNoAlterationPacketRes,
-	CommandReportBuyHealPacketReq,
 	CommandReportEquipmentChangedRes,
 	CommandReportPacketReq,
+	CommandReportSetOffPacketReq,
 	CommandReportStayInCity,
-	CommandReportUseTokensPacketReq
+	CommandReportUseTokensPacketReq,
+	CommandReportWakeUpPacketReq
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { Player } from "../../core/database/game/models/Player";
 import { Maps } from "../../core/maps/Maps";
@@ -30,6 +29,7 @@ import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { PacketUtils } from "../../core/utils/PacketUtils";
 import { ReactionCollectorRefuseReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import {
@@ -39,6 +39,7 @@ import {
 	ReactionCollectorCity,
 	ReactionCollectorCityBuyHomeReaction,
 	ReactionCollectorCityData,
+	ReactionCollectorDoctorReaction,
 	ReactionCollectorCityMoveHomeReaction,
 	ReactionCollectorCityShopReaction,
 	ReactionCollectorCityUpgradeHomeReaction,
@@ -58,13 +59,15 @@ import {
 	ReactionCollectorScrapDealerRecycleReaction,
 	ReactionCollectorRoyalBlacksmithMenuReaction,
 	ReactionCollectorRoyalBlacksmithUpgradeReaction,
+	ReactionCollectorRoyalBlacksmithVeilSettingReaction,
 	ReactionCollectorGardenHarvestReaction,
 	ReactionCollectorGardenWaterReaction,
 	ReactionCollectorGardenCompostReaction,
 	ReactionCollectorGuildDomainMenuReaction,
 	ReactionCollectorGuildDomainNotaryReaction,
 	ReactionCollectorApartmentBuyReaction,
-	ReactionCollectorApartmentClaimRentReaction
+	ReactionCollectorApartmentClaimRentReaction,
+	ReactionCollectorNotaryRepayDebtReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import {
 	Guild, Guilds
@@ -79,18 +82,31 @@ import {
 import { Homes } from "../../core/database/game/models/Home";
 import { Materials } from "../../core/database/game/models/Material";
 import {
-	createBuyHealCollector,
 	createUseTokensCollector,
-	validateBuyHealRequest,
 	validateUseTokensRequest
-} from "../../core/report/ReportTokenHealService";
+} from "../../core/report/ReportTokenService";
 import { openTokenMerchant } from "../../core/report/ReportTokenMerchantService";
-import { hidesTokenOffer } from "../../core/onboarding/OnboardingTokens";
-import { getAvailableCityServices } from "../../core/report/ReportCityServiceAvailability";
 import {
-	HEAL_VALIDATION_REASONS, USE_TOKENS_VALIDATION_REASONS
-} from "../../core/report/ReportValidationConstants";
-import { executeSmallEvent } from "../../core/report/ReportSmallEventService";
+	handleSetOff, handleWakeUp
+} from "../../core/report/ReportActivityExitService";
+import {
+	buildCityRestData, getAvailableCityServices
+} from "../../core/report/ReportCityServiceAvailability";
+import { USE_TOKENS_VALIDATION_REASONS } from "../../core/report/ReportValidationConstants";
+import {
+	cureAffectionUnderLock, endFinishedAlterationsUnderLock, runUnderAlterationsLock
+} from "../../core/alterations/PlayerAlterations";
+import {
+	buildCityAlterationData, findCityClosingAlteration, refuseCityReaction
+} from "../../core/alterations/CityAlterations";
+import { ALTERATION_REMEDIES } from "../../../../Lib/src/constants/AlterationConstants";
+import { splitInventorySlots } from "../../core/utils/ItemSlotUtils";
+import {
+	getDoctorPrice, handleDoctorReaction
+} from "../../core/report/ReportCityDoctorService";
+import {
+	executeSmallEvent, getSmallEventToForce
+} from "../../core/report/ReportSmallEventService";
 import { chooseDestination } from "../../core/report/ReportDestinationService";
 import {
 	getRewardedCityStayMinutes, leaveCityUnderLock
@@ -110,8 +126,10 @@ import {
 import {
 	CityNestedMenuId, CityNestedMenuIds
 } from "../../../../Lib/src/constants/CityNestedMenuIds";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 const CITY_REACTION_MENU_MASK = new Map<string, number>([
+	[ReactionCollectorDoctorReaction.name, CityMenuMask.DOCTOR],
 	[ReactionCollectorInnMealReaction.name, CityMenuMask.INN],
 	[ReactionCollectorInnRoomReaction.name, CityMenuMask.INN],
 	[ReactionCollectorBlacksmithMenuReaction.name, CityMenuMask.BLACKSMITH],
@@ -121,12 +139,14 @@ const CITY_REACTION_MENU_MASK = new Map<string, number>([
 	[ReactionCollectorScrapDealerRecycleReaction.name, CityMenuMask.SCRAP_DEALER],
 	[ReactionCollectorRoyalBlacksmithMenuReaction.name, CityMenuMask.ROYAL_BLACKSMITH],
 	[ReactionCollectorRoyalBlacksmithUpgradeReaction.name, CityMenuMask.ROYAL_BLACKSMITH],
+	[ReactionCollectorRoyalBlacksmithVeilSettingReaction.name, CityMenuMask.ROYAL_BLACKSMITH],
 	[ReactionCollectorUpgradeItemReaction.name, CityMenuMask.HOME],
 	[ReactionCollectorEnchantReaction.name, CityMenuMask.ENCHANTER],
 	[ReactionCollectorEnchanterDisenchantReaction.name, CityMenuMask.ENCHANTER],
 	[ReactionCollectorCityShopReaction.name, CityMenuMask.SHOP],
 	[ReactionCollectorApartmentBuyReaction.name, CityMenuMask.NOTARY],
 	[ReactionCollectorApartmentClaimRentReaction.name, CityMenuMask.NOTARY],
+	[ReactionCollectorNotaryRepayDebtReaction.name, CityMenuMask.NOTARY],
 	[ReactionCollectorCityBuyHomeReaction.name, CityMenuMask.HOME],
 	[ReactionCollectorCityUpgradeHomeReaction.name, CityMenuMask.HOME],
 	[ReactionCollectorCityMoveHomeReaction.name, CityMenuMask.HOME],
@@ -144,6 +164,7 @@ import {
 } from "../../core/report/ReportBlacksmithService";
 import { buildRoyalBlacksmithData } from "../../core/report/ReportRoyalBlacksmithService";
 import { handleRoyalBlacksmithUpgradeReaction } from "../../core/report/ReportCityRoyalBlacksmithService";
+import { handleVeilSettingReaction } from "../../core/report/ReportCityVeilSettingService";
 import {
 	buildAvailableEnchanterData,
 	buildHomeData,
@@ -167,14 +188,19 @@ import {
 import { handleGuildDomainNotaryReaction } from "../../core/report/ReportCityGuildDomainService";
 import { handleGardenCompostReaction } from "../../core/report/ReportGardenService";
 import {
+	buildNotaryDebtData,
 	handleApartmentBuyReaction,
-	handleApartmentClaimRentReaction
+	handleApartmentClaimRentReaction,
+	handleNotaryRepayDebtReaction
 } from "../../core/report/ReportCityNotaryService";
 import { deliverRoyalLetter } from "../../core/onboarding/RoyalMail";
+import { hidesTokenOffer } from "../../core/onboarding/OnboardingTokens";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 /**
  * Handle the case where the player is stationary inside a city.
- * Shows the city menu when no alteration is active, otherwise the resting/travel screen.
+ * Shows the city menu unless an alteration keeps it closed (an activity: an affection leaves it open), otherwise the
+ * screen of the activity with its exits.
  * @returns true if the request was handled and the caller must return early
  */
 async function tryHandleStationaryInCity(params: {
@@ -183,16 +209,15 @@ async function tryHandleStationaryInCity(params: {
 	player: Player;
 	currentDate: Date;
 	city: City | undefined;
-	currentEffectFinished: boolean;
 	forceSpecificEvent: number;
 }): Promise<boolean> {
 	const {
-		context, response, player, currentDate, city, currentEffectFinished, forceSpecificEvent
+		context, response, player, currentDate, city, forceSpecificEvent
 	} = params;
 	if (!city || !player.insideCity) {
 		return false;
 	}
-	if (currentEffectFinished) {
+	if (!findCityClosingAlteration(player, currentDate)) {
 		await sendCityCollector(context, response, player, city, { forceSpecificEvent });
 	}
 	else {
@@ -200,6 +225,18 @@ async function tryHandleStationaryInCity(params: {
 		BlockingUtils.unblockPlayer(player.keycloakId, BlockingConstants.REASONS.REPORT_COMMAND);
 	}
 	return true;
+}
+
+/**
+ * Arriving in a city cures the affections it cures (lost, scared)
+ */
+async function cureOnCityArrival(player: Player, response: CrowniclesPacket[]): Promise<void> {
+	await runUnderAlterationsLock(player, async lockedPlayer => {
+		await cureAffectionUnderLock(lockedPlayer, ALTERATION_REMEDIES.CITY_ARRIVAL, {
+			response,
+			notify: true
+		});
+	});
 }
 
 /**
@@ -237,8 +274,9 @@ async function continueTravelOrEvent(
 	forceSmallEvent: string | null
 ): Promise<void> {
 	const currentEffectFinished = player.currentEffectFinished(currentDate);
-	if (forceSmallEvent || await needSmallEvent(player, currentDate)) {
-		await executeSmallEvent(response, player, context, forceSmallEvent);
+	const smallEvent = getSmallEventToForce(player, forceSmallEvent, currentEffectFinished);
+	if (smallEvent || await needSmallEvent(player, currentDate)) {
+		await executeSmallEvent(response, player, context, smallEvent);
 	}
 	else if (!currentEffectFinished) {
 		await sendTravelPath(player, response, currentDate, player.effectId);
@@ -257,6 +295,7 @@ async function continueTravelOrEvent(
 
 export default class ReportCommand {
 	@commandRequires(CommandReportPacketReq, {
+		action: BLOCKABLE_ACTIONS.REPORT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -280,20 +319,24 @@ export default class ReportCommand {
 
 		const currentDate = new Date();
 
-		const currentEffectFinished = player.currentEffectFinished(currentDate);
-		if (player.effectId !== Effect.NO_EFFECT.id && currentEffectFinished) {
-			await MissionsController.update(player, response, { missionId: "recoverAlteration" });
-		}
-
+		// The alterations whose time is over end here, told at the start of the report
+		await runUnderAlterationsLock(player, lockedPlayer => endFinishedAlterationsUnderLock(lockedPlayer, {
+			response,
+			notify: true,
+			date: currentDate
+		}));
 		const destinationId = player.getDestinationId();
 		const city = destinationId === null ? undefined : CityDataController.instance.getCityByMapId(destinationId);
 		if (await tryHandleStationaryInCity({
-			context, response, player, currentDate, city, currentEffectFinished, forceSpecificEvent
+			context, response, player, currentDate, city, forceSpecificEvent
 		})) {
 			return;
 		}
 
 		if (Maps.isArrived(player, currentDate)) {
+			if (city) {
+				await cureOnCityArrival(player, response);
+			}
 			await handleArrival(context, response, player, forceSpecificEvent);
 			return;
 		}
@@ -302,6 +345,7 @@ export default class ReportCommand {
 	}
 
 	@commandRequires(CommandReportUseTokensPacketReq, {
+		action: BLOCKABLE_ACTIONS.REPORT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -328,31 +372,38 @@ export default class ReportCommand {
 		createUseTokensCollector(player, validation.tokenCost, context, response);
 	}
 
-	@commandRequires(CommandReportBuyHealPacketReq, {
+	/**
+	 * Wake up before the end of the sleep, from the report or from the refusal of a command
+	 */
+	@commandRequires(CommandReportWakeUpPacketReq, {
+		action: BLOCKABLE_ACTIONS.REPORT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
-	static buyHeal(
+	static async wakeUp(
 		response: CrowniclesPacket[],
 		player: Player,
-		_packet: CommandReportBuyHealPacketReq,
-		context: PacketContext
-	): void {
-		const currentDate = new Date();
-		const validation = validateBuyHealRequest(player, currentDate);
+		_packet: CommandReportWakeUpPacketReq
+	): Promise<void> {
+		await handleWakeUp(player, response);
+	}
 
-		if (!validation.valid) {
-			if ("reason" in validation && validation.reason === HEAL_VALIDATION_REASONS.NO_ALTERATION) {
-				response.push(makePacket(CommandReportBuyHealNoAlterationPacketRes, {}));
-			}
-			else if ("reason" in validation && validation.reason === HEAL_VALIDATION_REASONS.OCCUPIED) {
-				response.push(makePacket(CommandReportBuyHealCannotHealOccupiedPacketRes, {}));
-			}
-			return;
-		}
-
-		createBuyHealCollector(player, validation.healPrice, context, response);
+	/**
+	 * Set off again on sore feet, from the report or from the refusal of a command
+	 */
+	@commandRequires(CommandReportSetOffPacketReq, {
+		action: BLOCKABLE_ACTIONS.REPORT,
+		notBlocked: true,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
+		whereAllowed: CommandUtils.WHERE.EVERYWHERE
+	})
+	static async setOff(
+		response: CrowniclesPacket[],
+		player: Player,
+		_packet: CommandReportSetOffPacketReq
+	): Promise<void> {
+		await handleSetOff(player, response);
 	}
 }
 
@@ -484,6 +535,11 @@ async function runListedEquipmentAction(
 
 const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => Promise<void>>([
 	[
+		ReactionCollectorDoctorReaction.name, async (params): Promise<void> => {
+			await handleDoctorReaction(params.player, params.city, params.collectorData as ReactionCollectorCityData, params.response);
+		}
+	],
+	[
 		ReactionCollectorExitCityReaction.name, async (params): Promise<void> => {
 			let cityStayScore = 0;
 			await withLockedPlayerAndMissionsSafe(params.player, "report.exitCity", async lockedPlayer => {
@@ -611,6 +667,11 @@ const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => P
 			));
 		}
 	],
+	[
+		ReactionCollectorRoyalBlacksmithVeilSettingReaction.name, async (params): Promise<void> => {
+			await handleVeilSettingReaction(params.player, params.response);
+		}
+	],
 	[ReactionCollectorGardenHarvestReaction.name, NOOP_REACTION],
 	[ReactionCollectorGardenWaterReaction.name, NOOP_REACTION],
 	[
@@ -638,13 +699,47 @@ const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => P
 				params.response
 			);
 		}
+	],
+	[
+		ReactionCollectorNotaryRepayDebtReaction.name, async (params): Promise<void> => {
+			const { notaryDebt } = params.collectorData as ReactionCollectorCityData;
+			if (!notaryDebt) {
+				PacketUtils.pushInternalError(params.response, "Missing notary repayment offer");
+				return;
+			}
+			await handleNotaryRepayDebtReaction(params.player, notaryDebt, params.response);
+		}
 	]
+]);
+
+/**
+ * City reactions that spend the money of the player: refused while it is frozen by a debt at the notary
+ */
+const MONEY_SPENDING_CITY_REACTIONS: ReadonlySet<string> = new Set([
+	ReactionCollectorDoctorReaction.name,
+	ReactionCollectorInnMealReaction.name,
+	ReactionCollectorInnRoomReaction.name,
+	ReactionCollectorEnchantReaction.name,
+	ReactionCollectorBlacksmithUpgradeReaction.name,
+	ReactionCollectorBlacksmithEnchantmentTransferReaction.name,
+	ReactionCollectorRoyalBlacksmithUpgradeReaction.name,
+	ReactionCollectorRoyalBlacksmithVeilSettingReaction.name,
+	ReactionCollectorCityBuyHomeReaction.name,
+	ReactionCollectorCityUpgradeHomeReaction.name,
+	ReactionCollectorCityMoveHomeReaction.name,
+	ReactionCollectorApartmentBuyReaction.name
 ]);
 
 export async function handleCityReaction(reactionType: string, params: CityReactionParams): Promise<void> {
 	const handler = CITY_REACTION_HANDLERS.get(reactionType);
 	if (!handler) {
 		CrowniclesLogger.error(`Unknown city reaction: ${reactionType}`);
+		return;
+	}
+	if (await refuseCityReaction(params.player, reactionType, params.response)) {
+		return;
+	}
+	if (MONEY_SPENDING_CITY_REACTIONS.has(reactionType) && refuseSpendingWhileInDebt(params.player, params.response)) {
 		return;
 	}
 	await handler(params);
@@ -693,38 +788,24 @@ function buildGuildDomainNotaryData(player: Player, guild: Guild | null, city: C
 	};
 }
 
-function buildCityInns(city: City): ReactionCollectorCityData["inns"] {
-	return city.inns.map(inn => ({
-		innId: inn.id,
-		meals: city.getTodayInnMeals(inn, new Date()).map(meal => ({
-			mealId: meal.id,
-			price: meal.price,
-			energy: meal.energy
-		})),
-		rooms: inn.rooms.map(room => ({
-			roomId: room.id,
-			price: room.price,
-			health: room.health
-		}))
-	}));
+type CityServicesData = Pick<ReactionCollectorCityData, "availableServices" | "enchanter" | "blacksmith" | "scrapDealer" | "royalBlacksmith">;
+
+/**
+ * The services of the city with what the player can do at each of them
+ */
+async function buildCityServicesData(playerData: CitySnapshotPlayerData, city: City): Promise<CityServicesData> {
+	const enchanter = await buildAvailableEnchanterData({
+		inventory: playerData.inventory, player: playerData.player
+	}, city.id);
+	const craftServices = await buildCityCraftServices(playerData, city);
+	return {
+		availableServices: buildCityAvailableServices(city, craftServices, enchanter),
+		enchanter,
+		...craftServices
+	};
 }
 
 type CityGuildServices = Pick<ReactionCollectorCityData, "guildDomain" | "guildFoodShop" | "guildDomainNotary">;
-
-/**
- * Lets a frontend refuse a meal, a room or the home bed before it is asked for, with the time left;
- * the handlers still check the cooldowns themselves. The bed cooldown is shared by every bed.
- */
-function buildInnCooldowns(player: Player, now: number): Pick<ReactionCollectorCityData, "innCooldowns"> {
-	const mealAvailableAt = player.nextMealAvailableAt();
-	const roomAvailableAt = player.nextBedAvailableAt();
-	return {
-		innCooldowns: {
-			...mealAvailableAt > now ? { mealAvailableAt } : {},
-			...roomAvailableAt > now ? { roomAvailableAt } : {}
-		}
-	};
-}
 
 async function buildCityGuildServices(player: Player, city: City): Promise<CityGuildServices> {
 	const guild = player.guildId ? await Guilds.getById(player.guildId) : null;
@@ -767,18 +848,16 @@ export async function buildCitySnapshot(
 	player: Player,
 	city: City
 ): Promise<ReactionCollectorCityData> {
-	const playerInventory = await InventorySlots.getOfPlayer(player.id);
+	const playerInventory = await InventorySlots.getOfPlayer(player.id, true);
 	const playerActiveObjects = InventorySlots.slotsToActiveObjects(playerInventory);
-	const enchanter = await buildAvailableEnchanterData({
-		inventory: playerInventory, player
-	}, city.id);
 	const home = await Homes.getOfPlayer(player.id);
 	const homeLevel = home?.getLevel() ?? null;
 	const playerMaterials = await Materials.getPlayerMaterials(player.id);
-	const playerMaterialMap = new Map(playerMaterials.map(m => [m.materialId, m.quantity]));
-
-	const craftServices = await buildCityCraftServices({
-		player, inventory: playerInventory, materialMap: playerMaterialMap
+	const playerData: CitySnapshotPlayerData = {
+		player, inventory: playerInventory, materialMap: new Map(playerMaterials.map(m => [m.materialId, m.quantity]))
+	};
+	const services = await buildCityServicesData({
+		...playerData, inventory: splitInventorySlots(playerInventory).standardSlots
 	}, city);
 
 	/*
@@ -786,13 +865,24 @@ export async function buildCitySnapshot(
 	 * here (if none yet) and/or claim rent from apartments owned in other cities.
 	 */
 	const apartmentNotary = await buildApartmentNotaryData(player, city, home, new Date());
+	const lodging = await buildHomeData(playerData, {
+		home, homeLevel
+	}, city);
+	const now = new Date();
+	const notaryDebt = buildNotaryDebtData(player);
+	const care = {
+		home: lodging,
+		...notaryDebt ? { notaryDebt } : {},
+		...buildCityRestData(player, city, {
+			home: lodging, weaponEnchantmentId: playerActiveObjects.weapon.itemEnchantmentId
+		}, now)
+	};
 
-	return {
+	const snapshot: ReactionCollectorCityData = {
 		mapTypeId: MapLocationDataController.instance.getById(player.getDestinationId()!)!.type,
 		mapLocationId: player.getDestinationId()!,
-		availableServices: buildCityAvailableServices(city, craftServices, enchanter),
-		inns: buildCityInns(city),
-		...buildInnCooldowns(player, Date.now()),
+		...services,
+		...care,
 		shops: await buildCityShops(player, city),
 		energy: {
 			current: player.getCumulativeEnergy(playerActiveObjects),
@@ -802,21 +892,16 @@ export async function buildCitySnapshot(
 			current: player.getHealth(),
 			max: player.getMaxHealth()
 		},
-		enchanter,
-		home: await buildHomeData(
-			{
-				player, inventory: playerInventory, materialMap: playerMaterialMap
-			},
-			{
-				home, homeLevel
-			},
-			city
-		),
-		...craftServices,
 		...await buildCityGuildServices(player, city),
 		apartmentNotary,
-		minimumCityStayScore: getRewardedCityStayMinutes(player, new Date())
+		minimumCityStayScore: getRewardedCityStayMinutes(player, new Date()),
+		...await buildCityAlterationData(player, now, care)
 	};
+
+	if (snapshot.affectionSheet || snapshot.health.current < snapshot.health.max) {
+		snapshot.doctorPrice = getDoctorPrice(player.level, city);
+	}
+	return snapshot;
 }
 
 async function sendCityCollector(

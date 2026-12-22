@@ -9,7 +9,7 @@ import {
 	CommandGuildPacketReq, CommandGuildPacketRes
 } from "../../../../Lib/src/packets/commands/CommandGuildPacket";
 import { GuildMember } from "../../../../Lib/src/types/GuildMember";
-import { SlashCommandBuilder } from "@discordjs/builders";
+import { SlashCommandBuilder } from "discord.js";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import { DiscordCache } from "../../bot/DiscordCache";
 import { CrowniclesErrorEmbed } from "../../messages/CrowniclesErrorEmbed";

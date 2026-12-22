@@ -1,7 +1,6 @@
 import {
-	ActionRowBuilder, Message, StringSelectMenuBuilder, StringSelectMenuInteraction, StringSelectMenuOptionBuilder
+	ActionRowBuilder, Message, SlashCommandBuilder, StringSelectMenuBuilder, StringSelectMenuInteraction, StringSelectMenuOptionBuilder
 } from "discord.js";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { ICommand } from "../ICommand";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
@@ -100,15 +99,10 @@ export async function handleCommandGuildRecruitmentListPacketRes(packet: Command
 		.formatAuthor(i18n.t("commands:guildJoin.title", { lng }), interaction.user)
 		.setDescription(listDescription(packet, lng));
 	const row = joinMenu(packet.guilds, lng);
-	const content = {
+	const message = await interaction.respond({
 		embeds: [embed],
 		components: row ? [row] : []
-	};
-	const message = interaction.deferred
-		? await interaction.editReply(content)
-		: (await interaction.reply({
-			...content, withResponse: true
-		}))?.resource?.message;
+	});
 	if (row && message) {
 		collectJoinChoice(message, row, interaction, context);
 	}

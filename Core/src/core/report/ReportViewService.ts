@@ -15,11 +15,12 @@ import {
 	ReportCityAction, ReportCityView
 } from "../../../../Lib/src/types/ReportView";
 import { Effect } from "../../../../Lib/src/types/Effect";
+import { findCityClosingAlteration } from "../alterations/CityAlterations";
 
 const CITY_ACTION_HASH = "sha256";
 
 export function getReportCity(player: Player, now: Date): City | undefined {
-	if (!player.insideCity || !player.currentEffectFinished(now)) {
+	if (!player.insideCity || findCityClosingAlteration(player, now)) {
 		return undefined;
 	}
 	const destination = player.getDestinationId();
@@ -36,7 +37,9 @@ export function buildCityView(data: ReactionCollectorCityData): ReportCityView {
 		scrapDealer: data.scrapDealer,
 		royalBlacksmith: data.royalBlacksmith,
 		guildDomainNotary: data.guildDomainNotary,
-		apartmentNotary: data.apartmentNotary
+		apartmentNotary: data.apartmentNotary,
+		notaryDebt: data.notaryDebt,
+		doctorPrice: data.doctorPrice
 	}))
 		.digest("hex");
 	return {

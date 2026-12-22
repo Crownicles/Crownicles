@@ -43,6 +43,7 @@ import {
 } from "../../../../Lib/src/utils/TimeUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 type AltarMissionId = "contributeToBlessing";
 
@@ -216,6 +217,10 @@ async function runAltarEndCallbackUnderLock(
 		return;
 	}
 
+	if (refuseSpendingWhileInDebt(player, response)) {
+		return;
+	}
+
 	const chosenAmount = (reaction.reaction.data as ReactionCollectorAltarContributeReaction).amount;
 
 	// Check if player has enough money — re-evaluated against the locked row.
@@ -293,7 +298,9 @@ export const smallEventFuncs: SmallEventFuncs = {
 
 		return true;
 	},
-	executeSmallEvent: async (response, player, context): Promise<void> => {
+	executeSmallEvent: async (player, {
+		response, context
+	}): Promise<void> => {
 		// Update oracle missions for altar oracle
 		await MissionsController.update(player, response, {
 			missionId: "meetOracle",

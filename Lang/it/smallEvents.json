@@ -2049,6 +2049,9 @@
       "{emote:fightActions.petrificationAttack} La pietrificazione è una tecnica di controllo a lungo raggio davvero temibile, poiché pietrifica il bersaglio per un turno raddoppiandone al contempo la difesa. Un avversario immobilizzato ma potenziato: bisogna saperne trarre vantaggio con intelligenza.",
       "{emote:fightActions.piercingAttack} L'attaque perçante, la spécialité des fins stratèges ! Grâce à leur sens de l'observartion, cette technique de coprs à corps ignore presque complètement la défense de l'adversaire. L'attaquant a une probabilité de réduire légèrement la défense de son adversaire. Chaque coup compte dans cette technique.",
       "{emote:fightActions.elementaryPiercingAttack} Il colpo elementale è un attacco preciso che può indebolire leggermente la difesa avversaria. L'elementale lo utilizza senza beneficiare delle future modifiche riservate alle classi dei giocatori.",
+      "{emote:fightActions.woundStrike} Il colpo sulla ferita è temibile, e ancora di più se già sanguinate o barcollate. Di fronte a un duellante che lo padroneggia, una ferita trascurata costa cara.",
+      "{emote:fightActions.lowBlow} Il colpo sleale mira alle ginocchia o agli occhi. Non fa molto male, ma può stordirvi nel momento peggiore.",
+      "{emote:fightActions.rivalSlash} Il taglio non fa molto male, ma spesso fa sanguinare. Un buon duellante non cerca di finirvi così: prepara il seguito.",
       "{emote:fightActions.poisonousAttack} L'attacco velenoso è stato sviluppato dagli alchimisti più dotati del regno. Ho potuto apprendere dagli archivi di corte che il suo veleno deriva dal veleno di molti animali, ma la sua esatta composizione rimane un mistero. Dopo uno scontro diretto con un avversario, lo avvelena con un'alterazione che dura almeno tre turni e infligge danni nel tempo. Ho anche notato che questo attacco è molto più efficace all'inizio di un combattimento!",
       "{emote:fightActions.spiderPoisonAttack} Il getto velenoso del ragno è meno affidabile dell'attacco avvelenato dei giocatori: può fallire e i suoi colpi critici rimangono moderati, ma infligge comunque lo stato \"avvelenato\" quando va a segno.",
       "{emote:fightActions.powerfulAttack} Un attacco potente, rischioso ma potenzialmente devastante! Questo attacco fisico riduce la velocità dell'avversario e può causare più danni, a costo di stordirlo. Con molta esperienza, imparerete a eseguire questo attacco più spesso. Attenzione: dopo tre utilizzi, il danno dell'attacco si riduce. Bisogna quindi imparare a usarlo al momento giusto per massimizzarne l'efficacia.",
@@ -2738,11 +2741,17 @@
         "paidAccepted": [
           "Théobald vi mostra un seme che esamina alla luce. Dopo aver pagato **{{cost}} {emote:unitValues.money}**, metti con cura questo **seme** {emote:smallEvents.gardener} nella tua borsa."
         ],
-        "moon": [
-          "Théobald guarda il cielo notturno e sorride alla luce della luna. Estrae con cura un seme dalla sua bisaccia, mormorando che questa pianta potrà essere affidata a lui solo quando ci sarà sufficiente luce lunare. Ricevi un **seme** {emote:smallEvents.gardener}."
-        ],
         "night": [
           "Théobald scruta soddisfatto il cielo che si sta oscurando. La notte è il momento ideale per affidare questo seme, poiché la pianta ha bisogno dell'oscurità per fiorire. Ricevi un **seme** {emote:smallEvents.gardener}."
+        ],
+        "flyingPet": [
+          "Teobaldo alza lo sguardo verso il vostro famiglio volante e sorride. Il muschio lunare cresce solo sulle rocce più alte, dove solo una creatura alata può arrivare a raccoglierlo. Ti affida un **seme** {emote:smallEvents.gardener}, certo che sarà in buone ali."
+        ],
+        "nocturnalPet": [
+          "Il giardiniere nota gli occhi luccicanti del tuo animale domestico notturno e annuisce con approvazione. Un compagno capace di fiutare i funghi al buio saprà prendersi cura di questa pianta. Ricevi un **seme** {emote:smallEvents.gardener}."
+        ],
+        "innNight": [
+          "Teobaldo nota il tuo aspetto riposato e intuisce che hai trascorso la notte alla locanda. Chi ha dormito sotto la luna sa bene cosa la notte porta alle piante: ti porge un **seme** {emote:smallEvents.gardener}."
         ],
         "herbivorePet": [
           "Il giardiniere guarda il vostro animale erbivoro con ammirazione, colpito dall'evidente legame che vi unisce. Solo chi si prende cura della natura merita una pianta come questa\", dice, porgendoti un **seme** {emote:smallEvents.gardener}."
@@ -2781,12 +2790,12 @@
           "Théobald scuote la testa. Il prossimo seme ha bisogno di un compagno vicino alla natura. Torna con un **familiare** erbivoro che hai **completamente addomesticato**."
         ],
         "needNight": [
-          "Théobald guarda il sole ancora alto nel cielo e sospira. Il prossimo seme può essere offerto solo al **tramonto**. Torna quando il sole è tramontato.",
-          "Il giardiniere guarda il cielo luminoso e scuote la testa. Questo particolare seme confida solo nel **buio della notte**."
+          "Teobaldo guarda il cielo luminoso e sospira: il fungo notturno si trova solo nell’oscurità. Lo rivela solo a un avventuriero accompagnato da un **familiare notturno**, che abbia **trascorso la notte alla locanda** nelle {{innNightHours}} ultime ore, oppure che lo incontri **al calar della notte**.",
+          "Il giardiniere ripone con rammarico il seme del fungo notturno. Per ottenerlo, bisogna tornare con un **familiare notturno** in grado di fiutare i funghi al buio, dopo una **notte in locanda** di durata inferiore a {{innNightHours}} ore, oppure semplicemente **di notte**."
         ],
         "needMoonlight": [
-          "Il giardiniere alza lo sguardo deluso. La **luna non è abbastanza visibile** per affidare questo seme. Tornate quando brillerà di più nel cielo notturno.",
-          "Théobald strizzò gli occhi al cielo. Per offrire questo seme è necessaria una **luce lunare potente**. Torna in una notte più luminosa."
+          "Teobaldo osserva il cielo con delusione: il muschio lunare cresce solo sulle rocce più alte, dove la luna splende più intensamente. La affida solo a un avventuriero accompagnato da un **familiare volante**, che abbia **trascorso la notte alla locanda** nelle {{innNightHours}} ultime ore, oppure che lo incroci **al calar della notte**.",
+          "Il giardiniere ripone con rammarico il seme di muschio lunare. Per ottenerlo, bisogna tornare con un **familiare volante** in grado di andare a raccoglierlo, dopo una **notte alla locanda** di durata inferiore a {{innNightHours}} ore, oppure semplicemente **di notte**."
         ],
         "needFireAffinity": [
           "Teobaldo scuote la testa. Il prossimo seme richiede un'affinità con il fuoco. Dovreste essere **maghi**, possedere un **familiare legato al fuoco** o indossare un **equipaggiamento forgiato tra le fiamme**.",
@@ -2851,6 +2860,16 @@
         "Il giardiniere, non potendo darvi dei semi, vi offre generosamente una delle sue piante come ricordo del vostro incontro:\n\n{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})**"
       ],
       "plantSentToHomeStorage": "{emote:city.homeUpgrades.chest} Appena l'avete raccolta, la pianta scompare in un leggero scintillio: è finita nel forziere della vostra casa.",
+      "consolation": {
+        "plant": [
+          "Per non farvi andare via a mani vuote, Théobald vi regala una delle sue piante:\n\n{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})**",
+          "In attesa del vostro prossimo incontro, il giardiniere vi infila una piantina dal suo carretto:\n\n{emote:plants.{{plantId}}} **$t(models:plants.{{plantId}})**"
+        ],
+        "material": [
+          "Per non farvi andare via a mani vuote, Théobald vi regala un materiale che ha dissotterrato nel suo giardino:\n\n{emote:materials.{{materialId}}} **$t(models:materials.{{materialId}})**",
+          "In attesa del vostro prossimo incontro, il giardiniere vi offre un materiale che non usa:\n\n{emote:materials.{{materialId}}} **$t(models:materials.{{materialId}})**"
+        ]
+      },
       "material": [
         "Théobald ficca la mano nella sua borsa e tira fuori un materiale che ha trovato mentre rivoltava la terra del suo giardino. Ve lo offre con un sorriso benevolo:\n\n{emote:materials.{{materialId}}} **$t(models:materials.{{materialId}})**",
         "Il giardiniere tira fuori dalla tasca un materiale che ha trovato questa mattina scavando. Lo consegna a voi, spiegando che non ne ha alcun uso:\n\n{emote:materials.{{materialId}}} **$t(models:materials.{{materialId}})**"
@@ -2858,6 +2877,65 @@
     },
     "menu": [
       "\n\nAccetterete la sua offerta?"
+    ]
+  },
+  "outcomeTimeGain": {
+    "story": "{{story}} Avete guadagnato **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro cammino."
+  },
+  "arenaVeteran": {
+    "intro": [
+      "Un uomo dai capelli grigi è seduto sul bordo della strada, con una gamba rigida tesa davanti a sé. A ogni rumore si volta e porta la mano alla spada. Si chiama Brann. Vi racconta di essere stato campione dell'arena per anni, fino al giorno in cui un rivale di nome Sorren lo ha sfidato. Non dice come è finito il combattimento, e se ne va zoppicando.",
+      "Ritrovate Brann, che cammina appoggiandosi a un bastone. Questa volta finisce la sua storia. Si stava appena riprendendo da una grave ferita quando Sorren lo ha sfidato, e ha perso il titolo in pochi colpi. Da allora vuole fabbricare un velo che nasconda le debolezze di chi lo porta. Gli mancano i materiali, e qualcuno che affronti Sorren al posto suo."
+    ],
+    "levelTooLow_zero": [
+      "Brann vi chiede di mostrargli la vostra guardia. Con un colpo di bastone scosta la vostra arma, e vi ritrovate seduti nell'erba. Al livello {{playerLevel}}, non durereste a lungo nell'arena. Vi aiuta a rialzarvi, ma non vi affiderà nulla prima del **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza.",
+      "Brann vi gira intorno zoppicando, vi raddrizza il gomito e corregge la posizione dei vostri piedi. Fa un passo indietro per giudicare il risultato e storce la bocca. Al livello {{playerLevel}}, avete ancora molto da imparare, e lui vi aspetta al **livello {{requiredLevel}}**. Cerca qualche gettone di viaggio in tasca per consolarvi, poi vede che ne avete già abbastanza."
+    ],
+    "levelTooLow_one": [
+      "Brann vi chiede di mostrargli la vostra guardia. Con un colpo di bastone scosta la vostra arma, e vi ritrovate seduti nell'erba. Al livello {{playerLevel}}, non durereste a lungo nell'arena. Vi aiuta a rialzarvi, ma non vi affiderà nulla prima del **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}.",
+      "Brann vi gira intorno zoppicando, vi raddrizza il gomito e corregge la posizione dei vostri piedi. Fa un passo indietro per giudicare il risultato e storce la bocca. Al livello {{playerLevel}}, avete ancora molto da imparare, e lui vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+    ],
+    "levelTooLow_other": [
+      "Brann vi chiede di mostrargli la vostra guardia. Con un colpo di bastone scosta la vostra arma, e vi ritrovate seduti nell'erba. Al livello {{playerLevel}}, non durereste a lungo nell'arena. Vi aiuta a rialzarvi, ma non vi affiderà nulla prima del **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}.",
+      "Brann vi gira intorno zoppicando, vi raddrizza il gomito e corregge la posizione dei vostri piedi. Fa un passo indietro per giudicare il risultato e storce la bocca. Al livello {{playerLevel}}, avete ancora molto da imparare, e lui vi aspetta al **livello {{requiredLevel}}**. Per consolarvi, vi fa scivolare in mano **{{count}}** {emote:unitValues.token}."
+    ],
+    "steps": {
+      "arenaFights": "Brann si ferma in mezzo al sentiero e vi stringe la mano: farà il velo per voi. Ma lo darà solo a qualcuno che combatte nell'arena. Vi chiede di avviare dei **combattimenti classificati** con {command:fight}. Poco gli importa che li vinciate, ma contano solo i prossimi.",
+      "weakenedFights": "Brann ha seguito i vostri combattimenti e annuisce. Si batte il pugno sulla gamba rigida: prima di portare il velo, dovete sapere che cosa significa combattere menomati. Vi chiede di avviare dei combattimenti classificati **durante un'afflizione**, feriti, malati o stanchi.",
+      "veilWeave": "Brann ascolta il racconto dei vostri combattimenti e si strofina la gamba: ci è passato anche lui. Tira fuori dalla borsa un piccolo telaio di legno. Potrà tessere il velo appena gli porterete il necessario.",
+      "islandBosses": "Seduto sull'erba, Brann tesse il velo sotto i vostri occhi. Prima di andare avanti, vuole sapere se reggete di fronte a qualcuno più forte di voi. Vi chiede di sconfiggere dei **boss delle isole**, tutti diversi.",
+      "crystals": "Brann si fa raccontare ogni vostro combattimento sulle isole e sorride per la prima volta. Il velo è tessuto, ma non nasconde ancora nulla. Servono pietre e lacrime elementari per ingannare lo sguardo di un avversario.",
+      "royalSetting": "Brann taglia i cristalli con una piccola lima e ve li restituisce. Lui tiene il velo, ma non sa montare queste pietre. Il **fabbro reale**, al castello, se ne occuperà per **{{price, number}}** {emote:unitValues.money}.",
+      "duel": "Ritrovate Brann sul bordo della strada: il velo è finalmente pronto, con i suoi cristalli. Accanto a lui, un uomo vi osserva a braccia conserte: è Sorren. Brann vi darà il velo se lo battete. Sorren accetta il duello a una condizione: inizierete il combattimento con una ferita aperta, come Brann il giorno in cui ha perso il titolo."
+    },
+    "reminder": [
+      "Brann sbuca da dietro una siepe, con la spada mezza sguainata. Vi riconosce e la rinfodera subito, un po' imbarazzato. Cammina un po' al vostro fianco zoppicando e vi chiede a che punto siete.",
+      "Trovate Brann seduto su un tronco caduto, intento a massaggiarsi la gamba. Vi fa posto accanto a sé e ascolta il racconto del vostro viaggio. Non avete ancora finito, ma non vi mette fretta: aspetta questo velo da anni.",
+      "Qualcuno zoppica davanti a voi lungo il sentiero. Lo raggiungete senza fatica: è Brann, che sobbalza e poi ride di sé stesso. Prima di lasciarvi ripartire, vi ricorda che cosa si aspetta da voi."
+    ],
+    "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "duelFear": [
+      "Su un ponte di pietra, Brann vi fa cenno di avvicinarvi: Sorren, il rivale che gli ha tolto il titolo, vi aspetta dall'altra parte per un duello. Un uccello spicca il volo, e voi vi gettate a pancia in giù dietro il parapetto. Brann vi aiuta a rialzarvi e vi spolvera il mantello. Poi attraversa il ponte per chiedere a Sorren di tornare un altro giorno, quando le vostre mani non tremeranno più.",
+      "Trovate Brann accanto a un fuoco, con una pentola sulle braci. Vi porge una scodella di zuppa, ma tremate così forte che ne rovesciate metà. Non vi prende in giro: anche lui sobbalza ancora al minimo rumore. Voleva proporvi un duello contro Sorren, il rivale che gli ha tolto il titolo, ma aspetterà che la paura vi passi.",
+      "Un ramo scricchiola alle vostre spalle, e vi arrampicate sul primo albero che trovate. In basso, Brann alza la testa verso di voi, con un rametto spezzato sotto lo stivale: veniva a cercarvi per farvi affrontare Sorren, il rivale che gli ha tolto il titolo. Si siede ai piedi del tronco con un sospiro. Nessuno ha mai battuto Sorren stando su un ramo, quindi aspetterà che la paura vi passi."
+    ],
+    "duelExhausted": [
+      "Brann vi lancia un bastone e vi propone di scambiare qualche colpo prima di affrontare Sorren, il rivale che gli ha tolto il titolo. Al terzo, il vostro vi sfugge di mano e finisce nel fosso. Va a raccoglierlo zoppicando e scuote la testa. Andrà a chiamare il suo rivale solo quando avrete recuperato almeno il **{{energyPercent}}%** della vostra energia.",
+      "Brann vi raggiunge sul bordo della strada e comincia a parlarvi di un duello contro Sorren, il rivale che gli ha tolto il titolo. Chiudete gli occhi un istante per ascoltarlo meglio. Quando li riaprite, vi ha messo la sua coperta sulle spalle e raccoglie le sue cose senza fare rumore. Il duello aspetterà che abbiate almeno il **{{energyPercent}}%** della vostra energia.",
+      "Brann vi conduce da Sorren, il rivale che gli ha tolto il titolo, per un duello. Nonostante la gamba rigida, vi distanzia già alla prima salita e deve tornare sui suoi passi. Vi trova appoggiati a una roccia, senza fiato, e vi fa tornare indietro. Riprenderete questa strada con almeno il **{{energyPercent}}%** della vostra energia."
+    ],
+    "duel": {
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, livello **{{level}}**\n*$t(models:monsters.{{monsterId}}.description)*\n\n{{affection}}\n{emote:unitValues.energy} Vi resta **{{energy, number}} / {{energyMax, number}}** di energia.\n\nVolete affrontarlo adesso?",
+      "refused": "Scuotete la testa: non sarà per questa volta. Sorren raccoglie il mantello e se ne va fischiettando. Brann vi accompagna fino alla prossima curva senza rimproverarvi nulla. Lo farà tornare quando sarete pronti.",
+      "won": "Sorren lascia cadere l'arma e indietreggia. Guarda Brann, poi se ne va senza una parola. Brann vi affida il velo: lui non ha più bisogno di voltarsi a ogni rumore.\n\nRicevete il $t(models:talisman.veil)! Quando un giocatore vi attacca, l'afflizione che riportate dall'avventura non conta più. Il talismano non vi protegge dalle alterazioni subite durante il combattimento.",
+      "lost": "Posate un ginocchio a terra, e Sorren sta già riponendo l'arma. Si allontana senza voltarsi. Brann si siede accanto a voi, con la gamba distesa: conosce bene questa sconfitta. Ripiega il velo, vi aiuta a rialzarvi e vi promette una rivincita quando avrete ripreso le forze."
+    },
+    "advice": [
+      "Brann divide il suo pasto con voi e guarda il velo che portate. Vi ricorda che un buon letto cura la maggior parte delle afflizioni, anche le ferite più gravi.",
+      "Incrociate Brann, che fa seccare delle erbe sulla borsa. La tisana medicinale cura i malati, e il balsamo cicatrizzante i feriti: vi consiglia di averne sempre un po' con voi.",
+      "Brann vi raggiunge e cammina un po' con voi. Il velo nasconde la vostra afflizione quando venite attaccati, ma non quando attaccate: vi sconsiglia di iniziare un combattimento prima di essere guariti.",
+      "Brann vi offre una ciotola di zuppa. Assicura che non c'è niente di meglio di un piatto caldo contro la fame e il freddo, poi ve ne versa ancora.",
+      "Trovate Brann seduto su una pietra, con lo sguardo sulla strada e non più dietro di sé. In ogni città un medico cura tutto in una volta, ma si fa pagare caro: Brann ci va solo quando non ha scelta."
     ]
   }
 }

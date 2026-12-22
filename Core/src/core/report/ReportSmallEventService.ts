@@ -5,15 +5,22 @@ import { Player } from "../database/game/models/Player";
 import { MissionsController } from "../missions/MissionsController";
 import { withLockedPlayerAndMissionsSafe } from "../utils/withLockedPlayerAndMissionsSafe";
 import {
-	SmallEventDataController, SmallEventFuncs
+	SmallEventDataController, SmallEventExecutionContext, SmallEventFuncs
 } from "../../data/SmallEvent";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { PacketUtils } from "../utils/PacketUtils";
 import { PlayerSmallEvents } from "../database/game/models/PlayerSmallEvent";
 import { crowniclesInstance } from "../../app";
 import { InventorySlots } from "../database/game/models/InventorySlot";
-import { PlayerActiveObjects } from "../database/game/models/PlayerActiveObjects";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import {
+	ReactionCollectorController, ReactionCollectorInstance
+} from "../utils/ReactionsCollector";
+import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
+import {
+	applySpreadHealthLossUnderLock, onEventEndedUnderLock
+} from "../alterations/PlayerAlterations";
+import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
 import {
 	PlayerMissionsInfo, PlayerMissionsInfos
 } from "../database/game/models/PlayerMissionsInfo";
@@ -24,7 +31,7 @@ import {
 /**
  * Small event eligibility result
  */
-interface SmallEventEligibility {
+export interface SmallEventEligibility {
 	key: string;
 	rarity: number;
 }
@@ -35,18 +42,15 @@ interface SmallEventEligibility {
 async function checkSmallEventEligibility(
 	key: string,
 	player: Player,
-	playerActiveObjects: PlayerActiveObjects,
-	response: CrowniclesPacket[]
+	execution: SmallEventExecutionContext
 ): Promise<SmallEventEligibility | null> {
-	const file = await import(`../smallEvents/${key}.js`);
-
-	if (!file.smallEventFuncs?.canBeExecuted) {
-		PacketUtils.pushInternalError(response, `Small event ${key} doesn't contain a canBeExecuted function`);
+	const smallEvent = SmallEventDataController.getSmallEventFunction(key);
+	if (!smallEvent) {
+		PacketUtils.pushInternalError(execution.response, `Small event ${key} doesn't export its functions`);
 		return null;
 	}
 
-	const canExecute = await file.smallEventFuncs.canBeExecuted(player, playerActiveObjects);
-	if (!canExecute) {
+	if (!await smallEvent.canBeExecuted(player, execution.playerActiveObjects)) {
 		return null;
 	}
 
@@ -61,15 +65,14 @@ async function checkSmallEventEligibility(
  */
 async function getEligibleSmallEvents(
 	player: Player,
-	playerActiveObjects: PlayerActiveObjects,
-	response: CrowniclesPacket[],
+	execution: SmallEventExecutionContext,
 	hidden: readonly string[]
 ): Promise<SmallEventEligibility[]> {
 	const keys = SmallEventDataController.instance.getKeys().filter(key => !hidden.includes(key));
 	const eligibleEvents: SmallEventEligibility[] = [];
 
 	for (const key of keys) {
-		const eligibility = await checkSmallEventEligibility(key, player, playerActiveObjects, response);
+		const eligibility = await checkSmallEventEligibility(key, player, execution);
 		if (eligibility) {
 			eligibleEvents.push(eligibility);
 		}
@@ -97,21 +100,48 @@ function selectRandomSmallEvent(eligibleEvents: SmallEventEligibility[]): string
 }
 
 /**
- * Get a random small event key based on rarity weighting
+ * Whether an eligible small event is guaranteed to happen now: it declares so, and did not already happen on the path
+ * (a player who just met it, e.g. for an introduction, is not forced to meet it again)
+ */
+async function isSmallEventGuaranteed(player: Player, key: string): Promise<boolean> {
+	const isGuaranteed = SmallEventDataController.getSmallEventFunction(key)?.isGuaranteed;
+	if (!isGuaranteed || await PlayerSmallEvents.playerSmallEventCount(player.id, key) > 0) {
+		return false;
+	}
+	return await isGuaranteed(player);
+}
+
+/**
+ * First eligible small event guaranteed to happen now, if any. Guarantees only apply to the small event following the
+ * first ones of a path, so a path has at most one guaranteed small event and the checks are skipped the rest of the time.
+ */
+export async function findGuaranteedSmallEvent(player: Player, eligibleEvents: SmallEventEligibility[]): Promise<string | null> {
+	if (await PlayerSmallEvents.countSmallEventsOfPlayer(player.id) !== SmallEventConstants.GUARANTEED_AFTER_SMALL_EVENTS) {
+		return null;
+	}
+	for (const event of eligibleEvents) {
+		if (await isSmallEventGuaranteed(player, event.key)) {
+			return event.key;
+		}
+	}
+	return null;
+}
+
+/**
+ * Get the guaranteed small event if there is one, or else a random small event key based on rarity weighting
  */
 async function getRandomSmallEvent(
-	response: CrowniclesPacket[],
 	player: Player,
-	playerActiveObjects: PlayerActiveObjects,
+	execution: SmallEventExecutionContext,
 	hidden: readonly string[]
 ): Promise<string | null> {
-	const eligibleEvents = await getEligibleSmallEvents(player, playerActiveObjects, response, hidden);
+	const eligibleEvents = await getEligibleSmallEvents(player, execution, hidden);
 
 	if (eligibleEvents.length === 0) {
 		return null;
 	}
 
-	return selectRandomSmallEvent(eligibleEvents);
+	return await findGuaranteedSmallEvent(player, eligibleEvents) ?? selectRandomSmallEvent(eligibleEvents);
 }
 
 /**
@@ -119,28 +149,23 @@ async function getRandomSmallEvent(
  */
 async function loadAndExecuteSmallEvent(
 	event: string,
-	response: CrowniclesPacket[],
 	player: Player,
-	context: PacketContext,
-	playerActiveObjects: PlayerActiveObjects
+	execution: SmallEventExecutionContext
 ): Promise<void> {
 	const filename = `${event}.js`;
+	const smallEvent = SmallEventDataController.getSmallEventFunction(event);
+	if (!smallEvent) {
+		PacketUtils.pushInternalError(execution.response, `Small event file ${filename} doesn't exist`);
+		return;
+	}
 
 	try {
-		const smallEventModule = require.resolve(`../smallEvents/${filename}`);
-		try {
-			// skipcq: JS-0359 - Small event handlers are discovered dynamically from resource names.
-			const smallEvent: SmallEventFuncs = require(smallEventModule).smallEventFuncs;
-			await crowniclesInstance.logsDatabase.logSmallEvent(player.keycloakId, event);
+		await crowniclesInstance.logsDatabase.logSmallEvent(player.keycloakId, event);
 
-			await runSmallEventUnderLock(player, event, smallEvent, response, context, playerActiveObjects);
-		}
-		catch (e) {
-			PacketUtils.pushInternalError(response, `Error while executing ${filename} small event`, { cause: e });
-		}
+		await runSmallEventUnderLock(player, event, smallEvent, execution);
 	}
-	catch {
-		PacketUtils.pushInternalError(response, `Small event file ${filename} doesn't exist`);
+	catch (e) {
+		PacketUtils.pushInternalError(execution.response, `Error while executing ${filename} small event`, { cause: e });
 	}
 }
 
@@ -163,9 +188,7 @@ async function runSmallEventUnderLock(
 	player: Locked<Player>,
 	event: string,
 	smallEvent: SmallEventFuncs,
-	response: CrowniclesPacket[],
-	context: PacketContext,
-	playerActiveObjects: PlayerActiveObjects
+	execution: SmallEventExecutionContext
 ): Promise<void> {
 	const additionalLockKeys = await smallEvent.getAdditionalLockKeys?.(player) ?? [];
 	await withLockedPlayerAndMissionsSafe(player, "runSmallEventUnderPlayerLock", async lockedPlayer => {
@@ -175,28 +198,79 @@ async function runSmallEventUnderLock(
 		 * the body, so a concurrent racer never observes a half-applied
 		 * effect (record present but body not yet committed, or vice-versa).
 		 */
-		const smallEventRecord = PlayerSmallEvents.createPlayerSmallEvent(lockedPlayer.id, event, Date.now());
+		const eventStartDate = new Date();
+		const smallEventRecord = PlayerSmallEvents.createPlayerSmallEvent(lockedPlayer.id, event, eventStartDate.valueOf());
 		await smallEventRecord.save();
-		await smallEvent.executeSmallEvent(response, lockedPlayer, context, playerActiveObjects);
+		await applySpreadHealthLossUnderLock(lockedPlayer, execution.response, eventStartDate);
+		const packetsBefore = execution.response.length;
+		await smallEvent.executeSmallEvent(lockedPlayer, execution);
 		await lockedPlayer.save();
-		await MissionsController.update(lockedPlayer, response, { missionId: "doReports" });
+		await MissionsController.update(lockedPlayer, execution.response, { missionId: "doReports" });
+
+		// An interactive small event plays its outcome once the player answers: the affection lives it before the event ends for it
+		const collector = getCollectorStartedBy(execution.response.slice(packetsBefore));
+		if (collector) {
+			collector.afterEnd(response => endInteractiveSmallEvent(lockedPlayer, eventStartDate, response));
+			return;
+		}
+		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
+			response: execution.response,
+			notify: true
+		});
 	}, additionalLockKeys);
 }
 
 /**
- * During the royal contest, the stop that teaches the current mission comes once per trip.
+ * The collector a small event started to wait for the answer of the player, if any
+ * @param packets - The packets the small event pushed
+ */
+function getCollectorStartedBy(packets: CrowniclesPacket[]): ReactionCollectorInstance | null {
+	const creationPacket = packets.find(packet => packet instanceof ReactionCollectorCreationPacket);
+	return creationPacket ? ReactionCollectorController.getRunning(creationPacket) : null;
+}
+
+/**
+ * End an interactive small event for the affection of the player, once its outcome is played
+ * @param player
+ * @param eventStartDate
+ * @param response
+ */
+async function endInteractiveSmallEvent(player: Player, eventStartDate: Date, response: CrowniclesPacket[]): Promise<void> {
+	await withLockedPlayerAndMissionsSafe(player, "endInteractiveSmallEvent", async lockedPlayer => {
+		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
+			response,
+			notify: true
+		});
+	});
+}
+
+/**
+ * The small event to play now, whatever the wait between two small events: the one a test command forces, or the time
+ * gain of the big event outcome that started the trip, told at its first report once the player is free to move
+ * @param player
+ * @param forced - The small event a test command forces, if any
+ * @param currentEffectFinished - Whether the alteration of the player is over
+ */
+export function getSmallEventToForce(player: Player, forced: string | null, currentEffectFinished: boolean): string | null {
+	if (forced) {
+		return forced;
+	}
+	return player.pendingTimeGain && currentEffectFinished ? SmallEventConstants.OUTCOME_TIME_GAIN : null;
+}
+
+/**
+ * During the first campaign missions, the stop that teaches the current mission comes once per trip
  */
 async function teachingStop(
 	player: Player,
 	missionInfo: PlayerMissionsInfo,
-	playerActiveObjects: PlayerActiveObjects,
-	response: CrowniclesPacket[]
+	execution: SmallEventExecutionContext
 ): Promise<string | null> {
-	const key = teachingSmallEvent(missionInfo, playerActiveObjects);
+	const key = teachingSmallEvent(missionInfo, execution.playerActiveObjects);
 	if (!key || await PlayerSmallEvents.playerSmallEventCount(player.id, key) > 0) {
 		return null;
 	}
-	return await checkSmallEventEligibility(key, player, playerActiveObjects, response) ? key : null;
+	return await checkSmallEventEligibility(key, player, execution) ? key : null;
 }
 
 /**
@@ -208,13 +282,18 @@ export async function executeSmallEvent(
 	context: PacketContext,
 	forced: string | null
 ): Promise<void> {
-	const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(player.id);
+	const execution: SmallEventExecutionContext = {
+		response,
+		context,
+		playerActiveObjects: await InventorySlots.getPlayerActiveObjects(player.id)
+	};
+
 	const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
 
 	// Pick a random event or use forced one
 	const event = forced
-		?? await teachingStop(player, missionInfo, playerActiveObjects, response)
-		?? await getRandomSmallEvent(response, player, playerActiveObjects, hiddenSmallEvents(missionInfo));
+		?? await teachingStop(player, missionInfo, execution)
+		?? await getRandomSmallEvent(player, execution, hiddenSmallEvents(player, missionInfo));
 
 	if (!event) {
 		PacketUtils.pushInternalError(response, "No small event can be executed", {
@@ -223,5 +302,5 @@ export async function executeSmallEvent(
 		return;
 	}
 
-	await loadAndExecuteSmallEvent(event, response, player, context, playerActiveObjects);
+	await loadAndExecuteSmallEvent(event, player, execution);
 }

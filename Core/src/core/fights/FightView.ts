@@ -10,7 +10,7 @@ import { CommandFightIntroduceFightersPacket } from "../../../../Lib/src/packets
 import { CommandFightStatusPacket } from "../../../../Lib/src/packets/fights/FightStatusPacket";
 import { FightAction } from "../../data/FightAction";
 import {
-	FightActionResult, FightStatBuffed
+	FightActionBuff, FightActionResult, FightStatBuffed
 } from "../../../../Lib/src/types/FightActionResult";
 import { CommandFightHistoryItemPacket } from "../../../../Lib/src/packets/fights/FightHistoryItemPacket";
 import { FightStatModifierOperation } from "../../../../Lib/src/types/FightStatModifierOperation";
@@ -29,10 +29,203 @@ import { CommandFightEndOfFightPacket } from "../../../../Lib/src/packets/fights
 import { BuggedFightPacket } from "../../../../Lib/src/packets/fights/BuggedFightPacket";
 import { PetAssistanceResult } from "../../../../Lib/src/types/PetAssistanceResult";
 import { OwnedPet } from "../../../../Lib/src/types/OwnedPet";
-import {
-	FightFighterSnapshot, FightStatusSnapshot
-} from "../../../../Lib/src/types/FightStatusSnapshot";
+import { FightStatusSnapshot } from "../../../../Lib/src/types/FightStatusSnapshot";
 import { getDarkAttackPowerMultiplier } from "./actions/DarkAttackWear";
+import {
+	FIGHT_BACKGROUND_EFFECTS, FightAffectionShares, FightBackgroundEffectId, FighterAffectionEffects
+} from "../../../../Lib/src/types/FightAffection";
+import {
+	actsInFight, getFightAffectedStats, getFightAffectionShare
+} from "../../../../Lib/src/utils/FightAffectionUtils";
+
+type HistoryFighter = PlayerFighter | MonsterFighter | AiPlayerFighter;
+
+type HistoryActionResult = FightActionResult | FightAlterationResult | PetAssistanceResult;
+
+type StatsChange = {
+	attack?: number;
+	defense?: number;
+	speed?: number;
+	breath?: number;
+	energy?: number;
+};
+
+type FightActionEffectDealt = NonNullable<CommandFightHistoryItemPacket["fightActionEffectDealt"]>;
+
+type FightActionEffectReceived = NonNullable<CommandFightHistoryItemPacket["fightActionEffectReceived"]>;
+
+type StatusFighter = CommandFightStatusPacket["activeFighter"];
+
+const PERCENT_STATS = [
+	FightStatBuffed.ATTACK,
+	FightStatBuffed.DEFENSE,
+	FightStatBuffed.SPEED,
+	FightStatBuffed.BREATH
+];
+
+const ADDED_STATS = [FightStatBuffed.BREATH, FightStatBuffed.ENERGY];
+
+/**
+ * Whether a buff is displayed as a stat change: a multiplied stat, or an added breath or energy
+ */
+function isDisplayedStatChange(buff: FightActionBuff): boolean {
+	return PERCENT_STATS.includes(buff.stat) && buff.operator === FightStatModifierOperation.MULTIPLIER
+		|| ADDED_STATS.includes(buff.stat) && buff.operator === FightStatModifierOperation.ADDITION;
+}
+
+/**
+ * Stat changes an action applied to the fighter (selfTarget) or to its opponent
+ */
+function buildStatsChange(result: HistoryActionResult, selfTarget: boolean): StatsChange {
+	const change: StatsChange = {};
+	for (const buff of result.buffs?.filter(buff => buff.selfTarget === selfTarget && isDisplayedStatChange(buff)) ?? []) {
+		switch (buff.stat) {
+			case FightStatBuffed.ATTACK:
+				change.attack = toSignedPercent(buff.value);
+				break;
+			case FightStatBuffed.DEFENSE:
+				change.defense = toSignedPercent(buff.value);
+				break;
+			case FightStatBuffed.SPEED:
+				change.speed = toSignedPercent(buff.value);
+				break;
+			case FightStatBuffed.BREATH:
+				change.breath = buff.value;
+				break;
+			case FightStatBuffed.ENERGY:
+				change.energy = buff.value;
+				break;
+			default:
+				break;
+		}
+	}
+	return change;
+}
+
+/**
+ * The pet of a player whose action is a pet assistance
+ */
+function getPetIfRelevant(fighter: HistoryFighter, result: HistoryActionResult): OwnedPet | undefined {
+	return !(fighter instanceof MonsterFighter) && fighter.pet && "assistanceStatus" in result
+		? fighter.pet.asOwnedPet()
+		: undefined;
+}
+
+/**
+ * Status of an attack, of an alteration or of a pet assistance
+ */
+function historyStatus(result: HistoryActionResult): string {
+	if ("attackStatus" in result) {
+		return result.attackStatus;
+	}
+	return "state" in result ? result.state : result.assistanceStatus;
+}
+
+function newAlterationOf(result: HistoryActionResult, selfTarget: boolean): string | undefined {
+	return "alterations" in result && result.alterations?.find(alteration => alteration.selfTarget === selfTarget)?.alteration || undefined;
+}
+
+function buildEffectDealt(result: HistoryActionResult): FightActionEffectDealt {
+	return {
+		...buildStatsChange(result, false),
+		newAlteration: newAlterationOf(result, false),
+		damages: result.damages,
+		reflectedDamages: "reflectedDamages" in result ? result.reflectedDamages : undefined,
+		summoning: result.buffs?.find(buff => buff.stat === FightStatBuffed.SUMMON)?.value
+	};
+}
+
+/**
+ * Identity of a fighter in the packets: a player by its keycloak id, a monster by its id
+ */
+function fighterIdentity(fighter: HistoryFighter): Pick<StatusFighter, "keycloakId" | "monsterId"> {
+	return fighter instanceof MonsterFighter ? { monsterId: fighter.monster.id } : { keycloakId: fighter.player.keycloakId };
+}
+
+/**
+ * The affection of a fighter, when it does something in the fight
+ */
+function shownAffection(fighter: Fighter): FighterAffectionEffects | undefined {
+	const affection = fighter.getAffection();
+	return actsInFight(affection) ? affection : undefined;
+}
+
+/**
+ * The fighter of an action in the history, and its opponent
+ */
+type HistoryFighters = {
+	fighter: Fighter;
+	opponent: Fighter;
+};
+
+/**
+ * The effects of an action on the opponent of the fighter and on the fighter itself
+ */
+type HistoryEffects = {
+	dealt: FightActionEffectDealt;
+	received: FightActionEffectReceived;
+};
+
+/**
+ * A value of an action an affection may change: the fighter whose affection changes it, and how
+ */
+type AffectionSharedValue = {
+	key: keyof FightAffectionShares;
+	value?: number;
+	target: Fighter;
+	effect: FightBackgroundEffectId;
+};
+
+/**
+ * Part of the affections in the damages and the heals of an action. The damages of an alteration hit the fighter
+ * suffering it, those of an action or of a pet its opponent
+ * @param fighters
+ * @param result
+ * @param effects
+ */
+function buildFightAffectionShares(fighters: HistoryFighters, result: HistoryActionResult, effects: HistoryEffects): FightAffectionShares | undefined {
+	const {
+		fighter, opponent
+	} = fighters;
+	const sharedValues: AffectionSharedValue[] = [
+		{
+			key: "damages",
+			value: effects.dealt.damages,
+			target: "state" in result ? fighter : opponent,
+			effect: FIGHT_BACKGROUND_EFFECTS.DAMAGE_TAKEN
+		},
+		{
+			key: "energy",
+			value: effects.received.energy,
+			target: fighter,
+			effect: FIGHT_BACKGROUND_EFFECTS.HEALING
+		},
+		{
+			key: "opponentEnergy",
+			value: effects.dealt.energy,
+			target: opponent,
+			effect: FIGHT_BACKGROUND_EFFECTS.HEALING
+		}
+	];
+	const shares: FightAffectionShares = {};
+	for (const sharedValue of sharedValues) {
+		const share = sharedValue.value ? getFightAffectionShare(sharedValue.target.getAffection(), sharedValue.effect) : undefined;
+		if (share) {
+			shares[sharedValue.key] = share;
+		}
+	}
+	return Object.keys(shares).length > 0 ? shares : undefined;
+}
+
+function buildEffectReceived(result: HistoryActionResult): FightActionEffectReceived {
+	return {
+		...buildStatsChange(result, true),
+		newAlteration: newAlterationOf(result, true),
+		damages: result.buffs?.find(
+			buff => buff.selfTarget && buff.stat === FightStatBuffed.DAMAGE && buff.operator === FightStatModifierOperation.ADDITION
+		)?.value
+	};
+}
 
 export class FightView {
 	public context: PacketContext;
@@ -42,29 +235,6 @@ export class FightView {
 	public constructor(context: PacketContext, fightController: FightController) {
 		this.context = context;
 		this.fightController = fightController;
-	}
-
-	private fighterStatus(fighter: PlayerFighter | AiPlayerFighter | MonsterFighter): FightFighterSnapshot {
-		const identity = fighter instanceof MonsterFighter
-			? { monsterId: fighter.monster.id }
-			: {
-				keycloakId: fighter.player.keycloakId, classId: fighter.player.class, glory: fighter.getDisplayedGloryPoints()
-			};
-		return {
-			...identity,
-			level: fighter.level,
-			...fighter.alteration ? { alteration: fighter.alteration.id } : {},
-			stats: {
-				power: Math.max(0, fighter.getEnergy()),
-				maxEnergy: fighter.getMaxEnergy(),
-				attack: fighter.getAttack(),
-				defense: fighter.getDefense(),
-				speed: fighter.getSpeed(),
-				breath: fighter.getBreath(),
-				maxBreath: fighter.getMaxBreath(),
-				breathRegen: fighter.getRegenBreath()
-			}
-		};
 	}
 
 	/**
@@ -105,6 +275,35 @@ export class FightView {
 	}
 
 	/**
+	 * The status of a fighter in the summary of a turn, with the stats its affection modifies
+	 * @param fighter
+	 */
+	private static buildStatusFighter(fighter: HistoryFighter): StatusFighter {
+		const affectedStats = getFightAffectedStats(fighter.getAffection());
+		return {
+			...fighterIdentity(fighter),
+			...fighter instanceof MonsterFighter
+				? {}
+				: {
+					classId: fighter.player.class, glory: fighter.getDisplayedGloryPoints()
+				},
+			level: fighter.level,
+			...fighter.alteration ? { alteration: fighter.alteration.id } : {},
+			stats: {
+				power: Math.max(0, fighter.getEnergy()),
+				maxEnergy: fighter.getMaxEnergy(),
+				attack: fighter.getAttack(),
+				defense: fighter.getDefense(),
+				speed: fighter.getSpeed(),
+				breath: fighter.getBreath(),
+				maxBreath: fighter.getMaxBreath(),
+				breathRegen: fighter.getRegenBreath()
+			},
+			...affectedStats ? { affectedStats } : {}
+		};
+	}
+
+	/**
 	 * Send the fight intro message
 	 * @param fighter
 	 * @param opponent
@@ -114,6 +313,8 @@ export class FightView {
 		const {
 			id, friendly, levelCap
 		} = this.fightController;
+		const initiatorAffection = shownAffection(fighter);
+		const opponentAffection = shownAffection(opponent);
 		response.push(makePacket(CommandFightIntroduceFightersPacket, {
 			fightId: id,
 			fightInitiatorKeycloakId: fighter.player.keycloakId,
@@ -121,6 +322,8 @@ export class FightView {
 			fightOpponentActions: FightView.getActionsBreathCosts(opponent),
 			...FightView.getOpponentIntroFields(opponent),
 			...fighter.pet ? { fightInitiatorPet: fighter.pet.asOwnedPet() } : {},
+			...initiatorAffection ? { fightInitiatorAffection: initiatorAffection } : {},
+			...opponentAffection ? { fightOpponentAffection: opponentAffection } : {},
 			friendly,
 			...levelCap !== undefined ? { levelCap } : {}
 		}));
@@ -140,8 +343,8 @@ export class FightView {
 			fightId: this.fightController.id,
 			numberOfTurn: this.fightController.turn,
 			maxNumberOfTurn: FightConstants.MAX_TURNS,
-			activeFighter: this.fighterStatus(playingFighter),
-			defendingFighter: this.fighterStatus(defendingFighter)
+			activeFighter: FightView.buildStatusFighter(playingFighter),
+			defendingFighter: FightView.buildStatusFighter(defendingFighter)
 		};
 	}
 
@@ -164,77 +367,23 @@ export class FightView {
 	 */
 	addActionToHistory(
 		response: CrowniclesPacket[],
-		fighter: PlayerFighter | MonsterFighter | AiPlayerFighter,
+		fighter: HistoryFighter,
 		fightAction: FightAction,
-		fightActionResult: FightActionResult | FightAlterationResult | PetAssistanceResult
+		fightActionResult: HistoryActionResult
 	): void {
 		if (this.fightController.isSilentMode()) {
 			return;
 		}
-		const buildStatsChange = (selfTarget: boolean): {
-			attack?: number;
-			defense?: number;
-			speed?: number;
-			breath?: number;
-			energy?: number;
-		} => fightActionResult.buffs
-			?.filter(buff =>
-				buff.selfTarget === selfTarget
-				&& ([
-					FightStatBuffed.ATTACK,
-					FightStatBuffed.DEFENSE,
-					FightStatBuffed.SPEED,
-					FightStatBuffed.BREATH
-				].includes(buff.stat)
-					&& buff.operator === FightStatModifierOperation.MULTIPLIER
-					|| [FightStatBuffed.BREATH].includes(buff.stat)
-					&& buff.operator === FightStatModifierOperation.ADDITION
-					|| [FightStatBuffed.ENERGY].includes(buff.stat)
-					&& buff.operator === FightStatModifierOperation.ADDITION))
-			.reduce((acc, buff) => {
-				switch (buff.stat) {
-					case FightStatBuffed.ATTACK:
-						acc.attack = toSignedPercent(buff.value);
-						break;
-					case FightStatBuffed.DEFENSE:
-						acc.defense = toSignedPercent(buff.value);
-						break;
-					case FightStatBuffed.SPEED:
-						acc.speed = toSignedPercent(buff.value);
-						break;
-					case FightStatBuffed.BREATH:
-						acc.breath = buff.value;
-						break;
-					case FightStatBuffed.ENERGY:
-						acc.energy = buff.value;
-						break;
-					default:
-						break;
-				}
-				return acc;
-			}, {} as {
-				attack?: number; defense?: number; speed?: number; breath?: number; energy?: number;
-			}) ?? {};
-
-		/**
-		 * Return the pet if the action is a pet assistance and the fighter has a pet
-		 * @param fighter
-		 * @param fightActionResult
-		 */
-		const getPetIfRelevant = (
-			fighter: PlayerFighter | MonsterFighter | AiPlayerFighter,
-			fightActionResult: FightActionResult | FightAlterationResult | PetAssistanceResult
-		): OwnedPet | undefined => {
-			// Check if the fighter is a player (not a monster) and has a cached pet
-			if (!(fighter instanceof MonsterFighter) && fighter.pet) {
-				if ("assistanceStatus" in fightActionResult) {
-					return fighter.pet.asOwnedPet();
-				}
-			}
-			return undefined;
-		};
-		const usedFightActionId = Object.prototype.hasOwnProperty.call(fightActionResult, "usedAction") ? (fightActionResult as FightActionResult).usedAction!.id : undefined;
-		fightActionResult = Object.prototype.hasOwnProperty.call(fightActionResult, "usedAction") ? (fightActionResult as FightActionResult).usedAction!.result : fightActionResult;
+		const usedAction = Object.prototype.hasOwnProperty.call(fightActionResult, "usedAction") ? (fightActionResult as FightActionResult).usedAction : undefined;
+		const result = usedAction?.result ?? fightActionResult;
+		const dealt = buildEffectDealt(result);
+		const received = buildEffectReceived(result);
+		const affectionShares = buildFightAffectionShares({
+			fighter,
+			opponent: this.fightController.getOpponentOf(fighter)
+		}, result, {
+			dealt, received
+		});
 		const stateAfter = this.statusSnapshot();
 		response.push(makePacket(CommandFightHistoryItemPacket, {
 			fightId: this.fightController.id,
@@ -248,32 +397,38 @@ export class FightView {
 			 *        and fightActionResult.usedAction is what ended up being used
 			 */
 			fightActionId: fightAction.id,
-			usedFightActionId,
-			customMessage: "customMessage" in fightActionResult ? fightActionResult.customMessage : false,
-			customMessageFail: "customMessageFail" in fightActionResult ? fightActionResult.customMessageFail : false,
-			status:
-				"attackStatus" in fightActionResult
-					? fightActionResult.attackStatus // FightAction is an attack, so we have an attackStatus
-					: "state" in fightActionResult
-						? fightActionResult.state // FightAction is an alteration, so we have a state
-						: fightActionResult.assistanceStatus, // FightAction is pet assistance, so we have an assistanceStatus
-			pet: getPetIfRelevant(fighter, fightActionResult),
-			fightActionEffectDealt:
-				{
-					...buildStatsChange(false),
-					newAlteration: "alterations" in fightActionResult && fightActionResult.alterations?.find(alt => !alt.selfTarget)?.alteration || undefined,
-					damages: fightActionResult.damages,
-					reflectedDamages: "reflectedDamages" in fightActionResult ? fightActionResult.reflectedDamages : undefined
-				},
-			fightActionEffectReceived:
-				{
-					...buildStatsChange(true),
-					newAlteration: "alterations" in fightActionResult && fightActionResult.alterations?.find(alt => alt.selfTarget)?.alteration || undefined,
-					damages:
-					fightActionResult.buffs?.find(
-						buff => buff.selfTarget && buff.stat === FightStatBuffed.DAMAGE && buff.operator === FightStatModifierOperation.ADDITION
-					)?.value
-				}
+			usedFightActionId: usedAction?.id,
+			customMessage: "customMessage" in result ? result.customMessage : false,
+			customMessageFail: "customMessageFail" in result ? result.customMessageFail : false,
+			status: historyStatus(result),
+			pet: getPetIfRelevant(fighter, result),
+			fightActionEffectDealt: dealt,
+			fightActionEffectReceived: received,
+			...affectionShares ? { affectionShares } : {}
+		}));
+	}
+
+	/**
+	 * Tell in the history, before the first turn, the starting state the affection of a fighter gives: set, or avoided by
+	 * the enchantment of its weapon
+	 * @param response
+	 * @param fighter
+	 */
+	addAffectionStartingStateToHistory(response: CrowniclesPacket[], fighter: HistoryFighter): void {
+		const affection = fighter.getAffection();
+		if (this.fightController.isSilentMode() || !affection?.startingState) {
+			return;
+		}
+		const identity = fighterIdentity(fighter);
+		response.push(makePacket(CommandFightHistoryItemPacket, {
+			fightId: this.fightController.id,
+			fighterKeycloakId: identity.keycloakId,
+			monsterId: identity.monsterId,
+			fightActionId: affection.startingState.alterationId,
+			affectionStartingState: {
+				affectionId: affection.affectionId,
+				startingState: affection.startingState
+			}
 		}));
 	}
 

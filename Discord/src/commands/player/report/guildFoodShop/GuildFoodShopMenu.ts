@@ -9,10 +9,9 @@ import {
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import { ReactionCollectorCityData } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder,
-	SeparatorBuilder, SeparatorSpacingSize, TextDisplayBuilder
+	ContainerBuilder, TextDisplayBuilder
 } from "discord.js";
-import { CrowniclesIcons } from "../../../../../../Lib/src/CrowniclesIcons";
+import { addCityServicesNavigation } from "../CityMenuLayout";
 import { ReactionCollectorCreationPacket } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import { Language } from "../../../../../../Lib/src/Language";
 import { ReportCityMenuIds } from "../ReportCityMenuConstants";
@@ -25,7 +24,7 @@ import {
 } from "../../../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PetFood } from "../../../../../../Lib/src/constants/PetConstants";
 import {
-	createCityCollector, createStayInCityButton, handleStayInCityInteraction
+	createCityCollector, handleStayInCityInteraction
 } from "../ReportCityMenu";
 import {
 	buildShopBody, buildShopQuantityContainer, buildShopReimburseContainer
@@ -117,17 +116,7 @@ function buildFoodShopMainContainer(ctx: FoodShopMenuContext): ContainerBuilder 
 		descriptionKey: "commands:report.city.guildFoodShop.menuDescription"
 	});
 
-	container.addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small));
-	container.addActionRowComponents(
-		new ActionRowBuilder<ButtonBuilder>().addComponents(
-			new ButtonBuilder()
-				.setCustomId(ReportCityMenuIds.BACK_TO_CITY)
-				.setLabel(i18n.t("commands:report.city.guildFoodShop.leaveShop", { lng }))
-				.setEmoji(CrowniclesIcons.city.exit)
-				.setStyle(ButtonStyle.Secondary),
-			createStayInCityButton(lng)
-		)
-	);
+	addCityServicesNavigation(container, lng);
 
 	return container;
 }

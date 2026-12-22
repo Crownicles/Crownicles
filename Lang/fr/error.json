@@ -49,8 +49,10 @@
     "equip": "gestion de l'équipement",
     "test": "test",
     "unlock": "libération de quelqu'un",
+    "respawn": "choix du moment de votre retour",
     "witchChoose": "choix d'une action pour la sorcière",
     "altarSmallEvent": "contribution à l'autel de l'Oracle",
+    "arenaVeteranSmallEvent": "réponse au duel proposé par Brann",
     "badPetSmallEvent": "réaction face au nain hostile Moltiar",
     "limogesSmallEvent": "réponse aux questions du voyageur encapuchonné"
   },
@@ -73,7 +75,7 @@
   "unknownPlayer": "Pseudo 404",
   "petNickNotValid": "Les règles pour le nom d'un familier sont les suivantes:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Les règles pour la description d'une guilde sont les suivantes:\n$t(error:stringRules)",
-  "stringRules": "- Utiliser au moins une lettre\n- Ne pas mettre plus de 2 espaces consécutifs\n- Les caractères spéciaux ne sont pas autorisés\n- Entre {{min}} et {{max}} caractères",
+  "stringRules": "- Utiliser au moins une lettre\n- Pas deux espaces ni deux signes de ponctuation à la suite\n- Pas plus de deux lettres accentuées à la suite\n- Les caractères spéciaux ne sont pas autorisés\n- Entre {{min}} et {{max}} caractères",
   "notInAGuild": "Vous devez appartenir à une guilde pour effectuer cette commande.",
   "notAuthorizedError": "Vous n'avez pas les permissions nécessaires pour effectuer cette commande au sein de votre guilde, demandez à un de vos supérieurs au besoin.",
   "levelTooLow": "Vous devez être **niveau {{level, number}}** pour utiliser cette commande ! Revenez plus tard !",
@@ -130,8 +132,8 @@
       "other": "{{pseudo}} est actuellement affamé !"
     },
     "confounded": {
-      "self": "Vous êtes actuellement confus !",
-      "other": "{{pseudo}} est actuellement confus !"
+      "self": "Vous êtes actuellement étourdi !",
+      "other": "{{pseudo}} est actuellement étourdi !"
     },
     "scared": {
       "self": "Vous êtes actuellement apeuré !",
@@ -145,6 +147,54 @@
       "self": "Vous êtes actuellement empoissonné !",
       "other": "{{pseudo}} est actuellement empoissonné !"
     },
+    "working": {
+      "self": "Vous êtes actuellement en train de travailler !",
+      "other": "{{pseudo}} est actuellement en train de travailler !"
+    },
+    "burning": {
+      "self": "Vous êtes actuellement brûlé !",
+      "other": "{{pseudo}} est actuellement brûlé !"
+    },
+    "tired": {
+      "self": "Vous êtes actuellement fatigué !",
+      "other": "{{pseudo}} est actuellement fatigué !"
+    },
+    "slow": {
+      "self": "Vous êtes actuellement ralenti !",
+      "other": "{{pseudo}} est actuellement ralenti !"
+    },
+    "famished": {
+      "self": "Vous êtes actuellement famélique !",
+      "other": "{{pseudo}} est actuellement famélique !"
+    },
+    "hypothermia": {
+      "self": "Vous êtes actuellement en hypothermie !",
+      "other": "{{pseudo}} est actuellement en hypothermie !"
+    },
+    "terrified": {
+      "self": "Vous êtes actuellement terrorisé !",
+      "other": "{{pseudo}} est actuellement terrorisé !"
+    },
+    "deadDrunk": {
+      "self": "Vous êtes actuellement ivre mort !",
+      "other": "{{pseudo}} est actuellement ivre mort !"
+    },
+    "infectedWound": {
+      "self": "Votre plaie est actuellement infectée !",
+      "other": "La plaie de {{pseudo}} est actuellement infectée !"
+    },
+    "feverish": {
+      "self": "Vous êtes actuellement fiévreux !",
+      "other": "{{pseudo}} est actuellement fiévreux !"
+    },
+    "weakened": {
+      "self": "Vous êtes actuellement affaibli !",
+      "other": "{{pseudo}} est actuellement affaibli !"
+    },
+    "astray": {
+      "self": "Vous êtes actuellement égaré !",
+      "other": "{{pseudo}} est actuellement égaré !"
+    },
     "notStartedHint": {
       "self": "Utilisez {command:report} pour commencer votre aventure !",
       "other": "Impossible d'effectuer cette action."
@@ -154,6 +204,7 @@
       "other": "Impossible d'effectuer cette action."
     }
   },
+  "effectDescription": "{emote:effects.{{effectId}}} {{description}}",
   "errorOccurredTitle": "Une erreur est survenue",
   "errorOccurred": "Une erreur est survenue lors de l'exécution de cette commande :(\n\nMerci de rapporter ce problème à un membre de l'équipe, en précisant l'heure ainsi que le serveur sur lequel vous avez rencontré ce problème.\n\nN'hésitez pas à rejoindre notre serveur de support pour obtenir de l'aide : https://discord.gg/5JqrMtZ",
   "maintenanceTitle": "Maintenance",
@@ -166,5 +217,21 @@
   "guildFoodStorageFull": "Vous avez reçu **{{quantity, number}}x {{food}}**, mais le stock de nourriture de votre guilde est plein. La nourriture a été jetée.",
   "fightBugged": "Le combat a été annulé car il y a eu un problème technique. Ceci est en général dû à la suppression d'un message nécessaire au combat ou à un problème de permissions.",
   "resetIsNow": "{emote:announcements.trophy} Le classement de la semaine est en cours de réinitialisation ! Le gagnant sera annoncé sous peu sur le serveur du bot ! Le jeu reprendra dans moins de 5 minutes !",
-  "seasonEndIsNow": "{emote:unitValues.glory} La saison de combat est en cours de réinitialisation ! Le gagnant sera annoncé sous peu sur le serveur du bot ! Le jeu reprendra dans moins de 20 minutes !"
+  "seasonEndIsNow": "{emote:unitValues.glory} La saison de combat est en cours de réinitialisation ! Le gagnant sera annoncé sous peu sur le serveur du bot ! Le jeu reprendra dans moins de 20 minutes !",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} La peur vous empêche de lancer un combat classé. Vous pouvez toujours accepter un combat amical.",
+      "joinBoat": "{emote:effects.{{affectionId}}} La peur vous empêche de rejoindre le bateau de votre guilde."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} Vous avez perdu votre chemin et ne pouvez pas rejoindre le bateau de votre guilde."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} Vous devez retrouver vos esprits avant de changer de classe.",
+      "petSale": "{emote:effects.{{affectionId}}} Vous ne pouvez ni acheter ni vendre de familier dans cet état.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Le greffier refuse de vous laisser créer une guilde dans cet état.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Le notaire refuse de vous vendre un bien dans cet état. Vous pouvez toujours rembourser une dette."
+    }
+  },
+  "moneyFrozenByDebt": "{emote:city.apartmentNotary.menu} Votre argent est gelé : vous devez encore **{{debt, number}}** {emote:unitValues.money} au notaire depuis votre dernier K.O. Remboursez votre dette chez le notaire de n'importe quelle ville pour dépenser à nouveau."
 }

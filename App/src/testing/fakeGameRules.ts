@@ -19,10 +19,13 @@ function nameRule(min: number, max: number): TextRule {
 				issue: TEXT_ISSUES.DOUBLE_PUNCTUATION, pattern: `[${PUNCTUATION}]{2}`
 			},
 			{
+				issue: TEXT_ISSUES.DOUBLE_SPACE, pattern: " {2}"
+			},
+			{
 				issue: TEXT_ISSUES.DIGITS_ONLY, pattern: "^[0-9 ]+$"
 			},
 			{
-				issue: TEXT_ISSUES.ACCENTED_ENDING, pattern: `[${ACCENTS}]{2}$`
+				issue: TEXT_ISSUES.TRIPLE_ACCENT, pattern: `[${ACCENTS}]{3}`
 			}
 		]
 	};

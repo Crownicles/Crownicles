@@ -254,24 +254,6 @@ describe("CookingFeatureHandler", () => {
 		});
 	});
 
-	describe("getDescriptionLines", () => {
-		it("should return description when available", () => {
-			const ctx = createHandlerContext({
-				homeData: createCookingHomeData(2)
-			});
-			const lines = handler.getDescriptionLines(ctx);
-			expect(lines).toHaveLength(1);
-			expect(lines[0]).toContain("commands:report.city.homes.cooking.available");
-		});
-
-		it("should return empty array when not available", () => {
-			const ctx = createHandlerContext({
-				homeData: createCookingHomeData(0)
-			});
-			expect(handler.getDescriptionLines(ctx)).toEqual([]);
-		});
-	});
-
 	describe("handleFeatureSelection", () => {
 		it("should defer update and register cooking menu", async () => {
 			const ctx = createHandlerContext({
@@ -1233,6 +1215,25 @@ describe("CookingFeatureHandler", () => {
 			const rendered = JSON.stringify(lastRenderedMenu(nestedMenus));
 			expect(rendered).toContain(`${HomeMenuIds.COOKING_SPECIALTY_SET_PREFIX}0:rotatingRecipe`);
 			expect(rendered).not.toContain(`${HomeMenuIds.COOKING_SPECIALTY_SET_PREFIX}${SPECIALTY_SLOT_INDEX}:specialtyRecipe`);
+		});
+
+		it("should neither offer as a new specialty nor pin a specialty found on a rotating station", async () => {
+			const ctx = createHandlerContext({ homeData: createCookingHomeData(5, ALL_SPECIALTIES_LEVEL) });
+			const nestedMenus = await ignite(ctx, {
+				currentSlots: [
+					createSlotWithRecipe({ slotIndex: 0, recipeId: "specialtyRecipe", canCraft: false }),
+					createSlotWithRecipe({ slotIndex: 1, recipeId: "otherRecipe", canCraft: false })
+				],
+				specialties: [{
+					recipeId: "specialtyRecipe", level: 1, recipeType: RecipeType.POTION_HEALTH, canCraft: false
+				}]
+			});
+
+			const rendered = JSON.stringify(lastRenderedMenu(nestedMenus));
+			expect(rendered).not.toContain(`${HomeMenuIds.COOKING_SPECIALTY_SET_PREFIX}0:specialtyRecipe`);
+			expect(rendered).not.toContain(`${HomeMenuIds.COOKING_PIN_PREFIX}specialtyRecipe`);
+			expect(rendered).toContain(`${HomeMenuIds.COOKING_SPECIALTY_SET_PREFIX}1:otherRecipe`);
+			expect(rendered).toContain(`${HomeMenuIds.COOKING_PIN_PREFIX}otherRecipe`);
 		});
 
 		it("should tell which specialty the specialty station offers when several cycle on it", async () => {

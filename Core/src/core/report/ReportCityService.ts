@@ -14,7 +14,7 @@ import {
 } from "../database/game/models/Apartment";
 import { HomeLevel } from "../../../../Lib/src/types/HomeLevel";
 import {
-	ChestSlotsPerCategory, HomeFeatures
+	InventoryCapacity, HomeFeatures
 } from "../../../../Lib/src/types/HomeFeatures";
 import {
 	HomeConstants, UpgradeStationLimit
@@ -45,6 +45,7 @@ import { OwnedApartmentSummary } from "../../../../Lib/src/types/ApartmentLocati
 import { Settings } from "../database/game/models/Setting";
 import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
 import { buildDisenchantableItems } from "./ReportBlacksmithService";
+import { splitInventorySlots } from "../utils/ItemSlotUtils";
 
 // Re-exports for backward compatibility
 export {
@@ -714,8 +715,10 @@ export async function buildChestData(
 			details: slot.itemWithDetails(player)
 		}));
 
-	// Build depositable items (all inventory items with itemId !== 0, including active items)
-	const depositableItems: ChestData["depositableItems"] = playerInventory
+	const {
+		standardSlots, remedyPocket
+	} = splitInventorySlots(playerInventory);
+	const depositableItems: ChestData["depositableItems"] = standardSlots
 		.filter(inventorySlot => inventorySlot.itemId !== 0)
 		.map(inventorySlot => ({
 			slot: inventorySlot.slot,
@@ -723,10 +726,11 @@ export async function buildChestData(
 			details: inventorySlot.itemWithDetails(player)
 		}));
 
-	// Get inventory capacity per category (max backup slots) including home bonus
+	// Regular capacity includes equipped slots and the home bonus, never the pocket.
 	const inventoryInfo = await InventoryInfo.findOne({ where: { playerId: player.id } });
 	const homeBonus = homeLevel.features.inventoryBonus;
-	const inventoryCapacity: ChestSlotsPerCategory = {
+	const inventoryCapacity: InventoryCapacity = {
+		remedyPocketFree: !remedyPocket,
 		weapon: (inventoryInfo ? inventoryInfo.slotLimitForCategory(ItemCategory.WEAPON) : 1) + homeBonus.weapon,
 		armor: (inventoryInfo ? inventoryInfo.slotLimitForCategory(ItemCategory.ARMOR) : 1) + homeBonus.armor,
 		potion: (inventoryInfo ? inventoryInfo.slotLimitForCategory(ItemCategory.POTION) : 1) + homeBonus.potion,

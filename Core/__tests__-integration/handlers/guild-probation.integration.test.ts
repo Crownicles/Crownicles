@@ -49,6 +49,8 @@ describe("guild probation", () => {
 		vi.spyOn(PacketUtils, "sendPackets").mockImplementation(() => undefined);
 		const {LogsDatabase} = loadProductionModule<typeof import("../../src/core/database/logs/LogsDatabase")>("core/database/logs/LogsDatabase");
 		vi.spyOn(LogsDatabase, "logGuildJoin").mockImplementation(() => Promise.resolve());
+		const {LogsQuestRequests} = loadProductionModule<typeof import("../../src/core/database/logs/requests/LogsQuestRequests")>("core/database/logs/requests/LogsQuestRequests");
+		vi.spyOn(LogsQuestRequests, "hasEverBeenInAGuild").mockResolvedValue(true);
 		const {MapCache} = loadProductionModule<typeof import("../../src/core/maps/MapCache")>("core/maps/MapCache");
 		MapCache.continentMapLinks = [MAP_LINK_ID];
 		MapCache.pveIslandMapLinks = [];

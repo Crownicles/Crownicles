@@ -11,6 +11,7 @@ import type { HomeChestSlot as HomeChestSlotType } from "../../src/core/database
 import type { InventorySlot as InventorySlotType } from "../../src/core/database/game/models/InventorySlot";
 import type { InventoryInfo as InventoryInfoType } from "../../src/core/database/game/models/InventoryInfo";
 import { ItemCategory } from "../../../Lib/src/constants/ItemConstants";
+import { InventoryConstants } from "../../../Lib/src/constants/InventoryConstants";
 import { HomeConstants } from "../../../Lib/src/constants/HomeConstants";
 import { CommandReportHomeChestActionReq } from "../../../Lib/src/packets/commands/CommandReportPacket";
 import type { CrowniclesPacket } from "../../../Lib/src/packets/CrowniclesPacket";
@@ -165,6 +166,36 @@ describe("ReportCityChestService.handleChestAction deposit race", () => {
 		const occupied = filledChestSlots.filter(chestSlot => chestSlot.itemId !== 0);
 		expect(occupied).toHaveLength(1);
 		expect(occupied[0].itemId).toBe(DEPOSITED_WEAPON_ID);
+	});
+
+	it("withdraws just one remedy when only its pocket is free and refreshes the available space", async () => {
+		const player = await Player.create({ keycloakId: `${KEYCLOAK_ID}-pocket` });
+		const home = await Home.create({
+			ownerId: player.id, cityId: "ville_forte", level: HOME_LEVEL_WITH_MULTIPLE_CHEST_SLOTS
+		});
+		const itemCategory = ItemCategory.POTION;
+		await InventoryInfo.create({ playerId: player.id, potionSlots: 1 });
+		await InventorySlot.bulkCreate([0, 1].map(slot => ({
+			playerId: player.id, slot, itemCategory, itemId: 1, itemLevel: 0
+		})));
+		await HomeChestSlot.bulkCreate([1, 98, 99].map((itemId, index) => ({
+			homeId: home.id, slot: index + 1, itemCategory, itemId, itemLevel: 0
+		})));
+		const withdraw = (slot: number) => chestService.handleChestAction(player.keycloakId, {
+			action: HomeConstants.CHEST_ACTIONS.WITHDRAW, slot, itemCategory, chestSlot: -1
+		}, []);
+		expect((await withdraw(1)).error).toBe(HomeConstants.CHEST_ERRORS.INVENTORY_FULL);
+		const results = await runAllOrThrow([withdraw(2), withdraw(3)]);
+		const moved = results.filter(result => result.success);
+		expect(moved).toHaveLength(1);
+		expect(moved[0].inventoryCapacity).toMatchObject({ potion: 2, remedyPocketFree: false });
+		expect(moved[0].depositableItems.map(item => item.slot).sort()).toEqual([0, 1]);
+		const pocket = await InventorySlot.findOne({
+			where: { playerId: player.id, itemCategory, slot: InventoryConstants.REMEDY_POCKET },
+			rejectOnEmpty: true
+		});
+		const remaining = await HomeChestSlot.findAll({ where: { homeId: home.id, itemCategory } });
+		expect([...remaining.map(slot => slot.itemId).filter(Boolean), pocket.itemId].sort((a, b) => a - b)).toEqual([1, 98, 99]);
 	});
 
 	it("reuses the first missing reserve slot when withdrawing from the chest", async () => {

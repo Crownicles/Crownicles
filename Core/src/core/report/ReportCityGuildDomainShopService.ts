@@ -23,6 +23,7 @@ import {
 import { crowniclesInstance } from "../../app";
 import type { GuildTreasuryDepositLogParams } from "../database/logs/LogsCityLogger";
 import { MissionsController } from "../missions/MissionsController";
+import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 
 interface DepositTreasuryResult {
 	packet: CrowniclesPacket;
@@ -121,6 +122,10 @@ export async function handleGuildDomainDepositTreasury(keycloakId: string, packe
 		response.push(makePacket(CommandReportGuildDomainDepositTreasuryErrorRes, { error: GUILD_DOMAIN_ERROR.NO_GUILD }));
 		return;
 	}
+	if (refuseSpendingWhileInDebt(player, response)) {
+		return;
+	}
+
 	const grossAmount = Math.floor(packet.amount);
 	const error = validateDeposit(player, packet, grossAmount);
 	if (error) {

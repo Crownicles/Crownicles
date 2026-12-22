@@ -39,6 +39,23 @@ export class Campaign {
 		return campaignBlob.indexOf("0");
 	}
 
+	/**
+	 * Whether the campaign slot holds the current campaign mission, completed but not rewarded yet.
+	 * A mission update only advances the campaign when it completes the slot itself: a slot completed outside of it,
+	 * e.g. by the daily job validating the `maxTokensReached` missions in bulk, would otherwise stay stuck (#5201).
+	 * A completed slot which is not the current campaign mission is a stale one left by a campaign migration: it is not rewarded
+	 * @param campaignSlot
+	 * @param missionInfo
+	 */
+	static isCurrentMissionCompleted(campaignSlot: MissionSlot | undefined, missionInfo: PlayerMissionsInfo): boolean {
+		if (!campaignSlot?.isCompleted() || missionInfo.campaignProgression === 0) {
+			return false;
+		}
+		const currentMission = CampaignData.getMissions()[missionInfo.campaignProgression - 1];
+		return currentMission?.missionId === campaignSlot.missionId
+			&& currentMission.missionVariant === campaignSlot.missionVariant;
+	}
+
 	public static async completeCampaignMissions(player: Locked<Player>, missionInfo: Locked<PlayerMissionsInfo>, completedCampaign: boolean, campaign: MissionSlot): Promise<CompletedMission[]> {
 		if (!completedCampaign) {
 			return [];

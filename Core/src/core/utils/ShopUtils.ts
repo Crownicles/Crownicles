@@ -3,7 +3,6 @@ import {
 	BuyCallbackResult,
 	CommandShopClosed,
 	CommandShopGenericPurchase,
-	CommandShopNotEnoughCurrency,
 	ReactionCollectorShop,
 	ReactionCollectorShopCloseReaction,
 	ReactionCollectorShopItemReaction,
@@ -18,9 +17,7 @@ import {
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { BlockingUtils } from "./BlockingUtils";
 import Player from "../database/game/models/Player";
-import {
-	NumberChangeReason, ShopItemType
-} from "../../../../Lib/src/constants/LogsConstants";
+import { ShopItemType } from "../../../../Lib/src/constants/LogsConstants";
 import { ShopCurrency } from "../../../../Lib/src/constants/ShopConstants";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
 import {
@@ -32,6 +29,14 @@ import {
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { withLockedPlayerAndMissions } from "./withLockedPlayerAndMissions";
 import { getPlantReceiverLockKeys } from "./PlantDeliveryUtils";
+import {
+	bufferUntilCommit, scheduleAfterCommit
+} from "../../../../Lib/src/locks/scheduleAfterCommit";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { isApothecaryRemedy } from "../../../../Lib/src/utils/ApothecaryUtils";
+import {
+	canAfford, chargePurchase
+} from "./ShopPayment";
 
 type ShopPurchase = {
 	shop: ShopInformations;
@@ -145,9 +150,16 @@ export abstract class ShopUtils {
 			ReactionCollectorController.discardUnpublishedCollectors(purchaseResponse);
 			throw error;
 		}
-		response.push(...purchaseResponse);
+
+		// The caller may hold a transaction of its own: nothing is told nor logged if it rolls back
+		await bufferUntilCommit(response, packets => {
+			packets.push(...purchaseResponse);
+			return Promise.resolve();
+		});
 		if (purchased) {
-			logger?.(player.keycloakId, reaction.shopItemId, reaction.amount, cityId).then();
+			scheduleAfterCommit(async () => {
+				await logger?.(player.keycloakId, reaction.shopItemId, reaction.amount, cityId);
+			}, error => CrowniclesLogger.errorWithObj("Failed to log shop purchase", error));
 		}
 	}
 
@@ -159,7 +171,7 @@ export abstract class ShopUtils {
 	}
 
 	private static async getAdditionalPurchaseLocks(player: Player, itemType: ShopItemType): Promise<LockKey[]> {
-		if (itemType === ShopItemType.PLANT_SLOT_EXTENSION) {
+		if (itemType === ShopItemType.PLANT_SLOT_EXTENSION || isApothecaryRemedy(itemType)) {
 			await InventoryInfos.getOfPlayer(player.id);
 			return [InventoryInfo.lockKey(player.id)];
 		}
@@ -180,10 +192,17 @@ export abstract class ShopUtils {
 		const data = shop.additionalShopData ?? {};
 		const currency = data.currency ?? ShopCurrency.MONEY;
 		const payer = await this.getCurrencyHolder(player, currency);
-		if (!this.canBuyItem(payer, reaction, currency, response)) {
+
+		// The apothecary checks the price and the quota again itself, on the rank of the player at the time of the purchase
+		if (!isApothecaryRemedy(reaction.shopItemId) && !canAfford(payer, reaction.price, currency, response)) {
 			return false;
 		}
-		const item = shop.shopCategories.find(category => category.id === reaction.shopCategoryId)!.items.find(candidate => candidate.id === reaction.shopItemId)!;
+		const item = shop.shopCategories.find(category => category.id === reaction.shopCategoryId)?.items
+			.find(candidate => candidate.id === reaction.shopItemId);
+		if (!item) {
+			response.push(makePacket(CommandShopClosed, {}));
+			return false;
+		}
 		const buyResult = await item.buyCallback(response, player.id, context, reaction.amount);
 		const isDetailedResult = typeof buyResult !== "boolean";
 		const parsed: ShopUtilsBuyCallbackResult = isDetailedResult ? buyResult : { success: buyResult };
@@ -192,49 +211,13 @@ export abstract class ShopUtils {
 		}
 		await player.reload();
 		if (!parsed.currencySpent) {
-			const currentPayer = await this.getCurrencyHolder(player, currency);
-			await this.manageCurrencySpendingUnderLock(currentPayer, reaction, response);
+			await chargePurchase(player, currency, reaction.price, response);
 		}
 		await parsed.postPurchase?.();
 		if (isDetailedResult) {
 			response.push(this.buildGenericPurchasePacket(reaction, parsed, data));
 		}
 		return true;
-	}
-
-	private static canBuyItem(
-		player: Player | PlayerMissionsInfo,
-		reactionInstance: ReactionCollectorShopItemReaction,
-		currency: ShopCurrency,
-		response: CrowniclesPacket[]
-	): boolean {
-		const valueToCheck = player instanceof Player ? player.money : player.gems;
-		if (valueToCheck < reactionInstance.price) {
-			response.push(makePacket(CommandShopNotEnoughCurrency, {
-				missingCurrency: reactionInstance.price - valueToCheck,
-				currency
-			}));
-			return false;
-		}
-		return true;
-	}
-
-	private static async manageCurrencySpendingUnderLock(
-		player: Locked<Player> | Locked<PlayerMissionsInfo>,
-		reactionInstance: ReactionCollectorShopItemReaction,
-		response: CrowniclesPacket[]
-	): Promise<void> {
-		if (player instanceof Player) {
-			await player.spendMoney({
-				amount: reactionInstance.price,
-				reason: NumberChangeReason.SHOP,
-				response
-			});
-		}
-		else {
-			await player.spendGems(reactionInstance.price, response, NumberChangeReason.MISSION_SHOP);
-		}
-		await player.save();
 	}
 
 	private static buildGenericPurchasePacket(

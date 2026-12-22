@@ -4,10 +4,10 @@ import {
 import { existsSync } from "fs";
 import { CampaignData } from "../../../src/data/Campaign";
 import {
-	OnboardingConstants, ONBOARDING_TRIALS
+	OnboardingConstants, ONBOARDING_MISSIONS
 } from "../../../../Lib/src/constants/OnboardingConstants";
 import {
-	currentOnboardingMission, hiddenSmallEvents, teachingSmallEvent
+	currentOnboardingMission, hiddenSmallEvents, isOnboarding, teachingSmallEvent
 } from "../../../src/core/onboarding/OnboardingSmallEvents";
 import { PlayerMissionsInfo } from "../../../src/core/database/game/models/PlayerMissionsInfo";
 import { PlayerActiveObjects } from "../../../src/core/database/game/models/PlayerActiveObjects";
@@ -15,10 +15,17 @@ import { PlayersConstants } from "../../../../Lib/src/constants/PlayersConstants
 import { hidesTokenOffer } from "../../../src/core/onboarding/OnboardingTokens";
 import { MapConstants } from "../../../../Lib/src/constants/MapConstants";
 import Player from "../../../src/core/database/game/models/Player";
-import { MapLocation } from "../../../src/data/MapLocation";
+import { QuestConstants } from "../../../../Lib/src/constants/QuestConstants";
 
-function headingTo(attribute: string | null): Player {
-	return { getDestination: (): MapLocation | null => (attribute === null ? null : { attribute } as MapLocation) } as Player;
+const {
+	CASTLE_ENTRANCE, RECEPTION_ROOM, ROAD_TO_THE_KING_CASTLE, CLAIRE_DE_VILLE
+} = MapConstants.LOCATIONS_IDS;
+
+function travelling(startMap: number | null, endMap: number | null): Player {
+	return {
+		getPreviousMapId: (): number | null => startMap,
+		getDestinationId: (): number | null => endMap
+	} as Player;
 }
 
 function atPosition(campaignProgression: number): PlayerMissionsInfo {
@@ -33,11 +40,10 @@ function positionOf(missionId: string): number {
 	return CampaignData.getMissions().findIndex(mission => mission.missionId === missionId) + 1;
 }
 
-describe("royal contest onboarding", () => {
+describe("onboarding", () => {
 	it("follows the first campaign missions, in their order", () => {
-		const trialMissions = ONBOARDING_TRIALS.flatMap(trial => trial.missions);
-		expect(CampaignData.getMissions().slice(0, trialMissions.length).map(mission => mission.missionId)).toEqual(trialMissions);
-		expect(OnboardingConstants.CAMPAIGN_LENGTH).toBe(trialMissions.length);
+		expect(CampaignData.getMissions().slice(0, ONBOARDING_MISSIONS.length).map(mission => mission.missionId)).toEqual([...ONBOARDING_MISSIONS]);
+		expect(OnboardingConstants.CAMPAIGN_LENGTH).toBe(ONBOARDING_MISSIONS.length);
 	});
 
 	it("hands a newcomer the first tokens before the spending mission and rewards later campaign missions too", () => {
@@ -49,14 +55,19 @@ describe("royal contest onboarding", () => {
 	});
 
 	it("never leads a newcomer to the token merchant in the king's castle, only to tokens they can spend", () => {
-		const inCastle = headingTo(MapConstants.MAP_ATTRIBUTES.KING_CASTLE);
+		const inCastle = travelling(CASTLE_ENTRANCE, RECEPTION_ROOM);
 		expect(hidesTokenOffer(inCastle, false)).toBe(true);
 		expect(hidesTokenOffer(inCastle, true)).toBe(false);
-		expect(hidesTokenOffer(headingTo(MapConstants.MAP_ATTRIBUTES.CONTINENT1), false)).toBe(false);
-		expect(hidesTokenOffer(headingTo(null), false)).toBe(false);
+		expect(hidesTokenOffer(travelling(ROAD_TO_THE_KING_CASTLE, CASTLE_ENTRANCE), false)).toBe(true);
+		expect(hidesTokenOffer(travelling(RECEPTION_ROOM, CLAIRE_DE_VILLE), false)).toBe(false);
+		expect(hidesTokenOffer(travelling(null, null), false)).toBe(false);
+		// The guests of the winter feast ride straight to the reception room, past the gates
+		expect(hidesTokenOffer(travelling(ROAD_TO_THE_KING_CASTLE, RECEPTION_ROOM), false)).toBe(false);
 	});
 
 	it("is over once the class is chosen, and for a completed campaign", () => {
+		expect(isOnboarding(atPosition(1))).toBe(true);
+		expect(isOnboarding(atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1))).toBe(false);
 		expect(currentOnboardingMission(atPosition(1))).toBe("commandMission");
 		expect(currentOnboardingMission(atPosition(OnboardingConstants.CAMPAIGN_LENGTH))).toBe("chooseClass");
 		expect(currentOnboardingMission(atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1))).toBeNull();
@@ -79,9 +90,19 @@ describe("royal contest onboarding", () => {
 	});
 
 	it("keeps small events about closed parts of the game away from newcomers only", () => {
-		expect(hiddenSmallEvents(atPosition(4))).toEqual(OnboardingConstants.HIDDEN_SMALL_EVENTS);
-		expect(hiddenSmallEvents(atPosition(4))).toContain("bigBad");
-		expect(hiddenSmallEvents(atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1))).toEqual([]);
+		const onTheRoads = { nextEvent: null } as Player;
+		expect(hiddenSmallEvents(onTheRoads, atPosition(4))).toEqual(OnboardingConstants.HIDDEN_SMALL_EVENTS);
+		expect(hiddenSmallEvents(onTheRoads, atPosition(4))).toContain("bigBad");
+		expect(hiddenSmallEvents(onTheRoads, atPosition(OnboardingConstants.CAMPAIGN_LENGTH + 1))).toEqual([]);
+	});
+
+	it("keeps Sir Rowan off the roads of a newcomer until they deliver him the sealed letter in Boug-Coton", () => {
+		const {
+			ROWAN_EVENT_ID, ROWAN_SMALL_EVENT
+		} = QuestConstants.SEALED_LETTER;
+		const carryingTheLetter = { nextEvent: ROWAN_EVENT_ID } as Player;
+		expect(hiddenSmallEvents(carryingTheLetter, atPosition(3))).toContain(ROWAN_SMALL_EVENT);
+		expect(hiddenSmallEvents({ nextEvent: null } as Player, atPosition(4))).not.toContain(ROWAN_SMALL_EVENT);
 	});
 
 	it("only names small events that exist", () => {

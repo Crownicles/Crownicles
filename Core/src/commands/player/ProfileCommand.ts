@@ -32,12 +32,13 @@ import {
 import { SexTypeShort } from "../../../../Lib/src/constants/StringConstants";
 import { ClassConstants } from "../../../../Lib/src/constants/ClassConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";
-import { RespawnConstants } from "../../../../Lib/src/constants/RespawnConstants";
 import { TokensConstants } from "../../../../Lib/src/constants/TokensConstants";
 import { PlayerBadgesManager } from "../../core/database/game/models/PlayerBadges";
 import { getCookingGrade } from "../../../../Lib/src/constants/CookingConstants";
 import { CookingService } from "../../core/cooking/CookingService";
 import Home, { Homes } from "../../core/database/game/models/Home";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { pendingTriggerData } from "../../core/alterations/AffectionSheet";
 
 /**
  * Get the current campaign progression of the player
@@ -110,9 +111,22 @@ function buildEffectData(player: Player): CommandProfilePacketRes["playerData"][
 		effect: player.effectId,
 		timeLeft: player.effectEndDate.valueOf() - Date.now(),
 		healed: (new Date() >= player.effectEndDate) && player.effectId !== Effect.NO_EFFECT.id,
-		hasTimeDisplay: player.isUnderEffect(),
-		...player.effectId === Effect.DEAD.id ? { respawnScoreLoss: RespawnConstants.getLostScore(player.score) } : {}
+		hasTimeDisplay: player.isUnderEffect()
 	};
+}
+
+/**
+ * Build affection data for profile
+ */
+function buildAffectionData(player: Player): CommandProfilePacketRes["playerData"]["affection"] {
+	const affection = player.getAffection();
+	return affection
+		? {
+			id: affection.id,
+			timeLeft: player.affectionRemainingTime(),
+			...pendingTriggerData(player, affection)
+		}
+		: undefined;
 }
 
 /**
@@ -153,9 +167,7 @@ function buildStatsData(player: Player, playerActiveObjects: PlayerActiveObjects
 		return null;
 	}
 	return {
-		attack: player.getCumulativeAttack(playerActiveObjects),
-		defense: player.getCumulativeDefense(playerActiveObjects),
-		speed: player.getCumulativeSpeed(playerActiveObjects),
+		...player.getCumulativeStats(playerActiveObjects),
 		energy: {
 			value: player.getCumulativeEnergy(playerActiveObjects),
 			max: player.getMaxCumulativeEnergy(playerActiveObjects)
@@ -272,6 +284,7 @@ async function buildProfilePacket(
 			destinationId: destinationId ?? undefined,
 			mapTypeId: resolveMapTypeId(destinationId),
 			effect: buildEffectData(toCheckPlayer),
+			affection: buildAffectionData(toCheckPlayer),
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,
 			missions: {
 				gems: data.missionsInfo.gems,
@@ -287,6 +300,7 @@ async function buildProfilePacket(
 				max: toCheckPlayer.getMaxHealth()
 			},
 			money: toCheckPlayer.money,
+			...toCheckPlayer.isMoneyFrozen() ? { debt: toCheckPlayer.debt } : {},
 			tokens: tokenData,
 			kingChallengeTier: toCheckPlayer.kingChallengeTier,
 			cooking: cookingData
@@ -301,6 +315,7 @@ async function buildProfilePacket(
  */
 export default class ProfileCommand {
 	@commandRequires(CommandProfilePacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

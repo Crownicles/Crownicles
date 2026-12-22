@@ -34,6 +34,7 @@ import {
 import {
 	attachMemberUnderLock, GUILD_ATTACH_RESULTS, isDiscoverable, recruitingGuild
 } from "../../core/utils/GuildJoinUtils";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /** Suggestions are picked among more guilds than shown, since some turn out full. */
 const SUGGESTION_POOL_FACTOR = 3;
@@ -149,6 +150,7 @@ async function joinUnderLock(
 
 export default class GuildRecruitmentCommand {
 	@commandRequires(CommandGuildRecruitmentPacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		guildNeeded: true,
@@ -181,6 +183,7 @@ export default class GuildRecruitmentCommand {
 	}
 
 	@commandRequires(CommandGuildRecruitmentListPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -198,6 +201,7 @@ export default class GuildRecruitmentCommand {
 	}
 
 	@commandRequires(CommandGuildJoinPacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,

@@ -53,6 +53,7 @@ import {
 	LockedRowNotFoundError, withLockedEntities, type LockKey, type ResolveEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { Model } from "sequelize";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Run a withLockedEntities call, converting a `LockedRowNotFoundError`
@@ -527,9 +528,10 @@ function noTransferPacket(probationEnd: number | null, guildPets: GuildPet[]): C
 
 export default class PetTransferCommand {
 	@commandRequires(CommandPetTransferPacketReq, {
+		action: BLOCKABLE_ACTIONS.PET_TRANSFER,
 		notBlocked: true,
 		guildNeeded: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: [WhereAllowed.CONTINENT]
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandPetTransferPacketReq, context: PacketContext): Promise<void> {

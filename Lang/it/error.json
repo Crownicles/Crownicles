@@ -51,6 +51,7 @@
     "unlock": "liberare qualcuno",
     "witchChoose": "scegliere un'azione per la strega",
     "altarSmallEvent": "contributo all'altare dell'Oracolo",
+    "arenaVeteranSmallEvent": "risposta al duello proposto da Brann",
     "badPetSmallEvent": "reazione alla nana ostile Moltiar",
     "limogesSmallEvent": "risposte alle domande del viaggiatore incappucciato"
   },
@@ -73,13 +74,28 @@
   "unknownPlayer": "Nome utente 404",
   "petNickNotValid": "Le regole per dare un nome a un animale domestico sono le seguenti:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Le regole per descrivere una gilda sono le seguenti:\n$t(error:stringRules)",
-  "stringRules": "\n\n\n {{min}} {{max}} - Utilizzare almeno una lettera - Non utilizzare più di 2 spazi consecutivi - I caratteri speciali non sono ammessi - Tra e caratteri",
+  "stringRules": "- Utilizzare almeno una lettera\n- Niente due spazi né due segni di punteggiatura di seguito\n- Non più di due lettere accentate di seguito\n- I caratteri speciali non sono ammessi\n- Tra {{min}} e {{max}} caratteri",
   "notInAGuild": "Dovete essere in una gilda per Effettuare questo comando.",
   "notAuthorizedError": "Non avete le permissione necessarie per Effettuare questo commando in vostra gilda, chiedete a un dei vostri superiori se bisogno.",
   "levelTooLow": "È necessario essere di **livello {{level, number}}** per utilizzare questo comando! Tornate più tardi!",
   "targetLevelTooLow": "Questo giocatore deve essere di **livello {{level, number}}** per poter usare questo comando!",
   "notAuthorizedRight": "Non si dispone delle autorizzazioni necessarie per eseguire questo comando.",
   "notPossibleWithoutStatus": "Non avete attualmente bisogno dei nostri servizi",
+  "alterationRefusals": {
+    "fearful": {
+      "rankedFight": "{emote:effects.{{affectionId}}} La paura ti impedisce di iniziare un combattimento classificato. Puoi ancora accettare un combattimento amichevole.",
+      "joinBoat": "{emote:effects.{{affectionId}}} La paura ti impedisce di salire sulla nave della tua gilda."
+    },
+    "disoriented": {
+      "joinBoat": "{emote:effects.{{affectionId}}} Hai perso la strada e non puoi salire sulla nave della tua gilda."
+    },
+    "impairedJudgement": {
+      "classChange": "{emote:effects.{{affectionId}}} Devi ritrovare la lucidità prima di cambiare classe.",
+      "petSale": "{emote:effects.{{affectionId}}} In questo stato non puoi comprare o vendere animali.",
+      "guildCreation": "{emote:effects.{{affectionId}}} Il funzionario non ti permette di creare una gilda in questo stato.",
+      "notaryPurchase": "{emote:effects.{{affectionId}}} Il notaio non ti vende immobili in questo stato. Puoi comunque saldare un debito."
+    }
+  },
   "effects": {
     "notStarted": {
       "self": "Non hai ancora iniziato!",

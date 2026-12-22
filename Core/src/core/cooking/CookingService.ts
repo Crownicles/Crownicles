@@ -20,6 +20,7 @@ import { PetDataController } from "../../data/Pet";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import { GuildDomainConstants } from "../../../../Lib/src/constants/GuildDomainConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { getFoodIndexOf } from "../utils/FoodUtils";
 import {
 	getCookingGrade,
@@ -200,7 +201,7 @@ export class CookingService {
 		const grade = getCookingGrade(player.cookingLevel);
 		const guild = player.guildId ? await Guilds.getById(player.guildId) : null;
 
-		// The specialties have their own station: the rotating stations offer other recipes
+		// The specialties have their own station and leave the rotation unchanged, even when it offers one of them
 		const specialties = await CookingService.getSpecialties(player, discoveredIds);
 		const specialtyIds = new Set(specialties.map(specialty => specialty.id));
 		const slotRecipes = getUniqueRecipesForSlots({
@@ -209,8 +210,7 @@ export class CookingService {
 			daySeed,
 			discoveredRecipeIds: discoveredIds,
 			allowPetFoodRecipes: Boolean(guild),
-			maxRecipeLevelWithoutPenalty: grade.maxRecipeLevelWithoutPenalty,
-			excludedRecipeIds: specialtyIds
+			maxRecipeLevelWithoutPenalty: grade.maxRecipeLevelWithoutPenalty
 		});
 
 		CookingService.injectPinnedRecipeIfEligible({
@@ -493,6 +493,7 @@ export class CookingService {
 		player: Player;
 		recipe: CookingRecipe;
 		homeId: number;
+		response: CrowniclesPacket[];
 	}): Promise<CraftResult> {
 		const {
 			player, recipe, homeId
@@ -523,7 +524,7 @@ export class CookingService {
 
 		// Discover cooking-level recipes on level up
 		const discoveredRecipes = levelResult.levelUp
-			? await RecipeDiscoveryService.discoverCookingLevelRecipes(player)
+			? await RecipeDiscoveryService.discoverCookingLevelRecipes(player, params.response)
 			: [];
 
 		return {

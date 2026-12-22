@@ -5,6 +5,7 @@ import { LogsFightsResults } from "../src/core/database/logs/models/LogsFightsRe
 import { LogsPlayersGloryPoints } from "../src/core/database/logs/models/LogsPlayersGloryPoints";
 import { initModel as initKingGuardResults } from "../src/core/database/logs/models/LogsKingGuardFightsResults";
 import { up as createKingGuardTable } from "../src/core/database/logs/migrations/036-king-guard-fights";
+import { up as addKingGuardRatings } from "../src/core/database/logs/migrations/040-king-guard-ratings";
 import { ClassConstants } from "../../Lib/src/constants/ClassConstants";
 
 /**
@@ -17,6 +18,21 @@ export async function setupKingGuardFightsTable(sequelize: Sequelize): Promise<v
 	// Column added by the migration 039, which also needs the PvE fights table
 	await sequelize.getQueryInterface().addColumn("king_guard_fights_results", "playerLevel", {
 		type: DataTypes.SMALLINT.UNSIGNED,
+		allowNull: true
+	});
+	await addKingGuardRatings({ context: sequelize.getQueryInterface() });
+
+	// Columns added by the migration 044, which also alters the ranked fights table created by the models
+	await sequelize.getQueryInterface().addColumn("king_guard_fights_results", "affectionId", {
+		type: DataTypes.INTEGER,
+		allowNull: true
+	});
+	await sequelize.getQueryInterface().addColumn("king_guard_fights_results", "startingState", {
+		type: DataTypes.TINYINT.UNSIGNED,
+		allowNull: true
+	});
+	await sequelize.getQueryInterface().addColumn("king_guard_fights_results", "affectionSoftened", {
+		type: DataTypes.BOOLEAN,
 		allowNull: true
 	});
 	initKingGuardResults(sequelize);

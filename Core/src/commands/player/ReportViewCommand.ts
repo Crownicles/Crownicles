@@ -17,9 +17,32 @@ import {
 import {
 	buildCitySnapshot, handleCityReaction
 } from "./ReportCommand";
+import {
+	endFinishedAlterationsUnderLock, runUnderAlterationsLock
+} from "../../core/alterations/PlayerAlterations";
+import { Effect } from "../../../../Lib/src/types/Effect";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+
+/** Ends the alterations whose time is over, as a report does before anything else. */
+async function endFinishedAlterations(response: CrowniclesPacket[], player: Player, date: Date): Promise<void> {
+	await runUnderAlterationsLock(player, lockedPlayer => endFinishedAlterationsUnderLock(lockedPlayer, {
+		response,
+		notify: true,
+		date
+	}));
+}
+
+/** In a city the app has no report to ask for: what a report would end there is ended by the view, once. */
+function hasFinishedAlterationInCity(player: Player, date: Date): boolean {
+	const activity = Effect.getById(player.effectId)?.isActivity() ?? false;
+	return player.insideCity && (activity && player.currentEffectFinished(date) || player.isAffectionDue(date));
+}
 
 async function sendReportView(response: CrowniclesPacket[], player: Player): Promise<void> {
 	const now = new Date();
+	if (hasFinishedAlterationInCity(player, now)) {
+		await endFinishedAlterations(response, player, now);
+	}
 	const view = await buildReportView(player, now);
 	const city = getReportCity(player, now);
 	if (city) {
@@ -30,6 +53,7 @@ async function sendReportView(response: CrowniclesPacket[], player: Player): Pro
 
 async function executeCityAction(response: CrowniclesPacket[], player: Player, packet: CommandReportCityActionReq, context: PacketContext): Promise<void> {
 	await player.reload();
+	await endFinishedAlterations(response, player, new Date());
 	const city = getReportCity(player, new Date());
 	if (!city || player.getDestinationId() !== packet.mapLocationId) {
 		response.push(makePacket(CommandReportCityActionRes, { result: REPORT_CITY_ACTION_RESULTS.STALE }));
@@ -59,6 +83,7 @@ async function executeCityAction(response: CrowniclesPacket[], player: Player, p
 
 export default class ReportViewCommand {
 	@commandRequires(CommandReportViewReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
@@ -68,8 +93,9 @@ export default class ReportViewCommand {
 	}
 
 	@commandRequires(CommandReportCityActionReq, {
+		action: BLOCKABLE_ACTIONS.CITY,
 		notBlocked: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	static async cityAction(response: CrowniclesPacket[], player: Player, packet: CommandReportCityActionReq, context: PacketContext): Promise<void> {

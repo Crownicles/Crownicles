@@ -8,22 +8,26 @@ import { InventoryInfos } from "./InventoryInfo";
 import {
 	assertPlayerHasNoPendingChanges, LockedPlayerFollowUp, LockedPlayerMutation, MissionInformationsWithoutMutation, MissionsController, PLAYER_RESYNC_CALLERS
 } from "../../../missions/MissionsController";
-import { PlayerActiveObjects } from "./PlayerActiveObjects";
+import {
+	EQUIPPED_MAIN_ITEM_SLOTS, EquippedMainItem, EquippedMainItemSlot, PlayerActiveObjects
+} from "./PlayerActiveObjects";
 import {
 	asMilliseconds,
 	daysToMilliseconds,
-	getNextSaturdayMidnight,
+	getNextWeekDayMidnight,
 	getOneDayAgo,
 	Millisecond,
 	millisecondsToSeconds,
 	asMinutes,
 	minutesToHours,
+	minutesToMilliseconds,
 	todayIsSunday
 } from "../../../../../../Lib/src/utils/TimeUtils";
 import { TravelTime } from "../../../maps/TravelTime";
 import {
 	LEAGUE_REWARD_BLOCKERS, LeagueRewardAvailability
 } from "../../../../../../Lib/src/types/LeagueRewardAvailability";
+import { DayOfTheWeek } from "../../../../../../Lib/src/constants/TimeConstants";
 import { ItemCategory } from "../../../../../../Lib/src/constants/ItemConstants";
 import { Maps } from "../../../maps/Maps";
 import { RandomUtils } from "../../../../../../Lib/src/utils/RandomUtils";
@@ -34,14 +38,18 @@ import {
 	CrowniclesPacket, makePacket
 } from "../../../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerDeathPacket } from "../../../../../../Lib/src/packets/events/PlayerDeathPacket";
+import { PlayerDebtRepayablePacket } from "../../../../../../Lib/src/packets/events/PlayerDebtRepayablePacket";
 import { PlayerLeavePveIslandPacket } from "../../../../../../Lib/src/packets/events/PlayerLeavePveIslandPacket";
 import { PlayerLevelUpPacket } from "../../../../../../Lib/src/packets/events/PlayerLevelUpPacket";
 import { MapLinkDataController } from "../../../../data/MapLink";
-import { scheduleAfterCommit } from "../../../../../../Lib/src/locks/scheduleAfterCommit";
+import {
+	bufferUntilCommit, scheduleAfterCommit
+} from "../../../../../../Lib/src/locks/scheduleAfterCommit";
 import {
 	MapLocation, MapLocationDataController
 } from "../../../../data/MapLocation";
 import { crowniclesInstance } from "../../../../app";
+import { logAfterCommit } from "../../logs/logAfterCommit";
 import { GenericItem } from "../../../../data/GenericItem";
 import {
 	Class, ClassDataController
@@ -49,13 +57,16 @@ import {
 import {
 	LockKey, withLockedEntities
 } from "../../../../../../Lib/src/locks/withLockedEntities";
-import { getCrowniclesNamespace } from "../../../../../../Lib/src/locks/CLSNamespace";
+import {
+	getCrowniclesNamespace, runInChildContext
+} from "../../../../../../Lib/src/locks/CLSNamespace";
 import {
 	League, LeagueDataController
 } from "../../../../data/League";
 import { TopConstants } from "../../../../../../Lib/src/constants/TopConstants";
 import { NumberChangeReason } from "../../../../../../Lib/src/constants/LogsConstants";
 import { InventoryConstants } from "../../../../../../Lib/src/constants/InventoryConstants";
+import { Potion } from "../../../../data/Potion";
 import { Constants } from "../../../../../../Lib/src/constants/Constants";
 import { FightConstants } from "../../../../../../Lib/src/constants/FightConstants";
 import { PVEConstants } from "../../../../../../Lib/src/constants/PVEConstants";
@@ -67,7 +78,9 @@ import { GuildConstants } from "../../../../../../Lib/src/constants/GuildConstan
 import { MapConstants } from "../../../../../../Lib/src/constants/MapConstants";
 import { Effect } from "../../../../../../Lib/src/types/Effect";
 import { dispatchOrRescheduleArrivalNotification } from "../../../bot/ReportNotifications";
-import { StatValues } from "../../../../../../Lib/src/types/StatValues";
+import {
+	StatValues, ZERO_STATS
+} from "../../../../../../Lib/src/types/StatValues";
 import { CrowniclesLogger } from "../../../../../../Lib/src/logs/CrowniclesLogger";
 import { TokensConstants } from "../../../../../../Lib/src/constants/TokensConstants";
 import { MathUtils } from "../../../utils/MathUtils";
@@ -80,23 +93,56 @@ import { ItemEnchantmentKind } from "../../../../../../Lib/src/types/ItemEnchant
 import { EnchantmentConstants } from "../../../../../../Lib/src/constants/EnchantmentConstants";
 import { EnchantmentUtils } from "../../../utils/EnchantmentUtils";
 import {
-	EditValueParameters, HealthEditValueParameters, MissionHealthParameter
+	EditValueParameters, HealthChange, HealthEditValueParameters, MissionHealthParameter
 } from "../EditValueParameters";
+import {
+	snapshotAffection, tellFallenAffection
+} from "../../../alterations/AffectionSheet";
+import {
+	AffectionOfHealthChange, applyAffectionToHealthChange
+} from "../../../alterations/AffectionHealth";
+import {
+	AffectionEffects, AffectionSoftening
+} from "../../../../../../Lib/src/types/AlterationTypes";
+import { ACTIVITY_EXITS } from "../../../../../../Lib/src/constants/AlterationConstants";
+import { PlayerHealthAffectedPacket } from "../../../../../../Lib/src/packets/events/PlayerHealthAffectedPacket";
 import { BlessingManager } from "../../../blessings/BlessingManager";
 import { Homes } from "./Home";
 import { getSlotCountForCategory } from "../../../../../../Lib/src/types/HomeFeatures";
 import { RecipeDiscoveryService } from "../../../cooking/RecipeDiscoveryService";
 import { RecipeDisplayInfo } from "../../../../../../Lib/src/types/CookingTypes";
 import { RecipeDiscoverySource } from "../../../../../../Lib/src/constants/CookingConstants";
+import { buildRecipesQuestPackets } from "../../../quests/CookingRecipesQuest";
 import { buildNewItemSlotData } from "../../../utils/ItemSlotUtils";
 import type { AiPersonality } from "../../../../../../Lib/src/constants/AiPersonalityConstants";
 import { applyKingChallengeProgressUnderLock } from "../../../kingChallenge/KingChallenge";
+import { getInitialPlayerGuardGlory } from "../../../fights/kingGuards/KingGuardRating";
+import { getModelSequelize } from "../../../../../../Lib/src/database/ModelUtils";
+import { RespawnConstants } from "../../../../../../Lib/src/constants/RespawnConstants";
+import {
+	capHealthLoss, getFullRecoveryTime
+} from "../../../../../../Lib/src/utils/RespawnUtils";
+import { MoneyFrozenByDebtError } from "../../../death/MoneyFrozenByDebtError";
+import PlayerCookingRecipe from "./PlayerCookingRecipe";
 
 export type PlayerEditValueParameters = {
 	player: Player;
 	amount: number;
 	response: CrowniclesPacket[];
 	reason: NumberChangeReason;
+};
+
+/**
+ * Options of {@link Player.getCumulativeStats}
+ */
+export type CumulativeStatsOptions = {
+	includePotion?: boolean;
+
+	// The level at which the stats are computed, the player level by default
+	level?: number;
+
+	// A weapon or an armor left out of the stats, while its enchantment still applies to the remaining stats
+	withoutMainItem?: EquippedMainItemSlot;
 };
 
 type ressourcesLostOnPveFaint = {
@@ -108,16 +154,24 @@ type ressourcesLostOnPveFaint = {
  * Reasons whose token gains are allowed to push the player above the normal
  * token cap, as long as the player was below it. These are rare, reward-like sources
  * (pet expeditions, the one-time new player boost handed out during the tutorial
- * big events and the king's challenge tiers).
+ * big events, the king's challenge tiers and the letters of the king during a newcomer's first week).
  */
 const OVER_CAP_TOKEN_REASONS: ReadonlySet<NumberChangeReason> = new Set([
 	NumberChangeReason.EXPEDITION,
 	NumberChangeReason.BIG_EVENT,
-	NumberChangeReason.ROYAL_MAIL,
-	NumberChangeReason.KING_CHALLENGE
+	NumberChangeReason.KING_CHALLENGE,
+	NumberChangeReason.ROYAL_MAIL
 ]);
 
 const PLAYERS_LEVELING_UP_CONTEXT_KEY = "playersLevelingUp" as const;
+
+// Separates the fusions the affection of the player inherited from, in their column
+const AFFECTION_INHERITANCE_SEPARATOR = ",";
+
+/**
+ * The effects of an affection an equipped weapon may soften
+ */
+type SoftenedAffectionEffect = keyof Pick<AffectionSoftening, "healingMultiplier" | "spreadHealthLossMultiplier">;
 
 /**
  * Tokens owned by each player, keyed by player id, when the action currently running for them started.
@@ -221,6 +275,12 @@ export class Player extends Model {
 
 	declare nextEvent: number | null;
 
+	/**
+	 * Big event outcome whose time gain the player gets on the trip it started (`<eventId>.<possibility>.<outcome>`):
+	 * the outcomeTimeGain small event tells it and applies it at the first report of that trip
+	 */
+	declare pendingTimeGain: string | null;
+
 	declare petId: number | null;
 
 	declare lastPetFree: Date;
@@ -229,7 +289,31 @@ export class Player extends Model {
 
 	declare effectEndDate: Date;
 
+	declare activityEndPending: boolean;
+
+	declare affectionEndPending: boolean;
+
 	declare effectDuration: number;
+
+	/** Affection of the player (`Effect.NO_EFFECT.id` when none): unlike the activity, it does not pause the travel */
+	declare affectionId: string;
+
+	declare affectionStartDate: Date | null;
+
+	/** Normal end of the affection, before its minimum duration rule */
+	declare affectionEndDate: Date | null;
+
+	/** The affection lasts at least until its trigger: the end of the next event, or the next choice of a destination */
+	declare affectionLastsUntilTrigger: boolean;
+
+	/** Health already lost to the spread health loss of the affection */
+	declare affectionHealthLost: number;
+
+	/** When the hungry character last ate the ration meant for their pet: only the first ration of a hunger is eaten */
+	declare rationEatenAt: Date | null;
+
+	/** The fusions whose effects the affection kept when it replaced them, the most recent first, separated by commas */
+	declare affectionInheritedFrom: string | null;
 
 	declare mapLinkId: number;
 
@@ -246,6 +330,9 @@ export class Player extends Model {
 	declare attackGloryPoints: number;
 
 	declare gloryPointsLastSeason: number;
+
+	// Hidden rating against the king guards, only used to choose them: null until the first fight against one
+	declare guardGloryPoints: number | null;
 
 	declare fightCountdown: number;
 
@@ -271,6 +358,22 @@ export class Player extends Model {
 	declare pinnedCookingRecipeId: string | null;
 
 	declare timePotionsCookedThisWeek: number;
+
+	declare karma: number;
+
+	// Money owed at the notary since a death: the money of the player is frozen while it is not repaid
+	declare debt: number;
+
+	// Alteration of the lethal outcome and the time it would have taken, given back at /respawn
+	declare deathEffectId: string | null;
+
+	declare deathEffectLostTime: number;
+
+	// Repair bills of the equipment worn during the last big events, the oldest first, separated by commas
+	declare recentRepairBills: string;
+
+	// False from a death until the player is told they rested long enough to come back with their whole health
+	declare convalescenceNotified: boolean;
 
 	declare updatedAt: Date;
 
@@ -417,7 +520,7 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Add or remove money to the player
+	 * Add or remove money and return the actual change in parameters.amount.
 	 * @param parameters
 	 */
 	public async addMoney(parameters: EditValueParameters): Promise<Player> {
@@ -426,38 +529,69 @@ export class Player extends Model {
 		}
 		const delta = parameters.amount;
 		if (delta > 0) {
+			let debtNowRepayable = false;
 			await this.mutateWithMission(parameters.response, {
 				missionId: "earnMoney",
 				count: delta
 			}, locked => {
+				const previousMoney = locked.money;
 				locked.money = Math.max(0, locked.money + delta);
+				debtNowRepayable = previousMoney < locked.debt && locked.money >= locked.debt;
 			});
+			if (debtNowRepayable) {
+				await bufferUntilCommit(parameters.response, packets => {
+					packets.push(makePacket(PlayerDebtRepayablePacket, { keycloakId: this.keycloakId }));
+					return Promise.resolve();
+				});
+			}
 		}
 		else {
 			await this.mutateLocked(locked => {
-				locked.money = Math.max(0, locked.money + delta);
+				const previousMoney = locked.money;
+				locked.money = Math.max(0, previousMoney + delta);
+				parameters.amount = locked.money - previousMoney;
 			});
 		}
-		crowniclesInstance?.logsDatabase.logMoneyChange(this.keycloakId, this.money, parameters.reason)
-			.then();
+		this.logBalanceAfterCommit(parameters.reason);
 		return this;
 	}
 
+	private logBalanceAfterCommit(reason: NumberChangeReason): void {
+		const {
+			keycloakId, money
+		} = this;
+		logAfterCommit(logs => logs.logMoneyChange(keycloakId, money, reason));
+	}
+
 	/**
-	 * Only use when the player is spending money, this must not be used when the player is losing money
+	 * Only use for spending, not losses. Both the mission and parameters.amount reflect the actual debit.
+	 * The money of a player in debt is frozen: the spending throws a {@link MoneyFrozenByDebtError}, as a safety net behind
+	 * the check of each screen
 	 * @param parameters
 	 */
 	public async spendMoney(parameters: EditValueParameters): Promise<Player> {
 		const amount = Math.abs(parameters.amount);
+		let spent = 0;
 		await this.mutateWithMission(parameters.response, {
 			missionId: "spendMoney",
-			count: amount
+			count: () => spent
 		}, locked => {
-			locked.money = Math.max(0, locked.money - amount);
+			if (amount > 0 && locked.isMoneyFrozen()) {
+				throw new MoneyFrozenByDebtError(locked.id, locked.debt);
+			}
+			spent = Math.min(locked.money, amount);
+			locked.money -= spent;
 		});
-		crowniclesInstance?.logsDatabase.logMoneyChange(this.keycloakId, this.money, parameters.reason)
-			.then();
+		parameters.amount = spent;
+		this.logBalanceAfterCommit(parameters.reason);
 		return this;
+	}
+
+	/**
+	 * Whether the money of the player is frozen: they owe a debt at the notary, the money they earn waits for its repayment
+	 */
+	public isMoneyFrozen(): boolean {
+		return this.debt > 0;
 	}
 
 	/**
@@ -506,11 +640,9 @@ export class Player extends Model {
 		if (references?.has(this.id)) {
 			return await body();
 		}
-		const namespace = getCrowniclesNamespace();
-		return await namespace.runPromise(async () => {
-			namespace.set(TOKEN_CAP_REFERENCES_CONTEXT_KEY, new Map([...references ?? [], [this.id, this.tokens]]));
-			return await body();
-		});
+		return await runInChildContext({
+			[TOKEN_CAP_REFERENCES_CONTEXT_KEY]: new Map([...references ?? [], [this.id, this.tokens]])
+		}, body);
 	}
 
 	/**
@@ -576,6 +708,13 @@ export class Player extends Model {
 	}
 
 	/**
+	 * Return the hidden rating of the player against the king guards, the one of its level if it never fought one
+	 */
+	public getGuardGloryPoints(): number {
+		return this.guardGloryPoints ?? getInitialPlayerGuardGlory(this.level);
+	}
+
+	/**
 	 * Check if a player needs to level up
 	 */
 	public needLevelUp(): boolean {
@@ -602,7 +741,7 @@ export class Player extends Model {
 	 * @param newLevel
 	 */
 	public async addLevelUpPacket(response: CrowniclesPacket[], newLevel: number, discoveredRecipes: RecipeDisplayInfo[]): Promise<void> {
-		const healthRestored = newLevel % 10 === 0;
+		const healthRestored = newLevel % 10 === 0 && !this.isDead();
 
 		const packet = makePacket(PlayerLevelUpPacket, {
 			keycloakId: this.keycloakId,
@@ -641,18 +780,13 @@ export class Player extends Model {
 	 * @param response
 	 */
 	public async levelUpIfNeeded(response: CrowniclesPacket[]): Promise<void> {
-		const namespace = getCrowniclesNamespace();
-		const playersLevelingUp = namespace.get(PLAYERS_LEVELING_UP_CONTEXT_KEY) as ReadonlySet<number> | undefined;
+		const playersLevelingUp = getCrowniclesNamespace().get(PLAYERS_LEVELING_UP_CONTEXT_KEY) as ReadonlySet<number> | undefined;
 		if (playersLevelingUp?.has(this.id)) {
 			return;
 		}
-		await namespace.runPromise(async () => {
-			namespace.set(PLAYERS_LEVELING_UP_CONTEXT_KEY, new Set([
-				...playersLevelingUp ?? [],
-				this.id
-			]));
-			await this.processLevelUps(response);
-		});
+		await runInChildContext({
+			[PLAYERS_LEVELING_UP_CONTEXT_KEY]: new Set([...playersLevelingUp ?? [], this.id])
+		}, () => this.processLevelUps(response));
 	}
 
 	private async processLevelUps(response: CrowniclesPacket[]): Promise<void> {
@@ -686,9 +820,11 @@ export class Player extends Model {
 		crowniclesInstance?.logsDatabase.logLevelChange(this.keycloakId, this.level)
 			.then();
 
-		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(this, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, this.level);
+		const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(this);
+		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(this, RecipeDiscoverySource.PLAYER_LEVEL_MILESTONE, this.level, response);
 
 		await this.addLevelUpPacket(response, this.level, discoveredRecipes);
+		response.push(...await buildRecipesQuestPackets(this, recipesKnownBefore, discoveredRecipes));
 
 		await this.processLevelUps(response);
 	}
@@ -698,9 +834,12 @@ export class Player extends Model {
 	 * @param timeMalus
 	 * @param effect
 	 * @param reason
+	 * @param response
 	 */
-	public async setLastReportWithEffect(timeMalus: number, effect: Effect, reason: NumberChangeReason): Promise<void> {
-		await TravelTime.applyEffect(this, effect, timeMalus, new Date(), reason);
+	public async setLastReportWithEffect(timeMalus: number, effect: Effect, reason: NumberChangeReason, response: CrowniclesPacket[]): Promise<void> {
+		await TravelTime.applyEffect(this, effect, timeMalus, {
+			reason, response
+		});
 		await this.save();
 	}
 
@@ -717,11 +856,14 @@ export class Player extends Model {
 		if (this.health > 0) {
 			return false;
 		}
+		const deathDate = this.getDeathDate() ?? new Date();
 		if (this.effectId !== Effect.DEAD.id) {
-			await TravelTime.applyEffect(this, Effect.DEAD, 0, new Date(), reason);
+			await TravelTime.applyEffect(this, Effect.DEAD, 0, {
+				date: deathDate, reason
+			});
 		}
 		if (!response.some(packet => packet instanceof PlayerDeathPacket)) {
-			response.push(makePacket(PlayerDeathPacket, {}));
+			response.push(makePacket(PlayerDeathPacket, { fullRecoveryAt: deathDate.valueOf() + getFullRecoveryTime() }));
 		}
 		return true;
 	}
@@ -778,6 +920,123 @@ export class Player extends Model {
 	}
 
 	/**
+	 * The activity of the player, or its state (not started, dead): `Effect.NO_EFFECT` when there is none or when its
+	 * time is over
+	 * @param date
+	 */
+	public getActivity(date = new Date()): Effect {
+		const activity = Effect.getById(this.effectId) ?? Effect.NO_EFFECT;
+		if (activity === Effect.NOT_STARTED || (this.effectEndDate?.valueOf() ?? 0) > date.valueOf()) {
+			return activity;
+		}
+		return Effect.NO_EFFECT;
+	}
+
+	/**
+	 * Whether a time potion can be drunk during the current activity: always without one, otherwise only when the
+	 * activity can be shortened this way (never while asleep)
+	 * @param date
+	 */
+	public canShortenActivityWithTimePotion(date = new Date()): boolean {
+		const activity = this.getActivity(date);
+		return activity === Effect.NO_EFFECT || activity.allowsExit(ACTIVITY_EXITS.TIME_POTION);
+	}
+
+	/**
+	 * The affection of the player while it lasts: its duration, and at least until its trigger (the end of the next
+	 * event or the next choice of a destination). Null otherwise
+	 * @param date
+	 */
+	public getAffection(date = new Date()): Effect | null {
+		const affection = Effect.getById(this.affectionId);
+		if (!affection?.isAffection()) {
+			return null;
+		}
+		return this.affectionLastsUntilTrigger || (this.affectionEndDate?.valueOf() ?? 0) > date.valueOf() ? affection : null;
+	}
+
+	/**
+	 * The fusions whose effects the affection kept when it replaced them, the most recent first
+	 */
+	public getAffectionInheritance(): Effect[] {
+		return (this.affectionInheritedFrom?.split(AFFECTION_INHERITANCE_SEPARATOR) ?? [])
+			.map(id => Effect.getById(id))
+			.filter((fusion): fusion is Effect => fusion !== null);
+	}
+
+	/**
+	 * Remember the fusions whose effects the affection keeps
+	 * @param fusions - The most recent first
+	 */
+	public setAffectionInheritance(fusions: readonly Effect[]): void {
+		this.affectionInheritedFrom = fusions.length > 0 ? fusions.map(fusion => fusion.id).join(AFFECTION_INHERITANCE_SEPARATOR) : null;
+	}
+
+	/**
+	 * What the affection of the player does while it lasts: its own effects, completed by those of the fusions it
+	 * replaced. Null without an affection. Read the effects of the affection here rather than on the affection itself
+	 * @param date
+	 */
+	public getAffectionEffects(date = new Date()): AffectionEffects | null {
+		return this.getAffection(date)?.effectsWithInheritance(this.getAffectionInheritance()) ?? null;
+	}
+
+	/**
+	 * The affection of the player changing their health now, with what it does once the equipped weapon softened it
+	 * @param weaponEnchantmentId - The enchantment of the equipped weapon
+	 */
+	public getAffectionOfHealthChange(weaponEnchantmentId: string | null): AffectionOfHealthChange | null {
+		const affection = this.getAffection();
+		return affection
+			? {
+				id: affection.id,
+				effects: affection.effectsSoftenedBy(affection.effectsWithInheritance(this.getAffectionInheritance()), weaponEnchantmentId)
+			}
+			: null;
+	}
+
+	/**
+	 * The enchantment of the equipped weapon when it may soften this effect of the affection in the slot of the player:
+	 * the weapon counts at the moment the effect applies. Null, without reading the inventory, otherwise
+	 * @param softened - The effect the weapon may soften
+	 */
+	public async getSofteningWeaponEnchantmentId(softened: SoftenedAffectionEffect): Promise<string | null> {
+		if (Effect.getById(this.affectionId)?.effects.softening?.[softened] === undefined) {
+			return null;
+		}
+		return (await InventorySlots.getMainWeaponSlot(this.id))?.itemEnchantmentId ?? null;
+	}
+
+	/**
+	 * Time left before the normal end of the affection, 0 when it no longer lasts
+	 * @param date
+	 */
+	public affectionRemainingTime(date = new Date()): Millisecond {
+		if (!this.getAffection(date)) {
+			return asMilliseconds(0);
+		}
+		return asMilliseconds(Math.max((this.affectionEndDate?.valueOf() ?? 0) - date.valueOf(), 0));
+	}
+
+	/**
+	 * The alteration the other players see: the activity or the state of the player, or else their affection. Null
+	 * when the player has none
+	 * @param date
+	 */
+	public getShownAlteration(date = new Date()): Effect | null {
+		const activity = this.getActivity(date);
+		return activity === Effect.NO_EFFECT ? this.getAffection(date) : activity;
+	}
+
+	/**
+	 * Whether the affection slot holds an affection that no longer lasts and only waits for its natural end
+	 * @param date
+	 */
+	public isAffectionDue(date = new Date()): boolean {
+		return Boolean(Effect.getById(this.affectionId)?.isAffection()) && this.getAffection(date) === null;
+	}
+
+	/**
 	 * Get the amount of time remaining before the effect ends
 	 */
 	public effectRemainingTime(): Millisecond {
@@ -813,6 +1072,13 @@ export class Player extends Model {
 	}
 
 	/**
+	 * When the player died, null while they are alive: the knock out is an endless state starting at the death
+	 */
+	public getDeathDate(): Date | null {
+		return this.isDead() ? new Date(this.effectEndDate.valueOf() - minutesToMilliseconds(asMinutes(this.effectDuration))) : null;
+	}
+
+	/**
 	 * Get the travel cost of a player this week
 	 */
 	public async getTravelCostThisWeek(): Promise<number> {
@@ -824,7 +1090,7 @@ export class Player extends Model {
 	 * Check if the player has a holy class
 	 */
 	public hasHolyClass(): boolean {
-		return this.class in ClassInfoConstants.HOLY_CLASSES;
+		return ClassInfoConstants.HOLY_CLASSES.includes(this.class);
 	}
 
 	/**
@@ -846,7 +1112,7 @@ export class Player extends Model {
 		return Math.round(
 			(<{
 				count: number;
-			}[]>(await Player.sequelize!.query(query, {
+			}[]>(await getModelSequelize(Player).query(query, {
 				replacements: {
 					link: this.mapLinkId,
 					linkInverse: oppositeLink.id
@@ -863,6 +1129,9 @@ export class Player extends Model {
 	 */
 	public async giveItem(item: GenericItem, itemLevel = 0, itemEnchantmentId: string | null = null): Promise<boolean> {
 		const invSlots = await InventorySlots.getOfPlayer(this.id);
+		if (item instanceof Potion && item.isRemedy() && await InventorySlots.storeInRemedyPocket(this.id, item)) {
+			return true;
+		}
 		const invInfo = await InventoryInfos.getOfPlayer(this.id);
 		const category = item.getCategory();
 		const equippedItem = invSlots.filter(slot => slot.itemCategory === category && slot.isEquipped())[0];
@@ -1023,78 +1292,129 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Calculate the cumulative attack of the player.
-	 * Attack enchantments are not applied here: they act as a multiplier on the effective damage dealt
-	 * in fights (see {@link EnchantmentUtils.getOutgoingDamageMultiplier}), not on the raw attack stat.
+	 * Get the attack, defense and speed a weapon or an armor adds to the player: each of them is capped by the stat of the class
+	 * @param mainItem The equipped weapon or armor
+	 * @param maxStats The stats of the class, see {@link getMaxStatsValue}
+	 */
+	public static getCappedMainItemStats(mainItem: EquippedMainItem, maxStats: StatValues): StatValues {
+		return {
+			attack: Math.min(mainItem.item.getAttack(mainItem.itemLevel), maxStats.attack),
+			defense: Math.min(mainItem.item.getDefense(mainItem.itemLevel), maxStats.defense),
+			speed: Math.min(mainItem.item.getSpeed(mainItem.itemLevel), maxStats.speed)
+		};
+	}
+
+	/**
+	 * Sum, for each stat, the class stat and the stats of the equipped items (capped by the class), before rounding and enchantments
+	 * @param playerActiveObjects
+	 * @param options
+	 */
+	private getRawCumulativeStats(playerActiveObjects: PlayerActiveObjects, {
+		includePotion = true, level = this.level, withoutMainItem
+	}: CumulativeStatsOptions): StatValues {
+		const maxStats = this.getMaxStatsValue(level);
+		const potion = playerActiveObjects.potion.item;
+		const parts: StatValues[] = [
+			maxStats,
+			...EQUIPPED_MAIN_ITEM_SLOTS
+				.filter(slot => slot !== withoutMainItem)
+				.map(slot => Player.getCappedMainItemStats(playerActiveObjects[slot], maxStats)),
+			playerActiveObjects.object.item.getCappedStats(maxStats),
+			includePotion
+				? {
+					attack: potion.getAttack(), defense: potion.getDefense(), speed: potion.getSpeed()
+				}
+				: ZERO_STATS
+		];
+		return parts.reduce((total, part) => ({
+			attack: total.attack + part.attack,
+			defense: total.defense + part.defense,
+			speed: total.speed + part.speed
+		}), ZERO_STATS);
+	}
+
+	/**
+	 * Calculate the attack, defense and speed of the player: this is the single formula of the fight stats.
+	 * The speed enchantment of the armor multiplies the whole speed. Attack and defense enchantments are not applied here:
+	 * they act as multipliers on the damage dealt and received in fights
+	 * (see {@link EnchantmentUtils.getOutgoingDamageMultiplier} and {@link EnchantmentUtils.getIncomingDamageMultiplier})
+	 * @param playerActiveObjects
+	 * @param options
+	 */
+	public getCumulativeStats(playerActiveObjects: PlayerActiveObjects, options: CumulativeStatsOptions = {}): StatValues {
+		const raw = this.getRawCumulativeStats(playerActiveObjects, options);
+		const speedMultiplier = EnchantmentUtils.getEnchantmentMultiplier(playerActiveObjects, ItemEnchantmentKind.SPEED, EnchantmentConstants.SPEED_MULTIPLIER);
+		return {
+			attack: Math.max(0, Math.round(raw.attack)),
+			defense: Math.max(0, Math.round(raw.defense)),
+			speed: Math.max(0, Math.round(raw.speed * speedMultiplier))
+		};
+	}
+
+	/**
+	 * Get the share of the fight stats an equipped weapon or armor provides, enchantments and rounding included:
+	 * it is the difference between the stats with and without the item, its enchantment still applying to the remaining stats
+	 * @param playerActiveObjects
+	 * @param slot
+	 * @param options
+	 */
+	public getMainItemStatsContribution(playerActiveObjects: PlayerActiveObjects, slot: EquippedMainItemSlot, options: Omit<CumulativeStatsOptions, "withoutMainItem"> = {}): StatValues {
+		const withItem = this.getCumulativeStats(playerActiveObjects, options);
+		const withoutItem = this.getCumulativeStats(playerActiveObjects, {
+			...options,
+			withoutMainItem: slot
+		});
+		return {
+			attack: withItem.attack - withoutItem.attack,
+			defense: withItem.defense - withoutItem.defense,
+			speed: withItem.speed - withoutItem.speed
+		};
+	}
+
+	/**
+	 * Calculate the cumulative attack of the player, see {@link getCumulativeStats}
 	 * @param playerActiveObjects
 	 * @param includePotion
 	 * @param level The level at which the stat is computed, the player level by default
 	 */
 	public getCumulativeAttack(playerActiveObjects: PlayerActiveObjects, includePotion = true, level = this.level): number {
-		const playerAttack = this.getMaxStatsValue(level).attack;
-		const weaponAttack = playerActiveObjects.weapon.item.getAttack(playerActiveObjects.weapon.itemLevel);
-		const armorAttack = playerActiveObjects.armor.item.getAttack(playerActiveObjects.armor.itemLevel);
-		const objectAttack = playerActiveObjects.object.item.getAttack();
-		const attack = playerAttack
-			+ (weaponAttack < playerAttack
-				? weaponAttack
-				: playerAttack)
-			+ (armorAttack < playerAttack
-				? armorAttack
-				: playerAttack)
-			+ (objectAttack / 2 < playerAttack
-				? objectAttack
-				: playerAttack * 2)
-			+ (includePotion ? playerActiveObjects.potion.item.getAttack() : 0);
-		return attack > 0 ? Math.round(attack) : 0;
+		return this.getCumulativeStats(playerActiveObjects, {
+			includePotion, level
+		}).attack;
 	}
 
 	/**
-	 * Calculate the cumulative defense of the player.
-	 * The defense enchantment is not applied here: it acts as a multiplier on the effective damage received
-	 * in fights (see {@link EnchantmentUtils.getIncomingDamageMultiplier}), not on the raw defense stat.
+	 * Calculate the cumulative defense of the player, see {@link getCumulativeStats}
 	 * @param playerActiveObjects
 	 * @param includePotion
 	 * @param level The level at which the stat is computed, the player level by default
 	 */
 	public getCumulativeDefense(playerActiveObjects: PlayerActiveObjects, includePotion = true, level = this.level): number {
-		const playerDefense = this.getMaxStatsValue(level).defense;
-		const defense = playerDefense
-			+ (playerActiveObjects.weapon.item.getDefense(playerActiveObjects.weapon.itemLevel) < playerDefense
-				? playerActiveObjects.weapon.item.getDefense(playerActiveObjects.weapon.itemLevel)
-				: playerDefense)
-			+ (playerActiveObjects.armor.item.getDefense(playerActiveObjects.armor.itemLevel) < playerDefense
-				? playerActiveObjects.armor.item.getDefense(playerActiveObjects.armor.itemLevel)
-				: playerDefense)
-			+ (playerActiveObjects.object.item.getDefense() / 2 < playerDefense
-				? playerActiveObjects.object.item.getDefense()
-				: playerDefense * 2)
-			+ (includePotion ? playerActiveObjects.potion.item.getDefense() : 0);
-		return defense > 0 ? Math.round(defense) : 0;
+		return this.getCumulativeStats(playerActiveObjects, {
+			includePotion, level
+		}).defense;
 	}
 
 	/**
-	 * Calculate the cumulative speed of the player
+	 * Calculate the cumulative speed of the player, see {@link getCumulativeStats}
 	 * @param playerActiveObjects
 	 * @param includePotion
 	 * @param level The level at which the stat is computed, the player level by default
 	 */
 	public getCumulativeSpeed(playerActiveObjects: PlayerActiveObjects, includePotion = true, level = this.level): number {
-		const playerSpeed = this.getMaxStatsValue(level).speed;
-		const speed = playerSpeed
-			+ (playerActiveObjects.weapon.item.getSpeed(playerActiveObjects.weapon.itemLevel) < playerSpeed
-				? playerActiveObjects.weapon.item.getSpeed(playerActiveObjects.weapon.itemLevel)
-				: playerSpeed)
-			+ (playerActiveObjects.armor.item.getSpeed(playerActiveObjects.armor.itemLevel) < playerSpeed
-				? playerActiveObjects.armor.item.getSpeed(playerActiveObjects.armor.itemLevel)
-				: playerSpeed)
-			+ (playerActiveObjects.object.item.getSpeed() / 2 < playerSpeed
-				? playerActiveObjects.object.item.getSpeed()
-				: playerSpeed * 2)
-			+ (includePotion ? playerActiveObjects.potion.item.getSpeed() : 0);
-		const multiplier = EnchantmentUtils.getEnchantmentMultiplier(playerActiveObjects, ItemEnchantmentKind.SPEED, EnchantmentConstants.SPEED_MULTIPLIER);
-		const enchantedSpeed = Math.round(speed * multiplier);
-		return enchantedSpeed > 0 ? enchantedSpeed : 0;
+		return this.getCumulativeStats(playerActiveObjects, {
+			includePotion, level
+		}).speed;
+	}
+
+	/**
+	 * The speed the events read: none while the affection of the player makes them sluggish (Slow), so that they outrun
+	 * nothing. The fights keep the effect the affection has in them
+	 * @param playerActiveObjects
+	 * @param date
+	 */
+	public getEventSpeed(playerActiveObjects: PlayerActiveObjects, date = new Date()): number {
+		return this.getAffectionEffects(date)?.sluggish ? 0 : this.getCumulativeSpeed(playerActiveObjects);
 	}
 
 	/**
@@ -1130,23 +1450,56 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Add health to the player
+	 * Share of the max health a single loss can take from the player: more while an affection makes them fragile
+	 */
+	public getHealthLossCapRatio(): number {
+		return this.getAffectionEffects()?.fragile ? RespawnConstants.FRAGILE_HEALTH_LOSS_CAP_RATIO : RespawnConstants.HEALTH_LOSS_CAP_RATIO;
+	}
+
+	/**
+	 * Cap a health change before the affection of the player applies to it: no single loss takes more than
+	 * HEALTH_LOSS_CAP_RATIO of the max health, so that a fragile affection, which multiplies the losses, brings it to
+	 * FRAGILE_HEALTH_LOSS_CAP_RATIO at most ({@link getHealthLossCapRatio})
+	 * @param healthDelta
+	 */
+	public capHealthLoss(healthDelta: number): number {
+		return capHealthLoss(healthDelta, {
+			maxHealth: this.getMaxHealth(),
+			capRatio: RespawnConstants.HEALTH_LOSS_CAP_RATIO
+		});
+	}
+
+	/**
+	 * Add health to the player. A loss is capped by {@link capHealthLoss} unless it is `uncappedLoss`: the amount of the
+	 * parameters is then updated to the loss actually applied, for the callers to show it
 	 * Note: this method automatically calls {@link killIfNeeded} after updating the health, so no code path can
 	 * leave the player alive with 0 health (#4597). A lethal change therefore persists the player through
 	 * {@link TravelTime.applyEffect}: callers must hold the player lock.
 	 * @param parameters - Object containing amount, response, reason and optional missionHealthParameter
 	 */
-	public async addHealth(parameters: HealthEditValueParameters): Promise<void> {
+	public async addHealth(parameters: HealthEditValueParameters): Promise<HealthChange> {
 		const missionParam: MissionHealthParameter = parameters.missionHealthParameter ?? {
 			overHealCountsForMission: true,
 			shouldPokeMission: true
 		};
 
-		await this.applyHealthDelta(parameters.amount, parameters.response, missionParam);
+		if (!parameters.uncappedLoss) {
+			parameters.amount = this.capHealthLoss(parameters.amount);
+		}
+		const change = await this.applyHealthDelta(parameters, missionParam);
+		if (change.share && !parameters.inlineAffectionShare) {
+			parameters.response.push(makePacket(PlayerHealthAffectedPacket, {
+				keycloakId: this.keycloakId,
+				share: change.share
+			}));
+		}
 
-		crowniclesInstance?.logsDatabase.logHealthChange(this.keycloakId, this.health, parameters.reason)
-			.then();
+		const {
+			keycloakId, health
+		} = this;
+		logAfterCommit(logs => logs.logHealthChange(keycloakId, health, parameters.reason));
 		await this.killIfNeeded(parameters.response, parameters.reason);
+		return change;
 	}
 
 	/**
@@ -1178,6 +1531,7 @@ export class Player extends Model {
 			amount: targetHealth - this.getHealth(),
 			response,
 			reason: NumberChangeReason.CLASS,
+			uncappedLoss: true,
 			missionHealthParameter: {
 				shouldPokeMission: false,
 				overHealCountsForMission: false
@@ -1188,6 +1542,21 @@ export class Player extends Model {
 			NumberChangeReason.CLASS,
 			playerActiveObjects
 		);
+	}
+
+	/**
+	 * Forget the defense personality when the class of the player does not offer it, so that the stored personality
+	 * is always the one defending the player
+	 * @param classPersonalities Defense personalities offered by the class of the player
+	 * @returns The forgotten personality, if any
+	 */
+	public forgetDefensePersonalityNotIn(classPersonalities: readonly AiPersonality[]): AiPersonality | undefined {
+		const personality = this.defensePersonality;
+		if (!personality || classPersonalities.includes(personality)) {
+			return undefined;
+		}
+		this.defensePersonality = null;
+		return personality;
 	}
 
 	/**
@@ -1223,8 +1592,10 @@ export class Player extends Model {
 	 */
 	public setEnergyLost(energy: number, reason: NumberChangeReason, playerActiveObjects: PlayerActiveObjects): void {
 		this.fightPointsLost = Math.min(energy, this.getMaxCumulativeEnergy(playerActiveObjects));
-		crowniclesInstance?.logsDatabase.logEnergyChange(this.keycloakId, this.fightPointsLost, reason)
-			.then();
+		const {
+			keycloakId, fightPointsLost
+		} = this;
+		logAfterCommit(logs => logs.logEnergyChange(keycloakId, fightPointsLost, reason));
 	}
 
 	/**
@@ -1254,7 +1625,11 @@ export class Player extends Model {
 				Date.now()
 			);
 		}
-		await TravelTime.applyEffect(this, Effect.CONFOUNDED, 0, new Date(), NumberChangeReason.PVE_ISLAND);
+		const previous = snapshotAffection(this);
+		await TravelTime.applyEffect(this, Effect.CONFOUNDED, 0, {
+			reason: NumberChangeReason.PVE_ISLAND, response
+		});
+		await tellFallenAffection(this, Effect.CONFOUNDED, response, previous);
 		await PlayerSmallEvents.removeSmallEventsOfPlayer(this.id);
 		return true;
 	}
@@ -1388,7 +1763,7 @@ export class Player extends Model {
 	}> {
 		if (!ignoreDate && !todayIsSunday()) {
 			return {
-				type: LEAGUE_REWARD_BLOCKERS.NOT_SUNDAY, nextSunday: getNextSaturdayMidnight()
+				type: LEAGUE_REWARD_BLOCKERS.NOT_SUNDAY, nextSunday: getNextWeekDayMidnight(DayOfTheWeek.SATURDAY)
 			};
 		}
 		return this.gloryPointsLastSeason === 0 ? { type: LEAGUE_REWARD_BLOCKERS.NO_POINTS } : null;
@@ -1429,6 +1804,48 @@ export class Player extends Model {
 		});
 		crowniclesInstance?.logsDatabase.logRageChange(this.keycloakId, this.rage, reason)
 			.then();
+	}
+
+	/**
+	 * Add karma to the player
+	 * @param karmas
+	 * @param reason
+	 * @param _response
+	 */
+	public async addKarma(karmas: number, _response: CrowniclesPacket[], reason: NumberChangeReason): Promise<void> {
+		await this.mutateLocked(locked => {
+			locked.karma += karmas;
+		});
+		this.logKarmaAfterCommit(reason);
+	}
+
+	/**
+	 * Set the karma of the player to a specific value
+	 * @param karmas
+	 * @param reason
+	 */
+	public async setKarma(karmas: number, reason: NumberChangeReason): Promise<void> {
+		await this.mutateLocked(locked => {
+			locked.karma = karmas;
+		});
+		this.logKarmaAfterCommit(reason);
+	}
+
+	private logKarmaAfterCommit(reason: NumberChangeReason): void {
+		const {
+			keycloakId, karma
+		} = this;
+		logAfterCommit(logs => logs.logKarmaChange(keycloakId, karma, reason));
+	}
+
+	/**
+	 * Record that the player slept in a bed outside the city menu (a big event outcome), which starts the cooldown shared by every bed
+	 * @param now - When the player went to bed
+	 */
+	public async markBedUsed(now: Date): Promise<void> {
+		await this.mutateLocked(locked => {
+			locked.lastBedUsedAt = now;
+		});
 	}
 
 	/**
@@ -1500,36 +1917,66 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Apply a health delta to the player
-	 * @param healthDelta
-	 * @param response
+	 * The health change the locked player gets once their affection applied, and the health it requests
+	 */
+	private static computeLockedHealthChange(locked: Player, parameters: HealthEditValueParameters, weaponEnchantmentId: string | null): {
+		lockedHealth: number;
+		lockedMaxHealth: number;
+		requestedHealth: number;
+		share: HealthChange["share"];
+	} {
+		const lockedMaxHealth = locked.getMaxHealth();
+		const lockedHealth = Math.min(locked.health, lockedMaxHealth);
+		const change = applyAffectionToHealthChange({
+			amount: parameters.amount,
+			health: lockedHealth,
+			maxHealth: lockedMaxHealth,
+			affection: locked.getAffectionOfHealthChange(weaponEnchantmentId),
+			reason: parameters.reason
+		});
+		return {
+			lockedHealth,
+			lockedMaxHealth,
+			requestedHealth: lockedHealth + change.amount,
+			share: change.share
+		};
+	}
+
+	/**
+	 * Apply a health delta to the player, changed by their affection
+	 * @param parameters
 	 * @param missionHealthParameter
 	 */
-	private async applyHealthDelta(healthDelta: number, response: CrowniclesPacket[], missionHealthParameter: MissionHealthParameter = {
-		overHealCountsForMission: true,
-		shouldPokeMission: true
-	}): Promise<void> {
-		if (healthDelta > 0 && missionHealthParameter.shouldPokeMission) {
+	private async applyHealthDelta(parameters: HealthEditValueParameters, missionHealthParameter: MissionHealthParameter): Promise<HealthChange> {
+		let change: HealthChange = { applied: 0 };
+		const weaponEnchantmentId = parameters.amount > 0 ? await this.getSofteningWeaponEnchantmentId("healingMultiplier") : null;
+		const applyChange = (locked: Player): number => {
+			const {
+				lockedHealth, lockedMaxHealth, requestedHealth, share
+			} = Player.computeLockedHealthChange(locked, parameters, weaponEnchantmentId);
+			locked.health = MathUtils.clamp(requestedHealth, 0, lockedMaxHealth);
+			change = {
+				applied: locked.health - lockedHealth,
+				...share ? { share } : {}
+			};
+			return (requestedHealth > lockedMaxHealth && !missionHealthParameter.overHealCountsForMission
+				? lockedMaxHealth
+				: Math.max(requestedHealth, 0)) - lockedHealth;
+		};
+		if (parameters.amount > 0 && missionHealthParameter.shouldPokeMission) {
 			let lockedDifference = 0;
-			await this.mutateWithMission(response, {
+			await this.mutateWithMission(parameters.response, {
 				missionId: "earnLifePoints",
 				count: () => lockedDifference
 			}, locked => {
-				const lockedMaxHealth = locked.getMaxHealth();
-				const lockedHealth = Math.min(locked.health, lockedMaxHealth);
-				const requestedHealth = lockedHealth + healthDelta;
-				lockedDifference = (requestedHealth > lockedMaxHealth && !missionHealthParameter.overHealCountsForMission
-					? lockedMaxHealth
-					: requestedHealth < 0 ? 0 : requestedHealth) - lockedHealth;
-				locked.health = MathUtils.clamp(requestedHealth, 0, lockedMaxHealth);
+				lockedDifference = applyChange(locked);
 			});
-			return;
+			return change;
 		}
 		await this.mutateLocked(locked => {
-			const lockedMaxHealth = locked.getMaxHealth();
-			const lockedHealth = Math.min(locked.health, lockedMaxHealth);
-			locked.health = MathUtils.clamp(lockedHealth + healthDelta, 0, lockedMaxHealth);
+			applyChange(locked);
 		});
+		return change;
 	}
 
 	/**
@@ -1701,7 +2148,7 @@ export class Players {
 		               FROM (SELECT id, RANK() OVER (ORDER BY ${orderBy} desc, level desc) ranking
 		                     FROM players ${condition}) subquery
 		               WHERE subquery.id = ${playerId}`;
-		return ((await Player.sequelize!.query(query))[0][0] as {
+		return ((await getModelSequelize(Player).query(query))[0][0] as {
 			ranking: number;
 		}).ranking;
 	}
@@ -1715,7 +2162,7 @@ export class Players {
 		               FROM players
 		               WHERE players.${weekOnly ? "weeklyScore" : "score"}
 			                     > ${Constants.MINIMAL_PLAYER_SCORE}`;
-		const queryResult = await Player.sequelize!.query(query);
+		const queryResult = await getModelSequelize(Player).query(query);
 		return (queryResult[0][0] as {
 			nbPlayers: number;
 		}).nbPlayers;
@@ -1729,7 +2176,7 @@ export class Players {
 		               FROM players
 		               WHERE players.fightCountdown
 			                     <= ${FightConstants.FIGHT_COUNTDOWN_MAXIMAL_VALUE}`;
-		const queryResult = await Player.sequelize!.query(query);
+		const queryResult = await getModelSequelize(Player).query(query);
 		return (queryResult[0][0] as {
 			nbPlayers: number;
 		}).nbPlayers;
@@ -1804,7 +2251,7 @@ export class Players {
 		                            RANK() OVER (ORDER BY weeklyScore desc, level desc) weeklyRank
 		                     FROM players) subquery
 		               WHERE subquery.rank = :rank`;
-		const res = await Player.sequelize!.query(query, {
+		const res = await getModelSequelize(Player).query(query, {
 			replacements: { rank },
 			type: QueryTypes.SELECT,
 			mapToModel: true,
@@ -1824,7 +2271,7 @@ export class Players {
 		                            RANK() OVER (ORDER BY weeklyScore desc, level desc) weeklyRank
 		                     FROM players) subquery
 		               WHERE subquery.id = :id`;
-		const playerToReturn = (await Player.sequelize!.query<Player>(query, {
+		const playerToReturn = (await getModelSequelize(Player).query<Player>(query, {
 			replacements: { id },
 			type: QueryTypes.SELECT
 		}))[0] as Player;
@@ -1841,7 +2288,7 @@ export class Players {
 		return Math.round(
 			(<{
 				avg: number;
-			}[]>(await Player.sequelize!.query(query, {
+			}[]>(await getModelSequelize(Player).query(query, {
 				type: QueryTypes.SELECT
 			})))[0].avg
 		);
@@ -1857,7 +2304,7 @@ export class Players {
 		return Math.round(
 			(<{
 				avg: number;
-			}[]>(await Player.sequelize!.query(query, {
+			}[]>(await getModelSequelize(Player).query(query, {
 				type: QueryTypes.SELECT
 			})))[0].avg
 		);
@@ -1872,7 +2319,7 @@ export class Players {
 		               WHERE effectId = "${Effect.NOT_STARTED.id}"`;
 		return (<{
 			count: number;
-		}[]>(await Player.sequelize!.query(query, {
+		}[]>(await getModelSequelize(Player).query(query, {
 			type: QueryTypes.SELECT
 		})))[0].count;
 	}
@@ -1886,7 +2333,7 @@ export class Players {
 		               WHERE score > ${Constants.MINIMAL_PLAYER_SCORE}`;
 		return (<{
 			count: number;
-		}[]>(await Player.sequelize!.query(query, {
+		}[]>(await getModelSequelize(Player).query(query, {
 			type: QueryTypes.SELECT
 		})))[0].count;
 	}
@@ -1901,7 +2348,7 @@ export class Players {
 		return Math.round(
 			(<{
 				avg: number;
-			}[]>(await Player.sequelize!.query(query, {
+			}[]>(await getModelSequelize(Player).query(query, {
 				type: QueryTypes.SELECT
 			})))[0].avg
 		);
@@ -1917,7 +2364,7 @@ export class Players {
 		return Math.round(
 			(<{
 				avg: number;
-			}[]>(await Player.sequelize!.query(query, {
+			}[]>(await getModelSequelize(Player).query(query, {
 				type: QueryTypes.SELECT
 			})))[0].avg
 		);
@@ -1932,7 +2379,7 @@ export class Players {
 		               WHERE score > ${Constants.MINIMAL_PLAYER_SCORE}`;
 		return (<{
 			sum: number;
-		}[]>(await Player.sequelize!.query(query, {
+		}[]>(await getModelSequelize(Player).query(query, {
 			type: QueryTypes.SELECT
 		})))[0].sum;
 	}
@@ -1945,7 +2392,7 @@ export class Players {
 		               FROM players`;
 		return (<{
 			max: number;
-		}[]>(await Player.sequelize!.query(query, {
+		}[]>(await getModelSequelize(Player).query(query, {
 			type: QueryTypes.SELECT
 		})))[0].max;
 	}
@@ -1963,7 +2410,7 @@ export class Players {
 		return Math.round(
 			(<{
 				count: number;
-			}[]>(await Player.sequelize!.query(query, {
+			}[]>(await getModelSequelize(Player).query(query, {
 				replacements: { class: classEntity.id },
 				type: QueryTypes.SELECT
 			})))[0].count
@@ -2000,7 +2447,7 @@ export class Players {
 
 	/**
 	 * Find the X active players that are the closest in defense glory to a specific value.
-	 * Active players are those whose startTravelDate is within the last two weeks.
+	 * Active players are those whose startTravelDate is within the last two weeks, and who are not dead.
 	 * @param player - the player that needs an opponent
 	 * @param amountOfPlayersToRetrieve - the X amount of players
 	 * @param offset - offset in case the found players are not enough and an offset search is necessary
@@ -2018,7 +2465,10 @@ export class Players {
 					]
 				},
 				level: { [Op.gte]: FightConstants.REQUIRED_LEVEL },
-				startTravelDate: { [Op.gte]: twoWeeksAgo }
+				startTravelDate: { [Op.gte]: twoWeeksAgo },
+
+				// A dead player does not play until they respawn, whatever their travel dates say
+				effectId: { [Op.ne]: Effect.DEAD.id }
 			},
 			order: [
 				// Sort using the difference with the attack elo of the player
@@ -2050,6 +2500,35 @@ export function initModel(sequelize: Sequelize): void {
 			// A new character starts with a full health bar, which depends on its starting class and level (#5070)
 			defaultValue: ClassDataController.instance.getById(PlayersConstants.PLAYER_DEFAULT_VALUES.CLASS)!
 				.getMaxHealthValue(PlayersConstants.PLAYER_DEFAULT_VALUES.LEVEL)
+		},
+		karma: {
+			type: DataTypes.INTEGER,
+			defaultValue: EntityConstants.DEFAULT_VALUES.KARMA
+		},
+		debt: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: false,
+			defaultValue: 0
+		},
+		deathEffectId: {
+			type: DataTypes.STRING(32), // eslint-disable-line new-cap
+			allowNull: true,
+			defaultValue: null
+		},
+		deathEffectLostTime: {
+			type: DataTypes.INTEGER.UNSIGNED,
+			allowNull: false,
+			defaultValue: 0
+		},
+		convalescenceNotified: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: true
+		},
+		recentRepairBills: {
+			type: DataTypes.STRING(64), // eslint-disable-line new-cap
+			allowNull: false,
+			defaultValue: ""
 		},
 		fightPointsLost: {
 			type: DataTypes.INTEGER,
@@ -2098,6 +2577,11 @@ export function initModel(sequelize: Sequelize): void {
 			defaultValue: PlayersConstants.PLAYER_DEFAULT_VALUES.GUILD_ID
 		},
 		nextEvent: { type: DataTypes.INTEGER },
+		pendingTimeGain: {
+			type: DataTypes.STRING(64), // eslint-disable-line new-cap
+			allowNull: true,
+			defaultValue: null
+		},
 		petId: { type: DataTypes.INTEGER },
 		lastPetFree: {
 			type: DataTypes.DATE,
@@ -2111,9 +2595,54 @@ export function initModel(sequelize: Sequelize): void {
 			type: DataTypes.DATE,
 			defaultValue: new Date()
 		},
+		activityEndPending: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false
+		},
+		affectionEndPending: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false
+		},
 		effectDuration: {
 			type: DataTypes.INTEGER,
 			defaultValue: PlayersConstants.PLAYER_DEFAULT_VALUES.EFFECT_DURATION
+		},
+		affectionId: {
+			type: DataTypes.STRING(32), // eslint-disable-line new-cap
+			allowNull: false,
+			defaultValue: Effect.NO_EFFECT.id
+		},
+		affectionStartDate: {
+			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
+		},
+		affectionEndDate: {
+			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
+		},
+		affectionLastsUntilTrigger: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: false
+		},
+		affectionHealthLost: {
+			type: DataTypes.INTEGER,
+			allowNull: false,
+			defaultValue: 0
+		},
+		rationEatenAt: {
+			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
+		},
+		affectionInheritedFrom: {
+			type: DataTypes.STRING(128), // eslint-disable-line new-cap
+			allowNull: true,
+			defaultValue: null
 		},
 		mapLinkId: { type: DataTypes.INTEGER },
 		startTravelDate: {
@@ -2140,6 +2669,11 @@ export function initModel(sequelize: Sequelize): void {
 		defenseGloryPoints: {
 			type: DataTypes.INTEGER,
 			defaultValue: FightConstants.ELO.DEFAULT_ELO
+		},
+		guardGloryPoints: {
+			type: DataTypes.INTEGER,
+			allowNull: true,
+			defaultValue: null
 		},
 		gloryPointsLastSeason: {
 			type: DataTypes.INTEGER,

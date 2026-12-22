@@ -33,6 +33,11 @@ import {
 } from "../../core/utils/CommandUtils";
 import { WhereAllowed } from "../../../../Lib/src/types/WhereAllowed";
 import { withLockedEntities } from "../../../../Lib/src/locks/withLockedEntities";
+import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
+import { notifyQuestStepCompleted } from "../../core/quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { refuseSpendingWhileInDebt } from "../../core/death/FrozenMoney";
 
 /**
  * Check if the player can create a guild with the given name at this exact moment
@@ -74,6 +79,9 @@ async function canCreateGuild(player: Player, guildName: string, response: Crown
 		return false;
 	}
 
+	if (refuseSpendingWhileInDebt(player, response)) {
+		return false;
+	}
 
 	if (player.money < GuildCreateConstants.PRICE) {
 		response.push(makePacket(CommandGuildCreatePacketRes, {
@@ -156,6 +164,9 @@ async function applyLockedAcceptGuildCreate(
 		newGuild.save(),
 		player.save()
 	]);
+
+	// Read before logging the creation, which is not awaited
+	const firstGuild = !await LogsQuestRequests.hasEverBeenInAGuild(player.keycloakId);
 	LogsDatabase.logGuildCreation(player.keycloakId, newGuild)
 		.then();
 	await MissionsController.update(player, response, { missionId: "joinGuild" });
@@ -164,6 +175,12 @@ async function applyLockedAcceptGuildCreate(
 		count: newGuild.level,
 		set: true
 	});
+	if (firstGuild) {
+		await notifyQuestStepCompleted(response, player, {
+			questId: QUEST_IDS.SEALED_LETTER,
+			stepId: "joinGuild"
+		});
+	}
 
 	response.push(makePacket(CommandGuildCreateAcceptPacketRes, { guildName }));
 	return { kind: "OK" };
@@ -207,6 +224,7 @@ async function acceptGuildCreate(player: Player, guildName: string, response: Cr
 
 export default class GuildCreateCommand {
 	@commandRequires(CommandGuildCreatePacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_CREATION,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,

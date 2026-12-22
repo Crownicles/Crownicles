@@ -17,29 +17,33 @@ import {
 } from "../../utils/StringUtils";
 import { MissionUtils } from "../../utils/MissionUtils";
 import {
+	baseMoney, withMoneyBlessing
+} from "../../utils/MoneyDisplayUtils";
+import {
 	ReactionCollectorSkipMissionShopItemCloseReaction,
 	ReactionCollectorSkipMissionShopItemPacket,
 	ReactionCollectorSkipMissionShopItemReaction
 } from "../../../../Lib/src/packets/interaction/ReactionCollectorSkipMissionShopItem";
-import {
-	DiscordCollectorUtils, SEND_POLITICS
-} from "../../utils/DiscordCollectorUtils";
+import { DiscordCollectorUtils } from "../../utils/DiscordCollectorUtils";
 import { ReactionCollectorReturnTypeOrNull } from "../../packetHandlers/handlers/ReactionCollectorHandlers";
 import { Badge } from "../../../../Lib/src/types/Badge";
 import {
 	asMilliseconds, millisecondsToMinutes
 } from "../../../../Lib/src/utils/TimeUtils";
-import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
+import {
+	PetConstants, PetTag
+} from "../../../../Lib/src/constants/PetConstants";
 import { Language } from "../../../../Lib/src/Language";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
 import { ExpeditionLocationType } from "../../../../Lib/src/constants/ExpeditionConstants";
 import {
 	PlantConstants, PlantId
 } from "../../../../Lib/src/constants/PlantConstants";
+import { SendManner } from "../../messages/CrowniclesInteraction";
 
 async function handleBasicMissionShopItem(context: PacketContext, descriptionString: string, descriptionFormat: {
 	[keys: string]: string | number;
-}): Promise<void> {
+}, moneyBlessingBonus?: number): Promise<void> {
 	const interaction = DiscordCache.getInteraction(context.discord!.interaction!);
 	if (!interaction) {
 		return;
@@ -52,10 +56,10 @@ async function handleBasicMissionShopItem(context: PacketContext, descriptionStr
 					lng,
 					pseudo: escapeUsername(interaction.user.displayName)
 				}), interaction.user)
-				.setDescription(i18n.t(descriptionString, {
+				.setDescription(withMoneyBlessing(i18n.t(descriptionString, {
 					lng,
 					...descriptionFormat
-				}))
+				}), moneyBlessingBonus, lng))
 		]
 	});
 }
@@ -65,7 +69,9 @@ export async function handleMissionShopBadge(context: PacketContext): Promise<vo
 }
 
 export async function handleMissionShopMoney(packet: CommandMissionShopMoney, context: PacketContext): Promise<void> {
-	await handleBasicMissionShopItem(context, "commands:shop.shopItems.money.giveDescription", { amount: packet.amount });
+	await handleBasicMissionShopItem(context, "commands:shop.shopItems.money.giveDescription", {
+		amount: baseMoney(packet.amount, packet.moneyBlessingBonus)
+	}, packet.moneyBlessingBonus);
 }
 
 export async function handleMissionShopKingsFavor(packet: CommandMissionShopKingsFavor, context: PacketContext): Promise<void> {
@@ -109,6 +115,19 @@ function buildExpeditionSection(packet: CommandMissionShopPetInformation, lng: L
 		lng,
 		likedLocations,
 		dislikedLocations
+	});
+}
+
+/**
+ * Build the line listing the abilities of the pet (flying, keen nose…), empty when it has none
+ */
+function buildAbilitiesSection(tags: PetTag[], lng: Language): string {
+	if (tags.length === 0) {
+		return "";
+	}
+	return i18n.t("commands:shop.shopItems.lovePointsValue.abilities", {
+		lng,
+		abilities: tags.map(tag => i18n.t(`models:petTags.${tag}`, { lng })).join(", ")
 	});
 }
 
@@ -159,6 +178,7 @@ export async function handleLovePointsValueShopItem(packet: CommandMissionShopPe
 		speed: packet.speed,
 		feedDelay: i18n.formatDuration(millisecondsToMinutes(asMilliseconds(packet.feedDelay)), lng),
 		nextFeed: PetUtils.getFeedCooldownDisplay(packet.nextFeed, lng),
+		abilitiesSection: buildAbilitiesSection(packet.tags, lng),
 		...buildFightEffectComments(packet.fightAssistIds, lng),
 		commentOnResult: StringUtils.getRandomTranslation(`commands:shop.shopItems.lovePointsValue.advice.${packet.loveLevel}`, lng),
 		expeditionSection,
@@ -215,7 +235,7 @@ export async function skipMissionShopItemCollector(context: PacketContext, packe
 			can: true,
 			reactionIndex: packet.reactions.findIndex(reaction => reaction.type === ReactionCollectorSkipMissionShopItemCloseReaction.name)
 		},
-		sendManners: SEND_POLITICS.ALWAYS_FOLLOWUP
+		sendManner: SendManner.FOLLOWUP
 	});
 }
 

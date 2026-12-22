@@ -3,6 +3,9 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { MessagesUtils } from "../../../utils/MessagesUtils";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../../utils/MoneyDisplayUtils";
 import i18n from "../../../translations/i18n";
 import {
 	SmallEventLotteryLosePacket,
@@ -79,6 +82,10 @@ export default class LotterySmallEventHandler {
 		}
 		const lng = context.discord!.language;
 		const lostTimeDisplay = i18n.formatDuration(packet.lostTime, lng);
+		const reward = i18n.t(`smallEvents:lottery.rewardTypeText.${packet.winReward}`, {
+			lng,
+			reward: baseMoney(packet.winAmount, packet.moneyBlessingBonus)
+		});
 		await MessagesUtils.editClickReply(context, {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
@@ -87,10 +94,7 @@ export default class LotterySmallEventHandler {
 						lng,
 						lostTime: packet.lostTime,
 						lostTimeDisplay
-					}) + i18n.t(`smallEvents:lottery.rewardTypeText.${packet.winReward}`, {
-						lng,
-						reward: packet.winAmount
-					}),
+					}) + withMoneyBlessing(reward, packet.moneyBlessingBonus, lng),
 					MessagesUtils.getClickUser(context) ?? interaction.user,
 					lng
 				)

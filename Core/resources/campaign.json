@@ -55,6 +55,15 @@
       "tokensToWin": 3
     },
     {
+      "missionId": "commandHelp",
+      "missionVariant": 0,
+      "missionObjective": 1,
+      "gemsToWin": 1,
+      "xpToWin": 10,
+      "moneyToWin": 0,
+      "tokensToWin": 3
+    },
+    {
       "missionId": "visitCityNpc",
       "missionVariant": 2,
       "missionObjective": 1,

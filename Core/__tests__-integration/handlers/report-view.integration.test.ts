@@ -1,4 +1,4 @@
-import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from "vitest";
+import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi} from "vitest";
 import type {ModelStatic} from "sequelize";
 import {CoreTestEnvironment, loadProductionModule, pinInertDailyMission, runAllOrThrow, setupCoreForTests} from "../_coreSetup";
 import type {Player as PlayerType} from "../../src/core/database/game/models/Player";
@@ -46,6 +46,11 @@ describe("adventure consultation and explicit city actions", () => {
 		await MapCache.init();
 		logsLookup.mockRestore();
 		await pinInertDailyMission(env);
+	});
+	beforeEach(() => {
+		// The logs have no schema here: the apothecary asks them what the player bought this week
+		const {LogsReadRequests} = loadProductionModule<typeof import("../../src/core/database/logs/LogsReadRequests")>("core/database/logs/LogsReadRequests");
+		vi.spyOn(LogsReadRequests, "getAmountOfShopItemsBoughtByPlayerThisWeek").mockResolvedValue(0);
 	});
 	afterEach(async () => {
 		vi.useRealTimers();

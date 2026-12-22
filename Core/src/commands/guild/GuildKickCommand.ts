@@ -32,6 +32,7 @@ import { PacketUtils } from "../../core/utils/PacketUtils";
 import {
 	LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * Check if the kicked player is only blocked by this command
@@ -217,6 +218,7 @@ async function isNotEligible(player: Player, kickedPlayer: Player | null, respon
 
 export default class GuildKickCommand {
 	@commandRequires(CommandGuildKickPacketReq, {
+		action: BLOCKABLE_ACTIONS.GUILD_MANAGEMENT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: GuildConstants.REQUIRED_LEVEL,
@@ -234,12 +236,15 @@ export default class GuildKickCommand {
 		// kickedPlayer is guaranteed non-null after isNotEligible check
 		const validKickedPlayer = kickedPlayer!;
 
-		BlockingUtils.blockPlayer(validKickedPlayer.keycloakId, BlockingConstants.REASONS.GUILD_KICK);
-
 		const guild = await Guilds.getById(player.guildId);
 		if (!guild) {
+			PacketUtils.pushInternalError(response, "Guild kick: guild of the kicker not found", {
+				context: { keycloakId: player.keycloakId }
+			});
 			return;
 		}
+
+		BlockingUtils.blockPlayer(validKickedPlayer.keycloakId, BlockingConstants.REASONS.GUILD_KICK);
 
 		// Send collector
 		const collector = new ReactionCollectorGuildKick(

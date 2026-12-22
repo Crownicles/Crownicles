@@ -10,7 +10,7 @@ import { reportExperience } from "../onboarding/OnboardingExperience";
 
 export const smallEventFuncs: SmallEventFuncs = {
 	canBeExecuted: Maps.isOnContinent,
-	executeSmallEvent: async (response, player): Promise<void> => {
+	executeSmallEvent: async (player, { response }): Promise<void> => {
 		const xpWon = reportExperience(player, RandomUtils.rangedInt(SmallEventConstants.EXPERIENCE));
 		await player.addExperience({
 			amount: xpWon,

@@ -11,6 +11,8 @@ import { PlayerActiveObjects } from '../../../../src/core/database/game/models/P
 import { FightAlterations } from '../../../../src/core/fights/actions/FightAlterations';
 import { EnchantmentConstants } from '../../../../../Lib/src/constants/EnchantmentConstants';
 import { ClassDataController } from '../../../../src/data/Class';
+import { ObjectItem } from '../../../../src/data/ObjectItem';
+import { ItemNature } from '../../../../../Lib/src/constants/ItemConstants';
 
 class TestPlayerBaseFighter extends PlayerBaseFighter {
 	constructor(player: Player) {
@@ -87,7 +89,12 @@ function buildZeroStatActiveObjects(params: {
 			itemEnchantmentId: params.armorEnchantmentId ?? null
 		},
 		potion: { item: zeroStatsItem as PlayerActiveObjects['potion']['item'] },
-		object: { item: zeroStatsItem as PlayerActiveObjects['object']['item'] }
+		object: {
+			item: Object.assign(new ObjectItem(), {
+				nature: ItemNature.NONE,
+				power: 0
+			})
+		}
 	};
 }
 
@@ -194,6 +201,34 @@ describe('PlayerBaseFighter', () => {
 
 			expect(fighter.getEnchantmentDamageTakenMultiplier()).toBeCloseTo(1 / EnchantmentConstants.DEFENSE_MULTIPLIER[2]);
 			expect(fighter.getEnchantmentDamageTakenMultiplier()).toBeLessThan(1);
+		});
+	});
+
+	describe('loaded equipment', () => {
+		it('only knows the contribution of its equipment once its stats are loaded', () => {
+			const fighter = new TestPlayerBaseFighter(buildPlayer(50, 0));
+			expect(fighter.getEquippedMainItemStatsContribution('weapon')).toBeNull();
+
+			fighter.callLoadCombatStats(buildZeroStatActiveObjects({}), false);
+
+			expect(fighter.getEquippedMainItemStatsContribution('weapon')).toEqual({
+				attack: 0, defense: 0, speed: 0
+			});
+		});
+
+		it('applies the alteration enchantment of its weapon', () => {
+			const fighter = new TestPlayerBaseFighter(buildPlayer(50, 0));
+
+			fighter.callLoadCombatStats(buildZeroStatActiveObjects({ weaponEnchantmentId: 'burnedDamage1' }), false);
+
+			expect(fighter.getAlterationMultiplier(FightAlterations.BURNED)).toBe(EnchantmentConstants.BURNED_DAMAGE_BONUS_MULTIPLIER);
+		});
+
+		it('displays the glory of its player', () => {
+			const player = buildPlayer(50, 0);
+			player.getGloryPoints = (): number => 1234;
+
+			expect(new TestPlayerBaseFighter(player).getDisplayedGloryPoints()).toBe(1234);
 		});
 	});
 

@@ -8,6 +8,9 @@ import { LogsPveFightsResults } from "../../../../core/database/logs/models/Logs
 import { LogsPveFightsActionsUsed } from "../../../../core/database/logs/models/LogsPveFightsActionsUsed";
 import { LogsKingGuardFightsResults } from "../../../../core/database/logs/models/LogsKingGuardFightsResults";
 import { Op } from "sequelize";
+import {
+	LoggedFighterAffection, LoggedFightStartingState
+} from "../../../../core/database/logs/LogsFightAffections";
 
 type WinnerResult = "me" | "opponent" | "draw";
 
@@ -22,6 +25,43 @@ function getWinnerResult(winner: number, myPosition: 1 | 2): WinnerResult {
 		return "opponent";
 	}
 	return "draw";
+}
+
+/**
+ * The affections of the fighters of a PvP fight as logged, from the point of view of one of them
+ */
+type PvpFightAffectionColumns = {
+	myAffectionId: number | null;
+	myStartingState: LoggedFightStartingState | null;
+	myAffectionSoftened: boolean | null;
+	opponentAffectionId: number | null;
+	opponentStartingState: LoggedFightStartingState | null;
+	opponentAffectionSoftened: boolean | null;
+};
+
+/**
+ * The affection columns of a PvP fight, from the point of view of the fighter at the given position
+ */
+function pvpFightAffectionColumns(f: LogsFightsResults, myPosition: 1 | 2): PvpFightAffectionColumns {
+	const initiator: LoggedFighterAffection = {
+		affectionId: f.fightInitiatorAffectionId,
+		startingState: f.fightInitiatorStartingState,
+		affectionSoftened: f.fightInitiatorAffectionSoftened
+	};
+	const player2: LoggedFighterAffection = {
+		affectionId: f.player2AffectionId,
+		startingState: f.player2StartingState,
+		affectionSoftened: f.player2AffectionSoftened
+	};
+	const [me, opponent] = myPosition === 1 ? [initiator, player2] : [player2, initiator];
+	return {
+		myAffectionId: me.affectionId,
+		myStartingState: me.startingState,
+		myAffectionSoftened: me.affectionSoftened,
+		opponentAffectionId: opponent.affectionId,
+		opponentStartingState: opponent.startingState,
+		opponentAffectionSoftened: opponent.affectionSoftened
+	};
 }
 
 /**
@@ -50,6 +90,7 @@ async function exportPvpFights(
 			opponentInitialAttackGlory: f.player2InitialAttackGlory,
 			opponentClassId: f.player2ClassId,
 			opponentPetTypeId: f.player2PetTypeId,
+			...pvpFightAffectionColumns(f, 1),
 			turns: f.turn,
 			winner: getWinnerResult(f.winner, 1),
 			friendly: f.friendly,
@@ -75,6 +116,7 @@ async function exportPvpFights(
 			opponentInitialAttackGlory: f.fightInitiatorInitialAttackGlory,
 			opponentClassId: f.fightInitiatorClassId,
 			opponentPetTypeId: f.fightInitiatorPetTypeId,
+			...pvpFightAffectionColumns(f, 2),
 			turns: f.turn,
 			winner: getWinnerResult(f.winner, 2),
 			friendly: f.friendly,
@@ -173,6 +215,14 @@ async function exportKingGuardFights(
 			guardClassId: f.guardClassId,
 			guardLevel: f.guardLevel,
 			playerLevel: f.playerLevel,
+			guardId: f.guardId,
+			playerGuardGlory: f.playerGuardGlory,
+			playerGuardGloryChange: f.playerGuardGloryChange,
+			guardGlory: f.guardGlory,
+			guardGloryChange: f.guardGloryChange,
+			affectionId: f.affectionId,
+			startingState: f.startingState,
+			affectionSoftened: f.affectionSoftened,
 			turns: f.turn,
 			winner: f.winner,
 			date: f.date

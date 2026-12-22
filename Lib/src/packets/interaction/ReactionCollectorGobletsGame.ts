@@ -1,7 +1,8 @@
 import {
+	maskedChoicesData,
 	ReactionCollector,
 	ReactionCollectorCreationPacket,
-	ReactionCollectorData,
+	ReactionCollectorMaskableChoicesData,
 	ReactionCollectorReaction
 } from "./ReactionCollectorPacket";
 import { SmallEventGobletsGameStrategy } from "../smallEvents/SmallEventGobletsGamePacket";
@@ -49,7 +50,7 @@ export class ReactionCollectorGobletsGameCrackedReaction extends ReactionCollect
 	strategy? = SmallEventGobletsGameStrategy.GAMBLER;
 }
 
-export class ReactionCollectorGobletsGameData extends ReactionCollectorData {
+export class ReactionCollectorGobletsGameData extends ReactionCollectorMaskableChoicesData {
 
 }
 
@@ -65,6 +66,13 @@ export type ReactionCollectorGobletsGamePacket = ReactionCollectorCreationPacket
 >;
 
 export class ReactionCollectorGobletsGame extends ReactionCollector {
+	private readonly choicesMasked: boolean;
+
+	constructor(choicesMasked = false) {
+		super();
+		this.choicesMasked = choicesMasked;
+	}
+
 	creationPacket(id: string, endTime: number): ReactionCollectorGobletsGamePacket {
 		return {
 			id,
@@ -75,7 +83,7 @@ export class ReactionCollectorGobletsGame extends ReactionCollector {
 				this.buildReaction(ReactionCollectorGobletsGameSparklingReaction, {}),
 				this.buildReaction(ReactionCollectorGobletsGameCrackedReaction, {})
 			],
-			data: this.buildData(ReactionCollectorGobletsGameData, {})
+			data: this.buildData(ReactionCollectorGobletsGameData, maskedChoicesData(this.choicesMasked))
 		};
 	}
 }

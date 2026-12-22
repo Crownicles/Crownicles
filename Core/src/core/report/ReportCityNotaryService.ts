@@ -17,14 +17,21 @@ import {
 	CommandReportApartmentClaimRentRes,
 	CommandReportApartmentClaimRentTooLowRes,
 	CommandReportApartmentRequiresHomeRes,
+	CommandReportNotaryDebtRepaidRes,
 	CommandReportNotEnoughMoneyRes
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
+import {
+	getNotaryRepayment, NotaryDebtData, ReactionCollectorCityData
+} from "../../../../Lib/src/packets/interaction/ReactionCollectorCity";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { HomeConstants } from "../../../../Lib/src/constants/HomeConstants";
 import {
 	Locked, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import {
+	bufferUntilCommit, scheduleAfterCommit
+} from "../../../../Lib/src/locks/scheduleAfterCommit";
 import { UniqueConstraintError } from "sequelize";
 import { crowniclesInstance } from "../../app";
 import { MissionsController } from "../missions/MissionsController";
@@ -275,4 +282,60 @@ export async function handleApartmentClaimRentReaction(player: Player, apartment
 			}).then();
 		}
 	);
+}
+
+/**
+ * The debt the player owes at the notary since a death, offered for repayment while it is not repaid
+ * @param player
+ */
+export function buildNotaryDebtData(player: Player): ReactionCollectorCityData["notaryDebt"] {
+	if (!player.isMoneyFrozen()) {
+		return undefined;
+	}
+	return {
+		debt: player.debt,
+		money: player.money
+	};
+}
+
+/**
+ * Recheck both balances under lock without charging more than the button offered.
+ * @param player
+ * @param offered
+ * @param response
+ */
+export async function repayDebtUnderLock(player: Locked<Player>, offered: number, response: CrowniclesPacket[]): Promise<void> {
+	const repaid = Math.min(offered, getNotaryRepayment(player));
+	await bufferUntilCommit(response, async packets => {
+		if (repaid > 0) {
+			await player.addMoney({
+				amount: -repaid,
+				response: packets,
+				reason: NumberChangeReason.DEBT_REPAYMENT,
+				ignoreBlessing: true
+			});
+			player.debt -= repaid;
+			await player.save();
+			const {
+				keycloakId, debt
+			} = player;
+			scheduleAfterCommit(() => crowniclesInstance.logsDatabase.logDebtRepayment(keycloakId, repaid, debt),
+				error => CrowniclesLogger.errorWithObj("Failed to log debt repayment", error));
+		}
+		packets.push(makePacket(CommandReportNotaryDebtRepaidRes, {
+			repaid,
+			debt: player.debt
+		}));
+	});
+}
+
+/**
+ * Handle the repayment of the debt at the notary, available in every city
+ * @param player
+ * @param snapshot
+ * @param response
+ */
+export async function handleNotaryRepayDebtReaction(player: Player, snapshot: NotaryDebtData, response: CrowniclesPacket[]): Promise<void> {
+	const offered = getNotaryRepayment(snapshot);
+	await withLockedPlayerAndMissions(player.id, lockedPlayer => repayDebtUnderLock(lockedPlayer, offered, response));
 }

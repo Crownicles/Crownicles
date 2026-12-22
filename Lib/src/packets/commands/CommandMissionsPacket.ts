@@ -4,6 +4,7 @@ import {
 import { BaseMission } from "../../types/CompletedMission";
 import { Millisecond } from "../../types/TimeTypes";
 import { KingChallengeProgress } from "../../types/KingChallenge";
+import { QuestProgress } from "../../types/QuestProgress";
 
 export type DailyMissionStatus = {
 	completed: boolean;
@@ -36,6 +37,8 @@ export class CommandMissionsPacketRes extends CrowniclesPacket {
 	dailyMission!: DailyMissionStatus;
 
 	kingChallenge!: KingChallengeProgress;
+
+	quests!: QuestProgress[];
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)

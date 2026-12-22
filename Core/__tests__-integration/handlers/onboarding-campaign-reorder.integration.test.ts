@@ -6,12 +6,16 @@ import {
 	IntegrationTestEnvironment, setupIntegrationDb
 } from "../_setup";
 import {
-	down, up
-} from "../../src/core/database/game/migrations/078-onboarding-campaign-reorder";
+	down, ONBOARDING_ORDER, up
+} from "../../src/core/database/game/migrations/087-onboarding-campaign-reorder";
 import { CampaignData } from "../../src/data/Campaign";
 import {
 	down as restoreReportMission, up as migrateSpendTokenMission
-} from "../../src/core/database/game/migrations/084-campaign-spend-token";
+} from "../../src/core/database/game/migrations/089-campaign-spend-token";
+import { up as insertHelp } from "../../src/core/database/game/migrations/090-campaign-help-mission";
+import {
+	down as restoreXp, up as migrateXp
+} from "../../src/core/database/game/migrations/102-onboarding-campaign-xp";
 
 const CAMPAIGN_LENGTH = 149;
 
@@ -55,7 +59,7 @@ async function row(id: number): Promise<Row> {
 	return rows[0] as Row;
 }
 
-describe("078-onboarding-campaign-reorder migration", () => {
+describe("087-onboarding-campaign-reorder migration", () => {
 	beforeAll(async () => {
 		env = await setupIntegrationDb("campaign_reorder");
 		// Umzug creates its table before running any migration: the migrations look there for their former name
@@ -74,6 +78,39 @@ describe("078-onboarding-campaign-reorder migration", () => {
 		for (const table of ["players", "player_missions_info", "mission_slots"]) {
 			await env.sequelize.query(`DELETE FROM ${table}`);
 		}
+	});
+
+	it("aligns active onboarding rewards with new assignments without resetting progress", async () => {
+		const previous = [
+			[2, "commandReport", 20], [3, "earnMoney", 25], [6, "findOrBuyItem", 20],
+			[9, "drinkPotion", 25], [10, "commandMap", 40], [12, "visitCityNpc", 30]
+		] as const;
+		for (const [id, missionId, xp] of previous) {
+			await insertPlayer(id, {
+				level: 10, classId: 1, progression: id, blob: blob("1".repeat(id - 1)),
+				slot: {
+					missionId, missionVariant: id === 12 ? 2 : 0,
+					missionObjective: id === 3 ? 100 : 1, numberDone: id === 3 ? 60 : 0
+				}
+			});
+			await env.sequelize.query(`UPDATE mission_slots SET xpToWin = ${xp} WHERE playerId = ${id}`);
+		}
+		const params = { context: context() };
+		await up(params);
+		await migrateSpendTokenMission(params);
+		await insertHelp(params);
+		const before = await Promise.all(previous.map(([id]) => row(id)));
+		await migrateXp(params);
+		await migrateXp(params);
+		for (const [index, [id]] of previous.entries()) {
+			const current = await row(id);
+			const mission = CampaignData.getMissions()[current.campaignProgression - 1];
+			expect(current).toEqual({ ...before[index], xpToWin: mission.xpToWin });
+			expect(current.missionId).toBe(mission.missionId);
+		}
+		expect((await row(3)).numberDone).toBe(60);
+		await restoreXp(params);
+		expect(await Promise.all(previous.map(([id]) => row(id)))).toEqual(before);
 	});
 
 	it("keeps a newcomer who already consulted the missions on its first report", async () => {
@@ -134,6 +171,26 @@ describe("078-onboarding-campaign-reorder migration", () => {
 		expect(result.missionId).toBe("anyFight");
 	});
 
+	it("moves the missions a veteran left open with their completion, without touching their current mission", async () => {
+		// Migration 064 inserted commandMap (previous position 10) and visitCityNpc (previous position 12) into the blob of every player
+		const veteran = `111111111010${"1".repeat(91)}`;
+		await insertPlayer(8, {
+			level: 120, classId: 3, progression: 104, blob: blob(veteran), slot: { missionId: "anyFight", missionVariant: 0, numberDone: 2 }
+		});
+		await up({ context: context() });
+		const result = await row(8);
+		const newPosition = (previous: number): number => ONBOARDING_ORDER.indexOf(previous) + 1;
+		expect(result.campaignBlob.indexOf("0") + 1).toBe(newPosition(10));
+		expect(result.campaignBlob.indexOf("0", newPosition(10)) + 1).toBe(newPosition(12));
+		expect(result.campaignBlob.slice(16)).toBe(blob(veteran).slice(16));
+		expect(result).toMatchObject({
+			campaignProgression: 104, missionId: "anyFight", numberDone: 2
+		});
+
+		await down({ context: context() });
+		expect((await row(8)).campaignBlob).toBe(blob(veteran));
+	});
+
 	it("points every reordered player at the mission campaign.json now holds at its position", async () => {
 		await insertPlayer(6, {
 			level: 2, classId: 0, progression: 4, blob: blob("111"), slot: { missionId: "travelHours", missionVariant: 1, numberDone: 0 }
@@ -159,7 +216,7 @@ describe("078-onboarding-campaign-reorder migration", () => {
 		expect(result.numberDone).toBe(3);
 	});
 
-	describe("084-campaign-spend-token migration", () => {
+	describe("089-campaign-spend-token migration", () => {
 		it("replaces only the active second mission while keeping rewards and campaign completion state", async () => {
 			await insertPlayer(10, {
 				level: 1, classId: 0, progression: 2, blob: blob("1"), slot: {missionId: "commandReport", missionVariant: 0, numberDone: 0}

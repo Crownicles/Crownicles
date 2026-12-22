@@ -13,7 +13,9 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandClassesPacket";
 import { ClassDataController } from "../../data/Class";
 import { InventorySlots } from "../../core/database/game/models/InventorySlot";
-import { ReactionCollectorInstance } from "../../core/utils/ReactionsCollector";
+import {
+	EndCallback, ReactionCollectorInstance
+} from "../../core/utils/ReactionsCollector";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import {
 	ReactionCollectorChangeClass,
@@ -30,9 +32,16 @@ import { withLockedPlayerAndMissionsSafe } from "../../core/utils/withLockedPlay
 import {
 	CLASS_CHOICE_MISSION, classChangeCooldownUntil
 } from "./ClassChangeCooldown";
+import { getAiPersonalities } from "../../core/fights/AiBehaviorController";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
-function getEndCallback(player: Player) {
-	return async (collector: ReactionCollectorInstance, response: CrowniclesPacket[]): Promise<void> => {
+/**
+ * Apply the class picked by the player. A defense personality the new class does not offer is forgotten,
+ * and the player is told so in the confirmation.
+ * @param player
+ */
+export function getEndCallback(player: Player): EndCallback {
+	return async (collector, response): Promise<void> => {
 		try {
 			const firstReaction = collector.getFirstReaction();
 			if (!firstReaction || firstReaction.reaction.type === ReactionCollectorRefuseReaction.name) {
@@ -51,6 +60,7 @@ function getEndCallback(player: Player) {
 
 				const playerActiveObjects = await InventorySlots.getPlayerActiveObjects(lockedPlayer.id);
 				await lockedPlayer.changeClass(selectedClass, playerActiveObjects, response);
+				const lostDefensePersonality = lockedPlayer.forgetDefensePersonalityNotIn(getAiPersonalities(selectedClass));
 				await lockedPlayer.save();
 				await MissionsController.update(lockedPlayer, response, { missionId: CLASS_CHOICE_MISSION });
 				await MissionsController.update(lockedPlayer, response, {
@@ -61,7 +71,8 @@ function getEndCallback(player: Player) {
 					.then();
 
 				response.push(makePacket(CommandClassesChangeSuccessPacket, {
-					classId: selectedClass
+					classId: selectedClass,
+					...lostDefensePersonality ? { lostDefensePersonality } : {}
 				}));
 			});
 		}
@@ -73,8 +84,9 @@ function getEndCallback(player: Player) {
 
 export default class ClassesCommand {
 	@commandRequires(CommandClassesPacketReq, {
+		action: BLOCKABLE_ACTIONS.CLASS_CHANGE,
 		notBlocked: true,
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: ClassConstants.REQUIRED_LEVEL,
 		whereAllowed: [WhereAllowed.CONTINENT]
 	})
@@ -83,7 +95,7 @@ export default class ClassesCommand {
 			.filter(c => c.id !== player.class);
 		const currentClass = ClassDataController.instance.getById(player.class);
 		const currentClassGroup = currentClass!.classGroup;
-		const cooldownUntil = await classChangeCooldownUntil(player);
+		const cooldownUntil = await classChangeCooldownUntil(player, currentClassGroup);
 		if (cooldownUntil !== null) {
 			response.push(makePacket(CommandClassesCooldownErrorPacket, {
 				timestamp: cooldownUntil

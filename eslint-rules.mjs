@@ -15,6 +15,13 @@ export default {
 	"no-magic-numbers": "off",
 	"no-return-assign": "error",
 	"no-self-compare": "error",
+	"no-restricted-properties": [
+		"error",
+		{
+			"property": "runPromise",
+			"message": "cls-hooked runPromise leaves its context active until the promise settles, leaking it and the caller's transaction to unrelated callbacks (#5123). Use runInChildContext from Lib/src/locks/CLSNamespace instead."
+		}
+	],
 	"no-useless-return": "error",
 	"require-await": "error",
 	"yoda": "error",
@@ -43,6 +50,8 @@ export default {
 	"no-var": "error",
 	"prefer-const": "error",
 	"@typescript-eslint/no-explicit-any": "error",
+	// Warning only, to measure the debt and remove it progressively (#4156)
+	"@typescript-eslint/no-non-null-assertion": "warn",
 	"@typescript-eslint/explicit-module-boundary-types": "off",
 	"@typescript-eslint/explicit-function-return-type": "error",
 	"capitalized-comments": "off",
@@ -60,7 +69,7 @@ export default {
 			"ignoreRestSiblings": true
 		}
 	],
-	"@typescript-eslint/no-require-imports": "off",
+	"@typescript-eslint/no-require-imports": "error",
 	"jsdoc/check-alignment": "error",
 	"jsdoc/check-indentation": "error",
 	"jsdoc/check-line-alignment": "error",

@@ -15,6 +15,8 @@ export class SmallEventDwarfPetFanPacket extends SmallEventPacket {
 
 	amount?: number;
 
+	moneyBlessingBonus?: number;
+
 	interactionName!: string;
 
 	isGemReward?: boolean;

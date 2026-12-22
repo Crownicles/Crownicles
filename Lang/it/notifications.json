@@ -1,4 +1,19 @@
 {
+  "quests": {
+    "title_obtained": "{{pseudo}}, ricevi una nuova missione!",
+    "title_progressed": "{{pseudo}}, la tua missione va avanti!",
+    "title_completed": "{{pseudo}}, hai completato una missione!",
+    "description": "> {{description}}",
+    "stepDone": "{emote:quests.stepDone} Fase completata",
+    "nextStep": "{emote:quests.stepCurrent} Fase successiva",
+    "nextStepValue": "**Fase {{stepNumber}}**: {{label}}\n{{hint}}",
+    "categoriesCompleted_one": "{emote:quests.stepDone} Fonte completata",
+    "categoriesCompleted_other": "{emote:quests.stepDone} Fonti completate",
+    "completed": "{emote:quests.completed} Missione completata",
+    "completedValue": "Tutte le fasi di questa missione sono state completate: viene aggiunta alle tue missioni completate.",
+    "journal": "{emote:quests.icon} Diario delle missioni",
+    "journalValue": "Segui lo stato di avanzamento di tutte le tue missioni nella scheda {emote:quests.icon} **Missioni** del comando {command:missions}."
+  },
   "kingChallenge": {
     "title_one": "{{pseudo}}, superate la fase {{tier}}/{{tierCount}} della sfida del re!",
     "title_other": "{{pseudo}}, superate {{count}} i livelli della sfida del re, fino al livello {{tier}}/{{tierCount}}!",
@@ -29,7 +44,8 @@
         "gems": "Gemme vinte: {{count, number}} {emote:unitValues.gem}",
         "points": "Punti guadagnati: {{count, number}} {emote:unitValues.score}",
         "money": "Soldi guadagnati: {{count, number}} {emote:unitValues.money}",
-        "xp": "Esperienza acquisita: {{count, number}} {emote:unitValues.xp}"
+        "xp": "Esperienza acquisita: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Gettoni ottenuti: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "Nessuna ricompensa.",
       "nextCampaignMission": "{emote:missions.campaign} Prossima missione della campagna",
@@ -49,7 +65,8 @@
     "description": "Lei è stato rilasciato dalla prigione da **{{freedByPlayer}}** !"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} Sei stato attaccato da **{{attackerPseudo}}**! Scopri il risultato di questo combattimento usando il comando `/historyfight`."
+    "description": "{emote:fightCommand.crossedSwords} Sei stato attaccato da **{{attackerPseudo}}**! Scopri il risultato di questo combattimento usando il comando `/historyfight`.",
+    "veilHint": "\nCon un Talismano del Velo, questa afflizione non avrebbe cambiato nulla nella tua difesa."
   },
   "gdprExport": {
     "title": "Esportazione RGPD completata",

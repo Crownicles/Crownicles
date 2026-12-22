@@ -80,7 +80,29 @@ export enum NumberChangeReason {
 
 	// King's challenge
 	KING_CHALLENGE,
-	ROYAL_MAIL
+
+	// Letters of the king during a newcomer's first week
+	ROYAL_MAIL,
+
+	// Health recovered at the end of the sleeping activity
+	SLEEP,
+
+	// Spread health loss of an affection
+	AFFECTION,
+
+	// Waking up before the end of the sleep
+	FORCED_WAKE,
+
+	// Setting off again on sore feet
+	SET_OFF,
+
+	// Death rework (#5189): the repair bill of /respawn and the repayments of the debt at the notary
+	REPAIR_BILL,
+	DEBT_REPAYMENT,
+	DOCTOR,
+
+	// Crystals of the veil talisman set by the royal blacksmith (#5196)
+	VEIL_SETTING
 }
 
 export enum ShopItemType {
@@ -113,7 +135,15 @@ export enum ShopItemType {
 	WOOD_UNCOMMON_BUNDLE,
 	RANDOM_MATERIAL_PACK,
 	REMOTE_HARVEST_TALISMAN,
-	TOKEN_CHARITY
+	TOKEN_CHARITY,
+	REMEDY_HERBAL_TEA,
+	REMEDY_MOON_INFUSION,
+	REMEDY_FIERY_BROTH,
+	REMEDY_STEW,
+	REMEDY_POULTICE,
+	REMEDY_CRYSTAL_OINTMENT,
+	REMEDY_HOT_SOUP,
+	REMEDY_HEALING_BALM
 }
 
 export const ShopItemTypeToString: Record<ShopItemType, string> = {
@@ -146,5 +176,13 @@ export const ShopItemTypeToString: Record<ShopItemType, string> = {
 	[ShopItemType.WOOD_UNCOMMON_BUNDLE]: "woodUncommonBundle",
 	[ShopItemType.RANDOM_MATERIAL_PACK]: "randomMaterialPack",
 	[ShopItemType.REMOTE_HARVEST_TALISMAN]: "remoteHarvestTalisman",
-	[ShopItemType.TOKEN_CHARITY]: "tokenCharity"
+	[ShopItemType.TOKEN_CHARITY]: "tokenCharity",
+	[ShopItemType.REMEDY_HERBAL_TEA]: "remedyHerbalTea",
+	[ShopItemType.REMEDY_MOON_INFUSION]: "remedyMoonInfusion",
+	[ShopItemType.REMEDY_FIERY_BROTH]: "remedyFieryBroth",
+	[ShopItemType.REMEDY_STEW]: "remedyStew",
+	[ShopItemType.REMEDY_POULTICE]: "remedyPoultice",
+	[ShopItemType.REMEDY_CRYSTAL_OINTMENT]: "remedyCrystalOintment",
+	[ShopItemType.REMEDY_HOT_SOUP]: "remedyHotSoup",
+	[ShopItemType.REMEDY_HEALING_BALM]: "remedyHealingBalm"
 };

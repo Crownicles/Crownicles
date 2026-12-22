@@ -18,6 +18,7 @@ import { crowniclesInstance } from "../../app";
 import {
 	Locked, LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 /**
  * In-lock body: the pet may have been transferred, sold or freed between the
@@ -73,6 +74,7 @@ export async function renameOwnPet(player: Player, expectedPetId: number, nickna
 
 export default class PetNickCommand {
 	@commandRequires(CommandPetNickPacketReq, {
+		action: BLOCKABLE_ACTIONS.SETTINGS,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: CommandUtils.WHERE.EVERYWHERE

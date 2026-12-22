@@ -2,6 +2,9 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
+import {
+	baseMoney, withMoneyBlessing
+} from "../../../utils/MoneyDisplayUtils";
 import { StringUtils } from "../../../utils/StringUtils";
 import i18n from "../../../translations/i18n";
 import { SexTypeShort } from "../../../../../Lib/src/constants/StringConstants";
@@ -64,7 +67,7 @@ function buildExpeditionBonusStory(packet: SmallEventExpeditionAdvicePacket, lng
 		lng,
 		pet: getPetDisplay(packet, lng),
 		bonusPoints: packet.bonusPoints,
-		bonusMoney: packet.bonusMoney
+		bonusMoney: baseMoney(packet.bonusMoney, packet.moneyBlessingBonus)
 	});
 }
 
@@ -97,7 +100,7 @@ export default class ExpeditionAdviceSmallEventHandler {
 		const lng = interaction.userLanguage;
 		const story = buildExpeditionStory(packet, lng);
 		await interaction.editReply({
-			embeds: [new CrowniclesSmallEventEmbed("expeditionAdvice", story, interaction.user, lng)]
+			embeds: [new CrowniclesSmallEventEmbed("expeditionAdvice", withMoneyBlessing(story, packet.moneyBlessingBonus, lng), interaction.user, lng)]
 		});
 	}
 }

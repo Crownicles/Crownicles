@@ -5,10 +5,9 @@ import {
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
 import i18n from "../../translations/i18n";
 import { SlashCommandBuilderGenerator } from "../SlashCommandBuilderGenerator";
-import { SlashCommandBuilder } from "@discordjs/builders";
 import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import {
-	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, EmbedField, User
+	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, EmbedField, User, SlashCommandBuilder
 } from "discord.js";
 import { Constants } from "../../../../Lib/src/constants/Constants";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -28,8 +27,8 @@ import { resolveKeycloakDiscordUser } from "../../utils/KeycloakPlayerUtils";
 import { disableRows } from "../../utils/DiscordCollectorUtils";
 import { ItemWithDetails } from "../../../../Lib/src/types/ItemWithDetails";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
-import { PlantId } from "../../../../Lib/src/constants/PlantConstants";
 import { DiscordConstants } from "../../DiscordConstants";
+import { StringUtils } from "../../utils/StringUtils";
 
 enum InventoryView {
 	EQUIPPED = 0,
@@ -107,6 +106,10 @@ function getOwnedTalismanLabels(packet: CommandInventoryPacketRes, lng: Language
 		{
 			isOwned: packet.hasRemoteHarvestTalisman,
 			translationKey: "commands:inventory.talismans.remoteHarvestTalisman"
+		},
+		{
+			isOwned: packet.hasVeilTalisman,
+			translationKey: "commands:inventory.talismans.veilTalisman"
 		}
 	]
 		.filter(talisman => talisman.isOwned)
@@ -124,6 +127,18 @@ function getEquippedEmbed(packet: CommandInventoryPacketRes, pseudo: string, lng
 			DiscordItemUtils.getArmorField(packet.data.armor, lng),
 			DiscordItemUtils.getPotionField(packet.data.potion, lng),
 			DiscordItemUtils.getObjectField(packet.data.object, lng),
+			{
+				name: i18n.t("commands:inventory.remedyPocket", { lng }),
+				value: StringUtils.joinLines([
+					packet.data.remedyPocket
+						? DiscordItemUtils.getPotionField(packet.data.remedyPocket, lng).value
+						: i18n.t("commands:inventory.emptyRemedyPocket", { lng }),
+					packet.data.pendingDoses > 0 && i18n.t("commands:inventory.pendingDoses", {
+						lng, amount: packet.data.pendingDoses
+					})
+				]),
+				inline: false
+			},
 			{
 				name: i18n.t("commands:inventory.talisman", { lng }),
 				value: getTalismanValue(packet, lng),
@@ -276,15 +291,10 @@ function getMaterialsEmbed(packet: CommandInventoryPacketRes, pseudo: string, ln
 
 type InventoryPlants = NonNullable<NonNullable<CommandInventoryPacketRes["data"]>["plants"]>;
 
-function formatPlant(plantId: PlantId, lng: Language): string {
-	const plantEmoji = CrowniclesIcons.plants[plantId] ?? CrowniclesIcons.city.homeUpgrades.garden;
-	return `${plantEmoji} **${i18n.t(`models:plants.${plantId}`, { lng })}**`;
-}
-
 function buildSeedField(plants: InventoryPlants, lng: Language): EmbedField {
 	return {
 		name: i18n.t("commands:inventory.seedSlot", { lng }),
-		value: plants.seed ? formatPlant(plants.seed, lng) : i18n.t("commands:inventory.emptySlot", { lng }),
+		value: plants.seed ? DisplayUtils.getPlantDisplay(plants.seed, lng) : i18n.t("commands:inventory.emptySlot", { lng }),
 		inline: false
 	};
 }
@@ -292,7 +302,7 @@ function buildSeedField(plants: InventoryPlants, lng: Language): EmbedField {
 function buildPlantSlotsField(plants: InventoryPlants, lng: Language): EmbedField {
 	const plantEntries = Array.from({ length: plants.maxPlantSlots }, (_unused, slot) => {
 		const found = plants.plantSlots.find(p => p.slot === slot);
-		return found ? formatPlant(found.plantId, lng) : i18n.t("commands:inventory.emptySlot", { lng });
+		return found ? DisplayUtils.getPlantDisplay(found.plantId, lng) : i18n.t("commands:inventory.emptySlot", { lng });
 	});
 	return {
 		name: i18n.t("commands:inventory.plantSlots", {
@@ -415,15 +425,13 @@ export async function handleCommandInventoryPacketRes(packet: CommandInventoryPa
 		return new ActionRowBuilder<ButtonBuilder>().addComponents(buttons);
 	}
 
-	const reply = await interaction.reply({
+	const msg = await interaction.replyWithMessage({
 		embeds: [embeds[currentView]],
-		components: [createButtons(currentView)],
-		withResponse: true
+		components: [createButtons(currentView)]
 	});
-	if (!reply?.resource?.message) {
+	if (!msg) {
 		return;
 	}
-	const msg = reply.resource.message;
 	const collector = msg.createMessageComponentCollector({
 		filter: buttonInteraction => allCustomIds.includes(buttonInteraction.customId),
 		time: Constants.MESSAGES.COLLECTOR_TIME

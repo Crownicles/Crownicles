@@ -3,7 +3,9 @@ import * as i18next from "i18next";
 import {
 	Language, LANGUAGE
 } from "../../../Lib/src/Language";
-import { readdirSync } from "fs";
+import {
+	readdirSync, readFileSync
+} from "fs";
 import { resolve } from "path";
 import { BotUtils } from "../utils/BotUtils";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
@@ -18,14 +20,14 @@ function getI18nOptions(): i18next.InitOptions<unknown> {
 		for (const file of readdirSync(resolve(__dirname, dirPath))) {
 			if (file.endsWith(".json")) {
 				console.log(`Loading i18next resource ${dirPath}/${file}`);
-				resourceFiles[file.substring(0, file.length - 5)] = require(`${dirPath}/${file}`);
+				resourceFiles[file.substring(0, file.length - 5)] = JSON.parse(readFileSync(resolve(__dirname, dirPath, file), "utf8"));
 			}
 		}
 		resources[language] = resourceFiles;
 	}
 
 	return {
-		// French is the source language: keys not yet synced by Crowdin only exist there
+		// French is the reference locale, the CI keeps every other locale in sync with its keys
 		fallbackLng: [LANGUAGE.DEFAULT_LANGUAGE, LANGUAGE.FRENCH],
 		interpolation: { escapeValue: false },
 		resources

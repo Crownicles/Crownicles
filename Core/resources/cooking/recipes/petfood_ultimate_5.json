@@ -39,7 +39,7 @@
   ],
   "outputType": "petFood",
   "discoveredByDefault": false,
-  "discoverySource": "GASPARD_JO",
+  "discoverySource": "COOKING_LEVEL",
   "petFood": {
     "type": "ultimateFood",
     "quantity": 8,

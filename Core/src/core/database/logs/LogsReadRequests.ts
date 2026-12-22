@@ -15,15 +15,17 @@ import {
 	asMinutes,
 	asSeconds,
 	dateToLogs,
-	getNextSaturdayMidnight,
-	getNextSundayMidnight,
+	getNextWeekDayMidnight,
 	getTodayMidnight,
 	millisecondsToSeconds,
 	minutesToMilliseconds,
-	msDiff, nowMs
+	msDiff, nowMs,
+	secondsToMilliseconds
 } from "../../../../../Lib/src/utils/TimeUtils";
 import { Second } from "../../../../../Lib/src/types/TimeTypes";
-import { TimeConstants } from "../../../../../Lib/src/constants/TimeConstants";
+import {
+	DayOfTheWeek, TimeConstants
+} from "../../../../../Lib/src/constants/TimeConstants";
 import { LogsMapLinks } from "./models/LogsMapLinks";
 import { MapConstants } from "../../../../../Lib/src/constants/MapConstants";
 import { LogsFightsResults } from "./models/LogsFightsResults";
@@ -37,6 +39,7 @@ import { LogsGuilds } from "./models/LogsGuilds";
 import { MapLocationDataController } from "../../../data/MapLocation";
 import { LogsExpeditions } from "./models/LogsExpeditions";
 import { ExpeditionConstants } from "../../../../../Lib/src/constants/ExpeditionConstants";
+import { LogsInnRooms } from "./models/LogsInnRooms";
 import { getPveIslandLeaveDates } from "./requests/LogsPveIslandRequests";
 import { LogsKingGuardFightsRequests } from "./requests/LogsKingGuardFightsRequests";
 
@@ -56,6 +59,7 @@ export type WeeklyShopBuyoutScope = {
 	playerId: number;
 	startOfWeek: Second;
 };
+
 
 /**
  * This class is used to read some information in the log database in case it is needed for gameplay purposes
@@ -122,7 +126,7 @@ export class LogsReadRequests {
 	 * @param playerKeycloakId - The keycloak id of the player we want to check on
 	 */
 	private static async resolveWeeklyShopBuyoutScope(playerKeycloakId: string): Promise<WeeklyShopBuyoutScope | null> {
-		const startOfWeek = asSeconds(Math.floor(millisecondsToSeconds(msDiff(getNextSundayMidnight(), TimeConstants.MS_TIME.WEEK))));
+		const startOfWeek = asSeconds(Math.floor(millisecondsToSeconds(msDiff(getNextWeekDayMidnight(DayOfTheWeek.SUNDAY), TimeConstants.MS_TIME.WEEK))));
 		const logPlayer = await LogsDatabase.findOrCreatePlayer(playerKeycloakId);
 		if (!logPlayer) {
 			return null;
@@ -152,10 +156,11 @@ export class LogsReadRequests {
 	}
 
 	/**
-	 * Get the number of times a specific player has received the token merchant charity this week
+	 * Get the number of shop items of the given kinds a specific player has bought this week
 	 * @param playerKeycloakId - The keycloak id of the player we want to check on
+	 * @param shopItems - The kinds of shop items counted
 	 */
-	static async getTokenCharityCountReceivedByPlayerThisWeek(playerKeycloakId: string): Promise<number> {
+	static async getAmountOfShopItemsBoughtByPlayerThisWeek(playerKeycloakId: string, shopItems: readonly ShopItemType[]): Promise<number> {
 		const scope = await LogsReadRequests.resolveWeeklyShopBuyoutScope(playerKeycloakId);
 		if (!scope) {
 			return 0;
@@ -163,10 +168,18 @@ export class LogsReadRequests {
 		return LogsClassicalShopBuyouts.count({
 			where: {
 				playerId: scope.playerId,
-				shopItem: ShopItemType.TOKEN_CHARITY,
+				shopItem: { [Op.in]: [...shopItems] },
 				date: { [Op.gt]: scope.startOfWeek }
 			}
 		});
+	}
+
+	/**
+	 * Get the number of times a specific player has received the token merchant charity this week
+	 * @param playerKeycloakId - The keycloak id of the player we want to check on
+	 */
+	static getTokenCharityCountReceivedByPlayerThisWeek(playerKeycloakId: string): Promise<number> {
+		return LogsReadRequests.getAmountOfShopItemsBoughtByPlayerThisWeek(playerKeycloakId, [ShopItemType.TOKEN_CHARITY]);
 	}
 
 	/**
@@ -238,11 +251,11 @@ export class LogsReadRequests {
 	}
 
 	/**
-	 * Get the date of the last event id for the player
+	 * Get the log of the last time the player got the big event
 	 * @param keycloakId
 	 * @param eventId
 	 */
-	static async getLastEventDate(keycloakId: string, eventId: number): Promise<Date | null> {
+	private static async getLastEventLog(keycloakId: string, eventId: number): Promise<LogsPlayersPossibilities | null> {
 		// Skip if keycloakId is invalid (can happen with deleted/corrupted players)
 		if (!keycloakId) {
 			return null;
@@ -264,7 +277,7 @@ export class LogsReadRequests {
 		}
 
 		// Find the last one
-		const lastEvent = await LogsPlayersPossibilities.findOne({
+		return LogsPlayersPossibilities.findOne({
 			order: [["date", "DESC"]],
 			where: {
 				possibilityId: {
@@ -273,8 +286,25 @@ export class LogsReadRequests {
 				playerId: logsPlayer.id
 			}
 		});
+	}
 
+	/**
+	 * Get the date of the last event id for the player
+	 * @param keycloakId
+	 * @param eventId
+	 */
+	static async getLastEventDate(keycloakId: string, eventId: number): Promise<Date | null> {
+		const lastEvent = await this.getLastEventLog(keycloakId, eventId);
 		return lastEvent ? new Date(lastEvent.date * 1000) : null;
+	}
+
+	/**
+	 * Get the intro variant left by the outcome the player got the last time they got the big event
+	 * @param keycloakId
+	 * @param eventId
+	 */
+	static async getLastEventIntroVariant(keycloakId: string, eventId: number): Promise<string | null> {
+		return (await this.getLastEventLog(keycloakId, eventId))?.introVariant ?? null;
 	}
 
 	/**
@@ -397,7 +427,7 @@ export class LogsReadRequests {
 				"$LogsPlayer1.keycloakId$": attackerKeycloakId,
 				"$LogsPlayer2.keycloakId$": { [Op.in]: defenderKeycloakIds },
 				"date": {
-					[Op.gt]: Math.floor(millisecondsToSeconds(msDiff(getNextSaturdayMidnight(), TimeConstants.MS_TIME.WEEK)))
+					[Op.gt]: Math.floor(millisecondsToSeconds(msDiff(getNextWeekDayMidnight(DayOfTheWeek.SATURDAY), TimeConstants.MS_TIME.WEEK)))
 				},
 				"friendly": false
 			},
@@ -472,7 +502,7 @@ export class LogsReadRequests {
 			where: {
 				"$LogsPlayer.keycloakId$": keycloakId,
 				"date": {
-					[Op.gt]: Math.floor(millisecondsToSeconds(msDiff(getNextSundayMidnight(), TimeConstants.MS_TIME.WEEK)))
+					[Op.gt]: Math.floor(millisecondsToSeconds(msDiff(getNextWeekDayMidnight(DayOfTheWeek.SUNDAY), TimeConstants.MS_TIME.WEEK)))
 				},
 				"$LogsMapLink.start$": MapLocationDataController.instance.getWithAttributes([MapConstants.MAP_ATTRIBUTES.MAIN_CONTINENT])[0].id,
 				"$LogsMapLink.end$": {
@@ -509,7 +539,7 @@ export class LogsReadRequests {
 				"$LogsPlayer.keycloakId$": keycloakId,
 				"$LogsGuild.gameId$": guildId,
 				"date": {
-					[Op.gt]: Math.floor(millisecondsToSeconds(msDiff(getNextSundayMidnight(), TimeConstants.MS_TIME.WEEK)))
+					[Op.gt]: Math.floor(millisecondsToSeconds(msDiff(getNextWeekDayMidnight(DayOfTheWeek.SUNDAY), TimeConstants.MS_TIME.WEEK)))
 				}
 			},
 			include: [
@@ -564,8 +594,9 @@ export class LogsReadRequests {
 	 * Get the number of times a player has encountered a specific small event
 	 * @param keycloakId - The keycloak id of the player
 	 * @param smallEventName - The name of the small event
+	 * @param since - Only count the encounters from this date, all of them by default
 	 */
-	static async getSmallEventEncounterCount(keycloakId: string, smallEventName: string): Promise<number> {
+	static async getSmallEventEncounterCount(keycloakId: string, smallEventName: string, since?: Date): Promise<number> {
 		const logPlayer = await LogsDatabase.findOrCreatePlayer(keycloakId);
 		if (!logPlayer) {
 			return 0;
@@ -581,9 +612,30 @@ export class LogsReadRequests {
 		return await LogsPlayersSmallEvents.count({
 			where: {
 				playerId: logPlayer.id,
-				smallEventId: smallEvent.id
+				smallEventId: smallEvent.id,
+				...since ? { date: { [Op.gte]: dateToLogs(since) } } : {}
 			}
 		});
+	}
+
+	/**
+	 * Whether the player rented a room in an inn during the given last seconds
+	 * @param keycloakId - The keycloak id of the player
+	 * @param duration - How far back to look, in seconds
+	 */
+	static async hasSleptInInnDuringLast(keycloakId: string, duration: Second): Promise<boolean> {
+		const logPlayer = await LogsDatabase.findOrCreatePlayer(keycloakId);
+		if (!logPlayer) {
+			return false;
+		}
+		return await LogsInnRooms.count({
+			where: {
+				playerId: logPlayer.id,
+				date: {
+					[Op.gte]: Math.floor(millisecondsToSeconds(msDiff(nowMs(), secondsToMilliseconds(duration))))
+				}
+			}
+		}) > 0;
 	}
 
 	/**

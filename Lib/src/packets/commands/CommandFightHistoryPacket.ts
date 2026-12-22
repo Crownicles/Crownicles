@@ -3,6 +3,7 @@ import {
 } from "../CrowniclesPacket";
 import { EloGameResult } from "../../types/EloGameResult";
 import { KingGuardFightStats } from "../../types/KingGuardFightStats";
+import { FightAffections } from "../../types/FightAffection";
 
 type FightHistoryItemBase = {
 
@@ -17,6 +18,9 @@ type FightHistoryItemBase = {
 	};
 
 	date: number;
+
+	// What the affection of each fighter did, absent when neither had one doing something
+	affections?: FightAffections;
 };
 
 export type PlayerFightHistoryItem = FightHistoryItemBase & {
@@ -47,11 +51,13 @@ export type PlayerFightHistoryItem = FightHistoryItemBase & {
 };
 
 /**
- * Fight against a king guard: always initiated by the player, no glory at stake
+ * Fight against a king guard: always initiated by the player, no glory at stake.
+ * The id of the guard is absent for the guards generated on the fly before the library existed
  */
 export type KingGuardFightHistoryItem = FightHistoryItemBase & {
 	kingGuard: {
 		level: number;
+		id?: number;
 	};
 };
 

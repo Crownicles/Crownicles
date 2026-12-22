@@ -6,6 +6,9 @@
 */logs
 **/dist
 **/coverage
+**/reports/mutation
+**/reports/stryker-incremental.json
+**/.stryker-tmp
 **/config/config.toml
 keycloak/.env
 **/test-results.xml
@@ -24,3 +27,6 @@ bdd
 # Test command export files
 players-export-*.json
 ai_tournament_matchups_*.csv
+
+# Event rewrite workshop (.github/skills/write-event-texts/scripts): local working copies
+.event-rewrites/

@@ -42,6 +42,8 @@ import {
 	Locked, LockedRowNotFoundError, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../core/database/game/models/PlayerMissionsInfo";
+import { findBlockingAlteration } from "../../core/alterations/AlterationBlocking";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 type GardenHomeResolution = {
 	home: Home;
@@ -61,6 +63,7 @@ interface GardenCollectorDataParams {
  * Resolve the access mode for the /garden command:
  * - FULL if the player is currently in the city where their home sits.
  * - READ_ONLY if the player is away from home but owns the Cœur Sylvestre talisman.
+ * - VIEW_ONLY when an alteration refuses to act in the garden (asleep, jailed): the garden can only be looked at.
  * - null if the player is away from home and does not own the talisman (refused).
  */
 function resolveGardenAccess(
@@ -69,10 +72,13 @@ function resolveGardenAccess(
 	hasRemoteHarvestTalisman: boolean
 ): GardenAccessMode | null {
 	const isAtHome = !Maps.isTravelling(player) && player.getCurrentCityId() === homeCityId;
-	if (isAtHome) {
-		return GardenAccessMode.FULL;
+	if (!isAtHome && !hasRemoteHarvestTalisman) {
+		return null;
 	}
-	return hasRemoteHarvestTalisman ? GardenAccessMode.READ_ONLY : null;
+	if (findBlockingAlteration(player, { action: BLOCKABLE_ACTIONS.GARDEN })) {
+		return GardenAccessMode.VIEW_ONLY;
+	}
+	return isAtHome ? GardenAccessMode.FULL : GardenAccessMode.READ_ONLY;
 }
 
 async function resolveGardenHome(player: Player): Promise<GardenHomeResolution> {
@@ -224,6 +230,7 @@ function buildGardenCollectorPacket(
 
 export class GardenCommand {
 	@commandRequires(CommandGardenInfoReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: [WhereAllowed.CONTINENT]
@@ -247,6 +254,7 @@ export class GardenCommand {
 	}
 
 	@commandRequires(CommandGardenActionReq, {
+		action: BLOCKABLE_ACTIONS.GARDEN,
 		notBlocked: false,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: [WhereAllowed.CONTINENT]
@@ -277,6 +285,7 @@ export class GardenCommand {
 	}
 
 	@commandRequires(CommandGardenPacketReq, {
+		action: BLOCKABLE_ACTIONS.CONSULT,
 		notBlocked: true,
 		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		whereAllowed: [WhereAllowed.CONTINENT]

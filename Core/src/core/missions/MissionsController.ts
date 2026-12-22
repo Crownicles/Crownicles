@@ -31,6 +31,7 @@ import { FightActionController } from "../fights/actions/FightActionController";
 import { MissionUtils } from "../../../../Lib/src/utils/MissionUtils";
 import { MapLocationDataController } from "../../data/MapLocation";
 import { BlessingManager } from "../blessings/BlessingManager";
+import { creditMoneyUnderLock } from "../blessings/MoneyReward";
 import { PetEntities } from "../database/game/models/PetEntity";
 import { PetConstants } from "../../../../Lib/src/constants/PetConstants";
 import {
@@ -39,9 +40,15 @@ import {
 import { assertUnderLock } from "../../../../Lib/src/locks/CLSNamespace";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 import { RecipeDiscoveryService } from "../cooking/RecipeDiscoveryService";
+import { buildRecipesQuestPackets } from "../quests/CookingRecipesQuest";
 import { RecipeDiscoverySource } from "../../../../Lib/src/constants/CookingConstants";
 import { bufferUntilCommit } from "../../../../Lib/src/locks/scheduleAfterCommit";
+import { importCompiledFolderExports } from "../utils/DynamicImportUtils";
+import { missionInterface as defaultMissionInterface } from "./DefaultInterface";
+import PlayerCookingRecipe from "../database/game/models/PlayerCookingRecipe";
 
+
+type MissionPayout = Pick<MissionsCompletedPacket, "moneyBlessingBonus"> & { player: Player };
 
 export type LockedPlayerMutation = (lockedPlayer: Player) => void;
 
@@ -54,7 +61,8 @@ export type LockedPlayerFollowUp = (lockedPlayer: Locked<Player>, response: Crow
 export const PLAYER_RESYNC_CALLERS = {
 	UPDATE: "MissionsController.update",
 	UPDATE_MULTIPLE: "MissionsController.updateMultiple",
-	MUTATE_LOCKED: "Player.mutateLocked"
+	MUTATE_LOCKED: "Player.mutateLocked",
+	ALTERATIONS: "PlayerAlterations.runUnderAlterationsLock"
 } as const;
 
 export type PlayerResyncCaller = typeof PLAYER_RESYNC_CALLERS[keyof typeof PLAYER_RESYNC_CALLERS];
@@ -102,7 +110,7 @@ export type MissionInformationsWithoutMutation = Omit<MissionInformations, "appl
  * Internal shape passed to all *UnderLock helpers once the optional `count`
  * function has been resolved against the locked player.
  */
-type ResolvedMissionInformations = Omit<MissionInformations, "count"> & { count: number };
+type ResolvedMissionInformations = Omit<MissionInformations, "count"> & Required<Pick<MissionInformations, "params" | "set">> & { count: number };
 
 export type GeneratedMission = {
 	mission: Mission;
@@ -121,11 +129,21 @@ type SpecialMissionCompletion = {
 	campaign: boolean;
 };
 
+type MissionInterfaceModule = {
+	missionInterface: IMission;
+};
+
 type MissionLockContext = {
 	player: Player;
 	missionInfo: PlayerMissionsInfo;
 	dailyMission: DailyMission;
 	response: CrowniclesPacket[];
+};
+
+/** A campaign unlock belongs to the completion batch already being built, not to a nested mission update. */
+export type FirstDoseMissionTarget = CrowniclesPacket[] | {
+	missionInfo: Locked<PlayerMissionsInfo>;
+	completedMissions: CompletedMission[];
 };
 
 export class UnsavedPlayerChangesError extends Error {
@@ -147,22 +165,50 @@ export function assertPlayerHasNoPendingChanges(player: Player, caller: PlayerRe
 }
 
 export abstract class MissionsController {
+	private static missionInterfaces: Map<string, IMission>;
+
 	private static synchronizeCaller(player: Player, updatedPlayer: Player): Player {
 		Object.assign(player, updatedPlayer);
 		return player;
 	}
 
+	/**
+	 * Load the interfaces of the missions, discovered from their files. The missions without one use the default interface
+	 */
+	static async loadMissionInterfaces(): Promise<void> {
+		MissionsController.missionInterfaces = await importCompiledFolderExports(
+			"core/missions/interfaces",
+			(missionInterfaceModule: MissionInterfaceModule) => missionInterfaceModule.missionInterface
+		);
+	}
+
 	static getMissionInterface(missionId: string): IMission {
-		try {
-			// skipcq: JS-0359 - Mission interfaces are discovered dynamically from mission ids.
-			return (require(`./interfaces/${missionId}`) as {
-				missionInterface: IMission;
-			}).missionInterface;
+		return MissionsController.missionInterfaces.get(missionId) ?? defaultMissionInterface;
+	}
+
+	/**
+	 * havePotions is campaign-only. Re-read the slot: the mission that unlocked this recipe may just have assigned it.
+	 * Outside a campaign reward, update synchronizes the caller with any experience and levels the dose earned.
+	 */
+	static async updateFirstDoseMissionUnderLock(player: Locked<Player>, target: FirstDoseMissionTarget, caller: Player = player): Promise<void> {
+		assertUnderLock("MissionsController.updateFirstDoseMissionUnderLock");
+		const campaign = await MissionSlots.getCampaignOfPlayer(player.id);
+		if (campaign?.missionId !== "havePotions" || campaign.isCompleted()) {
+			return;
 		}
-		catch {
-			// skipcq: JS-0359 - Importing the base interface directly would be a cyclic import (DefaultInterface -> IMission -> Player -> MissionController).
-			return require("./DefaultInterface").missionInterface;
+		const missionId = campaign.missionId;
+		const count = await MissionsController.getMissionInterface(missionId).initialNumberDone(player, campaign.missionVariant);
+		const update: ResolvedMissionInformations = {
+			missionId, count, set: true, params: {}
+		};
+		if (Array.isArray(target)) {
+			await bufferUntilCommit(target, async packets => {
+				await MissionsController.update(caller, packets, update);
+			});
+			return;
 		}
+		await MissionsController.updateMissionUnderLock(campaign, update);
+		target.completedMissions.push(...await Campaign.updatePlayerCampaign(campaign.isCompleted(), player, target.missionInfo));
 	}
 
 	/**
@@ -186,20 +232,26 @@ export abstract class MissionsController {
 		if (completedMissions.length === 0) {
 			return player;
 		}
+		const recipesKnownBefore = await PlayerCookingRecipe.getDiscoveredRecipeIds(player);
 		const discoveredRecipes = await RecipeDiscoveryService.syncProgressionRecipes(
 			player,
 			RecipeDiscoverySource.CAMPAIGN_MILESTONE,
-			Campaign.getAmountOfCampaignCompleted(missionInfo.getCampaignBlob())
+			Campaign.getAmountOfCampaignCompleted(missionInfo.getCampaignBlob()),
+			{
+				missionInfo, completedMissions
+			}
 		);
-		player = await MissionsController.updatePlayerStats(player, missionInfo, completedMissions, response);
-		MissionsController.applyBlessingsToCompletedMissions(completedMissions);
+		const payout = await MissionsController.updatePlayerStats(player, missionInfo, completedMissions, response);
+		player = payout.player;
+		MissionsController.applyScoreBlessingToCompletedMissions(completedMissions);
 		const nextCampaignMission = await MissionsController.getNextCampaignMission(player, completedMissions);
 		response.push(makePacket(MissionsCompletedPacket, {
 			missions: MissionsController.prepareBaseMissions(completedMissions),
 			keycloakId: player.keycloakId,
+			...payout.moneyBlessingBonus ? { moneyBlessingBonus: payout.moneyBlessingBonus } : {},
 			...nextCampaignMission ? { nextCampaignMission } : {},
 			...discoveredRecipes.length > 0 ? { discoveredRecipes } : {}
-		}));
+		}), ...await buildRecipesQuestPackets(player, recipesKnownBefore, discoveredRecipes));
 		await MissionsController.giveCampaignPetRewards(completedMissions, player, response);
 		return player;
 	}
@@ -222,11 +274,9 @@ export abstract class MissionsController {
 		return MissionsController.prepareMissionSlot(campaignSlot);
 	}
 
-	private static applyBlessingsToCompletedMissions(completedMissions: CompletedMission[]): void {
-		const blessings = BlessingManager.getInstance();
-		const scoreMultiplier = blessings.getScoreMultiplier();
+	private static applyScoreBlessingToCompletedMissions(completedMissions: CompletedMission[]): void {
+		const scoreMultiplier = BlessingManager.getInstance().getScoreMultiplier();
 		for (const mission of completedMissions) {
-			mission.moneyToWin = blessings.applyMoneyBlessing(mission.moneyToWin);
 			mission.pointsToWin = Math.round(mission.pointsToWin * scoreMultiplier);
 		}
 	}
@@ -253,20 +303,17 @@ export abstract class MissionsController {
 	 * Handle the dailyStreak mission update when a daily mission is completed.
 	 * Resets the streak if the player missed a day (last completion was not yesterday).
 	 * @param context
-	 * @param missionSlots
 	 * @param previousCompletion The daily mission completion before this one, as lastDailyMissionCompleted is already updated
 	 */
 	private static async handleDailyStreakMissionUnderLock(
 		context: MissionLockContext,
-		missionSlots: MissionSlot[],
 		previousCompletion: Date | null
-	): Promise<void> {
+	): Promise<Player> {
 		assertUnderLock("MissionsController.handleDailyStreakMissionUnderLock");
-		const streakMission = missionSlots.find(slot => slot.missionId === "dailyStreak");
+		const streakMission = (await MissionSlots.getOfPlayer(context.player.id)).find(slot => slot.missionId === "dailyStreak");
 		if (!streakMission || streakMission.isCompleted()) {
 			// Update the mission if the player doesn't have it or has already completed it
-			await MissionsController.runSingleUpdateUnderLock(context, { missionId: "dailyStreak" });
-			return;
+			return MissionsController.runSingleUpdateUnderLock(context, { missionId: "dailyStreak" });
 		}
 
 		// Check if the player completed the daily mission yesterday
@@ -286,7 +333,7 @@ export abstract class MissionsController {
 		}
 
 		// Update the dailyStreak mission
-		await MissionsController.runSingleUpdateUnderLock(context, { missionId: "dailyStreak" });
+		return MissionsController.runSingleUpdateUnderLock(context, { missionId: "dailyStreak" });
 	}
 
 	/**
@@ -396,17 +443,48 @@ export abstract class MissionsController {
 		dailyMission: DailyMission
 	): Promise<Player> {
 		const missionSlots = await MissionSlots.getOfPlayer(player.id);
+		const previousDailyCompletion = missionInfo.lastDailyMissionCompleted;
 
 		await MissionsController.handleExpiredMissionsUnderLock(player, missionSlots, response);
 		const specialMissionCompletion = await MissionsController.updateMissionsCountsUnderLock(
-			info, missionSlots, missionInfo, player, response, dailyMission
+			info, missionSlots, missionInfo, dailyMission
 		);
+		return MissionsController.completeCountedMissionsUnderLock({
+			player, missionInfo, dailyMission, response
+		}, missionSlots, specialMissionCompletion, previousDailyCompletion);
+	}
+
+	/**
+	 * Reward the missions completed by the counts of an update, then progress the daily streak if it completed the daily mission.
+	 * The streak goes last: its rewards update the missions again, which a later write of the slots read by this update would discard
+	 * @param context
+	 * @param missionSlots
+	 * @param specialMissionCompletion
+	 * @param previousDailyCompletion
+	 */
+	private static async completeCountedMissionsUnderLock(
+		context: MissionLockContext,
+		missionSlots: MissionSlot[],
+		specialMissionCompletion: SpecialMissionCompletion,
+		previousDailyCompletion: Date | null
+	): Promise<Player> {
+		assertUnderLock("MissionsController.completeCountedMissionsUnderLock");
+		const {
+			player, missionInfo, dailyMission, response
+		} = context;
 		const updated = await MissionsController.checkCompletedMissionsUnderLock(
 			player, missionSlots, missionInfo, response, specialMissionCompletion, dailyMission
 		);
-
 		await updated.save();
-		return updated;
+		if (!specialMissionCompletion.daily) {
+			return updated;
+		}
+
+		// The updates triggered by the rewards wrote the mission info through their own instance
+		await missionInfo.reload();
+		return MissionsController.handleDailyStreakMissionUnderLock({
+			...context, player: updated
+		}, previousDailyCompletion);
 	}
 
 	/**
@@ -477,6 +555,7 @@ export abstract class MissionsController {
 		dailyMission: DailyMission
 	): Promise<Player> {
 		const missionSlots = await MissionSlots.getOfPlayer(player.id);
+		const previousDailyCompletion = missionInfo.lastDailyMissionCompleted;
 
 		await MissionsController.handleExpiredMissionsUnderLock(player, missionSlots, response);
 
@@ -497,18 +576,15 @@ export abstract class MissionsController {
 				applyOnLockedPlayer: missionInformations.applyOnLockedPlayer
 			};
 			const completion = await MissionsController.updateMissionsCountsUnderLock(
-				info, missionSlots, missionInfo, player, response, dailyMission
+				info, missionSlots, missionInfo, dailyMission
 			);
 			aggregatedCompletion.daily = aggregatedCompletion.daily || completion.daily;
 			aggregatedCompletion.campaign = aggregatedCompletion.campaign || completion.campaign;
 		}
 
-		const updated = await MissionsController.checkCompletedMissionsUnderLock(
-			player, missionSlots, missionInfo, response, aggregatedCompletion, dailyMission
-		);
-
-		await updated.save();
-		return updated;
+		return MissionsController.completeCountedMissionsUnderLock({
+			player, missionInfo, dailyMission, response
+		}, missionSlots, aggregatedCompletion, previousDailyCompletion);
 	}
 
 	/**
@@ -526,8 +602,14 @@ export abstract class MissionsController {
 	): Promise<CompletedMission[]> {
 		assertUnderLock("MissionsController.completeAndUpdateMissionsUnderLock");
 		const completedMissions: CompletedMission[] = [];
-		completedMissions.push(...await Campaign.updatePlayerCampaign(specialMissionCompletion.campaign, player, missionInfo));
+		const campaignCompleted = specialMissionCompletion.campaign
+			|| Campaign.isCurrentMissionCompleted(missionSlots.find(mission => mission.isCampaign()), missionInfo);
+		completedMissions.push(...await Campaign.updatePlayerCampaign(campaignCompleted, player, missionInfo));
 		for (const mission of missionSlots.filter(mission => mission.isCompleted() && !mission.isCampaign())) {
+			// The slots may have been read before a nested update (daily streak) which already rewarded this one
+			if (await MissionSlot.destroy({ where: { id: mission.id } }) === 0) {
+				continue;
+			}
 			completedMissions.push({
 				...mission.toJSON(),
 				missionType: MissionType.NORMAL,
@@ -535,7 +617,6 @@ export abstract class MissionsController {
 			});
 			crowniclesInstance?.logsDatabase.logMissionFinished(player.keycloakId, mission.missionId, mission.missionVariant, mission.missionObjective)
 				.then();
-			await mission.destroy();
 		}
 		if (specialMissionCompletion.daily) {
 			const blessingMultiplier = BlessingManager.getInstance().getDailyMissionMultiplier();
@@ -555,7 +636,7 @@ export abstract class MissionsController {
 		return completedMissions;
 	}
 
-	static async updatePlayerStats(player: Player, missionInfo: PlayerMissionsInfo, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<Player> {
+	static async updatePlayerStats(player: Player, missionInfo: PlayerMissionsInfo, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<MissionPayout> {
 		// Totalizer function to sum the values of the completed missions
 		const totalizer = (mapper: (m: CompletedMission) => number): number => completedMissions.map(mapper)
 			.reduce((a, b) => a + b);
@@ -567,7 +648,7 @@ export abstract class MissionsController {
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
 		});
-		player = await player.addMoney({
+		const { moneyBlessingBonus } = await creditMoneyUnderLock(player, {
 			amount: totalizer(m => m.moneyToWin),
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
@@ -577,28 +658,40 @@ export abstract class MissionsController {
 			response,
 			reason: NumberChangeReason.MISSION_FINISHED
 		});
-		const tokens = totalizer(m => m.tokensToWin ?? 0);
-		if (tokens > 0) {
-			let remainingTokens = await player.addTokensAndGetActualGain({
-				amount: tokens,
-				response,
-				reason: NumberChangeReason.MISSION_FINISHED
-			});
-			for (const mission of completedMissions.filter(mission => (mission.tokensToWin ?? 0) > 0)) {
-				const grantedTokens = Math.min(mission.tokensToWin ?? 0, remainingTokens);
-				mission.tokensToWin = grantedTokens;
-				remainingTokens -= grantedTokens;
-			}
-		}
+		await MissionsController.grantMissionTokens(player, completedMissions, response);
 
-		return player;
+		return {
+			player, ...moneyBlessingBonus ? { moneyBlessingBonus } : {}
+		};
+	}
+
+	/**
+	 * Grant the tokens of the completed missions, and lower each announced amount to what the token cap actually let through
+	 */
+	private static async grantMissionTokens(player: Player, completedMissions: CompletedMission[], response: CrowniclesPacket[]): Promise<void> {
+		const rewardedMissions = completedMissions.filter(mission => (mission.tokensToWin ?? 0) > 0);
+		const tokens = rewardedMissions.reduce((total, mission) => total + (mission.tokensToWin ?? 0), 0);
+		if (tokens === 0) {
+			return;
+		}
+		let remainingTokens = await player.addTokensAndGetActualGain({
+			amount: tokens,
+			response,
+			reason: NumberChangeReason.MISSION_FINISHED
+		});
+		for (const mission of rewardedMissions) {
+			const grantedTokens = Math.min(mission.tokensToWin ?? 0, remainingTokens);
+			mission.tokensToWin = grantedTokens;
+			remainingTokens -= grantedTokens;
+		}
 	}
 
 	static async handleExpiredMissionsUnderLock(player: Locked<Player>, missionSlots: MissionSlot[], response: CrowniclesPacket[]): Promise<void> {
 		assertUnderLock("MissionsController.handleExpiredMissionsUnderLock");
 		const expiredMissions: MissionSlot[] = [];
 		for (const mission of missionSlots) {
-			if (mission.hasExpired()) {
+			// A mission completed in time is not failed, even when it is only rewarded after its expiry
+			if (mission.hasExpired() && !mission.isCompleted()) {
 				expiredMissions.push(mission);
 				crowniclesInstance?.logsDatabase.logMissionFailed(player.keycloakId, mission.missionId, mission.missionVariant, mission.missionObjective)
 					.then();
@@ -636,7 +729,7 @@ export abstract class MissionsController {
 			baseMission.fightAction = FightActionController.variantToFightActionId(baseMission.missionVariant) ?? undefined;
 		}
 		if (MissionUtils.isRequiredMapLocationMapType(baseMission)) {
-			baseMission.mapType = MapLocationDataController.instance.getById(baseMission.missionVariant)!.type;
+			baseMission.mapType = MapLocationDataController.instance.getById(baseMission.missionVariant)?.type;
 		}
 		return baseMission;
 	}
@@ -726,7 +819,7 @@ export abstract class MissionsController {
 		for (let i = Constants.MISSIONS.SLOTS_LEVEL_PROBABILITIES.length - 1; i >= 0; i--) {
 			const probability = Constants.MISSIONS.SLOTS_LEVEL_PROBABILITIES[i];
 			if (player.level >= probability.LEVEL) {
-				const randomNumber = RandomUtils.crowniclesRandom.realZeroToOneInclusive();
+				const randomNumber = RandomUtils.crowniclesRandom.realZeroToOneExclusive();
 				return randomNumber < probability.EASY
 					? MissionDifficulty.EASY
 					: randomNumber < probability.MEDIUM + probability.EASY
@@ -752,12 +845,8 @@ export abstract class MissionsController {
 	}
 
 	/**
-	 * Update the counts of the different mission the user has
-	 * @param missionInformation
-	 * @param missionSlots
-	 * @param missionInfo
-	 * @param player
-	 * @param response
+	 * Update the count of the daily mission
+	 * @param ctx
 	 * @returns true if the daily mission is finished and needs to be said to the player
 	 */
 	private static async updateDailyMissionCountUnderLock(
@@ -765,26 +854,23 @@ export abstract class MissionsController {
 			missionInformation: ResolvedMissionInformations;
 			missionInterface: IMission;
 			missionInfo: Locked<PlayerMissionsInfo>;
-			missionSlots: MissionSlot[];
-			player: Locked<Player>;
-			response: CrowniclesPacket[];
 			count: number;
 			dailyMission: DailyMission;
 		}
 	): Promise<boolean> {
 		assertUnderLock("MissionsController.updateDailyMissionCountUnderLock");
 		const {
-			missionInformation, missionInterface, missionInfo, missionSlots, player, response, count, dailyMission
+			missionInformation, missionInterface, missionInfo, count, dailyMission
 		} = ctx;
 		if (missionInfo.hasCompletedDailyMission()) {
 			return false;
 		}
 		if (dailyMission.missionId !== missionInformation.missionId
-			|| !missionInterface.areParamsMatchingVariantAndBlob(dailyMission.missionVariant, missionInformation.params!, missionInfo.dailyMissionBlob)) {
+			|| !missionInterface.areParamsMatchingVariantAndBlob(dailyMission.missionVariant, missionInformation.params, missionInfo.dailyMissionBlob)) {
 			return false;
 		}
 
-		missionInfo.dailyMissionBlob = missionInterface.updateSaveBlob(dailyMission.missionVariant, missionInfo.dailyMissionBlob, missionInformation.params!);
+		missionInfo.dailyMissionBlob = missionInterface.updateSaveBlob(dailyMission.missionVariant, missionInfo.dailyMissionBlob, missionInformation.params);
 
 		if (missionInformation.set) {
 			missionInfo.dailyMissionNumberDone = Math.max(missionInfo.dailyMissionNumberDone, count);
@@ -794,41 +880,28 @@ export abstract class MissionsController {
 		}
 		missionInfo.dailyMissionNumberDone = Math.min(missionInfo.dailyMissionNumberDone, dailyMission.missionObjective);
 		const completed = missionInfo.dailyMissionNumberDone >= dailyMission.missionObjective;
-		const previousCompletion = missionInfo.lastDailyMissionCompleted;
 		if (completed) {
 			/*
-			 * Saved before the streak: its rewards update the missions again in this transaction (e.g. its money for an
-			 * earnMoney daily mission, or a king's challenge tier its points cross), which must not complete this daily mission twice
+			 * Marked right away: the rewards of this update and of the daily streak update the missions again in this
+			 * transaction (e.g. money for an earnMoney daily mission), which must not complete this daily mission twice
 			 */
 			missionInfo.lastDailyMissionCompleted = new Date();
 		}
 		await missionInfo.save();
-		if (!completed) {
-			return false;
-		}
-
-		await MissionsController.handleDailyStreakMissionUnderLock({
-			player,
-			missionInfo,
-			dailyMission,
-			response
-		}, missionSlots, previousCompletion);
-		return true;
+		return completed;
 	}
 
 	private static async updateMissionsCountsUnderLock(
 		missionInformation: ResolvedMissionInformations,
 		missionSlots: MissionSlot[],
 		missionInfo: Locked<PlayerMissionsInfo>,
-		player: Locked<Player>,
-		response: CrowniclesPacket[],
 		dailyMission: DailyMission
 	): Promise<SpecialMissionCompletion> {
 		assertUnderLock("MissionsController.updateMissionsCountsUnderLock");
 		const missionInterface = this.getMissionInterface(missionInformation.missionId);
 		const count = missionInformation.count ?? 1;
 		const dailyCompleted = await this.updateDailyMissionCountUnderLock({
-			missionInformation, missionInterface, missionInfo, missionSlots, player, response, count, dailyMission
+			missionInformation, missionInterface, missionInfo, count, dailyMission
 		});
 		return {
 			daily: dailyCompleted,
@@ -846,14 +919,14 @@ export abstract class MissionsController {
 		assertUnderLock("MissionsController.checkMissionSlotsUnderLock");
 		let completedCampaign = false;
 		for (const mission of missionSlots.filter(missionSlot => missionSlot.missionId === missionInformations.missionId)) {
-			const paramsMatch = missionInterface.areParamsMatchingVariantAndBlob(mission.missionVariant, missionInformations.params!, mission.saveBlob);
+			const paramsMatch = missionInterface.areParamsMatchingVariantAndBlob(mission.missionVariant, missionInformations.params, mission.saveBlob);
 			if (paramsMatch && !mission.hasExpired() && !mission.isCompleted()) {
 				await this.updateMissionUnderLock(mission, missionInformations);
 				completedCampaign = completedCampaign || mission.isCampaign() && mission.isCompleted();
 			}
 
 			// Update blob if mission is not completed AND either params match OR mission explicitly wants to always update blob
-			if (this.shouldUpdateBlob(mission, paramsMatch, missionInterface.alwaysUpdateBlob!)) {
+			if (this.shouldUpdateBlob(mission, paramsMatch, missionInterface.alwaysUpdateBlob ?? false)) {
 				await this.updateBlobUnderLock(missionInterface, mission, missionInformations);
 			}
 		}
@@ -879,7 +952,7 @@ export abstract class MissionsController {
 	 */
 	private static async updateBlobUnderLock(missionInterface: IMission, mission: MissionSlot, missionInformations: ResolvedMissionInformations): Promise<void> {
 		assertUnderLock("MissionsController.updateBlobUnderLock");
-		const saveBlob = missionInterface.updateSaveBlob(mission.missionVariant, mission.saveBlob, missionInformations.params!);
+		const saveBlob = missionInterface.updateSaveBlob(mission.missionVariant, mission.saveBlob, missionInformations.params);
 		if (saveBlob !== mission.saveBlob) {
 			mission.saveBlob = saveBlob;
 			await mission.save();

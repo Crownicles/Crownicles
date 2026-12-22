@@ -17,12 +17,15 @@ export const RoyalBlacksmithMenuIds = {
 	/** Back to upgrade items list */
 	BACK_TO_UPGRADE_LIST: "ROYAL_BLACKSMITH_BACK_TO_LIST",
 
-	/** Prefix for an item selection button. Followed by slot_category. */
+	/** Prefix for an item selection button, followed by the index of the item */
 	UPGRADE_ITEM_PREFIX: "ROYAL_UPGRADE_ITEM_",
 
 	/** Confirm upgrade on the item detail screen */
 	CONFIRM_UPGRADE: "ROYAL_CONFIRM_UPGRADE",
 
 	/** Buy missing materials then upgrade on the item detail screen */
-	BUY_AND_UPGRADE: "ROYAL_BUY_AND_UPGRADE"
+	BUY_AND_UPGRADE: "ROYAL_BUY_AND_UPGRADE",
+
+	/** Have the crystals of the veil talisman set */
+	VEIL_SETTING: "ROYAL_VEIL_SETTING"
 } as const;

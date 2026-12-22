@@ -1,8 +1,11 @@
+import type {
+	ActionRowBuilder, ButtonBuilder, Message, User
+} from "discord.js";
 import { packetHandler } from "../PacketHandler";
 import { RequirementEffectPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementEffectPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
 import {
-	effectsErrorTextValue, replyEphemeralErrorMessage
+	effectsErrorTextValue, replyEphemeralErrorMessage, replyEphemerally
 } from "../../utils/ErrorUtils";
 import { RequirementGuildNeededPacket } from "../../../../Lib/src/packets/commands/requirements/RequirementGuildNeededPacket";
 import { DiscordCache } from "../../bot/DiscordCache";
@@ -14,18 +17,70 @@ import { CrowniclesEmbed } from "../../messages/CrowniclesEmbed";
 import { RequirementWherePacket } from "../../../../Lib/src/packets/commands/requirements/RequirementWherePacket";
 import { RequirementOracleNotMetPacket } from "../../../../Lib/src/packets/commands/CommandBlessingPacket";
 import { MessagesUtils } from "../../utils/MessagesUtils";
-import { MessageFlags } from "discord-api-types/v10";
 import { DisplayUtils } from "../../utils/DisplayUtils";
-import { ButtonInteraction } from "discord.js";
 import { CrowniclesInteraction } from "../../messages/CrowniclesInteraction";
+import {
+	buildExitButtonsRow, collectExitButtons
+} from "../../utils/AlterationExitButtons";
+import { formatSheetDuration } from "../../utils/AlterationDisplayUtils";
+import {
+	collectRemedies, remediesRow
+} from "../../utils/AffectionDetails";
+import { StringUtils } from "../../utils/StringUtils";
+import { Language } from "../../../../Lib/src/Language";
 
 /**
  * Interaction answered with an effect error, and whether its deferred reply belongs to that answer and can be replaced
  */
 type EffectReplyTarget = {
-	interaction: ButtonInteraction | CrowniclesInteraction | null;
+	interaction: CrowniclesInteraction | null;
 	ownsDeferredReply: boolean;
 };
+
+type RefusalAction = {
+	row: ActionRowBuilder<ButtonBuilder>;
+	collect: (message: Message, ownerId: string) => void;
+};
+
+function getRefusalAction(context: PacketContext, packet: RequirementEffectPacket, clickUser: User | null, lng: Language): RefusalAction | null {
+	// Exits act for the command author, not another player answering it (e.g. the buyer of a pet).
+	const exitsRow = !clickUser || clickUser.id === context.discord?.user ? buildExitButtonsRow(packet.exits, lng) : null;
+	if (exitsRow) {
+		return {
+			row: exitsRow,
+			collect: message => collectExitButtons(message, exitsRow, {
+				context, lng
+			})
+		};
+	}
+	const { affectionSheet } = packet;
+	if (!packet.affectionRefusal || !affectionSheet) {
+		return null;
+	}
+	return {
+		row: remediesRow(lng),
+		collect: (message, ownerId) => collectRemedies(message, affectionSheet, ownerId, lng)
+	};
+}
+
+/**
+ * Explain just the restriction relevant to the refused action.
+ * @param packet
+ * @param alterationDescription - The activity or the state and its remaining time
+ * @param lng
+ */
+function buildRefusalDescription(packet: RequirementEffectPacket, alterationDescription: string, lng: Language): string {
+	if (!packet.affectionRefusal) {
+		return alterationDescription;
+	}
+	return StringUtils.joinParagraphs([
+		i18n.t(`error:alterationRefusals.${packet.affectionRefusal.flag}.${packet.affectionRefusal.action}`, {
+			lng,
+			affectionId: packet.currentEffectId
+		}),
+		packet.affectionSheet && formatSheetDuration(packet.affectionSheet, lng)
+	]);
+}
 
 export default class CommandRequirementHandlers {
 	/**
@@ -55,16 +110,15 @@ export default class CommandRequirementHandlers {
 	 * the collector and is kept
 	 */
 	private static getEffectReplyTarget(context: PacketContext): EffectReplyTarget {
-		const clickId = context.discord!.buttonInteraction;
-		const buttonInteraction = clickId ? DiscordCache.getButtonInteraction(clickId) : null;
-		if (buttonInteraction) {
+		const buttonClick = MessagesUtils.getButtonClick(context);
+		if (buttonClick) {
 			return {
-				interaction: buttonInteraction, ownsDeferredReply: true
+				interaction: buttonClick, ownsDeferredReply: true
 			};
 		}
 		return {
 			interaction: DiscordCache.getInteraction(context.discord!.interaction),
-			ownsDeferredReply: !clickId
+			ownsDeferredReply: !context.discord!.buttonInteraction
 		};
 	}
 
@@ -79,20 +133,22 @@ export default class CommandRequirementHandlers {
 		if (!interaction) {
 			return;
 		}
-		if (ownsDeferredReply && interaction.deferred) {
-			await interaction.deleteReply();
-		}
 
-		// Without a bind, context is lost for "this"
-		await (interaction.replied || interaction.deferred ? interaction.followUp.bind(interaction) : interaction.reply.bind(interaction))({
+		const clickUser = MessagesUtils.getClickUser(context);
+		const author = clickUser ?? interaction.user;
+		const action = getRefusalAction(context, packet, clickUser, lng);
+		const message = await replyEphemerally(interaction, {
 			embeds: [
 				new CrowniclesEmbed()
 					.setErrorColor()
-					.formatAuthor(effectsText.title, MessagesUtils.getClickUser(context) ?? interaction.user)
-					.setDescription(effectsText.description)
+					.formatAuthor(effectsText.title, author)
+					.setDescription(buildRefusalDescription(packet, effectsText.description, lng))
 			],
-			flags: MessageFlags.Ephemeral
-		});
+			...action ? { components: [action.row] } : {}
+		}, ownsDeferredReply);
+		if (message) {
+			action?.collect(message, author.id);
+		}
 	}
 
 	@packetHandler(RequirementGuildNeededPacket)

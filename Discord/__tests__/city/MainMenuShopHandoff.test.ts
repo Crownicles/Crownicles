@@ -3,7 +3,8 @@ import {
 } from "vitest";
 import { Message, MessageComponentInteraction } from "discord.js";
 
-vi.mock("../../src/utils/DiscordCollectorUtils", async () => ({
+vi.mock("../../src/utils/DiscordCollectorUtils", async importOriginal => ({
+	...await importOriginal<typeof import("../../src/utils/DiscordCollectorUtils")>(),
 	DiscordCollectorUtils: {
 		...(await import("../mocks/DiscordCollectorUtilsMock")).collectorAcknowledgementMocks,
 		sendReaction: vi.fn()
@@ -39,6 +40,8 @@ function createPacket(): ReactionCollectorCreationPacket {
 			data: {
 				mapLocationId: 1,
 				mapTypeId: 0,
+				health: { current: 50, max: 100 },
+				energy: { current: 100, max: 200 },
 				availableServices: [],
 				home: {},
 				apartmentNotary: { ownedApartments: [] },

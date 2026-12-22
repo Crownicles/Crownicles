@@ -24,7 +24,7 @@ interface MissionData {
 describe("Campaign onboarding missions", () => {
 	const missions: CampaignMission[] = JSON.parse(readFileSync(join(__dirname, "../../../resources/campaign.json"), "utf-8")).missions;
 
-	it("keeps the initial token and adds the introductory token reward", () => {
+	it("hands over the first tokens with the first mission", () => {
 		expect(missions[0]).toMatchObject({
 			missionId: "commandMission",
 			gemsToWin: 1,
@@ -55,10 +55,10 @@ describe("Campaign onboarding missions", () => {
 	});
 
 	it("increases token rewards as level milestones and expedition durations become harder", () => {
-		const levelRewards = missions.filter(mission => mission.missionId === "reachLevel").map(mission => mission.tokensToWin);
-		expect(levelRewards).toEqual([...levelRewards].sort((first, second) => first! - second!));
-		const expeditionRewards = missions.filter(mission => mission.missionId === "longExpedition").map(mission => mission.tokensToWin);
-		expect(expeditionRewards[1]).toBeGreaterThan(expeditionRewards[0]!);
+		const levelRewards = missions.filter(mission => mission.missionId === "reachLevel").map(mission => mission.tokensToWin ?? 0);
+		expect(levelRewards).toEqual([...levelRewards].sort((first, second) => first - second));
+		const expeditionRewards = missions.filter(mission => mission.missionId === "longExpedition").map(mission => mission.tokensToWin ?? 0);
+		expect(expeditionRewards[1]).toBeGreaterThan(expeditionRewards[0]);
 	});
 });
 

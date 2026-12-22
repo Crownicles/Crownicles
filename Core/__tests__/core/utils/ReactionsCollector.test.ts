@@ -208,3 +208,44 @@ describe("ReactionCollectorController.resetTimer", () => {
 		expect(collector.hasEnded).toBe(true);
 	});
 });
+
+describe("ReactionCollectorInstance.afterEnd", () => {
+	beforeEach(() => {
+		vi.useFakeTimers();
+		vi.spyOn(PacketUtils, "sendPackets").mockImplementation(() => {});
+	});
+
+	afterEach(() => {
+		vi.useRealTimers();
+		vi.restoreAllMocks();
+	});
+
+	it("runs once the end callback played the outcome, with the packets it pushed", async () => {
+		const order: string[] = [];
+		const collector = new ReactionCollectorInstance(new TestCollector(), context(), { time: COLLECTOR_TIME }, (_collector, response) => {
+			order.push("end");
+			response.push({ outcome: true } as unknown as CrowniclesPacket);
+		});
+		collector.build();
+		collector.afterEnd(response => {
+			order.push(`after:${response.some(packet => (packet as unknown as { outcome?: boolean }).outcome)}`);
+			return Promise.resolve();
+		});
+
+		await collector.end([]);
+
+		expect(order).toEqual(["end", "after:true"]);
+	});
+
+	it("also runs when nobody answers before the time runs out, and is found running until then", async () => {
+		const { collector } = buildCollector();
+		const afterEnd = vi.fn().mockResolvedValue(undefined);
+		collector.afterEnd(afterEnd);
+
+		expect(ReactionCollectorController.getRunning(collector.creationPacket)).toBe(collector);
+		await vi.advanceTimersByTimeAsync(COLLECTOR_TIME);
+
+		expect(afterEnd).toHaveBeenCalledOnce();
+		expect(ReactionCollectorController.getRunning(collector.creationPacket)).toBeNull();
+	});
+});

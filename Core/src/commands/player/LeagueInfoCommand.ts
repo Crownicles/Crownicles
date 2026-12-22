@@ -9,10 +9,13 @@ import {
 } from "../../../../Lib/src/packets/commands/CommandLeagueRewardPacket";
 import { Player } from "../../core/database/game/models/Player";
 import { LeagueDataController } from "../../data/League";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
 
 export default class LeagueInfoCommand {
 	@commandRequires(CommandLeagueInfoReq, {
-		notBlocked: false, whereAllowed: CommandUtils.WHERE.EVERYWHERE
+		action: BLOCKABLE_ACTIONS.CONSULT,
+		notBlocked: false,
+		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	public async execute(response: CrowniclesPacket[], player: Player): Promise<void> {
 		response.push(makePacket(CommandLeagueInfoRes, {

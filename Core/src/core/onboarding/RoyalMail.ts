@@ -16,6 +16,8 @@ import {
 } from "../../../../Lib/src/types/TimeTypes";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import { withLockedPlayerAndMissions } from "../utils/withLockedPlayerAndMissions";
+import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
+import { ContestPlacement } from "../../../../Lib/src/types/ContestPlacement";
 
 const { ROYAL_MAIL } = OnboardingConstants;
 
@@ -44,15 +46,18 @@ async function claimRoyalLetterUnderLock(
 	response: CrowniclesPacket[],
 	now: Date
 ): Promise<RoyalLetterClaim | null> {
-	if (!royalMailPending(info, now)) {
-		return null;
-	}
 	if (!info.lastRoyalLetterAt) {
+		if (info.royalLettersReceived >= ROYAL_MAIL.LETTERS) {
+			return null;
+		}
 		info.lastRoyalLetterAt = now;
 		await info.save();
 		return null;
 	}
-	const letter = dueRoyalLetter(info, now)!;
+	const letter = dueRoyalLetter(info, now);
+	if (letter === null) {
+		return null;
+	}
 	const tokens = await player.addTokensAndGetActualGain({
 		amount: ROYAL_MAIL.TOKENS,
 		response,
@@ -76,6 +81,22 @@ async function claimRoyalLetterUnderLock(
 	};
 }
 
+/** The place of the player in the ranking of the Contest, left out of the letter for an unranked player or if the ranking cannot be read. */
+async function rankingPlacement(player: Player): Promise<ContestPlacement | null> {
+	try {
+		const [rank, rankedPlayers] = await Promise.all([Players.getRankById(player.id), Players.getNbPlayersHaveStartedTheAdventure()]);
+		return rank <= rankedPlayers
+			? {
+				rank, rankedPlayers
+			}
+			: null;
+	}
+	catch (error) {
+		CrowniclesLogger.warn(`Could not include the ranking in the royal letter of player ${player.id}: ${(error as Error).message}`);
+		return null;
+	}
+}
+
 /** Delivers the king's next letter to a newcomer, with its gifts, during their first week. */
 export async function deliverRoyalLetter(player: Player, response: CrowniclesPacket[], now = new Date()): Promise<void> {
 	// Every report comes here: settle the veterans and the rest of the day without taking a lock.
@@ -97,20 +118,7 @@ export async function deliverRoyalLetter(player: Player, response: CrowniclesPac
 	}
 	Object.assign(player, delivered.updatedPlayer);
 	response.push(...rewardPackets);
-	let placement: {
-		rank: number; rankedPlayers: number;
-	} | undefined;
-	try {
-		const [rank, rankedPlayers] = await Promise.all([Players.getRankById(player.id), Players.getNbPlayersHaveStartedTheAdventure()]);
-		if (rank <= rankedPlayers) {
-			placement = {
-				rank, rankedPlayers
-			};
-		}
-	}
-	catch (error) {
-		console.warn("Could not include the contest ranking in the royal letter:", error);
-	}
+	const ranking = await rankingPlacement(player);
 	response.push(makePacket(RoyalLetterPacket, {
 		keycloakId: player.keycloakId,
 		letter: delivered.letter,
@@ -118,6 +126,6 @@ export async function deliverRoyalLetter(player: Player, response: CrowniclesPac
 		tokens: delivered.tokens,
 		money: ROYAL_MAIL.MONEY,
 		gems: delivered.letter === ROYAL_MAIL.LETTERS ? ROYAL_MAIL.FINAL_GEMS : 0,
-		...placement ? placement : {}
+		...ranking ? { ranking } : {}
 	}));
 }

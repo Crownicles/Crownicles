@@ -23,7 +23,7 @@ describe("RecipeDiscoveryService progression unlocks", () => {
 		source, milestones
 	}) => {
 		const sourceRecipes = CookingRecipeDataController.instance.getAll()
-			.filter(recipe => !recipe.discoveredByDefault && recipe.discoverySource === source);
+			.filter(recipe => !recipe.discoveredByDefault && (recipe.discoverySource === source || recipe.additionalDiscoverySources?.includes(source)));
 
 		expect(milestones).toHaveLength(sourceRecipes.length);
 		expect(RecipeDiscoveryService.getProgressionUnlocks(source)).toHaveLength(sourceRecipes.length);
@@ -37,6 +37,12 @@ describe("RecipeDiscoveryService progression unlocks", () => {
 
 		expect(unlocks.map(unlock => unlock.requiredProgress)).toEqual([...milestones]);
 		expect(levels).toEqual([...levels].sort((a, b) => a - b));
+	});
+
+	it.each(PROGRESSION_SOURCES)("should only unlock recipes granted by $source, never default ones", ({ source }) => {
+		const unlocks = RecipeDiscoveryService.getProgressionUnlocks(source);
+
+		expect(unlocks.every(({ recipe }) => !recipe.discoveredByDefault && (recipe.discoverySource === source || recipe.additionalDiscoverySources?.includes(source)))).toBe(true);
 	});
 
 	it("should be stable across calls so the retroactive backfill matches the runtime order", () => {

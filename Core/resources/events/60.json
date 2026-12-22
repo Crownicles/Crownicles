@@ -1,22 +1,123 @@
 {
   "possibilities": {
+    "takePet": {
+      "condition": {
+        "canAcceptPet": true
+      },
+      "outcomes": {
+        "0": {
+          "money": 1500,
+          "tokens": 15,
+          "randomPet": {
+            "rarity": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "mapLink": 78,
+          "nextEvent": 95
+        },
+        "1": {
+          "money": 1500,
+          "tokens": 15,
+          "randomPet": {
+            "rarity": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "mapLink": 78,
+          "nextEvent": 95
+        }
+      }
+    },
+    "takeWeapon": {
+      "outcomes": {
+        "0": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 0,
+            "rarity": {
+              "min": 2,
+              "max": 3
+            }
+          },
+          "mapLink": 78,
+          "nextEvent": 95
+        },
+        "1": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 0,
+            "rarity": {
+              "min": 2,
+              "max": 3
+            }
+          },
+          "mapLink": 78,
+          "nextEvent": 95
+        }
+      }
+    },
+    "takeArmor": {
+      "outcomes": {
+        "0": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 2,
+              "max": 3
+            }
+          },
+          "mapLink": 78,
+          "nextEvent": 95
+        },
+        "1": {
+          "money": 1500,
+          "tokens": 15,
+          "randomItem": {
+            "category": 1,
+            "rarity": {
+              "min": 2,
+              "max": 3
+            }
+          },
+          "mapLink": 78,
+          "nextEvent": 95
+        }
+      }
+    },
     "end": {
       "outcomes": {
         "0": {
           "money": 1500,
           "tokens": 15,
-          "mapTypesExcludeDestination": [
-            "castleEntrance",
-            "castleThrone"
-          ]
-        }
-      }
-    },
-    "start": {
-      "outcomes": {
-        "0": {
+          "randomItem": {
+            "category": 2,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          },
+          "mapLink": 78,
+          "nextEvent": 95
+        },
+        "1": {
           "money": 1500,
-          "tokens": 15
+          "tokens": 15,
+          "randomItem": {
+            "category": 2,
+            "rarity": {
+              "min": 1,
+              "max": 2
+            }
+          },
+          "mapLink": 78,
+          "nextEvent": 95
         }
       }
     }

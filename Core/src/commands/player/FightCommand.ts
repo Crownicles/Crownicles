@@ -55,6 +55,12 @@ import {
 	calculateMoneyReward, calculateScoreReward, FightInitiatorInformation, getGameResultFromFight, handlePostFightPetLove
 } from "./FightRewards";
 import { startKingGuardFight } from "./KingGuardFightCommand";
+import { LogsQuestRequests } from "../../core/database/logs/requests/LogsQuestRequests";
+import { notifyQuestStepCompleted } from "../../core/quests/Quests";
+import { QUEST_IDS } from "../../../../Lib/src/constants/QuestConstants";
+import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { getFightAffectionWarning } from "../../core/alterations/AffectionFight";
+import { actsInFight } from "../../../../Lib/src/utils/FightAffectionUtils";
 
 /*
  * Map to store the cooldowns of players who have been defenders in ranked fights
@@ -72,7 +78,7 @@ export const fightsDefenderCooldowns = new Map<string, number>();
  * @param response
  * @param fightLogId
  */
-async function updatePlayersEloAndCooldowns(
+export async function updatePlayersEloAndCooldowns(
 	attacker: Player,
 	defender: Player,
 	attackerGameResult: EloGameResult,
@@ -81,15 +87,15 @@ async function updatePlayersEloAndCooldowns(
 	fightLogId: number | null
 ): Promise<void> {
 	// Calculate elo
-	const rawAttackCountInWindow = await LogsFightHistoryRequests.getAttackCountInLastNWeeks(
-		attacker.keycloakId,
-		FightConstants.ELO.ATTACK_COUNT_WINDOW_WEEKS
-	);
+	const [rawAttackCountInWindow, rawDefenseCountInWindow] = await Promise.all([
+		LogsFightHistoryRequests.getAttackCountInLastNWeeks(attacker.keycloakId, FightConstants.ELO.INACTIVE_ATTACKER.WINDOW_WEEKS),
+		LogsFightHistoryRequests.getDefenseCountInLastNWeeks(defender.keycloakId, FightConstants.ELO.INACTIVE_DEFENDER.WINDOW_WEEKS)
+	]);
 
-	// The current fight is already logged at this point, subtract 1 to count only previous attacks
-	const attackCountInWindow = Math.max(0, rawAttackCountInWindow - (fightLogId !== null ? 1 : 0));
-	const player1KFactor = EloUtils.getAttackerKFactor(attacker, attackCountInWindow);
-	const player2KFactor = EloUtils.getKFactor(defender);
+	// The current fight is already logged at this point, subtract it to count only the previous attacks and defenses
+	const currentFightCount = fightLogId !== null ? 1 : 0;
+	const player1KFactor = EloUtils.getAttackerKFactor(attacker, Math.max(0, rawAttackCountInWindow - currentFightCount));
+	const player2KFactor = EloUtils.getDefenderKFactor(defender, Math.max(0, rawDefenseCountInWindow - currentFightCount));
 	const player1NewRating = EloUtils.calculateNewRating(attacker.attackGloryPoints, defender.defenseGloryPoints, attackerGameResult, player1KFactor);
 	const player2NewRating = EloUtils.calculateNewRating(defender.defenseGloryPoints, attacker.attackGloryPoints, defenderGameResult, player2KFactor);
 
@@ -135,15 +141,17 @@ async function updatePlayersEloAndCooldowns(
 }
 
 /**
- * Send notification to defending player that they were attacked
+ * Send notification to defending player that they were attacked, with what their affection did in the fight
  */
 function notifyDefenderOfAttack(fight: FightController): void {
 	const defendingFighter = fight.getNonFightInitiatorFighter();
 	if (defendingFighter instanceof AiPlayerFighter) {
+		const defenderAffection = defendingFighter.getAffection();
 		PacketUtils.sendNotifications([
 			makePacket(PlayerWasAttackedNotificationPacket, {
 				keycloakId: defendingFighter.player.keycloakId,
-				attackedByPlayerKeycloakId: fight.fightInitiator.player.keycloakId
+				attackedByPlayerKeycloakId: fight.fightInitiator.player.keycloakId,
+				...actsInFight(defenderAffection) ? { defenderAffection } : {}
 			})
 		]);
 	}
@@ -198,7 +206,7 @@ async function fightEndCallback(fight: FightController, response: CrowniclesPack
 	};
 
 	const scoreBonus = await calculateScoreReward(fightInitiatorInfo, response);
-	const extraMoneyBonus = await calculateMoneyReward(fightInitiatorInfo, response);
+	const moneyReward = await calculateMoneyReward(fightInitiatorInfo, response);
 
 	// Save glory before changing it
 	const player1OldGlory = initiatorPlayer.getGloryPoints();
@@ -216,13 +224,31 @@ async function fightEndCallback(fight: FightController, response: CrowniclesPack
 
 	response.push(makePacket(FightRewardPacket, {
 		points: scoreBonus,
-		money: extraMoneyBonus,
+		...moneyReward,
 		player1: buildPlayerGloryInfo(initiatorPlayer, player1OldGlory),
 		player2: buildPlayerGloryInfo(opponentPlayer, player2OldGlory),
 		draw: gameResults.isDraw,
 		winnerKeycloakId,
 		petLoveChange
 	}));
+
+	await notifyFirstRankedFightWin(fightLogId, gameResults.initiatorResult, initiatorPlayer, response);
+}
+
+/**
+ * The first ranked fight a player starts and wins completes a step of the sealed letter quest.
+ * The fight is already logged, so the count includes it
+ */
+async function notifyFirstRankedFightWin(fightLogId: number | null, initiatorResult: EloGameResult, initiatorPlayer: Player, response: CrowniclesPacket[]): Promise<void> {
+	if (fightLogId === null || initiatorResult !== EloGameResult.WIN) {
+		return;
+	}
+	if (await LogsQuestRequests.countInitiatedRankedFightWins(initiatorPlayer.keycloakId) === 1) {
+		await notifyQuestStepCompleted(response, initiatorPlayer, {
+			questId: QUEST_IDS.SEALED_LETTER,
+			stepId: "winPvp"
+		});
+	}
 }
 
 /**
@@ -420,7 +446,9 @@ function fightValidationEndCallback(player: Player, context: PacketContext): End
 
 export default class FightCommand {
 	@commandRequires(CommandFightResumeReq, {
-		notBlocked: false, whereAllowed: CommandUtils.WHERE.EVERYWHERE
+		action: BLOCKABLE_ACTIONS.CONSULT,
+		notBlocked: false,
+		whereAllowed: CommandUtils.WHERE.EVERYWHERE
 	})
 	public resume(response: CrowniclesPacket[], player: Player): void {
 		const fight = FightsManager.getActiveFightOf(player.keycloakId);
@@ -429,9 +457,10 @@ export default class FightCommand {
 	}
 
 	@commandRequires(CommandFightPacketReq, {
+		action: BLOCKABLE_ACTIONS.RANKED_FIGHT,
 		notBlocked: true,
 		whereAllowed: [WhereAllowed.CONTINENT],
-		allowedEffects: CommandUtils.ALLOWED_EFFECTS.NO_EFFECT,
+		disallowedEffects: CommandUtils.DISALLOWED_EFFECTS.NOT_STARTED_OR_DEAD,
 		level: FightConstants.REQUIRED_LEVEL
 	})
 	async execute(response: CrowniclesPacket[], player: Player, _packet: CommandFightPacketReq, context: PacketContext): Promise<void> {
@@ -442,7 +471,8 @@ export default class FightCommand {
 		}
 
 		const collector = new ReactionCollectorFight(
-			await getPlayerStats(player)
+			await getPlayerStats(player),
+			getFightAffectionWarning(player, playerActiveObjects.weapon.itemEnchantmentId)
 		);
 
 		const collectorPacket = new ReactionCollectorInstance(

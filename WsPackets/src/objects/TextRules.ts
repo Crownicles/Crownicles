@@ -8,13 +8,17 @@ export type TextRuleId = typeof TEXT_RULE_IDS[keyof typeof TEXT_RULE_IDS];
 export const TEXT_ISSUES = {
 	FORBIDDEN_CHARACTER: "forbiddenCharacter",
 	DOUBLE_PUNCTUATION: "doublePunctuation",
+	DOUBLE_SPACE: "doubleSpace",
 	DIGITS_ONLY: "digitsOnly",
-	ACCENTED_ENDING: "accentedEnding",
+	TRIPLE_ACCENT: "tripleAccent",
 	TOO_LONG: "tooLong",
 	TOO_SHORT: "tooShort"
 } as const;
 export type TextIssueKind = typeof TEXT_ISSUES[keyof typeof TEXT_ISSUES];
-export type TextPatternIssueKind = typeof TEXT_ISSUES.DOUBLE_PUNCTUATION | typeof TEXT_ISSUES.DIGITS_ONLY | typeof TEXT_ISSUES.ACCENTED_ENDING;
+export type TextPatternIssueKind = Exclude<
+	TextIssueKind,
+	typeof TEXT_ISSUES.FORBIDDEN_CHARACTER | typeof TEXT_ISSUES.TOO_LONG | typeof TEXT_ISSUES.TOO_SHORT
+>;
 
 export type TextIssue =
 	| {

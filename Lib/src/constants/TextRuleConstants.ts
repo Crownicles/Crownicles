@@ -5,13 +5,17 @@ import { PetConstants } from "./PetConstants";
 export const TEXT_ISSUES = {
 	FORBIDDEN_CHARACTER: "forbiddenCharacter",
 	DOUBLE_PUNCTUATION: "doublePunctuation",
+	DOUBLE_SPACE: "doubleSpace",
 	DIGITS_ONLY: "digitsOnly",
-	ACCENTED_ENDING: "accentedEnding",
+	TRIPLE_ACCENT: "tripleAccent",
 	TOO_LONG: "tooLong",
 	TOO_SHORT: "tooShort"
 } as const;
 export type TextIssueKind = typeof TEXT_ISSUES[keyof typeof TEXT_ISSUES];
-export type TextPatternIssueKind = typeof TEXT_ISSUES.DOUBLE_PUNCTUATION | typeof TEXT_ISSUES.DIGITS_ONLY | typeof TEXT_ISSUES.ACCENTED_ENDING;
+export type TextPatternIssueKind = Exclude<
+	TextIssueKind,
+	typeof TEXT_ISSUES.FORBIDDEN_CHARACTER | typeof TEXT_ISSUES.TOO_LONG | typeof TEXT_ISSUES.TOO_SHORT
+>;
 
 /** Written as data, not code, so the server can hand the same rule to the mobile app. */
 export type TextRule = {
@@ -36,10 +40,13 @@ const NAME_CHARACTERS = {
 			issue: TEXT_ISSUES.DOUBLE_PUNCTUATION, pattern: `[${PUNCTUATION}]{2}`
 		},
 		{
+			issue: TEXT_ISSUES.DOUBLE_SPACE, pattern: " {2}"
+		},
+		{
 			issue: TEXT_ISSUES.DIGITS_ONLY, pattern: "^[0-9 ]+$"
 		},
 		{
-			issue: TEXT_ISSUES.ACCENTED_ENDING, pattern: `[${ACCENTS}]{2}$`
+			issue: TEXT_ISSUES.TRIPLE_ACCENT, pattern: `[${ACCENTS}]{3}`
 		}
 	]
 } as const;
