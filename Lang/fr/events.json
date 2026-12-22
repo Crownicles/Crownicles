@@ -2809,7 +2809,7 @@
         "text": "Chasser le seigneur.",
         "outcomes": {
           "0": "Avec les villageois, vous bloquez l'entrée du donjon et attendez que le seigneur cède. Les heures passent sans un bruit. Puis ses mercenaires sortent en hurlant, et les paysans s'enfuient avec leurs fourches. Resté seul, vous filez à votre tour par les ruelles.",
-          "1": "Vous menez les villageois jusqu'au donjon et vous jetez sur le premier mercenaire. Mais derrière vous, personne ne suit : les paysans ont pris peur. Le mercenaire vous envoie au sol d'un coup de poing et vous fait les poches.",
+          "1": "Vous menez les villageois jusqu'au donjon et vous jetez sur le premier mercenaire. Mais derrière vous, personne ne suit : les paysans ont pris peur. Le mercenaire vous envoie au sol d'un coup de poing et vous fait les poches pendant que vous cherchez vos esprits.",
           "2": "Vous préparez l'attaque du donjon avec les villageois. Mais les mercenaires vous tombent dessus avant l'heure : l'un des vôtres leur montre où vous êtes et réclame la remise promise sur son impôt. Un coup vous sonne, mais vous leur échappez de justesse par les ruelles.",
           "3": "Votre allure de chevalier vous ouvre les portes du donjon : le seigneur croit que vous venez le servir. Quand vous le sommez de quitter Ville Forte, ses mercenaires tirent l'épée. Vous esquivez un premier coup, mais un second vous ouvre le flanc, et l'on vous jette dehors.",
           "4": "Vous guettez avec les villageois au pied du donjon. Après une longue attente, le seigneur tente de filer, le coffret de l'impôt sous le bras, mais vous êtes sur lui avant qu'il n'ait fait dix pas. Les paysans accourent, fourches levées : ses mercenaires le lâchent, et il quitte Ville Forte sous les huées, les mains vides. Le village vous remet la bourse promise et y ajoute une belle part de l'impôt repris.",
@@ -3084,7 +3084,7 @@
           "7": "Votre bourse bien remplie tinte pendant que vous approchez. Un homme en tenue de récolteur vous entraîne derrière les palmiers pour vous montrer sa récolte. Là, il tire une longue lame et se met en garde avec l'aisance d'un habitué : c'est un bandit, et votre bourse l'intéresse bien plus que ses noix.",
           "8": "Votre bourse bien remplie tinte pendant que vous approchez. Un homme en tenue de récolteur vous entraîne derrière les palmiers pour vous montrer ses noix, puis tire un couteau. Trop fatigué pour vous défendre, vous tombez sous ses coups, et sa lame vous entaille profondément le bras pendant qu'il se sert dans votre bourse. Quand vous parvenez à vous relever, il a disparu, et le sable est rouge autour de vous.",
           "9": "Vous rejoignez les récolteurs au moment où l'un d'eux, pris de vertige sous le soleil, glisse le long de son tronc. Vous l'allongez à l'ombre et refroidissez l'eau d'un bol au contact de votre arme couverte de givre. Vous y trempez un linge, le posez sur sa nuque et attendez qu'il puisse se relever. Ses compagnons, soulagés, vous ouvrent leur plus belle noix.",
-          "10": "Un récolteur vous reconnaît du haut de son cocotier. Ravi, il lève les deux bras pour vous saluer et lâche la noix qu'il tenait. Vous la regardez grossir avec intérêt. On vous allonge à l'ombre, on vous évente avec une palme, et le récolteur vous offre la noix. Elle, au moins, n'a pas une bosse."
+          "10": "Un récolteur vous reconnaît du haut de son cocotier. Ravi, il lève les deux bras pour vous saluer et lâche la noix qu'il tenait. Vous la regardez grossir avec intérêt. On vous allonge à l'ombre, on vous évente avec une palme, et le récolteur vous offre la noix. Elle, au moins, n'a pas la tête qui tourne."
         },
         "fights": {
           "6": {
@@ -6207,7 +6207,7 @@
           "9": "Vous traversez la mêlée en ripostant du poing sans jamais tomber. Les clients finissent par renoncer à vous mettre à terre. Ceux qui vous avaient donné gagnant vous laissent la moitié de leurs gains, une bourse bien garnie, avant de se battre pour vous offrir à boire.",
           "10": "Vous entrez dans la mêlée, mais les clients les plus proches reculent en apercevant votre familier par la porte ouverte. Vous aidez un client à se relever : autour de vous, plus personne ne veut se battre.",
           "11": "Dans la mêlée, un mercenaire brise sa lame contre un pilier et en jette les morceaux de dépit. Une fois la bagarre finie, couvert de bleus, vous les ramassez : c'est le genre de débris dont Gorim le Brise-Fer, le ferrailleur de la ville, sait tirer quelque chose.",
-          "12": "À peine êtes-vous dans la mêlée que quelqu'un crie votre nom. Chacun rêve de raconter un jour qu'il vous a mis à terre, et toute la salle tente sa chance en même temps. Vous en entraînez cinq avec vous sous la table. Demain, ils seront vingt à jurer que c'était eux."
+          "12": "À peine êtes-vous dans la mêlée que quelqu'un crie votre nom. Chacun rêve de raconter un jour qu'il vous a mis à terre, et toute la salle tente sa chance en même temps. Vous en entraînez cinq avec vous sous la table et en ressortez tout étourdi. Demain, ils seront vingt à jurer que c'était eux."
         },
         "fights": {
           "5": {
@@ -6498,10 +6498,10 @@
         "text": "Frapper son bouclier.",
         "outcomes": {
           "0": "Vous frappez le bouclier noir. Le chevalier vous dévisage un long moment par la fente de son heaume, puis désigne l'arbre mort : aucun de ces boucliers n'a appartenu à un adversaire aussi peu aguerri. Il ne tire pas l'épée, et vous repartez vexé.",
-          "1": "Vous frappez le bouclier noir. Le chevalier met pied à terre sans même tirer l'épée et vous fait signe d'attaquer. Il esquive chacun de vos coups et vous fait tomber d'un croc-en-jambe chaque fois que vous approchez, jusqu'à ce que vous n'ayez plus de souffle. Avant de remonter en selle, il vous montre comment tenir votre garde.",
+          "1": "Vous frappez le bouclier noir. Le chevalier met pied à terre sans même tirer l'épée et vous fait signe d'attaquer. Il esquive chacun de vos coups et vous fait tomber d'un croc-en-jambe chaque fois que vous approchez, jusqu'à ce que la tête vous tourne. Avant de remonter en selle, il vous montre comment tenir votre garde.",
           "2": "Vous frappez le bouclier noir. Le chevalier éclate de rire devant tant d'audace et refuse le duel, mais il vous lance quelques pièces : de quoi vous équiper avant de revenir le défier.",
           "3": "Vous frappez le bouclier noir, si faiblement qu'il se balance à peine. Le chevalier attend un moment, puis se penche et le frappe lui-même du poing, pour vous montrer. Le bouclier sonne comme une cloche jusqu'au bout de la rue, et il retourne à son attente.",
-          "4": "Vous frappez le bouclier noir. Le chevalier le décroche, met pied à terre et tire son épée. Vous tenez quelques échanges, puis il écarte votre garde d'un geste que vous ne voyez pas venir et vous envoie au sol d'un coup de bouclier. Il vous aide à vous relever avant de remonter en selle.",
+          "4": "Vous frappez le bouclier noir. Le chevalier le décroche, met pied à terre et tire son épée. Vous tenez quelques échanges, puis il écarte votre garde d'un geste que vous ne voyez pas venir et vous envoie au sol d'un coup de bouclier. Il vous aide à vous relever, encore étourdi, avant de remonter en selle.",
           "5": "Vous frappez le bouclier noir. Le chevalier met pied à terre et vous laisse attaquer le premier. Il pare chacun de vos coups du plat de son épée, sans jamais riposter, jusqu'à ce que vos bras vous lâchent. Puis il vous effleure l'épaule de sa lame, pour vous montrer qu'il aurait pu vous toucher à chaque instant, et remonte en selle.",
           "6": "Vous frappez le bouclier noir, et le chevalier met pied à terre pour vous affronter. Vous lui tenez tête plus longtemps qu'il ne s'y attendait : vos coups font sonner son bouclier, et il doit reculer d'un pas. Il finit par vous envoyer au sol, mais il vous relève en vous serrant l'avant-bras, comme on salue un adversaire de valeur.",
           "7": "Vous frappez le bouclier noir. Le chevalier le décroche, met pied à terre et vous charge sans un mot. Sans bonne armure, vous encaissez de plein fouet son premier coup de bouclier, qui vous projette contre l'arbre mort. Vous restez au sol un long moment, le souffle coupé, pendant qu'il remonte tranquillement en selle.",
@@ -6559,7 +6559,7 @@
           "3": "Vous passez votre chemin. Le chevalier vous regarde partir, presque déçu : il espérait qu'un adversaire de votre trempe frappe son bouclier. Il hausse les épaules et retourne à son attente.",
           "4": "Vous passez votre chemin, mais votre familier file renifler le pied de l'arbre mort. Il revient avec une bourse tombée de la ceinture d'un des vaincus et oubliée dans l'herbe.",
           "5": "Vous passez votre chemin. Un peu plus loin, une arme gît dans le fossé : un vaincu l'a jetée de dépit en repartant. Vous la ramassez.",
-          "6": "Vous passez votre chemin au moment où le chevalier jette au sol un mercenaire venu le défier. L'homme roule sur les pavés jusque dans vos jambes, et vous tombez tous les deux dans un fracas de ferraille."
+          "6": "Vous passez votre chemin au moment où le chevalier jette au sol un mercenaire venu le défier. L'homme roule sur les pavés jusque dans vos jambes, et vous tombez tous les deux dans un fracas de ferraille. Vous repartez les oreilles bourdonnantes et la tête à l'envers."
         }
       },
       "end": {
@@ -6567,7 +6567,7 @@
           "0": "Vous vous asseyez sur une borne pour regarder, et vous restez plus longtemps que prévu : trois voyageurs frappent le bouclier noir, et trois nouveaux boucliers rejoignent l'arbre mort. Aucun n'a tenu plus de deux échanges.",
           "1": "Vous vous approchez de l'arbre mort pour regarder les boucliers. Un seul est intact, tout en haut : noir, frappé d'une tour d'argent à demi grattée. Quand vous vous retournez, le chevalier vous observe sans bouger, et vous n'osez pas lui poser la question.",
           "2": "Au bord des pavés, des paysans parient sur les duels du jour. Vous misez sur le chevalier contre un mercenaire fort comme un bœuf, qui ne tient pas un échange. Vous empochez vos gains.",
-          "3": "Vous vous allongez au pied de l'arbre mort pour faire une sieste. À peine endormi, vous recevez sur le front un bouclier mal accroché.",
+          "3": "Vous vous allongez au pied de l'arbre mort pour faire une sieste. À peine endormi, vous recevez sur le front un bouclier mal accroché. Vous repartez en zigzag, tout étourdi.",
           "4": "Sans trop savoir pourquoi, vous frappez le bouclier noir du bout du pied en passant. Le chevalier soupire, vous soulève par le col d'une seule main et vous dépose, le cœur battant, de l'autre côté de la rue.",
           "5": "Vous attendez que le chevalier soit occupé à se battre pour décrocher un bouclier en douce. Mais son cheval ne vous quitte pas des yeux et hennit dès que vous approchez de l'arbre. Vous renoncez."
         }
