@@ -57,6 +57,7 @@ function endedStory(news: Extract<AffectionNews, { type: typeof AFFECTION_NEWS.E
 	]));
 }
 
+/** A story that opens with the emoji of the affection needs no emblem beside it. */
 function affectionToast(news: AffectionNews): NewsToastContent {
 	switch (news.type) {
 		case AFFECTION_NEWS.FALLEN: {
@@ -90,7 +91,7 @@ function affectionToast(news: AffectionNews): NewsToastContent {
 			};
 		default:
 			return {
-				icon: affectionIcon(news.share.affectionId),
+				icon: null,
 				title: i18n.t("app:affection.news.healthAffected"),
 				subtitle: plainStory(healthShareStory(news.share))
 			};

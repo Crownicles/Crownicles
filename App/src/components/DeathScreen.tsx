@@ -98,7 +98,7 @@ const useStyles = createStyles(colors => ({
 		flexGrow: 1, justifyContent: "center"
 	},
 	decision: {
-		gap: Theme.spacing.md, paddingHorizontal: Theme.spacing.lg, paddingVertical: Theme.spacing.md, borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.wash
+		gap: Theme.spacing.md, paddingHorizontal: Theme.spacing.xl, paddingVertical: Theme.spacing.md, borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.wash
 	},
 	wisp: {
 		position: "absolute", width: DEATH_MOTION.wisp, height: DEATH_MOTION.wisp, borderRadius: DEATH_MOTION.wisp / 2, backgroundColor: colors.muted
@@ -145,7 +145,22 @@ function RevivalBloom({ bloom }: { bloom: Animated.Value }): ReactNode {
 		<Animated.View style={[styles.lifeHalo, { opacity: between(bloom, [0, 0.5], [0, 1]) }]} />
 		<Animated.View style={[
 			styles.ring, {
-				opacity: between(bloom, [0.3, 1], [0.9, 0]),
+
+				// Nothing of the ring shows from under the skull before it bursts
+				opacity: bloom.interpolate({
+					inputRange: [
+						0,
+						0.29,
+						0.3,
+						1
+					],
+					outputRange: [
+						0,
+						0,
+						0.9,
+						0
+					]
+				}),
 				transform: [{ scale: between(bloom, [0.3, 1], [0.5, REVIVAL_MOTION.ringSpread]) }]
 			}
 		]} />
