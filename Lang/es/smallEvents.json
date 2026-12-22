@@ -27,10 +27,7 @@
       "Estás tomando un tentempié cuando, de repente, una sombra se precipita y te lo arrebata. La persigues, pero no consigues alcanzarla y te rindes. Sin embargo, este percance te ha salvado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje.",
       "ves a alguien que se parece sospechosamente a Gruffo. Corres hacia él, pero él también acelera, probablemente por miedo. Una vez que le has alcanzado, te das cuenta de que no es en absoluto la persona que creías. Sin embargo, has ganado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje.",
       "Un punto brillante te llama la atención. Tu curiosidad te impulsa a correr hacia la fuente de la luz. Es sólo una moneda de cobre, pero te ha salvado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje.",
-      "un enorme perro de color leonado emerge de una gran arboleda. Gruñe, mostrando unos afilados caninos, y parece como si quisiera morderte las piernas. Apreciando la idea de que te quedes de una pieza, ¡te hacen correr a toda velocidad y te hacen ganar **{{timeDisplay}} {emote:unitValues.timeGain}** por el camino!",
-      "un gran nido de avispas se desprende del árbol bajo el que estabas y cae a tus pies. Corres hasta que tus pulmones te ruegan que reanudes la marcha. Ni una sola avispa ha conseguido picarte. ¡Este percance te ha ahorrado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu ruta!",
-      "disfrutas del agradable tiempo primaveral. Sin embargo, tu descanso dura poco, ya que unos bandidos armados con garrotes y espadas astilladas surcan los arbustos a tu izquierda, cacareando mientras avanzan silenciosamente hacia ti. Antes de que te dé tiempo a pensar, tu cuerpo te lanza a la carrera, lo que te ahorra **{{timeDisplay}} {emote:unitValues.timeGain}** en tu ruta.",
-      "un chico te empuja al pasar. Con un mal presentimiento en las tripas, compruebas tus bolsillos: ¡tu monedero ha desaparecido! Al alcanzarle tras una frenética carrera, recuperas lo que te pertenece y dejas al malhechor en una cuneta, después de haberle castigado como se merecía. Te das cuenta de que este suceso te ha permitido ganar **{{timeDisplay}} {emote:unitValues.timeGain}** en tu ruta.",
+      "un chico te empuja al pasar. Con un mal presentimiento en las tripas, compruebas tus bolsillos: ¡tu monedero ha desaparecido! Al alcanzarle tras una frenética carrera, recuperas lo que te pertenece y dejas al malhechor al borde del camino, después de haberle castigado como se merecía. Te das cuenta de que este suceso te ha permitido ganar **{{timeDisplay}} {emote:unitValues.timeGain}** en tu ruta.",
       "te sobresalta un conejo de pelaje inmaculado, que se cuela entre tus piernas. Desconcertado al principio, intentas alcanzarlo. Pero el animalito no tarda en perderte. Estas aventuras te habrán hecho ganar **{{timeDisplay}} {emote:unitValues.timeGain}**.",
       "oyes a una mujer que llama detrás de ti. Cuando te das la vuelta, te fijas inmediatamente en el objeto metálico que lleva en la mano. Presa del pánico, huyes. Una vez que has llegado a un lugar más seguro, te das cuenta de que estás **{{timeDisplay}} {emote:unitValues.timeGain}** adelantado."
     ]
@@ -38,7 +35,7 @@
   "bigBad": {
     "lifeLoss": [
       "oyes un ruido estridente procedente del cielo. Levantas la vista, pero es demasiado tarde: un pájaro de garras afiladas se abalanza sobre ti. En el momento en que te araña, se da cuenta de que no eres su presa habitual y se marcha inmediatamente. Contemplas tu herida, parece profunda. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
-      "mientras recorres un sendero escarpado, resbalas y te tuerces el tobillo derecho. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
+      "tropiezas y te tuerces el tobillo derecho. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**.",
       "ves una mosca revoloteando a tu alrededor. Sacas tu arma con la esperanza de matarla, pero solo consigues hacerte un pequeño corte en la muñeca, perdiendo **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
     ],
     "moneyLoss": [
@@ -47,18 +44,18 @@
       "unos viajeros pasan a tu lado empujándote, luego te ayudan a levantarte disculpándose torpemente. Unos minutos después, te das cuenta de que tu monedero ha desaparecido, has perdido **{{moneyLost, number}} {emote:unitValues.lostMoney}**."
     ],
     "alterationStories": {
-      "badBerries": "ves unas bayas. Tu estómago te recuerda que llevas varias horas sin comer, así que te sientes obligado a probarlas. Pronto te sientes mal.",
+      "badBerries": "encuentras una fruta que no conoces. Tu estómago te recuerda que llevas varias horas sin comer, así que te sientes obligado a probarla. Pronto te sientes mal.",
       "gentleBreeze": "sientes cómo la brisa te arrulla poco a poco. Cansado del viaje, no tardas en quedarte dormido.",
       "mysteriousBottle": "Pasas junto a un mercader que te llama. Te ofrece una botella misteriosa que no puede vender y que no quiere estropear. Aceptas y te la bebes.",
       "strangeLiquid": "ves un objeto brillante a lo lejos. Al acercarte, descubres una botella que contiene un extraño líquido. Intrigado, decides probar la dudosa mezcla. Inmediatamente te arrepientes.",
       "expiredProvisions": "te das cuenta de que hace tiempo que tienes comida en la bolsa. Sin embargo, no quieres tirarlos y decides comértelos de todos modos. Resulta ser una mala idea, porque parece que los alimentos ya han caducado.",
       "unexpectedRider": "te sorprende un ciclista que aparece detrás de ti sin previo aviso. Te derriba y sigue su camino sin prestarte atención. Aturdido, te pones en pie con dificultad.",
-      "fallingBranch": "quedas inconsciente por la caída de una enorme rama del árbol muerto bajo el que estabas. Herido, tardarás algún tiempo en volver a ponerte en marcha.",
-      "precipiceFall": "te ves atrapado por un profundo precipicio. A pesar de tus esfuerzos por agarrarte, no puedes evitar la caída.",
+      "fallingBranch": "un golpe en el cráneo te tumba en el suelo. Al recobrar el sentido, ves un gran pájaro que da vueltas sobre ti, buscando la tortuga que acaba de soltar. Herido, tardarás algún tiempo en volver a ponerte en marcha.",
+      "precipiceFall": "el suelo se hunde bajo tus pies. A pesar de tus esfuerzos por agarrarte, no puedes evitar la caída.",
       "ambushedByGroup": "Un grupo te detiene y te exige que le entregues tus pertenencias. No te dejas intimidar y blandes tu arma para ahuyentarlos. Sin embargo, uno de ellos aprovecha el pánico general para noquearte antes de huir.",
-      "cowStampede": "Estás cruzando un camino cuando aparece de repente un rebaño de vacas. Asustado por la masa de animales que acaba de pasar rozándote, tardas un rato en recuperarte de tus emociones.",
-      "trippedOverRoot": "tropiezas con una raíz y caes de cabeza. Necesitarás atención médica.",
-      "encounterWithBearCub": "ves un osezno a pocos metros. Temeroso de ser atrapado por su madre, huyes lo más rápido que puedes.",
+      "cowStampede": "una manada desbocada aparece de repente en el camino. Asustado por la masa de animales que acaba de pasar rozándote, tardas un rato en recuperarte de tus emociones.",
+      "trippedOverRoot": "tropiezas con una piedra y caes de cabeza. Necesitarás atención médica.",
+      "encounterWithBearCub": "ves una camada de pequeñas fieras a pocos metros. Temeroso de ser atrapado por su madre, huyes lo más rápido que puedes.",
       "wrongDirection": "te das cuenta de que te has equivocado de camino en el último cruce. Decides no volver atrás y encontrar tu propio camino hacia tu destino... Te pierdes por completo.",
       "chilledByColdNights": "le sorprenderán las frías noches de la región. Si no lleva ropa adecuada para este clima, pasará frío rápidamente.",
       "mistakenIdentity": "te detienen unos guardias que te acusan de ser un criminal buscado activamente en el reino. Te das cuenta de que el hombre del cartel se parece a ti e intentas explicarte. Los guardias no te escuchan, te llevan y te meten en prisión."
@@ -178,11 +175,11 @@
       "Conmovido por el ardor de tu convicción, el desconocido murmura que espera cruzarse contigo algún día bajo las majestuosas vidrieras del gran salón. Su bendición te galvaniza y te hace ganar: **{{experience, number}} {emote:unitValues.xp}** y **{{score, number}} {emote:unitValues.score}**."
     ],
     "penalties": {
-      "health": "Tu respuesta tibia como agua de pozo enfría inmediatamente su entusiasmo. Decepcionado, te da la espalda con un gesto brusco. Al darte la vuelta tú también, tropiezas con un adoquín resbaladizo y te haces daño **{{amount, number}} {emote:unitValues.lostHealth}**.",
+      "health": "Tu respuesta tibia como agua de pozo enfría inmediatamente su entusiasmo. Decepcionado, te da la espalda con un gesto brusco. Al darte la vuelta tú también, tropiezas con una piedra y te haces daño **{{amount, number}} {emote:unitValues.lostHealth}**.",
       "money": "Molesto por tu falta de asombro, te pide una ofrenda \"para el mantenimiento de los hornos sagrados y la gloria de los artesanos\". Para librarte de este importuno, terminas cediéndole a regañadientes **{{amount, number}} {emote:unitValues.lostMoney}**.",
       "time": "El forastero se niega obstinadamente a dejarle marchar sin relatarle detalladamente todas las maravillas de la ciudad. Su interminable perorata te retrasa **{{amountDisplay}} :clock2:**."
     },
-    "failureFallback": "El desconocido se inclina con decepcionada rigidez antes de desaparecer entre la multitud de transeúntes, dejándote reflexionando amargamente sobre tu falta de entusiasmo."
+    "failureFallback": "El desconocido se inclina con decepcionada rigidez antes de alejarse sin decir palabra, dejándote reflexionando amargamente sobre tu falta de entusiasmo."
   },
   "interactOtherPlayers": {
     "playerDisplayRanked": "**{{pseudo}}** ({{rank, number}} {emote:top.congrats})",
@@ -440,8 +437,7 @@
     ],
     "effect": {
       "sick": [
-        "Oyes un ruido a lo lejos... Es {{playerDisplay}}, que está vomitando en un arbusto... Continúas tu camino, angustiado.",
-        "{{playerDisplay}} vomita en un arbusto. ¡Así que ese es el ruido que has estado oyendo! Continúas tu camino, esperando no vomitar después de ver eso.",
+        "Oyes un ruido a lo lejos... Es {{playerDisplay}}, doblado en dos al borde del camino, que está devolviendo su última comida. Continúas tu camino, angustiado.",
         "{{playerDisplay}} no puede contenerse y vomita a tus pies. Esquivas el ataque por los pelos y aceleras el paso para alejarte de la masacre."
       ],
       "hurt": [
@@ -486,7 +482,7 @@
       ],
       "scared": [
         "Te cruzas con {{playerDisplay}} , que parece correr hacia ti. Le persiguen unos ladrones en busca de su dinero. Le acompañas por el camino para ayudarle a recuperar la calma. Una vez tranquilizado, le dejas y reemprendes la marcha.",
-        "A lo lejos, ves a {{playerDisplay}} correr a toda velocidad para escapar de una manada de lobos. Corres en su ayuda y obligas a las fieras a retirarse.",
+        "A lo lejos, ves a {{playerDisplay}} correr a toda velocidad, con un perro enorme pisándole los talones. Corres en su ayuda y ahuyentas al animal.",
         "Te encuentras con {{playerDisplay}}. Parece completamente aterrorizado. Le preguntas por qué está tan alterado. Te cuenta que acaba de ser perseguido por un dragón, pero que ha conseguido escapar, perdiendo algunos pelos en el proceso."
       ],
       "occupied": [
@@ -496,12 +492,41 @@
       ],
       "jailed": [
         "Mientras pasea tranquilamente hacia su destino, ve a unos guardias poniéndole las esposas a {{playerDisplay}}. Curioso, te acercas y oyes que se dirige directamente a la prisión. Te pones de nuevo en marcha, preguntándote qué habrá estado haciendo este hombre.",
-        "Mientras avanzas con cuidado por un sendero, te cruzas con un convoy de prisioneros escoltados por guardias armados. Mientras suben la cuesta, ves a los pobres desgraciados, entre los que se encuentra {{playerDisplay}}, que está llorando. Sientes un poco de lástima por él, pero olvidas rápidamente ese sentimiento, diciéndote a ti mismo que seguramente no está ahí por casualidad."
+        "Te apartas para dejar pasar un convoy de prisioneros escoltados por guardias armados. Entre los pobres desgraciados reconoces a {{playerDisplay}}, que está llorando. Sientes un poco de lástima por él, pero olvidas rápidamente ese sentimiento, diciéndote a ti mismo que seguramente no está ahí por casualidad."
       ],
       "lost": [
         "Te cruzas con {{playerDisplay}}, que parece perdido y se apresura a preguntarte qué camino tomar para llegar a su destino. Por desgracia, no puedes ayudarle, así que le consuelas un poco antes de continuar tu camino.",
         "Te cruzas con {{playerDisplay}}, que parece haberse perdido, claramente desorientado. Te mira expectante, buscando ayuda para encontrar el camino de vuelta.",
         "Observas que {{playerDisplay}} está dando vueltas en círculo, tras habértelo cruzado varias veces por el camino. Te acercas a él y le preguntas si necesita ayuda. Te explica que se ha perdido y te pide que le acompañes a su destino."
+      ],
+      "tired": [
+        "Te cruzas con {{playerDisplay}}, que bosteza hasta casi desencajarse la mandíbula. Arrastra los pies y te saluda con un gesto flojo antes de reemprender su camino.",
+        "Adelantas a {{playerDisplay}}, con los párpados pesados y el paso vacilante: está claro que ha dormido poco."
+      ],
+      "terrified": [
+        "{{playerDisplay}} irrumpe en el camino, blanco como la cera, y sale corriendo en cuanto te ve.",
+        "Te cruzas con {{playerDisplay}}, que se sobresalta con el menor ruido y no deja de mirar hacia atrás. Ya ni siquiera sabe qué camino ha tomado.",
+        "{{playerDisplay}} se ha escondido detrás de una roca y tiembla de pies a cabeza. Se niega a salir, así que continúas tu camino."
+      ],
+      "deadDrunk": [
+        "Pasas por encima de {{playerDisplay}}, tendido en medio del camino con una botella vacía en la mano. Ronca tan fuerte que los pájaros se han callado.",
+        "{{playerDisplay}} duerme al borde del camino, con una jarra todavía apretada contra el pecho. Nada parece poder despertarle.",
+        "Encuentras a {{playerDisplay}} desplomado contra un mojón, con el aliento cargado de alcohol. Lo pones de lado y sigues tu camino."
+      ],
+      "feverish": [
+        "Te cruzas con {{playerDisplay}}, envuelto en una manta y aun así cubierto de sudor. Murmura solo mientras le castañetean los dientes.",
+        "{{playerDisplay}} te dirige una sonrisa febril y te toma por otra persona. Le dejas con sus visiones y te marchas.",
+        "Encuentras a {{playerDisplay}} tumbado con la cabeza sobre su bolsa, las mejillas rojas y la mirada perdida. Estornuda tres veces antes de volver a dormirse."
+      ],
+      "weakened": [
+        "Te cruzas con {{playerDisplay}}, pálido y con el estómago vacío. Avanza a pasitos y se detiene a menudo para recuperar el aliento.",
+        "{{playerDisplay}} mordisquea un mendrugo de pan que le cuesta tragar. Parece enfermo y hambriento a la vez.",
+        "Adelantas a {{playerDisplay}}, apoyado en un bastón, con la tez verdosa. Ya no tiene fuerzas ni para saludarte."
+      ],
+      "famished": [
+        "Te cruzas con {{playerDisplay}}, con las mejillas hundidas y la mirada fija en tu bolsa. No tienes nada que ofrecerle y aceleras el paso.",
+        "{{playerDisplay}} rebusca al borde del camino algo que comer. Está tan flaco que la ropa le baila alrededor del cuerpo.",
+        "Encuentras a {{playerDisplay}} sentado en una piedra, demasiado débil para levantarse. Le rugen tanto las tripas que lo oyes desde lejos."
       ]
     }
   },
@@ -509,8 +534,7 @@
     "intrigue": [
       "por el rabillo del ojo ve un gran cartel...",
       "resbalas en el arcén y caes al suelo. Al levantarte, ves un pequeño pergamino...",
-      "un pájaro se te acerca y te pone un pequeño mensaje en la mano...",
-      "Descubres una vieja cabaña de madera abandonada, decides explorarla y sólo descubres un viejo grimorio que parece llevar años tirado por ahí..."
+      "un pájaro se te acerca y te pone un pequeño mensaje en la mano..."
     ],
     "reward": "{emote:unitValues.money} Dinero: **{{money, number}}**\n{emote:unitValues.xp} XP: **{{xp, number}}**\n{emote:unitValues.score} Puntos: **El número de puntos dependerá de tu clasificación final.**\n{emote:rewards.item} Un equipo aleatorio.",
     "endMessage": "\n\n{emote:commands.report} \"Al aventurero perteneciente a las {emote:leagues.{{leagueId}}} $t(models:leagues.{{leagueId}}) que encuentre este texto, **si mantiene su gloria hasta el final de la temporada**, podrá ganar estas recompensas:\n\n{{rewards}}\"\n\nTe pones en marcha de nuevo, deseando recoger tu bonificación {{time}}.",
@@ -523,8 +547,7 @@
       "Tras unos cuantos encuentros victoriosos, aplicas la marca del gremio **{{guild}}** a los restos de tus atacantes. Cualquiera que pase por allí la reconocerá.",
       "Tus buenas acciones en la región han conquistado a gran parte de la población. Cuando te preguntan cómo pueden agradecértelo, les pides que recuerden el nombre **{{guild}}**.",
       "¡Felicidades! A lo largo de los años, tu gremio, **{{guild}}**, se ha hecho un nombre en todo el reino.",
-      "¡**{{guild}}** es cada vez más popular a medida que pasa el tiempo! Esperamos que sigas haciéndolo, ¡y por eso te ofrecemos esta bonificación de xp!",
-      "Al entrar en una posada, el propietario reconoce el emblema de tu escudo, el símbolo del gremio **{{guild}}**. Decide ofrecer una ronda general de bebidas en tu honor, con gran éxito entre los demás clientes."
+      "¡**{{guild}}** es cada vez más popular a medida que pasa el tiempo! Esperamos que sigas haciéndolo, ¡y por eso te ofrecemos esta bonificación de xp!"
     ],
     "end": " ¡Tu gremio gana **{{xp, number}}** {emote:unitValues.xp}!"
   },
@@ -566,20 +589,11 @@
   },
   "winHealth": {
     "stories": [
-      "descubres un árbol cuyos frutos parecen apetitosos. Curioso, comes algunos y reemprendes tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
       "encuentras un frasco casi vacío. Como su contenido no parece peligroso, terminas de beberlo antes de continuar tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
-      "descubres un edificio abandonado. Decides explorarlo y rápidamente encuentras algo de comida. Ganas **{{health, number}} {emote:unitValues.health}**.",
       "conoces a una mujer que presume de poder curar todos tus males. Decides confiar en ella y la dejas recitar encantamientos durante unos minutos. Ganas **{{health, number}} {emote:unitValues.health}**.",
-      "te encuentras con un grupo de niños que comparten los frutos de su cosecha. Te ofrecen algunas peras antes de que reemprendas tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
-      "tu mirada es atraída por lo que parece ser un estrecho pasaje entre los arbustos. Lo sigues y encuentras algunas setas en el suelo. No parecen peligrosas, así que te arriesgas a probarlas. Ganas **{{health, number}} {emote:unitValues.health}**.",
-      "oyes el murmullo de un pequeño arroyo. Decides ir hacia él y bebes un poco de su agua que resulta estar muy fresca. Ganas **{{health, number}} {emote:unitValues.health}**.",
       "descubres cestas enteras de comida cerca de una fogata. Dudas unos segundos antes de apresurarte a comer todo lo que puedes. Saciado, ahora te sientes mucho mejor. Ganas **{{health, number}} {emote:unitValues.health}**.",
-      "divisas una cabaña abandonada. Decides entrar en ella, cuando un frasco brillante te atrae. Intrépido, bebes su contenido. Ganas **{{health, number}} {emote:unitValues.health}**.",
-      "encuentras una pequeña granja con un fuego de chimenea recién apagado. Te apresuras a robar algunas verduras antes de que los propietarios regresen y te las comes. Ganas **{{health, number}} {emote:unitValues.health}**.",
       "conoces a un monje con quien charlas. Este, impresionado por tu búsqueda de la princesa, decide dedicarte una oración. Ganas **{{health, number}} {emote:unitValues.health}**.",
-      "¡encuentras algunas fresas silvestres! Después de deleitarte, continúas tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
       "divisas un paquete abandonado en el suelo. Lo abres y descubres víveres que consumes antes de reemprender tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
-      "encuentras una cascada y decides refrescarte allí. Ganas **{{health, number}} {emote:unitValues.health}**.",
       "te cruzas con un anciano que dice poseer un elixir que estaría dispuesto a cederte gratuitamente. Curioso, lo aceptas y lo bebes. Ganas **{{health, number}} {emote:unitValues.health}**.",
       "encuentras una cantimplora de agua en una carreta abandonada. Bebes el agua y te sientes mejor. Ganas **{{health, number}} {emote:unitValues.health}**"
     ]
@@ -590,9 +604,7 @@
       "En tu camino, te cruzas con un extraño animal. Cuando pasas cerca de él, ¡te salta encima! Desenvainas tu espada y lo matas al instante. Continúas tu camino, en guardia.",
       "Al ser atacado por bandidos, aprovechas un momento de falta de atención para escapar. Te apresuras durante unas horas antes de volver a sentirte seguro.",
       "En la curva del camino, ¡una sombra se abalanza sobre ti! Tras una terrible batalla, aplastas a tu adversario bajo una roca. Orgulloso de tu éxito, reemprendes la marcha.",
-      "En la curva de un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. Desenfundas tu pistola y consigues neutralizarlo.",
       "Caminas tranquilamente, contemplando el paisaje. De repente, una bestia enfurecida da un salto prodigioso, tirándote con fuerza al suelo. Logras vencer a la bestia estrangulándola con un palo.",
-      "Mientras caminas junto a un pequeño arroyo, un perro callejero salta hacia ti. Logras librarte de él tras unos minutos de forcejeo.",
       "En tu camino, te cruzas con una bestia que no parece muy amistosa. Decides huir, pero te alcanza rápidamente. Entonces te das la vuelta y le asestas un fuerte golpe. Eso es suficiente para deshacerte de tu adversario, y vuelves a tu camino.",
       "Por el rabillo del ojo, observas que a un aventurero que camina delante de ti se le cae del bolsillo una bolsa llena de oro. Inmediatamente le avisas y le devuelves la cartera. El aventurero te agradece tu amabilidad."
     ],
@@ -600,14 +612,12 @@
   },
   "staffMember": {
     "context": [
-      "Mientras caminas por un barranco, te encuentras con un bardo. Mientras camináis, te cuenta la historia de **{{pseudo}}**, \"{{sentence}}\".",
       "Mientras caminas tranquilamente, te fijas en un gran cartel. Parece alabar las hazañas de **{{pseudo}}**... \"{{sentence}}\".",
       "Durante una de tus aventuras, oyes una historia, \"{{sentence}}\", pero no conoces al héroe. Tras investigar un poco, ¡te das cuenta de que la historia trata de **{{pseudo}}**! El nombre te suena...",
-      "Al entrar en un edificio del camino, charlas un rato con el encargado del establecimiento. Le pides que te hable de las leyendas locales. Te describe a **{{pseudo}}**, \"{{sentence}}\".",
       "Por el camino, te encuentras con un anciano al que decides acompañar. Mientras camináis juntos, te cuenta la historia de **{{pseudo}}**: \"{{sentence}}\".",
       "Mientras caminas por la carretera, ves un libro maltrecho en el suelo. Titulado **{{pseudo}}**, lo abres y lees las primeras frases... \"{{sentence}}\".",
       "Tras un largo y monótono paseo, te cruzas con alguien que canta en honor de **{{pseudo}}**... {emote:other.singing} \"{{sentence}} {emote:other.singing}",
-      "Mientras viajas, una nube de polvo aparece en la distancia. Unos minutos más tarde, un jinete se detiene frente a ti, diciendo que está buscando a **{{pseudo}}**. Ante tu mirada inquisitiva, añade: \"{{sentence}}\"."
+      "En tu camino, un jinete llega al galope y se detiene frente a ti. Dice que está buscando a **{{pseudo}}**. Ante tu mirada inquisitiva, añade: \"{{sentence}}\"."
     ],
     "members": {
       "Nysvaa": "un pretendiente a la mano de la princesa que no pretende conquistarla luchando, sino demostrando su astucia durante sus aventuras (y su suerte un poco... mucho)",
@@ -661,7 +671,6 @@
       "No parece entender lo que dices. "
     ],
     "situation": [
-      "Entras en lo que parece ser su cabaña y descubres que está preparando una poción...",
       "Descubres que hay un caldero burbujeando en el fuego y que la anciana parece estar preparando una poción...",
       "Te acercas a ella y descubres que la preparación de su poción no parece ir según lo previsto...",
       "Observas cómo la anciana prepara una poción, pero te das cuenta de que el contenido casi se derrama del caldero...",
@@ -810,7 +819,6 @@
       "El oráculo observa atentamente el cielo",
       "Levanta la cabeza para mirar bien el cielo",
       "Comienza a escudriñar las estrellas intensamente",
-      "El hombre se sienta contra un árbol y contempla el cielo",
       "El hombre se tumba en el suelo y mira al cielo"
     ],
     "actionIntro": [
@@ -910,35 +918,27 @@
     ],
     "noFood_m": [
       "encuentras un **{{pet}}**. Al no poder acogerlo, se lo entregas a un mercader que pasa por allí. El mercader lo rechaza y lo deja marchar.",
-      "encuentras un **{{pet}}**. Como no tienes espacio para acogerlo, se lo das a un comerciante que pasa por allí. Éste lo cuida con mucho gusto.",
-      "ves a una anciana que intenta bajar un **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente lo convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no es suya. Sin espacio en tu refugio, no puedes llevártelo."
+      "encuentras un **{{pet}}**. Como no tienes espacio para acogerlo, se lo das a un comerciante que pasa por allí. Éste lo cuida con mucho gusto."
     ],
     "noFood_f": [
       "encuentras una **{{pet}}**. Al no poder acogerla, se la entregas a un comerciante que pasa por allí. Éste se niega y la deja marchar.",
-      "encuentras una **{{pet}}**. Como no tienes espacio para acogerla, se la das a un comerciante que pasa por allí. Él la cuida con mucho gusto.",
-      "ves a una anciana intentando bajar una **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente la convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no es suya. Sin espacio en tu refugio, no puedes llevártela."
+      "encuentras una **{{pet}}**. Como no tienes espacio para acogerla, se la das a un comerciante que pasa por allí. Él la cuida con mucho gusto."
     ],
     "givePetPlayer_m": [
       "ves un **{{pet}}** perdido. Como siempre has querido tener un compañero, caes rendido a sus encantos y decides cuidarlo.",
-      "ves a una anciana intentando bajar un **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente lo convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no le pertenece. Decides llevártelo contigo.",
-      "Oyes un ruido procedente de un arbusto y, curioso, decides ir a echar un vistazo. Descubres un **{{pet}}** que te mira fijamente a los ojos y luego empieza a seguirte, así que decides adoptarlo.",
       "decides echarte una siestecita, cuando algo te despierta: ¡un **{{pet}}** estaba hurgando en tu mochila! Pero no parece querer atacarte e incluso parece que le caes bien, así que decides quedártelo."
     ],
     "givePetPlayer_f": [
       "ves una **{{pet}}** perdida. Como siempre has querido tener un compañero, caes rendido a sus encantos y decides cuidarla.",
-      "ves a una anciana intentando bajar una **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente la convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no le pertenece. Decides llevártela contigo.",
-      "Oyes un ruido procedente de un arbusto y, curioso, decides ir a echar un vistazo. Descubres una **{{pet}}** que te mira fijamente a los ojos y luego empieza a seguirte, así que decides adoptarla.",
       "decides echarte una siestecita, cuando algo te despierta: ¡una **{{pet}}** estaba hurgando en tu mochila! Pero no parece querer atacarte e incluso parece que le caes bien, así que decides quedártela."
     ],
     "givePetGuild_m": [
       "ves a un **{{pet}}** perdido. Aunque ya tienes un compañero, decides llevarlo a tu gremio para que alguien cuide de él.",
-      "ves un **{{pet}}** callejero que parece hambriento. Le das los restos de tu última comida. Te lo agradece y parece dispuesto a seguirte en tu viaje. Al tener un compañero, lo dejas al cuidado de tu gremio.",
-      "ves a un grupo de niños en círculo. Te acercas y descubres que están maltratando a un pobrecito **{{pet}}**. Consigues que se vayan, pero él está muy mal. Consigues que se recupere y le das un pequeño descanso en tu refugio."
+      "ves un **{{pet}}** callejero que parece hambriento. Le das los restos de tu última comida. Te lo agradece y parece dispuesto a seguirte en tu viaje. Al tener un compañero, lo dejas al cuidado de tu gremio."
     ],
     "givePetGuild_f": [
       "ves una **{{pet}}** perdida. Aunque ya tienes un compañero, decides llevarla a tu gremio para que alguien se ocupe de ella.",
-      "ves una **{{pet}}** callejera que parece hambrienta. Le das los restos de tu última comida. Ella lo agradece y parece dispuesta a seguirte en tu viaje. Al tener una compañera, la dejas al cuidado de tu gremio.",
-      "ves a un grupo de niños en círculo. Te acercas y descubres que están maltratando a una pobre **{{pet}}**. Consigues que se vayan, pero ella está muy mal. Consigues que se recupere y le das un pequeño descanso en tu refugio."
+      "ves una **{{pet}}** callejera que parece hambrienta. Le das los restos de tu última comida. Ella lo agradece y parece dispuesta a seguirte en tu viaje. Al tener una compañera, la dejas al cuidado de tu gremio."
     ]
   },
   "botFacts": {
@@ -948,7 +948,7 @@
       "divisas el campamento de un aventurero junto a un sendero. Te detienes un momento para pedirle consejo sobre el camino a seguir, y él te indica la dirección correcta, añadiendo que {{botFact}} continúas tu camino.",
       "ves un tablón de información. En él hay varios carteles sobre fiestas y otros acontecimientos de la zona. Uno de ellos habla del reciente discurso del rey, que contaba que {{botFact}} continúas tu camino.",
       "pasas junto a una multitud y, entre el ruido, oyes a un orador anunciar que {{botFact}} continúas tu camino sin escuchar el resto de sus palabras.",
-      "ves a lo lejos a un mendigo apoyado en el tronco de un árbol y, al acercarte para darle una moneda, oyes sus extrañas palabras: repite una y otra vez que {{botFact}} te alejas lo más rápido posible de ese individuo sospechoso."
+      "ves a lo lejos a un mendigo sentado al borde del camino y, al acercarte para darle una moneda, oyes sus extrañas palabras: repite una y otra vez que {{botFact}} te alejas lo más rápido posible de ese individuo sospechoso."
     ],
     "possibleInfo": {
       "nbMeanPoints": "Según un recuento de puntos realizado recientemente por los organizadores, los candidatos han obtenido una puntuación media de **{{infoNumber}} {emote:unitValues.score}**. Alentados por esta noticia,",
@@ -1013,14 +1013,11 @@
       "por el rabillo del ojo, ves un frasco brillante...",
       "resbalas en el arcén y caes al suelo. Al levantarte, observas una extraña botella llena de líquido.",
       "te fijas en una bolsa estropeada en la carretera. La abres apresuradamente...",
-      "decides desviarte un poco para evitar cruzar un arroyo. Es entonces cuando descubres...",
       "pasas junto a un hombre con una mula cargada. Unos minutos más tarde, te das cuenta de que se le ha caído algo de la carga. Ya es demasiado tarde para alcanzarle.",
       "tu mirada es atrapada por el reflejo de una poción en el suelo.",
-      "tropiezas con una raíz. Furioso, le das un golpe... No parece ser una raíz...",
       "te encuentras con un niño que no parece hablar tu idioma. Pero parece simpático y te entrega un paquete...",
       "te cruzas con un hombre con una mula cargada. Decides ayudarle a transportar su carga. En agradecimiento, te ofrece una poción...",
-      "te cruzas con una mujer que parece ofrecerte algo de beber. Curioso, aceptas su ofrecimiento...",
-      "descubres una vivienda que exploras rápidamente. Recoges una botella y te apresuras a partir de nuevo..."
+      "te cruzas con una mujer que parece ofrecerte algo de beber. Curioso, aceptas su ofrecimiento..."
     ]
   },
   "findItem": {
@@ -1028,10 +1025,8 @@
       "vislumbras un objeto brillante por el rabillo del ojo...",
       "resbalas en el arcén y caes al suelo. Al levantarte, notas algo en el suelo...",
       "te fijas en una bolsa estropeada en la carretera. La abres apresuradamente...",
-      "decides desviarte un poco para evitar cruzar un arroyo. Es entonces cuando descubres...",
       "pasas junto a un hombre con una mula cargada. Unos minutos más tarde, te das cuenta de que se le ha caído algo de la carga. Ya es demasiado tarde para alcanzarle.",
       "tus ojos se fijan en el reflejo de un objeto en el suelo.",
-      "tropiezas con una raíz. Furioso, le das un golpe... No parece ser una raíz...",
       "te encuentras con un niño que no parece hablar tu idioma. Pero parece simpático y te entrega un paquete...",
       "te cruzas con un hombre con una mula cargada. Decides ayudarle a transportar su carga. En agradecimiento, te ofrece un objeto..."
     ]
@@ -1039,32 +1034,24 @@
   "pet": {
     "stories": {
       "money_m": [
-        "Ves a **{{pet}}** rebuscando en la hierba alta. Saca **{{amount, number}}** {emote:unitValues.money}, que guardas para el resto de tu aventura.",
         "¡Te das cuenta de que **{{pet}}** mira fijamente al suelo y decide cavar un agujero. Cuál no fue tu sorpresa al verlo sacar **{{amount, number}}** {emote:unitValues.money}!",
-        "¡Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, y verlo volver con **{{amount, number}}** {emote:unitValues.money} te llena de alegría!",
-        "¡De repente ves a **{{pet}}** saltar al agua. Cuál no es tu sorpresa al verlo salir con una bolsa de **{{amount, number}}** {emote:unitValues.money}!",
-        "Después de hacer una pequeña pausa en tu viaje, ves a **{{pet}}** volver con una bolsa. Parece que se la robó a un mercader. Decides marcharte con tus **{{amount, number}}** {emote:unitValues.money} antes de que se dé cuenta."
+        "Después de hacer una pequeña pausa en tu viaje, ves a **{{pet}}** volver con una bolsa. Parece que se la robó a un mercader. Decides marcharte con tus **{{amount, number}}** {emote:unitValues.money} antes de que se dé cuenta.",
+        "Pierdes de vista a **{{pet}}** un instante. Vuelve hacia ti con **{{amount, number}}** {emote:unitValues.money}, muy orgulloso de sí mismo."
       ],
       "money_f": [
-        "Ves a **{{pet}}** rebuscando en la hierba alta. Saca **{{amount, number}}** {emote:unitValues.money}, que guardas para el resto de tu aventura.",
         "¡Te das cuenta de que **{{pet}}** mira fijamente al suelo y decide cavar un agujero. Cuál no fue tu sorpresa al verla sacar **{{amount, number}}** {emote:unitValues.money}!",
-        "¡Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, y verla volver con **{{amount, number}}** {emote:unitValues.money} te llena de alegría!",
-        "¡De repente ves a **{{pet}}** saltar al agua. Cuál no es tu sorpresa al verla salir con una bolsa de **{{amount, number}}** {emote:unitValues.money}!",
-        "Después de hacer una pequeña pausa en tu viaje, ves a **{{pet}}** volver con una bolsa. Parece que se la robó a un mercader. Decides marcharte con tus **{{amount, number}}** {emote:unitValues.money} antes de que se dé cuenta."
+        "Después de hacer una pequeña pausa en tu viaje, ves a **{{pet}}** volver con una bolsa. Parece que se la robó a un mercader. Decides marcharte con tus **{{amount, number}}** {emote:unitValues.money} antes de que se dé cuenta.",
+        "Pierdes de vista a **{{pet}}** un instante. Vuelve hacia ti con **{{amount, number}}** {emote:unitValues.money}, muy orgullosa de sí misma."
       ],
       "item_m": [
-        "Ves a **{{pet}}** rebuscando en la hierba alta. Saca un **objeto**, que puedes conservar durante el resto de tu aventura.",
         "Te das cuenta de que **{{pet}}** está mirando al suelo y decide cavar un agujero. ¡Cuál es tu sorpresa cuando ves que saca un **objeto**!",
-        "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, ¡y al ver que vuelve con un **objeto** te llenas de alegría!",
-        "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verle emerger con un **objeto**!",
-        "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** que regresa con un **objeto**. Parece que se lo ha robado a un mercader. Decides marcharte antes de que se dé cuenta."
+        "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** que regresa con un **objeto**. Parece que se lo ha robado a un mercader. Decides marcharte antes de que se dé cuenta.",
+        "Pierdes de vista a **{{pet}}** un instante. Vuelve hacia ti con un **objeto**, muy orgulloso de sí mismo."
       ],
       "item_f": [
-        "Ves a **{{pet}}** rebuscando en la hierba alta. Saca un **objeto**, que puedes conservar durante el resto de tu aventura.",
         "Te das cuenta de que **{{pet}}** está mirando al suelo y decide cavar un agujero. ¡Cuál es tu sorpresa cuando ves que saca un **objeto**!",
-        "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, ¡y verla volver con un **objeto** te llena de alegría!",
-        "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verla emerger con un **objeto**!",
-        "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** que regresa con un **objeto**. Parece que se lo ha robado a un mercader. Decides marcharte antes de que se dé cuenta."
+        "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** que regresa con un **objeto**. Parece que se lo ha robado a un mercader. Decides marcharte antes de que se dé cuenta.",
+        "Pierdes de vista a **{{pet}}** un instante. Vuelve hacia ti con un **objeto**, muy orgullosa de sí misma."
       ],
       "gainEnergy_m": [
         "Tener a **{{pet}}** a tu lado te hace feliz. Esto te levanta el ánimo y ganas **{{amount, number}}** {emote:unitValues.energy}.",
@@ -1103,15 +1090,11 @@
       "food_m": [
         "El instinto de **{{pet}}** te ha permitido encontrar una **{{food}}**. Guardas la comida y continúas tu camino.",
         "Te das cuenta de que **{{pet}}** está mirando al suelo y decide cavar un agujero. ¡Te sorprende verle sacar una **{{food}}**!",
-        "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y le ves volver con una **{{food}}** en la boca!",
-        "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verle emerger con una **{{food}}**!",
         "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** regresando con una **{{food}}**. Parece que se la ha robado a un mercader. Decides marcharte antes de que se dé cuenta."
       ],
       "food_f": [
         "El instinto de **{{pet}}** te ha permitido encontrar una **{{food}}**. Guardas la comida y continúas tu camino.",
         "Te das cuenta de que **{{pet}}** está mirando al suelo y decide cavar un agujero. ¡Te sorprende verla sacar una **{{food}}**!",
-        "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y la ves volver con una **{{food}}** en la boca!",
-        "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verla emerger con una **{{food}}**!",
         "Después de hacer un breve descanso en tu viaje, ves a **{{pet}}** regresando con una **{{food}}**. Parece habérsela robado a un mercader. Decides marcharte antes de que se dé cuenta."
       ],
       "gainTime_m": [
@@ -1146,27 +1129,23 @@
         "Mientras intentas acariciar a **{{pet}}**, no se deja hacer y te muerde la mano. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "En una curva, **{{pet}}** se pone a correr de repente. Mantienes la correa como puedes en las manos pero sales con algunos rasguños. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "Ves a **{{pet}}** irse. Vuelve unos minutos después con comida. La comes y lo lamentas amargamente unos minutos más tarde. De repente te duele el estómago... Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "¡**{{pet}}** parece haber comenzado las hostilidades con {{randomAnimal}} salvaje! Decides defenderlo pero desafortunadamente la criatura salvaje te hiere. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "**{{pet}}** parece querer jugar y se lanza desde lo alto de un árbol. Desafortunadamente, su peso rompe la rama y cae sobre ti. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}."
+        "¡**{{pet}}** parece haber comenzado las hostilidades con {{randomAnimal}} salvaje! Decides defenderlo pero desafortunadamente la criatura salvaje te hiere. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}."
       ],
       "loseLife_f": [
         "Mientras intentas acariciar a **{{pet}}**, no se deja hacer y te muerde la mano. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "En una curva, **{{pet}}** se pone a correr de repente. Mantienes la correa como puedes en las manos pero sales con algunos rasguños. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "Ves a **{{pet}}** irse. Vuelve unos minutos después con comida. La comes y lo lamentas amargamente unos minutos más tarde. De repente te duele el estómago... Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "¡**{{pet}}** parece haber comenzado las hostilidades con {{randomAnimal}} salvaje! Decides defenderla pero desafortunadamente la criatura salvaje te hiere. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "**{{pet}}** parece querer jugar y se lanza desde lo alto de un árbol. Desafortunadamente, su peso rompe la rama y cae sobre ti. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}."
+        "¡**{{pet}}** parece haber comenzado las hostilidades con {{randomAnimal}} salvaje! Decides defenderla pero desafortunadamente la criatura salvaje te hiere. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}."
       ],
       "loseMoney_m": [
         "Sientes que **{{pet}}** roba algunas monedas de tu bolsa y se va a esconderlas más lejos. Desafortunadamente, no logras encontrarlas. Pierdes **{{amount, number}}** {emote:unitValues.lostMoney}.",
         "¡Notas un gran agujero en tu bolsa. **{{pet}}** debió jugar con ella durante la noche! Después de contar lo que te quedaba, notas que te faltan en total **{{amount, number}}** {emote:unitValues.lostMoney}.",
-        "¡Mientras juegas con **{{pet}}**, este te empuja y hace caer tu bolsa en una grieta. Imposible recuperar esos **{{amount, number}}** {emote:unitValues.lostMoney}!",
         "Tienes la impresión de que **{{pet}}** está irritado, incluso llegará a herir a un transeúnte. Después de disculparte, decides compensarle y te vas cabizbajo. Pierdes **{{amount, number}}** {emote:unitValues.lostMoney}.",
         "Queriendo jugar con **{{pet}}**, le das un golpe. Herido, lo llevas a un sanador para curarlo. Después de curarlo, el sanador te quita **{{amount, number}}** {emote:unitValues.lostMoney}."
       ],
       "loseMoney_f": [
         "Sientes que **{{pet}}** roba algunas monedas de tu bolsa y se va a esconderlas más lejos. Desafortunadamente, no logras encontrarlas. Pierdes **{{amount, number}}** {emote:unitValues.lostMoney}.",
         "¡Notas un gran agujero en tu bolsa. **{{pet}}** debió jugar con ella durante la noche! Después de contar lo que te quedaba, notas que te faltan en total **{{amount, number}}** {emote:unitValues.lostMoney}.",
-        "¡Mientras juegas con **{{pet}}**, esta te empuja y hace caer tu bolsa en una grieta. Imposible recuperar esos **{{amount, number}}** {emote:unitValues.lostMoney}!",
         "Tienes la impresión de que **{{pet}}** está irritada, incluso llegará a herir a un transeúnte. Después de disculparte, decides compensarle y te vas cabizbajo. Pierdes **{{amount, number}}** {emote:unitValues.lostMoney}.",
         "Queriendo jugar con **{{pet}}**, le das un golpe. Herida, la llevas a un sanador para curarla. Después de curarla, el sanador te quita **{{amount, number}}** {emote:unitValues.lostMoney}."
       ],
@@ -1174,14 +1153,12 @@
         "Si sigues llamando **{{pet}}** para que se quede cerca de ti, perderás **{{amountDisplay}}** :clock2:.",
         "Sientes que **{{pet}}** no parece querer moverse. De todos modos, decides tirar de él a la fuerza. Por su culpa, pierdes **{{amountDisplay}}** :clock2:.",
         "Ves a **{{pet}}** corriendo hacia ti, ¡perseguido por {{randomAnimal}} salvaje! Huyes con él. La persecución te ha hecho perder **{{amountDisplay}}** :clock2: por el camino.",
-        "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes a **{{amountDisplay}}** :clock2: por el camino.",
         "Descubres que **{{pet}}** está mirando al suelo y decide cavar un agujero. Sale un cofre cerrado. Tras varios intentos, consigues abrirlo, pero está vacío. Este percance te ha costado **{{amountDisplay}}** :clock2:."
       ],
       "loseTime_f": [
         "Si sigues llamando **{{pet}}** para que se quede cerca de ti, perderás **{{amountDisplay}}** :clock2:.",
         "Sientes que **{{pet}}** no parece querer moverse. De todos modos, decides tirar de ella a la fuerza. Por su culpa, pierdes **{{amountDisplay}}** :clock2:.",
         "Ves a **{{pet}}** corriendo hacia ti, ¡perseguida por {{randomAnimal}} salvaje! Huyes con ella. Esta persecución te ha hecho perder **{{amountDisplay}}** :clock2: por el camino.",
-        "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes a **{{amountDisplay}}** :clock2: por el camino.",
         "Descubres que **{{pet}}** está mirando el suelo y decide cavar un agujero. Saca un cofre cerrado. Tras varios intentos, consigues abrirlo, pero está vacío. Este percance te ha costado **{{amountDisplay}}** :clock2:."
       ],
       "petFlee_m": [
@@ -1199,14 +1176,12 @@
       "loseLove_m": [
         "Parece que a **{{pet}}** no le gustas mucho... Viajar con él empeora aún más la relación. Pierde un poco de amor.",
         "Justo cuando estás practicando tus habilidades de lucha, pasa **{{pet}}**. Sin querer, le das un golpe. Ahora parece que le gustas un poco menos.",
-        "Después de un largo paseo, **{{pet}}** se queda sin aliento y parece que no puede seguir su ritmo. No esperarle ha dañado vuestra relación. Así que está perdiendo un poco de amor...",
-        "Cuando te acercas a un puesto, **{{pet}}** se queda mirando la comida en una pizarra. A pesar de su petición, decides continuar tu camino. **{{pet}}** te guarda rencor y está perdiendo un poco la fe en ti."
+        "Después de un largo paseo, **{{pet}}** se queda sin aliento y parece que no puede seguir su ritmo. No esperarle ha dañado vuestra relación. Así que está perdiendo un poco de amor..."
       ],
       "loseLove_f": [
         "Parece que a **{{pet}}** no le gustas mucho... Viajar con ella empeora aún más la relación. Ella pierde un poco de amor.",
         "Justo cuando estás practicando tus habilidades de lucha, pasa **{{pet}}**. Sin querer, le das un golpe. Ahora parece que le gustas un poco menos.",
-        "Después de un largo paseo, **{{pet}}** se queda sin aliento y parece que no puede seguir su ritmo. No esperarla ha dañado vuestra relación. Así que está perdiendo un poco de amor...",
-        "Cuando te acercas a un puesto, **{{pet}}** se queda mirando la comida en una pizarra. A pesar de su petición, decides continuar tu camino. **{{pet}}** está resentida y está perdiendo un poco la fe en ti."
+        "Después de un largo paseo, **{{pet}}** se queda sin aliento y parece que no puede seguir su ritmo. No esperarla ha dañado vuestra relación. Así que está perdiendo un poco de amor..."
       ],
       "nothing_m": [
         "Continúas tu viaje junto a **{{pet}}**. No ocurre nada especial."
@@ -1226,21 +1201,20 @@
         "encontrarás un carro abandonado. Contiene cajas de pociones. Te apresuras a robar una de ellas. Después de huir, ves que la poción robada parece ser útil para tu próxima batalla..."
       ],
       "winObject": [
-        "Decides apoyarte en un árbol. Al sentarte, sientes un dolor agudo que te atraviesa la espalda. Te levantas a la velocidad del rayo y descubres qué te ha arañado:",
+        "te sientas para descansar un momento. Un dolor agudo te levanta a la velocidad del rayo, y descubres qué te ha arañado:",
         "de repente oyes un estruendo infernal que viene hacia ti. Apenas tienes tiempo de echarte a un lado cuando una horda de caballeros pasa a tu lado al galope. Mientras los ves pasar, ves caer una bolsa de uno de los caballos. Al recogerla, descubres...",
         "Un animal hambriento se te acerca. Por precaución, decides matarlo. Escarbando en sus entrañas, encuentras un objeto que parece que podría servir para atacar."
       ],
       "winWeapon": [
         "Te encuentras con un mercader, que te pregunta de qué clase eres. Al responder, te ofrece gratis un arma que ya no usa:",
         "ves una pistola al lado de la carretera y no puedes creer lo que ven tus ojos. Te preguntas cómo demonios has podido tirar algo tan bonito y decides equiparte con ella. Seguro que te será útil.",
-        "encuentras un antiguo fuerte en ruinas. Todavía en busca de equipo, decides registrarla. Tras un rápido recorrido por las instalaciones, parece que sólo la armería sigue intacta. En la armería, entre los objetos oxidados e inservibles, encuentras un arma que parece estar en buen estado."
+        "un viejo soldado te detiene en el camino. Vuelve a casa para siempre y ya no necesita su arma, que parece estar todavía en buen estado. Te la confía con mucho gusto."
       ]
     },
     "defense": {
       "winPotion": [
         "observas que allí hay instalada una tienda de campaña. Intrigado, entras y descubres a un anciano con varias pociones. Te pide que pruebes sus pociones. Aceptas y, una vez terminados los experimentos, te da una poción de defensa como muestra de agradecimiento.",
-        "encontrarás un carro abandonado. Contiene cajas de pociones. Te apresuras a robar una de ellas. Después de huir, ves que la poción robada parece ser útil para tu próxima batalla...",
-        "Se oye un fuerte impacto detrás de ti. Te giras de repente y un anciano aplastado contra el suelo bajo un árbol entra en tu campo de visión. Te alivia ver que sigue vivo, ya que emite un gemido grave. Entonces te das cuenta de que una caja llena de pociones idénticas ha caído con él. Sabiendo que no podría haber sobrevivido con su frágil complexión, deduces que se trata de pociones que aumentan la capacidad defensiva del cuerpo. No dispuesto a dejar pasar semejante oportunidad, coges el único frasco intacto y huyes del lugar, ajeno a las débiles quejas del anciano."
+        "encontrarás un carro abandonado. Contiene cajas de pociones. Te apresuras a robar una de ellas. Después de huir, ves que la poción robada parece ser útil para tu próxima batalla..."
       ],
       "winObject": [
         "Un animal hambriento se te acerca. Por precaución, decides matarlo. Escarbando en sus entrañas, encuentras un objeto que parece servir para defenderte.",
@@ -1250,15 +1224,14 @@
       "winArmor": [
         "Te encuentras con un mercader, que te pregunta qué clase eres. Tras responderle, el mercader te ofrece gratis una armadura que ya no usa:",
         "ves una armadura a un lado de la carretera y no puedes creer lo que ven tus ojos. Te preguntas cómo has podido tirar algo tan bonito y decides ponértela. Seguro que te será útil.",
-        "encuentras un antiguo fuerte en ruinas. Todavía en busca de equipo, decides registrarla. Tras echar un rápido vistazo, parece que sólo la armería sigue intacta. En la armería, entre los objetos oxidados e inservibles, encuentras una armadura que parece estar en buen estado."
+        "un viejo soldado te detiene en el camino. Su armadura se le ha quedado estrecha, pero parece estar todavía en buen estado. Te la confía metiendo la barriga por última vez."
       ]
     },
     "basic": {
       "winItem": [
         "Unos aldeanos se te acercan y te entregan un objeto en reconocimiento a una reciente hazaña de armas. Les das las gracias brevemente y continúas tu camino.",
-        "Te cruzas con un grupo de niños que juegan a perseguirse. Uno de ellos choca contigo y se pone a llorar. Sus padres se te acercan y te piden perdón, cosa que tú les concedes y ellos te dan un objeto que podría serte útil.",
         "Un carro te detiene, intrigado y deseoso de continuar tu viaje, te acercas al dueño, que, al principio odioso, te dice que te quites de en medio y tomes otro camino. Esto le calma al instante. Te ofrece algo y te pide que esperes mientras mueve su carga.",
-        "ves a una multitud de personas reunidas. Queriendo ver qué ocurre, te abres paso entre el grupo y descubres un objeto ensangrentado, de lo contrario la multitud que te rodea ya lo habría tocado. Te marchas como si nada con el objeto en tu poder."
+        "un viajero demasiado cargado aligera su bolsa y te tiende un objeto que ya no necesita. Le das las gracias y continúas tu viaje."
       ],
       "winMoney": [
         "caminas sobre una pequeña colina y notas que el sonido de tus pasos suena extraño. Registras el suelo y descubres un cofre lleno de oro. Obtienes **{{amount, number}} {emote:unitValues.money}**.",
@@ -1269,15 +1242,13 @@
     "other": {
       "winItem": [
         "te enganchas los pies en algo que sobresale del suelo, después de levantarte, buscas en el suelo y sacas un objeto...",
-        "Divisas una forma en una zanja. Intrigado, te acercas a la forma, que resulta ser un objeto que podría ser útil para el resto de tu aventura...",
-        "Decides apoyarte en un árbol. Al sentarte, sientes un dolor agudo en la espalda. Te levantas rápidamente y descubres... ¡un objeto!",
+        "divisas una forma al borde del camino. Intrigado, te acercas a la forma, que resulta ser un objeto que podría ser útil para el resto de tu aventura...",
         "Caminas distraído y tropiezas con algo. Mientras luchas por levantarte tras la caída, descubres un objeto."
       ],
       "winHealth": [
         "te cruzas con aldeanos que recuerdan tus proezas como persona frágil, te entregan una bolsa con provisiones que comes antes de continuar tu viaje. Ganas **{{amount, number}} {emote:unitValues.health}**.",
         "un mercader viene a tu encuentro y te pregunta a qué clase perteneces, le respondes que eres un aventurero frágil. Recordando que los aventureros frágiles son personas con poca vida, decide darte algunas frutas que ya no eran viables para vender. Feliz, las comes y ganas **{{amount, number}} {emote:unitValues.health}** y luego reemprendes tu camino.",
-        "te aborda una anciana, esta te ofrece una manzana bien roja precisándote que es importante comer bien para volverse fuerte, la comes con agradecimiento antes de continuar tu camino. Ganas **{{amount, number}} {emote:unitValues.health}**.",
-        "te empuja un arado. Te interpela su propietario que te presenta sus disculpas diciendo que no te había visto debido a tu apariencia enjuúta y te ofrece algunas provisiones, te restauras un poco y luego reemprendes tu camino. Ganas **{{amount, number}} {emote:unitValues.health}**."
+        "te aborda una anciana, esta te ofrece una manzana bien roja precisándote que es importante comer bien para volverse fuerte, la comes con agradecimiento antes de continuar tu camino. Ganas **{{amount, number}} {emote:unitValues.health}**."
       ]
     }
   },
@@ -1374,7 +1345,6 @@
       "Una paloma mensajera vuela directamente hacia ti. En su pata derecha, encontrarás una carta escrita en letras doradas que describe una misión muy interesante:",
       "un desconocido te llama y te desafía:",
       "Un transeúnte que pasa por delante de ti deja caer una hoja de misión. La misión indicada es muy interesante, así que decides llevarla a cabo:",
-      "Pasas junto a una cabaña de aspecto abandonado y rebuscas entre la pila de papeles que hay frente a la puerta. Allí descubres una propuesta de misión. Te armas de valor y vas a por ella:",
       "El viento te pasa un pergamino por la cara. Aislado de tu viaje, decides leerlo. Tras pensarlo detenidamente, decides llevar a cabo la misión escrita en la hoja:",
       "un viejo aventurero cuenta sus historias a quien quiera escucharle. Te detienes a escucharle un rato. Unos instantes después, se fija en ti y te pregunta si puedes completar una misión para él. Aceptas:"
     ]
@@ -1751,8 +1721,7 @@
       "Al rodear una roca, te encuentras cara a cara con un vendedor ambulante llamado {{name}}, que parece vender cosas muy interesantes.",
       "Mientras paseas tranquilamente, aparece ante ti un carrito con el letrero \"{{name}} - supervendedor ambulante de artículos\". Inmediatamente comienza una transacción.",
       "En cierto momento de tu viaje, un mercader te llama. Dice llamarse {{name}} y tener algunos objetos que pueden ayudarte en tu aventura.",
-      "Tras largas horas de marcha, se te acerca un hombre. Descubres que se llama {{name}} – mercader de primera clase. Rápidamente te muestra uno de sus muchos artículos.",
-      "Durante un breve descanso apoyado contra un árbol, un hombre se le acerca y se presenta como viajante de comercio. El hombre, cuyo nombre es {{name}}, parece tener una oferta tentadora."
+      "Tras largas horas de marcha, se te acerca un hombre. Descubres que se llama {{name}} – mercader de primera clase. Rápidamente te muestra uno de sus muchos artículos."
     ],
     "intro_f": [
       "Mientras avanzas por la carretera, te encuentras cara a cara con {{name}}, que rápidamente te hace una tentadora oferta.",
@@ -1817,13 +1786,11 @@
       "Caminando tranquilamente hacia lo desconocido, surge una figura familiar: Aldéric el anticuario, el mercader errante, le ofrece una propuesta intrigante.",
       "Durante su tranquilo viaje, ocurre algo insólito. Aldéric el anticuario, el artista itinerante de las antigüedades, le invita a una transacción memorable.",
       "Durante su viaje, se produce una sorprendente interrupción. Es Aldéric, el anticuario, el mercader ambulante, que te regala un tesoro inesperado.",
-      "Durante un breve descanso bajo un árbol, aparece una figura misteriosa. Es Aldéric el anticuario, el vagabundo de lo insólito, dispuesto a sumergirle en una tentadora oferta.",
       "Mientras avanza tranquilamente por la carretera, el sonido de unas ruedas de carro llama su atención. Aldéric el anticuario, un hombre de mediana edad pintorescamente vestido, recorre los caminos como mercader ambulante. Con una sonrisa amable, te invita a explorar su colección de objetos fascinantes.",
       "Caminando por un polvoriento sendero de piedra, aparece un carro con la inscripción \"Aldéric l'antiquaire - marchand d'objets super\". Una transacción está a punto de comenzar.",
       "Caminando tranquilamente, aparece en el horizonte un carromato de madera que despierta su curiosidad. A bordo va Aldéric, el anticuario, un hombre distinguido marcado por el paso del tiempo. Su carro está repleto de antigüedades cuidadosamente ordenadas, y se ofrece a mostrarte sus tesoros, todos ellos cargados de historia.",
       "Tras una breve pausa, un individuo sorprendentemente bien vestido se acerca a ti. Se presenta como Aldéric el anticuario, un reputado comerciante ambulante. Su atuendo, una mezcla de telas antiguas y accesorios misteriosos, refleja su amor por los objetos de antaño. Con un acento teñido de emoción, te cuenta la historia de sus hallazgos únicos.",
       "Durante su tranquilo paseo, un carro que parece un tesoro ambulante se detiene ante usted. Su conductor, Aldéric el anticuario, es un hombre afable vestido con ropa de época. Le invita a explorar su colección de curiosidades, cada una acompañada de una historia que le llenará de asombro.",
-      "Durante una pausa a la sombra de un gran árbol, un hombre distinguido se le acerca con una sonrisa amable. Es Aldéric el anticuario, un marchante de renombre. Su atuendo evoca una época pasada y te muestra con atención su colección de objetos antiguos expuestos en su carro.",
       "Tras una larga caminata, un hombre de mediana edad, vestido con ropas de antaño, le recibe cortésmente. Se presenta como Aldéric l'antiquaire, un apasionado de las antigüedades, y le invita a descubrir su colección de objetos fascinantes, contándole alegremente la historia de cada uno de ellos."
     ],
     "reductionTip": "Inclina un poco la cabeza y te dice a modo de inciso: \"Si tienes intención de aventurarte hasta la Route des Merveilles y consigues encontrarme allí, ten por seguro que te haré una oferta de lo más ventajosa\".",
@@ -1853,10 +1820,7 @@
       "En esta tierra dominada por el imponente monte Celestrum, tu camino se cruza con el de un enano fornido de mirada traviesa. Talvar el Amigo de las Bestias, como le conocen los lugareños, lleva el peso de los años sobre sus hombros y el infinito amor por las criaturas salvajes en su corazón.",
       "Mientras caminas por un sendero a través de las tierras que se extienden a los pies del legendario monte Celestrum, observas una extraña figura. Sentado sobre una piedra cubierta de musgo, un viejo enano de barba interminable te saluda con la cabeza. Talvar, guardián de las tradiciones y protector de los animales, te observa con curiosidad.",
       "En estas extensiones salvajes dominadas por el eterno Monte Celestrum, una figura familiar de estas tierras te llama. Talvar el Sabio, un venerable enano cuya reputación como protector de las criaturas se extiende por toda la región, alza una mirada benévola hacia ti bajo la sombra de la montaña sagrada.",
-      "El viento sopla suavemente por las mesetas que rodean el monte Celestrum cuando, de repente, una voz rocosa te llama. Talvar el Protector emerge de un bosquecillo, con su gastada bolsa de cuero repleta de semillas y remedios para criaturas heridas. Su rostro arrugado se ilumina cuando te acercas.",
       "Mientras contemplas la imponente silueta del monte Celestrum elevándose hacia los cielos, te sacude de tu ensoñación el sonido de unos pasos. Talvar el Viejo, cuya reputación como cuidador de animales se extiende más allá de las fronteras de estas tierras, emerge de un pliegue en el suelo, una cálida sonrisa ilumina sus curtidas facciones.",
-      "En la ondulada llanura que se extiende al borde del monte Celestrum, distingues una figura encorvada que camina hacia ti, cojeando ligeramente. Talvar el Benévolo, famoso en toda la región por su devoción a los animales, te saluda con un amistoso gesto de su nudosa mano.",
-      "El aire puro de la montaña llena tus pulmones mientras caminas a la sombra del monte Celestrum. De repente, un melodioso silbido atrae tu atención: Talvar el Sabio emerge de un pequeño valle, acompañado de un enjambre de mariposas multicolores que danzan alrededor de su barba plateada.",
       "En esta tierra bendita a los pies del monte Celestrum, tus pasos te conducirán a un encuentro inesperado. Talvar el Amigo de las Criaturas, de quien las leyendas dicen que puede hablar con los animales salvajes, se alza ante ti como un benévolo guardián de estas tierras místicas.",
       "En este apacible valle dominado por la majestuosidad del monte Celestrum, te cruzarás con un ser extraordinario. Talvar el Venerable, el respetado patriarca de todos los criadores y adiestradores de la región, le saluda con la tranquila dignidad de quien ha dedicado su vida a comprender los misterios del mundo animal."
     ],
@@ -2127,14 +2091,14 @@
   ],
   "petFood": {
     "intro": {
-      "badSmell_male": "Tu fiel compañero se detiene de repente, con las fosas nasales abiertas. Sus orejas se agudizan al percibir el hedor que emana de un oscuro bosquecillo. Algo asqueroso se está pudriendo allí, abandonado durante días quizás, y tu mascota parece fascinada por este hedor que haría retroceder a muchas criaturas.",
-      "badSmell_female": "Tu fiel amigo se detiene de repente, con las fosas nasales abiertas. Sus orejas se agudizan al percibir un olor nauseabundo que emana de un oscuro bosquecillo. Algo asqueroso se está pudriendo allí, abandonado durante días quizás, y la bestia parece fascinada por este hedor que haría retroceder a muchas criaturas.",
+      "badSmell_male": "Tu fiel compañero se detiene de repente, con las fosas nasales abiertas. Sus orejas se agudizan al percibir el hedor que emana del borde del camino. Algo asqueroso se está pudriendo allí, abandonado durante días quizás, y tu mascota parece fascinada por este hedor que haría retroceder a muchas criaturas.",
+      "badSmell_female": "Tu fiel amiga se detiene de repente, con las fosas nasales abiertas. Sus orejas se agudizan al percibir un olor nauseabundo que emana del borde del camino. Algo asqueroso se está pudriendo allí, abandonado durante días quizás, y la bestia parece fascinada por este hedor que haría retroceder a muchas criaturas.",
       "goodSmell_male": "Su compañero de viaje se agita de repente, mueve la cola con entusiasmo y sus ojos brillan de excitación. Un aroma dulce y tentador flota en el aire. Como una mariposa, es atraído por la luz hacia esta fragancia prometedora, que despierta su apetito.",
       "goodSmell_female": "Su amigo de cuatro patas se inquieta de repente, mueve la cola con entusiasmo y sus ojos brillan de emoción. Un aroma dulce y tentador flota en el aire. Salta de alegría, atraída como una mariposa por la luz hacia esta fragancia prometedora que despierta su apetito.",
-      "vegetarian_male": "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por un arbusto que bordea el sendero. Entre las hierbas silvestres y los helechos plateados, parece haber discernido algo comestible entre la vegetación.",
-      "vegetarian_female": "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por un arbusto que bordea el sendero. Entre las hierbas silvestres y los helechos plateados, parece haber discernido algo comestible entre la vegetación.",
-      "meat_male": "Tu compañero se detiene en seco, con los músculos tensos, mirando fijamente y como un depredador una masa de agua que brilla bajo el sol poniente. Sus labios se curvan ligeramente, mostrando afilados colmillos, mientras olfatea el aire con absoluta concentración. Ha visto claramente a su presa...",
-      "meat_female": "Tu fiel bestia se detiene en seco, con los músculos tensos, mirando con ojos intensos y depredadores un charco de agua que brilla bajo el sol poniente. Sus labios se curvan ligeramente, revelando afilados colmillos, mientras olfatea el aire con absoluta concentración. Ha visto claramente a su presa...",
+      "vegetarian_male": "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por unas plantas al borde del sendero. Parece haber discernido algo comestible entre ellas.",
+      "vegetarian_female": "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por unas plantas al borde del sendero. Parece haber discernido algo comestible entre ellas.",
+      "meat_male": "Tu compañero se detiene en seco, con los músculos tensos, mirando fijamente y como un depredador un punto a lo lejos. Sus labios se curvan ligeramente, mostrando afilados colmillos, mientras olfatea el aire con absoluta concentración. Ha visto claramente a su presa...",
+      "meat_female": "Tu fiel bestia se detiene en seco, con los músculos tensos, mirando con ojos intensos y depredadores un punto a lo lejos. Sus labios se curvan ligeramente, revelando afilados colmillos, mientras olfatea el aire con absoluta concentración. Ha visto claramente a su presa...",
       "soup_male": "Un olor familiar y reconfortante cosquillea tus fosas nasales: el untuoso aroma de la sopa hirviendo a fuego lento en una olla de cobre. Tu fiel compañero agudiza el oído y corre hacia un campamento abandonado junto al camino, donde un caldero de hierro negro aún cuelga sobre brasas moribundas. ¿Será ésta la sopa definitiva?",
       "soup_female": "Un olor familiar y reconfortante cosquillea tus fosas nasales: el untuoso aroma de la sopa hirviendo a fuego lento en una olla de cobre. Tu fiel amiga agudiza el oído de inmediato y corre hacia un campamento abandonado junto al camino, donde un caldero de hierro negro aún cuelga sobre brasas moribundas. ¿Será ésta la sopa definitiva?"
     },
@@ -2144,21 +2108,21 @@
       "continue": "Continúa tu camino"
     },
     "outcomes": {
-      "found_by_player_male": "Te acercas con cautela y, tras apartar las ramas y buscar meticulosamente en los recovecos durante **{{time}}** {emote:effects.occupied}, finalmente pones tus manos sobre **{{foodName}}**. Se lo ofreces a tu compañero, que lo acepta agradecido, devorando su presente con gruñidos de satisfacción.",
-      "found_by_player_female": "Te acercas con cautela y, tras apartar las ramas y buscar meticulosamente en los rincones y grietas **{{time}}** {emote:effects.occupied}, por fin pones tus manos sobre **{{foodName}}**. Se lo ofreces a tu fiel amiga, que lo acepta agradecida y devora su regalo con gruñidos de satisfacción.",
+      "found_by_player_male": "Te acercas con cautela y, tras buscar meticulosamente en los recovecos durante **{{time}}** {emote:effects.occupied}, finalmente pones tus manos sobre **{{foodName}}**. Se lo ofreces a tu compañero, que lo acepta agradecido, devorando su presente con gruñidos de satisfacción.",
+      "found_by_player_female": "Te acercas con cautela y, tras buscar meticulosamente en los rincones y grietas **{{time}}** {emote:effects.occupied}, por fin pones tus manos sobre **{{foodName}}**. Se lo ofreces a tu fiel amiga, que lo acepta agradecida y devora su regalo con gruñidos de satisfacción.",
       "found_by_player_soup_male": "Te acercas con cautela al caldero abandonado. Después de **{{time}}** {emote:effects.occupied} pasados verificando que no aceche ningún peligro, descubres con satisfacción **{{foodName}}** que aún se cuece a fuego lento. Viertes una generosa porción en un cuenco que presentas a tu compañero, el cual lame con avidez este reconfortante manjar moviendo la cola de contento.",
       "found_by_player_soup_female": "Te acercas cautelosamente al caldero abandonado. Después de **{{time}}** {emote:effects.occupied} comprobar que no acecha ningún peligro, descubres con satisfacción **{{foodName}}** que sigue cociendo a fuego lento. Viertes una generosa porción en un cuenco y se la presentas a tu fiel amiga, que engulle con avidez el reconfortante alimento, moviendo la cola con satisfacción.",
-      "found_by_pet_male": "Tu mascota salta ágilmente y desaparece en la espesura por un momento. Pronto vuelve hacia ti con un trote orgulloso y triunfante, sosteniendo **{{foodName}}** delicadamente entre sus colmillos. Sus ojos brillan de orgullo mientras se sienta a saborear su hallazgo con entusiastas ruidos de masticación.",
-      "found_by_pet_female": "Tu criatura salta ágilmente y desaparece en la espesura por un momento. Pronto vuelve hacia ti con un trote orgulloso y triunfante, sosteniendo **{{foodName}}** delicadamente entre sus colmillos. Sus ojos brillan de orgullo mientras se sienta a saborear su hallazgo con entusiastas ruidos de masticación.",
+      "found_by_pet_male": "Tu mascota salta ágilmente y desaparece por un momento. Pronto vuelve hacia ti con un trote orgulloso y triunfante, sosteniendo **{{foodName}}** delicadamente entre sus colmillos. Sus ojos brillan de orgullo mientras se sienta a saborear su hallazgo con entusiastas ruidos de masticación.",
+      "found_by_pet_female": "Tu criatura salta ágilmente y desaparece por un momento. Pronto vuelve hacia ti con un trote orgulloso y triunfante, sosteniendo **{{foodName}}** delicadamente entre sus colmillos. Sus ojos brillan de orgullo mientras se sienta a saborear su hallazgo con entusiastas ruidos de masticación.",
       "found_by_pet_soup_male": "Tu mascota trota rápidamente hacia el campamento abandonado y mete el hocico en el caldero humeante. Regresa a tu lado unos instantes después, con los labios aún brillantes, tras haber saboreado **{{foodName}}** con evidente placer. Sus ojos brillantes y su cola meneante dan fe de su codiciosa satisfacción.",
       "found_by_pet_soup_female": "Tu criatura trota rápidamente hacia el campamento abandonado y sumerge el hocico en el caldero humeante. Regresa a ti unos instantes después, con los labios aún relucientes, tras haber saboreado claramente **{{foodName}}** con evidente placer. Sus ojos brillantes y su cola meneante dan fe de su codiciosa satisfacción.",
-      "found_anyway_male": "Justo cuando ibas a continuar tu camino sin preocuparte por esta distracción, tu fiel compañero salta de repente a los arbustos de alrededor. Sale victorioso con **{{foodName}}** que engulle inmediatamente con un apetito voraz, moviendo la cola con satisfacción.",
-      "found_anyway_female": "Justo cuando estabas a punto de ponerte en camino sin preocuparte por esta distracción, tu fiel amiga salta de repente a los arbustos de alrededor. Sale victoriosa con **{{foodName}}** que engulle inmediatamente con un apetito voraz, moviendo la cola con satisfacción.",
+      "found_anyway_male": "Justo cuando ibas a continuar tu camino sin preocuparte por esta distracción, tu fiel compañero se aleja de repente de un salto. Vuelve victorioso con **{{foodName}}** que engulle inmediatamente con un apetito voraz, moviendo la cola con satisfacción.",
+      "found_anyway_female": "Justo cuando estabas a punto de ponerte en camino sin preocuparte por esta distracción, tu fiel amiga se aleja de repente de un salto. Vuelve victoriosa con **{{foodName}}** que engulle inmediatamente con un apetito voraz, moviendo la cola con satisfacción.",
       "found_anyway_soup_male": "Justo cuando estás a punto de emprender de nuevo el camino sin preocuparte por el campamento, tu fiel compañero se precipita hacia el caldero abandonado. Antes de que puedas detenerlo, está engullendo ávidamente **{{foodName}}** con gemidos de placer, claramente encantado con esta inesperada ganancia.",
       "found_anyway_soup_female": "Justo cuando estás a punto de emprender tu viaje sin preocuparte por el campamento, tu fiel amiga se abalanza sobre el caldero abandonado. Antes de que puedas detenerla, engulle ávidamente **{{foodName}}** con gemidos de placer, claramente encantada por esta inesperada ganancia.",
-      "player_failed": "Pasas **{{time}}** {emote:effects.occupied} agotadores momentos registrando meticulosamente los alrededores, apartando zarzas y espinos, revolviendo piedras y tocones podridos, pero a pesar de todos tus esfuerzos denodados, no encuentras nada que valga la pena. Este tiempo invertido resulta tan inútil como la búsqueda de un tesoro en un cofre vacío.",
-      "pet_failed_male": "Tu compañero se adentra con determinación en la espesura, para regresar unos instantes después con paso pesado, las orejas gachas y la cola colgando. Su mirada decepcionada y sus quejumbrosos chillidos delatan su fracaso: el rastro ha resultado infructuoso y sus esfuerzos no han producido más que amargura.",
-      "pet_failed_female": "Tu amiga se adentra decidida en la espesura y regresa unos instantes después con paso pesado, las orejas gachas y la cola colgando. Su mirada decepcionada y sus quejumbrosos chillidos delatan su fracaso: el rastro ha resultado infructuoso y sus esfuerzos no han producido más que amargura.",
+      "player_failed": "Pasas **{{time}}** {emote:effects.occupied} agotadores momentos registrando meticulosamente los alrededores y mirando debajo de cada piedra, pero a pesar de todos tus esfuerzos denodados, no encuentras nada que valga la pena. Este tiempo invertido resulta tan inútil como la búsqueda de un tesoro en un cofre vacío.",
+      "pet_failed_male": "Tu compañero se lanza con determinación, para regresar unos instantes después con paso pesado, las orejas gachas y la cola colgando. Su mirada decepcionada y sus quejumbrosos chillidos delatan su fracaso: el rastro ha resultado infructuoso y sus esfuerzos no han producido más que amargura.",
+      "pet_failed_female": "Tu amiga se lanza decidida y regresa unos instantes después con paso pesado, las orejas gachas y la cola colgando. Su mirada decepcionada y sus quejumbrosos chillidos delatan su fracaso: el rastro ha resultado infructuoso y sus esfuerzos no han producido más que amargura.",
       "pet_failed_soup_male": "Tu compañero trota hacia el campamento abandonado y olfatea largamente el caldero, pero, por desgracia, resulta estar vacío o su contenido ya enfriado y no comestible. Vuelve hacia ti con paso decepcionado, las orejas gachas y la cola colgando, claramente frustrado por esta decepción culinaria.",
       "pet_failed_soup_female": "Tu amiga trota hacia el campamento abandonado y olfatea largamente el caldero, pero, por desgracia, resulta que está vacío o que su contenido ya se ha enfriado y no es comestible. Vuelve hacia ti con paso decepcionado, las orejas gachas y la cola colgando, claramente frustrada por esta decepción culinaria.",
       "nothing_male": "Decides sabiamente no demorarte más en estos parajes, juzgando que el tiempo apremia y que tu búsqueda no puede sufrir tales rodeos. Con gesto resuelto, pides a tu compañero que te siga y juntos os encamináis hacia el horizonte que os llama.",
@@ -2173,7 +2137,6 @@
         "los restos malolientes de una rata que llevaba muerta varios días",
         "un cadáver de murciélago infestado de gusanos rastreros",
         "un trozo de carne de faisán abandonado por los bandidos",
-        "un pez muerto con escamas verdosas flotando en un estanque estancado",
         "despojos de jabalí repletos de moscas voraces",
         "el vientre de una oveja hinchado por los gases de putrefacción",
         "un cráneo de lobo aún cubierto de jirones de carne negra"
@@ -2182,36 +2145,25 @@
         "un pastel caliente de miel y almendras",
         "un trozo de tarta de manzana asada y canela",
         "un trozo de carne seca condimentada con hierbas de Provenza",
-        "una pera dulce y jugosa de un huerto abandonado",
         "una galleta crujiente en forma de hueso moldeada por un panadero generoso",
         "un trozo de tarta de avellanas y azúcar moreno",
         "un trozo de pan de especias aromatizado con jengibre y clavo",
         "una loncha de tocino ahumado en roble",
         "un bollo de brioche con pasas y mantequilla salada",
         "un trozo de queso cheddar maduro envuelto en un paño de lino",
-        "una crêpe rellena de mermelada de albaricoque y espolvoreada con azúcar",
-        "un éclair de chocolate abandonado en un muro bajo de piedra"
+        "una crêpe rellena de mermelada de albaricoque y espolvoreada con azúcar"
       ],
       "vegetarian": [
-        "un puñado de bayas silvestres rebosantes de jugo dulce",
         "una raíz de nabo comestible aún llena de tierra fértil",
-        "una seta de bosque de color cobrizo que crece bajo un viejo roble",
         "una dulce y tierna flor de diente de león",
-        "una manzana bermellón que cae de un manzano solitario",
-        "avellanas recién cortadas de sus cáscaras espinosas",
-        "una mazorca de maíz dorada que queda en un campo después de la cosecha",
         "un racimo de uvas silvestres de color púrpura intenso",
-        "crujientes hojas de lechuga arrancadas de un huerto",
         "zanahoria silvestre de sabor ligeramente amargo",
         "un ramo de ortigas tiernas y nutritivas",
-        "brotes de helecho comestibles en primavera",
         "una calabaza destripada al lado de un sendero"
       ],
       "meat": [
-        "un pez plateado que aún se retuerce en las aguas claras de un arroyo",
         "un conejo joven perdido lejos de su madriguera",
         "un hueso del tuétano todavía lleno de carne tierna y grasa",
-        "una loncha de jamón ahumado colgada en una olla abierta",
         "una salchicha de cerdo picante extraviada por un vendedor ambulante",
         "un trozo de tocino salado envuelto en un paño grasiento",
         "los restos de un pato asado abandonado por viajeros con prisa",
@@ -2245,26 +2197,16 @@
     "intro_male": [
       "Un enano fornido emerge de una roca, con su barba pelirroja desgreñada y una mirada llena de odio visceral. Al ver **{{pet}}**, escupe al suelo con asco y blande un palo nudoso. Su compañero retrocede, con las orejas pegadas al cráneo. El desconocido se presenta como Moltiar y jura que no tiene nada que ver con su hermano adorador de bichos.",
       "Una voz ronca y furiosa te llama de repente. Un enano con una vieja cicatriz en la cara avanza a grandes zancadas, con los ojos inyectados en sangre fijos en **{{pet}}** con furia. Hace girar un garrote tachonado en un gesto amenazador. Tu compañero se estremece.",
-      "Emergiendo de detrás de una formación rocosa, un enano de aspecto enloquecido se planta delante de ti, bloqueándote el paso. Su mano derecha lleva las cicatrices de un antiguo mordisco. Mira fijamente **{{pet}}** con odio ardiente y desenvaina una daga astillada. Moltiar refunfuña que, a diferencia de su hermano Talvar, reconoce un incordio cuando lo ve.",
-      "Un gruñido gutural te sobresalta. Un fornido enano emerge de una grieta, su barba trenzada traquetea con gotas de hueso. En cuanto ve **{{pet}}**, su cara se tuerce de disgusto. Te señala con un dedo acusador, mientras con la otra mano sujeta con firmeza un hacha oxidada.",
       "Tu camino se ve bloqueado de repente por una figura fornida y hostil. El enano muestra una expresión de pura repulsión al descubrir **{{pet}}** a tu lado. Una vieja herida cruza su antebrazo, testimonio de un pasado doloroso. Agarra un martillo de guerra. Moltiar gruñe que no dejará que esas repugnantes criaturas vaguen por sus tierras, piense lo que piense su ingenuo hermano.",
-      "El estruendo de una piedra rodante te alerta de una presencia. Un enorme enano emerge de las sombras de un saliente rocoso, escrutando inmediatamente **{{pet}}** con palpable animosidad. Las cicatrices de sus antebrazos atestiguan dolorosos encuentros pasados. Empuña un garrote con gesto amenazador.",
-      "El olor a tierra y sudor rancio llega hasta ti antes incluso de que veas al asaltante. Un enano emerge de una grieta, con la piel curtida por el sol y las manos callosas aferradas a un pico. Su mirada se posa en **{{pet}}** y una fría rabia distorsiona sus rasgos. Le espeta que el idiota de su hermano debería ver lo que esos bichos le han hecho.",
       "El crujido de las botas sobre la grava anuncia la llegada de un intruso. Aparece un enano con la cabeza parcialmente calva, la barba gris atada en un severo catogán. Sus ojos se abren de par en par con horror al ver **{{pet}}**. Retrocede antes de blandir un cuchillo de minero con odiosa determinación.",
-      "Un silbido burlón resuena en el aire. Encaramado en una roca, un enano observa tu avance con desprecio. Cuando se da cuenta de que **{{pet}}** trota a tu lado, su expresión cambia a una mueca de profundo disgusto. Salta al suelo y se planta delante de ti, murmurando que su hermano ha corrompido a demasiados viajeros con sus locas ideas.",
-      "El suelo tiembla ligeramente bajo tus pies, anunciando la aproximación de una presencia masiva. Un imponente enano, más ancho que alto, emerge de un saliente rocoso. Su mirada recorre el camino y se posa en **{{pet}}** con un odio incandescente. Los músculos de sus brazos se crispan mientras levanta un pesado mazo de herrero."
+      "Un silbido burlón resuena en el aire. Encaramado en una roca, un enano observa tu avance con desprecio. Cuando se da cuenta de que **{{pet}}** trota a tu lado, su expresión cambia a una mueca de profundo disgusto. Salta al suelo y se planta delante de ti, murmurando que su hermano ha corrompido a demasiados viajeros con sus locas ideas."
     ],
     "intro_female": [
       "Un enano fornido emerge de una roca, con la barba pelirroja desgreñada y los ojos llenos de un odio visceral. Al ver **{{pet}}**, escupe al suelo con asco y blande un palo nudoso. Su amiga retrocede, con las orejas pegadas al cráneo. El desconocido se presenta como Moltiar y jura que no tiene nada que ver con su hermano adorador de bichos.",
       "Una voz ronca y furiosa te llama de repente. Un enano con una vieja cicatriz en la cara avanza a grandes zancadas, con los ojos inyectados en sangre fijos en **{{pet}}** con furia. Hace girar un garrote tachonado en un gesto amenazador. Tu amiga se estremece.",
-      "Emergiendo de detrás de una formación rocosa, un enano de aspecto enloquecido se planta delante de ti, bloqueándote el paso. Su mano derecha lleva las cicatrices de un antiguo mordisco. Mira fijamente **{{pet}}** con odio ardiente y desenvaina una daga astillada. Moltiar refunfuña que, a diferencia de su hermano Talvar, reconoce un incordio cuando lo ve.",
-      "Un gruñido gutural te sobresalta. Un fornido enano emerge de una grieta, su barba trenzada traquetea con gotas de hueso. En cuanto ve **{{pet}}**, su cara se tuerce de disgusto. Te señala con un dedo acusador, mientras con la otra mano sujeta con firmeza un hacha oxidada.",
       "Tu camino se ve bloqueado de repente por una figura fornida y hostil. El enano muestra una expresión de pura repulsión al descubrir **{{pet}}** a tu lado. Una vieja herida cruza su antebrazo, testimonio de un pasado doloroso. Agarra un martillo de guerra. Moltiar gruñe que no dejará que esas repugnantes criaturas vaguen por sus tierras, piense lo que piense su ingenuo hermano.",
-      "El estruendo de una piedra rodante te alerta de una presencia. Un enorme enano emerge de las sombras de un saliente rocoso, escrutando inmediatamente **{{pet}}** con palpable animosidad. Las cicatrices de sus antebrazos atestiguan dolorosos encuentros pasados. Empuña un garrote con gesto amenazador.",
-      "El olor a tierra y sudor rancio llega hasta ti antes incluso de que veas al asaltante. Un enano emerge de una grieta, con la piel curtida por el sol y las manos callosas aferradas a un pico. Su mirada se posa en **{{pet}}** y una fría rabia distorsiona sus rasgos. Le espeta que el idiota de su hermano debería ver lo que esos bichos le han hecho.",
       "El crujido de las botas sobre la grava anuncia la llegada de un intruso. Aparece un enano con la cabeza parcialmente calva, la barba gris atada en un severo catogán. Sus ojos se abren de par en par con horror al ver **{{pet}}**. Retrocede antes de blandir un cuchillo de minero con odiosa determinación.",
-      "Un silbido burlón resuena en el aire. Encaramado en una roca, un enano observa tu avance con desprecio. Cuando se da cuenta de que **{{pet}}** trota a tu lado, su expresión cambia a una mueca de profundo disgusto. Salta al suelo y se planta delante de ti, murmurando que su hermano ha corrompido a demasiados viajeros con sus locas ideas.",
-      "El suelo tiembla ligeramente bajo tus pies, anunciando la aproximación de una presencia masiva. Un imponente enano, más ancho que alto, emerge de un saliente rocoso. Su mirada recorre el camino y se posa en **{{pet}}** con un odio incandescente. Los músculos de sus brazos se crispan mientras levanta un pesado mazo de herrero."
+      "Un silbido burlón resuena en el aire. Encaramado en una roca, un enano observa tu avance con desprecio. Cuando se da cuenta de que **{{pet}}** trota a tu lado, su expresión cambia a una mueca de profundo disgusto. Salta al suelo y se planta delante de ti, murmurando que su hermano ha corrompido a demasiados viajeros con sus locas ideas."
     ],
     "choices": {
       "intimidate_male": "Ordena a tu compañero que intimide al enano",
@@ -2436,11 +2378,11 @@
       },
       "hide": {
         "success_male": [
-          "Rápidamente descubres un hueco en las rocas y te escondes **{{pet}}** allí antes de que el enano se dé cuenta. El enano, que ya no ve a la bestia, pierde interés y se aleja refunfuñando. Tu compañero aprecia tu discreción.",
+          "Empujas a **{{pet}}** detrás de ti antes de que el enano se acerque y pones la cara más inocente posible. El enano, que ya no ve a la bestia, pierde interés y se aleja refunfuñando. Tu compañero aprecia tu discreción.",
           "Encuentras un lugar ideal para esconderte **{{pet}}** bajo tu capa. El enano, al no ver ya al objeto de su odio, se calma por fin y continúa su camino. Tu compañero parece tranquilizado por tu protección."
         ],
         "success_female": [
-          "Rápidamente descubres un hueco en las rocas y te escondes **{{pet}}** allí antes de que el enano se dé cuenta. El enano, que ya no ve a la bestia, pierde interés y se aleja refunfuñando. Tu amigo aprecia tu discreción.",
+          "Empujas a **{{pet}}** detrás de ti antes de que el enano se acerque y pones la cara más inocente posible. El enano, que ya no ve a la bestia, pierde interés y se aleja refunfuñando. Tu amiga aprecia tu discreción.",
           "Encuentras un lugar ideal para esconderte **{{pet}}** bajo tu capa. El enano, al no ver ya al objeto de su odio, se calma por fin y continúa su camino. Tu amigo parece tranquilizado por tu protección."
         ],
         "fail_male": [
@@ -2564,12 +2506,12 @@
   },
   "findMaterial": {
     "typesStories": {
-      "wood": "te topas con una arboleda de troncos robustos y ramas flexibles, perfectos para recoger leña. Coges el hacha y empiezas a cortar.",
-      "metal": "Descubres un filón de mineral brillante incrustado en una pared rocosa, ideal para extraer metal. Saca tu pico y empieza a extraer el mineral de la pared rocosa.",
+      "wood": "te topas con un montón de madera abandonado al borde del camino y todavía en buen estado. Coges el hacha y sacas los mejores trozos.",
+      "metal": "descubres unas viejas herramientas rotas, abandonadas al borde del camino. Separas la chatarra y te quedas con el metal que todavía sirve.",
       "alloy": "ves un montón de restos metálicos y fragmentos de diversas aleaciones, ideales para recuperar materiales compuestos. Recoges los restos metálicos y empiezas a clasificar los fragmentos de diversas aleaciones.",
       "rope": "Encuentras plantas fibrosas con tallos largos y resistentes, perfectas para trenzar cuerdas y tejidos. Coges tu cuchillo y empiezas a cortar las plantas fibrosas.",
       "magic": "Percibes un lugar cargado de energía, donde la magia parece impregnar el aire y los objetos circundantes, ideal para recoger componentes mágicos. Buscas componentes mágicos en los alrededores.",
-      "poison": "localizas plantas venenosas con hojas brillantes y flores de colores, así como un abrevadero, perfecto para recolectar sustancias tóxicas. Recoge con cuidado los elementos venenosos.",
+      "poison": "localizas plantas venenosas con hojas brillantes y flores de colores, perfectas para recolectar sustancias tóxicas. Las recoges con cuidado.",
       "explosive": "descubrirás cristales inestables y plantas con propiedades explosivas, ideales para recoger materiales peligrosos. Manipula los elementos inestables con cuidado para evitar cualquier explosión accidental.",
       "leather": "Te encuentras con cadáveres de animales recién sacrificados, que ofrecen una valiosa fuente de cuero y pieles. Recoges pieles y cueros de cadáveres de animales.",
       "nature": "Encontrarás una zona rica en elementos naturales, con plantas, minerales y diversos recursos orgánicos, ideal para recolectar materiales de la naturaleza. Recoge diversos elementos naturales de los alrededores.",
@@ -2618,7 +2560,7 @@
     "expeditionBonus": {
       "points": "Velanna surge de las sombras y pone una mano sobre tu hombro. Percibe la presencia de **{{pet}}** a leguas de aquí y sonríe, un espectáculo raro. Tu familiar explora valientemente y el $t(models:talisman.anchor) refuerza vuestro vínculo. Tu perseverancia da frutos. ¡Ganas **{{bonusPoints}} {emote:unitValues.score}**!",
       "pointsAndMoney": "Velanna aparece a tu lado, olfateando el aire. El vínculo del $t(models:talisman.anchor) es fuerte y **{{pet}}** viaja bien. Saca una pequeña bolsa de su cinturón: los espíritus recompensan a quienes confían en sus compañeros. Te lanza el dinero y promete contar tus éxitos. ¡Ganas **{{bonusPoints}} {emote:unitValues.score}** y **{{bonusMoney}} {emote:unitValues.money}**!",
-      "pointsAndItem": "Velanna emerge de los matorrales y te observa con ojo aprobador. Siente el vínculo entre tú y **{{pet}}** a través del $t(models:talisman.anchor). Busca en su bolsa y saca un objeto que te tiende: un recuerdo de sus propias expediciones pasadas, para agradecerte tu confianza. ¡Ganas **{{bonusPoints}} {emote:unitValues.score}**!",
+      "pointsAndItem": "Velanna surge sin hacer ruido y te observa con ojo aprobador. Siente el vínculo entre tú y **{{pet}}** a través del $t(models:talisman.anchor). Busca en su bolsa y saca un objeto que te tiende: un recuerdo de sus propias expediciones pasadas, para agradecerte tu confianza. ¡Ganas **{{bonusPoints}} {emote:unitValues.score}**!",
       "combatPotion": "Velanna surge de la nada, una ampolla brillante en la mano. Asiente con la cabeza, impresionada por el coraje de **{{pet}}** que recorre las tierras salvajes. Como tu compañero no puede ayudarte en combate mientras está en expedición, esta mezcla servirá. ¡Ganas **{{bonusPoints}} {emote:unitValues.score}**!"
     },
     "advice": [
@@ -2626,14 +2568,14 @@
       "Encuentras a Velanna despellejando una liebre con una eficiencia brutal. Levanta la vista hacia ti sin dejar su trabajo, dignándose a compartir contigo su experiencia en expediciones de animales. Te enseña que cuanto más larga es la misión, mayor es el botín, pero el familiar necesitará más comida para el viaje. Se limpia la hoja en el muslo y recoge su presa antes de retomar su camino.",
       "Velanna te sorprende descansando y vuelca tu cantimplora de una patada. De un salto, te levantas, listo para escuchar cualquiera de sus instrucciones. Dignándose a compartir su saber, la guerrera te explica que el riesgo de una expedición depende de la fuerza de tu familiar: una bestia poderosa y entrenada podrá desafiar los terrenos más inhóspitos, mientras que un animal débil y asustadizo podría no superar estos obstáculos.",
       "Velanna aparece en tu campamento, con una cesta tejida bajo el brazo. Saca frutas silvestres que comparte contigo. Te explica que para partir en expedición, un familiar debe estar alimentado y confiado: las bestias huraña o hambrientas se niegan rotundamente. Muerde una manzana, luego se va con sus provisiones.",
-      "Velanna emerge de las hierbas altas, con aire grave, fijando el emblema de tu gremio en tu túnica. Te recuerda su importancia, ya que te permite tener acceso a un stock de comida para llenar la panza de tu familiar durante sus expediciones. ¡Este necesitará recuperar fuerzas regularmente para llevar a cabo su misión!",
-      "Al doblar un sendero rocoso, ves a Velanna agachada en la cima de una roca, escrutando el horizonte. Su mirada aguda se posa sobre ti y se digna a bajar de su percha. Te enseña que el terreno influye en las recompensas de expedición: las montañas esconden riquezas, los bosques forjan experiencia, mientras que explorar los pantanos complacerá al rey. Se aleja con paso silencioso, dejándote meditar sobre estas palabras.",
-      "Descubres a Velanna sentada en un tocón, afilando su daga con gestos metódicos. Su mirada se posa sobre ti y te saluda con despreocupación. De todos modos se digna a explicarte que las expediciones prolongadas dan más recompensas, pero agotan las reservas de comida de tu gremio más rápidamente. Prueba el filo de su hoja en su pulgar, luego desaparece entre los árboles.",
-      "Velanna surge de detrás de un árbol, sobresaltándote. Sus ojos escrutan los tuyos con intensidad mientras te revela una verdad esencial: el afecto de un familiar determina su resistencia ante los peligros. Te explica que cuanto más fuerte es el vínculo entre amo y bestia, mayores son las posibilidades de éxito. Se sacude el polvo de su túnica de cuero y se va sin mirar atrás, dejándote asimilar esta enseñanza.",
-      "Velanna aparece al doblar un sendero, sosteniendo un $t(models:talisman.clone) brillando débilmente en su palma. Lo hace girar entre sus dedos callosos, con los ojos perdidos en el vacío. Te confía que algunos amos, después de años de práctica, logran crear un doble espectral de su compañero, permitiéndole combatir a su lado mientras explora tierras lejanas. Cierra el puño sobre el artefacto y desaparece en la sombra de los árboles.",
-      "Descubres a Velanna arrodillada cerca de un arroyo, trazando símbolos ancestrales en el barro húmedo. Levanta la vista hacia ti, sorprendida por tu intrusión, pero decide compartir un secreto raro. Te enseña que los aventureros más consumados han descubierto el arte de la clonación: su familiar puede existir en dos lugares simultáneamente, explorando el mundo mientras protege a su amo en combate. Borra sus dibujos con un gesto rápido y se aleja con paso silencioso.",
-      "Velanna emerge de los matorrales, con el rostro grave. Se acerca a ti y te advierte que los familiares sueñan con aventura en cuanto se perfila una expedición. Te explica que cancelar los preparativos o llamar a la bestia en pleno viaje rompe esta promesa sagrada. Clava su dedo en tu pecho y te advierte que cada traición deja una cicatriz en el corazón de tu compañero, y que la herida empeora con cada decepción.",
-      "Velanna surge de detrás de una roca musgosa, con un hueso roído entre los dientes que lanza negligentemente por encima de su hombro. Se acerca a ti y pone una mano sobre tu hombro. Te cuenta que un anciano de su clan tenía la costumbre de cambiar de opinión en el último momento, llamando sin cesar a su familiar en el camino. La bestia acabó odiándolo. Te advierte que cuanto más se multiplican las cancelaciones, más severa se vuelve la pérdida de afecto.",
+      "Velanna viene a tu encuentro, con aire grave, fijando el emblema de tu gremio en tu túnica. Te recuerda su importancia, ya que te permite tener acceso a un stock de comida para llenar la panza de tu familiar durante sus expediciones. ¡Este necesitará recuperar fuerzas regularmente para llevar a cabo su misión!",
+      "Velanna está agachada sobre una gran piedra, escrutando el horizonte. Su mirada aguda se posa sobre ti y se digna a bajar de su percha. Te enseña que el terreno influye en las recompensas de expedición: las montañas esconden riquezas, los bosques forjan experiencia, mientras que explorar los pantanos complacerá al rey. Se aleja con paso silencioso, dejándote meditar sobre estas palabras.",
+      "Descubres a Velanna sentada al borde del camino, afilando su daga con gestos metódicos. Su mirada se posa sobre ti y te saluda con despreocupación. De todos modos se digna a explicarte que las expediciones prolongadas dan más recompensas, pero agotan las reservas de comida de tu gremio más rápidamente. Prueba el filo de su hoja en su pulgar, luego desaparece sin hacer ruido.",
+      "Velanna surge a tu espalda, sobresaltándote. Sus ojos escrutan los tuyos con intensidad mientras te revela una verdad esencial: el afecto de un familiar determina su resistencia ante los peligros. Te explica que cuanto más fuerte es el vínculo entre amo y bestia, mayores son las posibilidades de éxito. Se sacude el polvo de su túnica de cuero y se va sin mirar atrás, dejándote asimilar esta enseñanza.",
+      "Velanna aparece al doblar un sendero, sosteniendo un $t(models:talisman.clone) brillando débilmente en su palma. Lo hace girar entre sus dedos callosos, con los ojos perdidos en el vacío. Te confía que algunos amos, después de años de práctica, logran crear un doble espectral de su compañero, permitiéndole combatir a su lado mientras explora tierras lejanas. Cierra el puño sobre el artefacto y se aleja sin decir palabra.",
+      "Descubres a Velanna arrodillada al borde del camino, trazando símbolos ancestrales con la punta de su daga. Levanta la vista hacia ti, sorprendida por tu intrusión, pero decide compartir un secreto raro. Te enseña que los aventureros más consumados han descubierto el arte de la clonación: su familiar puede existir en dos lugares simultáneamente, explorando el mundo mientras protege a su amo en combate. Borra sus dibujos con un gesto rápido y se aleja con paso silencioso.",
+      "Velanna se acerca a ti, con el rostro grave, y te advierte que los familiares sueñan con aventura en cuanto se perfila una expedición. Te explica que cancelar los preparativos o llamar a la bestia en pleno viaje rompe esta promesa sagrada. Clava su dedo en tu pecho y te advierte que cada traición deja una cicatriz en el corazón de tu compañero, y que la herida empeora con cada decepción.",
+      "Velanna surge de detrás de una roca, con un hueso roído entre los dientes que lanza negligentemente por encima de su hombro. Se acerca a ti y pone una mano sobre tu hombro. Te cuenta que un anciano de su clan tenía la costumbre de cambiar de opinión en el último momento, llamando sin cesar a su familiar en el camino. La bestia acabó odiándolo. Te advierte que cuanto más se multiplican las cancelaciones, más severa se vuelve la pérdida de afecto.",
       "Velanna te bloquea el camino, con las piernas separadas y los brazos cruzados, una expresión severa en su rostro lleno de cicatrices. Te ordena escucharla atentamente. Te explica que los ojos de un familiar brillan de emoción ante un mapa de expedición, su corazón se acelera ante la idea de la aventura prometida. Te enseña que cancelar antes de la partida o llamar en plena exploración produce el mismo efecto devastador: una promesa rota. Cuenta con sus dedos y te advierte que la pérdida de amor se duplica en la segunda traición, se triplica en la tercera. Los familiares nunca olvidan."
     ]
   },
@@ -2648,14 +2590,13 @@
   },
   "altar": {
     "intro": [
-      "En el recodo de un camino envuelto en niebla, un brillo dorado atrae tu mirada hacia un altar de piedra coronado con runas que palpitan con un resplandor ancestral. Un oráculo con el rostro oculto bajo un velo de lino oscuro permanece allí, inmóvil como una estatua. El aire crepita con antigua energía mientras te dice que el gatito de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación.",
-      "un resplandor sobrenatural se filtra entre el follaje y te guía hasta un claro olvidado donde se alza un altar de granito veteado de oro. Las velas que lo rodean arden sin parpadear, como si el propio viento no se atreviera a perturbar este lugar sagrado. El oráculo que vigila el altar hace un gesto de bienvenida y te dice que el gatito colectivo ha alcanzado **{{poolAmount, number}}** {{moneyEmote}} del **{{poolThreshold, number}}** {{moneyEmote}} necesario para despertar una bendición.",
-      "Antiguos susurros parecen emanar de la propia piedra cuando descubres un altar solitario, rodeado de hiedra y pálidos cristales. Un oráculo de ojos velados está de pie ante él, con las palmas abiertas al cielo. Sin dirigirte siquiera una mirada, te dice que hasta la fecha, **{{poolAmount, number}}** {{moneyEmote}} del **{{poolThreshold, number}}** {{moneyEmote}} necesario se han depositado en el hueco del altar."
+      "en el recodo del camino, un brillo dorado atrae tu mirada hacia un altar de piedra coronado con runas que palpitan con un resplandor ancestral. Un oráculo con el rostro oculto bajo un velo de lino oscuro permanece allí, inmóvil como una estatua. El aire crepita con antigua energía mientras te dice que el bote de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación.",
+      "antiguos susurros parecen emanar de la propia piedra cuando descubres un altar solitario, rodeado de pálidos cristales. Un oráculo de ojos velados está de pie ante él, con las palmas abiertas al cielo. Sin dirigirte siquiera una mirada, te dice que hasta la fecha, **{{poolAmount, number}}** {{moneyEmote}} del **{{poolThreshold, number}}** {{moneyEmote}} necesario se han depositado en el hueco del altar."
     ],
     "menu": "¿Cuánto te gustaría ofrecer en el altar?",
     "contributed": [
       "Tus monedas tintinean contra la piedra del altar y las runas resplandecen con una breve luz, tragándose tu ofrenda de **{{amount, number}}** {{moneyEmote}}. La bolsa de premios asciende ahora a **{{poolAmount, number}}** / **{{poolThreshold, number}}** {{moneyEmote}}.",
-      "El oráculo recoge tu contribución de **{{amount, number}}** {{moneyEmote}} entre sus manos callosas, y luego la deposita reverentemente sobre el altar. Las runas responden con un breve parpadeo. El gatito alcanza **{{poolAmount, number}}** / **{{poolThreshold, number}}** {{moneyEmote}}."
+      "El oráculo recoge tu contribución de **{{amount, number}}** {{moneyEmote}} entre sus manos callosas, y luego la deposita reverentemente sobre el altar. Las runas responden con un breve parpadeo. El bote alcanza **{{poolAmount, number}}** / **{{poolThreshold, number}}** {{moneyEmote}}."
     ],
     "refused": [
       "Desvía la mirada y continúa su camino. El oráculo no dice una palabra, pero su silencio está cargado de reproche.",
@@ -2663,7 +2604,7 @@
     ],
     "blessingTriggered": [
       "Tu **{{amount, number}}** {{moneyEmote}} completa la ofrenda. El altar se resquebraja de luz, las runas vuelan en espirales incandescentes y una ola de fuerza atraviesa el mundo entero. El oráculo hace una reverencia, con los ojos muy abiertos: la bendición **{{blessingType}}** acaba de ser despertada para todos los aventureros.",
-      "En el momento en que tu **{{amount, number}}** {{moneyEmote}} toca la piedra, un sordo rugido surge de las profundidades del altar. Una luz brota de las runas como una columna de oro, atravesando el dosel. La bendición **{{blessingType}}** se extiende por el mundo, llevada por un antiguo aliento que sienten todos los aventureros."
+      "En el momento en que tu **{{amount, number}}** {{moneyEmote}} toca la piedra, un sordo rugido surge de las profundidades del altar. Una luz brota de las runas como una columna de oro, atravesando el cielo. La bendición **{{blessingType}}** se extiende por el mundo, llevada por un antiguo aliento que sienten todos los aventureros."
     ],
     "notEnoughMoney": [
       "Buscas en tus bolsillos y sólo encuentras unas pocas monedas. El oráculo sonríe con indulgencia y te hace un gesto para que vuelvas cuando el destino haya sido más benévolo contigo.",
@@ -2682,14 +2623,12 @@
       "Te quedas inmóvil, absorto en tus pensamientos. La oráculo espera pacientemente y, al notar tu falta de reacción, se vuelve hacia el altar y reanuda su silenciosa vigilia.",
       "El silencio se extiende entre el oráculo y tú. El oráculo finalmente baja las manos y vuelve a su contemplación de las runas, dejándote continuar tu camino."
     ],
-    "firstEncounter": "Un resplandor dorado a través de la niebla te atrae hacia un altar de piedra cubierto de runas antiguas. Un oráculo de rostro velado permanece inmóvil frente al edificio.\n\nCon un gesto lento, señala el altar: las runas cuentan la historia de las bendiciones, las fuerzas ancestrales que los viajeros pueden despertar uniendo sus ofrendas. Cuando el cesto colectivo alcanza su umbral, una bendición se derrama sobre todos los aventureros del mundo, otorgándoles un poder temporal.\n\nEl oráculo se acerca y traza una marca rúnica en tu muñeca con la punta de los dedos. Sientes un cosquilleo en la piel donde se han grabado las líneas incandescentes, pero luego la sensación se calma. Esta marca te vincula ahora a los misterios del altar. Puedes comprobar el estado de las bendiciones en cualquier momento utilizando el comando en {command:blessing}."
+    "firstEncounter": "un resplandor dorado al borde del camino te atrae hacia un altar de piedra cubierto de runas antiguas. Un oráculo de rostro velado permanece inmóvil frente al edificio.\n\nCon un gesto lento, señala el altar: las runas cuentan la historia de las bendiciones, las fuerzas ancestrales que los viajeros pueden despertar uniendo sus ofrendas. Cuando el bote colectivo alcanza su umbral, una bendición se derrama sobre todos los aventureros del mundo, otorgándoles un poder temporal.\n\nEl oráculo se acerca y traza una marca rúnica en tu muñeca con la punta de los dedos. Sientes un cosquilleo en la piel donde se han grabado las líneas incandescentes, pero luego la sensación se calma. Esta marca te vincula ahora a los misterios del altar. Puedes comprobar el estado de las bendiciones en cualquier momento utilizando el comando en {command:blessing}."
   },
   "farmer": {
     "stories": [
-      "Atraviesas en coche un frondoso campo verde cuando la robusta mujer de un granjero, de manos terrosas y amplia sonrisa, te llama desde su parcela. Se presenta como Mylène e insiste en que pruebes los frutos de su trabajo, negándose categóricamente a que te vayas con las manos vacías. ",
       "El olor a tierra recién removida te hace cosquillas en la nariz. Una anciana campesina con un maltrecho sombrero de paja te saluda desde un lado del camino, con una carretilla rebosante de hortalizas a su lado. Te entrega orgullosa la cosecha del día. ",
-      "Al pasar por delante de una huerta cuidada con esmero, ves a una campesina que está recogiendo su cosecha. Al verte, se seca la frente con el dorso de la mano y trota hacia ti con los brazos cargados de provisiones. ",
-      "casi tropiezas con una cesta tirada en medio del camino. Una graciosa granjera sale de detrás de un seto y explica que siempre deja cestas con verduras para los viajeros que pasan por allí. ",
+      "casi tropiezas con una cesta tirada en medio del camino. Una graciosa granjera sale de detrás de su carreta y explica que siempre deja cestas con verduras para los viajeros que pasan por allí. ",
       "Una campesina con las mejillas enrojecidas por el sol se acerca a ti, con una horca clavada en la tierra a su lado. Dice llamarse Mylène y te cuenta que la cosecha de esta temporada ha sido excepcional y que ya no sabe qué hacer con todas sus hortalizas. "
     ],
     "rewards": {
@@ -2710,16 +2649,12 @@
     "stories": {
       "first": [
         "Un anciano con delantal terroso y manos callosas te llama desde una pequeña parcela junto a la carretera. Se presenta como Théobald, jardinero ambulante, y te invita a admirar sus plantas con indisimulado orgullo. ",
-        "ves a un hombre arrodillado al pie de un árbol, con los dedos hundidos en la tierra. Se levanta al verte, se quita el polvo de las rodillas y te saluda cordialmente. Te dice que se llama Teobaldo y que ha dedicado su vida al arte de la jardinería. ",
         "El olor a tierra húmeda y hojas frescas te atrae hasta un pequeño campamento improvisado junto al camino. Un jardinero llamado Théobald, regadera en mano y sombrero de flores en la cabeza, te saluda con una gran sonrisa. ",
-        "casi pisas una plantita cuidadosamente colocada al borde del sendero. Un anciano sale de un arbusto cercano, con aspecto falsamente indignado, antes de soltar una carcajada. Se presenta como Theobald, un maestro jardinero ambulante. ",
         "Un hombre con la cara quemada por el sol llama desde un pequeño jardín al borde de la carretera. Este hombre, un tal Théobald, parece conocer todas las plantas por su nombre e insiste en compartir sus conocimientos con los viajeros. "
       ],
       "recurring": [
         "Un anciano con delantal terroso y manos callosas te llama desde una pequeña parcela junto a la carretera. Reconoces a Théobald, el jardinero ambulante, que te invita a admirar sus plantas con indisimulado orgullo. ",
-        "ves a un hombre arrodillado al pie de un árbol, con los dedos hundidos en la tierra. Theobald se levanta al verte, se sacude el polvo de las rodillas y te saluda cordialmente. ",
         "El olor a tierra húmeda y hojas frescas te atrae hasta un pequeño campamento improvisado junto al camino. Théobald, regadera en mano y sombrero de flores en la cabeza, te recibe con una gran sonrisa. ",
-        "casi pisas una plantita cuidadosamente colocada al borde del sendero. Theobald sale de un arbusto cercano, con aspecto falsamente indignado, antes de soltar una carcajada al reconocerte. ",
         "un hombre con la cara quemada por el sol le llama desde un pequeño jardín al borde de la carretera. Théobald, fiel a su estilo, parece conocer todas las plantas por su nombre e insiste en compartir sus conocimientos con usted. "
       ]
     },

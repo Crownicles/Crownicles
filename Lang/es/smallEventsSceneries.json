@@ -34,6 +34,304 @@
       "Mientras te cruzas con gente de los alrededores, "
     ]
   },
+  "advanceTime": {
+    "stories": {
+      "forest": [
+        "un enorme perro de color leonado emerge de una gran arboleda. Gruñe, mostrando unos afilados caninos, y parece como si quisiera morderte las piernas. Apreciando la idea de que te quedes de una pieza, ¡te hacen correr a toda velocidad y te hacen ganar **{{timeDisplay}} {emote:unitValues.timeGain}** por el camino!",
+        "un gran nido de avispas se desprende del árbol bajo el que estabas y cae a tus pies. Corres hasta que tus pulmones te ruegan que reanudes la marcha. Ni una sola avispa ha conseguido picarte. ¡Este percance te ha ahorrado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu ruta!",
+        "disfrutas del agradable tiempo primaveral. Sin embargo, tu descanso dura poco, ya que unos bandidos armados con garrotes y espadas astilladas surcan los arbustos a tu izquierda, cacareando mientras avanzan silenciosamente hacia ti. Antes de que te dé tiempo a pensar, tu cuerpo te lanza a la carrera, lo que te ahorra **{{timeDisplay}} {emote:unitValues.timeGain}** en tu ruta."
+      ],
+      "mountain": [
+        "rueda una piedra, luego diez, luego toda la ladera. Bajas el sendero a toda prisa sin mirar atrás. Este susto te hace ganar **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
+      ],
+      "desert": [
+        "una tormenta de arena se levanta a tu espalda. Te subes el pañuelo y te dejas empujar por el viento, que te hace ganar **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
+      ],
+      "swamp": [
+        "una nube de mosquitos se lanza en tu persecución. Corres hasta que se rinde, y has ganado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
+      ],
+      "ruins": [
+        "un gemido se eleva entre las viejas piedras. Sales corriendo sin hacer preguntas. Seguramente solo era el viento, pero te ha hecho ganar **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
+      ],
+      "plains": [
+        "un enorme perro de color leonado emerge de una gran arboleda. Gruñe, mostrando unos afilados caninos, y parece como si quisiera morderte las piernas. Apreciando la idea de que te quedes de una pieza, ¡te hacen correr a toda velocidad y te hacen ganar **{{timeDisplay}} {emote:unitValues.timeGain}** por el camino!",
+        "un toro te ve en medio de su prado, y tu cara no le gusta nada. Llegas a la cerca justo antes que él. Esta carrera te hace ganar **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
+      ],
+      "coast": [
+        "un pescador te lleva en su barca y te deja un poco más lejos, donde ha echado sus redes. Tus pies se lo agradecen: ganas **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
+      ],
+      "settlement": [
+        "unos niños te enseñan un atajo entre las casas. Apenas tienen seis años, pero tienen razón: ganas **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
+      ]
+    }
+  },
+  "bigBad": {
+    "lifeLoss": {
+      "forest": [
+        "trepas a un árbol para orientarte. La rama cede, y vuelves al suelo más rápido de lo previsto. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "mountain": [
+        "mientras recorres un sendero escarpado, resbalas y te tuerces el tobillo derecho. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "desert": [
+        "una serpiente escondida bajo la arena te muerde el tobillo y se vuelve a dormir. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "swamp": [
+        "cruzas una charca para ir más rápido. Al otro lado, cuentas siete sanguijuelas en tus piernas. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "ruins": [
+        "una losa bascula bajo tu pie, y caes en un viejo sótano. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "plains": [
+        "una oca vigila el camino, y se toma su trabajo muy a pecho. Consigues pasar, pero tus pantorrillas se acordarán. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "coast": [
+        "metes los pies en el agua para refrescarlos. Una pinza se cierra enseguida sobre tu dedo gordo. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "settlement": [
+        "una contraventana se abre de golpe justo cuando pasas, y tu nariz está justo delante. Pierdes **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ]
+    },
+    "alterationStories": {
+      "badBerries": {
+        "forest": [
+          "ves unas bayas. Tu estómago te recuerda que llevas varias horas sin comer, así que te sientes obligado a probarlas. Pronto te sientes mal."
+        ],
+        "plains": [
+          "ves unas bayas. Tu estómago te recuerda que llevas varias horas sin comer, así que te sientes obligado a probarlas. Pronto te sientes mal."
+        ]
+      },
+      "fallingBranch": {
+        "forest": [
+          "quedas inconsciente por la caída de una enorme rama del árbol muerto bajo el que estabas. Herido, tardarás algún tiempo en volver a ponerte en marcha."
+        ]
+      },
+      "precipiceFall": {
+        "mountain": [
+          "te ves atrapado por un profundo precipicio. A pesar de tus esfuerzos por agarrarte, no puedes evitar la caída."
+        ]
+      },
+      "cowStampede": {
+        "plains": [
+          "estás cruzando un camino cuando aparece de repente un rebaño de vacas. Asustado por la masa de animales que acaba de pasar rozándote, tardas un rato en recuperarte de tus emociones."
+        ]
+      },
+      "trippedOverRoot": {
+        "forest": [
+          "tropiezas con una raíz y caes de cabeza. Necesitarás atención médica."
+        ]
+      },
+      "encounterWithBearCub": {
+        "forest": [
+          "ves un osezno a pocos metros. Temeroso de ser atrapado por su madre, huyes lo más rápido que puedes."
+        ],
+        "mountain": [
+          "ves un osezno a pocos metros. Temeroso de ser atrapado por su madre, huyes lo más rápido que puedes."
+        ]
+      }
+    }
+  },
+  "limoges": {
+    "failureFallback": {
+      "settlement": [
+        "El desconocido se inclina con decepcionada rigidez antes de desaparecer entre la multitud de transeúntes, dejándote reflexionando amargamente sobre tu falta de entusiasmo."
+      ]
+    }
+  },
+  "interactOtherPlayers": {
+    "no_one": {
+      "forest": [
+        "Estás solo entre los árboles. Hasta los pájaros parecen ocupados en otra parte."
+      ],
+      "mountain": [
+        "Nadie sube, nadie baja. Tienes la montaña para ti solo."
+      ],
+      "desert": [
+        "Tus huellas son las únicas en la arena. Continúas tu camino, sin nadie con quien hablar."
+      ],
+      "swamp": [
+        "No hay nadie más que tú en el barro. Entiendes un poco a la gente."
+      ],
+      "ruins": [
+        "Solo oyes tus pasos entre las viejas piedras. Nadie a la vista."
+      ],
+      "plains": [
+        "Ves lejos en todas las direcciones, y no hay nadie en ninguna de ellas."
+      ],
+      "coast": [
+        "Una barca vacía se balancea en el agua. Su dueño no aparece, y continúas solo tu camino."
+      ],
+      "settlement": [
+        "Las contraventanas están cerradas y el camino está vacío. Todo el mundo parece estar en otra parte, y continúas tu camino."
+      ]
+    },
+    "effect": {
+      "sick": {
+        "forest": [
+          "{{playerDisplay}} vomita en un arbusto. ¡Así que ese es el ruido que has estado oyendo! Continúas tu camino, esperando no vomitar después de ver eso.",
+          "Oyes un ruido a lo lejos... Es {{playerDisplay}}, que está vomitando en un arbusto... Continúas tu camino, angustiado."
+        ],
+        "desert": [
+          "{{playerDisplay}} cava un hoyo en la arena, vomita dentro y lo tapa con cuidado. Memorizas bien el sitio para no pisarlo."
+        ],
+        "plains": [
+          "Oyes un ruido a lo lejos... Es {{playerDisplay}}, que está vomitando en un arbusto... Continúas tu camino, angustiado."
+        ],
+        "coast": [
+          "{{playerDisplay}} vomita en el agua. Los peces se alejan, y tú haces lo mismo."
+        ],
+        "settlement": [
+          "{{playerDisplay}} vomita detrás de una casa. El dueño sale con una escoba, y tú aceleras el paso."
+        ]
+      },
+      "scared": {
+        "forest": [
+          "A lo lejos, ves a {{playerDisplay}} correr a toda velocidad para escapar de una manada de lobos. Corres en su ayuda y obligas a las fieras a retirarse."
+        ],
+        "mountain": [
+          "A lo lejos, ves a {{playerDisplay}} correr a toda velocidad para escapar de una manada de lobos. Corres en su ayuda y obligas a las fieras a retirarse."
+        ],
+        "plains": [
+          "A lo lejos, ves a {{playerDisplay}} correr a toda velocidad para escapar de una manada de lobos. Corres en su ayuda y obligas a las fieras a retirarse."
+        ]
+      },
+      "jailed": {
+        "mountain": [
+          "Mientras avanzas con cuidado por un sendero, te cruzas con un convoy de prisioneros escoltados por guardias armados. Mientras suben la cuesta, ves a los pobres desgraciados, entre los que se encuentra {{playerDisplay}}, que está llorando. Sientes un poco de lástima por él, pero olvidas rápidamente ese sentimiento, diciéndote a ti mismo que seguramente no está ahí por casualidad."
+        ]
+      },
+      "lost": {
+        "forest": [
+          "{{playerDisplay}} graba una cruz en cada árbol para no dar vueltas en círculo. Ya cuentas cuatro en este."
+        ],
+        "desert": [
+          "{{playerDisplay}} sigue unas huellas en la arena, convencido de tener una pista. Son las suyas."
+        ],
+        "swamp": [
+          "{{playerDisplay}} le pregunta el camino a una rana y escucha su respuesta con mucha atención."
+        ]
+      },
+      "tired": {
+        "forest": [
+          "{{playerDisplay}} se ha sentado contra un árbol y lucha por mantener los ojos abiertos. Pasas sin hacer ruido."
+        ],
+        "mountain": [
+          "{{playerDisplay}} se ha sentado en mitad de la subida y mira la cima con aire derrotado. Pasas sin hacer ruido."
+        ],
+        "plains": [
+          "Un ronquido sale de las hierbas altas. Es {{playerDisplay}}, que solo quería tumbarse un minuto."
+        ],
+        "coast": [
+          "{{playerDisplay}} pesca a la orilla del agua y da cabezadas. El pez aprovecha para terminarse el cebo."
+        ]
+      },
+      "terrified": {
+        "forest": [
+          "{{playerDisplay}} surge de un arbusto, blanco como la cera, y sale corriendo en cuanto te ve."
+        ],
+        "swamp": [
+          "{{playerDisplay}} se niega a dar un paso más: una luz baila sobre la charca. Vas a ver más de cerca, y es una luciérnaga."
+        ],
+        "ruins": [
+          "{{playerDisplay}} sale andando hacia atrás de entre las viejas piedras y jura haber oído a un muerto sonarse la nariz. No vas a comprobarlo."
+        ],
+        "plains": [
+          "{{playerDisplay}} surge de un arbusto, blanco como la cera, y sale corriendo en cuanto te ve."
+        ]
+      },
+      "deadDrunk": {
+        "plains": [
+          "{{playerDisplay}} duerme en una zanja, con una jarra todavía apretada contra el pecho. Nada parece poder despertarle."
+        ],
+        "coast": [
+          "{{playerDisplay}} ronca en el fondo de una barca, con una botella vacía en la mano. La barca sigue amarrada, por suerte para él."
+        ],
+        "settlement": [
+          "{{playerDisplay}} intenta abrir la puerta de una casa que no es la suya y luego se duerme en el umbral."
+        ]
+      },
+      "feverish": {
+        "forest": [
+          "Encuentras a {{playerDisplay}} tumbado bajo un árbol, con las mejillas rojas y la mirada perdida. Estornuda tres veces antes de volver a dormirse."
+        ]
+      },
+      "weakened": {
+        "ruins": [
+          "Adelantas a {{playerDisplay}}, apoyado en un murete, con la tez verdosa. Ya no tiene fuerzas ni para saludarte."
+        ],
+        "settlement": [
+          "Adelantas a {{playerDisplay}}, apoyado en un murete, con la tez verdosa. Ya no tiene fuerzas ni para saludarte."
+        ]
+      },
+      "famished": {
+        "forest": [
+          "{{playerDisplay}} rebusca bayas al borde del camino. Está tan flaco que la ropa le baila alrededor del cuerpo."
+        ],
+        "desert": [
+          "{{playerDisplay}} contempla un lagarto y se pregunta si sabe bien. El lagarto parece hacerse la misma pregunta."
+        ],
+        "plains": [
+          "{{playerDisplay}} rebusca bayas al borde del camino. Está tan flaco que la ropa le baila alrededor del cuerpo."
+        ]
+      }
+    }
+  },
+  "leagueReward": {
+    "intrigue": {
+      "forest": [
+        "descubres una vieja cabaña de madera abandonada, decides explorarla y sólo descubres un viejo grimorio que parece llevar años tirado por ahí..."
+      ],
+      "mountain": [
+        "descubres una vieja cabaña de madera abandonada, decides explorarla y sólo descubres un viejo grimorio que parece llevar años tirado por ahí..."
+      ],
+      "desert": [
+        "el viento barre la arena y descubre un viejo pergamino a tus pies..."
+      ],
+      "swamp": [
+        "un pergamino flota en una charca, apenas mojado..."
+      ],
+      "ruins": [
+        "ves un pergamino encajado entre dos viejas piedras..."
+      ],
+      "plains": [
+        "un espantapájaros sostiene un pergamino en su mano de paja..."
+      ],
+      "coast": [
+        "una botella flota a la orilla del agua, con un mensaje dentro..."
+      ],
+      "settlement": [
+        "un vecino está clavando un cartel en su puerta..."
+      ]
+    }
+  },
+  "winGuildXP": {
+    "stories": {
+      "forest": [
+        "Grabas el emblema de **{{guild}}** en la corteza de un viejo árbol. A un leñador le parece tan logrado que promete no tocarlo nunca."
+      ],
+      "mountain": [
+        "Gritas el nombre de **{{guild}}** desde lo alto de una roca, y el eco lo repite por toda la montaña. Más abajo, unos viajeros te aplauden."
+      ],
+      "desert": [
+        "Trazas el emblema de **{{guild}}** en letras gigantes en la arena. Una caravana se detiene para admirarlo antes de que el viento lo borre."
+      ],
+      "swamp": [
+        "Colocas unas tablas en un paso embarrado y grabas en ellas el nombre de **{{guild}}**. Los viajeros de botas secas se acordarán."
+      ],
+      "ruins": [
+        "Trazas el emblema de **{{guild}}** en un viejo muro. Los próximos viajeros sabrán quién ha pasado por aquí."
+      ],
+      "plains": [
+        "Ayudas a un campesino a guardar su heno. Promete hablar de **{{guild}}** a todo el mercado."
+      ],
+      "coast": [
+        "Ayudas a unos pescadores a sacar su barca del agua. La rebautizan **{{guild}}** en tu honor."
+      ],
+      "settlement": [
+        "Al entrar en una posada, el propietario reconoce el emblema de tu escudo, el símbolo del gremio **{{guild}}**. Decide ofrecer una ronda general de bebidas en tu honor, con gran éxito entre los demás clientes."
+      ]
+    }
+  },
   "doNothing": {
     "stories": {
       "forest": [
@@ -67,6 +365,241 @@
       "settlement": [
         "Un perro ladra detrás de una puerta, y alguien le grita que se calle. Continúas tu camino.",
         "Unos vecinos te saludan y les devuelves el saludo. Nada más que señalar."
+      ]
+    }
+  },
+  "winHealth": {
+    "stories": {
+      "forest": [
+        "descubres un árbol cuyos frutos parecen apetitosos. Curioso, comes algunos y reemprendes tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "tu mirada es atraída por lo que parece ser un estrecho pasaje entre los arbustos. Lo sigues y encuentras algunas setas en el suelo. No parecen peligrosas, así que te arriesgas a probarlas. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "oyes el murmullo de un pequeño arroyo. Decides ir hacia él y bebes un poco de su agua que resulta estar muy fresca. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "divisas una cabaña abandonada. Decides entrar en ella, cuando un frasco brillante te atrae. Intrépido, bebes su contenido. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "¡encuentras algunas fresas silvestres! Después de deleitarte, continúas tu camino. Ganas **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "mountain": [
+        "oyes el murmullo de un pequeño arroyo. Decides ir hacia él y bebes un poco de su agua que resulta estar muy fresca. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "encuentras una cascada y decides refrescarte allí. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "un pastor te ofrece un trozo del queso de sus cabras. Es muy fuerte, y te deja como nuevo. Ganas **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "desert": [
+        "descubres un manantial al abrigo de una duna, rodeado de unas palmeras. Bebes un buen rato y llenas tu cantimplora. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "un vendedor de dátiles te da a probar su mercancía y luego insiste en que pruebes más. Ganas **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "swamp": [
+        "divisas una cabaña abandonada. Decides entrar en ella, cuando un frasco brillante te atrae. Intrépido, bebes su contenido. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "te frotas las heridas con una planta que, según dicen, sirve para todo. Huele muy mal, pero funciona. Ganas **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "ruins": [
+        "descubres un edificio abandonado. Decides explorarlo y rápidamente encuentras algo de comida. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "encuentras una vieja fuente que todavía mana entre las piedras. Su agua es clara, y bebes un buen rato. Ganas **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "plains": [
+        "descubres un árbol cuyos frutos parecen apetitosos. Curioso, comes algunos y reemprendes tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "te encuentras con un grupo de niños que comparten los frutos de su cosecha. Te ofrecen algunas peras antes de que reemprendas tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "encuentras una pequeña granja con un fuego de chimenea recién apagado. Te apresuras a robar algunas verduras antes de que los propietarios regresen y te las comes. Ganas **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "coast": [
+        "unos pescadores asan su captura a la orilla del agua y te ofrecen una parte. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "te quitas las botas y metes los pies en el agua fresca. Vuelves a partir a buen paso. Ganas **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "settlement": [
+        "te encuentras con un grupo de niños que comparten los frutos de su cosecha. Te ofrecen algunas peras antes de que reemprendas tu camino. Ganas **{{health, number}} {emote:unitValues.health}**.",
+        "una vecina te ve pasar y te encuentra demasiado flaco. No te deja marchar hasta el segundo plato de sopa. Ganas **{{health, number}} {emote:unitValues.health}**."
+      ]
+    }
+  },
+  "winPersonalXP": {
+    "stories": {
+      "forest": [
+        "En la curva de un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. Desenfundas tu arma y consigues neutralizarlo.",
+        "Mientras caminas junto a un pequeño arroyo, un perro callejero salta hacia ti. Logras librarte de él tras unos minutos de forcejeo."
+      ],
+      "mountain": [
+        "Mientras caminas junto a un pequeño arroyo, un perro callejero salta hacia ti. Logras librarte de él tras unos minutos de forcejeo.",
+        "una cabra te corta el sendero y baja los cuernos. Le plantas cara un buen rato, y al final te deja pasar."
+      ],
+      "desert": [
+        "una silueta te hace señas a lo lejos. Caminas mucho tiempo hacia ella antes de comprender que es un espejismo. Aprendes a desconfiar de tus ojos."
+      ],
+      "swamp": [
+        "un bicho viscoso sale del fango y se enrosca en tu pierna. Lo devuelves a su charca de una buena patada."
+      ],
+      "ruins": [
+        "un saqueador se te echa encima desde lo alto de un viejo muro. Das un paso a un lado, y el suelo se encarga del resto."
+      ],
+      "plains": [
+        "En la curva de un bosquecillo, un hombre vestido completamente de negro te ataca, probablemente para robarte el dinero. Desenfundas tu arma y consigues neutralizarlo."
+      ],
+      "coast": [
+        "Mientras caminas junto a un pequeño arroyo, un perro callejero salta hacia ti. Logras librarte de él tras unos minutos de forcejeo."
+      ],
+      "settlement": [
+        "un ladrón huye con la cesta de una anciana. Le cortas el paso, y la anciana recupera sus huevos, con solo uno roto."
+      ]
+    }
+  },
+  "staffMember": {
+    "context": {
+      "forest": [
+        "En medio del bosque, encuentras un nombre grabado en la corteza de un árbol: **{{pseudo}}**. Justo debajo, otra mano ha añadido: \"{{sentence}}\"."
+      ],
+      "mountain": [
+        "Mientras caminas por un barranco, te encuentras con un bardo. Mientras camináis, te cuenta la historia de **{{pseudo}}**, \"{{sentence}}\"."
+      ],
+      "desert": [
+        "Mientras viajas, una nube de polvo aparece en la distancia. Unos minutos más tarde, un jinete se detiene frente a ti, diciendo que está buscando a **{{pseudo}}**. Ante tu mirada inquisitiva, añade: \"{{sentence}}\"."
+      ],
+      "ruins": [
+        "En un viejo muro, alguien ha escrito con tiza el nombre de **{{pseudo}}**, seguido de unas palabras: \"{{sentence}}\"."
+      ],
+      "plains": [
+        "Mientras viajas, una nube de polvo aparece en la distancia. Unos minutos más tarde, un jinete se detiene frente a ti, diciendo que está buscando a **{{pseudo}}**. Ante tu mirada inquisitiva, añade: \"{{sentence}}\"."
+      ],
+      "coast": [
+        "Un viejo pescador repara sus redes mientras habla solo. Al aguzar el oído, comprendes que cuenta la historia de **{{pseudo}}**, \"{{sentence}}\"."
+      ],
+      "settlement": [
+        "Al entrar en un edificio del camino, charlas un rato con el encargado del establecimiento. Le pides que te hable de las leyendas locales. Te describe a **{{pseudo}}**, \"{{sentence}}\"."
+      ]
+    }
+  },
+  "witch": {
+    "situation": {
+      "forest": [
+        "Entras en lo que parece ser su cabaña y descubres que está preparando una poción..."
+      ],
+      "mountain": [
+        "Su caldero está encajado entre dos rocas, un poco torcido, y en él se cuece una poción a fuego lento..."
+      ],
+      "desert": [
+        "Ha puesto su caldero directamente sobre la arena y prepara en él una poción, a la que el viento añade su parte..."
+      ],
+      "swamp": [
+        "Entras en lo que parece ser su cabaña y descubres que está preparando una poción..."
+      ],
+      "ruins": [
+        "Su caldero humea entre dos viejos muros, y en él prepara una poción..."
+      ],
+      "plains": [
+        "Ha puesto su caldero en medio de la hierba y prepara en él una poción, mientras una cabra espera para probarla..."
+      ],
+      "coast": [
+        "Ha instalado su caldero a la orilla del agua y prepara en él una poción, ante la mirada inquieta de los peces..."
+      ],
+      "settlement": [
+        "Ha instalado su caldero lejos de las casas, seguramente a petición de los vecinos, y prepara en él una poción..."
+      ]
+    }
+  },
+  "space": {
+    "search": {
+      "forest": [
+        "El hombre se sienta contra un árbol y contempla el cielo"
+      ],
+      "mountain": [
+        "Se sube a una roca para acercarse al cielo"
+      ],
+      "desert": [
+        "Se tumba en la arena y levanta los ojos al cielo"
+      ],
+      "swamp": [
+        "Limpia el barro de su catalejo y luego escudriña el cielo"
+      ],
+      "ruins": [
+        "Se sube a un viejo muro, está a punto de caerse y luego observa el cielo"
+      ],
+      "plains": [
+        "El hombre se tiende en la hierba y contempla el cielo"
+      ],
+      "coast": [
+        "Se inclina a la orilla del agua y observa el reflejo del cielo"
+      ],
+      "settlement": [
+        "Toma prestada la escalera de un vecino, se sube a un tejado y escudriña el cielo"
+      ]
+    }
+  },
+  "findPet": {
+    "noFood_m": {
+      "forest": [
+        "ves a una anciana que intenta bajar un **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente lo convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no es suya. Sin espacio en tu refugio, no puedes llevártelo."
+      ]
+    },
+    "noFood_f": {
+      "forest": [
+        "ves a una anciana intentando bajar una **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente la convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no es suya. Sin espacio en tu refugio, no puedes llevártela."
+      ]
+    },
+    "givePetPlayer_m": {
+      "forest": [
+        "ves a una anciana intentando bajar un **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente lo convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no le pertenece. Decides llevártelo contigo.",
+        "oyes un ruido procedente de un arbusto y, curioso, decides ir a echar un vistazo. Descubres un **{{pet}}** que te mira fijamente a los ojos y luego empieza a seguirte, así que decides adoptarlo."
+      ],
+      "mountain": [
+        "un pequeño grito sale de entre las rocas. Descubres un **{{pet}}** atascado en una grieta y lo sacas con cuidado. Después se niega a separarse de ti, y decides adoptarlo."
+      ],
+      "desert": [
+        "compartes tu agua con un **{{pet}}** sediento que está tumbado en la arena. Vacía toda la cantimplora y luego empieza a seguirte. Decides adoptarlo."
+      ],
+      "swamp": [
+        "un **{{pet}}** cubierto de barro forcejea al borde de una charca. Lo sacas de allí, y te da las gracias sacudiéndose encima de ti. Decides quedártelo."
+      ],
+      "ruins": [
+        "un **{{pet}}** monta guardia entre unas viejas piedras, como si esperara a alguien. Le tiendes un trozo de pan, y decide que eras tú."
+      ],
+      "plains": [
+        "oyes un ruido procedente de un arbusto y, curioso, decides ir a echar un vistazo. Descubres un **{{pet}}** que te mira fijamente a los ojos y luego empieza a seguirte, así que decides adoptarlo."
+      ],
+      "coast": [
+        "un **{{pet}}** empapado sale del agua y viene a secarse contra tus piernas. No parece pertenecer a nadie, y decides llevártelo contigo."
+      ],
+      "settlement": [
+        "un **{{pet}}** te sigue desde las últimas casas. Los vecinos juran que no es de nadie, con demasiada prisa para tu gusto. Decides quedártelo."
+      ]
+    },
+    "givePetPlayer_f": {
+      "forest": [
+        "ves a una anciana intentando bajar una **{{pet}}** de un árbol. Aceptas ayudarla y rápidamente la convences para que baje. Crees que es su mascota y se la entregas, pero descubres que no le pertenece. Decides llevártela contigo.",
+        "oyes un ruido procedente de un arbusto y, curioso, decides ir a echar un vistazo. Descubres una **{{pet}}** que te mira fijamente a los ojos y luego empieza a seguirte, así que decides adoptarla."
+      ],
+      "mountain": [
+        "un pequeño grito sale de entre las rocas. Descubres una **{{pet}}** atascada en una grieta y la sacas con cuidado. Después se niega a separarse de ti, y decides adoptarla."
+      ],
+      "desert": [
+        "compartes tu agua con una **{{pet}}** sedienta que está tumbada en la arena. Vacía toda la cantimplora y luego empieza a seguirte. Decides adoptarla."
+      ],
+      "swamp": [
+        "una **{{pet}}** cubierta de barro forcejea al borde de una charca. La sacas de allí, y te da las gracias sacudiéndose encima de ti. Decides quedártela."
+      ],
+      "ruins": [
+        "una **{{pet}}** monta guardia entre unas viejas piedras, como si esperara a alguien. Le tiendes un trozo de pan, y decide que eras tú."
+      ],
+      "plains": [
+        "oyes un ruido procedente de un arbusto y, curioso, decides ir a echar un vistazo. Descubres una **{{pet}}** que te mira fijamente a los ojos y luego empieza a seguirte, así que decides adoptarla."
+      ],
+      "coast": [
+        "una **{{pet}}** empapada sale del agua y viene a secarse contra tus piernas. No parece pertenecer a nadie, y decides llevártela contigo."
+      ],
+      "settlement": [
+        "una **{{pet}}** te sigue desde las últimas casas. Los vecinos juran que no es de nadie, con demasiada prisa para tu gusto. Decides quedártela."
+      ]
+    },
+    "givePetGuild_m": {
+      "settlement": [
+        "ves a un grupo de niños en círculo. Te acercas y descubres que están maltratando a un pobrecito **{{pet}}**. Consigues que se vayan, pero él está muy mal. Consigues que se recupere y le das un pequeño descanso en tu refugio."
+      ]
+    },
+    "givePetGuild_f": {
+      "settlement": [
+        "ves a un grupo de niños en círculo. Te acercas y descubres que están maltratando a una pobre **{{pet}}**. Consigues que se vayan, pero ella está muy mal. Consigues que se recupere y le das un pequeño descanso en tu refugio."
+      ]
+    }
+  },
+  "botFacts": {
+    "stories": {
+      "forest": [
+        "ves a lo lejos a un mendigo apoyado en el tronco de un árbol y, al acercarte para darle una moneda, oyes sus extrañas palabras: repite una y otra vez que {{botFact}} te alejas lo más rápido posible de ese individuo sospechoso."
       ]
     }
   },
@@ -187,6 +720,1083 @@
         ],
         "settlement": [
           "atravesando una multitud, sientes una mano que te registra rápidamente y aligerarte los bolsillos. No tienes tiempo de reaccionar cuando tu ladrón ha desaparecido. Has perdido **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ]
+      }
+    }
+  },
+  "findPotion": {
+    "stories": {
+      "forest": [
+        "decides desviarte un poco para evitar cruzar un arroyo. Es entonces cuando descubres...",
+        "tropiezas con una raíz. Furioso, le das un golpe... No parece ser una raíz...",
+        "un frasco cuelga de una rama atado a un cordel. No te preguntas mucho tiempo quién lo ha puesto ahí..."
+      ],
+      "mountain": [
+        "decides desviarte un poco para evitar cruzar un arroyo. Es entonces cuando descubres...",
+        "hay un frasco encajado entre dos rocas, justo al alcance de la mano. Estiras el brazo..."
+      ],
+      "desert": [
+        "algo brilla, medio enterrado en la arena. Cavas un poco...",
+        "un camellero te propone cambiar tu sitio a la sombra por un frasco. Le dejas la sombra..."
+      ],
+      "swamp": [
+        "tu pie choca con un objeto en el fondo de una charca. Metes la mano en el fango con una mueca...",
+        "una rana está sentada sobre un frasco y no tiene intención de irse. Negocias un rato..."
+      ],
+      "ruins": [
+        "levantas una vieja losa, por curiosidad. Alguien ha escondido algo debajo...",
+        "rebuscas en los restos de un viejo armario, bajo un trozo de muro..."
+      ],
+      "plains": [
+        "decides desviarte un poco para evitar cruzar un arroyo. Es entonces cuando descubres...",
+        "un espantapájaros lleva un frasco colgado del cuello. Nadie mira, y él tampoco..."
+      ],
+      "coast": [
+        "una botella flota a la orilla del agua. Te remangas y la coges...",
+        "un pescador saca un frasco del agua con su caña. Decepcionado con su captura, te la regala..."
+      ],
+      "settlement": [
+        "descubres una vivienda que exploras rápidamente. Recoges una botella y te apresuras a partir de nuevo...",
+        "una vecina está vaciando su desván y te pone un frasco en las manos antes de que puedas negarte..."
+      ]
+    }
+  },
+  "findItem": {
+    "stories": {
+      "forest": [
+        "decides desviarte un poco para evitar cruzar un arroyo. Es entonces cuando descubres...",
+        "tropiezas con una raíz. Furioso, le das un golpe... No parece ser una raíz...",
+        "das una patada a un montón de hojas secas, y tu dedo gordo se encuentra con algo duro..."
+      ],
+      "mountain": [
+        "decides desviarte un poco para evitar cruzar un arroyo. Es entonces cuando descubres...",
+        "hay un objeto encajado en una grieta de la roca. Tiras de él con todas tus fuerzas..."
+      ],
+      "desert": [
+        "el viento aparta un poco de arena y descubre la punta de un objeto. Cavas alrededor..."
+      ],
+      "swamp": [
+        "tu bota se engancha con algo en el fondo del fango. Tiras de ello con las dos manos..."
+      ],
+      "ruins": [
+        "un agujero en un viejo muro tiene el tamaño justo para esconder algo. Metes la mano..."
+      ],
+      "plains": [
+        "decides desviarte un poco para evitar cruzar un arroyo. Es entonces cuando descubres...",
+        "un campesino acaba de chocar con algo con su arado. Solo quiere terminar su campo, y te deja el objeto..."
+      ],
+      "coast": [
+        "el agua ha arrojado un objeto a la orilla. Lo limpias con la manga..."
+      ],
+      "settlement": [
+        "un vecino te toma por un repartidor y te confía un paquete. Intentas explicárselo, pero ya ha cerrado la puerta..."
+      ]
+    }
+  },
+  "pet": {
+    "stories": {
+      "money_m": {
+        "forest": [
+          "¡Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, y verlo volver con **{{amount, number}}** {emote:unitValues.money} te llena de alegría!"
+        ],
+        "mountain": [
+          "**{{pet}}** se cuela entre dos rocas y escarba un buen rato. ¡Sale con **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "desert": [
+          "**{{pet}}** cava en la arena hasta desaparecer por completo. ¡Reaparece un poco más lejos con **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "swamp": [
+          "¡De repente ves a **{{pet}}** saltar al agua. Cuál no es tu sorpresa al verlo salir con una bolsa de **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "ruins": [
+          "**{{pet}}** olfatea un viejo muro, empuja una piedra y descubre un escondite. ¡Allí encuentras **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "plains": [
+          "Ves a **{{pet}}** rebuscando en la hierba alta. Saca **{{amount, number}}** {emote:unitValues.money}, que guardas para el resto de tu aventura.",
+          "¡Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, y verlo volver con **{{amount, number}}** {emote:unitValues.money} te llena de alegría!"
+        ],
+        "coast": [
+          "¡De repente ves a **{{pet}}** saltar al agua. Cuál no es tu sorpresa al verlo salir con una bolsa de **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "settlement": [
+          "**{{pet}}** hace monerías delante de una casa, y sus habitantes no se resisten. ¡Vuelve con **{{amount, number}}** {emote:unitValues.money}!"
+        ]
+      },
+      "money_f": {
+        "forest": [
+          "¡Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, y verla volver con **{{amount, number}}** {emote:unitValues.money} te llena de alegría!"
+        ],
+        "mountain": [
+          "**{{pet}}** se cuela entre dos rocas y escarba un buen rato. ¡Sale con **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "desert": [
+          "**{{pet}}** cava en la arena hasta desaparecer por completo. ¡Reaparece un poco más lejos con **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "swamp": [
+          "¡De repente ves a **{{pet}}** saltar al agua. Cuál no es tu sorpresa al verla salir con una bolsa de **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "ruins": [
+          "**{{pet}}** olfatea un viejo muro, empuja una piedra y descubre un escondite. ¡Allí encuentras **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "plains": [
+          "Ves a **{{pet}}** rebuscando en la hierba alta. Saca **{{amount, number}}** {emote:unitValues.money}, que guardas para el resto de tu aventura.",
+          "¡Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, y verla volver con **{{amount, number}}** {emote:unitValues.money} te llena de alegría!"
+        ],
+        "coast": [
+          "¡De repente ves a **{{pet}}** saltar al agua. Cuál no es tu sorpresa al verla salir con una bolsa de **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "settlement": [
+          "**{{pet}}** hace monerías delante de una casa, y sus habitantes no se resisten. ¡Vuelve con **{{amount, number}}** {emote:unitValues.money}!"
+        ]
+      },
+      "item_m": {
+        "forest": [
+          "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, ¡y al ver que vuelve con un **objeto** te llenas de alegría!"
+        ],
+        "mountain": [
+          "**{{pet}}** se cuela entre dos rocas y escarba un buen rato. ¡Sale con un **objeto**!"
+        ],
+        "desert": [
+          "**{{pet}}** cava en la arena hasta desaparecer por completo. ¡Reaparece un poco más lejos con un **objeto**!"
+        ],
+        "swamp": [
+          "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verle emerger con un **objeto**!"
+        ],
+        "ruins": [
+          "**{{pet}}** olfatea un viejo muro, empuja una piedra y descubre un escondite. ¡Allí encuentras un **objeto**!"
+        ],
+        "plains": [
+          "Ves a **{{pet}}** rebuscando en la hierba alta. Saca un **objeto**, que puedes conservar durante el resto de tu aventura.",
+          "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, ¡y al ver que vuelve con un **objeto** te llenas de alegría!"
+        ],
+        "coast": [
+          "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verle emerger con un **objeto**!"
+        ],
+        "settlement": [
+          "**{{pet}}** hace monerías delante de una casa, y sus habitantes no se resisten. ¡Vuelve con un **objeto**!"
+        ]
+      },
+      "item_f": {
+        "forest": [
+          "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, ¡y verla volver con un **objeto** te llena de alegría!"
+        ],
+        "mountain": [
+          "**{{pet}}** se cuela entre dos rocas y escarba un buen rato. ¡Sale con un **objeto**!"
+        ],
+        "desert": [
+          "**{{pet}}** cava en la arena hasta desaparecer por completo. ¡Reaparece un poco más lejos con un **objeto**!"
+        ],
+        "swamp": [
+          "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verla emerger con un **objeto**!"
+        ],
+        "ruins": [
+          "**{{pet}}** olfatea un viejo muro, empuja una piedra y descubre un escondite. ¡Allí encuentras un **objeto**!"
+        ],
+        "plains": [
+          "Ves a **{{pet}}** rebuscando en la hierba alta. Saca un **objeto**, que puedes conservar durante el resto de tu aventura.",
+          "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. Decides echar un vistazo, ¡y verla volver con un **objeto** te llena de alegría!"
+        ],
+        "coast": [
+          "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verla emerger con un **objeto**!"
+        ],
+        "settlement": [
+          "**{{pet}}** hace monerías delante de una casa, y sus habitantes no se resisten. ¡Vuelve con un **objeto**!"
+        ]
+      },
+      "gainLove_m": {
+        "forest": [
+          "Lanzas un palo, y **{{pet}}** te trae una rama el doble de grande que él. Este juego ha reforzado vuestro vínculo."
+        ],
+        "desert": [
+          "Construyes un castillo de arena, y **{{pet}}** salta encima. Construyes otro, y vuelve a hacerlo. Este juego ha reforzado vuestro vínculo."
+        ],
+        "swamp": [
+          "**{{pet}}** se revuelca en el barro y luego se frota contra ti para que a ti también te toque. Este juego ha reforzado vuestro vínculo."
+        ],
+        "coast": [
+          "**{{pet}}** salta al agua, te salpica y vuelve a empezar. Acabáis los dos empapados. Este juego ha reforzado vuestro vínculo."
+        ]
+      },
+      "gainLove_f": {
+        "forest": [
+          "Lanzas un palo, y **{{pet}}** te trae una rama el doble de grande que ella. Este juego ha reforzado vuestro vínculo."
+        ],
+        "desert": [
+          "Construyes un castillo de arena, y **{{pet}}** salta encima. Construyes otro, y vuelve a hacerlo. Este juego ha reforzado vuestro vínculo."
+        ],
+        "swamp": [
+          "**{{pet}}** se revuelca en el barro y luego se frota contra ti para que a ti también te toque. Este juego ha reforzado vuestro vínculo."
+        ],
+        "coast": [
+          "**{{pet}}** salta al agua, te salpica y vuelve a empezar. Acabáis los dos empapados. Este juego ha reforzado vuestro vínculo."
+        ]
+      },
+      "food_m": {
+        "forest": [
+          "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y le ves volver con una **{{food}}** en la boca!"
+        ],
+        "mountain": [
+          "**{{pet}}** se cuela entre dos rocas y escarba un buen rato. ¡Sale con una **{{food}}**!"
+        ],
+        "desert": [
+          "**{{pet}}** cava en la arena hasta desaparecer por completo. ¡Reaparece un poco más lejos con una **{{food}}**!"
+        ],
+        "swamp": [
+          "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verle emerger con una **{{food}}**!"
+        ],
+        "ruins": [
+          "**{{pet}}** olfatea un viejo muro, empuja una piedra y descubre un escondite. ¡Allí encuentras una **{{food}}**!"
+        ],
+        "plains": [
+          "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y le ves volver con una **{{food}}** en la boca!"
+        ],
+        "coast": [
+          "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verle emerger con una **{{food}}**!"
+        ],
+        "settlement": [
+          "**{{pet}}** hace monerías delante de una casa, y sus habitantes no se resisten. ¡Vuelve con una **{{food}}**!"
+        ]
+      },
+      "food_f": {
+        "forest": [
+          "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y la ves volver con una **{{food}}** en la boca!"
+        ],
+        "mountain": [
+          "**{{pet}}** se cuela entre dos rocas y escarba un buen rato. ¡Sale con una **{{food}}**!"
+        ],
+        "desert": [
+          "**{{pet}}** cava en la arena hasta desaparecer por completo. ¡Reaparece un poco más lejos con una **{{food}}**!"
+        ],
+        "swamp": [
+          "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verla emerger con una **{{food}}**!"
+        ],
+        "ruins": [
+          "**{{pet}}** olfatea un viejo muro, empuja una piedra y descubre un escondite. ¡Allí encuentras una **{{food}}**!"
+        ],
+        "plains": [
+          "Descubres que **{{pet}}** olfatea insistentemente en dirección a un arbusto. ¡Decides echar un vistazo y la ves volver con una **{{food}}** en la boca!"
+        ],
+        "coast": [
+          "De repente ves a **{{pet}}** saltar al agua. ¡Qué sorpresa verla emerger con una **{{food}}**!"
+        ],
+        "settlement": [
+          "**{{pet}}** hace monerías delante de una casa, y sus habitantes no se resisten. ¡Vuelve con una **{{food}}**!"
+        ]
+      },
+      "loseLife_m": {
+        "forest": [
+          "**{{pet}}** parece querer jugar y se lanza desde lo alto de un árbol. Desafortunadamente, su peso rompe la rama y cae sobre ti. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}."
+        ]
+      },
+      "loseLife_f": {
+        "forest": [
+          "**{{pet}}** parece querer jugar y se lanza desde lo alto de un árbol. Desafortunadamente, su peso rompe la rama y cae sobre ti. Pierdes **{{amount, number}}** {emote:unitValues.lostHealth}."
+        ]
+      },
+      "loseMoney_m": {
+        "mountain": [
+          "¡Mientras juegas con **{{pet}}**, este te empuja y hace caer tu bolsa en una grieta. Imposible recuperar esos **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ],
+        "swamp": [
+          "Mientras juegas con **{{pet}}**, este te empuja y hace caer tu bolsa en el fango. ¡Imposible recuperar esos **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ],
+        "coast": [
+          "Mientras juegas con **{{pet}}**, este te empuja y hace caer tu bolsa al agua. ¡Imposible recuperar esos **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ]
+      },
+      "loseMoney_f": {
+        "mountain": [
+          "¡Mientras juegas con **{{pet}}**, esta te empuja y hace caer tu bolsa en una grieta. Imposible recuperar esos **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ],
+        "swamp": [
+          "Mientras juegas con **{{pet}}**, esta te empuja y hace caer tu bolsa en el fango. ¡Imposible recuperar esos **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ],
+        "coast": [
+          "Mientras juegas con **{{pet}}**, esta te empuja y hace caer tu bolsa al agua. ¡Imposible recuperar esos **{{amount, number}}** {emote:unitValues.lostMoney}!"
+        ]
+      },
+      "loseTime_m": {
+        "settlement": [
+          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** :clock2: por el camino."
+        ]
+      },
+      "loseTime_f": {
+        "settlement": [
+          "Al entrar en un pueblo, oyes el rumor de que una mascota parecida a **{{pet}}** está atacando a los aldeanos. Al verte, los aldeanos se asustan de ti y de tu mascota, e inmediatamente te echan del pueblo. Como consecuencia de este percance, pierdes **{{amountDisplay}}** :clock2: por el camino."
+        ]
+      },
+      "loseLove_m": {
+        "settlement": [
+          "Cuando te acercas a un puesto, **{{pet}}** se queda mirando la comida puesta sobre una tabla. A pesar de su petición, decides continuar tu camino. **{{pet}}** te guarda rencor y está perdiendo un poco la fe en ti."
+        ]
+      },
+      "loseLove_f": {
+        "settlement": [
+          "Cuando te acercas a un puesto, **{{pet}}** se queda mirando la comida puesta sobre una tabla. A pesar de su petición, decides continuar tu camino. **{{pet}}** está resentida y está perdiendo un poco la fe en ti."
+        ]
+      }
+    }
+  },
+  "class": {
+    "attack": {
+      "winObject": {
+        "forest": [
+          "decides apoyarte en un árbol. Al sentarte, sientes un dolor agudo que te atraviesa la espalda. Te levantas a la velocidad del rayo y descubres qué te ha arañado:"
+        ]
+      },
+      "winWeapon": {
+        "ruins": [
+          "encuentras un antiguo fuerte en ruinas. Todavía en busca de equipo, decides registrarla. Tras un rápido recorrido por las instalaciones, parece que sólo la armería sigue intacta. En la armería, entre los objetos oxidados e inservibles, encuentras un arma que parece estar en buen estado."
+        ]
+      }
+    },
+    "defense": {
+      "winPotion": {
+        "forest": [
+          "se oye un fuerte impacto detrás de ti. Te giras de repente y un anciano aplastado contra el suelo bajo un árbol entra en tu campo de visión. Te alivia ver que sigue vivo, ya que emite un gemido grave. Entonces te das cuenta de que una caja llena de pociones idénticas ha caído con él. Sabiendo que no podría haber sobrevivido con su frágil complexión, deduces que se trata de pociones que aumentan la capacidad defensiva del cuerpo. No dispuesto a dejar pasar semejante oportunidad, coges el único frasco intacto y huyes del lugar, ajeno a las débiles quejas del anciano."
+        ]
+      },
+      "winArmor": {
+        "ruins": [
+          "encuentras un antiguo fuerte en ruinas. Todavía en busca de equipo, decides registrarla. Tras echar un rápido vistazo, parece que sólo la armería sigue intacta. En la armería, entre los objetos oxidados e inservibles, encuentras una armadura que parece estar en buen estado."
+        ]
+      }
+    },
+    "basic": {
+      "winItem": {
+        "forest": [
+          "ayudas a un leñador a cargar su leña. En agradecimiento, te da un objeto que encontró al pie de un árbol."
+        ],
+        "mountain": [
+          "ayudas a un pastor a bajar a una cabra subida a una roca. Te da las gracias con un objeto que encontró en la montaña."
+        ],
+        "desert": [
+          "compartes tu cantimplora con un viajero sediento. Rebusca en su bolsa y te da un objeto a cambio."
+        ],
+        "swamp": [
+          "una carreta está atascada en el barro, y ayudas a su conductor a sacarla. Aliviado, te ofrece un objeto de su carga."
+        ],
+        "coast": [
+          "unos pescadores te piden que les ayudes a subir una red demasiado pesada. No contiene ningún pez, solo un objeto que te regalan."
+        ],
+        "settlement": [
+          "te cruzas con un grupo de niños que juegan a perseguirse. Uno de ellos choca contigo y se pone a llorar. Sus padres se te acercan y te piden perdón, cosa que tú les concedes y ellos te dan un objeto que podría serte útil.",
+          "ves a una multitud de personas reunidas. Queriendo ver qué ocurre, te abres paso entre el grupo y descubres un objeto ensangrentado, de lo contrario la multitud que te rodea ya lo habría tocado. Te marchas como si nada con el objeto en tu poder."
+        ]
+      }
+    },
+    "other": {
+      "winItem": {
+        "forest": [
+          "decides apoyarte en un árbol. Al sentarte, sientes un dolor agudo en la espalda. Te levantas rápidamente y descubres... ¡un objeto!"
+        ],
+        "plains": [
+          "divisas una forma en una zanja. Intrigado, te acercas a la forma, que resulta ser un objeto que podría ser útil para el resto de tu aventura..."
+        ]
+      },
+      "winHealth": {
+        "plains": [
+          "te empuja un arado. Te interpela su propietario que te presenta sus disculpas diciendo que no te había visto debido a tu apariencia enjuta y te ofrece algunas provisiones, te restauras un poco y luego reemprendes tu camino. Ganas **{{amount, number}} {emote:unitValues.health}**."
+        ]
+      }
+    }
+  },
+  "findMission": {
+    "intrigue": {
+      "forest": [
+        "pasas junto a una cabaña de aspecto abandonado y rebuscas entre la pila de papeles que hay frente a la puerta. Allí descubres una propuesta de misión. Te armas de valor y vas a por ella:"
+      ],
+      "mountain": [
+        "hay una hoja atrapada bajo una piedra, al borde del sendero. Es una misión que nadie ha reclamado todavía:"
+      ],
+      "desert": [
+        "hay una tienda plantada en medio de la arena. Su ocupante busca precisamente a alguien para una misión:"
+      ],
+      "swamp": [
+        "una hoja de misión está clavada en un poste medio hundido en el barro. Nadie parece haberse atrevido a venir a descolgarla:"
+      ],
+      "ruins": [
+        "alguien ha grabado una misión en un viejo muro. La piedra es muy antigua, pero el grabado está recién hecho:"
+      ],
+      "plains": [
+        "un campesino te confía una misión, apoyado en su horca:"
+      ],
+      "coast": [
+        "una botella llega flotando hasta tus pies, con un mensaje dentro. No es una petición de auxilio, sino una misión:"
+      ],
+      "settlement": [
+        "hay un cartel clavado en la puerta de una casa. Propone una misión a quien quiera encargarse de ella:"
+      ]
+    }
+  },
+  "shop": {
+    "intro_m": {
+      "forest": [
+        "Durante un breve descanso apoyado contra un árbol, un hombre se te acerca y se presenta como viajante de comercio. El hombre, cuyo nombre es {{name}}, parece tener una oferta tentadora."
+      ],
+      "mountain": [
+        "En mitad de la subida, {{name}} ha montado su puesto y espera a los viajeros sin aliento. Este vendedor sabe elegir el momento y te propone una oferta especial."
+      ],
+      "desert": [
+        "Una tienda de colores se alza en medio de la arena. {{name}}, vendedor ambulante, te invita a entrar y te propone una oferta especial."
+      ],
+      "swamp": [
+        "La carreta de {{name}} está hundida en el barro hasta los ejes. Mientras espera ayuda, este vendedor ambulante te propone una oferta especial."
+      ],
+      "ruins": [
+        "{{name}} ha montado su puesto contra un viejo muro, al abrigo del viento. Este vendedor ambulante te propone una oferta especial."
+      ],
+      "plains": [
+        "{{name}} deja pastar a su burro junto a su carreta. Este vendedor ambulante te hace una seña y te propone una oferta especial."
+      ],
+      "coast": [
+        "Una barca cargada de mercancías está amarrada a la orilla del agua. {{name}}, vendedor ambulante, te hace señas para que te acerques y te propone una oferta especial."
+      ],
+      "settlement": [
+        "Los vecinos se agolpan alrededor de la carreta de {{name}}. En cuanto te ve, este vendedor ambulante te propone una oferta especial."
+      ]
+    },
+    "intro_f": {
+      "forest": [
+        "Durante un breve descanso contra un árbol, una mujer se te acerca y se presenta como vendedora ambulante. La mujer, cuyo nombre es {{name}}, parece tener una oferta tentadora."
+      ],
+      "mountain": [
+        "En mitad de la subida, {{name}} ha montado su puesto y espera a los viajeros sin aliento. Esta vendedora sabe elegir el momento y te propone una oferta especial."
+      ],
+      "desert": [
+        "Una tienda de colores se alza en medio de la arena. {{name}}, vendedora ambulante, te invita a entrar y te propone una oferta especial."
+      ],
+      "swamp": [
+        "La carreta de {{name}} está hundida en el barro hasta los ejes. Mientras espera ayuda, esta vendedora ambulante te propone una oferta especial."
+      ],
+      "ruins": [
+        "{{name}} ha montado su puesto contra un viejo muro, al abrigo del viento. Esta vendedora ambulante te propone una oferta especial."
+      ],
+      "plains": [
+        "{{name}} deja pastar a su burro junto a su carreta. Esta vendedora ambulante te hace una seña y te propone una oferta especial."
+      ],
+      "coast": [
+        "Una barca cargada de mercancías está amarrada a la orilla del agua. {{name}}, vendedora ambulante, te hace señas para que te acerques y te propone una oferta especial."
+      ],
+      "settlement": [
+        "Los vecinos se agolpan alrededor de la carreta de {{name}}. En cuanto te ve, esta vendedora ambulante te propone una oferta especial."
+      ]
+    }
+  },
+  "epicItemShop": {
+    "intro": {
+      "forest": [
+        "Durante un breve descanso bajo un árbol, aparece una figura misteriosa. Es Aldéric el anticuario, el vagabundo de lo insólito, dispuesto a sumergirte en una tentadora oferta.",
+        "Durante una pausa a la sombra de un gran árbol, un hombre distinguido se te acerca con una sonrisa amable. Es Aldéric el anticuario, un marchante de renombre. Su atuendo evoca una época pasada y te muestra con atención su colección de objetos antiguos expuestos en su carro."
+      ],
+      "mountain": [
+        "Aldéric el anticuario ha calzado su carro con una piedra, en mitad de la cuesta. Te pide que no toques la piedra por nada del mundo y luego te muestra uno de sus tesoros."
+      ],
+      "desert": [
+        "Una sombra se alarga sobre la arena y se detiene ante ti. Es la de Aldéric el anticuario, que empuja su carro desde hace horas y estaría encantado de aligerarlo."
+      ],
+      "ruins": [
+        "Aldéric el anticuario examina un viejo muro con lupa. Al verte, se aparta de él a regañadientes y te muestra una pieza mucho mejor conservada."
+      ],
+      "coast": [
+        "Aldéric el anticuario pone a secar sus tesoros a la orilla del agua, tras una travesía un poco húmeda. Uno de ellos bien podría interesarte."
+      ]
+    }
+  },
+  "dwarfPetFan": {
+    "intro": {
+      "forest": [
+        "El viento sopla suavemente por las mesetas que rodean el monte Celestrum cuando, de repente, una voz rocosa te llama. Talvar el Protector emerge de un bosquecillo, con su gastada bolsa de cuero repleta de semillas y remedios para criaturas heridas. Su rostro arrugado se ilumina cuando te acercas.",
+        "En los bosques cercanos al monte Celestrum, una decena de ardillas siguen en fila india a un viejo enano. Talvar el Amigo de las Bestias se detiene a tu altura, y las ardillas también."
+      ],
+      "mountain": [
+        "El aire puro de la montaña llena tus pulmones mientras caminas a la sombra del monte Celestrum. De repente, un melodioso silbido atrae tu atención: Talvar el Sabio emerge de un pequeño valle, acompañado de un enjambre de mariposas multicolores que danzan alrededor de su barba plateada.",
+        "Un viejo enano baja la cuesta con un cabrito en brazos y la madre pisándole los talones. Talvar el Protector deja al pequeño en el suelo, lo mira irse corriendo y te saluda con una gran sonrisa."
+      ],
+      "plains": [
+        "El viento sopla suavemente por las mesetas que rodean el monte Celestrum cuando, de repente, una voz rocosa te llama. Talvar el Protector emerge de un bosquecillo, con su gastada bolsa de cuero repleta de semillas y remedios para criaturas heridas. Su rostro arrugado se ilumina cuando te acercas.",
+        "En la ondulada llanura que se extiende al borde del monte Celestrum, distingues una figura encorvada que camina hacia ti, cojeando ligeramente. Talvar el Benévolo, famoso en toda la región por su devoción a los animales, te saluda con un amistoso gesto de su nudosa mano."
+      ]
+    }
+  },
+  "petFood": {
+    "intro": {
+      "badSmell_male": {
+        "forest": [
+          "Tu fiel compañero se detiene de repente, con las fosas nasales abiertas. Sus orejas se agudizan al percibir el hedor que emana de un oscuro bosquecillo. Algo asqueroso se está pudriendo allí, abandonado durante días quizás, y tu mascota parece fascinada por este hedor que haría retroceder a muchas criaturas."
+        ],
+        "mountain": [
+          "Tu fiel compañero se detiene, con las fosas nasales abiertas. Un olor espantoso sale de una grieta entre dos rocas. Donde tú retrocederías, tu mascota parece fascinada."
+        ],
+        "desert": [
+          "Tu fiel compañero se detiene, con las fosas nasales abiertas. Un olor espantoso sube de la arena, donde alguien ha enterrado algo, pero no lo bastante hondo. Donde tú retrocederías, tu mascota parece fascinada."
+        ],
+        "swamp": [
+          "Tu fiel compañero se detiene, con las fosas nasales abiertas. Un olor espantoso sube de una charca, mucho peor que el de la propia charca. Donde tú retrocederías, tu mascota parece fascinada."
+        ],
+        "ruins": [
+          "Tu fiel compañero se detiene, con las fosas nasales abiertas. Un olor espantoso sale de un viejo sótano derrumbado. Donde tú retrocederías, tu mascota parece fascinada."
+        ],
+        "plains": [
+          "Tu fiel compañero se detiene, con las fosas nasales abiertas. Un olor espantoso sale de un montón de heno. Donde tú retrocederías, tu mascota parece fascinada."
+        ],
+        "coast": [
+          "Tu fiel compañero se detiene, con las fosas nasales abiertas. Un olor espantoso sale de una red olvidada a la orilla del agua. Donde tú retrocederías, tu mascota parece fascinada."
+        ],
+        "settlement": [
+          "Tu fiel compañero se detiene, con las fosas nasales abiertas. Un olor espantoso sale de un barril, detrás de una casa. Donde tú retrocederías, tu mascota parece fascinada."
+        ]
+      },
+      "badSmell_female": {
+        "forest": [
+          "Tu fiel amiga se detiene de repente, con las fosas nasales abiertas. Sus orejas se agudizan al percibir un olor nauseabundo que emana de un oscuro bosquecillo. Algo asqueroso se está pudriendo allí, abandonado durante días quizás, y la bestia parece fascinada por este hedor que haría retroceder a muchas criaturas."
+        ],
+        "mountain": [
+          "Tu fiel amiga se detiene, con las fosas nasales abiertas. Un olor espantoso sale de una grieta entre dos rocas. Donde tú retrocederías, la bestia parece fascinada."
+        ],
+        "desert": [
+          "Tu fiel amiga se detiene, con las fosas nasales abiertas. Un olor espantoso sube de la arena, donde alguien ha enterrado algo, pero no lo bastante hondo. Donde tú retrocederías, la bestia parece fascinada."
+        ],
+        "swamp": [
+          "Tu fiel amiga se detiene, con las fosas nasales abiertas. Un olor espantoso sube de una charca, mucho peor que el de la propia charca. Donde tú retrocederías, la bestia parece fascinada."
+        ],
+        "ruins": [
+          "Tu fiel amiga se detiene, con las fosas nasales abiertas. Un olor espantoso sale de un viejo sótano derrumbado. Donde tú retrocederías, la bestia parece fascinada."
+        ],
+        "plains": [
+          "Tu fiel amiga se detiene, con las fosas nasales abiertas. Un olor espantoso sale de un montón de heno. Donde tú retrocederías, la bestia parece fascinada."
+        ],
+        "coast": [
+          "Tu fiel amiga se detiene, con las fosas nasales abiertas. Un olor espantoso sale de una red olvidada a la orilla del agua. Donde tú retrocederías, la bestia parece fascinada."
+        ],
+        "settlement": [
+          "Tu fiel amiga se detiene, con las fosas nasales abiertas. Un olor espantoso sale de un barril, detrás de una casa. Donde tú retrocederías, la bestia parece fascinada."
+        ]
+      },
+      "vegetarian_male": {
+        "forest": [
+          "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por un arbusto que bordea el sendero. Entre las hierbas silvestres y los helechos plateados, parece haber discernido algo comestible entre la vegetación."
+        ],
+        "mountain": [
+          "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por unas plantas agarradas a la roca. Parece haber visto allí algo de comer."
+        ],
+        "desert": [
+          "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por una mata verde que asoma de la arena. Parece haber visto allí algo de comer."
+        ],
+        "swamp": [
+          "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por unas plantas que crecen al borde de una charca. Parece haber visto allí algo de comer."
+        ],
+        "ruins": [
+          "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por un antiguo jardín, entre dos muros derrumbados. Parece haber visto allí algo de comer."
+        ],
+        "plains": [
+          "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por un bancal de verduras que nadie vigila. Parece haber visto allí algo de comer."
+        ],
+        "coast": [
+          "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por unas plantas que crecen a la orilla del agua. Parece haber visto allí algo de comer."
+        ],
+        "settlement": [
+          "Tu fiel mascota ralentiza el paso y ladea la cabeza, intrigada por un huerto, justo detrás de una valla. Parece haber visto allí algo de comer."
+        ]
+      },
+      "vegetarian_female": {
+        "forest": [
+          "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por un arbusto que bordea el sendero. Entre las hierbas silvestres y los helechos plateados, parece haber discernido algo comestible entre la vegetación."
+        ],
+        "mountain": [
+          "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por unas plantas agarradas a la roca. Parece haber visto allí algo de comer."
+        ],
+        "desert": [
+          "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por una mata verde que asoma de la arena. Parece haber visto allí algo de comer."
+        ],
+        "swamp": [
+          "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por unas plantas que crecen al borde de una charca. Parece haber visto allí algo de comer."
+        ],
+        "ruins": [
+          "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por un antiguo jardín, entre dos muros derrumbados. Parece haber visto allí algo de comer."
+        ],
+        "plains": [
+          "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por un bancal de verduras que nadie vigila. Parece haber visto allí algo de comer."
+        ],
+        "coast": [
+          "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por unas plantas que crecen a la orilla del agua. Parece haber visto allí algo de comer."
+        ],
+        "settlement": [
+          "Tu mascota ralentiza el paso y ladea la cabeza, intrigada por un huerto, justo detrás de una valla. Parece haber visto allí algo de comer."
+        ]
+      },
+      "meat_male": {
+        "forest": [
+          "Tu compañero se detiene en seco, con los músculos tensos y la mirada fija en un arbusto que acaba de moverse. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "mountain": [
+          "Tu compañero se detiene en seco, con los músculos tensos y la mirada fija en una sombra, entre dos rocas. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "desert": [
+          "Tu compañero se detiene en seco, con los músculos tensos y la mirada fija en un agujero en la arena. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "swamp": [
+          "Tu compañero se detiene en seco, con los músculos tensos, mirando fijamente y como un depredador una masa de agua que brilla bajo el sol poniente. Sus labios se curvan ligeramente, mostrando afilados colmillos, mientras olfatea el aire con absoluta concentración. Ha visto claramente a su presa..."
+        ],
+        "ruins": [
+          "Tu compañero se detiene en seco, con los músculos tensos y la mirada fija en un agujero al pie de un viejo muro. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "plains": [
+          "Tu compañero se detiene en seco, con los músculos tensos y la mirada fija en las hierbas altas, que acaban de moverse. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "coast": [
+          "Tu compañero se detiene en seco, con los músculos tensos, mirando fijamente y como un depredador una masa de agua que brilla bajo el sol poniente. Sus labios se curvan ligeramente, mostrando afilados colmillos, mientras olfatea el aire con absoluta concentración. Ha visto claramente a su presa..."
+        ],
+        "settlement": [
+          "Tu compañero se detiene en seco, con los músculos tensos y la mirada fija en la ventana abierta de una cocina. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ]
+      },
+      "meat_female": {
+        "forest": [
+          "Tu fiel bestia se detiene en seco, con los músculos tensos y la mirada fija en un arbusto que acaba de moverse. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "mountain": [
+          "Tu fiel bestia se detiene en seco, con los músculos tensos y la mirada fija en una sombra, entre dos rocas. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "desert": [
+          "Tu fiel bestia se detiene en seco, con los músculos tensos y la mirada fija en un agujero en la arena. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "swamp": [
+          "Tu fiel bestia se detiene en seco, con los músculos tensos, mirando con ojos intensos y depredadores una masa de agua que brilla bajo el sol poniente. Sus labios se curvan ligeramente, revelando afilados colmillos, mientras olfatea el aire con absoluta concentración. Ha visto claramente a su presa..."
+        ],
+        "ruins": [
+          "Tu fiel bestia se detiene en seco, con los músculos tensos y la mirada fija en un agujero al pie de un viejo muro. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "plains": [
+          "Tu fiel bestia se detiene en seco, con los músculos tensos y la mirada fija en las hierbas altas, que acaban de moverse. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ],
+        "coast": [
+          "Tu fiel bestia se detiene en seco, con los músculos tensos, mirando con ojos intensos y depredadores una masa de agua que brilla bajo el sol poniente. Sus labios se curvan ligeramente, revelando afilados colmillos, mientras olfatea el aire con absoluta concentración. Ha visto claramente a su presa..."
+        ],
+        "settlement": [
+          "Tu fiel bestia se detiene en seco, con los músculos tensos y la mirada fija en la ventana abierta de una cocina. Sus labios se curvan ligeramente. Ha visto claramente algo apetitoso..."
+        ]
+      }
+    },
+    "outcomes": {
+      "found_by_player_male": {
+        "forest": [
+          "Te acercas con cautela y, tras apartar las ramas y buscar meticulosamente en los recovecos durante **{{time}}** {emote:effects.occupied}, finalmente pones tus manos sobre **{{foodName}}**. Se lo ofreces a tu compañero, que lo acepta agradecido, devorando su presente con gruñidos de satisfacción."
+        ]
+      },
+      "found_by_player_female": {
+        "forest": [
+          "Te acercas con cautela y, tras apartar las ramas y buscar meticulosamente en los rincones y grietas **{{time}}** {emote:effects.occupied}, por fin pones tus manos sobre **{{foodName}}**. Se lo ofreces a tu fiel amiga, que lo acepta agradecida y devora su regalo con gruñidos de satisfacción."
+        ]
+      },
+      "found_by_pet_male": {
+        "forest": [
+          "Tu mascota salta ágilmente y desaparece en la espesura por un momento. Pronto vuelve hacia ti con un trote orgulloso y triunfante, sosteniendo **{{foodName}}** delicadamente entre sus colmillos. Sus ojos brillan de orgullo mientras se sienta a saborear su hallazgo con entusiastas ruidos de masticación."
+        ]
+      },
+      "found_by_pet_female": {
+        "forest": [
+          "Tu criatura salta ágilmente y desaparece en la espesura por un momento. Pronto vuelve hacia ti con un trote orgulloso y triunfante, sosteniendo **{{foodName}}** delicadamente entre sus colmillos. Sus ojos brillan de orgullo mientras se sienta a saborear su hallazgo con entusiastas ruidos de masticación."
+        ]
+      },
+      "found_anyway_male": {
+        "forest": [
+          "Justo cuando ibas a continuar tu camino sin preocuparte por esta distracción, tu fiel compañero salta de repente a los arbustos de alrededor. Sale victorioso con **{{foodName}}** que engulle inmediatamente con un apetito voraz, moviendo la cola con satisfacción."
+        ],
+        "plains": [
+          "Justo cuando ibas a continuar tu camino sin preocuparte por esta distracción, tu fiel compañero salta de repente a los arbustos de alrededor. Sale victorioso con **{{foodName}}** que engulle inmediatamente con un apetito voraz, moviendo la cola con satisfacción."
+        ]
+      },
+      "found_anyway_female": {
+        "forest": [
+          "Justo cuando estabas a punto de ponerte en camino sin preocuparte por esta distracción, tu fiel amiga salta de repente a los arbustos de alrededor. Sale victoriosa con **{{foodName}}** que engulle inmediatamente con un apetito voraz, moviendo la cola con satisfacción."
+        ],
+        "plains": [
+          "Justo cuando estabas a punto de ponerte en camino sin preocuparte por esta distracción, tu fiel amiga salta de repente a los arbustos de alrededor. Sale victoriosa con **{{foodName}}** que engulle inmediatamente con un apetito voraz, moviendo la cola con satisfacción."
+        ]
+      },
+      "player_failed": {
+        "forest": [
+          "Pasas **{{time}}** {emote:effects.occupied} agotadores momentos registrando meticulosamente los alrededores, apartando zarzas y espinos, revolviendo piedras y tocones podridos, pero a pesar de todos tus esfuerzos denodados, no encuentras nada que valga la pena. Este tiempo invertido resulta tan inútil como la búsqueda de un tesoro en un cofre vacío."
+        ]
+      },
+      "pet_failed_male": {
+        "forest": [
+          "Tu compañero se adentra con determinación en la espesura, para regresar unos instantes después con paso pesado, las orejas gachas y la cola colgando. Su mirada decepcionada y sus quejumbrosos chillidos delatan su fracaso: el rastro ha resultado infructuoso y sus esfuerzos no han producido más que amargura."
+        ]
+      },
+      "pet_failed_female": {
+        "forest": [
+          "Tu amiga se adentra decidida en la espesura y regresa unos instantes después con paso pesado, las orejas gachas y la cola colgando. Su mirada decepcionada y sus quejumbrosos chillidos delatan su fracaso: el rastro ha resultado infructuoso y sus esfuerzos no han producido más que amargura."
+        ]
+      }
+    },
+    "foodNames": {
+      "badSmell": {
+        "swamp": [
+          "un pez muerto con escamas verdosas flotando en un estanque estancado"
+        ]
+      },
+      "goodSmell": {
+        "ruins": [
+          "un éclair de chocolate abandonado en un muro bajo de piedra"
+        ],
+        "plains": [
+          "una pera dulce y jugosa de un huerto abandonado"
+        ],
+        "settlement": [
+          "un éclair de chocolate abandonado en un muro bajo de piedra"
+        ]
+      },
+      "vegetarian": {
+        "forest": [
+          "un puñado de bayas silvestres rebosantes de jugo dulce",
+          "una seta de bosque de color cobrizo que crece bajo un viejo roble",
+          "una manzana bermellón que cae de un manzano solitario",
+          "avellanas recién cortadas de sus cáscaras espinosas",
+          "brotes de helecho comestibles en primavera"
+        ],
+        "mountain": [
+          "un puñado de arándanos que crecían entre dos rocas"
+        ],
+        "desert": [
+          "un puñado de dátiles bien maduros",
+          "un trozo de cactus jugoso, sin una sola espina"
+        ],
+        "swamp": [
+          "un tallo de caña tierno y dulce"
+        ],
+        "ruins": [
+          "un higo maduro, caído de un árbol que crece entre las viejas piedras"
+        ],
+        "plains": [
+          "un puñado de bayas silvestres rebosantes de jugo dulce",
+          "una manzana bermellón que cae de un manzano solitario",
+          "una mazorca de maíz dorada que queda en un campo después de la cosecha",
+          "crujientes hojas de lechuga arrancadas de un huerto"
+        ],
+        "coast": [
+          "un manojo de algas bien frescas"
+        ],
+        "settlement": [
+          "crujientes hojas de lechuga arrancadas de un huerto"
+        ]
+      },
+      "meat": {
+        "forest": [
+          "un pez plateado que aún se retuerce en las aguas claras de un arroyo"
+        ],
+        "desert": [
+          "un lagarto adormilado sobre una piedra caliente"
+        ],
+        "swamp": [
+          "una rana bien rolliza"
+        ],
+        "coast": [
+          "un pez plateado que aún se retuerce en las aguas claras de un arroyo",
+          "un puñado de mejillones todavía cerrados"
+        ],
+        "settlement": [
+          "una loncha de jamón ahumado colgada en una despensa abierta"
+        ]
+      }
+    }
+  },
+  "badPet": {
+    "intro_male": {
+      "forest": [
+        "Un árbol refunfuña a tu paso. Un enano con la barba llena de hojas baja de él en cuanto ve a **{{pet}}**. Moltiar recoge una rama gruesa y la sopesa mirando fijamente a tu compañero."
+      ],
+      "mountain": [
+        "Emergiendo de detrás de una formación rocosa, un enano de aspecto enloquecido se planta delante de ti, bloqueándote el paso. Su mano derecha lleva las cicatrices de un antiguo mordisco. Mira fijamente **{{pet}}** con odio ardiente y desenvaina una daga astillada. Moltiar refunfuña que, a diferencia de su hermano Talvar, reconoce un incordio cuando lo ve.",
+        "Un gruñido gutural te sobresalta. Un fornido enano emerge de una grieta, su barba trenzada traquetea con gotas de hueso. En cuanto ve **{{pet}}**, su cara se tuerce de disgusto. Te señala con un dedo acusador, mientras con la otra mano sujeta con firmeza un hacha oxidada.",
+        "El estruendo de una piedra rodante te alerta de una presencia. Un enorme enano emerge de las sombras de un saliente rocoso, escrutando inmediatamente **{{pet}}** con palpable animosidad. Las cicatrices de sus antebrazos atestiguan dolorosos encuentros pasados. Empuña un garrote con gesto amenazador.",
+        "El olor a tierra y sudor rancio llega hasta ti antes incluso de que veas al asaltante. Un enano emerge de una grieta, con la piel curtida por el sol y las manos callosas aferradas a un pico. Su mirada se posa en **{{pet}}** y una fría rabia distorsiona sus rasgos. Le espeta que el idiota de su hermano debería ver lo que esos bichos le han hecho.",
+        "El suelo tiembla ligeramente bajo tus pies, anunciando la aproximación de una presencia masiva. Un imponente enano, más ancho que alto, emerge de un saliente rocoso. Su mirada recorre el camino y se posa en **{{pet}}** con un odio incandescente. Los músculos de sus brazos se crispan mientras levanta un pesado mazo de herrero."
+      ],
+      "desert": [
+        "Una duna se sacude delante de ti: un enano descansaba allí, enterrado hasta la barba. Moltiar escupe un poco de arena, descubre a **{{pet}}** y pierde al instante su buen humor. Empuña su pala y va derecho hacia tu compañero."
+      ],
+      "swamp": [
+        "Un enano cubierto de barro hasta la cintura chapotea hacia ti soltando maldiciones. Moltiar ya culpa a las ranas de todas sus desgracias, y ver a **{{pet}}** no mejora las cosas. Blande un remo, pero no hay ninguna barca a la vista."
+      ],
+      "ruins": [
+        "Sentado en un viejo muro, un enano va tirando sus piedras una a una. Al ver a **{{pet}}**, Moltiar se queda con la siguiente en la mano y la sopesa con una sonrisa malvada. Tu compañero se encoge detrás de ti."
+      ],
+      "plains": [
+        "Un enano cruza la llanura a grandes zancadas, perseguido por tres ovejas que parecen quererlo mucho. Moltiar se les escapa, se da de bruces con **{{pet}}** y estalla: es un bicho de más. Levanta su bastón hacia tu compañero."
+      ],
+      "coast": [
+        "Un enano pesca a la orilla del agua, con un cubo vacío a su lado. Moltiar se da la vuelta, ve a **{{pet}}** y por fin tiene a su culpable: es ese bicho el que espanta a los peces. Deja su caña y recoge su garrote."
+      ],
+      "settlement": [
+        "Un enano va de casa en casa para exigir la prohibición de los animales, y nadie le hace caso. Moltiar se da la vuelta, ve a **{{pet}}** y por fin tiene a alguien con quien hablar. Se remanga."
+      ]
+    },
+    "intro_female": {
+      "forest": [
+        "Un árbol refunfuña a tu paso. Un enano con la barba llena de hojas baja de él en cuanto ve a **{{pet}}**. Moltiar recoge una rama gruesa y la sopesa mirando fijamente a tu amiga."
+      ],
+      "mountain": [
+        "Emergiendo de detrás de una formación rocosa, un enano de aspecto enloquecido se planta delante de ti, bloqueándote el paso. Su mano derecha lleva las cicatrices de un antiguo mordisco. Mira fijamente **{{pet}}** con odio ardiente y desenvaina una daga astillada. Moltiar refunfuña que, a diferencia de su hermano Talvar, reconoce un incordio cuando lo ve.",
+        "Un gruñido gutural te sobresalta. Un fornido enano emerge de una grieta, su barba trenzada traquetea con gotas de hueso. En cuanto ve **{{pet}}**, su cara se tuerce de disgusto. Te señala con un dedo acusador, mientras con la otra mano sujeta con firmeza un hacha oxidada.",
+        "El estruendo de una piedra rodante te alerta de una presencia. Un enorme enano emerge de las sombras de un saliente rocoso, escrutando inmediatamente **{{pet}}** con palpable animosidad. Las cicatrices de sus antebrazos atestiguan dolorosos encuentros pasados. Empuña un garrote con gesto amenazador.",
+        "El olor a tierra y sudor rancio llega hasta ti antes incluso de que veas al asaltante. Un enano emerge de una grieta, con la piel curtida por el sol y las manos callosas aferradas a un pico. Su mirada se posa en **{{pet}}** y una fría rabia distorsiona sus rasgos. Le espeta que el idiota de su hermano debería ver lo que esos bichos le han hecho.",
+        "El suelo tiembla ligeramente bajo tus pies, anunciando la aproximación de una presencia masiva. Un imponente enano, más ancho que alto, emerge de un saliente rocoso. Su mirada recorre el camino y se posa en **{{pet}}** con un odio incandescente. Los músculos de sus brazos se crispan mientras levanta un pesado mazo de herrero."
+      ],
+      "desert": [
+        "Una duna se sacude delante de ti: un enano descansaba allí, enterrado hasta la barba. Moltiar escupe un poco de arena, descubre a **{{pet}}** y pierde al instante su buen humor. Empuña su pala y va derecho hacia tu amiga."
+      ],
+      "swamp": [
+        "Un enano cubierto de barro hasta la cintura chapotea hacia ti soltando maldiciones. Moltiar ya culpa a las ranas de todas sus desgracias, y ver a **{{pet}}** no mejora las cosas. Blande un remo, pero no hay ninguna barca a la vista."
+      ],
+      "ruins": [
+        "Sentado en un viejo muro, un enano va tirando sus piedras una a una. Al ver a **{{pet}}**, Moltiar se queda con la siguiente en la mano y la sopesa con una sonrisa malvada. Tu amiga se encoge detrás de ti."
+      ],
+      "plains": [
+        "Un enano cruza la llanura a grandes zancadas, perseguido por tres ovejas que parecen quererlo mucho. Moltiar se les escapa, se da de bruces con **{{pet}}** y estalla: es un bicho de más. Levanta su bastón hacia tu amiga."
+      ],
+      "coast": [
+        "Un enano pesca a la orilla del agua, con un cubo vacío a su lado. Moltiar se da la vuelta, ve a **{{pet}}** y por fin tiene a su culpable: es ese bicho el que espanta a los peces. Deja su caña y recoge su garrote."
+      ],
+      "settlement": [
+        "Un enano va de casa en casa para exigir la prohibición de los animales, y nadie le hace caso. Moltiar se da la vuelta, ve a **{{pet}}** y por fin tiene a alguien con quien hablar. Se remanga."
+      ]
+    },
+    "outcomes": {
+      "hide": {
+        "success_male": {
+          "mountain": [
+            "Rápidamente descubres un hueco en las rocas y escondes allí a **{{pet}}** antes de que el enano se dé cuenta. El enano, que ya no ve a la bestia, pierde interés y se aleja refunfuñando. Tu compañero aprecia tu discreción."
+          ]
+        },
+        "success_female": {
+          "mountain": [
+            "Rápidamente descubres un hueco en las rocas y escondes allí a **{{pet}}** antes de que el enano se dé cuenta. El enano, que ya no ve a la bestia, pierde interés y se aleja refunfuñando. Tu amiga aprecia tu discreción."
+          ]
+        }
+      }
+    }
+  },
+  "findMaterial": {
+    "typesStories": {
+      "wood": {
+        "forest": [
+          "te topas con una arboleda de troncos robustos y ramas flexibles, perfectos para recoger leña. Coges el hacha y empiezas a cortar."
+        ],
+        "mountain": [
+          "un árbol torcido por el viento ha caído atravesado en el sendero. Coges el hacha y cortas lo que puedes llevar."
+        ],
+        "desert": [
+          "encuentras los restos de un carro medio enterrado en la arena. Su madera está bien seca, y desmontas las mejores tablas."
+        ],
+        "swamp": [
+          "un viejo embarcadero se hunde en el fango. Recuperas las tablas antes de que desaparezca del todo."
+        ],
+        "ruins": [
+          "un viejo tejado se ha derrumbado entre los muros. Rebuscas en los escombros y sacas unas vigas todavía sanas."
+        ],
+        "plains": [
+          "un rayo ha derribado un árbol en medio de un campo. El campesino te deja coger lo que quieras, y sacas el hacha."
+        ],
+        "coast": [
+          "encuentras madera a la deriva que el agua ha dejado en la orilla, seca y sólida. Eliges los trozos más bonitos."
+        ],
+        "settlement": [
+          "un vecino está derribando su viejo granero y te invita a servirte. Eliges las mejores tablas."
+        ]
+      },
+      "metal": {
+        "forest": [
+          "una vieja trampa oxidada sigue atada a un tronco. La desactivas con un palo y luego la desmontas para quedarte con el metal."
+        ],
+        "mountain": [
+          "descubres un filón de mineral brillante incrustado en una pared rocosa, ideal para extraer metal. Sacas tu pico y empiezas a extraer el mineral de la pared rocosa."
+        ],
+        "desert": [
+          "una vieja armadura asoma de la arena. Su dueño ya no está dentro, y recuperas el metal."
+        ],
+        "swamp": [
+          "una rueda de carreta asoma del fango. Le quitas el aro de hierro y te quedas con el metal que todavía sirve."
+        ],
+        "ruins": [
+          "una vieja puerta yace entre las piedras. Le arrancas los herrajes y te quedas con el metal que todavía sirve."
+        ],
+        "plains": [
+          "la reja de un arado roto asoma de la tierra. La desentierras y te quedas con el metal que todavía sirve."
+        ],
+        "coast": [
+          "un ancla oxidada está tirada a la orilla del agua. Rompes los trozos que puedes llevar."
+        ],
+        "settlement": [
+          "un vecino se deshace de un montón de viejas herramientas oxidadas. Separas la chatarra y te quedas con el metal que todavía sirve."
+        ]
+      },
+      "rope": {
+        "desert": [
+          "encuentras una tienda enterrada en la arena, sin nadie dentro. Recuperas las cuerdas y la lona."
+        ],
+        "coast": [
+          "encuentras una vieja red varada a la orilla del agua. La desenredas y te quedas con las cuerdas más resistentes."
+        ]
+      },
+      "magic": {
+        "ruins": [
+          "unas runas brillan débilmente en una vieja piedra. Buscas componentes mágicos en los alrededores."
+        ]
+      },
+      "poison": {
+        "forest": [
+          "localizas un círculo de setas de colores demasiado vivos para ser comestibles. Las recoges con cuidado."
+        ],
+        "desert": [
+          "descubres un nido de escorpiones bajo una piedra. Recolectas su veneno con muchísimo cuidado."
+        ],
+        "swamp": [
+          "localizas plantas venenosas con hojas brillantes y flores de colores, así como un abrevadero, perfecto para recolectar sustancias tóxicas. Recoge con cuidado los elementos venenosos."
+        ]
+      }
+    }
+  },
+  "expeditionAdvice": {
+    "expeditionBonus": {
+      "pointsAndItem": {
+        "forest": [
+          "Velanna emerge de los matorrales y te observa con ojo aprobador. Siente el vínculo entre tú y **{{pet}}** a través del $t(models:talisman.anchor). Busca en su bolsa y saca un objeto que te tiende: un recuerdo de sus propias expediciones pasadas, para agradecerte tu confianza. ¡Ganas **{{bonusPoints}} {emote:unitValues.score}**!"
+        ]
+      }
+    },
+    "advice": {
+      "forest": [
+        "Descubres a Velanna sentada en un tocón, afilando su daga con gestos metódicos. Su mirada se posa sobre ti y te saluda con despreocupación. De todos modos se digna a explicarte que las expediciones prolongadas dan más recompensas, pero agotan las reservas de comida de tu gremio más rápidamente. Prueba el filo de su hoja en su pulgar, luego desaparece entre los árboles.",
+        "Velanna surge de detrás de un árbol, sobresaltándote. Sus ojos escrutan los tuyos con intensidad mientras te revela una verdad esencial: el afecto de un familiar determina su resistencia ante los peligros. Te explica que cuanto más fuerte es el vínculo entre amo y bestia, mayores son las posibilidades de éxito. Se sacude el polvo de su túnica de cuero y se va sin mirar atrás, dejándote asimilar esta enseñanza.",
+        "Velanna aparece al doblar un sendero, sosteniendo un $t(models:talisman.clone) brillando débilmente en su palma. Lo hace girar entre sus dedos callosos, con los ojos perdidos en el vacío. Te confía que algunos amos, después de años de práctica, logran crear un doble espectral de su compañero, permitiéndole combatir a su lado mientras explora tierras lejanas. Cierra el puño sobre el artefacto y desaparece en la sombra de los árboles.",
+        "Descubres a Velanna arrodillada cerca de un arroyo, trazando símbolos ancestrales en el barro húmedo. Levanta la vista hacia ti, sorprendida por tu intrusión, pero decide compartir un secreto raro. Te enseña que los aventureros más consumados han descubierto el arte de la clonación: su familiar puede existir en dos lugares simultáneamente, explorando el mundo mientras protege a su amo en combate. Borra sus dibujos con un gesto rápido y se aleja con paso silencioso.",
+        "Velanna emerge de los matorrales, con el rostro grave. Se acerca a ti y te advierte que los familiares sueñan con aventura en cuanto se perfila una expedición. Te explica que cancelar los preparativos o llamar a la bestia en pleno viaje rompe esta promesa sagrada. Clava su dedo en tu pecho y te advierte que cada traición deja una cicatriz en el corazón de tu compañero, y que la herida empeora con cada decepción."
+      ],
+      "mountain": [
+        "Al doblar un sendero rocoso, ves a Velanna agachada en la cima de una roca, escrutando el horizonte. Su mirada aguda se posa sobre ti y se digna a bajar de su percha. Te enseña que el terreno influye en las recompensas de expedición: las montañas esconden riquezas, los bosques forjan experiencia, mientras que explorar los pantanos complacerá al rey. Se aleja con paso silencioso, dejándote meditar sobre estas palabras."
+      ],
+      "swamp": [
+        "Descubres a Velanna arrodillada cerca de un arroyo, trazando símbolos ancestrales en el barro húmedo. Levanta la vista hacia ti, sorprendida por tu intrusión, pero decide compartir un secreto raro. Te enseña que los aventureros más consumados han descubierto el arte de la clonación: su familiar puede existir en dos lugares simultáneamente, explorando el mundo mientras protege a su amo en combate. Borra sus dibujos con un gesto rápido y se aleja con paso silencioso."
+      ],
+      "plains": [
+        "Velanna emerge de las hierbas altas, con aire grave, fijando el emblema de tu gremio en tu túnica. Te recuerda su importancia, ya que te permite tener acceso a un stock de comida para llenar la panza de tu familiar durante sus expediciones. ¡Este necesitará recuperar fuerzas regularmente para llevar a cabo su misión!"
+      ]
+    }
+  },
+  "altar": {
+    "intro": {
+      "forest": [
+        "en el recodo de un camino envuelto en niebla, un brillo dorado atrae tu mirada hacia un altar de piedra coronado con runas que palpitan con un resplandor ancestral. Un oráculo con el rostro oculto bajo un velo de lino oscuro permanece allí, inmóvil como una estatua. El aire crepita con antigua energía mientras te dice que el bote de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación.",
+        "un resplandor sobrenatural se filtra entre el follaje y te guía hasta un claro olvidado donde se alza un altar de granito veteado de oro. Las velas que lo rodean arden sin parpadear, como si el propio viento no se atreviera a perturbar este lugar sagrado. El oráculo que vigila el altar hace un gesto de bienvenida y te dice que el bote colectivo ha alcanzado **{{poolAmount, number}}** {{moneyEmote}} del **{{poolThreshold, number}}** {{moneyEmote}} necesario para despertar una bendición."
+      ],
+      "mountain": [
+        "un altar tallado en la roca te espera al final de una subida. El oráculo que lo vigila te da tiempo a recuperar el aliento y luego te dice que el bote de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación."
+      ],
+      "desert": [
+        "el viento aparta la arena y descubre poco a poco un altar de piedra, cuyas runas todavía brillan. Un oráculo velado barre sus escalones sin prisa, acostumbrado a volver a empezar. Te dice que el bote de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación."
+      ],
+      "swamp": [
+        "en el recodo de un camino envuelto en niebla, un brillo dorado atrae tu mirada hacia un altar de piedra coronado con runas que palpitan con un resplandor ancestral. Un oráculo con el rostro oculto bajo un velo de lino oscuro permanece allí, inmóvil como una estatua. El aire crepita con antigua energía mientras te dice que el bote de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación."
+      ],
+      "ruins": [
+        "antiguos susurros parecen emanar de la propia piedra cuando descubres un altar solitario, rodeado de hiedra y pálidos cristales. Un oráculo de ojos velados está de pie ante él, con las palmas abiertas al cielo. Sin dirigirte siquiera una mirada, te dice que hasta la fecha, **{{poolAmount, number}}** {{moneyEmote}} del **{{poolThreshold, number}}** {{moneyEmote}} necesario se han depositado en el hueco del altar."
+      ],
+      "plains": [
+        "un altar de piedra se alza solo en medio de la hierba, y ningún animal pasta a su alrededor. El oráculo que lo vigila te dice que el bote de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación."
+      ],
+      "coast": [
+        "un altar de piedra se alza a la orilla del agua, donde se reflejan sus runas. El oráculo velado que lo vigila te dice que el bote de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación."
+      ],
+      "settlement": [
+        "un altar de piedra se alza lejos de las casas, y los vecinos lo han cubierto de flores. El oráculo que lo vigila te dice que el bote de los viajeros asciende a **{{poolAmount, number}}** {{moneyEmote}} de los **{{poolThreshold, number}}** {{moneyEmote}} necesarios para la invocación."
+      ]
+    }
+  },
+  "farmer": {
+    "stories": {
+      "forest": [
+        "una granjera sale del bosque con una cesta de verduras, seguida por un conejo lleno de esperanza. Prefiere que las aproveches tú. "
+      ],
+      "mountain": [
+        "una granjera sube la cuesta con una cesta de verduras en cada brazo. Se llama Mylène y prefiere darte unas cuantas antes que cargar con todo hasta arriba. "
+      ],
+      "swamp": [
+        "una granjera empuja su carretilla por el barro, y la carretilla ya no quiere avanzar. La ayudas a sacarla, y ella insiste en darte las gracias. "
+      ],
+      "ruins": [
+        "una granjera cultiva unas hileras de verduras entre viejos muros, al abrigo del viento. Está tan orgullosa de su cosecha que insiste en compartirla. "
+      ],
+      "plains": [
+        "atraviesas un frondoso campo verde cuando una robusta granjera, de manos terrosas y amplia sonrisa, te llama desde su parcela. Se presenta como Mylène e insiste en que pruebes los frutos de su trabajo, negándose categóricamente a que te vayas con las manos vacías. ",
+        "al pasar por delante de una huerta cuidada con esmero, ves a una campesina que está recogiendo su cosecha. Al verte, se seca la frente con el dorso de la mano y trota hacia ti con los brazos cargados de provisiones. ",
+        "casi tropiezas con una cesta tirada en medio del camino. Una graciosa granjera sale de detrás de un seto y explica que siempre deja cestas con verduras para los viajeros que pasan por allí. "
+      ],
+      "coast": [
+        "una granjera enjuaga sus verduras a la orilla del agua y te hace señas para que te acerques. Dice llamarse Mylène y haber plantado demasiado este año. "
+      ],
+      "settlement": [
+        "una granjera vuelve del mercado con verduras sin vender. Prefiere dártelas antes que llevárselas de vuelta a casa. "
+      ]
+    }
+  },
+  "gardener": {
+    "stories": {
+      "first": {
+        "forest": [
+          "ves a un hombre arrodillado al pie de un árbol, con los dedos hundidos en la tierra. Se levanta al verte, se quita el polvo de las rodillas y te saluda cordialmente. Te dice que se llama Théobald y que ha dedicado su vida al arte de la jardinería. ",
+          "casi pisas una plantita cuidadosamente colocada al borde del sendero. Un anciano sale de un arbusto cercano, con aspecto falsamente indignado, antes de soltar una carcajada. Se presenta como Théobald, un maestro jardinero ambulante. "
+        ],
+        "mountain": [
+          "un anciano está colgado de una roca, con una mano tendida hacia una florecilla. Vuelve a bajar sin ella, pero encantado de haberla visto, y se presenta como Théobald, jardinero ambulante. "
+        ],
+        "desert": [
+          "un anciano riega un cactus gota a gota. Se presenta como Théobald, jardinero ambulante, y te explica que las plantas del desierto son las más educadas: nunca piden nada. "
+        ],
+        "swamp": [
+          "un anciano chapotea en el barro, con el pantalón remangado, y habla con unas cañas. Se presenta como Théobald, jardinero ambulante, y te aconseja que bajes la voz, porque son tímidas. "
+        ],
+        "ruins": [
+          "un anciano planta flores en las grietas de un viejo muro. Se presenta como Théobald, jardinero ambulante, y asegura que así las piedras se aburren menos. "
+        ],
+        "plains": [
+          "ves a un hombre arrodillado al pie de un árbol, con los dedos hundidos en la tierra. Se levanta al verte, se quita el polvo de las rodillas y te saluda cordialmente. Te dice que se llama Théobald y que ha dedicado su vida al arte de la jardinería. ",
+          "casi pisas una plantita cuidadosamente colocada al borde del sendero. Un anciano sale de un arbusto cercano, con aspecto falsamente indignado, antes de soltar una carcajada. Se presenta como Théobald, un maestro jardinero ambulante. "
+        ],
+        "coast": [
+          "un anciano llena su regadera a la orilla del agua, la vacía sobre una planta y vuelve a empezar. Se presenta como Théobald, jardinero ambulante, y aprovecha tu llegada para hacer una pausa. "
+        ],
+        "settlement": [
+          "un anciano poda los rosales de una casa que claramente no es la suya. Se presenta como Théobald, jardinero ambulante, y te explica que no ha podido evitarlo. "
+        ]
+      },
+      "recurring": {
+        "forest": [
+          "ves a un hombre arrodillado al pie de un árbol, con los dedos hundidos en la tierra. Théobald se levanta al verte, se sacude el polvo de las rodillas y te saluda cordialmente. ",
+          "casi pisas una plantita cuidadosamente colocada al borde del sendero. Théobald sale de un arbusto cercano, con aspecto falsamente indignado, antes de soltar una carcajada al reconocerte. "
+        ],
+        "mountain": [
+          "Théobald está colgado de una roca, con una mano tendida hacia una florecilla. El viejo jardinero vuelve a bajar sin ella, pero encantado de haberla visto, y te saluda cordialmente. "
+        ],
+        "desert": [
+          "Théobald riega un cactus gota a gota. El viejo jardinero te explica que las plantas del desierto son las más educadas: nunca piden nada. "
+        ],
+        "swamp": [
+          "Théobald chapotea en el barro, con el pantalón remangado, y habla con unas cañas. El viejo jardinero te aconseja que bajes la voz, porque son tímidas. "
+        ],
+        "ruins": [
+          "Théobald planta flores en las grietas de un viejo muro. El viejo jardinero te asegura que así las piedras se aburren menos. "
+        ],
+        "plains": [
+          "ves a un hombre arrodillado al pie de un árbol, con los dedos hundidos en la tierra. Théobald se levanta al verte, se sacude el polvo de las rodillas y te saluda cordialmente. ",
+          "casi pisas una plantita cuidadosamente colocada al borde del sendero. Théobald sale de un arbusto cercano, con aspecto falsamente indignado, antes de soltar una carcajada al reconocerte. "
+        ],
+        "coast": [
+          "Théobald llena su regadera a la orilla del agua, la vacía sobre una planta y vuelve a empezar. El viejo jardinero aprovecha tu llegada para hacer una pausa. "
+        ],
+        "settlement": [
+          "Théobald poda los rosales de una casa que claramente no es la suya. El viejo jardinero te explica que no ha podido evitarlo. "
         ]
       }
     }
