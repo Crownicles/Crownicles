@@ -14,6 +14,7 @@ import {
 } from "ws-packets/src/fromServer/collectors";
 import { AppIcons } from "@/src/AppIcons";
 import { CitySubmenuView } from "@/src/collectors/CitySubmenuView";
+import { needsCare } from "@/src/collectors/CityCare";
 import {
 	cityRowEnd as renderCityRowEnd,
 	cityRowSubtitle as renderCityRowSubtitle
@@ -50,7 +51,7 @@ type CityCollectorData = Extract<ReactionCollectorCreation["data"], { type: type
 export type CityEntry = {
 	reaction: ReactionCollectorReaction; index: number;
 };
-export type CitySubmenu = "home" | "homeBed" | "homeChest" | "homeGarden" | "homeCooking" | "homeUpgrade" | "notary" | "inn" | "enchanter" | "blacksmith" | "scrapDealer" | "royalBlacksmith" | "guild" | "guildFoodShop";
+export type CitySubmenu = "home" | "homeBed" | "homeChest" | "homeGarden" | "homeCooking" | "homeUpgrade" | "notary" | "inn" | "enchanter" | "blacksmith" | "scrapDealer" | "royalBlacksmith" | "guild" | "guildFoodShop" | "care";
 
 export type CityNavigationItem = {
 	kind: "navigation";
@@ -98,6 +99,12 @@ export type CityGroupingOptions = {
 	rentToClaim?: number;
 	shops?: CityMobileSnapshot["shops"];
 	guildFoodShop?: CityMobileSnapshot["guildFoodShop"];
+
+	/** What the city can treat, when the player needs care. */
+	care?: Pick<CityMobileSnapshot, "affectionSheet" | "health">;
+
+	/** What the player owes at the notary, which opens to them even with nothing to sell. */
+	notaryDebt?: CityMobileSnapshot["notaryDebt"];
 };
 export type CityGroupingState = {
 	groups: Record<CityGroup, CityListItem[]>;
@@ -202,8 +209,12 @@ function cityHomeOptions(snapshot: CityMobileSnapshot | undefined): Pick<CityGro
 }
 
 function cityGroupingOptions(data: CityCollectorData): Parameters<typeof groupCityEntries>[1] {
+	const { snapshot } = data.data;
 	return {
-		...cityServiceOptions(data), ...cityHomeOptions(data.data.snapshot)
+		...cityServiceOptions(data),
+		...cityHomeOptions(snapshot),
+		...needsCare(snapshot) && snapshot ? { care: snapshot } : {},
+		...snapshot?.notaryDebt ? { notaryDebt: snapshot.notaryDebt } : {}
 	};
 }
 

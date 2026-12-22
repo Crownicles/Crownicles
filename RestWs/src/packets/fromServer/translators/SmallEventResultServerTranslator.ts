@@ -1,3 +1,4 @@
+import { VeilTalismanConstants } from "../../../../../Lib/src/constants/VeilTalismanConstants";
 import { asyncMakeFromServerPacket } from "../../../../../WsPackets/src/MakePackets";
 import {
 	SmallEventResultData, SmallEventResultRes, SmallEventResultValue
@@ -29,6 +30,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /** Core objects that already have a WebSocket shape travel in that shape. */
 const OBJECT_FIELDS: Record<string, Record<string, (value: Record<string, unknown>) => unknown>> = {
 	SmallEventFindMissionPacket: { mission: value => missionData(value as BaseMission) }
+};
+
+/** Values a story quotes without its packet carrying them: the app reads them here rather than keep its own copy. */
+const QUOTED_VALUES: Record<string, SmallEventResultData> = {
+	SmallEventArenaVeteranPacket: {
+		requiredLevel: VeilTalismanConstants.MIN_LEVEL,
+		settingPrice: VeilTalismanConstants.SETTING_PRICE,
+		duelEnergyPercent: VeilTalismanConstants.DUEL_MINIMAL_ENERGY_PERCENT
+	}
 };
 
 const SCALAR_TYPES = new Set([
@@ -102,6 +112,7 @@ async function resultData(eventName: string, data: unknown): Promise<SmallEventR
 		return {};
 	}
 	return {
+		...QUOTED_VALUES[eventName],
 		...wireObject(data),
 		...enumNames(eventName, data),
 		...objectFields(eventName, data),

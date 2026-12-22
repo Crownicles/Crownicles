@@ -30,6 +30,7 @@ import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
 import { formatNumber } from "@/src/display/Amounts";
+import { kingGuardName } from "@/src/display/Fight";
 import { i18n } from "@/src/translations/i18n";
 import { joinFacts } from "@/src/display/Facts";
 import {
@@ -276,12 +277,14 @@ export function KingGuardRollRow({
 }: {
 	challenger: KingGuardChallenger; rank: number;
 }): ReactNode {
+	const styles = useStyles();
 	const link = playerLink(challenger, useRankingNavigation());
 	return <RankedRow line={{
 		rank,
 		name: challenger.name || i18n.t("error:unknownPlayer"),
 		sameContext: challenger.sameContext,
-		value: i18n.t("app:battle.level", { level: challenger.level }),
+		value: i18n.t("app:battle.level", { level: challenger.guard.level }),
+		meta: <View style={styles.meta}><Text style={styles.metaText} numberOfLines={1}>{kingGuardName(challenger.guard.id)}</Text></View>,
 		link
 	}} />;
 }

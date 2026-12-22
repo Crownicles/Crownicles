@@ -9,6 +9,15 @@ import { AppIcons } from "@/src/AppIcons";
 import { apartmentRentedHere } from "@/src/collectors/ApartmentBenefits";
 import { compactCityDescription } from "@/src/collectors/CityText";
 import {
+	debtRepayment, missingHealth
+} from "@/src/collectors/CityCare";
+import { ALTERATION_REMEDIES } from "ws-packets/src/objects/Affection";
+import {
+	affectionName, remedyOutcome
+} from "@/src/display/Affections";
+import { joinFacts } from "@/src/display/Facts";
+import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import {
 	cityItemName, enchantedItemForReaction, enchantmentTransferForReaction, itemSnapshotForReaction
 } from "@/src/collectors/CityItemPresentation";
 import { materialUnits } from "@/src/collectors/CityRecycleDetails";
@@ -59,16 +68,54 @@ function shopSubtitle(reaction: ReactionCollectorReaction): string {
 	return compactCityDescription(i18n.t(`commands:report.city.shops.${shopId}.description`));
 }
 
-function innSubtitle(reaction: ReactionCollectorReaction): string {
-	const data = reaction.data as {
-		energy?: number; health?: number;
+function catchUpSleep(minutes: number): string {
+	return i18n.t("app:city.subtitles.catchUpSleep", { time: formatDurationMinutes(minutes) });
+}
+
+function mealSubtitle(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string {
+	return joinFacts([i18n.t("app:city.subtitles.mealDetails", reaction.data as { energy: number }), remedyOutcome(snapshot?.affectionSheet, ALTERATION_REMEDIES.MEAL)]);
+}
+
+/** What the room really gives back, the affection of the player counted, or only the sleep they skipped. */
+function roomSubtitle(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string {
+	const {
+		innId, roomId, health
+	} = reaction.data as {
+		innId: string; roomId: string; health: number;
 	};
-	const detailKey = reaction.type === CITY_REACTION_KINDS.INN_MEAL ? "app:city.subtitles.mealDetails" : "app:city.subtitles.roomDetails";
-	return i18n.t(detailKey, data);
+	const healthGain = snapshot?.inns?.find(inn => inn.innId === innId)?.rooms?.find(room => room.roomId === roomId)?.healthGain;
+	return joinFacts([
+		snapshot?.catchUpSleepMinutes ? catchUpSleep(snapshot.catchUpSleepMinutes) : i18n.t("app:city.subtitles.roomDetails", { health: healthGain ?? health }),
+		remedyOutcome(snapshot?.affectionSheet, ALTERATION_REMEDIES.BED)
+	]);
+}
+
+function doctorSubtitle(snapshot: CityMobileSnapshot | undefined): string {
+	const missing = missingHealth(snapshot);
+	return joinFacts([
+		missing > 0 ? i18n.t("app:city.subtitles.roomDetails", { health: missing }) : null,
+		snapshot?.affectionSheet ? i18n.t("app:affection.cures", { affection: affectionName(snapshot.affectionSheet.affectionId) }) : null
+	]);
+}
+
+function debtSubtitle(snapshot: CityMobileSnapshot | undefined): string | undefined {
+	if (!snapshot?.notaryDebt) {
+		return undefined;
+	}
+	const { remaining } = debtRepayment(snapshot.notaryDebt);
+	return remaining === 0 ? i18n.t("app:city.debt.settles") : i18n.t("app:city.debt.leaves", { debt: formatMoney(remaining) });
 }
 
 function homeBedSubtitle(snapshot: CityMobileSnapshot | undefined, reaction: ReactionCollectorReaction): string | undefined {
-	return snapshot?.home?.owned ? i18n.t("commands:report.city.homes.bed.menuDescription", { health: snapshot.home.owned.bedHealthRegeneration }) : defaultSubtitle(reaction);
+	if (!snapshot?.home?.owned) {
+		return defaultSubtitle(reaction);
+	}
+	const cure = remedyOutcome(snapshot.affectionSheet, ALTERATION_REMEDIES.BED);
+	const health = snapshot.homeBedHealthGain ?? snapshot.home.owned.bedHealthRegeneration;
+	if (snapshot.catchUpSleepMinutes) {
+		return joinFacts([catchUpSleep(snapshot.catchUpSleepMinutes), cure]);
+	}
+	return cure && health === 0 ? cure : joinFacts([i18n.t("commands:report.city.homes.bed.menuDescription", { health }), cure]);
 }
 
 /** Leaving pays the stay: the points already guaranteed are said on the way out. */
@@ -81,8 +128,11 @@ type ContextualResolver = (reaction: ReactionCollectorReaction, snapshot: CityMo
 const CONTEXTUAL_RESOLVERS: Partial<Record<ReactionCollectorReaction["type"], ContextualResolver>> = {
 	[CITY_REACTION_KINDS.EXIT]: exitSubtitle,
 	[CITY_REACTION_KINDS.SHOP]: reaction => shopSubtitle(reaction),
-	[CITY_REACTION_KINDS.INN_MEAL]: reaction => innSubtitle(reaction),
-	[CITY_REACTION_KINDS.INN_ROOM]: reaction => innSubtitle(reaction),
+	[CITY_REACTION_KINDS.INN_MEAL]: mealSubtitle,
+	[CITY_REACTION_KINDS.INN_ROOM]: roomSubtitle,
+	[CITY_REACTION_KINDS.DOCTOR]: (_, snapshot) => doctorSubtitle(snapshot),
+	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: (_, snapshot) => debtSubtitle(snapshot),
+	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: () => i18n.t("app:city.subtitles.veilSetting"),
 	[CITY_REACTION_KINDS.HOME_BED]: (reaction, snapshot) => homeBedSubtitle(snapshot, reaction),
 	[CITY_REACTION_KINDS.APARTMENT_CLAIM_RENT]: (reaction, snapshot) => apartmentRentSubtitle(reaction, snapshot),
 	[CITY_REACTION_KINDS.APARTMENT_BUY]: (_, snapshot) => i18n.t(apartmentRentedHere(snapshot) ? "app:city.subtitles.buyApartmentRented" : "app:city.subtitles.buyApartmentFoothold")

@@ -13,7 +13,9 @@ const GAME_RULES_SECTIONS: Record<keyof GameRules, true> = {
 	cooldownHours: true,
 	apartment: true,
 	onboardingTrials: true,
-	kingChallenge: true
+	kingChallenge: true,
+	affections: true,
+	respawn: true
 };
 
 export function hasEveryGameRule(rules: Record<string, unknown>): boolean {

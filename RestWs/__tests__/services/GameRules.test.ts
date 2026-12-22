@@ -1,3 +1,4 @@
+import { COOKED_REMEDIES } from "../../../Lib/src/constants/AlterationConstants";
 import {
 	describe, expect, it
 } from "vitest";
@@ -57,5 +58,19 @@ describe("king's challenge rules sent to the app", () => {
 		expect(rules.tierRewards).toHaveLength(thresholds.length);
 		expect(rules.tierRewards.at(-1)).toEqual(KingChallengeConstants.REWARDS.at(-1));
 		expect(rules.tokenCap).toBe(TokensConstants.MAX);
+	});
+});
+
+describe("affection rules sent to the app", () => {
+	const {cookedRemedies, healthCapPercent} = buildGameRules().affections;
+
+	it("tell what every cooked remedy cures, and what one dose leaves of a fusion", () => {
+		expect(Object.keys(cookedRemedies)).toEqual(Object.values(COOKED_REMEDIES));
+		expect(cookedRemedies.hotSoup).toContainEqual({affectionId: "hypothermia"});
+		expect(cookedRemedies.hotSoup).toContainEqual({affectionId: "feverish", remainingAffectionId: "sick"});
+	});
+
+	it("give the health cap as a whole percentage", () => {
+		expect(Number.isInteger(healthCapPercent)).toBe(true);
 	});
 });

@@ -11,7 +11,13 @@ import {
 } from "@/src/display/PetDisplay";
 import { anyTranslation } from "@/src/translations/RandomTranslation";
 import { i18n } from "@/src/translations/i18n";
-import { joinParagraphs } from "@/src/display/Paragraphs";
+import {
+	joinLines, joinParagraphs
+} from "@/src/display/Paragraphs";
+import { questObjectives } from "@/src/display/Quests";
+import { extraDamageStory } from "@/src/display/Affections";
+import { ExtraDamage } from "ws-packets/src/objects/Affection";
+import { QuestStepObjective } from "ws-packets/src/objects/Quest";
 
 /**
  * The stories Discord tells for the small events that ask nothing of the player, rebuilt from the
@@ -346,6 +352,40 @@ function staffMemberStory(): string {
 	});
 }
 
+const VEIL_QUEST_STEPS = "commands:missions.quests.list.veilTalisman.steps";
+
+function veteranObjectives(data: Data): string | null {
+	return questObjectives(Array.isArray(data.objectives) ? data.objectives as QuestStepObjective[] : undefined);
+}
+
+/** Brann, the former champion of the arena: his story first, then the tasks that lead to the veil talisman. */
+const ARENA_VETERAN_STORIES: Record<string, StoryBuilder> = {
+	intro: data => i18n.tArray("smallEvents:arenaVeteran.intro")[(num(data, "introNumber") ?? 1) - 1] ?? "",
+	levelTooLow: data => {
+		const level = record(data, "levelTooLow") ?? {};
+		return any("arenaVeteran.levelTooLow", {
+			requiredLevel: num(data, "requiredLevel"), playerLevel: num(level, "playerLevel"), count: num(level, "tokens") ?? 0
+		});
+	},
+	stepEntrusted: data => joinParagraphs([t(`arenaVeteran.steps.${str(data, "stepId")}`, { price: num(data, "settingPrice") }), veteranObjectives(data)]),
+	reminder: data => joinParagraphs([
+		any("arenaVeteran.reminder"),
+		joinLines([str(data, "stepId") && t("arenaVeteran.reminderTask", { task: i18n.t(`${VEIL_QUEST_STEPS}.${str(data, "stepId")}.label`) }), veteranObjectives(data)])
+	])
+};
+
+function arenaVeteranStory(data: Data): string {
+	const interaction = str(data, "interaction") ?? "";
+	return ARENA_VETERAN_STORIES[interaction]?.(data) ?? any(`arenaVeteran.${interaction}`, { energyPercent: num(data, "duelEnergyPercent") });
+}
+
+function outcomeTimeGainStory(data: Data): string {
+	return t("outcomeTimeGain.story", {
+		story: i18n.t(`events:${num(data, "eventId")}.possibilities.${str(data, "possibilityId")}.timeGains.${str(data, "outcomeId")}`),
+		timeDisplay: duration(num(data, "amount"))
+	});
+}
+
 function withIntro(key: string, options?: (data: Data) => Record<string, unknown>): StoryBuilder {
 	return data => smallEventIntro() + any(key, options ? options(data) : {});
 }
@@ -354,6 +394,8 @@ const STORIES: Record<string, StoryBuilder> = {
 	advanceTime: withIntro("advanceTime.stories", data => ({
 		time: num(data, "amount"), timeDisplay: duration(num(data, "amount"))
 	})),
+	arenaVeteran: arenaVeteranStory,
+	outcomeTimeGain: outcomeTimeGainStory,
 	altarFirstEncounter: () => smallEventIntro() + t("altar.firstEncounter"),
 	bigBad: data => smallEventIntro() + (BIG_BAD_STORIES[str(data, "kind") ?? ""]?.(data) ?? ""),
 	boatAdvice: () => any("boatAdvice.intro", { advice: any("boatAdvice.advices") }),
@@ -426,8 +468,20 @@ export function smallEventIcon(key: string): string | undefined {
 	return AppIcons.getIconOrNull(`smallEvents.${ICON_KEYS[key] ?? key}`) ?? undefined;
 }
 
+/** The stories tell what the event itself gave: the coins a blessing added have their own line under them. */
+function withoutBlessingBonus(data: Data): Data {
+	const bonus = num(data, "moneyBlessingBonus");
+	if (!bonus) {
+		return data;
+	}
+	const field = num(data, "bonusMoney") === undefined ? "amount" : "bonusMoney";
+	return {
+		...data, [field]: (num(data, field) ?? 0) - bonus
+	};
+}
+
 /** The Discord story of an automatic small event, or null for an event Discord does not narrate. */
 export function smallEventStory(key: string, data: Data): string | null {
 	const story = STORIES[key];
-	return story ? story(data) : null;
+	return story ? joinParagraphs([story(withoutBlessingBonus(data)), extraDamageStory(record(data, "extraDamage") as ExtraDamage | undefined)]) : null;
 }

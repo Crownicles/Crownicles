@@ -1,3 +1,4 @@
+import { Effect } from "../../../../../Lib/src/types/Effect";
 import { fromServerTranslator } from "../FromServerTranslator";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerAffectionFallenPacket } from "../../../../../Lib/src/packets/events/PlayerAffectionFallenPacket";
@@ -16,6 +17,10 @@ function tell(news: AffectionNews): Promise<AffectionNewsRes> {
 	return asyncMakeFromServerPacket(AffectionNewsRes, { news });
 }
 
+function healingRestored(packet: PlayerAlterationEndedPacket): boolean {
+	return !packet.remainingAffectionId && Effect.getById(packet.alterationId)?.effects.healingMultiplier !== undefined;
+}
+
 export default class AffectionServerTranslator {
 	@fromServerTranslator(PlayerAffectionFallenPacket, AffectionNewsRes)
 	public static fallen(_context: PacketContext, packet: PlayerAffectionFallenPacket): Promise<AffectionNewsRes> {
@@ -31,6 +36,7 @@ export default class AffectionServerTranslator {
 			alterationId: packet.alterationId,
 			cause: packet.cause,
 			...packet.remainingAffectionId ? { remainingAffectionId: packet.remainingAffectionId } : {},
+			...healingRestored(packet) ? { healingRestored: true } : {},
 			...packet.healthRecovered ? { healthRecovered: packet.healthRecovered } : {},
 			...packet.healthAffectionShare ? { healthAffectionShare: packet.healthAffectionShare } : {}
 		});

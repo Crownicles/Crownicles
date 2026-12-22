@@ -1,0 +1,162 @@
+import { ReactNode } from "react";
+import {
+	Href, useRouter
+} from "expo-router";
+import {
+	AFFECTION_NEWS, AffectionNews
+} from "ws-packets/src/fromServer/character/AffectionRes";
+import { QuestUpdatedRes } from "ws-packets/src/fromServer/missions/QuestUpdatedRes";
+import {
+	QUEST_UPDATE_KINDS, QuestUpdateKind
+} from "ws-packets/src/objects/Quest";
+import { AppIcons } from "@/src/AppIcons";
+import { useAnnouncementTurn } from "@/src/components/useToastTurn";
+import {
+	Toast, ToastValue
+} from "@/src/design/Sections";
+import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import {
+	affectionEffects, affectionIcon, affectionName, healthShareStory
+} from "@/src/display/Affections";
+import { signedAmount } from "@/src/display/OutcomeEffects";
+import { joinLines } from "@/src/display/Paragraphs";
+import { plainStory } from "@/src/display/Markdown";
+import {
+	isQuestCompleted, questCounts, questIcon, questName, questStepLabel
+} from "@/src/display/Quests";
+import { ADVENTURE_QUESTS } from "@/src/navigation/AdventureTools";
+import { useBlessingAnnouncement } from "@/src/store/BlessingAnnouncementStore";
+import { useCityStayScore } from "@/src/store/CityStayScoreStore";
+import { useKingChallengeTierReached } from "@/src/store/KingChallengeStore";
+import { useLevelUp } from "@/src/store/LevelUpStore";
+import {
+	News, newsStore, useNews
+} from "@/src/store/NewsStore";
+import { i18n } from "@/src/translations/i18n";
+
+const TOAST_EMBLEM_SIZE = 24;
+
+type NewsToastContent = {
+	icon: string | null; title: string; subtitle?: string; value?: ToastValue; route?: Href;
+};
+
+function endedStory(news: Extract<AffectionNews, { type: typeof AFFECTION_NEWS.ENDED }>): string {
+	if (news.remainingAffectionId) {
+		return i18n.t("app:affection.partialCure", { affection: affectionName(news.remainingAffectionId) });
+	}
+	return plainStory(joinLines([
+		i18n.t(`models:alterations.ended.descriptions.${news.alterationId}`),
+		news.healthAffectionShare && healthShareStory(news.healthAffectionShare),
+		news.healingRestored && i18n.t("commands:report.status.healingRestored")
+	]));
+}
+
+function affectionToast(news: AffectionNews): NewsToastContent {
+	switch (news.type) {
+		case AFFECTION_NEWS.FALLEN: {
+			const { sheet } = news.notice;
+			return {
+				icon: affectionIcon(sheet.affectionId),
+				title: i18n.t(`app:affection.news.${news.notice.previousAffectionId === sheet.affectionId ? "prolonged" : "fallen"}`, { affection: affectionName(sheet.affectionId) }),
+				subtitle: plainStory(affectionEffects(sheet)[0] ?? i18n.t("app:affection.news.seeRemedies")),
+				route: "/"
+			};
+		}
+		case AFFECTION_NEWS.ENDED:
+			return {
+				icon: affectionIcon(news.alterationId),
+				title: i18n.t("app:affection.news.ended", { affection: affectionName(news.alterationId) }),
+				subtitle: endedStory(news),
+				...news.healthRecovered
+					? { value: {
+						amount: signedAmount(news.healthRecovered), unit: "health"
+					} }
+					: {}
+			};
+		case AFFECTION_NEWS.HEALTH_LOST:
+			return {
+				icon: affectionIcon(news.affectionId),
+				title: affectionName(news.affectionId),
+				subtitle: i18n.t("app:affection.news.healthLost"),
+				value: {
+					amount: signedAmount(-news.healthLost), unit: "lostHealth"
+				}
+			};
+		default:
+			return {
+				icon: affectionIcon(news.share.affectionId),
+				title: i18n.t("app:affection.news.healthAffected"),
+				subtitle: plainStory(healthShareStory(news.share))
+			};
+	}
+}
+
+const QUEST_TITLES: Record<QuestUpdateKind, string> = {
+	[QUEST_UPDATE_KINDS.OBTAINED]: "app:quests.toast.obtained",
+	[QUEST_UPDATE_KINDS.PROGRESSED]: "app:quests.toast.progressed",
+	[QUEST_UPDATE_KINDS.COMPLETED]: "app:quests.toast.completed"
+};
+
+function questToast({
+	quest, update
+}: QuestUpdatedRes): NewsToastContent {
+	const {
+		done, total
+	} = questCounts(quest);
+	const nextStep = quest.kind === "steps" && !isQuestCompleted(quest) ? questStepLabel(quest, quest.stepsDone) : null;
+	return {
+		icon: questIcon(quest),
+		title: i18n.t(QUEST_TITLES[update], { quest: questName(quest) }),
+		subtitle: nextStep
+			? plainStory(i18n.t("app:quests.toast.nextStep", { step: nextStep }))
+			: i18n.t("app:quests.toast.found", {
+				done, total
+			}),
+		route: ADVENTURE_QUESTS
+	};
+}
+
+function newsContent(news: News): NewsToastContent {
+	switch (news.kind) {
+		case "affection": return affectionToast(news.news);
+		case "quest": return questToast(news.update);
+		default: return {
+			icon: AppIcons.getIconOrNull("city.apartmentNotary.menu"),
+			title: i18n.t("commands:report.debt.title"),
+			subtitle: i18n.t("commands:report.debt.nowRepayable")
+		};
+	}
+}
+
+/** What happens to the character on its own, one piece of news at a time, once the gains of the moment have been told. */
+export function NewsToast(): ReactNode {
+	const router = useRouter();
+	const queued = useNews();
+	const myTurn = useAnnouncementTurn();
+	const gainsToldFirst = [
+		useLevelUp(),
+		useCityStayScore(),
+		useKingChallengeTierReached(),
+		useBlessingAnnouncement()
+	].some(Boolean);
+	if (!queued || !myTurn || gainsToldFirst) {
+		return null;
+	}
+	const {
+		icon, title, subtitle, value, route
+	} = newsContent(queued.news);
+	return <Toast
+		key={queued.id}
+		{...icon ? { emblem: <TwemojiIcon emoji={icon} size={TOAST_EMBLEM_SIZE} /> } : {}}
+		title={title}
+		{...subtitle ? { subtitle } : {}}
+		{...value ? { value } : {}}
+		onDismiss={newsStore.told}
+		{...route
+			? { onPress: (): void => {
+				newsStore.told();
+				router.navigate(route);
+			} }
+			: {}}
+	/>;
+}

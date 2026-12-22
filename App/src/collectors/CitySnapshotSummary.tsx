@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { CityMobileSnapshot } from "ws-packets/src/fromServer/collectors";
 import { AppIcons } from "@/src/AppIcons";
+import { CityCareSummary } from "@/src/collectors/CityCareSummary";
 import {
 	AMOUNT_UNITS, formatMoney, formatNumber
 } from "@/src/display/Amounts";
@@ -59,7 +60,7 @@ function renderHomeBedSummary(snapshot: CityMobileSnapshot): ReactNode {
 	if (!home || !snapshot.health) {
 		return null;
 	}
-	const rested = Math.min(snapshot.health.max, snapshot.health.current + home.bedHealthRegeneration);
+	const rested = Math.min(snapshot.health.max, snapshot.health.current + (snapshot.homeBedHealthGain ?? home.bedHealthRegeneration));
 	return <Figures items={[
 		{
 			caption: i18n.t("app:city.summary.health"), value: `${formatNumber(snapshot.health.current)} / ${formatNumber(snapshot.health.max)}`, unit: "health"
@@ -202,6 +203,7 @@ function renderGuildSummary(snapshot: CityMobileSnapshot): ReactNode {
 }
 
 const SUMMARY_RENDERERS: Partial<Record<CitySubmenu, SummaryRenderer>> = {
+	care: snapshot => <CityCareSummary snapshot={snapshot} />,
 	inn: renderInnSummary,
 	home: renderHomeSummary,
 	homeBed: renderHomeBedSummary,

@@ -20,6 +20,9 @@ export type AffectionNews =
 		cause: AlterationEndCause;
 		remainingAffectionId?: string;
 
+		/** The affection weakened the heals: they work again. */
+		healingRestored?: true;
+
 		/** Health recovered when the alteration ended (the sleep). */
 		healthRecovered?: number;
 		healthAffectionShare?: HealthAffectionShare;

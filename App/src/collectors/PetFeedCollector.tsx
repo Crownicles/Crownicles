@@ -20,7 +20,7 @@ import {
 	CircleAlert, Clock3, Utensils
 } from "@/src/design/FightIcons";
 import {
-	Note, Screen
+	Note, Screen, StoryNote
 } from "@/src/design/Primitives";
 import {
 	ActionBanner, BackButton, ENTRY_CHEVRONS, ExpandableEntry, ExpandableList, FullScreen, Lock, LockHint, Standing
@@ -73,6 +73,11 @@ function feedOptions(collector: ReactionCollectorCreation): FeedOption[] {
 			}
 		]
 		: []);
+}
+
+/** A hungry character swallows the next ration themself: worth knowing before serving it. */
+function ownerEatsRation({ data }: ReactionCollectorCreation): boolean {
+	return (data.type === PET_FEED_DATA_KINDS.GUILD || data.type === PET_FEED_DATA_KINDS.PERSONAL) && data.data.ownerEatsRation === true;
 }
 
 function foodName(food: PetFood): string {
@@ -138,6 +143,7 @@ function FeedMenu({
 			caption={i18n.t("app:pet.eyebrow")}
 			title={i18n.t("app:pet.care.feedPet", { pet: petName(pet) })}
 		/>
+		{ownerEatsRation(collector) ? <StoryNote>{i18n.t("models:alterations.effects.hungry")}</StoryNote> : null}
 		<ExpandableList>{options.map(option => {
 			const lock = feedLock(option, secondsLeft === 0);
 			const open = expanded === option.index;

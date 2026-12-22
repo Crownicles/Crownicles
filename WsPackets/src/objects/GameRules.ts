@@ -11,6 +11,27 @@ export type NumberRange = {
 	max: number;
 };
 
+/** An affection a cooked remedy cures, and what one dose leaves of it when it does not cure it all. */
+export type CuredAffection = {
+	affectionId: string;
+	remainingAffectionId?: string;
+};
+
+export type AffectionRules = {
+
+	/** The share of the maximum health, in percent, heals cannot exceed under the affections that cap it. */
+	healthCapPercent: number;
+
+	/** The health under which an affection that hurts little by little stops. */
+	lingeringLossMinHealth: number;
+
+	/** The minutes each point of a health potion takes off the affections it eases. */
+	healthPotionMinutesPerPoint: number;
+
+	/** What each cooked remedy cures, by remedy. */
+	cookedRemedies: Record<string, CuredAffection[]>;
+};
+
 /**
  * The game values the app needs before asking anything, read from Core's constants and sent with
  * the assets bundle: a balance change reaches installed apps without a store release.
@@ -57,4 +78,12 @@ export type GameRules = {
 	onboardingTrials: OnboardingTrial[];
 
 	kingChallenge: KingChallengeRules;
+
+	affections: AffectionRules;
+
+	respawn: {
+
+		/** How many big events back the dearest equipment worn counts in the repair bill of a death. */
+		repairBillMemoryBigEvents: number;
+	};
 };

@@ -12,7 +12,12 @@ import {
 	EntryRow, ExpandableList, Fact, Figure, Figures, Standing
 } from "@/src/design/Sections";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
-import { formatNumber } from "@/src/display/Amounts";
+import {
+	affectionIcon, affectionName, affectionTimeLeft
+} from "@/src/display/Affections";
+import {
+	formatMoney, formatNumber
+} from "@/src/display/Amounts";
 import { Theme } from "@/src/design/Theme";
 import { i18n } from "@/src/translations/i18n";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
@@ -80,6 +85,19 @@ function effectLabel(profile: ProfileRes): string {
 	return i18n.t("commands:profile.timeLeft.fieldValue", {
 		effectId: profile.effect.effect,
 		timeLeft: duration(profile.effect.timeLeft)
+	});
+}
+
+/** The profile counts the time left rather than the date of the end: it is measured from now. */
+function affectionLabel({
+	id, timeLeft, pendingTrigger
+}: NonNullable<ProfileRes["affection"]>): string {
+	return i18n.t("app:profile.values.affection", {
+		icon: affectionIcon(id) ?? "",
+		affection: affectionName(id),
+		timeLeft: affectionTimeLeft({
+			endTime: timeLeft, ...pendingTrigger ? { pendingTrigger } : {}
+		}, 0)
 	});
 }
 
@@ -365,6 +383,8 @@ export function ProfileView({
 		<ProfileStanding profile={profile} />
 		{lead}
 		{shouldDisplayEffectTime(profile) ? <Note>{effectLabel(profile)}</Note> : null}
+		{profile.affection ? <Note>{affectionLabel(profile.affection)}</Note> : null}
+		{profile.debt ? <Note>{i18n.t("app:profile.values.debt", { debt: formatMoney(profile.debt) })}</Note> : null}
 		<ProfileSections profile={profile} {...onPage ? { onPage } : {}} />
 		<ProfileBadges badges={profile.badges} {...onPage ? { onOpen: (): void => onPage("badges") } : {}} />
 		<Belongings profile={profile} {...onGuild ? { onGuild } : {}} />

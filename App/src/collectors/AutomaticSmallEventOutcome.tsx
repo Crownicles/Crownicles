@@ -10,7 +10,7 @@ import { formatNumber } from "@/src/display/Amounts";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import { materialName } from "@/src/display/Resources";
 import {
-	amountEffect, gainEffect, lossEffect, lostAmountEffect, presentEffects
+	amountEffect, gainEffect, lossEffect, lostAmountEffect, moneyEffects, presentEffects
 } from "@/src/display/OutcomeEffects";
 import {
 	smallEventIcon, smallEventKey, smallEventStory, spaceResultStory, spaceSkyWatchingStory
@@ -53,15 +53,32 @@ const SMALL_BAD_EFFECTS: Record<string, EffectsBuilder> = {
 	timeLost: data => [timeLost(num(data, "amount"))]
 };
 
+/** Stories already telling their own reward only leave out the coins a blessing added to it. */
+function blessingEffect(data: SmallEventResultData): (Effect | null)[] {
+	return moneyEffects(field("money"), num(data, "moneyBlessingBonus"), num(data, "moneyBlessingBonus"));
+}
+
+function consolationTokens(data: SmallEventResultData): number {
+	const { levelTooLow } = data;
+	return typeof levelTooLow === "object" && levelTooLow !== null && !Array.isArray(levelTooLow) ? num(levelTooLow, "tokens") : 0;
+}
+
 /** What each automatic small event did to the player, read from the fields its own packet defines. */
 const EFFECTS: Record<string, EffectsBuilder> = {
 	advanceTime: data => [gainEffect(i18n.t("app:adventure.automaticResults.fields.timeGained"), formatDurationMinutes(num(data, "amount")), { unit: "timeGain" })],
 	bigBad: data => BIG_BAD_EFFECTS[String(data.kind)]?.(data) ?? [],
 	smallBad: data => SMALL_BAD_EFFECTS[String(data.issue)]?.(data) ?? [],
-	dwarfPetFan: data => [amountEffect(field(data.isGemReward === true ? "gems" : "money"), num(data, "amount"), { gain: data.isGemReward === true ? "gem" : "money" })],
+	dwarfPetFan: data => data.isGemReward === true
+		? [amountEffect(field("gems"), num(data, "amount"), { gain: "gem" })]
+		: moneyEffects(field("money"), num(data, "amount"), num(data, "moneyBlessingBonus")),
+	class: blessingEffect,
+	pet: blessingEffect,
+	ultimateFoodMerchant: blessingEffect,
+	outcomeTimeGain: data => [gainEffect(i18n.t("app:adventure.automaticResults.fields.timeGained"), formatDurationMinutes(num(data, "amount")), { unit: "timeGain" })],
+	arenaVeteran: data => [amountEffect(field("tokens"), consolationTokens(data), { gain: "token" })],
 	expeditionAdvice: data => [
 		amountEffect(field("points"), num(data, "bonusPoints"), { gain: "score" }),
-		amountEffect(field("money"), num(data, "bonusMoney"), { gain: "money" }),
+		...moneyEffects(field("money"), num(data, "bonusMoney"), num(data, "moneyBlessingBonus")),
 		data.consolationTokenGiven === true ? amountEffect(field("tokens"), num(data, "consolationTokensAmount"), { gain: "token" }) : null
 	],
 	findMaterial: data => [gainEffect(i18n.t("app:adventure.choiceResults.fields.material"), `${formatNumber(num(data, "quantity"))} × ${materialName(Number(data.materialId))}`)],

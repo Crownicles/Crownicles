@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react";
-import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
+import {
+	ReportBigEventFightResultRes, ReportBigEventResultRes
+} from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
 import {
 	SmallEventLotteryLoseRes,
 	SmallEventLotteryNoAnswerRes,
@@ -21,17 +23,15 @@ import {
 	ReportUseTokensRefusedRes
 } from "ws-packets/src/fromServer/report/ReportTokenRes";
 import {
-	ReportBuyHealAcceptedRes,
-	ReportBuyHealCannotHealOccupiedRes,
-	ReportBuyHealNoAlterationRes,
-	ReportBuyHealRefusedRes
-} from "ws-packets/src/fromServer/report/ReportHealRes";
+	ACTIVITY_EXIT_OUTCOMES, ActivityExitRes
+} from "ws-packets/src/fromServer/report/ActivityExitRes";
 import {
 	ShopNoPetRes, ShopOutcome, ShopOutcomeRes, ShopPetCheckupRes
 } from "ws-packets/src/fromServer/shop/ShopRes";
 import {
 	ReportPveFightRefusedRes, ReportPveNoMonsterRes
 } from "ws-packets/src/fromServer/report/ReportPveFightRes";
+import type { ActivityLeft } from "@/src/components/ActivityExits";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 
 type Listener = () => void;
@@ -92,20 +92,6 @@ export type TokenOutcome =
 export type TokenOutcomeRequiringAcknowledgement = Exclude<TokenOutcome,
 	{ kind: "used" | "useRefused" | "merchantRefused" }>;
 
-export type HealOutcome =
-	| {
-		kind: "accepted"; packet: ReportBuyHealAcceptedRes;
-	}
-	| {
-		kind: "refused"; packet: ReportBuyHealRefusedRes;
-	}
-	| {
-		kind: "noAlteration"; packet: ReportBuyHealNoAlterationRes;
-	}
-	| {
-		kind: "cannotHealOccupied"; packet: ReportBuyHealCannotHealOccupiedRes;
-	};
-
 export type ShopResult =
 	| {
 		kind: "checkup"; packet: ShopPetCheckupRes;
@@ -128,6 +114,8 @@ export type PveFightOutcome = typeof PVE_FIGHT_OUTCOMES[keyof typeof PVE_FIGHT_O
 class ReportEventStore {
 	private outcome: ReportBigEventResultRes | null = null;
 
+	private bigEventFight: ReportBigEventFightResultRes | null = null;
+
 	private lotteryOutcome: LotteryOutcome | null = null;
 
 	private witchOutcome: SmallEventWitchResultRes | null = null;
@@ -138,7 +126,7 @@ class ReportEventStore {
 
 	private tokenOutcome: TokenOutcome | null = null;
 
-	private healOutcome: HealOutcome | null = null;
+	private activityExit: ActivityLeft | null = null;
 
 	private shopResult: ShopResult | null = null;
 
@@ -149,6 +137,7 @@ class ReportEventStore {
 	public constructor() {
 		const client = WebSocketClient.getInstance();
 		client.registerPushedPacketHandler(ReportBigEventResultRes.wireName, this.setOutcome);
+		client.registerPushedPacketHandler<ReportBigEventFightResultRes>(ReportBigEventFightResultRes.wireName, this.setBigEventFight);
 		client.registerPushedPacketHandler<SmallEventLotteryNoAnswerRes>(SmallEventLotteryNoAnswerRes.wireName, packet => this.setLotteryOutcome({
 			kind: "noAnswer", packet
 		}));
@@ -191,18 +180,7 @@ class ReportEventStore {
 		client.registerPushedPacketHandler<ReportTokenMerchantCharityAlreadyUsedRes>(ReportTokenMerchantCharityAlreadyUsedRes.wireName, packet => this.setTokenOutcome({
 			kind: "charityAlreadyUsed", packet
 		}));
-		client.registerPushedPacketHandler<ReportBuyHealAcceptedRes>(ReportBuyHealAcceptedRes.wireName, packet => this.setHealOutcome({
-			kind: "accepted", packet
-		}));
-		client.registerPushedPacketHandler<ReportBuyHealRefusedRes>(ReportBuyHealRefusedRes.wireName, packet => this.setHealOutcome({
-			kind: "refused", packet
-		}));
-		client.registerPushedPacketHandler<ReportBuyHealNoAlterationRes>(ReportBuyHealNoAlterationRes.wireName, packet => this.setHealOutcome({
-			kind: "noAlteration", packet
-		}));
-		client.registerPushedPacketHandler<ReportBuyHealCannotHealOccupiedRes>(ReportBuyHealCannotHealOccupiedRes.wireName, packet => this.setHealOutcome({
-			kind: "cannotHealOccupied", packet
-		}));
+		client.registerPushedPacketHandler<ActivityExitRes>(ActivityExitRes.wireName, this.receiveActivityExit);
 		client.registerPushedPacketHandler<ShopPetCheckupRes>(ShopPetCheckupRes.wireName, packet => this.setShopResult({
 			kind: "checkup", packet
 		}));
@@ -223,6 +201,8 @@ class ReportEventStore {
 
 	public readonly getSnapshot = (): ReportBigEventResultRes | null => this.outcome;
 
+	public readonly getBigEventFightSnapshot = (): ReportBigEventFightResultRes | null => this.bigEventFight;
+
 	public readonly getLotterySnapshot = (): LotteryOutcome | null => this.lotteryOutcome;
 
 	public readonly getWitchSnapshot = (): SmallEventWitchResultRes | null => this.witchOutcome;
@@ -233,7 +213,7 @@ class ReportEventStore {
 
 	public readonly getTokenSnapshot = (): TokenOutcome | null => this.tokenOutcome;
 
-	public readonly getHealSnapshot = (): HealOutcome | null => this.healOutcome;
+	public readonly getActivityExitSnapshot = (): ActivityLeft | null => this.activityExit;
 
 	public readonly getShopResultSnapshot = (): ShopResult | null => this.shopResult;
 
@@ -241,12 +221,13 @@ class ReportEventStore {
 
 	public readonly reset = (): void => {
 		this.outcome = null;
+		this.bigEventFight = null;
 		this.lotteryOutcome = null;
 		this.witchOutcome = null;
 		this.choiceOutcome = null;
 		this.automaticOutcome = null;
 		this.tokenOutcome = null;
-		this.healOutcome = null;
+		this.activityExit = null;
 		this.shopResult = null;
 		this.pveFightOutcome = null;
 		this.notify();
@@ -257,6 +238,14 @@ class ReportEventStore {
 			return;
 		}
 		this.outcome = null;
+		this.notify();
+	};
+
+	public readonly clearBigEventFight = (): void => {
+		if (this.bigEventFight === null) {
+			return;
+		}
+		this.bigEventFight = null;
 		this.notify();
 	};
 
@@ -300,11 +289,11 @@ class ReportEventStore {
 		this.notify();
 	};
 
-	public readonly clearHeal = (): void => {
-		if (this.healOutcome === null) {
+	public readonly clearActivityExit = (): void => {
+		if (this.activityExit === null) {
 			return;
 		}
-		this.healOutcome = null;
+		this.activityExit = null;
 		this.notify();
 	};
 
@@ -357,8 +346,17 @@ class ReportEventStore {
 		this.notify();
 	};
 
-	private readonly setHealOutcome = (outcome: HealOutcome): void => {
-		this.healOutcome = outcome;
+	/** A refusal is answered where the player asked: only an activity really left is a story. */
+	private readonly receiveActivityExit = ({ outcome }: ActivityExitRes): void => {
+		if (outcome.type !== ACTIVITY_EXIT_OUTCOMES.WOKE_UP && outcome.type !== ACTIVITY_EXIT_OUTCOMES.SET_OFF) {
+			return;
+		}
+		this.activityExit = outcome;
+		this.notify();
+	};
+
+	private readonly setBigEventFight = (outcome: ReportBigEventFightResultRes): void => {
+		this.bigEventFight = outcome;
 		this.notify();
 	};
 
@@ -385,6 +383,10 @@ export function useBigEventOutcome(): ReportBigEventResultRes | null {
 	return useSyncExternalStore(reportEventStore.subscribe, reportEventStore.getSnapshot, reportEventStore.getSnapshot);
 }
 
+export function useBigEventFightOutcome(): ReportBigEventFightResultRes | null {
+	return useSyncExternalStore(reportEventStore.subscribe, reportEventStore.getBigEventFightSnapshot, reportEventStore.getBigEventFightSnapshot);
+}
+
 export function useLotteryOutcome(): LotteryOutcome | null {
 	return useSyncExternalStore(reportEventStore.subscribe, reportEventStore.getLotterySnapshot, reportEventStore.getLotterySnapshot);
 }
@@ -405,8 +407,8 @@ export function useTokenOutcome(): TokenOutcome | null {
 	return useSyncExternalStore(reportEventStore.subscribe, reportEventStore.getTokenSnapshot, reportEventStore.getTokenSnapshot);
 }
 
-export function useHealOutcome(): HealOutcome | null {
-	return useSyncExternalStore(reportEventStore.subscribe, reportEventStore.getHealSnapshot, reportEventStore.getHealSnapshot);
+export function useActivityExitOutcome(): ActivityLeft | null {
+	return useSyncExternalStore(reportEventStore.subscribe, reportEventStore.getActivityExitSnapshot, reportEventStore.getActivityExitSnapshot);
 }
 
 export function useShopResult(): ShopResult | null {

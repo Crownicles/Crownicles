@@ -52,6 +52,7 @@ import { missionDate } from "@/src/display/Missions";
 import {
 	LeagueClaimant, leagueRewardLock
 } from "@/src/display/Leagues";
+import { kingGuardName } from "@/src/display/Fight";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -208,7 +209,7 @@ function KingGuardHistoryEntry({ entry }: { entry: KingGuardFightHistoryEntry })
 	return <View style={styles.history}>
 		<View style={styles.emblem}><Swords size={18} color={colors.muted} /></View>
 		<View style={styles.body}>
-			<Text style={styles.title} numberOfLines={1}>{i18n.t("commands:fight.kingGuard.name")}</Text>
+			<Text style={styles.title} numberOfLines={1}>{kingGuardName(entry.kingGuard.id)}</Text>
 			<Text style={[styles.result, { color: colors[RESULT_COLORS[entry.result]] }]}>{i18n.t(RESULT_LABELS[entry.result])}</Text>
 			<View style={styles.meta}>
 				{classIcon ? <TwemojiIcon emoji={classIcon} size={12} /> : null}
@@ -260,12 +261,16 @@ function FightHistoryList({ history }: { history: FightHistoryEntry[] }): ReactN
 function KingGuardRecordStanding({ stats }: { stats: KingGuardFightStats }): ReactNode {
 	const icon = AppIcons.getIconOrNull("fightCommand.crossedSwords");
 	const { record } = stats;
-	const levelsAbove = record ? record.level - stats.playerLevel : 0;
+	const levelsAbove = record ? record.guard.level - stats.playerLevel : 0;
 	return <Standing
 		testID="king-guard-record"
 		{...icon ? { emblem: <TwemojiIcon emoji={icon} size={40} /> } : {}}
 		caption={i18n.t("app:arena.kingGuards.record")}
-		title={record ? i18n.t("app:arena.kingGuards.beaten", { level: record.level }) : i18n.t("app:arena.kingGuards.noRecord")}
+		title={record
+			? i18n.t("app:arena.kingGuards.beaten", {
+				guard: kingGuardName(record.guard.id), level: record.guard.level
+			})
+			: i18n.t("app:arena.kingGuards.noRecord")}
 		{...levelsAbove > 0 ? { subtitle: i18n.t("app:arena.kingGuards.aboveLevel", { count: levelsAbove }) } : {}}
 	/>;
 }
@@ -293,9 +298,6 @@ export function KingGuardStatsContent({ stats }: { stats: KingGuardFightStats })
 					value: i18n.t("app:arena.kingGuards.rankOf", {
 						rank: formatNumber(record.rank), challengers: formatNumber(record.challengers)
 					})
-				},
-				{
-					caption: i18n.t("app:arena.kingGuards.recordsBroken"), value: formatNumber(record.recordsBroken)
 				}
 			]} />
 			: null}

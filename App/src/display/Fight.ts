@@ -25,12 +25,19 @@ export function fighterSubtitle(fighter: FightParticipant): string {
 	return [classLabel, level].filter(Boolean).join(" · ");
 }
 
+/** A guard of the king's library goes by a first name; those fought before it existed have none. */
+export function kingGuardName(guardId: number | undefined): string {
+	return guardId === undefined
+		? i18n.t("commands:fight.kingGuard.name")
+		: i18n.t("commands:fight.kingGuard.displayName", { name: i18n.t(`kingGuards:names.${guardId}`) });
+}
+
 export function fighterName(fighter: FightParticipant): string {
 	if (fighter.isSelf) {
 		return i18n.t("app:arena.you");
 	}
 	if (fighter.isKingGuard) {
-		return i18n.t("commands:fight.kingGuard.name");
+		return kingGuardName(fighter.kingGuardId);
 	}
 	if (fighter.monsterId) {
 		return i18n.t(`models:monsters.${fighter.monsterId}.name`, { defaultValue: i18n.t("app:arena.opponent") });

@@ -2,6 +2,9 @@ import {
 	CITY_REACTION_KINDS, CityMobileSnapshot, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
 import {
+	bedCuresAffection, cityStateLock, debtRepayment
+} from "@/src/collectors/CityCare";
+import {
 	enchantmentTransferForReaction, itemSnapshotForReaction
 } from "@/src/collectors/CityItemPresentation";
 import {
@@ -27,15 +30,22 @@ function healthFull(snapshot: CityMobileSnapshot | undefined): boolean {
 	return snapshot?.health !== undefined && snapshot.health.current >= snapshot.health.max;
 }
 
+/** A player in full health still has a use for their bed when it cures them, or makes up for the sleep they skipped. */
+export function bedHasNothingToGive(snapshot: CityMobileSnapshot | undefined): boolean {
+	return healthFull(snapshot) && !bedCuresAffection(snapshot) && !snapshot?.catchUpSleepMinutes;
+}
+
 const DIRECT_AVAILABILITY: Partial<Record<ReactionCollectorReaction["type"], AvailabilityResolver>> = {
 	[CITY_REACTION_KINDS.INN_MEAL]: (snapshot, now) => servedNow(snapshot?.innCooldowns?.mealAvailableAt, now),
 	[CITY_REACTION_KINDS.INN_ROOM]: (snapshot, now) => servedNow(snapshot?.innCooldowns?.roomAvailableAt, now),
-	[CITY_REACTION_KINDS.HOME_BED]: (snapshot, now) => servedNow(snapshot?.innCooldowns?.roomAvailableAt, now) && !healthFull(snapshot),
+	[CITY_REACTION_KINDS.HOME_BED]: (snapshot, now) => servedNow(snapshot?.innCooldowns?.roomAvailableAt, now) && !bedHasNothingToGive(snapshot),
 	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: snapshot => snapshot?.guildDomainNotary?.canAfford ?? true,
 	[CITY_REACTION_KINDS.APARTMENT_BUY]: snapshot => snapshot?.apartmentNotary?.forSale?.canAfford ?? true,
 	[CITY_REACTION_KINDS.BUY_HOME]: snapshot => homeManageAvailability(snapshot, manage => manage.canBuy),
 	[CITY_REACTION_KINDS.UPGRADE_HOME]: snapshot => homeManageAvailability(snapshot, manage => manage.canUpgrade),
 	[CITY_REACTION_KINDS.MOVE_HOME]: snapshot => homeManageAvailability(snapshot, manage => manage.canMove),
+	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: snapshot => !snapshot?.notaryDebt || debtRepayment(snapshot.notaryDebt).amount > 0,
+	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: snapshot => snapshot?.royalBlacksmith?.veilSetting?.canAfford ?? true,
 	[CITY_REACTION_KINDS.GARDEN_HARVEST]: snapshot => snapshot?.home?.owned?.garden?.eligibility.canHarvest ?? true,
 	[CITY_REACTION_KINDS.GARDEN_WATER]: snapshot => snapshot?.home?.owned?.garden?.eligibility.canWaterGarden ?? true,
 	[CITY_REACTION_KINDS.GARDEN_COMPOST]: snapshot => snapshot?.home?.owned?.garden?.eligibility.canCompost ?? true
@@ -72,6 +82,9 @@ function equipmentAvailability(reaction: ReactionCollectorReaction, snapshot: Ci
 }
 
 export function cityReactionAvailable(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined, now: number): boolean {
+	if (cityStateLock(reaction, snapshot)) {
+		return false;
+	}
 	const direct = directAvailability(reaction, snapshot, now);
 	if (direct !== undefined) {
 		return direct;

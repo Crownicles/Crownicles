@@ -17,9 +17,17 @@ export const ADVENTURE_MISSIONS: Href = {
 export const MISSIONS_VIEW_PARAM = "missionsView";
 
 export const MISSIONS_VIEWS = {
-	MISSIONS: "missions", KING_CHALLENGE: "kingChallenge"
+	MISSIONS: "missions", QUESTS: "quests", KING_CHALLENGE: "kingChallenge"
 } as const;
 export type MissionsView = typeof MISSIONS_VIEWS[keyof typeof MISSIONS_VIEWS];
+
+/** The quests are a view of the missions, as on Discord. */
+export const ADVENTURE_QUESTS: Href = {
+	pathname: "/",
+	params: {
+		[ADVENTURE_TOOL_PARAM]: ADVENTURE_TOOL_NAMES.MISSIONS, [MISSIONS_VIEW_PARAM]: MISSIONS_VIEWS.QUESTS
+	}
+};
 
 /** The king's challenge is a view of the missions, as on Discord. */
 export const ADVENTURE_KING_CHALLENGE: Href = {

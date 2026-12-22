@@ -41,6 +41,11 @@ import {
 } from "@/src/display/PetDisplay";
 import { fightActionName } from "@/src/display/Fight";
 import { biomeName } from "@/src/display/PetExpedition";
+import {
+	AFFECTION_PERSPECTIVES, fightAffection
+} from "@/src/display/FightAffections";
+import { choicesMasked } from "@/src/collectors/ChoiceWarnings";
+import { splitLeadingEmoji } from "@/src/design/TwemojiText";
 
 const SEX_CONTEXTS = {
 	MALE: "male",
@@ -206,6 +211,9 @@ const ACCEPT_LABELS: Partial<Record<ReactionCollectorData["type"], ChoiceLabel>>
 	[SMALL_EVENT_DATA_KINDS.LIMOGES]: {
 		icon: "collectors.accept", key: "app:common.yes"
 	},
+	[SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL]: {
+		icon: "pveFights.startFight", key: "app:adventure.pveFight.start"
+	},
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: {
 		icon: "pveFights.startFight", key: "app:adventure.pveFight.start"
 	}
@@ -220,6 +228,9 @@ const REFUSE_LABELS: Partial<Record<ReactionCollectorData["type"], ChoiceLabel>>
 	},
 	[SMALL_EVENT_DATA_KINDS.LIMOGES]: {
 		icon: "collectors.refuse", key: "app:common.no"
+	},
+	[SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL]: {
+		icon: "pveFights.waitABit", key: "app:collector.arenaVeteranDuel.refuse"
 	},
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: {
 		icon: "pveFights.waitABit", key: "app:adventure.pveFight.wait"
@@ -272,6 +283,7 @@ function makeChoosableHandler<Kind extends ReactionCollectorReaction["type"]>(
 const COLLECTOR_TITLE_HANDLERS: Record<ReactionCollectorData["type"], () => string> = {
 	[PLAYER_UTILITY_DATA_KINDS.UNLOCK]: () => i18n.t("app:utilities.unlock"),
 	[PLAYER_UTILITY_DATA_KINDS.BOAT]: () => i18n.t("app:utilities.boat"),
+	[PLAYER_UTILITY_DATA_KINDS.RESPAWN]: () => i18n.t("app:death.terms.title"),
 	[FIGHT_DATA_KINDS.CONFIRM]: () => i18n.t("app:arena.confirm"),
 	[FIGHT_DATA_KINDS.ACTION]: () => i18n.t("app:arena.action"),
 	[GUILD_DATA_KINDS.INVITE]: () => i18n.t("app:guild.invitation"),
@@ -306,6 +318,7 @@ const COLLECTOR_TITLE_HANDLERS: Record<ReactionCollectorData["type"], () => stri
 	[SMALL_EVENT_DATA_KINDS.LIMOGES]: () => smallEventTitle("app:collector.titles.limoges", "smallEvents.limoges"),
 	[SMALL_EVENT_DATA_KINDS.LOTTERY]: () => smallEventTitle("app:collector.titles.lottery", "smallEvents.lottery"),
 	[SMALL_EVENT_DATA_KINDS.PET_FOOD]: () => smallEventTitle("app:collector.titles.petFood", "smallEvents.petFood"),
+	[SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL]: () => smallEventTitle("app:collector.titles.arenaVeteranDuel", "smallEvents.arenaVeteran"),
 	[SMALL_EVENT_DATA_KINDS.PVE_ISLAND]: () => smallEventTitle("app:collector.pveIsland.title", "smallEvents.goToPVEIsland"),
 	[SMALL_EVENT_DATA_KINDS.SHOP]: () => smallEventTitle("app:collector.titles.shopSmallEvent", "smallEvents.shop"),
 	[SMALL_EVENT_DATA_KINDS.EPIC_SHOP]: () => smallEventTitle("app:collector.titles.epicShopSmallEvent", "smallEvents.epicItemShop"),
@@ -315,7 +328,6 @@ const COLLECTOR_TITLE_HANDLERS: Record<ReactionCollectorData["type"], () => stri
 	[ITEM_DATA_KINDS.ACCEPT]: () => smallEventTitle("app:collector.titles.itemAccept", "collectors.warning"),
 	[REPORT_COLLECTOR_DATA_KINDS.DESTINATION]: () => i18n.t("app:collector.titles.destination"),
 	[REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS]: () => i18n.t("app:adventure.tokens.use.title"),
-	[REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL]: () => i18n.t("app:adventure.heal.use.title"),
 	[REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT]: () => i18n.t("app:adventure.tokens.merchant.title"),
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: () => smallEventTitle("app:adventure.pveFight.title", "pveFights.startFight"),
 	[CITY_DATA_KINDS.CITY]: () => i18n.t("app:collector.titles.city"),
@@ -328,6 +340,7 @@ const COLLECTOR_TITLE_HANDLERS: Record<ReactionCollectorData["type"], () => stri
 const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], DataHandler> = {
 	[PLAYER_UTILITY_DATA_KINDS.UNLOCK]: () => undefined,
 	[PLAYER_UTILITY_DATA_KINDS.BOAT]: () => undefined,
+	[PLAYER_UTILITY_DATA_KINDS.RESPAWN]: () => undefined,
 	[FIGHT_DATA_KINDS.CONFIRM]: () => undefined,
 	[FIGHT_DATA_KINDS.ACTION]: () => undefined,
 	[GUILD_DATA_KINDS.INVITE]: () => undefined,
@@ -350,7 +363,8 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 	[DAILY_BONUS_DATA_KINDS.COLLECTOR]: () => undefined,
 	[SELL_DATA_KINDS.COLLECTOR]: () => undefined,
 	[EQUIP_DATA_KINDS.COLLECTOR]: () => undefined,
-	[BIG_EVENT_DATA_KINDS.COLLECTOR]: makeDataHandler(BIG_EVENT_DATA_KINDS.COLLECTOR, data => i18n.t(`events:${data.data.eventId}.text`)),
+	[BIG_EVENT_DATA_KINDS.COLLECTOR]: makeDataHandler(BIG_EVENT_DATA_KINDS.COLLECTOR, data =>
+		i18n.t(`events:${data.data.eventId}.${data.data.introVariant ? `introVariants.${data.data.introVariant}` : "text"}`)),
 	[DRINK_DATA_KINDS.COLLECTOR]: () => undefined,
 	[SMALL_EVENT_DATA_KINDS.ALTAR]: makeDataHandler(SMALL_EVENT_DATA_KINDS.ALTAR, data => promptIntro(data) + randomTranslation("smallEvents:altar.intro", {
 		poolAmount: data.data.poolAmount,
@@ -384,7 +398,9 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 	[SMALL_EVENT_DATA_KINDS.LIMOGES]: makeDataHandler(SMALL_EVENT_DATA_KINDS.LIMOGES, data =>
 		joinParagraphs([
 			`${promptIntro(data)}${randomTranslation("smallEvents:limoges.stories", { questionId: data.data.questionId })}`,
-			i18n.t(`smallEvents:limoges.questions.${data.data.questionId}`)
+			data.data.choicesMasked
+				? randomTranslation("smallEvents:limoges.maskedQuestions", { questionId: data.data.questionId })
+				: i18n.t(`smallEvents:limoges.questions.${data.data.questionId}`)
 		])),
 	[SMALL_EVENT_DATA_KINDS.LOTTERY]: () => i18n.t("smallEvents:lottery.intro"),
 	[SMALL_EVENT_DATA_KINDS.PET_FOOD]: makeDataHandler(SMALL_EVENT_DATA_KINDS.PET_FOOD, data => i18n.t(`smallEvents:petFood.intro.${data.data.foodType}`, { context: sexContext(data.data.petSex) })),
@@ -392,8 +408,20 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 		`${promptIntro(data)}${randomTranslation("smallEvents:goToPVEIsland.stories", {
 			priceText: i18n.t(`smallEvents:goToPVEIsland.price${data.data.price === 0 ? "Free" : "Money"}`, { price: data.data.price })
 		})}`,
-		i18n.t("smallEvents:goToPVEIsland.confirm", {
-			energy: data.data.energy.current, energyMax: data.data.energy.max
+		data.data.fearAffectionId
+			? i18n.t("smallEvents:goToPVEIsland.fearful", { affectionId: data.data.fearAffectionId })
+			: i18n.t("smallEvents:goToPVEIsland.confirm", {
+				energy: data.data.energy.current, energyMax: data.data.energy.max
+			})
+	])),
+	[SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL]: makeDataHandler(SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL, data => joinParagraphs([
+		i18n.t("smallEvents:arenaVeteran.steps.duel"),
+		i18n.t("smallEvents:arenaVeteran.duel.offer", {
+			monsterId: data.data.monsterId,
+			level: data.data.monsterLevel,
+			energy: data.data.energy.current,
+			energyMax: data.data.energy.max,
+			affection: fightAffection(data.data.affection, AFFECTION_PERSPECTIVES.SELF)
 		})
 	])),
 	[SMALL_EVENT_DATA_KINDS.SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.SHOP, data => shopPrompt(data.data)),
@@ -409,10 +437,6 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 	[ITEM_DATA_KINDS.ACCEPT]: () => undefined,
 	[REPORT_COLLECTOR_DATA_KINDS.DESTINATION]: () => i18n.t("app:collector.descriptions.destinationBiomes"),
 	[REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS]: () => i18n.t("app:adventure.tokens.use.description"),
-	[REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL]: makeDataHandler(REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL, data => i18n.t("app:adventure.heal.use.description", {
-		price: data.data.healPrice,
-		money: data.data.playerMoney
-	})),
 	[REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT]: () => i18n.t("app:adventure.tokens.merchant.description"),
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: makeDataHandler(REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT, data => i18n.t(`models:pveMapsStory.${data.data.mapId}.${data.data.monster.id}`)),
 	[CITY_DATA_KINDS.CITY]: () => undefined,
@@ -544,6 +568,9 @@ const REACTION_LABEL_HANDLERS: Record<ReactionCollectorReaction["type"], Reactio
 	[CITY_REACTION_KINDS.SCRAP_DEALER_RECYCLE]: makeReactionHandler(CITY_REACTION_KINDS.SCRAP_DEALER_RECYCLE, () => cityReactionLabel("recycle")),
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_MENU]: makeReactionHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_MENU, () => cityReactionLabel("royalBlacksmith")),
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE]: makeReactionHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE, reaction => i18n.t("app:city.reactions.royalBlacksmithUpgrade", { buyMaterials: reaction.data.buyMaterials })),
+	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: makeReactionHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING, () => cityReactionLabel("veilSetting")),
+	[CITY_REACTION_KINDS.DOCTOR]: makeReactionHandler(CITY_REACTION_KINDS.DOCTOR, () => cityReactionLabel("doctor")),
+	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: makeReactionHandler(CITY_REACTION_KINDS.NOTARY_REPAY_DEBT, () => cityReactionLabel("repayDebt")),
 	[CITY_REACTION_KINDS.GARDEN_HARVEST]: makeReactionHandler(CITY_REACTION_KINDS.GARDEN_HARVEST, () => cityReactionLabel("gardenHarvest")),
 	[CITY_REACTION_KINDS.GARDEN_WATER]: makeReactionHandler(CITY_REACTION_KINDS.GARDEN_WATER, () => cityReactionLabel("gardenWater")),
 	[CITY_REACTION_KINDS.GARDEN_COMPOST]: makeReactionHandler(CITY_REACTION_KINDS.GARDEN_COMPOST, reaction => i18n.t("app:city.reactions.gardenCompost", reaction.data)),
@@ -571,7 +598,9 @@ const CHOOSABLE_HANDLERS: Record<ReactionCollectorReaction["type"], ChoosableHan
 	[DAILY_BONUS_REACTION_KINDS.OBJECT]: (_reaction, data) => isDataOfType(data, DAILY_BONUS_DATA_KINDS.COLLECTOR),
 	[SELL_REACTION_KINDS.ITEM]: (_reaction, data) => isDataOfType(data, SELL_DATA_KINDS.COLLECTOR),
 	[EQUIP_REACTION_KINDS.CLOSE]: (_reaction, data) => isDataOfType(data, EQUIP_DATA_KINDS.COLLECTOR),
-	[GENERIC_REACTION_KINDS.ACCEPT]: () => true,
+
+	// A frightened player does not dare to board: the invitation says so, and only leaves them the way on
+	[GENERIC_REACTION_KINDS.ACCEPT]: (_reaction, data) => !isDataOfType(data, SMALL_EVENT_DATA_KINDS.PVE_ISLAND) || !data.data.fearAffectionId,
 	[GENERIC_REACTION_KINDS.REFUSE]: () => true,
 	[DRINK_REACTION_KINDS.POTION]: () => true,
 	[BIG_EVENT_REACTION_KINDS.POSSIBILITY]: makeChoosableHandler(BIG_EVENT_REACTION_KINDS.POSSIBILITY, (_reaction, data) => isDataOfType(data, BIG_EVENT_DATA_KINDS.COLLECTOR)),
@@ -626,6 +655,9 @@ const CHOOSABLE_HANDLERS: Record<ReactionCollectorReaction["type"], ChoosableHan
 	[CITY_REACTION_KINDS.SCRAP_DEALER_RECYCLE]: makeChoosableHandler(CITY_REACTION_KINDS.SCRAP_DEALER_RECYCLE, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_MENU]: makeChoosableHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_MENU, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE]: makeChoosableHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
+	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: makeChoosableHandler(CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
+	[CITY_REACTION_KINDS.DOCTOR]: makeChoosableHandler(CITY_REACTION_KINDS.DOCTOR, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
+	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: makeChoosableHandler(CITY_REACTION_KINDS.NOTARY_REPAY_DEBT, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
 	[CITY_REACTION_KINDS.GARDEN_HARVEST]: makeChoosableHandler(CITY_REACTION_KINDS.GARDEN_HARVEST, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
 	[CITY_REACTION_KINDS.GARDEN_WATER]: makeChoosableHandler(CITY_REACTION_KINDS.GARDEN_WATER, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
 	[CITY_REACTION_KINDS.GARDEN_COMPOST]: makeChoosableHandler(CITY_REACTION_KINDS.GARDEN_COMPOST, (_reaction, data) => isDataOfType(data, CITY_DATA_KINDS.CITY)),
@@ -662,6 +694,7 @@ const EVENT_ICON_PATHS: Partial<Record<ReactionCollectorData["type"], (data: Rea
 	[SMALL_EVENT_DATA_KINDS.LOTTERY]: () => "smallEvents.lottery",
 	[SMALL_EVENT_DATA_KINDS.PET_FOOD]: () => "smallEvents.petFood",
 	[SMALL_EVENT_DATA_KINDS.PVE_ISLAND]: () => "smallEvents.goToPVEIsland",
+	[SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL]: () => "smallEvents.arenaVeteran",
 	[SMALL_EVENT_DATA_KINDS.SHOP]: () => "smallEvents.shop",
 	[SMALL_EVENT_DATA_KINDS.EPIC_SHOP]: () => "smallEvents.epicItemShop",
 	[SMALL_EVENT_DATA_KINDS.RECIPE_SHOP]: data => data.type === SMALL_EVENT_DATA_KINDS.RECIPE_SHOP && data.data.source === "gaspardJo"
@@ -681,8 +714,18 @@ export function eventPromptIcon(data: ReactionCollectorData): string | undefined
 	return path ? AppIcons.getIconOrNull(path) ?? undefined : undefined;
 }
 
+/** A yes or a no hides nothing: only the choices an event words are blurred, and the emoji of each stays. */
+const NEVER_MASKED_REACTIONS: ReadonlySet<ReactionCollectorReaction["type"]> = new Set([GENERIC_REACTION_KINDS.ACCEPT, GENERIC_REACTION_KINDS.REFUSE]);
+
+function maskedLabel(label: string): string {
+	const { emoji } = splitLeadingEmoji(label);
+	const confusion = randomTranslation("models:alterations.maskedChoices", { label });
+	return emoji ? `${emoji} ${confusion}` : confusion;
+}
+
 export function reactionLabel(reaction: ReactionCollectorReaction, data: ReactionCollectorData): string {
-	return REACTION_LABEL_HANDLERS[reaction.type](reaction, data);
+	const label = REACTION_LABEL_HANDLERS[reaction.type](reaction, data);
+	return choicesMasked(data) && !NEVER_MASKED_REACTIONS.has(reaction.type) ? maskedLabel(label) : label;
 }
 
 /**

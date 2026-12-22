@@ -9,18 +9,12 @@ import {
 import {
 	ActionBanner, Lock, Standing
 } from "@/src/design/Sections";
-import { useQueryClient } from "@tanstack/react-query";
 import {
-	Cure, CureEmblem
-} from "@/src/components/CureEmblem";
-import {
-	HealAction, HealOffer, healOffer, PendingAction, useBuyHeal
-} from "@/src/components/HealAction";
-import { reportEventStore } from "@/src/collectors/ReportEventStore";
-import {
-	activeEffect, effectLock, PlayerEffect
+	activeEffect, affectionRefusalMessage, effectLock, PlayerEffect
 } from "@/src/display/CommandRejection";
-import { useReportView } from "@/src/store/useReportActions";
+import {
+	useAffectionSheet, useReportView
+} from "@/src/store/useReportActions";
 import { useLeagueRewardToClaim } from "@/src/store/useClaimables";
 import { gameRules } from "@/src/rules/GameRules";
 import { FightReq } from "ws-packets/src/fromClient/FightReq";
@@ -28,6 +22,7 @@ import { FightErrorRes } from "ws-packets/src/fromServer/fight/FightRes";
 import { FightError } from "ws-packets/src/objects/Fight";
 import { PlayerNotFound } from "ws-packets/src/fromServer/common/PlayerNotFound";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
+import { AffectionSheet } from "ws-packets/src/objects/Affection";
 import { ReportTravelSummaryRes } from "ws-packets/src/fromServer/report/ReportTravelSummaryRes";
 import {
 	CommandMenu, useCommandMenus
@@ -37,9 +32,7 @@ import { RequestState } from "@/src/store/useGameQuery";
 import {
 	fightStore, isFightOngoing, useFight
 } from "@/src/store/FightStore";
-import {
-	gameKey, GAME_ENTITIES
-} from "@/src/store/GameEntities";
+import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import {
 	Note, QuickAction, QuickActions, Screen
@@ -118,24 +111,21 @@ function identityEmblemPath(profile: ProfileRes, onIsland: boolean): string | nu
 }
 
 /** A running alteration, then the island being explored, take the place of the class: they decide whether the player can fight. */
-function identityEmblem(profile: ProfileRes, onIsland: boolean, cure: Cure | null): ReactNode {
-	if (cure) {
-		return <CureEmblem cure={cure} />;
-	}
+function identityEmblem(profile: ProfileRes, onIsland: boolean): ReactNode {
 	const path = identityEmblemPath(profile, onIsland);
 	const icon = path ? AppIcons.getIconOrNull(path) : null;
 	return icon ? <TwemojiIcon emoji={icon} size={IDENTITY_EMBLEM_SIZE} /> : null;
 }
 
 type ArenaStanding = {
-	profile: ProfileRes; onIsland: boolean; cure: Cure | null;
+	profile: ProfileRes; onIsland: boolean;
 };
 
 function ArenaIdentity({
-	profile, onIsland, cure
+	profile, onIsland
 }: ArenaStanding): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.identity}>{identityEmblem(profile, onIsland, cure)}<View><Text style={styles.name}>{profile.pseudo}</Text>{profile.classId === undefined ? null : <Text style={styles.className}>{i18n.t(`models:classes.${profile.classId}`)} · {i18n.t("app:battle.level", { level: profile.level })}</Text>}</View></View>;
+	return <View style={styles.identity}>{identityEmblem(profile, onIsland)}<View><Text style={styles.name}>{profile.pseudo}</Text>{profile.classId === undefined ? null : <Text style={styles.className}>{i18n.t(`models:classes.${profile.classId}`)} · {i18n.t("app:battle.level", { level: profile.level })}</Text>}</View></View>;
 }
 
 function ArenaRanking({ profile }: { profile: ProfileRes }): ReactNode {
@@ -236,26 +226,6 @@ function ArenaHeader(): ReactNode {
 	return <Standing emblem={<Swords size={27} color={colors.ink} />} caption={i18n.t("app:arena.eyebrow")} title={i18n.t("app:arena.title")} />;
 }
 
-type ArenaCure = {
-	offer: HealOffer | null; action: PendingAction; cure: Cure | null;
-};
-
-/** While an alteration that can be healed holds the player back, the cure takes the place of the duel. */
-function useArenaCure(blocking: PlayerEffect | null, travel: ReportTravelSummaryRes | undefined): ArenaCure {
-	const queryClient = useQueryClient();
-	const {
-		action, cure
-	} = useBuyHeal(blocking?.effect, (): void => {
-		reportEventStore.clearHeal();
-		for (const entity of [GAME_ENTITIES.PROFILE, GAME_ENTITIES.REPORT]) {
-			queryClient.invalidateQueries({ queryKey: gameKey(entity) }).catch(console.error);
-		}
-	});
-	return {
-		offer: blocking ? healOffer(travel) : null, action, cure
-	};
-}
-
 /** The server refuses a fight below this share of energy: the button says it, and how much is missing, before the tap. */
 function energyLock(profile: ProfileRes): Lock | undefined {
 	const energy = profile.stats?.energy;
@@ -273,9 +243,14 @@ function energyLock(profile: ProfileRes): Lock | undefined {
 		: undefined;
 }
 
+/** The effect of an affection that keeps its bearer from ranked fights, as Core names it when it refuses one. */
+const RANKED_FIGHT_FEAR = {
+	flag: "fearful", action: "rankedFight"
+} as const;
+
 /** What keeps the player from looking for an opponent, known before the tap. */
 type ArenaEligibility = {
-	canFight: boolean; blocking: PlayerEffect | null; onIsland: boolean;
+	canFight: boolean; blocking: PlayerEffect | null; onIsland: boolean; fearAffectionId?: string;
 };
 
 /** Before the fight level the start button stays in sight, greyed, with the level that opens fights. */
@@ -285,6 +260,9 @@ function startLock(eligibility: ArenaEligibility, profile: ProfileRes | null): L
 	}
 	if (eligibility.blocking) {
 		return effectLock(eligibility.blocking);
+	}
+	if (eligibility.fearAffectionId) {
+		return { reason: affectionRefusalMessage(RANKED_FIGHT_FEAR, eligibility.fearAffectionId) };
 	}
 	if (eligibility.onIsland) {
 		return { reason: i18n.t("app:arena.island") };
@@ -311,19 +289,19 @@ function useArenaFight(): {
 	};
 }
 
-function arenaEligibility(profile: ProfileRes | null, ongoing: boolean, travel: ReportTravelSummaryRes | undefined): ArenaEligibility {
+function arenaEligibility(profile: ProfileRes | null, ongoing: boolean, travel: ReportTravelSummaryRes | undefined, sheet: AffectionSheet | null): ArenaEligibility {
 	return {
 		canFight: !profile || profile.level >= gameRules().journeyLevels.fights,
 		blocking: profile && !ongoing ? activeEffect(profile) : null,
 
 		// Duels are fought on the continent; the report shows the island energy for the whole exploration, boats included.
-		onIsland: travel?.energy.show === true
+		onIsland: travel?.energy.show === true,
+		...!ongoing && sheet?.effects.includes(RANKED_FIGHT_FEAR.flag) ? { fearAffectionId: sheet.affectionId } : {}
 	};
 }
 
 export default function Arena(): ReactNode {
 	const router = useRouter();
-	const styles = useStyles();
 	const state = usePlayerProfile();
 	const {
 		ongoing, startError, pending, message, start
@@ -333,20 +311,13 @@ export default function Arena(): ReactNode {
 	const travel = report.status === "ready" ? report.data.travel : undefined;
 
 	// A fight already under way can always be resumed.
-	const eligibility = arenaEligibility(profile, ongoing, travel);
-	const {
-		canFight, blocking
-	} = eligibility;
-	const {
-		offer, action: heal, cure
-	} = useArenaCure(blocking, travel);
+	const eligibility = arenaEligibility(profile, ongoing, travel, useAffectionSheet());
+	const { canFight } = eligibility;
 	return <Screen>
 		<ArenaHeader />
-		<GameQueryContent state={state} entity={GAME_ENTITIES.PROFILE}>{profile => <ArenaProfile profile={profile} onIsland={eligibility.onIsland} cure={cure} />}</GameQueryContent>
+		<GameQueryContent state={state} entity={GAME_ENTITIES.PROFILE}>{profile => <ArenaProfile profile={profile} onIsland={eligibility.onIsland} />}</GameQueryContent>
 		{message ? <Note>{message}</Note> : null}
-		{offer
-			? <View style={styles.start}><HealAction heal={offer} action={heal} /></View>
-			: <ArenaStart pending={pending} ongoing={ongoing} lock={ongoing ? undefined : startLock(eligibility, profile)} onStart={start} />}
+		<ArenaStart pending={pending} ongoing={ongoing} lock={ongoing ? undefined : startLock(eligibility, profile)} onStart={start} />
 		{startError ? <ArenaStartError error={startError} /> : null}
 		<ArenaLinks pages={canFight ? ARENA_PAGES : BEFORE_FIGHTS_PAGES} onSelect={(page): void => router.push(`/arena/${page}`)} {...playerEmblems(state)} />
 		{canFight ? <Note>{i18n.t("app:arena.friendlyFightHint")}</Note> : null}

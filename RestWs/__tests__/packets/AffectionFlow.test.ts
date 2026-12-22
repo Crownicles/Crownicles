@@ -25,12 +25,21 @@ const SHEET = {
 	pendingTrigger: "eventEnd" as const,
 	effects: [],
 	inheritedFrom: ["freezing"],
-	remedies: [{remedy: "bed" as const, sources: []}]
+	remedies: [{remedy: "bed" as const, source: "cityInn" as const}, {remedy: "sleep" as const, source: "sleep" as const}]
+};
+
+/** Bed and sleep leave something of this fusion: the app tells it on each remedy, and which one is at hand. */
+const WIRE_SHEET = {
+	...SHEET,
+	remedies: [
+		{remedy: "bed", source: "cityInn", atHand: true, cure: {}},
+		{remedy: "sleep", source: "sleep", cure: {}}
+	]
 };
 
 function fallen(): PlayerAffectionFallenPacket {
 	return makePacket(PlayerAffectionFallenPacket, {
-		keycloakId: "private-account", sheet: SHEET as never, previousAffectionId: "freezing", activity: {id: "sleeping", endTime: 1_900_000_000_000}
+		keycloakId: "private-account", sheet: SHEET, previousAffectionId: "freezing", activity: {id: "sleeping", endTime: 1_900_000_000_000}
 	});
 }
 
@@ -39,14 +48,14 @@ describe("affections over the WebSocket protocol", () => {
 		const result = await AffectionServerTranslator.fallen(CONTEXT, fallen());
 		expect(result.news).toEqual({
 			type: "fallen",
-			notice: {sheet: SHEET, previousAffectionId: "freezing", activity: {id: "sleeping", endTime: 1_900_000_000_000}}
+			notice: {sheet: WIRE_SHEET, previousAffectionId: "freezing", activity: {id: "sleeping", endTime: 1_900_000_000_000}}
 		});
 		expect(JSON.stringify(result)).not.toContain("private-account");
 	});
 
 	it("leaves out the fusions of an affection that replaced none", () => {
 		expect(affectionSheet({affectionId: "hurt", endTime: 1, effects: [], remedies: []})).toStrictEqual({
-			affectionId: "hurt", endTime: 1, effects: [], remedies: []
+			affectionId: "hurt", endTime: 1, effects: [], remedies: [], easedByHealthPotions: true
 		});
 	});
 

@@ -44,10 +44,8 @@ export function RoyalLetter({ unread }: { unread: UnreadRoyalLetter }): ReactNod
 		testID="royal-letter"
 	>
 		{gifts.length > 0 ? <View style={styles.gifts}><Effects items={gifts} /></View> : null}
-		{letter.rank !== undefined && letter.rankedPlayers !== undefined
-			? <Note>{i18n.t("app:contest.letter.rank", {
-				rank: letter.rank, rankedPlayers: letter.rankedPlayers
-			})}</Note>
+		{letter.ranking
+			? <Note>{i18n.t("app:contest.letter.rank", letter.ranking)}</Note>
 			: null}
 		<ActionBanner icon={Check} label={i18n.t("app:contest.letter.continue")} onPress={close} testID="royal-letter-continue" />
 	</CelebrationModal>;

@@ -2,6 +2,7 @@ import {
 	Effect, EFFECT_TONES
 } from "@/src/design/Sections";
 import { formatNumber } from "@/src/display/Amounts";
+import { i18n } from "@/src/translations/i18n";
 
 /** A change of a counter, signed so the player reads a gain or a loss rather than a bare number. */
 export function signedAmount(amount: number): Effect["value"] {
@@ -26,6 +27,16 @@ export function amountEffect(label: Effect["label"], amount: number, units: Amou
 		tone: gained ? EFFECT_TONES.GAIN : EFFECT_TONES.LOSS,
 		...unit ? { unit } : {}
 	};
+}
+
+/** Coins won or lost; those a blessing added are told apart, so the reward of the event itself reads as usual. */
+export function moneyEffects(label: Effect["label"], amount: number, blessingBonus = 0): (Effect | null)[] {
+	return [
+		amountEffect(label, amount - blessingBonus, {
+			gain: "money", loss: "lostMoney"
+		}),
+		amountEffect(i18n.t("app:adventure.event.fields.blessingBonus"), blessingBonus, { gain: "money" })
+	];
 }
 
 /** A counter the event took away, given as a positive quantity. */

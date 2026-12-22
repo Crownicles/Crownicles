@@ -22,6 +22,8 @@ export function cityRowTitle(reaction: ReactionCollectorReaction, collectorData:
 			const apartment = snapshot?.apartmentNotary?.ownedApartments.find(candidate => candidate.apartmentId === apartmentId);
 			return apartment ? i18n.t(`models:map_locations.${apartment.mapLocationId}.name`) : reactionLabel(reaction, collectorData);
 		}
+		case CITY_REACTION_KINDS.DOCTOR: return i18n.t("commands:doctor.title");
+		case CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING: return i18n.t("commands:report.city.royalBlacksmith.veilSettingLabel");
 		case CITY_REACTION_KINDS.GARDEN_HARVEST: return i18n.t("commands:report.city.homes.garden.harvestButton");
 		case CITY_REACTION_KINDS.GARDEN_WATER: return i18n.t("commands:report.city.homes.garden.waterButton");
 		case CITY_REACTION_KINDS.INN_MEAL: return i18n.t(`commands:report.city.inns.meals.${reaction.data.mealId}`);

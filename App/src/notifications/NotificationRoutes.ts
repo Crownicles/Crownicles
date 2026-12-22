@@ -1,11 +1,11 @@
 import {
 	Href, useRouter
 } from "expo-router";
-
-type Router = ReturnType<typeof useRouter>;
 import {
 	NOTIFICATION_TYPES, NotificationType
 } from "ws-packets/src/objects/NotificationPreferences";
+
+type Router = ReturnType<typeof useRouter>;
 
 /** Where a notification is carried in the data of a push, local or remote. */
 export const NOTIFICATION_TYPE_KEY = "notificationType";
@@ -22,7 +22,11 @@ export const NOTIFICATION_ROUTES: Record<NotificationType, Href> = {
 	[NOTIFICATION_TYPES.GUILD_STATUS_CHANGE]: "/guild",
 	[NOTIFICATION_TYPES.PLAYER_FREED_FROM_JAIL]: "/",
 	[NOTIFICATION_TYPES.FIGHT_CHALLENGE]: "/arena/history",
-	[NOTIFICATION_TYPES.PET_EXPEDITION]: "/pet"
+	[NOTIFICATION_TYPES.PET_EXPEDITION]: "/pet",
+	[NOTIFICATION_TYPES.GARDEN_PLANT_READY]: "/",
+	[NOTIFICATION_TYPES.GARDEN_ALL_PLANTS_READY]: "/",
+	[NOTIFICATION_TYPES.ROYAL_LETTER]: "/",
+	[NOTIFICATION_TYPES.ALTERATIONS_ENDED]: "/"
 };
 
 /**

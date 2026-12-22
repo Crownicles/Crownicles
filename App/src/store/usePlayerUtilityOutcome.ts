@@ -26,10 +26,11 @@ export function usePlayerUtilityOutcome(): UtilityOutcomeState {
 			return;
 		}
 
-		// The death screen already announced the cost and played the resurrection: leaving it is the result.
-		if (packet.outcome.type !== "respawn") {
-			setOutcome(packet.outcome);
+		// Resting some more is told by the death screen, which the player has not left.
+		if (packet.outcome.type === "respawnWait") {
+			return;
 		}
+		setOutcome(packet.outcome);
 		for (const entity of [
 			GAME_ENTITIES.PROFILE,
 			GAME_ENTITIES.REPORT,

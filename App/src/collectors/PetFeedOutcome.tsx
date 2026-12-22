@@ -2,7 +2,9 @@ import {
 	ReactNode, useState
 } from "react";
 import { PetFeedOutcome as Outcome } from "ws-packets/src/fromServer/pet/PetCareRes";
-import { PET_FEED_ERRORS } from "ws-packets/src/objects/PetFood";
+import {
+	PET_FEED_ERRORS, PET_RATION_OUTCOMES
+} from "ws-packets/src/objects/PetFood";
 import { OwnedPet } from "ws-packets/src/objects/OwnedPet";
 import {
 	PetEmptyBowl, PetFeast
@@ -17,6 +19,7 @@ import { Story } from "@/src/design/Story";
 import { PawPrint } from "@/src/design/FightIcons";
 import { usePlayerPseudo } from "@/src/collectors/EventOutcomeScreen";
 import { plainStory } from "@/src/display/Markdown";
+import { joinParagraphs } from "@/src/display/Paragraphs";
 import { petName } from "@/src/display/PetDisplay";
 import { i18n } from "@/src/translations/i18n";
 
@@ -33,7 +36,21 @@ const ERROR_KEYS: Record<PetFeedError, string> = {
 	[PET_FEED_ERRORS.CANCELLED]: "cancelled"
 };
 
-function feedMessage(outcome: Outcome): string {
+type EatenRation = Extract<Outcome, { rationEaten: unknown }>["rationEaten"];
+
+/** The hungry character ate what was meant for the pet: which scene, and what it left them with. */
+function rationStory({
+	food, outcome, pet, affectionId
+}: EatenRation): string {
+	return joinParagraphs([
+		i18n.t(`commands:petFeed.rationEaten.${outcome}`, {
+			pet: petName(pet), ...outcome === PET_RATION_OUTCOMES.SICK ? { context: food } : {}
+		}),
+		affectionId && i18n.t("commands:petFeed.rationEatenAffection", { affectionId })
+	]);
+}
+
+function feedMessage(outcome: Exclude<Outcome, { rationEaten: unknown }>): string {
 	if (outcome.success) {
 		return plainStory(i18n.t(`commands:petFeed.result.${outcome.result}`));
 	}
@@ -47,6 +64,13 @@ type FeedScene = {
 
 /** The pet's reaction plays centred above the story: squeezed into the title's emblem, its dance had no room. */
 function feedScene(outcome: Outcome, pet: OwnedPet | undefined, play: number, pseudo: string): FeedScene {
+	if ("rationEaten" in outcome) {
+		return {
+			stage: <PetEmptyBowl pet={outcome.rationEaten.pet} play={play} />,
+			title: plainStory(i18n.t("commands:petFeed.rationEatenTitle", { pseudo })),
+			subtitle: rationStory(outcome.rationEaten)
+		};
+	}
 	if (outcome.success) {
 		return {
 			...pet ? { stage: <PetFeast pet={pet} result={outcome.result} play={play} /> } : {},

@@ -1,7 +1,7 @@
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
 	BIG_EVENT_DATA_KINDS, ITEM_DATA_KINDS, REPORT_COLLECTOR_DATA_KINDS,
-	SMALL_EVENT_DATA_KINDS, CITY_DATA_KINDS, SHOP_DATA_KINDS, GUILD_DATA_KINDS
+	SMALL_EVENT_DATA_KINDS, CITY_DATA_KINDS, SHOP_DATA_KINDS, GUILD_DATA_KINDS, PLAYER_UTILITY_DATA_KINDS
 } from "ws-packets/src/fromServer/collectors";
 
 const ADVENTURE_COLLECTOR_TYPES = new Set<string>([
@@ -12,7 +12,6 @@ const ADVENTURE_COLLECTOR_TYPES = new Set<string>([
 	SHOP_DATA_KINDS.BUY_SLOT,
 	REPORT_COLLECTOR_DATA_KINDS.DESTINATION,
 	REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS,
-	REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL,
 	REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT,
 	REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT,
 	ITEM_DATA_KINDS.CHOICE,
@@ -42,8 +41,9 @@ export function isTokenUseCollector(collector: ReactionCollectorCreation): boole
 	return collector.data.type === REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS;
 }
 
-export function isBuyHealCollector(collector: ReactionCollectorCreation): boolean {
-	return collector.data.type === REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL;
+/** What coming back to life costs is asked by the death screen, the only thing a dead character sees. */
+export function isRespawnCollector(collector: ReactionCollectorCreation): boolean {
+	return collector.data.type === PLAYER_UTILITY_DATA_KINDS.RESPAWN;
 }
 
 /** A find must be kept or left before anything else: it always takes the whole screen, whatever tab is open. */
@@ -52,7 +52,7 @@ export function isFoundItemCollector(collector: ReactionCollectorCreation): bool
 }
 
 export function isAdventureScreenCollector(collector: ReactionCollectorCreation): boolean {
-	return isAdventureCollector(collector) && !isTokenUseCollector(collector) && !isBuyHealCollector(collector) && !isFoundItemCollector(collector);
+	return isAdventureCollector(collector) && !isTokenUseCollector(collector) && !isFoundItemCollector(collector);
 }
 
 /** A city is a place to stay, browsed at leisure: unlike an event, it does not hold the player on the adventure tab. */

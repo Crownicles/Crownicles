@@ -1,6 +1,10 @@
 import {
 	COMMAND_REJECTIONS, CommandRejection
 } from "ws-packets/src/objects/CommandRejection";
+import {
+	ACTIVITY_EXITS, ActivityExit, AffectionRefusal
+} from "ws-packets/src/objects/Affection";
+import { plainStory } from "@/src/display/Markdown";
 import { ProfileRes } from "ws-packets/src/fromServer/profile/ProfileRes";
 import { Lock } from "@/src/design/Sections";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
@@ -10,6 +14,35 @@ const MILLISECONDS_PER_MINUTE = 60_000;
 
 export type PlayerEffect = ProfileRes["effect"];
 
+type EffectRejection = Extract<CommandRejection, { type: typeof COMMAND_REJECTIONS.EFFECT }>;
+
+/** The ways out of an activity the adventure tab offers a button for. */
+const EXITS_FROM_ADVENTURE: ReadonlySet<ActivityExit> = new Set([
+	ACTIVITY_EXITS.FORCED_WAKE,
+	ACTIVITY_EXITS.SET_OFF,
+	ACTIVITY_EXITS.TOKENS
+]);
+
+/** Why an affection forbids the very thing the player asked for. */
+export function affectionRefusalMessage(refusal: AffectionRefusal, affectionId: string): string {
+	return plainStory(i18n.t(`error:alterationRefusals.${refusal.flag}.${refusal.action}`, { affectionId }));
+}
+
+function effectRejectionMessage({
+	currentEffectId, remainingTime, affectionRefusal, exits
+}: EffectRejection): string {
+	if (affectionRefusal) {
+		return affectionRefusalMessage(affectionRefusal, currentEffectId);
+	}
+	const effect = i18n.t(`error:effects.${currentEffectId}.self`);
+	const message = remainingTime > 0
+		? i18n.t("app:requirements.effect", {
+			effect, duration: formatDurationMinutes(remainingTime / MILLISECONDS_PER_MINUTE)
+		})
+		: effect;
+	return exits?.some(exit => EXITS_FROM_ADVENTURE.has(exit)) ? `${message} ${i18n.t("app:requirements.exits")}` : message;
+}
+
 export function commandRejectionMessage(rejection: CommandRejection): string {
 	switch (rejection.type) {
 		case COMMAND_REJECTIONS.LEVEL: return i18n.t("app:requirements.level", { level: rejection.requiredLevel });
@@ -17,14 +50,8 @@ export function commandRejectionMessage(rejection: CommandRejection): string {
 		case COMMAND_REJECTIONS.ORACLE: return i18n.t("app:requirements.oracle");
 		case COMMAND_REJECTIONS.GUILD: return i18n.t("app:requirements.guild");
 		case COMMAND_REJECTIONS.GUILD_ROLE: return i18n.t("app:requirements.guildRole", { role: i18n.t(`app:guild.requiredRoles.${rejection.role}`) });
-		default: {
-			const effect = i18n.t(`error:effects.${rejection.currentEffectId}.self`);
-			return rejection.remainingTime > 0
-				? i18n.t("app:requirements.effect", {
-					effect, duration: formatDurationMinutes(rejection.remainingTime / MILLISECONDS_PER_MINUTE)
-				})
-				: effect;
-		}
+		case COMMAND_REJECTIONS.DEBT: return plainStory(i18n.t("error:moneyFrozenByDebt", { debt: rejection.debt }));
+		default: return effectRejectionMessage(rejection);
 	}
 }
 

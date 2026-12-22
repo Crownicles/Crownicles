@@ -17,6 +17,10 @@ import type {
 import { compactCityDescription } from "@/src/collectors/CityRowDetails";
 import { homeIconPath } from "@/src/collectors/CityHomeItems";
 import { formatMoney } from "@/src/display/Amounts";
+import {
+	bedCuresAffection, missingHealth
+} from "@/src/collectors/CityCare";
+import { affectionName } from "@/src/display/Affections";
 import { i18n } from "@/src/translations/i18n";
 
 export type {
@@ -62,7 +66,8 @@ const CITY_SUBMENU_ORDER: Record<CitySubmenu, number> = {
 	scrapDealer: 9,
 	royalBlacksmith: 10,
 	guild: 0,
-	guildFoodShop: 1
+	guildFoodShop: 1,
+	care: -1
 };
 
 type CityNavigationDefinition = {
@@ -108,6 +113,9 @@ const CITY_NAVIGATION_META: Record<Exclude<CitySubmenu, "inn">, CityNavigationDe
 	},
 	guildFoodShop: {
 		iconPath: "expedition.food", titleKey: "commands:report.city.guildFoodShop.label", subtitleKey: "app:city.notes.guildFoodShop"
+	},
+	care: {
+		iconPath: "affectionSheet.heal", titleKey: "commands:report.city.heal.label", subtitleKey: "commands:report.city.heal.description"
 	}
 };
 
@@ -150,7 +158,10 @@ const CITY_SUBMENU_REACTIONS: Partial<Record<ReactionCollectorReaction["type"], 
 	[CITY_REACTION_KINDS.BLACKSMITH_ENCHANTMENT_TRANSFER]: "blacksmith",
 	[CITY_REACTION_KINDS.SCRAP_DEALER_RECYCLE]: "scrapDealer",
 	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_UPGRADE]: "royalBlacksmith",
-	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: "notary"
+	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: "notary",
+	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: "notary",
+	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: "royalBlacksmith",
+	[CITY_REACTION_KINDS.DOCTOR]: "care"
 };
 
 export function cityNavigationMeta(view: Exclude<CitySubmenu, "inn">): Omit<CityNavigationItem, "kind" | "key" | "view"> {
@@ -205,7 +216,8 @@ function emptyCitySubmenus(): Record<CitySubmenu, CityEntry[]> {
 		scrapDealer: [],
 		royalBlacksmith: [],
 		guild: [],
-		guildFoodShop: []
+		guildFoodShop: [],
+		care: []
 	};
 }
 
@@ -299,12 +311,39 @@ function addInnServices(state: CityGroupingState, innIds: string[] | undefined):
 	}
 }
 
-/** A rent waiting at the notary is said on his row, so collecting it is how the player learns apartments pay. */
-function addNotaryService(state: CityGroupingState, rentToClaim: number | undefined): void {
-	if (!state.hasNotary) {
+/** What ails the player is said on the row that treats it, first among the services. */
+function addCareService(state: CityGroupingState, care: CityGroupingOptions["care"]): void {
+	if (!care) {
+		return;
+	}
+	const { affectionSheet } = care;
+	state.groups.services.push({
+		...navigationItem("care", "care"),
+		...affectionSheet
+			? {
+				iconPath: `effects.${affectionSheet.affectionId}`, subtitle: affectionName(affectionSheet.affectionId)
+			}
+			: { subtitle: i18n.t("app:city.care.missingHealth", { missing: missingHealth(care) }) }
+	});
+}
+
+/**
+ * A rent waiting at the notary is said on his row, so collecting it is how the player learns apartments pay;
+ * a debt comes before everything else, since it freezes the money of the player.
+ */
+function addNotaryService(state: CityGroupingState, {
+	rentToClaim, notaryDebt
+}: CityGroupingOptions): void {
+	if (!state.hasNotary && !notaryDebt) {
 		return;
 	}
 	const notary = navigationItem("notary", "notary");
+	if (notaryDebt) {
+		state.groups.housing.push({
+			...notary, iconPath: "city.apartmentNotary.repayDebt", subtitle: i18n.t("app:city.debt.owed", { debt: formatMoney(notaryDebt.debt) })
+		});
+		return;
+	}
 	state.groups.housing.push(rentToClaim
 		? {
 			...notary, subtitle: i18n.t("app:city.subtitles.notaryRent", { amount: formatMoney(rentToClaim) })
@@ -338,7 +377,8 @@ function addBossArchivistService(state: CityGroupingState, availableServices: st
 }
 
 function addAvailableServices(state: CityGroupingState, options: CityGroupingOptions): void {
-	addNotaryService(state, options.rentToClaim);
+	addCareService(state, options.care);
+	addNotaryService(state, options);
 	addGuildService(state);
 	addEnchanterService(state, options.availableServices);
 	addBossArchivistService(state, options.availableServices);
@@ -429,6 +469,15 @@ export function groupCityEntries(entries: CityEntry[], options: CityGroupingOpti
 	const model = sortCityModel(state);
 	addHomeElsewhere(model, options);
 	return model;
+}
+
+/** Where else the city treats the player: their own bed first, which is free, then the inns. */
+export function careNavigation(snapshot: CityMobileSnapshot | undefined): CityListItem[] {
+	const bedHelps = missingHealth(snapshot) > 0 || bedCuresAffection(snapshot);
+	return [
+		...snapshot?.home?.owned?.hasBed && bedHelps ? [navigationItem("homeBed", "care-bed")] : [],
+		...snapshot?.notaryDebt ? [] : (snapshot?.inns ?? []).map(inn => innNavigationItem(inn.innId))
+	];
 }
 
 export function submenuTitle(view: CitySubmenu, innId?: string): {

@@ -212,10 +212,13 @@ type ProfileResponseContract = Assert<IsEqual<
 	WireShape<Omit<WirePacketFields<ProfileRes>, "pseudo">>
 >>;
 
-/** The app reads the onboarding road from its own packet: the mission sent with the journey is for Discord. */
+/**
+ * The app reads the onboarding road from its own packet: the mission sent with the journey is for Discord.
+ * The affection sheet gains on the wire what each remedy leaves, which Discord computes itself.
+ */
 type ReportTravelSummaryContract = Assert<IsEqual<
-	WireShape<Omit<CommandReportTravelSummaryRes, "onboardingMission">>,
-	WireShape<WirePacketFields<ReportTravelSummaryRes>>
+	WireShape<Omit<CommandReportTravelSummaryRes, "onboardingMission" | "affectionSheet">>,
+	WireShape<Omit<WirePacketFields<ReportTravelSummaryRes>, "affectionSheet">>
 >>;
 type ReportStayInCityContract = Assert<IsEqual<
 	WireShape<CommandReportStayInCity>,

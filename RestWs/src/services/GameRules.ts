@@ -1,4 +1,11 @@
-import { GameRules } from "../../../WsPackets/src/objects/GameRules";
+import {
+	CuredAffection, GameRules
+} from "../../../WsPackets/src/objects/GameRules";
+import {
+	AlterationConstants, COOKED_REMEDIES, CookedRemedy
+} from "../../../Lib/src/constants/AlterationConstants";
+import { RespawnConstants } from "../../../Lib/src/constants/RespawnConstants";
+import { Effect } from "../../../Lib/src/types/Effect";
 import { TextRule as WireTextRule } from "../../../WsPackets/src/objects/TextRules";
 import {
 	TextRule, TextRuleConstants
@@ -25,6 +32,17 @@ function toWireTextRule(rule: TextRule): WireTextRule {
 		allowedCharacters: rule.allowedCharacters,
 		forbiddenPatterns: rule.forbiddenPatterns.map(forbidden => ({ ...forbidden }))
 	};
+}
+
+const PERCENTAGE_SCALE = 100;
+
+function curedAffections(remedy: CookedRemedy): CuredAffection[] {
+	return Effect.getAffectionsCuredBy(remedy).map(affection => {
+		const remaining = affection.partialCureOf(remedy);
+		return {
+			affectionId: affection.id, ...remaining ? { remainingAffectionId: remaining.id } : {}
+		};
+	});
 }
 
 /** Core's values the app reads instead of keeping its own copy. */
@@ -74,6 +92,13 @@ export function buildGameRules(): GameRules {
 		kingChallenge: {
 			tierRewards: KingChallengeConstants.REWARDS.map(reward => ({ ...reward })),
 			tokenCap: TokensConstants.MAX
+		},
+		respawn: { repairBillMemoryBigEvents: RespawnConstants.REPAIR_BILL_MEMORY_BIG_EVENTS },
+		affections: {
+			healthCapPercent: AlterationConstants.INJURED_MAX_HEALTH_RATIO * PERCENTAGE_SCALE,
+			lingeringLossMinHealth: AlterationConstants.SPREAD_HEALTH_LOSS_MIN_HEALTH,
+			healthPotionMinutesPerPoint: AlterationConstants.HEALTH_POTION_MINUTES_PER_POWER,
+			cookedRemedies: Object.fromEntries(Object.values(COOKED_REMEDIES).map(remedy => [remedy, curedAffections(remedy)]))
 		}
 	};
 }

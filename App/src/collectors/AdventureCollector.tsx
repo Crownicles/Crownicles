@@ -2,7 +2,6 @@ import {
 	ComponentType, ReactNode, useMemo, useState
 } from "react";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
-import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
 import {
 	SmallEventWitchResultRes, WITCH_OUTCOMES
 } from "ws-packets/src/fromServer/smallEvents/SmallEventWitchResultRes";
@@ -15,7 +14,9 @@ import { AppIcons } from "@/src/AppIcons";
 import {
 	AMOUNT_UNITS, formatAmount, formatMoney
 } from "@/src/display/Amounts";
+import { extraDamageStory } from "@/src/display/Affections";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import { choiceWarnings } from "@/src/collectors/ChoiceWarnings";
 import { CollectorChoices } from "@/src/collectors/CollectorPrompt";
 import { CityCollector } from "@/src/collectors/CityCollector";
 import {
@@ -29,11 +30,11 @@ import {
 	collectorDescription, collectorTitle, eventPromptIcon, isEventPrompt
 } from "@/src/collectors/CollectorLabels";
 import type {
-	HealOutcome as HealOutcomeData, LotteryOutcome as LotteryOutcomeData,
+	LotteryOutcome as LotteryOutcomeData,
 	TokenOutcomeRequiringAcknowledgement
 } from "@/src/collectors/ReportEventStore";
 import {
-	Button, ButtonRow, Screen
+	Button, ButtonRow, Screen, StoryNote
 } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -50,7 +51,7 @@ import { plainStory } from "@/src/display/Markdown";
 import { TokenMerchantAway } from "@/src/components/TokenMerchantAway";
 import { DestinationMap } from "@/src/components/WorldMap";
 import {
-	amountEffect, gainEffect, lossEffect, lostAmountEffect, presentEffects
+	amountEffect, gainEffect, lossEffect, lostAmountEffect, moneyEffects, presentEffects
 } from "@/src/display/OutcomeEffects";
 import { LotteryReward } from "ws-packets/src/fromServer/smallEvents/SmallEventLotteryRes";
 import { anyTranslation } from "@/src/translations/RandomTranslation";
@@ -87,21 +88,13 @@ function eventEyebrow(collector: ReactionCollectorCreation): string {
 	return i18n.t("app:adventure.smallEvent.eyebrow");
 }
 
-function outcomeIcon(outcome: ReportBigEventResultRes): string | undefined {
-	const base = `events.${outcome.eventId}.${outcome.possibilityId}`;
-	return AppIcons.getIconOrNull(`${base}.${outcome.outcomeId}`)
-		?? AppIcons.getIconOrNull(base)
-		?? AppIcons.getIconOrNull(`events.${outcome.eventId}.end.${outcome.outcomeId}`)
-		?? undefined;
-}
-
 function lotteryOutcomeText(outcome: LotteryOutcomeData): string {
 	switch (outcome.kind) {
 		case "win":
 			return i18n.t(`smallEvents:lottery.${outcome.packet.level}.success`, {
 				lostTime: outcome.packet.lostTime,
 				lostTimeDisplay: formatDurationMinutes(outcome.packet.lostTime)
-			}) + i18n.t(`smallEvents:lottery.rewardTypeText.${outcome.packet.winReward}`, { reward: outcome.packet.winAmount });
+			}) + i18n.t(`smallEvents:lottery.rewardTypeText.${outcome.packet.winReward}`, { reward: outcome.packet.winAmount - (outcome.packet.moneyBlessingBonus ?? 0) });
 		case "lose":
 			return i18n.t(`smallEvents:lottery.${outcome.packet.level}.${outcome.packet.moneyLost > 0 ? "failWithMalus" : "fail"}`, {
 				lostTime: outcome.packet.lostTime,
@@ -116,7 +109,6 @@ function lotteryOutcomeText(outcome: LotteryOutcomeData): string {
 }
 
 type TokenMerchantData = Extract<ReactionCollectorData, { type: typeof REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT }>;
-type BuyHealData = Extract<ReactionCollectorData, { type: typeof REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL }>;
 
 function merchantReactionIndex(reactions: ReactionCollectorReaction[], amount: number): number {
 	return reactions.findIndex(reaction => reaction.type === REPORT_COLLECTOR_REACTION_KINDS.TOKEN_MERCHANT_BUY
@@ -202,51 +194,6 @@ function TokenUseCollector({
 	);
 }
 
-function BuyHealCollector({
-	collector, onChoose, submitting
-}: {
-	collector: ReactionCollectorCreation;
-	onChoose: (reactionIndex: number) => void;
-	submitting: boolean;
-}): ReactNode {
-	if (collector.data.type !== REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL) {
-		return null;
-	}
-	const data = collector.data as BuyHealData;
-	const acceptIndex = reactionIndex(collector, GENERIC_REACTION_KINDS.ACCEPT);
-	const refuseIndex = reactionIndex(collector, GENERIC_REACTION_KINDS.REFUSE);
-	const canConfirm = acceptIndex >= 0 && !submitting;
-	const canRefuse = refuseIndex >= 0 && !submitting;
-
-	return (
-		<QuestionSheet
-			caption={i18n.t("app:adventure.heal.use.eyebrow")}
-			title={i18n.t("app:adventure.heal.use.title")}
-			subtitle={i18n.t("app:adventure.heal.use.description", {
-				price: data.data.healPrice, money: data.data.playerMoney
-			})}
-			emblem={<TwemojiIcon emoji={AppIcons.getIcon("shopItems.healAlteration")} size={Theme.dimensions.headerIcon} />}
-			onClose={canRefuse ? (): void => onChoose(refuseIndex) : (): void => undefined}
-		>
-			<ExpandableList>
-				<Fact label={i18n.t("app:adventure.heal.fields.cost")} value={formatMoney(data.data.healPrice)} />
-				<Fact label={i18n.t("app:adventure.heal.fields.balance")} value={formatMoney(data.data.playerMoney)} />
-			</ExpandableList>
-			<ActionBanner
-				icon={Check}
-				label={i18n.t("app:adventure.heal.use.confirm", { price: data.data.healPrice })}
-				pending={!canConfirm}
-				onPress={(): void => onChoose(acceptIndex)}
-			/>
-			<ButtonRow>
-				<Button disabled={!canRefuse} onPress={canRefuse ? (): void => onChoose(refuseIndex) : undefined}>
-					{i18n.t("app:adventure.heal.use.cancel")}
-				</Button>
-			</ButtonRow>
-		</QuestionSheet>
-	);
-}
-
 function TokenMerchantCollector({
 	collector, onChoose, submitting
 }: {
@@ -298,7 +245,6 @@ type AdventureCollectorProps = {
 
 const SPECIALIZED_COLLECTORS: Partial<Record<ReactionCollectorData["type"], ComponentType<AdventureCollectorProps>>> = {
 	[REPORT_COLLECTOR_DATA_KINDS.USE_TOKENS]: TokenUseCollector,
-	[REPORT_COLLECTOR_DATA_KINDS.BUY_HEAL]: BuyHealCollector,
 	[REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT]: TokenMerchantCollector,
 	[REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT]: PveFightCollector,
 	[CITY_DATA_KINDS.CITY]: CityCollector,
@@ -333,6 +279,7 @@ export function AdventureCollector(props: AdventureCollectorProps): ReactNode {
 		return (
 			<Screen>
 				<EventJournal emoji={eventPromptIcon(props.collector.data)} story={description ?? ""} />
+				{choiceWarnings(props.collector.data).map(warning => <StoryNote key={warning}>{warning}</StoryNote>)}
 				<CollectorChoices {...props} />
 			</Screen>
 		);
@@ -403,93 +350,6 @@ export function TokenOutcome({
 	/>;
 }
 
-function healStory(outcome: HealOutcomeData): string {
-	switch (outcome.kind) {
-		case "accepted":
-			return i18n.t("commands:report.healSuccessDescription", {
-				price: outcome.packet.healPrice,
-				nextStep: i18n.t(outcome.packet.isArrived ? "commands:report.healNextStepArrived" : "commands:report.healNextStepSmallEvent")
-			});
-		case "refused":
-			return i18n.t("commands:report.healRefusedDescription");
-		case "noAlteration":
-			return i18n.t("commands:report.healNoAlteration");
-		default:
-			return i18n.t("commands:report.healCannotHealOccupied");
-	}
-}
-
-/** Discord titles only the cure it performed or the one the player turned down; its plain refusals are journal lines. */
-const HEAL_TITLE_KEYS: Partial<Record<HealOutcomeData["kind"], string>> = {
-	accepted: "commands:report.healSuccessTitle",
-	refused: "commands:report.healRefusedTitle"
-};
-
-/** Shows the result of buying an alteration cure before refreshing the adventure report. */
-export function HealOutcome({
-	outcome, onContinue
-}: {
-	outcome: HealOutcomeData;
-	onContinue: () => void;
-}): ReactNode {
-	const pseudo = usePlayerPseudo();
-	const titleKey = HEAL_TITLE_KEYS[outcome.kind];
-	return <EventOutcomeScreen
-		emoji={AppIcons.getIconOrNull("shopItems.healAlteration") ?? undefined}
-		{...titleKey ? { title: plainStory(i18n.t(titleKey, { pseudo })) } : {}}
-		story={healStory(outcome)}
-		effects={outcome.kind === "accepted" ? presentEffects([lostAmountEffect(i18n.t("app:adventure.event.fields.money"), outcome.packet.healPrice, OUTCOME_UNITS.lostMoney)]) : []}
-		continueLabel={i18n.t("app:adventure.heal.continue")}
-		onContinue={onContinue}
-	/>;
-}
-
-/** The alteration an event inflicts, worn by its own emoji when the asset pack has one. */
-function alterationEffect(effect: {
-	name: string; time: number;
-}): Effect {
-	const emoji = AppIcons.getIconOrNull(`effects.${effect.name}`);
-	return lossEffect(i18n.t("app:adventure.event.fields.timeLost"), formatDurationMinutes(effect.time), emoji ? { emoji } : { unit: OUTCOME_UNITS.time });
-}
-
-function outcomeChanges(outcome: ReportBigEventResultRes): Effect[] {
-	return presentEffects([
-		amountEffect(i18n.t("app:adventure.event.fields.points"), outcome.score, { gain: OUTCOME_UNITS.score }),
-		amountEffect(i18n.t("app:adventure.event.fields.experience"), outcome.experience, { gain: OUTCOME_UNITS.xp }),
-		amountEffect(i18n.t("app:adventure.event.fields.money"), outcome.money, {
-			gain: OUTCOME_UNITS.money, loss: OUTCOME_UNITS.lostMoney
-		}),
-		amountEffect(i18n.t("app:adventure.event.fields.health"), outcome.health, {
-			gain: OUTCOME_UNITS.health, loss: OUTCOME_UNITS.lostHealth
-		}),
-		amountEffect(i18n.t("app:adventure.event.fields.energy"), outcome.energy, { gain: OUTCOME_UNITS.energy }),
-		amountEffect(i18n.t("app:adventure.event.fields.gems"), outcome.gems, { gain: OUTCOME_UNITS.gem }),
-		amountEffect(i18n.t("app:adventure.event.fields.tokens"), outcome.tokens, { gain: OUTCOME_UNITS.token }),
-		outcome.effect === undefined ? null : alterationEffect(outcome.effect)
-	]);
-}
-
-/**
- * The end of the story the player just took part in, told as Discord tells it: the outcome the game
- * wrote, followed by the emoji of the alteration it inflicted, and what it cost or brought.
- */
-export function BigEventOutcome({
-	outcome, onContinue
-}: {
-	outcome: ReportBigEventResultRes;
-	onContinue: () => void;
-}): ReactNode {
-	const story = i18n.t(`events:${outcome.eventId}.possibilities.${outcome.possibilityId}.outcomes.${outcome.outcomeId}`);
-	const alteration = outcome.effect && outcome.effect.name !== OCCUPIED_EFFECT ? AppIcons.getIconOrNull(`effects.${outcome.effect.name}`) : null;
-	return <EventOutcomeScreen
-		emoji={outcomeIcon(outcome)}
-		story={alteration ? `${story} ${alteration}` : story}
-		effects={outcomeChanges(outcome)}
-		continueLabel={i18n.t("app:adventure.event.continue")}
-		onContinue={onContinue}
-	/>;
-}
-
 const LOTTERY_REWARD_UNITS: Record<LotteryReward, string> = {
 	money: OUTCOME_UNITS.money,
 	xp: OUTCOME_UNITS.xp,
@@ -505,7 +365,9 @@ function lotteryEffects(outcome: LotteryOutcomeData): Effect[] {
 	switch (outcome.kind) {
 		case "win":
 			return presentEffects([
-				amountEffect(i18n.t(`app:adventure.lottery.rewards.${outcome.packet.winReward}`), outcome.packet.winAmount, { gain: LOTTERY_REWARD_UNITS[outcome.packet.winReward] }),
+				...outcome.packet.winReward === "money"
+					? moneyEffects(i18n.t("app:adventure.lottery.rewards.money"), outcome.packet.winAmount, outcome.packet.moneyBlessingBonus)
+					: [amountEffect(i18n.t(`app:adventure.lottery.rewards.${outcome.packet.winReward}`), outcome.packet.winAmount, { gain: LOTTERY_REWARD_UNITS[outcome.packet.winReward] })],
 				lostTimeEffect(outcome.packet.lostTime)
 			]);
 		case "lose":
@@ -577,6 +439,7 @@ function witchOutcomeDescription(outcome: SmallEventWitchResultRes): string {
 	return joinParagraphs([
 		`${anyTranslation(`smallEvents:witch.witchEventResults.${outcome.isIngredient ? "ingredientIntros" : "adviceIntros"}`, { witchEvent })} ${
 			anyTranslation(`smallEvents:witch.witchEventResults.outcomes.${outcomeKey}`, { lifeLoss: outcome.lifeLoss })}${witchTimeOutro(outcome)}${witchForcedEmoji(outcome)}`,
+		extraDamageStory(outcome.extraDamage),
 		witchRecipe(outcome)
 	]);
 }

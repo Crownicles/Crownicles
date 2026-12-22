@@ -99,5 +99,19 @@ export const fakeGameRules: GameRules = {
 			}
 		],
 		tokenCap: 20
-	}
+	},
+	affections: {
+		healthCapPercent: 70,
+		lingeringLossMinHealth: 10,
+		healthPotionMinutesPerPoint: 3,
+		cookedRemedies: {
+			hotSoup: [
+				{ affectionId: "hypothermia" },
+				{
+					affectionId: "feverish", remainingAffectionId: "sick"
+				}
+			]
+		}
+	},
+	respawn: { repairBillMemoryBigEvents: 5 }
 };

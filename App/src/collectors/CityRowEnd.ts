@@ -1,3 +1,4 @@
+import { debtRepayment } from "@/src/collectors/CityCare";
 import {
 	CITY_REACTION_KINDS, CityMobileItem, CityMobileSnapshot, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
@@ -49,7 +50,10 @@ const END_RESOLVERS: Partial<Record<ReactionCollectorReaction["type"], EndResolv
 	[CITY_REACTION_KINDS.UPGRADE_HOME]: (_, snapshot) => snapshot?.home?.manage?.upgradePrice === undefined ? undefined : formatMoney(snapshot.home.manage.upgradePrice),
 	[CITY_REACTION_KINDS.MOVE_HOME]: (_, snapshot) => snapshot?.home?.manage?.movePrice === undefined ? undefined : formatMoney(snapshot.home.manage.movePrice),
 	[CITY_REACTION_KINDS.APARTMENT_BUY]: (_, snapshot) => snapshot?.apartmentNotary?.forSale ? formatMoney(snapshot.apartmentNotary.forSale.price) : undefined,
-	[CITY_REACTION_KINDS.APARTMENT_CLAIM_RENT]: apartmentRentEnd
+	[CITY_REACTION_KINDS.APARTMENT_CLAIM_RENT]: apartmentRentEnd,
+	[CITY_REACTION_KINDS.DOCTOR]: (_, snapshot) => snapshot?.doctorPrice === undefined ? undefined : formatMoney(snapshot.doctorPrice),
+	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: (_, snapshot) => snapshot?.notaryDebt ? formatMoney(debtRepayment(snapshot.notaryDebt).amount) : undefined,
+	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: (_, snapshot) => snapshot?.royalBlacksmith?.veilSetting ? formatMoney(snapshot.royalBlacksmith.veilSetting.price) : undefined
 };
 
 export function cityRowEnd(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined): string | undefined {

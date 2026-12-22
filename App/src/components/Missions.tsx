@@ -37,6 +37,7 @@ import {
 	missionDate, missionDescription
 } from "@/src/display/Missions";
 import { UnclaimedMissions } from "@/src/components/MissionRewards";
+import { Quests } from "@/src/components/Quests";
 import { KingChallenge } from "@/src/components/KingChallenge";
 import { useMissionRewards } from "@/src/store/MissionRewardsStore";
 import {
@@ -248,21 +249,16 @@ function useRequestedView(open: (view: MissionsView) => void): void {
 	]);
 }
 
-/** The missions and the king's challenge, side by side as on Discord; rewards waiting to be opened are counted on the missions. */
+/** The missions, the quests and the king's challenge, side by side as on Discord; rewards waiting to be opened are counted on the missions. */
 function MissionsViews({
 	data, now, view, onViewChange
 }: {
 	data: MissionsRes; now: number; view: MissionsView; onViewChange: (view: MissionsView) => void;
 }): ReactNode {
 	const unclaimed = useMissionRewards().rewards.missions.length;
-	const kingChallenge = data.kingChallenge;
-	const missions = <>
-		<UnclaimedMissions />
-		<MissionsContent data={data} now={now} />
-	</>;
-	if (!kingChallenge) {
-		return missions;
-	}
+	const {
+		kingChallenge, quests
+	} = data;
 	return <>
 		<SegmentedControl
 			options={[
@@ -270,14 +266,28 @@ function MissionsViews({
 					value: MISSIONS_VIEWS.MISSIONS, label: i18n.t("app:profile.titles.missions"), icon: AppIcons.getIcon("missions.campaign"), badge: unclaimed
 				},
 				{
-					value: MISSIONS_VIEWS.KING_CHALLENGE, label: i18n.t("commands:missions.kingChallenge.button"), icon: AppIcons.getIcon("kingChallenge.icon")
-				}
+					value: MISSIONS_VIEWS.QUESTS, label: i18n.t("app:quests.title"), icon: AppIcons.getIcon("quests.icon")
+				},
+				...kingChallenge
+					? [
+						{
+							value: MISSIONS_VIEWS.KING_CHALLENGE, label: i18n.t("commands:missions.kingChallenge.button"), icon: AppIcons.getIcon("kingChallenge.icon")
+						}
+					]
+					: []
 			]}
 			value={view}
 			onChange={onViewChange}
 			label={i18n.t("app:profile.titles.missions")}
 		/>
-		{view === MISSIONS_VIEWS.KING_CHALLENGE ? <KingChallenge progress={kingChallenge} now={now} /> : missions}
+		{view === MISSIONS_VIEWS.MISSIONS
+			? <>
+				<UnclaimedMissions />
+				<MissionsContent data={data} now={now} />
+			</>
+			: null}
+		{view === MISSIONS_VIEWS.QUESTS ? <Quests quests={quests} /> : null}
+		{view === MISSIONS_VIEWS.KING_CHALLENGE && kingChallenge ? <KingChallenge progress={kingChallenge} now={now} /> : null}
 	</>;
 }
 

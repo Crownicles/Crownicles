@@ -23,7 +23,7 @@ import {
 import { useCollectors } from "@/src/collectors/CollectorsContext";
 import { holdsAdventureTab } from "@/src/collectors/CollectorRouting";
 import {
-	useAutomaticSmallEventOutcome, useBigEventOutcome, useHealOutcome, useLotteryOutcome, useShopResult,
+	useActivityExitOutcome, useAutomaticSmallEventOutcome, useBigEventFightOutcome, useBigEventOutcome, useLotteryOutcome, useShopResult,
 	useSmallEventChoiceOutcome, useTokenOutcome, useWitchOutcome
 } from "@/src/collectors/ReportEventStore";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
@@ -125,6 +125,7 @@ type CelebrationProps = {
 function useAdventureStories(): unknown[] {
 	return [
 		useBigEventOutcome(),
+		useBigEventFightOutcome(),
 		useLotteryOutcome(),
 		useWitchOutcome(),
 		useSmallEventChoiceOutcome(),
@@ -144,12 +145,12 @@ export function useAdventureBusy(): boolean {
 	const outcomes = [
 		...useAdventureStories(),
 		useTokenOutcome(),
-		useHealOutcome()
+		useActivityExitOutcome()
 	];
 	return open.length > 0 || outcomes.some(outcome => outcome !== null);
 }
 
-/** Whether an event holds the player on the adventure tab; a heal or a token spent is too quick to hide the tabs for. */
+/** Whether an event holds the player on the adventure tab; a token spent or a rest cut short is too quick to hide the tabs for. */
 export function useAdventureHoldsTabs(): boolean {
 	const { open } = useCollectors();
 	const telling = useAdventureTelling();

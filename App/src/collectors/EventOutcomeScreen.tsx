@@ -47,7 +47,7 @@ export function EventJournal({
 
 /** How every event of the journey ends: its journal entry, then a single way on. */
 export function EventOutcomeScreen({
-	emoji, title, story, effects, continueLabel, onContinue, pending = false
+	emoji, title, story, effects, continueLabel, onContinue, pending = false, children
 }: {
 	emoji?: string | undefined;
 	title?: string;
@@ -56,9 +56,13 @@ export function EventOutcomeScreen({
 	continueLabel: string;
 	onContinue: () => void;
 	pending?: boolean;
+
+	/** What came along with the event and has details of its own, an affection for one. */
+	children?: ReactNode;
 }): ReactNode {
 	return <Screen>
 		<EventJournal emoji={emoji} {...title ? { title } : {}} story={story} effects={effects} />
+		{children}
 		<ActionBanner icon={BookOpen} label={continueLabel} onPress={onContinue} pending={pending} />
 	</Screen>;
 }

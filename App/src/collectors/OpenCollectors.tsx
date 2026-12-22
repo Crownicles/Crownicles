@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { useCollectors } from "@/src/collectors/CollectorsContext";
 import { CollectorPrompt } from "@/src/collectors/CollectorPrompt";
 import {
-	isAdventureCollector, isFoundItemCollector, isGuildShopCollector
+	isAdventureCollector, isFoundItemCollector, isGuildShopCollector, isRespawnCollector
 } from "@/src/collectors/CollectorRouting";
 import { useAdventureTelling } from "@/src/components/UnlockCelebration";
 import {
@@ -44,6 +44,8 @@ import { HomeBedOutcome } from "@/src/collectors/HomeBedOutcome";
 import { ApartmentRentOutcome } from "@/src/collectors/ApartmentRentOutcome";
 import { useApartmentRentOutcome } from "@/src/store/useApartmentRentOutcome";
 import { useHomeBedOutcome } from "@/src/store/useHomeBedOutcome";
+import { CityServiceOutcome } from "@/src/collectors/CityServiceOutcome";
+import { useCityServiceOutcome } from "@/src/store/useCityServiceOutcome";
 import { InnOutcome } from "@/src/collectors/InnOutcome";
 import { useInnOutcome } from "@/src/store/useInnOutcome";
 import { NotEnoughMoneyOutcome } from "@/src/collectors/NotEnoughMoneyOutcome";
@@ -180,6 +182,7 @@ function PendingOutcomes(): ReactNode {
 	const enchanterDisenchant = useEnchanterDisenchantOutcome();
 	const enchantmentTransfer = useEnchantmentTransferOutcome();
 	const innOutcome = useInnOutcome();
+	const cityService = useCityServiceOutcome();
 	const homeBed = useHomeBedOutcome();
 	const apartmentRent = useApartmentRentOutcome();
 	const notEnoughMoney = useNotEnoughMoneyOutcome();
@@ -238,6 +241,9 @@ function PendingOutcomes(): ReactNode {
 			state: enchantmentTransfer, node: <PendingOutcome state={enchantmentTransfer} Content={EnchantmentTransferOutcome} />
 		},
 		{
+			state: cityService, node: <PendingOutcome state={cityService} Content={CityServiceOutcome} />
+		},
+		{
 			state: innOutcome, node: <PendingOutcome state={innOutcome} Content={InnOutcome} />
 		},
 		{
@@ -263,12 +269,20 @@ function PendingOutcomes(): ReactNode {
 	</>;
 }
 
+/** Collectors a screen of the app already shows where they belong. */
+function hasItsOwnScreen(collector: ReactionCollectorCreation): boolean {
+	return isAdventureCollector(collector)
+		|| isGuildShopCollector(collector)
+		|| isRespawnCollector(collector)
+		|| collector.data.type === FIGHT_DATA_KINDS.ACTION;
+}
+
 export function OpenCollectors(): ReactNode {
 	const styles = useStyles();
 	const {
 		open, react, isAnswerPending
 	} = useCollectors();
-	const fallbackCollectors = open.filter(collector => !isAdventureCollector(collector) && !isGuildShopCollector(collector) && collector.data.type !== FIGHT_DATA_KINDS.ACTION);
+	const fallbackCollectors = open.filter(collector => !hasItsOwnScreen(collector));
 	return <>
 		<FightSession />
 		<PendingOutcomes />

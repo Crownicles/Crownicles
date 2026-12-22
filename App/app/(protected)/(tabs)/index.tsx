@@ -12,7 +12,9 @@ import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import { ReportUseTokensReq } from "ws-packets/src/fromClient/ReportUseTokensReq";
 import { ReportTravelSummaryRes } from "ws-packets/src/fromServer/report/ReportTravelSummaryRes";
 import { ReportViewRes } from "ws-packets/src/fromServer/report/ReportViewRes";
-import { ReportBigEventResultRes } from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
+import {
+	ReportBigEventFightResultRes, ReportBigEventResultRes
+} from "ws-packets/src/fromServer/report/ReportBigEventResultRes";
 import {
 	ReportTokenMerchantBoughtRes,
 	ReportTokenMerchantCannotAffordRes,
@@ -38,19 +40,20 @@ import {
 import { useCollectors } from "@/src/collectors/CollectorsContext";
 import {
 	AdventureCollector,
-	BigEventOutcome as BigEventOutcomeScreen,
-	HealOutcome as HealOutcomeScreen,
 	LotteryOutcome as LotteryOutcomeScreen,
 	TokenOutcome as TokenOutcomeScreen,
 	WitchOutcome as WitchOutcomeScreen
 } from "@/src/collectors/AdventureCollector";
 import {
-	isAdventureScreenCollector, isBigEventCollector, isBuyHealCollector, isTokenUseCollector
+	BigEventFightOutcome, BigEventOutcome as BigEventOutcomeScreen
+} from "@/src/collectors/BigEventOutcome";
+import {
+	isAdventureScreenCollector, isBigEventCollector, isTokenUseCollector
 } from "@/src/collectors/CollectorRouting";
 import {
 	type LotteryOutcome as LotteryOutcomeData,
 	type TokenOutcome as TokenOutcomeData,
-	reportEventStore, TokenOutcomeRequiringAcknowledgement, useBigEventOutcome, useHealOutcome, useShopResult,
+	reportEventStore, TokenOutcomeRequiringAcknowledgement, useActivityExitOutcome, useBigEventFightOutcome, useBigEventOutcome, useShopResult,
 	useAutomaticSmallEventOutcome, useLotteryOutcome, usePveFightOutcome, useSmallEventChoiceOutcome, useTokenOutcome, useWitchOutcome
 } from "@/src/collectors/ReportEventStore";
 import { PveFightOutcomeScreen } from "@/src/collectors/PveFightCollector";
@@ -65,12 +68,17 @@ import {
 } from "@/src/design/Sections";
 import { BottomSheet } from "@/src/design/BottomSheet";
 import { Entrance } from "@/src/design/Entrance";
+import { HappyEmblem } from "@/src/components/CureEmblem";
 import {
-	CureEmblem, Cure, HappyEmblem
-} from "@/src/components/CureEmblem";
+	acceptAnswer, celebrate, PendingAction
+} from "@/src/components/PendingAction";
 import {
-	acceptAnswer, canCure, celebrate, HealAction, PendingAction, useBuyHeal
-} from "@/src/components/HealAction";
+	AffectionCard, AffectionEmblem
+} from "@/src/components/Affection";
+import {
+	ActivityExitOutcomeScreen, ActivityExits
+} from "@/src/components/ActivityExits";
+import { DeathThreats } from "@/src/components/DeathThreats";
 import {
 	isAlterationReport, reportReadyAt
 } from "@/src/display/ReportTiming";
@@ -436,19 +444,21 @@ type CollectorOutcomeViewProps = {
 	bigEventCollector: ReactionCollectorCreation | undefined;
 	adventureCollector: ReactionCollectorCreation | undefined;
 	bigEventOutcome: ReportBigEventResultRes | null;
+	bigEventFight: ReportBigEventFightResultRes | null;
 	lotteryOutcome: LotteryOutcomeData | null;
 	witchOutcome: ReturnType<typeof useWitchOutcome>;
 	choiceOutcome: ReturnType<typeof useSmallEventChoiceOutcome>;
 	automaticOutcome: ReturnType<typeof useAutomaticSmallEventOutcome>;
 	pveFightOutcome: ReturnType<typeof usePveFightOutcome>;
 	tokenOutcome: TokenOutcomeData | null;
-	healOutcome: ReturnType<typeof useHealOutcome>;
+	activityExit: ReturnType<typeof useActivityExitOutcome>;
 	shopResult: ReturnType<typeof useShopResult>;
 	reactToCollector: (collectorId: string, reactionIndex: number) => void;
 	isAnswerPending: (collectorId: string) => boolean;
 	continueAfterBigEvent: () => void;
+	continueAfterBigEventFight: () => void;
 	continueAfterTokenOutcome: () => void;
-	continueAfterHealOutcome: () => void;
+	continueAfterActivityExit: () => void;
 };
 
 export function tokenOutcomeNeedsAcknowledgement(outcome: TokenOutcomeData): outcome is TokenOutcomeRequiringAcknowledgement {
@@ -470,13 +480,17 @@ function collectorScreen(
 }
 
 function storedEventOutcome({
-	bigEventOutcome, lotteryOutcome, witchOutcome, choiceOutcome, automaticOutcome, pveFightOutcome, continueAfterBigEvent
+	bigEventOutcome, bigEventFight, lotteryOutcome, witchOutcome, choiceOutcome, automaticOutcome, pveFightOutcome, continueAfterBigEvent, continueAfterBigEventFight
 }: Pick<
 	CollectorOutcomeViewProps,
-	"bigEventOutcome" | "lotteryOutcome" | "witchOutcome" | "choiceOutcome" | "automaticOutcome" | "pveFightOutcome" | "continueAfterBigEvent"
+	"bigEventOutcome" | "bigEventFight" | "lotteryOutcome" | "witchOutcome" | "choiceOutcome" | "automaticOutcome" | "pveFightOutcome"
+	| "continueAfterBigEvent" | "continueAfterBigEventFight"
 >): ReactNode {
 	if (bigEventOutcome) {
 		return <BigEventOutcomeScreen outcome={bigEventOutcome} onContinue={continueAfterBigEvent} />;
+	}
+	if (bigEventFight) {
+		return <BigEventFightOutcome outcome={bigEventFight} onContinue={continueAfterBigEventFight} />;
 	}
 	if (lotteryOutcome) {
 		return <LotteryOutcomeScreen outcome={lotteryOutcome} onContinue={reportEventStore.clearLottery} />;
@@ -497,16 +511,16 @@ function storedEventOutcome({
 }
 
 function storedRecoveryOutcome({
-	tokenOutcome, healOutcome, shopResult, continueAfterTokenOutcome, continueAfterHealOutcome
+	tokenOutcome, activityExit, shopResult, continueAfterTokenOutcome, continueAfterActivityExit
 }: Pick<
 	CollectorOutcomeViewProps,
-	"tokenOutcome" | "healOutcome" | "shopResult" | "continueAfterTokenOutcome" | "continueAfterHealOutcome"
+	"tokenOutcome" | "activityExit" | "shopResult" | "continueAfterTokenOutcome" | "continueAfterActivityExit"
 >): ReactNode {
 	if (tokenOutcome && tokenOutcomeNeedsAcknowledgement(tokenOutcome)) {
 		return <TokenOutcomeScreen outcome={tokenOutcome} onContinue={continueAfterTokenOutcome} />;
 	}
-	if (healOutcome) {
-		return <HealOutcomeScreen outcome={healOutcome} onContinue={continueAfterHealOutcome} />;
+	if (activityExit) {
+		return <ActivityExitOutcomeScreen outcome={activityExit} onContinue={continueAfterActivityExit} />;
 	}
 	if (shopResult) {
 		return <ShopResultScreen result={shopResult} onContinue={reportEventStore.clearShopResult} />;
@@ -518,31 +532,33 @@ function collectorOutcomeView({
 	bigEventCollector,
 	adventureCollector,
 	bigEventOutcome,
+	bigEventFight,
 	lotteryOutcome,
 	witchOutcome,
 	choiceOutcome,
 	automaticOutcome,
 	tokenOutcome,
-	healOutcome,
+	activityExit,
 	shopResult,
 	pveFightOutcome,
 	reactToCollector,
 	isAnswerPending,
 	continueAfterBigEvent,
+	continueAfterBigEventFight,
 	continueAfterTokenOutcome,
-	continueAfterHealOutcome
+	continueAfterActivityExit
 }: CollectorOutcomeViewProps): ReactNode {
 	if (bigEventCollector) {
 		return collectorScreen(bigEventCollector, reactToCollector, isAnswerPending);
 	}
 	const eventOutcome = storedEventOutcome({
-		bigEventOutcome, lotteryOutcome, witchOutcome, choiceOutcome, automaticOutcome, pveFightOutcome, continueAfterBigEvent
+		bigEventOutcome, bigEventFight, lotteryOutcome, witchOutcome, choiceOutcome, automaticOutcome, pveFightOutcome, continueAfterBigEvent, continueAfterBigEventFight
 	});
 	if (eventOutcome) {
 		return eventOutcome;
 	}
 	const recoveryOutcome = storedRecoveryOutcome({
-		tokenOutcome, healOutcome, shopResult, continueAfterTokenOutcome, continueAfterHealOutcome
+		tokenOutcome, activityExit, shopResult, continueAfterTokenOutcome, continueAfterActivityExit
 	});
 	if (recoveryOutcome) {
 		return recoveryOutcome;
@@ -628,14 +644,7 @@ function AlterationPanel({
 	return <Figures items={[
 		{
 			caption: i18n.t("app:adventure.alteration.fields.timeRemaining"), value: formatDuration(remainingMilliseconds)
-		},
-		...packet.heal
-			? [
-				{
-					caption: i18n.t("app:adventure.alteration.fields.price"), value: String(packet.heal.price), unit: "money"
-				}
-			]
-			: []
+		}
 	]} />;
 }
 
@@ -703,11 +712,11 @@ function adventureSubtitle(context: AdventureContext): string {
 }
 
 /** The emblem shows how the player is doing: the alteration holding them back, or a smile when all is well. */
-function adventureEmblem(packet: ReportTravelSummaryRes, cure: Cure | null): ReactNode {
-	if (cure) {
-		return <CureEmblem cure={cure} />;
-	}
+function adventureEmblem(packet: ReportTravelSummaryRes): ReactNode {
 	if (!isAlterationReport(packet)) {
+		if (packet.affectionSheet) {
+			return <AffectionEmblem affectionId={packet.affectionSheet.affectionId} />;
+		}
 		const healthy = AppIcons.getIconOrNull("effects.none");
 		return healthy ? <HappyEmblem emoji={healthy} /> : null;
 	}
@@ -793,9 +802,9 @@ function tokenOffer(packet: ReportTravelSummaryRes, reportReady: boolean): NonNu
 	return reportReady || !offersTokens(packet) ? null : packet.tokens ?? null;
 }
 
-/** A greyed report says nothing the figures do not: the cure, when there is one, is the thing to do. */
-function cureReplacesReport(packet: ReportTravelSummaryRes, reportReady: boolean): boolean {
-	return !reportReady && packet.heal !== undefined && canCure(packet);
+/** A greyed report says nothing the figures do not: waking up or setting off, when it is offered, is the thing to do. */
+function exitReplacesReport(packet: ReportTravelSummaryRes, reportReady: boolean): boolean {
+	return !reportReady && Boolean(packet.wakeUp ?? packet.setOff);
 }
 
 function ReportReadyPulse({
@@ -842,7 +851,7 @@ function JourneyAction({
 	const tokens = tokenOffer(packet, reportReady);
 	const action = tokens
 		? <TokenAdvance tokens={tokens} reportAction={reportAction} advance={advance} />
-		: cureReplacesReport(packet, reportReady)
+		: exitReplacesReport(packet, reportReady)
 			? null
 			: <ReportAdvance reportReady={reportReady} reportAction={reportAction} />;
 	return action ? <ReportReadyPulse ready={reportReady}>{action}</ReportReadyPulse> : null;
@@ -931,7 +940,6 @@ function ContestTips({
 
 type SheetActions = {
 	advance: PendingAction;
-	heal: PendingAction;
 	reportReady: boolean;
 	reportAction: GameMutation<void>;
 };
@@ -954,9 +962,9 @@ function adventureCaption(context: AdventureContext): string {
 
 /** The only part of the journey that follows the clock, so the rest of the screen is not drawn again every second. */
 function AdventureHeader({
-	packet, dash, cure
+	packet, dash
 }: {
-	packet: ReportTravelSummaryRes; dash: TravelDash | null; cure: Cure | null;
+	packet: ReportTravelSummaryRes; dash: TravelDash | null;
 }): ReactNode {
 	const currentTime = useCurrentTime(CLOCK_INTERVALS.SECOND_MS, useScreenFocused());
 	const metrics = getTravelMetrics(packet, currentTime);
@@ -965,7 +973,7 @@ function AdventureHeader({
 	};
 	return <>
 		<Standing
-			emblem={adventureEmblem(packet, cure)}
+			emblem={adventureEmblem(packet)}
 			caption={adventureCaption(context)}
 			title={adventureTitle(context)}
 			subtitle={adventureSubtitle(context)}
@@ -991,26 +999,27 @@ function AdventureActions({
 			reportAction={actions.reportAction}
 			advance={actions.advance}
 		/>
-		{packet.heal && canCure(packet) ? <HealAction heal={packet.heal} action={actions.heal} /> : null}
+		<ActivityExits packet={packet} />
 	</View>;
 }
 
 function AdventureSheet({
-	packet, actions, tools, dash, cure
+	packet, actions, tools, dash
 }: {
 	packet: ReportTravelSummaryRes;
 	actions: SheetActions;
 	tools: ReactNode;
 	dash: TravelDash | null;
-	cure: Cure | null;
 }): ReactNode {
 	const contestRunning = useContest()?.running ?? false;
 	const advice = useTravelAdvice(packet.nextStopTime);
 
 	return (
 		<Screen>
-			<AdventureHeader packet={packet} dash={dash} cure={cure} />
+			<AdventureHeader packet={packet} dash={dash} />
 			<AdventureActions packet={packet} actions={actions} />
+			{packet.affectionSheet ? <AffectionCard sheet={packet.affectionSheet} /> : null}
+			<DeathThreats packet={packet} />
 			{contestRunning ? <ContestTips packet={packet} reportReady={actions.reportReady} /> : null}
 			{advice ? <StoryNote>{advice}</StoryNote> : null}
 			<MissionRewardsBanner />
@@ -1028,24 +1037,21 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 	const advance = useReportShortcut({
 		request: requestTokenAdvance, confirm: tokenAdvanceConfirmation, outcome: reportEventStore.getTokenSnapshot
 	});
-	const {
-		action: heal, cure
-	} = useBuyHeal(travel?.effect);
 	const [dash, setDash] = useState<TravelDash | null>(null);
 	const {
 		open: openCollectors, react: reactToCollector, isAnswerPending
 	} = useCollectors();
 	const bigEventCollector = openCollectors.find(isBigEventCollector);
 	const tokenUseCollector = openCollectors.find(isTokenUseCollector);
-	const buyHealCollector = openCollectors.find(isBuyHealCollector);
 	const adventureCollector = openCollectors.find(isAdventureScreenCollector);
 	const bigEventOutcome = useBigEventOutcome();
+	const bigEventFight = useBigEventFightOutcome();
 	const lotteryOutcome = useLotteryOutcome();
 	const witchOutcome = useWitchOutcome();
 	const choiceOutcome = useSmallEventChoiceOutcome();
 	const automaticOutcome = useAutomaticSmallEventOutcome();
 	const tokenOutcome = useTokenOutcome();
-	const healOutcome = useHealOutcome();
+	const activityExit = useActivityExitOutcome();
 	const shopResult = useShopResult();
 	const pveFightOutcome = usePveFightOutcome();
 	const moments = useOnboardingMoments();
@@ -1112,35 +1118,41 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		refreshReport("token action");
 	};
 
-	const continueAfterHealOutcome = (): void => {
-		reportEventStore.clearHeal();
-		refreshReport("heal action");
+	const continueAfterBigEventFight = (): void => {
+		reportEventStore.clearBigEventFight();
+		refreshReport("big event fight");
+	};
+
+	const continueAfterActivityExit = (): void => {
+		reportEventStore.clearActivityExit();
+		refreshReport("activity exit");
 	};
 
 	const collectorOutcome = collectorOutcomeView({
 		bigEventCollector,
 		adventureCollector,
 		bigEventOutcome,
+		bigEventFight,
 		lotteryOutcome,
 		witchOutcome,
 		choiceOutcome,
 		automaticOutcome,
 		tokenOutcome,
-		healOutcome: cure ? null : healOutcome,
+		activityExit,
 		shopResult,
 		pveFightOutcome,
 		reactToCollector,
 		isAnswerPending,
 		continueAfterBigEvent,
+		continueAfterBigEventFight,
 		continueAfterTokenOutcome,
-		continueAfterHealOutcome
+		continueAfterActivityExit
 	});
 	if (collectorOutcome) {
 		return <Entrance key={bigEventCollector?.id ?? adventureCollector?.id ?? "outcome"}>{collectorOutcome}</Entrance>;
 	}
-	const pendingReportCollector = tokenUseCollector ?? buyHealCollector;
-	const pendingReportConfirmation = pendingReportCollector ? collectorScreen(pendingReportCollector, reactToCollector, isAnswerPending) : null;
-	if (pendingReportCollector && reportState.status !== "ready") {
+	const pendingReportConfirmation = tokenUseCollector ? collectorScreen(tokenUseCollector, reactToCollector, isAnswerPending) : null;
+	if (tokenUseCollector && reportState.status !== "ready") {
 		return (
 			<>
 				<Centered><ActivityIndicator /></Centered>
@@ -1175,13 +1187,11 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 					advance: {
 						pending: advance.pending, onPress: advanceWithTokens
 					},
-					heal,
 					reportReady: reportState.data.reportReady,
 					reportAction
 				}}
 				tools={tools}
 				dash={dash}
-				cure={cure}
 			/>
 			{pendingReportConfirmation}
 		</>

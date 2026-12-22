@@ -3,6 +3,7 @@ import {
 	CITY_BLACKSMITH_LIMITS, CITY_REACTION_KINDS, CityMobileBeyondReachItem, CityMobileSnapshot
 } from "ws-packets/src/fromServer/collectors";
 import { i18n } from "@/src/translations/i18n";
+import { careNavigation } from "@/src/collectors/CityMenuModel";
 import {
 	cityItemIconPath, cityItemName
 } from "@/src/collectors/CityItemPresentation";
@@ -134,6 +135,7 @@ function simpleSections(view: CitySubmenu, entries: CityEntry[], snapshot: CityM
 		scrapDealer: () => [section("app:city.titles.recycling", [...reactions, ...scrapDealerRefusals(snapshot)])],
 		home: () => [section("app:city.titles.homeServices", [...reactions, ...deps.homeFeatureItems(snapshot)])],
 		homeBed: () => [section("app:city.titles.actions", reactions)],
+		care: () => [section("commands:report.city.heal.actions", [...careNavigation(snapshot), ...reactions])],
 		guild: () => [section("app:city.titles.actions", reactions)],
 		enchanter: () => enchanterSections(entries, deps),
 		homeGarden: () => [section("app:city.titles.garden", [...deps.gardenPlotItems(snapshot), ...reactions])],
@@ -142,10 +144,13 @@ function simpleSections(view: CitySubmenu, entries: CityEntry[], snapshot: CityM
 	return factories[view]?.();
 }
 
+const DEBT_TITLE_KEY = "commands:report.debt.title";
+
 const NOTARY_TITLE_KEYS: Partial<Record<string, string>> = {
 	[CITY_REACTION_KINDS.APARTMENT_BUY]: "app:city.titles.apartments",
 	[CITY_REACTION_KINDS.APARTMENT_CLAIM_RENT]: "app:city.titles.apartments",
-	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: "app:city.labels.guildDomain"
+	[CITY_REACTION_KINDS.GUILD_DOMAIN_NOTARY]: "app:city.labels.guildDomain",
+	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: DEBT_TITLE_KEY
 };
 
 const GROUPED_TITLE_KEYS: Partial<Record<CitySubmenu, (type: string) => string>> = {
@@ -224,6 +229,7 @@ export function submenuSections(view: CitySubmenu, allEntries: CityEntry[], snap
 	const entries = allEntries.filter(entry => isShownUpgradeVariant(entry.reaction, snapshot));
 	if (view === "notary") {
 		return groupedSections(view, entries, {
+			[DEBT_TITLE_KEY]: [],
 			"app:city.titles.yourHome": homeUpgradeLimit(snapshot),
 			"app:city.titles.apartments": apartmentRequiringHome(snapshot)
 		}).filter(notarySection => notarySection.items.length > 0);

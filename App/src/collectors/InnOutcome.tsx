@@ -11,7 +11,10 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
 	formatMoney, formatNumber
 } from "@/src/display/Amounts";
-import { formatTimeUntil } from "@/src/display/ItemEffects";
+import {
+	formatDurationMinutes, formatTimeUntil
+} from "@/src/display/ItemEffects";
+import { joinLines } from "@/src/display/Paragraphs";
 import { plainStory } from "@/src/display/Markdown";
 import { i18n } from "@/src/translations/i18n";
 
@@ -50,6 +53,15 @@ function innToast(outcome: Outcome): InnToast {
 					room: plainStory(i18n.t(`commands:report.city.inns.rooms.${outcome.roomId}`)), cost: formatMoney(outcome.moneySpent)
 				}),
 				value: gain(outcome.health, "health")
+			};
+		case INN_OUTCOMES.CATCH_UP_SLEEP:
+			return {
+				emblem: innEmblem("effects.sleeping"),
+				title: i18n.t("app:city.inn.catchUpSleep"),
+				subtitle: joinLines([
+					i18n.t("app:city.inn.catchUpSleepTime", { time: formatDurationMinutes(outcome.sleepMinutes) }),
+					outcome.moneySpent !== undefined && i18n.t("app:city.purchases.cost", { cost: formatMoney(outcome.moneySpent) })
+				])
 			};
 		default:
 			return {

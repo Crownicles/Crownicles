@@ -46,6 +46,12 @@ export type RemedyAvailability = {
 		requiredLevel: number;
 		requiredMissions: number;
 	};
+
+	/** The player can take it where they stand, once available. */
+	atHand?: true;
+
+	/** Only for an affection some remedies cure partly: what is left once this one is taken, nothing if it cures it all. */
+	cure?: { remainingAffectionId?: string };
 };
 
 /** What keeps an affection going beyond its duration, until it happens. */
@@ -71,6 +77,9 @@ export type AffectionSheet = {
 	/** Affections whose effects this one kept when it replaced them, the most recent first. */
 	inheritedFrom?: string[];
 	remedies: RemedyAvailability[];
+
+	/** The health potions shorten it, whatever the health of the player. */
+	easedByHealthPotions?: true;
 };
 
 /** Part of a health change due to the affection of the player. */

@@ -1,0 +1,80 @@
+import { ReactNode } from "react";
+import {
+	CITY_SERVICE_OUTCOMES, CityServiceOutcome as Outcome, CityServiceRes
+} from "ws-packets/src/fromServer/report/CityServiceRes";
+import { AppIcons } from "@/src/AppIcons";
+import { BottomSheet } from "@/src/design/BottomSheet";
+import { Check } from "@/src/design/FightIcons";
+import {
+	ActionBanner, JournalEntry, Toast
+} from "@/src/design/Sections";
+import { Story } from "@/src/design/Story";
+import { Theme } from "@/src/design/Theme";
+import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import { affectionName } from "@/src/display/Affections";
+import { formatMoney } from "@/src/display/Amounts";
+import { i18n } from "@/src/translations/i18n";
+
+const EMBLEM_SIZE = 22;
+
+type ServiceToast = {
+	icon: string; title: string; subtitle: string;
+};
+
+function serviceToast(outcome: Exclude<Outcome, { type: typeof CITY_SERVICE_OUTCOMES.VEIL_SET }>): ServiceToast {
+	switch (outcome.type) {
+		case CITY_SERVICE_OUTCOMES.DOCTOR:
+			return {
+				icon: "affectionSheet.heal",
+				title: outcome.curedAffectionId ? i18n.t("app:city.care.cured", { affection: affectionName(outcome.curedAffectionId) }) : i18n.t("app:city.care.healed"),
+				subtitle: i18n.t("app:city.care.paid", { price: formatMoney(outcome.moneySpent) })
+			};
+		case CITY_SERVICE_OUTCOMES.DEBT_REPAID:
+			return {
+				icon: "city.apartmentNotary.repayDebt",
+				title: i18n.t(outcome.debt === 0 ? "app:city.debt.settled" : "app:city.debt.partlyRepaid", { repaid: formatMoney(outcome.repaid) }),
+				subtitle: outcome.debt === 0 ? i18n.t("app:city.debt.unfrozen") : i18n.t("app:city.debt.left", { debt: formatMoney(outcome.debt) })
+			};
+		case CITY_SERVICE_OUTCOMES.OFFER_CHANGED:
+			return {
+				icon: "collectors.warning", title: i18n.t("app:city.care.offerChanged"), subtitle: i18n.t("app:city.care.nothingSpent")
+			};
+		default:
+			return {
+				icon: "collectors.warning", title: i18n.t("app:city.care.inventoryFull"), subtitle: i18n.t("app:city.care.nothingSpent")
+			};
+	}
+}
+
+/** The crystals of the veil are set once in a character's life: the craftsman's scene is worth reading. */
+function VeilSet({
+	price, onContinue
+}: {
+	price: number; onContinue: () => void;
+}): ReactNode {
+	return <BottomSheet onClose={onContinue}>
+		<JournalEntry
+			plain
+			emblem={<TwemojiIcon emoji={AppIcons.getIcon("expedition.veilTalisman")} size={Theme.dimensions.headerIcon} />}
+			title={i18n.t("app:city.labels.royalBlacksmith")}
+			effects={[]}
+		>
+			<Story>{i18n.t("commands:report.city.royalBlacksmith.veilSettingSuccess", { price })}</Story>
+		</JournalEntry>
+		<ActionBanner icon={Check} label={i18n.t("app:common.continue")} onPress={onContinue} />
+	</BottomSheet>;
+}
+
+export function CityServiceOutcome({
+	outcome: { outcome }, onContinue
+}: {
+	outcome: CityServiceRes; onContinue: () => void;
+}): ReactNode {
+	if (outcome.type === CITY_SERVICE_OUTCOMES.VEIL_SET) {
+		return <VeilSet price={outcome.price} onContinue={onContinue} />;
+	}
+	const {
+		icon, title, subtitle
+	} = serviceToast(outcome);
+	return <Toast emblem={<TwemojiIcon emoji={AppIcons.getIcon(icon)} size={EMBLEM_SIZE} />} title={title} subtitle={subtitle} onDismiss={onContinue} />;
+}

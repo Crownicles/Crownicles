@@ -1,6 +1,7 @@
 import {
 	MARKET_TRENDS, MarketTrendKind, PlantForecast, ShopOutcome
 } from "ws-packets/src/fromServer/shop/ShopRes";
+import { moneyBlessingStory } from "@/src/display/Affections";
 import { missionDescription } from "@/src/display/Missions";
 import { i18n } from "@/src/translations/i18n";
 import {
@@ -111,6 +112,7 @@ type ReportedOutcome = Exclude<ShopOutcome, { kind: "marketAnalysis" }>;
 const FIXED_REPORTS = {
 	slotBought: "commands:shop.buyCategorySlotSuccess",
 	tooManyDailyPotions: "commands:shop.boughtTooMuchDailyPotions",
+	tooManyRemedies: "commands:shop.boughtTooMuchRemedies",
 	noGardenForTalisman: "commands:shop.noGardenForRemoteHarvestTalisman",
 	alreadyHasBadge: "commands:shop.alreadyHaveBadge",
 	alreadyBoughtPointsThisWeek: "commands:missionsshop.error.alreadyBoughtPointsThisWeek",
@@ -131,7 +133,10 @@ const DETAILED_REPORTS: { [Kind in DetailedReportKind]: (outcome: OutcomeOf<Kind
 	notEnoughCurrency: outcome => i18n.t("commands:shop.notEnoughMoney", {
 		missingCurrency: outcome.missingCurrency, currency: outcome.currency
 	}),
-	money: outcome => i18n.t("commands:shop.shopItems.money.giveDescription", { amount: outcome.amount }),
+	money: outcome => joinParagraphs([
+		i18n.t("commands:shop.shopItems.money.giveDescription", { amount: outcome.amount - (outcome.moneyBlessingBonus ?? 0) }),
+		moneyBlessingStory(outcome.moneyBlessingBonus)
+	]),
 	kingsFavor: outcome => i18n.t("commands:shop.shopItems.kingsFavor.giveDescription", { thousandPoints: outcome.thousandPoints }),
 	missionSkipped: (outcome, now) => joinLines([
 		i18n.t("commands:shop.shopItems.skipMission.successDescription", { mission: missionDescription(outcome.oldMission, now) }),
@@ -159,6 +164,7 @@ export function isShopRefusal(outcome: ShopOutcome): boolean {
 	return [
 		"notEnoughCurrency",
 		"tooManyDailyPotions",
+		"tooManyRemedies",
 		"noPlantSlot",
 		"noGardenForTalisman",
 		"alreadyHasBadge",

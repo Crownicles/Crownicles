@@ -11,6 +11,16 @@ import {
 	ReportCityActionRes, ReportViewRes
 } from "ws-packets/src/fromServer/report/ReportViewRes";
 import { ReportTravelSummaryRes } from "ws-packets/src/fromServer/report/ReportTravelSummaryRes";
+import {
+	SetOffReq, WakeUpReq
+} from "ws-packets/src/fromClient/ActivityExitReq";
+import {
+	ACTIVITY_EXIT_OUTCOMES, ActivityExitOutcome, ActivityExitRes
+} from "ws-packets/src/fromServer/report/ActivityExitRes";
+import {
+	AffectionSheet, SET_OFF_REFUSALS
+} from "ws-packets/src/objects/Affection";
+import { CITY_DATA_KINDS } from "ws-packets/src/fromServer/collectors";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import { SmallEventResultRes } from "ws-packets/src/fromServer/smallEvents/SmallEventResultRes";
 import { Blocked } from "ws-packets/src/fromServer/common/Blocked";
@@ -30,6 +40,19 @@ import {
 } from "@/src/store/GameEntities";
 import { commandRejectionMessage } from "@/src/display/CommandRejection";
 import { i18n } from "@/src/translations/i18n";
+
+function activityExitRefusal(outcome: ActivityExitOutcome): string | null {
+	switch (outcome.type) {
+		case ACTIVITY_EXIT_OUTCOMES.WAKE_UP_REFUSED:
+			return i18n.t("commands:report.wakeUpRefused");
+		case ACTIVITY_EXIT_OUTCOMES.SET_OFF_REFUSED:
+			return outcome.cost
+				? i18n.t("app:adventure.exits.tooWeak", { health: outcome.cost.healthCost })
+				: i18n.t(`commands:report.setOffRefused.${SET_OFF_REFUSALS.NOT_SORE_FEET}`);
+		default:
+			return null;
+	}
+}
 
 const REPORT_UPDATED_ENTITIES = [
 	GAME_ENTITIES.REPORT,
@@ -57,6 +80,19 @@ export function useReportView(): RequestState<ReportViewRes> {
 	return useGameQuery(GAME_ENTITIES.REPORT, requestReportView);
 }
 
+/** The affection of the player, told by their journey or by the city they stand in. */
+export function useAffectionSheet(): AffectionSheet | null {
+	const report = useReportView();
+	if (report.status !== "ready") {
+		return null;
+	}
+	const {
+		travel, city
+	} = report.data;
+	const citySheet = city?.data.type === CITY_DATA_KINDS.CITY ? city.data.data.snapshot?.affectionSheet : undefined;
+	return travel?.affectionSheet ?? citySheet ?? null;
+}
+
 export function useReportAdvance(): GameMutation<void> {
 	const queryClient = useQueryClient();
 	return useGameMutation(async (): Promise<string | null> => {
@@ -76,6 +112,25 @@ export function useReportAdvance(): GameMutation<void> {
 		}
 		await refreshReport(queryClient);
 		return null;
+	});
+}
+
+/** Leaves a sleep or a rest before its end: what came of it is told by the report event store. */
+export function useActivityExit(): GameMutation<typeof WakeUpReq | typeof SetOffReq> {
+	const queryClient = useQueryClient();
+	return useGameMutation(async (request): Promise<string | null> => {
+		const answer = await GameClient.request(makeFromClientPacket(request, {}), ActivityExitRes, [Blocked]);
+		if (answer.kind === "rejected") {
+			return commandRejectionMessage(answer.packet.rejection);
+		}
+		if (answer.kind === "timeout") {
+			return i18n.t("app:common.connectionError");
+		}
+		if (answer.kind === "alternative") {
+			return i18n.t("app:collector.pending");
+		}
+		await refreshReport(queryClient);
+		return activityExitRefusal(answer.packet.outcome);
 	});
 }
 

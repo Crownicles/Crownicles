@@ -5,7 +5,9 @@ import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/Reac
 import {
 	GENERIC_REACTION_KINDS, PLAYER_UTILITY_DATA_KINDS, ReactionCollectorData
 } from "ws-packets/src/fromServer/collectors";
-import { PlayerUtilityOutcome as Outcome } from "ws-packets/src/objects/PlayerUtility";
+import {
+	PlayerUtilityOutcome as Outcome, RespawnResult
+} from "ws-packets/src/objects/PlayerUtility";
 import {
 	ExpandableList, Fact, QuestionSheet, Toast
 } from "@/src/design/Sections";
@@ -14,6 +16,13 @@ import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import {
 	formatMoney, formatNumber
 } from "@/src/display/Amounts";
+import { affectionName } from "@/src/display/Affections";
+import { formatDurationMinutes } from "@/src/display/ItemEffects";
+import { joinLines } from "@/src/display/Paragraphs";
+import {
+	AFFECTION_PERSPECTIVES, fightAffection
+} from "@/src/display/FightAffections";
+import { StoryNote } from "@/src/design/Primitives";
 import { AppIcons } from "@/src/AppIcons";
 import { i18n } from "@/src/translations/i18n";
 
@@ -50,6 +59,9 @@ export function PlayerUtilityCollector({
 		onClose={refuse}
 	>
 		<ExpandableList><UtilityDetails data={collector.data} /></ExpandableList>
+		{collector.data.type === PLAYER_UTILITY_DATA_KINDS.BOAT && collector.data.data.affection
+			? <StoryNote>{i18n.t("commands:fight.affectionWarning", { affection: fightAffection(collector.data.data.affection, AFFECTION_PERSPECTIVES.SELF) })}</StoryNote>
+			: null}
 		<CollectorDecision collector={collector} onChoose={answer} submitting={locked} />
 	</QuestionSheet>;
 }
@@ -67,13 +79,28 @@ export function utilityPacketRefusal(packet: FromServerPacket): string | null {
 	return utilityRefusal((packet as PlayerUtilityRes).outcome);
 }
 
+/** The bill was shown before the player came back: only what goes on afterwards is worth repeating. */
+function respawnResult({
+	health, maxHealth, alteration, debt
+}: RespawnResult): string {
+	return joinLines([
+		i18n.t("app:utilities.respawned", {
+			health, maxHealth
+		}),
+		alteration && i18n.t("app:utilities.respawnedAlteration", {
+			alteration: affectionName(alteration.effectId), time: formatDurationMinutes(alteration.duration)
+		}),
+		debt > 0 && i18n.t("app:utilities.respawnedDebt", { debt: formatMoney(debt) })
+	]);
+}
+
 function utilityResult(outcome: Outcome): string | null {
 	const refusal = utilityRefusal(outcome);
 	if (refusal !== null) {
 		return refusal;
 	}
 	switch (outcome.type) {
-		case "respawn": return i18n.t("app:utilities.respawned", { lostScore: formatNumber(outcome.lostScore) });
+		case "respawn": return respawnResult(outcome.respawn);
 		case "boat": return i18n.t("app:utilities.boatJoined", { score: formatNumber(outcome.score) });
 		case "unlocked": return i18n.t("app:utilities.unlocked", { name: outcome.playerName ?? i18n.t("error:unknownPlayer") });
 		default: return null;

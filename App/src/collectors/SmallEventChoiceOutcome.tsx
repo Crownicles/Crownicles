@@ -8,6 +8,7 @@ import { RecipeDisplay } from "ws-packets/src/objects/RecipeDisplay";
 import { AppIcons } from "@/src/AppIcons";
 import { EventOutcomeScreen } from "@/src/collectors/EventOutcomeScreen";
 import { AMOUNT_UNITS } from "@/src/display/Amounts";
+import { extraDamageStory } from "@/src/display/Affections";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import {
 	amountEffect, gainEffect, infoEffect, lossEffect, lostAmountEffect, presentEffects
@@ -38,6 +39,7 @@ const UNITS = {
 /** Some small events wear an emoji filed under another name than their result. */
 const EVENT_ICON_KEYS: Partial<Record<SmallEventChoiceResult["event"], string>> = {
 	interactPoor: "interactOtherPlayers",
+	arenaVeteranDuel: "arenaVeteran",
 	pveIsland: "goToPVEIsland",
 	epicShop: "epicItemShop"
 };
@@ -162,12 +164,39 @@ function fightPetDetails(result: Result<"fightPet">): OutcomeDetails {
 	};
 }
 
+type GardenerConsolation = Result<"gardener">["consolation"];
+
+/** What the gardener gives when he cannot hand over the next seed. */
+function consolationStory(consolation: GardenerConsolation): string | null {
+	if (!consolation) {
+		return null;
+	}
+	return "materialId" in consolation
+		? any("gardener.rewards.consolation.material", { materialId: consolation.materialId })
+		: joinParagraphs([
+			any("gardener.rewards.consolation.plant", { plantId: consolation.plantId }),
+			consolation.sentToHomeStorage && t("gardener.rewards.plantSentToHomeStorage")
+		]);
+}
+
+function consolationEffect(consolation: GardenerConsolation): Effect | null {
+	if (!consolation) {
+		return null;
+	}
+	return "materialId" in consolation
+		? gainEffect(label("material"), i18n.t(`models:materials.${consolation.materialId}`))
+		: gainEffect(label("plant"), i18n.t(`models:plants.${consolation.plantId}`));
+}
+
 const GARDENER_REWARDS: Record<string, (result: Result<"gardener">) => string> = {
 	seed: result => any(`gardener.rewards.seed.${result.conditionKey}`, { cost: result.cost }),
-	advice: result => any(`gardener.rewards.advice.${result.conditionKey}`, {
-		...result.requiredLevel === undefined ? {} : { level: result.requiredLevel },
-		...result.requiredMoney === undefined ? {} : { cost: result.requiredMoney }
-	}),
+	advice: result => joinParagraphs([
+		any(`gardener.rewards.advice.${result.conditionKey}`, {
+			...result.requiredLevel === undefined ? {} : { level: result.requiredLevel },
+			...result.requiredMoney === undefined ? {} : { cost: result.requiredMoney }
+		}),
+		consolationStory(result.consolation)
+	]),
 	plant: result => joinParagraphs([
 		any("gardener.rewards.plant", { plantId: result.plantId }),
 		result.sentToHomeStorage && t("gardener.rewards.plantSentToHomeStorage")
@@ -184,6 +213,7 @@ function gardenerDetails(result: Result<"gardener">): OutcomeDetails {
 		effects: presentEffects([
 			result.plantId > 0 && result.interactionName !== "advice" ? gainEffect(label("plant"), i18n.t(`models:plants.${result.plantId}`)) : null,
 			result.materialId > 0 ? gainEffect(label("material"), i18n.t(`models:materials.${result.materialId}`)) : null,
+			consolationEffect(result.consolation),
 			lostAmountEffect(label("cost"), result.cost, UNITS.lostMoney)
 		])
 	};
@@ -215,10 +245,13 @@ function gobletMalusEffect(result: Result<"goblets">): Effect | null {
 
 function gobletsDetails(result: Result<"goblets">): OutcomeDetails {
 	return {
-		story: t(`gobletsGame.results.${result.malus}`, {
-			quantity: result.malus === "time" ? formatDurationMinutes(result.value) : result.value,
-			goblet: result.goblet
-		}),
+		story: joinParagraphs([
+			t(`gobletsGame.results.${result.malus}`, {
+				quantity: result.malus === "time" ? formatDurationMinutes(result.value) : result.value,
+				goblet: result.goblet
+			}),
+			extraDamageStory(result.extraDamage)
+		]),
 		effects: presentEffects([gobletMalusEffect(result)]),
 		icon: icon(`goblets.${result.goblet}`)
 	};
@@ -246,7 +279,11 @@ const LIMOGES_PENALTY_UNITS = {
 function limogesDetails(result: Result<"limoges">): OutcomeDetails {
 	const recap = t(`limoges.recap.${result.outcome}.${result.shouldHaveAccepted ? "accept" : "refuse"}`);
 	return {
-		story: joinParagraphs([recap, limogesOutcome(result)]),
+		story: joinParagraphs([
+			recap,
+			limogesOutcome(result),
+			extraDamageStory(result.extraDamage)
+		]),
 		effects: presentEffects([
 			result.reward ? amountEffect(i18n.t("app:adventure.event.fields.experience"), result.reward.experience, { gain: UNITS.xp }) : null,
 			result.reward ? pointsEffect(result.reward.score) : null,
@@ -342,6 +379,9 @@ const RESULT_DETAILS: DetailsBuilders = {
 	goblets: gobletsDetails,
 	interactPoor: () => ({
 		story: any("interactOtherPlayers.poor_give_money"), effects: []
+	}),
+	arenaVeteranDuel: result => ({
+		story: t(`arenaVeteran.duel.${result.outcome}`), effects: []
 	}),
 	limoges: limogesDetails,
 	petFood: petFoodDetails,

@@ -1,11 +1,20 @@
 import {
-	ReactNode, useEffect, useRef, useState
+	ReactNode, useCallback, useEffect, useRef, useState
 } from "react";
 import {
-	Animated, Easing, Text, View
+	Animated, Easing, View
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { PlayerUtilityRes } from "ws-packets/src/fromServer/common/PlayerUtilityRes";
+import { PLAYER_UTILITY_DATA_KINDS } from "ws-packets/src/fromServer/collectors";
+import { PlayerUtilityOutcome } from "ws-packets/src/objects/PlayerUtility";
 import { AppIcons } from "@/src/AppIcons";
+import { useCollectors } from "@/src/collectors/CollectorsContext";
+import { isRespawnCollector } from "@/src/collectors/CollectorRouting";
+import {
+	FullRecovery, RespawnTerms
+} from "@/src/components/RespawnTerms";
+import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import {
 	Note, Screen
 } from "@/src/design/Primitives";
@@ -16,11 +25,8 @@ import {
 import {
 	Footprints, HeartPulse, Medal, Sparkles
 } from "@/src/design/FightIcons";
-import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useRespawn } from "@/src/components/Utilities";
-import { formatNumber } from "@/src/display/Amounts";
-import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { i18n } from "@/src/translations/i18n";
 import {
@@ -104,38 +110,19 @@ const useStyles = createStyles(colors => ({
 	},
 	flash: {
 		position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.greenWash
-	},
-	stake: {
-		flexDirection: "row",
-		alignItems: "center",
-		justifyContent: "space-between",
-		gap: Theme.spacing.md,
-		marginBottom: Theme.spacing.xl,
-		padding: Theme.spacing.lg,
-		borderRadius: Theme.radius,
-		backgroundColor: colors.paper
-	},
-	stakeCaption: {
-		flex: 1, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, color: colors.ink
-	},
-	stakeValue: {
-		flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs
-	},
-	stakeAmount: {
-		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.title, color: colors.red, fontVariant: ["tabular-nums"]
 	}
 }));
 
 function comebackTips(): FarewellTip[] {
 	return [
 		{
-			icon: HeartPulse, text: i18n.t("app:death.health"), tone: FAREWELL_TONES.GAIN
+			icon: HeartPulse, text: i18n.t("app:death.rest"), tone: FAREWELL_TONES.GAIN
 		},
 		{
 			icon: Footprints, text: i18n.t("app:death.journey"), tone: FAREWELL_TONES.GAIN
 		},
 		{
-			icon: Medal, text: i18n.t("app:utilities.respawnWarning"), tone: FAREWELL_TONES.LOSS
+			icon: Medal, text: i18n.t("app:death.cost"), tone: FAREWELL_TONES.LOSS
 		}
 	];
 }
@@ -277,32 +264,27 @@ function DeathEmblem({
 	</FarewellEmblem>;
 }
 
-/** Plays the resurrection before sending the request, and rewinds it when the request fails. */
-function useRevival(respawn: () => void, failure: string | null): {
-	shake: Animated.Value; bloom: Animated.Value; revive: () => void; reviving: boolean;
+/** Plays the resurrection before the answer is sent, and rewinds it if the character is still down afterwards. */
+function useRevival(): {
+	shake: Animated.Value; bloom: Animated.Value; revive: (answer: () => void) => void; rewind: () => void; reviving: boolean;
 } {
 	const reducedMotion = useReducedMotion();
 	const [shake] = useState(() => new Animated.Value(0));
 	const [bloom] = useState(() => new Animated.Value(0));
-	const [started, setStarted] = useState(false);
+	const [reviving, setReviving] = useState(false);
 	const animating = useRef(false);
-	useEffect(() => {
-		if (failure) {
-			shake.setValue(0);
-			bloom.setValue(0);
-		}
-	}, [
-		failure,
-		shake,
-		bloom
-	]);
-	const revive = (): void => {
+	const rewind = useCallback((): void => {
+		shake.setValue(0);
+		bloom.setValue(0);
+		setReviving(false);
+	}, [shake, bloom]);
+	const revive = (answer: () => void): void => {
 		if (animating.current) {
 			return;
 		}
-		setStarted(true);
+		setReviving(true);
 		if (reducedMotion) {
-			respawn();
+			answer();
 			return;
 		}
 		animating.current = true;
@@ -316,40 +298,57 @@ function useRevival(respawn: () => void, failure: string | null): {
 		]).start(({ finished }) => {
 			animating.current = false;
 			if (finished) {
-				respawn();
+				answer();
 			}
 		});
 	};
 	return {
-		shake, bloom, revive, reviving: started && failure === null
+		shake, bloom, revive, rewind, reviving
 	};
 }
 
-/** What getting back up costs, stated in points before the player commits. */
-function ScoreStake({ scoreLoss }: { scoreLoss: number }): ReactNode {
-	const styles = useStyles();
-	return <View style={styles.stake}>
-		<Text style={styles.stakeCaption}>{i18n.t("app:death.scoreLossCaption")}</Text>
-		<View style={styles.stakeValue}>
-			<Text style={styles.stakeAmount}>{`−${formatNumber(scoreLoss)}`}</Text>
-			<TwemojiIcon emoji={AppIcons.getIcon("unitValues.score")} size={Theme.fontSize.title} />
-		</View>
-	</View>;
+type RespawnRest = Extract<PlayerUtilityOutcome, { type: "respawnWait" }>;
+
+/** The player chose to rest some more, or the terms changed under their eyes: the last word of Core on their return. */
+function useRespawnRest(onRest: () => void): RespawnRest | null {
+	const [rest, setRest] = useState<RespawnRest | null>(null);
+	useEffect(() => WebSocketClient.getInstance().registerPushedPacketHandler<PlayerUtilityRes>(PlayerUtilityRes.wireName, ({ outcome }) => {
+		if (outcome.type !== "respawnWait") {
+			return;
+		}
+		setRest(outcome);
+		onRest();
+	}), [onRest]);
+	return rest;
 }
 
-/** A dead character can do nothing but get back up, so the whole screen is given to that single choice. */
+/** Before the terms are asked: what resting gives, and the way to see what coming back costs. */
+function AskForTerms({ rest }: { rest: RespawnRest | null }): ReactNode {
+	const {
+		pending, message, respawn
+	} = useRespawn();
+	return <>
+		{rest ? <FullRecovery fullRecoveryAt={rest.fullRecoveryAt} /> : null}
+		{rest?.quoteChanged ? <Note>{i18n.t("app:death.terms.changed")}</Note> : null}
+		<FarewellTips title={i18n.t("app:death.comeback")} tips={comebackTips()} />
+		<ActionBanner icon={HeartPulse} label={i18n.t("app:death.seeTerms")} pending={pending} onPress={respawn} />
+		{message ? <Note>{message}</Note> : null}
+	</>;
+}
+
+/** A dead character can do nothing but rest or get back up, so the whole screen is given to that single choice. */
 export function DeathScreen(): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	const insets = useSafeAreaInsets();
-	const profile = usePlayerProfile();
-	const scoreLoss = profile.status === "ready" ? profile.data.effect.respawnScoreLoss : undefined;
 	const {
-		pending, message, respawn
-	} = useRespawn();
+		open, react, isAnswerPending
+	} = useCollectors();
 	const {
-		shake, bloom, revive, reviving
-	} = useRevival(respawn, message);
+		shake, bloom, revive, rewind, reviving
+	} = useRevival();
+	const rest = useRespawnRest(rewind);
+	const collector = open.find(isRespawnCollector);
 	return <View style={[
 		styles.backdrop, {
 			paddingTop: insets.top, paddingBottom: insets.bottom
@@ -363,10 +362,16 @@ export function DeathScreen(): ReactNode {
 				title={i18n.t("error:effects.dead.self")}
 				description={i18n.t("app:death.description")}
 			/>
-			{scoreLoss === undefined ? null : <ScoreStake scoreLoss={scoreLoss} />}
-			<FarewellTips title={i18n.t("app:death.comeback")} tips={comebackTips()} />
-			<ActionBanner icon={HeartPulse} label={i18n.t("app:utilities.respawn")} pending={pending || reviving} onPress={revive} />
-			{message ? <Note>{message}</Note> : null}
+			{collector?.data.type === PLAYER_UTILITY_DATA_KINDS.RESPAWN
+				? <RespawnTerms
+					key={collector.id}
+					quote={collector.data.data}
+					collector={collector}
+					onChoose={(index): void => react(collector.id, index)}
+					onAccept={revive}
+					submitting={reviving || isAnswerPending(collector.id)}
+				/>
+				: <AskForTerms rest={rest} />}
 		</Screen>
 		<Animated.View pointerEvents="none" style={[
 			styles.flash, { opacity: bloom.interpolate({

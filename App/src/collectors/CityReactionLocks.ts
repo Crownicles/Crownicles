@@ -1,6 +1,8 @@
 import {
 	CITY_REACTION_KINDS, CityMobileSnapshot, ReactionCollectorReaction
 } from "ws-packets/src/fromServer/collectors";
+import { cityStateLock } from "@/src/collectors/CityCare";
+import { bedHasNothingToGive } from "@/src/collectors/CityReactionAvailability";
 import {
 	enchantmentTransferForReaction, itemSnapshotForReaction
 } from "@/src/collectors/CityItemPresentation";
@@ -36,7 +38,7 @@ function homeLock(snapshot: CityMobileSnapshot | undefined, price: number | unde
 const DIRECT_LOCKS: Partial<Record<ReactionCollectorReaction["type"], LockResolver>> = {
 	[CITY_REACTION_KINDS.INN_MEAL]: (snapshot, now) => waiting("app:city.locks.mealCooldown", snapshot?.innCooldowns?.mealAvailableAt, now),
 	[CITY_REACTION_KINDS.INN_ROOM]: (snapshot, now) => waiting("app:city.locks.roomCooldown", snapshot?.innCooldowns?.roomAvailableAt, now),
-	[CITY_REACTION_KINDS.HOME_BED]: (snapshot, now) => snapshot?.health && snapshot.health.current >= snapshot.health.max
+	[CITY_REACTION_KINDS.HOME_BED]: (snapshot, now) => bedHasNothingToGive(snapshot)
 		? {
 			reason: i18n.t("app:city.locks.healthFull"), icon: HeartPulse
 		}
@@ -56,6 +58,13 @@ const DIRECT_LOCKS: Partial<Record<ReactionCollectorReaction["type"], LockResolv
 	[CITY_REACTION_KINDS.BUY_HOME]: snapshot => homeLock(snapshot, snapshot?.home?.manage?.newPrice),
 	[CITY_REACTION_KINDS.UPGRADE_HOME]: snapshot => homeLock(snapshot, snapshot?.home?.manage?.upgradePrice),
 	[CITY_REACTION_KINDS.MOVE_HOME]: snapshot => homeLock(snapshot, snapshot?.home?.manage?.movePrice),
+	[CITY_REACTION_KINDS.NOTARY_REPAY_DEBT]: () => blocked("app:city.debt.noMoney"),
+	[CITY_REACTION_KINDS.ROYAL_BLACKSMITH_VEIL_SETTING]: snapshot => {
+		const royalBlacksmith = snapshot?.royalBlacksmith;
+		return royalBlacksmith?.veilSetting
+			? missingMoney(royalBlacksmith.veilSetting.price - royalBlacksmith.playerMoney)
+			: blocked("app:city.locks.unavailable");
+	},
 	[CITY_REACTION_KINDS.GARDEN_HARVEST]: () => blocked("app:city.locks.nothingToHarvest"),
 	[CITY_REACTION_KINDS.GARDEN_WATER]: () => ({
 		reason: i18n.t("app:city.locks.alreadyWatered"), icon: Clock3
@@ -122,6 +131,10 @@ function rentLock(reaction: ReactionCollectorReaction, snapshot: CityMobileSnaps
 
 /** Why a row the player can see cannot be pressed, so the refusal is readable before the tap. */
 export function cityReactionLock(reaction: ReactionCollectorReaction, snapshot: CityMobileSnapshot | undefined, now: number): Lock | undefined {
+	const stateLock = cityStateLock(reaction, snapshot);
+	if (stateLock) {
+		return stateLock;
+	}
 	if (reaction.type === CITY_REACTION_KINDS.APARTMENT_CLAIM_RENT) {
 		return rentLock(reaction, snapshot);
 	}
