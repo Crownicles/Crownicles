@@ -125,10 +125,9 @@ function setupButtonCollector(
 
 	buttonCollector.on("end", async () => {
 		disableRows([row]);
-		await msg!.edit({
-			embeds: [embed],
-			components: [row]
-		}).catch(() => null);
+
+		// The embed is not sent again: the answer to the confirmation may have replaced it
+		await msg!.edit({ components: [row] }).catch(() => null);
 	});
 
 	return [buttonCollector];
