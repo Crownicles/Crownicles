@@ -1144,9 +1144,25 @@
       "name_other": "Ataques con lanza telarañas"
     },
     "woundStrike": {
-      "customMessage": "apunta a la herida de su adversario y golpea donde más duele.",
+      "customMessage": "esperaba ese ataque: lo esquiva y golpea a su adversario de lleno en la herida.",
       "name_one": "Golpe en la herida",
-      "name_other": "Golpes en la herida"
+      "name_other": "Golpes en la herida",
+      "customMessageFail": "se esperaba cualquier cosa menos eso: su golpe apenas roza a su adversario y su guardia se abre."
+    },
+    "rivalSlash": {
+      "name_one": "Tajo",
+      "name_other": "Tajos"
+    },
+    "studyOpponent": {
+      "customMessage": "da un paso atrás y estudia el último ataque de su adversario: está listo para verlo volver.",
+      "customMessageFail": "da vueltas alrededor de su adversario, pero aún no ha visto nada que le sirva.",
+      "name_one": "Observación",
+      "name_other": "Observaciones"
+    },
+    "franticStudy": {
+      "customMessage": "pierde la calma y ya estudia el último ataque de su adversario, con el arma en alto.",
+      "name_one": "Observación febril",
+      "name_other": "Observaciones febriles"
     }
   },
   "leagues": {
@@ -1896,7 +1912,7 @@
     },
     "sorren": {
       "name": "Sorren",
-      "description": "Un duelista frío y rápido, que le quitó a Brann su título de campeón de la arena. Observa largo rato a su adversario y golpea donde ya está herido."
+      "description": "Un duelista frío y paciente, que le quitó a Brann su título de campeón de la arena. Estudia a su adversario, espera a que se repita y golpea donde ya está herido."
     }
   },
   "objects": {

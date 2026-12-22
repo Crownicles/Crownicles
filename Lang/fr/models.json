@@ -1056,9 +1056,25 @@
       "name_other": "Attaques jets de toile"
     },
     "woundStrike": {
-      "customMessage": "vise la blessure de son adversaire et frappe là où ça fait le plus mal.",
+      "customMessage": "attendait cette attaque : il l'esquive et frappe son adversaire en plein dans la plaie.",
       "name_one": "Coup dans la plaie",
-      "name_other": "Coups dans la plaie"
+      "name_other": "Coups dans la plaie",
+      "customMessageFail": "s'attendait à tout sauf à ça : son coup effleure à peine son adversaire, et sa garde s'ouvre."
+    },
+    "rivalSlash": {
+      "name_one": "Entaille",
+      "name_other": "Entailles"
+    },
+    "studyOpponent": {
+      "customMessage": "recule d'un pas et étudie la dernière attaque de son adversaire : il est prêt à la voir revenir.",
+      "customMessageFail": "tourne autour de son adversaire, mais n'a encore rien vu qui puisse l'aider.",
+      "name_one": "Observation",
+      "name_other": "Observations"
+    },
+    "franticStudy": {
+      "customMessage": "perd son calme et étudie déjà la dernière attaque de son adversaire, l'arme levée.",
+      "name_one": "Observation fébrile",
+      "name_other": "Observations fébriles"
     }
   },
   "leagues": {
@@ -1750,7 +1766,7 @@
     },
     "sorren": {
       "name": "Sorren",
-      "description": "Un duelliste froid et rapide, qui a pris à Brann son titre de champion de l'arène. Il observe longtemps son adversaire et frappe là où il est déjà blessé."
+      "description": "Un duelliste froid et patient, qui a pris à Brann son titre de champion de l'arène. Il étudie son adversaire, attend qu'il se répète et frappe là où il est déjà blessé."
     },
     "corruptGuard": {
       "name": "Garde corrompu",

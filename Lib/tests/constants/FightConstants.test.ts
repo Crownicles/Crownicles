@@ -126,6 +126,8 @@ describe("FightConstants fight_actions models.json validation", () => {
 			"chargeUltimateAttack", // Multiple turns attack is merged into one entry
 			"getDirty", // Only triggered by the whale
 			"none", // Not really an attack
+			"studyOpponent", // Told with the wound strike it prepares
+			"franticStudy", // Told with the wound strike it prepares
 			"chargeChargeRadiantBlastAttack", // Multiple turns attack is merged into one entry
 			"chargeRadiantBlastAttack", // Multiple turns attacks are merged into one entry
 			"chargeClubSmashAttack", // Multiple turns attacks are merged into one entry

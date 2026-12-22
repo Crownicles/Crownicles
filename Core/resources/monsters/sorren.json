@@ -1,7 +1,7 @@
 {
   "baseEnergyValue": 300,
-  "attackRatio": 90,
-  "defenseRatio": 85,
+  "attackRatio": 145,
+  "defenseRatio": 120,
   "speedRatio": 95,
   "breath": 5,
   "maxBreath": 12,
@@ -18,32 +18,22 @@
     {
       "id": "simpleAttack",
       "minLevel": 0,
-      "weight": 3
+      "weight": 2
     },
     {
       "id": "quickAttack",
       "minLevel": 0,
-      "weight": 5
-    },
-    {
-      "id": "piercingAttack",
-      "minLevel": 0,
       "weight": 3
     },
     {
-      "id": "concentration",
-      "minLevel": 40,
-      "weight": 2
-    },
-    {
-      "id": "woundStrike",
+      "id": "rivalSlash",
       "minLevel": 0,
       "weight": 4
     },
     {
-      "id": "powerfulAttack",
-      "minLevel": 100,
-      "weight": 2
+      "id": "studyOpponent",
+      "minLevel": 0,
+      "weight": 5
     }
   ],
   "maps": []

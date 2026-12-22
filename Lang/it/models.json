@@ -1144,9 +1144,25 @@
       "name_other": "Attacchi getto di ragnatela"
     },
     "woundStrike": {
-      "customMessage": "mira alla ferita dell'avversario e colpisce dove fa più male.",
+      "customMessage": "aspettava questo attacco: lo schiva e colpisce l'avversario in piena ferita.",
       "name_one": "Colpo sulla ferita",
-      "name_other": "Colpi sulla ferita"
+      "name_other": "Colpi sulla ferita",
+      "customMessageFail": "si aspettava di tutto tranne questo: il suo colpo sfiora appena l'avversario e la sua guardia si apre."
+    },
+    "rivalSlash": {
+      "name_one": "Taglio",
+      "name_other": "Tagli"
+    },
+    "studyOpponent": {
+      "customMessage": "fa un passo indietro e studia l'ultimo attacco dell'avversario: è pronto a vederlo tornare.",
+      "customMessageFail": "gira intorno all'avversario, ma non ha ancora visto nulla di utile.",
+      "name_one": "Osservazione",
+      "name_other": "Osservazioni"
+    },
+    "franticStudy": {
+      "customMessage": "perde la calma e studia già l'ultimo attacco dell'avversario, con l'arma alzata.",
+      "name_one": "Osservazione febbrile",
+      "name_other": "Osservazioni febbrili"
     }
   },
   "leagues": {
@@ -1896,7 +1912,7 @@
     },
     "sorren": {
       "name": "Sorren",
-      "description": "Un duellante freddo e veloce, che ha tolto a Brann il titolo di campione dell'arena. Osserva a lungo l'avversario e colpisce dove è già ferito."
+      "description": "Un duellante freddo e paziente, che ha tolto a Brann il titolo di campione dell'arena. Studia l'avversario, aspetta che si ripeta e colpisce dove è già ferito."
     }
   },
   "objects": {
