@@ -7,6 +7,28 @@ const SMALL_EVENTS_NAMESPACE = "smallEvents:";
 const SCENERIES_NAMESPACE = "smallEventsSceneries:";
 
 /**
+ * Find the key of the variant of a text for a context and a count, as i18next does: the texts of a scenery complete this
+ * variant. A text without a variant serves for all of them.
+ */
+function getVariantKey(key: string, lng: Language, {
+	context, count
+}: {
+	context?: string; count?: unknown;
+}): string {
+	const contextSuffixes = context ? [`_${context}`, ""] : [""];
+	const countSuffixes = typeof count === "number"
+		? [
+			...count === 0 ? ["_zero"] : [],
+			`_${new Intl.PluralRules(lng).select(count)}`,
+			""
+		]
+		: [""];
+	return contextSuffixes
+		.flatMap(contextSuffix => countSuffixes.map(countSuffix => `${key}${contextSuffix}${countSuffix}`))
+		.find(variantKey => i18n.exists(variantKey, lng)) ?? key;
+}
+
+/**
  * Returns a random text of a small event, drawn among the texts that are true everywhere and those written for the
  * sceneries around the player. The texts of a scenery have the same key as the common ones, followed by the scenery:
  * `smallEvents:pet.stories.item_m` is completed by `smallEventsSceneries:pet.stories.item_m.forest` in a forest.
@@ -25,9 +47,9 @@ export function getRandomSmallEventText(
 		[key: string]: unknown; context?: string;
 	} = {}
 ): string {
-	// Like i18next, a text without a variant for the context serves for all of them
-	const contextKey = `${key}_${context}`;
-	const commonKey = context && i18n.exists(contextKey, lng) ? contextKey : key;
+	const commonKey = getVariantKey(key, lng, {
+		context, count: replacements.count
+	});
 	const sceneryKey = commonKey.replace(SMALL_EVENTS_NAMESPACE, SCENERIES_NAMESPACE);
 	const keys = [
 		commonKey,

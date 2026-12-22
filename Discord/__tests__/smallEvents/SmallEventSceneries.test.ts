@@ -117,6 +117,23 @@ describe("getRandomSmallEventText", () => {
 		}));
 	});
 
+	it.each([
+		[0, "zero"],
+		[1, "one"],
+		[2, "other"]
+	])("completes the variant for %i tokens with the texts of the scenery", (count, variant) => {
+		const lng = LANGUAGE.FRENCH;
+		vi.spyOn(Math, "random").mockReturnValue(LAST_TEXT);
+		const replacements = {
+			count, playerLevel: 12, requiredLevel: 40
+		};
+
+		expect(getRandomSmallEventText("smallEvents:arenaVeteran.levelTooLow", lng, ["desert"], replacements))
+			.toBe(i18n.tArray(`smallEventsSceneries:arenaVeteran.levelTooLow_${variant}.desert`, {
+				lng, ...replacements
+			}).at(-1));
+	});
+
 	it("reads a single text as a list of one", () => {
 		expect(getRandomSmallEventText("smallEvents:lottery.end", LANGUAGE.FRENCH, SCENERIES))
 			.toBe(i18n.t("smallEvents:lottery.end", { lng: LANGUAGE.FRENCH }));
