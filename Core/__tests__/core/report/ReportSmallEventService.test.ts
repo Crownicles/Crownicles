@@ -41,6 +41,9 @@ import * as PlayerAlterations from "../../../src/core/alterations/PlayerAlterati
 import {
 	ReactionCollectorController, ReactionCollectorInstance
 } from "../../../src/core/utils/ReactionsCollector";
+import { Maps } from "../../../src/core/maps/Maps";
+import { SmallEventPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventPacket";
+import { ReactionCollectorStopPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorStopPacket";
 import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 
 const context = { keycloakId: "traveller" } as PacketContext;
@@ -112,6 +115,7 @@ beforeEach(() => {
 		}
 	}) as unknown as ReturnType<typeof PlayerSmallEvents.createPlayerSmallEvent>); // Only the save of the new record is used
 	vi.spyOn(PacketUtils, "pushInternalError").mockReturnValue(undefined);
+	vi.spyOn(Maps, "getSceneriesAround").mockReturnValue([]);
 	vi.mocked(withLockedPlayerAndMissionsSafe).mockImplementation((_player, _label, body) => body(lockedPlayer));
 	atCampaignPosition(0);
 });
@@ -200,6 +204,54 @@ describe("executeSmallEvent", () => {
 		expect(eventEnded).toHaveBeenCalledWith(lockedPlayer, new Date(NOW), {
 			response, notify: true
 		});
+	});
+
+	it("should tell the sceneries the small event started in, on its own packets only", async () => {
+		smallEvents({ cart: { rarity: 1 } });
+		vi.mocked(Maps.getSceneriesAround).mockReturnValueOnce(["desert", "coast"])
+			.mockReturnValue(["forest"]);
+		vi.mocked(funcs.get("cart")?.executeSmallEvent ?? vi.fn()).mockImplementation((_player, execution) => {
+			execution.response.push(makePacket(SmallEventPacket, {}), makePacket(ReactionCollectorStopPacket, { id: "other" }));
+			return Promise.resolve();
+		});
+
+		expect(await run("cart")).toEqual([{ sceneries: ["desert", "coast"] }, { id: "other" }]);
+		expect(Maps.getSceneriesAround).toHaveBeenCalledWith(lockedPlayer);
+	});
+
+	it("should keep the sceneries of the offer in the outcome the player chose", async () => {
+		smallEvents({ cart: { rarity: 1 } });
+		vi.mocked(Maps.getSceneriesAround).mockReturnValueOnce(["swamp"])
+			.mockReturnValue(["forest"]);
+		const offer = makePacket(ReactionCollectorCreationPacket, {});
+		vi.mocked(funcs.get("cart")?.executeSmallEvent ?? vi.fn()).mockImplementation((_player, execution) => {
+			execution.response.push(offer);
+			return Promise.resolve();
+		});
+		let afterOutcome: ((response: CrowniclesPacket[]) => Promise<void>) | undefined;
+		vi.spyOn(ReactionCollectorController, "getRunning").mockReturnValue({
+			afterEnd: (callback: (response: CrowniclesPacket[]) => Promise<void>) => {
+				afterOutcome = callback;
+			}
+		} as unknown as ReactionCollectorInstance); // Only the hook after the end is used
+		vi.spyOn(PlayerAlterations, "onEventEndedUnderLock").mockResolvedValue(undefined);
+
+		await run("cart");
+		const outcome = makePacket(SmallEventPacket, {});
+		await afterOutcome?.([outcome]);
+
+		expect(offer.sceneries).toEqual(["swamp"]);
+		expect(outcome.sceneries).toEqual(["swamp"]);
+	});
+
+	it("should not tell any scenery outside the continent", async () => {
+		smallEvents({ boatAdvice: { rarity: 1 } });
+		vi.mocked(funcs.get("boatAdvice")?.executeSmallEvent ?? vi.fn()).mockImplementation((_player, execution) => {
+			execution.response.push(makePacket(SmallEventPacket, {}));
+			return Promise.resolve();
+		});
+
+		expect(await run("boatAdvice")).toEqual([makePacket(SmallEventPacket, {})]);
 	});
 
 	it("should lock only the player and its missions when the small event needs nothing else", async () => {

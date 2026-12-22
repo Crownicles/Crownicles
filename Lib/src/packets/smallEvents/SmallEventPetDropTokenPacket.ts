@@ -10,7 +10,7 @@ export class SmallEventPetDropTokenPacket extends SmallEventPacket {
 
 	petSex!: SexTypeShort;
 
-	petNickname!: string | undefined;
+	petNickname?: string;
 
 	ownerKeycloakId!: string;
 }

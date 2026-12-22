@@ -16,6 +16,9 @@ import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
 import {
 	ReactionCollectorController, ReactionCollectorInstance
 } from "../utils/ReactionsCollector";
+import { SmallEventPacket } from "../../../../Lib/src/packets/smallEvents/SmallEventPacket";
+import { Scenery } from "../../../../Lib/src/types/Biome";
+import { Maps } from "../maps/Maps";
 import { ReactionCollectorCreationPacket } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import {
 	applySpreadHealthLossUnderLock, onEventEndedUnderLock
@@ -203,14 +206,22 @@ async function runSmallEventUnderLock(
 		await smallEventRecord.save();
 		await applySpreadHealthLossUnderLock(lockedPlayer, execution.response, eventStartDate);
 		const packetsBefore = execution.response.length;
+
+		// Read before the small event runs: it may send the player elsewhere
+		const sceneries = Maps.getSceneriesAround(lockedPlayer);
 		await smallEvent.executeSmallEvent(lockedPlayer, execution);
 		await lockedPlayer.save();
 		await MissionsController.update(lockedPlayer, execution.response, { missionId: "doReports" });
 
 		// An interactive small event plays its outcome once the player answers: the affection lives it before the event ends for it
-		const collector = getCollectorStartedBy(execution.response.slice(packetsBefore));
+		const smallEventPackets = execution.response.slice(packetsBefore);
+		setSceneries(smallEventPackets, sceneries);
+		const collector = getCollectorStartedBy(smallEventPackets);
 		if (collector) {
-			collector.afterEnd(response => endInteractiveSmallEvent(lockedPlayer, eventStartDate, response));
+			collector.afterEnd(async response => {
+				setSceneries(response, sceneries);
+				await endInteractiveSmallEvent(lockedPlayer, eventStartDate, response);
+			});
 			return;
 		}
 		await onEventEndedUnderLock(lockedPlayer, eventStartDate, {
@@ -218,6 +229,22 @@ async function runSmallEventUnderLock(
 			notify: true
 		});
 	}, additionalLockKeys);
+}
+
+/**
+ * Tell the front-end the sceneries its small event texts take place in, whether a packet or a collector tells them
+ * @param packets - The packets the small event pushed
+ * @param sceneries
+ */
+function setSceneries(packets: CrowniclesPacket[], sceneries: Scenery[]): void {
+	if (sceneries.length === 0) {
+		return;
+	}
+	for (const packet of packets) {
+		if (packet instanceof SmallEventPacket || packet instanceof ReactionCollectorCreationPacket) {
+			packet.sceneries = sceneries;
+		}
+	}
 }
 
 /**

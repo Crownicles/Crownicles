@@ -2,9 +2,16 @@ import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
 import type { ExtraDamage } from "../../types/AlterationTypes";
+import type { Scenery } from "../../types/Biome";
 
 @sendablePacket(PacketDirection.NONE)
-export class SmallEventPacket extends CrowniclesPacket {}
+export class SmallEventPacket extends CrowniclesPacket {
+	/**
+	 * Sceneries around the player when the small event started, for the texts that depend on the place. Filled once for
+	 * every small event by the report, omitted outside the continent
+	 */
+	sceneries?: readonly Scenery[];
+}
 
 @sendablePacket(PacketDirection.NONE)
 export class SmallEventWithDamage extends SmallEventPacket {

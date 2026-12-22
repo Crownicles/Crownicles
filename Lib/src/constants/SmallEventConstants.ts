@@ -1,4 +1,3 @@
-import { MapLocationConstants } from "./MapLocationConstants";
 import {
 	ItemCategory, ItemRarity
 } from "./ItemConstants";
@@ -98,7 +97,7 @@ export abstract class SmallEventConstants {
 			MONEY: "money",
 			GUILD_XP: "guildXp",
 			POINTS: "points"
-		},
+		} as const,
 
 		MONEY_MALUS: 175
 	};
@@ -399,14 +398,6 @@ export abstract class SmallEventConstants {
 		DECAY_FACTOR: 0.003,
 		MIN_PROBABILITY: 0.1,
 		MAX_PROBABILITY: 1.0,
-
-		// Settlement map types where cooked food smells good, whatever the biome
-		GOOD_SMELL_TYPES: [
-			MapLocationConstants.TYPES.VILLAGE,
-			MapLocationConstants.TYPES.CITY,
-			MapLocationConstants.TYPES.CASTLE_ENTRANCE,
-			MapLocationConstants.TYPES.CASTLE_THRONE
-		],
 
 		// Food probability profile (key of PROBABILITIES) of each biome, outside settlements
 		BIOME_PROBABILITY_PROFILES: {

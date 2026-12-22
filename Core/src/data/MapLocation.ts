@@ -3,9 +3,14 @@ import { QueryTypes } from "sequelize";
 import { MapLinkDataController } from "./MapLink";
 import Player from "../core/database/game/models/Player";
 import { Data } from "./Data";
-import { MapLocationType } from "../../../Lib/src/constants/MapLocationConstants";
+import {
+	MapLocationConstants, MapLocationType
+} from "../../../Lib/src/constants/MapLocationConstants";
 import { RandomUtils } from "../../../Lib/src/utils/RandomUtils";
-import { Biome } from "../../../Lib/src/types/Biome";
+import {
+	Biome, Scenery
+} from "../../../Lib/src/types/Biome";
+import { ExpeditionConstants } from "../../../Lib/src/constants/ExpeditionConstants";
 import { getModelSequelize } from "../../../Lib/src/database/ModelUtils";
 
 export class MapLocation extends Data<number> {
@@ -33,6 +38,21 @@ export class MapLocation extends Data<number> {
 	 */
 	public pickBiome(): Biome {
 		return RandomUtils.crowniclesRandom.pick(this.biomes);
+	}
+
+	/**
+	 * Whether people live in this map location
+	 */
+	public isSettlement(): boolean {
+		return MapLocationConstants.SETTLEMENT_TYPES.includes(this.type);
+	}
+
+	/**
+	 * Get the sceneries a traveller sees around this map location
+	 */
+	public getSceneries(): Scenery[] {
+		const terrains = this.biomes.filter(biome => biome !== ExpeditionConstants.EXPEDITION_LOCATION_TYPES.CAVE);
+		return this.isSettlement() ? [MapLocationConstants.SETTLEMENT_SCENERY, ...terrains] : terrains;
 	}
 
 	/**
