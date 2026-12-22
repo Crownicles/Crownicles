@@ -19,6 +19,7 @@ type RandomUtilsModule = typeof import("../../../Lib/src/utils/RandomUtils");
 type MapsModule = typeof import("../../src/core/maps/Maps");
 type ErrorPacketModule = typeof import("../../../Lib/src/packets/commands/ErrorPacket");
 type GuildModule = typeof import("../../src/core/database/game/models/Guild");
+type MapCacheModule = typeof import("../../src/core/maps/MapCache");
 type LogsConstantsModule = typeof import("../../../Lib/src/constants/LogsConstants");
 
 const GUILD_HAS_POINTS_OBJECTIVE = 1_000_000;
@@ -74,6 +75,10 @@ describe("bonusGuildPVEIsland small event with concurrent guild activity", () =>
 		errorPackets = loadProductionModule<ErrorPacketModule>("../../Lib/src/packets/commands/ErrorPacket");
 		guildModule = loadProductionModule<GuildModule>("core/database/game/models/Guild");
 		logsConstants = loadProductionModule<LogsConstantsModule>("../../Lib/src/constants/LogsConstants");
+
+		// The map cache is only filled by the start of the bot: no trip is on the continent here
+		const { MapCache } = loadProductionModule<MapCacheModule>("core/maps/MapCache");
+		MapCache.continentMapLinks = [];
 	});
 
 	afterEach(() => {
