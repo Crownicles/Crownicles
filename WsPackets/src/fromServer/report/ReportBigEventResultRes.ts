@@ -33,8 +33,6 @@ export class ReportBigEventResultRes extends FromServerPacket {
 
 	tokens!: number;
 
-	oneshot!: boolean;
-
 	moneyBlessingBonus?: number;
 
 	extraDamage?: ExtraDamage;

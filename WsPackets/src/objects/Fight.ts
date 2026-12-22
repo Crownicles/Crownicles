@@ -170,7 +170,6 @@ export type FightEnd = {
 	};
 	draw: boolean;
 	turns: number;
-	maxTurns: number;
 };
 export type FightRankingChange = FightParticipant & {
 	oldGlory: number; newGlory: number; oldLeagueId: number; newLeagueId: number;

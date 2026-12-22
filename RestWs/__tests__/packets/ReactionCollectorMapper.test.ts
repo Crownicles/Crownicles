@@ -144,8 +144,7 @@ describe("mapCollectorCreation", () => {
 
 		expect(mapped).toMatchObject({
 			id: "collector-1",
-			endTime: END_TIME,
-			mainPacket: true
+			endTime: END_TIME
 		});
 		expect(mapped.data).toStrictEqual({type: REPORT_COLLECTOR_DATA_KINDS.DESTINATION, data: {}});
 		expect(mapped.reactions).toStrictEqual([
@@ -214,17 +213,6 @@ describe("mapCollectorCreation", () => {
 			type: UNKNOWN_COLLECTOR_KIND,
 			data: { serverType: "ReactionCollectorSomethingElseData" }
 		});
-	});
-
-	/*
-	 * Collectors built without stating it are main packets, a default the back end leaves implicit by
-	 * omitting the field.
-	 */
-	it("keeps a collector a main packet when the back end omits the flag", () => {
-		const packet = taggedAs("ReactionCollectorSomethingElseData", {});
-		expect(packet.mainPacket).toBeUndefined();
-
-		expect(mapCollectorCreation(packet).mainPacket).toBe(true);
 	});
 
 	it("tells which affection a remedy cures, and what is left of it", () => {

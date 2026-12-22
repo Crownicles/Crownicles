@@ -16,9 +16,6 @@ export type RespawnResult = RespawnCharges & {
 	health: number;
 	maxHealth: number;
 
-	/** Part of the health the rest while down gave back. */
-	restedHealth: number;
-
 	/** The alteration of the lethal blow, given back with its duration in minutes. */
 	alteration?: {
 		effectId: string;

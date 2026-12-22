@@ -168,7 +168,7 @@ describe("what a commerce asks once an item is paid for", () => {
 					{
 						type: SHOP_REACTION_KINDS.SKIP_MISSION_ENTRY,
 						data: {
-							missionIndex: 0, mission: MISSION
+							mission: MISSION
 						}
 					},
 					{

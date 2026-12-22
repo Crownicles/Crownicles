@@ -150,7 +150,6 @@ export const smallEventDataMappings: DataMapping[] = [
 		...maskedChoices(data)
 	})),
 	defineDataMapping(ReactionCollectorGardenerData, SMALL_EVENT_DATA_KINDS.GARDENER, data => ({
-		seedId: data.seedId,
 		cost: data.cost,
 		conditionKey: data.conditionKey,
 		...data.isFirstEncounter === undefined ? {} : { isFirstEncounter: data.isFirstEncounter }

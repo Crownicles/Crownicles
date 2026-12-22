@@ -106,7 +106,7 @@ function profileWithEffect(effect: string): void {
 }
 
 const DEADLY_BIG_EVENT: ReportBigEventResultRes = {
-	eventId: 25, possibilityId: "fight", outcomeId: "1", score: 0, experience: 0, health: -100, money: 0, energy: 0, gems: 0, tokens: 0, oneshot: false
+	eventId: 25, possibilityId: "fight", outcomeId: "1", score: 0, experience: 0, health: -100, money: 0, energy: 0, gems: 0, tokens: 0
 };
 
 const DEADLY_SMALL_EVENT: SmallEventResultRes = {

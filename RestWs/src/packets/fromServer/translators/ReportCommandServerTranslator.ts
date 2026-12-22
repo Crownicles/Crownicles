@@ -74,7 +74,6 @@ export default class ReportCommandServerTranslator {
 			energy: packet.energy,
 			gems: packet.gems,
 			tokens: packet.tokens,
-			oneshot: packet.oneshot,
 			...packet.materials?.length ? { materials: packet.materials } : {},
 			...packet.petLove ? { petLove: Math.sign(packet.petLove) } : {},
 			...packet.karma ? { karma: Math.sign(packet.karma) } : {},

@@ -98,7 +98,6 @@ export const cityDataMappings: DataMapping[] = [
 		mapLocationId: data.mapLocationId,
 		availableServices: [...data.availableServices],
 		snapshot: mapCitySnapshot(data),
-		...data.initialMenu === undefined ? {} : { initialMenu: data.initialMenu },
 		...data.gardenOnly === undefined ? {} : { gardenOnly: data.gardenOnly }
 	}))
 ];

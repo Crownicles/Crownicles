@@ -22,8 +22,7 @@ const END: FightEnd = {
 		isSelf: false, finalEnergy: 0, maxEnergy: 200
 	},
 	draw: false,
-	turns: 3,
-	maxTurns: 30
+	turns: 3
 };
 
 function ranking(score: number): TopRes {

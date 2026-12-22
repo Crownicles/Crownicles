@@ -18,7 +18,6 @@ export default class MissionsCommandServerTranslator {
 			missions: packet.missions.map(missionData),
 			campaignProgression: packet.campaignProgression,
 			maxCampaignNumber: packet.maxCampaignNumber,
-			maxSideMissionSlots: packet.maxSideMissionSlots,
 			dailyMission: packet.dailyMission,
 			kingChallenge: {
 				weeklyScore: packet.kingChallenge.weeklyScore,
@@ -35,8 +34,7 @@ export default class MissionsCommandServerTranslator {
 		return asyncMakeFromServerPacket(QuestUpdatedRes, {
 			self: packet.keycloakId === context.keycloakId,
 			quest: questProgress(packet.quest),
-			update: packet.update,
-			...packet.completedCategories?.length ? { completedCategories: packet.completedCategories } : {}
+			update: packet.update
 		});
 	}
 

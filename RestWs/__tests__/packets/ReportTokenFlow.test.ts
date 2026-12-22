@@ -62,7 +62,7 @@ describe("report token flow over the WebSocket protocol", () => {
 		expect(merchant).toMatchObject({
 			data: {
 				type: REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT,
-				data: {pricePerToken: 375, playerMoney: 2_000, playerTokens: 0, maxTokens: 20, maxDaily: 10, maxWeekly: 30, amounts: [1, 5]}
+				data: {pricePerToken: 375, playerMoney: 2_000, playerTokens: 0, amounts: [1, 5]}
 			},
 			reactions: [
 				{type: REPORT_COLLECTOR_REACTION_KINDS.TOKEN_MERCHANT_BUY, data: {amount: 1}},
@@ -72,14 +72,14 @@ describe("report token flow over the WebSocket protocol", () => {
 		});
 	});
 
-	it("transports the spent and bought amounts to the mobile result screens", async () => {
+	it("tells the mobile result screens the tokens were used, and how many were bought", async () => {
 		const accepted = await ReportTokenServerTranslator.translateUseTokensAccepted(context(), makePacket(CommandReportUseTokensAcceptPacketRes, {
 			tokensSpent: 2,
 			isArrived: false
 		}));
 		const bought = await ReportTokenServerTranslator.translateMerchantBought(context(), makePacket(CommandReportTokenMerchantBoughtRes, {amount: 5}));
 
-		expect(accepted).toMatchObject({tokensSpent: 2, isArrived: false});
+		expect(accepted).toBeInstanceOf(ReportUseTokensAcceptedRes);
 		expect(bought).toMatchObject({amount: 5});
 	});
 

@@ -30,8 +30,7 @@ const END: FightEnd = {
 		isSelf: false, finalEnergy: 0, maxEnergy: 200
 	},
 	draw: false,
-	turns: 4,
-	maxTurns: 30
+	turns: 4
 };
 
 function status(power: number): FightStatus {

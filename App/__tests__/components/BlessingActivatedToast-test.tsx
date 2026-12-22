@@ -19,7 +19,7 @@ const mockedMissionRewards = jest.mocked(useMissionRewards);
 
 async function blessingFromCore(): Promise<void> {
 	const packet: BlessingActivatedRes = {
-		blessingType: 4, durationHours: 12
+		blessingType: 4
 	};
 	await act(async () => {
 		Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry").dispatch(BlessingActivatedRes.wireName, packet);

@@ -34,8 +34,7 @@ describe("time lost to an event", () => {
 				money: 0,
 				energy: 0,
 				gems: 0,
-				tokens: 0,
-				oneshot: false
+				tokens: 0
 			}}
 			onContinue={jest.fn()}
 		/>);

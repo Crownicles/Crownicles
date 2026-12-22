@@ -126,8 +126,7 @@ export default class FightServerTranslator {
 				...await fightParticipant(context, packet.looser), finalEnergy: packet.looser.finalEnergy, maxEnergy: packet.looser.maxEnergy
 			},
 			draw: packet.draw,
-			turns: packet.turns,
-			maxTurns: packet.maxTurns
+			turns: packet.turns
 		} });
 	}
 

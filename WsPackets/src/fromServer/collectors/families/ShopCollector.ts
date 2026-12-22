@@ -49,7 +49,6 @@ declare module "../ReactionCollectorProtocol" {
 		};
 		shopClose: Record<string, never>;
 		shopSkipMissionEntry: {
-			missionIndex: number;
 			mission: Mission;
 		};
 		shopBuySlotCategory: {

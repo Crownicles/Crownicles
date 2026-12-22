@@ -137,8 +137,7 @@ function bigEventOutcome(): ReportBigEventResultRes {
 		money: 20,
 		energy: -2,
 		gems: 1,
-		tokens: 0,
-		oneshot: false
+		tokens: 0
 	};
 }
 
@@ -361,7 +360,7 @@ function merchantCollector(): ReactionCollectorCreation {
 		data: {
 			type: REPORT_COLLECTOR_DATA_KINDS.TOKEN_MERCHANT,
 			data: {
-				pricePerToken: 375, playerMoney: 2_000, playerTokens: 0, maxTokens: 20, maxDaily: 10, maxWeekly: 30, amounts: [1, 5]
+				pricePerToken: 375, playerMoney: 2_000, playerTokens: 0, amounts: [1, 5]
 			}
 		},
 		reactions: [

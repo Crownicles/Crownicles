@@ -5,6 +5,4 @@ export class BlessingActivatedRes extends FromServerPacket {
 	public static readonly wireName = "BlessingActivatedRes";
 
 	public blessingType!: number;
-
-	public durationHours!: number;
 }

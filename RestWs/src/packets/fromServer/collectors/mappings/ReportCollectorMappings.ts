@@ -8,8 +8,6 @@ import { ReactionCollectorPveFightData } from "../../../../../../Lib/src/packets
 import {
 	ReactionCollectorTokenMerchantBuyReaction, ReactionCollectorTokenMerchantData
 } from "../../../../../../Lib/src/packets/interaction/ReactionCollectorTokenMerchant";
-import { ShopConstants } from "../../../../../../Lib/src/constants/ShopConstants";
-import { TokensConstants } from "../../../../../../Lib/src/constants/TokensConstants";
 import {
 	REPORT_COLLECTOR_DATA_KINDS, REPORT_COLLECTOR_REACTION_KINDS
 } from "../../../../../../WsPackets/src/fromServer/collectors";
@@ -42,9 +40,6 @@ export const reportCollectorDataMappings: DataMapping[] = [
 		pricePerToken: data.pricePerToken,
 		playerMoney: data.playerMoney,
 		playerTokens: data.playerTokens,
-		maxTokens: TokensConstants.MAX,
-		maxDaily: ShopConstants.MAX_DAILY_TOKEN_BUYOUTS,
-		maxWeekly: ShopConstants.MAX_WEEKLY_TOKEN_BUYOUTS,
 		amounts: data.amounts
 	})),
 	defineDataMapping(ReactionCollectorPveFightData, REPORT_COLLECTOR_DATA_KINDS.PVE_FIGHT, data => ({

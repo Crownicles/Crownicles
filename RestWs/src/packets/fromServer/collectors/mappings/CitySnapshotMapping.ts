@@ -114,7 +114,7 @@ function mapOwnedHome(ownedHome: NonNullable<ReactionCollectorCityData["home"]["
 		...ownedHome.chest === undefined
 			? {}
 			: {
-				chestItemCount: ownedHome.chest.chestItems.length, depositableItemCount: ownedHome.chest.depositableItems.length
+				chestItemCount: ownedHome.chest.chestItems.length
 			},
 		...ownedHome.garden === undefined
 			? {}

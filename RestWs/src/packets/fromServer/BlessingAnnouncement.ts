@@ -5,7 +5,6 @@ import { BlessingActivatedRes } from "../../../../WsPackets/src/fromServer/chara
 /** Only what the app shows: contributors are named in Discord's announcement, not in a notification. */
 export function translateBlessingAnnouncement(announcement: BlessingAnnouncementPacket): BlessingActivatedRes {
 	return makeFromServerPacket(BlessingActivatedRes, {
-		blessingType: announcement.blessingType,
-		durationHours: announcement.durationHours
+		blessingType: announcement.blessingType
 	});
 }

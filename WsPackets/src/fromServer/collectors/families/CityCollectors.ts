@@ -84,7 +84,6 @@ export type CityMobileSnapshot = {
 				maxRarity: number;
 			};
 			chestItemCount?: number;
-			depositableItemCount?: number;
 			gardenReadyPlots?: number;
 			gardenTotalPlots?: number;
 			garden?: {
@@ -273,7 +272,6 @@ declare module "../ReactionCollectorProtocol" {
 			mapTypeId: string;
 			mapLocationId: number;
 			availableServices: string[];
-			initialMenu?: string;
 			gardenOnly?: boolean;
 			snapshot?: CityMobileSnapshot;
 		};

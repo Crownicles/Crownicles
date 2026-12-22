@@ -374,7 +374,6 @@ describe("Adventure screen", () => {
 		expect(request).toHaveBeenCalledTimes(1);
 
 		await act(async () => pushFromCore(ReportUseTokensAcceptedRes.wireName, {
-			tokensSpent: 1, isArrived: false
 		}));
 		expect(dash.finish).toBeDefined();
 		expect(request).toHaveBeenCalledTimes(1);
@@ -966,7 +965,7 @@ describe("Adventure screen", () => {
 	it("reloads the journey once the player leaves an event, which may have rerouted it after its collector closed", async () => {
 		mockReport();
 		const outcome: ReportBigEventResultRes = {
-			eventId: 60, possibilityId: "end", outcomeId: "0", score: 0, experience: 0, health: 0, money: 1_500, energy: 0, gems: 0, tokens: 15, oneshot: false
+			eventId: 60, possibilityId: "end", outcomeId: "0", score: 0, experience: 0, health: 0, money: 1_500, energy: 0, gems: 0, tokens: 15
 		};
 
 		await render(<Adventure />);
@@ -1050,7 +1049,6 @@ describe("Adventure screen", () => {
 		expect(tokenOutcomeNeedsAcknowledgement({
 			kind: "used",
 			packet: {
-				tokensSpent: 1, isArrived: false
 			}
 		})).toBe(false);
 		expect(tokenOutcomeNeedsAcknowledgement({

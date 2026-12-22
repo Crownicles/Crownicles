@@ -13,7 +13,4 @@ export class QuestUpdatedRes extends FromServerPacket {
 	public quest!: QuestProgress;
 
 	public update!: QuestUpdateKind;
-
-	/** Categories of a collection quest completed by this update. */
-	public completedCategories?: string[];
 }

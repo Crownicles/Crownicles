@@ -32,8 +32,8 @@ describe("player utility contracts", () => {
 	it("quotes what leaving the bed early costs, then tells what it really cost", async () => {
 		const quote = {...CHARGES, health: 40, maxHealth: 120, fullRecoveryAt: 1_900_000_000_000, alterationId: "injured"};
 		expect(mapCollectorCreation(new ReactionCollectorRespawn(quote).creationPacket("respawn", 1_900_000_000_000)).data).toEqual({type: "respawn", data: quote});
-		const result = {...CHARGES, health: 40, maxHealth: 120, restedHealth: 25, alteration: {effectId: "injured", duration: 240}};
-		expect((await PlayerUtilityServerTranslator.respawn(CONTEXT, makePacket(CommandRespawnPacketRes, result))).outcome).toEqual({type: "respawn", respawn: result});
+		const result = {...CHARGES, health: 40, maxHealth: 120, alteration: {effectId: "injured", duration: 240}};
+		expect((await PlayerUtilityServerTranslator.respawn(CONTEXT, makePacket(CommandRespawnPacketRes, {...result, restedHealth: 25}))).outcome).toEqual({type: "respawn", respawn: result});
 	});
 	it("tells a player who keeps resting when they are fully back on their feet", async () => {
 		const packet = makePacket(CommandRespawnWaitPacketRes, {fullRecoveryAt: 1_900_000_000_000, quoteChanged: true});

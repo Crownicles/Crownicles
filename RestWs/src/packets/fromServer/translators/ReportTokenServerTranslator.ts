@@ -27,11 +27,8 @@ import {
 /** Translates every terminal state of the report token flow for the mobile client. */
 export default class ReportTokenServerTranslator {
 	@fromServerTranslator(CommandReportUseTokensAcceptPacketRes, ReportUseTokensAcceptedRes)
-	public static translateUseTokensAccepted(_context: PacketContext, packet: CommandReportUseTokensAcceptPacketRes): Promise<ReportUseTokensAcceptedRes> {
-		return asyncMakeFromServerPacket(ReportUseTokensAcceptedRes, {
-			tokensSpent: packet.tokensSpent,
-			isArrived: packet.isArrived
-		});
+	public static translateUseTokensAccepted(_context: PacketContext, _packet: CommandReportUseTokensAcceptPacketRes): Promise<ReportUseTokensAcceptedRes> {
+		return asyncMakeFromServerPacket(ReportUseTokensAcceptedRes, {});
 	}
 
 	@fromServerTranslator(CommandReportUseTokensRefusePacketRes, ReportUseTokensRefusedRes)

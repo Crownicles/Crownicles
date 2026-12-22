@@ -14,8 +14,6 @@ export class MissionsRes extends FromServerPacket {
 
 	public maxCampaignNumber!: number;
 
-	public maxSideMissionSlots!: number;
-
 	public dailyMission!: DailyMissionStatus;
 
 	/** Absent from a server older than the king's challenge. */

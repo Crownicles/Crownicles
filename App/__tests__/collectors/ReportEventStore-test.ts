@@ -21,8 +21,7 @@ function outcome(): ReportBigEventResultRes {
 		money: 20,
 		energy: -2,
 		gems: 1,
-		tokens: 0,
-		oneshot: false
+		tokens: 0
 	};
 }
 
@@ -68,7 +67,6 @@ describe("ReportEventStore", () => {
 	it("keeps a token result until the player continues", () => {
 		const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");
 		const result: ReportUseTokensAcceptedRes = {
-			tokensSpent: 2, isArrived: true
 		};
 
 		registry.dispatch(ReportUseTokensAcceptedRes.wireName, result);

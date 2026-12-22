@@ -120,8 +120,8 @@ describe("/report over the WebSocket protocol", () => {
 	});
 
 	it("transports the result of a big-event possibility", async () => {
-		const source = bigEventResultPacket(true);
-		const translated = await ReportCommandServerTranslator.translateBigEventResult(context(), source);
+		const {oneshot: _notRead, ...source} = bigEventResultPacket(true);
+		const translated = await ReportCommandServerTranslator.translateBigEventResult(context(), bigEventResultPacket(true));
 
 		expect(translated).toBeInstanceOf(ReportBigEventResultRes);
 		expect(overTheWire(translated)).toStrictEqual(overTheWire(source));

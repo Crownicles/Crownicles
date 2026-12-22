@@ -11,8 +11,7 @@ const PVP_END: FightEnd = {
 		isSelf: false, name: "Adversaire", finalEnergy: 0, maxEnergy: 200
 	},
 	draw: false,
-	turns: 4,
-	maxTurns: 30
+	turns: 4
 };
 
 describe("platform achievements", () => {

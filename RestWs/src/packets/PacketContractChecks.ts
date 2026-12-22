@@ -239,13 +239,13 @@ type BlacksmithEnchantmentTransferContract = Assert<IsEqual<
 	WireShape<WirePacketFields<BlacksmithEnchantmentTransferRes>>
 >>;
 
-/** The affection notice names the account of the player in Core: the wire drops it. */
+/** The wire drops what the app does not read, and the affection notice, which names the account of the player in Core. */
 type ReportBigEventResultContract = Assert<IsEqual<
-	WireShape<Omit<CommandReportBigEventResultRes, "affectionNotice">>,
+	WireShape<Omit<CommandReportBigEventResultRes, "affectionNotice" | "oneshot">>,
 	WireShape<Omit<WirePacketFields<ReportBigEventResultRes>, "affectionNotice">>
 >>;
 type ReportUseTokensAcceptedContract = Assert<IsEqual<
-	WireShape<CommandReportUseTokensAcceptPacketRes>,
+	WireShape<Omit<CommandReportUseTokensAcceptPacketRes, "tokensSpent" | "isArrived">>,
 	WireShape<WirePacketFields<ReportUseTokensAcceptedRes>>
 >>;
 type ReportUseTokensRefusedContract = Assert<IsEqual<
@@ -301,7 +301,7 @@ type CollectorsResponseKeysContract = Assert<SameKeys<
 	WirePacketFields<CommandGetCurrentReactionCollectorsRes>
 >>;
 type CollectorCreationKeysContract = Assert<SameKeys<
-	ReactionCollectorCreationPacket,
+	Omit<ReactionCollectorCreationPacket, "mainPacket">,
 	WirePacketFields<ReactionCollectorCreation>
 >>;
 type CollectorEndedContract = Assert<IsEqual<

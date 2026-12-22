@@ -36,6 +36,6 @@ describe("character reference commands", () => {
 
 	it("tells connected players which blessing started without exposing identity IDs", () => {
 		const result = translateBlessingAnnouncement(makePacket(BlessingAnnouncementPacket, {blessingType: 4, durationHours: 12, triggeredByKeycloakId: "trigger", topContributorKeycloakId: "contributor", topContributorAmount: 40, totalContributors: 2}));
-		expect(JSON.parse(JSON.stringify(result))).toEqual({blessingType: 4, durationHours: 12});
+		expect(JSON.parse(JSON.stringify(result))).toEqual({blessingType: 4});
 	});
 });

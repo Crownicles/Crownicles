@@ -15,9 +15,6 @@ declare module "../ReactionCollectorProtocol" {
 			pricePerToken: number;
 			playerMoney: number;
 			playerTokens: number;
-			maxTokens: number;
-			maxDaily: number;
-			maxWeekly: number;
 			amounts: number[];
 		};
 		reportPveFight: {

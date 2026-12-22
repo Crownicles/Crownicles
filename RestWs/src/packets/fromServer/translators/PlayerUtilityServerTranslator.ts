@@ -41,7 +41,6 @@ export default class PlayerUtilityServerTranslator {
 				debt: packet.debt,
 				health: packet.health,
 				maxHealth: packet.maxHealth,
-				restedHealth: packet.restedHealth,
 				...packet.alteration ? { alteration: packet.alteration } : {}
 			}
 		} });

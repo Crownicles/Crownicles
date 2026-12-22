@@ -1,7 +1,6 @@
 import {
 	ReactionCollectorDataKind, ReactionCollectorReactionKind
 } from "../ReactionCollectorProtocol";
-import { PlantId } from "../../../objects/PlantId";
 import { PetSex } from "../../../objects/OwnedPet";
 import { ItemWithDetails } from "../../../objects/ItemWithDetails";
 import { FighterAffection } from "../../../objects/Fight";
@@ -130,7 +129,6 @@ declare module "../ReactionCollectorProtocol" {
 			choicesMasked?: boolean;
 		};
 		smallEventGardener: {
-			seedId: PlantId;
 			cost: number;
 			conditionKey: GardenerConditionKey;
 			isFirstEncounter?: boolean;

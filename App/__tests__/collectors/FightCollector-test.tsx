@@ -439,8 +439,7 @@ describe("live battle presentation", () => {
 					isSelf: false, name: "Arsene", finalEnergy: 0, maxEnergy: 100
 				},
 				draw: false,
-				turns: 3,
-				maxTurns: 26
+				turns: 3
 			}
 		};
 		await view.rerender(<FightLiveView fight={final} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
@@ -472,8 +471,7 @@ describe("live battle presentation", () => {
 					isSelf: false, monsterId: "forestTroll", finalEnergy: 0, maxEnergy: 900
 				},
 				draw: false,
-				turns: 12,
-				maxTurns: 26
+				turns: 12
 			},
 			monsterReward: {
 				money: 120,
@@ -521,8 +519,7 @@ describe("live battle presentation", () => {
 					isSelf: false, isKingGuard: true, finalEnergy: 0, maxEnergy: 300
 				},
 				draw: false,
-				turns: 9,
-				maxTurns: 26
+				turns: 9
 			},
 			reward: {
 				points: 35, money: 42, draw: false, won: true

@@ -30,7 +30,6 @@ export const shopReactionMappings: ReactionMapping[] = [
 	})),
 	defineReactionMapping(ReactionCollectorShopCloseReaction, SHOP_REACTION_KINDS.CLOSE, () => ({})),
 	defineReactionMapping(ReactionCollectorSkipMissionShopItemReaction, SHOP_REACTION_KINDS.SKIP_MISSION_ENTRY, reaction => ({
-		missionIndex: reaction.missionIndex,
 		mission: missionData(reaction.mission)
 	})),
 	defineReactionMapping(ReactionCollectorSkipMissionShopItemCloseReaction, SHOP_REACTION_KINDS.CLOSE, () => ({})),

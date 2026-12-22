@@ -16,6 +16,4 @@ export class ReactionCollectorCreation extends FromServerPacket {
 	reactions!: ReactionCollectorReaction[];
 
 	endTime!: number;
-
-	mainPacket?: boolean = true;
 }

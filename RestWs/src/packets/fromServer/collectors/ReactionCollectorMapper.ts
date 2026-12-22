@@ -159,7 +159,6 @@ export function mapCollectorCreation(packet: ReactionCollectorCreationPacket): R
 		endTime: packet.endTime,
 
 		// Spread rather than assign: passing undefined would overwrite the default of the packet class
-		...packet.mainPacket === undefined ? {} : { mainPacket: packet.mainPacket },
 		...mapCollectorContent(packet)
 	});
 }

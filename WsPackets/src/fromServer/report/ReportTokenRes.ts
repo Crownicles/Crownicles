@@ -3,10 +3,6 @@ import { FromServerPacket } from "../FromServerPacket";
 /** The player confirmed spending tokens to advance their journey. */
 export class ReportUseTokensAcceptedRes extends FromServerPacket {
 	public static readonly wireName = "ReportUseTokensAcceptedRes";
-
-	tokensSpent!: number;
-
-	isArrived!: boolean;
 }
 
 /** The player chose not to spend their tokens. */
