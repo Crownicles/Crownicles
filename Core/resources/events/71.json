@@ -4,7 +4,7 @@
       "outcomes": {
         "0": {
           "effect": "sick",
-          "health": -30,
+          "health": -8,
           "karma": 1
         },
         "1": {

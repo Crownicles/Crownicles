@@ -147,7 +147,12 @@
     "enterOpening": {
       "outcomes": {
         "0": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 55
+            }
+          }
         },
         "1": {
           "money": 150

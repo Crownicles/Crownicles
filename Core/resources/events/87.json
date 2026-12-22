@@ -308,7 +308,12 @@
           }
         },
         "4": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 95
+            }
+          }
         },
         "5": {
           "requirements": {
@@ -346,6 +351,13 @@
           },
           "effect": "occupied",
           "lostTime": 20
+        },
+        "9": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          }
         }
       }
     }

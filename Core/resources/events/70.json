@@ -13,6 +13,9 @@
           "requirements": {
             "karma": {
               "min": -29
+            },
+            "level": {
+              "max": 95
             }
           },
           "effect": "scared"
@@ -69,8 +72,7 @@
               83
             ]
           },
-          "effect": "occupied",
-          "lostTime": 210
+          "effect": "lost"
         },
         "5": {
           "requirements": {
@@ -323,6 +325,9 @@
           "requirements": {
             "karma": {
               "min": -29
+            },
+            "level": {
+              "max": 95
             }
           },
           "effect": "scared"
@@ -364,6 +369,17 @@
             }
           },
           "effect": "confounded"
+        },
+        "8": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            },
+            "level": {
+              "min": 96
+            }
+          },
+          "money": 40
         }
       }
     },

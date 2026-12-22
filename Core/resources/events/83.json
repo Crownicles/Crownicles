@@ -27,9 +27,8 @@
           "karma": -5
         },
         "2": {
-          "effect": "occupied",
-          "karma": -3,
-          "lostTime": 180
+          "effect": "lost",
+          "karma": -3
         },
         "3": {
           "requirements": {

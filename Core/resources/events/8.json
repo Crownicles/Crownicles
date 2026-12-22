@@ -210,11 +210,7 @@
               "max": 55
             }
           },
-          "effect": "occupied",
-          "mapTypesDestination": [
-            "fo"
-          ],
-          "lostTime": 180
+          "effect": "lost"
         },
         "16": {
           "requirements": {
@@ -223,8 +219,7 @@
               "max": 119
             }
           },
-          "effect": "occupied",
-          "lostTime": 180
+          "effect": "lost"
         },
         "17": {
           "requirements": {
