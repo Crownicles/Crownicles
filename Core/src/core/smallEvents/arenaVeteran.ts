@@ -105,7 +105,10 @@ async function checkTaskUnderLock(player: Locked<Player>, talismans: PlayerTalis
 			pushInteraction(response, { interaction: obstacle });
 			return;
 		}
-		offerDuel(player, execution);
+
+		// The current encounter is already logged
+		const encounterCount = await countEncounters(player, talismans.veilQuestStepDate ?? undefined);
+		offerDuel(player, execution, encounterCount > 1);
 		return;
 	}
 	const objectives = await getVeilStepObjectives(player, talismans);

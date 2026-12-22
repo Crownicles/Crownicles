@@ -523,14 +523,14 @@ const CASES: CollectorCase[] = [
 				current: 300, max: 500
 			}, affection: {
 				affectionId: "injured", backgroundEffects: []
-			}
+			}, rivalIntroduced: true
 		}),
 		data: [ReactionCollectorArenaVeteranDuelData, {
 			monsterId: "sorren", monsterLevel: 72, energy: {
 				current: 300, max: 500
 			}, affection: {
 				affectionId: "injured", backgroundEffects: []
-			}
+			}, rivalIntroduced: true
 		}],
 		reactions: ACCEPT_REFUSE
 	},

@@ -249,11 +249,17 @@ describe("Brann, the arena veteran small event", () => {
 			expect(await isGuaranteed(player)).toBe(true);
 		});
 
-		it("is offered when the player can fight", async () => {
+		it.each([
+			["introduces the rival at the first encounter since the duel is due", 1, false],
+			["does not introduce him again afterwards", 2, true]
+		])("is offered when the player can fight: %s", async (_name, encounters, rivalIntroduced) => {
 			givenQuest("duel");
+			givenEncounters(encounters);
 			const { response } = await runSmallEvent(smallEventFuncs, player);
 			expect(packetsOf(response, SmallEventArenaVeteranPacket)).toEqual([]);
-			expect(offerDuel).toHaveBeenCalledExactlyOnceWith(player, expect.objectContaining({ response }));
+			expect(offerDuel).toHaveBeenCalledExactlyOnceWith(player, expect.objectContaining({ response }), rivalIntroduced);
+			expect(LogsReadRequests.getSmallEventEncounterCount)
+				.toHaveBeenCalledWith(player.keycloakId, VeilTalismanConstants.SMALL_EVENT_NAME, LONG_AGO);
 		});
 
 		it("waits for a player who cannot fight", async () => {
