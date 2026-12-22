@@ -104,7 +104,7 @@
       "sleeping": {
         "stories": {
           "forest": [
-            "Exhausted by your journey, you lie down against a tree to get some sleep. You wake up **{{amount}}** later. {emote:effects.sleeping}"
+            "exhausted by your journey, you lie down against a tree to get some sleep. You wake up **{{amount}}** later. {emote:effects.sleeping}"
           ],
           "mountain": [
             "the climb has got the better of your legs. You wedge yourself between two rocks and sleep for **{{amount}}**. {emote:effects.sleeping}"
@@ -133,7 +133,7 @@
         "stories": {
           "forest": [
             "you're stepping on a trap. The next thing you know, you're hanging by your foot. Getting out of the trap may take a while... you lose **{{amount}}**. {emote:effects.occupied}",
-            "As you walk along, deep in thought, you don't notice the branch on the ground. You trip over it and your belongings scatter. You lose **{{amount}}**. {emote:effects.occupied}",
+            "as you walk along, deep in thought, you don't notice the branch on the ground. You trip over it and your belongings scatter. You lose **{{amount}}**. {emote:effects.occupied}",
             "you hear a loud crashing noise coming from undergrowth. Your curiosity has been piqued: you want to know what it's all about, and go to inspect the area. After **{{amount}}**, you give up without having found or understood the origin of the noise that startled you. {emote:effects.occupied}"
           ],
           "mountain": [
