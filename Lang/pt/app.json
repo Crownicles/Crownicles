@@ -38,7 +38,8 @@
       "seedAlreadyPlanted": "Esta planta já está a crescer no seu jardim.",
       "wateringOnCooldown": "A próxima rega ainda não está disponível.",
       "noPlantsToWater": "Nenhuma planta precisa de ser regada."
-    }
+    },
+    "noSeed": "Nenhuma"
   },
   "cooking": {
     "level": "Nível de cozinha",
@@ -1140,7 +1141,7 @@
       "homeType": "Tipo de alojamento",
       "apartment": "Habitação",
       "mainHome": "Casa principal",
-      "cooking": "Cozinha",
+      "cooking": "cozinha",
       "upgradeableItems": "Equipamentos melhoráveis",
       "bed": "cama",
       "chest": "baú",
@@ -1588,7 +1589,8 @@
       "noGems": "Não tem gemas suficientes para esta travessia."
     },
     "respawnedAlteration": "{{alteration}}: ainda {{time}}.",
-    "respawnTitle": "De volta à aventura"
+    "respawnTitle": "De volta à aventura",
+    "unlockHint": "Pague a caução de um jogador preso para lhe devolver a liberdade. O montante é-lhe indicado antes de confirmar."
   },
   "battle": {
     "story": {
@@ -1709,7 +1711,7 @@
       "openGuild": "Ver a guilda {{name}}"
     },
     "details": "Estatísticas",
-    "eyebrow": "COMBATE",
+    "eyebrow": "Combate",
     "title": "Arena",
     "confirm": "Preparar o duelo",
     "start": "Procurar adversário",
@@ -2114,10 +2116,9 @@
     },
     "progress": "Progresso",
     "nothingToDo": "Nenhuma missão por fazer de momento.",
-    "dailyDone": "Missão diária cumprida · nova missão em {{date}}",
+    "dailyDone": "Missão diária cumprida · nova missão dentro de {{time}}",
     "campaignCompleted": "Terminou a campanha.",
     "empty": "Nenhuma missão disponível.",
-    "resetsAt": "Renovação em {{date}}",
     "expiresAt": "A terminar antes de {{date}}",
     "risk": "{{icon}} {{risk}}",
     "rewards": {
@@ -2140,7 +2141,8 @@
         "daily": "Missão diária",
         "sideMission": "Missão secundária"
       }
-    }
+    },
+    "resetsIn": "Renova-se dentro de {{time}}"
   },
   "reference": {
     "empty": "Nenhuma informação disponível.",
@@ -2446,5 +2448,25 @@
       "nextStep": "Próxima etapa: {{step}}",
       "found": "{{done}} / {{total}}"
     }
+  },
+  "inputHints": {
+    "rank": "A sua posição na classificação de pontuação.",
+    "range": "Entre {{min}} e {{max}}."
+  },
+  "archivist": {
+    "views": {
+      "personal": "As suas façanhas",
+      "leaderboards": "Classificações"
+    },
+    "class": "Classe",
+    "boss": "Criatura",
+    "champions": "Campeões",
+    "date": "Vencida em",
+    "favouriteAction": "Técnica favorita",
+    "actionUses": "{{action}} · ×{{uses}}",
+    "noVictory": "Nenhuma vitória",
+    "turns_one": "{{count}} turno",
+    "turns_other": "{{count}} turnos",
+    "closed": "As classificações consultam-se junto do arquivista, no pátio do castelo."
   }
 }

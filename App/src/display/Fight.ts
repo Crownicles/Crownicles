@@ -34,6 +34,10 @@ export function kingGuardName(guardId: number | undefined): string {
 		: i18n.t("commands:fight.kingGuard.displayName", { name: i18n.t(`kingGuards:names.${guardId}`) });
 }
 
+export function monsterName(monsterId: string): string {
+	return i18n.t(`models:monsters.${monsterId}.name`, { defaultValue: i18n.t("app:arena.opponent") });
+}
+
 export function fighterName(fighter: FightParticipant): string {
 	if (fighter.isSelf) {
 		return i18n.t("app:arena.you");
@@ -42,7 +46,7 @@ export function fighterName(fighter: FightParticipant): string {
 		return kingGuardName(fighter.kingGuardId);
 	}
 	if (fighter.monsterId) {
-		return i18n.t(`models:monsters.${fighter.monsterId}.name`, { defaultValue: i18n.t("app:arena.opponent") });
+		return monsterName(fighter.monsterId);
 	}
 	return fighter.name ?? i18n.t("error:unknownPlayer");
 }

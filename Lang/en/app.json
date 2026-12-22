@@ -38,7 +38,8 @@
       "seedAlreadyPlanted": "This plant is already growing in your garden.",
       "wateringOnCooldown": "You can't water again just yet.",
       "noPlantsToWater": "No plants need watering."
-    }
+    },
+    "noSeed": "None"
   },
   "cooking": {
     "level": "Cooking level",
@@ -1140,7 +1141,7 @@
       "homeType": "Type of housing",
       "apartment": "Lodging",
       "mainHome": "Main home",
-      "cooking": "Kitchen",
+      "cooking": "kitchen",
       "upgradeableItems": "Upgradable equipment",
       "bed": "bed",
       "chest": "chest",
@@ -1588,7 +1589,8 @@
       "noGems": "You don't have enough gems for this crossing."
     },
     "respawnedAlteration": "{{alteration}}: {{time}} left.",
-    "respawnTitle": "Back to your adventure"
+    "respawnTitle": "Back to your adventure",
+    "unlockHint": "Pay the bail of an imprisoned player to set them free. You are told how much before confirming."
   },
   "battle": {
     "story": {
@@ -1709,7 +1711,7 @@
       "openGuild": "View the {{name}} guild"
     },
     "details": "Statistics",
-    "eyebrow": "FIGHT",
+    "eyebrow": "Fight",
     "title": "Arena",
     "confirm": "Prepare for the duel",
     "start": "Find an opponent",
@@ -2114,10 +2116,9 @@
     },
     "progress": "Progress",
     "nothingToDo": "No missions to do right now.",
-    "dailyDone": "Daily mission completed · new mission on {{date}}",
+    "dailyDone": "Daily mission completed · new mission in {{time}}",
     "campaignCompleted": "You have completed the campaign.",
     "empty": "No missions available.",
-    "resetsAt": "Renews on {{date}}",
     "expiresAt": "Complete before {{date}}",
     "risk": "{{icon}} {{risk}}",
     "rewards": {
@@ -2140,7 +2141,8 @@
         "daily": "Daily mission",
         "sideMission": "Secondary mission"
       }
-    }
+    },
+    "resetsIn": "Renews in {{time}}"
   },
   "reference": {
     "empty": "No information available.",
@@ -2446,5 +2448,25 @@
       "nextStep": "Next step: {{step}}",
       "found": "{{done}} / {{total}}"
     }
+  },
+  "inputHints": {
+    "rank": "Their rank on the score board.",
+    "range": "Between {{min}} and {{max}}."
+  },
+  "archivist": {
+    "views": {
+      "personal": "Your feats",
+      "leaderboards": "Leaderboards"
+    },
+    "class": "Class",
+    "boss": "Creature",
+    "champions": "Champions",
+    "date": "Beaten on",
+    "favouriteAction": "Favorite technique",
+    "actionUses": "{{action}} · ×{{uses}}",
+    "noVictory": "No victory",
+    "turns_one": "{{count}} turn",
+    "turns_other": "{{count}} turns",
+    "closed": "The leaderboards are kept by the archivist, in the castle's courtyard."
   }
 }

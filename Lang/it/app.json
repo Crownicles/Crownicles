@@ -38,7 +38,8 @@
       "seedAlreadyPlanted": "Questa pianta cresce già nel vostro giardino.",
       "wateringOnCooldown": "Non è ancora possibile annaffiare di nuovo.",
       "noPlantsToWater": "Nessuna pianta ha bisogno di essere annaffiata."
-    }
+    },
+    "noSeed": "Nessuno"
   },
   "cooking": {
     "level": "Livello di cucina",
@@ -1140,7 +1141,7 @@
       "homeType": "Tipo di abitazione",
       "apartment": "Alloggio",
       "mainHome": "Casa principale",
-      "cooking": "Cucina",
+      "cooking": "cucina",
       "upgradeableItems": "Equipaggiamenti migliorabili",
       "bed": "letto",
       "chest": "forziere",
@@ -1588,7 +1589,8 @@
       "noGems": "Non avete abbastanza gemme per questa traversata."
     },
     "respawnedAlteration": "{{alteration}}: ancora {{time}}.",
-    "respawnTitle": "Di nuovo in avventura"
+    "respawnTitle": "Di nuovo in avventura",
+    "unlockHint": "Pagate la cauzione di un giocatore imprigionato per restituirgli la libertà. L'importo vi viene indicato prima di confermare."
   },
   "battle": {
     "story": {
@@ -1709,7 +1711,7 @@
       "openGuild": "Vedi la gilda {{name}}"
     },
     "details": "Statistiche",
-    "eyebrow": "COMBATTIMENTO",
+    "eyebrow": "Combattimento",
     "title": "Arena",
     "confirm": "Prepara il duello",
     "start": "Cerca un avversario",
@@ -2114,10 +2116,9 @@
     },
     "progress": "Progressi",
     "nothingToDo": "Nessuna missione da fare per il momento.",
-    "dailyDone": "Missione giornaliera riuscita · nuova missione il {{date}}",
+    "dailyDone": "Missione giornaliera riuscita · nuova missione tra {{time}}",
     "campaignCompleted": "Avete completato la campagna.",
     "empty": "Nessuna missione disponibile.",
-    "resetsAt": "Rinnovo il {{date}}",
     "expiresAt": "Da completare entro il {{date}}",
     "risk": "{{icon}} {{risk}}",
     "rewards": {
@@ -2140,7 +2141,8 @@
         "daily": "Missione giornaliera",
         "sideMission": "Missione secondaria"
       }
-    }
+    },
+    "resetsIn": "Si rinnova tra {{time}}"
   },
   "reference": {
     "empty": "Nessuna informazione disponibile.",
@@ -2446,5 +2448,25 @@
       "nextStep": "Prossima tappa: {{step}}",
       "found": "{{done}} / {{total}}"
     }
+  },
+  "inputHints": {
+    "rank": "La sua posizione nella classifica dei punteggi.",
+    "range": "Tra {{min}} e {{max}}."
+  },
+  "archivist": {
+    "views": {
+      "personal": "Le vostre imprese",
+      "leaderboards": "Classifiche"
+    },
+    "class": "Classe",
+    "boss": "Creatura",
+    "champions": "Campioni",
+    "date": "Sconfitta il",
+    "favouriteAction": "Tecnica preferita",
+    "actionUses": "{{action}} · ×{{uses}}",
+    "noVictory": "Nessuna vittoria",
+    "turns_one": "{{count}} turno",
+    "turns_other": "{{count}} turni",
+    "closed": "Le classifiche si consultano dall'archivista, nella corte del castello."
   }
 }

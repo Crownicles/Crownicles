@@ -159,7 +159,10 @@ export const Theme = {
 		travelTrackHeight: 5,
 		vitalBarHeight: 5,
 		quickActionHeight: 72,
-		quickActionIcon: 19
+		quickActionIcon: 19,
+
+		/** The game emoji opening a row of a list. */
+		rowEmblem: 26
 	},
 	radius: 14,
 	pillRadius: 999,

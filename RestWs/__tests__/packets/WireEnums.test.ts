@@ -1,3 +1,6 @@
+import {BOSS_RECORD_STORIES, FINAL_BOSS_IDS} from "../../../WsPackets/src/objects/BossArchives";
+import {PVE_BOSS_RECORD_STORIES} from "../../../Lib/src/utils/PveBossRecordUtils";
+import {FightConstants} from "../../../Lib/src/constants/FightConstants";
 import {
 	ACTIVITY_EXITS as LibActivityExits, AFFECTION_MINIMUM_DURATION_TRIGGERS as LibAffectionTriggers, ALTERATION_END_CAUSES as LibAlterationEndCauses,
 	ALTERATION_REMEDIES as LibAlterationRemedies, COOKED_REMEDIES, SET_OFF_REFUSALS as LibSetOffRefusals
@@ -134,7 +137,9 @@ describe("wire enums mirror their back-end counterpart", () => {
 		["SetOffRefusals", SET_OFF_REFUSALS, LibSetOffRefusals],
 		["HealthAlerts", HEALTH_ALERTS, LibHealthAlerts],
 		["QuestIds", QUEST_IDS, LibQuestIds],
-		["QuestUpdateKinds", QUEST_UPDATE_KINDS, LibQuestUpdateKinds]
+		["QuestUpdateKinds", QUEST_UPDATE_KINDS, LibQuestUpdateKinds],
+		["FinalBossIds", FINAL_BOSS_IDS, FightConstants.FINAL_BOSS_MONSTER_IDS],
+		["BossRecordStories", BOSS_RECORD_STORIES, PVE_BOSS_RECORD_STORIES]
 	])("%s has the same members in the same order", (_name, wireEnum, libEnum) => {
 		expect(wireEnum).toStrictEqual(libEnum);
 	});

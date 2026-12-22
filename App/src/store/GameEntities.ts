@@ -25,6 +25,8 @@ export const GAME_ENTITIES = {
 	ADVENTURE_HISTORY: "adventureHistory",
 	LEAGUES: "leagues",
 	RANKINGS: "rankings",
+	BOSS_RECORDS: "bossRecords",
+	BOSS_LEADERBOARD: "bossLeaderboard",
 	RARITY: "rarity",
 	BLESSING: "blessing",
 	NOTIFICATION_PREFERENCES: "notificationPreferences",

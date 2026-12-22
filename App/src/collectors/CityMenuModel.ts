@@ -70,7 +70,8 @@ const CITY_SUBMENU_ORDER: Record<CitySubmenu, number> = {
 	royalBlacksmith: 10,
 	guild: 0,
 	guildFoodShop: 1,
-	care: -1
+	care: -1,
+	bossArchivist: 11
 };
 
 type CityNavigationDefinition = {
@@ -119,6 +120,9 @@ const CITY_NAVIGATION_META: Record<Exclude<CitySubmenu, "inn">, CityNavigationDe
 	},
 	care: {
 		iconPath: "affectionSheet.heal", titleKey: "commands:report.city.heal.label", subtitleKey: "commands:report.city.heal.description"
+	},
+	bossArchivist: {
+		iconPath: "city.services.bossArchivist", titleKey: "commands:report.city.bossArchivist.serviceTitle", subtitleKey: "commands:report.city.bossArchivist.serviceDescription"
 	}
 };
 
@@ -220,7 +224,8 @@ function emptyCitySubmenus(): Record<CitySubmenu, CityEntry[]> {
 		royalBlacksmith: [],
 		guild: [],
 		guildFoodShop: [],
-		care: []
+		care: [],
+		bossArchivist: []
 	};
 }
 
@@ -373,9 +378,7 @@ function addEnchanterService(state: CityGroupingState, availableServices: string
 
 function addBossArchivistService(state: CityGroupingState, availableServices: string[] | undefined): void {
 	if (availableServices?.includes("bossArchivist")) {
-		state.groups.services.push({
-			kind: "info", key: "boss-archivist", iconPath: "city.services.bossArchivist", title: i18n.t("commands:report.city.bossArchivist.serviceTitle"), subtitle: compactCityDescription(i18n.t("commands:report.city.bossArchivist.serviceDescription"))
-		});
+		state.groups.services.push(navigationItem("bossArchivist", "boss-archivist"));
 	}
 }
 

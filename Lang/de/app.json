@@ -38,7 +38,8 @@
       "seedAlreadyPlanted": "Diese Pflanze wächst bereits in Ihrem Garten.",
       "wateringOnCooldown": "Sie können noch nicht wieder gießen.",
       "noPlantsToWater": "Keine Pflanze muss gegossen werden."
-    }
+    },
+    "noSeed": "Keiner"
   },
   "cooking": {
     "level": "Kochlevel",
@@ -1588,7 +1589,8 @@
       "noGems": "Sie haben nicht genug Edelsteine für diese Überfahrt."
     },
     "respawnedAlteration": "{{alteration}}: noch {{time}}.",
-    "respawnTitle": "Zurück im Abenteuer"
+    "respawnTitle": "Zurück im Abenteuer",
+    "unlockHint": "Bezahlen Sie die Kaution eines inhaftierten Spielers, um ihn zu befreien. Der Betrag wird Ihnen vor der Bestätigung genannt."
   },
   "battle": {
     "story": {
@@ -1709,7 +1711,7 @@
       "openGuild": "Gilde {{name}} ansehen"
     },
     "details": "Werte",
-    "eyebrow": "KAMPF",
+    "eyebrow": "Kampf",
     "title": "Arena",
     "confirm": "Duell vorbereiten",
     "start": "Gegner suchen",
@@ -2114,10 +2116,9 @@
     },
     "progress": "Fortschritt",
     "nothingToDo": "Derzeit gibt es keine Mission zu erledigen.",
-    "dailyDone": "Tägliche Mission erfüllt · neue Mission am {{date}}",
+    "dailyDone": "Tägliche Mission erfüllt · neue Mission in {{time}}",
     "campaignCompleted": "Sie haben die Kampagne abgeschlossen.",
     "empty": "Keine Mission verfügbar.",
-    "resetsAt": "Erneuerung am {{date}}",
     "expiresAt": "Zu erledigen bis {{date}}",
     "risk": "{{icon}} {{risk}}",
     "rewards": {
@@ -2140,7 +2141,8 @@
         "daily": "Tägliche Mission",
         "sideMission": "Nebenmission"
       }
-    }
+    },
+    "resetsIn": "Erneuert sich in {{time}}"
   },
   "reference": {
     "empty": "Keine Informationen verfügbar.",
@@ -2446,5 +2448,25 @@
       "nextStep": "Nächster Schritt: {{step}}",
       "found": "{{done}} / {{total}}"
     }
+  },
+  "inputHints": {
+    "rank": "Sein Rang in der Punkterangliste.",
+    "range": "Zwischen {{min}} und {{max}}."
+  },
+  "archivist": {
+    "views": {
+      "personal": "Ihre Heldentaten",
+      "leaderboards": "Ranglisten"
+    },
+    "class": "Klasse",
+    "boss": "Kreatur",
+    "champions": "Champions",
+    "date": "Besiegt am",
+    "favouriteAction": "Lieblingstechnik",
+    "actionUses": "{{action}} · ×{{uses}}",
+    "noVictory": "Kein Sieg",
+    "turns_one": "{{count}} Runde",
+    "turns_other": "{{count}} Runden",
+    "closed": "Die Ranglisten liegen beim Archivar im Schlosshof aus."
   }
 }

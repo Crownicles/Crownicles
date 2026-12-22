@@ -30,6 +30,7 @@ import { Note } from "@/src/design/Primitives";
 import { Standing } from "@/src/design/Sections";
 import { Page } from "@/src/design/DetailScreen";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
+import { BossArchives } from "@/src/components/BossArchives";
 import {
 	GuildDomain, GuildFoodShopPage
 } from "@/src/components/GuildDomain";
@@ -63,8 +64,11 @@ function submenuIcon(view: CitySubmenu, snapshot?: CityMobileSnapshot): string |
 }
 
 const INTERACTIVE_SUBMENUS: Partial<Record<CitySubmenu, () => ReactNode>> = {
-	guild: GuildDomain, guildFoodShop: GuildFoodShopPage
+	guild: GuildDomain, guildFoodShop: GuildFoodShopPage, bossArchivist: BossArchives
 };
+
+/** Pages opening on their own identity banner: the usual heading would announce the same place twice. */
+const SELF_HEADED_SUBMENUS = new Set<CitySubmenu>(["guild"]);
 
 /** The workshops ring with hammers: their heading takes the gold of hot metal. */
 const WARM_SUBMENUS = new Set<CitySubmenu>([
@@ -106,7 +110,7 @@ export function CitySubmenuView({
 	const page = {
 		onClose: leave,
 		backLabel: backLabel ?? i18n.t("app:city.actions.back"),
-		heading: <SubmenuHeading view={view} snapshot={snapshot} innId={innId} />,
+		...SELF_HEADED_SUBMENUS.has(view) ? {} : { heading: <SubmenuHeading view={view} snapshot={snapshot} innId={innId} /> },
 		...overlay ? { overlay } : {}
 	};
 	const InteractiveSubmenu = INTERACTIVE_SUBMENUS[view];

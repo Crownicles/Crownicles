@@ -38,7 +38,8 @@
       "seedAlreadyPlanted": "Esta planta ya crece en tu jardín.",
       "wateringOnCooldown": "Todavía no puedes volver a regar.",
       "noPlantsToWater": "Ninguna planta necesita riego."
-    }
+    },
+    "noSeed": "Ninguna"
   },
   "cooking": {
     "level": "Nivel de cocina",
@@ -1140,7 +1141,7 @@
       "homeType": "Tipo de alojamiento",
       "apartment": "Vivienda",
       "mainHome": "Casa principal",
-      "cooking": "Cocina",
+      "cooking": "cocina",
       "upgradeableItems": "Equipamiento mejorable",
       "bed": "cama",
       "chest": "cofre",
@@ -1588,7 +1589,8 @@
       "noGems": "No tienes suficientes gemas para esta travesía."
     },
     "respawnedAlteration": "{{alteration}}: quedan {{time}}.",
-    "respawnTitle": "De vuelta a la aventura"
+    "respawnTitle": "De vuelta a la aventura",
+    "unlockHint": "Paga la fianza de un jugador encarcelado para devolverle la libertad. Se te indica el importe antes de confirmar."
   },
   "battle": {
     "story": {
@@ -1709,7 +1711,7 @@
       "openGuild": "Ver el gremio {{name}}"
     },
     "details": "Estadísticas",
-    "eyebrow": "COMBATE",
+    "eyebrow": "Combate",
     "title": "Arena",
     "confirm": "Preparar el duelo",
     "start": "Buscar un adversario",
@@ -2114,10 +2116,9 @@
     },
     "progress": "Progreso",
     "nothingToDo": "Ninguna misión por hacer de momento.",
-    "dailyDone": "Misión diaria completada · nueva misión el {{date}}",
+    "dailyDone": "Misión diaria completada · nueva misión en {{time}}",
     "campaignCompleted": "Has terminado la campaña.",
     "empty": "Ninguna misión disponible.",
-    "resetsAt": "Se renueva el {{date}}",
     "expiresAt": "Termínala antes del {{date}}",
     "risk": "{{icon}} {{risk}}",
     "rewards": {
@@ -2140,7 +2141,8 @@
         "daily": "Misión diaria",
         "sideMission": "Misión secundaria"
       }
-    }
+    },
+    "resetsIn": "Se renueva en {{time}}"
   },
   "reference": {
     "empty": "Ninguna información disponible.",
@@ -2446,5 +2448,25 @@
       "nextStep": "Siguiente paso: {{step}}",
       "found": "{{done}} / {{total}}"
     }
+  },
+  "inputHints": {
+    "rank": "Su puesto en la clasificación de puntuación.",
+    "range": "Entre {{min}} y {{max}}."
+  },
+  "archivist": {
+    "views": {
+      "personal": "Tus hazañas",
+      "leaderboards": "Clasificaciones"
+    },
+    "class": "Clase",
+    "boss": "Criatura",
+    "champions": "Campeones",
+    "date": "Vencida el",
+    "favouriteAction": "Técnica favorita",
+    "actionUses": "{{action}} · ×{{uses}}",
+    "noVictory": "Ninguna victoria",
+    "turns_one": "{{count}} turno",
+    "turns_other": "{{count}} turnos",
+    "closed": "Las clasificaciones se consultan con el archivista, en el patio del castillo."
   }
 }

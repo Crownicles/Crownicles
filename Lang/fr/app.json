@@ -38,7 +38,8 @@
       "seedAlreadyPlanted": "Cette plante pousse déjà dans votre jardin.",
       "wateringOnCooldown": "Le prochain arrosage n'est pas encore disponible.",
       "noPlantsToWater": "Aucune plante n'a besoin d'être arrosée."
-    }
+    },
+    "noSeed": "Aucune"
   },
   "cooking": {
     "level": "Niveau de cuisine",
@@ -1140,7 +1141,7 @@
       "homeType": "Type de logement",
       "apartment": "Logis",
       "mainHome": "Maison principale",
-      "cooking": "Cuisine",
+      "cooking": "cuisine",
       "upgradeableItems": "Équipements améliorables",
       "bed": "lit",
       "chest": "coffre",
@@ -1588,7 +1589,8 @@
       "noGems": "Vous n'avez pas assez de gemmes pour cette traversée."
     },
     "respawnedAlteration": "{{alteration}} : encore {{time}}.",
-    "respawnTitle": "De retour dans l'aventure"
+    "respawnTitle": "De retour dans l'aventure",
+    "unlockHint": "Payez la caution d'un joueur emprisonné pour lui rendre sa liberté. Son montant vous est annoncé avant de confirmer."
   },
   "battle": {
     "story": {
@@ -1709,7 +1711,7 @@
       "openGuild": "Voir la guilde {{name}}"
     },
     "details": "Statistiques",
-    "eyebrow": "COMBAT",
+    "eyebrow": "Combat",
     "title": "Arène",
     "confirm": "Préparer le duel",
     "start": "Chercher un adversaire",
@@ -2114,10 +2116,9 @@
     },
     "progress": "Progression",
     "nothingToDo": "Aucune mission à faire pour le moment.",
-    "dailyDone": "Mission quotidienne réussie · nouvelle mission le {{date}}",
+    "dailyDone": "Mission quotidienne réussie · nouvelle mission dans {{time}}",
     "campaignCompleted": "Vous avez terminé la campagne.",
     "empty": "Aucune mission disponible.",
-    "resetsAt": "Renouvellement le {{date}}",
     "expiresAt": "À terminer avant le {{date}}",
     "risk": "{{icon}} {{risk}}",
     "rewards": {
@@ -2140,7 +2141,8 @@
         "daily": "Mission quotidienne",
         "sideMission": "Mission secondaire"
       }
-    }
+    },
+    "resetsIn": "Se renouvelle dans {{time}}"
   },
   "reference": {
     "empty": "Aucune information disponible.",
@@ -2446,5 +2448,25 @@
       "nextStep": "Prochaine étape : {{step}}",
       "found": "{{done}} / {{total}}"
     }
+  },
+  "inputHints": {
+    "rank": "Son rang au classement des scores.",
+    "range": "Entre {{min}} et {{max}}."
+  },
+  "archivist": {
+    "views": {
+      "personal": "Vos exploits",
+      "leaderboards": "Classements"
+    },
+    "class": "Classe",
+    "boss": "Créature",
+    "champions": "Champions",
+    "date": "Victoire du",
+    "favouriteAction": "Technique favorite",
+    "actionUses": "{{action}} · ×{{uses}}",
+    "noVictory": "Aucune victoire",
+    "turns_one": "{{count}} tour",
+    "turns_other": "{{count}} tours",
+    "closed": "Les classements se consultent auprès de l'archiviste, à la cour du château."
   }
 }

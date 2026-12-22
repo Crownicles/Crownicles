@@ -11,6 +11,7 @@ import {
 import {
 	KingGuardChallenger, TopDataType, TopTiming, RankingEntry
 } from "ws-packets/src/objects/Rankings";
+import { BossLeaderboardEntry } from "ws-packets/src/objects/BossArchives";
 import { TopRes } from "ws-packets/src/fromServer/fight/RankingsRes";
 import {
 	RankingSelection, useRankings
@@ -285,6 +286,24 @@ export function KingGuardRollRow({
 		sameContext: challenger.sameContext,
 		value: i18n.t("app:battle.level", { level: challenger.guard.level }),
 		meta: <View style={styles.meta}><Text style={styles.metaText} numberOfLines={1}>{kingGuardName(challenger.guard.id)}</Text></View>,
+		link
+	}} />;
+}
+
+/** The champions of a final boss: the highest level each player beat it at, the fewest turns first. */
+export function BossChampionRow({
+	champion, rank
+}: {
+	champion: BossLeaderboardEntry; rank: number;
+}): ReactNode {
+	const styles = useStyles();
+	const link = playerLink(champion, useRankingNavigation());
+	return <RankedRow line={{
+		rank,
+		name: champion.name || i18n.t("error:unknownPlayer"),
+		sameContext: champion.sameContext,
+		value: i18n.t("app:battle.level", { level: champion.monsterLevel }),
+		meta: <View style={styles.meta}><Text style={styles.metaText} numberOfLines={1}>{i18n.t("app:archivist.turns", { count: champion.turns })}</Text></View>,
 		link
 	}} />;
 }
