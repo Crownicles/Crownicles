@@ -50,7 +50,7 @@
               75
             ]
           },
-          "health": 12,
+          "health": 22,
           "effect": "occupied",
           "lostTime": 30
         },
@@ -222,7 +222,7 @@
               75
             ]
           },
-          "health": 10,
+          "health": 20,
           "effect": "occupied",
           "lostTime": 30
         },
@@ -237,7 +237,7 @@
               75
             ]
           },
-          "health": 20,
+          "health": 30,
           "effect": "occupied",
           "lostTime": 30
         },
@@ -252,7 +252,7 @@
               75
             ]
           },
-          "health": 25,
+          "health": 40,
           "effect": "occupied",
           "lostTime": 40
         },
@@ -290,7 +290,9 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 15
+          "lostTime": 15,
+          "health": 22,
+          "petLove": 1
         },
         "10": {
           "requirements": {

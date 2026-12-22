@@ -45,6 +45,7 @@ Chaque issue reçoit un score en points ; 1 point vaut environ 1 % de la vie max
 |---|---|
 | vie | 1 par % de la vie maximale du profil (-25 PV : -35 pour `débutant-faible`, -10 pour `vétéran-fort`) |
 | temps bloqué | -1 par 20 minutes : `lostTime` pour `occupied` (et `sleeping` quand il est donné), sinon la durée de l'altération (`hurt` 300 min = -15, `lost` 270 min = -13,5, `sleeping` 180 min = -9) |
+| gain de temps (`timeGain`) | +1 par 20 minutes gagnées |
 | pièces | 1 par 25 pièces |
 | objet (`randomItem`) ou familier (`givePet`, `randomPet`) | +10 |
 | gemme, jeton | +5, +1 |
@@ -60,6 +61,16 @@ Chaque issue reçoit un score en points ; 1 point vaut environ 1 % de la vie max
 Depuis la refonte des altérations, une affection (`hurt`, `sick`, `lost`…) ne bloque plus le joueur : sa durée compte ici comme une estimation du handicap, avec le même poids qu'avant. Ce poids reste à recaler sur les données de production.
 
 Une issue est **coûteuse** (le joueur « prend cher ») à **-10 ou moins** : 10 % de la vie, 3 h 20 bloqué ou 250 pièces. Elle est **gratifiante** à +5 ou plus. Une sieste de 3 heures (-9) n'est pas coûteuse ; se perdre 4 h 30 ou se blesser, si. Le karma ne compte pas : ce n'est pas une perte immédiate.
+
+## Le joueur qui optimise
+
+Un joueur qui connaît toutes les issues compare les choix. `scripts/choices.mjs [ids]` fait ce calcul pour tous les profils, plus le joueur courant avec un familier de chaque tag, et signale les choix **évidents** (les meilleurs pour 80 % des profils ou plus, avec 3 points d'avance) et les **pièges** (jamais à moins de 2 points du meilleur, pour personne).
+
+- **Chaque choix a son joueur** : une condition (vitesse, attaque, familier, matériau, argent, karma) en fait le meilleur pour quelqu'un. Le texte montre cette condition : *vous n'êtes pas assez vif* apprend au joueur quoi changer pour la prochaine fois.
+- **Un piège reste permis** quand il est méchant, absurde ou annoncé par l'intro. Il coûte alors du karma ou fait rire.
+- **Un vrai repas soigne comme un repas** (+20 à +40) : le joueur blessé a une raison de choisir la table, celui en pleine forme non.
+- **Le hasard seul ne met pas en prison** : une grosse perte dépend du profil, ou se devine dans le choix.
+- Le score ignore ce dont le joueur a besoin sur le moment (vie, argent, temps) : un petit écart entre deux choix est un bon signe.
 
 ## Les pondérations
 

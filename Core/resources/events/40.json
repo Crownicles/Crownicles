@@ -42,7 +42,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 15,
+          "health": 25,
           "karma": 1,
           "randomItem": {
             "rarity": {

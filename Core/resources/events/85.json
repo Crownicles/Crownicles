@@ -146,6 +146,18 @@
         },
         "11": {
           "karma": 2
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "speed": {
+              "max": 349
+            }
+          },
+          "health": -45,
+          "effect": "hurt"
         }
       }
     },

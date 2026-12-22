@@ -21,7 +21,12 @@
         },
         "4": {
           "effect": "sick",
-          "health": -10
+          "health": -10,
+          "requirements": {
+            "speed": {
+              "max": 349
+            }
+          }
         },
         "5": {
           "requirements": {
@@ -62,7 +67,8 @@
               "max": 129
             }
           },
-          "health": -8
+          "health": -12,
+          "effect": "sick"
         },
         "9": {
           "requirements": {
@@ -161,7 +167,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "health": 12
+          "health": 25
         },
         "9": {
           "requirements": {
@@ -236,7 +242,8 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 20
+          "lostTime": 20,
+          "money": 80
         },
         "6": {
           "requirements": {

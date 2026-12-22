@@ -237,7 +237,8 @@
         "0": {
           "effect": "occupied",
           "lostTime": 20,
-          "karma": 3
+          "karma": 3,
+          "health": 8
         },
         "1": {
           "requirements": {

@@ -249,6 +249,18 @@
           "effect": "occupied",
           "lostTime": 25,
           "karma": -8
+        },
+        "10": {
+          "requirements": {
+            "speed": {
+              "min": 350
+            },
+            "karma": {
+              "min": -29
+            }
+          },
+          "money": 300,
+          "karma": -14
         }
       }
     },
@@ -299,7 +311,7 @@
               86
             ]
           },
-          "health": 15,
+          "health": 35,
           "effect": "occupied",
           "lostTime": 30,
           "karma": 2

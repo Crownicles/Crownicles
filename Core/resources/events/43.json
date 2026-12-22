@@ -194,7 +194,7 @@
             ]
           },
           "effect": "occupied",
-          "health": 15,
+          "health": 25,
           "lostTime": 30
         },
         "8": {
@@ -232,8 +232,9 @@
             "monster": "boar",
             "level": 100,
             "won": {
-              "money": 250,
-              "experience": 80
+              "money": 450,
+              "experience": 80,
+              "randomItem": {}
             },
             "lost": {
               "health": -25
@@ -248,6 +249,15 @@
           },
           "effect": "injured",
           "health": -55
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 96
+            }
+          },
+          "health": -35,
+          "effect": "hurt"
         }
       }
     },
@@ -318,10 +328,11 @@
         "0": {
           "effect": "sleeping",
           "useBed": true,
-          "health": 5
+          "health": 30
         },
         "1": {
-          "effect": "sleeping"
+          "effect": "sleeping",
+          "health": 10
         },
         "2": {
           "effect": "occupied",
@@ -330,7 +341,8 @@
         "3": {
           "effect": "occupied",
           "lostTime": 90,
-          "karma": 1
+          "karma": 1,
+          "bonusExperience": 200
         },
         "4": {
           "requirements": {
@@ -348,7 +360,7 @@
             }
           },
           "effect": "sleeping",
-          "health": 20,
+          "health": 40,
           "useBed": true
         },
         "6": {
@@ -381,7 +393,7 @@
             ]
           },
           "effect": "sleeping",
-          "health": 10,
+          "health": 25,
           "useBed": true
         },
         "9": {
@@ -394,7 +406,7 @@
             }
           },
           "effect": "sleeping",
-          "health": 15,
+          "health": 35,
           "karma": 1,
           "useBed": true
         }

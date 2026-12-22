@@ -45,7 +45,8 @@
           "karma": -1,
           "tags": [
             "drinkAlcohol"
-          ]
+          ],
+          "money": 120
         },
         "5": {
           "requirements": {
@@ -146,6 +147,16 @@
             ],
             "quantity": 1
           }
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "min": 120
+            }
+          },
+          "health": -35,
+          "effect": "confounded",
+          "karma": -1
         }
       }
     },
@@ -243,6 +254,19 @@
         "9": {
           "effect": "occupied",
           "lostTime": 10,
+          "karma": 2
+        },
+        "10": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "attack": {
+              "max": 699
+            }
+          },
+          "health": -30,
+          "effect": "confounded",
           "karma": 2
         }
       }

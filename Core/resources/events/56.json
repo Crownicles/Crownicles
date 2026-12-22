@@ -91,7 +91,7 @@
             }
           },
           "effect": "confounded",
-          "health": -70,
+          "health": -45,
           "karma": 1
         },
         "1": {
@@ -150,7 +150,7 @@
         "3": {
           "effect": "freezing",
           "health": -20,
-          "karma": -2
+          "karma": 1
         },
         "4": {
           "requirements": {

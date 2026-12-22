@@ -8,8 +8,7 @@
               "min": -29
             }
           },
-          "health": -2,
-          "karma": -2
+          "karma": -1
         },
         "1": {
           "requirements": {
@@ -160,7 +159,7 @@
               "min": -29
             }
           },
-          "health": 15,
+          "health": 30,
           "effect": "occupied",
           "lostTime": 120,
           "karma": 2
@@ -273,8 +272,9 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 30,
-          "petLove": 1
+          "lostTime": 15,
+          "petLove": 1,
+          "money": 100
         },
         "11": {
           "requirements": {
@@ -311,7 +311,11 @@
     "searchVines": {
       "outcomes": {
         "0": {
-          "karma": -2
+          "karma": 1,
+          "effect": "occupied",
+          "lostTime": 60,
+          "money": 120,
+          "health": 5
         },
         "1": {
           "requirements": {

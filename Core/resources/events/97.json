@@ -343,7 +343,7 @@
               "max": 559
             }
           },
-          "money": 300,
+          "money": 450,
           "karma": -8
         },
         "3": {
@@ -378,6 +378,19 @@
           },
           "health": -5,
           "karma": -3
+        },
+        "7": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "speed": {
+              "min": 350
+            }
+          },
+          "health": -45,
+          "effect": "hurt",
+          "karma": -5
         }
       }
     },

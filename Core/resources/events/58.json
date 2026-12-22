@@ -350,7 +350,8 @@
             "ri",
             "pl"
           ],
-          "avoidPreviousMap": true
+          "avoidPreviousMap": true,
+          "timeGain": 60
         },
         "1": {
           "money": 100,
@@ -499,7 +500,8 @@
             "ri",
             "pl"
           ],
-          "avoidPreviousMap": true
+          "avoidPreviousMap": true,
+          "timeGain": 80
         }
       }
     }

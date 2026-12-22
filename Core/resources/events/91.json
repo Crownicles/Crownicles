@@ -223,7 +223,10 @@
           "requirements": {
             "excludedIntroVariants": [
               "knottedRope"
-            ]
+            ],
+            "speed": {
+              "max": 134
+            }
           },
           "money": -60,
           "effect": "freezing",
@@ -353,7 +356,7 @@
               "knottedRope"
             ]
           },
-          "money": -60,
+          "money": -120,
           "effect": "occupied",
           "lostTime": 20,
           "tags": [
@@ -439,7 +442,7 @@
           "removeIntroVariant": true
         },
         "9": {
-          "money": 130
+          "money": 70
         }
       }
     }

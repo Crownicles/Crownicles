@@ -174,7 +174,7 @@
               "min": 70
             }
           },
-          "health": 15,
+          "health": 30,
           "karma": 2,
           "effect": "occupied",
           "lostTime": 30

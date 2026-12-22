@@ -181,7 +181,7 @@
           },
           "effect": "occupied",
           "lostTime": 60,
-          "health": 15,
+          "health": 30,
           "karma": 2
         },
         "9": {
@@ -331,6 +331,19 @@
           "effect": "occupied",
           "lostTime": 20,
           "karma": 1
+        },
+        "12": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "health": -28,
+          "effect": "confounded",
+          "karma": 2
         }
       }
     },
@@ -448,7 +461,7 @@
           },
           "effect": "occupied",
           "lostTime": 90,
-          "health": 15,
+          "health": 30,
           "karma": 3,
           "forceStayInCity": true
         },

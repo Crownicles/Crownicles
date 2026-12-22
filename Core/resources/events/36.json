@@ -105,7 +105,7 @@
         "1": {
           "forceStayInCity": true,
           "effect": "occupied",
-          "health": 10,
+          "health": 20,
           "lostTime": 30,
           "karma": 1
         },

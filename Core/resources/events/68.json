@@ -232,12 +232,12 @@
           "lostTime": 10
         },
         "2": {
-          "effect": "sick"
+          "effect": "confounded"
         },
         "3": {
           "effect": "occupied",
           "lostTime": 30,
-          "bonusExperience": 80
+          "bonusExperience": 250
         },
         "4": {
           "requirements": {
@@ -285,7 +285,7 @@
           },
           "effect": "occupied",
           "lostTime": 30,
-          "bonusExperience": 150
+          "bonusExperience": 350
         },
         "9": {
           "requirements": {
@@ -359,7 +359,7 @@
             ]
           },
           "effect": "occupied",
-          "lostTime": 150
+          "lostTime": 45
         },
         "15": {
           "consumeMaterials": {
@@ -370,13 +370,14 @@
           },
           "effect": "occupied",
           "lostTime": 45,
-          "bonusExperience": 100,
+          "bonusExperience": 300,
           "forceStayInCity": true
         },
         "16": {
           "effect": "occupied",
           "lostTime": 240,
-          "forceStayInCity": true
+          "forceStayInCity": true,
+          "bonusExperience": 350
         }
       }
     },

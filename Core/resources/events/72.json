@@ -465,7 +465,7 @@
             "monster": "mercenary",
             "level": 128,
             "won": {
-              "money": 450,
+              "money": 700,
               "experience": 100,
               "randomItem": {}
             },
@@ -531,16 +531,28 @@
           "randomItem": {
             "category": 0
           }
+        },
+        "11": {
+          "requirements": {
+            "level": {
+              "min": 96
+            },
+            "defense": {
+              "max": 739
+            }
+          },
+          "health": -40,
+          "effect": "hurt"
         }
       }
     },
     "joinPoetry": {
       "outcomes": {
         "0": {
-          "money": 130
+          "money": 250
         },
         "1": {
-          "money": -200
+          "money": -100
         },
         "2": {
           "randomItem": {},
@@ -641,7 +653,7 @@
               "max": 5000
             }
           },
-          "health": 12,
+          "health": 25,
           "karma": 1
         },
         "5": {
@@ -705,7 +717,7 @@
             }
           },
           "money": 120,
-          "health": 15,
+          "health": 35,
           "karma": 1,
           "effect": "occupied",
           "lostTime": 60

@@ -4,7 +4,12 @@
       "outcomes": {
         "0": {
           "health": -8,
-          "effect": "confounded"
+          "effect": "confounded",
+          "requirements": {
+            "defense": {
+              "max": 180
+            }
+          }
         },
         "1": {
           "requirements": {
@@ -262,7 +267,7 @@
               "min": 96
             }
           },
-          "health": 8,
+          "health": 25,
           "randomItem": {},
           "money": -113,
           "tags": [
@@ -289,7 +294,21 @@
           "health": -15,
           "karma": 3
         },
-        "7": {}
+        "7": {},
+        "8": {
+          "requirements": {
+            "level": {
+              "min": 120
+            },
+            "speed": {
+              "max": 559
+            }
+          },
+          "health": -45,
+          "effect": "hurt",
+          "karma": 2,
+          "money": 500
+        }
       }
     },
     "end": {
