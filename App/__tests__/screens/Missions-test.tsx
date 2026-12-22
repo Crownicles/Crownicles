@@ -38,7 +38,7 @@ jest.mock("@/src/translations/i18n", () => ({ i18n: {
 		if (resolved === "app:profile.formats.progress") {
 			return `${options?.value} / ${options?.max}`;
 		}
-		if (resolved === "app:missions.resetsAt") {
+		if (resolved === "app:missions.resetsIn") {
 			return `reset ${options?.date}`;
 		}
 		if (resolved.startsWith("models:missions.")) {

@@ -7,12 +7,11 @@ import {
 import {
 	EntryRow, ExpandableList
 } from "@/src/design/Sections";
+import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { ADVENTURE_MISSIONS } from "@/src/navigation/AdventureTools";
 import { useMissionsToClaim } from "@/src/store/useClaimables";
 import { i18n } from "@/src/translations/i18n";
-
-const BOARD_EMBLEM_SIZE = 26;
 
 /** The city's notice board: the way to the missions, which otherwise live on the journey screen a city replaces. */
 export function CityMissionBoard(): ReactNode {
@@ -22,7 +21,7 @@ export function CityMissionBoard(): ReactNode {
 		<SectionHeader first>{i18n.t("app:city.titles.missions")}</SectionHeader>
 		<ExpandableList>
 			<EntryRow
-				emblem={<TwemojiIcon emoji={AppIcons.getIcon("missions.campaign")} size={BOARD_EMBLEM_SIZE} />}
+				emblem={<TwemojiIcon emoji={AppIcons.getIcon("missions.campaign")} size={Theme.dimensions.rowEmblem} />}
 				title={i18n.t("app:city.missionBoard.title")}
 				subtitle={toClaim > 0 ? i18n.t("app:missions.rewards.waiting", { count: toClaim }) : i18n.t("app:city.missionBoard.description")}
 				end={<CountBadge count={toClaim} />}

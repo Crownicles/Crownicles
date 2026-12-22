@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { Text } from "react-native";
 import type {
 	CityInfoItem, CityListItem, CityMenuData, CityNavigationItem, CityReactionItem
 } from "@/src/collectors/CityCollector";
@@ -13,6 +12,7 @@ import { isChoosable } from "@/src/collectors/CollectorLabels";
 import { cityReactionLock } from "@/src/collectors/CityReactionLocks";
 import { plainStory } from "@/src/display/Markdown";
 import { SectionHeader } from "@/src/design/Primitives";
+import { TwemojiText } from "@/src/design/TwemojiText";
 import {
 	Check, LucideIcon
 } from "@/src/design/FightIcons";
@@ -94,7 +94,7 @@ function entryCaption(subtitle: string | undefined, lock: Lock | undefined, expa
 
 function EntryEnd({ value }: { value: string | undefined }): ReactNode {
 	const sectionStyles = useSectionStyles();
-	return value ? <Text style={sectionStyles.caption}>{plainStory(value)}</Text> : null;
+	return value ? <TwemojiText textStyle={sectionStyles.caption}>{plainStory(value)}</TwemojiText> : null;
 }
 
 /** A row that leads to a submenu, or only states a fact: neither unfolds. */

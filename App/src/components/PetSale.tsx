@@ -25,6 +25,7 @@ import {
 import {
 	checkWholeNumber, RANK_RANGE
 } from "@/src/rules/InputChecks";
+import { formatNumber } from "@/src/display/Amounts";
 import { gameRules } from "@/src/rules/GameRules";
 
 const SALE_MENU: CommandMenu = {
@@ -42,13 +43,16 @@ export function PetSale({ pet }: { pet: OwnedPet }): ReactNode {
 		clearMessage();
 	};
 	const buyerRank = checkWholeNumber(rank, RANK_RANGE);
-	const salePrice = checkWholeNumber(price, gameRules().pet.sellPrice);
+	const { sellPrice } = gameRules().pet;
+	const salePrice = checkWholeNumber(price, sellPrice);
 	const valid = buyerRank.lock === null && salePrice.lock === null;
 	return <>
 		<ExpandableList><EntryRow title={`${petIcon(pet)} ${petName(pet)}`} /></ExpandableList>
 		<FormBlock>
-			<TextField label={i18n.t("app:pet.sale.rank")} value={rank} onChangeText={edit(setRank)} keyboardType="number-pad" editable={!pending} lock={buyerRank.lock} />
-			<TextField label={i18n.t("app:pet.sale.price")} value={price} onChangeText={edit(setPrice)} keyboardType="number-pad" editable={!pending} lock={salePrice.lock} />
+			<TextField label={i18n.t("app:pet.sale.rank")} value={rank} onChangeText={edit(setRank)} keyboardType="number-pad" editable={!pending} hint={i18n.t("app:inputHints.rank")} lock={buyerRank.lock} />
+			<TextField label={i18n.t("app:pet.sale.price")} value={price} onChangeText={edit(setPrice)} keyboardType="number-pad" editable={!pending} hint={i18n.t("app:inputHints.range", {
+				min: formatNumber(sellPrice.min), max: formatNumber(sellPrice.max)
+			})} lock={salePrice.lock} />
 			{message ? <Refusal>{message}</Refusal> : null}
 			<ButtonRow><Button variant="primary" disabled={pending || !valid} onPress={(): Promise<void> => open(SALE_MENU, makeFromClientPacket(PetSellReq, {
 				rank: buyerRank.value, price: salePrice.value

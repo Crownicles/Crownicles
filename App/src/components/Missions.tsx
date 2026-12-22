@@ -36,6 +36,7 @@ import { joinFacts } from "@/src/display/Facts";
 import {
 	missionDate, missionDescription
 } from "@/src/display/Missions";
+import { formatTimeUntil } from "@/src/display/ItemEffects";
 import { UnclaimedMissions } from "@/src/components/MissionRewards";
 import { Quests } from "@/src/components/Quests";
 import { KingChallenge } from "@/src/components/KingChallenge";
@@ -95,14 +96,14 @@ function campaignEntry(data: MissionsRes): MissionEntryData[] {
 	];
 }
 
-function dailyEntry(data: MissionsRes): MissionEntryData[] {
+function dailyEntry(data: MissionsRes, now: number): MissionEntryData[] {
 	const mission = missionOfType(data, MISSION_TYPES.DAILY);
 	if (data.dailyMission.completed || !mission) {
 		return [];
 	}
 	return [
 		{
-			key: "daily", mission, kind: i18n.t("app:missions.kinds.daily"), deadline: i18n.t("app:missions.resetsAt", { date: missionDate(data.dailyMission.resetsAt) })
+			key: "daily", mission, kind: i18n.t("app:missions.kinds.daily"), deadline: i18n.t("app:missions.resetsIn", { time: formatTimeUntil(data.dailyMission.resetsAt, now) })
 		}
 	];
 }
@@ -124,7 +125,7 @@ function MissionsToDo({
 }): ReactNode {
 	const entries = [
 		...campaignEntry(data),
-		...dailyEntry(data),
+		...dailyEntry(data, now),
 		...sideEntries(data)
 	];
 	return <>
@@ -167,7 +168,7 @@ function MissionsDone({
 			{dailyDone
 				? <DoneRow
 					title={missionDescription(daily, now)}
-					subtitle={i18n.t("app:missions.dailyDone", { date: missionDate(data.dailyMission.resetsAt) })}
+					subtitle={i18n.t("app:missions.dailyDone", { time: formatTimeUntil(data.dailyMission.resetsAt, now) })}
 					testID="mission-daily-done"
 				/>
 				: null}

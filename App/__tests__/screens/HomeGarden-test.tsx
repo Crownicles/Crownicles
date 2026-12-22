@@ -125,7 +125,8 @@ describe("garden screen", () => {
 		};
 		remote.compostOffers = [];
 		await render(<HomeGarden />, { wrapper: provider(remote) });
-		expect(screen.getByText("app:garden.errors.notAtHome")).toBeTruthy();
+		expect(screen.getByText("app:garden.remote")).toBeTruthy();
+		expect(screen.getByText("app:city.garden.empty")).toBeTruthy();
 		expect(screen.queryByText("app:garden.errors.noSeed")).toBeNull();
 	});
 	it("submits only the selected compost offer and groups repeated material gains", async () => {

@@ -259,14 +259,17 @@ function TabContent({
 		slots
 	]);
 	const measure = (event: LayoutChangeEvent): void => setLabelWidth(event.nativeEvent.layout.width);
+
+	// The native driver may keep the place computed before the name was measured: a new key attaches the new one.
 	return <>
-		<Animated.View style={[styles.icon, { transform: [{ translateX: motion.iconX }] }]}>
+		<Animated.View key={`icon-${labelWidth}`} style={[styles.icon, { transform: [{ translateX: motion.iconX }] }]}>
 			<Animated.View style={[styles.iconLayer, { opacity: motion.hidden }]}><TabGlyph tab={tab} color={colors.muted} ring={ring} /></Animated.View>
 			<Animated.View style={[styles.iconLayer, { opacity: motion.shown }]}><TabGlyph tab={tab} color={colors.selectionInk} ring={ring} /></Animated.View>
 			{tab.badge ? <View style={styles.badge}><CountBadge count={tab.badge} testID={`tab-badge-${tab.name}`} /></View> : null}
 			{tab.isNew && !focused && !tab.badge ? <View style={styles.newMark} testID="tab-new-mark" /> : null}
 		</Animated.View>
 		<Animated.Text
+			key={`label-${labelWidth}`}
 			numberOfLines={1}
 			onLayout={measure}
 			style={[

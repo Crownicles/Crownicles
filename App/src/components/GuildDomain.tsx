@@ -183,7 +183,6 @@ function GuildFoodLine({
 			? <LockHint lock={lock} />
 			: <ButtonRow>{foodAmounts(maxBuyable).map(amount => <Button
 				key={amount}
-				variant="primary"
 				disabled={actions.pending}
 				onPress={(): void => buy(amount)}
 			>{i18n.t("app:guildDomain.buyFood", {

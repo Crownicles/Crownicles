@@ -402,9 +402,7 @@ export function Button({
 		<View style={styles.buttonLabel}>
 			{emoji ? <TwemojiIcon emoji={emoji} size={Theme.fontSize.rowTitle} /> : null}
 			{Icon && !emoji ? <Icon size={16} color={variant === "primary" ? colors.paper : colors.ink} /> : null}
-			<Text style={[styles.buttonText, variantStyle(styles, buttonVariantStyles[variant].text)]}>
-				{children}
-			</Text>
+			<TwemojiText textStyle={[styles.buttonText, variantStyle(styles, buttonVariantStyles[variant].text)]}>{children}</TwemojiText>
 		</View>
 	);
 

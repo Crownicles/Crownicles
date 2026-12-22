@@ -2,7 +2,7 @@ import {
 	createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState
 } from "react";
 import {
-	Animated, BackHandler, PanResponder, useWindowDimensions, type ViewStyle
+	Animated, BackHandler, PanResponder, StyleSheet, useWindowDimensions, type ViewStyle
 } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { Palette } from "@/src/design/Theme";
@@ -29,17 +29,12 @@ export function edgeSwipeCloses(gesture: Pick<Gesture, "dx" | "vx">, width: numb
 	return gesture.dx > width * RELEASE_RATIO || gesture.vx > RELEASE_VELOCITY;
 }
 
+/** A hairline parts the page from the one it uncovers: a shadow would also bleed over the header above. */
 function sheetStyleOf(colors: Palette): ViewStyle {
 	return {
 		backgroundColor: colors.wash,
-		shadowColor: colors.shadow,
-		shadowOpacity: 0.16,
-		shadowRadius: 12,
-		shadowOffset: {
-			width: -4,
-			height: 0
-		},
-		elevation: 12
+		borderLeftWidth: StyleSheet.hairlineWidth,
+		borderLeftColor: colors.line
 	};
 }
 

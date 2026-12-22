@@ -13,6 +13,8 @@ import { createStyles } from "@/src/design/ThemeContext";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { i18n } from "@/src/translations/i18n";
 
+const GRABBER_HEIGHT = 4;
+
 const useStyles = createStyles(colors => ({
 	backdrop: {
 		flex: 1, justifyContent: "flex-end"
@@ -24,7 +26,7 @@ const useStyles = createStyles(colors => ({
 		backgroundColor: colors.paper, borderTopLeftRadius: Theme.radius * 2, borderTopRightRadius: Theme.radius * 2, paddingHorizontal: Theme.spacing.xl, paddingTop: Theme.spacing.md, gap: Theme.spacing.lg, maxHeight: "85%"
 	},
 	grabber: {
-		alignSelf: "center", width: 40, height: 4, borderRadius: 2, backgroundColor: colors.line
+		alignSelf: "center", width: 40, height: GRABBER_HEIGHT, borderRadius: GRABBER_HEIGHT / 2, backgroundColor: colors.line
 	},
 	body: {
 		gap: Theme.spacing.md, paddingHorizontal: Theme.spacing.xl
@@ -32,6 +34,9 @@ const useStyles = createStyles(colors => ({
 	handle: {
 		gap: Theme.spacing.lg, minHeight: Theme.dimensions.compactRowMinHeight
 	},
+
+	// Without a heading the grip keeps its height, but the content rises over it to follow the grabber closely.
+	handleBare: { marginBottom: GRABBER_HEIGHT - Theme.dimensions.compactRowMinHeight },
 
 	// Spans the card's margins so the scroll indicator runs in them, not over right-aligned values.
 	scroll: {
@@ -237,7 +242,7 @@ function SheetHandle({
 	drag: PanResponderInstance; heading: ReactNode;
 }): ReactNode {
 	const styles = useStyles();
-	return <View {...drag.panHandlers} style={styles.handle} testID="bottom-sheet-handle">
+	return <View {...drag.panHandlers} style={[styles.handle, !heading && styles.handleBare]} testID="bottom-sheet-handle">
 		<View style={styles.grabber} />
 		{heading}
 	</View>;

@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { Text } from "react-native";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import {
 	GuildShelterReq, PetTransferReq, PetFreeReq
@@ -22,10 +21,10 @@ import {
 } from "@/src/store/useInventoryMenus";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import {
-	EmptyState, SectionHeader
+	EmptyState, Note, SectionHeader
 } from "@/src/design/Primitives";
 import {
-	ActionBanner, ExpandableEntry, ExpandableList, Lock, Refusal, useSectionStyles, Standing
+	ActionBanner, ExpandableEntry, ExpandableList, Lock, Refusal, Standing
 } from "@/src/design/Sections";
 import { ArrowRight } from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
@@ -192,7 +191,6 @@ function BoardersSection({
 
 /** The shelter and the transfers it allows on one screen: a pet is moved from where it is shown. */
 function ShelterContent(props: ShelterProps): ReactNode {
-	const sectionStyles = useSectionStyles();
 	const {
 		ownPet, boarders, guildName, maxCount
 	} = props;
@@ -238,7 +236,7 @@ function ShelterContent(props: ShelterProps): ReactNode {
 		<OwnPetSection {...ownPet ? { ownPet } : {}} {...full ? { full } : {}} actions={actions} />
 		<SectionHeader action={{ hint: occupancy }}>{i18n.t("app:pet.management.boardersTitle")}</SectionHeader>
 		<BoardersSection boarders={boarders} hasOwnPet={ownPet !== undefined} actions={actions} />
-		<Text style={sectionStyles.caption}>{i18n.t("app:pet.management.transferHint")}</Text>
+		<Note>{i18n.t("app:pet.management.transferHint")}</Note>
 	</>;
 }
 

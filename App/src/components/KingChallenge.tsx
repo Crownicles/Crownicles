@@ -12,7 +12,9 @@ import {
 import {
 	EntryRow, ExpandableList, Fact, Figures, Gauge, LockHint, useSectionStyles
 } from "@/src/design/Sections";
-import { Coins } from "@/src/design/FightIcons";
+import {
+	CircleDashed, Coins
+} from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useColors } from "@/src/design/ThemeContext";
 import { UnitIcon } from "@/src/components/UnitIcon";
@@ -80,6 +82,7 @@ function TierLadder({
 }: {
 	progress: KingChallengeProgress; rules: KingChallengeRules;
 }): ReactNode {
+	const colors = useColors();
 	const tierCount = progress.thresholds.length;
 	return <>
 		<SectionHeader>{i18n.t("app:kingChallenge.tiers")}</SectionHeader>
@@ -89,7 +92,9 @@ function TierLadder({
 				const reward = rules.tierRewards[index];
 				return <EntryRow
 					key={kingChallengeTierLabel(index, tierCount)}
-					emblem={<TwemojiIcon emoji={AppIcons.getIcon(reached ? "kingChallenge.tierReached" : "kingChallenge.tierPending")} size={TIER_EMBLEM_SIZE} />}
+					emblem={reached
+						? <TwemojiIcon emoji={AppIcons.getIcon("kingChallenge.tierReached")} size={TIER_EMBLEM_SIZE} />
+						: <CircleDashed size={TIER_EMBLEM_SIZE} color={colors.faint} />}
 					title={kingChallengeTierLabel(index, tierCount)}
 					{...reward ? { subtitle: tierRewardFacts(reward) } : {}}
 					end={<TierThreshold threshold={threshold} />}

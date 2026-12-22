@@ -12,7 +12,7 @@ import { GAME_ENTITIES } from "@/src/store/GameEntities";
 import { useGameQuery } from "@/src/store/useGameQuery";
 import { GameQueryContent } from "@/src/components/GameQueryContent";
 import {
-	Button, ButtonRow, Note, SectionHeader
+	Button, ButtonRow, EmptyState, Note, SectionHeader
 } from "@/src/design/Primitives";
 import {
 	ExpandableEntry, ExpandableList
@@ -141,9 +141,12 @@ export function AdventureJournalContent({ first }: { first: AdventureHistoryRes 
 		return <Note>{i18n.t("app:adventure.journal.unavailable")}</Note>;
 	}
 	const memories = [first, ...older.pages].flatMap(page => page.entries);
+	if (memories.length === 0 && !older.load) {
+		return <EmptyState>{i18n.t("app:adventure.journal.empty")}</EmptyState>;
+	}
 	return <>
 		<Note>{i18n.t("app:adventure.journal.window", { date: missionDate(first.windowStartsAt) })}</Note>
-		{memories.length === 0 ? <Note>{i18n.t("app:adventure.journal.empty")}</Note> : null}
+		{memories.length === 0 ? <EmptyState>{i18n.t("app:adventure.journal.empty")}</EmptyState> : null}
 		{groupByDay(memories).map((day, dayIndex) => <View key={day.label}>
 			<SectionHeader first={dayIndex === 0}>{day.label}</SectionHeader>
 			<ExpandableList>{day.memories.map(memory => <MemoryEntry key={memoryKey(memory)} memory={memory} />)}</ExpandableList>

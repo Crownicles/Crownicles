@@ -40,7 +40,7 @@ const CITY_ICON_PATHS: Partial<Record<ReactionCollectorReaction["type"], string>
 
 export function iconForPath(iconPath: string): ReactNode | undefined {
 	const emoji = AppIcons.getIconOrNull(iconPath);
-	return emoji ? <TwemojiIcon emoji={emoji} size={Theme.fontSize.rowTitle} /> : undefined;
+	return emoji ? <TwemojiIcon emoji={emoji} size={Theme.dimensions.rowEmblem} /> : undefined;
 }
 
 /** The icon of what the reaction offers, when the game names one for it. */

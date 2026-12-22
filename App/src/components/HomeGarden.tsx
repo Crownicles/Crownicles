@@ -95,8 +95,7 @@ function GardenPlotRow({
 	if (!garden.eligibility.canPlantSeed) {
 		return <EntryRow
 			title={i18n.t("app:city.garden.plot", { slot: plot.slot + 1 })}
-			subtitle={i18n.t(garden.accessMode === GARDEN_ACCESS.FULL ? "app:garden.errors.noSeed" : "app:garden.errors.notAtHome")}
-			end={i18n.t("app:city.garden.empty")}
+			subtitle={i18n.t(garden.accessMode === GARDEN_ACCESS.FULL ? "app:garden.errors.noSeed" : "app:city.garden.empty")}
 		/>;
 	}
 	return <GardenChoice
@@ -105,7 +104,6 @@ function GardenPlotRow({
 		caption={i18n.t("app:garden.confirmPlant", {
 			plant: plantName(garden.seedPlantId), slot: plot.slot + 1
 		})}
-		end={i18n.t("app:city.garden.empty")}
 		operation={{
 			type: GARDEN_OPERATIONS.PLANT, gardenSlot: plot.slot
 		}}
@@ -196,7 +194,7 @@ function GardenFigures({ garden }: { garden: GardenSnapshot }): ReactNode {
 			caption: i18n.t("app:garden.ready"), value: `${ready} / ${garden.totalPlots}`
 		},
 		{
-			caption: i18n.t("app:inventory.seed"), value: garden.hasSeed ? plantName(garden.seedPlantId) : i18n.t("app:profile.values.none")
+			caption: i18n.t("app:inventory.seed"), value: garden.hasSeed ? plantName(garden.seedPlantId) : i18n.t("app:garden.noSeed")
 		}
 	]} />;
 }

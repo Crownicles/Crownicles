@@ -18,6 +18,9 @@ type TextFieldProps = Pick<TextInputProps,
 	/** Why what is typed cannot be sent yet, shown under the field while it lasts. */
 	lock?: Lock | null;
 
+	/** What to type, shown while the field is empty in place of the rule it does not meet yet. */
+	hint?: string;
+
 	/** Why the server turned down what was sent, shown under the field until the player edits it. */
 	refusal?: string | null;
 };
@@ -47,16 +50,18 @@ const useStyles = createStyles(colors => ({
 }));
 
 export function TextField({
-	label, lock, refusal, ...props
+	label, hint, lock, refusal, ...props
 }: TextFieldProps): ReactNode {
 	const styles = useStyles();
 	const {
 		inputRef, rootRef, onFocus
 	} = useRevealOnFocus();
-	const shown = lock ?? (refusal ? { reason: refusal } : null);
+	const typed = Boolean(props.value);
+	const issue = lock ?? (refusal ? { reason: refusal } : null);
 
 	// An empty field is not wrong yet: its rule stays a quiet hint until something is typed.
-	const refused = shown !== null && Boolean(props.value);
+	const shown = hint && !typed ? { reason: hint } : issue;
+	const refused = shown !== null && typed;
 	return <View ref={rootRef} style={styles.root}>
 		<Text style={styles.label}>{label}</Text>
 		<TextInput {...props} ref={inputRef} onFocus={onFocus} accessibilityLabel={label} style={[

@@ -11,7 +11,7 @@ import {
 	CommandMenu, useCommandMenus
 } from "@/src/store/useInventoryMenus";
 import {
-	Button, ButtonRow
+	Button, ButtonRow, Note
 } from "@/src/design/Primitives";
 import { TextField } from "@/src/design/Inputs";
 import { FormBlock } from "@/src/design/KeyboardAvoidance";
@@ -53,10 +53,11 @@ export function PrisonerRelease(): ReactNode {
 	} = useCommandMenus();
 	const prisonerRank = checkWholeNumber(rank, RANK_RANGE);
 	return <FormBlock>
+		<Note>{i18n.t("app:utilities.unlockHint")}</Note>
 		<TextField label={i18n.t("app:utilities.prisonerRank")} value={rank} onChangeText={(value): void => {
 			setRank(value);
 			clearMessage();
-		}} keyboardType="number-pad" lock={prisonerRank.lock} refusal={message} />
+		}} keyboardType="number-pad" hint={i18n.t("app:inputHints.rank")} lock={prisonerRank.lock} refusal={message} />
 		<ButtonRow><Button disabled={pending || prisonerRank.lock !== null} onPress={(): Promise<void> => open(UTILITY_MENUS.unlock, makeFromClientPacket(UnlockReq, { rank: prisonerRank.value }))}>{i18n.t("app:utilities.unlock")}</Button></ButtonRow>
 	</FormBlock>;
 }
