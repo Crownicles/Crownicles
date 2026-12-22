@@ -16,6 +16,10 @@ type CityVisitor = {
 	player: Player; city: City;
 };
 
+function isWelcome(player: Player): boolean {
+	return !player.banned && !player.isDead();
+}
+
 /**
  * The player and the city whose doors are open to them right now, null when they are elsewhere, dead, banned or held
  * back by an alteration
@@ -23,11 +27,8 @@ type CityVisitor = {
  */
 async function findCityVisitor(keycloakId: string): Promise<CityVisitor | null> {
 	const player = await Players.getByKeycloakId(keycloakId);
-	if (!player || player.banned || player.isDead()) {
-		return null;
-	}
-	const city = getReportCity(player, new Date());
-	return city
+	const city = player && isWelcome(player) ? getReportCity(player, new Date()) : null;
+	return player && city
 		? {
 			player, city
 		}

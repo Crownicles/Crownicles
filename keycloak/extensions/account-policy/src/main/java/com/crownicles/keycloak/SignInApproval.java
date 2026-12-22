@@ -53,7 +53,7 @@ public final class SignInApproval implements RealmResourceProvider {
     @Path("{sessionId}/{tabId}")
     public Response approve(@PathParam("sessionId") String sessionId, @PathParam("tabId") String tabId, @FormParam("code") String code) {
         AuthenticationSessionModel waiting = waitingSession(sessionId, tabId);
-        if (waiting == null || waiting.getAuthenticatedUser() == null || !matches(waiting.getAuthNote(CODE_NOTE), code)) {
+        if (!isApprovedBy(waiting, code)) {
             return page(FAILED_PAGE);
         }
         session.getContext().setClient(waiting.getClient());
@@ -64,6 +64,11 @@ public final class SignInApproval implements RealmResourceProvider {
         return session.getProvider(LoginFormsProvider.class)
             .setAttribute("magicLinkContinuation", new MagicLinkContinuationBean(false, waiting.getRedirectUri()))
             .createForm("email-confirmation.ftl");
+    }
+
+    private static boolean isApprovedBy(AuthenticationSessionModel waiting, String code) {
+        boolean asked = waiting != null && waiting.getAuthenticatedUser() != null;
+        return asked && matches(waiting.getAuthNote(CODE_NOTE), code);
     }
 
     private Response page(String template) { return session.getProvider(LoginFormsProvider.class).createForm(template); }

@@ -281,8 +281,9 @@ export class SessionCoordinator {
 	 * renewed and entered again. Refused again right after, the session is over.
 	 */
 	private renewRefusedAccess(): boolean {
-		const { token } = this;
-		if (this.phase !== SESSION_PHASES.ACTIVE || !token || Date.now() - this.lastAccessRenewal < ACCESS_RENEWAL_COOLDOWN_MS) {
+		const token = this.phase === SESSION_PHASES.ACTIVE ? this.token : null;
+		const justRenewed = Date.now() - this.lastAccessRenewal < ACCESS_RENEWAL_COOLDOWN_MS;
+		if (!token || justRenewed) {
 			return false;
 		}
 		this.lastAccessRenewal = Date.now();

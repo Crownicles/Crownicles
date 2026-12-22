@@ -210,22 +210,30 @@ function anyAdvice(): string {
 	return advices[Math.floor(Math.random() * advices.length)] ?? "";
 }
 
-function otherPlayerDetails(details: Data): Record<string, unknown> {
-	const petId = num(details, "petId");
+function petDisplays(details: Data): Record<string, string> {
+	const typeId = num(details, "petId");
+	if (!typeId || !details.petSex) {
+		return {
+			petEmote: "", petName: ""
+		};
+	}
 	const nickname = str(details, "petName");
-	const pet = petId && details.petSex
-		? {
-			typeId: petId, sex: sex(details.petSex), ...nickname ? { nickname } : {}
-		}
-		: null;
+	const pet = {
+		typeId, sex: sex(details.petSex), ...nickname ? { nickname } : {}
+	};
+	return {
+		petEmote: petIcon(pet), petName: petName(pet)
+	};
+}
+
+function otherPlayerDetails(details: Data): Record<string, unknown> {
 	const leagueId = num(details, "leagueId");
 	const bossId = str(details, "bossId");
 	return {
 		level: num(details, "level"),
 		...classDisplays(details),
 		advice: anyAdvice(),
-		petEmote: pet ? petIcon(pet) : "",
-		petName: pet ? petName(pet) : "",
+		...petDisplays(details),
 		guildName: str(details, "guildName"),
 		...equipmentDisplays(details),
 		leagueEmoji: leagueId === undefined ? "" : icon(`leagues.${leagueId}`),

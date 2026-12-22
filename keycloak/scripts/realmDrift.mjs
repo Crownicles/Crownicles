@@ -146,7 +146,7 @@ function drift(live) {
 		const actual = flowShape(live, alias);
 		if (!isDeepStrictEqual(actual, flowShape(TEMPLATE, alias))) differences.push({setting: `authenticationFlows.${alias}`, expected: "as in realm.json", actual: actual ? "different" : "missing"});
 	}
-	return [...differences, ...providerDrift(live), ...mapperDrift(live).map(({mapper, id, ...difference}) => difference), ...profileDrift(live)];
+	return [...differences, ...providerDrift(live), ...mapperDrift(live).map(({setting, expected, actual}) => ({setting, expected, actual})), ...profileDrift(live)];
 }
 
 /** Adds a template flow's steps, in order, to its staged copy; nested flows are staged the same way. */

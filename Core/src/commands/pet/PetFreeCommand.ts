@@ -330,6 +330,11 @@ type ShelterFreeOutcome = ({ revalidated: true } & FreedPetSnapshot) | {
 	missingMoney?: number;
 };
 
+/** A member acts on the shelter of their guild once their probation is over */
+function hasShelterAccess(player: Player, guild: Guild): boolean {
+	return player.guildId === guild.id && guildProbationEnd(player, guild) === null;
+}
+
 /**
  * Inside-lock body for the "free a pet from the guild shelter" flow.
  * Re-checks every invariant against the locked rows (guildPet still
@@ -347,7 +352,7 @@ async function applyLockedShelterFree(
 	const {
 		player, pet, guildPet, guild
 	} = locked;
-	if (guildPet.petEntityId !== expectedPetEntityId || player.guildId !== guild.id || guildProbationEnd(player, guild) !== null) {
+	if (guildPet.petEntityId !== expectedPetEntityId || !hasShelterAccess(player, guild)) {
 		return { revalidated: false };
 	}
 
@@ -781,7 +786,7 @@ async function isPetBlockedOnExpeditionWithNoAlternatives(
  */
 async function getFreeableShelterPets(player: Player): ReturnType<typeof buildShelterPetsEntities> {
 	const guild = player.guildId ? await Guilds.getById(player.guildId) : null;
-	return guild && guildProbationEnd(player, guild) === null
+	return guild && hasShelterAccess(player, guild)
 		? await buildShelterPetsEntities(await GuildPets.getOfGuild(guild.id))
 		: [];
 }
