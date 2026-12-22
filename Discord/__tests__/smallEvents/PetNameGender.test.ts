@@ -88,8 +88,8 @@ describe("Texts that agree with the name of a pet and not with its sex (#5193)",
 		["a male turtle", PETS.TURTLE, "m", /avec une \*\*\S+ Tortue\*\*/u],
 		["a female shark", PETS.SHARK, "f", /avec un \*\*\S+ Requin\*\*/u]
 	])("meets %s with its own pet", async (_name, randomPetTypeId, randomPetSex, expected) => {
-		// The fourth text of this list is the one that names the other animal
-		vi.spyOn(Math, "random").mockReturnValue(0.7);
+		// The last text of this list is the one that names the other animal
+		vi.spyOn(Math, "random").mockReturnValue(0.999);
 		await new PetSmallEventHandler().smallEventPet(context, {
 			interactionName: "loseLife",
 			petTypeId: PETS.DOG,
