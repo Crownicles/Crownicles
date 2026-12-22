@@ -5,6 +5,7 @@ import {
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { BlockingUtils } from "../utils/BlockingUtils";
 import { BlessingManager } from "../blessings/BlessingManager";
+import { GlobalBlessing } from "../database/game/models/GlobalBlessing";
 import {
 	BlessingConstants,
 	SmartContributionMoneyFactor,
@@ -209,8 +210,9 @@ function sendNoContribution(
 
 function getEndCallback(player: Player, context: PacketContext): EndCallback {
 	return async (collector, response) => {
+		// The pool is locked with the player: locked later, two offerings made at once could fail
 		await withLockedPlayerAndMissionsSafe(player, "altar endCallback", lockedPlayer =>
-			runAltarEndCallbackUnderLock(lockedPlayer, context, collector, response));
+			runAltarEndCallbackUnderLock(lockedPlayer, context, collector, response), [GlobalBlessing.lockKey()]);
 	};
 }
 

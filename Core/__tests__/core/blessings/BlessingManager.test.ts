@@ -5,7 +5,12 @@ import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import {
 	BlessingConstants, BlessingType
 } from "../../../../Lib/src/constants/BlessingConstants";
-import { GlobalBlessings } from "../../../src/core/database/game/models/GlobalBlessing";
+import {
+	GlobalBlessing, GlobalBlessings
+} from "../../../src/core/database/game/models/GlobalBlessing";
+import {
+	CLS_TRANSACTION_KEY, runInChildContext
+} from "../../../../Lib/src/locks/CLSNamespace";
 import { PacketUtils } from "../../../src/core/utils/PacketUtils";
 import { crowniclesInstance } from "../../../src/app";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
@@ -19,7 +24,7 @@ import { SkyConstants } from "../../../../Lib/src/constants/SkyConstants";
 // Mock dependencies
 vi.mock("../../../src/core/database/game/models/GlobalBlessing", () => ({
 	GlobalBlessings: { get: vi.fn() },
-	GlobalBlessing: class {}
+	GlobalBlessing: { withLocked: vi.fn() }
 }));
 
 vi.mock("../../../src/core/utils/PacketUtils", () => ({
@@ -105,13 +110,28 @@ function createManager(mockBlessing: Record<string, unknown> | null = null): Ble
 	(BlessingManager as unknown as { instance: BlessingManager | null }).instance = null;
 	const manager = BlessingManager.getInstance();
 	// Inject the mock blessing directly into the private field
-	(manager as unknown as { cachedBlessing: unknown }).cachedBlessing = mockBlessing;
+	(manager as unknown as { committedBlessing: unknown }).committedBlessing = mockBlessing;
+	if (mockBlessing) {
+		vi.mocked(GlobalBlessings.get).mockResolvedValue(mockBlessing as never);
+	}
 	return manager;
+}
+
+/**
+ * Lock the mocked row in a transaction which commits when the change succeeds
+ */
+async function lockMockedRow<T>(change: (blessing: never) => Promise<T>): Promise<T> {
+	const commitHooks: (() => unknown)[] = [];
+	const transaction = { afterCommit: (hook: () => unknown): number => commitHooks.push(hook) };
+	const result = await runInChildContext({ [CLS_TRANSACTION_KEY]: transaction }, async () => change(await GlobalBlessings.get() as never));
+	commitHooks.forEach(hook => hook());
+	return result;
 }
 
 describe("BlessingManager", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		vi.mocked(GlobalBlessing.withLocked).mockImplementation(lockMockedRow);
 	});
 
 	describe("isActive", () => {
@@ -678,6 +698,85 @@ describe("BlessingManager", () => {
 
 			expect(await manager.contribute(200, "a")).toBe(true);
 			expect(manager.hasActiveBlessing()).toBe(true);
+		});
+	});
+
+	describe("changing the pool under its lock", () => {
+		it("only shows the change to its own transaction until it commits", async () => {
+			const committed = createMockBlessing({ poolThreshold: 5000 });
+			const manager = createManager(committed);
+			vi.mocked(GlobalBlessings.get).mockResolvedValue({ ...committed } as never);
+			let endChange = (): void => undefined;
+			const commit = new Promise<void>(resolve => {
+				endChange = resolve;
+			});
+
+			const change = manager.withLockedPool(async () => {
+				await manager.contribute(200, "a");
+				expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([200, 1]);
+				await commit;
+			});
+			await vi.waitFor(() => expect(crowniclesInstance.logsDatabase.logBlessingContribution).toHaveBeenCalled());
+			expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([0, 0]);
+
+			endChange();
+			await change;
+			expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([200, 1]);
+			expect(GlobalBlessing.withLocked).toHaveBeenCalledOnce();
+		});
+
+		it("forgets a change rolled back", async () => {
+			const committed = createMockBlessing({ poolThreshold: 5000 });
+			const manager = createManager(committed);
+			vi.mocked(GlobalBlessings.get).mockResolvedValue({
+				...committed, save: vi.fn().mockRejectedValue(new Error("database lost"))
+			} as never);
+
+			await expect(manager.contribute(200, "a")).rejects.toThrow("database lost");
+			expect([manager.getPoolAmount(), manager.getTotalContributors()]).toEqual([0, 0]);
+		});
+
+		it("does not close a blessing another change already closed", async () => {
+			const manager = createManager(createMockBlessing({
+				activeBlessingType: BlessingType.FIGHT_LOOT, blessingEndAt: new Date(Date.now() - HOUR_MS)
+			}));
+			const closed = createMockBlessing({ poolAmount: 700 });
+			vi.mocked(GlobalBlessings.get).mockResolvedValueOnce(createMockBlessing({
+				activeBlessingType: BlessingType.FIGHT_LOOT, blessingEndAt: new Date(Date.now() - HOUR_MS)
+			}) as never).mockResolvedValue(closed as never);
+			vi.useFakeTimers({ now: Date.now() });
+			try {
+				await manager.init();
+			}
+			finally {
+				vi.clearAllTimers();
+				vi.useRealTimers();
+			}
+
+			expect(closed.save).not.toHaveBeenCalled();
+			expect(manager.getPoolAmount()).toBe(700);
+			expect(crowniclesInstance.logsDatabase.logBlessingExpiration).not.toHaveBeenCalled();
+		});
+
+		it("does not empty an expired pool an offering just filled", async () => {
+			const expired = createMockBlessing({ poolStartedAt: new Date(Date.now() - 5 * DAY_MS) });
+			const manager = createManager(expired);
+			const filled = createMockBlessing({
+				activeBlessingType: BlessingType.FIGHT_LOOT, blessingEndAt: new Date(Date.now() + HOUR_MS), poolStartedAt: new Date(Date.now() + HOUR_MS)
+			});
+			vi.mocked(GlobalBlessings.get).mockResolvedValueOnce(expired as never).mockResolvedValue(filled as never);
+			vi.useFakeTimers({ now: Date.now() });
+			try {
+				await manager.init();
+			}
+			finally {
+				vi.clearAllTimers();
+				vi.useRealTimers();
+			}
+
+			expect(filled.save).not.toHaveBeenCalled();
+			expect(manager.isActive(BlessingType.FIGHT_LOOT)).toBe(true);
+			expect(crowniclesInstance.logsDatabase.logBlessingPoolExpiration).not.toHaveBeenCalled();
 		});
 	});
 

@@ -15,6 +15,7 @@ import {
 	mockSkyMemory, SkyMemory
 } from "./SkyMemory";
 import { dayKey } from "../../../src/core/sky/SkyNights";
+import { SkyEvents } from "../../../src/core/database/game/models/SkyEvent";
 import { CrowniclesLogger } from "../../../../Lib/src/logs/CrowniclesLogger";
 
 vi.mock("../../../src/core/sky/SkySources", () => ({
@@ -33,9 +34,22 @@ vi.mock("../../../../Lib/src/logs/CrowniclesLogger", () => ({
 	}
 }));
 
-// The models are not initialized here: a transaction only runs its body
+const database = vi.hoisted(() => ({ events: [] as unknown[] }));
+
+// The models are not initialized here: a failing transaction takes back the events it planned
 vi.mock("../../../../Lib/src/database/ModelUtils", () => ({
-	getModelSequelize: () => ({ transaction: (body: () => Promise<void>) => body() })
+	getModelSequelize: () => ({
+		transaction: async (body: () => Promise<void>): Promise<void> => {
+			const before = database.events.length;
+			try {
+				await body();
+			}
+			catch (error) {
+				database.events.splice(before);
+				throw error;
+			}
+		}
+	})
 }));
 
 // Noon, server time, in the middle of a quiet week
@@ -64,6 +78,7 @@ describe("sky calendar refresh", () => {
 
 	beforeEach(() => {
 		memory = mockSkyMemory();
+		database.events = memory.events;
 		watchStart = NOW.getTime() - DAY;
 		SkyRefresh.reset();
 		vi.spyOn(Settings.SKY_FIREBALL_WATCH_START, "getValue").mockImplementation(() => Promise.resolve(watchStart));
@@ -77,7 +92,7 @@ describe("sky calendar refresh", () => {
 			historyRecorded = value;
 			return Promise.resolve();
 		});
-		vi.spyOn(BlessingManager.getInstance(), "reload").mockResolvedValue(undefined);
+		vi.spyOn(BlessingManager.getInstance(), "withLockedPool").mockImplementation(change => change({} as never));
 		contribute = vi.spyOn(BlessingManager.getInstance(), "contributeFromSky").mockResolvedValue(false);
 		vi.spyOn(BlessingManager.getInstance(), "canSkyFeedPool").mockReturnValue(true);
 		vi.spyOn(CrowniclesCoreMetrics, "setSkyCalendarDaysAhead").mockImplementation(() => undefined);
@@ -123,6 +138,34 @@ describe("sky calendar refresh", () => {
 		await SkyRefresh.run(new Date(NOW.getTime() + 600_000));
 		expect(sources.fetchNeoWsApproaches).toHaveBeenCalledTimes(1);
 		expect(sources.fetchCadGrazers).toHaveBeenCalledTimes(1);
+	});
+
+	it("plans the whole week again when a night fails to be saved", async () => {
+		const plan = vi.mocked(SkyEvents.planIfAbsent);
+		const planInMemory = plan.getMockImplementation()!;
+		plan.mockImplementation(event => event.externalId.startsWith("2026-12-24@")
+			? Promise.reject(new Error("database"))
+			: planInMemory(event));
+		await SkyRefresh.run(NOW);
+		expect(ofType(SKY_EVENT_TYPES.DAY_OBJECT)).toEqual([]);
+		expect(ofType(SKY_EVENT_TYPES.RENDEZVOUS)).toEqual([]);
+
+		plan.mockImplementation(planInMemory);
+		await SkyRefresh.run(NOW);
+		expect(ofType(SKY_EVENT_TYPES.DAY_OBJECT)).toHaveLength(SkyConstants.CALENDAR_DAYS);
+		expect(ofType(SKY_EVENT_TYPES.RENDEZVOUS)).toContain("2026-12-24@2026 A2");
+	});
+
+	it("leaves the share of a grazer to the next day when an offering fills the pool first", async () => {
+		const grazer = memory.add(SKY_EVENT_TYPES.GRAZER, {
+			asteroid: {
+				name: "Testum", distanceLunar: 0.5, diameterMeters: 5, hazardous: false, closeApproach: NOW.getTime() - HOUR
+			}
+		}, { start: new Date(NOW.getTime() - 4 * HOUR) });
+		vi.spyOn(BlessingManager.getInstance(), "canSkyFeedPool").mockReturnValueOnce(true).mockReturnValue(false);
+		await SkyRefresh.run(NOW);
+		expect(contribute).not.toHaveBeenCalled();
+		expect(grazer.contributedAt).toBeNull();
 	});
 
 	it("keeps the announced events when every source fails", async () => {

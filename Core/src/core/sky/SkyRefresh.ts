@@ -34,7 +34,6 @@ import {
 	findEclipses, findFullMoons
 } from "./SkyAstronomy";
 import { getModelSequelize } from "../../../../Lib/src/database/ModelUtils";
-import { SkyAsteroid } from "../../../../Lib/src/types/SkyEvent";
 
 /** Sources asked a few times a day only, the others are followed at each run */
 const SLOW_REFRESH_INTERVAL = hoursToMilliseconds(SkyConstants.SLOW_REFRESH_HOURS);
@@ -123,6 +122,21 @@ async function planNight(day: Date, fetched: FetchedApproaches, now: Date): Prom
 	}
 }
 
+async function planAsteroids(fetched: FetchedApproaches, now: Date): Promise<void> {
+	const days = calendarDays(now);
+	for (const day of days) {
+		await planDayObject(day, fetched);
+	}
+
+	/*
+	 * The night of the last day ends on the morning after it, which the data may not reach yet: the sources give UTC days.
+	 * An announced night never changes, so it is only planned once the data covers it whole
+	 */
+	for (const day of days.slice(0, -1)) {
+		await planNight(day, fetched, now);
+	}
+}
+
 /**
  * Fill the daily asteroids and the night rendezvous from NeoWs, or from the CAD API when NeoWs fails
  */
@@ -141,21 +155,14 @@ async function refreshAsteroids(now: Date): Promise<void> {
 	if (!fetched) {
 		return;
 	}
-	const approaches = {
-		approaches: fetched.data, source: fetched.source
-	};
-	const days = calendarDays(now);
-	for (const day of days) {
-		await planDayObject(day, approaches);
-	}
 
 	/*
-	 * The night of the last day ends on the morning after it, which the data may not reach yet: the sources give UTC days.
-	 * An announced night never changes, so it is only planned once the data covers it whole
+	 * All or nothing: the day objects tell whether the calendar is planned, so a night failing to be saved must leave
+	 * them to plan again with it
 	 */
-	for (const day of days.slice(0, -1)) {
-		await planNight(day, approaches, now);
-	}
+	await getModelSequelize(SkyEvent).transaction(() => planAsteroids({
+		approaches: fetched.data, source: fetched.source
+	}, now));
 }
 
 /**
@@ -432,32 +439,12 @@ async function feedPoolWithGrazer(grazer: SkyEvent, now: Date, delay: number): P
 	}
 
 	// The claim and the pool commit together: a failure leaves the share to add at the next run
-	try {
-		await getModelSequelize(SkyEvent).transaction(async () => {
-			// An offering may have filled the pool while the claim was being written, which undoes the claim
-			if (await SkyEvents.claimContribution(grazer.id, now) && !await addShareToOpenPool(asteroid)) {
-				throw new Error("The blessing pool closed while the grazer was feeding it");
-			}
-		});
-	}
-	catch (error) {
-		await blessingManager.reload();
-		throw error;
-	}
-}
-
-/**
- * @returns false when the pool can not be fed anymore
- */
-async function addShareToOpenPool(asteroid: SkyAsteroid): Promise<boolean> {
-	const blessingManager = BlessingManager.getInstance();
-	if (!blessingManager.canSkyFeedPool()) {
-		return false;
-	}
-
-	// Nothing is awaited between the check and the change of the pool: no offering can slip in between
-	await blessingManager.contributeFromSky(asteroid);
-	return true;
+	await blessingManager.withLockedPool(async () => {
+		// An offering may have filled the pool while its lock was awaited
+		if (blessingManager.canSkyFeedPool() && await SkyEvents.claimContribution(grazer.id, now)) {
+			await blessingManager.contributeFromSky(asteroid);
+		}
+	});
 }
 
 /**
