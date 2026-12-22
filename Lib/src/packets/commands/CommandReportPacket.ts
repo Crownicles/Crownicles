@@ -581,6 +581,12 @@ export class CommandReportRoyalBlacksmithUpgradeRes extends CrowniclesPacket {
 	boughtMaterials!: boolean;
 }
 
+/** Royal Blacksmith set the crystals of the veil talisman. */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportRoyalBlacksmithVeilSettingRes extends CrowniclesPacket {
+	price!: number;
+}
+
 /** Royal Blacksmith refused the upgrade because the player has insufficient gold. */
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportRoyalBlacksmithNotEnoughMoneyRes extends CrowniclesPacket {

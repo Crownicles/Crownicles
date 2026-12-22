@@ -59,6 +59,7 @@ import {
 	ReactionCollectorScrapDealerRecycleReaction,
 	ReactionCollectorRoyalBlacksmithMenuReaction,
 	ReactionCollectorRoyalBlacksmithUpgradeReaction,
+	ReactionCollectorRoyalBlacksmithVeilSettingReaction,
 	ReactionCollectorGardenHarvestReaction,
 	ReactionCollectorGardenWaterReaction,
 	ReactionCollectorGardenCompostReaction,
@@ -140,6 +141,7 @@ const CITY_REACTION_MENU_MASK = new Map<string, number>([
 	[ReactionCollectorScrapDealerRecycleReaction.name, CityMenuMask.SCRAP_DEALER],
 	[ReactionCollectorRoyalBlacksmithMenuReaction.name, CityMenuMask.ROYAL_BLACKSMITH],
 	[ReactionCollectorRoyalBlacksmithUpgradeReaction.name, CityMenuMask.ROYAL_BLACKSMITH],
+	[ReactionCollectorRoyalBlacksmithVeilSettingReaction.name, CityMenuMask.ROYAL_BLACKSMITH],
 	[ReactionCollectorUpgradeItemReaction.name, CityMenuMask.HOME],
 	[ReactionCollectorEnchantReaction.name, CityMenuMask.ENCHANTER],
 	[ReactionCollectorEnchanterDisenchantReaction.name, CityMenuMask.ENCHANTER],
@@ -164,6 +166,7 @@ import {
 } from "../../core/report/ReportBlacksmithService";
 import { buildRoyalBlacksmithData } from "../../core/report/ReportRoyalBlacksmithService";
 import { handleRoyalBlacksmithUpgradeReaction } from "../../core/report/ReportCityRoyalBlacksmithService";
+import { handleVeilSettingReaction } from "../../core/report/ReportCityVeilSettingService";
 import {
 	buildAvailableEnchanterData,
 	buildHomeData,
@@ -652,6 +655,11 @@ const CITY_REACTION_HANDLERS = new Map<string, (params: CityReactionParams) => P
 			));
 		}
 	],
+	[
+		ReactionCollectorRoyalBlacksmithVeilSettingReaction.name, async (params): Promise<void> => {
+			await handleVeilSettingReaction(params.player, params.response);
+		}
+	],
 	[ReactionCollectorGardenHarvestReaction.name, NOOP_REACTION],
 	[ReactionCollectorGardenWaterReaction.name, NOOP_REACTION],
 	[
@@ -703,6 +711,7 @@ const MONEY_SPENDING_CITY_REACTIONS: ReadonlySet<string> = new Set([
 	ReactionCollectorBlacksmithUpgradeReaction.name,
 	ReactionCollectorBlacksmithEnchantmentTransferReaction.name,
 	ReactionCollectorRoyalBlacksmithUpgradeReaction.name,
+	ReactionCollectorRoyalBlacksmithVeilSettingReaction.name,
 	ReactionCollectorCityBuyHomeReaction.name,
 	ReactionCollectorCityUpgradeHomeReaction.name,
 	ReactionCollectorCityMoveHomeReaction.name,

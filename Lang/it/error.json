@@ -51,6 +51,7 @@
     "unlock": "liberare qualcuno",
     "witchChoose": "scegliere un'azione per la strega",
     "altarSmallEvent": "contributo all'altare dell'Oracolo",
+    "arenaVeteranSmallEvent": "risposta al duello proposto da Brann",
     "badPetSmallEvent": "reazione alla nana ostile Moltiar",
     "limogesSmallEvent": "risposte alle domande del viaggiatore incappucciato"
   },

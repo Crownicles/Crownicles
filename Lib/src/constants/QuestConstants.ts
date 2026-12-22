@@ -5,7 +5,8 @@ export const QUEST_IDS = {
 	EXPEDITION_TALISMANS: "expeditionTalismans",
 	SEEDS: "seeds",
 	SEALED_LETTER: "sealedLetter",
-	COOKING_RECIPES: "cookingRecipes"
+	COOKING_RECIPES: "cookingRecipes",
+	VEIL_TALISMAN: "veilTalisman"
 } as const;
 
 export type QuestId = typeof QUEST_IDS[keyof typeof QUEST_IDS];
@@ -94,6 +95,16 @@ export abstract class QuestConstants {
 			"joinGuild",
 			"fightIslandMonster",
 			"meetGuide"
+		],
+		[QUEST_IDS.VEIL_TALISMAN]: [
+			"meetBrann",
+			"arenaFights",
+			"weakenedFights",
+			"veilWeave",
+			"islandBosses",
+			"crystals",
+			"royalSetting",
+			"duel"
 		]
 	} as const satisfies Record<StepQuestId, readonly string[]>;
 

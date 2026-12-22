@@ -1888,6 +1888,10 @@
     "leviathan": {
       "name": "Leviathan",
       "description": "The undisputed lord of the oceans, capable of summoning heavenly lightning and unleashing apocalyptic deluges. His sharp fangs tear everything in their path, and his sepulchral hunger is insatiable. Sometimes carried away by blind fury, he unleashes a maelstrom so violent that it leaves behind only a wake of debris and silence."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "A cold, quick duelist who took the title of arena champion from Brann. He watches his opponent for a long time, then strikes where they are already hurt."
     }
   },
   "objects": {
@@ -2428,7 +2432,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Anchoring Talisman**",
     "clone": "{emote:expedition.cloneTalisman} **Cloning Talisman**",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Silent Heart**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Silent Heart**",
+    "veil": "{emote:expedition.veilTalisman} **Veil Talisman**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1st",

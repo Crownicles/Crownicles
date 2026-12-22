@@ -51,6 +51,7 @@
     "unlock": "releasing someone",
     "witchChoose": "witch action choice",
     "altarSmallEvent": "contribution to the Oracle altar",
+    "arenaVeteranSmallEvent": "answer to the duel offered by Brann",
     "badPetSmallEvent": "response to the hostile dwarf Moltiar",
     "limogesSmallEvent": "answers to the questions of the hooded traveler"
   },

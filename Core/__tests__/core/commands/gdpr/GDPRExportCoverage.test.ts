@@ -415,6 +415,9 @@ const PLAYER_DATA_EXPORT_FIELD_COVERAGE = {
 		"hasTalisman",
 		"hasCloneTalisman",
 		"hasRemoteHarvestTalisman",
+		"hasVeilTalisman",
+		"veilQuestStep",
+		"veilQuestStepDate",
 		"createdAt",
 		"updatedAt"
 	],

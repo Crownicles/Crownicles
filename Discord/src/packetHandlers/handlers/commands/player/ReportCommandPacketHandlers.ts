@@ -19,6 +19,7 @@ import {
 	CommandReportRoyalBlacksmithNotEnoughGemsRes,
 	CommandReportRoyalBlacksmithNotEnoughMoneyRes,
 	CommandReportRoyalBlacksmithUpgradeRes,
+	CommandReportRoyalBlacksmithVeilSettingRes,
 	CommandReportBuyHomeRes,
 	CommandReportCityInventoryFullRes,
 	CommandReportCityOfferChangedRes,
@@ -457,6 +458,16 @@ export default class ReportCommandPacketHandlers {
 				materialsCost: packet.materialsCost,
 				gemCost: packet.gemCost
 			}
+		});
+	}
+
+	@packetHandler(CommandReportRoyalBlacksmithVeilSettingRes)
+	async reportRoyalBlacksmithVeilSettingRes(context: PacketContext, packet: CommandReportRoyalBlacksmithVeilSettingRes): Promise<void> {
+		await sendBlacksmithReply({
+			context,
+			titleKey: "commands:report.city.royalBlacksmith.title",
+			descriptionKey: "commands:report.city.royalBlacksmith.veilSettingSuccess",
+			descriptionParams: { price: packet.price }
 		});
 	}
 

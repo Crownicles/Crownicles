@@ -51,7 +51,8 @@ export abstract class OnboardingConstants {
 		"expeditionAdvice",
 		"ultimateFoodMerchant",
 		"altar",
-		"dwarfPetFan"
+		"dwarfPetFan",
+		"arenaVeteran"
 	];
 
 	/** The king writes to the newcomer during their first week, often at first and then about daily, spreading the starting purse over it. */

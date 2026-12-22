@@ -51,7 +51,8 @@ export abstract class BlockingConstants {
 		BAD_PET_SMALL_EVENT: "badPetSmallEvent",
 		SKIP_MISSION: "skipMission",
 		SLOT_EXTENSION: "slotExtension",
-		ALTAR_SMALL_EVENT: "altarSmallEvent"
+		ALTAR_SMALL_EVENT: "altarSmallEvent",
+		ARENA_VETERAN_SMALL_EVENT: "arenaVeteranSmallEvent"
 	} as const;
 }
 

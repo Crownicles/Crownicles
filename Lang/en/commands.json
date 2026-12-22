@@ -663,7 +663,8 @@
     "talismans": {
       "anchorTalisman": "$t(models:talisman.anchor) - Sends your pet on an expedition",
       "cloneTalisman": "$t(models:talisman.clone) - Your pet assists you in defense and in minor events, even on expeditions.",
-      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Can harvest your garden remotely via {command:garden}"
+      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Can harvest your garden remotely via {command:garden}",
+      "veilTalisman": "$t(models:talisman.veil) - Your affliction no longer counts when a player attacks you"
     },
     "talismanNotOwned": "{emote:inventory.empty} **No artifacts**",
     "randomItemTitle": "{{pseudo}}, you found something!",
@@ -1204,6 +1205,10 @@
         "descriptionReady": "{emote:city.services.royalBlacksmith} The royal blacksmith recognizes you as one of his own and unfurls his gold-inlaid tools. He agrees to upgrade your level 4 gear to **level 5** in exchange for gold, materials, **and** gems.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "View eligible equipment",
         "upgradeDescription": "The Royal Blacksmith will tailor for you the necessities and gems needed for each of your Tier 4 parts.",
+        "veilSettingLabel": "Have Brann's crystals set",
+        "veilSettingDescription": "The royal blacksmith recognizes Brann's work. He agrees to set the crystals on the veil for **{{price, number}}** {emote:unitValues.money}.",
+        "veilSettingButton": "Have them set",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} The royal blacksmith sets the crystals one by one on the veil and hands it back to you, carefully folded. You pay **{{price, number}}** {emote:unitValues.money}. All that is left is to find Brann.",
         "upgradeTitle": "{{pseudo}}, the royal blacksmith's workshop",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} The royal blacksmith invites you to sign the equipment to wear to level 5.\n\n{emote:unitValues. oney} You have **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "itemUpgradePreview": "level {{currentLevel}} -> level 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -2481,6 +2486,10 @@
       "progression_one": "{{progressionBar}} {{count}} milestone achieved on {{max}}",
       "progression_other": "{{progressionBar}} {{count}} milestones achieved on {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Step {{stepNumber}}**: {{label}}\n{{hint}}",
+      "objectives": {
+        "count": "• Progress: **{{done}}/{{required}}**",
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"
+      },
       "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "You don't have any active quests. New quests will become available as you explore the kingdom.",
@@ -2612,6 +2621,45 @@
               "label": "Island final bosses",
               "icon": "{emote:other.island}",
               "hint": "• Defeat the island final bosses: each one teaches you a recipe, only once"
+            }
+          }
+        },
+        "veilTalisman": {
+          "name": "Brann's veil",
+          "icon": "{emote:expedition.veilTalisman}",
+          "description": "A former arena champion wants to make a veil that hides the weaknesses of whoever wears it. He needs help to finish it, and to settle an old score.",
+          "steps": {
+            "meetBrann": {
+              "label": "Meet Brann",
+              "hint": "*A former arena champion limps along the roads of the continent and turns around at the slightest noise.*"
+            },
+            "arenaFights": {
+              "label": "Start ranked fights",
+              "hint": "• Level {{level}} minimum: Brann then gives you this task when you meet him\n• Start fights with {command:fight}, royal guards included, then find Brann"
+            },
+            "weakenedFights": {
+              "label": "Start ranked fights during an affliction",
+              "hint": "• Every affliction counts, as long as it lets you fight\n• Then find Brann on the roads of the continent"
+            },
+            "veilWeave": {
+              "label": "Gather what it takes to weave the veil",
+              "hint": "• $t(models:materials.75): $t(models:monsters.spider.name), $t(models:monsters.mermaid.name), $t(models:monsters.yukiOnna.name) (on the islands)\n• Then find Brann, who takes the materials"
+            },
+            "islandBosses": {
+              "label": "Defeat different island bosses",
+              "hint": "• Each boss only counts once\n• Then find Brann on the roads of the continent"
+            },
+            "crystals": {
+              "label": "Gather the crystals of the veil",
+              "hint": "• $t(models:materials.5), $t(models:materials.33): $t(models:monsters.shinyElementary.name), $t(models:monsters.waterSpirit.name) (on the islands)\n• Then find Brann, who takes the materials"
+            },
+            "royalSetting": {
+              "label": "Have the crystals set",
+              "hint": "• See the royal blacksmith at the castle\n• Price: **{{price, number}}** {emote:unitValues.money}"
+            },
+            "duel": {
+              "label": "Defeat Sorren",
+              "hint": "*Brann is waiting for you on the roads of the continent with his old rival. Keep enough energy for this fight.*"
             }
           }
         }

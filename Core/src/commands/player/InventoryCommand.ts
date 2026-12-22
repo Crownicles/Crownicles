@@ -144,6 +144,7 @@ async function buildInventoryData(toCheckPlayer: Player): Promise<CommandInvento
 		hasTalisman: talismans.hasTalisman,
 		hasCloneTalisman: talismans.hasCloneTalisman,
 		hasRemoteHarvestTalisman: talismans.hasRemoteHarvestTalisman,
+		hasVeilTalisman: talismans.hasVeilTalisman,
 		data: {
 			weapon: (weapon.getItem() as MainItem).getDisplayPacket(weapon.itemLevel, weapon.itemEnchantmentId ?? undefined, maxStatsValues),
 			armor: (armor.getItem() as MainItem).getDisplayPacket(armor.itemLevel, armor.itemEnchantmentId ?? undefined, maxStatsValues),

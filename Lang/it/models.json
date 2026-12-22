@@ -1888,6 +1888,10 @@
     "leviathan": {
       "name": "Leviatano",
       "description": "Il signore indiscusso degli oceani, capace di evocare fulmini celesti e scatenare diluvi apocalittici. Le sue zanne affilate lacerano ogni cosa sul loro cammino e la sua fame sepolcrale è insaziabile. A volte, trascinato da una furia cieca, genera un vortice così violento da lasciare dietro di sé solo una scia di detriti e silenzio."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "Un duellante freddo e veloce, che ha tolto a Brann il titolo di campione dell'arena. Osserva a lungo l'avversario e colpisce dove è già ferito."
     }
   },
   "objects": {
@@ -2428,7 +2432,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Talismano dell'Incoronazione",
     "clone": "{emote:expedition.cloneTalisman} **Talismano di clonazione",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Cuore di silvestro**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Cuore di silvestro**",
+    "veil": "{emote:expedition.veilTalisman} **Talismano del Velo**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1a",

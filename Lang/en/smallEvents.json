@@ -2878,5 +2878,53 @@
   },
   "outcomeTimeGain": {
     "story": "{{story}} You have gained **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
+  },
+  "arenaVeteran": {
+    "intro": [
+      "A gray-haired man is sitting by the side of the road, one stiff leg stretched out in front of him. At every noise, he turns around and reaches for his sword. His name is Brann. He tells you that he was the arena champion for years, until the day a rival named Sorren challenged him. He does not say how the fight ended, and limps away.",
+      "You meet Brann again, walking with the help of a stick. This time, he finishes his story. He was barely recovering from a serious wound when Sorren challenged him, and he lost his title in a few blows. Since then, he has wanted to make a veil that hides the weaknesses of whoever wears it. He lacks the materials, and someone to face Sorren in his place."
+    ],
+    "levelTooLow_zero": [
+      "Brann watches the way you hold your weapon and frowns. You are level {{playerLevel}}, and he entrusts nothing to anyone below **level {{requiredLevel}}**. He looks for a few travel tokens in his pocket to encourage you, then sees that you already have enough."
+    ],
+    "levelTooLow_one": [
+      "Brann watches the way you hold your weapon and frowns. You are level {{playerLevel}}, and he entrusts nothing to anyone below **level {{requiredLevel}}**. To encourage you, he gives you **{{count}}** {emote:unitValues.token}."
+    ],
+    "levelTooLow_other": [
+      "Brann watches the way you hold your weapon and frowns. You are level {{playerLevel}}, and he entrusts nothing to anyone below **level {{requiredLevel}}**. To encourage you, he gives you **{{count}}** {emote:unitValues.token}."
+    ],
+    "steps": {
+      "arenaFights": "Brann agrees to help you get the veil, but he only protects those who fight in the arena. He asks you to start **ranked fights** with {command:fight}. He does not care whether you win them, but only the next ones count.",
+      "weakenedFights": "Brann has followed your fights and nods. He now asks you to start ranked fights **during an affliction**, whether hurt, sick or tired. Before wearing the veil, you must know what it is like to fight weakened.",
+      "veilWeave": "Brann listens to the story of your fights and rubs his leg: he has been through the same. He takes a small wooden frame out of his bag. He can weave the veil as soon as you bring him what it takes.",
+      "islandBosses": "Sitting in the grass, Brann weaves the veil before your eyes. Before going any further, he wants to know if you can stand up to someone stronger than you. He asks you to defeat **island bosses**, all different.",
+      "crystals": "Brann has you tell him about each of your fights on the islands and smiles for the first time. The veil is woven, but it does not hide anything yet. It takes stones and elemental tears to fool the eye of an opponent.",
+      "royalSetting": "Brann cuts the crystals with a small file and gives them back to you, wrapped in the veil. He cannot set them himself. The **royal blacksmith**, at the castle, will do it for **{{price, number}}** {emote:unitValues.money}.",
+      "duel": "Brann is waiting for you by the side of the road. Next to him, a man is watching you with his arms crossed: it is Sorren. Brann will give you the veil if you beat him. Sorren accepts the duel on one condition: you will start the fight with an open wound, like Brann on the day he lost his title."
+    },
+    "reminder": [
+      "Brann limps along beside you for a while and asks how far you have got. He is still counting on you.",
+      "You come across Brann, who glances behind him before greeting you. You have not finished what he asked of you yet."
+    ],
+    "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "duelFear": [
+      "Brann wants to talk to you about the duel, but you jump at the slightest noise. He puts his hand on your shoulder: Sorren will wait until you have calmed down."
+    ],
+    "duelExhausted": [
+      "Brann watches you walk and sees that you can barely stand. He refuses to let you face Sorren in this state. The duel will wait until you have regained your strength."
+    ],
+    "duel": {
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, level **{{level}}**\n{emote:unitValues.energy} You have **{{energy, number}} / {{energyMax, number}}** energy left.\n\nDo you want to face him now?",
+      "refused": "You would rather not fight now. Brann does not insist and signals to Sorren, who walks away. The duel will take place another time.",
+      "won": "Sorren drops his weapon and steps back. He looks at Brann, then leaves without a word. Brann puts the veil around your neck: he no longer needs to turn around at every noise.\n\nYou receive the $t(models:talisman.veil)! Your affliction no longer counts when a player attacks you.",
+      "lost": "Sorren puts his weapon away and leaves. Brann helps you up: he lost this fight too. He will offer you a rematch once you have regained your strength."
+    },
+    "advice": [
+      "Brann shares his meal with you and looks at the veil you are wearing. He reminds you that a good bed cures most afflictions, even the most serious wounds.",
+      "You come across Brann, who is drying herbs on his bag. Medicinal tea cures the sick, and healing balm the wounded: he advises you to always keep a little with you.",
+      "Brann joins you and walks with you for a while. The veil protects you when you are attacked, but not when you attack: he advises you not to start a fight before you are cured.",
+      "Brann offers you a bowl of soup. He assures you that nothing beats a hot dish against hunger and cold, then fills your bowl again.",
+      "You find Brann sitting on a stone, his eyes on the road and no longer behind him. In every city, a doctor cures everything at once, but he charges a lot: Brann only goes when he has no choice."
+    ]
   }
 }

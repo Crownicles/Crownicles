@@ -2878,5 +2878,53 @@
   },
   "outcomeTimeGain": {
     "story": "{{story}} Sie haben auf Ihrem Weg **{{timeDisplay}} {emote:unitValues.timeGain}** gewonnen."
+  },
+  "arenaVeteran": {
+    "intro": [
+      "Ein grauhaariger Mann sitzt am Straßenrand, ein steifes Bein vor sich ausgestreckt. Bei jedem Geräusch dreht er sich um und greift nach seinem Schwert. Er heißt Brann. Er erzählt Ihnen, dass er jahrelang Arenameister war, bis ihn eines Tages ein Rivale namens Sorren herausforderte. Wie der Kampf ausging, sagt er nicht, und er hinkt davon.",
+      "Sie treffen Brann wieder, der sich beim Gehen auf einen Stock stützt. Diesmal erzählt er seine Geschichte zu Ende. Er hatte sich kaum von einer schweren Verletzung erholt, als Sorren ihn herausforderte, und er verlor seinen Titel nach wenigen Hieben. Seitdem will er einen Schleier herstellen, der die Schwächen seines Trägers verbirgt. Ihm fehlen die Materialien und jemand, der an seiner Stelle gegen Sorren antritt."
+    ],
+    "levelTooLow_zero": [
+      "Brann beobachtet, wie Sie Ihre Waffe halten, und verzieht das Gesicht. Sie sind auf Stufe {{playerLevel}}, und vor **Stufe {{requiredLevel}}** vertraut er niemandem etwas an. Er sucht in seiner Tasche nach ein paar Reisemarken, um Sie zu ermutigen, sieht dann aber, dass Sie schon genug haben."
+    ],
+    "levelTooLow_one": [
+      "Brann beobachtet, wie Sie Ihre Waffe halten, und verzieht das Gesicht. Sie sind auf Stufe {{playerLevel}}, und vor **Stufe {{requiredLevel}}** vertraut er niemandem etwas an. Um Sie zu ermutigen, gibt er Ihnen **{{count}}** {emote:unitValues.token}."
+    ],
+    "levelTooLow_other": [
+      "Brann beobachtet, wie Sie Ihre Waffe halten, und verzieht das Gesicht. Sie sind auf Stufe {{playerLevel}}, und vor **Stufe {{requiredLevel}}** vertraut er niemandem etwas an. Um Sie zu ermutigen, gibt er Ihnen **{{count}}** {emote:unitValues.token}."
+    ],
+    "steps": {
+      "arenaFights": "Brann will Ihnen gern zu dem Schleier verhelfen, aber er schützt nur diejenigen, die in der Arena kämpfen. Er bittet Sie, mit {command:fight} **Ranglistenkämpfe** zu beginnen. Ob Sie sie gewinnen, ist ihm egal, aber nur die nächsten zählen.",
+      "weakenedFights": "Brann hat Ihre Kämpfe verfolgt und nickt. Nun bittet er Sie, Ranglistenkämpfe **während eines Leidens** zu beginnen, ob verletzt, krank oder müde. Bevor Sie den Schleier tragen, müssen Sie wissen, wie es ist, geschwächt zu kämpfen.",
+      "veilWeave": "Brann hört sich den Bericht Ihrer Kämpfe an und reibt sich das Bein: Er hat dasselbe erlebt. Er holt einen kleinen Holzrahmen aus seiner Tasche. Er kann den Schleier weben, sobald Sie ihm das Nötige bringen.",
+      "islandBosses": "Im Gras sitzend webt Brann den Schleier vor Ihren Augen. Bevor er weitermacht, will er wissen, ob Sie gegen Stärkere bestehen. Er bittet Sie, **Inselbosse** zu besiegen, und zwar lauter verschiedene.",
+      "crystals": "Brann lässt sich jeden Ihrer Kämpfe auf den Inseln erzählen und lächelt zum ersten Mal. Der Schleier ist gewebt, aber er verbirgt noch nichts. Es braucht Steine und Elementartränen, um den Blick eines Gegners zu täuschen.",
+      "royalSetting": "Brann schleift die Kristalle mit einer kleinen Feile und gibt sie Ihnen in den Schleier gewickelt zurück. Fassen kann er sie nicht selbst. Der **königliche Schmied** im Schloss übernimmt das für **{{price, number}}** {emote:unitValues.money}.",
+      "duel": "Brann erwartet Sie am Straßenrand. Neben ihm beobachtet Sie ein Mann mit verschränkten Armen: Es ist Sorren. Brann gibt Ihnen den Schleier, wenn Sie ihn besiegen. Sorren nimmt das Duell unter einer Bedingung an: Sie beginnen den Kampf mit einer offenen Wunde, wie Brann an dem Tag, an dem er seinen Titel verlor."
+    },
+    "reminder": [
+      "Brann hinkt eine Weile neben Ihnen her und fragt, wie weit Sie sind. Er zählt weiterhin auf Sie.",
+      "Sie begegnen Brann, der einen Blick hinter sich wirft, bevor er Sie grüßt. Sie haben noch nicht erledigt, worum er Sie gebeten hat."
+    ],
+    "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "duelFear": [
+      "Brann will mit Ihnen über das Duell sprechen, aber Sie zucken beim kleinsten Geräusch zusammen. Er legt Ihnen die Hand auf die Schulter: Sorren wird warten, bis Sie sich beruhigt haben."
+    ],
+    "duelExhausted": [
+      "Brann sieht Ihnen beim Gehen zu und merkt, dass Sie sich kaum auf den Beinen halten. Er weigert sich, Sie in diesem Zustand gegen Sorren antreten zu lassen. Das Duell wartet, bis Sie wieder zu Kräften gekommen sind."
+    ],
+    "duel": {
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, Stufe **{{level}}**\n{emote:unitValues.energy} Sie haben noch **{{energy, number}} / {{energyMax, number}}** Energie.\n\nMöchten Sie jetzt gegen ihn antreten?",
+      "refused": "Sie möchten jetzt lieber nicht kämpfen. Brann besteht nicht darauf und gibt Sorren ein Zeichen, der davongeht. Das Duell findet ein andermal statt.",
+      "won": "Sorren lässt seine Waffe fallen und weicht zurück. Er sieht Brann an und geht dann wortlos fort. Brann legt Ihnen den Schleier um den Hals: Er muss sich nicht mehr bei jedem Geräusch umdrehen.\n\nSie erhalten den $t(models:talisman.veil)! Ihr Leiden zählt nicht mehr, wenn ein Spieler Sie angreift.",
+      "lost": "Sorren steckt seine Waffe weg und geht. Brann hilft Ihnen auf: Auch er hat diesen Kampf verloren. Er wird Ihnen eine Revanche anbieten, sobald Sie wieder zu Kräften gekommen sind."
+    },
+    "advice": [
+      "Brann teilt seine Mahlzeit mit Ihnen und betrachtet den Schleier, den Sie tragen. Er erinnert Sie daran, dass ein gutes Bett die meisten Leiden heilt, selbst die schwersten Verletzungen.",
+      "Sie begegnen Brann, der auf seiner Tasche Kräuter trocknet. Heiltee hilft den Kranken und Heilsalbe den Verletzten: Er rät Ihnen, immer etwas davon bei sich zu haben.",
+      "Brann holt Sie ein und geht eine Weile mit Ihnen. Der Schleier schützt Sie, wenn man Sie angreift, aber nicht, wenn Sie angreifen: Er rät Ihnen davon ab, einen Kampf zu beginnen, bevor Sie geheilt sind.",
+      "Brann bietet Ihnen eine Schale Suppe an. Gegen Hunger und Kälte gehe nichts über ein warmes Gericht, versichert er und schenkt Ihnen nach.",
+      "Sie finden Brann auf einem Stein sitzend, den Blick auf die Straße gerichtet und nicht mehr hinter sich. In jeder Stadt heilt ein Arzt alles auf einmal, aber er verlangt viel Geld: Brann geht nur hin, wenn er keine Wahl hat."
+    ]
   }
 }

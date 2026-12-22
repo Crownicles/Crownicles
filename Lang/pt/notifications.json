@@ -65,7 +65,8 @@
     "description": "Foi libertado da prisão por **{{freedByPlayer}}** !"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} Você foi atacado por **{{attackerPseudo}}** ! Descubra o resultado desta luta usando o comando `/historyfight`."
+    "description": "{emote:fightCommand.crossedSwords} Você foi atacado por **{{attackerPseudo}}** ! Descubra o resultado desta luta usando o comando `/historyfight`.",
+    "veilHint": "\nCom um Talismã do Véu, esta afeção não teria mudado nada na sua defesa."
   },
   "gdprExport": {
     "title": "Exportação do RGPD concluída",
