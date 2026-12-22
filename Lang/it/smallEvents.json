@@ -109,7 +109,7 @@
     ],
     "priceFree": "il viaggio **è gratuito**.",
     "priceMoney": "il viaggio **costituirà {{price, number}} {emote:unitValues.gem}**",
-    "confirm": "Vuoi andare sull'isola? Hai {emote:unitValues.energy} {{energy, number}} / {{energyMax, number}}**.",
+    "confirm": "Vuoi andare sull'isola? Hai {emote:unitValues.energy} **{{energy, number}} / {{energyMax, number}}**.",
     "endStoryAccept": "{{gainScore}} Accettate e salite a bordo della barca diretta all'isola.",
     "endStoryAcceptWithMember": "{{gainScore}} Accettate e, mentre state per imbarcarvi, notate che un membro della vostra gilda è già sulla barca; vi unite a lui e partite verso l'isola.",
     "endStoryRefuse": "Declinate gentilmente l'offerta e continuate per la vostra strada.",
@@ -187,7 +187,7 @@
   },
   "interactOtherPlayers": {
     "playerDisplayRanked": "**{{pseudo}}** ({{rank, number}} {emote:top.congrats})",
-    "playerDisplayUnranked": "{{pseudo}}** ** (Non classificato)",
+    "playerDisplayUnranked": "**{{pseudo}}** (Non classificato)",
     "no_one": [
       "Continuate il vostro cammino con la massima calma. Non c'è un gatto in vista.",
       "Siete da soli, quindi continuate il vostro cammino in tutta tranquillità.",
@@ -327,7 +327,7 @@
     "weapon": [
       "Incontri chi {{playerDisplay}} ti mostra la sua arma \"**{{weapon}}**\".",
       "Un passante viene a mostrarsi accanto a voi, è {{playerDisplay}} e vi mostra la sua armato \"**{{weapon}}**\"!",
-      "Impressionante! {{playerDisplay}} brandisce la sua magnifica arma \"{{weapon}}\" davanti a voi. Continuate a camminare stupiti."
+      "Impressionante! {{playerDisplay}} brandisce la sua magnifica arma \"**{{weapon}}**\" davanti a voi. Continuate a camminare stupiti."
     ],
     "armor": [
       "Incontrate {{playerDisplay}}, chi vi mostra la sua magnifica armatura \"**{{armor}}**\".",
@@ -342,7 +342,7 @@
     "object": [
       "Incontrate {{playerDisplay}} chi vi mostra il suo magnifico oggetto \"**{{object}}**\".",
       "Parlando con {{playerDisplay}}, vi mostra il suo oggetto \"**{{object}}**\"!",
-      "{{playerDisplay}}Un giocatore che cammina lungo la vostra stessa strada estrae un oggetto dalla sua collezione.{{object}} Vi mostra con orgoglio \"** **\"."
+      "{{playerDisplay}}, un giocatore che cammina lungo la vostra stessa strada estrae un oggetto dalla sua collezione. Vi mostra con orgoglio \"**{{object}}**\"."
     ],
     "oracle_patron": [
       "Un'aura mistica emana da {{playerDisplay}}. Noterete il marchio dell'Oracolo sul suo braccio, segno di grande generosità nei confronti della riserva di benedizioni.",
@@ -376,8 +376,8 @@
     ],
     "top_glory": [
       "Ti imbatti in {{playerDisplay}}, classificato **{{gloryRank, number}}th** nella classifica della fama! La sua reputazione nell'arena lo precede.",
-      "Le imprese di {{playerDisplay}} nell'arena sono leggendarie. Attualmente si trova al **{{gloryRank, number}}° posto nella classifica della fama!",
-      "{{{playerDisplay}} è un vero campione dell'arena, classificato **{{gloryRank, number}}e** nella massima gloria. Lo si guarda con ammirazione."
+      "Le imprese di {{playerDisplay}} nell'arena sono leggendarie. Attualmente si trova al **{{gloryRank, number}}°** posto nella classifica della fama!",
+      "{{playerDisplay}} è un vero campione dell'arena, classificato **{{gloryRank, number}}e** nella massima gloria. Lo si guarda con ammirazione."
     ],
     "many_gems": [
       "Lo scintillio delle gemme {{playerDisplay}} cattura il vostro sguardo. Ne possiede **{{gems, number}}** di gemme! Un vero collezionista.",
@@ -415,7 +415,7 @@
       "Il compagno acquatico di {{playerDisplay}}, **{{petEmote}}** **{{petName}}**, galleggia in una sfera d'acqua incantata al suo fianco. Affascinante!"
     ],
     "beaten_magma_titan": [
-      "{{{playerDisplay}} ti dice con orgoglio che ha abbattuto il Titano di Magma al livello **{{bossLevel, number}}**! Non ha più paura delle fiamme.",
+      "{{playerDisplay}} ti dice con orgoglio che ha abbattuto il Titano di Magma al livello **{{bossLevel, number}}**! Non ha più paura delle fiamme.",
       "I segni di bruciatura sull'armatura di {{playerDisplay}} testimoniano la sua battaglia con il Titano di Magma. L'ha sconfitto al livello **{{bossLevel, number}}**!",
       "Incontri {{playerDisplay}}, un avventuriero che ha affrontato e sconfitto il terribile Titano di Magma al livello **{{bossLevel, number}}**. Un vero eroe!"
     ],
@@ -425,7 +425,7 @@
       "Incontrate {{playerDisplay}}, un eroe che ha trionfato sul temibile Signore dei Ghiacci al livello **{{bossLevel, number}}**. I suoi racconti di battaglia fanno venire i brividi."
     ],
     "beaten_female_ice_dragon": [
-      "{{{playerDisplay}} ha sconfitto la Regina dei Ghiacci al livello **{{bossLevel, number}}**! Questa è una delle battaglie più difficili che esistano.",
+      "{{playerDisplay}} ha sconfitto la Regina dei Ghiacci al livello **{{bossLevel, number}}**! Questa è una delle battaglie più difficili che esistano.",
       "L'espressione del volto di {{playerDisplay}} tradisce un'esperienza straordinaria: ha battuto la Regina dei Ghiacci al livello **{{bossLevel, number}}**! Pochi possono vantare una simile impresa.",
       "Si passa davanti a {{playerDisplay}}, che ha raggiunto l'impossibile battendo la Regina dei Ghiacci al livello **{{bossLevel, number}}**. Vi inchinate rispettosamente."
     ],
@@ -436,12 +436,12 @@
     ],
     "beaten_leviathan": [
       "Le squame colossali attaccate all'armatura di {{playerDisplay}} provengono dalla sua battaglia con il Leviatano al livello **{{bossLevel, number}}**. Una leggenda vivente!",
-      "{{{playerDisplay}} ti dice sobriamente che ha sconfitto il Leviatano al livello **{{bossLevel, number}}**. Le onde non sembrano più in grado di inghiottirlo.",
+      "{{playerDisplay}} ti dice sobriamente che ha sconfitto il Leviatano al livello **{{bossLevel, number}}**. Le onde non sembrano più in grado di inghiottirlo.",
       "Superate {{playerDisplay}}, che ha messo a tacere per sempre il ruggito del Leviatano a **{{bossLevel, number}}**. Il silenzio dei mari profondi vi coglie."
     ],
     "effect": {
       "sick": [
-        "Si sente un rumore in lontananza... {{playerDisplay}} Sta vomitando in un cespuglio... Si prosegue per la strada, sconvolti.",
+        "Sentite un rumore in lontananza... È {{playerDisplay}}, che sta vomitando in un cespuglio... Proseguite per la vostra strada, sconvolti.",
         "{{playerDisplay}} vomita in un cespuglio. Ecco il rumore che hai sentito! Continuate a camminare, sperando di non vomitare dopo averlo visto.",
         "{{playerDisplay}} non riesce a trattenersi e vomita ai vostri piedi. Schivate per un pelo l'attacco e accelerate il passo per allontanarvi dal massacro."
       ],
@@ -671,14 +671,14 @@
     ],
     "witchEventResults": {
       "ingredientIntros": [
-        "Si decide di aggiungere **{{witchEvent}}** alla pozione nella speranza di migliorarla...",
-        "Si prende la decisione di **{{witchEvent}}** la pozione mentre la strega è girata di spalle...",
-        "Consigliate alla strega di **{{witchEvent}}** la sua pozione...",
-        "Seguendo il tuo consiglio, la strega decide di aggiungere **{{witchEvent}}** alla sua pozione...",
-        "Seguite il vostro istinto e decidete di **{{witchEvent}}** la dubbia miscela...",
-        "Si decide di aggiungere **{{witchEvent}}** alla pozione, sperando che migliori il risultato...",
-        "Osi **{{witchEvent}}** la pozione...",
-        "Dopo aver studiato il contenuto della pentola, si decide di **{{witchEvent}}** guardare la lista degli ingredienti..."
+        "Si decide di **{{witchEvent}}** alla pozione nella speranza di migliorarla...",
+        "Prendete la decisione di **{{witchEvent}}** alla pozione mentre la strega è girata di spalle...",
+        "Consigliate alla strega di **{{witchEvent}}** alla sua pozione...",
+        "Seguendo il tuo consiglio, la strega decide di **{{witchEvent}}** alla sua pozione...",
+        "Seguite il vostro istinto e decidete di **{{witchEvent}}** alla dubbia miscela...",
+        "Si decide di **{{witchEvent}}** alla pozione, sperando che migliori il risultato...",
+        "Osate **{{witchEvent}}** alla pozione...",
+        "Dopo aver studiato il contenuto della pentola, decidete di **{{witchEvent}}** alla lista degli ingredienti..."
       ],
       "adviceIntros": [
         "Impietosito, le consigli di fare **{{witchEvent}}** per ottenere un risultato migliore...",
@@ -917,7 +917,7 @@
     "noFood_f": [
       "trovate una **{{pet}}**. Non potendo accoglierla, la consegnate a un mercante di passaggio. Lui rifiuta e la lascia andare.",
       "trovate una **{{pet}}**. Poiché non avete lo spazio per accoglierla, la date a un mercante di passaggio. Lui è felice di prendersi cura di lei.",
-      "vedete un'anziana signora che cerca di far scendere un **{{pet}}** da un albero. Accettate di aiutarla e la convincete rapidamente a scendere. Pensando che sia il suo animale domestico, glielo porgete, solo per scoprire che non le appartiene. Non essendoci più spazio nel vostro rifugio, non potete portarlo con voi."
+      "vedete un'anziana signora che cerca di far scendere una **{{pet}}** da un albero. Accettate di aiutarla e la convincete rapidamente a scendere. Pensando che sia il suo animale domestico, glielo porgete, solo per scoprire che non le appartiene. Non essendoci più spazio nel vostro rifugio, non potete portarlo con voi."
     ],
     "givePetPlayer_m": [
       "si individua un **{{pet}}** smarrito. Avendo sempre desiderato un compagno, si cade nel suo incantesimo e si decide di prendersene cura.",
@@ -926,10 +926,10 @@
       "decidete di fare un riposino, quando qualcosa vi sveglia: un **{{pet}}** stava rovistando nella vostra borsa! Ma non sembra volerti attaccare e anzi sembra che tu gli piaccia, quindi decidi di tenerlo."
     ],
     "givePetPlayer_f": [
-      "si individua un **{{pet}}** smarrito. Avendo sempre desiderato un compagno, si cade nel suo incantesimo e si decide di prendersene cura.",
-      "vedete un'anziana signora che cerca di far scendere un **{{pet}}** da un albero. Accettate di aiutarla e la convincete rapidamente a scendere. Pensando che sia il suo animale domestico, glielo porgete ma scoprite che non le appartiene. Si decide di portarlo con sé.",
+      "si individua una **{{pet}}** smarrito. Avendo sempre desiderato un compagno, si cade nel suo incantesimo e si decide di prendersene cura.",
+      "vedete un'anziana signora che cerca di far scendere una **{{pet}}** da un albero. Accettate di aiutarla e la convincete rapidamente a scendere. Pensando che sia il suo animale domestico, glielo porgete ma scoprite che non le appartiene. Si decide di portarlo con sé.",
       "sentite un rumore provenire da un cespuglio e, incuriositi, decidete di andare a dare un'occhiata. Scoprite un **.{{pet}}** che vi fissa negli occhi e poi inizia a seguirvi, così decidete di adottarlo.",
-      "decidete di fare un riposino, quando qualcosa vi sveglia: un **{{pet}}** stava rovistando nella vostra borsa! Ma non sembra volerti attaccare e anzi sembra che tu gli piaccia, quindi decidi di tenerlo."
+      "decidete di fare un riposino, quando qualcosa vi sveglia: una **{{pet}}** stava rovistando nella vostra borsa! Ma non sembra volerti attaccare e anzi sembra che tu gli piaccia, quindi decidi di tenerlo."
     ],
     "givePetGuild_m": [
       "si individua un **{{pet}}** smarrito. Anche se avete già un compagno, decidete di riportarlo alla vostra gilda in modo che qualcuno possa prendersi cura di lui.",
@@ -937,7 +937,7 @@
       "vedete un gruppo di bambini in cerchio. Ci si avvicina e si scopre che stanno maltrattando un povero piccolo **{{pet}}**. Li convincete ad andarsene, ma lui è troppo in difficoltà. Riuscite a rimetterlo in piedi e a farlo riposare nel vostro rifugio."
     ],
     "givePetGuild_f": [
-      "si individua un **{{pet}}** smarrito. Anche se avete già un compagno, decidete di riportarlo alla vostra gilda in modo che qualcuno possa prendersene cura.",
+      "si individua una **{{pet}}** smarrito. Anche se avete già un compagno, decidete di riportarlo alla vostra gilda in modo che qualcuno possa prendersene cura.",
       "si individua una randagia **{{pet}}** che sembra affamata. Così le date i resti del vostro ultimo pasto. Lei lo apprezza e sembra intenzionata a seguirvi nel vostro viaggio. Avendo una compagna, la lasciate alle cure della vostra gilda.",
       "si vede un gruppo di bambini in cerchio. Ci si avvicina e si scopre che stanno maltrattando una povera bambina **{{pet}}**. Li convincete ad andarsene, ma lei è troppo in difficoltà. Riuscite a rimetterla in piedi e a farla riposare nel vostro rifugio."
     ]
@@ -964,12 +964,12 @@
       "guildLevelMean": "L'AGC, o Agence des Guildes de la Contrée, ha rilevato che le gilde attuali hanno raggiunto in media il **livello {{infoNumber, number}}**. Incuriosito da questa informazione,",
       "nbPlayersHaventStartedTheAdventure_zero": "Il SAFAC, o Service Anti-Fraude des Aventuriers de la Contrée, ha scoperto che **nessun avventuriero** è svanito nel nulla subito dopo aver ottenuto la licenza di avventuriero. Sono in soggezione per tutti questi coraggiosi avventurieri,",
       "nbPlayersHaventStartedTheAdventure_one": "Il SAFAC, o Servizio Anti-Frode degli Avventurieri della Contrée, ha scoperto che **un avventuriero** è scomparso nel nulla subito dopo aver ottenuto la licenza di avventuriero. Siamo indignati dalle azioni di questa persona,",
-      "nbPlayersHaventStartedTheAdventure_other": "{{infoNumber}} Il SAFAC, o Servizio Anti-Frode degli Avventurieri della Contrée, ha scoperto che ** avventurieri** sono spariti nel nulla subito dopo aver ottenuto la licenza di avventuriero. Sono indignato dalle azioni di queste persone,",
+      "nbPlayersHaventStartedTheAdventure_other": "Il SAFAC, o Servizio Anti-Frode degli Avventurieri della Contrée, ha scoperto che **{{infoNumber}} avventurieri** sono spariti nel nulla subito dopo aver ottenuto la licenza di avventuriero. Sono indignato dalle azioni di queste persone,",
       "trainedPets_one": "La SPAC, o Société Protectrice des Animaux de la Contrée, desidera congratularsi con l'addestratore dell'**unico animale addestrato**. Impressionati da questa impresa,",
-      "trainedPets_other": "{{infoNumber}} La SPAC, o Société Protectrice des Animaux de la Contrée, desidera congratularsi con gli addestratori degli **animali addestrati**. Impressionati da questo risultato,",
-      "nbPlayersWithGivenClass_zero": "{{infoComplement}}Secondo un recente censimento degli avventurieri, non ci sono giocatori con la classe ** **. Questa notizia mi ha spiazzato,",
-      "nbPlayersWithGivenClass_one": "{{infoComplement}}Secondo un recente censimento degli avventurieri, c'è un solo giocatore con la classe ** **. Impressionato da questa notizia,",
-      "nbPlayersWithGivenClass_other": "{{infoNumber}}{{infoComplement}}Secondo un recente censimento degli avventurieri, ci sono ** ** giocatori con la classe ** **. Stupito da questa notizia,",
+      "trainedPets_other": "La SPAC, o Société Protectrice des Animaux de la Contrée, desidera congratularsi con gli addestratori dei **{{infoNumber}} animali addestrati**. Impressionati da questo risultato,",
+      "nbPlayersWithGivenClass_zero": "Secondo un recente censimento degli avventurieri, non ci sono giocatori con la classe **{{infoComplement}}**. Questa notizia mi ha spiazzato,",
+      "nbPlayersWithGivenClass_one": "Secondo un recente censimento degli avventurieri, c'è un solo giocatore con la classe **{{infoComplement}}**. Impressionato da questa notizia,",
+      "nbPlayersWithGivenClass_other": "Secondo un recente censimento degli avventurieri, ci sono **{{infoNumber}}** giocatori con la classe **{{infoComplement}}**. Stupito da questa notizia,",
       "nbPlayersOnYourMap_zero": "i cavalieri della zona non hanno incontrato **altri che te** su quella strada. Sono sorpreso da questa notizia,",
       "nbPlayersOnYourMap_one": "i cavalieri nelle vicinanze hanno incontrato solo **una persona** che sta percorrendo la vostra strada. Sono sorpreso da questa notizia,",
       "nbPlayersOnYourMap_other": "i cavalieri circostanti hanno contato **{{infoNumber}} persone** in viaggio verso di voi. Sorpresi da questa notizia,"
@@ -1060,18 +1060,18 @@
         "Dopo una breve pausa nel vostro viaggio, vedete **{{pet}}** tornare con una borsa. Sembra che l'abbia rubata a un mercante. Decidete di andarvene con il vostro **{{amount, number}}** {emote:unitValues.money} prima che se ne accorga."
       ],
       "item_m": [
-        "{{pet}}Vedete ** ** rovistare nell'erba alta. Tira fuori un **oggetto**, che puoi tenere per il resto della tua avventura.",
-        "{{pet}}Notate che ** ** sta fissando il terreno e decide di scavare una buca. Che sorpresa quando lo vedi tirare fuori un **oggetto**!",
+        "Vedete **{{pet}}** rovistare nell'erba alta. Tira fuori un **oggetto**, che puoi tenere per il resto della tua avventura.",
+        "Notate che **{{pet}}** sta fissando il terreno e decide di scavare una buca. Che sorpresa quando lo vedi tirare fuori un **oggetto**!",
         "Scoprite che **{{pet}}** sta annusando insistentemente in direzione di un cespuglio. Decidete di dare un'occhiata e vederlo tornare con un **oggetto** vi riempie di gioia!",
-        "{{pet}}All'improvviso si vede ** ** saltare in acqua. Che sorpresa vederlo emergere con un **oggetto**!",
-        "{{pet}}Dopo aver fatto una breve pausa nel vostro viaggio, vedete ** ** tornare con un **oggetto**. Sembra che l'abbia rubato a un mercante. Decidete di andarvene prima che se ne accorga."
+        "All'improvviso si vede **{{pet}}** saltare in acqua. Che sorpresa vederlo emergere con un **oggetto**!",
+        "Dopo aver fatto una breve pausa nel vostro viaggio, vedete **{{pet}}** tornare con un **oggetto**. Sembra che l'abbia rubato a un mercante. Decidete di andarvene prima che se ne accorga."
       ],
       "item_f": [
-        "{{pet}}Vedete ** ** rovistare nell'erba alta. Tira fuori un **oggetto**, che puoi tenere per il resto della tua avventura.",
-        "{{pet}}Notate che ** ** sta fissando il terreno e decide di scavare una buca. Che sorpresa quando lo vedi tirare fuori un **oggetto**!",
+        "Vedete **{{pet}}** rovistare nell'erba alta. Tira fuori un **oggetto**, che puoi tenere per il resto della tua avventura.",
+        "Notate che **{{pet}}** sta fissando il terreno e decide di scavare una buca. Che sorpresa quando lo vedi tirare fuori un **oggetto**!",
         "Scoprite che **{{pet}}** sta annusando insistentemente in direzione di un cespuglio. Decidete di dare un'occhiata e vederla tornare con un **oggetto** vi riempie di gioia!",
-        "{{pet}}All'improvviso si vede ** ** saltare in acqua. Che sorpresa vederla emergere con un **oggetto**!",
-        "{{pet}}Dopo aver fatto una breve pausa nel vostro viaggio, vedete ** ** tornare con un **oggetto**. Sembra che l'abbia rubato a un mercante. Decidete di andarvene prima che lui se ne accorga."
+        "All'improvviso si vede **{{pet}}** saltare in acqua. Che sorpresa vederla emergere con un **oggetto**!",
+        "Dopo aver fatto una breve pausa nel vostro viaggio, vedete **{{pet}}** tornare con un **oggetto**. Sembra che l'abbia rubato a un mercante. Decidete di andarvene prima che lui se ne accorga."
       ],
       "gainEnergy_m": [
         "Avere **{{pet}}** al proprio fianco rende felici. Vi solleva il morale e vi fa guadagnare **{{amount, number}}** {emote:unitValues.energy}.",
@@ -1094,46 +1094,46 @@
         "Dopo essere andato via per qualche istante, **{{pet}}** torna con una pozione quasi vuota. La bevi prima che vada sprecata. Ottieni così **{{amount, number}}** {emote:unitValues.health}."
       ],
       "gainLove_m": [
-        "{{pet}}Sembra che ** ** sia felice di avervi in sua compagnia. Si innamora e diventa più fedele a voi.",
+        "Sembra che **{{pet}}** sia felice di avervi in sua compagnia. Si innamora e diventa più fedele a voi.",
         "Dopo una lunga passeggiata, decidete di prendervi cura del vostro **{{pet}}** accarezzandolo. Il tempo trascorso con lui ha rafforzato il vostro legame.",
-        "{{pet}}Dopo essersi allontanato per qualche istante, ** ** ritorna con del cibo che ha trovato più avanti. Decidete di darglielo prima che si perda. Questo lo fa amare di più.",
-        "{{pet}} {{randomAnimal}} Purtroppo ** ** sembra aver iniziato le ostilità con il sauvage! Decidete di difenderlo valorosamente. Lui vi ama di più e vi diventa più fedele.",
-        "Oh, che carino!{{pet}}** ** è giocoso! Così decidete di divertirvi con lui. Questo gioco ha rafforzato il vostro legame."
+        "Dopo essersi allontanato per qualche istante, **{{pet}}** ritorna con del cibo che ha trovato più avanti. Decidete di darglielo prima che si perda. Questo lo fa amare di più.",
+        "Purtroppo **{{pet}}** sembra aver iniziato le ostilità con {{randomAnimal}} allo stato selvatico! Decidete di difenderlo valorosamente. Lui vi ama di più e vi diventa più fedele.",
+        "Oh, che carino! **{{pet}}** è giocoso! Così decidete di divertirvi con lui. Questo gioco ha rafforzato il vostro legame."
       ],
       "gainLove_f": [
-        "{{pet}}Sembra che ** ** sia felice di avervi in sua compagnia. Si innamora e diventa più fedele a voi.",
-        "{{pet}}Dopo una lunga passeggiata, decidete di prendervi cura della vostra ** ** accarezzandola. Il tempo trascorso con lei ha rafforzato il vostro legame.",
-        "{{pet}}Dopo essersi allontanata per qualche istante, ** ritorna con del cibo che ha trovato più avanti. Decidete di darglielo prima che si perda. Questo la fa amare di più.",
-        "{{pet}} {{randomAnimal}} Purtroppo ** ** sembra aver iniziato le ostilità con il sauvage! Decidete di difenderla valorosamente. Lei ti ama di più e ti diventa più fedele.",
-        "Oh, che carino!{{pet}}** ** è giocosa! Così decidete di divertirvi con lei. Questa parte ha rafforzato il vostro legame."
+        "Sembra che **{{pet}}** sia felice di avervi in sua compagnia. Si innamora e diventa più fedele a voi.",
+        "Dopo una lunga passeggiata, decidete di prendervi cura della vostra **{{pet}}** accarezzandola. Il tempo trascorso con lei ha rafforzato il vostro legame.",
+        "Dopo essersi allontanata per qualche istante, **{{pet}}** ritorna con del cibo che ha trovato più avanti. Decidete di darglielo prima che si perda. Questo la fa amare di più.",
+        "Purtroppo **{{pet}}** sembra aver iniziato le ostilità con {{randomAnimal}} allo stato selvatico! Decidete di difenderla valorosamente. Lei ti ama di più e ti diventa più fedele.",
+        "Oh, che carino! **{{pet}}** è giocosa! Così decidete di divertirvi con lei. Questa parte ha rafforzato il vostro legame."
       ],
       "food_m": [
-        "{{pet}}{{food}}L'estro di ** ** vi ha permesso di trovare un ** **. Mettete via il cibo e continuate per la vostra strada.",
-        "{{pet}}Si nota che ** ** sta fissando il terreno e decide di scavare una buca.{{food}}Siete sorpresi di vederlo tirare fuori un ** ** !",
+        "L'estro di **{{pet}}** vi ha permesso di trovare un **{{food}}**. Mettete via il cibo e continuate per la vostra strada.",
+        "Si nota che **{{pet}}** sta fissando il terreno e decide di scavare una buca. Siete sorpresi di vederlo tirare fuori un **{{food}}**!",
         "Scoprite che **{{pet}}** sta annusando insistentemente in direzione di un cespuglio. Decidete di dare un'occhiata e lo vedete tornare con un **{{food}}** in bocca!",
-        "{{pet}}All'improvviso si vede ** ** saltare in acqua.{{food}}Che sorpresa vederlo emergere con un ** ** !",
-        "{{pet}}{{food}}Dopo aver fatto una breve pausa nel vostro viaggio, vedete ** ** tornare con un ** **. Sembra che l'abbia rubata a un mercante. Decidete di andarvene prima che se ne accorga."
+        "All'improvviso si vede **{{pet}}** saltare in acqua. Che sorpresa vederlo emergere con un **{{food}}**!",
+        "Dopo aver fatto una breve pausa nel vostro viaggio, vedete **{{pet}}** tornare con un **{{food}}**. Sembra che l'abbia rubata a un mercante. Decidete di andarvene prima che se ne accorga."
       ],
       "food_f": [
-        "{{pet}}{{food}}L'estro di ** ** vi ha permesso di trovare un ** **. Mettete via il cibo e continuate per la vostra strada.",
-        "{{pet}}Si nota che ** ** sta fissando il terreno e decide di scavare una buca.{{food}}Siete sorpresi di vederla tirare fuori un ** ** !",
+        "L'estro di **{{pet}}** vi ha permesso di trovare un **{{food}}**. Mettete via il cibo e continuate per la vostra strada.",
+        "Si nota che **{{pet}}** sta fissando il terreno e decide di scavare una buca. Siete sorpresi di vederla tirare fuori un **{{food}}**!",
         "Scoprite che **{{pet}}** sta annusando insistentemente in direzione di un cespuglio. Decidete di dare un'occhiata e la vedete tornare con un **{{food}}** in bocca!",
-        "{{pet}}All'improvviso si vede ** ** saltare in acqua.{{food}}Che sorpresa vederla emergere con un ** **!",
-        "{{pet}}{{food}}Dopo aver fatto una breve pausa nel vostro viaggio, vedete ** ** tornare con un ** **. Sembra che l'abbia rubata a un mercante. Decidete di andarvene prima che lui se ne accorga."
+        "All'improvviso si vede **{{pet}}** saltare in acqua. Che sorpresa vederla emergere con un **{{food}}**!",
+        "Dopo aver fatto una breve pausa nel vostro viaggio, vedete **{{pet}}** tornare con un **{{food}}**. Sembra che l'abbia rubata a un mercante. Decidete di andarvene prima che lui se ne accorga."
       ],
       "gainTime_m": [
         "Nonostante i chilometri percorsi, **{{pet}}** è in ottima forma. Salite sulla sua schiena per qualche minuto e vincerete **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "A una curva della strada, **{{pet}}** inizia improvvisamente a correre. Finisci per essere trascinato alla fine della sua corsa, ma hai vinto **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "Che energia! **{{pet}}** sembra avere fretta, ma voi riuscite a stargli dietro in qualche modo. Grazie a lui si vince **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "L'estro di **{{pet}}** vi ha permesso di trovare una scorciatoia. Grazie a lui, avete vinto **{{amountDisplay}}** {emote:unitValues.timeGain}.",
-        "Difendere **{{pet}}** da {{randomAnimal}} sauvage non è stata un'impresa da poco, e questa volta avete trovato qualcosa più forte di voi. Decidi di fuggire e corri a tutta velocità. Grazie a questa disavventura, hai guadagnato **{{amountDisplay}}** {emote:unitValues.timeGain} lungo la strada."
+        "Difendere **{{pet}}** da {{randomAnimal}} allo stato selvatico non è stata un'impresa da poco, e questa volta avete trovato qualcosa più forte di voi. Decidi di fuggire e corri a tutta velocità. Grazie a questa disavventura, hai guadagnato **{{amountDisplay}}** {emote:unitValues.timeGain} lungo la strada."
       ],
       "gainTime_f": [
         "È uno spettacolo da vedere, **{{pet}}** è in gran forma. Si sale sulla sua schiena per qualche minuto e si vince **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "A una curva della strada, **{{pet}}** inizia improvvisamente a correre. Finisci per essere trascinato alla fine della sua corsa, ma hai vinto **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "Notate che **{{pet}}** sembra avere fretta, ma riuscite a starle dietro. Grazie a lei si vince **{{amountDisplay}}** {emote:unitValues.timeGain}.",
         "L'estro di **{{pet}}** vi ha permesso di trovare una scorciatoia. Grazie a lei, avete vinto **{{amountDisplay}}** {emote:unitValues.timeGain}.",
-        "Difendere **{{pet}}** da {{randomAnimal}} sauvage non è stata un'impresa da poco, e questa volta avete trovato qualcosa più forte di voi. Decidi di fuggire e corri a tutta velocità. Grazie a questa disavventura, hai guadagnato **{{amountDisplay}}** {emote:unitValues.timeGain} lungo la strada."
+        "Difendere **{{pet}}** da {{randomAnimal}} allo stato selvatico non è stata un'impresa da poco, e questa volta avete trovato qualcosa più forte di voi. Decidi di fuggire e corri a tutta velocità. Grazie a questa disavventura, hai guadagnato **{{amountDisplay}}** {emote:unitValues.timeGain} lungo la strada."
       ],
       "points_m": [
         "Le persone che si imbattono in voi con **{{pet}}** sono destinate a prenderne atto. Questo migliora la vostra reputazione e quindi guadagnate **{{amount, number}}** {emote:unitValues.score}.",
@@ -1153,15 +1153,15 @@
         "Quando cercate di accarezzarlo **{{pet}}**, non ve lo permette e vi morde la mano. Si perde **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "In una curva della strada, **{{pet}}** inizia improvvisamente a correre. Si mantiene la testa della corsa come meglio si può, ma si riportano alcuni graffi. Si perde **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "Si vede **{{pet}}** andare via. Pochi minuti dopo ritorna con del cibo. Lo mangiate e ve ne pentite amaramente qualche minuto dopo. All'improvviso vi sentite male allo stomaco... Perdi **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "**{pet}}** sembra aver scatenato le ostilità con una creatura selvaggia {{randomAnimal}}! Decidi di difenderlo, ma purtroppo la creatura selvaggia ti ferisce. Perdi **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "**{pet}}** sembra voler giocare e si lancia dalla cima di un albero. Purtroppo il suo peso spezza il ramo e cade sopra di voi. Si perde **{{amount, number}}** {emote:unitValues.lostHealth}."
+        "**{{pet}}** sembra aver scatenato le ostilità con {{randomAnimal}} allo stato selvatico! Decidi di difenderlo, ma purtroppo la creatura selvaggia ti ferisce. Perdi **{{amount, number}}** {emote:unitValues.lostHealth}.",
+        "**{{pet}}** sembra voler giocare e si lancia dalla cima di un albero. Purtroppo il suo peso spezza il ramo e cade sopra di voi. Si perde **{{amount, number}}** {emote:unitValues.lostHealth}."
       ],
       "loseLife_f": [
         "Quando cercate di accarezzarla **{{pet}}**, non ve lo permette e vi morde la mano. Si perde **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "In una curva della strada, **{{pet}}** inizia improvvisamente a correre. Si mantiene la testa della corsa come meglio si può, ma si riportano alcuni graffi. Si perde **{{amount, number}}** {emote:unitValues.lostHealth}.",
         "Si vede **{{pet}}** andare via. Dopo qualche minuto ritorna con del cibo. Lo mangiate e ve ne pentite amaramente qualche minuto dopo. All'improvviso vi sentite male allo stomaco... Perdi **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "**{pet}}** sembra aver iniziato le ostilità con una creatura selvaggia {{randomAnimal}}! Decidi di difenderla, ma sfortunatamente la creatura selvatica ti ferisce. Perdi **{{amount, number}}** {emote:unitValues.lostHealth}.",
-        "**{pet}}** sembra voler giocare e si lancia dalla cima di un albero. Sfortunatamente, il suo peso spezza il ramo e lei cade sopra di voi. Si perde **{{amount, number}}** {emote:unitValues.lostHealth}."
+        "**{{pet}}** sembra aver iniziato le ostilità con {{randomAnimal}} allo stato selvatico! Decidi di difenderla, ma sfortunatamente la creatura selvatica ti ferisce. Perdi **{{amount, number}}** {emote:unitValues.lostHealth}.",
+        "**{{pet}}** sembra voler giocare e si lancia dalla cima di un albero. Sfortunatamente, il suo peso spezza il ramo e lei cade sopra di voi. Si perde **{{amount, number}}** {emote:unitValues.lostHealth}."
       ],
       "loseMoney_m": [
         "Sentite che **{{pet}}** sta rubando alcune monete dal vostro borsellino e le nascondete più lontano. Purtroppo non riuscite a trovarle. Perdete quindi **{{amount, number}}** {emote:unitValues.lostMoney}.",
@@ -1180,40 +1180,40 @@
       "loseTime_m": [
         "Se continuate a chiamare **{{pet}}** in modo che vi stia vicino, perderete **{{amountDisplay}}** :clock2:.",
         "Senti che **{{pet}}** non sembra volersi muovere. Decidi comunque di tirarlo con la forza. A causa sua, si perde **{{amountDisplay}}** :clock2:.",
-        "Vedi **{{pet}}** correre verso di te, inseguito da {{randomAnimal}} sauvage! Fuggi con lui. Questo inseguimento ti ha fatto perdere **{{amountDisplay}}** :clock2: lungo la strada.",
+        "Vedi **{{pet}}** correre verso di te, inseguito da {{randomAnimal}} allo stato selvatico! Fuggi con lui. Questo inseguimento ti ha fatto perdere **{{amountDisplay}}** :clock2: lungo la strada.",
         "Entrando in un villaggio, si sente dire che un animale domestico simile a **{{pet}}** sta attaccando gli abitanti del villaggio. Vedendovi, gli abitanti del villaggio si spaventano di voi e del vostro animale e voi venite immediatamente cacciati dal villaggio. A causa di questa disavventura, avete perso **{{amountDisplay}}** :clock2: lungo la strada.",
         "Si scopre che **{{pet}}** sta fissando il terreno e decide di scavare una buca. Ne esce un forziere chiuso a chiave. Dopo vari tentativi, riuscite ad aprirlo, ma è vuoto. Questa disavventura ti è costata **{{amountDisplay}}** :clock2:."
       ],
       "loseTime_f": [
         "Se continuate a chiamare **{{pet}}** in modo che lei stia vicino a voi, perderete **{{amountDisplay}}** :clock2:.",
         "Senti che **{{pet}}** non sembra volersi muovere. Decidi comunque di tirarla con la forza. A causa sua, si perde **{{amountDisplay}}** :clock2:.",
-        "Vedi **{{pet}}** correre verso di te, inseguito da {{randomAnimal}} sauvage! Fuggi con lei. Questo inseguimento ti ha fatto perdere **{{amountDisplay}}** :clock2: lungo la strada.",
+        "Vedi **{{pet}}** correre verso di te, inseguito da {{randomAnimal}} allo stato selvatico! Fuggi con lei. Questo inseguimento ti ha fatto perdere **{{amountDisplay}}** :clock2: lungo la strada.",
         "Entrando in un villaggio, si sente dire che un animale domestico simile a **{{pet}}** sta attaccando gli abitanti del villaggio. Vedendovi, gli abitanti del villaggio si spaventano di voi e del vostro animale e voi venite immediatamente cacciati dal villaggio. A causa di questa disavventura, avete perso **{{amountDisplay}}** :clock2: lungo la strada.",
         "Si scopre che **{{pet}}** sta fissando il terreno e decide di scavare una buca. Tira fuori un forziere chiuso. Dopo diversi tentativi, riuscite ad aprirlo, ma è vuoto. Questa disavventura ti è costata **{{amountDisplay}}** :clock2:."
       ],
       "petFlee_m": [
-        "{{pet}}Dopo tanti maltrattamenti, era inevitabile. ** Non ti rispetta e scappa via. Non riuscite a trovarlo e lo perdete per sempre...",
-        "{{pet}}Dopo aver trascorso un po' di tempo con te, ** ** sembra non piacerti più e decide di scappare. Probabilmente non lo rivedrete mai più.",
-        "{{pet}}Sembra che ** ** abbia trovato la sua anima gemella, che ti abbandona e ti lascia sola. Non lo rivedrete mai più...",
-        "{{pet}}La mancanza di attenzione nei confronti di ** lo ha portato a scappare. Lo si perde di vista molto rapidamente e sarà impossibile ritrovarlo."
+        "Dopo tanti maltrattamenti, era inevitabile. **{{pet}}** non ti rispetta e scappa via. Non riuscite a trovarlo e lo perdete per sempre...",
+        "Dopo aver trascorso un po' di tempo con te, **{{pet}}** sembra non piacerti più e decide di scappare. Probabilmente non lo rivedrete mai più.",
+        "Sembra che **{{pet}}** abbia trovato la sua anima gemella, che ti abbandona e ti lascia sola. Non lo rivedrete mai più...",
+        "La mancanza di attenzione nei confronti di **{{pet}}** lo ha portato a scappare. Lo si perde di vista molto rapidamente e sarà impossibile ritrovarlo."
       ],
       "petFlee_f": [
-        "Dopo tanti maltrattamenti, era inevitabile.{{pet}}** ** non ti rispetta e scappa via. Non riesci a trovarla e la perdi per sempre...",
-        "{{pet}}Dopo aver trascorso un po' di tempo con te, ** ** sembra non piacerti più e decide di scappare. Probabilmente non la rivedrete mai più.",
-        "{{pet}}Sembra che ** ** abbia trovato la sua anima gemella, che ti abbandona e ti lascia solo. Non la rivedrai mai più...",
-        "{{pet}}La mancanza di attenzione nei confronti di ** l'ha fatta scappare. La si perde di vista molto rapidamente e sarà impossibile ritrovarla."
+        "Dopo tanti maltrattamenti, era inevitabile. **{{pet}}** non ti rispetta e scappa via. Non riesci a trovarla e la perdi per sempre...",
+        "Dopo aver trascorso un po' di tempo con te, **{{pet}}** sembra non piacerti più e decide di scappare. Probabilmente non la rivedrete mai più.",
+        "Sembra che **{{pet}}** abbia trovato la sua anima gemella, che ti abbandona e ti lascia solo. Non la rivedrai mai più...",
+        "La mancanza di attenzione nei confronti di **{{pet}}** l'ha fatta scappare. La si perde di vista molto rapidamente e sarà impossibile ritrovarla."
       ],
       "loseLove_m": [
-        "{{pet}}Sembra che a ** ** non piaccia molto... Viaggiare con lui peggiora ulteriormente la relazione. Perde un po' di amore.",
-        "{{pet}}Proprio mentre vi esercitate a combattere, ** ** vi passa accanto. Inavvertitamente lo colpisci. Ora sembra che tu gli piaccia un po' meno.",
-        "{{pet}}Dopo una lunga passeggiata, ** ** ha il fiatone e non riesce a tenere il passo con voi. Non aspettarlo ha danneggiato la vostra relazione. Così sta perdendo un po' di amore...",
-        "{{pet}}Mentre vi avvicinate a una bancarella, ** ** fissa il cibo su una tavola. Nonostante la sua richiesta, decidete di proseguire per la vostra strada.{{pet}}** ** nutre rancore e sta perdendo un po' di fiducia in te."
+        "Sembra che a **{{pet}}** non piaccia molto... Viaggiare con lui peggiora ulteriormente la relazione. Perde un po' di amore.",
+        "Proprio mentre vi esercitate a combattere, **{{pet}}** vi passa accanto. Inavvertitamente lo colpisci. Ora sembra che tu gli piaccia un po' meno.",
+        "Dopo una lunga passeggiata, **{{pet}}** ha il fiatone e non riesce a tenere il passo con voi. Non aspettarlo ha danneggiato la vostra relazione. Così sta perdendo un po' di amore...",
+        "Mentre vi avvicinate a una bancarella, **{{pet}}** fissa il cibo su una tavola. Nonostante la sua richiesta, decidete di proseguire per la vostra strada. **{{pet}}** nutre rancore e sta perdendo un po' di fiducia in te."
       ],
       "loseLove_f": [
-        "{{pet}}Sembra che a ** ** non piaccia molto... Viaggiare con lei peggiora ulteriormente la relazione. Perde un po' di amore.",
-        "{{pet}}Proprio mentre stai esercitando le tue abilità di combattimento, ** ** ti passa accanto. Inavvertitamente la colpisci. Ora sembra che tu le piaccia un po' meno.",
-        "{{pet}}Dopo una lunga passeggiata, ** ** ha il fiatone e non riesce a tenere il passo con voi. Non aspettarla ha danneggiato il vostro rapporto. Quindi sta perdendo un po' di amore...",
-        "{{pet}}Mentre vi avvicinate a una bancarella, ** ** fissa il cibo su una tavola. Nonostante la sua richiesta, decidete di proseguire per la vostra strada.{{pet}}** ** è risentita e sta perdendo un po' di fiducia in lei."
+        "Sembra che a **{{pet}}** non piaccia molto... Viaggiare con lei peggiora ulteriormente la relazione. Perde un po' di amore.",
+        "Proprio mentre stai esercitando le tue abilità di combattimento, **{{pet}}** ti passa accanto. Inavvertitamente la colpisci. Ora sembra che tu le piaccia un po' meno.",
+        "Dopo una lunga passeggiata, **{{pet}}** ha il fiatone e non riesce a tenere il passo con voi. Non aspettarla ha danneggiato il vostro rapporto. Quindi sta perdendo un po' di amore...",
+        "Mentre vi avvicinate a una bancarella, **{{pet}}** fissa il cibo su una tavola. Nonostante la sua richiesta, decidete di proseguire per la vostra strada. **{{pet}}** è risentita e sta perdendo un po' di fiducia in lei."
       ],
       "nothing_m": [
         "Continuate il vostro viaggio accanto a **{{pet}}**. Non succede nulla di speciale."
@@ -1222,8 +1222,8 @@
         "Continuate il vostro viaggio accanto a **{{pet}}**. Non succede nulla di speciale."
       ]
     },
-    "randomAnimal_m": "{{randomAnimal}}a ** **",
-    "randomAnimal_f": "{{randomAnimal}}a ** **"
+    "randomAnimal_m": "un **{{randomAnimal}}**",
+    "randomAnimal_f": "una **{{randomAnimal}}**"
   },
   "class": {
     "attack": {
@@ -1298,7 +1298,7 @@
         "Le porge **la zuppa definitiva**, che lei mette via con cura."
       ],
       "ultimateFood_other": [
-        "{{count}} Le porge ** zuppe definitive**, che lei mette via con cura."
+        "Vi porge **{{count}} zuppe definitive**, che mettete via con cura."
       ],
       "fullUltimateFood": [
         "Vi offre le zuppe più buone. Purtroppo il suo magazzino è pieno e deve restituirle."
@@ -1310,7 +1310,7 @@
         "Giudicando che non siete abbastanza potenti da ottenere la sua merce gratuitamente, vi offre **un regalo**."
       ],
       "commonFood_other": [
-        "{{count}} Pensando che non siate abbastanza potenti per ottenere la sua merce gratuitamente, vi offre **dolci**."
+        "Pensando che non siate abbastanza potenti per ottenere la sua merce gratuitamente, vi offre **{{count}} dolcetti**."
       ],
       "fullCommonFood": [
         "Vedendo che non siete molto potenti, si rassegna ad offrirvi qualche dolcetto, ma purtroppo non avete più spazio sufficiente per prenderli. Continuate per la vostra strada delusi."
@@ -1488,24 +1488,24 @@
   },
   "fightPet": {
     "intro_male": [
-      "{{feralPet}} si trova faccia a faccia con un!",
-      "{{feralPet}}si incontra un .",
-      "{{feralPet}} si incontra una persona che sembra non volerla lasciar passare.",
-      "{{feralPet}} all'improvviso emettete uno squittio terrorizzato: c'è un uomo davanti a voi!",
-      "{{feralPet}}non sopportate la vista di un .",
-      "vedete una nuvola di polvere all'orizzonte che si avvicina pericolosamente... È {{feralPet}} !",
-      "notate un misterioso meccanismo... Incuriositi, decidete di attivarlo. {{feralPet}} Non ci vuole molto per pentirsi della propria decisione, però, quando dal nulla appare un'altra persona!",
-      "sentite un tonfo alle vostre spalle. {{feralPet}} Vi girate e vedete che vi sta fissando."
+      "vi trovate faccia a faccia con un {{feralPet}}!",
+      "incontrate un {{feralPet}}.",
+      "incrociate un {{feralPet}} che non sembra volervi lasciar passare.",
+      "all'improvviso emettete uno squittio terrorizzato: un {{feralPet}} è proprio davanti a voi!",
+      "restate interdetti alla vista di un {{feralPet}}.",
+      "vedete una nuvola di polvere all'orizzonte che si avvicina pericolosamente... È un {{feralPet}}!",
+      "notate un misterioso meccanismo... Incuriositi, decidete di attivarlo. Non ci mettete molto a pentirvene quando un {{feralPet}} appare dal nulla!",
+      "sentite un tonfo alle vostre spalle. Vi girate e scoprite un {{feralPet}} che vi fissa con insistenza."
     ],
     "intro_female": [
-      "{{feralPet}} si trova faccia a faccia con un!",
-      "{{feralPet}}si incontra un .",
-      "{{feralPet}} si incontra una persona che sembra non volerla lasciar passare.",
-      "{{feralPet}} all'improvviso emettete uno squittio terrorizzato: c'è un uomo davanti a voi!",
-      "{{feralPet}}non sopportate la vista di un .",
-      "vedete una nuvola di polvere all'orizzonte che si sta avvicinando pericolosamente... {{feralPet}} È una!",
-      "notate un misterioso meccanismo... Incuriositi, decidete di attivarlo. {{feralPet}} Non ci vuole molto per pentirsi della propria decisione, però, quando dal nulla appare un'altra persona!",
-      "sentite un tonfo alle vostre spalle. {{feralPet}} Vi girate e vedete che vi sta fissando."
+      "vi trovate faccia a faccia con una {{feralPet}}!",
+      "incontrate una {{feralPet}}.",
+      "incrociate una {{feralPet}} che non sembra volervi lasciar passare.",
+      "all'improvviso emettete uno squittio terrorizzato: una {{feralPet}} è proprio davanti a voi!",
+      "restate interdetti alla vista di una {{feralPet}}.",
+      "vedete una nuvola di polvere all'orizzonte che si avvicina pericolosamente... È una {{feralPet}}!",
+      "notate un misterioso meccanismo... Incuriositi, decidete di attivarlo. Non ci mettete molto a pentirvene quando una {{feralPet}} appare dal nulla!",
+      "sentite un tonfo alle vostre spalle. Vi girate e scoprite una {{feralPet}} che vi fissa con insistenza."
     ],
     "situation": [
       "La bestia sembra impossibile da calmare... Cercate di calmarvi e di pensare a un piano d'azione per sbarazzarvi di questo animale.",
@@ -1526,8 +1526,8 @@
       "Sarete inarrestabili! La vostra rabbia contro le creature malvagie è solo rafforzata da questo evento."
     ],
     "rageUpFormat": " {{rageUpDescription}} {emote:unitValues.rage} **Ragione ++**",
-    "customPetDisplay_male": "{{petId}}{emote:pets. .emoteMale}{{petName}} {{adjective}}** **",
-    "customPetDisplay_female": "{{petId}}{emote:pets. .emoteFemale}{{petName}} {{adjective}}** **",
+    "customPetDisplay_male": "{emote:pets.{{petId}}.emoteMale} **{{petName}} {{adjective}}**",
+    "customPetDisplay_female": "{emote:pets.{{petId}}.emoteFemale} **{{petName}} {{adjective}}**",
     "adjectives_male": [
       "faché",
       "affamati",
@@ -1752,20 +1752,20 @@
   },
   "shop": {
     "intro_m": [
-      "{{name}}Mentre state viaggiando, vi imbattete in . È un venditore ambulante e vi offre un'offerta speciale.",
-      "{{name}}Mentre percorrete la strada, vi trovate di fronte a , che vi fa subito un'offerta allettante.",
-      "{{name}} Mentre vi preparate a ripartire dopo una breve pausa, un uomo che si presenta come \"venditore ambulante\" vi propone uno scambio.",
-      "{{name}}Girando intorno a un masso, ci si trova faccia a faccia con un venditore ambulante di nome , che sembra vendere cose molto interessanti.",
-      "{{name}} Mentre state passeggiando tranquillamente, compare davanti a voi un carrello con l'insegna \" - super commerciante ambulante di oggetti\". La transazione inizia immediatamente.",
-      "A un certo punto del viaggio, un mercante vi chiama. {{name}} Dice di chiamarsi così e di avere alcuni oggetti che possono aiutarvi nella vostra avventura.",
-      "Dopo una lunga camminata, venite avvicinati da un uomo. {{name}} Apprendete che il suo nome è - un mercante di prim'ordine. Vi mostra rapidamente uno dei suoi numerosi articoli.",
-      "Durante una breve pausa contro un albero, un uomo si avvicina e si presenta come venditore ambulante. {{name}} L'uomo, che si chiama , sembra avere un'offerta allettante."
+      "Mentre state viaggiando, vi imbattete in {{name}}. È un venditore ambulante e vi offre un'offerta speciale.",
+      "Mentre percorrete la strada, vi trovate di fronte a {{name}}, che vi fa subito un'offerta allettante.",
+      "Mentre vi preparate a ripartire dopo una breve pausa, un uomo che si presenta come \"{{name}} - venditore ambulante\" vi propone uno scambio.",
+      "Girando intorno a un masso, ci si trova faccia a faccia con un venditore ambulante di nome {{name}}, che sembra vendere cose molto interessanti.",
+      "Mentre state passeggiando tranquillamente, compare davanti a voi un carrello con l'insegna \"{{name}} - super commerciante ambulante di oggetti\". La transazione inizia immediatamente.",
+      "A un certo punto del viaggio, un mercante vi chiama. Dice di chiamarsi {{name}} e di avere alcuni oggetti che possono aiutarvi nella vostra avventura.",
+      "Dopo lunghe ore di cammino, venite avvicinati da un uomo. Scoprite che si chiama {{name}} – mercante di prim'ordine. Vi mostra rapidamente uno dei suoi numerosi articoli.",
+      "Durante una breve pausa contro un albero, un uomo si avvicina e si presenta come venditore ambulante. L'uomo, che si chiama {{name}}, sembra avere un'offerta allettante."
     ],
     "intro_f": [
-      "{{name}} Mentre percorrete la strada, vi trovate di fronte a , che vi fa subito un'offerta allettante.",
+      "Mentre percorrete la strada, vi trovate di fronte a {{name}}, che vi fa subito un'offerta allettante.",
       "Viaggiando per le strade, ci si imbatte spesso in venditori ambulanti. Oggi è un commerciante chiamato {{name}} che ha qualcosa da offrirvi.",
-      "Durante il vostro viaggio, venite avvicinati da una mercante. {{name}} Dice di chiamarsi così e di avere alcuni oggetti che possono aiutarvi nella vostra avventura.",
-      "{{name}}Mentre percorrete la strada, vi imbattete in un carretto con un mercante di nome . Lei vi offre di comprare uno dei suoi oggetti, dicendo che potrebbe esservi utile nella vostra avventura."
+      "Durante il vostro viaggio, venite avvicinati da una mercante. Dice di chiamarsi {{name}} e di avere alcuni oggetti che possono aiutarvi nella vostra avventura.",
+      "Mentre percorrete la strada, vi imbattete in un carretto con un mercante di nome {{name}}. Lei vi offre di comprare uno dei suoi oggetti, dicendo che potrebbe esservi utile nella vostra avventura."
     ],
     "end": [
       "\n\n{{item}} | `{{price, number}} {emote:unitValues.money}`\n\n**Tipo :** {{type}}"
@@ -1909,7 +1909,7 @@
     ],
     "newPetSeen_m": [
       "Alla vista del vostro nobile compagno **{{pet}}**, gli occhi del vecchio saggio si illuminano di pura gioia. Un sorriso radioso illumina il suo volto segnato dalle intemperie e, in un impeto di gratitudine per questo momento di grazia, vi porge {{reward}}. Continuate il vostro viaggio, benedetti da questo incontro.",
-      "Talvar si inginocchia con una riverenza quasi religiosa, le mani callose appoggiate sulle ginocchia. Guarda **{{pet}}** in rispettoso silenzio, senza osare disturbare la maestosità del momento. Un sorriso beato gli distende le labbra mentre vi porge {{reward}}e poi si incammina con leggerezza, con l'anima in pace.",
+      "Talvar si inginocchia con una riverenza quasi religiosa, le mani callose appoggiate sulle ginocchia. Guarda **{{pet}}** in rispettoso silenzio, senza osare disturbare la maestosità del momento. Un sorriso beato gli distende le labbra mentre vi porge {{reward}} e poi si incammina con leggerezza, con l'anima in pace.",
       "I suoi occhi ti sfiorano appena, completamente rapiti dalla presenza di **{{pet}}**. Il suo volto è trasfigurato dalla meraviglia. Congelato in silenziosa contemplazione, la sua bocca rimane semiaperta, colta dall'emozione. Lentamente, con la solennità di un pellegrino davanti a una sacra reliquia, china il capo. Il suo cuore visibilmente toccato da questa grazia, vi offre {{reward}} prima di allontanarsi silenziosamente, pieno di serenità.",
       "Non appena vede **{{pet}}** accanto a voi, la metamorfosi è sorprendente: i suoi occhi si illuminano di una luminosità mistica e un sorriso estatico trasfigura i suoi lineamenti. Si alza in piedi con una nuova dignità e vi regala {{reward}} come omaggio a questa incantevole visione. Poi, appagato come un uomo che ha intravisto il paradiso, si allontana. Il vostro viaggio riprende, segnato da questa benedizione inaspettata.",
       "Quando **{{pet}}** entra nel suo campo visivo, Talvar emette un'esclamazione di gioia. I suoi occhi si allargano per l'ammirazione, mentre osserva ogni dettaglio del vostro compagno con un fascino infantile. Lacrime di gioia gli solcano le palpebre rugose. Tremando per l'emozione, porge {{reward}} come offerta a questa bellezza vivente, poi si allontana mormorando benedizioni.",
@@ -1921,7 +1921,7 @@
     ],
     "newPetSeen_f": [
       "Alla vista del vostro nobile compagno **{{pet}}**, gli occhi del vecchio saggio si illuminano di pura gioia. Un sorriso radioso illumina il suo volto segnato dalle intemperie e, in un impeto di gratitudine per questo momento di grazia, vi porge {{reward}}. Continuate il vostro viaggio, benedetti da questo incontro.",
-      "Talvar si inginocchia con una riverenza quasi religiosa, le mani callose appoggiate sulle ginocchia. Guarda **{{pet}}** in rispettoso silenzio, senza osare disturbare la maestosità del momento. Un sorriso beato gli distende le labbra mentre vi porge {{reward}}e poi si incammina con leggerezza, con l'anima in pace.",
+      "Talvar si inginocchia con una riverenza quasi religiosa, le mani callose appoggiate sulle ginocchia. Guarda **{{pet}}** in rispettoso silenzio, senza osare disturbare la maestosità del momento. Un sorriso beato gli distende le labbra mentre vi porge {{reward}} e poi si incammina con leggerezza, con l'anima in pace.",
       "I suoi occhi ti sfiorano appena, completamente rapiti dalla presenza di **{{pet}}**. Il suo volto è trasfigurato dalla meraviglia. Congelato in silenziosa contemplazione, la sua bocca rimane semiaperta, colta dall'emozione. Lentamente, con la solennità di un pellegrino davanti a una sacra reliquia, china il capo. Il suo cuore visibilmente toccato da questa grazia, vi offre {{reward}} prima di allontanarsi silenziosamente, pieno di serenità.",
       "Non appena vede **{{pet}}** accanto a voi, la metamorfosi è sorprendente: i suoi occhi si illuminano di una luminosità mistica e un sorriso estatico trasfigura i suoi lineamenti. Si alza in piedi con una nuova dignità e vi regala {{reward}} come omaggio a questa incantevole visione. Poi, appagato come un uomo che ha intravisto il paradiso, si allontana. Il vostro viaggio riprende, segnato da questa benedizione inaspettata.",
       "Quando **{{pet}}** entra nel suo campo visivo, Talvar emette un'esclamazione di gioia. I suoi occhi si allargano per l'ammirazione, mentre osserva ogni dettaglio del vostro compagno con un fascino infantile. Lacrime di gioia gli solcano le palpebre rugose. Tremando per l'emozione, porge {{reward}} come offerta a questa bellezza vivente, poi si allontana mormorando benedizioni.",
@@ -1937,7 +1937,7 @@
       "L'apparizione di **{{pet}}** risveglia in Talvar un'eco di déjà vu, ma la sua meraviglia rimane intatta. Osserva con rinnovata attenzione la vitalità che irradia il tuo protetto. I suoi occhi brillano di soddisfazione per questa prova vivente della tua eccellenza come guardiano. Le sue calorose congratulazioni accompagnano la sua partenza, segnando la sua reputazione di maestro esemplare.",
       "Alla vista di **{{pet}}**, Talvar strizza gli occhi con la sagacia di chi ha visto mille creature. Riconosce la specie, ma si meraviglia dell'individualità unica del vostro compagno. La sua voce profonda risuona di approvazione quando elogia la trasformazione positiva che osserva. Le sue parole di incoraggiamento vi accompagneranno a lungo, a testimonianza dei vostri progressi nell'arte della cura degli animali.",
       "Non appena **{{pet}}** si presenta, la memoria di Talvar si risveglia, ma la sua ammirazione non vacilla. Fa paragoni mentali con i suoi ricordi precedenti, notando con piacere il miglioramento del benessere del vostro protetto. Il suo sorriso di approvazione premia i vostri sforzi costanti. Vi dà qualche consiglio prezioso prima di lasciarvi proseguire per la vostra strada, arricchiti dalla sua saggezza.",
-      "Quando appare{{pet}}**, Talvar china il capo pensieroso. Pur avendo già incontrato questa specie in passato, celebra il rapporto unico che avete instaurato con il vostro compagno. I suoi occhi brillano di orgoglio per questa dimostrazione di amore animale. Le sue parole di incoraggiamento riecheggiano a lungo dopo la vostra partenza, incidendo in voi l'importanza della vostra missione.",
+      "Quando appare **{{pet}}**, Talvar china il capo pensieroso. Pur avendo già incontrato questa specie in passato, celebra il rapporto unico che avete instaurato con il vostro compagno. I suoi occhi brillano di orgoglio per questa dimostrazione di amore animale. Le sue parole di incoraggiamento riecheggiano a lungo dopo la vostra partenza, incidendo in voi l'importanza della vostra missione.",
       "L'arrivo di **{{pet}}** provoca un momento di riflessione in Talvar. La sua saggezza ancestrale gli permette di apprezzare i progressi compiuti da quando lo ha incontrato per la prima volta. Si meraviglia della trasformazione del vostro compagno sotto le vostre attente cure. Le sue sincere congratulazioni sono accompagnate da un'amichevole pacca sulla spalla, che suggella il tuo status di protettore riconosciuto.",
       "Nel momento in cui **{{pet}}** si presenta, Talvar sorride con la tenerezza di un nonno che si riunisce all'amato nipote. Sebbene abbia familiarità con questa specie, è lieto di vedere come il tuo protetto stia chiaramente sbocciando. La sua benedizione paterna ti accompagna, a testimonianza della tua evoluzione verso la perfetta padronanza dell'arte di prendersi cura delle creature.",
       "Non appena appare **{{pet}}**, un lampo di riconoscimento attraversa gli occhi di Talvar. Lo confronta silenziosamente con i suoi ricordi, assaporando i progressi compiuti. La sua calorosa approvazione premia la vostra perseveranza sulla strada della protezione degli animali. Le sue parole di saggezza vi guideranno per molto tempo ancora, un faro di luce nella vostra ricerca della perfezione.",
@@ -1985,13 +1985,13 @@
       "Talvar strizza l'occhio a **{{pet}}**, poi scuote vigorosamente la testa. Brontola che ha già visto un familiare come questo, ma questo è... diverso. Gira intorno alla creatura, perplesso, borbottando che è come vedere un riflesso che non corrisponde all'originale. Vi congeda con un gesto della mano, chiaramente disturbato da questa anomalia.",
       "Il vecchio nano si ferma di botto quando scorge **{{pet}}**. Le sue sopracciglia folte si aggrottano mentre esamina la creatura da ogni angolazione. Dichiara di conoscere questo tipo di famiglio, di averlo già ammirato in passato, ma che emana una strana aura, come se esistesse in due luoghi contemporaneamente. Borbotta alcune parole incomprensibili e vi fa cenno di proseguire.",
       "Alla vista di **{{pet}}**, Talvar fece un passo indietro, con lo sguardo turbato. Afferma di aver già visto questa specie in passato, ma questo compagno sembra nebuloso, irreale. Allunga esitante una mano verso la creatura prima di ritirarla bruscamente, come se avesse toccato qualcosa di soprannaturale. Con voce incerta vi augura buon viaggio.",
-      "Il saggio nano osserva{{pet}}** con insolito sospetto. Confida di aver già avuto il piacere di ammirare un familiare di questo tipo, ma che questo lo mette a disagio. Mormora che questa creatura sembra essere lì senza esserci davvero, come un'eco o un'ombra vivente. Scuote la testa e si allontana, lasciandosi sfuggire che deve meditare su questo mistero."
+      "Il saggio nano osserva **{{pet}}** con insolito sospetto. Confida di aver già avuto il piacere di ammirare un familiare di questo tipo, ma che questo lo mette a disagio. Mormora che questa creatura sembra essere lì senza esserci davvero, come un'eco o un'ombra vivente. Scuote la testa e si allontana, lasciandosi sfuggire che deve meditare su questo mistero."
     ],
     "clonePetAlreadySeen_f": [
       "Talvar strizza l'occhio a **{{pet}}**, poi scuote vigorosamente la testa. Brontola che ha già visto una creatura del genere in passato, ma questa è... diversa. Gira intorno alla creatura, perplesso, borbottando che è come vedere un riflesso che non corrisponde all'originale. Vi congeda con un gesto della mano, chiaramente disturbato da questa anomalia.",
       "Il vecchio nano si ferma di botto quando scorge **{{pet}}**. Le sue sopracciglia folte si aggrottano mentre esamina la creatura da ogni angolazione. Dichiara di conoscere questo tipo di famiglio, di averlo già ammirato in passato, ma che emana una strana aura, come se esistesse in due luoghi contemporaneamente. Borbotta alcune parole incomprensibili e vi fa cenno di proseguire.",
       "Alla vista di **{{pet}}**, Talvar fece un passo indietro, con lo sguardo turbato. Afferma di aver già contemplato questa specie in passato, ma questo compagno sembra sfocato, irreale. Allunga esitante una mano verso la creatura prima di ritirarla bruscamente, come se avesse toccato qualcosa di soprannaturale. Con voce incerta vi augura buon viaggio.",
-      "Il saggio nano osserva{{pet}}** con insolito sospetto. Confida di aver già avuto il piacere di ammirare una creatura di questo tipo, ma che questa lo mette a disagio. Mormora che questa creatura sembra essere lì senza essere realmente lì, come un'eco o un'ombra vivente. Scuote la testa e si allontana, lasciandosi sfuggire che deve meditare su questo mistero."
+      "Il saggio nano osserva **{{pet}}** con insolito sospetto. Confida di aver già avuto il piacere di ammirare una creatura di questo tipo, ma che questa lo mette a disagio. Mormora che questa creatura sembra essere lì senza essere realmente lì, come un'eco o un'ombra vivente. Scuote la testa e si allontana, lasciandosi sfuggire che deve meditare su questo mistero."
     ],
     "badge": [
       "Lo sguardo di Talvar si fa serio, poi si illumina di un barlume di orgoglio. Ogni gesto, ogni espressione tradisce una sincera ammirazione. Riconosce pienamente il valore delle tue azioni, lodando il tuo coraggio, il tuo discernimento e il rispetto che hai dimostrato verso le creature. In segno di apprezzamento, vi regala il distintivo {emote:badges.animal_lover}, un dono dal grande significato. Questo segno di stima suggella il vostro legame. Vi lasciate in un silenzio carico di rispetto, uniti da una tacita comprensione condivisa solo da coloro che hanno lavorato per una causa più grande di loro."
@@ -2251,7 +2251,7 @@
   "badPet": {
     "intro_male": [
       "Un nano tarchiato emerge da una roccia, con la barba rossa arruffata e gli occhi pieni di odio viscerale. Alla vista di **{{pet}}**, sputa a terra con disgusto e brandisce un bastone nodoso. Il vostro compagno indietreggia, con le orecchie incollate al cranio. Lo straniero si presenta come Moltiar e giura di non avere nulla a che fare con il fratello adoratore di insetti.",
-      "Una voce rauca e arrabbiata vi chiama all'improvviso. Un nano con una vecchia cicatrice sul volto si fa avanti, con gli occhi iniettati di sangue fissi su{{pet}}** con furia. Fa roteare una mazza chiodata in un gesto minaccioso. Il vostro compagno trema tutto.",
+      "Una voce rauca e arrabbiata vi chiama all'improvviso. Un nano con una vecchia cicatrice sul volto si fa avanti, con gli occhi iniettati di sangue fissi su **{{pet}}** con furia. Fa roteare una mazza chiodata in un gesto minaccioso. Il vostro compagno trema tutto.",
       "Emergendo da dietro una formazione rocciosa, un nano dall'aspetto folle si pianta davanti a voi, bloccandovi il cammino. La sua mano destra porta le cicatrici di un antico morso. Fissa **{{pet}}** con odio bruciante ed estrae un pugnale scheggiato. Moltiar brontola che, a differenza di suo fratello Talvar, sa riconoscere una seccatura quando la vede.",
       "Un ringhio gutturale vi spaventa. Un nano corpulento emerge da una fessura, con la barba intrecciata che scintilla di perline d'osso. Non appena scorge **{{pet}}**, il suo volto si contorce per il disgusto. Vi punta contro un dito accusatore, mentre con l'altra mano impugna saldamente un'ascia arrugginita.",
       "Il vostro cammino viene improvvisamente bloccato da una figura tozza e ostile. Il nano ha un'espressione di pura repulsione quando scopre **{{pet}}** accanto a voi. Una vecchia ferita gli attraversa l'avambraccio, a testimonianza di un passato doloroso. Raccoglie un martello da guerra. Moltiar ringhia che non lascerà che queste ripugnanti creature vaghino per le sue terre, a prescindere da ciò che può pensare il suo ingenuo fratello.",
@@ -2263,7 +2263,7 @@
     ],
     "intro_female": [
       "Un nano tarchiato emerge da una roccia, con la barba rossa arruffata e gli occhi pieni di odio viscerale. Alla vista di **{{pet}}**, sputa a terra con disgusto e brandisce un bastone nodoso. La tua amica indietreggia, con le orecchie incollate al cranio. Lo straniero si presenta come Moltiar e giura di non avere nulla a che fare con il fratello adoratore di insetti.",
-      "Una voce rauca e arrabbiata vi chiama all'improvviso. Un nano con una vecchia cicatrice sul volto si fa avanti, con gli occhi iniettati di sangue fissi su{{pet}}** con furia. Fa roteare una mazza chiodata in un gesto minaccioso. Il vostro amico trema tutto.",
+      "Una voce rauca e arrabbiata vi chiama all'improvviso. Un nano con una vecchia cicatrice sul volto si fa avanti, con gli occhi iniettati di sangue fissi su **{{pet}}** con furia. Fa roteare una mazza chiodata in un gesto minaccioso. Il vostro amico trema tutto.",
       "Emergendo da dietro una formazione rocciosa, un nano dall'aspetto folle si pianta davanti a voi, bloccandovi il cammino. La sua mano destra porta le cicatrici di un antico morso. Fissa **{{pet}}** con odio bruciante ed estrae un pugnale scheggiato. Moltiar brontola che, a differenza di suo fratello Talvar, sa riconoscere una seccatura quando la vede.",
       "Un ringhio gutturale vi spaventa. Un nano corpulento emerge da una fessura, con la barba intrecciata che scintilla di perline d'osso. Non appena scorge **{{pet}}**, il suo volto si contorce per il disgusto. Vi punta contro un dito accusatore, mentre con l'altra mano impugna saldamente un'ascia arrugginita.",
       "Il vostro cammino viene improvvisamente bloccato da una figura tozza e ostile. Il nano ha un'espressione di pura repulsione quando scopre **{{pet}}** accanto a voi. Una vecchia ferita gli attraversa l'avambraccio, a testimonianza di un passato doloroso. Raccoglie un martello da guerra. Moltiar ringhia che non lascerà che queste ripugnanti creature vaghino per le sue terre, a prescindere da ciò che può pensare il suo ingenuo fratello.",
@@ -2297,20 +2297,20 @@
     "outcomes": {
       "intimidate": {
         "success_male": [
-          "Obbedendo al tuo comando,{{pet}}** si alza in tutta la sua altezza ed emette un ruggito impressionante. Moltiar, sorpreso da questa dimostrazione di forza, fa un passo indietro instabile e borbotta qualche insulto mentre si allontana con riluttanza. Il vostro compagno vi guarda con orgoglio.",
+          "Obbedendo al tuo comando, **{{pet}}** si alza in tutta la sua altezza ed emette un ruggito impressionante. Moltiar, sorpreso da questa dimostrazione di forza, fa un passo indietro instabile e borbotta qualche insulto mentre si allontana con riluttanza. Il vostro compagno vi guarda con orgoglio.",
           "Adottando un atteggiamento minaccioso, **{{pet}}** ringhia con sorprendente ferocia contro il nano ostile. Quest'ultimo, vedendo che lo scontro potrebbe diventare spiacevole, sputa un ultimo insulto prima di ritirarsi. Il tuo compagno sembra soddisfatto di aver tenuto testa all'aggressore."
         ],
         "success_female": [
-          "Obbedendo al tuo comando,{{pet}}** si alza in tutta la sua altezza ed emette un ruggito impressionante. Moltiar, sorpreso da questa dimostrazione di forza, fa un passo indietro instabile e borbotta qualche insulto mentre si allontana con riluttanza. Il tuo amico ti guarda con orgoglio.",
+          "Obbedendo al tuo comando, **{{pet}}** si alza in tutta la sua altezza ed emette un ruggito impressionante. Moltiar, sorpreso da questa dimostrazione di forza, fa un passo indietro instabile e borbotta qualche insulto mentre si allontana con riluttanza. Il tuo amico ti guarda con orgoglio.",
           "Adottando un atteggiamento minaccioso, **{{pet}}** ringhia con sorprendente ferocia contro il nano ostile. Quest'ultimo, vedendo che lo scontro potrebbe diventare spiacevole, sputa un ultimo insulto prima di ritirarsi. Il tuo amico sembra soddisfatto di aver tenuto testa all'aggressore."
         ],
         "fail_male": [
           "Obbedendo al tuo ordine, **{{pet}}** tenta di apparire minaccioso, ma il nano scoppia in una risata crudele davanti a questa dimostrazione patetica. Brandisce il suo bastone e il tuo compagno arretra precipitosamente, umiliato.",
-          "Cercando di apparire minaccioso,{{pet}}** riesce solo a divertire il nano, che lo prende a calci. Il vostro compagno strilla di dolore e vi lancia un'occhiata di rimprovero per averlo esposto in quel modo."
+          "Cercando di apparire minaccioso, **{{pet}}** riesce solo a divertire il nano, che lo prende a calci. Il vostro compagno strilla di dolore e vi lancia un'occhiata di rimprovero per averlo esposto in quel modo."
         ],
         "fail_female": [
           "Obbedendo al tuo ordine, **{{pet}}** cerca di apparire minaccioso, ma il nano scoppia in una risata crudele per questa patetica esibizione. Brandisce il bastone e il tuo amico indietreggia, umiliato.",
-          "Cercando di apparire minacciosa,{{pet}}** riesce solo a divertire il nano, che la prende a calci. La tua amica strilla di dolore e ti guarda con rimprovero per averla esposta in quel modo."
+          "Cercando di apparire minacciosa, **{{pet}}** riesce solo a divertire il nano, che la prende a calci. La tua amica strilla di dolore e ti guarda con rimprovero per averla esposta in quel modo."
         ]
       },
       "plead": {
@@ -2648,7 +2648,7 @@
     "stories": [
       "si nota {{pet}}, l'animale domestico di **{{owner}}**, che trotterella felicemente lungo il vostro stesso sentiero. Mentre vi passa accanto, lascia cadere dalla bocca un oggetto luccicante. Lo raccogliete: è un {emote:unitValues.token} **jeton**!",
       "incontrate {{pet}} de **{{owner}}** sul vostro cammino. Il familiare sembra riconoscervi e lascia cadere un **jeton** ai vostri piedi {emote:unitValues.token} prima di proseguire.",
-      "Un rumore di passi attira la vostra attenzione. Scoprite {{pet}}, l'animale domestico di{{owner}}, che galoppa lungo il vostro stesso sentiero. Vedendovi, l'animale si ferma ed emette un {emote:unitValues.token} **jeton** dal suo pelo prima di ripartire.",
+      "Un rumore di passi attira la vostra attenzione. Scoprite {{pet}}, l'animale domestico di **{{owner}}**, che galoppa lungo il vostro stesso sentiero. Vedendovi, l'animale si ferma ed emette un {emote:unitValues.token} **jeton** dal suo pelo prima di ripartire.",
       "notate {{pet}} de **{{owner}}** che cammina tranquillamente non lontano da voi. L'animale da spedizione vi scorge e, con un gesto amichevole, fa rotolare un {emote:unitValues.token} **jeton** nella vostra direzione.",
       "Una sagoma familiare emerge in lontananza: è {{pet}}, l'animale domestico di **{{owner}}**, in spedizione. Si unisce a voi brevemente e lascia cadere un {emote:unitValues.token} **jeton** dal collare prima di continuare la sua missione."
     ]

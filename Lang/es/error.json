@@ -59,8 +59,8 @@
   "interactionNotForYou": "Esta interacción no es para ti.",
   "playerBlocked": "¡No puede hacerlo porque tiene una acción pendiente ({{reasons}}) !",
   "playerDoesntExist": "El jugador solicitado aún no ha empezado a jugar.",
-  "titleBlocked": "{{pseudo}}¡esta persona está bloqueada!",
-  "titleCanceled": "{{pseudo}}¡cancelación tenida en cuenta!",
+  "titleBlocked": "{{pseudo}}, ¡esta persona está bloqueada!",
+  "titleCanceled": "{{pseudo}}, ¡cancelación tenida en cuenta!",
   "titleDidntWork": "{{pseudo}}, hmmm... ¡No funcionó!",
   "guildDoesntExist": "No se han encontrado gremios.",
   "guildAlreadyExist": "El nombre de gremio que has elegido ya está en uso.",
@@ -68,9 +68,9 @@
   "alreadyInAGuild": "Ya perteneces a un gremio.",
   "petDoesntExist": "No se encontraron mascotas.",
   "pleaseWaitForHeal": "Por favor, espere hasta que su condición se haya curado antes de continuar jugando: {{time}}",
-  "pleaseWaitForHisHeal": "{{time}}Por favor, espere hasta el final de la atención para su estado de deterioro:",
-  "notEnoughMoney": "No tienes dinero suficiente para llevar a cabo esta acción. {{money, number}} Te falta dinero {emote:unitValues.money}.",
-  "cooldownPetFree": "Sólo puedes liberar una mascota por hora. {{remainingTime}}Puedes liberar otra .",
+  "pleaseWaitForHisHeal": "Por favor, espera a que termine el tratamiento de su alteración de estado: {{time}}",
+  "notEnoughMoney": "No tienes dinero suficiente para llevar a cabo esta acción. Te faltan {{money, number}} {emote:unitValues.money}.",
+  "cooldownPetFree": "Sólo puedes liberar una mascota por hora. Puedes liberar otra {{remainingTime}}.",
   "unknownPlayer": "Nombre de usuario 404",
   "petNickNotValid": "Las normas para poner nombre a una mascota son las siguientes:\n$t(error:stringRules)",
   "guildDescriptionNotValid": "Las normas para describir un gremio son las siguientes:\n$t(error:stringRules)",
@@ -162,11 +162,11 @@
       "other": "{{pseudo}} ¡está envenenado!"
     },
     "notStartedHint": {
-      "self": "{command:report} ¡Utiliza el mando para comenzar tu aventura!",
+      "self": "¡Utiliza el comando {command:report} para comenzar tu aventura!",
       "other": "Imposible realizar esta acción."
     },
     "deadHint": {
-      "self": "{command:respawn} Puedes utilizar el comando para seguir jugando.",
+      "self": "Puedes revivir utilizando el comando {command:respawn} para seguir jugando.",
       "other": "Imposible realizar esta acción."
     }
   },
