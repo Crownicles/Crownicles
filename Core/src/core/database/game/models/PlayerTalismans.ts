@@ -32,13 +32,17 @@ export class PlayerTalismans extends Model {
  */
 export class PlayerTalismansManager {
 	/**
-	 * Get the talismans of a player
+	 * Get the talismans of a player, created on their first read. Several quests read them together: the creation ignores a row
+	 * another read just inserted, where `findOrCreate` fails with ER_CHECKREAD under MariaDB snapshot isolation
 	 * @param playerId
 	 */
 	public static async getOfPlayer(playerId: number): Promise<PlayerTalismans> {
-		return (await PlayerTalismans.findOrCreate({
-			where: { playerId }
-		}))[0];
+		const talismans = await PlayerTalismans.findByPk(playerId);
+		if (talismans) {
+			return talismans;
+		}
+		await PlayerTalismans.bulkCreate([{ playerId }], { ignoreDuplicates: true });
+		return await PlayerTalismans.findByPk(playerId, { rejectOnEmpty: true });
 	}
 }
 
