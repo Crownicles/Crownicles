@@ -61,6 +61,7 @@ import { FightActionController } from "../../../../src/core/fights/actions/Fight
 import { PVEConstants } from "../../../../../Lib/src/constants/PVEConstants";
 import { required } from "../FightTestData";
 import { Effect } from "../../../../../Lib/src/types/Effect";
+import { FIGHT_STARTING_STATE_OUTCOMES } from "../../../../../Lib/src/types/FightAffection";
 
 function buildPlayer(level = 20): Player {
 	return {
@@ -536,5 +537,22 @@ describe("PlayerFighter with consequences", () => {
 
 			expect(Maps.getGuildMembersOnPveIsland).not.toHaveBeenCalled();
 		});
+	});
+
+	it("fights with the imposed affection instead of the one of the player", async () => {
+		const player = buildPlayer();
+		vi.mocked(player.getAffection).mockReturnValue(Effect.DRUNK);
+		const fighter = new PlayerFighter(player, playerClass, { imposedAffection: Effect.INJURED });
+
+		await fighter.loadStats();
+
+		expect(fighter.getAffection()).toEqual({
+			affectionId: Effect.INJURED.id,
+			startingState: {
+				alterationId: FightConstants.FIGHT_ACTIONS.ALTERATION.BLEEDING, outcome: FIGHT_STARTING_STATE_OUTCOMES.SET
+			},
+			backgroundEffects: []
+		});
+		expect(fighter.getAttack()).toBe(10);
 	});
 });

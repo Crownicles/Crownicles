@@ -99,7 +99,10 @@ export enum NumberChangeReason {
 	// Death rework (#5189): the repair bill of /respawn and the repayments of the debt at the notary
 	REPAIR_BILL,
 	DEBT_REPAYMENT,
-	DOCTOR
+	DOCTOR,
+
+	// Crystals of the veil talisman set by the royal blacksmith (#5196)
+	VEIL_SETTING
 }
 
 export enum ShopItemType {

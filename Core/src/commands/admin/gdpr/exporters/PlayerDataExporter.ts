@@ -303,6 +303,9 @@ async function exportMiscData(
 				hasTalisman: talismans.hasTalisman,
 				hasCloneTalisman: talismans.hasCloneTalisman,
 				hasRemoteHarvestTalisman: talismans.hasRemoteHarvestTalisman,
+				hasVeilTalisman: talismans.hasVeilTalisman,
+				veilQuestStep: talismans.veilQuestStep,
+				veilQuestStepDate: talismans.veilQuestStepDate,
 				createdAt: talismans.createdAt,
 				updatedAt: talismans.updatedAt
 			}

@@ -168,6 +168,7 @@ const ANSWERS: [ReportPacketName, object, string[]][] = [
 	["CommandReportRoyalBlacksmithUpgradeRes", {
 		itemCategory: 0, upgradeCost: 1000, materialsCost: 300, gemCost: 5, boughtMaterials: true
 	}, ["combler vos matériaux manquants", "**300**"]],
+	["CommandReportRoyalBlacksmithVeilSettingRes", { price: 30000 }, ["retrouver Brann"]],
 	["CommandReportRoyalBlacksmithNotEnoughMoneyRes", { missingMoney: 10 }, ["**10**"]],
 	["CommandReportRoyalBlacksmithNotEnoughGemsRes", { missingGems: 3 }, ["**3**"]],
 	["CommandReportRoyalBlacksmithMissingMaterialsRes", {}, ["matériaux précis"]],

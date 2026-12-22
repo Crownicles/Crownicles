@@ -133,6 +133,8 @@ import { ReactionCollectorGardenerData } from "../../../../Lib/src/packets/inter
 import { gardenerCollector } from "../../smallEvents/gardener";
 import { ReactionCollectorRecipeShopSmallEventData } from "../../../../Lib/src/packets/interaction/ReactionCollectorRecipeShopSmallEvent";
 import { recipeShopCollector } from "../../smallEvents/recipeShop";
+import { ReactionCollectorArenaVeteranDuelData } from "../../../../Lib/src/packets/interaction/ReactionCollectorArenaVeteranDuel";
+import { arenaVeteranDuelCollector } from "../../smallEvents/arenaVeteran";
 
 // Needed because we need to accept any parameter
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -214,6 +216,7 @@ export default class ReactionCollectorHandler {
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorEquipData.name, equipCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorGardenerData.name, gardenerCollector);
 		ReactionCollectorHandler.collectorMap.set(ReactionCollectorRecipeShopSmallEventData.name, recipeShopCollector);
+		ReactionCollectorHandler.collectorMap.set(ReactionCollectorArenaVeteranDuelData.name, arenaVeteranDuelCollector);
 	}
 
 	@packetHandler(ReactionCollectorCreationPacket)

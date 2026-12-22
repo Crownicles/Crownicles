@@ -1888,6 +1888,10 @@
     "leviathan": {
       "name": "Leviatã",
       "description": "O senhor indiscutível dos oceanos, capaz de invocar relâmpagos celestiais e desencadear dilúvios apocalípticos. As suas presas afiadas rasgam tudo no seu caminho, e a sua fome sepulcral é insaciável. Por vezes, levado por uma fúria cega, gera um turbilhão tão violento que deixa atrás de si apenas um rasto de destroços e silêncio."
+    },
+    "sorren": {
+      "name": "Sorren",
+      "description": "Um duelista frio e rápido, que tirou a Brann o título de campeão da arena. Observa longamente o adversário e ataca onde ele já está ferido."
     }
   },
   "objects": {
@@ -2428,7 +2432,8 @@
   "talisman": {
     "anchor": "{emote:expedition.talisman} **Talismã de Ancoragem",
     "clone": "{emote:expedition.cloneTalisman} **Talismã de clonagem",
-    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Sylvester Heart**"
+    "remoteHarvest": "{emote:city.gardenStatus.remoteHarvestTalisman} **Sylvester Heart**",
+    "veil": "{emote:expedition.veilTalisman} **Talismã do Véu**"
   },
   "ordinals": {
     "get_feminine_ordinal_one": "1º",

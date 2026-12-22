@@ -374,6 +374,12 @@ export class ReactionCollectorCityData extends ReactionCollectorData {
 
 		/** Player gems snapshot for UI display. */
 		playerGems: number;
+
+		/** Crystals of the veil talisman to set, offered whatever the status during this step of its quest only. */
+		veilSetting?: {
+			price: number;
+			canAfford: boolean;
+		};
 	};
 
 	/**
@@ -642,6 +648,9 @@ export class ReactionCollectorRoyalBlacksmithUpgradeReaction extends ReactionCol
 	buyMaterials!: boolean;
 }
 
+/** Reaction for having the crystals of the veil talisman set by the Royal Blacksmith */
+export class ReactionCollectorRoyalBlacksmithVeilSettingReaction extends ReactionCollectorReaction {}
+
 /** Reaction for harvesting all ready plants from the garden */
 export class ReactionCollectorGardenHarvestReaction extends ReactionCollectorReaction {}
 
@@ -703,6 +712,7 @@ type CityReaction =
 	| ReactionCollectorScrapDealerRecycleReaction
 	| ReactionCollectorRoyalBlacksmithMenuReaction
 	| ReactionCollectorRoyalBlacksmithUpgradeReaction
+	| ReactionCollectorRoyalBlacksmithVeilSettingReaction
 	| ReactionCollectorGardenHarvestReaction
 	| ReactionCollectorGardenWaterReaction
 	| ReactionCollectorGardenCompostReaction
@@ -980,7 +990,15 @@ export class ReactionCollectorCity extends ReactionCollector {
 			})
 		]);
 
-		return [menuReaction, ...upgradeReactions];
+		const veilSettingReactions = this.data.royalBlacksmith.veilSetting
+			? [this.buildReaction(ReactionCollectorRoyalBlacksmithVeilSettingReaction, {})]
+			: [];
+
+		return [
+			menuReaction,
+			...upgradeReactions,
+			...veilSettingReactions
+		];
 	}
 
 	private buildApartmentNotaryReactions(): {

@@ -65,7 +65,8 @@
     "description": "¡Has sido puesto en libertad por **{{freedByPlayer}}** !"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} ¡Has sido atacado por **{{attackerPseudo}}** ! Averigua el resultado de este combate usando el comando `/historyfight`."
+    "description": "{emote:fightCommand.crossedSwords} ¡Has sido atacado por **{{attackerPseudo}}** ! Averigua el resultado de este combate usando el comando `/historyfight`.",
+    "veilHint": "\nCon un Talismán del Velo, esta afección no habría cambiado nada en tu defensa."
   },
   "gdprExport": {
     "title": "Exportación de RGPD completada",

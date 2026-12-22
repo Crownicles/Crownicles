@@ -663,7 +663,8 @@
     "talismans": {
       "anchorTalisman": "$t(models:talisman.anchor) - Permite-lhe enviar o seu animal de estimação numa expedição",
       "cloneTalisman": "$t(models:talisman.clone) - O seu animal de estimação ajudá-lo-á a defender-se e a lidar com pequenos incidentes, mesmo em expedições.",
-      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permite-lhe colher a sua horta à distância através de {command:garden}."
+      "remoteHarvestTalisman": "$t(models:talisman.remoteHarvest) - Permite-lhe colher a sua horta à distância através de {command:garden}.",
+      "veilTalisman": "$t(models:talisman.veil) - A sua afeção já não conta quando um jogador o ataca"
     },
     "talismanNotOwned": "{emote:inventory.empty} **Sem artefactos",
     "randomItemTitle": "{{pseudo}}encontraste alguma coisa!",
@@ -1204,6 +1205,10 @@
         "descriptionReady": "{emote:city.services.royalBlacksmith} O ferreiro real reconhece-te como um dos seus e mostra as suas ferramentas incrustadas em ouro. Ele aceita melhorar o seu equipamento de nível 4 até ao **nível 5**, em troca de ouro, materiais **e** gemas.\n\n{emote:unitValues.money} **{{money, number}}** {emote:unitValues.money} · {emote:unitValues.gem} **{{gems, number}}** {emote:unitValues.gem}",
         "upgradeLabel": "Ver equipamento elegível",
         "upgradeDescription": "O ferreiro real detalhará o custo, os materiais e as pedras preciosas necessárias para cada uma das tuas peças de nível 4.",
+        "veilSettingLabel": "Mandar cravar os cristais de Brann",
+        "veilSettingDescription": "O ferreiro real reconhece o trabalho de Brann. Aceita montar os cristais no véu por **{{price, number}}** {emote:unitValues.money}.",
+        "veilSettingButton": "Cravar",
+        "veilSettingSuccess": "{emote:expedition.veilTalisman} O ferreiro real monta os cristais um a um no véu e devolve-lho, cuidadosamente dobrado. Paga **{{price, number}}** {emote:unitValues.money}. Só lhe falta reencontrar Brann.",
         "upgradeTitle": "{{pseudo}}a oficina real do ferreiro",
         "upgradeSelectDescription": "{emote:city.blacksmith.upgrade} O ferreiro real convida-te a designar o equipamento a ser usado no nível 5.\n\n{emote:unitValues.money} Tens **{{money, number}}** {emote:unitValues.money} - {user:unitValues.gem} **{{gems, number}}** {user:unitValues.gem}",
         "itemUpgradePreview": "nív. {{currentLevel}} -> nív. 5 | {{upgradeCost, number}}{emote:unitValues.money} + {{gemCost, number}}{emote:unitValues.gem}",
@@ -2481,6 +2486,10 @@
       "progression_one": "{{progressionBar}} {{count}} etapa concluída em {{max}}",
       "progression_other": "{{progressionBar}} {{count}} etapas concluídas em {{max}}",
       "currentStep": "{emote:quests.stepCurrent} **Etapa {{stepNumber}}** : {{label}}\n{{hint}}",
+      "objectives": {
+        "count": "• Progresso: **{{done}}/{{required}}**",
+        "material": "• {emote:materials.{{materialId}}} $t(models:materials.{{materialId}}): **{{done}}/{{required}}**"
+      },
       "categoryLine_completed": "{emote:quests.stepDone} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "categoryLine_ongoing": "{emote:quests.stepCurrent} {{icon}} **{{label}}** {{progressionBar}} {{found}}/{{total}}",
       "noOngoingQuest": "Não tem nenhuma missão em curso. À medida que avança nas suas aventuras pelo reino, irá descobrir novas missões.",
@@ -2612,6 +2621,45 @@
               "label": "Chefes finais das ilhas",
               "icon": "{emote:other.island}",
               "hint": "• Derrotar os chefes finais das ilhas: cada um ensina-lhe uma receita, uma única vez"
+            }
+          }
+        },
+        "veilTalisman": {
+          "name": "O véu de Brann",
+          "icon": "{emote:expedition.veilTalisman}",
+          "description": "Um antigo campeão da arena quer fabricar um véu que esconda as fraquezas de quem o usa. Precisa de ajuda para o terminar, e para ajustar velhas contas.",
+          "steps": {
+            "meetBrann": {
+              "label": "Encontrar Brann",
+              "hint": "*Um antigo campeão da arena percorre a coxear as estradas do continente e vira-se ao menor ruído.*"
+            },
+            "arenaFights": {
+              "label": "Iniciar combates classificados",
+              "hint": "• Nível {{level}} no mínimo: Brann confia-lhe então esta tarefa quando o encontra\n• Iniciar combates com {command:fight}, guardas reais incluídos, e depois reencontrar Brann"
+            },
+            "weakenedFights": {
+              "label": "Iniciar combates classificados durante uma afeção",
+              "hint": "• Todas as afeções contam, desde que o deixem combater\n• Reencontrar depois Brann nas estradas do continente"
+            },
+            "veilWeave": {
+              "label": "Reunir o necessário para tecer o véu",
+              "hint": "• $t(models:materials.75): $t(models:monsters.spider.name), $t(models:monsters.mermaid.name), $t(models:monsters.yukiOnna.name) (nas ilhas)\n• Reencontrar depois Brann, que fica com os materiais"
+            },
+            "islandBosses": {
+              "label": "Vencer diferentes chefes das ilhas",
+              "hint": "• Cada chefe só conta uma vez\n• Reencontrar depois Brann nas estradas do continente"
+            },
+            "crystals": {
+              "label": "Reunir os cristais do véu",
+              "hint": "• $t(models:materials.5), $t(models:materials.33): $t(models:monsters.shinyElementary.name), $t(models:monsters.waterSpirit.name) (nas ilhas)\n• Reencontrar depois Brann, que fica com os materiais"
+            },
+            "royalSetting": {
+              "label": "Mandar cravar os cristais",
+              "hint": "• Falar com o ferreiro real, no castelo\n• Preço: **{{price, number}}** {emote:unitValues.money}"
+            },
+            "duel": {
+              "label": "Vencer Sorren",
+              "hint": "*Brann espera por si nas estradas do continente com o seu velho rival. Guarde energia suficiente para este combate.*"
             }
           }
         }

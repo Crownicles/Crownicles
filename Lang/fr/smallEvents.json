@@ -2959,5 +2959,53 @@
   },
   "outcomeTimeGain": {
     "story": "{{story}} Vous avez gagné **{{timeDisplay}} {emote:unitValues.timeGain}** sur votre trajet."
+  },
+  "arenaVeteran": {
+    "intro": [
+      "Un homme aux cheveux gris est assis au bord de la route, une jambe raide tendue devant lui. À chaque bruit, il se retourne et porte la main à son épée. Il s'appelle Brann. Il vous raconte qu'il a été champion de l'arène pendant des années, jusqu'au jour où un rival nommé Sorren l'a défié. Il ne dit pas comment le combat s'est terminé, et repart en boitant.",
+      "Vous retrouvez Brann, qui marche en s'appuyant sur un bâton. Cette fois, il termine son histoire. Il relevait à peine d'une blessure grave quand Sorren l'a défié, et il a perdu son titre en quelques passes. Depuis, il veut fabriquer un voile qui cache les faiblesses de celui qui le porte. Il lui manque des matériaux, et quelqu'un pour affronter Sorren à sa place."
+    ],
+    "levelTooLow_zero": [
+      "Brann observe votre façon de tenir votre arme et fait la moue. Vous êtes au niveau {{playerLevel}}, et il ne confie rien avant le **niveau {{requiredLevel}}**. Il cherche quelques jetons de voyage dans sa poche pour vous encourager, puis voit que vous en avez déjà assez."
+    ],
+    "levelTooLow_one": [
+      "Brann observe votre façon de tenir votre arme et fait la moue. Vous êtes au niveau {{playerLevel}}, et il ne confie rien avant le **niveau {{requiredLevel}}**. Pour vous encourager, il vous donne **{{count}}** {emote:unitValues.token}."
+    ],
+    "levelTooLow_other": [
+      "Brann observe votre façon de tenir votre arme et fait la moue. Vous êtes au niveau {{playerLevel}}, et il ne confie rien avant le **niveau {{requiredLevel}}**. Pour vous encourager, il vous donne **{{count}}** {emote:unitValues.token}."
+    ],
+    "steps": {
+      "arenaFights": "Brann veut bien vous aider à obtenir le voile, mais il ne protège que ceux qui fréquentent l'arène. Il vous demande de lancer des **combats classés** avec {command:fight}. Peu lui importe que vous les gagniez, mais seuls les prochains comptent.",
+      "weakenedFights": "Brann a suivi vos combats et hoche la tête. Il vous demande maintenant de lancer des combats classés **pendant une affection**, blessé, malade ou fatigué. Avant de porter le voile, vous devez savoir ce que c'est que de se battre diminué.",
+      "veilWeave": "Brann écoute le récit de vos combats et se frotte la jambe : il a connu la même chose. Il sort de son sac un petit cadre de bois. Il pourra tisser le voile dès que vous lui apporterez ce qu'il faut.",
+      "islandBosses": "Assis dans l'herbe, Brann tisse le voile sous vos yeux. Avant d'aller plus loin, il veut savoir si vous tenez face à plus fort que vous. Il vous demande de vaincre des **boss des îles**, tous différents.",
+      "crystals": "Brann vous fait raconter chacun de vos combats sur les îles et sourit pour la première fois. Le voile est tissé, mais il ne cache encore rien. Il faut des pierres et des larmes d'élémentaire pour tromper le regard d'un adversaire.",
+      "royalSetting": "Brann taille les cristaux avec une petite lime et vous les rend, enveloppés dans le voile. Il ne sait pas les monter lui-même. Le **forgeron royal**, au château, s'en chargera pour **{{price, number}}** {emote:unitValues.money}.",
+      "duel": "Brann vous attend au bord de la route. À côté de lui, un homme vous observe, les bras croisés : c'est Sorren. Brann vous donnera le voile si vous le battez. Sorren accepte le duel, à une condition : vous commencerez le combat avec une plaie ouverte, comme Brann le jour où il a perdu son titre."
+    },
+    "reminder": [
+      "Brann marche un moment à vos côtés en boitant et vous demande où vous en êtes. Il compte toujours sur vous.",
+      "Vous croisez Brann, qui jette un œil derrière lui avant de vous saluer. Vous n'avez pas encore fini ce qu'il vous a demandé."
+    ],
+    "reminderTask": "{emote:quests.stepCurrent} **{{task}}**",
+    "duelFear": [
+      "Brann veut vous parler du duel, mais vous sursautez au moindre bruit. Il pose la main sur votre épaule : Sorren attendra que vous ayez retrouvé votre calme."
+    ],
+    "duelExhausted": [
+      "Brann vous regarde marcher et voit que vous tenez à peine debout. Il refuse de vous laisser affronter Sorren dans cet état. Le duel attendra que vous ayez repris des forces."
+    ],
+    "duel": {
+      "offer": "{emote:monsters.{{monsterId}}} **$t(models:monsters.{{monsterId}}.name)**, niveau **{{level}}**\n{emote:unitValues.energy} Il vous reste **{{energy, number}} / {{energyMax, number}}** d'énergie.\n\nVoulez-vous l'affronter maintenant ?",
+      "refused": "Vous préférez ne pas vous battre maintenant. Brann n'insiste pas et fait signe à Sorren, qui s'éloigne. Le duel aura lieu une autre fois.",
+      "won": "Sorren lâche son arme et recule. Il regarde Brann, puis s'en va sans un mot. Brann vous passe le voile autour du cou : il n'a plus besoin de se retourner à chaque bruit.\n\nVous recevez le $t(models:talisman.veil) ! Votre affection ne compte plus quand un joueur vous attaque.",
+      "lost": "Sorren range son arme et s'éloigne. Brann vous aide à vous relever : lui aussi a perdu ce combat. Il vous proposera une revanche quand vous aurez repris des forces."
+    },
+    "advice": [
+      "Brann partage son repas avec vous et regarde le voile que vous portez. Il vous rappelle qu'un bon lit soigne la plupart des affections, même les blessures les plus graves.",
+      "Vous croisez Brann, qui fait sécher des herbes sur son sac. La tisane médicinale soigne les malades, et le baume cicatrisant les blessés : il vous conseille d'en garder toujours un peu sur vous.",
+      "Brann vous rejoint et marche un moment avec vous. Le voile vous protège quand on vous attaque, mais pas quand vous attaquez : il vous déconseille de lancer un combat avant d'être soigné.",
+      "Brann vous propose un bol de soupe. Rien de mieux qu'un plat chaud contre la faim et le froid, assure-t-il avant de vous resservir.",
+      "Vous trouvez Brann assis sur une pierre, le regard sur la route et non plus derrière lui. Dans chaque ville, un médecin soigne tout d'un coup, mais il fait payer cher : Brann n'y va que lorsqu'il n'a pas le choix."
+    ]
   }
 }

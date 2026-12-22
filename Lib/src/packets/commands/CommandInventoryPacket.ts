@@ -75,4 +75,9 @@ export class CommandInventoryPacketRes extends CrowniclesPacket {
 	 * Whether the player has the Heart of the Sylvan talisman (remote garden harvest)
 	 */
 	hasRemoteHarvestTalisman?: boolean;
+
+	/**
+	 * Whether the player has the veil talisman (the affection is ignored in the defense fights)
+	 */
+	hasVeilTalisman?: boolean;
 }

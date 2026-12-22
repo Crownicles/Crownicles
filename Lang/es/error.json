@@ -51,6 +51,7 @@
     "unlock": "liberar a alguien",
     "witchChoose": "elige una acción para la bruja",
     "altarSmallEvent": "contribución al altar del Oráculo",
+    "arenaVeteranSmallEvent": "respuesta al duelo propuesto por Brann",
     "badPetSmallEvent": "reacción al enano hostil Moltiar",
     "limogesSmallEvent": "respuestas a las preguntas del viajero encapuchado"
   },

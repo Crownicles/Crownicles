@@ -52,6 +52,7 @@
     "respawn": "choix du moment de votre retour",
     "witchChoose": "choix d'une action pour la sorcière",
     "altarSmallEvent": "contribution à l'autel de l'Oracle",
+    "arenaVeteranSmallEvent": "réponse au duel proposé par Brann",
     "badPetSmallEvent": "réaction face au nain hostile Moltiar",
     "limogesSmallEvent": "réponse aux questions du voyageur encapuchonné"
   },

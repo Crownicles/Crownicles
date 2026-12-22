@@ -14,6 +14,14 @@ export class PlayerTalismans extends Model {
 
 	declare hasRemoteHarvestTalisman: boolean;
 
+	declare hasVeilTalisman: boolean;
+
+	// Number of steps of the veil talisman quest completed
+	declare veilQuestStep: number;
+
+	// When Brann entrusted the current step of the quest, which only counts what is done from then on. Null before the first one
+	declare veilQuestStepDate: Date | null;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -51,6 +59,19 @@ export function initModel(sequelize: Sequelize): void {
 		hasRemoteHarvestTalisman: {
 			type: DataTypes.BOOLEAN,
 			defaultValue: false
+		},
+		hasVeilTalisman: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: false
+		},
+		veilQuestStep: {
+			type: DataTypes.TINYINT.UNSIGNED,
+			defaultValue: 0
+		},
+		veilQuestStepDate: {
+			type: DataTypes.DATE,
+			allowNull: true,
+			defaultValue: null
 		},
 		updatedAt: {
 			type: DataTypes.DATE,
