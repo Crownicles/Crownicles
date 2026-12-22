@@ -1157,7 +1157,7 @@
       "name_other": "Golpes desleais"
     },
     "overconfidence": {
-      "customMessage": "já se julga vencedor e baixa a guarda. O seu adversário aproveita para se recompor.",
+      "customMessage": "já se julga vencedor: baixa a guarda e ataca com menos força. O seu adversário aproveita para se recompor.",
       "name_one": "Excesso de confiança",
       "name_other": "Excessos de confiança"
     }

@@ -1069,7 +1069,7 @@
       "name_other": "Coups déloyaux"
     },
     "overconfidence": {
-      "customMessage": "se croit déjà vainqueur et baisse sa garde. Son adversaire en profite pour se ressaisir.",
+      "customMessage": "se croit déjà vainqueur : il baisse sa garde et frappe moins fort. Son adversaire en profite pour se ressaisir.",
       "name_one": "Excès de confiance",
       "name_other": "Excès de confiance"
     }

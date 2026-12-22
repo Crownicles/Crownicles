@@ -9,8 +9,11 @@ import { FightActionStatus } from "../../../../../../../Lib/src/types/FightActio
 
 const WEAKENED_TARGET_MULTIPLIER = 1.3;
 
-function isWeakened(fighter: Fighter): boolean {
-	return fighter.alteration !== null && isWeakeningAlteration(fighter.alteration);
+/**
+ * Whether the attacker aims at the weakness of its opponent, which it does not do once it thinks it has already won
+ */
+function takesAdvantageOf(sender: Fighter, receiver: Fighter): boolean {
+	return !sender.isOverconfident() && receiver.alteration !== null && isWeakeningAlteration(receiver.alteration);
 }
 
 /**
@@ -31,7 +34,7 @@ const use: FightActionFunc = (sender, receiver) => {
 			statsInfo: getStatsInfo(sender, receiver)
 		}
 	);
-	if (result.attackStatus === FightActionStatus.MISSED || sender.isOverconfident() || !isWeakened(receiver)) {
+	if (result.attackStatus === FightActionStatus.MISSED || !takesAdvantageOf(sender, receiver)) {
 		return result;
 	}
 

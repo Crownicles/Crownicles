@@ -1157,7 +1157,7 @@
       "name_other": "Low blows"
     },
     "overconfidence": {
-      "customMessage": "thinks he has already won and lowers his guard. His opponent takes the opportunity to recover.",
+      "customMessage": "thinks he has already won: he lowers his guard and strikes with less force. His opponent takes the opportunity to recover.",
       "name_one": "Overconfidence",
       "name_other": "Overconfidences"
     }
