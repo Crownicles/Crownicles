@@ -66,6 +66,7 @@ type ContributionsChange = (contributions: Contributions) => void;
  * The pool as a transaction changes it. Nobody else sees it before the commit, and a rollback forgets it
  */
 type ChangingPool = {
+	rank: number; // Order in which the change took the lock of the pool
 	blessing: Locked<GlobalBlessing>;
 	contributions: Contributions;
 	contributionsChanges: ContributionsChange[];
@@ -86,6 +87,12 @@ export class BlessingManager {
 	 * Resets when a blessing is triggered or pool expires.
 	 */
 	private committedContributions: Contributions = new Map();
+
+	/** Rank of the last change which took the lock of the pool */
+	private lastRank = 0;
+
+	/** Rank of the change which left the pool in its last committed state */
+	private committedRank = 0;
 
 	private readonly changingPools = new WeakMap<Transaction, ChangingPool>();
 
@@ -130,7 +137,7 @@ export class BlessingManager {
 				throw new MissingLockContextError("withLockedPool");
 			}
 			const pool: ChangingPool = {
-				blessing, contributions: new Map(this.committedContributions), contributionsChanges: []
+				rank: ++this.lastRank, blessing, contributions: new Map(this.committedContributions), contributionsChanges: []
 			};
 			this.changingPools.set(transaction, pool);
 			transaction.afterCommit(() => this.commitPool(pool));
@@ -139,11 +146,14 @@ export class BlessingManager {
 	}
 
 	/**
-	 * The contributions are changed again instead of being replaced: the lock may be taken by the next change slightly
-	 * before this one is known to be committed
+	 * The lock may be taken by the next change slightly before this one is known to be committed: the contributions are
+	 * changed again instead of being replaced, and the pool of an older change never replaces the one of a newer change
 	 */
 	private commitPool(pool: ChangingPool): void {
-		this.committedBlessing = pool.blessing;
+		if (pool.rank > this.committedRank) {
+			this.committedRank = pool.rank;
+			this.committedBlessing = pool.blessing;
+		}
 		pool.contributionsChanges.forEach(change => change(this.committedContributions));
 	}
 

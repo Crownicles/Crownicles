@@ -349,6 +349,36 @@ describe("sky observations under concurrency", () => {
 			expect(manager.getTotalContributors()).toBe(RACERS);
 		});
 
+		it("keeps the last committed pool when an older change is known to be committed after it", async () => {
+			const queryInterface = env.crownicles.gameDatabase.sequelize.getQueryInterface();
+			const commitTransaction = queryInterface.commitTransaction.bind(queryInterface);
+			let startSecondOffering = (): void => undefined;
+
+			// Registered here so that the second offering does not run inside the transaction of the first one
+			const secondOffering = new Promise<void>(resolve => {
+				startSecondOffering = resolve;
+			}).then(() => manager.contribute({
+				amount: OFFERING, contributor: "patron-1"
+			}));
+			const commit = vi.spyOn(queryInterface, "commitTransaction").mockImplementationOnce(async (...args) => {
+				await commitTransaction(...args);
+				startSecondOffering();
+				await secondOffering;
+			});
+
+			try {
+				await manager.contribute({
+					amount: OFFERING, contributor: "patron-0"
+				});
+			}
+			finally {
+				commit.mockRestore();
+			}
+
+			await expectPool(2 * OFFERING);
+			expect(manager.getTotalContributors()).toBe(2);
+		});
+
 		it("adds the offerings of several players paying at the same time, as the altar does", async () => {
 			const lock = loadProductionModule<LockModule>("core/utils/withLockedPlayerAndMissionsSafe").withLockedPlayerAndMissionsSafe;
 			const pool = GlobalBlessing as unknown as typeof GlobalBlessingType; // The statics of the model are not in ModelStatic
