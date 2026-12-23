@@ -272,7 +272,10 @@
             "validPetTypeIds": [
               17,
               18
-            ]
+            ],
+            "karma": {
+              "min": -29
+            }
           },
           "effect": "occupied",
           "lostTime": 15,
@@ -318,7 +321,12 @@
           "effect": "occupied",
           "lostTime": 60,
           "money": 120,
-          "health": 5
+          "health": 5,
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
         },
         "1": {
           "requirements": {
@@ -388,6 +396,15 @@
           },
           "money": 200,
           "karma": 1
+        },
+        "7": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 15
         }
       }
     },

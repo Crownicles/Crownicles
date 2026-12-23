@@ -103,7 +103,7 @@
           "requirements": {
             "attack": {
               "min": 91,
-              "max": 439
+              "max": 599
             }
           },
           "money": 200,
@@ -114,7 +114,7 @@
         "2": {
           "requirements": {
             "attack": {
-              "min": 440
+              "min": 600
             },
             "excludedIntroVariants": [
               "portrait"
@@ -236,7 +236,6 @@
               "portrait"
             ]
           },
-          "health": 10,
           "karma": 2,
           "mapTypesDestination": [
             "ci"
@@ -342,7 +341,10 @@
           "requirements": {
             "level": {
               "min": 130
-            }
+            },
+            "excludedIntroVariants": [
+              "portrait"
+            ]
           },
           "karma": 1
         },

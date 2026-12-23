@@ -76,6 +76,15 @@
             "pl"
           ],
           "goBackToPreviousMap": true
+        },
+        "4": {
+          "effect": "occupied",
+          "lostTime": 15,
+          "mapTypesDestination": [
+            "ro",
+            "pl"
+          ],
+          "goBackToPreviousMap": true
         }
       }
     },

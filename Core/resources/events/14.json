@@ -77,7 +77,7 @@
         "1": {
           "effect": "occupied",
           "lostTime": 100,
-          "health": 5,
+          "health": 20,
           "karma": 1
         },
         "2": {
@@ -197,6 +197,11 @@
           "randomItem": {
             "category": 3
           }
+        },
+        "7": {
+          "effect": "occupied",
+          "lostTime": 15,
+          "karma": 1
         }
       }
     },

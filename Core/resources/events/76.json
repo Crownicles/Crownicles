@@ -118,6 +118,9 @@
           "requirements": {
             "health": {
               "max": 45
+            },
+            "level": {
+              "min": 36
             }
           },
           "health": 12,

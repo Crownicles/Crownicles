@@ -407,7 +407,12 @@
         },
         "1": {
           "effect": "occupied",
-          "lostTime": 50
+          "lostTime": 50,
+          "requirements": {
+            "excludedIntroVariants": [
+              "ballad"
+            ]
+          }
         },
         "2": {
           "requirements": {

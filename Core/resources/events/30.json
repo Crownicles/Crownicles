@@ -54,7 +54,8 @@
           "tags": [
             "bigFeast"
           ],
-          "karma": 1
+          "karma": 1,
+          "health": 10
         },
         "5": {
           "requirements": {
@@ -128,6 +129,7 @@
           "requirements": {
             "validPetTypeIds": [
               24,
+              90,
               91
             ]
           },
@@ -137,7 +139,8 @@
           "tags": [
             "bigFeast"
           ],
-          "karma": 2
+          "karma": 2,
+          "health": 10
         },
         "6": {
           "requirements": {
@@ -165,7 +168,9 @@
             "bigFeast",
             "moneyUsage"
           ],
-          "karma": 1
+          "karma": 1,
+          "effect": "occupied",
+          "lostTime": 30
         },
         "8": {
           "consumeMaterials": {
@@ -179,7 +184,9 @@
           "tags": [
             "bigFeast"
           ],
-          "karma": 1
+          "karma": 1,
+          "effect": "occupied",
+          "lostTime": 30
         }
       }
     },
@@ -325,6 +332,7 @@
           "requirements": {
             "validPetTypeIds": [
               24,
+              90,
               91
             ]
           },
@@ -354,6 +362,7 @@
           "requirements": {
             "validPetTypeIds": [
               24,
+              90,
               91
             ]
           },

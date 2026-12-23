@@ -86,7 +86,7 @@
               "min": 700
             }
           },
-          "health": 5
+          "health": 25
         },
         "3": {
           "requirements": {

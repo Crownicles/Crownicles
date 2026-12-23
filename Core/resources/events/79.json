@@ -109,6 +109,14 @@
             },
             "petTags": [
               "keenNose"
+            ],
+            "excludedPetTypeIds": [
+              21,
+              28,
+              42,
+              56,
+              57,
+              60
             ]
           }
         },
@@ -451,6 +459,9 @@
           "requirements": {
             "speed": {
               "min": 350
+            },
+            "karma": {
+              "min": -29
             }
           },
           "health": 15,

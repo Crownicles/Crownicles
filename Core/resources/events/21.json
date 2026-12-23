@@ -191,7 +191,8 @@
           "lostTime": 20,
           "mapTypesDestination": [
             "fo"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "5": {
           "requirements": {

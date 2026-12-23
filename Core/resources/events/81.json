@@ -50,6 +50,9 @@
           "requirements": {
             "petTags": [
               "nocturnal"
+            ],
+            "excludedPetTypeIds": [
+              100
             ]
           },
           "petLove": 1,
@@ -500,7 +503,7 @@
               "max": 69
             }
           },
-          "health": 5,
+          "health": 20,
           "money": 100,
           "randomItem": {},
           "effect": "occupied",
@@ -512,7 +515,7 @@
               "min": 70
             }
           },
-          "health": 8,
+          "health": 25,
           "money": 450,
           "randomItem": {},
           "effect": "occupied",

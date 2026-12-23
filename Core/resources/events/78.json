@@ -5,7 +5,8 @@
         "0": {
           "mapTypesDestination": [
             "ci"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "1": {
           "mapTypesDestination": [

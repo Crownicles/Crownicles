@@ -160,7 +160,8 @@
               20
             ]
           },
-          "health": -20
+          "health": -15,
+          "effect": "burning"
         },
         "5": {
           "requirements": {
@@ -284,6 +285,11 @@
           "karma": 2,
           "effect": "occupied",
           "lostTime": 30
+        },
+        "5": {
+          "karma": 2,
+          "effect": "occupied",
+          "lostTime": 25
         }
       }
     },

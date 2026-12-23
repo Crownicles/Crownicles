@@ -29,7 +29,8 @@
             }
           },
           "effect": "sleeping",
-          "health": -10
+          "health": -10,
+          "useBed": true
         }
       }
     },
@@ -49,7 +50,8 @@
             "karma": {
               "max": -30
             }
-          }
+          },
+          "forceLeaveCity": true
         },
         "3": {
           "requirements": {
@@ -71,7 +73,12 @@
         "5": {
           "effect": "occupied",
           "lostTime": 10,
-          "karma": 1
+          "karma": 1,
+          "requirements": {
+            "speed": {
+              "max": 349
+            }
+          }
         },
         "6": {
           "effect": "occupied",
@@ -219,6 +226,11 @@
           "lostTime": 20,
           "money": 60,
           "karma": 2
+        },
+        "7": {
+          "effect": "occupied",
+          "lostTime": 10,
+          "karma": 1
         }
       }
     },
@@ -268,8 +280,7 @@
         "5": {
           "requirements": {
             "defense": {
-              "min": 181,
-              "max": 519
+              "min": 181
             }
           },
           "health": -5

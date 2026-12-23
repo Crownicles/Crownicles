@@ -88,6 +88,9 @@
           "requirements": {
             "level": {
               "min": 130
+            },
+            "attack": {
+              "min": 700
             }
           },
           "money": 500
@@ -327,7 +330,6 @@
             }
           },
           "effect": "starving",
-          "lostTime": 10,
           "bonusPoints": 200
         },
         "4": {
