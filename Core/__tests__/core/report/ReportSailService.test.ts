@@ -27,7 +27,7 @@ import { MapCache } from "../../../src/core/maps/MapCache";
 import { TravelTime } from "../../../src/core/maps/TravelTime";
 import { BlockingUtils } from "../../../src/core/utils/BlockingUtils";
 import {
-	buildSailData, offerToReinforceSail, pickSailMaterials
+	buildSailData, getSailDamage, offerToReinforceSail, pickSailMaterials
 } from "../../../src/core/report/ReportSailService";
 
 type EndCallback = (collector: { getFirstReaction: () => unknown }, response: CrowniclesPacket[]) => Promise<void>;
@@ -107,6 +107,22 @@ describe("pickSailMaterials", () => {
 	});
 });
 
+describe("getSailDamage", () => {
+	const DEPARTURE = 1_800_000_000_000;
+
+	function damageAt(timestamp: number): string {
+		return getSailDamage({ startTravelDate: new Date(timestamp) } as Player);
+	}
+
+	it("draws every damage depending on the departure", () => {
+		expect([0, 1, 2, 3].map(seconds => damageAt(DEPARTURE + seconds * 1000))).toEqual([...SAIL_DAMAGES]);
+	});
+
+	it("ignores the milliseconds, which the database does not keep", () => {
+		expect(damageAt(DEPARTURE + 999)).toBe(damageAt(DEPARTURE));
+	});
+});
+
 describe("The sail of the boat leaving the PVE island", () => {
 	const previousExitLinks = MapCache.boatExitMapLinks;
 
@@ -170,7 +186,7 @@ describe("The sail of the boat leaving the PVE island", () => {
 		const [collector, , options] = collectorMock.create.mock.calls[0];
 		const { data } = (collector as ReactionCollectorReinforceSail).creationPacket("id", 0, false).data as { data: ReactionCollectorReinforceSailData };
 		expect(data.materials).toEqual([material(LINEN, 2)]);
-		expect(SAIL_DAMAGES).toContain(data.damage);
+		expect(data.damage).toBe(getSailDamage(lockedPlayer));
 		expect(options).toEqual({
 			allowedPlayerKeycloakIds: ["sailor"], reactionLimit: 1, mainPacket: false
 		});
