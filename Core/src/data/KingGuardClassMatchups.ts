@@ -11,7 +11,7 @@ type KingGuardClassMatchups = Record<string, Record<string, number>>;
  * Estimated by a simulated tournament between the guards of the library, then corrected with the fights of the players
  * against the guards (#5241). To estimate again when the classes are rebalanced
  */
-export const KING_GUARD_CLASS_MATCHUPS_PATH = "resources/kingGuards/classMatchups.json";
+const KING_GUARD_CLASS_MATCHUPS_PATH = "resources/kingGuards/classMatchups.json";
 
 let matchups: KingGuardClassMatchups | undefined;
 

@@ -447,14 +447,14 @@ export abstract class FightConstants {
 		/*
 		 * Hidden Elo rating of the players and of the guards, only used to choose the guard a player fights:
 		 * it is never displayed and has nothing to do with the glory.
-		 * The guard is drawn among the CANDIDATES guards whose rating is the closest to the one of the player,
+		 * The guard is drawn among the CANDIDATES guards whose strength for the player is the closest to its rating minus PLAYER_ADVANTAGE,
 		 * leaving out the last guards it fought. The rating of a player moves faster during its first fights.
 		 */
 		RATING: {
 			CANDIDATES: 10,
 			RECENT_GUARDS_EXCLUDED: 5,
 
-			// The guards are looked for this far below the rating of the player, who then wins about 60 % of its fights, draws aside
+			// The guards are looked for this far below the rating of the player, who then wins about 60 % of its fights (less with a class that often draws)
 			PLAYER_ADVANTAGE: 85,
 			PROVISIONAL_FIGHTS: 10,
 			PROVISIONAL_PLAYER_K_FACTOR: 48,

@@ -17,7 +17,8 @@ export async function insertMissingKingGuards(): Promise<void> {
 
 /**
  * Choose the guard a player fights, pure Elo whatever their levels: one of the guards whose strength for this player is the closest
- * to its rating minus the advantage left to the players, drawn at random so that nobody can aim at a given guard, leaving out the last guards the player fought.
+ * to its rating minus the advantage left to the players, drawn at random so that nobody can aim at a given guard, leaving out the
+ * last guards the player fought.
  * The strength of a guard for a player is its rating, corrected by the matchup of their classes
  * @param player
  */
@@ -43,7 +44,7 @@ export async function pickKingGuard(player: Player): Promise<KingGuardData> {
 					}
 				];
 		})
-		.sort((a, b) => a.gap - b.gap || a.guard.id - b.guard.id)
+		.sort((a, b) => a.gap - b.gap)
 		.slice(0, CANDIDATES);
 	return RandomUtils.crowniclesRandom.pick(candidates).guard;
 }

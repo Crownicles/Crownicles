@@ -39,15 +39,28 @@ describe("pickKingGuard", () => {
 	});
 
 	it("draws one of the guards slightly weaker than the player once the matchup of the classes is counted", async () => {
-		// The guards of even matchup are the ones of the target strength, the other ones being as strong as the player
+		// Once their matchup is counted, the guards of level 200 have the target strength, the other ones being stronger or weaker
 		const expected = guards.filter(guard => guard.level === 200);
+		const strengthOf = (level: number): number => {
+			if (level === 200) {
+				return TARGET_STRENGTH;
+			}
+			return level > 200 ? RATING : TARGET_STRENGTH - PLAYER_ADVANTAGE;
+		};
 		vi.mocked(KingGuardStates.getGlories).mockResolvedValue(new Map(guards.map(guard => [
 			guard.id,
-			guard.level === 200 ? TARGET_STRENGTH + getKingGuardClassMatchup(PLAYER_CLASS, guard.classId) : RATING + getKingGuardClassMatchup(PLAYER_CLASS, guard.classId)
+			strengthOf(guard.level) + getKingGuardClassMatchup(PLAYER_CLASS, guard.classId)
 		])));
 
 		expect(expected).toHaveLength(CANDIDATES);
 		expect(await pickManyIds()).toEqual(new Set(expected.map(guard => guard.id)));
+	});
+
+	it("keeps the first guards of the library when more guards than needed are as strong as each other", async () => {
+		const samePlayerClass = guards.filter(guard => guard.classId === PLAYER_CLASS);
+		vi.mocked(KingGuardStates.getGlories).mockResolvedValue(new Map([...samePlayerClass].reverse().map(guard => [guard.id, RATING])));
+
+		expect(await pickManyIds()).toEqual(new Set(samePlayerClass.slice(0, CANDIDATES).map(guard => guard.id)));
 	});
 
 	it("leaves out the last guards the player fought and the guards without rating", async () => {
