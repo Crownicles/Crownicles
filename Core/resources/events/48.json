@@ -297,8 +297,14 @@
           "karma": 1
         },
         "1": {
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          },
           "effect": "occupied",
-          "lostTime": 10
+          "lostTime": 10,
+          "karma": -1
         },
         "2": {
           "requirements": {
@@ -502,6 +508,17 @@
           },
           "money": 120,
           "karma": 3
+        },
+        "17": {
+          "requirements": {
+            "karma": {
+              "max": -30
+            }
+          },
+          "effect": "occupied",
+          "lostTime": 20,
+          "money": 200,
+          "karma": -8
         }
       }
     }
