@@ -17,19 +17,19 @@ export async function insertMissingKingGuards(): Promise<void> {
 
 /**
  * Choose the guard a player fights, pure Elo whatever their levels: one of the guards whose strength for this player is the closest
- * to its rating, drawn at random so that nobody can aim at a given guard, leaving out the last guards the player fought.
+ * to its rating minus the advantage left to the players, drawn at random so that nobody can aim at a given guard, leaving out the last guards the player fought.
  * The strength of a guard for a player is its rating, corrected by the matchup of their classes
  * @param player
  */
 export async function pickKingGuard(player: Player): Promise<KingGuardData> {
 	const {
-		CANDIDATES, RECENT_GUARDS_EXCLUDED
+		CANDIDATES, RECENT_GUARDS_EXCLUDED, PLAYER_ADVANTAGE
 	} = FightConstants.KING_GUARD.RATING;
 	const [recentGuardIds, glories] = await Promise.all([
 		LogsKingGuardFightsRequests.getLastGuardIds(player.keycloakId, RECENT_GUARDS_EXCLUDED),
 		KingGuardStates.getGlories()
 	]);
-	const playerRating = player.getGuardGloryPoints();
+	const targetStrength = player.getGuardGloryPoints() - PLAYER_ADVANTAGE;
 	const candidates = KingGuardDataController.instance.getAll()
 		.filter(guard => !recentGuardIds.includes(guard.id))
 		.flatMap(guard => {
@@ -39,7 +39,7 @@ export async function pickKingGuard(player: Player): Promise<KingGuardData> {
 				: [
 					{
 						guard,
-						gap: Math.abs(glory - getKingGuardClassMatchup(player.class, guard.classId) - playerRating)
+						gap: Math.abs(glory - getKingGuardClassMatchup(player.class, guard.classId) - targetStrength)
 					}
 				];
 		})
