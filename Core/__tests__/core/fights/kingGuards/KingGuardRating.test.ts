@@ -15,10 +15,10 @@ const {
 describe("computeKingGuardRatingChange", () => {
 	it("raises the player and lowers the guard when the player wins, the more so when the guard was stronger", () => {
 		const againstEqual = computeKingGuardRatingChange({
-			player: 1500, guard: 1500
+			player: 1500, guard: 1500, matchup: 0
 		}, EloGameResult.WIN, PLAYER_K_FACTOR);
 		const againstStronger = computeKingGuardRatingChange({
-			player: 1500, guard: 1900
+			player: 1500, guard: 1900, matchup: 0
 		}, EloGameResult.WIN, PLAYER_K_FACTOR);
 
 		expect(againstEqual).toEqual({
@@ -33,7 +33,7 @@ describe("computeKingGuardRatingChange", () => {
 
 	it("raises the guard when it beats the player, so that it meets stronger players afterwards", () => {
 		const change = computeKingGuardRatingChange({
-			player: 1500, guard: 1400
+			player: 1500, guard: 1400, matchup: 0
 		}, EloGameResult.LOSS, PLAYER_K_FACTOR);
 
 		expect(change.playerGuardGloryChange).toBeLessThan(0);
@@ -42,15 +42,39 @@ describe("computeKingGuardRatingChange", () => {
 
 	it("moves nothing on a draw between equal ratings, and favors the weaker side on a draw otherwise", () => {
 		expect(computeKingGuardRatingChange({
-			player: 1500, guard: 1500
+			player: 1500, guard: 1500, matchup: 0
 		}, EloGameResult.DRAW, PLAYER_K_FACTOR)).toMatchObject({
 			playerGuardGloryChange: 0, guardGloryChange: 0
 		});
 		const change = computeKingGuardRatingChange({
-			player: 1300, guard: 1700
+			player: 1300, guard: 1700, matchup: 0
 		}, EloGameResult.DRAW, PLAYER_K_FACTOR);
 		expect(change.playerGuardGloryChange).toBeGreaterThan(0);
 		expect(change.guardGloryChange).toBeLessThan(0);
+	});
+});
+
+describe("computeKingGuardRatingChange with a class matchup", () => {
+	it("expects more from a player whose class has the upper hand: it wins less for a victory and loses more for a defeat", () => {
+		const even = {
+			player: 1500, guard: 1500, matchup: 0
+		};
+		const favored = {
+			...even, matchup: 200
+		};
+
+		expect(computeKingGuardRatingChange(favored, EloGameResult.WIN, PLAYER_K_FACTOR).playerGuardGloryChange)
+			.toBeLessThan(computeKingGuardRatingChange(even, EloGameResult.WIN, PLAYER_K_FACTOR).playerGuardGloryChange);
+		expect(computeKingGuardRatingChange(favored, EloGameResult.LOSS, PLAYER_K_FACTOR).playerGuardGloryChange)
+			.toBeLessThan(computeKingGuardRatingChange(even, EloGameResult.LOSS, PLAYER_K_FACTOR).playerGuardGloryChange);
+	});
+
+	it("moves nothing on a draw against a guard stronger by the advantage of the player, and keeps the raw ratings", () => {
+		expect(computeKingGuardRatingChange({
+			player: 1500, guard: 1700, matchup: 200
+		}, EloGameResult.DRAW, PLAYER_K_FACTOR)).toEqual({
+			playerGuardGlory: 1500, playerGuardGloryChange: 0, guardGlory: 1700, guardGloryChange: 0
+		});
 	});
 });
 

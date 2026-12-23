@@ -46,7 +46,7 @@ describe("king guard ratings under concurrent fights", () => {
 		const changes = await runAllOrThrow(players.map(player => applyKingGuardFightResult({
 			playerId: player.id, guardId: guard.id
 		}, {
-			playerResult: EloGameResult.WIN, playerKFactor: FightConstants.KING_GUARD.RATING.PLAYER_K_FACTOR
+			playerResult: EloGameResult.WIN, playerKFactor: FightConstants.KING_GUARD.RATING.PLAYER_K_FACTOR, matchup: 0
 		})));
 
 		await guard.reload();
@@ -76,7 +76,7 @@ describe("king guard ratings under concurrent fights", () => {
 		const changes = await runAllOrThrow([2, 3].map(guardId => applyKingGuardFightResult({
 			playerId: player.id, guardId
 		}, {
-			playerResult: EloGameResult.LOSS, playerKFactor: FightConstants.KING_GUARD.RATING.PLAYER_K_FACTOR
+			playerResult: EloGameResult.LOSS, playerKFactor: FightConstants.KING_GUARD.RATING.PLAYER_K_FACTOR, matchup: 0
 		})));
 
 		await player.reload();

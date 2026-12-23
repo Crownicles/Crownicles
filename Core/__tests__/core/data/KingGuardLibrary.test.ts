@@ -30,10 +30,13 @@ const {
 } = FightConstants.KING_GUARD.LIBRARY;
 const levels = Array.from({ length: MAX_LEVEL - MIN_LEVEL + 1 }, (_, index) => MIN_LEVEL + index);
 
-// Guards of the library as first released, with their names. The items of all but the optimized ones were drawn again once, to stop being mythical (#5241)
+/*
+ * Guards of the library as first released, with their names. The items of all but the optimized ones were drawn again once,
+ * to stop being mythical, and all the initial ratings were estimated again (#5241)
+ */
 const FIRST_LIBRARY = {
 	SIZE: 1710,
-	SHA256: "4df365b51481df75e4f3aa10b5ce112a8d03d53b920db6fb3aab06d5ddac4ff6"
+	SHA256: "47156a8c0f53c6dfd0cbe2a247db7a3f492804f364e92ec7363f2c0363658df5"
 };
 
 function median(values: number[]): number {
