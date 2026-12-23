@@ -6,6 +6,7 @@ import {
 } from "react-native";
 import { NotificationFeedbackType } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import { NativeWindow } from "@/src/design/NativeWindow";
 import { AppIcons } from "@/src/AppIcons";
 import { ActionBanner } from "@/src/design/Sections";
@@ -234,6 +235,7 @@ export function Celebration({
 	const [burst] = useState(() => new Animated.Value(reducedMotion ? 1 : 0));
 	useEffect(() => {
 		Haptics.notification(NotificationFeedbackType.Success);
+		Sounds.play("celebration");
 		if (reducedMotion) {
 			return;
 		}

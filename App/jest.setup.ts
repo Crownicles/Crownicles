@@ -23,6 +23,14 @@ jest.mock("@/src/design/NativeWindow", () => ({ NativeWindow: jest.requireActual
 // The volume is read by a native module the test environment does not link: the phone is never muted here.
 jest.mock("react-native-volume-manager", () => ({ getVolume: jest.fn(() => Promise.resolve({ volume: 1 })) }));
 
+// Neither is the audio player: sounds and music are asked for, and nothing is heard.
+jest.mock("expo-audio", () => ({
+	setAudioModeAsync: jest.fn(() => Promise.resolve()),
+	createAudioPlayer: jest.fn(() => ({
+		volume: 1, play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve()), addListener: jest.fn()
+	}))
+}));
+
 // Reanimated drives its values from a native worklet runtime the test environment does not have.
 jest.mock("react-native-reanimated", () => {
 	const { View } = jest.requireActual("react-native");

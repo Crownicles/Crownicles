@@ -7,6 +7,7 @@ import {
 import { Image } from "expo-image";
 import { NotificationFeedbackType } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import {
 	isAvailableAsync, shareAsync
 } from "expo-sharing";
@@ -395,6 +396,7 @@ function useAppearance(): {
 	const [shown] = useState(() => new Animated.Value(reducedMotion ? 1 : 0));
 	const appear = (): void => {
 		Haptics.notification(NotificationFeedbackType.Success);
+		Sounds.play("celebration");
 		if (reducedMotion) {
 			return;
 		}

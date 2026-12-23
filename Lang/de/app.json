@@ -392,6 +392,14 @@
       "label": "Reisetipps",
       "hint": "Ab Level {{level}} erscheinen auf der Abenteuerseite Tipps zum Spiel."
     },
+    "sounds": {
+      "label": "Töne",
+      "hint": "Ein paar leise Noten und Geräusche, je nachdem, was passiert."
+    },
+    "music": {
+      "label": "Musik",
+      "hint": "Ab und zu, nie im Kampf und nie, wenn eine andere App etwas abspielt."
+    },
     "haptics": {
       "label": "Vibrationen",
       "hint": "Bei „Mit Ton“ vibriert das Gerät nur, wenn seine Lautstärke nicht auf null steht.",

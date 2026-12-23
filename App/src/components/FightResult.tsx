@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+import {
+	ReactNode, useEffect
+} from "react";
 import {
 	Text, View
 } from "react-native";
@@ -12,6 +14,7 @@ import {
 	Note, StoryNote
 } from "@/src/design/Primitives";
 import { Theme } from "@/src/design/Theme";
+import { Sounds } from "@/src/audio/Sounds";
 import {
 	formatGlory, formatMoney, formatNumber, formatSignedNumber
 } from "@/src/display/Amounts";
@@ -141,6 +144,11 @@ function ResultBanner({ result }: { result: FightEnd }): ReactNode {
 	const colors = useColors();
 	const opponent = result.winner.isSelf ? result.loser : result.winner;
 	const won = !result.draw && result.winner.isSelf;
+	useEffect(() => {
+		if (!result.draw) {
+			Sounds.play(won ? "celebration" : "defeat");
+		}
+	}, [result.draw, won]);
 	return <View style={styles.result}>
 		<View style={styles.emblem}>{won ? <Trophy size={43} color={colors.gold} /> : <Swords size={43} color={colors.muted} />}</View>
 		<Text style={styles.resultTitle}>{i18n.t(resultTitleKey(result))}</Text>

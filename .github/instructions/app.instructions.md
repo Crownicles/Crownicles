@@ -120,6 +120,8 @@ Rules that make this safe, do not work around them:
   `App/modules/smooth-animations` makes iOS run them at the full rate of the screen, which React Native does not ask for.
 - **An animation inside a window starts from its `onShow`**, never on mount: a `NativeWindow` waits for its turn, and
   the beginning would play unseen.
+- **Every sound goes through `Sounds.play`** (`src/audio`), next to the vibration it goes with, and only for what the player
+  does or what happens to them. The files are never edited: change the score in `App/scripts/compose-audio.py` and run it.
 - **To lead to the adventure, navigate to `ADVENTURE_HOME`**, not `/`: a tool left open over it is put away.
 
 ## The design grammar

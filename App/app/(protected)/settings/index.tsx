@@ -26,8 +26,12 @@ import {
 import {
 	HAPTICS_MODES, HapticsMode, hapticsPreference, useHapticsMode
 } from "@/src/preferences/HapticsPreference";
+import {
+	musicPreference, soundsPreference, useAudioOn
+} from "@/src/preferences/AudioPreference";
 import { ImpactFeedbackStyle } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import { GameClient } from "@/src/networking/GameClient";
 import { useGameQuery } from "@/src/store/useGameQuery";
 import { GAME_ENTITIES } from "@/src/store/GameEntities";
@@ -91,6 +95,29 @@ function chooseHapticsMode(mode: HapticsMode): void {
 	Haptics.impact(ImpactFeedbackStyle.Medium);
 }
 
+/** Turned on, the sounds are heard at once; turned off, the silence says it. */
+function chooseSounds(on: boolean): void {
+	soundsPreference.set(on);
+	Sounds.play("success");
+}
+
+function AudioSettings(): ReactNode {
+	return <>
+		<SwitchRow
+			label={i18n.t("app:settings.sounds.label")}
+			caption={i18n.t("app:settings.sounds.hint")}
+			value={useAudioOn(soundsPreference)}
+			onChange={chooseSounds}
+		/>
+		<SwitchRow
+			label={i18n.t("app:settings.music.label")}
+			caption={i18n.t("app:settings.music.hint")}
+			value={useAudioOn(musicPreference)}
+			onChange={musicPreference.set}
+		/>
+	</>;
+}
+
 function GameSettings(): ReactNode {
 	const {
 		speed, setSpeed
@@ -116,6 +143,7 @@ function GameSettings(): ReactNode {
 				value={travelAdvices}
 				onChange={travelAdvicePreference.set}
 			/>
+			<AudioSettings />
 			<ChoiceRow label={i18n.t("app:settings.haptics.label")} caption={i18n.t("app:settings.haptics.hint")}>
 				<SegmentedControl label={i18n.t("app:settings.haptics.label")} value={haptics} onChange={chooseHapticsMode} options={[
 					{

@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["OtherAudioModule"]
+  },
+  "android": {
+    "modules": ["com.crownicles.otheraudio.OtherAudioModule"]
+  }
+}

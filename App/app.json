@@ -63,6 +63,14 @@
       ],
       "expo-font",
       "expo-image",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
       "expo-status-bar",
       "expo-sharing",
       [

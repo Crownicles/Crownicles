@@ -56,6 +56,7 @@
     "buffer": "^6.0.3",
     "expo": "^58.0.23",
     "expo-application": "~58.1.2",
+    "expo-audio": "~58.0.12",
     "expo-auth-session": "~58.0.17",
     "expo-blur": "~58.0.5",
     "expo-constants": "~58.0.15",

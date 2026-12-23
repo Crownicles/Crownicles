@@ -2,6 +2,7 @@ import { NotificationFeedbackType } from "expo-haptics";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import { GENERIC_REACTION_KINDS } from "ws-packets/src/fromServer/collectors";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import { SilentAnswer } from "@/src/store/useReportShortcut";
 
 /** A report-side action the player triggers, and whether Core is still answering it. */
@@ -20,4 +21,5 @@ export function acceptAnswer(collector: ReactionCollectorCreation): SilentAnswer
 
 export function celebrate(): void {
 	Haptics.notification(NotificationFeedbackType.Success);
+	Sounds.play("success");
 }

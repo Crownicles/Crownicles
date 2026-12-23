@@ -8,6 +8,7 @@ import {
 import { NativeWindow } from "@/src/design/NativeWindow";
 import { NotificationFeedbackType } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { useToastQueue } from "@/src/design/ToastQueue";
@@ -836,6 +837,7 @@ function useRefusalShake(): {
 		offset,
 		shake: (): void => {
 			Haptics.notification(NotificationFeedbackType.Warning);
+			Sounds.play("refusal");
 			if (reducedMotion) {
 				return;
 			}

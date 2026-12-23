@@ -3,6 +3,7 @@ import {
 } from "react";
 import { ImpactFeedbackStyle } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import {
 	Animated, Easing, Platform, Pressable, type PressableProps, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle
 } from "react-native";
@@ -478,6 +479,7 @@ export function usePressMotion(onPress: () => void): {
 			},
 			onPress: (): void => {
 				Haptics.impact(ImpactFeedbackStyle.Medium);
+				Sounds.play("press");
 				if (!reducedMotion) {
 					iconScale.setValue(QUICK_ACTION_MOTION.iconPop);
 					spring(iconScale, 1, 18);

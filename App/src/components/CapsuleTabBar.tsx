@@ -8,6 +8,7 @@ import Svg, {
 	Defs, LinearGradient, Rect, Stop
 } from "react-native-svg";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LucideIcon } from "@/src/design/FightIcons";
 import { CountBadge } from "@/src/design/Primitives";
@@ -334,6 +335,7 @@ export function CapsuleTabBar({
 	const focusIndex = Math.max(tabs.findIndex(tab => tab.name === focused), 0);
 	const select = (tab: CapsuleTab): void => {
 		Haptics.selection();
+		Sounds.play("tab");
 		onSelect(tab.name);
 	};
 	return <View pointerEvents="box-none" style={[

@@ -392,6 +392,14 @@
       "label": "Consigli di viaggio",
       "hint": "Dal livello {{level}}, nella pagina Avventura compaiono dei suggerimenti sul gioco."
     },
+    "sounds": {
+      "label": "Suoni",
+      "hint": "Qualche nota e rumore discreto, secondo ciò che accade."
+    },
+    "music": {
+      "label": "Musica",
+      "hint": "Ogni tanto, mai in combattimento né sopra un'altra app."
+    },
     "haptics": {
       "label": "Vibrazione",
       "hint": "Con il suono, il dispositivo vibra solo se il volume non è a zero.",

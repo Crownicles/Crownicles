@@ -6,6 +6,7 @@ import {
 } from "react-native";
 import { ImpactFeedbackStyle } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import { AppIcons } from "@/src/AppIcons";
 import {
 	PaletteColor, Theme
@@ -373,6 +374,7 @@ export function HappyEmblem({ emoji }: { emoji: string }): ReactNode {
 		blast.setValue(0);
 		setPhase("blast");
 		Haptics.impact(ImpactFeedbackStyle.Heavy);
+		Sounds.play("heavyBlow");
 		timing(blast, 1, reducedMotion ? 0 : EASTER_EGG.blastMs, Easing.out(Easing.cubic)).start(() => {
 			setPhase("gone");
 			returnTimer.current = setTimeout(comeBack, EASTER_EGG.goneMs);

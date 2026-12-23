@@ -7,6 +7,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { NotificationFeedbackType } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
+import { Sounds } from "@/src/audio/Sounds";
 import { AppIcons } from "@/src/AppIcons";
 import {
 	Note, Screen
@@ -218,6 +219,7 @@ function useDeparture(start: () => void, failure: string | null): {
 		}
 		setStarted(true);
 		Haptics.notification(NotificationFeedbackType.Success);
+		Sounds.play("success");
 		if (reducedMotion) {
 			start();
 			return;

@@ -20,6 +20,7 @@ import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
 import { ConnectionStatus } from "@/src/components/ConnectionStatus";
+import { GameAudio } from "@/src/audio/GameAudio";
 import { GameServicesLifecycle } from "@/src/gameServices/GameServicesLifecycle";
 import { useAppPresence } from "@/src/networking/AppPresence";
 
@@ -153,6 +154,7 @@ function AuthenticatedLayout({ state }: { state: AuthStateEnum }): React.ReactEl
 		<SafeAreaProvider>
 			<GameQueryProvider authState={state}>
 				<GameServicesLifecycle authState={state} />
+				<GameAudio />
 				<CollectorsProvider authState={state}>
 					<AuthenticatedContent state={state} />
 				</CollectorsProvider>

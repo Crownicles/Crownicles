@@ -392,6 +392,14 @@
       "label": "Travel tips",
       "hint": "Tips about the game appear on the Adventure page from level {{level}}."
     },
+    "sounds": {
+      "label": "Sounds",
+      "hint": "A few quiet notes and knocks, depending on what happens."
+    },
+    "music": {
+      "label": "Music",
+      "hint": "From time to time, never in a fight or over another app."
+    },
     "haptics": {
       "label": "Vibrations",
       "hint": "With sound, the device only vibrates if its volume isn't at zero.",

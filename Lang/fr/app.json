@@ -392,6 +392,14 @@
       "label": "Conseils de voyage",
       "hint": "Des astuces sur le jeu apparaissent sur la page Aventure à partir du niveau {{level}}."
     },
+    "sounds": {
+      "label": "Sons",
+      "hint": "Quelques notes et bruits discrets, selon ce qui arrive."
+    },
+    "music": {
+      "label": "Musique",
+      "hint": "De temps en temps, jamais en combat ni par-dessus une autre application."
+    },
     "haptics": {
       "label": "Vibrations",
       "hint": "Avec le son, l'appareil ne vibre que si son volume n'est pas à zéro.",
