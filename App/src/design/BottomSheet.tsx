@@ -251,6 +251,18 @@ function SheetHandle({
 	</View>;
 }
 
+/** The heading and the content under it, both laid on the white of the sheet. */
+function SheetPage({
+	drag, heading, gestureState, leave, children
+}: {
+	drag: PanResponderInstance; heading: ReactNode; gestureState: SheetGestureState; leave: () => void; children: ReactNode;
+}): ReactNode {
+	return <SurfaceProvider surface={SURFACES.SHEET}>
+		<SheetHandle drag={drag} heading={heading} />
+		<SheetContent gestureState={gestureState} leave={leave}>{children}</SheetContent>
+	</SurfaceProvider>;
+}
+
 /** Rises once mounted, then calls `onShown` when it has settled. */
 function useSheetRise(offset: Animated.Value, onShown: (() => void) | undefined): void {
 	const shown = useRef(onShown);
@@ -312,10 +324,7 @@ export function BottomSheet({
 					paddingBottom: insets.bottom + Theme.spacing.xl, transform: [{ translateY: offset }]
 				}
 			]} testID={testID}>
-				<SurfaceProvider surface={SURFACES.SHEET}>
-					<SheetHandle drag={headerDrag} heading={heading} />
-					<SheetContent gestureState={gestureState} leave={leave}>{children}</SheetContent>
-				</SurfaceProvider>
+				<SheetPage drag={headerDrag} heading={heading} gestureState={gestureState} leave={leave}>{children}</SheetPage>
 			</Animated.View>
 		</KeyboardAvoidingView>
 	</NativeWindow>;
