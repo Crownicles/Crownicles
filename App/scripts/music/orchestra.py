@@ -145,16 +145,17 @@ class Guitarist:
         self.plucks = [[] for _ in self.STRINGS]
         self.drift, self.turns = Drift(.005), Turns()
 
-    def pluck(self, string, note, moment, loudness):
-        self.plucks[string].append((moment + self.drift.next(), note, loudness * RANDOM.uniform(.92, 1.06)))
+    def pluck(self, string, note, moment, loudness, muted=False):
+        self.plucks[string].append((moment + self.drift.next(), note, loudness * RANDOM.uniform(.92, 1.06), muted))
 
     def damp(self, string, moment):
-        self.plucks[string].append((moment, None, 0))
+        self.plucks[string].append((moment, None, 0, False))
 
-    def stroke(self, string, key, loudness):
-        groups = (string, "GB_Main")
+    def stroke(self, string, key, loudness, muted):
+        # The palm laid on the bridge is a recording of its own: a ringing note cut short sounds like a harpsichord.
+        groups = (string.replace("Main", "Mute"), "Mute_GB") if muted else (string, "GB_Main")
         takes = self.guitar.takes(key, groups)
-        tone = self.guitar.tone(key, groups, self.turns.next((string, key), len(takes)))
+        tone = self.guitar.tone(key, groups, self.turns.next((string, key, muted), len(takes)))
         reference = self.guitar.tone(key, groups, 0)
         level = np.sqrt(np.mean(reference[:RATE // 2] ** 2) / (np.mean(tone[:RATE // 2] ** 2) + 1e-9))
         # The finger never falls on the same spot: nearer the bridge the sound is thinner, nearer the hole it is round.
@@ -167,10 +168,10 @@ class Guitarist:
     def play(self):
         for name, plucks in zip(self.STRINGS, self.plucks):
             plucks.sort(key=lambda pluck: pluck[0])
-            for index, (moment, note, loudness) in enumerate(plucks):
+            for index, (moment, note, loudness, muted) in enumerate(plucks):
                 if note is None:
                     continue
-                tone = self.stroke(name, midi(note), loudness)
+                tone = self.stroke(name, midi(note), loudness, muted)
                 if index + 1 < len(plucks):
                     end = int((plucks[index + 1][0] - moment) * RATE)
                     if end < len(tone):
@@ -278,6 +279,10 @@ class Drums:
     BLOWS = {
         "low": (KIT + "Drum Kit Designer/Stereo/SoCal Kit.exs", "AnKit2:TomLo:all:Pr", 43, 1.0),
         "mid": (KIT + "Drum Kit Designer/Stereo/SoCal Kit.exs", "AnKit2:TomMidHi:all:Pr", 47, .8),
+        "kick": (KIT + "Drum Kit Designer/Stereo/SoCal Kit.exs", "AnKit8:Bd1:all:Pr", 36, 1.0),
+        "snare": (KIT + "Drum Kit Designer/Stereo/SoCal Kit.exs", "AnKit2:Sn1:all:Pr", 38, .8),
+        "hat": (KIT + "Drum Kit Designer/Stereo/SoCal Kit.exs", "AnKit2:HH:o1:Pr", 42, .3),
+        "crash": (KIT + "Drum Kit Designer/Stereo/SoCal Kit.exs", "AnKit2:CrL:all:Pr", 49, .55),
         "stick": (KIT + "Drum Kit Designer Sticks/AP v1 Sticks.exs", "Sticks:Sticks:all", None, .3),
         "tambourine": (KIT + "Drum Kit Designer Tambourine/AP v1 Tambourine.exs", "Tambourine:Tambourine:hitLeft tempo100:", None, .32),
         "shake": (KIT + "Drum Kit Designer Tambourine/AP v1 Tambourine.exs", "Tambourine:Tambourine:left tempo100:", None, .14),

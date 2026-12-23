@@ -179,5 +179,27 @@
 			"end": 105.082,
 			"opening": false
 		}
+	],
+	"fight_fast": [
+		{
+			"start": 0.0,
+			"end": 22.237,
+			"opening": true
+		},
+		{
+			"start": 27.237,
+			"end": 46.127,
+			"opening": false
+		},
+		{
+			"start": 51.127,
+			"end": 72.988,
+			"opening": false
+		},
+		{
+			"start": 77.988,
+			"end": 104.122,
+			"opening": false
+		}
 	]
 }

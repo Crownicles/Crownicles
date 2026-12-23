@@ -50,6 +50,9 @@ PICKINGS = {
     "lute2": ((0, "b", .85), (1, "3", .44), (2, "45", .54), (3, "3", .4)),
     "canter": ((0, "b", 1), (.8, "x", 0), (2, "34", .6), (2.7, "x", 0), (3, "b", .8), (3.8, "x", 0), (5, "23", .52), (5.7, "x", 0)),
     "drop": ((0, "b", .85), (2, "4", .45)),
+    # The whole hand across the strings under the palm ("m"), off the beat, or thrown on it and left to ring.
+    "slash": ((0, "mb", .9), (1, "m2345", .85), (2, "mb", .8), (3, "m2345", .92)),
+    "slash2": ((0, "b2345", .8), (1.7, "x", 0), (2, "m345", .7), (3, "m2345", .95)),
     # Everyone stops at once.
     "stop": ((0, "b", 1), (0.02, "f", .6), (1.7, "x", 0)),
     "gallop": ((0, "b", 1), (.8, "x", 0), (1, "f", .5), (1.8, "x", 0), (2, "b", .75), (2.8, "x", 0), (3, "f", .6), (3.8, "x", 0)),
@@ -137,9 +140,10 @@ class Performance:
                 for string in range(6):
                     self.guitarist.damp(string, moment)
                 continue
-            for order, name in enumerate(strings):
+            muted = strings.startswith("m")
+            for order, name in enumerate(strings.lstrip("m")):
                 string = named.get(name) if name in named else int(name)
-                self.guitarist.pluck(string, shape[string], moment + order * .009, loudness * weight)
+                self.guitarist.pluck(string, shape[string], moment + order * .009, loudness * weight, muted)
 
     def walk(self, chord, following, start, share, quaver, loudness, alone):
         """The bass of the chord, then a step towards the next one when it moves."""
