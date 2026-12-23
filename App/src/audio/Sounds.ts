@@ -4,7 +4,7 @@ import {
 import { prepareAudioSession } from "@/src/audio/AudioSession";
 import { soundsPreference } from "@/src/preferences/AudioPreference";
 
-/** The files are written by `scripts/compose-audio.py`, each already as loud as it should be next to the others. */
+/** The files are written by `scripts/compose-sounds.py`, each already as loud as it should be next to the others. */
 const SOUND_FILES = {
 	tab: require("../../assets/audio/tab.wav"),
 	press: require("../../assets/audio/press.wav"),
