@@ -70,6 +70,17 @@ describe("Event JSON Validation", () => {
 		"excludedTraces"
 	];
 
+	// These missions only progress through the tags of the events: without any carrier they cannot be completed
+	it.each(["meetHermit", "meetGruffo", "bigFeast", "drinkAlcohol"])("should keep the %s mission tag on at least one event", missionTag => {
+		const carriers = eventFiles.filter(file => {
+			const event = JSON.parse(readFileSync(join(eventsDir, file), "utf8"));
+			const possibilities: any[] = Object.values(event.possibilities ?? {});
+			const outcomes: any[] = possibilities.flatMap(possibility => Object.values(possibility.outcomes ?? {}));
+			return [event, ...possibilities, ...outcomes].some(({ tags }) => tags?.includes(missionTag));
+		});
+		expect(carriers).not.toEqual([]);
+	});
+
 	eventFiles.forEach(filename => {
 		describe(`Event file: ${filename}`, () => {
 			let eventData: any;
