@@ -19,6 +19,7 @@ import {
 	applyPossibilityOutcome,
 	getIntroVariantAfterOutcome,
 	getValidOutcomesForPlayer,
+	PossibilityOutcome,
 	PossibilityOutcomeEntry
 } from "../../data/events/PossibilityOutcome";
 import { verifyPossibilityOutcomeCondition } from "../../data/events/PossibilityOutcomeCondition";
@@ -462,7 +463,7 @@ async function skipUnavailableOutcome(freshPlayer: Player, context: PacketContex
  * @param outcome
  * @param player
  */
-async function getSharedLockKeys(outcome: PossibilityOutcomeEntry[1], player: Player): Promise<(LockKey<PetEntity> | LockKey<Guild>)[]> {
+async function getSharedLockKeys(outcome: PossibilityOutcome, player: Player): Promise<(LockKey<PetEntity> | LockKey<Guild>)[]> {
 	const pet = outcome.petLove ? await getAvailablePetEntity(player) : null;
 	const guildId = outcome.giveFood ? player.guildId : null;
 	return [
