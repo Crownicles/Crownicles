@@ -605,7 +605,7 @@
       "comparedTo": "{{found}} im Vergleich zu {{item}}"
     },
     "choices": {
-      "altarContribute": "{{amount}} {emote:unitValues.money} opfern",
+      "altarContribute": "{{amount}} opfern",
       "drinkPotion": "Den gefundenen Trank trinken",
       "lotteryEasy": "Kleine Belohnung",
       "lotteryMedium": "Mittlere Belohnung",

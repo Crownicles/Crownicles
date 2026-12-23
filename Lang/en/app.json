@@ -605,7 +605,7 @@
       "comparedTo": "{{found}} compared to {{item}}"
     },
     "choices": {
-      "altarContribute": "Offer {{amount}} {emote:unitValues.money}",
+      "altarContribute": "Offer {{amount}}",
       "drinkPotion": "Drink the potion you found",
       "lotteryEasy": "Small reward",
       "lotteryMedium": "Medium reward",

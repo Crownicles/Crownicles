@@ -3,7 +3,7 @@ import {
 	pickAny, pickStable
 } from "@/src/translations/RandomTranslation";
 import { i18n } from "@/src/translations/i18n";
-import { joinLines } from "@/src/display/Paragraphs";
+import { joinParagraphs } from "@/src/display/Paragraphs";
 
 type TextOptions = Record<string, unknown>;
 
@@ -37,7 +37,7 @@ export type SmallEventPrompt = {
 };
 
 export function promptText(key: string, prompt: SmallEventPrompt, options: TextOptions = {}): string {
-	return pickStable(smallEventTexts(key, prompt.sceneries, options), `${prompt.id}:${key}`);
+	return pickStable(smallEventTexts(key, prompt.sceneries, options), [prompt.id, key]);
 }
 
 export function smallEventIntro(sceneries?: Sceneries): string {
@@ -46,5 +46,5 @@ export function smallEventIntro(sceneries?: Sceneries): string {
 
 /** Adds to a story whether it improves or worsens the karma of the player, never by how much. */
 export function withKarmaTrend(story: string, karma: number | undefined): string {
-	return karma ? joinLines([story, i18n.t(`smallEvents:karmaTrend.${karma > 0 ? "up" : "down"}`)]) : story;
+	return karma ? joinParagraphs([story, i18n.t(`smallEvents:karmaTrend.${karma > 0 ? "up" : "down"}`)]) : story;
 }

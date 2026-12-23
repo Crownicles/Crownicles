@@ -5,10 +5,12 @@ import {
 	EXPEDITION_LOCATION_TYPES, ExpeditionLocationType
 } from "ws-packets/src/fromServer/pet/PetRes";
 import { AppIcons } from "@/src/AppIcons";
+import { iridescentMark } from "@/src/display/PetDisplay";
 import { i18n } from "@/src/translations/i18n";
 
 export function expeditionPetName(pet: PetBasicInfo): string {
-	return pet.petNickname || i18n.t(`models:pets.${pet.petTypeId}`, { context: pet.petSex === "f" ? "female" : "male" });
+	const name = pet.petNickname || i18n.t(`models:pets.${pet.petTypeId}`, { context: pet.petSex === "f" ? "female" : "male" });
+	return name + iridescentMark(pet.iridescent);
 }
 
 export function expeditionPetIcon(pet: PetBasicInfo): string {
