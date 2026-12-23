@@ -425,14 +425,21 @@ describe("BlessingManager", () => {
 				poolStartedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
 			}));
 
-			await manager.contribute(300, "first-contributor");
-			await manager.contribute(800, "second-contributor");
+			await manager.contribute({
+				amount: 300, contributor: "first-contributor"
+			});
+			await manager.contribute({
+				amount: 800, contributor: "second-contributor"
+			});
 
 			expect(manager.hasActiveBlessing()).toBe(true);
 			expect(manager.getTotalContributors()).toBe(2);
 			expect(manager.getTopContributor()).toEqual({
 				keycloakId: "second-contributor", amount: 800
 			});
+
+			await manager.forceReset();
+			expect(manager.getTotalContributors()).toBe(0);
 		});
 	});
 
