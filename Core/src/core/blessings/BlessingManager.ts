@@ -158,11 +158,17 @@ export class BlessingManager {
 		this.committedCompletedPool = pool.completedPoolContributions ?? this.committedCompletedPool;
 	}
 
-	private changeContributionsUnderLock(change: ContributionsChange): void {
+	/** The pool being changed, which every change must have locked first */
+	private getChangingPoolUnderLock(): ChangingPool {
 		const pool = this.changingPool;
 		if (!pool) {
-			throw new MissingLockContextError("changeContributionsUnderLock");
+			throw new MissingLockContextError("getChangingPoolUnderLock");
 		}
+		return pool;
+	}
+
+	private changeContributionsUnderLock(change: ContributionsChange): void {
+		const pool = this.getChangingPoolUnderLock();
 		change(pool.contributions);
 		pool.contributionsChanges.push(change);
 	}
@@ -173,7 +179,7 @@ export class BlessingManager {
 	 */
 	private clearContributionsUnderLock(completedPool: Contributions = new Map()): void {
 		this.changeContributionsUnderLock(contributions => contributions.clear());
-		this.changingPool!.completedPoolContributions = completedPool;
+		this.getChangingPoolUnderLock().completedPoolContributions = completedPool;
 	}
 
 	/**
