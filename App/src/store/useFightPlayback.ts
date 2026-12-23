@@ -20,7 +20,7 @@ type PlaybackControls = {
 	speed: FightSpeed; paused: boolean;
 };
 export type FightPlayback = {
-	record: FightLogRecord | undefined; status: FightStatus | null; logs: FightLogRecord[]; impact: () => void; complete: () => void; finishMotion: () => void; reducedMotion: boolean;
+	record: FightLogRecord | undefined; status: FightStatus | null; logs: FightLogRecord[]; landed: boolean; impact: () => void; complete: () => void; finishMotion: () => void; reducedMotion: boolean;
 };
 type CursorState = [PlaybackCursor, Dispatch<SetStateAction<PlaybackCursor>>];
 const READING_TIME = {
@@ -137,6 +137,7 @@ export function useFightPlayback(fight: FightSnapshot, controls: PlaybackControl
 		record,
 		status: playbackStatus(fight.status, record, cursor.impactSequence),
 		logs: fight.logs.filter(entry => entry.sequence <= (record?.sequence ?? cursor.sequence)),
+		landed: !record || record.sequence === cursor.impactSequence,
 		impact,
 		complete,
 		finishMotion,

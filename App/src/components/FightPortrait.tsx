@@ -14,23 +14,23 @@ import { FightAnimation } from "@/src/store/useFightAnimation";
 import {
 	fighterMotionFrames, fighterScaleFrames, fighterTiltFrames, fighterLiftFrames, fighterTimingFrames
 } from "@/src/display/FightTrajectories";
-import { useCompactFight } from "@/src/components/FightControls";
+import { PORTRAIT_SIZE } from "@/src/display/FightStageLayout";
+import { Theme } from "@/src/design/Theme";
 import {
 	createStyles, useColors
 } from "@/src/design/ThemeContext";
 
 const useStyles = createStyles(colors => ({
 	portrait: {
-		width: 72, height: 70, alignSelf: "center", alignItems: "center", justifyContent: "center"
-	},
-	base: {
-		position: "absolute", bottom: 0, width: 62, height: 10, borderRadius: 5, backgroundColor: colors.wash
+		width: PORTRAIT_SIZE, height: PORTRAIT_SIZE, alignItems: "center", justifyContent: "center", borderRadius: Theme.radius, backgroundColor: colors.paper
 	},
 	pet: {
-		position: "absolute", right: -9, bottom: 2, borderRadius: 10, backgroundColor: colors.paper, padding: 3, borderWidth: 1, borderColor: colors.line
-	},
-	compact: { height: 40 }
+		position: "absolute", right: -7, bottom: -5, borderRadius: 12, backgroundColor: colors.paper, padding: 3, borderWidth: 1, borderColor: colors.line
+	}
 }));
+
+const FIGHTER_EMOJI_SIZE = 34;
+const COMPANION_EMOJI_SIZE = 15;
 
 function fighterIcon(fighter: FightFighter): string | null {
 	if (fighter.monsterId) {
@@ -46,23 +46,15 @@ function PortraitImage({
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	const compact = useCompactFight();
 	const icon = assistance ? petIcon(assistance) : fighterIcon(fighter);
 	const companion = assistance ? fighterIcon(fighter) : pet ? petIcon(pet) : null;
-	const sizes = compact
-		? {
-			fighter: 36, pet: 14
-		}
-		: {
-			fighter: 55, pet: 20
-		};
-	return <View style={[styles.portrait, compact && styles.compact]} {...assistance
+	return <View style={styles.portrait} {...assistance
 		? {
 			testID: "fight-active-pet", accessibilityLabel: petName(assistance)
 		}
-		: {}}><View style={styles.base} />
-		{icon ? <TwemojiIcon emoji={icon} size={sizes.fighter} /> : <Swords size={sizes.fighter} color={colors.muted} />}
-		{companion ? <View style={styles.pet}><TwemojiIcon emoji={companion} size={sizes.pet} /></View> : null}
+		: {}}>
+		{icon ? <TwemojiIcon emoji={icon} size={FIGHTER_EMOJI_SIZE} /> : <Swords size={FIGHTER_EMOJI_SIZE} color={colors.muted} />}
+		{companion ? <View style={styles.pet}><TwemojiIcon emoji={companion} size={COMPANION_EMOJI_SIZE} /></View> : null}
 	</View>;
 }
 

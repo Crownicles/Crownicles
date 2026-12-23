@@ -14,6 +14,7 @@ import {
 import { buildGameRules } from "../../src/services/GameRules";
 import { KingChallengeConstants } from "../../../Lib/src/constants/KingChallengeConstants";
 import { TokensConstants } from "../../../Lib/src/constants/TokensConstants";
+import { FightConstants } from "../../../Lib/src/constants/FightConstants";
 
 const CORE_RULES: Record<TextRuleId, TextRule> = {
 	guildName: TextRuleConstants.GUILD_NAME,
@@ -92,5 +93,13 @@ describe("enchantment rules sent to the app", () => {
 
 	it("tell the level the royal blacksmith alone can reach", () => {
 		expect(buildGameRules().royalBlacksmithItemLevel).toBe(5);
+	});
+});
+
+describe("fight rules sent to the app", () => {
+	it("give the risk of an attack played short of breath as a whole percentage of Core's odds", () => {
+		const { failurePercent } = buildGameRules().breathlessAttack;
+		expect(Number.isInteger(failurePercent)).toBe(true);
+		expect(failurePercent / 100).toBeCloseTo(FightConstants.OUT_OF_BREATH_FAILURE_PROBABILITY);
 	});
 });

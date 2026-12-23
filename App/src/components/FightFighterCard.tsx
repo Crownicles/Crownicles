@@ -4,7 +4,9 @@ import {
 import {
 	Pressable, Text, View
 } from "react-native";
-import { Info } from "@/src/design/FightIcons";
+import {
+	Info, Wind
+} from "@/src/design/FightIcons";
 import {
 	FightFighter, FighterAffection
 } from "ws-packets/src/objects/Fight";
@@ -23,13 +25,18 @@ import {
 } from "@/src/display/Fight";
 import { petShortField } from "@/src/display/PetDisplay";
 import { formatNumber } from "@/src/display/Amounts";
-import { affectionIcon } from "@/src/display/Affections";
+import {
+	affectionIcon, capitalized
+} from "@/src/display/Affections";
+import { FIGHTER_CARD_PADDING } from "@/src/display/FightStageLayout";
 import {
 	AFFECTION_PERSPECTIVES, fightAffection
 } from "@/src/display/FightAffections";
 import { i18n } from "@/src/translations/i18n";
 import { useCompactFight } from "@/src/components/FightControls";
-import { FightGauge } from "@/src/components/FightGauge";
+import {
+	GaugeTrack, gaugeRatio
+} from "@/src/components/FightGauge";
 import { FightAnimation } from "@/src/store/useFightAnimation";
 import { FightPortrait } from "@/src/components/FightPortrait";
 import {
@@ -50,27 +57,32 @@ export type FighterActions = [string, number][];
 /** Breath is spent a notch at a time, so it is drawn as notches: the player sees at once what they can afford. */
 const BREATH_NOTCH_GAP = 2;
 const useStyles = createStyles(colors => ({
-	participant: {
+	card: {
+		borderRadius: Theme.radius, backgroundColor: colors.wash, padding: FIGHTER_CARD_PADDING, gap: Theme.spacing.sm
+	},
+	head: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
+	},
+
+	/** The opponent faces the player: their portrait is on the other side. */
+	headMirrored: { flexDirection: "row-reverse" },
+	identity: {
 		flex: 1, minWidth: 0
 	},
-	card: {
-		borderWidth: 1, borderColor: colors.line, borderRadius: Theme.radius, backgroundColor: colors.paper, padding: Theme.spacing.md, gap: Theme.spacing.sm
+	nameRow: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm
 	},
-	roleRow: {
-		flexDirection: "row", alignItems: "center", gap: 6, minHeight: 18
-	},
-	sideMark: {
-		width: 8, height: 8, borderRadius: 4
-	},
-	role: {
-		flex: 1, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.eyebrow, color: colors.muted, textTransform: "uppercase"
-	},
-	identity: { alignItems: "center" },
 	name: {
-		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.rowTitle, lineHeight: 19, color: colors.ink, textAlign: "center"
+		flex: 1, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.sectionHeader, lineHeight: 20, color: colors.ink
+	},
+	alteration: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs, flexShrink: 1
+	},
+	alterationName: {
+		flexShrink: 1, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.redInk
 	},
 	classLabel: {
-		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted, textAlign: "center"
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted
 	},
 	statRow: {
 		flexDirection: "row", justifyContent: "space-around", paddingVertical: Theme.spacing.md, gap: Theme.spacing.md
@@ -82,72 +94,52 @@ const useStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.bold, fontSize: 18, color: colors.ink
 	},
 	statLabel: {
-		fontFamily: Theme.fonts.regular, fontSize: 11, color: colors.muted
+		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.caption, color: colors.muted
 	},
 	liveStats: {
-		flexDirection: "row", justifyContent: "space-between", paddingTop: Theme.spacing.xs
+		flexDirection: "row", gap: Theme.spacing.md, marginTop: 2
 	},
 	liveStat: {
 		flexDirection: "row", alignItems: "center", gap: 3, minWidth: 0
 	},
 	liveValue: {
-		fontFamily: Theme.fonts.bold, fontSize: 13, lineHeight: 17, color: colors.ink, fontVariant: ["tabular-nums"]
+		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.bodySmall, lineHeight: 17, color: colors.ink, fontVariant: ["tabular-nums"]
 	},
-	breathHead: {
-		flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 4, marginBottom: 6
+	meter: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm
 	},
-	breathLabel: {
-		flexDirection: "row", alignItems: "center", gap: 5
+	track: { flex: 1 },
+	meterValue: {
+		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.rowTitle, lineHeight: 18, color: colors.ink, fontVariant: ["tabular-nums"]
 	},
-	breathTitle: {
-		fontFamily: Theme.fonts.semiBold, fontSize: 12, color: colors.ink
+	meterSide: {
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
 	breathValue: {
-		fontFamily: Theme.fonts.bold, fontSize: 12, color: colors.blue, fontVariant: ["tabular-nums"]
+		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.ink, fontVariant: ["tabular-nums"]
 	},
 	notches: {
-		flexDirection: "row", gap: BREATH_NOTCH_GAP, height: 8
+		flex: 1, flexDirection: "row", gap: BREATH_NOTCH_GAP, height: 7
 	},
 	notch: {
 		flex: 1, borderRadius: 2, backgroundColor: colors.line
 	},
-	regen: {
-		fontFamily: Theme.fonts.medium, fontSize: 11, lineHeight: 15, color: colors.muted, marginTop: 4
-	},
-	compactCard: {
-		padding: 8, gap: 6
-	}
+	compactCard: { gap: 6 },
+	pressed: { opacity: 0.7 }
 }));
 
-function FighterIdentity({ fighter }: { fighter: FightFighter }): ReactNode {
-	const styles = useStyles();
-	return <View style={styles.identity}>
-		<Text style={styles.name} numberOfLines={1}>{fighterDisplayName(fighter)}</Text>
-		<Text style={styles.classLabel} numberOfLines={1}>{fighterSubtitle(fighter)}</Text>
-	</View>;
-}
+const ENERGY_TRACK_HEIGHT = 12;
 
-/** The breath left against its maximum, one notch per point, and what the next turn gives back. */
-function BreathMeter({ fighter }: { fighter: FightFighter }): ReactNode {
+/** The energy a blow took stays in red behind what is left, long enough to be seen. */
+const ENERGY_LOSS_HOLD_MS = 500;
+
+/** The state the fighter is in, named next to them: it explains the figures below. */
+function AlterationMark({ alteration }: { alteration: string }): ReactNode {
 	const styles = useStyles();
-	const colors = useColors();
-	const {
-		breath, maxBreath, breathRegen
-	} = fighter.stats;
-	const value = i18n.t("app:profile.formats.progress", {
-		value: breath, max: maxBreath
-	});
-	return <View accessibilityRole="progressbar" accessibilityLabel={i18n.t("app:arena.breath")} accessibilityValue={{
-		now: breath, max: maxBreath
-	}} testID={`fight-stat-breath-${fighter.isSelf ? "self" : "opponent"}`}>
-		<View style={styles.breathHead}>
-			<View style={styles.breathLabel}><TwemojiIcon emoji={AppIcons.getIcon("unitValues.breath")} size={15} /><Text style={styles.breathTitle}>{i18n.t("app:arena.breath")}</Text></View>
-			<Text style={styles.breathValue}>{value}</Text>
-		</View>
-		<View style={styles.notches}>
-			{Array.from({ length: Math.max(maxBreath, 1) }, (_, notch) => <View key={notch} style={[styles.notch, notch < breath && { backgroundColor: colors.blue }]} />)}
-		</View>
-		<Text style={styles.regen} numberOfLines={1}>{i18n.t("app:battle.breathRegen", { count: breathRegen })}</Text>
+	const icon = AppIcons.getIconOrNull(`fightActions.${alteration}`);
+	return <View style={styles.alteration}>
+		{icon ? <TwemojiIcon emoji={icon} size={15} /> : null}
+		<Text style={styles.alterationName} numberOfLines={1}>{capitalized(fightActionName(alteration))}</Text>
 	</View>;
 }
 
@@ -176,6 +168,70 @@ function FighterCombatStats({ fighter }: { fighter: FightFighter }): ReactNode {
 		<AffectedStatMark fighter={fighter} stat={key} />
 		<Text style={styles.liveValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{formatNumber(fighter.stats[key])}</Text>
 	</View>)}</View>;
+}
+
+function FighterIdentity({ fighter }: { fighter: FightFighter }): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	return <View style={styles.identity}>
+		<View style={styles.nameRow}>
+			<Text style={styles.name} numberOfLines={1}>{fighterDisplayName(fighter)}</Text>
+			{fighter.alteration ? <AlterationMark alteration={fighter.alteration} /> : null}
+			<Info size={15} color={colors.muted} />
+		</View>
+		<Text style={styles.classLabel} numberOfLines={1}>{fighterSubtitle(fighter)}</Text>
+		<FighterCombatStats fighter={fighter} />
+	</View>;
+}
+
+function EnergyMeter({
+	fighter, reducedMotion
+}: {
+	fighter: FightFighter; reducedMotion: boolean;
+}): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	const {
+		power, maxEnergy
+	} = fighter.stats;
+	return <View style={styles.meter} accessibilityRole="progressbar" accessibilityLabel={i18n.t("app:arena.energy")} accessibilityValue={{
+		now: power, ...maxEnergy === undefined ? {} : { max: maxEnergy }
+	}} testID={`fight-stat-energy-${fighter.isSelf ? "self" : "opponent"}`}>
+		<View style={styles.track}>
+			<GaugeTrack
+				ratio={gaugeRatio(power, maxEnergy)}
+				color={fighter.isSelf ? colors.green : colors.red}
+				reducedMotion={reducedMotion}
+				height={ENERGY_TRACK_HEIGHT}
+				loss={{
+					color: colors.red, holdMs: ENERGY_LOSS_HOLD_MS
+				}}
+			/>
+		</View>
+		<TwemojiIcon emoji={AppIcons.getIcon("unitValues.energy")} size={14} />
+		<Text style={styles.meterValue} numberOfLines={1}>{formatNumber(power)}{maxEnergy === undefined ? null : <Text style={styles.meterSide}>{` / ${formatNumber(maxEnergy)}`}</Text>}</Text>
+	</View>;
+}
+
+/** The breath left against its maximum, one notch per point, and what the next turn gives back. */
+function BreathMeter({ fighter }: { fighter: FightFighter }): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	const {
+		breath, maxBreath, breathRegen
+	} = fighter.stats;
+	return <View style={styles.meter} accessibilityRole="progressbar" accessibilityLabel={i18n.t("app:arena.breath")} accessibilityHint={i18n.t("app:battle.breathRegen", { count: breathRegen })} accessibilityValue={{
+		now: breath, max: maxBreath
+	}} testID={`fight-stat-breath-${fighter.isSelf ? "self" : "opponent"}`}>
+		<Wind size={15} color={colors.blue} />
+		<View style={styles.notches}>
+			{Array.from({ length: Math.max(maxBreath, 1) }, (_, notch) => <View key={notch} style={[styles.notch, notch < breath && { backgroundColor: colors.blue }]} />)}
+		</View>
+		<Text style={styles.breathValue}>{i18n.t("app:profile.formats.progress", {
+			value: breath, max: maxBreath
+		})}</Text>
+		<Text style={styles.meterSide}>{`+${formatNumber(breathRegen)}`}</Text>
+	</View>;
 }
 
 /** Every attack the fighter may play and its breath cost: a boss gains some with its level. */
@@ -225,36 +281,26 @@ function FighterStats({
 	</QuestionSheet>;
 }
 
-function FighterRole({ fighter }: { fighter: FightFighter }): ReactNode {
-	const styles = useStyles();
-	const colors = useColors();
-	const { alteration } = fighter;
-	const alterationIcon = alteration ? AppIcons.getIconOrNull(`fightActions.${alteration}`) : null;
-	return <View style={styles.roleRow}>
-		<View style={[styles.sideMark, { backgroundColor: fighter.isSelf ? colors.blue : colors.red }]} />
-		<Text style={styles.role} numberOfLines={1}>{i18n.t(fighter.isSelf ? "app:arena.you" : "app:arena.opponent")}</Text>
-		{alteration && alterationIcon ? <View accessible accessibilityLabel={fightActionName(alteration)}><TwemojiIcon emoji={alterationIcon} size={15} /></View> : null}
-		<Info size={14} color={colors.faint} />
-	</View>;
-}
-
 export function FightFighterCard({
-	fighter, pet, affection, actions, animation
+	fighter, pet, affection, actions, animation, onHeight
 }: FighterCompany & {
-	fighter: FightFighter; animation: FightAnimation;
+	fighter: FightFighter; animation: FightAnimation; onHeight: (height: number) => void;
 }): ReactNode {
 	const styles = useStyles();
-	const colors = useColors();
 	const [expanded, setExpanded] = useState(false);
 	const compact = useCompactFight();
-	return <View style={styles.participant} testID={`fight-fighter-${fighter.isSelf ? "self" : "opponent"}`}>
-		<Pressable accessibilityRole="button" accessibilityLabel={`${i18n.t("app:arena.details")} : ${fighterDisplayName(fighter)}`} onPress={(): void => setExpanded(true)} style={[styles.card, compact && styles.compactCard]}>
-			<FighterRole fighter={fighter} />
-			<FightPortrait fighter={fighter} pet={pet} animation={animation} />
-			<FighterIdentity fighter={fighter} />
-			<FightGauge emoji={AppIcons.getIcon("unitValues.energy")} label={i18n.t("app:arena.energy")} value={fighter.stats.power} max={fighter.stats.maxEnergy} color={fighter.isSelf ? colors.green : colors.red} reducedMotion={animation.reducedMotion} />
+	return <View testID={`fight-fighter-${fighter.isSelf ? "self" : "opponent"}`} onLayout={(event): void => onHeight(event.nativeEvent.layout.height)}>
+		<Pressable accessibilityRole="button" accessibilityLabel={`${i18n.t("app:arena.details")} : ${fighterDisplayName(fighter)}`} onPress={(): void => setExpanded(true)} style={({ pressed }) => [
+			styles.card,
+			compact && styles.compactCard,
+			pressed && styles.pressed
+		]}>
+			<View style={[styles.head, !fighter.isSelf && styles.headMirrored]}>
+				<FightPortrait fighter={fighter} pet={pet} animation={animation} />
+				<FighterIdentity fighter={fighter} />
+			</View>
+			<EnergyMeter fighter={fighter} reducedMotion={animation.reducedMotion} />
 			<BreathMeter fighter={fighter} />
-			<FighterCombatStats fighter={fighter} />
 		</Pressable>
 		{expanded ? <FighterStats fighter={fighter} pet={pet} affection={affection} actions={actions} onClose={(): void => setExpanded(false)} /> : null}
 	</View>;

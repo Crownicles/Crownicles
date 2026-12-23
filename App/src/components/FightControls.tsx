@@ -1,10 +1,14 @@
 import {
-	createContext, ReactNode, useContext, useState
+	createContext, ReactNode, useContext
 } from "react";
 import {
 	Pressable, Text, View, useWindowDimensions
 } from "react-native";
-import { LucideIcon } from "@/src/design/FightIcons";
+import {
+	BookOpen, Clock3
+} from "@/src/design/FightIcons";
+import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
+import { joinFacts } from "@/src/display/Facts";
 import { Theme } from "@/src/design/Theme";
 import type { FightIntroduction } from "ws-packets/src/objects/Fight";
 import type { FightSnapshot } from "@/src/store/FightStore";
@@ -15,17 +19,6 @@ import {
 } from "@/src/design/ThemeContext";
 
 const useStyles = createStyles(colors => ({
-	root: { position: "relative" },
-	button: {
-		width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: 12
-	},
-	pressed: { backgroundColor: colors.wash },
-	tooltip: {
-		position: "absolute", right: 0, top: 44, minWidth: 112, maxWidth: 210, paddingHorizontal: 9, paddingVertical: 6, borderRadius: 6, backgroundColor: colors.ink, zIndex: 20
-	},
-	label: {
-		fontFamily: Theme.fonts.medium, fontSize: 11, lineHeight: 15, color: colors.paper
-	},
 	header: {
 		flexShrink: 0, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, paddingTop: 4, paddingBottom: 8
 	},
@@ -33,13 +26,21 @@ const useStyles = createStyles(colors => ({
 		flex: 1, minWidth: 0
 	},
 	eyebrow: {
-		fontFamily: Theme.fonts.semiBold, fontSize: 10, color: colors.muted, letterSpacing: 0, textTransform: "uppercase", marginBottom: 5
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
 	title: {
 		fontFamily: Theme.fonts.extraBold, fontSize: 22, lineHeight: 28, color: colors.ink
 	},
-	turn: {
-		fontFamily: Theme.fonts.semiBold, fontSize: 11, color: colors.muted, textAlign: "right", fontVariant: ["tabular-nums"]
+	journal: {
+		width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: Theme.pillRadius
+	},
+	journalPressed: { backgroundColor: colors.wash },
+	clock: {
+		flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 7, paddingHorizontal: Theme.spacing.md, borderRadius: Theme.pillRadius, backgroundColor: colors.selection
+	},
+	clockUrgent: { backgroundColor: colors.red },
+	clockText: {
+		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.bodySmall, color: colors.selectionInk, fontVariant: ["tabular-nums"]
 	},
 	compactHeader: {
 		paddingTop: 0, paddingBottom: 6
@@ -47,11 +48,11 @@ const useStyles = createStyles(colors => ({
 }));
 
 /**
- * Vertical budget of the battle screen, which never scrolls: header, both fighter cards, the feed
- * and up to three rows of actions. Below this the dense layout is required for the actions to stay
+ * Vertical budget of the battle screen, which never scrolls: header, both fighter cards, the scene
+ * between them and up to three rows of actions. Below this the dense layout is required for the actions to stay
  * fully visible, whatever the device and its safe areas.
  */
-const ROOMY_BATTLE_HEIGHT = 820;
+const ROOMY_BATTLE_HEIGHT = 700;
 const BattleHeightContext = createContext<number | null>(null);
 
 export function BattleHeightProvider({
@@ -68,22 +69,16 @@ export function useCompactFight(): boolean {
 	return (measured ?? window) < ROOMY_BATTLE_HEIGHT;
 }
 
-export function FightIconButton({
-	icon: Icon, label, onPress, disabled = false
-}: {
-	icon: LucideIcon; label: string; onPress: () => void; disabled?: boolean;
-}): ReactNode {
+const URGENT_REMAINING_SECONDS = 10;
+
+/** The time left to act, in red once it runs out. */
+function TurnTimer({ endTime }: { endTime: number }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	const [hovered, setHovered] = useState(false);
-	return <View style={styles.root}>
-		<Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={(): void => {
-			setHovered(false);
-			onPress();
-		}} onHoverIn={(): void => setHovered(true)} onHoverOut={(): void => setHovered(false)} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-			<Icon size={19} color={disabled ? colors.faint : colors.muted} />
-		</Pressable>
-		{hovered ? <View pointerEvents="none" style={styles.tooltip}><Text style={styles.label}>{label}</Text></View> : null}
+	const secondsLeft = useSecondsLeft(endTime);
+	return <View style={[styles.clock, secondsLeft <= URGENT_REMAINING_SECONDS && styles.clockUrgent]}>
+		<Clock3 size={14} color={colors.selectionInk} />
+		<Text style={styles.clockText}>{i18n.t("app:battle.seconds", { seconds: secondsLeft })}</Text>
 	</View>;
 }
 
@@ -108,20 +103,34 @@ function fightKind(introduction: FightIntroduction | null): string {
 		: i18n.t("app:battle.friendlyLevelCap", { levelCap: introduction.levelCap });
 }
 
+function JournalButton({ onPress }: { onPress: () => void }): ReactNode {
+	const styles = useStyles();
+	const colors = useColors();
+	return <Pressable accessibilityRole="button" accessibilityLabel={i18n.t("app:arena.log")} onPress={onPress} style={({ pressed }) => [styles.journal, pressed && styles.journalPressed]}>
+		<BookOpen size={20} color={colors.muted} />
+	</Pressable>;
+}
+
+/** Whose turn it is, how far the fight has gone, and the time left when it is up to the player. */
 export function FightHeader({
-	fight, playback, phase
+	fight, playback, phase, endTime, onJournal
 }: {
-	fight: FightSnapshot; playback: FightPlayback; phase: FightPhase;
+	fight: FightSnapshot; playback: FightPlayback; phase: FightPhase; endTime?: number; onJournal?: () => void;
 }): ReactNode {
 	const styles = useStyles();
 	const compact = useCompactFight();
-	const status = playback.status;
+	const { status } = playback;
+	const turn = status
+		? i18n.t("app:arena.turn", {
+			turn: status.numberOfTurn, max: status.maxNumberOfTurn
+		})
+		: null;
 	return <View style={[styles.header, compact && styles.compactHeader]}>
-		<View style={styles.headerBody}><Text style={styles.eyebrow}>{fightKind(fight.introduction)}</Text><Text style={styles.title}>{i18n.t(`app:battle.${phase}`)}</Text></View>
-		<Text style={styles.turn}>{status
-			? i18n.t("app:arena.turn", {
-				turn: status.numberOfTurn, max: status.maxNumberOfTurn
-			})
-			: ""}</Text>
+		<View style={styles.headerBody}>
+			<Text style={styles.eyebrow} numberOfLines={1}>{joinFacts([turn, fightKind(fight.introduction)])}</Text>
+			<Text style={styles.title}>{i18n.t(`app:battle.${phase}`)}</Text>
+		</View>
+		{onJournal ? <JournalButton onPress={onJournal} /> : null}
+		{endTime === undefined ? null : <TurnTimer endTime={endTime} />}
 	</View>;
 }

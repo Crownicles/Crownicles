@@ -2,10 +2,10 @@ import {
 	ReactNode, useState
 } from "react";
 import {
-	Pressable, Text, View
+	Pressable, type PressableProps, Text, View
 } from "react-native";
 import {
-	Clock3, Info, Wind, Swords
+	Wind, Swords
 } from "@/src/design/FightIcons";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
@@ -16,9 +16,7 @@ import { QuestionSheet } from "@/src/design/Sections";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { AppIcons } from "@/src/AppIcons";
-import {
-	FightIconButton, useCompactFight
-} from "@/src/components/FightControls";
+import { useCompactFight } from "@/src/components/FightControls";
 import {
 	FIGHT_ACTION_MOTIONS, FIGHT_MOTIONS
 } from "@/src/display/FightMotion";
@@ -26,6 +24,9 @@ import type { FighterActions } from "@/src/components/FightFighterCard";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import { useFight } from "@/src/store/FightStore";
 import { fightActionName } from "@/src/display/Fight";
+import { formatNumber } from "@/src/display/Amounts";
+import { joinFacts } from "@/src/display/Facts";
+import { gameRules } from "@/src/rules/GameRules";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -40,87 +41,107 @@ const useStyles = createStyles(colors => ({
 		flexDirection: "row", flexWrap: "wrap", gap: Theme.spacing.sm
 	},
 	card: {
-		flexBasis: "47%", flexGrow: 1, minWidth: 0, borderWidth: 1, borderColor: colors.line, borderRadius: 12, backgroundColor: colors.paper
+		flexBasis: "47%", flexGrow: 1, minWidth: 0, borderWidth: 1, borderColor: colors.line, borderRadius: Theme.radius, backgroundColor: colors.paper
 	},
 	rest: {
 		flexBasis: "100%", backgroundColor: colors.wash
 	},
 	button: {
-		minHeight: 78, padding: Theme.spacing.md, paddingRight: 32, gap: 8, borderRadius: 12
+		minHeight: 62, flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: Theme.spacing.sm, paddingHorizontal: Theme.spacing.md, borderRadius: Theme.radius
+	},
+
+	/** The attack can be tried, but the breath it lacks makes it likely to fail. */
+	risky: {
+		borderColor: "transparent", backgroundColor: colors.goldWash
 	},
 	pressed: {
 		backgroundColor: colors.wash, transform: [{ scale: 0.98 }]
 	},
 	disabled: { opacity: 0.45 },
-	name: {
-		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm
+	body: {
+		flex: 1, minWidth: 0, gap: 2
 	},
 	label: {
-		flex: 1, minWidth: 0, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.bodySmall, lineHeight: Theme.lineHeight.bodySmall, color: colors.ink
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: 17, color: colors.ink
 	},
 	foot: {
-		flexDirection: "row", alignItems: "center", gap: 5
+		flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: Theme.spacing.sm
+	},
+	figure: {
+		flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs
 	},
 	cost: {
-		fontFamily: Theme.fonts.medium, fontSize: 10, color: colors.muted
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
-	info: {
-		position: "absolute", right: 0, top: 0
-	},
-	header: {
-		flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 9
-	},
-	heading: {
-		fontFamily: Theme.fonts.bold, fontSize: 13, color: colors.ink
-	},
-	timer: {
-		flexDirection: "row", alignItems: "center", gap: 4
-	},
-	timerText: {
-		fontFamily: Theme.fonts.semiBold, fontSize: 11, color: colors.muted, fontVariant: ["tabular-nums"]
-	},
-	urgent: { color: colors.redInk },
+	riskText: { color: colors.goldInk },
 	compactButton: {
-		minHeight: 58, paddingVertical: 5, paddingLeft: 8, paddingRight: 28, gap: 4
+		minHeight: 48, paddingVertical: 5, paddingHorizontal: 10, gap: Theme.spacing.sm
 	},
 	compactLabel: {
-		fontSize: 12, lineHeight: 16
+		fontSize: Theme.fontSize.bodySmall, lineHeight: 16
 	},
 	compactChoices: { gap: 6 }
 }));
 
-const URGENT_REMAINING_SECONDS = 10;
+const ACTION_EMOJI = {
+	roomy: 28, compact: 22
+} as const;
+
 type ActionOption = {
-	id?: string; index: number; cost?: number; powerMultiplier?: number;
+	id?: string;
+	index: number;
+	cost?: number;
+	powerMultiplier?: number;
+
+	/** Costs more breath than the player has left. */
+	breathless?: boolean;
 };
 
-/** What an action costs and, when its damage changes during the fight, how hard it strikes now. */
-type ActionFigureValues = Pick<ActionOption, "cost" | "powerMultiplier">;
+/** What an action costs, the risk of playing it short of breath and, when its damage changes during the fight, how hard it strikes now. */
+type ActionFigureValues = Pick<ActionOption, "cost" | "powerMultiplier" | "breathless">;
+
+function failureRisk(): string {
+	return i18n.t("app:battle.failureRisk", { percent: gameRules().breathlessAttack.failurePercent });
+}
 
 function ActionFigures({
-	cost, powerMultiplier
+	cost, powerMultiplier, breathless = false
 }: ActionFigureValues): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	return <View style={styles.foot}>
-		{cost === undefined ? null : <><Wind size={12} color={colors.blue} /><Text style={styles.cost}>{i18n.t("app:arena.actionBreath", { value: cost })}</Text></>}
-		{powerMultiplier === undefined ? null : <><Swords size={12} color={colors.muted} /><Text style={styles.cost}>{i18n.t("app:battle.powerMultiplier", { multiplier: powerMultiplier })}</Text></>}
+		{cost === undefined
+			? null
+			: <View style={styles.figure}>
+				<Wind size={13} color={breathless ? colors.goldInk : colors.blue} />
+				<Text style={[styles.cost, breathless && styles.riskText]}>{formatNumber(cost)}</Text>
+			</View>}
+		{breathless ? <Text style={[styles.cost, styles.riskText]}>{failureRisk()}</Text> : null}
+		{powerMultiplier === undefined ? null : <View style={styles.figure}><Swords size={12} color={colors.muted} /><Text style={styles.cost}>{i18n.t("app:battle.powerMultiplier", { multiplier: powerMultiplier })}</Text></View>}
 	</View>;
 }
 
-function ActionName({
-	actionId, compact
-}: {
-	actionId: string; compact: boolean;
-}): ReactNode {
-	const styles = useStyles();
-	const icon = AppIcons.getIconOrNull(`fightActions.${actionId}`);
-	return <View style={styles.name}>
-		{icon ? <TwemojiIcon emoji={icon} size={compact ? 17 : 20} /> : null}
-		<Text style={[styles.label, compact && styles.compactLabel]} numberOfLines={2}>{fightActionName(actionId)}</Text>
-	</View>;
+/** Assistive tech reads the figures the button draws, and is offered the details a long press opens. */
+function actionAccessibility(actionId: string, {
+	cost, breathless
+}: ActionFigureValues): Pick<PressableProps, "accessibilityLabel" | "accessibilityHint" | "accessibilityActions"> {
+	const name = fightActionName(actionId);
+	return {
+		accessibilityLabel: name,
+		accessibilityHint: joinFacts([
+			cost !== undefined && i18n.t("app:arena.actionBreath", { value: cost }),
+			breathless && failureRisk(),
+			i18n.t(`models:fight_actions.${actionId}.description`, { defaultValue: "" })
+		]),
+		accessibilityActions: [
+			{
+				name: "longpress", label: i18n.t("app:battle.actionDetails", { action: name })
+			}
+		]
+	};
 }
 
+/** An attack out of reach still opens its details: the button is announced as disabled, but keeps its long press. */
 function FightActionButton({
 	actionId, figures, disabled, onPress, onDetails
 }: {
@@ -128,19 +149,33 @@ function FightActionButton({
 }): ReactNode {
 	const styles = useStyles();
 	const compact = useCompactFight();
-	const description = i18n.t(`models:fight_actions.${actionId}.description`, { defaultValue: "" });
+	const icon = AppIcons.getIconOrNull(`fightActions.${actionId}`);
 	const resting = FIGHT_ACTION_MOTIONS.get(actionId) === FIGHT_MOTIONS.REST;
-	return <View style={[styles.card, resting && styles.rest]}>
-		<Pressable accessibilityRole="button" accessibilityLabel={fightActionName(actionId)} accessibilityHint={description} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} onLongPress={onDetails} style={({ pressed }) => [
-			styles.button,
-			compact && styles.compactButton,
-			pressed && styles.pressed,
-			disabled && styles.disabled
-		]}>
-			<ActionName actionId={actionId} compact={compact} />
-			<ActionFigures {...figures} />
+	return <View style={[
+		styles.card,
+		resting && styles.rest,
+		figures.breathless && !disabled && styles.risky
+	]}>
+		<Pressable
+			accessibilityRole="button"
+			{...actionAccessibility(actionId, figures)}
+			accessibilityState={{ disabled }}
+			onAccessibilityAction={onDetails}
+			onPress={disabled ? undefined : onPress}
+			onLongPress={onDetails}
+			style={({ pressed }) => [
+				styles.button,
+				compact && styles.compactButton,
+				pressed && !disabled && styles.pressed,
+				disabled && styles.disabled
+			]}
+		>
+			{icon ? <TwemojiIcon emoji={icon} size={compact ? ACTION_EMOJI.compact : ACTION_EMOJI.roomy} /> : null}
+			<View style={styles.body}>
+				<Text style={[styles.label, compact && styles.compactLabel]} numberOfLines={2}>{fightActionName(actionId)}</Text>
+				<ActionFigures {...figures} />
+			</View>
 		</Pressable>
-		<View style={styles.info}><FightIconButton icon={Info} label={i18n.t("app:battle.actionDetails", { action: fightActionName(actionId) })} onPress={onDetails} /></View>
 	</View>;
 }
 
@@ -217,34 +252,21 @@ function actionOptions(collector: ReactionCollectorCreation, actions: FighterAct
 	return options;
 }
 
-/** The time left to act, in red once it runs out. */
-function TurnTimer({ secondsLeft }: { secondsLeft: number }): ReactNode {
-	const styles = useStyles();
-	const colors = useColors();
-	const urgent = secondsLeft <= URGENT_REMAINING_SECONDS;
-	return <View style={styles.timer}><Clock3 size={13} color={urgent ? colors.red : colors.muted} /><Text style={[styles.timerText, urgent && styles.urgent]}>{i18n.t("app:battle.seconds", { seconds: secondsLeft })}</Text></View>;
-}
-
 export function FightActions({
-	collector, onChoose, submitting
-}: CollectorProps): ReactNode {
-	const styles = useStyles();
+	collector, breath, onChoose, submitting
+}: CollectorProps & { breath?: number }): ReactNode {
 	const {
-		answer, locked, secondsLeft
+		answer, locked
 	} = useCollectorAnswer(collector, onChoose, submitting);
 	const { introduction } = useFight();
-	return <>
-		<View style={styles.header}><Text style={styles.heading}>{i18n.t(locked ? "app:battle.actions" : "app:battle.chooseAction")}</Text><TurnTimer secondsLeft={secondsLeft} /></View>
-		<ActionGrid options={actionOptions(collector, introduction?.initiatorActions ?? [])} locked={locked} onChoose={answer} />
-	</>;
+	const options = actionOptions(collector, introduction?.initiatorActions ?? []).map(option => ({
+		...option, breathless: breath !== undefined && option.cost !== undefined && option.cost > breath
+	}));
+	return <ActionGrid options={options} locked={locked} onChoose={answer} />;
 }
 
 export function FightActionsWaiting({ actions }: { actions: [string, number][] }): ReactNode {
-	const styles = useStyles();
-	return <>
-		<View style={styles.header}><Text style={styles.heading}>{i18n.t("app:battle.actions")}</Text><Text style={styles.timerText}>{i18n.t("app:battle.wait")}</Text></View>
-		<ActionGrid options={actions.map(([id, cost]) => ({
-			id, cost, index: -1
-		}))} locked onChoose={() => undefined} />
-	</>;
+	return <ActionGrid options={actions.map(([id, cost]) => ({
+		id, cost, index: -1
+	}))} locked onChoose={() => undefined} />;
 }

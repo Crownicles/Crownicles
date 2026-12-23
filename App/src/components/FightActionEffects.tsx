@@ -6,8 +6,11 @@ import {
 	FightCue, FIGHT_OUTCOMES, FIGHT_MOTIONS
 } from "@/src/display/FightMotion";
 import {
-	FIGHT_EFFECT_FRAMES, FIGHT_EFFECT_LAYOUT, FIGHT_PARTICLE_FORMS, FightChoreography, FightFrames, FightParticle
+	FIGHT_EFFECT_FRAMES, FIGHT_PARTICLE_FORMS, FightChoreography, FightFrames, FightParticle
 } from "@/src/display/FightEffectPrimitives";
+import {
+	FightStageLayout, fighterSpan
+} from "@/src/display/FightStageLayout";
 import { AppIcons } from "@/src/AppIcons";
 import {
 	Cannon, Swords, Sword, Hammer, Sparkles, Flame, Snowflake, Zap, Waves, Droplets, HeartPulse, Shield, Wind, Crosshair, Skull, AudioLines, PawPrint, CircleDashed
@@ -83,7 +86,7 @@ const styles = StyleSheet.create({
 });
 
 type EffectProps = {
-	cue: FightCue; progress: Animated.Value; width: number;
+	cue: FightCue; progress: Animated.Value; layout: FightStageLayout;
 };
 type AnimatedFrame = Animated.AnimatedInterpolation<number>;
 type ParticleScale = [{ scale: AnimatedFrame }, { scaleX: AnimatedFrame }, { scaleY: AnimatedFrame }];
@@ -114,28 +117,38 @@ function ParticleImage({
 	return emoji ? <TwemojiIcon emoji={emoji} size={size} /> : <Icon size={size} color={color} />;
 }
 
-function particleHorizontalFrames(particle: FightParticle, cue: FightCue, width: number): number[] {
+function particleVerticalFrames(particle: FightParticle, cue: FightCue, { points }: FightStageLayout): number[] {
+	const source = points[cue.actor].y;
+	const target = points[cue.target].y;
+	const origins = {
+		actor: source, target, other: points[cue.actor === "self" ? "opponent" : "self"].y
+	};
+	const origin = origins[particle.anchor ?? "target"];
+	return (particle.y ?? REST_FRAMES).map((offset, index) => origin + offset + (target - source) * (particle.travel?.[index] ?? 0));
+}
+
+function particleHorizontalFrames(particle: FightParticle, cue: FightCue, { points }: FightStageLayout): number[] {
 	const direction = cue.actor === "self" ? 1 : -1;
 	const miss = cue.outcome === FIGHT_OUTCOMES.MISSED ? direction * MISS_OFFSET : 0;
-	const source = width * FIGHT_EFFECT_LAYOUT.anchors[cue.actor];
-	const target = width * FIGHT_EFFECT_LAYOUT.anchors[cue.target] + miss;
+	const source = points[cue.actor].x;
+	const target = points[cue.target].x + miss;
 	const origins = {
-		actor: source, target, other: width * FIGHT_EFFECT_LAYOUT.anchors[cue.actor === "self" ? "opponent" : "self"]
+		actor: source, target, other: points[cue.actor === "self" ? "opponent" : "self"].x
 	};
 	const origin = origins[particle.anchor ?? "target"];
 	return (particle.x ?? REST_FRAMES).map((offset, index) => origin + direction * offset + (target - source) * (particle.travel?.[index] ?? 0));
 }
 
-function particleAppearance(particle: FightParticle, color: string, stageWidth: number): StyleProp<ViewStyle> {
+function particleAppearance(particle: FightParticle, color: string, spanLength: number): StyleProp<ViewStyle> {
 	const shape = particle.form === FIGHT_PARTICLE_FORMS.GLYPH || particle.form === FIGHT_PARTICLE_FORMS.SPARK ? null : styles[particle.form];
-	const width = particle.width + (particle.relativeWidth ?? 0) * stageWidth;
+	const width = particle.spans ? spanLength : particle.width;
 	return [
 		styles.particle,
 		shape,
 		{
 			width,
 			height: particle.height,
-			top: FIGHT_EFFECT_LAYOUT.centerY - particle.height / 2,
+			top: -particle.height / 2,
 			left: -width / 2,
 			borderColor: color,
 			...FILLED_PARTICLE_FORMS.has(particle.form) ? { backgroundColor: color } : {}
@@ -153,19 +166,21 @@ function particleScale(particle: FightParticle, progress: Animated.Value): Parti
 }
 
 function AnimatedParticle({
-	particle, cue, progress, width
+	particle, cue, progress, layout
 }: EffectProps & { particle: FightParticle }): ReactNode {
 	const direction = cue.actor === "self" ? 1 : -1;
+	const span = fighterSpan(layout.points);
+	const lean = particle.spans ? span.angle : 0;
 	const color = paletteColor(useColors(), particle.tint ?? cue.color);
 	const timing = particle.timing ?? FIGHT_EFFECT_FRAMES;
 	return <Animated.View testID={`fight-particle-${particle.id}`} style={[
-		particleAppearance(particle, color, width), {
+		particleAppearance(particle, color, span.length), {
 			opacity: interpolate(progress, particle.opacity, timing),
 			transform: [
-				{ translateX: interpolate(progress, particleHorizontalFrames(particle, cue, width), timing) },
-				{ translateY: interpolate(progress, particle.y ?? REST_FRAMES, timing) },
+				{ translateX: interpolate(progress, particleHorizontalFrames(particle, cue, layout), timing) },
+				{ translateY: interpolate(progress, particleVerticalFrames(particle, cue, layout), timing) },
 				{ rotate: progress.interpolate({
-					inputRange: [...timing], outputRange: (particle.rotation ?? REST_FRAMES).map(angle => `${angle * direction}deg`)
+					inputRange: [...timing], outputRange: (particle.rotation ?? REST_FRAMES).map(angle => `${angle * direction + lean}deg`)
 				}) },
 				...particleScale(particle, progress)
 			]

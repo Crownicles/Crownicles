@@ -8,6 +8,7 @@ const GAME_RULES_SECTIONS: Record<keyof GameRules, true> = {
 	guild: true,
 	journeyLevels: true,
 	fight: true,
+	breathlessAttack: true,
 	pet: true,
 	friendlyFight: true,
 	cooldownHours: true,

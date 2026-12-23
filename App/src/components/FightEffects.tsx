@@ -8,28 +8,30 @@ import {
 import { Theme } from "@/src/design/Theme";
 import { fightImpactLabel } from "@/src/display/Fight";
 import { i18n } from "@/src/translations/i18n";
-import { useCompactFight } from "@/src/components/FightControls";
-import {
-	fightChoreography, FIGHT_EFFECT_LAYOUT
-} from "@/src/display/FightChoreography";
+import { fightChoreography } from "@/src/display/FightChoreography";
+import { FightStageLayout } from "@/src/display/FightStageLayout";
 import { FightActionEffects } from "@/src/components/FightActionEffects";
 import {
 	createStyles, paletteColor, useColors
 } from "@/src/design/ThemeContext";
 
-/** Room between the two fighter cards; the hit flash needs it to cover one card exactly. */
-export const FIGHTER_GAP = Theme.spacing.md;
+/** Half the width of a number, which stays centred on the fighter unless the edge of the stage is nearer. */
+const IMPACT_HALF_WIDTH = 44;
+const MISS_HALF_WIDTH = 56;
+
+/** How far above and below the middle of a portrait the numbers and the misses are written. */
+const IMPACT_RISE = 4;
+const MISS_DROP = 30;
 
 const useStyles = createStyles(colors => ({
 	layer: {
 		...StyleSheet.absoluteFill, zIndex: 3, overflow: "hidden"
 	},
-	fill: { ...StyleSheet.absoluteFill },
 	flash: {
-		position: "absolute", top: 0, bottom: 0, borderRadius: Theme.radius
+		position: "absolute", left: 0, right: 0, borderRadius: Theme.radius
 	},
 	impact: {
-		position: "absolute", minWidth: 88, alignItems: "center", top: 72
+		position: "absolute", minWidth: IMPACT_HALF_WIDTH * 2, alignItems: "center"
 	},
 	amount: {
 		fontFamily: Theme.fonts.extraBold,
@@ -43,16 +45,21 @@ const useStyles = createStyles(colors => ({
 		}
 	},
 	critical: {
-		fontFamily: Theme.fonts.bold, fontSize: 9, color: colors.red, backgroundColor: colors.paper, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4
+		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, color: colors.redInk, backgroundColor: colors.paper, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4
 	},
 	miss: {
-		position: "absolute", top: 122, width: 112, textAlign: "center", fontFamily: Theme.fonts.bold, fontSize: 12, color: colors.muted
+		position: "absolute", width: MISS_HALF_WIDTH * 2, textAlign: "center", fontFamily: Theme.fonts.bold, fontSize: 12, color: colors.muted
 	}
 }));
 
 type EffectProps = {
-	cue: FightCue; progress: Animated.Value; width: number;
+	cue: FightCue; progress: Animated.Value; layout: FightStageLayout; width: number;
 };
+
+/** Where a text centred on a fighter starts, kept whole inside the stage. */
+function centredOn(x: number, halfWidth: number, stageWidth: number): number {
+	return Math.max(0, Math.min(stageWidth - halfWidth * 2, x - halfWidth));
+}
 
 function effectOpacity(progress: Animated.Value): Animated.AnimatedInterpolation<number> {
 	return progress.interpolate({
@@ -74,7 +81,7 @@ function effectOpacity(progress: Animated.Value): Animated.AnimatedInterpolation
 }
 
 function ImpactNumber({
-	impact, cue, progress, width, position
+	impact, cue, progress, layout, width, position
 }: EffectProps & {
 	impact: FightImpact; position: number;
 }): ReactNode {
@@ -85,7 +92,8 @@ function ImpactNumber({
 	const amount = fightImpactLabel(impact);
 	return <Animated.View style={[
 		styles.impact, {
-			left: width * FIGHT_EFFECT_LAYOUT.anchors[impact.side] - 44,
+			left: centredOn(layout.points[impact.side].x, IMPACT_HALF_WIDTH, width),
+			top: layout.points[impact.side].y - IMPACT_RISE,
 			opacity: progress.interpolate({
 				inputRange: [
 					0,
@@ -128,21 +136,19 @@ function ImpactNumber({
 }
 
 export function FightEffects({
-	cue, progress, width
+	cue, progress, layout, width
 }: EffectProps): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	const impacts = cue.impacts;
-	const compact = useCompactFight();
 	const failedAtSource = cue.outcome === FIGHT_OUTCOMES.FIZZLED;
 	const lands = cue.outcome !== FIGHT_OUTCOMES.PREPARED;
-	const cardWidth = (width - FIGHTER_GAP) / 2;
+	const missedSide = failedAtSource ? cue.actor : cue.target;
 	return <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.layer} testID={`fight-effect-${cue.motion}`}>
 		{!cue.missed && lands
 			? <Animated.View style={[
 				styles.flash, {
-					left: cue.target === "self" ? 0 : cardWidth + FIGHTER_GAP,
-					width: cardWidth,
+					...layout.cards[cue.target],
 					backgroundColor: paletteColor(colors, cue.color),
 					opacity: progress.interpolate({
 						inputRange: [
@@ -163,16 +169,16 @@ export function FightEffects({
 				}
 			]} />
 			: null}
-		<View style={[styles.fill, compact && { transform: [{ translateY: -24 }] }]}>
-			<FightActionEffects cue={cue} progress={progress} width={width} choreography={fightChoreography(cue)} />
+		<View style={StyleSheet.absoluteFill}>
+			<FightActionEffects cue={cue} progress={progress} layout={layout} choreography={fightChoreography(cue)} />
 			{cue.missed
 				? <Animated.Text style={[
 					styles.miss, {
-						left: width * FIGHT_EFFECT_LAYOUT.anchors[failedAtSource ? cue.actor : cue.target] - 56, opacity: effectOpacity(progress)
+						left: centredOn(layout.points[missedSide].x, MISS_HALF_WIDTH, width), top: layout.points[missedSide].y + MISS_DROP, opacity: effectOpacity(progress)
 					}
 				]}>{i18n.t(failedAtSource ? "app:battle.noEffect" : "app:battle.missed")}</Animated.Text>
 				: null}
-			{impacts.map((impact, index) => <ImpactNumber key={`${impact.source}:${impact.kind}`} impact={impact} cue={cue} progress={progress} width={width} position={impacts.slice(0, index).filter(previous => previous.side === impact.side).length} />)}
+			{impacts.map((impact, index) => <ImpactNumber key={`${impact.source}:${impact.kind}`} impact={impact} cue={cue} progress={progress} layout={layout} width={width} position={impacts.slice(0, index).filter(previous => previous.side === impact.side).length} />)}
 		</View>
 	</View>;
 }

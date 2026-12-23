@@ -27,7 +27,7 @@ import { FightStage } from "@/src/components/FightStage";
 import {
 	FIGHT_PHASES, BattleHeightProvider, FightHeader, FightNavigation, FightPhase, useCompactFight
 } from "@/src/components/FightControls";
-import { FightFeed } from "@/src/components/FightFeed";
+import { FightScene } from "@/src/components/FightScene";
 import {
 	FightPlayback, useFightPlayback
 } from "@/src/store/useFightPlayback";
@@ -45,12 +45,11 @@ const useStyles = createStyles(colors => ({
 	body: {
 		flex: 1, minHeight: 0, overflow: "hidden"
 	},
-	stage: { flexShrink: 0 },
 	actions: {
-		flexShrink: 0, overflow: "hidden"
+		flexShrink: 0, paddingTop: Theme.spacing.md
 	},
 	activitySubtitle: {
-		fontFamily: Theme.fonts.regular, fontSize: 10, lineHeight: 15, color: colors.muted
+		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
 	},
 	journal: { maxHeight: 480 },
 	resultScroll: {
@@ -97,22 +96,28 @@ function FightTurn({
 		return <View style={styles.loading}><ActivityIndicator color={colors.muted} /><Text style={styles.activitySubtitle}>{i18n.t("app:battle.preparing")}</Text></View>;
 	}
 	const pending = submitting || Boolean(playback.record);
+	const self = status.activeFighter.isSelf ? status.activeFighter : status.defendingFighter;
 	return <View style={styles.body}>
-		<View style={styles.stage}>
-			<FightStage
-				status={status}
-				introduction={fight.introduction}
-				record={playback.record}
-				onImpact={playback.impact}
-				onComplete={playback.finishMotion}
-				reducedMotion={playback.reducedMotion}
-				speed={speed}
+		<FightStage
+			status={status}
+			introduction={fight.introduction}
+			record={playback.record}
+			onImpact={playback.impact}
+			onComplete={playback.finishMotion}
+			reducedMotion={playback.reducedMotion}
+			speed={speed}
+		>
+			<FightScene
+				entries={playback.logs}
+				landed={playback.landed}
+				playing={Boolean(playback.record)}
+				ownTurn={Boolean(collector) && !pending}
+				opponentThinking={!collector && !pending && !fight.result}
 			/>
-		</View>
-		<FightFeed entries={playback.logs} ownTurn={Boolean(collector) && !pending} opponentThinking={!collector && !pending && !fight.result} />
+		</FightStage>
 		<View style={styles.actions}>
 			{collector
-				? <FightActions key={collector.id} collector={collector} onChoose={onChoose} submitting={pending} />
+				? <FightActions key={collector.id} collector={collector} breath={self.stats.breath} onChoose={onChoose} submitting={pending} />
 				: <FightActionsWaiting actions={fight.introduction?.initiatorActions ?? []} />}
 		</View>
 	</View>;
@@ -201,9 +206,16 @@ export function FightLiveView(props: FightLiveProps): ReactNode {
 	const navigation = {
 		onClose: props.onClose, onJournal: (): void => setJournal(true)
 	};
+	const phase = fightPhase(props, playback);
 	return <BattleHeightProvider height={height}>
 		<BattleFrame height={height} onHeight={setHeight}>
-			<FightHeader fight={props.fight} playback={playback} phase={fightPhase(props, playback)} />
+			<FightHeader
+				fight={props.fight}
+				playback={playback}
+				phase={phase}
+				{...playback.logs.length > 0 && !props.fight.result ? { onJournal: navigation.onJournal } : {}}
+				{...phase === FIGHT_PHASES.SELF && props.collector ? { endTime: props.collector.endTime } : {}}
+			/>
 			<FightContent {...props} playback={playback} navigation={navigation} speed={speedSetting.speed} />
 			{journal ? <FightJournal entries={playback.logs} onClose={(): void => setJournal(false)} /> : null}
 		</BattleFrame>

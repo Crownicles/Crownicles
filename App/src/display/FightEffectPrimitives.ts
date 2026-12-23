@@ -2,7 +2,6 @@ import { FightMotion } from "@/src/display/FightMotion";
 import type { Tint } from "@/src/design/Theme";
 
 export const FIGHT_EFFECT_FRAMES = [0, 0.18, 0.4, 0.56, 0.78, 1];
-export const FIGHT_EFFECT_LAYOUT = { anchors: { self: 0.235, opponent: 0.765 }, centerY: 76 };
 export const FIGHT_PARTICLE_FORMS = { STREAK: "streak", ARC: "arc", RING: "ring", SHARD: "shard", GLYPH: "glyph", SPARK: "spark", MOTE: "mote" } as const;
 export type FightFrames = readonly [number, number, number, number, number, number];
 export type FightParticle = {
@@ -10,7 +9,9 @@ export type FightParticle = {
 	form: typeof FIGHT_PARTICLE_FORMS[keyof typeof FIGHT_PARTICLE_FORMS];
 	anchor?: "actor" | "target" | "other";
 	width: number;
-	relativeWidth?: number;
+
+	/** Stretched from one fighter to the other, along the line between them. */
+	spans?: boolean;
 	height: number;
 	opacity: FightFrames;
 	timing?: FightFrames;

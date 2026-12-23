@@ -98,6 +98,9 @@ export function buildGameRules(): GameRules {
 		fight: {
 			minimalEnergyRatio: PVEConstants.MINIMAL_ENERGY_RATIO
 		},
+		breathlessAttack: {
+			failurePercent: Math.round(FightConstants.OUT_OF_BREATH_FAILURE_PROBABILITY * PERCENTAGE_SCALE)
+		},
 		pet: {
 			sellPrice: {
 				min: PetSellConstants.SELL_PRICE.MIN,

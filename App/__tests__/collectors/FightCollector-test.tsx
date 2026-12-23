@@ -8,7 +8,7 @@ import { FightActions } from "@/src/collectors/FightActionCollector";
 import { FightConfirmCollector } from "@/src/collectors/FightConfirmCollector";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
-	fightStore, FightSnapshot
+	FightLogRecord, fightStore, FightSnapshot
 } from "@/src/store/FightStore";
 import { WebSocketClient } from "@/src/networking/WebSocketClient";
 import { FightIntroductionRes } from "ws-packets/src/fromServer/fight/FightRes";
@@ -18,7 +18,7 @@ import { FightFighter } from "ws-packets/src/objects/Fight";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { FightEffects } from "@/src/components/FightEffects";
 import { fightCue } from "@/src/display/FightMotion";
-import { Theme } from "@/src/design/Theme";
+import { FightStageLayout } from "@/src/display/FightStageLayout";
 
 jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
 jest.mock("@react-native-async-storage/async-storage", () => ({
@@ -88,7 +88,9 @@ describe("fight collectors", () => {
 		const choose = jest.fn();
 		await render(<FightActions collector={collector} onChoose={choose} submitting={false} />);
 		expect(screen.getByRole("button", { name: "models:fight_actions.heavyAttack.name" })).toBeDisabled();
-		await fireEvent.press(screen.getAllByRole("button", { name: "app:battle.actionDetails" })[0]);
+
+		// An attack out of reach still tells what it does.
+		await fireEvent(screen.getByRole("button", { name: "models:fight_actions.heavyAttack.name" }), "longPress");
 		expect(screen.getByText("models:fight_actions.heavyAttack.description")).toBeTruthy();
 		expect(choose).not.toHaveBeenCalled();
 		await fireEvent.press(screen.getByLabelText("app:common.back"));
@@ -288,7 +290,7 @@ describe("live battle presentation", () => {
 	});
 	it("names an arena duel, and a friendly fight with the level its fighters are brought down to", async () => {
 		const view = await render(<FightLiveView fight={battle()} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-		expect(screen.getByText("app:battle.duel")).toBeTruthy();
+		expect(screen.getByText(/app:battle\.duel/)).toBeTruthy();
 		const friendly = battle();
 		await view.rerender(<FightLiveView fight={{
 			...friendly,
@@ -296,44 +298,133 @@ describe("live battle presentation", () => {
 				...friendly.introduction!, friendly: true, levelCap: 100
 			}
 		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-		expect(screen.getByText("app:battle.friendlyLevelCap")).toBeTruthy();
-		expect(screen.queryByText("app:battle.duel")).toBeNull();
+		expect(screen.getByText(/app:battle\.friendlyLevelCap/)).toBeTruthy();
+		expect(screen.queryByText(/app:battle\.duel/)).toBeNull();
 	});
-	it("tells the fight in the feed itself, without a separate history during combat", async () => {
+	it("offers the journal once there is something to read in it", async () => {
 		await render(<FightLiveView fight={battle()} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
 		expect(screen.queryByRole("button", { name: "app:arena.log" })).toBeNull();
 		expect(screen.getByLabelText("app:arena.waiting")).toBeTruthy();
 	});
-	it("shows the whole exchange, each action on the side of the fighter who played it", async () => {
+	it("recaps everything since the player's last move before they act, and keeps the whole fight in the journal", async () => {
 		const initial = battle();
-		const logs = [
-			{
-				sequence: 1,
-				before: initial.status!,
-				entry: {
-					fightId: "screen", fighter: { isSelf: true }, fightActionId: "fireAttack", status: "normal", fightActionEffectDealt: { damages: 40 }
-				}
-			},
-			{
-				sequence: 2,
-				before: initial.status!,
-				entry: {
-					fightId: "screen", fighter: { isSelf: false }, fightActionId: "heavyAttack", status: "critical"
-				}
+		const event = (sequence: number, isSelf: boolean, fightActionId: string, more: object = {}): FightLogRecord => ({
+			sequence,
+			before: initial.status!,
+			entry: {
+				fightId: "screen", fighter: { isSelf }, fightActionId, status: "normal", ...more
 			}
+		});
+		const logs = [
+			event(1, true, "simpleAttack"),
+			event(2, true, "fireAttack", { fightActionEffectDealt: { damages: 40 } }),
+			event(3, true, "bite", {
+				pet: {
+					typeId: 1, nickname: "Milo", rarity: 1, sex: "m", loveLevel: 5, force: 10, feedDelay: 0, iridescent: false
+				}
+			}),
+			event(4, false, "heavyAttack", {
+				status: "critical", fightActionEffectDealt: { damages: 60 }, fightActionEffectReceived: { damages: 5 }
+			}),
+			event(5, true, "poisoned", {
+				status: "active", fightActionEffectDealt: { damages: 17 }
+			})
 		];
 		await render(<FightLiveView fight={{
-			...initial, logs, playedSequence: 2
+			...initial, logs, playedSequence: 5
 		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-		expect(within(screen.getByTestId("fight-feed-self")).getByText("Models:fight_actions.fireAttack.name")).toBeTruthy();
-		expect(within(screen.getByTestId("fight-feed-opponent")).getByText("Models:fight_actions.heavyAttack.name")).toBeTruthy();
-		expect(within(screen.getByTestId("fight-feed-opponent")).getByText("app:battle.critical")).toBeTruthy();
-		expect(screen.getAllByText("app:battle.shortTurn")).toHaveLength(1);
 
-		// A plain hit is said by its name and effects: the generic sentence would only repeat them.
+		// The pet and the poison act on the player's side, but only the player's own move opens a new exchange.
+		const recap = within(screen.getByTestId("fight-scene-recap"));
+		expect(recap.getAllByTestId("fight-scene-line")).toHaveLength(4);
+		expect(recap.queryByText("Models:fight_actions.simpleAttack.name")).toBeNull();
+		for (const number of [
+			"-40",
+			"-60",
+			"-5",
+			"-17"
+		]) {
+			expect(recap.getByText(number)).toBeTruthy();
+		}
+		expect(recap.getByText("app:battle.critical")).toBeTruthy();
 		expect(screen.queryByText(/app:battle\.story\.sentence/)).toBeNull();
+		await fireEvent.press(screen.getByRole("button", { name: "app:arena.log" }));
+		expect(within(screen.getByTestId("fight-journal-scroll")).getByText("Models:fight_actions.simpleAttack.name")).toBeTruthy();
 	});
-	it("keeps the player on the left during an opponent turn and exposes fighter details", async () => {
+	it("plays the events of a turn one at a time, in large", async () => {
+		const initial = battle();
+		const logs = ["heavyAttack", "simpleAttack"].map((fightActionId, index) => ({
+			sequence: index + 1,
+			before: initial.status!,
+			entry: {
+				fightId: "screen", fighter: { isSelf: false }, fightActionId, status: "normal"
+			}
+		}));
+		await render(<FightLiveView fight={{
+			...initial, logs
+		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
+		expect(within(screen.getByTestId("fight-scene-event")).getByText("Models:fight_actions.heavyAttack.name")).toBeTruthy();
+		expect(within(screen.getByTestId("fight-scene")).queryByText("Models:fight_actions.simpleAttack.name")).toBeNull();
+		expect(screen.queryByTestId("fight-scene-recap")).toBeNull();
+	});
+	it("holds the number of a blow back until it lands", async () => {
+		jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(false);
+		jest.spyOn(Animated, "timing").mockReturnValue({
+			start: jest.fn(), stop: jest.fn(), reset: jest.fn()
+		});
+		const initial = battle();
+		const fight = {
+			...initial,
+			logs: [
+				{
+					sequence: 1,
+					before: initial.status!,
+					entry: {
+						fightId: "screen", fighter: { isSelf: false }, fightActionId: "heavyAttack", status: "normal", fightActionEffectDealt: { damages: 40 }
+					}
+				}
+			]
+		};
+		const opacity = (): unknown => StyleSheet.flatten(screen.getByTestId("fight-scene-hit", { includeHiddenElements: true }).props.style).opacity;
+		const view = await render(<FightLiveView fight={fight} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
+		expect(opacity()).toBe(0);
+		await view.unmount();
+		await render(<FightLiveView fight={{
+			...fight, playedSequence: 1
+		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
+		expect(opacity()).toBe(1);
+	});
+	it("warns of an attack played short of breath, which can still be chosen", async () => {
+		const collector = Object.assign(new ReactionCollectorCreation(), {
+			id: "breathless-turn",
+			endTime: Date.now() + 60_000,
+			data: {
+				type: "fightAction", data: { fightId: "duel" }
+			},
+			reactions: [
+				{
+					type: "fightAction", data: { id: "heavyAttack" }
+				}, {
+					type: "fightAction", data: { id: "simpleAttack" }
+				}
+			]
+		});
+		Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry").dispatch(FightIntroductionRes.wireName, { introduction: {
+			fightId: "duel",
+			initiator: { isSelf: true },
+			opponent: { isSelf: false },
+			initiatorActions: [["heavyAttack", 7], ["simpleAttack", 2]],
+			opponentActions: []
+		} });
+		const choose = jest.fn();
+		await render(<FightActions collector={collector} breath={6} onChoose={choose} submitting={false} />);
+		const heavy = screen.getByRole("button", { name: "models:fight_actions.heavyAttack.name" });
+		expect(screen.getAllByText("app:battle.failureRisk")).toHaveLength(1);
+		expect(within(heavy).getByText("app:battle.failureRisk")).toBeTruthy();
+		await fireEvent.press(heavy);
+		expect(choose).toHaveBeenCalledWith(0);
+	});
+	it("keeps each fighter in their place during an opponent turn and exposes their details", async () => {
 		await render(<FightLiveView fight={battle()} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
 		expect(within(screen.getByTestId("fight-fighter-self")).getByText("Aster")).toBeTruthy();
 		expect(within(screen.getByTestId("fight-fighter-opponent")).getByText("Arsene")).toBeTruthy();
@@ -588,12 +679,12 @@ describe("battle screen layout", () => {
 	afterEach(() => fightStore.reset());
 	it("switches to the dense layout when the measured room is too small", async () => {
 		await render(<FightLiveView fight={battle()} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-		const cardPadding = (): unknown => StyleSheet.flatten(screen.getByRole("button", { name: "app:arena.details : Aster" }).props.style).padding;
-		expect(cardPadding()).toBe(Theme.spacing.md);
+		const cardGap = (): number => StyleSheet.flatten(screen.getByRole("button", { name: "app:arena.details : Aster" }).props.style).gap;
+		const roomy = cardGap();
 		await fireEvent(screen.getByTestId("fight-frame"), "layout", { nativeEvent: { layout: {
-			height: 700, width: 390
+			height: 600, width: 390
 		} } });
-		expect(cardPadding()).toBeLessThan(Theme.spacing.md);
+		expect(cardGap()).toBeLessThan(roomy);
 	});
 	it("keeps the battle clear of the status bar now that it no longer scrolls", async () => {
 		const registry = Reflect.get(WebSocketClient.getInstance(), "pushedPacketRegistry");
@@ -607,6 +698,26 @@ describe("battle screen layout", () => {
 	});
 });
 
+/** The opponent at the top right, the player at the bottom left. */
+const LAYOUT: FightStageLayout = {
+	points: {
+		self: {
+			x: 38, y: 400
+		},
+		opponent: {
+			x: 362, y: 38
+		}
+	},
+	cards: {
+		self: {
+			top: 362, height: 120
+		},
+		opponent: {
+			top: 0, height: 120
+		}
+	}
+};
+
 describe("rendered attack trajectories", () => {
 	it.each([
 		"normal",
@@ -618,7 +729,7 @@ describe("rendered attack trajectories", () => {
 		const cue = fightCue({
 			fightId: "outcome", fighter: { isSelf: true }, fightActionId: "canonAttack", status, fightActionEffectDealt: { damages }
 		});
-		await render(<FightEffects cue={cue} progress={new Animated.Value(0.44)} width={400} />);
+		await render(<FightEffects cue={cue} progress={new Animated.Value(0.44)} layout={LAYOUT} width={400} />);
 		const find = (id: string): ReturnType<typeof screen.queryByTestId> => screen.queryByTestId(`fight-particle-${id}`, { includeHiddenElements: true });
 		expect(Boolean(find("cannon-shell"))).toBe(status !== "maxUses");
 		expect(Boolean(find("cannon-impact-ring"))).toBe(damages > 0);
@@ -633,11 +744,11 @@ describe("rendered attack trajectories", () => {
 		const cue = fightCue({
 			fightId: "trajectory", fighter: { isSelf: true }, fightActionId: "heavyAttack", status: "normal"
 		});
-		await render(<FightEffects cue={cue} progress={progress} width={400} />);
-		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 94 }, { translateY: -32 }]));
+		await render(<FightEffects cue={cue} progress={progress} layout={LAYOUT} width={400} />);
+		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 38 }, { translateY: 368 }]));
 		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-downward-impact", { includeHiddenElements: true }).props.style).opacity).toBe(0);
 		await act(() => progress.setValue(0.4));
-		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 306 }, { translateY: 0 }]));
+		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 362 }, { translateY: 38 }]));
 		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-impact-core", { includeHiddenElements: true }).props.style).opacity).toBe(1);
 		await act(() => progress.setValue(0.56));
 		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-impact-core", { includeHiddenElements: true }).props.style).opacity).toBe(0);
@@ -647,10 +758,10 @@ describe("rendered attack trajectories", () => {
 		const cue = fightCue({
 			fightId: "trajectory", fighter: { isSelf }, fightActionId: "fireAttack", status: "normal"
 		});
-		await render(<FightEffects cue={cue} progress={progress} width={400} />);
+		await render(<FightEffects cue={cue} progress={progress} layout={LAYOUT} width={400} />);
 		await act(() => progress.setValue(0.4));
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-fireball", { includeHiddenElements: true }).props.style);
-		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: isSelf ? 306 : 94 }]));
+		expect(style.transform).toEqual(expect.arrayContaining(isSelf ? [{ translateX: 362 }, { translateY: 38 }] : [{ translateX: 38 }, { translateY: 400 }]));
 		expect(style.opacity).toBe(1);
 	});
 	it("brings the boomerang back to its sender before disappearing", async () => {
@@ -658,19 +769,19 @@ describe("rendered attack trajectories", () => {
 		const cue = fightCue({
 			fightId: "trajectory", fighter: { isSelf: true }, fightActionId: "boomerangAttack", status: "normal"
 		});
-		await render(<FightEffects cue={cue} progress={progress} width={400} />);
+		await render(<FightEffects cue={cue} progress={progress} layout={LAYOUT} width={400} />);
 		await act(() => progress.setValue(0.4));
-		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-boomerang", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 306 }]));
+		expect(StyleSheet.flatten(screen.getByTestId("fight-particle-boomerang", { includeHiddenElements: true }).props.style).transform).toEqual(expect.arrayContaining([{ translateX: 362 }]));
 		await act(() => progress.setValue(1));
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-boomerang", { includeHiddenElements: true }).props.style);
-		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 94 }]));
+		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 38 }]));
 		expect(style.opacity).toBe(0);
 	});
 	it("retains the swing but omits contact effects when a heavy attack misses", async () => {
 		const cue = fightCue({
 			fightId: "trajectory", fighter: { isSelf: true }, fightActionId: "heavyAttack", status: "missed"
 		});
-		await render(<FightEffects cue={cue} progress={new Animated.Value(0.4)} width={400} />);
+		await render(<FightEffects cue={cue} progress={new Animated.Value(0.4)} layout={LAYOUT} width={400} />);
 		expect(screen.getByTestId("fight-particle-raised-weapon", { includeHiddenElements: true })).toBeTruthy();
 		expect(screen.queryByTestId("fight-particle-shockwave", { includeHiddenElements: true })).toBeNull();
 		expect(screen.queryByTestId("fight-particle-impact-core", { includeHiddenElements: true })).toBeNull();
@@ -680,18 +791,18 @@ describe("rendered attack trajectories", () => {
 		const cue = fightCue({
 			fightId: "trajectory", fighter: { isSelf: true }, fightActionId: "fireAttack", status: "missed"
 		});
-		await render(<FightEffects cue={cue} progress={new Animated.Value(0.4)} width={400} />);
+		await render(<FightEffects cue={cue} progress={new Animated.Value(0.4)} layout={LAYOUT} width={400} />);
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-fireball", { includeHiddenElements: true }).props.style);
-		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 334 }]));
+		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 390 }]));
 		expect(screen.queryByTestId("fight-particle-heat-ripple", { includeHiddenElements: true })).toBeNull();
 	});
 	it("shows poison damage on the affected fighter without launching another projectile", async () => {
 		const cue = fightCue({
 			fightId: "trajectory", fighter: { isSelf: true }, fightActionId: "poisoned", status: "active", fightActionEffectDealt: { damages: 17 }
 		});
-		await render(<FightEffects cue={cue} progress={new Animated.Value(0.6)} width={400} />);
+		await render(<FightEffects cue={cue} progress={new Animated.Value(0.6)} layout={LAYOUT} width={400} />);
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-venom-pool", { includeHiddenElements: true }).props.style);
-		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 94 }]));
+		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 38 }]));
 		expect(style.opacity).toBeGreaterThan(0);
 		expect(screen.getByText("-17", { includeHiddenElements: true })).toBeTruthy();
 		expect(screen.queryByTestId("fight-particle-venom-drop", { includeHiddenElements: true })).toBeNull();

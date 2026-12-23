@@ -3,7 +3,7 @@ import { FIGHT_PARTICLE_FORMS, FightChoreography, FightFrames } from "@/src/disp
 import { FIGHT_ATTACK_SIGNATURES } from "@/src/display/FightAttackSignatures";
 import { FIGHT_CAST_PRELUDES, FIGHT_CHARGING_SIGNATURES, FIGHT_PERIODIC_SIGNATURES, FIGHT_SPELL_SIGNATURES } from "@/src/display/FightSpellSignatures";
 import { fightOutcomeEffects } from "@/src/display/FightOutcomeEffects";
-export { FIGHT_EFFECT_FRAMES, FIGHT_EFFECT_LAYOUT } from "@/src/display/FightEffectPrimitives";
+export { FIGHT_EFFECT_FRAMES } from "@/src/display/FightEffectPrimitives";
 
 const STRIKE: FightFrames = [0, 0, 1, 0.75, 0, 0];
 const FOLLOW_THROUGH: FightFrames = [0, 0, 0, 1, 0.25, 0];

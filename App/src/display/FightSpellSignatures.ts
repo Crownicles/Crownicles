@@ -1,8 +1,7 @@
 import { FIGHT_MOTIONS, FightMotion, fightMotionColor } from "@/src/display/FightMotion";
 import type { Tint } from "@/src/design/Theme";
-import { FIGHT_EFFECT_LAYOUT, FIGHT_PARTICLE_FORMS, FIGHT_TIMING, FightChoreography, FightParticle, fightBurst, stillFrames } from "@/src/display/FightEffectPrimitives";
+import { FIGHT_PARTICLE_FORMS, FIGHT_TIMING, FightChoreography, FightParticle, fightBurst, stillFrames } from "@/src/display/FightEffectPrimitives";
 
-const FIGHTER_SPAN = FIGHT_EFFECT_LAYOUT.anchors.opponent - FIGHT_EFFECT_LAYOUT.anchors.self;
 const FIRE_COLOR = fightMotionColor(FIGHT_MOTIONS.FLAME);
 const ICE_COLOR = fightMotionColor(FIGHT_MOTIONS.FROST);
 const VENOM_COLOR = fightMotionColor(FIGHT_MOTIONS.POISON);
@@ -53,8 +52,8 @@ function elementalBreath(id: string, style: BreathStyle): FightChoreography {
 
 function lightBeam(id: string, tint: Tint): FightChoreography {
 	return [
-		{ id: `${id}-beam`, form: FIGHT_PARTICLE_FORMS.STREAK, anchor: "actor", width: 0, relativeWidth: FIGHTER_SPAN, height: 7, timing: [0, 0.3, 0.36, 0.4, 0.62, 1], opacity: [0, 0, 0.35, 1, 0.4, 0], travel: stillFrames(0.5), stretch: { horizontal: [0, 0, 0.15, 1, 1, 0], vertical: [1, 1, 1, 1.2, 0.3, 0] }, tint },
-		{ id: `${id}-core`, form: FIGHT_PARTICLE_FORMS.STREAK, anchor: "actor", width: 0, relativeWidth: FIGHTER_SPAN, height: 2, timing: FIGHT_TIMING.IMPACT, opacity: [0, 0, 1, 0.8, 0, 0], travel: stillFrames(0.5), tint: "paper" },
+		{ id: `${id}-beam`, form: FIGHT_PARTICLE_FORMS.STREAK, anchor: "actor", width: 0, spans: true, height: 7, timing: [0, 0.3, 0.36, 0.4, 0.62, 1], opacity: [0, 0, 0.35, 1, 0.4, 0], travel: stillFrames(0.5), stretch: { horizontal: [0, 0, 0.15, 1, 1, 0], vertical: [1, 1, 1, 1.2, 0.3, 0] }, tint },
+		{ id: `${id}-core`, form: FIGHT_PARTICLE_FORMS.STREAK, anchor: "actor", width: 0, spans: true, height: 2, timing: FIGHT_TIMING.IMPACT, opacity: [0, 0, 1, 0.8, 0, 0], travel: stillFrames(0.5), tint: "paper" },
 		...fightBurst(`${id}-refraction`, { radius: 32, size: 2, tint })
 	];
 }
@@ -140,7 +139,7 @@ const CURSE: FightChoreography = [...spiral("curse-bindings", CURSE_COLOR),
 	{ id: "curse-ground-seal", form: FIGHT_PARTICLE_FORMS.RING, width: 74, height: 18, timing: FIGHT_TIMING.ECHO, opacity: [0, 0, 0.65, 0.6, 0.2, 0], y: stillFrames(30), scale: [1.2, 1.2, 1, 0.7, 0.4, 0.1], tint: CURSE_COLOR }
 ];
 const DRAIN: FightChoreography = [
-	{ id: "drain-tether", form: FIGHT_PARTICLE_FORMS.ARC, anchor: "actor", width: 0, relativeWidth: FIGHTER_SPAN, height: 24, timing: FIGHT_TIMING.SWING, opacity: [0, 0, 0.4, 0.8, 0.4, 0], travel: stillFrames(0.5), tint: "green" },
+	{ id: "drain-tether", form: FIGHT_PARTICLE_FORMS.ARC, anchor: "actor", width: 0, spans: true, height: 24, timing: FIGHT_TIMING.SWING, opacity: [0, 0, 0.4, 0.8, 0.4, 0], travel: stillFrames(0.5), tint: "green" },
 	{ id: "drain-first-stream", form: FIGHT_PARTICLE_FORMS.MOTE, width: 9, height: 9, timing: [0, 0.39, 0.4, 0.56, 0.74, 1], opacity: [0, 0, 1, 0.9, 0.7, 0], travel: [0, 0, 0, -0.4, -0.85, -1], y: [0, 0, 0, -18, -10, 0], tint: "green", onHit: true },
 	{ id: "drain-second-stream", form: FIGHT_PARTICLE_FORMS.SPARK, width: 22, height: 22, timing: [0, 0.43, 0.46, 0.62, 0.8, 1], opacity: [0, 0, 0.8, 1, 0.6, 0], travel: [0, 0, 0, -0.4, -0.85, -1], y: [0, 0, 12, 22, 12, 0], tint: "green", onHit: true },
 	{ id: "drain-restored", form: FIGHT_PARTICLE_FORMS.RING, anchor: "actor", width: 66, height: 52, timing: [0, 0.65, 0.72, 0.8, 0.9, 1], opacity: [0, 0, 0.6, 0.7, 0.25, 0], scale: [0.2, 0.2, 0.5, 1, 1.2, 1.35], tint: "green", onHit: true }

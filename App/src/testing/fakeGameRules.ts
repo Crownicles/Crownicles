@@ -51,6 +51,7 @@ export const fakeGameRules: GameRules = {
 		classes: 4, fights: 8, guild: 10
 	},
 	fight: { minimalEnergyRatio: 0.8 },
+	breathlessAttack: { failurePercent: 80 },
 	pet: {
 		sellPrice: {
 			min: 100, max: 50_000

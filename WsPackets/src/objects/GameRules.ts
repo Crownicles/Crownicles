@@ -66,6 +66,13 @@ export type GameRules = {
 		/** The share of the maximum energy a fighter needs to start a fight. */
 		minimalEnergyRatio: number;
 	};
+
+	/** An attack played without the breath it costs. */
+	breathlessAttack: {
+
+		/** How often it fails, in percent. */
+		failurePercent: number;
+	};
 	pet: {
 		sellPrice: NumberRange;
 

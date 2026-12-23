@@ -16,18 +16,19 @@ import { i18n } from "@/src/translations/i18n";
 import { createStyles } from "@/src/design/ThemeContext";
 
 const GAUGE_DURATION = 360;
+const TRACK_HEIGHT = 8;
 const useStyles = createStyles(colors => ({
 	top: {
 		flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 4, marginBottom: 6
 	},
 	label: {
-		fontFamily: Theme.fonts.medium, fontSize: 10, color: colors.muted
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted
 	},
 	value: {
 		fontFamily: Theme.fonts.bold, fontSize: 12, color: colors.ink, fontVariant: ["tabular-nums"]
 	},
 	track: {
-		height: 8, backgroundColor: colors.line, borderRadius: 4, overflow: "hidden"
+		backgroundColor: colors.line, overflow: "hidden"
 	},
 	fill: {
 		height: "100%", borderRadius: 4
@@ -65,26 +66,68 @@ function GaugeLabel({
 	</View>;
 }
 
+/** How long the energy just lost stays drawn behind what is left, in a colour of its own. */
+type LossMark = {
+	color: string; holdMs: number;
+};
+
+export function GaugeTrack({
+	ratio, color, reducedMotion = false, height = TRACK_HEIGHT, loss
+}: {
+	ratio: number; color: string; reducedMotion?: boolean; height?: number; loss?: LossMark;
+}): ReactNode {
+	const styles = useStyles();
+	const [fill] = useState(() => new Animated.Value(ratio));
+	const track = useMeasuredWidth();
+	const holdMs = loss?.holdMs ?? 0;
+	useEffect(() => {
+		const animation = Animated.timing(fill, {
+			toValue: ratio, duration: reducedMotion ? 0 : GAUGE_DURATION, delay: reducedMotion ? 0 : holdMs, easing: Easing.out(Easing.cubic), useNativeDriver: true
+		});
+		animation.start();
+		return (): void => animation.stop();
+	}, [
+		fill,
+		holdMs,
+		ratio,
+		reducedMotion
+	]);
+	return <View style={[
+		styles.track, {
+			height, borderRadius: height / 2
+		}
+	]} onLayout={track.onLayout}>
+		<Animated.View style={[
+			styles.fill,
+			styles.lossTrail,
+			{
+				backgroundColor: loss?.color ?? color,
+				transform: [
+					{ translateX: fill.interpolate({
+						inputRange: [0, 1], outputRange: [-track.width, 0]
+					}) }
+				]
+			},
+			track.width === 0 && styles.unmeasured
+		]} />
+		<View testID="fight-gauge-fill" style={[
+			styles.fill, {
+				backgroundColor: color, width: `${ratio * 100}%`, borderRadius: height / 2
+			}
+		]} />
+	</View>;
+}
+
+export function gaugeRatio(value: number, max: number | undefined): number {
+	return max ? Math.max(0, Math.min(1, value / max)) : 1;
+}
+
 export function FightGauge({
 	label, value, max, color, reducedMotion = false, icon, emoji
 }: {
 	label: string; value: number; max?: number; color: string; reducedMotion?: boolean; icon?: LucideIcon; emoji?: string;
 }): ReactNode {
 	const styles = useStyles();
-	const ratio = max ? Math.max(0, Math.min(1, value / max)) : 1;
-	const [fill] = useState(() => new Animated.Value(ratio));
-	const track = useMeasuredWidth();
-	useEffect(() => {
-		const animation = Animated.timing(fill, {
-			toValue: ratio, duration: reducedMotion ? 0 : GAUGE_DURATION, easing: Easing.out(Easing.cubic), useNativeDriver: true
-		});
-		animation.start();
-		return (): void => animation.stop();
-	}, [
-		fill,
-		ratio,
-		reducedMotion
-	]);
 	return <View accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{
 		now: value, ...max === undefined ? {} : { max }
 	}}>
@@ -95,25 +138,6 @@ export function FightGauge({
 				: i18n.t("app:profile.formats.progress", {
 					value, max
 				})}</Text></View>
-		<View style={styles.track} onLayout={track.onLayout}>
-			<Animated.View style={[
-				styles.fill,
-				styles.lossTrail,
-				{
-					backgroundColor: color,
-					transform: [
-						{ translateX: fill.interpolate({
-							inputRange: [0, 1], outputRange: [-track.width, 0]
-						}) }
-					]
-				},
-				track.width === 0 && styles.unmeasured
-			]} />
-			<View testID="fight-gauge-fill" style={[
-				styles.fill, {
-					backgroundColor: color, width: `${ratio * 100}%`
-				}
-			]} />
-		</View>
+		<GaugeTrack ratio={gaugeRatio(value, max)} color={color} reducedMotion={reducedMotion} />
 	</View>;
 }
