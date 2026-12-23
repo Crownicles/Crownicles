@@ -47,7 +47,7 @@ import {
 	BigEventFightDestination, PendingBigEventFight, startBigEventFight
 } from "./ReportBigEventFightService";
 import {
-	Locked, LockedRowNotFoundError, withLockedEntities
+	Locked, LockedRowNotFoundError, LockKey, withLockedEntities
 } from "../../../../Lib/src/locks/withLockedEntities";
 import {
 	PlayerMissionsInfo, PlayerMissionsInfos
@@ -457,6 +457,33 @@ async function skipUnavailableOutcome(freshPlayer: Player, context: PacketContex
 }
 
 /**
+ * Rows the outcome changes besides the player ones: the pet when it changes its love points, and the guild when it gives
+ * it food, since its members share its storage
+ * @param outcome
+ * @param player
+ */
+async function getSharedLockKeys(outcome: PossibilityOutcomeEntry[1], player: Player): Promise<(LockKey<PetEntity> | LockKey<Guild>)[]> {
+	const pet = outcome.petLove ? await getAvailablePetEntity(player) : null;
+	const guildId = outcome.giveFood ? player.guildId : null;
+	return [
+		...pet ? [PetEntity.lockKey(pet.id)] : [],
+		...guildId ? [Guild.lockKey(guildId)] : []
+	];
+}
+
+/**
+ * Tell the locked rows apart. The player may have left the guild since it was read: only their current guild gets the food
+ * @param rows
+ * @param lockedPlayer
+ */
+function pickSharedRows(rows: Locked<PetEntity | Guild>[], lockedPlayer: Locked<Player>): Pick<BigEventOutcomeContext, "pet" | "guild"> {
+	return {
+		pet: rows.find(row => row instanceof PetEntity) ?? null,
+		guild: rows.find((row): row is Guild => row instanceof Guild && row.id === lockedPlayer.guildId) ?? null
+	};
+}
+
+/**
  * Apply the outcome under the locks of the player, of its missions, of its pet when the outcome changes its love
  * points and of its guild when the outcome gives it food. When the locked row or the payment vanished, skip the
  * outcome and offer a destination
@@ -480,19 +507,14 @@ export async function applyOutcomeUnderLocks(
 	 */
 	await PlayerMissionsInfos.getOfPlayer(freshPlayer.id);
 
-	// The pet is locked with the player only when the outcome changes its love points
-	const pet = outcome.randomOutcome[1].petLove ? await getAvailablePetEntity(freshPlayer) : null;
-
-	// The guild is locked with the player only when the outcome gives it food: its members share its storage
-	const guildId = outcome.randomOutcome[1].giveFood ? freshPlayer.guildId : null;
+	const sharedKeys = await getSharedLockKeys(outcome.randomOutcome[1], freshPlayer);
 
 	try {
 		return await withLockedEntities(
 			[
 				Player.lockKey(freshPlayer.id),
 				PlayerMissionsInfo.lockKey(freshPlayer.id),
-				...pet ? [PetEntity.lockKey(pet.id)] : [],
-				...guildId ? [Guild.lockKey(guildId)] : []
+				...sharedKeys
 			] as const,
 			([
 				lockedPlayer, , ...lockedRows
@@ -501,10 +523,7 @@ export async function applyOutcomeUnderLocks(
 				await bufferUntilCommit(response, async packets => {
 					fight = await applyLockedOutcomeUnderLock(lockedPlayer, {
 						...outcome,
-						pet: lockedRows.find(row => row instanceof PetEntity) ?? null,
-
-						// The player may have left the guild since it was read: only their current guild gets the food
-						guild: lockedRows.find((row): row is Guild => row instanceof Guild && row.id === lockedPlayer.guildId) ?? null
+						...pickSharedRows(lockedRows, lockedPlayer)
 					}, context, packets);
 				});
 				return fight;
