@@ -2937,7 +2937,7 @@
         "text": "Faire connaissance avec lui.",
         "outcomes": {
           "0": "Vous engagez la conversation. Le chevalier finit par lever sa visière et vous explique que les nobles de la Vallée le paient pour tenir les pilleurs loin du tombeau de leur ancêtre. Il se montre plutôt aimable, mais quand vous demandez à jeter un œil à l'intérieur, il secoue la tête. Vous reprenez votre route.",
-          "1": "Vous parlez un moment au chevalier de la chaleur et des dunes, sans obtenir un mot. Intrigué, vous vous penchez vers sa visière : il dort debout, appuyé sur son épée. Vous repartez sur la pointe des pieds.",
+          "1": "Vous parlez un moment au chevalier de la chaleur et des dunes, sans obtenir un mot. Intrigué, vous vous penchez vers sa visière : il dort debout, appuyé sur son épée. Un cordon dépasse de sa cuirasse, avec la clé du tombeau au bout. Vous tirez dessus tout doucement, mais il grogne et resserre la main sur son épée. Vous lâchez le cordon et repartez sur la pointe des pieds.",
           "2": "Le chevalier vous reconnaît dès vos premiers mots : les nobles l'ont mis en garde contre vos pillages. Il pose la main sur la poignée de son épée et vous ordonne de passer votre chemin. Vous n'insistez pas.",
           "3": "Vous bavardez avec le chevalier, qui finit par vous ouvrir la porte pour vous montrer le caveau. Sur le seuil, un pilleur surgi de derrière une dune vous bouscule pour passer et vous envoie la tête la première contre le mur. Le chevalier le chasse à grands coups d'épée, puis vous aide à vous relever, l'air désolé : vous avez une belle bosse au front.",
           "4": "Vous bavardez longtemps avec le chevalier, qui finit par vous ouvrir la porte pour vous montrer le caveau. Sur le seuil, un pilleur surgi de derrière une dune vous bouscule pour passer. Vous chancelez sans tomber, mais son coude vous a cogné les côtes. Le chevalier le chasse à grands coups d'épée, et vous repartez en vous tenant le flanc.",
@@ -2952,7 +2952,8 @@
           "13": "À votre allure, le chevalier reconnaît en vous l'un des siens, et il lève sa visière pour vous saluer. Il vous fait entrer à l'ombre, dans la pièce du bas, et partage son eau en se plaignant de son armure, qui chauffe comme un four. Vous repartez rafraîchi.",
           "14": "Le chevalier vous reconnaît : on vante vos victoires au combat jusque dans la Vallée. Il vous supplie de lui montrer une de vos parades et la répète avec vous un moment. Pour la leçon, il tient à vous offrir le plus bel objet de sa sacoche.",
           "15": "Le chevalier reste muet, mais il ne quitte pas votre familier des yeux. Il finit par lever sa visière pour vous parler de celui qu'il a laissé chez lui, et vous offre une poignée de dattes.",
-          "16": "Le chevalier, le visage rouge sous sa visière, finit par avouer qu'il cuit dans son casque. Vous tirez de votre sac un morceau de tissu et le glissez sous le bord de son casque pour ombrager sa nuque. Ravi, il vous donne quelques pièces de sa solde."
+          "16": "Le chevalier, le visage rouge sous sa visière, finit par avouer qu'il cuit dans son casque. Vous tirez de votre sac un morceau de tissu et le glissez sous le bord de son casque pour ombrager sa nuque. Ravi, il vous donne quelques pièces de sa solde.",
+          "17": "Vous parlez un moment au chevalier de la chaleur et des dunes, sans obtenir un mot. Intrigué, vous vous penchez vers sa visière : il dort debout, appuyé sur son épée. Un cordon dépasse de sa cuirasse, avec la clé du tombeau au bout. Vous le coupez sans bruit et descendez au caveau, où vous empochez une poignée de pièces anciennes. Puis vous refermez la porte et glissez la clé dans son gantelet. Il ronfle toujours."
         }
       }
     }
