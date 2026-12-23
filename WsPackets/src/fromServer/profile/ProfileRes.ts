@@ -113,6 +113,9 @@ export class ProfileRes extends FromServerPacket {
 
 	mapTypeId?: string;
 
+	/** Several map types exist both on the continent and on the PvE island. */
+	isOnPveIsland?: boolean;
+
 	pet?: Pet;
 
 	color?: string;

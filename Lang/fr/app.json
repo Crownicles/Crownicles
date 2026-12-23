@@ -398,7 +398,7 @@
     },
     "music": {
       "label": "Musique",
-      "hint": "De temps en temps, jamais en combat ni par-dessus une autre application."
+      "hint": "Selon le lieu et pendant les combats, jamais par-dessus une autre application."
     },
     "haptics": {
       "label": "Vibrations",

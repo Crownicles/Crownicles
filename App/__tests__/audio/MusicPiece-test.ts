@@ -1,0 +1,30 @@
+import {
+	MUSIC_PIECES, pieceOfPlace
+} from "@/src/audio/MusicPiece";
+
+describe("piece of a place", () => {
+	it("plays the city only once inside, not on the way there", () => {
+		expect(pieceOfPlace({
+			inCity: true, mapTypeId: "ci"
+		})).toBe(MUSIC_PIECES.CITY);
+		expect(pieceOfPlace({
+			inCity: false, mapTypeId: "ci"
+		})).toBe(MUSIC_PIECES.ROAD);
+	});
+
+	it("tells a forest of the island from one of the continent", () => {
+		expect(pieceOfPlace({
+			inCity: false, mapTypeId: "fo"
+		})).toBe(MUSIC_PIECES.FOREST);
+		expect(pieceOfPlace({
+			inCity: false, mapTypeId: "fo", isOnPveIsland: true
+		})).toBe(MUSIC_PIECES.ISLAND);
+	});
+
+	it("falls back on the road where no piece was written", () => {
+		expect(pieceOfPlace({ inCity: false })).toBe(MUSIC_PIECES.ROAD);
+		expect(pieceOfPlace({
+			inCity: false, mapTypeId: "de"
+		})).toBe(MUSIC_PIECES.ROAD);
+	});
+});

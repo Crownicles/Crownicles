@@ -121,7 +121,7 @@ Rules that make this safe, do not work around them:
 - **An animation inside a window starts from its `onShow`**, never on mount: a `NativeWindow` waits for its turn, and
   the beginning would play unseen.
 - **Every sound goes through `Sounds.play`** (`src/audio`), next to the vibration it goes with, and only for what the player
-  does or what happens to them. The files are never edited: change `App/scripts/compose-sounds.py` or `compose-music.py` and run it.
+  does or what happens to them. The files are never edited: change `App/scripts/compose-sounds.py` or `App/scripts/music` and run it.
 - **To lead to the adventure, navigate to `ADVENTURE_HOME`**, not `/`: a tool left open over it is put away.
 
 ## The design grammar

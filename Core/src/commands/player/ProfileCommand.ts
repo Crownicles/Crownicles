@@ -26,6 +26,7 @@ import {
 	Pet, PetDataController
 } from "../../data/Pet";
 import { MapLocationDataController } from "../../data/MapLocation";
+import { Maps } from "../../core/maps/Maps";
 import {
 	commandRequires, CommandUtils
 } from "../../core/utils/CommandUtils";
@@ -284,6 +285,7 @@ async function buildProfilePacket(
 			pet: petData,
 			destinationId: destinationId ?? undefined,
 			mapTypeId: resolveMapTypeId(destinationId),
+			isOnPveIsland: Maps.isOnPveIsland(toCheckPlayer),
 			effect: buildEffectData(toCheckPlayer),
 			affection: buildAffectionData(toCheckPlayer),
 			fightRanking: await buildFightRankingData(toCheckPlayer, data.gloryRank) ?? undefined,

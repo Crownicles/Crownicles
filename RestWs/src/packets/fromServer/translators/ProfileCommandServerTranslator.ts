@@ -102,6 +102,7 @@ export function translateProfileData(pseudo: string, playerData: ProfilePlayerDa
 			campaignProgression: playerData.missions.campaignProgression
 		},
 		mapTypeId: playerData.mapTypeId,
+		...playerData.isOnPveIsland ? { isOnPveIsland: true } : {},
 		destinationId: playerData.destinationId,
 		...playerData.pet ? { pet: translatePet(playerData.pet) } : {},
 		...playerData.stats ? { stats: translateStats(playerData.stats) } : {},

@@ -7,6 +7,7 @@ import {
 } from "../../../../src/core/database/game/models/Player";
 import PlayerMissionsInfo, { PlayerMissionsInfos } from "../../../../src/core/database/game/models/PlayerMissionsInfo";
 import { InventorySlots } from "../../../../src/core/database/game/models/InventorySlot";
+import { Maps } from "../../../../src/core/maps/Maps";
 import { PlayerActiveObjects } from "../../../../src/core/database/game/models/PlayerActiveObjects";
 import { Homes } from "../../../../src/core/database/game/models/Home";
 import { PlayerBadgesManager } from "../../../../src/core/database/game/models/PlayerBadges";
@@ -68,6 +69,7 @@ describe("profile health", () => {
 		vi.spyOn(InventorySlots, "getPlayerActiveObjects").mockResolvedValue({} as PlayerActiveObjects);
 		vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
 		vi.spyOn(PlayerBadgesManager, "getOfPlayer").mockResolvedValue([]);
+		vi.spyOn(Maps, "isOnPveIsland").mockReturnValue(false);
 		const player = overhealedNewcomer();
 		const response: CrowniclesPacket[] = [];
 

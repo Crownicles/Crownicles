@@ -262,7 +262,7 @@ never finishes when it is in fact waiting for an answer.
 - `src/networking/` — REST client and WebSocket client
 - `src/authentication/` — Keycloak login (Authorization Code + PKCE) and token handling
 - `src/translations/` — i18n, fed at runtime by the assets downloaded from RestWs
-- `src/audio/` — sounds and music; the files in `assets/audio/` are written by `scripts/compose-sounds.py` and `scripts/compose-music.py`, which holds the score
+- `src/audio/` — sounds and music; the files in `assets/audio/` are written by `scripts/compose-sounds.py` and `scripts/music`, which holds the scores
 - `metro.config.js` — makes Metro watch and resolve the linked `WsPackets` package
 
 ## Visual source of truth

@@ -1,53 +1,76 @@
 import {
 	AudioPlayer, createAudioPlayer
 } from "expo-audio";
+import entries from "../../assets/audio/music/entries.json";
 import { prepareAudioSession } from "@/src/audio/AudioSession";
+import { MusicPiece } from "@/src/audio/MusicPiece";
 import { isOtherAudioPlaying } from "@/src/audio/OtherAudio";
+
+const PIECE_FILES: Record<MusicPiece, number> = {
+	road: require("../../assets/audio/music/road.m4a"),
+	city: require("../../assets/audio/music/city.m4a"),
+	forest: require("../../assets/audio/music/forest.m4a"),
+	island: require("../../assets/audio/music/island.m4a"),
+	fight: require("../../assets/audio/music/fight.m4a")
+};
 
 /** Under the sounds: a presence, not a concert. */
 const MUSIC_VOLUME = 0.35;
 
 export const MUSIC_TIMING = {
-	/** The game opens in silence, the music comes after. */
-	beforeFirstMs: 4_000,
-
-	/** The piece is told once, then leaves room: a loop is what makes a music tiring. */
-	betweenTwoMs: 150_000,
+	/** Half of the sessions last less than two minutes: the music does not wait long to come in. */
+	beforeFirstMs: 1_000,
 
 	/** Another app is playing: come back to see later. */
 	otherAudioMs: 30_000,
-	fadeMs: 1_200,
+	fadeMs: 700,
 	fadeStepMs: 50
 } as const;
 
-/** Plays the piece from time to time while it is wanted, and lets it fade away when it no longer is. */
+/** Most sessions are short: coming in at another passage each time avoids always hearing the same first bars. */
+function randomEntry(piece: MusicPiece): number {
+	const passages = entries[piece];
+	return passages[Math.floor(Math.random() * passages.length)] ?? 0;
+}
+
+/** Loops the piece of the moment. The one left behind fades away, and goes on from there when it comes back. */
 class Music {
-	private player: AudioPlayer | null = null;
+	private readonly players = new Map<MusicPiece, AudioPlayer>();
 
-	private wanted = false;
+	private wanted: MusicPiece | null = null;
 
-	private playing = false;
+	/** What is heard, fading or not. */
+	private current: MusicPiece | null = null;
 
 	private wait: ReturnType<typeof setTimeout> | null = null;
 
 	private fade: ReturnType<typeof setInterval> | null = null;
 
-	public readonly want = (wanted: boolean): void => {
-		if (this.wanted === wanted) {
+	public readonly want = (piece: MusicPiece | null): void => {
+		if (this.wanted === piece) {
 			return;
 		}
-		this.wanted = wanted;
-		if (!wanted) {
-			this.stopWaiting();
-			this.fadeTo(0);
+		this.wanted = piece;
+		this.stopWaiting();
+		if (this.current === null) {
+			this.startIn(MUSIC_TIMING.beforeFirstMs);
 			return;
 		}
-		if (this.playing) {
-			this.resume();
+		if (this.current === piece) {
+			this.players.get(piece)?.play();
+			this.fadeTo(this.current, MUSIC_VOLUME);
 			return;
 		}
-		this.playIn(MUSIC_TIMING.beforeFirstMs);
+		this.leave(this.current);
 	};
+
+	private leave(piece: MusicPiece): void {
+		this.fadeTo(piece, 0, () => {
+			this.players.get(piece)?.pause();
+			this.current = null;
+			this.start();
+		});
+	}
 
 	private stopWaiting(): void {
 		if (this.wait) {
@@ -56,62 +79,45 @@ class Music {
 		}
 	}
 
-	private playIn(delay: number): void {
-		this.stopWaiting();
+	/** Out of silence, whatever plays on the phone is another app: the music waits for it to be done. */
+	private startIn(delay: number): void {
+		if (this.wanted === null) {
+			return;
+		}
 		this.wait = setTimeout(() => {
 			this.wait = null;
-			this.start().catch((error: unknown) => console.warn("The music could not start", error));
+			if (isOtherAudioPlaying()) {
+				this.startIn(MUSIC_TIMING.otherAudioMs);
+				return;
+			}
+			this.start();
 		}, delay);
 	}
 
-	private async start(): Promise<void> {
-		if (isOtherAudioPlaying()) {
-			this.playIn(MUSIC_TIMING.otherAudioMs);
-			return;
-		}
-		await prepareAudioSession();
-		const player = this.load();
-		await player.seekTo(0);
-		if (!this.wanted || this.playing) {
-			return;
-		}
-		this.stopFading();
-		this.playing = true;
-		player.volume = MUSIC_VOLUME;
-		player.play();
-	}
-
-	/** Back from a fight, or switched on again: the piece goes on where it was left. */
-	private resume(): void {
-		if (!this.fade && isOtherAudioPlaying()) {
-			this.playing = false;
-			this.playIn(MUSIC_TIMING.otherAudioMs);
-			return;
-		}
-		this.player?.play();
-		this.fadeTo(MUSIC_VOLUME);
-	}
-
-	private load(): AudioPlayer {
-		if (this.player) {
-			return this.player;
-		}
-		const player = createAudioPlayer(require("../../assets/audio/music.m4a"), { keepAudioSessionActive: true });
-		player.addListener("playbackStatusUpdate", status => {
-			if (status.didJustFinish) {
-				this.finished();
-			}
-		});
-		this.player = player;
-		return player;
-	}
-
-	private finished(): void {
-		this.stopFading();
-		this.playing = false;
+	private start(): void {
 		if (this.wanted) {
-			this.playIn(MUSIC_TIMING.betweenTwoMs);
+			this.play(this.wanted).catch((error: unknown) => console.warn("The music could not start", error));
 		}
+	}
+
+	private async play(piece: MusicPiece): Promise<void> {
+		await prepareAudioSession();
+		const player = this.players.get(piece) ?? await this.load(piece);
+		if (this.wanted !== piece || this.current !== null) {
+			return;
+		}
+		this.current = piece;
+		player.volume = 0;
+		player.play();
+		this.fadeTo(piece, MUSIC_VOLUME);
+	}
+
+	private async load(piece: MusicPiece): Promise<AudioPlayer> {
+		const player = createAudioPlayer(PIECE_FILES[piece], { keepAudioSessionActive: true });
+		this.players.set(piece, player);
+		player.loop = true;
+		await player.seekTo(randomEntry(piece));
+		return player;
 	}
 
 	private stopFading(): void {
@@ -121,10 +127,10 @@ class Music {
 		}
 	}
 
-	private fadeTo(target: number): void {
+	private fadeTo(piece: MusicPiece, target: number, done?: () => void): void {
 		this.stopFading();
-		const player = this.player;
-		if (!player || !this.playing) {
+		const player = this.players.get(piece);
+		if (!player) {
 			return;
 		}
 		const step = MUSIC_VOLUME * MUSIC_TIMING.fadeStepMs / MUSIC_TIMING.fadeMs;
@@ -136,9 +142,7 @@ class Music {
 			}
 			player.volume = target;
 			this.stopFading();
-			if (target === 0) {
-				player.pause();
-			}
+			done?.();
 		}, MUSIC_TIMING.fadeStepMs);
 	}
 }

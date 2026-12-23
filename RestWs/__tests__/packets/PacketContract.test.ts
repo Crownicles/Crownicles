@@ -185,6 +185,11 @@ describe("packet contracts", () => {
 		});
 	});
 
+	it("tells the app when the character is on the island, whose map types also exist on the continent", () => {
+		expect(translateProfileData("player", {...profileData(), isOnPveIsland: true}).isOnPveIsland).toBe(true);
+		expect(translateProfileData("player", {...profileData(), isOnPveIsland: false})).not.toHaveProperty("isOnPveIsland");
+	});
+
 	it("transports the complete profile data available to Discord", () => {
 		const translated = translateProfileData("player", profileData());
 

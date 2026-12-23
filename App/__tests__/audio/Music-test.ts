@@ -6,83 +6,87 @@ import { isOtherAudioPlaying } from "@/src/audio/OtherAudio";
 
 jest.mock("@/src/audio/OtherAudio", () => ({ isOtherAudioPlaying: jest.fn(() => false) }));
 
-const player = {
-	volume: 1, play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve()), addListener: jest.fn()
+type FakePlayer = {
+	volume: number; loop: boolean; play: jest.Mock; pause: jest.Mock; seekTo: jest.Mock;
 };
 
-function finishPiece(): void {
-	const [, listener] = player.addListener.mock.calls[0];
-	listener({ didJustFinish: true });
+/** In the order the pieces were first asked for: a piece keeps its player for the whole session. */
+const players: FakePlayer[] = [];
+const FADED = MUSIC_TIMING.fadeMs * 2;
+
+async function hear(piece: Parameters<typeof music.want>[0]): Promise<void> {
+	music.want(piece);
+	await jest.advanceTimersByTimeAsync(MUSIC_TIMING.beforeFirstMs + FADED * 2);
 }
 
 describe("music", () => {
 	beforeAll(() => {
-		jest.mocked(createAudioPlayer).mockReturnValue(player as unknown as ReturnType<typeof createAudioPlayer>);
+		jest.mocked(createAudioPlayer).mockImplementation(() => {
+			const player: FakePlayer = {
+				volume: 1, loop: false, play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve())
+			};
+			players.push(player);
+			return player as unknown as ReturnType<typeof createAudioPlayer>;
+		});
 	});
 
 	beforeEach(() => {
 		jest.useFakeTimers();
-		player.play.mockClear();
-		player.pause.mockClear();
 		jest.mocked(isOtherAudioPlaying).mockReturnValue(false);
 	});
 
 	afterEach(async () => {
-		music.want(false);
-		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.fadeMs * 2);
-		if (player.addListener.mock.calls.length > 0) {
-			finishPiece();
-		}
+		await hear(null);
 		jest.useRealTimers();
-	});
-
-	it("leaves a silence before the piece, and another before it comes back", async () => {
-		music.want(true);
-		expect(player.play).not.toHaveBeenCalled();
-		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.beforeFirstMs);
-		expect(player.play).toHaveBeenCalledTimes(1);
-
-		finishPiece();
-		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.betweenTwoMs - 1);
-		expect(player.play).toHaveBeenCalledTimes(1);
-		await jest.advanceTimersByTimeAsync(1);
-		expect(player.play).toHaveBeenCalledTimes(2);
 	});
 
 	it("never plays over another app, and comes once that one is done", async () => {
 		jest.mocked(isOtherAudioPlaying).mockReturnValue(true);
-		music.want(true);
+		music.want("road");
 		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.beforeFirstMs + MUSIC_TIMING.otherAudioMs);
-		expect(player.play).not.toHaveBeenCalled();
+		expect(players).toHaveLength(0);
 
 		jest.mocked(isOtherAudioPlaying).mockReturnValue(false);
-		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.otherAudioMs);
-		expect(player.play).toHaveBeenCalledTimes(1);
+		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.otherAudioMs + FADED);
+		expect(players[0].play).toHaveBeenCalledTimes(1);
+		expect(players[0].loop).toBe(true);
+		expect(players[0].volume).toBeGreaterThan(0);
 	});
 
-	it("fades away for a fight, then goes on where it was", async () => {
-		music.want(true);
-		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.beforeFirstMs);
-		const seeks = player.seekTo.mock.calls.length;
-		const volume = player.volume;
+	it("changes piece with the place, one after the other, and goes on where it was left", async () => {
+		await hear("road");
+		const seeks = players[0].seekTo.mock.calls.length;
 
-		music.want(false);
+		music.want("city");
 		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.fadeMs / 2);
-		expect(player.volume).toBeLessThan(volume);
-		expect(player.pause).not.toHaveBeenCalled();
-		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.fadeMs);
-		expect(player.pause).toHaveBeenCalledTimes(1);
+		expect(players).toHaveLength(1);
+		await jest.advanceTimersByTimeAsync(FADED * 2);
+		expect(players[0].pause).toHaveBeenCalled();
+		expect(players[1].play).toHaveBeenCalledTimes(1);
 
-		music.want(true);
-		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.fadeMs * 2);
-		expect(player.volume).toBe(volume);
-		expect(player.seekTo).toHaveBeenCalledTimes(seeks);
+		await hear("road");
+		expect(players[1].pause).toHaveBeenCalled();
+		expect(players[0].volume).toBeGreaterThan(0);
+		expect(players[0].seekTo).toHaveBeenCalledTimes(seeks);
+	});
+
+	it("keeps a piece asked for again while it was fading", async () => {
+		await hear("road");
+		const volume = players[0].volume;
+		players[0].pause.mockClear();
+
+		music.want("city");
+		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.fadeMs / 2);
+		expect(players[0].volume).toBeLessThan(volume);
+		await hear("road");
+
+		expect(players[0].volume).toBe(volume);
+		expect(players[0].pause).not.toHaveBeenCalled();
 	});
 
 	it("does not start when it was turned off while waiting", async () => {
-		music.want(true);
-		music.want(false);
-		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.beforeFirstMs * 2);
-		expect(player.play).not.toHaveBeenCalled();
+		music.want("fight");
+		await hear(null);
+		expect(players).toHaveLength(2);
 	});
 });
