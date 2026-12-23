@@ -803,10 +803,10 @@
       "te cruzas con **Elzéar**, un astrónomo ambulante que descifra antiguos mapas celestrinos del cielo.",
       "**Elzéar**, el astrónomo de los caminos, ha extendido sus mapas celestrinos directamente en el suelo.",
       "al borde del camino, **Elzéar** copia las cifras de un viejo mapa celestrino del cielo.",
-      "vuelves a encontrar a **Elzéar** inclinado sobre su largo catalejo de cobre, con un mapa celestrino en las rodillas."
+      "encuentras a **Elzéar** inclinado sobre su largo catalejo de cobre, con un mapa celestrino en las rodillas."
     ],
     "search": [
-      "Mide un ángulo entre dos estrellas y rehace sus cálculos.",
+      "Mide un ángulo en su mapa y rehace sus cálculos.",
       "Compara el cielo con su mapa y garabatea unas cifras.",
       "Pega el ojo a su catalejo y cuenta en voz baja.",
       "Desenrolla un segundo mapa y sigue con el dedo una larga línea curva."
@@ -2918,7 +2918,7 @@
     "stories": [
       "descubres un cráter todavía tibio al borde del camino entre **{{startMap}}** y **{{endMap}}**. Al rebuscar en la tierra ennegrecida, recoges:",
       "entre **{{startMap}}** y **{{endMap}}**, unos escombros lanzados en todas direcciones te llevan hasta un agujero humeante. En el fondo, entre las piedras vitrificadas, encuentras:",
-      "en el camino entre **{{startMap}}** y **{{endMap}}**, la bola de fuego ha excavado la tierra. Bajas al cráter y sales de él con los brazos cargados:"
+      "en el camino entre **{{startMap}}** y **{{endMap}}**, la bola de fuego ha excavado la tierra. Bajas al cráter y sales de él con:"
     ]
   }
 }

@@ -803,10 +803,10 @@
       "you come across **Elzéar**, a travelling astronomer who deciphers ancient Celestrin sky charts.",
       "**Elzéar**, the astronomer of the roads, has spread his Celestrin charts on the bare ground.",
       "by the side of the road, **Elzéar** is copying the figures from an old Celestrin sky chart.",
-      "you find **Elzéar** again, bent over his long copper telescope, a Celestrin chart on his knees."
+      "you find **Elzéar** bent over his long copper telescope, a Celestrin chart on his knees."
     ],
     "search": [
-      "He measures an angle between two stars and redoes his sums.",
+      "He measures an angle on his chart and redoes his sums.",
       "He compares the sky with his chart and scribbles a few figures.",
       "He puts his eye to his telescope and counts under his breath.",
       "He unrolls a second chart and follows a long curved line with his finger."
@@ -2918,7 +2918,7 @@
     "stories": [
       "you discover a still warm crater by the side of the road between **{{startMap}}** and **{{endMap}}**. Searching through the blackened earth, you pick up:",
       "between **{{startMap}}** and **{{endMap}}**, debris thrown in every direction leads you to a smoking hole. At the bottom, among the glassy stones, you find:",
-      "on the road between **{{startMap}}** and **{{endMap}}**, the fireball has dug into the ground. You climb down into the crater and come out with your arms full:"
+      "on the road between **{{startMap}}** and **{{endMap}}**, the fireball has dug into the ground. You climb down into the crater and come back out with:"
     ]
   }
 }

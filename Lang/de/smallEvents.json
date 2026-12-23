@@ -803,10 +803,10 @@
       "begegnen Sie **Elzéar**, einem wandernden Astronomen, der alte celestrinische Himmelskarten entziffert.",
       "**Elzéar**, der Astronom der Landstraßen, hat seine celestrinischen Karten auf dem blanken Boden ausgebreitet.",
       "am Wegesrand schreibt **Elzéar** die Zahlen von einer alten celestrinischen Himmelskarte ab.",
-      "treffen Sie **Elzéar** wieder, der sich über sein langes Fernrohr aus Kupfer beugt, eine celestrinische Karte auf den Knien."
+      "treffen Sie **Elzéar**, der sich über sein langes Fernrohr aus Kupfer beugt, eine celestrinische Karte auf den Knien."
     ],
     "search": [
-      "Er misst den Winkel zwischen zwei Sternen und rechnet noch einmal nach.",
+      "Er misst einen Winkel auf seiner Karte und rechnet noch einmal nach.",
       "Er vergleicht den Himmel mit seiner Karte und kritzelt ein paar Zahlen hin.",
       "Er hält das Auge an sein Fernrohr und zählt leise.",
       "Er rollt eine zweite Karte aus und folgt mit dem Finger einer langen gebogenen Linie."
@@ -2918,7 +2918,7 @@
     "stories": [
       "entdecken Sie einen noch warmen Krater am Rand der Straße zwischen **{{startMap}}** und **{{endMap}}**. Sie durchsuchen die geschwärzte Erde und sammeln auf:",
       "führen Sie zwischen **{{startMap}}** und **{{endMap}}** nach allen Seiten geschleuderte Trümmer zu einem rauchenden Loch. Ganz unten, zwischen den verglasten Steinen, finden Sie:",
-      "hat der Feuerball auf der Straße zwischen **{{startMap}}** und **{{endMap}}** die Erde aufgerissen. Sie steigen in den Krater hinab und kommen mit vollen Armen wieder heraus:"
+      "hat der Feuerball auf der Straße zwischen **{{startMap}}** und **{{endMap}}** die Erde aufgerissen. Sie steigen in den Krater hinab und kommen wieder heraus mit:"
     ]
   }
 }

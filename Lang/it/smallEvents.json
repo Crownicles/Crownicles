@@ -803,10 +803,10 @@
       "incrociate **Elzéar**, un astronomo itinerante che decifra antiche carte celestrine del cielo.",
       "**Elzéar**, l'astronomo delle strade, ha steso le sue carte celestrine per terra.",
       "sul ciglio della strada, **Elzéar** ricopia le cifre di una vecchia carta celestrina del cielo.",
-      "ritrovate **Elzéar** chino sul suo lungo cannocchiale di rame, con una carta celestrina sulle ginocchia."
+      "trovate **Elzéar** chino sul suo lungo cannocchiale di rame, con una carta celestrina sulle ginocchia."
     ],
     "search": [
-      "Misura un angolo tra due stelle e rifà i suoi calcoli.",
+      "Misura un angolo sulla sua carta e rifà i suoi calcoli.",
       "Confronta il cielo con la sua carta e scarabocchia qualche cifra.",
       "Accosta l'occhio al cannocchiale e conta sottovoce.",
       "Srotola una seconda carta e segue con il dito una lunga linea curva."
@@ -2918,7 +2918,7 @@
     "stories": [
       "scoprite un cratere ancora tiepido sul ciglio della strada tra **{{startMap}}** e **{{endMap}}**. Frugando nella terra annerita, raccogliete:",
       "tra **{{startMap}}** e **{{endMap}}**, dei detriti scagliati in ogni direzione vi conducono a una buca fumante. Sul fondo, tra le pietre vetrificate, trovate:",
-      "sulla strada tra **{{startMap}}** e **{{endMap}}**, la palla di fuoco ha scavato la terra. Scendete nel cratere e ne uscite con le braccia cariche:"
+      "sulla strada tra **{{startMap}}** e **{{endMap}}**, la palla di fuoco ha scavato la terra. Scendete nel cratere e ne uscite con:"
     ]
   }
 }

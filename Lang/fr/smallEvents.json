@@ -849,10 +849,10 @@
       "vous croisez **Elzéar**, un astronome itinérant qui déchiffre d'anciennes cartes du ciel célestrines.",
       "**Elzéar**, l'astronome des routes, a étalé ses cartes célestrines à même le sol.",
       "au bord du chemin, **Elzéar** recopie les chiffres d'une vieille carte du ciel célestrine.",
-      "vous retrouvez **Elzéar** penché sur sa longue lunette de cuivre, une carte célestrine sur les genoux."
+      "vous trouvez **Elzéar** penché sur sa longue lunette de cuivre, une carte célestrine sur les genoux."
     ],
     "search": [
-      "Il mesure un angle entre deux étoiles et refait ses calculs.",
+      "Il mesure un angle sur sa carte et refait ses calculs.",
       "Il compare le ciel à sa carte et griffonne quelques chiffres.",
       "Il colle l'œil à sa lunette et compte à voix basse.",
       "Il déroule une seconde carte et suit du doigt une longue ligne courbe."
@@ -2969,7 +2969,7 @@
     "stories": [
       "vous découvrez un cratère encore tiède au bord de la route entre **{{startMap}}** et **{{endMap}}**. En fouillant la terre noircie, vous ramassez :",
       "entre **{{startMap}}** et **{{endMap}}**, des débris projetés de tous côtés vous mènent à un trou fumant. Au fond, parmi les pierres vitrifiées, vous trouvez :",
-      "sur la route entre **{{startMap}}** et **{{endMap}}**, la boule de feu a creusé la terre. Vous descendez dans le cratère et en sortez les bras chargés :"
+      "sur la route entre **{{startMap}}** et **{{endMap}}**, la boule de feu a creusé la terre. Vous descendez dans le cratère et en ressortez avec :"
     ]
   }
 }
