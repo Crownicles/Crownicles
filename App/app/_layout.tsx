@@ -13,7 +13,7 @@ import { AppFontAssets } from "@/src/design/Fonts";
 import { THEME_PREFERENCES } from "@/src/design/ThemePreference";
 import { BootGate } from "@/src/translations/BootGate";
 import {
-	ThemeRoot, useColors, useTheme
+	ThemeRoot, useTheme
 } from "@/src/design/ThemeContext";
 import { ThemeTransitionRoot } from "@/src/design/ThemeTransition";
 import { installFatalErrorHandler } from "@/src/store/FatalErrorStore";
@@ -69,7 +69,9 @@ function AppProviders({ children }: { children: ReactNode }): ReactNode {
 }
 
 function ThemedApp(): ReactNode {
-	const colors = useColors();
+	const {
+		colors, scheme
+	} = useTheme();
 	const [fontsLoaded, fontError] = useFonts(AppFontAssets);
 	React.useEffect((): void => {
 		if (fontsLoaded || fontError) {
@@ -88,7 +90,10 @@ function ThemedApp(): ReactNode {
 		<Stack
 			screenOptions={{
 				headerShown: false,
-				contentStyle: { backgroundColor: colors.paper }
+				contentStyle: { backgroundColor: colors.paper },
+
+				// Left to itself, iOS writes the clock for the theme of the phone, not the one chosen in the app.
+				statusBarStyle: scheme === THEME_PREFERENCES.DARK ? "light" : "dark"
 			}}
 		>
 			<Stack.Screen name="(protected)" options={{
