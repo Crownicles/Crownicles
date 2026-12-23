@@ -141,6 +141,23 @@ function actionAccessibility(actionId: string, {
 	};
 }
 
+function ActionBody({
+	actionId, figures
+}: {
+	actionId: string; figures: ActionFigureValues;
+}): ReactNode {
+	const styles = useStyles();
+	const compact = useCompactFight();
+	const icon = AppIcons.getIconOrNull(`fightActions.${actionId}`);
+	return <>
+		{icon ? <TwemojiIcon emoji={icon} size={compact ? ACTION_EMOJI.compact : ACTION_EMOJI.roomy} /> : null}
+		<View style={styles.body}>
+			<Text style={[styles.label, compact && styles.compactLabel]} numberOfLines={2}>{fightActionName(actionId)}</Text>
+			<ActionFigures {...figures} />
+		</View>
+	</>;
+}
+
 /** An attack out of reach still opens its details: the button is announced as disabled, but keeps its long press. */
 function FightActionButton({
 	actionId, figures, disabled, onPress, onDetails
@@ -149,7 +166,6 @@ function FightActionButton({
 }): ReactNode {
 	const styles = useStyles();
 	const compact = useCompactFight();
-	const icon = AppIcons.getIconOrNull(`fightActions.${actionId}`);
 	const resting = FIGHT_ACTION_MOTIONS.get(actionId) === FIGHT_MOTIONS.REST;
 	return <View style={[
 		styles.card,
@@ -169,13 +185,7 @@ function FightActionButton({
 				pressed && !disabled && styles.pressed,
 				disabled && styles.disabled
 			]}
-		>
-			{icon ? <TwemojiIcon emoji={icon} size={compact ? ACTION_EMOJI.compact : ACTION_EMOJI.roomy} /> : null}
-			<View style={styles.body}>
-				<Text style={[styles.label, compact && styles.compactLabel]} numberOfLines={2}>{fightActionName(actionId)}</Text>
-				<ActionFigures {...figures} />
-			</View>
-		</Pressable>
+		><ActionBody actionId={actionId} figures={figures} /></Pressable>
 	</View>;
 }
 

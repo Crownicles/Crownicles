@@ -56,6 +56,11 @@ function playbackStatus(current: FightStatus | null, record: FightLogRecord | un
 	return record.after ?? record.before ?? current;
 }
 
+/** Whether the blow being played has been struck; with nothing being played, every blow has. */
+function hasLanded(record: FightLogRecord | undefined, cursor: PlaybackCursor): boolean {
+	return !record || record.sequence === cursor.impactSequence;
+}
+
 function readingDuration(record: FightLogRecord | undefined, speed: FightSpeed): number {
 	if (!record) {
 		return 0;
@@ -137,7 +142,7 @@ export function useFightPlayback(fight: FightSnapshot, controls: PlaybackControl
 		record,
 		status: playbackStatus(fight.status, record, cursor.impactSequence),
 		logs: fight.logs.filter(entry => entry.sequence <= (record?.sequence ?? cursor.sequence)),
-		landed: !record || record.sequence === cursor.impactSequence,
+		landed: hasLanded(record, cursor),
 		impact,
 		complete,
 		finishMotion,

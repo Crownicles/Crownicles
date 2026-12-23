@@ -1,8 +1,8 @@
 import {
-	ReactNode, useEffect, useRef, useState
+	ReactNode, useEffect, useState
 } from "react";
 import {
-	Animated, Easing, ScrollView, ScrollViewInstance, Text, View
+	Animated, Easing, LayoutChangeEvent, Text, View
 } from "react-native";
 import { FightLogRecord } from "@/src/store/FightStore";
 import { Theme } from "@/src/design/Theme";
@@ -13,18 +13,17 @@ import {
 	FightEffectChips, FightNarrative
 } from "@/src/components/FightNarrative";
 import {
-	currentExchange, FightHeadline, fighterDisplayName, fightEntryTitle, fightHeadline, fightImpactLabel, fightLineOutcome, fightStory
+	currentExchange, FightHeadline, fighterDisplayName, fightEntryTitle, fightHeadline, fightImpactLabel, fightStory
 } from "@/src/display/Fight";
 import {
-	FIGHT_OUTCOMES, fightCue
-} from "@/src/display/FightMotion";
-import { joinFacts } from "@/src/display/Facts";
+	EarlierEvents, EXCHANGE_LINE_HEIGHT, ExchangeRecap, OutcomeBadge
+} from "@/src/components/FightExchange";
 import { i18n } from "@/src/translations/i18n";
 
 /** Room under which the scene lies on one line, the number beside the action: a small phone, or a long list of attacks. */
 const ROOMY_SCENE_HEIGHT = 180;
 const EMBLEM = {
-	roomy: 48, tight: 26, line: 18
+	roomy: 48, tight: 26
 } as const;
 const ENTRANCE = {
 	durationMs: 320, rise: 10
@@ -36,8 +35,6 @@ const THINKING = {
 	dots: 3, stepMs: 400
 } as const;
 
-/** A line of the exchange, with the space under it. */
-const LINE_HEIGHT = 28;
 const STORY_LINES = {
 	roomy: 3, tight: 1
 } as const;
@@ -73,43 +70,8 @@ const useStyles = createStyles(colors => ({
 	held: { opacity: 0 },
 	hitLoss: { color: colors.redInk },
 	hitGain: { color: colors.greenInk },
-	badge: {
-		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, paddingHorizontal: Theme.spacing.sm, paddingVertical: 2, borderRadius: Theme.spacing.sm, overflow: "hidden"
-	},
-	critical: {
-		backgroundColor: colors.goldWash, color: colors.goldInk
-	},
-	missed: {
-		backgroundColor: colors.wash, color: colors.muted
-	},
 	story: {
 		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.bodySmall, lineHeight: Theme.lineHeight.bodySmall, color: colors.muted, textAlign: "center"
-	},
-	recap: {
-		alignSelf: "stretch", flexGrow: 0, flexShrink: 1
-	},
-	recapContent: { paddingHorizontal: Theme.spacing.xs },
-	earlier: {
-		alignSelf: "stretch", paddingHorizontal: Theme.spacing.xs, opacity: 0.65
-	},
-	exchangeLine: {
-		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, minHeight: LINE_HEIGHT
-	},
-
-	/** Whose doing it was, in the colour of their breath and energy: blue for the player, red for the opponent. */
-	side: {
-		width: 3, height: 16, borderRadius: 2
-	},
-	sideSelf: { backgroundColor: colors.blue },
-	sideOpponent: { backgroundColor: colors.red },
-	lineTitle: {
-		flexGrow: 1, flexShrink: 1, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.body, lineHeight: Theme.lineHeight.body, color: colors.ink
-	},
-	lineWords: {
-		flexShrink: 2, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted
-	},
-	lineNumber: {
-		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.rowTitle, color: colors.ink, fontVariant: ["tabular-nums"]
 	},
 	hint: {
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.bodySmall, lineHeight: Theme.lineHeight.bodySmall, color: colors.muted, textAlign: "center"
@@ -122,19 +84,6 @@ const useStyles = createStyles(colors => ({
 	},
 	thinkingDotDim: { opacity: 0.3 }
 }));
-
-/** A critical hit or a miss said in one word, where the story would have taken a sentence. */
-function OutcomeBadge({ record }: { record: FightLogRecord }): ReactNode {
-	const styles = useStyles();
-	const cue = fightCue(record.entry);
-	if (cue.critical) {
-		return <Text style={[styles.badge, styles.critical]}>{i18n.t("app:battle.critical")}</Text>;
-	}
-	if (!cue.missed) {
-		return null;
-	}
-	return <Text style={[styles.badge, styles.missed]}>{i18n.t(cue.outcome === FIGHT_OUTCOMES.FIZZLED ? "app:battle.noEffect" : "app:battle.missed")}</Text>;
-}
 
 /** The number of the blow, held back until it lands: it bursts in as the fighter is hit. Red when the player pays for it. */
 function HitNumber({
@@ -172,35 +121,55 @@ function HitNumber({
 	]}>{fightImpactLabel(headline.impact)}</Animated.Text>;
 }
 
-/** The action being played, or the last one: who, what, and what it did. */
-function SceneEvent({
-	record, landed, tight
-}: {
-	record: FightLogRecord; landed: boolean; tight: boolean;
-}): ReactNode {
-	const styles = useStyles();
-	const still = useReducedMotion();
-	const [shown] = useState(() => new Animated.Value(still || landed ? 1 : 0));
+type EventPartProps = {
+	record: FightLogRecord; tight: boolean;
+};
+
+/** Slides the action being played into place; one already played is there at once. */
+function useSceneEntrance(settled: boolean): Animated.Value {
+	const [shown] = useState(() => new Animated.Value(settled ? 1 : 0));
 	useEffect(() => {
 		Animated.timing(shown, {
 			toValue: 1, duration: ENTRANCE.durationMs, easing: Easing.out(Easing.cubic), useNativeDriver: true
 		}).start();
 	}, [shown]);
-	const { entry } = record;
-	const story = fightStory(entry);
+	return shown;
+}
+
+function EventNaming({
+	record: { entry }, tight
+}: EventPartProps): ReactNode {
+	const styles = useStyles();
+	return <>
+		<FightEventIcon entry={entry} size={tight ? EMBLEM.tight : EMBLEM.roomy} />
+		<View style={[styles.naming, tight && styles.namingTight]}>
+			<Text style={styles.actor} numberOfLines={1}>{fighterDisplayName(entry.fighter)}</Text>
+			<Text style={styles.title} numberOfLines={tight ? 1 : 2}>{fightEntryTitle(entry)}</Text>
+		</View>
+	</>;
+}
+
+function EventStory({
+	record, tight
+}: EventPartProps): ReactNode {
+	const styles = useStyles();
+	const story = fightStory(record.entry);
+	return story
+		? <FightNarrative style={styles.story} numberOfLines={tight ? STORY_LINES.tight : STORY_LINES.roomy}>{story}</FightNarrative>
+		: null;
+}
+
+/** The action being played, or the last one: who, what, and what it did. */
+function SceneEvent({
+	record, landed, tight
+}: EventPartProps & { landed: boolean }): ReactNode {
+	const styles = useStyles();
+	const still = useReducedMotion();
+	const shown = useSceneEntrance(still || landed);
 	const {
 		headline, others
-	} = fightHeadline(entry);
-	const icon = <FightEventIcon entry={entry} size={tight ? EMBLEM.tight : EMBLEM.roomy} />;
-	const naming = <View style={[styles.naming, tight && styles.namingTight]}>
-		<Text style={styles.actor} numberOfLines={1}>{fighterDisplayName(entry.fighter)}</Text>
-		<Text style={styles.title} numberOfLines={tight ? 1 : 2}>{fightEntryTitle(entry)}</Text>
-	</View>;
+	} = fightHeadline(record.entry);
 	const held = landed ? undefined : styles.held;
-	const outcome = <>
-		{headline ? <HitNumber headline={headline} landed={landed} tight={tight} /> : null}
-		<View style={held}><OutcomeBadge record={record} /></View>
-	</>;
 	return <Animated.View
 		testID="fight-scene-event"
 		style={[
@@ -215,51 +184,16 @@ function SceneEvent({
 			}
 		]}
 	>
-		{tight
-			? <View style={styles.line}>{icon}{naming}{outcome}</View>
-			: <>{icon}{naming}<View style={styles.line}>{outcome}</View></>}
-		{story ? <FightNarrative style={styles.story} numberOfLines={tight ? STORY_LINES.tight : STORY_LINES.roomy}>{story}</FightNarrative> : null}
+		<View style={tight ? styles.line : styles.event}>
+			<EventNaming record={record} tight={tight} />
+			<View style={styles.line}>
+				{headline ? <HitNumber headline={headline} landed={landed} tight={tight} /> : null}
+				<View style={held}><OutcomeBadge record={record} /></View>
+			</View>
+		</View>
+		<EventStory record={record} tight={tight} />
 		<View style={held}><FightEffectChips effects={others} centered /></View>
 	</Animated.View>;
-}
-
-/** One event of the exchange on one line: on whose side, what, and what it did. */
-function ExchangeLine({ record }: { record: FightLogRecord }): ReactNode {
-	const styles = useStyles();
-	const { entry } = record;
-	const {
-		numbers, words
-	} = fightLineOutcome(entry);
-	return <View style={styles.exchangeLine} accessible accessibilityLabel={joinFacts([
-		fighterDisplayName(entry.fighter),
-		fightEntryTitle(entry),
-		words,
-		...numbers.map(({ impact }) => fightImpactLabel(impact))
-	])} testID="fight-scene-line">
-		<View style={[styles.side, entry.fighter.isSelf ? styles.sideSelf : styles.sideOpponent]} />
-		<FightEventIcon entry={entry} size={EMBLEM.line} />
-		<Text style={styles.lineTitle} numberOfLines={1}>{fightEntryTitle(entry)}</Text>
-		<OutcomeBadge record={record} />
-		{words ? <Text style={styles.lineWords} numberOfLines={1}>{words}</Text> : null}
-		{numbers.map(number => <Text key={`${number.impact.source}:${number.impact.kind}`} style={[
-			styles.lineNumber,
-			number.tone === "loss" && styles.hitLoss,
-			number.tone === "gain" && styles.hitGain
-		]}>{fightImpactLabel(number.impact)}</Text>)}
-	</View>;
-}
-
-/** What the player reads before acting: every event since their last move, none left out, the latest at the bottom. */
-function ExchangeRecap({ entries }: { entries: FightLogRecord[] }): ReactNode {
-	const styles = useStyles();
-	const scroll = useRef<ScrollViewInstance>(null);
-	return <ScrollView
-		ref={scroll}
-		style={styles.recap}
-		contentContainerStyle={styles.recapContent}
-		onContentSizeChange={(): void => scroll.current?.scrollToEnd({ animated: false })}
-		testID="fight-scene-recap"
-	>{entries.map(record => <ExchangeLine key={record.sequence} record={record} />)}</ScrollView>;
 }
 
 /** Three dots while the opponent picks its action, the way a messenger shows someone typing. */
@@ -289,7 +223,7 @@ function SceneOpening({ ownTurn }: { ownTurn: boolean }): ReactNode {
 
 /** How many earlier events fit over the one being played without squeezing it. */
 function earlierLineCount(height: number): number {
-	return Math.max(0, Math.floor((height - ROOMY_SCENE_HEIGHT) / LINE_HEIGHT));
+	return Math.max(0, Math.floor((height - ROOMY_SCENE_HEIGHT) / EXCHANGE_LINE_HEIGHT));
 }
 
 /**
@@ -312,21 +246,21 @@ export function FightScene({
 }): ReactNode {
 	const styles = useStyles();
 	const [height, setHeight] = useState(ROOMY_SCENE_HEIGHT);
+	const measure = (event: LayoutChangeEvent): void => setHeight(event.nativeEvent.layout.height);
 	const tight = height < ROOMY_SCENE_HEIGHT;
 	const exchange = currentExchange(entries);
 	const latest = exchange.at(-1);
-	const recap = !playing && exchange.length > 1;
-	const earlierCount = earlierLineCount(height);
-	const earlier = earlierCount > 0 ? exchange.slice(0, -1).slice(-earlierCount) : [];
-	return <View style={styles.scene} accessibilityLiveRegion="polite" testID="fight-scene" onLayout={(event): void => setHeight(event.nativeEvent.layout.height)}>
-		{latest ? null : <SceneOpening ownTurn={ownTurn} />}
-		{recap ? <ExchangeRecap entries={exchange} /> : null}
-		{latest && !recap
-			? <>
-				{earlier.length > 0 ? <View style={styles.earlier}>{earlier.map(record => <ExchangeLine key={record.sequence} record={record} />)}</View> : null}
-				<SceneEvent key={latest.sequence} record={latest} landed={landed} tight={tight} />
-			</>
-			: null}
+	if (!playing && exchange.length > 1) {
+		return <View style={styles.scene} accessibilityLiveRegion="polite" testID="fight-scene" onLayout={measure}>
+			<ExchangeRecap entries={exchange} />
+			{opponentThinking ? <OpponentThinking /> : null}
+		</View>;
+	}
+	return <View style={styles.scene} accessibilityLiveRegion="polite" testID="fight-scene" onLayout={measure}>
+		<EarlierEvents entries={exchange.slice(0, -1)} room={earlierLineCount(height)} />
+		{latest
+			? <SceneEvent key={latest.sequence} record={latest} landed={landed} tight={tight} />
+			: <SceneOpening ownTurn={ownTurn} />}
 		{opponentThinking ? <OpponentThinking /> : null}
 	</View>;
 }
