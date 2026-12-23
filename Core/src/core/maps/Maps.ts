@@ -196,6 +196,14 @@ export class Maps {
 	}
 
 	/**
+	 * Check if the player is on the boat going back from the PVE island to the continent
+	 * @param player
+	 */
+	static isOnReturnBoat(player: Player): boolean {
+		return MapCache.boatExitMapLinks.includes(player.mapLinkId);
+	}
+
+	/**
 	 * Check if the player is on a haunted path
 	 * @param player
 	 */

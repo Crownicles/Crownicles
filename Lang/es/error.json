@@ -36,6 +36,7 @@
     "report": "informe",
     "reportCommand": "informe de pedido",
     "reportUseTokens": "confirmación del uso de las fichas",
+    "reportReinforceSail": "refuerzo de la vela",
     "reportBuyHeal": "confirmación de compra de care",
     "gardenCommand": "consulta de jardines",
     "selectQuantity": "seleccione una cantidad",

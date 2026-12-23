@@ -1690,6 +1690,29 @@
     "tokensNextStepSmallEvent": "{emote:messages.info} Un evento vi aspetta in viaggio. Utilizzate {command:report} per scoprirlo.",
     "tokensUsedRefusedTitle": "{{pseudo}}, annullamento",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} Hai deciso di conservare i tuoi gettoni.",
+    "reinforceSail": {
+      "button": "Rinforzare la vela",
+      "buttonMissingMaterials": "Stoffa o filo insufficienti (ne servono {{quantity}})",
+      "offerTitle": "{{pseudo}}, una vela logora",
+      "offerDescription": "{{damage}}\n\nDare qualcosa per rinforzarla e arrivare prima?\n{{materials}}",
+      "damages": {
+        "seam": "La vela maestra è issata solo a metà. Morgat ti mostra una cucitura che sta cedendo: con questo vento si strapperebbe tutta la tela.",
+        "tear": "Una raffica ha aperto la vela per un palmo. Morgat l'ha fatta ridurre prima che lo strappo si allargasse.",
+        "frayedEdge": "A forza di sbattere contro l'albero, il bordo della vela si è sfilacciato. Morgat non osa più tenderla, e la barca avanza a fatica.",
+        "oldPatch": "La vela ha più toppe che tela originale. Una di queste si sta staccando, e Morgat tiene la tela mezza arrotolata."
+      },
+      "acceptTitle": "{{pseudo}}, a vele spiegate",
+      "accept": {
+        "seam": "Un marinaio raddoppia la cucitura. Morgat la tira due volte, grugnisce e fa issare tutta la tela. La barca si inclina e corre verso la costa.",
+        "tear": "Un marinaio richiude lo strappo a grandi punti. È brutto, ma tiene. Morgat fa issare tutta la tela, e la barca corre verso la costa.",
+        "frayedEdge": "Un marinaio fa alla tela un orlo nuovo. Morgat la tende senza perderla d'occhio: non si muove nulla. La barca prende velocità, e presto la costa è in vista.",
+        "oldPatch": "Un marinaio ricuce la toppa, poi ne aggiunge un'altra sopra. Morgat ha smesso di contarle da tempo. Fa issare tutta la tela, e la barca corre verso la costa."
+      },
+      "refuseTitle": "{{pseudo}}, a passo lento",
+      "refuseDescription": "Tieni le tue cose. Morgat alza le spalle: la vela reggerà così fino alla costa.",
+      "unavailableTitle": "{{pseudo}}, troppo tardi",
+      "unavailableDescription": "Quando ti decidi, l'occasione è ormai passata. I tuoi materiali restano nella borsa."
+    },
     "tokenMerchant": {
       "title": "{{pseudo}}, un venditore di gettoni",
       "description": "{emote:unitValues.token} Mentre frugate nelle tasche alla ricerca di gettoni, un venditore ambulante spunta all’improvviso dietro l’angolo. Stende davanti a voi un sacchetto pieno di gettoni scintillanti, pronti per essere scambiati con qualche moneta d’oro.\n\n{emote:unitValues.money} **Il tuo oro**: {{playerMoney, number}}\n{emote:unitValues.token} **I tuoi gettoni**: {{playerTokens, number}}\n\nOgni gettone ti costerà **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} È possibile acquistarne fino a {{maxDaily, number}} al giorno e {{maxWeekly, number}} alla settimana.",

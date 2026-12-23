@@ -43,6 +43,7 @@ export abstract class BlockingConstants {
 		START_BOSS_FIGHT: "startBossFight",
 		REPORT_COMMAND: "reportCommand",
 		REPORT_USE_TOKENS: "reportUseTokens",
+		REPORT_REINFORCE_SAIL: "reportReinforceSail",
 		GARDEN_COMMAND: "gardenCommand",
 		CART_SMALL_EVENT: "cartSmallEvent",
 		GARDENER_SMALL_EVENT: "gardenerSmallEvent",

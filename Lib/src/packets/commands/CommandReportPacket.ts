@@ -1,3 +1,4 @@
+import { SailDamage } from "../../constants/SailConstants";
 import {
 	CrowniclesPacket, PacketDirection, sendablePacket
 } from "../CrowniclesPacket";
@@ -110,6 +111,11 @@ export class CommandReportTravelSummaryRes extends CrowniclesPacket {
 
 	// The player with sore feet can set off again now ({@link CommandReportSetOffPacketReq}), for this health
 	setOff?: SetOffCostData;
+
+	// The boat leaving the PVE island goes faster once its sail is reinforced ({@link CommandReportReinforceSailPacketReq})
+	sail?: {
+		canReinforce: boolean;
+	};
 
 	isInCity!: boolean;
 
@@ -380,6 +386,26 @@ export class CommandReportUseTokensAcceptPacketRes extends CrowniclesPacket {
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
 export class CommandReportUseTokensRefusePacketRes extends CrowniclesPacket {
+}
+
+@sendablePacket(PacketDirection.FRONT_TO_BACK)
+export class CommandReportReinforceSailPacketReq extends CrowniclesPacket {
+}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportReinforceSailAcceptPacketRes extends CrowniclesPacket {
+	damage!: SailDamage;
+}
+
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportReinforceSailRefusePacketRes extends CrowniclesPacket {
+}
+
+/**
+ * The boat arrived or the materials are gone since the offer: nothing is spent
+ */
+@sendablePacket(PacketDirection.BACK_TO_FRONT)
+export class CommandReportReinforceSailUnavailablePacketRes extends CrowniclesPacket {
 }
 
 @sendablePacket(PacketDirection.BACK_TO_FRONT)
