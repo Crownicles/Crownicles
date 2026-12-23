@@ -1652,7 +1652,24 @@
       "guildXp": "Expérience de guilde",
       "guildPoints": "Points de guilde"
     },
-    "opponentRecoil": "Dégâts subis par l'adversaire : {{amount, number}}"
+    "opponentRecoil": "Dégâts subis par l'adversaire : {{amount, number}}",
+    "recap": "Bilan du tour",
+    "acting": {
+      "selfAttacks": "Vous attaquez",
+      "opponentAttacks": "{{name}} attaque",
+      "selfActs": "Vous agissez",
+      "opponentActs": "{{name}} agit"
+    },
+    "target": {
+      "self": "sur vous",
+      "opponent": "sur {{name}}"
+    },
+    "losses": {
+      "self": "Vous perdez",
+      "opponent": "{{name}} perd"
+    },
+    "criticalHit": "Critique !",
+    "knockout": "K.O. !"
   },
   "arena": {
     "pages": {

@@ -3,7 +3,9 @@ import {
 } from "@testing-library/react-native";
 import { Animated } from "react-native";
 import { FightLogRecord } from "@/src/store/FightStore";
-import { useFightAnimation } from "@/src/store/useFightAnimation";
+import {
+	remainingMotion, useFightAnimation
+} from "@/src/store/useFightAnimation";
 import {
 	FIGHT_SPEEDS, FightSpeed
 } from "@/src/display/FightMotion";
@@ -76,6 +78,51 @@ describe("combat animation timing", () => {
 		expect(Animated.timing).toHaveBeenLastCalledWith(expect.any(Animated.Value), expect.objectContaining({ duration: 312 }));
 		await act(() => result.current.progress.setValue(0.9));
 		expect(callbacks.onImpact).toHaveBeenCalledTimes(1);
+	});
+	it("plays a critical in slow motion from its impact on, except when motion is reduced", async () => {
+		const callbacks = {
+			onImpact: jest.fn(), onComplete: jest.fn()
+		};
+		const critical = {
+			...RECORD,
+			entry: {
+				...RECORD.entry, status: "critical"
+			}
+		};
+		await renderHook(() => useFightAnimation(critical, callbacks, false));
+		const [, config] = jest.mocked(Animated.timing).mock.lastCall!;
+		expect((config as Animated.TimingAnimationConfig).duration).toBeGreaterThan(1560 * 1.5);
+		await renderHook(() => useFightAnimation(critical, callbacks, true));
+		expect(Animated.timing).toHaveBeenLastCalledWith(expect.any(Animated.Value), expect.objectContaining({ duration: 120 }));
+	});
+	it.each([
+		0,
+		0.5,
+		0.9
+	])("follows a slowed motion without a jump from %s to its end", from => {
+		const {
+			length, easing
+		} = remainingMotion(from, 4);
+		expect(easing(0)).toBeCloseTo(0);
+		expect(easing(1)).toBeCloseTo(1);
+		const steps = Array.from({ length: 50 }, (_, index) => easing((index + 1) / 50) - easing(index / 50));
+		expect(Math.min(...steps)).toBeGreaterThan(0);
+		expect(length).toBeGreaterThanOrEqual(1 - from - Number.EPSILON);
+	});
+	it("spends less time on a pet than on a move", async () => {
+		const record = {
+			...RECORD,
+			entry: {
+				...RECORD.entry,
+				pet: {
+					typeId: 1, nickname: "Milo", rarity: 1, sex: "m" as const, loveLevel: 5, force: 10, feedDelay: 0, iridescent: false
+				}
+			}
+		};
+		await renderHook(() => useFightAnimation(record, {
+			onImpact: jest.fn(), onComplete: jest.fn()
+		}, false));
+		expect(jest.mocked(Animated.timing).mock.lastCall![1].duration).toBeLessThan(1560);
 	});
 	it("keeps reduced motion short regardless of the speed setting", async () => {
 		await renderHook(() => useFightAnimation(RECORD, {

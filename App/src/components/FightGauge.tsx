@@ -6,7 +6,9 @@ import {
 } from "react-native";
 import { useMeasuredWidth } from "@/src/design/useMeasuredWidth";
 import { LucideIcon } from "@/src/design/FightIcons";
-import { Theme } from "@/src/design/Theme";
+import {
+	PaletteColor, Theme
+} from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
 	splitLeadingEmoji, TwemojiText
@@ -116,6 +118,19 @@ export function GaugeTrack({
 			}
 		]} />
 	</View>;
+}
+
+/** Under these shares of its maximum, what is left is a worry, then a danger. */
+const GAUGE_ALERTS = {
+	low: 1 / 2, critical: 1 / 3
+} as const;
+
+/** How well a fighter still stands, in a colour: the same scale on both sides. */
+export function energyColor(ratio: number): PaletteColor {
+	if (ratio <= GAUGE_ALERTS.critical) {
+		return "red";
+	}
+	return ratio <= GAUGE_ALERTS.low ? "gold" : "green";
 }
 
 export function gaugeRatio(value: number, max: number | undefined): number {

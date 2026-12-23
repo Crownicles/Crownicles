@@ -65,7 +65,16 @@ const READABLE = 4.5;
 
 describe.each(Object.entries(PALETTES))("the %s palette", (_scheme, palette) => {
 	it.each([
-		["muted", ["paper", "wash"]],
+		[
+			"muted", [
+				"paper",
+				"wash",
+				"blueWash",
+				"redWash"
+			]
+		],
+		["blueInk", ["paper", "blueWash"]],
+		["paper", ["blueInk", "redInk"]],
 		[
 			"goldInk", [
 				"paper",

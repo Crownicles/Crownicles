@@ -2,9 +2,7 @@ import {
 	FightParticipant, FightLogEntry, FightEffect
 } from "ws-packets/src/objects/Fight";
 import { i18n } from "@/src/translations/i18n";
-import {
-	FIGHT_IMPACT_SOURCES, FightImpact, fightCue
-} from "@/src/display/FightMotion";
+import { FightImpact } from "@/src/display/FightMotion";
 import type { FightEffectTone } from "@/src/components/FightNarrative";
 import { formatNumber } from "@/src/display/Amounts";
 import {
@@ -12,7 +10,6 @@ import {
 } from "@/src/display/Affections";
 import { fightAffectionShare } from "@/src/display/FightAffections";
 import { petName } from "@/src/display/PetDisplay";
-import { storySpans } from "@/src/display/Markdown";
 
 const DESCRIPTIVE_STATUSES = new Set([
 	"new",
@@ -186,70 +183,6 @@ export function fightConsequences(entry: FightLogEntry): FightConsequence[] {
 	const ownAction = entry.fighter.isSelf;
 	return [...effectLines(entry.fightActionEffectReceived, "self", ownAction), ...effectLines(entry.fightActionEffectDealt, "opponent", ownAction)]
 		.map(consequence => withAffectionShare(consequence, entry.affectionShares));
-}
-
-/** The number an action is remembered by, and whether the player pays for it, gains by it, or deals it. */
-export type FightHeadline = {
-	impact: FightImpact; tone: "loss" | "gain" | "dealt";
-};
-
-function impactTone(impact: FightImpact): FightHeadline["tone"] {
-	const hurts = impact.kind === "damage" ? impact.amount > 0 : impact.amount < 0;
-	if (hurts) {
-		return impact.side === "self" ? "loss" : "dealt";
-	}
-	return impact.side === "self" ? "gain" : "loss";
-}
-
-/** The damage dealt is told as the number of the action; everything else it did stays a chip. */
-export function fightHeadline(entry: FightLogEntry): {
-	headline: FightHeadline | null; others: FightConsequence[];
-} {
-	const consequences = fightConsequences(entry);
-	const impact = fightCue(entry).impacts.find(({
-		kind, source
-	}) => kind === "damage" && source === FIGHT_IMPACT_SOURCES.DEALT);
-	if (!impact) {
-		return {
-			headline: null, others: consequences
-		};
-	}
-	return {
-		headline: {
-			impact, tone: impactTone(impact)
-		},
-
-		// An affection's part in the damage is written on the chip: it stays when there is one to tell.
-		others: entry.affectionShares?.damages ? consequences : consequences.filter(({ id }) => id !== "opponent-damages")
-	};
-}
-
-/** What an action did, short enough for one line: its numbers, or else its first effect in words. */
-export function fightLineOutcome(entry: FightLogEntry): {
-	numbers: FightHeadline[]; words: string | null;
-} {
-	const numbers = fightCue(entry).impacts.filter(({ kind }) => kind !== "breath").map(impact => ({
-		impact, tone: impactTone(impact)
-	}));
-	const [first] = numbers.length > 0 ? [] : fightConsequences(entry);
-	return {
-		numbers,
-		words: first
-			? storySpans(first.text).map(({ text }) => text)
-				.join("")
-			: null
-	};
-}
-
-/** The player's own move, as opposed to what their pet or a state does on their side. */
-function isPlayerMove(entry: FightLogEntry): boolean {
-	return entry.fighter.isSelf && !entry.pet && !fightCue(entry).periodic;
-}
-
-/** Everything since the player last chose an action, that action included: what they have to know before the next one. */
-export function currentExchange<Entry extends { entry: FightLogEntry }>(entries: readonly Entry[]): Entry[] {
-	const start = entries.findLastIndex(({ entry }) => isPlayerMove(entry));
-	return entries.slice(Math.max(start, 0));
 }
 
 function narrativeActor(entry: FightLogEntry): string {

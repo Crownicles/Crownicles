@@ -2,7 +2,7 @@ import {
 	ReactNode, useState
 } from "react";
 import {
-	StyleSheet, View
+	Animated, StyleSheet
 } from "react-native";
 import {
 	FightFighter, FightIntroduction, FightStatus
@@ -16,6 +16,9 @@ import { useFightAnimation } from "@/src/store/useFightAnimation";
 import {
 	FightSide, FightSpeed
 } from "@/src/display/FightMotion";
+import {
+	SHAKE_LIFT, useStageShake
+} from "@/src/store/useStageShake";
 import { fightStageLayout } from "@/src/display/FightStageLayout";
 
 const styles = StyleSheet.create({
@@ -53,17 +56,30 @@ export function FightStage({
 	const measureCard = (side: FightSide) => (height: number): void => setCardHeights(heights => ({
 		...heights, [side]: height
 	}));
+	const {
+		offset, shake
+	} = useStageShake();
+	const hit = (): void => {
+		onImpact();
+		if (record && !reducedMotion) {
+			shake(record);
+		}
+	};
 	const animation = useFightAnimation(record, {
-		onImpact, onComplete
+		onImpact: hit, onComplete
 	}, reducedMotion, speed);
 	const self = status.activeFighter.isSelf ? status.activeFighter : status.defendingFighter;
 	const opponent = status.activeFighter.isSelf ? status.defendingFighter : status.activeFighter;
-	return <View style={styles.stage} testID="fight-stage" onLayout={({ nativeEvent: { layout } }): void => setSize({
+	return <Animated.View style={[
+		styles.stage, {
+			transform: [{ translateX: offset }, { translateY: Animated.multiply(offset, SHAKE_LIFT) }]
+		}
+	]} testID="fight-stage" onLayout={({ nativeEvent: { layout } }): void => setSize({
 		width: layout.width, height: layout.height
 	})}>
 		<FightFighterCard fighter={opponent} {...fighterCompany(introduction, opponent)} animation={animation} onHeight={measureCard("opponent")} />
 		{children}
 		<FightFighterCard fighter={self} {...fighterCompany(introduction, self)} animation={animation} onHeight={measureCard("self")} />
 		{animation.cue && !reducedMotion ? <FightEffects cue={animation.cue} progress={animation.progress} layout={fightStageLayout(size, cardHeights)} width={size.width} /> : null}
-	</View>;
+	</Animated.View>;
 }

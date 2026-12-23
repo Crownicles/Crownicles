@@ -21,6 +21,7 @@ const LIGHT_COLORS = {
 	goldInk: "#8A6117",
 	redInk: "#BE3E39",
 	greenInk: "#2F7D49",
+	blueInk: "#285FB5",
 
 	/** A second line written on ink, as in the dark banners and toasts. */
 	mutedOnInk: "#A1A1A8",
@@ -29,10 +30,11 @@ const LIGHT_COLORS = {
 	selection: "#0B0B0C",
 	selectionInk: "#FFFFFF",
 
-	/** Tints behind a gain or a loss, light enough for the green or red text they carry. */
+	/** Tints behind a gain, a loss or the player's own doing, light enough for the text they carry. */
 	greenWash: "#EAF5EE",
-	redWash: "#FBEDEC",
-	goldWash: "#F8EFDD"
+	redWash: "#FCF1F0",
+	goldWash: "#F8EFDD",
+	blueWash: "#ECF2FC"
 };
 
 export type Palette = typeof LIGHT_COLORS;
@@ -64,12 +66,14 @@ const DARK_COLORS: Palette = {
 	goldInk: "#DDAE55",
 	redInk: "#E8716C",
 	greenInk: "#5DBE7B",
+	blueInk: "#6A9BEA",
 	mutedOnInk: "#6E6E73",
 	selection: "#000000",
 	selectionInk: "#FFFFFF",
 	greenWash: "#17291E",
 	redWash: "#321B1A",
-	goldWash: "#2D2414"
+	goldWash: "#2D2414",
+	blueWash: "#18253A"
 };
 
 export const PALETTES: Record<ColorScheme, Palette> = {

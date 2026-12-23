@@ -23,6 +23,7 @@ import {
 import {
 	fighterDisplayName, fighterSubtitle, fightActionName
 } from "@/src/display/Fight";
+import { fightVictim } from "@/src/display/FightExchange";
 import { petShortField } from "@/src/display/PetDisplay";
 import { formatNumber } from "@/src/display/Amounts";
 import {
@@ -35,7 +36,7 @@ import {
 import { i18n } from "@/src/translations/i18n";
 import { useCompactFight } from "@/src/components/FightControls";
 import {
-	GaugeTrack, gaugeRatio
+	energyColor, GaugeTrack, gaugeRatio
 } from "@/src/components/FightGauge";
 import { FightAnimation } from "@/src/store/useFightAnimation";
 import { FightPortrait } from "@/src/components/FightPortrait";
@@ -56,10 +57,14 @@ export type FighterActions = [string, number][];
 
 /** Breath is spent a notch at a time, so it is drawn as notches: the player sees at once what they can afford. */
 const BREATH_NOTCH_GAP = 2;
+const TARGET_RING_WIDTH = 2;
 const useStyles = createStyles(colors => ({
 	card: {
-		borderRadius: Theme.radius, backgroundColor: colors.wash, padding: FIGHTER_CARD_PADDING, gap: Theme.spacing.sm
+		borderRadius: Theme.radius, backgroundColor: colors.wash, padding: FIGHTER_CARD_PADDING - TARGET_RING_WIDTH, borderWidth: TARGET_RING_WIDTH, borderColor: "transparent", gap: Theme.spacing.sm
 	},
+
+	/** The one being hit. */
+	target: { borderColor: colors.red },
 	head: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
 	},
@@ -194,13 +199,14 @@ function EnergyMeter({
 	const {
 		power, maxEnergy
 	} = fighter.stats;
+	const ratio = gaugeRatio(power, maxEnergy);
 	return <View style={styles.meter} accessibilityRole="progressbar" accessibilityLabel={i18n.t("app:arena.energy")} accessibilityValue={{
 		now: power, ...maxEnergy === undefined ? {} : { max: maxEnergy }
 	}} testID={`fight-stat-energy-${fighter.isSelf ? "self" : "opponent"}`}>
 		<View style={styles.track}>
 			<GaugeTrack
-				ratio={gaugeRatio(power, maxEnergy)}
-				color={fighter.isSelf ? colors.green : colors.red}
+				ratio={ratio}
+				color={colors[energyColor(ratio)]}
 				reducedMotion={reducedMotion}
 				height={ENERGY_TRACK_HEIGHT}
 				loss={{
@@ -289,10 +295,13 @@ export function FightFighterCard({
 	const styles = useStyles();
 	const [expanded, setExpanded] = useState(false);
 	const compact = useCompactFight();
-	return <View testID={`fight-fighter-${fighter.isSelf ? "self" : "opponent"}`} onLayout={(event): void => onHeight(event.nativeEvent.layout.height)}>
+	const side = fighter.isSelf ? "self" : "opponent";
+	const targeted = animation.cue !== undefined && fightVictim(animation.cue) === side;
+	return <View testID={`fight-fighter-${side}`} onLayout={(event): void => onHeight(event.nativeEvent.layout.height)}>
 		<Pressable accessibilityRole="button" accessibilityLabel={`${i18n.t("app:arena.details")} : ${fighterDisplayName(fighter)}`} onPress={(): void => setExpanded(true)} style={({ pressed }) => [
 			styles.card,
 			compact && styles.compactCard,
+			targeted && styles.target,
 			pressed && styles.pressed
 		]}>
 			<View style={[styles.head, !fighter.isSelf && styles.headMirrored]}>

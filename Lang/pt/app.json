@@ -1652,7 +1652,24 @@
       "guildXp": "Experiência de guilda",
       "guildPoints": "Pontos de guilda"
     },
-    "opponentRecoil": "Dano sofrido pelo adversário: {{amount, number}}"
+    "opponentRecoil": "Dano sofrido pelo adversário: {{amount, number}}",
+    "recap": "Balanço do turno",
+    "acting": {
+      "selfAttacks": "O seu ataque",
+      "opponentAttacks": "Ataque de {{name}}",
+      "selfActs": "A sua ação",
+      "opponentActs": "Ação de {{name}}"
+    },
+    "target": {
+      "self": "contra si",
+      "opponent": "contra {{name}}"
+    },
+    "losses": {
+      "self": "As suas perdas",
+      "opponent": "Perdas de {{name}}"
+    },
+    "criticalHit": "Crítico!",
+    "knockout": "K.O.!"
   },
   "arena": {
     "pages": {

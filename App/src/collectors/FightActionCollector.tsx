@@ -47,13 +47,15 @@ const useStyles = createStyles(colors => ({
 		flexBasis: "100%", backgroundColor: colors.wash
 	},
 	button: {
-		minHeight: 62, flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: Theme.spacing.sm, paddingHorizontal: Theme.spacing.md, borderRadius: Theme.radius
+		minHeight: 68, flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: Theme.spacing.sm, paddingHorizontal: Theme.spacing.md, borderRadius: Theme.radius
 	},
 
 	/** The attack can be tried, but the breath it lacks makes it likely to fail. */
 	risky: {
-		borderColor: "transparent", backgroundColor: colors.goldWash
+		borderColor: "transparent", backgroundColor: colors.wash
 	},
+	riskyIcon: { opacity: 0.45 },
+	riskyLabel: { color: colors.muted },
 	pressed: {
 		backgroundColor: colors.wash, transform: [{ scale: 0.98 }]
 	},
@@ -65,7 +67,7 @@ const useStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: 17, color: colors.ink
 	},
 	foot: {
-		flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: Theme.spacing.sm
+		flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 6
 	},
 	figure: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs
@@ -73,7 +75,7 @@ const useStyles = createStyles(colors => ({
 	cost: {
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, lineHeight: 16, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
-	riskText: { color: colors.goldInk },
+	riskText: { color: colors.redInk },
 	compactButton: {
 		minHeight: 48, paddingVertical: 5, paddingHorizontal: 10, gap: Theme.spacing.sm
 	},
@@ -95,17 +97,20 @@ type ActionOption = {
 
 	/** Costs more breath than the player has left. */
 	breathless?: boolean;
+
+	/** The breath the player has left. */
+	breath?: number;
 };
 
 /** What an action costs, the risk of playing it short of breath and, when its damage changes during the fight, how hard it strikes now. */
-type ActionFigureValues = Pick<ActionOption, "cost" | "powerMultiplier" | "breathless">;
+type ActionFigureValues = Pick<ActionOption, "cost" | "breath" | "powerMultiplier" | "breathless">;
 
 function failureRisk(): string {
 	return i18n.t("app:battle.failureRisk", { percent: gameRules().breathlessAttack.failurePercent });
 }
 
 function ActionFigures({
-	cost, powerMultiplier, breathless = false
+	cost, breath, powerMultiplier, breathless = false
 }: ActionFigureValues): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
@@ -113,8 +118,12 @@ function ActionFigures({
 		{cost === undefined
 			? null
 			: <View style={styles.figure}>
-				<Wind size={13} color={breathless ? colors.goldInk : colors.blue} />
-				<Text style={[styles.cost, breathless && styles.riskText]}>{formatNumber(cost)}</Text>
+				<Wind size={13} color={breathless ? colors.redInk : colors.blue} />
+				<Text style={[styles.cost, breathless && styles.riskText]}>{breathless
+					? i18n.t("app:profile.formats.progress", {
+						value: breath, max: cost
+					})
+					: formatNumber(cost)}</Text>
 			</View>}
 		{breathless ? <Text style={[styles.cost, styles.riskText]}>{failureRisk()}</Text> : null}
 		{powerMultiplier === undefined ? null : <View style={styles.figure}><Swords size={12} color={colors.muted} /><Text style={styles.cost}>{i18n.t("app:battle.powerMultiplier", { multiplier: powerMultiplier })}</Text></View>}
@@ -150,9 +159,13 @@ function ActionBody({
 	const compact = useCompactFight();
 	const icon = AppIcons.getIconOrNull(`fightActions.${actionId}`);
 	return <>
-		{icon ? <TwemojiIcon emoji={icon} size={compact ? ACTION_EMOJI.compact : ACTION_EMOJI.roomy} /> : null}
+		{icon ? <View style={figures.breathless && styles.riskyIcon}><TwemojiIcon emoji={icon} size={compact ? ACTION_EMOJI.compact : ACTION_EMOJI.roomy} /></View> : null}
 		<View style={styles.body}>
-			<Text style={[styles.label, compact && styles.compactLabel]} numberOfLines={2}>{fightActionName(actionId)}</Text>
+			<Text style={[
+				styles.label,
+				compact && styles.compactLabel,
+				figures.breathless && styles.riskyLabel
+			]} numberOfLines={2}>{fightActionName(actionId)}</Text>
 			<ActionFigures {...figures} />
 		</View>
 	</>;
@@ -270,7 +283,7 @@ export function FightActions({
 	} = useCollectorAnswer(collector, onChoose, submitting);
 	const { introduction } = useFight();
 	const options = actionOptions(collector, introduction?.initiatorActions ?? []).map(option => ({
-		...option, breathless: breath !== undefined && option.cost !== undefined && option.cost > breath
+		...option, ...breath === undefined ? {} : { breath }, breathless: !submitting && breath !== undefined && option.cost !== undefined && option.cost > breath
 	}));
 	return <ActionGrid options={options} locked={locked} onChoose={answer} />;
 }

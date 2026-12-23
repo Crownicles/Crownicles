@@ -1652,7 +1652,24 @@
       "guildXp": "Experiencia de gremio",
       "guildPoints": "Puntos de gremio"
     },
-    "opponentRecoil": "Daño sufrido por el oponente: {{amount, number}}"
+    "opponentRecoil": "Daño sufrido por el oponente: {{amount, number}}",
+    "recap": "Balance del turno",
+    "acting": {
+      "selfAttacks": "Atacas",
+      "opponentAttacks": "{{name}} ataca",
+      "selfActs": "Actúas",
+      "opponentActs": "{{name}} actúa"
+    },
+    "target": {
+      "self": "contra ti",
+      "opponent": "contra {{name}}"
+    },
+    "losses": {
+      "self": "Pierdes",
+      "opponent": "{{name}} pierde"
+    },
+    "criticalHit": "¡Crítico!",
+    "knockout": "¡K.O.!"
   },
   "arena": {
     "pages": {

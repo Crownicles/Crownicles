@@ -306,11 +306,13 @@ describe("live battle presentation", () => {
 		expect(screen.queryByRole("button", { name: "app:arena.log" })).toBeNull();
 		expect(screen.getByLabelText("app:arena.waiting")).toBeTruthy();
 	});
-	it("recaps everything since the player's last move before they act, and keeps the whole fight in the journal", async () => {
-		const initial = battle();
+	describe("the exchange told between the fighters", () => {
+		const pet = {
+			typeId: 1, nickname: "Milo", rarity: 1, sex: "m" as const, loveLevel: 5, force: 10, feedDelay: 0, iridescent: false
+		};
 		const event = (sequence: number, isSelf: boolean, fightActionId: string, more: object = {}): FightLogRecord => ({
 			sequence,
-			before: initial.status!,
+			before: battle().status!,
 			entry: {
 				fightId: "screen", fighter: { isSelf }, fightActionId, status: "normal", ...more
 			}
@@ -319,9 +321,7 @@ describe("live battle presentation", () => {
 			event(1, true, "simpleAttack"),
 			event(2, true, "fireAttack", { fightActionEffectDealt: { damages: 40 } }),
 			event(3, true, "bite", {
-				pet: {
-					typeId: 1, nickname: "Milo", rarity: 1, sex: "m", loveLevel: 5, force: 10, feedDelay: 0, iridescent: false
-				}
+				pet, fightActionEffectDealt: { damages: 8 }
 			}),
 			event(4, false, "heavyAttack", {
 				status: "critical", fightActionEffectDealt: { damages: 60 }, fightActionEffectReceived: { damages: 5 }
@@ -330,42 +330,125 @@ describe("live battle presentation", () => {
 				status: "active", fightActionEffectDealt: { damages: 17 }
 			})
 		];
-		await render(<FightLiveView fight={{
-			...initial, logs, playedSequence: 5
-		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
+		const turn = Object.assign(new ReactionCollectorCreation(), {
+			id: "own-turn",
+			endTime: Date.now() + 60_000,
+			data: {
+				type: "fightAction", data: { fightId: "screen" }
+			},
+			reactions: [
+				{
+					type: "fightAction", data: { id: "simpleAttack" }
+				}
+			]
+		});
+		beforeEach(() => jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(true));
 
-		// The pet and the poison act on the player's side, but only the player's own move opens a new exchange.
-		const recap = within(screen.getByTestId("fight-scene-recap"));
-		expect(recap.getAllByTestId("fight-scene-line")).toHaveLength(4);
-		expect(recap.queryByText("Models:fight_actions.simpleAttack.name")).toBeNull();
-		for (const number of [
-			"-40",
-			"-60",
-			"-5",
-			"-17"
-		]) {
-			expect(recap.getByText(number)).toBeTruthy();
-		}
-		expect(recap.getByText("app:battle.critical")).toBeTruthy();
-		expect(screen.queryByText(/app:battle\.story\.sentence/)).toBeNull();
-		await fireEvent.press(screen.getByRole("button", { name: "app:arena.log" }));
-		expect(within(screen.getByTestId("fight-journal-scroll")).getByText("Models:fight_actions.simpleAttack.name")).toBeTruthy();
-	});
-	it("plays the events of a turn one at a time, in large", async () => {
-		const initial = battle();
-		const logs = ["heavyAttack", "simpleAttack"].map((fightActionId, index) => ({
-			sequence: index + 1,
-			before: initial.status!,
-			entry: {
-				fightId: "screen", fighter: { isSelf: false }, fightActionId, status: "normal"
+		/** Every motion ends as soon as it starts: only the reading time is left to wait for. */
+		const skipMotion = (): void => {
+			jest.useFakeTimers();
+			jest.spyOn(Animated, "timing").mockReturnValue({
+				start: callback => callback?.({ finished: true }), stop: jest.fn(), reset: jest.fn()
+			});
+		};
+
+		it("adds a bubble per event on the side of whoever caused it, from the player's last move on", async () => {
+			await render(<FightLiveView fight={{
+				...battle(), logs, playedSequence: 4
+			}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
+
+			// The poison bites the player: it is the opponent's doing.
+			const [
+				attack,
+				bite,
+				...othersMine
+			] = screen.getAllByTestId("fight-bubble-self");
+			const [
+				critical,
+				poison,
+				...othersTheirs
+			] = screen.getAllByTestId("fight-bubble-opponent");
+			expect([...othersMine, ...othersTheirs]).toHaveLength(0);
+			expect(within(poison).getByText("Models:fight_actions.poisoned.name")).toBeTruthy();
+			expect(within(attack).getByText("40")).toBeTruthy();
+			expect(within(bite).getByText("Milo")).toBeTruthy();
+			expect(within(critical).getByText("60")).toBeTruthy();
+			expect(within(critical).getByText("app:battle.criticalHit")).toBeTruthy();
+			expect(within(critical).getByText("app:battle.opponentRecoil")).toBeTruthy();
+			expect(screen.queryByText("Models:fight_actions.simpleAttack.name")).toBeNull();
+			expect(screen.getByText("app:battle.acting.opponentAttacks")).toBeTruthy();
+		});
+		it("sums the exchange up before the player may act, then leaves them the choice", async () => {
+			skipMotion();
+			const initial = battle();
+			const choose = jest.fn();
+			const view = await render(<FightLiveView fight={initial} onChoose={choose} submitting={false} onClose={jest.fn()} />);
+			await view.rerender(<FightLiveView fight={{
+				...initial, logs
+			}} collector={turn} onChoose={choose} submitting={false} onClose={jest.fn()} />);
+			for (let played = 0; played < logs.length; played++) {
+				expect(screen.queryByTestId("fight-tally")).toBeNull();
+				await act(() => jest.advanceTimersByTime(6500));
 			}
-		}));
-		await render(<FightLiveView fight={{
-			...initial, logs
-		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-		expect(within(screen.getByTestId("fight-scene-event")).getByText("Models:fight_actions.heavyAttack.name")).toBeTruthy();
-		expect(within(screen.getByTestId("fight-scene")).queryByText("Models:fight_actions.simpleAttack.name")).toBeNull();
-		expect(screen.queryByTestId("fight-scene-recap")).toBeNull();
+			await act(() => jest.advanceTimersByTime(600));
+
+			// The last event is over, and the recap has had its time by now or is having it.
+			expect(screen.getByLabelText("app:battle.losses.opponent 53")).toBeTruthy();
+			expect(screen.getByLabelText("app:battle.losses.self 77")).toBeTruthy();
+			await act(() => jest.advanceTimersByTime(2000));
+			expect(screen.getByText("app:battle.yourTurn")).toBeTruthy();
+
+			// What happened comes back, to be read while choosing.
+			expect(screen.queryByTestId("fight-tally")).toBeNull();
+			expect(screen.getAllByTestId(/^fight-bubble-(self|opponent)$/)).toHaveLength(4);
+			await fireEvent.press(screen.getByRole("button", { name: "models:fight_actions.simpleAttack.name" }));
+			expect(choose).toHaveBeenCalledWith(0);
+		});
+		it("holds the attacks while the recap is read", async () => {
+			skipMotion();
+			const initial = battle();
+			const choose = jest.fn();
+			const played = {
+				...initial, logs, playedSequence: 5
+			};
+			const view = await render(<FightLiveView fight={{
+				...played, logs: logs.slice(0, 4), playedSequence: 4
+			}} onChoose={choose} submitting={false} onClose={jest.fn()} />);
+			await view.rerender(<FightLiveView fight={{
+				...played, playedSequence: 4
+			}} collector={turn} onChoose={choose} submitting={false} onClose={jest.fn()} />);
+			await act(() => jest.advanceTimersByTime(1400));
+			expect(screen.getByText("app:battle.recap")).toBeTruthy();
+			await fireEvent.press(screen.getByRole("button", { name: "models:fight_actions.simpleAttack.name" }));
+			expect(choose).not.toHaveBeenCalled();
+			await act(() => jest.advanceTimersByTime(2000));
+			await fireEvent.press(screen.getByRole("button", { name: "models:fight_actions.simpleAttack.name" }));
+			expect(choose).toHaveBeenCalledWith(0);
+		});
+		it("does not sum up again a turn already read, and keeps the whole fight in the journal", async () => {
+			await render(<FightLiveView fight={{
+				...battle(), logs, playedSequence: 5
+			}} collector={turn} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
+			expect(screen.getByText("app:battle.yourTurn")).toBeTruthy();
+			expect(screen.queryByTestId("fight-tally")).toBeNull();
+			await fireEvent.press(screen.getByRole("button", { name: "app:arena.log" }));
+			expect(within(screen.getByTestId("fight-journal-scroll")).getByText("Models:fight_actions.simpleAttack.name")).toBeTruthy();
+		});
+		it("leaves the bubbles in place of a recap that would count nothing", async () => {
+			await render(<FightLiveView fight={{
+				...battle(), logs: [event(1, true, "fireAttack", { status: "missed" })], playedSequence: 1
+			}} collector={turn} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
+			expect(screen.queryByTestId("fight-tally")).toBeNull();
+			expect(screen.getByText("app:battle.missed")).toBeTruthy();
+			expect(screen.getByText("app:battle.yourTurn")).toBeTruthy();
+		});
+		it("plays the events of a turn one at a time", async () => {
+			await render(<FightLiveView fight={{
+				...battle(), logs
+			}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
+			expect(screen.getByText("Models:fight_actions.simpleAttack.name")).toBeTruthy();
+			expect(screen.queryByText("Models:fight_actions.fireAttack.name")).toBeNull();
+		});
 	});
 	it("holds the number of a blow back until it lands", async () => {
 		jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(false);
@@ -385,14 +468,14 @@ describe("live battle presentation", () => {
 				}
 			]
 		};
-		const opacity = (): unknown => StyleSheet.flatten(screen.getByTestId("fight-scene-hit", { includeHiddenElements: true }).props.style).opacity;
 		const view = await render(<FightLiveView fight={fight} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-		expect(opacity()).toBe(0);
+		expect(screen.getByTestId("fight-bubble-opponent")).toBeTruthy();
+		expect(screen.queryByTestId("fight-bubble-number")).toBeNull();
 		await view.unmount();
 		await render(<FightLiveView fight={{
 			...fight, playedSequence: 1
 		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-		expect(opacity()).toBe(1);
+		expect(screen.getByText("40")).toBeTruthy();
 	});
 	it("warns of an attack played short of breath, which can still be chosen", async () => {
 		const collector = Object.assign(new ReactionCollectorCreation(), {
@@ -421,6 +504,7 @@ describe("live battle presentation", () => {
 		const heavy = screen.getByRole("button", { name: "models:fight_actions.heavyAttack.name" });
 		expect(screen.getAllByText("app:battle.failureRisk")).toHaveLength(1);
 		expect(within(heavy).getByText("app:battle.failureRisk")).toBeTruthy();
+		expect(within(heavy).getByText("app:profile.formats.progress")).toBeTruthy();
 		await fireEvent.press(heavy);
 		expect(choose).toHaveBeenCalledWith(0);
 	});
@@ -735,9 +819,6 @@ describe("rendered attack trajectories", () => {
 		expect(Boolean(find("cannon-impact-ring"))).toBe(damages > 0);
 		expect(Boolean(find("cannon-critical-pressure"))).toBe(status === "critical");
 		expect(Boolean(find("failed-preparation"))).toBe(status === "maxUses");
-		if (damages) {
-			expect(screen.getAllByText("-27", { includeHiddenElements: true })).toHaveLength(1);
-		}
 	});
 	it("winds up a heavy weapon at its owner before striking with a short impact", async () => {
 		const progress = new Animated.Value(0.2);
@@ -804,7 +885,6 @@ describe("rendered attack trajectories", () => {
 		const style = StyleSheet.flatten(screen.getByTestId("fight-particle-venom-pool", { includeHiddenElements: true }).props.style);
 		expect(style.transform).toEqual(expect.arrayContaining([{ translateX: 38 }]));
 		expect(style.opacity).toBeGreaterThan(0);
-		expect(screen.getByText("-17", { includeHiddenElements: true })).toBeTruthy();
 		expect(screen.queryByTestId("fight-particle-venom-drop", { includeHiddenElements: true })).toBeNull();
 	});
 });

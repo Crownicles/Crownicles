@@ -1652,7 +1652,24 @@
       "guildXp": "Guild experience",
       "guildPoints": "Guild points"
     },
-    "opponentRecoil": "Damage taken by the opponent: {{amount, number}}"
+    "opponentRecoil": "Damage taken by the opponent: {{amount, number}}",
+    "recap": "Turn summary",
+    "acting": {
+      "selfAttacks": "You attack",
+      "opponentAttacks": "{{name}} attacks",
+      "selfActs": "You act",
+      "opponentActs": "{{name}} acts"
+    },
+    "target": {
+      "self": "on you",
+      "opponent": "on {{name}}"
+    },
+    "losses": {
+      "self": "You lose",
+      "opponent": "{{name}} loses"
+    },
+    "criticalHit": "Critical!",
+    "knockout": "K.O.!"
   },
   "arena": {
     "pages": {

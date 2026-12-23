@@ -24,6 +24,9 @@ const useStyles = createStyles(colors => ({
 	portrait: {
 		width: PORTRAIT_SIZE, height: PORTRAIT_SIZE, alignItems: "center", justifyContent: "center", borderRadius: Theme.radius, backgroundColor: colors.paper
 	},
+	fallen: {
+		opacity: 0.45, transform: [{ rotate: "80deg" }]
+	},
 	pet: {
 		position: "absolute", right: -7, bottom: -5, borderRadius: 12, backgroundColor: colors.paper, padding: 3, borderWidth: 1, borderColor: colors.line
 	}
@@ -48,7 +51,7 @@ function PortraitImage({
 	const colors = useColors();
 	const icon = assistance ? petIcon(assistance) : fighterIcon(fighter);
 	const companion = assistance ? fighterIcon(fighter) : pet ? petIcon(pet) : null;
-	return <View style={styles.portrait} {...assistance
+	return <View style={[styles.portrait, fighter.stats.power <= 0 && styles.fallen]} {...assistance
 		? {
 			testID: "fight-active-pet", accessibilityLabel: petName(assistance)
 		}

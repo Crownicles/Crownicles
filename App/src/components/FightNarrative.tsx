@@ -23,9 +23,6 @@ const useStyles = createStyles(colors => ({
 	chips: {
 		flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 8
 	},
-	centered: {
-		justifyContent: "center", marginTop: Theme.spacing.xs
-	},
 	chip: {
 		flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, backgroundColor: colors.wash
 	},
@@ -61,19 +58,18 @@ export type FightEffectTone = keyof typeof CHIP_TONES;
  * in React Native, so the markdown rendering is unpacked into a real container here.
  */
 export function FightEffectChips({
-	effects, centered = false
+	effects
 }: {
 	effects: {
 		id: string; tone: FightEffectTone; text: string; iconPath?: string;
 	}[];
-	centered?: boolean;
 }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	if (!effects.length) {
 		return null;
 	}
-	return <View style={[styles.chips, centered && styles.centered]}>
+	return <View style={styles.chips}>
 		{effects.map(effect => {
 			const icon = effect.iconPath ? AppIcons.getIconOrNull(effect.iconPath) : null;
 			return <View key={effect.id} style={styles.chip}>

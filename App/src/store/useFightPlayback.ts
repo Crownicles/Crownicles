@@ -10,8 +10,8 @@ import {
 	FIGHT_SPEEDS, FightSpeed
 } from "@/src/display/FightMotion";
 import {
-	fightNarrative, fightConsequences
-} from "@/src/display/Fight";
+	fightBlow, fightEmphasis, isMinorEvent
+} from "@/src/display/FightExchange";
 
 type PlaybackCursor = {
 	fightId: string | undefined; sequence: number; impactSequence?: number; finishedSequence?: number; readSequence?: number;
@@ -24,8 +24,21 @@ export type FightPlayback = {
 };
 type CursorState = [PlaybackCursor, Dispatch<SetStateAction<PlaybackCursor>>];
 const READING_TIME = {
-	MINIMUM_MS: 2200, MAXIMUM_MS: 6500, MS_PER_CHARACTER: 26, FAST_DIVISOR: 2
+	MAXIMUM_MS: 6500, MS_PER_CHARACTER: 26, FAST_DIVISOR: 2
 };
+
+/** How long an event stays at least: a pet or a state passes quickly, a memorable blow is given time to sink in. */
+const MINIMUM_READING_MS = {
+	minor: 1300, major: 2500, critical: 3500, knockout: 4300
+} as const;
+
+function minimumReading(record: FightLogRecord): number {
+	const emphasis = fightEmphasis(record);
+	if (emphasis) {
+		return MINIMUM_READING_MS[emphasis];
+	}
+	return isMinorEvent(record) ? MINIMUM_READING_MS.minor : MINIMUM_READING_MS.major;
+}
 
 function usePlaybackCursor(fight: FightSnapshot): CursorState {
 	const fightId = fight.introduction?.fightId;
@@ -65,9 +78,8 @@ function readingDuration(record: FightLogRecord | undefined, speed: FightSpeed):
 	if (!record) {
 		return 0;
 	}
-	const length = fightNarrative(record.entry).length + fightConsequences(record.entry).map(effect => effect.text)
-		.join("").length;
-	const duration = Math.max(READING_TIME.MINIMUM_MS, Math.min(READING_TIME.MAXIMUM_MS, length * READING_TIME.MS_PER_CHARACTER));
+	const length = fightBlow(record).outcome?.length ?? 0;
+	const duration = Math.max(minimumReading(record), Math.min(READING_TIME.MAXIMUM_MS, length * READING_TIME.MS_PER_CHARACTER));
 	return speed === FIGHT_SPEEDS.FAST ? duration / READING_TIME.FAST_DIVISOR : duration;
 }
 

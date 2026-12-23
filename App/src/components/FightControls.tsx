@@ -8,6 +8,9 @@ import {
 	BookOpen, Clock3
 } from "@/src/design/FightIcons";
 import { useSecondsLeft } from "@/src/collectors/CollectorPrompt";
+import { fighterDisplayName } from "@/src/display/Fight";
+import { blowSide } from "@/src/display/FightExchange";
+import { fightCue } from "@/src/display/FightMotion";
 import { joinFacts } from "@/src/display/Facts";
 import { Theme } from "@/src/design/Theme";
 import type { FightIntroduction } from "ws-packets/src/objects/Fight";
@@ -103,6 +106,17 @@ function fightKind(introduction: FightIntroduction | null): string {
 		: i18n.t("app:battle.friendlyLevelCap", { levelCap: introduction.levelCap });
 }
 
+type HeaderProps = {
+	fight: FightSnapshot;
+	playback: FightPlayback;
+	phase: FightPhase;
+
+	/** The turn is being summed up, before the player's choice. */
+	recapping: boolean;
+	endTime?: number;
+	onJournal?: () => void;
+};
+
 function JournalButton({ onPress }: { onPress: () => void }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
@@ -111,12 +125,30 @@ function JournalButton({ onPress }: { onPress: () => void }): ReactNode {
 	</Pressable>;
 }
 
+/** While an action plays, who is doing what to whom; otherwise, whose turn it is. */
+function headerTitle({
+	fight, playback, phase, recapping
+}: Pick<HeaderProps, "fight" | "playback" | "phase" | "recapping">): string {
+	if (recapping) {
+		return i18n.t("app:battle.recap");
+	}
+	if (!playback.record || phase !== FIGHT_PHASES.PLAYING) {
+		return i18n.t(`app:battle.${phase}`);
+	}
+	const cue = fightCue(playback.record.entry);
+	const side = blowSide(cue);
+	const attacks = cue.target !== side;
+	if (side === "self") {
+		return i18n.t(attacks ? "app:battle.acting.selfAttacks" : "app:battle.acting.selfActs");
+	}
+	const name = fight.introduction ? fighterDisplayName(fight.introduction.opponent) : i18n.t("app:arena.opponent");
+	return i18n.t(attacks ? "app:battle.acting.opponentAttacks" : "app:battle.acting.opponentActs", { name });
+}
+
 /** Whose turn it is, how far the fight has gone, and the time left when it is up to the player. */
 export function FightHeader({
-	fight, playback, phase, endTime, onJournal
-}: {
-	fight: FightSnapshot; playback: FightPlayback; phase: FightPhase; endTime?: number; onJournal?: () => void;
-}): ReactNode {
+	fight, playback, phase, recapping, endTime, onJournal
+}: HeaderProps): ReactNode {
 	const styles = useStyles();
 	const compact = useCompactFight();
 	const { status } = playback;
@@ -128,7 +160,9 @@ export function FightHeader({
 	return <View style={[styles.header, compact && styles.compactHeader]}>
 		<View style={styles.headerBody}>
 			<Text style={styles.eyebrow} numberOfLines={1}>{joinFacts([turn, fightKind(fight.introduction)])}</Text>
-			<Text style={styles.title}>{i18n.t(`app:battle.${phase}`)}</Text>
+			<Text style={styles.title} numberOfLines={1}>{headerTitle({
+				fight, playback, phase, recapping
+			})}</Text>
 		</View>
 		{onJournal ? <JournalButton onPress={onJournal} /> : null}
 		{endTime === undefined ? null : <TurnTimer endTime={endTime} />}

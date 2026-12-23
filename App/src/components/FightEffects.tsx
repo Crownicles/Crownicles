@@ -3,10 +3,9 @@ import {
 	Animated, StyleSheet, View
 } from "react-native";
 import {
-	FightCue, FightImpact, FIGHT_OUTCOMES
+	FightCue, FIGHT_OUTCOMES
 } from "@/src/display/FightMotion";
 import { Theme } from "@/src/design/Theme";
-import { fightImpactLabel } from "@/src/display/Fight";
 import { i18n } from "@/src/translations/i18n";
 import { fightChoreography } from "@/src/display/FightChoreography";
 import { FightStageLayout } from "@/src/display/FightStageLayout";
@@ -15,12 +14,10 @@ import {
 	createStyles, paletteColor, useColors
 } from "@/src/design/ThemeContext";
 
-/** Half the width of a number, which stays centred on the fighter unless the edge of the stage is nearer. */
-const IMPACT_HALF_WIDTH = 44;
+/** Half the width of the text, which stays centred on the fighter unless the edge of the stage is nearer. */
 const MISS_HALF_WIDTH = 56;
 
-/** How far above and below the middle of a portrait the numbers and the misses are written. */
-const IMPACT_RISE = 4;
+/** How far below the middle of a portrait a miss is written. */
 const MISS_DROP = 30;
 
 const useStyles = createStyles(colors => ({
@@ -29,23 +26,6 @@ const useStyles = createStyles(colors => ({
 	},
 	flash: {
 		position: "absolute", left: 0, right: 0, borderRadius: Theme.radius
-	},
-	impact: {
-		position: "absolute", minWidth: IMPACT_HALF_WIDTH * 2, alignItems: "center"
-	},
-	amount: {
-		fontFamily: Theme.fonts.extraBold,
-		fontSize: 24,
-		lineHeight: 30,
-		textAlign: "center",
-		textShadowColor: colors.paper,
-		textShadowRadius: 4,
-		textShadowOffset: {
-			width: 0, height: 1
-		}
-	},
-	critical: {
-		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, color: colors.redInk, backgroundColor: colors.paper, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4
 	},
 	miss: {
 		position: "absolute", width: MISS_HALF_WIDTH * 2, textAlign: "center", fontFamily: Theme.fonts.bold, fontSize: 12, color: colors.muted
@@ -80,67 +60,11 @@ function effectOpacity(progress: Animated.Value): Animated.AnimatedInterpolation
 	});
 }
 
-function ImpactNumber({
-	impact, cue, progress, layout, width, position
-}: EffectProps & {
-	impact: FightImpact; position: number;
-}): ReactNode {
-	const styles = useStyles();
-	const colors = useColors();
-	const negative = impact.kind === "damage" ? impact.amount > 0 : impact.amount < 0;
-	const color = negative ? colors.red : impact.kind === "breath" ? colors.blue : colors.green;
-	const amount = fightImpactLabel(impact);
-	return <Animated.View style={[
-		styles.impact, {
-			left: centredOn(layout.points[impact.side].x, IMPACT_HALF_WIDTH, width),
-			top: layout.points[impact.side].y - IMPACT_RISE,
-			opacity: progress.interpolate({
-				inputRange: [
-					0,
-					0.4,
-					0.43,
-					0.8,
-					1
-				],
-				outputRange: [
-					0,
-					0,
-					1,
-					1,
-					0
-				]
-			}),
-			transform: [
-				{ translateY: progress.interpolate({
-					inputRange: [0, 1], outputRange: [position * 25, position * 25 - 34]
-				}) }, { scale: progress.interpolate({
-					inputRange: [
-						0,
-						0.4,
-						0.6,
-						1
-					],
-					outputRange: [
-						0.6,
-						1.15,
-						1,
-						1
-					]
-				}) }
-			]
-		}
-	]}>
-		{cue.critical && impact.side === cue.target && position === 0 ? <Animated.Text style={styles.critical}>{i18n.t("app:battle.critical")}</Animated.Text> : null}
-		<Animated.Text style={[styles.amount, { color }]}>{amount}</Animated.Text>
-	</Animated.View>;
-}
-
 export function FightEffects({
 	cue, progress, layout, width
 }: EffectProps): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
-	const impacts = cue.impacts;
 	const failedAtSource = cue.outcome === FIGHT_OUTCOMES.FIZZLED;
 	const lands = cue.outcome !== FIGHT_OUTCOMES.PREPARED;
 	const missedSide = failedAtSource ? cue.actor : cue.target;
@@ -178,7 +102,6 @@ export function FightEffects({
 					}
 				]}>{i18n.t(failedAtSource ? "app:battle.noEffect" : "app:battle.missed")}</Animated.Text>
 				: null}
-			{impacts.map((impact, index) => <ImpactNumber key={`${impact.source}:${impact.kind}`} impact={impact} cue={cue} progress={progress} layout={layout} width={width} position={impacts.slice(0, index).filter(previous => previous.side === impact.side).length} />)}
 		</View>
 	</View>;
 }
