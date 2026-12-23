@@ -1,15 +1,18 @@
-import {
-	AudioPlayer, createAudioPlayer
-} from "expo-audio";
-import entries from "../../assets/audio/music/entries.json";
+import blocks from "../../assets/audio/music/blocks.json";
 import { prepareAudioSession } from "@/src/audio/AudioSession";
-import { MusicPiece } from "@/src/audio/MusicPiece";
+import {
+	MUSIC_PIECES, MusicPiece
+} from "@/src/audio/MusicPiece";
 import { isOtherAudioPlaying } from "@/src/audio/OtherAudio";
+import { PieceLoop } from "@/src/audio/PieceLoop";
 
 const PIECE_FILES: Record<MusicPiece, number> = {
 	road: require("../../assets/audio/music/road.m4a"),
 	city: require("../../assets/audio/music/city.m4a"),
 	forest: require("../../assets/audio/music/forest.m4a"),
+	water: require("../../assets/audio/music/water.m4a"),
+	mountain: require("../../assets/audio/music/mountain.m4a"),
+	castle: require("../../assets/audio/music/castle.m4a"),
 	island: require("../../assets/audio/music/island.m4a"),
 	fight: require("../../assets/audio/music/fight.m4a")
 };
@@ -27,15 +30,9 @@ export const MUSIC_TIMING = {
 	fadeStepMs: 50
 } as const;
 
-/** Most sessions are short: coming in at another passage each time avoids always hearing the same first bars. */
-function randomEntry(piece: MusicPiece): number {
-	const passages = entries[piece];
-	return passages[Math.floor(Math.random() * passages.length)] ?? 0;
-}
-
-/** Loops the piece of the moment. The one left behind fades away, and goes on from there when it comes back. */
+/** Plays the piece of the moment. The one left behind fades away, and goes on from there when it comes back. */
 class Music {
-	private readonly players = new Map<MusicPiece, AudioPlayer>();
+	private readonly loops = new Map<MusicPiece, PieceLoop>();
 
 	private wanted: MusicPiece | null = null;
 
@@ -57,19 +54,35 @@ class Music {
 			return;
 		}
 		if (this.current === piece) {
-			this.players.get(piece)?.play();
-			this.fadeTo(this.current, MUSIC_VOLUME);
+			this.resume(this.current);
 			return;
 		}
 		this.leave(this.current);
 	};
 
+	/** Asked for again while it was fading away. The phone may have paused it meanwhile. */
+	private resume(piece: MusicPiece): void {
+		this.loopOf(piece).play()
+			.catch((error: unknown) => console.warn("The music could not go on", error));
+		this.fadeTo(piece, MUSIC_VOLUME);
+	}
+
 	private leave(piece: MusicPiece): void {
 		this.fadeTo(piece, 0, () => {
-			this.players.get(piece)?.pause();
+			this.silence(piece);
 			this.current = null;
 			this.start();
 		});
+	}
+
+	/** A place goes on where it was left; a fight is a new one every time. */
+	private silence(piece: MusicPiece): void {
+		const loop = this.loopOf(piece);
+		if (piece === MUSIC_PIECES.FIGHT) {
+			loop.rewind();
+			return;
+		}
+		loop.pause();
 	}
 
 	private stopWaiting(): void {
@@ -102,22 +115,24 @@ class Music {
 
 	private async play(piece: MusicPiece): Promise<void> {
 		await prepareAudioSession();
-		const player = this.players.get(piece) ?? await this.load(piece);
 		if (this.wanted !== piece || this.current !== null) {
 			return;
 		}
 		this.current = piece;
-		player.volume = 0;
-		player.play();
+		const loop = this.loopOf(piece);
+		loop.volume = 0;
 		this.fadeTo(piece, MUSIC_VOLUME);
+		await loop.play();
 	}
 
-	private async load(piece: MusicPiece): Promise<AudioPlayer> {
-		const player = createAudioPlayer(PIECE_FILES[piece], { keepAudioSessionActive: true });
-		this.players.set(piece, player);
-		player.loop = true;
-		await player.seekTo(randomEntry(piece));
-		return player;
+	private loopOf(piece: MusicPiece): PieceLoop {
+		const known = this.loops.get(piece);
+		if (known) {
+			return known;
+		}
+		const loop = new PieceLoop(PIECE_FILES[piece], blocks[piece]);
+		this.loops.set(piece, loop);
+		return loop;
 	}
 
 	private stopFading(): void {
@@ -129,18 +144,15 @@ class Music {
 
 	private fadeTo(piece: MusicPiece, target: number, done?: () => void): void {
 		this.stopFading();
-		const player = this.players.get(piece);
-		if (!player) {
-			return;
-		}
+		const loop = this.loopOf(piece);
 		const step = MUSIC_VOLUME * MUSIC_TIMING.fadeStepMs / MUSIC_TIMING.fadeMs;
 		this.fade = setInterval(() => {
-			const left = target - player.volume;
+			const left = target - loop.volume;
 			if (Math.abs(left) > step) {
-				player.volume += Math.sign(left) * step;
+				loop.volume += Math.sign(left) * step;
 				return;
 			}
-			player.volume = target;
+			loop.volume = target;
 			this.stopFading();
 			done?.();
 		}, MUSIC_TIMING.fadeStepMs);

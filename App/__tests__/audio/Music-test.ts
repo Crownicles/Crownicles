@@ -7,7 +7,7 @@ import { isOtherAudioPlaying } from "@/src/audio/OtherAudio";
 jest.mock("@/src/audio/OtherAudio", () => ({ isOtherAudioPlaying: jest.fn(() => false) }));
 
 type FakePlayer = {
-	volume: number; loop: boolean; play: jest.Mock; pause: jest.Mock; seekTo: jest.Mock;
+	volume: number; currentTime: number; play: jest.Mock; pause: jest.Mock; seekTo: jest.Mock;
 };
 
 /** In the order the pieces were first asked for: a piece keeps its player for the whole session. */
@@ -23,7 +23,7 @@ describe("music", () => {
 	beforeAll(() => {
 		jest.mocked(createAudioPlayer).mockImplementation(() => {
 			const player: FakePlayer = {
-				volume: 1, loop: false, play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve())
+				volume: 1, currentTime: 0, play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve())
 			};
 			players.push(player);
 			return player as unknown as ReturnType<typeof createAudioPlayer>;
@@ -49,7 +49,6 @@ describe("music", () => {
 		jest.mocked(isOtherAudioPlaying).mockReturnValue(false);
 		await jest.advanceTimersByTimeAsync(MUSIC_TIMING.otherAudioMs + FADED);
 		expect(players[0].play).toHaveBeenCalledTimes(1);
-		expect(players[0].loop).toBe(true);
 		expect(players[0].volume).toBeGreaterThan(0);
 	});
 

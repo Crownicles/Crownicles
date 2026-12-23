@@ -21,10 +21,22 @@ describe("piece of a place", () => {
 		})).toBe(MUSIC_PIECES.ISLAND);
 	});
 
+	it("knows the water, the heights and the castle", () => {
+		expect(pieceOfPlace({
+			inCity: false, mapTypeId: "ri"
+		})).toBe(MUSIC_PIECES.WATER);
+		expect(pieceOfPlace({
+			inCity: false, mapTypeId: "mo"
+		})).toBe(MUSIC_PIECES.MOUNTAIN);
+		expect(pieceOfPlace({
+			inCity: false, mapTypeId: "castleThrone"
+		})).toBe(MUSIC_PIECES.CASTLE);
+	});
+
 	it("falls back on the road where no piece was written", () => {
 		expect(pieceOfPlace({ inCity: false })).toBe(MUSIC_PIECES.ROAD);
 		expect(pieceOfPlace({
-			inCity: false, mapTypeId: "de"
+			inCity: false, mapTypeId: "ro"
 		})).toBe(MUSIC_PIECES.ROAD);
 	});
 });

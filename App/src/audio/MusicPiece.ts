@@ -3,17 +3,27 @@ export const MUSIC_PIECES = {
 	ROAD: "road",
 	CITY: "city",
 	FOREST: "forest",
+	WATER: "water",
+	MOUNTAIN: "mountain",
+	CASTLE: "castle",
 	ISLAND: "island",
 	FIGHT: "fight"
 } as const;
 export type MusicPiece = typeof MUSIC_PIECES[keyof typeof MUSIC_PIECES];
 
-/** The map types one crosses under the trees, or in their kind of silence. */
-const FOREST_MAP_TYPES: readonly string[] = [
-	"fo",
-	"hauntedHouse",
-	"mistyPath"
-];
+/** What each map type of the continent sounds like; the others are the road. */
+const PIECE_OF_MAP_TYPE: Partial<Record<string, MusicPiece>> = {
+	fo: MUSIC_PIECES.FOREST,
+	hauntedHouse: MUSIC_PIECES.FOREST,
+	mistyPath: MUSIC_PIECES.FOREST,
+	be: MUSIC_PIECES.WATER,
+	la: MUSIC_PIECES.WATER,
+	ri: MUSIC_PIECES.WATER,
+	mo: MUSIC_PIECES.MOUNTAIN,
+	de: MUSIC_PIECES.MOUNTAIN,
+	castleEntrance: MUSIC_PIECES.CASTLE,
+	castleThrone: MUSIC_PIECES.CASTLE
+};
 
 export type MusicPlace = {
 	inCity: boolean; isOnPveIsland?: boolean | undefined; mapTypeId?: string | undefined;
@@ -29,5 +39,5 @@ export function pieceOfPlace({
 	if (isOnPveIsland) {
 		return MUSIC_PIECES.ISLAND;
 	}
-	return mapTypeId && FOREST_MAP_TYPES.includes(mapTypeId) ? MUSIC_PIECES.FOREST : MUSIC_PIECES.ROAD;
+	return (mapTypeId && PIECE_OF_MAP_TYPE[mapTypeId]) || MUSIC_PIECES.ROAD;
 }

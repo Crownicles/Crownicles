@@ -76,12 +76,39 @@ class Instrument:
         return [self.cut(zone) for zone in full or zones]
 
     @lru_cache(maxsize=None)
-    def tone(self, key, group):
-        zones = [zone for zone in self.zones if self.groups[zone["group"]] == group]
-        zone = min(zones, key=lambda zone: (abs(zone["root"] - key), not zone["keys"][0] <= key <= zone["keys"][1], zone["loudest"]))
+    def takes(self, key, groups, reach=2):
+        """The recordings a note can be played from, the closest first: a neighbour moved by a tone is another take of it."""
+        zones = [zone for zone in self.zones if self.groups[zone["group"]] in groups]
+        zones.sort(key=lambda zone: (abs(zone["root"] - key), not zone["keys"][0] <= key <= zone["keys"][1], groups.index(self.groups[zone["group"]]), zone["loudest"]))
+        kept, heard = [], set()
+        for zone in zones:
+            place = (zone["file"], zone["first"])
+            if place not in heard and (not kept or abs(zone["root"] - key) <= max(reach, abs(kept[0]["root"] - key))):
+                heard.add(place)
+                kept.append(zone)
+        return kept[:4]
+
+    @lru_cache(maxsize=None)
+    def tone(self, key, groups, take=0):
+        takes = self.takes(key, groups)
+        zone = takes[take % len(takes)]
         sound = self.cut(zone)
         ratio = 2 ** ((key - zone["root"] - detuning(sound, zone["root"])) / 12)
         return np.interp(np.arange(0, len(sound) - 1, ratio), np.arange(len(sound)), sound)
+
+
+class Turns:
+    """Nobody plays a note twice the same way: each one goes through its takes in turn, never the last one again."""
+
+    def __init__(self):
+        self.last = {}
+
+    def next(self, note, count):
+        choices = [take for take in range(count) if take != self.last.get(note)] or [0]
+        # The closest recording is the truest: the others are there for the change.
+        weights = np.array([1 / (1 + .6 * take) for take in choices])
+        self.last[note] = int(RANDOM.choice(choices, p=weights / weights.sum()))
+        return self.last[note]
 
 
 # ---------------------------------------------------------------- the players
@@ -116,7 +143,7 @@ class Guitarist:
         self.guitar = Instrument("08 Guitars/Acoustic Guitar.exs")
         self.track = Track(seconds)
         self.plucks = [[] for _ in self.STRINGS]
-        self.drift = Drift(.004)
+        self.drift, self.turns = Drift(.005), Turns()
 
     def pluck(self, string, note, moment, loudness):
         self.plucks[string].append((moment + self.drift.next(), note, loudness * RANDOM.uniform(.92, 1.06)))
@@ -124,15 +151,26 @@ class Guitarist:
     def damp(self, string, moment):
         self.plucks[string].append((moment, None, 0))
 
+    def stroke(self, string, key, loudness):
+        groups = (string, "GB_Main")
+        takes = self.guitar.takes(key, groups)
+        tone = self.guitar.tone(key, groups, self.turns.next((string, key), len(takes)))
+        reference = self.guitar.tone(key, groups, 0)
+        level = np.sqrt(np.mean(reference[:RATE // 2] ** 2) / (np.mean(tone[:RATE // 2] ** 2) + 1e-9))
+        # The finger never falls on the same spot: nearer the bridge the sound is thinner, nearer the hole it is round.
+        spot = int(RANDOM.uniform(.12, .3) * RATE / (440 * 2 ** ((key - 69) / 12)))
+        plucked = tone * level
+        plucked[spot:] = plucked[spot:] - RANDOM.uniform(.05, .3) * (tone * level)[:-spot]
+        # The softer the finger, the rounder the sound.
+        return filtered(plucked, (1500 + 5200 * min(loudness, 1) ** 1.5) * RANDOM.uniform(.85, 1.2)) * loudness
+
     def play(self):
         for name, plucks in zip(self.STRINGS, self.plucks):
             plucks.sort(key=lambda pluck: pluck[0])
             for index, (moment, note, loudness) in enumerate(plucks):
                 if note is None:
                     continue
-                tone = self.guitar.tone(midi(note), name).copy()
-                # The softer the finger, the rounder the sound.
-                tone = filtered(tone, 1500 + 5200 * min(loudness, 1) ** 1.5) * loudness
+                tone = self.stroke(name, midi(note), loudness)
                 if index + 1 < len(plucks):
                     end = int((plucks[index + 1][0] - moment) * RATE)
                     if end < len(tone):
@@ -149,10 +187,18 @@ class Winds:
 
     SLUR = .055
 
-    def __init__(self, instrument, group, seconds, lateness, attack=.02, release=.13):
-        self.instrument, self.group, self.lateness = Instrument(instrument), group, lateness
-        self.attack, self.release = attack, release
-        self.track, self.notes, self.drift = Track(seconds), [], Drift(.006)
+    def __init__(self, instrument, held, seconds, lateness, attack=.02, release=.13, short=None, breathes=False):
+        """`held` and `short` name the recordings of a sustained note and of a light one."""
+        self.instrument, self.held, self.short, self.lateness = Instrument(instrument), (held,), (short,) if short else None, lateness
+        self.attack, self.release, self.breathes = attack, release, breathes
+        self.track, self.notes, self.drift, self.turns = Track(seconds), [], Drift(.007), Turns()
+
+    @staticmethod
+    def breath(loudness):
+        """The air taken before a phrase, hardly heard."""
+        count = int(RANDOM.uniform(.12, .17) * RATE)
+        air = sosfilt(butter(1, (900, 4200), "band", fs=RATE, output="sos"), RANDOM.normal(0, 1, count))
+        return air * np.sin(np.linspace(0, np.pi, count)) ** 2 * .009 * loudness
 
     def sing(self, note, moment, seconds, loudness, tongued):
         self.notes.append([note, moment + self.lateness + self.drift.next(), seconds, loudness, tongued])
@@ -164,52 +210,67 @@ class Winds:
             slurred = before is not None and not tongued and moment - (before[1] + before[2]) < .08
             leads = after is not None and not after[4] and after[1] - (moment + seconds) < .08
             # A slurred note comes in already sounding: its attack is skipped.
-            skipped = int((.17 if slurred else .012) * RATE)
+            light = self.short is not None and not slurred and not leads and seconds < .42
+            groups = self.short if light else self.held
+            skipped = int((RANDOM.uniform(.13, .24) if slurred else 0 if light else RANDOM.uniform(.006, .02)) * RATE)
             length = int((after[1] - moment if leads else seconds) * RATE)
             tail = int((self.SLUR if leads else self.release) * RATE)
-            tone = self.instrument.tone(midi(note), self.group)[skipped:skipped + length + tail].copy()
+            take = self.turns.next(note, len(self.instrument.takes(midi(note), groups)))
+            tone = self.instrument.tone(midi(note), groups, take)[skipped:skipped + length + tail].copy()
             tone *= .1 / (np.sqrt(np.mean(tone[len(tone) // 4:len(tone) // 2 + 1] ** 2)) + 1e-4)
-            rise = int((self.SLUR if slurred else self.attack) * RATE)
+            rise = int((self.SLUR if slurred else .004 if light else self.attack) * RATE)
             tone[:rise] *= np.sin(np.linspace(0, np.pi / 2, rise))
             tail = min(tail, len(tone))
             tone[len(tone) - tail:] *= np.cos(np.linspace(0, np.pi / 2, tail))
             time = np.linspace(0, 1, len(tone))
             # A held note grows then yields; a short one only passes.
-            tone *= loudness * (1 + (.22 if seconds > .8 else .06) * (np.sin(np.pi * time ** .8) - .5))
+            tone *= loudness * (1 + (.34 if seconds > .8 else .06) * (np.sin(np.pi * time ** .8) - .5))
+            if self.breathes and tongued and before is not None and moment - (before[1] + before[2]) > .15 and RANDOM.random() < .6:
+                self.track.lay(self.breath(loudness), moment - .2)
+            if midi(note) < 62:
+                # A phone does not play the bottom of a low note: what tells it from the others is lifted instead.
+                tone = tone + .4 * sosfilt(butter(1, (600, 1600), "band", fs=RATE, output="sos"), tone)
             self.track.lay(filtered(tone, 2200 + 5200 * min(loudness, 1.1)), moment)
         return self.track.audio
 
 
 class Bassist:
+    FINGERS = ("Group #3", "Group #2", "Group #4", "Group #1")
+
     def __init__(self, seconds):
-        self.bass, self.track, self.drift = Instrument("02 Bass/01 Acoustic Bass/Upright Jazz Bass.exs"), Track(seconds), Drift(.005)
+        self.bass, self.track, self.drift = Instrument("02 Bass/01 Acoustic Bass/Upright Jazz Bass.exs"), Track(seconds), Drift(.006)
+        self.turns = Turns()
 
     def pluck(self, note, moment, seconds, loudness):
-        tone = self.bass.tone(midi(note), self.group(midi(note)))[:int((seconds + .12) * RATE)].copy()
+        # As in any double bass part, the recordings are named an octave above what they sound.
+        key = midi(note) + 12
+        take = self.turns.next(note, len(self.bass.takes(key, self.FINGERS)))
+        tone = self.bass.tone(key, self.FINGERS, take)[:int((seconds + .12) * RATE)].copy()
         tone *= .5 / (np.max(np.abs(tone)) + 1e-4)
         release = min(int(.16 * RATE), len(tone))
         tone[len(tone) - release:] *= np.linspace(1, 0, release) ** 1.5
-        self.track.lay(filtered(tone, 1400) * loudness, moment + self.drift.next())
+        self.track.lay(filtered(tone, 3200) * loudness * RANDOM.uniform(.9, 1.06), moment + self.drift.next())
 
-    def group(self, key):
-        """The sustained notes, not the slides nor the noises of the strings."""
-        zones = [zone for zone in self.bass.zones if zone["last"] - zone["first"] > RATE]
-        return self.bass.groups[min(zones, key=lambda zone: abs(zone["root"] - key))["group"]]
 
 class Strings:
     """A section that holds a chord: every voice enters under the one it replaces."""
 
     def __init__(self, seconds, swell=.45):
         self.section, self.track, self.swell = Instrument("09 Orchestral/09 Strings/String Ensemble.exs"), Track(seconds), swell
+        self.turns = Turns()
 
     def hold(self, notes, moment, seconds, loudness):
         for note in notes:
-            tone = self.section.tone(midi(note), "STRINGS SUS mf")[:int((seconds + self.swell) * RATE)].copy()
+            groups = ("STRINGS SUS f",)
+            take = self.turns.next(note, len(self.section.takes(midi(note), groups)))
+            tone = self.section.tone(midi(note), groups, take)[:int((seconds + self.swell) * RATE)].copy()
             tone *= .1 / (np.sqrt(np.mean(tone[len(tone) // 4:] ** 2)) + 1e-4)
             edge = min(int(self.swell * RATE), len(tone) // 2)
             tone[:edge] *= np.sin(np.linspace(0, np.pi / 2, edge)) ** 2
             tone[-edge:] *= np.cos(np.linspace(0, np.pi / 2, edge)) ** 2
-            self.track.lay(filtered(tone, 2600) * loudness, moment + RANDOM.uniform(0, .02))
+            # Bows lean into a chord and ease off: held flat, a section sounds like a keyboard.
+            tone *= .62 + .38 * np.sin(np.pi * np.linspace(0, 1, len(tone)) ** .85) * RANDOM.uniform(.85, 1.15)
+            self.track.lay(filtered(tone, 6500) * loudness, moment + RANDOM.uniform(0, .05))
 
 
 class Drums:
@@ -250,7 +311,7 @@ def reverberation(seconds=1.9):
     ears = []
     for _ in range(2):
         tail = np.zeros(count)
-        for low, high, decay in ((160, 500, 1), (500, 1600, .85), (1600, 4500, .5)):
+        for low, high, decay in ((240, 550, 1), (550, 1600, .85), (1600, 4500, .5)):
             band = sosfilt(butter(2, (low, high), "band", fs=RATE, output="sos"), RANDOM.normal(0, 1, count))
             tail += band * np.exp(-6.9 * time / (seconds * decay))
         tail *= np.clip((time - .016) / .03, 0, 1)
