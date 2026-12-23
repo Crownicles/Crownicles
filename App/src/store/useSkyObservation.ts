@@ -39,7 +39,7 @@ export function useSkyObservation(): SkyObservationState {
 	const [sky, setSky] = useState<SkyObserveRes | null>(null);
 	const {
 		message, submit
-	} = useGameMutation(async (): Promise<string | null> => {
+	} = useGameMutation<void>(async (): Promise<string | null> => {
 		const answer = await GameClient.request(makeFromClientPacket(SkyObserveReq, {}), SkyObserveRes);
 		if (answer.kind === "rejected") {
 			return commandRejectionMessage(answer.packet.rejection);
@@ -66,7 +66,7 @@ export function useSkyObservation(): SkyObservationState {
 		observe: (): void => {
 			setSky(null);
 			setWatching(true);
-			submit(undefined).catch(console.error);
+			submit().catch(console.error);
 		},
 		stop: (): void => setWatching(false)
 	};
