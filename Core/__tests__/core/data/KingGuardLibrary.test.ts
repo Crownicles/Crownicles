@@ -17,7 +17,7 @@ import { ObjectItemDataController } from "../../../src/data/ObjectItem";
 import { PetDataController } from "../../../src/data/Pet";
 import { FightConstants } from "../../../../Lib/src/constants/FightConstants";
 import {
-	FightItemNatures, ItemCategory, ItemConstants
+	FightItemNatures, ItemCategory, ItemConstants, ItemRarity
 } from "../../../../Lib/src/constants/ItemConstants";
 import { ItemEnchantment } from "../../../../Lib/src/types/ItemEnchantment";
 import { StringConstants } from "../../../../Lib/src/constants/StringConstants";
@@ -30,10 +30,13 @@ const {
 } = FightConstants.KING_GUARD.LIBRARY;
 const levels = Array.from({ length: MAX_LEVEL - MIN_LEVEL + 1 }, (_, index) => MIN_LEVEL + index);
 
-// Guards of the library as first released, with their names
+/*
+ * Guards of the library as first released, with their names. The items of all but the optimized ones were drawn again once,
+ * to stop being mythical, and all the initial ratings were estimated again (#5241)
+ */
 const FIRST_LIBRARY = {
 	SIZE: 1710,
-	SHA256: "dd342d072babcacbf1d57b1adbc2d05f4ac343b72cc5164d2271f62ce6d737c2"
+	SHA256: "47156a8c0f53c6dfd0cbe2a247db7a3f492804f364e92ec7363f2c0363658df5"
 };
 
 function median(values: number[]): number {
@@ -102,6 +105,21 @@ describe("King guards library", () => {
 				expect(PetDataController.instance.getById(guard.pet.typeId), `guard ${guard.id}`).toBeDefined();
 			}
 		}
+	});
+
+	it("equips the high level guards like the players: mostly legendary items, the mythical ones being left to the optimized guards", () => {
+		const rarities = guards
+			.filter(guard => guard.level >= 120)
+			.flatMap(guard => [
+				WeaponDataController.instance.getById(guard.weapon.id)?.rarity,
+				ArmorDataController.instance.getById(guard.armor.id)?.rarity,
+				ObjectItemDataController.instance.getById(guard.objectId)?.rarity
+			]);
+		const shareOf = (rarity: ItemRarity): number => rarities.filter(itemRarity => itemRarity === rarity).length / rarities.length;
+
+		expect(shareOf(ItemRarity.LEGENDARY)).toBeGreaterThan(0.65);
+		expect(shareOf(ItemRarity.MYTHICAL)).toBeGreaterThan(0);
+		expect(shareOf(ItemRarity.MYTHICAL)).toBeLessThan(0.15);
 	});
 
 	it("rates every guard, the guards getting stronger with the level and the optimized ones stronger than the poorly equipped ones", () => {

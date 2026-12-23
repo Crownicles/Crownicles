@@ -118,6 +118,17 @@ describe("fight pet small event", () => {
 			return packetOf(await react(run, reaction => (reaction.data as ReactionCollectorFightPetReaction).actionId === "throwRock"), SmallEventFightPetPacket);
 		}
 
+		async function chooseWithOutcome(player: TestPlayer, actionId: string, success: boolean): Promise<SmallEventFightPetPacket> {
+			const action = FightPetActionDataController.instance.getById(actionId);
+			if (!action) {
+				throw new Error(`Unknown fight pet action ${actionId}`);
+			}
+			vi.spyOn(FightPetActionDataController.instance, "getRandomFightPetAction").mockReturnValueOnce(action);
+			vi.spyOn(FightPetActionDataController, "getFightPetActionFunction").mockReturnValue(() => success);
+			const run = await runSmallEvent(smallEventFuncs, player);
+			return packetOf(await react(run, reaction => (reaction.data as ReactionCollectorFightPetReaction).actionId === actionId), SmallEventFightPetPacket);
+		}
+
 		it("enrages the player when the action works", async () => {
 			const player = createTestPlayer({ class: ClassConstants.CLASSES_ID.SOLDIER });
 
@@ -137,6 +148,29 @@ describe("fight pet small event", () => {
 			expect(packet.isSuccess).toBe(false);
 			expect(player.rage).toBe(0);
 			expect(player.save).toHaveBeenCalled();
+		});
+
+		it.each([
+			["shareSoup", 1],
+			["provoke", -1],
+			["throwRock", 0]
+		])("changes the karma of the player when %s works, by %i", async (actionId, karma) => {
+			const player = createTestPlayer({ class: ClassConstants.CLASSES_ID.SOLDIER });
+
+			const packet = await chooseWithOutcome(player, actionId, true);
+
+			expect(player.karma).toBe(karma);
+			expect(packet.karma).toBe(karma === 0 ? undefined : karma);
+			if (karma !== 0) {
+				expect(player.addKarma).toHaveBeenCalledWith(karma, expect.anything(), NumberChangeReason.FIGHT_PET_SMALL_EVENT);
+			}
+		});
+
+		it.each(["shareSoup", "provoke"])("does not change the karma of the player when %s fails", async actionId => {
+			const player = createTestPlayer({ class: ClassConstants.CLASSES_ID.SOLDIER });
+
+			expect((await chooseWithOutcome(player, actionId, false)).karma).toBeUndefined();
+			expect(player.addKarma).not.toHaveBeenCalled();
 		});
 	});
 

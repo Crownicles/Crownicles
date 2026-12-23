@@ -65,7 +65,8 @@ function buildPetData(petEntity: PetEntity, petModel: Pet): ProfilePetData {
 		typeId: petModel.id,
 		sex: petEntity.sex as SexTypeShort,
 		nickname: petEntity.nickname,
-		rarity: petModel.rarity
+		rarity: petModel.rarity,
+		...petEntity.iridescent ? { iridescent: true } : {}
 	};
 }
 

@@ -8,6 +8,7 @@ import {
 import {
 	dateToLogs, getDateLogs
 } from "../../../../../Lib/src/utils/TimeUtils";
+import { BlessingConstants } from "../../../../../Lib/src/constants/BlessingConstants";
 
 /**
  * Parameters for logging a blessing activation
@@ -58,7 +59,10 @@ export class LogsBlessingLogger {
 	 * Log a blessing activation
 	 */
 	async logBlessingActivation(params: BlessingActivationParams): Promise<void> {
-		const player = await findOrCreateLogsPlayer(params.triggeredByKeycloakId);
+		// A grazer filling the pool is no player
+		const player = params.triggeredByKeycloakId === BlessingConstants.SKY_TRIGGER
+			? null
+			: await findOrCreateLogsPlayer(params.triggeredByKeycloakId);
 		await this.createBlessingLog({
 			blessingType: params.blessingType,
 			action: "activate",

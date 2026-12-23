@@ -46,6 +46,11 @@ export enum SmartContributionTimeFactor {
 
 export abstract class BlessingConstants {
 	/**
+	 * Trigger of a blessing filled by a grazer, which no player filled
+	 */
+	static readonly SKY_TRIGGER = "sky";
+
+	/**
 	 * Duration range of a blessing in hours
 	 */
 	static readonly MIN_DURATION_HOURS = 8;

@@ -54,5 +54,9 @@ export const QUEST_STEP_HINT_PARAMS: Record<StepQuestId, (stepIndex: number) => 
 		level: VeilTalismanConstants.MIN_LEVEL,
 		price: VeilTalismanConstants.SETTING_PRICE,
 		energyPercent: VeilTalismanConstants.DUEL_MINIMAL_ENERGY_PERCENT
+	}),
+	[QUEST_IDS.SKY_NOTEBOOK]: () => ({
+		nightStart: PlantConstants.NIGHT_THRESHOLDS.EVENING,
+		nightEnd: PlantConstants.NIGHT_THRESHOLDS.MORNING
 	})
 };

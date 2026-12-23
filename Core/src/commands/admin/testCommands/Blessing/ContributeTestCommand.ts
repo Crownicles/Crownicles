@@ -18,7 +18,9 @@ const contributeTestCommand: ExecuteTestCommandLike = async (player, args) => {
 	}
 
 	const blessingManager = BlessingManager.getInstance();
-	const triggered = await blessingManager.contribute(amount, player.keycloakId);
+	const triggered = await blessingManager.contribute({
+		amount, contributor: player.keycloakId
+	});
 
 	if (triggered) {
 		return `Contribution de ${amount} ajoutée. La cagnotte est pleine ! Bénédiction déclenchée : ${blessingManager.getActiveBlessingType()}`;

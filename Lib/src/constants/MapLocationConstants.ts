@@ -39,6 +39,21 @@ export abstract class MapLocationConstants {
 		VILLAGE: "vi",
 		VOLCANO: "volcano"
 	} as const;
+
+	/**
+	 * Types of the map locations where people live
+	 */
+	static readonly SETTLEMENT_TYPES: readonly MapLocationType[] = [
+		MapLocationConstants.TYPES.VILLAGE,
+		MapLocationConstants.TYPES.CITY,
+		MapLocationConstants.TYPES.CASTLE_ENTRANCE,
+		MapLocationConstants.TYPES.CASTLE_THRONE
+	];
+
+	/**
+	 * Scenery of the map locations where people live, in addition to the one of their biomes
+	 */
+	static readonly SETTLEMENT_SCENERY = "settlement";
 }
 
 export type MapLocationType = typeof MapLocationConstants.TYPES[keyof typeof MapLocationConstants.TYPES];

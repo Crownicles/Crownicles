@@ -11,6 +11,16 @@ import i18n from "../translations/i18n";
 import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
+import { Language } from "../../../Lib/src/Language";
+import { ReactionCollectorAnyShopSmallEventData } from "../../../Lib/src/packets/interaction/ReactionCollectorAnyShopSmallEvent";
+import { getRandomSmallEventText } from "../utils/SmallEventUtils";
+
+/**
+ * How the merchant justifies the price they changed for what they heard of the player, if they did
+ */
+export function getShopKarmaReaction(data: ReactionCollectorAnyShopSmallEventData, lng: Language): string {
+	return data.karmaReaction ? StringUtils.getRandomTranslation(`smallEvents:shop.karmaReactions.${data.karmaReaction}`, lng) : "";
+}
 
 /**
  * Send the initial embed for this small event
@@ -26,10 +36,11 @@ export async function smallShopCollector(context: PacketContext, packet: Reactio
 
 	const embed = new CrowniclesSmallEventEmbed(
 		"shop",
-		StringUtils.getRandomTranslation("smallEvents:shop.intro", lng, {
+		getRandomSmallEventText("smallEvents:shop.intro", lng, packet.sceneries, {
 			context: gender.short,
 			name
 		})
+		+ getShopKarmaReaction(data, lng)
 		+ StringUtils.getRandomTranslation("smallEvents:shop.end", lng, {
 			item: DisplayUtils.getItemDisplayWithStats(data.item, lng),
 			price: data.price,

@@ -42,6 +42,7 @@ import {
 	ExpeditionSelectContext
 } from "./ExpeditionActionHandlers";
 import { Guilds } from "../database/game/models/Guild";
+import { applyIridescence } from "./ExpeditionRisk";
 
 /**
  * Reaction handler type for expedition collectors
@@ -118,11 +119,11 @@ function extractPetCollectorInfo(petEntity: PetEntity): { pet: PetBasicInfo } {
 /**
  * Extract common expedition data from active expedition for collectors
  */
-function extractExpeditionCollectorData(activeExpedition: PetExpedition): ExpeditionCollectorCommonData {
+function extractExpeditionCollectorData(activeExpedition: PetExpedition, petEntity: PetEntity): ExpeditionCollectorCommonData {
 	return {
 		mapLocationId: activeExpedition.mapLocationId,
 		locationType: activeExpedition.locationType as ExpeditionLocationType,
-		riskRate: activeExpedition.riskRate,
+		riskRate: applyIridescence(activeExpedition.riskRate, petEntity.iridescent),
 		foodConsumed: activeExpedition.foodConsumed,
 		isDistantExpedition: activeExpedition.isDistantExpedition
 	};
@@ -131,9 +132,10 @@ function extractExpeditionCollectorData(activeExpedition: PetExpedition): Expedi
 /**
  * Convert ExpeditionData to ExpeditionOptionData for collector
  */
-function convertToExpeditionOptionData(expeditions: ExpeditionData[]): ExpeditionOptionData[] {
+function convertToExpeditionOptionData(expeditions: ExpeditionData[], petEntity: PetEntity): ExpeditionOptionData[] {
 	return expeditions.map(exp => ({
 		...exp,
+		riskRate: applyIridescence(exp.riskRate, petEntity.iridescent),
 		mapLocationId: exp.mapLocationId!,
 		foodCost: exp.foodCost ?? ExpeditionConstants.DEFAULT_FOOD_COST,
 		rewardIndex: calculateRewardIndex(exp)
@@ -191,7 +193,7 @@ export function createFinishedExpeditionCollector(data: ExpeditionCollectorData)
 
 	const collector = new ReactionCollectorPetExpeditionFinished({
 		...extractPetCollectorInfo(petEntity),
-		...extractExpeditionCollectorData(activeExpedition)
+		...extractExpeditionCollectorData(activeExpedition, petEntity)
 	});
 
 	const endCallback = createExpeditionEndCallback(context, async (reaction, player, resp) => {
@@ -215,7 +217,7 @@ export function createInProgressExpeditionCollector(data: ExpeditionCollectorDat
 		...extractPetCollectorInfo(petEntity),
 		returnTime: activeExpedition.endDate.getTime(),
 		foodConsumedDetails: undefined,
-		...extractExpeditionCollectorData(activeExpedition)
+		...extractExpeditionCollectorData(activeExpedition, petEntity)
 	});
 
 	const endCallback = createExpeditionEndCallback(context, async (reaction, player, resp) => {
@@ -237,7 +239,7 @@ export function createExpeditionChoiceCollector(params: ExpeditionChoiceParams):
 
 	const collector = new ReactionCollectorPetExpeditionChoice({
 		...extractPetCollectorInfo(petEntity),
-		expeditions: convertToExpeditionOptionData(expeditions),
+		expeditions: convertToExpeditionOptionData(expeditions, petEntity),
 		hasGuild: guildInfo.hasGuild,
 		guildFoodAmount: guildInfo.guildFoodAmount
 	});

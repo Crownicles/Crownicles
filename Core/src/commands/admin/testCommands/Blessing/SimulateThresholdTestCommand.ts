@@ -3,6 +3,7 @@ import {
 } from "../../../../core/CommandsTest";
 import { BlessingManager } from "../../../../core/blessings/BlessingManager";
 import { BlessingConstants } from "../../../../../../Lib/src/constants/BlessingConstants";
+import { asDays } from "../../../../../../Lib/src/types/TimeTypes";
 
 export const commandInfo: ITestCommand = {
 	name: "simulatethreshold",
@@ -24,7 +25,7 @@ const simulateThresholdTestCommand: ExecuteTestCommandLike = (_player, args) => 
 
 	const blessingManager = BlessingManager.getInstance();
 	const currentThreshold = blessingManager.getPoolThreshold();
-	const newThreshold = blessingManager.simulateNewThreshold(daysToFill);
+	const newThreshold = blessingManager.simulateNewThreshold(asDays(daysToFill));
 	const delta = newThreshold - currentThreshold;
 	const sign = delta >= 0 ? "+" : "";
 

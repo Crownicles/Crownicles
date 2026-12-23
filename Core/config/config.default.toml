@@ -39,3 +39,8 @@ password = ""
 [others]
 # Web server port. The web server is used to serve different utilities endpoints (metrics, log level configuration, maintenance, etc.)
 webserver_port = 10123
+
+[sky]
+# Key of https://api.nasa.gov (free), used to announce auroras ahead of time and as a fallback for the geomagnetic activity.
+# Left empty, NASA's demonstration key is used, whose quota is very low. Never commit a real key.
+nasa_api_key = ""

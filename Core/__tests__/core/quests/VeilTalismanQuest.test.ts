@@ -25,6 +25,8 @@ import {
 } from "../../../../Lib/src/constants/VeilTalismanConstants";
 import { CrowniclesPacket } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { QuestUpdatedPacket } from "../../../../Lib/src/packets/events/QuestUpdatedPacket";
+import { PlayerSkyObservations } from "../../../src/core/database/game/models/PlayerSkyObservation";
+import { PlayerSpecialItems } from "../../../src/core/database/game/models/PlayerSpecialItem";
 
 const STEPS = QuestConstants.STEPS[QUEST_IDS.VEIL_TALISMAN];
 const ENTRUSTED_AT = new Date(2026, 10, 14);
@@ -174,6 +176,8 @@ describe("veil talisman quest", () => {
 			vi.spyOn(Homes, "getOfPlayer").mockResolvedValue(null);
 			vi.spyOn(PlayerCookingRecipe, "getDiscoveredRecipeIds").mockResolvedValue([]);
 			vi.spyOn(PlayerMissionsInfos, "getOfPlayer").mockResolvedValue({ getCampaignBlob: () => "0" } as never);
+			vi.spyOn(PlayerSkyObservations, "getOfPlayer").mockResolvedValue([]);
+			vi.spyOn(PlayerSpecialItems, "has").mockResolvedValue(false);
 		});
 
 		it("shows how far the player is in the current step", async () => {

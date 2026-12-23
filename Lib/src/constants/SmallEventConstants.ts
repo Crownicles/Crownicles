@@ -1,10 +1,12 @@
-import { MapLocationConstants } from "./MapLocationConstants";
 import {
 	ItemCategory, ItemRarity
 } from "./ItemConstants";
 import type { Biome } from "../types/Biome";
 
 export abstract class SmallEventConstants {
+	/** Small event in which the player meets the astronomer */
+	static readonly ASTRONOMER_SMALL_EVENT = "space";
+
 	/**
 	 * Small events met on a path before a guaranteed small event can be drawn: it replaces the random draw of the next one,
 	 * so at most one small event is guaranteed per path
@@ -98,7 +100,7 @@ export abstract class SmallEventConstants {
 			MONEY: "money",
 			GUILD_XP: "guildXp",
 			POINTS: "points"
-		},
+		} as const,
 
 		MONEY_MALUS: 175
 	};
@@ -399,14 +401,6 @@ export abstract class SmallEventConstants {
 		DECAY_FACTOR: 0.003,
 		MIN_PROBABILITY: 0.1,
 		MAX_PROBABILITY: 1.0,
-
-		// Settlement map types where cooked food smells good, whatever the biome
-		GOOD_SMELL_TYPES: [
-			MapLocationConstants.TYPES.VILLAGE,
-			MapLocationConstants.TYPES.CITY,
-			MapLocationConstants.TYPES.CASTLE_ENTRANCE,
-			MapLocationConstants.TYPES.CASTLE_THRONE
-		],
 
 		// Food probability profile (key of PROBABILITIES) of each biome, outside settlements
 		BIOME_PROBABILITY_PROFILES: {

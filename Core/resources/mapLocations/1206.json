@@ -4,5 +4,6 @@
     "swamp"
   ],
   "canBeGoToPlaceMissionDestination": false,
-  "attribute": "pve_island"
+  "attribute": "pve_island",
+  "auroraBand": "none"
 }

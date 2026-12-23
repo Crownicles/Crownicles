@@ -2,11 +2,12 @@ import { packetHandler } from "../../PacketHandler";
 import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import { DiscordCache } from "../../../bot/DiscordCache";
 import { CrowniclesSmallEventEmbed } from "../../../messages/CrowniclesSmallEventEmbed";
-import { StringUtils } from "../../../utils/StringUtils";
 import {
 	baseMoney, withMoneyBlessing
 } from "../../../utils/MoneyDisplayUtils";
-import { getRandomSmallEventIntro } from "../../../utils/SmallEventUtils";
+import {
+	getRandomSmallEventIntro, getRandomSmallEventText
+} from "../../../utils/SmallEventUtils";
 import { SmallEventClassPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventClassPacket";
 
 export default class ClassSmallEventHandler {
@@ -17,8 +18,8 @@ export default class ClassSmallEventHandler {
 			return;
 		}
 		const lng = interaction.userLanguage;
-		const story = getRandomSmallEventIntro(lng)
-			+ StringUtils.getRandomTranslation(`smallEvents:class.${packet.classKind}.${packet.interactionName}`, lng, {
+		const story = getRandomSmallEventIntro(lng, packet.sceneries)
+			+ getRandomSmallEventText(`smallEvents:class.${packet.classKind}.${packet.interactionName}`, lng, packet.sceneries, {
 				amount: baseMoney(packet.amount, packet.moneyBlessingBonus)
 			});
 		await interaction.editReply({

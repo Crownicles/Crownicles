@@ -122,6 +122,7 @@ import { RespawnConstants } from "../../../../../../Lib/src/constants/RespawnCon
 import {
 	capHealthLoss, getFullRecoveryTime
 } from "../../../../../../Lib/src/utils/RespawnUtils";
+import { clampKarma } from "../../../../../../Lib/src/utils/KarmaUtils";
 import { MoneyFrozenByDebtError } from "../../../death/MoneyFrozenByDebtError";
 import PlayerCookingRecipe from "./PlayerCookingRecipe";
 
@@ -1807,26 +1808,26 @@ export class Player extends Model {
 	}
 
 	/**
-	 * Add karma to the player
+	 * Add karma to the player, within its bounds
 	 * @param karmas
 	 * @param reason
 	 * @param _response
 	 */
 	public async addKarma(karmas: number, _response: CrowniclesPacket[], reason: NumberChangeReason): Promise<void> {
 		await this.mutateLocked(locked => {
-			locked.karma += karmas;
+			locked.karma = clampKarma(locked.karma + karmas);
 		});
 		this.logKarmaAfterCommit(reason);
 	}
 
 	/**
-	 * Set the karma of the player to a specific value
+	 * Set the karma of the player to a specific value, within its bounds
 	 * @param karmas
 	 * @param reason
 	 */
 	public async setKarma(karmas: number, reason: NumberChangeReason): Promise<void> {
 		await this.mutateLocked(locked => {
-			locked.karma = karmas;
+			locked.karma = clampKarma(karmas);
 		});
 		this.logKarmaAfterCommit(reason);
 	}

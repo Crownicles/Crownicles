@@ -7,5 +7,6 @@
     "detAu"
   ],
   "canBeGoToPlaceMissionDestination": true,
-  "attribute": "continent1"
+  "attribute": "continent1",
+  "auroraBand": "celestrum"
 }

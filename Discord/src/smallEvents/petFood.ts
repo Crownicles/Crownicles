@@ -18,12 +18,12 @@ import { KeycloakUtils } from "../../../Lib/src/keycloak/KeycloakUtils";
 import { keycloakConfig } from "../bot/CrowniclesShard";
 import { sendInteractionNotForYou } from "../utils/ErrorUtils";
 import { SmallEventPetFoodPacket } from "../../../Lib/src/packets/smallEvents/SmallEventPetFoodPacket";
-import { RandomUtils } from "../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../Lib/src/constants/SmallEventConstants";
 import { StringConstants } from "../../../Lib/src/constants/StringConstants";
 import { Language } from "../../../Lib/src/Language";
 import { getChoiceLabel } from "../utils/MaskedChoicesUtils";
 import { StringUtils } from "../utils/StringUtils";
+import { getRandomSmallEventText } from "../utils/SmallEventUtils";
 
 /**
  * The choices of the pet food small event: their emoji and the key of their label
@@ -55,9 +55,7 @@ export async function petFoodCollector(context: PacketContext, packet: ReactionC
 	const embed = new CrowniclesSmallEventEmbed(
 		SmallEventConstants.PET_FOOD.SMALL_EVENT_NAME,
 		StringUtils.joinParagraphs([
-			i18n.t(`smallEvents:petFood.intro.${data.foodType}`, {
-				lng, context: sexContext
-			}),
+			getRandomSmallEventText(`smallEvents:petFood.intro.${data.foodType}`, lng, packet.sceneries, { context: sexContext }),
 			choices
 		]),
 		interaction.user,
@@ -170,11 +168,7 @@ export function getPetFoodDescription(packet: SmallEventPetFoodPacket, lng: Lang
 
 	// If the food was actually found, pick a readable display name for it from translations
 	const foodName = outcomeIsFound
-		? RandomUtils.crowniclesRandom.pick(
-			i18n.tArray(`smallEvents:petFood.foodNames.${packet.foodType}`, {
-				lng
-			})
-		)
+		? getRandomSmallEventText(`smallEvents:petFood.foodNames.${packet.foodType}`, lng, packet.sceneries)
 		: "";
 
 	// When the food type is soup, some outcomes use a different translation key (e.g. "found_by_player_soup")
@@ -191,15 +185,11 @@ export function getPetFoodDescription(packet: SmallEventPetFoodPacket, lng: Lang
 	 * Base outcome message (always present) - pass time for outcomes where player investigated
 	 * Build the result message
 	 */
-	let result = i18n.t(
-		`smallEvents:petFood.outcomes.${outcomeKey}`,
-		{
-			lng,
-			context: sexContext,
-			foodName,
-			time: timeDisplay
-		}
-	);
+	let result = getRandomSmallEventText(`smallEvents:petFood.outcomes.${outcomeKey}`, lng, packet.sceneries, {
+		context: sexContext,
+		foodName,
+		time: timeDisplay
+	});
 
 	// Some outcomes also include a pet-love change message appended on a newline
 	if (outcomeIsFound) {

@@ -70,6 +70,9 @@ export class PetEntity extends Model {
 
 	declare creationDate: Date;
 
+	/** The pet kept the colors of an aurora, which makes its expeditions safer */
+	declare iridescent: boolean;
+
 	declare updatedAt: Date;
 
 	declare createdAt: Date;
@@ -156,7 +159,8 @@ export class PetEntity extends Model {
 			giveInPlayerInv: false,
 			noRoomInGuild: false,
 			petTypeId: this.typeId,
-			petSex: this.sex
+			petSex: this.sex,
+			...this.iridescent ? { iridescent: true } : {}
 		});
 
 		// Search for a user's guild
@@ -213,7 +217,8 @@ export class PetEntity extends Model {
 			sex: this.sex,
 			loveLevel: this.getLoveLevelNumber(),
 			force: petModel.force,
-			feedDelay: petModel.feedDelay
+			feedDelay: petModel.feedDelay,
+			iridescent: Boolean(this.iridescent)
 		};
 	}
 
@@ -224,7 +229,8 @@ export class PetEntity extends Model {
 		return {
 			petTypeId: this.typeId,
 			petSex: this.sex,
-			petNickname: this.nickname
+			petNickname: this.nickname,
+			...this.iridescent ? { iridescent: true } : {}
 		};
 	}
 }
@@ -347,6 +353,10 @@ export function initModel(sequelize: Sequelize): void {
 		hungrySince: {
 			type: DataTypes.DATE,
 			defaultValue: null
+		},
+		iridescent: {
+			type: DataTypes.BOOLEAN,
+			defaultValue: false
 		},
 		creationDate: {
 			type: DataTypes.DATE,

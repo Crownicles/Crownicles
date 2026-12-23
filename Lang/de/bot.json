@@ -80,5 +80,6 @@
     "invalidCode": "{emote:collectors.refuse} Der Löschcode ist ungültig oder abgelaufen. Bitte wenden Sie sich an den Support, um einen neuen Code zu erhalten.",
     "userNotFound": "{emote:collectors.refuse} Mit Ihrem Discord-Benutzernamen ist kein Konto verknüpft.",
     "rateLimited": "{emote:collectors.refuse} Zu viele falsche Versuche. Bitte versuchen Sie es in 15 Minuten erneut."
-  }
+  },
+  "blessingAnnouncementSky": "{emote:smallEvents.altar} **Segen aktiviert: {{blessingName}}!**\n\nEin Himmelskörper, der ganz nah an der Erde vorbeigezogen ist, hat die Echosteine zum Beben gebracht, und der Topf ist übergelaufen: Ein Segen breitet sich über alle Abenteurer aus!\n\n{emote:blessingCommand.active} **Wirkung:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Dauer:** {{durationHours}} Stunden"
 }

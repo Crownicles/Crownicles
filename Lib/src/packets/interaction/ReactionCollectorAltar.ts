@@ -14,6 +14,9 @@ export class ReactionCollectorAltarData extends ReactionCollectorData {
 	poolAmount!: number;
 
 	poolThreshold!: number;
+
+	/** A grazer makes the Echo Stones vibrate: offerings weigh more in the pool */
+	stonesVibrating!: boolean;
 }
 
 type AltarReaction = ReactionCollectorAltarContributeReaction | ReactionCollectorRefuseReaction;
@@ -26,11 +29,16 @@ export class ReactionCollectorAltar extends ReactionCollector {
 
 	private readonly poolThreshold: number;
 
-	constructor(contributionAmounts: number[], poolAmount: number, poolThreshold: number) {
+	private readonly stonesVibrating: boolean;
+
+	constructor(contributionAmounts: number[], pool: {
+		amount: number; threshold: number;
+	}, stonesVibrating: boolean) {
 		super();
 		this.contributionAmounts = contributionAmounts;
-		this.poolAmount = poolAmount;
-		this.poolThreshold = poolThreshold;
+		this.poolAmount = pool.amount;
+		this.poolThreshold = pool.threshold;
+		this.stonesVibrating = stonesVibrating;
 	}
 
 	creationPacket(id: string, endTime: number): ReactionCollectorAltarPacket {
@@ -43,7 +51,8 @@ export class ReactionCollectorAltar extends ReactionCollector {
 			],
 			data: this.buildData(ReactionCollectorAltarData, {
 				poolAmount: this.poolAmount,
-				poolThreshold: this.poolThreshold
+				poolThreshold: this.poolThreshold,
+				stonesVibrating: this.stonesVibrating
 			})
 		};
 	}

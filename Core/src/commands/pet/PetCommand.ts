@@ -24,10 +24,11 @@ import {
 	ExpeditionConstants, ExpeditionLocationType
 } from "../../../../Lib/src/constants/ExpeditionConstants";
 import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlockingConstants";
+import { applyIridescence } from "../../core/expeditions/ExpeditionRisk";
 
 type OwnPetDetails = Pick<CommandPetPacketRes, "hasTalisman" | "feedAvailableAt" | "expeditionInProgress" | "expeditionBlocker">;
 
-async function getExpeditionInProgress(player: Player): Promise<PetExpeditionInfo | undefined> {
+async function getExpeditionInProgress(player: Player, pet: PetEntity): Promise<PetExpeditionInfo | undefined> {
 	const currentExpedition = await PetExpeditions.getActiveExpeditionForPlayer(player.id);
 	if (currentExpedition?.status !== ExpeditionConstants.STATUS.IN_PROGRESS) {
 		return undefined;
@@ -35,7 +36,7 @@ async function getExpeditionInProgress(player: Player): Promise<PetExpeditionInf
 	return {
 		endTime: currentExpedition.endDate.getTime(),
 		startTime: currentExpedition.startDate.getTime(),
-		riskRate: currentExpedition.riskRate,
+		riskRate: applyIridescence(currentExpedition.riskRate, pet.iridescent),
 		difficulty: currentExpedition.difficulty,
 		locationType: currentExpedition.locationType as ExpeditionLocationType,
 		mapLocationId: currentExpedition.mapLocationId,
@@ -48,7 +49,7 @@ async function getExpeditionInProgress(player: Player): Promise<PetExpeditionInf
  * and what keeps the pet from leaving
  */
 async function getOwnPetDetails(player: Player, pet: PetEntity): Promise<OwnPetDetails> {
-	const expeditionInProgress = await getExpeditionInProgress(player);
+	const expeditionInProgress = await getExpeditionInProgress(player, pet);
 	const petModel = PetDataController.instance.getById(pet.typeId)!;
 	const feedCooldown = pet.getFeedCooldown(petModel);
 	const hasTalisman = (await PlayerTalismansManager.getOfPlayer(player.id)).hasTalisman;

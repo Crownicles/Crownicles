@@ -13,6 +13,7 @@ import {
 	RecipeDiscoverySource, RecipeType
 } from "../../../../../Lib/src/constants/CookingConstants";
 import { RecipeDisplayInfo } from "../../../../../Lib/src/types/CookingTypes";
+import { KarmaConstants } from "../../../../../Lib/src/constants/KarmaConstants";
 import { TokensConstants } from "../../../../../Lib/src/constants/TokensConstants";
 import { getCrowniclesNamespace } from "../../../../../Lib/src/locks/CLSNamespace";
 import { runInFakeTransaction } from "../../FakeTransaction";
@@ -838,6 +839,40 @@ const recipes: RecipeDisplayInfo[] = [{
 			expect(player.rage).toBe(0);
 			expect(harness.row.rage).toBe(0);
 			expect(harness.logs.logRageChange).toHaveBeenCalledWith(KEYCLOAK_ID, 0, REASON);
+		});
+	});
+
+	describe("karma", () => {
+		it.each([
+			[40, 5, 45],
+			[-20, -10, -30],
+			[KarmaConstants.MAX - 1, 5, KarmaConstants.MAX],
+			[KarmaConstants.MAX, 1, KarmaConstants.MAX],
+			[KarmaConstants.MIN + 3, -20, KarmaConstants.MIN],
+			[KarmaConstants.MAX, -20, KarmaConstants.MAX - 20],
+			[KarmaConstants.MIN, 5, KarmaConstants.MIN + 5]
+		])("changes a karma of %i by %i on the locked row, up to %i", async (karma, change, expected) => {
+			harness.row.karma = karma;
+			const player = harness.caller({ karma: 0 });
+
+			await player.addKarma(change, [], REASON);
+
+			expect(player.karma).toBe(expected);
+			expect(harness.row.karma).toBe(expected);
+			expect(harness.logs.logKarmaChange).toHaveBeenCalledWith(KEYCLOAK_ID, expected, REASON);
+		});
+
+		it.each([
+			[70, 70],
+			[500, KarmaConstants.MAX],
+			[-500, KarmaConstants.MIN]
+		])("sets a karma of %i to %i", async (karma, expected) => {
+			const player = harness.caller();
+
+			await player.setKarma(karma, REASON);
+
+			expect(harness.row.karma).toBe(expected);
+			expect(harness.logs.logKarmaChange).toHaveBeenCalledWith(KEYCLOAK_ID, expected, REASON);
 		});
 	});
 

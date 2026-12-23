@@ -7,6 +7,8 @@ import { TravelTime } from "../../../src/core/maps/TravelTime";
 import { BlessingManager } from "../../../src/core/blessings/BlessingManager";
 import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
 import { SmallEventConstants } from "../../../../Lib/src/constants/SmallEventConstants";
+import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
+import { KarmaConstants } from "../../../../Lib/src/constants/KarmaConstants";
 import { Effect } from "../../../../Lib/src/types/Effect";
 import {
 	ReactionCollectorLotteryEasyReaction, ReactionCollectorLotteryHardReaction, ReactionCollectorLotteryMediumReaction
@@ -172,7 +174,9 @@ describe("lottery small event", () => {
 
 		const response = await play(player, ReactionCollectorLotteryHardReaction);
 
-		expect(packetsOf(response, SmallEventLotteryPoorPacket)).toHaveLength(1);
+		expect(packetOf(response, SmallEventLotteryPoorPacket).karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.LOTTERY_BLUFF);
+		expect(player.karma).toBe(KarmaConstants.SMALL_EVENT_CHANGES.LOTTERY_BLUFF);
+		expect(player.addKarma).toHaveBeenCalledWith(KarmaConstants.SMALL_EVENT_CHANGES.LOTTERY_BLUFF, response, NumberChangeReason.LOTTERY_SMALL_EVENT);
 		expect(packetsOf(response, SmallEventLotteryLosePacket)).toHaveLength(0);
 		expect(applyEffect).not.toHaveBeenCalled();
 	});
@@ -185,6 +189,7 @@ describe("lottery small event", () => {
 
 		expect(packetsOf(response, SmallEventLotteryPoorPacket)).toHaveLength(0);
 		expect(packetsOf(response, SmallEventLotteryWinPacket)).toHaveLength(1);
+		expect(player.addKarma).not.toHaveBeenCalled();
 	});
 
 	it("lets a player who can just pay the malus play the hard level", async () => {

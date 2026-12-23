@@ -41,6 +41,7 @@ export const DEFAULT_PLAYER_VALUES: PlayerValues = {
 	weeklyScore: 0,
 	tokens: 0,
 	rage: 0,
+	karma: 0,
 	class: 0,
 	health: 50,
 	fightPointsLost: 0,
@@ -99,7 +100,7 @@ export type PlayerRowHarness = {
 		rageAmplified: boolean;
 	};
 	logs: Record<
-		"logMoneyChange" | "logScoreChange" | "logExperienceChange" | "logLevelChange" | "logTokensChange" | "logRageChange"
+		"logMoneyChange" | "logScoreChange" | "logExperienceChange" | "logLevelChange" | "logTokensChange" | "logRageChange" | "logKarmaChange"
 		| "logHealthChange" | "logEnergyChange" | "logPlayersAttackGloryPoints" | "logPlayersDefenseGloryPoints" | "logPlayerNewPet"
 		| "logAlterationEnd",
 		LogMock
@@ -143,7 +144,7 @@ export function setupPlayerRowHarness(): PlayerRowHarness {
 				rageAmplified: false
 			},
 			logs: Object.fromEntries([
-				"logMoneyChange", "logScoreChange", "logExperienceChange", "logLevelChange", "logTokensChange", "logRageChange",
+				"logMoneyChange", "logScoreChange", "logExperienceChange", "logLevelChange", "logTokensChange", "logRageChange", "logKarmaChange",
 				"logHealthChange", "logEnergyChange", "logPlayersAttackGloryPoints", "logPlayersDefenseGloryPoints", "logPlayerNewPet",
 				"logAlterationEnd"
 			].map(name => [name, vi.fn().mockResolvedValue(undefined)])),

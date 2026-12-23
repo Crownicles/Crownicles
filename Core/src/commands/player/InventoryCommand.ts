@@ -37,6 +37,7 @@ import { BLOCKABLE_ACTIONS } from "../../../../Lib/src/constants/AlterationBlock
 import { splitInventorySlots } from "../../core/utils/ItemSlotUtils";
 import { getSellPrice } from "../../core/utils/ItemSalePrice";
 import PlayerCookingRecipe from "../../core/database/game/models/PlayerCookingRecipe";
+import { PlayerSpecialItems } from "../../core/database/game/models/PlayerSpecialItem";
 
 function buildMainItemBackups(
 	items: InventorySlot[],
@@ -159,6 +160,7 @@ async function buildInventoryData(toCheckPlayer: Player): Promise<CommandInvento
 		hasCloneTalisman: talismans.hasCloneTalisman,
 		hasRemoteHarvestTalisman: talismans.hasRemoteHarvestTalisman,
 		dailyBonusAvailableAt,
+		specialItems: await PlayerSpecialItems.getOfPlayer(toCheckPlayer.id),
 		hasVeilTalisman: talismans.hasVeilTalisman,
 		data: {
 			weapon: (weapon.getItem() as MainItem).getDisplayPacket(weapon.itemLevel, weapon.itemEnchantmentId ?? undefined, maxStatsValues),

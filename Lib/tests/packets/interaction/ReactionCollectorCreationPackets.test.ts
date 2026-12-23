@@ -393,9 +393,11 @@ const ITEM_CHOICE_DATA = withFields(ReactionCollectorItemChoiceData, {
 const CASES: CollectorCase[] = [
 	{
 		name: "Altar",
-		collector: () => new ReactionCollectorAltar([100, 500], 2_000, 5_000),
+		collector: () => new ReactionCollectorAltar([100, 500], {
+			amount: 2_000, threshold: 5_000
+		}, true),
 		data: [ReactionCollectorAltarData, {
-			poolAmount: 2_000, poolThreshold: 5_000
+			poolAmount: 2_000, poolThreshold: 5_000, stonesVibrating: true
 		}],
 		reactions: [
 			reaction(ReactionCollectorAltarContributeReaction, { amount: 100 }),
@@ -523,14 +525,14 @@ const CASES: CollectorCase[] = [
 				current: 300, max: 500
 			}, affection: {
 				affectionId: "injured", backgroundEffects: []
-			}
+			}, rivalIntroduced: true, alreadyWounded: true
 		}),
 		data: [ReactionCollectorArenaVeteranDuelData, {
 			monsterId: "sorren", monsterLevel: 72, energy: {
 				current: 300, max: 500
 			}, affection: {
 				affectionId: "injured", backgroundEffects: []
-			}
+			}, rivalIntroduced: true, alreadyWounded: true
 		}],
 		reactions: ACCEPT_REFUSE
 	},

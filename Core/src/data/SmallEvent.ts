@@ -6,6 +6,7 @@ import {
 } from "../../../Lib/src/packets/CrowniclesPacket";
 import { PlayerActiveObjects } from "../core/database/game/models/PlayerActiveObjects";
 import { Model } from "sequelize";
+import { Scenery } from "../../../Lib/src/types/Biome";
 import {
 	Locked, LockKey
 } from "../../../Lib/src/locks/withLockedEntities";
@@ -31,6 +32,12 @@ export type SmallEventExecutionContext = {
 	playerActiveObjects: PlayerActiveObjects;
 
 	/**
+	 * Sceneries around the player, that the report writes on the packets of the response: only needed by a small event
+	 * that sends a packet later on its own
+	 */
+	sceneries?: Scenery[];
+
+	/**
 	 * Outcome forced by the test command executing the small event
 	 */
 	testArgs?: string[];
@@ -53,6 +60,11 @@ export type AdditionalLockKeysLike = (player: Player) => Promise<LockKey<Model>[
  */
 export type IsGuaranteedLike = (player: Player) => Promise<boolean>;
 
+/**
+ * How many times more often than its rarity a small event is drawn for the player right now
+ */
+export type GetWeightMultiplierLike = (player: Player) => Promise<number>;
+
 export type SmallEventFuncs = {
 	canBeExecuted: CanBeExecutedLike;
 	executeSmallEvent: ExecuteSmallEventLike;
@@ -67,6 +79,8 @@ export type SmallEventFuncs = {
 	 * Checked on the eligible small events before the random draw: the first guaranteed one is chosen
 	 */
 	isGuaranteed?: IsGuaranteedLike;
+
+	getWeightMultiplier?: GetWeightMultiplierLike;
 };
 
 type SmallEventModule = {

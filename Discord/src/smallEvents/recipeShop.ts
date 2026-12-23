@@ -1,5 +1,4 @@
 import {
-	ReactionCollectorRecipeShopSmallEventData,
 	ReactionCollectorRecipeShopSmallEventPacket,
 	RecipeShopSource
 } from "../../../Lib/src/packets/interaction/ReactionCollectorRecipeShopSmallEvent";
@@ -30,12 +29,17 @@ const RECIPE_SHOP_SOURCE_ICON: Record<RecipeShopSource, keyof typeof CrowniclesI
 /**
  * Build the base event description (without the recipe offer) for a recipe shop offer
  */
-function buildBaseDescription(data: ReactionCollectorRecipeShopSmallEventData, lng: Language): string {
+function buildBaseDescription(packet: ReactionCollectorRecipeShopSmallEventPacket, lng: Language): string {
+	const data = packet.data.data;
 	if (data.source === RecipeShopSource.FARMER && data.farmer) {
-		return buildFarmerDescription(data.farmer.interactionName, data.farmer.amount, lng);
+		return buildFarmerDescription({
+			...data.farmer, sceneries: packet.sceneries
+		}, lng);
 	}
 	if (data.source === RecipeShopSource.GASPARD_JO && data.ultimateFoodMerchant) {
-		return buildUltimateFoodMerchantDescription(data.ultimateFoodMerchant, lng);
+		return buildUltimateFoodMerchantDescription({
+			...data.ultimateFoodMerchant, sceneries: packet.sceneries
+		}, lng);
 	}
 	return "";
 }
@@ -43,13 +47,14 @@ function buildBaseDescription(data: ReactionCollectorRecipeShopSmallEventData, l
 /**
  * Build the full description shown on the recipe purchase offer (base outcome + offer line)
  */
-function buildOfferDescription(data: ReactionCollectorRecipeShopSmallEventData, lng: Language): string {
+function buildOfferDescription(packet: ReactionCollectorRecipeShopSmallEventPacket, lng: Language): string {
+	const data = packet.data.data;
 	const offerLine = i18n.t(`smallEvents:recipeShop.offer.${data.source}`, {
 		lng,
 		recipe: formatRecipe(data.recipe, lng),
 		price: data.recipeCost
 	});
-	return `${buildBaseDescription(data, lng)}\n\n${offerLine}`;
+	return `${buildBaseDescription(packet, lng)}\n\n${offerLine}`;
 }
 
 /**
@@ -65,7 +70,7 @@ export async function recipeShopCollector(context: PacketContext, packet: Reacti
 
 	const embed = new CrowniclesSmallEventEmbed(
 		RECIPE_SHOP_SOURCE_ICON[data.source],
-		buildOfferDescription(data, lng),
+		buildOfferDescription(packet, lng),
 		interaction.user,
 		lng
 	);

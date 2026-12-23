@@ -55,6 +55,7 @@ const STORY_BUILDERS: Record<ArenaVeteranInteraction, StoryBuilder> = {
 			stepId && i18n.t("smallEvents:arenaVeteran.reminderTask", {
 				lng, task: getStepLabel(stepId, lng)
 			}),
+			stepId && i18n.t(`smallEvents:arenaVeteran.reminderReasons.${stepId}`, { lng }),
 			QuestUtils.formatObjectives(objectives, lng)
 		])
 	]),
@@ -87,7 +88,7 @@ export default class ArenaVeteranSmallEventHandler {
 			embeds: [
 				new CrowniclesSmallEventEmbed(
 					VeilTalismanConstants.SMALL_EVENT_NAME,
-					i18n.t(`smallEvents:arenaVeteran.duel.${packet.outcome}`, { lng }),
+					StringUtils.getRandomTranslation(`smallEvents:arenaVeteran.duel.${packet.outcome}`, lng),
 					interaction.user,
 					lng
 				)

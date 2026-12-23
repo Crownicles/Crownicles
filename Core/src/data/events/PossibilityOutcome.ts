@@ -8,6 +8,9 @@ import { PlayerSmallEvents } from "../../core/database/game/models/PlayerSmallEv
 import { Maps } from "../../core/maps/Maps";
 import { PlayerMissionsInfos } from "../../core/database/game/models/PlayerMissionsInfo";
 import PetEntity, { PetEntities } from "../../core/database/game/models/PetEntity";
+import { Guild } from "../../core/database/game/models/Guild";
+import { storeFoodInGuild } from "../../core/utils/FoodUtils";
+import { PetFood } from "../../../../Lib/src/types/PetFood";
 import { CommandReportBigEventResultRes } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import {
 	CrowniclesPacket, makePacket, PacketContext
@@ -49,6 +52,7 @@ import {
 // Tag of the outcomes offering a feast, which cures like a meal
 const BIG_FEAST_TAG = "bigFeast";
 import { memorizeLethalAlterationUnderLock } from "../../core/death/LethalAlteration";
+import { isAuroraNightOnRoad } from "../../core/sky/SkyZone";
 
 /**
  * Score of the report: the trip, the small events met on the way and the bonus of the outcome, blessing included
@@ -260,6 +264,20 @@ async function applyOutcomePetLoveUnderLock(outcome: PossibilityOutcome, pet: Lo
 	return pet.lovePoints - lovePointsBefore;
 }
 
+/**
+ * Give food to the guild of the player. A player without a guild gets nothing: the text of the outcome stays true for them
+ */
+async function applyOutcomeFoodUnderLock(outcome: PossibilityOutcome, guild: Locked<Guild> | null | undefined, response: CrowniclesPacket[]): Promise<void> {
+	if (!outcome.giveFood || !guild) {
+		return;
+	}
+	await storeFoodInGuild(response, guild, {
+		food: outcome.giveFood.type,
+		quantity: outcome.giveFood.quantity,
+		reason: NumberChangeReason.BIG_EVENT
+	});
+}
+
 async function applyOutcomeGems(outcome: PossibilityOutcome, player: Player): Promise<number> {
 	if (outcome.gems && outcome.gems !== 0) {
 		const missionInfo = await PlayerMissionsInfos.getOfPlayer(player.id);
@@ -309,6 +327,7 @@ async function applyOutcomeRandomPet(outcome: PossibilityOutcome, player: Player
 		const maxRarity = outcome.randomPet.rarity?.max ?? PetConstants.PET_RARITY_RANGE.MAX;
 
 		const pet = PetEntities.generateRandomPetEntityNotGuild(minRarity, maxRarity);
+		pet.iridescent = await isAuroraNightOnRoad(player);
 		await pet.giveToPlayer(player, response);
 	}
 }
@@ -318,6 +337,7 @@ async function applyOutcomeGivePet(outcome: PossibilityOutcome, player: Player, 
 		const petId = RandomUtils.crowniclesRandom.pick(outcome.givePet.petIds);
 		const sex = RandomUtils.crowniclesRandom.bool() ? PetConstants.SEX.MALE : PetConstants.SEX.FEMALE;
 		const pet = PetEntities.createPet(petId, sex, "");
+		pet.iridescent = await isAuroraNightOnRoad(player);
 		await pet.giveToPlayer(player, response);
 	}
 }
@@ -429,6 +449,11 @@ type ApplyOutcome = {
 	pet?: Locked<PetEntity> | null;
 
 	/**
+	 * The player's guild, locked with the player when the outcome gives it food
+	 */
+	guild?: Locked<Guild> | null;
+
+	/**
 	 * The affection that drew the possibility at random instead of the choice of the player
 	 */
 	randomChoiceAffectionId?: string;
@@ -533,6 +558,9 @@ export async function applyPossibilityOutcome(possibilityOutcome: ApplyOutcome, 
 	// Give pet
 	await applyOutcomeGivePet(possibilityOutcome.outcome[1], player, response);
 
+	// Food for the guild
+	await applyOutcomeFoodUnderLock(possibilityOutcome.outcome[1], possibilityOutcome.guild, response);
+
 	// Next event
 	applyOutcomeNextEvent(possibilityOutcome.outcome[1], player);
 
@@ -551,6 +579,14 @@ export type OutcomeRandomItem = {
 		min?: number;
 		max?: number;
 	};
+};
+
+/**
+ * Pet food given by an outcome to the guild of the player
+ */
+export type OutcomeFood = {
+	type: PetFood;
+	quantity: number;
 };
 
 export interface PossibilityOutcome {
@@ -647,6 +683,11 @@ export interface PossibilityOutcome {
 	 * Give this quantity of one random material matching the filters
 	 */
 	giveMaterials?: OutcomeMaterialQuantity;
+
+	/**
+	 * Give pet food to the guild of the player, thrown away when its storage has no room left
+	 */
+	giveFood?: OutcomeFood;
 
 	/**
 	 * One shot the player
