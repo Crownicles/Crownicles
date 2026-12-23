@@ -4,9 +4,11 @@ import {
 	AUTH_FAILURES, AuthFailure
 } from "./AuthFailure";
 import {
-	AppIncompatibilityFailure, isAccountCollisionOpen, RestApi
+	AccountCollisionRequestFailure, AppIncompatibilityFailure, isAccountCollisionOpen, RestApi
 } from "../networking/RestApi";
-import { AccountCollisionCheck } from "ws-packets/src/objects/AccountCollision";
+import {
+	ACCOUNT_COLLISION_ERRORS, AccountCollisionCheck
+} from "ws-packets/src/objects/AccountCollision";
 import {
 	APP_COMPATIBILITY_STATUSES, AppOutdatedStatus
 } from "ws-packets/src/AppCompatibility";
@@ -100,6 +102,11 @@ function endOnKeycloak(token: AuthToken | null): void {
 /** Only Keycloak refusing the session ends it; any other failure may be retried. */
 function isRejectedSession(error: unknown): boolean {
 	return error instanceof AuthFailure && error.reason === AUTH_FAILURES.INVALID_TOKEN;
+}
+
+/** The server refused the access itself, as opposed to being unable to answer. */
+function isRefusedAccess(error: unknown): boolean {
+	return error instanceof AccountCollisionRequestFailure && error.reason === ACCOUNT_COLLISION_ERRORS.UNAUTHORIZED;
 }
 
 const ACCESS_RENEWAL_COOLDOWN_MS = 60_000;
@@ -221,8 +228,8 @@ export class SessionCoordinator {
 		if (!access) {
 			throw new AuthFailure(AUTH_FAILURES.INVALID_TOKEN, "The stored session has expired.");
 		}
-		const check = await RestApi.checkAccountCollision(access);
-		if (generation !== this.generation) {
+		const check = await this.checkCollision(token, access);
+		if (!check || generation !== this.generation) {
 			return;
 		}
 		if (isAccountCollisionOpen(check)) {
@@ -240,6 +247,24 @@ export class SessionCoordinator {
 				this.socketChanged(state);
 			}
 		});
+	}
+
+	/**
+	 * An access the server refuses although the device believes it valid is renewed once: Keycloak then says whether the
+	 * session still holds. Taken for a network failure, a closed session would ask the player to check their connection.
+	 */
+	private async checkCollision(token: AuthToken, access: string): Promise<AccountCollisionCheck | null> {
+		try {
+			return await RestApi.checkAccountCollision(access);
+		}
+		catch (error) {
+			if (!isRefusedAccess(error)) {
+				throw error;
+			}
+		}
+		token.expireAccess();
+		const renewedAccess = await this.accessToken();
+		return renewedAccess ? RestApi.checkAccountCollision(renewedAccess) : null;
 	}
 
 	/** Once admitted, a failure belongs to the socket; before that, the session could not open and may be retried. */

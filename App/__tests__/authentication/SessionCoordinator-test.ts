@@ -1,8 +1,9 @@
 import { SessionCoordinator } from "@/src/authentication/SessionCoordinator";
 import { AuthToken } from "@/src/authentication/AuthToken";
 import { AuthStateEnum } from "@/src/authentication/AuthStateEnum";
+import { KeycloakOAuth2Token } from "@/src/authentication/KeycloakOAuth2Token";
 import {
-	RestApi, AppIncompatibilityFailure
+	AccountCollisionRequestFailure, RestApi, AppIncompatibilityFailure
 } from "@/src/networking/RestApi";
 import {
 	AUTH_FAILURES, AuthFailure
@@ -11,11 +12,12 @@ import {
 	ACCOUNT_ACTION_OUTCOMES, KeycloakAuth
 } from "@/src/authentication/KeycloakAuth";
 import {
-	ACCOUNT_COLLISION_CHOICES, AccountCollisionCheck
+	ACCOUNT_COLLISION_CHOICES, ACCOUNT_COLLISION_ERRORS, AccountCollisionCheck
 } from "ws-packets/src/objects/AccountCollision";
 import { APP_COMPATIBILITY_STATUSES } from "ws-packets/src/AppCompatibility";
 
 jest.mock("@/src/networking/RestApi", () => ({
+	AccountCollisionRequestFailure: jest.requireActual<typeof import("@/src/networking/RestApi")>("@/src/networking/RestApi").AccountCollisionRequestFailure,
 	AppIncompatibilityFailure: jest.requireActual<typeof import("@/src/networking/RestApi")>("@/src/networking/RestApi").AppIncompatibilityFailure,
 	isAccountCollisionOpen: (check: {
 		collision: unknown; pending?: string;
@@ -298,6 +300,35 @@ describe("session coordinator", () => {
 		await flush();
 		expect(storage.clear).toHaveBeenCalledTimes(1);
 		expect(events.state).toHaveBeenLastCalledWith(AuthStateEnum.TOKEN_INVALID_OR_EXPIRED);
+	});
+
+	it("sends the player to sign-in when the session was closed elsewhere while its access still looked valid", async () => {
+		jest.mocked(RestApi.checkAccountCollision).mockRejectedValue(new AccountCollisionRequestFailure(ACCOUNT_COLLISION_ERRORS.UNAUTHORIZED));
+		jest.spyOn(KeycloakAuth, "refresh").mockRejectedValue(new AuthFailure(AUTH_FAILURES.INVALID_TOKEN, "Session closed"));
+		const {
+			session, storage, socket, events
+		} = harness(token());
+
+		await session.restore();
+
+		expect(events.state).toHaveBeenLastCalledWith(AuthStateEnum.TOKEN_INVALID_OR_EXPIRED);
+		expect(storage.clear).toHaveBeenCalledTimes(1);
+		expect(socket.open).not.toHaveBeenCalled();
+	});
+
+	it("renews an access refused at admission and opens the session with the new one", async () => {
+		jest.mocked(RestApi.checkAccountCollision).mockRejectedValueOnce(new AccountCollisionRequestFailure(ACCOUNT_COLLISION_ERRORS.UNAUTHORIZED));
+		jest.spyOn(KeycloakAuth, "refresh").mockResolvedValue({
+			access_token: "renewed-access", refresh_token: "renewed-refresh", expires_in: 60, refresh_expires_in: 0
+		} as KeycloakOAuth2Token);
+		const {
+			session, socket
+		} = harness(token());
+
+		await session.restore();
+
+		expect(RestApi.checkAccountCollision).toHaveBeenLastCalledWith("renewed-access");
+		expect(socket.open).toHaveBeenCalledTimes(1);
 	});
 
 	it("applies an end decided by the server even when the device cannot erase the session", async () => {

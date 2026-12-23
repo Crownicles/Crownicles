@@ -117,20 +117,27 @@ function accountActionOutcome(result: WebBrowserAuthSessionResult): AccountActio
 }
 
 /**
- * Dressing of the in-app browser that shows the Keycloak pages.
+ * Dressing of the in-app browser that shows the Keycloak pages, with the palette of the moment since they live outside the React tree.
  *
- * iOS ignores every one of these: its auth session is an `ASWebAuthenticationSession`, already
- * presented as a sheet and offering no styling. They shape the Android custom tab, whose default
- * chrome would otherwise announce a website in the middle of the game.
+ * iOS ignores the colours: its auth session is an `ASWebAuthenticationSession`, already presented as a sheet and
+ * offering no styling. They shape the Android custom tab, whose default chrome would otherwise announce a website
+ * in the middle of the game.
+ *
+ * The ephemeral session is for iOS alone: without it, the system first asks the player whether the game may use a website
+ * to sign in, and an account left signed in to Safari gets in the way of the new one. The mailed link does not need the
+ * cookies: opened in another browser, it asks for an approval and the sheet carries on.
+ *
+ * On Android the tab stays in the task of the game: a player coming back from their mails through the game's icon finds the
+ * page waiting for the link. In a task of its own, they would find the welcome screen, its buttons still busy, instead.
  */
-/** Read when the browser opens: the auth pages live outside the React tree, so they take the palette of the moment. */
-function browserPresentation(prompt: AuthPrompt): AuthRequestPromptOptions {
+function browserPresentation(): AuthRequestPromptOptions {
 	const colors = PALETTES[resolveScheme(storedThemePreference(), Appearance.getColorScheme())];
 	return {
 		toolbarColor: colors.paper,
 		controlsColor: colors.ink,
 		showTitle: false,
-		...prompt === AUTH_PROMPTS.LOGIN ? { preferEphemeralSession: true } : {}
+		preferEphemeralSession: true,
+		createTask: false
 	};
 }
 
@@ -243,7 +250,7 @@ export class KeycloakAuth {
 		};
 		const request = KeycloakAuth.authRequest(entryParams, ACCOUNT_ACTION_SCOPES);
 		const url = await request.makeAuthUrlAsync(getDiscovery());
-		const result = await openAuthSessionAsync(url, getRedirectUri(), browserPresentation(entryParams.prompt));
+		const result = await openAuthSessionAsync(url, getRedirectUri(), browserPresentation());
 		if (result.type === "success" && queryParameter(result.url, "kc_action_status") !== undefined) {
 			await KeycloakAuth.confirmActionAccount(result.url, request, {
 				action, target
@@ -336,7 +343,7 @@ export class KeycloakAuth {
 
 	private static async authorize(entryParams: AuthorizationParameters): Promise<KeycloakOAuth2Token> {
 		const request = KeycloakAuth.authRequest(entryParams, SESSION_SCOPES);
-		const result = await request.promptAsync(getDiscovery(), browserPresentation(entryParams.prompt));
+		const result = await request.promptAsync(getDiscovery(), browserPresentation());
 
 		if (result.type !== "success") {
 			throw failureOfAuthResult(result);

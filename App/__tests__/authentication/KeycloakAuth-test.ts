@@ -155,7 +155,9 @@ describe("KeycloakAuth", () => {
 			},
 			usePKCE: true
 		});
-		expect(mockPromptAsync.mock.calls.at(-1)?.[1]).not.toHaveProperty("preferEphemeralSession");
+		expect(mockPromptAsync).toHaveBeenCalledWith(expect.any(Object), expect.objectContaining({
+			preferEphemeralSession: true, createTask: false
+		}));
 	});
 
 	it("asks Keycloak for the pages in the language of the app", async () => {
