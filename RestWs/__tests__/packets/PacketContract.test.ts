@@ -119,6 +119,7 @@ describe("packet contracts", () => {
 			availableClass: true,
 			classStats: true,
 			classKind: true,
+			scenery: true,
 			recruitingGuild: true,
 			guildRecruitmentSettings: true,
 			cookingMenu: true,

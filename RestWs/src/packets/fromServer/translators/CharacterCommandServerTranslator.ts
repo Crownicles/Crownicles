@@ -4,6 +4,7 @@ import { CommandRarityPacketRes } from "../../../../../Lib/src/packets/commands/
 import {
 	CommandBlessingPacketRes, RequirementOracleNotMetPacket
 } from "../../../../../Lib/src/packets/commands/CommandBlessingPacket";
+import { BlessingConstants } from "../../../../../Lib/src/constants/BlessingConstants";
 import { RarityRes } from "../../../../../WsPackets/src/fromServer/character/RarityRes";
 import { BlessingRes } from "../../../../../WsPackets/src/fromServer/character/BlessingRes";
 import { CommandRejected } from "../../../../../WsPackets/src/fromServer/common/CommandRejected";
@@ -22,10 +23,12 @@ export default class CharacterCommandServerTranslator {
 		const {
 			lastTriggeredByKeycloakId, topContributorKeycloakId, ...data
 		} = packet;
-		const [lastTriggeredBy, topContributor] = await Promise.all([resolvePlayerName(lastTriggeredByKeycloakId), resolvePlayerName(topContributorKeycloakId)]);
+		const triggeredBySky = lastTriggeredByKeycloakId === BlessingConstants.SKY_TRIGGER;
+		const [lastTriggeredBy, topContributor] = await Promise.all([triggeredBySky ? null : resolvePlayerName(lastTriggeredByKeycloakId), resolvePlayerName(topContributorKeycloakId)]);
 		return asyncMakeFromServerPacket(BlessingRes, {
 			...data,
 			...lastTriggeredBy ? { lastTriggeredBy } : {},
+			...triggeredBySky ? { triggeredBySky } : {},
 			...topContributor ? { topContributor } : {}
 		});
 	}

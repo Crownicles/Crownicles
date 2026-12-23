@@ -70,7 +70,15 @@ export function unfoldSmallEventOutcome(corePacket: CorePacket): CorePacket[] {
 	if (corePacket.name !== ReactionCollectorCreationPacket.name) {
 		return [corePacket];
 	}
-	const { data } = corePacket.packet as ReactionCollectorCreationPacket;
+	const {
+		data, sceneries
+	} = corePacket.packet as ReactionCollectorCreationPacket;
 	const outcome = FOLDED_OUTCOMES.get(data.type)?.(data.data) ?? null;
-	return outcome ? [outcome, corePacket] : [corePacket];
+	if (!outcome) {
+		return [corePacket];
+	}
+
+	// The outcome happened where the question is asked
+	Object.assign(outcome.packet, sceneries ? { sceneries } : {});
+	return [outcome, corePacket];
 }

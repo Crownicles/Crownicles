@@ -3,7 +3,12 @@ import { ExpeditionLocationType } from "../fromServer/pet/PetRes";
 import { MaterialQuantity } from "./MaterialQuantity";
 
 export type PetBasicInfo = {
-	petTypeId: number; petSex: PetSex; petNickname?: string;
+	petTypeId: number;
+	petSex: PetSex;
+	petNickname?: string;
+
+	/** The pet kept the colors of an aurora. */
+	iridescent?: boolean;
 };
 export type ExpeditionLocation = {
 	mapLocationId?: number; locationType: ExpeditionLocationType; isDistantExpedition?: boolean;

@@ -3,7 +3,8 @@ export const QUEST_IDS = {
 	SEEDS: "seeds",
 	SEALED_LETTER: "sealedLetter",
 	COOKING_RECIPES: "cookingRecipes",
-	VEIL_TALISMAN: "veilTalisman"
+	VEIL_TALISMAN: "veilTalisman",
+	SKY_NOTEBOOK: "skyNotebook"
 } as const;
 export type QuestId = typeof QUEST_IDS[keyof typeof QUEST_IDS];
 

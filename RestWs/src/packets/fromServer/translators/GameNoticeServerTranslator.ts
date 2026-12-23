@@ -28,7 +28,7 @@ export default class GameNoticeServerTranslator {
 	@fromServerTranslator(PlayerReceivePetPacket, GameNoticeRes)
 	public static pet(_context: PacketContext, packet: PlayerReceivePetPacket): Promise<GameNoticeRes> {
 		return tell({
-			type: GAME_NOTICES.PET_RECEIVED, petTypeId: packet.petTypeId, petSex: packet.petSex, place: placeOf(packet)
+			type: GAME_NOTICES.PET_RECEIVED, petTypeId: packet.petTypeId, petSex: packet.petSex, place: placeOf(packet), ...packet.iridescent ? { iridescent: true } : {}
 		});
 	}
 

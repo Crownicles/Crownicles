@@ -13,6 +13,9 @@ export class BlessingRes extends FromServerPacket {
 
 	public lastTriggeredBy?: string;
 
+	/** A star passing close to the Earth filled the pool by itself: no player is to thank. */
+	public triggeredBySky?: boolean;
+
 	public topContributor?: string;
 
 	public topContributorAmount?: number;

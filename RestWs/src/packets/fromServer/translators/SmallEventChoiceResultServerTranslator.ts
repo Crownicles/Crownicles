@@ -2,6 +2,7 @@ import { PacketContext } from "../../../../../Lib/src/packets/CrowniclesPacket";
 import {
 	SmallEventAltarContributedPacket, SmallEventAltarNoContributionPacket
 } from "../../../../../Lib/src/packets/smallEvents/SmallEventAltarPacket";
+import { SmallEventWithKarma } from "../../../../../Lib/src/packets/smallEvents/SmallEventPacket";
 import { SmallEventBadPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventBadPetPacket";
 import { SmallEventCartPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventCartPacket";
 import { SmallEventFightPetPacket } from "../../../../../Lib/src/packets/smallEvents/SmallEventFightPetPacket";
@@ -41,8 +42,13 @@ import { RecipeShopSource } from "../../../../../Lib/src/packets/interaction/Rea
 import { toRecipeShopSource } from "../collectors/mappings/SmallEventCollectorMappings";
 import { fromServerTranslator } from "../FromServerTranslator";
 
-function makeResult(result: SmallEventChoiceResult): Promise<SmallEventChoiceResultRes> {
-	return asyncMakeFromServerPacket(SmallEventChoiceResultRes, { result });
+/** The place the player answered in and what the choice did to their karma come along with every result. */
+function makeResult(packet: SmallEventWithKarma, result: SmallEventChoiceResult): Promise<SmallEventChoiceResultRes> {
+	return asyncMakeFromServerPacket(SmallEventChoiceResultRes, {
+		result,
+		...packet.sceneries ? { sceneries: [...packet.sceneries] } : {},
+		...packet.karma ? { karma: packet.karma } : {}
+	});
 }
 
 type GobletsResult = Extract<SmallEventChoiceResult, { event: "goblets" }>;
@@ -117,42 +123,42 @@ function petFoodOutcome(outcome: string): PetFoodResult["outcome"] {
 export default class SmallEventChoiceResultServerTranslator {
 	@fromServerTranslator(SmallEventAltarNoContributionPacket, SmallEventChoiceResultRes)
 	public static altarNotContributed(_context: PacketContext, packet: SmallEventAltarNoContributionPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "altar", outcome: "notContributed", amount: packet.amount, current: packet.newPoolAmount, threshold: packet.poolThreshold, canAfford: packet.hasEnoughMoney
 		});
 	}
 
 	@fromServerTranslator(SmallEventAltarContributedPacket, SmallEventChoiceResultRes)
 	public static altarContributed(_context: PacketContext, packet: SmallEventAltarContributedPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
-			event: "altar", outcome: "contributed", amount: packet.amount, current: packet.newPoolAmount, threshold: packet.poolThreshold, blessingTriggered: packet.blessingTriggered, blessingType: packet.blessingType, bonusGems: packet.bonusGems, bonusItemGiven: packet.bonusItemGiven, badgeAwarded: packet.badgeAwarded
+		return makeResult(packet, {
+			event: "altar", outcome: "contributed", amount: packet.amount, current: packet.newPoolAmount, threshold: packet.poolThreshold, blessingTriggered: packet.blessingTriggered, blessingType: packet.blessingType, bonusGems: packet.bonusGems, bonusItemGiven: packet.bonusItemGiven, badgeAwarded: packet.badgeAwarded, ...packet.stonesVibrating ? { stonesVibrating: true } : {}
 		});
 	}
 
 	@fromServerTranslator(SmallEventBadPetPacket, SmallEventChoiceResultRes)
 	public static badPet(_context: PacketContext, packet: SmallEventBadPetPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "badPet", outcome: "resolved", loveLost: packet.loveLost, actionId: badPetActionId(packet.interactionType), petId: packet.petId, sex: petSex(packet.sex), ...packet.petNickname === undefined ? {} : { petNickname: packet.petNickname }
 		});
 	}
 
 	@fromServerTranslator(SmallEventCartPacket, SmallEventChoiceResultRes)
 	public static cart(_context: PacketContext, packet: SmallEventCartPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "cart", outcome: "resolved", accepted: packet.travelDone.isAccepted, canAfford: packet.travelDone.hasEnoughMoney, isScam: packet.isScam, isDisplayed: packet.isDisplayed, pointsWon: packet.pointsWon
 		});
 	}
 
 	@fromServerTranslator(SmallEventFightPetPacket, SmallEventChoiceResultRes)
 	public static fightPet(_context: PacketContext, packet: SmallEventFightPetPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "fightPet", outcome: packet.isSuccess ? "success" : "failure", actionId: packet.fightPetActionId, isFemale: packet.isFemale
 		});
 	}
 
 	@fromServerTranslator(SmallEventGardenerPacket, SmallEventChoiceResultRes)
 	public static gardener(_context: PacketContext, packet: SmallEventGardenerPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "gardener",
 			outcome: "resolved",
 			interactionName: packet.interactionName,
@@ -169,91 +175,91 @@ export default class SmallEventChoiceResultServerTranslator {
 
 	@fromServerTranslator(SmallEventGoToPVEIslandAcceptPacket, SmallEventChoiceResultRes)
 	public static pveIslandAccepted(_context: PacketContext, packet: SmallEventGoToPVEIslandAcceptPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "pveIsland", outcome: "accepted", alone: packet.alone, pointsWon: packet.pointsWon
 		});
 	}
 
 	@fromServerTranslator(SmallEventGoToPVEIslandNotEnoughGemsPacket, SmallEventChoiceResultRes)
-	public static pveIslandCannotBuy(_context: PacketContext, _packet: SmallEventGoToPVEIslandNotEnoughGemsPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+	public static pveIslandCannotBuy(_context: PacketContext, packet: SmallEventGoToPVEIslandNotEnoughGemsPacket): Promise<SmallEventChoiceResultRes> {
+		return makeResult(packet, {
 			event: "pveIsland", outcome: "notEnoughGems"
 		});
 	}
 
 	@fromServerTranslator(SmallEventGobletsGamePacket, SmallEventChoiceResultRes)
 	public static goblets(_context: PacketContext, packet: SmallEventGobletsGamePacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "goblets", outcome: "resolved", malus: gobletsMalus(packet.malus), goblet: gobletId(packet.goblet), value: packet.value, ...packet.extraDamage ? { extraDamage: packet.extraDamage } : {}
 		});
 	}
 
 	@fromServerTranslator(SmallEventInteractOtherPlayersAcceptToGivePoorPacket, SmallEventChoiceResultRes)
-	public static interactPoorDonated(_context: PacketContext, _packet: SmallEventInteractOtherPlayersAcceptToGivePoorPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+	public static interactPoorDonated(_context: PacketContext, packet: SmallEventInteractOtherPlayersAcceptToGivePoorPacket): Promise<SmallEventChoiceResultRes> {
+		return makeResult(packet, {
 			event: "interactPoor", outcome: "donated"
 		});
 	}
 
 	@fromServerTranslator(SmallEventArenaVeteranDuelPacket, SmallEventChoiceResultRes)
 	public static arenaVeteranDuel(_context: PacketContext, packet: SmallEventArenaVeteranDuelPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "arenaVeteranDuel", outcome: packet.outcome
 		});
 	}
 
 	@fromServerTranslator(SmallEventLimogesPacket, SmallEventChoiceResultRes)
 	public static limoges(_context: PacketContext, packet: SmallEventLimogesPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "limoges", outcome: packet.isSuccess ? "success" : "failure", shouldHaveAccepted: packet.shouldHaveAccepted, ...packet.reward === undefined ? {} : { reward: { ...packet.reward } }, ...packet.penalty === undefined ? {} : { penalty: { ...packet.penalty } }, ...packet.extraDamage ? { extraDamage: packet.extraDamage } : {}
 		});
 	}
 
 	@fromServerTranslator(SmallEventPetFoodPacket, SmallEventChoiceResultRes)
 	public static petFood(_context: PacketContext, packet: SmallEventPetFoodPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "petFood", outcome: petFoodOutcome(packet.outcome), foodType: packet.foodType, petSex: petSex(packet.petSex), loveChange: packet.loveChange, ...packet.timeLost === undefined ? {} : { timeLostMinutes: packet.timeLost }
 		});
 	}
 
 	@fromServerTranslator(SmallEventRecipeShopAcceptedPacket, SmallEventChoiceResultRes)
 	public static recipeAccepted(_context: PacketContext, packet: SmallEventRecipeShopAcceptedPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "recipeShop", outcome: "accepted", source: recipeShopSource(packet.source), recipe: packet.recipe, recipeCost: packet.recipeCost
 		});
 	}
 
 	@fromServerTranslator(SmallEventRecipeShopCannotBuyPacket, SmallEventChoiceResultRes)
 	public static recipeCannotBuy(_context: PacketContext, packet: SmallEventRecipeShopCannotBuyPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+		return makeResult(packet, {
 			event: "recipeShop", outcome: "cannotBuy", source: recipeShopSource(packet.source)
 		});
 	}
 
 	@fromServerTranslator(SmallEventShopAcceptPacket, SmallEventChoiceResultRes)
-	public static shopPurchased(_context: PacketContext, _packet: SmallEventShopAcceptPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+	public static shopPurchased(_context: PacketContext, packet: SmallEventShopAcceptPacket): Promise<SmallEventChoiceResultRes> {
+		return makeResult(packet, {
 			event: "shop", outcome: "purchased"
 		});
 	}
 
 	@fromServerTranslator(SmallEventShopCannotBuyPacket, SmallEventChoiceResultRes)
-	public static shopCannotBuy(_context: PacketContext, _packet: SmallEventShopCannotBuyPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+	public static shopCannotBuy(_context: PacketContext, packet: SmallEventShopCannotBuyPacket): Promise<SmallEventChoiceResultRes> {
+		return makeResult(packet, {
 			event: "shop", outcome: "cannotBuy"
 		});
 	}
 
 	@fromServerTranslator(SmallEventEpicItemShopAcceptPacket, SmallEventChoiceResultRes)
-	public static epicShopPurchased(_context: PacketContext, _packet: SmallEventEpicItemShopAcceptPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+	public static epicShopPurchased(_context: PacketContext, packet: SmallEventEpicItemShopAcceptPacket): Promise<SmallEventChoiceResultRes> {
+		return makeResult(packet, {
 			event: "epicShop", outcome: "purchased"
 		});
 	}
 
 	@fromServerTranslator(SmallEventEpicItemShopCannotBuyPacket, SmallEventChoiceResultRes)
-	public static epicShopCannotBuy(_context: PacketContext, _packet: SmallEventEpicItemShopCannotBuyPacket): Promise<SmallEventChoiceResultRes> {
-		return makeResult({
+	public static epicShopCannotBuy(_context: PacketContext, packet: SmallEventEpicItemShopCannotBuyPacket): Promise<SmallEventChoiceResultRes> {
+		return makeResult(packet, {
 			event: "epicShop", outcome: "cannotBuy"
 		});
 	}

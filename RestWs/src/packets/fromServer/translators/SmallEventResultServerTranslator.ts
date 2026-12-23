@@ -8,6 +8,12 @@ import { InteractOtherPlayerInteraction } from "../../../../../Lib/src/packets/s
 import { resolvePlayerName } from "../PlayerDisplay";
 import { BaseMission } from "../../../../../Lib/src/types/CompletedMission";
 import { missionData } from "../MissionDisplay";
+import {
+	skyAsteroid, skyEventView
+} from "../SkyDisplay";
+import {
+	SkyAsteroid, SkyEventView
+} from "../../../../../Lib/src/types/SkyEvent";
 
 /** Player identifiers stay on the server: the front end only ever receives the name they stand for. */
 const PLAYER_NAME_FIELDS: Record<string, string> = {
@@ -28,8 +34,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** Core objects that already have a WebSocket shape travel in that shape. */
-const OBJECT_FIELDS: Record<string, Record<string, (value: Record<string, unknown>) => unknown>> = {
-	SmallEventFindMissionPacket: { mission: value => missionData(value as BaseMission) }
+const OBJECT_FIELDS: Record<string, Record<string, (value: unknown) => unknown>> = {
+	SmallEventFindMissionPacket: { mission: value => missionData(value as BaseMission) },
+	SmallEventSpacePacket: {
+		fireball: value => skyEventView(value as SkyEventView),
+		dayObject: value => skyAsteroid(value as SkyAsteroid),
+		agenda: value => (value as SkyEventView[]).map(skyEventView)
+	}
 };
 
 /** Values a story quotes without its packet carrying them: the app reads them here rather than keep its own copy. */
@@ -87,7 +98,7 @@ function objectFields(eventName: string, source: Record<string, unknown>): Small
 	const objects: SmallEventResultData = {};
 	for (const [field, convert] of Object.entries(OBJECT_FIELDS[eventName] ?? {})) {
 		const value = source[field];
-		const converted = isRecord(value) ? wireValue(convert(value)) : undefined;
+		const converted = isScalar(value ?? null) ? undefined : wireValue(convert(value));
 		if (converted !== undefined) {
 			objects[field] = converted;
 		}

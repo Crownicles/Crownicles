@@ -157,6 +157,7 @@ export function mapCollectorCreation(packet: ReactionCollectorCreationPacket): R
 	return makeFromServerPacket(ReactionCollectorCreation, {
 		id: packet.id,
 		endTime: packet.endTime,
+		...packet.sceneries ? { sceneries: [...packet.sceneries] } : {},
 
 		// Spread rather than assign: passing undefined would overwrite the default of the packet class
 		...mapCollectorContent(packet)

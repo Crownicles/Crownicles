@@ -11,6 +11,7 @@ const OPTIONAL_INVENTORY_FIELDS = [
 	"hasCloneTalisman",
 	"hasRemoteHarvestTalisman",
 	"hasVeilTalisman",
+	"specialItems",
 	"dailyBonusAvailableAt"
 ] as const satisfies (keyof CommandInventoryPacketRes)[];
 

@@ -47,7 +47,8 @@ function translatePet(pet: NonNullable<ProfilePlayerData["pet"]>): ProfilePet {
 		sex: pet.sex,
 		rarity: pet.rarity,
 		typeId: pet.typeId,
-		nickname: pet.nickname
+		nickname: pet.nickname,
+		...pet.iridescent ? { iridescent: true } : {}
 	};
 }
 

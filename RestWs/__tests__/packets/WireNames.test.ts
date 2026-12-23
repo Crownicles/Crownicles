@@ -87,6 +87,8 @@ const WIRE_NAMES = [
 	"EquipActionReq",
 	"EquipActionRes",
 	"EquipNoItemRes",
+	"SkyObserveReq",
+	"SkyObserveRes",
 	"SellReq",
 	"SellRes",
 	"SellNoItemRes",

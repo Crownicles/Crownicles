@@ -65,6 +65,8 @@ type Pet = {
 	rarity: number;
 
 	nickname: string;
+
+	iridescent?: boolean;
 };
 
 type FightRanking = {

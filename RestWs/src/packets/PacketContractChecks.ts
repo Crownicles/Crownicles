@@ -120,6 +120,8 @@ import { ValueAndMax } from "../../../WsPackets/src/objects/ValueAndMax";
 import { CommandClassesInfoPacketRes } from "../../../Lib/src/packets/commands/CommandClassesInfoPacket";
 import { ReactionCollectorChangeClassDetails } from "../../../Lib/src/packets/interaction/ReactionCollectorChangeClass";
 import { ClassStats as LibClassStats } from "../../../Lib/src/types/ClassStats";
+import { Scenery as LibScenery } from "../../../Lib/src/types/Biome";
+import { Scenery } from "../../../WsPackets/src/objects/Scenery";
 import { ClassKind as LibClassKind } from "../../../Lib/src/types/ClassKind";
 import { CookingMenuSnapshot } from "../../../Lib/src/types/CookingTypes";
 import {
@@ -280,20 +282,22 @@ type ReportTokenMerchantCharityAlreadyUsedContract = Assert<IsEqual<
 	WireShape<CommandReportTokenMerchantCharityAlreadyUsedRes>,
 	WireShape<WirePacketFields<ReportTokenMerchantCharityAlreadyUsedRes>>
 >>;
+
+/** No text of the lottery depends on the place: its sceneries stay on the server. */
 type SmallEventLotteryNoAnswerContract = Assert<IsEqual<
-	WireShape<SmallEventLotteryNoAnswerPacket>,
+	WireShape<Omit<SmallEventLotteryNoAnswerPacket, "sceneries">>,
 	WireShape<WirePacketFields<SmallEventLotteryNoAnswerRes>>
 >>;
 type SmallEventLotteryPoorContract = Assert<IsEqual<
-	WireShape<SmallEventLotteryPoorPacket>,
+	WireShape<Omit<SmallEventLotteryPoorPacket, "sceneries">>,
 	WireShape<WirePacketFields<SmallEventLotteryPoorRes>>
 >>;
 type SmallEventLotteryWinContract = Assert<IsEqual<
-	WireShape<SmallEventLotteryWinPacket>,
+	WireShape<Omit<SmallEventLotteryWinPacket, "sceneries">>,
 	WireShape<WirePacketFields<SmallEventLotteryWinRes>>
 >>;
 type SmallEventLotteryLoseContract = Assert<IsEqual<
-	WireShape<SmallEventLotteryLosePacket>,
+	WireShape<Omit<SmallEventLotteryLosePacket, "sceneries">>,
 	WireShape<WirePacketFields<SmallEventLotteryLoseRes>>
 >>;
 type CollectorsResponseKeysContract = Assert<SameKeys<
@@ -327,6 +331,8 @@ type ValueAndMaxContract = Assert<IsEqual<WireShape<CommandProfilePacketRes["pla
 type ClassesInfoContract = Assert<IsEqual<WireShape<CommandClassesInfoPacketRes>, WireShape<WirePacketFields<ClassesInfoRes>>>>;
 type AvailableClassContract = Assert<IsEqual<WireShape<ReactionCollectorChangeClassDetails>, WireShape<AvailableClass>>>;
 type ClassStatsContract = Assert<IsEqual<WireShape<LibClassStats>, WireShape<ClassStats>>>;
+/** The app picks its texts by the name of the scenery: one added to the game has to be known by the wire. */
+type SceneryContract = Assert<IsEqual<LibScenery, Scenery>>;
 type ClassKindContract = Assert<IsEqual<LibClassKind, ClassKind>>;
 type RecruitingGuildContract = Assert<IsEqual<WireShape<LibRecruitingGuild>, WireShape<RecruitingGuild>>>;
 type GuildRecruitmentSettingsContract = Assert<IsEqual<WireShape<LibGuildRecruitmentSettings>, WireShape<GuildRecruitmentSettings>>>;
@@ -356,6 +362,7 @@ export const packetContractChecks: {
 	availableClass: AvailableClassContract;
 	classStats: ClassStatsContract;
 	classKind: ClassKindContract;
+	scenery: SceneryContract;
 	recruitingGuild: RecruitingGuildContract;
 	guildRecruitmentSettings: GuildRecruitmentSettingsContract;
 	cookingMenu: CookingMenuContract;
@@ -423,6 +430,7 @@ export const packetContractChecks: {
 	availableClass: true,
 	classStats: true,
 	classKind: true,
+	scenery: true,
 	recruitingGuild: true,
 	guildRecruitmentSettings: true,
 	cookingMenu: true,

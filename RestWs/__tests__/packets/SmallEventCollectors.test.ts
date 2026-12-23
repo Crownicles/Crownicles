@@ -68,7 +68,7 @@ describe("small-event collector mappings", () => {
 		};
 
 		const packets: [string, ReactionCollectorCreationPacket][] = [
-			[SMALL_EVENT_DATA_KINDS.ALTAR, new ReactionCollectorAltar([1, 5], 10, 100).creationPacket("altar", END_TIME)],
+			[SMALL_EVENT_DATA_KINDS.ALTAR, new ReactionCollectorAltar([1, 5], {amount: 10, threshold: 100}, true).creationPacket("altar", END_TIME)],
 			[SMALL_EVENT_DATA_KINDS.BAD_PET, new ReactionCollectorBadPetSmallEvent({petId: 2, sex: "m", petNickname: "Milo"}, [badPetReaction]).creationPacket("bad-pet", END_TIME)],
 			[SMALL_EVENT_DATA_KINDS.CART, new ReactionCollectorCart({isDisplayed: true, id: 4, type: "vi"}, 200).creationPacket("cart", END_TIME)],
 			[SMALL_EVENT_DATA_KINDS.FIGHT_PET, new ReactionCollectorFightPet(4, false, [fightPetReaction]).creationPacket("fight-pet", END_TIME)],
@@ -95,7 +95,7 @@ describe("small-event collector mappings", () => {
 	});
 
 	it("keeps altar contributions in the positions sent by Core", () => {
-		const packet = new ReactionCollectorAltar([1, 5], 10, 100).creationPacket("altar", END_TIME);
+		const packet = new ReactionCollectorAltar([1, 5], {amount: 10, threshold: 100}, true).creationPacket("altar", END_TIME);
 		const mapped = map(packet);
 
 		expect(mapped.reactions.map(reaction => reaction.type)).toStrictEqual([

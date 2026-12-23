@@ -49,6 +49,7 @@ import {
 } from "../../../../../../WsPackets/src/fromServer/collectors";
 import { PetSex } from "../../../../../../WsPackets/src/objects/OwnedPet";
 import { maskedChoices } from "../MaskedChoices";
+import { presentFields } from "../../PresentFields";
 import {
 	DataMapping, defineDataMapping, defineReactionMapping, ReactionMapping
 } from "../CollectorMapping";
@@ -126,7 +127,8 @@ export const smallEventReactionMappings: ReactionMapping[] = [
 export const smallEventDataMappings: DataMapping[] = [
 	defineDataMapping(ReactionCollectorAltarData, SMALL_EVENT_DATA_KINDS.ALTAR, data => ({
 		poolAmount: data.poolAmount,
-		poolThreshold: data.poolThreshold
+		poolThreshold: data.poolThreshold,
+		stonesVibrating: data.stonesVibrating
 	})),
 	defineDataMapping(ReactionCollectorBadPetSmallEventData, SMALL_EVENT_DATA_KINDS.BAD_PET, data => {
 		const sex = toPetSex(data.sex);
@@ -182,16 +184,20 @@ export const smallEventDataMappings: DataMapping[] = [
 		monsterId: data.monsterId,
 		monsterLevel: data.monsterLevel,
 		energy: { ...data.energy },
-		affection: data.affection
+		affection: data.affection,
+		rivalIntroduced: data.rivalIntroduced,
+		alreadyWounded: data.alreadyWounded
 	})),
 	defineDataMapping(ReactionCollectorShopSmallEventData, SMALL_EVENT_DATA_KINDS.SHOP, data => ({
 		item: data.item,
-		price: data.price
+		price: data.price,
+		...presentFields(data, ["karmaReaction"])
 	})),
 	defineDataMapping(ReactionCollectorEpicShopSmallEventData, SMALL_EVENT_DATA_KINDS.EPIC_SHOP, data => ({
 		item: data.item,
 		price: data.price,
-		tip: data.tip
+		tip: data.tip,
+		...presentFields(data, ["karmaReaction"])
 	})),
 	defineDataMapping(ReactionCollectorRecipeShopSmallEventData, SMALL_EVENT_DATA_KINDS.RECIPE_SHOP, data => {
 		const source = toRecipeShopSource(data.source);

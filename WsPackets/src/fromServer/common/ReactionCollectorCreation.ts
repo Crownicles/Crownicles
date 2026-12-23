@@ -2,6 +2,7 @@ import { FromServerPacket } from "../FromServerPacket";
 import {
 	ReactionCollectorData, ReactionCollectorReaction
 } from "../collectors";
+import { Scenery } from "../../objects/Scenery";
 
 export class ReactionCollectorCreation extends FromServerPacket {
 	public static readonly wireName = "ReactionCollectorCreation";
@@ -16,4 +17,7 @@ export class ReactionCollectorCreation extends FromServerPacket {
 	reactions!: ReactionCollectorReaction[];
 
 	endTime!: number;
+
+	/** What surrounds the player when a small event asks the question, absent outside the continent. */
+	sceneries?: Scenery[];
 }

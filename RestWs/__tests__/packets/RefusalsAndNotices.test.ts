@@ -56,6 +56,7 @@ describe("what happens on the side of an action", () => {
 
 	it.each([
 		[makePacket(PlayerReceivePetPacket, {...pet, giveInPlayerInv: true}), {type: "petReceived", petTypeId: 4, petSex: "f", place: "player"}],
+		[makePacket(PlayerReceivePetPacket, {...pet, giveInPlayerInv: true, iridescent: true}), {type: "petReceived", petTypeId: 4, petSex: "f", place: "player", iridescent: true}],
 		[makePacket(PlayerReceivePetPacket, {...pet, giveInGuild: true}), {type: "petReceived", petTypeId: 4, petSex: "f", place: "shelter"}],
 		[makePacket(PlayerReceivePetPacket, {...pet, noRoomInGuild: true}), {type: "petReceived", petTypeId: 4, petSex: "f", place: "nowhere"}],
 		[makePacket(GuildLevelUpPacket, {guildName: "Aurore", level: 12}), {type: "guildLevelUp", guildName: "Aurore", level: 12}],

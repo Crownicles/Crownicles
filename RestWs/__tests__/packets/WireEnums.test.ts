@@ -14,6 +14,17 @@ import {GARDENER_ADVICE, SEED_CONDITION_FAILURE, SEED_CONDITION_SUCCESS} from ".
 import {
 	ACTIVITY_EXITS, AFFECTION_TRIGGERS, ALTERATION_END_CAUSES, ALTERATION_REMEDIES, HEALTH_ALERTS, REMEDY_SOURCES, SET_OFF_REFUSALS
 } from "../../../WsPackets/src/objects/Affection";
+import {
+	ASTEROID_SIZES, AURORA_BANDS, ECLIPSE_BODIES as LibEclipseBodies, ECLIPSE_KINDS as LibEclipseKinds,
+	MOON_PHASES as LibMoonPhases, SKY_EVENT_TYPES as LibSkyEventTypes
+} from "../../../Lib/src/constants/SkyConstants";
+import {
+	ASTEROID_SIZE_IDS, ECLIPSE_BODIES, ECLIPSE_KINDS, LIT_AURORA_BANDS, MOON_PHASES, SKY_EVENT_TYPES
+} from "../../../WsPackets/src/objects/Sky";
+import {KARMA_PRICE_REACTIONS as LibKarmaPriceReactions} from "../../../Lib/src/constants/KarmaConstants";
+import {KARMA_PRICE_REACTIONS} from "../../../WsPackets/src/objects/KarmaPriceReaction";
+import {SPECIAL_ITEMS as LibSpecialItems} from "../../../Lib/src/types/SpecialItem";
+import {SPECIAL_ITEMS} from "../../../WsPackets/src/objects/SpecialItem";
 import {QUEST_IDS, QUEST_UPDATE_KINDS} from "../../../WsPackets/src/objects/Quest";
 import {GARDENER_CONDITION_KEYS} from "../../../WsPackets/src/fromServer/collectors";
 import {
@@ -138,6 +149,14 @@ describe("wire enums mirror their back-end counterpart", () => {
 		["AffectionTriggers", AFFECTION_TRIGGERS, LibAffectionTriggers],
 		["SetOffRefusals", SET_OFF_REFUSALS, LibSetOffRefusals],
 		["HealthAlerts", HEALTH_ALERTS, LibHealthAlerts],
+		["SkyEventTypes", SKY_EVENT_TYPES, LibSkyEventTypes],
+		["EclipseBodies", ECLIPSE_BODIES, LibEclipseBodies],
+		["EclipseKinds", ECLIPSE_KINDS, LibEclipseKinds],
+		["MoonPhases", MOON_PHASES, LibMoonPhases],
+		["AsteroidSizes", ASTEROID_SIZE_IDS, ASTEROID_SIZES.map(size => size.id)],
+		["LitAuroraBands", LIT_AURORA_BANDS, Object.values(AURORA_BANDS).filter(band => band !== AURORA_BANDS.NONE)],
+		["KarmaPriceReactions", KARMA_PRICE_REACTIONS, LibKarmaPriceReactions],
+		["SpecialItems", SPECIAL_ITEMS, LibSpecialItems],
 		["QuestIds", QUEST_IDS, LibQuestIds],
 		["QuestUpdateKinds", QUEST_UPDATE_KINDS, LibQuestUpdateKinds],
 		["FinalBossIds", FINAL_BOSS_IDS, FightConstants.FINAL_BOSS_MONSTER_IDS],

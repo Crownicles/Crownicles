@@ -2,6 +2,7 @@ import { FromServerPacket } from "../FromServerPacket";
 import { PetSex } from "../../objects/OwnedPet";
 import { RecipeDisplay } from "../../objects/RecipeDisplay";
 import { ExtraDamage } from "../../objects/Affection";
+import { Scenery } from "../../objects/Scenery";
 import type {
 	SmallEventBadPetActionId, SmallEventGobletId, SmallEventRecipeShopSource
 } from "../collectors";
@@ -11,7 +12,7 @@ export type SmallEventChoiceResult =
 		event: "altar"; outcome: "notContributed"; amount: number; current: number; threshold: number; canAfford: boolean;
 	}
 	| {
-		event: "altar"; outcome: "contributed"; amount: number; current: number; threshold: number; blessingTriggered: boolean; blessingType: number; bonusGems: number; bonusItemGiven: boolean; badgeAwarded: boolean;
+		event: "altar"; outcome: "contributed"; amount: number; current: number; threshold: number; blessingTriggered: boolean; blessingType: number; bonusGems: number; bonusItemGiven: boolean; badgeAwarded: boolean; stonesVibrating?: boolean;
 	}
 	| {
 		event: "badPet"; outcome: "resolved"; loveLost: number; actionId: SmallEventBadPetActionId; petId: number; sex: PetSex; petNickname?: string;
@@ -95,4 +96,9 @@ export class SmallEventChoiceResultRes extends FromServerPacket {
 	public static readonly wireName = "SmallEventChoiceResultRes";
 
 	result!: SmallEventChoiceResult;
+
+	sceneries?: Scenery[];
+
+	/** Karma won (positive) or lost (negative) by the choice: only its trend is meant to be shown. */
+	karma?: number;
 }

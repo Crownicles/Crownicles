@@ -5,6 +5,7 @@ import { PetSex } from "../../../objects/OwnedPet";
 import { ItemWithDetails } from "../../../objects/ItemWithDetails";
 import { FighterAffection } from "../../../objects/Fight";
 import { RecipeDisplay } from "../../../objects/RecipeDisplay";
+import { KarmaPriceReaction } from "../../../objects/KarmaPriceReaction";
 
 export const SMALL_EVENT_FOOD_TYPES = {
 	BAD_SMELL: "badSmell",
@@ -105,6 +106,9 @@ declare module "../ReactionCollectorProtocol" {
 		smallEventAltar: {
 			poolAmount: number;
 			poolThreshold: number;
+
+			/** A star makes the Echo Stones vibrate: offerings weigh more in the pool. */
+			stonesVibrating: boolean;
 		};
 		smallEventBadPet: {
 			petId: number;
@@ -170,15 +174,23 @@ declare module "../ReactionCollectorProtocol" {
 
 			/** The affection the duel is fought with, whatever the player's own. */
 			affection: FighterAffection;
+
+			/** The player already met the rival, who is not introduced again. */
+			rivalIntroduced: boolean;
+
+			/** The player is already wounded: the rival does not have to wound them. */
+			alreadyWounded: boolean;
 		};
 		smallEventShop: {
 			item: ItemWithDetails;
 			price: number;
+			karmaReaction?: KarmaPriceReaction;
 		};
 		smallEventEpicShop: {
 			item: ItemWithDetails;
 			price: number;
 			tip: boolean;
+			karmaReaction?: KarmaPriceReaction;
 		};
 		smallEventRecipeShop: {
 			source: SmallEventRecipeShopSource;

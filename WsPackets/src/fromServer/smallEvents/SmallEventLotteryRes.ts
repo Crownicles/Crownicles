@@ -12,6 +12,9 @@ export class SmallEventLotteryNoAnswerRes extends FromServerPacket {
 /** The player could not place the high-stakes lottery bet. */
 export class SmallEventLotteryPoorRes extends FromServerPacket {
 	public static readonly wireName = "SmallEventLotteryPoorRes";
+
+	/** Karma lost by the bluff: only its trend is meant to be shown. */
+	karma?: number;
 }
 
 /** The reward granted after a successful lottery choice. */

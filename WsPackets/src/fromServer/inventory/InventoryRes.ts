@@ -3,6 +3,7 @@ import { MaterialQuantity } from "../../objects/MaterialQuantity";
 import { SupportItem } from "../../objects/SupportItem";
 import { MainItem } from "../../objects/MainItem";
 import { PlantId } from "../../objects/PlantId";
+import { SpecialItemId } from "../../objects/SpecialItem";
 
 /** An item kept in reserve, with what selling it pays right now. */
 export type SellableItem<Item> = {
@@ -59,6 +60,9 @@ export class InventoryRes extends FromServerPacket {
 	hasRemoteHarvestTalisman?: boolean;
 
 	hasVeilTalisman?: boolean;
+
+	/** What the player keeps forever along with the talismans. */
+	specialItems?: SpecialItemId[];
 
 	/** When the daily bonus may be claimed again, absent while it is ready. */
 	dailyBonusAvailableAt?: number;

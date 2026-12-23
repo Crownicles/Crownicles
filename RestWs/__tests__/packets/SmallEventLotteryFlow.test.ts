@@ -46,6 +46,11 @@ describe("lottery result over the WebSocket protocol", () => {
 			level: "hard"
 		});
 
-		expect(await SmallEventLotteryServerTranslator.translateLose(context(), source)).toMatchObject(source);
+		expect(await SmallEventLotteryServerTranslator.translateLose(context(), source)).toMatchObject(JSON.parse(JSON.stringify(source)));
+	});
+
+	it("tells what a bluff did to the karma", async () => {
+		expect(await SmallEventLotteryServerTranslator.translatePoor(context(), makePacket(SmallEventLotteryPoorPacket, {karma: -1}))).toEqual({karma: -1});
+		expect(await SmallEventLotteryServerTranslator.translatePoor(context(), makePacket(SmallEventLotteryPoorPacket, {}))).toEqual({});
 	});
 });
