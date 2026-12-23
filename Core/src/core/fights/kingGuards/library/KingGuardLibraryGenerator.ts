@@ -117,7 +117,7 @@ export const KING_GUARD_PROFILE_SETTINGS: Record<KingGuardProfile, ProfileSettin
 	[KING_GUARD_PROFILES.OPTIMIZED]: {
 		count: 1,
 		rarityOffset: {
-			MIN: 0, MAX: 1
+			MIN: 2, MAX: 2
 		},
 		upgradeOffset: {
 			MIN: ItemConstants.MAX_UPGRADE_LEVEL, MAX: ItemConstants.MAX_UPGRADE_LEVEL
@@ -135,7 +135,7 @@ export const KING_GUARD_PROFILE_SETTINGS: Record<KingGuardProfile, ProfileSettin
 
 /*
  * Calibrated on real players' equipment: about one rarity every 16 levels, starting from common, up to legendary.
- * Mythical items stay an exception even for the strongest players
+ * Mythical items stay an exception even for the strongest players: only the optimized guards wear them
  */
 const EXPECTED_RARITY = {
 	AT_LEVEL_ZERO: 1,

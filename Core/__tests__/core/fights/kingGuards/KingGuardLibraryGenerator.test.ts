@@ -60,7 +60,7 @@ describe("generateKingGuardLibrary", () => {
 		expect(raritiesOf(KING_GUARD_PROFILES.POORLY_EQUIPPED)).toEqual(new Set([ItemRarity.SPECIAL, ItemRarity.EPIC]));
 		expect(raritiesOf(KING_GUARD_PROFILES.AVERAGE)).toEqual(new Set([ItemRarity.LEGENDARY]));
 		expect(raritiesOf(KING_GUARD_PROFILES.WELL_EQUIPPED)).toEqual(new Set([ItemRarity.LEGENDARY]));
-		expect(raritiesOf(KING_GUARD_PROFILES.OPTIMIZED)).toEqual(new Set([ItemRarity.LEGENDARY, ItemRarity.MYTHICAL]));
+		expect(raritiesOf(KING_GUARD_PROFILES.OPTIMIZED)).toEqual(new Set([ItemRarity.MYTHICAL]));
 		expect(highLevelGuards.some(guard => guard.weapon !== guard.armor)).toBe(true);
 	});
 
