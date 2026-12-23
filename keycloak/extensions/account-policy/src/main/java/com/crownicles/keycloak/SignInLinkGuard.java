@@ -19,10 +19,13 @@ public final class SignInLinkGuard extends MagicLinkContinuationLinkActionTokenH
 
     @Override
     public Response handleToken(MagicLinkContinuationActionToken token, ActionTokenContext<MagicLinkContinuationActionToken> context) {
-        if (openedWhereItWasAskedFor(token, context)) {
-            return super.handleToken(token, context);
+        var approval = new SignInApproval(context.getSession());
+        var tab = WaitingTab.of(token);
+        if (!openedWhereItWasAskedFor(token, context)) {
+            return approval.ask(tab);
         }
-        return new SignInApproval(context.getSession()).ask(WaitingTab.of(token));
+        Response confirmed = super.handleToken(token, context);
+        return approval.carryOnHere(tab).orElse(confirmed);
     }
 
     /** The signed cookie of the browser names the very session waiting for the link. */

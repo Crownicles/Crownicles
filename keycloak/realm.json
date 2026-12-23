@@ -11,7 +11,7 @@
   "ssoSessionMaxLifespan": 36000,
   "ssoSessionIdleTimeoutRememberMe": 0,
   "ssoSessionMaxLifespanRememberMe": 0,
-  "offlineSessionIdleTimeout": 2592000,
+  "offlineSessionIdleTimeout": 15552000,
   "offlineSessionMaxLifespanEnabled": false,
   "offlineSessionMaxLifespan": 5184000,
   "clientSessionIdleTimeout": 0,
@@ -20,7 +20,7 @@
   "clientOfflineSessionMaxLifespan": 0,
   "accessCodeLifespan": 60,
   "accessCodeLifespanUserAction": 900,
-  "accessCodeLifespanLogin": 1800,
+  "accessCodeLifespanLogin": 3600,
   "actionTokenGeneratedByAdminLifespan": 43200,
   "actionTokenGeneratedByUserLifespan": 300,
   "oauth2DeviceCodeLifespan": 600,
@@ -2341,9 +2341,17 @@
       "builtIn": false,
       "authenticationExecutions": [
         {
-          "authenticatorFlow": true,
+          "authenticator": "crownicles-browser-release",
+          "authenticatorFlow": false,
           "requirement": "REQUIRED",
           "priority": 0,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "REQUIRED",
+          "priority": 10,
           "autheticatorFlow": true,
           "flowAlias": "crownicles authentication",
           "userSetupAllowed": false
@@ -2533,6 +2541,14 @@
           "userSetupAllowed": false
         },
         {
+          "authenticator": "crownicles-browser-release",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 3,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
           "authenticator": "crownicles-account-target",
           "authenticatorFlow": false,
           "requirement": "REQUIRED",
@@ -2563,6 +2579,14 @@
           "authenticatorFlow": false,
           "requirement": "DISABLED",
           "priority": 0,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "crownicles-pending-sign-up-release",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
           "autheticatorFlow": false,
           "userSetupAllowed": false
         },
@@ -2798,7 +2822,7 @@
       "alias": "crownicles-signin-link",
       "config": {
         "ext-magic-create-nonexistent-user": "false",
-        "TIMEOUT": "15"
+        "TIMEOUT": "30"
       }
     },
     {
@@ -2812,7 +2836,7 @@
       "alias": "crownicles-signup-link",
       "config": {
         "ext-magic-create-nonexistent-user": "false",
-        "TIMEOUT": "15"
+        "TIMEOUT": "30"
       }
     },
     {

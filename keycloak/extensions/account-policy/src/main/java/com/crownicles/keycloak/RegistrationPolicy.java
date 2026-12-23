@@ -21,6 +21,7 @@ import org.keycloak.provider.ProviderConfigProperty;
 public final class RegistrationPolicy implements FormAction, FormActionFactory {
     private static final String ID = "crownicles-registration-policy";
     private static final String USERNAME = "username";
+    private static final String ADDRESS_SIGN = "@";
     private static final String PREFIXES = "forbiddenPrefixes";
     private static final String NAMES = "reservedNames";
     // Bot accounts are named after their Discord ID: a missing configuration must not open that name space
@@ -45,6 +46,11 @@ public final class RegistrationPolicy implements FormAction, FormActionFactory {
             context.validationError(data, List.of(new FormMessage(USERNAME, "crowniclesReservedUsername")));
             return;
         }
+        // Everyone sees the name in the game: a phone suggesting the player's address there must not publish it
+        if (normalized.contains(ADDRESS_SIGN)) {
+            context.validationError(data, List.of(new FormMessage(USERNAME, "crowniclesAddressAsUsername")));
+            return;
+        }
         context.success();
     }
     public void success(FormContext context) {
@@ -52,7 +58,7 @@ public final class RegistrationPolicy implements FormAction, FormActionFactory {
         if (username != null) {
             context.getUser().setSingleAttribute("gameUsername", username.trim());
         }
-        context.getUser().setSingleAttribute("registrationPending", "true");
+        context.getUser().setSingleAttribute(PendingSignUp.ATTRIBUTE, "true");
     }
     public void buildPage(FormContext context, LoginFormsProvider form) {}
     public boolean requiresUser() { return false; }

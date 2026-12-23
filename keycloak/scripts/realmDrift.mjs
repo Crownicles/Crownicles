@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 
 const APPLY_FLAG = "--apply";
-const EXACT_FIELDS = ["registrationAllowed", "resetPasswordAllowed", "verifyEmail", "eventsEnabled"];
+const EXACT_FIELDS = ["registrationAllowed", "resetPasswordAllowed", "verifyEmail", "eventsEnabled", "accessCodeLifespanLogin", "offlineSessionIdleTimeout"];
 const FLOW_BINDINGS = ["browserFlow", "registrationFlow", "resetCredentialsFlow"];
 const REFERENCING_BINDINGS = [...FLOW_BINDINGS, "directGrantFlow", "clientAuthenticationFlow", "dockerAuthenticationFlow", "firstBrokerLoginFlow"];
 const PROVIDER_FLOWS = ["firstBrokerLoginFlowAlias", "postBrokerLoginFlowAlias"];

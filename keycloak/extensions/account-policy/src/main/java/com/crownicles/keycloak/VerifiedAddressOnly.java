@@ -28,6 +28,10 @@ public final class VerifiedAddressOnly extends AbstractIdentityProviderMapper {
         if (!isVerified(context)) {
             context.setEmail(null);
         }
+        else if (context.getEmail() != null) {
+            // The provider proved the address, which a sign-up nobody confirmed never did
+            PendingSignUp.releaseAddress(session, realm, context.getEmail());
+        }
     }
 
     /** Anything but an explicit confirmation, a missing claim included, counts as unverified. */

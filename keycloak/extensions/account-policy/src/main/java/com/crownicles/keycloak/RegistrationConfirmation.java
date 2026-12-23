@@ -12,7 +12,6 @@ import org.keycloak.models.UserModel;
 
 public final class RegistrationConfirmation implements EventListenerProvider, EventListenerProviderFactory {
     private static final String ID = "crownicles-registration-confirmation";
-    private static final String PENDING_ATTRIBUTE = "registrationPending";
     private final KeycloakSession session;
 
     public RegistrationConfirmation() { this.session = null; }
@@ -29,7 +28,7 @@ public final class RegistrationConfirmation implements EventListenerProvider, Ev
         var user = session.users().getUserById(realm, event.getUserId());
         // Checked first: removing marks the cached user for update, and most sign-ins carry no marker
         if (awaitsConfirmation(user)) {
-            user.removeAttribute(PENDING_ATTRIBUTE);
+            user.removeAttribute(PendingSignUp.ATTRIBUTE);
         }
     }
 
@@ -40,7 +39,7 @@ public final class RegistrationConfirmation implements EventListenerProvider, Ev
     }
 
     private static boolean awaitsConfirmation(UserModel user) {
-        return user != null && user.isEmailVerified() && user.getFirstAttribute(PENDING_ATTRIBUTE) != null;
+        return user != null && user.isEmailVerified() && user.getFirstAttribute(PendingSignUp.ATTRIBUTE) != null;
     }
 
     public void onEvent(AdminEvent event, boolean includeRepresentation) {}

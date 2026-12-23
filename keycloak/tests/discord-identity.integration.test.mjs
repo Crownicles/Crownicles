@@ -237,6 +237,8 @@ before(async () => {
 	await admin("", "POST", {
 		realm: REALM, enabled: true, sslRequired: "none", duplicateEmailsAllowed: false, verifyEmail: template.verifyEmail, registrationAllowed: template.registrationAllowed,
 		resetPasswordAllowed: template.resetPasswordAllowed,
+		accessCodeLifespanLogin: template.accessCodeLifespanLogin,
+		offlineSessionIdleTimeout: template.offlineSessionIdleTimeout,
 		smtpServer: {host: "host.docker.internal", port: "11025", from: "proof@example.test", auth: "false"},
 		eventsListeners: template.eventsListeners,
 		registrationFlow: template.registrationFlow,
@@ -937,4 +939,102 @@ test("real Keycloak: the realm drift check covers the sealed attributes, the Dis
 	assert.equal(applied.status, 0, JSON.stringify(applied.report));
 	assert.deepEqual(applied.report.applied.sort(), changed);
 	assert.equal((await admin(profileRoute)).unmanagedAttributePolicy, "ADMIN_EDIT");
+});
+
+/** Fills the sign-up form, in a new browser unless one is given. */
+async function signUp({username, email, jar = new CookieJar()}) {
+	const proof = {verifier: randomUUID().replaceAll("-", "").repeat(2), state: randomUUID()};
+	const url = authorizationUrl({register: true, ...proof});
+	const entry = await pageOf(await browse(jar, url), url, jar);
+	const waiting = await submitForm(entry, entry.document.querySelector("form"), {username, email});
+	return {proof, waiting};
+}
+
+/** Signs up, confirms the address from another browser, and returns the session it ends in. */
+async function completeSignUp(details) {
+	const request = await signUp(details);
+	await approveSignIn(await mailedActionLink(details.email));
+	const completed = await carryOn(request);
+	assert.ok(completed.callback, completed.document?.body.textContent.trim());
+	return exchangeCode(completed.callback, request.proof);
+}
+
+function newPlayer(prefix) {
+	const username = `${prefix}-${randomUUID().slice(0, 8)}`;
+	return {username, email: `${username}@example.test`};
+}
+
+test("real Keycloak: an interrupted sign-up frees its name and its address, a confirmed one keeps both", async () => {
+	const player = newPlayer("interrupted");
+	const mistyped = await signUp({...player, email: `typo-${player.email}`});
+	assert.ok(mistyped.waiting.document.querySelector("#crownicles-link-status"));
+	const closed = await signUp(player);
+	assert.ok(closed.waiting.document.querySelector("#crownicles-link-status"), closed.waiting.document.body.textContent.trim());
+	const session = await completeSignUp(player);
+	const [confirmed] = await admin(`/${REALM}/users?username=${player.username}&exact=true`);
+	assert.equal(confirmed.id, session.sub);
+	const late = await signUp(player);
+	assert.ok(late.waiting.document.querySelector("#input-error-username"));
+	assert.ok(late.waiting.document.querySelector("#input-error-email"));
+	assert.equal((await admin(`/${REALM}/users/${session.sub}`)).id, session.sub);
+});
+
+test("real Keycloak: an address Discord verified is not kept away by a sign-up nobody confirmed", async () => {
+	const player = newPlayer("pending");
+	await signUp(player);
+	profile = {id: "923456789012340031", username: "pending", global_name: "Pending", email: player.email, verified: true};
+	const session = await authorize();
+	assert.equal(session.provider, "discord", session.document?.body.textContent.trim());
+	assert.equal((await admin(`/${REALM}/users/${session.sub}`)).email, player.email);
+});
+
+test("real Keycloak: an email address is refused as the name every player sees", async () => {
+	const {email} = newPlayer("address-as-name");
+	const refused = await signUp({username: email, email});
+	assert.ok(refused.waiting.document.querySelector("#input-error-username"));
+	assert.equal((await admin(`/${REALM}/users?email=${encodeURIComponent(email)}&exact=true`)).length, 0);
+});
+
+test("real Keycloak: a browser still signed in to an account can sign up, then sign in, to another", async () => {
+	const jar = new CookieJar();
+	const first = newPlayer("first");
+	const firstSession = await completeSignUp({...first, jar});
+	const secondSession = await completeSignUp({...newPlayer("second"), jar});
+	assert.notEqual(secondSession.sub, firstSession.sub);
+	const proof = {verifier: randomUUID().replaceAll("-", "").repeat(2), state: randomUUID()};
+	const url = authorizationUrl({credentials: true, ...proof});
+	const entry = await pageOf(await browse(jar, url), url, jar);
+	assert.equal(entry.document.querySelector("#crownicles-link-status"), null, "No link may leave for the previous account before one is chosen");
+	const waiting = await submitForm(entry, entry.document.querySelector("form"), {username: first.username});
+	await approveSignIn(await mailedActionLink(first.email));
+	const completed = await carryOn({waiting});
+	assert.equal((await exchangeCode(completed.callback, proof)).sub, firstSession.sub);
+});
+
+test("real Keycloak: on Android, a link opened in the browser of the game ends the sign-in right there", async () => {
+	const player = newPlayer("android");
+	const userId = await createUser({...player, emailVerified: true, enabled: true});
+	const request = await requestSignInLink(player.email);
+	const {jar} = request.waiting;
+	const opened = await fetch(request.link, {redirect: "manual", headers: {Cookie: await cookieHeader(jar, request.link), "User-Agent": "Mozilla/5.0 (Linux; Android 16) Chrome/140"}});
+	const page = await pageOf(opened, request.link, jar);
+	const completed = await follow(jar, new URL(page.document.querySelector(".crownicles-page-action").href, page.url).href);
+	assert.ok(completed.callback, completed.document?.body.textContent.trim());
+	assert.equal((await exchangeCode(completed.callback, request.proof)).sub, userId);
+});
+
+test("real Keycloak: the page waiting for a Discord link learns that it was confirmed, and only that browser can ask", async () => {
+	const player = newPlayer("linked");
+	await createUser({...player, emailVerified: true, enabled: true});
+	profile = {id: "923456789012340032", username: "linked", global_name: "Linked", email: player.email, verified: true};
+	const choice = await authorize();
+	const waiting = await submitForm(choice, choice.document.querySelector("#kc-register-form"), {submitAction: "linkAccount"});
+	const polling = waiting.document.querySelector("#crownicles-link-status").dataset.polling;
+	const state = async () => (await browse(waiting.jar, polling)).json();
+	assert.deepEqual(await state(), {state: "pending"});
+	assert.equal((await fetch(polling)).status, 404);
+	const confirmation = await openElsewhere(await mailedActionLink(player.email));
+	await follow(confirmation.jar, new URL(confirmation.document.querySelector(".crownicles-page-action").href, confirmation.url).href);
+	assert.deepEqual(await state(), {state: "confirmed"});
+	assert.ok((await carryOn({waiting})).callback);
 });
