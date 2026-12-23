@@ -148,11 +148,15 @@ interface TokenButtonData {
 
 /**
  * Check if the player can use tokens at their current location
- * Tokens can only be used on the main continent (not on boat, not on PVE island, and tutorial completed)
+ * Tokens can only be used on the main continent and on the road leaving the PVE island (not on the boat, not on the PVE island)
  * @param player - The player to check
  */
 export function canUseTokensAtLocation(player: Player): boolean {
-	// Tokens can only be used on the main continent
+	if (Maps.isLeavingPveIsland(player)) {
+		return true;
+	}
+
+	// Otherwise, tokens can only be used on the main continent
 	if (!Maps.isOnContinent(player)) {
 		return false;
 	}

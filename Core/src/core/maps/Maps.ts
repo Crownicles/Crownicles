@@ -154,6 +154,14 @@ export class Maps {
 	}
 
 	/**
+	 * Check if the player is on the road from the PVE island to the pier, before the boat going back to the continent
+	 * @param player
+	 */
+	static isLeavingPveIsland(player: Player): boolean {
+		return MapCache.pveIslandExitMapLinks.includes(player.mapLinkId);
+	}
+
+	/**
 	 * Check if the player is at a final PVE boss location (dead-end island location whose only exit leads to pve_exit)
 	 * @param player
 	 */
