@@ -1862,8 +1862,8 @@
     "meetSirRowan_other": "Obter {{count}} conselhos de luta de Sir Rowan",
     "meetTalvar": "Conheça Talvar",
     "meetVelanna": "Conheça a Velanna",
-    "meetOracle": "Conheça um oráculo",
-    "meetAllOracles": "Conheça os dois oráculos",
+    "meetOracle": "Conheça o Oráculo ou o astrónomo",
+    "meetAllOracles": "Conheça o Oráculo e o astrónomo",
     "contributeToBlessing_one": "Contribuir {{count, number}} {emote:unitValues.money} para uma bênção",
     "contributeToBlessing_other": "Contribuir {{count, number}} {emote:unitValues.money} para as bênçãos",
     "doExpeditions_one": "Concluir com sucesso {{count}} a expedição do animal de estimação",
@@ -2814,7 +2814,9 @@
     "genericGiveTitle": "{{pseudo}}, obter um animal de estimação",
     "genericGiveNoSlot": "Recebe um novo animal de estimação: **{{pet}}**. No entanto, não tens espaço para ele.",
     "genericGiveGuild": "Recebe um novo animal de estimação: **{{pet}}**. Coloca-o na cabana do grémio.",
-    "genericGivePlayer": "Recebe um novo animal de estimação: **{{pet}}**. Decide levá-lo consigo."
+    "genericGivePlayer": "Recebe um novo animal de estimação: **{{pet}}**. Decide levá-lo consigo.",
+    "iridescent_m": "{emote:other.iridescentPet} Tem as cores da aurora: **é iridescente**!",
+    "iridescent_f": "{emote:other.iridescentPet} Tem as cores da aurora: **é iridescente**!"
   },
   "pveMapsStory": {
     "1001": {

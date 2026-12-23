@@ -80,5 +80,6 @@
     "invalidCode": "{emote:collectors.refuse} The deletion code is invalid or has expired. Please contact support to obtain a new code.",
     "userNotFound": "{emote:collectors.refuse} No account is associated with your Discord login.",
     "rateLimited": "{emote:collectors.refuse} Too many incorrect attempts. Please try again in 15 minutes."
-  }
+  },
+  "blessingAnnouncementSky": "{emote:smallEvents.altar} **Blessing activated: {{blessingName}}!**\n\nA heavenly body passing very close to the Earth made the Echo Stones tremble, and the pot overflowed: a blessing spreads over all adventurers!\n\n{emote:blessingCommand.active} **Effect:** {{blessingEffect}}\n{emote:blessingCommand.timeLeft} **Duration:** {{durationHours}} hours"
 }

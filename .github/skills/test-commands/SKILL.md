@@ -63,7 +63,7 @@ Ces commandes **n'existent pas** :
 
 ⚠️ Les commandes de **Global action** (`dailytimeout`, `forceweeklytimeout`, `forceseasonend`, `migration`) affectent tous les joueurs du serveur. `migration` peut corrompre les données.
 
-## Référence (123 commandes)
+## Référence (127 commandes)
 
 Ce tableau est généré depuis `Core/src/commands/admin/testCommands/`. La CI vérifie qu'il est à jour. Après un ajout, une suppression ou un renommage de commande, le régénérer (cela met aussi à jour la version portable dans `skills/`) :
 
@@ -243,6 +243,15 @@ node .github/scripts/generate-test-commands-skill.mjs
 | `/test talisman <type = anchor/clone/harvest/veil> <action = give/remove>` |  | Donne ou retire un talisman. Types: anchor (ancrage), clone (clonage), harvest (cœur sylvestre), veil (voile). Actions: give (donner), remove (retirer) |
 | `/test unblock` |  | Retire tous les blocages actifs de votre joueur. Utilisé quand une commande de test ou un bug vous a bloqué. Note : cette commande est prévue pour les tests |
 | `/test veilquest <étapes accomplies>` | vq | Place la quête du Talisman du Voile après ce nombre d'étapes (0 à 8) : Brann confie la suivante tout de suite, et 8 donne le talisman |
+
+### Sky (4)
+
+| Syntaxe | Alias | Description |
+|---|---|---|
+| `/test iridescentpet` |  | Irise votre familier, ou lui retire ses couleurs s'il est déjà irisé |
+| `/test skyevent <type>` |  | Crée un événement du ciel qui commence maintenant : dayObject, rendezvous, grazer, fireball (sur votre route), fullMoon, eclipse, aurora ou auroraForecast |
+| `/test skyrefresh` |  | Remplit le calendrier du ciel depuis les services externes, comme la tâche de fond |
+| `/test telescope` |  | Donne la lunette de l'astronome, ou la retire si vous l'avez déjà |
 
 ### Time (12)
 

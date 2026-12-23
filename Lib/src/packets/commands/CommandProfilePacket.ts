@@ -73,6 +73,7 @@ export class CommandProfilePacketRes extends CrowniclesPacket {
 			sex: SexTypeShort;
 			rarity: number;
 			nickname: string;
+			iridescent?: boolean;
 		};
 		color?: string;
 		level: number;

@@ -205,7 +205,8 @@ async function calculateOutcome(
 		petTypeId: petEntity.typeId,
 		petLovePoints: petEntity.lovePoints,
 		foodConsumed: activeExpedition.foodConsumed,
-		foodRequired
+		foodRequired,
+		iridescent: petEntity.iridescent
 	});
 
 	return determineExpeditionOutcome({

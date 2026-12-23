@@ -498,30 +498,35 @@
     }
   },
   "space": {
+    "intro": {
+      "forest": [
+        "**Elzéar**, el astrónomo de los caminos, ha extendido sus mapas celestrinos sobre un tocón."
+      ]
+    },
     "search": {
       "forest": [
-        "El hombre se sienta contra un árbol y contempla el cielo"
+        "Se sienta contra un árbol y contempla el cielo."
       ],
       "mountain": [
-        "Se sube a una roca para acercarse al cielo"
+        "Se sube a una roca para acercarse al cielo."
       ],
       "desert": [
-        "Se tumba en la arena y levanta los ojos al cielo"
+        "Se tumba en la arena y levanta los ojos al cielo."
       ],
       "swamp": [
-        "Limpia el barro de su catalejo y luego escudriña el cielo"
+        "Limpia el barro de su catalejo y luego escudriña el cielo."
       ],
       "ruins": [
-        "Se sube a un viejo muro, está a punto de caerse y luego observa el cielo"
+        "Se sube a un viejo muro, está a punto de caerse y luego observa el cielo."
       ],
       "plains": [
-        "El hombre se tiende en la hierba y contempla el cielo"
+        "Se tiende en la hierba y contempla el cielo."
       ],
       "coast": [
-        "Se inclina a la orilla del agua y observa el reflejo del cielo"
+        "Se inclina a la orilla del agua y observa el reflejo del cielo."
       ],
       "settlement": [
-        "Toma prestada la escalera de un vecino, se sube a un tejado y escudriña el cielo"
+        "Toma prestada la escalera de un vecino, se sube a un tejado y escudriña el cielo."
       ]
     }
   },
@@ -1825,6 +1830,13 @@
     "illFamed": {
       "settlement": [
         "una madre llama a sus hijos al verte llegar. Cierra la valla y espera a que estés lejos para dejarlos salir de nuevo."
+      ]
+    }
+  },
+  "crater": {
+    "stories": {
+      "forest": [
+        "entre **{{startMap}}** y **{{endMap}}**, unos árboles caídos te llevan hasta un agujero humeante. En el fondo, entre las piedras vitrificadas, encuentras:"
       ]
     }
   }

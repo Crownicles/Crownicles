@@ -498,30 +498,35 @@
     }
   },
   "space": {
+    "intro": {
+      "forest": [
+        "**Elzéar**, l'astronome des routes, a étalé ses cartes célestrines sur une souche."
+      ]
+    },
     "search": {
       "forest": [
-        "L'homme s'assoit contre un arbre et contemple le ciel"
+        "Il s'assoit contre un arbre et contemple le ciel."
       ],
       "mountain": [
-        "Il grimpe sur un rocher pour se rapprocher du ciel"
+        "Il grimpe sur un rocher pour se rapprocher du ciel."
       ],
       "desert": [
-        "Il s'allonge dans le sable et lève les yeux vers le ciel"
+        "Il s'allonge dans le sable et lève les yeux vers le ciel."
       ],
       "swamp": [
-        "Il essuie la boue de sa lunette, puis scrute le ciel"
+        "Il essuie la boue de sa lunette, puis scrute le ciel."
       ],
       "ruins": [
-        "Il monte sur un vieux mur, manque d'en tomber, puis observe le ciel"
+        "Il monte sur un vieux mur, manque d'en tomber, puis observe le ciel."
       ],
       "plains": [
-        "L'homme s'étend dans l'herbe et contemple le ciel"
+        "Il s'étend dans l'herbe et contemple le ciel."
       ],
       "coast": [
-        "Il se penche au bord de l'eau et observe le reflet du ciel"
+        "Il se penche au bord de l'eau et observe le reflet du ciel."
       ],
       "settlement": [
-        "Il emprunte l'échelle d'un voisin, monte sur un toit et scrute le ciel"
+        "Il emprunte l'échelle d'un voisin, monte sur un toit et scrute le ciel."
       ]
     }
   },
@@ -1825,6 +1830,13 @@
     "illFamed": {
       "settlement": [
         "une mère rappelle ses enfants en vous voyant arriver. Elle referme la barrière et attend que vous soyez loin pour les laisser ressortir."
+      ]
+    }
+  },
+  "crater": {
+    "stories": {
+      "forest": [
+        "entre **{{startMap}}** et **{{endMap}}**, des arbres couchés vous mènent à un trou fumant. Au fond, parmi les pierres vitrifiées, vous trouvez :"
       ]
     }
   }

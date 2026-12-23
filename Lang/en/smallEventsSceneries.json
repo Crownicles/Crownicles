@@ -498,30 +498,35 @@
     }
   },
   "space": {
+    "intro": {
+      "forest": [
+        "**Elzéar**, the astronomer of the roads, has spread his Celestrin charts on a tree stump."
+      ]
+    },
     "search": {
       "forest": [
-        "The man sits against a tree and contemplates the sky"
+        "He sits against a tree and contemplates the sky."
       ],
       "mountain": [
-        "He climbs onto a rock to get closer to the sky"
+        "He climbs onto a rock to get closer to the sky."
       ],
       "desert": [
-        "He lies down in the sand and looks up at the sky"
+        "He lies down in the sand and looks up at the sky."
       ],
       "swamp": [
-        "He wipes the mud off his telescope, then scans the sky"
+        "He wipes the mud off his telescope, then scans the sky."
       ],
       "ruins": [
-        "He climbs onto an old wall, nearly falls off it, then observes the sky"
+        "He climbs onto an old wall, nearly falls off it, then observes the sky."
       ],
       "plains": [
-        "The man stretches out in the grass and contemplates the sky"
+        "He stretches out in the grass and contemplates the sky."
       ],
       "coast": [
-        "He leans over the water's edge and observes the reflection of the sky"
+        "He leans over the water's edge and observes the reflection of the sky."
       ],
       "settlement": [
-        "He borrows a neighbor's ladder, climbs onto a roof and scans the sky"
+        "He borrows a neighbor's ladder, climbs onto a roof and scans the sky."
       ]
     }
   },
@@ -1825,6 +1830,13 @@
     "illFamed": {
       "settlement": [
         "a mother calls her children back when she sees you coming. She closes the gate and waits until you are far away before letting them out again."
+      ]
+    }
+  },
+  "crater": {
+    "stories": {
+      "forest": [
+        "between **{{startMap}}** and **{{endMap}}**, fallen trees lead you to a smoking hole. At the bottom, among the glassy stones, you find:"
       ]
     }
   }

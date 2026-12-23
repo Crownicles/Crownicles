@@ -498,30 +498,35 @@
     }
   },
   "space": {
+    "intro": {
+      "forest": [
+        "**Elzéar**, o astrónomo das estradas, estendeu os seus mapas celestrinos sobre um cepo."
+      ]
+    },
     "search": {
       "forest": [
-        "O homem senta-se contra uma árvore e contempla o céu"
+        "Senta-se contra uma árvore e contempla o céu."
       ],
       "mountain": [
-        "Ele sobe a um rochedo para ficar mais perto do céu"
+        "Ele sobe a um rochedo para ficar mais perto do céu."
       ],
       "desert": [
-        "Deita-se na areia e levanta os olhos para o céu"
+        "Deita-se na areia e levanta os olhos para o céu."
       ],
       "swamp": [
-        "Limpa a lama da sua luneta e depois perscruta o céu"
+        "Limpa a lama da sua luneta e depois perscruta o céu."
       ],
       "ruins": [
-        "Sobe a um velho muro, quase cai e depois observa o céu"
+        "Sobe a um velho muro, quase cai e depois observa o céu."
       ],
       "plains": [
-        "O homem estende-se na erva e contempla o céu"
+        "Estende-se na erva e contempla o céu."
       ],
       "coast": [
-        "Debruça-se à beira da água e observa o reflexo do céu"
+        "Debruça-se à beira da água e observa o reflexo do céu."
       ],
       "settlement": [
-        "Pede emprestado o escadote de um vizinho, sobe a um telhado e perscruta o céu"
+        "Pede emprestado o escadote de um vizinho, sobe a um telhado e perscruta o céu."
       ]
     }
   },
@@ -1825,6 +1830,13 @@
     "illFamed": {
       "settlement": [
         "uma mãe chama os filhos ao vê-lo chegar. Fecha a cancela e espera que esteja longe para os deixar sair de novo."
+      ]
+    }
+  },
+  "crater": {
+    "stories": {
+      "forest": [
+        "entre **{{startMap}}** e **{{endMap}}**, árvores caídas levam-no até um buraco fumegante. No fundo, entre as pedras vitrificadas, encontra:"
       ]
     }
   }

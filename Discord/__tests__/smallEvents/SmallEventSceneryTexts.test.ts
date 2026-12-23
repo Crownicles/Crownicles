@@ -15,6 +15,7 @@ import "../../src/packetHandlers/handlers/smallEvents/badPet";
 import "../../src/packetHandlers/handlers/smallEvents/bigBad";
 import "../../src/packetHandlers/handlers/smallEvents/botFacts";
 import "../../src/packetHandlers/handlers/smallEvents/class";
+import "../../src/packetHandlers/handlers/smallEvents/crater";
 import "../../src/packetHandlers/handlers/smallEvents/doNothing";
 import "../../src/packetHandlers/handlers/smallEvents/dwarfPetFan";
 import "../../src/packetHandlers/handlers/smallEvents/expeditionAdvice";
@@ -65,6 +66,7 @@ import { SmallEventBadPetPacket } from "../../../Lib/src/packets/smallEvents/Sma
 import { SmallEventBigBadPacket } from "../../../Lib/src/packets/smallEvents/SmallEventBigBadPacket";
 import { SmallEventBotFactsPacket } from "../../../Lib/src/packets/smallEvents/SmallEventBotFactsPacket";
 import { SmallEventClassPacket } from "../../../Lib/src/packets/smallEvents/SmallEventClassPacket";
+import { SmallEventCraterPacket } from "../../../Lib/src/packets/smallEvents/SmallEventCraterPacket";
 import { SmallEventDoNothingPacket } from "../../../Lib/src/packets/smallEvents/SmallEventDoNothingPacket";
 import { SmallEventDwarfPetFanPacket } from "../../../Lib/src/packets/smallEvents/SmallEventDwarfPetFanPacket";
 import {
@@ -88,7 +90,7 @@ import { SmallEventReputationPacket } from "../../../Lib/src/packets/smallEvents
 import {
 	SmallEventBadIssue, SmallEventSmallBadPacket
 } from "../../../Lib/src/packets/smallEvents/SmallEventSmallBadPacket";
-import { SmallEventSpaceInitialPacket } from "../../../Lib/src/packets/smallEvents/SmallEventSpacePacket";
+import { SmallEventSpacePacket } from "../../../Lib/src/packets/smallEvents/SmallEventSpacePacket";
 import { SmallEventStaffMemberPacket } from "../../../Lib/src/packets/smallEvents/SmallEventStaffMemberPacket";
 import { SmallEventWinGuildXPPacket } from "../../../Lib/src/packets/smallEvents/SmallEventWinGuildXPPacket";
 import { SmallEventWinHealthPacket } from "../../../Lib/src/packets/smallEvents/SmallEventWinHealthPacket";
@@ -186,7 +188,14 @@ const SMALL_EVENTS: (() => CrowniclesPacket)[] = [
 	(): CrowniclesPacket => makePacket(SmallEventWinHealthPacket, { amount: 3 }),
 	(): CrowniclesPacket => makePacket(SmallEventWinPersonalXPPacket, { amount: 45 }),
 	(): CrowniclesPacket => makePacket(SmallEventStaffMemberPacket, {}),
-	(): CrowniclesPacket => makePacket(SmallEventSpaceInitialPacket, {}),
+	(): CrowniclesPacket => makePacket(SmallEventSpacePacket, {
+		telescopeGiven: false, agenda: []
+	}),
+	(): CrowniclesPacket => makePacket(SmallEventCraterPacket, {
+		road: {
+			startMapId: 1, endMapId: 2
+		}, loot: []
+	}),
 	(): CrowniclesPacket => makePacket(SmallEventBotFactsPacket, {
 		information: "levelMean", infoNumber: 12
 	}),
@@ -238,7 +247,9 @@ const SMALL_EVENTS: (() => CrowniclesPacket)[] = [
 	...[true, false].map(isFirstEncounter => (): CrowniclesPacket => makePacket(SmallEventGardenerPacket, {
 		interactionName: GARDENER_INTERACTIONS.ADVICE, plantId: 0, materialId: 0, cost: 0, conditionKey: SEED_CONDITION_FAILURE.NEED_GARDEN, isFirstEncounter
 	})),
-	(): CrowniclesPacket => collectorPacket(new ReactionCollectorAltar([100], 500, 1000)),
+	(): CrowniclesPacket => collectorPacket(new ReactionCollectorAltar([100], {
+		amount: 500, threshold: 1000
+	}, false)),
 	(): CrowniclesPacket => collectorPacket(new ReactionCollectorWitch([{ id: "bat" }])),
 	(): CrowniclesPacket => collectorPacket(new ReactionCollectorShopSmallEvent(SHOP_OFFER)),
 	(): CrowniclesPacket => collectorPacket(new ReactionCollectorEpicShopSmallEvent({

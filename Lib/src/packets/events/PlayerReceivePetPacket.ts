@@ -14,4 +14,7 @@ export class PlayerReceivePetPacket extends CrowniclesPacket {
 	petTypeId!: number;
 
 	petSex!: SexTypeShort;
+
+	/** The pet was found during an aurora night and kept its colors */
+	iridescent?: boolean;
 }

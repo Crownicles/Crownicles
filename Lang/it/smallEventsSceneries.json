@@ -498,30 +498,35 @@
     }
   },
   "space": {
+    "intro": {
+      "forest": [
+        "**Elzéar**, l'astronomo delle strade, ha steso le sue carte celestrine su un ceppo."
+      ]
+    },
     "search": {
       "forest": [
-        "L'uomo si siede contro un albero e contempla il cielo"
+        "Si siede contro un albero e contempla il cielo."
       ],
       "mountain": [
-        "Si arrampica su una roccia per avvicinarsi al cielo"
+        "Si arrampica su una roccia per avvicinarsi al cielo."
       ],
       "desert": [
-        "Si sdraia nella sabbia e alza gli occhi al cielo"
+        "Si sdraia nella sabbia e alza gli occhi al cielo."
       ],
       "swamp": [
-        "Pulisce il cannocchiale dal fango, poi scruta il cielo"
+        "Pulisce il cannocchiale dal fango, poi scruta il cielo."
       ],
       "ruins": [
-        "Sale su un vecchio muro, rischia di cadere, poi osserva il cielo"
+        "Sale su un vecchio muro, rischia di cadere, poi osserva il cielo."
       ],
       "plains": [
-        "L'uomo si stende nell'erba e contempla il cielo"
+        "Si stende nell'erba e contempla il cielo."
       ],
       "coast": [
-        "Si china in riva all'acqua e osserva il riflesso del cielo"
+        "Si china in riva all'acqua e osserva il riflesso del cielo."
       ],
       "settlement": [
-        "Prende in prestito la scala di un vicino, sale su un tetto e scruta il cielo"
+        "Prende in prestito la scala di un vicino, sale su un tetto e scruta il cielo."
       ]
     }
   },
@@ -1825,6 +1830,13 @@
     "illFamed": {
       "settlement": [
         "una madre richiama i figli vedendovi arrivare. Chiude il cancello e aspetta che siate lontani prima di lasciarli uscire di nuovo."
+      ]
+    }
+  },
+  "crater": {
+    "stories": {
+      "forest": [
+        "tra **{{startMap}}** e **{{endMap}}**, degli alberi abbattuti vi conducono a una buca fumante. Sul fondo, tra le pietre vetrificate, trovate:"
       ]
     }
   }

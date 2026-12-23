@@ -70,9 +70,7 @@ import { SmallEventInfoFightPacket } from "../../../Lib/src/packets/smallEvents/
 import { SmallEventInteractOtherPlayersPacket } from "../../../Lib/src/packets/smallEvents/SmallEventInteractOtherPlayers";
 import { SmallEventLeagueRewardPacket } from "../../../Lib/src/packets/smallEvents/SmallEventLeagueReward";
 import { SmallEventPetDropTokenPacket } from "../../../Lib/src/packets/smallEvents/SmallEventPetDropTokenPacket";
-import {
-	SmallEventSpaceInitialPacket, SmallEventSpaceResultPacket
-} from "../../../Lib/src/packets/smallEvents/SmallEventSpacePacket";
+import { SmallEventSpacePacket } from "../../../Lib/src/packets/smallEvents/SmallEventSpacePacket";
 import { ClassKind } from "../../../Lib/src/types/ClassKind";
 import { MaterialRarity } from "../../../Lib/src/types/MaterialRarity";
 import { MissionType } from "../../../Lib/src/types/CompletedMission";
@@ -155,7 +153,9 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 	[makePacket(SmallEventSmallBadPacket, {
 		amount: 90, issue: SmallEventBadIssue.TIME, effectId: Effect.OCCUPIED.id
 	}), "smallBad", ["**1 heure et 30 minutes**"]],
-	[makePacket(SmallEventSpaceInitialPacket, {}), "space", ["ciel"]],
+	[makePacket(SmallEventSpacePacket, {
+		telescopeGiven: false, agenda: []
+	}), "space", ["Elzéar"]],
 	[makePacket(SmallEventStaffMemberPacket, {}), "staffMember", []],
 	[makePacket(SmallEventUltimateFoodMerchantPacket, {
 		interactionName: "ultimateFood", amount: 2
@@ -171,17 +171,6 @@ const SMALL_EVENTS: [CrowniclesPacket, keyof typeof CrowniclesIcons.smallEvents,
 ];
 
 describe("story small events", () => {
-	it("completes the encounter with the oracle once the sky is read", async () => {
-		const { interaction, context } = fakeCommand("Traveller");
-		Object.assign(interaction, { fetchReply: () => Promise.resolve({ embeds: [{ data: { description: "ICON La rencontre." } }] }) });
-		await dispatch(context, makePacket(SmallEventSpaceResultPacket, {
-			chosenEvent: "nextFullMoon", values: { mainValue: 5 }, sceneries: ["desert"]
-		}));
-		const description = embedsOf(singleMessage(interaction))[0].description;
-		expect(description).toContain("La rencontre.");
-		expect(description).toContain("5 jours");
-	});
-
 	it("separates the merchant's gift from the extra coins without a third amount", async () => {
 		const { interaction, context } = fakeCommand("Traveller");
 		await dispatch(context, makePacket(SmallEventUltimateFoodMerchantPacket, {

@@ -48,6 +48,15 @@ describe("Quest step hints (fr)", () => {
 		expect(hint).toContain(`${PlantConstants.NIGHT_THRESHOLDS.EVENING} h – ${PlantConstants.NIGHT_THRESHOLDS.MORNING} h`);
 	});
 
+	it("gives the night hours of the sky notebook observations", () => {
+		const hints = QuestConstants.STEPS[QUEST_IDS.SKY_NOTEBOOK].map(stepId => getHint(QUEST_IDS.SKY_NOTEBOOK, stepId));
+		const nightHours = `${PlantConstants.NIGHT_THRESHOLDS.EVENING} h`;
+
+		expect(hints.filter(hint => hint.includes(nightHours))).not.toHaveLength(0);
+		expect(hints.filter(hint => hint.includes(nightHours))
+			.every(hint => hint.includes(`${PlantConstants.NIGHT_THRESHOLDS.MORNING} h`))).toBe(true);
+	});
+
 	it("gives the level Brann asks and the price of the royal blacksmith", () => {
 		expect(getHint(QUEST_IDS.VEIL_TALISMAN, "arenaFights")).toContain(`Niveau ${VeilTalismanConstants.MIN_LEVEL} minimum`);
 		expect(getHint(QUEST_IDS.VEIL_TALISMAN, "royalSetting")).toContain(new Intl.NumberFormat(LANGUAGE.FRENCH).format(VeilTalismanConstants.SETTING_PRICE));

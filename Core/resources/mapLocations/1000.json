@@ -4,5 +4,6 @@
     "coast"
   ],
   "canBeGoToPlaceMissionDestination": false,
-  "attribute": "pve_island_entry"
+  "attribute": "pve_island_entry",
+  "auroraBand": "none"
 }

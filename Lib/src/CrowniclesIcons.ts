@@ -1,4 +1,5 @@
 import { Badge } from "./types/Badge";
+import { MoonPhaseId } from "./constants/SkyConstants";
 
 type EventPossibilities = {
 	end: { [outcomeId: string]: string };
@@ -125,6 +126,16 @@ export const CrowniclesIcons: {
 		icon: string;
 		tierReached: string;
 		tierPending: string;
+	};
+	sky: {
+		notebook: string;
+		asteroid: string;
+		grazer: string;
+		fireball: string;
+		eclipse: string;
+		aurora: string;
+		fullMoon: string;
+		moonPhases: Record<MoonPhaseId, string>;
 	};
 	quests: {
 		icon: string;
@@ -1784,6 +1795,7 @@ export const CrowniclesIcons: {
 		gardener: "🌱",
 		outcomeTimeGain: "⏩",
 		arenaVeteran: "🏟️",
+		crater: "🕳️",
 		reputation: "📣"
 	},
 	pets: {
@@ -3052,7 +3064,8 @@ export const CrowniclesIcons: {
 		[Badge.EXPERT_EXPEDITEUR]: "🧭",
 		[Badge.ORACLE_PATRON]: "⛩️",
 		[Badge.SENTIMENTAL_CRAFTER]: "❤️‍🔥",
-		[Badge.MASTER_CHEF]: "🍽️"
+		[Badge.MASTER_CHEF]: "🍽️",
+		[Badge.SKY_OBSERVER]: "🌠"
 	},
 	itemKinds: [
 		"⚔️",
@@ -3087,6 +3100,25 @@ export const CrowniclesIcons: {
 		icon: "⚜️",
 		tierReached: "✅",
 		tierPending: "▫️"
+	},
+	sky: {
+		notebook: "📓",
+		asteroid: "☄️",
+		grazer: "💫",
+		fireball: "💥",
+		eclipse: "🌘",
+		aurora: "🌌",
+		fullMoon: "🌕",
+		moonPhases: {
+			newMoon: "🌑",
+			waxingCrescent: "🌒",
+			firstQuarter: "🌓",
+			waxingGibbous: "🌔",
+			fullMoon: "🌕",
+			waningGibbous: "🌖",
+			lastQuarter: "🌗",
+			waningCrescent: "🌘"
+		}
 	},
 	quests: {
 		icon: "🧭",
@@ -3283,7 +3315,8 @@ export const CrowniclesIcons: {
 		leagueUp: "↗️",
 		leagueDown: "↘️",
 		royalLetter: "✉️",
-		sealedLetter: "📜"
+		sealedLetter: "📜",
+		iridescentPet: "🌈"
 	},
 	guild: {
 		icon: "🏟️",

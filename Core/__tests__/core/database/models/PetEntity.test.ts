@@ -404,7 +404,8 @@ describe("PetEntity", () => {
 				sex: "m",
 				loveLevel: PetConstants.LOVE_LEVEL.TAMED,
 				force: model.force,
-				feedDelay: model.feedDelay
+				feedDelay: model.feedDelay,
+				iridescent: false
 			});
 		});
 

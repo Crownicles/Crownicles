@@ -207,7 +207,7 @@ export abstract class DiscordCollectorUtils {
 	 * be answered: only its author is cached, so that the response falls back to the command interaction while still
 	 * knowing a click happened and who made it (see MessagesUtils.editClickReply and MessagesUtils.getClickUser)
 	 */
-	private static cacheRespondingComponent(component: MessageComponentInteraction | null, lng: Language): RespondingComponentIds {
+	static cacheRespondingComponent(component: MessageComponentInteraction | null, lng: Language): RespondingComponentIds {
 		if (component?.isButton()) {
 			DiscordCollectorUtils.cacheClick(component, lng, DiscordCache.cacheButtonInteraction);
 			return { buttonInteraction: component.id };

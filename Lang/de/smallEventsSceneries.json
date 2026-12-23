@@ -498,30 +498,35 @@
     }
   },
   "space": {
+    "intro": {
+      "forest": [
+        "**Elzéar**, der Astronom der Landstraßen, hat seine celestrinischen Karten auf einem Baumstumpf ausgebreitet."
+      ]
+    },
     "search": {
       "forest": [
-        "Der Mensch setzt sich an einen Baum und betrachtet den Himmel"
+        "Er setzt sich an einen Baum und betrachtet den Himmel."
       ],
       "mountain": [
-        "Er klettert auf einen Felsen, um dem Himmel näher zu sein"
+        "Er klettert auf einen Felsen, um dem Himmel näher zu sein."
       ],
       "desert": [
-        "Er legt sich in den Sand und blickt zum Himmel hinauf"
+        "Er legt sich in den Sand und blickt zum Himmel hinauf."
       ],
       "swamp": [
-        "Er wischt den Schlamm von seinem Fernrohr und sucht dann den Himmel ab"
+        "Er wischt den Schlamm von seinem Fernrohr und sucht dann den Himmel ab."
       ],
       "ruins": [
-        "Er steigt auf eine alte Mauer, fällt beinahe herunter und beobachtet dann den Himmel"
+        "Er steigt auf eine alte Mauer, fällt beinahe herunter und beobachtet dann den Himmel."
       ],
       "plains": [
-        "Der Mann streckt sich im Gras aus und betrachtet den Himmel"
+        "Er streckt sich im Gras aus und betrachtet den Himmel."
       ],
       "coast": [
-        "Er beugt sich über das Wasser und beobachtet das Spiegelbild des Himmels"
+        "Er beugt sich über das Wasser und beobachtet das Spiegelbild des Himmels."
       ],
       "settlement": [
-        "Er leiht sich die Leiter eines Nachbarn, steigt auf ein Dach und sucht den Himmel ab"
+        "Er leiht sich die Leiter eines Nachbarn, steigt auf ein Dach und sucht den Himmel ab."
       ]
     }
   },
@@ -1825,6 +1830,13 @@
     "illFamed": {
       "settlement": [
         "ruft eine Mutter ihre Kinder zurück, als sie Sie kommen sieht. Sie schließt das Gatter und wartet, bis Sie weit weg sind, bevor sie sie wieder hinauslässt."
+      ]
+    }
+  },
+  "crater": {
+    "stories": {
+      "forest": [
+        "führen Sie zwischen **{{startMap}}** und **{{endMap}}** umgestürzte Bäume zu einem rauchenden Loch. Ganz unten, zwischen den verglasten Steinen, finden Sie:"
       ]
     }
   }

@@ -825,10 +825,15 @@ export default class EventsHandlers {
 				lng,
 				pseudo: escapeUsername(interaction.user.displayName)
 			}), interaction.user)
-			.setDescription(i18n.t(descTr, {
-				lng,
-				pet: DisplayUtils.getPetDisplay(packet.petTypeId, packet.petSex, lng)
-			}));
+			.setDescription(StringUtils.joinParagraphs([
+				i18n.t(descTr, {
+					lng,
+					pet: DisplayUtils.getPetDisplay(packet.petTypeId, packet.petSex, lng)
+				}),
+				packet.iridescent && !packet.noRoomInGuild && i18n.t("models:petReceived.iridescent", {
+					lng, context: packet.petSex
+				})
+			]));
 
 		if (packet.noRoomInGuild) {
 			embed.setErrorColor();

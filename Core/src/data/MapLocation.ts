@@ -7,6 +7,7 @@ import {
 	MapLocationConstants, MapLocationType
 } from "../../../Lib/src/constants/MapLocationConstants";
 import { RandomUtils } from "../../../Lib/src/utils/RandomUtils";
+import { AuroraBand } from "../../../Lib/src/constants/SkyConstants";
 import {
 	Biome, Scenery
 } from "../../../Lib/src/types/Biome";
@@ -32,6 +33,11 @@ export class MapLocation extends Data<number> {
 	 * A location can mix several terrains, e.g. a mountain whose flanks are riddled with caves.
 	 */
 	declare readonly biomes: readonly Biome[];
+
+	/**
+	 * Latitude band of this location: how strong a geomagnetic storm must be for an aurora to be seen there
+	 */
+	declare readonly auroraBand: AuroraBand;
 
 	/**
 	 * Pick one of the biomes of this map location

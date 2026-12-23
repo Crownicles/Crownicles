@@ -468,6 +468,31 @@ describe("player events", () => {
 		expect(embed.color).toBe(color);
 	});
 
+	it.each([
+		["m", "**il est irisé**"],
+		["f", "**elle est irisée**"]
+	] as const)("tells that the received pet (%s) wears the colors of the aurora", async (petSex, expected) => {
+		const { embed } = await postedEvent(makePacket(PlayerReceivePetPacket, {
+			giveInGuild: false, giveInPlayerInv: true, noRoomInGuild: false, petTypeId: 1, petSex, iridescent: true
+		}));
+
+		const [, mention] = embed.description?.split("\n\n") ?? [];
+		expect(mention).toContain(expected);
+		expect(mention).toContain(CrowniclesIcons.other.iridescentPet);
+	});
+
+	it.each([
+		[false, false],
+		[true, true]
+	])("says nothing of the colors of a pet which has none or is not kept (iridescent %s, no room %s)", async (iridescent, noRoomInGuild) => {
+		const { embed } = await postedEvent(makePacket(PlayerReceivePetPacket, {
+			giveInGuild: false, giveInPlayerInv: !noRoomInGuild, noRoomInGuild, petTypeId: 1, petSex: "m", iridescent
+		}));
+
+		expect(embed.description).not.toContain("irisé");
+		expect(embed.description).not.toContain("\n\n");
+	});
+
 	it("tells that a different text describes each destination of a received pet", async () => {
 		const descriptions = new Set<string | undefined>();
 		for (const destination of [

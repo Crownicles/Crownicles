@@ -63,6 +63,7 @@ import {
 } from "../utils/PlantDeliveryUtils";
 import { refuseSpendingWhileInDebt } from "../death/FrozenMoney";
 import { Locked } from "../../../../Lib/src/locks/withLockedEntities";
+import { isNight } from "../sky/SkyNights";
 
 function makeGardenerPacket(packet: Partial<SmallEventGardenerPacket> & Pick<SmallEventGardenerPacket, "interactionName" | "conditionKey">): SmallEventGardenerPacket {
 	return {
@@ -84,15 +85,6 @@ function makeGardenerPacket(packet: Partial<SmallEventGardenerPacket> & Pick<Sma
 }
 
 type GardenerPlantGift = Extract<GardenerConsolation, { plantId: PlantId }>;
-
-function getGameHour(): number {
-	return new Date().getHours();
-}
-
-function isNight(): boolean {
-	const hour = getGameHour();
-	return hour >= PlantConstants.NIGHT_THRESHOLDS.EVENING || hour < PlantConstants.NIGHT_THRESHOLDS.MORNING;
-}
 
 function isOnGardenerMapLink(mapLinkId: number): boolean {
 	const link = MapLinkDataController.instance.getById(mapLinkId);
@@ -198,7 +190,7 @@ const INN_NIGHT_FAVOR: SeedFavor = {
 
 const NIGHT_FAVOR: SeedFavor = {
 	conditionKey: SEED_CONDITION_SUCCESS.NIGHT,
-	isGranted: isNight
+	isGranted: () => isNight(new Date())
 };
 
 /**

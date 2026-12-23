@@ -52,6 +52,7 @@ import {
 // Tag of the outcomes offering a feast, which cures like a meal
 const BIG_FEAST_TAG = "bigFeast";
 import { memorizeLethalAlterationUnderLock } from "../../core/death/LethalAlteration";
+import { isAuroraNightOnRoad } from "../../core/sky/SkyZone";
 
 /**
  * Score of the report: the trip, the small events met on the way and the bonus of the outcome, blessing included
@@ -326,6 +327,7 @@ async function applyOutcomeRandomPet(outcome: PossibilityOutcome, player: Player
 		const maxRarity = outcome.randomPet.rarity?.max ?? PetConstants.PET_RARITY_RANGE.MAX;
 
 		const pet = PetEntities.generateRandomPetEntityNotGuild(minRarity, maxRarity);
+		pet.iridescent = await isAuroraNightOnRoad(player);
 		await pet.giveToPlayer(player, response);
 	}
 }
@@ -335,6 +337,7 @@ async function applyOutcomeGivePet(outcome: PossibilityOutcome, player: Player, 
 		const petId = RandomUtils.crowniclesRandom.pick(outcome.givePet.petIds);
 		const sex = RandomUtils.crowniclesRandom.bool() ? PetConstants.SEX.MALE : PetConstants.SEX.FEMALE;
 		const pet = PetEntities.createPet(petId, sex, "");
+		pet.iridescent = await isAuroraNightOnRoad(player);
 		await pet.giveToPlayer(player, response);
 	}
 }
