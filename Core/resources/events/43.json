@@ -29,10 +29,11 @@
               "max": 5000
             }
           },
-          "effect": "occupied",
+          "effect": "sleeping",
           "health": 30,
           "lostTime": 210,
-          "karma": 1
+          "karma": 1,
+          "useBed": true
         },
         "3": {
           "requirements": {

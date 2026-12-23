@@ -175,7 +175,7 @@
           },
           "forceStayInCity": true,
           "effect": "occupied",
-          "lostTime": 30,
+          "lostTime": 60,
           "money": -300,
           "karma": 1,
           "tags": [

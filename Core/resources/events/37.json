@@ -22,7 +22,10 @@
           "requirements": {
             "petTags": [
               "keenNose"
-            ]
+            ],
+            "karma": {
+              "min": -29
+            }
           },
           "petLove": 1
         },

@@ -371,7 +371,12 @@
           "effect": "occupied",
           "lostTime": 45,
           "bonusExperience": 300,
-          "forceStayInCity": true
+          "forceStayInCity": true,
+          "requirements": {
+            "karma": {
+              "min": -29
+            }
+          }
         },
         "16": {
           "effect": "occupied",

@@ -344,6 +344,17 @@
           "tags": [
             "moneyUsage"
           ]
+        },
+        "11": {
+          "requirements": {
+            "excludedIntroVariants": [
+              "knottedRope"
+            ]
+          },
+          "money": -60,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     },

@@ -234,7 +234,12 @@
         },
         "6": {
           "effect": "occupied",
-          "lostTime": 10
+          "lostTime": 10,
+          "requirements": {
+            "excludedPetTypeIds": [
+              86
+            ]
+          }
         },
         "7": {
           "requirements": {

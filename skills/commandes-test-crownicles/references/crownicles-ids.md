@@ -870,7 +870,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 9 | Au milieu d'un champ de blé du Berceau, à deux pas de la grande route qui traverse la plaine, un paysan fouille ses meules de foin en jurant |
 | 10 | Au bord du Lac Mirage, des familles pique-niquent près des roseaux. Au bout d'un vieux ponton, un pêcheur se bat avec sa canne : un poisson |
 | 11 | À l'orée du Bois Hurlant, où des brigands se cachent dans les grottes des collines, une femme encapuchonnée vous aborde. Elle vous déconseil |
-| 12 | Devant vous, la Rivière Vacarme charrie branches et écume dans un grondement assourdissant. Un vieux pont de bois l'enjambe encore : plusieu |
+| 12 | Devant vous, la Rivière Vacarme charrie branches et écume dans un grondement assourdissant. Un vieux pont de bois relie encore les deux rive |
 | 13 | Vous arrivez aux portes de Claire de Ville. Derrière les murailles, la grande cité marchande grouille de monde, mais tout y reste calme : de |
 | 14 | La fatigue commence à vous peser quand, au milieu de la plaine vide de L'Étendue, vous arrivez devant une petite maison de pierre au bord d' |
 | 15 | Dans une ruelle de Claire de Ville, vous poussez la porte d'une petite boutique. Quelques hommes y discutent tranquillement entre des étals |
@@ -910,7 +910,7 @@ Généré depuis le code du jeu. Les familiers prennent un sexe en plus de l'ID 
 | 49 | À marée basse, sur le sable fin de la Plage Sentinelle, un gros bernard-l'ermite est renversé sur le dos, loin de l'eau. Sa coquille de bulo |
 | 50 | Écrasé par la chaleur du désert, vous somnolez à l'ombre d'un cocotier du Village Coco, près de la source où les nobles de la Vallée des Roi |
 | 51 | Au pied du Mont Célestrum, un pré de trèfle semé de blocs tombés de plus haut s'étend jusqu'à la paroi. De là, un escalier taillé à même la |
-| 52 | À Boug-Coton, sur le pré qui s'étend derrière l'Auberge du Seigneur, une bande d'enfants se dispute une couronne de paille à coups d'épées d |
+| 52 | À Boug-Coton, au pied du vieux chêne qui se dresse sur le pré, derrière l'Auberge du Seigneur, une bande d'enfants se dispute une couronne d |
 | 53 | Près de la plage du Lac Mirage, où les familles se baignent, un homme vous fait signe. Vous le rejoignez : assis dans l'herbe, épuisé, la ch |
 | 54 | Sur la place de Boug-Coton, face à l'Auberge du Seigneur, la foule entoure l'enclos où un duel va commencer. Le seigneur du village et son v |
 | 55 | Sur le Chemin aux Loups, le sentier court entre la berge glissante de la Vacarme et un talus que les crues rongent au pied des vieux hêtres. |

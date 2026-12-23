@@ -104,6 +104,9 @@
           "lostTime": 5,
           "money": 25,
           "karma": 1
+        },
+        "5": {
+          "karma": -1
         }
       }
     },
@@ -165,6 +168,11 @@
             }
           },
           "karma": 1
+        },
+        "5": {
+          "effect": "occupied",
+          "lostTime": 25,
+          "karma": 2
         }
       }
     },

@@ -238,6 +238,9 @@
           "requirements": {
             "karma": {
               "min": -29
+            },
+            "attack": {
+              "max": 699
             }
           },
           "health": -12,
@@ -245,7 +248,12 @@
           "money": -150
         },
         "3": {
-          "effect": "scared"
+          "effect": "scared",
+          "requirements": {
+            "level": {
+              "max": 95
+            }
+          }
         },
         "4": {
           "requirements": {

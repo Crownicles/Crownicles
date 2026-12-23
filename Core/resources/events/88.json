@@ -14,6 +14,9 @@
             "petIds": [
               44
             ]
+          },
+          "requirements": {
+            "hasPet": false
           }
         },
         "3": {

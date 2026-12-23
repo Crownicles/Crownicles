@@ -2,7 +2,9 @@
   "possibilities": {
     "end": {
       "outcomes": {
-        "0": {},
+        "0": {
+          "effect": "confounded"
+        },
         "1": {
           "requirements": {
             "karma": {

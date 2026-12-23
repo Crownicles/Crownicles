@@ -172,6 +172,7 @@
           "money": -300,
           "karma": 2,
           "tags": [
+            "bigFeast",
             "moneyUsage"
           ]
         }
@@ -313,7 +314,7 @@
               "max": -30
             }
           },
-          "health": 10,
+          "health": 25,
           "tags": [
             "bigFeast"
           ]
@@ -450,7 +451,8 @@
           "money": -20,
           "tags": [
             "moneyUsage"
-          ]
+          ],
+          "karma": 1
         },
         "6": {
           "requirements": {

@@ -367,7 +367,7 @@
               "max": 30
             }
           },
-          "money": 100,
+          "money": 200,
           "karma": 1,
           "effect": "occupied",
           "lostTime": 30

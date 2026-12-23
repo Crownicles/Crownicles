@@ -470,8 +470,8 @@
             }
           },
           "effect": "sleeping",
-          "health": 40,
-          "money": -150,
+          "health": 60,
+          "money": -1500,
           "tags": [
             "moneyUsage"
           ],

@@ -368,6 +368,11 @@
           "requirements": {
             "petTags": [
               "intimidating"
+            ],
+            "excludedPetTypeIds": [
+              56,
+              57,
+              60
             ]
           },
           "karma": 1

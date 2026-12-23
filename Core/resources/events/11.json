@@ -53,8 +53,7 @@
             "level": {
               "min": 120
             }
-          },
-          "karma": 1
+          }
         },
         "7": {
           "requirements": {
@@ -178,7 +177,8 @@
             }
           },
           "money": -80
-        }
+        },
+        "5": {}
       }
     },
     "forest": {
@@ -197,7 +197,7 @@
               "max": 96
             }
           },
-          "effect": "hurt",
+          "effect": "feetHurt",
           "health": -40
         },
         "3": {
@@ -265,6 +265,10 @@
               "flying"
             ]
           }
+        },
+        "5": {
+          "effect": "occupied",
+          "lostTime": 60
         }
       }
     },

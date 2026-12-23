@@ -3,18 +3,18 @@
     "goAway": {
       "outcomes": {
         "0": {
-          "effect": "occupied",
-          "lostTime": 25,
           "mapTypesDestination": [
             "ro"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "1": {
           "effect": "occupied",
           "lostTime": 70,
           "mapTypesDestination": [
             "ro"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "2": {
           "requirements": {
@@ -47,7 +47,8 @@
           },
           "mapTypesDestination": [
             "ro"
-          ]
+          ],
+          "avoidPreviousMap": true
         },
         "4": {
           "requirements": {
@@ -89,7 +90,10 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "lostTime": 40,
-          "money": -300
+          "money": -300,
+          "tags": [
+            "moneyUsage"
+          ]
         },
         "2": {
           "requirements": {
@@ -101,7 +105,10 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "lostTime": 20,
-          "money": -60
+          "money": -60,
+          "tags": [
+            "moneyUsage"
+          ]
         },
         "3": {
           "requirements": {
@@ -329,7 +336,10 @@
         },
         "1": {
           "forceStayInCity": true,
-          "money": -150
+          "money": -150,
+          "tags": [
+            "moneyUsage"
+          ]
         },
         "2": {
           "requirements": {
@@ -429,8 +439,6 @@
               "min": 500
             }
           },
-          "effect": "occupied",
-          "lostTime": 20,
           "forceLeaveCity": true
         },
         "6": {
@@ -506,7 +514,10 @@
           "forceStayInCity": true,
           "effect": "occupied",
           "lostTime": 30,
-          "money": -15
+          "money": -15,
+          "tags": [
+            "moneyUsage"
+          ]
         }
       }
     }

@@ -262,7 +262,10 @@
           "requirements": {
             "karma": {
               "max": -30
-            }
+            },
+            "excludedPetTypeIds": [
+              13
+            ]
           },
           "money": 300,
           "karma": -5,

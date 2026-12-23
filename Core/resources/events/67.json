@@ -92,7 +92,10 @@
               "max": 30
             }
           },
-          "health": 10
+          "health": 10,
+          "tags": [
+            "drinkAlcohol"
+          ]
         },
         "9": {
           "requirements": {
@@ -147,7 +150,10 @@
                 "eventId": 28,
                 "introVariant": "amulet"
               }
-            ]
+            ],
+            "karma": {
+              "min": -29
+            }
           },
           "health": 10,
           "tags": [

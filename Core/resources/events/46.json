@@ -338,8 +338,7 @@
               "min": 740
             }
           },
-          "effect": "occupied",
-          "lostTime": 120
+          "money": 150
         },
         "8": {
           "consumeMaterials": {

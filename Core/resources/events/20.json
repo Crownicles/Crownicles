@@ -234,7 +234,7 @@
             }
           },
           "health": -55,
-          "effect": "hurt",
+          "effect": "injured",
           "karma": 5
         },
         "3": {
@@ -278,7 +278,10 @@
             },
             "energyPercent": {
               "min": 40
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "karma": 5,
           "fight": {
@@ -301,7 +304,10 @@
             },
             "energyPercent": {
               "min": 40
-            }
+            },
+            "excludedIntroVariants": [
+              "newRecruit"
+            ]
           },
           "karma": 5,
           "fight": {

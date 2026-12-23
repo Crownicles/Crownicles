@@ -4,7 +4,6 @@
       "outcomes": {
         "0": {
           "effect": "drunk",
-          "health": -5,
           "karma": 1,
           "tags": [
             "drinkAlcohol"
