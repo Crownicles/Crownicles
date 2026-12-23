@@ -1,5 +1,5 @@
 import {
-	ReactNode, useEffect, useMemo, useRef, useState
+	ReactNode, useEffect, useEffectEvent, useMemo, useRef, useState
 } from "react";
 import {
 	Animated, ActivityIndicator, Easing, ModalProps, Platform,
@@ -10,6 +10,7 @@ import { NotificationFeedbackType } from "expo-haptics";
 import { Haptics } from "@/src/design/Haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
+import { useToastQueue } from "@/src/design/ToastQueue";
 import { UnitIcon } from "@/src/components/UnitIcon";
 import {
 	ArrowRight, ChevronDown, ChevronRight, CircleAlert, LucideIcon
@@ -517,26 +518,26 @@ function ToastContent({
 	</>;
 }
 
-/**
- * A short acknowledgement floating over the screen, which leaves by itself; a tap sends it away sooner,
- * or where `onPress` leads. `onDismiss` must keep its identity across renders, or the countdown restarts.
- */
-export function Toast({
-	emblem, title, subtitle, value, onDismiss, onPress
-}: {
+type ToastProps = {
 	emblem?: ReactNode;
 	title: string;
 	subtitle?: string;
 	value?: ToastValue;
 	onDismiss: () => void;
 	onPress?: () => void;
-}): ReactNode {
+};
+
+/** A toast whose turn has come: it slides down, and its countdown starts. */
+function ShownToast({
+	emblem, title, subtitle, value, onDismiss, onPress
+}: ToastProps): ReactNode {
 	const styles = useStyles();
 	const insets = useSafeAreaInsets();
 	const [entrance] = useState(() => new Animated.Value(0));
 
 	// The emblem lands once the toast is down, with a bounce: a level gained, a mission done.
 	const [emblemPop] = useState(() => new Animated.Value(TOAST_EMBLEM_POP.from));
+	const leave = useEffectEvent(onDismiss);
 	useEffect(() => {
 		Animated.sequence([
 			Animated.timing(entrance, {
@@ -546,13 +547,9 @@ export function Toast({
 				toValue: 1, friction: TOAST_EMBLEM_POP.friction, tension: TOAST_EMBLEM_POP.tension, useNativeDriver: true
 			})
 		]).start();
-		const timer = setTimeout(onDismiss, TOAST_DURATION_MS);
+		const timer = setTimeout(() => leave(), TOAST_DURATION_MS);
 		return (): void => clearTimeout(timer);
-	}, [
-		entrance,
-		emblemPop,
-		onDismiss
-	]);
+	}, [entrance, emblemPop]);
 	return <View pointerEvents="box-none" style={[styles.toastLayer, { paddingTop: insets.top + Theme.spacing.sm }]}>
 		<Animated.View style={{
 			opacity: entrance,
@@ -572,6 +569,26 @@ export function Toast({
 			</Pressable>
 		</Animated.View>
 	</View>;
+}
+
+/**
+ * A short acknowledgement floating over the screen, which leaves by itself; a tap sends it away sooner,
+ * or where `onPress` leads. Asked for while another one is shown, it waits for its turn.
+ */
+export function Toast({
+	onDismiss, onPress, ...content
+}: ToastProps): ReactNode {
+	const {
+		turn, shown, next
+	} = useToastQueue();
+	if (!shown) {
+		return null;
+	}
+	const endingTurn = (act: () => void) => (): void => {
+		next();
+		act();
+	};
+	return <ShownToast key={turn} {...content} onDismiss={endingTurn(onDismiss)} {...onPress ? { onPress: endingTurn(onPress) } : {}} />;
 }
 
 /** React Native paints a full-screen modal white until its content lays out: the palette avoids a flash in dark mode. */
