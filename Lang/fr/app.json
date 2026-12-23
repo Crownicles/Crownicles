@@ -1653,7 +1653,6 @@
       "guildPoints": "Points de guilde"
     },
     "opponentRecoil": "Dégâts subis par l'adversaire : {{amount, number}}",
-    "recap": "Bilan du tour",
     "acting": {
       "selfAttacks": "Vous attaquez",
       "opponentAttacks": "{{name}} attaque",
@@ -1663,10 +1662,6 @@
     "target": {
       "self": "sur vous",
       "opponent": "sur {{name}}"
-    },
-    "losses": {
-      "self": "Vous perdez",
-      "opponent": "{{name}} perd"
     },
     "criticalHit": "Critique !",
     "knockout": "K.O. !"

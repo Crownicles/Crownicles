@@ -1653,7 +1653,6 @@
       "guildPoints": "Guild points"
     },
     "opponentRecoil": "Damage taken by the opponent: {{amount, number}}",
-    "recap": "Turn summary",
     "acting": {
       "selfAttacks": "You attack",
       "opponentAttacks": "{{name}} attacks",
@@ -1663,10 +1662,6 @@
     "target": {
       "self": "on you",
       "opponent": "on {{name}}"
-    },
-    "losses": {
-      "self": "You lose",
-      "opponent": "{{name}} loses"
     },
     "criticalHit": "Critical!",
     "knockout": "K.O.!"

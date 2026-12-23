@@ -110,9 +110,6 @@ type HeaderProps = {
 	fight: FightSnapshot;
 	playback: FightPlayback;
 	phase: FightPhase;
-
-	/** The turn is being summed up, before the player's choice. */
-	recapping: boolean;
 	endTime?: number;
 	onJournal?: () => void;
 };
@@ -127,11 +124,8 @@ function JournalButton({ onPress }: { onPress: () => void }): ReactNode {
 
 /** While an action plays, who is doing what to whom; otherwise, whose turn it is. */
 function headerTitle({
-	fight, playback, phase, recapping
-}: Pick<HeaderProps, "fight" | "playback" | "phase" | "recapping">): string {
-	if (recapping) {
-		return i18n.t("app:battle.recap");
-	}
+	fight, playback, phase
+}: Pick<HeaderProps, "fight" | "playback" | "phase">): string {
 	if (!playback.record || phase !== FIGHT_PHASES.PLAYING) {
 		return i18n.t(`app:battle.${phase}`);
 	}
@@ -147,7 +141,7 @@ function headerTitle({
 
 /** Whose turn it is, how far the fight has gone, and the time left when it is up to the player. */
 export function FightHeader({
-	fight, playback, phase, recapping, endTime, onJournal
+	fight, playback, phase, endTime, onJournal
 }: HeaderProps): ReactNode {
 	const styles = useStyles();
 	const compact = useCompactFight();
@@ -161,7 +155,7 @@ export function FightHeader({
 		<View style={styles.headerBody}>
 			<Text style={styles.eyebrow} numberOfLines={1}>{joinFacts([turn, fightKind(fight.introduction)])}</Text>
 			<Text style={styles.title} numberOfLines={1}>{headerTitle({
-				fight, playback, phase, recapping
+				fight, playback, phase
 			})}</Text>
 		</View>
 		{onJournal ? <JournalButton onPress={onJournal} /> : null}

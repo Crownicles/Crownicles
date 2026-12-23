@@ -378,7 +378,7 @@ describe("live battle presentation", () => {
 			expect(screen.queryByText("Models:fight_actions.simpleAttack.name")).toBeNull();
 			expect(screen.getByText("app:battle.acting.opponentAttacks")).toBeTruthy();
 		});
-		it("sums the exchange up before the player may act, then leaves them the choice", async () => {
+		it("keeps the exchange on screen while the player chooses, as soon as it has been told", async () => {
 			skipMotion();
 			const initial = battle();
 			const choose = jest.fn();
@@ -386,61 +386,22 @@ describe("live battle presentation", () => {
 			await view.rerender(<FightLiveView fight={{
 				...initial, logs
 			}} collector={turn} onChoose={choose} submitting={false} onClose={jest.fn()} />);
+			await fireEvent.press(screen.getByRole("button", { name: "models:fight_actions.simpleAttack.name" }));
+			expect(choose).not.toHaveBeenCalled();
 			for (let played = 0; played < logs.length; played++) {
-				expect(screen.queryByTestId("fight-tally")).toBeNull();
 				await act(() => jest.advanceTimersByTime(6500));
 			}
-			await act(() => jest.advanceTimersByTime(600));
-
-			// The last event is over, and the recap has had its time by now or is having it.
-			expect(screen.getByLabelText("app:battle.losses.opponent 53")).toBeTruthy();
-			expect(screen.getByLabelText("app:battle.losses.self 77")).toBeTruthy();
-			await act(() => jest.advanceTimersByTime(2000));
 			expect(screen.getByText("app:battle.yourTurn")).toBeTruthy();
-
-			// What happened comes back, to be read while choosing.
-			expect(screen.queryByTestId("fight-tally")).toBeNull();
 			expect(screen.getAllByTestId(/^fight-bubble-(self|opponent)$/)).toHaveLength(4);
 			await fireEvent.press(screen.getByRole("button", { name: "models:fight_actions.simpleAttack.name" }));
 			expect(choose).toHaveBeenCalledWith(0);
 		});
-		it("holds the attacks while the recap is read", async () => {
-			skipMotion();
-			const initial = battle();
-			const choose = jest.fn();
-			const played = {
-				...initial, logs, playedSequence: 5
-			};
-			const view = await render(<FightLiveView fight={{
-				...played, logs: logs.slice(0, 4), playedSequence: 4
-			}} onChoose={choose} submitting={false} onClose={jest.fn()} />);
-			await view.rerender(<FightLiveView fight={{
-				...played, playedSequence: 4
-			}} collector={turn} onChoose={choose} submitting={false} onClose={jest.fn()} />);
-			await act(() => jest.advanceTimersByTime(1400));
-			expect(screen.getByText("app:battle.recap")).toBeTruthy();
-			await fireEvent.press(screen.getByRole("button", { name: "models:fight_actions.simpleAttack.name" }));
-			expect(choose).not.toHaveBeenCalled();
-			await act(() => jest.advanceTimersByTime(2000));
-			await fireEvent.press(screen.getByRole("button", { name: "models:fight_actions.simpleAttack.name" }));
-			expect(choose).toHaveBeenCalledWith(0);
-		});
-		it("does not sum up again a turn already read, and keeps the whole fight in the journal", async () => {
+		it("keeps the whole fight in the journal", async () => {
 			await render(<FightLiveView fight={{
 				...battle(), logs, playedSequence: 5
 			}} collector={turn} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-			expect(screen.getByText("app:battle.yourTurn")).toBeTruthy();
-			expect(screen.queryByTestId("fight-tally")).toBeNull();
 			await fireEvent.press(screen.getByRole("button", { name: "app:arena.log" }));
 			expect(within(screen.getByTestId("fight-journal-scroll")).getByText("Models:fight_actions.simpleAttack.name")).toBeTruthy();
-		});
-		it("leaves the bubbles in place of a recap that would count nothing", async () => {
-			await render(<FightLiveView fight={{
-				...battle(), logs: [event(1, true, "fireAttack", { status: "missed" })], playedSequence: 1
-			}} collector={turn} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
-			expect(screen.queryByTestId("fight-tally")).toBeNull();
-			expect(screen.getByText("app:battle.missed")).toBeTruthy();
-			expect(screen.getByText("app:battle.yourTurn")).toBeTruthy();
 		});
 		it("plays the events of a turn one at a time", async () => {
 			await render(<FightLiveView fight={{

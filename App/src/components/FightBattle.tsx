@@ -31,7 +31,6 @@ import { FightScene } from "@/src/components/FightScene";
 import {
 	FightPlayback, useFightPlayback
 } from "@/src/store/useFightPlayback";
-import { useExchangeRecap } from "@/src/store/useExchangeRecap";
 import { fighterDisplayName } from "@/src/display/Fight";
 import { i18n } from "@/src/translations/i18n";
 import { useFightSpeed } from "@/src/store/useFightSpeed";
@@ -72,7 +71,7 @@ type FightLiveProps = {
 	fight: FightSnapshot; collector?: ReactionCollectorCreation; onChoose: (index: number) => void; submitting: boolean; onClose: () => void;
 };
 type FightContentProps = FightLiveProps & {
-	playback: FightPlayback; navigation: FightNavigation; speed: FightSpeed; recapping: boolean;
+	playback: FightPlayback; navigation: FightNavigation; speed: FightSpeed;
 };
 
 function fightPhase(props: FightLiveProps, playback: FightPlayback): FightPhase {
@@ -89,7 +88,7 @@ function fightPhase(props: FightLiveProps, playback: FightPlayback): FightPhase 
 }
 
 function FightTurn({
-	fight, playback, collector, onChoose, submitting, speed, recapping
+	fight, playback, collector, onChoose, submitting, speed
 }: FightContentProps): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
@@ -97,7 +96,7 @@ function FightTurn({
 	if (!status) {
 		return <View style={styles.loading}><ActivityIndicator color={colors.muted} /><Text style={styles.activitySubtitle}>{i18n.t("app:battle.preparing")}</Text></View>;
 	}
-	const pending = submitting || Boolean(playback.record) || recapping;
+	const pending = submitting || Boolean(playback.record);
 	const [self, opponent] = status.activeFighter.isSelf
 		? [status.activeFighter, status.defendingFighter]
 		: [status.defendingFighter, status.activeFighter];
@@ -115,7 +114,6 @@ function FightTurn({
 				records={playback.logs}
 				landed={playback.landed}
 				playing={Boolean(playback.record)}
-				recapping={recapping}
 				opponentName={fighterDisplayName(opponent)}
 				ownTurn={Boolean(collector) && !pending}
 				opponentThinking={!collector && !pending && !fight.result}
@@ -212,9 +210,6 @@ export function FightLiveView(props: FightLiveProps): ReactNode {
 	const navigation = {
 		onClose: props.onClose, onJournal: (): void => setJournal(true)
 	};
-	const recapping = useExchangeRecap(playback, {
-		ownTurn: Boolean(props.collector) && !props.fight.result, speed: speedSetting.speed
-	});
 	const phase = fightPhase(props, playback);
 	return <BattleHeightProvider height={height}>
 		<BattleFrame height={height} onHeight={setHeight}>
@@ -222,11 +217,10 @@ export function FightLiveView(props: FightLiveProps): ReactNode {
 				fight={props.fight}
 				playback={playback}
 				phase={phase}
-				recapping={recapping}
 				{...playback.logs.length > 0 && !props.fight.result ? { onJournal: navigation.onJournal } : {}}
 				{...phase === FIGHT_PHASES.SELF && props.collector ? { endTime: props.collector.endTime } : {}}
 			/>
-			<FightContent {...props} playback={playback} navigation={navigation} speed={speedSetting.speed} recapping={recapping} />
+			<FightContent {...props} playback={playback} navigation={navigation} speed={speedSetting.speed} />
 			{journal ? <FightJournal entries={playback.logs} onClose={(): void => setJournal(false)} /> : null}
 		</BattleFrame>
 	</BattleHeightProvider>;

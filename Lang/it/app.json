@@ -1653,7 +1653,6 @@
       "guildPoints": "Punti di gilda"
     },
     "opponentRecoil": "Danni subiti dall'avversario: {{amount, number}}",
-    "recap": "Bilancio del turno",
     "acting": {
       "selfAttacks": "Attaccate",
       "opponentAttacks": "{{name}} attacca",
@@ -1663,10 +1662,6 @@
     "target": {
       "self": "contro di voi",
       "opponent": "contro {{name}}"
-    },
-    "losses": {
-      "self": "Perdete",
-      "opponent": "{{name}} perde"
     },
     "criticalHit": "Critico!",
     "knockout": "K.O.!"

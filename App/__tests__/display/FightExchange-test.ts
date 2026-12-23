@@ -1,7 +1,7 @@
 import { FightLogRecord } from "@/src/store/FightStore";
 import { FightLogEntry } from "ws-packets/src/objects/Fight";
 import {
-	exchangeEnergy, fightBlow, fightVictim
+	fightBlow, fightVictim
 } from "@/src/display/FightExchange";
 import { fightCue } from "@/src/display/FightMotion";
 
@@ -84,20 +84,5 @@ describe("what a blow is told as", () => {
 		expect(fightBlow(record(critical, {
 			before: 0, after: 0
 		})).emphasis).toBe("critical");
-	});
-	it("adds up what each side lost and got back over the exchange", () => {
-		const exchange = [
-			record({
-				fightActionEffectDealt: { damages: 30 }, fightActionEffectReceived: { energy: 12 }
-			}), record({
-				fighter: { isSelf: false }, fightActionEffectDealt: { damages: 25 }, fightActionEffectReceived: { damages: 4 }
-			})
-		];
-		expect(exchangeEnergy(exchange, "opponent")).toEqual({
-			lost: 34, gained: 0
-		});
-		expect(exchangeEnergy(exchange, "self")).toEqual({
-			lost: 25, gained: 12
-		});
 	});
 });

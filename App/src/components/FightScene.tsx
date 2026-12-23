@@ -10,10 +10,9 @@ import { createStyles } from "@/src/design/ThemeContext";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { currentExchange } from "@/src/display/FightExchange";
 import { FightBubbles } from "@/src/components/FightBubbles";
-import { FightTally } from "@/src/components/FightTally";
 import { i18n } from "@/src/translations/i18n";
 
-/** Room under which every event and the recap hold on one line: a small phone, or a long list of attacks. */
+/** Room under which every event holds on one line: a small phone, or a long list of attacks. */
 const ROOMY_SCENE_HEIGHT = 130;
 const THINKING = {
 	dots: 3, stepMs: 400
@@ -74,29 +73,23 @@ type SceneProps = {
 
 	/** Whether the latest action is still being told. */
 	playing: boolean;
-
-	/** The turn is being summed up, before the player's choice. */
-	recapping: boolean;
 	opponentName: string;
 	ownTurn: boolean;
 };
 
 function SceneContent({
-	records, landed, playing, recapping, opponentName, ownTurn, tight
+	records, landed, playing, opponentName, ownTurn, tight
 }: SceneProps & { tight: boolean }): ReactNode {
 	const exchange = currentExchange(records);
 	if (exchange.length === 0) {
 		return <SceneOpening ownTurn={ownTurn} />;
 	}
-	return recapping
-		? <FightTally records={exchange} opponentName={opponentName} tight={tight} />
-		: <FightBubbles records={exchange} landed={landed} playing={playing} opponentName={opponentName} tight={tight} />;
+	return <FightBubbles records={exchange} landed={landed} playing={playing} opponentName={opponentName} tight={tight} />;
 }
 
 /**
  * What happens between the two fighters. A turn may chain several events (a blow, a state, a pet): each adds
- * its bubble to those before it. Before the player's choice, they give way for a moment to what the exchange cost each side, then come back
- * to be read while choosing. The whole fight stays a press away, in the journal.
+ * its bubble to those before it. They stay to be read while the player chooses. The whole fight stays a press away, in the journal.
  */
 export function FightScene({
 	opponentThinking, ...scene

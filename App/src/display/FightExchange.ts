@@ -14,7 +14,7 @@ export const FIGHT_EMPHASES = {
 } as const;
 export type FightEmphasis = typeof FIGHT_EMPHASES[keyof typeof FIGHT_EMPHASES];
 
-export type EnergyChange = {
+type EnergyChange = {
 	lost: number; gained: number;
 };
 
@@ -45,7 +45,7 @@ export function isMinorEvent({ entry }: Pick<FightLogRecord, "entry">): boolean 
 }
 
 /** The energy an action takes from a fighter and gives back to them. */
-export function energyChange(cue: FightCue, side: FightSide): EnergyChange {
+function energyChange(cue: FightCue, side: FightSide): EnergyChange {
 	const changes = cue.impacts
 		.filter(impact => impact.side === side && impact.kind !== "breath")
 		.map(({
@@ -55,14 +55,6 @@ export function energyChange(cue: FightCue, side: FightSide): EnergyChange {
 	return {
 		lost: sum(changes.filter(change => change < 0)), gained: sum(changes.filter(change => change > 0))
 	};
-}
-
-export function exchangeEnergy(records: readonly FightLogRecord[], side: FightSide): EnergyChange {
-	return records.map(({ entry }) => energyChange(fightCue(entry), side)).reduce((total, change) => ({
-		lost: total.lost + change.lost, gained: total.gained + change.gained
-	}), {
-		lost: 0, gained: 0
-	});
 }
 
 /** Whose doing an event is: a state that gnaws its bearer is the work of the fighter across. */
@@ -147,16 +139,6 @@ export function fightBlow(record: FightLogRecord): FightBlow {
 	return {
 		side, figure, minor: isMinorEvent(record), emphasis: fightEmphasis(record), outcome: blowOutcome(record, cue, figure)
 	};
-}
-
-/** Whether an exchange cost or gave any energy: with nothing to count, there is nothing to sum up. */
-export function movesEnergy(records: readonly FightLogRecord[]): boolean {
-	return (["self", "opponent"] as const).some(side => {
-		const {
-			lost, gained
-		} = exchangeEnergy(records, side);
-		return lost + gained > 0;
-	});
 }
 
 /** Everything since the player last chose an action, that action included: what they have to know before the next one. */

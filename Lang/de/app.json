@@ -1653,7 +1653,6 @@
       "guildPoints": "Gildenpunkte"
     },
     "opponentRecoil": "Vom Gegner erlittener Schaden: {{amount, number}}",
-    "recap": "Rundenbilanz",
     "acting": {
       "selfAttacks": "Sie greifen an",
       "opponentAttacks": "{{name}} greift an",
@@ -1663,10 +1662,6 @@
     "target": {
       "self": "gegen Sie",
       "opponent": "gegen {{name}}"
-    },
-    "losses": {
-      "self": "Sie verlieren",
-      "opponent": "{{name}} verliert"
     },
     "criticalHit": "Kritisch!",
     "knockout": "K. o.!"
