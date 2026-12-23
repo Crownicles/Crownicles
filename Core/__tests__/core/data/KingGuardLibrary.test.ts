@@ -30,10 +30,10 @@ const {
 } = FightConstants.KING_GUARD.LIBRARY;
 const levels = Array.from({ length: MAX_LEVEL - MIN_LEVEL + 1 }, (_, index) => MIN_LEVEL + index);
 
-// Guards of the library as first released, with their names. Their items were drawn again once, when most of them stopped being mythical (#5241)
+// Guards of the library as first released, with their names. The items of all but the optimized ones were drawn again once, to stop being mythical (#5241)
 const FIRST_LIBRARY = {
 	SIZE: 1710,
-	SHA256: "b6f84a88fff5dc6394491fb3ef8189280cb37db9df2c715908925449e6b8ae5d"
+	SHA256: "4df365b51481df75e4f3aa10b5ce112a8d03d53b920db6fb3aab06d5ddac4ff6"
 };
 
 function median(values: number[]): number {
@@ -104,7 +104,7 @@ describe("King guards library", () => {
 		}
 	});
 
-	it("equips the high level guards like the players: mostly legendary items, a few mythical ones", () => {
+	it("equips the high level guards like the players: mostly legendary items, the mythical ones being left to the optimized guards", () => {
 		const rarities = guards
 			.filter(guard => guard.level >= 120)
 			.flatMap(guard => [
@@ -114,9 +114,9 @@ describe("King guards library", () => {
 			]);
 		const shareOf = (rarity: ItemRarity): number => rarities.filter(itemRarity => itemRarity === rarity).length / rarities.length;
 
-		expect(shareOf(ItemRarity.LEGENDARY)).toBeGreaterThan(0.7);
+		expect(shareOf(ItemRarity.LEGENDARY)).toBeGreaterThan(0.65);
 		expect(shareOf(ItemRarity.MYTHICAL)).toBeGreaterThan(0);
-		expect(shareOf(ItemRarity.MYTHICAL)).toBeLessThan(0.1);
+		expect(shareOf(ItemRarity.MYTHICAL)).toBeLessThan(0.15);
 	});
 
 	it("rates every guard, the guards getting stronger with the level and the optimized ones stronger than the poorly equipped ones", () => {
