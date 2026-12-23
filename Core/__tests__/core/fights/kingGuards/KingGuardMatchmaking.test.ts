@@ -19,7 +19,10 @@ import { FightConstants } from "../../../../../Lib/src/constants/FightConstants"
 
 const PLAYER_CLASS = 22;
 const RATING = 2_000;
-const { CANDIDATES } = FightConstants.KING_GUARD.RATING;
+const {
+	CANDIDATES, PLAYER_ADVANTAGE
+} = FightConstants.KING_GUARD.RATING;
+const TARGET_STRENGTH = RATING - PLAYER_ADVANTAGE;
 const guards = KingGuardDataController.instance.getAll();
 const player = {
 	keycloakId: "player", class: PLAYER_CLASS, getGuardGloryPoints: () => RATING
@@ -35,12 +38,12 @@ describe("pickKingGuard", () => {
 		vi.mocked(LogsKingGuardFightsRequests.getLastGuardIds).mockResolvedValue([]);
 	});
 
-	it("draws one of the guards as strong as the player once the matchup of the classes is counted", async () => {
-		// The guards of even matchup are the ones whose rating equals the one of the player plus its advantage
+	it("draws one of the guards slightly weaker than the player once the matchup of the classes is counted", async () => {
+		// The guards of even matchup are the ones of the target strength, the other ones being as strong as the player
 		const expected = guards.filter(guard => guard.level === 200);
 		vi.mocked(KingGuardStates.getGlories).mockResolvedValue(new Map(guards.map(guard => [
 			guard.id,
-			guard.level === 200 ? RATING + getKingGuardClassMatchup(PLAYER_CLASS, guard.classId) : RATING + 1_000
+			guard.level === 200 ? TARGET_STRENGTH + getKingGuardClassMatchup(PLAYER_CLASS, guard.classId) : RATING + getKingGuardClassMatchup(PLAYER_CLASS, guard.classId)
 		])));
 
 		expect(expected).toHaveLength(CANDIDATES);

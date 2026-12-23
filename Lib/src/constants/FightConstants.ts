@@ -453,6 +453,9 @@ export abstract class FightConstants {
 		RATING: {
 			CANDIDATES: 10,
 			RECENT_GUARDS_EXCLUDED: 5,
+
+			// The guards are looked for this far below the rating of the player, who then wins about 60 % of its fights, draws aside
+			PLAYER_ADVANTAGE: 85,
 			PROVISIONAL_FIGHTS: 10,
 			PROVISIONAL_PLAYER_K_FACTOR: 48,
 			PLAYER_K_FACTOR: 32,
