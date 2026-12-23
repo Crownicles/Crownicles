@@ -110,7 +110,7 @@ A deployed realm is never replaced by [realm.json](realm.json), which holds plac
 users, keys and secrets. [realmDrift.mjs](scripts/realmDrift.mjs) compares only the account settings
 the game relies on: the custom browser, registration, forgotten-password, first Discord sign-in and
 post-broker flows with their steps and configuration, their bindings, the Discord provider's flows and
-mappers, the event listeners, the sign-up switches, and the user profile (the policy of undeclared
+mappers, the event listeners, the sign-up switches, the durations of a sign-in and of a session, and the user profile (the policy of undeclared
 attributes and the permissions of those only the services may write).
 
 ```bash
@@ -343,6 +343,20 @@ one the game uses, so this page is part of the normal path there.
 same identifier with a higher order, the way Keycloak lets a provider be overridden. `SignInApproval` serves
 the approval under `/realms/{realm}/crownicles-sign-in`: a reverse proxy filtering paths must let it through.
 
+Four behaviours keep a player from being stuck half-way, each covered by the integration tests:
+
+- **An unconfirmed sign-up blocks nobody.** Its name and its address go to whoever signs up next with them
+  (`PendingSignUpRelease`, placed before the account creation), or to the Discord account whose verified address it is.
+  Otherwise a player who closed the page, mistyped their address or let the link expire would read that both are taken.
+- **A browser still signed in is released** (`BrowserRelease`) when the game asks for a sign-in or a sign-up. An Android
+  custom tab shares the cookies of Chrome: Keycloak would mail the previous account, or refuse the new one at the last step.
+- **On Android, coming back through `crownicles://` closes the tab that waits.** A link opened in that same browser therefore
+  ends the sign-in on the spot, and the pages opened elsewhere send the player to the recent apps instead of that address.
+- **A link lasts 30 minutes and a sign-in 60** (`accessCodeLifespanLogin`): the second must stay the longer one. The
+  waiting page says when its link has run out.
+
+A session is forgotten after 180 days without playing (`offlineSessionIdleTimeout`), not Keycloak's 30.
+
 ## Looking like the game
 
 The player leaves the app to sign in, so the pages and the mails they land on are part of the game's
@@ -350,15 +364,16 @@ surface, not a separate website. The realm points `loginTheme` and `emailTheme` 
 a theme living in `keycloak/theme` and mounted into the container as a single theme — mounting over
 `/opt/keycloak/themes` would hide the built-in ones it inherits from.
 
-It carries a single template of its own. `login` inherits from `keycloak` and adds one stylesheet that
-restates the tokens of `App/src/design/Theme.ts`: white paper, ink text, pill buttons, no relief.
-It overrides `login-verify-email.ftl` only: the mail link is usually opened in the mail app, so the
-page resumes the sign-up when the player comes back to it (`js/crownicles.js`), and tells them where
-it went on when the link was opened in another browser, which takes the flow over.
-`email` inherits from `base` and replaces the layout and the wordings, in French and in English.
+`login` inherits from `keycloak` and adds one stylesheet that restates the tokens of `App/src/design/Theme.ts`:
+white paper, ink text, pill buttons, no relief. It overrides the pages that wait for a mailed link, so that they carry on
+by themselves (`js/crownicles.js`), and those whose wording is Keycloak's jargon. The same script takes away the
+space phone keyboards add after a suggested name, which Keycloak refuses and nobody sees.
+`email` inherits from `base` and replaces the layout and the wordings. Both come in the six languages of the game: a key
+added in French is added in the five others, or a German player reads French in the middle of a German page.
 
-Three things to know before editing it:
+Four things to know before editing it:
 
+- **A field is written in 16px or more.** Under that, iOS zooms on it and pushes the page out of the screen.
 - **PatternFly draws borders in `::before` and `::after` layers.** Overriding `border` on the element
   leaves a second, misaligned frame that no amount of specificity removes. The pseudo-elements have
   to be hidden.

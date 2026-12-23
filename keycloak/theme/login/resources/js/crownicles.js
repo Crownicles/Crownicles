@@ -2,6 +2,61 @@
 
 const VERIFY_EMAIL_POLL_MS = 4000;
 const SIGN_IN_LINK_POLL_MS = 2500;
+const SIGN_UP_ADDRESS_KEY = "crownicles-sign-up-address";
+const ON_ANDROID = /Android/iu.test(navigator.userAgent);
+
+/** Phone keyboards add a space after a suggested word and correct names: Keycloak refuses that space, which nobody sees. */
+function tameKeyboard() {
+	for (const field of document.querySelectorAll("#username, #email")) {
+		field.setAttribute("autocapitalize", "none");
+		field.setAttribute("autocorrect", "off");
+		field.setAttribute("spellcheck", "false");
+		field.form?.addEventListener("submit", () => {
+			field.value = field.value.trim();
+		}, { capture: true });
+	}
+	document.getElementById("email")?.setAttribute("inputmode", "email");
+}
+
+/** The address typed at sign-up is only known to this browser: the next page shows it, so a typing mistake is seen. */
+function rememberSignUpAddress() {
+	const form = document.getElementById("kc-register-form");
+	const address = document.getElementById("email");
+	const shown = document.getElementById("crownicles-link-address");
+	try {
+		if (form && address) {
+			// The game shows everyone this name: the address the phone suggests there must not become it
+			document.getElementById("username")?.setAttribute("autocomplete", "nickname");
+			form.addEventListener("submit", () => sessionStorage.setItem(SIGN_UP_ADDRESS_KEY, address.value.trim()));
+			return;
+		}
+		const typed = sessionStorage.getItem(SIGN_UP_ADDRESS_KEY);
+		if (shown && typed) {
+			shown.textContent = typed;
+			document.getElementById("crownicles-link-sent").hidden = true;
+			document.getElementById("crownicles-link-sent-to").hidden = false;
+			return;
+		}
+		sessionStorage.removeItem(SIGN_UP_ADDRESS_KEY);
+	}
+	catch {
+		// Without storage, the page keeps its general wording.
+	}
+}
+
+/** The game's address closes its waiting tab on Android: the player goes back through the recent apps instead. */
+function keepWaitingTab() {
+	const recentApps = document.querySelectorAll(".crownicles-recent-apps");
+	if (!ON_ANDROID || !recentApps.length) {
+		return;
+	}
+	for (const element of recentApps) {
+		element.hidden = false;
+	}
+	for (const element of document.querySelectorAll(".crownicles-back-to-game")) {
+		element.hidden = true;
+	}
+}
 
 /** The sign-in link is opened on any device: this page asks Keycloak until it was, then carries on. */
 function watchSignInLink() {
@@ -21,7 +76,7 @@ function watchSignInLink() {
 		opened.hidden = false;
 		carryOn.hidden = false;
 		// Chrome only lets a tap reopen the app: going on by itself there would end on a prompt that soon vanishes.
-		if (!/Android/iu.test(navigator.userAgent)) {
+		if (!ON_ANDROID) {
 			window.location.replace(carryOn.href);
 		}
 	};
@@ -35,12 +90,15 @@ function watchSignInLink() {
 				return;
 			}
 			if (response.ok) {
-				const { state } = await response.json();
+				const {
+					state, expires_in: expiresIn
+				} = await response.json();
 				if (state === "confirmed") {
 					showOpened();
 					return;
 				}
-				if (state === "expired") {
+				// Keycloak keeps answering "pending" for a link that ran out.
+				if (state === "expired" || expiresIn === 0) {
 					showExpired();
 					return;
 				}
@@ -54,7 +112,12 @@ function watchSignInLink() {
 	ask();
 }
 
-document.addEventListener("DOMContentLoaded", watchSignInLink);
+document.addEventListener("DOMContentLoaded", () => {
+	tameKeyboard();
+	rememberSignUpAddress();
+	keepWaitingTab();
+	watchSignInLink();
+});
 
 document.addEventListener("DOMContentLoaded", () => {
 	// The link is opened from the mail app: this page notices the confirmation by itself.

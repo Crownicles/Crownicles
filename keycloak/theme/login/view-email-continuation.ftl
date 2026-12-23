@@ -6,7 +6,9 @@
     <#elseif section = "form">
         <#-- Keycloak shows the account above instead of the header once it is known: the title moves here. -->
         <h2 class="crownicles-lead">${msg("crowniclesLinkTitle")}</h2>
-        <p class="instruction">${msg("crowniclesLinkSent")}</p>
+        <p id="crownicles-link-sent" class="instruction">${msg("crowniclesLinkSent")}</p>
+        <#-- A mistyped address is the first reason a sign-up link never comes: shown when this browser just typed it. -->
+        <p id="crownicles-link-sent-to" class="instruction" hidden>${msg("crowniclesLinkSentTo")} <strong id="crownicles-link-address"></strong></p>
         <p class="instruction">${msg("crowniclesLinkAutoContinue")}</p>
         <p id="crownicles-link-status" class="crownicles-status" role="status"
            data-polling="${pollingUrl!""}">

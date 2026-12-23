@@ -60,4 +60,4 @@ docker run --detach --name "$KEYCLOAK_CONTAINER" --publish 127.0.0.1:18180:8080 
 started+=("$KEYCLOAK_CONTAINER")
 wait_for "$KEYCLOAK_URL/realms/master" "$KEYCLOAK_CONTAINER"
 
-node --test "$ROOT/keycloak/tests/discord-identity.integration.test.mjs"
+node --test "$ROOT/keycloak/tests/theme.test.mjs" "$ROOT/keycloak/tests/discord-identity.integration.test.mjs"

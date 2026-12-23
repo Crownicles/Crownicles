@@ -159,11 +159,12 @@ label {
 	color: var(--crownicles-faint);
 }
 
+/* 16px at least: under that, iOS zooms on the field being typed in and pushes the page out of the screen. */
 input.pf-c-form-control,
 select.pf-c-form-control,
 textarea.pf-c-form-control {
 	font-family: var(--crownicles-font);
-	font-size: 15px;
+	font-size: 16px;
 	color: var(--crownicles-ink);
 	background: var(--crownicles-wash);
 	border: 1px solid var(--crownicles-line);

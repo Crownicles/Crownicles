@@ -5,12 +5,17 @@
     <#if section = "header">
         ${msg("crowniclesLinkConfirmedTitle")}
     <#elseif section = "form">
-        <p class="instruction">${msg("crowniclesLinkConfirmed")}</p>
+        <#if magicLinkContinuation.sameBrowser>
+            <p class="instruction">${msg("crowniclesLinkOpened")}</p>
+        <#else>
+            <p class="instruction crownicles-back-to-game">${msg("crowniclesLinkConfirmed")}</p>
+            <p class="instruction crownicles-recent-apps" hidden>${msg("crowniclesBackThroughRecentApps")}</p>
+        </#if>
         <div id="kc-form-buttons">
             <#if magicLinkContinuation.sameBrowser>
                 <a href="${magicLinkContinuation.url}" class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!} crownicles-page-action">${msg("doContinue")}</a>
             <#elseif gameUri?has_content>
-                <a href="${gameUri}" class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!} crownicles-page-action">${msg("crowniclesBackToGame")}</a>
+                <a href="${gameUri}" class="crownicles-back-to-game ${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!} crownicles-page-action">${msg("crowniclesBackToGame")}</a>
             </#if>
         </div>
     </#if>
