@@ -7,6 +7,7 @@ import events from "../../../Lang/fr/events.json";
 import items from "../../../Lang/fr/items.json";
 import models from "../../../Lang/fr/models.json";
 import smallEvents from "../../../Lang/fr/smallEvents.json";
+import smallEventsSceneries from "../../../Lang/fr/smallEventsSceneries.json";
 
 export const embeddedTranslations: Record<string, object> = {
 	advices,
@@ -17,5 +18,6 @@ export const embeddedTranslations: Record<string, object> = {
 	events,
 	items,
 	models,
-	smallEvents
+	smallEvents,
+	smallEventsSceneries
 };

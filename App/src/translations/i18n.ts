@@ -176,6 +176,11 @@ export class I18nCrownicles {
 		return Array.isArray(value) ? value.filter(variant => typeof variant === "string" && variant.search(COMMAND_MENTION) === -1).map(crowniclesFormat) : [];
 	}
 
+	/** Whether a text is written for the given key. */
+	static exists(key: string): boolean {
+		return i18next.exists(key);
+	}
+
 	/** Return a keyed translation object, as Discord's `tRecord` does. */
 	static tRecord(key: string, options?: i18next.TOptions): Record<string, string> {
 		const value: unknown = i18next.t(key, {

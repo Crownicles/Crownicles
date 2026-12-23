@@ -52,7 +52,7 @@ import {
 } from "@/src/design/ThemeContext";
 import { AppIcons } from "@/src/AppIcons";
 import {
-	petMood, petName, petRarity, petSex, petTypeName
+	petMood, petName, petRarity, petSex, petTitle, petTypeName
 } from "@/src/display/PetDisplay";
 import {
 	activeEffect, effectLock
@@ -113,7 +113,7 @@ function PetStanding({
 		testID="pet-standing"
 		emblem={<PetCaress pet={pet} size={PET_EMBLEM_SIZE} strokes={strokes} hadEnough={hadEnough} />}
 		caption={i18n.t("app:pet.eyebrow")}
-		title={petName(pet)}
+		title={petTitle(pet)}
 		subtitle={`${petTypeName(pet)} · ${petRarity(pet)} · ${petSex(pet)}`}
 	>
 		<FightGauge label={petMood(pet)} value={pet.loveLevel} max={MOOD_STEPS} icon={mood.icon} color={colors[mood.color]} />

@@ -1,5 +1,5 @@
 import {
-	ReactNode, useMemo, useState
+	ReactNode, useEffect, useMemo, useState
 } from "react";
 import {
 	SmallEventResultData, SmallEventResultRes
@@ -13,8 +13,11 @@ import {
 	amountEffect, gainEffect, lossEffect, lostAmountEffect, moneyEffects, presentEffects
 } from "@/src/display/OutcomeEffects";
 import {
-	smallEventIcon, smallEventKey, smallEventStory, spaceResultStory, spaceSkyWatchingStory
+	astronomerFindings, astronomerMeeting, astronomerSearch, skyRewardOf, smallEventIcon, smallEventKey, smallEventStory
 } from "@/src/display/SmallEventStories";
+import { skyRewardEffects } from "@/src/display/Sky";
+import { joinParagraphs } from "@/src/display/Paragraphs";
+import { MaterialQuantity } from "ws-packets/src/objects/MaterialQuantity";
 import type { Effect } from "@/src/design/Sections";
 import { i18n } from "@/src/translations/i18n";
 
@@ -63,6 +66,12 @@ function consolationTokens(data: SmallEventResultData): number {
 	return typeof levelTooLow === "object" && levelTooLow !== null && !Array.isArray(levelTooLow) ? num(levelTooLow, "tokens") : 0;
 }
 
+function materialGain({
+	materialId, quantity
+}: MaterialQuantity): Effect {
+	return gainEffect(materialName(materialId), `+${formatNumber(quantity)}`);
+}
+
 /** What each automatic small event did to the player, read from the fields its own packet defines. */
 const EFFECTS: Record<string, EffectsBuilder> = {
 	advanceTime: data => [gainEffect(i18n.t("app:adventure.automaticResults.fields.timeGained"), formatDurationMinutes(num(data, "amount")), { unit: "timeGain" })],
@@ -81,7 +90,12 @@ const EFFECTS: Record<string, EffectsBuilder> = {
 		...moneyEffects(field("money"), num(data, "bonusMoney"), num(data, "moneyBlessingBonus")),
 		data.consolationTokenGiven === true ? amountEffect(field("tokens"), num(data, "consolationTokensAmount"), { gain: "token" }) : null
 	],
-	findMaterial: data => [gainEffect(i18n.t("app:adventure.choiceResults.fields.material"), `${formatNumber(num(data, "quantity"))} × ${materialName(Number(data.materialId))}`)],
+	crater: data => [...(data.loot as MaterialQuantity[]).map(materialGain), ...skyRewardEffects(skyRewardOf(data))],
+	findMaterial: data => [
+		materialGain({
+			materialId: Number(data.materialId), quantity: num(data, "quantity")
+		})
+	],
 	winHealth: data => [amountEffect(field("health"), num(data, "amount"), { gain: "health" })],
 	winPersonalXP: data => [amountEffect(field("experience"), num(data, "amount"), { gain: "xp" })],
 	winGuildXP: data => [amountEffect(field("experience"), num(data, "amount"), { gain: "xp" })],
@@ -93,28 +107,28 @@ type OutcomeProps = {
 	onContinue: () => void;
 };
 
-const SPACE_EVENTS = {
-	INITIAL: "SmallEventSpaceInitialPacket", RESULT: "SmallEventSpaceResultPacket"
-} as const;
+const ASTRONOMER_EVENT = "SmallEventSpacePacket";
 
-/** Core looks at the sky for a few seconds before answering: the search is shown meanwhile, then completed in place. */
-function SkyWatchingOutcome({
+/** Long enough to read what the astronomer is doing before they tell what they see. */
+const ASTRONOMER_SEARCH_MS = 2_500;
+
+/** The astronomer takes the time to look at the sky: the search is shown meanwhile, then completed in place. */
+function AstronomerOutcome({
 	outcome, onContinue
 }: OutcomeProps): ReactNode {
-	const [skyWatching] = useState(spaceSkyWatchingStory);
-	const searching = outcome.eventName === SPACE_EVENTS.INITIAL;
-	const story = useMemo(
-		() => searching ? skyWatching : spaceResultStory(outcome.data, skyWatching),
-		[
-			searching,
-			skyWatching,
-			outcome.data
-		]
-	);
+	const { data } = outcome;
+	const [searching, setSearching] = useState(true);
+	const tale = useMemo(() => ({
+		meeting: astronomerMeeting(data), search: astronomerSearch(data), findings: astronomerFindings(data)
+	}), [data]);
+	useEffect(() => {
+		const found = setTimeout(() => setSearching(false), ASTRONOMER_SEARCH_MS);
+		return (): void => clearTimeout(found);
+	}, []);
 	return <EventOutcomeScreen
 		emoji={smallEventIcon(smallEventKey(outcome.eventName))}
-		story={story}
-		effects={[]}
+		story={joinParagraphs([tale.meeting, searching ? tale.search : tale.findings])}
+		effects={searching ? [] : skyRewardEffects(skyRewardOf(data))}
 		continueLabel={i18n.t("app:adventure.smallEvent.continue")}
 		onContinue={onContinue}
 		pending={searching}
@@ -141,7 +155,7 @@ function ToldSmallEventOutcome({
 export function AutomaticSmallEventOutcome({
 	outcome, onContinue
 }: OutcomeProps): ReactNode {
-	return outcome.eventName === SPACE_EVENTS.INITIAL || outcome.eventName === SPACE_EVENTS.RESULT
-		? <SkyWatchingOutcome outcome={outcome} onContinue={onContinue} />
+	return outcome.eventName === ASTRONOMER_EVENT
+		? <AstronomerOutcome outcome={outcome} onContinue={onContinue} />
 		: <ToldSmallEventOutcome outcome={outcome} onContinue={onContinue} />;
 }

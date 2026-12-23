@@ -369,7 +369,7 @@ describe("live battle presentation", () => {
 			introduction: {
 				...initial.introduction!,
 				opponentPet: {
-					typeId: 1, nickname: "Milo", rarity: 1, sex: "m", loveLevel: 5, force: 10, feedDelay: 0
+					typeId: 1, nickname: "Milo", rarity: 1, sex: "m", loveLevel: 5, force: 10, feedDelay: 0, iridescent: false
 				}
 			}
 		}} onChoose={jest.fn()} submitting={false} onClose={jest.fn()} />);
@@ -559,7 +559,7 @@ describe("live battle presentation", () => {
 		});
 		const initial = battle();
 		const pet = {
-			typeId: 1, nickname: "Milo", rarity: 1, sex: "m" as const, loveLevel: 5, force: 10, feedDelay: 0
+			typeId: 1, nickname: "Milo", rarity: 1, sex: "m" as const, loveLevel: 5, force: 10, feedDelay: 0, iridescent: false
 		};
 		await render(<FightLiveView fight={{
 			...initial,

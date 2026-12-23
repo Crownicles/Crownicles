@@ -306,12 +306,18 @@
       "expedition": "Talismã de ancoragem",
       "clone": "Talismã de clonagem",
       "harvest": "Coração Silvestre",
-      "veil": "Talismã do véu"
+      "veil": "Talismã do véu",
+      "telescope": "Luneta do astrónomo"
     },
     "remedyPocket": "Bolso para remédios",
     "emptyRemedyPocket": "Nenhum remédio no bolso",
     "pendingDoses_one": "{{count}} dose oferecida espera por si: liberte um espaço e depois beba uma poção para a recolher.",
     "pendingDoses_other": "{{count}} doses oferecidas esperam por si: liberte um espaço e depois beba uma poção para as recolher."
+  },
+  "sky": {
+    "searching": "Aponta a sua luneta para o céu…",
+    "putAway": "Guardar a luneta",
+    "shortcut": "Céu"
   },
   "inventoryActions": {
     "foundDetails": "{{item}}: {{details}}",
@@ -2205,7 +2211,8 @@
         "expert_expediteur": "Perito em expedições",
         "oracle_patron": "Mecenas do Oráculo",
         "sentimental_crafter": "Artesão sentimental",
-        "master_chef": "Chefe de cozinha"
+        "master_chef": "Chefe de cozinha",
+        "sky_observer": "Observador do céu"
       }
     }
   },

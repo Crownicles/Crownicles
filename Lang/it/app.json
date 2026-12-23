@@ -306,12 +306,18 @@
       "expedition": "Talismano di ancoraggio",
       "clone": "Talismano di clonazione",
       "harvest": "Cuore silvestre",
-      "veil": "Talismano del Velo"
+      "veil": "Talismano del Velo",
+      "telescope": "Cannocchiale dell'astronomo"
     },
     "remedyPocket": "Tasca dei rimedi",
     "emptyRemedyPocket": "Nessun rimedio nella tasca",
     "pendingDoses_one": "{{count}} dose offerta vi aspetta: liberate un posto, poi bevete una pozione per ritirarla.",
     "pendingDoses_other": "{{count}} dosi offerte vi aspettano: liberate un posto, poi bevete una pozione per ritirarle."
+  },
+  "sky": {
+    "searching": "Puntate il cannocchiale verso il cielo…",
+    "putAway": "Riporre il cannocchiale",
+    "shortcut": "Cielo"
   },
   "inventoryActions": {
     "foundDetails": "{{item}}: {{details}}",
@@ -2205,7 +2211,8 @@
         "expert_expediteur": "Esperto delle spedizioni",
         "oracle_patron": "Mecenate dell'Oracolo",
         "sentimental_crafter": "Artigiano sentimentale",
-        "master_chef": "Chef provetto"
+        "master_chef": "Chef provetto",
+        "sky_observer": "Osservatore del cielo"
       }
     }
   },

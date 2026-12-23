@@ -23,7 +23,9 @@ import { i18n } from "@/src/translations/i18n";
 import {
 	formatDurationMinutes, MILLISECONDS_PER_MINUTE
 } from "@/src/display/ItemEffects";
-import { petRarity } from "@/src/display/PetDisplay";
+import {
+	iridescentMark, petRarity
+} from "@/src/display/PetDisplay";
 import { gameRules } from "@/src/rules/GameRules";
 import {
 	createStyles, useColors
@@ -108,7 +110,7 @@ function petLabel(profile: ProfileRes): string {
 	const { pet } = profile;
 	const icon = AppIcons.getIcon(`pets.${pet.typeId}.${pet.sex === "f" ? "emoteFemale" : "emoteMale"}`);
 	const typeName = i18n.t(`models:pets:${pet.typeId}`, { context: pet.sex === "f" ? "female" : "male" });
-	return `${icon} ${pet.nickname || typeName} · ${petRarity(pet)}`;
+	return `${icon} ${pet.nickname || typeName}${iridescentMark(pet.iridescent)} · ${petRarity(pet)}`;
 }
 
 /** What the player carries, right under who they are. */

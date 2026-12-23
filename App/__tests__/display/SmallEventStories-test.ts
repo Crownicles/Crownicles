@@ -1,5 +1,5 @@
 import {
-	smallEventKey, smallEventStory, spaceResultStory
+	smallEventKey, smallEventStory
 } from "@/src/display/SmallEventStories";
 
 jest.mock("@/src/AppIcons", () => ({ AppIcons: {
@@ -42,24 +42,6 @@ describe("small-event stories told as on Discord", () => {
 
 			expect(story).toContain(`"context":"${petSex}"`);
 		}
-	});
-
-	it("completes the sky watching with its result, as Discord edits the same message", () => {
-		const story = smallEventStory(smallEventKey("SmallEventSpaceResultPacket"), {
-			chosenEvent: "neoWS", values: { mainValue: 3 }
-		});
-
-		expect(story).toMatch(/^smallEvents:space\.after_search_format/);
-		expect(story).toContain("smallEvents:space.before_search_format");
-		expect(story).toContain("smallEvents:space.specific.neoWS");
-	});
-
-	it("keeps the sky watching already on screen when the result completes it", () => {
-		const story = spaceResultStory({
-			chosenEvent: "neoWS", values: { mainValue: 3 }
-		}, "déjà affiché");
-
-		expect(story).toContain("\"oldMessage\":\"déjà affiché\"");
 	});
 
 	it("chooses the time story of the alteration the small bad luck inflicted", () => {

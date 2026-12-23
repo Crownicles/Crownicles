@@ -14,7 +14,7 @@ const ENTRY: FightLogEntry = {
 	fightId: "duel", fighter: { isSelf: true }, fightActionId: "simpleAttack", status: "normal"
 };
 const PET: NonNullable<FightLogEntry["pet"]> = {
-	typeId: 1, nickname: "Milo", rarity: 1, sex: "m", loveLevel: 5, force: 10, feedDelay: 0
+	typeId: 1, nickname: "Milo", rarity: 1, sex: "m", loveLevel: 5, force: 10, feedDelay: 0, iridescent: false
 };
 
 describe("combat animation meaning", () => {

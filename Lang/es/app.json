@@ -306,12 +306,18 @@
       "expedition": "Talismán de Anclaje",
       "clone": "Talismán de Clonación",
       "harvest": "Corazón Silvestre",
-      "veil": "Talismán del Velo"
+      "veil": "Talismán del Velo",
+      "telescope": "Catalejo del astrónomo"
     },
     "remedyPocket": "Bolsillo de remedios",
     "emptyRemedyPocket": "No hay remedios en el bolsillo",
     "pendingDoses_one": "Te espera {{count}} dosis gratuita: haz sitio y bebe una poción para recogerla.",
     "pendingDoses_other": "Te esperan {{count}} dosis gratuitas: haz sitio y bebe una poción para recogerlas."
+  },
+  "sky": {
+    "searching": "Apuntas tu catalejo al cielo…",
+    "putAway": "Guardar el catalejo",
+    "shortcut": "Cielo"
   },
   "inventoryActions": {
     "foundDetails": "{{item}}: {{details}}",
@@ -2205,7 +2211,8 @@
         "expert_expediteur": "Experto en expediciones",
         "oracle_patron": "Mecenas del Oráculo",
         "sentimental_crafter": "Artesano sentimental",
-        "master_chef": "Chef de cocina"
+        "master_chef": "Chef de cocina",
+        "sky_observer": "Observador del cielo"
       }
     }
   },

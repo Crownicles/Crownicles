@@ -19,7 +19,7 @@ import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useExpandedEntry } from "@/src/design/useExpandedEntry";
 import { AppIcons } from "@/src/AppIcons";
 import {
-	petIcon, petMood, petName, petRarity
+	petIcon, petMood, petRarity, petTitle
 } from "@/src/display/PetDisplay";
 import { i18n } from "@/src/translations/i18n";
 
@@ -47,7 +47,7 @@ function transferChoices(collector: ReactionCollectorCreation, shelter: ShelterC
 }
 
 function choiceLabel(choice: Choice): string {
-	const pet = choice.pet ? petName(choice.pet) : i18n.t("app:collector.unknownChoice");
+	const pet = choice.pet ? petTitle(choice.pet) : i18n.t("app:collector.unknownChoice");
 	return i18n.t(`app:pet.management.${choice.reaction.type === PET_MANAGEMENT_REACTION_KINDS.DEPOSIT ? "deposit" : choice.reaction.type === PET_MANAGEMENT_REACTION_KINDS.WITHDRAW ? "withdraw" : "switch"}`, { pet });
 }
 
@@ -94,7 +94,7 @@ export function PetTransferScreen({
 			testID="pet-transfer-standing"
 			emblem={shelter.ownPet ? <TwemojiIcon emoji={petIcon(shelter.ownPet)} size={40} /> : shelterIcon ? <TwemojiIcon emoji={shelterIcon} size={40} /> : null}
 			caption={i18n.t("app:pet.management.transfer")}
-			title={shelter.ownPet ? petName(shelter.ownPet) : i18n.t("app:pet.management.noOwnPet")}
+			title={shelter.ownPet ? petTitle(shelter.ownPet) : i18n.t("app:pet.management.noOwnPet")}
 			subtitle={i18n.t("app:pet.management.boarders", { count: shelter.shelterPets.length })}
 		>
 			{shelter.ownPet ? <Text style={sectionStyles.caption}>{petRarity(shelter.ownPet)} · {petMood(shelter.ownPet)}</Text> : null}

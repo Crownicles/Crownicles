@@ -15,7 +15,7 @@ import {
 import { Check } from "@/src/design/FightIcons";
 import { useCollectorAnswer } from "@/src/collectors/useCollectorAnswer";
 import {
-	petIcon, petName
+	petIcon, petTitle
 } from "@/src/display/PetDisplay";
 import { formatNumber } from "@/src/display/Amounts";
 import { i18n } from "@/src/translations/i18n";
@@ -81,7 +81,7 @@ export function PetSellCollector({
 			{observer ? null : <BackButton label={i18n.t(offer.role === PET_SALE_ROLES.SELLER ? "app:pet.sale.cancel" : "app:pet.sale.refuse")} onClose={close} />}
 			<Standing
 				caption={i18n.t("app:pet.sale.offerTitle")}
-				title={petName(offer.pet)}
+				title={petTitle(offer.pet)}
 				emblem={petIcon(offer.pet)}
 			/>
 			<Figures items={[

@@ -1,5 +1,5 @@
 import {
-	fireEvent, render, screen
+	act, fireEvent, render, screen
 } from "@testing-library/react-native";
 import { SmallEventResultRes } from "ws-packets/src/fromServer/smallEvents/SmallEventResultRes";
 import { AutomaticSmallEventOutcome } from "@/src/collectors/AutomaticSmallEventOutcome";
@@ -61,26 +61,49 @@ describe("AutomaticSmallEventOutcome", () => {
 		expect(screen.queryByTestId("event-effect")).toBeNull();
 	});
 
-	it("shows the astronomer searching, then completes the same story once the sky answers", async () => {
+	it("shows the astronomer searching, then completes the same story with what they see", async () => {
+		jest.useFakeTimers();
 		const onContinue = jest.fn();
-		const searching = {
-			eventName: "SmallEventSpaceInitialPacket", data: {}
-		} as SmallEventResultRes;
-		const found = {
-			eventName: "SmallEventSpaceResultPacket",
+		await render(<AutomaticSmallEventOutcome outcome={{
+			eventName: "SmallEventSpacePacket",
 			data: {
-				chosenEvent: "neoWS", values: { mainValue: 3 }
+				telescopeGiven: true,
+				agenda: [],
+				questReward: {
+					money: 50, experience: 50
+				}
 			}
-		} as SmallEventResultRes;
-		const view = await render(<AutomaticSmallEventOutcome outcome={searching} onContinue={onContinue} />);
+		} as unknown as SmallEventResultRes} onContinue={onContinue} />);
 
-		expect(screen.getByText("smallEvents:space.before_search_format")).toBeTruthy();
+		expect(screen.getByText(/smallEvents:space\.search/)).toBeTruthy();
 		expect(screen.getByRole("button", { disabled: true })).toBeTruthy();
+		expect(screen.queryByTestId("event-effect")).toBeNull();
 
-		await view.rerender(<AutomaticSmallEventOutcome outcome={found} onContinue={onContinue} />);
+		await act(() => jest.advanceTimersByTime(3_000));
 
-		expect(screen.getByText("smallEvents:space.after_search_format")).toBeTruthy();
+		expect(screen.getByText(/smallEvents:space\.telescopeGift/)).toBeTruthy();
+		expect(screen.getAllByTestId("event-effect")).toHaveLength(2);
 		await fireEvent.press(screen.getByText("app:adventure.smallEvent.continue"));
 		expect(onContinue).toHaveBeenCalledTimes(1);
+		jest.useRealTimers();
+	});
+
+	it("shows what the crater of a fireball holds", async () => {
+		await render(<AutomaticSmallEventOutcome outcome={{
+			eventName: "SmallEventCraterPacket",
+			data: {
+				road: {
+					startMapId: 1, endMapId: 2
+				},
+				loot: [
+					{
+						materialId: 70, quantity: 2
+					}
+				]
+			}
+		} as unknown as SmallEventResultRes} onContinue={jest.fn()} />);
+
+		expect(screen.getByText(/smallEvents:crater\.stories/)).toBeTruthy();
+		expect(screen.getByText("+2")).toBeTruthy();
 	});
 });

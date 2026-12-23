@@ -51,10 +51,10 @@ jest.mock("@/src/translations/i18n", () => ({ i18n: {
 } }));
 
 const PET = {
-	typeId: 1, nickname: "Aster", rarity: 1, sex: "m" as const, loveLevel: 3, force: 10, feedDelay: 2
+	typeId: 1, nickname: "Aster", rarity: 1, sex: "m" as const, loveLevel: 3, force: 10, feedDelay: 2, iridescent: false
 };
 const BOARDER = {
-	typeId: 8, nickname: null, rarity: 2, sex: "f" as const, loveLevel: 1, force: 20, feedDelay: 2
+	typeId: 8, nickname: null, rarity: 2, sex: "f" as const, loveLevel: 1, force: 20, feedDelay: 2, iridescent: false
 };
 const NO_EFFECT = {
 	effect: "none", healed: false, timeLeft: 0, hasTimeDisplay: false

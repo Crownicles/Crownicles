@@ -19,7 +19,13 @@ import { SegmentedControl } from "@/src/design/SegmentedControl";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { useExpandedEntry } from "@/src/design/useExpandedEntry";
-import { Clock3 } from "@/src/design/FightIcons";
+import {
+	Clock3, Telescope
+} from "@/src/design/FightIcons";
+import { SkyObservationSheet } from "@/src/components/SkyObservation";
+import {
+	ownsTelescope, useSkyObservation
+} from "@/src/store/useSkyObservation";
 import { formatNumber } from "@/src/display/Amounts";
 import {
 	formatDurationMinutes, givesDailyBonus, MILLISECONDS_PER_MINUTE
@@ -28,13 +34,13 @@ import {
 	materialName, plantName, sortByMaterialName
 } from "@/src/display/Resources";
 import {
-	EntryRow, ExpandableList, Fact, Lock
+	ActionBanner, ActionStack, EntryRow, ExpandableList, Fact, Lock
 } from "@/src/design/Sections";
 import { useCurrentTime } from "@/src/store/useCurrentTime";
 import { CLAIMABLES_TICK_MS } from "@/src/store/useClaimables";
 
 export type InventoryData = NonNullable<InventoryRes["data"]>;
-type InventoryArtifacts = Pick<InventoryRes, "hasTalisman" | "hasCloneTalisman" | "hasRemoteHarvestTalisman" | "hasVeilTalisman">;
+type InventoryArtifacts = Pick<InventoryRes, "hasTalisman" | "hasCloneTalisman" | "hasRemoteHarvestTalisman" | "hasVeilTalisman" | "specialItems">;
 type InventoryView = "equipped" | "reserve" | "materials" | "plants";
 type InventoryCategory = {
 	equipped: ItemKind; reserve: "backupWeapons" | "backupArmors" | "backupPotions" | "backupObjects"; slots: keyof InventoryData["slots"]; icon: string;
@@ -211,31 +217,41 @@ function InventoryPlants({ plants }: { plants: InventoryData["plants"] }): React
 	</>;
 }
 
-const ARTIFACTS = [
+const ARTIFACTS: {
+	name: string; icon: string; owned: (artifacts: InventoryArtifacts) => boolean;
+}[] = [
 	{
-		field: "hasTalisman", name: "expedition", icon: "expedition.talisman"
+		name: "expedition", icon: "expedition.talisman", owned: artifacts => artifacts.hasTalisman === true
 	},
 	{
-		field: "hasCloneTalisman", name: "clone", icon: "expedition.cloneTalisman"
+		name: "clone", icon: "expedition.cloneTalisman", owned: artifacts => artifacts.hasCloneTalisman === true
 	},
 	{
-		field: "hasRemoteHarvestTalisman", name: "harvest", icon: "city.gardenStatus.remoteHarvestTalisman"
+		name: "harvest", icon: "city.gardenStatus.remoteHarvestTalisman", owned: artifacts => artifacts.hasRemoteHarvestTalisman === true
 	},
 	{
-		field: "hasVeilTalisman", name: "veil", icon: "expedition.veilTalisman"
+		name: "veil", icon: "expedition.veilTalisman", owned: artifacts => artifacts.hasVeilTalisman === true
+	},
+	{
+		name: "telescope", icon: "other.telescope", owned: ownsTelescope
 	}
-] as const;
+];
 
 function InventoryArtifactList({ artifacts }: { artifacts: InventoryArtifacts }): ReactNode {
+	const observation = useSkyObservation();
 	return <>
 		<SectionHeader>{i18n.t("app:inventory.artifacts.title")}</SectionHeader>
 		<ExpandableList>{ARTIFACTS.map(artifact => <EntryRow
-			key={artifact.field}
-			disabled={!artifacts[artifact.field]}
+			key={artifact.name}
+			disabled={!artifact.owned(artifacts)}
 			emblem={<TwemojiIcon emoji={AppIcons.getIcon(artifact.icon)} size={Theme.dimensions.headerIcon} />}
 			title={i18n.t(`app:inventory.artifacts.${artifact.name}`)}
-			end={i18n.t(artifacts[artifact.field] ? "app:inventory.owned" : "app:inventory.absent")}
+			end={i18n.t(artifact.owned(artifacts) ? "app:inventory.owned" : "app:inventory.absent")}
 		/>)}</ExpandableList>
+		{ownsTelescope(artifacts)
+			? <ActionStack><ActionBanner icon={Telescope} label={i18n.t("commands:inventory.observeSky")} onPress={observation.observe} /></ActionStack>
+			: null}
+		<SkyObservationSheet observation={observation} />
 	</>;
 }
 

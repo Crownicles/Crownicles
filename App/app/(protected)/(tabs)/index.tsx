@@ -105,6 +105,10 @@ import { usePlayerProfile } from "@/src/store/usePlayerProfile";
 import {
 	useMissionsToClaim, useOwnInventory
 } from "@/src/store/useClaimables";
+import { SkyObservationSheet } from "@/src/components/SkyObservation";
+import {
+	ownsTelescope, useSkyObservation
+} from "@/src/store/useSkyObservation";
 import {
 	TRAVEL_ADVICE_LEVEL, useTravelAdvicesShown
 } from "@/src/preferences/TravelAdvicePreference";
@@ -895,6 +899,19 @@ function RemoteGardenShortcut(): ReactNode {
 	return <QuickAction icon={AppIcons.getIcon("city.homeUpgrades.garden")} onPress={(): void => router.push(homeServiceHref(HOME_SERVICES.GARDEN))}>{i18n.t("app:city.titles.garden")}</QuickAction>;
 }
 
+/** The sky changes with the hours, so the telescope is at hand from the road once the astronomer gave it. */
+function SkyShortcut(): ReactNode {
+	const inventory = useOwnInventory();
+	const observation = useSkyObservation();
+	if (inventory.status !== "ready" || !ownsTelescope(inventory.data)) {
+		return null;
+	}
+	return <>
+		<QuickAction icon={AppIcons.getIcon("other.telescope")} onPress={observation.observe}>{i18n.t("app:sky.shortcut")}</QuickAction>
+		<SkyObservationSheet observation={observation} />
+	</>;
+}
+
 /** Side trips that belong to the journey screen itself, never on top of an open menu. */
 function AdventureTools({ onOpen }: { onOpen: (tool: AdventureTool) => void }): ReactNode {
 	const missionsToClaim = useMissionsToClaim();
@@ -903,6 +920,7 @@ function AdventureTools({ onOpen }: { onOpen: (tool: AdventureTool) => void }): 
 		<QuickAction icon={AppIcons.getIcon("missions.campaign")} badge={missionsToClaim} onPress={(): void => onOpen(ADVENTURE_TOOL_NAMES.MISSIONS)}>{i18n.t("app:profile.titles.missions")}</QuickAction>
 		<QuickAction icon={AppIcons.getIcon("navigation.journal")} onPress={(): void => onOpen(ADVENTURE_TOOL_NAMES.JOURNAL)}>{i18n.t("app:adventure.journal.title")}</QuickAction>
 		<RemoteGardenShortcut />
+		<SkyShortcut />
 	</QuickActions>;
 }
 

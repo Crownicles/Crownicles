@@ -306,12 +306,18 @@
       "expedition": "Ankertalisman",
       "clone": "Klon-Talisman",
       "harvest": "Sylvesterherz",
-      "veil": "Talisman des Schleiers"
+      "veil": "Talisman des Schleiers",
+      "telescope": "Fernrohr des Astronomen"
     },
     "remedyPocket": "Heilmittelfach",
     "emptyRemedyPocket": "Kein Heilmittel im Fach",
     "pendingDoses_one": "{{count}} Gratisdosis wartet auf Sie: Schaffen Sie Platz und trinken Sie dann einen Trank, um sie abzuholen.",
     "pendingDoses_other": "{{count}} Gratisdosen warten auf Sie: Schaffen Sie Platz und trinken Sie dann einen Trank, um sie abzuholen."
+  },
+  "sky": {
+    "searching": "Sie richten Ihr Fernrohr auf den Himmel…",
+    "putAway": "Fernrohr einpacken",
+    "shortcut": "Himmel"
   },
   "inventoryActions": {
     "foundDetails": "{{item}}: {{details}}",
@@ -2205,7 +2211,8 @@
         "expert_expediteur": "Expeditionsexperte",
         "oracle_patron": "Gönner des Orakels",
         "sentimental_crafter": "Sentimentaler Handwerker",
-        "master_chef": "Küchenchef"
+        "master_chef": "Küchenchef",
+        "sky_observer": "Himmelsbeobachter"
       }
     }
   },

@@ -1,7 +1,18 @@
 import { SmallEventResultData } from "ws-packets/src/fromServer/smallEvents/SmallEventResultRes";
 import { Mission } from "ws-packets/src/objects/Mission";
 import { PetSex } from "ws-packets/src/objects/OwnedPet";
+import { MaterialQuantity } from "ws-packets/src/objects/MaterialQuantity";
+import { Scenery } from "ws-packets/src/objects/Scenery";
+import {
+	SKY_EVENT_TYPES, SkyAsteroid, SkyEventView, SkyReward
+} from "ws-packets/src/objects/Sky";
 import { AppIcons } from "@/src/AppIcons";
+import {
+	anySmallEventText, Sceneries, smallEventIntro
+} from "@/src/display/SmallEventTexts";
+import {
+	asteroidParams, craterLoot, roadParams, skyAgenda, skyQuestReward
+} from "@/src/display/Sky";
 import { formatDurationMinutes } from "@/src/display/ItemEffects";
 import {
 	missionDate, missionDescription
@@ -9,7 +20,6 @@ import {
 import {
 	petIcon, petName, petShortField
 } from "@/src/display/PetDisplay";
-import { anyTranslation } from "@/src/translations/RandomTranslation";
 import { i18n } from "@/src/translations/i18n";
 import {
 	joinLines, joinParagraphs
@@ -26,6 +36,7 @@ import { QuestStepObjective } from "ws-packets/src/objects/Quest";
 
 type Data = SmallEventResultData;
 type StoryBuilder = (data: Data) => string;
+type SkyRoad = Parameters<typeof roadParams>[0];
 
 function num(data: Data, key: string): number | undefined {
 	const value = data[key];
@@ -54,12 +65,18 @@ function t(key: string, options: Record<string, unknown> = {}): string {
 	return i18n.t(`smallEvents:${key}`, options);
 }
 
-function any(key: string, options: Record<string, unknown> = {}): string {
-	return anyTranslation(`smallEvents:${key}`, options);
+/** Core tells every small event what surrounds the player. */
+function sceneriesOf(data: Data): Sceneries {
+	return Array.isArray(data.sceneries) ? data.sceneries as Scenery[] : undefined;
 }
 
-export function smallEventIntro(): string {
-	return any("intro");
+/** A text of the small event, which may be one of those written for the place it happens in. */
+function any(data: Data, key: string, options: Record<string, unknown> = {}): string {
+	return anySmallEventText(key, sceneriesOf(data), options);
+}
+
+function intro(data: Data): string {
+	return smallEventIntro(sceneriesOf(data));
 }
 
 function duration(minutes: number | undefined): string {
@@ -130,15 +147,15 @@ function timeUntil(timestamp: number): string {
 }
 
 const BIG_BAD_STORIES: Record<string, StoryBuilder> = {
-	LIFE_LOSS: data => any("bigBad.lifeLoss", { lifeLoss: num(data, "lifeLost") }),
-	ALTERATION: data => `${t(`bigBad.alterationStories.${str(data, "receivedStory")}`)} ${icon(`effects.${str(data, "effectId")}`)}`,
-	MONEY_LOSS: data => any("bigBad.moneyLoss", { moneyLost: num(data, "moneyLost") })
+	LIFE_LOSS: data => any(data, "bigBad.lifeLoss", { lifeLoss: num(data, "lifeLost") }),
+	ALTERATION: data => `${any(data, `bigBad.alterationStories.${str(data, "receivedStory")}`)} ${icon(`effects.${str(data, "effectId")}`)}`,
+	MONEY_LOSS: data => any(data, "bigBad.moneyLoss", { moneyLost: num(data, "moneyLost") })
 };
 
 function dwarfPetFanStory(data: Data): string {
 	const hasPet = num(data, "petTypeId") !== undefined;
 	const amount = num(data, "amount");
-	return `${any("dwarfPetFan.intro")} ${any(`dwarfPetFan.${str(data, "interactionName")}`, {
+	return `${any(data, "dwarfPetFan.intro")} ${any(data, `dwarfPetFan.${str(data, "interactionName")}`, {
 		...hasPet ? { context: data.petSex } : {},
 		pet: hasPet ? pet(data, OWN_PET) : "",
 		reward: amount === undefined ? "" : t(`dwarfPetFan.reward.${data.isGemReward === true ? "gem" : "money"}`, { amount })
@@ -163,20 +180,20 @@ function expeditionBonusKey(data: Data): string {
 }
 
 const EXPEDITION_STORIES: Record<string, StoryBuilder> = {
-	conditionNotMetPetHungry: data => any("expeditionAdvice.conditions.petHungry", { pet: expeditionPet(data) }),
-	conditionNotMetPetFeisty: data => any("expeditionAdvice.conditions.petFeisty", { pet: expeditionPet(data) }),
-	conditionNotMetPetNotSeenByTalvar: data => any("expeditionAdvice.conditions.petNotSeenByTalvar", { pet: expeditionPet(data) }),
-	conditionNotMetNoPet: () => any("expeditionAdvice.conditions.noPet"),
-	conditionNotMetNoGuild: () => any("expeditionAdvice.conditions.noGuild"),
-	conditionNotMetLevelTooLow: data => any("expeditionAdvice.conditions.levelTooLow", {
+	conditionNotMetPetHungry: data => any(data, "expeditionAdvice.conditions.petHungry", { pet: expeditionPet(data) }),
+	conditionNotMetPetFeisty: data => any(data, "expeditionAdvice.conditions.petFeisty", { pet: expeditionPet(data) }),
+	conditionNotMetPetNotSeenByTalvar: data => any(data, "expeditionAdvice.conditions.petNotSeenByTalvar", { pet: expeditionPet(data) }),
+	conditionNotMetNoPet: data => any(data, "expeditionAdvice.conditions.noPet"),
+	conditionNotMetNoGuild: data => any(data, "expeditionAdvice.conditions.noGuild"),
+	conditionNotMetLevelTooLow: data => any(data, "expeditionAdvice.conditions.levelTooLow", {
 		requiredLevel: num(data, "requiredLevel"), playerLevel: num(data, "playerLevel"), count: num(data, "consolationTokensAmount")
 	}),
 	talismanIntro: data => {
 		const intros = i18n.tArray("smallEvents:expeditionAdvice.talismanIntro");
 		return intros[(num(data, "encounterCount") ?? 1) - 1] ?? intros[0];
 	},
-	talismanReceived: data => any("expeditionAdvice.talismanReceived", { pet: expeditionPet(data) }),
-	expeditionBonus: data => t(expeditionBonusKey(data), {
+	talismanReceived: data => any(data, "expeditionAdvice.talismanReceived", { pet: expeditionPet(data) }),
+	expeditionBonus: data => any(data, expeditionBonusKey(data), {
 		pet: expeditionPet(data), bonusPoints: num(data, "bonusPoints"), bonusMoney: num(data, "bonusMoney")
 	})
 };
@@ -185,7 +202,7 @@ function findMaterialStory(data: Data): string {
 	const materialId = str(data, "materialId");
 	const rarity = num(data, "materialRarity") ?? 1;
 	return joinParagraphs([
-		`${smallEventIntro()}${t(`findMaterial.typesStories.${str(data, "materialType")}`)}`,
+		`${intro(data)}${any(data, `findMaterial.typesStories.${str(data, "materialType")}`)}`,
 		t(`findMaterial.foundStories.${rarity}`, {
 			materialId, materialEmote: icon(`materials.${materialId}`), rarityEmote: icon(`rarity.${rarity - 1}`), quantity: num(data, "quantity")
 		})
@@ -195,7 +212,7 @@ function findMaterialStory(data: Data): string {
 function findMissionStory(data: Data): string {
 	const mission = record(data, "mission") as Mission | undefined;
 	const description = mission ? missionDescription(mission, Date.now()) : "";
-	return joinParagraphs([`${smallEventIntro()}${any("findMission.intrigue")}`, `**${description}**`]);
+	return joinParagraphs([`${intro(data)}${any(data, "findMission.intrigue")}`, `**${description}**`]);
 }
 
 function findPetKey(data: Data): string {
@@ -250,7 +267,7 @@ function interactOtherPlayersStory(data: Data): string {
 	const pseudo = str(data, "playerName");
 	const details = record(data, "data");
 	if (!pseudo || !details) {
-		return any("interactOtherPlayers.no_one");
+		return any(data, "interactOtherPlayers.no_one");
 	}
 	const rank = num(details, "rank");
 	const playerDisplay = t(`interactOtherPlayers.playerDisplay${rank ? "Ranked" : "Unranked"}`, {
@@ -258,9 +275,9 @@ function interactOtherPlayersStory(data: Data): string {
 	});
 	const interaction = str(data, "playerInteraction") ?? "";
 	if (interaction === "EFFECT") {
-		return any(`interactOtherPlayers.effect.${str(details, "effectId")}`, { playerDisplay });
+		return any(data, `interactOtherPlayers.effect.${str(details, "effectId")}`, { playerDisplay });
 	}
-	return any(`interactOtherPlayers.${interaction.toLowerCase()}`, {
+	return any(data, `interactOtherPlayers.${interaction.toLowerCase()}`, {
 		playerDisplay, ...otherPlayerDetails(details)
 	});
 }
@@ -280,7 +297,7 @@ function leagueRewardStory(data: Data): string {
 		}),
 		time: timeUntil(num(data, "nextRewardDate") ?? Date.now())
 	});
-	return smallEventIntro() + any("leagueReward.intrigue") + endMessage;
+	return intro(data) + any(data, "leagueReward.intrigue") + endMessage;
 }
 
 const PET_TIME_INTERACTIONS = new Set(["gainTime", "loseTime"]);
@@ -289,7 +306,7 @@ function petStory(data: Data): string {
 	const interaction = str(data, "interactionName") ?? "";
 	const amount = num(data, "amount");
 	const food = str(data, "food");
-	return any(`pet.stories.${interaction}`, {
+	return any(data, `pet.stories.${interaction}`, {
 		context: sexContext(data.petSex),
 		pet: pet(data, OWN_PET),
 		amount,
@@ -310,49 +327,58 @@ function smallBadStory(data: Data): string {
 	const effectId = str(data, "effectId");
 	const amount = num(data, "amount");
 	const key = issue === "timeLost" && effectId ? `smallBad.${issue}.${effectId}.stories` : `smallBad.${issue}.stories`;
-	return smallEventIntro() + any(key, { amount: issue === "timeLost" ? duration(amount) : amount });
+	return intro(data) + any(data, key, { amount: issue === "timeLost" ? duration(amount) : amount });
 }
 
-/** The moon phase is named; every other sky event shows its number as is. */
-function spaceSpecificValue(data: Data): unknown {
-	const mainValue = num(record(data, "values") ?? {}, "mainValue") ?? 0;
-	return str(data, "chosenEvent") === "moonPhase" ? i18n.tArray("smallEvents:space.moonPhases")[mainValue] : mainValue;
+/** The player comes across the astronomer, who then takes the time to look at the sky. */
+export function astronomerMeeting(data: Data): string {
+	return intro(data) + any(data, "space.intro");
 }
 
-export function spaceSkyWatchingStory(): string {
-	return t("space.before_search_format", {
-		seIntro: smallEventIntro(),
-		intro: any("space.intro", { name: any("space.names") }),
-		searchAction: any("space.searchAction"),
-		search: any("space.search")
-	});
+export function astronomerSearch(data: Data): string {
+	return `${icon("other.telescope")} *${any(data, "space.search")}*`;
 }
 
-/** Discord posts the sky watching first and completes the same message once the result is known. */
-export function spaceResultStory(data: Data, before = spaceSkyWatchingStory()): string {
-	const values = record(data, "values") ?? {};
-	const mainValue = num(values, "mainValue") ?? 0;
-	const event = str(data, "chosenEvent");
-	return t("space.after_search_format", {
-		oldMessage: before,
-		actionIntro: any("space.actionIntro"),
-		action: any("space.action"),
-		specific: any(`space.specific.${event}`, {
-			mainValue: spaceSpecificValue(data),
-			objectWhichWillCrossTheSky: t("space.nObjectsCrossTheSky", { count: mainValue }),
-			days: t(mainValue > 1 ? "space.days_other" : "space.days_one"),
-			randomObjectName: str(values, "randomObjectName"),
-			randomObjectDistance: num(values, "randomObjectDistance"),
-			randomObjectDiameter: num(values, "randomObjectDiameter")
-		}),
-		outro: any("space.outro")
-	});
+function dayObjectStory(data: Data): string {
+	const asteroid = record(data, "dayObject") as SkyAsteroid | undefined;
+	return asteroid
+		? any(data, "space.dayObject", asteroidParams(asteroid)) + (asteroid.hazardous ? t("space.hazardous") : "")
+		: any(data, "space.cloudy");
 }
 
-function staffMemberStory(): string {
+function fireballStory(data: Data): string | false {
+	const fireball = record(data, "fireball") as SkyEventView | undefined;
+	return fireball?.details.type === SKY_EVENT_TYPES.FIREBALL && t("space.fireball", roadParams(fireball.details));
+}
+
+export function skyRewardOf(data: Data): SkyReward | undefined {
+	return record(data, "questReward") as SkyReward | undefined;
+}
+
+/** What the astronomer tells once they watched the sky, a fallen fireball first. */
+export function astronomerFindings(data: Data): string {
+	return joinParagraphs([
+		data.telescopeGiven === true && t("space.telescopeGift"),
+		skyQuestReward(skyRewardOf(data)),
+		fireballStory(data),
+		dayObjectStory(data),
+		skyAgenda(Array.isArray(data.agenda) ? data.agenda as SkyEventView[] : []),
+		any(data, "space.outro")
+	]);
+}
+
+function craterStory(data: Data): string {
+	return joinParagraphs([
+		intro(data) + any(data, "crater.stories", roadParams(data.road as SkyRoad)),
+		craterLoot(data.loot as MaterialQuantity[]),
+		skyQuestReward(skyRewardOf(data))
+	]);
+}
+
+function staffMemberStory(data: Data): string {
 	const members = Object.keys(i18n.tRecord("smallEvents:staffMember.members"));
 	const member = members[Math.floor(Math.random() * members.length)];
-	return any("staffMember.context", {
+	return any(data, "staffMember.context", {
 		pseudo: member, sentence: t(`staffMember.members.${member}`)
 	});
 }
@@ -368,20 +394,24 @@ const ARENA_VETERAN_STORIES: Record<string, StoryBuilder> = {
 	intro: data => i18n.tArray("smallEvents:arenaVeteran.intro")[(num(data, "introNumber") ?? 1) - 1] ?? "",
 	levelTooLow: data => {
 		const level = record(data, "levelTooLow") ?? {};
-		return any("arenaVeteran.levelTooLow", {
+		return any(data, "arenaVeteran.levelTooLow", {
 			requiredLevel: num(data, "requiredLevel"), playerLevel: num(level, "playerLevel"), count: num(level, "tokens") ?? 0
 		});
 	},
 	stepEntrusted: data => joinParagraphs([t(`arenaVeteran.steps.${str(data, "stepId")}`, { price: num(data, "settingPrice") }), veteranObjectives(data)]),
 	reminder: data => joinParagraphs([
-		any("arenaVeteran.reminder"),
-		joinLines([str(data, "stepId") && t("arenaVeteran.reminderTask", { task: i18n.t(`${VEIL_QUEST_STEPS}.${str(data, "stepId")}.label`) }), veteranObjectives(data)])
+		any(data, "arenaVeteran.reminder"),
+		joinLines([
+			str(data, "stepId") && t("arenaVeteran.reminderTask", { task: i18n.t(`${VEIL_QUEST_STEPS}.${str(data, "stepId")}.label`) }),
+			str(data, "stepId") && t(`arenaVeteran.reminderReasons.${str(data, "stepId")}`),
+			veteranObjectives(data)
+		])
 	])
 };
 
 function arenaVeteranStory(data: Data): string {
 	const interaction = str(data, "interaction") ?? "";
-	return ARENA_VETERAN_STORIES[interaction]?.(data) ?? any(`arenaVeteran.${interaction}`, { energyPercent: num(data, "duelEnergyPercent") });
+	return ARENA_VETERAN_STORIES[interaction]?.(data) ?? any(data, `arenaVeteran.${interaction}`, { energyPercent: num(data, "duelEnergyPercent") });
 }
 
 function outcomeTimeGainStory(data: Data): string {
@@ -392,7 +422,7 @@ function outcomeTimeGainStory(data: Data): string {
 }
 
 function withIntro(key: string, options?: (data: Data) => Record<string, unknown>): StoryBuilder {
-	return data => smallEventIntro() + any(key, options ? options(data) : {});
+	return data => intro(data) + any(data, key, options ? options(data) : {});
 }
 
 const STORIES: Record<string, StoryBuilder> = {
@@ -401,9 +431,9 @@ const STORIES: Record<string, StoryBuilder> = {
 	})),
 	arenaVeteran: arenaVeteranStory,
 	outcomeTimeGain: outcomeTimeGainStory,
-	altarFirstEncounter: () => smallEventIntro() + t("altar.firstEncounter"),
-	bigBad: data => smallEventIntro() + (BIG_BAD_STORIES[str(data, "kind") ?? ""]?.(data) ?? ""),
-	boatAdvice: () => any("boatAdvice.intro", { advice: any("boatAdvice.advices") }),
+	altarFirstEncounter: withIntro("altar.firstEncounter"),
+	bigBad: data => intro(data) + (BIG_BAD_STORIES[str(data, "kind") ?? ""]?.(data) ?? ""),
+	boatAdvice: data => any(data, "boatAdvice.intro", { advice: any(data, "boatAdvice.advices") }),
 	bonusGuildPVEIsland: data => joinParagraphs([
 		t(`bonusGuildPVEIsland.events.${num(data, "event")}.intro`),
 		t(`bonusGuildPVEIsland.events.${num(data, "event")}.${str(data, "result")}.${str(data, "surrounding")}`, {
@@ -415,51 +445,50 @@ const STORIES: Record<string, StoryBuilder> = {
 			count: num(data, "infoNumber"), infoNumber: num(data, "infoNumber"), infoComplement: i18n.t("models:classFormat", { id: num(data, "infoComplement") ?? 0 })
 		})
 	})),
-	class: data => smallEventIntro() + any(`class.${str(data, "classKind")}.${str(data, "interactionName")}`, { amount: num(data, "amount") }),
-	doNothing: () => any("doNothing.stories"),
+	class: data => intro(data) + any(data, `class.${str(data, "classKind")}.${str(data, "interactionName")}`, { amount: num(data, "amount") }),
+	crater: craterStory,
+	doNothing: data => any(data, "doNothing.stories"),
 	dwarfPetFan: dwarfPetFanStory,
-	expeditionAdvice: data => (EXPEDITION_STORIES[str(data, "interactionType") ?? ""] ?? ((): string => any("expeditionAdvice.advice")))(data),
-	farmer: data => smallEventIntro() + any("farmer.stories") + any(`farmer.rewards.${str(data, "interactionName")}`, { count: num(data, "amount") }),
+	expeditionAdvice: data => (EXPEDITION_STORIES[str(data, "interactionType") ?? ""] ?? ((): string => any(data, "expeditionAdvice.advice")))(data),
+	farmer: data => intro(data) + any(data, "farmer.stories") + any(data, `farmer.rewards.${str(data, "interactionName")}`, { count: num(data, "amount") }),
 	findItem: withIntro("findItem.stories"),
 	findMaterial: findMaterialStory,
 	findMission: findMissionStory,
-	findPet: data => smallEventIntro() + any(`findPet.${findPetKey(data)}`, {
+	findPet: data => intro(data) + any(data, `findPet.${findPetKey(data)}`, {
 		context: data.petSex,
 		pet: pet(data, {
 			type: "petTypeID", sex: "petSex"
 		})
 	}),
 	findPotion: withIntro("findPotion.stories"),
-	haunted: () => any("haunted"),
-	infoFight: data => any("infoFight.intro") + (data.showHandednessInfo === true
+	haunted: data => any(data, "haunted"),
+	infoFight: data => any(data, "infoFight.intro") + (data.showHandednessInfo === true
 		? t(`infoFight.handednessDescription.${data.isLeftHanded === true ? "leftHanded" : "rightHanded"}`)
-		: any("infoFight.fightActions")),
+		: any(data, "infoFight.fightActions")),
 	interactOtherPlayers: interactOtherPlayersStory,
 	leagueReward: leagueRewardStory,
 	pet: petStory,
 	petDropToken: withIntro("petDropToken.stories", data => ({
 		pet: pet(data, OWN_PET), owner: str(data, "ownerName")
 	})),
+	reputation: data => intro(data) + any(data, `reputation.${str(data, "tier")}`),
 	smallBad: smallBadStory,
-	spaceInitial: spaceSkyWatchingStory,
-	spaceResult: spaceResultStory,
+	space: data => joinParagraphs([astronomerMeeting(data), astronomerFindings(data)]),
 	staffMember: staffMemberStory,
-	ultimateFoodMerchant: data => smallEventIntro() + any("ultimateFoodMerchant.stories")
-		+ any(`ultimateFoodMerchant.rewards.${str(data, "interactionName")}`, {
+	ultimateFoodMerchant: data => intro(data) + any(data, "ultimateFoodMerchant.stories")
+		+ any(data, `ultimateFoodMerchant.rewards.${str(data, "interactionName")}`, {
 			count: num(data, "amount"), moneyEmote: icon("unitValues.money")
 		}),
 	winEnergy: withIntro("winEnergy.stories"),
 	winEnergyOnIsland: withIntro("winEnergyOnIsland.stories", data => ({ energy: num(data, "amount") })),
-	winGuildXP: data => any("winGuildXP.stories", { guild: str(data, "guildName") }) + t("winGuildXP.end", { xp: num(data, "amount") }),
+	winGuildXP: data => any(data, "winGuildXP.stories", { guild: str(data, "guildName") }) + t("winGuildXP.end", { xp: num(data, "amount") }),
 	winHealth: withIntro("winHealth.stories", data => ({ health: num(data, "amount") })),
-	winPersonalXP: data => smallEventIntro() + any("winPersonalXP.stories") + t("winPersonalXP.end", { xp: num(data, "amount") })
+	winPersonalXP: data => intro(data) + any(data, "winPersonalXP.stories") + t("winPersonalXP.end", { xp: num(data, "amount") })
 };
 
 /** Some small events send a packet whose name is not the one their emoji is filed under. */
 const ICON_KEYS: Record<string, string> = {
-	altarFirstEncounter: "altar",
-	spaceInitial: "space",
-	spaceResult: "space"
+	altarFirstEncounter: "altar"
 };
 
 export function smallEventKey(eventName: string): string {

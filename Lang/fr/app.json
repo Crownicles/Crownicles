@@ -306,12 +306,18 @@
       "expedition": "Talisman d'ancrage",
       "clone": "Talisman de clonage",
       "harvest": "Cœur sylvestre",
-      "veil": "Talisman du voile"
+      "veil": "Talisman du voile",
+      "telescope": "Lunette de l'astronome"
     },
     "remedyPocket": "Poche à remèdes",
     "emptyRemedyPocket": "Aucun remède dans la poche",
     "pendingDoses_one": "{{count}} dose offerte vous attend : libérez une place, puis buvez une potion pour la récupérer.",
     "pendingDoses_other": "{{count}} doses offertes vous attendent : libérez une place, puis buvez une potion pour les récupérer."
+  },
+  "sky": {
+    "searching": "Vous pointez votre lunette vers le ciel…",
+    "putAway": "Ranger la lunette",
+    "shortcut": "Ciel"
   },
   "inventoryActions": {
     "foundDetails": "{{item}} : {{details}}",
@@ -2205,7 +2211,8 @@
         "expert_expediteur": "Expert des expéditions",
         "oracle_patron": "Mécène de l'Oracle",
         "sentimental_crafter": "Artisan sentimental",
-        "master_chef": "Chef cuisinier"
+        "master_chef": "Chef cuisinier",
+        "sky_observer": "Observateur du ciel"
       }
     }
   },

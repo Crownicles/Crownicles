@@ -4,6 +4,7 @@ import {
 import { AppIcons } from "@/src/AppIcons";
 import { formatMoney } from "@/src/display/Amounts";
 import { plainStory } from "@/src/display/Markdown";
+import { joinLines } from "@/src/display/Paragraphs";
 import { petShortField } from "@/src/display/PetDisplay";
 import { i18n } from "@/src/translations/i18n";
 
@@ -38,11 +39,14 @@ function noticeWords(notice: GameNotice): NoticeText {
 			return {
 				icon: AppIcons.getIcon("notifications.types.petExpedition"),
 				title: i18n.t("app:notices.petReceived"),
-				subtitle: i18n.t(RECEIVED_PET_STORIES[notice.place], {
-					pet: petShortField({
-						typeId: notice.petTypeId, sex: notice.petSex
-					})
-				})
+				subtitle: joinLines([
+					i18n.t(RECEIVED_PET_STORIES[notice.place], {
+						pet: petShortField({
+							typeId: notice.petTypeId, sex: notice.petSex
+						})
+					}),
+					notice.iridescent && notice.place !== RECEIVED_PET_PLACES.NOWHERE && i18n.t("models:petReceived.iridescent", { context: notice.petSex })
+				])
 			};
 		case GAME_NOTICES.GUILD_LEVEL_UP:
 			return {

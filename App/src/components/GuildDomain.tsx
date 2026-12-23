@@ -40,7 +40,7 @@ import {
 	formatMoney, formatNumber
 } from "@/src/display/Amounts";
 import {
-	petName, petMood, petIcon
+	petIcon, petMood, petTitle
 } from "@/src/display/PetDisplay";
 import { i18n } from "@/src/translations/i18n";
 import { useColors } from "@/src/design/ThemeContext";
@@ -307,7 +307,7 @@ function BuildingContents({
 				<Fact label={i18n.t("app:guildDomain.capacity")} value={i18n.t("app:profile.formats.progress", {
 					value: domain.shelterPets.length, max: domain.shelterMaxCount
 				})} />
-				{domain.shelterPets.map(pet => <EntryRow key={pet.petEntityId} title={`${petIcon(pet)} ${petName(pet)}`} subtitle={petMood(pet)} />)}
+				{domain.shelterPets.map(pet => <EntryRow key={pet.petEntityId} title={`${petIcon(pet)} ${petTitle(pet)}`} subtitle={petMood(pet)} />)}
 			</ExpandableList>;
 		case GuildBuilding.PANTRY:
 			return <>{Object.values(PetFood).map((foodType, index) => <View key={foodType} style={sectionStyles.gauge}>

@@ -21,7 +21,7 @@ export function PveIslandInvitationCollector({
 
 	return (
 		<Screen>
-			<EventJournal emoji={eventPromptIcon(collector.data)} story={collectorDescription(collector.data) ?? ""} />
+			<EventJournal emoji={eventPromptIcon(collector.data)} story={collectorDescription(collector) ?? ""} />
 			<CollectorChoices collector={collector} onChoose={onChoose} submitting={submitting} />
 		</Screen>
 	);

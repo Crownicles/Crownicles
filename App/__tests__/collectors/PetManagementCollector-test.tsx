@@ -9,7 +9,7 @@ jest.mock("@/src/AppIcons", () => ({ AppIcons: {
 } }));
 jest.mock("@/src/translations/i18n", () => ({ i18n: { t: (key: string): string => key } }));
 const PET = {
-	typeId: 1, nickname: "Aster", sex: "m", rarity: 1, loveLevel: 3, force: 10, feedDelay: 2
+	typeId: 1, nickname: "Aster", sex: "m", rarity: 1, loveLevel: 3, force: 10, feedDelay: 2, iridescent: false
 };
 
 function transferCollector(): ReactionCollectorCreation {

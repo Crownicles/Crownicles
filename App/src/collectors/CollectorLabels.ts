@@ -33,6 +33,10 @@ import {
 	formatDurationMinutes, itemTypeFromCategory
 } from "@/src/display/ItemEffects";
 import { randomTranslation } from "@/src/translations/RandomTranslation";
+import {
+	promptText, SmallEventPrompt
+} from "@/src/display/SmallEventTexts";
+import { KarmaPriceReaction } from "ws-packets/src/objects/KarmaPriceReaction";
 import { AppIcons } from "@/src/AppIcons";
 import { shopItemName } from "@/src/collectors/ShopLabels";
 import { plainStory } from "@/src/display/Markdown";
@@ -117,11 +121,6 @@ function isKnownGoblet(id: SmallEventGobletId | undefined, strategy?: SmallEvent
 	return strategy === undefined || GOBLET_STRATEGIES_BY_ID[id] === strategy;
 }
 
-/** Discord opens most small events with a travel line; the offer seeds the pick so the prompt does not change as it re-renders. */
-function promptIntro(data: ReactionCollectorData): string {
-	return randomTranslation("smallEvents:intro", { offer: JSON.stringify(data.data) });
-}
-
 /** The driver names no destination, or the affection of the player keeps them from knowing where it is. */
 function cartDestinationKey({
 	hiddenByAffection, isDisplayed
@@ -132,7 +131,7 @@ function cartDestinationKey({
 	return isDisplayed ? "knownDestination" : "unknownDestination";
 }
 
-function fightPetPrompt(collector: ReactionCollectorDataOf<typeof SMALL_EVENT_DATA_KINDS.FIGHT_PET>): string {
+function fightPetPrompt(collector: ReactionCollectorDataOf<typeof SMALL_EVENT_DATA_KINDS.FIGHT_PET>, prompt: SmallEventPrompt): string {
 	const {
 		petId, isFemale
 	} = collector.data;
@@ -145,7 +144,7 @@ function fightPetPrompt(collector: ReactionCollectorDataOf<typeof SMALL_EVENT_DA
 			context, petId
 		})
 	});
-	return `${promptIntro(collector)}${randomTranslation("smallEvents:fightPet.intro", {
+	return `${promptText("intro", prompt)}${randomTranslation("smallEvents:fightPet.intro", {
 		context, feralPet
 	})} ${randomTranslation("smallEvents:fightPet.situation", { petId })}`;
 }
@@ -170,18 +169,36 @@ export function itemIconPath(item: ItemWithDetails): string | null {
 
 /** An item on sale and what it costs, as the wandering and the epic merchants offer it. */
 type ShopOffer = {
-	item: ItemWithDetails; price: number;
+	item: ItemWithDetails; price: number; karmaReaction?: KarmaPriceReaction;
 };
 
+/** How the merchant justifies the price they changed for what they heard of the player, if they did. */
+function karmaReactionStory({
+	karmaReaction, price
+}: ShopOffer): string {
+	return karmaReaction ? randomTranslation(`smallEvents:shop.karmaReactions.${karmaReaction}`, { price }) : "";
+}
+
 /** The wandering merchant is a man or a woman, drawn once per offer like Discord draws it once per message; the item itself is shown by the screen. */
-function shopPrompt(offer: ShopOffer): string {
+function shopPrompt(offer: ShopOffer, prompt: SmallEventPrompt): string {
 	const context = (offer.item.id + offer.price) % 2 === 0 ? "m" : "f";
 	const name = randomTranslation("smallEvents:shop.names", {
 		context, price: offer.price
 	});
-	return randomTranslation("smallEvents:shop.intro", {
+	return promptText("shop.intro", prompt, {
 		context, name
-	});
+	}) + karmaReactionStory(offer);
+}
+
+/** The rival is introduced only once, and only sets his condition to a player who is not wounded yet. */
+function duelStory({ data }: ReactionCollectorDataOf<typeof SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL>): string {
+	const {
+		rivalIntroduced, alreadyWounded
+	} = data;
+	if (rivalIntroduced) {
+		return randomTranslation(`smallEvents:arenaVeteran.duel.${alreadyWounded ? "wounded.rematch" : "rematch"}`, { level: data.monsterLevel });
+	}
+	return i18n.t(alreadyWounded ? "smallEvents:arenaVeteran.duel.wounded.introduction" : "smallEvents:arenaVeteran.steps.duel");
 }
 
 function destinationDuration(tripDurationMinutes: number | undefined): string {
@@ -196,7 +213,7 @@ function eventReactionIcon(eventId: number, possibilityName: string): string | n
 		?? AppIcons.getIconOrNull(`events.${eventId}.${possibilityName}.0`);
 }
 
-type DataHandler = (data: ReactionCollectorData) => string | undefined;
+type DataHandler = (data: ReactionCollectorData, prompt: SmallEventPrompt) => string | undefined;
 type ReactionHandler = (reaction: ReactionCollectorReaction, data: ReactionCollectorData) => string;
 type ChoosableHandler = (reaction: ReactionCollectorReaction, data?: ReactionCollectorData) => boolean;
 
@@ -270,9 +287,9 @@ function isReactionOfType<Kind extends ReactionCollectorReaction["type"]>(
 
 function makeDataHandler<Kind extends ReactionCollectorData["type"]>(
 	kind: Kind,
-	handler: (data: Extract<ReactionCollectorData, { type: Kind }>) => string | undefined
+	handler: (data: Extract<ReactionCollectorData, { type: Kind }>, prompt: SmallEventPrompt) => string | undefined
 ): DataHandler {
-	return data => isDataOfType(data, kind) ? handler(data) : undefined;
+	return (data, prompt) => isDataOfType(data, kind) ? handler(data, prompt) : undefined;
 }
 
 function makeReactionHandler<Kind extends ReactionCollectorReaction["type"]>(
@@ -377,19 +394,19 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 	[BIG_EVENT_DATA_KINDS.COLLECTOR]: makeDataHandler(BIG_EVENT_DATA_KINDS.COLLECTOR, data =>
 		i18n.t(`events:${data.data.eventId}.${data.data.introVariant ? `introVariants.${data.data.introVariant}` : "text"}`)),
 	[DRINK_DATA_KINDS.COLLECTOR]: () => undefined,
-	[SMALL_EVENT_DATA_KINDS.ALTAR]: makeDataHandler(SMALL_EVENT_DATA_KINDS.ALTAR, data => promptIntro(data) + randomTranslation("smallEvents:altar.intro", {
+	[SMALL_EVENT_DATA_KINDS.ALTAR]: makeDataHandler(SMALL_EVENT_DATA_KINDS.ALTAR, (data, prompt) => promptText("intro", prompt) + promptText("altar.intro", prompt, {
 		poolAmount: data.data.poolAmount,
 		poolThreshold: data.data.poolThreshold,
 		moneyEmote: AppIcons.getIcon("unitValues.money")
-	})),
-	[SMALL_EVENT_DATA_KINDS.BAD_PET]: makeDataHandler(SMALL_EVENT_DATA_KINDS.BAD_PET, data => randomTranslation("smallEvents:badPet.intro", {
+	}) + (data.data.stonesVibrating ? i18n.t("smallEvents:altar.vibration") : "")),
+	[SMALL_EVENT_DATA_KINDS.BAD_PET]: makeDataHandler(SMALL_EVENT_DATA_KINDS.BAD_PET, (data, prompt) => promptText("badPet.intro", prompt, {
 		context: sexContext(data.data.sex),
 		pet: petShortField({
 			typeId: data.data.petId, sex: data.data.sex, ...data.data.petNickname ? { nickname: data.data.petNickname } : {}
 		})
 	})),
-	[SMALL_EVENT_DATA_KINDS.CART]: makeDataHandler(SMALL_EVENT_DATA_KINDS.CART, data => promptIntro(data) + randomTranslation(
-		`smallEvents:cart.${cartDestinationKey(data.data.displayedDestination)}`,
+	[SMALL_EVENT_DATA_KINDS.CART]: makeDataHandler(SMALL_EVENT_DATA_KINDS.CART, (data, prompt) => promptText("intro", prompt) + promptText(
+		`cart.${cartDestinationKey(data.data.displayedDestination)}`, prompt,
 		{
 			price: data.data.price,
 			moneyEmote: AppIcons.getIcon("unitValues.money"),
@@ -397,26 +414,26 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 		}
 	)),
 	[SMALL_EVENT_DATA_KINDS.FIGHT_PET]: makeDataHandler(SMALL_EVENT_DATA_KINDS.FIGHT_PET, fightPetPrompt),
-	[SMALL_EVENT_DATA_KINDS.GARDENER]: makeDataHandler(SMALL_EVENT_DATA_KINDS.GARDENER, data => promptIntro(data)
-		+ randomTranslation(`smallEvents:gardener.stories.${data.data.isFirstEncounter === true ? "first" : "recurring"}`)
-		+ randomTranslation("smallEvents:gardener.rewards.seed.paid", { cost: data.data.cost })),
-	[SMALL_EVENT_DATA_KINDS.GOBLETS_GAME]: makeDataHandler(SMALL_EVENT_DATA_KINDS.GOBLETS_GAME, data => promptIntro(data) + i18n.t("smallEvents:gobletsGame.intro")),
-	[SMALL_EVENT_DATA_KINDS.INTERACT_OTHER_PLAYERS]: makeDataHandler(SMALL_EVENT_DATA_KINDS.INTERACT_OTHER_PLAYERS, data => randomTranslation("smallEvents:interactOtherPlayers.poor", {
+	[SMALL_EVENT_DATA_KINDS.GARDENER]: makeDataHandler(SMALL_EVENT_DATA_KINDS.GARDENER, (data, prompt) => promptText("intro", prompt)
+		+ promptText(`gardener.stories.${data.data.isFirstEncounter === true ? "first" : "recurring"}`, prompt)
+		+ promptText("gardener.rewards.seed.paid", prompt, { cost: data.data.cost })),
+	[SMALL_EVENT_DATA_KINDS.GOBLETS_GAME]: makeDataHandler(SMALL_EVENT_DATA_KINDS.GOBLETS_GAME, (_data, prompt) => promptText("intro", prompt) + i18n.t("smallEvents:gobletsGame.intro")),
+	[SMALL_EVENT_DATA_KINDS.INTERACT_OTHER_PLAYERS]: makeDataHandler(SMALL_EVENT_DATA_KINDS.INTERACT_OTHER_PLAYERS, (data, prompt) => promptText("interactOtherPlayers.poor", prompt, {
 		playerDisplay: i18n.t(`smallEvents:interactOtherPlayers.playerDisplay${data.data.rank ? "Ranked" : "Unranked"}`, {
 			pseudo: data.data.playerName ?? "", rank: data.data.rank
 		})
 	})),
-	[SMALL_EVENT_DATA_KINDS.LIMOGES]: makeDataHandler(SMALL_EVENT_DATA_KINDS.LIMOGES, data =>
+	[SMALL_EVENT_DATA_KINDS.LIMOGES]: makeDataHandler(SMALL_EVENT_DATA_KINDS.LIMOGES, (data, prompt) =>
 		joinParagraphs([
-			`${promptIntro(data)}${randomTranslation("smallEvents:limoges.stories", { questionId: data.data.questionId })}`,
+			`${promptText("intro", prompt)}${promptText("limoges.stories", prompt, { questionId: data.data.questionId })}`,
 			data.data.choicesMasked
-				? randomTranslation("smallEvents:limoges.maskedQuestions", { questionId: data.data.questionId })
+				? promptText("limoges.maskedQuestions", prompt, { questionId: data.data.questionId })
 				: i18n.t(`smallEvents:limoges.questions.${data.data.questionId}`)
 		])),
 	[SMALL_EVENT_DATA_KINDS.LOTTERY]: () => i18n.t("smallEvents:lottery.intro"),
-	[SMALL_EVENT_DATA_KINDS.PET_FOOD]: makeDataHandler(SMALL_EVENT_DATA_KINDS.PET_FOOD, data => i18n.t(`smallEvents:petFood.intro.${data.data.foodType}`, { context: sexContext(data.data.petSex) })),
-	[SMALL_EVENT_DATA_KINDS.PVE_ISLAND]: makeDataHandler(SMALL_EVENT_DATA_KINDS.PVE_ISLAND, data => joinParagraphs([
-		`${promptIntro(data)}${randomTranslation("smallEvents:goToPVEIsland.stories", {
+	[SMALL_EVENT_DATA_KINDS.PET_FOOD]: makeDataHandler(SMALL_EVENT_DATA_KINDS.PET_FOOD, (data, prompt) => promptText(`petFood.intro.${data.data.foodType}`, prompt, { context: sexContext(data.data.petSex) })),
+	[SMALL_EVENT_DATA_KINDS.PVE_ISLAND]: makeDataHandler(SMALL_EVENT_DATA_KINDS.PVE_ISLAND, (data, prompt) => joinParagraphs([
+		`${promptText("intro", prompt)}${promptText("goToPVEIsland.stories", prompt, {
 			priceText: i18n.t(`smallEvents:goToPVEIsland.price${data.data.price === 0 ? "Free" : "Money"}`, { price: data.data.price })
 		})}`,
 		data.data.fearAffectionId
@@ -426,7 +443,7 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 			})
 	])),
 	[SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL]: makeDataHandler(SMALL_EVENT_DATA_KINDS.ARENA_VETERAN_DUEL, data => joinParagraphs([
-		i18n.t("smallEvents:arenaVeteran.steps.duel"),
+		duelStory(data),
 		i18n.t("smallEvents:arenaVeteran.duel.offer", {
 			monsterId: data.data.monsterId,
 			level: data.data.monsterLevel,
@@ -435,15 +452,16 @@ const COLLECTOR_DESCRIPTION_HANDLERS: Record<ReactionCollectorData["type"], Data
 			affection: fightAffection(data.data.affection, AFFECTION_PERSPECTIVES.SELF)
 		})
 	])),
-	[SMALL_EVENT_DATA_KINDS.SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.SHOP, data => shopPrompt(data.data)),
-	[SMALL_EVENT_DATA_KINDS.EPIC_SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.EPIC_SHOP, data => randomTranslation("smallEvents:epicItemShop.intro", { price: data.data.price })
+	[SMALL_EVENT_DATA_KINDS.SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.SHOP, (data, prompt) => shopPrompt(data.data, prompt)),
+	[SMALL_EVENT_DATA_KINDS.EPIC_SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.EPIC_SHOP, (data, prompt) => promptText("epicItemShop.intro", prompt, { price: data.data.price })
+		+ karmaReactionStory(data.data)
 		+ (data.data.tip ? i18n.t("smallEvents:epicItemShop.reductionTip") : "")),
 	[SMALL_EVENT_DATA_KINDS.RECIPE_SHOP]: makeDataHandler(SMALL_EVENT_DATA_KINDS.RECIPE_SHOP, data => i18n.t(`smallEvents:recipeShop.offer.${data.data.source}`, {
 		recipe: i18n.t("models:cooking.recipeDisplay", data.data.recipe),
 		price: data.data.recipeCost
 	})),
-	[SMALL_EVENT_DATA_KINDS.WITCH]: makeDataHandler(SMALL_EVENT_DATA_KINDS.WITCH, data => promptIntro(data)
-		+ randomTranslation("smallEvents:witch.intro") + randomTranslation("smallEvents:witch.description") + randomTranslation("smallEvents:witch.situation")),
+	[SMALL_EVENT_DATA_KINDS.WITCH]: makeDataHandler(SMALL_EVENT_DATA_KINDS.WITCH, (_data, prompt) => promptText("intro", prompt)
+		+ promptText("witch.intro", prompt) + promptText("witch.description", prompt) + promptText("witch.situation", prompt)),
 	[ITEM_DATA_KINDS.CHOICE]: () => undefined,
 	[ITEM_DATA_KINDS.ACCEPT]: () => undefined,
 	[REPORT_COLLECTOR_DATA_KINDS.DESTINATION]: () => i18n.t("app:collector.descriptions.destinationBiomes"),
@@ -687,8 +705,8 @@ export function collectorTitle(data: ReactionCollectorData): string {
 	return COLLECTOR_TITLE_HANDLERS[data.type]();
 }
 
-export function collectorDescription(data: ReactionCollectorData): string | undefined {
-	return COLLECTOR_DESCRIPTION_HANDLERS[data.type](data);
+export function collectorDescription(collector: SmallEventPrompt & { data: ReactionCollectorData }): string | undefined {
+	return COLLECTOR_DESCRIPTION_HANDLERS[collector.data.type](collector.data, collector);
 }
 
 /** The emoji heading each event's journal entry on Discord; the recipe seller lends the one of their own small event. */

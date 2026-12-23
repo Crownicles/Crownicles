@@ -54,6 +54,7 @@ import {
 	amountEffect, gainEffect, lossEffect, lostAmountEffect, moneyEffects, presentEffects
 } from "@/src/display/OutcomeEffects";
 import { LotteryReward } from "ws-packets/src/fromServer/smallEvents/SmallEventLotteryRes";
+import { withKarmaTrend } from "@/src/display/SmallEventTexts";
 import { anyTranslation } from "@/src/translations/RandomTranslation";
 import { useContest } from "@/src/onboarding/Contest";
 import { GuideTip } from "@/src/onboarding/GuideTip";
@@ -102,7 +103,7 @@ function lotteryOutcomeText(outcome: LotteryOutcomeData): string {
 				money: outcome.packet.moneyLost
 			});
 		case "poor":
-			return i18n.t("smallEvents:lottery.poor");
+			return withKarmaTrend(i18n.t("smallEvents:lottery.poor"), outcome.packet.karma);
 		default:
 			return i18n.t("smallEvents:lottery.end");
 	}
@@ -274,7 +275,7 @@ export function AdventureCollector(props: AdventureCollectorProps): ReactNode {
 	if (SpecializedCollector) {
 		return <SpecializedCollector {...props} />;
 	}
-	const description = collectorDescription(props.collector.data);
+	const description = collectorDescription(props.collector);
 	if (isEventPrompt(props.collector.data)) {
 		return (
 			<Screen>

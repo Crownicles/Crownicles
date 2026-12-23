@@ -49,6 +49,7 @@ import {
 	Star as NativeStar,
 	Sword as NativeSword,
 	Swords as NativeSwords,
+	Telescope as NativeTelescope,
 	Trophy as NativeTrophy,
 	UserPlus as NativeUserPlus,
 	UserRound as NativeUserRound,
@@ -137,6 +138,7 @@ export const Sprout = iconComponent(NativeSprout);
 export const Star = iconComponent(NativeStar);
 export const Swords = iconComponent(NativeSwords);
 export const Sword = iconComponent(NativeSword);
+export const Telescope = iconComponent(NativeTelescope);
 export const Trophy = iconComponent(NativeTrophy);
 export const UserPlus = iconComponent(NativeUserPlus);
 export const UserRound = iconComponent(NativeUserRound);

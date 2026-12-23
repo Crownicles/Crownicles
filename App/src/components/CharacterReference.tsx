@@ -85,6 +85,7 @@ export function Rarity(): ReactNode {
 function blessingDetails(data: BlessingRes, active: boolean): {
 	label: string; value: string;
 }[] {
+	const triggeredBy = data.triggeredBySky ? i18n.t("commands:blessing.skyTrigger") : data.lastTriggeredBy;
 	return [
 		...active && data.blessingEndAt
 			? [
@@ -100,10 +101,10 @@ function blessingDetails(data: BlessingRes, active: boolean): {
 				}
 			]
 			: [],
-		...data.lastTriggeredBy
+		...triggeredBy
 			? [
 				{
-					label: i18n.t("app:reference.blessing.triggeredBy"), value: data.lastTriggeredBy
+					label: i18n.t("app:reference.blessing.triggeredBy"), value: triggeredBy
 				}
 			]
 			: [],

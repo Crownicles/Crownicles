@@ -34,7 +34,7 @@ import {
 import { useAfterDismissal } from "@/src/design/useAfterDismissal";
 import { AppIcons } from "@/src/AppIcons";
 import {
-	petIcon, petMood, petName, petRarity
+	petIcon, petMood, petName, petRarity, petTitle
 } from "@/src/display/PetDisplay";
 import { i18n } from "@/src/translations/i18n";
 import { petManagementPacketRefusal } from "@/src/collectors/PetManagementOutcome";
@@ -104,7 +104,7 @@ function PetEntry({
 }): ReactNode {
 	return <ExpandableEntry
 		emblem={<TwemojiIcon emoji={petIcon(pet)} size={26} />}
-		label={petName(pet)}
+		label={petTitle(pet)}
 		caption={`${petRarity(pet)} · ${petMood(pet)}`}
 		expanded={expanded}
 		onToggle={onToggle}

@@ -306,12 +306,18 @@
       "expedition": "Anchoring Talisman",
       "clone": "Cloning Talisman",
       "harvest": "Sylvan Heart",
-      "veil": "Veil Talisman"
+      "veil": "Veil Talisman",
+      "telescope": "Astronomer's telescope"
     },
     "remedyPocket": "Remedy pocket",
     "emptyRemedyPocket": "No remedy in the pocket",
     "pendingDoses_one": "{{count}} free dose is waiting for you: free up a slot, then drink a potion to collect it.",
     "pendingDoses_other": "{{count}} free doses are waiting for you: free up a slot, then drink a potion to collect them."
+  },
+  "sky": {
+    "searching": "You point your telescope at the sky…",
+    "putAway": "Put the telescope away",
+    "shortcut": "Sky"
   },
   "inventoryActions": {
     "foundDetails": "{{item}}: {{details}}",
@@ -2205,7 +2211,8 @@
         "expert_expediteur": "Expedition expert",
         "oracle_patron": "Patron of the Oracle",
         "sentimental_crafter": "Sentimental craftsman",
-        "master_chef": "Master Chef"
+        "master_chef": "Master Chef",
+        "sky_observer": "Sky Watcher"
       }
     }
   },

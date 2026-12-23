@@ -197,7 +197,7 @@ export function CollectorPrompt({
 	onChoose: (reactionIndex: number) => void;
 	submitting?: boolean;
 }): ReactNode {
-	const description = collectorDescription(collector.data);
+	const description = collectorDescription(collector);
 
 	return (
 		<View>

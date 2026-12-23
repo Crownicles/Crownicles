@@ -111,7 +111,7 @@ function smallEvent(): ReactionCollectorCreation {
 		data: {
 			type: SMALL_EVENT_DATA_KINDS.ALTAR,
 			data: {
-				poolAmount: 10, poolThreshold: 100
+				poolAmount: 10, poolThreshold: 100, stonesVibrating: false
 			}
 		},
 		reactions: [

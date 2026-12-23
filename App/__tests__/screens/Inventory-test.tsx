@@ -7,6 +7,9 @@ import {
 import { GameClient } from "@/src/networking/GameClient";
 import { EquipActionReq } from "ws-packets/src/fromClient/EquipActionReq";
 import { SellReq } from "ws-packets/src/fromClient/SellReq";
+import { SkyObserveReq } from "ws-packets/src/fromClient/SkyObserveReq";
+import { SkyObserveRes } from "ws-packets/src/fromServer/sky/SkyObserveRes";
+import { makeFromServerPacket } from "ws-packets/src/MakePackets";
 import { EquipActionRes } from "ws-packets/src/fromServer/equip/EquipActionRes";
 import { ReactionCollectorCreation } from "ws-packets/src/fromServer/common/ReactionCollectorCreation";
 import {
@@ -108,9 +111,31 @@ describe("inventory views", () => {
 		}} />);
 		expect(screen.getByText("models:weapons.7")).toBeTruthy();
 		expect(screen.getAllByText("app:inventory.owned")).toHaveLength(2);
-		expect(screen.getAllByText("app:inventory.absent")).toHaveLength(2);
+		expect(screen.getAllByText("app:inventory.absent")).toHaveLength(3);
+		expect(screen.queryByText("commands:inventory.observeSky")).toBeNull();
 		expect(screen.getByText(/items:potionsNatures\.3/)).toBeTruthy();
 		expect(screen.getByText(/items:objectsNatures\.6/)).toBeTruthy();
+	});
+
+	it("observes the sky with the telescope the astronomer gave", async () => {
+		const sky = makeFromServerPacket(SkyObserveRes, {
+			hasTelescope: true, moonPhase: "fullMoon", isNight: true
+		});
+		const request = jest.spyOn(GameClient, "request").mockResolvedValue({
+			kind: "answer", packet: sky
+		});
+		await renderWithGameQuery(<Inventory inventoryData={inventory()} artifacts={{ specialItems: ["telescope"] }} />);
+		await fireEvent.press(screen.getByText("commands:inventory.observeSky"));
+		expect(request).toHaveBeenCalledWith(expect.any(SkyObserveReq), SkyObserveRes);
+		expect(await screen.findByText("commands:sky.idle")).toBeTruthy();
+		expect(screen.getByText("app:sky.putAway")).toBeTruthy();
+	});
+
+	it("tells why the sky cannot be observed", async () => {
+		jest.spyOn(GameClient, "request").mockResolvedValue({ kind: "timeout" });
+		await renderWithGameQuery(<Inventory inventoryData={inventory()} artifacts={{ specialItems: ["telescope"] }} />);
+		await fireEvent.press(screen.getByText("commands:inventory.observeSky"));
+		expect(await screen.findByText("app:common.connectionError")).toBeTruthy();
 	});
 
 	it("keeps the remedy pocket apart, with the free doses still waiting for a place", async () => {

@@ -50,10 +50,16 @@ const eventData = {
 	data: { eventId: 19 }
 };
 
+function describePrompt(data: Parameters<typeof collectorDescription>[0]["data"]): string | undefined {
+	return collectorDescription({
+		id: "prompt", data
+	});
+}
+
 describe("CollectorLabels", () => {
 	it("uses the event asset and translation for the prompt description", () => {
 		expect(collectorTitle(eventData)).toBe("app:collector.titles.bigEvent");
-		expect(collectorDescription(eventData)).toBe("events:19.text");
+		expect(describePrompt(eventData)).toBe("events:19.text");
 	});
 
 	it("uses the event-specific icon and possibility translation", () => {
@@ -74,7 +80,7 @@ describe("CollectorLabels", () => {
 		const altarData = {
 			type: SMALL_EVENT_DATA_KINDS.ALTAR,
 			data: {
-				poolAmount: 12, poolThreshold: 100
+				poolAmount: 12, poolThreshold: 100, stonesVibrating: false
 			}
 		} as const;
 		const altarReaction = {
@@ -83,7 +89,7 @@ describe("CollectorLabels", () => {
 		} as const;
 
 		expect(collectorTitle(altarData)).toBe("app:collector.titles.altar");
-		expect(collectorDescription(altarData)).toBe("smallEvents:introsmallEvents:altar.intro");
+		expect(describePrompt(altarData)).toBe("smallEvents:introsmallEvents:altar.intro");
 		expect(reactionLabel(altarReaction, altarData)).toBe("app:collector.choices.altarContribute");
 	});
 
@@ -107,7 +113,7 @@ describe("CollectorLabels", () => {
 			data: { id: "bat" }
 		} as const;
 
-		expect(collectorDescription(badPetData)).toBe("smallEvents:badPet.intro");
+		expect(describePrompt(badPetData)).toBe("smallEvents:badPet.intro");
 		expect(reactionLabel(badPetReaction, badPetData)).toBe("🦁 smallEvents:badPet.choices.intimidate_male");
 		expect(reactionLabel(witchReaction, witchData)).toBe("🦇 smallEvents:witch.witchEventNames.bat");
 	});
@@ -185,7 +191,7 @@ describe("CollectorLabels", () => {
 			}
 		} as const;
 
-		expect(collectorDescription(data)).toBe("smallEvents:introsmallEvents:gardener.stories.firstsmallEvents:gardener.rewards.seed.paid");
+		expect(describePrompt(data)).toBe("smallEvents:introsmallEvents:gardener.stories.firstsmallEvents:gardener.rewards.seed.paid");
 	});
 
 	it("names the other adventurer and their rank, as Discord does", () => {
@@ -196,7 +202,7 @@ describe("CollectorLabels", () => {
 			}
 		} as const;
 
-		expect(collectorDescription(data)).toBe("smallEvents:interactOtherPlayers.poor");
+		expect(describePrompt(data)).toBe("smallEvents:interactOtherPlayers.poor");
 		expect(isEventPrompt(data)).toBe(true);
 	});
 
@@ -235,7 +241,7 @@ describe("CollectorLabels", () => {
 			}
 		} as const;
 
-		expect(collectorDescription(data)).toBeUndefined();
+		expect(describePrompt(data)).toBeUndefined();
 		expect(reactionLabel(reaction, data)).toBe("models:weapons.7");
 	});
 
@@ -252,7 +258,7 @@ describe("CollectorLabels", () => {
 		} as const;
 
 		expect(collectorTitle(data)).toBe("app:collector.titles.destination");
-		expect(collectorDescription(data)).toBe("app:collector.descriptions.destinationBiomes");
+		expect(describePrompt(data)).toBe("app:collector.descriptions.destinationBiomes");
 		expect(reactionLabel(reaction, data)).toBe("models:map_locations.3.name (15 minutes) · icon:expedition.locations.coast models:biomes.coast, icon:expedition.locations.swamp models:biomes.swamp");
 		expect(isChoosable(reaction, data)).toBe(true);
 	});
@@ -269,7 +275,7 @@ describe("CollectorLabels", () => {
 		} as const;
 
 		expect(collectorTitle(data)).toBe("app:collector.pveIsland.title");
-		expect(collectorDescription(data)).toBe("smallEvents:introsmallEvents:goToPVEIsland.stories\n\nsmallEvents:goToPVEIsland.confirm");
+		expect(describePrompt(data)).toBe("smallEvents:introsmallEvents:goToPVEIsland.stories\n\nsmallEvents:goToPVEIsland.confirm");
 		expect(reactionLabel({
 			type: "accept", data: {}
 		}, data)).toContain("app:collector.pveIsland.embark");
@@ -336,7 +342,7 @@ describe("CollectorLabels", () => {
 		expect(isChoosable({
 			type: "refuse", data: {}
 		}, invitation)).toBe(true);
-		expect(collectorDescription(invitation)).toContain("smallEvents:goToPVEIsland.fearful");
+		expect(describePrompt(invitation)).toContain("smallEvents:goToPVEIsland.fearful");
 	});
 
 	it.each([
@@ -348,7 +354,7 @@ describe("CollectorLabels", () => {
 			}, "destinationHiddenByAffection"
 		]
 	] as const)("tells why the destination of the cart is or is not known: %j", (displayedDestination, story) => {
-		expect(collectorDescription({
+		expect(describePrompt({
 			type: SMALL_EVENT_DATA_KINDS.CART,
 			data: {
 				displayedDestination, price: 10

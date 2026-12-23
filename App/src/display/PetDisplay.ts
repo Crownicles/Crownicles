@@ -35,6 +35,16 @@ export function petName(pet: Pick<OwnedPet, "typeId" | "sex"> & { nickname?: str
 	return pet.nickname || petTypeName(pet);
 }
 
+/** The mark of a pet which kept the colors of an aurora. */
+export function iridescentMark(iridescent: boolean | undefined): string {
+	return iridescent ? ` ${AppIcons.getIcon("other.iridescentPet")}` : "";
+}
+
+/** The name of a pet where it is introduced rather than quoted in a sentence, with the mark it may wear. */
+export function petTitle(pet: OwnedPet): string {
+	return petName(pet) + iridescentMark(pet.iridescent);
+}
+
 /** How the pet takes a caress, in one of the phrases Discord picks from, which call a pet without a nickname "your pet". */
 export function caressReaction(pet: Pick<OwnedPet, "nickname">): string {
 	return anyTranslation("commands:pet.petPhrases", { petName: pet.nickname || i18n.t("commands:pet.defaultPetName") });

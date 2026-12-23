@@ -14,9 +14,10 @@ import {
 	amountEffect, gainEffect, infoEffect, lossEffect, lostAmountEffect, presentEffects
 } from "@/src/display/OutcomeEffects";
 import { petShortField } from "@/src/display/PetDisplay";
-import { smallEventIntro } from "@/src/display/SmallEventStories";
+import {
+	anySmallEventText, Sceneries, smallEventIntro, withKarmaTrend
+} from "@/src/display/SmallEventTexts";
 import type { Effect } from "@/src/design/Sections";
-import { anyTranslation } from "@/src/translations/RandomTranslation";
 import { i18n } from "@/src/translations/i18n";
 import {
 	joinLines, joinParagraphs
@@ -53,8 +54,8 @@ function t(key: string, options: Record<string, unknown> = {}): string {
 	return i18n.t(`smallEvents:${key}`, options);
 }
 
-function any(key: string, options: Record<string, unknown> = {}): string {
-	return anyTranslation(`smallEvents:${key}`, options);
+function any(sceneries: Sceneries, key: string, options: Record<string, unknown> = {}): string {
+	return anySmallEventText(key, sceneries, options);
 }
 
 function sexContext(isFemale: boolean): string {
@@ -77,31 +78,31 @@ function timeLostEffect(minutes: number): Effect | null {
 	return minutes > 0 ? lossEffect(i18n.t("app:adventure.event.fields.timeLost"), formatDurationMinutes(minutes), { unit: UNITS.time }) : null;
 }
 
-function altarBonusTexts(result: Result<"altar"> & { outcome: "contributed" }): (string | null)[] {
+function altarBonusTexts(result: Result<"altar"> & { outcome: "contributed" }, sceneries: Sceneries): (string | null)[] {
 	return [
 		result.bonusGems > 0
-			? any("altar.bonusGems", {
+			? any(sceneries, "altar.bonusGems", {
 				gems: result.bonusGems, gemEmote: icon("unitValues.gem")
 			})
 			: null,
-		result.bonusItemGiven ? any("altar.bonusItem") : null,
+		result.bonusItemGiven ? any(sceneries, "altar.bonusItem") : null,
 		result.badgeAwarded ? t("altar.badgeAwarded") : null
 	];
 }
 
-function altarStory(result: Result<"altar">): string {
+function altarStory(result: Result<"altar">, sceneries: Sceneries): string {
 	const params = {
 		amount: result.amount, moneyEmote: icon("unitValues.money"), poolAmount: result.current, poolThreshold: result.threshold
 	};
 	if (result.outcome === "notContributed") {
-		return any(`altar.${result.canAfford ? "refused" : "notEnoughMoney"}`, params);
+		return any(sceneries, `altar.${result.canAfford ? "refused" : "notEnoughMoney"}`, params);
 	}
 	return joinParagraphs([
-		any(`altar.${result.blessingTriggered ? "blessingTriggered" : "contributed"}`, {
+		any(sceneries, `altar.${result.blessingTriggered ? "blessingTriggered" : "contributed"}`, {
 			...params,
 			blessingType: result.blessingTriggered ? i18n.t(`bot:blessingNames.${result.blessingType}`) : ""
-		}),
-		...altarBonusTexts(result)
+		}) + (result.stonesVibrating ? t("altar.vibrationContribution") : ""),
+		...altarBonusTexts(result, sceneries)
 	]);
 }
 
@@ -121,9 +122,9 @@ function altarEffects(result: Result<"altar">): Effect[] {
 	]);
 }
 
-function badPetDetails(result: Result<"badPet">): OutcomeDetails {
+function badPetDetails(result: Result<"badPet">, sceneries: Sceneries): OutcomeDetails {
 	return {
-		story: any(`badPet.outcomes.${result.actionId}.${result.loveLost === 0 ? "success" : "fail"}`, {
+		story: any(sceneries, `badPet.outcomes.${result.actionId}.${result.loveLost === 0 ? "success" : "fail"}`, {
 			pet: petShortField({
 				typeId: result.petId, sex: result.sex, ...result.petNickname ? { nickname: result.petNickname } : {}
 			}),
@@ -146,20 +147,20 @@ function cartStoryKey(result: Result<"cart">): string {
 	return result.isDisplayed ? "normalTravelDone" : "unknownDestinationTravelDone";
 }
 
-function cartDetails(result: Result<"cart">): OutcomeDetails {
+function cartDetails(result: Result<"cart">, sceneries: Sceneries): OutcomeDetails {
 	const story = cartStoryKey(result);
 	const scored = result.accepted && result.canAfford && result.pointsWon > 0;
 	return {
-		story: any(`cart.${story}`) + (scored ? t("cart.confirmedScore", { score: result.pointsWon }) : ""),
+		story: any(sceneries, `cart.${story}`) + (scored ? t("cart.confirmedScore", { score: result.pointsWon }) : ""),
 		effects: presentEffects([pointsEffect(result.pointsWon)])
 	};
 }
 
-function fightPetDetails(result: Result<"fightPet">): OutcomeDetails {
+function fightPetDetails(result: Result<"fightPet">, sceneries: Sceneries): OutcomeDetails {
 	const success = result.outcome === "success";
 	return {
 		story: t(`fightPet.fightPetActions.${result.actionId}.${success ? "success" : "failure"}`, { context: sexContext(result.isFemale) })
-			+ (success ? t("fightPet.rageUpFormat", { rageUpDescription: any("fightPet.rageUpDescriptions") }) : ""),
+			+ (success ? t("fightPet.rageUpFormat", { rageUpDescription: any(sceneries, "fightPet.rageUpDescriptions") }) : ""),
 		effects: []
 	};
 }
@@ -167,14 +168,14 @@ function fightPetDetails(result: Result<"fightPet">): OutcomeDetails {
 type GardenerConsolation = Result<"gardener">["consolation"];
 
 /** What the gardener gives when he cannot hand over the next seed. */
-function consolationStory(consolation: GardenerConsolation): string | null {
+function consolationStory(consolation: GardenerConsolation, sceneries: Sceneries): string | null {
 	if (!consolation) {
 		return null;
 	}
 	return "materialId" in consolation
-		? any("gardener.rewards.consolation.material", { materialId: consolation.materialId })
+		? any(sceneries, "gardener.rewards.consolation.material", { materialId: consolation.materialId })
 		: joinParagraphs([
-			any("gardener.rewards.consolation.plant", { plantId: consolation.plantId }),
+			any(sceneries, "gardener.rewards.consolation.plant", { plantId: consolation.plantId }),
 			consolation.sentToHomeStorage && t("gardener.rewards.plantSentToHomeStorage")
 		]);
 }
@@ -188,29 +189,29 @@ function consolationEffect(consolation: GardenerConsolation): Effect | null {
 		: gainEffect(label("plant"), i18n.t(`models:plants.${consolation.plantId}`));
 }
 
-const GARDENER_REWARDS: Record<string, (result: Result<"gardener">) => string> = {
-	seed: result => any(`gardener.rewards.seed.${result.conditionKey}`, { cost: result.cost }),
-	advice: result => joinParagraphs([
-		any(`gardener.rewards.advice.${result.conditionKey}`, {
+const GARDENER_REWARDS: Record<string, (result: Result<"gardener">, sceneries: Sceneries) => string> = {
+	seed: (result, sceneries) => any(sceneries, `gardener.rewards.seed.${result.conditionKey}`, { cost: result.cost }),
+	advice: (result, sceneries) => joinParagraphs([
+		any(sceneries, `gardener.rewards.advice.${result.conditionKey}`, {
 			...result.requiredLevel === undefined ? {} : { level: result.requiredLevel },
 			...result.requiredMoney === undefined ? {} : { cost: result.requiredMoney },
 			...result.innNightHours === undefined ? {} : { innNightHours: result.innNightHours }
 		}),
-		consolationStory(result.consolation)
+		consolationStory(result.consolation, sceneries)
 	]),
-	plant: result => joinParagraphs([
-		any("gardener.rewards.plant", { plantId: result.plantId }),
+	plant: (result, sceneries) => joinParagraphs([
+		any(sceneries, "gardener.rewards.plant", { plantId: result.plantId }),
 		result.sentToHomeStorage && t("gardener.rewards.plantSentToHomeStorage")
 	]),
-	material: result => any("gardener.rewards.material", { materialId: result.materialId })
+	material: (result, sceneries) => any(sceneries, "gardener.rewards.material", { materialId: result.materialId })
 };
 
-function gardenerDetails(result: Result<"gardener">): OutcomeDetails {
+function gardenerDetails(result: Result<"gardener">, sceneries: Sceneries): OutcomeDetails {
 	const story = result.isFirstEncounter === undefined
 		? ""
-		: smallEventIntro() + any(`gardener.stories.${result.isFirstEncounter ? "first" : "recurring"}`);
+		: smallEventIntro(sceneries) + any(sceneries, `gardener.stories.${result.isFirstEncounter ? "first" : "recurring"}`);
 	return {
-		story: story + (GARDENER_REWARDS[result.interactionName]?.(result) ?? ""),
+		story: story + (GARDENER_REWARDS[result.interactionName]?.(result, sceneries) ?? ""),
 		effects: presentEffects([
 			result.plantId > 0 && result.interactionName !== "advice" ? gainEffect(label("plant"), i18n.t(`models:plants.${result.plantId}`)) : null,
 			result.materialId > 0 ? gainEffect(label("material"), i18n.t(`models:materials.${result.materialId}`)) : null,
@@ -258,14 +259,14 @@ function gobletsDetails(result: Result<"goblets">): OutcomeDetails {
 	};
 }
 
-function limogesOutcome(result: Result<"limoges">): string {
+function limogesOutcome(result: Result<"limoges">, sceneries: Sceneries): string {
 	if (result.outcome === "success") {
-		return any("limoges.successStories", {
+		return any(sceneries, "limoges.successStories", {
 			experience: result.reward?.experience, score: result.reward?.score
 		});
 	}
 	if (!result.penalty) {
-		return t("limoges.failureFallback");
+		return any(sceneries, "limoges.failureFallback");
 	}
 	return t(`limoges.penalties.${result.penalty.type}`, {
 		amount: result.penalty.amount,
@@ -277,12 +278,12 @@ const LIMOGES_PENALTY_UNITS = {
 	health: UNITS.lostHealth, money: UNITS.lostMoney, time: UNITS.time
 } as const;
 
-function limogesDetails(result: Result<"limoges">): OutcomeDetails {
+function limogesDetails(result: Result<"limoges">, sceneries: Sceneries): OutcomeDetails {
 	const recap = t(`limoges.recap.${result.outcome}.${result.shouldHaveAccepted ? "accept" : "refuse"}`);
 	return {
 		story: joinParagraphs([
 			recap,
-			limogesOutcome(result),
+			limogesOutcome(result, sceneries),
 			extraDamageStory(result.extraDamage)
 		]),
 		effects: presentEffects([
@@ -309,22 +310,21 @@ function petFoodLoveKey(loveChange: number): string {
 	return loveChange < 0 ? "minus" : "neutral";
 }
 
-function petFoodStory(result: Result<"petFood">): string {
+function petFoodStory(result: Result<"petFood">, sceneries: Sceneries): string {
 	const found = PET_FOOD_FOUND.has(result.outcome);
 	const context = sexContext(result.petSex === "f");
-	const foodNames = found ? i18n.tArray(`smallEvents:petFood.foodNames.${result.foodType}`) : [];
 	const outcomeKey = result.foodType === "soup" && PET_FOOD_SOUP_OUTCOMES.has(result.outcome) ? `${result.outcome}_soup` : result.outcome;
-	const story = t(`petFood.outcomes.${outcomeKey}`, {
+	const story = any(sceneries, `petFood.outcomes.${outcomeKey}`, {
 		context,
-		foodName: foodNames.length > 0 ? foodNames[Math.floor(Math.random() * foodNames.length)] : "",
+		foodName: found ? any(sceneries, `petFood.foodNames.${result.foodType}`) : "",
 		time: PET_FOOD_INVESTIGATED.has(result.outcome) && result.timeLostMinutes ? formatDurationMinutes(result.timeLostMinutes) : ""
 	});
 	return joinLines([story, found && t(`petFood.love.${petFoodLoveKey(result.loveChange)}`, { context })]);
 }
 
-function petFoodDetails(result: Result<"petFood">): OutcomeDetails {
+function petFoodDetails(result: Result<"petFood">, sceneries: Sceneries): OutcomeDetails {
 	return {
-		story: petFoodStory(result),
+		story: petFoodStory(result, sceneries),
 		effects: presentEffects([timeLostEffect(result.timeLostMinutes ?? 0)])
 	};
 }
@@ -360,17 +360,17 @@ const SHOP_NAMESPACES = {
 	shop: "shop", epicShop: "epicItemShop"
 } as const;
 
-function shopDetails(result: Result<"shop" | "epicShop">): OutcomeDetails {
+function shopDetails(result: Result<"shop" | "epicShop">, sceneries: Sceneries): OutcomeDetails {
 	return {
-		story: any(`${SHOP_NAMESPACES[result.event]}.${SHOP_STORY_KEYS[result.outcome]}`), effects: []
+		story: any(sceneries, `${SHOP_NAMESPACES[result.event]}.${SHOP_STORY_KEYS[result.outcome]}`), effects: []
 	};
 }
 
-type DetailsBuilders = { [Event in SmallEventChoiceResult["event"]]: (result: Result<Event>) => OutcomeDetails };
+type DetailsBuilders = { [Event in SmallEventChoiceResult["event"]]: (result: Result<Event>, sceneries: Sceneries) => OutcomeDetails };
 
 const RESULT_DETAILS: DetailsBuilders = {
-	altar: result => ({
-		story: altarStory(result), effects: altarEffects(result)
+	altar: (result, sceneries) => ({
+		story: altarStory(result, sceneries), effects: altarEffects(result)
 	}),
 	badPet: badPetDetails,
 	cart: cartDetails,
@@ -378,11 +378,11 @@ const RESULT_DETAILS: DetailsBuilders = {
 	gardener: gardenerDetails,
 	pveIsland: pveIslandDetails,
 	goblets: gobletsDetails,
-	interactPoor: () => ({
-		story: any("interactOtherPlayers.poor_give_money"), effects: []
+	interactPoor: (_result, sceneries) => ({
+		story: any(sceneries, "interactOtherPlayers.poor_give_money"), effects: []
 	}),
-	arenaVeteranDuel: result => ({
-		story: t(`arenaVeteran.duel.${result.outcome}`), effects: []
+	arenaVeteranDuel: (result, sceneries) => ({
+		story: any(sceneries, `arenaVeteran.duel.${result.outcome}`), effects: []
 	}),
 	limoges: limogesDetails,
 	petFood: petFoodDetails,
@@ -391,10 +391,15 @@ const RESULT_DETAILS: DetailsBuilders = {
 	epicShop: shopDetails
 };
 
-function resultDetails(result: SmallEventChoiceResult): OutcomeDetails {
+function resultDetails({
+	result, sceneries, karma
+}: SmallEventChoiceResultRes): OutcomeDetails {
 	// TypeScript cannot tie the looked-up builder to the narrowed result of the same event.
-	const build = RESULT_DETAILS[result.event] as (result: SmallEventChoiceResult) => OutcomeDetails;
-	return build(result);
+	const build = RESULT_DETAILS[result.event] as (result: SmallEventChoiceResult, sceneries: Sceneries) => OutcomeDetails;
+	const details = build(result, sceneries);
+	return {
+		...details, story: withKarmaTrend(details.story, karma)
+	};
 }
 
 export function SmallEventChoiceOutcome({
@@ -403,7 +408,7 @@ export function SmallEventChoiceOutcome({
 	outcome: SmallEventChoiceResultRes;
 	onContinue: () => void;
 }): ReactNode {
-	const details = useMemo(() => resultDetails(outcome.result), [outcome.result]);
+	const details = useMemo(() => resultDetails(outcome), [outcome]);
 	const event = outcome.result.event;
 	return <EventOutcomeScreen
 		emoji={details.icon || (AppIcons.getIconOrNull(`smallEvents.${EVENT_ICON_KEYS[event] ?? event}`) ?? undefined)}

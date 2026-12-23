@@ -17,7 +17,7 @@ const PET_ACTION: FightLogRecord = {
 		fightActionId: "stealWeapon",
 		status: "success",
 		pet: {
-			typeId: 1, nickname: "Milo", rarity: 1, sex: "m", loveLevel: 5, force: 10, feedDelay: 0
+			typeId: 1, nickname: "Milo", rarity: 1, sex: "m", loveLevel: 5, force: 10, feedDelay: 0, iridescent: false
 		}
 	}
 };
