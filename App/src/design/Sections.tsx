@@ -29,6 +29,9 @@ import {
 	createStyles, styleGroup, useColors
 } from "@/src/design/ThemeContext";
 import { BottomSheet } from "@/src/design/BottomSheet";
+import {
+	SURFACES, SurfaceProvider, useSurface
+} from "@/src/design/Surface";
 
 /**
  * The grammar every detail screen is written in: an identity banner, a row of figures, a dark
@@ -46,8 +49,11 @@ const identityStylesOf = styleGroup(colors => ({
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.lg
 	},
 	emblem: {
-		width: 64, height: 64, flexShrink: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.wash, borderRadius: 8
+		width: 64, height: 64, flexShrink: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.paper, borderRadius: Theme.radius
 	},
+
+	/** A sheet is white already: there the emblem stands out in grey. */
+	emblemOnSheet: { backgroundColor: colors.wash },
 	body: {
 		flex: 1, minWidth: 0, gap: 3
 	},
@@ -65,7 +71,10 @@ const identityStylesOf = styleGroup(colors => ({
 const bannerStylesOf = styleGroup(colors => ({
 	// Aligned on the numbers: a caption running over two lines must not push its own down.
 	figures: {
-		flexDirection: "row", alignItems: "flex-end", paddingVertical: Theme.spacing.lg, paddingHorizontal: Theme.spacing.md
+		flexDirection: "row", alignItems: "flex-end", paddingVertical: Theme.spacing.sm
+	},
+	figuresInCard: {
+		paddingVertical: Theme.spacing.lg, paddingHorizontal: Theme.spacing.md
 	},
 	figure: {
 		flex: 1, minWidth: 0, gap: 6
@@ -97,7 +106,7 @@ const bannerStylesOf = styleGroup(colors => ({
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.button, lineHeight: Theme.lineHeight.body, color: colors.paper
 	},
 	bannerDetail: {
-		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.faint
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.mutedOnInk
 	},
 	notice: {
 		gap: Theme.spacing.xs, marginBottom: Theme.spacing.lg, padding: Theme.spacing.lg, borderRadius: Theme.radius, backgroundColor: colors.goldWash
@@ -112,7 +121,7 @@ const bannerStylesOf = styleGroup(colors => ({
 	lockText: {
 		flex: 1, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
 	},
-	lockRefusal: { color: colors.red },
+	lockRefusal: { color: colors.redInk },
 	disabled: { opacity: 0.5 },
 	pressed: { opacity: 0.7 }
 }));
@@ -150,12 +159,12 @@ const listStylesOf = styleGroup(colors => ({
 	choiceActionLabel: {
 		flex: 1, minWidth: 0
 	},
-	dangerLabel: { color: colors.red },
+	dangerLabel: { color: colors.redInk },
 	detailHead: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md
 	},
 	back: {
-		alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs, height: 34, paddingLeft: Theme.spacing.sm, paddingRight: Theme.spacing.md, borderRadius: Theme.pillRadius, backgroundColor: colors.wash, marginBottom: Theme.spacing.lg
+		alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: Theme.spacing.xs, height: 34, marginLeft: -Theme.spacing.xs, paddingRight: Theme.spacing.md, marginBottom: Theme.spacing.lg
 	},
 	backLabel: {
 		color: colors.ink, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.body
@@ -230,7 +239,7 @@ const toastStylesOf = styleGroup(colors => ({
 		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.rowTitle, lineHeight: Theme.lineHeight.body, color: colors.paper
 	},
 	toastSubtitle: {
-		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.faint
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.mutedOnInk
 	},
 	toastAmount: {
 		fontFamily: Theme.fonts.extraBold, fontSize: Theme.fontSize.title, color: colors.paper, fontVariant: ["tabular-nums"]
@@ -250,8 +259,8 @@ const effectStylesOf = styleGroup(colors => ({
 	effectValue: {
 		flexShrink: 1, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, fontVariant: ["tabular-nums"]
 	},
-	effectGain: { color: colors.green },
-	effectLoss: { color: colors.red },
+	effectGain: { color: colors.greenInk },
+	effectLoss: { color: colors.redInk },
 	effectNeutral: { color: colors.ink },
 	effectGainChip: { backgroundColor: colors.greenWash },
 	effectLossChip: { backgroundColor: colors.redWash },
@@ -300,7 +309,7 @@ const cardStylesOf = styleGroup(colors => ({
 		borderRadius: Theme.radius, overflow: "hidden"
 	},
 	you: {
-		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.green
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.greenInk
 	},
 	lineGauge: { paddingTop: Theme.spacing.lg }
 }));
@@ -461,14 +470,14 @@ export function JournalEntry({
 			<Text style={styles.journalTitle}>{title}</Text>
 		</View>
 		{effects.length > 0 ? <Effects items={effects} /> : null}
-		{children}
+		<SurfaceProvider surface={SURFACES.SHEET}>{children}</SurfaceProvider>
 	</View>;
 }
 
 /** A list lifted on the same white page as a journal entry, so the rows that follow it read as one piece. */
 export function Card({ children }: { children: ReactNode }): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.card}><View style={styles.cardClip}>{children}</View></View>;
+	return <View style={styles.card}><View style={styles.cardClip}><SurfaceProvider surface={SURFACES.CARD}>{children}</SurfaceProvider></View></View>;
 }
 
 const TOAST_DURATION_MS = 4_000;
@@ -584,7 +593,7 @@ export function ModalSurface({
 		styles.surface, {
 			backgroundColor: colors[tone], paddingTop: insets.top, paddingBottom: insets.bottom
 		}
-	]}>{children}</View>;
+	]}><SurfaceProvider surface={tone === "paper" ? SURFACES.SHEET : SURFACES.PAGE}>{children}</SurfaceProvider></View>;
 }
 
 export function LockHint({
@@ -638,8 +647,15 @@ export function Standing({
 	emblemColor?: string;
 }): ReactNode {
 	const styles = useStyles();
+	const onPage = useSurface() === SURFACES.PAGE;
 	const identity = <>
-		{emblem ? <View style={[styles.emblem, emblemColor ? { backgroundColor: emblemColor } : null]}>{emblem}</View> : null}
+		{emblem
+			? <View style={[
+				styles.emblem,
+				!onPage && styles.emblemOnSheet,
+				emblemColor ? { backgroundColor: emblemColor } : null
+			]}>{emblem}</View>
+			: null}
 		<View style={styles.body}>
 			<Text style={[styles.caption, captionColor ? { color: captionColor } : null]}>{caption}</Text>
 			<TwemojiText textStyle={styles.title} emojiSize={STANDING_TITLE_EMOJI_SIZE}>{title}</TwemojiText>
@@ -766,13 +782,18 @@ function FigureValue({ figure }: { figure: Figure }): ReactNode {
 /** Side by side when there are several; a lone figure spans the line instead of sitting in a corner. */
 export function Figures({ items }: { items: Figure[] }): ReactNode {
 	const styles = useStyles();
+	const inCard = useSurface() === SURFACES.CARD;
 	if (items.length === 1) {
-		return <View style={[styles.figures, styles.figureSingle]}>
+		return <View style={[
+			styles.figures,
+			inCard && styles.figuresInCard,
+			styles.figureSingle
+		]}>
 			<Text style={styles.caption}>{items[0].caption}</Text>
 			<FigureValue figure={items[0]} />
 		</View>;
 	}
-	return <View style={styles.figures}>{items.map((figure, index) => {
+	return <View style={[styles.figures, inCard && styles.figuresInCard]}>{items.map((figure, index) => {
 		const last = index === items.length - 1 && index > 0;
 		return <View key={figure.caption} style={[styles.figure, last && styles.figureEnd]}>
 			<Text style={[styles.caption, last && styles.figureEndCaption]}>{figure.caption}</Text>
@@ -929,7 +950,7 @@ export function ActionBanner({
 
 export function ExpandableList({ children }: { children: ReactNode }): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.list}>{children}</View>;
+	return <View style={styles.list}><SurfaceProvider surface={SURFACES.CARD}>{children}</SurfaceProvider></View>;
 }
 
 /** The actions a page offers under a list, set apart from it and from each other. */

@@ -4,6 +4,9 @@ import {
 import {
 	Animated, Easing, LayoutChangeEvent, Pressable, StyleSheet, View
 } from "react-native";
+import Svg, {
+	Defs, LinearGradient, Rect, Stop
+} from "react-native-svg";
 import { Haptics } from "@/src/design/Haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LucideIcon } from "@/src/design/FightIcons";
@@ -70,9 +73,22 @@ const FILL = {
 	position: "absolute", top: 0, right: 0, bottom: 0, left: 0
 } as const;
 
+/** The page thins out as it slides under the bar: from nothing, a little above it, to the plain ground at the middle of the capsule. */
+const FADE = {
+	rise: 24, solidFrom: 0.5, gradientId: "capsule-bar-fade"
+} as const;
+
+/** How much of the foot of the page the bar covers, on a phone whose own bottom inset is `insetBottom`. */
+export function capsuleBarSpace(insetBottom: number): number {
+	return CAPSULE.gapAbove + CAPSULE.height + Math.max(insetBottom, CAPSULE.minBottom);
+}
+
 const useStyles = createStyles(colors => ({
 	bar: {
-		paddingHorizontal: CAPSULE.sideInset, paddingTop: CAPSULE.gapAbove, backgroundColor: colors.wash
+		position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: CAPSULE.sideInset, paddingTop: CAPSULE.gapAbove
+	},
+	fade: {
+		...FILL, top: -FADE.rise
 	},
 	capsule: {
 		height: CAPSULE.height,
@@ -138,6 +154,22 @@ const useStyles = createStyles(colors => ({
 		borderColor: colors.paper
 	}
 }));
+
+function BarFade(): ReactElement {
+	const styles = useStyles();
+	const colors = useColors();
+	return <View pointerEvents="none" style={styles.fade}>
+		<Svg width="100%" height="100%">
+			<Defs>
+				<LinearGradient id={FADE.gradientId} x1="0" y1="0" x2="0" y2="1">
+					<Stop offset={0} stopColor={colors.wash} stopOpacity={0} />
+					<Stop offset={FADE.solidFrom} stopColor={colors.wash} stopOpacity={1} />
+				</LinearGradient>
+			</Defs>
+			<Rect width="100%" height="100%" fill={`url(#${FADE.gradientId})`} />
+		</Svg>
+	</View>;
+}
 
 /** How wide an idle tab and the focused one are, sharing the capsule's inner width. */
 type Slots = {
@@ -284,7 +316,7 @@ function TabContent({
 }
 
 /**
- * A capsule floating above the screen's foot: the open tab widens into a pill that names it, following the swipe.
+ * A capsule floating over the foot of the page, which scrolls on beneath it: the open tab widens into a pill that names it, following the swipe.
  * Hidden, never unmounted: a position nothing reads loses its native node, and the pager keeps writing to the dropped one.
  */
 export function CapsuleTabBar({
@@ -304,11 +336,12 @@ export function CapsuleTabBar({
 		Haptics.selection();
 		onSelect(tab.name);
 	};
-	return <View style={[
+	return <View pointerEvents="box-none" style={[
 		styles.bar,
 		{ paddingBottom: Math.max(insets.bottom, CAPSULE.minBottom) },
 		hidden && styles.hidden
 	]} testID="capsule-bar">
+		<BarFade />
 		{/* Reads the position whatever the width, while the pill's nodes come and go with the layout. */}
 		<Animated.View pointerEvents="none" style={[styles.anchor, { transform: [{ translateX: position }] }]} />
 		<View style={styles.capsule}>

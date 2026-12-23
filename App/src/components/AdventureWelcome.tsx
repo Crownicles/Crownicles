@@ -267,7 +267,7 @@ export function AdventureWelcome(): ReactNode {
 				<FarewellPage
 					emblem={<WelcomeEmblem />}
 					eyebrow={i18n.t("app:welcome.eyebrow")}
-					eyebrowColor={colors.gold}
+					eyebrowColor={colors.goldInk}
 					title={i18n.t("app:welcome.title")}
 					description={i18n.t("app:welcome.description")}
 				/>

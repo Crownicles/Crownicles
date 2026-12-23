@@ -9,6 +9,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { NativeWindow } from "@/src/design/NativeWindow";
 import { useSuspendSwipeBack } from "@/src/design/SwipeBack";
 import { Theme } from "@/src/design/Theme";
+import {
+	SURFACES, SurfaceProvider
+} from "@/src/design/Surface";
 import { createStyles } from "@/src/design/ThemeContext";
 import { useReducedMotion } from "@/src/store/useReducedMotion";
 import { i18n } from "@/src/translations/i18n";
@@ -309,8 +312,10 @@ export function BottomSheet({
 					paddingBottom: insets.bottom + Theme.spacing.xl, transform: [{ translateY: offset }]
 				}
 			]} testID={testID}>
-				<SheetHandle drag={headerDrag} heading={heading} />
-				<SheetContent gestureState={gestureState} leave={leave}>{children}</SheetContent>
+				<SurfaceProvider surface={SURFACES.SHEET}>
+					<SheetHandle drag={headerDrag} heading={heading} />
+					<SheetContent gestureState={gestureState} leave={leave}>{children}</SheetContent>
+				</SurfaceProvider>
 			</Animated.View>
 		</KeyboardAvoidingView>
 	</NativeWindow>;

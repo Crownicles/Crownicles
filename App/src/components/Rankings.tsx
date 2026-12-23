@@ -62,7 +62,7 @@ const useStyles = createStyles(colors => ({
 	rank: {
 		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.rowSubtitle, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
-	rankPodium: { color: colors.gold },
+	rankPodium: { color: colors.goldInk },
 	body: {
 		flex: 1, minWidth: 0, gap: 3
 	},
@@ -85,7 +85,7 @@ const useStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.rowTitle, color: colors.ink, fontVariant: ["tabular-nums"], flexShrink: 1
 	},
 	self: {
-		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.green
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.greenInk
 	},
 	pagination: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.md, paddingBottom: Theme.spacing.md

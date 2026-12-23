@@ -66,7 +66,7 @@ function GloryReward({ ranking }: { ranking: FightRanking }): ReactNode {
 	const styles = useStyles();
 	const colors = useColors();
 	const gloryChange = ranking.newGlory - ranking.oldGlory;
-	return <View style={styles.reward}><Medal size={23} color={colors.gold} /><Text style={[styles.rewardValue, { color: gloryChange < 0 ? colors.red : colors.green }]}>{formatSignedNumber(gloryChange)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:arena.glory")}</Text></View>;
+	return <View style={styles.reward}><Medal size={23} color={colors.gold} /><Text style={[styles.rewardValue, { color: gloryChange < 0 ? colors.redInk : colors.greenInk }]}>{formatSignedNumber(gloryChange)}</Text><Text style={styles.rewardLabel}>{i18n.t("app:arena.glory")}</Text></View>;
 }
 
 function GloryDetails({ ranking }: { ranking: FightRanking }): ReactNode {

@@ -109,7 +109,7 @@ export function PetAbsent(): ReactNode {
 		<FarewellPage
 			emblem={<AbsentEmblem />}
 			eyebrow={i18n.t("app:pet.eyebrow")}
-			eyebrowColor={colors.green}
+			eyebrowColor={colors.greenInk}
 			title={i18n.t("app:pet.absent.title")}
 			description={i18n.t("app:pet.absent.description")}
 		/>

@@ -39,7 +39,7 @@ const useStyles = createStyles(colors => ({
 		alignSelf: "flex-start", paddingVertical: Theme.spacing.xs
 	},
 	actionLabel: {
-		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.bodySmall, color: colors.gold
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.bodySmall, color: colors.goldInk
 	},
 	pressed: { opacity: 0.6 }
 }));

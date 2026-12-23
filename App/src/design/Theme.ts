@@ -17,6 +17,14 @@ const LIGHT_COLORS = {
 	blue: "#2F6FD0",
 	violet: "#6C56C8",
 
+	/** The accents as text: dark enough to be read small on a page, a card or their own tint, where the plain ones only fill bars and icons. */
+	goldInk: "#8A6117",
+	redInk: "#BE3E39",
+	greenInk: "#2F7D49",
+
+	/** A second line written on ink, as in the dark banners and toasts. */
+	mutedOnInk: "#A1A1A8",
+
 	/** Behind what is selected, black whatever the theme, and the text it carries. */
 	selection: "#0B0B0C",
 	selectionInk: "#FFFFFF",
@@ -53,6 +61,10 @@ const DARK_COLORS: Palette = {
 	green: "#5DBE7B",
 	blue: "#6A9BEA",
 	violet: "#9A87EA",
+	goldInk: "#DDAE55",
+	redInk: "#E8716C",
+	greenInk: "#5DBE7B",
+	mutedOnInk: "#6E6E73",
 	selection: "#000000",
 	selectionInk: "#FFFFFF",
 	greenWash: "#17291E",

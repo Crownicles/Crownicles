@@ -150,6 +150,13 @@ Rules that decide the rest:
 - **Game emojis for the things of the game** (`AppIcons`, `TwemojiIcon`, `UnitIcon`), **line icons
   for interface actions and states** (`FightIcons`: chevron, arrow, alert, clock). A gauge label is
   interface, so it wears a line icon; a food stock is a thing, so it wears its emoji.
+- **An accent written as text uses its ink** (`goldInk`, `redInk`, `greenInk`): the plain `gold`, `red` and
+  `green` fill bars and icons and are too pale to read small. A second line on a dark banner is `mutedOnInk`.
+- **A block starts where the title does.** `Figures`, `Note` and `Standing` read the surface they are laid on
+  (`Surface.tsx`) and add a margin only inside a card: a new container that runs to its edges wraps its children
+  in `SurfaceProvider`.
+- **The tab bar floats over the page.** `Screen` keeps room for it (`useTabBarSpace`); a tab page that scrolls
+  without `Screen` must do the same.
 - **Numbers are `tabular-nums`**, bounded values are `FightGauge`, and a screen declares no colour or
   spacing of its own: it composes `Theme`.
 

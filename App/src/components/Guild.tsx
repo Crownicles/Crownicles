@@ -92,9 +92,8 @@ const PAGE_ICONS = {
 } as const;
 
 const useStyles = createStyles(colors => ({
-	links: { marginTop: Theme.spacing.xxl },
 	self: {
-		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.green
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.greenInk
 	},
 	score: {
 		alignItems: "flex-end", gap: 3, flexShrink: 0
@@ -352,6 +351,7 @@ function GuildStanding({
 		title={guild.name}
 		subtitle={i18n.t(guild.isMaxLevel ? "app:guild.maxLevel" : "app:guild.level", { level: guild.level })}
 	>
+		{guild.description ? <Note>{guild.description}</Note> : null}
 		<FightGauge
 			label={i18n.t("app:profile.fields.experience")}
 			value={guild.experience.value}
@@ -388,16 +388,13 @@ type GuildLinksProps = {
 function GuildLinks({
 	isChief, onPage
 }: GuildLinksProps): ReactNode {
-	const styles = useStyles();
-	return <View style={styles.links}>
-		<QuickActions>
-			{GUILD_PAGES.filter(page => page === "domain" ? isChief : page !== "leave" || !isChief).map(page => <QuickAction
-				key={page}
-				icon={AppIcons.getIcon(PAGE_ICONS[page])}
-				onPress={(): void => onPage(page)}
-			>{i18n.t(`app:guild.pages.${page}`)}</QuickAction>)}
-		</QuickActions>
-	</View>;
+	return <QuickActions>
+		{GUILD_PAGES.filter(page => page === "domain" ? isChief : page !== "leave" || !isChief).map(page => <QuickAction
+			key={page}
+			icon={AppIcons.getIcon(PAGE_ICONS[page])}
+			onPress={(): void => onPage(page)}
+		>{i18n.t(`app:guild.pages.${page}`)}</QuickAction>)}
+	</QuickActions>;
 }
 
 function GuildMemberTools({
@@ -435,7 +432,6 @@ export function GuildOverview({
 }): ReactNode {
 	return <>
 		<GuildStanding guild={guild} {...guild.membership ? { membership: guild.membership } : {}} />
-		{guild.description ? <Note>{guild.description}</Note> : null}
 		{guild.recruitment ? <GuildJoinOffer guild={guild.recruitment} /> : null}
 		{guild.membership && onPage ? <GuildMemberTools guild={guild} membership={guild.membership} onPage={onPage} /> : null}
 		<SectionHeader action={{ hint: formatNumber(guild.members.length) }}>{i18n.t("app:guild.members")}</SectionHeader>

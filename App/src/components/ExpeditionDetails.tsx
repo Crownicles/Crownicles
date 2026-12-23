@@ -91,9 +91,9 @@ const useOptionStyles = createStyles(colors => ({
 		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, lineHeight: Theme.lineHeight.rowSubtitle, color: colors.muted
 	},
 	plain: {},
-	warning: { color: colors.red },
-	good: { color: colors.green },
-	bonus: { color: colors.gold }
+	warning: { color: colors.redInk },
+	good: { color: colors.greenInk },
+	bonus: { color: colors.goldInk }
 }));
 
 function ladderTone(ladder: readonly string[], category: string, threshold: number, tone: StatTone): StatTone {

@@ -19,6 +19,10 @@ import {
 	createStyles, styleGroup, useColors
 } from "@/src/design/ThemeContext";
 import { i18n } from "@/src/translations/i18n";
+import {
+	SURFACES, SurfaceProvider, useSurface
+} from "@/src/design/Surface";
+import { useTabBarSpace } from "@/src/design/TabBarSpace";
 
 /** The scroll offset only feeds the keyboard reveal, which needs no finer grain than a frame. */
 const SCROLL_EVENT_THROTTLE_MS = 16;
@@ -83,7 +87,7 @@ const sectionStylesOf = styleGroup(colors => StyleSheet.create({
 		flexShrink: 1
 	},
 	sectionHint: {
-		color: colors.faint,
+		color: colors.muted,
 		fontFamily: Theme.fonts.semiBold,
 		fontSize: Theme.fontSize.caption,
 		flexShrink: 1,
@@ -145,9 +149,9 @@ const fieldStylesOf = styleGroup(colors => StyleSheet.create({
 		height: "100%", borderRadius: 3
 	},
 	note: {
-		paddingVertical: Theme.spacing.noteVertical,
-		paddingHorizontal: Theme.spacing.lg
+		paddingVertical: Theme.spacing.noteVertical
 	},
+	noteInCard: { paddingHorizontal: Theme.spacing.lg },
 	noteText: {
 		fontFamily: Theme.fonts.regular,
 		fontSize: Theme.fontSize.note,
@@ -199,7 +203,7 @@ const buttonStylesOf = styleGroup(colors => StyleSheet.create({
 	buttonPrimaryText: {
 		color: colors.paper
 	},
-	buttonDangerText: { color: colors.red }
+	buttonDangerText: { color: colors.redInk }
 }));
 
 /** The red pill counting what waits to be collected behind a tab or a tile. */
@@ -327,18 +331,24 @@ export function Screen({
 	const {
 		scrollRef, clearance, onScroll, reveal
 	} = useKeyboardAvoidance();
+	const tabBarSpace = useTabBarSpace();
 
 	return <ScrollView
 		ref={scrollRef}
 		style={{ marginBottom: clearance }}
-		contentContainerStyle={[styles.screenContent, contentContainerStyle]}
+		contentContainerStyle={[
+			styles.screenContent,
+			contentContainerStyle,
+			tabBarSpace > 0 && { paddingBottom: tabBarSpace + Theme.spacing.lg }
+		]}
+		scrollIndicatorInsets={{ bottom: tabBarSpace }}
 		automaticallyAdjustKeyboardInsets
 		keyboardShouldPersistTaps="handled"
 		keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
 		onScroll={onScroll}
 		scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
 	>
-		<KeyboardRevealProvider reveal={reveal}>{children}</KeyboardRevealProvider>
+		<KeyboardRevealProvider reveal={reveal}><SurfaceProvider surface={SURFACES.PAGE}>{children}</SurfaceProvider></KeyboardRevealProvider>
 	</ScrollView>;
 }
 
@@ -375,13 +385,15 @@ export function SectionHeader({
 
 export function Note({ children }: { children: string }): ReactNode {
 	const styles = useStyles();
-	return <TwemojiText containerStyle={styles.note} textStyle={styles.noteText}>{children}</TwemojiText>;
+	const inCard = useSurface() === SURFACES.CARD;
+	return <TwemojiText containerStyle={[styles.note, inCard && styles.noteInCard]} textStyle={styles.noteText}>{children}</TwemojiText>;
 }
 
 /** A game text set aside like a note, a travel advice for one: it keeps its emphasis, and its links still open. */
 export function StoryNote({ children }: { children: string }): ReactNode {
 	const styles = useStyles();
-	return <View style={styles.note}><StoryText style={styles.noteText}>{children}</StoryText></View>;
+	const inCard = useSurface() === SURFACES.CARD;
+	return <View style={[styles.note, inCard && styles.noteInCard]}><StoryText style={styles.noteText}>{children}</StoryText></View>;
 }
 
 function getButtonStyle(styles: PrimitiveStyles, variant: ButtonVariant, disabled: boolean, pressed = false): StyleProp<ViewStyle> {

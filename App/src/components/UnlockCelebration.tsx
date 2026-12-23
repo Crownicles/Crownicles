@@ -81,7 +81,7 @@ const useStyles = createStyles(colors => ({
 		lineHeight: Theme.lineHeight.eyebrow,
 		letterSpacing: Theme.letterSpacing.eyebrow,
 		textTransform: "uppercase",
-		color: colors.gold
+		color: colors.goldInk
 	},
 	title: {
 		marginTop: Theme.spacing.xs, fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.title, textAlign: "center", color: colors.ink

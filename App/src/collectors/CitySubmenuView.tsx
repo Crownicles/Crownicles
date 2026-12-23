@@ -93,7 +93,7 @@ function SubmenuHeading({
 		{...details.subtitle ? { subtitle: plainStory(details.subtitle) } : {}}
 		{...WARM_SUBMENUS.has(view)
 			? {
-				captionColor: colors.gold, emblemColor: colors.goldWash
+				captionColor: colors.goldInk, emblemColor: colors.goldWash
 			}
 			: {}}
 	/>;

@@ -51,7 +51,7 @@ const useStyles = createStyles(colors => ({
 	},
 	compact: { paddingVertical: 8 },
 	impact: {
-		fontFamily: Theme.fonts.bold, fontSize: 12, color: colors.red
+		fontFamily: Theme.fonts.bold, fontSize: 12, color: colors.redInk
 	},
 	story: {
 		fontFamily: Theme.fonts.regular, fontSize: 13, lineHeight: 20, color: colors.ink, marginTop: 6
@@ -63,7 +63,7 @@ function FightLogImpact({ cue }: { cue: FightCue }): ReactNode {
 	const colors = useColors();
 	const impact = cue.impacts.find(effect => effect.kind === "damage");
 	return <>
-		{impact ? <Text style={[styles.impact, impact.amount < 0 && { color: colors.green }]}>{fightImpactLabel(impact)}</Text> : null}
+		{impact ? <Text style={[styles.impact, impact.amount < 0 && { color: colors.greenInk }]}>{fightImpactLabel(impact)}</Text> : null}
 		{cue.missed || cue.critical ? <Text style={[styles.status, { color: paletteColor(colors, cue.color) }]}>{i18n.t(cue.critical ? "app:battle.critical" : "app:battle.missed")}</Text> : null}
 	</>;
 }

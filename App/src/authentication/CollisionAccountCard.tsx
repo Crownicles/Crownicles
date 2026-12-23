@@ -50,7 +50,7 @@ const useStyles = createStyles(colors => ({
 		flexShrink: 0, paddingVertical: Theme.spacing.chipVertical, paddingHorizontal: Theme.spacing.chipHorizontal, borderRadius: Theme.pillRadius, backgroundColor: colors.greenWash
 	},
 	currentText: {
-		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.green
+		fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.caption, color: colors.greenInk
 	},
 	action: {
 		paddingHorizontal: Theme.spacing.lg, paddingTop: Theme.spacing.sm, paddingBottom: Theme.spacing.lg

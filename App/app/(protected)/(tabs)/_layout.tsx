@@ -1,5 +1,5 @@
 import {
-	ReactNode, useEffect, useState
+	ReactElement, ReactNode, useEffect, useState
 } from "react";
 import { useRouter } from "expo-router";
 
@@ -18,13 +18,14 @@ import { useNavigationStyles } from "@/src/design/Navigation";
 import {
 	SwipeBackBoundary, useSwipeBackOpen
 } from "@/src/design/SwipeBack";
+import { TabBarSpaceProvider } from "@/src/design/TabBarSpace";
 import { Theme } from "@/src/design/Theme";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import {
 	Castle, Compass, LucideIcon, PawPrint, Swords, UserRound
 } from "@/src/design/FightIcons";
 import {
-	CapsuleTabBar, RING_TICK_MS
+	CapsuleTabBar, capsuleBarSpace, RING_TICK_MS
 } from "@/src/components/CapsuleTabBar";
 import { reportWaitProgress } from "@/src/display/ReportTiming";
 import { useCurrentTime } from "@/src/store/useCurrentTime";
@@ -241,16 +242,23 @@ function TabsHeader(): ReactNode {
 function TabPager({ journey }: { journey: Journey }): ReactNode {
 	const detailOpen = useSwipeBackOpen();
 	const held = useAdventureHoldsTabs();
+	const insets = useSafeAreaInsets();
 
 	// A lone tab needs no bar: the newcomer only sees the adventure until something else opens.
 	const hasTabs = journey.tabs.length > 1;
 
 	// An event holds the player on the adventure tab only: from anywhere else, the way back must stay open.
 	const heldOn = (routeName: string): boolean => held && routeName === JOURNEY_TABS.ADVENTURE;
+	const hidesBar = (routeName: string): boolean => !hasTabs || heldOn(routeName);
 	return (
 		<TopTabs
 			tabBarPosition="bottom"
-			tabBar={(props: MaterialTopTabBarProps) => <NavigatorTabBar {...props} journey={journey} hidden={!hasTabs || heldOn(props.state.routes[props.state.index].name)} />}
+			tabBar={(props: MaterialTopTabBarProps) => <NavigatorTabBar {...props} journey={journey} hidden={hidesBar(props.state.routes[props.state.index].name)} />}
+			screenLayout={({
+				route, children
+			}: {
+				route: { name: string }; children: ReactElement;
+			}) => <TabBarSpaceProvider space={hidesBar(route.name) ? 0 : capsuleBarSpace(insets.bottom)}>{children}</TabBarSpaceProvider>}
 
 			// A tab is drawn once it is reached or next to the one on screen, so a swipe never lands on a blank page.
 			screenOptions={({ route }: { route: { name: string } }) => ({

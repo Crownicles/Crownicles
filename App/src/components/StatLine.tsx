@@ -34,13 +34,13 @@ const useStyles = createStyles(colors => ({
 		width: VALUE_WIDTH, fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.rowTitle, color: colors.muted, fontVariant: ["tabular-nums"], textAlign: "right"
 	},
 	capped: {
-		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.faint, textDecorationLine: "line-through", fontVariant: ["tabular-nums"]
+		fontFamily: Theme.fonts.medium, fontSize: Theme.fontSize.caption, color: colors.muted, textDecorationLine: "line-through", fontVariant: ["tabular-nums"]
 	},
 	delta: {
-		width: DELTA_WIDTH, textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, color: colors.faint, fontVariant: ["tabular-nums"]
+		width: DELTA_WIDTH, textAlign: "right", fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.caption, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
-	gain: { color: colors.green },
-	loss: { color: colors.red },
+	gain: { color: colors.greenInk },
+	loss: { color: colors.redInk },
 	columns: {
 		flexDirection: "row", alignItems: "center", gap: Theme.spacing.sm, paddingBottom: Theme.spacing.xs
 	},

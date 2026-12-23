@@ -54,7 +54,7 @@ export function GuildFoundingCollector({
 			<FarewellPage
 				emblem={<GuildBannerEmblem haloColor={colors.goldWash} />}
 				eyebrow={i18n.t("app:guild.founding.eyebrow")}
-				eyebrowColor={colors.gold}
+				eyebrowColor={colors.goldInk}
 				title={guildName}
 				description={i18n.t("app:guild.founding.description")}
 			/>

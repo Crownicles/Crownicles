@@ -65,7 +65,7 @@ export function GuildAbsent(): ReactNode {
 		<FarewellPage
 			emblem={<GuildBannerEmblem />}
 			eyebrow={i18n.t("app:guild.eyebrow")}
-			eyebrowColor={colors.gold}
+			eyebrowColor={colors.goldInk}
 			title={i18n.t("app:guild.absent.title")}
 			description={i18n.t("app:guild.absent.description")}
 		/>

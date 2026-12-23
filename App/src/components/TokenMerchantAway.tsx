@@ -57,7 +57,7 @@ export function TokenMerchantAway({ onContinue }: { onContinue: () => void }): R
 		<FarewellPage
 			emblem={<AwayEmblem />}
 			eyebrow={i18n.t("app:adventure.tokens.away.eyebrow")}
-			eyebrowColor={colors.gold}
+			eyebrowColor={colors.goldInk}
 			title={i18n.t("app:adventure.tokens.away.title")}
 			description={i18n.t("app:adventure.tokens.away.description")}
 		/>

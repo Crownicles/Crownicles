@@ -35,7 +35,7 @@ const useStyles = createStyles(colors => ({
 	text: {
 		fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.note, color: colors.ink
 	},
-	error: { color: colors.red }
+	error: { color: colors.redInk }
 }));
 
 function ResultLine({ result }: { result: TestResult }): ReactNode {

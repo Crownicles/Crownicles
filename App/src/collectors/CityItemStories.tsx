@@ -43,7 +43,7 @@ function ItemStory({
 	return <FarewellPage
 		emblem={<FloatingItem item={item} />}
 		eyebrow={i18n.t(`${storyKey}.eyebrow`, params)}
-		eyebrowColor={colors.gold}
+		eyebrowColor={colors.goldInk}
 		title={i18n.t(`${storyKey}.title`)}
 		description={i18n.t(`${storyKey}.description`, params)}
 	/>;

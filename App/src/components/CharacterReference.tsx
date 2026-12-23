@@ -170,7 +170,7 @@ function OracleUnmet(): ReactNode {
 				<TwemojiIcon emoji={AppIcons.getIcon("smallEvents.altar")} size={ORACLE_MOTION.altar} />
 			</FarewellEmblem>}
 			eyebrow={i18n.t("app:profile.titles.blessing")}
-			eyebrowColor={colors.gold}
+			eyebrowColor={colors.goldInk}
 			title={i18n.t("app:reference.blessing.unmet.title")}
 			description={i18n.t("app:reference.blessing.unmet.description")}
 		/>

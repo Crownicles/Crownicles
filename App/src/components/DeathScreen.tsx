@@ -378,7 +378,7 @@ export function DeathScreen(): ReactNode {
 			<FarewellPage
 				emblem={<DeathEmblem shake={shake} bloom={bloom} />}
 				eyebrow={i18n.t("app:death.eyebrow")}
-				eyebrowColor={colors.red}
+				eyebrowColor={colors.redInk}
 				title={i18n.t("error:effects.dead.self")}
 				{...quote ? {} : { description: i18n.t("app:death.description") }}
 			/>

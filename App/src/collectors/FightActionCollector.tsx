@@ -79,7 +79,7 @@ const useStyles = createStyles(colors => ({
 	timerText: {
 		fontFamily: Theme.fonts.semiBold, fontSize: 11, color: colors.muted, fontVariant: ["tabular-nums"]
 	},
-	urgent: { color: colors.red },
+	urgent: { color: colors.redInk },
 	compactButton: {
 		minHeight: 58, paddingVertical: 5, paddingLeft: 8, paddingRight: 28, gap: 4
 	},
