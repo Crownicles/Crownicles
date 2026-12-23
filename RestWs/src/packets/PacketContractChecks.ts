@@ -331,6 +331,7 @@ type ValueAndMaxContract = Assert<IsEqual<WireShape<CommandProfilePacketRes["pla
 type ClassesInfoContract = Assert<IsEqual<WireShape<CommandClassesInfoPacketRes>, WireShape<WirePacketFields<ClassesInfoRes>>>>;
 type AvailableClassContract = Assert<IsEqual<WireShape<ReactionCollectorChangeClassDetails>, WireShape<AvailableClass>>>;
 type ClassStatsContract = Assert<IsEqual<WireShape<LibClassStats>, WireShape<ClassStats>>>;
+
 /** The app picks its texts by the name of the scenery: one added to the game has to be known by the wire. */
 type SceneryContract = Assert<IsEqual<LibScenery, Scenery>>;
 type ClassKindContract = Assert<IsEqual<LibClassKind, ClassKind>>;
