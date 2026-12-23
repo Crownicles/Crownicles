@@ -39,7 +39,7 @@ type ProfileSettings = {
 	// Number of guards of this profile among the guards of each level
 	count: number;
 
-	// Rarity of the items, relative to the rarity players commonly wear at the level of the guard
+	// Rarity of the items, drawn for each of them, relative to the rarity players commonly wear at the level of the guard
 	rarityOffset: Range;
 
 	// Upgrade level of the weapon and the armor, relative to the one players commonly reached at the level of the guard
@@ -66,7 +66,7 @@ export const KING_GUARD_PROFILE_SETTINGS: Record<KingGuardProfile, ProfileSettin
 	[KING_GUARD_PROFILES.POORLY_EQUIPPED]: {
 		count: 2,
 		rarityOffset: {
-			MIN: -3, MAX: -1
+			MIN: -2, MAX: -1
 		},
 		upgradeOffset: {
 			MIN: -5, MAX: -3
@@ -83,7 +83,7 @@ export const KING_GUARD_PROFILE_SETTINGS: Record<KingGuardProfile, ProfileSettin
 	[KING_GUARD_PROFILES.AVERAGE]: {
 		count: 4,
 		rarityOffset: {
-			MIN: -1, MAX: 1
+			MIN: 0, MAX: 0
 		},
 		upgradeOffset: {
 			MIN: -2, MAX: 0
@@ -100,7 +100,7 @@ export const KING_GUARD_PROFILE_SETTINGS: Record<KingGuardProfile, ProfileSettin
 	[KING_GUARD_PROFILES.WELL_EQUIPPED]: {
 		count: 3,
 		rarityOffset: {
-			MIN: 0, MAX: 1
+			MIN: 0, MAX: 0
 		},
 		upgradeOffset: {
 			MIN: -1, MAX: 0
@@ -117,7 +117,7 @@ export const KING_GUARD_PROFILE_SETTINGS: Record<KingGuardProfile, ProfileSettin
 	[KING_GUARD_PROFILES.OPTIMIZED]: {
 		count: 1,
 		rarityOffset: {
-			MIN: 2, MAX: 2
+			MIN: 0, MAX: 1
 		},
 		upgradeOffset: {
 			MIN: ItemConstants.MAX_UPGRADE_LEVEL, MAX: ItemConstants.MAX_UPGRADE_LEVEL
@@ -133,10 +133,14 @@ export const KING_GUARD_PROFILE_SETTINGS: Record<KingGuardProfile, ProfileSettin
 	}
 };
 
-// Calibrated on real players' equipment: about one rarity every 16 levels, starting from common
+/*
+ * Calibrated on real players' equipment: about one rarity every 16 levels, starting from common, up to legendary.
+ * Mythical items stay an exception even for the strongest players
+ */
 const EXPECTED_RARITY = {
 	AT_LEVEL_ZERO: 1,
-	LEVELS_PER_RARITY: 16
+	LEVELS_PER_RARITY: 16,
+	MAX: ItemRarity.LEGENDARY
 };
 
 // Players reach the maximum upgrade level of their weapon and armor progressively, from the required fight level to this one
@@ -150,9 +154,16 @@ export const KING_GUARD_LIBRARY_SEED = 5137;
 
 type GuardSlot = Pick<KingGuardData, "id" | "level" | "sex" | "classId" | "profile">;
 
+type EquipmentRarities = {
+	weapon: number;
+	armor: number;
+	potion: number;
+	object: number;
+};
+
 type EquipmentDraw = {
 	equipment: KingGuardEquipment;
-	rarity: number;
+	rarities: EquipmentRarities;
 	potionNature: number | null;
 };
 
@@ -165,7 +176,7 @@ function clamp(value: number, range: Range): number {
  * @param level
  */
 function getExpectedRarity(level: number): number {
-	return Math.round(EXPECTED_RARITY.AT_LEVEL_ZERO + level / EXPECTED_RARITY.LEVELS_PER_RARITY);
+	return Math.min(EXPECTED_RARITY.MAX, Math.round(EXPECTED_RARITY.AT_LEVEL_ZERO + level / EXPECTED_RARITY.LEVELS_PER_RARITY));
 }
 
 /**
@@ -237,33 +248,36 @@ function drawEnchantment(random: Random, slot: EnchantmentSlot, settings: Profil
  */
 function drawEquipment(random: Random, slot: GuardSlot): EquipmentDraw {
 	const settings = KING_GUARD_PROFILE_SETTINGS[slot.profile];
-	const rarity = drawAround(random, getExpectedRarity(slot.level), settings.rarityOffset, {
+	const drawRarity = (): number => drawAround(random, getExpectedRarity(slot.level), settings.rarityOffset, {
 		MIN: ItemRarity.COMMON, MAX: ItemRarity.MYTHICAL
 	});
+	const rarities: EquipmentRarities = {
+		weapon: drawRarity(), armor: drawRarity(), potion: drawRarity(), object: drawRarity()
+	};
 	const upgradeBounds = {
 		MIN: 0, MAX: ItemConstants.MAX_UPGRADE_LEVEL
 	};
 	const potionNature = random.bool(settings.fightPotionProbability) ? random.pick(FightItemNatures) : null;
 	return {
-		rarity,
+		rarities,
 		potionNature,
 		equipment: {
 			weapon: {
-				id: random.pick(getItemsOfRarityOrBelow(WeaponDataController.instance, rarity)).id,
+				id: random.pick(getItemsOfRarityOrBelow(WeaponDataController.instance, rarities.weapon)).id,
 				level: drawAround(random, getExpectedUpgradeLevel(slot.level), settings.upgradeOffset, upgradeBounds),
 				enchantmentId: drawEnchantment(random, ItemCategory.WEAPON, settings)
 			},
 			armor: {
-				id: random.pick(getItemsOfRarityOrBelow(ArmorDataController.instance, rarity)).id,
+				id: random.pick(getItemsOfRarityOrBelow(ArmorDataController.instance, rarities.armor)).id,
 				level: drawAround(random, getExpectedUpgradeLevel(slot.level), settings.upgradeOffset, upgradeBounds),
 				enchantmentId: drawEnchantment(random, ItemCategory.ARMOR, settings)
 			},
 			potionId: potionNature === null
 				? InventoryConstants.POTION_DEFAULT_ID
-				: random.pick(getItemsOfRarityOrBelow(PotionDataController.instance, rarity, potion => potion.nature === potionNature)).id,
+				: random.pick(getItemsOfRarityOrBelow(PotionDataController.instance, rarities.potion, potion => potion.nature === potionNature)).id,
 			objectId: random.pick(getItemsOfRarityOrBelow(
 				ObjectItemDataController.instance,
-				rarity,
+				rarities.object,
 				object => !settings.fightObjectOnly || FightItemNatures.includes(object.nature)
 			)).id
 		}
@@ -304,7 +318,7 @@ function optimizeEquipment(random: Random, slot: GuardSlot, draw: EquipmentDraw)
 	equipment.weapon = {
 		...equipment.weapon,
 		id: pickBestItem(random, guard, {
-			items: getItemsOfRarityOrBelow(WeaponDataController.instance, draw.rarity),
+			items: getItemsOfRarityOrBelow(WeaponDataController.instance, draw.rarities.weapon),
 			equippedWith: weapon => equippedWith({
 				weapon: {
 					...equipment.weapon, id: weapon.id
@@ -315,7 +329,7 @@ function optimizeEquipment(random: Random, slot: GuardSlot, draw: EquipmentDraw)
 	equipment.armor = {
 		...equipment.armor,
 		id: pickBestItem(random, guard, {
-			items: getItemsOfRarityOrBelow(ArmorDataController.instance, draw.rarity),
+			items: getItemsOfRarityOrBelow(ArmorDataController.instance, draw.rarities.armor),
 			equippedWith: armor => equippedWith({
 				armor: {
 					...equipment.armor, id: armor.id
@@ -324,12 +338,12 @@ function optimizeEquipment(random: Random, slot: GuardSlot, draw: EquipmentDraw)
 		}).id
 	};
 	equipment.objectId = pickBestItem(random, guard, {
-		items: getItemsOfRarityOrBelow(ObjectItemDataController.instance, draw.rarity, object => FightItemNatures.includes(object.nature)),
+		items: getItemsOfRarityOrBelow(ObjectItemDataController.instance, draw.rarities.object, object => FightItemNatures.includes(object.nature)),
 		equippedWith: object => equippedWith({ objectId: object.id })
 	}).id;
 	if (draw.potionNature !== null) {
 		equipment.potionId = pickBestItem(random, guard, {
-			items: getItemsOfRarityOrBelow(PotionDataController.instance, draw.rarity, potion => FightItemNatures.includes(potion.nature)),
+			items: getItemsOfRarityOrBelow(PotionDataController.instance, draw.rarities.potion, potion => FightItemNatures.includes(potion.nature)),
 			equippedWith: potion => equippedWith({ potionId: potion.id })
 		}).id;
 	}
