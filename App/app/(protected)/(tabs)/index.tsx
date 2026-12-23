@@ -122,7 +122,7 @@ import { AdventureWelcome } from "@/src/components/AdventureWelcome";
 import { MissionRewardsBanner } from "@/src/components/MissionRewards";
 import { useContest } from "@/src/onboarding/Contest";
 import {
-	ADVENTURE_MISSIONS, ADVENTURE_TOOL_NAMES, ADVENTURE_TOOL_PARAM, AdventureToolName
+	ADVENTURE_MISSIONS, ADVENTURE_TOOL_NAMES, ADVENTURE_TOOL_PARAM, AdventureToolName, NO_ADVENTURE_TOOL
 } from "@/src/navigation/AdventureTools";
 import {
 	HOME_SERVICES, homeServiceHref
@@ -1250,15 +1250,16 @@ function AdventureToolScreen({
 	return <DetailScreen overlay title={i18n.t(title)} eyebrow={i18n.t("app:adventure.eyebrow")} onClose={onClose}><Content /></DetailScreen>;
 }
 
-/** Another screen may ask for a tool through the route: it opens once, then the request is cleared. */
-function useRequestedTool(open: (tool: AdventureTool) => void): void {
+/** Another screen may ask for a tool through the route: or for the adventure without any: it is answered once, then the request is cleared. */
+function useRequestedTool(open: (tool: AdventureTool | null) => void): void {
 	const router = useRouter();
 	const requested = useLocalSearchParams()[ADVENTURE_TOOL_PARAM];
 	useEffect(() => {
-		if (!isAdventureTool(requested)) {
+		const tool = isAdventureTool(requested) ? requested : null;
+		if (!tool && requested !== NO_ADVENTURE_TOOL) {
 			return;
 		}
-		open(requested);
+		open(tool);
 		router.setParams({ [ADVENTURE_TOOL_PARAM]: undefined });
 	}, [
 		requested,

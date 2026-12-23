@@ -29,6 +29,7 @@ import { ContestView } from "@/src/onboarding/Contest";
 import {
 	OnboardingMoment, OnboardingMoments, ONBOARDING_MOMENTS
 } from "@/src/onboarding/OnboardingStore";
+import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 import { i18n } from "@/src/translations/i18n";
 import { createStyles } from "@/src/design/ThemeContext";
 
@@ -214,7 +215,7 @@ export function StopArrivedToast({
 		onDismiss={dismiss}
 		onPress={(): void => {
 			dismiss();
-			router.navigate("/");
+			router.navigate(ADVENTURE_HOME);
 		}}
 	/>;
 }

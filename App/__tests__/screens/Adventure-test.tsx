@@ -53,7 +53,7 @@ import { travelAdvicePreference } from "@/src/preferences/TravelAdvicePreference
 import { fakeGameRules } from "@/src/testing/fakeGameRules";
 import { PLAYER_EFFECTS } from "ws-packets/src/objects/PlayerUtility";
 import {
-	ADVENTURE_MISSIONS, ADVENTURE_TOOL_NAMES, ADVENTURE_TOOL_PARAM
+	ADVENTURE_MISSIONS, ADVENTURE_TOOL_NAMES, ADVENTURE_TOOL_PARAM, NO_ADVENTURE_TOOL
 } from "@/src/navigation/AdventureTools";
 
 /** Delivers a packet exactly as Core pushes it through the socket. */
@@ -434,6 +434,15 @@ describe("Adventure screen", () => {
 		mockSearchParams.mockReturnValueOnce({ [ADVENTURE_TOOL_PARAM]: ADVENTURE_TOOL_NAMES.MISSIONS });
 		await render(<Adventure />);
 		expect(screen.getAllByText("app:profile.titles.missions").length).toBeGreaterThan(1);
+	});
+
+	it("puts the open tool away when another screen asks for the adventure itself", async () => {
+		mockReport();
+		mockSearchParams.mockReturnValueOnce({ [ADVENTURE_TOOL_PARAM]: ADVENTURE_TOOL_NAMES.MISSIONS });
+		const view = await render(<Adventure />);
+		mockSearchParams.mockReturnValueOnce({ [ADVENTURE_TOOL_PARAM]: NO_ADVENTURE_TOOL });
+		await view.rerender(<Adventure />);
+		expect(screen.getAllByText("app:profile.titles.missions")).toHaveLength(1);
 	});
 
 	it("offers no way to advance while the road has no token to spend on it", async () => {

@@ -3,6 +3,7 @@ import {
 } from "@testing-library/react-native";
 import { PetAbsent } from "@/src/components/PetAbsent";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
+import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 
 const mockPush = jest.fn();
 const mockNavigate = jest.fn();
@@ -37,6 +38,6 @@ describe("pet tab without a pet", () => {
 		await renderWith(undefined);
 		expect(screen.getByText("app:pet.absent.shelterNoGuild")).toBeTruthy();
 		await fireEvent.press(screen.getByRole("button", { name: "app:pet.absent.continue" }));
-		expect(mockNavigate).toHaveBeenCalledWith("/");
+		expect(mockNavigate).toHaveBeenCalledWith(ADVENTURE_HOME);
 	});
 });

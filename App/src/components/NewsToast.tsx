@@ -25,7 +25,9 @@ import { plainStory } from "@/src/display/Markdown";
 import {
 	isQuestCompleted, questCounts, questIcon, questName, questStepLabel
 } from "@/src/display/Quests";
-import { ADVENTURE_QUESTS } from "@/src/navigation/AdventureTools";
+import {
+	ADVENTURE_HOME, ADVENTURE_QUESTS
+} from "@/src/navigation/AdventureTools";
 import { useBlessingAnnouncement } from "@/src/store/BlessingAnnouncementStore";
 import { useCityStayScore } from "@/src/store/CityStayScoreStore";
 import { useFight } from "@/src/store/FightStore";
@@ -66,7 +68,7 @@ function affectionToast(news: AffectionNews): NewsToastContent {
 				icon: affectionIcon(sheet.affectionId),
 				title: i18n.t(`app:affection.news.${news.notice.previousAffectionId === sheet.affectionId ? "prolonged" : "fallen"}`, { affection: affectionName(sheet.affectionId) }),
 				subtitle: plainStory(affectionEffects(sheet)[0] ?? i18n.t("app:affection.news.seeRemedies")),
-				route: "/"
+				route: ADVENTURE_HOME
 			};
 		}
 		case AFFECTION_NEWS.ENDED:

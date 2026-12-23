@@ -8,6 +8,12 @@ export const ADVENTURE_TOOL_NAMES = {
 } as const;
 export type AdventureToolName = typeof ADVENTURE_TOOL_NAMES[keyof typeof ADVENTURE_TOOL_NAMES];
 
+/** Asks for the adventure itself: a tool left open covers it, and going to the page one is already on closes nothing. */
+export const NO_ADVENTURE_TOOL = "none";
+export const ADVENTURE_HOME: Href = {
+	pathname: "/", params: { [ADVENTURE_TOOL_PARAM]: NO_ADVENTURE_TOOL }
+};
+
 /** The missions live on the adventure: every screen reaches them there. */
 export const ADVENTURE_MISSIONS: Href = {
 	pathname: "/", params: { [ADVENTURE_TOOL_PARAM]: ADVENTURE_TOOL_NAMES.MISSIONS }

@@ -40,6 +40,7 @@ import { AppIcons } from "@/src/AppIcons";
 import { formatNumber } from "@/src/display/Amounts";
 import { missionDate } from "@/src/display/Missions";
 import { useHelpRead } from "@/src/store/useHelpRead";
+import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -174,7 +175,7 @@ function OracleUnmet(): ReactNode {
 			title={i18n.t("app:reference.blessing.unmet.title")}
 			description={i18n.t("app:reference.blessing.unmet.description")}
 		/>
-		<ActionBanner icon={Footprints} label={i18n.t("app:reference.blessing.unmet.continue")} onPress={(): void => router.navigate("/")} />
+		<ActionBanner icon={Footprints} label={i18n.t("app:reference.blessing.unmet.continue")} onPress={(): void => router.navigate(ADVENTURE_HOME)} />
 	</>;
 }
 

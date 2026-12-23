@@ -12,6 +12,7 @@ import { BlessingRes } from "ws-packets/src/fromServer/character/BlessingRes";
 import { CommandRejected } from "ws-packets/src/fromServer/common/CommandRejected";
 import { COMMAND_REJECTIONS } from "ws-packets/src/objects/CommandRejection";
 import { GameClient } from "@/src/networking/GameClient";
+import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 
 const mockNavigate = jest.fn();
 jest.mock("expo-router", () => ({
@@ -160,6 +161,6 @@ describe("character reference screens", () => {
 		await waitFor(() => expect(screen.getByText("app:reference.blessing.unmet.title")).toBeTruthy());
 		expect(screen.queryByText("app:common.retry")).toBeNull();
 		await fireEvent.press(screen.getByText("app:reference.blessing.unmet.continue"));
-		expect(mockNavigate).toHaveBeenCalledWith("/");
+		expect(mockNavigate).toHaveBeenCalledWith(ADVENTURE_HOME);
 	});
 });

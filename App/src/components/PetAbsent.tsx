@@ -12,6 +12,7 @@ import {
 } from "@/src/design/FightIcons";
 import { TwemojiIcon } from "@/src/design/TwemojiIcon";
 import { usePlayerProfile } from "@/src/store/usePlayerProfile";
+import { ADVENTURE_HOME } from "@/src/navigation/AdventureTools";
 import { i18n } from "@/src/translations/i18n";
 import {
 	createStyles, useColors
@@ -116,6 +117,6 @@ export function PetAbsent(): ReactNode {
 		<FarewellTips title={i18n.t("app:pet.absent.where")} tips={tips(inGuild)} />
 		{inGuild
 			? <ActionBanner icon={PawPrint} label={i18n.t("app:pet.absent.visitShelter")} onPress={(): void => router.push("/guild/shelter")} />
-			: <ActionBanner icon={Footprints} label={i18n.t("app:pet.absent.continue")} onPress={(): void => router.navigate("/")} />}
+			: <ActionBanner icon={Footprints} label={i18n.t("app:pet.absent.continue")} onPress={(): void => router.navigate(ADVENTURE_HOME)} />}
 	</Screen>;
 }
