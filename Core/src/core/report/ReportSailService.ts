@@ -10,13 +10,14 @@ import {
 import { ReactionCollectorReinforceSail } from "../../../../Lib/src/packets/interaction/ReactionCollectorReinforceSail";
 import { ReactionCollectorAcceptReaction } from "../../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import {
-	SAIL_DAMAGES, SailConstants
+	SAIL_DAMAGES, SailConstants, SailDamage
 } from "../../../../Lib/src/constants/SailConstants";
 import { BlockingConstants } from "../../../../Lib/src/constants/BlockingConstants";
 import { NumberChangeReason } from "../../../../Lib/src/constants/LogsConstants";
 import { MaterialQuantity } from "../../../../Lib/src/types/MaterialQuantity";
-import { RandomUtils } from "../../../../Lib/src/utils/RandomUtils";
-import { asMilliseconds } from "../../../../Lib/src/utils/TimeUtils";
+import {
+	asMilliseconds, millisecondsToSeconds
+} from "../../../../Lib/src/utils/TimeUtils";
 import { MaterialDataController } from "../../data/Material";
 import { Materials } from "../database/game/models/Material";
 import { Player } from "../database/game/models/Player";
@@ -32,6 +33,14 @@ import {
  */
 function isSailingBack(player: Player, date: Date): boolean {
 	return Maps.isOnReturnBoat(player) && player.currentEffectFinished(date) && !Maps.isArrived(player, date);
+}
+
+/**
+ * The damage of the sail changes from one crossing to another, not during a crossing: it is drawn from its departure
+ */
+export function getSailDamage(player: Player): SailDamage {
+	const departure = Math.floor(millisecondsToSeconds(asMilliseconds(player.startTravelDate.valueOf())));
+	return SAIL_DAMAGES[departure % SAIL_DAMAGES.length];
 }
 
 /**
@@ -103,7 +112,7 @@ export async function offerToReinforceSail(player: Player, context: PacketContex
 	if (!materials) {
 		return;
 	}
-	const damage = RandomUtils.crowniclesRandom.pick([...SAIL_DAMAGES]);
+	const damage = getSailDamage(player);
 
 	const endCallback: EndCallback = async (collector, response) => {
 		const reaction = collector.getFirstReaction();
