@@ -46,6 +46,8 @@ export default {
 		"src/core/fights/fighter/PlayerBaseFighter.ts",
 		"src/core/fights/fighter/PlayerFighter.ts",
 		"src/core/fights/fighter/RivalFighter.ts",
+		"src/core/fights/kingGuards/KingGuardMatchmaking.ts",
+		"src/core/fights/kingGuards/KingGuardRating.ts",
 		"src/core/missions/MissionsController.ts",
 		"src/core/missions/interfaces/*.ts",
 		"src/core/quests/CollectionQuests.ts",
@@ -100,6 +102,7 @@ export default {
 		"src/core/utils/ShopPayment.ts",
 		"src/core/utils/ShopUtils.ts",
 		"src/core/utils/TannerShopItems.ts",
+		"src/data/KingGuardClassMatchups.ts",
 		"src/data/Potion.ts",
 		// Opt-out for the directories mutated by a glob: a new file is mutated by default. Only exclude a file whose tests are still to write
 		"!src/core/fights/actions/interfaces/alterations/alliesArePresent.ts",
