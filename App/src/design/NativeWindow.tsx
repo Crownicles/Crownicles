@@ -1,5 +1,5 @@
 import {
-	ReactNode, useEffect, useState, useSyncExternalStore
+	ReactNode, useEffect, useRef, useState, useSyncExternalStore
 } from "react";
 import {
 	AppState, Modal, ModalProps, Platform
@@ -10,6 +10,9 @@ const TRANSITION_TIMEOUT_MS = 1_000;
 
 /** A window removed from the tree never reports its dismissal: the next one waits for its animation instead. */
 const REMOVAL_TRANSITION_MS = 500;
+
+/** Without an animation it is gone almost at once, and so is what held the touches of the page under it. */
+const PLAIN_REMOVAL_MS = 80;
 
 /**
  * Only UIKit loses a window presented while another one leaves, and only iOS reports when a window is gone.
@@ -88,12 +91,12 @@ class NativeWindowLife {
 		this.leaving = null;
 	}
 
-	public removed(): void {
+	public removed(animated: boolean): void {
 		const shown = this.state === "shown";
 		this.withdraw();
 		this.left();
 		if (shown && leavingHoldsTheNextWindow()) {
-			this.turns.start(REMOVAL_TRANSITION_MS);
+			this.turns.start(animated ? REMOVAL_TRANSITION_MS : PLAIN_REMOVAL_MS);
 		}
 	}
 }
@@ -192,7 +195,11 @@ export function NativeWindow({
 		visible,
 		onDismiss
 	]);
-	useEffect(() => (): void => life.removed(), [life]);
+	const animated = useRef(true);
+	useEffect(() => {
+		animated.current = props.animationType !== "none";
+	}, [props.animationType]);
+	useEffect(() => (): void => life.removed(animated.current), [life]);
 	return <Modal
 		{...props}
 		visible={shown}

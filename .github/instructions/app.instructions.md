@@ -117,6 +117,10 @@ Rules that make this safe, do not work around them:
   identity with each collectors snapshot for this reason).
 - **Animate with the native driver**: transforms and opacity only. To fill a bar, slide a full-width
   fill inside an `overflow: hidden` track (see `RoadTrack`) rather than animating a width.
+  `App/modules/smooth-animations` makes iOS run them at the full rate of the screen, which React Native does not ask for.
+- **An animation inside a window starts from its `onShow`**, never on mount: a `NativeWindow` waits for its turn, and
+  the beginning would play unseen.
+- **To lead to the adventure, navigate to `ADVENTURE_HOME`**, not `/`: a tool left open over it is put away.
 
 ## The design grammar
 

@@ -56,9 +56,9 @@ const SHEET_DISMISS = {
 } as const;
 const SHEET_LEAVE = { returnAfterMs: 1_500 } as const;
 
-/** Stiff and clamped: the sheet keeps the finger's momentum and leaves without bouncing at the bottom. */
+/** Stiff and clamped: the sheet keeps the finger's momentum and leaves without bouncing at the bottom, soon enough to give the page back. */
 const SHEET_LEAVE_SPRING = {
-	stiffness: 260, damping: 30, mass: 1, overshootClamping: true, useNativeDriver: true
+	stiffness: 520, damping: 42, mass: 1, overshootClamping: true, useNativeDriver: true
 } as const;
 const MILLISECONDS_PER_SECOND = 1_000;
 const SHEET_SCROLL_THROTTLE_MS = 16;
@@ -106,7 +106,7 @@ class SheetGestureState {
  * Closing slides the sheet down before its owner removes it. A sheet its owner keeps open (a question
  * that must be answered) comes back up rather than linger off screen, swallowing every touch.
  */
-function useSheetLeave(offset: Animated.Value, height: number, onClose: () => void): (velocity?: number) => void {
+function useSheetLeave(offset: Animated.Value, distance: number, onClose: () => void): (velocity?: number) => void {
 	const reducedMotion = useReducedMotion();
 	const leaving = useRef(false);
 	const close = useRef(onClose);
@@ -148,10 +148,10 @@ function useSheetLeave(offset: Animated.Value, height: number, onClose: () => vo
 
 		// The gesture measures pixels per millisecond, the spring pixels per second.
 		Animated.spring(offset, {
-			toValue: height, velocity: velocity * MILLISECONDS_PER_SECOND, ...SHEET_LEAVE_SPRING
+			toValue: distance, velocity: velocity * MILLISECONDS_PER_SECOND, ...SHEET_LEAVE_SPRING
 		}).start(closed);
 	}, [
-		height,
+		distance,
 		offset,
 		reducedMotion
 	]);
@@ -263,21 +263,32 @@ function SheetPage({
 	</SurfaceProvider>;
 }
 
-/** Rises once mounted, then calls `onShown` when it has settled. */
-function useSheetRise(offset: Animated.Value, onShown: (() => void) | undefined): void {
-	const shown = useRef(onShown);
-	useEffect(() => {
-		shown.current = onShown;
-	}, [onShown]);
-	useEffect(() => {
-		Animated.spring(offset, {
-			toValue: 0, ...SHEET_SPRING
-		}).start(({ finished }) => {
-			if (finished) {
-				shown.current?.();
-			}
-		});
-	}, [offset]);
+type SheetRise = {
+	animationType: "none" | "fade"; rise: () => void; descend: () => void;
+};
+
+/**
+ * Rises once its window is there, then calls `onShown` when it has settled: started any sooner, the first half of
+ * the movement would play unseen. The window itself comes and goes at once, since the sheet and its veil already move: it
+ * only fades away for an owner that removes it without sliding it down, or it would hold every touch meanwhile.
+ */
+function useSheetRise(offset: Animated.Value, distance: number, onShown: (() => void) | undefined): SheetRise {
+	const [settled, setSettled] = useState(false);
+	return {
+		animationType: settled ? "fade" : "none",
+		rise: (): void => {
+			offset.setValue(distance);
+			Animated.spring(offset, {
+				toValue: 0, ...SHEET_SPRING
+			}).start(({ finished }) => {
+				if (finished) {
+					setSettled(true);
+					onShown?.();
+				}
+			});
+		},
+		descend: (): void => setSettled(false)
+	};
 }
 
 /**
@@ -304,18 +315,35 @@ export function BottomSheet({
 	const { height } = useWindowDimensions();
 	const [offset] = useState(() => new Animated.Value(height));
 	const [gestureState] = useState(() => new SheetGestureState());
-	const leave = useSheetLeave(offset, height, onClose);
+
+	// Only its own height hides the sheet: from further down, part of the movement would play off screen.
+	const [distance, setDistance] = useState(height);
+	const slideAway = useSheetLeave(offset, distance, onClose);
 	useSuspendSwipeBack(visible);
-	useSheetRise(offset, onShown);
+	const {
+		animationType, rise, descend
+	} = useSheetRise(offset, distance, onShown);
+	const leave = (velocity?: number): void => {
+		descend();
+		slideAway(velocity);
+	};
 	const {
 		headerDrag, contentDrag
 	} = useSheetDrag(offset, gestureState, leave);
 
 	// The veil lightens as the sheet goes down, so a drag or a close reads as one movement.
 	const veilOpacity = offset.interpolate({
-		inputRange: [0, height], outputRange: [1, 0], extrapolate: "clamp"
+		inputRange: [0, distance], outputRange: [1, 0], extrapolate: "clamp"
 	});
-	return <NativeWindow visible={visible} transparent animationType="fade" statusBarTranslucent onRequestClose={(): void => leave()} {...onDismissed ? { onDismiss: onDismissed } : {}}>
+	return <NativeWindow
+		visible={visible}
+		transparent
+		animationType={animationType}
+		statusBarTranslucent
+		onShow={rise}
+		onRequestClose={(): void => leave()}
+		{...onDismissed ? { onDismiss: onDismissed } : {}}
+	>
 		<KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.backdrop}>
 			<Animated.View pointerEvents="none" style={[styles.veil, { opacity: veilOpacity }]} />
 			<Pressable accessibilityRole="button" accessibilityLabel={i18n.t("app:common.back")} style={StyleSheet.absoluteFill} onPress={(): void => leave()} testID="detail-sheet-backdrop" />
@@ -323,7 +351,7 @@ export function BottomSheet({
 				styles.card, {
 					paddingBottom: insets.bottom + Theme.spacing.xl, transform: [{ translateY: offset }]
 				}
-			]} testID={testID}>
+			]} onLayout={(event): void => setDistance(event.nativeEvent.layout.height)} testID={testID}>
 				<SheetPage drag={headerDrag} heading={heading} gestureState={gestureState} leave={leave}>{children}</SheetPage>
 			</Animated.View>
 		</KeyboardAvoidingView>

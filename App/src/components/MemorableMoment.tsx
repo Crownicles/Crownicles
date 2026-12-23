@@ -387,10 +387,13 @@ function useShareCard(card: RefObject<ViewInstance | null>): {
 	};
 }
 
-function useAppearance(): Animated.Value {
+/** The card bursts in once its window is there: started any sooner, the beginning would play unseen. */
+function useAppearance(): {
+	shown: Animated.Value; appear: () => void;
+} {
 	const reducedMotion = useReducedMotion();
 	const [shown] = useState(() => new Animated.Value(reducedMotion ? 1 : 0));
-	useEffect(() => {
+	const appear = (): void => {
 		Haptics.notification(NotificationFeedbackType.Success);
 		if (reducedMotion) {
 			return;
@@ -398,8 +401,10 @@ function useAppearance(): Animated.Value {
 		Animated.timing(shown, {
 			toValue: 1, duration: MOMENT_MOTION.appearMs, easing: Easing.out(Easing.back(MOMENT_MOTION.overshoot)), useNativeDriver: true
 		}).start();
-	}, [reducedMotion, shown]);
-	return shown;
+	};
+	return {
+		shown, appear
+	};
 }
 
 function MomentActions({
@@ -424,7 +429,9 @@ function MemorableMomentWindow({
 	const card = useRef<ViewInstance>(null);
 	const content = useMemo(() => momentContent(moment), [moment]);
 	const sharing = useShareCard(card);
-	const shown = useAppearance();
+	const {
+		shown, appear
+	} = useAppearance();
 	const cardWidth = Math.min(width - 2 * Theme.spacing.xxl, MOMENT_CARD.maxWidth);
 	const appearing = {
 		width: cardWidth,
@@ -438,7 +445,7 @@ function MemorableMomentWindow({
 	const shared = <View ref={card} collapsable={false}>
 		<MomentCard content={content} pseudo={pseudo} date={momentDate(moment.at)} />
 	</View>;
-	return <NativeWindow transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
+	return <NativeWindow transparent animationType="none" statusBarTranslucent onShow={appear} onRequestClose={onClose}>
 		<View style={styles.layer} accessibilityViewIsModal testID="memorable-moment">
 			<Animated.View style={[styles.backdrop, { opacity: shown }]} />
 			<Animated.View style={appearing}>
