@@ -24,7 +24,7 @@ import { DiscordCache } from "../../../src/bot/DiscordCache";
 import { PacketUtils } from "../../../src/utils/PacketUtils";
 import { reportTravelSummary } from "../../../src/commands/player/report/travel/TravelSummary";
 import {
-	CommandReportSetOffPacketReq, CommandReportTravelSummaryRes, CommandReportUseTokensPacketReq, CommandReportWakeUpPacketReq
+	CommandReportReinforceSailPacketReq, CommandReportSetOffPacketReq, CommandReportTravelSummaryRes, CommandReportUseTokensPacketReq, CommandReportWakeUpPacketReq
 } from "../../../../Lib/src/packets/commands/CommandReportPacket";
 import { PacketContext } from "../../../../Lib/src/packets/CrowniclesPacket";
 import { CrowniclesIcons } from "../../../../Lib/src/CrowniclesIcons";
@@ -241,6 +241,30 @@ describe("reportTravelSummary", () => {
 		expect(shown.fields[0].value).toMatch(/Temps restant : <t:\d+:R>/u);
 		expect(shown.buttons.map(button => button.custom_id)).toEqual(["wakeUp", "heal"]);
 		expect(shown.buttons[1].label).toBe("Voir les remèdes");
+	});
+
+	it("offers to reinforce the sail and asks Core on the click", async () => {
+		const collectors: ReactionCollector[] = [];
+		const shown = await showSummary({ sail: { canReinforce: true } }, collectors);
+		expect(shown.buttons).toEqual([expect.objectContaining({ custom_id: "reinforceSail", label: "Renforcer la voile", disabled: false })]);
+
+		collectors[0].emit("collect", {
+			user,
+			customId: "reinforceSail",
+			createdTimestamp: Date.now(),
+			update: (): Promise<void> => Promise.resolve(),
+			followUp: (): Promise<void> => Promise.reject(new Error("no reply")),
+			message: { edit: vi.fn().mockResolvedValue(undefined) }
+		}, user);
+		await wait(0);
+		expect(vi.mocked(PacketUtils.sendPacketToBackend).mock.calls[0][1]).toBeInstanceOf(CommandReportReinforceSailPacketReq);
+	});
+
+	it("disables the button of the sail without the materials, telling what is missing", async () => {
+		const collectors: ReactionCollector[] = [];
+		const shown = await showSummary({ sail: { canReinforce: false } }, collectors);
+		expect(shown.buttons).toEqual([expect.objectContaining({ label: "Tissu ou fil insuffisant (2 requis)", disabled: true })]);
+		expect(collectors).toHaveLength(0);
 	});
 
 	it("offers a sleeping player to wake up, telling the tiredness it gives, and asks Core on the click", async () => {

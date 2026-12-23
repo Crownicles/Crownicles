@@ -1,4 +1,7 @@
-import { PacketContext } from "../../../Lib/src/packets/CrowniclesPacket";
+import {
+	makePacket, PacketContext
+} from "../../../Lib/src/packets/CrowniclesPacket";
+import { CommandReportPacketReq } from "../../../Lib/src/packets/commands/CommandReportPacket";
 import { ReactionCollectorCreationPacket } from "../../../Lib/src/packets/interaction/ReactionCollectorPacket";
 import {
 	ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, parseEmoji
@@ -13,7 +16,12 @@ import { CrowniclesEmbed } from "../messages/CrowniclesEmbed";
 import { ReactionCollectorReturnTypeOrNull } from "../packetHandlers/handlers/ReactionCollectorHandlers";
 import { Language } from "../../../Lib/src/Language";
 import i18n from "../translations/i18n";
-import { escapeUsername } from "./StringUtils";
+import {
+	escapeUsername, StringUtils
+} from "./StringUtils";
+import { MessagesUtils } from "./MessagesUtils";
+import { CrowniclesInteraction } from "../messages/CrowniclesInteraction";
+import { sendPacketAsNewCommand } from "./ClickCommandUtils";
 
 /**
  * Configuration for a confirmation collector
@@ -26,7 +34,7 @@ interface ConfirmationCollectorConfig {
 
 /**
  * Creates a standard accept/refuse confirmation collector with an embed
- * Used by the use tokens collector
+ * Used by the use tokens and the reinforce sail collectors
  */
 export async function createConfirmationCollector(
 	context: PacketContext,
@@ -140,4 +148,32 @@ function setupButtonCollector(
 	});
 
 	return [buttonCollector];
+}
+
+/**
+ * The answer to an accepted confirmation replaces it, and the report follows in the reply to the click
+ * @param context
+ * @param embed - The answer, whose description is set here
+ * @param description
+ * @param nextStep - What the player is told when the report cannot follow
+ */
+export async function replaceConfirmationWithReport(
+	context: PacketContext,
+	embed: CrowniclesEmbed,
+	description: string,
+	nextStep: string
+): Promise<void> {
+	const click = MessagesUtils.getButtonClick(context);
+	if (!click) {
+		// The click expired: the report could only overwrite the reply to the command, so the player is asked to run it
+		embed.setDescription(StringUtils.joinParagraphs([description, nextStep]));
+		await MessagesUtils.editClickReply(context, { embeds: [embed] });
+		return;
+	}
+	embed.setDescription(description);
+
+	// The cached click is the discord.js button interaction, which knows the message of its button
+	const { message } = click as CrowniclesInteraction & Pick<ButtonInteraction, "message">;
+	await DiscordCollectorUtils.editWithoutBlocking(message, { embeds: [embed] });
+	sendPacketAsNewCommand(context, click, makePacket(CommandReportPacketReq, {}));
 }

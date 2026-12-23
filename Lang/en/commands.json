@@ -1690,6 +1690,29 @@
     "tokensNextStepSmallEvent": "{emote:messages.info} An event is waiting for you on the road. Use {command:report} to find out.",
     "tokensUsedRefusedTitle": "{{pseudo}}, cancellation",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} You decide to keep your tokens.",
+    "reinforceSail": {
+      "button": "Reinforce the sail",
+      "buttonMissingMaterials": "Not enough cloth or thread ({{quantity}} needed)",
+      "offerTitle": "{{pseudo}}, a worn-out sail",
+      "offerDescription": "{{damage}}\n\nHand over something to reinforce it and arrive sooner?\n{{materials}}",
+      "damages": {
+        "seam": "The mainsail is only half hoisted. Morgat shows you a seam that is giving way: in this wind, the whole sail would go with it.",
+        "tear": "A gust has torn the sail open by a hand's length. Morgat had it shortened before the tear could spread.",
+        "frayedEdge": "The edge of the sail has frayed from beating against the mast. Morgat no longer dares to pull it tight, and the boat crawls along.",
+        "oldPatch": "The sail has more patches than original canvas. One of them is coming off, and Morgat keeps the canvas half furled."
+      },
+      "acceptTitle": "{{pseudo}}, full sail",
+      "accept": {
+        "seam": "A sailor doubles the seam. Morgat tugs on it twice, grunts, and has the whole sail hoisted. The boat heels over and races towards the coast.",
+        "tear": "A sailor closes the tear with wide stitches. It is ugly, but it holds. Morgat has the whole sail hoisted, and the boat races towards the coast.",
+        "frayedEdge": "A sailor gives the canvas a new hem. Morgat pulls it tight without taking his eyes off it: nothing moves. The boat picks up speed, and the coast is soon in sight.",
+        "oldPatch": "A sailor sews the patch back on, then adds another one on top. Morgat stopped counting them long ago. He has the whole sail hoisted, and the boat races towards the coast."
+      },
+      "refuseTitle": "{{pseudo}}, slow going",
+      "refuseDescription": "You keep your belongings. Morgat shrugs: the sail will hold as it is until the coast.",
+      "unavailableTitle": "{{pseudo}}, too late",
+      "unavailableDescription": "By the time you make up your mind, the moment has passed. Your materials stay in your bag."
+    },
     "tokenMerchant": {
       "title": "{{pseudo}}, a token merchant",
       "description": "{emote:unitValues.token} As you rummage through your pockets looking for tokens, a street vendor appears around the corner. He spreads out a pouch full of sparkling tokens in front of you, ready to be exchanged for a few gold coins.\n\n{emote:unitValues.money} **Your gold**: {{playerMoney, number}}\n{emote:unitValues.token} **Your tokens**: {{playerTokens, number}}\n\nEach token will cost you **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} You can buy up to {{maxDaily, number}} per day and {{maxWeekly, number}} per week.",

@@ -1690,6 +1690,29 @@
     "tokensNextStepSmallEvent": "{emote:messages.info} Há um evento à sua espera na estrada. Utilize {command:report} para o descobrir.",
     "tokensUsedRefusedTitle": "{{pseudo}}, cancelamento",
     "tokensUsedRefusedDescription": "{emote:messages.refuse} Você decidiu manter seus tokens.",
+    "reinforceSail": {
+      "button": "Reforçar a vela",
+      "buttonMissingMaterials": "Falta tecido ou fio (são precisos {{quantity}})",
+      "offerTitle": "{{pseudo}}, uma vela gasta",
+      "offerDescription": "{{damage}}\n\nDar algo para a reforçar e chegar mais depressa?\n{{materials}}",
+      "damages": {
+        "seam": "A vela grande só está meio içada. Morgat mostra-lhe uma costura que está a ceder: com este vento, rasgar-se-ia a lona toda.",
+        "tear": "Uma rajada abriu um palmo da vela. Morgat mandou reduzi-la antes que o rasgão alastrasse.",
+        "frayedEdge": "De tanto bater contra o mastro, a borda da vela desfiou-se. Morgat já não se atreve a esticá-la, e o barco avança a custo.",
+        "oldPatch": "A vela tem mais remendos do que lona original. Um deles está a soltar-se, e Morgat mantém a lona meio enrolada."
+      },
+      "acceptTitle": "{{pseudo}}, a todo o pano",
+      "accept": {
+        "seam": "Um marinheiro reforça a costura. Morgat puxa-a duas vezes, resmunga e manda içar a lona toda. O barco inclina-se e corre em direção à costa.",
+        "tear": "Um marinheiro fecha o rasgão com pontos largos. É feio, mas aguenta. Morgat manda içar a lona toda, e o barco corre em direção à costa.",
+        "frayedEdge": "Um marinheiro faz uma bainha nova na lona. Morgat estica-a sem tirar os olhos dela: nada se mexe. O barco ganha velocidade, e a costa depressa fica à vista.",
+        "oldPatch": "Um marinheiro volta a coser o remendo e acrescenta outro por cima. Morgat há muito que deixou de os contar. Manda içar a lona toda, e o barco corre em direção à costa."
+      },
+      "refuseTitle": "{{pseudo}}, a passo lento",
+      "refuseDescription": "Guarda as suas coisas. Morgat encolhe os ombros: a vela aguentará assim até à costa.",
+      "unavailableTitle": "{{pseudo}}, tarde demais",
+      "unavailableDescription": "Quando finalmente se decide, a ocasião já passou. Os seus materiais ficam no saco."
+    },
     "tokenMerchant": {
       "title": "{{pseudo}}, um vendedor de fichas",
       "description": "{emote:unitValues.token} Enquanto vasculha os bolsos à procura de fichas, um vendedor ambulante surge ao virar da esquina. Ele estende à sua frente um saco cheio de fichas cintilantes, prontas para serem trocadas por algumas moedas de ouro.\n\n{emote:unitValues.money} **O seu ouro**: {{playerMoney, number}}\n{emote:unitValues.token} **As suas fichas**: {{playerTokens, number}}\n\nCada ficha custar-lhe-á **{{pricePerToken, number}}** {emote:unitValues.money}.\n\n{emote:collectors.warning} Pode comprar até {{maxDaily, number}} por dia e {{maxWeekly, number}} por semana.",

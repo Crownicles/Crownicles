@@ -49,6 +49,9 @@ import {
 	CommandReportEquipmentChangedRes,
 	CommandReportUpgradeItemMissingMaterialsRes,
 	CommandReportUpgradeItemRes,
+	CommandReportReinforceSailAcceptPacketRes,
+	CommandReportReinforceSailRefusePacketRes,
+	CommandReportReinforceSailUnavailablePacketRes,
 	CommandReportUseTokensAcceptPacketRes,
 	CommandReportUseTokensRefusePacketRes,
 	CommandReportWakeUpRes,
@@ -101,6 +104,10 @@ import {
 	refusePveFight
 } from "../../../../commands/player/report/pveFight/PveFightHandlers";
 import { reportTravelSummary } from "../../../../commands/player/report/travel/TravelSummary";
+import {
+	handleReinforceSailAccept,
+	handleReinforceSailNotDone
+} from "../../../../commands/player/report/reinforceSail/ReinforceSailHandlers";
 import {
 	handleUseTokensAccept,
 	handleUseTokensRefuse
@@ -297,6 +304,21 @@ export default class ReportCommandPacketHandlers {
 	@packetHandler(CommandReportUseTokensRefusePacketRes)
 	async reportUseTokensRefuseRes(context: PacketContext, _packet: CommandReportUseTokensRefusePacketRes): Promise<void> {
 		await handleUseTokensRefuse(context);
+	}
+
+	@packetHandler(CommandReportReinforceSailAcceptPacketRes)
+	async reportReinforceSailAcceptRes(context: PacketContext, packet: CommandReportReinforceSailAcceptPacketRes): Promise<void> {
+		await handleReinforceSailAccept(packet, context);
+	}
+
+	@packetHandler(CommandReportReinforceSailRefusePacketRes)
+	async reportReinforceSailRefuseRes(context: PacketContext, _packet: CommandReportReinforceSailRefusePacketRes): Promise<void> {
+		await handleReinforceSailNotDone(context, "refuse");
+	}
+
+	@packetHandler(CommandReportReinforceSailUnavailablePacketRes)
+	async reportReinforceSailUnavailableRes(context: PacketContext, _packet: CommandReportReinforceSailUnavailablePacketRes): Promise<void> {
+		await handleReinforceSailNotDone(context, "unavailable");
 	}
 
 	@packetHandler(CommandReportWakeUpRes)

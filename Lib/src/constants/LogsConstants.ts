@@ -112,7 +112,10 @@ export enum NumberChangeReason {
 	INTERACT_OTHER_PLAYERS_SMALL_EVENT,
 
 	// Real sky
-	SKY
+	SKY,
+
+	// Boat leaving the PVE island
+	REINFORCE_SAIL
 }
 
 export enum ShopItemType {

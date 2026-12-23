@@ -20,6 +20,7 @@ import { hidesTokenOffer } from "../onboarding/OnboardingTokens";
 import { ACTIVITY_EXITS } from "../../../../Lib/src/constants/AlterationConstants";
 import { buildAffectionSheet } from "../alterations/AffectionSheet";
 import { buildActivityExitsData } from "./ReportActivityExitService";
+import { buildSailData } from "./ReportSailService";
 import { buildHealthAlertData } from "../death/HealthAlert";
 import { PlayerMissionsInfos } from "../database/game/models/PlayerMissionsInfo";
 import { currentOnboardingMission } from "../onboarding/OnboardingSmallEvents";
@@ -251,6 +252,7 @@ export async function sendTravelPath(
 		tokens: buildTokenData(tokenCostResult, player),
 		...await affectionSheetField(player, date),
 		...buildActivityExitsData(player, date),
+		...await buildSailData(player, date),
 		isInCity: isStationaryInCity(player),
 		...await buildDeathThreatData(player, date),
 		...onboardingMission ? { onboardingMission } : {}
