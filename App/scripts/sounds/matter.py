@@ -1,4 +1,4 @@
-"""What the sounds are made of: wood, metal, string, skin, parchment, leather, gravel, water, air. Nothing is recorded, all of it is computed."""
+"""What the sounds are made of: wood, metal, string, skin, parchment, leather, gravel, water, air. All of it is computed; only the feet are recorded, in `ground.py`."""
 import numpy as np
 from scipy.signal import butter, fftconvolve, lfilter, sosfilt
 

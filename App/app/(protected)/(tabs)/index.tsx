@@ -7,6 +7,8 @@ import {
 import {
 	ActivityIndicator, Animated, Easing, Text, View
 } from "react-native";
+import { soundOfDash } from "@/src/audio/RoadSounds";
+import { Sounds } from "@/src/audio/Sounds";
 import { useQueryClient } from "@tanstack/react-query";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import { ReportUseTokensReq } from "ws-packets/src/fromClient/ReportUseTokensReq";
@@ -1122,20 +1124,22 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		reportEventStore.clearTokens();
 	}, [tokenOutcome]);
 
+	const nextStop = travel && !showsAilmentOnly(travel) ? getTravelMetrics(travel, travel.nextStopTime).progress : null;
+
+	// Nobody is heard running when nobody is seen to.
+	const tokenSound = travel && nextStop !== null && !reducedMotion ? soundOfDash(travel, nextStop) : "token";
+	useEffect(() => Sounds.prepareOne(tokenSound), [tokenSound]);
+
 	const advanceWithTokens = (): void => {
 		moments.mark(ONBOARDING_MOMENTS.TOKENS);
-		const nextStop = travel && !showsAilmentOnly(travel) ? getTravelMetrics(travel, travel.nextStopTime).progress : null;
 		advance.run((outcome, done) => {
 			if (outcome.kind !== "used") {
 				done();
 				return;
 			}
 
-			/*
-			 * Discord then asks for a report; here the runner dashes to the stop, which then opens.
-			 * Nobody is heard running when nobody is seen to.
-			 */
-			celebrate(nextStop === null || reducedMotion ? "token" : "dash");
+			// Discord then asks for a report; here the runner dashes to the stop, which then opens.
+			celebrate(tokenSound);
 			const openStop = (): void => {
 				reportAction.submit().catch(console.error)
 					.finally(() => {

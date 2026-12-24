@@ -6,6 +6,7 @@ a great one all three, and only a victory, heard after the music has stopped, is
 """
 import numpy as np
 
+from ground import GROUNDS, feet
 from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass, mix,
                     parchment, room, skin, string, strike, thunderous, tine, unit, wood)
 
@@ -59,25 +60,9 @@ def locked():
 STRIDE = .22
 
 
-def tread(pitch, softness, dying):
-    """A sole on packed earth, round and muffled. No grit, no breath: on a phone they crackle, and nothing else is heard."""
-    modes = [(pitch * ratio * DICE.uniform(.99, 1.01), gain, dying / ratio ** .5) for ratio, gain in ((1, 1), (1.62, .7), (2.45, .45), (3.6, .18))]
-    return unit(highpass(strike(modes, softness, .2), 230, 2))
-
-
-def step(pitch):
-    """The heel, then the sole, lighter and a little higher."""
-    return mix(.3, (0, 1, tread(pitch, .0052, .085)), (about(.074, .05), .42, tread(pitch * 1.5, .0036, .06)))
-
-
-def steps(count, pace, far):
-    """Left, right, never quite the same, the first one stride away; at the last one, `far` is what remains of the first."""
-    return [(STRIDE - .005 + pace * k + DICE.uniform(-.005, .005), far ** (k / (count - 1)) * DICE.uniform(.88, 1), step(about(330 if k % 2 else 294, .02))) for k in range(count)]
-
-
 def depart():
     """The lid of the bag, and off one goes, walking: one foot down for two strides of the screen."""
-    return room(mix(1.5, (0, .3, wood(294, .9, .14, .6)), *steps(3, 2 * STRIDE, .6)), .1)
+    return room(mix(1.5, (0, .12, wood(294, .9, .14, .6)), *feet("earth", 3, STRIDE, 2 * STRIDE, .6)), .05)
 
 
 def chime(note, ring):
@@ -90,16 +75,18 @@ def tossed():
     """The thumb sends the token up, it rings twice, and the hand closes on it."""
     caught = about(.31, .04)
     first, second = (fade_out(chime(note, 1.1)[:int(length * RATE)], .03) for note, length in (("A6", caught), ("E7", caught - .085)))
-    return [(0, .34, first), (.085, .3, second), (caught, .5, tread(330, .0045, .06))]
+    return [(0, .34, first), (.085, .3, second), (caught, .3, wood(330, .9, .08, .3))]
 
 
 def token():
     return room(mix(.55, *tossed()), .12)
 
 
-def dash():
-    """The token is paid, and one runs: five strides, lighter and lighter."""
-    return room(mix(1.45, *tossed(), *steps(5, STRIDE, .45)), .1)
+def dash(ground):
+    """The token is paid, and one runs, on whatever lies there: five strides, lighter and lighter."""
+    def make():
+        return room(mix(1.5, *tossed(), *feet(ground, 5, STRIDE, STRIDE, .5)), .05)
+    return make
 
 
 # ---------------------------------------------------------------- the story
@@ -310,7 +297,7 @@ def miss():
 # The music plays at about -26. What is heard a hundred times a day stays well under it, what is heard once a week may rise above.
 BAG = {
     "tab": (tab, 4, -34), "press": (press, 4, -32), "notch": (notch, 4, -33), "unfold": (unfold, 4, -34), "locked": (locked, 3, -29),
-    "depart": (depart, 2, -29), "dash": (dash, 3, -29), "token": (token, 3, -30),
+    "depart": (depart, 2, -29), "token": (token, 3, -30),
     "page": (page, 4, -31), "purse": (purse, 3, -27), "counter": (counter, 3, -28), "wound": (wound, 3, -25),
     "unlocked": (unlocked, 2, -25), "buckle": (buckle, 3, -28), "flask": (flask, 2, -26), "seal": (seal, 2, -25),
     "success": (success, 3, -26), "notice": (notice, 2, -30), "celebration": (celebration, 2, -21), "victory": (victory, 1, -20), "defeat": (defeat, 1, -22),
@@ -318,3 +305,4 @@ BAG = {
     "flame": (flame, 2, -25), "frost": (frost, 2, -26), "lightning": (lightning, 2, -23), "wave": (wave, 2, -25), "venom": (venom, 2, -26), "curse": (curse, 2, -25),
     "guard": (guard, 3, -25), "boon": (boon, 2, -27), "rally": (rally, 2, -25), "miss": (miss, 3, -28),
 }
+BAG.update({f"dash{ground.capitalize()}": (dash(ground), 3, -28) for ground in GROUNDS})
