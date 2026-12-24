@@ -6,8 +6,9 @@ a great one all three, and only a victory, heard after the music has stopped, is
 """
 import numpy as np
 
-from matter import (DICE, air, bandpass, bar, bubble, clock, coin, curve, frequency, glass, grains, highpass, iron, leather, lowpass, mix, parchment, room, skin,
-                    string, strike, thunderous, tine, unit, wood)
+from ground import GROUNDS, STRIDE, feet
+from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass, mix,
+                    parchment, room, skin, string, strike, thunderous, tine, unit, wood)
 
 
 def about(value, spread=.06):
@@ -55,29 +56,33 @@ def locked():
 
 # ---------------------------------------------------------------- the road
 
-# The traveller of the app comes down on the road every 220 ms: `DEPARTURE_MOTION` and `TRAVEL_DASH`, twice their stride.
-STRIDE = .22
-
-
-def step(heavy):
-    """Heel, then sole, on a gravel path."""
-    length = .17
-    gravel = grains(curve(length, (0, 0), (.012, 1), (.04, .25), (.075, .7), (length, 0)), 4200, (420, 4600), (.0009, 6))
-    return unit(gravel) + .28 * skin(about(heavy), length, .9, .3)
-
-
-def steps(count, pace):
-    taken = [(k * pace * DICE.uniform(.97, 1.03) + .005, (1 if k % 2 else .82) * (1 - .45 * k / count), step(104 if k % 2 else 92)) for k in range(count)]
-    return room(mix(count * pace + .15, *taken), .08)
-
-
 def depart():
-    return steps(6, STRIDE)
+    """The lid of the bag, and off one goes, walking: one foot down for two strides of the screen."""
+    return room(mix(1.5, (0, .12, wood(294, .9, .14, .6)), *feet("earth", 3, 2 * STRIDE, .6)), .05)
 
 
-def dash():
-    """The same, for someone who has paid not to be late."""
-    return room(mix(1.25, (0, .8, steps(10, STRIDE / 2)), (.02, .22, air(curve(1, (0, 0), (.35, 1), (.8, .35), (1, 0)), 420, 900))), .05)
+def chime(note, ring):
+    """A coin which rings true: single modes, so that nothing beats nor buzzes."""
+    pitch = frequency(note)
+    return unit(strike([(pitch, 1, ring), (pitch * 2.33, .22, ring * .4), (pitch * 3.9, .07, ring * .18)], .0005, ring))
+
+
+def tossed():
+    """The thumb sends the token up, it rings twice, and the hand closes on it."""
+    caught = about(.31, .04)
+    first, second = (fade_out(chime(note, 1.1)[:int(length * RATE)], .03) for note, length in (("A6", caught), ("E7", caught - .085)))
+    return [(0, .34, first), (.085, .3, second), (caught, .3, wood(330, .9, .08, .3))]
+
+
+def token():
+    return room(mix(.55, *tossed()), .12)
+
+
+def dash(ground):
+    """The token is paid, and one runs, on whatever lies there: five strides, lighter and lighter."""
+    def make():
+        return room(mix(1.5, *tossed(), *feet(ground, 5, STRIDE, .5)), .05)
+    return make
 
 
 # ---------------------------------------------------------------- the story
@@ -288,7 +293,7 @@ def miss():
 # The music plays at about -26. What is heard a hundred times a day stays well under it, what is heard once a week may rise above.
 BAG = {
     "tab": (tab, 4, -34), "press": (press, 4, -32), "notch": (notch, 4, -33), "unfold": (unfold, 4, -34), "locked": (locked, 3, -29),
-    "depart": (depart, 1, -28), "dash": (dash, 2, -28),
+    "depart": (depart, 2, -29), "token": (token, 3, -30),
     "page": (page, 4, -31), "purse": (purse, 3, -27), "counter": (counter, 3, -28), "wound": (wound, 3, -25),
     "unlocked": (unlocked, 2, -25), "buckle": (buckle, 3, -28), "flask": (flask, 2, -26), "seal": (seal, 2, -25),
     "success": (success, 3, -26), "notice": (notice, 2, -30), "celebration": (celebration, 2, -21), "victory": (victory, 1, -20), "defeat": (defeat, 1, -22),
@@ -296,3 +301,4 @@ BAG = {
     "flame": (flame, 2, -25), "frost": (frost, 2, -26), "lightning": (lightning, 2, -23), "wave": (wave, 2, -25), "venom": (venom, 2, -26), "curse": (curse, 2, -25),
     "guard": (guard, 3, -25), "boon": (boon, 2, -27), "rally": (rally, 2, -25), "miss": (miss, 3, -28),
 }
+BAG.update({f"dash{ground.capitalize()}": (dash(ground), 3, -28) for ground in GROUNDS})

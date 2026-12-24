@@ -7,6 +7,10 @@ import {
 import {
 	ActivityIndicator, Animated, Easing, Text, View
 } from "react-native";
+import { soundOfDash } from "@/src/audio/RoadSounds";
+import {
+	Sound, Sounds
+} from "@/src/audio/Sounds";
 import { useQueryClient } from "@tanstack/react-query";
 import { makeFromClientPacket } from "ws-packets/src/MakePackets";
 import { ReportUseTokensReq } from "ws-packets/src/fromClient/ReportUseTokensReq";
@@ -1078,6 +1082,20 @@ function AdventureSheet({
 	);
 }
 
+/** Where a token leads the runner, and what is heard on the way. Nobody is heard running when nobody is seen to. */
+function useTokenDash(travel: ReportTravelSummaryRes | undefined): {
+	nextStop: number | null; sound: Sound;
+} {
+	const reducedMotion = useReducedMotion();
+	const nextStop = travel && !showsAilmentOnly(travel) ? getTravelMetrics(travel, travel.nextStopTime).progress : null;
+	const runs = !reducedMotion && nextStop !== null;
+	const sound = travel && runs ? soundOfDash(travel, nextStop) : "token";
+	useEffect(() => Sounds.prepareOne(sound), [sound]);
+	return {
+		nextStop, sound
+	};
+}
+
 function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 	const reportState = useReportView();
 	const travel = reportState.status === "ready" ? reportState.data.travel : undefined;
@@ -1121,9 +1139,12 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 		reportEventStore.clearTokens();
 	}, [tokenOutcome]);
 
+	const {
+		nextStop, sound: tokenSound
+	} = useTokenDash(travel);
+
 	const advanceWithTokens = (): void => {
 		moments.mark(ONBOARDING_MOMENTS.TOKENS);
-		const nextStop = travel && !showsAilmentOnly(travel) ? getTravelMetrics(travel, travel.nextStopTime).progress : null;
 		advance.run((outcome, done) => {
 			if (outcome.kind !== "used") {
 				done();
@@ -1131,7 +1152,7 @@ function AdventureBody({ tools }: { tools: ReactNode }): ReactNode {
 			}
 
 			// Discord then asks for a report; here the runner dashes to the stop, which then opens.
-			celebrate(nextStop === null ? "success" : "dash");
+			celebrate(tokenSound);
 			const openStop = (): void => {
 				reportAction.submit().catch(console.error)
 					.finally(() => {

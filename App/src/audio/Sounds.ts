@@ -12,7 +12,7 @@ const EVERYDAY_FILES = {
 	unfold: require("../../assets/audio/unfold.wav"),
 	locked: require("../../assets/audio/locked.wav"),
 	depart: require("../../assets/audio/depart.wav"),
-	dash: require("../../assets/audio/dash.wav"),
+	token: require("../../assets/audio/token.wav"),
 	page: require("../../assets/audio/page.wav"),
 	purse: require("../../assets/audio/purse.wav"),
 	counter: require("../../assets/audio/counter.wav"),
@@ -47,8 +47,17 @@ const FIGHT_FILES = {
 	rally: require("../../assets/audio/rally.wav"),
 	miss: require("../../assets/audio/miss.wav")
 } as const;
+
+/** The same run on each ground: only the one of the road ahead is loaded. */
+const DASH_FILES = {
+	dashEarth: require("../../assets/audio/dashEarth.wav"),
+	dashStone: require("../../assets/audio/dashStone.wav"),
+	dashGrass: require("../../assets/audio/dashGrass.wav"),
+	dashSand: require("../../assets/audio/dashSand.wav"),
+	dashSnow: require("../../assets/audio/dashSnow.wav")
+} as const;
 const SOUND_FILES = {
-	...EVERYDAY_FILES, ...FIGHT_FILES
+	...EVERYDAY_FILES, ...FIGHT_FILES, ...DASH_FILES
 } as const;
 export type Sound = keyof typeof SOUND_FILES;
 
@@ -105,10 +114,10 @@ async function playNow(sound: Sound, volume: number): Promise<void> {
 	await voiceOf(sound).play(volume);
 }
 
-function prepare(files: Partial<Record<Sound, number>>): void {
+function prepare(sounds: readonly Sound[]): void {
 	if (soundsPreference.isOn()) {
 		prepareAudioSession()
-			.then(() => (Object.keys(files) as Sound[]).forEach(voiceOf))
+			.then(() => sounds.forEach(voiceOf))
 			.catch(() => undefined);
 	}
 }
@@ -122,9 +131,12 @@ export const Sounds = {
 	},
 
 	/** Loads the everyday ones ahead, so that the first press is heard on time too. */
-	prepare: (): void => prepare(EVERYDAY_FILES),
+	prepare: (): void => prepare(Object.keys(EVERYDAY_FILES) as Sound[]),
 
-	prepareFight: (): void => prepare(FIGHT_FILES),
+	/** One which is about to be needed. */
+	prepareOne: (sound: Sound): void => prepare([sound]),
+
+	prepareFight: (): void => prepare(Object.keys(FIGHT_FILES) as Sound[]),
 
 	/** The fight is over: its sounds are put away. */
 	endFight: (): void => {
