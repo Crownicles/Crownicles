@@ -97,6 +97,14 @@
             ]
           },
           "health": 25
+        },
+        "10": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "health": 20
         }
       }
     },
@@ -424,6 +432,15 @@
             ]
           },
           "health": 15
+        },
+        "5": {
+          "requirements": {
+            "attack": {
+              "min": 700
+            }
+          },
+          "health": 15,
+          "money": 80
         }
       }
     },

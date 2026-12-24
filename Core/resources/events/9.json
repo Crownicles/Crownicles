@@ -110,6 +110,14 @@
         },
         "5": {
           "karma": -1
+        },
+        "6": {
+          "requirements": {
+            "equipment": [
+              "light"
+            ]
+          },
+          "karma": 1
         }
       }
     },
