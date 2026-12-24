@@ -1,27 +1,19 @@
 """The traveller's bag: every sound of the app is something an adventurer has in hand.
 
-Two rules hold it together. Whatever has a pitch is a D, an E or an A: the only notes which all the musics of the app share, so that
-nothing is ever out of tune wherever it is heard. And they are the first three notes of its theme: a small success tells two of them,
-a great one all three, and only a victory, heard after the music has stopped, is given the F sharp which ends the tune.
+What is heard over the music only has a D, an E or an A for pitch: the notes which all the musics of the app share, so that nothing is ever
+out of tune wherever it is heard. The great moments are small tunes of their own, in `guitar.py`: the music makes way for them.
 """
 import numpy as np
 
 from ground import GROUNDS, STRIDE, feet
-from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass, mix,
-                    parchment, room, skin, string, strike, thunderous, tine, unit, wood)
+from guitar import CELEBRATION, DEFEAT, FOUND, SEALED, SUCCESSES, VICTORY, play
+from matter import (DICE, RATE, air, bandpass, bar, bubble, clock, coin, curve, fade_out, frequency, glass, grains, highpass, iron, leather, lowpass,
+                    mix, parchment, room, skin, string, strike, thunderous, tine, unit, wood)
 
 
 def about(value, spread=.06):
     """A hand never does the same thing twice."""
     return value * DICE.uniform(1 - spread, 1 + spread)
-
-
-def pluck(name, softness=.55):
-    """The voice of the good news: a string, and the traveller's thumb piano an octave above."""
-    note = string(name, softness)
-    octave = f"{name[:-1]}{int(name[-1]) + 1}"
-    blade = tine(octave)
-    return unit(note + np.pad(.16 * blade, (0, max(len(note) - len(blade), 0)))[:len(note)])
 
 
 # ---------------------------------------------------------------- the hand on the page
@@ -120,11 +112,9 @@ def wound():
 
 
 def unlocked():
-    """The latch again, which gives this time: a chest, its hinge, and what shines inside."""
+    """The latch again, which gives this time, and what lies in the chest."""
     latch = [(0, .4, iron(740, .06, .001)), (.07, .6, iron(990, .08, .0008)), (.075, .8, wood(165, .7, .2, 1))]
-    hinge = leather(curve(.3, (0, 0), (.05, .6), (.22, 1), (.3, 0)), 1)
-    glint = [(.36, .5, tine("A5")), (.45, .6, tine("D6")), (.56, .75, tine("E6")), (.36, .4, string("D4", .7, 1.2))]
-    return room(mix(1.7, *latch, (.13, .2, hinge), *glint), .16)
+    return mix(2.6, (0, .75, room(mix(.4, *latch), .12)), (.24, .8, play(FOUND, 2.3)))
 
 
 def buckle():
@@ -145,18 +135,15 @@ def flask():
 
 
 def seal():
-    """A mission is over: two strokes of the quill, and the seal comes down as its emblem lands."""
-    strokes = [(moment, gain, unit(bandpass(DICE.normal(0, 1, int(length * 44100)), 2300, 5200) * curve(length, (0, 0), (.015, 1), (length * .6, .5), (length, 0))))
-               for moment, gain, length in ((0, .1, .075), (.1, .13, .09))]
-    stamp = [(.24, 1, wood(175, .85, .2, 1)), (.24, .5, skin(98, .2, .2, .3)), (.262, .16, parchment(curve(.09, (0, 0), (.01, 1), (.09, 0)), .9))]
-    return room(mix(1.7, *strokes, *stamp, (.36, .42, pluck("A4")), (.47, .55, pluck("D5"))), .15)
+    """A mission is over: the seal comes down as its emblem lands, and it is told."""
+    stamp = room(mix(.4, (0, 1, wood(175, .85, .2, 1)), (0, .35, wood(330, .8, .12, .8))), .1)
+    return mix(2.6, (.24, .8, play(SEALED, 2.3)), (.24, .6, stamp))
 
 
 # ---------------------------------------------------------------- the good news, and the bad
 
-def success():
-    second = about(.105, .08)
-    return room(mix(1.2, (0, .75, pluck("A4")), (second, 1, pluck("D5"))), .18)
+def success(take):
+    return play(SUCCESSES[take], 1.8)
 
 
 def notice():
@@ -164,28 +151,16 @@ def notice():
     return room(mix(.7, (0, .75, bar("A4")), (about(.115), 1, bar("E5"))), .16)
 
 
-def strum(names, moment, gain, lag=.021):
-    return [(moment + k * lag * DICE.uniform(.85, 1.15), gain * DICE.uniform(.85, 1), string(name, .5)) for k, name in enumerate(names)]
-
-
 def celebration():
-    """The three notes of the theme, over an open chord."""
-    tune = [(0, .7, pluck("A4")), (.16, .8, pluck("D5")), (.32, .85, pluck("E5")), (.56, 1, pluck("A5", .4))]
-    shine = [(.56 + .07 * k, .16 * (1 - .15 * k), tine(name)) for k, name in enumerate(("D6", "E6", "A6"))]
-    return room(mix(3, (0, .5, string("D3", .6)), *tune, *strum(("D3", "A3", "D4", "E4", "A4"), .54, .42), *shine), .2)
+    return play(CELEBRATION, 3.6)
 
 
 def victory():
-    """The whole tune at last, for the music is silent."""
-    drum = [(0, .4, skin(110, .3, .3)), (.5, .6, skin(98, .4, .3))]
-    tune = [(0, .7, pluck("A4")), (.17, .8, pluck("D5")), (.34, .8, pluck("E5")), (.5, 1, pluck("F#5", .4)), (.92, .55, pluck("A5"))]
-    return room(mix(3.1, *drum, *tune, *strum(("D3", "A3", "D4", "F#4", "A4"), .49, .45), (1.02, .16, tine("D6")), (1.12, .13, tine("A6"))), .2)
+    return play(VICTORY, 4.4)
 
 
 def defeat():
-    """The same notes on the way down, slower each time."""
-    fall = [(0, .8, string("E4", .7)), (.27, .8, string("D4", .7)), (.6, .85, string("A3", .75)), (1.02, .8, string("D3", .8)), (1.03, .4, string("A2", .85))]
-    return room(mix(3, *fall, (1.01, .35, skin(82, .45, .15))), .22)
+    return play(DEFEAT, 4)
 
 
 # ---------------------------------------------------------------- the fight

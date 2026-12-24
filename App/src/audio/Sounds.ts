@@ -63,9 +63,9 @@ export type Sound = keyof typeof SOUND_FILES;
 
 /** What the music keeps of its volume under the sounds which tell something; it does not move for the others. */
 const MUSIC_SHARES: Partial<Record<Sound, number>> = {
-	celebration: 0.3,
-	victory: 0.2,
-	defeat: 0.2,
+	celebration: 0.1,
+	victory: 0.1,
+	defeat: 0.1,
 	unlocked: 0.45,
 	heavyBlow: 0.5,
 	seal: 0.55,
