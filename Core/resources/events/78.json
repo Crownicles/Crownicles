@@ -160,7 +160,7 @@
               85
             ]
           },
-          "effect": "occupied",
+          "effect": "wellFed",
           "lostTime": 40,
           "health": 50
         },
@@ -332,7 +332,8 @@
           "health": -3,
           "mapTypesDestination": [
             "ri"
-          ]
+          ],
+          "effect": "soaked"
         },
         "2": {
           "mapTypesDestination": [

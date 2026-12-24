@@ -316,7 +316,7 @@
             ]
           },
           "health": 35,
-          "effect": "occupied",
+          "effect": "wellFed",
           "lostTime": 30,
           "karma": 2
         },

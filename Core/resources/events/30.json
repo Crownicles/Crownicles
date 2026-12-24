@@ -214,7 +214,7 @@
               "max": 60
             }
           },
-          "effect": "occupied",
+          "effect": "wellFed",
           "health": 50,
           "lostTime": 60,
           "tags": [

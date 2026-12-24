@@ -18,6 +18,7 @@ export const SCORE = {
 	energy: 1 / 50,
 	scorePoints: 1 / 1000,
 	petLove: 1,
+	wellFed: 5, // the digestion gives 5 % of the health back and keeps the hunger away
 	death: -100,
 	fightEnergy: -3 // a fight uses energy, won or lost
 };
@@ -27,7 +28,8 @@ export const COSTLY = -10;
 export const REWARDING = 5;
 
 /**
- * Minutes the outcome blocks the player: lostTime for occupied (and sleeping when set), the effect's own duration otherwise
+ * Minutes the outcome costs the player: lostTime for occupied (and sleeping when set), the effect's own duration otherwise,
+ * plus the time lost beside an affection. A full stomach costs nothing by itself
  */
 function blockedMinutes(outcome, effects) {
 	if (!outcome.effect || outcome.effect === "none") {
@@ -37,7 +39,8 @@ function blockedMinutes(outcome, effects) {
 	if (outcome.effect === "occupied" || timedSleep) {
 		return outcome.lostTime ?? 0;
 	}
-	return effects[outcome.effect] ?? 0;
+	const duration = outcome.effect === "wellFed" ? 0 : effects[outcome.effect] ?? 0;
+	return outcome.effect === "sleeping" ? duration : duration + (outcome.lostTime ?? 0);
 }
 
 function materialScore(result) {
@@ -68,6 +71,7 @@ function rewardScore(result, profile, effects) {
 		+ foodScore(result)
 		+ SCORE.energy * amount("energy")
 		+ (profile.pet ? SCORE.petLove * amount("petLove") : 0)
+		+ (result.effect === "wellFed" ? SCORE.wellFed : 0)
 		+ (result.oneshot ? SCORE.death : 0);
 }
 

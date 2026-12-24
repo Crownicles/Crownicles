@@ -466,7 +466,8 @@
             ]
           },
           "health": 40,
-          "petLove": 2
+          "petLove": 2,
+          "effect": "wellFed"
         },
         "3": {
           "requirements": {
