@@ -111,7 +111,7 @@
     "minimumChoice": "{{score, number}} pontos"
   },
   "guildJoin": {
-    "description": "Entrar numa guilda que esteja a recrutar.",
+    "description": "Entrar em uma guilda que esteja recrutando.",
     "name": "entrarguilda",
     "options": {
       "name": {
