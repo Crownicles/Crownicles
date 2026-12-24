@@ -60,7 +60,7 @@
   },
   "blessingEffects": {
     "1": "Die im Kampf gewonnene Wut wird für alle Spieler verdoppelt.",
-    "2": "Die Belohnungen für Kämpfe (Geld und Punkte) werden um das Vierfache erhöht (ohne Ruhm).",
+    "2": "Die Belohnungen für Kämpfe (Geld und Punkte) werden verdoppelt (ohne Ruhm).",
     "3": "Die Regeneration von Kampfenergie wird verdoppelt.",
     "4": "Alle Geldgewinne werden um 10% erhöht.",
     "5": "Alle Punktzahlgewinne werden um 20% erhöht.",

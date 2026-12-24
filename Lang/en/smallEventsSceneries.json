@@ -37,7 +37,7 @@
   "advanceTime": {
     "stories": {
       "forest": [
-        "a massive fawn-colored dog emerges from a large grove. It snarls, flashes sharp canines, and seems intent on biting your legs. Since you like the idea of staying in one piece, your legs send you running at full speed, gaining you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey!",
+        "a massive fawn-colored dog emerges from a large grove. It snarls, flashes sharp canines, and seems intent on biting your legs. Your legs would rather stay in one piece: they carry you off at full speed, gaining you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey!",
         "a large wasp's nest detaches itself from the tree under which you were standing and falls at your feet. You run until your lungs beg you to start walking again. Not a wasp has managed to sting you. This mishap has gained you **{{timeDisplay}} {emote:unitValues.timeGain}** on your itinerary!",
         "you enjoy the pleasant spring weather. Your break is short-lived, however: bandits armed with clubs and chipped swords tear through the bushes to your left, sneering as they calmly advance toward you. Before you even have time to think, your body carries you off in a headlong flight, so that you gain **{{timeDisplay}} {emote:unitValues.timeGain}** on your route."
       ],
@@ -54,7 +54,7 @@
         "a moan rises from among the old stones. You bolt without asking questions. It was probably only the wind, but it has gained you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
       ],
       "plains": [
-        "a massive fawn-colored dog emerges from a large grove. It snarls, flashes sharp canines, and seems intent on biting your legs. Since you like the idea of staying in one piece, your legs send you running at full speed, gaining you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey!",
+        "a massive fawn-colored dog emerges from a large grove. It snarls, flashes sharp canines, and seems intent on biting your legs. Your legs would rather stay in one piece: they carry you off at full speed, gaining you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey!",
         "a bull spots you in the middle of its field and doesn't like the look of you. You reach the gate just before it does. This race has gained you **{{timeDisplay}} {emote:unitValues.timeGain}** on your journey."
       ],
       "coast": [
@@ -1091,7 +1091,7 @@
         ],
         "settlement": [
           "you come across a group of children playing chase. One of them bumps into you and starts to cry. His parents come up and beg your forgiveness; you grant it, and they give you an item that may be useful to you.",
-          "you see a crowd of people gathered together. Wanting to see what's going on, you make your way through the group and discover a bloodied object, which is the only reason the people around it haven't touched it yet. You leave as if nothing had happened, with the object in your possession."
+          "you see a crowd of people gathered together. Wanting to see what's going on, you make your way through the group and discover a bloodied object that no one dares to touch. You leave as if nothing had happened, with the object in your possession."
         ]
       }
     },

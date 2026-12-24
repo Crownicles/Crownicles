@@ -37,7 +37,7 @@
   "advanceTime": {
     "stories": {
       "forest": [
-        "un enorme perro de color leonado emerge de una gran arboleda. Gruñe, mostrando unos afilados caninos, y parece como si quisiera morderte las piernas. Como te gusta la idea de seguir de una pieza, ¡tus piernas te hacen correr a toda velocidad y ganas **{{timeDisplay}} {emote:unitValues.timeGain}** por el camino!",
+        "un enorme perro de color leonado emerge de una gran arboleda. Gruñe, mostrando unos afilados caninos, y parece como si quisiera morderte las piernas. Ellas prefieren seguir enteras: ¡te llevan a toda velocidad y te hacen ganar **{{timeDisplay}} {emote:unitValues.timeGain}** por el camino!",
         "un gran nido de avispas se desprende del árbol bajo el que estabas y cae a tus pies. Corres hasta que tus pulmones te suplican que vuelvas a caminar. Ni una sola avispa ha conseguido picarte. ¡Este percance te ha ahorrado **{{timeDisplay}} {emote:unitValues.timeGain}** en tu ruta!",
         "disfrutas del agradable tiempo primaveral. Sin embargo, tu descanso dura poco, ya que unos bandidos armados con garrotes y espadas melladas atraviesan los arbustos a tu izquierda y avanzan tranquilamente hacia ti con risas burlonas. Antes de que te dé tiempo a pensar, tu cuerpo te lanza a la carrera, lo que te ahorra **{{timeDisplay}} {emote:unitValues.timeGain}** en tu ruta."
       ],
@@ -54,7 +54,7 @@
         "un gemido se eleva entre las viejas piedras. Sales corriendo sin pensarlo dos veces. Seguramente solo era el viento, pero te ha hecho ganar **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
       ],
       "plains": [
-        "un enorme perro de color leonado emerge de una gran arboleda. Gruñe, mostrando unos afilados caninos, y parece como si quisiera morderte las piernas. Como te gusta la idea de seguir de una pieza, ¡tus piernas te hacen correr a toda velocidad y ganas **{{timeDisplay}} {emote:unitValues.timeGain}** por el camino!",
+        "un enorme perro de color leonado emerge de una gran arboleda. Gruñe, mostrando unos afilados caninos, y parece como si quisiera morderte las piernas. Ellas prefieren seguir enteras: ¡te llevan a toda velocidad y te hacen ganar **{{timeDisplay}} {emote:unitValues.timeGain}** por el camino!",
         "un toro te ve en medio de su prado, y tu cara no le gusta nada. Llegas a la cerca justo antes que él. Esta carrera te hace ganar **{{timeDisplay}} {emote:unitValues.timeGain}** en tu viaje."
       ],
       "coast": [
@@ -1091,7 +1091,7 @@
         ],
         "settlement": [
           "te cruzas con un grupo de niños que juegan a perseguirse. Uno de ellos choca contigo y se pone a llorar. Sus padres se te acercan y te piden perdón, tú los perdonas y ellos te dan un objeto que podría serte útil.",
-          "ves a una multitud de personas reunidas. Queriendo ver qué ocurre, te abres paso entre el grupo y descubres un objeto ensangrentado, de lo contrario la multitud que te rodea ya lo habría tocado. Te marchas como si nada con el objeto en tu poder."
+          "ves a una multitud de personas reunidas. Queriendo ver qué ocurre, te abres paso entre el grupo y descubres un objeto ensangrentado que nadie se atreve a tocar. Te marchas como si nada con el objeto en tu poder."
         ]
       }
     },

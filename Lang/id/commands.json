@@ -2899,7 +2899,8 @@
     "yourRankNoneGuild": "{emote:top.error} | Sayangnya guild-mu tidak muncul di papan teratas karena tidak punya poin guild!",
     "noGuild": "{emote:top.error} | Kamu tidak muncul di peringkat ini karena tidak tergabung dalam guild!",
     "nobodyInTopPlayers": "Saat ini belum ada pemain yang berperingkat!",
-    "nobodyInTopGlory": "Saat ini belum ada pemain yang berperingkat! Lakukan {{needFight}} pertarungan berperingkat lagi untuk muncul di peringkat!",
+    "nobodyInTopGlory_one": "Saat ini belum ada pemain yang berperingkat! Lakukan {{needFight, number}} pertarungan berperingkat lagi untuk muncul di peringkat!",
+    "nobodyInTopGlory_other": "Saat ini belum ada pemain yang berperingkat! Lakukan {{needFight, number}} pertarungan berperingkat lagi untuk muncul di peringkat!",
     "nobodyInTopGuilds": "Saat ini belum ada guild di peringkat!"
   },
   "fight": {

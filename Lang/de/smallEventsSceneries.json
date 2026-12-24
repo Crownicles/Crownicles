@@ -37,7 +37,7 @@
   "advanceTime": {
     "stories": {
       "forest": [
-        "springt ein massiver, falbfarbener Hund aus einem breiten Gebüsch. Er knurrt, zeigt seine scharfen Eckzähne und scheint Ihnen in die Beine beißen zu wollen. Da Ihnen viel daran liegt, in einem Stück zu bleiben, rennen Sie so schnell Sie können und gewinnen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrem Weg!",
+        "springt ein massiver, falbfarbener Hund aus einem breiten Gebüsch. Er knurrt, zeigt seine scharfen Eckzähne und scheint Ihnen in die Beine beißen zu wollen. Ihre Beine wollen lieber heil bleiben: Sie tragen Sie in vollem Lauf davon, und Sie gewinnen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrem Weg!",
         "löst sich ein großes Wespennest von dem Baum, unter dem Sie gestanden haben, und fällt Ihnen vor die Füße. Sie rennen, bis Ihre Lunge Sie anfleht, wieder im Schritt zu gehen. Nicht eine Wespe hat es geschafft, Sie zu stechen. Dieses Missgeschick hat Ihnen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrer Route eingebracht!",
         "genießen Sie das angenehme Frühlingswetter. Ihre Pause ist jedoch nur von kurzer Dauer: Banditen mit Knüppeln und schartigen Schwertern brechen durch die Büsche zu Ihrer Linken und lachen höhnisch, während sie gemächlich auf Sie zugehen. Noch bevor Sie darüber nachdenken können, reißt Ihr Körper Sie in eine Flucht nach vorne mit, so dass Sie dadurch **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrem Weg gewinnen."
       ],
@@ -54,7 +54,7 @@
         "ertönt ein Stöhnen zwischen den alten Steinen. Sie nehmen die Beine in die Hand. Es war wohl nur der Wind, aber er hat Ihnen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrem Weg eingebracht."
       ],
       "plains": [
-        "springt ein massiver, falbfarbener Hund aus einem breiten Gebüsch. Er knurrt, zeigt seine scharfen Eckzähne und scheint Ihnen in die Beine beißen zu wollen. Da Ihnen viel daran liegt, in einem Stück zu bleiben, rennen Sie so schnell Sie können und gewinnen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrem Weg!",
+        "springt ein massiver, falbfarbener Hund aus einem breiten Gebüsch. Er knurrt, zeigt seine scharfen Eckzähne und scheint Ihnen in die Beine beißen zu wollen. Ihre Beine wollen lieber heil bleiben: Sie tragen Sie in vollem Lauf davon, und Sie gewinnen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrem Weg!",
         "bemerkt Sie ein Stier mitten auf seiner Weide, und Ihr Gesicht gefällt ihm nicht. Sie erreichen den Zaun knapp vor ihm. Dieser Lauf bringt Ihnen **{{timeDisplay}} {emote:unitValues.timeGain}** auf Ihrem Weg ein."
       ],
       "coast": [
@@ -1091,7 +1091,7 @@
         ],
         "settlement": [
           "treffen Sie auf eine Gruppe von Kindern, die sich gegenseitig verfolgen. Eines der Kinder stößt Sie an und beginnt zu weinen, seine Eltern kommen hinzu und bitten Sie um Verzeihung. Sie nehmen die Entschuldigung an, und sie schenken Ihnen einen Gegenstand, der Ihnen nützlich sein könnte.",
-          "sehen Sie eine Menge Menschen, die sich versammelt haben. Sie wollen sehen, was los ist, drängen sich durch die Gruppe und entdecken einen blutverschmierten Gegenstand, den die Menge sonst schon längst angefasst hätte. Sie gehen mit dem Gegenstand in Ihrem Besitz weiter, als wäre nichts geschehen."
+          "sehen Sie eine Menge Menschen, die sich versammelt haben. Sie wollen sehen, was los ist, drängen sich durch die Gruppe und entdecken einen blutverschmierten Gegenstand, den niemand anzufassen wagt. Sie gehen mit dem Gegenstand in Ihrem Besitz weiter, als wäre nichts geschehen."
         ]
       }
     },

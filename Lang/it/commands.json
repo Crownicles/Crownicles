@@ -2899,7 +2899,8 @@
     "yourRankNoneGuild": "{emote:top.error} | Purtroppo la vostra gilda non compare in classifica perché non ha punti gilda!",
     "noGuild": "{emote:top.error} | Non comparite in questa classifica perché non fate parte di una gilda!",
     "nobodyInTopPlayers": "Nessun giocatore è attualmente classificato!",
-    "nobodyInTopGlory": "Nessun giocatore è attualmente classificato! Disputate ancora {{needFight}} combattimento classificato per apparire in classifica!",
+    "nobodyInTopGlory_one": "Nessun giocatore è attualmente classificato! Disputate ancora {{needFight, number}} combattimento classificato per apparire in classifica!",
+    "nobodyInTopGlory_other": "Nessun giocatore è attualmente classificato! Disputate ancora {{needFight, number}} combattimenti classificati per apparire in classifica!",
     "nobodyInTopGuilds": "Attualmente non ci sono gilde in classifica!"
   },
   "fight": {

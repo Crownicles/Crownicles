@@ -60,7 +60,7 @@
   },
   "blessingEffects": {
     "1": "La rabia obtenida en combate se duplica para todos los jugadores.",
-    "2": "Las recompensas de combate (dinero y puntos) se multiplican por 4 (excluida la gloria).",
+    "2": "Las recompensas de combate (dinero y puntos) se multiplican por 2 (excluida la gloria).",
     "3": "La regeneración de energía de combate se duplica.",
     "4": "Todas las ganancias de dinero se incrementan en un 10%.",
     "5": "Todas las ganancias de puntuación aumentan un 20%.",

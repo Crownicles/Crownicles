@@ -2899,7 +2899,8 @@
     "yourRankNoneGuild": "{emote:top.error} | Unfortunately, your guild does not appear in the ranking because it has no guild points!",
     "noGuild": "{emote:top.error} | You do not appear in this ranking as you are not part of a guild!",
     "nobodyInTopPlayers": "No players are currently ranked!",
-    "nobodyInTopGlory": "No players are currently ranked! Complete {{needFight}} more ranked fight(s) to appear in the ranking!",
+    "nobodyInTopGlory_one": "No players are currently ranked! Complete {{needFight, number}} more ranked fight to appear in the ranking!",
+    "nobodyInTopGlory_other": "No players are currently ranked! Complete {{needFight, number}} more ranked fights to appear in the ranking!",
     "nobodyInTopGuilds": "There are currently no guilds in the ranking!"
   },
   "fight": {

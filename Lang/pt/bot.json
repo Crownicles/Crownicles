@@ -60,7 +60,7 @@
   },
   "blessingEffects": {
     "1": "A fúria ganha em combate é dobrada para todos os jogadores.",
-    "2": "As recompensas dos combates (dinheiro e pontos) são multiplicadas por 4 (exceto a glória).",
+    "2": "As recompensas dos combates (dinheiro e pontos) são multiplicadas por 2 (exceto a glória).",
     "3": "A regeneração de energia de combate é dobrada.",
     "4": "Todos os ganhos de dinheiro aumentam em 10%.",
     "5": "Todos os ganhos de pontuação aumentam em 20%.",

@@ -2899,7 +2899,8 @@
     "yourRankNoneGuild": "{emote:top.error} | Desafortunadamente, tu gremio no aparece en el top porque no tiene puntos de gremio.",
     "noGuild": "{emote:top.error} | ¡No apareces en esta clasificación porque no formas parte de un gremio!",
     "nobodyInTopPlayers": "¡Ningún jugador está clasificado actualmente!",
-    "nobodyInTopGlory": "¡Ningún jugador está clasificado actualmente! ¡Disputa {{needFight}} combate clasificatorio más para aparecer en la clasificación!",
+    "nobodyInTopGlory_one": "¡Ningún jugador está clasificado actualmente! ¡Disputa {{needFight, number}} combate clasificatorio más para aparecer en la clasificación!",
+    "nobodyInTopGlory_other": "¡Ningún jugador está clasificado actualmente! ¡Disputa {{needFight, number}} combates clasificatorios más para aparecer en la clasificación!",
     "nobodyInTopGuilds": "¡Actualmente no hay ningún gremio en la clasificación!"
   },
   "fight": {

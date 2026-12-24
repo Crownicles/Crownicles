@@ -2899,7 +2899,8 @@
     "yourRankNoneGuild": "{emote:top.error} | Infelizmente, sua guilda não aparece no top porque não tem pontos de guilda!",
     "noGuild": "{emote:top.error} | Você não aparece nesta classificação porque não faz parte de uma guilda!",
     "nobodyInTopPlayers": "Nenhum jogador está classificado no momento!",
-    "nobodyInTopGlory": "Nenhum jogador está classificado no momento! Faça mais {{needFight}} combate ranqueado para aparecer na classificação!",
+    "nobodyInTopGlory_one": "Nenhum jogador está classificado no momento! Faça mais {{needFight, number}} combate ranqueado para aparecer na classificação!",
+    "nobodyInTopGlory_other": "Nenhum jogador está classificado no momento! Faça mais {{needFight, number}} combates ranqueados para aparecer na classificação!",
     "nobodyInTopGuilds": "No momento não há nenhuma guilda na classificação!"
   },
   "fight": {

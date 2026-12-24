@@ -37,7 +37,7 @@
   "advanceTime": {
     "stories": {
       "forest": [
-        "un grosso cane di colore fulvo sbuca da un ampio boschetto. Ringhia, mostra i canini affilati e sembra volervi mordere le gambe. E siccome l'idea di restare interi vi piace, quelle gambe vi spingono a correre a tutta velocità e vi fanno guadagnare **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro percorso!",
+        "un grosso cane di colore fulvo sbuca da un ampio boschetto. Ringhia, mostra i canini affilati e sembra volervi mordere le gambe. Loro ci tengono a restare intere: vi portano via a tutta velocità e vi fanno guadagnare **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro percorso!",
         "un grosso nido di vespe si stacca dall'albero sotto il quale vi trovavate e cade ai vostri piedi. Correte finché i polmoni non vi implorano di riprendere a camminare. Nessuna vespa è riuscita a pungervi. Questa disavventura vi ha fatto guadagnare **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro percorso!",
         "vi state godendo il piacevole clima primaverile. La pausa è però di breve durata: dei banditi armati di mazze e spade scheggiate squarciano i cespugli alla vostra sinistra e avanzano tranquillamente verso di voi, ridacchiando. Prima ancora di avere il tempo di pensare, il vostro corpo vi trascina in una fuga in avanti, e questo vi fa guadagnare **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro percorso."
       ],
@@ -54,7 +54,7 @@
         "un gemito si leva tra le vecchie pietre. Ve la date a gambe senza fare domande. Probabilmente era solo il vento, ma vi ha fatto guadagnare **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro percorso."
       ],
       "plains": [
-        "un grosso cane di colore fulvo sbuca da un ampio boschetto. Ringhia, mostra i canini affilati e sembra volervi mordere le gambe. E siccome l'idea di restare interi vi piace, quelle gambe vi spingono a correre a tutta velocità e vi fanno guadagnare **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro percorso!",
+        "un grosso cane di colore fulvo sbuca da un ampio boschetto. Ringhia, mostra i canini affilati e sembra volervi mordere le gambe. Loro ci tengono a restare intere: vi portano via a tutta velocità e vi fanno guadagnare **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro percorso!",
         "un toro vi nota in mezzo al suo prato, e la vostra faccia non gli piace. Raggiungete il cancello appena prima di lui. Questa corsa vi fa guadagnare **{{timeDisplay}} {emote:unitValues.timeGain}** sul vostro percorso."
       ],
       "coast": [
@@ -1091,7 +1091,7 @@
         ],
         "settlement": [
           "vi imbattete in un gruppo di bambini che giocano a rincorrersi. Uno di loro vi urta e si mette a piangere. I suoi genitori si avvicinano e vi chiedono perdono, voi glielo concedete e loro vi danno un oggetto che potrebbe esservi utile.",
-          "vedete una folla di persone riunite. Volendo vedere cosa sta succedendo, vi fate strada tra il gruppo e scoprite un oggetto insanguinato: è per questo che la folla intorno non lo ha ancora toccato. Ve ne andate come se nulla fosse con l'oggetto in vostro possesso."
+          "vedete una folla di persone riunite. Volendo vedere cosa sta succedendo, vi fate strada tra il gruppo e scoprite un oggetto insanguinato che nessuno osa toccare. Ve ne andate come se nulla fosse con l'oggetto in vostro possesso."
         ]
       }
     },

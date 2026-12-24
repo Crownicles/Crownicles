@@ -60,7 +60,7 @@
   },
   "blessingEffects": {
     "1": "Rage gained in combat is doubled for all players.",
-    "2": "Combat rewards (money and points) are multiplied by 4 (excluding glory).",
+    "2": "Combat rewards (money and points) are multiplied by 2 (excluding glory).",
     "3": "Combat energy regeneration is doubled.",
     "4": "All cash earnings are increased by 10%.",
     "5": "All score gains are increased by 20%.",

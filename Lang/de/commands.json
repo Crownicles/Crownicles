@@ -2899,7 +2899,8 @@
     "yourRankNoneGuild": "{emote:top.error} | Ihre Gilde erscheint leider nicht in der Top-Liste, da sie keine Gildenpunkte hat!",
     "noGuild": "{emote:top.error} | Sie erscheinen nicht in dieser Rangliste, da Sie keiner Gilde angehören!",
     "nobodyInTopPlayers": "Derzeit ist kein Spieler in der Rangliste!",
-    "nobodyInTopGlory": "Derzeit ist kein Spieler in der Rangliste! Absolvieren Sie noch {{needFight}} Ranglistenkampf, um in der Rangliste zu erscheinen!",
+    "nobodyInTopGlory_one": "Derzeit ist kein Spieler in der Rangliste! Absolvieren Sie noch {{needFight, number}} Ranglistenkampf, um in der Rangliste zu erscheinen!",
+    "nobodyInTopGlory_other": "Derzeit ist kein Spieler in der Rangliste! Absolvieren Sie noch {{needFight, number}} Ranglistenkämpfe, um in der Rangliste zu erscheinen!",
     "nobodyInTopGuilds": "Es gibt derzeit keine Gilden in der Rangliste!"
   },
   "fight": {
