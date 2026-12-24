@@ -1,4 +1,4 @@
-"""Writes the sounds of the app: `python3 scripts/sounds [name...]` (numpy, scipy and ffmpeg needed).
+"""Writes the sounds of the app: `python3 scripts/sounds [name...]` (numpy, scipy, ffmpeg and the instruments of GarageBand needed).
 
 Each file holds several takes of the same gesture, one after the other; `takes.json` tells where each one starts and ends, in seconds.
 """
