@@ -16,6 +16,7 @@ import { ClassConstants } from "../../../Lib/src/constants/ClassConstants";
 import { Effect } from "../../../Lib/src/types/Effect";
 
 type JoinBoatModule = typeof import("../../src/commands/player/JoinBoatCommand");
+type InventorySlotModule = typeof import("../../src/core/database/game/models/InventorySlot");
 type FightModule = typeof import("../../src/commands/player/FightCommand");
 type ReactionsCollectorModule = typeof import("../../src/core/utils/ReactionsCollector");
 type LogsReadModule = typeof import("../../src/core/database/logs/LogsReadRequests");
@@ -25,13 +26,14 @@ const MINUTE_MS = 60_000;
 const SLEEP_MINUTES = 180;
 const ROAD = 1;
 const BOAT = 1000;
+const ISLAND = 1001;
 const HEALTH = 10;
 
 /**
  * Boarding empties the activity slot and a fight reads the affection. A sleep already over when the player types
  * /joinboat or /fight, without any /report since, must still give its health and its cure (#5261)
  */
-describe("a command typed after a finished sleep", () => {
+describe("an alteration over before /report settles it", () => {
 	let env: CoreTestEnvironment;
 	let Player: ModelStatic<PlayerType>;
 	let Guild: ModelStatic<GuildType>;
@@ -136,5 +138,26 @@ describe("a command typed after a finished sleep", () => {
 		expect(collectorIn(offer)).toBeDefined();
 		expect(fighter.affectionId).not.toBe(Effect.DEAD_DRUNK.id);
 		expect(fighter.health).toBeGreaterThan(HEALTH);
+	});
+
+	it("faints on the island confounded even when the affection ran out during the boss fight", async () => {
+		const now = Date.now();
+		const { MapCache } = loadProductionModule<MapCacheModule>("core/maps/MapCache");
+		MapCache.pveIslandMapLinks = [ISLAND];
+		const { InventorySlots } = loadProductionModule<InventorySlotModule>("core/database/game/models/InventorySlot");
+		const fainted = await createMember("fainted", null, {
+			mapLinkId: ISLAND,
+			startTravelDate: new Date(now - SLEEP_MINUTES * MINUTE_MS),
+			fightPointsLost: 1_000_000,
+			affectionId: Effect.STARVING.id,
+			affectionStartDate: new Date(now - SLEEP_MINUTES * MINUTE_MS),
+			affectionEndDate: new Date(now - MINUTE_MS)
+		});
+
+		const response: CrowniclesPacket[] = [];
+		const left = await fainted.leavePVEIslandIfNoEnergy(response, await InventorySlots.getPlayerActiveObjects(fainted.id));
+
+		expect(left).toBe(true);
+		expect(await Player.findByPk(fainted.id)).toMatchObject({ affectionId: Effect.CONFOUNDED.id });
 	});
 });

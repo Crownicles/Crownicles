@@ -17,6 +17,7 @@ import { KarmaConstants } from "../../../../../Lib/src/constants/KarmaConstants"
 import { TokensConstants } from "../../../../../Lib/src/constants/TokensConstants";
 import { getCrowniclesNamespace } from "../../../../../Lib/src/locks/CLSNamespace";
 import { runInFakeTransaction } from "../../FakeTransaction";
+import { withLockedPlayerAndMissions } from "../../../../src/core/utils/withLockedPlayerAndMissions";
 import { bufferUntilCommit } from "../../../../../Lib/src/locks/scheduleAfterCommit";
 import { PlayerActiveObjects } from "../../../../src/core/database/game/models/PlayerActiveObjects";
 import { Maps } from "../../../../src/core/maps/Maps";
@@ -38,6 +39,10 @@ import {
 import { buildRecipesQuestPackets } from "../../../../src/core/quests/CookingRecipesQuest";
 import { QuestUpdatedPacket } from "../../../../../Lib/src/packets/events/QuestUpdatedPacket";
 import PlayerCookingRecipe from "../../../../src/core/database/game/models/PlayerCookingRecipe";
+
+vi.mock("../../../../src/core/utils/withLockedPlayerAndMissions", () => ({
+	withLockedPlayerAndMissions: vi.fn()
+}));
 
 vi.mock("../../../../src/core/quests/CookingRecipesQuest", async importOriginal => ({
 	...await importOriginal<typeof import("../../../../src/core/quests/CookingRecipesQuest")>(),
@@ -1030,6 +1035,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			vi.spyOn(Maps, "isOnPveIsland").mockReturnValue(true);
 			vi.spyOn(Maps, "stopTravel").mockResolvedValue(undefined);
 			vi.spyOn(Maps, "startTravel").mockResolvedValue(undefined);
+			vi.mocked(withLockedPlayerAndMissions).mockImplementation((_id, body) => runInFakeTransaction(() => body(harness.caller())));
 			vi.spyOn(TravelTime, "applyEffect").mockResolvedValue(undefined);
 			vi.spyOn(PlayerSmallEvents, "removeSmallEventsOfPlayer").mockResolvedValue(undefined);
 			vi.spyOn(RandomUtils, "randInt").mockReturnValue(1);
@@ -1073,7 +1079,7 @@ const recipes: RecipeDisplayInfo[] = [{
 			expect(Maps.stopTravel).toHaveBeenCalledWith(player);
 			expect(RandomUtils.randInt).toHaveBeenCalledWith(0, MapConstants.WATER_MAP_LINKS.length);
 			expect(Maps.startTravel).toHaveBeenCalledWith(player, MapLinkDataController.instance.getById(MapConstants.WATER_MAP_LINKS[1]), expect.any(Number));
-			expect(TravelTime.applyEffect).toHaveBeenCalledWith(player, Effect.CONFOUNDED, 0, { reason: NumberChangeReason.PVE_ISLAND, response: expect.any(Array) });
+			expect(TravelTime.applyEffect).toHaveBeenCalledWith(expect.objectContaining({ id: PLAYER_ID }), Effect.CONFOUNDED, 0, { reason: NumberChangeReason.PVE_ISLAND, response: expect.any(Array) });
 			expect(PlayerSmallEvents.removeSmallEventsOfPlayer).toHaveBeenCalledWith(PLAYER_ID);
 			expect(Guilds.getById).not.toHaveBeenCalled();
 		});

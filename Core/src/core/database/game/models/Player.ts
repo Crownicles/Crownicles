@@ -91,6 +91,7 @@ import {
 import {
 	snapshotAffection, tellFallenAffection
 } from "../../../alterations/AffectionSheet";
+import { runUnderAlterationsLock } from "../../../alterations/PlayerAlterations";
 import {
 	AffectionOfHealthChange, applyAffectionToHealthChange
 } from "../../../alterations/AffectionHealth";
@@ -1627,11 +1628,15 @@ export class Player extends Model {
 				Date.now()
 			);
 		}
-		const previous = snapshotAffection(this);
-		await TravelTime.applyEffect(this, Effect.CONFOUNDED, 0, {
-			reason: NumberChangeReason.PVE_ISLAND, response
+
+		// An affection that ran out during the fight ends first, which gives health and counts for the missions: only under the locks
+		await runUnderAlterationsLock(this, async locked => {
+			const previous = snapshotAffection(locked);
+			await TravelTime.applyEffect(locked, Effect.CONFOUNDED, 0, {
+				reason: NumberChangeReason.PVE_ISLAND, response
+			});
+			await tellFallenAffection(locked, Effect.CONFOUNDED, response, previous);
 		});
-		await tellFallenAffection(this, Effect.CONFOUNDED, response, previous);
 		await PlayerSmallEvents.removeSmallEventsOfPlayer(this.id);
 		return true;
 	}
