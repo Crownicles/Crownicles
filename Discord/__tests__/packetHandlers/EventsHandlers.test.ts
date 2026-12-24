@@ -20,6 +20,7 @@ import { CrowniclesIcons } from "../../../Lib/src/CrowniclesIcons";
 import {
 	CrowniclesPacket, makePacket
 } from "../../../Lib/src/packets/CrowniclesPacket";
+import { LANGUAGE } from "../../../Lib/src/Language";
 import { CommandReportChooseDestinationRes } from "../../../Lib/src/packets/commands/CommandReportPacket";
 import { GuildLevelUpPacket } from "../../../Lib/src/packets/events/GuildLevelUpPacket";
 import { MissionsCompletedPacket } from "../../../Lib/src/packets/events/MissionsCompletedPacket";
@@ -98,6 +99,23 @@ describe("repayable debt", () => {
 });
 
 describe("destination", () => {
+	it.each([
+		[LANGUAGE.FRENCH, " plage "],
+		[LANGUAGE.GERMAN, " Strandes "]
+	])("writes the kind of place in %s as in the middle of a sentence", async (lng, expected) => {
+		const {
+			interaction, context
+		} = fakeCommand("Hero");
+		interaction.userLanguage = lng;
+		await dispatch(context, makePacket(CommandReportChooseDestinationRes, {
+			mapId: 1,
+			mapTypeId: "be",
+			tripDuration: 45,
+			isGoingBack: false
+		}));
+		expect(embedsOf(singleMessage(interaction))[0].description).toContain(expected);
+	});
+
 	it.each([
 		[45, false, "**45 min"],
 		[150, false, "**3 heures**"],

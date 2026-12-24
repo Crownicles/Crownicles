@@ -1,0 +1,1991 @@
+{
+  "intro": {
+    "forest": [
+      "Saat beristirahat sebentar bersandar pada sebatang pohon, ",
+      "Saat kamu berjalan di antara pepohonan, ",
+      "Saat jalan setapak masuk makin dalam ke hutan, "
+    ],
+    "mountain": [
+      "Saat jalan setapak menanjak di antara bebatuan, ",
+      "Saat kamu mengatur napas setelah tanjakan, "
+    ],
+    "desert": [
+      "Saat langkahmu terbenam dalam pasir, ",
+      "Saat angin meniup pasir ke jalan, "
+    ],
+    "swamp": [
+      "Saat kamu melangkah hati-hati di tanah berlumpur, ",
+      "Saat kamu memutari sebuah genangan, "
+    ],
+    "ruins": [
+      "Saat kamu menyusuri tembok tua yang runtuh, ",
+      "Saat jalan melewati sela-sela batu tua, "
+    ],
+    "plains": [
+      "Saat jalan membentang lurus melintasi dataran, ",
+      "Saat angin merebahkan rerumputan tinggi, "
+    ],
+    "coast": [
+      "Saat kamu berjalan di tepi air, ",
+      "Saat burung-burung mencari ikan tak jauh dari jalan, "
+    ],
+    "settlement": [
+      "Saat kamu lewat tak jauh dari beberapa rumah, ",
+      "Saat kamu berpapasan dengan warga sekitar, "
+    ]
+  },
+  "advanceTime": {
+    "stories": {
+      "forest": [
+        "seekor anjing besar berwarna cokelat muda menyeruak dari semak yang lebat. Ia menggeram, memamerkan taring tajam, dan tampaknya ingin menggigit kakimu. Karena kakimu lebih suka tetap utuh, mereka memaksamu lari sekencang-kencangnya dan membuatmu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu!",
+        "sebuah sarang tawon besar lepas dari pohon tempatmu berada dan jatuh di kakimu. Kamu berlari sampai paru-parumu memohon agar kamu berjalan saja. Tak satu pun tawon berhasil menyengatmu. Kejadian sial ini membuatmu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari rutemu!",
+        "kamu sedang menikmati cuaca musim semi yang nyaman. Namun istirahatmu singkat: para bandit bersenjata gada dan pedang sompek menerobos semak di sebelah kirimu dan terkekeh sambil berjalan santai ke arahmu. Sebelum sempat berpikir, tubuhmu sudah membawamu kabur ke depan, sehingga kamu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu."
+      ],
+      "mountain": [
+        "sebuah batu menggelinding, lalu sepuluh, lalu seluruh lereng. Kamu berlari menuruni jalan setapak tanpa menoleh. Kengerian itu membuatmu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu."
+      ],
+      "desert": [
+        "badai pasir bangkit di belakangmu. Kamu menaikkan selendangmu dan membiarkan angin mendorongmu, sehingga kamu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu."
+      ],
+      "swamp": [
+        "segerombolan nyamuk memburumu. Kamu berlari sampai mereka menyerah, dan kamu sudah memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu."
+      ],
+      "ruins": [
+        "sebuah erangan terdengar dari sela batu-batu tua. Kamu langsung ambil langkah seribu. Mungkin itu cuma angin, tapi berkat itu kamu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu."
+      ],
+      "plains": [
+        "seekor anjing besar berwarna cokelat muda menyeruak dari semak yang lebat. Ia menggeram, memamerkan taring tajam, dan tampaknya ingin menggigit kakimu. Karena kakimu lebih suka tetap utuh, mereka memaksamu lari sekencang-kencangnya dan membuatmu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu!",
+        "seekor banteng melihatmu di tengah padang rumputnya, dan ia tidak suka tampangmu. Kamu mencapai pagar tepat sebelum ia sampai. Lari itu membuatmu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu."
+      ],
+      "coast": [
+        "seorang nelayan menaikkanmu ke perahunya dan menurunkanmu sedikit lebih jauh, di tempat ia memasang jaringnya. Kakimu berterima kasih: kamu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu."
+      ],
+      "settlement": [
+        "anak-anak menunjukkan jalan pintas di antara rumah-rumah. Umur mereka baru enam tahun, tapi mereka benar: kamu memangkas **{{timeDisplay}} {emote:unitValues.timeGain}** dari perjalananmu."
+      ]
+    }
+  },
+  "bigBad": {
+    "lifeLoss": {
+      "forest": [
+        "kamu memanjat pohon untuk mencari arah. Dahannya patah, dan kamu sampai di tanah lebih cepat dari rencana. Kamu kehilangan **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "mountain": [
+        "saat menyusuri jalan setapak yang terjal, kamu tergelincir dan pergelangan kaki kananmu terkilir. Kamu kehilangan **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "desert": [
+        "seekor ular yang bersembunyi di bawah pasir menggigit pergelangan kakimu, lalu tidur lagi. Kamu kehilangan **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "swamp": [
+        "kamu menyeberangi genangan agar lebih cepat. Di seberang, kamu menghitung ada tujuh lintah di kakimu. Kamu kehilangan **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "ruins": [
+        "sebuah ubin batu terjungkit di bawah kakimu, dan kamu jatuh ke ruang bawah tanah tua. Kamu kehilangan **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "plains": [
+        "seekor angsa menjaga jalan, dan ia menjalankan tugasnya dengan sangat serius. Kamu berhasil lewat, tapi betismu akan lama mengingatnya. Kamu kehilangan **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "coast": [
+        "kamu merendam kaki di air agar segar. Seketika sebuah capit menjepit jempol kakimu. Kamu kehilangan **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ],
+      "settlement": [
+        "sebuah daun jendela mendadak terbuka saat kamu lewat, dan hidungmu tepat ada di depannya. Kamu kehilangan **{{lifeLoss, number}} {emote:unitValues.lostHealth}**."
+      ]
+    },
+    "alterationStories": {
+      "badBerries": {
+        "forest": [
+          "kamu melihat buah beri. Perutmu mengingatkan bahwa sudah berjam-jam kamu belum makan, dan kamu tergoda mencicipinya. Tak lama kemudian kamu merasa tidak enak badan."
+        ],
+        "plains": [
+          "kamu melihat buah beri. Perutmu mengingatkan bahwa sudah berjam-jam kamu belum makan, dan kamu tergoda mencicipinya. Tak lama kemudian kamu merasa tidak enak badan."
+        ]
+      },
+      "fallingBranch": {
+        "forest": [
+          "sebatang dahan raksasa jatuh dari pohon mati tempatmu berada dan membuatmu pingsan. Karena terluka, kamu butuh waktu sebelum bisa berangkat lagi."
+        ]
+      },
+      "precipiceFall": {
+        "mountain": [
+          "kamu dikejutkan oleh jurang yang dalam. Meski sudah berusaha keras berpegangan, kamu tidak bisa menghindari jatuh."
+        ]
+      },
+      "cowStampede": {
+        "plains": [
+          "kamu sedang menyeberangi jalan ketika sekawanan sapi tiba-tiba muncul. Ketakutan oleh gerombolan hewan yang nyaris menyerempetmu, kamu butuh waktu untuk menenangkan diri."
+        ]
+      },
+      "trippedOverRoot": {
+        "forest": [
+          "kakimu tersangkut akar dan kamu jatuh dengan kepala lebih dulu. Karena terluka, kamu harus berobat."
+        ]
+      },
+      "encounterWithBearCub": {
+        "forest": [
+          "kamu melihat seekor anak beruang beberapa meter di depan. Takut dipergoki induknya, kamu kabur secepat mungkin."
+        ],
+        "mountain": [
+          "kamu melihat seekor anak beruang beberapa meter di depan. Takut dipergoki induknya, kamu kabur secepat mungkin."
+        ]
+      }
+    }
+  },
+  "limoges": {
+    "failureFallback": {
+      "settlement": [
+        "Orang asing itu membungkuk dengan kaku karena kecewa lalu menghilang di keramaian orang lalu-lalang, membiarkanmu merenungkan dengan getir betapa kurang antusiasnya dirimu."
+      ]
+    }
+  },
+  "interactOtherPlayers": {
+    "no_one": {
+      "forest": [
+        "Kamu sendirian di antara pepohonan. Bahkan burung-burung pun tampaknya sibuk di tempat lain."
+      ],
+      "mountain": [
+        "Tak ada yang naik, tak ada yang turun. Gunung ini milikmu seorang."
+      ],
+      "desert": [
+        "Cuma ada jejakmu di pasir. Kamu melanjutkan perjalanan, tanpa teman bicara."
+      ],
+      "swamp": [
+        "Tidak ada siapa pun selain kamu di dalam lumpur. Kamu jadi agak memahami orang-orang."
+      ],
+      "ruins": [
+        "Kamu hanya mendengar langkahmu sendiri di antara batu-batu tua. Tak seorang pun terlihat."
+      ],
+      "plains": [
+        "Kamu bisa melihat jauh ke segala arah, dan tidak ada siapa pun di arah mana pun."
+      ],
+      "coast": [
+        "Sebuah perahu kosong terayun di air. Pemiliknya entah di mana, dan kamu melanjutkan perjalanan seorang diri."
+      ],
+      "settlement": [
+        "Daun jendela tertutup dan jalanan kosong. Semua orang tampaknya sedang di tempat lain, dan kamu melanjutkan perjalanan."
+      ]
+    },
+    "effect": {
+      "sick": {
+        "forest": [
+          "{{playerDisplay}} muntah di semak-semak. Jadi itu bunyi yang dari tadi kamu dengar! Kamu melanjutkan perjalanan sambil berharap tidak ikut muntah setelah melihatnya.",
+          "Kamu mendengar bunyi di kejauhan... Ternyata {{playerDisplay}} yang muntah di semak-semak... Kamu melanjutkan perjalanan dengan perasaan terguncang."
+        ],
+        "desert": [
+          "{{playerDisplay}} menggali lubang di pasir, muntah ke dalamnya, lalu menimbunnya lagi dengan rapi. Kamu mengingat baik-baik tempatnya supaya tidak menginjaknya."
+        ],
+        "plains": [
+          "Kamu mendengar bunyi di kejauhan... Ternyata {{playerDisplay}} yang muntah di semak-semak... Kamu melanjutkan perjalanan dengan perasaan terguncang."
+        ],
+        "coast": [
+          "{{playerDisplay}} muntah ke air. Ikan-ikan menjauh, dan kamu pun begitu."
+        ],
+        "settlement": [
+          "{{playerDisplay}} muntah di belakang sebuah rumah. Pemiliknya keluar membawa sapu, dan kamu mempercepat langkah."
+        ]
+      },
+      "scared": {
+        "forest": [
+          "Kamu melihat {{playerDisplay}} di kejauhan lari tunggang langgang dari kawanan serigala. Kamu bergegas membantunya dan memukul mundur hewan-hewan liar itu."
+        ],
+        "mountain": [
+          "Kamu melihat {{playerDisplay}} di kejauhan lari tunggang langgang dari kawanan serigala. Kamu bergegas membantunya dan memukul mundur hewan-hewan liar itu."
+        ],
+        "plains": [
+          "Kamu melihat {{playerDisplay}} di kejauhan lari tunggang langgang dari kawanan serigala. Kamu bergegas membantunya dan memukul mundur hewan-hewan liar itu."
+        ]
+      },
+      "jailed": {
+        "mountain": [
+          "Saat menuruni jalan dengan hati-hati, kamu berpapasan dengan iring-iringan tahanan yang dikawal penjaga bersenjata. Sementara mereka menanjak dengan susah payah, kamu sempat mengamati wajah orang-orang malang itu, termasuk {{playerDisplay}}, yang sedang menangis. Kamu agak kasihan, tapi segera melupakan perasaan itu karena pasti dia ada di sana bukan tanpa alasan."
+        ]
+      },
+      "lost": {
+        "forest": [
+          "{{playerDisplay}} menggores tanda silang di setiap pohon agar tidak berputar-putar. Di pohon yang ini saja kamu sudah menghitung empat."
+        ],
+        "desert": [
+          "{{playerDisplay}} mengikuti jejak kaki di pasir, yakin telah menemukan petunjuk. Itu jejaknya sendiri."
+        ],
+        "swamp": [
+          "{{playerDisplay}} menanyakan jalan kepada seekor katak dan menyimak jawabannya dengan penuh perhatian."
+        ]
+      },
+      "tired": {
+        "forest": [
+          "{{playerDisplay}} duduk bersandar pada pohon dan berjuang agar matanya tetap terbuka. Kamu lewat tanpa bersuara."
+        ],
+        "mountain": [
+          "{{playerDisplay}} duduk di tengah tanjakan dan menatap puncak dengan wajah kalah. Kamu lewat tanpa bersuara."
+        ],
+        "plains": [
+          "Suara dengkuran naik dari rerumputan tinggi. Itu {{playerDisplay}}, yang tadinya cuma mau berbaring sebentar."
+        ],
+        "coast": [
+          "{{playerDisplay}} memancing di tepi air sambil terkantuk-kantuk. Ikannya memanfaatkan kesempatan untuk menghabiskan umpan."
+        ]
+      },
+      "famished": {
+        "forest": [
+          "{{playerDisplay}} mengorek-ngorek tepi jalan mencari buah beri. Dia begitu kurus sampai bajunya kedodoran."
+        ],
+        "desert": [
+          "{{playerDisplay}} memandangi seekor kadal sambil bertanya-tanya apakah rasanya enak. Si kadal tampaknya menanyakan hal yang sama."
+        ],
+        "plains": [
+          "{{playerDisplay}} mengorek-ngorek tepi jalan mencari buah beri. Dia begitu kurus sampai bajunya kedodoran."
+        ]
+      },
+      "terrified": {
+        "forest": [
+          "{{playerDisplay}} muncul tiba-tiba dari semak, sepucat kain, lalu lari terbirit-birit begitu melihatmu."
+        ],
+        "swamp": [
+          "{{playerDisplay}} tidak mau melangkah lagi: ada cahaya menari-nari di atas genangan. Kamu mendekat untuk memeriksa, ternyata seekor kunang-kunang."
+        ],
+        "ruins": [
+          "{{playerDisplay}} keluar sambil berjalan mundur dari sela batu-batu tua dan bersumpah mendengar orang mati membuang ingus. Kamu tidak pergi memeriksanya."
+        ],
+        "plains": [
+          "{{playerDisplay}} muncul tiba-tiba dari semak, sepucat kain, lalu lari terbirit-birit begitu melihatmu."
+        ]
+      },
+      "deadDrunk": {
+        "plains": [
+          "{{playerDisplay}} tidur di parit sambil masih mendekap sebuah cawan. Tampaknya tak ada yang bisa membangunkannya."
+        ],
+        "coast": [
+          "{{playerDisplay}} mendengkur di dasar perahu dengan botol kosong di tangan. Untungnya perahu itu masih tertambat."
+        ],
+        "settlement": [
+          "{{playerDisplay}} mencoba membuka pintu rumah yang bukan miliknya, lalu tertidur di ambang pintu."
+        ]
+      },
+      "feverish": {
+        "forest": [
+          "Kamu mendapati {{playerDisplay}} berbaring di bawah pohon, pipinya merah dan tatapannya kosong. Dia bersin tiga kali sebelum tidur lagi."
+        ]
+      },
+      "weakened": {
+        "ruins": [
+          "Kamu melewati {{playerDisplay}}, yang bersandar pada tembok rendah dengan wajah kehijauan. Dia bahkan tak punya tenaga lagi untuk menyapamu."
+        ],
+        "settlement": [
+          "Kamu melewati {{playerDisplay}}, yang bersandar pada tembok rendah dengan wajah kehijauan. Dia bahkan tak punya tenaga lagi untuk menyapamu."
+        ]
+      }
+    },
+    "good_karma": {
+      "plains": [
+        "Seorang ibu petani menghentikan pekerjaannya untuk memberi {{playerDisplay}} sebuah apel. Dia menjelaskan kepadamu bahwa dia tak pernah lewat tanpa membantu."
+      ]
+    }
+  },
+  "leagueReward": {
+    "intrigue": {
+      "forest": [
+        "kamu menemukan sebuah pondok kayu tua yang terbengkalai, memutuskan menjelajahinya, dan hanya menemukan sebuah kitab sihir tua yang tampaknya sudah bertahun-tahun tergeletak di sana..."
+      ],
+      "mountain": [
+        "kamu menemukan sebuah pondok kayu tua yang terbengkalai, memutuskan menjelajahinya, dan hanya menemukan sebuah kitab sihir tua yang tampaknya sudah bertahun-tahun tergeletak di sana..."
+      ],
+      "desert": [
+        "angin menyapu pasir dan menyingkap sebuah perkamen tua di kakimu..."
+      ],
+      "swamp": [
+        "sehelai perkamen mengapung di genangan, nyaris tidak basah..."
+      ],
+      "ruins": [
+        "kamu melihat sehelai perkamen terjepit di antara dua batu tua..."
+      ],
+      "plains": [
+        "sebuah orang-orangan sawah memegang perkamen di tangan jeraminya..."
+      ],
+      "coast": [
+        "sebuah botol mengapung di tepi air, dengan pesan di dalamnya..."
+      ],
+      "settlement": [
+        "seorang warga sedang memaku selembar pengumuman di pintunya..."
+      ]
+    }
+  },
+  "winGuildXP": {
+    "stories": {
+      "forest": [
+        "Kamu mengukir lambang **{{guild}}** di kulit pohon tua. Seorang penebang kayu menganggapnya begitu bagus sampai berjanji tidak akan pernah menyentuh pohon itu."
+      ],
+      "mountain": [
+        "Kamu meneriakkan nama **{{guild}}** dari atas batu, dan gemanya mengulanginya ke seluruh gunung. Para pengelana di bawah bertepuk tangan untukmu."
+      ],
+      "desert": [
+        "Kamu menggambar lambang **{{guild}}** dalam ukuran raksasa di pasir. Sebuah karavan berhenti untuk mengaguminya sebelum angin menghapusnya."
+      ],
+      "swamp": [
+        "Kamu memasang beberapa papan di jalur berlumpur dan mengukir nama **{{guild}}** di atasnya. Para pengelana yang sepatunya tetap kering akan mengingatnya."
+      ],
+      "ruins": [
+        "Kamu menggambar lambang **{{guild}}** di sebuah tembok tua. Pengelana berikutnya akan tahu siapa yang pernah lewat sini."
+      ],
+      "plains": [
+        "Kamu membantu seorang petani memasukkan jeraminya. Ia berjanji akan menceritakan **{{guild}}** ke seluruh pasar."
+      ],
+      "coast": [
+        "Kamu membantu para nelayan menarik perahu mereka ke darat. Mereka menamai ulang perahu itu **{{guild}}** untuk menghormatimu."
+      ],
+      "settlement": [
+        "Saat kamu memasuki sebuah penginapan, pemiliknya mengenali lambang $t(smallEvents:gear.emblem.{{armorLook}}), simbol guild **{{guild}}**. Ia memutuskan mentraktir semua orang untuk menghormatimu, yang disambut sangat baik oleh tamu-tamu lain."
+      ]
+    }
+  },
+  "doNothing": {
+    "stories": {
+      "forest": [
+        "Pepohonan berlalu satu per satu, semuanya mirip. Tidak ada yang perlu dilaporkan.",
+        "Seekor tupai memperhatikanmu lewat, lalu kembali ke urusannya. Kamu kembali ke urusanmu."
+      ],
+      "mountain": [
+        "Naik, lalu turun lagi. Tidak ada hal lain yang perlu dilaporkan.",
+        "Kamu berteriak untuk mendengar gema. Ia tidak punya kabar baru untukmu, dan kamu melanjutkan perjalanan."
+      ],
+      "desert": [
+        "Pasir di depan, pasir di belakang. Setidaknya kamu tahu di mana kamu berada.",
+        "Kamu membuang pasir dari sepatu botmu. Seratus langkah kemudian, harus diulang lagi. Tidak ada hal lain yang perlu dilaporkan."
+      ],
+      "swamp": [
+        "Sepatu botmu tertinggal di lumpur, tapi kakimu tidak. Kamu mengambilnya kembali dan melanjutkan perjalanan.",
+        "Katak-katak terdiam saat kamu lewat, lalu bersahutan lagi. Cuma itu yang perlu dilaporkan."
+      ],
+      "ruins": [
+        "Kamu mencari harta di antara batu-batu tua. Kamu menemukan batu-batu lain.",
+        "Sebidang tembok masih berdiri. Kamu memberinya hormat atas kegigihannya dan melanjutkan perjalanan."
+      ],
+      "plains": [
+        "Dataran membentang sejauh mata memandang, dan tidak terjadi apa-apa di sana.",
+        "Seekor sapi mengangkat kepala, memperhatikanmu lewat, lalu kembali merumput."
+      ],
+      "coast": [
+        "Kamu melempar batu agar memantul di air: tiga pantulan. Itulah peristiwa hari ini.",
+        "Seorang nelayan melambai kepadamu. Umpannya tidak disambar, dan di pihakmu pun tidak terjadi apa-apa."
+      ],
+      "settlement": [
+        "Seekor anjing menggonggong di balik pintu, dan seseorang meneriakinya agar diam. Kamu meneruskan perjalanan.",
+        "Warga menyapamu, kamu membalas sapaan mereka. Tidak ada hal lain yang perlu dilaporkan."
+      ]
+    }
+  },
+  "winHealth": {
+    "stories": {
+      "forest": [
+        "kamu menemukan sebuah pohon dengan buah yang tampak menggiurkan. Karena penasaran, kamu memakan beberapa, lalu melanjutkan perjalanan. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "pandanganmu tertarik pada sesuatu yang tampak seperti celah sempit di antara semak. Kamu mengikutinya dan menemukan beberapa jamur di tanah. Jamur-jamur itu tidak kelihatan berbahaya, jadi kamu memberanikan diri mencicipinya. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu mendengar gemericik aliran air yang sangat kecil. Kamu memutuskan ke sana dan minum sedikit airnya, yang ternyata sangat segar. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu melihat sebuah gubuk terbengkalai. Kamu memutuskan masuk, lalu sebuah botol berkilau menarik perhatianmu. Dengan nekat, kamu meminum isinya. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu menemukan beberapa stroberi hutan! Setelah menikmatinya, kamu melanjutkan perjalanan. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "mountain": [
+        "kamu mendengar gemericik aliran air yang sangat kecil. Kamu memutuskan ke sana dan minum sedikit airnya, yang ternyata sangat segar. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu menemukan air terjun dan memutuskan melepas dahaga di sana. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "seorang gembala memberimu sepotong keju dari susu kambingnya. Rasanya sangat tajam, dan langsung membuatmu segar kembali. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "desert": [
+        "kamu menemukan mata air di ceruk bukit pasir, dikelilingi beberapa pohon palem. Kamu minum sepuasnya dan mengisi botol minummu. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "seorang pedagang kurma menyuruhmu mencicipi dagangannya, lalu mendesakmu mencicipinya lagi. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "swamp": [
+        "kamu melihat sebuah gubuk terbengkalai. Kamu memutuskan masuk, lalu sebuah botol berkilau menarik perhatianmu. Dengan nekat, kamu meminum isinya. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu menggosok lukamu dengan tanaman yang katanya manjur untuk segalanya. Baunya sangat busuk, tapi berkhasiat. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "ruins": [
+        "kamu menemukan sebuah bangunan terbengkalai. Kamu memutuskan menjelajahinya dan segera menemukan sedikit makanan. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu menemukan air mancur tua yang masih mengalir di sela bebatuan. Airnya jernih, dan kamu minum sepuasnya. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "plains": [
+        "kamu menemukan sebuah pohon dengan buah yang tampak menggiurkan. Karena penasaran, kamu memakan beberapa, lalu melanjutkan perjalanan. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu bertemu sekelompok anak yang sedang membagi hasil petikan mereka. Mereka memberimu beberapa buah pir sebelum kamu melanjutkan perjalanan. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu menemukan sebuah pertanian kecil dengan perapian yang baru saja padam. Kamu buru-buru mencuri beberapa sayuran sebelum pemiliknya kembali, lalu memakannya. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "coast": [
+        "para nelayan memanggang tangkapan mereka di tepi air dan menyodorkan sebagian kepadamu. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "kamu melepas sepatu bot dan merendam kaki di air yang segar. Kamu berangkat lagi dengan langkah ringan. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**."
+      ],
+      "settlement": [
+        "kamu bertemu sekelompok anak yang sedang membagi hasil petikan mereka. Mereka memberimu beberapa buah pir sebelum kamu melanjutkan perjalanan. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**.",
+        "seorang warga perempuan melihatmu lewat dan menganggapmu terlalu kurus. Kamu baru boleh pergi setelah dua mangkuk sup. Kamu memperoleh **{{health, number}} {emote:unitValues.health}**."
+      ]
+    }
+  },
+  "winPersonalXP": {
+    "stories": {
+      "forest": [
+        "Di sebuah belokan dekat rimbunan pohon, seorang pria berpakaian serba hitam menyerangmu, pasti untuk merampas uangmu. $t(smallEvents:gear.draw.{{weaponLook}}), dan berhasil melumpuhkannya.",
+        "Saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit."
+      ],
+      "mountain": [
+        "Saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit.",
+        "seekor kambing menghalangi jalan setapak dan menundukkan tanduknya. Kamu bertahan menghadapinya cukup lama, lalu akhirnya ia membiarkanmu lewat."
+      ],
+      "desert": [
+        "sesosok bayangan melambai kepadamu di kejauhan. Kamu lama berjalan ke arahnya sebelum sadar bahwa itu fatamorgana. Kamu belajar untuk tidak begitu saja memercayai matamu."
+      ],
+      "swamp": [
+        "seekor makhluk berlendir keluar dari lumpur dan melilit kakimu. Kamu mengembalikannya ke genangan dengan satu tendangan keras."
+      ],
+      "ruins": [
+        "seorang penjarah melompat ke arahmu dari atas tembok tua. Kamu bergeser ke samping, dan tanah mengurus sisanya."
+      ],
+      "plains": [
+        "Di sebuah belokan dekat rimbunan pohon, seorang pria berpakaian serba hitam menyerangmu, pasti untuk merampas uangmu. $t(smallEvents:gear.draw.{{weaponLook}}), dan berhasil melumpuhkannya."
+      ],
+      "coast": [
+        "Saat menyusuri aliran air kecil, seekor anjing liar menerkammu. Kamu berhasil melepaskan diri setelah bergumul beberapa menit."
+      ],
+      "settlement": [
+        "seorang pencuri kabur membawa keranjang seorang nenek. Kamu menghadangnya, dan si nenek mendapatkan kembali telurnya, cuma satu yang pecah."
+      ]
+    }
+  },
+  "staffMember": {
+    "context": {
+      "forest": [
+        "Di tengah hutan, kamu menemukan sebuah nama terukir di kulit pohon: **{{pseudo}}**. Tepat di bawahnya, tangan lain menambahkan: \"{{sentence}}\"."
+      ],
+      "mountain": [
+        "Saat memutari sebuah jurang, kamu bertemu seorang penyair. Sambil berjalan, ia menceritakan kisah **{{pseudo}}**, \"{{sentence}}\"."
+      ],
+      "desert": [
+        "Dalam perjalananmu, kepulan debu muncul di kejauhan. Beberapa menit kemudian, seorang penunggang kuda berhenti di depanmu dan mengatakan sedang mencari **{{pseudo}}**. Melihat tatapanmu yang menyelidik, ia menambahkan: \"{{sentence}}\"."
+      ],
+      "ruins": [
+        "Di sebuah tembok tua, seseorang menulis nama **{{pseudo}}** dengan kapur, disusul beberapa kata: \"{{sentence}}\"."
+      ],
+      "plains": [
+        "Dalam perjalananmu, kepulan debu muncul di kejauhan. Beberapa menit kemudian, seorang penunggang kuda berhenti di depanmu dan mengatakan sedang mencari **{{pseudo}}**. Melihat tatapanmu yang menyelidik, ia menambahkan: \"{{sentence}}\"."
+      ],
+      "coast": [
+        "Seorang nelayan tua memperbaiki jalanya sambil bicara sendiri. Setelah memasang telinga, kamu paham bahwa ia sedang menceritakan kisah **{{pseudo}}**, \"{{sentence}}\"."
+      ],
+      "settlement": [
+        "Saat memasuki sebuah bangunan di sepanjang jalanmu, kamu mengobrol beberapa lama dengan pengelolanya. Kamu memintanya menceritakan legenda setempat. Ia pun menggambarkan **{{pseudo}}**, \"{{sentence}}\"."
+      ]
+    }
+  },
+  "witch": {
+    "situation": {
+      "forest": [
+        "Kamu memasuki sesuatu yang tampaknya pondoknya dan mendapati dia sedang meracik ramuan..."
+      ],
+      "mountain": [
+        "Kualinya diganjal di antara dua batu, agak miring, dan ramuan mendidih pelan di dalamnya..."
+      ],
+      "desert": [
+        "Dia menaruh kualinya langsung di atas pasir dan meracik ramuan di situ, yang ikut dibumbui oleh angin..."
+      ],
+      "swamp": [
+        "Kamu memasuki sesuatu yang tampaknya pondoknya dan mendapati dia sedang meracik ramuan..."
+      ],
+      "ruins": [
+        "Kualinya berasap di antara dua tembok tua, dan dia meracik ramuan di sana..."
+      ],
+      "plains": [
+        "Dia menaruh kualinya di tengah rerumputan dan meracik ramuan, sementara seekor kambing menunggu giliran mencicipi..."
+      ],
+      "coast": [
+        "Dia memasang kualinya di tepi air dan meracik ramuan, di bawah tatapan cemas ikan-ikan..."
+      ],
+      "settlement": [
+        "Dia memasang kualinya jauh dari rumah-rumah, mungkin atas permintaan tetangga, dan meracik ramuan di sana..."
+      ]
+    }
+  },
+  "space": {
+    "intro": {
+      "forest": [
+        "**Elzéar**, sang ahli astronomi jalanan, telah membentangkan peta-peta Célestrin miliknya di atas tunggul pohon."
+      ]
+    },
+    "search": {
+      "forest": [
+        "Ia duduk bersandar pada pohon dan memandangi langit."
+      ],
+      "mountain": [
+        "Ia memanjat sebuah batu agar lebih dekat ke langit."
+      ],
+      "desert": [
+        "Ia berbaring di pasir dan mengangkat mata ke langit."
+      ],
+      "swamp": [
+        "Ia mengelap lumpur dari teropongnya, lalu mengamati langit."
+      ],
+      "ruins": [
+        "Ia naik ke tembok tua, nyaris jatuh, lalu mengamati langit."
+      ],
+      "plains": [
+        "Ia berbaring di rerumputan dan memandangi langit."
+      ],
+      "coast": [
+        "Ia membungkuk di tepi air dan mengamati pantulan langit."
+      ],
+      "settlement": [
+        "Ia meminjam tangga tetangga, naik ke atap, dan mengamati langit."
+      ]
+    }
+  },
+  "findPet": {
+    "noFood_m": {
+      "forest": [
+        "kamu melihat seorang nenek yang berusaha menurunkan seekor **{{pet}}** dari pohon. Kamu bersedia membantunya dan segera berhasil membujuk hewan itu turun. Mengira itu peliharaannya, kamu menyerahkannya kepada si nenek, tapi ternyata hewan itu bukan miliknya. Karena tidak ada tempat lagi di penampunganmu, kamu tidak bisa membawanya."
+      ]
+    },
+    "noFood_f": {
+      "forest": [
+        "kamu melihat seorang nenek yang berusaha menurunkan seekor **{{pet}}** dari pohon. Kamu bersedia membantunya dan segera berhasil membujuk hewan itu turun. Mengira itu peliharaannya, kamu menyerahkannya kepada si nenek, tapi ternyata hewan itu bukan miliknya. Karena tidak ada tempat lagi di penampunganmu, kamu tidak bisa membawanya."
+      ]
+    },
+    "givePetPlayer_m": {
+      "forest": [
+        "kamu melihat seorang nenek yang berusaha menurunkan seekor **{{pet}}** dari pohon. Kamu bersedia membantunya dan segera berhasil membujuk hewan itu turun. Mengira itu peliharaannya, kamu menyerahkannya kepada si nenek, tapi ternyata hewan itu bukan miliknya. Maka kamu memutuskan membawanya.",
+        "kamu mendengar bunyi dari semak, dan karena penasaran, kamu memutuskan memeriksanya. Kamu menemukan seekor **{{pet}}** yang menatap matamu lekat-lekat lalu mulai mengikutimu. Maka kamu memutuskan mengadopsinya."
+      ],
+      "mountain": [
+        "suara kecil terdengar dari sela bebatuan. Kamu menemukan seekor **{{pet}}** terjepit di sebuah celah dan mengeluarkannya dengan hati-hati. Setelah itu ia tidak mau meninggalkanmu, dan kamu memutuskan mengadopsinya."
+      ],
+      "desert": [
+        "kamu berbagi air dengan seekor **{{pet}}** kehausan yang tergeletak di pasir. Ia menghabiskan seisi botol minummu, lalu mulai mengikutimu. Kamu memutuskan mengadopsinya."
+      ],
+      "swamp": [
+        "seekor **{{pet}}** berlumur lumpur meronta-ronta di tepi genangan. Kamu menariknya keluar, dan ia berterima kasih dengan mengibaskan badannya ke arahmu. Kamu memutuskan memeliharanya."
+      ],
+      "ruins": [
+        "seekor **{{pet}}** berjaga di antara batu-batu tua, seakan menunggu seseorang. Kamu menyodorkan sepotong roti, dan ia memutuskan bahwa yang ditunggunya adalah kamu."
+      ],
+      "plains": [
+        "kamu mendengar bunyi dari semak, dan karena penasaran, kamu memutuskan memeriksanya. Kamu menemukan seekor **{{pet}}** yang menatap matamu lekat-lekat lalu mulai mengikutimu. Maka kamu memutuskan mengadopsinya."
+      ],
+      "coast": [
+        "seekor **{{pet}}** yang basah kuyup keluar dari air dan mengeringkan diri dengan menempel di kakimu. Tampaknya ia bukan milik siapa pun, dan kamu memutuskan membawanya."
+      ],
+      "settlement": [
+        "seekor **{{pet}}** mengikutimu sejak rumah-rumah terakhir. Para warga bersumpah ia bukan milik siapa pun, agak terlalu cepat menurutmu. Kamu memutuskan memeliharanya."
+      ]
+    },
+    "givePetPlayer_f": {
+      "forest": [
+        "kamu melihat seorang nenek yang berusaha menurunkan seekor **{{pet}}** dari pohon. Kamu bersedia membantunya dan segera berhasil membujuk hewan itu turun. Mengira itu peliharaannya, kamu menyerahkannya kepada si nenek, tapi ternyata hewan itu bukan miliknya. Maka kamu memutuskan membawanya.",
+        "kamu mendengar bunyi dari semak, dan karena penasaran, kamu memutuskan memeriksanya. Kamu menemukan seekor **{{pet}}** yang menatap matamu lekat-lekat lalu mulai mengikutimu. Maka kamu memutuskan mengadopsinya."
+      ],
+      "mountain": [
+        "suara kecil terdengar dari sela bebatuan. Kamu menemukan seekor **{{pet}}** terjepit di sebuah celah dan mengeluarkannya dengan hati-hati. Setelah itu ia tidak mau meninggalkanmu, dan kamu memutuskan mengadopsinya."
+      ],
+      "desert": [
+        "kamu berbagi air dengan seekor **{{pet}}** kehausan yang tergeletak di pasir. Ia menghabiskan seisi botol minummu, lalu mulai mengikutimu. Kamu memutuskan mengadopsinya."
+      ],
+      "swamp": [
+        "seekor **{{pet}}** berlumur lumpur meronta-ronta di tepi genangan. Kamu menariknya keluar, dan ia berterima kasih dengan mengibaskan badannya ke arahmu. Kamu memutuskan memeliharanya."
+      ],
+      "ruins": [
+        "seekor **{{pet}}** berjaga di antara batu-batu tua, seakan menunggu seseorang. Kamu menyodorkan sepotong roti, dan ia memutuskan bahwa yang ditunggunya adalah kamu."
+      ],
+      "plains": [
+        "kamu mendengar bunyi dari semak, dan karena penasaran, kamu memutuskan memeriksanya. Kamu menemukan seekor **{{pet}}** yang menatap matamu lekat-lekat lalu mulai mengikutimu. Maka kamu memutuskan mengadopsinya."
+      ],
+      "coast": [
+        "seekor **{{pet}}** yang basah kuyup keluar dari air dan mengeringkan diri dengan menempel di kakimu. Tampaknya ia bukan milik siapa pun, dan kamu memutuskan membawanya."
+      ],
+      "settlement": [
+        "seekor **{{pet}}** mengikutimu sejak rumah-rumah terakhir. Para warga bersumpah ia bukan milik siapa pun, agak terlalu cepat menurutmu. Kamu memutuskan memeliharanya."
+      ]
+    },
+    "givePetGuild_m": {
+      "settlement": [
+        "kamu melihat sekelompok anak berdiri melingkar. Kamu mendekat dan mendapati mereka sedang menyiksa seekor **{{pet}}** kecil yang malang. Kamu mengusir mereka, tapi keadaannya terlalu parah. Kamu berhasil memulihkannya dan membiarkannya beristirahat sebentar di penampunganmu."
+      ]
+    },
+    "givePetGuild_f": {
+      "settlement": [
+        "kamu melihat sekelompok anak berdiri melingkar. Kamu mendekat dan mendapati mereka sedang menyiksa seekor **{{pet}}** kecil yang malang. Kamu mengusir mereka, tapi keadaannya terlalu parah. Kamu berhasil memulihkannya dan membiarkannya beristirahat sebentar di penampunganmu."
+      ]
+    }
+  },
+  "botFacts": {
+    "stories": {
+      "forest": [
+        "kamu melihat di kejauhan seorang pengemis bersandar pada batang pohon. Saat mendekat untuk memberinya sekeping koin, kamu mendengar ucapannya yang aneh, ia terus-menerus mengulang bahwa {{botFact}} kamu pun secepatnya menjauhi orang yang mencurigakan ini."
+      ]
+    }
+  },
+  "smallBad": {
+    "healthLost": {
+      "stories": {
+        "forest": [
+          "kakimu tersangkut akar. Karena terluka, kamu kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**.",
+          "kamu ditabrak keras oleh sekawanan babi hutan. Kamu bangun dengan susah payah, lalu melanjutkan perjalanan setelah kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "mountain": [
+          "sebuah batu menggelinding di bawah kakimu, dan kamu meluncur beberapa meter di atas pantat. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "desert": [
+          "kamu duduk untuk mengosongkan sepatu bot yang penuh pasir, tapi seekor kalajengking sudah lebih dulu memilih batu yang sama. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "swamp": [
+          "kamu terpeleset di papan basah dan jatuh ke lumpur. Sikumu menemukan satu-satunya batu di sekitar situ. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "ruins": [
+          "kamu bersandar pada tembok tua, yang lalu runtuh. Kamu keluar dari timbunan batu dengan badan penuh memar. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "plains": [
+          "kamu menginjak garu yang terlupa di rerumputan, dan gagangnya menghantam tepat di dahimu. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "coast": [
+          "kamu terpeleset di batu basah dan lututmu terbentur. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ],
+        "settlement": [
+          "sebuah jendela terbuka, dan sebuah pot bunga jatuh menimpa bahumu. Tak seorang pun menampakkan diri. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostHealth}**."
+        ]
+      }
+    },
+    "timeLost": {
+      "sleeping": {
+        "stories": {
+          "forest": [
+            "kelelahan karena perjalanan, kamu berbaring bersandar pada pohon untuk tidur sebentar. Kamu terbangun **{{amount}}** kemudian. {emote:effects.sleeping}"
+          ],
+          "mountain": [
+            "tanjakan itu sudah menghabisi kakimu. Kamu menyelip di antara dua batu dan tidur selama **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "desert": [
+            "berjalan di pasir membuatmu kehabisan tenaga. Kamu berbaring di ceruk bukit pasir dan tidur selama **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "swamp": [
+            "akhirnya kamu menemukan sepetak tanah kering. Kamu berbaring sejenak di sana, dan sejenak itu berlangsung **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "ruins": [
+            "kamu duduk di kaki tembok tua untuk beristirahat sebentar. Kamu terbangun **{{amount}}** kemudian. {emote:effects.sleeping}"
+          ],
+          "plains": [
+            "rumputnya tampak begitu empuk sampai kamu berbaring semenit di sana. Kamu terbangun **{{amount}}** kemudian, dengan sehelai rumput menempel di pipi. {emote:effects.sleeping}"
+          ],
+          "coast": [
+            "suara air meninabobokanmu. Kamu memejamkan mata sejenak dan tidur selama **{{amount}}**. {emote:effects.sleeping}"
+          ],
+          "settlement": [
+            "kamu menemukan setumpuk jerami di bawah naungan lumbung. Kamu tidur di sana selama **{{amount}}**, sampai pemiliknya mengusirmu. {emote:effects.sleeping}"
+          ]
+        }
+      },
+      "occupied": {
+        "stories": {
+          "forest": [
+            "kamu menginjak jebakan. Sesaat kemudian kamu sudah tergantung pada kakimu. Melepaskan diri dari jebakan ini bakal lama... kamu kehilangan **{{amount}}**. {emote:effects.occupied}",
+            "karena berjalan sambil melamun, kamu tidak melihat dahan di tanah. Kamu tersandung dan barang-barangmu berhamburan. Kamu kehilangan **{{amount}}**. {emote:effects.occupied}",
+            "kamu mendengar bunyi debum yang menggelegar dari balik belukar. Rasa penasaranmu tergelitik: kamu ingin tahu apa itu, lalu memeriksa daerah tersebut. Setelah **{{amount}}**, kamu menyerah tanpa menemukan atau memahami asal bunyi yang mengagetkanmu itu. {emote:effects.occupied}"
+          ],
+          "mountain": [
+            "tanah longsor menutup jalan setapak. Kamu butuh **{{amount}}** untuk membuka jalan di antara bebatuan. {emote:effects.occupied}"
+          ],
+          "desert": [
+            "sepatu botmu terbenam di pasir dan tidak mau keluar. Kamu menghabiskan **{{amount}}** menggali untuk mendapatkannya kembali. {emote:effects.occupied}"
+          ],
+          "swamp": [
+            "kamu terperosok ke lumpur sampai lutut. Kamu butuh **{{amount}}** untuk keluar, satu kaki demi satu kaki. {emote:effects.occupied}"
+          ],
+          "ruins": [
+            "tanda-tanda yang terukir di sebuah batu tua menarik perhatianmu. Kamu menghabiskan **{{amount}}** untuk memecahkannya: ternyata daftar belanja. {emote:effects.occupied}"
+          ],
+          "plains": [
+            "hujan mulai turun. Kamu bersiap lari agar tidak basah kuyup, tapi lalu melihat pelangi yang indah. Kamu lupa soal hujan dan larut dalam pemandangan itu selama **{{amount}}**. {emote:effects.occupied}",
+            "sekawanan domba menyeberangi jalan, satu per satu. Kamu menunggu **{{amount}}** sampai yang terakhir membulatkan tekad. {emote:effects.occupied}"
+          ],
+          "coast": [
+            "hujan mulai turun. Kamu bersiap lari agar tidak basah kuyup, tapi lalu melihat pelangi yang indah. Kamu lupa soal hujan dan larut dalam pemandangan itu selama **{{amount}}**. {emote:effects.occupied}",
+            "jala seorang nelayan kusut dan ia minta bantuanmu. Kamu menghabiskan **{{amount}}** mengurai simpulnya. {emote:effects.occupied}"
+          ],
+          "settlement": [
+            "seorang warga perempuan memintamu membantu menangkap ayam-ayamnya. Kamu menghabiskan **{{amount}}** mengejar mereka. {emote:effects.occupied}"
+          ]
+        }
+      }
+    },
+    "moneyLost": {
+      "stories": {
+        "forest": [
+          "seekor murai hinggap di tasmu, menyambar beberapa koin, lalu kabur bertengger di puncak pohon. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "mountain": [
+          "kantong uangmu lepas dari ikat pinggang dan memantul-mantul sampai ke dasar jurang. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "desert": [
+          "embusan angin mengangkat pasir dan membutakan matamu. Saat pasir turun, seseorang sudah berlari menjauh membawa sebagian koinmu. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "swamp": [
+          "kantong uangmu merosot dari sakumu dan lenyap ke dalam lumpur dengan bunyi yang aneh. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "ruins": [
+          "kamu membungkuk di atas lubang di antara dua batu, dan beberapa koin jatuh dari sakumu. Lama sekali kamu mendengarnya memantul. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "plains": [
+          "seekor kambing mengunyah tasmu saat kamu mengikat ulang tali sepatu. Ia sudah menelan beberapa koin sebelum kamu mengusirnya. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "coast": [
+          "kamu membungkuk di atas air untuk melihat seekor ikan, dan kantong uangmu memanfaatkannya untuk menyusul ikan itu. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ],
+        "settlement": [
+          "saat menembus kerumunan, kamu merasakan sebuah tangan menggerayangimu dengan cepat dan meringankan sakumu. Belum sempat kamu membalas, si pencopet sudah lenyap. Kamu kehilangan **{{amount, number}} {emote:unitValues.lostMoney}**."
+        ]
+      }
+    }
+  },
+  "findPotion": {
+    "stories": {
+      "forest": [
+        "kamu memutuskan sedikit memutar agar tidak perlu menyeberangi anak sungai. Saat itulah kamu menemukan...",
+        "kamu tersandung akar. Dengan geram, kamu menghantamnya keras-keras... Sepertinya itu bukan akar...",
+        "sebuah botol tergantung di dahan pada seutas tali. Kamu tidak lama-lama bertanya siapa yang menaruhnya di sana..."
+      ],
+      "mountain": [
+        "kamu memutuskan sedikit memutar agar tidak perlu menyeberangi anak sungai. Saat itulah kamu menemukan...",
+        "sebuah botol kecil terjepit di antara dua batu, pas dalam jangkauan tangan. Kamu mengulurkan lengan..."
+      ],
+      "desert": [
+        "sesuatu berkilau, setengah terkubur di pasir. Kamu menggali sedikit...",
+        "seorang penunggang unta menawarkan untuk menukar tempat teduhmu dengan sebuah botol. Kamu menyerahkan tempat teduh itu kepadanya..."
+      ],
+      "swamp": [
+        "kakimu membentur sesuatu di dasar genangan. Kamu memasukkan tangan ke lumpur sambil meringis...",
+        "seekor katak duduk di atas sebuah botol dan tidak berniat pergi. Kamu bernegosiasi sebentar..."
+      ],
+      "ruins": [
+        "kamu mengangkat ubin batu tua karena penasaran. Seseorang menyembunyikan sesuatu di bawahnya...",
+        "kamu mengorek sisa-sisa lemari tua di bawah sebidang tembok..."
+      ],
+      "plains": [
+        "kamu memutuskan sedikit memutar agar tidak perlu menyeberangi anak sungai. Saat itulah kamu menemukan...",
+        "sebuah orang-orangan sawah berkalung botol. Tidak ada yang melihat, ia pun tidak..."
+      ],
+      "coast": [
+        "sebuah botol mengapung di tepi air. Kamu menyingsingkan lengan baju dan menangkapnya...",
+        "seorang nelayan menarik sebuah botol di ujung kailnya. Kecewa dengan tangkapannya, ia memberikannya kepadamu..."
+      ],
+      "settlement": [
+        "kamu menemukan sebuah tempat tinggal dan menjelajahinya dengan cepat. Kamu memungut sebuah botol di sana lalu buru-buru pergi...",
+        "seorang warga perempuan sedang mengosongkan lotengnya dan menaruh sebuah botol di tanganmu sebelum kamu sempat menolak..."
+      ]
+    }
+  },
+  "findItem": {
+    "stories": {
+      "forest": [
+        "kamu memutuskan sedikit memutar agar tidak perlu menyeberangi anak sungai. Saat itulah kamu menemukan...",
+        "kamu tersandung akar. Dengan geram, kamu menghantamnya keras-keras... Sepertinya itu bukan akar...",
+        "kamu menendang tumpukan daun kering, dan jari kakimu membentur sesuatu yang keras..."
+      ],
+      "mountain": [
+        "kamu memutuskan sedikit memutar agar tidak perlu menyeberangi anak sungai. Saat itulah kamu menemukan...",
+        "sebuah benda terjepit di celah batu. Kamu menariknya sekuat tenaga..."
+      ],
+      "desert": [
+        "angin menyingkirkan sedikit pasir dan menyingkap ujung sebuah benda. Kamu menggali di sekitarnya..."
+      ],
+      "swamp": [
+        "sepatu botmu tersangkut sesuatu di dasar lumpur. Kamu menariknya dengan kedua tangan..."
+      ],
+      "ruins": [
+        "sebuah lubang di tembok tua pas ukurannya untuk menyembunyikan sesuatu. Kamu memasukkan tanganmu ke dalamnya..."
+      ],
+      "plains": [
+        "kamu memutuskan sedikit memutar agar tidak perlu menyeberangi anak sungai. Saat itulah kamu menemukan...",
+        "bajak seorang petani baru saja membentur sesuatu. Ia cuma ingin menyelesaikan ladangnya, jadi benda itu ia serahkan kepadamu..."
+      ],
+      "coast": [
+        "air telah mendamparkan sebuah benda di tepian. Kamu mengelapnya dengan lengan baju..."
+      ],
+      "settlement": [
+        "seorang warga mengira kamu pengantar barang dan menitipkan sebuah paket. Kamu mencoba menjelaskan, tapi pintunya sudah tertutup lagi..."
+      ]
+    }
+  },
+  "pet": {
+    "stories": {
+      "money_m": {
+        "forest": [
+          "Kamu mendapati **{{pet}}** terus mengendus ke arah sebuah semak. Kamu memutuskan untuk mengintip, dan melihatnya kembali membawa **{{amount, number}}** {emote:unitValues.money} membuatmu sangat gembira!"
+        ],
+        "mountain": [
+          "**{{pet}}** menyelinap di antara dua batu dan menggaruk-garuk cukup lama. Ia keluar membawa **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "desert": [
+          "**{{pet}}** menggali pasir sampai seluruh tubuhnya lenyap. Ia muncul lagi agak jauh membawa **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "swamp": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke air. Betapa terkejutnya kamu melihatnya keluar membawa kantong berisi **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "ruins": [
+          "**{{pet}}** mengendus tembok tua, mendorong sebuah batu, dan menemukan tempat persembunyian. Di sana kamu menemukan **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "plains": [
+          "Kamu melihat **{{pet}}** mengorek-ngorek rerumputan tinggi. Ia mengeluarkan **{{amount, number}}** {emote:unitValues.money}, yang kamu simpan untuk kelanjutan petualanganmu.",
+          "Kamu mendapati **{{pet}}** terus mengendus ke arah sebuah semak. Kamu memutuskan untuk mengintip, dan melihatnya kembali membawa **{{amount, number}}** {emote:unitValues.money} membuatmu sangat gembira!"
+        ],
+        "coast": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke air. Betapa terkejutnya kamu melihatnya keluar membawa kantong berisi **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "settlement": [
+          "**{{pet}}** memasang gaya lucu di depan sebuah rumah, dan penghuninya tidak tahan. Ia kembali membawa **{{amount, number}}** {emote:unitValues.money}!"
+        ]
+      },
+      "money_f": {
+        "forest": [
+          "Kamu mendapati **{{pet}}** terus mengendus ke arah sebuah semak. Kamu memutuskan untuk mengintip, dan melihatnya kembali membawa **{{amount, number}}** {emote:unitValues.money} membuatmu sangat gembira!"
+        ],
+        "mountain": [
+          "**{{pet}}** menyelinap di antara dua batu dan menggaruk-garuk cukup lama. Ia keluar membawa **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "desert": [
+          "**{{pet}}** menggali pasir sampai seluruh tubuhnya lenyap. Ia muncul lagi agak jauh membawa **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "swamp": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke air. Betapa terkejutnya kamu melihatnya keluar membawa kantong berisi **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "ruins": [
+          "**{{pet}}** mengendus tembok tua, mendorong sebuah batu, dan menemukan tempat persembunyian. Di sana kamu menemukan **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "plains": [
+          "Kamu melihat **{{pet}}** mengorek-ngorek rerumputan tinggi. Ia mengeluarkan **{{amount, number}}** {emote:unitValues.money}, yang kamu simpan untuk kelanjutan petualanganmu.",
+          "Kamu mendapati **{{pet}}** terus mengendus ke arah sebuah semak. Kamu memutuskan untuk mengintip, dan melihatnya kembali membawa **{{amount, number}}** {emote:unitValues.money} membuatmu sangat gembira!"
+        ],
+        "coast": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke air. Betapa terkejutnya kamu melihatnya keluar membawa kantong berisi **{{amount, number}}** {emote:unitValues.money}!"
+        ],
+        "settlement": [
+          "**{{pet}}** memasang gaya lucu di depan sebuah rumah, dan penghuninya tidak tahan. Ia kembali membawa **{{amount, number}}** {emote:unitValues.money}!"
+        ]
+      },
+      "item_m": {
+        "forest": [
+          "Kamu mendapati **{{pet}}** terus mengendus ke arah sebuah semak. Kamu memutuskan untuk mengintip, dan melihatnya kembali membawa sebuah **item** membuatmu sangat gembira!"
+        ],
+        "mountain": [
+          "**{{pet}}** menyelinap di antara dua batu dan menggaruk-garuk cukup lama. Ia keluar membawa sebuah **item**!"
+        ],
+        "desert": [
+          "**{{pet}}** menggali pasir sampai seluruh tubuhnya lenyap. Tak lama kemudian dia muncul lagi agak jauh dari situ sambil membawa sebuah **item**!"
+        ],
+        "swamp": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke dalam air. Betapa terkejutnya kamu saat melihatnya keluar lagi sambil membawa sebuah **item**!"
+        ],
+        "ruins": [
+          "**{{pet}}** mengendus sebuah tembok tua, mendorong sebuah batu, dan menemukan tempat persembunyian. Di dalamnya kamu menemukan sebuah **item**!"
+        ],
+        "plains": [
+          "Kamu melihat **{{pet}}** mengorek-ngorek rumput tinggi. Dia mengeluarkan sebuah **item** dari sana, yang bisa kamu simpan kalau mau untuk kelanjutan petualanganmu.",
+          "Kamu mendapati **{{pet}}** terus-menerus mengendus ke arah semak. Kamu memutuskan untuk menengoknya, dan hatimu girang melihatnya kembali membawa sebuah **item**!"
+        ],
+        "coast": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke dalam air. Betapa terkejutnya kamu saat melihatnya keluar lagi sambil membawa sebuah **item**!"
+        ],
+        "settlement": [
+          "**{{pet}}** berpose manis di depan sebuah rumah, dan penghuninya tak kuasa menolak. Dia kembali sambil membawa sebuah **item**!"
+        ]
+      },
+      "item_f": {
+        "forest": [
+          "Kamu mendapati **{{pet}}** terus-menerus mengendus ke arah semak. Kamu memutuskan untuk menengoknya, dan hatimu girang melihatnya kembali membawa sebuah **item**!"
+        ],
+        "mountain": [
+          "**{{pet}}** menyelinap di antara dua batu besar dan menggaruk-garuk cukup lama. Dia keluar sambil membawa sebuah **item**!"
+        ],
+        "desert": [
+          "**{{pet}}** menggali pasir sampai seluruh tubuhnya lenyap. Tak lama kemudian dia muncul lagi agak jauh dari situ sambil membawa sebuah **item**!"
+        ],
+        "swamp": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke dalam air. Betapa terkejutnya kamu saat melihatnya keluar lagi sambil membawa sebuah **item**!"
+        ],
+        "ruins": [
+          "**{{pet}}** mengendus sebuah tembok tua, mendorong sebuah batu, dan menemukan tempat persembunyian. Di dalamnya kamu menemukan sebuah **item**!"
+        ],
+        "plains": [
+          "Kamu melihat **{{pet}}** mengorek-ngorek rumput tinggi. Dia mengeluarkan sebuah **item** dari sana, yang bisa kamu simpan kalau mau untuk kelanjutan petualanganmu.",
+          "Kamu mendapati **{{pet}}** terus-menerus mengendus ke arah semak. Kamu memutuskan untuk menengoknya, dan hatimu girang melihatnya kembali membawa sebuah **item**!"
+        ],
+        "coast": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke dalam air. Betapa terkejutnya kamu saat melihatnya keluar lagi sambil membawa sebuah **item**!"
+        ],
+        "settlement": [
+          "**{{pet}}** berpose manis di depan sebuah rumah, dan penghuninya tak kuasa menolak. Dia kembali sambil membawa sebuah **item**!"
+        ]
+      },
+      "gainLove_m": {
+        "forest": [
+          "Kamu melempar sebatang kayu, dan **{{pet}}** membawakanmu dahan yang dua kali lebih besar daripada tubuhnya. Permainan ini mempererat ikatan kalian."
+        ],
+        "desert": [
+          "Kamu membangun istana pasir, lalu **{{pet}}** melompat ke atasnya. Kamu membangun satu lagi, dan dia melakukannya lagi. Permainan ini mempererat ikatan kalian."
+        ],
+        "swamp": [
+          "**{{pet}}** berguling-guling di lumpur, lalu menggosokkan badannya kepadamu supaya kamu ikut kebagian. Permainan ini mempererat ikatan kalian."
+        ],
+        "coast": [
+          "**{{pet}}** melompat ke air, mencipratimu, lalu mengulanginya lagi. Akhirnya kalian berdua basah kuyup. Permainan ini mempererat ikatan kalian."
+        ]
+      },
+      "gainLove_f": {
+        "forest": [
+          "Kamu melempar sebatang kayu, dan **{{pet}}** membawakanmu dahan yang dua kali lebih besar daripada tubuhnya. Permainan ini mempererat ikatan kalian."
+        ],
+        "desert": [
+          "Kamu membangun istana pasir, lalu **{{pet}}** melompat ke atasnya. Kamu membangun satu lagi, dan dia melakukannya lagi. Permainan ini mempererat ikatan kalian."
+        ],
+        "swamp": [
+          "**{{pet}}** berguling-guling di lumpur, lalu menggosokkan badannya kepadamu supaya kamu ikut kebagian. Permainan ini mempererat ikatan kalian."
+        ],
+        "coast": [
+          "**{{pet}}** melompat ke air, mencipratimu, lalu mengulanginya lagi. Akhirnya kalian berdua basah kuyup. Permainan ini mempererat ikatan kalian."
+        ]
+      },
+      "food_m": {
+        "forest": [
+          "Kamu mendapati **{{pet}}** terus-menerus mengendus ke arah semak. Kamu memutuskan untuk menengoknya, lalu kamu melihatnya kembali dengan **{{food}}** di mulutnya!"
+        ],
+        "mountain": [
+          "**{{pet}}** menyelinap di antara dua batu besar dan menggaruk-garuk cukup lama. Dia keluar sambil membawa **{{food}}**!"
+        ],
+        "desert": [
+          "**{{pet}}** menggali pasir sampai seluruh tubuhnya lenyap. Tak lama kemudian dia muncul lagi agak jauh dari situ sambil membawa **{{food}}**!"
+        ],
+        "swamp": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke dalam air. Betapa terkejutnya kamu saat melihatnya keluar lagi sambil membawa **{{food}}**!"
+        ],
+        "ruins": [
+          "**{{pet}}** mengendus sebuah tembok tua, mendorong sebuah batu, dan menemukan tempat persembunyian. Di dalamnya kamu menemukan **{{food}}**!"
+        ],
+        "plains": [
+          "Kamu mendapati **{{pet}}** terus-menerus mengendus ke arah semak. Kamu memutuskan untuk menengoknya, lalu kamu melihatnya kembali dengan **{{food}}** di mulutnya!"
+        ],
+        "coast": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke dalam air. Betapa terkejutnya kamu saat melihatnya keluar lagi sambil membawa **{{food}}**!"
+        ],
+        "settlement": [
+          "**{{pet}}** berpose manis di depan sebuah rumah, dan penghuninya tak kuasa menolak. Dia kembali sambil membawa **{{food}}**!"
+        ]
+      },
+      "food_f": {
+        "forest": [
+          "Kamu mendapati **{{pet}}** terus-menerus mengendus ke arah semak. Kamu memutuskan untuk menengoknya, lalu kamu melihatnya kembali dengan **{{food}}** di mulutnya!"
+        ],
+        "mountain": [
+          "**{{pet}}** menyelinap di antara dua batu besar dan menggaruk-garuk cukup lama. Dia keluar sambil membawa **{{food}}**!"
+        ],
+        "desert": [
+          "**{{pet}}** menggali pasir sampai seluruh tubuhnya lenyap. Tak lama kemudian dia muncul lagi agak jauh dari situ sambil membawa **{{food}}**!"
+        ],
+        "swamp": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke dalam air. Betapa terkejutnya kamu saat melihatnya keluar lagi sambil membawa **{{food}}**!"
+        ],
+        "ruins": [
+          "**{{pet}}** mengendus sebuah tembok tua, mendorong sebuah batu, dan menemukan tempat persembunyian. Di dalamnya kamu menemukan **{{food}}**!"
+        ],
+        "plains": [
+          "Kamu mendapati **{{pet}}** terus-menerus mengendus ke arah semak. Kamu memutuskan untuk menengoknya, lalu kamu melihatnya kembali dengan **{{food}}** di mulutnya!"
+        ],
+        "coast": [
+          "Tiba-tiba kamu melihat **{{pet}}** melompat ke dalam air. Betapa terkejutnya kamu saat melihatnya keluar lagi sambil membawa **{{food}}**!"
+        ],
+        "settlement": [
+          "**{{pet}}** berpose manis di depan sebuah rumah, dan penghuninya tak kuasa menolak. Dia kembali sambil membawa **{{food}}**!"
+        ]
+      },
+      "loseLife_m": {
+        "forest": [
+          "**{{pet}}** sepertinya ingin bermain dan menjatuhkan diri dari atas pohon. Sayangnya, bobotnya mematahkan dahan dan dia jatuh menimpamu. Kamu kehilangan **{{amount, number}}** {emote:unitValues.lostHealth}."
+        ]
+      },
+      "loseLife_f": {
+        "forest": [
+          "**{{pet}}** sepertinya ingin bermain dan menjatuhkan diri dari atas pohon. Sayangnya, bobotnya mematahkan dahan dan dia jatuh menimpamu. Kamu kehilangan **{{amount, number}}** {emote:unitValues.lostHealth}."
+        ]
+      },
+      "loseMoney_m": {
+        "mountain": [
+          "Saat kamu bermain dengan **{{pet}}**, dia menyenggolmu dan membuat kantong uangmu jatuh ke celah jurang. Mustahil mengambil kembali **{{amount, number}}** {emote:unitValues.lostMoney} itu!"
+        ],
+        "swamp": [
+          "Saat kamu bermain dengan **{{pet}}**, dia menyenggolmu dan membuat kantong uangmu jatuh ke lumpur. Mustahil mengambil kembali **{{amount, number}}** {emote:unitValues.lostMoney} itu!"
+        ],
+        "coast": [
+          "Saat kamu bermain dengan **{{pet}}**, dia menyenggolmu dan membuat kantong uangmu jatuh ke air. Mustahil mengambil kembali **{{amount, number}}** {emote:unitValues.lostMoney} itu!"
+        ]
+      },
+      "loseMoney_f": {
+        "mountain": [
+          "Saat kamu bermain dengan **{{pet}}**, dia menyenggolmu dan membuat kantong uangmu jatuh ke celah jurang. Mustahil mengambil kembali **{{amount, number}}** {emote:unitValues.lostMoney} itu!"
+        ],
+        "swamp": [
+          "Saat kamu bermain dengan **{{pet}}**, dia menyenggolmu dan membuat kantong uangmu jatuh ke lumpur. Mustahil mengambil kembali **{{amount, number}}** {emote:unitValues.lostMoney} itu!"
+        ],
+        "coast": [
+          "Saat kamu bermain dengan **{{pet}}**, dia menyenggolmu dan membuat kantong uangmu jatuh ke air. Mustahil mengambil kembali **{{amount, number}}** {emote:unitValues.lostMoney} itu!"
+        ]
+      },
+      "loseTime_m": {
+        "settlement": [
+          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** :clock2: dalam perjalananmu."
+        ]
+      },
+      "loseTime_f": {
+        "settlement": [
+          "Saat memasuki sebuah desa, kamu mendengar kabar burung tentang peliharaan mirip **{{pet}}** yang katanya menyerang warga. Begitu melihatmu, para penduduk jadi takut kepadamu dan peliharaanmu, dan kamu pun langsung diusir dari desa. Kejadian sial ini membuatmu kehilangan **{{amountDisplay}}** :clock2: dalam perjalananmu."
+        ]
+      },
+      "loseLove_m": {
+        "settlement": [
+          "Saat mendekati sebuah lapak, **{{pet}}** terus menatap makanan yang tergeletak di atas sebuah papan. Meski dia memintanya, kamu memutuskan untuk melanjutkan perjalanan. **{{pet}}** pendendam, dan kepercayaannya kepadamu sedikit berkurang."
+        ]
+      },
+      "loseLove_f": {
+        "settlement": [
+          "Saat mendekati sebuah lapak, **{{pet}}** terus menatap makanan yang tergeletak di atas sebuah papan. Meski dia memintanya, kamu memutuskan untuk melanjutkan perjalanan. **{{pet}}** pendendam, dan kepercayaannya kepadamu sedikit berkurang."
+        ]
+      }
+    }
+  },
+  "class": {
+    "attack": {
+      "winObject": {
+        "forest": [
+          "kamu memutuskan untuk bersandar di sebatang pohon. Saat duduk, kamu merasakan nyeri tajam menusuk punggungmu. Kamu bangkit secepat kilat dan menemukan apa yang menggoresmu:"
+        ]
+      },
+      "winWeapon": {
+        "ruins": [
+          "kamu menemukan sebuah benteng tua yang sudah runtuh. Karena selalu mencari perlengkapan, kamu memutuskan untuk menggeledahnya. Setelah melihat-lihat sebentar, tampaknya hanya gudang senjata yang masih utuh. Di dalamnya, di antara barang-barang berkarat yang tak bisa dipakai, kamu menemukan sebuah senjata yang sepertinya masih dalam kondisi baik."
+        ]
+      }
+    },
+    "defense": {
+      "winPotion": {
+        "forest": [
+          "terdengar bunyi benturan keras di belakangmu. Kamu berbalik dengan cepat, dan tampak seorang lelaki tua terkapar di tanah di bawah sebuah pohon. Kamu lega melihat dia masih hidup, karena dia mengerang pelan. Lalu kamu menyadari bahwa sebuah peti penuh ramuan yang semuanya sama ikut jatuh bersamanya. Mengingat tubuh serapuh itu mustahil selamat tanpanya, kamu menyimpulkan bahwa itu adalah ramuan yang meningkatkan daya tahan tubuh manusia. Tak mau melewatkan kesempatan seperti ini, kamu menyambar satu-satunya botol yang masih utuh lalu kabur dari tempat itu, tanpa memedulikan rintihan si kakek yang makin lemah."
+        ]
+      },
+      "winArmor": {
+        "ruins": [
+          "kamu menemukan sebuah benteng tua yang sudah runtuh. Karena selalu mencari perlengkapan, kamu memutuskan untuk menggeledahnya. Setelah melihat-lihat sebentar, tampaknya hanya ruang zirah yang masih utuh. Di dalamnya, di antara barang-barang berkarat yang tak bisa dipakai, kamu menemukan sebuah zirah yang sepertinya masih dalam kondisi baik."
+        ]
+      }
+    },
+    "basic": {
+      "winItem": {
+        "forest": [
+          "kamu membantu seorang penebang kayu memuat kayunya. Sebagai tanda terima kasih, dia memberimu sebuah item yang ditemukannya di kaki pohon."
+        ],
+        "mountain": [
+          "kamu membantu seorang gembala menurunkan kambing yang bertengger di atas batu. Dia berterima kasih dengan memberimu sebuah item yang ditemukannya di gunung."
+        ],
+        "desert": [
+          "kamu berbagi kantong airmu dengan seorang pengelana yang kehausan. Dia merogoh tasnya dan memberimu sebuah item sebagai gantinya."
+        ],
+        "swamp": [
+          "sebuah gerobak terjebak di lumpur, dan kamu membantu kusirnya mengeluarkannya. Dengan lega, dia memberimu sebuah item dari muatannya."
+        ],
+        "coast": [
+          "beberapa nelayan memintamu membantu menarik jaring yang terlalu berat. Tak ada seekor ikan pun di dalamnya, hanya sebuah item yang mereka serahkan kepadamu."
+        ],
+        "settlement": [
+          "kamu berpapasan dengan sekelompok anak yang sedang bermain kejar-kejaran. Salah satunya menabrakmu lalu menangis. Orang tuanya mendekat dan memohon maaf darimu, kamu memaafkan mereka, dan mereka memberimu sebuah item yang mungkin berguna bagimu.",
+          "kamu melihat kerumunan orang. Karena ingin tahu apa yang terjadi, kamu menerobos kerumunan itu dan menemukan sebuah item berlumuran darah yang tak berani disentuh siapa pun. Kamu pergi seolah tak terjadi apa-apa dengan item itu di tanganmu."
+        ]
+      }
+    },
+    "other": {
+      "winItem": {
+        "forest": [
+          "kamu memutuskan untuk bersandar di sebatang pohon. Saat duduk, kamu merasakan nyeri tajam di punggungmu. Kamu cepat-cepat bangkit dan menemukan... sebuah item!"
+        ],
+        "plains": [
+          "kamu melihat suatu bentuk di dalam parit. Karena penasaran, kamu mendekatinya, dan ternyata itu sebuah item yang mungkin berguna untuk kelanjutan petualanganmu..."
+        ]
+      },
+      "winHealth": {
+        "plains": [
+          "kamu tertabrak sebuah gerobak bajak. Pemiliknya memanggilmu, meminta maaf sambil berkata bahwa dia tidak melihatmu karena perawakanmu yang ringkih, lalu menawarimu sedikit bekal. Kamu mengisi perut sebentar lalu melanjutkan perjalanan. Kamu mendapat **{{amount, number}} {emote:unitValues.health}**."
+        ]
+      }
+    }
+  },
+  "findMission": {
+    "intrigue": {
+      "forest": [
+        "kamu melewati sebuah pondok yang tampak terbengkalai dan mengobrak-abrik tumpukan kertas di depan pintunya. Di sana kamu menemukan tawaran misi. Kamu memberanikan diri dan langsung berangkat mengerjakannya:"
+      ],
+      "mountain": [
+        "selembar kertas terjepit di bawah batu, di tepi jalan setapak. Isinya sebuah misi yang belum diambil siapa pun:"
+      ],
+      "desert": [
+        "sebuah tenda berdiri di tengah pasir. Penghuninya kebetulan sedang mencari orang untuk sebuah misi:"
+      ],
+      "swamp": [
+        "selembar kertas misi terpaku pada tiang yang setengah terbenam di lumpur. Sepertinya belum ada yang berani datang mencabutnya:"
+      ],
+      "ruins": [
+        "seseorang mengukir sebuah misi di tembok tua. Batunya sangat kuno, tapi ukirannya masih sangat baru:"
+      ],
+      "plains": [
+        "seorang petani menitipkan sebuah misi kepadamu sambil bertumpu pada garpu jeraminya:"
+      ],
+      "coast": [
+        "sebuah botol terapung sampai ke kakimu, dengan pesan di dalamnya. Ini bukan permintaan tolong, melainkan sebuah misi:"
+      ],
+      "settlement": [
+        "sebuah pengumuman terpaku di pintu sebuah rumah. Isinya menawarkan misi kepada siapa saja yang mau mengerjakannya:"
+      ]
+    }
+  },
+  "shop": {
+    "intro_m": {
+      "forest": [
+        "Saat beristirahat sejenak sambil bersandar di pohon, seseorang menghampirimu dan memperkenalkan diri sebagai pedagang keliling. Pedagang bernama {{name}} ini sepertinya punya tawaran yang menggiurkan."
+      ],
+      "mountain": [
+        "Di tengah tanjakan, {{name}} menggelar lapaknya dan menunggu para pengelana yang kehabisan napas. Pedagang ini pandai memilih waktu dan memberimu penawaran khusus."
+      ],
+      "desert": [
+        "Sebuah tenda warna-warni berdiri di tengah pasir. {{name}}, seorang pedagang keliling, mengajakmu masuk dan memberimu penawaran khusus."
+      ],
+      "swamp": [
+        "Gerobak {{name}} terbenam di lumpur sampai ke porosnya. Sambil menunggu bantuan, pedagang keliling ini memberimu penawaran khusus."
+      ],
+      "ruins": [
+        "{{name}} membuka lapaknya di dekat tembok tua, terlindung dari angin. Pedagang keliling ini memberimu penawaran khusus."
+      ],
+      "plains": [
+        "{{name}} membiarkan keledainya merumput di samping gerobaknya. Pedagang keliling ini melambai kepadamu dan memberimu penawaran khusus."
+      ],
+      "coast": [
+        "Sebuah perahu penuh barang dagangan tertambat di tepi air. {{name}}, seorang pedagang keliling, melambai memintamu mendekat dan memberimu penawaran khusus."
+      ],
+      "settlement": [
+        "Warga berdesakan di sekeliling gerobak {{name}}. Begitu melihatmu, pedagang keliling ini memberimu penawaran khusus."
+      ]
+    },
+    "intro_f": {
+      "forest": [
+        "Saat beristirahat sejenak sambil bersandar di pohon, seseorang menghampirimu dan memperkenalkan diri sebagai pedagang keliling. Pedagang bernama {{name}} ini sepertinya punya tawaran yang menggiurkan."
+      ],
+      "mountain": [
+        "Di tengah tanjakan, {{name}} menggelar lapaknya dan menunggu para pengelana yang kehabisan napas. Pedagang ini pandai memilih waktu dan memberimu penawaran khusus."
+      ],
+      "desert": [
+        "Sebuah tenda warna-warni berdiri di tengah pasir. {{name}}, seorang pedagang keliling, mengajakmu masuk dan memberimu penawaran khusus."
+      ],
+      "swamp": [
+        "Gerobak {{name}} terbenam di lumpur sampai ke porosnya. Sambil menunggu bantuan, pedagang keliling ini memberimu penawaran khusus."
+      ],
+      "ruins": [
+        "{{name}} membuka lapaknya di dekat tembok tua, terlindung dari angin. Pedagang keliling ini memberimu penawaran khusus."
+      ],
+      "plains": [
+        "{{name}} membiarkan keledainya merumput di samping gerobaknya. Pedagang keliling ini melambai kepadamu dan memberimu penawaran khusus."
+      ],
+      "coast": [
+        "Sebuah perahu penuh barang dagangan tertambat di tepi air. {{name}}, seorang pedagang keliling, melambai memintamu mendekat dan memberimu penawaran khusus."
+      ],
+      "settlement": [
+        "Warga berdesakan di sekeliling gerobak {{name}}. Begitu melihatmu, pedagang keliling ini memberimu penawaran khusus."
+      ]
+    }
+  },
+  "epicItemShop": {
+    "intro": {
+      "forest": [
+        "Saat beristirahat singkat di bawah pohon, muncul sosok misterius. Dialah Aldéric si pedagang barang antik, pengembara pemburu barang ganjil, yang siap memikatmu dengan tawaran menggiurkan.",
+        "Saat beristirahat di bawah naungan pohon besar, seorang pria berwibawa menyapamu dengan senyum ramah. Dialah Aldéric si pedagang barang antik, saudagar ternama. Setelannya mengingatkan pada zaman yang sudah lewat, dan dia dengan hati-hati memperlihatkan koleksi benda kuno yang dipajang di gerobaknya."
+      ],
+      "mountain": [
+        "Aldéric si pedagang barang antik mengganjal keretanya dengan sebuah batu di tengah lereng. Dia memintamu untuk sama sekali tidak menyentuh batu itu, lalu memperlihatkan salah satu harta karunnya."
+      ],
+      "desert": [
+        "Sebuah bayangan memanjang di atas pasir dan berhenti di depanmu. Itu bayangan Aldéric si pedagang barang antik, yang sudah berjam-jam mendorong keretanya dan akan sangat senang kalau muatannya berkurang."
+      ],
+      "ruins": [
+        "Aldéric si pedagang barang antik sedang mengamati tembok tua dengan kaca pembesar. Dengan berat hati dia berpaling saat melihatmu, lalu memperlihatkan sebuah benda yang jauh lebih terawat."
+      ],
+      "coast": [
+        "Aldéric si pedagang barang antik sedang menjemur harta karunnya di tepi air, setelah penyeberangan yang agak basah. Salah satunya mungkin saja menarik minatmu."
+      ]
+    }
+  },
+  "dwarfPetFan": {
+    "intro": {
+      "forest": [
+        "Angin berembus lembut di dataran tinggi yang mengelilingi Gunung Célestrum ketika tiba-tiba sebuah suara serak memanggilmu. Talvar sang Pelindung muncul dari rimbunan pohon, tas kulit usangnya menggembung berisi biji-bijian dan obat untuk makhluk yang terluka. Wajah keriputnya berseri saat kamu mendekat.",
+        "Di hutan dekat Gunung Célestrum, belasan tupai mengekor berderet di belakang seorang kurcaci tua. Talvar si Sahabat Satwa berhenti di sampingmu, begitu juga para tupai."
+      ],
+      "mountain": [
+        "Udara bersih pegunungan memenuhi paru-parumu saat kamu berjalan di bawah naungan Gunung Célestrum. Tiba-tiba sebuah siulan merdu menarik perhatianmu: Talvar sang Bijak muncul dari lembah kecil, ditemani sekawanan kupu-kupu warna-warni yang menari di sekitar janggut peraknya.",
+        "Seorang kurcaci tua menuruni lereng sambil menggendong anak kambing, dengan induknya mengikuti di belakang. Talvar sang Pelindung menurunkan si kecil, memperhatikannya berlari pergi, lalu menyapamu dengan senyum lebar."
+      ],
+      "plains": [
+        "Angin berembus lembut di dataran tinggi yang mengelilingi Gunung Célestrum ketika tiba-tiba sebuah suara serak memanggilmu. Talvar sang Pelindung muncul dari rimbunan pohon, tas kulit usangnya menggembung berisi biji-bijian dan obat untuk makhluk yang terluka. Wajah keriputnya berseri saat kamu mendekat.",
+        "Di dataran bergelombang yang terbentang di sekitar Gunung Célestrum, kamu melihat sosok bungkuk yang berjalan ke arahmu dengan sedikit terpincang. Talvar si Baik Hati, yang terkenal di seluruh wilayah karena pengabdiannya kepada kaum hewan, menyapamu dengan lambaian ramah tangannya yang berbonggol."
+      ]
+    }
+  },
+  "petFood": {
+    "intro": {
+      "badSmell_male": {
+        "forest": [
+          "Teman setiamu mendadak berhenti, cuping hidungnya bergetar. Telinganya tegak saat mencium bau memuakkan yang keluar dari semak belukar yang gelap. Sesuatu yang busuk teronggok di sana, mungkin sudah terbengkalai berhari-hari, dan peliharaanmu tampak terpikat oleh bau yang akan membuat banyak makhluk mundur."
+        ],
+        "mountain": [
+          "Teman setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari celah di antara dua batu besar. Di saat kamu pasti akan mundur, peliharaanmu justru tampak terpikat."
+        ],
+        "desert": [
+          "Teman setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan naik dari pasir, tempat sesuatu telah dikubur, tapi kurang dalam. Di saat kamu pasti akan mundur, peliharaanmu justru tampak terpikat."
+        ],
+        "swamp": [
+          "Teman setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan naik dari sebuah genangan, jauh lebih parah daripada bau genangan itu sendiri. Di saat kamu pasti akan mundur, peliharaanmu justru tampak terpikat."
+        ],
+        "ruins": [
+          "Teman setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari ruang bawah tanah tua yang ambruk. Di saat kamu pasti akan mundur, peliharaanmu justru tampak terpikat."
+        ],
+        "plains": [
+          "Teman setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari tumpukan jerami. Di saat kamu pasti akan mundur, peliharaanmu justru tampak terpikat."
+        ],
+        "coast": [
+          "Teman setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari jaring yang terlupakan di tepi air. Di saat kamu pasti akan mundur, peliharaanmu justru tampak terpikat."
+        ],
+        "settlement": [
+          "Teman setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari sebuah tong di belakang rumah. Di saat kamu pasti akan mundur, peliharaanmu justru tampak terpikat."
+        ]
+      },
+      "badSmell_female": {
+        "forest": [
+          "Sahabat setiamu mendadak berhenti, cuping hidungnya bergetar. Telinganya tegak saat mencium bau memuakkan yang keluar dari semak belukar yang gelap. Sesuatu yang busuk teronggok di sana, mungkin sudah terbengkalai berhari-hari, dan hewan itu tampak terpikat oleh bau yang akan membuat banyak makhluk mundur."
+        ],
+        "mountain": [
+          "Sahabat setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari celah di antara dua batu besar. Di saat kamu pasti akan mundur, hewan itu justru tampak terpikat."
+        ],
+        "desert": [
+          "Sahabat setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan naik dari pasir, tempat sesuatu telah dikubur, tapi kurang dalam. Di saat kamu pasti akan mundur, hewan itu justru tampak terpikat."
+        ],
+        "swamp": [
+          "Sahabat setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan naik dari sebuah genangan, jauh lebih parah daripada bau genangan itu sendiri. Di saat kamu pasti akan mundur, hewan itu justru tampak terpikat."
+        ],
+        "ruins": [
+          "Sahabat setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari ruang bawah tanah tua yang ambruk. Di saat kamu pasti akan mundur, hewan itu justru tampak terpikat."
+        ],
+        "plains": [
+          "Sahabat setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari tumpukan jerami. Di saat kamu pasti akan mundur, hewan itu justru tampak terpikat."
+        ],
+        "coast": [
+          "Sahabat setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari jaring yang terlupakan di tepi air. Di saat kamu pasti akan mundur, hewan itu justru tampak terpikat."
+        ],
+        "settlement": [
+          "Sahabat setiamu berhenti, cuping hidungnya bergetar. Bau yang mengerikan keluar dari sebuah tong di belakang rumah. Di saat kamu pasti akan mundur, hewan itu justru tampak terpikat."
+        ]
+      },
+      "vegetarian_male": {
+        "forest": [
+          "Peliharaan setiamu memperlambat langkah dan memiringkan kepala, penasaran dengan rimbunan semak lebat di tepi jalan setapak. Di antara rumput liar dan pakis keperakan, sepertinya ada sesuatu yang bisa dimakan yang terlihat olehnya di balik tanaman itu."
+        ],
+        "mountain": [
+          "Peliharaan setiamu memperlambat langkah dan memiringkan kepala, penasaran dengan beberapa tanaman yang menempel di batu. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "desert": [
+          "Peliharaan setiamu memperlambat langkah dan memiringkan kepala, penasaran dengan segerumbul hijau yang menyembul dari pasir. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "swamp": [
+          "Peliharaan setiamu memperlambat langkah dan memiringkan kepala, penasaran dengan tanaman yang tumbuh di tepi genangan. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "ruins": [
+          "Peliharaan setiamu memperlambat langkah dan memiringkan kepala, penasaran dengan sebuah kebun kuno di antara dua tembok yang roboh. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "plains": [
+          "Peliharaan setiamu memperlambat langkah dan memiringkan kepala, penasaran dengan sepetak sayuran yang tak dijaga siapa pun. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "coast": [
+          "Peliharaan setiamu memperlambat langkah dan memiringkan kepala, penasaran dengan beberapa tanaman yang tumbuh di tepi air. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "settlement": [
+          "Peliharaan setiamu memperlambat langkah dan memiringkan kepala, penasaran dengan sebuah kebun sayur, tepat di balik pagar. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ]
+      },
+      "vegetarian_female": {
+        "forest": [
+          "Hewan peliharaanmu memperlambat langkah dan memiringkan kepala, penasaran dengan rimbunan semak lebat di tepi jalan setapak. Di antara rumput liar dan pakis keperakan, sepertinya ada sesuatu yang bisa dimakan yang terlihat olehnya di balik tanaman itu."
+        ],
+        "mountain": [
+          "Hewan peliharaanmu memperlambat langkah dan memiringkan kepala, penasaran dengan beberapa tanaman yang menempel di batu. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "desert": [
+          "Hewan peliharaanmu memperlambat langkah dan memiringkan kepala, penasaran dengan segerumbul hijau yang menyembul dari pasir. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "swamp": [
+          "Hewan peliharaanmu memperlambat langkah dan memiringkan kepala, penasaran dengan tanaman yang tumbuh di tepi genangan. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "ruins": [
+          "Hewan peliharaanmu memperlambat langkah dan memiringkan kepala, penasaran dengan sebuah kebun kuno di antara dua tembok yang roboh. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "plains": [
+          "Hewan peliharaanmu memperlambat langkah dan memiringkan kepala, penasaran dengan sepetak sayuran yang tak dijaga siapa pun. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "coast": [
+          "Hewan peliharaanmu memperlambat langkah dan memiringkan kepala, penasaran dengan beberapa tanaman yang tumbuh di tepi air. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ],
+        "settlement": [
+          "Hewan peliharaanmu memperlambat langkah dan memiringkan kepala, penasaran dengan sebuah kebun sayur, tepat di balik pagar. Sepertinya dia melihat sesuatu untuk dimakan di sana."
+        ]
+      },
+      "meat_male": {
+        "forest": [
+          "Temanmu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada semak yang baru saja bergerak. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "mountain": [
+          "Temanmu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada sebuah bayangan di antara dua batu besar. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "desert": [
+          "Temanmu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada sebuah lubang di pasir. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "swamp": [
+          "Temanmu berhenti seketika, otot-ototnya menegang, menatap tajam layaknya pemangsa ke genangan air yang berkilauan di bawah matahari terbenam. Bibirnya sedikit tersingkap, memperlihatkan taring-taring tajam, sementara dia mengendus udara dengan konsentrasi penuh. Jelas dia telah menemukan mangsa..."
+        ],
+        "ruins": [
+          "Temanmu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada sebuah lubang di kaki tembok tua. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "plains": [
+          "Temanmu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada rumput tinggi yang baru saja bergerak. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "coast": [
+          "Temanmu berhenti seketika, otot-ototnya menegang, menatap tajam layaknya pemangsa ke genangan air yang berkilauan di bawah matahari terbenam. Bibirnya sedikit tersingkap, memperlihatkan taring-taring tajam, sementara dia mengendus udara dengan konsentrasi penuh. Jelas dia telah menemukan mangsa..."
+        ],
+        "settlement": [
+          "Temanmu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada jendela dapur yang terbuka. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ]
+      },
+      "meat_female": {
+        "forest": [
+          "Hewan setiamu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada semak yang baru saja bergerak. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "mountain": [
+          "Hewan setiamu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada sebuah bayangan di antara dua batu besar. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "desert": [
+          "Hewan setiamu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada sebuah lubang di pasir. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "swamp": [
+          "Hewan setiamu berhenti seketika, otot-ototnya menegang, menatap tajam layaknya pemangsa ke genangan air yang berkilauan di bawah matahari terbenam. Bibirnya sedikit tersingkap, memperlihatkan taring-taring tajam, sementara dia mengendus udara dengan konsentrasi penuh. Jelas dia telah menemukan mangsa..."
+        ],
+        "ruins": [
+          "Hewan setiamu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada sebuah lubang di kaki tembok tua. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "plains": [
+          "Hewan setiamu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada rumput tinggi yang baru saja bergerak. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ],
+        "coast": [
+          "Hewan setiamu berhenti seketika, otot-ototnya menegang, menatap tajam layaknya pemangsa ke genangan air yang berkilauan di bawah matahari terbenam. Bibirnya sedikit tersingkap, memperlihatkan taring-taring tajam, sementara dia mengendus udara dengan konsentrasi penuh. Jelas dia telah menemukan mangsa..."
+        ],
+        "settlement": [
+          "Hewan setiamu berhenti seketika, otot-ototnya menegang, tatapannya terpaku pada jendela dapur yang terbuka. Bibirnya sedikit tersingkap. Jelas dia melihat sesuatu yang menggugah selera..."
+        ]
+      }
+    },
+    "outcomes": {
+      "found_by_player_male": {
+        "forest": [
+          "Kamu mendekat dengan hati-hati, dan setelah menyibak ranting-ranting serta menggeledah setiap sudut dengan teliti selama **{{time}}** {emote:effects.occupied}, akhirnya kamu mendapatkan **{{foodName}}**. Kamu memberikannya kepada temanmu, yang menerimanya dengan penuh rasa terima kasih dan melahap hadiah itu sambil menggeram puas."
+        ]
+      },
+      "found_by_player_female": {
+        "forest": [
+          "Kamu mendekat dengan hati-hati, dan setelah menyibak ranting-ranting serta menggeledah setiap sudut dengan teliti selama **{{time}}** {emote:effects.occupied}, akhirnya kamu mendapatkan **{{foodName}}**. Kamu memberikannya kepada sahabat setiamu, yang menerimanya dengan penuh rasa terima kasih dan melahap hadiah itu sambil menggeram puas."
+        ]
+      },
+      "found_by_pet_male": {
+        "forest": [
+          "Peliharaanmu melesat dengan lompatan lincah dan menghilang sejenak di semak belukar. Tak lama kemudian dia kembali kepadamu, berlari kecil dengan bangga dan penuh kemenangan, sambil menggigit **{{foodName}}** dengan hati-hati. Matanya berbinar bangga saat dia duduk menikmati temuannya dengan suara kunyahan yang penuh semangat."
+        ]
+      },
+      "found_by_pet_female": {
+        "forest": [
+          "Hewanmu melesat dengan lompatan lincah dan menghilang sejenak di semak belukar. Tak lama kemudian dia kembali kepadamu, berlari kecil dengan bangga dan penuh kemenangan, sambil menggigit **{{foodName}}** dengan hati-hati. Matanya berbinar bangga saat dia duduk menikmati temuannya dengan suara kunyahan yang penuh semangat."
+        ]
+      },
+      "found_anyway_male": {
+        "forest": [
+          "Tepat ketika kamu hendak melanjutkan perjalanan tanpa memedulikan gangguan itu lagi, teman setiamu tiba-tiba menerjang ke semak-semak di sekitar. Dia keluar dengan penuh kemenangan membawa **{{foodName}}**, yang langsung dilahapnya dengan rakus sambil mengibas-ngibaskan ekor dengan puas."
+        ],
+        "plains": [
+          "Tepat ketika kamu hendak melanjutkan perjalanan tanpa memedulikan gangguan itu lagi, teman setiamu tiba-tiba menerjang ke semak-semak di sekitar. Dia keluar dengan penuh kemenangan membawa **{{foodName}}**, yang langsung dilahapnya dengan rakus sambil mengibas-ngibaskan ekor dengan puas."
+        ]
+      },
+      "found_anyway_female": {
+        "forest": [
+          "Tepat ketika kamu hendak melanjutkan perjalanan tanpa memedulikan gangguan itu lagi, sahabat setiamu tiba-tiba menerjang ke semak-semak di sekitar. Dia keluar dengan penuh kemenangan membawa **{{foodName}}**, yang langsung dilahapnya dengan rakus sambil mengibas-ngibaskan ekor dengan puas."
+        ],
+        "plains": [
+          "Tepat ketika kamu hendak melanjutkan perjalanan tanpa memedulikan gangguan itu lagi, sahabat setiamu tiba-tiba menerjang ke semak-semak di sekitar. Dia keluar dengan penuh kemenangan membawa **{{foodName}}**, yang langsung dilahapnya dengan rakus sambil mengibas-ngibaskan ekor dengan puas."
+        ]
+      },
+      "player_failed": {
+        "forest": [
+          "Kamu menghabiskan **{{time}}** {emote:effects.occupied} yang melelahkan untuk menyisir sekitar dengan teliti, menyibak semak berduri, membalik batu dan tunggul lapuk, tapi sekeras apa pun usahamu, kamu tidak menemukan apa pun yang berharga. Waktu yang terpakai itu ternyata sama sia-sianya dengan berburu harta di peti kosong."
+        ]
+      },
+      "pet_failed_male": {
+        "forest": [
+          "Temanmu menerjang semak belukar dengan penuh tekad, tapi tak lama kemudian kembali dengan langkah berat, telinga terkulai dan ekor menjuntai. Tatapan kecewa dan rengekannya mengungkapkan kegagalannya: jejak itu ternyata tak membuahkan hasil, dan usahanya hanya berujung pahit."
+        ]
+      },
+      "pet_failed_female": {
+        "forest": [
+          "Sahabatmu menerjang semak belukar dengan penuh tekad, tapi tak lama kemudian kembali dengan langkah berat, telinga terkulai dan ekor menjuntai. Tatapan kecewa dan rengekannya mengungkapkan kegagalannya: jejak itu ternyata tak membuahkan hasil, dan usahanya hanya berujung pahit."
+        ]
+      }
+    },
+    "foodNames": {
+      "badSmell": {
+        "swamp": [
+          "seekor ikan mati bersisik kehijauan yang mengapung di genangan keruh"
+        ]
+      },
+      "goodSmell": {
+        "ruins": [
+          "sebuah éclair cokelat yang tertinggal di atas tembok batu rendah"
+        ],
+        "plains": [
+          "sebuah pir manis dan berair yang jatuh dari kebun buah terbengkalai"
+        ],
+        "settlement": [
+          "sebuah éclair cokelat yang tertinggal di atas tembok batu rendah"
+        ]
+      },
+      "vegetarian": {
+        "forest": [
+          "segenggam beri liar yang penuh sari manis",
+          "sebuah jamur hutan berkilau tembaga yang tumbuh di bawah pohon ek tua",
+          "sebuah apel merah terang yang jatuh dari pohon apel yang tumbuh sendirian",
+          "beberapa kacang hazel yang baru jatuh dari kulit berdurinya",
+          "tunas pakis musim semi yang bisa dimakan"
+        ],
+        "mountain": [
+          "segenggam bilberi yang tumbuh di antara dua batu besar"
+        ],
+        "desert": [
+          "segenggam kurma yang sudah matang",
+          "sepotong kaktus berair, tanpa satu duri pun"
+        ],
+        "swamp": [
+          "sebatang gelagah yang empuk dan manis"
+        ],
+        "ruins": [
+          "sebuah buah ara matang, jatuh dari pohon yang tumbuh di antara batu-batu tua"
+        ],
+        "plains": [
+          "segenggam beri liar yang penuh sari manis",
+          "sebuah apel merah terang yang jatuh dari pohon apel yang tumbuh sendirian",
+          "setongkol jagung keemasan yang terlupakan di ladang setelah panen",
+          "beberapa lembar selada renyah yang dipetik paksa dari kebun sayur"
+        ],
+        "coast": [
+          "segumpal rumput laut yang sangat segar"
+        ],
+        "settlement": [
+          "beberapa lembar selada renyah yang dipetik paksa dari kebun sayur"
+        ]
+      },
+      "meat": {
+        "forest": [
+          "seekor ikan keperakan yang masih menggelepar di air sungai kecil yang jernih"
+        ],
+        "desert": [
+          "seekor kadal yang terkantuk-kantuk di atas batu hangat"
+        ],
+        "swamp": [
+          "seekor katak yang gemuk"
+        ],
+        "coast": [
+          "seekor ikan keperakan yang masih menggelepar di air sungai kecil yang jernih",
+          "segenggam kerang hijau yang masih tertutup"
+        ],
+        "settlement": [
+          "seiris ham asap yang tergantung di gudang makanan yang terbuka"
+        ]
+      }
+    }
+  },
+  "badPet": {
+    "intro_male": {
+      "forest": [
+        "Sebatang pohon menggerutu saat kamu lewat. Seorang kurcaci dengan janggut penuh daun turun begitu melihat **{{pet}}**. Moltiar memungut dahan besar dan menimang-nimangnya sambil menatap temanmu."
+      ],
+      "mountain": [
+        "Muncul dari balik gugusan batu, seorang kurcaci bermata liar berdiri di depanmu, menghalangi jalanmu. Tangan kanannya masih menyimpan bekas gigitan lama. Dia menatap **{{pet}}** dengan kebencian membara dan menghunus belati yang sudah gompal. Moltiar menggerutu bahwa tidak seperti saudaranya, Talvar, dia tahu mana yang namanya hama.",
+        "Sebuah geraman parau membuatmu terlonjak. Seorang kurcaci tambun muncul dari ceruk batu, janggut kepangnya berkeletak oleh manik-manik tulang. Begitu melihat **{{pet}}**, wajahnya mengernyit jijik. Dia menudingmu dengan jarinya, sementara tangan yang lain menggenggam erat kapak berkarat.",
+        "Bunyi batu menggelinding memberitahumu ada yang datang. Seorang kurcaci kekar muncul dari bayangan tebing batu yang menjorok, dan langsung mengamati **{{pet}}** dengan permusuhan yang begitu terasa. Bekas luka yang melintang di lengan bawahnya menjadi saksi pertemuan-pertemuan menyakitkan di masa lalu. Dia mengacungkan gada dengan gerakan penuh ancaman.",
+        "Bau tanah dan keringat apak sampai ke hidungmu bahkan sebelum kamu melihat si penyerang. Seorang kurcaci muncul dari celah batu, kulitnya legam terbakar matahari, tangannya yang kapalan mencengkeram sebuah beliung. Pandangannya jatuh pada **{{pet}}** dan amarah dingin mengubah raut wajahnya. Dia menyembur bahwa saudaranya yang bodoh itu harus melihat apa yang sudah diperbuat makhluk-makhluk kecil ini kepadanya.",
+        "Tanah sedikit bergetar di bawah kakimu, menandakan sesuatu yang besar mendekat. Seorang kurcaci bertubuh raksasa untuk ukurannya, lebih lebar daripada tinggi, muncul dari longsoran batu. Pandangannya menyapu jalan dan berhenti pada **{{pet}}** dengan kebencian yang menyala-nyala. Otot lengannya mengencang saat dia mengangkat palu godam pandai besi yang berat."
+      ],
+      "desert": [
+        "Sebuah bukit pasir berguncang di depanmu: rupanya seorang kurcaci sedang beristirahat di situ, terkubur sampai ke janggut. Moltiar meludahkan sedikit pasir, melihat **{{pet}}**, dan suasana hatinya yang baik langsung lenyap. Dia menyambar sekopnya dan berjalan lurus ke arah temanmu."
+      ],
+      "swamp": [
+        "Seorang kurcaci berlumur lumpur sampai pinggang berkecipak ke arahmu sambil mengumpat. Moltiar sudah menyalahkan katak-katak atas semua kesialannya, dan pemandangan **{{pet}}** sama sekali tidak membantu. Dia mengacungkan dayung, padahal tak ada perahu yang tampak."
+      ],
+      "ruins": [
+        "Sambil duduk di atas tembok tua, seorang kurcaci melemparkan batunya satu per satu. Saat melihat **{{pet}}**, Moltiar menahan batu berikutnya di tangan dan menimang-nimangnya dengan senyum jahat. Temanmu meringkuk di belakangmu."
+      ],
+      "plains": [
+        "Seorang kurcaci melintasi dataran dengan langkah lebar, dikejar tiga domba yang tampaknya sangat menyukainya. Moltiar berhasil lolos dari mereka, berhadapan muka dengan **{{pet}}**, lalu meledak: satu hewan lagi sudah kelewatan. Dia mengangkat tongkatnya ke arah temanmu."
+      ],
+      "coast": [
+        "Seorang kurcaci memancing di tepi air, dengan ember kosong di sampingnya. Moltiar berbalik, melihat **{{pet}}**, dan akhirnya menemukan biang keladinya: hewan inilah yang membuat ikan-ikan kabur. Dia meletakkan jorannya dan memungut gadanya."
+      ],
+      "settlement": [
+        "Seorang kurcaci berkeliling dari rumah ke rumah menuntut larangan hewan, dan tak ada yang menggubrisnya. Moltiar berbalik, melihat **{{pet}}**, dan akhirnya menemukan seseorang untuk diajak bicara. Dia menyingsingkan lengan bajunya."
+      ]
+    },
+    "intro_female": {
+      "forest": [
+        "Sebatang pohon menggerutu saat kamu lewat. Seorang kurcaci dengan janggut penuh daun turun begitu melihat **{{pet}}**. Moltiar memungut dahan besar dan menimang-nimangnya sambil menatap sahabatmu."
+      ],
+      "mountain": [
+        "Muncul dari balik gugusan batu, seorang kurcaci bermata liar berdiri di depanmu, menghalangi jalanmu. Tangan kanannya masih menyimpan bekas gigitan lama. Dia menatap **{{pet}}** dengan kebencian membara dan menghunus belati yang sudah gompal. Moltiar menggerutu bahwa tidak seperti saudaranya, Talvar, dia tahu mana yang namanya hama.",
+        "Sebuah geraman parau membuatmu terlonjak. Seorang kurcaci tambun muncul dari ceruk batu, janggut kepangnya berkeletak oleh manik-manik tulang. Begitu melihat **{{pet}}**, wajahnya mengernyit jijik. Dia menudingmu dengan jarinya, sementara tangan yang lain menggenggam erat kapak berkarat.",
+        "Bunyi batu menggelinding memberitahumu ada yang datang. Seorang kurcaci kekar muncul dari bayangan tebing batu yang menjorok, dan langsung mengamati **{{pet}}** dengan permusuhan yang begitu terasa. Bekas luka yang melintang di lengan bawahnya menjadi saksi pertemuan-pertemuan menyakitkan di masa lalu. Dia mengacungkan gada dengan gerakan penuh ancaman.",
+        "Bau tanah dan keringat apak sampai ke hidungmu bahkan sebelum kamu melihat si penyerang. Seorang kurcaci muncul dari celah batu, kulitnya legam terbakar matahari, tangannya yang kapalan mencengkeram sebuah beliung. Pandangannya jatuh pada **{{pet}}** dan amarah dingin mengubah raut wajahnya. Dia menyembur bahwa saudaranya yang bodoh itu harus melihat apa yang sudah diperbuat makhluk-makhluk kecil ini kepadanya.",
+        "Tanah sedikit bergetar di bawah kakimu, menandakan sesuatu yang besar mendekat. Seorang kurcaci bertubuh raksasa untuk ukurannya, lebih lebar daripada tinggi, muncul dari longsoran batu. Pandangannya menyapu jalan dan berhenti pada **{{pet}}** dengan kebencian yang menyala-nyala. Otot lengannya mengencang saat dia mengangkat palu godam pandai besi yang berat."
+      ],
+      "desert": [
+        "Sebuah bukit pasir berguncang di depanmu: rupanya seorang kurcaci sedang beristirahat di situ, terkubur sampai ke janggut. Moltiar meludahkan sedikit pasir, melihat **{{pet}}**, dan suasana hatinya yang baik langsung lenyap. Dia menyambar sekopnya dan berjalan lurus ke arah sahabatmu."
+      ],
+      "swamp": [
+        "Seorang kurcaci berlumur lumpur sampai pinggang berkecipak ke arahmu sambil mengumpat. Moltiar sudah menyalahkan katak-katak atas semua kesialannya, dan pemandangan **{{pet}}** sama sekali tidak membantu. Dia mengacungkan dayung, padahal tak ada perahu yang tampak."
+      ],
+      "ruins": [
+        "Sambil duduk di atas tembok tua, seorang kurcaci melemparkan batunya satu per satu. Saat melihat **{{pet}}**, Moltiar menahan batu berikutnya di tangan dan menimang-nimangnya dengan senyum jahat. Sahabatmu meringkuk di belakangmu."
+      ],
+      "plains": [
+        "Seorang kurcaci melintasi dataran dengan langkah lebar, dikejar tiga domba yang tampaknya sangat menyukainya. Moltiar berhasil lolos dari mereka, berhadapan muka dengan **{{pet}}**, lalu meledak: satu hewan lagi sudah kelewatan. Dia mengangkat tongkatnya ke arah sahabatmu."
+      ],
+      "coast": [
+        "Seorang kurcaci memancing di tepi air, dengan ember kosong di sampingnya. Moltiar berbalik, melihat **{{pet}}**, dan akhirnya menemukan biang keladinya: hewan inilah yang membuat ikan-ikan kabur. Dia meletakkan jorannya dan memungut gadanya."
+      ],
+      "settlement": [
+        "Seorang kurcaci berkeliling dari rumah ke rumah menuntut larangan hewan, dan tak ada yang menggubrisnya. Moltiar berbalik, melihat **{{pet}}**, dan akhirnya menemukan seseorang untuk diajak bicara. Dia menyingsingkan lengan bajunya."
+      ]
+    },
+    "outcomes": {
+      "hide": {
+        "success_male": {
+          "mountain": [
+            "Kamu cepat menemukan sebuah ceruk di antara bebatuan dan menyembunyikan **{{pet}}** di sana sebelum si kurcaci menyadarinya. Karena tak lagi melihat hewan itu, dia kehilangan minat dan pergi sambil menggerutu. Temanmu menghargai kehati-hatianmu."
+          ]
+        },
+        "success_female": {
+          "mountain": [
+            "Kamu cepat menemukan sebuah ceruk di antara bebatuan dan menyembunyikan **{{pet}}** di sana sebelum si kurcaci menyadarinya. Karena tak lagi melihat hewan itu, dia kehilangan minat dan pergi sambil menggerutu. Sahabatmu menghargai kehati-hatianmu."
+          ]
+        }
+      }
+    }
+  },
+  "findMaterial": {
+    "typesStories": {
+      "wood": {
+        "forest": [
+          "kamu menemukan rimbunan pohon berbatang kokoh dan berdahan lentur, cocok untuk mengumpulkan kayu. Kamu mengambil kapakmu dan mulai memotong kayu."
+        ],
+        "mountain": [
+          "sebatang pohon yang terpelintir angin tumbang melintang di jalan setapak. Kamu mengambil kapakmu dan memotong sebanyak yang bisa kamu bawa."
+        ],
+        "desert": [
+          "kamu menemukan sisa kereta yang setengah terkubur pasir. Kayunya sangat kering, dan kamu membongkar papan-papan terbaiknya."
+        ],
+        "swamp": [
+          "sebuah dermaga tua sedang tenggelam ke lumpur. Kamu menyelamatkan papan-papannya sebelum lenyap sama sekali."
+        ],
+        "ruins": [
+          "sebuah atap tua ambruk di antara tembok-tembok. Kamu mengobrak-abrik puingnya dan mendapatkan beberapa balok yang masih bagus."
+        ],
+        "plains": [
+          "petir merobohkan sebatang pohon di tengah ladang. Petaninya mempersilakanmu mengambil sesukamu, dan kamu pun mengeluarkan kapakmu."
+        ],
+        "coast": [
+          "kamu menemukan kayu apung yang dibawa air, kering dan kuat. Kamu memilih potongan yang paling bagus."
+        ],
+        "settlement": [
+          "seorang warga sedang merobohkan lumbung tuanya dan mempersilakanmu mengambil apa saja. Kamu memilih papan-papan terbaik."
+        ]
+      },
+      "metal": {
+        "forest": [
+          "sebuah perangkap tua berkarat masih terikat pada batang pohon. Kamu menjinakkannya dengan sebatang kayu, lalu membongkarnya untuk mengambil logamnya."
+        ],
+        "mountain": [
+          "kamu menemukan urat bijih berkilauan yang tertanam di dinding batu, cocok untuk menambang logam. Kamu mengeluarkan beliungmu dan mulai mengambil bijih dari dinding batu itu."
+        ],
+        "desert": [
+          "sebuah zirah tua menyembul dari pasir. Pemiliknya sudah tidak ada di dalamnya, dan kamu mengambil logamnya."
+        ],
+        "swamp": [
+          "sebuah roda gerobak menyembul dari lumpur. Kamu melepas lingkaran besinya dan menyimpan logam yang masih bisa dipakai."
+        ],
+        "ruins": [
+          "sebuah pintu tua tergeletak di antara bebatuan. Kamu mencabut perlengkapan besinya dan menyimpan logam yang masih bisa dipakai."
+        ],
+        "plains": [
+          "mata bajak yang patah menyembul dari tanah. Kamu menggalinya dan menyimpan logam yang masih bisa dipakai."
+        ],
+        "coast": [
+          "sebuah jangkar berkarat tergeletak di tepi air. Kamu mematahkan bagian-bagian yang bisa kamu bawa."
+        ],
+        "settlement": [
+          "seorang warga sedang menyingkirkan setumpuk perkakas tua berkarat. Kamu memilah rongsokan itu dan menyimpan logam yang masih bisa dipakai."
+        ]
+      },
+      "rope": {
+        "desert": [
+          "kamu menemukan tenda yang terkubur pasir, tanpa seorang pun di dalamnya. Kamu mengambil tali dan kainnya."
+        ],
+        "coast": [
+          "kamu menemukan jaring tua yang terdampar di tepi air. Kamu mengurainya dan menyimpan tali-tali yang paling kuat."
+        ]
+      },
+      "magic": {
+        "ruins": [
+          "beberapa rune berpendar samar di sebuah batu tua. Kamu menggeledah sekitar untuk mencari bahan-bahan ajaib."
+        ]
+      },
+      "poison": {
+        "forest": [
+          "kamu melihat lingkaran jamur yang warnanya terlalu mencolok untuk bisa dimakan. Kamu memanennya dengan hati-hati."
+        ],
+        "desert": [
+          "kamu menemukan sarang kalajengking di bawah sebuah batu. Kamu memanen bisanya dengan sangat hati-hati."
+        ],
+        "swamp": [
+          "kamu melihat tanaman beracun dengan daun mengilap dan bunga berwarna-warni, serta sebuah genangan, cocok untuk memanen zat beracun. Kamu memanen bahan-bahan beracun itu dengan hati-hati."
+        ]
+      }
+    }
+  },
+  "expeditionAdvice": {
+    "expeditionBonus": {
+      "pointsAndItem": {
+        "forest": [
+          "Velanna muncul dari semak belukar dan mengamatimu dengan tatapan setuju. Dia merasakan ikatan antara kamu dan **{{pet}}** lewat $t(models:talisman.anchor). Dia merogoh tasnya, mengeluarkan sebuah item, dan menyodorkannya kepadamu: kenang-kenangan dari ekspedisinya sendiri di masa lalu, sebagai terima kasih atas kepercayaanmu. Kamu mendapat **{{bonusPoints}} {emote:unitValues.score}**!"
+        ]
+      }
+    },
+    "advice": {
+      "forest": [
+        "Kamu mendapati Velanna duduk di atas tunggul, mengasah belatinya dengan gerakan teratur. Matanya tertuju padamu, dan dia menyapamu dengan santai. Meski begitu, dia sudi menjelaskan bahwa ekspedisi yang panjang membawa lebih banyak hadiah, tapi lebih cepat menguras persediaan makanan guild-mu. Dia menguji ketajaman bilahnya dengan ibu jari, lalu lenyap di antara pepohonan.",
+        "Velanna muncul dari balik pohon dan membuatmu terkejut. Matanya menatap matamu lekat-lekat saat dia mengungkapkan sebuah kebenaran penting: kasih sayang seekor peliharaan menentukan ketahanannya menghadapi bahaya. Dia menjelaskan bahwa makin kuat ikatan antara pemilik dan hewannya, makin besar peluang berhasilnya. Dia menepuk-nepuk debu dari tunik kulitnya lalu pergi tanpa menoleh, membiarkanmu mencerna pelajaran itu.",
+        "Velanna muncul di tikungan jalan setapak, memegang $t(models:talisman.clone) yang berpendar samar di telapak tangannya. Dia memutar-mutarnya di sela jemarinya yang kapalan, dengan tatapan menerawang. Dia bercerita bahwa sebagian pemilik, setelah berlatih bertahun-tahun, berhasil menciptakan kembaran arwah dari temannya, sehingga ia bisa bertarung di sisi mereka sambil menjelajahi negeri yang jauh. Dia mengepalkan tangan menggenggam artefak itu lalu lenyap di bayang-bayang pepohonan.",
+        "Kamu mendapati Velanna berlutut di dekat sungai kecil, menggoreskan simbol-simbol kuno di lumpur basah. Dia mendongak menatapmu, terkejut oleh kedatanganmu, tapi memutuskan untuk berbagi rahasia langka. Dia memberitahumu bahwa para petualang paling ulung telah menemukan seni kloning: peliharaan mereka bisa berada di dua tempat sekaligus, menjelajahi dunia sambil melindungi pemiliknya dalam pertarungan. Dia menghapus gambarnya dengan gerakan cepat lalu pergi tanpa suara.",
+        "Velanna muncul dari semak belukar dengan wajah serius. Dia mendekatimu dan memperingatkan bahwa peliharaan memimpikan petualangan begitu sebuah ekspedisi direncanakan. Dia menjelaskan bahwa membatalkan persiapan atau memanggil pulang hewan itu di tengah perjalanan berarti melanggar janji suci itu. Dia menusukkan jarinya ke dadamu dan memperingatkan bahwa setiap pengkhianatan meninggalkan bekas luka di hati temanmu, dan luka itu makin parah dengan setiap kekecewaan."
+      ],
+      "mountain": [
+        "Di tikungan jalan setapak berbatu, kamu melihat Velanna berjongkok di puncak batu besar, mengamati cakrawala. Tatapan tajamnya tertuju padamu, dan dia sudi turun dari tempat bertenggernya. Dia mengajarimu bahwa medan memengaruhi hadiah ekspedisi: gunung menyimpan kekayaan, hutan menempa pengalaman, sedangkan menjelajahi rawa akan menyenangkan raja. Dia pergi tanpa suara, membiarkanmu merenungkan kata-katanya."
+      ],
+      "swamp": [
+        "Kamu mendapati Velanna berlutut di dekat sungai kecil, menggoreskan simbol-simbol kuno di lumpur basah. Dia mendongak menatapmu, terkejut oleh kedatanganmu, tapi memutuskan untuk berbagi rahasia langka. Dia memberitahumu bahwa para petualang paling ulung telah menemukan seni kloning: peliharaan mereka bisa berada di dua tempat sekaligus, menjelajahi dunia sambil melindungi pemiliknya dalam pertarungan. Dia menghapus gambarnya dengan gerakan cepat lalu pergi tanpa suara."
+      ],
+      "plains": [
+        "Velanna muncul dari rerumputan tinggi dengan wajah serius, menatap lambang guild di tunikmu. Dia mengingatkanmu betapa pentingnya guild itu, karena lewat guild kamu bisa memakai stok makanan untuk mengisi perut peliharaanmu selama ekspedisinya. Peliharaanmu memang perlu memulihkan tenaga secara teratur agar bisa menuntaskan misinya!"
+      ]
+    }
+  },
+  "altar": {
+    "intro": {
+      "forest": [
+        "di tikungan jalan setapak yang tenggelam dalam kabut, sebuah kilau keemasan menarik pandanganmu ke sebuah altar batu bermahkota rune yang berdenyut dengan cahaya kuno. Seorang peramal dengan wajah tersembunyi di balik kerudung linen gelap berdiri di sana, diam bagai patung. Udara berderak oleh energi kuno saat dia memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan.",
+        "seberkas cahaya gaib menembus rimbunnya dedaunan dan menuntunmu ke sebuah lahan terbuka yang terlupakan, tempat berdiri altar granit berurat emas. Lilin-lilin di sekelilingnya menyala tanpa goyah, seakan angin pun tak berani mengusik tempat suci ini. Sang peramal yang menjaga altar itu memberi isyarat menyambut dan memberitahumu bahwa dana bersama telah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang diperlukan untuk membangkitkan sebuah berkah."
+      ],
+      "mountain": [
+        "sebuah altar yang dipahat dari batu menantimu di ujung tanjakan. Peramal penjaganya memberimu waktu untuk mengatur napas, lalu memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+      ],
+      "desert": [
+        "angin menyapu pasir dan perlahan menyingkap sebuah altar batu, yang rune-nya masih berpendar. Seorang peramal berkerudung menyapu anak tangganya tanpa terburu-buru, sudah terbiasa mengulanginya. Dia memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+      ],
+      "swamp": [
+        "di tikungan jalan setapak yang tenggelam dalam kabut, sebuah kilau keemasan menarik pandanganmu ke sebuah altar batu bermahkota rune yang berdenyut dengan cahaya kuno. Seorang peramal dengan wajah tersembunyi di balik kerudung linen gelap berdiri di sana, diam bagai patung. Udara berderak oleh energi kuno saat dia memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+      ],
+      "ruins": [
+        "bisikan-bisikan kuno seakan keluar dari batu itu sendiri ketika kamu menemukan sebuah altar terpencil, dililit tanaman rambat dan dikelilingi kristal pucat. Seorang peramal bermata berselaput berdiri di depannya, dengan telapak tangan menengadah ke langit. Tanpa melirik sedikit pun, dia mengumumkan bahwa hingga hari ini, **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan sudah ditaruh di cekungan altar."
+      ],
+      "plains": [
+        "sebuah altar batu berdiri sendirian di tengah rerumputan, dan tak ada hewan yang merumput di sekitarnya. Peramal penjaganya memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+      ],
+      "coast": [
+        "sebuah altar batu berdiri di tepi air, tempat rune-nya terpantul. Peramal berkerudung penjaganya memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+      ],
+      "settlement": [
+        "sebuah altar batu berdiri agak jauh dari rumah-rumah, dan para penduduk menutupinya dengan bunga. Peramal penjaganya memberitahumu bahwa dana bersama para pengelana sudah mencapai **{{poolAmount, number}}** {{moneyEmote}} dari **{{poolThreshold, number}}** {{moneyEmote}} yang dibutuhkan untuk pemanggilan."
+      ]
+    }
+  },
+  "farmer": {
+    "stories": {
+      "forest": [
+        "seorang petani perempuan keluar dari hutan membawa sekeranjang sayuran, diikuti seekor kelinci yang penuh harap. Dia lebih suka kamu yang menikmatinya. "
+      ],
+      "mountain": [
+        "seorang petani perempuan mendaki lereng dengan keranjang sayuran di kedua lengannya. Namanya Mylène, dan dia lebih suka memberimu sebagian daripada memikul semuanya sampai ke atas. "
+      ],
+      "swamp": [
+        "seorang petani perempuan mendorong gerobak sorongnya di lumpur, dan gerobak itu tak mau maju lagi. Kamu membantu mengeluarkannya, dan dia bersikeras ingin berterima kasih. "
+      ],
+      "ruins": [
+        "seorang petani perempuan menanam beberapa baris sayuran di antara tembok-tembok tua, terlindung dari angin. Dia begitu bangga dengan panennya sampai ingin membaginya. "
+      ],
+      "plains": [
+        "kamu sedang melintasi ladang hijau ketika seorang petani perempuan bertubuh tegap, dengan tangan penuh tanah dan senyum lebar, memanggilmu dari petaknya. Dia memperkenalkan diri sebagai Mylène dan memaksamu mencicipi hasil jerih payahnya, sama sekali tak mengizinkanmu pergi dengan tangan kosong. ",
+        "saat menyusuri kebun sayur yang terawat rapi, kamu melihat seorang petani perempuan sedang memanen tanamannya. Begitu melihatmu, dia menyeka dahinya dengan punggung tangan dan berlari kecil menghampirimu, dengan lengan penuh bekal. ",
+        "kamu nyaris tersandung keranjang yang ditaruh tepat di tengah jalan. Seorang petani perempuan yang terbahak-bahak muncul dari balik pagar tanaman dan menjelaskan bahwa dia selalu meninggalkan keranjang sayuran untuk para pengelana yang lewat. "
+      ],
+      "coast": [
+        "seorang petani perempuan membilas sayurannya di tepi air dan melambai memintamu mendekat. Katanya namanya Mylène dan tahun ini dia menanam terlalu banyak. "
+      ],
+      "settlement": [
+        "seorang petani perempuan pulang dari pasar membawa sayuran yang tak laku. Dia lebih suka memberikannya kepadamu daripada membawanya pulang. "
+      ]
+    }
+  },
+  "gardener": {
+    "stories": {
+      "first": {
+        "forest": [
+          "kamu melihat seorang pria berlutut di kaki pohon, dengan jari-jari terbenam di tanah. Dia bangkit saat melihatmu, menepuk-nepuk lututnya, dan menyapamu dengan hangat. Katanya namanya Théobald dan dia mengabdikan hidupnya untuk seni berkebun. ",
+          "kamu nyaris menginjak persemaian yang ditata rapi di tepi jalan. Seorang kakek muncul dari semak di dekatnya, pura-pura tersinggung, lalu tertawa terbahak-bahak. Dia memperkenalkan diri sebagai Théobald, ahli kebun keliling. "
+        ],
+        "mountain": [
+          "seorang lelaki tua bergelantungan di batu, dengan satu tangan terulur ke sekuntum bunga kecil. Dia turun tanpa bunga itu, tapi senang sudah melihatnya, dan memperkenalkan diri sebagai Théobald, tukang kebun keliling. "
+        ],
+        "desert": [
+          "seorang lelaki tua menyiram kaktus setetes demi setetes. Dia memperkenalkan diri sebagai Théobald, tukang kebun keliling, dan menjelaskan bahwa tanaman gurun adalah yang paling sopan: mereka tak pernah meminta apa-apa. "
+        ],
+        "swamp": [
+          "seorang lelaki tua berkecipak di lumpur dengan celana digulung, sambil berbicara kepada gelagah. Dia memperkenalkan diri sebagai Théobald, tukang kebun keliling, dan menyarankanmu memelankan suara, karena mereka pemalu. "
+        ],
+        "ruins": [
+          "seorang lelaki tua menanam bunga di celah-celah tembok tua. Dia memperkenalkan diri sebagai Théobald, tukang kebun keliling, dan meyakinkanmu bahwa batu-batu itu jadi tidak terlalu bosan. "
+        ],
+        "plains": [
+          "kamu melihat seorang pria berlutut di kaki pohon, dengan jari-jari terbenam di tanah. Dia bangkit saat melihatmu, menepuk-nepuk lututnya, dan menyapamu dengan hangat. Katanya namanya Théobald dan dia mengabdikan hidupnya untuk seni berkebun. ",
+          "kamu nyaris menginjak persemaian yang ditata rapi di tepi jalan. Seorang kakek muncul dari semak di dekatnya, pura-pura tersinggung, lalu tertawa terbahak-bahak. Dia memperkenalkan diri sebagai Théobald, ahli kebun keliling. "
+        ],
+        "coast": [
+          "seorang lelaki tua mengisi gembornya di tepi air, menuangkannya ke sebuah tanaman, lalu mengulanginya. Dia memperkenalkan diri sebagai Théobald, tukang kebun keliling, dan memanfaatkan kedatanganmu untuk beristirahat. "
+        ],
+        "settlement": [
+          "seorang lelaki tua memangkas semak mawar di sebuah rumah yang jelas bukan miliknya. Dia memperkenalkan diri sebagai Théobald, tukang kebun keliling, dan menjelaskan bahwa dia tak bisa menahan diri. "
+        ]
+      },
+      "recurring": {
+        "forest": [
+          "kamu melihat seorang pria berlutut di kaki pohon, dengan jari-jari terbenam di tanah. Théobald bangkit saat melihatmu, menepuk-nepuk lututnya, dan menyapamu dengan hangat. ",
+          "kamu nyaris menginjak persemaian yang ditata rapi di tepi jalan. Théobald muncul dari semak di dekatnya, pura-pura tersinggung, lalu tertawa terbahak-bahak begitu mengenalimu. "
+        ],
+        "mountain": [
+          "Théobald bergelantungan di batu, dengan satu tangan terulur ke sekuntum bunga kecil. Si tukang kebun tua turun tanpa bunga itu, tapi senang sudah melihatnya, dan menyapamu dengan hangat. "
+        ],
+        "desert": [
+          "Théobald menyiram kaktus setetes demi setetes. Si tukang kebun tua menjelaskan bahwa tanaman gurun adalah yang paling sopan: mereka tak pernah meminta apa-apa. "
+        ],
+        "swamp": [
+          "Théobald berkecipak di lumpur dengan celana digulung, sambil berbicara kepada gelagah. Si tukang kebun tua menyarankanmu memelankan suara, karena mereka pemalu. "
+        ],
+        "ruins": [
+          "Théobald menanam bunga di celah-celah tembok tua. Si tukang kebun tua meyakinkanmu bahwa batu-batu itu jadi tidak terlalu bosan. "
+        ],
+        "plains": [
+          "kamu melihat seorang pria berlutut di kaki pohon, dengan jari-jari terbenam di tanah. Théobald bangkit saat melihatmu, menepuk-nepuk lututnya, dan menyapamu dengan hangat. ",
+          "kamu nyaris menginjak persemaian yang ditata rapi di tepi jalan. Théobald muncul dari semak di dekatnya, pura-pura tersinggung, lalu tertawa terbahak-bahak begitu mengenalimu. "
+        ],
+        "coast": [
+          "Théobald mengisi gembornya di tepi air, menuangkannya ke sebuah tanaman, lalu mengulanginya. Si tukang kebun tua memanfaatkan kedatanganmu untuk beristirahat. "
+        ],
+        "settlement": [
+          "Théobald memangkas semak mawar di sebuah rumah yang jelas bukan miliknya. Si tukang kebun tua menjelaskan bahwa dia tak bisa menahan diri. "
+        ]
+      }
+    }
+  },
+  "reputation": {
+    "legendary": {
+      "settlement": [
+        "kamu melewati sebuah penginapan. Seorang anak mengenalimu dan berlari memberi tahu semua orang. Kamu didudukkan di meja terbaik, disuguhi minuman, dan tak seorang pun mau menerima uangmu."
+      ]
+    },
+    "beloved": {
+      "forest": [
+        "para penebang kayu mengangkat tangan dan memanggil namamu. Mereka merapat untuk memberimu tempat di dekat api mereka, sekadar beristirahat sejenak."
+      ]
+    },
+    "wellKnown": {
+      "coast": [
+        "dua tukang cuci mengikutimu dengan pandangan. Kamu menangkap beberapa kata: ada yang bercerita kepada mereka tentang jasa yang pernah kamu berikan, dan mereka mengangguk kepadamu."
+      ]
+    },
+    "illFamed": {
+      "settlement": [
+        "seorang ibu memanggil anak-anaknya saat melihatmu datang. Dia menutup pagar dan menunggu sampai kamu jauh sebelum membiarkan mereka keluar lagi."
+      ]
+    }
+  },
+  "crater": {
+    "stories": {
+      "forest": [
+        "di antara **{{startMap}}** dan **{{endMap}}**, pepohonan yang rebah menuntunmu ke sebuah lubang berasap. Di dasarnya, di antara batu-batu yang meleleh jadi kaca, kamu menemukan:"
+      ]
+    }
+  },
+  "arenaVeteran": {
+    "levelTooLow_zero": {
+      "forest": [
+        "Brann mengikatkan pita di sebuah dahan dan memintamu meraihnya sambil melompat. Kamu meraih dahannya, dan dahan itu menurunkanmu ke semak-semak. Di level {{playerLevel}}, semangatnya sudah ada, tapi sisanya masih harus menyusul: dia menunggumu di **level {{requiredLevel}}**. Dia merogoh sakunya mencari beberapa token perjalanan untuk menghiburmu, lalu melihat bahwa punyamu sudah cukup."
+      ],
+      "mountain": [
+        "Brann menyuruhmu menyentuh sebuah batu di puncak lereng, lalu kembali. Saat kamu kembali, dia sudah sempat tidur siang. Di level {{playerLevel}}, napasmu masih kurang panjang: dia akan memberimu tugas di **level {{requiredLevel}}**. Dia merogoh sakunya mencari beberapa token perjalanan untuk menghiburmu, lalu melihat bahwa punyamu sudah cukup."
+      ],
+      "desert": [
+        "Brann menyuruhmu bertahan dalam kuda-kuda di pasir lunak. Kamu tidak bergerak, tapi kamu terus terbenam, dan dia harus menarik lenganmu untuk mengeluarkanmu. Di level {{playerLevel}}, pijakanmu perlu diperbaiki, dan dia menunggumu di **level {{requiredLevel}}**. Dia merogoh sakunya mencari beberapa token perjalanan untuk menghiburmu, lalu melihat bahwa punyamu sudah cukup."
+      ],
+      "swamp": [
+        "Brann menyuruhmu menyeberangi genangan dengan melompat dari batu ke batu. Yang ketiga ternyata bukan batu: itu kura-kura, dan ia menyelam. Di level {{playerLevel}}, matamu masih kurang jeli. Dia akan memberimu tugas di **level {{requiredLevel}}**. Dia merogoh sakunya mencari beberapa token perjalanan untuk menghiburmu, lalu melihat bahwa punyamu sudah cukup."
+      ],
+      "ruins": [
+        "Brann menggambar sasaran di tembok tua dan memintamu mengenainya dengan kerikil. Kamu mengenai tembok di sebelahnya, lalu tembok di seberangnya. Di level {{playerLevel}}, bidikanmu penuh imajinasi, dan dia menunggumu di **level {{requiredLevel}}**. Dia merogoh sakunya mencari beberapa token perjalanan untuk menghiburmu, lalu melihat bahwa punyamu sudah cukup."
+      ],
+      "plains": [
+        "Brann memintamu menangkap seekor domba. Setelah beberapa saat, malah dombanya yang mengejarmu. Di level {{playerLevel}}, larimu cepat, tapi ke arah yang salah: dia akan memberimu tugas di **level {{requiredLevel}}**. Dia merogoh sakunya mencari beberapa token perjalanan untuk menghiburmu, lalu melihat bahwa punyamu sudah cukup."
+      ],
+      "coast": [
+        "Brann memintamu berdiri di perahu tanpa berpegangan. Dia tidak menyentuh apa pun, satu ombak kecil saja sudah cukup, dan dia memancingmu keluar dari air dengan menarik kerahmu. Di level {{playerLevel}}, kamu lebih kokoh di daratan. Dia menunggumu di **level {{requiredLevel}}**. Dia merogoh sakunya mencari beberapa token perjalanan untuk menghiburmu, lalu melihat bahwa punyamu sudah cukup."
+      ],
+      "settlement": [
+        "Brann memintamu melewati sekelompok anak yang sedang bermain tanpa sampai tersentuh. Kamu keluar dengan dua cap tangan di punggung. Di level {{playerLevel}}, kamu masih sasaran empuk: dia akan memberimu tugas di **level {{requiredLevel}}**. Dia merogoh sakunya mencari beberapa token perjalanan untuk menghiburmu, lalu melihat bahwa punyamu sudah cukup."
+      ]
+    },
+    "levelTooLow_one": {
+      "forest": [
+        "Brann mengikatkan pita di sebuah dahan dan memintamu meraihnya sambil melompat. Kamu meraih dahannya, dan dahan itu menurunkanmu ke semak-semak. Di level {{playerLevel}}, semangatnya sudah ada, tapi sisanya masih harus menyusul: dia menunggumu di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "mountain": [
+        "Brann menyuruhmu menyentuh sebuah batu di puncak lereng, lalu kembali. Saat kamu kembali, dia sudah sempat tidur siang. Di level {{playerLevel}}, napasmu masih kurang panjang: dia akan memberimu tugas di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "desert": [
+        "Brann menyuruhmu bertahan dalam kuda-kuda di pasir lunak. Kamu tidak bergerak, tapi kamu terus terbenam, dan dia harus menarik lenganmu untuk mengeluarkanmu. Di level {{playerLevel}}, pijakanmu perlu diperbaiki, dan dia menunggumu di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "swamp": [
+        "Brann menyuruhmu menyeberangi genangan dengan melompat dari batu ke batu. Yang ketiga ternyata bukan batu: itu kura-kura, dan ia menyelam. Di level {{playerLevel}}, matamu masih kurang jeli. Dia akan memberimu tugas di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "ruins": [
+        "Brann menggambar sasaran di tembok tua dan memintamu mengenainya dengan kerikil. Kamu mengenai tembok di sebelahnya, lalu tembok di seberangnya. Di level {{playerLevel}}, bidikanmu penuh imajinasi, dan dia menunggumu di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "plains": [
+        "Brann memintamu menangkap seekor domba. Setelah beberapa saat, malah dombanya yang mengejarmu. Di level {{playerLevel}}, larimu cepat, tapi ke arah yang salah: dia akan memberimu tugas di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "coast": [
+        "Brann memintamu berdiri di perahu tanpa berpegangan. Dia tidak menyentuh apa pun, satu ombak kecil saja sudah cukup, dan dia memancingmu keluar dari air dengan menarik kerahmu. Di level {{playerLevel}}, kamu lebih kokoh di daratan. Dia menunggumu di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "settlement": [
+        "Brann memintamu melewati sekelompok anak yang sedang bermain tanpa sampai tersentuh. Kamu keluar dengan dua cap tangan di punggung. Di level {{playerLevel}}, kamu masih sasaran empuk: dia akan memberimu tugas di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ]
+    },
+    "levelTooLow_other": {
+      "forest": [
+        "Brann mengikatkan pita di sebuah dahan dan memintamu meraihnya sambil melompat. Kamu meraih dahannya, dan dahan itu menurunkanmu ke semak-semak. Di level {{playerLevel}}, semangatnya sudah ada, tapi sisanya masih harus menyusul: dia menunggumu di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "mountain": [
+        "Brann menyuruhmu menyentuh sebuah batu di puncak lereng, lalu kembali. Saat kamu kembali, dia sudah sempat tidur siang. Di level {{playerLevel}}, napasmu masih kurang panjang: dia akan memberimu tugas di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "desert": [
+        "Brann menyuruhmu bertahan dalam kuda-kuda di pasir lunak. Kamu tidak bergerak, tapi kamu terus terbenam, dan dia harus menarik lenganmu untuk mengeluarkanmu. Di level {{playerLevel}}, pijakanmu perlu diperbaiki, dan dia menunggumu di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "swamp": [
+        "Brann menyuruhmu menyeberangi genangan dengan melompat dari batu ke batu. Yang ketiga ternyata bukan batu: itu kura-kura, dan ia menyelam. Di level {{playerLevel}}, matamu masih kurang jeli. Dia akan memberimu tugas di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "ruins": [
+        "Brann menggambar sasaran di tembok tua dan memintamu mengenainya dengan kerikil. Kamu mengenai tembok di sebelahnya, lalu tembok di seberangnya. Di level {{playerLevel}}, bidikanmu penuh imajinasi, dan dia menunggumu di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "plains": [
+        "Brann memintamu menangkap seekor domba. Setelah beberapa saat, malah dombanya yang mengejarmu. Di level {{playerLevel}}, larimu cepat, tapi ke arah yang salah: dia akan memberimu tugas di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "coast": [
+        "Brann memintamu berdiri di perahu tanpa berpegangan. Dia tidak menyentuh apa pun, satu ombak kecil saja sudah cukup, dan dia memancingmu keluar dari air dengan menarik kerahmu. Di level {{playerLevel}}, kamu lebih kokoh di daratan. Dia menunggumu di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ],
+      "settlement": [
+        "Brann memintamu melewati sekelompok anak yang sedang bermain tanpa sampai tersentuh. Kamu keluar dengan dua cap tangan di punggung. Di level {{playerLevel}}, kamu masih sasaran empuk: dia akan memberimu tugas di **level {{requiredLevel}}**. Untuk menghiburmu, dia menyelipkan **{{count}}** {emote:unitValues.token} ke tanganmu."
+      ]
+    },
+    "reminder": {
+      "forest": [
+        "Brann menghitung pohon dengan suara pelan sambil menunjuk: katanya salah satunya sudah berpindah sejak tadi. Kamu ikut menghitung ulang, dan tak ada satu pun yang hilang. Setelah lega, dia sekalian menanyakan kemajuan tugasmu.",
+        "Seekor tupai kabur membawa gulungan benang Brann. Saat kalian berdua berhasil merebutnya kembali, benang itu sudah melilit tiga pohon. Brann menggulungnya lagi sambil membicarakan apa yang masih harus kamu kerjakan."
+      ],
+      "mountain": [
+        "Brann meneriakkan namanya sendiri di pegunungan, dan gema menjawabnya. Dia tetap menoleh, memastikan tak ada yang memanggilnya. Begitu melihatmu, dia datang menanyakan kabar.",
+        "Brann nangkring di puncak sebuah batu besar, mengawasi jalan setapak dari kedua arah. Dia sudah melihatmu datang dari jauh sekali dan punya banyak waktu untuk menyiapkan pertanyaan tentang tugasmu."
+      ],
+      "desert": [
+        "Brann menghapus jejak kakinya di pasir dengan sapu, supaya tak ada yang bisa mengikutinya. Tapi kamu justru sampai tepat kepadanya, dipandu bekas sapuan itu. Sedikit tersinggung, dia mengalihkan pembicaraan ke tugasmu.",
+        "Brann membentangkan kain di antara dua pasak dan memberimu tempat di bawahnya. Dia mengibaskan tasnya, topinya, lalu kantong airnya, dan setiap kali ada pasir yang jatuh. Kalian memanfaatkan persinggahan ini untuk membahas kemajuanmu."
+      ],
+      "swamp": [
+        "Katak-katak mendadak diam, dan Brann membeku: ada yang datang. Ternyata cuma kamu. Dia melemparkan sepotong roti kepada mereka sebagai terima kasih sudah berjaga, lalu ingin tahu sampai mana tugasmu.",
+        "Brann mencoba mengait sepatu botnya dari dasar genangan dengan sebatang kayu. Kamu ikut menarik, dan sepatu itu naik dengan seekor katak di dalamnya. Dia mengembalikan yang satu ke air, memasang yang lain di kakinya, lalu mengingatkanmu apa yang dia harapkan darimu."
+      ],
+      "ruins": [
+        "Brann duduk di sudut, di antara dua tembok tua: di sini tak ada yang bisa datang dari belakangnya. Sebuah batu jatuh mengenai bahunya. Dia mendongak, menghela napas, dan memilih membicarakan tugasmu sambil berjalan.",
+        "Brann menemukan nama seorang juara yang terlupakan, terukir di sebuah batu tua. Dia meniup debunya supaya bisa dibaca, lalu terdiam sejenak. Setelah itu dia berdiri dan membicarakan pekerjaan yang menantimu."
+      ],
+      "plains": [
+        "Dataran ini terbuka, siapa pun yang datang terlihat dari jauh sekali, dan itu membuat Brann senang. Dia melambai-lambai heboh sampai kamu tiba di sebelahnya, lalu kalian membicarakan tugasmu berdampingan.",
+        "Brann sedang meminta maaf kepada orang-orangan sawah yang dikiranya Sorren. Topinya jadi korban. Dia meluruskannya, mundur untuk menilai hasilnya, lalu menoleh kepadamu untuk menanyakan apa yang masih harus kamu kerjakan."
+      ],
+      "coast": [
+        "Brann memancing sambil membelakangi air, supaya bisa mengawasi jalan. Kamu memberitahunya bahwa tali pancingnya bergerak, tapi terlambat: talinya sudah pergi, beserta jorannya. Kalian memandanginya menjauh sambil membicarakan tugasmu.",
+        "Brann baru membilas segulung benang dan melilitkannya di kedua lenganmu supaya kering. Jadilah kamu terjebak di tepi air untuk sementara, dan dia memanfaatkannya untuk mengingatkanmu apa yang dia harapkan darimu."
+      ],
+      "settlement": [
+        "Anak-anak setempat bermain membuntuti Brann tanpa ketahuan, dan Brann bermain pura-pura tak mendengar mereka. Dia mengedipkan mata kepadamu, memelankan suara agar permainannya tidak rusak, lalu membicarakan tugasmu.",
+        "Sebuah daun jendela terbanting, dan tahu-tahu Brann sudah ada di belakang tong. Seorang warga perempuan membantunya keluar, dengan raut orang yang sudah terbiasa. Dia menepuk-nepuk jubahnya dan bersikap seolah tak terjadi apa-apa: sampai mana tugasmu?"
+      ]
+    },
+    "advice": {
+      "forest": [
+        "Brann mengajarimu mengenali tanaman di kaki pohon: yang ini untuk teh herbal obat, yang itu untuk balsam penyembuh luka. Dia lama ragu di depan tanaman ketiga, lalu melemparkannya ke belakang bahunya.",
+        "Brann memasang tempat tidur gantung di antara dua pohon, tapi seekor tupai sudah lebih dulu menempatinya. Dia menawarinya satu kacang, lalu dua. Kamu meninggalkannya duduk di kaki pohon, kalah dan sangat ceria."
+      ],
+      "mountain": [
+        "Brann mengagumi pemandangan sambil duduk di tepi jurang, membelakangi jalan setapak. Sebuah batu menggelinding di lereng, dan dia bahkan tidak menoleh. Dia menunjukkan titik kecil sekali jauh di bawah: katanya itu Sorren, yang naik untuk menuntut balas.",
+        "Brann memberimu batu yang paling nyaman, terlindung dari angin. Menurutnya, luka lebih cepat pulih di atas tempat tidur yang empuk daripada di puncak gunung, dan dia menyarankanmu turun."
+      ],
+      "desert": [
+        "Brann membangun arena dari pasir, lengkap dengan tribun dan dua petarung dari ranting. Petarung yang memakai secarik kain selalu menang. Dia membiarkanmu memainkan Sorren.",
+        "Brann menyodorkan kantong airnya bahkan sebelum menyapamu. Selubung menyembunyikan kelemahanmu dari orang lain, tapi tidak menyembuhkannya: dia menyarankanmu berhenti begitu merasa tak enak badan, dan jangan pernah berangkat tanpa air."
+      ],
+      "swamp": [
+        "Brann meniup seruling di tepi genangan, dan katak-katak mengiringinya. Sumbang dari awal sampai akhir, tapi tak ada yang terganggu. Di akhir lagu, dia membungkuk kepada penontonnya, yang langsung menyelam.",
+        "Brann mengisi pot dengan lumpur, yang menurutnya sangat bagus untuk luka. Untuk meyakinkanmu, dia mengoleskannya ke hidungnya, lalu bersin lama sekali. Setelah dipikir matang-matang, dia lebih menyarankan balsam penyembuh luka."
+      ],
+      "ruins": [
+        "Brann memasang kembali batu-batu tembok yang runtuh satu per satu. Menurutnya, barang tua yang rusak layak diperbaiki, dan dia mengatakannya sambil menatapmu. Kamu lebih suka menganggap dia bicara soal tembok.",
+        "Brann memandu para pengelana melihat tembok-tembok tua dan mengarang semuanya sambil jalan. Dari situ kamu tahu bahwa konon Sorren pernah kalah bertarung melawan seekor ayam di sana. Kamu tidak mengoreksinya."
+      ],
+      "plains": [
+        "Brann berbaring di rumput dengan tangan terentang, di tempat yang memudahkan siapa pun menyergapnya. Seekor sapi mengembuskan napas di telinganya. Dia mendorongnya dengan satu tangan tanpa membuka mata, lalu berterima kasih atas kunjungannya.",
+        "Brann mengajari orang-orangan sawah cara memasang kuda-kuda. Menurutnya ia lebih berbakat daripada Sorren, dan yang penting, tidak secerewet itu. Sebelum melepasmu pergi, dia mengingatkan bahwa selubung tidak menyembunyikan apa pun kalau kamu yang memulai pertarungan."
+      ],
+      "coast": [
+        "Brann mengapung telentang dengan telinga terendam, tanpa mendengar apa pun yang terjadi di sekitarnya. Kamu memberi isyarat, dia membalas dengan lambaian tangan lalu hanyut dengan santai. Jangan lupa memberitahunya soal perahu yang sedang datang.",
+        "Brann memancing seekor ikan mungil dan mengajakmu berbagi. Dia membelahnya dua, ragu sejenak, lalu dengan sangat serius memberimu bagian yang lebih besar. Kamu pergi dengan perut kosong, tapi dengan senyum di bibir."
+      ],
+      "settlement": [
+        "Brann menceritakan pertarungan-pertarungannya kepada anak-anak setempat. Dalam ceritanya, Sorren sebesar rumah dan menyemburkan api. Kamulah yang mengalahkannya, dan tak satu pun anak itu mengenalimu.",
+        "Brann pulang dari dokter dalam keadaan segar bugar dan tanpa uang sepeser pun. Dia merekomendasikan alamatnya untuk kasus parah, dan tempat tidur yang empuk untuk yang lainnya."
+      ]
+    }
+  }
+}

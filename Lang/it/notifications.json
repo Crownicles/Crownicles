@@ -1,37 +1,37 @@
 {
   "quests": {
-    "title_obtained": "{{pseudo}}, ricevi una nuova missione!",
-    "title_progressed": "{{pseudo}}, la tua missione va avanti!",
-    "title_completed": "{{pseudo}}, hai completato una missione!",
+    "title_obtained": "{{pseudo}}, ottenete una nuova quest!",
+    "title_progressed": "{{pseudo}}, la vostra quest va avanti!",
+    "title_completed": "{{pseudo}}, avete completato una quest!",
     "description": "> {{description}}",
-    "stepDone": "{emote:quests.stepDone} Fase completata",
-    "nextStep": "{emote:quests.stepCurrent} Fase successiva",
-    "nextStepValue": "**Fase {{stepNumber}}**: {{label}}\n{{hint}}",
+    "stepDone": "{emote:quests.stepDone} Tappa completata",
+    "nextStep": "{emote:quests.stepCurrent} Prossima tappa",
+    "nextStepValue": "**Tappa {{stepNumber}}**: {{label}}\n{{hint}}",
     "categoriesCompleted_one": "{emote:quests.stepDone} Fonte completata",
     "categoriesCompleted_other": "{emote:quests.stepDone} Fonti completate",
-    "completed": "{emote:quests.completed} Missione completata",
-    "completedValue": "Tutte le fasi di questa missione sono state completate: viene aggiunta alle tue missioni completate.",
-    "journal": "{emote:quests.icon} Diario delle missioni",
-    "journalValue": "Segui lo stato di avanzamento di tutte le tue missioni nella scheda {emote:quests.icon} **Missioni** del comando {command:missions}."
+    "completed": "{emote:quests.completed} Quest completata",
+    "completedValue": "Tutte le tappe di questa quest sono completate: si aggiunge alle vostre quest completate.",
+    "journal": "{emote:quests.icon} Diario delle quest",
+    "journalValue": "Seguite i progressi di tutte le vostre quest nella scheda {emote:quests.icon} **Quest** del comando {command:missions}."
   },
   "kingChallenge": {
-    "title_one": "{{pseudo}}, superate la fase {{tier}}/{{tierCount}} della sfida del re!",
-    "title_other": "{{pseudo}}, superate {{count}} i livelli della sfida del re, fino al livello {{tier}}/{{tierCount}}!",
+    "title_one": "{{pseudo}}, superate il livello {{tier}}/{{tierCount}} della sfida del re!",
+    "title_other": "{{pseudo}}, superate {{count}} livelli della sfida del re, fino al livello {{tier}}/{{tierCount}}!",
     "rewards": "{emote:kingChallenge.icon} Il re vi ricompensa ({{rewards}}).",
-    "nextTier": "Prossimo livello in **{{points, number}}** {emote:unitValues.score}.",
+    "nextTier": "Prossimo livello tra **{{points, number}}** {emote:unitValues.score}.",
     "completed": "Avete superato la sfida del re fino all'ultimo livello!",
-    "useTokens": "Hai **{{tokens, number}}** {emote:unitValues.token}: usali con il comando {command:report} per raggiungere più velocemente il livello successivo."
+    "useTokens": "Avete **{{tokens, number}}** {emote:unitValues.token}: usateli con il comando {command:report} per raggiungere più in fretta il livello successivo."
   },
   "missions": {
     "expired": {
       "title_one": "{{pseudo}}, una missione è scaduta",
-      "title_other": "{{pseudo}}, le missioni sono scadute",
-      "description_one": "{emote:missions.expired} **Il seguente incarico è scaduto:**\n{{missionsExpired}}",
-      "description_other": "{emote:missions.expired} **I seguenti incarichi sono scaduti \n:** {{missionsExpired}}"
+      "title_other": "{{pseudo}}, alcune missioni sono scadute",
+      "description_one": "{emote:missions.expired} **La seguente missione è scaduta:**\n{{missionsExpired}}",
+      "description_other": "{emote:missions.expired} **Le seguenti missioni sono scadute:**\n{{missionsExpired}}"
     },
     "completed": {
       "title_one": "{{pseudo}}, una missione è stata completata.",
-      "title_other": "{{pseudo}}, le missioni sono state completate.",
+      "title_other": "{{pseudo}}, alcune missioni sono state completate.",
       "subcategories": {
         "campaign_one": "{emote:missions.campaign} **Missione della campagna**",
         "campaign_other": "{emote:missions.campaign} **Missioni della campagna**",
@@ -39,40 +39,40 @@
         "sideMission_one": "{emote:missions.sideMission} **Missione secondaria**",
         "sideMission_other": "{emote:missions.sideMission} **Missioni secondarie**"
       },
-      "totalRewards": "{emote:missions.total} Premi totali",
+      "totalRewards": "{emote:missions.total} Totale delle ricompense",
       "totalDisplay": {
-        "gems": "Gemme vinte: {{count, number}} {emote:unitValues.gem}",
+        "gems": "Gemme guadagnate: {{count, number}} {emote:unitValues.gem}",
         "points": "Punti guadagnati: {{count, number}} {emote:unitValues.score}",
-        "money": "Soldi guadagnati: {{count, number}} {emote:unitValues.money}",
-        "xp": "Esperienza acquisita: {{count, number}} {emote:unitValues.xp}",
-        "tokens": "Gettoni ottenuti: {{count, number}} {emote:unitValues.token}"
+        "money": "Denaro guadagnato: {{count, number}} {emote:unitValues.money}",
+        "xp": "Esperienza guadagnata: {{count, number}} {emote:unitValues.xp}",
+        "tokens": "Gettoni guadagnati: {{count, number}} {emote:unitValues.token}"
       },
       "noRewards": "Nessuna ricompensa.",
       "nextCampaignMission": "{emote:missions.campaign} Prossima missione della campagna",
       "missionDisplay": "- {{missionDescription}}{{missionsReward}}",
-      "pointsDisplay": "+ {{count, number}} {emote:unitValues.score}",
-      "gemsDisplay": "+ {{count, number}} {emote:unitValues.gem}",
-      "moneyDisplay": "+ {{count, number}} {emote:unitValues.money}",
-      "xpDisplay": "+ {{count, number}} {emote:unitValues.xp}",
+      "pointsDisplay": "+{{count, number}} {emote:unitValues.score}",
+      "gemsDisplay": "+{{count, number}} {emote:unitValues.gem}",
+      "moneyDisplay": "+{{count, number}} {emote:unitValues.money}",
+      "xpDisplay": "+{{count, number}} {emote:unitValues.xp}",
       "tokensDisplay": "+{{count, number}} {emote:unitValues.token}"
     }
   },
   "guildFood": {
     "receivedFoodTitle": "La vostra gilda ha ricevuto del cibo",
-    "receivedFoodDescription": "La tua gilda ha ricevuto **{{amount}} {{foodName}}** {emote:foods.{{foodId}}}."
+    "receivedFoodDescription": "La vostra gilda ha ricevuto **{{amount}} {{foodName}}** {emote:foods.{{foodId}}}."
   },
   "playerFreedFromJail": {
-    "description": "Lei è stato rilasciato dalla prigione da **{{freedByPlayer}}** !"
+    "description": "**{{freedByPlayer}}** vi ha fatto uscire di prigione!"
   },
   "fightChallenge": {
-    "description": "{emote:fightCommand.crossedSwords} Sei stato attaccato da **{{attackerPseudo}}**! Scopri il risultato di questo combattimento usando il comando `/historyfight`.",
-    "veilHint": "\nCon un Talismano del Velo, questa afflizione non avrebbe cambiato nulla nella tua difesa.",
+    "description": "{emote:fightCommand.crossedSwords} **{{attackerPseudo}}** vi ha attaccato! Scoprite l'esito di questo combattimento con il comando `/cronologiacombattimenti`.",
+    "veilHint": "\nCon un Talismano del Velo, questa afflizione non avrebbe cambiato nulla nella vostra difesa.",
     "affection": "\n\nLa vostra afflizione ha pesato su questo combattimento:\n{{affection}}"
   },
   "gdprExport": {
-    "title": "Esportazione RGPD completata",
-    "success": "L'esportazione RGPD è stata generata con successo.\n\n**ID giocatore anonimo:** `{{anonymizedId}}`\n**File generati:** {{fileCount}}\n\nIl file ZIP è disponibile come allegato.",
-    "error": "Si è verificato un errore durante l'esportazione di RGPD: {{error}}",
+    "title": "Esportazione GDPR completata",
+    "success": "L'esportazione GDPR è stata generata con successo.\n\n**ID anonimizzato del giocatore:** `{{anonymizedId}}`\n**File generati:** {{fileCount}}\n\nIl file ZIP è disponibile come allegato.",
+    "error": "Si è verificato un errore durante l'esportazione GDPR: {{error}}",
     "fileName": "export_rgpd_{{anonymizedId}}.zip"
   },
   "royalMail": {
@@ -83,7 +83,7 @@
       "2": "Il re vi scrive a proposito della classifica del Concorso: ogni punto guadagnato per strada vi fa salire, e ogni settimana un foglio della Grande Cronaca rende omaggio ai migliori candidati.",
       "3": "Il re ha sentito parlare dei vostri primi passi. Vi consiglia di visitare le botteghe e i fabbri delle città: un buon equipaggiamento fa la differenza sulle strade del regno.",
       "4": "Nella sua quarta lettera, il re parla dell'arena: a partire dal livello {{fightLevel}}, i candidati possono affrontarvisi per conquistare la gloria.",
-      "5": "Il re vi scrive a proposito delle gilde: a partire dal livello {{guildLevel}}, unirsi a una gilda o fondarne una permette di raccogliere sfide quotidiane con altri avventurieri.",
+      "5": "Il re vi scrive a proposito delle gilde: a partire dal livello {{guildLevel}}, unirsi a una gilda o fondarne una permette di affrontare sfide quotidiane con altri avventurieri.",
       "6": "La sesta lettera del re parla dei compagni di viaggio: un famiglio incontrato per strada può condividere la vostra avventura, combattere al vostro fianco e partire in spedizione.",
       "7": "L'ultima lettera della settimana porta il grande sigillo reale. Il re saluta la vostra perseveranza e annuncia, ancora una volta, che consegnerà la Corona al campione di fine stagione."
     },

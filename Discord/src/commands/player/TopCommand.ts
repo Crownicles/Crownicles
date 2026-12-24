@@ -391,7 +391,8 @@ export async function handleCommandTopPacketResGlory(context: PacketContext, pac
 			nobodyInTop: {
 				key: "commands:top.nobodyInTopGlory",
 				replacements: {
-					needFight: packet.needFight
+					needFight: packet.needFight,
+					count: packet.needFight
 				}
 			}
 		},
@@ -431,7 +432,9 @@ export async function handleCommandTopPlayersEmptyPacket(context: PacketContext,
 		embeds: [
 			new CrowniclesErrorEmbed(interaction.user, context, interaction,
 				i18n.t(packet.needFight ? "commands:top.nobodyInTopGlory" : "commands:top.nobodyInTopPlayers", {
-					lng: interaction.userLanguage, needFight: packet.needFight ? packet.needFight : 0
+					lng: interaction.userLanguage,
+					needFight: packet.needFight ?? 0,
+					count: packet.needFight ?? 0
 				}))
 		]
 	});

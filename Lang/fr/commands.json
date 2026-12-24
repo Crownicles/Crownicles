@@ -60,10 +60,10 @@
   "petExpedition": {
     "title": "Expéditions de familier",
     "noTalisman_male": [
-      "Vous posez la main sur votre sacoche, espérant y trouver le $t(models:talisman.anchor), mais vos doigts ne rencontrent que le vide. Sans cet artefact ancestral, votre compagnon ne pourrait retrouver son chemin jusqu'à vous. Les anciens racontent qu'il se trouve quelque part sur les routes du royaume... Vous décidez de reporter cette expedition à un moment plus propice.",
-      "Sans le $t(models:talisman.anchor), votre familier errerait pour l'éternité dans les contrées lointaines. Cet artefact précieux vous attend quelque part sur les routes du royaume. Vous décidez de reporter cette expedition à un moment plus propice.",
-      "Votre familier vous fixe avec des yeux pleins d'espoir, prêt à partir à l'aventure. Hélas, vous ne possédez pas encore le $t(models:talisman.anchor), ce précieux artefact qui permet aux familiers de retrouver leur maître à travers les terres les plus hostiles. Vous décidez de reporter cette expedition à un moment plus propice.",
-      "Les légendes parlent d'un talisman magique, forgé par les premiers dresseurs, capable de créer un lien indéfectible entre un familier et son maître. Sans le $t(models:talisman.anchor), envoyer votre compagnon en expédition serait pure folie. Vous décidez de reporter cette expedition à un moment plus propice."
+      "Vous posez la main sur votre sacoche, espérant y trouver le $t(models:talisman.anchor), mais vos doigts ne rencontrent que le vide. Sans cet artefact ancestral, votre compagnon ne pourrait retrouver son chemin jusqu'à vous. Les anciens racontent qu'il se trouve quelque part sur les routes du royaume... Vous décidez de reporter cette expédition à un moment plus propice.",
+      "Sans le $t(models:talisman.anchor), votre familier errerait pour l'éternité dans les contrées lointaines. Cet artefact précieux vous attend quelque part sur les routes du royaume. Vous décidez de reporter cette expédition à un moment plus propice.",
+      "Votre familier vous fixe avec des yeux pleins d'espoir, prêt à partir à l'aventure. Hélas, vous ne possédez pas encore le $t(models:talisman.anchor), ce précieux artefact qui permet aux familiers de retrouver leur maître à travers les terres les plus hostiles. Vous décidez de reporter cette expédition à un moment plus propice.",
+      "Les légendes parlent d'un talisman magique, forgé par les premiers dresseurs, capable de créer un lien indéfectible entre un familier et son maître. Sans le $t(models:talisman.anchor), envoyer votre compagnon en expédition serait pure folie. Vous décidez de reporter cette expédition à un moment plus propice."
     ],
     "noTalisman_female": [
       "Vous posez la main sur votre sacoche, espérant y trouver le $t(models:talisman.anchor), mais vos doigts ne rencontrent que le vide. Sans cet artefact ancestral, votre compagne ne pourrait retrouver son chemin jusqu'à vous. Cet objet précieux se trouverait quelque part sur les routes du royaume. Il semble judicieux de reporter cette expédition à un moment plus propice.",
@@ -83,7 +83,7 @@
     ],
     "insufficientLove_female": [
       "{{petDisplay}} vous lance un regard méfiant et recule d'un pas. Le lien qui vous unit n'est pas encore assez fort pour qu'elle s'aventure seule dans les contrées sauvages. Prenez soin d'elle, nourrissez-la, et peut-être qu'un jour elle vous fera suffisamment confiance.",
-      "Votre familier se blottit contre votre jambe, tremblante légèrement. {{petDisplay}} n'est pas encore prête à partir seule en expédition. Son cœur a besoin de plus de temps pour vous faire entièrement confiance.",
+      "Votre familier se blottit contre votre jambe, tremblant légèrement. {{petDisplay}} n'est pas encore prête à partir seule en expédition. Son cœur a besoin de plus de temps pour vous faire entièrement confiance.",
       "Les yeux de {{petDisplay}} trahissent une inquiétude profonde. Partir en expédition demande un lien fort entre un familier et son maître. Continuez à prendre soin de votre compagne pour renforcer votre complicité."
     ],
     "insufficientLoveAdvice_male": [
@@ -140,7 +140,7 @@
       "risk": "{{riskEmoji}} **Dangerosité :** {{risk}}",
       "returnTime": "{emote:clocks.1} **Retour prévu :** {{returnTime}}",
       "warning_male": "{emote:collectors.warning} *Rappeler votre familier prématurément brisera le lien de confiance. Il reviendra sans butin et le cœur meurtri...*",
-      "warning_female": "{emote:collectors.warning} *Rappeler votre familier prématurément brisera le lien de confiance. Elle reviendra sans butin et le cœur meurtrie...*"
+      "warning_female": "{emote:collectors.warning} *Rappeler votre familier prématurément brisera le lien de confiance. Elle reviendra sans butin et le cœur meurtri...*"
     },
     "inProgressFoodInfo_one": "\n{emote:expedition.food} **Provisions emportées :** {{count, number}} ration",
     "inProgressFoodInfo_other": "\n{emote:expedition.food} **Provisions emportées :** {{count, number}} rations",
@@ -388,7 +388,7 @@
   },
   "guildKick": {
     "title": "Expulsion de la guilde",
-    "confirmDesc": "{emote:collectors.question} Êtes-vous sur de vouloir expulser {{kickedPseudo}} de la guilde `{{guildName}}`?",
+    "confirmDesc": "{emote:collectors.question} Êtes-vous sûr de vouloir expulser {{kickedPseudo}} de la guilde `{{guildName}}`?",
     "acceptedDesc": "{{kickedPseudo}} a bien été expulsé de la guilde !",
     "canceledTitle": "Expulsion annulée",
     "canceledDesc": "{{kickedPseudo}} n'a pas été expulsé de la guilde !",
@@ -485,7 +485,7 @@
         "description": "Permet d'affronter un autre joueur, choisi en le mentionnant ou grâce à son classement, dans un combat amical. Le joueur affronté est contrôlé par une IA. Ce combat n'a aucune conséquence : aucune gloire, aucune récompense, aucune énergie perdue et aucune progression de mission. Le niveau des deux combattants est plafonné à {{friendlyFightLevelCap}} : un joueur de niveau inférieur conserve son niveau."
       },
       "GARDEN": {
-        "description": "Permet de vous occuper du jardin de votre demeure lorsque vous vous trouvez dans sa ville : planter, arroser, composter et récolter vos plantes. Avec le Cœur Sylvestre, un talisman vendu chez l'Herboriste à Coco Village, il devient possible de consulter le jardin et d'y récolter à distance."
+        "description": "Permet de vous occuper du jardin de votre demeure lorsque vous vous trouvez dans sa ville : planter, arroser, composter et récolter vos plantes. Avec le Cœur Sylvestre, un talisman vendu chez l'Herboriste à Village Coco, il devient possible de consulter le jardin et d'y récolter à distance."
       },
       "GLORY_TOP": {
         "description": "Affiche le classement glorieux du jeu par tranche de 15 joueurs. La ligue des joueurs est également affichée. Les joueurs dans le même serveur que vous sont marqués par une pastille bleue."
@@ -539,7 +539,7 @@
         "description": "Permet de rejoindre un membre de la guilde dans un bateau allant vers une île mystérieuse."
       },
       "LANGUAGE": {
-        "description": "Permet de choisir la langue à utiliser pour vos intéractions avec le bot parmi 6 langues disponibles :\n\n- Français\n- Anglais\n- Espagnol\n- Allemand\n- Italien\n- Portugais"
+        "description": "Permet de choisir la langue à utiliser pour vos interactions avec le bot parmi 7 langues disponibles :\n\n- Français\n- Anglais\n- Espagnol\n- Allemand\n- Italien\n- Portugais\n- Indonésien"
       },
       "LEAGUE_BONUS": {
         "description": "Permet d'obtenir une récompense de ligue chaque dimanche."
@@ -566,13 +566,13 @@
         "description": "Change le surnom de votre familier. Si aucun nom n'est fourni, le nom actuel sera effacé."
       },
       "PET_SELL": {
-        "description": "Permet de vendre un familier. Les conditions suivantes s'appliquent : \n - le prix de vente doit être être supérieur à `{{petSellMinPrice}}{emote:unitValues.money}` et inférieur à `{{petSellMaxPrice}}{emote:unitValues.money}`. \n- Le vendeur ne gagnera pas d'argent lors de la transaction, mais de l'expérience de guilde. \n- Le vendeur et l'acheteur ne peuvent pas faire partie de la même guilde."
+        "description": "Permet de vendre un familier. Les conditions suivantes s'appliquent : \n - le prix de vente doit être supérieur à `{{petSellMinPrice}}{emote:unitValues.money}` et inférieur à `{{petSellMaxPrice}}{emote:unitValues.money}`. \n- Le vendeur ne gagnera pas d'argent lors de la transaction, mais de l'expérience de guilde. \n- Le vendeur et l'acheteur ne peuvent pas faire partie de la même guilde."
       },
       "PET_TRANSFER": {
-        "description": "Permet de transférer un familier depuis ou vers la guilde. Vous aurez le choix entre déposer le familier qui vous accompagne dans la refuge, l'échanger avec un autre ou en retirer un du refuge."
+        "description": "Permet de transférer un familier depuis ou vers la guilde. Vous aurez le choix entre déposer le familier qui vous accompagne dans le refuge, l'échanger avec un autre ou en retirer un du refuge."
       },
       "PING": {
-        "description": "Permet de savoir si le bot est en ligne.\n\n(Note : Le temps affiché est le temps de réponse du bot et non pas votre ping: un temps de réponse correct sera inférieur à 500ms. {emote:clocks.1}"
+        "description": "Permet de savoir si le bot est en ligne.\n\n(Note : Le temps affiché est le temps de réponse du bot et non pas votre ping: un temps de réponse correct sera inférieur à 500ms.) {emote:clocks.1}"
       },
       "PROFILE": {
         "description": "Affiche des informations sur votre personnage :\n\n{emote:effects.none} État de santé | Pseudo | Niveau\n\n឵឵឵Informations :\n{emote:unitValues.health} Vie | {emote:unitValues.xp} XP | {emote:unitValues.money} Argent\n\nStatistiques :\n{emote:unitValues.energy} Énergie | {emote:unitValues.attack} Attaque | {emote:unitValues.defense} Défense | {emote:unitValues.speed} Vitesse | {emote:unitValues.breath} Souffle | {emote:unitValues.breathRegen} Récupération\n\nMissions :\n{emote:unitValues.gem} Gemmes | {emote:missions.campaign} Avancée de la campagne en %\n\nClassement et score :\n{emote:top.congrats} Classement | {emote:unitValues.score} Score\n\nClasse :\nVoir {command:classes}\n\nGloire et Ligue :\n{emote:unitValues.glory} Gloire | Voir {command:top glory}\n\nGuilde :\n{emote:other.guild} Guilde\n\nDestination :\nVoir {command:map}\n\nFamilier :\nVoir {command:pet}\n\n{emote:other.advice}-Les badges sont affichés sur votre profil sous forme de réactions."
@@ -587,7 +587,7 @@
         "description": "Permet de recommencer à jouer après avoir été mis K.O."
       },
       "SELL": {
-        "description": "Permet de vendre l'objet qui se trouve dans votre réserve, la valeur de l'objet est déterminée en fonction de sa puissance. Les potions n'ont pas de valeur de revente, mais peuvent être jetées grace à cette commande."
+        "description": "Permet de vendre l'objet qui se trouve dans votre réserve, la valeur de l'objet est déterminée en fonction de sa puissance. Les potions n'ont pas de valeur de revente, mais peuvent être jetées grâce à cette commande."
       },
       "TOP": {
         "description": "Affiche le classement général du jeu par tranche de 15 joueurs. Les joueurs dans le même serveur que vous sont marqués par une pastille bleue."
@@ -692,6 +692,7 @@
       "en": "Anglais",
       "es": "Espagnol",
       "fr": "Français",
+      "id": "Indonésien",
       "it": "Italien",
       "pt": "Portugais"
     },
@@ -1083,7 +1084,7 @@
         "mealDescription": "Énergie + {{energy}} {emote:unitValues.energy} | Prix : {{price}} {emote:unitValues.money}",
         "embedTitle": "{{pseudo}}, vous êtes à l'auberge !",
         "eatMealTitle": "{{pseudo}}, vous mangez à l'auberge !",
-        "eatMealDescription": "{emote:city.inn} Vous mangez le plat qui a vous a été servi avec appétit ! Cela vous rend **{{energy}}** {emote:unitValues.energy}. Vous n'oubliez pas de payer la note de **{{price}}** {emote:unitValues.lostMoney}.",
+        "eatMealDescription": "{emote:city.inn} Vous mangez le plat qui vous a été servi avec appétit ! Cela vous rend **{{energy}}** {emote:unitValues.energy}. Vous n'oubliez pas de payer la note de **{{price}}** {emote:unitValues.lostMoney}.",
         "eatMealCooldown": "Vous digérez encore le dernier repas que vous avez pris à l'auberge et vous n'avez pas vraiment faim pour le moment. Vous pourrez à nouveau manger <t:{{nextAvailableAt}}:R>.",
         "roomCatchUpDescription": "Sommeil : {{time}}, sans soin immédiat | Prix : {{price}} {emote:unitValues.money}",
         "benefit": {
@@ -1305,7 +1306,7 @@
           "buyButtonLabel": "Acquérir ce logis",
           "ownedHeader": "{emote:city.apartmentNotary.menu} **Vos logis** ({{count}}) :",
           "ownedLineRented": "**$t(models:map_locations.{{mapLocationId}}.name)** — occupé, **{{rent}} {emote:unitValues.money}** de loyer accumulé.",
-          "ownedLineEmpty": "**$t(models:map_locations.{{mapLocationId}}.name)** — inoccupé pour vous permettre de profiter d'un pied à terre.",
+          "ownedLineEmpty": "**$t(models:map_locations.{{mapLocationId}}.name)** — inoccupé pour vous permettre de profiter d'un pied-à-terre.",
           "claimButtonLabel": "{emote:unitValues.money} Collecter le loyer",
           "buyTitle": "{{pseudo}}, nouveau logis acquis !",
           "buyDescription": "Le notaire vous remet les clés de votre nouveau logis $t(models:map_locations.{{mapLocationId}}.inParticle) **$t(models:map_locations.{{mapLocationId}}.name)** contre **{{cost}} {emote:unitValues.money}**.",
@@ -1799,7 +1800,7 @@
     "noAccess": {
       "noHome": "Vous n'avez pas encore de chez-vous, et donc aucun jardin à entretenir. Trouvez-vous d'abord une demeure dans l'une des villes du monde avant de songer à cultiver quoi que ce soit.",
       "noGarden": "Votre demeure actuelle ne dispose pas encore d'un coin de terre cultivable. Améliorez-la pour pouvoir un jour y faire pousser vos propres plantes.",
-      "noTalisman": "Vous êtes bien loin de votre jardin, et sans le Cœur Sylvestre vous ne pouvez pas y accéder à distance. Ce talisman est en vente chez l'Herboriste à Coco Village."
+      "noTalisman": "Vous êtes bien loin de votre jardin, et sans le Cœur Sylvestre vous ne pouvez pas y accéder à distance. Ce talisman est en vente chez l'Herboriste à Village Coco."
     },
     "viewOnly": "Dans votre état, vous ne pouvez que regarder votre jardin."
   },
@@ -1830,7 +1831,7 @@
     "closeShop": "Vous avez fermé le magasin.",
     "closeShopTitle": "{{pseudo}}, fermeture du magasin",
     "success": "{{pseudo}}, transaction réussie !",
-    "fullRegen": "{emote:shopItems.regen} Vous avez été complétement soigné.",
+    "fullRegen": "{emote:shopItems.regen} Vous avez été complètement soigné.",
     "alreadyHaveBadge": "Vous possédez déjà ce badge.",
     "badgeBought": "Vous avez reçu un nouveau badge : {emote:badges.{{badgeName}}} !",
     "materialLine": "{emote:materials.{{materialId}}} **$t(models:materials.{{materialId}})** x{{quantity}}",
@@ -1919,8 +1920,8 @@
       },
       "fullRegen": {
         "name": "{emote:shopItems.regen} Régen complète de la vie",
-        "info": "Vous serez immédiatement soigné complétement mais vous conserverez toutes vos altérations d'état.",
-        "give": "{emote:shopItems.regen} Vous avez été complétement soigné."
+        "info": "Vous serez immédiatement soigné complètement mais vous conserverez toutes vos altérations d'état.",
+        "give": "{emote:shopItems.regen} Vous avez été complètement soigné."
       },
       "moneyMouthBadge": {
         "name": "{emote:shopItems.moneyMouthBadge} Badge \"Money Mouth\"",
@@ -2218,7 +2219,7 @@
             "Sa biochimie unique lui permet de produire des agents paralysants. Vos opposants seront figés, incapables de riposter."
           ],
           "peck": [
-            "Le bec de votre familier est affûté comme une dague ! Il lui permettra d'harceler vos adversaires de coups précis et douloureux pendant les combats.",
+            "Le bec de votre familier est affûté comme une dague ! Il lui permettra de harceler vos adversaires de coups précis et douloureux pendant les combats.",
             "La structure osseuse de son bec est parfaitement adaptée pour frapper. Il piquera vos ennemis aux points sensibles avec précision.",
             "Ce familier maîtrise l'art d'être pénible avec son bec. Vos opposants seront affaiblis par ses attaques incessantes."
           ],
@@ -2378,14 +2379,14 @@
             "Les observations cliniques attestent d'un pouvoir de pétrification temporaire qui se manifeste à l'ouverture du combat, puis à nouveau à mi-combat. Son aura surnaturelle peut figer l'adversaire dans un état de paralysie totale, le laissant sans défense. Note importante : l'entraînement mental des mages les immunise contre cette pétrification."
           ]
         },
-        "ageComment_ancestor": "INCROYABLE ! S'exclame le vétérinaire les yeux écarquillés. Votre familier est un spécimen d'une rareté exceptionnelle ! Il compte parmi les plus anciens jamais répertoriés dans nos archives, seulement {{age}} autres familiers ont été découverts plus âgés ! Une véritable relique vivante !",
-        "ageComment_veryOld": "Fascinant ! Murmure le vétérinaire en ajustant ses lunettes. Votre familier a atteint un âge vénérable que peu de ses semblables connaissent. Nos registres indiquent que seulement {{age}} familiers ont vécu plus longtemps. Sa longévité est tout à fait remarquable !",
+        "ageComment_ancestor": "INCROYABLE ! s'exclame le vétérinaire les yeux écarquillés. Votre familier est un spécimen d'une rareté exceptionnelle ! Il compte parmi les plus anciens jamais répertoriés dans nos archives, seulement {{age}} autres familiers ont été découverts plus âgés ! Une véritable relique vivante !",
+        "ageComment_veryOld": "Fascinant ! murmure le vétérinaire en ajustant ses lunettes. Votre familier a atteint un âge vénérable que peu de ses semblables connaissent. Nos registres indiquent que seulement {{age}} familiers ont vécu plus longtemps. Sa longévité est tout à fait remarquable !",
         "ageComment_old": "Eh bien ! Votre compagnon a déjà parcouru un long chemin, note le vétérinaire avec un sourire bienveillant. Avec seulement {{age}} familiers plus âgés que lui dans nos archives, il a accumulé sagesse et expérience au fil des années. C'est un senior en pleine forme !",
         "ageComment_adult": "Votre familier est dans la fleur de l'âge, observe le vétérinaire en hochant la tête. Parmi tous nos patients, {{age}} ont plus d'années derrière eux. Il a atteint sa pleine maturité, alliant vigueur et équilibre. C'est la période idéale !",
-        "ageComment_other": "Votre familier est encore jeune constate le vétérinaire avec tendresse. {{age}} familiers dans nos registres sont plus âgés que lui. Il a toute la vie devant lui et déborde d'énergie ! Profitez bien de ces moments d'insouciance et de découverte.",
+        "ageComment_other": "Votre familier est encore jeune, constate le vétérinaire avec tendresse. {{age}} familiers dans nos registres sont plus âgés que lui. Il a toute la vie devant lui et déborde d'énergie ! Profitez bien de ces moments d'insouciance et de découverte.",
         "advice": {
           "1": [
-            "semble vous detester. Faites attention, ou vous pourriez être victime d'un mauvais coup lors de vos aventures !",
+            "semble vous détester. Faites attention, ou vous pourriez être victime d'un mauvais coup lors de vos aventures !",
             "semble ne vraiment pas vous apprécier. Vu comment vous vous occupez de votre familier, ce n'est pas une surprise !",
             "semble être dans un profond mal-être. Vous devriez essayer de nourrir votre familier."
           ],
@@ -2427,7 +2428,7 @@
           "{emote:smallEvents.dwarfPetFan} Mon cousin forgeron m'a dit que Talvar lui a commandé une armure miniature... pour protéger un familier ({{pet}}) des intempéries ! L'amour qu'il porte aux créatures n'a vraiment plus de limites. Si ça continue, il va falloir équiper les {{numberOfPetsNotSeen}} espèces qu'il n'a pas encore rencontrées !",
           "{emote:smallEvents.dwarfPetFan} Incroyable nouvelle des hauteurs ! Talvar aurait organisé une fête d'anniversaire pour un familier ({{pet}}) avec gâteau aux baies et tout le tralala. Les autres nains pensent qu'il a perdu la boule, mais moi je trouve ça touchant. Imaginez s'il découvrait les {{numberOfPetsNotSeen}} autres créatures qui traînent par ici !",
           "{emote:smallEvents.dwarfPetFan} Alors là, vous n'allez pas me croire... Talvar écrit des ballades sur un familier ({{pet}}) qu'il a croisé ! Certains pleurent d'émotion, d'autres de rire... Peut-être que {{numberOfPetsNotSeen}} créatures supplémentaires inspireraient son génie artistique !",
-          "{emote:smallEvents.dwarfPetFan} Les nouvelles du clan de Talvar sont... particulières. Il semblerait qu'il ait peint un portrait géant d'un familier ({{pet}}) sur le mur de sa maison ! Sa femme n'est pas ravie, mais lui rayonne de fierté car il s'agit de son animal fétiche en ce moment. Si vous voulez mon avis, peut être qu'avoir {{numberOfPetsNotSeen}} autres modèles d'animaux l'aiderait à perfectionner sa technique !",
+          "{emote:smallEvents.dwarfPetFan} Les nouvelles du clan de Talvar sont... particulières. Il semblerait qu'il ait peint un portrait géant d'un familier ({{pet}}) sur le mur de sa maison ! Sa femme n'est pas ravie, mais lui rayonne de fierté car il s'agit de son animal fétiche en ce moment. Si vous voulez mon avis, peut-être qu'avoir {{numberOfPetsNotSeen}} autres modèles d'animaux l'aiderait à perfectionner sa technique !",
           "{emote:smallEvents.dwarfPetFan} J'ai entendu dire que Talvar s'était mis à méditer avec un familier ({{pet}}) au sommet de la montagne... Ils restent assis ensemble pendant des heures, paraît-il ! Les anciens du village parlent d'une connexion spirituelle extraordinaire. Qui sait, {{numberOfPetsNotSeen}} autres guides spirituels l'attendent peut-être !",
           "{emote:smallEvents.dwarfPetFan} Dernière rumeur en date : Talvar aurait appris le langage d'un familier ({{pet}}) et tiendrait de longues conversations avec lui ! Les autres nains l'entendent parler tout seul dans sa forge... enfin, pas tout seul apparemment ! {{numberOfPetsNotSeen}} interlocuteurs potentiels pourraient enrichir son vocabulaire animal !",
           "{emote:smallEvents.dwarfPetFan} Selon mes derniers calculs, {{numberOfPetsNotSeen}} espèces restent à découvrir pour Talvar... Ce nain devient de plus en plus obsédé par un familier ({{pet}}) qu'il a croisé ! Il m'écrit des lettres enflammées à son sujet depuis des semaines maintenant.",
@@ -2860,7 +2861,7 @@
   },
   "daily": {
     "errors": {
-      "noAvailableObject": "Vous n'avez malheureusement aucun objet utilisable quotidiennement dans votre inventaire ! Les objects de combats ne peuvent pas être utilisés via cette commande.",
+      "noAvailableObject": "Vous n'avez malheureusement aucun objet utilisable quotidiennement dans votre inventaire ! Les objets de combat ne peuvent pas être utilisés via cette commande.",
       "cooldown": "Vous ne pouvez utiliser votre objet quotidien que toutes les {{cooldownTime}} heures. Revenez {{time}}.",
       "cancel": "Vous avez annulé l'utilisation de votre objet quotidien."
     },
@@ -2923,7 +2924,8 @@
     "yourRankNoneGuild": "{emote:top.error} | Votre guilde n'apparait malheureusement pas dans le top car elle n'a pas de points de guilde !",
     "noGuild": "{emote:top.error} | Vous n'apparaissez pas dans ce classement puisque vous ne faites pas partie d'une guilde !",
     "nobodyInTopPlayers": "Aucun joueur n'est actuellement classé !",
-    "nobodyInTopGlory": "Aucun joueur n'est actuellement classé ! Réalisez encore {{needFight}} combat classé pour apparaître dans le classement !",
+    "nobodyInTopGlory_one": "Aucun joueur n'est actuellement classé ! Réalisez encore {{needFight, number}} combat classé pour apparaître dans le classement !",
+    "nobodyInTopGlory_other": "Aucun joueur n'est actuellement classé ! Réalisez encore {{needFight, number}} combats classés pour apparaître dans le classement !",
     "nobodyInTopGuilds": "Il n'y a actuellement aucune guilde dans le classement !"
   },
   "fight": {
@@ -3147,7 +3149,7 @@
       "higherEloWins": [
         "{{winner}} s'impose sur le terrain avec une performance marquée.",
         "{{loser}} a donné tout ce qu'il avait, mais {{winner}} a montré une meilleure maîtrise de son jeu.",
-        "La différence de niveau entre les deux joueurs s'est faite sentir lors de ce combat.",
+        "La différence de niveau entre les deux joueurs s'est fait sentir lors de ce combat.",
         "{{winner}} a démontré son expertise en remportant cette rencontre difficile.",
         "{{loser}} peut être fier de sa performance malgré la défaite, mais {{winner}} est incontestablement le vainqueur de ce combat.",
         "{{winner}} a écrasé {{loser}} avec une performance dominante.",
@@ -3230,7 +3232,7 @@
     "reliefTimer": "Durée réduite de **{{duration}}** · Fin {{time}}",
     "reliefEnded": "{emote:effects.{{affectionId}}} **$t(models:alterations.names.{{affectionId}})** · Guérison complète avec **{{duration}}** d'avance.",
     "errors": {
-      "noAvailablePotions": "Vous n'avez malheureusement aucune potion consommable dans votre inventaire ! Les potions de combats ne peuvent pas être consommées via cette commande.",
+      "noAvailablePotions": "Vous n'avez malheureusement aucune potion consommable dans votre inventaire ! Les potions de combat ne peuvent pas être consommées via cette commande.",
       "cancel": "Vous ne buvez pas de potion.",
       "uselessRemedy": "{emote:itemNatures.8} Aucun de vos remèdes ne soigne votre état actuel. Vous les conservez."
     },
@@ -3275,7 +3277,7 @@
     "petFieldName": "Familier vendu :",
     "sellFooter": "Pour plus d'informations à propos des ventes de familiers, utilisez la commande help petsell.",
     "successTitle": "{{pseudo}}, transaction réussie !",
-    "successDescription": "{{pet}} vous suit désormais. Occupez-vous en bien !\n\n{emote:unitValues.money} **{{treasury, number}}** ont été ajoutés à la trésorerie de la guilde **{{guildName}}**."
+    "successDescription": "{{pet}} vous suit désormais. Occupez-vous-en bien !\n\n{emote:unitValues.money} **{{treasury, number}}** ont été ajoutés à la trésorerie de la guilde **{{guildName}}**."
   },
   "defense": {
     "title": "Style de défense de {{pseudo}}",
