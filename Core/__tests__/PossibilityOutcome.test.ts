@@ -6,7 +6,10 @@ import {
 	CrowniclesPacket, PacketContext
 } from "../../Lib/src/packets/CrowniclesPacket";
 import Player from "../src/core/database/game/models/Player";
-import { applyPossibilityOutcome } from "../src/data/events/PossibilityOutcome";
+import { applyPossibilityOutcome, PossibilityOutcome } from "../src/data/events/PossibilityOutcome";
+import { applyOutcomeFightConsequencesUnderLock } from "../src/data/events/OutcomeFight";
+import { RandomUtils } from "../../Lib/src/utils/RandomUtils";
+import { BigEventConstants } from "../../Lib/src/constants/BigEventConstants";
 import PetEntity from "../src/core/database/game/models/PetEntity";
 import { Guild } from "../src/core/database/game/models/Guild";
 import { PetFood } from "../../Lib/src/types/PetFood";
@@ -45,7 +48,8 @@ vi.mock("../../Lib/src/utils/RandomUtils", () => ({
 			bool: vi.fn(),
 			integer: vi.fn().mockReturnValue(0),
 			pick: vi.fn()
-		}
+		},
+		variationInt: vi.fn().mockReturnValue(0)
 	}
 }));
 
@@ -549,6 +553,61 @@ describe("applyPossibilityOutcome of a lethal report", () => {
 		expect(resultPacket(response).health).toBe(-60);
 		expect(player.isDead()).toBe(false);
 		expect(player.addScore).toHaveBeenCalled();
+	});
+
+	it("varies the health of the outcome before the cap of a loss", async () => {
+		const loseHealth = async (lossCap: number): Promise<number> => {
+			vi.mocked(RandomUtils.variationInt).mockReturnValueOnce(-6);
+			const response: CrowniclesPacket[] = [];
+			await applyPossibilityOutcome({
+				eventId: 4, possibilityName: "wish", outcome: ["1", { health: -30 }], time: 0
+			}, makePlayer(100, lossCap), {} as PacketContext, response);
+			return resultPacket(response).health;
+		};
+
+		expect(await loseHealth(1000)).toBe(-36);
+		expect(RandomUtils.variationInt).toHaveBeenCalledWith(6);
+		expect(await loseHealth(32)).toBe(-32);
+	});
+
+	it("varies the money lost, but not the price the player pays", async () => {
+		const changeMoney = async (outcome: PossibilityOutcome): Promise<number> => {
+			vi.mocked(RandomUtils.variationInt).mockReset().mockReturnValue(20);
+			const player = Object.assign(makePlayer(100), {
+				money: 1000,
+				addMoney: vi.fn(({ amount }: { amount: number }) => {
+					player.money += amount;
+					return Promise.resolve(player);
+				}),
+				spendMoney: vi.fn(({ amount }: { amount: number }) => {
+					player.money -= amount;
+					return Promise.resolve(player);
+				})
+			});
+			await applyPossibilityOutcome({
+				eventId: 4, possibilityName: "wish", outcome: ["1", outcome], time: 0
+			}, player, {} as PacketContext, []);
+			vi.mocked(RandomUtils.variationInt).mockReset().mockReturnValue(0);
+			return player.money - 1000;
+		};
+
+		expect(await changeMoney({ money: -100 })).toBe(-80);
+		expect(await changeMoney({ money: 100 })).toBe(120);
+		expect(await changeMoney({
+			money: -100, tags: [BigEventConstants.MONEY_USAGE_TAG]
+		})).toBe(-100);
+	});
+
+	it("varies the money and the health of the fight of an outcome", async () => {
+		vi.mocked(RandomUtils.variationInt).mockReturnValueOnce(-30).mockReturnValueOnce(2);
+		const player = makePlayer(100);
+
+		const result = await applyOutcomeFightConsequencesUnderLock({
+			money: -150, health: -15
+		}, player, []);
+
+		expect(player.addMoney).toHaveBeenCalledWith(expect.objectContaining({ amount: -180 }));
+		expect(result.health).toBe(-13);
 	});
 
 	it("keeps the alteration of the lethal outcome for /respawn instead of applying it over the death", async () => {
